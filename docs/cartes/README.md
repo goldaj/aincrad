@@ -12,8 +12,8 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [4ᵉ · De l’îlot d’arrivée à la pointe méridionale](004.md) | Le plan et la coupe hydrologique sont deux problèmes différents. Le diamètre indiqué pour la caldeira ne mesure ni le lac d’Usco ni celui du château. La superposition des canaux couverts et de la rivière ne prouve pas une connexion. |
 | [5ᵉ · Le plateau des ruines, de Karluin à la tour](005.md) | La coupe ne donne aucun azimut à elle seule. Le tunnel fait environ trois miles de trajet. L’emplacement précis de ses extrémités par rapport aux habitations manque. La colline de Shiyaya peut être plus ou moins éloignée de l’axe. |
 | [6ᵉ · Les cinq secteurs du lac de Talpha](006.md) | Aucun angle ni tracé de berge n’est déduit. La forme exacte de la cinquième région et sa liaison avec le sud reposent en partie sur des traductions. Le schéma distingue l’itinéraire du sens du courant. |
-| [7ᵉ · Du départ oriental au labyrinthe occidental](007.md) | L’emplacement relatif du cours d’eau est lisible. Ses profondeurs, les distances et la liaison précise de chaque village à l’entrée de la tour ne sont pas cotés. |
-| [8ᵉ · Un anneau d’eau autour du domaine intérieur](008.md) | Le tracé du bord et de la rive peut être schématisé. Le nombre d’arbres, les dimensions du palais et la couverture intégrale du sol sont inconnus. |
+| [7ᵉ · De レクシオ à la tour de l’ouest](007.md) | La carte indique les voisinages et trois croisements du cours d’eau. Les profondeurs, les pentes et la continuité d’un parcours du palais à la tour restent à vérifier. |
+| [8ᵉ · Friben et les deux ponts de l’anneau](008.md) | La proximité de Friben et de l’escalier ne donne ni pente d’accès ni longueur de chemin. L’axe des ponts n’établit pas à lui seul un passage traversant le château. |
 | [9ᵉ · Le lac de la capitale et le palais du neuvième](009.md) | Le récit ne donne ni azimut ni distance entre ces éléments. Il peut s’agir d’une ville unique ou de deux localités. Aucune forêt issue du jeu ne fait partie de ce relevé. |
 | [11ᵉ · Les lumières de Taft](011.md) | Le plan de la rue et du bassin est numéroté. Les plans du canal ne le sont pas. Aucun conduit entre ce bassin et le canal n’est dessiné. |
 | [19ᵉ · De la place à la colline](019.md) | Le numéro provient du roman et du cartouche de l’épisode 6 à 05:49. Le nom de la ville, le cap et la longueur du trajet restent ouverts. La vue de l’animé ne renseigne pas sur l’environnement diurne. |
@@ -50,8 +50,8 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | 4 | Planche légendée en portugais associée à Progressive 9 | Méandres, lacs, liaison dessinée sous le relief, tour et deux places fortes. |
 | 5 | Coupe avec légende anglaise | Profondeurs relatives, tunnel, puits et cuvette habitée. Ne fournit pas de plan global. |
 | 6 | Texte de la fiche géographique anglaise et légendes indexées, voir le [relevé](../sources/progressive-6.md) | Cinq secteurs, crêtes et lac central. L’image japonaise reste à contrôler. |
-| 7 | Planche en anglais | Deux routes, trois secteurs de franchissement, plaine et rivage. |
-| 8 | Planche de Progressive 10 en traduction communautaire | Anneau d’eau, domaine intérieur, deux ponts, ville et tour en périphérie. |
+| 7 | [Carte originale de Progressive 8 et version anglaise](../sources/progressive-7-8.md) | Deux routes, trois secteurs de franchissement, plaine et rivage. |
+| 8 | [Carte originale de Progressive 10 et traduction communautaire](../sources/progressive-9-10.md) | Anneau d’eau, domaine intérieur, deux ponts, ville et tour en périphérie. |
 
 **Série.** Les miniatures officielles sont numérotées dans l’ordre des galeries de chaque épisode sur le site américain. Une image ne donne pas de durée. Lorsque le plateau n’est pas écrit à l’écran, la fiche précise ce qui justifie son attribution. Pour le détail, voir les [galeries et épisodes](../sources/animation.md).
 

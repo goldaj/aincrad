@@ -48,10 +48,10 @@ Chaque ligne correspond à un volume ou à une entrée d’éditeur. Les pages j
 | 4 | [ソードアート・オンライン プログレッシブ4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) | [Yen Press](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) | 5. [Ruines, terrasse, catacombes et accès à la tour](progressive-4.md). Coupe lue avec le texte. |
 | 5 | [ソードアート・オンライン プログレッシブ5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) | [Yen Press](https://yenpress.com/titles/9781975328146-sword-art-online-progressive-5-light-novel) | 6. [Architecture de Stachion, Suribus et Galey](progressive-5.md). |
 | 6 | [ソードアート・オンライン プログレッシブ6](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) | [Yen Press](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) | 6, cinq secteurs autour de Talpha. Voir les [repères textuels](progressive-6.md). |
-| 7 | [ソードアート・オンライン プログレッシブ7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) | [Yen Press](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) | 7, ville de loisirs, deux voies, été permanent dans la légende traduite. |
-| 8 | [ソードアート・オンライン プログレッシブ8](https://bookwalker.jp/ded6f8074d-9a1d-4f57-bcdc-c011aaed6fc5/) | [Yen Press](https://yenpress.com/titles/9781975343385-sword-art-online-progressive-8-light-novel) | 7, suite du même étage. |
-| 9 | [ソードアート・オンライン プログレッシブ9](https://bookwalker.jp/dea74ab666-0df0-442f-b6cb-02c79e8026ac/) | [Yen Press](https://yenpress.com/titles/9798855427899-sword-art-online-progressive-9-light-novel) | Retour important au 4ᵉ. La numérotation des tomes a cessé de suivre celle des étages. |
-| 10 | [ソードアート・オンライン プログレッシブ10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) | — | 8, Friben et domaine autour du lac annulaire. |
+| 7 | [ソードアート・オンライン プログレッシブ7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) | [Yen Press](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) | 7. [Place, climat, trame urbaine et forêt](progressive-7-8.md). |
+| 8 | [ソードアート・オンライン プログレッシブ8](https://bookwalker.jp/ded6f8074d-9a1d-4f57-bcdc-c011aaed6fc5/) | [Yen Press](https://yenpress.com/titles/9781975343385-sword-art-online-progressive-8-light-novel) | 7. [Planche japonaise, casino et bains](progressive-7-8.md). |
+| 9 | [ソードアート・オンライン プログレッシブ9](https://bookwalker.jp/dea74ab666-0df0-442f-b6cb-02c79e8026ac/) | [Yen Press](https://yenpress.com/titles/9798855427899-sword-art-online-progressive-9-light-novel) | Carte japonaise du 4ᵉ. [Tour du 7ᵉ, lumière et hauteur de dalle](progressive-9-10.md). |
+| 10 | [ソードアート・オンライン プログレッシブ10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) | — | 8. [Carte japonaise, coupe de Friben et couronne extérieure](progressive-9-10.md). |
 
 ## Mangas dont les éditions japonaises ont été repérées
 

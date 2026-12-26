@@ -92,6 +92,12 @@ Pour construire les lieux, la série principale SAO prime sur Progressive. Chaqu
 | [D89 · Quel lac se trouve près de la capitale du 9ᵉ ?](#d89) | 4, 6, 9 | Souvenirs évoqués à des étages différents |
 | [D91 · Des chênes ou des arbres anciens sans espèce précisée ?](#d91) | 57 | Précision ajoutée dans une traduction |
 | [D92 · La citadelle souterraine se trouve-t-elle sous la clairière ?](#d92) | 22 | Référence à un autre plateau non localisé |
+| [D93 · Où placer プラミオ par rapport à Volupta ?](#d93) | 7 | Origine du repère cardinal |
+| [D94 · Quel est le centre du 7ᵉ ?](#d94) | 7 | Chef-lieu, fonction et position |
+| [D95 · La chaleur du plateau s’étend-elle à la tour ?](#d95) | 7 | Microclimat et espace clos |
+| [D96 · Les deux ponts traversent-ils toute la ville ?](#d96) | 8 | Dessin oblique et continuité de parcours |
+| [D97 · Les 50 m correspondent-ils à l’altitude du plateau ?](#d97) | 8 | Référent de la mesure |
+| [D98 · L’escalier venant du 7ᵉ impose-t-il de superposer les motifs en plan ?](#d98) | 7, 8 | Superposition incertaine |
 
 ## D01
 
@@ -282,12 +288,12 @@ Au 6ᵉ, un marais existe déjà dans le roman. La similitude de milieu ne prouv
 Le vol à travers une mangrove sans sol apparent se déroule dans le Nouvel Aincrad. Le rappel explicite du premier SAO concerne l’ascension qui permettait de toucher la dalle supérieure.<br>
 [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index SAOP · 8](https://w.atwiki.jp/saop/pages/319.html)
 
-La planche de Progressive 10 distingue une couronne extérieure, un lac annulaire et une terre intérieure aménagée. La notice japonaise confirme Friben.<br>
-[Planche 8 traduite](https://argos-cats.com/posts/progressive-10/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Progressive 10 JP](https://www.kadokawa.co.jp/product/322603000284/)
+Le japonais de SAO 2 identifie Friben dans le premier SAO. La carte et le texte japonais de Progressive 10 situent un lac annulaire entre deux terres, des prairies et un substrat rocheux sous Friben. Le domaine intérieur porte une forêt aménagée.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Progressive 10 JP](https://www.kadokawa.co.jp/product/322603000284/)
 
 **Incidence sur la carte**
 
-Retenir la possibilité d’atteindre la dalle dans le premier SAO. Ne pas étendre le paysage observé en vol dans ALO à tout le plateau initial.
+Préserver un passage vertical atteignant la sous-face dans le premier SAO sans fixer chaque arbre à cette hauteur. Le texte de SAO 22 en japonais reste à vérifier pour ce souvenir. Ne pas étendre le paysage observé en vol dans ALO à tout le plateau initial.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1602,6 +1608,114 @@ La formulation anglaise peut faire penser à une douzaine de niveaux du château
 **Incidence sur la carte**
 
 Aucun sous-sol de cette taille sous la clairière du 22ᵉ. Garder la grande citadelle comme lieu orphelin et éviter de la recopier sur dix fiches ou d’inventer une profondeur.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D93
+
+### Où placer プラミオ par rapport à Volupta ?
+
+**Origine du repère cardinal** · [7ᵉ](../etages/007.md)
+
+La planche japonaise place cette ville à l’ouest et au nord de Volupta, mais au sud-ouest du centre du disque, près d’un petit lac. トリプラ est au nord-ouest du centre.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313)
+
+L’index japonais donne une direction nord-ouest pour プラミオ sur le parcours vers le labyrinthe sans expliciter son origine.<br>
+[Index SAOP · 7](https://w.atwiki.jp/saop/pages/287.html)
+
+**Incidence sur la carte**
+
+Placer プラミオ dans le quart sud-ouest du disque. Le nord-ouest fonctionne comme cap depuis Volupta. Ne pas échanger le village et la ville.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D94
+
+### Quel est le centre du 7ᵉ ?
+
+**Chef-lieu, fonction et position** · [7ᵉ](../etages/007.md)
+
+Le texte japonais et la planche appellent レクシオ le quartier principal, à l’est. La place circulaire de transfert y organise les voies rayonnantes. Le palais de Harin est au centre géométrique approximatif.<br>
+[Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008)
+
+Le texte nuance la fonction de レクシオ. La ville très animée de Volupta possède son propre centre avec fontaine et son parvis de casino. Lectio est une transcription anglaise du quartier oriental.<br>
+[Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Index SAOP · 7](https://w.atwiki.jp/saop/pages/287.html)
+
+**Incidence sur la carte**
+
+Conserver trois lieux distincts et plusieurs places. Une transcription différente ne donne pas une nouvelle ville. Le décalage entre chef-lieu et pôle de loisirs ne déplace pas le portail.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D95
+
+### La chaleur du plateau s’étend-elle à la tour ?
+
+**Microclimat et espace clos** · [7ᵉ](../etages/007.md)
+
+La carte et le texte du tome 7 décrivent une atmosphère de plein été sur ce plateau. L’ombre d’un feuillu et la ventilation d’un local en modulent la perception.<br>
+[Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008)
+
+Le chapitre 2 de Progressive 9 décrit un air froid et sec en sortant d’une salle à l’intérieur de la tour. Sous le casino, l’air refroidit aussi pendant la descente.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008)
+
+**Incidence sur la carte**
+
+Prévoir des transitions de chaleur, de matière et de lumière aux seuils. Ne pas attribuer une atmosphère uniforme à l’ensemble des espaces intérieurs.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D96
+
+### Les deux ponts traversent-ils toute la ville ?
+
+**Dessin oblique et continuité de parcours** · [8ᵉ](../etages/008.md)
+
+La carte japonaise limite à deux ponts les passages à travers l’anneau. Ils sont alignés avec deux accès contrôlés. Le château est représenté en élévation au milieu du tracé et les terres extérieures forment une couronne.<br>
+[Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+La lecture schématique de la planche traduite peut suggérer une ligne droite continue de Friben à la tour à travers le palais. Le récit de SAO 2 n’atteste que la ville du 8ᵉ.<br>
+[Planche 8 traduite](https://argos-cats.com/posts/progressive-10/) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002)
+
+**Incidence sur la carte**
+
+Conserver le pont nord et le pont sud comme des franchissements distincts. Laisser en suspens le trajet exact autour ou à travers le château et les possibilités de passage par l’anneau extérieur.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D97
+
+### Les 50 m correspondent-ils à l’altitude du plateau ?
+
+**Référent de la mesure** · [8ᵉ](../etages/008.md)
+
+L’original japonais du tome 10 et la planche donnent 50 m pour la formation rocheuse de Friben, creusée et arasée au sommet. Le chiffre de la légende traduite concorde.<br>
+[Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
+
+Le rappel dans SAO 22 concerne une ascension arborée jusqu’à la sous-face. La règle des 100 m s’applique à l’espace général sous la dalle.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+**Incidence sur la carte**
+
+Prendre le pied du rocher comme référence locale des 50 m. Aucune soustraction de ces deux cotes ne fixe la hauteur libre exacte au-dessus du portail.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D98
+
+### L’escalier venant du 7ᵉ impose-t-il de superposer les motifs en plan ?
+
+**Superposition incertaine** · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
+
+La carte du 7ᵉ place la tour à l’ouest. Celle du 8ᵉ dessine l’arrivée dans le sud-ouest, près de Friben. Le récit confirme la proximité avec la ville.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+Le prologue de SAO 1 donne le principe de l’escalier entre les niveaux. Aucun angle global de rotation ou déplacement horizontal précis ne résulte de ce principe.<br>
+[SAO 1 JP · prologue](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467948442.html) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001)
+
+**Incidence sur la carte**
+
+Conserver les deux repères dans leurs plans locaux. Attendre une coupe ou un cap commun pour recaler les disques. Ne pas inventer une pente, un escalier oblique de plusieurs kilomètres ni une rotation de 45°.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
