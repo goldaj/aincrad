@@ -17,10 +17,10 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 38 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 62 avec 0 % dans cette grille. |
 | 23 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [39ᵉ](etages/039.md) · [40ᵉ](etages/040.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [72ᵉ](etages/072.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 23 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 699 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 728 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 36 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
 | 25 épisodes de la saison 1 | [Index des plans](docs/visuel/README.md), [43 cartouches japonais](docs/visuel/cartouches.md) et [65 plans du nuancier](docs/visuel/nuancier.md). Contrôle des changements de monde et des souvenirs. |
-| 141 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 149 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les treize exemplaires transmis. Voir en particulier [la ferme et la traversée d’Aria](docs/sources/aria.md) et [les souvenirs des tomes 9 et 10](docs/sources/scans.md). Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -93,7 +93,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [031](etages/031.md) | Aucun | Integral Factor propose une localité sous les cerisiers. Aucun site propre à la version romanesque n’est confirmé. | 0 % | 20 % | — |
+| [031](etages/031.md) | Aucun | Integral Factor propose une localité aux fenêtres rouges sous la falaise et un passage rocheux balisé de lanternes. Aucun site propre à la version romanesque n’est confirmé. | 0 % | 20 % | [Écarts](etages/031.md#points-à-arbitrer) |
 | [032](etages/032.md) | Aucun | Le dépouillement n’a pas donné de localité ni de terrain attribuables au 32ᵉ. | 0 % | 20 % | — |
 | [033](etages/033.md) | Aucun | Hodge-Podge et un thème de western sont documentés dans Integral Factor. | 0 % | 20 % | — |
 | [034](etages/034.md) | Aucun | Aucun terrain propre à ce numéro n’est vérifié. La forêt voisine dans la numérotation est au 35ᵉ. | 0 % | 20 % | — |
@@ -151,7 +151,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [065](etages/065.md) | SAO | Une forêt nocturne est citée dans le tome 5. Le tome 2 évoque un labyrinthe de château ancien commun aux souvenirs des 65ᵉ et 66ᵉ. | 25 % | 60 % | [Écarts](etages/065.md#points-à-arbitrer) |
 | [066](etages/066.md) | SAO | Le tome 2 associe le lieu au thème du vieux château. Il ne répartit pas les salles entre les deux niveaux. | 15 % | 45 % | [Écarts](etages/066.md#points-à-arbitrer) |
 | [067](etages/067.md) | Aucun | Le tome 1 rappelle deux événements sans fournir de paysage localisable. | 0 % | 20 % | — |
-| [068](etages/068.md) | Aucun | L’eau souterraine apparaît dans le nom d’un donjon d’Integral Factor. Le sol de surface reste inconnu. | 0 % | 20 % | — |
+| [068](etages/068.md) | Aucun | Une cavité et un passage sous l’eau, avec reflets et végétation visible à travers de grands arceaux, apparaissent dans Integral Factor. La surface du plateau reste inconnue. | 0 % | 20 % | — |
 | [069](etages/069.md) | Aucun | Le second chapitre d’Integral Factor nomme une ville et une région de langue différente. Aucun paysage de SAO n’en découle. | 0 % | 20 % | — |
 | [070](etages/070.md) | Aucun | Le roman cite un seuil technique. Integral Factor y nomme un quartier arboré. | 0 % | 20 % | — |
 
@@ -169,7 +169,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [076](etages/076.md) | Aucun | Le roman aperçoit le plancher depuis le dehors. Sur PSP, un bassin et trois passerelles entourent le portail d’Arc Sophia. Sur Vita, les installations et le décor de rue sont remaniés. | 0 % | 20 % | [Plan](docs/cartes/076.md) · [Écarts](etages/076.md#points-à-arbitrer) |
 | [077](etages/077.md) | Aucun | Un îlot venteux et un sentier boisé dans Hollow Fragment, un volcan dans Integral Factor. | 0 % | 20 % | [Écarts](etages/077.md#points-à-arbitrer) |
 | [078](etages/078.md) | Aucun | Hollow Fragment décrit une bifurcation entre grotte sans issue et chemin forestier au pied des pics. | 0 % | 20 % | — |
-| [079](etages/079.md) | Aucun | Hollow Fragment décrit des galeries d’eau et des chutes. Integral Factor propose un district mécanique de récupération. | 0 % | 20 % | [Écarts](etages/079.md#points-à-arbitrer) |
+| [079](etages/079.md) | Aucun | Hollow Fragment décrit des galeries d’eau et des chutes. Integral Factor propose une ville d’artisans, des installations métalliques et des salles à caillebotis. | 0 % | 20 % | [Écarts](etages/079.md#points-à-arbitrer) |
 | [080](etages/080.md) | Aucun | Le trajet de Hollow Fragment relie un défilé à des bâtiments de détention et de recherche. | 0 % | 20 % | — |
 
 [Sommaire](#les-cent-étages)
@@ -180,7 +180,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 |---:|---|---|---:|---:|---|
 | [081](etages/081.md) | Aucun | Le désert à mirages de Hollow Fragment diverge du village perché et du bois ancien d’Integral Factor. | 0 % | 20 % | [Écarts](etages/081.md#points-à-arbitrer) |
 | [082](etages/082.md) | Aucun | Le guide de Hollow Fragment signale des passages rocheux à plusieurs niveaux et une salle cristalline. | 0 % | 20 % | — |
-| [083](etages/083.md) | Aucun | Hollow Fragment évoque des terrains verdoyants et des champignons. Integral Factor nomme Port Cove. | 0 % | 20 % | [Écarts](etages/083.md#points-à-arbitrer) |
+| [083](etages/083.md) | Aucun | Hollow Fragment évoque des terrains verdoyants et des champignons. Dans Integral Factor, Port Cove présente un navire à quai et une passerelle sous la pluie. | 0 % | 20 % | [Écarts](etages/083.md#points-à-arbitrer) |
 | [084](etages/084.md) | Aucun | Gorges à sec, cavités et grès caractérisent l’itinéraire de Hollow Fragment. | 0 % | 20 % | — |
 | [085](etages/085.md) | Aucun | Un lac et des chemins brumeux dans Hollow Fragment, une ville au pied d’un château dans Integral Factor. | 0 % | 20 % | [Écarts](etages/085.md#points-à-arbitrer) |
 | [086](etages/086.md) | Aucun | Le guide de Hollow Fragment relie une vallée à des fortifications et à un ancien champ de bataille. | 0 % | 20 % | — |
@@ -195,12 +195,12 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [091](etages/091.md) | Aucun | La vallée mène à une flèche dans Hollow Fragment. Integral Factor mentionne le jardin d’un château. | 0 % | 20 % | [Écarts](etages/091.md#points-à-arbitrer) |
+| [091](etages/091.md) | Aucun | La vallée mène à une flèche dans Hollow Fragment. Les vues d’Integral Factor montrent un jardin clos, une fontaine et une façade arrondie sur double escalier. | 0 % | 20 % | [Écarts](etages/091.md#points-à-arbitrer) |
 | [092](etages/092.md) | Aucun | Spirale et profondeurs vertes dans Hollow Fragment. Antiquum Castle dans Integral Factor. | 0 % | 20 % | [Écarts](etages/092.md#points-à-arbitrer) |
 | [093](etages/093.md) | Aucun | Hollow Fragment signale une prairie, une plaine fracturée et une tour à plusieurs niveaux. | 0 % | 20 % | — |
-| [094](etages/094.md) | Aucun | Une chute et deux branches de forêt dans Hollow Fragment. Une zone fermée dans Integral Factor. | 0 % | 20 % | [Écarts](etages/094.md#points-à-arbitrer) |
+| [094](etages/094.md) | Aucun | Une chute et deux branches de forêt dans Hollow Fragment. Un laboratoire à bande rouge dans un bois sombre dans Integral Factor. | 0 % | 20 % | [Écarts](etages/094.md#points-à-arbitrer) |
 | [095](etages/095.md) | Aucun | Le tome 1 formule un objectif. Canyon, grotte et forêt sont proposés dans Hollow Fragment. | 0 % | 20 % | [Écarts](etages/095.md#points-à-arbitrer) |
-| [096](etages/096.md) | Aucun | Hollow Fragment mentionne des verrous et une salle des épées. Integral Factor fournit un nom de ménagerie. | 0 % | 20 % | [Écarts](etages/096.md#points-à-arbitrer) |
+| [096](etages/096.md) | Aucun | Hollow Fragment mentionne des verrous et une salle des épées. Integral Factor montre pour sa part une cour circulaire à rideau d’eau et des bosquets sous treillis dans les vues d’événement. | 0 % | 20 % | [Écarts](etages/096.md#points-à-arbitrer) |
 | [097](etages/097.md) | Aucun | Hollow Fragment décrit des corridors et des volumes funéraires à plusieurs niveaux. | 0 % | 20 % | — |
 | [098](etages/098.md) | Aucun | Dans Hollow Fragment, une voie dessert deux tours latérales et un passage central entre elles. | 0 % | 20 % | [Plan](docs/cartes/098.md) · [Écarts](etages/098.md#points-à-arbitrer) |
 | [099](etages/099.md) | Aucun | Dans Hollow Fragment, l’approche du palais passe par une ville et une cour. Dans Integral Factor, des marches lumineuses et des cascades relient visuellement des îles flottantes. La géographie du roman reste ouverte. | 0 % | 20 % | [Plan](docs/cartes/099.md) · [Écarts](etages/099.md#points-à-arbitrer) |

@@ -140,6 +140,14 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D139 · La maison du hameau est-elle plus large que les autres ?](#d139) | 55 | Détail architectural perdu en traduction |
 | [D140 · Le palais est-il au nord ou au centre ?](#d140) | 1 | Origines de repère différentes |
 | [D141 · Le fichier français applique-t-il toujours le même décalage aux bâtiments ?](#d141) | 1, 35 | Numérotation dans la même traduction |
+| [D142 · À quoi correspondent les mini-cartes des mises à jour ?](#d142) | 1, 7, 8 | Titre et légende dans Integral Factor |
+| [D143 · Un canal dans le désert ?](#d143) | 11 | Deux continuités et deux échelles |
+| [D144 · Marais et étendue gelée](#d144) | 25 | Milieux selon la version |
+| [D145 · À quelle prison rattacher les deux herses ?](#d145) | 40 | Rapprochement visuel non localisé |
+| [D146 · Anneaux ou croisée devant le portail ?](#d146) | 47 | Lieu non nommé dans le jeu |
+| [D147 · Une chambre sur quatre plateaux ?](#d147) | 31, 35, 40, 47, 61, 63, 74, 75, 77, 79, 81, 85, 91 | Répétition des fonds de dialogue |
+| [D148 · Forêt à cascade et laboratoire](#d148) | 94 | Deux jeux |
+| [D149 · Les quatre images illustrent-elles Algade ?](#d149) | 50 | Attribution par le titre de campagne |
 
 ## D01
 
@@ -310,10 +318,10 @@ Une trouée locale de verdure reste compatible avec la proportion de ruines. Ne 
 **Emprise et continuité** · [6ᵉ](../etages/006.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
 
 Les romans distinguent cinq secteurs au 6ᵉ, dont des marais à l’ouest. Le 7ᵉ présente deux axes et un lieu de villégiature au bord de l’eau. Le 8ᵉ s’organise autour d’un lac annulaire et de bois.<br>
-[Progressive JP 5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive JP 6](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [Progressive JP 5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive JP 6](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
 
 Le jeu propose une zone humide au 6ᵉ, une forêt pluvieuse au 7ᵉ et un bois gelé au 8ᵉ.<br>
-[Notice IF japonaise reprise · 6](https://mochiyuki39.com/saoif-floor6-addnews/) · [Notice IF japonaise reprise · 7](https://mochiyuki39.com/saoif-floor7-addnews/) · [Notice IF japonaise reprise · 8](https://mochiyuki39.com/saoif-floor8-addnews/)
+[Notice IF japonaise reprise · 6](https://mochiyuki39.com/saoif-floor6-addnews/) · [IF · 7ᵉ, deux sous-bois et un labyrinthe](https://www.4gamer.net/games/396/G039655/20180426142/) · [IF · 8ᵉ, neige, glace et grande salle](https://www.4gamer.net/games/396/G039655/20180530116/) · [Notice IF japonaise reprise · 7](https://mochiyuki39.com/saoif-floor7-addnews/) · [Notice IF japonaise reprise · 8](https://mochiyuki39.com/saoif-floor8-addnews/)
 
 **Incidence sur la carte**
 
@@ -616,10 +624,10 @@ Garder deux volumes distincts, même si leurs largeurs sont comparables. Le mat�
 **Jeu contre jeu** · [77ᵉ](../etages/077.md) · [79ᵉ](../etages/079.md) · [81ᵉ](../etages/081.md) · [83ᵉ](../etages/083.md) · [85ᵉ](../etages/085.md) · [87ᵉ](../etages/087.md) · [89ᵉ](../etages/089.md) · [91ᵉ](../etages/091.md) · [92ᵉ](../etages/092.md) · [94ᵉ](../etages/094.md) · [96ᵉ](../etages/096.md) · [99ᵉ](../etages/099.md) · [100ᵉ](../etages/100.md)
 
 Le guide de Hollow Fragment décrit par exemple un îlot au 77ᵉ, un désert au 81ᵉ et une cour au 99ᵉ.<br>
-[Guide HF · 77](https://hf.saokouryaku.com/kouryaku/kaisou/77sou.php) · [Guide HF · 81](https://hf.saokouryaku.com/kouryaku/kaisou/81sou.php) · [Guide HF · 99](https://hf.saokouryaku.com/kouryaku/kaisou/99sou.php)
+[Guide HF · 77](https://hf.saokouryaku.com/kouryaku/kaisou/77sou.php) · [Guide HF · 81](https://hf.saokouryaku.com/kouryaku/kaisou/81sou.php) · [Guide HF · 99](https://hf.saokouryaku.com/kouryaku/kaisou/99sou.php) · [IM · 77ᵉ](https://saokouryaku.com/kouryaku/77sou.html) · [IM · 81ᵉ](https://saokouryaku.com/kouryaku/81sou.html) · [IM · 99ᵉ](https://saokouryaku.com/kouryaku/99sou.html)
 
 Integral Factor y propose respectivement volcan, hameau boisé et chapelet d’îles. La comparaison complète figure dans les fiches liées.<br>
-[Notice IF japonaise reprise · 77](https://mochiyuki39.com/saoif-floor77-addnews/) · [Notice IF japonaise reprise · 81](https://mochiyuki39.com/saoif-floor81-addnews/) · [Notice IF japonaise reprise · 99](https://mochiyuki39.com/saoif-floor99-addnews/)
+[Notice IF japonaise reprise · 77](https://mochiyuki39.com/saoif-floor77-addnews/) · [Notice IF japonaise reprise · 81](https://mochiyuki39.com/saoif-floor81-addnews/) · [Notice IF japonaise reprise · 99](https://mochiyuki39.com/saoif-floor99-addnews/) · [IF · 77ᵉ, coulées bleues](https://www.4gamer.net/games/396/G039655/20220119079/) · [IF · 81ᵉ, maisons de falaise](https://www.4gamer.net/games/396/G039655/20220309086/) · [IF · archipel du 99ᵉ](https://www.4gamer.net/games/396/G039655/20221013117/)
 
 **Incidence sur la carte**
 
@@ -780,8 +788,8 @@ Retenir l’auberge et son arbre au 11ᵉ. Garder la chambre vue en souvenir et 
 Le tome 22 décrit une salle aux blocs de grès irréguliers. Dans le fichier animé, le sol et les murs de la pièce apparaissent en plaques rectangulaires décalées, bleu vert avant de virer au rouge.<br>
 [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
 
-Le tome 7 situe à l’extérieur du donjon du Nouvel Aincrad des cristaux bleus, une nuit permanente et une cité troglodytique aux lampes orange.<br>
-[SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [S2 JP · Mother’s Rosario 4](https://www.swordart-online.net/mothers/story/?id=ep21)
+Le tome 7 situe à l’extérieur du donjon du Nouvel Aincrad des cristaux bleus, une nuit permanente et une cité troglodytique aux lampes orange. Dans Integral Factor, les vues 003 et 004 montrent d’autres cristaux, jaunes et verts, dans des volumes miniers parcourus de rails.<br>
+[SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [S2 JP · Mother’s Rosario 4](https://www.swordart-online.net/mothers/story/?id=ep21) · [IF · 27ᵉ, voies ferrées sous roche](https://www.4gamer.net/games/396/G039655/20200527109/)
 
 **Incidence sur la carte**
 
@@ -2514,6 +2522,150 @@ Dans la même traduction, pour le même 二階 de l’église au fascicule 100, 
 **Incidence sur la carte**
 
 Compter localement chaque niveau à partir de la rue. Dans les deux cas, il y a un niveau au-dessus du rez-de-chaussée. La différence interne à T2 ne constitue pas un argument pour décaler toute une piste de sous-titres ou un plateau du château.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D142
+
+### À quoi correspondent les mini-cartes des mises à jour ?
+
+**Titre et légende dans Integral Factor** · [1ᵉʳ](../etages/001.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
+
+Les deux annonces mettent en avant le 7ᵉ puis le 8ᵉ. Les panneaux consacrés aux paysages montrent des forêts différentes.<br>
+[IF · 7ᵉ, deux sous-bois et un labyrinthe](https://www.4gamer.net/games/396/G039655/20180426142/) · [IF · 8ᵉ, neige, glace et grande salle](https://www.4gamer.net/games/396/G039655/20180530116/)
+
+Dans ces mêmes annonces, la capture 001 de la première porte はじまりの街・商業区. La 006 de la seconde porte トールバーナ. Ces deux lieux sont au 1ᵉʳ.<br>
+[IF · 7ᵉ, deux sous-bois et un labyrinthe](https://www.4gamer.net/games/396/G039655/20180426142/) · [IF · 8ᵉ, neige, glace et grande salle](https://www.4gamer.net/games/396/G039655/20180530116/) · [Guide IF · 1](https://mochiyuki39.com/saoif-floor1-kouryaku/) · [Mini-carte IF · 4](https://saoiffandom.blogspot.com/2018/05/teleport-gate-plaza.html) · [Mini-carte IF · 6](https://saoiffandom.blogspot.com/2018/05/blackrion-palace.html)
+
+**Incidence sur la carte**
+
+Classer les deux encarts au 1ᵉʳ du jeu. L’annonce et sa fonction servent de repères. L’empreinte des quartiers ne vaut pas plan du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D143
+
+### Un canal dans le désert ?
+
+**Deux continuités et deux échelles** · [11ᵉ](../etages/011.md)
+
+À Taft, un passage bas se situe à proximité d’une rue. L’épisode 3 montre un canal et un passage sous la chaussée. Le tome 22 situe une auberge du groupe à cet étage.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+Integral Factor associe le lieu d’arrivée à un désert de cavernes. Une vue montre une pyramide et de l’eau turquoise au pied de la roche.<br>
+[Notice IF japonaise reprise · 11](https://mochiyuki39.com/saoif-floor11-addnews/) · [IF · 11ᵉ, sable, falaises et pyramide](https://www.4gamer.net/games/396/G039655/20181024099/)
+
+**Incidence sur la carte**
+
+Conserver le tronçon de rue et le passage dans Taft. La présence d’eau dans les deux supports ne permet pas de prolonger le canal jusqu’à la pyramide.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D144
+
+### Marais et étendue gelée
+
+**Milieux selon la version** · [25ᵉ](../etages/025.md)
+
+SAO 22 en japonais signale marais toxiques et fosses après la ville principale. Hopeful Chant donne le nom de Giltstein en traduction.<br>
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+
+Une surface de glace et un ciel à aurore apparaissent dans le jeu. Les noms de ses secteurs distinguent une berge et un lac gelé.<br>
+[IF · 25ᵉ, étendue de glace et aurore](https://www.4gamer.net/games/396/G039655/20200310078/) · [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
+
+**Incidence sur la carte**
+
+La glace et l’aurore restent propres au jeu. Un changement de saison des marais du roman serait une hypothèse sans appui.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D145
+
+### À quelle prison rattacher les deux herses ?
+
+**Rapprochement visuel non localisé** · [40ᵉ](../etages/040.md)
+
+Les récits traduits distinguent la ville aménagée dans une prison, la place de sa porte ouest et un autre site en ruine au-delà du dédale. Une grille précède une salle ouverte.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+Le jeu montre une cour à deux grandes baies voisines munies de herses. Sa campagne passe par l’extérieur puis l’intérieur d’une prison.<br>
+[IF · 40ᵉ, double seuil carcéral](https://www.4gamer.net/games/396/G039655/20201118078/) · [Notice IF japonaise reprise · 40](https://mochiyuki39.com/saoif-floor40-news/) · [Guide IF · 40](https://mochiyuki39.com/saoif-floor40/)
+
+**Incidence sur la carte**
+
+Deux baies ne suffisent à identifier ni la porte occidentale de Jaileum ni l’accès à l’autre prison. Ne pas en déduire deux entrées à la salle du récit.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D146
+
+### Anneaux ou croisée devant le portail ?
+
+**Lieu non nommé dans le jeu** · [47ᵉ](../etages/047.md)
+
+À Floria, les deux traductions donnent deux allées qui se croisent parmi les fleurs. L’animé montre le portail, la fontaine puis le pont. Le japonais précise le ruisseau dans la scène du retour.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [SAO 2 · fascicule 73 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/073)
+
+Les vues de jardin du jeu présentent des anneaux de briques avec des rayons autour d’un parterre. Aucune inscription ne nomme la place.<br>
+[IF · 47ᵉ, jardins et anneaux de briques](https://www.4gamer.net/games/396/G039655/20210210098/) · [Notice IF japonaise reprise · 47](https://mochiyuki39.com/saoif-floor47-news/)
+
+**Incidence sur la carte**
+
+Anneaux et axes pourraient coexister. Rattacher le massif central du jeu à la fontaine ou au portail du roman demanderait un point de vue commun.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D147
+
+### Une chambre sur quatre plateaux ?
+
+**Répétition des fonds de dialogue** · [31ᵉ](../etages/031.md) · [35ᵉ](../etages/035.md) · [40ᵉ](../etages/040.md) · [47ᵉ](../etages/047.md) · [61ᵉ](../etages/061.md) · [63ᵉ](../etages/063.md) · [74ᵉ](../etages/074.md) · [75ᵉ](../etages/075.md) · [77ᵉ](../etages/077.md) · [79ᵉ](../etages/079.md) · [81ᵉ](../etages/081.md) · [85ᵉ](../etages/085.md) · [91ᵉ](../etages/091.md)
+
+La chambre lambrissée, le hall aux grandes fenêtres, l’escalier de briques, une rue, une cour et un sous-bois reviennent dans plusieurs annonces. Les détails et l’angle se répètent.<br>
+[IF · 31ᵉ, habitat de pierre et balises](https://dengekionline.com/articles/174119/) · [IF · 35ᵉ, deux états de la forêt](https://www.4gamer.net/games/396/G039655/20200916099/) · [IF · 40ᵉ, double seuil carcéral](https://www.4gamer.net/games/396/G039655/20201118078/) · [IF · 47ᵉ, jardins et anneaux de briques](https://www.4gamer.net/games/396/G039655/20210210098/) · [IF · 61ᵉ, décor aquatique et corniche](https://www.4gamer.net/games/396/G039655/20210825081/) · [IF · 63ᵉ, chalets sous la neige](https://www.4gamer.net/games/396/G039655/20230118061/) · [IF · 74ᵉ, pierres bleues et fond réutilisé](https://www.4gamer.net/games/396/G039655/20211013088/) · [IF · 75ᵉ, salle aux appuis évasés](https://www.4gamer.net/games/396/G039655/20211130105/) · [IF · 77ᵉ, coulées bleues](https://www.4gamer.net/games/396/G039655/20220119079/) · [IF · 79ᵉ, ateliers et salles à caillebotis](https://dengekionline.com/articles/186705/) · [IF · 81ᵉ, maisons de falaise](https://www.4gamer.net/games/396/G039655/20220309086/) · [IF · 85ᵉ, ville de style chinois](https://www.4gamer.net/games/396/G039655/20220525098/) · [IF · 91ᵉ, jardin du château et salles d’apparat](https://www.4gamer.net/games/396/G039655/20220901031/)
+
+Au sein des mêmes annonces, les vues légendées de la carte du 63ᵉ et du 91ᵉ individualisent les chalets sous la neige et la cour du château.<br>
+[IF · 63ᵉ, chalets sous la neige](https://www.4gamer.net/games/396/G039655/20230118061/) · [IF · 91ᵉ, jardin du château et salles d’apparat](https://www.4gamer.net/games/396/G039655/20220901031/)
+
+**Incidence sur la carte**
+
+Distinguer le support de dialogue et l’image de terrain. Un retour dans un lieu déjà visité comme un réemploi graphique restent possibles. Tableau des correspondances dans le relevé visuel du jeu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D148
+
+### Forêt à cascade et laboratoire
+
+**Deux jeux** · [94ᵉ](../etages/094.md)
+
+Les parcours PSP et Vita distribuent une gorge et des secteurs boisés de part et d’autre de la progression.<br>
+[IM · 94ᵉ](https://saokouryaku.com/kouryaku/94sou.html) · [Guide HF · 94](https://hf.saokouryaku.com/kouryaku/kaisou/94sou.php)
+
+Une construction industrielle claire se dresse dans les bois. Des pièces métalliques et des cuves apparaissent sur les images de développement d’Integral Factor.<br>
+[IF · 94ᵉ, laboratoire au fond des bois](https://www.4gamer.net/games/396/G039655/20220921078/) · [Notice IF japonaise reprise · 94](https://mochiyuki39.com/saoif-floor94-addnews/)
+
+**Incidence sur la carte**
+
+La forêt est un motif commun. Aucun des itinéraires relevés sur console ne localise le laboratoire du jeu mobile.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D149
+
+### Les quatre images illustrent-elles Algade ?
+
+**Attribution par le titre de campagne** · [50ᵉ](../etages/050.md)
+
+Le texte des romans et l’animé documentent la ville marchande. L’épisode 5 montre des câbles et des commerces. Le jeu nomme aussi Algade comme point de départ.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [Notice IF japonaise reprise · 50](https://mochiyuki39.com/saoif-floor50-news/)
+
+Une campagne propose d’atteindre le 50ᵉ. Les images 005 à 008 montrent une rue avec câbles, des ruines, une salle ronde et des blocs en suspension.<br>
+[IF · 50ᵉ, quatre cadrages sans rattachement certain](https://www.4gamer.net/games/396/G039655/20210526079/)
+
+**Incidence sur la carte**
+
+La rue offre une ressemblance à examiner. Aucune des quatre images n’est assez précisément légendée pour figer un emplacement du 50ᵉ à partir de cette seule page.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

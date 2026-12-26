@@ -11,6 +11,8 @@ Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’
 
 ## Integral Factor
 
+Voir les [décors, mini-cartes et arrière-plans récurrents](integral-factor.md) pour distinguer les lieux attestés du décor des dialogues.
+
 La [page japonaise](https://sao-if.bn-ent.net/) et la [présentation Steam](https://store.steampowered.com/app/2371630/Sword_Art_Online_Integral_Factor/) situent le titre. Les entrées « Notice IF » renvoient à des reprises communautaires de communications en jeu. Les liens Bandai et Steam conduisent aux annonces de l’éditeur. Les mini-cartes du 1ᵉʳ ont été examinées séparément. Le [relevé de la communauté](https://doremiwonder.hatenablog.com/entry/2026/10/07/180000) sert de contrôle de périmètre et l’[atlas interactif](https://saoif.nayu.fun/map/) de piste de vérification. Les dates de publication des mises à jour ne sont pas les dates de l’histoire.
 
 | Étage | Lieu ou limite du relevé | Pièces |
@@ -73,7 +75,7 @@ La [page japonaise](https://sao-if.bn-ent.net/) et la [présentation Steam](http
 | [89ᵉ](../../etages/089.md) | La notice anglaise désigne une carte au titre ironique. Elle ne permet pas de confirmer la présence des sources ou des tours de Hollow Fragment. | [Inventaire IF](https://doremiwonder.hatenablog.com/entry/2026/10/07/180000) · [Notice IF anglaise reprise · 89](https://saoif.nayu.fun/news/4839) |
 | [91ᵉ](../../etages/091.md) | Le secteur de départ est le jardin ou la cour d’un château, 封竜の城庭. | [Notice IF japonaise reprise · 91](https://mochiyuki39.com/saoif-floor91-addnews/) |
 | [92ᵉ](../../etages/092.md) | Antiquum Castle est le repère de départ de la notice du 24 juin 2026 reproduite par le site communautaire. | [Notice 92 EN](https://saoif.nayu.fun/shop_information/detail/5287.html) |
-| [94ᵉ](../../etages/094.md) | Le départ porte le nom 禁忌の飼匣. Le secteur de donjon est associé à un enfermement. Sa géométrie demeure indéterminée. | [Notice IF japonaise reprise · 94](https://mochiyuki39.com/saoif-floor94-addnews/) · [Presse IF · 94](https://dengekionline.com/articles/150708/) |
+| [94ᵉ](../../etages/094.md) | Le départ porte le nom 禁忌の飼匣. Le secteur de donjon est associé à un enfermement. Les vues de développement précisent le laboratoire, le réseau complet reste à vérifier. | [Notice IF japonaise reprise · 94](https://mochiyuki39.com/saoif-floor94-addnews/) · [Presse IF · 94](https://dengekionline.com/articles/150708/) |
 | [96ᵉ](../../etages/096.md) | Une ménagerie, Lalitas Menagerie, sert de repère à ce donjon du chapitre 2. Les murs et galeries de Hollow Fragment restent indépendants. | [Inventaire IF](https://doremiwonder.hatenablog.com/entry/2026/10/07/180000) · [Notice IF anglaise reprise · 96](https://saoif.nayu.fun/news/4183) |
 | [99ᵉ](../../etages/099.md) | La zone de départ est une chaîne d’îles associée au souvenir, 追想の連島. La source ne fixe pas leurs distances. | [Notice IF japonaise reprise · 99](https://mochiyuki39.com/saoif-floor99-addnews/) · [Presse IF · 99](https://dengekionline.com/articles/153663/) |
 | [100ᵉ](../../etages/100.md) | Un jardin tourné vers le ciel, 天望の園, donne le nom de la zone d’arrivée. La fin de ce premier chapitre diffère du dénouement des deux premiers romans. | [Notice IF japonaise reprise · 100](https://mochiyuki39.com/saoif-floor100-addnews/) · [Bandai · 1651](https://sao-game.jp/news/detail.php?id=1651) · [Source IF · 100](https://sao-if.bn-ent.net/floor100/) |
