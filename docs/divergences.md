@@ -127,6 +127,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D126 · La rue principale d’Urbus suit-elle un axe nord-sud ou est-ouest ?](#d126) | 2 | Origine du parcours et terminologie |
 | [D127 · Le petit casino du sud donne-t-il le plan du Grand Casino ?](#d127) | 7 | Deux établissements et deux mondes |
 | [D128 · Les deux restaurants discrets d’Algade sont-ils le même local ?](#d128) | 50 | Ressemblance sans identité |
+| [D129 · Comment arrive-t-on au palais ?](#d129) | 100 | États et positions du regard |
+| [D130 · Peut-on déduire une distance des deux courses vers la prison ?](#d130) | 40 | Bornes de parcours différentes |
+| [D131 · Le pont et le canal font-ils partie du jardin décrit par le roman ?](#d131) | 100 | Convergence partielle entre médias |
+| [D132 · Quel environnement précède le palais du Rubis ?](#d132) | 99 | Parcours de jeux |
+| [D133 · Faut-il prévoir des appareils électriques à Selmburg ?](#d133) | 61 | Précision de traduction |
 
 ## D01
 
@@ -512,8 +517,8 @@ Distinguer front, retour et ville de l’incident. Rien ne place pour l’instan
 
 **Registre de langue** · [61ᵉ](../etages/061.md)
 
-La description suivie du tome 1, §703–708, place l’île et le château dans un lac occupant la majeure partie de l’étage. Une vue depuis le dallage d’une autre rive montre l’eau devant les toits à 07:05 de l’épisode 8.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+Le fascicule 17 de SAO 1 donne presque toute la surface au lac. Aux §703–708 du témoin français, l’île porte le château. Une vue depuis le dallage d’une autre rive montre l’eau devant les toits à 07:05 de l’épisode 8.<br>
+[SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
 
 Dans une conversation sur la pêche, §2080, le raccourci verbal réduit le plateau au lac. Un surnom du tome 4, §691, insiste sur les insectes.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires)
@@ -962,8 +967,8 @@ La colline a désormais un nom attesté dans la série. Le garder distinct de ce
 
 **Transcription et traduction** · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
 
-Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg. SAO 1 en japonais, fascicules 32 et 50, et SAO 8, section 4, donnent aussi グランザム pour la ville de fer du 55ᵉ.<br>
-[SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [SAO 1 · fascicule 50 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/050) · [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg. SAO 1 en japonais donne セルムブルグ au fascicule 17. Les fascicules 32 et 50 et SAO 8, section 4, donnent aussi グランザム pour la ville de fer du 55ᵉ.<br>
+[SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [SAO 1 · fascicule 50 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/050) · [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. V5 p. 102 et 134 reprend ces noms. Grandum revient en anglais en F9 p. 161–162. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](sources/dengeki.md#sp1)
@@ -1880,8 +1885,8 @@ Retenir le 39ᵉ pour le repérage. Ne rien reporter sur le 29ᵉ. La différenc
 
 **Même thème et lieux distincts** · [40ᵉ](../etages/040.md)
 
-À Jaileum, les remparts atteignent au moins 20 m. Il reste des cellules réaménagées, une place de transfert et une porte occidentale.<br>
-[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Index SAOP · 40](https://w.atwiki.jp/saop/pages/407.html)
+À Jaileum, les remparts atteignent au moins 20 m. Il reste des cellules réaménagées, une place de transfert et une porte occidentale. Le retour sur le serveur décrit les rues entre l’arrivée et la place de cette porte.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Index SAOP · 40](https://w.atwiki.jp/saop/pages/407.html) · [Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
 
 Au-delà de la porte, une deuxième prison en ruine contient une cour d’environ 20 × 30 m. La tour de passage du plateau possède de son côté au moins 23 niveaux explorés.<br>
 [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
@@ -2078,8 +2083,8 @@ Retenir provisoirement le diamètre du roman principal. À valeurs centrales, 50
 
 **Matériaux et cadrages** · [22ᵉ](../etages/022.md)
 
-Sugary Days en traduction donne un portail en rondins polis, une clôture d’environ 1,50 m, un sol de pierre sous les pas à la sortie du portail et un café de plein air dans un coin de la place.<br>
-[Sugary Days · 1 à 5 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 6 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 9 EN](https://www.kadokawa.co.jp/product/322606000124/)
+Le banc au bord de la place et la vue de la sous-face du 23ᵉ sont attestés dans le texte japonais de SAO 1. Sugary Days en traduction donne un portail en rondins polis, une clôture d’environ 1,50 m, un sol de pierre sous les pas à la sortie du portail et un café de plein air dans un coin de la place.<br>
+[SAO 1 · fascicule 49 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/049) · [Sugary Days · 1 à 5 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 6 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 9 EN](https://www.kadokawa.co.jp/product/322606000124/)
 
 L’épisode 13 montre la place depuis l’herbe à 09:35–09:42. Un grand cadre en bois est au loin. Les montants voisins du panneau sont à section carrée et ont un aspect de pierre. L’herbe reste visible jusqu’aux clôtures.<br>
 [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
@@ -2267,6 +2272,96 @@ Le prologue de Gourmet Seekers donne le nom 安達食堂, deux vantaux et une vi
 **Incidence sur la carte**
 
 Le quartier et le caractère discret ne suffisent pas pour fusionner les lieux. Éviter d’attribuer l’enseigne et la porte du dérivé à la petite salle du récit de Kawahara.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D129
+
+### Comment arrive-t-on au palais ?
+
+**États et positions du regard** · [100ᵉ](../etages/100.md)
+
+Le premier roman et la série montrent l’enveloppe depuis le dehors. La flèche et les corps latéraux se voient sans révéler le sol de l’accès.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+Le retour sur le serveur distingue une descente directe dans le palais lors de la visite antérieure et un nouvel accès au jardin à pied. Le portail du plateau est situé au bord sud en traduction.<br>
+[Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html) · [Ordinal Scale · édition JP](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+**Incidence sur la carte**
+
+Distinguer vue extérieure, entrée verticale et trajet par le jardin. Ne pas ouvrir un trou dans la toiture ni orienter la porte principale au sud sans preuve.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D130
+
+### Peut-on déduire une distance des deux courses vers la prison ?
+
+**Bornes de parcours différentes** · [40ᵉ](../etages/040.md)
+
+Hopeful Chant évoque environ huit minutes depuis la sortie de la ville jusqu’à la partie centrale des ruines, avec interruptions.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+
+Cordial Chords situe le site au bord ouest. La mention de quinze minutes précède l’arrivée à la herse et intervient une fois le trajet dans le donjon engagé.<br>
+[Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+**Incidence sur la carte**
+
+Comparer les lieux. Les points de départ, les arrêts et les allures ne définissent pas le même intervalle. Ni moyenne ni conversion en mètres.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D131
+
+### Le pont et le canal font-ils partie du jardin décrit par le roman ?
+
+**Convergence partielle entre médias** · [100ᵉ](../etages/100.md)
+
+La traduction de Cordial Chords décrit un axe de pierre blanche entre des parterres et le palais rouge. Le photogramme du film renseigne surtout la salle courbe à stèle.<br>
+[Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html) · [Ordinal Scale · vue intérieure](https://fancaps.net/movies/Image.php?imageid=2914729) · [Ordinal Scale · édition JP](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+Les vues du jeu montrent aussi des parterres et une stèle dans la salle. Un pont bombé, un canal et des pavillons à coupole enrichissent le trajet extérieur du jeu.<br>
+[IF · palais du 100ᵉ](https://www.4gamer.net/games/396/G039655/20221107013/)
+
+**Incidence sur la carte**
+
+Conserver pont et canal comme proposition propre à Integral Factor. Une ressemblance peut venir de la reprise du décor du film. Elle ne vaut pas deux témoignages indépendants sur SAO 1.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D132
+
+### Quel environnement précède le palais du Rubis ?
+
+**Parcours de jeux** · [99ᵉ](../etages/099.md)
+
+Hollow Fragment décrit un court enchaînement depuis la ville vers la cour du Rubis puis le seuil. Le trajet ne renseigne guère sur les alentours.<br>
+[Guide HF · 99](https://hf.saokouryaku.com/kouryaku/kaisou/99sou.php) · [Guide HF · 100](https://hf.saokouryaku.com/kouryaku/kaisou/100sou.php)
+
+Integral Factor met en scène un archipel de plateformes suspendues, des cascades et des marches lumineuses à des hauteurs variées.<br>
+[Notice IF japonaise reprise · 99](https://mochiyuki39.com/saoif-floor99-addnews/) · [IF · archipel du 99ᵉ](https://www.4gamer.net/games/396/G039655/20221013117/)
+
+**Incidence sur la carte**
+
+Conserver deux documents de jeu. Aucun ne donne la topographie du 99ᵉ du premier SAO.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D133
+
+### Faut-il prévoir des appareils électriques à Selmburg ?
+
+**Précision de traduction** · [61ᵉ](../etages/061.md)
+
+Le fascicule 18 de SAO 1 donne 薪オーブン pour le très grand four à bois et 料理道具 pour les ustensiles voisins. L’interface de réglage se superpose au four lui-même.<br>
+[SAO 1 · fascicule 18 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/018)
+
+Le français emploie électroménager au §745 et en V5 p. 55. L’anglais emploie appliances en F1 p. 88. La mention du bois disparaît de ces phrases traduites.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Retenir le four à bois et des ustensiles. L’interface ne renseigne ni sur une prise électrique ni sur un type de conduit de fumée. Aucun appareil supplémentaire n’est imposé.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

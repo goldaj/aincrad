@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Repères de taille](echelles.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md)
 
-Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Le dossier du 98ᵉ illustre séparément un cas propre au jeu.
+Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Les schémas des étages 76, 98 et 99 sont entièrement réservés aux jeux vidéo.
 
 **Plans orientés** · [4ᵉ, défilés](004.md) · [7ᵉ, routes](007.md) · [8ᵉ, ponts](008.md). Les [positions relevées](positions.md) utilisent les planches japonaises comme repère, sans les confondre avec des distances au sol.
 
@@ -41,6 +41,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [74ᵉ · De la ville à la salle bleue](074.md) | La demi-heure de traversée boisée ne mesure ni le diamètre du plateau ni la longueur du chemin bleu. L’orientation géographique reste à contrôler. |
 | [75ᵉ · L’arène et le labyrinthe](075.md) | Deux volumes séparés. Le dôme est la salle de la tour du 75ᵉ, malgré sa place dans le dénouement du récit. |
 | [98ᵉ · Trois tours dans Hollow Fragment](098.md) | Aucun point de connaissance de l’étage du SAO d’origine n’est accordé à cette configuration ludique. |
+| [99ᵉ · Deux approches du sommet dans les jeux](099.md) | Le premier SAO n’établit aucun parcours correspondant sur ce plateau. Les deux ensembles sont laissés indépendants. |
 | [100ᵉ · Lire le sommet depuis l’extérieur](100.md) | Le point d’observation extérieur du dernier chapitre ne fait pas partie du palais. La matière des salles et la coupe de l’étage sont inconnues. |
 
 ## Lire les documents visuels

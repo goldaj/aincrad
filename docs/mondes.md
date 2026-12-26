@@ -13,8 +13,9 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 | [Alternative et anthologies](sources/alternative.md) | Distinguer une scène située dans SAO, un journal attribué à ce monde, une visite dans ALO et une version hypothétique | Comparaison hors notes. Les noms identiques aident à chercher un passage. La géométrie des lieux et les meubles ne se transmettent pas automatiquement. |
 | Bêta de SAO | Emplacement antérieur au lancement | Variante datée, dont la permanence doit être prouvée. |
 | Nouvel Aincrad d’ALfheim Online (ALO) | Retour au chalet, réouvertures, topographie de cette version | Registre séparé. Le numéro identique ne garantit aucune superposition. |
+| [Cordial Chords](sources/cordial-chords.md) | Connexion ultérieure au serveur du premier SAO. La version consultée est une traduction. | Documenter séparément les continuités possibles. Un retour ne prouve pas l’identité de chaque état du décor. |
 | *Ordinal Scale*, reconstitutions et événements | Interprétation localisée d’un lieu ou d’un seuil | Comparaison à sa date. La salle représentée ne donne pas les limites d’un plateau initial. |
-| *Integral Factor*, *Hollow Fragment*, *Echoes of Aincrad* et autres jeux vidéo | Carte propre au titre, noms de régions, ordre des parcours | Dossiers parallèles. Aucune conversion automatique en terrain de SAO. |
+| *Infinity Moment*, *Hollow Fragment*, *Integral Factor*, *Echoes of Aincrad* et autres jeux vidéo | Carte propre au titre, noms de régions, ordre des parcours | Dossiers parallèles. Aucune conversion automatique en terrain de SAO. |
 | ALfheim hors du château, GGO, Underworld, mondes ultérieurs | Éventuel témoignage explicite visant le premier SAO | Les terrains eux-mêmes sont exclus des fiches de lieux et des deux notes. |
 
 ### Contrôle d’un passage ou d’un visuel

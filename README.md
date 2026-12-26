@@ -17,10 +17,10 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 38 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 62 avec 0 % dans cette grille. |
 | 23 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [39ᵉ](etages/039.md) · [40ᵉ](etages/040.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [72ᵉ](etages/072.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 23 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 639 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
-| 34 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
+| 655 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 35 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
 | 25 épisodes de la saison 1 | [Index des plans](docs/visuel/README.md), [43 cartouches japonais](docs/visuel/cartouches.md) et [65 plans du nuancier](docs/visuel/nuancier.md). Contrôle des changements de monde et des souvenirs. |
-| 128 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 133 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les treize exemplaires transmis. Voir en particulier [la ferme et la traversée d’Aria](docs/sources/aria.md) et [les souvenirs des tomes 9 et 10](docs/sources/scans.md). Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -203,7 +203,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [096](etages/096.md) | Aucun | Hollow Fragment mentionne des verrous et une salle des épées. Integral Factor fournit un nom de ménagerie. | 0 % | 20 % | [Écarts](etages/096.md#points-à-arbitrer) |
 | [097](etages/097.md) | Aucun | Hollow Fragment décrit des corridors et des volumes funéraires à plusieurs niveaux. | 0 % | 20 % | — |
 | [098](etages/098.md) | Aucun | Dans Hollow Fragment, une voie dessert deux tours latérales et un passage central entre elles. | 0 % | 20 % | [Plan](docs/cartes/098.md) |
-| [099](etages/099.md) | Aucun | Une ville et sa cour précèdent le seuil dans Hollow Fragment. Integral Factor propose une chaîne d’îles. | 0 % | 20 % | [Écarts](etages/099.md#points-à-arbitrer) |
+| [099](etages/099.md) | Aucun | Dans Hollow Fragment, l’approche du palais passe par une ville et une cour. Dans Integral Factor, des marches lumineuses et des cascades relient visuellement des îles flottantes. La géographie du roman reste ouverte. | 0 % | 20 % | [Plan](docs/cartes/099.md) · [Écarts](etages/099.md#points-à-arbitrer) |
 | [100](etages/100.md) | SAO · roman et animé | Une haute flèche et deux tours plus basses couronnent un volume circulaire percé d’arcades. Le survol du roman donne à voir une surface verte aux abords du palais. | 35 % | 70 % | [Plan](docs/cartes/100.md) · [Écarts](etages/100.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)

@@ -30,3 +30,7 @@ Le [site japonais d’Ordinal Scale](https://sao-movie.net/sp/theater/novelty.ht
 ### Renvois japonais et limites
 
 Les entrées de lecteurs [ギルトシュタイン](https://w.atwiki.jp/saop/pages/338.html), [ノルフレト](https://w.atwiki.jp/saop/pages/350.html) et [ジェイレウム](https://w.atwiki.jp/saop/pages/407.html) ont servi à rapprocher les noms. Une autre transcription latine ne suffit pas à créer un second bourg. Le 39ᵉ dispose désormais de plusieurs parcours et milieux en plus du logement mentionné dans SAO 1. Le 40ᵉ reste sans indication exploitable sur son eau ou sa végétation malgré des volumes mieux contraints.
+
+## Nouvelle connexion au serveur
+
+[Cordial Chords, partie 6](cordial-chords.md) fournit le raccord entre les deux places, le bord ouest et la herse dans une visite ultérieure. Le parcours et la durée sont comparés en [D130](../divergences.md#d130).
