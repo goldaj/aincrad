@@ -1,0 +1,42 @@
+# Reconnaître l’Aincrad du premier SAO
+
+[Atlas](../README.md) · [Barème](methode.md) · [Registre des différences](divergences.md) · [Index des images](cartes/README.md)
+
+La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent plateaux du château de la version commerciale du premier SAO, depuis le lancement jusqu’à sa destruction. Une scène du château remémorée plus tard peut éclairer cet espace. Le décor qui entoure la personne au moment du souvenir appartient à son présent.
+
+## Règles d’attribution
+
+| Contexte | Ce qu’on peut en conserver | Traitement dans l’atlas |
+|---|---|---|
+| SAO initial, romans et *Progressive* | Description explicite du terrain, vue depuis un autre plateau, trajet, souvenirs localisés de la même époque | Relevé principal. Un nom ou une date seuls ne valent pas une carte. |
+| Adaptation d’une scène du premier SAO | Formes, matériaux et ambiance visibles au moment de la scène | Version identifiée, divergences conservées. Il faut relier la scène à son étage. |
+| Bêta de SAO | Emplacement antérieur au lancement | Variante datée, dont la permanence doit être prouvée. |
+| Nouvel Aincrad d’ALfheim Online (ALO) | Retour au chalet, réouvertures, topographie de cette version | Registre séparé. Le numéro identique ne garantit aucune superposition. |
+| *Ordinal Scale*, reconstitutions et événements | Interprétation localisée d’un lieu ou d’un seuil | Comparaison à sa date. La salle représentée ne donne pas les limites d’un plateau initial. |
+| *Integral Factor*, *Hollow Fragment*, *Echoes of Aincrad* et autres jeux vidéo | Carte propre au titre, noms de régions, ordre des parcours | Dossiers parallèles. Aucune conversion automatique en terrain de SAO. |
+| ALfheim hors du château, GGO, Underworld, mondes ultérieurs | Éventuel témoignage explicite visant le premier SAO | Les terrains eux-mêmes sont exclus des fiches de lieux et des deux notes. |
+
+### Contrôle d’un passage ou d’un visuel
+
+1. Noter le support, son édition, sa langue, le chapitre ou la vue et la période de l’action. Lire les noms **sur** le document. Vérifier si une carte est un plan, une coupe ou une vue oblique.
+2. Trouver le lien entre le lieu et l’ancien château. Une narration rétrospective se découpe au changement d’époque. Une ville d’ALO citée dans le même paragraphe qu’un souvenir de SAO reste distincte.
+3. Déterminer ce que numérote le texte. Un niveau de tour, une salle ou un indice de difficulté ne désignent pas forcément un plateau. Une vue du plafond ne donne pas le plan du plateau supérieur.
+4. Si l’affectation n’est pas résolue, garder une piste identifiée. Conserver l’original japonais et la traduction contradictoire côte à côte. Vérifier séparément la langue du document, le caractère officiel et le monde décrit.
+5. Pour chaque domaine noté, pouvoir revenir à un constat portant sur l’Aincrad d’origine. Un thème emprunté à un autre jeu réclamerait un choix artistique explicite ultérieur.
+
+## Exclusions vérifiables
+
+| Cas rencontré | Vérification | Décision |
+|---|---|---|
+| Résultat de recherche d’images pour le 1ᵉʳ étage | Sur la [carte examinée](https://allaboutswordartonline.weebly.com/overview.html) figurent Rulid, Zakkaria et Centoria. L’[entretien japonais de Dengeki avec Kawahara et l’équipe du jeu](https://dengekionline.com/articles/31563/) situe ルーリッド村 et ザッカリア dans le contexte de l’Underworld et distingue cette simulation de civilisation des jeux. Voir aussi les [épisodes 1](https://sao-alicization.net/1st/story/?id=ep1) et [7](https://sao-alicization.net/1st/story/?id=ep7) d’*Alicization*. | **Carte rejetée**. Aucun site, trajet, cap, distance, relief, code de couleur ou indice de confiance transféré. Le rapprochement avec le premier étage venait de la recherche. |
+| [Épisode 20 d’Alicization](https://sao-alicization.net/1st/story/?id=ep20) | L’étage numéroté appartient à la cathédrale de ce monde. | Aucune information sur le 90ᵉ plateau du château. |
+| [Épisode 18 de SAO II](https://www.swordart-online.net/mothers/story/?id=ep18) et suite | Le bloc 21–30 s’ouvre dans le Nouvel Aincrad. Le retour au 22ᵉ concerne le chalet à cette date. | Le plan initial s’établit par les [romans et la vue du 22ᵉ](../etages/022.md). La réouverture ne donne pas dix cartes de SAO. |
+| [Le sous-sol du premier plateau](../etages/001.md) | La comparaison à une difficulté de niveau 60 concerne les profondeurs sous la Cité du Départ. | Aucun couloir attribué au 60ᵉ. |
+| [La salle du 75ᵉ](../etages/075.md) et [le palais du 100ᵉ](../etages/100.md) | Fin de la partie, sommet architectural et point de vue extérieur ont des positions distinctes. | Aucun déplacement de la salle finale au sommet. |
+| [Les trois tours du 98ᵉ](cartes/098.md) | Le guide décrit une branche d’un parcours de *Hollow Fragment*. | Schéma réservé au jeu. Aucun point de connaissance pour le plateau d’origine. |
+
+## Lecture des données
+
+Dans le [relevé des observations](../donnees/observations.csv), filtrer sur `perimetre` avant tout rapprochement par numéro. La colonne `usage` distingue les descriptions, les indices à confirmer, les références sans paysage et les versions à comparer. Chaque étage peut avoir plusieurs entrées incompatibles. Le rapprochement sur le seul numéro d’étage donnerait une carte composite sans source.
+
+Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des dix fichiers](lectures.md).

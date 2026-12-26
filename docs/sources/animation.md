@@ -1,0 +1,76 @@
+# Animation · guide des épisodes et des images
+
+[Catalogue](README.md) · [Atlas](../../README.md) · [Cartes](../cartes/README.md)
+
+Les pages officielles japonaises ont été examinées pour situer les récits. Le relevé du premier arc comprend aussi les **84 images de galerie** des quatorze épisodes, numérotées à partir de 1 dans l’ordre des six vignettes du site américain. Les plans utiles sont décrits par scène. Il ne s’agit pas d’un visionnage intégral et aucun minutage n’est inventé.
+
+## Saison 1 · Aincrad
+
+| Épisode | Galerie | Relevé ou limite |
+|---|---|---|
+| [01 · 剣の世界](https://www.swordart-online.net/aincrad/story/?id=ep01) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=01) | 1ᵉʳ. Ruelle étroite, arcades et place. Le motif d’annonce est temporaire. |
+| [02 · ビーター](https://www.swordart-online.net/aincrad/story/?id=ep02) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=02) | 1ᵉʳ. Lieux de rassemblement de Tolbana, gradins et fontaine. |
+| [03 · 赤鼻のトナカイ](https://www.swordart-online.net/aincrad/story/?id=ep03) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=03) | Noël et parcours du groupe. Attribution de la plaine à vérifier, voir [D17](../divergences.md#d17). |
+| [04 · 黒の剣士](https://www.swordart-online.net/aincrad/story/?id=ep04) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=04) | 35ᵉ et 47ᵉ. Canopée, clairière et variations de lumière. Le cap vient du texte. |
+| [05 · 圏内事件](https://www.swordart-online.net/aincrad/story/?id=ep05) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=05) | Front au 59ᵉ. Séparer les retours au 56ᵉ et l’incident au 57ᵉ. |
+| [06 · 幻の復讐者](https://www.swordart-online.net/aincrad/story/?id=ep06) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=06) | Toitures de fin de jour, puis arbre et brume. L’affectation du dernier site au 19ᵉ est indirecte. |
+| [07 · 心の温度](https://www.swordart-online.net/aincrad/story/?id=ep07) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=07) | Atelier du 48ᵉ et neige du 55ᵉ. Attribution par le récit. |
+| [08 · 黒と白の剣舞](https://www.swordart-online.net/aincrad/story/?id=ep08) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=08) | Approche du 74ᵉ et intérieurs du 61ᵉ. |
+| [09 · 青眼の悪魔](https://www.swordart-online.net/aincrad/story/?id=ep09) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=09) | Salle et seuil de la tour au 74ᵉ. |
+| [10 · 紅の殺意](https://www.swordart-online.net/aincrad/story/?id=ep10) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=10) | Arène de Collinia et passage par le 55ᵉ. Ne pas fusionner les lieux. |
+| [11 · 朝露の少女](https://www.swordart-online.net/aincrad/story/?id=ep11) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=11) | 22ᵉ. Rondins, baies, lac, conifères. |
+| [12 · ユイの心](https://www.swordart-online.net/aincrad/story/?id=ep12) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=12) | 1ᵉʳ. Église et secteur souterrain du palais. |
+| [13 · 奈落の淵](https://www.swordart-online.net/aincrad/story/?id=ep13) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=13) | 22ᵉ puis fin de progression. Vues du lac aux images 1 à 5. |
+| [14 · 世界の終焉](https://www.swordart-online.net/aincrad/story/?id=ep14) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=14) | 75ᵉ et vue extérieure. Ne pas affecter la plate-forme d’observation au 100ᵉ. |
+
+## Références après le premier arc
+
+Les numéros ci-dessous suivent chaque série sur le site japonais, avec les récapitulatifs en demi-numéro. Les scènes de l’Underworld doivent être écartées lorsqu’une recherche par chiffre retrouve un étage de la Cathédrale centrale. Les retours d’ALO sont conservés sans supposer la stabilité de la carte.
+
+### Fairy Dance
+
+Retour sur la fin d’Aincrad. Le décor de l’Arbre-Monde appartient à ALfheim.
+
+[15 · 帰還](https://www.swordart-online.net/fairy/story/?id=ep15) · [16 · 妖精たちの国](https://www.swordart-online.net/fairy/story/?id=ep16) · [17 · 囚われの女王](https://www.swordart-online.net/fairy/story/?id=ep17) · [18 · 世界樹へ](https://www.swordart-online.net/fairy/story/?id=ep18) · [19 · ルグルー回廊](https://www.swordart-online.net/fairy/story/?id=ep19) · [20 · 猛炎の将](https://www.swordart-online.net/fairy/story/?id=ep20) · [21 · アルヴヘイムの真実](https://www.swordart-online.net/fairy/story/?id=ep21) · [22 · グランド・クエスト](https://www.swordart-online.net/fairy/story/?id=ep22) · [23 · 絆](https://www.swordart-online.net/fairy/story/?id=ep23) · [24 · 鍍金（メッキ）の勇者](https://www.swordart-online.net/fairy/story/?id=ep24) · [25 · 世界の種子](https://www.swordart-online.net/fairy/story/?id=ep25)
+
+### Phantom Bullet
+
+L’épisode 14.5 est une fiche récapitulative sans description localisable. Les indices en contexte de SAO proviennent aussi du tome 5 transmis.
+
+[01 · 銃の世界](https://www.swordart-online.net/phantom/story/?id=ep01) · [02 · 氷の狙撃手](https://www.swordart-online.net/phantom/story/?id=ep02) · [03 · 鮮血の記憶](https://www.swordart-online.net/phantom/story/?id=ep03) · [04 · GGO](https://www.swordart-online.net/phantom/story/?id=ep04) · [05 · 銃と剣](https://www.swordart-online.net/phantom/story/?id=ep05) · [06 · 曠野の決闘](https://www.swordart-online.net/phantom/story/?id=ep06) · [07 · 紅の記憶](https://www.swordart-online.net/phantom/story/?id=ep07) · [08 · バレット・オブ・バレッツ](https://www.swordart-online.net/phantom/story/?id=ep08) · [09 · デス・ガン](https://www.swordart-online.net/phantom/story/?id=ep09) · [10 · 死の追撃者](https://www.swordart-online.net/phantom/story/?id=ep10) · [11 · 強さの意味](https://www.swordart-online.net/phantom/story/?id=ep11) · [12 · 幻の銃弾](https://www.swordart-online.net/phantom/story/?id=ep12) · [13 · ファントム・バレット](https://www.swordart-online.net/phantom/story/?id=ep13) · [14 · 小さな一歩](https://www.swordart-online.net/phantom/story/?id=ep14) · [14.5 · Debriefing](https://www.swordart-online.net/phantom/story/?id=ep14.5)
+
+### Calibur
+
+Les paysages de l’arc ne sont pas rattachés par défaut à des plateaux du château.
+
+[15 · 湖の女王](https://www.swordart-online.net/calibur/story/?id=ep15) · [16 · 巨人の王](https://www.swordart-online.net/calibur/story/?id=ep16) · [17 · エクスキャリバー](https://www.swordart-online.net/calibur/story/?id=ep17)
+
+### Mother’s Rosario
+
+Épisode 18, ouverture du groupe 21–30 et retour au chalet. Épisode 19, rencontre dans le secteur du 24ᵉ. Épisode 21, 27ᵉ du Nouvel Aincrad.
+
+[18 · 森の家](https://www.swordart-online.net/mothers/story/?id=ep18) · [19 · 絶剣](https://www.swordart-online.net/mothers/story/?id=ep19) · [20 · スリーピング・ナイツ](https://www.swordart-online.net/mothers/story/?id=ep20) · [21 · 剣士の碑](https://www.swordart-online.net/mothers/story/?id=ep21) · [22 · 旅路の果て](https://www.swordart-online.net/mothers/story/?id=ep22) · [23 · 夢の始まり](https://www.swordart-online.net/mothers/story/?id=ep23) · [24 · マザーズ・ロザリオ](https://www.swordart-online.net/mothers/story/?id=ep24)
+
+Galeries américaines. Les vues des épisodes 18 à 21 et 24 ont été examinées. Pour 22 et 23, le relevé se limite à la page d’épisode.
+
+[S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18) · [S2 · galerie 19](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=19) · [S2 · galerie 20](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=20) · [S2 · galerie 21](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=21) · [S2 · galerie 22](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=22) · [S2 · galerie 23](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=23) · [S2 · galerie 24](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=24)
+
+### Alicization
+
+Au 20, le 90ᵉ est celui d’un autre édifice. L’allusion mémorielle d’Aincrad au 21 ne suffit pas à relocaliser la tour.
+
+[1 · アンダーワールド](https://sao-alicization.net/1st/story/?id=ep1) · [2 · 悪魔の樹](https://sao-alicization.net/1st/story/?id=ep2) · [3 · 果ての山脈](https://sao-alicization.net/1st/story/?id=ep3) · [4 · 旅立ち](https://sao-alicization.net/1st/story/?id=ep4) · [5 · オーシャン・タートル](https://sao-alicization.net/1st/story/?id=ep5) · [6 · アリシゼーション計画](https://sao-alicization.net/1st/story/?id=ep6) · [7 · 剣の学び舎](https://sao-alicization.net/1st/story/?id=ep7) · [8 · 剣士の矜持](https://sao-alicization.net/1st/story/?id=ep8) · [9 · 貴族の責務](https://sao-alicization.net/1st/story/?id=ep9) · [10 · 禁忌目録](https://sao-alicization.net/1st/story/?id=ep10) · [11 · セントラル・カセドラル](https://sao-alicization.net/1st/story/?id=ep11) · [12 · 図書室の賢者](https://sao-alicization.net/1st/story/?id=ep12) · [13 · 支配者と調停者](https://sao-alicization.net/1st/story/?id=ep13) · [14 · 紅蓮の騎士](https://sao-alicization.net/1st/story/?id=ep14) · [15 · 烈日の騎士](https://sao-alicization.net/1st/story/?id=ep15) · [16 · 金木犀の騎士](https://sao-alicization.net/1st/story/?id=ep16) · [17 · 休戦協定](https://sao-alicization.net/1st/story/?id=ep17) · [18 · 伝説の英雄](https://sao-alicization.net/1st/story/?id=ep18) · [18.5 · リコレクション](https://sao-alicization.net/1st/story/?id=ep18.5) · [19 · 右目の封印](https://sao-alicization.net/1st/story/?id=ep19) · [20 · シンセサイズ](https://sao-alicization.net/1st/story/?id=ep20) · [21 · 三十二番目の騎士](https://sao-alicization.net/1st/story/?id=ep21) · [22 · 剣の巨人](https://sao-alicization.net/1st/story/?id=ep22) · [23 · アドミニストレータ](https://sao-alicization.net/1st/story/?id=ep23) · [24 · ぼくの英雄](https://sao-alicization.net/1st/story/?id=ep24)
+
+### War of Underworld
+
+Le retour mémoriel du 19 ne constitue pas un nouveau plan du SAO initial.
+
+[01 · 北の地にて](https://sao-alicization.net/story/?id=ep01) · [02 · 襲撃](https://sao-alicization.net/story/?id=ep02) · [03 · 最終負荷実験](https://sao-alicization.net/story/?id=ep03) · [04 · ダークテリトリー](https://sao-alicization.net/story/?id=ep04) · [05 · 開戦前夜](https://sao-alicization.net/story/?id=ep05) · [06 · 騎士たちの戦い](https://sao-alicization.net/story/?id=ep06) · [07 · 失格者の烙印](https://sao-alicization.net/story/?id=ep07) · [08 · 血と命](https://sao-alicization.net/story/?id=ep08) · [09 · 剣と拳](https://sao-alicization.net/story/?id=ep09) · [10 · 創世神ステイシア](https://sao-alicization.net/story/?id=ep10) · [11 · 非情の選択](https://sao-alicization.net/story/?id=ep11) · [12 · 一筋の光](https://sao-alicization.net/story/?id=ep12) · [12.5 · レミニセンス](https://sao-alicization.net/story/?id=ep12.5) · [13 · アンダーワールド大戦](https://sao-alicization.net/story/?id=13) · [14 · 無限の果て](https://sao-alicization.net/story/?id=14) · [15 · 扇動](https://sao-alicization.net/story/?id=15) · [16 · コード871](https://sao-alicization.net/story/?id=16) · [17 · 悪魔の子](https://sao-alicization.net/story/?id=17) · [18 · 記憶](https://sao-alicization.net/story/?id=18) · [19 · 覚醒](https://sao-alicization.net/story/?id=19) · [20 · 夜空の剣](https://sao-alicization.net/story/?id=20) · [21 · 時の彼方](https://sao-alicization.net/story/?id=21) · [22 · アリス](https://sao-alicization.net/story/?id=22) · [23 · ニューワールド](https://sao-alicization.net/story/?id=23)
+
+## Films et autres formats
+
+- [Extra Edition](https://www.swordart-online.net/extra/) reprend le contexte de la série. L’activité sous-marine de la présentation relève d’ALO.
+- [Aria of a Starless Night](https://sao-p.net/aria/story-character/story/) · [Scherzo of Deep Night](https://sao-p.net/intro-character/story/) · [Livret Memorable Song](https://sao-p.net/aria/bddvd/) · [Livret Curable Pain](https://sao-p.net/bddvd/). Les notices des bonus sont distinctes du visionnage des films.
+- [Ordinal Scale](https://sao-movie.net/story/story.html) · [A-1 Pictures](https://a1p.jp/works/sao-os/) · [Hopeful Chant](https://sao-movie.net/sp/theater/novelty.html) · [Manga 5](https://store.kadokawa.co.jp/shop/g/g321910000466/). Les lieux rappelés et leur éventuelle reconstitution sont distingués du château initial.
+- [Integral Domain](https://www.swordart-online.net/integral/) est annoncé sur le portail japonais. La présentation examinée ne donne aucune nouvelle carte des étages.
+- [Crédits de la série](https://www.swordart-online.net/aincrad/staff/) · [Fiche A-1 Pictures](https://a1p.jp/works/sao/). Les noms de direction artistique et de conception des décors permettent de retrouver les dossiers de production.

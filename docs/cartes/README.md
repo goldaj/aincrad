@@ -1,0 +1,47 @@
+# Cartes, coupes et vues du château
+
+[Atlas](../../README.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md)
+
+Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Le dossier du 98ᵉ illustre séparément un cas propre au jeu.
+
+| Schéma à ouvrir | Limite principale |
+|---|---|
+| [1ᵉʳ · La traversée du premier plateau](001.md) | Le texte confirme l’orientation des secteurs, la tour au nord et l’enceinte méridionale. Les deux branches ne constituent pas deux chemins routiers prouvés jusqu’à Tolbana. Le relief intermédiaire demeure ouvert. |
+| [2ᵉ · De la falaise à la savane](002.md) | La coupe de la falaise et le plan de la ville sont distincts. Aucune donnée n’impose que la source soit située sur la mesa d’Urbus. |
+| [3ᵉ · La forêt au sud de la crête](003.md) | Deux franchissements distincts au sud et à l’ouest de la ville ressortent de la planche. La tour ne figure pas sur la portion de terrain représentée. Ne pas la coller derrière le village. |
+| [4ᵉ · Canaux, caldeira et lacs fortifiés](004.md) | Le plan et la coupe hydrologique sont deux problèmes différents. Le diamètre annoncé de la caldeira, environ 300 m dans la légende traduite, ne mesure pas tout le réseau. |
+| [5ᵉ · Coupe à travers les ruines](005.md) | La coupe ne donne aucun azimut pour la ville en contrebas ni aucune longueur de tunnel. La position de la tour sur la droite du document ne signifie pas « à l’est ». |
+| [7ᵉ · Du départ oriental au labyrinthe occidental](007.md) | L’emplacement relatif du cours d’eau est lisible. Ses profondeurs, les distances et la liaison précise de chaque village à l’entrée de la tour ne sont pas cotés. |
+| [8ᵉ · Un anneau d’eau autour du domaine intérieur](008.md) | Le tracé du bord et de la rive peut être schématisé. Le nombre d’arbres, les dimensions du palais et la couverture intégrale du sol sont inconnus. |
+| [22ᵉ · Les deux rives et le site du chalet](022.md) | Les 2 km ne relient pas le chalet à Coral. Le temps de marche vers le portail et la marche depuis la maison ont des destinations distinctes. |
+| [35ᵉ · Le village et la forêt à connexions variables](035.md) | Le schéma ne fixe pas de liaison permanente entre deux cases. La durée d’une minute vaut pour le changement des connexions. |
+| [47ᵉ · Le chemin de la colline](047.md) | Ne pas inverser tout le plateau. L’ordre arche, collines, pont et montée reste exploitable, même si la position exacte de la porte reste à contrôler. |
+| [48ᵉ · Le quartier de la forge](048.md) | La rive du canal de la forge n’est pas nécessairement celle de la place. Le dessin ne fixe pas le débit, le nombre de bras ou la distance entre les deux parcours. |
+| [50ᵉ · Le centre d’Algade](050.md) | Le bâti latéral et les ruelles ne sont pas un plan cadastral. L’adresse de l’habitation ne se déduit pas de celle de l’échoppe. |
+| [55ᵉ · Deux trajets et une vue plongeante](055.md) | Le puits de glace mesure environ 10 m de diamètre. La distance entre les deux départs et la proximité supposée de la tour avec la montagne ne sont pas connues. |
+| [61ᵉ · Selmburg et la rive intérieure](061.md) | Un château à flèches ne remplace pas automatiquement la tour qui mène à l’étage supérieur. Aucun pont vers le bord du plateau n’a été ajouté. |
+| [74ᵉ · De la ville à la salle bleue](074.md) | La demi-heure de traversée boisée ne mesure ni le diamètre du plateau ni la longueur du chemin bleu. L’orientation géographique reste à contrôler. |
+| [75ᵉ · L’arène et le labyrinthe](075.md) | Deux volumes séparés. Le dôme est la salle de la tour du 75ᵉ, malgré sa place dans le dénouement du récit. |
+| [98ᵉ · Trois tours dans Hollow Fragment](098.md) | Aucun point de connaissance de l’étage du SAO d’origine n’est accordé à cette configuration ludique. |
+| [100ᵉ · Lire le sommet depuis l’extérieur](100.md) | Le point d’observation extérieur du dernier chapitre ne fait pas partie du palais. La matière des salles et la coupe de l’étage sont inconnues. |
+
+## Lire les documents visuels
+
+**Vue d’ensemble.** La planche p. 7 des deux PDF a été comparée au [premier visuel de la série japonaise](https://www.swordart-online.net/aincrad/). Voir la [lecture de la silhouette](../chateau.md). En plan plongeant, la couronne sommitale est lisible. En vue latérale, les anneaux et le dessous du château le sont davantage. Aucun de ces angles ne constitue une coupe cotée à cent niveaux.
+
+**Cartes des romans.** Les planches créditées à Tatsuya Kurusu emploient des figurés. Les dessins de bâtiments ont une taille symbolique. Les positions relatives et les franchissements sont plus exploitables que le nombre de maisons. Les légendes traduites consultées hors catalogue sont des témoins secondaires. Chaque fiche renvoie à l’édition japonaise et précise la langue de la planche effectivement examinée. Les dessins eux-mêmes ne sont pas redistribués.
+
+| Plateau | Document examiné | Ce que l’on peut relever |
+|---|---|---|
+| 1 et 2 | [Schéma 1](https://w.atwiki.jp/saop/pages/13.html) · [Schéma 2](https://w.atwiki.jp/saop/pages/35.html) | Croquis de lecteurs portant la mention 想像図. Les symboles de villes n’en donnent pas l’emprise réelle. |
+| 3 | Planche de la forêt brumeuse, légende anglaise | Portion méridionale, ponts et trouée de crête. Les régions au nord manquent. |
+| 4 | Planche légendée en portugais associée à Progressive 9 | Méandres, lacs, liaison dessinée sous le relief, tour et deux places fortes. |
+| 5 | Coupe avec légende anglaise | Profondeurs relatives, tunnel, puits et cuvette habitée. Ne fournit pas de plan global. |
+| 7 | Planche en anglais | Deux routes, trois secteurs de franchissement, plaine et rivage. |
+| 8 | Planche de Progressive 10 en traduction communautaire | Anneau d’eau, domaine intérieur, deux ponts, ville et tour en périphérie. |
+
+**Série.** Les miniatures officielles sont numérotées dans l’ordre des galeries de chaque épisode sur le site américain. Une image ne donne pas de durée. Lorsque le plateau n’est pas écrit à l’écran, la fiche précise ce qui justifie son attribution. Pour le détail, voir les [galeries et épisodes](../sources/animation.md).
+
+**Jeux.** Le [guide japonais d’Echoes of Aincrad](https://eoa.sao-game.jp/how_to/) montre les zones avant et après leur dévoilement. Son disque de navigation contient une zone partiellement cartographiée. La forme de la fenêtre n’indique pas le diamètre du monde. La [galerie WORLD](https://eoa.sao-game.jp/world/) sépare les deux premiers plateaux et les donjons. Les six cartes de la première version d’[Integral Factor](https://saoiffandom.blogspot.com/2018/05/world-map-on-sword-art-online-integral.html) sont référencées dans la [fiche 1](../../etages/001.md). L’[atlas communautaire du jeu](https://saoif.nayu.fun/map/) distingue les transitions avérées de ses raccordements approximatifs. C’est une ressource d’orientation propre à ce titre.
+
+**Contrôle du monde.** Un plan trouvé lors d’une recherche sur le 1ᵉʳ a été [écarté après lecture des noms de lieux](../mondes.md#exclusions-vérifiables). Les fanfictions, mondes Minecraft et cartes de jeux de rôle sans attribution éditoriale ne fournissent aucune preuve directe.

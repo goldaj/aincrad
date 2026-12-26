@@ -1,0 +1,35 @@
+# Catalogue critique des sources
+
+[Atlas](../../README.md) · [Concordance des dix fichiers](../lectures.md) · [Table des écarts](../divergences.md) · [Toutes les références en CSV](../../donnees/sources.csv)
+
+Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **630 identifiants** renvoient à dix témoins locaux et à **617 adresses web distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
+
+| Famille | Consultation réalisée | Ce qui reste à établir |
+|---|---|---|
+| [Romans transmis](../lectures.md) | Indexation du texte des deux PDF et des huit ODT. Lecture ciblée des scènes, repères croisés de paragraphes et de pages, examen des planches des PDF. | Édition précise des traductions et contrôle intégral sur originaux japonais. Les exemplaires qui se recouvrent ne sont pas cumulés comme témoignages autonomes. |
+| [Romans et mangas](volumes.md) | Notices japonaises des 29 volumes principaux et des 10 Progressive repérés. Éditions anglaises, adaptations Aincrad, Re:Aincrad et Progressive, titres associés. | Textes et planches qui ne figurent pas dans les exemplaires ou les extraits accessibles. |
+| [Extraits et récits annexes](complements.md) | Lectures japonaises du premier roman, du deuxième roman, d’Aria, de The Day Before et de Gourmet Seekers. Recoupements par chronologie, sommaires et notices de livrets. | Corps des livrets, versions successives et pages manquantes. Les liens anciens de Dengeki Bunko peuvent rediriger. |
+| [Animation](animation.md) | Synopsis et galeries de la première partie, repérage de Fairy Dance, Phantom Bullet, Calibur, Mother’s Rosario, Alicization et War of Underworld, films et autres formats. | Visionnage continu, cartons de lieux, chronométrage et variations entre diffusion et vidéo. |
+| [Cartographie](../cartes/README.md) | Vue du château des PDF, affiche de la série, planches, coupes, croquis de fans, mini-cartes et panoramas de jeux. | Plans orthographiques cotés et légendes japonaises des images disponibles seulement en traduction. |
+| [Jeux](jeux.md) | Cartes et annonces, 62 entrées de campagne pour Integral Factor et 25 itinéraires d’un guide de Hollow Fragment. Echoes of Aincrad et rapprochement avec les autres univers de jeu. | Parties complètes, cartes des variantes historiques, événements retirés ou temporaires, dialogues et extensions. |
+| [Objets, entretiens et éditions de production](complements.md) | Entretiens, présentations d’albums, galerie de produits et dossiers d’événements. | Intérieur des artbooks et guides non disponibles, interviews sans transcription et publications ponctuelles de l’auteur. |
+
+## Quelle pièce fait foi ?
+
+- Une **lecture du texte** indique son chapitre, sa section, sa page ou le paragraphe du témoin. Une version privée en français ou en anglais garde sa langue et son statut incertain. Le japonais départage les traductions d’un même passage.
+- Une **image examinée** permet de décrire un élément visible, même lorsque son emplacement reste incertain. Les noms et les chiffres d’une légende traduite ont une portée différente.
+- Une **notice japonaise d’éditeur** donne parfois un lieu ou un numéro. Elle ne vaut pas lecture de tout le volume. Une reprise commerciale d’un résumé identique ne crée pas une seconde preuve.
+- Un **index de fans** sert à retrouver une œuvre. Les [pages SAOP](https://w.atwiki.jp/saop/pages/12.html), l’[index par étage](https://w.atwiki.jp/comcatet/pages/15.html) et l’[index d’animation](https://w.atwiki.jp/swordart-online/pages/28.html) peuvent diverger. La langue japonaise ne confère pas d’autorité éditoriale à ces sites.
+- Un **support de jeu** documente le terrain de ce jeu. Le croisement avec le roman demande une preuve indépendante. Un guide de jeu demeure une source secondaire même si son auteur écrit en japonais.
+
+Les [critères de séparation des mondes](../mondes.md) consignent aussi les pièces rejetées. Leur présence dans le dictionnaire bibliographique ne leur donne aucun poids dans les notes.
+
+## Priorités de vérification
+
+1. Rechercher la suite du passage du 47ᵉ sur le texte japonais, puis les passages du 55ᵉ et du 22ᵉ. Les points litigieux sont regroupés dans [D19](../divergences.md#d19), [D21](../divergences.md#d21) et [D03](../divergences.md#d03).
+2. Vérifier les légendes d’origine des planches de Progressive et les mesures de la ville à énigmes aux tomes 5 et 6. Comparer les cartes des rééditions si elles divergent.
+3. Retrouver dans leur contexte les indications de SAO 8, 10 et 22, de Hopeful Chant et de Material Edition Remix. La [forteresse souterraine attribuée à un étage de la dizaine](https://w.atwiki.jp/saop/pages/452.html) n’a pas reçu de numéro précis arbitraire.
+4. Vérifier les plans et cartouches animés, en commençant par la plaine attribuée concurremment aux 28ᵉ et 29ᵉ. Les descriptions de galerie sont indépendantes d’un minutage.
+5. Pour les plateaux sans preuve spatiale propre au premier SAO, conserver la lacune tant qu’une publication ou un document visuel ne donne pas une attribution contrôlable.
+
+Ces priorités indiquent les pièces qui pourraient faire évoluer la carte.

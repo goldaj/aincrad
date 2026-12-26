@@ -1,0 +1,202 @@
+# Aincrad · Atlas documentaire des 100 étages
+
+**Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
+
+[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
+
+Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
+
+## Ce que contient le relevé
+
+| Couverture | Résultat dans cette version |
+|---|---|
+| 100 fiches | 30 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 70 avec 0 % dans cette grille. |
+| 14 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [55ᵉ](etages/055.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
+| 16 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
+| 272 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 18 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
+| 30 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+
+Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
+
+**Périmètre** — Château vide, y compris les espaces bâtis, les souterrains et les circulations. Les noms d’œuvres et de scènes servent à localiser les descriptions. Les originaux des livres, des planches et des captures restent hors du dépôt. Les réminiscences de SAO, le Nouvel Aincrad, la bêta, les films et les campagnes des jeux sont distingués.
+
+**Pour filtrer les résultats** — [Tableau CSV des 100 étages](donnees/etages.csv) · [Divergences en CSV](donnees/divergences.csv) · [Dictionnaire des sources](donnees/sources.csv) · [Journal du projet](docs/journal/README.md)
+
+## Les cent étages
+
+[1–10](#étages-1-à-10) · [11–20](#étages-11-à-20) · [21–30](#étages-21-à-30) · [31–40](#étages-31-à-40) · [41–50](#étages-41-à-50) · [51–60](#étages-51-à-60) · [61–70](#étages-61-à-70) · [71–80](#étages-71-à-80) · [81–90](#étages-81-à-90) · [91–100](#étages-91-à-100)
+
+Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye la connaissance du SAO d’origine. « Aucun » laisse le plateau ouvert. Dans ce cas, les autres titres cités dans la synthèse servent exclusivement à la comparaison. IF désigne *Integral Factor* et HF *Hollow Fragment*. [Séparation des mondes](docs/mondes.md).
+
+**Connu** évalue la documentation du SAO d’origine sur cinq domaines. **Confiance** estime la possibilité de prolonger l’ambiance dans les secteurs inconnus. Une ville documentée peut laisser tout son arrière-pays incertain. Un 0 % peut coexister avec une carte de jeu détaillée. [Barème et exemples](docs/methode.md).
+
+## Étages 1 à 10
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [001](etages/001.md) | SAO | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 80 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
+| [002](etages/002.md) | SAO | Le premier escalier débouche à flanc de falaise. Pâturages en hauteur, ville creusée dans une mesa, savane et source sur le rebord sud. | 70 % | 85 % | [Plan](docs/cartes/002.md) · [Écarts](etages/002.md#points-à-arbitrer) |
+| [003](etages/003.md) | SAO · planche traduite | Une forêt profonde avec ville arboricole, cours d’eau et chemin de col. La carte retrouvée détaille surtout le secteur sud. | 60 % | 80 % | [Plan](docs/cartes/003.md) |
+| [004](etages/004.md) | SAO · planche traduite | Une ville blanche à canaux, un lac de caldeira, des villages et des châteaux séparés par des reliefs et des chenaux. | 70 % | 85 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |
+| [005](etages/005.md) | SAO · planche traduite | Entre la ville en ruine et la tour, une coupe fait apparaître catacombes, tunnel, habitat en creux, bois mort et grand dédale. | 65 % | 80 % | [Plan](docs/cartes/005.md) · [Écarts](etages/005.md#points-à-arbitrer) |
+| [006](etages/006.md) | SAO · mention | La ville est organisée autour d’énigmes. Des sources indirectes évoquent un pavage géométrique et un bourg à ponts. | 15 % | 45 % | [Écarts](etages/006.md#points-à-arbitrer) |
+| [007](etages/007.md) | SAO · planche traduite | De Lectio à l’est à la tour à l’ouest, deux axes contournent une forêt. Montagnes au nord, plaine et rivage de Volupta au sud. | 70 % | 85 % | [Plan](docs/cartes/007.md) · [Écarts](etages/007.md#points-à-arbitrer) |
+| [008](etages/008.md) | SAO · planche traduite | Une ceinture d’eau entoure un domaine boisé avec une capitale et un château. Friben et le labyrinthe sont sur l’extérieur. | 65 % | 75 % | [Plan](docs/cartes/008.md) · [Écarts](etages/008.md#points-à-arbitrer) |
+| [009](etages/009.md) | Aucun | Une piste de château royal reste à vérifier. Integral Factor montre deux types de forêt. | 0 % | 25 % | — |
+| [010](etages/010.md) | SAO | Un étal est évoqué en ville. Le château des Mille Serpents est décrit dans le souvenir de la bêta. | 5 % | 40 % | [Écarts](etages/010.md#points-à-arbitrer) |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 11 à 20
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [011](etages/011.md) | Aucun | Une auberge et Taft sont signalées par les index. Le désert de grottes provient d’Integral Factor. | 0 % | 25 % | — |
+| [012](etages/012.md) | Aucun | Un rivage du soir et des navires apparaissent dans Integral Factor. Le paysage du roman reste indéterminé. | 0 % | 20 % | — |
+| [013](etages/013.md) | Aucun | Integral Factor propose une lande aux horizons lointains. Aucun relief précis du château initial n’a été confirmé. | 0 % | 20 % | — |
+| [014](etages/014.md) | Aucun | Un torrent encaissé sert de repère dans Integral Factor. Les rives du château initial restent inconnues. | 0 % | 20 % | — |
+| [015](etages/015.md) | Aucun | Aucun site repéré avec certitude. La mention d’un souterrain situé dans la dizaine ne fixe pas ce numéro. | 0 % | 20 % | — |
+| [016](etages/016.md) | Aucun | Integral Factor associe un parcours lié à l’eau et une région de chaleur souterraine. Le roman n’établit aucun plan. | 0 % | 20 % | — |
+| [017](etages/017.md) | Aucun | Le nom anglais d’une ancienne futaie est attesté dans Integral Factor. Le tracé reste à découvrir. | 0 % | 20 % | — |
+| [018](etages/018.md) | Aucun | Aucun lieu identifié de façon fiable pour ce numéro dans les documents examinés. | 0 % | 20 % | — |
+| [019](etages/019.md) | Aucun | Brume, grand arbre nu et colline funéraire. Le numéro de la scène animée dépend encore d’un renvoi indirect. Le jeu réutilise le lieu. | 0 % | 30 % | [Écarts](etages/019.md#points-à-arbitrer) |
+| [020](etages/020.md) | SAO · hypothèse du texte | Le roman évoque un refuge agricole possible. Le jeu distingue des collines et un bois du soir. | 5 % | 40 % | [Écarts](etages/020.md#points-à-arbitrer) |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 21 à 30
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [021](etages/021.md) | Aucun | Le 21ᵉ fait partie d’un groupe rouvert dans ALO. Aucun site propre au premier château n’est confirmé. | 0 % | 20 % | — |
+| [022](etages/022.md) | SAO | Un lac central entre Coral et le labyrinthe, d’autres lacs dans les bois, des prés et une maison à la lisière des conifères. | 75 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
+| [023](etages/023.md) | Aucun | Des noms de quartier et de métiers sont associés à Habakicho dans Integral Factor. Leur affectation est encore fragile. | 0 % | 20 % | — |
+| [024](etages/024.md) | Aucun | Le nord du quartier principal est attesté dans le Nouvel Aincrad. Panareze et ses îlots y sont signalés. Le jeu propose une autre ville lacustre. | 0 % | 20 % | [Écarts](etages/024.md#points-à-arbitrer) |
+| [025](etages/025.md) | Aucun | Le palier est daté. Un centre urbain est signalé indirectement. Le lac de glace et l’aurore appartiennent au jeu. | 0 % | 25 % | — |
+| [026](etages/026.md) | Aucun | Un nom de chemin est disponible dans Integral Factor. Aucune description physique du SAO initial n’est vérifiée. | 0 % | 20 % | — |
+| [027](etages/027.md) | SAO · mention | Le labyrinthe est attesté dans SAO. La roche excavée est une piste. La nuit des descriptions d’ALO demande un contrôle distinct. | 5 % | 45 % | [Écarts](etages/027.md#points-à-arbitrer) |
+| [028](etages/028.md) | Aucun | Une source secondaire y place la plaine aux Loups de la série. Une autre la place au 29ᵉ. ALO confirme un passage en son temps. | 0 % | 25 % | [Écarts](etages/028.md#points-à-arbitrer) |
+| [029](etages/029.md) | Aucun | Le terrain herbeux et rocheux est aussi attribué au 29ᵉ. Une visite du 29ᵉ dans ALO ne résout pas la question. | 0 % | 25 % | [Écarts](etages/029.md#points-à-arbitrer) |
+| [030](etages/030.md) | Aucun | Le 30ᵉ clôt le groupe d’étages ouverts dans ALO à cette date. Son milieu d’origine manque. | 0 % | 20 % | — |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 31 à 40
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [031](etages/031.md) | Aucun | Integral Factor propose une localité sous les cerisiers. Aucun site propre à la version romanesque n’est confirmé. | 0 % | 20 % | — |
+| [032](etages/032.md) | Aucun | Le dépouillement n’a pas donné de localité ni de terrain attribuables au 32ᵉ. | 0 % | 20 % | — |
+| [033](etages/033.md) | Aucun | Hodge-Podge et un thème de western sont documentés dans Integral Factor. | 0 % | 20 % | — |
+| [034](etages/034.md) | Aucun | Aucun terrain propre à ce numéro n’est vérifié. La forêt voisine dans la numérotation est au 35ᵉ. | 0 % | 20 % | — |
+| [035](etages/035.md) | SAO | Des maisons blanches à toits rouges et, au nord, des bois disposés en cases changeantes. Un grand sapin domine la scène d’hiver. | 65 % | 80 % | [Plan](docs/cartes/035.md) · [Écarts](etages/035.md#points-à-arbitrer) |
+| [036](etages/036.md) | SAO · mention | La chronologie identifie une place de transfert. La mer de cristal praticable relève du jeu. | 5 % | 35 % | — |
+| [037](etages/037.md) | Aucun | Aucun site local identifié. Les mentions des 36ᵉ et 38ᵉ ne décrivent pas la traversée du 37ᵉ. | 0 % | 20 % | — |
+| [038](etages/038.md) | Aucun | Le tome 2 cite le niveau sans paysage. Wantia Castle est un nom d’Integral Factor. | 0 % | 20 % | — |
+| [039](etages/039.md) | SAO | Un petit bâtiment de village et une place de transfert de nuit sont attestés, sans itinéraire entre eux. | 15 % | 45 % | — |
+| [040](etages/040.md) | SAO · mention | Le labyrinthe et sa salle terminale sont attestés. Une ancienne prison est signalée par un index et reprise dans le jeu. | 10 % | 45 % | — |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 41 à 50
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [041](etages/041.md) | Aucun | Aucune localité authentifiée pour le 41ᵉ. Les descriptions non attribuées à une œuvre officielle sont écartées. | 0 % | 20 % | — |
+| [042](etages/042.md) | Aucun | Jewelime est un donjon minier d’Integral Factor. Aucun accès de surface du château initial n’est documenté. | 0 % | 20 % | — |
+| [043](etages/043.md) | Aucun | Le corpus étudié n’apporte pas de repère propre au 43ᵉ. | 0 % | 20 % | — |
+| [044](etages/044.md) | Aucun | Un libellé de jardin extérieur apparaît dans la notice d’Integral Factor. Sa rubrique est ambiguë. | 0 % | 20 % | — |
+| [045](etages/045.md) | Aucun | Aucun lieu du 45ᵉ de SAO n’a été localisé de façon fiable dans ce relevé. | 0 % | 20 % | — |
+| [046](etages/046.md) | SAO | Le passage se resserre, les torches éclairent peu et le sol gèle à la fin de décembre. | 25 % | 55 % | — |
+| [047](etages/047.md) | SAO | Parterres autour de la place, arche fleurie, collines, pont sur le ruisseau et montée vers la colline des Souvenirs au sud selon le japonais. | 60 % | 85 % | [Plan](docs/cartes/047.md) · [Écarts](etages/047.md#points-à-arbitrer) |
+| [048](etages/048.md) | SAO | Une voie dallée et plantée suit un canal. Une roue entraîne la forge. Une enceinte courbe ferme le secteur sud. | 40 % | 75 % | [Plan](docs/cartes/048.md) · [Écarts](etages/048.md#points-à-arbitrer) |
+| [049](etages/049.md) | SAO | Rue principale, hôtel et place de transfert à horloge. La scène de décembre ne suffit pas à fixer la saison annuelle. | 15 % | 45 % | [Écarts](etages/049.md#points-à-arbitrer) |
+| [050](etages/050.md) | SAO | Un portail métallique de cinq mètres donne sur une place circulaire. Quatre grandes rues se ramifient dans un quartier marchand serré. | 40 % | 75 % | [Plan](docs/cartes/050.md) |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 51 à 60
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [051](etages/051.md) | Aucun | Le tracé instable des rues de Pit est documenté dans Integral Factor. Aucun plan du château initial n’est confirmé. | 0 % | 20 % | — |
+| [052](etages/052.md) | Aucun | Le passage de ce numéro dans les index n’apporte pas de caractéristique locale vérifiable. | 0 % | 20 % | — |
+| [053](etages/053.md) | Aucun | Integral Factor met en scène les vestiges d’une bibliothèque en forme de vaisseau aérien. | 0 % | 20 % | — |
+| [054](etages/054.md) | Aucun | Le relevé ne permet pas de placer un lieu au 54ᵉ. Les sommets enneigés décrits dans le second roman sont au 55ᵉ. | 0 % | 20 % | — |
+| [055](etages/055.md) | SAO | Tours en métal sombre, plaine presque nue vers le labyrinthe, village enneigé et sommet cristallin. Une forêt apparaît dans le panorama. | 70 % | 85 % | [Plan](docs/cartes/055.md) · [Écarts](etages/055.md#points-à-arbitrer) |
+| [056](etages/056.md) | Aucun | Un bastion sur une hauteur et un habitat creusé dans la roche sont signalés séparément. La visite est datée. | 0 % | 25 % | [Écarts](etages/056.md#points-à-arbitrer) |
+| [057](etages/057.md) | SAO · scène à situer | Le quartier principal est nommé. Des toits serrés sur fond de relief au couchant constituent une piste visuelle. | 20 % | 50 % | [Écarts](etages/057.md#points-à-arbitrer) |
+| [058](etages/058.md) | Aucun | Une montagne gardant de la neige est attribuée à un récit annexe. Lake Whetstone apparaît dans Integral Factor. | 0 % | 25 % | — |
+| [059](etages/059.md) | SAO · scène à situer | La localité de Danac est confirmée. L’animé montre un pré lumineux sous une grande couronne de feuillage. | 15 % | 50 % | [Écarts](etages/059.md#points-à-arbitrer) |
+| [060](etages/060.md) | Aucun | Le tome 2 cite un niveau de difficulté. Les couloirs souterrains de la scène sont sous la Cité du Départ. | 0 % | 20 % | — |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 61 à 70
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [061](etages/061.md) | SAO | Un grand lac entoure l’île centrale. Château à flèches, granite blanc, arbres verts et rue vers le nord se reflètent dans l’eau du soir. | 70 % | 85 % | [Plan](docs/cartes/061.md) · [Écarts](etages/061.md#points-à-arbitrer) |
+| [062](etages/062.md) | Aucun | Aucun lieu identifié. La description du grand lac s’applique au 61ᵉ et la mention du front suivant au 63ᵉ. | 0 % | 20 % | — |
+| [063](etages/063.md) | Aucun | Le roman confirme un front. La forêt de glace provient d’Integral Factor. L’atelier et la montagne occupent deux autres étages. | 0 % | 20 % | — |
+| [064](etages/064.md) | Aucun | Aucune description vérifiée pour cet étage. L’évocation du vieux château vise les 65ᵉ et 66ᵉ. | 0 % | 20 % | — |
+| [065](etages/065.md) | SAO | Une forêt nocturne est citée dans le tome 5. Le tome 2 évoque un labyrinthe de château ancien commun aux souvenirs des 65ᵉ et 66ᵉ. | 25 % | 60 % | [Écarts](etages/065.md#points-à-arbitrer) |
+| [066](etages/066.md) | SAO | Le tome 2 associe le lieu au thème du vieux château. Il ne répartit pas les salles entre les deux niveaux. | 15 % | 45 % | [Écarts](etages/066.md#points-à-arbitrer) |
+| [067](etages/067.md) | Aucun | Le tome 1 rappelle deux événements sans fournir de paysage localisable. | 0 % | 20 % | — |
+| [068](etages/068.md) | Aucun | L’eau souterraine apparaît dans le nom d’un donjon d’Integral Factor. Le sol de surface reste inconnu. | 0 % | 20 % | — |
+| [069](etages/069.md) | Aucun | Le second chapitre d’Integral Factor nomme une ville et une région de langue différente. Aucun paysage de SAO n’en découle. | 0 % | 20 % | — |
+| [070](etages/070.md) | Aucun | Le roman cite un seuil technique. Integral Factor y nomme un quartier arboré. | 0 % | 20 % | — |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 71 à 80
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [071](etages/071.md) | Aucun | Aucune preuve locale ne permet d’attribuer au 71ᵉ la jungle signalée à l’étage suivant. | 0 % | 20 % | — |
+| [072](etages/072.md) | Aucun | L’index des récits d’auteur indique jungle et marais. Integral Factor fournit une île fortifiée et un événement officiel emploie le même numéro. | 0 % | 25 % | [Écarts](etages/072.md#points-à-arbitrer) |
+| [073](etages/073.md) | Aucun | Aucun paysage suffisamment attribué. Les prés bleus au pied de la tour appartiennent au 74ᵉ. | 0 % | 20 % | — |
+| [074](etages/074.md) | SAO | Une ville embrumée, des bois anciens, une prairie de fleurs bleues et un chemin droit vers une tour au sol en partie noyé. | 70 % | 85 % | [Plan](docs/cartes/074.md) |
+| [075](etages/075.md) | SAO | Une ville d’inspiration romaine avec canaux et colisée s’oppose à un labyrinthe sombre et humide terminé par une salle en dôme. | 55 % | 80 % | [Plan](docs/cartes/075.md) · [Écarts](etages/075.md#points-à-arbitrer) |
+| [076](etages/076.md) | Aucun | Le plancher est vu de l’extérieur dans le tome 1. Hollow Fragment y place Arc Sophia, une mine et un canyon. | 0 % | 20 % | [Écarts](etages/076.md#points-à-arbitrer) |
+| [077](etages/077.md) | Aucun | Un îlot venteux et un sentier boisé dans Hollow Fragment, un volcan dans Integral Factor. | 0 % | 20 % | [Écarts](etages/077.md#points-à-arbitrer) |
+| [078](etages/078.md) | Aucun | Hollow Fragment décrit une bifurcation entre grotte sans issue et chemin forestier au pied des pics. | 0 % | 20 % | — |
+| [079](etages/079.md) | Aucun | Hollow Fragment décrit des galeries d’eau et des chutes. Integral Factor propose un district mécanique de récupération. | 0 % | 20 % | [Écarts](etages/079.md#points-à-arbitrer) |
+| [080](etages/080.md) | Aucun | Le trajet de Hollow Fragment relie un défilé à des bâtiments de détention et de recherche. | 0 % | 20 % | — |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 81 à 90
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [081](etages/081.md) | Aucun | Le désert à mirages de Hollow Fragment diverge du village perché et du bois ancien d’Integral Factor. | 0 % | 20 % | [Écarts](etages/081.md#points-à-arbitrer) |
+| [082](etages/082.md) | Aucun | Le guide de Hollow Fragment signale des passages rocheux à plusieurs niveaux et une salle cristalline. | 0 % | 20 % | — |
+| [083](etages/083.md) | Aucun | Hollow Fragment évoque des terrains verdoyants et des champignons. Integral Factor nomme Port Cove. | 0 % | 20 % | [Écarts](etages/083.md#points-à-arbitrer) |
+| [084](etages/084.md) | Aucun | Gorges à sec, cavités et grès caractérisent l’itinéraire de Hollow Fragment. | 0 % | 20 % | — |
+| [085](etages/085.md) | Aucun | Un lac et des chemins brumeux dans Hollow Fragment, une ville au pied d’un château dans Integral Factor. | 0 % | 20 % | [Écarts](etages/085.md#points-à-arbitrer) |
+| [086](etages/086.md) | Aucun | Le guide de Hollow Fragment relie une vallée à des fortifications et à un ancien champ de bataille. | 0 % | 20 % | — |
+| [087](etages/087.md) | Aucun | Hollow Fragment traverse graviers, forêt et galeries. Integral Factor situe une localité thermale à ce numéro. | 0 % | 20 % | [Écarts](etages/087.md#points-à-arbitrer) |
+| [088](etages/088.md) | Aucun | Une zone humide sombre, une rive fleurie et des ruines centrales apparaissent dans Hollow Fragment. | 0 % | 20 % | — |
+| [089](etages/089.md) | Aucun | Hollow Fragment décrit deux sources, deux tours et un passage aérien. Integral Factor référence aussi cet étage. | 0 % | 20 % | [Écarts](etages/089.md#points-à-arbitrer) |
+| [090](etages/090.md) | Aucun | Le livre évoque une difficulté future. Des collines et des terres flottantes sont décrites par le guide de Hollow Fragment. | 0 % | 20 % | [Écarts](etages/090.md#points-à-arbitrer) |
+
+[Sommaire](#les-cent-étages)
+
+## Étages 91 à 100
+
+| Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
+|---:|---|---|---:|---:|---|
+| [091](etages/091.md) | Aucun | La vallée mène à une flèche dans Hollow Fragment. Integral Factor mentionne le jardin d’un château. | 0 % | 20 % | [Écarts](etages/091.md#points-à-arbitrer) |
+| [092](etages/092.md) | Aucun | Spirale et profondeurs vertes dans Hollow Fragment. Antiquum Castle dans Integral Factor. | 0 % | 20 % | [Écarts](etages/092.md#points-à-arbitrer) |
+| [093](etages/093.md) | Aucun | Hollow Fragment signale une prairie, une plaine fracturée et une tour à plusieurs niveaux. | 0 % | 20 % | — |
+| [094](etages/094.md) | Aucun | Une chute et deux branches de forêt dans Hollow Fragment. Une zone fermée dans Integral Factor. | 0 % | 20 % | [Écarts](etages/094.md#points-à-arbitrer) |
+| [095](etages/095.md) | Aucun | Le tome 1 formule un objectif. Canyon, grotte et forêt sont proposés dans Hollow Fragment. | 0 % | 20 % | [Écarts](etages/095.md#points-à-arbitrer) |
+| [096](etages/096.md) | Aucun | Hollow Fragment mentionne des verrous et une salle des épées. Integral Factor fournit un nom de ménagerie. | 0 % | 20 % | [Écarts](etages/096.md#points-à-arbitrer) |
+| [097](etages/097.md) | Aucun | Hollow Fragment décrit des corridors et des volumes funéraires à plusieurs niveaux. | 0 % | 20 % | — |
+| [098](etages/098.md) | Aucun | Dans Hollow Fragment, une voie dessert deux tours latérales et un passage central entre elles. | 0 % | 20 % | [Plan](docs/cartes/098.md) |
+| [099](etages/099.md) | Aucun | Une ville et sa cour précèdent le seuil dans Hollow Fragment. Integral Factor propose une chaîne d’îles. | 0 % | 20 % | [Écarts](etages/099.md#points-à-arbitrer) |
+| [100](etages/100.md) | SAO | Un palais rouge à flèches domine la dernière dalle. La vue aérienne montre une surface verte. Films, manga et jeux apportent des variantes du seuil. | 25 % | 65 % | [Plan](docs/cartes/100.md) · [Écarts](etages/100.md#points-à-arbitrer) |
+
+[Sommaire](#les-cent-étages)

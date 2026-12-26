@@ -1,0 +1,578 @@
+# Divergences et choix à conserver
+
+[Atlas](../README.md) · [Cartes](cartes/README.md) · [Textes](lectures.md) · [Sources](sources/README.md)
+
+Ce registre sépare les traductions, les changements d’époque, les écarts entre adaptations et les contradictions encore possibles. La référence documentaire est japonaise lorsque le même passage est vérifiable. La décision sur ce qui sera représenté reste ouverte. Les comparaisons de jeux au-delà du 75ᵉ sont détaillées dans les fiches de chacun des étages concernés.
+
+| Dossier | Étages | Type |
+|---|---|---|
+| [D01 · Où se trouve la Cité du Départ ?](#d01) | 1 | Traduction · japonais vérifié |
+| [D02 · Quelle porte conduit au village ?](#d02) | 1 | Traduction · japonais vérifié |
+| [D03 · Cent ou mille mètres sous la dalle ?](#d03) | 1, 22, 55 | Mesure · original du passage à vérifier |
+| [D04 · Place de la fontaine ou gradins ?](#d04) | 1 | Adaptation japonaise |
+| [D05 · Le contour d’une ville n’est pas son symbole](#d05) | 1 | Carte secondaire |
+| [D06 · Le jeu est-il une mesure de la carte des livres ?](#d06) | 1, 2 | Adaptation et mise à jour |
+| [D07 · La forge de Marome](#d07) | 2 | Incohérence signalée indirectement |
+| [D08 · Le tome 3 ne désigne pas le même livre](#d08) | 2, 4 | Notices croisées · japonais vérifié |
+| [D09 · Canyons secs ou canaux navigables ?](#d09) | 4 | Époques du même monde |
+| [D10 · Sol naturel, ruines et ville souterraine](#d10) | 5 | Coupe ou plan |
+| [D11 · Jusqu’où allait la bêta ?](#d11) | 6, 10 | Évolution du récit |
+| [D12 · Trois changements de décor dans Integral Factor](#d12) | 6, 7, 8 | Univers dérivés |
+| [D13 · Y a-t-il du sol sous les arbres ?](#d13) | 8 | Récits de périodes différentes |
+| [D14 · Un retour dans ALO ne prouve pas un paysage identique](#d14) | 19, 20, 24, 27 | Changement de monde |
+| [D15 · Où se trouve la maison du 22ᵉ ?](#d15) | 22 | Trois positions à distinguer |
+| [D16 · Lac unique ou réseau de lacs ?](#d16) | 22 | Descriptions compatibles |
+| [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Index contre index |
+| [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
+| [D19 · La colline des Souvenirs est-elle au nord ?](#d19) | 47 | Traduction · japonais vérifié |
+| [D20 · Lindearth, Lindus ou Rindaasu ?](#d20) | 48 | Transcription · japonais vérifié |
+| [D21 · Montagne de l’ouest ou du nord ?](#d21) | 55 | Index contre texte traduit |
+| [D22 · Plaine stérile ou étage forestier enneigé ?](#d22) | 55 | Changement de point de vue |
+| [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
+| [D24 · Le lac occupe-t-il tout le plateau ?](#d24) | 61 | Registre de langue |
+| [D25 · Une forêt pour deux châteaux ?](#d25) | 65, 66 | Portée du souvenir |
+| [D26 · Jungle ou citadelle marine ?](#d26) | 72 | Trois supports |
+| [D27 · Quelle fin du château ?](#d27) | 75, 76, 90, 95, 100 | Continuités narratives |
+| [D28 · Arène et salle en dôme](#d28) | 75 | Confusion de deux lieux |
+| [D29 · Deux campagnes de jeu au-delà du 75ᵉ](#d29) | 77, 79, 81, 83, 85, 87, 89, 91, 92, 94, 96, 99, 100 | Jeu contre jeu |
+| [D30 · Silhouette aérienne ou élévation métallique ?](#d30) | 1, 100 | Illustrations et perspectives |
+
+## D01
+
+### Où se trouve la Cité du Départ ?
+
+**Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
+
+Dans SAO 1, ch. 2, le mot 南端 situe la ville au sud. Aria, section 3, précise le point extrême sud. La prairie d’observation est à l’ouest de la ville.<br>
+[SAO 1 JP · 2.1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+
+Les deux exemplaires de SAO 1 indiquent le nord, T1 §92 et F1 p. 18. Le même couple nord et rebord réapparaît à propos d’une clôture, §541 et p. 64.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Référence documentaire au sud. Contrôler séparément le passage de la clôture avant de lui attribuer une orientation. Une inversion générale de tous les points cardinaux casserait le panorama local.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D02
+
+### Quelle porte conduit au village ?
+
+**Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
+
+Le texte japonais du ch. 3, partie 5, nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens.<br>
+[SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Le français indique le nord dans les deux passages, §491 et §499.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépendamment. Le village n’est pas nommé dans ce passage.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D03
+
+### Cent ou mille mètres sous la dalle ?
+
+**Mesure · original du passage à vérifier** · [1ᵉʳ](../etages/001.md) · [22ᵉ](../etages/022.md) · [55ᵉ](../etages/055.md)
+
+À la fenêtre du 22ᵉ, T1 §2030 donne 1 000 m pour le plafond habituel. Le même texte donne 100 m pour le premier niveau aux §245 et 273.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+L’anglais p. 225 indique environ 100 m. Au 55ᵉ, T2 §867 raisonne aussi sur 100 m. Aria donne 100 m pour la tour du 1ᵉʳ.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+
+**Incidence sur la carte**
+
+Conserver les deux lectures. 100 m est un ordre de grandeur plausible quand il est localement appuyé. La cote du 22ᵉ et une éventuelle règle uniforme demeurent ouvertes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D04
+
+### Place de la fontaine ou gradins ?
+
+**Adaptation japonaise** · [1ᵉʳ](../etages/001.md)
+
+Les réunions d’Aria sont associées à la place de la fontaine de Tolbana. Les deux textes locaux reprennent la scène.<br>
+[Aria JP · 5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html) · [Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+
+La galerie de l’épisode 2 distingue une fontaine sur fond de verdure et un espace de réunion en gradins. Le plan du jeu relie le centre à un amphithéâtre.<br>
+[S1 JP · ép. 2](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S1 · galerie 2](https://www.swordart-onlineusa.com/aincrad/story/?no=02) · [Mini-carte IF · 3](https://saoiffandom.blogspot.com/2018/05/central-tolbana.html)
+
+**Incidence sur la carte**
+
+Les deux équipements peuvent coexister. Reste à choisir si la réunion impose une relation de proximité entre les deux ou si chaque version reste autonome.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D05
+
+### Le contour d’une ville n’est pas son symbole
+
+**Carte secondaire** · [1ᵉʳ](../etages/001.md)
+
+La description japonaise donne un mur en demi-cercle d’un kilomètre de diamètre au bord sud.<br>
+[Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+
+La carte d’index superpose un disque complet à la limite du plateau et traite les bourgs par des cercles. La légende 想像図 désigne une représentation conjecturale.<br>
+[Index SAOP · 1](https://w.atwiki.jp/saop/pages/13.html)
+
+**Incidence sur la carte**
+
+Le plan doit distinguer le contour de l’enceinte et le symbole de localisation. Conserver le demi-cercle du texte comme référence.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D06
+
+### Le jeu est-il une mesure de la carte des livres ?
+
+**Adaptation et mise à jour** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+Les auteurs du jeu Echoes of Aincrad distinguent leur récit de la reprise des détails de Progressive. Le tutoriel révèle le terrain par secteurs. La carte circulaire est un cadrage d’interface.<br>
+[Entretien Echoes](https://dengekionline.com/article/202603/66509) · [Echoes · monde](https://eoa.sao-game.jp/world/) · [Echoes · tutoriel](https://eoa.sao-game.jp/how_to/)
+
+Dans Integral Factor, les captures de 2018 montrent trois plaines reliées par des transitions. La note du 28 novembre 2025 annonce leur réunion au sein d’une même carte.<br>
+[Mini-carte IF · 1](https://saoiffandom.blogspot.com/2018/05/quest-plain.html) · [Mini-carte IF · 2](https://saoiffandom.blogspot.com/2018/05/origin-plains.html) · [Mini-carte IF · 5](https://saoiffandom.blogspot.com/2018/05/rivalry-plains.html) · [Notice 89 EN](https://saoif.nayu.fun/shop_information/detail/4839.html)
+
+**Incidence sur la carte**
+
+Ne pas mesurer le plateau sur le cercle du menu. Pour les accès de Tolbana, conserver la date du relevé et distinguer liaisons de jeu et distances du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D07
+
+### La forge de Marome
+
+**Incohérence signalée indirectement** · [2ᵉ](../etages/002.md)
+
+Un index renvoie à Progressive 1, repère 187, pour un magasin et l’absence de forge.<br>
+[Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+
+Le même index renvoie à Progressive 4, repère 217, pour une forge dans le village.<br>
+[Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
+
+**Incidence sur la carte**
+
+Les deux passages restent à contrôler. Les numéros proviennent d’un même index. Différence de date, de métier ou révision possible. Ne pas décider de la présence d’un atelier permanent.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D08
+
+### Le tome 3 ne désigne pas le même livre
+
+**Notices croisées · japonais vérifié** · [2ᵉ](../etages/002.md) · [4ᵉ](../etages/004.md)
+
+Le roman japonais Progressive 3 décrit l’arrivée au 4ᵉ et ses canaux. Le manga japonais Progressive 3 part du 2ᵉ et de la forge.<br>
+[Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Manga Progressive 3 JP](https://www.kadokawa.co.jp/product/312174800000/)
+
+Chez Yen Press, les textes de présentation consultés attribuent au roman 3 l’épisode de forge et au manga 3 la navigation de Tilnel au 4ᵉ.<br>
+[Progressive EN 3](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive manga 3 EN](https://yenpress.com/titles/9780316348751-sword-art-online-progressive-vol-3-manga)
+
+**Incidence sur la carte**
+
+Classer les références par collection japonaise. Cet écart concerne les notices consultées. Il ne prouve pas une inversion du contenu des livres imprimés.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D09
+
+### Canyons secs ou canaux navigables ?
+
+**Époques du même monde** · [4ᵉ](../etages/004.md)
+
+La légende traduite de la planche rapporte un réseau sec pendant la bêta.<br>
+[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes)
+
+La notice japonaise du lancement, le récit de navigation et la chronologie attestent du courant et des gondoles à Rovia.<br>
+[Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Barcarolle 2](https://yenpress.com/titles/9781975317553-sword-art-online-progressive-barcarolle-of-froth-vol-2-manga)
+
+**Incidence sur la carte**
+
+Pour le SAO du récit, l’eau est certaine. L’hypothèse de relief identique sous la montée des eaux demande le texte de la légende japonaise.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D10
+
+### Sol naturel, ruines et ville souterraine
+
+**Coupe ou plan** · [5ᵉ](../etages/005.md)
+
+La présentation japonaise décrit la rareté des bois et des cours d’eau et la présence du cimetière.<br>
+[Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
+
+La coupe anglaise mentionne une fraction naturelle de 30 % et un diamètre d’environ six miles. Elle place aussi un bourg en contrebas du sol.<br>
+[Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
+
+**Incidence sur la carte**
+
+Ces chiffres appartiennent à une légende traduite. Ne pas les déduire du dessin ni contraindre le diamètre avec une conversion trop précise. L’axe de la coupe n’a pas valeur de méridien.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D11
+
+### Jusqu’où allait la bêta ?
+
+**Évolution du récit** · [6ᵉ](../etages/006.md) · [10ᵉ](../etages/010.md)
+
+Le premier roman, dans les deux exemplaires, place la limite au 6ᵉ, T1 §373 et F1 p. 45.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Le monologue intérieur d’Aria indique le 10ᵉ et le château des Mille Serpents, G1 §933–934 et S §954–955. L’index japonais donne aussi ce nom.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Index SAOP · 10](https://w.atwiki.jp/saop/pages/322.html)
+
+**Incidence sur la carte**
+
+Vérifier l’état des deux éditions japonaises. Le second passage ne se réduit pas à une vantardise publique. Distinguer progression du test et topographie du lancement.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D12
+
+### Trois changements de décor dans Integral Factor
+
+**Univers dérivés** · [6ᵉ](../etages/006.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
+
+Les références de Progressive mettent l’accent sur une ville à énigmes, une ville de loisirs estivale et deux axes de circulation et un lac annulaire boisé.<br>
+[Progressive JP 5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
+
+Le jeu propose une zone humide au 6ᵉ, une forêt pluvieuse au 7ᵉ et un bois gelé au 8ᵉ.<br>
+[Notice IF japonaise reprise · 6](https://mochiyuki39.com/saoif-floor6-addnews/) · [Notice IF japonaise reprise · 7](https://mochiyuki39.com/saoif-floor7-addnews/) · [Notice IF japonaise reprise · 8](https://mochiyuki39.com/saoif-floor8-addnews/)
+
+**Incidence sur la carte**
+
+Les zones du jeu peuvent représenter des secteurs distincts. Aucune preuve ne les place sur les itinéraires des livres. Traiter séparément les variantes de saison.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D13
+
+### Y a-t-il du sol sous les arbres ?
+
+**Récits de périodes différentes** · [8ᵉ](../etages/008.md)
+
+Les index de The Day After, tome 22, repère 120, parlent de déplacements sur branches ou ponts et d’eau au-dessous. Une lecture étend l’eau à tout le plateau.<br>
+[Index SAOP · 8](https://w.atwiki.jp/saop/pages/319.html) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [SAO 22 JP](https://www.kadokawa.co.jp/product/321904000061/)
+
+La planche de Progressive 10 distingue une couronne extérieure, un lac annulaire et une terre intérieure aménagée. La notice japonaise confirme Friben.<br>
+[Planche 8 traduite](https://argos-cats.com/posts/progressive-10/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Progressive 10 JP](https://www.kadokawa.co.jp/product/322603000284/)
+
+**Incidence sur la carte**
+
+Vérifier dans The Day After le cadre exact du souvenir et la portée du quantificateur. On ne peut pas imposer une inondation intégrale à la carte récente.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D14
+
+### Un retour dans ALO ne prouve pas un paysage identique
+
+**Changement de monde** · [19ᵉ](../etages/019.md) · [20ᵉ](../etages/020.md) · [24ᵉ](../etages/024.md) · [27ᵉ](../etages/027.md)
+
+Les récits du château initial distinguent les étages. La chronologie situe le passage du 27ᵉ originel en juin 2023.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+Mother’s Rosario ouvre le groupe 21–30 dans ALO. La visite du 24ᵉ se fait dans cette version. Mystery Labyrinth replonge vers le 20ᵉ à partir d’ALO. Cross Hill est aussi le nom d’un lieu du 19ᵉ dans le jeu.<br>
+[S2 JP · Mother’s Rosario 1](https://www.swordart-online.net/mothers/story/?id=ep18) · [Mother’s Rosario JP](https://www.swordart-online.net/mothers/) · [Mystery Labyrinth](https://www.kadokawa.co.jp/topics/10970/) · [Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081)
+
+**Incidence sur la carte**
+
+Lier les occurrences portant le même nom. Ne pas reporter sans preuve la nuit du 27ᵉ, les îlots du 24ᵉ ou la silhouette d’un bâtiment d’une version à l’autre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D15
+
+### Où se trouve la maison du 22ᵉ ?
+
+**Trois positions à distinguer** · [22ᵉ](../etages/022.md)
+
+Le tome 1 évoque un village au nord-ouest avant le déménagement, §2010 et F1 p. 222. Le tome 2 décrit la maison au sud près du rebord, §1514–1515 et F2 p. 165.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le japonais de The Day Before distingue la recherche au sud-ouest et l’arrivée exceptionnelle au nord-ouest après déplacement. Une falaise verticale ferme cette dernière zone. Le manga reprend la maison en déplacement.<br>
+[The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga)
+
+**Incidence sur la carte**
+
+Ne pas déplacer le chalet au nord-ouest sur la seule foi du village pressenti. Conserver un secteur de départ méridional et une position temporaire isolée. La parcelle habituelle exacte reste à déterminer.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D16
+
+### Lac unique ou réseau de lacs ?
+
+**Descriptions compatibles** · [22ᵉ](../etages/022.md)
+
+Le tome 1, §2025–2030, montre plusieurs lacs dans les bois. The Day Before évoque bois, prairies et lacs sur un relief globalement doux.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
+
+Le tome 2, §1515, met l’accent sur un immense lac central, avec le bourg sur la rive sud et le labyrinthe sur la rive nord.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Un bassin principal et des plans d’eau secondaires sont compatibles. Le texte ne donne pas leur nombre. Les falaises du secteur isolé ne définissent pas tout le relief.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D17
+
+### À quel étage se trouve 狼ヶ原 ?
+
+**Index contre index** · [28ᵉ](../etages/028.md) · [29ᵉ](../etages/029.md)
+
+L’inventaire par épisodes attribue le site au 28ᵉ.<br>
+[Index animé](https://w.atwiki.jp/swordart-online/pages/28.html)
+
+La page spécialisée du 29ᵉ attribue le même site au 29ᵉ. La galerie de la série ne suffit pas à lire le cartouche de la scène.<br>
+[Index SAOP · 29](https://w.atwiki.jp/saop/pages/343.html) · [S1 · galerie 3](https://www.swordart-onlineusa.com/aincrad/story/?no=03) · [S1 JP · ép. 3](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+**Incidence sur la carte**
+
+Conserver une seule entrée candidate à deux rattachements. Attendre la lecture du cartouche japonais de l’épisode 3 avant de la noter comme lieu confirmé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D18
+
+### Neige permanente ou épisode de Noël ?
+
+**État daté** · [35ᵉ](../etages/035.md) · [49ᵉ](../etages/049.md)
+
+Dans Le Renne, §2818–2837, le gel, la marche et le sapin donnent un état de décembre. Le 49ᵉ possède une place à horloge. Le sapin en forêt est au 35ᵉ.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+L’index de l’épisode 3 place un autre décor de fête en ville. L’épisode 4 et L’Épéiste noir montrent un bois aux conditions différentes.<br>
+[Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html) · [S1 · galerie 3](https://www.swordart-onlineusa.com/aincrad/story/?no=03) · [S1 · galerie 4](https://www.swordart-onlineusa.com/aincrad/story/?no=04) · [S1 JP · ép. 4](https://www.swordart-online.net/aincrad/story/?id=ep04)
+
+**Incidence sur la carte**
+
+Ne pas fusionner les deux arbres. Conserver un état hivernal distinct à chaque site. La précipitation annuelle est inconnue.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D19
+
+### La colline des Souvenirs est-elle au nord ?
+
+**Traduction · japonais vérifié** · [47ᵉ](../etages/047.md)
+
+Dans SAO 2, première nouvelle, section 2, p. 29 du lecteur japonais, le terme 南 place la colline au sud. L’index japonais distingue forêt géante au nord et colline au sud.<br>
+[SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
+
+Le français §108 et l’anglais p. 25 indiquent le nord. Ils font ensuite sortir du village au nord puis marcher vers le nord, §385 et 400, p. 51 et 53. Ils placent aussi la forêt de fleurs géantes au nord.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit pas à déplacer toutes les portes. Vérifier la sortie, le pont et la direction du chemin séparément.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D20
+
+### Lindearth, Lindus ou Rindaasu ?
+
+**Transcription · japonais vérifié** · [48ᵉ](../etages/048.md)
+
+La chronologie du 24 juin 2024 et le repère du jeu donnent リンダース.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/)
+
+T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Indexer un seul quartier sous la graphie japonaise et conserver les trois formes comme alias. La transcription française à afficher reste à choisir.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D21
+
+### Montagne de l’ouest ou du nord ?
+
+**Index contre texte traduit** · [55ᵉ](../etages/055.md)
+
+Les deux récits locaux de la forge placent la montagne à l’ouest, T2 §810 et 861, F2 p. 93 et 98. Un index japonais distingue village du nord et montagne de l’ouest.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
+
+L’autre inventaire japonais place la montagne au nord. Le tome 1 situe par ailleurs le labyrinthe à l’ouest, ce qui ne place pas nécessairement les deux bâtiments au même endroit.<br>
+[Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+L’ouest est la meilleure hypothèse de travail pour le sommet. Vérifier le japonais du tome 2 avant de fixer le cap et séparer le hameau, la montagne et le labyrinthe.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D22
+
+### Plaine stérile ou étage forestier enneigé ?
+
+**Changement de point de vue** · [55ᵉ](../etages/055.md)
+
+La route depuis la ville vers la tour traverse des terres presque nues et des montagnes, T1 §1672–1698.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+Le panorama du second roman montre plusieurs plans, dont un village, de la neige et une forêt, T2 §1157–1158. Les images de l’épisode 7 appuient la présence locale de neige.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 7](https://www.swordart-onlineusa.com/aincrad/story/?no=07)
+
+**Incidence sur la carte**
+
+Deux secteurs distincts sont possibles. Garder hors du panorama les éléments invisibles plutôt que d’imposer un climat uniforme au plateau.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D23
+
+### Trois lieux derrière la même intrigue
+
+**Chronologie** · [56ᵉ](../etages/056.md) · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+Les entrées japonaises du 6 mars et du 11 avril 2024 séparent la décision du 56ᵉ, le repos à Danac au 59ᵉ et l’incident de Marten au 57ᵉ.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+L’épisode 5 présente le front atteint au 59ᵉ. Certains plans et souvenirs voisins sont attribués au 56ᵉ. Le récit du tome 8 a pour autre cadre le 57ᵉ.<br>
+[S1 JP · ép. 5](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · galerie 5](https://www.swordart-onlineusa.com/aincrad/story/?no=05) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [SAO EN 8](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Distinguer front, retour et ville de l’incident. Contrôler le raccord du bastion de brique et de Pani avant de les mettre sur une même colline.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D24
+
+### Le lac occupe-t-il tout le plateau ?
+
+**Registre de langue** · [61ᵉ](../etages/061.md)
+
+La description suivie du tome 1, §703–708, place l’île et le château dans un lac occupant la majeure partie de l’étage.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Dans une conversation sur la pêche, §2080, le raccourci verbal réduit le plateau au lac. Un surnom du tome 4, §691, insiste sur les insectes.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Conserver le lac dominant et l’île. Aucun de ces passages ne suffit à fixer le périmètre des rives extérieures ou à ajouter un marais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D25
+
+### Une forêt pour deux châteaux ?
+
+**Portée du souvenir** · [65ᵉ](../etages/065.md) · [66ᵉ](../etages/066.md)
+
+Le récit de la rosée associe aux deux étages un thème de château inquiétant, T2 §1525, F2 p. 166.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Phantom Bullet §1940 nomme l’Ancienne Forêt au 65ᵉ seulement.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Un thème commun ne démontre ni continuité verticale de l’édifice ni duplication de la forêt au 66ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D26
+
+### Jungle ou citadelle marine ?
+
+**Trois supports** · [72ᵉ](../etages/072.md)
+
+L’index de Material Edition Remix signale jungle, zone humide, village central et café. L’éditeur confirme le sommaire du recueil. Le numéro et les lieux dépendent encore de la référence indirecte.<br>
+[Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+L’éditeur du jeu place explicitement Citadeland sur une île isolée. SCRAP situe aussi une expérience au 72ᵉ, mais son lieu d’exposition ne donne pas une carte du plateau.<br>
+[Bandai · 1772](https://sao-game.jp/news/detail.php?id=1772) · [SCRAP](https://prtimes.com/main/html/rd/p/000000872.000013162.html)
+
+**Incidence sur la carte**
+
+Trois versions séparées. La carte marine du jeu bénéficie d’une preuve directe dans son univers. Attendre le texte du recueil pour arrêter le milieu du SAO original.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D27
+
+### Quelle fin du château ?
+
+**Continuités narratives** · [75ᵉ](../etages/075.md) · [76ᵉ](../etages/076.md) · [90ᵉ](../etages/090.md) · [95ᵉ](../etages/095.md) · [100ᵉ](../etages/100.md)
+
+Le récit se termine au 75ᵉ. Le 76ᵉ est aperçu de l’extérieur. Le 90ᵉ et le 95ᵉ sont évoqués au futur. Un palais rouge apparaît au sommet.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 JP · ép. 14](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+Les jeux prolongent la visite jusqu’au 100ᵉ. L’adaptation d’Ordinal Scale revient sur le sommet par une autre voie.<br>
+[Rétrospective Bandai](https://www.bandainamcoent.com/news/sword-art-online-retrospective) · [Famitsu](https://www.famitsu.com/news/201404/11051163.html) · [Guide HF · 76](https://hf.saokouryaku.com/kouryaku/kaisou/76sou.php) · [Guide HF · 100](https://hf.saokouryaku.com/kouryaku/kaisou/100sou.php) · [Bandai · 1651](https://sao-game.jp/news/detail.php?id=1651) · [Ordinal Scale 5 JP](https://store.kadokawa.co.jp/shop/g/g321910000466/)
+
+**Incidence sur la carte**
+
+Distinguer fin du récit, dernière dalle et accès d’autres versions. Aucun itinéraire complet au-dessus du 75ᵉ ne peut être attribué au premier roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D28
+
+### Arène et salle en dôme
+
+**Confusion de deux lieux** · [75ᵉ](../etages/075.md)
+
+Le colisée en ville donne sur la place de Collinia. Sa piste claire et ses gradins sont visibles à l’épisode 10.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10)
+
+La salle de la tour est atteinte par un parcours sombre, à travers une porte. La comparaison de largeur avec le colisée est textuelle, §2440–2449.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 14](https://www.swordart-onlineusa.com/aincrad/story/?no=14)
+
+**Incidence sur la carte**
+
+Garder deux volumes distincts, même si leurs largeurs sont comparables. Le matériau noir translucide appartient à la tour.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D29
+
+### Deux campagnes de jeu au-delà du 75ᵉ
+
+**Jeu contre jeu** · [77ᵉ](../etages/077.md) · [79ᵉ](../etages/079.md) · [81ᵉ](../etages/081.md) · [83ᵉ](../etages/083.md) · [85ᵉ](../etages/085.md) · [87ᵉ](../etages/087.md) · [89ᵉ](../etages/089.md) · [91ᵉ](../etages/091.md) · [92ᵉ](../etages/092.md) · [94ᵉ](../etages/094.md) · [96ᵉ](../etages/096.md) · [99ᵉ](../etages/099.md) · [100ᵉ](../etages/100.md)
+
+Le guide de Hollow Fragment décrit par exemple un îlot au 77ᵉ, un désert au 81ᵉ et une cour au 99ᵉ.<br>
+[Guide HF · 77](https://hf.saokouryaku.com/kouryaku/kaisou/77sou.php) · [Guide HF · 81](https://hf.saokouryaku.com/kouryaku/kaisou/81sou.php) · [Guide HF · 99](https://hf.saokouryaku.com/kouryaku/kaisou/99sou.php)
+
+Integral Factor y propose respectivement volcan, hameau boisé et chapelet d’îles. La comparaison complète figure dans les fiches liées.<br>
+[Notice IF japonaise reprise · 77](https://mochiyuki39.com/saoif-floor77-addnews/) · [Notice IF japonaise reprise · 81](https://mochiyuki39.com/saoif-floor81-addnews/) · [Notice IF japonaise reprise · 99](https://mochiyuki39.com/saoif-floor99-addnews/)
+
+**Incidence sur la carte**
+
+Ni ordre de sortie ni langue du guide ne décide du décor du roman. Les deux itinéraires restent identifiés par produit.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D30
+
+### Silhouette aérienne ou élévation métallique ?
+
+**Illustrations et perspectives** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+L’illustration commune aux deux PDF p. 7 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le visuel japonais de la série met en avant des ceintures métalliques superposées, des éléments latéraux et un couronnement à flèche. Les angles masquent des régions différentes.<br>
+[Visuel de la série](https://www.swordart-online.net/aincrad/)
+
+**Incidence sur la carte**
+
+Conserver les décalages de silhouette comme variantes visuelles. Les anneaux visibles ne sont pas un comptage des cent étages. Le grand cercle doré de l’affiche est traité comme élément de composition.
+
+[Retour au registre](#divergences-et-choix-à-conserver)

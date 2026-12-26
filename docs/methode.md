@@ -1,0 +1,59 @@
+# Comment lire les deux pourcentages
+
+[Tableau des 100 étages](../README.md) · [Distinguer les mondes](mondes.md) · [Divergences](divergences.md) · [Textes](lectures.md) · [Catalogue](sources/README.md)
+
+La question de travail est la suivante. Avec les documents retrouvés, jusqu’où peut-on décrire un plateau vide de l’Aincrad du premier SAO, puis prolonger son atmosphère dans les parties qui manquent ? Les deux valeurs sont des estimations éditoriales révisables, par pas de cinq points. Elles ont des dénominateurs différents.
+
+## Connaissance de l’environnement d’origine
+
+L’indice **K** mesure la documentation exploitable pour concevoir un étage. Il ne mesure ni les kilomètres carrés cartographiés ni la proportion d’œuvres lues. Cinq domaines valent chacun 20 points. Les fiches donnent le détail, dans cet ordre.
+
+| Domaine | Questions pratiques |
+|---|---|
+| Relief et étendue | Existe-t-il un contour, un diamètre, des différences d’altitude, une coupe, des lignes de vue ? |
+| Eau et végétation | Quels milieux rencontre-t-on, comment se répartissent-ils, que voit-on à leurs limites ? |
+| Bâti | Connaît-on les formes, les matériaux, la silhouette, l’organisation des volumes et les repères remarquables ? |
+| Parcours | Peut-on relier des lieux par une voie, un cap, un franchissement, une distance ou un temps de marche ? |
+| Ambiance | Quels indices situent la lumière, la météo, la saison, les couleurs, la brume, l’acoustique ou l’état du sol ? |
+
+| Points par domaine | Justification attendue |
+|---:|---|
+| 0 | Aucune information attribuable au décor de départ, numéro seul, source de jeu seule ou piste d’index isolée. |
+| 5 | Un indice local, parfois conditionnel. Une scène recoupée avec une source officielle qui en situe l’action reste à ce niveau quand son cadrage précis est incertain. Un numéro d’étage uniquement attribué par un index vaut zéro. |
+| 10 | Une scène ou une zone exploitable, avec plusieurs caractéristiques. La répartition globale reste en grande partie inconnue. |
+| 15 | Plusieurs points de repère cohérents permettent de relier des secteurs ou de caractériser un motif étendu. |
+| 20 | Organisation à l’échelle de l’étage solidement contrainte dans ce domaine, avec des dimensions ou une vue d’ensemble et des contrôles convergents. |
+
+La somme fournit **K sur 100**. Exemple au 22ᵉ, le relief général et les rives sont situés, plusieurs trajets sont décrits et le chalet est documenté sous des angles différents. Cinq notes de 15 donnent 75 %. Il manque notamment le dessin des rives et un inventaire complet de la campagne. À l’inverse, la mention du 95ᵉ comme objectif ne décrit aucun site, d’où 0 % malgré l’existence d’un parcours de jeu.
+
+Le socle comprend les romans principaux et leurs retours sur le SAO d’origine, les volumes de *Progressive* qui racontent la phase commerciale et les représentations officielles de la même époque. Les caractéristiques propres à une adaptation restent étiquetées. Une illustration signée, vue en traduction, peut contraindre des relations visibles. Une mesure ou un cap uniquement traduit garde sa réserve. On ne donne aucun point supplémentaire pour une copie du même texte, deux reproductions d’une planche, une simple date, un numéro de front, la présence du mot « château » dans un titre ou une conjecture isolée.
+
+## Confiance pour extrapoler ce qui manque
+
+L’indice **E** répond à la question « si on prolonge le décor dans les zones inconnues, quelle confiance accorder à sa cohérence avec le langage graphique et l’ambiance du SAO d’origine ? ». Il mesure une confiance de conception subjective. Il n’annonce aucune probabilité de coïncider avec une future révélation de l’auteur. Il ne s’additionne pas à K.
+
+| E | Interprétation et limites |
+|---:|---|
+| 20–25 % | 20 % pour la seule silhouette et la lumière communes au château. 25 % si un renvoi au premier SAO permet de formuler une hypothèse à contrôler. |
+| 30–40 % | Un plan de la série reste à localiser, ou un indice local du premier SAO suggère une ambiance sans en fixer la répartition. |
+| 45–60 % | Une séquence identifiable, quelques matériaux ou des relations spatiales documentées rendent une ambiance locale plausible. La transposition à l’ensemble reste incertaine. |
+| 65–75 % | Un ensemble de relations visuelles, de parcours ou de matières donne de bons repères pour plusieurs zones. Il manque encore une famille entière de décors, par exemple la campagne autour d’une ville. |
+| 80–90 % | Des scènes complémentaires ou un texte développé et une carte rendent une ambiance d’ensemble défendable. Des secteurs restent à inventer et des choix de support restent ouverts. |
+
+Les deux notes excluent les mondes étrangers, le Nouvel Aincrad d’ALO, les campagnes des jeux, les reconstitutions et la bêta. Une scène de l’animé qui représente explicitement le SAO initial est un témoin visuel de cette époque. Les notes intermédiaires tiennent compte de la richesse et de la cohérence des repères. Un conflit sur le nom d’une ville affecte peu E. Deux jeux qui opposent un désert à un village forestier ne changent aucune note du château initial. Le 50ᵉ peut donner confiance pour les ruelles alors que sa campagne demeure très incertaine. Chaque fiche explique quelle extrapolation porte la note.
+
+## Décisions de lecture
+
+1. **Identifier l’époque.** Séparer bêta, lancement de SAO, passage ultérieur dans le même SAO, Nouvel Aincrad d’ALO, reconstitution et jeux indépendants. Distinguer une salle interne du numéro du plateau qui porte sa tour.
+2. **Identifier la nature de la preuve.** Un paragraphe donne un énoncé, un plan indique une relation visible, un synopsis éditorial situe parfois une scène. Une fiche produit confirme seulement ce qu’elle contient. Les index servent à retrouver un passage.
+3. **Donner priorité au document japonais pour un même passage.** Conserver la variante traduite et le motif de la lecture. Un texte secondaire japonais ne tranche pas en lieu et place de l’original. Si deux productions japonaises diffèrent, le choix artistique reste ouvert.
+4. **Limiter la portée.** Un dessin en coupe ne livre pas un plan, un temps de marche ne vaut pas une distance métrique sans vitesse connue, un cadrage en hiver ne donne pas un climat. L’absence de lieu dans le corpus signifie « non retrouvé ».
+5. **Réviser par pièce.** Pour une nouvelle preuve, noter édition, langue, chapitre ou plan, site et version. Lier la divergence éventuelle, puis revoir seulement les domaines concernés et motiver tout changement de confiance dans l’historique Git.
+
+### Conventions
+
+Les liens courts ouvrent la source ou la concordance des témoins privés. **JP** désigne la langue du document, **FR** le français et **EN** l’anglais. Une romanisation est un outil de recherche. Le japonais disponible figure à côté des formes instables. Le terme « étage » désigne un plateau entier. Les rubriques de parcours, d’ambiance et de vérification ne prescrivent aucun choix de production.
+
+## Historique du barème
+
+Le premier tri donnait 31 étages avec un indice spatial possible. Le contrôle des mondes et de l’attribution des scènes a retiré le 19ᵉ de ce total provisoire. Le plan brumeux est visible dans l’épisode 6, mais son numéro manquait de confirmation primaire. Les indices du 6ᵉ issus du seul index et le poids des plans indirectement situés des 57ᵉ et 59ᵉ ont également été revus à la baisse. Une confirmation ultérieure peut faire remonter ces notes. Les jeux restent disponibles comme références de comparaison sans majorer la confiance, même si leurs cartes sont très détaillées.

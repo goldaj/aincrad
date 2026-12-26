@@ -1,0 +1,56 @@
+# L’enveloppe du château et ses paysages
+
+[Atlas](../README.md) · [Cartes et coupes](cartes/README.md) · [Registre des lectures](lectures.md) · [Divergences](divergences.md)
+
+Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l’eau, une forêt et, sur le côté où la dalle s’arrête, un horizon de nuages. Cette possibilité de voir le ciel latéralement sous un plafond massif est une contrainte plus générale que la forme d’un village. Elle se retrouve dans la description de la lumière du soir au 74ᵉ et dans la vue depuis le chalet du 22ᵉ.
+
+## Forme et échelle
+
+| Élément | Information utilisable | Portée et repère |
+|---|---|---|
+| Structure | Pierre et acier, 100 plateaux superposés, profil global de cône tronqué. | [Prologue japonais](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467948442.html), T1 §2–7 et §2757, F1 p. 9 et 302. [Édition japonaise](https://bookwalker.jp/dee3fcbcd2-ee0a-4c27-b944-8b0aa397ea02/). |
+| Base | Diamètre d’environ 10 km. L’aire citée dans Aria est voisine de 80 km². | [Aria, section 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), G1 §128–131 et [entretien avec Kawahara et Futami](https://dengekionline.com/elem/000/001/067/1067367/). Pour un disque idéal de rayon 5 km, le calcul indépendant donne 78,54 km². |
+| Cité du Départ | Enceinte en demi-cercle d’environ 1 km de diamètre. | Même passage d’Aria. L’aire d’un demi-disque parfait serait de 0,39 km². C’est une approximation du contour, sans mesure de la surface bâtie. |
+| Première tour | Environ 300 m de diamètre et 100 m de haut. Vingt niveaux internes dans le récit. | Aria sections 3 et 6, G1 §130 et §740–744. Aucun rythme régulier des dalles intérieures n’est imposé. |
+| Deuxième plateau | Les dimensions du plateau sont rapprochées de celles du premier. La mesa habitée mesure environ 300 m de diamètre. | G2 §2–4 et 31–38. Ne pas prendre la mesure de la ville pour celle du plateau. |
+| 22ᵉ | Diamètre de l’ordre de 8 km. | T2 §1515, F2 p. 165. Un disque idéal représenterait environ 50,3 km². Lacs et espaces inaccessibles compris. |
+| Hauteur libre | Plusieurs passages donnent environ 100 m. Une version en donne 1 000 au sujet de la vue depuis le chalet. | T1 §245, 273 et 2030, F1 p. 95 et 225, T2 §867. Voir [D03](divergences.md#d03). |
+| Couronne extérieure | Ouverture sur le ciel entre des piliers. | T1 §570 et The Day Before, section 3. La densité et la répétition des appuis ne sont pas établies. |
+| Sommet | Dernière dalle portant un palais rouge à flèches. | T1 §2803–2806, F1 p. 307 et planche p. 7. [Lecture du sommet](cartes/100.md). |
+
+**Ce que les dimensions ne permettent pas de calculer.** Deux diamètres approximatifs ne donnent pas la loi de décroissance des 100 plateaux. Une simple droite passant par les valeurs 10 et 8 km donnerait environ 0,57 km au 100ᵉ. Ce résultat dépend entièrement de l’hypothèse linéaire et des arrondis. Il n’est retenu dans aucune fiche. La hauteur totale demanderait aussi l’épaisseur de chaque dalle, les espacements réels, la base et la coiffe.
+
+## Comment lire les vues d’ensemble
+
+- **PDF 1 et 2, page 7.** Même survol en couleurs. Des couches de nuages coupent le volume à plusieurs hauteurs. La limite du château montre des disques irréguliers, des avancées, quelques surfaces vertes et des masses distinctes dans le ciel. Le sommet paraît engazonné autour d’une zone sombre et d’un édifice rouge. Aucun repère ne rattache chaque saillie à un numéro d’étage.
+- **[Visuel promotionnel japonais de la série](https://www.swordart-online.net/aincrad/), image visual1.** Depuis une vue plus basse, le dessin fait ressortir les ceintures de métal, les ajours, le bord fortement saillant de la base, les prolongements horizontaux et les pointes extérieures. Le haut s’achève par un volume rouge élancé. Les grands anneaux dorés du cadre passent aussi devant le premier plan. Ils sont exclus du relevé du château.
+- **SAO 1, fin du chapitre 24.** L’observation se fait depuis un support extérieur, distinct du centième. La disparition progressive du château n’est pas sa structure permanente. La teinte orange du ciel décrit ce moment, sans imposer une lumière constante au sommet.
+- **[Galerie du premier étage dans Echoes of Aincrad](https://eoa.sao-game.jp/world/).** La tour cylindrique très claire se détache au-dessus d’une crête. Les plans successifs associent des ruines dans les branchages, de l’eau à gauche et une trouée d’atmosphère lumineuse à l’horizon. L’image sert à comparer le traitement du relief dans le jeu, sans redimensionner la tour du roman.
+
+## Deux réseaux de circulation distincts
+
+```mermaid
+flowchart LR
+  A["Plateau inférieur"] --> B["Tour et labyrinthe"]
+  B --> C["Seuil terminal"]
+  C --> D["Escalier interétage"]
+  D --> E["Arrivée sur le plateau suivant"]
+  E --> F["Ville principale atteinte"]
+  F -.-> G["Réseau des portails ouverts"]
+  G -.-> H["Localités desservies en dessous"]
+```
+
+Le prologue décrit un escalier unique d’un plateau au suivant, ainsi que l’ouverture des communications après l’arrivée en ville. Ce sont deux niveaux de lecture distincts. Un départ par le portail du 50ᵉ suivi d’une arrivée sur la place du 61ᵉ ne trace aucune route de surface entre ces villes. Le récit du [passage du 1ᵉʳ au 2ᵉ](cartes/002.md) montre concrètement la distance entre l’escalier et la ville. Un donjon sous une ville, par exemple au 1ᵉʳ ou au 5ᵉ, n’est pas nécessairement la tour menant au plateau supérieur.
+
+## Repères d’ambiance documentés
+
+| Effet | Localisation et témoin | Limite de l’extrapolation |
+|---|---|---|
+| Lumière latérale rasante | [1ᵉʳ](../etages/001.md) §245–246, [74ᵉ](../etages/074.md) §570 | Une dalle peut assombrir la verticale sans supprimer l’horizon. Une pleine lumière diffuse n’indique pas automatiquement l’absence de plafond. |
+| Brume dans les rais, feuillage et souffle du vent | [74ᵉ](cartes/074.md) §570, 826–828, 945 | Distinguer soir rouge et matin jaune. Pour un décor vide, les bruissements du vent et des branches peuvent être décrits séparément du vivant. |
+| Bois humide, mousse et profondeur de champ | [22ᵉ](cartes/022.md), The Day Before 1 et 3 | Les jeunes arbres sur le toit sont liés à un état précis de la maison. |
+| Réverbération de l’eau | [61ᵉ](cartes/061.md) §703–708, [48ᵉ](cartes/048.md) §629–647 | Reflet du lac et mécanique du canal ne produisent pas le même effet. |
+| Texture et son de ville | [50ᵉ](cartes/050.md) §594–603 et [55ᵉ](cartes/055.md) §1422–1442 | Les sons d’activité observés dans les récits renseignent sur la matière et la fonction. Leur présence dans un monde vide reste à décider. |
+| Humidité, surface polie et brume au sol | [75ᵉ](cartes/075.md) §2423–2449 | État du labyrinthe, distinct des voies d’eau et du calcaire urbain. |
+
+Les personnages, les combats et les quêtes ne sont pas des composantes du futur décor étudié. Un événement peut expliquer une variation du lieu, comme la neige de fin décembre ou le changement de position de la maison. Les fiches en gardent la trace lorsque cette variation change la carte.
