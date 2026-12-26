@@ -39,7 +39,7 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 
 Dans le [relevé des observations](../donnees/observations.csv), filtrer sur `perimetre` avant tout rapprochement par numéro. La colonne `usage` distingue les descriptions, les indices à confirmer, les références sans paysage et les versions à comparer. Chaque étage peut avoir plusieurs entrées incompatibles. Le rapprochement sur le seul numéro d’étage donnerait une carte composite sans source.
 
-Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des dix fichiers](lectures.md).
+Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des treize fichiers](lectures.md).
 
 ### Le cas d’Alne
 
@@ -48,3 +48,7 @@ Dans **Calibur du tome 8**, les passages sur les ruelles, les cours et la porte 
 ## Contrôle après l’épisode 14
 
 La [grille de Fairy Dance](visuel/fairy-dance.md) écarte les sites dont les cartouches japonais situent l’action dans un autre monde. Le [rêve de la maison](visuel/15.md) et le [montage de souvenirs](visuel/23.md) sont examinés séparément. La ressemblance entre deux dômes est explicitement verbalisée dans le tome 4. [D64](divergences.md#d64) distingue la comparaison de la localisation réelle du lierre.
+
+## Deux cartes rejetées
+
+La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. Celle de F10 p. 7 représente le secteur de l’Empire du Nord vers Centoria. **Aucune des deux cartes ne fait partie du château.** Voir le [détail par page](sources/scans.md). Il reste possible d’extraire, dans les mêmes volumes, les tours du 55ᵉ ou le diamètre du 1ᵉʳ lorsqu’un retour explicite au premier SAO les identifie.

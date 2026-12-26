@@ -68,3 +68,13 @@ Voir [le relevé du premier épisode](visuel/01.md) pour le rapport entre les po
 3. **Vu depuis un autre jeu**. Les intervalles dorés, les structures suspendues sous la base et les flèches latérales de l’[épisode 25](visuel/25.md) appartiennent à l’apparition du Nouvel Aincrad. T4 §2598 y mentionne trois appuis. [D65](divergences.md#d65) explique les limites de la comparaison.
 
 Pour préciser le sens de « sous-face », « couronne » et « plans de profondeur » et les retrouver à l’écran, voir le [vocabulaire des paysages](visuel/langage.md).
+
+## Deux emprises possibles de la Cité du Départ
+
+Sur un disque de rayon 5 km, la surface théorique vaut 25π, soit 78,54 km². T1 §511, V5 p. 36 et F1 p. 59 attribuent 20 % du plateau à la ville, ce qui ferait 15,71 km². En prenant pour enceinte un demi-disque de rayon 0,5 km, comme le suggère le [texte japonais d’Aria §3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), on trouve 0,125π, soit 0,393 km². Ce calcul compare deux surfaces idéalisées. Il suppose que l’arc du rempart se referme sur un diamètre et que le plateau est un disque complet.
+
+La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les textes visent la même emprise. Le sens de la première estimation en japonais et la possible distinction entre territoire urbain et enceinte sont à préciser. Voir [D67](divergences.md#d67). Le [décompte des 100 plateaux](divergences.md#d66) est en revanche explicite dans le texte japonais.
+
+## L’heure dans les rues
+
+Dans un souvenir d’Aincrad, F9 p. 248 évoque une sonnerie horaire dans les rues principales de tous les niveaux. À Tolbana, le [moulin du centre](sources/aria.md) utilise le vent. T4 §2251 compare une sonnerie d’école au son de la chapelle de la Cité du Départ. L’heure est un repère d’ambiance général. La position des cloches, le nombre de clochers, le timbre et la portée hors de la ville restent à documenter localement.

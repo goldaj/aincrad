@@ -38,7 +38,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 
 ## Lire les documents visuels
 
-**Vue d’ensemble.** La planche p. 7 des deux PDF a été comparée au [premier visuel de la série japonaise](https://www.swordart-online.net/aincrad/). Voir la [lecture de la silhouette](../chateau.md). En plan plongeant, la couronne sommitale est lisible. En vue latérale, les anneaux et le dessous du château le sont davantage. Aucun de ces angles ne constitue une coupe cotée à cent niveaux.
+**Vue d’ensemble.** La planche de F1 et F2 p. 7 et de V5 p. 5 a été comparée au [premier visuel de la série japonaise](https://www.swordart-online.net/aincrad/). Voir la [lecture de la silhouette](../chateau.md). En plan plongeant, la couronne sommitale est lisible. En vue latérale, les anneaux et le dessous du château le sont davantage. Aucun de ces angles ne constitue une coupe cotée à cent niveaux.
 
 **Cartes des romans.** Les planches créditées à Tatsuya Kurusu emploient des figurés. Les dessins de bâtiments ont une taille symbolique. Les positions relatives et les franchissements sont plus exploitables que le nombre de maisons. Les légendes traduites consultées hors catalogue sont des témoins secondaires. Chaque fiche renvoie à l’édition japonaise et précise la langue de la planche effectivement examinée. Les dessins eux-mêmes ne sont pas redistribués.
 

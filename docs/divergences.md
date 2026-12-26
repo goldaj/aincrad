@@ -71,6 +71,13 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D63 · Arbre fruitier, cyprès et conifères du chalet](#d63) | 22 | Souvenir et état de la scène |
 | [D64 · Le dôme est-il tapissé de lierre ?](#d64) | 75 | Comparaison entre deux mondes |
 | [D65 · Compter les appuis du château depuis l’apparition finale ?](#d65) | 1, 100 | Nouvel Aincrad |
+| [D66 · 99 ou 100 plateaux ?](#d66) | 1, 99, 100 | Décompte résolu par le japonais |
+| [D67 · Quelle surface occupe la Cité du Départ ?](#d67) | 1 | Ordre de grandeur incompatible à périmètre égal |
+| [D68 · Comment compter les niveaux de la ferme de Tolbana ?](#d68) | 1 | Bâtiment et plateau |
+| [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
+| [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
+| [D71 · Une évocation royale suffit-elle pour situer un château ?](#d71) | 9 | Renvoi secondaire à contrôler |
+| [D72 · À quel monde appartient le réverbère orangé ?](#d72) | 55 | Retour au présent dans un souvenir |
 
 ## D01
 
@@ -81,8 +88,8 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 Dans SAO 1, ch. 2, le mot 南端 situe la ville au sud. Aria, section 3, précise le point extrême sud. La prairie d’observation est à l’ouest de la ville.<br>
 [SAO 1 JP · 2.1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
 
-Les deux exemplaires de SAO 1 indiquent le nord, T1 §92 et F1 p. 18. Le même couple nord et rebord réapparaît à propos d’une clôture, §541 et p. 64.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+Les traductions de SAO 1 indiquent le nord, T1 §92, F1 p. 18 et V5 p. 11. Le même couple nord et rebord réapparaît à propos d’une clôture, §541, p. 64 et V5 p. 39.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
@@ -99,8 +106,8 @@ Référence documentaire au sud. Contrôler séparément le passage de la clôtu
 Le texte japonais du ch. 3, partie 5, nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens.<br>
 [SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
-Le français indique le nord dans les deux passages, §491 et §499.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+Le français indique le nord dans les deux passages, §491 et §499, ainsi que V5 p. 34–35.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
@@ -114,8 +121,8 @@ Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépen
 
 **Mesure · original du passage à vérifier** · [1ᵉʳ](../etages/001.md) · [22ᵉ](../etages/022.md) · [55ᵉ](../etages/055.md)
 
-À la fenêtre du 22ᵉ, T1 §2030 donne 1 000 m pour le plafond habituel. Le même texte donne 100 m pour le premier niveau aux §245 et 273.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+À la fenêtre du 22ᵉ, T1 §2030 et V5 p. 144 donnent 1 000 m pour le plafond habituel. Le même texte donne 100 m pour le premier niveau aux §245 et 273.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 L’anglais p. 225 indique environ 100 m. Au 55ᵉ, T2 §867 raisonne aussi sur 100 m. Aria donne 100 m pour la tour du 1ᵉʳ.<br>
 [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
@@ -330,8 +337,8 @@ Lier les occurrences portant le même nom. Ne pas reporter sans preuve la nuit d
 
 **Trois positions à distinguer** · [22ᵉ](../etages/022.md)
 
-Le tome 1 évoque un village au nord-ouest avant le déménagement, §2010 et F1 p. 222. Le tome 2 décrit la maison au sud près du rebord, §1514–1515 et F2 p. 165.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+Le tome 1 évoque un village au nord-ouest avant le déménagement, §2010, V5 p. 142 et F1 p. 222. Le tome 2 décrit la maison au sud près du rebord, §1514–1515 et F2 p. 165.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 Le japonais de The Day Before distingue la recherche au sud-ouest et l’arrivée exceptionnelle au nord-ouest après déplacement. Une falaise verticale ferme cette dernière zone. Le manga reprend la maison en déplacement. À 21:33 de l’épisode 10, la piste anglaise annonce un village au sud-ouest.<br>
 [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
@@ -600,8 +607,8 @@ Ni ordre de sortie ni langue du guide ne décide du décor du roman. Les deux it
 
 **Illustrations et perspectives** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
 
-L’illustration commune aux deux PDF p. 7 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
-[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+L’illustration commune à F1 et F2 p. 7 et V5 p. 5 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 Le visuel japonais de la série met en avant des ceintures métalliques superposées, des éléments latéraux et un couronnement à flèche. Les angles masquent des régions différentes. À 19:09 de l’épisode 14, une couronne à arcades sert d’assise à plusieurs tours. La disparition du château est en cours.<br>
 [Visuel de la série](https://www.swordart-online.net/aincrad/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
@@ -891,7 +898,7 @@ L’ordre des monuments est visible, la direction de la caméra ne l’est pas. 
 De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
 
-À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria.<br>
+À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria. Les torches du récit évoluent de l’orange au jaune en S §1035 et G1 §1011.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
@@ -999,8 +1006,8 @@ La colline a désormais un nom attesté dans la série. Le garder distinct de ce
 Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg.<br>
 [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
-Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
+Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. V5 p. 102 et 134 reprend ces noms. Grandum revient en anglais en F9 p. 161–162. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
 
 **Incidence sur la carte**
 
@@ -1122,8 +1129,8 @@ Les deux annonces ont des fonctions différentes. Ne pas tracer deux rayons droi
 
 **Ambiguïté de traduction** · [22ᵉ](../etages/022.md)
 
-La petite maison est dite ronde en T1 §2026 et dans F1 p. 224. Ces deux témoins ne garantissent pas deux traductions indépendantes.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+La petite maison est dite ronde en T1 §2026, V5 p. 143 et dans F1 p. 224. La grande proximité des textes ne garantit pas des traductions indépendantes.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
 
 The Day Before emploie ログハウス pour une maison de rondins avec terrasse. L’épisode 11 montre des murs et un balcon rectilignes, des angles et des rondins horizontaux. Les vues ne couvrent pas tout le périmètre.<br>
 [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
@@ -1239,5 +1246,131 @@ La planche p. 7 des romans, la vue extérieure de l’épisode 14 et les piliers
 **Incidence sur la carte**
 
 Les poutres latérales, les pièces sous la base et les appuis entre deux dalles ont des fonctions et des positions distinctes. Ne pas imposer au premier château le décompte donné à la réapparition.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D66
+
+### 99 ou 100 plateaux ?
+
+**Décompte résolu par le japonais** · [1ᵉʳ](../etages/001.md) · [99ᵉ](../etages/099.md) · [100ᵉ](../etages/100.md)
+
+Le chapitre 3 japonais place le sommet au 第百層 et décrit 99 niveaux au-dessus du premier. La section 9 d’Aria part de la même structure. Le texte T1 §4 et 369 et la note en V5 p. 4 donnent la clé du comptage.<br>
+[SAO 1 JP · 3.3](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469626572.html) · [Aria JP · 9](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100141325.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+La planche V5 p. 5 et le texte p. 13 donnent 99 étages. V5 p. 27 emploie aussi centième pour le sommet. T1 §130 emploie 100 comme la planche F1 p. 7. Le passage français mêle parfois étages à franchir et niveaux du château.<br>
+[V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Conserver les identifiants japonais 001 à 100. Le niveau d’entrée compte au total. La note de V5 explique une convention sans établir une règle de conversion pour chaque phrase.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D67
+
+### Quelle surface occupe la Cité du Départ ?
+
+**Ordre de grandeur incompatible à périmètre égal** · [1ᵉʳ](../etages/001.md)
+
+Les témoins du tome 1 donnent 20 % de la surface du plateau, T1 §511, V5 p. 36, F1 p. 59. Sur un disque de 10 km de diamètre cela ferait environ 15,71 km². La formulation japonaise exacte de ce passage reste à retrouver.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+La section 3 japonaise d’Aria situe un rempart en demi-cercle de 1 km de diamètre sur un plateau d’environ 10 km de diamètre. Un demi-disque de ce diamètre ferait 0,393 km², soit 0,5 % du disque. Écart d’un facteur 40 entre les deux estimations.<br>
+[Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Garder l’enceinte du texte japonais comme référence du noyau fortifié. L’étendue de la ville au sens du premier récit reste à arbitrer. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D68
+
+### Comment compter les niveaux de la ferme de Tolbana ?
+
+**Bâtiment et plateau** · [1ᵉʳ](../etages/001.md)
+
+Les sections 7 et 8 en japonais situent le bâtiment à deux niveaux en bordure de pâture. Le niveau de l’entrée est 一階 et le logement loué 二階. G1 §499–501 décrit clairement la montée.<br>
+[Aria JP · 7](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100128415.html) · [Aria JP · 8](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100135160.html) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+
+S §505–506 emploie le premier étage à la fois pour le logement du bas et pour celui qu’on rejoint après la montée. Les §514 et 531 précisent le niveau de la location.<br>
+[S · Aria FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Décrire rez-de-chaussée et niveau supérieur de la ferme, tous deux sur le premier plateau. La fenêtre de la cour se situe à l’étage du logement.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D69
+
+### Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?
+
+**Calendriers des supports** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+Le 3 décembre, le roman situe encore le repérage de la salle. Le 4 décembre à 10 h, un autre rassemblement précède la marche. La chronologie japonaise marque l’achèvement du 1ᵉʳ le 4.<br>
+[Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [Aria JP · 9](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100141325.html) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+
+L’épisode 2 juxtapose la réunion du 2 et le cartouche du bois le 3 décembre à 10:21, puis l’entrée dans le labyrinthe. Aucun nouveau cartouche dans la salle ne certifie la date de chaque plan suivant.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
+
+**Incidence sur la carte**
+
+Dater le plan forestier du 3 dans la série, conserver le 4 pour le trajet final du roman. Le montage seul ne doit pas servir à chronométrer la traversée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D70
+
+### À onze heures, départ ou arrivée au labyrinthe ?
+
+**Traductions divergentes** · [1ᵉʳ](../etages/001.md)
+
+S §724 place le départ pour le labyrinthe à 11 h. Le dernier niveau est atteint à 12 h 30 au §725.<br>
+[S · Aria FR](lectures.md#concordance-des-exemplaires)
+
+G1 §714 place l’arrivée au labyrinthe à 11 h et le dernier niveau à 12 h 30 au §715. Le texte japonais indexé situe le trajet depuis Tolbana, sans permettre ici le contrôle de cette phrase horaire.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html)
+
+**Incidence sur la carte**
+
+Selon la traduction les 90 minutes couvrent deux parcours différents. Ne pas les convertir en kilomètres de forêt ou en hauteur d’escalier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D71
+
+### Une évocation royale suffit-elle pour situer un château ?
+
+**Renvoi secondaire à contrôler** · [9ᵉ](../etages/009.md)
+
+Les index proposent une résidence royale et renvoient au tome 10 pour l’histoire des elfes.<br>
+[Index SAOP · 9](https://w.atwiki.jp/saop/pages/321.html) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
+
+Le texte accessible de ce tome, p. 247 du lecteur, associe le neuvième à une épée. L’édifice et la carte du lieu n’y sont pas décrits.<br>
+[F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+L’objet permet de retrouver le passage. Il n’apporte aucun point de connaissance sur le terrain. Chercher une attestation indépendante de la résidence dans Progressive ou un récit annexe.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D72
+
+### À quel monde appartient le réverbère orangé ?
+
+**Retour au présent dans un souvenir** · [55ᵉ](../etages/055.md)
+
+F9 p. 161–162 se rappelle les rues et les tours de fer de Grandum. Dans le tome 1 les tours d’acier sont sombres et le vent est froid. L’animé confirme l’aspect métallique.<br>
+[F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09)
+
+Le réverbère en fonte de F9 p. 163 se situe après le retour au présent, à l’extérieur du jeu.<br>
+[F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Retenir les tours et le déplacement urbain. Écarter cette réplique précise de lampadaire pour la description du 55ᵉ.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

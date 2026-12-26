@@ -2,7 +2,7 @@
 
 [Atlas](../README.md) · [Divergences](divergences.md) · [Catalogue](sources/README.md)
 
-Les dix fichiers mis à disposition ont été parcourus dans leur totalité par recherche textuelle. Les résultats, leurs paragraphes voisins, les scènes de trajet, les passages descriptifs et les postfaces ont fait l’objet de lectures ciblées. Cette méthode permet de retrouver des lieux cités en passant plusieurs volumes plus tard. Elle peut manquer une description sans nom ni numéro. Les deux PDF sont en anglais, les cinq ODT numérotés en français. Leur statut de traduction éditée n’est pas établi. Le texte japonais prime.
+Les treize fichiers distincts mis à disposition ont été parcourus dans leur totalité par recherche textuelle. Les résultats, leurs paragraphes voisins, les scènes de trajet, les passages descriptifs et les postfaces ont fait l’objet de lectures ciblées. Cette méthode permet de retrouver des lieux cités en passant plusieurs volumes plus tard. Elle peut manquer une description sans nom ni numéro. Le corpus comprend quatre PDF en anglais et un en français, cinq ODT numérotés et un récit annexe en français ainsi que deux ODT de Progressive en anglais. Leur statut de traduction éditée n’est pas établi. Le texte japonais prime.
 
 Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 dans l’ordre du contenu ODT. Les éléments de paragraphe et de titre sont lus dans l’ordre du document, espaces successifs réduits à un seul. Les pages des PDF sont celles du lecteur, couverture comprise. La pagination imprimée est généralement inférieure d’une unité. Les identifiants ci-dessous permettent un contrôle avec ses propres exemplaires, sans publier les fichiers privés.
 
@@ -20,8 +20,13 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
+| V5 | SAO 1 · Aincrad V5, français | 204 pages | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
+| F9 | SAO 9 · Alicization Beginning, anglais | 376 pages | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
+| F10 | SAO 10 · Alicization Running, anglais | 323 pages | P. 102, 209, 247, 267. Souvenirs du château et limites d’attribution. Carte p. 7 exclue |
 
-**Dédoublonnage.** S et G1 décrivent les mêmes étapes d’Aria. G2 ne couvre pas toute la seconde grande histoire de Progressive 1. F1 et T1, puis F2 et T2, sont des témoins parallèles. Un accord entre deux traductions peut résulter d’une origine commune. Les versions locales ne sont pas assimilées aux éditions commerciales de Yen Press ou d’Ofelbe.
+[Contrôle des 13 fichiers et concordance des trois PDF ajoutés](sources/scans.md) · [Aria, de la ferme à la falaise](sources/aria.md)
+
+**Dédoublonnage.** S et G1 décrivent les mêmes étapes d’Aria. G2 ne couvre pas toute la seconde grande histoire de Progressive 1. F1, T1 et V5, puis F2 et T2, sont des témoins parallèles. Un accord entre deux traductions peut résulter d’une origine commune. Les versions locales ne sont pas assimilées aux éditions commerciales de Yen Press ou d’Ofelbe.
 
 ## Retrouver un passage dans le premier livre
 
