@@ -4,9 +4,20 @@
 
 La question de travail est la suivante. Avec les documents retrouvés, jusqu’où peut-on décrire un plateau vide de l’Aincrad du premier SAO, puis prolonger son atmosphère dans les parties qui manquent ? Les deux valeurs sont des estimations éditoriales révisables, par pas de cinq points. Elles ont des dénominateurs différents.
 
+## Ordre de lecture pour le terrain
+
+1. **Série principale SAO.** Partir de la description d’Aincrad dans les romans principaux, en japonais. Un souvenir explicite de l’ancien château peut être utile même s’il se trouve dans un tome tardif. Le monde de la scène et l’objet du souvenir se vérifient séparément.
+2. **Animé de 2012.** Lire en priorité les volumes visibles, les matières, la couleur, le contraste et les rapports entre les plans. Si le dessin diffère du roman, conserver les deux configurations avec leur repère.
+3. **Progressive.** Compléter la géographie et les mesures là où SAO laisse un blanc. Si les deux décrivent le même fait de façon incompatible, SAO prime. Le lecteur peut toujours retenir l’autre option en consultant le registre.
+4. **Récits annexes, adaptations, jeux et cartes de lecteurs.** Identifier le monde et la version de chacun. Ne pas importer automatiquement un paysage portant le même numéro. Les propositions de lecteurs gardent leurs propres sources et ne majorent pas les scores.
+
+Une traduction du roman principal peut alerter sur une incompatibilité avec Progressive en japonais. Elle ne permet pas de prétendre que le japonais de SAO dit la même chose. Conserver la variante, signaler le contrôle de SAO en attente et éviter de fixer la cote contestée. [D67](divergences.md#d67) applique ce principe à l’emprise de la Cité du Départ.
+
+Pour la 3D et la VR, ouvrir chaque fiche sur le terrain, les parcours et ce qu’il reste à mesurer. Garder les minutages qui permettent de retrouver les plans, les durées de parcours sous conditions et les états de lumière ou de climat. Les dates, rendez-vous et horaires de l’intrigue sont des [notes de lecture](divergences.md#notes-de-lecture), hors calcul et hors arbitrages de modélisation.
+
 ## Priorité à l’original japonais
 
-La [grille de vérification](originaux.md) indique la nature de l’appui principal de chaque constat. Pour chaque scène, donner priorité au texte publié en japonais, puis distinguer le dessin ou le plan original de l’adaptation. Une notice de l’éditeur ne couvre que ses propres affirmations. Les traductions, cartes de fans et résumés sont explicitement attribués. Les deux premières colonnes de la grille permettent de retrouver les passages japonais et les plans minutés sans sélectionner par erreur les sources de fans rédigées en japonais.
+La [grille de vérification](originaux.md) indique la nature de l’appui principal de chaque constat. Pour chaque scène, donner priorité au texte publié en japonais, puis distinguer le dessin ou le plan original de l’adaptation. Une notice de l’éditeur ne couvre que ses propres affirmations. Les traductions, cartes de fans et résumés sont explicitement attribués. Les colonnes par cycle et par média permettent de retrouver les passages japonais et les plans minutés sans sélectionner par erreur les sources de fans rédigées en japonais.
 
 Une position, une ambiance ou une distance lue uniquement en traduction peut éclairer le projet à titre provisoire. Quand une version japonaise est disponible, elle prime systématiquement pour le point correspondant. Aucune cote en conflit non résolu ne fonde à elle seule une hausse du score. Les répétitions entre traductions n’ajoutent aucun point.
 

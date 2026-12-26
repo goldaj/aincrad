@@ -2,25 +2,25 @@
 
 [Atlas](../README.md) · [Cartes](cartes/README.md) · [Textes](lectures.md) · [Sources](sources/README.md)
 
-Ce registre sépare les traductions, les changements d’époque, les écarts entre adaptations et les contradictions encore possibles. La référence documentaire est japonaise lorsque le même passage est vérifiable. La décision sur ce qui sera représenté reste ouverte. Les comparaisons de jeux au-delà du 75ᵉ sont détaillées dans les fiches de chacun des étages concernés.
+Pour construire les lieux, la série principale SAO prime sur Progressive. Chaque passage japonais prime sur ses traductions. L’animé de 2012 fournit le langage visuel. Les versions divergentes restent consultables, y compris les adaptations et les jeux. Les notes sur les éditions, les dates et les horaires sans effet sur la carte sont [regroupées à la fin](#notes-de-lecture).
+
+## Géographie et rendu
 
 | Dossier | Étages | Type |
 |---|---|---|
 | [D01 · Où se trouve la Cité du Départ ?](#d01) | 1 | Traduction · japonais vérifié |
 | [D02 · Quelle porte conduit au village ?](#d02) | 1 | Traduction · japonais vérifié |
-| [D03 · Cent ou mille mètres sous la dalle ?](#d03) | 1, 22, 55 | Mesure · original du passage à vérifier |
+| [D03 · Cent ou mille mètres sous la dalle ?](#d03) | 1, 7, 22, 55 | Échelle · contrôle croisé des romans |
 | [D04 · Place de la fontaine ou gradins ?](#d04) | 1 | Adaptation japonaise |
 | [D05 · Le contour d’une ville n’est pas son symbole](#d05) | 1 | Carte secondaire |
 | [D06 · Le jeu est-il une mesure de la carte des livres ?](#d06) | 1, 2 | Adaptation et mise à jour |
 | [D07 · La forge de Marome](#d07) | 2 | Différence de fonction ou de date |
-| [D08 · Le tome 3 ne désigne pas le même livre](#d08) | 2, 4 | Notices croisées · japonais vérifié |
 | [D09 · Canyons secs ou canaux navigables ?](#d09) | 4 | Époques du même monde |
 | [D10 · Quelle surface relève du terrain naturel ?](#d10) | 5 | Coupe ou plan |
-| [D11 · Jusqu’où allait la bêta ?](#d11) | 6, 10 | Évolution du récit |
 | [D12 · Quels secteurs montre Integral Factor ?](#d12) | 6, 7, 8 | Emprise et continuité |
 | [D13 · Y a-t-il du sol sous les arbres ?](#d13) | 8 | Récits de périodes différentes |
 | [D14 · Un retour dans ALO ne prouve pas un paysage identique](#d14) | 19, 20, 24, 27 | Changement de monde |
-| [D15 · Où se trouve la maison du 22ᵉ ?](#d15) | 22 | Trois positions à distinguer |
+| [D15 · Où se trouve la maison du 22ᵉ ?](#d15) | 22 | Traduction · village au sud-ouest confirmé en japonais |
 | [D16 · Lac unique ou réseau de lacs ?](#d16) | 22 | Descriptions compatibles |
 | [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Cartouche japonais lu · écart avec un index |
 | [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
@@ -39,13 +39,10 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D31 · Pourquoi la carte impose-t-elle un détour si le récit traverse le lac ?](#d31) | 6 | Voie ordinaire et situation exceptionnelle |
 | [D32 · Une forteresse au-dessus ou au-dessous du plateau ?](#d32) | 6 | Point de vue et formulation |
 | [D33 · Où se place la tour dans le secteur oriental ?](#d33) | 6 | Trois échelles de repérage |
-| [D34 · Quel jour situer la halte à Danac et la soirée à Marten ?](#d34) | 57, 59 | Date · origine de l’écart ouverte |
-| [D35 · D’où vient le groupe lors du second trajet vers Marten ?](#d35) | 56, 57, 59 | Deux témoins anglais divergents |
 | [D36 · D’où compter la marche vers la colline ?](#d36) | 19 | Point de départ approximatif |
 | [D37 · Sur quoi donne la fenêtre de l’auberge ?](#d37) | 20, 57 | Scènes distinctes |
 | [D38 · Les roues hydrauliques s’arrêtent-elles la nuit ?](#d38) | 48 | Son et heure de la scène |
 | [D39 · La chambre vue en souvenir appartient-elle au 11ᵉ ou au 12ᵉ ?](#d39) | 11, 12 | Souvenir et identification |
-| [D40 · Le 12 ou le 22 juin 2023 ?](#d40) | 27 | Datations distinctes |
 | [D41 · Pierre, panneaux lumineux ou cristaux ?](#d41) | 27 | Matériau et lumière selon le support |
 | [D42 · Conduit fermé ou quai à ciel ouvert ?](#d42) | 11 | Cadrages à rapprocher |
 | [D43 · Quel milieu entoure les localités ?](#d43) | 25 | Roman et adaptation ludique |
@@ -74,8 +71,6 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D66 · 99 ou 100 plateaux ?](#d66) | 1, 99, 100 | Décompte résolu par le japonais |
 | [D67 · Quelle surface occupe la Cité du Départ ?](#d67) | 1 | Ordre de grandeur incompatible à périmètre égal |
 | [D68 · Comment compter les niveaux de la ferme de Tolbana ?](#d68) | 1 | Bâtiment et plateau |
-| [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
-| [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
 | [D71 · Quelle source situe le château du 9ᵉ ?](#d71) | 9 | Localisation retrouvée dans un autre récit |
 | [D72 · À quel monde appartient le réverbère orangé ?](#d72) | 55 | Retour au présent dans un souvenir |
 | [D73 · Le cercle de tentes et le camp de la rivière sont-ils le même endroit ?](#d73) | 3 | Deux sites distincts |
@@ -95,6 +90,8 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D87 · Comment caler le dallage sur la place de Stachion ?](#d87) | 6 | Test des dimensions du texte japonais |
 | [D88 · Des plateaux de même diamètre dans un château qui se rétrécit ?](#d88) | 1, 5, 6 | Précision et profil |
 | [D89 · Quel lac se trouve près de la capitale du 9ᵉ ?](#d89) | 4, 6, 9 | Souvenirs évoqués à des étages différents |
+| [D91 · Des chênes ou des arbres anciens sans espèce précisée ?](#d91) | 57 | Précision ajoutée dans une traduction |
+| [D92 · La citadelle souterraine se trouve-t-elle sous la clairière ?](#d92) | 22 | Référence à un autre plateau non localisé |
 
 ## D01
 
@@ -103,7 +100,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 **Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
 
 Dans SAO 1, ch. 2, le mot 南端 situe la ville au sud. Aria, section 3, précise le point extrême sud. La prairie d’observation est à l’ouest de la ville.<br>
-[SAO 1 JP · 2.1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
 
 Les traductions de SAO 1 indiquent le nord, T1 §92, F1 p. 18 et V5 p. 11. Le même couple nord et rebord réapparaît à propos d’une clôture, §541, p. 64 et V5 p. 39.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
@@ -121,7 +118,7 @@ Référence documentaire au sud. Contrôler séparément le passage de la clôtu
 **Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
 
 Le texte japonais du ch. 3, partie 5, nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens.<br>
-[SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+[SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 Le français indique le nord dans les deux passages, §491 et §499, ainsi que V5 p. 34–35.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
@@ -136,17 +133,17 @@ Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépen
 
 ### Cent ou mille mètres sous la dalle ?
 
-**Mesure · original du passage à vérifier** · [1ᵉʳ](../etages/001.md) · [22ᵉ](../etages/022.md) · [55ᵉ](../etages/055.md)
+**Échelle · contrôle croisé des romans** · [1ᵉʳ](../etages/001.md) · [7ᵉ](../etages/007.md) · [22ᵉ](../etages/022.md) · [55ᵉ](../etages/055.md)
 
-À la fenêtre du 22ᵉ, T1 §2030 et V5 p. 144 donnent 1 000 m pour le plafond habituel. Le même texte donne 100 m pour le premier niveau aux §245 et 273.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+Au 22ᵉ, le texte japonais de SAO 22, The Day Before §4, montre le chalet à 90 m au-dessus des observateurs, presque contre la dalle. Le plafond habituel est à environ 100 m dans F1 p. 225 et au premier plateau dans T1 §245 et 273. Au 55ᵉ, T2 §867 raisonne également sur 100 m.<br>
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
 
-L’anglais p. 225 indique environ 100 m. Au 55ᵉ, T2 §867 raisonne aussi sur 100 m. Aria donne 100 m pour la tour du 1ᵉʳ.<br>
-[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+T1 §2030 et V5 p. 144 donnent 1 000 m au sujet de la vue depuis le chalet. Le chapitre 1 de Progressive 9 en japonais situe la sous-face à 100 m au-dessus, sauf au dernier plateau. La tour du premier mesure environ 100 m dans Aria.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
 
 **Incidence sur la carte**
 
-Conserver les deux lectures. 100 m est un ordre de grandeur plausible quand il est localement appuyé. La cote du 22ᵉ et une éventuelle règle uniforme demeurent ouvertes.
+Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le japonais de la série principale. Les 90 m sont la hauteur d’une apparition temporaire au-dessus de la clairière. Ni la hauteur exacte en chaque lieu, ni l’épaisseur de la dalle, ni le pas vertical des plateaux ne s’en déduisent. La phrase du §2030 de SAO 1 elle-même reste à contrôler en japonais.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -222,24 +219,6 @@ Une activité de forge est attestée par le second passage. Il ne prouve ni le s
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
-## D08
-
-### Le tome 3 ne désigne pas le même livre
-
-**Notices croisées · japonais vérifié** · [2ᵉ](../etages/002.md) · [4ᵉ](../etages/004.md)
-
-Le roman japonais Progressive 3 décrit l’arrivée au 4ᵉ et ses canaux. Le manga japonais Progressive 3 part du 2ᵉ et de la forge.<br>
-[Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Manga Progressive 3 JP](https://www.kadokawa.co.jp/product/312174800000/)
-
-Chez Yen Press, les textes de présentation consultés attribuent au roman 3 l’épisode de forge et au manga 3 la navigation de Tilnel au 4ᵉ.<br>
-[Progressive EN 3](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive manga 3 EN](https://yenpress.com/titles/9780316348751-sword-art-online-progressive-vol-3-manga)
-
-**Incidence sur la carte**
-
-Classer les références par collection japonaise. Cet écart concerne les notices consultées. Il ne prouve pas une inversion du contenu des livres imprimés.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
 ## D09
 
 ### Canyons secs ou canaux navigables ?
@@ -273,24 +252,6 @@ Un visuel de la bande-annonce du film montre au contraire des étendues de verdu
 **Incidence sur la carte**
 
 Une trouée locale de verdure reste compatible avec la proportion de ruines. Ne pas additionner les aires des souterrains à celles du sol. Utiliser le texte pour les points cardinaux, la coupe pour les différences verticales.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
-## D11
-
-### Jusqu’où allait la bêta ?
-
-**Évolution du récit** · [6ᵉ](../etages/006.md) · [10ᵉ](../etages/010.md)
-
-Le premier roman, dans les deux exemplaires, place la limite au 6ᵉ, T1 §373 et F1 p. 45. Vérifier ce passage dans l’édition japonaise du premier roman.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
-
-Le texte japonais de Progressive 5, section 1, situe la fin du test en cours de 10ᵉ. Le monologue intérieur d’Aria indique le 10ᵉ et le château des Mille Serpents, G1 §933–934 et S §954–955.<br>
-[Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Index SAOP · 10](https://w.atwiki.jp/saop/pages/322.html)
-
-**Incidence sur la carte**
-
-Pour Progressive, retenir le 10ᵉ sur le témoignage japonais. Ne pas convertir cet étage de test en relevé de la version ouverte. Le détail du château provient d’Aria.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -352,17 +313,17 @@ Lier les occurrences portant le même nom. Ne pas reporter sans preuve la nuit d
 
 ### Où se trouve la maison du 22ᵉ ?
 
-**Trois positions à distinguer** · [22ᵉ](../etages/022.md)
+**Traduction · village au sud-ouest confirmé en japonais** · [22ᵉ](../etages/022.md)
 
-Le tome 1 évoque un village au nord-ouest avant le déménagement, §2010, V5 p. 142 et F1 p. 222. Le tome 2 décrit la maison au sud près du rebord, §1514–1515 et F2 p. 165.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+SAO 1 en japonais, ch. 16, donne 南西 pour le petit village entouré de lacs et de forêts. L’épisode 10 à 21:33 va dans le même sens. SAO 22 situe un grand lac au sud-ouest depuis Coral, puis un départ de sentier au sud-ouest depuis sa rive. Le tome 2 signale la maison au sud près du rebord.<br>
+[SAO 1 · fascicule 44 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/044) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
-Le japonais de The Day Before distingue la recherche au sud-ouest et l’arrivée exceptionnelle au nord-ouest après déplacement. Une falaise verticale ferme cette dernière zone. Le manga reprend la maison en déplacement. À 21:33 de l’épisode 10, la piste anglaise annonce un village au sud-ouest.<br>
-[The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+T1 §2010, V5 p. 142 et F1 p. 222 donnent le nord-ouest pour le village. Le nord-ouest existe dans The Day Before, mais il désigne un secteur isolé entre falaises après déplacement exceptionnel. Le manga reprend le déplacement.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [The Day Before JP · 8](https://dengekibunko.jp/trial/sao10th/08.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga)
 
 **Incidence sur la carte**
 
-Ne pas déplacer le chalet au nord-ouest sur la seule foi du village pressenti. Conserver un secteur de départ méridional et une position temporaire isolée. La parcelle habituelle exacte reste à déterminer.
+Retenir le sud-ouest pour le village et le trajet d’approche. Le village évoqué et la parcelle sur la colline restent deux repères distincts. Isoler la destination au nord-ouest. Aucun chemin direct du lac à la cuvette de falaises n’est établi.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -372,15 +333,15 @@ Ne pas déplacer le chalet au nord-ouest sur la seule foi du village pressenti. 
 
 **Descriptions compatibles** · [22ᵉ](../etages/022.md)
 
-Le tome 1, §2025–2030, montre plusieurs lacs dans les bois. The Day Before évoque bois, prairies et lacs sur un relief globalement doux.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
+Le tome 1, §2025–2030, montre plusieurs lacs dans les bois. Dans The Day Before §2, on rejoint depuis Coral un lac d’environ 1 km de diamètre au sud-ouest.<br>
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
 
 Le tome 2, §1515, met l’accent sur un immense lac central, avec le bourg sur la rive sud et le labyrinthe sur la rive nord. L’épisode 13 à 00:05 situe un lac à la sortie de Coral et distingue plusieurs lacs à 03:38.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
 
 **Incidence sur la carte**
 
-Un bassin principal et des plans d’eau secondaires sont compatibles. Le texte ne donne pas leur nombre. Le cartouche コラル郊外の湖 de l’épisode 13 n’identifie pas forcément le bassin central. Les falaises du secteur isolé ne définissent pas tout le relief.
+Un bassin principal et des plans d’eau secondaires sont compatibles. Réserver une entrée au lac du sentier sans le confondre avec le bassin central. Le texte ne donne pas le nombre de lacs. Le cartouche コラル郊外の湖 de l’épisode 13 n’identifie pas forcément le bassin central. Les falaises du secteur isolé ne définissent pas tout le relief.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -427,7 +388,7 @@ Ne pas fusionner les deux arbres. Conserver un état hivernal distinct à chaque
 **Traduction · japonais vérifié** · [47ᵉ](../etages/047.md)
 
 Dans SAO 2, première nouvelle, section 2, p. 29 du lecteur japonais, le terme 南 place la colline au sud. La piste anglaise de l’épisode 4 à 04:43 indique aussi le sud. L’index japonais distingue forêt géante au nord et colline au sud.<br>
-[SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
 
 Le français §108 et l’anglais p. 25 indiquent le nord. Ils font ensuite sortir du village au nord puis marcher vers le nord, §385 et 400, p. 51 et 53. Ils placent aussi la forêt de fleurs géantes au nord.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
@@ -690,42 +651,6 @@ Nommer la zone « est » et préciser la direction « sud-est » pour le point t
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
-## D34
-
-### Quel jour situer la halte à Danac et la soirée à Marten ?
-
-**Date · origine de l’écart ouverte** · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
-
-La chronologie japonaise de KADOKAWA les situe le 11 avril 2024. Le cartouche de Danac de l’épisode 5 à 03:13 confirme cette date.<br>
-[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
-
-Le récit anglais nomme le 23 du mois des Fleurs de cerisier le lendemain. Un dialogue précise que la veille était le deuxième 22 avril passé en jeu. La date de l’événement commémoré est distincte.<br>
-[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
-
-**Incidence sur la carte**
-
-Garder le 11 comme repère de la chronologie japonaise. Ne pas attribuer automatiquement cet écart à la traduction. Revoir le même passage du roman japonais avant de trancher.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
-## D35
-
-### D’où vient le groupe lors du second trajet vers Marten ?
-
-**Deux témoins anglais divergents** · [56ᵉ](../etages/056.md) · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
-
-Après la visite du quartier général au 56ᵉ, le récit anglais en toutes lettres situe le transfert des trois personnes du 59ᵉ au 57ᵉ.<br>
-[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
-
-L’autre version, avec les étages en chiffres, donne un départ du 56ᵉ et la même arrivée à Marten au 57ᵉ.<br>
-[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073)
-
-**Incidence sur la carte**
-
-Laisser le départ de cette seconde visite en suspens. Le premier trajet à deux depuis Danac est distinct. Aucune des deux lectures ne prouve une liaison terrestre.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
 ## D36
 
 ### D’où compter la marche vers la colline ?
@@ -795,24 +720,6 @@ Le dialogue identifie ensuite l’auberge fréquentée au 11ᵉ et l’arbre deh
 **Incidence sur la carte**
 
 Retenir l’auberge et son arbre au 11ᵉ. Garder la chambre vue en souvenir et le lien au conduit conditionnels. Aucun décor crédité au 12ᵉ.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
-## D40
-
-### Le 12 ou le 22 juin 2023 ?
-
-**Datations distinctes** · [27ᵉ](../etages/027.md)
-
-Le cartouche 第27層・迷宮区 à 11:29 de l’épisode 3 affiche le 12 juin 2023. La chronologie japonaise du site de la série donne également le 12.<br>
-[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
-
-Dans The Day After, le témoignage anglais mentionne le 22 juin 2023 et une commémoration deux ans plus tard. Une chronologie secondaire japonaise distingue également les deux supports.<br>
-[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Chronologie SAOP](https://w.atwiki.jp/saop/pages/24.html)
-
-**Incidence sur la carte**
-
-Conserver les deux repères par support. L’image japonaise fixe le 12 pour l’animé. Contrôler le texte du roman japonais avant de conclure à une erreur de traduction.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1020,8 +927,8 @@ La colline a désormais un nom attesté dans la série. Le garder distinct de ce
 
 **Transcription et traduction** · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
 
-Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg.<br>
-[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg. Le texte japonais de SAO 8, section 4, écrit lui aussi グランザム pour la ville de fer du 55ᵉ.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. V5 p. 102 et 134 reprend ces noms. Grandum revient en anglais en F9 p. 161–162. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
@@ -1219,7 +1126,7 @@ Garder l’image explicative au dossier technique de l’animé. Aucune tour ni 
 **Souvenir et état de la scène** · [22ᵉ](../etages/022.md)
 
 Au début du tome 3, la lumière passe dans la cime d’un cyprès. Le lac est au loin et une brise est évoquée. Le retour sur le rêve au §386 nomme le 22ᵉ.<br>
-[T3 · SAO 3 FR](lectures.md#concordance-des-exemplaires)
+[SAO 3 · Fairy Dance JP](https://booklive.jp/product/index/title_id/382776/vol_no/003) · [T3 · SAO 3 FR](lectures.md#concordance-des-exemplaires)
 
 L’épisode 15 montre à 00:10 une branche chargée de fruits rouges devant la maison. Les conifères occupent un autre plan. L’épisode 11 situe le balcon devant les conifères et le lac.<br>
 [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
@@ -1298,7 +1205,7 @@ La section 3 japonaise d’Aria situe un rempart en demi-cercle de 1 km de diam�
 
 **Incidence sur la carte**
 
-Garder l’enceinte du texte japonais comme référence du noyau fortifié. L’étendue de la ville au sens du premier récit reste à arbitrer. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
+La série principale prime pour l’étendue urbaine. Le chiffre de 20 % reste provisoire tant que le japonais de SAO 1 n’a pas été vérifié. Réserver le demi-cercle d’Aria à l’enceinte décrite dans ce passage. Ne pas en faire la limite de la ville de SAO 1. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1317,42 +1224,6 @@ S §505–506 emploie le premier étage à la fois pour le logement du bas et po
 **Incidence sur la carte**
 
 Décrire rez-de-chaussée et niveau supérieur de la ferme, tous deux sur le premier plateau. La fenêtre de la cour se situe à l’étage du logement.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
-## D69
-
-### Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?
-
-**Calendriers des supports** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
-
-Le 3 décembre, le roman situe encore le repérage de la salle. Le 4 décembre à 10 h, un autre rassemblement précède la marche. La chronologie japonaise marque l’achèvement du 1ᵉʳ le 4.<br>
-[Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [Aria JP · 9](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100141325.html) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
-
-L’épisode 2 juxtapose la réunion du 2 et le cartouche du bois le 3 décembre à 10:21, puis l’entrée dans le labyrinthe. Aucun nouveau cartouche dans la salle ne certifie la date de chaque plan suivant.<br>
-[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
-
-**Incidence sur la carte**
-
-Dater le plan forestier du 3 dans la série, conserver le 4 pour le trajet final du roman. Le montage seul ne doit pas servir à chronométrer la traversée.
-
-[Retour au registre](#divergences-et-choix-à-conserver)
-
-## D70
-
-### À onze heures, départ ou arrivée au labyrinthe ?
-
-**Traductions divergentes** · [1ᵉʳ](../etages/001.md)
-
-S §724 place le départ pour le labyrinthe à 11 h. Le dernier niveau est atteint à 12 h 30 au §725.<br>
-[S · Aria FR](lectures.md#concordance-des-exemplaires)
-
-G1 §714 place l’arrivée au labyrinthe à 11 h et le dernier niveau à 12 h 30 au §715. Le texte japonais indexé situe le trajet depuis Tolbana, sans permettre ici le contrôle de cette phrase horaire.<br>
-[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html)
-
-**Incidence sur la carte**
-
-Selon la traduction les 90 minutes couvrent deux parcours différents. Ne pas les convertir en kilomètres de forêt ou en hauteur d’escalier.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1697,3 +1568,198 @@ Le texte anglais de Barcarolle évoque une promenade en barque dans une ville du
 Placer un lac proche de la capitale à titre de souvenir. Ne pas lui donner les dimensions de タルファ湖. Ne pas imposer une rive au pied du palais, une seconde étendue d’eau ou une liaison avec le logement du 4ᵉ.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
+
+## D91
+
+### Des chênes ou des arbres anciens sans espèce précisée ?
+
+**Précision ajoutée dans une traduction** · [57ᵉ](../etages/057.md)
+
+Le japonais de SAO 8 décrit au sortir de la ville une prairie parsemée de vieux arbres noueux. Le paragraphe mentionne le retour du vert au printemps.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008)
+
+Le témoin anglais décrit de vieux chênes. L’information est plus précise que le terme générique du passage japonais.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Pour le relevé botanique, conserver l’âge apparent, les nœuds, le retour du vert et l’espacement. Le chêne constitue une option compatible, sans être l’unique espèce imposée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D92
+
+### La citadelle souterraine se trouve-t-elle sous la clairière ?
+
+**Référence à un autre plateau non localisé** · [22ᵉ](../etages/022.md)
+
+Dans The Day Before §4, le passage 十何層だかに renvoie à un étage dans la dizaine dont le numéro n’est pas précisé. Le lieu humide est dans une montagne posée sur le terrain. L’épaisseur limitée du sol est explicitement discutée.<br>
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022)
+
+La formulation anglaise peut faire penser à une douzaine de niveaux du château lui-même. L’index secondaire rattache le souvenir aux étages de la dizaine.<br>
+[SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index 1×](https://w.atwiki.jp/saop/pages/452.html)
+
+**Incidence sur la carte**
+
+Aucun sous-sol de cette taille sous la clairière du 22ᵉ. Garder la grande citadelle comme lieu orphelin et éviter de la recopier sur dix fiches ou d’inventer une profondeur.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## Notes de lecture
+
+Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les plans ni les pourcentages.
+
+| Dossier | Étages | Type |
+|---|---|---|
+| [D08 · Le tome 3 ne désigne pas le même livre](#d08) | 2, 4 | Notices croisées · japonais vérifié |
+| [D11 · Jusqu’où allait la bêta ?](#d11) | 6, 10 | Évolution du récit |
+| [D34 · Quel jour situer la halte à Danac et la soirée à Marten ?](#d34) | 57, 59 | Deux sources japonaises divergent |
+| [D35 · D’où vient le groupe lors du second trajet vers Marten ?](#d35) | 56, 57, 59 | Deux témoins anglais divergents |
+| [D40 · Le 12 ou le 22 juin 2023 ?](#d40) | 27 | Datations distinctes |
+| [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
+| [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
+| [D90 · À quelle heure a lieu le rendez-vous à Marten ?](#d90) | 57 | Traduction · japonais vérifié |
+
+## D08
+
+### Le tome 3 ne désigne pas le même livre
+
+**Notices croisées · japonais vérifié** · [2ᵉ](../etages/002.md) · [4ᵉ](../etages/004.md)
+
+Le roman japonais Progressive 3 décrit l’arrivée au 4ᵉ et ses canaux. Le manga japonais Progressive 3 part du 2ᵉ et de la forge.<br>
+[Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Manga Progressive 3 JP](https://www.kadokawa.co.jp/product/312174800000/)
+
+Chez Yen Press, les textes de présentation consultés attribuent au roman 3 l’épisode de forge et au manga 3 la navigation de Tilnel au 4ᵉ.<br>
+[Progressive EN 3](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive manga 3 EN](https://yenpress.com/titles/9780316348751-sword-art-online-progressive-vol-3-manga)
+
+**Note de source**
+
+Classer les références par collection japonaise. Cet écart concerne les notices consultées. Il ne prouve pas une inversion du contenu des livres imprimés.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D11
+
+### Jusqu’où allait la bêta ?
+
+**Évolution du récit** · [6ᵉ](../etages/006.md) · [10ᵉ](../etages/010.md)
+
+Le premier roman, dans les deux exemplaires, place la limite au 6ᵉ, T1 §373 et F1 p. 45. Vérifier ce passage dans l’édition japonaise du premier roman.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Le texte japonais de Progressive 5, section 1, situe la fin du test en cours de 10ᵉ. Le monologue intérieur d’Aria indique le 10ᵉ et le château des Mille Serpents, G1 §933–934 et S §954–955.<br>
+[Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Index SAOP · 10](https://w.atwiki.jp/saop/pages/322.html)
+
+**Note de source**
+
+Pour Progressive, retenir le 10ᵉ sur le témoignage japonais. Ne pas convertir cet étage de test en relevé de la version ouverte. Le détail du château provient d’Aria.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D34
+
+### Quel jour situer la halte à Danac et la soirée à Marten ?
+
+**Deux sources japonaises divergent** · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+Dans le roman japonais SAO 8, section 4, le lendemain est le 23 du mois des cerisiers, サクラの月二十三日. Le témoin anglais confirme le 23 et un dialogue évoque la veille comme deuxième 22 avril en jeu.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+La chronologie japonaise de KADOKAWA donne le 11 avril 2024 pour la halte et la soirée. Le cartouche de Danac de l’épisode 5 à 03:13 confirme cette date. Le lendemain à Marten est annoncé sans nouveau chiffre.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
+
+**Note de source**
+
+Conserver le 22 puis le 23 pour la lecture du roman, le 11 puis le lendemain pour la série et la chronologie. Ne pas traiter la différence comme une erreur de traduction. La date plus ancienne sur le monument est celle d’un événement distinct.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D35
+
+### D’où vient le groupe lors du second trajet vers Marten ?
+
+**Deux témoins anglais divergents** · [56ᵉ](../etages/056.md) · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+Après la visite du quartier général au 56ᵉ, le récit anglais en toutes lettres situe le transfert des trois personnes du 59ᵉ au 57ᵉ.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+L’autre version, avec les étages en chiffres, donne un départ du 56ᵉ et la même arrivée à Marten au 57ᵉ.<br>
+[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073)
+
+**Note de source**
+
+Laisser le départ de cette seconde visite en suspens. Le premier trajet à deux depuis Danac est distinct. Aucune des deux lectures ne prouve une liaison terrestre.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D40
+
+### Le 12 ou le 22 juin 2023 ?
+
+**Datations distinctes** · [27ᵉ](../etages/027.md)
+
+Le cartouche 第27層・迷宮区 à 11:29 de l’épisode 3 affiche le 12 juin 2023. La chronologie japonaise du site de la série donne également le 12.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+Dans The Day After, le témoignage anglais mentionne le 22 juin 2023 et une commémoration deux ans plus tard. Une chronologie secondaire japonaise distingue également les deux supports.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Chronologie SAOP](https://w.atwiki.jp/saop/pages/24.html)
+
+**Note de source**
+
+Conserver les deux repères par support. L’image japonaise fixe le 12 pour l’animé. Contrôler le texte du roman japonais avant de conclure à une erreur de traduction.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D69
+
+### Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?
+
+**Calendriers des supports** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+Le 3 décembre, le roman situe encore le repérage de la salle. Le 4 décembre à 10 h, un autre rassemblement précède la marche. La chronologie japonaise marque l’achèvement du 1ᵉʳ le 4.<br>
+[Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [Aria JP · 9](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100141325.html) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+
+L’épisode 2 juxtapose la réunion du 2 et le cartouche du bois le 3 décembre à 10:21, puis l’entrée dans le labyrinthe. Aucun nouveau cartouche dans la salle ne certifie la date de chaque plan suivant.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
+
+**Note de source**
+
+Dater le plan forestier du 3 dans la série, conserver le 4 pour le trajet final du roman. Le montage seul ne doit pas servir à chronométrer la traversée.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D70
+
+### À onze heures, départ ou arrivée au labyrinthe ?
+
+**Traductions divergentes** · [1ᵉʳ](../etages/001.md)
+
+S §724 place le départ pour le labyrinthe à 11 h. Le dernier niveau est atteint à 12 h 30 au §725.<br>
+[S · Aria FR](lectures.md#concordance-des-exemplaires)
+
+G1 §714 place l’arrivée au labyrinthe à 11 h et le dernier niveau à 12 h 30 au §715. Le texte japonais indexé situe le trajet depuis Tolbana, sans permettre ici le contrôle de cette phrase horaire.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [Aria JP · 10](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html)
+
+**Note de source**
+
+Selon la traduction les 90 minutes couvrent deux parcours différents. Ne pas les convertir en kilomètres de forêt ou en hauteur d’escalier.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D90
+
+### À quelle heure a lieu le rendez-vous à Marten ?
+
+**Traduction · japonais vérifié** · [57ᵉ](../etages/057.md)
+
+Au début de la section 4 de l’incident en zone sûre, le texte japonais donne dix heures précises pour le rendez-vous au portail du 57ᵉ. Un peu plus loin, le retour sur la place s’accompagne de la sonnerie d’onze heures.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008)
+
+Le témoin anglais du même petit déjeuner au portail donne neuf heures précises.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Note de source**
+
+Pour le roman retenir 10 h, puis 11 h. La bruine appartient au premier état et la brume plus dense au second. L’existence d’une cloche ne donne pas sa position. La divergence de date avec l’animé relève de D34.
+
+[Retour aux notes](#notes-de-lecture)

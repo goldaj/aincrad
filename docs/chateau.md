@@ -15,11 +15,13 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 | Première tour | Environ 300 m de diamètre et 100 m de haut. Vingt niveaux internes dans le récit. | Aria sections 3 et 6, G1 §130 et §740–744. Aucun rythme régulier des dalles intérieures n’est imposé. |
 | Deuxième plateau | Les dimensions du plateau sont rapprochées de celles du premier. La mesa habitée mesure environ 300 m de diamètre. | G2 §2–4 et 31–38. Ne pas prendre la mesure de la ville pour celle du plateau. |
 | 22ᵉ | Diamètre de l’ordre de 8 km. | T2 §1515, F2 p. 165. Un disque idéal représenterait environ 50,3 km². Lacs et espaces inaccessibles compris. |
-| Hauteur libre | Plusieurs passages donnent environ 100 m. Une version en donne 1 000 au sujet de la vue depuis le chalet. | T1 §245, 273 et 2030, F1 p. 95 et 225, T2 §867. Voir [D03](divergences.md#d03). |
+| Espace sous la dalle | Ordre de grandeur général de 100 m, hors dernier plateau. Au 22ᵉ, le chalet décrit à 90 m au-dessus de la clairière frôle la dalle. | [SAO 22, The Day Before §4](https://booklive.jp/product/index/title_id/382776/vol_no/022), T1 §245 et 273, F1 p. 225, T2 §867. [Progressive 9, ch. 1](https://booklive.jp/product/index/title_id/382778/vol_no/009) donne la valeur générale. Les 1 000 m de T1 §2030 restent consignés dans [D03](divergences.md#d03). |
 | Couronne extérieure | Ouverture sur le ciel entre des piliers. | T1 §570 et The Day Before, section 3. La densité et la répétition des appuis ne sont pas établies. |
 | Sommet | Dernière dalle portant un palais rouge à flèches. | T1 §2803–2806, F1 p. 307 et planche p. 7. [Lecture du sommet](cartes/100.md). |
 
 **Ce que les dimensions ne permettent pas de calculer.** Deux diamètres approximatifs ne donnent pas la loi de décroissance des 100 plateaux. Une simple droite passant par les valeurs 10 et 8 km donnerait environ 0,57 km au 100ᵉ. Ce résultat dépend entièrement de l’hypothèse linéaire et des arrondis. Il n’est retenu dans aucune fiche. La hauteur totale demanderait aussi l’épaisseur de chaque dalle, les espacements réels, la base et la coiffe.
+
+Pour une coupe de travail, utiliser les [repères de taille](cartes/echelles.md). Un relief raccourcit localement la verticale disponible si la sous-face reste plane. Les profils de terrain et les irrégularités du plafond restent à mesurer. La valeur de 100 m ne permet ni d’imposer une hauteur libre constante au-dessus de chaque colline ni de fixer un château de 10 km de haut.
 
 ## Comment lire les vues d’ensemble
 
@@ -74,15 +76,17 @@ Pour préciser le sens de « sous-face », « couronne » et « plans de profond
 
 Sur un disque de rayon 5 km, la surface théorique vaut 25π, soit 78,54 km². T1 §511, V5 p. 36 et F1 p. 59 attribuent 20 % du plateau à la ville, ce qui ferait 15,71 km². En prenant pour enceinte un demi-disque de rayon 0,5 km, comme le suggère le [texte japonais d’Aria §3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), on trouve 0,125π, soit 0,393 km². Ce calcul compare deux surfaces idéalisées. Il suppose que l’arc du rempart se referme sur un diamètre et que le plateau est un disque complet.
 
-La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les textes visent la même emprise. Le sens de la première estimation en japonais et la possible distinction entre territoire urbain et enceinte sont à préciser. Voir [D67](divergences.md#d67). Le [décompte des 100 plateaux](divergences.md#d66) est en revanche explicite dans le texte japonais.
+La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les textes visent la même emprise. La série principale prime pour la ville. Son chiffre est encore provisoire en l’absence du passage japonais. Le contour du rempart de Progressive est un relevé séparé. La distinction entre territoire urbain et enceinte est une hypothèse à vérifier. Voir [D67](divergences.md#d67). Le [décompte des 100 plateaux](divergences.md#d66) est en revanche explicite dans le texte japonais.
 
 ## Saisons et éclairage
 
 Le [prologue japonais de Canon I](https://booklive.jp/product/index/title_id/382778/vol_no/005) compare le froid de janvier au ressenti du mois d’août pendant le test. Le cycle général suit les saisons, avec un contraste thermique atténué. Certains plateaux maintiennent un climat particulier. Vérifier ce caractère séparément, sans imposer de neige à tous les étages au même instant.
 
-Le [couchant du 5ᵉ](sources/progressive-4.md) illustre la possibilité de recevoir la lumière par un côté puis de perdre presque toute la lumière lunaire réfléchie par la dalle. Le [lac du 6ᵉ](sources/progressive-6.md) donne un tout autre aspect au soleil. L’heure, le lieu et la vue sur le rebord conditionnent le résultat.
+Le [couchant du 5ᵉ](sources/progressive-4.md) illustre la possibilité de recevoir la lumière par un côté puis de perdre presque toute la lumière lunaire réfléchie par la dalle. Le [lac du 6ᵉ](sources/progressive-6.md) donne un tout autre aspect au soleil. La hauteur du soleil, le lieu et la vue sur le rebord conditionnent le résultat.
 
-## L’heure dans les rues
+La place de [レクシオ au 7ᵉ](https://booklive.jp/product/index/title_id/382778/vol_no/007) donne un deuxième mode d’éclairage. La sous-face sert de source étendue sans montrer le soleil au zénith. La fraîcheur à l’ombre d’un feuillu demeure perceptible. Le [chapitre 1 de Progressive 9](https://booklive.jp/product/index/title_id/382778/vol_no/009) confirme un éclairement abondant de l’ensemble du plateau par temps clair. Garder distincts les rayons qui entrent par la couronne et la lumière diffuse du plafond.
+
+## Repères sonores dans les rues
 
 Dans un souvenir d’Aincrad, F9 p. 248 évoque une sonnerie horaire dans les rues principales de tous les niveaux. À Tolbana, le [moulin du centre](sources/aria.md) utilise le vent. T4 §2251 compare une sonnerie d’école au son de la chapelle de la Cité du Départ. L’heure est un repère d’ambiance général. La position des cloches, le nombre de clochers, le timbre et la portée hors de la ville restent à documenter localement.
 

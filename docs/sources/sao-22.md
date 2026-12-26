@@ -13,6 +13,23 @@ Deux pièges symétriques traversent *Kiss and Fly*. Dans **The Day Before**, un
 
 ## The Day Before
 
+### Du portail au chalet
+
+La [section 2 de SAO 22 en japonais](https://booklive.jp/product/index/title_id/382776/vol_no/022) permet de tracer le trajet local. Le [chapitre 16 de SAO 1](https://booklive.jp/product/index/title_id/20055902/vol_no/044) donne le secteur du village. Cette annonce ne précise pas la parcelle du chalet.
+
+| Point de vue | Repère spatial | Conséquence pour la carte |
+|---|---|---|
+| Village évoqué au 61ᵉ | Le terme 南西 désigne le sud-ouest du 22ᵉ. | Le nord-ouest de T1 §2010, V5 p. 142 et F1 p. 222 reste indiqué dans [D15](../divergences.md#d15). |
+| À la sortie du portail de Coral | Un grand lac est au sud-ouest. Son diamètre avoisine le kilomètre. | Ne pas donner ce diamètre au lac central ni à tous les lacs. |
+| En longeant la rive | Environ un demi-tour sur le grand chemin, jusqu’à un conifère remarquable, semblable à un sugi. | Garder les deux sens de contournement ouverts. Une demi-circonférence idéale vaudrait 1,57 km. La forme exacte du rivage et le retrait du chemin ne sont pas donnés. |
+| Au pied de l’arbre | Le petit sentier s’échappe vers le sud-ouest puis monte. | L’arbre signale la bifurcation, pas la maison. Garder une rupture de visibilité au franchissement de la colline. |
+| En haut | Clairière circulaire et herbeuse, conifères, pilier puis ciel. | La vue de la pelouse vers le pilier et la vue de la chambre vers les lacs donnent deux orientations locales à conserver, sans azimut chiffré. |
+| Au nord de la clairière, §4 | Un autre grand arbre marque la verticale. Dans la scène exceptionnelle, le dessous du chalet se voit à 90 m au-dessus des observateurs, presque au contact de la dalle. | [D03](../divergences.md#d03). C’est un indice fort pour l’espace vertical, sans fournir la hauteur habituelle du plancher. |
+
+Le [chapitre d’ouverture de SAO 3](https://booklive.jp/product/index/title_id/382776/vol_no/003) évoque depuis le porche le jardin devant, la cuisine en arrière, la lumière à travers le cyprès et la brise qui vient du lac. Garder ce souvenir distinct de la vue du [22ᵉ enneigé de SAO 7](https://booklive.jp/product/index/title_id/382776/vol_no/007), explicitement situé dans le Nouvel Aincrad.
+
+Le quatrième domaine du [barème](../methode.md) gagne 5 points au 22ᵉ avec la bifurcation et les deux directions vérifiées. La fiche passe de 85 à **90 % de connaissance**. La confiance reste à **90 %**. Au 25ᵉ, le passage japonais confirme le texte anglais déjà compté. Aucune mesure de largeur de voie ou de profondeur ne s’y ajoute.
+
 ### Une clairière, puis la mémoire d’un autre étage
 
 Le [22ᵉ](../cartes/022.md) est le lieu de recherche du chalet. La section 1 japonaise décrit l’accès depuis le bord d’un lac. Dans la section 5, l’entrecroisement des branches masque ce qui vole au-dessus de la forêt. Le grand sugi, un conifère japonais, devient un repère de position. Les deux à trois minutes de traversée se rapportent à cette séquence particulière.
@@ -21,7 +38,9 @@ Au début du récit, le regard se porte vers la dalle supérieure. L’évocatio
 
 ### La forteresse sans numéro assuré
 
-Dans la discussion sur la possibilité d’un sous-sol, le témoin anglais décrit une immense citadelle humide, à l’intérieur d’une montagne. La formule anglaise sur la douzaine de niveaux est équivoque à la traduction. Elle peut évoquer les étages du bâtiment. [L’index des lecteurs](https://w.atwiki.jp/saop/pages/452.html) propose un plateau dans la dizaine. Il faut relire cette phrase en japonais avant d’en tirer une affectation. Aucun des plateaux 10 à 19 ne reçoit ce château par défaut.
+Le [texte japonais, section 4](https://booklive.jp/product/index/title_id/382776/vol_no/022), indique 十何層だかに, un étage de la dizaine dont le numéro exact n’est pas remémoré. La forteresse dite souterraine, immense et humide, se trouve **dans le volume d’une montagne**, au-dessus du terrain de base. La discussion invoque la faible épaisseur disponible sous le sol. C’est une contrainte pour les coupes, sans valeur chiffrée. L’[index des lecteurs](https://w.atwiki.jp/saop/pages/452.html) concorde sur l’intervalle. La lecture anglaise est comparée en [D92](../divergences.md#d92). Aucun étage particulier ne reçoit cette citadelle.
+
+Le passage incite à noter, pour chaque galerie, si elle est sous une maison, dans un talus, sous le sol moyen ou dans la masse d’une montagne. Il ne démontre pas l’impossibilité de tout souterrain. Les ruines sous Karluin fournissent un contre-exemple à une interdiction générale.
 
 ## The Day After
 

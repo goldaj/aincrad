@@ -1,0 +1,39 @@
+# Dimensions utiles pour les plans et les coupes
+
+[Atlas](../../README.md) · [Schémas](README.md) · [Structure commune](../chateau.md) · [Vérifications japonaises](../originaux.md) · [Conflits](../divergences.md)
+
+**Ordre de lecture.** Les mesures de la série principale SAO priment. Les chiffres de Progressive précisent les emplacements laissés ouverts. Les lignes marquées « traduction » attendent le passage japonais correspondant. Une unité convertie garde la précision du texte initial. Un ouvrage qui indique « environ » ou « plus de » ne donne pas une borne rigide dans les deux sens.
+
+## Du disque à la rue
+
+| Objet mesuré | Indication utilisable | Témoin et portée | Question à garder ouverte |
+|---|---|---|---|
+| Château | 100 plateaux superposés | [SAO 1 JP, prologue et ch. 3](../divergences.md#d66) | Épaisseur et nombre de ceintures visibles en façade |
+| Base | Diamètre voisin de 10 km | [Structure et entretien avec l’auteur](../chateau.md) | La couronne de pierre et les falaises peuvent casser le cercle habitable. |
+| [1 · Cité du Départ](001.md) | 20 % du disque dans les traductions de SAO 1. Rempart d’environ 1 km de diamètre en demi-cercle dans Aria JP | [D67](../divergences.md#d67) | Deux emprises à conserver séparément, sans agrandir toute l’enceinte pour faire coïncider les chiffres. |
+| [1 · première tour](001.md) | Environ 300 m de diamètre et 100 m de haut, 20 niveaux internes | [Aria](../sources/aria.md) | Ni niveaux de 5 m obligatoires ni modèle de toutes les tours |
+| [2 · accès à Urbus](002.md) | 48 marches en lacets, ville distante d’environ 1 km, mesa d’environ 300 m de diamètre | [Traductions fournies](../sources/progressive-1-2.md) | Ne pas confondre dénivelé, longueur du chemin et largeur de ville. |
+| [3 · forêt de Zumfut](003.md) | Troncs d’environ 30 m de diamètre et plus de 60 m de haut | [Traductions du Concerto et rappel du tome 7](../divergences.md#d74) | La distance libre au centre des trois troncs reste à mesurer. |
+| [4 · lac d’altitude](004.md) | Environ 300 m de large | [Récit et planche](../divergences.md#d77) | Ce bassin de caldeira est distinct du plan d’eau urbain. |
+| [5 · champ de ruines](005.md) | Diamètre de 10 km, terrain naturel d’environ 30 % au plus | [Progressive 4 JP](../sources/progressive-4.md) | Le pourcentage ne donne pas la distribution des îlots naturels. |
+| [6 · plateau et lac](006.md) | Diamètre de 10 km. Traversée de l’eau proche de 1 km | [Progressive 6 JP](../sources/progressive-6.md) | Étoile à cinq branches. Éviter un disque d’eau régulier. |
+| [6 · place de Stachion](006.md) | Côté de 50 m. Dalles de 20 cm groupées par neuf | [Progressive 5 JP](../divergences.md#d87) | 27 groupes donneraient 48,6 m sans joints ni bordure. Le rythme a plus de valeur que l’ajustement au centimètre. |
+| [22 · ensemble](022.md) | Diamètre d’environ 8 km | SAO 2, T2 §1515 et F2 p. 165, [concordance](../lectures.md) | Mesure du plateau, sans rapport avec le diamètre du lac. |
+| [22 · chemin du chalet](022.md) | Lac d’environ 1 km de diamètre, chemin suivi sur environ un demi-tour | [SAO 22 JP, §2](../sources/sao-22.md) | Direction de contournement et position par rapport au bassin central à préciser. |
+| [50 · Algade](050.md) | Portail métallique d’environ 5 m au centre d’une place ronde | SAO 1, [textes fournis](../../etages/050.md) | Le portail ne donne pas le diamètre de la place. |
+
+## Quelle verticale réserver ?
+
+| Situation | Contrainte pour la coupe | Source |
+|---|---|---|
+| Dalle au-dessus du regard | Retenir une centaine de mètres comme ordre de grandeur général, hors sommet. Séparer le niveau moyen du sol, les bosses du relief, le vide et l’épaisseur structurelle. | [SAO 22 §4 et Progressive 9 ch. 1](../divergences.md#d03) |
+| Dans la clairière du 22ᵉ | L’objet observé à 90 m frôle la sous-face. Ne pas en déduire une hauteur de maison de 10 m. Le point observé, son altitude exacte et l’intervalle restant sont imprécis. | [Lecture de la clairière](../sources/sao-22.md) |
+| Sous une montagne | Une forteresse dite souterraine peut tenir dans un relief positif. Réserver la cote du sol extérieur et celle du toit rocheux séparément. | [SAO 22, souvenir sans numéro exact](../divergences.md#d92) |
+| Au-dessus du 100ᵉ | La vue du palais s’ouvre au-dessus de la dernière dalle. Le plafond commun ne s’applique plus. | [Sommet](100.md) et [épisode 14](../visuel/14.md) |
+
+## Vérifications à hauteur de regard
+
+- **Approche**. À chaque seuil, noter ce que masque la crête et ce qui réapparaît après la montée. Au 22ᵉ, le départ de la sente se lit au ras des racines. La clairière ne se découvre qu’après l’ascension.
+- **Éclairage**. Vérifier indépendamment l’ouverture latérale et le plafond lumineux. Dans [レクシオ](007.md), on peut être au grand jour sans voir le soleil au-dessus de soi. Au [74ᵉ](074.md), le soleil bas découpe les plans de végétation.
+- **Échelle humaine**. Relever les marches, assises, garde-corps, entrées et points de vue avant d’estimer une pente ou la largeur d’une voie. Aucun gabarit d’avatar n’est imposé par ces fiches.
+- **Mouvement**. Un temps de trajet sans vitesse et sans type de déplacement ne donne pas une distance. Une ellipse, un portail ou un souvenir ne créent pas de continuité physique.

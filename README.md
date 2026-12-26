@@ -2,9 +2,11 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
+[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Dimensions](docs/cartes/echelles.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
+
+**Géographie** — La série principale *Sword Art Online* prime sur *Progressive*. Celui-ci précise les lieux dont la série principale ne donne pas le détail. Chaque original japonais prime sur ses traductions. L’animé de 2012 guide les matières, la lumière et l’ambiance. [Appliquer ces priorités](docs/methode.md).
 
 ## Ce que contient le relevé
 
@@ -13,10 +15,10 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 36 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 64 avec 0 % dans cette grille. |
 | 20 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 21 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 470 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 485 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 30 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
 | 25 épisodes de la saison 1 | [Index des plans](docs/visuel/README.md), [43 cartouches japonais](docs/visuel/cartouches.md) et [65 plans du nuancier](docs/visuel/nuancier.md). Contrôle des changements de monde et des souvenirs. |
-| 89 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 92 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les treize exemplaires transmis. Voir en particulier [la ferme et la traversée d’Aria](docs/sources/aria.md) et [les souvenirs des tomes 9 et 10](docs/sources/scans.md). Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -38,16 +40,16 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [001](etages/001.md) | SAO · roman et animé | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 85 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
+| [001](etages/001.md) | SAO · roman et animé | La Cité du Départ au sud avec son rempart en demi-cercle, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 85 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
 | [002](etages/002.md) | SAO · roman | Le premier escalier débouche à flanc de falaise. Urbus et Taran sont creusés dans des mesas. À partir d’Urbus, un pont naturel franchit un ravin au sud-ouest, Marome se trouve au sud-est. | 75 % | 85 % | [Plan](docs/cartes/002.md) · [Écarts](etages/002.md#points-à-arbitrer) |
 | [003](etages/003.md) | SAO · roman et planche | Trois troncs habités encadrent la place de Zumfut. Un vieux chemin se perd entre les arbres géants, la rivière et les camps. Le col ouvre vers le nord, hors de la carte du bois. | 75 % | 85 % | [Plan](docs/cartes/003.md) · [Écarts](etages/003.md#points-à-arbitrer) |
 | [004](etages/004.md) | SAO · roman et planche | Autour de Rovia, ville blanche à quatre quartiers, les rapides rejoignent une caldeira. Plus au sud, Usco flotte sur un lac en croissant. Deux forteresses encadrent la tour à la pointe sud. | 85 % | 90 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |
 | [005](etages/005.md) | SAO · roman et planche | Karluin occupe les ruines du sud. Ses catacombes mènent vers le bourg minier du centre. Au nord, une enclave herbeuse contraste avec le bois mort et le vaste dédale autour de la tour du nord-est. | 80 % | 85 % | [Plan](docs/cartes/005.md) · [Écarts](etages/005.md#points-à-arbitrer) |
 | [006](etages/006.md) | SAO · roman et manga | Le lac de Talpha, large de près d’un kilomètre, occupe le centre du plateau de 10 km. Autour se succèdent la forêt de Stachion, la terre aride de Galey, les marais, les grottes et le désert. Des crêtes imposent de longs détours. | 85 % | 85 % | [Plan](docs/cartes/006.md) · [Écarts](etages/006.md#points-à-arbitrer) |
-| [007](etages/007.md) | SAO · planche traduite | De Lectio à l’est à la tour à l’ouest, deux axes contournent une forêt. Montagnes au nord, plaine et rivage de Volupta au sud. | 70 % | 85 % | [Plan](docs/cartes/007.md) · [Écarts](etages/007.md#points-à-arbitrer) |
+| [007](etages/007.md) | SAO · roman et planche | De Lectio à l’est à la tour à l’ouest, deux axes contournent une forêt. Montagnes au nord, plaine et rivage de Volupta au sud. | 70 % | 85 % | [Plan](docs/cartes/007.md) · [Écarts](etages/007.md#points-à-arbitrer) |
 | [008](etages/008.md) | SAO · roman et planche | Une ceinture d’eau entoure un domaine boisé avec une capitale et un château. Friben et le labyrinthe sont sur l’extérieur. | 65 % | 75 % | [Plan](docs/cartes/008.md) · [Écarts](etages/008.md#points-à-arbitrer) |
 | [009](etages/009.md) | SAO · roman | Un souvenir japonais situe un lac accessible en barque près de la capitale. D’autres passages évoquent un palais royal avec des bains en hauteur et une vue étendue. | 25 % | 50 % | [Plan](docs/cartes/009.md) · [Écarts](etages/009.md#points-à-arbitrer) |
-| [010](etages/010.md) | SAO | Un étal est évoqué en ville. Le château des Mille Serpents est décrit dans le souvenir de la bêta. | 5 % | 40 % | [Écarts](etages/010.md#points-à-arbitrer) |
+| [010](etages/010.md) | SAO | Un étal est évoqué en ville. Le château des Mille Serpents est décrit dans le souvenir de la bêta. | 5 % | 40 % | — |
 
 [Sommaire](#les-cent-étages)
 
@@ -73,7 +75,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
 | [021](etages/021.md) | Aucun | Le 21ᵉ fait partie d’un groupe rouvert dans ALO. Aucun site propre au premier château n’est confirmé. | 0 % | 20 % | — |
-| [022](etages/022.md) | SAO · roman et animé | Coral fait face au labyrinthe sur le grand lac central. Des sentiers de planches longent des lacs boisés. Prairie, chalet et conifères se découpent sous les grands piliers du bord. | 85 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
+| [022](etages/022.md) | SAO · roman et animé | Coral fait face à la tour sur le grand lac central. Au sud-ouest de la ville, le large chemin d’un lac d’environ 1 km de diamètre se divise près d’un conifère. Une sente monte à la clairière du chalet. | 90 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
 | [023](etages/023.md) | Aucun | Des noms de quartier et de métiers sont associés à Habakicho dans Integral Factor. Leur affectation est encore fragile. | 0 % | 20 % | — |
 | [024](etages/024.md) | Aucun | Le nord du quartier principal est attesté dans le Nouvel Aincrad. Panareze et ses îlots y sont signalés. Le jeu propose une autre ville lacustre. | 0 % | 20 % | [Écarts](etages/024.md#points-à-arbitrer) |
 | [025](etages/025.md) | SAO · roman | À la sortie de la ville principale, le réseau de passages se complique avant la localité suivante et la tour. Des fosses et des marais toxiques parsèment le terrain. | 35 % | 55 % | [Plan](docs/cartes/025.md) · [Écarts](etages/025.md#points-à-arbitrer) |
@@ -93,7 +95,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [032](etages/032.md) | Aucun | Le dépouillement n’a pas donné de localité ni de terrain attribuables au 32ᵉ. | 0 % | 20 % | — |
 | [033](etages/033.md) | Aucun | Hodge-Podge et un thème de western sont documentés dans Integral Factor. | 0 % | 20 % | — |
 | [034](etages/034.md) | Aucun | Aucun terrain propre à ce numéro n’est vérifié. La forêt voisine dans la numérotation est au 35ᵉ. | 0 % | 20 % | — |
-| [035](etages/035.md) | SAO · roman et animé | Le bourg de ミーシェ s’organise autour d’une place pavée à porte cintrée. Au nord, les connexions du bois changent. La neige de décembre laisse place à une forêt lumineuse puis violette en février. | 70 % | 85 % | [Plan](docs/cartes/035.md) · [Écarts](etages/035.md#points-à-arbitrer) |
+| [035](etages/035.md) | SAO · roman et animé | Le bourg de ミーシェ s’organise autour d’une place pavée à porte cintrée. La rue nord dessert l’auberge à deux niveaux. Dans la forêt, les connexions du bois changent. La neige de décembre laisse place à une forêt lumineuse puis violette en février. | 75 % | 85 % | [Plan](docs/cartes/035.md) · [Écarts](etages/035.md#points-à-arbitrer) |
 | [036](etages/036.md) | SAO · mention | La chronologie identifie une place de transfert. La mer de cristal praticable relève du jeu. | 5 % | 35 % | — |
 | [037](etages/037.md) | Aucun | Aucun site local identifié. Les mentions des 36ᵉ et 38ᵉ ne décrivent pas la traversée du 37ᵉ. | 0 % | 20 % | — |
 | [038](etages/038.md) | Aucun | Le tome 2 cite le niveau sans paysage. Wantia Castle est un nom d’Integral Factor. | 0 % | 20 % | — |
@@ -129,7 +131,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [054](etages/054.md) | Aucun | Le relevé ne permet pas de placer un lieu au 54ᵉ. Les sommets enneigés décrits dans le second roman sont au 55ᵉ. | 0 % | 20 % | — |
 | [055](etages/055.md) | SAO · roman et animé | Ville d’Acier, gazon à la sortie, défilé rocheux puis labyrinthe. À l’ouest, le sommet enneigé et ses cristaux dominent un puits. | 75 % | 90 % | [Plan](docs/cartes/055.md) · [Écarts](etages/055.md#points-à-arbitrer) |
 | [056](etages/056.md) | SAO · roman et animé | Le village de パニ s’ouvre dans des pitons rocheux troués de fenêtres carrées. Dans le roman, une voie de brique monte à un bastion aux pinacles blancs. | 60 % | 75 % | [Plan](docs/cartes/056.md) · [Écarts](etages/056.md#points-à-arbitrer) |
-| [057](etages/057.md) | SAO · roman et animé | Grande rue, arcades, auberge et toits de tuiles. La place ronde du roman et le jardin rectangulaire montré par l’animé ont des rapports à préciser. Le chemin sort vers de vieux chênes. | 65 % | 80 % | [Plan](docs/cartes/057.md) · [Écarts](etages/057.md#points-à-arbitrer) |
+| [057](etages/057.md) | SAO · roman et animé | Grande rue, arcades, auberge et toits de tuiles. La place ronde du roman et le jardin rectangulaire montré par l’animé ont des rapports à préciser. Au-delà de la porte, de vieux arbres noueux ponctuent la prairie. | 70 % | 85 % | [Plan](docs/cartes/057.md) · [Écarts](etages/057.md#points-à-arbitrer) |
 | [058](etages/058.md) | Aucun | Une montagne gardant de la neige est attribuée à un récit annexe. Lake Whetstone apparaît dans Integral Factor. | 0 % | 25 % | — |
 | [059](etages/059.md) | SAO · roman et animé | Une pelouse en pente ombragée par un grand arbre borde une voie pavée près du portail. Au-delà d’une clôture de bois se dessinent maisons basses, moulins et collines. | 60 % | 75 % | [Plan](docs/cartes/059.md) · [Écarts](etages/059.md#points-à-arbitrer) |
 | [060](etages/060.md) | Aucun | Le tome 2 cite un niveau de difficulté. Les couloirs souterrains de la scène sont sous la Cité du Départ. | 0 % | 20 % | — |

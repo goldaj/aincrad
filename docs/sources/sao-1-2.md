@@ -1,0 +1,23 @@
+# SAO 1 et 2 · Contrôles sur le texte japonais
+
+[Atlas](../../README.md) · [Concordance des exemplaires](../lectures.md) · [Repères en japonais](../originaux.md) · [Marten dans SAO 8](sao-8.md)
+
+## Lire les directions indépendamment de la traduction
+
+| Lieu | Passage japonais consulté | Résultat pour la carte |
+|---|---|---|
+| [Premier plateau](../cartes/001.md) | [SAO 1, chapitre 2](https://booklive.jp/product/index/title_id/382776/vol_no/001), premier panorama, après l’essai sur la prairie. [Publication de Dengeki](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html). | La ville est à la pointe **sud**. Depuis la prairie à l’ouest, on distingue successivement les bois au nord, le reflet du lac au sud, les remparts à l’est et les nuées vers l’ouest. Les herbes rougissent et les murs rosissent au couchant. [D01](../divergences.md#d01). |
+| [47ᵉ](../cartes/047.md) | [SAO 2, 黒の剣士, section 2](https://booklive.jp/product/index/title_id/382776/vol_no/002), première indication à propos de 思い出の丘, et [aperçu japonais](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) au repère 29. | Le **sud** est explicite juste avant le nom de la colline. Ne pas relocaliser par symétrie le pont, la forêt de fleurs ou la porte sans leurs propres passages. [D19](../divergences.md#d19). |
+
+Les entrées BJN1 et EX2 donnent accès à la même description. Même principe pour BJN2 et VN2. Ces doubles vérifications ne comptent pas comme deux œuvres indépendantes.
+
+## Une scène à Mishe, deux autres adresses citées
+
+Dans la même section 2 du deuxième roman, le nom [フリーベン](../../etages/008.md) désigne le lieu d’attache au huitième et le [cinquantième](../../etages/050.md) est mentionné comme domicile dans une autre réplique. La marche, le dîner et le couloir restent tous au [35ᵉ](../../etages/035.md). Le rapprochement avec l’[épisode 4](../visuel/04.md) permet de donner au bourg son nom de ミーシェ.
+
+1. L’agglomération agricole, pourtant peu étendue, est très fréquentée. Murs blancs, toits rouges. La rue mène à la place du portail.
+2. En la traversant, le trajet se prolonge sur une grande rue vers le nord. La Girouette, 風見鶏亭, est un bâtiment de deux niveaux sur la droite du marcheur. La boutique d’outils est voisine.
+3. Le restaurant et l’accueil se partagent le niveau de la rue. Un large couloir dessert les deux rangées de chambres au niveau supérieur. Une fenêtre donne sur la voie passante.
+4. Vers 22 h, le passage s’est tari. Les bougies éclairent doucement le couloir. Un son lointain est audible depuis la chambre. Ce dernier détail ne suffit pas à installer une source sonore permanente à un emplacement fixe.
+
+La connaissance du 35ᵉ passe de 70 % à **75 %**. Le bâti gagne cinq points avec la relation précise entre la rue, l’auberge et les deux niveaux. La confiance reste à **85 %**. La grille changeante de la forêt et la route qui y mène sont à documenter séparément.

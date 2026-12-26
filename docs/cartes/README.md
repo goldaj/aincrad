@@ -1,6 +1,6 @@
 # Cartes, coupes et vues du château
 
-[Atlas](../../README.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md)
+[Atlas](../../README.md) · [Repères de taille](echelles.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md)
 
 Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Le dossier du 98ᵉ illustre séparément un cas propre au jeu.
 
