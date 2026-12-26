@@ -2,7 +2,7 @@
 
 [Guide visuel](README.md) · [Mesures et positions](../../donnees/ambiances.csv) · [Cartouches](cartouches.md)
 
-**28 plans et 84 zones de décor.** Les trois teintes d’une ligne proviennent du même plan. Dans le classeur, les cellules montrent la couleur mesurée. Les libellés aident à retrouver le bon objet dans le cadre. Les observations et le choix des points sont interprétatifs.
+**45 plans et 135 zones de décor.** Les trois teintes d’une ligne proviennent du même plan. Dans le classeur, les cellules montrent la couleur mesurée. Les libellés aident à retrouver le bon objet dans le cadre. Les observations et le choix des points sont interprétatifs.
 
 Les valeurs sont des médianes par canal dans un carré de 9 × 9 pixels du fichier fourni, décodé en RVB avec FFmpeg à 960 pixels de largeur, sans surimpression des sous-titres. Les positions x,y du CSV sont en millièmes de la largeur et de la hauteur, depuis le coin supérieur gauche. Le résultat varie avec la compression, la version vidéo, la lumière et le décodage. Il indique une couleur **vue à l’écran**. Il ne prescrit ni la couleur physique du matériau sous éclairage neutre ni une valeur officielle de production.
 
@@ -30,9 +30,26 @@ Les valeurs sont des médianes par canal dans un carré de 9 × 9 pixels du fich
 | 47 | [04 · 11:03](04.md) | Portail de Floria | Pierre ornée `#E4DDD9` | Ciel `#84C9E9` | Fleurs `#77ACA7` | La pierre et le ciel très clairs laissent les massifs choisir les accents de couleur. |
 | 47 | [04 · 11:07](04.md) | Parterres | Fleurs orangées `#AE9438` | Briques `#C38A7E` | Massif bleu `#9EC0D9` | La géométrie des plates-bandes porte le contraste entre complémentaires. |
 | 47 | [04 · 15:06](04.md) | Chemin au milieu des fleurs | Chemin `#D3A8A5` | Floraison `#D79384` | Couronne `#6D895A` | Une bande claire vers l’horizon alterne avec des taches de végétation plus denses. |
+| 48 | [07 · 00:01](07.md) | Maison de la forge | Toiture `#BC843A` | Feuillage `#896B26` | Herbe `#DFC63B` | Les verts tirent vers l’or sous la même lumière que les toits. Garder les arêtes du pan de bois très sombres. |
+| 48 | [07 · 19:35](07.md) | Canal du quartier sud | Intrados `#1C0F09` | Eau `#3B1E11` | Gazon `#B2983D` | La lumière du soir fait ressortir les bords du canal. Le dessous du pont reste près du noir. |
 | 49 | [03 · 13:25](03.md) | Marché de Noël | Ciel `#0B1C1C` | Toiture `#50331E` | Guirlandes du sapin `#C1964C` | Le cœur chaud de la place est entouré de silhouettes peu saturées. |
 | 50 | [05 · 12:31](05.md) | Rue d’Algade | Toile rouge `#BC2619` | Mur `#664521` | Ciel `#614D28` | Les petits accents rouges s’ajoutent aux lanternes sans faire disparaître les zones sombres. |
+| 50 | [08 · 03:42](08.md) | Algade de jour | Façade `#776E5B` | Auvent rouge `#693635` | Pavage `#6B7A73` | La grisaille verdâtre des pavés et des murs isole quelques accents rouges. |
+| 55 | [07 · 06:50](07.md) | Corniche enneigée | Neige `#CCE5EC` | Rocher `#A9C2CD` | Brume `#A5B6C2` | La bordure de neige claire guide le regard entre les masses grises. |
+| 55 | [07 · 07:35](07.md) | Cristaux du sommet | Face bleue `#6C89A1` | Éclat `#5A7B91` | Fond `#45586B` | Des arêtes très claires séparent de larges facettes bleues. Les cristaux sont des volumes distincts. |
+| 55 | [07 · 09:55](07.md) | Puits de glace | Sol `#68A4C3` | Paroi `#203657` | Creux `#10172E` | La lumière ambiante est plus bleue dans la partie basse du puits. |
+| 55 | [09 · 21:10](09.md) | Salle vitrée | Pavement `#59595E` | Vitrage `#E4EDF2` | Bannière `#5E3C35` | Les fenêtres laiteuses découpent les bannières verticales. La grille du sol réapparaît par réflexion. |
+| 55 | [10 · 09:11](10.md) | Sortie de la ville d’Acier | Sol du passage `#3C3A2F` | Pré `#A7E97D` | Paroi `#29262D` | Le vert extérieur se concentre dans le cadre très sombre de la porte de métal. |
+| 55 | [10 · 10:23](10.md) | Défilé rocheux | Face sombre `#2F221F` | Face au soleil `#BB9B7E` | Ciel `#ADF4F5` | La différence entre deux versants met en valeur l’étroitesse du défilé. |
 | 56 | [05 · 00:02](05.md) | Aiguilles de Pani | Roche claire `#50514B` | Creux `#626657` | Herbe `#96C14C` | La base verte reste peu épaisse. C’est la roche qui domine le cadre. |
 | 57 | [05 · 06:07](05.md) | Arcades de Marten | Enduit `#C29149` | Ombre sous arcade `#462319` | Pavage `#AF7635` | La pierre inférieure, l’enduit et les ombres se lisent en trois valeurs. |
 | 57 | [05 · 14:50](05.md) | Parc par temps couvert | Chemin `#A8A8A7` | Pelouse `#625F4C` | Tuiles `#5F5052` | La brume réduit les contrastes et rend le découpage du parc plus lisible. |
 | 59 | [05 · 03:13](05.md) | Herbe de Danac | Ombre `#2D441B` | Lumière `#8CBE2E` | Reflet des feuilles `#BED7C4` | Ombres ajourées sous la couronne et lumière directe sur le pré. |
+| 61 | [08 · 07:01](08.md) | Lac au couchant | Eau `#A73C2F` | Ciel `#622531` | Île `#A4543A` | La ville se détache en silhouette sur le trajet du soleil dans l’eau. |
+| 61 | [08 · 07:05](08.md) | Arcade sur le lac | Arche `#502627` | Ouverture `#4F2322` | Lointain `#51211F` | La grande différence de valeur entre silhouette et horizon rend l’arc lisible. |
+| 61 | [10 · 18:47](10.md) | Selmburg de nuit | Ciel `#131C2E` | Façade `#5E3E18` | Axe `#61431E` | Les lampes conduisent le regard jusqu’aux rangées de lumières de la pente. |
+| 74 | [08 · 13:47](08.md) | Place de Kamdet | Pierre du clocher `#886457` | Sol `#DAC29D` | Montagne `#7F7E6D` | Le contraste des façades et du sol se réduit dans la lumière de la place. |
+| 74 | [08 · 19:58](08.md) | Seuil de la tour | Roche `#BAAB93` | Herbe `#A1BD3B` | Porche `#3E361E` | La petite surface sombre de l’accès perce une masse minérale irrégulière. |
+| 74 | [09 · 05:30](09.md) | Plate-forme du labyrinthe | Sol `#E6E6E6` | Fût `#B7C5A9` | Fond `#121110` | Alternance d’un passage presque blanc, de volumes noirs et de stries colorées. Garder les interstices distincts. |
+| 74 | [09 · 10:34](09.md) | Porte ogivale | Reflet bleu `#1F4A8B` | Fond `#060405` | Paroi `#09111B` | Le bleu du seuil identifie l’entrée sans effacer le noir de la profondeur. |
+| 75 | [10 · 00:26](10.md) | Couronne du colisée | Bord `#93987F` | Toiture de tuiles `#7D8FA5` | Façade claire `#979FA7` | La ligne claire et courbe tranche sur les toits géométriques de la ville. |

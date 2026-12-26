@@ -26,7 +26,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
 | [D19 · La colline des Souvenirs est-elle au nord ?](#d19) | 47 | Traduction · japonais vérifié |
 | [D20 · Lindearth, Lindus, Rindaasu ou Lindarth ?](#d20) | 48 | Transcription · japonais vérifié |
-| [D21 · Montagne de l’ouest ou du nord ?](#d21) | 55 | Index contre texte traduit |
+| [D21 · Montagne de l’ouest ou du nord ?](#d21) | 55 | Orientation résolue pour l’animé |
 | [D22 · Plaine stérile ou étage forestier enneigé ?](#d22) | 55 | Changement de point de vue |
 | [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
 | [D24 · Le lac occupe-t-il tout le plateau ?](#d24) | 61 | Registre de langue |
@@ -57,6 +57,11 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D49 · Pani est-il le quartier du bastion ?](#d49) | 56 | Localités non raccordées |
 | [D50 · Arcade, Algade, Martin ou Marten ?](#d50) | 50, 57 | Noms propres et langues |
 | [D51 · Que désigne Cross Hill ?](#d51) | 19 | Toponyme et étendue |
+| [D52 · Grandum et Salemburg désignent-ils deux villes supplémentaires ?](#d52) | 55, 61 | Transcription et traduction |
+| [D53 · Calcaire roux ou falaise fracturée ?](#d53) | 74 | Échelle du plan |
+| [D54 · Galeries inondées et passages suspendus](#d54) | 74 | Secteur de la tour |
+| [D55 · Un croisement de carte est-il un carrefour ?](#d55) | 74 | Limite de la projection |
+| [D56 · Quel côté du lac porte le portail ?](#d56) | 61 | Cadrage et hors-champ |
 
 ## D01
 
@@ -406,8 +411,8 @@ La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit p
 
 **Transcription · japonais vérifié** · [48ᵉ](../etages/048.md)
 
-La chronologie du 24 juin 2024 et le repère du jeu donnent リンダース.<br>
-[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/)
+La chronologie du 24 juin 2024 et le jeu donnent リンダース. L’image japonaise de l’épisode 7 le confirme à 00:03 et 15:38. Sa piste anglaise écrit Lindus.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
 T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
@@ -422,17 +427,17 @@ Indexer un seul quartier sous la graphie japonaise et conserver les quatre forme
 
 ### Montagne de l’ouest ou du nord ?
 
-**Index contre texte traduit** · [55ᵉ](../etages/055.md)
+**Orientation résolue pour l’animé** · [55ᵉ](../etages/055.md)
 
-Les deux récits locaux de la forge placent la montagne à l’ouest, T2 §810 et 861, F2 p. 93 et 98. Un index japonais distingue village du nord et montagne de l’ouest.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
+À 06:45 de l’épisode 7, 第55層・西の山 désigne la montagne de l’ouest. T2 §810 et 861, F2 p. 93 et 98 concordent. Un index japonais distingue village du nord et montagne de l’ouest.<br>
+[S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
 
-L’autre inventaire japonais place la montagne au nord. Le tome 1 situe par ailleurs le labyrinthe à l’ouest, ce qui ne place pas nécessairement les deux bâtiments au même endroit.<br>
+L’autre inventaire japonais place la montagne au nord. Le tome 1 situe par ailleurs le labyrinthe à l’ouest, sans établir sa proximité avec le sommet.<br>
 [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
-L’ouest est la meilleure hypothèse de travail pour le sommet. Vérifier le japonais du tome 2 avant de fixer le cap et séparer le hameau, la montagne et le labyrinthe.
+Retenir l’ouest pour l’animé. Vérifier encore le japonais du tome 2. Séparer hameau, montagne et labyrinthe.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -442,15 +447,15 @@ L’ouest est la meilleure hypothèse de travail pour le sommet. Vérifier le ja
 
 **Changement de point de vue** · [55ᵉ](../etages/055.md)
 
-La route depuis la ville vers la tour traverse des terres presque nues et des montagnes, T1 §1672–1698.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+La route depuis la ville vers la tour traverse des terres presque nues et des montagnes, T1 §1672–1698. L’épisode 10 montre du gazon juste devant la porte à 09:05 et un défilé aride à 10:20.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 Le panorama du second roman montre plusieurs plans, dont un village, de la neige et une forêt, T2 §1157–1158. Les images de l’épisode 7 appuient la présence locale de neige.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 7](https://www.swordart-onlineusa.com/aincrad/story/?no=07)
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 7](https://www.swordart-onlineusa.com/aincrad/story/?no=07) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
 **Incidence sur la carte**
 
-Deux secteurs distincts sont possibles. Garder hors du panorama les éléments invisibles plutôt que d’imposer un climat uniforme au plateau.
+Distinguer seuil vert, traversée sèche et altitude enneigée. Garder hors du panorama les éléments invisibles plutôt que d’imposer un climat uniforme au plateau.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -478,8 +483,8 @@ Distinguer front, retour et ville de l’incident. Rien ne place pour l’instan
 
 **Registre de langue** · [61ᵉ](../etages/061.md)
 
-La description suivie du tome 1, §703–708, place l’île et le château dans un lac occupant la majeure partie de l’étage.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+La description suivie du tome 1, §703–708, place l’île et le château dans un lac occupant la majeure partie de l’étage. Une vue depuis le dallage d’une autre rive montre l’eau devant les toits à 07:05 de l’épisode 8.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
 
 Dans une conversation sur la pêche, §2080, le raccourci verbal réduit le plateau au lac. Un surnom du tome 4, §691, insiste sur les insectes.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires)
@@ -550,8 +555,8 @@ Distinguer fin du récit, dernière dalle et accès d’autres versions. Aucun i
 
 **Confusion de deux lieux** · [75ᵉ](../etages/075.md)
 
-Le colisée en ville donne sur la place de Collinia. Sa piste claire et ses gradins sont visibles à l’épisode 10.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10)
+Le colisée en ville donne sur la place de Collinia. Sa piste claire et ses gradins sont visibles à l’épisode 10. Le cartouche コリニア apparaît à 00:26.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 La salle de la tour est atteinte par un parcours sombre, à travers une porte. La comparaison de largeur avec le colisée est textuelle, §2440–2449.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 14](https://www.swordart-onlineusa.com/aincrad/story/?no=14)
@@ -946,8 +951,8 @@ Conserver deux ensembles jusqu’à ce qu’un trajet, un nom ou un plan commun 
 
 **Noms propres et langues** · [50ᵉ](../etages/050.md) · [57ᵉ](../etages/057.md)
 
-À 12:31 de l’épisode 5, on lit アルゲード et la piste écrit Arcade. À 06:07, l’image donne マーテン et la piste Martin.<br>
-[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
+À 12:31 de l’épisode 5, on lit アルゲード et la piste écrit Arcade. À 06:07, l’image donne マーテン et la piste Martin. Dans les épisodes 8 (03:42), 9 (20:16) et 10 (05:35), la graphie japonaise アルゲード reste identique mais la piste passe à Algade.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 Les traductions des romans retiennent Algade et Marten. La chronologie japonaise donne マーテン au 57ᵉ et le numéro des deux villes peut être recoupé.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
@@ -973,5 +978,95 @@ Le jeu emploie aussi ce nom dans le cadre d’une zone. Des index secondaires pr
 **Incidence sur la carte**
 
 La colline a désormais un nom attesté dans la série. Le garder distinct de celui de la ville et ne pas reprendre d’office l’étendue de la zone du jeu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D52
+
+### Grandum et Salemburg désignent-ils deux villes supplémentaires ?
+
+**Transcription et traduction** · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
+
+Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+
+Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
+
+**Incidence sur la carte**
+
+Conserver un identifiant par ville avec deux alias latins. La circulation entre les deux plateaux reste distincte.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D53
+
+### Calcaire roux ou falaise fracturée ?
+
+**Échelle du plan** · [74ᵉ](../etages/074.md)
+
+Au §1006, le premier tome décrit la masse cylindrique et la couleur de la tour.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+L’épisode 8 montre un cylindre clair au loin à 13:47, puis un seuil appareillé encastré dans une roche accidentée à 19:58.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+**Incidence sur la carte**
+
+Le soubassement et le fût peuvent coexister. La hauteur de la transition, les matériaux et la continuité d’une vue à l’autre sont à établir.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D54
+
+### Galeries inondées et passages suspendus
+
+**Secteur de la tour** · [74ᵉ](../etages/074.md)
+
+Le roman suit un chemin passant du calcaire roux aux pierres bleutées, puis aux piliers gravés et à la pellicule d’eau, avant la porte en fer, §1038–1055.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+Les plans de l’épisode 9 à 05:30 et 10:34 montrent des voies très claires au-dessus du vide, des supports striés et une haute ogive. Plusieurs sources de lumière changent de couleur.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09)
+
+**Incidence sur la carte**
+
+Conserver des descriptions distinctes du sol et du seuil par support. L’eau sous les pieds et le vide entre les voies peuvent concerner des tronçons différents.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D55
+
+### Un croisement de carte est-il un carrefour ?
+
+**Limite de la projection** · [74ᵉ](../etages/074.md)
+
+À 20:40 de l’épisode 8 une grille cyan et plusieurs tracés sont affichés sous Dungeon Map. L’onglet Field Map est inactif.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+La vue plongeante de l’épisode 9 à 05:30 montre des voies à des hauteurs différentes. L’échange de carte à 08:30 ne révèle pas toutes les altitudes.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09)
+
+**Incidence sur la carte**
+
+Conserver l’image comme carte intérieure partielle. Aucun nœud routier de surface et aucun escalier ne peuvent être déduits d’un simple croisement à l’écran.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D56
+
+### Quel côté du lac porte le portail ?
+
+**Cadrage et hors-champ** · [61ᵉ](../etages/061.md)
+
+T1 §705–708 situe l’arrivée sur la place du château de l’île. Un mouvement vers l’est mène au logement, §725.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+Dans l’épisode 8, entre 07:01 et 07:50, une grande arcade au premier plan cadre le relief habité au-delà de l’eau. Ni le parcours autour du lac ni une liaison continue entre ces deux bords ne sont visibles.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+**Incidence sur la carte**
+
+Garder l’arrivée du roman. Nommer l’arcade par sa forme. Une photographie en sens inverse, une carte ou un raccord continu serait nécessaire pour la situer sur la même place.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

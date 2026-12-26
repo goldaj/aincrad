@@ -2,7 +2,7 @@
 
 [Guide visuel](README.md) · [Données](../../donnees/cartouches.csv) · [Nuancier](nuancier.md)
 
-**18 repères vérifiés.** La colonne japonaise transcrit le lieu présent sur l’image. Le temps correspond à un instant de lecture et peut varier légèrement selon le montage. Les sous-titres des fichiers contrôlés ici sont en anglais. Le numéro de plateau est celui du cartouche japonais. Le niveau d’un bâtiment est traité séparément.
+**33 repères vérifiés.** La colonne japonaise transcrit le lieu présent sur l’image. Le temps correspond à un instant de lecture et peut varier légèrement selon le montage. Les sous-titres des fichiers contrôlés ici sont en anglais. Le numéro de plateau est celui du cartouche japonais. Le niveau d’un bâtiment est traité séparément.
 
 | Épisode | Plan | Plateau | Lieu lu en japonais | Piste anglaise | Résultat |
 |---|---|---|---|---|---|
@@ -24,3 +24,18 @@
 | [05](05.md) | 06:07 | [57](../../etages/057.md) | マーテン | 57 · Martin | Numéro identique. Marten dans le roman anglais |
 | [05](05.md) | 12:31 | [50](../../etages/050.md) | アルゲード | 50 · Arcade | Numéro identique. Comparer Algade dans le fichier 8 |
 | [06](06.md) | 05:49 | [19](../../etages/019.md) | 十字の丘 | 19 · Cross Hill | Numéro identique. Le cartouche nomme la colline, pas la ville |
+| [07](07.md) | 00:03 | [48](../../etages/048.md) | リンダース | 48 · Lindus | Numéro identique. 24 juin 2024 |
+| [07](07.md) | 06:45 | [55](../../etages/055.md) | 西の山 | 55 · West Mountain | Numéro et orientation identiques. La montagne est à l’ouest |
+| [07](07.md) | 15:38 | [48](../../etages/048.md) | リンダース | 48 · Lindus | Numéro identique. 25 juin 2024 |
+| [08](08.md) | 01:32 | [74](../../etages/074.md) | 迷宮区 | 74 · Dungeon | Numéro identique. Carton central sur fond noir |
+| [08](08.md) | 03:42 | [50](../../etages/050.md) | アルゲード | 50 · Algade | Numéro identique. Arcade dans le fichier 5 |
+| [08](08.md) | 07:01 | [61](../../etages/061.md) | セルムブルグ | 61 · Selmburg | Numéro identique |
+| [08](08.md) | 13:47 | [74](../../etages/074.md) | カームデット | 74 · Kamdet | Numéro identique. 18 octobre 2024 |
+| [08](08.md) | 19:58 | [74](../../etages/074.md) | 迷宮区 | 74 · Dungeon | Numéro identique. Ce plan montre le seuil extérieur |
+| [09](09.md) | 20:16 | [50](../../etages/050.md) | アルゲード | 50 · Algade | Numéro identique. Retour à la rue du fichier 8 |
+| [09](09.md) | 21:04 | [55](../../etages/055.md) | グランザム | 55 · Grandzam | Numéro identique |
+| [10](10.md) | 00:26 | [75](../../etages/075.md) | コリニア | 75 · Collinia | Numéro identique. Arène en ville |
+| [10](10.md) | 05:35 | [50](../../etages/050.md) | アルゲード | 50 · Algade | Numéro identique |
+| [10](10.md) | 08:12 | [55](../../etages/055.md) | グランザム | 55 · Grandzam | Numéro identique |
+| [10](10.md) | 10:20 | [55](../../etages/055.md) | 迷宮区前 | 55 · Dungeon Entrance | Numéro identique. Le japonais indique le secteur devant le labyrinthe |
+| [10](10.md) | 18:47 | [61](../../etages/061.md) | セルムブルグ | 61 · Selmburg | Numéro identique |

@@ -66,3 +66,5 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Sept repères dans deux affichages de la carte du 1ᵉʳ, avec des changements de cadrage. Isoler la porte, le jardin et le palais dans la vue en plongée. Constater une omission du numéro de Tolbana dans la piste anglaise. Ajouter des échantillons de couleur des décors, leurs positions et les contrôles de cartouches au classeur.
 
 - **Assistant** — Les épisodes 4 à 6 donnent huit cartouches de lieux supplémentaires. La priorité au japonais fixe la colline de la Croix au 19ᵉ, le nom de Pani au 56ᵉ et le 11 avril à Danac. Distinguer plan de jardin et place de transfert à Marten, sans préjuger de leur coïncidence.
+
+- **Assistant** — Les épisodes 7 à 10 confirment quinze nouvelles mentions de plateaux, dont la montagne de l’ouest au 55ᵉ. Distinguer une carte intérieure de la carte extérieure du 74ᵉ. Conserver les deux transcriptions anglaises de la même rue du 50ᵉ et les deux descriptions du seuil du 74ᵉ.
