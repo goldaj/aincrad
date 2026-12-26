@@ -148,6 +148,16 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D147 · Une chambre sur quatre plateaux ?](#d147) | 31, 35, 40, 47, 61, 63, 74, 75, 77, 79, 81, 85, 91 | Répétition des fonds de dialogue |
 | [D148 · Forêt à cascade et laboratoire](#d148) | 94 | Deux jeux |
 | [D149 · Les quatre images illustrent-elles Algade ?](#d149) | 50 | Attribution par le titre de campagne |
+| [D150 · Une seule place ou deux cartes séparées ?](#d150) | 1, 6, 9 | Révisions d’Integral Factor |
+| [D151 · Où se trouve chaque résidence royale ?](#d151) | 9 | Du roman au témoignage de jeu |
+| [D152 · Une ville visible peut-elle être Taft ?](#d152) | 11 | Identification proposée avec réserve |
+| [D153 · Le nord-ouest du bois est-il celui de la colline du roman ?](#d153) | 19 | Repères de coordonnées |
+| [D154 · Pani et les ruines du jeu sont-elles le même village ?](#d154) | 56 | Motif partagé, lieux distincts |
+| [D155 · Où placer Whetstone par rapport à la montagne ?](#d155) | 58 | Éléments de deux versions |
+| [D156 · La rue couverte remplace-t-elle la forêt ?](#d156) | 65 | Intérieur et extérieur selon le support |
+| [D157 · Une île fortifiée entre Ozmalt et Agarla ?](#d157) | 72 | Motifs d’eau à des échelles différentes |
+| [D158 · Qu’est-ce qu’un trajet praticable ?](#d158) | 6, 10, 23, 24, 26, 74, 79, 81, 83, 85, 94 | Réseau et décor dans le jeu |
+| [D159 · La prison appartient-elle aux deux villes ?](#d159) | 51, 69 | Image de scène commune |
 
 ## D01
 
@@ -2666,6 +2676,186 @@ Une campagne propose d’atteindre le 50ᵉ. Les images 005 à 008 montrent une 
 **Incidence sur la carte**
 
 La rue offre une ressemblance à examiner. Aucune des quatre images n’est assez précisément légendée pour figer un emplacement du 50ᵉ à partir de cette seule page.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D150
+
+### Une seule place ou deux cartes séparées ?
+
+**Révisions d’Integral Factor** · [1ᵉʳ](../etages/001.md) · [6ᵉ](../etages/006.md) · [9ᵉ](../etages/009.md)
+
+Les anciens plans distinguent la place de transfert de la Cité et le quartier marchand. Les encarts des mises à jour 6 et 9 donnent un plan circulaire avec excroissances. Le second permet un transfert vers la salle de guilde.<br>
+[Guide IF · 1](https://mochiyuki39.com/saoif-floor1-kouryaku/) · [Mini-carte IF · 4](https://saoiffandom.blogspot.com/2018/05/teleport-gate-plaza.html) · [Mini-carte IF · 6](https://saoiffandom.blogspot.com/2018/05/blackrion-palace.html) · [IF · 1ᵉʳ, deux encarts du 1ᵉʳ](https://mochiyuki39.com/saoif-floor6-addnews/) · [Notice IF japonaise reprise · 6](https://mochiyuki39.com/saoif-floor6-addnews/) · [Notice IF japonaise reprise · 9](https://mochiyuki39.com/saoif-floor9-addnews/) · [IF · 9ᵉ, bois d’or et de neige](https://www.4gamer.net/games/396/G039655/20180727025/)
+
+Le relevé de やかん mentionne la réunion des deux zones sur une seule carte après la mise à jour du 18 septembre 2024. Un point de passage n’a donc pas nécessairement le même rôle selon la version.<br>
+[やかん · IF, Cité du Départ](https://ameblo.jp/ayakanryuuzi/entry-12867432673.html)
+
+**Incidence sur la carte**
+
+Le nombre de chargements de carte est propre au logiciel. Garder les secteurs nommés. Ne déduire ni une nouvelle porte du roman ni un accès physique à la salle de guilde.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D151
+
+### Où se trouve chaque résidence royale ?
+
+**Du roman au témoignage de jeu** · [9ᵉ](../etages/009.md)
+
+Le souvenir de Progressive place un lac navigable près de la capitale. Les récits évoquent aussi la ville et la résidence, sans donner une route complète depuis le lac.<br>
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+L’annonce japonaise du jeu évoque deux forêts et deux résidences royales. Le billet de やかん place l’une au-delà du lac dans la forêt dorée, l’autre dans la forêt de cristaux.<br>
+[IF · 9ᵉ, bois d’or et de neige](https://www.4gamer.net/games/396/G039655/20180727025/) · [やかん · IF, 9ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867665321.html)
+
+**Incidence sur la carte**
+
+L’eau proche de la ville appartient au socle du roman. Le nombre de rives occupées et la direction du regard vers une résidence restent indéterminés dans cette continuité.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D152
+
+### Une ville visible peut-elle être Taft ?
+
+**Identification proposée avec réserve** · [11ᵉ](../etages/011.md)
+
+Le cartouche de l’épisode 3 identifie Taft. La vue de rue et le canal se rapportent à ce bourg.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le joueur se demande si la ville en arrière-plan du secteur 岩窟の砂漠 est Taft et indique qu’elle est inaccessible. Il ne cite pas de légende qui la nomme. La vue de désert du communiqué ne tranche pas.<br>
+[やかん · IF, 11ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867699335.html) · [IF · 11ᵉ, sable, falaises et pyramide](https://www.4gamer.net/games/396/G039655/20181024099/)
+
+**Incidence sur la carte**
+
+Conserver la question. Ne pas placer le relief de la pyramide au bout du canal.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D153
+
+### Le nord-ouest du bois est-il celui de la colline du roman ?
+
+**Repères de coordonnées** · [19ᵉ](../etages/019.md)
+
+Le récit et l’épisode 6 associent une petite hauteur, un arbre dénudé et une pierre. Le trajet depuis la ville ne donne pas de direction cardinale sûre.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06)
+
+Le secteur d’Integral Factor reprend 十字の丘 dans son nom. Le billet de joueur indique une tombe au nord-ouest de cette carte. Le bandeau du jeu montre les arbres nus sans boussole.<br>
+[やかん · IF, 19ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12911201512.html) · [Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081) · [IF · 19ᵉ, brumes et bois dénudé](https://saoif.nayu.fun/news/4081)
+
+**Incidence sur la carte**
+
+La direction du jeu est relative à son propre secteur. Ne pas l’appliquer au plateau du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D154
+
+### Pani et les ruines du jeu sont-elles le même village ?
+
+**Motif partagé, lieux distincts** · [56ᵉ](../etages/056.md)
+
+À パニ, le carton et les images de l’épisode 5 montrent des pics clairs à plusieurs hauteurs de baies. Le bastion et la voie montante du tome 8 n’ont pas été reliés à ce village.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Le jeu affiche des formations coniques percées d’ouvertures. Il désigne des ruines メェアラ. Un joueur compare le paysage à la Cappadoce.<br>
+[Notice IF japonaise reprise · 56](https://mochiyuki39.com/saoif-floor56-addnews/) · [IF · 56ᵉ, formations de roche habitée](https://mochiyuki39.com/saoif-floor56-addnews/) · [やかん · IF, 56ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12878000838.html)
+
+**Incidence sur la carte**
+
+La similitude des formes ne donne ni autre nom de Pani ni chemin jusqu’au bastion.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D155
+
+### Où placer Whetstone par rapport à la montagne ?
+
+**Éléments de deux versions** · [58ᵉ](../etages/058.md)
+
+Le passage traduit de Cold Hand, Warm Heart mène à un sommet enneigé à une extrémité de l’étage, par une longue route.<br>
+[Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+Dans le jeu, le bandeau décrit un lac en forme de cœur et la note du joueur signale un panneau à proximité.<br>
+[IF · 58ᵉ, lac en cœur](https://saoif.nayu.fun/news/4687) · [Notice IF anglaise reprise · 58](https://saoif.nayu.fun/news/4687) · [やかん · IF, 58ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12954311666.html)
+
+**Incidence sur la carte**
+
+Conserver les deux repères séparés. Le lac n’est pas localisé au pied de la montagne. Aucune orientation de sa pointe ne découle du nom.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D156
+
+### La rue couverte remplace-t-elle la forêt ?
+
+**Intérieur et extérieur selon le support** · [65ᵉ](../etages/065.md)
+
+L’ancienne forêt et le souvenir d’un vieux château appartiennent aux passages de la série principale.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Les images de Locus Ludorum présentent une galerie couverte. Le billet de joueur oppose les rues sud et nord et précise que cet intérieur cache le paysage extérieur.<br>
+[IF · 65ᵉ, marché couvert et salle de bois](https://saoif.nayu.fun/news/5226) · [Notice IF anglaise reprise · 65](https://saoif.nayu.fun/news/5226) · [やかん · IF, 65ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979851422.html)
+
+**Incidence sur la carte**
+
+L’intérieur du jeu ne décrit pas le plateau entier. Conserver pour SAO la forêt et la question du château, sans ajouter de centre commercial sur leur trajet.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D157
+
+### Une île fortifiée entre Ozmalt et Agarla ?
+
+**Motifs d’eau à des échelles différentes** · [72ᵉ](../etages/072.md)
+
+Dans le récit annexe, le village occupe le centre du plateau. Les terres humides se rencontrent en allant vers le dernier bourg et le café d’Ozmalt offre une vue lointaine vers la tour.<br>
+[The Much-Talked-About Esteemed Sub-leader · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+Bandai Namco décrit une forteresse isolée en mer. Sur les images de carte d’événement, un phare et des remparts se détachent au-delà d’un quai. Une autre vue présente une place dégradée.<br>
+[Bandai · 1772](https://sao-game.jp/news/detail.php?id=1772) · [IF · 72ᵉ, phare et forteresse isolée](https://sao-game.jp/news/detail.php?id=1772)
+
+**Incidence sur la carte**
+
+Aucun lien ne fait des marais une mer, d’Agarla une île ou du café un port. Conserver le motif marin dans la documentation du jeu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D158
+
+### Qu’est-ce qu’un trajet praticable ?
+
+**Réseau et décor dans le jeu** · [6ᵉ](../etages/006.md) · [10ᵉ](../etages/010.md) · [23ᵉ](../etages/023.md) · [24ᵉ](../etages/024.md) · [26ᵉ](../etages/026.md) · [74ᵉ](../etages/074.md) · [79ᵉ](../etages/079.md) · [81ᵉ](../etages/081.md) · [83ᵉ](../etages/083.md) · [85ᵉ](../etages/085.md) · [94ᵉ](../etages/094.md)
+
+Des témoignages distinguent pont suspendu de fond, île à marée basse, porte visible mais bloquée et escaliers en partie décoratifs. Une traversée de sol à l’ascenseur peut relever des collisions.<br>
+[やかん · IF, 6ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867597979.html) · [やかん · IF, 26ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12881865183.html) · [やかん · IF, 74ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12873982970.html) · [やかん · IF, 85ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12875297900.html) · [やかん · IF, 94ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12877932192.html)
+
+D’autres signalent une échelle, des transferts entre niveaux, une voie terrestre continue malgré des téléporteurs et une liaison par barque. En forêt, le bon passage dépendrait de la destination du portail.<br>
+[やかん · IF, 10ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867688938.html) · [やかん · IF, 23ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12890739106.html) · [やかん · IF, 24ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12954310070.html) · [やかん · IF, 79ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12881620493.html) · [やかん · IF, 81ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12874569724.html) · [やかん · IF, 83ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12881750534.html)
+
+**Incidence sur la carte**
+
+Distinguer ce qu’on voit, ce que l’on peut atteindre à pied, les liaisons par véhicule et les transferts de jeu. Aucun de ces parcours ne devient automatiquement un chemin du livre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D159
+
+### La prison appartient-elle aux deux villes ?
+
+**Image de scène commune** · [51ᵉ](../etages/051.md) · [69ᵉ](../etages/069.md)
+
+Au 51ᵉ, le cadrage de conversation montre une paroi grise à arcs, une grille et deux appliques de feu. La carte illustrée de Pit montre des portiques, des enseignes et des voies barrées.<br>
+[IF · 51ᵉ, rues à enseignes et voies barrées](https://app.famitsu.com/20231130_2162922/) · [Presse IF · 51](https://app.famitsu.com/20231130_2162922/)
+
+La même paroi revient dans les scènes du 69ᵉ. Les vues de la carte d’événement montrent des rues ocres, une salle sablonneuse et des murs ornés de frises.<br>
+[IF · 69ᵉ, rue à coupoles et salles ouvragées](https://dengekionline.com/article/202406/6863) · [Presse IF · 69](https://dengekionline.com/article/202406/6863)
+
+**Incidence sur la carte**
+
+Un même fond de dialogue n’impose aucune prison à l’un ou l’autre plateau. Les cartes servent à décrire les matériaux extérieurs.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

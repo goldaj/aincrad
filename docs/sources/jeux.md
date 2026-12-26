@@ -11,7 +11,7 @@ Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’
 
 ## Integral Factor
 
-Voir les [décors, mini-cartes et arrière-plans récurrents](integral-factor.md) pour distinguer les lieux attestés du décor des dialogues.
+Voir les [décors, mini-cartes et arrière-plans récurrents](integral-factor.md) pour distinguer les lieux attestés du décor des dialogues. À part, les [59 billets de やかん](integral-factor-releves.md) apportent des témoignages sur les voies praticables et les impasses.
 
 La [page japonaise](https://sao-if.bn-ent.net/) et la [présentation Steam](https://store.steampowered.com/app/2371630/Sword_Art_Online_Integral_Factor/) situent le titre. Les entrées « Notice IF » renvoient à des reprises communautaires de communications en jeu. Les liens Bandai et Steam conduisent aux annonces de l’éditeur. Les mini-cartes du 1ᵉʳ ont été examinées séparément. Le [relevé de la communauté](https://doremiwonder.hatenablog.com/entry/2026/10/07/180000) sert de contrôle de périmètre et l’[atlas interactif](https://saoif.nayu.fun/map/) de piste de vérification. Les dates de publication des mises à jour ne sont pas les dates de l’histoire.
 
@@ -62,7 +62,7 @@ La [page japonaise](https://sao-if.bn-ent.net/) et la [présentation Steam](http
 | [65ᵉ](../../etages/065.md) | Une rue sud de Locus Ludorum sert de point d’entrée au second chapitre. La notice ne situe pas cette rue par rapport au vieux château du roman. | [Annonce Steam · 65](https://store.steampowered.com/news/app/2371630/view/1833968530884950) · [Notice IF anglaise reprise · 65](https://saoif.nayu.fun/news/5226) |
 | [68ᵉ](../../etages/068.md) | Le lieu d’arrivée est une grotte parcourue d’eau souterraine, 地下水洞. Aucune côte extérieure ne s’en déduit. | [Notice IF japonaise reprise · 68](https://mochiyuki39.com/saoif-floor68-news/) |
 | [69ᵉ](../../etages/069.md) | Thirsthroat City marque l’entrée dans une région présentée comme un pays étranger, avec sa propre langue. | [Annonce Steam · 69](https://store.steampowered.com/news/app/2371630/view/5742731639326206517) · [Presse IF · 69](https://dengekionline.com/article/202406/6863) |
-| [70ᵉ](../../etages/070.md) | Le secteur de Silvicus est qualifié de quartier arboré. Les silhouettes et la densité de plantation restent inconnues. | [Annonce Steam · 70](https://store.steampowered.com/news/app/2371630/view/1842846814439052) · [Notice IF anglaise reprise · 70](https://saoif.nayu.fun/news/5420) |
+| [70ᵉ](../../etages/070.md) | Le secteur de Silvicus est qualifié de quartier arboré. La densité de plantation n’est pas mesurable sur le bandeau. | [Annonce Steam · 70](https://store.steampowered.com/news/app/2371630/view/1842846814439052) · [Notice IF anglaise reprise · 70](https://saoif.nayu.fun/news/5420) |
 | [72ᵉ](../../etages/072.md) | Citadeland, シタデランド, est une forteresse isolée en pleine mer sur une île. L’éditeur rattache cette proposition au deuxième chapitre. | [Bandai · 1772](https://sao-game.jp/news/detail.php?id=1772) |
 | [74ᵉ](../../etages/074.md) | La zone indiquée est le nord du labyrinthe. Le point cardinal qualifie cette portion du dédale du jeu. | [Notice IF japonaise reprise · 74](https://mochiyuki39.com/saoif-floor74-news/) · [Inventaire IF](https://doremiwonder.hatenablog.com/entry/2026/10/07/180000) |
 | [75ᵉ](../../etages/075.md) | L’entrée se fait par un canyon, 闘争の峡谷. Il ne faut pas y déplacer le colisée du roman sans autre preuve. | [Notice IF japonaise reprise · 75](https://mochiyuki39.com/saoif-floor75-news/) · [Guide IF · 75](https://mochiyuki39.com/post-174/) |
