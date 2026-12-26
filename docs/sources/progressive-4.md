@@ -57,3 +57,7 @@ La [présentation du manga japonais](https://www.kadokawa.co.jp/product/32200700
 | [Quatre plans publiés par Dengeki](https://dengekionline.com/articles/157229/) | Pierre traversée d’éclats bleus, roses et magenta, motifs verticaux lumineux pendant l’action. | Les niveaux de saturation sont liés à la séquence. Ils ne suffisent pas à définir la matière d’un intérieur au repos. |
 
 **Piste de production.** L’[annonce de l’exposition The Art of Sword Art Online](https://www.aniplex.co.jp/lineup/sao-p2/news/detail/?id=60679) distingue les études de décor, les interfaces et les dessins préparatoires. Le communiqué confirme la nature des pièces exposées, sans fournir leurs emplacements dans le château.
+
+## Orthographe du village et cadrage du bain
+
+Le [volume 8 du roman](https://booklive.jp/product/index/title_id/382778/vol_no/008), section 14, et le [tome 2 du manga Scherzo](https://booklive.jp/product/index/title_id/20028117/vol_no/002), p. 3, donnent **シャーヤ**. Le second situe le village au nord. L’écriture **シヤーヤ** de l’index de lecteurs emploie un grand ヤ. Elle se conserve pour la recherche avec *Shiyaya*. Les dalles du bord du bassin, les feuilles larges et la paroi de bois sont visibles. La végétation ne permet pas de décider si le haut est ouvert. L’indice d’une couverture vient du texte anglais, où la vapeur se condense au plafond. [D123](../divergences.md#d123).

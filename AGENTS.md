@@ -36,3 +36,5 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 5. Quand les sources officielles laissent une lacune, comparer les relevés et cartes de fans, les citer et préciser ce qu’ils apportent sans renverser les priorités. Réserver l’extrapolation au reliquat final. La confiance évaluée en amont ne vaut pas adoption d’une hypothèse.
 
 Conserver même pour simple référence les versions écartées et les documents non retenus, avec contexte et niveau de consultation. La priorité règle l’usage des données sur le plan, jamais leur conservation documentaire.
+
+La carte V1 de la séance parallèle est un test personnel. La laisser à part. Elle ne sert ni de source ni de mesure des connaissances ou de l’avancement.

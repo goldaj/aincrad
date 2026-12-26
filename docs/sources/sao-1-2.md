@@ -31,3 +31,11 @@ Les accès par fascicule donnent un petit passage du texte japonais. Ils constit
 - [88](https://booklive.jp/product/index/title_id/20055902/vol_no/088) relie atelier, rayonnages et sortie d’une boutique du 48ᵉ. Le repère de ville se lit dans le reste du récit. [112](https://booklive.jp/product/index/title_id/20055902/vol_no/112) donne un carton du 46ᵉ pour *Le Renne au nez rouge*. L’intertitre ne remplace ni les retours du texte sur d’autres plateaux ni leurs cartouches individuels.
 
 Pour les trois mentions relatives à la tour métallique, la grande salle haute et le hall d’entrée doivent garder chacun leur propre éclairage. Le métal du bâtiment n’est pas un indice de composition de la roche dans le défilé qui conduit au labyrinthe.
+
+## Emprise de la première ville
+
+Le passage se situe dans l’exposé des quatre groupes. Identifier d’abord le premier, qui reste en ville. La comparaison de la surface avec une partie de Tokyo précède la mention de la capacité pour cinq mille résidents. Le groupe suivant fait lui aussi intervenir un pourcentage. Il concerne les effectifs et ne permet aucune mesure du sol.
+
+T1 §511, V5 p. 36 et F1 p. 59 donnent 20 %. Un autre passage indexé en anglais emploie une valeur voisine d’un cinquième et le chinois traditionnel une approximation autour de deux dixièmes. Le lien avec les [éditions anglaise](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) et [chinoise](https://www.bookwalker.com.tw/product/5087) sert de repère bibliographique. La concordance des traductions ne prouve ni la formulation japonaise ni des filiations de traduction indépendantes.
+
+La portion japonaise consultée du [fascicule 11](https://booklive.jp/product/index/title_id/20055902/vol_no/011) précède ce passage. L’aperçu du [12](https://booklive.jp/product/index/title_id/20055902/vol_no/012) s’ouvre sur le quatrième groupe. Ces deux extraits ne permettent donc pas d’arbitrer [D67](../divergences.md#d67). Le demi-cercle d’un kilomètre de diamètre reste documenté pour l’enceinte d’[Aria](aria.md).

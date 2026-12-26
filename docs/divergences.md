@@ -121,6 +121,8 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D120 · Quelle gorge mène à la partie nord ?](#d120) | 3 | Noms et échelles à distinguer |
 | [D121 · Le village トリプラ est-il seulement un pictogramme de la carte ?](#d121) | 7 | Périmètre du corpus et noms |
 | [D122 · Les cinq kilomètres permettent-ils de mettre le dessin à l’échelle ?](#d122) | 7 | Distance de parcours et distance en plan |
+| [D123 · Combien de bains au nord de l’étage ?](#d123) | 5 | Nom et champ de la vue |
+| [D124 · Les chutes de la paroi remplacent-elles les deux défilés ?](#d124) | 4 | Détail d’adaptation et lumière |
 
 ## D01
 
@@ -1226,8 +1228,8 @@ Conserver les identifiants japonais 001 à 100. Le niveau d’entrée compte au 
 
 **Ordre de grandeur incompatible à périmètre égal** · [1ᵉʳ](../etages/001.md)
 
-Les témoins du tome 1 donnent 20 % de la surface du plateau, T1 §511, V5 p. 36, F1 p. 59. Sur un disque de 10 km de diamètre cela ferait environ 15,71 km². La formulation japonaise exacte de ce passage reste à retrouver.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+Les témoins du tome 1 donnent 20 % de la surface du plateau, T1 §511, V5 p. 36, F1 p. 59. Sur un disque de 10 km de diamètre cela ferait environ 15,71 km². Les passages indexés en anglais et en chinois traditionnel parlent d’un ordre de grandeur. La formulation japonaise exacte de ce passage reste à retrouver.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · première ville](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · première ville](https://www.bookwalker.com.tw/product/5087)
 
 La section 3 japonaise d’Aria situe un rempart en demi-cercle de 1 km de diamètre sur un plateau d’environ 10 km de diamètre. Un demi-disque de ce diamètre ferait 0,393 km², soit 0,5 % du disque. Écart d’un facteur 40 entre les deux estimations.<br>
 [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
@@ -2153,6 +2155,42 @@ La planche mesure un écart entre les deux repères de l’ordre de 59 % du diam
 **Incidence sur la carte**
 
 Garder une longueur d’itinéraire indicative, sans déduire un diamètre en kilomètres du 7ᵉ. Les cinq kilomètres ne constituent pas une barre d’échelle.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D123
+
+### Combien de bains au nord de l’étage ?
+
+**Nom et champ de la vue** · [5ᵉ](../etages/005.md)
+
+Le roman japonais nomme シャーヤ à propos du bain. Le cartouche du manga reprend cette orthographe et situe la localité au nord. L’image cadre les dalles, les palmiers et la surface de l’eau.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Scherzo · manga 2 JP](https://booklive.jp/product/index/title_id/20028117/vol_no/002)
+
+La traduction de Scherzo emploie Shiyaya et signale la condensation sur un plafond. La page de lecteurs écrit シヤーヤ avec un grand ヤ. La vue de végétation peut évoquer un bassin extérieur.<br>
+[Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Index SAOP · 5](https://w.atwiki.jp/saop/pages/99.html)
+
+**Incidence sur la carte**
+
+Un seul lieu dans ce dossier. Conserver シャーヤ et les variantes de recherche. Le cadrage ne démontre ni l’absence de toit ni un deuxième établissement. Le texte sur le plafond reste à vérifier en japonais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D124
+
+### Les chutes de la paroi remplacent-elles les deux défilés ?
+
+**Détail d’adaptation et lumière** · [4ᵉ](../etages/004.md)
+
+Le texte japonais décrit un chenal au sud-ouest, un autre au sud-est, la brume au sommet de la paroi et un courant autour de l’îlot. La carte résume les communications.<br>
+[Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+Le manga fait descendre plusieurs cascades depuis la crête et dessine un éclat circulaire au-dessus du bord. Le passage de SAO 2 distingue lumière du plateau et éclairage direct.<br>
+[Barcarolle · manga 1 JP](https://booklive.jp/product/index/title_id/572067/vol_no/001) · [SAO 2 · fascicule 92 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/092)
+
+**Incidence sur la carte**
+
+Garder l’entrée et la sortie du roman. Les chutes sont une possibilité visuelle locale sans débit connu. Ne pas percer le plafond ni orienter le nord d’après l’éclat.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

@@ -143,3 +143,12 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 - **Assistant** — Dessiner les couches de terrain et de bâti à 0,5 m par pixel de travail. Conserver les placements et les axes en coordonnées locales.
 - **Utilisateur** — Vérifier les derniers changements de la recherche topographique.
 - **Assistant** — Intégrer le lot 2609e10 sur les trois passages, les abords d’Horunka et les deux noyaux de Tolbana. Contrôler le lot 2f0a9a7. Conserver la distinction entre la fiche documentaire et les 31 zones de cette proposition.
+
+#### Suite du dépouillement, après la séance parallèle
+
+- **Assistant** — Estimation à l’issue du lot 2f0a9a7 et des premiers recoupements de mangas. Environ 55 % de la première passe des sources accessibles. Encore 6 à 12 heures estimées à ce stade. Les 38 étages avec repères exploitables n’indiquent pas la proportion de travail effectué.
+- **Assistant** — Signaler l’existence de la carte V1 dans le dépôt et la question de la surface de la ville.
+- **Utilisateur** — La carte publiée est un test personnel fondé sur les données partielles. Ne pas s’en préoccuper pour cette recherche.
+- **Assistant** — Laisser la carte test inchangée, hors corpus, hors notes et hors avancement. Poursuivre les comparaisons entre œuvres.
+
+- **Assistant** — Deux défilés dans le texte japonais du 4ᵉ, chutes visibles dans le manga. Le manga du 5ᵉ confirme l’orthographe japonaise de シャーヤ et sa localisation au nord. Quatre familles de mangas et les épisodes du roman restent séparés. Le passage sur la première ville en traduction chinoise et anglaise confirme un ordre de grandeur. La page japonaise de SAO 1 n’a pas été trouvée dans les aperçus vérifiés. Aucune note modifiée.
