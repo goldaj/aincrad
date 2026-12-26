@@ -52,3 +52,16 @@ La portion japonaise consultée du [fascicule 11](https://booklive.jp/product/in
 ## Le four de la cuisine
 
 Le [fascicule 18](https://booklive.jp/product/index/title_id/20055902/vol_no/018) distingue le bois qui alimente le four et la commande du jeu qui le règle. Un contrôle sur T1 §745, V5 p. 55 et F1 p. 88 montre la perte du détail du combustible. [D133](../divergences.md#d133) conserve les différences de vocabulaire. Pour le décor du [61ᵉ](../../etages/061.md), le volume du four à bois et la place pour les ustensiles sont donc les deux priorités.
+
+## Le quartier de l’église et le hameau dans la neige
+
+- [La ville sous et derrière la place](cite-depart.md) rassemble les fascicules 99, 100, 102 et 106, avec les correspondances paginées dans les deux traductions de SAO 2.
+- Au 47ᵉ, le [fascicule 73](https://booklive.jp/product/index/title_id/20055902/vol_no/073) décrit la descente suivie d’un ruisseau, d’un pont et d’une route à l’ombre des arbres sur l’autre rive. Le retour ne fournit pas de point cardinal pour le pont.
+- Les fascicules [79](https://booklive.jp/product/index/title_id/20055902/vol_no/079) et [80](https://booklive.jp/product/index/title_id/20055902/vol_no/080) permettent de distinguer le petit village en bordure du 55ᵉ et le toit haut visible au-delà de sa place. La [planche de travail du 55ᵉ](../cartes/055.md) garde la ville métallique, cette place et le puits de glace comme des lieux différents.
+- [85](https://booklive.jp/product/index/title_id/20055902/vol_no/085) confirme la courbure de la paroi. L’estimation de la distance au sommet en T2 §999 et F2 p. 111 demande son propre contrôle. Le [86](https://booklive.jp/product/index/title_id/20055902/vol_no/086) passe au métal incandescent sur l’enclume de la forge du 48ᵉ.
+
+## Un même 二階 dans deux bâtiments
+
+Le [fascicule 69](https://booklive.jp/product/index/title_id/20055902/vol_no/069) confirme que les chambres de la Girouette sont au niveau au-dessus de l’entrée. Le français du fichier T2 appelle ce niveau deuxième étage au §261 et premier étage au §1969 dans le cas de l’église. Le japonais emploie le même 二階 dans les deux scènes. Cette divergence interne justifie la lecture locale du nombre dans [D141](../divergences.md#d141).
+
+Le [fascicule 38 du premier tome](https://booklive.jp/product/index/title_id/20055902/vol_no/038) lève aussi un doute sur le 55ᵉ. La tour est visible très loin à l’ouest à la sortie de la ville. Ce nouveau contrôle porte sur le labyrinthe. Il ne valide pas à lui seul l’orientation du sommet dans le second roman.

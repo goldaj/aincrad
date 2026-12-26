@@ -23,15 +23,18 @@ flowchart TD
   P["Place circulaire · bancs et parterres"] --- T["Tour-horloge et portail"]
   P -->|nord| K["Palais de Fer noir"]
   K --> D["Arrière du palais · douves"]
-  D --> E["Marches vers les égouts"]
-  E --> G["Galerie voûtée en pierre noire"]
+  D --> E["Marches sous le niveau des douves"]
+  E -->|à droite| F["Égouts puis entrée du donjon"]
+  F --> G["Galerie voûtée en pierre noire"]
   G --> S["Salle carrée et bloc central"]
   P -->|descente au sud| A["Secteur du marché"]
-  P -.-> Q["Est du septième district"]
-  Q --> R["Traversée de la rivière"]
-  R --> B["Parc et allée bordée de haies"]
+  A -->|vers le sud-est| Q["District est 7"]
+  Q --> B["Parc et allée bordée de haies"]
   B --> C["Église"]
+  R["Rivière · rive inconnue"] -.- C
 ```
+
+Voir les [trois districts orientaux et la coupe du palais](cite-depart.md). Le passage sur la rivière a été retiré après comparaison des deux traductions. [D137](../divergences.md#d137).
 
 Les tracés indiquent des relations, avec des pointillés lorsque le raccord manque. **SAO 1**, T1 §258–259 et 361, situe le marché et le palais. **SAO 2**, *Rosée matinale*, T2 §1884–1892, 1912, 1949–1954, 2306–2346 et 2465, précise la place et les deux cheminements. Les épisodes [11](../visuel/11.md) et [12](../visuel/12.md) apportent les façades et les matières. Le bassin à îlots vu en plongée n’est attribué ni aux douves ni à la rivière du septième district.
 

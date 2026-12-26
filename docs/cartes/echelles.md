@@ -45,6 +45,7 @@
 |---|---|---|
 | Dalle au-dessus du regard | Retenir une centaine de mètres comme ordre de grandeur général, hors sommet. Séparer le niveau moyen du sol, les bosses du relief, le vide et l’épaisseur structurelle. | [SAO 22 §4 et Progressive 9 ch. 1](../divergences.md#d03) |
 | Dans la clairière du 22ᵉ | L’objet observé à 90 m frôle la sous-face. Ne pas en déduire une hauteur de maison de 10 m. Le point observé, son altitude exacte et l’intervalle restant sont imprécis. | [Lecture de la clairière](../sources/sao-22.md) |
+| [Puits du 55ᵉ](055.md) | Orifice d’au moins 10 m de diamètre, fond d’environ 10 m de diamètre, sommet estimé à 80 m environ du fond. Aucun profil intermédiaire régulier n’est prouvé. Les 100 m du plafond ne s’ajoutent pas à la hauteur du sommet. | SAO 2, T2 §867, 876, 894, 991, 999 et F2 p. 98–99, 101, 110–111, en traduction. Le [fascicule 85](https://booklive.jp/product/index/title_id/20055902/vol_no/085) confirme une surface courbe, SAO 25 une cavité verticale. |
 | Sous une montagne | Une forteresse dite souterraine peut tenir dans un relief positif. Réserver la cote du sol extérieur et celle du toit rocheux séparément. | [SAO 22, souvenir sans numéro exact](../divergences.md#d92) |
 | Au-dessus du 100ᵉ | La vue du palais s’ouvre au-dessus de la dernière dalle. Le plafond commun ne s’applique plus. | [Sommet](100.md) et [épisode 14](../visuel/14.md) |
 

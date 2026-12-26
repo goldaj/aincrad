@@ -1,0 +1,57 @@
+# Cité du Départ · de la place aux districts de l’est et au souterrain
+
+[Premier plateau](../../etages/001.md) · [Traversée jusqu’à Tolbana](../cartes/001.md) · [Premiers jours](premiers-jours.md) · [Comparaison des témoins](../lectures.md)
+
+Trois échelles de lecture importent ici. Le palais se voit au **nord de la place** dans SAO 1. Le donjon est **sous la partie centrale de la ville** dans SAO 2. La ville occupe un secteur **au sud du premier plateau**. Ces repères n’ont pas la même origine. Aucun ne donne la distance entre le centre géométrique de la ville et le palais. Voir [D140](../divergences.md#d140) et [D67](../divergences.md#d67).
+
+## Les districts est 7, 6 et 5
+
+```mermaid
+flowchart TD
+  P["Place du portail"] -->|voie sud| M["Secteur du marché"]
+  M -->|grandes rues vers le sud-est| B["Parc de feuillus · est 7"]
+  B -->|flèche visible derrière le bois à droite| E["Petite église · est 7"]
+  W["Rivière"] -.- E
+  E --> G["Bosquets"]
+  G --> S["Est 6 · ruelles et raccourcis"]
+  S --> J["Devantures et jardins privés"]
+  J --> T["Est 5 · terrain vague derrière le magasin d’occasion"]
+```
+
+Le trajet établi par le roman commence au portail. Le raccourci vers le terrain vague part de l’église. La proximité de ces lieux sur le dessin ne détermine ni leur distance ni la forme des districts. En particulier, les chiffres 5, 6 et 7 ne dessinent pas une grille de trois quartiers rectangulaires.
+
+| Passage de SAO 2, *Rosée matinale* | Fichiers de lecture | Ce que l’on peut placer |
+|---|---|---|
+| Rue du marché et arbres | T2 §1888–1901 et 1918, F2 p. 204. [Japonais 99](https://booklive.jp/product/index/title_id/20055902/vol_no/099) | Sortie vers le sud, étals et charrettes. Des fruits jaunes dans les branches hautes des arbres de rue. La couleur automnale des feuilles correspond à cette scène. |
+| Arrivée à l’est | T2 §1912, 1945–1952, F2 p. 204, 207–208 | Une dizaine de minutes vers le sud-est dans de grandes rues, avec un enfant porté. Ni vitesse ni chemin rectiligne garantis. La flèche de l’église se lit au-dessus du bois sur la droite du trajet. |
+| Bâtiment de l’est 7 | T2 §1962–1986 et 2176. F2 p. 209–211, 230. [Japonais 100](https://booklive.jp/product/index/title_id/20055902/vol_no/100) | Un seul clocher. Les pièces latérales et un niveau supérieur sont contrôlés en japonais. La traduction situe la porte gauche près de l’autel. Deux longues tables occupent une pièce distincte. |
+| De l’église au terrain vague | T2 §2051, 2070–2072, 2131, 2176. F2 p. 218–219 et 230. [Japonais 102](https://booklive.jp/product/index/title_id/20055902/vol_no/102) | Le feuillet confirme le lieu resserré. Les trois numéros de district viennent des deux traductions. L’arrivée par des voies au nord et au sud ne suffit pas à orienter l’ensemble des raccourcis. |
+
+**Rivière.** T2 §1912 fait chercher la petite église derrière la rivière. F2 p. 204 la situe au bord de celle-ci. Le chemin décrit ensuite ne donne ni passerelle ni gué. La liaison avec l’eau est laissée ouverte sur le schéma. [D137](../divergences.md#d137).
+
+**Bâtiment.** Le second niveau japonais correspond au premier étage au-dessus du rez-de-chaussée dans la traduction française. Il faut distinguer ces deux niveaux des cent plateaux du château. Le fascicule 100 décrit ici un bâtiment du premier plateau. [D138](../divergences.md#d138).
+
+**Lumière.** La porte à deux battants donne sur des dalles de pierre et les flammes près de l’autel. Les plans lumineux de [l’épisode 12](../visuel/12.md) fournissent les haies, les trois rosaces, les murs clairs et les lambris. Le local des repas n’est pas à superposer d’office à l’espace de l’autel. La clarté d’une pièce ne fixe pas celle de toutes les autres.
+
+## Le passage sous le palais de Fer Noir
+
+```mermaid
+flowchart TD
+  P["Place pavée"] -.->|vue vers le nord| K["Palais de Fer Noir"]
+  K -->|contournement| D["Chaussée arrière · douves"]
+  D -->|descente| M["Pied des marches sous le niveau de l’eau"]
+  M -->|ouverture à droite| E["Égouts étroits et humides"]
+  E --> I["Entrée du donjon sous le palais"]
+  I --> G["Galeries de pierre noire"]
+  G --> X["Carrefour quelques mètres avant la salle"]
+  L["Branche gauche"] --- X --- R["Angle mort à droite"]
+  X --> S["Salle carrée protégée · une seule entrée"]
+  S --- B["Bloc lisse au centre"]
+```
+
+- **À la surface**, [SAO 1, partie 3.2](dengeki.md#ex32) donne l’axe du regard. Il ne garantit pas une rue droite et dégagée de la place jusqu’au palais. Les arbres et les façades s’interposent.
+- **Sous la chaussée**, T2 §2328–2330 et F2 p. 247 décrivent l’escalier, l’eau et le passage sur la droite. La marche se poursuit par les égouts. Cette descente n’implique pas que le passage sous le niveau des douves soit noyé.
+- **Sous le palais**, le [fascicule japonais 106](https://booklive.jp/product/index/title_id/20055902/vol_no/106) donne le point d’accès au donjon. Le volume se développe sous le centre-ville. Contrôle croisé en T2 §2299–2303 et F2 p. 244. La tour de franchissement du premier étage, au nord du plateau, reste une destination distincte.
+- **À l’approche du fond**, T2 §2346, 2378, 2393–2402, 2465 et F2 p. 253–254 distinguent la galerie, la traversée latérale et la salle. Le bloc du roman et la forme visible dans l’épisode 12 sont comparés en [D60](../divergences.md#d60).
+
+La pente des égouts, la profondeur des fondations, le raccord éventuel entre rivière et douves ainsi que le plan complet des galeries restent inconnus. La position des branches de carrefour vaut pour la direction d’approche racontée.

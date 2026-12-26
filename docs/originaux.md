@@ -25,7 +25,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 6 | 7 | — | 11 | 5 | 1 | 23 |
+| [001](../etages/001.md) | 9 | 7 | — | 11 | 5 | 1 | 27 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 8 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
 | [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 15 |
@@ -59,7 +59,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [032](../etages/032.md) | — | — | — | — | — | — | — |
 | [033](../etages/033.md) | — | — | — | — | — | — | — |
 | [034](../etages/034.md) | — | — | — | — | — | — | — |
-| [035](../etages/035.md) | 3 | — | — | 3 | 1 | — | 3 |
+| [035](../etages/035.md) | 3 | — | — | 3 | 1 | — | 4 |
 | [036](../etages/036.md) | — | — | — | — | — | 1 | 1 |
 | [037](../etages/037.md) | — | — | — | — | — | — | — |
 | [038](../etages/038.md) | — | — | — | — | — | — | 1 |
@@ -71,15 +71,15 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [044](../etages/044.md) | — | — | — | — | — | — | — |
 | [045](../etages/045.md) | — | — | — | — | — | — | — |
 | [046](../etages/046.md) | 1 | — | — | — | — | — | 1 |
-| [047](../etages/047.md) | 1 | — | — | 3 | 2 | — | 3 |
-| [048](../etages/048.md) | 1 | — | — | 2 | 2 | 1 | 5 |
+| [047](../etages/047.md) | 2 | — | — | 3 | 2 | — | 3 |
+| [048](../etages/048.md) | 2 | — | — | 2 | 2 | 1 | 5 |
 | [049](../etages/049.md) | — | — | — | 1 | — | — | 1 |
 | [050](../etages/050.md) | 3 | — | 1 | 3 | — | 1 | 7 |
 | [051](../etages/051.md) | — | — | — | — | — | — | — |
 | [052](../etages/052.md) | — | — | — | — | — | — | — |
 | [053](../etages/053.md) | — | — | — | — | — | — | — |
 | [054](../etages/054.md) | — | — | — | — | — | — | — |
-| [055](../etages/055.md) | 6 | — | — | 5 | 3 | — | 5 |
+| [055](../etages/055.md) | 9 | — | — | 5 | 3 | — | 6 |
 | [056](../etages/056.md) | — | — | 1 | 2 | — | 1 | 3 |
 | [057](../etages/057.md) | 3 | — | — | 3 | 1 | 1 | 4 |
 | [058](../etages/058.md) | — | — | — | — | — | — | 1 |

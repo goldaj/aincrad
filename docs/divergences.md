@@ -135,6 +135,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D134 · Le cartouche 77 de la forêt situe-t-il le secteur au 77ᵉ ?](#d134) | 76, 77 | Légende du plan de jeu |
 | [D135 · Quelle version de la ville représente le plan octogonal ?](#d135) | 76 | Éditions de jeu |
 | [D136 · Trois tours ou trois directions ?](#d136) | 98 | Précision différente selon le guide |
+| [D137 · Faut-il franchir la rivière pour atteindre l’église ?](#d137) | 1 | Préposition de traduction |
+| [D138 · L’église est-elle au deuxième étage du château ?](#d138) | 1 | Niveau interne et numérotation |
+| [D139 · La maison du hameau est-elle plus large que les autres ?](#d139) | 55 | Détail architectural perdu en traduction |
+| [D140 · Le palais est-il au nord ou au centre ?](#d140) | 1 | Origines de repère différentes |
+| [D141 · Le fichier français applique-t-il toujours le même décalage aux bâtiments ?](#d141) | 1, 35 | Numérotation dans la même traduction |
 
 ## D01
 
@@ -431,14 +436,14 @@ Ne pas fusionner les deux arbres. Conserver un état hivernal distinct à chaque
 **Traduction · japonais vérifié** · [47ᵉ](../etages/047.md)
 
 Dans SAO 2, première nouvelle, section 2, p. 29 du lecteur japonais, le terme 南 place la colline au sud. La piste anglaise de l’épisode 4 à 04:43 indique aussi le sud. L’index japonais distingue forêt géante au nord et colline au sud.<br>
-[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO 2 · fascicule 73 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/073) · [SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
 
 Le français §108 et l’anglais p. 25 indiquent le nord. Ils font ensuite sortir du village au nord puis marcher vers le nord, §385 et 400, p. 51 et 53. Ils placent aussi la forêt de fleurs géantes au nord.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
-La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit pas à déplacer toutes les portes. Vérifier la sortie, le pont et la direction du chemin séparément.
+La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit pas à déplacer toutes les portes. Le fascicule 73 confirme le pont, le cours d’eau et les arbres, sans donner de cap. Vérifier la sortie et la direction du chemin séparément.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -467,14 +472,14 @@ Indexer un seul quartier sous la graphie japonaise et conserver les quatre forme
 **Orientation résolue pour l’animé** · [55ᵉ](../etages/055.md)
 
 À 06:45 de l’épisode 7, 第55層・西の山 désigne la montagne de l’ouest. T2 §810 et 861, F2 p. 93 et 98 concordent. Un index japonais distingue village du nord et montagne de l’ouest.<br>
-[S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
+[SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
 
-L’autre inventaire japonais place la montagne au nord. Le tome 1 situe par ailleurs le labyrinthe à l’ouest, sans établir sa proximité avec le sommet.<br>
-[Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+L’autre inventaire japonais place la montagne au nord. Le fascicule 38 du tome 1 situe par ailleurs le labyrinthe très loin à l’ouest en sortant de Granzam, sans établir sa proximité avec le sommet.<br>
+[Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [SAO 1 · fascicule 38 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/038) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
-Retenir l’ouest pour l’animé. Vérifier encore le japonais du tome 2. Séparer hameau, montagne et labyrinthe.
+Retenir l’ouest pour l’animé. Le fascicule 79 de SAO 2 situe le village dans un coin du plateau. Le 80 précise la place et le toit haut sans trancher le cap. Chercher encore la phrase japonaise du sommet. Séparer hameau, montagne et labyrinthe.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -2419,6 +2424,96 @@ Le guide Vita situe explicitement le labyrinthe au centre de trois tours aligné
 **Incidence sur la carte**
 
 L’alignement est étayé pour Hollow Fragment. Il n’implique ni hauteur commune ni symétrie des intérieurs. Sur PSP, conserver d’abord la configuration des trois parcours. Les directions sont relatives à la voie d’arrivée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D137
+
+### Faut-il franchir la rivière pour atteindre l’église ?
+
+**Préposition de traduction** · [1ᵉʳ](../etages/001.md)
+
+La phrase française au §1912 la place derrière la rivière du septième district à l’est. La suite décrit la traversée de larges rues et le bois sur la droite. Le premier schéma de travail avait dessiné une traversée.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+La phrase anglaise, p. 204, place l’église à côté de la rivière. Les pages 207 à 209 situent le parc et la flèche. Le fascicule japonais 100 concerne les pièces à l’intérieur de l’église, sans indication de rive.<br>
+[F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 100 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/100)
+
+**Incidence sur la carte**
+
+Retenir la présence de l’eau dans le quartier. Laisser le cours, la rive et un éventuel pont à vérifier. La proximité ne donne pas un franchissement.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D138
+
+### L’église est-elle au deuxième étage du château ?
+
+**Niveau interne et numérotation** · [1ᵉʳ](../etages/001.md)
+
+Le fascicule 100 de SAO 2 emploie 二階 à propos des pièces de l’église. L’anglais p. 209–210 mentionne deux niveaux et le second niveau intérieur.<br>
+[SAO 2 · fascicule 100 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/100) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+La traduction française aux §1962 et 1969 appelle ce niveau premier étage, au-dessus du rez-de-chaussée.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Un seul bâtiment à deux niveaux dans le district est 7 du premier plateau. Aucune conversion automatique entre 第1層 et les noms français de niveaux intérieurs.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D139
+
+### La maison du hameau est-elle plus large que les autres ?
+
+**Détail architectural perdu en traduction** · [55ᵉ](../etages/055.md)
+
+Au fascicule 80, un toit se détache par sa hauteur de l’autre côté de la place centrale.<br>
+[SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079)
+
+T2 §856 dit qu’une maison est particulièrement grande près de la place. F2 p. 98 indique une grande maison de l’autre côté de la place, sans préciser que sa toiture se distingue.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Garder la relation de hauteur et la vue à travers la place. La largeur, la surface au sol et le nombre d’étages de la maison restent libres.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D140
+
+### Le palais est-il au nord ou au centre ?
+
+**Origines de repère différentes** · [1ᵉʳ](../etages/001.md)
+
+Le japonais de SAO 1 donne le palais au nord depuis la place pavée. L’édifice se voit au-delà des façades et des arbres.<br>
+[SAO 1 JP · 3.2](sources/dengeki.md#ex32) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+Le japonais de SAO 2 place le grand donjon sous la partie centrale de la ville et son accès sous le palais. Le trajet des traductions passe à l’arrière et par les égouts.<br>
+[SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
+
+**Incidence sur la carte**
+
+Les deux passages sont compatibles. Le palais n’est pas nécessairement au centre géométrique de la ville ni au nord du plateau. La ville elle-même occupe le sud du premier plateau.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D141
+
+### Le fichier français applique-t-il toujours le même décalage aux bâtiments ?
+
+**Numérotation dans la même traduction** · [1ᵉʳ](../etages/001.md) · [35ᵉ](../etages/035.md)
+
+À l’auberge de Mishe, le fascicule 69 donne 二階. T2 §261 traduit par deuxième étage et F2 p. 39 par second floor. Le texte japonais distingue l’entrée au niveau de la rue puis la montée vers les chambres.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO 2 · fascicule 69 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/069) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Dans la même traduction, pour le même 二階 de l’église au fascicule 100, T2 §1962 et 1969 emploie premier étage. F2 p. 210 conserve second floor.<br>
+[SAO 2 · fascicule 100 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/100) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Compter localement chaque niveau à partir de la rue. Dans les deux cas, il y a un niveau au-dessus du rez-de-chaussée. La différence interne à T2 ne constitue pas un argument pour décaler toute une piste de sous-titres ou un plateau du château.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
