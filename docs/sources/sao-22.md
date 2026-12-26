@@ -72,3 +72,7 @@ Le texte de Material indique un lit double au départ. [L’épisode 11](../visu
 ### Deux ambiances sonores liées
 
 Dans la maison, plusieurs lampes ajoutées après l’achat diffusent une lumière douce. Les lames du plancher, le bois des murs, le feu du poêle intégré et la lumière bleue de la chambre donnent une succession de matières et d’éclairages. La fin de la section 1 passe du bruit ténu des insectes à un souvenir précis du [50ᵉ](../../etages/050.md). Même à l’intérieur du logement d’Algade, le bruit de la ville subsistait la nuit. Le contraste entre ces deux lointains sonores est attesté par le texte. Les plans de l’animé aident à choisir les surfaces qui les entourent. Aucun niveau en décibels n’est donné.
+
+### Les deux accès du cellier
+
+Le [schéma du logement](sugary-days.md) distingue les pièces du texte japonais, le bain de 2 × 4 m et la cour. Il rapproche deux vues du cellier sans superposer leurs fenêtres. Le [contrôle de la mesure de l’étage](../divergences.md#d117) distingue diamètre et rayon.

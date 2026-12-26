@@ -115,6 +115,12 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D114 · Lacs et montagnes de Medai décrivent-ils le même chemin ?](#d114) | 1 | Portée du texte et du dessin |
 | [D115 · De quel côté chercher les ruines traversantes ?](#d115) | 1 | Révisions des cartes de lecteurs |
 | [D116 · Quelle partie de la plaine de Rata est humide ?](#d116) | 1 | Descriptions complémentaires |
+| [D117 · Huit kilomètres de diamètre ou de rayon ?](#d117) | 22 | Conflit de mesures et de traductions |
+| [D118 · La place de Coral est-elle en pierre, en bois ou en herbe ?](#d118) | 22 | Matériaux et cadrages |
+| [D119 · Une seule fenêtre dessert-elle la pelouse et le toit ?](#d119) | 22 | Raccord vertical incertain |
+| [D120 · Quelle gorge mène à la partie nord ?](#d120) | 3 | Noms et échelles à distinguer |
+| [D121 · Le village トリプラ est-il seulement un pictogramme de la carte ?](#d121) | 7 | Périmètre du corpus et noms |
+| [D122 · Les cinq kilomètres permettent-ils de mettre le dessin à l’échelle ?](#d122) | 7 | Distance de parcours et distance en plan |
 
 ## D01
 
@@ -899,8 +905,8 @@ Conserver la pierre du récit et la silhouette de la série. L’éclairage jaun
 Le plan du 6 mars donne パニ. Plusieurs aiguilles de pierre percées d’ouvertures entourent un passage étroit et un grand porche bas.<br>
 [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
 
-Le tome 8 évoque une voie de brique rouge et un bâtiment fortifié aux pinacles blancs au-dessus d’une ville, à une autre date.<br>
-[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html)
+Le tome 8 évoque une voie de brique rouge et un bâtiment fortifié aux pinacles blancs au-dessus d’une ville, à une autre date. Sugary Days en japonais rapporte un bain en marbre dans le siège sur la hauteur.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
 
 **Incidence sur la carte**
 
@@ -1346,8 +1352,8 @@ Tracer la liaison hydraulique sans orienter la pente. La phrase peut préciser u
 
 **Simplification cartographique** · [4ᵉ](../etages/004.md)
 
-Le récit décrit le carré et ses voies principales en croix avant de préciser que la place du portail occupe le centre. La première traversée se termine sur un quai au sud de cette place.<br>
-[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+Le récit décrit le carré et ses voies principales en croix avant de préciser que la place du portail occupe le centre. La première traversée se termine sur un quai au sud de cette place. Sugary Days 7 en anglais confirme quatre quais distincts, nord et sud collectifs, est et ouest privés.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Sugary Days · 7 EN](https://www.kadokawa.co.jp/product/322606000124/)
 
 La planche à petite échelle dessine une place carrée au croisement et donne un aspect régulier aux quatre secteurs. Elle simplifie le réseau secondaire décrit dans le récit.<br>
 [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/)
@@ -1799,7 +1805,7 @@ Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tra
 SAO 1 §2029, F1 p. 225 et V5 p. 144 comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
-Sugary Days §1 en japonais indique trois pièces. Le mobilier est réparti entre séjour, cuisine et chambre. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
+Sugary Days §1 en japonais indique trois pièces. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
 [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
 **Incidence sur la carte**
@@ -2039,6 +2045,114 @@ The Seventh Day nomme la plaine et le canyon sans tracer les rives du secteur hu
 **Incidence sur la carte**
 
 Conserver une transition humide sur cette route. Ne pas colorer toute la plaine en marais ou réduire la voie à une prairie sèche.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D117
+
+### Huit kilomètres de diamètre ou de rayon ?
+
+**Conflit de mesures et de traductions** · [22ᵉ](../etages/022.md)
+
+SAO 2 donne le diamètre du plateau. T2 §1515 l’estime proche de 8 km. F2 p. 165 évoque la possibilité d’un peu plus de 8 km. La base mesure de l’ordre de 10 km en japonais.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [Entretien Kawahara–Futami](https://dengekionline.com/elem/000/001/067/1067367/)
+
+Dans le dixième épisode de Sugary Days en anglais, la rareté du noyer est comparée à la taille du 22ᵉ, avec un rayon d’environ 8 km. La consultation du début du volume réédité en japonais ne couvre pas ce passage.<br>
+[Sugary Days · 10 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
+
+**Incidence sur la carte**
+
+Retenir provisoirement le diamètre du roman principal. À valeurs centrales, 50,3 contre 201,1 km² pour des disques parfaits. Vérifier les deux passages japonais. Ni l’origine de l’écart ni une révision du texte ne sont établies.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D118
+
+### La place de Coral est-elle en pierre, en bois ou en herbe ?
+
+**Matériaux et cadrages** · [22ᵉ](../etages/022.md)
+
+Sugary Days en traduction donne un portail en rondins polis, une clôture d’environ 1,50 m, un sol de pierre sous les pas à la sortie du portail et un café de plein air dans un coin de la place.<br>
+[Sugary Days · 1 à 5 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 6 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 9 EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+L’épisode 13 montre la place depuis l’herbe à 09:35–09:42. Un grand cadre en bois est au loin. Les montants voisins du panneau sont à section carrée et ont un aspect de pierre. L’herbe reste visible jusqu’aux clôtures.<br>
+[S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+**Incidence sur la carte**
+
+Distinguer cadre, panneau et sol. La place peut réunir pierre et pelouse. Garder la surface pavée non délimitée. L’image ne mesure ni la hauteur de la barrière périphérique ni l’étendue des dalles.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D119
+
+### Une seule fenêtre dessert-elle la pelouse et le toit ?
+
+**Raccord vertical incertain** · [22ᵉ](../etages/022.md)
+
+Dans la neuvième partie, on monte par une échelle dans le cellier de la cuisine puis on sort par une fenêtre sur les bardeaux. Le chalet est de plain-pied.<br>
+[Sugary Days · 9 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
+
+Dans la douzième partie, on sort par une baie à l’arrière du cellier, en direction de la pelouse et des conifères. L’épisode 15 présente un toit à lucarne dans le souvenir.<br>
+[Sugary Days · 12 EN](https://www.kadokawa.co.jp/product/322606000124/) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
+
+**Incidence sur la carte**
+
+Conserver deux accès possibles à des hauteurs différentes. La lucarne est plausible pour l’accès au toit. Son identification n’est pas donnée par l’image et aucune pièce d’habitation supérieure n’est prouvée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D120
+
+### Quelle gorge mène à la partie nord ?
+
+**Noms et échelles à distinguer** · [3ᵉ](../etages/003.md)
+
+Le camp découvert dans la brume possède un accès rocheux d’environ 5 m de large. La carte et le texte du Concerto distinguent aussi une chaîne montagneuse en bordure de la zone sud.<br>
+[Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+Sugary Days décrit un passage occidental au travers de la chaîne. Le fond d’une cuvette y atteint environ 100 m de large. La version d’origine et la fin retravaillée le donnent comme le seul passage vers le nord.<br>
+[Sugary Days · 14 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · épilogue EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+**Incidence sur la carte**
+
+Conserver la gorge du camp, la coupure de la crête et la cuvette comme objets distincts. L’identification du passage de la carte avec celui du récit reste conditionnelle. Les 100 m ne mesurent pas la largeur courante de la gorge.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D121
+
+### Le village トリプラ est-il seulement un pictogramme de la carte ?
+
+**Périmètre du corpus et noms** · [7ᵉ](../etages/007.md)
+
+Dans le périmètre du tome 8, l’index de lecteurs ne relève que la planche. La version japonaise inscrit トリプラ dans la partie nord-ouest. L’atlas transcrit Tripla.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Index SAOP · 7](https://w.atwiki.jp/saop/pages/287.html)
+
+Le récit traduit 7th Floor, Once More situe Tribula au nord-ouest et mentionne une église, une place et une boutique. La numérotation et le secteur concordent avec la carte.<br>
+[7th Floor, Once More · EN](https://prtimes.com/main/html/rd/p/000010982.000007006.html)
+
+**Incidence sur la carte**
+
+Rapprochement probable. Garder le nom japonais comme clé. Pas de second village ajouté à partir de la seule graphie anglaise. L’orientation de la place reste libre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D122
+
+### Les cinq kilomètres permettent-ils de mettre le dessin à l’échelle ?
+
+**Distance de parcours et distance en plan** · [7ᵉ](../etages/007.md)
+
+Dans 7th Floor, for the Third Time, le narrateur estime de mémoire la distance de la place de レクシオ à Volupta à 5 km, pour environ une heure de marche.<br>
+[7th Floor, for the Third Time · EN](https://www.kadokawa.co.jp/topics/10278/)
+
+La planche mesure un écart entre les deux repères de l’ordre de 59 % du diamètre du dessin. La route suit des courbes et le repère du bourg ne coïncide pas nécessairement avec l’arrivée.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+**Incidence sur la carte**
+
+Garder une longueur d’itinéraire indicative, sans déduire un diamètre en kilomètres du 7ᵉ. Les cinq kilomètres ne constituent pas une barre d’échelle.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

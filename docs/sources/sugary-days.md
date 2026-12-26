@@ -1,0 +1,71 @@
+# Sugary Days · du chalet à la crête
+
+[22 · Coral et sa région](../cartes/022.md) · [3 · Zumfut](../cartes/003.md) · [4 · Rovia](../cartes/004.md) · [50 · Algade](../cartes/050.md) · [56 · le bastion](../cartes/056.md)
+
+**À retenir pour le plan du 22ᵉ.** Le chalet est bas, mais la colline donne de la hauteur au regard. L’eau se voit depuis la chambre et un feu s’inscrit dans le mur du séjour. Le terrain relie aussi une cour au sud et un arrière sombre au nord. L’emplacement des cloisons reste à établir.
+
+## Textes et portée de chaque témoin
+
+- Les [passages du roman principal](sao-1-2.md) et [The Day Before, SAO 22](sao-22.md) ont priorité pour le terrain, l’achat et le chemin du chalet. Le [fascicule 92 de SAO 2](https://booklive.jp/product/index/title_id/20055902/vol_no/092) donne une explication de la lumière du jour depuis le jardin, sans reproduire la phrase sur la taille du plateau dans sa première page accessible.
+- [KADOKAWA](https://www.kadokawa.co.jp/product/322606000124/) publie le volume japonais *Material 1*. Dans [l’aperçu en japonais](https://booklive.jp/product/index/title_id/20192883/vol_no/001), la lecture couvre l’ouverture, le séjour et la chambre, le matin dans la maison, l’énumération des pièces et la comparaison des bains. Les repères se retrouvent par scène. Le numéro d’une vue d’écran ne tient pas lieu de page d’édition.
+- Les identifiants MEANS1, 6, 7, 8 et 9 renvoient à des passages anglais des premières histoires puis aux textes traduits par Tap. MEANS10 à MEANS14 et MEANSE désignent les passages anglais de Dreadful Decoding. La numérotation par épisodes de *Material Edition* et celle de la compilation diffèrent. Sa partie 12 reprend notamment une portion du quatorzième épisode. Une description répétée dans cet ensemble ne constitue pas un témoignage indépendant.
+
+## Le logement et les angles de vue
+
+```mermaid
+flowchart TB
+  N["Arrière · pelouse puis conifères"] --- B["Baie arrière"]
+  B --- C["Cellier de la cuisine"]
+  C -->|échelle| W["Ouverture en hauteur"]
+  W --> T["Toit en bardeaux et faîte"]
+  T -.->|regard vers le sud-est| A["Jaune du noyer"]
+  C ---|au nord| L["Séjour et repas"]
+  F["Mur ouest · poêle intégré"] --- L
+  L --- E["Entrée"]
+  L -.- H["Chambre · vue sur la forêt et les lacs"]
+  L -.- K["Cuisine · cellier inclus"]
+  K --- C
+  X["Espace de toilette"] --- U["Bain · 2 × 4 m environ"]
+  U --- V["Fenêtre au fond · lumière du matin"]
+  L -.- J["Côté sud · baies à rideaux sur la cour"]
+  J --- D["Angle de la maison · rondins saillants"]
+```
+
+Les traits indiquent un rapport décrit et les pointillés un raccord à vérifier. Les positions des cases n’imposent ni échelle ni orientation aux pièces. Le bloc du bain reste isolé car aucune circulation précise ne permet encore de fixer son mur mitoyen.
+
+| Ensemble | Preuve la plus précise | Limites pour la coupe |
+|---|---|---|
+| Distribution | Material 1 JP, au réveil, donne un séjour avec espace de repas, une cuisine **avec cellier** et une chambre. Une zone de toilette est associée au bain. | Les deux pièces comptées dans les témoins locaux de SAO 1 sont toujours signalées en [D102](../divergences.md#d102). Un local de service n’est pas automatiquement une chambre de plus. |
+| Eau | Material 1 JP, de l’inventaire au bain. **2 × 4 m** pour la pièce, **2 m** pour le long côté de la cuve. Un ordre de grandeur de 500 litres est évoqué pour l’eau. Baignoire de bois, mention du hinoki, conduit de céramique dans le mur. | Le texte distingue la pièce, le récipient et la contenance. Une profondeur uniforme calculée à partir des 8 m² serait fausse. |
+| Lumière | Derrière la porte en bois, la vapeur blanchit à la lumière du matin venue de la fenêtre du fond. SAO 2 JP donne un éclairement par source étendue, le soleil étant visible surtout aux heures basses. | La fenêtre du bain n’est pas orientée par ce seul rayon. Une lumière venue du pourtour peut être indirecte. |
+| Foyer | Poêle intégré dans le texte JP, mur ouest dans MEANS8. Le fauteuil est installé devant à un moment donné. Le foyer sert aussi de repère dans [Algade Showdown](material.md). | Garder le mur comme indice d’orientation. Le fauteuil peut bouger entre la terrasse et le séjour. |
+| Toiture | MEANS9 décrit l’échelle dans le cellier et l’accès au faîte. Les bardeaux sont inclinés. MEANS12 conduit depuis l’arrière du cellier vers le sol du jardin. | Aucune pièce habitable en hauteur n’est attestée. Distinguer les deux baies en attendant une coupe plus précise. [D119](../divergences.md#d119) |
+| Boiseries | Dans MEANS12, les têtes de rondins à l’angle avancent d’environ un demi-mètre. Les baies à rideaux regardent vers la cour au sud. | La saillie est locale. Elle ne donne ni l’épaisseur du mur ni le diamètre des troncs. |
+
+**Trois états du toit.** *The Day Before* décrit la maison à sa découverte. De jeunes arbres occupent une partie du toit. MEANS9 montre un toit en bardeaux où l’on peut se tenir avec précaution. [L’épisode 15](../visuel/15.md) donne une silhouette à lucarne dans le souvenir. L’identification de cette lucarne avec le passage de MEANS9 reste ouverte.
+
+**Deux clairières.** Du toit du chalet, en gagnant encore un peu de hauteur, du jaune apparaît vers le sud-est. MEANS10 suit d’abord un sentier puis s’en écarte. Les dernières feuilles mènent à un cercle de lumière. L’arbre y est moins haut que les conifères voisins, mais plus épais. Les cinquante premiers mètres de chemin et les derniers pas entre les arbres ne donnent pas la distance totale. Séparer cette trouée de la clairière du chalet et du chemin nord-est de *Rosée matinale*.
+
+## Quelle dimension pour le plateau ?
+
+| Témoin | Lecture littérale | Diamètre de comparaison | Surface théorique du disque |
+|---|---|---:|---:|
+| SAO 2, T2 §1515 et F2 p. 165 | Diamètre estimé proche de 8 km, possiblement un peu supérieur dans l’anglais | ≈ 8 km | ≈ 50,3 km² |
+| Sugary Days 10, MEANS10, à propos de la rareté du noyer | Rayon d’environ 8 km dans cette traduction | ≈ 16 km | ≈ 201,1 km² |
+| Aria, [§3 japonais](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), repère indépendant au 1ᵉʳ | Diamètre du 1ᵉʳ d’environ 10 km | ≈ 10 km | ≈ 78,5 km² |
+
+Le rayon se met au carré dans le calcul de surface. Pour les deux lectures du 22ᵉ, le rapport des valeurs centrales est donc de **quatre**. La première lecture concorde avec le rétrécissement d’ensemble. Elle sert de repère provisoire. Ni la version japonaise de la phrase de SAO 2, ni celle du dixième épisode du récit connexe n’ont été vérifiées dans les aperçus consultés. Éviter d’attribuer cet écart à l’auteur ou au traducteur avant ce contrôle. [D117](../divergences.md#d117).
+
+## Coral à hauteur de marche
+
+La description anglaise de la première visite au magasin de meubles place un cadre en rondins polis au centre, une clôture d’environ 1,50 m en périphérie du village et un ensemble de bâtiments en bois. MEANS6, en sortant du portail, mentionne des pavés. MEANS9 place un café à un angle. Dans [l’épisode 13](../visuel/13.md), l’herbe est au premier plan et le panneau entre des montants géométriques se distingue du cadre de bois visible plus loin. Les surfaces de pelouse et de pierre peuvent coexister. La part de chacune reste inconnue.
+
+## Cinq autres sites à retrouver
+
+| Site | Parcours ou volume | Passage de contrôle |
+|---|---|---|
+| [Zumfut](../cartes/003.md) | Place, tronc sud-est, escalier, troisième niveau intérieur, circulation en anneau, petite porte et fenêtre ronde. L’enseigne n’est pas permanente. | Première visite dans les épisodes initiaux, MEANS14, partie 12 remaniée MEANSE. |
+| [Gorge occidentale](../cartes/003.md) | La traversée hors route atteint la crête. Après les coudes du défilé sec la lumière augmente, avec un écho. Cuvette en forme de cône tronqué, fond d’environ 100 m de large, verdure et petites sources. | MEANS14 et MEANSE. La largeur porte sur le fond, les 20 m de texte sur les derniers coudes. [D120](../divergences.md#d120). |
+| [Rovia](../cartes/004.md) | Quais de la place carrée, nord et sud collectifs, est et ouest privés. Départ par l’ouest, sortie par la porte du sud, puis grand cours d’eau et bois doré de vieux feuillus. | MEANS7 et [Barcarolle](progressive-3.md). [D76](../divergences.md#d76) conserve la différence entre la place et les canaux. |
+| [Algade](../cartes/050.md) | Comptoir, escalier intérieur puis séjour avec table. | MEANS9, 10 et 11. Le [livret de 2017](feuillets.md) situe indépendamment une table à l’étage du commerce. |
+| [Bastion du 56ᵉ](../cartes/056.md) | Sur la hauteur, un grand bain de marbre de 10 m sur le grand côté est rapporté, sans visite. | Material 1 JP, comparaison des bains. Le conditionnel compte. [SAO 8](sao-8.md) confirme le bâtiment en position dominante. Le nom de la ville à son pied reste à vérifier. |
