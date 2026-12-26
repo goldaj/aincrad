@@ -14,7 +14,8 @@
 | [1 · première tour](001.md) | Environ 300 m de diamètre et 100 m de haut, 20 niveaux internes | [Aria](../sources/aria.md) | Ni niveaux de 5 m obligatoires ni modèle de toutes les tours |
 | [2 · accès à Urbus](002.md) | 48 marches en lacets, ville distante d’environ 1 km, mesa d’environ 300 m de diamètre | [Traductions fournies](../sources/progressive-1-2.md) | Ne pas confondre dénivelé, longueur du chemin et largeur de ville. |
 | [3 · forêt de Zumfut](003.md) | Troncs d’environ 30 m de diamètre et plus de 60 m de haut | [Traductions du Concerto et rappel du tome 7](../divergences.md#d74) | La distance libre au centre des trois troncs reste à mesurer. |
-| [4 · lac d’altitude](004.md) | Environ 300 m de large | [Récit et planche](../divergences.md#d77) | Ce bassin de caldeira est distinct du plan d’eau urbain. |
+| [4 · îlot d’arrivée](004.md) | Butte de 30 m de diamètre. Eau d’au moins 2 m de profondeur à vue d’œil, falaises d’au moins 30 m, défilé de 3 m et rivière de plus de 10 m de large | [Progressive 3 JP, §1](../sources/progressive-3.md) | Les cotes sont locales et portent sur des axes différents. |
+| [4 · lac de caldeira](004.md) | Diamètre d’environ 300 m | [Récit et carte japonaise de Progressive 9](../divergences.md#d77) | Ce bassin de caldeira est distinct du plan d’eau urbain. |
 | [5 · champ de ruines](005.md) | Diamètre de 10 km, terrain naturel d’environ 30 % au plus | [Progressive 4 JP](../sources/progressive-4.md) | Le pourcentage ne donne pas la distribution des îlots naturels. |
 | [6 · plateau et lac](006.md) | Diamètre de 10 km. Traversée de l’eau proche de 1 km | [Progressive 6 JP](../sources/progressive-6.md) | Étoile à cinq branches. Éviter un disque d’eau régulier. |
 | [6 · place de Stachion](006.md) | Côté de 50 m. Dalles de 20 cm groupées par neuf | [Progressive 5 JP](../divergences.md#d87) | 27 groupes donneraient 48,6 m sans joints ni bordure. Le rythme a plus de valeur que l’ajustement au centimètre. |

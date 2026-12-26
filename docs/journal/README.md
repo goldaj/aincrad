@@ -99,3 +99,15 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Les fiches s’ouvrent sur le terrain. Le registre conserve huit notes d’édition séparées des choix de modélisation. La grille du japonais distingue les romans principaux et Progressive. Le rapprochement de SAO 22 avec Progressive 7 et 9 donne une hauteur générale de 100 m sous la dalle et deux contributions de lumière. L’épaisseur reste inconnue.
 
 - **Assistant** — Lecture des tomes 7 à 10 de Progressive sur leurs passages japonais accessibles et des planches originales des étages 4, 7 et 8. Les relevés du 7ᵉ distinguent parcours en montagne, en ville et en sous-sol, avec des apports anglais signalés. Connaissance à 85 %, confiance à 90 %. Le rocher de Friben, la terrasse et les parcelles de l’ouest portent le 8ᵉ à 80 % et 85 %. Friben reste d’abord attestée par SAO 2. La mangrove survolée dans le Nouvel Aincrad reste à part.
+
+- **Utilisateur** — Préciser l’ordre de priorité pour l’ensemble du relevé. Le japonais prime dans les langues. La référence première reste le SAO d’origine, les light novels priment sur les autres supports. Après les documents officiels seulement, les cartes et sources de fans aident à combler ou trancher les lacunes. L’extrapolation vient en dernier, avec le style, l’ambiance et certains détails de l’animé.
+- **Assistant** — Corriger le classement précédent. Commencer par les light novels de SAO, puis les autres light novels dont Progressive avant d’aborder les adaptations. Réserver les contributions de fans et les hypothèses pour la fin de chaque enquête. Laisser les sources non résolues visibles.
+
+- **Utilisateur** — Continuer à tout documenter, y compris pour simple référence.
+- **Assistant** — La hiérarchie ne réduit pas le corpus. Conserver les lectures écartées, les hypothèses, les versions de jeux, les traductions et les productions de fans indépendamment du choix pour le plan.
+
+- **Utilisateur** — Demander une estimation de progression et du temps restant tout en poursuivant le travail.
+- **Assistant** — Au lot 3527c28, ordre de grandeur de 40 à 50 % de la première passe des sources accessibles, avec 8 à 14 heures estimées pour la consolider. Ce repère de charge de travail est distinct du pourcentage de connaissance d’un plateau, de l’exhaustivité bibliographique et du développement futur.
+
+- **Assistant** — Trois plans orientés et 28 positions relevées sur les cartes japonaises des 4ᵉ, 7ᵉ et 8ᵉ étages. Les données sont relatives au dessin. Le texte prime sur le tracé simplifié. Les 30 m de la butte, les deux défilés et les dimensions de l’eau sont confirmés au 4ᵉ, désormais à 90 % et 90 %. Correction du repère oriental du 8ᵉ, un sanctuaire d’après la carte, une grotte associée selon un lecteur.
+- **Assistant** — Les variantes de jeux et les pistes de fans restent documentées. Les light novels passent avant l’animé dans le classement des constats. Dans les 100 fiches, les hypothèses restent consultables après les sources sans décision d’implantation.

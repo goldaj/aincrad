@@ -2,11 +2,24 @@
 
 [Carte du 4ᵉ](../cartes/004.md) · [Fiche du 4ᵉ](../../etages/004.md) · [Repères au 9ᵉ](../cartes/009.md) · [Comparaisons](../divergences.md#d76)
 
-La [notice japonaise de Progressive 3](https://www.kadokawa.co.jp/product/301509000290/) identifie la montée au 4ᵉ, le torrent et les gondoles. La [planche traduite associée au tome 9](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) donne la forme des lacs et les liaisons. Le [résumé japonais de ce tome](https://www.kadokawa.co.jp/product/322409000734/) confirme le retour au 4ᵉ après le 7ᵉ. Les détails proviennent du récit de la *Barcarolle*, en anglais, repéré par scènes. Les textes commerciaux du roman 3 et du manga 3 sont intervertis sur les fiches anglaises consultées, d’où l’importance de vérifier le récit lui-même. [D08](../divergences.md#d08).
+La [notice japonaise de Progressive 3](https://www.kadokawa.co.jp/product/301509000290/) identifie la montée au 4ᵉ, le torrent et les gondoles. La [planche traduite associée au tome 9](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) donne la forme des lacs et les liaisons. Le [résumé japonais de ce tome](https://www.kadokawa.co.jp/product/322409000734/) confirme le retour au 4ᵉ après le 7ᵉ. Le point d’entrée est vérifié sur le [texte japonais de Barcarolle](https://booklive.jp/product/index/title_id/382778/vol_no/003). La [carte originale de Progressive 9](https://booklive.jp/product/index/title_id/382778/vol_no/009) donne les positions sur le disque et le diamètre du lac de caldeira. Pour le reste du parcours, le récit anglais repéré par scènes apporte des détails supplémentaires. Les textes commerciaux du roman 3 et du manga 3 sont intervertis sur les fiches anglaises consultées, d’où l’importance de vérifier le récit lui-même. [D08](../divergences.md#d08).
 
 ## Entrée du plateau
 
-Au sortir du pavillon, la largeur de la butte est de l’ordre de 27 m. Le feuillu se repère au nord. Deux passages qui conduisaient vers les défilés de la bêta se lisent désormais par le mouvement de l’eau. Elle arrive du sud-ouest, contourne la hauteur puis s’écoule au sud-est. C’est une indication locale de sens. Le canal du dessin rejoint ensuite les abords nord de Rovia. Le dernier accès se fait par un chemin de pierre et par le quai.
+Le roman japonais donne **30 m de diamètre** à la butte contre environ 27 m dans le texte anglais. Le pavillon de pierre est ouvert, sans parois. L’unique grand feuillu pousse au nord. Le sol, couvert de lichen bleu-vert, descend vers la rive au sud sur une pente moussue. Deux passages qui conduisaient vers les défilés de la bêta se lisent désormais par le mouvement de l’eau. Elle arrive du sud-ouest, contourne la hauteur puis s’écoule au sud-est. C’est une indication locale de sens. Le canal du dessin rejoint ensuite les abords nord de Rovia. Le dernier accès se fait par un chemin de pierre et par le quai.
+
+### Coupe à garder à l’entrée
+
+| Depuis la rive | Valeur ou observation japonaise | Ce qu’on peut en faire |
+|---|---|---|
+| Sous la surface | Au moins 2 m estimés malgré la visibilité du sable blanc | Garder une eau limpide et profonde, sans gué déduit de sa transparence. |
+| Au-dessus | Parois grises, mouillées, verticales sur au moins 30 m à vue d’œil. Brume blanche au sommet. | Privilégier la perception de hauteur plutôt qu’une arête parfaitement découpée. |
+| À la sortie | Environ 3 m de large dans un passage sinueux puis plus de 10 m de large dans la rivière principale | Conserver la rupture de visibilité au virage et l’ouverture sur le courant d’ouest en est. |
+| À petite échelle | La planche n’isole pas les deux défilés. [D100](../divergences.md#d100). | Retenir les deux dans la vue locale et garder la jonction éloignée en suspens. |
+
+Le [dessin relatif du plateau](../cartes/vues/004.svg) repère deux villages légendés simplement 村, à l’ouest et près de la pointe sud. Ils restent distincts d’ウスコ et de ロービア. L’eau sous le relief est figurée en pointillé. La planche arrondit la caldeira à 300 m de diamètre. Elle ne donne aucun contour mesuré pour les bassins des deux châteaux.
+
+Le contrôle du réseau hydrographique fait progresser la connaissance de **85 à 90 %**, avec une confiance inchangée de **90 %**. Le relief reste à 15 sur 20 car la hauteur des parois est surtout documentée à l’entrée. La grille mesure la richesse de la description. Le tracé des rives et le profil altimétrique complet restent inconnus.
 
 ## Rovia à l’échelle de ses quartiers
 

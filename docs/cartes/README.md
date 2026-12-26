@@ -4,6 +4,8 @@
 
 Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Le dossier du 98ᵉ illustre séparément un cas propre au jeu.
 
+**Plans orientés** · [4ᵉ, défilés](004.md) · [7ᵉ, routes](007.md) · [8ᵉ, ponts](008.md). Les [positions relevées](positions.md) utilisent les planches japonaises comme repère, sans les confondre avec des distances au sol.
+
 | Schéma à ouvrir | Limite principale |
 |---|---|
 | [1ᵉʳ · La traversée du premier plateau](001.md) | Le texte confirme l’orientation des secteurs, la tour au nord et l’enceinte méridionale. Les deux branches ne constituent pas deux chemins routiers prouvés jusqu’à Tolbana. Le relief intermédiaire demeure ouvert. |
@@ -47,7 +49,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 |---|---|---|
 | 1 et 2 | [Schéma 1](https://w.atwiki.jp/saop/pages/13.html) · [Schéma 2](https://w.atwiki.jp/saop/pages/35.html) | Croquis de lecteurs portant la mention 想像図. Les symboles de villes n’en donnent pas l’emprise réelle. |
 | 3 | Planche de la forêt brumeuse, légende anglaise | Portion méridionale, ponts et trouée de crête. Les régions au nord manquent. |
-| 4 | Planche légendée en portugais associée à Progressive 9 | Méandres, lacs, liaison dessinée sous le relief, tour et deux places fortes. |
+| 4 | [Planche japonaise de Progressive 9 et légende en portugais](../sources/progressive-3.md) | Méandres, lacs, liaison dessinée sous le relief, tour et deux places fortes. |
 | 5 | Coupe avec légende anglaise | Profondeurs relatives, tunnel, puits et cuvette habitée. Ne fournit pas de plan global. |
 | 6 | Texte de la fiche géographique anglaise et légendes indexées, voir le [relevé](../sources/progressive-6.md) | Cinq secteurs, crêtes et lac central. L’image japonaise reste à contrôler. |
 | 7 | [Carte originale de Progressive 8 et version anglaise](../sources/progressive-7-8.md) | Deux routes, trois secteurs de franchissement, plaine et rivage. |

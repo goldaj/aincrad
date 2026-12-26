@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Japonais par étage](../originaux.md) · [Concordance des treize fichiers](../lectures.md) · [Table des écarts](../divergences.md) · [Toutes les références en CSV](../../donnees/sources.csv)
 
-Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **719 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **659 adresses web distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
+Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **721 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **661 adresses web distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
 
 | Famille | Consultation réalisée | Ce qui reste à établir |
 |---|---|---|

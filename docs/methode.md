@@ -7,9 +7,12 @@ La question de travail est la suivante. Avec les documents retrouvés, jusqu’o
 ## Ordre de lecture pour le terrain
 
 1. **Série principale SAO.** Partir de la description d’Aincrad dans les romans principaux, en japonais. Un souvenir explicite de l’ancien château peut être utile même s’il se trouve dans un tome tardif. Le monde de la scène et l’objet du souvenir se vérifient séparément.
-2. **Animé de 2012.** Lire en priorité les volumes visibles, les matières, la couleur, le contraste et les rapports entre les plans. Si le dessin diffère du roman, conserver les deux configurations avec leur repère.
-3. **Progressive.** Compléter la géographie et les mesures là où SAO laisse un blanc. Si les deux décrivent le même fait de façon incompatible, SAO prime. Le lecteur peut toujours retenir l’autre option en consultant le registre.
-4. **Récits annexes, adaptations, jeux et cartes de lecteurs.** Identifier le monde et la version de chacun. Ne pas importer automatiquement un paysage portant le même numéro. Les propositions de lecteurs gardent leurs propres sources et ne majorent pas les scores.
+2. **Autres light novels.** Compléter les lacunes par les passages de Progressive et les autres récits du même monde. Une divergence explicite se règle en faveur du premier SAO. Pour chaque œuvre, partir de la version japonaise.
+3. **Images et documents officiels.** Comparer les cartes d’édition, les dessins, les commentaires de l’auteur, les mangas et les autres adaptations. L’animé de 2012 donne les matières, la couleur, le contraste, les ambiances et les détails de décor compatibles. Un dessin n’annule pas une indication du light novel. Les variantes des jeux et des autres mondes restent dans leur propre cadre.
+4. **Sources et cartes de fans.** Une fois les sources officielles confrontées, les consulter pour résoudre les blancs. Créditer la source, dire en quoi elle complète le plan et ce qui reste douteux. Une traduction de lecteur peut faire découvrir un passage. Elle n’a jamais l’autorité du texte japonais.
+5. **Extrapolation ultérieure.** Les hypothèses de travail sont conservées en dernier pour mémoire. Elles ne constituent ni une décision d’implantation ni un dessin du terrain manquant. Seuls les vides restants après la comparaison des sources officielles et des apports des lecteurs devront être inventés.
+
+**La documentation conserve toutes les variantes.** L’ordre de lecture décide de ce qui guide la construction. Il ne supprime pas les documents contradictoires ou les versions écartées. Une grille de repérage, un tracé simplifié entre deux points et le dessin symbolique d’un terrain restent des outils de lecture.
 
 Une traduction du roman principal peut alerter sur une incompatibilité avec Progressive en japonais. Elle ne permet pas de prétendre que le japonais de SAO dit la même chose. Conserver la variante, signaler le contrôle de SAO en attente et éviter de fixer la cote contestée. [D67](divergences.md#d67) applique ce principe à l’emprise de la Cité du Départ.
 
@@ -41,7 +44,7 @@ L’indice **K** mesure la documentation exploitable pour concevoir un étage. I
 | 15 | Plusieurs points de repère cohérents permettent de relier des secteurs ou de caractériser un motif étendu. |
 | 20 | Organisation à l’échelle de l’étage solidement contrainte dans ce domaine, avec des dimensions ou une vue d’ensemble et des contrôles convergents. |
 
-La somme fournit **K sur 100**. Exemple au 22ᵉ, le relief général et les rives sont situés, plusieurs trajets sont décrits et le chalet est documenté sous des angles différents. Trois domaines à 15 et deux à 20, pour les milieux naturels et la lumière, donnent 85 %. Il manque notamment le dessin des rives et un inventaire complet de la campagne. À l’inverse, la mention du 95ᵉ comme objectif ne décrit aucun site, d’où 0 % malgré l’existence d’un parcours de jeu.
+La somme fournit **K sur 100**. Exemple au 22ᵉ, le relief général et les rives sont situés, plusieurs trajets sont décrits et le chalet est documenté sous des angles différents. Deux domaines à 15 et trois à 20, pour les milieux naturels, les parcours et la lumière, donnent 90 %. Il manque notamment le dessin des rives et un inventaire complet de la campagne. À l’inverse, la mention du 95ᵉ comme objectif ne décrit aucun site, d’où 0 % malgré l’existence d’un parcours de jeu.
 
 Le socle comprend les romans principaux et leurs retours sur le SAO d’origine, les volumes de *Progressive* qui racontent la phase commerciale et les représentations officielles de la même époque. Les caractéristiques propres à une adaptation restent étiquetées. Une illustration signée, vue en traduction, peut contraindre des relations visibles. Une mesure ou un cap uniquement traduit garde sa réserve. On ne donne aucun point supplémentaire pour une copie du même texte, deux reproductions d’une planche, une simple date, un numéro de front, la présence du mot « château » dans un titre ou une conjecture isolée.
 

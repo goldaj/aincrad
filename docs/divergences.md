@@ -2,7 +2,7 @@
 
 [Atlas](../README.md) · [Cartes](cartes/README.md) · [Textes](lectures.md) · [Sources](sources/README.md)
 
-Pour construire les lieux, la série principale SAO prime sur Progressive. Chaque passage japonais prime sur ses traductions. L’animé de 2012 fournit le langage visuel. Les versions divergentes restent consultables, y compris les adaptations et les jeux. Les notes sur les éditions, les dates et les horaires sans effet sur la carte sont [regroupées à la fin](#notes-de-lecture).
+Pour construire les lieux, les light novels du SAO d’origine priment, puis les autres romans, dont Progressive, avant les adaptations. Chaque passage japonais prime sur ses traductions. L’animé de 2012 fournit le langage visuel. Les cartes de fans complètent les blancs avant toute extrapolation. Toutes les versions divergentes restent consultables, y compris les adaptations et les jeux. Les notes sur les éditions, les dates et les horaires sans effet sur la carte sont [regroupées à la fin](#notes-de-lecture).
 
 ## Géographie et rendu
 
@@ -98,6 +98,9 @@ Pour construire les lieux, la série principale SAO prime sur Progressive. Chaqu
 | [D96 · Les deux ponts traversent-ils toute la ville ?](#d96) | 8 | Dessin oblique et continuité de parcours |
 | [D97 · Les 50 m correspondent-ils à l’altitude du plateau ?](#d97) | 8 | Référent de la mesure |
 | [D98 · L’escalier venant du 7ᵉ impose-t-il de superposer les motifs en plan ?](#d98) | 7, 8 | Superposition incertaine |
+| [D99 · Quelle est la largeur de l’îlot de l’escalier ?](#d99) | 4 | Conversion · mesure japonaise retrouvée |
+| [D100 · Une seule jonction ou deux défilés à l’arrivée ?](#d100) | 4 | Plan général et détail local |
+| [D101 · Le repère à l’est du palais est-il une grotte ?](#d101) | 8 | Légende et récit indirect |
 
 ## D01
 
@@ -231,11 +234,11 @@ Une activité de forge est attestée par le second passage. Il ne prouve ni le s
 
 **Époques du même monde** · [4ᵉ](../etages/004.md)
 
-La planche traduite rapporte un réseau sec pendant la bêta. Le récit se souvient du sol gris, des deux canyons permettant de quitter la hauteur de l’escalier et de la cuvette sèche du château.<br>
-[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+La planche japonaise et le récit rapportent un réseau sec pendant la bêta. Le récit se souvient du sol gris, des deux canyons permettant de quitter la hauteur de l’escalier et de la cuvette sèche du château.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
 
 Le récit et la notice japonaise situent un torrent au pied du seuil. La description d’une ville blanche à canaux est recoupée par la présentation de l’éditeur. Au retour, le tome 4 redonne la route par les rapides et la caldeira.<br>
-[Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/) · [Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Barcarolle 2](https://yenpress.com/titles/9781975317553-sword-art-online-progressive-barcarolle-of-froth-vol-2-manga) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+[Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/) · [Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Barcarolle 2](https://yenpress.com/titles/9781975317553-sword-art-online-progressive-barcarolle-of-froth-vol-2-manga) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
 **Incidence sur la carte**
 
@@ -1333,7 +1336,7 @@ Le récit décrit le carré et ses voies principales en croix avant de préciser
 [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
 
 La planche à petite échelle dessine une place carrée au croisement et donne un aspect régulier aux quatre secteurs. Elle simplifie le réseau secondaire décrit dans le récit.<br>
-[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/)
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/)
 
 **Incidence sur la carte**
 
@@ -1350,8 +1353,8 @@ Faire contourner la place par les canaux, sans percer le sol central. Les liaiso
 Le roman anglais donne plus de 300 yards de large pour la caldeira. Cela donne une borne basse de 274 m.<br>
 [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
 
-La légende portugaise arrondit le diamètre de ce lac à 300 m. Usco et Yofel se trouvent sur deux autres plans d’eau.<br>
-[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+La légende japonaise de Progressive 9 donne explicitement un diamètre de 300 m environ. La légende portugaise concorde. Usco et Yofel se trouvent sur deux autres plans d’eau.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
 **Incidence sur la carte**
 
@@ -1716,6 +1719,60 @@ Le prologue de SAO 1 donne le principe de l’escalier entre les niveaux. Aucun 
 **Incidence sur la carte**
 
 Conserver les deux repères dans leurs plans locaux. Attendre une coupe ou un cap commun pour recaler les disques. Ne pas inventer une pente, un escalier oblique de plusieurs kilomètres ni une rotation de 45°.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D99
+
+### Quelle est la largeur de l’îlot de l’escalier ?
+
+**Conversion · mesure japonaise retrouvée** · [4ᵉ](../etages/004.md)
+
+La butte circulaire d’arrivée a un diamètre de 30 m dans le japonais de Progressive 3. Le même passage place un arbre au nord du pavillon de pierre.<br>
+[Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003)
+
+L’anglais évoque 90 pieds environ, soit 27,43 m avec une conversion directe. Le dessin de Progressive 9 agrandit les symboles.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+**Incidence sur la carte**
+
+Retenir les 30 m de diamètre du texte japonais. La différence de conversion ne justifie pas deux buttes. Ne pas prendre 30 m pour la largeur de l’eau ou le diamètre du lac de caldeira.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D100
+
+### Une seule jonction ou deux défilés à l’arrivée ?
+
+**Plan général et détail local** · [4ᵉ](../etages/004.md)
+
+Le texte japonais décrit un passage entrant au sud-ouest et un autre sortant au sud-est. Le débit entraîne vers ce dernier. La gorge large d’environ trois mètres débouche dans un cours d’eau large de plus de dix mètres.<br>
+[Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+La planche du 4ᵉ n’individualise nettement qu’un court raccord au sud de la boucle, en partie sous la légende de l’escalier.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes)
+
+**Incidence sur la carte**
+
+Sur la vue locale, conserver les deux ouvertures. Leur raccord éloigné au réseau principal et leur distance mutuelle restent inconnus. La simplification graphique ne suffit pas à supprimer l’une des deux.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D101
+
+### Le repère à l’est du palais est-il une grotte ?
+
+**Légende et récit indirect** · [8ᵉ](../etages/008.md)
+
+La carte japonaise donne 秘鍵の祠, le sanctuaire de la clé. La légende ne décrit pas le trajet jusqu’à son seuil.<br>
+[Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+Une lecture japonaise de la seconde partie du roman décrit une grotte donnant accès à un sanctuaire et distingue l’entrée de l’espace intérieur.<br>
+[Kashiwa · Progressive 10](https://www.kashiwa1969.online/novel-sao-p-10-review/)
+
+**Incidence sur la carte**
+
+Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tracé comme piste de lecture en attendant le texte narratif de ce passage.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

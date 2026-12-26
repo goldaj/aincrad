@@ -26,3 +26,13 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 - Pour chaque passage, le texte ou le document japonais original a priorité sur toutes les traductions. Les contributions de fans restent complémentaires. Distinguer une source japonaise effectivement consultée de son simple référencement bibliographique et signaler les vérifications manquantes.
 
 - La cartographie sert à préparer un environnement explorable en 3D et en VR. Mettre d’abord les implantations, volumes, cotes, niveaux, vues, matériaux, circulations et transitions de lumière. Laisser dans les notes de source les dates et horaires sans effet sur la géographie. Ne pas les faire peser sur les scores. Garder les minutages des images et les durées de déplacement utiles, avec leurs conditions.
+
+## Ordre de référence pour la géographie
+
+1. Vérifier le monde. Le premier SAO fait référence. Donner la priorité absolue aux light novels de la série principale qui décrivent ce monde, dans leur texte japonais.
+2. Examiner les autres light novels situés dans le même Aincrad, dont Progressive, puis les cartes et illustrations d’édition, les compléments de l’auteur et les autres supports officiels. Une légende ou une adaptation ne supplante pas un passage du roman.
+3. Pour chaque œuvre, l’original japonais prime toujours sur ses traductions. Une traduction est un témoin provisoire. Ne pas présenter une divergence entre traductions comme une contradiction des originaux.
+4. Employer l’animé de 2012 pour les détails visuels compatibles, le style et les ambiances. Les jeux et les mondes différents gardent leur provenance.
+5. Quand les sources officielles laissent une lacune, comparer les relevés et cartes de fans, les citer et préciser ce qu’ils apportent sans renverser les priorités. Réserver l’extrapolation au reliquat final. La confiance évaluée en amont ne vaut pas adoption d’une hypothèse.
+
+Conserver même pour simple référence les versions écartées et les documents non retenus, avec contexte et niveau de consultation. La priorité règle l’usage des données sur le plan, jamais leur conservation documentaire.

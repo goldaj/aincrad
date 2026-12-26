@@ -2,7 +2,7 @@
 
 [Atlas des 100 étages](../README.md) · [Détail par constat en CSV](../donnees/priorite_jp.csv) · [Écarts par support](divergences.md) · [Livres et éditions](sources/volumes.md) · [Images minutées](visuel/README.md)
 
-**Pour le terrain, SAO prime sur Progressive. Pour un même passage, l’original japonais fait référence.** Si un élément de SAO est connu seulement en traduction et paraît incompatible avec le japonais de Progressive, on réserve le périmètre de SAO et on vérifie sa version d’origine avant de trancher. Une édition traduite peut aider à retrouver la scène et en suggérer des détails. Si l’on retrouve ce passage en japonais, on corrige la lecture de référence et on garde la variante avec son édition. Le nombre de traductions qui convergent n’arbitre jamais à la place du texte d’origine.
+**Les light novels de SAO priment sur Progressive et les autres supports. Le japonais fait référence pour chaque œuvre.** Les autres light novels précèdent les adaptations. L’animé sert de repère de style et les cartes de fans interviennent en dernier. L’extrapolation attend le bilan des lacunes. Les variantes écartées restent consultables. Si un élément de SAO est connu seulement en traduction et paraît incompatible avec le japonais de Progressive, on réserve le périmètre de SAO et on vérifie sa version d’origine avant de trancher. Une édition traduite peut aider à retrouver la scène et en suggérer des détails. Si l’on retrouve ce passage en japonais, on corrige la lecture de référence et on garde la variante avec son édition. Le nombre de traductions qui convergent n’arbitre jamais à la place du texte d’origine.
 
 Les fiches distinguent le support de la vérification effectuée. La mention sous une observation qualifie son **appui principal**. Les autres liens servent au recoupement ou à la comparaison. Un numéro ou un nom confirmé dans une notice japonaise ne valide pas les dimensions provenant d’une traduction. Les faits observés sur un dessin japonais ou dans un plan de la série valent pour cette adaptation. Si deux œuvres japonaises se contredisent, [les deux lectures restent visibles](divergences.md). Pour la lumière, les couleurs et les matières, la référence visuelle du projet est la [saison 1 de 2012](visuel/langage.md).
 
@@ -27,12 +27,12 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 
 | [001](../etages/001.md) | 4 | 7 | — | 11 | 1 | 1 | 15 |
 | [002](../etages/002.md) | — | 1 | — | — | — | — | 9 |
-| [003](../etages/003.md) | — | 2 | — | — | — | 2 | 10 |
-| [004](../etages/004.md) | — | 3 | — | — | 1 | 2 | 13 |
+| [003](../etages/003.md) | — | 3 | — | — | — | 2 | 10 |
+| [004](../etages/004.md) | — | 6 | — | — | 3 | 2 | 13 |
 | [005](../etages/005.md) | — | 4 | — | — | — | 3 | 11 |
 | [006](../etages/006.md) | — | 11 | — | — | 2 | 3 | 17 |
 | [007](../etages/007.md) | — | 11 | — | — | 5 | 1 | 6 |
-| [008](../etages/008.md) | 1 | 6 | — | — | 3 | — | 4 |
+| [008](../etages/008.md) | 1 | 6 | — | — | 4 | — | 4 |
 | [009](../etages/009.md) | — | 1 | — | — | — | — | 5 |
 | [010](../etages/010.md) | — | — | — | — | — | — | 1 |
 | [011](../etages/011.md) | — | — | — | 2 | — | — | 2 |

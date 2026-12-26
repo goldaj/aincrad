@@ -37,7 +37,7 @@ Le récit revient ensuite sur la moitié occidentale du domaine extérieur. D’
 
 - **八層外苑** est la couronne extérieure avec l’arrivée du 7ᵉ, Friben au sud et la tour au nord.
 - **円環湖** est le lac en anneau. Deux franchissements nord et sud permettent de rejoindre le centre. La légende souligne le contrôle des accès et le danger de traverser à la nage.
-- **八層内苑** est le domaine intérieur boisé. La capitale du royaume カレス・オー est スルーヴァ. L’axe de maisons passe entre deux petits étangs. Un rempart circulaire entoure le secteur royal et ses toitures bleues. Une grotte est indiquée à l’est.
+- **八層内苑** est le domaine intérieur boisé. La capitale du royaume カレス・オー est スルーヴァ. L’axe de maisons passe entre deux petits étangs. Un rempart circulaire entoure le secteur royal et ses toitures bleues. À l’est, la carte indique 秘鍵の祠, le sanctuaire de la clé. La [lecture de Kashiwa](https://www.kashiwa1969.online/novel-sao-p-10-review/) l’associe à une grotte, détail à vérifier dans la suite du texte japonais. À l’ouest, dans l’enceinte, une petite nappe d’eau est franchie par un trait rectiligne qui suggère une passerelle.
 - La carte dessine partiellement les édifices de face. Un raccord masqué derrière le château ne prouve pas l’existence d’une rue traversante. Les deux franchissements du lac restent distincts des passages entre les branches. [D96](../divergences.md#d96).
 
 ## Effet sur les estimations
