@@ -12,7 +12,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D04 · Place de la fontaine ou gradins ?](#d04) | 1 | Adaptation japonaise |
 | [D05 · Le contour d’une ville n’est pas son symbole](#d05) | 1 | Carte secondaire |
 | [D06 · Le jeu est-il une mesure de la carte des livres ?](#d06) | 1, 2 | Adaptation et mise à jour |
-| [D07 · La forge de Marome](#d07) | 2 | Incohérence signalée indirectement |
+| [D07 · La forge de Marome](#d07) | 2 | Différence de fonction ou de date |
 | [D08 · Le tome 3 ne désigne pas le même livre](#d08) | 2, 4 | Notices croisées · japonais vérifié |
 | [D09 · Canyons secs ou canaux navigables ?](#d09) | 4 | Époques du même monde |
 | [D10 · Sol naturel, ruines et ville souterraine](#d10) | 5 | Coupe ou plan |
@@ -78,6 +78,9 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
 | [D71 · Une évocation royale suffit-elle pour situer un château ?](#d71) | 9 | Renvoi secondaire à contrôler |
 | [D72 · À quel monde appartient le réverbère orangé ?](#d72) | 55 | Retour au présent dans un souvenir |
+| [D73 · Le cercle de tentes et le camp de la rivière sont-ils le même endroit ?](#d73) | 3 | Deux sites distincts |
+| [D74 · Les arbres habités de Zumfut et le palais du 7ᵉ ont-ils la même taille ?](#d74) | 3, 7 | Comparaison rétrospective |
+| [D75 · Dans quel sens coule la rivière de la forêt ?](#d75) | 3 | Sens du courant non résolu |
 
 ## D01
 
@@ -191,17 +194,17 @@ Ne pas mesurer le plateau sur le cercle du menu. Pour les accès de Tolbana, con
 
 ### La forge de Marome
 
-**Incohérence signalée indirectement** · [2ᵉ](../etages/002.md)
+**Différence de fonction ou de date** · [2ᵉ](../etages/002.md)
 
-Un index renvoie à Progressive 1, repère 187, pour un magasin et l’absence de forge.<br>
-[Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+La traduction de Rondo mentionne peu de commerces et l’absence de forgeron PNJ à Marome. Elle explique ainsi les achats effectués à Urbus. L’index japonais donne le repère 187.<br>
+[Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
 
-Le même index renvoie à Progressive 4, repère 217, pour une forge dans le village.<br>
-[Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
+Dans Scherzo, un souvenir du 2ᵉ décrit le vallon minier et la conversion du minerai en lingots par le forgeron de Marome. L’armure est ensuite fabriquée par une autre personne. L’index propose le repère 217.<br>
+[Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
 
 **Incidence sur la carte**
 
-Les deux passages restent à contrôler. Les numéros proviennent d’un même index. Différence de date, de métier ou révision possible. Ne pas décider de la présence d’un atelier permanent.
+Une activité de forge est attestée par le second passage. Il ne prouve ni le statut du forgeron ni l’existence d’un atelier permanent aux deux dates. Comparer les termes japonais avant de choisir une emprise bâtie.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1372,5 +1375,59 @@ Le réverbère en fonte de F9 p. 163 se situe après le retour au présent, à l
 **Incidence sur la carte**
 
 Retenir les tours et le déplacement urbain. Écarter cette réplique précise de lampadaire pour la description du 55ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D73
+
+### Le cercle de tentes et le camp de la rivière sont-ils le même endroit ?
+
+**Deux sites distincts** · [3ᵉ](../etages/003.md)
+
+Le camp du sud est annoncé près du bord de la forêt et se gagne par une gorge à bannières. Les tentes remplissent une aire circulaire. Le texte en compare les dimensions avec celles de la bêta.<br>
+[Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+
+Le camp de la colline présente une palissade en demi-cercle. L’accès se fait par le sud et une falaise domine le cours d’eau à l’arrière. Un accès depuis le sud n’implique pas que ce camp occupe le sud du plateau.<br>
+[Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
+
+**Incidence sur la carte**
+
+Séparer les deux camps. Garder la gorge et la forme circulaire sur le premier, la rivière et le front de roche sur le second. Le nord du bois cartographié ne correspond pas au bord nord du plateau.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D74
+
+### Les arbres habités de Zumfut et le palais du 7ᵉ ont-ils la même taille ?
+
+**Comparaison rétrospective** · [3ᵉ](../etages/003.md) · [7ᵉ](../etages/007.md)
+
+Le deuxième tome de Progressive donne environ 30 m pour la largeur des trois grands troncs. Le septième tome anglais évoque une centaine de pieds, soit 30,48 m.<br>
+[Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+
+Le palais de Harin s’élève dans un autre arbre, d’au moins 150 pieds dans la version anglaise, environ 46 m. La comparaison porte aussi sur les surfaces de section.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/)
+
+**Incidence sur la carte**
+
+Garder l’écart d’échelle et les silhouettes distinctes. Les quatre couloirs forestiers qui convergent au palais ne sont pas quatre avenues de Zumfut.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D75
+
+### Dans quel sens coule la rivière de la forêt ?
+
+**Sens du courant non résolu** · [3ᵉ](../etages/003.md)
+
+La traduction portugaise du chapitre 7 décrit une rivière parcourant le bois d’est en ouest, au pied de la colline du camp.<br>
+[Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+La planche traduite relie la boucle de la ville à un lac à l’ouest. Un trait vertical clair arrive dans ce lac depuis la crête. Son interprétation comme cascade suggère une arrivée d’eau à l’ouest, sans flèche de courant ni cote confirmée.<br>
+[Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive JP 2](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+**Incidence sur la carte**
+
+Tracer la liaison hydraulique sans orienter la pente. La phrase peut préciser un axe. Le dessin ne démontre ni l’unicité du débit ni le sens d’écoulement. Contrôler le texte et la planche en japonais.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

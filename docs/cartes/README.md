@@ -7,8 +7,8 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | Schéma à ouvrir | Limite principale |
 |---|---|
 | [1ᵉʳ · La traversée du premier plateau](001.md) | Le texte confirme l’orientation des secteurs, la tour au nord et l’enceinte méridionale. Les deux branches ne constituent pas deux chemins routiers prouvés jusqu’à Tolbana. Le relief intermédiaire demeure ouvert. |
-| [2ᵉ · De la falaise à la savane](002.md) | La coupe de la falaise et le plan de la ville sont distincts. Aucune donnée n’impose que la source soit située sur la mesa d’Urbus. |
-| [3ᵉ · La forêt au sud de la crête](003.md) | Deux franchissements distincts au sud et à l’ouest de la ville ressortent de la planche. La tour ne figure pas sur la portion de terrain représentée. Ne pas la coller derrière le village. |
+| [2ᵉ · Deux bourgs évidés et un vallon minier](002.md) | Le chemin du pont naturel peut emprunter une partie de la route vers l’ouest. Le croquis de fans suggère un raccord avec Taran qui reste à établir. |
+| [3ᵉ · Trois installations dans la forêt de brume](003.md) | Le col mène à une région au nord de la carte. La tour et le dernier bourg ne sont pas situés sur le dessin. La rivière et les routes ne donnent aucune mesure de la largeur du plateau. |
 | [4ᵉ · Canaux, caldeira et lacs fortifiés](004.md) | Le plan et la coupe hydrologique sont deux problèmes différents. Le diamètre annoncé de la caldeira, environ 300 m dans la légende traduite, ne mesure pas tout le réseau. |
 | [5ᵉ · Coupe à travers les ruines](005.md) | La coupe ne donne aucun azimut pour la ville en contrebas ni aucune longueur de tunnel. La position de la tour sur la droite du document ne signifie pas « à l’est ». |
 | [6ᵉ · Les cinq secteurs du lac de Talpha](006.md) | La rotation des secteurs et leurs caractères sont connus par la légende traduite et le texte. Les angles, les altitudes, les largeurs des passes et le contour de chaque bras du lac demeurent inconnus. Le dessin ne fixe pas le tracé des routes. |
