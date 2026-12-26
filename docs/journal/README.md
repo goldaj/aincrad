@@ -12,3 +12,12 @@ Les rôles sont séparés et les interventions sont résumées pour publication.
 - **Assistant** — Vérifier l’espace de travail puis séparer les versions du château. Conserver publiquement la documentation et les références. Garder les échanges détaillés hors du dépôt public.
 
 Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.md). Une évolution ultérieure s’ajoute à cet historique sans effacer les décisions précédentes.
+
+- **Assistant** — Indexer les lieux par apparition, y compris les retours à un étage antérieur. Distinguer les index indirects des textes consultés.
+- **Utilisateur** — « ah oui et fait bien remarquer les incohérences et différences en notant quelle support dit quoi, pour qu'on puisse trancher nous-même ensuite sur ce qu'on préfère »
+- **Assistant** — Tenir un registre comparatif et laisser les choix ouverts.
+- **Assistant** — Comparer l’extrait géographique de Progressive avec les galeries officielles. Relever les écarts entre notices du tome 3 et les versions du 72ᵉ.
+- **Utilisateur** — « je pense que les lights novels de Sword art online (pas progessive) et l'animé sont les sources qui décrivent le plus de détails des environnements. Prends en compte. Par contre je peux me tromper, donc ccontinue ce que tu faisais et continue de TOUT scanner. Juste, n'oublie pas de regarder les bases non plus »
+- **Assistant** — Accorder une attention particulière aux romans principaux et à l’animé, sans exclure les autres supports. Préciser le niveau de consultation.
+- **Utilisateur** — « Quand il y a une divergence, le document Japonais est la vraie référence »
+- **Assistant** — Appliquer la priorité japonaise aux versions d’une même information. Garder les différences entre œuvres japonaises ouvertes au choix créatif.
