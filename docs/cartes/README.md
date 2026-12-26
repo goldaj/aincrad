@@ -40,6 +40,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [72ᵉ · Ozmalt, forêt et terres humides](072.md) | Aucune direction depuis Ozmalt. La forêt et les terres humides pourraient se toucher ou se recouvrir. Le village central ne doit pas être confondu avec le dernier village. |
 | [74ᵉ · De la ville à la salle bleue](074.md) | La demi-heure de traversée boisée ne mesure ni le diamètre du plateau ni la longueur du chemin bleu. L’orientation géographique reste à contrôler. |
 | [75ᵉ · L’arène et le labyrinthe](075.md) | Deux volumes séparés. Le dôme est la salle de la tour du 75ᵉ, malgré sa place dans le dénouement du récit. |
+| [76ᵉ · Arc Sophia et les départs du 76ᵉ dans Infinity Moment](076.md) | La place ne représente pas la ville entière. Aucun repère ne place ce réseau dans le SAO d’origine. La version Vita a modifié les installations. |
 | [98ᵉ · Trois tours dans Hollow Fragment](098.md) | Aucun point de connaissance de l’étage du SAO d’origine n’est accordé à cette configuration ludique. |
 | [99ᵉ · Deux approches du sommet dans les jeux](099.md) | Le premier SAO n’établit aucun parcours correspondant sur ce plateau. Les deux ensembles sont laissés indépendants. |
 | [100ᵉ · Lire le sommet depuis l’extérieur](100.md) | Le point d’observation extérieur du dernier chapitre ne fait pas partie du palais. La matière des salles et la coupe de l’étage sont inconnues. |

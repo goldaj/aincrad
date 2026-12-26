@@ -132,6 +132,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D131 · Le pont et le canal font-ils partie du jardin décrit par le roman ?](#d131) | 100 | Convergence partielle entre médias |
 | [D132 · Quel environnement précède le palais du Rubis ?](#d132) | 99 | Parcours de jeux |
 | [D133 · Faut-il prévoir des appareils électriques à Selmburg ?](#d133) | 61 | Précision de traduction |
+| [D134 · Le cartouche 77 de la forêt situe-t-il le secteur au 77ᵉ ?](#d134) | 76, 77 | Légende du plan de jeu |
+| [D135 · Quelle version de la ville représente le plan octogonal ?](#d135) | 76 | Éditions de jeu |
+| [D136 · Trois tours ou trois directions ?](#d136) | 98 | Précision différente selon le guide |
 
 ## D01
 
@@ -2362,6 +2365,60 @@ Le français emploie électroménager au §745 et en V5 p. 55. L’anglais emplo
 **Incidence sur la carte**
 
 Retenir le four à bois et des ustensiles. L’interface ne renseigne ni sur une prise électrique ni sur un type de conduit de fumée. Aucun appareil supplémentaire n’est imposé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D134
+
+### Le cartouche 77 de la forêt situe-t-il le secteur au 77ᵉ ?
+
+**Légende du plan de jeu** · [76ᵉ](../etages/076.md) · [77ᵉ](../etages/077.md)
+
+La planche 023 est titrée 毒織りの森 et identifiée IM01. En bas du plan, le texte mentionne une apparition après avoir atteint le 77ᵉ. Le chiffre ne figure pas dans le titre de la zone.<br>
+[IM · forêt](https://dengekionline.com/elem/000/000/636/636783/) · [IM · guide PSP](https://dengekionline.com/elem/000/000/636/636790/index-2.html)
+
+Les guides de lecteurs incluent cette forêt dans le parcours du 76ᵉ. L’un dit qu’on peut déjà y aller au cours de ce plateau. L’autre décrit le chemin à partir de la hauteur voisine de la mine.<br>
+[IM · 76ᵉ](https://saokouryaku.com/kouryaku/76sou.html) · [IM · parcours de lecteurs](https://w.atwiki.jp/sao-im/pages/22.html)
+
+**Incidence sur la carte**
+
+Ranger la branche au 76ᵉ de la PSP en indiquant le degré de preuve. Le 77ᵉ n’indique ni le niveau géographique de la forêt ni l’ouverture initiale de l’accès.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D135
+
+### Quelle version de la ville représente le plan octogonal ?
+
+**Éditions de jeu** · [76ᵉ](../etages/076.md)
+
+Infinity Moment sur PSP donne le plan détaillé de la place du portail, un anneau à trois passerelles et deux sorties A et B en plus de la sortie de ville.<br>
+[IM · Arc Sophia](https://dengekionline.com/elem/000/000/636/636782/) · [IM · quartiers](https://dengekionline.com/elem/000/000/636/636784/) · [IM · rôle du 76ᵉ](https://dengekionline.com/elem/000/001/112/1112136/)
+
+La présentation de Hollow Fragment annonce la refonte des installations d’Arc Sophia. Les vues PS Vita montrent notamment un décor de rue plus chargé, des suspensions, des bacs et une voie le long du canal.<br>
+[Arc Sophia · deux versions](https://www.4gamer.net/games/236/G023617/20131202030/)
+
+**Incidence sur la carte**
+
+Employer la planche pour la place du jeu PSP. La géométrie des rues de la version Vita reste à vérifier. Le récit initial de SAO 1 voit cette dalle seulement du dehors.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D136
+
+### Trois tours ou trois directions ?
+
+**Précision différente selon le guide** · [98ᵉ](../etages/098.md)
+
+Le guide PSP cite deux tours latérales, du bouclier à gauche et de l’épée à droite. Au milieu, l’accès porte un nom d’épreuve. Les trois embranchements sont décrits, sans cotes pour le bâti.<br>
+[IM · 98ᵉ](https://saokouryaku.com/kouryaku/98sou.html)
+
+Le guide Vita situe explicitement le labyrinthe au centre de trois tours alignées. Les deux ramifications latérales précèdent la traversée du centre.<br>
+[Guide HF · 98](https://hf.saokouryaku.com/kouryaku/kaisou/98sou.php)
+
+**Incidence sur la carte**
+
+L’alignement est étayé pour Hollow Fragment. Il n’implique ni hauteur commune ni symétrie des intérieurs. Sur PSP, conserver d’abord la configuration des trois parcours. Les directions sont relatives à la voie d’arrivée.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

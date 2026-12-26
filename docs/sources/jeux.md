@@ -80,7 +80,7 @@ La [page japonaise](https://sao-if.bn-ent.net/) et la [présentation Steam](http
 
 ## Infinity Moment et Hollow Fragment
 
-Les reportages de [Famitsu](https://www.famitsu.com/news/201404/11051163.html) et [4Gamer](https://www.4gamer.net/games/236/G023617/20140408064/) précisent la relation avec le jeu antérieur et l’existence d’une région distincte. Les 25 notices ci-dessous exploitent un guide de Hollow Fragment pour PS Vita. Un nom japonais d’étape est conservé comme clé de recherche. La suite des noms évoque des terrains, sans plan à l’échelle. Le secteur de Hollow Area reste hors numérotation tant qu’un rattachement explicite n’est pas établi.
+Les reportages de [Famitsu](https://www.famitsu.com/news/201404/11051163.html) et [4Gamer](https://www.4gamer.net/games/236/G023617/20140408064/) précisent la relation avec le jeu antérieur et l’existence d’une région distincte. Le [comparatif des 25 parcours PSP et Vita](infinity-moment.md) examine les bifurcations et la refonte de la ville. Les 25 notices ci-dessous exploitent un guide de Hollow Fragment pour PS Vita. Un nom japonais d’étape est conservé comme clé de recherche. La suite des noms évoque des terrains, sans plan à l’échelle. Le secteur de Hollow Area reste hors numérotation tant qu’un rattachement explicite n’est pas établi.
 
 | Étage | Repère du guide | Parcours de la variante |
 |---:|---|---|

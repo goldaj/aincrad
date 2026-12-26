@@ -160,3 +160,5 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 - **Assistant** — Séparer les retours sur le serveur de SAO, les reconstitutions du film et les lieux propres à chaque jeu des observations faites dans le premier SAO.
 
 - **Assistant** — Le japonais précise le granite blanc au 61ᵉ, le four à bois et les ustensiles. Le français évoque des appareils électroménagers. Un banc au bord de la place au 22ᵉ et le sol métallique jusqu’à la place au 55ᵉ sont contrôlés dans SAO 1. Les parties 5 et 6 de Cordial Chords en traduction précisent le trajet aux 1ᵉʳ, 40ᵉ et 100ᵉ. Les images du film et du jeu gardent leur provenance. Ni les variantes du sommet ni celles du 99ᵉ n’augmentent les notes.
+
+- **Assistant** — Publication du lot 5e7c6ca. Relevé des 25 itinéraires d’Infinity Moment et comparaison avec les 25 dossiers Vita. La planche 023 avait d’abord été interprétée comme donnant une condition d’accès au secteur. Le grand format japonais montre que le renvoi au 77ᵉ décrit une apparition, pas l’ouverture de la forêt. Les deux guides maintiennent l’embranchement au 76ᵉ. Les trois tours alignées du 98ᵉ sont explicites dans le guide Vita.
