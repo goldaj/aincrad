@@ -27,7 +27,11 @@
 | [8 · terrains habités](008.md) | Premier soubassement légèrement inférieur à 3 m par 3 m. D’autres font moins de 10 cm de haut | [Progressive 10 JP, §11](../sources/progressive-9-10.md) | La première indication porte sur une emprise, la seconde sur un ressaut local. |
 | [22 · ensemble](022.md) | Diamètre d’environ 8 km | SAO 2, T2 §1515 et F2 p. 165, [concordance](../lectures.md) | Mesure du plateau, sans rapport avec le diamètre du lac. |
 | [22 · chemin du chalet](022.md) | Lac d’environ 1 km de diamètre, chemin suivi sur environ un demi-tour | [SAO 22 JP, §2](../sources/sao-22.md) | Direction de contournement et position par rapport au bassin central à préciser. |
+| [39 · Nolfret](039.md) | Deux niveaux. Bureau de près de 2 m de large dans une pièce d’environ dix tatamis. Rocher de la source d’environ 3 m de haut hors de la ville | [Hopeful Chant, parties 2 et 4](../sources/hopeful-chant.md), traduction | La dimension d’un meuble, la superficie de la pièce et la hauteur d’une roche portent sur trois objets différents. |
+| [40 · Jaileum et ses abords](040.md) | Murs de ville de 20 m ou plus. Dans les ruines, cour d’environ 20 × 30 m, parois dépassant 10 m. Dans la tour, couloir de 6 m de large | [Hopeful Chant, parties 1, 3 et 5](../sources/hopeful-chant.md), traduction | Aucun de ces chiffres ne donne l’emprise de Jaileum. |
+| [48 · forge](048.md) | Deux niveaux, quatre pièces en haut. Une roue arrière. Deux roues à l’autre commerce au nord | [Récit de la forge](../sources/material.md), traduction et [SAO 2 JP](../../etages/048.md) pour le passage des portes | L’axe traverse le mur. Il ne faut pas placer la roue hydraulique à la place de la meule intérieure. |
 | [50 · Algade](050.md) | Portail métallique d’environ 5 m au centre d’une place ronde | SAO 1, [textes fournis](../../etages/050.md) | Le portail ne donne pas le diamètre de la place. |
+| [50 · ville basse](050.md) | 2 tables de 4 places et 4 sièges au comptoir | [Algade Showdown](../sources/material.md), traduction | 12 places décrites. Hauteur du comptoir inconnue. |
 
 ## Quelle verticale réserver ?
 

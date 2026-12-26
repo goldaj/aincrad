@@ -31,7 +31,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
 | [D24 · Le lac occupe-t-il tout le plateau ?](#d24) | 61 | Registre de langue |
 | [D25 · Une forêt pour deux châteaux ?](#d25) | 65, 66 | Portée du souvenir |
-| [D26 · Jungle ou citadelle marine ?](#d26) | 72 | Trois supports |
+| [D26 · Forêt et marais ou citadelle marine ?](#d26) | 72 | Trois supports |
 | [D27 · Quelle fin du château ?](#d27) | 75, 76, 90, 95, 100 | Continuités narratives |
 | [D28 · Arène et salle en dôme](#d28) | 75 | Confusion de deux lieux |
 | [D29 · Deux campagnes de jeu au-delà du 75ᵉ](#d29) | 77, 79, 81, 83, 85, 87, 89, 91, 92, 94, 96, 99, 100 | Jeu contre jeu |
@@ -41,7 +41,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D33 · Où se place la tour dans le secteur oriental ?](#d33) | 6 | Trois échelles de repérage |
 | [D36 · D’où compter la marche vers la colline ?](#d36) | 19 | Point de départ approximatif |
 | [D37 · Sur quoi donne la fenêtre de l’auberge ?](#d37) | 20, 57 | Scènes distinctes |
-| [D38 · Les roues hydrauliques s’arrêtent-elles la nuit ?](#d38) | 48 | Son et heure de la scène |
+| [D38 · Les roues hydrauliques s’arrêtent-elles la nuit ?](#d38) | 48 | Deux sources de bruit |
 | [D39 · La chambre vue en souvenir appartient-elle au 11ᵉ ou au 12ᵉ ?](#d39) | 11, 12 | Souvenir et identification |
 | [D41 · Pierre, panneaux lumineux ou cristaux ?](#d41) | 27 | Matériau et lumière selon le support |
 | [D42 · Conduit fermé ou quai à ciel ouvert ?](#d42) | 11 | Cadrages à rapprocher |
@@ -59,7 +59,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D54 · Galeries inondées et passages suspendus](#d54) | 74 | Secteur de la tour |
 | [D55 · Un croisement de carte est-il un carrefour ?](#d55) | 74 | Limite de la projection |
 | [D56 · Quel côté du lac porte le portail ?](#d56) | 61 | Cadrage et hors-champ |
-| [D57 · Collinia ou Yurinia ?](#d57) | 75 | Nom résolu dans l’animé |
+| [D57 · Collinia ou Yurinia ?](#d57) | 75 | Même nom dans le roman japonais et l’animé |
 | [D58 · Départ au nord-nord-est ou bois au nord-est ?](#d58) | 22 | Direction et destination |
 | [D59 · Chalet rond ou construction en rondins ?](#d59) | 22 | Ambiguïté de traduction |
 | [D60 · Bloc cubique ou dalle de faible hauteur ?](#d60) | 1 | Volume et perspective |
@@ -103,6 +103,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D101 · Le repère à l’est du palais est-il une grotte ?](#d101) | 8 | Légende et récit indirect |
 | [D102 · Deux pièces ou trois dans le chalet ?](#d102) | 22 | Dénombrement divergent |
 | [D103 · Lit double ou deux couchages ?](#d103) | 22 | Mobilier et mise en scène |
+| [D104 · Maison modeste ou manoir à deux niveaux ?](#d104) | 39, 25 | Échelle et vocabulaire |
+| [D105 · Nolfret au 29ᵉ ou au 39ᵉ ?](#d105) | 29, 39 | Traduction discordante |
+| [D106 · Une seule prison ou plusieurs sites ?](#d106) | 40 | Même thème et lieux distincts |
+| [D107 · La montagne enneigée est-elle celle du 55ᵉ ?](#d107) | 55, 58 | Deux sites de récits distincts |
+| [D108 · Le restaurant d’Algade est-il au 55ᵉ ?](#d108) | 50, 55 | Erreur possible de l’index secondaire |
 
 ## D01
 
@@ -520,19 +525,19 @@ Un thème commun ne démontre ni continuité verticale de l’édifice ni duplic
 
 ## D26
 
-### Jungle ou citadelle marine ?
+### Forêt et marais ou citadelle marine ?
 
 **Trois supports** · [72ᵉ](../etages/072.md)
 
-L’index de Material Edition Remix signale jungle, zone humide, village central et café. L’éditeur confirme le sommaire du recueil. Le numéro et les lieux dépendent encore de la référence indirecte.<br>
-[Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+La nouvelle en anglais situe un village central, la forêt au-delà, un secteur humide sur un parcours et une vue lointaine de la tour depuis le café d’Ozmalt. L’index japonais concorde. Le sommaire de l’éditeur identifie le récit.<br>
+[The Much-Talked-About Esteemed Sub-leader · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
 
 L’éditeur du jeu place explicitement Citadeland sur une île isolée. SCRAP situe aussi une expérience au 72ᵉ, mais son lieu d’exposition ne donne pas une carte du plateau.<br>
 [Bandai · 1772](https://sao-game.jp/news/detail.php?id=1772) · [SCRAP](https://prtimes.com/main/html/rd/p/000000872.000013162.html)
 
 **Incidence sur la carte**
 
-Trois versions séparées. La carte marine du jeu bénéficie d’une preuve directe dans son univers. Attendre le texte du recueil pour arrêter le milieu du SAO original.
+Employer les relations du récit en attendant la lecture du japonais. Ne pas transformer la zone humide en mer pour accueillir l’île du jeu. L’installation de l’événement reste indépendante.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -561,7 +566,7 @@ Distinguer fin du récit, dernière dalle et accès d’autres versions. Aucun i
 **Confusion de deux lieux** · [75ᵉ](../etages/075.md)
 
 Le colisée en ville donne sur la place de Collinia. Sa piste claire et ses gradins sont visibles à l’épisode 10. Le cartouche コリニア apparaît à 00:26.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+[SAO 1 · fascicule 34 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/034) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 La salle de la tour est atteinte par un parcours sombre, à travers une porte. La comparaison de largeur avec le colisée est textuelle, §2440–2449. L’épisode 13 à 18:50 révèle une porte à motifs de losanges. Des marches sont visibles dans l’épisode 14 à 05:50.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 14](https://www.swordart-onlineusa.com/aincrad/story/?no=14) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
@@ -702,17 +707,17 @@ Tracer deux lignes de vue indépendantes. La distance et la silhouette du toit d
 
 ### Les roues hydrauliques s’arrêtent-elles la nuit ?
 
-**Son et heure de la scène** · [48ᵉ](../etages/048.md)
+**Deux sources de bruit** · [48ᵉ](../etages/048.md)
 
-La nouvelle du tome 2 associe le bruit de l’eau et le fonctionnement de la forge à une roue proche du bâtiment. Les images de l’épisode 7 fixent l’aspect du quartier.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 7](https://www.swordart-onlineusa.com/aincrad/story/?no=07)
+Le tome 2 associe le bruit de l’eau et le fonctionnement de la forge à une roue proche du bâtiment. Sound of Water, Sound of Hammer précise que le battement de la roue arrière se perçoit de jour comme de nuit.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Sound of Water, Sound of Hammer · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
-Le récit du tome 8 décrit plusieurs roues le long des canaux et l’absence de coups de marteau après 22 h.<br>
+Le tome 8 montre plusieurs roues le long des canaux et signale l’absence de coups de marteau après 22 h.<br>
 [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 **Incidence sur la carte**
 
-Retenir le réseau et distinguer l’activité des ateliers du mouvement de l’eau. Le silence des marteaux ne donne pas l’heure d’arrêt des roues.
+La rotation d’une roue peut s’entendre même quand le travail du métal est arrêté. Réserver cette continuité à la roue de la forge. Le texte ne généralise pas à tout le quartier.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -777,7 +782,7 @@ Retenir la possibilité de deux vues du même système. Ne pas transformer le ba
 **Roman et adaptation ludique** · [25ᵉ](../etages/025.md)
 
 Le souvenir du 25ᵉ dans The Day Before insiste sur les détours, les fosses et des marais dangereux entre les zones habitées et la tour.<br>
-[SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
 
 Le jeu Integral Factor comporte un lac de glace et une aurore. Ce sont des indices pour sa propre version.<br>
 [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
@@ -938,8 +943,8 @@ La colline a désormais un nom attesté dans la série. Le garder distinct de ce
 
 **Transcription et traduction** · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
 
-Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg. Le texte japonais de SAO 8, section 4, écrit lui aussi グランザム pour la ville de fer du 55ᵉ.<br>
-[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+Les cartouches japonais des épisodes 9 à 21:04 et 10 à 08:12 situent グランザム au 55ᵉ. Ceux des épisodes 8 à 07:01 et 10 à 18:47 situent セルムブルグ au 61ᵉ. La piste anglaise écrit Grandzam et Selmburg. SAO 1 en japonais, fascicules 32 et 50, et SAO 8, section 4, donnent aussi グランザム pour la ville de fer du 55ᵉ.<br>
+[SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [SAO 1 · fascicule 50 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/050) · [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 Le tome 1 français fourni donne Grandum dans la description de la cité d’Acier au §1423 et Salemburg au bord du lac au §705. V5 p. 102 et 134 reprend ces noms. Grandum revient en anglais en F9 p. 161–162. Le texte en japonais de The Day Before confirme セルムブルグ.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F9 · SAO 9 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
@@ -1026,10 +1031,10 @@ Garder l’arrivée du roman. Nommer l’arcade par sa forme. Une photographie e
 
 ### Collinia ou Yurinia ?
 
-**Nom résolu dans l’animé** · [75ᵉ](../etages/075.md)
+**Même nom dans le roman japonais et l’animé** · [75ᵉ](../etages/075.md)
 
-À 00:26 de l’épisode 10, コリニア surplombe l’arène. La piste anglaise rend le nom par Collinia. Même nom dans le premier roman français §1487 et §2387.<br>
-[S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+SAO 1, début du chapitre 13, donne コリニア comme nom sur la carte du 75ᵉ. À 00:26 de l’épisode 10, コリニア surplombe l’arène. La piste anglaise rend le nom par Collinia. Même nom dans le premier roman français §1487 et §2387.<br>
+[SAO 1 · fascicule 34 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/034) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
 
 À 16:36 de l’épisode 13, le japonais donne コリニア　転移門広場, la place de transfert de cette même ville. La piste anglaise écrit Yurinia. Le colisée se voit au-delà de la place.<br>
 [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
@@ -1811,6 +1816,96 @@ L’épisode 11 montre deux couchages parallèles séparés par un espace libre.
 **Incidence sur la carte**
 
 Conserver deux distributions du mobilier. Le changement de meuble est possible. L’image ne permet pas de déduire une deuxième chambre ni une largeur précise de la pièce.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D104
+
+### Maison modeste ou manoir à deux niveaux ?
+
+**Échelle et vocabulaire** · [39ᵉ](../etages/039.md) · [25ᵉ](../etages/025.md)
+
+SAO 1 §1427 évoque une petite maison dans un village du 39ᵉ. L’index japonais renvoie aussi à une maison qualifiée de petite dans le premier volume.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [Index SAOP · 39](https://w.atwiki.jp/saop/pages/350.html)
+
+Hopeful Chant en anglais décrit une demeure rurale plus élégante que l’ancienne auberge du 25ᵉ. Deux niveaux, portail, hall et bureau sont explicités, sans assez de chambres individuelles pour tous.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Index SAOP · 25](https://w.atwiki.jp/saop/pages/338.html)
+
+**Incidence sur la carte**
+
+Conserver la modestie relative du bâtiment du roman principal et relever les détails compatibles de l’annexe. La désignation anglaise ne justifie pas un palais. La maison du 39ᵉ et l’auberge du 25ᵉ ont des adresses distinctes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D105
+
+### Nolfret au 29ᵉ ou au 39ᵉ ?
+
+**Traduction discordante** · [29ᵉ](../etages/029.md) · [39ᵉ](../etages/039.md)
+
+Une phrase espagnole de Hopeful Chant chez Kurimel Traducciones, partie 2, appelle Nolfret la ville principale du 29ᵉ.<br>
+[Hopeful Chant · témoin ES](https://sao-movie.net/sp/theater/novelty.html)
+
+Le récit en anglais place le bourg un plateau sous le 40ᵉ et dit 39ᵉ. Le tome 1 localise la maison rurale à ce numéro. L’index japonais rattache ノルフレト au 39ᵉ.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Index SAOP · 39](https://w.atwiki.jp/saop/pages/350.html)
+
+**Incidence sur la carte**
+
+Retenir le 39ᵉ pour le repérage. Ne rien reporter sur le 29ᵉ. La différence de dix étages n’est pas une conversion du rez-de-chaussée. Contrôler la ligne japonaise du livret.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D106
+
+### Une seule prison ou plusieurs sites ?
+
+**Même thème et lieux distincts** · [40ᵉ](../etages/040.md)
+
+À Jaileum, les remparts atteignent au moins 20 m. Il reste des cellules réaménagées, une place de transfert et une porte occidentale.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Index SAOP · 40](https://w.atwiki.jp/saop/pages/407.html)
+
+Au-delà de la porte, une deuxième prison en ruine contient une cour d’environ 20 × 30 m. La tour de passage du plateau possède de son côté au moins 23 niveaux explorés.<br>
+[Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+**Incidence sur la carte**
+
+Distinguer ville, ruines et tour. Les deux valeurs de 20 m ne concernent pas le même axe. Ne pas placer le dernier escalier dans la cour de la prison.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D107
+
+### La montagne enneigée est-elle celle du 55ᵉ ?
+
+**Deux sites de récits distincts** · [55ᵉ](../etages/055.md) · [58ᵉ](../etages/058.md)
+
+SAO 2 décrit la traversée du 55ᵉ depuis son village enneigé et un sommet avec cristaux. L’animé confirme le 55ᵉ et qualifie la montagne d’occidentale.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
+
+Cold Hand, Warm Heart en anglais place une longue montée vers de la neige et de la glace au bord du 58ᵉ. L’index japonais y rattache également la montagne.<br>
+[Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+**Incidence sur la carte**
+
+Ne pas déplacer le sommet du 55ᵉ et ne pas recopier sa forêt, son village ni son puits au 58ᵉ. L’original japonais de la nouvelle doit encore être contrôlé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D108
+
+### Le restaurant d’Algade est-il au 55ᵉ ?
+
+**Erreur possible de l’index secondaire** · [50ᵉ](../etages/050.md) · [55ᵉ](../etages/055.md)
+
+Le sommaire des lecteurs de Remix note 55層 pour le chapitre 5 et cite アルゲード軒. Le sommaire commercial japonais confirme le titre de la nouvelle, sans numéro d’étage.<br>
+[MER · index par chapitre](https://w.atwiki.jp/saop/pages/929.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+Algade Showdown en traduction anglaise désigne explicitement le bas d’Algade au 50ᵉ. Le tome 1 place Algade au 50ᵉ, l’animé confirme アルゲード à ce numéro. SAO 1 en japonais attribue le 55ᵉ à Granzam.<br>
+[Algade Showdown · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032)
+
+**Incidence sur la carte**
+
+Garder l’établissement au 50ᵉ. Vérifier la réédition japonaise du récit avant d’attribuer cet écart à l’œuvre. Aucun second restaurant identique au 55ᵉ ne peut être déduit de l’index.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

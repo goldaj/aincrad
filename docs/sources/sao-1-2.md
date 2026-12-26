@@ -21,3 +21,13 @@ Dans la même section 2 du deuxième roman, le nom [フリーベン](../../etage
 4. Vers 22 h, le passage s’est tari. Les bougies éclairent doucement le couloir. Un son lointain est audible depuis la chambre. Ce dernier détail ne suffit pas à installer une source sonore permanente à un emplacement fixe.
 
 La connaissance du 35ᵉ passe de 70 % à **75 %**. Le bâti gagne cinq points avec la relation précise entre la rue, l’auberge et les deux niveaux. La confiance reste à **85 %**. La grille changeante de la forêt et la route qui y mène sont à documenter séparément.
+
+## Les fascicules et les circulations
+
+Les accès par fascicule donnent un petit passage du texte japonais. Ils constituent un contrôle du passage visé. Leurs numéros ne sont ni des chapitres ni des plateaux.
+
+- [32](https://booklive.jp/product/index/title_id/20055902/vol_no/032) situe une séparation à la porte de transfert de la ville du 74ᵉ puis le siège à グランザム au 55ᵉ. [33](https://booklive.jp/product/index/title_id/20055902/vol_no/033) permet de parcourir la tour de métal noir de l’entrée au grand escalier hélicoïdal. Le hall ouvert en hauteur et le sol fait de métaux assemblés expliquent l’écho. [50](https://booklive.jp/product/index/title_id/20055902/vol_no/050), chapitre 20, retrouve la salle dans le haut de la tour et sa table en demi-cercle.
+- [34](https://booklive.jp/product/index/title_id/20055902/vol_no/034), début du chapitre 13, donne **コリニア** comme nom de carte du 75ᵉ. Les grands blocs blancs équarris, les volumes rappelant des temples, les canaux et le colisée en face du portail sont dans le texte. Les cartouches japonais des épisodes 10 et 13 concordent. [D57](../divergences.md#d57).
+- [88](https://booklive.jp/product/index/title_id/20055902/vol_no/088) relie atelier, rayonnages et sortie d’une boutique du 48ᵉ. Le repère de ville se lit dans le reste du récit. [112](https://booklive.jp/product/index/title_id/20055902/vol_no/112) donne un carton du 46ᵉ pour *Le Renne au nez rouge*. L’intertitre ne remplace ni les retours du texte sur d’autres plateaux ni leurs cartouches individuels.
+
+Pour les trois mentions relatives à la tour métallique, la grande salle haute et le hall d’entrée doivent garder chacun leur propre éclairage. Le métal du bâtiment n’est pas un indice de composition de la roche dans le défilé qui conduit au labyrinthe.
