@@ -78,3 +78,7 @@ La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les te
 ## L’heure dans les rues
 
 Dans un souvenir d’Aincrad, F9 p. 248 évoque une sonnerie horaire dans les rues principales de tous les niveaux. À Tolbana, le [moulin du centre](sources/aria.md) utilise le vent. T4 §2251 compare une sonnerie d’école au son de la chapelle de la Cité du Départ. L’heure est un repère d’ambiance général. La position des cloches, le nombre de clochers, le timbre et la portée hors de la ville restent à documenter localement.
+
+## Comparer les tours avant de les dimensionner
+
+La tour du 5ᵉ est décrite comme un cylindre étroit dont le diamètre vaut environ le tiers de la hauteur. Le texte anglais de Scherzo donne 300 pieds de hauteur, environ 91 m, comme repère général des tours. Dans Aria, la première fait environ 100 m de haut pour 300 m de diamètre. L’arrondi des traductions impériales et la variation des profils sont deux questions distinctes. [D79](divergences.md#d79) et [relevé du 5ᵉ](sources/progressive-4.md).

@@ -78,3 +78,5 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — La forge de Marome demande de distinguer la transformation du minerai et la fabrication de l’objet. Relever les formes de Taran. Au 3ᵉ, distinguer la base sud, le camp intermédiaire et la base sous la crête. Conserver les dimensions du Concerto comme indications traduites et le sens du courant comme question ouverte.
 
 - **Assistant** — La Barcarolle décrit le réseau de Rovia et le séjour à Yofel. À cette occasion, deux évocations donnent une salle en surplomb et un lieu de navigation au 9ᵉ. Les tomes 6 et 7 de Progressive recoupent la cité ou le château. Réviser la fiche du 9ᵉ en maintenant le constat antérieur sur la seule portée du tome 10 de la série principale.
+
+- **Assistant** — Scherzo précise les deux portes de la tour, le dédale à la limite du plateau et le trajet entre les ruines de Karluin et la mine de Mananarena. Laisser en variante le panorama du film. Distinguer largeur et hauteur de la première et de la cinquième tour.

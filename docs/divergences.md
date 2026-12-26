@@ -15,7 +15,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D07 · La forge de Marome](#d07) | 2 | Différence de fonction ou de date |
 | [D08 · Le tome 3 ne désigne pas le même livre](#d08) | 2, 4 | Notices croisées · japonais vérifié |
 | [D09 · Canyons secs ou canaux navigables ?](#d09) | 4 | Époques du même monde |
-| [D10 · Sol naturel, ruines et ville souterraine](#d10) | 5 | Coupe ou plan |
+| [D10 · Quelle surface relève du terrain naturel ?](#d10) | 5 | Coupe ou plan |
 | [D11 · Jusqu’où allait la bêta ?](#d11) | 6, 10 | Évolution du récit |
 | [D12 · Quels secteurs montre Integral Factor ?](#d12) | 6, 7, 8 | Emprise et continuité |
 | [D13 · Y a-t-il du sol sous les arbres ?](#d13) | 8 | Récits de périodes différentes |
@@ -84,6 +84,9 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D76 · La place de Rovia est-elle un carrefour navigable ?](#d76) | 4 | Simplification cartographique |
 | [D77 · De quel lac provient la valeur de 300 m ?](#d77) | 4 | Ordre de grandeur et unités |
 | [D78 · Quel château se voit dans la fenêtre ?](#d78) | 4, 9 | Site observé et lieu évoqué |
+| [D79 · Toutes les tours ont-elles la largeur de la première ?](#d79) | 1, 5 | Échelle variable |
+| [D80 · Le dédale est-il souterrain ?](#d80) | 5 | Trois ouvrages à séparer |
+| [D81 · La pierre de Karluin est-elle blanche, bleue ou sombre ?](#d81) | 5 | Matière et éclairage |
 
 ## D01
 
@@ -249,19 +252,19 @@ Le changement de milieu est établi. Conserver les rapports locaux reconnus par 
 
 ## D10
 
-### Sol naturel, ruines et ville souterraine
+### Quelle surface relève du terrain naturel ?
 
 **Coupe ou plan** · [5ᵉ](../etages/005.md)
 
-La présentation japonaise décrit la rareté des bois et des cours d’eau et la présence du cimetière.<br>
-[Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
+Le roman estime la part naturelle à environ 30 %. La notice japonaise décrit la rareté des bois et des cours d’eau et la présence du cimetière. La coupe traduite associe la même proportion à un disque d’environ six miles de diamètre.<br>
+[Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
 
-La coupe anglaise mentionne une fraction naturelle de 30 % et un diamètre d’environ six miles. Elle place aussi un bourg en contrebas du sol.<br>
-[Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
+Un visuel de la bande-annonce du film montre au contraire des étendues de verdure depuis un pré. Le lieu précis de ce panorama reste à confirmer. Le roman situe également une colline herbeuse dans l’enclave de Shiyaya.<br>
+[Scherzo · vue du coteau](https://ukiyaseed.weebly.com/ukiyaseeds-other-blog/sword-art-online-progressive-2nd-anime-films-teaser-trailer-revealed) · [Index SAOP · 5](https://w.atwiki.jp/saop/pages/99.html) · [Scherzo · Aniplex](https://www.aniplex.co.jp/news/detail/?id=61218) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
 **Incidence sur la carte**
 
-Ces chiffres appartiennent à une légende traduite. Ne pas les déduire du dessin ni contraindre le diamètre avec une conversion trop précise. L’axe de la coupe n’a pas valeur de méridien.
+Une trouée locale de verdure reste compatible avec la proportion de ruines. Ne pas additionner les aires des souterrains à celles du sol. Utiliser le texte pour les points cardinaux, la coupe pour les différences verticales.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1486,5 +1489,59 @@ La promenade en petite barque concerne un souvenir d’une ville au 9ᵉ. Le ré
 **Incidence sur la carte**
 
 Distinguer le plan de Yofel, la ligne de vue depuis les bains royaux et une eau navigable non localisée. Les rapprochements formels restent des options séparées.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D79
+
+### Toutes les tours ont-elles la largeur de la première ?
+
+**Échelle variable** · [1ᵉʳ](../etages/001.md) · [5ᵉ](../etages/005.md)
+
+Aria décrit une tour massive d’environ 300 m de diamètre et 100 m de haut à la pointe nord du 1ᵉʳ.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+
+Scherzo distingue des formes de tour différentes. La hauteur donnée en anglais est d’environ 300 pieds, la largeur du cylindre du 5ᵉ en représente environ le tiers. Les valeurs 300 m et 300 pieds ne décrivent ni le même axe ni le même lieu.<br>
+[Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
+
+**Incidence sur la carte**
+
+Éviter une tour de diamètre fixe pour les cent niveaux. Retenir la proportion approximative de 1 à 3 pour le cylindre du 5ᵉ et vérifier la valeur en japonais avant d’en fixer l’échelle.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D80
+
+### Le dédale est-il souterrain ?
+
+**Trois ouvrages à séparer** · [5ᵉ](../etages/005.md)
+
+La coupe montre le cimetière sous Karluin, un tunnel de sortie et un bourg en cuvette avec sa propre mine. La notice du manga distingue le cimetière et le grand dédale.<br>
+[Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) · [Scherzo · manga 1 JP](https://www.kadokawa.co.jp/product/322007000117/)
+
+À l’extrémité nord-est du plateau, un dédale à ciel ouvert sous la dalle entoure la tour. Une voie sur le rempart rejoint une entrée haute, tandis que le grand battant reste à la base.<br>
+[Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+**Incidence sur la carte**
+
+Conserver trois parcours, sous la ville, dans le creux minier et autour de la tour. La porte basse, la porte de service et la grille de la chapelle ne s’ouvrent pas sur une salle unique.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D81
+
+### La pierre de Karluin est-elle blanche, bleue ou sombre ?
+
+**Matière et éclairage** · [5ᵉ](../etages/005.md)
+
+La coupe utilise un aplat clair et sa légende des blocs bleutés. Le texte anglais décrit une pierre assombrie en ville et un chemin bleuâtre dans le bois.<br>
+[Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+L’image promotionnelle de nuit donne une teinte chaude aux murs proches des fenêtres, des valeurs très sombres aux toitures et des tons rouges aux toiles. Les autres plans de la bande-annonce montrent des effets bleus et magenta durant l’action.<br>
+[Scherzo · panorama nocturne](https://sao-p.net/intro-character/story/) · [Scherzo · images du 4 novembre](https://dengekionline.com/articles/157229/) · [Scherzo · Aniplex](https://www.aniplex.co.jp/news/detail/?id=61218)
+
+**Incidence sur la carte**
+
+Séparer couleur de base, altération et éclairage. Conserver les couleurs du spectacle promotionnel hors de la palette de matériaux permanente.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
