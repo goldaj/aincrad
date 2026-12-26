@@ -80,3 +80,9 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — La Barcarolle décrit le réseau de Rovia et le séjour à Yofel. À cette occasion, deux évocations donnent une salle en surplomb et un lieu de navigation au 9ᵉ. Les tomes 6 et 7 de Progressive recoupent la cité ou le château. Réviser la fiche du 9ᵉ en maintenant le constat antérieur sur la seule portée du tome 10 de la série principale.
 
 - **Assistant** — Scherzo précise les deux portes de la tour, le dédale à la limite du plateau et le trajet entre les ruines de Karluin et la mine de Mananarena. Laisser en variante le panorama du film. Distinguer largeur et hauteur de la première et de la cinquième tour.
+
+- **Utilisateur** — Réaffirmer que l’original japonais de chaque passage prévaut toujours sur les traductions. Les versions de fans interviennent en complément si besoin.
+- **Assistant** — Identifier au niveau de chaque information ce qui est contrôlé en japonais, traduit ou attribué à un relevé de fans. Maintenir les variantes de Galey quand le passage original n’a pas pu être lu.
+
+- **Assistant** — Lecture de passages des romans et mangas japonais dans les aperçus officiels de BookLive. BJP5 et BJP6 identifient le texte de la place, de la première auberge et du parcours vers le lac. Le 6ᵉ est donné pour 10 km, comme le 5ᵉ. Sur le 9ᵉ, le souvenir d’un lac près de la capitale donne un lien supplémentaire. La fiche du sixième atteint 85 % de connaissance et 85 % de confiance, celle du neuvième 25 % et 50 %. Les hauteurs discordantes de Galey restent à vérifier.
+- **Assistant** — Ajout d’un tableau des appuis et d’un marquage par constat. La notice, l’image et le texte du roman sont distingués. Les autres univers et les contributions de fans restent hors des deux notes.

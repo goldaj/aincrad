@@ -38,7 +38,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D30 · Silhouette aérienne ou élévation métallique ?](#d30) | 1, 100 | Illustrations et perspectives |
 | [D31 · Pourquoi la carte impose-t-elle un détour si le récit traverse le lac ?](#d31) | 6 | Voie ordinaire et situation exceptionnelle |
 | [D32 · Une forteresse au-dessus ou au-dessous du plateau ?](#d32) | 6 | Point de vue et formulation |
-| [D33 · Tour à l’est ou au sud-est ?](#d33) | 6 | Échelle du repère |
+| [D33 · Où se place la tour dans le secteur oriental ?](#d33) | 6 | Trois échelles de repérage |
 | [D34 · Quel jour situer la halte à Danac et la soirée à Marten ?](#d34) | 57, 59 | Date · origine de l’écart ouverte |
 | [D35 · D’où vient le groupe lors du second trajet vers Marten ?](#d35) | 56, 57, 59 | Deux témoins anglais divergents |
 | [D36 · D’où compter la marche vers la colline ?](#d36) | 19 | Point de départ approximatif |
@@ -87,6 +87,14 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D79 · Toutes les tours ont-elles la largeur de la première ?](#d79) | 1, 5 | Échelle variable |
 | [D80 · Le dédale est-il souterrain ?](#d80) | 5 | Trois ouvrages à séparer |
 | [D81 · La pierre de Karluin est-elle blanche, bleue ou sombre ?](#d81) | 5 | Matière et éclairage |
+| [D82 · Le faîte de Galey dépasse-t-il le plateau ?](#d82) | 6 | Références de hauteur |
+| [D83 · Quatre ou cinq niveaux dans le corps central de Galey ?](#d83) | 6 | Numérotation intérieure |
+| [D84 · Dans quelle aile situer la salle à manger et les bains ?](#d84) | 6 | Lieux et périodes |
+| [D85 · Des gondoles à Suribus comme à Rovia ?](#d85) | 4, 6 | Analogie et précision des mesures |
+| [D86 · Quel diamètre pour la source de Murutsuki ?](#d86) | 6 | Deux indices secondaires |
+| [D87 · Comment caler le dallage sur la place de Stachion ?](#d87) | 6 | Test des dimensions du texte japonais |
+| [D88 · Des plateaux de même diamètre dans un château qui se rétrécit ?](#d88) | 1, 5, 6 | Précision et profil |
+| [D89 · Quel lac se trouve près de la capitale du 9ᵉ ?](#d89) | 4, 6, 9 | Souvenirs évoqués à des étages différents |
 
 ## D01
 
@@ -256,8 +264,8 @@ Le changement de milieu est établi. Conserver les rapports locaux reconnus par 
 
 **Coupe ou plan** · [5ᵉ](../etages/005.md)
 
-Le roman estime la part naturelle à environ 30 %. La notice japonaise décrit la rareté des bois et des cours d’eau et la présence du cimetière. La coupe traduite associe la même proportion à un disque d’environ six miles de diamètre.<br>
-[Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
+Le passage japonais de l’escalier retient au plus environ 30 % de terrain naturel et un diamètre de 10 km. La notice japonaise décrit la rareté des bois et des cours d’eau et la présence du cimetière. La coupe traduite associe la même proportion à un disque d’environ six miles de diamètre.<br>
+[Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
 
 Un visuel de la bande-annonce du film montre au contraire des étendues de verdure depuis un pré. Le lieu précis de ce panorama reste à confirmer. Le roman situe également une colline herbeuse dans l’enclave de Shiyaya.<br>
 [Scherzo · vue du coteau](https://ukiyaseed.weebly.com/ukiyaseeds-other-blog/sword-art-online-progressive-2nd-anime-films-teaser-trailer-revealed) · [Index SAOP · 5](https://w.atwiki.jp/saop/pages/99.html) · [Scherzo · Aniplex](https://www.aniplex.co.jp/news/detail/?id=61218) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
@@ -274,15 +282,15 @@ Une trouée locale de verdure reste compatible avec la proportion de ruines. Ne 
 
 **Évolution du récit** · [6ᵉ](../etages/006.md) · [10ᵉ](../etages/010.md)
 
-Le premier roman, dans les deux exemplaires, place la limite au 6ᵉ, T1 §373 et F1 p. 45.<br>
+Le premier roman, dans les deux exemplaires, place la limite au 6ᵉ, T1 §373 et F1 p. 45. Vérifier ce passage dans l’édition japonaise du premier roman.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
 
-Le monologue intérieur d’Aria indique le 10ᵉ et le château des Mille Serpents, G1 §933–934 et S §954–955. L’index japonais donne aussi ce nom.<br>
-[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Index SAOP · 10](https://w.atwiki.jp/saop/pages/322.html)
+Le texte japonais de Progressive 5, section 1, situe la fin du test en cours de 10ᵉ. Le monologue intérieur d’Aria indique le 10ᵉ et le château des Mille Serpents, G1 §933–934 et S §954–955.<br>
+[Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Index SAOP · 10](https://w.atwiki.jp/saop/pages/322.html)
 
 **Incidence sur la carte**
 
-Vérifier l’état des deux éditions japonaises. Le second passage ne se réduit pas à une vantardise publique. Distinguer progression du test et topographie du lancement.
+Pour Progressive, retenir le 10ᵉ sur le témoignage japonais. Ne pas convertir cet étage de test en relevé de la version ouverte. Le détail du château provient d’Aria.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -634,15 +642,15 @@ Conserver les décalages de silhouette comme variantes visuelles. Les anneaux vi
 
 **Voie ordinaire et situation exceptionnelle** · [6ᵉ](../etages/006.md)
 
-L’encadré de géographie du tome 6 EN indique cinq régions enchaînées dans le sens inverse des aiguilles d’une montre. Les crêtes barrent l’accès direct depuis le nord-est à la tour voisine.<br>
-[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+L’encadré de géographie du tome 6 EN indique cinq régions enchaînées dans le sens inverse des aiguilles d’une montre. Le texte japonais indique deux galeries ordinaires à traverser du nord-ouest vers le sud en passant par l’ouest.<br>
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
 
-Le texte du roman, repères 49 et 145 du témoin numérique, décrit un retour direct en marchant sur la surface du lac sous une condition spéciale.<br>
-[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+Le texte japonais, section 6, décrit une traversée exceptionnelle sur l’eau du nord-ouest vers le sud. Le témoin anglais précise ensuite le retour par le lac.<br>
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
 
 **Incidence sur la carte**
 
-Dessiner l’eau au centre, conserver les crêtes et distinguer le raccourci de l’itinéraire terrestre. N’ajouter ni pont fixe ni chaussée. Le caractère praticable de l’eau peut rester hors de l’étude des décors.
+Dessiner l’eau au centre, conserver les crêtes et distinguer le raccourci de l’itinéraire terrestre. N’ajouter ni pont fixe ni chaussée.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -655,30 +663,30 @@ Dessiner l’eau au centre, conserver les crêtes et distinguer le raccourci de 
 La notice japonaise du manga Canon 2 décrit la forteresse de Galey qui se dresse en terrain aride. Cette formulation évoque une présence imposante, sans en donner l’altitude.<br>
 [Canon 2 JP](https://www.kadokawa.co.jp/product/322204000371/)
 
-La scène des toits du roman 6 traduit la situe dans une excavation naturelle. Le bâtiment central dépasse les deux ailes et son faîte est au niveau du rebord de la cuvette.<br>
-[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
+Les deux romans traduits placent la construction dans une cuvette. La partie qui dépasse de la falaise change selon les passages. Les cinq ou six mètres du tome 5 ne se retrouvent pas dans le trajet nocturne du tome 6.<br>
+[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
 
 **Incidence sur la carte**
 
-L’édifice peut dominer une cour tout en restant partiellement enfoui vu de la lande. Préserver les deux descriptions. Contrôler une coupe japonaise ou le passage japonais avant de fixer les hauteurs.
+L’édifice domine une cour tout en étant partiellement enfoui. Comparer les cotes locales et le nombre de niveaux dans D82 et D83 avant de fixer la coupe.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
 ## D33
 
-### Tour à l’est ou au sud-est ?
+### Où se place la tour dans le secteur oriental ?
 
-**Échelle du repère** · [6ᵉ](../etages/006.md)
+**Trois échelles de repérage** · [6ᵉ](../etages/006.md)
 
-Le nom de la cinquième région dans la légende anglaise est oriental.<br>
-[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+Le nom de la cinquième région dans la légende anglaise est oriental. Le texte du feuillet et le tome 5 en chinois situent plus précisément la tour au sud-est du disque.<br>
+[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
 
-Le texte qui accompagne la carte place plus précisément la tour du côté sud-est du plateau. Les deux indications se trouvent sur le même feuillet.<br>
-[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+La fin du tome 6 en traduction automatique place Murutsuki au milieu du dernier secteur et la tour vers l’angle nord-est de ce secteur. Le repère change d’échelle.<br>
+[Progressive 6 PT · traduction automatique](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
 
 **Incidence sur la carte**
 
-Nommer la zone « est » et préciser la direction « sud-est » pour le point terminal. Attendre la légende japonaise pour fixer son angle exact.
+Nommer la zone « est » et préciser la direction « sud-est » pour le point terminal dans le château. L’angle nord-est se rapporte à une portion du plateau. Vérifier ce cap local en japonais.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1362,7 +1370,7 @@ La comparaison des bains dans Progressive 3 nomme le château royal et une vue p
 
 **Incidence sur la carte**
 
-Retenir la résidence, le point de vue élevé et une pratique nautique urbaine, même si les scènes sont racontées à distance. Le lien entre la ville de la barque et la ville royale reste à prouver.
+Retenir la résidence, le point de vue élevé et une pratique nautique urbaine, même si les scènes sont racontées à distance. Le souvenir japonais du lac de la capitale est examiné séparément en D89.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1543,5 +1551,149 @@ L’image promotionnelle de nuit donne une teinte chaude aux murs proches des fe
 **Incidence sur la carte**
 
 Séparer couleur de base, altération et éclairage. Conserver les couleurs du spectacle promotionnel hors de la palette de matériaux permanente.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D82
+
+### Le faîte de Galey dépasse-t-il le plateau ?
+
+**Références de hauteur** · [6ᵉ](../etages/006.md)
+
+Dans le tome 5 en chinois, le corps central dépasse le rebord rocheux d’environ cinq à six mètres. La version automatique portugaise propose quatre ou six mètres. L’ordre de grandeur est fragile.<br>
+[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Progressive 5 PT · traduction automatique](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/)
+
+Le tome 6 en anglais fait atteindre au faîte le bord de la falaise. Ailleurs, le bord domine les toitures des ailes d’une dizaine de mètres. Le passage sur la porte se trouve à environ six mètres sous un point de vue distinct.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Dans les deux cas, dessiner un corps central plus élevé que les ailes. Garder deux variantes de silhouette au ras du plateau ou en saillie. Comparer les descriptions japonaises à l’arrivée au soleil couchant et à la sortie nocturne avant de donner une hauteur absolue.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D83
+
+### Quatre ou cinq niveaux dans le corps central de Galey ?
+
+**Numérotation intérieure** · [6ᵉ](../etages/006.md)
+
+Au tome 5 en chinois, trois niveaux latéraux et un de plus au centre, avec le trésor au quatrième. L’index japonais donne aussi quatre niveaux au centre.<br>
+[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
+
+Le passage anglais du tome 6, repère 84, nomme un cinquième niveau interdit juste sous le toit. Il donne aussi un niveau de plus au centre que sur les ailes.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Conserver la différence relative. Une distinction entre étage habitable et comble, une erreur de traduction ou une évolution du texte restent à tester. Ni le chiffre quatre ni le chiffre cinq ne désignent le plateau du château flottant. Ne pas appliquer de décalage global.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D84
+
+### Dans quelle aile situer la salle à manger et les bains ?
+
+**Lieux et périodes** · [6ᵉ](../etages/006.md)
+
+L’index situe la grande salle à manger au deuxième niveau de l’aile ouest. Le souvenir de la bêta dans la version chinoise associe le bain à l’aile est au deuxième niveau.<br>
+[Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
+
+Le texte chinois place le grand réfectoire à estrade au deuxième niveau du corps principal. Dans le jeu ouvert, l’itinéraire vers le bain descend depuis l’ouest. Le second tome du Canon en anglais recoupe ce trajet.<br>
+[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Pour la salle, conserver deux emplacements candidats au même niveau. Pour le bain, dissocier le souvenir de la bêta de la scène effectivement parcourue. Partir de l’escalier ouest et garder l’étendue précise du sous-sol ouverte.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D85
+
+### Des gondoles à Suribus comme à Rovia ?
+
+**Analogie et précision des mesures** · [4ᵉ](../etages/004.md) · [6ᵉ](../etages/006.md)
+
+Le 4ᵉ met en scène un réseau navigable à Rovia. Le 6ᵉ emploie de nouveau l’image d’une cité d’Europe du Sud. À Suribus, le passage ne montre pas de gondoles sur la rivière. Un pont habité est estimé à 25 m sur 6 dans la version chinoise.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
+
+La version automatique propose 24 m sur 6. Les repères du trajet à pied et de la maison se retrouvent aussi dans le passage portugais du chapitre 4.<br>
+[Progressive 5 PT · traduction automatique](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive 5 PT · chapitre 4](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/)
+
+**Incidence sur la carte**
+
+Retenir les ponts et les reflets des lampes. Aucune desserte par bateau n’est établie au 6ᵉ. Conserver une longueur approximative du pont, sans déduire une portée exacte de la comparaison avec un ouvrage réel.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D86
+
+### Quel diamètre pour la source de Murutsuki ?
+
+**Deux indices secondaires** · [6ᵉ](../etages/006.md)
+
+L’index japonais de lecteurs situe dans le village une source d’environ 20 m et des palmiers et cycas. Il renvoie au repère 322 du tome 6.<br>
+[Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
+
+Le passage portugais marqué comme traduction automatique évoque environ 25 m. Il mentionne également les plantes et les établissements autour de la place.<br>
+[Progressive 6 PT · traduction automatique](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/)
+
+**Incidence sur la carte**
+
+L’original japonais du passage reste à lire. Conserver l’association végétation et eau comme piste. Ne chiffrer ni le diamètre ni la profondeur. Séparer cette source de celle de la cour de Galey.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D87
+
+### Comment caler le dallage sur la place de Stachion ?
+
+**Test des dimensions du texte japonais** · [6ᵉ](../etages/006.md)
+
+Le début de la section 1 donne 50 m de côté et des dalles de 20 cm. À joints négligeables, cela représente 250 dalles par axe.<br>
+[Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
+
+Le même texte donne des grilles de 9 × 9 dalles et, sous réserve de continuité avec la bêta, 27 × 27 grilles privées du groupe du portail. L’emprise des grilles occuperait 243 dalles, soit 48,6 m.<br>
+[Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+**Incidence sur la carte**
+
+Conserver l’échelle de 20 cm et la place de 50 m. Les 1,4 m de différence par axe peuvent comprendre l’encadrement, les joints ou des arrondis. Aucun trottoir de 70 cm n’est attesté. Le portail n’occupe pas nécessairement toute la grille manquante.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D88
+
+### Des plateaux de même diamètre dans un château qui se rétrécit ?
+
+**Précision et profil** · [1ᵉʳ](../etages/001.md) · [5ᵉ](../etages/005.md) · [6ᵉ](../etages/006.md)
+
+Aria donne environ 10 km à la base. Scherzo donne 10 km au 5ᵉ. Le prologue du premier roman, les vues lointaines et l’entretien situent l’ensemble dans un volume décroissant.<br>
+[Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [SAO 1 JP · prologue](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467948442.html) · [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14) · [Entretien Kawahara–Futami](https://dengekionline.com/elem/000/001/067/1067367/) · [Manga Canon 1 · 霧月 JP](https://booklive.jp/product/index/title_id/20039204/vol_no/001)
+
+Au bord de タルファ湖, Progressive 6 en japonais indique un diamètre de 10 km pour le sixième et près d’un kilomètre pour le lac. Le dernier kilomètre entre les deux parois décrit un autre intervalle.<br>
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006)
+
+**Incidence sur la carte**
+
+Garder l’ordre de grandeur japonais pour les deux disques. Ni un cylindre parfait ni une décroissance fixe au mètre près n’en découlent. L’arrondi du narrateur suffit à rendre les deux descriptions compatibles.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D89
+
+### Quel lac se trouve près de la capitale du 9ᵉ ?
+
+**Souvenirs évoqués à des étages différents** · [4ᵉ](../etages/004.md) · [6ᵉ](../etages/006.md) · [9ᵉ](../etages/009.md)
+
+Le japonais de Canon II évoque explicitement un lac près de la capitale du neuvième, sur lequel une petite barque peut naviguer. Le souvenir est raconté pendant la marche sur les collines du sixième.<br>
+[Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006)
+
+Le texte anglais de Barcarolle évoque une promenade en barque dans une ville du 9ᵉ. La fenêtre et la jetée visibles lors de cette conversation sont pourtant au 4ᵉ. Le retour sur la résidence royale plus tard est un autre passage.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+**Incidence sur la carte**
+
+Placer un lac proche de la capitale à titre de souvenir. Ne pas lui donner les dimensions de タルファ湖. Ne pas imposer une rive au pied du palais, une seconde étendue d’eau ou une liaison avec le logement du 4ᵉ.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

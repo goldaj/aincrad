@@ -10,6 +10,7 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 |---|---|---|
 | Structure | Pierre et acier, 100 plateaux superposés, profil global de cône tronqué. | [Prologue japonais](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467948442.html), T1 §2–7 et §2757, F1 p. 9 et 302. [Édition japonaise](https://bookwalker.jp/dee3fcbcd2-ee0a-4c27-b944-8b0aa397ea02/). |
 | Base | Diamètre d’environ 10 km. L’aire citée dans Aria est voisine de 80 km². | [Aria, section 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), G1 §128–131 et [entretien avec Kawahara et Futami](https://dengekionline.com/elem/000/001/067/1067367/). Pour un disque idéal de rayon 5 km, le calcul indépendant donne 78,54 km². |
+| Diamètres intermédiaires | Le 5ᵉ et le 6ᵉ sont tous deux donnés pour 10 km dans la narration. | [Scherzo, section 1](sources/progressive-4.md), [Canon II, section 6](sources/progressive-6.md). Une valeur arrondie ne donne pas une pente exacte. [D88](divergences.md#d88). |
 | Cité du Départ | Enceinte en demi-cercle d’environ 1 km de diamètre. | Même passage d’Aria. L’aire d’un demi-disque parfait serait de 0,39 km². C’est une approximation du contour, sans mesure de la surface bâtie. |
 | Première tour | Environ 300 m de diamètre et 100 m de haut. Vingt niveaux internes dans le récit. | Aria sections 3 et 6, G1 §130 et §740–744. Aucun rythme régulier des dalles intérieures n’est imposé. |
 | Deuxième plateau | Les dimensions du plateau sont rapprochées de celles du premier. La mesa habitée mesure environ 300 m de diamètre. | G2 §2–4 et 31–38. Ne pas prendre la mesure de la ville pour celle du plateau. |
@@ -74,6 +75,12 @@ Pour préciser le sens de « sous-face », « couronne » et « plans de profond
 Sur un disque de rayon 5 km, la surface théorique vaut 25π, soit 78,54 km². T1 §511, V5 p. 36 et F1 p. 59 attribuent 20 % du plateau à la ville, ce qui ferait 15,71 km². En prenant pour enceinte un demi-disque de rayon 0,5 km, comme le suggère le [texte japonais d’Aria §3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), on trouve 0,125π, soit 0,393 km². Ce calcul compare deux surfaces idéalisées. Il suppose que l’arc du rempart se referme sur un diamètre et que le plateau est un disque complet.
 
 La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les textes visent la même emprise. Le sens de la première estimation en japonais et la possible distinction entre territoire urbain et enceinte sont à préciser. Voir [D67](divergences.md#d67). Le [décompte des 100 plateaux](divergences.md#d66) est en revanche explicite dans le texte japonais.
+
+## Saisons et éclairage
+
+Le [prologue japonais de Canon I](https://booklive.jp/product/index/title_id/382778/vol_no/005) compare le froid de janvier au ressenti du mois d’août pendant le test. Le cycle général suit les saisons, avec un contraste thermique atténué. Certains plateaux maintiennent un climat particulier. Vérifier ce caractère séparément, sans imposer de neige à tous les étages au même instant.
+
+Le [couchant du 5ᵉ](sources/progressive-4.md) illustre la possibilité de recevoir la lumière par un côté puis de perdre presque toute la lumière lunaire réfléchie par la dalle. Le [lac du 6ᵉ](sources/progressive-6.md) donne un tout autre aspect au soleil. L’heure, le lieu et la vue sur le rebord conditionnent le résultat.
 
 ## L’heure dans les rues
 

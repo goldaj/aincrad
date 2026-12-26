@@ -2,7 +2,7 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
+[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
 
@@ -13,10 +13,10 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 36 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 64 avec 0 % dans cette grille. |
 | 20 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 21 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 431 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 470 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 30 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
 | 25 épisodes de la saison 1 | [Index des plans](docs/visuel/README.md), [43 cartouches japonais](docs/visuel/cartouches.md) et [65 plans du nuancier](docs/visuel/nuancier.md). Contrôle des changements de monde et des souvenirs. |
-| 81 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 89 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les treize exemplaires transmis. Voir en particulier [la ferme et la traversée d’Aria](docs/sources/aria.md) et [les souvenirs des tomes 9 et 10](docs/sources/scans.md). Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -43,10 +43,10 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [003](etages/003.md) | SAO · roman et planche | Trois troncs habités encadrent la place de Zumfut. Un vieux chemin se perd entre les arbres géants, la rivière et les camps. Le col ouvre vers le nord, hors de la carte du bois. | 75 % | 85 % | [Plan](docs/cartes/003.md) · [Écarts](etages/003.md#points-à-arbitrer) |
 | [004](etages/004.md) | SAO · roman et planche | Autour de Rovia, ville blanche à quatre quartiers, les rapides rejoignent une caldeira. Plus au sud, Usco flotte sur un lac en croissant. Deux forteresses encadrent la tour à la pointe sud. | 85 % | 90 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |
 | [005](etages/005.md) | SAO · roman et planche | Karluin occupe les ruines du sud. Ses catacombes mènent vers le bourg minier du centre. Au nord, une enclave herbeuse contraste avec le bois mort et le vaste dédale autour de la tour du nord-est. | 80 % | 85 % | [Plan](docs/cartes/005.md) · [Écarts](etages/005.md#points-à-arbitrer) |
-| [006](etages/006.md) | SAO · roman et manga | Autour d’un lac en étoile, le trajet passe de la forêt à la terre aride de Galey, aux marais, aux cavernes puis au désert de la tour. | 70 % | 80 % | [Plan](docs/cartes/006.md) · [Écarts](etages/006.md#points-à-arbitrer) |
+| [006](etages/006.md) | SAO · roman et manga | Le lac de Talpha, large de près d’un kilomètre, occupe le centre du plateau de 10 km. Autour se succèdent la forêt de Stachion, la terre aride de Galey, les marais, les grottes et le désert. Des crêtes imposent de longs détours. | 85 % | 85 % | [Plan](docs/cartes/006.md) · [Écarts](etages/006.md#points-à-arbitrer) |
 | [007](etages/007.md) | SAO · planche traduite | De Lectio à l’est à la tour à l’ouest, deux axes contournent une forêt. Montagnes au nord, plaine et rivage de Volupta au sud. | 70 % | 85 % | [Plan](docs/cartes/007.md) · [Écarts](etages/007.md#points-à-arbitrer) |
 | [008](etages/008.md) | SAO · roman et planche | Une ceinture d’eau entoure un domaine boisé avec une capitale et un château. Friben et le labyrinthe sont sur l’extérieur. | 65 % | 75 % | [Plan](docs/cartes/008.md) · [Écarts](etages/008.md#points-à-arbitrer) |
-| [009](etages/009.md) | SAO · roman | Un château royal possède des bains en hauteur avec vue sur le plateau. Un autre souvenir situe des promenades en barque dans une ville du 9ᵉ, sans la nommer. | 15 % | 40 % | [Plan](docs/cartes/009.md) · [Écarts](etages/009.md#points-à-arbitrer) |
+| [009](etages/009.md) | SAO · roman | Un souvenir japonais situe un lac accessible en barque près de la capitale. D’autres passages évoquent un palais royal avec des bains en hauteur et une vue étendue. | 25 % | 50 % | [Plan](docs/cartes/009.md) · [Écarts](etages/009.md#points-à-arbitrer) |
 | [010](etages/010.md) | SAO | Un étal est évoqué en ville. Le château des Mille Serpents est décrit dans le souvenir de la bêta. | 5 % | 40 % | [Écarts](etages/010.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)

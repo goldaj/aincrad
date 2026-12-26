@@ -22,3 +22,5 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 - L’animé de 2012 fourni sert de référence pour le langage visuel et les ambiances. Relever les minutages et le contexte des plans. Distinguer ce que montre l’image de toute extrapolation et de tout autre monde. La priorité au document japonais et la présentation des écarts restent applicables.
 
 - Distinguer les plateaux du château et les niveaux d’un bâtiment. Lire le numéro à l’image en japonais puis comparer la traduction de chaque édition. Aucune conversion automatique entre les deux numérotations.
+
+- Pour chaque passage, le texte ou le document japonais original a priorité sur toutes les traductions. Les contributions de fans restent complémentaires. Distinguer une source japonaise effectivement consultée de son simple référencement bibliographique et signaler les vérifications manquantes.

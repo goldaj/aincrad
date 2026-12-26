@@ -4,6 +4,12 @@
 
 La question de travail est la suivante. Avec les documents retrouvés, jusqu’où peut-on décrire un plateau vide de l’Aincrad du premier SAO, puis prolonger son atmosphère dans les parties qui manquent ? Les deux valeurs sont des estimations éditoriales révisables, par pas de cinq points. Elles ont des dénominateurs différents.
 
+## Priorité à l’original japonais
+
+La [grille de vérification](originaux.md) indique la nature de l’appui principal de chaque constat. Pour chaque scène, donner priorité au texte publié en japonais, puis distinguer le dessin ou le plan original de l’adaptation. Une notice de l’éditeur ne couvre que ses propres affirmations. Les traductions, cartes de fans et résumés sont explicitement attribués. Les deux premières colonnes de la grille permettent de retrouver les passages japonais et les plans minutés sans sélectionner par erreur les sources de fans rédigées en japonais.
+
+Une position, une ambiance ou une distance lue uniquement en traduction peut éclairer le projet à titre provisoire. Quand une version japonaise est disponible, elle prime systématiquement pour le point correspondant. Aucune cote en conflit non résolu ne fonde à elle seule une hausse du score. Les répétitions entre traductions n’ajoutent aucun point.
+
 ## Connaissance de l’environnement d’origine
 
 L’indice **K** mesure la documentation exploitable pour concevoir un étage. Il ne mesure ni les kilomètres carrés cartographiés ni la proportion d’œuvres lues. Cinq domaines valent chacun 20 points. Les fiches donnent le détail, dans cet ordre.

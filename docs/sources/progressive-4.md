@@ -4,6 +4,14 @@
 
 Les indications de directions viennent des déplacements dans *Scherzo of Deep Night*, [roman japonais Progressive 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/). Le texte anglais a été consulté par passages indexés, EP4 dans le catalogue. Le [tome anglais](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) sert de repère bibliographique. La [coupe traduite de Tatsuya Kurusu](https://x.com/Niono_beater/status/2067920911773094020) explicite les rapports verticaux. Elle ne contient aucune échelle cotée pour les galeries.
 
+## Lecture directe du japonais
+
+L’[ouverture de Scherzo](https://booklive.jp/product/index/title_id/382778/vol_no/004) décrit, le 28 décembre au soir, une place quadrangulaire entre des ruines moussues. L’ouest apporte le dernier jour. Le bleu-violet baisse vers le bleu-noir. La faible réflexion du clair de lune sous la dalle supérieure laisse les figures en silhouette dès qu’on s’écarte du feu. La teinte verte de celui-ci tient au bois employé à cet instant. Elle ne s’étend pas à l’éclairage général.
+
+Dans la section 1, le souvenir de la montée du 4ᵉ distingue les motifs sculptés de l’escalier et la géographie atteinte. Le relief d’une forteresse massive orne la grande porte. Le récit donne **10 km de diamètre au 5ᵉ** et ramène la surface naturelle à **environ trois dixièmes au plus**. Les « six miles » de la version traduite sont un ordre de grandeur compatible. Retenir la mesure japonaise. La comparaison près du feu évoque successivement une ville au premier, la prairie au deuxième, la forêt au troisième et les voies d’eau au quatrième.
+
+La [suite japonaise du tome 5](https://booklive.jp/product/index/title_id/382778/vol_no/005) place le vieux château à l’est de Karluin et la grande rue en ville. La présence d’un sous-sol dans ce château ne démontre aucun raccord avec le cimetière urbain.
+
 ## Karluin et le sous-sol
 
 Le sud présente un grand champ de vestiges. La ville en réutilise les rues et les murs. Au centre, les tentes en cuir et en toile contrastent avec la maçonnerie ancienne. La poussière est peu sensible ici, bien plus marquée dans la ville minière. La plus grande partie du plateau se compose de ruines selon le roman et la planche. [D10](../divergences.md#d10) distingue cette répartition de la présence locale d’herbe.
