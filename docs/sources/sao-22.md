@@ -7,7 +7,7 @@ Deux pièges symétriques traversent *Kiss and Fly*. Dans **The Day Before**, un
 ## État des sources
 
 - [SAO 22 chez KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/) et [livret de la saison 2](https://www.swordart-online.net//bddvd/?id=5496). Les notices situent les récits dans l’histoire éditoriale.
-- [The Day Before, section 1](https://dengekibunko.jp/trial/sao10th/01.html) et [section 5](https://dengekibunko.jp/trial/sao10th/05.html). Les extraits japonais ont été lus dans les résultats indexés de la publication anniversaire. Les adresses historiques peuvent aujourd’hui renvoyer à l’accueil de la collection. Les autres repères figurent sur la [fiche 22](../../etages/022.md).
+- [The Day Before, section 1](dengeki.md#sp1) et [section 5](dengeki.md#jp22v). Les extraits japonais ont été lus dans les résultats indexés de la publication anniversaire. Les adresses historiques peuvent aujourd’hui renvoyer à l’accueil de la collection. Les autres repères figurent sur la [fiche 22](../../etages/022.md).
 - [SAO 22 en anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) et [SAO 7 en anglais](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel). Les identifiants EN22A, EN22B et EN7M correspondent à des passages narratifs anglais indexés, localisés par scène. Les liens renvoient à la bibliographie. La fidélité de la transcription à l’édition imprimée et les mesures de l’original japonais restent à contrôler. La description de Panareze provient d’une transcription sans indication de tirage.
 - [Tome 2 fourni, témoins T2 et F2](../lectures.md) et [épisode 3 de la saison 1](../visuel/03.md). Les paragraphes, les pages et les plans sont distingués des pièces consultées via index.
 

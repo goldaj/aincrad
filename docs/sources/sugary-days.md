@@ -52,7 +52,7 @@ Les traits indiquent un rapport décrit et les pointillés un raccord à vérifi
 |---|---|---:|---:|
 | SAO 2, T2 §1515 et F2 p. 165 | Diamètre estimé proche de 8 km, possiblement un peu supérieur dans l’anglais | ≈ 8 km | ≈ 50,3 km² |
 | Sugary Days 10, MEANS10, à propos de la rareté du noyer | Rayon d’environ 8 km dans cette traduction | ≈ 16 km | ≈ 201,1 km² |
-| Aria, [§3 japonais](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), repère indépendant au 1ᵉʳ | Diamètre du 1ᵉʳ d’environ 10 km | ≈ 10 km | ≈ 78,5 km² |
+| Aria, [§3 japonais](dengeki.md#exp3), repère indépendant au 1ᵉʳ | Diamètre du 1ᵉʳ d’environ 10 km | ≈ 10 km | ≈ 78,5 km² |
 
 Le rayon se met au carré dans le calcul de surface. Pour les deux lectures du 22ᵉ, le rapport des valeurs centrales est donc de **quatre**. La première lecture concorde avec le rétrécissement d’ensemble. Elle sert de repère provisoire. Ni la version japonaise de la phrase de SAO 2, ni celle du dixième épisode du récit connexe n’ont été vérifiées dans les aperçus consultés. Éviter d’attribuer cet écart à l’auteur ou au traducteur avant ce contrôle. [D117](../divergences.md#d117).
 

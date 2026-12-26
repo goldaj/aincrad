@@ -2,7 +2,7 @@
 
 [Traversée du plateau](../cartes/001.md) · [Fiche 1](../../etages/001.md) · [SAO 8](sao-8.md) · [Aria](aria.md) · [Première carte animée](../visuel/01.md) · [Table des écarts](../divergences.md)
 
-**Le trajet le mieux établi quitte la ville au nord-ouest.** La [fin du chapitre 3 de SAO 1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) et le [fascicule japonais 11](https://booklive.jp/product/index/title_id/20055902/vol_no/011) donnent cette direction. *Le Premier Jour* dans [SAO 8](https://www.kadokawa.co.jp/product/201105000073) relie cette route à Horunka dans le texte anglais consulté. Le nord indiqué par les transcriptions françaises reste visible en [D02](../divergences.md#d02).
+**Le trajet le mieux établi quitte la ville au nord-ouest.** La [fin du chapitre 3 de SAO 1](dengeki.md#ex35) et le [fascicule japonais 11](https://booklive.jp/product/index/title_id/20055902/vol_no/011) donnent cette direction. *Le Premier Jour* dans [SAO 8](https://www.kadokawa.co.jp/product/201105000073) relie cette route à Horunka dans le texte anglais consulté. Le nord indiqué par les transcriptions françaises reste visible en [D02](../divergences.md#d02).
 
 ## Ce que les livrets ajoutent
 
@@ -12,7 +12,7 @@ Les annonces japonaises de [その次の日](https://sao-p.net/aria/novelty/) et
 |---|---|---|---|---|
 | Nord-ouest | Ouest | Prairie, sentier déroutant dans la forêt, Horunka | Grotte naturelle après les bois au nord du village | SAO 1 JP et SAO 8 EN contraignent le début. SSC7 suit le passage souterrain et découvre Tolbana depuis les hauteurs. |
 | Nord | Nord | Grandes prairies de Rata, zone humide | Canyon au nord de la plaine, chemin le plus court | SSC2 précise le marais. SSC7 nomme la plaine. On ignore quelle part de la plaine est humide. [D116](../divergences.md#d116) |
-| Nord-est | Est | Traversée montagneuse, Medai | Ruines au nord du village | Le secteur lacustre est connu par [Aria JP, §3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html). Placer le village au bord d’un lac est encore un choix. [D114](../divergences.md#d114) |
+| Nord-est | Est | Traversée montagneuse, Medai | Ruines au nord du village | Le secteur lacustre est connu par [Aria JP, §3](dengeki.md#exp3). Placer le village au bord d’un lac est encore un choix. [D114](../divergences.md#d114) |
 
 Les trois sorties des récits et les sept points roses de [l’épisode 1](../visuel/01.md) ne codent pas la même information. Le rapport de majesté entre deux portes dans SSC2 ne fixe ni leur largeur ni leur hauteur. Une description du rocher métallique difficile à escalader renvoie aux essais de la bêta. Une fois le jeu ouvert, le récit décrit directement la rupture centrale et la traversée. Pour le nom ダルハリ地塁, le [répertoire de lecteurs](https://w.atwiki.jp/saop/pages/13.html) renvoie à 七日目 p. 3 et à *Curable Pain* p. 41. « Escarpement central » décrit le terrain visible sans exiger un modèle géologique.
 
@@ -64,11 +64,11 @@ Le regard final de SSC7 enchaîne la terrasse habitée, les moulins, un amphith�
 
 | Élément | Où chercher | Lecture pour le terrain |
 |---|---|---|
-| Moulins | [Aria §4, japonais](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100108071.html) et fin de SSC7 | Le moulin du centre a une fonction sonore. Les autres moulins marquent le débouché de la vallée. Le nombre d’ouvrages reste ouvert. |
-| Fontaine | [Aria §5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html) et [ép. 2](../visuel/02.md) à 00:16 | Place et points d’eau complémentaires. La pelouse et le dallage sont des détails de l’animé. |
+| Moulins | [Aria §4, japonais](dengeki.md#exp4) et fin de SSC7 | Le moulin du centre a une fonction sonore. Les autres moulins marquent le débouché de la vallée. Le nombre d’ouvrages reste ouvert. |
+| Fontaine | [Aria §5](dengeki.md#exp5) et [ép. 2](../visuel/02.md) à 00:16 | Place et points d’eau complémentaires. La pelouse et le dallage sont des détails de l’animé. |
 | Amphithéâtre | SSC7, puis ép. 2 à 02:17 et 03:20 | Les gradins existent aussi dans le récit annexe. Le lieu de réunion change selon le support. [D04](../divergences.md#d04) |
 | Pont suspendu | Fin de SSC7 | Entre les deux noyaux. Ni axe cardinal, ni portée, ni présence d’une rivière sous le tablier ne sont acquis. |
-| Tour | [Aria §3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), SSC7, ép. 2 à 10:21–10:53 | Garder la relation visuelle au-delà du bois. Hauteur de l’ordre de 100 m. |
+| Tour | [Aria §3](dengeki.md#exp3), SSC7, ép. 2 à 10:21–10:53 | Garder la relation visuelle au-delà du bois. Hauteur de l’ordre de 100 m. |
 
 ## Quatre versions du croquis
 

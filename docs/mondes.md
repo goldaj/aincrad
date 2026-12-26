@@ -10,6 +10,7 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 |---|---|---|
 | SAO initial, romans et *Progressive* | Description explicite du terrain, vue depuis un autre plateau, trajet, souvenirs localisés de la même époque | Relevé principal. Un nom ou une date seuls ne valent pas une carte. |
 | Adaptation d’une scène du premier SAO | Formes, matériaux et ambiance visibles au moment de la scène | Version identifiée, divergences conservées. Il faut relier la scène à son étage. |
+| [Alternative et anthologies](sources/alternative.md) | Distinguer une scène située dans SAO, un journal attribué à ce monde, une visite dans ALO et une version hypothétique | Comparaison hors notes. Les noms identiques aident à chercher un passage. La géométrie des lieux et les meubles ne se transmettent pas automatiquement. |
 | Bêta de SAO | Emplacement antérieur au lancement | Variante datée, dont la permanence doit être prouvée. |
 | Nouvel Aincrad d’ALfheim Online (ALO) | Retour au chalet, réouvertures, topographie de cette version | Registre séparé. Le numéro identique ne garantit aucune superposition. |
 | *Ordinal Scale*, reconstitutions et événements | Interprétation localisée d’un lieu ou d’un seuil | Comparaison à sa date. La salle représentée ne donne pas les limites d’un plateau initial. |

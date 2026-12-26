@@ -21,7 +21,7 @@ Une fois retirés les accents, la ponctuation et les espaces, **1 512 des 1 858 
 
 | Pages V5 | Ce qu’on peut vérifier | Traitement |
 |---|---|---|
-| 4–5, 13 et 27 | La note distingue niveau du sol et étage français, puis la planche utilise 99. Le sommet est aussi nommé centième. | Comparer avec F1 et F2 p. 7 et les [indications japonaises du chapitre 3](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469626572.html). [D66](../divergences.md#d66). |
+| 4–5, 13 et 27 | La note distingue niveau du sol et étage français, puis la planche utilise 99. Le sommet est aussi nommé centième. | Comparer avec F1 et F2 p. 7 et les [indications japonaises du chapitre 3](dengeki.md#ex33). [D66](../divergences.md#d66). |
 | 11, 26, 34–36 et 39 | Extrémité de la ville, palais, porte de sortie, proportion de ville, clôture. | L’orientation de l’ensemble et celle d’un bâtiment sont distinctes. [D01](../divergences.md#d01), [D02](../divergences.md#d02) et [D67](../divergences.md#d67). |
 | 54–55, 134 | Entrée et mobilier du logement. | Confronter la [vue de l’épisode 8](../visuel/08.md) et les mentions du [61ᵉ](../../etages/061.md). |
 | 73, 102, 106, 108 | Illustration forestière en niveaux de gris, tours d’acier, illustration intérieure, évocation de Rome à Collinia. | Une planche monochrome est utile pour la silhouette. La couleur relève du texte ou de l’animé. |
@@ -48,6 +48,6 @@ Les numéros du tableau sont ceux du lecteur. Sur F9 et F10 la pagination imprim
 | F10 p. 267 | Le narrateur propose avec hésitation le 61ᵉ pour un souvenir d’intérieur. | Aucun plan supplémentaire de la pièce et aucune certitude topographique nouvelle. |
 | F10 p. 318–321 | Repère éditorial sur l’écriture et les autres supports. | La mention d’une adaptation ne vaut pas description de ses décors. |
 
-Pour choisir une ambiance sonore, on peut rapprocher F9 p. 248, le moulin de Tolbana dans [Aria §4](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100108071.html) et le souvenir de la chapelle de la ville initiale en T4 §2251. L’indication fonctionnelle se répète. La mécanique, le timbre et l’implantation doivent être vérifiés ville par ville.
+Pour choisir une ambiance sonore, on peut rapprocher F9 p. 248, le moulin de Tolbana dans [Aria §4](dengeki.md#exp4) et le souvenir de la chapelle de la ville initiale en T4 §2251. L’indication fonctionnelle se répète. La mécanique, le timbre et l’implantation doivent être vérifiés ville par ville.
 
 Le contrôle suivant complète la piste du 9ᵉ. Le château est nommé et décrit à distance dans [Progressive 3](progressive-3.md). Cette preuve indépendante concerne le bâtiment, alors que le rappel de SAO 10 p. 247 ne décrit que l’objet.

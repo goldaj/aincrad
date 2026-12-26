@@ -8,7 +8,7 @@ Les fiches distinguent le support de la vérification effectuée. La mention sou
 
 ## Exemples de contrôle
 
-- **Orientation**. Dans le [chapitre 2 de SAO 1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665467973178.html), le mot 南端 situe la cité à la pointe sud du plateau. [La divergence de direction](divergences.md#d01) conserve les textes français et anglais en regard.
+- **Orientation**. Dans le [chapitre 2 de SAO 1](sources/dengeki.md#ex2), le mot 南端 situe la cité à la pointe sud du plateau. [La divergence de direction](divergences.md#d01) conserve les textes français et anglais en regard.
 - **Numéros**. Un carton 第○層 dans l’image identifie un plateau. Un numéro en 階 dans un bâtiment demande de vérifier le contexte. Les [cartons et leurs sous-titres](visuel/cartouches.md) se comparent piste par piste.
 - **Galey**. La notice japonaise du manga atteste le site en terrain aride. Les [mesures de la coupe](sources/progressive-5.md) sont examinées séparément, scène par scène.
 - **Compléments**. Un index de lecteurs en japonais reste une source secondaire. Une carte d’un jeu ou du Nouvel Aincrad garde son propre périmètre, y compris si sa légende est en japonais.
@@ -25,7 +25,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 4 | 7 | — | 11 | 5 | 1 | 23 |
+| [001](../etages/001.md) | 6 | 7 | — | 11 | 5 | 1 | 23 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 8 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
 | [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 15 |

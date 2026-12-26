@@ -32,7 +32,7 @@ Ces lignes sont des repères de lecture. Deux scènes consécutives peuvent êtr
 
 Dans **The First Day**, la sortie en fin de journée puis l’arrivée au crépuscule relient la **porte nord-ouest**, la plaine, la forêt et **Horunka**. La densité du bois et les détours rendent trompeuse une liaison directe sur un plan. Dix bâtiments sont visibles à l’arrivée. L’auberge, les boutiques et la voie qui s’enfonce dans le village sont plus fiables qu’une reconstitution des dix fonctions.
 
-La direction est aussi donnée deux fois dans le [chapitre japonais de SAO 1](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) et discutée dans [D02](../divergences.md#d02). Le nom dans le récit du premier soir éclaire le village anonyme du premier tome. La simple coexistence des noms d’Horunka et de Medai dans *Aria* ne fournit pas de coordonnées pour Medai.
+La direction est aussi donnée deux fois dans le [chapitre japonais de SAO 1](dengeki.md#ex35) et discutée dans [D02](../divergences.md#d02). Le nom dans le récit du premier soir éclaire le village anonyme du premier tome. La simple coexistence des noms d’Horunka et de Medai dans *Aria* ne fournit pas de coordonnées pour Medai.
 
 Le plateau et la ville méridionale sont décrits en miles dans le témoin anglais. Les valeurs sont des seuils arrondis. Les dimensions japonaises priment pour l’échelle. Le [schéma du premier](../cartes/001.md) garde la branche forestière et la direction des lacs séparées.
 

@@ -4,16 +4,16 @@
 
 Le document français transmis sous le titre générique de *side story 1* couvre **Aria**. Il donne 1 188 paragraphes non vides (S). La première partie anglaise de *Progressive 1* couvre le même récit en 1 164 paragraphes (G1). Le document suivant, G2, commence par l’interlude à Urbus. Les récits communs fournissent un moyen de contrôler les traductions. Ils comptent pour une seule scène quand on évalue la couverture de l’étage.
 
-Le texte japonais est consulté par passages indexés des [éditions Dengeki Bunko](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html). Chaque lien de section renvoie à la publication. La visibilité des anciens extraits peut varier. Les chiffres lus seulement dans les traductions restent attribués à ces exemplaires.
+Le texte japonais est consulté par passages indexés des [éditions Dengeki Bunko](dengeki.md#exp3). Chaque lien de section renvoie à la publication. La visibilité des anciens extraits peut varier. Les chiffres lus seulement dans les traductions restent attribués à ces exemplaires.
 
 ## Deux parcours autour de Tolbana
 
 | Ce qu’on peut situer | Repères contrôlables | Ce qui reste ouvert |
 |---|---|---|
-| Une clairière presque circulaire, 7 à 8 m de diamètre, au milieu de vieux arbres couverts de mousse dorée. Fleurs dans les ronces, herbe sous les pieds. La tour se voit à gauche à environ 100 m. | [§2 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100095786.html), S §81–86 et G1 §82–87 | La gauche dépend du regard. Il manque un azimut et l’emplacement exact du sentier. |
-| Le retour à travers bois débouche à la porte nord du bourg. Tolbana occupe une vallée, avec des constructions claires et des moulins. | [§3 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html), S §136, 197 et G1 §134 | Le temps de déplacement jusqu’au bourg ne donne pas une distance à vol d’oiseau. |
-| Dans le centre, le vent met en marche le grand moulin qui donne l’heure. Un banc borde une fontaine. Lors de la sonnerie de 16 h, la place de la fontaine se voit à faible distance. | [§4 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100108071.html), S §205–208, 254–255 | Plusieurs points d’eau sont évoqués. Ne pas confondre toutes les fontaines ni centrer le moulin dans le bassin. |
-| Une pâture touche le côté est de la ville. La ferme de location y donne un deuxième point de départ vers les bois. | [§7 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100128415.html), [§8 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100135160.html), S §504–506, 567 et G1 §499–501, 559 | La sortie par la fenêtre et l’écurie est imaginée. Aucune durée du trajet vers la forêt ne peut s’en déduire. |
+| Une clairière presque circulaire, 7 à 8 m de diamètre, au milieu de vieux arbres couverts de mousse dorée. Fleurs dans les ronces, herbe sous les pieds. La tour se voit à gauche à environ 100 m. | [§2 JP](dengeki.md#exp2), S §81–86 et G1 §82–87 | La gauche dépend du regard. Il manque un azimut et l’emplacement exact du sentier. |
+| Le retour à travers bois débouche à la porte nord du bourg. Tolbana occupe une vallée, avec des constructions claires et des moulins. | [§3 JP](dengeki.md#exp3), S §136, 197 et G1 §134 | Le temps de déplacement jusqu’au bourg ne donne pas une distance à vol d’oiseau. |
+| Dans le centre, le vent met en marche le grand moulin qui donne l’heure. Un banc borde une fontaine. Lors de la sonnerie de 16 h, la place de la fontaine se voit à faible distance. | [§4 JP](dengeki.md#exp4), S §205–208, 254–255 | Plusieurs points d’eau sont évoqués. Ne pas confondre toutes les fontaines ni centrer le moulin dans le bassin. |
+| Une pâture touche le côté est de la ville. La ferme de location y donne un deuxième point de départ vers les bois. | [§7 JP](dengeki.md#exp7), [§8 JP](dengeki.md#exp8), S §504–506, 567 et G1 §499–501, 559 | La sortie par la fenêtre et l’écurie est imaginée. Aucune durée du trajet vers la forêt ne peut s’en déduire. |
 
 ### Comment lire la ferme
 
@@ -40,8 +40,8 @@ La distinction japonaise entre 一階 et 二階 se rapporte au logement. Chaque 
 | Repère | Récit | Série télévisée |
 |---|---|---|
 | Rassemblement | Place de la fontaine à Tolbana. | Le 2 décembre à Tolbana, 00:16. À 02:17, gradins courbes. Une place peut accueillir ces gradins, sa géométrie n’est pas donnée par la phrase du roman. |
-| Traversée du bois | Le 3 décembre correspond encore au repérage. Le 4 décembre à 10 h commence le rassemblement du départ final, [§9 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100141325.html), S §634 et G1 §624. | À 10:21 la forêt porte la date du 3. Le montage passe ensuite à l’intérieur sans nouveau cartouche dans la salle. [D69](../divergences.md#d69). |
-| À 11 h | S §724–725 place le départ vers la tour à 11 h. G1 §714–715 situe l’arrivée à la tour à cette heure. Les deux donnent 12 h 30 pour le niveau supérieur. Le [§10 JP](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100148148.html) indexé confirme le parcours sans régler ici la phrase litigieuse. | Les coupes retirent une partie de la marche. Les 90 minutes sont impropres au calcul d’une vitesse d’ascension. [D70](../divergences.md#d70). |
+| Traversée du bois | Le 3 décembre correspond encore au repérage. Le 4 décembre à 10 h commence le rassemblement du départ final, [§9 JP](dengeki.md#exp9), S §634 et G1 §624. | À 10:21 la forêt porte la date du 3. Le montage passe ensuite à l’intérieur sans nouveau cartouche dans la salle. [D69](../divergences.md#d69). |
+| À 11 h | S §724–725 place le départ vers la tour à 11 h. G1 §714–715 situe l’arrivée à la tour à cette heure. Les deux donnent 12 h 30 pour le niveau supérieur. Le [§10 JP](dengeki.md#exp10) indexé confirme le parcours sans régler ici la phrase litigieuse. | Les coupes retirent une partie de la marche. Les 90 minutes sont impropres au calcul d’une vitesse d’ascension. [D70](../divergences.md#d70). |
 
 ## De la pierre froide à la lumière du deuxième plateau
 
