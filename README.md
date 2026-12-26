@@ -21,7 +21,9 @@ Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exe
 
 **Périmètre** — Château vide, y compris les espaces bâtis, les souterrains et les circulations. Les noms d’œuvres et de scènes servent à localiser les descriptions. Les originaux des livres, des planches et des captures restent hors du dépôt. Les réminiscences de SAO, le Nouvel Aincrad, la bêta, les films et les campagnes des jeux sont distingués.
 
-**Pour filtrer les résultats** — [Tableau CSV des 100 étages](donnees/etages.csv) · [Divergences en CSV](donnees/divergences.csv) · [Dictionnaire des sources](donnees/sources.csv) · [Journal du projet](docs/journal/README.md)
+**[Télécharger le classeur Excel](https://github.com/goldaj/aincrad/raw/refs/heads/main/outputs/01a2b2e1-bd54-7962-9df2-ac6348115685/Aincrad.xlsx)** — Filtrer les 100 étages par note, les observations par monde et les références par langue. Dans l’onglet *Divergences*, les colonnes « Choix du projet » et « Motif du choix » restent à votre disposition. Garder une copie de vos arbitrages avant de remplacer le classeur par une version ultérieure.
+
+**Données ouvertes à la consultation** — [Tableau CSV des 100 étages](donnees/etages.csv) · [Divergences en CSV](donnees/divergences.csv) · [Dictionnaire des sources](donnees/sources.csv) · [Journal du projet](docs/journal/README.md)
 
 ## Les cent étages
 
