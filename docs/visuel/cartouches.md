@@ -2,7 +2,7 @@
 
 [Guide visuel](README.md) · [Données](../../donnees/cartouches.csv) · [Nuancier](nuancier.md)
 
-**33 repères vérifiés.** La colonne japonaise transcrit le lieu présent sur l’image. Le temps correspond à un instant de lecture et peut varier légèrement selon le montage. Les sous-titres des fichiers contrôlés ici sont en anglais. Le numéro de plateau est celui du cartouche japonais. Le niveau d’un bâtiment est traité séparément.
+**43 repères vérifiés.** La colonne japonaise transcrit le lieu présent sur l’image. Le temps correspond à un instant de lecture et peut varier légèrement selon le montage. Les sous-titres des fichiers contrôlés ici sont en anglais. Le numéro de plateau est celui du cartouche japonais. Le niveau d’un bâtiment est traité séparément.
 
 | Épisode | Plan | Plateau | Lieu lu en japonais | Piste anglaise | Résultat |
 |---|---|---|---|---|---|
@@ -39,3 +39,13 @@
 | [10](10.md) | 08:12 | [55](../../etages/055.md) | グランザム | 55 · Grandzam | Numéro identique |
 | [10](10.md) | 10:20 | [55](../../etages/055.md) | 迷宮区前 | 55 · Dungeon Entrance | Numéro identique. Le japonais indique le secteur devant le labyrinthe |
 | [10](10.md) | 18:47 | [61](../../etages/061.md) | セルムブルグ | 61 · Selmburg | Numéro identique |
+| [11](11.md) | 00:02 | [55](../../etages/055.md) | グランザム | 55 · Grandzam | Numéro identique. 24 octobre 2024 |
+| [11](11.md) | 00:35 | [22](../../etages/022.md) | Lieu non spécifié | 22 | Numéro identique. 25 octobre 2024 |
+| [11](11.md) | 16:49 | [1](../../etages/001.md) | はじまりの街 | 1 · Town of Beginnings | Numéro identique. 31 octobre 2024 |
+| [12](12.md) | 00:02 | [1](../../etages/001.md) | はじまりの街 | 1 · Town of Beginnings | Numéro identique. 1ᵉʳ novembre 2024 |
+| [12](12.md) | 06:50 | [1](../../etages/001.md) | はじまりの街　黒鉄宮 | 1 · Town of Beginnings, Black Iron Castle | Numéro identique. 宮 donne aussi une lecture de palais |
+| [12](12.md) | 21:18 | [22](../../etages/022.md) | コラル | 22 · Coral | Numéro identique. Cartouche sur un panorama |
+| [13](13.md) | 00:05 | [22](../../etages/022.md) | コラル郊外の湖 | 22 · Lake Outside Coral City | Numéro identique. Le lac est aux abords de Coral, le 5 novembre 2024 |
+| [13](13.md) | 09:38 | [22](../../etages/022.md) | コラル　転移門広場 | 22 · Coral Teleport Gate Plaza | Numéro identique. 7 novembre 2024 |
+| [13](13.md) | 12:55 | [55](../../etages/055.md) | グランザム | 55 · Grandzam | Numéro identique. 7 novembre 2024 |
+| [13](13.md) | 16:36 | [75](../../etages/075.md) | コリニア　転移門広場 | 75 · Yurinia Teleport Gate Plaza | Numéro identique. Le nom japonais est le même qu’à 00:26 de l’épisode 10 où la piste traduit Collinia |

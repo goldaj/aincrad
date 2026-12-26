@@ -13,9 +13,9 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 35 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 65 avec 0 % dans cette grille. |
 | 20 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 21 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 354 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 371 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 29 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 56 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 62 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les dix premiers exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -72,7 +72,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
 | [021](etages/021.md) | Aucun | Le 21ᵉ fait partie d’un groupe rouvert dans ALO. Aucun site propre au premier château n’est confirmé. | 0 % | 20 % | — |
-| [022](etages/022.md) | SAO | Un lac central entre Coral et le labyrinthe, d’autres lacs dans les bois, des prés et une maison à la lisière des conifères. | 75 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
+| [022](etages/022.md) | SAO · roman et animé | Coral fait face au labyrinthe sur le grand lac central. Des sentiers de planches longent des lacs boisés. Prairie, chalet et conifères se découpent sous les grands piliers du bord. | 85 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
 | [023](etages/023.md) | Aucun | Des noms de quartier et de métiers sont associés à Habakicho dans Integral Factor. Leur affectation est encore fragile. | 0 % | 20 % | — |
 | [024](etages/024.md) | Aucun | Le nord du quartier principal est attesté dans le Nouvel Aincrad. Panareze et ses îlots y sont signalés. Le jeu propose une autre ville lacustre. | 0 % | 20 % | [Écarts](etages/024.md#points-à-arbitrer) |
 | [025](etages/025.md) | SAO · roman | À la sortie de la ville principale, le réseau de passages se complique avant la localité suivante et la tour. Des fosses et des marais toxiques parsèment le terrain. | 35 % | 55 % | [Plan](docs/cartes/025.md) · [Écarts](etages/025.md#points-à-arbitrer) |
@@ -160,7 +160,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [072](etages/072.md) | Aucun | L’index des récits d’auteur indique jungle et marais. Integral Factor fournit une île fortifiée et un événement officiel emploie le même numéro. | 0 % | 25 % | [Écarts](etages/072.md#points-à-arbitrer) |
 | [073](etages/073.md) | Aucun | Aucun paysage suffisamment attribué. Les prés bleus au pied de la tour appartiennent au 74ᵉ. | 0 % | 20 % | — |
 | [074](etages/074.md) | SAO · roman et animé | Kamdet, des bois anciens et une prairie de fleurs bleues précèdent la tour. Le texte évoque un sol couvert d’eau, l’animé des voies blanches entre colonnes striées. | 75 % | 90 % | [Plan](docs/cartes/074.md) · [Écarts](etages/074.md#points-à-arbitrer) |
-| [075](etages/075.md) | SAO · roman et animé | Collinia réunit canaux, cours à colonnades et colisée à ciel ouvert. La tour, sombre et humide, se termine par une salle en dôme. | 60 % | 85 % | [Plan](docs/cartes/075.md) · [Écarts](etages/075.md#points-à-arbitrer) |
+| [075](etages/075.md) | SAO · roman et animé | Le colisée domine la place de transfert à arcades de Collinia. Des portiques et des canaux traversent la ville. Dans la tour, une double rangée de piliers mène au dôme. | 65 % | 85 % | [Plan](docs/cartes/075.md) · [Écarts](etages/075.md#points-à-arbitrer) |
 | [076](etages/076.md) | Aucun | Le plancher est vu de l’extérieur dans le tome 1. Hollow Fragment y place Arc Sophia, une mine et un canyon. | 0 % | 20 % | [Écarts](etages/076.md#points-à-arbitrer) |
 | [077](etages/077.md) | Aucun | Un îlot venteux et un sentier boisé dans Hollow Fragment, un volcan dans Integral Factor. | 0 % | 20 % | [Écarts](etages/077.md#points-à-arbitrer) |
 | [078](etages/078.md) | Aucun | Hollow Fragment décrit une bifurcation entre grotte sans issue et chemin forestier au pied des pics. | 0 % | 20 % | — |
@@ -199,6 +199,6 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [097](etages/097.md) | Aucun | Hollow Fragment décrit des corridors et des volumes funéraires à plusieurs niveaux. | 0 % | 20 % | — |
 | [098](etages/098.md) | Aucun | Dans Hollow Fragment, une voie dessert deux tours latérales et un passage central entre elles. | 0 % | 20 % | [Plan](docs/cartes/098.md) |
 | [099](etages/099.md) | Aucun | Une ville et sa cour précèdent le seuil dans Hollow Fragment. Integral Factor propose une chaîne d’îles. | 0 % | 20 % | [Écarts](etages/099.md#points-à-arbitrer) |
-| [100](etages/100.md) | SAO | Un palais rouge à flèches domine la dernière dalle. La vue aérienne montre une surface verte. Films, manga et jeux apportent des variantes du seuil. | 25 % | 65 % | [Plan](docs/cartes/100.md) · [Écarts](etages/100.md#points-à-arbitrer) |
+| [100](etages/100.md) | SAO · roman et animé | Une haute flèche et deux tours plus basses couronnent un volume circulaire percé d’arcades. Le survol du roman donne à voir une surface verte aux abords du palais. | 35 % | 70 % | [Plan](docs/cartes/100.md) · [Écarts](etages/100.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)

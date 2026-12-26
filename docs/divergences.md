@@ -62,6 +62,12 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D54 · Galeries inondées et passages suspendus](#d54) | 74 | Secteur de la tour |
 | [D55 · Un croisement de carte est-il un carrefour ?](#d55) | 74 | Limite de la projection |
 | [D56 · Quel côté du lac porte le portail ?](#d56) | 61 | Cadrage et hors-champ |
+| [D57 · Collinia ou Yurinia ?](#d57) | 75 | Nom résolu dans l’animé |
+| [D58 · Départ au nord-nord-est ou bois au nord-est ?](#d58) | 22 | Direction et destination |
+| [D59 · Chalet rond ou construction en rondins ?](#d59) | 22 | Ambiguïté de traduction |
+| [D60 · Bloc cubique ou dalle de faible hauteur ?](#d60) | 1 | Volume et perspective |
+| [D61 · Tour-horloge et monument de la place](#d61) | 1 | Motifs possiblement distincts |
+| [D62 · La masse dorée de l’épisode 12 est-elle le château ?](#d62) | 1, 100 | Image d’explication du système |
 
 ## D01
 
@@ -324,8 +330,8 @@ Lier les occurrences portant le même nom. Ne pas reporter sans preuve la nuit d
 Le tome 1 évoque un village au nord-ouest avant le déménagement, §2010 et F1 p. 222. Le tome 2 décrit la maison au sud près du rebord, §1514–1515 et F2 p. 165.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
-Le japonais de The Day Before distingue la recherche au sud-ouest et l’arrivée exceptionnelle au nord-ouest après déplacement. Une falaise verticale ferme cette dernière zone. Le manga reprend la maison en déplacement.<br>
-[The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga)
+Le japonais de The Day Before distingue la recherche au sud-ouest et l’arrivée exceptionnelle au nord-ouest après déplacement. Une falaise verticale ferme cette dernière zone. Le manga reprend la maison en déplacement. À 21:33 de l’épisode 10, la piste anglaise annonce un village au sud-ouest.<br>
+[The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [The Day Before JP · 6](https://dengekibunko.jp/trial/sao10th/06.html) · [The Day Before JP · 7](https://dengekibunko.jp/trial/sao10th/07.html) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
 **Incidence sur la carte**
 
@@ -342,12 +348,12 @@ Ne pas déplacer le chalet au nord-ouest sur la seule foi du village pressenti. 
 Le tome 1, §2025–2030, montre plusieurs lacs dans les bois. The Day Before évoque bois, prairies et lacs sur un relief globalement doux.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html)
 
-Le tome 2, §1515, met l’accent sur un immense lac central, avec le bourg sur la rive sud et le labyrinthe sur la rive nord.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+Le tome 2, §1515, met l’accent sur un immense lac central, avec le bourg sur la rive sud et le labyrinthe sur la rive nord. L’épisode 13 à 00:05 situe un lac à la sortie de Coral et distingue plusieurs lacs à 03:38.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
 
 **Incidence sur la carte**
 
-Un bassin principal et des plans d’eau secondaires sont compatibles. Le texte ne donne pas leur nombre. Les falaises du secteur isolé ne définissent pas tout le relief.
+Un bassin principal et des plans d’eau secondaires sont compatibles. Le texte ne donne pas leur nombre. Le cartouche コラル郊外の湖 de l’épisode 13 n’identifie pas forcément le bassin central. Les falaises du secteur isolé ne définissent pas tout le relief.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -558,8 +564,8 @@ Distinguer fin du récit, dernière dalle et accès d’autres versions. Aucun i
 Le colisée en ville donne sur la place de Collinia. Sa piste claire et ses gradins sont visibles à l’épisode 10. Le cartouche コリニア apparaît à 00:26.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · galerie 10](https://www.swordart-onlineusa.com/aincrad/story/?no=10) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
 
-La salle de la tour est atteinte par un parcours sombre, à travers une porte. La comparaison de largeur avec le colisée est textuelle, §2440–2449.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 14](https://www.swordart-onlineusa.com/aincrad/story/?no=14)
+La salle de la tour est atteinte par un parcours sombre, à travers une porte. La comparaison de largeur avec le colisée est textuelle, §2440–2449. L’épisode 13 à 18:50 révèle une porte à motifs de losanges. Des marches sont visibles dans l’épisode 14 à 05:50.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 14](https://www.swordart-onlineusa.com/aincrad/story/?no=14) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
 
 **Incidence sur la carte**
 
@@ -594,8 +600,8 @@ Ni ordre de sortie ni langue du guide ne décide du décor du roman. Les deux it
 L’illustration commune aux deux PDF p. 7 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
 [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
-Le visuel japonais de la série met en avant des ceintures métalliques superposées, des éléments latéraux et un couronnement à flèche. Les angles masquent des régions différentes.<br>
-[Visuel de la série](https://www.swordart-online.net/aincrad/)
+Le visuel japonais de la série met en avant des ceintures métalliques superposées, des éléments latéraux et un couronnement à flèche. Les angles masquent des régions différentes. À 19:09 de l’épisode 14, une couronne à arcades sert d’assise à plusieurs tours. La disparition du château est en cours.<br>
+[Visuel de la série](https://www.swordart-online.net/aincrad/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
 
 **Incidence sur la carte**
 
@@ -1068,5 +1074,113 @@ Dans l’épisode 8, entre 07:01 et 07:50, une grande arcade au premier plan cad
 **Incidence sur la carte**
 
 Garder l’arrivée du roman. Nommer l’arcade par sa forme. Une photographie en sens inverse, une carte ou un raccord continu serait nécessaire pour la situer sur la même place.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D57
+
+### Collinia ou Yurinia ?
+
+**Nom résolu dans l’animé** · [75ᵉ](../etages/075.md)
+
+À 00:26 de l’épisode 10, コリニア surplombe l’arène. La piste anglaise rend le nom par Collinia. Même nom dans le premier roman français §1487 et §2387.<br>
+[S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+À 16:36 de l’épisode 13, le japonais donne コリニア　転移門広場, la place de transfert de cette même ville. La piste anglaise écrit Yurinia. Le colisée se voit au-delà de la place.<br>
+[S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+**Incidence sur la carte**
+
+Une seule ville. Conserver コリニア comme identifiant, Collinia comme transcription de travail et Yurinia comme anomalie de la piste.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D58
+
+### Départ au nord-nord-est ou bois au nord-est ?
+
+**Direction et destination** · [22ᵉ](../etages/022.md)
+
+Le texte T2 §1515 situe une destination à environ 2 km au nord-est de la maison.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Au §1561, puis à 06:02 de l’épisode 11 dans la piste anglaise, le cap du départ est nord-nord-est. Le chemin contourne ensuite un lac puis tourne au pied d’une colline.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+**Incidence sur la carte**
+
+Les deux annonces ont des fonctions différentes. Ne pas tracer deux rayons droits de 2 km depuis le même point.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D59
+
+### Chalet rond ou construction en rondins ?
+
+**Ambiguïté de traduction** · [22ᵉ](../etages/022.md)
+
+La petite maison est dite ronde en T1 §2026 et dans F1 p. 224. Ces deux témoins ne garantissent pas deux traductions indépendantes.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+The Day Before emploie ログハウス pour une maison de rondins avec terrasse. L’épisode 11 montre des murs et un balcon rectilignes, des angles et des rondins horizontaux. Les vues ne couvrent pas tout le périmètre.<br>
+[The Day Before JP · 1](https://dengekibunko.jp/trial/sao10th/01.html) · [The Day Before JP · 3](https://dengekibunko.jp/trial/sao10th/03.html) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+**Incidence sur la carte**
+
+Le matériau est documenté. La forme du plan en entier reste ouverte. Vérifier la locution exacte du tome 1 japonais avant de prescrire un volume circulaire.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D60
+
+### Bloc cubique ou dalle de faible hauteur ?
+
+**Volume et perspective** · [1ᵉʳ](../etages/001.md)
+
+Au fond du souterrain, T2 §2465 donne une salle carrée, une seule entrée et une table décrite comme un cube de pierre noire.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+L’épisode 12 à 14:05, 16:40 et 18:20 montre le dessus rectangulaire d’un support sombre très bas dans un espace clair.<br>
+[S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
+
+**Incidence sur la carte**
+
+Conserver la position centrale et la baie unique. L’aspect en perspective ne donne pas les trois cotes. Vérifier la forme du bloc en japonais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D61
+
+### Tour-horloge et monument de la place
+
+**Motifs possiblement distincts** · [1ᵉʳ](../etages/001.md)
+
+Le tome 2 §1892 nomme une horloge au sommet d’une tour et un portail dans sa partie basse. La description indique le centre d’une place ronde.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+À 16:50 de l’épisode 11 le fût est tronqué par le cadrage. À 21:15 de l’épisode 12, la base sert de repère de transfert. L’horloge ne se lit pas dans ces deux plans.<br>
+[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
+
+**Incidence sur la carte**
+
+Ne pas supprimer l’horloge d’après un cadrage partiel. Revoir la hauteur entière et ses différents côtés avant d’identifier tous les monuments.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D62
+
+### La masse dorée de l’épisode 12 est-elle le château ?
+
+**Image d’explication du système** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+À 14:10–14:19 de l’épisode 12, un volume vertical couvert de signes lumineux et d’extensions horizontales accompagne l’explication du système de gestion.<br>
+[S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
+
+La silhouette à bandes concentriques et à sommet rouge est visible en extérieur à 18:05 et 19:09 de l’épisode 14. T1 §2757 et §2803–2806 décrit l’empilement et son dernier palais.<br>
+[S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Garder l’image explicative au dossier technique de l’animé. Aucune tour ni passerelle physique du château ne se déduit des extensions dorées.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

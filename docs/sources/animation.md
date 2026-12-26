@@ -18,10 +18,10 @@ Les pages officielles japonaises ont été examinées pour situer les récits. L
 | [08 · 黒と白の剣舞](https://www.swordart-online.net/aincrad/story/?id=ep08) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=08) | [Lac du 61ᵉ et carte du labyrinthe du 74ᵉ](../visuel/08.md). |
 | [09 · 青眼の悪魔](https://www.swordart-online.net/aincrad/story/?id=ep09) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=09) | [Voies suspendues du 74ᵉ, façades du 55ᵉ](../visuel/09.md). |
 | [10 · 紅の殺意](https://www.swordart-online.net/aincrad/story/?id=ep10) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=10) | [Plan de Collinia et défilé du 55ᵉ](../visuel/10.md). |
-| [11 · 朝露の少女](https://www.swordart-online.net/aincrad/story/?id=ep11) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=11) | 22ᵉ. Rondins, baies, lac, conifères. |
-| [12 · ユイの心](https://www.swordart-online.net/aincrad/story/?id=ep12) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=12) | 1ᵉʳ. Église et secteur souterrain du palais. |
-| [13 · 奈落の淵](https://www.swordart-online.net/aincrad/story/?id=ep13) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=13) | 22ᵉ puis fin de progression. Vues du lac aux images 1 à 5. |
-| [14 · 世界の終焉](https://www.swordart-online.net/aincrad/story/?id=ep14) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=14) | 75ᵉ et vue extérieure. Ne pas affecter la plate-forme d’observation au 100ᵉ. |
+| [11 · 朝露の少女](https://www.swordart-online.net/aincrad/story/?id=ep11) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=11) | [Balcon, passerelle et sous-bois du 22ᵉ](../visuel/11.md). |
+| [12 · ユイの心](https://www.swordart-online.net/aincrad/story/?id=ep12) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=12) | [Église, souterrain du palais et plafond du 22ᵉ](../visuel/12.md). |
+| [13 · 奈落の淵](https://www.swordart-online.net/aincrad/story/?id=ep13) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=13) | [Coral, Collinia et franchissement du seuil](../visuel/13.md). |
+| [14 · 世界の終焉](https://www.swordart-online.net/aincrad/story/?id=ep14) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=14) | [Salle du 75ᵉ, vue extérieure et palais du sommet](../visuel/14.md). |
 
 ## Références après le premier arc
 
