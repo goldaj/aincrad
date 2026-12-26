@@ -22,7 +22,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D14 · Un retour dans ALO ne prouve pas un paysage identique](#d14) | 19, 20, 24, 27 | Changement de monde |
 | [D15 · Où se trouve la maison du 22ᵉ ?](#d15) | 22 | Trois positions à distinguer |
 | [D16 · Lac unique ou réseau de lacs ?](#d16) | 22 | Descriptions compatibles |
-| [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Index contre index |
+| [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Cartouche japonais lu · écart avec un index |
 | [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
 | [D19 · La colline des Souvenirs est-elle au nord ?](#d19) | 47 | Traduction · japonais vérifié |
 | [D20 · Lindearth, Lindus, Rindaasu ou Lindarth ?](#d20) | 48 | Transcription · japonais vérifié |
@@ -44,6 +44,11 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D36 · D’où compter la marche vers la colline ?](#d36) | 19 | Point de départ approximatif |
 | [D37 · Sur quoi donne la fenêtre de l’auberge ?](#d37) | 20, 57 | Scènes distinctes |
 | [D38 · Les roues hydrauliques s’arrêtent-elles la nuit ?](#d38) | 48 | Son et heure de la scène |
+| [D39 · La chambre vue en souvenir appartient-elle au 11ᵉ ou au 12ᵉ ?](#d39) | 11, 12 | Souvenir et identification |
+| [D40 · Le 12 ou le 22 juin 2023 ?](#d40) | 27 | Datations distinctes |
+| [D41 · Pierre, panneaux lumineux ou cristaux ?](#d41) | 27 | Matériau et lumière selon le support |
+| [D42 · Conduit fermé ou quai à ciel ouvert ?](#d42) | 11 | Cadrages à rapprocher |
+| [D43 · Quel milieu entoure les localités ?](#d43) | 25 | Roman et adaptation ludique |
 
 ## D01
 
@@ -267,15 +272,15 @@ Au 6ᵉ, un marais existe déjà dans le roman. La similitude de milieu ne prouv
 
 **Récits de périodes différentes** · [8ᵉ](../etages/008.md)
 
-Les index de The Day After, tome 22, repère 120, parlent de déplacements sur branches ou ponts et d’eau au-dessous. Une lecture étend l’eau à tout le plateau.<br>
-[Index SAOP · 8](https://w.atwiki.jp/saop/pages/319.html) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [SAO 22 JP](https://www.kadokawa.co.jp/product/321904000061/)
+Le vol à travers une mangrove sans sol apparent se déroule dans le Nouvel Aincrad. Le rappel explicite du premier SAO concerne l’ascension qui permettait de toucher la dalle supérieure.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index SAOP · 8](https://w.atwiki.jp/saop/pages/319.html)
 
 La planche de Progressive 10 distingue une couronne extérieure, un lac annulaire et une terre intérieure aménagée. La notice japonaise confirme Friben.<br>
 [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Progressive 10 JP](https://www.kadokawa.co.jp/product/322603000284/)
 
 **Incidence sur la carte**
 
-Vérifier dans The Day After le cadre exact du souvenir et la portée du quantificateur. On ne peut pas imposer une inondation intégrale à la carte récente.
+Retenir la possibilité d’atteindre la dalle dans le premier SAO. Ne pas étendre le paysage observé en vol dans ALO à tout le plateau initial.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -337,17 +342,17 @@ Un bassin principal et des plans d’eau secondaires sont compatibles. Le texte 
 
 ### À quel étage se trouve 狼ヶ原 ?
 
-**Index contre index** · [28ᵉ](../etages/028.md) · [29ᵉ](../etages/029.md)
+**Cartouche japonais lu · écart avec un index** · [28ᵉ](../etages/028.md) · [29ᵉ](../etages/029.md)
 
-L’inventaire par épisodes attribue le site au 28ᵉ.<br>
-[Index animé](https://w.atwiki.jp/swordart-online/pages/28.html)
+À 06:26 de l’épisode 3, le cartouche du 16 mai 2023 donne 第28層・狼ヶ原. La piste anglaise donne également le 28ᵉ. L’index par épisodes concorde.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Index animé](https://w.atwiki.jp/swordart-online/pages/28.html)
 
-La page spécialisée du 29ᵉ attribue le même site au 29ᵉ. La galerie de la série ne suffit pas à lire le cartouche de la scène.<br>
+La page spécialisée du 29ᵉ attribue le même site au 29ᵉ. La galerie web ne permettait pas de vérifier le numéro.<br>
 [Index SAOP · 29](https://w.atwiki.jp/saop/pages/343.html) · [S1 · galerie 3](https://www.swordart-onlineusa.com/aincrad/story/?no=03) · [S1 JP · ép. 3](https://www.swordart-online.net/aincrad/story/?id=ep03)
 
 **Incidence sur la carte**
 
-Conserver une seule entrée candidate à deux rattachements. Attendre la lecture du cartouche japonais de l’épisode 3 avant de la noter comme lieu confirmé.
+Attribuer la plaine au 28ᵉ dans cette édition de l’animé. Ne rien reporter sur le 29ᵉ. Un décalage entre rez-de-chaussée et premier étage n’explique pas cet écart.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -726,5 +731,95 @@ Le récit du tome 8 décrit plusieurs roues le long des canaux et l’absence de
 **Incidence sur la carte**
 
 Retenir le réseau et distinguer l’activité des ateliers du mouvement de l’eau. Le silence des marteaux ne donne pas l’heure d’arrêt des roues.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D39
+
+### La chambre vue en souvenir appartient-elle au 11ᵉ ou au 12ᵉ ?
+
+**Souvenir et identification** · [11ᵉ](../etages/011.md) · [12ᵉ](../etages/012.md)
+
+Une première impression hésite entre les toits du 11ᵉ et ceux du 12ᵉ. La chambre a une fenêtre, un lit, un bureau et une lampe murale.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+Le dialogue identifie ensuite l’auberge fréquentée au 11ᵉ et l’arbre dehors. L’épisode 3 ouvre sur Taft au 11ᵉ. Le tome 2 ne numérote pas le conduit évoqué dans cet épisode.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Retenir l’auberge et son arbre au 11ᵉ. Garder la chambre vue en souvenir et le lien au conduit conditionnels. Aucun décor crédité au 12ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D40
+
+### Le 12 ou le 22 juin 2023 ?
+
+**Datations distinctes** · [27ᵉ](../etages/027.md)
+
+Le cartouche 第27層・迷宮区 à 11:29 de l’épisode 3 affiche le 12 juin 2023. La chronologie japonaise du site de la série donne également le 12.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+Dans The Day After, le témoignage anglais mentionne le 22 juin 2023 et une commémoration deux ans plus tard. Une chronologie secondaire japonaise distingue également les deux supports.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Chronologie SAOP](https://w.atwiki.jp/saop/pages/24.html)
+
+**Incidence sur la carte**
+
+Conserver les deux repères par support. L’image japonaise fixe le 12 pour l’animé. Contrôler le texte du roman japonais avant de conclure à une erreur de traduction.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D41
+
+### Pierre, panneaux lumineux ou cristaux ?
+
+**Matériau et lumière selon le support** · [27ᵉ](../etages/027.md)
+
+Le tome 22 décrit une salle aux blocs de grès irréguliers. Dans le fichier animé, le sol et les murs de la pièce apparaissent en plaques rectangulaires décalées, bleu vert avant de virer au rouge.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+Le tome 7 situe à l’extérieur du donjon du Nouvel Aincrad des cristaux bleus, une nuit permanente et une cité troglodytique aux lampes orange.<br>
+[SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [S2 JP · Mother’s Rosario 4](https://www.swordart-online.net/mothers/story/?id=ep21)
+
+**Incidence sur la carte**
+
+Distinguer appareillage et matériau. Un rendu lumineux ne suffit pas à identifier du verre ou à invalider le grès. L’alerte rouge ne constitue pas un éclairage permanent et les cristaux d’ALO restent à part.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D42
+
+### Conduit fermé ou quai à ciel ouvert ?
+
+**Cadrages à rapprocher** · [11ᵉ](../etages/011.md)
+
+Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’un conduit à l’écart de la rue principale.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Dans l’épisode 3, 07:55–09:44, un franchissement en maçonnerie, une galerie d’eau bordée d’un passage bas et des parois en losanges apparaissent. La sortie en demi-cercle n’est pas donnée par ces cadrages.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+**Incidence sur la carte**
+
+Retenir la possibilité de deux vues du même système. Ne pas transformer le bassin devant Taft, la galerie et la rue en un seul plan assuré.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D43
+
+### Quel milieu entoure les localités ?
+
+**Roman et adaptation ludique** · [25ᵉ](../etages/025.md)
+
+Le souvenir du 25ᵉ dans The Day Before insiste sur les détours, les fosses et des marais dangereux entre les zones habitées et la tour.<br>
+[SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+Le jeu Integral Factor comporte un lac de glace et une aurore. Ce sont des indices pour sa propre version.<br>
+[Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
+
+**Incidence sur la carte**
+
+Ne pas remplacer les marais par le lac glacé. Les parcourir séparément dans les guides de chaque version. Aucun raccord saisonnier n’est établi.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

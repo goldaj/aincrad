@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Concordance des dix fichiers](../lectures.md) · [Table des écarts](../divergences.md) · [Toutes les références en CSV](../../donnees/sources.csv)
 
-Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **642 identifiants** renvoient à dix témoins locaux et à **624 adresses web distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
+Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **648 identifiants** renvoient à dix témoins locaux et à **626 adresses web distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
 
 | Famille | Consultation réalisée | Ce qui reste à établir |
 |---|---|---|
@@ -28,7 +28,7 @@ Les [critères de séparation des mondes](../mondes.md) consignent aussi les pi�
 
 1. Rechercher la suite du passage du 47ᵉ sur le texte japonais, puis les passages du 55ᵉ et du 22ᵉ. Les points litigieux sont regroupés dans [D19](../divergences.md#d19), [D21](../divergences.md#d21) et [D03](../divergences.md#d03).
 2. Voir le [dossier du 6ᵉ](progressive-6.md). Vérifier les légendes d’origine des planches de Progressive et les mesures de la ville à énigmes aux tomes 5 et 6. Comparer les cartes des rééditions si elles divergent.
-3. Voir les [itinéraires du tome 8](sao-8.md). Retrouver dans leur contexte les indications de SAO 10 et 22, de Hopeful Chant et de Material Edition Remix. La [forteresse souterraine attribuée à un étage de la dizaine](https://w.atwiki.jp/saop/pages/452.html) n’a pas reçu de numéro précis arbitraire.
+3. Voir les [itinéraires du tome 8](sao-8.md) et les [retours au tome 22](sao-22.md). Retrouver dans leur contexte les indications de SAO 10, de Hopeful Chant et de Material Edition Remix. La [forteresse souterraine attribuée à un étage de la dizaine](https://w.atwiki.jp/saop/pages/452.html) n’a pas reçu de numéro précis arbitraire.
 4. Vérifier les plans et cartouches animés, en commençant par la plaine attribuée concurremment aux 28ᵉ et 29ᵉ. Les descriptions de galerie sont indépendantes d’un minutage.
 5. Pour les plateaux sans preuve spatiale propre au premier SAO, conserver la lacune tant qu’une publication ou un document visuel ne donne pas une attribution contrôlable.
 

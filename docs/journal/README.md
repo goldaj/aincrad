@@ -47,3 +47,18 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Distinguer les concordances, les apports proposés et les écarts par rapport aux références japonaises.
 
 - **Assistant** — Huit fiches recoupées avec les passages du tome 8 en anglais. Distinguer l’itinéraire nocturne du 19ᵉ, la montée du 56ᵉ et les villes du 57ᵉ et du 59ᵉ. Conserver les deux dates et les deux départs du retour à Marten. Écarter les ruelles d’Alne.
+
+- **Assistant** — Recouper le tome 22, le tome 2 et les états du château aux 8ᵉ, 11ᵉ, 25ᵉ et 27ᵉ.
+- **Utilisateur** — Après les recherches en cours, refaire une base à partir des épisodes mis à disposition. Retenir leur style et leur ambiance comme référence et définir un vocabulaire partagé pour l’extrapolation.
+- **Assistant** — Identifier 25 épisodes de la saison 1 au format MKV. Étudier localement les plans et cartouches, conserver les minutages et les constats rédigés. La priorité au japonais demeure et les variantes restent identifiées.
+
+- **Utilisateur** — Vérifier l’éventuel décalage de numérotation lié au rez-de-chaussée. La convention des sous-titres fournis est inconnue.
+- **Assistant** — Comparer systématiquement cartouche japonais et piste intégrée. Le fichier 3 porte des sous-titres anglais. Ses six numéros coïncident et le plan de 06:26 situe 狼ヶ原 au 28ᵉ.
+
+- **Utilisateur** — Prendre en compte après les épisodes un deuxième exemplaire de SAO_side_story_1.odt.
+- **Assistant** — Comparaison binaire positive avec le témoin S, déjà indexé. Le compter une fois et effectuer une nouvelle confrontation des descriptions et des plans après le relevé de la saison.
+
+- **Utilisateur** — Étendre la vérification au dossier complet des scans.
+- **Assistant** — Comparer directement les fichiers. Dix copies sont identiques aux témoins du premier dépôt. Trois PDF supplémentaires sont disponibles, le tome 1 en français V5 et les tomes 9 et 10 en anglais.
+
+- **Assistant** — Premier recoupement des plans de l’épisode 3 et des tomes 2, 7 et 22. Conserver les deux dates de juin au 27ᵉ, les deux ambiances de la salle et le numéro visible de la plaine du 28ᵉ. Distinguer les indices de la première version du château et ceux d’ALO.

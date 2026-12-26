@@ -2,7 +2,7 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
+[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
 
@@ -10,12 +10,12 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 
 | Couverture | Résultat dans cette version |
 |---|---|
-| 100 fiches | 32 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 68 avec 0 % dans cette grille. |
+| 100 fiches | 35 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 65 avec 0 % dans cette grille. |
 | 17 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [57ᵉ](etages/057.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 18 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 298 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
-| 24 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 38 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 316 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 29 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
+| 43 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -54,8 +54,8 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [011](etages/011.md) | Aucun | Une auberge et Taft sont signalées par les index. Le désert de grottes provient d’Integral Factor. | 0 % | 25 % | — |
-| [012](etages/012.md) | Aucun | Un rivage du soir et des navires apparaissent dans Integral Factor. Le paysage du roman reste indéterminé. | 0 % | 20 % | — |
+| [011](etages/011.md) | SAO · roman et animé | Une voie courbe longe un bassin et des façades éclairées sur deux niveaux. Le roman situe un arbre à côté de l’auberge. La scène du canal est probablement voisine. | 35 % | 60 % | [Plan](docs/cartes/011.md) · [Écarts](etages/011.md#points-à-arbitrer) |
+| [012](etages/012.md) | Aucun | Un rivage du soir et des navires apparaissent dans Integral Factor. Le paysage du roman reste indéterminé. | 0 % | 20 % | [Écarts](etages/012.md#points-à-arbitrer) |
 | [013](etages/013.md) | Aucun | Integral Factor propose une lande aux horizons lointains. Aucun relief précis du château initial n’a été confirmé. | 0 % | 20 % | — |
 | [014](etages/014.md) | Aucun | Un torrent encaissé sert de repère dans Integral Factor. Les rives du château initial restent inconnues. | 0 % | 20 % | — |
 | [015](etages/015.md) | Aucun | Aucun site repéré avec certitude. La mention d’un souterrain situé dans la dizaine ne fixe pas ce numéro. | 0 % | 20 % | — |
@@ -63,7 +63,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [017](etages/017.md) | Aucun | Le nom anglais d’une ancienne futaie est attesté dans Integral Factor. Le tracé reste à découvrir. | 0 % | 20 % | — |
 | [018](etages/018.md) | Aucun | Aucun lieu identifié de façon fiable pour ce numéro dans les documents examinés. | 0 % | 20 % | — |
 | [019](etages/019.md) | SAO · roman et animé | Des commerces entourent la place du portail. Une marche d’environ vingt minutes mène à une petite colline, à un arbre nu et à une stèle moussue. | 40 % | 65 % | [Plan](docs/cartes/019.md) · [Écarts](etages/019.md#points-à-arbitrer) |
-| [020](etages/020.md) | SAO · roman | Dans le quartier principal, une auberge domine une petite taverne sur une ruelle sinueuse. Un autre passage envisage un village et des champs. | 25 % | 50 % | [Plan](docs/cartes/020.md) · [Écarts](etages/020.md#points-à-arbitrer) |
+| [020](etages/020.md) | SAO · roman et animé | Une auberge domine une petite taverne dans une ruelle sinueuse. La forêt ひだまりの森 juxtapose des troncs pâles espacés et une trouée de terre ocre. | 45 % | 65 % | [Plan](docs/cartes/020.md) · [Écarts](etages/020.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)
 
@@ -75,11 +75,11 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [022](etages/022.md) | SAO | Un lac central entre Coral et le labyrinthe, d’autres lacs dans les bois, des prés et une maison à la lisière des conifères. | 75 % | 90 % | [Plan](docs/cartes/022.md) · [Écarts](etages/022.md#points-à-arbitrer) |
 | [023](etages/023.md) | Aucun | Des noms de quartier et de métiers sont associés à Habakicho dans Integral Factor. Leur affectation est encore fragile. | 0 % | 20 % | — |
 | [024](etages/024.md) | Aucun | Le nord du quartier principal est attesté dans le Nouvel Aincrad. Panareze et ses îlots y sont signalés. Le jeu propose une autre ville lacustre. | 0 % | 20 % | [Écarts](etages/024.md#points-à-arbitrer) |
-| [025](etages/025.md) | Aucun | Le palier est daté. Un centre urbain est signalé indirectement. Le lac de glace et l’aurore appartiennent au jeu. | 0 % | 25 % | — |
+| [025](etages/025.md) | SAO · roman | À la sortie de la ville principale, le réseau de passages se complique avant la localité suivante et la tour. Des fosses et des marais toxiques parsèment le terrain. | 35 % | 55 % | [Plan](docs/cartes/025.md) · [Écarts](etages/025.md#points-à-arbitrer) |
 | [026](etages/026.md) | Aucun | Un nom de chemin est disponible dans Integral Factor. Aucune description physique du SAO initial n’est vérifiée. | 0 % | 20 % | — |
-| [027](etages/027.md) | SAO · mention | Le labyrinthe est attesté dans SAO. La roche excavée est une piste. La nuit des descriptions d’ALO demande un contrôle distinct. | 5 % | 45 % | [Écarts](etages/027.md#points-à-arbitrer) |
-| [028](etages/028.md) | Aucun | Une source secondaire y place la plaine aux Loups de la série. Une autre la place au 29ᵉ. ALO confirme un passage en son temps. | 0 % | 25 % | [Écarts](etages/028.md#points-à-arbitrer) |
-| [029](etages/029.md) | Aucun | Le terrain herbeux et rocheux est aussi attribué au 29ᵉ. Une visite du 29ᵉ dans ALO ne résout pas la question. | 0 % | 25 % | [Écarts](etages/029.md#points-à-arbitrer) |
+| [027](etages/027.md) | SAO · roman et animé | Le relief rocheux est creusé de villes et de donjons. Une salle de grès est évoquée dans le roman. L’animé montre un couloir cyan dont la lumière vire au rouge dans la salle. | 45 % | 70 % | [Plan](docs/cartes/027.md) · [Écarts](etages/027.md#points-à-arbitrer) |
+| [028](etages/028.md) | SAO · animé | Une pente d’herbe parsemée de blocs et de murs en ruine descend vers une étendue d’eau et des lumières lointaines. Des formes effilées se détachent à l’horizon. | 40 % | 65 % | [Plan](docs/cartes/028.md) · [Écarts](etages/028.md#points-à-arbitrer) |
+| [029](etages/029.md) | Aucun | Un index attribuait la plaine aux Loups à ce numéro. L’image japonaise indique le 28ᵉ. Aucun paysage propre au 29ᵉ initial n’est confirmé ici. | 0 % | 20 % | [Écarts](etages/029.md#points-à-arbitrer) |
 | [030](etages/030.md) | Aucun | Le 30ᵉ clôt le groupe d’étages ouverts dans ALO à cette date. Son milieu d’origine manque. | 0 % | 20 % | — |
 
 [Sommaire](#les-cent-étages)
@@ -113,7 +113,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [046](etages/046.md) | SAO | Le passage se resserre, les torches éclairent peu et le sol gèle à la fin de décembre. | 25 % | 55 % | — |
 | [047](etages/047.md) | SAO | Parterres autour de la place, arche fleurie, collines, pont sur le ruisseau et montée vers la colline des Souvenirs au sud selon le japonais. | 60 % | 85 % | [Plan](docs/cartes/047.md) · [Écarts](etages/047.md#points-à-arbitrer) |
 | [048](etages/048.md) | SAO | Des canaux et des roues hydrauliques sillonnent la ville. Une rue dallée et plantée suit la forge. Une enceinte courbe ferme le secteur sud. | 50 % | 80 % | [Plan](docs/cartes/048.md) · [Écarts](etages/048.md#points-à-arbitrer) |
-| [049](etages/049.md) | SAO | Rue principale, hôtel et place de transfert à horloge. La scène de décembre ne suffit pas à fixer la saison annuelle. | 15 % | 45 % | [Écarts](etages/049.md#points-à-arbitrer) |
+| [049](etages/049.md) | SAO · roman et animé | Une rue principale et un hôtel desservent la place à horloge. À Noël, la neige couvre les toitures du marché. Des guirlandes rayonnent autour d’un arbre illuminé. | 40 % | 65 % | [Plan](docs/cartes/049.md) · [Écarts](etages/049.md#points-à-arbitrer) |
 | [050](etages/050.md) | SAO | Un portail métallique de cinq mètres donne sur une place circulaire. Quatre grandes rues se ramifient dans un quartier marchand serré. | 40 % | 75 % | [Plan](docs/cartes/050.md) |
 
 [Sommaire](#les-cent-étages)

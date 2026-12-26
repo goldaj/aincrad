@@ -61,3 +61,9 @@ Le premier tri donnait 31 étages avec un indice spatial possible. Le contrôle 
 Le feuillet et le récit de Progressive 6 en anglais permettent de distinguer les cinq secteurs du 6ᵉ, les routes, les crêtes et une traversée exceptionnelle. Sa note passe de 15 / 45 à 70 / 80. La vérification des légendes japonaises demeure ouverte.
 
 La lecture des deux récits du tome 8 en anglais permet d’inscrire le 19ᵉ à 40 / 65 et le 56ᵉ à 30 / 60. Pour le 20ᵉ, la ruelle vaut un repérage local à 25 / 50. La ville aux canaux du 48ᵉ atteint 50 / 80. Les séquences de Marten au 57ᵉ et de Danac au 59ᵉ donnent respectivement 55 / 75 et 35 / 65. L’ordre de lecture est toujours connaissance puis confiance. Les lieux identifiés dans le roman ne permettent pas d’étendre un décor local à tout le plateau.
+
+La saison 1 et le tome 22 ouvrent les fiches du 11ᵉ à 35 / 60, du 25ᵉ à 35 / 55 et du 28ᵉ à 40 / 65. L’image confirme la localité, le couvert ou l’atmosphère au 20ᵉ (45 / 65), au 27ᵉ (45 / 70) et au 49ᵉ (40 / 65). Le 29ᵉ revient à 0 / 20 après la lecture du cartouche qui situe la plaine au 28ᵉ. Le 8ᵉ et le 24ᵉ conservent leurs notes, car la mangrove observée en vol et les ponts flottants de Panareze relèvent du Nouvel Aincrad.
+
+### Compter les niveaux
+
+Un **plateau** porte le numéro japonais donné par le récit ou la mention 第…層. Le 1ᵉʳ plateau est la base du château et le 100ᵉ son sommet. Pour un **immeuble**, la numérotation japonaise 1階, 2階 peut se rendre en français par rez-de-chaussée, premier étage. En cas de doute, décrire la relation spatiale, par exemple la fenêtre au-dessus de l’entrée. Lire la piste de chaque fichier et comparer les cartouches. Ne jamais soustraire une unité à tous les numéros du château.

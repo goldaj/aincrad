@@ -18,3 +18,7 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 - Faire le dépouillement en arrière-plan sans contrôler le bureau, le clavier, la souris, les fenêtres ni les onglets de l’utilisateur. Publier les lots documentaires vérifiés sur GitHub au fil de l’avancement.
 
 - Après le dépouillement des originaux, exploiter les cartes de fans pour compléter les lacunes. Créditer la carte et son auteur quand il est identifiable. Confronter les propositions aux sources originales, maintenir la priorité japonaise et expliciter les désaccords. Distinguer la couverture des sources de celle des propositions.
+
+- L’animé de 2012 fourni sert de référence pour le langage visuel et les ambiances. Relever les minutages et le contexte des plans. Distinguer ce que montre l’image de toute extrapolation et de tout autre monde. La priorité au document japonais et la présentation des écarts restent applicables.
+
+- Distinguer les plateaux du château et les niveaux d’un bâtiment. Lire le numéro à l’image en japonais puis comparer la traduction de chaque édition. Aucune conversion automatique entre les deux numérotations.

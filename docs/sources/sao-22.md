@@ -1,0 +1,41 @@
+# SAO 22 · Décrire le lieu évoqué, pas seulement le lieu de la scène
+
+[Corpus](README.md) · [Distinguer les mondes](../mondes.md) · [Cartouches de l’épisode 3](../visuel/03.md) · [Écarts](../divergences.md)
+
+Deux pièges symétriques traversent *Kiss and Fly*. Dans **The Day Before**, une conversation au 22ᵉ décrit le 25ᵉ. Dans **The Day After**, un vol en ALO rappelle des éléments du premier SAO. On peut retenir un souvenir explicite sans transférer l’ensemble du décor qui l’entoure.
+
+## État des sources
+
+- [SAO 22 chez KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/) et [livret de la saison 2](https://www.swordart-online.net//bddvd/?id=5496). Les notices situent les récits dans l’histoire éditoriale.
+- [The Day Before, section 1](https://dengekibunko.jp/trial/sao10th/01.html) et [section 5](https://dengekibunko.jp/trial/sao10th/05.html). Les extraits japonais ont été lus dans les résultats indexés de la publication anniversaire. Les adresses historiques peuvent aujourd’hui renvoyer à l’accueil de la collection. Les autres repères figurent sur la [fiche 22](../../etages/022.md).
+- [SAO 22 en anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) et [SAO 7 en anglais](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel). Les identifiants EN22A, EN22B et EN7M correspondent à des passages narratifs anglais indexés, localisés par scène. Les liens renvoient à la bibliographie. La fidélité de la transcription à l’édition imprimée et les mesures de l’original japonais restent à contrôler. La description de Panareze provient d’une transcription sans indication de tirage.
+- [Tome 2 fourni, témoins T2 et F2](../lectures.md) et [épisode 3 de la saison 1](../visuel/03.md). Les paragraphes, les pages et les plans sont distingués des pièces consultées via index.
+
+## The Day Before
+
+### Une clairière, puis la mémoire d’un autre étage
+
+Le [22ᵉ](../cartes/022.md) est le lieu de recherche du chalet. La section 1 japonaise décrit l’accès depuis le bord d’un lac. Dans la section 5, l’entrecroisement des branches masque ce qui vole au-dessus de la forêt. Le grand sugi, un conifère japonais, devient un repère de position. Les deux à trois minutes de traversée se rapportent à cette séquence particulière.
+
+Au début du récit, le regard se porte vers la dalle supérieure. L’évocation du premier grand palier situe le [25ᵉ](../cartes/025.md) trois étages plus haut. La sortie de la ville principale, la difficulté à rejoindre l’agglomération suivante, les fosses et les marais donnent un milieu fragmenté. Les dimensions du plateau ne sont pas livrées par cet épisode. Le texte ne fait pas du chalet du 22ᵉ un voisin de ces marais.
+
+### La forteresse sans numéro assuré
+
+Dans la discussion sur la possibilité d’un sous-sol, le témoin anglais décrit une immense citadelle humide, à l’intérieur d’une montagne. La formule anglaise sur la douzaine de niveaux est équivoque à la traduction. Elle peut évoquer les étages du bâtiment. [L’index des lecteurs](https://w.atwiki.jp/saop/pages/452.html) propose un plateau dans la dizaine. Il faut relire cette phrase en japonais avant d’en tirer une affectation. Aucun des plateaux 10 à 19 ne reçoit ce château par défaut.
+
+## The Day After
+
+| Endroit | Ce qui se voit dans le présent de la scène | Ce que le récit rappelle du SAO initial |
+|---|---|---|
+| [8](../../etages/008.md) | Vol dans une mangrove si dense qu’on ne passe pas au-dessus de la canopée. | L’escalade des arbres permettait déjà de toucher le dessous du 9ᵉ. La phrase ne décrit pas l’intégralité du sol. |
+| [11](../cartes/011.md) | Une impression visuelle hésite entre le 11ᵉ et le 12ᵉ. | La conversation identifie l’auberge du 11ᵉ et son arbre. Le [Renne](../lectures.md) ajoute une bouche de conduit. La continuité spatiale reste à vérifier. |
+| [27](../cartes/027.md) | Le vol longe la paroi extérieure. Le regard vers le 27ᵉ n’équivaut pas à une visite intérieure de cette version. | Les exploitations minérales, les montagnes excavées et une salle cachée au parement de grès sont attribuées à l’époque de SAO. |
+
+Le [cartouche de l’épisode 3](../visuel/03.md) et la [chronologie japonaise](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) indiquent le 12 juin 2023. Le passage anglais du récit mentionne le 22 juin 2023, deux ans avant l’anniversaire évoqué. Une [chronologie de lecteurs](https://w.atwiki.jp/saop/pages/24.html) relève elle aussi les deux dates. La comparaison porte sur deux supports et deux langues. Attribuer l’écart au seul traducteur serait prématuré.
+
+## SAO 7 · Contrôle par contraste avec Mother’s Rosario
+
+- Au [24ᵉ](../../etages/024.md), le chapitre 3 décrit un lac, une ville insulaire artificielle et des ponts flottants. Depuis la rive sud d’un îlot au nord de Panareze, on regarde la ville de l’autre côté de l’eau. L’arbre est au centre de cet îlot. Le texte rapproche le paysage du 61ᵉ d’autrefois. Cette ressemblance n’établit pas le tracé du 24ᵉ d’origine.
+- Au [27ᵉ](../../etages/027.md), la descente dans une vallée circulaire révèle une ville creusée dans la roche. Les ouvertures étroites du plateau expliquent l’obscurité, les cristaux hexagonaux la lumière bleue, les lampes le contraste orange. Seul le motif de la roche excavée est ici recoupé pour le premier SAO par le souvenir du tome 22.
+
+Les deux autres récits du recueil, *Rainbow Bridge* et *Sisters’ Prayer*, restent à dépouiller pour d’éventuels renvois explicites. Leur appartenance au même livre ne situe pas leurs scènes dans le château initial.

@@ -10,7 +10,7 @@ Les pages officielles japonaises ont été examinées pour situer les récits. L
 |---|---|---|
 | [01 · 剣の世界](https://www.swordart-online.net/aincrad/story/?id=ep01) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=01) | 1ᵉʳ. Ruelle étroite, arcades et place. Le motif d’annonce est temporaire. |
 | [02 · ビーター](https://www.swordart-online.net/aincrad/story/?id=ep02) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=02) | 1ᵉʳ. Lieux de rassemblement de Tolbana, gradins et fontaine. |
-| [03 · 赤鼻のトナカイ](https://www.swordart-online.net/aincrad/story/?id=ep03) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=03) | Noël et parcours du groupe. Attribution de la plaine à vérifier, voir [D17](../divergences.md#d17). |
+| [03 · 赤鼻のトナカイ](https://www.swordart-online.net/aincrad/story/?id=ep03) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=03) | Six cartouches [vérifiés](../visuel/03.md). Plaine au 28ᵉ, voir [D17](../divergences.md#d17). |
 | [04 · 黒の剣士](https://www.swordart-online.net/aincrad/story/?id=ep04) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=04) | 35ᵉ et 47ᵉ. Canopée, clairière et variations de lumière. Le cap vient du texte. |
 | [05 · 圏内事件](https://www.swordart-online.net/aincrad/story/?id=ep05) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=05) | Front au 59ᵉ. Séparer les retours au 56ᵉ et l’incident au 57ᵉ. |
 | [06 · 幻の復讐者](https://www.swordart-online.net/aincrad/story/?id=ep06) | [6 images](https://www.swordart-onlineusa.com/aincrad/story/?no=06) | Toitures de fin de jour, puis arbre et brume. Le tome 8 situe la colline au 19ᵉ. Voir le [trajet](sao-8.md). |
