@@ -164,6 +164,13 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D163 · Sept ponts au-dessus d’Urbus ?](#d163) | 2 | Deux descriptions d’une même mesa |
 | [D164 · Quarante ou cinquante mètres au-dessus de la ville ?](#d164) | 2 | Niveaux de départ différents |
 | [D165 · Un livret écrit par Kawahara décrit-il nécessairement le même plan ?](#d165) | 1, 2, 5 | Périmètre des œuvres |
+| [D166 · Un kilomètre de diamètre pour quel tracé ?](#d166) | 1 | Forme de l’enceinte dans deux œuvres |
+| [D167 · Où se trouve le palais par rapport au beffroi ?](#d167) | 1 | Vue du roman et repères du jeu |
+| [D168 · Quelle rive donner à Tolbana ?](#d168) | 1 | Plan et importance de l’eau selon le support |
+| [D169 · De quel côté d’Urbus apparaît Marome dans Echoes ?](#d169) | 2 | Lecture de la carte et commentaire anglais |
+| [D170 · De quel côté de la porte se trouve le puits de Marome ?](#d170) | 2 | Écart interne aux guides du jeu |
+| [D171 · La galerie d’Urbus donne-t-elle accès à un canal ou à un cœur de pierre ?](#d171) | 2 | Motifs souterrains de trois supports |
+| [D172 · La barrière du jeu donne-t-elle une taille à la base du château ?](#d172) | 1, 2 | Grandeurs de nature différente |
 
 ## D01
 
@@ -2970,6 +2977,132 @@ Les livrets japonais d’Aria et Scherzo accompagnent les films. Leurs scènes o
 **Incidence sur la carte**
 
 Ne pas compter les détails propres aux livrets dans les notes du premier SAO. Les conserver dans les comparaisons. L’erratum officiel corrige le nom dans son propre texte et ne fait pas du film un substitut à la série principale.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D166
+
+### Un kilomètre de diamètre pour quel tracé ?
+
+**Forme de l’enceinte dans deux œuvres** · [1ᵉʳ](../etages/001.md)
+
+Le japonais d’Aria parle d’une enceinte en demi-cercle. En assimilant le secteur à un demi-disque, 1 km de diamètre donnerait 0,393 km². La superficie urbaine du premier roman est une question distincte, D67.<br>
+[Aria JP · 3](sources/dengeki.md#exp3) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+La notice de la Cité dans Echoes, rapportée en japonais par le wiki, décrit une enceinte circulaire du même diamètre. Un disque complet donnerait 0,785 km². Le plan du guide distingue la zone parcourue, le pourtour et les espaces latéraux.<br>
+[Echoes · Cité · axe principal · K007](https://eoa.saogamefans.com/ja/entries/worldview-3003) · [Echoes · Kamigame · Cité](https://kamigame.jp/sao-eoa/page/429216629532974466.html) · [Echoes · Le guide complet](https://dengekionline.com/article/202609/89447) · [eoa2](https://dengekionline.com/article/202605/75451)
+
+**Incidence sur la carte**
+
+La valeur commune de 1 km ne prouve pas une forme commune. Même le disque entier ferait seulement 1 % d’un plateau de 10 km de diamètre. Conserver la priorité à SAO 1. Pour ce roman la valeur provisoire de 20 % reste à vérifier dans le japonais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D167
+
+### Où se trouve le palais par rapport au beffroi ?
+
+**Vue du roman et repères du jeu** · [1ᵉʳ](../etages/001.md)
+
+Depuis la place du premier roman japonais le palais se voit au nord. Le second roman distingue les souterrains de la ville et le passage sous le palais. Voir D140.<br>
+[SAO 1 JP · 3.2](sources/dengeki.md#ex32) · [SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+Dans Echoes, le plan de Kamigame marque le pont et le poste au nord, le beffroi au milieu et la porte intérieure associée au palais à l’extrémité sud. Du côté du poste s’ouvre le parcours extérieur vers la plaine.<br>
+[Echoes · Kamigame · Cité](https://kamigame.jp/sao-eoa/page/429216629532974466.html) · [Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html) · [Echoes · Le guide complet](https://dengekionline.com/article/202609/89447) · [Echoes · Cité · axe principal · K011](https://eoa.saogamefans.com/ja/entries/worldview-3004) · [Echoes · Cité · axe principal · K009](https://eoa.saogamefans.com/ja/entries/worldview-4040)
+
+**Incidence sur la carte**
+
+Écart d’orientation probable entre les deux représentations. Le point 8 du plan urbain est un endroit où lire une notice dans le palais. Sa position ne suffit ni à dessiner tout le bâtiment ni à inverser la ville du livre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D168
+
+### Quelle rive donner à Tolbana ?
+
+**Plan et importance de l’eau selon le support** · [1ᵉʳ](../etages/001.md)
+
+L’étape de la traduction du septième jour met en avant une terrasse entre deux vallées, un pont suspendu et les moulins. Aria donne notamment une place à fontaine. L’animé montre un amphithéâtre en plein air.<br>
+[七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Aria JP · 3](sources/dengeki.md#exp3) · [Aria JP · 5](sources/dengeki.md#exp5) · [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
+
+La Tolbana d’Echoes borde le lac Barna. Le ponton est au sud, les barques au sud-est et le théâtre en bordure ouest. Le texte du jeu donne un rôle important à la construction navale.<br>
+[Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html) · [Echoes · Tolbana · entrée et lac · K043](https://eoa.saogamefans.com/ja/entries/worldview-1103) · [Echoes · Tolbana · entrée et lac · K045](https://eoa.saogamefans.com/ja/entries/worldview-4022) · [Echoes · Tolbana · théâtre et arrière-cours · K048](https://eoa.saogamefans.com/ja/entries/worldview-4023) · [Echoes · Tolbana · théâtre et arrière-cours · K049](https://eoa.saogamefans.com/ja/entries/worldview-4027)
+
+**Incidence sur la carte**
+
+Le théâtre est un bon point de comparaison visuelle. Un même théâtre ne suffit pas à reporter le rivage et les quais du jeu sur les plans du roman. Aucun de ces textes n’établit l’absence de lac dans toutes les autres versions.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D169
+
+### De quel côté d’Urbus apparaît Marome dans Echoes ?
+
+**Lecture de la carte et commentaire anglais** · [2ᵉ](../etages/002.md)
+
+Sur la vue générale du guide japonais, la zone 26 est à droite de la zone 6. Les secteurs nord et est du désert bordent l’approche de Marome. Le parcours de sortie vers la route de l’arbre de pierre se développe au-dessus de la ville sur ces plans.<br>
+[Echoes · Le guide complet](https://dengekionline.com/article/202609/89447) · [Echoes · Kamigame · désert](https://kamigame.jp/sao-eoa/page/430529418163688078.html) · [Echoes · Kamigame · Marome](https://kamigame.jp/sao-eoa/page/430537051411082676.html) · [Echoes · Gamecap · itinéraires](https://gamecap.jp/eoasao/quest.html)
+
+Le guide anglais The Games Wiki évoque une arrivée par les sables de l’ouest depuis la ville principale. Une indication d’itinéraire ne donne pas nécessairement l’azimut à vol d’oiseau.<br>
+[Echoes · Urbus et Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/floor-2-urbus) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+
+**Incidence sur la carte**
+
+Privilégier la relation graphique du guide japonais dans cette version. Ni le léger décalage vertical entre les repères ni leur écart imprimé ne valident les 3 km au sud-est décrits dans la traduction de Rondo.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D170
+
+### De quel côté de la porte se trouve le puits de Marome ?
+
+**Écart interne aux guides du jeu** · [2ᵉ](../etages/002.md)
+
+Les légendes japonaises de Kamigame et de Gamecap désignent le sud-est. La notice sur le puits explique la distribution de l’eau, sans fixer de point cardinal.<br>
+[Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html) · [Echoes · Gamecap · puits](https://gamecap.jp/eoasao/sekaikan.html) · [Echoes · Marome · arrière des îlots · K102](https://eoa.saogamefans.com/ja/entries/worldview-3012)
+
+La vue du puits et son repère vont de pair. Le repère est à gauche de l’axe de la porte sur le plan d’intérieur en regard. La carte aux sept repères place également le point 7 à gauche de l’axe. L’accès extérieur à Marome est dessiné sur un autre côté de la silhouette.<br>
+[Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html) · [Echoes · Kamigame · Marome](https://kamigame.jp/sao-eoa/page/430537051411082676.html) · [Echoes · Kamigame · désert](https://kamigame.jp/sao-eoa/page/430529418163688078.html)
+
+**Incidence sur la carte**
+
+Retenir la relation locale, à gauche pour un lecteur qui regarde le plan porte en bas. L’alignement des cartes intérieure et extérieure n’est pas garanti. Les légendes semblables ne permettent pas de fixer le nord géographique du quartier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D171
+
+### La galerie d’Urbus donne-t-elle accès à un canal ou à un cœur de pierre ?
+
+**Motifs souterrains de trois supports** · [2ᵉ](../etages/002.md)
+
+L’interlude d’Aria donne l’arche de la place et la circulation au-dessus des rues. Le livret Curable Pain situe un passage accessible par une maison et une échelle dans la paroi.<br>
+[G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067)
+
+Dans Echoes, la ville est liée à une source et le relevé d’un canal est à l’extrémité gauche du plan. La tradition rapportée sous le grand portail place une pierre dans le sous-sol, sans tracer aucun accès.<br>
+[Echoes · Urbus · équipements · K077](https://eoa.saogamefans.com/ja/entries/worldview-4013) · [Echoes · Urbus · équipements · K067](https://eoa.saogamefans.com/ja/entries/worldview-4021) · [Echoes · Urbus · enveloppe et maisons · K069](https://eoa.saogamefans.com/ja/entries/worldview-3010) · [Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html)
+
+**Incidence sur la carte**
+
+Le relief creusé d’environ 300 m est le seul rapprochement métrique retenu ici. Ne raccorder ni la galerie du livret, ni la prise d’eau, ni la structure sous la borne sur cette seule base.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D172
+
+### La barrière du jeu donne-t-elle une taille à la base du château ?
+
+**Grandeurs de nature différente** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+Les sources littéraires distinguent le diamètre du premier plateau, environ 10 km, et le dégagement vertical de l’ordre de 100 m. Le prologue japonais décrit la pierre et l’acier.<br>
+[SAO 1 JP · prologue](sources/dengeki.md#ex1) · [SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [Aria JP · 3](sources/dengeki.md#exp3) · [F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
+
+Une notice d’Echoes relative à la paroi extérieure évoque une protection qui s’étend sur quarante kilomètres et une matière d’aspect métallique. Une autre explique l’origine des îlots suspendus. Ces éléments appartiennent au récit interne du jeu.<br>
+[Echoes · Route de Maian et pourtour · K058](https://eoa.saogamefans.com/ja/entries/worldview-1122) · [Echoes · Plaine du départ · K012](https://eoa.saogamefans.com/ja/entries/worldview-1126) · [Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html)
+
+**Incidence sur la carte**
+
+Ne pas appliquer de facteur quatre au diamètre de la base ni matérialiser un deuxième rempart solide. La portée d’une limite extérieure et la dimension du support habitable sont deux données indépendantes.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

@@ -6,6 +6,8 @@ Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’
 
 ## Echoes of Aincrad
 
+[Plans des deux plateaux, traversées et divergences](echoes.md) · [177 repères croisés par secteur](echoes-reperes.md).
+
 - [World](https://eoa.sao-game.jp/world/) · [Tutoriel des cartes](https://eoa.sao-game.jp/how_to/) · [Guide anglais](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-guide-aincrad) · [Présentation](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-everything-you-need-know). Les vues officielles distinguent les deux premiers plateaux, les donjons et le contenu additionnel.
 - [Entretien des développeurs](https://dengekionline.com/article/202603/66509) · [Questions sur les décors](https://dengekionline.com/article/202605/75451) · [Prise en main](https://news.denfaminicogamer.jp/kikakuthetower/260306o/2). Une superficie différente est admise. La végétation et les zones humides du premier niveau contrastent avec la roche et le sable du deuxième. Le système de parcours par secteurs ne donne pas une échelle du roman.
 

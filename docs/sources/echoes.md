@@ -1,0 +1,70 @@
+# Echoes of Aincrad · lire les deux plateaux du jeu
+
+[Catalogue](README.md) · [Jeux](jeux.md) · [37 ensembles paysagers](echoes-reperes.md) · [177 repères en CSV](../../donnees/echoes.csv) · [Premier plateau](../../etages/001.md) · [Deuxième plateau](../../etages/002.md)
+
+**Aucune dimension de cet ensemble ne modifie les notes du premier SAO.** Le [témoignage de l’équipe](https://dengekionline.com/article/202605/75451) confirme que la superficie diffère des œuvres de départ. Le [premier entretien](https://dengekionline.com/article/202603/66509) situe aussi les libertés prises avec le récit. On peut comparer des lieux portant le même nom. Il faut une vérification indépendante pour reprendre leurs distances ou leur orientation.
+
+## Ce qui a été consulté
+
+| Document | Lecture effectuée | Limite |
+|---|---|---|
+| [Bandai Namco, WORLD](https://eoa.sao-game.jp/world/) et [tutoriel](https://eoa.sao-game.jp/how_to/) | Douze vues légendées de territoires, donjons et extension. Les cartes se découvrent par secteurs. | Vues promotionnelles susceptibles d’évoluer. Le cercle du menu appartient à l’interface. |
+| [Guide japonais présenté par Dengeki Online](https://dengekionline.com/article/202609/89447) | Lecture directe des doubles pages **104–105** et **110–111**. Vue d’ensemble, index, début du terrain et brèche d’accès. | Deux extraits des 272 pages. Version 1.0.6 et images Steam. La grille d’indexation ne donne pas une échelle en mètres. |
+| [Kamigame, 世界観](https://kamigame.jp/sao-eoa/page/429514389213682031.html) | 177 paires carte et vue locale examinées en vignettes, puis lecture agrandie et recoupements sur les cas litigieux. | Le cadre signale où trouver l’information. L’objet décrit peut être distant, enterré, invisible ou relever d’une tradition rapportée. |
+| [SAO Game Fans, index japonais](https://eoa.saogamefans.com/ja/entries?category=worldview) | 177 notices rapprochées par titre et lieu, depuis les huit pages de la rubrique. [Détail](echoes-reperes.md) et [correspondances](../../donnees/echoes.csv). | Transcriptions secondaires, sans vérification directe dans les fichiers du jeu. Les références EO désignent les notices de ce site. |
+| [Gamecap, points](https://gamecap.jp/eoasao/sekaikan.html) et [itinéraires](https://gamecap.jp/eoasao/quest.html) | Contrôles sur la Cité, les liaisons du deuxième plateau et le puits. | Les formulations très proches de Kamigame peuvent provenir d’un même relevé. |
+
+La numérotation jaune du guide repart à 1 à chaque étage, avec 65 entrées de terrain pour le premier et 44 pour le second. Le tableau des donjons a ses propres numéros. Dans le CSV, **K001 à K177** désignent uniquement les positions dans le relevé illustré. Les codes **G01 à G37** regroupent les observations par secteur ou par thème pour les comparer. Quatre associations de titres sont à contrôler.
+
+## Premier plateau · lecture du plan
+
+Les pages 104 et 110 montrent au bas du dessin une zone urbaine large avec un axe central. L’extrait détaillé montre une voie qui se poursuit vers le haut, coupe la plaine puis se divise. Vers la droite, le bord de la colline se rapproche du chemin de Maian. L’encadré de la page 111 précise que les tronçons ne se raccordent pas directement. Une ouverture dans la roche permet de remonter vers le nord-est. La [planche des onze points de ville et des routes](https://kamigame.jp/sao-eoa/page/429216629532974466.html) donne un deuxième cadrage.
+
+```mermaid
+flowchart BT
+  P["Porte du palais · point 8"] --- B["Beffroi · 9"]
+  B --- T["Tête de pont · 6"]
+  T --> G["Poste nord · 7"]
+  G --> D["Plaine du départ"]
+  D --> F["Coupure dans la roche"]
+  F --> M["Route de Maian · nord-est"]
+  D -.- H["Colline à l’est"]
+```
+
+Les traits simples donnent un ordre sur le plan. Les flèches suivent le parcours étudié vers l’extérieur. Le pointillé indique un voisinage. La largeur et la pente des chemins restent indéterminées.
+
+- **Cité.** Sur le plan urbain, le palais est repéré en bas et le pont tout en haut. La légende localise le poste et le pont au nord. Le plan du guide englobe davantage de terrain sur les côtés. Cela ne transforme pas le secteur parcouru en contour de l’enceinte. Voir [le tracé circulaire du jeu et celui d’Aria](../divergences.md#d166), [la porte du palais](../divergences.md#d167) et [le texte de SAO 1](cite-depart.md).
+- **Horunka.** À l’échelle de la rue, on passe du tablier de bois à des cours aux sols peu nivelés. La rampe surélevée isole le stockage du sol humide. C’est une solution matérielle intéressante dans le jeu. Le [chemin des récits](premiers-jours.md) en précise séparément la situation dans le premier SAO.
+- **Marais et ville lacustre.** Le guide distingue les cinq secteurs du grand marais et la route du lac. Les notices K043–K051 associent Tolbana à des installations de pêche. L’hémicycle est à l’ouest. Depuis l’extrémité du ponton au sud, l’eau occupe le premier plan, avec une falaise claire en fond. Le lac Barna du jeu n’est pas à confondre avec toutes les eaux visibles depuis la Cité. Voir [D168](../divergences.md#d168).
+- **Deux hauteurs distinctes.** Le mont du labyrinthe et le mont sacré possèdent chacun une montée et des noms de parcours propres. Le pont brisé de la route en spirale ne peut donc pas servir à compléter la montée vers le labyrinthe sans pièce supplémentaire.
+
+## Deuxième plateau · relations vérifiables
+
+Dans la table p. 105, les repères **6, 26 et 34** sont respectivement Urbus, Marome et Taran. La silhouette des zones dessinées et les tronçons colorés n’expliquent pas ce qui existe dans tous les espaces laissés blancs.
+
+```mermaid
+flowchart LR
+  A["Terrains arides"] --> R["Route de Lubas"] --> U["Urbus · 6"]
+  N["Désert des Anciens · nord"] --> M["Marome · 26"]
+  M --> S["Route de l’arbre de pierre"]
+  M --> E["Désert des Anciens · est"]
+  C["Désert central"] --> V["Rasta · voie en lacets"]
+  V --> O["Désert voisin"] --> T["Taran · 34"]
+```
+
+Ce schéma regroupe trois séquences. Une flèche résume le sens d’un parcours et peut inclure plusieurs étapes. Les extraits ne suffisent pas à dessiner une liaison directe entre les trois villes.
+
+| Sujet | Ce que montre le relevé | Précaution |
+|---|---|---|
+| [Urbus](https://kamigame.jp/sao-eoa/page/430355172162536810.html) | Vers l’extérieur, la voie traverse le relief. Dans la ville, le terminal est dans une salle haute. Le [texte japonais du portail](https://eoa.saogamefans.com/ja/entries/worldview-4021) rapporte un cœur de pierre sous la borne. | Les ruelles et la circulation verticale des [livrets](livrets-progressive.md) ont une autre provenance. Aucun passage du texte ne relie la galerie à cette pierre. [D171](../divergences.md#d171). |
+| [Arrivée à Marome](https://kamigame.jp/sao-eoa/page/430529418163688078.html) | Le tracé part du secteur nord du désert et rejoint une petite emprise à l’est de l’accès local. Depuis les abords de la ville, une branche dessert l’est du désert. | Un [guide anglais](https://thegameswiki.com/echoes-of-aincrad/wiki/floor-2-urbus) parle des sables occidentaux. Le guide japonais situe le repère 26 à droite du 6. [D169](../divergences.md#d169). |
+| [Intérieur de Marome](https://kamigame.jp/sao-eoa/page/430537051411082676.html) | À l’intérieur, la grande porte occupe le bas du dessin. L’arrière des maisons est parcouru de passages. Le puits couvert est à gauche de l’axe de cette porte. | Le plan extérieur et le plan intérieur n’attribuent pas le même côté à l’accès dessiné. Les deux légendes « sud-est » sont conservées. [D170](../divergences.md#d170). |
+| [Accès à Taran](https://kamigame.jp/sao-eoa/page/430551652286651026.html) | Le chemin fait un crochet par une voie sinueuse du grand canyon, puis suit une bande étroite de terrain jusqu’au secteur désertique. | Les courbes décrivent un trajet. Elles ne mesurent ni la hauteur du canyon ni la distance au labyrinthe dans le livre. |
+
+## Détails de surface propres au jeu
+
+Le niveau de contraste est très variable dans la [galerie japonaise](https://eoa.sao-game.jp/world/). Au premier, la route de dalles n’occupe qu’une partie de la largeur praticable et la terre se prolonge sur les côtés. La vue nocturne du mont associe silhouette découpée, eau vert-bleu et herbes sombres. Au deuxième, des lames claires et très régulières découpent les passages au milieu des roches rouges stratifiées. À la mine, le regard plonge sur des niveaux d’extraction et des passerelles. Les entrées K130 et K134 montrent aussi des troncs sans feuilles au-dessus de la cendre puis de l’eau.
+
+Deux autres vues sont classées séparément comme donjons. La grotte aux concrétions est humide, ponctuée de feuillage et traversée de lumière froide. À l’inverse, dans la grande salle du temple, les sources chaudes sont à la base des parois. Les visuels du contenu additionnel distinguent un sol roux couvert de feuilles sous de hauts fûts et un sous-bois de fleurs bleues. Ils ne datent ni ne situent les forêts de l’Aincrad littéraire.
+
+Pour la cohérence future des couleurs, le [vocabulaire de la série 2012](../visuel/langage.md) et les [mesures des plans](../visuel/nuancier.md) demeurent la référence demandée.
