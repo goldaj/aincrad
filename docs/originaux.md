@@ -25,10 +25,10 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 9 | 7 | — | 12 | 6 | — | 27 |
+| [001](../etages/001.md) | 10 | 7 | — | 12 | 6 | — | 29 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 11 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
-| [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 15 |
+| [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 16 |
 | [005](../etages/005.md) | — | 4 | — | — | 1 | 3 | 12 |
 | [006](../etages/006.md) | — | 11 | — | — | 2 | 3 | 17 |
 | [007](../etages/007.md) | — | 11 | — | — | 5 | 1 | 8 |
@@ -85,7 +85,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [058](../etages/058.md) | — | — | — | — | — | — | 1 |
 | [059](../etages/059.md) | — | — | — | 1 | 1 | 1 | 2 |
 | [060](../etages/060.md) | — | — | — | — | — | — | 1 |
-| [061](../etages/061.md) | 3 | — | — | 4 | — | — | 7 |
+| [061](../etages/061.md) | 3 | — | — | 5 | — | — | 7 |
 | [062](../etages/062.md) | — | — | — | — | — | — | — |
 | [063](../etages/063.md) | — | — | — | — | — | — | 1 |
 | [064](../etages/064.md) | — | — | — | — | — | — | — |
@@ -98,7 +98,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [071](../etages/071.md) | — | — | — | — | — | — | — |
 | [072](../etages/072.md) | — | — | — | — | — | — | 2 |
 | [073](../etages/073.md) | — | — | — | — | — | — | 1 |
-| [074](../etages/074.md) | 3 | — | — | 4 | 2 | 1 | 4 |
+| [074](../etages/074.md) | 4 | — | — | 5 | 2 | 1 | 4 |
 | [075](../etages/075.md) | 3 | — | — | 4 | 1 | — | 4 |
 | [076](../etages/076.md) | — | — | — | — | — | — | 1 |
 | [077](../etages/077.md) | — | — | — | — | — | — | — |

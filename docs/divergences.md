@@ -30,7 +30,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D22 · Plaine stérile ou étage forestier enneigé ?](#d22) | 55 | Changement de point de vue |
 | [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
 | [D24 · Le lac occupe-t-il tout le plateau ?](#d24) | 61 | Registre de langue |
-| [D25 · Une forêt pour deux châteaux ?](#d25) | 65, 66 | Portée du souvenir |
+| [D25 · Un labyrinthe traversant ou deux décors voisins ?](#d25) | 65, 66 | Portée du souvenir |
 | [D26 · Forêt et marais ou citadelle marine ?](#d26) | 72 | Trois supports |
 | [D27 · Quelle fin du château ?](#d27) | 75, 76, 90, 95, 100 | Continuités narratives |
 | [D28 · Arène et salle en dôme](#d28) | 75 | Confusion de deux lieux |
@@ -154,7 +154,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D153 · Le nord-ouest du bois est-il celui de la colline du roman ?](#d153) | 19 | Repères de coordonnées |
 | [D154 · Pani et les ruines du jeu sont-elles le même village ?](#d154) | 56 | Motif partagé, lieux distincts |
 | [D155 · Où placer Whetstone par rapport à la montagne ?](#d155) | 58 | Éléments de deux versions |
-| [D156 · La rue couverte remplace-t-elle la forêt ?](#d156) | 65 | Intérieur et extérieur selon le support |
+| [D156 · Quelle part du 65ᵉ la rue couverte représente-t-elle ?](#d156) | 65 | Intérieur et extérieur selon le support |
 | [D157 · Une île fortifiée entre Ozmalt et Agarla ?](#d157) | 72 | Motifs d’eau à des échelles différentes |
 | [D158 · Qu’est-ce qu’un trajet praticable ?](#d158) | 6, 10, 23, 24, 26, 74, 79, 81, 83, 85, 94 | Réseau et décor dans le jeu |
 | [D159 · La prison appartient-elle aux deux villes ?](#d159) | 51, 69 | Image de scène commune |
@@ -181,6 +181,13 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D180 · Le refuge boisé de Cross Edge peut-il compléter le plan du chalet ?](#d180) | 22 | Ressemblance explicitement limitée |
 | [D181 · Par quelle porte quitte-t-on Zumfut pour gagner la gorge ?](#d181) | 3 | Précision entre deux rédactions |
 | [D182 · Terrasse du séjour ou fenêtre supplémentaire ?](#d182) | 22 | Vocabulaire de la maison et de l’interface |
+| [D183 · Quelles cellules appartiennent au palais de Fer Noir ?](#d183) | 1, 40 | Fonction, localisation et accès |
+| [D184 · Un escalier en spirale oblige-t-il à répéter la même sortie ?](#d184) | 1, 2, 74, 75 | Souvenir et implantation locale |
+| [D185 · Forêt ancienne ou ruines du château au 65ᵉ ?](#d185) | 65, 66 | Traductions divergentes du même souvenir |
+| [D186 · Deux niveaux, trois niveaux ou une porte au troisième ?](#d186) | 61 | Bâtiment et niveau du logement |
+| [D187 · Le chemin blanc appartient-il au 4ᵉ ?](#d187) | 4, 74 | Chiffre isolé dans une reprise japonaise |
+| [D188 · Le diamètre est-il plus proche de 8 ou 9 km ?](#d188) | 22 | Arrondis et commentaire de l’auteur |
+| [D189 · Pourquoi le chalet n’apparaît-il pas dans tous les prologues ?](#d189) | 22 | État du récit et nature de la vue |
 
 ## D01
 
@@ -580,19 +587,19 @@ Conserver le lac dominant et l’île. Aucun de ces passages ne suffit à fixer 
 
 ## D25
 
-### Une forêt pour deux châteaux ?
+### Un labyrinthe traversant ou deux décors voisins ?
 
 **Portée du souvenir** · [65ᵉ](../etages/065.md) · [66ᵉ](../etages/066.md)
 
-Le récit de la rosée associe aux deux étages un thème de château inquiétant, T2 §1525, F2 p. 166.<br>
+Le récit de la rosée associe aux deux étages un thème de château inquiétant. Le français et le PDF anglais les nomment ensemble.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
-Phantom Bullet §1940 nomme l’Ancienne Forêt au 65ᵉ seulement.<br>
-[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires)
+Phantom Bullet évoque le 65ᵉ en français, les environs du 65ᵉ en anglais. La mention forestière est particulière au texte français fourni.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 5 EN · ruines du château](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [Ancien château · index](https://w.atwiki.jp/saop/pages/517.html)
 
 **Incidence sur la carte**
 
-Un thème commun ne démontre ni continuité verticale de l’édifice ni duplication de la forêt au 66ᵉ.
+Un thème commun ne démontre ni continuité verticale de l’édifice ni duplication d’une forêt au 66ᵉ. Les deux versions du tome 5 sont comparées en D185.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -2122,7 +2129,7 @@ Dans le dixième épisode de Sugary Days en anglais, la rareté du noyer est com
 
 **Incidence sur la carte**
 
-Retenir provisoirement le diamètre du roman principal. À valeurs centrales, 50,3 contre 201,1 km² pour des disques parfaits. Vérifier les deux passages japonais. Ni l’origine de l’écart ni une révision du texte ne sont établies.
+Retenir provisoirement le diamètre du roman principal. À valeurs centrales, 50,3 contre 201,1 km² pour des disques parfaits. Voir aussi D188 pour le commentaire japonais donnant 9 km de diamètre. Vérifier les deux passages des livres en japonais. Ni l’origine de l’écart ni une révision du texte ne sont établies.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -2812,19 +2819,19 @@ Conserver les deux repères séparés. Le lac n’est pas localisé au pied de l
 
 ## D156
 
-### La rue couverte remplace-t-elle la forêt ?
+### Quelle part du 65ᵉ la rue couverte représente-t-elle ?
 
 **Intérieur et extérieur selon le support** · [65ᵉ](../etages/065.md)
 
-L’ancienne forêt et le souvenir d’un vieux château appartiennent aux passages de la série principale.<br>
-[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+Le tome 2 mentionne un château ancien. Le souvenir français du tome 5 donne une forêt là où l’anglais évoque de vieilles ruines. Voir D185.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 5 EN · ruines du château](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 Les images de Locus Ludorum présentent une galerie couverte. Le billet de joueur oppose les rues sud et nord et précise que cet intérieur cache le paysage extérieur.<br>
 [IF · 65ᵉ, marché couvert et salle de bois](https://saoif.nayu.fun/news/5226) · [Notice IF anglaise reprise · 65](https://saoif.nayu.fun/news/5226) · [やかん · IF, 65ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979851422.html)
 
 **Incidence sur la carte**
 
-L’intérieur du jeu ne décrit pas le plateau entier. Conserver pour SAO la forêt et la question du château, sans ajouter de centre commercial sur leur trajet.
+L’intérieur du jeu ne décrit pas le plateau entier. Conserver le château et la lecture forestière divergente, sans placer le marché sur un itinéraire du roman.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -3296,6 +3303,132 @@ Conserver la terrasse comme détail annexe. Ne percer aucune baie sur la seule f
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
+## D183
+
+### Quelles cellules appartiennent au palais de Fer Noir ?
+
+**Fonction, localisation et accès** · [1ᵉʳ](../etages/001.md) · [40ᵉ](../etages/040.md)
+
+SAO 1 évoque des détenus dans le palais. SAO 2 place une zone de prison au palais et utilise une sortie de téléportation. Les tomes 5 et 11 y reviennent. Aucun de ces passages ne donne un trajet à pied entre les cellules et les égouts.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 11 · escaliers et cellules](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel) · [SAO 2 · fascicule 75 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/075)
+
+SAO 2 décrit séparément le grand labyrinthe sous la ville. Hopeful Chant situe d’autres prisons à Jaileum et hors des murs du 40ᵉ.<br>
+[SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+
+**Incidence sur la carte**
+
+Conserver la prison comme secteur du palais, sans raccord aux galeries. Les dimensions et les cours du 40ᵉ ne s’appliquent à aucune des deux installations du 1ᵉʳ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D184
+
+### Un escalier en spirale oblige-t-il à répéter la même sortie ?
+
+**Souvenir et implantation locale** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [74ᵉ](../etages/074.md) · [75ᵉ](../etages/075.md)
+
+SAO 1 relie les étages par un escalier et son fascicule 24 le situe dans le labyrinthe. SAO 11 en anglais se souvient d’escaliers en spirale. Le seuil du 2ᵉ ouvre à flanc de falaise dans Aria.<br>
+[SAO 1 · fascicule 24 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/024) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [SAO 11 · escaliers et cellules](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel)
+
+Une sortie dans une enceinte de pierre ressemblant à des ruines rappelle dans SAO 27 les sorties d’escalier du premier jeu. La maçonnerie que voit le narrateur appartient au monde ultérieur.<br>
+[SAO 27 · seuils des escaliers](https://yenpress.com/titles/9781975369774-sword-art-online-27-light-novel)
+
+**Incidence sur la carte**
+
+Distinguer la volée intérieure, l’ouverture au plateau suivant et la descente extérieure. Garder la spirale comme référence récurrente. Ne pas multiplier une même façade ou un même dénivelé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D185
+
+### Forêt ancienne ou ruines du château au 65ᵉ ?
+
+**Traductions divergentes du même souvenir** · [65ᵉ](../etages/065.md) · [66ᵉ](../etages/066.md)
+
+T5 §1939–1941 situe le souvenir dans l’Ancienne Forêt au 65ᵉ, de nuit. Cette lecture avait initialement valu dix points au paysage végétal du 65ᵉ.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires)
+
+Le texte anglais au même endroit évoque de vieilles ruines fortifiées autour du 65ᵉ. Le tome 2 confirme le thème du vieux château aux 65ᵉ et 66ᵉ. L’index japonais signale 古城迷宮 et renvoie à la page Kp238 du tome 5.<br>
+[SAO 5 EN · ruines du château](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Ancien château · index](https://w.atwiki.jp/saop/pages/517.html) · [Phantom Bullet · annotation de lecteurs](https://w.atwiki.jp/swordart-online/pages/66.html)
+
+**Incidence sur la carte**
+
+Retenir le château du tome 2 et isoler la forêt française. Le renvoi de lecteurs ne remplace pas la vérification du japonais. Le 65ᵉ passe de 25 à 15 % de connaissance et de 60 à 45 % de confiance. Pas de modification au 66ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D186
+
+### Deux niveaux, trois niveaux ou une porte au troisième ?
+
+**Bâtiment et niveau du logement** · [61ᵉ](../etages/061.md)
+
+T1 §725 et V5 p. 54 décrivent un bâtiment sur deux niveaux à l’est du centre. Le PDF F1 p. 86 en donne trois. Dans ces versions, une montée précède la porte.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Le texte anglais EN1B situe le logement au troisième niveau, juste à l’est de l’artère. Le récit japonais de SAO 22 nomme le type d’habitation. Le commentaire de diffusion donne une distribution 1LDK. L’épisode 8 montre deux registres sur la façade à porte verte.<br>
+[SAO 1 EN · habitation à Selmburg](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [The Day Before JP · 1](sources/dengeki.md#sp1) · [Kawahara · diffusion ép. 10](https://kuroani404.blog.fc2.com/blog-entry-148.html) · [UR · le terme 1LDK](https://www.ur-net.go.jp/chintai/sp/college/202605/000502.html?relation=1) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+**Incidence sur la carte**
+
+Distinguer le nombre de niveaux de l’immeuble, la cote d’entrée du logement et le nombre de pièces. Une convention de numérotation peut déplacer le nom d’un palier sans créer un autre niveau. Le §725 en japonais reste à vérifier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D187
+
+### Le chemin blanc appartient-il au 4ᵉ ?
+
+**Chiffre isolé dans une reprise japonaise** · [4ᵉ](../etages/004.md) · [74ᵉ](../etages/074.md)
+
+Les épisodes 8 et 9 se suivent dans le labyrinthe du 74ᵉ. Le cartouche de l’épisode 8 et les premiers messages des deux commentaires de diffusion donnent ce numéro.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [Kawahara · diffusion ép. 8](https://yaraon.blog109.fc2.com/blog-entry-11488.html) · [Kawahara · diffusion ép. 9](https://yaraon.blog109.fc2.com/blog-entry-11616.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+La reprise du message 241914338712104960 emploie 4層 à propos des sols blancs et des marques visibles à 02:39 dans l’épisode 9. L’original du réseau social reste à contrôler. Le 4ᵉ est documenté indépendamment dans Progressive.<br>
+[Kawahara · diffusion ép. 9](https://yaraon.blog109.fc2.com/blog-entry-11616.html) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+**Incidence sur la carte**
+
+Affecter la plateforme au 74ᵉ. La divergence paraît être une omission du 7, sans possibilité d’en attribuer l’origine à l’auteur ou au site de reprise. Les marques ne sont pas un système de signalisation garanti.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D188
+
+### Le diamètre est-il plus proche de 8 ou 9 km ?
+
+**Arrondis et commentaire de l’auteur** · [22ᵉ](../etages/022.md)
+
+T2 §1515 estime le diamètre proche de 8 km. F2 p. 165 laisse ouverte une valeur un peu supérieure. Le texte japonais de la phrase reste à vérifier.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Dans le message japonais 246986911263117315 conservé à propos de l’épisode 11, Kawahara indique un diamètre d’environ 9 km. Le mot 直径 écarte le rayon pour ce seul message.<br>
+[Kawahara · diffusion ép. 11](https://yaraon.blog109.fc2.com/blog-entry-11862.html)
+
+**Incidence sur la carte**
+
+Conserver la valeur du roman comme repère provisoire, sans moyenner. Pour un disque parfait, passer de 8 à 9 km de diamètre accroît l’aire de 50,3 à 63,6 km², soit environ 27 %. La lecture en rayon de Sugary Days est une autre question, D117.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D189
+
+### Pourquoi le chalet n’apparaît-il pas dans tous les prologues ?
+
+**État du récit et nature de la vue** · [22ᵉ](../etages/022.md)
+
+Le premier passage de Fairy Dance et l’épisode 15 présentent une évocation du chalet du 22ᵉ. Le toit et la végétation n’ont pas la même portée qu’une vue pendant un trajet sur le plateau.<br>
+[SAO 3 · Fairy Dance JP](https://booklive.jp/product/index/title_id/382776/vol_no/003) · [T3 · SAO 3 FR](lectures.md#concordance-des-exemplaires) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
+
+Dans son commentaire japonais repris à l’occasion de la diffusion, Kawahara oppose cette ouverture à une scène de la version web en immersion sans apport sensoriel. L’ancienne page du roman n’a pas été vue.<br>
+[Kawahara · diffusion ép. 15](https://yaraon.blog109.fc2.com/blog-entry-12421.html)
+
+**Incidence sur la carte**
+
+Ne pas opposer la présence d’un toit et le vide comme deux états physiques du plateau. Les vues des épisodes 10 à 13 et les descriptions directes du roman guident les volumes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
 ## Notes de lecture
 
 Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les plans ni les pourcentages.
@@ -3462,8 +3595,8 @@ Pour le roman retenir 10 h, puis 11 h. La bruine appartient au premier état et 
 
 **Écart entre une traduction et un roman japonais ultérieur** · [46ᵉ](../etages/046.md) · [48ᵉ](../etages/048.md) · [50ᵉ](../etages/050.md)
 
-Dans le tome 5 fourni en français, les objets sont déposés dans un coffre du magasin récemment ouvert au 50ᵉ du Nouvel Aincrad. Le questionnaire de la période web en anglais place le magasin rouvert au même emplacement que dans SAO. Ces deux états éditoriaux ont des contextes différents.<br>
-[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [Questions de lecteurs · 2005](https://taptaptaptaptap.net/sao-qna-lisbeth-agil-klein-silica/)
+Dans le tome 5 fourni en français, les objets sont déposés dans un coffre du magasin récemment ouvert au 50ᵉ du Nouvel Aincrad. L’anglais v2 du chapitre 6 donne la même localisation. Il peut exister une filiation entre les deux traductions. Le questionnaire de la période web en anglais place le magasin rouvert au même emplacement que dans SAO. Ces deux états éditoriaux ont des contextes différents.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 5 · coffre et grotte](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [Questions de lecteurs · 2005](https://taptaptaptaptap.net/sao-qna-lisbeth-agil-klein-silica/)
 
 Le tome 21 en japonais distingue le 50ᵉ disponible dans le système du 46ᵉ atteint. Les boutiques des villes du 48ᵉ et du 50ᵉ y sont encore des projets.<br>
 [SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021)

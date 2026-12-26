@@ -17,10 +17,10 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 38 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 62 avec 0 % dans cette grille. |
 | 23 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [39ᵉ](etages/039.md) · [40ᵉ](etages/040.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [72ᵉ](etages/072.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 23 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 854 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 870 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 36 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
 | 25 épisodes de la saison 1 | [Index des plans](docs/visuel/README.md), [43 cartouches japonais](docs/visuel/cartouches.md) et [65 plans du nuancier](docs/visuel/nuancier.md). Contrôle des changements de monde et des souvenirs. |
-| 182 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 189 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les treize exemplaires transmis. Voir en particulier [la ferme et la traversée d’Aria](docs/sources/aria.md) et [les souvenirs des tomes 9 et 10](docs/sources/scans.md). Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -148,7 +148,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [062](etages/062.md) | Aucun | Aucun lieu identifié. La description du grand lac s’applique au 61ᵉ et la mention du front suivant au 63ᵉ. | 0 % | 20 % | — |
 | [063](etages/063.md) | Aucun | Le roman confirme un front. La forêt de glace provient d’Integral Factor. L’atelier et la montagne occupent deux autres étages. | 0 % | 20 % | [Écarts](etages/063.md#points-à-arbitrer) |
 | [064](etages/064.md) | Aucun | Aucune description vérifiée pour cet étage. L’évocation du vieux château vise les 65ᵉ et 66ᵉ. | 0 % | 20 % | — |
-| [065](etages/065.md) | SAO | Une forêt nocturne est citée dans le tome 5. Le tome 2 évoque un labyrinthe de château ancien commun aux souvenirs des 65ᵉ et 66ᵉ. | 25 % | 60 % | [Écarts](etages/065.md#points-à-arbitrer) |
+| [065](etages/065.md) | SAO | Le tome 2 associe les 65ᵉ et 66ᵉ à un labyrinthe de vieux château. Dans un souvenir du tome 5, l’anglais évoque de vieilles ruines fortifiées là où le français donne une forêt nocturne. | 15 % | 45 % | [Écarts](etages/065.md#points-à-arbitrer) |
 | [066](etages/066.md) | SAO | Le tome 2 associe le lieu au thème du vieux château. Il ne répartit pas les salles entre les deux niveaux. | 15 % | 45 % | [Écarts](etages/066.md#points-à-arbitrer) |
 | [067](etages/067.md) | Aucun | Le tome 1 rappelle deux événements sans fournir de paysage localisable. | 0 % | 20 % | — |
 | [068](etages/068.md) | Aucun | Une cavité et un passage sous l’eau, avec reflets et végétation visible à travers de grands arceaux, apparaissent dans Integral Factor. La surface du plateau reste inconnue. | 0 % | 20 % | — |

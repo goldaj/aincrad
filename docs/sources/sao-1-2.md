@@ -65,3 +65,18 @@ Le [fascicule 18](https://booklive.jp/product/index/title_id/20055902/vol_no/018
 Le [fascicule 69](https://booklive.jp/product/index/title_id/20055902/vol_no/069) confirme que les chambres de la Girouette sont au niveau au-dessus de l’entrée. Le français du fichier T2 appelle ce niveau deuxième étage au §261 et premier étage au §1969 dans le cas de l’église. Le japonais emploie le même 二階 dans les deux scènes. Cette divergence interne justifie la lecture locale du nombre dans [D141](../divergences.md#d141).
 
 Le [fascicule 38 du premier tome](https://booklive.jp/product/index/title_id/20055902/vol_no/038) lève aussi un doute sur le 55ᵉ. La tour est visible très loin à l’ouest à la sortie de la ville. Ce nouveau contrôle porte sur le labyrinthe. Il ne valide pas à lui seul l’orientation du sommet dans le second roman.
+
+### Trois façons de compter à Selmburg
+
+Le plan du [61ᵉ](../cartes/061.md) maintient un accès à l’est. La hauteur du bâtiment et le niveau du seuil ne sont plus confondus. [D186](../divergences.md#d186) conserve les témoins.
+
+| Texte ou image | Localisation | Type d’information |
+|---|---|---|
+| T1 §725–731 et V5 p. 54 | À quelques minutes vers l’est depuis le centre | La maison est dite sur deux étages. Les formulations françaises sont très proches. |
+| F1 p. 86–87 | Marche vers l’est | La formulation anglaise attribue trois niveaux à l’habitation. |
+| [SAO 1 en anglais, EN1B](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) | Juste à l’est de l’artère principale | L’autre traduction donne une adresse au troisième niveau. Elle ne chiffre pas le nombre de niveaux privés. |
+| [SAO 22 en japonais](dengeki.md#sp1) | Comparaison des deux domiciles | La désignation メゾネット est bien attestée ici. Pas de décompte des niveaux de la façade. |
+| [Épisode 8](../visuel/08.md) | 07:55 et 13:17–13:25 | Deux registres visibles sur la façade à porte verte. L’escalier extérieur monte à un palier. Le plan ne traverse pas le mur de part en part. |
+| [KC10, commentaire japonais rapporté](commentaires.md) | Logement à 1LDK | Distribution domestique, compatible avec une chambre et un espace de vie avec cuisine. Ce code ne mesure pas la hauteur du bâtiment. |
+
+Le français « au deuxième étage » pourrait dans un autre contexte désigner le niveau japonais 三階. L’énoncé français de ce passage décrit une habitation sur plusieurs niveaux. On ne peut pas appliquer au décompte du bâtiment un décalage conçu pour un numéro de palier. Le japonais du passage précis de SAO 1 demeure à vérifier. Les aperçus voisins 17 et 18 apportent le lac, le granite et les équipements de cuisine.

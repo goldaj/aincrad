@@ -22,3 +22,38 @@ Dans une même page, l’endroit d’où l’on raconte et le lieu dont on se so
 Les volumes 1, 2, 7, 8 et 22 ont leurs propres analyses dans le catalogue. Les fichiers fournis couvrent aussi les tomes 3 à 5 et les deux premiers volumes d’Alicization, avec des doublons d’édition. Le [contrôle des cartes des tomes 9 et 10](scans.md) explique l’exclusion de Rulid et de Zakkaria.
 
 Sur le reste de la série principale, une recherche dans les premières pages japonaises accessibles a guidé la lecture des passages pertinents. Le relevé va jusqu’au tome 29. Dans plusieurs volumes, une mention d’Aincrad qualifie un style de combat, une origine ou un souvenir sans décor. Les indications de niveaux d’une tour d’un autre monde ne sont jamais des numéros de plateau de SAO. L’absence de résultat dans un aperçu court ne prouve rien sur le reste du livre. Les tomes 6, 9 à 11, 13 à 16, 18 à 20, 23 et 26 à 28 restent notamment à contrôler au-delà des passages accessibles ou déjà étudiés dans les traductions fournies.
+
+## Vérification transversale des passages en traduction
+
+### Trois descriptions de détention
+
+Le [tome 1](sao-1-2.md) mentionne le secteur de détention du palais de Fer Noir. Le mot français « donjons » au §983 de T1 est ambigu. Le tome 2 nomme expressément la prison (T2 §510 et 572, F2 p. 64 et 70). Le [fascicule japonais 75](https://booklive.jp/product/index/title_id/20055902/vol_no/075) montre l’apparition du tourbillon de lumière bleue et le passage. Dans ce petit extrait, le mot désignant la destination n’est plus visible. La dénomination explicite se retrouve en T5 §2035. L’anglais d’[Alicization Turning](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel), chapitre 6, première partie, compare les conditions de détention. Cette comparaison ne décrit ni la forme ni le luxe d’une cellule.
+
+- **Prison du palais**. Zone fonctionnelle de la Cité, destination d’un transfert. Niveau intérieur inconnu.
+- **Galeries sous le palais**. Parcours par l’arrière, les douves et les égouts, puis grande salle au fond. Le [texte japonais du fascicule 106](https://booklive.jp/product/index/title_id/20055902/vol_no/106) confirme le point d’accès au labyrinthe. Le type de liaison avec la prison n’est pas indiqué.
+- **Prisons de Jaileum et du désert**. Lieux du [40ᵉ](../../etages/040.md) distincts des deux précédents. La conversion d’une cellule en logement dans une ville n’est pas une preuve d’une conversion au palais.
+
+### Grotte, petite tour ou donjon annexe ?
+
+T5 §2022–2024 évoque une cache dans une grotte, avec une zone sûre, sur un plateau déjà franchi depuis longtemps. La tournure française introduit une tour sans liaison avec les étages supérieurs. Un passage anglais indexé de [Phantom Bullet](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel), retour sur la cache avant l’opération, situe une petite zone de donjon déjà explorée sur un étage inférieur. La narration la distingue de la grande tour de progression. **Numéro inconnu.** Jusqu’au contrôle de la phrase japonaise, garder une grotte à zone protégée parmi les lieux non affectés. Le mot tour ne suffit pas pour donner un volume extérieur. La proximité de la prison quelques paragraphes plus loin est narrative. Aucun chemin jusqu’au palais n’en découle.
+
+### L’ancien château et les jeux ultérieurs
+
+| Passage traduit et opération de contrôle | Ce qu’on peut en tirer |
+|---|---|
+| [SAO 5](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel), T5 §1362 et anglais v2 au chapitre 6 | Le coffre du magasin récemment ouvert au 50ᵉ se retrouve dans les deux traductions. Leur indépendance n’est pas démontrée. La date d’ouverture dans ALO demeure à vérifier dans le japonais du même tome. [D109](../divergences.md#d109). |
+| [SAO 11](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel), montée d’escalier et souvenir de la guilde | L’anglais décrit une volée en spirale entre la salle au terme d’un labyrinthe et le plateau suivant. La teinte et l’état de l’escalier de la scène en cours relèvent de l’Underworld. |
+| SAO 20 et 23, rapprochements dans les passages anglais indexés | Des fragments juxtaposent un souterrain du 1ᵉʳ et d’autres lieux. Le contexte est trop fragmenté pour en tirer un plan. Les détails viennent toujours de SAO 2 et du rappel japonais de SAO 25. |
+| [SAO 25](https://yenpress.com/titles/9781975343408-sword-art-online-25-light-novel), comparaison des étendues de plusieurs jeux | La version anglaise donne six milles d’un bord à l’autre pour se représenter un plateau, soit autour de 9,7 km. C’est une image d’ordre de grandeur, sans numéro d’étage. Elle ne modifie aucune mesure japonaise. |
+| [SAO 27](https://yenpress.com/titles/9781975369774-sword-art-online-27-light-novel), arrivée du groupe au débouché d’un escalier | Une enceinte de pierre ressemblant à des vestiges rappelle les sorties des étages d’Aincrad. C’est une comparaison, pas le relevé d’une façade du premier jeu. [D184](../divergences.md#d184). |
+| SAO 27, réflexion sur un essai dans l’eau | Le souvenir des chambres à air désigne clairement le 4ᵉ. Ni la profondeur ni le tracé du cours d’eau de la scène présente ne passent dans [Rovia](../cartes/004.md). |
+
+Les liens de cette section renvoient à des éditions du commerce. Les témoins EN5V, EN11V, EN25V et EN27V sont des passages de texte anglais repérés par indexation. La pagination du témoin v2 ne doit pas être reportée dans le livre de l’éditeur. Les rapprochements examinés pour les autres volumes n’ont pas tous livré des paragraphes continus ou un numéro attribuable. Le texte intégral de ces volumes n’a pas été dépouillé.
+
+### Le décor discuté du 65ᵉ
+
+La première lecture de T5 §1940 avait apporté une forêt nocturne au 65ᵉ. En comparant le paragraphe anglais où le souvenir surgit à la vue du manteau, c’est un thème de château en ruine qui apparaît autour du 65ᵉ. Il peut s’agir d’un écart d’édition, d’une traduction de relais ou d’un autre problème d’interprétation. Les pièces ne permettent pas d’en identifier la cause.
+
+T2 §1525 et F2 p. 166 associent indépendamment les 65ᵉ et 66ᵉ à un labyrinthe de vieux château. L’[index japonais des labyrinthes](https://w.atwiki.jp/saop/pages/517.html) renvoie au tome 5, Kp238, et les [annotations de Phantom Bullet](https://w.atwiki.jp/swordart-online/pages/66.html) évoquent aussi un château. Ces aides de lecture servent à retrouver le passage du livre. Leur langue ne remplace pas l’original japonais.
+
+Pour la [fiche 65](../../etages/065.md), la végétation passe de deux points sur quatre à zéro dans la grille, soit **25 à 15 %** de connaissance. Seuls demeurent l’indice de bâti et l’ambiance. Faute de couvert établi, la confiance passe de **60 à 45 %**, au niveau de celle du 66ᵉ. La forêt reste dans le dossier comme variante française. [D185](../divergences.md#d185).

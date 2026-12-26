@@ -41,7 +41,7 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 
 Dans le [relevé des observations](../donnees/observations.csv), filtrer sur `perimetre` avant tout rapprochement par numéro. La colonne `usage` distingue les descriptions, les indices à confirmer, les références sans paysage et les versions à comparer. Chaque étage peut avoir plusieurs entrées incompatibles. Le rapprochement sur le seul numéro d’étage donnerait une carte composite sans source.
 
-Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des treize fichiers](lectures.md).
+Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Le souvenir du 65ᵉ dans *Phantom Bullet* concerne ainsi bien le premier SAO. Les traductions divergent sur le paysage en [D185](divergences.md#d185). Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des treize fichiers](lectures.md).
 
 [Retours dans les romans tardifs](sources/retours.md) · Le tome 21 en japonais retrouve les noms d’Algade et de Lindas dans le système de réouverture d’ALO. Le tome 24 renvoie séparément à la maison d’origine et à son fauteuil. Le tome 25 se souvient du puits du 55ᵉ. Chaque détail suit son référent.
 
