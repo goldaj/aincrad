@@ -49,6 +49,9 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D41 · Pierre, panneaux lumineux ou cristaux ?](#d41) | 27 | Matériau et lumière selon le support |
 | [D42 · Conduit fermé ou quai à ciel ouvert ?](#d42) | 11 | Cadrages à rapprocher |
 | [D43 · Quel milieu entoure les localités ?](#d43) | 25 | Roman et adaptation ludique |
+| [D44 · Les sept repères roses sont-ils sept villes ?](#d44) | 1 | Carte à deux degrés de détail |
+| [D45 · Quel côté de la ville regarde la porte aux deux tours ?](#d45) | 1 | Perspective et plan |
+| [D46 · La salle de la tour est-elle polychrome en permanence ?](#d46) | 1 | Éclairage variable |
 
 ## D01
 
@@ -113,12 +116,12 @@ Conserver les deux lectures. 100 m est un ordre de grandeur plausible quand il e
 Les réunions d’Aria sont associées à la place de la fontaine de Tolbana. Les deux textes locaux reprennent la scène.<br>
 [Aria JP · 5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html) · [Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
 
-La galerie de l’épisode 2 distingue une fontaine sur fond de verdure et un espace de réunion en gradins. Le plan du jeu relie le centre à un amphithéâtre.<br>
-[S1 JP · ép. 2](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S1 · galerie 2](https://www.swordart-onlineusa.com/aincrad/story/?no=02) · [Mini-carte IF · 3](https://saoiffandom.blogspot.com/2018/05/central-tolbana.html)
+Dans l’épisode 2, le plan de 00:16 montre la fontaine sur une pelouse. À 02:17 et 03:20 la réunion se tient sur des gradins en demi-cercle. Le jeu relie un centre à un amphithéâtre.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S1 · galerie 2](https://www.swordart-onlineusa.com/aincrad/story/?no=02) · [Mini-carte IF · 3](https://saoiffandom.blogspot.com/2018/05/central-tolbana.html)
 
 **Incidence sur la carte**
 
-Les deux équipements peuvent coexister. Reste à choisir si la réunion impose une relation de proximité entre les deux ou si chaque version reste autonome.
+Conserver deux espaces dans la lecture de l’animé. Ne pas placer les gradins contre la fontaine sans raccord. Le lieu de la réunion change entre le roman et la série.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -821,5 +824,59 @@ Le jeu Integral Factor comporte un lac de glace et une aurore. Ce sont des indic
 **Incidence sur la carte**
 
 Ne pas remplacer les marais par le lac glacé. Les parcourir séparément dans les guides de chaque version. Aucun raccord saisonnier n’est établi.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D44
+
+### Les sept repères roses sont-ils sept villes ?
+
+**Carte à deux degrés de détail** · [1ᵉʳ](../etages/001.md)
+
+À 15:06 le disque porte sept points. À 19:15, une autre carte les replace sur un dessin plus détaillé. Le point du bas est cerclé. Le trajet vers le village se lit à 19:28–19:31.<br>
+[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01)
+
+Aria mentionne de nombreuses implantations. Le roman principal privilégie la sortie nord-ouest. Le Premier Jour nomme Horunka, sans donner la légende de la carte animée.<br>
+[S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Repérer le départ et le trajet, laisser ouverts les autres noms. Aucun quadrillage métrique ni nord explicite ne permet d’attribuer tous les symboles aux bourgs ou les traits à des rivières.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D45
+
+### Quel côté de la ville regarde la porte aux deux tours ?
+
+**Perspective et plan** · [1ᵉʳ](../etages/001.md)
+
+La vue plongeante de 02:10–02:12 place une enceinte entre une prairie et un jardin. Le regard passe par le bassin et la place puis se termine sur une masse à coupoles.<br>
+[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01)
+
+Le roman situe le palais au nord de la place et le marché sur la descente au sud. La ville forme un demi-cercle à l’extrémité sud du plateau.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
+
+**Incidence sur la carte**
+
+L’ordre des monuments est visible, la direction de la caméra ne l’est pas. Conserver cette élévation comme version animée. Ne pas identifier la porte à celle d’Horunka ni retourner toute la carte pour la faire coïncider.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D46
+
+### La salle de la tour est-elle polychrome en permanence ?
+
+**Éclairage variable** · [1ᵉʳ](../etages/001.md)
+
+De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
+
+À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Lire l’architecture sur les vues calmes. Garder la couleur irisée comme état temporaire sans en faire la matière de toute la tour.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

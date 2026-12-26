@@ -54,3 +54,9 @@ Le prologue décrit un escalier unique d’un plateau au suivant, ainsi que l’
 | Humidité, surface polie et brume au sol | [75ᵉ](cartes/075.md) §2423–2449 | État du labyrinthe, distinct des voies d’eau et du calcaire urbain. |
 
 Les personnages, les combats et les quêtes ne sont pas des composantes du futur décor étudié. Un événement peut expliquer une variation du lieu, comme la neige de fin décembre ou le changement de position de la maison. Les fiches en gardent la trace lorsque cette variation change la carte.
+
+## La bascule de la carte dans le premier épisode
+
+À 02:15–02:20, la caméra s’éloigne de l’enveloppe. Des prolongements latéraux apparaissent sur un même plan horizontal. À 15:06–15:08, une représentation pédagogique passe du disque vu d’en haut à une vue oblique qui montre la dalle et les volumes verticaux. L’animation de 15:15–15:16 condense ensuite la progression. Ce changement de vue aide à distinguer **extension latérale**, **anneau visible** et **plateau habitable**. Le nombre d’anneaux à l’extérieur ne donne pas une coupe exacte des cent sols.
+
+Voir [le relevé du premier épisode](visuel/01.md) pour le rapport entre les points affichés, le tracé du chemin et la vue de la ville. La comparaison avec les deux illustrations en page 7 reste ouverte pour les éléments de structure masqués par la perspective.

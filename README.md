@@ -2,7 +2,7 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
+[Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Les cartes](docs/cartes/README.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
 
@@ -13,11 +13,11 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | 100 fiches | 35 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 65 avec 0 % dans cette grille. |
 | 17 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [57ᵉ](etages/057.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
 | 18 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 316 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 323 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 29 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 43 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 46 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
-Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
+Le [registre des lectures](docs/lectures.md) situe les passages dans les dix premiers exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
 **Périmètre** — Château vide, y compris les espaces bâtis, les souterrains et les circulations. Les noms d’œuvres et de scènes servent à localiser les descriptions. Les originaux des livres, des planches et des captures restent hors du dépôt. Les réminiscences de SAO, le Nouvel Aincrad, la bêta, les films et les campagnes des jeux sont distingués.
 
@@ -37,7 +37,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [001](etages/001.md) | SAO | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 80 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
+| [001](etages/001.md) | SAO | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 85 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
 | [002](etages/002.md) | SAO | Le premier escalier débouche à flanc de falaise. Pâturages en hauteur, ville creusée dans une mesa, savane et source sur le rebord sud. | 70 % | 85 % | [Plan](docs/cartes/002.md) · [Écarts](etages/002.md#points-à-arbitrer) |
 | [003](etages/003.md) | SAO · planche traduite | Une forêt profonde avec ville arboricole, cours d’eau et chemin de col. La carte retrouvée détaille surtout le secteur sud. | 60 % | 80 % | [Plan](docs/cartes/003.md) |
 | [004](etages/004.md) | SAO · planche traduite | Une ville blanche à canaux, un lac de caldeira, des villages et des châteaux séparés par des reliefs et des chenaux. | 70 % | 85 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |

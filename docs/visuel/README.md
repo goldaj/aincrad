@@ -4,7 +4,12 @@
 
 L’animé fourni est la référence d’ambiance souhaitée. La géographie de chaque support reste identifiée séparément. La série de 2012 compte ici 25 fichiers. Le relevé par plans est publié progressivement, avec minutages propres à cette édition. La suite de la saison change de monde. Seuls les retours explicitement rattachés au château d’origine peuvent compléter ses fiches.
 
+[Contrôle des cartouches](cartouches.md) · [Nuancier des décors](nuancier.md) · [Données de couleur](../../donnees/ambiances.csv)
+
 ## Relevés vérifiés
+
+- [01 · Cité du Départ et deux vues de la carte du plateau](01.md). Sept repères, trajet animé et vue aérienne du parc.
+- [02 · Tolbana, le bois et la tour](02.md). Le premier cartouche anglais omet la ville et son numéro.
 
 - [03 · Taft, forêt du 20ᵉ, plaine du 28ᵉ, labyrinthe du 27ᵉ et décors de Noël](03.md). Six numéros lus dans les images et comparés à la piste anglaise. [Conflit entre 28 et 29 résolu pour cette édition](../divergences.md#d17).
 

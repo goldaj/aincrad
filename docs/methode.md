@@ -67,3 +67,5 @@ La saison 1 et le tome 22 ouvrent les fiches du 11ᵉ à 35 / 60, du 25ᵉ à 35
 ### Compter les niveaux
 
 Un **plateau** porte le numéro japonais donné par le récit ou la mention 第…層. Le 1ᵉʳ plateau est la base du château et le 100ᵉ son sommet. Pour un **immeuble**, la numérotation japonaise 1階, 2階 peut se rendre en français par rez-de-chaussée, premier étage. En cas de doute, décrire la relation spatiale, par exemple la fenêtre au-dessus de l’entrée. Lire la piste de chaque fichier et comparer les cartouches. Ne jamais soustraire une unité à tous les numéros du château.
+
+La vue du premier plateau à plusieurs heures, la place avant et pendant l’annonce, puis la transition de lumière dans la tour permettent d’attribuer 20/20 au domaine de l’ambiance du 1ᵉʳ. La note passe de 80 / 90 à 85 / 90. Le tracé détaillé des itinéraires reste incomplet.
