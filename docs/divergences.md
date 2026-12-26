@@ -176,6 +176,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D175 · Les petits disques du couchant sont-ils autant de soleils ?](#d175) | 1, 22 | Motif lumineux et exemple de réalisation |
 | [D176 · Peut-on mesurer la grande place sur le modèle de l’exposition ?](#d176) | 1 | Adaptation des volumes à l’usage en VR |
 | [D177 · Même beffroi dans les versions VR de 2016 et 2021 ?](#d177) | 1 | Couronnement et appuis différents |
+| [D178 · Une rambarde court-elle sur tout le rebord ?](#d178) | 1 | Deux localités dans les compléments du film |
+| [D179 · L’église et le sous-sol du récit audio sont-ils déjà sur le plan ?](#d179) | 1 | Localisation incertaine |
+| [D180 · Le refuge boisé de Cross Edge peut-il compléter le plan du chalet ?](#d180) | 22 | Ressemblance explicitement limitée |
+| [D181 · Par quelle porte quitte-t-on Zumfut pour gagner la gorge ?](#d181) | 3 | Précision entre deux rédactions |
+| [D182 · Terrasse du séjour ou fenêtre supplémentaire ?](#d182) | 22 | Vocabulaire de la maison et de l’interface |
 
 ## D01
 
@@ -3201,6 +3206,96 @@ Le couple tour et horloge peut être comparé à D61. Conserver les coiffes sép
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
+## D178
+
+### Une rambarde court-elle sur tout le rebord ?
+
+**Deux localités dans les compléments du film** · [1ᵉʳ](../etages/001.md)
+
+La version anglaise du récit audio Lisbeth évoque une courte protection au bout d’une grande rue de la Cité du Départ. L’orientation est exprimée par rapport au marcheur.<br>
+[Aria · Lisbeth](https://dreadfuldecoding.argos-cats.com/posts/aria-drama-lisbeth/) · [Aria · 2 fictions audio](https://sao-p.net/audio_drama/)
+
+Le livret Memorable Song situe un parvis sans garde-corps au village de レーゼル, dans la traduction chinoise consultée.<br>
+[Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Memorable Song](https://sao-p.net/aria/bddvd/)
+
+**Incidence sur la carte**
+
+Ne pas prolonger la rambarde de la Cité sur toute la circonférence. Deux lieux distincts suffisent à expliquer cet écart. Vérifier les mots employés en japonais avant de donner des cotes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D179
+
+### L’église et le sous-sol du récit audio sont-ils déjà sur le plan ?
+
+**Localisation incertaine** · [1ᵉʳ](../etages/001.md)
+
+Le tome 2 localise le refuge dans le district est 7, mentionne plusieurs églises et place l’accès à un grand donjon sous le palais de Fer Noir. Le texte japonais décrit aussi le niveau supérieur intérieur du refuge.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 100 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/100) · [SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106)
+
+Le texte anglais de Silica donne une église, des ruelles, un jardin muré puis une chute dans un sous-sol. Ni le district ni un raccord au palais ne sont indiqués.<br>
+[Aria · Silica](https://argos-cats.com/posts/audio-drama---silica-edition/) · [Aria · 2 fictions audio](https://sao-p.net/audio_drama/)
+
+**Incidence sur la carte**
+
+Conserver le trajet relatif dans les variantes. Aucune entrée supplémentaire du donjon et aucune position fixe du jardin ne s’en déduisent.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D180
+
+### Le refuge boisé de Cross Edge peut-il compléter le plan du chalet ?
+
+**Ressemblance explicitement limitée** · [22ᵉ](../etages/022.md)
+
+Le chalet du 22ᵉ fait l’objet de descriptions propres dans les romans. Les rééditions, l’animé et les récits du Nouvel Aincrad demandent déjà des comparaisons séparées.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [A Spot of Sunshine in Winter](https://taptaptaptaptap.net/a-spot-of-sunshine-in-the-winter/)
+
+La novélisation japonaise de Variant Showdown précise que la maison utilisée dans Cross Edge rappelle le bois du 22ᵉ à l’entrée. Elle distingue explicitement l’enveloppe et la répartition des pièces.<br>
+[SAOVS, chapitre 4 · première moitié](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html)
+
+**Incidence sur la carte**
+
+Écarter toute superposition des plans. Garder la comparaison sensorielle ainsi que la source de l’autre bâtiment.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D181
+
+### Par quelle porte quitte-t-on Zumfut pour gagner la gorge ?
+
+**Précision entre deux rédactions** · [3ᵉ](../etages/003.md)
+
+Dans le premier état japonais reproduit par Celest, le point de départ est la ville sans orientation de porte. La fenêtre ronde de l’atelier ne reçoit pas de taille particulière.<br>
+[Material 1, ancienne et nouvelle rédaction](https://argos-cats.com/posts/material-1---sugary-days/) · [Sugary Days · 14 EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+Le texte révisé transcrit sur la même page indique la porte sud, précise une petite fenêtre ronde et qualifie la pente qui descend dans la dépression. La carte montre indépendamment une liaison au sud de la ville.<br>
+[Material 1, ancienne et nouvelle rédaction](https://argos-cats.com/posts/material-1---sugary-days/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+
+**Incidence sur la carte**
+
+Porter la porte sud et la pente en complément à vérifier dans le volume. Ne pas aligner ville et gorge sur un axe sud. La direction de la porte vaut pour le départ et le récit quitte aussitôt la route.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D182
+
+### Terrasse du séjour ou fenêtre supplémentaire ?
+
+**Vocabulaire de la maison et de l’interface** · [22ᵉ](../etages/022.md)
+
+Le texte du chalet mentionne des baies, notamment pour la chambre et le cellier. Le récit français et le texte anglais de Sugary Days comportent aussi le vocabulaire du système de jeu.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [Sugary Days · 1 à 5 EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 14 EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+Dans le comparatif japonais des deux états de la partie 13, la terrasse en bois devant le séjour et la cour engazonnée sont communes aux deux. Le terme ウインドウ qui suit accompagne la matérialisation d’un objet.<br>
+[Material 1, ancienne et nouvelle rédaction](https://argos-cats.com/posts/material-1---sugary-days/) · [Sugary Days · épilogue EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+**Incidence sur la carte**
+
+Conserver la terrasse comme détail annexe. Ne percer aucune baie sur la seule foi de la commande d’interface. Le passage ne permet pas de choisir sa taille ni une façade cardinale.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
 ## Notes de lecture
 
 Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les plans ni les pourcentages.
@@ -3367,8 +3462,8 @@ Pour le roman retenir 10 h, puis 11 h. La bruine appartient au premier état et 
 
 **Écart entre une traduction et un roman japonais ultérieur** · [46ᵉ](../etages/046.md) · [48ᵉ](../etages/048.md) · [50ᵉ](../etages/050.md)
 
-Dans le tome 5 fourni en français, les objets sont déposés dans un coffre du magasin récemment ouvert au 50ᵉ du Nouvel Aincrad.<br>
-[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires)
+Dans le tome 5 fourni en français, les objets sont déposés dans un coffre du magasin récemment ouvert au 50ᵉ du Nouvel Aincrad. Le questionnaire de la période web en anglais place le magasin rouvert au même emplacement que dans SAO. Ces deux états éditoriaux ont des contextes différents.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [Questions de lecteurs · 2005](https://taptaptaptaptap.net/sao-qna-lisbeth-agil-klein-silica/)
 
 Le tome 21 en japonais distingue le 50ᵉ disponible dans le système du 46ᵉ atteint. Les boutiques des villes du 48ᵉ et du 50ᵉ y sont encore des projets.<br>
 [SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021)

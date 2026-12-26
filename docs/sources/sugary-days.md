@@ -69,3 +69,20 @@ La description anglaise de la première visite au magasin de meubles place un ca
 | [Rovia](../cartes/004.md) | Quais de la place carrée, nord et sud collectifs, est et ouest privés. Départ par l’ouest, sortie par la porte du sud, puis grand cours d’eau et bois doré de vieux feuillus. | MEANS7 et [Barcarolle](progressive-3.md). [D76](../divergences.md#d76) conserve la différence entre la place et les canaux. |
 | [Algade](../cartes/050.md) | Comptoir, escalier intérieur puis séjour avec table. | MEANS9, 10 et 11. Le [livret de 2017](feuillets.md) situe indépendamment une table à l’étage du commerce. |
 | [Bastion du 56ᵉ](../cartes/056.md) | Sur la hauteur, un grand bain de marbre de 10 m sur le grand côté est rapporté, sans visite. | Material 1 JP, comparaison des bains. Le conditionnel compte. [SAO 8](sao-8.md) confirme le bâtiment en position dominante. Le nom de la ville à son pied reste à vérifier. |
+
+## Deux rédactions comparées directement sur une transcription
+
+Le [dossier de Celest sur Material 1](https://argos-cats.com/posts/material-1---sugary-days/) met en regard des morceaux japonais des premières versions et du recueil. La lecture porte sur les lignes japonaises des parties 12 et 13. L’étiquette SDCMP signale cette transmission par des lecteurs. Les citations n’ont pas été collationnées avec les pages des deux éditions. Ces détails ne font pas monter les notes ni le compteur de textes japonais consultés chez l’éditeur.
+
+| Site | Commun aux deux formes | Ce qui se précise |
+|---|---|---|
+| Du chalet à Coral, puis au 3ᵉ | Chemin de rive, portail de Coral, déplacement jusqu’à Zumfut, baobab sud-est, escalier jusqu’au troisième niveau intérieur et circulation circulaire | Aucune précision métrique pour le trajet. Le portail marque une rupture géographique. |
+| Atelier du 3ᵉ | Petite porte, enseigne normalement voisine, fenêtre ronde | Dans le texte révisé, la fenêtre ronde est qualifiée de petite. |
+| Sortie de la ville | Sortie en terrain ouvert, abandon rapide de la voie et traversée de la forêt | La rédaction la plus récente place le départ à la **porte sud**. Elle ne situe pas la gorge au sud. |
+| Montagne du 3ᵉ | Défilé occidental près du village lacustre, passage vers la partie nord, creux entre les parois | La révision décrit une descente directe sur une pente raide jusqu’au fond. La formule reliant la montagne au nord et au sud ne suffit pas pour donner un azimut à sa ligne de crête. |
+| Devant le chalet du 22ᵉ | Portail en bois naturel, pelouse de la cour avant, entrée, terrasse en bois face au séjour | La terrasse figure déjà dans les deux textes. La modification du verbe de mouvement ne crée aucune seconde plateforme. |
+| Rue d’Algade au 50ᵉ | Une rue principale très fréquentée est évoquée tandis que la marche a lieu au 22ᵉ | Le changement porte sur le choix du terme japonais employé pour la grande rue. |
+
+La langue de l’interface fournit un autre contrôle. Dans la scène sur la terrasse, une fenêtre permet de matérialiser un objet. Ce seul mot ne documente donc aucune ouverture dans le mur. Le dossier de modifications, sélectif, ne résout pas la question du rayon ou du diamètre du 22ᵉ.
+
+[Voir la sortie depuis Zumfut](../cartes/003.md) · [D181](../divergences.md#d181) · [D182](../divergences.md#d182)
