@@ -158,6 +158,12 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D157 · Une île fortifiée entre Ozmalt et Agarla ?](#d157) | 72 | Motifs d’eau à des échelles différentes |
 | [D158 · Qu’est-ce qu’un trajet praticable ?](#d158) | 6, 10, 23, 24, 26, 74, 79, 81, 83, 85, 94 | Réseau et décor dans le jeu |
 | [D159 · La prison appartient-elle aux deux villes ?](#d159) | 51, 69 | Image de scène commune |
+| [D160 · Quarante-huit marches pour quel dénivelé ?](#d160) | 1, 2 | Deux traductions d’Aria et un livret de film |
+| [D161 · Par quelle porte rejoindre le bois d’Horunka ?](#d161) | 1 | Porte nommée et direction de la route |
+| [D162 · Le village de レーゼル touche-t-il le vide ?](#d162) | 1 | Notice, traduction et carte de lecteurs |
+| [D163 · Sept ponts au-dessus d’Urbus ?](#d163) | 2 | Deux descriptions d’une même mesa |
+| [D164 · Quarante ou cinquante mètres au-dessus de la ville ?](#d164) | 2 | Niveaux de départ différents |
+| [D165 · Un livret écrit par Kawahara décrit-il nécessairement le même plan ?](#d165) | 1, 2, 5 | Périmètre des œuvres |
 
 ## D01
 
@@ -2256,8 +2262,8 @@ Retenir le nom de la forêt pour le premier SAO. Conserver le plan intérieur av
 La traduction de l’interlude de Progressive suit une rue depuis la porte sud vers le nord, puis indique le large escalier de la place.<br>
 [G2 · Interlude EN](lectures.md#concordance-des-exemplaires)
 
-Le japonais de Gourmet Seekers 2 fait quitter une grande rue est-ouest pour une voie secondaire qui va vers le nord.<br>
-[Gourmet Seekers 2 JP](https://booklive.jp/product/index/title_id/20070041/vol_no/002)
+Le japonais de Gourmet Seekers 2 fait quitter une grande rue est-ouest pour une voie secondaire qui va vers le nord. Le livret de Scherzo en traduction associe quatre secteurs à une place centrale, ce qui rend plausible une distribution en croix dans cette version.<br>
+[Gourmet Seekers 2 JP](https://booklive.jp/product/index/title_id/20070041/vol_no/002) · [Curable Pain · ZH](https://sao-p.net/bddvd/)
 
 **Incidence sur la carte**
 
@@ -2856,6 +2862,114 @@ La même paroi revient dans les scènes du 69ᵉ. Les vues de la carte d’évé
 **Incidence sur la carte**
 
 Un même fond de dialogue n’impose aucune prison à l’un ou l’autre plateau. Les cartes servent à décrire les matériaux extérieurs.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D160
+
+### Quarante-huit marches pour quel dénivelé ?
+
+**Deux traductions d’Aria et un livret de film** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+G1 §1080 et S §1107 donnent une descente étroite à gauche. G1 §1150 et S §1173 décrivent ensuite un escalier large. Après le décompte de 48 marches, l’anglais évoque la capacité entre deux paliers et en signale plusieurs au bas. Le français étend l’image de la première à la dernière marche.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires)
+
+La section 2 de Curable Pain situe en traduction le seuil à plus de 50 m au-dessus du terrain. Le récit présente la descente jusqu’à la prairie sans compter les marches.<br>
+[Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/)
+
+**Incidence sur la carte**
+
+Garder 48 comme nombre cité. Si ces seules marches absorbaient plus de 50 m, le dénivelé moyen dépasserait 1,04 m par marche. Ne fixer ni pente, ni nombre de volées, ni largeur constante. Contrôler le japonais des deux textes avant tout raccord.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D161
+
+### Par quelle porte rejoindre le bois d’Horunka ?
+
+**Porte nommée et direction de la route** · [1ᵉʳ](../etages/001.md)
+
+SAO 1 donne deux fois la sortie nord-ouest en japonais. Le premier village reste anonyme dans ce passage. Le Premier Jour en traduction nomme Horunka et The Next Day distingue plusieurs sorties.<br>
+[SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](sources/dengeki.md#ex35) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/)
+
+Le livret de film Memorable Song en traduction nomme la porte ouest pour le village à travers le bois, l’est pour la montagne et le nord pour la plaine.<br>
+[Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Memorable Song](https://sao-p.net/aria/bddvd/)
+
+**Incidence sur la carte**
+
+Maintenir le nord-ouest de SAO 1. L’abréviation ouest peut correspondre à un axe de marche, à une variante ou à une seconde porte. Ne pas ajouter un passage supplémentaire sur ce seul indice. Voir D02.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D162
+
+### Le village de レーゼル touche-t-il le vide ?
+
+**Notice, traduction et carte de lecteurs** · [1ᵉʳ](../etages/001.md)
+
+La présentation japonaise situe ce village reculé au 1ᵉʳ. Le texte du bonus n’est pas reproduit dans cette notice. La quatrième version de la carte de lecteurs ajoute le site près du rebord sud-ouest.<br>
+[Memorable Song](https://sao-p.net/aria/bddvd/) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) · [Atwiki 1 · rév. 3](https://img.atwiki.jp/saop/attach/13/81/aincrad01_rev3.png)
+
+La traduction de la section 2 place le village sur une pente au sud-ouest du bois et une petite place dépourvue de garde-corps au bord du plateau. Cette description s’oppose au garde-corps du sud de la Cité dans ce même livret.<br>
+[Memorable Song · ZH](https://sao-p.net/aria/bddvd/)
+
+**Incidence sur la carte**
+
+Le croquis concorde avec le récit traduit, sans constituer un témoin indépendant. Annoter la variante du film. Ne pas prolonger la rambarde d’une ville à tout le disque.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D163
+
+### Sept ponts au-dessus d’Urbus ?
+
+**Deux descriptions d’une même mesa** · [2ᵉ](../etages/002.md)
+
+L’interlude décrit la couronne laissée autour d’un creusement de 300 m, l’arche de 5 m et un itinéraire par les toits. L’édition de référence de ces passages reste à contrôler en japonais.<br>
+[G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel)
+
+Le bonus du film et son index évoquent une terrasse. La traduction donne sept ponts de moins de 2 m de large depuis la crête et une dalle d’environ 1 m d’épaisseur. Elle oscille entre 10 m et un peu plus de 10 m de diamètre pour la dalle.<br>
+[Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/) · [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Curable Pain · index](https://w.atwiki.jp/saop/pages/925.html)
+
+**Incidence sur la carte**
+
+La dalle n’est pas l’arche et le réseau de ponts n’est pas la ligne des toits. Le silence du passage de l’interlude n’exclut pas la dalle. Réserver les ponts au schéma du livret, avec diamètre arrondi et répartition inconnue.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D164
+
+### Quarante ou cinquante mètres au-dessus de la ville ?
+
+**Niveaux de départ différents** · [2ᵉ](../etages/002.md)
+
+Dans Curable Pain en traduction, la paroi de la couronne est haute de 40 m. La maison abandonnée est à près de 50 m de la paroi en plan. Ce sont deux axes différents.<br>
+[Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/)
+
+Le chemin dans la maison descend vingt marches. La galerie horizontale dépasse 50 m. La montée à l’échelle est évaluée à environ 50 m au ressenti et rejoint une crête large de moins de 5 m.<br>
+[Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain · index](https://w.atwiki.jp/saop/pages/925.html)
+
+**Incidence sur la carte**
+
+Conserver la galerie sous le sol et distinguer la hauteur de la façade du trajet vertical depuis le dessous. Le chiffre de l’échelle n’est pas une mesure et ne donne pas une profondeur précise aux vingt marches.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D165
+
+### Un livret écrit par Kawahara décrit-il nécessairement le même plan ?
+
+**Périmètre des œuvres** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [5ᵉ](../etages/005.md)
+
+Dans ses entretiens, l’auteur évoque certaines différences entre SAO 1 et Progressive 1, puis présente le long métrage comme une œuvre autonome qui s’appuie sur le roman. Cet entretien ne localise aucune divergence géographique précise.<br>
+[Kawahara · SPICE](https://spice.eplus.jp/articles/295536/amp) · [Entretien Kawahara](https://book.asahi.com/article/14487968)
+
+Les livrets japonais d’Aria et Scherzo accompagnent les films. Leurs scènes ou leurs mentions d’endroits peuvent rejoindre les romans, les prolonger ou laisser une question ouverte.<br>
+[Memorable Song](https://sao-p.net/aria/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/) · [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Curable Pain · ZH](https://sao-p.net/bddvd/)
+
+**Incidence sur la carte**
+
+Ne pas compter les détails propres aux livrets dans les notes du premier SAO. Les conserver dans les comparaisons. L’erratum officiel corrige le nom dans son propre texte et ne fait pas du film un substitut à la série principale.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

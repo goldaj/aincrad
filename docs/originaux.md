@@ -25,8 +25,8 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 9 | 7 | — | 11 | 5 | 1 | 27 |
-| [002](../etages/002.md) | — | 4 | — | — | 1 | — | 8 |
+| [001](../etages/001.md) | 9 | 7 | — | 11 | 5 | — | 27 |
+| [002](../etages/002.md) | — | 4 | — | — | 1 | — | 11 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
 | [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 15 |
 | [005](../etages/005.md) | — | 4 | — | — | 1 | 3 | 11 |

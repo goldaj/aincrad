@@ -1,0 +1,79 @@
+# Deux livrets de film · au bord de l’étage et au-dessus de la ville
+
+[Corpus](README.md) · [Aria](aria.md) · [Les passages de Dalhari](premiers-jours.md) · [Urbus dans le roman](../cartes/002.md) · [Écarts D160 à D165](../divergences.md#d160)
+
+Une rue peut conduire au même endroit dans plusieurs récits et n’avoir qu’une seule description de ses étages supérieurs. Nous conservons ici les lieux des livrets en les distinguant de la **géographie des light novels**. Dans ses entretiens avec [Asahi](https://book.asahi.com/article/14487968) et [SPICE](https://spice.eplus.jp/articles/295536/amp), Reki Kawahara explique la relation entre les romans et le film. Il évoque déjà des différences entre les deux premiers tomes respectifs de *SAO* et de *Progressive*. Il ne désigne pas la terrasse d’Urbus ou le village comme des erreurs.
+
+## Ce qui a été lu
+
+| Témoin | Passage et niveau de contrôle |
+|---|---|
+| [Memorable Song, livret d’Aria](https://sao-p.net/aria/bddvd/) | La présentation japonaise nomme レーゼルの村 à l’extrémité du 1ᵉʳ. Le récit de Kawahara a été lu par passages en traduction chinoise de 拉斯观测组, trad. 日暮樱花, billet du 25 juillet 2022, sections 2 à 4. Repère MSZH. |
+| [Curable Pain, livret de Scherzo](https://sao-p.net/bddvd/) | Récit de Kawahara, traduction chinoise de 拉斯观测组, billet du 26 juin 2023, sections 1 à 5 et passage de la terrasse. Repère CPZH. L’[erratum japonais](https://sao-p.net/news/?id=63067) corrige ズムフト en ウルバス, p. 13, l. 13. [D113](../divergences.md#d113). |
+| [Aria et interlude transmis](../lectures.md) | S et G1 pour la falaise, G2 pour la rue principale, les toits et l’observation vers la place. G2 est en anglais. Son premier repère de ville est le §2. |
+| [Croquis de lecteurs, version 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) et [notice de Curable Pain](https://w.atwiki.jp/saop/pages/925.html) | Deux pistes secondaires. La carte concorde avec l’emplacement relaté du village et l’index signale une terrasse. Ils peuvent dépendre des mêmes livrets. |
+
+Les liens des deux récits pointent vers leur édition japonaise. Les directions et mesures provenant des traductions sont **provisoires**. Les dessins qui suivent transcrivent des relations, sans échelle et sans reprise de planche.
+
+## 1ᵉʳ · Deux places à レーゼル
+
+Dans *Memorable Song* §2, on atteint le bourg sur le versant dénudé au sud-ouest du bois d’Horunka. Le terme employé dans le billet traduit distingue ce petit lieu des quatre agglomérations dotées de la protection du système. La section 4 recoupe les trois franchissements du relief central. À l’ouest de la Cité, maintenir la sortie **nord-ouest** du japonais de *SAO 1*. Voir [D02](../divergences.md#d02) et [D161](../divergences.md#d161).
+
+```mermaid
+flowchart TD
+  H["Bois d’Horunka"] -.->|au sud-ouest du bois| S["Versant dénudé"]
+  S --> P["Porte de bois brut"]
+  P -->|dalles usées| C["Place centrale"]
+  C --> R["Ruelle étroite"]
+  R --> E["Marches de pierre abîmées"]
+  E --> B["Pont en arche dégradé"]
+  B --> L["Petit parvis pavé plus bas"]
+  M["Maisons de pierre"] -.->|dominent| L
+  L -->|plus de 10 m devant le point de vue| V["Fin du dallage sur le vide"]
+```
+
+Le petit parvis est ouvert. La rambarde explicitement évoquée plus au sud dans la Cité du Départ ne protège pas ce deuxième lieu. Le texte ne donne ni le diamètre du parvis, ni ce que franchit le pont, ni le dénivelé entre les deux places. Une maison possède une porte de bois et un escalier descendant. Le trajet depuis la place jusqu’à cette maison reste à caler. [D162](../divergences.md#d162).
+
+## 1ᵉʳ vers 2ᵉ · Trois escaliers à distinguer
+
+| Section | Chemin et mesure | Incertitude |
+|---|---|---|
+| *Aria*, S §1101–1107 et G1 §1079–1080 | Montée intérieure en colimaçon depuis la partie arrière de la salle. Porte haute à flanc de falaise. | Le livret CPZH §1 donne le nord pour cette montée, le sud pour l’entrée de la salle. Ces caps restent propres à ce témoin. |
+| *Aria*, S §1173–1178 et G1 §1150–1155 | Descente extérieure vers la gauche sur des marches de pierre. Décompte de 48. | Le premier regard qualifie la volée d’étroite. Le début de la descente la décrit comme large. G1 raisonne entre paliers et en évoque plusieurs plus bas. S parle de la première à la dernière marche. |
+| *Curable Pain*, section 2 | Sortie à plus de 50 m au-dessus du terrain. Signal lumineux de la place d’Urbus à l’ouest-sud-ouest depuis la prairie atteinte en bas. | La cote n’est pas donnée dans la phrase sur les 48 marches. Réunir les deux supposerait plus de 1,04 m par marche si les 48 absorbaient toute la hauteur. Ce calcul signale un problème de raccord. |
+| Interlude, G2 §3, 9–15 | Dans Urbus, montée d’un large escalier vers la place après l’entrée par le sud. L’arche centrale fait 5 m de large. | Cet escalier urbain est distinct de la descente extérieure. Le recul du bâtiment oriental et sa hauteur exacte restent inconnus. |
+
+Les trois escaliers du tableau sont la montée dans la tour, la descente le long de la falaise et la montée dans la rue. L’accès souterrain décrit plus bas est indépendant. [D160](../divergences.md#d160).
+
+## 2ᵉ · Lecture d’Urbus au niveau du sol
+
+| Direction depuis la place de transfert | Dans le roman et ses passages connexes | Dans le livret CPZH, sections 2 à 5 |
+|---|---|---|
+| Sud | L’interlude fait arriver par la porte sud. La rue va vers le nord. | Prairie extérieure puis marché dans les quartiers du sud. |
+| Est | L’interlude place un bâtiment semblable à une église à l’est de la place. Le Rondo traduit mentionne aussi une place orientale. | Habitations, place orientale et sortie envisagée vers Marome au sud-est. L’entrée par l’est n’est pas décrite dans la scène d’arrivée. |
+| Ouest | G2 §25–33 permet une poursuite par des toits de hauteur régulière. La rue traverse ensuite la paroi avant la savane. | Pâtures urbaines puis vaste plaine à l’extérieur. |
+| Nord | L’axe de marche de G2 pointe au nord depuis la porte sud. Sa continuation au-delà de la place n’est pas établie par ce seul mouvement. | Passage par un tissu villageois et des venelles. Place en demi-cercle avec colonne endommagée à la porte nord. |
+
+Le croisement des axes dans le livret et la rue est-ouest décrite dans [Gourmet Seekers](alternative.md) sont des indices à garder séparés. Distinguer une façade vue depuis la place et la fonction d’un quartier entier. [D126](../divergences.md#d126).
+
+## 2ᵉ · Coupe du passage et de la terrasse dans Curable Pain
+
+```mermaid
+flowchart BT
+  V["Sol du quartier nord"] --- M["Maison abandonnée"]
+  M -->|ouverture basse| O["1 m de haut sur 0,80 m de large"]
+  O -->|descente de 20 marches| G["Galerie étroite"]
+  G -->|plus de 50 m à l’horizontale| L["Échelle de bois"]
+  L -->|montée estimée à 50 m| R["Crête circulaire de moins de 5 m de large"]
+  V -.->|hauteur de paroi voisine de 40 m| R
+  R -->|sept ponts de pierre de moins de 2 m de large| D["Dalle centrale"]
+  A["Place du portail"] -.->|surplomb| D
+```
+
+Le diamètre de la mesa, voisin de **300 m**, se retrouve dans G2 et CPZH. Pour un cercle de diamètre 300 m, le périmètre serait de 942 m environ. L’estimation de 940 m dans le livret est cohérente au degré de précision donné. Les **sept ponts** et la **dalle d’environ 10 m de diamètre sur 1 m d’épaisseur** viennent du livret. La traduction donne deux formulations légèrement différentes du diamètre. Aucun passage examiné ne donne de raison de répartir les ponts à angles égaux.
+
+Le recul de la maison par rapport à la paroi est estimé à près de 50 m. Le trajet souterrain mesure lui aussi plus de 50 m à l’horizontale. Enfin la montée sur l’échelle évoque encore une cinquantaine de mètres. Ce troisième nombre repose sur une sensation. Il ne faut ni additionner les deux longueurs horizontales comme deux segments consécutifs, ni utiliser la montée pour calculer la profondeur des vingt marches. [D163](../divergences.md#d163) et [D164](../divergences.md#d164).
+
+## 10ᵉ · Limite de la bêta
+
+La section 5 de *Curable Pain* fait une incursion au château 千蛇城. Un grand couloir s’achève devant une porte. La scène appartient au test. Elle ne continue pas dans le mur de la mesa du 2ᵉ et ne donne aucun tracé de la version commerciale du [10ᵉ](../../etages/010.md).
