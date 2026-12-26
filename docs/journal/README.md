@@ -64,3 +64,5 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Premier recoupement des plans de l’épisode 3 et des tomes 2, 7 et 22. Conserver les deux dates de juin au 27ᵉ, les deux ambiances de la salle et le numéro visible de la plaine du 28ᵉ. Distinguer les indices de la première version du château et ceux d’ALO.
 
 - **Assistant** — Sept repères dans deux affichages de la carte du 1ᵉʳ, avec des changements de cadrage. Isoler la porte, le jardin et le palais dans la vue en plongée. Constater une omission du numéro de Tolbana dans la piste anglaise. Ajouter des échantillons de couleur des décors, leurs positions et les contrôles de cartouches au classeur.
+
+- **Assistant** — Les épisodes 4 à 6 donnent huit cartouches de lieux supplémentaires. La priorité au japonais fixe la colline de la Croix au 19ᵉ, le nom de Pani au 56ᵉ et le 11 avril à Danac. Distinguer plan de jardin et place de transfert à Marten, sans préjuger de leur coïncidence.

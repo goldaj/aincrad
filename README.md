@@ -11,11 +11,11 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | Couverture | Résultat dans cette version |
 |---|---|
 | 100 fiches | 35 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 65 avec 0 % dans cette grille. |
-| 17 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [57ᵉ](etages/057.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
-| 18 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 323 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 20 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [19ᵉ](etages/019.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [56ᵉ](etages/056.md) · [57ᵉ](etages/057.md) · [59ᵉ](etages/059.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
+| 21 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
+| 337 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
 | 29 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 46 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 51 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les dix premiers exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -37,7 +37,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [001](etages/001.md) | SAO | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 85 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
+| [001](etages/001.md) | SAO · roman et animé | Une ville en demi-cercle au sud, des prairies, une forêt, des lacs, des ruines et une tour tout au nord. Tolbana se serre dans une vallée. | 85 % | 90 % | [Plan](docs/cartes/001.md) · [Écarts](etages/001.md#points-à-arbitrer) |
 | [002](etages/002.md) | SAO | Le premier escalier débouche à flanc de falaise. Pâturages en hauteur, ville creusée dans une mesa, savane et source sur le rebord sud. | 70 % | 85 % | [Plan](docs/cartes/002.md) · [Écarts](etages/002.md#points-à-arbitrer) |
 | [003](etages/003.md) | SAO · planche traduite | Une forêt profonde avec ville arboricole, cours d’eau et chemin de col. La carte retrouvée détaille surtout le secteur sud. | 60 % | 80 % | [Plan](docs/cartes/003.md) |
 | [004](etages/004.md) | SAO · planche traduite | Une ville blanche à canaux, un lac de caldeira, des villages et des châteaux séparés par des reliefs et des chenaux. | 70 % | 85 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |
@@ -62,7 +62,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [016](etages/016.md) | Aucun | Integral Factor associe un parcours lié à l’eau et une région de chaleur souterraine. Le roman n’établit aucun plan. | 0 % | 20 % | — |
 | [017](etages/017.md) | Aucun | Le nom anglais d’une ancienne futaie est attesté dans Integral Factor. Le tracé reste à découvrir. | 0 % | 20 % | — |
 | [018](etages/018.md) | Aucun | Aucun lieu identifié de façon fiable pour ce numéro dans les documents examinés. | 0 % | 20 % | — |
-| [019](etages/019.md) | SAO · roman et animé | Des commerces entourent la place du portail. Une marche d’environ vingt minutes mène à une petite colline, à un arbre nu et à une stèle moussue. | 40 % | 65 % | [Plan](docs/cartes/019.md) · [Écarts](etages/019.md#points-à-arbitrer) |
+| [019](etages/019.md) | SAO · roman et animé | Une marche d’une vingtaine de minutes rejoint une hauteur dans la brume. Tronc tors, arbres nus, dalle basse et lumière rose marquent la clairière de 十字の丘. | 55 % | 75 % | [Plan](docs/cartes/019.md) · [Écarts](etages/019.md#points-à-arbitrer) |
 | [020](etages/020.md) | SAO · roman et animé | Une auberge domine une petite taverne dans une ruelle sinueuse. La forêt ひだまりの森 juxtapose des troncs pâles espacés et une trouée de terre ocre. | 45 % | 65 % | [Plan](docs/cartes/020.md) · [Écarts](etages/020.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)
@@ -92,7 +92,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [032](etages/032.md) | Aucun | Le dépouillement n’a pas donné de localité ni de terrain attribuables au 32ᵉ. | 0 % | 20 % | — |
 | [033](etages/033.md) | Aucun | Hodge-Podge et un thème de western sont documentés dans Integral Factor. | 0 % | 20 % | — |
 | [034](etages/034.md) | Aucun | Aucun terrain propre à ce numéro n’est vérifié. La forêt voisine dans la numérotation est au 35ᵉ. | 0 % | 20 % | — |
-| [035](etages/035.md) | SAO | Des maisons blanches à toits rouges et, au nord, des bois disposés en cases changeantes. Un grand sapin domine la scène d’hiver. | 65 % | 80 % | [Plan](docs/cartes/035.md) · [Écarts](etages/035.md#points-à-arbitrer) |
+| [035](etages/035.md) | SAO · roman et animé | Le bourg de ミーシェ s’organise autour d’une place pavée à porte cintrée. Au nord, les connexions du bois changent. La neige de décembre laisse place à une forêt lumineuse puis violette en février. | 70 % | 85 % | [Plan](docs/cartes/035.md) · [Écarts](etages/035.md#points-à-arbitrer) |
 | [036](etages/036.md) | SAO · mention | La chronologie identifie une place de transfert. La mer de cristal praticable relève du jeu. | 5 % | 35 % | — |
 | [037](etages/037.md) | Aucun | Aucun site local identifié. Les mentions des 36ᵉ et 38ᵉ ne décrivent pas la traversée du 37ᵉ. | 0 % | 20 % | — |
 | [038](etages/038.md) | Aucun | Le tome 2 cite le niveau sans paysage. Wantia Castle est un nom d’Integral Factor. | 0 % | 20 % | — |
@@ -111,10 +111,10 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [044](etages/044.md) | Aucun | Un libellé de jardin extérieur apparaît dans la notice d’Integral Factor. Sa rubrique est ambiguë. | 0 % | 20 % | — |
 | [045](etages/045.md) | Aucun | Aucun lieu du 45ᵉ de SAO n’a été localisé de façon fiable dans ce relevé. | 0 % | 20 % | — |
 | [046](etages/046.md) | SAO | Le passage se resserre, les torches éclairent peu et le sol gèle à la fin de décembre. | 25 % | 55 % | — |
-| [047](etages/047.md) | SAO | Parterres autour de la place, arche fleurie, collines, pont sur le ruisseau et montée vers la colline des Souvenirs au sud selon le japonais. | 60 % | 85 % | [Plan](docs/cartes/047.md) · [Écarts](etages/047.md#points-à-arbitrer) |
+| [047](etages/047.md) | SAO · roman et animé | Floria associe portique à cloche, parterres géométriques, allées de briques et fontaine. Un pont précède un parcours fleuri sur la colline des Souvenirs au sud selon le japonais. | 75 % | 90 % | [Plan](docs/cartes/047.md) · [Écarts](etages/047.md#points-à-arbitrer) |
 | [048](etages/048.md) | SAO | Des canaux et des roues hydrauliques sillonnent la ville. Une rue dallée et plantée suit la forge. Une enceinte courbe ferme le secteur sud. | 50 % | 80 % | [Plan](docs/cartes/048.md) · [Écarts](etages/048.md#points-à-arbitrer) |
 | [049](etages/049.md) | SAO · roman et animé | Une rue principale et un hôtel desservent la place à horloge. À Noël, la neige couvre les toitures du marché. Des guirlandes rayonnent autour d’un arbre illuminé. | 40 % | 65 % | [Plan](docs/cartes/049.md) · [Écarts](etages/049.md#points-à-arbitrer) |
-| [050](etages/050.md) | SAO | Un portail métallique de cinq mètres donne sur une place circulaire. Quatre grandes rues se ramifient dans un quartier marchand serré. | 40 % | 75 % | [Plan](docs/cartes/050.md) |
+| [050](etages/050.md) | SAO · roman et animé | Du portail métallique sur une place circulaire partent quatre grandes rues. Les venelles marchandes mêlent câbles, auvents rouges et enseignes verticales. | 45 % | 80 % | [Plan](docs/cartes/050.md) · [Écarts](etages/050.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)
 
@@ -127,10 +127,10 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [053](etages/053.md) | Aucun | Integral Factor met en scène les vestiges d’une bibliothèque en forme de vaisseau aérien. | 0 % | 20 % | — |
 | [054](etages/054.md) | Aucun | Le relevé ne permet pas de placer un lieu au 54ᵉ. Les sommets enneigés décrits dans le second roman sont au 55ᵉ. | 0 % | 20 % | — |
 | [055](etages/055.md) | SAO | Tours en métal sombre, plaine presque nue vers le labyrinthe, village enneigé et sommet cristallin. Une forêt apparaît dans le panorama. | 70 % | 85 % | [Plan](docs/cartes/055.md) · [Écarts](etages/055.md#points-à-arbitrer) |
-| [056](etages/056.md) | SAO · roman | Une voie en brique rouge monte à une forteresse aux pinacles blancs qui domine la ville. Le village rupestre attribué à l’animé reste à situer. | 30 % | 60 % | [Plan](docs/cartes/056.md) · [Écarts](etages/056.md#points-à-arbitrer) |
-| [057](etages/057.md) | SAO · roman et animé | Une grande ville à place circulaire, portail et édifice de pierre au nord. Des hôtels et un café animent le centre. Un chemin sort vers de vieux chênes. | 55 % | 75 % | [Plan](docs/cartes/057.md) · [Écarts](etages/057.md#points-à-arbitrer) |
+| [056](etages/056.md) | SAO · roman et animé | Le village de パニ s’ouvre dans des pitons rocheux troués de fenêtres carrées. Dans le roman, une voie de brique monte à un bastion aux pinacles blancs. | 60 % | 75 % | [Plan](docs/cartes/056.md) · [Écarts](etages/056.md#points-à-arbitrer) |
+| [057](etages/057.md) | SAO · roman et animé | Grande rue, arcades, auberge et toits de tuiles. La place ronde du roman et le jardin rectangulaire montré par l’animé ont des rapports à préciser. Le chemin sort vers de vieux chênes. | 65 % | 80 % | [Plan](docs/cartes/057.md) · [Écarts](etages/057.md#points-à-arbitrer) |
 | [058](etages/058.md) | Aucun | Une montagne gardant de la neige est attribuée à un récit annexe. Lake Whetstone apparaît dans Integral Factor. | 0 % | 25 % | — |
-| [059](etages/059.md) | SAO · roman et animé | La hauteur herbeuse borde la place de transfert de Danac. L’arbre et son ombre appartiennent à cette halte en zone sûre. | 35 % | 65 % | [Plan](docs/cartes/059.md) · [Écarts](etages/059.md#points-à-arbitrer) |
+| [059](etages/059.md) | SAO · roman et animé | Une pelouse en pente ombragée par un grand arbre borde une voie pavée près du portail. Au-delà d’une clôture de bois se dessinent maisons basses, moulins et collines. | 60 % | 75 % | [Plan](docs/cartes/059.md) · [Écarts](etages/059.md#points-à-arbitrer) |
 | [060](etages/060.md) | Aucun | Le tome 2 cite un niveau de difficulté. Les couloirs souterrains de la scène sont sous la Cité du Départ. | 0 % | 20 % | — |
 
 [Sommaire](#les-cent-étages)

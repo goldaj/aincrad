@@ -13,6 +13,10 @@ L’animé fourni est la référence d’ambiance souhaitée. La géographie de 
 
 - [03 · Taft, forêt du 20ᵉ, plaine du 28ᵉ, labyrinthe du 27ᵉ et décors de Noël](03.md). Six numéros lus dans les images et comparés à la piste anglaise. [Conflit entre 28 et 29 résolu pour cette édition](../divergences.md#d17).
 
+- [04 · Les bois de Mishe et les massifs de Floria](04.md).
+- [05 · Relief de Pani, moulins de Danac, plan de Marten et venelles d’Algade](05.md).
+- [06 · Le point de vue sur les toits et la colline de la Croix](06.md).
+
 ## Mode de lecture
 
 L’identifiant AJ suivi du numéro d’épisode renvoie au fichier étudié. Le lien externe associé donne la notice de l’épisode. Les temps commencent à zéro, générique compris. Le découpage est d’abord guidé par un échantillonnage régulier et les sous-titres. Les plans utiles font ensuite l’objet de vérifications ciblées directement dans l’image, sans incruster les sous-titres. Aucun relevé ne prétend décrire toutes les images intermédiaires.

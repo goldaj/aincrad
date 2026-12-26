@@ -52,6 +52,11 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D44 · Les sept repères roses sont-ils sept villes ?](#d44) | 1 | Carte à deux degrés de détail |
 | [D45 · Quel côté de la ville regarde la porte aux deux tours ?](#d45) | 1 | Perspective et plan |
 | [D46 · La salle de la tour est-elle polychrome en permanence ?](#d46) | 1 | Éclairage variable |
+| [D47 · Le jardin de Marten est-il la place ronde du portail ?](#d47) | 57 | Deux plans, identité à confirmer |
+| [D48 · Quelle forme donner au monument du sommet ?](#d48) | 47 | Détail d’adaptation |
+| [D49 · Pani est-il le quartier du bastion ?](#d49) | 56 | Localités non raccordées |
+| [D50 · Arcade, Algade, Martin ou Marten ?](#d50) | 50, 57 | Noms propres et langues |
+| [D51 · Que désigne Cross Hill ?](#d51) | 19 | Toponyme et étendue |
 
 ## D01
 
@@ -294,9 +299,9 @@ Retenir la possibilité d’atteindre la dalle dans le premier SAO. Ne pas éten
 **Changement de monde** · [19ᵉ](../etages/019.md) · [20ᵉ](../etages/020.md) · [24ᵉ](../etages/024.md) · [27ᵉ](../etages/027.md)
 
 Les récits du château initial distinguent les étages. La chronologie situe le passage du 27ᵉ originel en juin 2023.<br>
-[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06)
 
-Mother’s Rosario ouvre le groupe 21–30 dans ALO. La visite du 24ᵉ se fait dans cette version. Mystery Labyrinth replonge vers le 20ᵉ à partir d’ALO. Cross Hill est aussi le nom d’un lieu du 19ᵉ dans le jeu.<br>
+Mother’s Rosario ouvre le groupe 21–30 dans ALO. La visite du 24ᵉ se fait dans cette version. Mystery Labyrinth replonge vers le 20ᵉ à partir d’ALO. Le nom Cross Hill est commun au jeu Integral Factor et au cartouche du 19ᵉ dans l’épisode 6. Le dessin des alentours doit être vérifié indépendamment.<br>
 [S2 JP · Mother’s Rosario 1](https://www.swordart-online.net/mothers/story/?id=ep18) · [Mother’s Rosario JP](https://www.swordart-online.net/mothers/) · [Mystery Labyrinth](https://www.kadokawa.co.jp/topics/10970/) · [Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081)
 
 **Incidence sur la carte**
@@ -368,8 +373,8 @@ Attribuer la plaine au 28ᵉ dans cette édition de l’animé. Ne rien reporter
 Dans Le Renne, §2818–2837, le gel, la marche et le sapin donnent un état de décembre. Le 49ᵉ possède une place à horloge. Le sapin en forêt est au 35ᵉ.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
 
-L’index de l’épisode 3 place un autre décor de fête en ville. L’épisode 4 et L’Épéiste noir montrent un bois aux conditions différentes.<br>
-[Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html) · [S1 · galerie 3](https://www.swordart-onlineusa.com/aincrad/story/?no=03) · [S1 · galerie 4](https://www.swordart-onlineusa.com/aincrad/story/?no=04) · [S1 JP · ép. 4](https://www.swordart-online.net/aincrad/story/?id=ep04)
+Le cartouche de l’épisode 3 à 13:25 fixe le marché au 49ᵉ. À 15:18, la forêt est celle du 35ᵉ. L’épisode 4 et L’Épéiste noir montrent un bois aux conditions différentes.<br>
+[Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html) · [S1 · galerie 3](https://www.swordart-onlineusa.com/aincrad/story/?no=03) · [S1 · galerie 4](https://www.swordart-onlineusa.com/aincrad/story/?no=04) · [S1 JP · ép. 4](https://www.swordart-online.net/aincrad/story/?id=ep04) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
 
 **Incidence sur la carte**
 
@@ -383,8 +388,8 @@ Ne pas fusionner les deux arbres. Conserver un état hivernal distinct à chaque
 
 **Traduction · japonais vérifié** · [47ᵉ](../etages/047.md)
 
-Dans SAO 2, première nouvelle, section 2, p. 29 du lecteur japonais, le terme 南 place la colline au sud. L’index japonais distingue forêt géante au nord et colline au sud.<br>
-[SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
+Dans SAO 2, première nouvelle, section 2, p. 29 du lecteur japonais, le terme 南 place la colline au sud. La piste anglaise de l’épisode 4 à 04:43 indique aussi le sud. L’index japonais distingue forêt géante au nord et colline au sud.<br>
+[SAO JP · extrait 2](https://bookwalker.jp/dea279d729-1397-406d-9a25-2a9d8141f517/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
 
 Le français §108 et l’anglais p. 25 indiquent le nord. Ils font ensuite sortir du village au nord puis marcher vers le nord, §385 et 400, p. 51 et 53. Ils placent aussi la forêt de fleurs géantes au nord.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
@@ -653,8 +658,8 @@ Nommer la zone « est » et préciser la direction « sud-est » pour le point t
 
 **Date · origine de l’écart ouverte** · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
 
-La chronologie japonaise de KADOKAWA les situe le 11 avril 2024.<br>
-[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+La chronologie japonaise de KADOKAWA les situe le 11 avril 2024. Le cartouche de Danac de l’épisode 5 à 03:13 confirme cette date.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
 
 Le récit anglais nomme le 23 du mois des Fleurs de cerisier le lendemain. Un dialogue précise que la veille était le deuxième 22 avril passé en jeu. La date de l’événement commémoré est distincte.<br>
 [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
@@ -692,8 +697,8 @@ Laisser le départ de cette seconde visite en suspens. Le premier trajet à deux
 La version anglaise en toutes lettres fait quitter la ville puis marcher une vingtaine de minutes.<br>
 [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
-Le second témoin compte la marche depuis les rues principales. Les vues nocturnes montrent l’arrivée, sans échelle et sans numéro.<br>
-[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073) · [S1 · galerie 6](https://www.swordart-onlineusa.com/aincrad/story/?no=06)
+Le second témoin compte la marche depuis les rues principales. La galerie seule ne comporte pas le numéro. Dans le fichier fourni, le cartouche de 05:49 fixe le lieu au 19ᵉ.<br>
+[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073) · [S1 · galerie 6](https://www.swordart-onlineusa.com/aincrad/story/?no=06) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06)
 
 **Incidence sur la carte**
 
@@ -878,5 +883,95 @@ De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. �
 **Incidence sur la carte**
 
 Lire l’architecture sur les vues calmes. Garder la couleur irisée comme état temporaire sans en faire la matière de toute la tour.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D47
+
+### Le jardin de Marten est-il la place ronde du portail ?
+
+**Deux plans, identité à confirmer** · [57ᵉ](../etages/057.md)
+
+Le roman anglais attribue une forme ronde à la place de l’incident, l’église au côté nord et le portail à la même place le lendemain.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073)
+
+À 11:40 de l’épisode 5, une grande fontaine éclairée se voit devant une façade à deux tours. La vue plongeante de 14:50 montre un jardin rectangulaire à six parterres et des bâtiments analogues, dont une façade à deux tours sous une coupole.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
+
+**Incidence sur la carte**
+
+Présenter deux schémas. La répétition de la façade et de la fontaine rapproche les plans de l’animé. Aucun cartouche de portail ne prouve qu’il s’agit de la place du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D48
+
+### Quelle forme donner au monument du sommet ?
+
+**Détail d’adaptation** · [47ᵉ](../etages/047.md)
+
+Dans L’Épéiste noir, la clairière fleurie a une pierre blanche au centre.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le plan de 15:12 dans l’épisode 4 montre un petit élément dressé à sommet découpé, sombre à contre-jour avec une lueur jaune. Le sommet s’ouvre sur une voie de brique.<br>
+[S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
+
+**Incidence sur la carte**
+
+Conserver la pierre du récit et la silhouette de la série. L’éclairage jaune d’une scène précise ne fixe pas une émission permanente de la pierre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D49
+
+### Pani est-il le quartier du bastion ?
+
+**Localités non raccordées** · [56ᵉ](../etages/056.md)
+
+Le plan du 6 mars donne パニ. Plusieurs aiguilles de pierre percées d’ouvertures entourent un passage étroit et un grand porche bas.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+Le tome 8 évoque une voie de brique rouge et un bâtiment fortifié aux pinacles blancs au-dessus d’une ville, à une autre date.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html)
+
+**Incidence sur la carte**
+
+Conserver deux ensembles jusqu’à ce qu’un trajet, un nom ou un plan commun permette de les raccorder. La date de mars ne localise pas le siège visité en avril.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D50
+
+### Arcade, Algade, Martin ou Marten ?
+
+**Noms propres et langues** · [50ᵉ](../etages/050.md) · [57ᵉ](../etages/057.md)
+
+À 12:31 de l’épisode 5, on lit アルゲード et la piste écrit Arcade. À 06:07, l’image donne マーテン et la piste Martin.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05)
+
+Les traductions des romans retiennent Algade et Marten. La chronologie japonaise donne マーテン au 57ᵉ et le numéro des deux villes peut être recoupé.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+**Incidence sur la carte**
+
+Indexer les noms japonais avant les alias de traduction. Ces écarts ne modifient ni le numéro, ni le nombre de villes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D51
+
+### Que désigne Cross Hill ?
+
+**Toponyme et étendue** · [19ᵉ](../etages/019.md)
+
+Le cartouche de 05:49 de l’épisode 6 donne 十字の丘 et son numéro 19. La piste anglaise place cette petite hauteur à la sortie du bourg à 09:46.<br>
+[S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06)
+
+Le jeu emploie aussi ce nom dans le cadre d’une zone. Des index secondaires proposent un nom distinct pour la ville.<br>
+[Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081) · [Index SAOP · 19](https://w.atwiki.jp/saop/pages/325.html)
+
+**Incidence sur la carte**
+
+La colline a désormais un nom attesté dans la série. Le garder distinct de celui de la ville et ne pas reprendre d’office l’étendue de la zone du jeu.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
