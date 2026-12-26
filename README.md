@@ -11,11 +11,11 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 | Couverture | Résultat dans cette version |
 |---|---|
 | 100 fiches | 30 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 70 avec 0 % dans cette grille. |
-| 14 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [55ᵉ](etages/055.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
-| 16 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 272 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
-| 18 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 30 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 15 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [55ᵉ](etages/055.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
+| 17 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
+| 283 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 19 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
+| 33 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -42,7 +42,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [003](etages/003.md) | SAO · planche traduite | Une forêt profonde avec ville arboricole, cours d’eau et chemin de col. La carte retrouvée détaille surtout le secteur sud. | 60 % | 80 % | [Plan](docs/cartes/003.md) |
 | [004](etages/004.md) | SAO · planche traduite | Une ville blanche à canaux, un lac de caldeira, des villages et des châteaux séparés par des reliefs et des chenaux. | 70 % | 85 % | [Plan](docs/cartes/004.md) · [Écarts](etages/004.md#points-à-arbitrer) |
 | [005](etages/005.md) | SAO · planche traduite | Entre la ville en ruine et la tour, une coupe fait apparaître catacombes, tunnel, habitat en creux, bois mort et grand dédale. | 65 % | 80 % | [Plan](docs/cartes/005.md) · [Écarts](etages/005.md#points-à-arbitrer) |
-| [006](etages/006.md) | SAO · mention | La ville est organisée autour d’énigmes. Des sources indirectes évoquent un pavage géométrique et un bourg à ponts. | 15 % | 45 % | [Écarts](etages/006.md#points-à-arbitrer) |
+| [006](etages/006.md) | SAO · roman et manga | Autour d’un lac en étoile, le trajet passe de la forêt à la terre aride de Galey, aux marais, aux cavernes puis au désert de la tour. | 70 % | 80 % | [Plan](docs/cartes/006.md) · [Écarts](etages/006.md#points-à-arbitrer) |
 | [007](etages/007.md) | SAO · planche traduite | De Lectio à l’est à la tour à l’ouest, deux axes contournent une forêt. Montagnes au nord, plaine et rivage de Volupta au sud. | 70 % | 85 % | [Plan](docs/cartes/007.md) · [Écarts](etages/007.md#points-à-arbitrer) |
 | [008](etages/008.md) | SAO · planche traduite | Une ceinture d’eau entoure un domaine boisé avec une capitale et un château. Friben et le labyrinthe sont sur l’extérieur. | 65 % | 75 % | [Plan](docs/cartes/008.md) · [Écarts](etages/008.md#points-à-arbitrer) |
 | [009](etages/009.md) | Aucun | Une piste de château royal reste à vérifier. Integral Factor montre deux types de forêt. | 0 % | 25 % | — |

@@ -11,6 +11,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [3ᵉ · La forêt au sud de la crête](003.md) | Deux franchissements distincts au sud et à l’ouest de la ville ressortent de la planche. La tour ne figure pas sur la portion de terrain représentée. Ne pas la coller derrière le village. |
 | [4ᵉ · Canaux, caldeira et lacs fortifiés](004.md) | Le plan et la coupe hydrologique sont deux problèmes différents. Le diamètre annoncé de la caldeira, environ 300 m dans la légende traduite, ne mesure pas tout le réseau. |
 | [5ᵉ · Coupe à travers les ruines](005.md) | La coupe ne donne aucun azimut pour la ville en contrebas ni aucune longueur de tunnel. La position de la tour sur la droite du document ne signifie pas « à l’est ». |
+| [6ᵉ · Les cinq secteurs du lac de Talpha](006.md) | La rotation des secteurs et leurs caractères sont connus par la légende traduite et le texte. Les angles, les altitudes, les largeurs des passes et le contour de chaque bras du lac demeurent inconnus. Le dessin ne fixe pas le tracé des routes. |
 | [7ᵉ · Du départ oriental au labyrinthe occidental](007.md) | L’emplacement relatif du cours d’eau est lisible. Ses profondeurs, les distances et la liaison précise de chaque village à l’entrée de la tour ne sont pas cotés. |
 | [8ᵉ · Un anneau d’eau autour du domaine intérieur](008.md) | Le tracé du bord et de la rive peut être schématisé. Le nombre d’arbres, les dimensions du palais et la couverture intégrale du sol sont inconnus. |
 | [22ᵉ · Les deux rives et le site du chalet](022.md) | Les 2 km ne relient pas le chalet à Coral. Le temps de marche vers le portail et la marche depuis la maison ont des destinations distinctes. |
@@ -37,6 +38,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | 3 | Planche de la forêt brumeuse, légende anglaise | Portion méridionale, ponts et trouée de crête. Les régions au nord manquent. |
 | 4 | Planche légendée en portugais associée à Progressive 9 | Méandres, lacs, liaison dessinée sous le relief, tour et deux places fortes. |
 | 5 | Coupe avec légende anglaise | Profondeurs relatives, tunnel, puits et cuvette habitée. Ne fournit pas de plan global. |
+| 6 | Texte de la fiche géographique anglaise et légendes indexées, voir le [relevé](../sources/progressive-6.md) | Cinq secteurs, crêtes et lac central. L’image japonaise reste à contrôler. |
 | 7 | Planche en anglais | Deux routes, trois secteurs de franchissement, plaine et rivage. |
 | 8 | Planche de Progressive 10 en traduction communautaire | Anneau d’eau, domaine intérieur, deux ponts, ville et tour en périphérie. |
 

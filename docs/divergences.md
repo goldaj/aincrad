@@ -17,7 +17,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D09 · Canyons secs ou canaux navigables ?](#d09) | 4 | Époques du même monde |
 | [D10 · Sol naturel, ruines et ville souterraine](#d10) | 5 | Coupe ou plan |
 | [D11 · Jusqu’où allait la bêta ?](#d11) | 6, 10 | Évolution du récit |
-| [D12 · Trois changements de décor dans Integral Factor](#d12) | 6, 7, 8 | Univers dérivés |
+| [D12 · Quels secteurs montre Integral Factor ?](#d12) | 6, 7, 8 | Emprise et continuité |
 | [D13 · Y a-t-il du sol sous les arbres ?](#d13) | 8 | Récits de périodes différentes |
 | [D14 · Un retour dans ALO ne prouve pas un paysage identique](#d14) | 19, 20, 24, 27 | Changement de monde |
 | [D15 · Où se trouve la maison du 22ᵉ ?](#d15) | 22 | Trois positions à distinguer |
@@ -36,6 +36,9 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D28 · Arène et salle en dôme](#d28) | 75 | Confusion de deux lieux |
 | [D29 · Deux campagnes de jeu au-delà du 75ᵉ](#d29) | 77, 79, 81, 83, 85, 87, 89, 91, 92, 94, 96, 99, 100 | Jeu contre jeu |
 | [D30 · Silhouette aérienne ou élévation métallique ?](#d30) | 1, 100 | Illustrations et perspectives |
+| [D31 · Pourquoi la carte impose-t-elle un détour si le récit traverse le lac ?](#d31) | 6 | Voie ordinaire et situation exceptionnelle |
+| [D32 · Une forteresse au-dessus ou au-dessous du plateau ?](#d32) | 6 | Point de vue et formulation |
+| [D33 · Tour à l’est ou au sud-est ?](#d33) | 6 | Échelle du repère |
 
 ## D01
 
@@ -237,19 +240,19 @@ Vérifier l’état des deux éditions japonaises. Le second passage ne se rédu
 
 ## D12
 
-### Trois changements de décor dans Integral Factor
+### Quels secteurs montre Integral Factor ?
 
-**Univers dérivés** · [6ᵉ](../etages/006.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
+**Emprise et continuité** · [6ᵉ](../etages/006.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
 
-Les références de Progressive mettent l’accent sur une ville à énigmes, une ville de loisirs estivale et deux axes de circulation et un lac annulaire boisé.<br>
-[Progressive JP 5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
+Les romans distinguent cinq secteurs au 6ᵉ, dont des marais à l’ouest. Le 7ᵉ présente deux axes et un lieu de villégiature au bord de l’eau. Le 8ᵉ s’organise autour d’un lac annulaire et de bois.<br>
+[Progressive JP 5](https://bookwalker.jp/debdf0719f-3ae2-4c6f-b644-30c985477fa6/) · [Progressive JP 6](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive JP 10](https://bookwalker.jp/decaa7632c-602f-4a47-a561-cadb8acac7bf/) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
 
 Le jeu propose une zone humide au 6ᵉ, une forêt pluvieuse au 7ᵉ et un bois gelé au 8ᵉ.<br>
 [Notice IF japonaise reprise · 6](https://mochiyuki39.com/saoif-floor6-addnews/) · [Notice IF japonaise reprise · 7](https://mochiyuki39.com/saoif-floor7-addnews/) · [Notice IF japonaise reprise · 8](https://mochiyuki39.com/saoif-floor8-addnews/)
 
 **Incidence sur la carte**
 
-Les zones du jeu peuvent représenter des secteurs distincts. Aucune preuve ne les place sur les itinéraires des livres. Traiter séparément les variantes de saison.
+Au 6ᵉ, un marais existe déjà dans le roman. La similitude de milieu ne prouve aucune identité de position, d’étendue ou de route. Conserver les variations d’aspect des autres étages dans les versions du jeu.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -574,5 +577,59 @@ Le visuel japonais de la série met en avant des ceintures métalliques superpos
 **Incidence sur la carte**
 
 Conserver les décalages de silhouette comme variantes visuelles. Les anneaux visibles ne sont pas un comptage des cent étages. Le grand cercle doré de l’affiche est traité comme élément de composition.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D31
+
+### Pourquoi la carte impose-t-elle un détour si le récit traverse le lac ?
+
+**Voie ordinaire et situation exceptionnelle** · [6ᵉ](../etages/006.md)
+
+L’encadré de géographie du tome 6 EN indique cinq régions enchaînées dans le sens inverse des aiguilles d’une montre. Les crêtes barrent l’accès direct depuis le nord-est à la tour voisine.<br>
+[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+Le texte du roman, repères 49 et 145 du témoin numérique, décrit un retour direct en marchant sur la surface du lac sous une condition spéciale.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Dessiner l’eau au centre, conserver les crêtes et distinguer le raccourci de l’itinéraire terrestre. N’ajouter ni pont fixe ni chaussée. Le caractère praticable de l’eau peut rester hors de l’étude des décors.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D32
+
+### Une forteresse au-dessus ou au-dessous du plateau ?
+
+**Point de vue et formulation** · [6ᵉ](../etages/006.md)
+
+La notice japonaise du manga Canon 2 décrit la forteresse de Galey qui se dresse en terrain aride. Cette formulation évoque une présence imposante, sans en donner l’altitude.<br>
+[Canon 2 JP](https://www.kadokawa.co.jp/product/322204000371/)
+
+La scène des toits du roman 6 traduit la situe dans une excavation naturelle. Le bâtiment central dépasse les deux ailes et son faîte est au niveau du rebord de la cuvette.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
+
+**Incidence sur la carte**
+
+L’édifice peut dominer une cour tout en restant partiellement enfoui vu de la lande. Préserver les deux descriptions. Contrôler une coupe japonaise ou le passage japonais avant de fixer les hauteurs.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D33
+
+### Tour à l’est ou au sud-est ?
+
+**Échelle du repère** · [6ᵉ](../etages/006.md)
+
+Le nom de la cinquième région dans la légende anglaise est oriental.<br>
+[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+Le texte qui accompagne la carte place plus précisément la tour du côté sud-est du plateau. Les deux indications se trouvent sur le même feuillet.<br>
+[Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Nommer la zone « est » et préciser la direction « sud-est » pour le point terminal. Attendre la légende japonaise pour fixer son angle exact.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

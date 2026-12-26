@@ -39,3 +39,5 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Publier le classeur de consultation. Interrompre la navigation interactive pendant l’ouverture de l’aperçu de Progressive 6. À ce stade, le dossier compte 272 observations et lacunes, 30 comparaisons et 630 identifiants de sources.
 - **Utilisateur** — « Continue là où tu t'es arrêté sur Progressive 6 et continue de TOUT scanner. Par contre fais le en arrière plan sans prendre le contrôle de mon PC et mets à jour le github au fur et à mesure. »
 - **Assistant** — Reprendre par le 6ᵉ avec des lectures documentaires sans intervention sur les fenêtres ou les périphériques de l’utilisateur. Publier chaque lot après vérification.
+
+- **Assistant** — Lecture de Progressive 6 en anglais, feuillet géographique et passages indexés. Vérification des titres, du milieu de Galey et de la continuité avec Progressive 5 dans les notices japonaises des romans et du manga. Repérer le raccourci par le lac et le relief de la cuvette. Le japonais du corps du roman et la planche originale restent à vérifier.
