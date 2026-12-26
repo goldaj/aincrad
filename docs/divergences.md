@@ -111,6 +111,10 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D110 · Auberge sur la place ou dans la rue nord ?](#d110) | 35, 73 | Précision différente selon le récit |
 | [D111 · Le pied du sommaire situe-t-il l’ouverture du manga ?](#d111) | 1, 55 | Élément éditorial répété |
 | [D112 · Le résumé de Re:Aincrad 5 situe-t-il sa première planche ?](#d112) | 19, 63 | Portée du résumé |
+| [D113 · Le site de Curable Pain est-il au 2ᵉ ou au 3ᵉ ?](#d113) | 2, 3 | Erratum japonais officiel |
+| [D114 · Lacs et montagnes de Medai décrivent-ils le même chemin ?](#d114) | 1 | Portée du texte et du dessin |
+| [D115 · De quel côté chercher les ruines traversantes ?](#d115) | 1 | Révisions des cartes de lecteurs |
+| [D116 · Quelle partie de la plaine de Rata est humide ?](#d116) | 1 | Descriptions complémentaires |
 
 ## D01
 
@@ -136,15 +140,15 @@ Référence documentaire au sud. Contrôler séparément le passage de la clôtu
 
 **Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
 
-Le texte japonais du ch. 3, partie 5, nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens.<br>
-[SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+Au ch. 3, partie 5, le japonais nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens. Les trois portes de The Next Day éclairent la forme abrégée « ouest ».<br>
+[SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/)
 
 Le français indique le nord dans les deux passages, §491 et §499, ainsi que V5 p. 34–35.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
-Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépendamment. Le village reste anonyme au tome 1. Le Premier Jour en anglais nomme Horunka et l’associe à cette sortie.
+Garder la sortie nord-ouest pour ce trajet. La porte nord existe aussi et dessert la plaine de Rata dans la traduction de 七日目. Le village reste anonyme au tome 1. Le Premier Jour en anglais nomme Horunka et l’associe à cette sortie.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -172,15 +176,15 @@ Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le
 
 **Adaptation japonaise** · [1ᵉʳ](../etages/001.md)
 
-Les réunions d’Aria sont associées à la place de la fontaine de Tolbana. Les deux textes locaux reprennent la scène.<br>
-[Aria JP · 5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html) · [Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
+Les réunions d’Aria sont associées à la place de la fontaine de Tolbana. Les deux textes locaux reprennent la scène. Dans le panorama de 七日目 en traduction on distingue aussi un amphithéâtre près des moulins.<br>
+[Aria JP · 5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html) · [Aria JP · 6](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100122009.html) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [七日目 · The Seventh Day](https://sao-p.net/novelty/)
 
-Dans l’épisode 2, le plan de 00:16 montre la fontaine sur une pelouse. À 02:17 et 03:20 la réunion se tient sur des gradins en demi-cercle. Le jeu relie un centre à un amphithéâtre.<br>
+L’épisode 2 montre la fontaine sur une pelouse à 00:16. À 02:17 et 03:20 la réunion se tient sur des gradins en demi-cercle. Le jeu relie un centre à un amphithéâtre.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S1 · galerie 2](https://www.swordart-onlineusa.com/aincrad/story/?no=02) · [Mini-carte IF · 3](https://saoiffandom.blogspot.com/2018/05/central-tolbana.html)
 
 **Incidence sur la carte**
 
-Conserver deux espaces dans la lecture de l’animé. Ne pas placer les gradins contre la fontaine sans raccord. Le lieu de la réunion change entre le roman et la série.
+Conserver deux espaces. Le lieu de réunion varie selon le support. Les gradins sont également signalés hors de l’adaptation animée. Ni leur orientation par rapport à la place ni l’écart entre les deux ne sont donnés.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1963,6 +1967,78 @@ Le début du chapitre 30 indique 第十九層 et 十字の丘 sur la vue des hau
 **Incidence sur la carte**
 
 Conserver la dalle et l’arbre au 19ᵉ seulement. Le front de progression de la suite du volume ne permet pas de renseigner la géographie du 63ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D113
+
+### Le site de Curable Pain est-il au 2ᵉ ou au 3ᵉ ?
+
+**Erratum japonais officiel** · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md)
+
+L’édition papier du supplément de Scherzo porte ズムフト (Zumfut) p. 13, ligne 13, selon le relevé des erreurs d’Aniplex. Ce nom désigne la ville du 3ᵉ.<br>
+[Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Curable Pain](https://sao-p.net/bddvd/) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
+
+Le correctif d’Aniplex donne ウルバス (Urbus), la ville du 2ᵉ. Le repère japonais d’Urbus apparaît aussi dans la chronologie de la série.<br>
+[Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html)
+
+**Incidence sur la carte**
+
+Appliquer la correction au seul passage signalé. Aucune liaison ou terrasse commune aux deux villes ne découle de l’erreur imprimée.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D114
+
+### Lacs et montagnes de Medai décrivent-ils le même chemin ?
+
+**Portée du texte et du dessin** · [1ᵉʳ](../etages/001.md)
+
+Aria en japonais décrit les lacs dans le secteur nord-est après les prairies. La section 5 nomme Medai pour son commerce.<br>
+[Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html) · [Aria JP · 5](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100114226.html)
+
+The Next Day en traduction donne les montagnes sur le chemin oriental du village. Le dessin de lecteurs le place au contact des eaux, sans dessiner cette traversée.<br>
+[その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png)
+
+**Incidence sur la carte**
+
+Garder les deux milieux et l’approche par le relief comme contraintes distinctes. Ni le port du village ni un chemin au bord de l’eau ne sont établis.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D115
+
+### De quel côté chercher les ruines traversantes ?
+
+**Révisions des cartes de lecteurs** · [1ᵉʳ](../etages/001.md)
+
+Les deux premières cartes de l’index placent les ruines à l’ouest. La toute première est même légendée 2ᵉ alors que les villes et la tour indiquent le 1ᵉʳ.<br>
+[Atwiki 1 · initiale](https://img.atwiki.jp/saop/attach/13/20/aincrad01.png) · [Atwiki 1 · rév. 2](https://img.atwiki.jp/saop/attach/13/21/aincrad01_rev2.png) · [Index SAOP · 1](https://w.atwiki.jp/saop/pages/13.html)
+
+Les versions 3 et 4 déplacent le franchissement à l’est, vers Medai. Le texte de 七日目 lu en anglais donne les ruines au nord de Medai, la grotte au nord d’Horunka et le canyon au centre.<br>
+[七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Atwiki 1 · rév. 3](https://img.atwiki.jp/saop/attach/13/81/aincrad01_rev3.png) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png)
+
+**Incidence sur la carte**
+
+Retenir les ruines orientales pour le franchissement à titre provisoire. Ne pas effacer d’autres ruines éventuelles à l’ouest. La révision du croquis ne prouve pas l’absence de tout vestige de ce côté.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D116
+
+### Quelle partie de la plaine de Rata est humide ?
+
+**Descriptions complémentaires** · [1ᵉʳ](../etages/001.md)
+
+The Next Day décrit des herbages puis un marais à franchir avant le ravin.<br>
+[その次の日 · The Next Day](https://sao-p.net/aria/novelty/)
+
+The Seventh Day nomme la plaine et le canyon sans tracer les rives du secteur humide. Le dessin japonais la colore uniformément.<br>
+[七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png)
+
+**Incidence sur la carte**
+
+Conserver une transition humide sur cette route. Ne pas colorer toute la plaine en marais ou réduire la voie à une prairie sèche.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

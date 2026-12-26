@@ -8,7 +8,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 
 | Schéma à ouvrir | Limite principale |
 |---|---|
-| [1ᵉʳ · La traversée du premier plateau](001.md) | Le texte confirme l’orientation des secteurs, la tour au nord et l’enceinte méridionale. Les deux branches ne constituent pas deux chemins routiers prouvés jusqu’à Tolbana. Le relief intermédiaire demeure ouvert. |
+| [1ᵉʳ · La traversée du premier plateau](001.md) | Le canyon et les ruines conduisent au secteur nord. On ignore où leurs chemins rejoignent celui de la grotte. Les trois courbes ne dessinent ni les pentes ni le réseau hydrographique. |
 | [2ᵉ · Deux bourgs évidés et un vallon minier](002.md) | Le chemin du pont naturel peut emprunter une partie de la route vers l’ouest. Le croquis de fans suggère un raccord avec Taran qui reste à établir. |
 | [3ᵉ · Trois installations dans la forêt de brume](003.md) | Le col mène à une région au nord de la carte. La tour et le dernier bourg ne sont pas situés sur le dessin. La rivière et les routes ne donnent aucune mesure de la largeur du plateau. |
 | [4ᵉ · De l’îlot d’arrivée à la pointe méridionale](004.md) | Le plan et la coupe hydrologique sont deux problèmes différents. Le diamètre indiqué pour la caldeira ne mesure ni le lac d’Usco ni celui du château. La superposition des canaux couverts et de la rivière ne prouve pas une connexion. |

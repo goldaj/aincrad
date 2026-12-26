@@ -10,6 +10,8 @@
 |---|---|---|---|
 | Château | 100 plateaux superposés | [SAO 1 JP, prologue et ch. 3](../divergences.md#d66) | Épaisseur et nombre de ceintures visibles en façade |
 | Base | Diamètre voisin de 10 km | [Structure et entretien avec l’auteur](../chateau.md) | La couronne de pierre et les falaises peuvent casser le cercle habitable. |
+| [1 · Devant la grotte](../sources/premiers-jours.md) | Moins de 20 m de terrain dégagé avant le rocher | 七日目, traduction EN. Distance depuis la lisière au dernier débouché | Hauteur et épaisseur du ressaut inconnues |
+| [1 · Salle souterraine](../sources/premiers-jours.md) | Environ 20 m de large sur 35 m de profondeur | 七日目, traduction EN. Une salle éclairée par la sortie | Hauteur de la voûte, nombre de galeries et emprise des concrétions |
 | [1 · Cité du Départ](001.md) | 20 % du disque dans les traductions de SAO 1. Rempart d’environ 1 km de diamètre en demi-cercle dans Aria JP | [D67](../divergences.md#d67) | Deux emprises à conserver séparément, sans agrandir toute l’enceinte pour faire coïncider les chiffres. |
 | [1 · première tour](001.md) | Environ 300 m de diamètre et 100 m de haut, 20 niveaux internes | [Aria](../sources/aria.md) | Ni niveaux de 5 m obligatoires ni modèle de toutes les tours |
 | [2 · accès à Urbus](002.md) | 48 marches en lacets, ville distante d’environ 1 km, mesa d’environ 300 m de diamètre | [Traductions fournies](../sources/progressive-1-2.md) | Ne pas confondre dénivelé, longueur du chemin et largeur de ville. |

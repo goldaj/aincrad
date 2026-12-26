@@ -49,3 +49,7 @@ La distinction japonaise entre 一階 et 二階 se rapporte au logement. Chaque 
 2. **Profondeur.** S §751 et G1 §740 donnent environ 20 m de largeur et 100 m de profondeur. Le rectangle théorique a un rapport de 1 à 5. La planche du labyrinthe dont une zone est restée blanche aide à estimer l’espace. Ces chiffres décrivent la pièce, sans donner le diamètre de la tour.
 3. **Éclairage.** S §754–755, 1035 et G1 §743–744, 1011 décrivent de la pierre fissurée, des feux de part et d’autre, allumés de proche en proche vers le fond, puis un passage de l’orange au jaune. Dans l’épisode, le sol reprend provisoirement le chatoiement des parois. Retrouver l’état plus calme entre 17:55 et 19:35. [D46](../divergences.md#d46).
 4. **Raccord vertical.** Derrière le siège du fond, une petite porte ouvre sur l’escalier intérieur en colimaçon. Une fois la porte haute franchie, le paysage s’ouvre sur des reliefs tabulaires verts. Un autre escalier, taillé à flanc de rocher, redescend à gauche sur **48 marches** avant la marche vers Urbus (S §1101–1109, 1174, 1187 et G1 §1079–1082, 1151). Les 48 marches ne mesurent donc pas la distance entre deux dalles. [Coupe du 2ᵉ](../cartes/002.md).
+
+## Les autres accès
+
+Les [deux récits annexes](premiers-jours.md) donnent le rôle des portes de la Cité du Départ, la traversée de la barrière rocheuse et une seconde vue du bourg. Garder la place à la fontaine et l’amphithéâtre distincts. Un [erratum d’Aniplex](../divergences.md#d113) concerne Urbus au 2ᵉ.
