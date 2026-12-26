@@ -44,3 +44,7 @@ Les fiches de la série principale utilisent le titre de l’arc pour localiser 
 ### Le cas d’Alne
 
 Dans **Calibur du tome 8**, les passages sur les ruelles, les cours et la porte ronde en bois se situent à Alne, dans ALO. L’enchevêtrement des rues rappelle celui d’Algade, mais ne décrit pas le 50ᵉ. Le même volume permet de distinguer [les deux récits situés dans le premier SAO](sources/sao-8.md).
+
+## Contrôle après l’épisode 14
+
+La [grille de Fairy Dance](visuel/fairy-dance.md) écarte les sites dont les cartouches japonais situent l’action dans un autre monde. Le [rêve de la maison](visuel/15.md) et le [montage de souvenirs](visuel/23.md) sont examinés séparément. La ressemblance entre deux dômes est explicitement verbalisée dans le tome 4. [D64](divergences.md#d64) distingue la comparaison de la localisation réelle du lierre.

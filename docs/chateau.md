@@ -60,3 +60,11 @@ Les personnages, les combats et les quêtes ne sont pas des composantes du futur
 À 02:15–02:20, la caméra s’éloigne de l’enveloppe. Des prolongements latéraux apparaissent sur un même plan horizontal. À 15:06–15:08, une représentation pédagogique passe du disque vu d’en haut à une vue oblique qui montre la dalle et les volumes verticaux. L’animation de 15:15–15:16 condense ensuite la progression. Ce changement de vue aide à distinguer **extension latérale**, **anneau visible** et **plateau habitable**. Le nombre d’anneaux à l’extérieur ne donne pas une coupe exacte des cent sols.
 
 Voir [le relevé du premier épisode](visuel/01.md) pour le rapport entre les points affichés, le tracé du chemin et la vue de la ville. La comparaison avec les deux illustrations en page 7 reste ouverte pour les éléments de structure masqués par la perspective.
+
+## Trois cadrages de la saison 1
+
+1. **Vu depuis les arbres**. Le [22ᵉ, épisode 12 à 22:00](visuel/12.md) montre comment un pilier rejoint la dalle et comment son ombre prolonge sa silhouette sous le plafond. La luminosité de la bande de ciel varie entre les appuis.
+2. **Vu de l’extérieur**. L’[épisode 14 à 18:05 et 19:09](visuel/14.md) donne la silhouette circulaire et le détail de la grande flèche. Le support de plusieurs étages est déjà en cours de disparition.
+3. **Vu depuis un autre jeu**. Les intervalles dorés, les structures suspendues sous la base et les flèches latérales de l’[épisode 25](visuel/25.md) appartiennent à l’apparition du Nouvel Aincrad. T4 §2598 y mentionne trois appuis. [D65](divergences.md#d65) explique les limites de la comparaison.
+
+Pour préciser le sens de « sous-face », « couronne » et « plans de profondeur » et les retrouver à l’écran, voir le [vocabulaire des paysages](visuel/langage.md).

@@ -68,6 +68,9 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D60 · Bloc cubique ou dalle de faible hauteur ?](#d60) | 1 | Volume et perspective |
 | [D61 · Tour-horloge et monument de la place](#d61) | 1 | Motifs possiblement distincts |
 | [D62 · La masse dorée de l’épisode 12 est-elle le château ?](#d62) | 1, 100 | Image d’explication du système |
+| [D63 · Arbre fruitier, cyprès et conifères du chalet](#d63) | 22 | Souvenir et état de la scène |
+| [D64 · Le dôme est-il tapissé de lierre ?](#d64) | 75 | Comparaison entre deux mondes |
+| [D65 · Compter les appuis du château depuis l’apparition finale ?](#d65) | 1, 100 | Nouvel Aincrad |
 
 ## D01
 
@@ -1182,5 +1185,59 @@ La silhouette à bandes concentriques et à sommet rouge est visible en extérie
 **Incidence sur la carte**
 
 Garder l’image explicative au dossier technique de l’animé. Aucune tour ni passerelle physique du château ne se déduit des extensions dorées.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D63
+
+### Arbre fruitier, cyprès et conifères du chalet
+
+**Souvenir et état de la scène** · [22ᵉ](../etages/022.md)
+
+Au début du tome 3, la lumière passe dans la cime d’un cyprès. Le lac est au loin et une brise est évoquée. Le retour sur le rêve au §386 nomme le 22ᵉ.<br>
+[T3 · SAO 3 FR](lectures.md#concordance-des-exemplaires)
+
+L’épisode 15 montre à 00:10 une branche chargée de fruits rouges devant la maison. Les conifères occupent un autre plan. L’épisode 11 situe le balcon devant les conifères et le lac.<br>
+[S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+**Incidence sur la carte**
+
+Conserver la relation du chalet aux bois. Isoler l’arbre fruitier comme indice du rêve. Le rouge qui envahit la scène illustre sa transformation et ne donne pas une saison des arbres.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D64
+
+### Le dôme est-il tapissé de lierre ?
+
+**Comparaison entre deux mondes** · [75ᵉ](../etages/075.md)
+
+Dans T4 §1107 la forme de la salle de l’Arbre-Monde rappelle le 75ᵉ. Au §1108, le lierre appartient à la salle présentement visitée. L’épisode 22 à 09:10 et 13:00 montre un réseau de ramifications et d’ouvertures lumineuses.<br>
+[T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires) · [S1 · 22, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep22)
+
+T1 §2422–2449 décrit la galerie, la porte et la salle de la tour d’origine. Les épisodes 13 et 14 montrent la paroi sombre, ses larges bandes courbes et des marches.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+**Incidence sur la carte**
+
+Limiter le rapprochement à la forme générale en dôme. Conserver les lianes et le semis d’ouvertures dans la variante d’un autre jeu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D65
+
+### Compter les appuis du château depuis l’apparition finale ?
+
+**Nouvel Aincrad** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+Dans le tome 4 §2593–2612, trois appuis pendent sous le château qui revient. Les intervalles entre couches sont lumineux. L’épisode 25 à 20:20 et 22:00 montre aussi des prolongements latéraux horizontaux dans une autre perspective.<br>
+[T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires) · [S1 · 25, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep25)
+
+La planche p. 7 des romans, la vue extérieure de l’épisode 14 et les piliers observés depuis le 22ᵉ décrivent le château d’origine, à différentes échelles.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+**Incidence sur la carte**
+
+Les poutres latérales, les pièces sous la base et les appuis entre deux dalles ont des fonctions et des positions distinctes. Ne pas imposer au premier château le décompte donné à la réapparition.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

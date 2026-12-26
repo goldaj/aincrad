@@ -70,3 +70,5 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Les épisodes 7 à 10 confirment quinze nouvelles mentions de plateaux, dont la montagne de l’ouest au 55ᵉ. Distinguer une carte intérieure de la carte extérieure du 74ᵉ. Conserver les deux transcriptions anglaises de la même rue du 50ᵉ et les deux descriptions du seuil du 74ᵉ.
 
 - **Assistant** — Épisodes 11 à 14. La place de transfert de Collinia et le colisée portent la même graphie japonaise. Yurinia est une traduction divergente. Distinguer les lacs du 22ᵉ, le cap du départ, la destination et le site temporaire. Séparer la salle du 75ᵉ, l’observatoire extérieur et le couronnement du château.
+
+- **Assistant** — Couverture des 25 épisodes par indexation des pistes et repérage visuel. Sur les quarante-trois cartouches du premier arc, 42 numéros coïncident et le numéro de Tolbana est omis dans la piste. Aucune piste française dans ces copies. Maintenir à part le rêve, les reprises de décor, le dôme comparé et le nouveau château. Le guide de langage illustré par des minutages distingue les observations et les propositions pour 20 plateaux.

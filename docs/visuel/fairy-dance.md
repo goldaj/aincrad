@@ -1,0 +1,44 @@
+# Épisodes 15 à 25 · identifier le monde avant le lieu
+
+[Guide de la saison](README.md) · [Dossiers des mondes](../mondes.md) · [Onze notices japonaises](../sources/animation.md#fairy-dance)
+
+À partir de l’épisode 15, il faut distinguer le cadre du récit de ce dont il est question dans les dialogues. Le château remémoré, l’héritage technique des serveurs et un nouveau château réapparu dans le ciel ont trois valeurs documentaires différentes. Les temps de cette grille se réfèrent aux fichiers étudiés, identifiés de AJ15 à AJ25.
+
+## Ce qui peut revenir dans l’atlas
+
+- **[15 · La vue du chalet](15.md)**. À rapprocher du tome 3. L’épisode montre une variante extérieure au début d’un rêve.
+- **[22 · Un volume comparé](22.md)**. Le texte du tome 4 rappelle une salle du 75ᵉ, puis reprend la description de l’Arbre-Monde. Garder la distinction jusque dans les matériaux.
+- **[23 · Les reprises visuelles](23.md)**. Le montage est décomposé plan par plan pour retrouver des ambiances de la première partie. Le numéro de plateau ne change pas avec l’ordre des souvenirs.
+- **[25 · La nouvelle apparition](25.md)**. Le château est nommé et le défi des cent plateaux est formulé à nouveau. Ce décor est à part, y compris pour l’enveloppe.
+
+## Contrôle par épisode
+
+| Fichier et notice | Temps témoin | Indice observé ou lu | Classement |
+|---|---|---|---|
+| [AJ15](https://www.swordart-online.net/fairy/story/?id=ep15) | 00:10 et 01:25 | Retour sur la maison en rondins puis réveil. | Souvenir du 22ᵉ, à conserver avec réserve. |
+| [AJ16](https://www.swordart-online.net/fairy/story/?id=ep16) | 09:43 et 12:50–13:44 | アルヴヘイム・中立域・古森. Sous-bois et cascade nocturnes. Le dialogue indique la parenté des serveurs. | ALfheim. La reprise de données rend la confusion plausible mais ne donne pas une position dans SAO. |
+| [AJ17](https://www.swordart-online.net/fairy/story/?id=ep17) | 07:31, 11:30, 17:00 | シルフ領・スイルベーン. Vue de la ville éclairée en vert, puis vision du monde et espace derrière des barreaux. | ALfheim. Les pointes lumineuses ne sont pas les aiguilles d’un étage. |
+| [AJ18](https://www.swordart-online.net/fairy/story/?id=ep18) | 05:02, 12:45 et 15:39 | Retour en territoire sylphe, 世界樹 puis 中立域・古森. La mention de SAO à 14:00 ne change pas le lieu. | Trois secteurs du même autre jeu. |
+| [AJ19](https://www.swordart-online.net/fairy/story/?id=ep19) | 00:16, 05:00 et 20:00 | Les cimes enneigées précèdent ルグルー回廊. Viennent des galeries et un plan d’eau éclairé en profondeur. | Couloir de Lugru. Aucun report sur la montagne du 55ᵉ ou une grotte du château. |
+| [AJ20](https://www.swordart-online.net/fairy/story/?id=ep20) | 02:46, 07:30 et 20:00 | 蝶の谷 en zone neutre. Falaises, forêt, puis soleil couchant sur l’à-pic. | Vallée des Papillons. La ressemblance avec d’autres falaises ne suffit pas à les déplacer. |
+| [AJ21](https://www.swordart-online.net/fairy/story/?id=ep21) | 00:13, 08:51, 10:10, 19:45 et 20:30 | 央都・アルン. Ville nocturne, puis vues d’architecture claire sous l’Arbre-Monde. Les élèves de SAO sont évoqués dans le monde réel. | Arun et monde réel. Exception à 10:10, la table noire du souterrain du 1ᵉʳ est rappelée. Voir le contrôle ci-dessous. |
+| [AJ22](https://www.swordart-online.net/fairy/story/?id=ep22) | 05:41, 08:04 et 13:00 | Le dôme est au pied de l’arbre. Les ouvertures lumineuses suivent le réseau de la voûte. | Comparaison au 75ᵉ dans le roman, voir [D64](../divergences.md#d64). |
+| [AJ23](https://www.swordart-online.net/fairy/story/?id=ep23) | 03:13–03:36, 07:30 et 09:30 | Souvenirs du château, puis bassin à colonnades et vue aérienne de ville. | Séparer les souvenirs des vues aériennes d’Arun. |
+| [AJ24](https://www.swordart-online.net/fairy/story/?id=ep24) | 01:07, 06:45, 11:59 et 18:16–20:35 | La position au sommet de l’arbre est nommée. Évocation d’anciens joueurs, espace d’interface, puis ciel orangé entre les barreaux. | ALfheim et espaces techniques. Le ciel de 20:30 ressemble à celui de la fin de l’épisode 14. Les plans qui l’encadrent fixent le monde. |
+| [AJ25](https://www.swordart-online.net/fairy/story/?id=ep25) | 16:05 et 20:20–22:00 | Passage au-dessus de フリーリア puis apparition du château. | Nouvel Aincrad. [D65](../divergences.md#d65) compare les structures externes. |
+
+Les génériques, annonces et images montées en rappel ne définissent pas une continuité de parcours. Un décor sans attribution solide reste dans cette grille. L’absence de repère retenu ici ne prouve pas l’absence d’une image très brève entre deux contrôles.
+
+## Contrôle des plans réutilisés
+
+Les images échantillonnées des épisodes 15 à 25 ont été comparées à celles des épisodes 1 à 14 par leur répartition des zones claires et sombres. Une vérification visuelle de chaque rapprochement utile précède son attribution. Deux plans centrés sur une source de lumière peuvent se ressembler beaucoup tout en décrivant des lieux différents.
+
+| Rappel | Plan de départ | Ce qui permet de le reconnaître |
+|---|---|---|
+| 21 · 10:10 | [12 · 18:20](12.md) | Même vue plongeante de la table en pierre noire et du sol presque blanc sous le palais de Fer noir. Les rangées de cylindres visibles juste avant et après relèvent du laboratoire de l’autre jeu. |
+| [22 · 10:55](22.md) et [23 · 03:30](23.md) | [10 · 22:05](10.md) | Rose sculptée sur le dossier et bouquet dans la chambre de Selmburg. |
+| [22 · 11:30](22.md) | [10 · 15:31–15:33](10.md) | Échancrure lumineuse et paroi stratifiée du défilé du 55ᵉ. |
+| [23 · 03:20](23.md) | [07 · 12:45](07.md) | Champ serré sous la lumière chaude du puits. |
+| [23 · 03:25](23.md) | [14 · 18:55](14.md) | Masse nuageuse et soleil au-dessus du disque extérieur. |
+
+Un contre-exemple est fourni par 23 à 13:00 et 7 à 15:35. Le centre très lumineux rapproche les deux vues au premier tri. La première montre la voûte de l’Arbre-Monde. La seconde montre le foyer de la forge. Ces rapprochements, ainsi que les reprises confirmées, ne créent aucun étage supplémentaire.

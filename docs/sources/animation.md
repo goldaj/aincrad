@@ -29,7 +29,7 @@ Les numéros ci-dessous suivent chaque série sur le site japonais, avec les ré
 
 ### Fairy Dance
 
-Retour sur la fin d’Aincrad. Le décor de l’Arbre-Monde appartient à ALfheim.
+[Rêve de la maison](../visuel/15.md), [classification des onze épisodes](../visuel/fairy-dance.md), [souvenirs](../visuel/23.md) et [apparition du nouveau château](../visuel/25.md). Le décor de l’Arbre-Monde appartient à ALfheim.
 
 [15 · 帰還](https://www.swordart-online.net/fairy/story/?id=ep15) · [16 · 妖精たちの国](https://www.swordart-online.net/fairy/story/?id=ep16) · [17 · 囚われの女王](https://www.swordart-online.net/fairy/story/?id=ep17) · [18 · 世界樹へ](https://www.swordart-online.net/fairy/story/?id=ep18) · [19 · ルグルー回廊](https://www.swordart-online.net/fairy/story/?id=ep19) · [20 · 猛炎の将](https://www.swordart-online.net/fairy/story/?id=ep20) · [21 · アルヴヘイムの真実](https://www.swordart-online.net/fairy/story/?id=ep21) · [22 · グランド・クエスト](https://www.swordart-online.net/fairy/story/?id=ep22) · [23 · 絆](https://www.swordart-online.net/fairy/story/?id=ep23) · [24 · 鍍金（メッキ）の勇者](https://www.swordart-online.net/fairy/story/?id=ep24) · [25 · 世界の種子](https://www.swordart-online.net/fairy/story/?id=ep25)
 
