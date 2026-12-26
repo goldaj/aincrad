@@ -58,3 +58,17 @@ Le [cartouche de l’épisode 3](../visuel/03.md) et la [chronologie japonaise](
 - Au [27ᵉ](../../etages/027.md), la descente dans une vallée circulaire révèle une ville creusée dans la roche. Les ouvertures étroites du plateau expliquent l’obscurité, les cristaux hexagonaux la lumière bleue, les lampes le contraste orange. Seul le motif de la roche excavée est ici recoupé pour le premier SAO par le souvenir du tome 22.
 
 Les deux autres récits du recueil, *Rainbow Bridge* et *Sisters’ Prayer*, restent à dépouiller pour d’éventuels renvois explicites. Leur appartenance au même livre ne situe pas leurs scènes dans le château initial.
+
+## Le chalet habité, du premier soir aux images de la série
+
+Le [volume japonais Material 1](https://www.kadokawa.co.jp/product/322606000124/) rassemble *Sugary Days*. [Son ouverture et les sections 1 et 2](https://booklive.jp/product/index/title_id/20192883/vol_no/001) éclairent la maison du premier SAO après la découverte racontée dans *The Day Before*. L’implantation, la distribution et l’ameublement sont trois questions distinctes.
+
+### Trois pièces dans Material
+
+Le japonais dénombre explicitement trois pièces. Le même inventaire distingue le séjour, la cuisine et la chambre. Dans SAO 1, les trois témoins traduits consultés n’en comptent que deux, avec une fenêtre de chambre qui donne à la fois sur les lacs, la forêt et le ciel. Cette différence pourrait tenir au décompte d’une cuisine. On ignore encore le libellé japonais exact de cette phrase du premier tome. **Conserver les trois fonctions et deux variantes de cloisonnement.** Voir [D102](../divergences.md#d102).
+
+Le texte de Material indique un lit double au départ. [L’épisode 11](../visuel/11.md) laisse voir deux couchages. Ce mobilier peut évoluer. La [différence D103](../divergences.md#d103) ne donne pas une seconde chambre. Deux pas suffisent pour contourner la table de repas, sans que la longueur d’un pas soit fournie. Le texte donne un bois clair pour ce mobilier. Le mot 白木 ne suffit pas à en identifier l’essence.
+
+### Deux ambiances sonores liées
+
+Dans la maison, plusieurs lampes ajoutées après l’achat diffusent une lumière douce. Les lames du plancher, le bois des murs, le feu du poêle intégré et la lumière bleue de la chambre donnent une succession de matières et d’éclairages. La fin de la section 1 passe du bruit ténu des insectes à un souvenir précis du [50ᵉ](../../etages/050.md). Même à l’intérieur du logement d’Algade, le bruit de la ville subsistait la nuit. Le contraste entre ces deux lointains sonores est attesté par le texte. Les plans de l’animé aident à choisir les surfaces qui les entourent. Aucun niveau en décibels n’est donné.

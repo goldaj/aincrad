@@ -101,6 +101,8 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D99 · Quelle est la largeur de l’îlot de l’escalier ?](#d99) | 4 | Conversion · mesure japonaise retrouvée |
 | [D100 · Une seule jonction ou deux défilés à l’arrivée ?](#d100) | 4 | Plan général et détail local |
 | [D101 · Le repère à l’est du palais est-il une grotte ?](#d101) | 8 | Légende et récit indirect |
+| [D102 · Deux pièces ou trois dans le chalet ?](#d102) | 22 | Dénombrement divergent |
+| [D103 · Lit double ou deux couchages ?](#d103) | 22 | Mobilier et mise en scène |
 
 ## D01
 
@@ -1279,7 +1281,7 @@ Retenir les tours et le déplacement urbain. Écarter cette réplique précise d
 **Deux sites distincts** · [3ᵉ](../etages/003.md)
 
 Le camp du sud est annoncé près du bord de la forêt et se gagne par une gorge à bannières. Les tentes remplissent une aire circulaire. Le texte en compare les dimensions avec celles de la bêta.<br>
-[Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+[Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
 
 Le camp de la colline présente une palissade en demi-cercle. L’accès se fait par le sud et une falaise domine le cours d’eau à l’arrière. Un accès depuis le sud n’implique pas que ce camp occupe le sud du plateau.<br>
 [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
@@ -1773,6 +1775,42 @@ Une lecture japonaise de la seconde partie du roman décrit une grotte donnant a
 **Incidence sur la carte**
 
 Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tracé comme piste de lecture en attendant le texte narratif de ce passage.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D102
+
+### Deux pièces ou trois dans le chalet ?
+
+**Dénombrement divergent** · [22ᵉ](../etages/022.md)
+
+SAO 1 §2029, F1 p. 225 et V5 p. 144 comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+Sugary Days §1 en japonais indique trois pièces. Le mobilier est réparti entre séjour, cuisine et chambre. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+**Incidence sur la carte**
+
+La distribution de la cuisine reste ouverte. Distinguer une cuisine comprise dans la pièce commune d’une cuisine comptée à part. Vérifier le japonais de SAO 1 avant de décider s’il faut une cloison.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D103
+
+### Lit double ou deux couchages ?
+
+**Mobilier et mise en scène** · [22ᵉ](../etages/022.md)
+
+Le premier inventaire de Sugary Days indique dans la chambre un lit double. Le logement vient d’être acquis et une partie du mobilier est déjà personnalisable.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
+
+L’épisode 11 montre deux couchages parallèles séparés par un espace libre. Le point de vue change au cours de l’épisode.<br>
+[S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+**Incidence sur la carte**
+
+Conserver deux distributions du mobilier. Le changement de meuble est possible. L’image ne permet pas de déduire une deuxième chambre ni une largeur précise de la pièce.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

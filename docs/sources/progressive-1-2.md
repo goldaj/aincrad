@@ -2,6 +2,14 @@
 
 [Aria et le seuil du 2ᵉ](aria.md) · [Carte du 2ᵉ](../cartes/002.md) · [Carte du 3ᵉ](../cartes/003.md) · [Catalogue](volumes.md)
 
+## Deux passages relus en japonais
+
+**Taran.** Dans le [Rondo, §9](https://booklive.jp/product/index/title_id/382778/vol_no/001), la place orientale de タラン a ses propres repères. La place à l’est d’Urbus, mentionnée plus tôt, est une autre place. La montagne ronde évidée de Taran offre plus de deux fois le volume en hauteur d’un bourg de plaine de même emprise. Il serait imprudent de doubler la cote de chaque façade. Beaucoup d’édifices sont accessibles sans être des commerces ou des logements occupés. Les pièces ne sont pas toutes isolées du bruit extérieur.
+
+Le cadrage est vérifiable. Depuis une fenêtre au sud-ouest, l’observateur voit la place en contrebas et le coin nord-ouest à plus de vingt mètres. Si l’on pose une caméra à vingt mètres du sol, on aura confondu deux distances. Le passage indique aussi qu’une vue prise trop près de la verticale rendrait l’observation difficile. L’atelier sur tapis est démonté sur place. Il ne prouve l’existence d’aucune forge construite à Taran ni à [Marome](../divergences.md#d07).
+
+**Camp sud.** Dans le [Concerto, §2](https://booklive.jp/product/index/title_id/382778/vol_no/002), la brume se lève d’un coup. Les pans de roche sont visibles à droite et à gauche, avec deux hampes en bordure de l’ouverture. Une courte portion resserrée précède un élargissement soudain. Compter environ 5 m d’ouverture, puis environ 50 m de diamètre et un peu moins de vingt tentes. La plus grande, au fond de la gorge, sert de repère de profondeur. Le diamètre de 8 m appartient à une autre tente, celle qui est visitée ensuite. Une toile épaisse, les fourrures et un poêle devant le mât central transforment complètement l’acoustique et la lumière. La tente des repas et celle des bains sont voisines. Le texte discute plusieurs explications du caractère privatif du lieu. Ne pas répéter le camp sur la carte pour chaque visite.
+
 ## Quatre scènes pour distinguer les lieux du 2ᵉ
 
 Les deux documents transmis couvrent *Aria* et *Reason for the Whiskers*. La [notice japonaise de Progressive 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) inclut aussi le Rondo, 儚き剣のロンド. Cette troisième partie a été rapprochée du texte anglais par passages indexés. [Yen Press, tome 1](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) identifie l’édition de référence.
