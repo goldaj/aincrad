@@ -93,3 +93,7 @@ Dans un souvenir d’Aincrad, F9 p. 248 évoque une sonnerie horaire dans les ru
 ## Comparer les tours avant de les dimensionner
 
 La tour du 5ᵉ est décrite comme un cylindre étroit dont le diamètre vaut environ le tiers de la hauteur. Le texte anglais de Scherzo donne 300 pieds de hauteur, environ 91 m, comme repère général des tours. Dans Aria, la première fait environ 100 m de haut pour 300 m de diamètre. L’arrondi des traductions impériales et la variation des profils sont deux questions distinctes. [D79](divergences.md#d79) et [relevé du 5ᵉ](sources/progressive-4.md).
+
+## Une autre silhouette japonaise
+
+[Re:Aincrad 1, chapitre 1](https://booklive.jp/product/index/title_id/20044319/vol_no/001) donne une vue de trois quarts du château. La partie habitable apparaît comme une superposition de ceintures de largeur variable. Elle s’effile en haut jusqu’à un ensemble de flèches. Plus bas, des pans de métal inclinés forment une couronne. De longs bras avec montants verticaux se détachent à gauche et à droite. Au-dessous, une masse irrégulière très striée se termine entre les nuages. Les bras éloignés sont occultés et les ceintures visibles ne constituent pas une graduation de cent niveaux. [Comparaison des mangas](sources/mangas.md).

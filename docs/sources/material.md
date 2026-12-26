@@ -13,7 +13,7 @@ Le [sommaire japonais de Material Edition Remix](https://store.kadokawa.co.jp/sh
 | 3 | 水音、槌音 | MEANW, organisation de deux commerces au 48ᵉ. |
 | 4 | うわさの副団長さま | MEAN17, trois relations spatiales au 72ᵉ. |
 | 5 | アルゲードの決斗 | MEAN6, intérieur du chalet puis ville basse du 50ᵉ. |
-| 6 | 十四回目の秋 | L’index signale Mishe au 35ᵉ. Les détails du tome 2 restent prioritaires. |
+| 6 | 十四回目の秋 | MEANA, restaurant de la Girouette à Mishe. [Écart D110](../divergences.md#d110) avec le tome 2 sur la précision de l’adresse. |
 | 7 | サルビアとMTB | Cadre terrestre d’après l’index. Un éventuel souvenir explicite de l’ancien château doit être vérifié à part. |
 | 8 | 冬の陽だまり | Maison du 22ᵉ du Nouvel Aincrad d’après l’index. |
 | 9 | セラミックハート | Deux versions du dessin au catalogue. Le classement en ALO doit être maintenu à part. |
@@ -21,6 +21,10 @@ Le [sommaire japonais de Material Edition Remix](https://store.kadokawa.co.jp/sh
 | 11 | アーリーキャラクターズ | Document de conception signalé. Les décors éventuels restent à chercher. |
 
 [WMER, index japonais de lecteurs](https://w.atwiki.jp/saop/pages/929.html) fournit les orientations qui restent à vérifier. Il inscrit notamment le chapitre 5 au 55ᵉ, en conflit avec le passage de la nouvelle. Le numéro de l’action principale ne suffit pas non plus à exclure un autre étage cité dans la même histoire.
+
+## 35 · L’entrée de l’auberge
+
+*The Fourteenth Autumn* évoque le franchissement du 73ᵉ. La scène est explicitement située au 35ᵉ, dans le restaurant du niveau d’entrée de l’auberge de la Girouette. Le raccourci de l’anglais qui la rattache à la place du bourg se lit avec précaution. Le parcours de SAO 2 en japonais détaille la traversée de la place puis la rue au nord et l’auberge à droite. [D110](../divergences.md#d110).
 
 ## 48 · Lire une coupe à travers le commerce
 

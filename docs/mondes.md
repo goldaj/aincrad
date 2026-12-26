@@ -41,6 +41,8 @@ Dans le [relevé des observations](../donnees/observations.csv), filtrer sur `pe
 
 Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des treize fichiers](lectures.md).
 
+[Retours dans les romans tardifs](sources/retours.md) · Le tome 21 en japonais retrouve les noms d’Algade et de Lindas dans le système de réouverture d’ALO. Le tome 24 renvoie séparément à la maison d’origine et à son fauteuil. Le tome 25 se souvient du puits du 55ᵉ. Chaque détail suit son référent.
+
 ### Le cas d’Alne
 
 Dans **Calibur du tome 8**, les passages sur les ruelles, les cours et la porte ronde en bois se situent à Alne, dans ALO. L’enchevêtrement des rues rappelle celui d’Algade, mais ne décrit pas le 50ᵉ. Le même volume permet de distinguer [les deux récits situés dans le premier SAO](sources/sao-8.md).

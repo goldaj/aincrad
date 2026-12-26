@@ -108,6 +108,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D106 · Une seule prison ou plusieurs sites ?](#d106) | 40 | Même thème et lieux distincts |
 | [D107 · La montagne enneigée est-elle celle du 55ᵉ ?](#d107) | 55, 58 | Deux sites de récits distincts |
 | [D108 · Le restaurant d’Algade est-il au 55ᵉ ?](#d108) | 50, 55 | Erreur possible de l’index secondaire |
+| [D110 · Auberge sur la place ou dans la rue nord ?](#d110) | 35, 73 | Précision différente selon le récit |
+| [D111 · Le pied du sommaire situe-t-il l’ouverture du manga ?](#d111) | 1, 55 | Élément éditorial répété |
+| [D112 · Le résumé de Re:Aincrad 5 situe-t-il sa première planche ?](#d112) | 19, 63 | Portée du résumé |
 
 ## D01
 
@@ -818,7 +821,7 @@ Repérer le départ et le trajet, laisser ouverts les autres noms. Aucun quadril
 **Perspective et plan** · [1ᵉʳ](../etages/001.md)
 
 La vue plongeante de 02:10–02:12 place une enceinte entre une prairie et un jardin. Le regard passe par le bassin et la place puis se termine sur une masse à coupoles.<br>
-[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01)
+[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [Re:Aincrad 1 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/001)
 
 Le roman situe le palais au nord de la place et le marché sur la descente au sud. La ville forme un demi-cercle à l’extrémité sud du plateau.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Aria JP · 3](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100101462.html)
@@ -836,7 +839,7 @@ L’ordre des monuments est visible, la direction de la caméra ne l’est pas. 
 **Éclairage variable** · [1ᵉʳ](../etages/001.md)
 
 De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état.<br>
-[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02)
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [Re:Aincrad 2 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/002)
 
 À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria. Les torches du récit évoluent de l’orange au jaune en S §1035 et G1 §1011.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
@@ -1909,6 +1912,60 @@ Garder l’établissement au 50ᵉ. Vérifier la réédition japonaise du récit
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
+## D110
+
+### Auberge sur la place ou dans la rue nord ?
+
+**Précision différente selon le récit** · [35ᵉ](../etages/035.md) · [73ᵉ](../etages/073.md)
+
+Le tome 2 japonais fait traverser la place puis suivre la rue principale au nord. L’auberge de la Girouette est à droite du marcheur et une boutique lui est contiguë.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+La traduction de The Fourteenth Autumn rattache l’auberge à la place de Mishe et le restaurant au niveau d’entrée. L’allusion au 73ᵉ concerne uniquement le sujet de la réunion.<br>
+[The Fourteenth Autumn · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+**Incidence sur la carte**
+
+Conserver l’ordre du trajet du roman et la possibilité d’une adresse proche de la place. Ne pas déplacer l’établissement au centre de celle-ci ni lui donner un second site au 73ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D111
+
+### Le pied du sommaire situe-t-il l’ouverture du manga ?
+
+**Élément éditorial répété** · [1ᵉʳ](../etages/001.md) · [55ᵉ](../etages/055.md)
+
+La présentation des deux volumes Aincrad de Tamako Nakamura reprend en anglais la mention de la Cité du Départ et du premier plateau au bas de la page de sommaire.<br>
+[Aincrad 1 · Nakamura JP](https://booklive.jp/product/index/title_id/394871/vol_no/001) · [Aincrad 2 · Nakamura JP](https://booklive.jp/product/index/title_id/394871/vol_no/002)
+
+Le premier cartouche du second volume situe le siège à Granzam sur le 55ᵉ. La porte ouest puis le terrain du 55ᵉ sont explicitement nommés sur d’autres cases.<br>
+[Aincrad 2 · Nakamura JP](https://booklive.jp/product/index/title_id/394871/vol_no/002) · [SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Employer la légende de chaque scène. La ligne répétée sur les sommaires ne déplace ni le rempart métallique ni les montagnes vers la Cité du Départ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D112
+
+### Le résumé de Re:Aincrad 5 situe-t-il sa première planche ?
+
+**Portée du résumé** · [19ᵉ](../etages/019.md) · [63ᵉ](../etages/063.md)
+
+Le texte de présentation met en avant une progression au 63ᵉ sans fournir de carte du lieu.<br>
+[Re:Aincrad JP 5](https://bookwalker.jp/de10dd5150-3270-4707-b9be-fa077de83fed/)
+
+Le début du chapitre 30 indique 第十九層 et 十字の丘 sur la vue des hauteurs. Le tome 8 et l’épisode 6 confirment ce site.<br>
+[Re:Aincrad 5 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/005) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Conserver la dalle et l’arbre au 19ᵉ seulement. Le front de progression de la suite du volume ne permet pas de renseigner la géographie du 63ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
 ## Notes de lecture
 
 Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les plans ni les pourcentages.
@@ -1923,6 +1980,7 @@ Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les 
 | [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
 | [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
 | [D90 · À quelle heure a lieu le rendez-vous à Marten ?](#d90) | 57 | Traduction · japonais vérifié |
+| [D109 · Le magasin d’Algade est-il déjà ouvert dans ALO ?](#d109) | 46, 48, 50 | Écart entre une traduction et un roman japonais ultérieur |
 
 ## D08
 
@@ -2065,5 +2123,23 @@ Le témoin anglais du même petit déjeuner au portail donne neuf heures précis
 **Note de source**
 
 Pour le roman retenir 10 h, puis 11 h. La bruine appartient au premier état et la brume plus dense au second. L’existence d’une cloche ne donne pas sa position. La divergence de date avec l’animé relève de D34.
+
+[Retour aux notes](#notes-de-lecture)
+
+## D109
+
+### Le magasin d’Algade est-il déjà ouvert dans ALO ?
+
+**Écart entre une traduction et un roman japonais ultérieur** · [46ᵉ](../etages/046.md) · [48ᵉ](../etages/048.md) · [50ᵉ](../etages/050.md)
+
+Dans le tome 5 fourni en français, les objets sont déposés dans un coffre du magasin récemment ouvert au 50ᵉ du Nouvel Aincrad.<br>
+[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires)
+
+Le tome 21 en japonais distingue le 50ᵉ disponible dans le système du 46ᵉ atteint. Les boutiques des villes du 48ᵉ et du 50ᵉ y sont encore des projets.<br>
+[SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021)
+
+**Note de source**
+
+Vérifier le numéro en japonais dans le tome 5 avant d’attribuer l’écart aux romans. Retenir la distinction explicite du tome 21 pour sa période. Les deux passages portent sur ALO. Ils ne fixent aucune rue de SAO.
 
 [Retour aux notes](#notes-de-lecture)
