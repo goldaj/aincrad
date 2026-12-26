@@ -1,0 +1,13 @@
+{
+  "name": "aincrad-carte-001-v1",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rendu documentaire du premier plateau à partir du fond peint de la V1",
+  "scripts": {
+    "dessiner": "node cite2.cjs && node --expose-gc fin.cjs && node pyramide.cjs && node export.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.35.6"
+  }
+}

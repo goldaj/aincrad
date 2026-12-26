@@ -128,3 +128,18 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 
 - **Assistant** — Mesures japonaises du chalet et du bain de marbre rapporté au 56ᵉ. Contrôle de la lumière diffuse dans SAO 2 JP et retour aux plans du panneau de Coral dans l’épisode 13. Le diamètre de SAO 2 reste provisoire face au rayon d’une traduction de Sugary Days. L’écart n’est pas attribué à un intervenant sans les deux textes japonais.
 - **Assistant** — Autres passages de Sugary Days sur le 3ᵉ, le 4ᵉ et le 50ᵉ. Lecture des récits des campagnes de 2017, 2022 et 2023 après vérification des supports japonais. Le 7ᵉ gagne un point haut et une estimation de trajet. Les mentions des 67ᵉ à 70ᵉ restent hors notes. Les données supplémentaires précisent surtout des secteurs déjà contraints, sans nouvelle note d’étage.
+
+#### Carte 001 · séance parallèle du 26 décembre 2026
+
+Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’heure de rédaction figure sur la [planche V1](../cartes/001-v1/README.md). L’heure de chaque message et l’ordre exact entre les deux séances ne sont pas disponibles.
+
+- **Utilisateur** — Produire une première vue de dessus détaillée et zoomable du plateau de connexion. Compléter les blancs dans le style retenu, en documentant le travail sur le dépôt pendant la poursuite de l’analyse.
+- **Assistant** — Proposer d’abord de dimensionner le rempart avec le kilomètre d’Aria.
+- **Utilisateur** — Rappeler la priorité de SAO 1.
+- **Assistant** — Abandonner cette première cote pour la planche. Employer provisoirement le cinquième du disque donné par les traductions de SAO 1. Le japonais de la phrase reste à vérifier.
+- **Utilisateur** — Ajouter un filtre coloré semi-transparent avec des pourcentages par zone. Donner les notes les plus faibles aux extrapolations.
+- **Assistant** — Séparer la confiance dans l’implantation de celle dans le détail dessiné.
+- **Utilisateur** — Donner une résolution fine à toute la carte, jusqu’aux arbres extrapolés, pour servir de référence lors de la future construction en 3D.
+- **Assistant** — Dessiner les couches de terrain et de bâti à 0,5 m par pixel de travail. Conserver les placements et les axes en coordonnées locales.
+- **Utilisateur** — Vérifier les derniers changements de la recherche topographique.
+- **Assistant** — Intégrer le lot 2609e10 sur les trois passages, les abords d’Horunka et les deux noyaux de Tolbana. Contrôler le lot 2f0a9a7. Conserver la distinction entre la fiche documentaire et les 31 zones de cette proposition.

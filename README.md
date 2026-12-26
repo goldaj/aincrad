@@ -2,6 +2,8 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
+**[Explorer le premier plateau · carte illustrée V1](docs/cartes/001-v1/README.md)** — Vue de dessus en 100 tuiles, 31 zones de confiance et coordonnées de travail pour la 3D. [Voir l’image](docs/cartes/001-v1/apercu.jpg) · [Voir le filtre](docs/cartes/001-v1/confiance.jpg). Cette proposition complète les blancs du relevé sans modifier ses notes.
+
 [Les cent étages](#les-cent-étages)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Dimensions](docs/cartes/echelles.md)　·　[Les cartes](docs/cartes/README.md)　·　[Plans orientés](docs/cartes/positions.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.
