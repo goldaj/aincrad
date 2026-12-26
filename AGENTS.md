@@ -16,3 +16,5 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 - Exploiter les cartes et images du château et des étages. Préciser leur provenance, leur orientation et leur échelle quand elles sont lisibles. Identifier les cartes de jeux et les créations de fans.
 - Vérifier le monde et la période de chaque scène avant de l’associer à un numéro d’étage. Le titre de la licence, une recherche d’images ou un numéro identique ne suffisent jamais. Les autres mondes sont exclus des repères géographiques du premier SAO. Distinguer séparément les reprises explicites d’Aincrad dans les autres œuvres.
 - Faire le dépouillement en arrière-plan sans contrôler le bureau, le clavier, la souris, les fenêtres ni les onglets de l’utilisateur. Publier les lots documentaires vérifiés sur GitHub au fil de l’avancement.
+
+- Après le dépouillement des originaux, exploiter les cartes de fans pour compléter les lacunes. Créditer la carte et son auteur quand il est identifiable. Confronter les propositions aux sources originales, maintenir la priorité japonaise et expliciter les désaccords. Distinguer la couverture des sources de celle des propositions.

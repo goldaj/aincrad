@@ -41,3 +41,9 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Reprendre par le 6ᵉ avec des lectures documentaires sans intervention sur les fenêtres ou les périphériques de l’utilisateur. Publier chaque lot après vérification.
 
 - **Assistant** — Lecture de Progressive 6 en anglais, feuillet géographique et passages indexés. Vérification des titres, du milieu de Galey et de la continuité avec Progressive 5 dans les notices japonaises des romans et du manga. Repérer le raccourci par le lac et le relief de la cuvette. Le japonais du corps du roman et la planche originale restent à vérifier.
+
+- **Assistant** — Reprendre les déplacements du tome 8 et leur concordance avec les épisodes 5 et 6. Retrouver la colline du 19ᵉ, les deux auberges des 20ᵉ et 57ᵉ et le réseau hydraulique du 48ᵉ.
+- **Utilisateur** — Poursuivre les sources originales, puis confronter les cartes de fans aux sources déjà lues et les utiliser largement pour proposer des compléments sourcés. Garder la priorité aux originaux et signaler les contradictions.
+- **Assistant** — Distinguer les concordances, les apports proposés et les écarts par rapport aux références japonaises.
+
+- **Assistant** — Huit fiches recoupées avec les passages du tome 8 en anglais. Distinguer l’itinéraire nocturne du 19ᵉ, la montée du 56ᵉ et les villes du 57ᵉ et du 59ᵉ. Conserver les deux dates et les deux départs du retour à Marten. Écarter les ruelles d’Alne.

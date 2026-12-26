@@ -57,3 +57,7 @@ Les liens courts ouvrent la source ou la concordance des témoins privés. **JP*
 ## Historique du barème
 
 Le premier tri donnait 31 étages avec un indice spatial possible. Le contrôle des mondes et de l’attribution des scènes a retiré le 19ᵉ de ce total provisoire. Le plan brumeux est visible dans l’épisode 6, mais son numéro manquait de confirmation primaire. Les indices du 6ᵉ issus du seul index et le poids des plans indirectement situés des 57ᵉ et 59ᵉ ont également été revus à la baisse. Une confirmation ultérieure peut faire remonter ces notes. Les jeux restent disponibles comme références de comparaison sans majorer la confiance, même si leurs cartes sont très détaillées.
+
+Le feuillet et le récit de Progressive 6 en anglais permettent de distinguer les cinq secteurs du 6ᵉ, les routes, les crêtes et une traversée exceptionnelle. Sa note passe de 15 / 45 à 70 / 80. La vérification des légendes japonaises demeure ouverte.
+
+La lecture des deux récits du tome 8 en anglais permet d’inscrire le 19ᵉ à 40 / 65 et le 56ᵉ à 30 / 60. Pour le 20ᵉ, la ruelle vaut un repérage local à 25 / 50. La ville aux canaux du 48ᵉ atteint 50 / 80. Les séquences de Marten au 57ᵉ et de Danac au 59ᵉ donnent respectivement 55 / 75 et 35 / 65. L’ordre de lecture est toujours connaissance puis confiance. Les lieux identifiés dans le roman ne permettent pas d’étendre un décor local à tout le plateau.

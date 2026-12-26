@@ -25,7 +25,7 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Index contre index |
 | [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
 | [D19 · La colline des Souvenirs est-elle au nord ?](#d19) | 47 | Traduction · japonais vérifié |
-| [D20 · Lindearth, Lindus ou Rindaasu ?](#d20) | 48 | Transcription · japonais vérifié |
+| [D20 · Lindearth, Lindus, Rindaasu ou Lindarth ?](#d20) | 48 | Transcription · japonais vérifié |
 | [D21 · Montagne de l’ouest ou du nord ?](#d21) | 55 | Index contre texte traduit |
 | [D22 · Plaine stérile ou étage forestier enneigé ?](#d22) | 55 | Changement de point de vue |
 | [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
@@ -39,6 +39,11 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D31 · Pourquoi la carte impose-t-elle un détour si le récit traverse le lac ?](#d31) | 6 | Voie ordinaire et situation exceptionnelle |
 | [D32 · Une forteresse au-dessus ou au-dessous du plateau ?](#d32) | 6 | Point de vue et formulation |
 | [D33 · Tour à l’est ou au sud-est ?](#d33) | 6 | Échelle du repère |
+| [D34 · Quel jour situer la halte à Danac et la soirée à Marten ?](#d34) | 57, 59 | Date · origine de l’écart ouverte |
+| [D35 · D’où vient le groupe lors du second trajet vers Marten ?](#d35) | 56, 57, 59 | Deux témoins anglais divergents |
+| [D36 · D’où compter la marche vers la colline ?](#d36) | 19 | Point de départ approximatif |
+| [D37 · Sur quoi donne la fenêtre de l’auberge ?](#d37) | 20, 57 | Scènes distinctes |
+| [D38 · Les roues hydrauliques s’arrêtent-elles la nuit ?](#d38) | 48 | Son et heure de la scène |
 
 ## D01
 
@@ -65,14 +70,14 @@ Référence documentaire au sud. Contrôler séparément le passage de la clôtu
 **Traduction · japonais vérifié** · [1ᵉʳ](../etages/001.md)
 
 Le texte japonais du ch. 3, partie 5, nomme deux fois le nord-ouest. L’anglais p. 56 va dans le même sens.<br>
-[SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+[SAO 1 JP · 3.5](https://dengekibunko.jp/novecomi/novel/16817330665463803479/16817330665469663753.html) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 Le français indique le nord dans les deux passages, §491 et §499.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
-Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépendamment. Le village n’est pas nommé dans ce passage.
+Garder la sortie nord-ouest pour ce trajet. Une porte nord peut exister indépendamment. Le village reste anonyme au tome 1. Le Premier Jour en anglais nomme Horunka et l’associe à cette sortie.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -384,19 +389,19 @@ La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit p
 
 ## D20
 
-### Lindearth, Lindus ou Rindaasu ?
+### Lindearth, Lindus, Rindaasu ou Lindarth ?
 
 **Transcription · japonais vérifié** · [48ᵉ](../etages/048.md)
 
 La chronologie du 24 juin 2024 et le repère du jeu donnent リンダース.<br>
 [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/)
 
-T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 **Incidence sur la carte**
 
-Indexer un seul quartier sous la graphie japonaise et conserver les trois formes comme alias. La transcription française à afficher reste à choisir.
+Indexer un seul quartier sous la graphie japonaise et conserver les quatre formes comme alias. La transcription française à afficher reste à choisir.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -445,12 +450,12 @@ Deux secteurs distincts sont possibles. Garder hors du panorama les éléments i
 Les entrées japonaises du 6 mars et du 11 avril 2024 séparent la décision du 56ᵉ, le repos à Danac au 59ᵉ et l’incident de Marten au 57ᵉ.<br>
 [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
 
-L’épisode 5 présente le front atteint au 59ᵉ. Certains plans et souvenirs voisins sont attribués au 56ᵉ. Le récit du tome 8 a pour autre cadre le 57ᵉ.<br>
-[S1 JP · ép. 5](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · galerie 5](https://www.swordart-onlineusa.com/aincrad/story/?no=05) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [SAO EN 8](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+L’épisode 5 présente le front atteint au 59ᵉ. Certains plans et souvenirs voisins sont attribués au 56ᵉ. Le récit du tome 8 décrit aussi une visite du siège fortifié au 56ᵉ et le retour à Marten au 57ᵉ.<br>
+[S1 JP · ép. 5](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · galerie 5](https://www.swordart-onlineusa.com/aincrad/story/?no=05) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 **Incidence sur la carte**
 
-Distinguer front, retour et ville de l’incident. Contrôler le raccord du bastion de brique et de Pani avant de les mettre sur une même colline.
+Distinguer front, retour et ville de l’incident. Rien ne place pour l’instant le bastion et Pani sur une même colline.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -631,5 +636,95 @@ Le texte qui accompagne la carte place plus précisément la tour du côté sud-
 **Incidence sur la carte**
 
 Nommer la zone « est » et préciser la direction « sud-est » pour le point terminal. Attendre la légende japonaise pour fixer son angle exact.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D34
+
+### Quel jour situer la halte à Danac et la soirée à Marten ?
+
+**Date · origine de l’écart ouverte** · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+La chronologie japonaise de KADOKAWA les situe le 11 avril 2024.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+Le récit anglais nomme le 23 du mois des Fleurs de cerisier le lendemain. Un dialogue précise que la veille était le deuxième 22 avril passé en jeu. La date de l’événement commémoré est distincte.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Garder le 11 comme repère de la chronologie japonaise. Ne pas attribuer automatiquement cet écart à la traduction. Revoir le même passage du roman japonais avant de trancher.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D35
+
+### D’où vient le groupe lors du second trajet vers Marten ?
+
+**Deux témoins anglais divergents** · [56ᵉ](../etages/056.md) · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+Après la visite du quartier général au 56ᵉ, le récit anglais en toutes lettres situe le transfert des trois personnes du 59ᵉ au 57ᵉ.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+L’autre version, avec les étages en chiffres, donne un départ du 56ᵉ et la même arrivée à Marten au 57ᵉ.<br>
+[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073)
+
+**Incidence sur la carte**
+
+Laisser le départ de cette seconde visite en suspens. Le premier trajet à deux depuis Danac est distinct. Aucune des deux lectures ne prouve une liaison terrestre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D36
+
+### D’où compter la marche vers la colline ?
+
+**Point de départ approximatif** · [19ᵉ](../etages/019.md)
+
+La version anglaise en toutes lettres fait quitter la ville puis marcher une vingtaine de minutes.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Le second témoin compte la marche depuis les rues principales. Les vues nocturnes montrent l’arrivée, sans échelle et sans numéro.<br>
+[SAO 8 · autre traduction](https://www.kadokawa.co.jp/product/201105000073) · [S1 · galerie 6](https://www.swordart-onlineusa.com/aincrad/story/?no=06)
+
+**Incidence sur la carte**
+
+Conserver l’ordre de grandeur et l’arrivée hors zone sûre. Ne déduire ni rayon, ni cap, ni tracé à travers la forêt du jeu dérivé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D37
+
+### Sur quoi donne la fenêtre de l’auberge ?
+
+**Scènes distinctes** · [20ᵉ](../etages/020.md) · [57ᵉ](../etages/057.md)
+
+À Marten au 57ᵉ, la chambre au bout du couloir permet d’apercevoir un toit de hauteur voisine à environ deux pâtés de maisons.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · galerie 6](https://www.swordart-onlineusa.com/aincrad/story/?no=06)
+
+Au 20ᵉ, la chambre sert à observer l’entrée d’une petite taverne dans une ruelle sinueuse.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Tracer deux lignes de vue indépendantes. La distance et la silhouette du toit du 57ᵉ ne valent pas pour le 20ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D38
+
+### Les roues hydrauliques s’arrêtent-elles la nuit ?
+
+**Son et heure de la scène** · [48ᵉ](../etages/048.md)
+
+La nouvelle du tome 2 associe le bruit de l’eau et le fonctionnement de la forge à une roue proche du bâtiment. Les images de l’épisode 7 fixent l’aspect du quartier.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · galerie 7](https://www.swordart-onlineusa.com/aincrad/story/?no=07)
+
+Le récit du tome 8 décrit plusieurs roues le long des canaux et l’absence de coups de marteau après 22 h.<br>
+[SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+**Incidence sur la carte**
+
+Retenir le réseau et distinguer l’activité des ateliers du mouvement de l’eau. Le silence des marteaux ne donne pas l’heure d’arrêt des roues.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

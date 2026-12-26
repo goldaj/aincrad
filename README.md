@@ -10,12 +10,12 @@ Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours 
 
 | Couverture | Résultat dans cette version |
 |---|---|
-| 100 fiches | 30 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 70 avec 0 % dans cette grille. |
-| 15 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [55ᵉ](etages/055.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
-| 17 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
-| 283 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
-| 19 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
-| 33 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
+| 100 fiches | 32 étages avec au moins un indice spatial ou d’ambiance retenu pour le SAO d’origine. 68 avec 0 % dans cette grille. |
+| 17 étages à 50 % ou plus de connaissance | [1ᵉʳ](etages/001.md) · [2ᵉ](etages/002.md) · [3ᵉ](etages/003.md) · [4ᵉ](etages/004.md) · [5ᵉ](etages/005.md) · [6ᵉ](etages/006.md) · [7ᵉ](etages/007.md) · [8ᵉ](etages/008.md) · [22ᵉ](etages/022.md) · [35ᵉ](etages/035.md) · [47ᵉ](etages/047.md) · [48ᵉ](etages/048.md) · [55ᵉ](etages/055.md) · [57ᵉ](etages/057.md) · [61ᵉ](etages/061.md) · [74ᵉ](etages/074.md) · [75ᵉ](etages/075.md) |
+| 18 étages à 75 % ou plus de confiance | La confiance concerne l’extrapolation visuelle des zones manquantes. La fiche de chaque étage indique les limites de cette extrapolation. |
+| 298 entrées | [Relevé des observations et des lacunes](donnees/observations.csv), avec nature de la source et repère de lecture. Plusieurs entrées peuvent porter sur la même scène. |
+| 24 schémas de lecture | [Parcours, plans relatifs, coupes et comparaisons](docs/cartes/README.md) avec les références visuelles. Les schémas ne sont pas à l’échelle. |
+| 38 dossiers comparatifs | [Traductions, changements de période et adaptations](docs/divergences.md). Les documents japonais ont priorité pour un même passage. Les choix artistiques restent ouverts. |
 
 Le [registre des lectures](docs/lectures.md) situe les passages dans les dix exemplaires transmis. Le [catalogue](docs/sources/README.md) distingue les textes consultés, les extraits, les images, les notices et les renvois secondaires. La documentation évolue avec les sources accessibles. Le relevé n’établit pas l’absence d’un lieu dans toute la franchise.
 
@@ -62,8 +62,8 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [016](etages/016.md) | Aucun | Integral Factor associe un parcours lié à l’eau et une région de chaleur souterraine. Le roman n’établit aucun plan. | 0 % | 20 % | — |
 | [017](etages/017.md) | Aucun | Le nom anglais d’une ancienne futaie est attesté dans Integral Factor. Le tracé reste à découvrir. | 0 % | 20 % | — |
 | [018](etages/018.md) | Aucun | Aucun lieu identifié de façon fiable pour ce numéro dans les documents examinés. | 0 % | 20 % | — |
-| [019](etages/019.md) | Aucun | Brume, grand arbre nu et colline funéraire. Le numéro de la scène animée dépend encore d’un renvoi indirect. Le jeu réutilise le lieu. | 0 % | 30 % | [Écarts](etages/019.md#points-à-arbitrer) |
-| [020](etages/020.md) | SAO · hypothèse du texte | Le roman évoque un refuge agricole possible. Le jeu distingue des collines et un bois du soir. | 5 % | 40 % | [Écarts](etages/020.md#points-à-arbitrer) |
+| [019](etages/019.md) | SAO · roman et animé | Des commerces entourent la place du portail. Une marche d’environ vingt minutes mène à une petite colline, à un arbre nu et à une stèle moussue. | 40 % | 65 % | [Plan](docs/cartes/019.md) · [Écarts](etages/019.md#points-à-arbitrer) |
+| [020](etages/020.md) | SAO · roman | Dans le quartier principal, une auberge domine une petite taverne sur une ruelle sinueuse. Un autre passage envisage un village et des champs. | 25 % | 50 % | [Plan](docs/cartes/020.md) · [Écarts](etages/020.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)
 
@@ -112,7 +112,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [045](etages/045.md) | Aucun | Aucun lieu du 45ᵉ de SAO n’a été localisé de façon fiable dans ce relevé. | 0 % | 20 % | — |
 | [046](etages/046.md) | SAO | Le passage se resserre, les torches éclairent peu et le sol gèle à la fin de décembre. | 25 % | 55 % | — |
 | [047](etages/047.md) | SAO | Parterres autour de la place, arche fleurie, collines, pont sur le ruisseau et montée vers la colline des Souvenirs au sud selon le japonais. | 60 % | 85 % | [Plan](docs/cartes/047.md) · [Écarts](etages/047.md#points-à-arbitrer) |
-| [048](etages/048.md) | SAO | Une voie dallée et plantée suit un canal. Une roue entraîne la forge. Une enceinte courbe ferme le secteur sud. | 40 % | 75 % | [Plan](docs/cartes/048.md) · [Écarts](etages/048.md#points-à-arbitrer) |
+| [048](etages/048.md) | SAO | Des canaux et des roues hydrauliques sillonnent la ville. Une rue dallée et plantée suit la forge. Une enceinte courbe ferme le secteur sud. | 50 % | 80 % | [Plan](docs/cartes/048.md) · [Écarts](etages/048.md#points-à-arbitrer) |
 | [049](etages/049.md) | SAO | Rue principale, hôtel et place de transfert à horloge. La scène de décembre ne suffit pas à fixer la saison annuelle. | 15 % | 45 % | [Écarts](etages/049.md#points-à-arbitrer) |
 | [050](etages/050.md) | SAO | Un portail métallique de cinq mètres donne sur une place circulaire. Quatre grandes rues se ramifient dans un quartier marchand serré. | 40 % | 75 % | [Plan](docs/cartes/050.md) |
 
@@ -127,10 +127,10 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [053](etages/053.md) | Aucun | Integral Factor met en scène les vestiges d’une bibliothèque en forme de vaisseau aérien. | 0 % | 20 % | — |
 | [054](etages/054.md) | Aucun | Le relevé ne permet pas de placer un lieu au 54ᵉ. Les sommets enneigés décrits dans le second roman sont au 55ᵉ. | 0 % | 20 % | — |
 | [055](etages/055.md) | SAO | Tours en métal sombre, plaine presque nue vers le labyrinthe, village enneigé et sommet cristallin. Une forêt apparaît dans le panorama. | 70 % | 85 % | [Plan](docs/cartes/055.md) · [Écarts](etages/055.md#points-à-arbitrer) |
-| [056](etages/056.md) | Aucun | Un bastion sur une hauteur et un habitat creusé dans la roche sont signalés séparément. La visite est datée. | 0 % | 25 % | [Écarts](etages/056.md#points-à-arbitrer) |
-| [057](etages/057.md) | SAO · scène à situer | Le quartier principal est nommé. Des toits serrés sur fond de relief au couchant constituent une piste visuelle. | 20 % | 50 % | [Écarts](etages/057.md#points-à-arbitrer) |
+| [056](etages/056.md) | SAO · roman | Une voie en brique rouge monte à une forteresse aux pinacles blancs qui domine la ville. Le village rupestre attribué à l’animé reste à situer. | 30 % | 60 % | [Plan](docs/cartes/056.md) · [Écarts](etages/056.md#points-à-arbitrer) |
+| [057](etages/057.md) | SAO · roman et animé | Une grande ville à place circulaire, portail et édifice de pierre au nord. Des hôtels et un café animent le centre. Un chemin sort vers de vieux chênes. | 55 % | 75 % | [Plan](docs/cartes/057.md) · [Écarts](etages/057.md#points-à-arbitrer) |
 | [058](etages/058.md) | Aucun | Une montagne gardant de la neige est attribuée à un récit annexe. Lake Whetstone apparaît dans Integral Factor. | 0 % | 25 % | — |
-| [059](etages/059.md) | SAO · scène à situer | La localité de Danac est confirmée. L’animé montre un pré lumineux sous une grande couronne de feuillage. | 15 % | 50 % | [Écarts](etages/059.md#points-à-arbitrer) |
+| [059](etages/059.md) | SAO · roman et animé | La hauteur herbeuse borde la place de transfert de Danac. L’arbre et son ombre appartiennent à cette halte en zone sûre. | 35 % | 65 % | [Plan](docs/cartes/059.md) · [Écarts](etages/059.md#points-à-arbitrer) |
 | [060](etages/060.md) | Aucun | Le tome 2 cite un niveau de difficulté. Les couloirs souterrains de la scène sont sous la Cité du Départ. | 0 % | 20 % | — |
 
 [Sommaire](#les-cent-étages)

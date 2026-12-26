@@ -30,7 +30,7 @@ Un résumé ne permet pas de déduire ce qui se trouve dans le reste du livre. L
 | Gourmet Seekers 1 et 2 · [1](https://www.kadokawa.co.jp/product/322304000379/) · [2](https://www.kadokawa.co.jp/product/322403001000/) | Récits de Y. A. Le second volume annonce notamment le 2ᵉ et le 3ᵉ. Extraits examinés ci-dessus. |
 | Mystery Labyrinth · [1](https://www.kadokawa.co.jp/topics/10970/) | Manoir du 20ᵉ dans le bois ひだまりの森. Le souvenir rapporté et la visite dans ALO ne sont pas assimilés. |
 | Gamblers’ Honor · [1](https://group.kadokawa.co.jp/information/promotional_topics/article-8353.html) | La mention d’un casino virtuel ne permet pas à elle seule une attribution à Volupta. |
-| Le Premier Jour et l’incident en zone sûre · [1](https://www.kadokawa.co.jp/product/201105000073) · [2](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) | SAO 8. Pistes principales pour Horunka, la colline au 19ᵉ et les localités du milieu du château. Les descriptions non contrôlées restent signalées comme telles. |
+| Le Premier Jour et l’incident en zone sûre · [1](https://www.kadokawa.co.jp/product/201105000073) · [2](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [3](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [4](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [5](https://www.kadokawa.co.jp/product/201105000073) | [SAO 8](sao-8.md). Horunka, colline du 19ᵉ, villes et itinéraires. Deux divergences à contrôler dans le japonais du même passage. |
 
 ## Auteurs, équipes de production et albums
 

@@ -40,3 +40,7 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 Dans le [relevé des observations](../donnees/observations.csv), filtrer sur `perimetre` avant tout rapprochement par numéro. La colonne `usage` distingue les descriptions, les indices à confirmer, les références sans paysage et les versions à comparer. Chaque étage peut avoir plusieurs entrées incompatibles. Le rapprochement sur le seul numéro d’étage donnerait une carte composite sans source.
 
 Les fiches de la série principale utilisent le titre de l’arc pour localiser un passage. Un souvenir explicite de la forêt du 65ᵉ dans *Phantom Bullet* est ainsi recevable. Le magasin mentionné au même tome dans le **Nouvel** Aincrad reste dans ALO. Voir la [concordance des dix fichiers](lectures.md).
+
+### Le cas d’Alne
+
+Dans **Calibur du tome 8**, les passages sur les ruelles, les cours et la porte ronde en bois se situent à Alne, dans ALO. L’enchevêtrement des rues rappelle celui d’Algade, mais ne décrit pas le 50ᵉ. Le même volume permet de distinguer [les deux récits situés dans le premier SAO](sources/sao-8.md).
