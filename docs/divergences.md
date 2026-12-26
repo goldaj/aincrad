@@ -76,11 +76,14 @@ Ce registre sépare les traductions, les changements d’époque, les écarts en
 | [D68 · Comment compter les niveaux de la ferme de Tolbana ?](#d68) | 1 | Bâtiment et plateau |
 | [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
 | [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
-| [D71 · Une évocation royale suffit-elle pour situer un château ?](#d71) | 9 | Renvoi secondaire à contrôler |
+| [D71 · Quelle source situe le château du 9ᵉ ?](#d71) | 9 | Localisation retrouvée dans un autre récit |
 | [D72 · À quel monde appartient le réverbère orangé ?](#d72) | 55 | Retour au présent dans un souvenir |
 | [D73 · Le cercle de tentes et le camp de la rivière sont-ils le même endroit ?](#d73) | 3 | Deux sites distincts |
 | [D74 · Les arbres habités de Zumfut et le palais du 7ᵉ ont-ils la même taille ?](#d74) | 3, 7 | Comparaison rétrospective |
 | [D75 · Dans quel sens coule la rivière de la forêt ?](#d75) | 3 | Sens du courant non résolu |
+| [D76 · La place de Rovia est-elle un carrefour navigable ?](#d76) | 4 | Simplification cartographique |
+| [D77 · De quel lac provient la valeur de 300 m ?](#d77) | 4 | Ordre de grandeur et unités |
+| [D78 · Quel château se voit dans la fenêtre ?](#d78) | 4, 9 | Site observé et lieu évoqué |
 
 ## D01
 
@@ -232,15 +235,15 @@ Classer les références par collection japonaise. Cet écart concerne les notic
 
 **Époques du même monde** · [4ᵉ](../etages/004.md)
 
-La légende traduite de la planche rapporte un réseau sec pendant la bêta.<br>
-[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes)
+La planche traduite rapporte un réseau sec pendant la bêta. Le récit se souvient du sol gris, des deux canyons permettant de quitter la hauteur de l’escalier et de la cuvette sèche du château.<br>
+[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
 
-La notice japonaise du lancement, le récit de navigation et la chronologie attestent du courant et des gondoles à Rovia.<br>
-[Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Barcarolle 2](https://yenpress.com/titles/9781975317553-sword-art-online-progressive-barcarolle-of-froth-vol-2-manga)
+Le récit et la notice japonaise situent un torrent au pied du seuil. La description d’une ville blanche à canaux est recoupée par la présentation de l’éditeur. Au retour, le tome 4 redonne la route par les rapides et la caldeira.<br>
+[Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/) · [Progressive JP 3](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Barcarolle 2](https://yenpress.com/titles/9781975317553-sword-art-online-progressive-barcarolle-of-froth-vol-2-manga) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
 **Incidence sur la carte**
 
-Pour le SAO du récit, l’eau est certaine. L’hypothèse de relief identique sous la montée des eaux demande le texte de la légende japonaise.
+Le changement de milieu est établi. Conserver les rapports locaux reconnus par le témoin. La légende sur la conservation globale du terrain ne suffit pas à en faire une carte de profondeurs.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1344,19 +1347,19 @@ Selon la traduction les 90 minutes couvrent deux parcours différents. Ne pas le
 
 ## D71
 
-### Une évocation royale suffit-elle pour situer un château ?
+### Quelle source situe le château du 9ᵉ ?
 
-**Renvoi secondaire à contrôler** · [9ᵉ](../etages/009.md)
+**Localisation retrouvée dans un autre récit** · [9ᵉ](../etages/009.md)
 
-Les index proposent une résidence royale et renvoient au tome 10 pour l’histoire des elfes.<br>
-[Index SAOP · 9](https://w.atwiki.jp/saop/pages/321.html) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
+L’index cite le château et une épée. Le passage relatif à cette récompense au tome 10, p. 247, n’indique aucune localisation du bâtiment.<br>
+[Index SAOP · 9](https://w.atwiki.jp/saop/pages/321.html) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
 
-Le texte accessible de ce tome, p. 247 du lecteur, associe le neuvième à une épée. L’édifice et la carte du lieu n’y sont pas décrits.<br>
-[F10 · SAO 10 EN](lectures.md#concordance-des-exemplaires)
+La comparaison des bains dans Progressive 3 nomme le château royal et une vue plongeante sur le plateau. Progressive 6, repère 49, situe la cité royale, et le tome 7 reparle de son château. La promenade en barque au 9ᵉ est décrite dans un autre souvenir.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
 
 **Incidence sur la carte**
 
-L’objet permet de retrouver le passage. Il n’apporte aucun point de connaissance sur le terrain. Chercher une attestation indépendante de la résidence dans Progressive ou un récit annexe.
+Retenir la résidence, le point de vue élevé et une pratique nautique urbaine, même si les scènes sont racontées à distance. Le lien entre la ville de la barque et la ville royale reste à prouver.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1429,5 +1432,59 @@ La planche traduite relie la boucle de la ville à un lac à l’ouest. Un trait
 **Incidence sur la carte**
 
 Tracer la liaison hydraulique sans orienter la pente. La phrase peut préciser un axe. Le dessin ne démontre ni l’unicité du débit ni le sens d’écoulement. Contrôler le texte et la planche en japonais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D76
+
+### La place de Rovia est-elle un carrefour navigable ?
+
+**Simplification cartographique** · [4ᵉ](../etages/004.md)
+
+Le récit décrit le carré et ses voies principales en croix avant de préciser que la place du portail occupe le centre. La première traversée se termine sur un quai au sud de cette place.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+La planche à petite échelle dessine une place carrée au croisement et donne un aspect régulier aux quatre secteurs. Elle simplifie le réseau secondaire décrit dans le récit.<br>
+[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 3 JP · KADOKAWA](https://www.kadokawa.co.jp/product/301509000290/)
+
+**Incidence sur la carte**
+
+Faire contourner la place par les canaux, sans percer le sol central. Les liaisons précises entre débarcadères et portes de la ville restent à placer.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D77
+
+### De quel lac provient la valeur de 300 m ?
+
+**Ordre de grandeur et unités** · [4ᵉ](../etages/004.md)
+
+Le roman anglais donne plus de 300 yards de large pour la caldeira. Cela donne une borne basse de 274 m.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+La légende portugaise arrondit le diamètre de ce lac à 300 m. Usco et Yofel se trouvent sur deux autres plans d’eau.<br>
+[Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+**Incidence sur la carte**
+
+Les deux formulations sont compatibles. Ne mettre à l’échelle ni les falaises ni l’ensemble des lacs par proportion sur cette planche.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D78
+
+### Quel château se voit dans la fenêtre ?
+
+**Site observé et lieu évoqué** · [4ᵉ](../etages/004.md) · [9ᵉ](../etages/009.md)
+
+La vue au nord, la grille du jardin, la jetée et les gondoles amarrées décrivent Yofel, au 4ᵉ. L’architecture et les lumières s’accordent avec la scène d’arrivée.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes)
+
+La promenade en petite barque concerne un souvenir d’une ville au 9ᵉ. Le récit situe ailleurs une pièce haute au palais royal de cet étage, sans attribuer à celui-ci les quatre tours de Yofel.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+**Incidence sur la carte**
+
+Distinguer le plan de Yofel, la ligne de vue depuis les bains royaux et une eau navigable non localisée. Les rapprochements formels restent des options séparées.
 
 [Retour au registre](#divergences-et-choix-à-conserver)

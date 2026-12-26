@@ -49,3 +49,5 @@ Les numéros du tableau sont ceux du lecteur. Sur F9 et F10 la pagination imprim
 | F10 p. 318–321 | Repère éditorial sur l’écriture et les autres supports. | La mention d’une adaptation ne vaut pas description de ses décors. |
 
 Pour choisir une ambiance sonore, on peut rapprocher F9 p. 248, le moulin de Tolbana dans [Aria §4](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100108071.html) et le souvenir de la chapelle de la ville initiale en T4 §2251. L’indication fonctionnelle se répète. La mécanique, le timbre et l’implantation doivent être vérifiés ville par ville.
+
+Le contrôle suivant complète la piste du 9ᵉ. Le château est nommé et décrit à distance dans [Progressive 3](progressive-3.md). Cette preuve indépendante concerne le bâtiment, alors que le rappel de SAO 10 p. 247 ne décrit que l’objet.
