@@ -29,3 +29,9 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Vérifier également les réminiscences et séparer les versions du château.
 - **Utilisateur** — « et voilà les dernières que j'ai » (trois ODT, récit annexe, Aria et interlude).
 - **Assistant** — Produire la concordance des dix fichiers et indiquer les doublons et les parties absentes.
+- **Assistant** — Contrôler la position de la colline du 47ᵉ sur le texte japonais du tome 2.
+- **Utilisateur** — « sert toi aussi des différentes images. Il y a des cartographies qui existent de différents étages ou du monde complet »
+- **Assistant** — Intégrer le repérage sur carte et les vues d’ensemble. Comparer les sources visuelles au texte et documenter leur origine.
+- **Assistant** — Situer les cartes des 3ᵉ et 7ᵉ, comparer les vues du château et séparer les versions ludiques. Rendre compte d’un premier dépouillement donnant 31 étages avec un indice de décor, 18 schémas et un guide des 14 épisodes. Signaler l’exclusion d’une carte de l’Underworld remontée par une recherche sur le premier étage.
+- **Utilisateur** — « Zakkaria et Rulid et l’Underworld, c'est dans SAO ça ? T'es sûr ? Attention à ne jamais confondre Aincrad avec les autres jeux »
+- **Assistant** — Confirmer que ces toponymes sont hors du château. Distinguer à la source l’univers de la franchise et le jeu d’origine. Expliciter le périmètre et les exclusions sur les fiches et dans les données.
