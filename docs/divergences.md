@@ -171,6 +171,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D170 · De quel côté de la porte se trouve le puits de Marome ?](#d170) | 2 | Écart interne aux guides du jeu |
 | [D171 · La galerie d’Urbus donne-t-elle accès à un canal ou à un cœur de pierre ?](#d171) | 2 | Motifs souterrains de trois supports |
 | [D172 · La barrière du jeu donne-t-elle une taille à la base du château ?](#d172) | 1, 2 | Grandeurs de nature différente |
+| [D173 · Une dalle à 100 m peut-elle paraître inaccessible au regard ?](#d173) | 1, 22, 61 | Intention du décor et hauteur représentée |
+| [D174 · Quelle part du château se voit sous la ceinture basse ?](#d174) | 1, 100 | Différence de silhouette et de point de vue |
+| [D175 · Les petits disques du couchant sont-ils autant de soleils ?](#d175) | 1, 22 | Motif lumineux et exemple de réalisation |
+| [D176 · Peut-on mesurer la grande place sur le modèle de l’exposition ?](#d176) | 1 | Adaptation des volumes à l’usage en VR |
+| [D177 · Même beffroi dans les versions VR de 2016 et 2021 ?](#d177) | 1 | Couronnement et appuis différents |
 
 ## D01
 
@@ -3103,6 +3108,96 @@ Une notice d’Echoes relative à la paroi extérieure évoque une protection qu
 **Incidence sur la carte**
 
 Ne pas appliquer de facteur quatre au diamètre de la base ni matérialiser un deuxième rempart solide. La portée d’une limite extérieure et la dimension du support habitable sont deux données indépendantes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D173
+
+### Une dalle à 100 m peut-elle paraître inaccessible au regard ?
+
+**Intention du décor et hauteur représentée** · [1ᵉʳ](../etages/001.md) · [22ᵉ](../etages/022.md) · [61ᵉ](../etages/061.md)
+
+SAO 1 donne 100 m sur la prairie et SAO 22 situe une maison déplacée à 90 m près du plafond. La règle générale est aussi donnée dans Progressive. Le conflit de traduction sur les mille mètres est traité en D03.<br>
+[SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+Dans la traduction de son entretien pour le guide de 2014, Itō explique la recherche d’un sentiment de hauteur assez grand pour faire oublier le plafond. La série montre pourtant le raccord des piliers au 22ᵉ et le grand plan rouge de la dalle au 61ᵉ.<br>
+[Anime SAO no Subete](https://www.kadokawa.co.jp/product/312107200000/) · [Itō · perception du plafond](https://blog.sakugabooru.com/2017/03/11/sword-art-online-director-interview-tomohiko-ito/) · [Itō · reprise italienne](https://www.animeclick.it/news/95382-sword-art-online-compie-10-anni-intervista-a-regista-e-animatori) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+**Incidence sur la carte**
+
+Employer l’échelle des livres. La visibilité varie avec l’angle, le relief, le contraste et l’épaisseur de l’atmosphère. Préserver la possibilité de voir le plafond. L’entretien japonais imprimé reste à contrôler.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D174
+
+### Quelle part du château se voit sous la ceinture basse ?
+
+**Différence de silhouette et de point de vue** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+En plongée, la planche du premier volume laisse lire le sol du sommet et masque la plus grande partie du dessous. La vue de profil du chapitre 4 de Design Works détaille bras, mâts et partie irrégulière très ajourée, puis la flèche rouge au-dessus des anneaux.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
+
+Depuis le dessous, le visuel d’Aria présente une masse large aux dents nombreuses, encadrée de longs bras. Au dernier épisode, la vue en cours de disparition coupe la base et privilégie la couronne supérieure.<br>
+[Aria · contre-plongée](https://a1p.jp/works/sao-aria/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+**Incidence sur la carte**
+
+Comparer les silhouettes à angle comparable avant de retenir un profil. Ni le nombre de bras, ni une symétrie parfaite, ni l’emplacement d’une entrée sous le château ne sont établis.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D175
+
+### Les petits disques du couchant sont-ils autant de soleils ?
+
+**Motif lumineux et exemple de réalisation** · [1ᵉʳ](../etages/001.md) · [22ᵉ](../etages/022.md)
+
+Dans la prairie du premier, plusieurs disques et croissants lumineux se répètent à proximité de reliefs en table. Dans la traduction de l’entretien, le réalisateur donne comme exemple deux soleils pour faire reconnaître un autre monde.<br>
+[S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [Itō · perception du plafond](https://blog.sakugabooru.com/2017/03/11/sword-art-online-director-interview-tomohiko-ito/) · [Itō · reprise italienne](https://www.animeclick.it/news/95382-sword-art-online-compie-10-anni-intervista-a-regista-e-animatori)
+
+La description de la prairie japonaise donne les vues et la variation des couleurs. Le récit du chalet distingue lumière directe à l’horizon et éclairage diffus du jour. Aucun de ces passages ne donne un inventaire de ces motifs.<br>
+[SAO 1 JP · 2.1](sources/dengeki.md#ex2) · [SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 2 · fascicule 92 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/092)
+
+**Incidence sur la carte**
+
+Consigner la répétition locale et le contre-jour. Ne pas en déduire le nombre d’astres, le sens de leur course ou le nombre de sources physiques de lumière.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D176
+
+### Peut-on mesurer la grande place sur le modèle de l’exposition ?
+
+**Adaptation des volumes à l’usage en VR** · [1ᵉʳ](../etages/001.md)
+
+Dans SAO 1, la place dallée est entourée de voies et d’arbres. Le tome 2 et les images de l’animé situent les dispositifs de transfert. La couronne vue en plongée est insérée dans un tissu urbain dense.<br>
+[SAO 1 JP · 3.1](sources/dengeki.md#ex31) · [SAO 1 JP · 3.2](sources/dengeki.md#ex32) · [SAO 1 JP · 3.4](sources/dengeki.md#ex34) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01)
+
+Les deux concepteurs reviennent sur six plans proposés pour l’événement de fin 2020 et une modification de la taille de la place. En 2021, l’image 3D montre une enceinte, un grand escalier courbe et un beffroi adaptés à la visite. La carte de visite relie cinq espaces indépendants.<br>
+[MoguLive · échelle](https://www.moguravr.com/sao-ex-chronicle-interview/) · [Sony × Kayac · arbitrages](https://cocotame.jp/series/025191/) · [Sony × Kayac · place](https://cocotame.jp/series/025210/) · [Sony · cinq espaces](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000241) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
+
+**Incidence sur la carte**
+
+Le modèle d’événement montre comment le vide central peut fonctionner. Garder les tailles de la place ouverte, du module d’exposition et de la ville séparées. Les quatre trajets vers les autres salles ne sont pas quatre rues du premier SAO.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D177
+
+### Même beffroi dans les versions VR de 2016 et 2021 ?
+
+**Couronnement et appuis différents** · [1ᵉʳ](../etages/001.md)
+
+La vue de marché de The Beginning fait ressortir une tour à face carrée, montants de pierre claire, cadran et toiture bombée de ton bronze. Des pignons nombreux dépassent la ligne d’arcades.<br>
+[IBM · place du marché](https://www.1-10.com/works/sao/) · [The Beginning · Game’s Talk](https://gamestalk.net/sao-16/)
+
+La vue frontale de l’exposition EX-CHRONICLE montre une horloge au-dessus d’un fût clair, avec une cloche dans une cage ouverte sous une coiffe en pointe. Le socle à gradins côtoie les panneaux de la visite.<br>
+[Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215) · [Sony · cinq espaces](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000241) · [Crossdevice · WebVR](https://www.crossdevice.co.jp/works/detail/82)
+
+**Incidence sur la carte**
+
+Le couple tour et horloge peut être comparé à D61. Conserver les coiffes séparées et ne pas ajouter les bancs, écrans ou étals temporaires à la place du roman sans autre preuve.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

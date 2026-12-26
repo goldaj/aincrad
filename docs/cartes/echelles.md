@@ -55,3 +55,7 @@
 - **Éclairage**. Vérifier indépendamment l’ouverture latérale et le plafond lumineux. Dans [レクシオ](007.md), on peut être au grand jour sans voir le soleil au-dessus de soi. Au [74ᵉ](074.md), le soleil bas découpe les plans de végétation.
 - **Échelle humaine**. Relever les marches, assises, garde-corps, entrées et points de vue avant d’estimer une pente ou la largeur d’une voie. Aucun gabarit d’avatar n’est imposé par ces fiches.
 - **Mouvement**. Un temps de trajet sans vitesse et sans type de déplacement ne donne pas une distance. Une ellipse, un portail ou un souvenir ne créent pas de continuité physique.
+
+## Hauteur physique et profondeur visuelle
+
+Le [dossier des décors](../sources/direction-artistique.md) confronte l’intention du réalisateur aux piliers visibles aux 22ᵉ et 61ᵉ. [D173](../divergences.md#d173) conserve la différence entre le dégagement de 100 m des romans et la sensation d’un ciel très éloigné. [D176](../divergences.md#d176) écarte une autre confusion d’échelle, celle des maquettes d’événement et de la place du 1ᵉʳ.

@@ -4,6 +4,10 @@
 
 **Point de départ commun.** Dans l’[épisode 11 à 06:10](11.md), une bande de planches traverse l’herbe. Deux rideaux sombres de conifères se séparent, le lac apparaît, une cascade se détache dans l’échancrure lointaine. À 06:15, le chemin épouse déjà le bord de l’eau. La couleur du lac varie avec le fond. Pour retrouver cette impression sur un tronçon inconnu, la question la plus utile est celle du moment où le lac devient visible.
 
+## La dalle et le ciel peuvent rester visibles ensemble
+
+Au 22ᵉ, comparer le champ presque libre sur le lac à 00:45 et l’appui du plafond sur un pilier à 00:48 de l’[épisode 11](11.md). Au 61ᵉ, regarder le revers du plateau presque rouge face à la lumière du bord dans l’[épisode 8](08.md). Pour décrire l’ouverture, préciser quelle part du ciel tient entre le relief et la dalle, ce qui en interrompt la ligne et jusqu’où l’œil suit les appuis. [Intention du décor et limites des traductions](../sources/direction-artistique.md).
+
 ## Cinq questions pour se comprendre
 
 | Question | Ce que l’on décrit | Exemple et limite |
