@@ -1,0 +1,67 @@
+# Registre de lecture des romans
+
+[Atlas](../README.md) · [Divergences](divergences.md) · [Catalogue](sources/README.md)
+
+Les dix fichiers mis à disposition ont été parcourus dans leur totalité par recherche textuelle. Les résultats, leurs paragraphes voisins, les scènes de trajet, les passages descriptifs et les postfaces ont fait l’objet de lectures ciblées. Cette méthode permet de retrouver des lieux cités en passant plusieurs volumes plus tard. Elle peut manquer une description sans nom ni numéro. Les deux PDF sont en anglais, les cinq ODT numérotés en français. Leur statut de traduction éditée n’est pas établi. Le texte japonais prime.
+
+Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 dans l’ordre du contenu ODT. Les éléments de paragraphe et de titre sont lus dans l’ordre du document, espaces successifs réduits à un seul. Les pages des PDF sont celles du lecteur, couverture comprise. La pagination imprimée est généralement inférieure d’une unité. Les identifiants ci-dessous permettent un contrôle avec ses propres exemplaires, sans publier les fichiers privés.
+
+## Concordance des exemplaires
+
+| Repère | Récit examiné | Étendue du fichier | Utilisation |
+|---|---|---:|---|
+| T1 | SAO 1 · Aincrad, français | 2 902 § | Prologue, 25 chapitres, postface. Profil extérieur, ville initiale, front, vie quotidienne et sommet |
+| F1 | SAO 1 · Aincrad, anglais | 322 pages | Contrôle du même récit, dont le nord erroné et la hauteur du plafond |
+| T2 | SAO 2 · Aincrad, français | 2 972 § | Quatre nouvelles. Localités éloignées du front, chemins, lacs, montagnes et souterrains |
+| F2 | SAO 2 · Aincrad, anglais | 330 pages | Contrôle des orientations, matières et distances |
+| T3 | SAO 3 · Fairy Dance, français | 2 724 § | Réminiscences du 22ᵉ et du 50ᵉ. §392 donne une approximation autour du 40ᵉ, trop vague pour relocaliser le 35ᵉ |
+| T4 | SAO 4 · Fairy Dance, français | 2 650 § | §691, 1107, 1172, 2251, 2299. Écologie du 61ᵉ, salle du 75ᵉ, cloche du 1ᵉʳ, souvenir alimentaire du 74ᵉ |
+| T5 | SAO 5 · Phantom Bullet, français | 2 343 § | §490, 511, 1362, 1940, 2021. Distinguer souvenir du 22ᵉ, 50ᵉ de la réédition, forêt du 65ᵉ et règles générales de logement |
+| S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
+| G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
+| G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
+
+**Dédoublonnage.** S et G1 décrivent les mêmes étapes d’Aria. G2 ne couvre pas toute la seconde grande histoire de Progressive 1. F1 et T1, puis F2 et T2, sont des témoins parallèles. Un accord entre deux traductions peut résulter d’une origine commune. Les versions locales ne sont pas assimilées aux éditions commerciales de Yen Press ou d’Ofelbe.
+
+## Retrouver un passage dans le premier livre
+
+| Pages F1 | Chapitre et repères T1 | Ce qu’on peut en tirer |
+|---|---|---|
+| 9 | Prologue §2–7 | Pierre et acier, base d’environ 10 km, 100 niveaux, escalier interétage et réseau de portails |
+| 18, 32–34 | 2–3, §91–92, 245–246, 258–259, 273 | Plaine, horizon local, dessous du plancher supérieur, place pavée. [Orientation litigieuse](divergences.md#d01) |
+| 43–45, 56, 64 | 3–4, §361, 373, 491, 499, 541 | Palais noir, limite de test rapportée, sortie vers le village et clôture en bordure |
+| 67–68, 72–73 | 5, §561–570, 594–603 | Route du 74ᵉ, fente lumineuse latérale entre piliers, place d’Algade et embranchements |
+| 84, 95 | 6, §703–708 et fin du chapitre | Lac du 61ᵉ, place et axe nord. Plafond de pierre et de fer à environ 100 m |
+| 97, 103, 115–118 | 7–8, §826–828, 945, 990, 1002–1005 | Brume du matin, prairie bleue, accès à la tour. Mention du 25ᵉ |
+| 123–124, 151 | 9 et 12, §1038–1055, 1309 | Changement de matière dans la tour du 74ᵉ. Mention historique du 67ᵉ |
+| 162–165 | 12, §1422–1427, 1438–1442 | Tours et chaussée du 55ᵉ, comparaison avec le logement rural au 39ᵉ |
+| 169–170 | 13, §1487–1488, 1500 | Colisée et canaux du 75ᵉ, évocation d’un village du 20ᵉ |
+| 187, 191 | 14–15, §1653, 1672, 1695–1698 | Trajet projeté vers le 56ᵉ, départ vers le labyrinthe occidental du 55ᵉ |
+| 222, 224–225, 227, 230 | 16–18, §2010, 2025–2030, 2050–2052, 2080 | Projet de village et chalet effectivement habité, vue dégagée, lacs et vent du 22ᵉ |
+| 253–256, 261, 265–268 | 20–21, §2320–2323, 2387, 2423–2449 | Paliers historiques 25, 50, 75. Ville et salle en dôme au 75ᵉ |
+| 280, 283, 302, 307 | 22 et 24, §2568, 2587, 2757, 2803–2806 | Objectifs 95 et 90+, forme en cône tronqué, 76ᵉ non visité, silhouette du palais rouge |
+
+## Retrouver un passage dans le deuxième livre
+
+| Pages F2 | Nouvelle et repères T2 | Ce qu’on peut en tirer |
+|---|---|---|
+| 13–16, 30–33, 36, 73 | L’Épéiste noir §21, 29–41, 160–161, 192, 601–602 | Friben au 8ᵉ, forêt au 35ᵉ, toits rouges, auberge, renvoi au 50ᵉ |
+| 25, 42, 47–49, 51, 53, 56, 60 | Même nouvelle §108, 350–352, 366, 385, 400, 426, 440–445 | 47ᵉ, carrefour floral, arche, route, ruisseau et colline |
+| 63 | Même nouvelle §505 | Allusion au 38ᵉ, sans géographie |
+| 77, 81, 93–94, 96–101 | Douceur du cœur §629–647, 665, 809–810, 842–876, 894 | Atelier au 48ᵉ, front au 63ᵉ, montagne au 55ᵉ |
+| 126, 135, 145 | Même nouvelle §1157–1158, 1240, 1357–1359 | Panorama du 55ᵉ, vente dans la ville du 10ᵉ, remparts du 48ᵉ |
+| 161, 165–169 | La Fille de la rosée matinale §1480, 1514–1525, 1561–1567 | Taille et rives du 22ᵉ. Réminiscence du vieux château aux 65ᵉ et 66ᵉ |
+| 197, 202, 204, 208–210 | Même nouvelle §1856–1859, 1884–1892, 1912, 1949–1954 | Retour à la ville initiale, parterres concentriques, rive et église |
+| 245–247 | Même nouvelle §2306–2318, 2327–2330 | Souterrain du palais, échelle de difficulté du 60ᵉ |
+| 278–280, 307–310, 320 | Le Renne au nez rouge §2608–2617, 2818–2824, 2833–2837 | Vallée au 46ᵉ, horloge et auberge du 49ᵉ, grand sapin au 35ᵉ |
+
+## Ce qu’apportent les postfaces
+
+- **T1, §2891–2902.** Kawahara explique le manuscrit destiné à un concours et son dépassement de longueur. Cette histoire éditoriale invite à ne pas lire l’absence d’étages intermédiaires comme une absence de lieux.
+- **T2, §2963–2972.** L’auteur présente le retour en arrière et la forme en nouvelles. Leur ordre de lecture ne définit aucun chemin physique entre les plateaux.
+- **T3, §2714–2724 et T4, §2641–2650.** La seconde partie de Fairy Dance revient sur l’expérience d’explorer un donjon en groupe. Aucun plan supplémentaire du château retenu dans ces postfaces.
+- **T5, §2334–2343.** L’auteur traite surtout des genres de jeux et du changement de cadre. La mention concrète de l’Ancienne Forêt se trouve dans le corps du chapitre 6.
+
+## Éviter les faux positifs
+
+Le deuxième niveau d’une auberge, l’étage d’un hôpital, un niveau de difficulté, le front du jour et le plateau où se déroule la scène sont cinq informations différentes. Par exemple, T4 §2187 désigne un étage hospitalier. Le 63ᵉ de T2 §844 est le front et le 55ᵉ est le lieu de l’expédition. Les numéros 80 et 99 associés à la Cathédrale centrale dans les romans ultérieurs ne sont pas des preuves sur Aincrad.

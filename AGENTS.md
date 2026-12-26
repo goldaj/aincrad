@@ -12,3 +12,4 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 - Présenter les divergences par support et par passage. Laisser le choix de la version à retenir à l’utilisateur. Une différence de média, de chronologie ou de traduction ne prouve pas une contradiction.
 - Examiner en particulier la série principale de romans et l’animé, en plus de Progressive et des autres supports.
 - En cas de divergence, le document japonais fait référence. Afficher la version divergente et sa provenance. Une page de fans rédigée en japonais reste un index secondaire. Si deux œuvres japonaises divergent entre elles, réserver l’arbitrage à l’utilisateur.
+- Confronter les constats au texte narratif chaque fois qu’il est accessible. Employer les repères de la [concordance des romans](docs/lectures.md) et indiquer ce qui est connu uniquement par notice ou par image.

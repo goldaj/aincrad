@@ -21,3 +21,11 @@ Les règles en vigueur figurent dans [les instructions du projet](../../AGENTS.m
 - **Assistant** — Accorder une attention particulière aux romans principaux et à l’animé, sans exclure les autres supports. Préciser le niveau de consultation.
 - **Utilisateur** — « Quand il y a une divergence, le document Japonais est la vraie référence »
 - **Assistant** — Appliquer la priorité japonaise aux versions d’une même information. Garder les différences entre œuvres japonaises ouvertes au choix créatif.
+- **Utilisateur** — « et n'utilise pas que les notices, des screens shots ou les images. Sert toi du texte réel des romans »
+- **Assistant** — Chercher les exemplaires lisibles, consulter les passages et distinguer les textes intégraux des extraits. Constater une inversion de direction de la ville de départ dans les traductions.
+- **Utilisateur** — « voici des références » (deux PDF des tomes 1 et 2).
+- **Assistant** — Donner des pages du lecteur et distinguer les deux langues d’une même scène.
+- **Utilisateur** — « en voici d'autres » (cinq ODT de la série principale).
+- **Assistant** — Vérifier également les réminiscences et séparer les versions du château.
+- **Utilisateur** — « et voilà les dernières que j'ai » (trois ODT, récit annexe, Aria et interlude).
+- **Assistant** — Produire la concordance des dix fichiers et indiquer les doublons et les parties absentes.
