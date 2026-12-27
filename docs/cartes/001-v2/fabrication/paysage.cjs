@@ -7,8 +7,7 @@ const { hasard, outil, clair, gold } = require("./pinceaux.cjs");
 const { R, CY, CR, curves, sites, side } = require("./geographie.cjs");
 const { atlas } = require("./feuilles.cjs");
 const { sin, cos, hypot, sqrt, PI: p, min, max, floor, round, abs, atan2 } = Math;
-const r = hasard(25245),
-  t = p * 2;
+const t = p * 2;
 const n = 2530,
   pas = 10000 / n;
 const bord = [
@@ -248,8 +247,17 @@ function semer() {
       )
         cells[i + 10 * j][key].push(q);
   }
+  // Tirage indépendant par cellule de végétation. L'ajout d'une courbe
+  // ne doit plus déplacer des arbres de l'autre côté du plateau.
+  function cellule(i, j) {
+    let v = 25245 ^ Math.imul(round(i * 100), 0x7feb352d) ^ Math.imul(round(j * 100), 0x846ca68b);
+    v = Math.imul(v ^ (v >>> 16), 0x7feb352d);
+    v = Math.imul(v ^ (v >>> 15), 0x846ca68b);
+    return hasard(v ^ (v >>> 16));
+  }
   for (let j = -4980; j <= 4980; j += 8.05)
     for (let i = -4980; i <= 4980; i += 8.05) {
+      const r = cellule(i, j);
       let x = i + r(-3.85, 3.85),
         y = j + r(-3.85, 3.85);
       if (x * x + y * y > 4966 ** 2 || x * x + (y - CY) ** 2 < (CR + 14) ** 2) continue;

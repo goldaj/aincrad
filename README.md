@@ -2,7 +2,9 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-**[Explorer le premier plateau · carte illustrée V1](docs/cartes/001-v1/README.md)** — Vue de dessus en 100 tuiles, 31 zones de confiance et coordonnées de travail pour la 3D. [Voir l’image](docs/cartes/001-v1/apercu.jpg) · [Voir le filtre](docs/cartes/001-v1/confiance.jpg). Cette proposition complète les blancs du relevé sans modifier ses notes.
+**[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.html)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
+
+Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 
 [Bilan et priorités par étage](docs/bilan.md)　·　[Les cent étages](#les-cent-étages)　·　[Les lieux en japonais et leurs variantes](docs/lieux.md)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Dimensions](docs/cartes/echelles.md)　·　[Mesures par étage](docs/cartes/cotes.md)　·　[Les cartes](docs/cartes/README.md)　·　[Plans orientés](docs/cartes/positions.md)　·　[Cartes de fans](docs/cartes/lecteurs.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 

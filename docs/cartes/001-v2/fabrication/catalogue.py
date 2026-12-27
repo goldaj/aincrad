@@ -1,6 +1,8 @@
 """Relier les repères aux registres de l'atlas. Hors ligne, Python 3.10+."""
 from pathlib import Path
 import math
+import base64
+import struct
 import csv
 import json
 import re
@@ -127,6 +129,18 @@ def listes():
     return lieux
 
 
+def emprises():
+    """Décimales du CSV conservées au centième dans 15 octets par objet."""
+    doc = csv.reader(io.StringIO(lire(OUT/'implantations.csv')))
+    next(doc)
+    tags, octets = {}, bytearray()
+    for nom,x,y,w,h,ang,statut in doc:
+        assert statut == 'extrapolation'
+        nombres = [round(float(valeur)*100) for valeur in (x,y,w,h,ang)]
+        octets += struct.pack('<iiHHhB', *nombres, tags.setdefault(nom,len(tags)))
+    return dict(types=list(tags), valeurs=base64.b64encode(octets).decode('ascii'))
+
+
 def fabriquer():
     docs = appuis()
     noms=alias()
@@ -157,6 +171,7 @@ def fabriquer():
               zones=zones_v1(),**{k:geog[k] for k in ('rayon','emprise','pistes','details','riviere','ponts','options','implantations','arbres_hors_villes')})
     data=pour_lecture(data)
     data['interieurs']=json.loads(lire(OUT/'interieurs.json'))['interiors']
+    data['emprises']=emprises()
     print('Lecteur',sum(1 for q in data["lectures"] if q),'appuis',len(data["cotes"]),'cotes',len(data["fans"]),'emprunts',len(data["sources"]),'références')
     ecrire(OUT/'atlas.js','// Produit par fabrication/catalogue.py. Lecture locale, sans serveur.\nwindow.ATLAS='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';')
 

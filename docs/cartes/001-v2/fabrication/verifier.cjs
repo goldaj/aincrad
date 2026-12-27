@@ -8,6 +8,7 @@ const assert = require("node:assert/strict");
 const sharp = require("sharp");
 const { PLANS, schema } = require("../plans.js");
 const { interiors } = require("./interieurs.cjs");
+const { indexEmprises } = require("../releves.js");
 const { R, CY, CR, side, sites, curves } = require("./geographie.cjs");
 const { hypot, abs, min, max, acos, sqrt, PI, ceil } = Math;
 const root = path.resolve(__dirname, ".."),
@@ -190,6 +191,15 @@ function geometry() {
         line === "extrapolation",
     ),
   );
+  const features = indexEmprises(A);
+  assert.equal(features.items.length, shapes.length);
+  for (const [i, row] of shapes.entries()) {
+    const item = features.items[i];
+    assert(item.name && item.type === row[0] && item.id === i + 1, "Type de l’objet " + i);
+    same([item.x, item.y, item.w, item.h, item.a], row.slice(1, -1).map(Number), "Objet E" + item.id);
+    assert(Number.isFinite(alt(item.x, item.y)), "Altitude de l'objet E" + item.id);
+    assert(features.pick(item.x, item.y), "Emprise introuvable " + i);
+  }
   const forest = zlib.gunzipSync(buffer("donnees/foret.csv.gz")).toString("utf8").trimEnd();
   assert.equal(forest.split("\n").length, A.arbres_hors_villes + 1);
   same(A.pistes, curves, "Tracés générés et tracés de base");
@@ -320,11 +330,46 @@ async function drawings() {
   }
   console.log("209 tuiles, 9 feuilles de décor et 3 tirages vérifiés.");
 }
+function itineraries() {
+  const { circuits, troncons } = JSON.parse(text("donnees/itineraires.json"));
+  count(circuits, 16, "Itinéraires");
+  count(troncons, 26, "Tronçons");
+  box.window.coupesPremierPlateau(A);
+  const map = Object.fromEntries(A.pistes.map((q) => [q.id, q]));
+  for (let [k, u] of Object.entries(troncons)) {
+    if (k !== "fin-est") assert.equal(map[k].d, u.d, "Tracé " + k);
+    let dist = -0.0001;
+    for (let [d, x, y, z] of u.points) {
+      assert(d > dist && d - dist <= 5.001 && hypot(x, y) <= R, k + " · pas incorrect");
+      if (!u.interieur) {
+        const deck = u.ouvrage && d >= u.ouvrage.de && d <= u.ouvrage.a;
+        near(z, deck ? u.ouvrage.z : alt(x, y), 0.0025, k + " · altitude périmée");
+      }
+      dist = d;
+    }
+    near(dist, u.longueur_m, 0.001, k + " · longueur");
+  }
+  for (let [k, v] of Object.entries(circuits)) {
+    v.proximite.forEach((id) => exists(site, id));
+    let prev = null,
+      dist = 0;
+    for (let section of v.troncons) {
+      const t = troncons[section],
+        p = t.points[0];
+      if (prev) near(hypot(p[1] - prev[1], p[2] - prev[2], p[3] - prev[3]), 0, 0.04, k + " · seuils");
+      dist += t.longueur_m;
+      prev = t.points.at(-1);
+    }
+    near(dist, v.longueur_m, 0.005, k + " · longueur complète");
+  }
+  console.log("16 itinéraires et 26 tronçons raccordés, profils alignés sur le terrain.");
+}
 async function main() {
   corpus();
   geometry();
   terrain();
   underground();
+  itineraries();
   await drawings();
 }
 main().catch((e) => {

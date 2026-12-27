@@ -51,3 +51,31 @@ Les [23 plans en coordonnées locales](interieurs.json) contiennent la grotte d�
 Les deux extrémités de la grotte et des ruines ainsi que les marches de la Cité coïncident avec la surface interpolée à moins de 3 cm dans le modèle numérique. C’est un contrôle des fichiers du projet. Les livres ne donnent pas cette précision. Les mouvements verticaux dans les cages d’escalier entre niveaux sont représentés par des paliers sur le même axe.
 
 La grotte fait 488 m au sol et sa chambre mesure environ 20 × 35 m. Les ruines s’étendent sur 421 m de trajet. Les marches de la Cité conduisent sur 674 m jusqu’au socle du cube. La montée dans la tour emprunte 19 niveaux de 4,6 m et un dernier volume de 12,6 m. Les parcours horizontaux dans le fût totalisent 7,85 km, hors colimaçons. Les longueurs des parcours, la distribution et les altitudes sont entièrement proposées.
+
+## Chemins mesurés
+
+Les [16 parcours](itineraires.json) assemblent 26 tronçons. La section `circuits` en donne l’ordre, la longueur horizontale et les repères proches. Le champ `troncons` fournit le tracé SVG exact `d` et des échantillons de profil. Chaque point contient, dans l’ordre, la distance à plat depuis le départ du tronçon, x vers l’est, y vers le sud et z vers le haut. Les quatre valeurs sont en mètres. Repartir de zéro à chaque tronçon. Pour une distance cumulée, additionner les longueurs des sections déjà franchies.
+
+Les échantillons se suivent à 5 m au plus. Les coudes du parcours souterrain sont aussi conservés. Une altitude provient du terrain interpolé, sauf dans les galeries où elle suit la ligne du sol et sur le tablier du pont de Tolbana à 13,40 m. Les autres petits ouvrages suivent encore le terrain. Le chemin en plan reste prioritaire pour recalculer une interpolation plus fine. La précision des nombres dépend aussi du moteur de tracé SVG du navigateur.
+
+Le fichier `traces.json` décrit le fond extérieur peint. Le lecteur rajoute les trois coupes `roche`, `colonnes` et `citerne`, et isole les derniers mètres communs des voies occidentale et orientale dans `fin-est`. Utiliser `itineraires.json` pour suivre le circuit complet. La promenade du jardin clos a pour appui une fiction audio. Trois autres trajets reprennent des propositions de lecteurs. Les fiches de lieux permettent toujours de distinguer le motif et la solution dessinée.
+
+| Voie | Départ et arrivée | Distance à plat |
+|---|---|---:|
+| Horunka | Porte nord-ouest → Tolbana | 9 897 m |
+| Rata | Grande porte du nord → Tolbana | 5 025 m |
+| Medai | Porte nord-est → Tolbana | 8 481 m |
+| Bois de la tour | Tolbana → base du fût | 1 175 m |
+| Place et districts | Pied sud de l’horloge → terrain de l’est 5 | 2 160 m |
+| Sous la Cité | Pied nord-ouest de l’horloge → salle du cube | 1 581 m |
+| Pont suspendu | Centre de Tolbana → cour de la ferme | 235 m |
+
+Les contrôles portent sur le réseau parcouru et sur ses rapports avec les emprises enregistrées. Les dimensions des rues de fond, les collisions de volumes, les passages au pied des arbres, les ponts sur les petits cours d’eau et la pente réelle des marches restent à étudier avant un parcours en 3D.
+
+## Extraire un secteur
+
+Dans le lecteur, appuyer sur **B**, viser une toiture ou un point de terrain, choisir 100, 250 ou 500 m, puis « Exporter la zone ». Le JSON `aincrad.zone/1` reste dans le repère du disque. Le centre du cadre sélectionne les objets par la position de leur centre. La grille de terrain déborde parfois de quelques mètres pour encadrer les bords non alignés. Une valeur `null` correspond à un nœud hors du plateau.
+
+Les références E00001 à E22760 correspondent aux lignes de [l’inventaire des emprises](implantations.csv) **sans l’en-tête**, dans cette édition. Elles servent à retrouver un objet dessiné. Les identifiants de lieux sont plus stables pour suivre un motif d’une révision à la suivante. Ne pas traiter une enveloppe de repérage et ses ailes comme des bâtiments habités distincts. Les 450 046 couronnes de la forêt de fond restent dans leur propre fichier.
+
+Le relief, les repères, les emprises et les profils ne décrivent ni les matériaux de rendu ni le maillage final. Les peintures de conception, les [couleurs de la série](../../../../donnees/ambiances.csv) et les [indications de décor](../vues/README.md) donnent les repères visuels.

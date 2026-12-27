@@ -2256,3 +2256,57 @@ body.large #map {
     display: none;
   }
 }
+
+/* Relevé métrique d’une emprise ou d’une zone. */
+.plot-box {
+  background: #f6efd9;
+  border: 1px solid #c9ab7b83;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  color: #704712;
+}
+.plot-box > div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+}
+.plot-box > div + div {
+  border-top: 1px solid #bd935333;
+}
+.plot-box span {
+  font-size: 12px;
+}
+.plot-box b {
+  color: #193d47;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.plot.sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.plot.sizes [aria-pressed="true"] {
+  background: #e2c28554;
+  border-color: #a17836;
+  color: #5a400e;
+  font-weight: 650;
+}
+.controls button[disabled][data-act="survey"] {
+  display: none;
+}
+@media (max-width: 380px) {
+  .plot-box b {
+    font-size: 12px;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  #map .controls button {
+    height: min(9.3vh, 32px);
+  }
+}

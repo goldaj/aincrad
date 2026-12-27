@@ -48,6 +48,9 @@
           <circle cx="10.5" cy="10.5" r="7" />
           <path d="m16 16 5 5" />
         </symbol>
+        <symbol id="i-plot" viewBox="0 0 24 24">
+          <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 17 8 7l10 2-2 10Z M7 12l10 2" />
+        </symbol>
         <symbol id="i-aim" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="7" />
           <circle cx="12" cy="12" r="2" />
@@ -179,6 +182,15 @@
               <svg><use href="#i-ruler" /></svg>
             </button>
             <button
+              data-act="survey"
+              class="square"
+              title="Emprises et mesures des objets (B)"
+              aria-label="Examiner les emprises"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-plot" /></svg>
+            </button>
+            <button
               data-act="names"
               class="square"
               title="Repères et noms (R)"
@@ -254,6 +266,7 @@
     <script src="coupes.js"></script>
     <script src="plans.js"></script>
     <script src="lectures.js"></script>
+    <script src="releves.js"></script>
     <script src="carte.js"></script>
     <script src="atlas.js"></script>
   </body>

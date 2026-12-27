@@ -67,6 +67,7 @@
     station: null,
     backRoute: "",
     trace: true,
+    survey: null,
     mode: "map",
     selected: "plateau",
     layers: { o: true, f: true, x: true },
@@ -100,7 +101,10 @@
     }, 3100);
   }
   const inDialog = () => dom.dialog.open || dom.light.open;
+  const releves = relever(A, s, { num, xy, btn, icon, esc, tag, alt: RELIEF.alt, visible: (q) => visible(q) });
   const map = creerCarte(A, state, {
+    releves,
+    pointObject,
     toast,
     select,
     addPoint,
@@ -136,6 +140,7 @@
     }
     let a = L[id];
     if (!a) return;
+    if (s.mode === "plot") s.mode = "map";
     if (focus) {
       if (!visible(a)) {
         s.layers[a.genre] = true;
@@ -203,9 +208,12 @@
       toast("Gardez au moins une provenance visible.");
       return;
     }
-    if (!s.layers.x && s.mode === "height") s.mode = "map";
+    if (!s.layers.x && ["height", "plot"].includes(s.mode)) {
+      s.mode = "map";
+      nav(s.selected, true);
+    }
     if (!s.layers.f && ["traverse", "rive", "cabane"].includes(s.route)) s.route = "all";
-    if (!s.layers.x && s.route === "pente") s.route = "all";
+    if (!s.layers.x && ["pente", "lierre"].includes(s.route)) s.route = "all";
     if (s.selected !== "plateau" && !visible(L[s.selected])) {
       s.selected = "plateau";
       s.clicked = null;
@@ -230,6 +238,7 @@
       n.setAttribute("aria-pressed", String(n.dataset.mode === s.mode));
     for (let [k, d] of Object.entries({
       ruler: s.measuring,
+      survey: s.mode === "plot",
       names: s.names,
       full: document.body.classList.contains("large"),
       sunset: s.sunset,
@@ -273,6 +282,8 @@
       } else legend.innerHTML = RELIEF.legend();
     }
     innerTools();
+    document.querySelector(".controls [data-act=survey]").disabled = !!s.inside;
+    if (s.mode === "plot") $("note").textContent = "Emprises · dessin du projet";
     renderMeasure();
     map.paint();
   }
@@ -356,6 +367,7 @@
  ${eye("x", "Interprétation du projet", `<p>${esc(a.choix)}</p>${!a.fait && refs.length ? sources(refs) : ""}`)}
  ${a.plan ? `<div class="actions">${a.plan ? btn("plan", "Plan · " + PLANS[a.plan].nom, "plans", a.plan, "primary") : ""}</div>` : ""}
  ${selectPointText()}
+ <div class="actions">${btn("survey", "Examiner les emprises", "plot", "", "wide")}</div>
  ${
    a.cotes.length
      ? `${rule("Mesures des textes")}${a.cotes
@@ -386,6 +398,7 @@
     s.inside = null;
     s.mode = "route";
     s.route = k;
+    if (["pente", "lierre"].includes(k)) s.readOnly = false;
     s.selected = "plateau";
     s.highlight = null;
     s.clicked = null;
@@ -417,7 +430,8 @@
  ${sources([3, 44, 46])}
  <div class="actions">${btn("plan", "Les trois franchissements", "plans", "passages", "wide")}</div>
  ${rule("Dernier tronçon commun")}${rows(["tour"])}
- ${rule("Promenades de proximité")}${rows(["ville", "douve", "verger", "pente"])}
+ ${rule("Dans la Cité")}${rows(["ville", "douve", "forge", ...(s.readOnly ? [] : ["lierre"])])}
+ ${rule("Bois, villages et terrasse")}${rows(["verger", "pres", "bourg", "ronces", ...(s.readOnly ? [] : ["pente"])])}
  ${s.layers.f ? rule("Itinéraires inspirés des fans") + rows(["rive", "traverse", "cabane"]) : ""}</div>`;
     }
     return `<div class="profile"><button class="back" data-act="route" data-id="all">${icon("back")} Tous les trajets</button>
@@ -427,6 +441,7 @@
  ${v.inner ? `<div class="callout"><b>${meters(A.interieurs[v.inner].distance)} de tracé intérieur extrapolé</b><p>Le texte guide le parcours. La longueur vient du dessin.</p>${btn("inner", "Suivre le passage", "level", v.inner, "primary")}</div>` : k === "tour" ? btn("inner", "Explorer les 20 niveaux", "level", "tour-01", "primary wide") : ""}
  ${RELIEF.profile(v, L)}
  <div class="actions">${btn("route", "Recadrer le trajet", "route", k, "primary")}${btn("elevation", "Relief", "level", k)}</div>
+ <div class="actions">${btn("savepath", "Exporter le profil et le chemin · JSON", "level", k, "wide")}</div>
  ${rule("Repères du parcours")}
  <div>${v.steps.map((id, n) => `<button data-act="step" data-id="${id}" class="step" style="--tint:${v.color}"><small>${n + 1}</small><span>${esc(L[id].titre)}<em>${esc(qualite(L[id]))}</em></span>${icon("arrow")}</button>`).join("")}</div>
  <p class="note">Les étapes sont des repères proches du chemin. La longueur utilise les tracés, sans ajouter les détours pour aller à chaque épingle.</p>
@@ -557,6 +572,54 @@
   const innerMenu = () =>
     `<div class="actions">${["grotte", "ruines", "palais", "tour-01", "tour-20"].map((k) => btn("inner", A.interieurs[k].name, "level", k)).join("")}</div>`;
 
+  function frameZone(x, y, size, now = false) {
+    document.body.classList.remove("expanded");
+    map.resize();
+    map.look(x, y, Math.min(190, 9200 / size), now);
+  }
+  function frameObject(q, now = false) {
+    if (q) frameZone(q.x, q.y, Math.max(62, q.r * 3.0), now);
+  }
+  function pointObject(x, y, q, replace = true) {
+    if (s.inside) return;
+    const previously = s.mode === "plot";
+    s.mode = "plot";
+    s.points = [];
+    s.measuring = false;
+    s.clicked = null;
+    s.highlight = null;
+    s.layers.x = true;
+    releves.locate(x, y, q);
+    let point = map.near(s.survey.x, s.survey.y);
+    s.selected = point?.id || "plateau";
+    nav(q ? "emprise:" + q.id : s.selected, previously && replace);
+    render();
+  }
+  function openObject(q, now = false) {
+    showPanel();
+    pointObject(q.x, q.y, q);
+    frameObject(q, now);
+  }
+  function toggleSurvey() {
+    if (s.inside) return;
+    showPanel();
+    if (s.mode === "plot") {
+      changeMode("map");
+      return;
+    }
+    if (map.world.z < 5 && !s.clicked) {
+      openObject(releves.example("horunka-restaurant"));
+      return;
+    }
+    const a = map.world;
+    const [x, y] = s.clicked || [a.x, a.y];
+    if (Math.hypot(x, y) > A.rayon) {
+      toast("Cadrez un point du plateau.");
+      return;
+    }
+    pointObject(x, y, releves.pick(x, y));
+    if (map.scale() < 0.55) frameZone(x, y, 360);
+  }
   function render() {
     if (s.inside) {
       dom.box.innerHTML = innerPanel();
@@ -565,7 +628,8 @@
       return;
     }
 
-    if (s.mode === "route" && !s.highlight) dom.box.innerHTML = routePanel();
+    if (s.mode === "plot") dom.box.innerHTML = releves.panel();
+    else if (s.mode === "route" && !s.highlight) dom.box.innerHTML = routePanel();
     else if (s.mode === "conf" || s.mode === "height") dom.box.innerHTML = modePanel();
     else {
       let a = L[s.selected] || L.plateau;
@@ -846,6 +910,7 @@
  <div class="actions">${btn("plan", "Mesurer le disque", "level", "disque")}${btn("sources", "Sources retenues", "book", "lectures")}</div>
  ${rule("Navigation")}
  <p><kbd>/</kbd> Rechercher · <kbd>0</kbd> Retour au plateau · <kbd>+</kbd> <kbd>−</kbd> Zoom · <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Déplacement · <kbd>R</kbd> Repères · <kbd>M</kbd> Règle · <kbd>F</kbd> Pleine largeur · <kbd>L</kbd> Couchant · <kbd>P</kbd> Plans · <kbd>S</kbd> Sources · <kbd>C</kbd> Confiance · <kbd>Échap</kbd> Quitter le mode actif.</p>
+ <p><kbd>B</kbd> Emprises. Zoomez sur les bâtiments ou touchez un toit pour connaître son emprise. Le cadre blanc délimite la zone que vous pouvez extraire en JSON. Les dimensions sont celles du dessin.</p>
  <p>La règle additionne les segments à plat en mètres de projet. Le relief et le couchant sont proposés. Les profils suivent les galeries retenues, avec un fond doré sur les secteurs enterrés. Dans « Plans », ouvrez les espaces intérieurs pour en explorer les étapes et les liaisons verticales. Les vingt niveaux appartiennent tous à la tour du premier plateau.</p>
  ${rule("Édition II · Premier plateau")}
  <p>${window.COMPACT ? "Édition autonome. Les 209 tuiles sont intégrées à résolution réduite. L’édition du dépôt donne davantage de détail au fort grossissement." : "Édition détaillée avec tuiles locales. Le lecteur n’a besoin d’aucun serveur."} Les renvois vers les documents externes s’ouvrent à la demande. Les 32 études illustrées ont été générées pour ce projet, à partir de descriptions de décors.</p>
@@ -946,6 +1011,28 @@
     map.resize();
   }
   const actions = {
+    survey: toggleSurvey,
+    object: (k) => {
+      let item = releves.at(k);
+      if (item) openObject(item);
+    },
+    fitobject: () => frameObject(s.survey.item),
+    sector: () => {
+      let { x, y } = s.survey;
+      frameZone(x, y, Math.max(260, (s.survey.item?.r || 60) * 4));
+    },
+    fitzone: () => {
+      let { x, y, size } = s.survey;
+      frameZone(x, y, size);
+    },
+    extractsize: (k) => {
+      if (!["100", "250", "500"].includes(k)) return;
+      s.survey.size = Number(k);
+      let old = dom.box.scrollTop;
+      render();
+      dom.box.scrollTop = old;
+    },
+    extract: () => releves.save(),
     inner: (k) => openInside(k),
     surface: backSurface,
     spot: (i) => spot(+i),
@@ -1002,7 +1089,7 @@
         s.selected = "plateau";
         s.clicked = null;
       }
-      if (s.readOnly && s.route === "pente" && s.mode === "route") {
+      if (s.readOnly && ["pente", "lierre"].includes(s.route) && s.mode === "route") {
         route("all");
         return;
       }
@@ -1029,6 +1116,17 @@
       if (active) b.scrollIntoView({ block: "start" });
     },
     saveplan: savePlan,
+    savepath(k) {
+      let data = RELIEF.exporter(A, routes, k);
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }),
+      );
+      a.href = url;
+      a.download = "Aincrad-01-" + k + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    },
     filter: (k) => {
       let pg = story.at(-1);
       pg.group = k;
@@ -1058,7 +1156,7 @@
     route: (k) => {
       hideDialog();
       showPanel();
-      if (k === "pente") s.readOnly = false;
+      if (["pente", "lierre"].includes(k)) s.readOnly = false;
       route(k);
     },
     elevation: (k) => {
@@ -1158,6 +1256,7 @@
       l: "sunset",
       r: "names",
       m: "ruler",
+      b: "survey",
       p: "plans",
       s: "sources",
     };
@@ -1211,7 +1310,8 @@
       return;
     }
     select("plateau", true, null, false, true);
-    if (k === "mode" && ["height", "conf"].includes(v)) changeMode(v);
+    if (k === "emprise" && /^\d+$/.test(v) && releves.at(v)) openObject(releves.at(v), true);
+    else if (k === "mode" && ["height", "conf"].includes(v)) changeMode(v);
     else if (k === "trajet" && Object.hasOwn(routes, v)) route(v);
     else if (k === "interieur" && Object.hasOwn(A.interieurs, v)) openInside(v, true, true);
     else if (k === "plan" && Object.hasOwn(PLANS, v)) page("plan", v);

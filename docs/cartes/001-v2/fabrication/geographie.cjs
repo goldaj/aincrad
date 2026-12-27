@@ -51,6 +51,8 @@ track(
   "trajet",
   [
     [-2834, 218],
+    [-2848, 214],
+    [-2849, 201],
     [-2845, 184],
     [-2853, 163],
     [-2857, 145],
@@ -195,6 +197,9 @@ track(
     [225, -2941],
     [200, -2973],
     [200, -2996],
+    [200, -3050],
+    [196.9, -3071],
+    [198.2, -3079],
     [200, -3083],
   ],
   ["col", "tolbana"],
@@ -291,10 +296,11 @@ track(
     [1445, 853],
     [1566, 780],
     [1647, 770],
+    [1696, 748],
     [1740, 728],
     [1775, 600],
   ],
-  ["montagne", "port"],
+  ["montagne", "passerelle", "port"],
   3.3,
 );
 track(
@@ -319,7 +325,7 @@ track(
   "De la place au parc de l’est 7",
   "ville",
   [
-    [0, Y],
+    [0, Y + 25],
     [0, 3542],
     [0, 3621],
     [164, 3645],
@@ -334,7 +340,7 @@ track(
     [998, 4046],
   ],
   ["place", "etals", "fruitiers", "sept", "allee", "eglise"],
-  14,
+  5.2,
 );
 track(
   "venelles",
@@ -363,14 +369,14 @@ track(
   "Contournement du palais",
   "ville",
   [
-    [0, Y],
+    [-15, Y - 20],
     [-119, 3120],
     [-211, 3010],
     [-248, 2882],
     [-248, 2690],
     [-160, 2656],
     [0, 2656],
-    [0, 2692],
+    [0, 2668],
   ],
   ["place", "arcades", "palais", "douve", "marches"],
   9,
@@ -421,17 +427,23 @@ track(
   ["oratoire", "clos"],
   3.2,
 );
-const joins = (points, r = 0.24) => {
+const joins = (points, r = 0.24, nodes = null) => {
   let q = "M" + points[0].join(" ");
   for (let i = 1; i < points.length - 1; i++) {
     const [x, y] = points[i],
       delta = (k) =>
         [x + (points[i + k][0] - x) * r, y + (points[i + k][1] - y) * r].map((j) => j.toFixed(2)).join(" ");
-    q += "L" + delta(-1) + "Q" + x + " " + y + " " + delta(1);
+    // Un arrondi classique évite le point de contrôle. Aux bifurcations on
+    // conserve ce sommet, afin que toutes les branches se touchent exactement.
+    if (nodes?.has(x + "," + y)) q += "L" + x + " " + y;
+    else q += "L" + delta(-1) + "Q" + x + " " + y + " " + delta(1);
   }
   return q + "L" + points.at(-1).join(" ");
 };
-for (let row of curves) row.d = joins(row.points, row.kind === "ville" ? 0.05 : 0.266);
+const junctions = new Set(curves.flatMap((q) => [q.points[0].join(","), q.points.at(-1).join(",")]));
+// La petite passerelle du port occupe une position de traversée imposée par son tablier.
+junctions.add("1696,748");
+for (let row of curves) row.d = joins(row.points, row.kind === "ville" ? 0.05 : 0.266, junctions);
 const sites = {
   horunka: [-2834, 218, 162],
   medai: [825, -450, 130],

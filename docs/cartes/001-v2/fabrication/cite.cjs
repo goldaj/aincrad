@@ -103,7 +103,7 @@ function reseau() {
     add("M0 3820Q" + i * 335 + " 3830 " + i * 335 + " 3870V4240Q" + i * 335 + " 4280 0 4300", 17, "détour");
   add("M-260 2660L260 2660", 19, "arrière");
   for (let q of curves.filter((j) => j.kind === "ville" || j.id === "oratoire"))
-    add(q.d, q.width, "quartier", q.id);
+    add(q.d, q.id === "districts" ? 14 : q.width, "quartier", q.id);
   for (let q of [
     [
       [-238, 3637],
@@ -955,7 +955,7 @@ function quartiersEst(q) {
     [1060, 3805, 0.4],
     [1090, 3811, 0],
     [1165, 3841, 1.62],
-    [1111, 3873, 0.1],
+    [1116, 3873, 0.1],
     [1055, 3870, -0.08],
   ])
     toit(x, y, 20, 11, a, choice(palette));
@@ -1069,7 +1069,7 @@ function autresAxes(q) {
   toit(-201, 3652, 36, 14, 0, pale);
   toit(-233, 3619, 16, 18, 0.05, pots);
   tree(-238, 3644, 6);
-  toit(-177, 3638, 12, 5, p / 2, fer);
+  toit(-176, 3654, 12, 5, p / 2, fer);
   step(-205, 3629, 8, 3, 3);
   box(-201, 3629, 3, 2, "#765033");
   box(-201, 3628, 3, 1, gold);

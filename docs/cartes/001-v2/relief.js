@@ -188,6 +188,8 @@
       let m = 0,
         cursor = 1;
       function ground(pt, len) {
+        let deck = route.ouvrage;
+        if (deck && route.lines[j] === deck.ligne && len >= deck.de && len <= deck.a) return deck.z;
         if (!levels) return alt(pt.x, pt.y);
         for (; cursor < levels.length; cursor++) {
           let [x, y, a] = levels[cursor - 1],
@@ -206,9 +208,21 @@
       let group = items.at(-1),
         start = group.length;
       if (!group.points.length) group.points.push([0, ground(pt, 0), pt.x, pt.y]);
-      for (let i = 1; i <= count; i++) {
-        let len = (n * i) / count,
-          p = shape.getPointAtLength(len);
+      const sample = Array.from({ length: count }, (_, i) => (n * (i + 1)) / count);
+      if (route.ouvrage && route.lines[j] === route.ouvrage.ligne)
+        sample.push(route.ouvrage.de, route.ouvrage.a);
+      if (levels) {
+        let t = 0;
+        for (let i = 1; i < levels.length - 1; i++) {
+          t += hypot(levels[i][0] - levels[i - 1][0], levels[i][1] - levels[i - 1][1]);
+          sample.push(t);
+        }
+      }
+      let last = 0;
+      for (let len of sample.sort((a, b) => a - b)) {
+        if (len - last < 0.001 && len !== n) continue;
+        last = len;
+        let p = shape.getPointAtLength(len);
         group.points.push([start + len, ground(p, len), p.x, p.y]);
       }
       prior = shape.getPointAtLength(n);
@@ -243,6 +257,15 @@
           : "";
       })
       .join("");
+    if (route.ouvrage) {
+      let { de, a } = route.ouvrage;
+      bands +=
+        '<rect x="' +
+        (12 + de * scale) +
+        '" y="23" width="' +
+        (a - de) * scale +
+        '" height="69" fill="#85bde6" opacity=".59"/>';
+    }
     for (let [i, { length, points }] of items.entries()) {
       let line = "";
       for (let j = 0; j < points.length; j++) {
@@ -265,9 +288,48 @@
  <path d="M12 30H288M12 59H288M12 92H288" stroke="#ccd7cc" stroke-width="1" stroke-dasharray="2 4"/>
  <text x="12" y="16">Départ · ${height(values[0])}</text><text x="288" y="16" text-anchor="end">Fin · ${height(values.at(-1))}</text>${bands}${art}
  </svg><div><span>Mini ${height(low)}</span><span>Maxi ${height(high)}</span></div>
- ${route.inner ? '<p class="note">La bande dorée indique la section intérieure proposée.</p>' : ""}</div>`;
+ ${route.inner ? '<p class="note">La bande dorée indique la section intérieure proposée.</p>' : route.ouvrage ? '<p class="note">La bande bleue suit le tablier du pont à 13,4 m. Le sol de la coupure passe plusieurs mètres en dessous.</p>' : ""}</div>`;
     profiles.set(route, result);
     return result;
   }
-  global.RELIEF = { alt, draw, legend, panel, profile, sections };
+  function exporter(A, routes, only) {
+    const traces = {},
+      circuits = {};
+    const round3 = (v) => +v.toFixed(3);
+    for (let [key, r] of Object.entries(routes)) {
+      if (!r.lines.length || (only && key !== only)) continue;
+      circuits[key] = { nom: r.name, troncons: r.lines, proximite: r.steps, longueur_m: round3(r.long) };
+      r.lines.forEach((nom, j) => {
+        if (traces[nom]) return;
+        const line = A.pistes.find((q) => q.id === nom);
+        let ouvrage = r.ouvrage && r.ouvrage.ligne === nom ? r.ouvrage : null;
+        const data = sections({ courbes: [r.courbes[j]], profiles: [r.profiles[j]], lines: [nom], ouvrage })[0];
+        traces[nom] = {
+          titre: line.name,
+          type: line.kind,
+          d: line.d,
+          largeur_m: line.width,
+          interieur: line.link || null,
+          ouvrage,
+          longueur_m: round3(data.length),
+          points: data.points.map(([d, z, x, y]) => [d, x, y, z].map(round3)),
+        };
+      });
+    }
+    return {
+      format: "aincrad.voies/1",
+      etage: 1,
+      edition: "001-v2",
+      unite: "m",
+      statut:
+        "Tracés, sections, distances et altitudes de projet. Le type renseigne sur la provenance du motif.",
+      abscisse: "Distance à plat depuis le départ de chaque tronçon. Pas de 5 m au maximum.",
+      axes: ["distance_m", "est_m", "sud_m", "haut_m"],
+      altitude:
+        "Terrain interpolé, sauf sol des galeries et tablier du pont de Tolbana. Les autres petits ouvrages suivent le terrain.",
+      circuits,
+      troncons: traces,
+    };
+  }
+  global.RELIEF = { alt, draw, legend, panel, profile, sections, exporter };
 })(window);

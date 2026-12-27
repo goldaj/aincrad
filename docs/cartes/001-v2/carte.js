@@ -543,7 +543,7 @@ window.creerCarte = function (A, s, ui) {
         z = world.z;
       if (!active && !important && (a.min > z * 1.03 || z > a.z * 4.2)) continue;
 
-      if (!s.names) continue;
+      if (!s.names || (s.mode === "plot" && world.z >= 12)) continue;
       const strength = active
         ? -100
         : important
@@ -558,7 +558,7 @@ window.creerCarte = function (A, s, ui) {
       { x: 0, y: 0, w: mobile ? 254 : 302, h: mobile ? 48 : 64 },
       { x: W - (mobile ? 59 : 86), y: 0, w: 100, h: mobile ? 66 : 92 },
       { x: 0, y: H - 45, w: W, h: 50 },
-      { x: 0, y: H * 0.5 - 157, w: mobile ? 44 : 62, h: 329 },
+      { x: 0, y: H * 0.5 - 180, w: mobile ? 44 : 62, h: 366 },
     ];
     if (s.mode !== "map" || s.measuring)
       avoid.push({ x: W * 0.5 - min(210, W * 0.45), y: H - (mobile ? 90 : 126), w: min(420, W * 0.9), h: 90 });
@@ -780,6 +780,7 @@ window.creerCarte = function (A, s, ui) {
     } else {
       terrain();
       modeOverlay();
+      if (s.mode === "plot") ui.releves.paint(g, S, toScreen, W, H, world);
       compass();
       titles();
     }
@@ -804,7 +805,7 @@ window.creerCarte = function (A, s, ui) {
   function coords(pt) {
     const [x, y] = pt;
     $("coords").textContent =
-      hypot(x, y) < r + 1
+      hypot(x, y) <= r
         ? ui.xy(x, y) +
           (s.mode === "height" && s.layers.x ? "  ·  h " + ui.num(RELIEF.alt(x, y), 1) + " m" : "")
         : "Hors du plateau";
@@ -927,16 +928,19 @@ window.creerCarte = function (A, s, ui) {
     } else {
       const item = hit(x, y),
         pt = toWorld(x, y);
-      canvas.style.cursor = s.measuring ? "crosshair" : item ? "pointer" : "grab";
+      const footprint = s.mode === "plot" && hypot(...pt) <= r ? ui.releves.pick(...pt) : null;
+      canvas.style.cursor = s.measuring ? "crosshair" : item || footprint ? "pointer" : "grab";
       canvas.title = s.measuring
         ? "Poser un point de mesure"
         : item
           ? item.titre + (s.inside ? "" : " · " + ui.nameOf(item))
-          : s.inside
-            ? ""
-            : hypot(...pt) <= r
-              ? near(...pt)?.titre || ""
-              : "";
+          : footprint
+            ? ui.releves.title(footprint)
+            : s.inside
+              ? ""
+              : hypot(...pt) <= r
+                ? near(...pt)?.titre || ""
+                : "";
     }
     coords(toWorld(x, y));
   });
@@ -960,7 +964,10 @@ window.creerCarte = function (A, s, ui) {
           if (hypot(...pos) <= r) ui.addPoint(pos);
           else ui.toast("Placez le point sur le plateau.");
         } else if (obj) {
-          if (s.inside) ui.spot(obj.id);
+          if (s.mode === "plot") {
+            ui.pointObject(obj.x, obj.y, ui.releves.pick(obj.x, obj.y));
+            look(obj.x, obj.y, max(26, obj.z));
+          } else if (s.inside) ui.spot(obj.id);
           else ui.select(obj.id, true);
         } else if (v) {
           const old = tapwait,
@@ -980,7 +987,8 @@ window.creerCarte = function (A, s, ui) {
                   if (s.inside) {
                     const i = ui.coupes.nearestStation(s.inside, ...pos, S);
                     if (i !== null) ui.spot(i);
-                  } else ui.select(v.id, false, pos);
+                  } else if (s.mode === "plot") ui.pointObject(...pos, ui.releves.pick(...pos));
+                  else ui.select(v.id, false, pos);
                 }
                 tapwait = null;
               }, 310),

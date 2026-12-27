@@ -45,11 +45,6 @@ window.coupesPremierPlateau = function (A) {
   }
   function assemble(A) {
     // Les douves. Le trait d’approche finit à la tête des marches, la coupe continue jusqu'à la salle.
-    const approach = A.pistes.find((v) => v.id === "dessous");
-    if (!approach.d.endsWith("0 2668")) {
-      approach.points[approach.points.length - 1] = [0, 2668];
-      approach.d = approach.d.replace(/L0 2692$/, "L0 2668");
-    }
     for (let a of [
       trail(west, "roche", "Galeries calcaires"),
       trail(east, "colonnes", "Ruines traversantes"),
