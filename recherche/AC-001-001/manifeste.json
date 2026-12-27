@@ -1,0 +1,89 @@
+{
+  "id": "AC-001-001",
+  "project": "aincrad",
+  "phase": "data-audit",
+  "commit": "fd37696a15c0b74b50c24af433865d1080b7f41a",
+  "protocol_sha256": "ad2e59c46c76e17f7b56a930fe89a813216a58de6b409ced4d7061c18a0655ec",
+  "registered_at": "2026-12-27T09:46:05Z",
+  "hypothesis": "Le lecteur et les extractions hors navigateur conservent emprises, relief et provenance pour chaque cadre étudié.",
+  "primary_metric": "Nombre d’objets hors tolérance, nombre de cadres différents et défauts d’effectif. Zéro exigé dans chaque catégorie.",
+  "baseline": "Lecteur et données de 001-v2 au commit b4e6d85c1bb8508724a9db30bba13c40e0d05bf6. Couches d’origine visibles.",
+  "decision_rule": "Centres, dimensions, angles, identifiants, types et zones JSON exacts. Sur l’altitude interpolée non arrondie, tolérance absolue 0,00001 m sans terme relatif. Cinq témoins négatifs détectés et recensement intégral obligatoires.",
+  "environment": "Python 3.11.1 et Node 24.22.3 sous Windows x64, hors ligne, bibliothèques standard. Fins de ligne LF pour les empreintes des fichiers texte.",
+  "commands": [
+    "python -B -m unittest discover -s outils/tests -v",
+    "python -B outils/audit/zones.py --etude --sortie <dossier-de-travail>"
+  ],
+  "data": [
+    {
+      "id": "docs/cartes/001-v2/atelier.json",
+      "sha256": "7c7e64be109d42d6fdca48328d7c4cb751b8ecf3d50df5f88b8a98c88f7c588e",
+      "role": "fixture"
+    },
+    {
+      "id": "docs/cartes/001-v2/releves.js",
+      "sha256": "0faf53c8843a866fb5017942db7b71b3da0d6855f0e11bd3f273d6cd905855ba",
+      "role": "fixture"
+    },
+    {
+      "id": "docs/cartes/001-v2/relief.js",
+      "sha256": "2d5b25de7c4fbcc9e64affe765963a63065a3bde5248d0b1e0e0e5258bbfbb83",
+      "role": "fixture"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/traces.json",
+      "sha256": "88b9defd24c7e8b9b783939971709ae07bc13177e767b0151053455d14db8144",
+      "role": "validation"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/reperes.csv",
+      "sha256": "0e54f4c193bfaa87a120910efe780cfcbf1ac6ae7354102557350762afec14e3",
+      "role": "validation"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/implantations.csv",
+      "sha256": "5a6e6aa6cce5628cbeaccee12af827abf290971303cc357adf899a2d9a678cd3",
+      "role": "validation"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/hauteurs.r16.gz",
+      "sha256": "6aa5fe40e777ad083ef5ef392696bedf41a4f78189e585c3899d6d1eeeed9378",
+      "role": "validation"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/atlas.js",
+      "sha256": "250b42332f72ed0ba2a382b077fef6a985bf4c78902a7e464957088daf515101",
+      "role": "validation"
+    },
+    {
+      "id": "docs/cartes/001-v2/donnees/hauteurs.js",
+      "sha256": "095637056d24bb6c6c91782255f1f204619162382ad5d7f4ae06d7ccdbe19c42",
+      "role": "validation"
+    },
+    {
+      "id": "outils/atelier/__init__.py",
+      "sha256": "570a813b04a5d15e6c9a9ac4c1576a89c7c494691335024bce55ef8bbe4cecce",
+      "role": "fixture"
+    },
+    {
+      "id": "outils/atelier/plateau.py",
+      "sha256": "54a78a568267c47468755b19c248a262c266314c2f7365ec6912d41c4c8ef19a",
+      "role": "fixture"
+    },
+    {
+      "id": "outils/audit/zones.py",
+      "sha256": "408f830c04ef6f43b10923714839e89792066b668ea93cb65f075570290be110",
+      "role": "fixture"
+    },
+    {
+      "id": "outils/audit/lecteur.cjs",
+      "sha256": "775f2bcc3008c4f42fc4496f35a02729937122a724239004213dc97d964fd7a4",
+      "role": "fixture"
+    }
+  ],
+  "sample_plan": "22 760 emprises, 122 centres y compris le plateau, trois tailles (100, 250 et 500 m), 366 cadres complets. Pas de sous-échantillonnage.",
+  "uncertainty_plan": "Mesure déterministe exhaustive dans le périmètre défini. Aucune hypothèse d’indépendance des cadres. La précision numérique ne mesure pas la connaissance géographique.",
+  "budget": "Une exécution initiale et une reprise sur extraction Git propre, même machine. Le comparateur externe est facultatif.",
+  "stop_rule": "Interrompre en cas d’empreinte erronée, d’entrée illisible ou de témoin non détecté. Publier tout échec. Conserver la première mesure en cas de correction.",
+  "replication_plan": "Extraire les contrôles et les entrées de la révision contenant le manifeste. Réexécuter à part, comparer les deux rapports et les empreintes des CSV."
+}
