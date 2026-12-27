@@ -187,7 +187,7 @@ def bardeaux(m, plan, w, d, rng):
         "pailles": "ad7541",
         "rouge": "b53d22",
     }[plan["toit"]]
-    n = round(w / 0.321)
+    n = 0 if plan["toit"] == "pailles" else round(w / 0.321)
     for sens in (-1, 1):
         t = sens * Z
         pente = (Y * delta - t * profondeur).normalized()
@@ -232,6 +232,16 @@ def bardeaux(m, plan, w, d, rng):
                 m.fut(q - 0.041 * Y, q + 0.04 * Y, 0.09, 0.09, FONTE, n=8)
 
 
+def versant_pignon(c, demi, hauteur, s):
+    bord = c + X * s * (demi + 0.341) - Y * 0.228
+    return [
+        bord + X * s * 0.156 + Y * 0.066,
+        bord - X * s * demi * 0.27 + Y * 0.251,
+        c + X * s * demi * 0.539 + Y * hauteur * 0.427,
+        c + Y * (hauteur + 0.097),
+    ]
+
+
 def pignon(m, centre, f, demi, hauteur, profondeur, ton, mat, rive, couleur=CREME):
     """Un fronton en charpente qui pénètre le grand comble. Les consoles s'écartent aux pieds."""
     c = V(centre)
@@ -243,7 +253,6 @@ def pignon(m, centre, f, demi, hauteur, profondeur, ton, mat, rive, couleur=CREM
     m.bloc(c + 0.134 * Y, (demi * 2 + 0.182, 0.071, 0.276), PAIN, BOIS)
     retrait = t * profondeur
     for s in (-1, 1):
-        m.face([c + s * X * demi, c + s * X * demi - retrait, sommet - retrait, sommet], couleur, CHAUX)
         g = c + X * s * demi * 0.798
         h = c + X * s * demi * 0.454 + Y * hauteur * 0.526
         m.poutre(g, h, 0.157, BRUN)
@@ -251,12 +260,7 @@ def pignon(m, centre, f, demi, hauteur, profondeur, ton, mat, rive, couleur=CREM
         m.poutre(g - X * s * demi * 0.345, h, 0.157, BRUN)
         m.bloc(h, (0.24, 0.24, 0.21), PAIN, GRAVURE)
         bord = c + X * s * (demi + 0.341) - Y * 0.228
-        points = [
-            bord + X * s * 0.156 + Y * 0.066,
-            bord - X * s * demi * 0.27 + Y * 0.251,
-            c + X * s * demi * 0.539 + Y * hauteur * 0.427,
-            sommet + Y * 0.097,
-        ]
+        points = versant_pignon(c, demi, hauteur, s)
         for j in range(len(points) - 1):
             u, v = points[j], points[j + 1]
             m.face(

@@ -501,9 +501,9 @@ def maison(plan, materiaux):
                     CHEVRON,
                 )
     entree(m, typ, f, b, largeur, volet, boutique)
-    if boutique:
+    if boutique and typ != "auberge":
         auvent(m, typ, f, b)
-    else:
+    elif not boutique:
         lampe(m, (1.398, 2.36, f * (b + 0.428)), 0.83)
         m.poutre((1.398, 2.676, f * b), (1.398, 2.676, f * (b + 0.449)), 0.062, FONTE)
     couverture(m, plan, w, d)

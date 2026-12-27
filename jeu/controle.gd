@@ -21,6 +21,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
 	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","Fleurs","Culture","Buisson","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
 	_ok(jeu.village.ambiance.balcons.size()==13 and jeu.village.ambiance.bosquets.size()==39,"sommets")
+	_ok(jeu.village.statistiques.pieces.toit>=25000 and jeu.village.statistiques.pieces.crete>=500 and jeu.village.modeles.has_all(["Losange","Ecaille","Botte","Franges","Faitiere"]),"toits_en_relief")
 	_ok(jeu.village.statistiques.herbier==44 and jeu.village.statistiques.talus==jeu.village.donnees.details,"sous_bois")
 	_ok(jeu.village.statistiques.troncs>=1000,"troncs")
 	if "--vr" in args and not jeu.vr:

@@ -155,6 +155,23 @@ def routes(chemins, profil):
         rectangle(routes, b["plan"], 0.55, 1.2)
         rectangle(pavage, b["plan"], 0.17, 1.5, 0.76)
         rectangle(ombre, b["plan"], -0.43, 2.1, 0.95)
+
+        # Pavés des seuils les plus fréquentés puis usure du sol devant chaque étal.
+        for dx, dz, largeur, epaisseur, mineral in {
+            "objets": [(-4.11, 2.01, 5.57, 4.12, 0.91), (3.75, 1.11, 2.1, 1.4, 0.51)],
+            "restaurant": [(0.0, 1.24, 18.75, 4.35, 0.93)],
+            "armes": [(0.0, 1.33, 10.22, 3.54, 0.76)],
+            "auberge": [(0.0, 1.6, 15.77, 3.93, 0.89)],
+            "etable": [(-1.0, 1.65, 14.61, 3.4, 0.0)],
+        }.get(b["type"], []):
+            lx = x + dx * math.cos(a) - (distance + (dz - 0.68) * b["facade"]) * math.sin(a)
+            lz = z + dx * math.sin(a) + (distance + (dz - 0.68) * b["facade"]) * math.cos(a)
+            seuil = (lx, lz, largeur, epaisseur, a)
+            rectangle(routes, seuil, 0.276, 1.29)
+            if mineral:
+                rectangle(pavage, seuil, 0.006, 1.253, mineral)
+            if abs(dx) > 3:
+                rectangle(ombre, seuil, -0.79, 1.38, 0.47)
     for f in profil["parcelles"]:
         rectangle(cultures, f, 0, 0.75, 0.99 if f[-1] else 0.53)
     x, z, r = profil["eau"]

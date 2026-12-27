@@ -7,9 +7,14 @@ uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float vent = 1.0;
 varying vec3 monde;
 varying flat float touche;
+varying flat vec4 glacis;
 
 void vertex() {
 	touche = round(UV2.x);
+	glacis = INSTANCE_CUSTOM;
+	if ((touche == 1. || touche == 8. || touche == 27.) && UV2.y>7.5) {
+		UV += INSTANCE_CUSTOM.xy;
+	}
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (touche == 21. || (touche == 22. && UV2.y>.001)) {
 		// Coordonnées continues sur les bandes cousues. Le bord attaché est immobile.
@@ -20,6 +25,30 @@ void vertex() {
 		VERTEX.x += prise*(.317*cos(theta*.79)+.49);
 		VERTEX.y += prise*(.214+.386*sin(theta*.89+monde.z));
 	}
+}
+
+// Motif d'atelier répété autour du profil, atténué à distance.
+vec3 decor_poterie(vec2 p, float grain) {
+	float n=7.+2.*glacis.w;
+	float theta=6.2831853*p.x*n;
+	float v=p.y;
+	float bande=abs(v-.5);
+	float ondulation=cos(theta)*.136;
+	float a=abs(v-.518+ondulation);
+	float b=abs(v-.518-ondulation);
+	float cadre=abs(bande-.36);
+	float losange=abs(.31*abs(fract(p.x*n)-.5)+bande-.127);
+	float aa=clamp(fwidth(p.y)*.87,.002,.25);
+	float fleur=(glacis.w<1.6) ? min(a,b) : losange;
+	float ivoire=1.-smoothstep(.016,.016+aa,min(fleur,abs(bande-.283)));
+	float fil=1.-smoothstep(.017,.017+aa,min(cadre,abs(cadre-.061)));
+	float pepin=1.-smoothstep(.026,.026+aa,length(vec2(sin(theta)*.174,bande)));
+	float force=1.-smoothstep(.063,.21,aa);
+	vec3 fond=glacis.rgb*(.794+grain*.461);
+	vec3 or=vec3(.923,.582,.139);
+	fond=mix(fond,vec3(.932,.823,.48),ivoire*force);
+	fond=mix(fond,or,max(fil,pepin)*force);
+	return fond*(.628+.54*smoothstep(.04,.881,v));
 }
 
 void fragment() {
@@ -60,7 +89,8 @@ void fragment() {
 		profondeur=.017;
 	} else if (tuile) {
 		source=touche==1. ? 4. : touche==8. ? 5. : 6.;
-		profondeur=.013;
+		profondeur=UV2.y>7.5 ? .002 : .013;
+		force=UV2.y>7.5 ? .618 : .901;
 	} else if (touche == 28. || touche == 29.) {
 		source=touche-21.;
 		force=1.02;
@@ -78,6 +108,7 @@ void fragment() {
 	NORMAL_MAP_DEPTH=1.;
 	AO=1.;
 	METALLIC=.0;
+	SPECULAR=.5;
 	if (source>=0.) {
 		float proximite = 1.-smoothstep(4.,14.,length(VERTEX));
 		if (qualite>=2 && proximite>.0) {
@@ -103,10 +134,11 @@ void fragment() {
 			if (touche==22.) base*=1.067;
 		} else if (tuile) {
 			if (touche==1.) base*=mix(vec3(ton),pigmentation,.834)*vec3(1.937,1.672,1.67);
-			else if (touche==27.) base*=(.173+pigmentation*10.79)*vec3(.915,1.109,1.316);
+			else if (touche==27.) base*=(.091+pigmentation*6.663)*vec3(.922,.867,1.207);
 			else base*=.057+4.033*ton;
-			float mousse=smoothstep(.631,.744,patine+sin(monde.x)*.04);
-			base=mix(base,vec3(.168,.237,.061)*(.47+patine),mousse*.83);
+			float herbe=texture(bruit,cour*2.612).r;
+			float mousse=smoothstep(.633,.813,patine+sin(monde.x)*.023+.186*(herbe-.46));
+			base=mix(base,vec3(.112,.127,.047)*(.32+patine)*(.348+.853*herbe+ton*1.038),mousse*.872);
 			base*=.682+n*.63;
 		} else if (touche==5.) {
 			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
@@ -133,6 +165,11 @@ void fragment() {
 		float trame = texture(bruit,UV*4.667).r;
 		float grain = smoothstep(.34,.744,trame);
 		base *= vec3(.87,.86,.89) + (.193*grain+.091*patine);
+		float finesse=1.-smoothstep(1.48,4.27,length(VERTEX));
+		vec2 motif=sin(UV*vec2(216.,301.));
+		base*=1.+.043*finesse*(motif.x+motif.y);
+		RIM = .272;
+		RIM_TINT = .869;
 		rugosite=.84;
 	} else if (touche == 6.0) {
 		// Derrière la vitre, le rideau et le rayon du ciel défilent à des vitesses distinctes.
@@ -178,6 +215,7 @@ void fragment() {
 		EMISSION = base*(touche==26. ? 2.65+danse*3. : .45+soir*(3.46+danse));
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
+		if (touche==25. && UV2.y>3.5) base=decor_poterie(UV,patine);
 		bool alliage = touche==9. || touche==23.;
 		float piqures=texture(bruit,cour*5.172).r;
 		float patine_metal = smoothstep(.529,.668,patine+.296*(piqures-.5));

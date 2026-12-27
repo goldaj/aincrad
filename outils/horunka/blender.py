@@ -49,6 +49,10 @@ from maillage import (  # noqa: E402
 from maisons import LANTERNES, maison  # noqa: E402
 from place import rue, campagne, amenagements  # noqa: E402
 from fontaine import bassin  # noqa: E402
+from toits import toitures  # noqa: E402
+from auberge import galerie  # noqa: E402
+from comptoir import affaires  # noqa: E402
+from instances import enregistrer  # noqa: E402
 from vegetation import pepiniere  # noqa: E402
 from balcons import horizons  # noqa: E402
 
@@ -209,6 +213,11 @@ def main():
             + (sol[k + 1] - sol[k + n + 1]) * (1 - v)
         )
 
+    pieces = []
+    toitures(PROFIL["batis"], materiaux, pieces)
+    affaires(PROFIL["batis"], materiaux, pieces)
+    enregistrer(pieces, MONDE)
+    galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)
     rue(PROFIL, materiaux)
     campagne(PROFIL, materiaux, altitude)

@@ -2,6 +2,7 @@ extends Node3D
 ## Le même terrain sert aux deux yeux, à la marche, à la carte et à la caméra.
 
 const Panorama = preload("res://rendu/panorama.gd")
+var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = preload("res://art/hameau.glb")
 const Matieres = preload("res://rendu/matieres.gd")
 const Prairie = preload("res://rendu/prairie.gd")
@@ -59,6 +60,9 @@ func construire() -> void:
 	_matieres()
 	_marque("matieres")
 	_charger_village()
+	add_child(atelier)
+	atelier.disposer(modeles,_json("pieces"))
+	statistiques["pieces"]=atelier.compte
 	ambiance.hauteurs(modeles,_json("balcons"))
 	herbier.importer(modeles,ambiance.bruit)
 	statistiques["herbier"]=herbier.noms.size()
@@ -390,6 +394,7 @@ func _herbages() -> void:
 
 func regler(o: Dictionary) -> void:
 	ambiance.regler(o)
+	atelier.regler(o)
 	prairie.regler(o)
 	herbier.regler(o)
 	feuilles.set_shader_parameter("prairie",Prairie.HERBE[o.vegetation])

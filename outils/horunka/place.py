@@ -172,24 +172,11 @@ def rue(profil, mat):
             tonneau(m, p(3.127, 0.729))
             corbeille(m, p(-3.251, 0.646), 1.214)
         if type_ == "auberge":
-            table(m, p(-4.772, 2.073), -0.073, True)
+            table(m, p(-4.772, 2.073), -0.073)
             tonneau(m, p(4.449, 0.636))
             tonneau(m, p(5.465, 0.689), 1.07)
-            for s in (-1, 1):
-                q = p(3.33 * s, 0.467) + 3.62 * Y
-                m.bloc(q, (3.17, 0.216, 0.934), CHENE, BOIS)
-                m.bloc(q + 0.987 * Y + 0.427 * Z * f, (3.22, 0.118, 0.145), NOYER, BOIS)
-                for i in range(-5, 6):
-                    m.bloc(
-                        q + 0.293 * i * X + 0.493 * Y + 0.417 * Z * f, (0.075, 0.941, 0.101), CHENE, BOIS
-                    )
-                for j in [-1, 1]:
-                    m.poutre(
-                        q + j * 1.301 * X - 0.413 * Y - 0.389 * Z * f,
-                        q + j * 1.301 * X + 0.299 * Z * f,
-                        0.139,
-                        CHEVRON,
-                    )
+            petit_dejeuner(m, p(-4.772, 2.073) + Y * 0.856, -0.073)
+            ardoise(m, p(2.952, 2.911), 0.136, "413243", "cafe")
         if type_ == "armes":
             forge(m, flanc)
             tonneau(m, p(-3.72, 0.694))

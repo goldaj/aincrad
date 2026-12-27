@@ -12,6 +12,8 @@ var balcons: Array[MeshInstance3D] = []
 var lointain := ShaderMaterial.new()
 var bruit: Texture2D
 var ombre_actuelle := -1
+var reflets:Array[ReflectionProbe]=[]
+var heure_reflets:=-1.
 
 var lanternes: Array[OmniLight3D] = []
 
@@ -37,12 +39,13 @@ func construire(profil: Dictionary, points: Array) -> void:
 	futaie.set_shader_parameter("ramures",preload("res://art/ramures.png"))
 	var fond := Sky.new()
 	fond.sky_material = ciel
-	fond.radiance_size = Sky.RADIANCE_SIZE_32
+	fond.radiance_size = Sky.RADIANCE_SIZE_64
+	fond.process_mode=Sky.PROCESS_MODE_INCREMENTAL
 	environnement.background_mode = Environment.BG_SKY
 	environnement.sky = fond
 	environnement.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environnement.ambient_light_sky_contribution = 0.0
-	environnement.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	environnement.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environnement.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	environnement.fog_enabled = true
 	environnement.fog_mode = Environment.FOG_MODE_DEPTH
@@ -79,11 +82,50 @@ func construire(profil: Dictionary, points: Array) -> void:
 		add_child(lumiere)
 		lanternes.append(lumiere)
 
+func _reflets(niveau:int, soir:float) -> void:
+	# La capture de chaque face n'est demandée qu'à l'entrée du profil et lors du
+	# changement de lumière. Aucune mise à jour continue en fonction du regard.
+	if not is_equal_approx(soir,heure_reflets):
+		for probe in reflets:
+			probe.queue_free()
+		reflets.clear()
+		heure_reflets=soir
+	var lignes:=[ # centre de la boîte, taille, décalage d'observation, intensité
+		[Vector3(-3.55,5.55,1.56),Vector3(32.,10.,22.),Vector3(0.,-.97,.51),.927],
+		[Vector3(21.33,4.78,-2.61),Vector3(16.,7.,8.88),Vector3(-1.89,-1.03,1.96),1.079],
+		[Vector3(-18.34,4.88,5.68),Vector3(8.35,7.,19.),Vector3(2.,-1.11,-.68),.913],
+		[Vector3(-37.067,5.53,-18.48),Vector3(23.,10.,16.),Vector3(1.,-1.6,2.2),.881],
+	]
+	var n:int=[0,0,0,2,4][niveau]
+	while reflets.size()>n:
+		var r:ReflectionProbe=reflets.pop_back()
+		r.queue_free()
+	while reflets.size()<n:
+		var ligne:Array=lignes[reflets.size()]
+		var r:=ReflectionProbe.new()
+		r.name="Reflet_%d"%reflets.size()
+		r.update_mode=ReflectionProbe.UPDATE_ONCE
+		r.position=ligne[0]
+		r.size=ligne[1]
+		r.origin_offset=ligne[2]
+		r.intensity=ligne[3]
+		r.max_distance=68.
+		r.box_projection=true
+		r.blend_distance=1.782
+		r.ambient_mode=ReflectionProbe.AMBIENT_DISABLED
+		r.enable_shadows=true
+		add_child(r)
+		reflets.append(r)
+
 func _lumiere_diffuse(niveau: int, soir: float) -> void:
 	var complet := RenderingServer.get_current_rendering_method() == "forward_plus"
 	# La douceur et les ombres d'angle suivent la qualité. Aucun filtrage variable
 	# dans les yeux du casque, même sur une machine capable de lancer le mode PC.
 	var e := environnement
+	_reflets(niveau if complet else 0,soir)
+	e.ssr_enabled = complet and niveau>=4
+	e.ssr_max_steps=64
+	e.ssr_depth_tolerance=.093
 	e.ssao_enabled = complet and niveau >= 1
 	e.ssao_radius = 1.26
 	e.ssao_intensity = 2.92

@@ -62,6 +62,10 @@ void sky() {
 		ciel = mix(ciel,cumul.rgb,cumul.a*.978);
 		ciel = mix(horizon, ciel, smoothstep(-.007,.054,d.y));
 	}
+	if (AT_CUBEMAP_PASS) {
+		vec3 bordure = mix(vec3(.132,.093,.069),vec3(.236,.252,.129),smoothstep(-.761,-.015,d.y));
+		ciel = mix(bordure*(1.-.56*soir),ciel,smoothstep(-.051,.193,d.y));
+	}
 	float aureole = pow(angle,124.0)*0.78 + smoothstep(0.99964,0.99982,angle)*3.6;
 	ciel += vec3(.585,.253,.061)*pow(angle,12.)*soir;
 	COLOR = ciel + vec3(1.0,0.849,0.488)*aureole;
