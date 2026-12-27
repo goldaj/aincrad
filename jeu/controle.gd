@@ -25,6 +25,8 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	var lots: Dictionary=jeu.village.statistiques.pieces
 	var foyer=jeu.village.foyer
 	_ok(foyer.is_inside_tree() and foyer.feu.multimesh.visible_instance_count>=7 and foyer.lumiere.light_energy>0. and foyer.volutes.multimesh.visible_instance_count>=5,"feu_du_four")
+	_ok(lots.bucher>600 and jeu.village.modeles.has_all(["Rondin","BoisFendu"]),"bois_de_chauffe")
+	_ok(lots.pierres>250 and lots.fleurs>100 and jeu.village.modeles.has_all(["Moellon","Boutisse","Eglantine","Tremiere","Bouton","Feuillu"]),"jardins")
 	_ok(lots.fenetre >= 500 and jeu.village.modeles.has_all(["Persienne","Vantail","Vitrail","Embrasure","PetitsBois"]),"menuiseries")
 	_ok(lots.vaisselle>=27 and lots.pommes>=750 and lots.recolte>=18 and jeu.village.modeles.has_all(["Barrique","Banne","Reinette","Assiette","Tasse","Croissant","Tartelette"]),"tables_verger")
 	_ok(lots.fanal==jeu.village.statistiques.lanternes and jeu.village.modeles.has("Fanal"),"suspensions")
@@ -152,6 +154,34 @@ func _parcours() -> void:
 			position_pied.y+=.466 if dz<1.6 else .012
 			passage=passage and j.accessible(position_pied,dz>1.6)
 		_ok(passage,"acces_"+str(b.id))
+	# Vérifier le centre et les deux côtés d'une bande pour deux marcheurs, même en courbe.
+	var sondes := 0
+	var numero := 0
+	for chemin in jeu.village.donnees.chemins:
+		var points: Array = chemin.points
+		var libre := true
+		for k in range(1, points.size()):
+			var a := Vector3(points[k-1][0],0.,points[k-1][1])
+			var b := Vector3(points[k][0],0.,points[k][1])
+			var cote := Vector3.UP.cross((b-a).normalized())*.438
+			var pas := maxi(1,ceili(a.distance_to(b)/.227))
+			for i in range(pas+1):
+				for rang in [-1,0,1]:
+					var pied := a.lerp(b,float(i)/pas)+cote*float(rang)
+					pied.y=jeu.village.altitude(pied)
+					sondes+=1
+					if not j.accessible(pied):
+						if libre: mesures["obstruction_%d"%numero]=[pied.x,pied.y,pied.z]
+						libre=false
+		_ok(libre,"chemin_%d"%numero)
+		numero+=1
+	mesures["sondes_chemins"]=sondes
+	var jardin_libre := true
+	for i in range(73):
+		var p:=Vector3(21.33,0.,1.33+i*.212)
+		p.y=jeu.village.altitude(p)
+		if not j.accessible(p): jardin_libre=false
+	_ok(jardin_libre,"passage_treille")
 	var erreur := .0
 	for x in range(-225,229,37):
 		for z in range(-187,192,42):

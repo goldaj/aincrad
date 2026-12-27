@@ -7,10 +7,12 @@ var groupes: Array[MultiMeshInstance3D] = []
 var compte: Dictionary = {}
 var fleurs:=ShaderMaterial.new()
 var petales:=ShaderMaterial.new()
+var jardins:=ShaderMaterial.new()
 
 func disposer(modeles: Dictionary, lots: Array) -> void:
 	name="Pieces"
 	fleurs.shader=preload("res://rendu/petales.gdshader")
+	jardins.shader=preload("res://rendu/fleurs.gdshader")
 	petales.shader=fleurs.shader
 	petales.set_shader_parameter("chute",true)
 	var brut:=FileAccess.get_file_as_bytes("res://monde/pieces.bin")
@@ -33,6 +35,9 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 		if lot.famille in ["chute","floraison","jonchee"]:
 			groupe.material_override=petales if lot.famille=="chute" else fleurs
 			groupe.extra_cull_margin=10.2 if lot.famille=="chute" else .21
+		if lot.famille in ["fleurs","rose"]:
+			groupe.material_override=jardins
+			groupe.extra_cull_margin=.213
 		groupe.set_meta("famille",lot.famille)
 		groupes.append(groupe)
 		compte[lot.famille]=int(compte.get(lot.famille,0))+total
@@ -41,7 +46,7 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 
 func regler(o: Dictionary) -> void:
 	var q:=int(o.qualite)
-	for materiau in [fleurs,petales]:
+	for materiau in [fleurs,petales,jardins]:
 		materiau.set_shader_parameter("vent",o.vent)
 		materiau.set_shader_parameter("soir",o.soir)
 	for m in groupes:
@@ -61,6 +66,14 @@ func regler(o: Dictionary) -> void:
 			d=[42.,53.,76.,105.,155.][q]
 		if type=="pommes":
 			d=[15.,22.,33.,54.,93.][q]
+		if type=="pierres":
+			d=[66.,88.,117.,158.,229.][q]
+		if type=="arbrisseau":
+			d=[38.,51.,72.,103.,143.][q]
+		if type in ["fleurs","rose"]:
+			d=[13.,22.,32.,51.,94.][q]
+			var ratio:float=[.21,.38,.67,.91,1.][q]
+			m.multimesh.visible_instance_count=ceili(m.multimesh.instance_count*ratio)
 		if type=="fanal":
 			d=[80.,95.,127.,178.,234.][q]
 		if type=="arbre":
@@ -76,5 +89,5 @@ func regler(o: Dictionary) -> void:
 		m.visibility_range_end=minf(d,float(o.horizon)+8.)
 		m.visibility_range_end_margin=minf(d*.096,5.)
 		m.lod_bias=[.6,.79,1.08,1.47,2.38][q]
-		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre","recolte","bucher","vaisselle","fenetre"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
+		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre","recolte","bucher","pierres","vaisselle","fenetre"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
 		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

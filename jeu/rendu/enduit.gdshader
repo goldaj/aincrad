@@ -12,7 +12,7 @@ varying flat vec4 glacis;
 void vertex() {
 	touche = round(UV2.x);
 	glacis = INSTANCE_CUSTOM;
-	if (touche == 20. && UV2.y>5.5) UV+=INSTANCE_CUSTOM.xy;
+	if (touche == 20. && UV2.y>5.) UV+=INSTANCE_CUSTOM.xy;
 	if ((touche == 1. || touche == 8. || touche == 27.) && UV2.y>7.5) {
 		UV += INSTANCE_CUSTOM.xy;
 	}

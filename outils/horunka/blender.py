@@ -53,6 +53,7 @@ from lisiere import campagne  # noqa: E402
 from recolte import provisions  # noqa: E402
 from terrasse import service  # noqa: E402
 from volets import reserves  # noqa: E402
+from jardins import jardins  # noqa: E402
 from venelles import cours  # noqa: E402
 from ferronnerie import luminaires  # noqa: E402
 from fontaine import bassin  # noqa: E402
@@ -259,6 +260,7 @@ def main():
     service(materiaux)
     amenagements(PROFIL, materiaux, altitude, pieces)
     cours(PROFIL["batis"], materiaux, pieces)
+    jardins(materiaux, pieces, altitude, PROFIL["jardin"])
     luminaires(materiaux, LANTERNES, pieces)
     enregistrer(pieces, MONDE)
     pepiniere(materiaux)

@@ -218,6 +218,16 @@ def routes(chemins, profil):
         rectangle(cultures, f, 0, 0.75, 0.99 if f[-1] else 0.53)
     for x, z, _, _, _ in profil["parvis"]:
         ellipse(ombre, x, z, 2.2, 2.2, 0.846, 0.51)
+    for allee in profil["jardin"]["allees"]:
+        trace(routes, allee, 1.457, 1.041)
+        trace(pavage, allee, 0.618, 1.539)
+    x, z = profil["jardin"]["sphere"]
+    ellipse(routes, x, z, 2.489, 2.482, bord=0.32)
+    ellipse(pavage, x, z, 1.872, 1.89, bord=0.336)
+    ellipse(ombre, x, z, 0.758, 0.733, 0.921, 0.41)
+    x, z, demi, prof = profil["jardin"]["treille"]
+    for s in (-1, 1):
+        ellipse(ombre, x + s * demi, z, 0.91, prof * 0.7, 0.819, 0.631)
     x, z, r = profil["eau"]
     ellipse(ombre, x, z, r + 0.9, r + 0.9, 0.93, 0.49)
     for x, z in profil["meules"]:
@@ -637,6 +647,23 @@ def main():
     # Deux plantations de décor sur la place. Elles restent distinctes des 79
     # ancrages de la carte et du relevé des 25 pommiers du premier plateau.
     profil["parvis"] = [[-11.748, 0.99, "Aubepine", 4.429, -0.442], [7.356, 6.515, "Tilleul", 3.937, 0.831]]
+    # Propositions de décor, rangées hors des emprises et itinéraires documentaires.
+    profil["jardin"] = {
+        "treille": [21.33, 6.15, 1.587, 1.524],
+        "sphere": [24.91, 11.67],
+        "allees": [
+            [
+                [21.53, 1.55],
+                [21.33, 6.15],
+                [21.21, 8.588],
+                [21.72, 12.554],
+                [22.534, 15.11],
+                [23.861, 21.34],
+            ],
+            [[9.241, 13.346], [15.223, 14.558], [19.498, 14.331], [22.444, 13.544], [24.91, 11.67]],
+            [[21.218, 9.547], [24.91, 11.67], [30.452, 13.287], [33.938, 17.832], [34.85, 20.428]],
+        ],
+    }
     chemins = raccords(p, cadre, profil)
     couches = routes(chemins, profil)
     passage(chemins)

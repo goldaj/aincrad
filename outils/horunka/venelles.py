@@ -412,7 +412,7 @@ def cours(plans, mat, depot):
         r = Rue(plan, mat, depot)
         f, a, b = r.f, r.a, r.b
         if r.nom == "logement":
-            r.entree(1.813, 2.053, 2.794, "833c32", True)
+            r.entree(1.813, 1.889, 2.794, "833c32", True)
             r.balcon(-f, -3.017, 3.126, 1.349, "744134", True)
             r.corde(-f, 3.802, 3.35, 2.411, 2.707)
             r.etal.fut(X * (a - 0.911) + Z * (b + 1.092))
