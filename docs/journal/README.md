@@ -326,3 +326,15 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 - **Assistant** — Arrêt de l’initiative de terrain 3D global. Brouillon retiré du dépôt avant publication. Le protocole AC-001-002 reste une trace historique sans mesure. La carte, l’éclaté et Horunka restent disponibles.
 - **Utilisateur** — Précise que la vue 3D peut être utile. Juger au cas par cas et ne garder que ce qui aide effectivement le projet.
 - **Assistant** — Reprise de la [vue de relief](../atelier/README.md#relief-du-plateau) pour examiner les implantations et les pentes. Le lecteur assemble le GLB en mètres à la demande, sans ajouter ce grand fichier à Git. Le téléchargement de la visionneuse a été comparé à la sortie locale et le fichier relu avec glTF Validator. Le protocole séparé reste archivé sans exécution.
+
+### 27 décembre 2026 · Horunka sur PC et en réalité virtuelle
+
+- **Utilisateur** — Faire d’Horunka et de ses abords un premier secteur explorable à l’échelle 1:1, avec l’animé pour référence visuelle. Demande de marche en vue subjective, de caméra libre et d’un mode VR. Pouvoir régler la qualité et l’horizon, suivre les performances et récupérer des journaux détaillés sur ce PC ou un autre.
+- **Assistant** — Choix d’un projet Godot natif pour Windows x64, avec un lancement OpenXR. Conserver le plan et les dix bâtiments du quartier. Aucun casque détecté au début de la séance.
+- **Utilisateur** — Suggère Blender pour les modèles et demande la consultation de tutoriels avant toute nouvelle création.
+- **Assistant** — Prévoir des modèles Blender éditables, des matériaux originaux et un assemblage dans Godot. Relever pour chaque famille de travaux les tutoriels consultés et leur usage.
+- **Utilisateur** — Les premiers casques de test seront un Oculus Rift CV1 et un Oculus Quest de première génération. Prévoir des réglages prudents et conserver des niveaux supérieurs pour d’autres matériels.
+- **Assistant** — Préparer deux profils de PC VR avec OpenXR. Distinguer une cible de réglage, la présence du logiciel nécessaire et un essai effectif sur casque.
+- **Utilisateur** — Conserver une documentation soignée au fil du projet pour faciliter sa reprise dans la durée.
+- **Utilisateur** — Automatiser autant que possible les opérations réutilisées pour réduire les coûts de travail. Utilisation et téléchargement d’outils sur le poste autorisés en conservant la possibilité de regarder des animés en parallèle.
+- **Assistant** — Priorité basse, essais visuels sur un bureau de test non activé, son de test désactivé sur le poste et préparation reproductible des modèles depuis le profil de quartier.

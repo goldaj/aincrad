@@ -50,3 +50,7 @@ Les compétences du dépôt sont [aincrad-cartographie](.agents/skills/aincrad-c
 Commencer par un résultat utilisable et un test ciblé. Documenter les sources, les conventions et la manière de le reproduire. Appliquer [GOLD-R&D](PROJECT_TOOLKIT.md) aux décisions qui dépendent d’une mesure. Ne pas imposer un protocole complet à chaque retouche. Les données de conception, les degrés de confiance documentaire et les essais techniques restent distincts.
 
 Documenter et fiabiliser les outils effectivement employés pour le livrable en cours. Ajouter un outil seulement si une nécessité concrète du projet le justifie. Limiter les lectures, les essais et les messages à ce qui sert directement la tâche pour économiser les tokens.
+
+## Prototype d’Horunka
+
+Lire le [journal du prototype](docs/journal/README.md#27-décembre-2026--horunka-sur-pc-et-en-réalité-virtuelle). Avant chaque nouvelle création, consulter un tutoriel technique pertinent et noter ce qui a servi. Préserver les sources Blender éditables, les dimensions du plan et la possibilité de reproduire les résultats. Documenter les décisions, réglages, vérifications et limites avec chaque livraison. Pour le PC VR, les premiers profils visent le Rift CV1 et le Quest 1 relié à un PC, sans plafonner les niveaux de qualité sur du matériel plus puissant. Conserver les journaux de diagnostic sur la machine de test et hors du dépôt public.
