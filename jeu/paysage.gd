@@ -12,24 +12,14 @@ const Terroir = preload("res://rendu/terroir.gd")
 var terroir:=Terroir.new()
 const Prairie = preload("res://rendu/prairie.gd")
 const Herbier = preload("res://rendu/herbier.gd")
-const PLANTES = ["Herbe","BotaFleurDesChampsLoin","Ble","Culture"]
+var couvert:=preload("res://rendu/couvert.gd").new()
 const TUILE = 32
-const CHAMP = 32.0
-const BOIS = 40.0
-const ESSENCES = ["Chene","Hetre","Pommier","Erable","Charme","Taillis"]
-const HAUTEURS_CIMES = [2.525,2.887,2.061,2.458,2.91,2.51]
-const RAYON_SOLIDE = 335
-
 var donnees: Dictionary
 var ambiance := Panorama.new()
 var enduit := ShaderMaterial.new()
 var feuilles := ShaderMaterial.new()
 var terre := ShaderMaterial.new()
-var arbres: Array
 var herbier := Herbier.new()
-var semis: Array[MultiMeshInstance3D] = []
-var foret: Array[MultiMeshInstance3D] = []
-var talus: Array[MultiMeshInstance3D] = []
 var relief: Array[MeshInstance3D] = []
 var modeles := {}
 var statistiques := {}
@@ -45,7 +35,6 @@ var largeur: float
 var taille: int
 var rayon: float
 var debut_ms: int
-var nombre_instances := 0
 
 func _json(nom: String) -> Variant:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://monde/"+nom+".json"))
@@ -91,17 +80,14 @@ func construire() -> void:
 	_marque("relief")
 	_collisions()
 	_marque("obstacles")
-	_bois()
-	_marque("bois")
-	_herbages()
-	_marque("semis")
+	add_child(couvert)
+	if not couvert.ouvrir(self,donnees.couvert): return
+	_marque("index")
 	# Limiter la voxelisation au relief et au bâti. Les petites pièces, l'eau et
 	# les végétaux animés gardent leurs propres ombres et leur éclairage direct.
 	for objet in find_children("*","GeometryInstance3D",true,false):
 		if objet is MultiMeshInstance3D or objet.name.begins_with("Fleurs_") or ambiance.is_ancestor_of(objet):
 			objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
-	statistiques["lots"] = foret.size()+semis.size()+talus.size()
-	statistiques["instances"] = nombre_instances
 
 func _marque(id: String) -> void:
 	var maintenant := Time.get_ticks_msec()
@@ -298,183 +284,6 @@ func _collisions() -> void:
 	statistiques["obstacles"] = table.size()
 
 
-func _lot(objet: String, positions: Array, cellule: Vector2i, largeur_lot: float, niveau: int) -> MultiMeshInstance3D:
-	var donnees_lot := PackedFloat32Array()
-	donnees_lot.resize(positions.size()*12)
-	for i in positions.size():
-		var tr: Transform3D = positions[i]
-		var b := tr.basis
-		var m := 12*i
-		donnees_lot[m] = b.x.x
-		donnees_lot[m+1] = b.y.x
-		donnees_lot[m+2] = b.z.x
-		donnees_lot[m+3] = tr.origin.x
-		donnees_lot[m+4] = b.x.y
-		donnees_lot[m+5] = b.y.y
-		donnees_lot[m+6] = b.z.y
-		donnees_lot[m+7] = tr.origin.y
-		donnees_lot[m+8] = b.x.z
-		donnees_lot[m+9] = b.y.z
-		donnees_lot[m+10] = b.z.z
-		donnees_lot[m+11] = tr.origin.z
-	return _instances(objet,donnees_lot,cellule,largeur_lot,niveau)
-
-func _instances(objet: String, tampon: PackedFloat32Array, cellule: Vector2i, largeur_lot: float, niveau: int) -> MultiMeshInstance3D:
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = modeles[objet]
-	mm.instance_count = floori(tampon.size()/12.0)
-	mm.buffer = tampon
-	nombre_instances += mm.instance_count
-	var m := MultiMeshInstance3D.new()
-	m.multimesh = mm
-	# Calcul natif des bornes à partir des transformations. On ajoute le débattement
-	# des feuilles au vent. La forêt rassemble ensuite tous ses niveaux dans une boîte commune.
-	m.extra_cull_margin = .79 if largeur_lot == BOIS else .31
-	m.name = "%s_%d_%d_%d" % [objet,cellule.x,cellule.y,niveau]
-	m.set_meta("niveau",niveau)
-	m.set_meta("plante",objet)
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(m)
-	return m
-
-func _bois() -> void:
-	var cases := {}
-	var corps := {}
-	arbres = _json("arbres")
-	var solides := 0
-	for arbre in arbres:
-		var p := Vector3(arbre[0],arbre[5],arbre[1])
-		var r: float = arbre[2]
-		var variete: int = arbre[3]
-		var pomme: bool = arbre[4] != 0
-		var cle := Vector2i(floori(p.x/BOIS),floori(p.z/BOIS))
-		if not cases.has(cle):
-			var tiroirs := []
-			for _i in ESSENCES.size()+1:
-				tiroirs.append([])
-			cases[cle] = tiroirs
-		var jeune := variete>=256
-		var famille: int = 2 if pomme else 5 if jeune else [0,1,3,4][variete%4]
-		var hauteur := (.947+.0133*(variete%13)+.169*sin(p.x*3.153+p.z*1.217))*r
-		var large := r*(.916+.187*cos(p.x*.357-p.z*.173))
-		var angle := variete*2.39996323+.26*sin(p.x*2.48+p.z*.411)
-		if pomme:
-			hauteur = r*.943
-			large = r
-			angle = variete*.3941
-		var tour := Basis(Vector3.UP,angle)
-		var t := Transform3D(tour.scaled_local(Vector3(r,hauteur,large)),p)
-		cases[cle][famille].append(t)
-		frondaison.planter(ESSENCES[famille],t)
-		# La cime distante suit la hauteur de chaque essence et la même orientation.
-		t.basis.y *= float(HAUTEURS_CIMES[famille])/2.591
-		cases[cle][ESSENCES.size()].append(t)
-		if p.length() < RAYON_SOLIDE:
-			if not corps.has(cle):
-				corps[cle] = _obstacle("Bosquet_%s_%s"%[cle.x,cle.y])
-			var h := minf(6.1, hauteur*float(HAUTEURS_CIMES[famille])*.872)
-			_cylindre(corps[cle],p+Vector3.UP*(h*.5-.093),maxf(.095,r*.053) if jeune else maxf(.19,.102*r),h)
-			solides += 1
-	for cle: Vector2i in cases:
-		var groupes: Array = cases[cle]
-		# La caméra volante doit voir les cimes à toute altitude. Les différents dessins
-		# partagent le même centre pour se relayer sans trou aux changements de portée.
-		var debut := foret.size()
-		for i in ESSENCES.size():
-			if groupes[i].size() > 0:
-				foret.append(_lot(ESSENCES[i],groupes[i],cle,BOIS,0))
-		foret.append(_lot("Bois",groupes[ESSENCES.size()],cle,BOIS,1))
-		foret.append(_lot("Loin",groupes[ESSENCES.size()],cle,BOIS,2))
-		var bornes: AABB = foret[debut].multimesh.get_aabb()
-		for i in range(debut+1,foret.size()):
-			bornes=bornes.merge(foret[i].multimesh.get_aabb())
-		for i in range(debut,foret.size()):
-			foret[i].custom_aabb=bornes
-	statistiques["arbres"] = arbres.size()
-	statistiques["troncs"] = solides
-	statistiques["replants"] = donnees.replants
-	var cailloux: Array = _json("talus")
-	var ensembles := {}
-	for item in cailloux:
-		var p := Vector3(item[0],item[5],item[1])
-		var r: float = item[2]
-		var type: int = item[4]
-		if type==0: r*=1.178
-		var cle := Vector3i(floori(p.x/CHAMP),type,floori(p.z/CHAMP))
-		var b: Basis=Basis(Vector3.UP,item[3])*herbier.inclinaisons[type]
-		if type==42 or type==43:
-			var d:=.128
-			var pente:=Vector3(altitude(p-Vector3.RIGHT*d)-altitude(p+Vector3.RIGHT*d),
-				2.*d,altitude(p-Vector3.BACK*d)-altitude(p+Vector3.BACK*d)).normalized()
-			b=Basis(Quaternion(Vector3.UP,pente))*b
-			if type==42:
-				b=b*Basis.from_scale(Vector3(1.,.876+.316*cos(p.z*17.61),.907+.304*sin(p.x*19.711)))
-		var t := Transform3D(b.scaled(Vector3.ONE*r),p)
-		if type==0 or (type>=7 and type<=41):
-			var famille:=0 if type==0 else 2 if type<=10 else 3 if type<=16 else 4 if type<=22 else 5 if type<=30 else 6
-			var pousse:=Basis(Vector3.UP,item[3]).scaled(Vector3.ONE*r)
-			frondaison.semer(famille,Transform3D(pousse,p))
-		if not ensembles.has(cle):
-			ensembles[cle] = []
-		ensembles[cle].append(t)
-		if type>=1 and type<=6 and r > .635:
-			var groupe := Vector2i(floori(p.x/BOIS),floori(p.z/BOIS))
-			if not corps.has(groupe):
-				corps[groupe] = _obstacle("Talus_%s_%s"%[groupe.x,groupe.y])
-			var h: float=[0.,.61,.511,.57,.67,.734,.956][type]
-			var rayon_roche: float=[0.,.87,.45,.516,.704,.82,.836][type]
-			_cylindre(corps[groupe],p+Vector3.UP*h*.48*r,r*rayon_roche,r*h)
-	for famille: Vector3i in ensembles:
-		var cellule:=Vector2i(famille.x,famille.z)
-		var type: int=famille.y
-		var m:=_lot(herbier.noms[type],ensembles[famille],cellule,CHAMP,type)
-		talus.append(m)
-	statistiques["talus"] = cailloux.size()
-
-func _herbages() -> void:
-	var f := FileAccess.open("res://monde/semis.bin",FileAccess.READ)
-	var fin := f.get_length()
-	var plantes := 0
-	while f.get_position()<fin:
-		var cle := Vector2i(f.get_buffer(2).decode_s16(0),f.get_buffer(2).decode_s16(0))
-		var espece := f.get_32()
-		var n := f.get_32()
-		var brut := f.get_buffer(n*20).to_float32_array()
-		var tampon := PackedFloat32Array()
-		tampon.resize(n*12)
-		for j in n:
-			var k := j*5
-			var h := j*12
-			var a := brut[k+3]
-			var s := brut[k+4]
-			var v := s*sin(a)
-			var u := s*cos(a)
-			tampon[h] = u
-			tampon[h+2] = v
-			tampon[h+3] = brut[k]
-			tampon[h+5] = s
-			tampon[h+7] = brut[k+1]
-			tampon[h+8] = -v
-			tampon[h+10] = u
-			tampon[h+11] = brut[k+2]
-			if espece==1:
-				frondaison.semer(1,Transform3D(Basis(Vector3.UP,a).scaled(Vector3.ONE*s),Vector3(brut[k],brut[k+1],brut[k+2])))
-		var semence:=_instances(PLANTES[espece],tampon,cle,8.0 if espece==3 else CHAMP,espece)
-		semis.append(semence)
-		if espece==3:
-			var rosette:=_instances("Rosette",tampon,cle,8.0,4)
-			var bornes := semence.multimesh.get_aabb().merge(rosette.multimesh.get_aabb())
-			semence.custom_aabb=bornes
-			rosette.custom_aabb=bornes
-			semis.append(rosette)
-			var commun: AABB=semis[-2].multimesh.get_aabb().merge(semis[-1].multimesh.get_aabb())
-			semis[-1].custom_aabb=commun
-			semis[-2].custom_aabb=commun
-		plantes += n
-	f.close()
-	statistiques["touffes"] = plantes
-
 func _feuillage(fin: bool) -> void:
 	var variante := preload("res://rendu/vegetation_fine.gdshader") if fin else preload("res://rendu/vegetation.gdshader")
 	if feuilles.shader == variante:
@@ -489,7 +298,9 @@ var profil_sol:=2
 
 func _process(_dt: float) -> void:
 	var cam:=get_viewport().get_camera_3d()
-	if cam: terroir.ajuster(cam.global_position,profil_sol)
+	if cam:
+		terroir.ajuster(cam.global_position,profil_sol)
+		couvert.suivre(cam.global_position,_dt)
 
 func regler(o: Dictionary) -> void:
 	profil_sol=o.qualite
@@ -514,36 +325,11 @@ func regler(o: Dictionary) -> void:
 		mat.set_shader_parameter("limite",float(o.horizon))
 		mat.set_shader_parameter("soleil",ambiance.soleil.global_basis.z)
 	terre.set_shader_parameter("vent",o.vent)
-	var q: int = o.vegetation
-	var distances := [0.0,[48.0,54.0,67.0,97.0,165.0][q],[135.0,161.0,218.0,309.0,476.0][q],float(o.horizon)+71.0]
-	for m in foret:
-		var i: int = m.get_meta("niveau")
-		var debut: float = distances[i]
-		m.visible = debut < o.horizon+71.0
-		m.visibility_range_begin = debut
-		m.visibility_range_end = maxf(debut+1.0,minf(distances[i+1],o.horizon+71.0))
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ((i == 0 and o.ombres != 0) or (i == 1 and o.ombres>=3)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for m in talus:
-		var famille: int=m.get_meta("niveau")
-		var roc:=famille>0 and famille<=6
-		var buisson:=famille==0
-		var fougere:=famille>=7 and famille<=10
-		var d: float=[39.,45.,53.,66.,91.][q]
-		if roc or buisson: d=[75.,93.,118.,152.,219.][q]
-		elif fougere: d=[47.,59.,66.,87.,116.][q]
-		m.lod_bias=[.37,.54,.79,1.12,1.76][q]
-		m.visibility_range_end = minf(d,o.horizon+29.0)
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if o.ombres>=2 and (roc or buisson or (o.ombres>=3 and fougere) or o.ombres>=4) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for m in semis:
-		var i: int = m.get_meta("niveau")
-		var champ := i >= 2
-		var couverture := float([.18,.36,.63,.85,1.0][q])
-		if champ:
-			couverture = .776 if q==0 else .914 if q==1 else 1.0
-		m.multimesh.visible_instance_count = ceili(m.multimesh.instance_count*couverture)
-		m.visibility_range_end = minf([44.0,57.0,74.0,95.0,133.0][q] if not champ else 178.0,o.horizon+23.0)
-		if i==3 or i==4:
-			var details: float=[8.,12.,16.,31.,54.][q]
-			if i==3: m.visibility_range_begin=details
-			else: m.visibility_range_end=details
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (champ and o.ombres >= 3) or (i==4 and o.ombres>=2) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var debut:=Time.get_ticks_usec()
+	couvert.budget_us=850 if get_viewport().use_xr else 1200
+	couvert.regler(o)
+	if not statistiques.has("premier_couvert_ms"):
+		statistiques["premier_couvert_ms"]=(Time.get_ticks_usec()-debut)*.001
+		statistiques["lots"]=couvert.lots
+		statistiques["instances"]=couvert.instances
+		statistiques["couvert_initial"]=couvert.bilan()

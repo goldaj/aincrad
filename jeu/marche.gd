@@ -109,6 +109,7 @@ func basculer() -> void:
 	if mode_vr:
 		return
 	libre = not libre
+	paysage.couvert.garder(position if libre else Vector3.INF)
 	velocity = Vector3.ZERO
 	clic_saut = false
 	if libre:

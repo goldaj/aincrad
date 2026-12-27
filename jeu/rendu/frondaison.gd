@@ -4,6 +4,8 @@ extends Node3D
 ## voient le même ensemble, indexé par la position de la tête.
 
 const CASE = 16.0
+const PIED = 32.
+const Atelier = preload("res://rendu/atelier.gd")
 const PLEIN = [2.41,3.04,4.69,6.37,8.17]
 const BAS = [3.,4.7,6.85,9.,12.7]
 const HERBES = ["Fourre","FleurDesChamps","Fougere","Pervenche","Ortie","Gazania","Oxalis"]
@@ -109,7 +111,7 @@ func assembler(modeles: Dictionary, atelier: Node3D, panorama: Node3D) -> void:
 		planter("Chene" if pied[0]==modeles["Chene"] else "Hetre",pied[1])
 	panorama.pieds.clear()
 
-func planter(essence: String, racine: Transform3D) -> void:
+func planter(essence: String, racine: Transform3D) -> Arbre:
 	var p:=racine.origin
 	var cellule:=Vector2i(floori(p.x/CASE),floori(p.z/CASE))
 	if not cellules.has(cellule):
@@ -120,6 +122,15 @@ func planter(essence: String, racine: Transform3D) -> void:
 	arbre.ecart=2.156*racine.basis.get_scale()[racine.basis.get_scale().max_axis_index()]
 	arbre.rameaux=dessins[essence]
 	cellules[cellule].append(arbre)
+	return arbre
+
+func arracher(arbres: Array) -> void:
+	for arbre: Arbre in arbres:
+		var p:=arbre.pied.origin
+		var cle:=Vector2i(floori(p.x/CASE),floori(p.z/CASE))
+		var lot: Array=cellules[cle]
+		lot.erase(arbre)
+		if lot.is_empty(): cellules.erase(cle)
 
 func regler(o: Dictionary,feuilles: ShaderMaterial,balcons: ShaderMaterial) -> void:
 	profil=o.vegetation
@@ -187,29 +198,39 @@ func ajuster(oeil: Vector3) -> void:
 			mm.set_instance_color(j,s[1])
 			mm.set_instance_custom_data(j,s[2])
 		mm.visible_instance_count=n
-	_actualiser_sol(centre,oeil)
+	_actualiser_sol(oeil)
 	dernier_cout_us=Time.get_ticks_usec()-t0
 
-func semer(type: int, t: Transform3D) -> void:
-	var p:=t.origin
-	var cellule:=Vector2i(floori(p.x/CASE),floori(p.z/CASE))
-	if not touffes.has(cellule):
-		touffes[cellule]=[]
-	touffes[cellule].append([type,t])
+# Dictionnaire commun aux talus et aux semis. Seuls les quelques plants
+# à portée du marcheur sont convertis en Transform3D sur le processeur.
+func semer(cle: Vector3i, lots: Array) -> void:
+	var case_sol:=Vector2i(cle.x,cle.z)
+	if not touffes.has(case_sol): touffes[case_sol]={}
+	touffes[case_sol][cle.y]=lots
 
-func _actualiser_sol(centre: Vector2i,oeil: Vector3) -> void:
+func retirer(cle: Vector3i) -> void:
+	var case_sol:=Vector2i(cle.x,cle.z)
+	if touffes.has(case_sol):
+		touffes[case_sol].erase(cle.y)
+		if touffes[case_sol].is_empty(): touffes.erase(case_sol)
+
+func _actualiser_sol(oeil: Vector3) -> void:
 	var seuil:float=BAS[profil]+.94
 	var presences: Array=[[],[],[],[],[],[],[]]
 	semis=0
-	for x in range(-1,2):
-		for z in range(-1,2):
-			var cle:=centre+Vector2i(x,z)
+	for x in range(floori((oeil.x-seuil)/PIED),floori((oeil.x+seuil)/PIED)+1):
+		for z in range(floori((oeil.z-seuil)/PIED),floori((oeil.z+seuil)/PIED)+1):
+			var cle:=Vector2i(x,z)
 			if not touffes.has(cle): continue
-			for info in touffes[cle]:
-				var t:Transform3D=info[1]
-				if oeil.distance_squared_to(t.origin)>seuil*seuil: continue
-				presences[info[0]].append(t)
-				semis+=1
+			for lots in touffes[cle].values():
+				for lot in lots:
+					var table: PackedFloat32Array=lot[1]
+					var graines: Array=presences[lot[0]]
+					for j in range(0,table.size(),12):
+						var origine:=Vector3(table[j+3],table[j+7],table[j+11])
+						if oeil.distance_squared_to(origine)<=seuil*seuil:
+							graines.append(Atelier.pose(table,j))
+							semis+=1
 	for k in pres.size():
 		var n:int=presences[k].size()
 		var groupe:=pres[k]

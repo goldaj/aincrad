@@ -7,7 +7,7 @@ const ROUTE = Color("cdbb86")
 const FEUILLE = Color("466853")
 const ENCRE = Color("0d3034")
 var profil := {}
-var arbres: Array = []
+var arbres := PackedVector3Array()
 var origine := Vector2.ZERO
 var position_joueur := Vector2.ZERO
 var orientation := 0.0
@@ -20,9 +20,7 @@ func initialiser(lieu: Node3D, p: Vector3, cap: float, f: Font) -> void:
 	position_joueur = _local(p.x,p.z)
 	orientation = cap
 	police = f
-	for a in lieu.arbres:
-		if absf(a[0]-42.)<215 and absf(a[1]+12.)<184.:
-			arbres.append(a)
+	arbres=lieu.couvert.plan(Vector2(42.,-12.),Vector2(215.,184.))
 	var sol := TextureRect.new()
 	sol.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sol.texture = lieu.terre.get_shader_parameter("masque")

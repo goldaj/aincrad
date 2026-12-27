@@ -10,7 +10,6 @@ import json
 import math
 from pathlib import Path
 import random
-import struct
 import sys
 import zlib
 
@@ -22,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "outils"))
 from atelier.plateau import Plateau  # noqa: E402
 from atelier.voies import voies  # noqa: E402
+import couvert  # noqa: E402
 
 CARTE = ROOT / "docs/cartes/001-v2"
 OUT = ROOT / "jeu/monde"
@@ -723,8 +723,7 @@ def abords(sol, couches, arbres, chemins):
     h = hauteur(sol, a, b)
     for ligne, y in zip(resultat, h):
         ligne[5] = round(float(ligne[5] + y), 4)
-    ecrire(OUT / "talus.json", resultat)
-    return len(resultat), [item for item in resultat if 1 <= item[4] <= 6 and item[2] > 0.69]
+    return resultat, [item for item in resultat if 1 <= item[4] <= 6 and item[2] > 0.69]
 
 
 def passage(chemins):
@@ -774,7 +773,7 @@ def semer(sol, couches):
     route, _, ombre, cultures = couches
     alea = np.random.default_rng(GRAINE)
     taille = 32
-    donnees = bytearray()
+    donnees = []
     totaux = [0] * 4
     for i in range(-10, 10):
         for j in range(-10, 10):
@@ -828,14 +827,11 @@ def semer(sol, couches):
                     groupes = np.floor(ensemble[:, [0, 2]] / 8).astype(int)
                     for ci, cj in np.unique(groupes, axis=0):
                         rangs_courts = ensemble[(groupes[:, 0] == ci) & (groupes[:, 1] == cj)]
-                        donnees.extend(struct.pack("<hhII", ci, cj, k, len(rangs_courts)))
-                        donnees.extend(rangs_courts.tobytes())
+                        donnees.append((int(ci), int(cj), k, rangs_courts))
                 else:
-                    donnees.extend(struct.pack("<hhII", i, j, k, effectif))
-                    donnees.extend(ensemble.tobytes())
+                    donnees.append((i, j, k, ensemble))
                 totaux[k] += effectif
-    (OUT / "semis.bin").write_bytes(donnees)
-    return totaux
+    return totaux, donnees
 
 
 def main():
@@ -890,10 +886,10 @@ def main():
     assert locaux == 79 and sum(t[4] for t in arbres) == 25
     detail, obstacles = abords(sol, couches, arbres, chemins)
     profil["replants"] = repeupler(arbres, sol, couches, obstacles)
-    semis = semer(sol, couches)
+    semis, touffes = semer(sol, couches)
+    profil["couvert"] = couvert.ecrire(OUT / "horunka-001.bin", arbres, detail, touffes, sol, hauteur)
     masque = np.rint(np.stack(couches, axis=2) * 255).astype("u1")
     (OUT / "sol.bin").write_bytes(zlib.compress(masque.tobytes(), level=6))
-    ecrire(OUT / "arbres.json", arbres)
     profil.update(
         dict(
             centre=[cadre.x, cadre.y],
@@ -904,7 +900,7 @@ def main():
             etendue=TAILLE,
             rayon=RAYON,
             semis=semis,
-            details=detail,
+            details=len(detail),
             locaux=locaux,
             sol=round(hauteur(sol, 0.0, 0.0), 3),
             sites=[

@@ -78,6 +78,10 @@ func profile(p: int) -> Dictionary:
 func position_of(pose: Array, i: int) -> Vector3:
 	var ici := Vector3(pose[i], pose[i + 1], pose[i + 2])
 	ici.y += village.altitude(ici)
+	if i == 0:
+		# La comparaison d'une vue fixe vise son état stabilisé. La promenade
+		# instrumentée mesure séparément les lectures et la sortie des secteurs.
+		village.couvert.initialiser(ici)
 	return ici
 
 

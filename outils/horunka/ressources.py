@@ -5,6 +5,8 @@ import hashlib
 import json
 import re
 import sys
+import struct
+import zlib
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "outils"))
@@ -52,8 +54,62 @@ def verifier_geometrie(art=ART):
     return nombre, faces, pieces
 
 
+def verifier_couvert(monde=ART.parent / "monde"):
+    """Vérifier le plateau, les intervalles lisibles et les comptes de chaque couche."""
+    profil = json.loads((monde / "quartier.json").read_text(encoding="utf-8"))
+    carte = profil["couvert"]
+    if carte["etage"] != 1 or carte["fichier"] != "horunka-001.bin":
+        raise ValueError("Le quartier doit référencer le plateau 001")
+    donnees = (monde / carte["fichier"]).read_bytes()
+    sig, etage, n, solides, troncs, arbres, detail, touffes = struct.unpack_from("<4s7I", donnees)
+    if sig != b"HC01" or etage != 1 or n != carte["secteurs"] or not 0 < troncs <= solides:
+        raise ValueError("En-tête de végétation incohérent")
+    if detail != profil["details"] or touffes != sum(profil["semis"]):
+        raise ValueError("Végétation en désaccord avec le quartier")
+    plages = [range(6), [0], [0], range(7), range(7, 44), [0, 1], [2], [3]]
+    totaux = [0] * len(plages)
+    cles = set()
+    adresse = 32 + 24 * n + 20 * solides
+    for i in range(n):
+        b, x, z, offset, taille, brut = struct.unpack_from("<3i3I", donnees, 32 + 24 * i)
+        if (
+            not 0 <= b < len(plages)
+            or (b, x, z) in cles
+            or adresse != offset
+            or not 0 < taille <= brut <= 393216
+        ):
+            raise ValueError(f"Secteur incompatible à la ligne {i}")
+        cles.add((b, x, z))
+        adresse += taille
+        bloc = donnees[offset:adresse]
+        if taille < brut:
+            bloc = zlib.decompress(bloc)
+        if len(bloc) != brut:
+            raise ValueError(f"Lecture incomplète du secteur {i}")
+        pos = 0
+        while pos + 8 <= brut:
+            espece, nombre = struct.unpack_from("<II", bloc, pos)
+            if not nombre or espece not in plages[b]:
+                raise ValueError(f"Lot de végétation incompatible dans le secteur {i}")
+            totaux[b] += nombre
+            pos += 8 + 48 * nombre
+        if pos != brut:
+            raise ValueError(f"Alignement invalide du secteur {i}")
+    if (
+        adresse != len(donnees)
+        or totaux != carte["instances"]
+        or totaux[:3] != [arbres] * 3
+        or sum(totaux[3:5]) != detail
+        or sum(totaux[5:]) != touffes
+    ):
+        raise ValueError("Nombre de transformations incompatible avec les secteurs")
+    print(f"{n} secteurs de végétation vérifiés sur le plateau {etage:03}.")
+    return n
+
+
 def verifier():
     verifier_geometrie()
+    verifier_couvert()
     nombre = 0
     notices = ["Ressources de Poly Haven", "CC0 1.0 · https://polyhaven.com/license", ""]
     for lieu, chemins, titre, auteurs, lien in catalogue():

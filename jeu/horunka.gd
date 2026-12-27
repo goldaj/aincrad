@@ -92,6 +92,14 @@ func _ready() -> void:
 	village.name = "Horunka"
 	add_child(village)
 	village.construire()
+	if village.couvert.erreurs>0:
+		termine=true
+		journal.ecrire("erreur_couvert",{"etage":village.couvert.etage},true)
+		journal.fermer()
+		if not test and DisplayServer.get_name()!="headless":
+			OS.alert("Index du décor illisible. Extrais de nouveau l’exécutable et son fichier PCK dans le même dossier.","Horunka")
+		get_tree().quit(12)
+		return
 	village.regler(profil.donnees)
 	journal.ecrire("construction",village.statistiques,true)
 	joueur.name = "Visiteur"
@@ -150,6 +158,7 @@ func _immersion() -> void:
 	attente = false
 	demarre = true
 	immersion.creer(joueur,profil.donnees,xr)
+	village.couvert.budget_us=850
 	if xr is OpenXRInterface:
 		var frequence := (xr as OpenXRInterface).get_display_refresh_rate()
 		if frequence > 30:
@@ -441,7 +450,9 @@ func _etat() -> Dictionary:
 		"echelle":profil.donnees.echelle,"msaa":profil.donnees.aa,
 		"auto_echelle":profil.donnees.auto_echelle,"filtre":get_viewport().scaling_3d_mode,
 		"soiree":profil.donnees.soir,"lieu":dernier_lieu,"limite":Engine.max_fps,
-		"echelle_vue":get_viewport().scaling_3d_scale,"focus":not neutre}
+		"echelle_vue":get_viewport().scaling_3d_scale,"focus":not neutre,
+		"secteurs":village.couvert.bilan(),"rameaux":village.frondaison.nombre,
+		"plantes_proches":village.frondaison.semis,"rameaux_us":village.frondaison.dernier_cout_us}
 	if vr and immersion!=null:
 		etat["xr"] = immersion.etat()
 	return etat

@@ -74,8 +74,8 @@ func _draw() -> void:
 
 func _graphique() -> void:
 	var o := Vector2(size.x-402,22)
-	draw_rect(Rect2(o,Vector2(380,310)),ENCRE)
-	draw_rect(Rect2(o,Vector2(4,310)),EAU)
+	draw_rect(Rect2(o,Vector2(380,335)),ENCRE)
+	draw_rect(Rect2(o,Vector2(4,335)),EAU)
 	var x := o+Vector2(19,31)
 	var titre := "%.1f i/s   ·   %.1f ms   ·   cible %.0f"%[info.fps,info.p50_ms,info.cible]
 	draw_string(fonte,x,titre,HORIZONTAL_ALIGNMENT_LEFT,-1,20,EAU)
@@ -94,8 +94,9 @@ func _graphique() -> void:
 		"Rendu   CPU %.2f   GPU %.2f ms"%[info.rendu_cpu_ms,info.rendu_gpu_ms],
 		"%d appels    %d primitives"%[info.appels,info.primitives],
 		"Vidéo %.0f Mio   Textures %.0f Mio"%[info.vram_mio,info.textures_mio],
+		"%d secteurs   +%d   ·   %.1f Mio au sol"%[info.secteurs.actifs,info.secteurs.attente,info.secteurs.tampons_octets/1048576.],
 		"%s   ·   %.1f m/s   ·   %.0f m"%[info.mode,info.vitesse,info.distance_m],
 		"X %+.2f    Y %.2f    Z %+.2f"%info.position,
 		"%s   ·   %d %%   ·   %d m"%[info.profil,info.echelle,info.horizon]]
 	for i in textes.size():
-		draw_string(fonte,x+Vector2(0,105+25*i),textes[i],HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("eff5e9") if i!=6 else OR)
+		draw_string(fonte,x+Vector2(0,105+25*i),textes[i],HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("eff5e9") if i!=7 else OR)

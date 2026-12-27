@@ -53,6 +53,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 		await _commandes()
 		if "--court" not in args:
 			_herbier()
+			if "--secteurs" in args: await _secteurs()
 			await _parcours()
 			await _simulation()
 	if rendu and "--court" not in args and not jeu.vr:
@@ -129,6 +130,7 @@ func _menus() -> void:
 	await _images(1)
 	jeu._action("retour")
 	_touche(KEY_M)
+	_ok(jeu.interface.carte.arbres.size()==946,"arbres_du_plan")
 	await _photo("plan")
 	_touche(KEY_ESCAPE)
 	jeu._action("jouer")
@@ -180,6 +182,7 @@ func _herbier() -> void:
 		["canopée",Vector3(29.383,23.869,180.324),true],
 		["îlot",Vector3(294.952,302.566,-945.454),true],
 	]:
+		jeu.village.couvert.initialiser(cas[1])
 		f.ajuster(cas[1])
 		var n: int=f.nombre if cas[2] else f.semis
 		mesures[cas[0]+"_instances"]=n
@@ -189,7 +192,109 @@ func _herbier() -> void:
 	for m in f.pres+f.groupes:
 		vide=vide and not m.visible
 	_ok(vide,"loin_des_rameaux")
+	jeu.village.couvert.initialiser(get_viewport().get_camera_3d().global_position)
 	f.ajuster(get_viewport().get_camera_3d().global_position)
+
+func _attendre_secteurs() -> int:
+	# La boucle de jeu continue seule de charger, sans passer par le chemin
+	# synchrone du banc d'images. Laisser le temps de visiter les huit bandes.
+	var c=jeu.village.couvert
+	var debut:=Time.get_ticks_msec()
+	for n in 1200:
+		# En mode accéléré, 400 images peuvent occuper moins de temps réel
+		# que les lectures. Laisser le fil de travail avancer comme sur écran.
+		if not rendu: OS.delay_usec(1300)
+		await _images(1)
+		if Time.get_ticks_msec()-debut>12000: return -1
+		if n>11 and c.attente()==0 and c.tache<0 and not c.origines.has(Vector3.INF):
+			return n+1
+	return -1
+
+func _secteurs() -> void:
+	var j: CharacterBody3D=jeu.joueur
+	var c=jeu.village.couvert
+	var f=jeu.village.frondaison
+	var contexte:Dictionary=jeu.profil.donnees.duplicate()
+	j.repartir(0)
+	var lieu:Vector3=j.position
+	await _images(3)
+	var b:Dictionary=c.bilan()
+	_ok(b.etage==1 and b.disponibles==jeu.village.donnees.couvert.secteurs and b.actifs*3<b.disponibles,"seul_plateau_actif")
+	var n_reperes:=0
+	var historique: Array=[]
+	var passages:=0
+	var manques:=0
+	var serie: Array[float]=[]
+	var ouvriers: Array[int]=[]
+	var erreurs:=0
+	var lectures:=0
+	# Deux départs, dont un en vol accéléré. Le marcheur garde le point
+	# d'où il a décollé. La caméra sort complètement du domaine des plantes.
+	for tour in 2:
+		_touche(KEY_F)
+		var position: Vector3=j.mobile.global_position
+		var point:=Vector3(-1401.,27.,-557.) if tour==0 else Vector3(1364.,29.,-546.)
+		var t0:=Time.get_ticks_usec()
+		for i in 94:
+			var p:=position.lerp(point,float(i)/93.)
+			p.y=jeu.village.altitude(p)+lerpf(1.7,28.,smoothstep(.0,.32,float(i)/93.))
+			j.mobile.global_position=p
+			j.mobile.look_at(p+Vector3(-17. if tour==0 else 17.,-3.,-6.))
+			await _images(1)
+			var t:=Time.get_ticks_usec()
+			if i>1: serie.append((t-t0)*.001)
+			t0=t
+			ouvriers.append(c.cout_us)
+			for bande in [0,1,3,4,5]:
+				var m:float=c.MAILLES[bande]
+				var cle:=Vector3i(floori(p.x/m),bande,floori(p.z/m))
+				if c.adresses.has(cle):
+					passages+=1
+					if not c.actifs.has(cle): manques+=1
+		j.mobile.global_position=Vector3(7400.,171.,5420.)
+		var relache:=await _attendre_secteurs()
+		var dehors:Dictionary=c.bilan()
+		historique.append(dehors)
+		_ok(relache>0 and dehors.actifs==dehors.retour and dehors.actifs>0 and dehors.actifs<150,"ancre_en_vol_%d"%tour)
+		_ok(f.nombre==0 and f.semis==0 and dehors.sorties>0,"sortie_du_couvert_%d"%tour)
+		_ok(c.plan(Vector2(42.,-12.),Vector2(215.,184.)).size()==946,"plan_depuis_loin_%d"%tour)
+		if tour==0:
+			n_reperes=dehors.actifs
+		else:
+			_ok(absi(n_reperes-dehors.actifs)<10,"pas_de_cumul_en_vol")
+		lectures=c.lectures
+		_touche(KEY_F)
+		await _images(2)
+		_ok(not j.libre and lieu.distance_to(j.position)<.2 and j.accessible(j.position),"retour_au_sol_%d"%tour)
+		var duree:=await _attendre_secteurs()
+		var arrivee:Dictionary=c.bilan()
+		historique.append(arrivee)
+		_ok(duree>0 and c.lectures>lectures and arrivee.actifs>dehors.actifs and arrivee.retour==0,"recharge_%d"%tour)
+		_ok(c.get_child_count()==c.lots and c.entrees-c.sorties==c.actifs.size(),"liberation_lots_%d"%tour)
+		erreurs+=c.erreurs
+	_ok(erreurs==0 and passages>100,"lecture_en_vol")
+	_ok(manques==0,"presence_sous_camera")
+	var petit:=contexte.duplicate()
+	petit.horizon=120
+	c.regler(petit)
+	var tr:=await _attendre_secteurs()
+	var minimum:Dictionary=c.bilan()
+	_ok(tr>0 and minimum.actifs<b.actifs and minimum.tampons_octets<b.tampons_octets,"reduire_horizon")
+	var grand:=contexte.duplicate()
+	grand.horizon=1800
+	c.regler(grand)
+	tr=await _attendre_secteurs()
+	var maximum:Dictionary=c.bilan()
+	_ok(tr>0 and maximum.actifs>b.actifs and maximum.actifs<maximum.disponibles,"etendre_horizon")
+	c.regler(contexte)
+	tr=await _attendre_secteurs()
+	_ok(tr>0 and c.actifs.size()<maximum.actifs,"rendre_horizon")
+	serie.sort()
+	ouvriers.sort()
+	mesures["flux"]={"points":passages,"manques":manques,"cycles":historique,"petit":minimum,
+		"grand":maximum,"retour":c.bilan(),"p95_ms":serie[floori(.95*serie.size())],
+		"p99_ms":serie[floori(.99*serie.size())],"p95_secteurs_us":ouvriers[floori(.95*ouvriers.size())]}
+	jeu.journal.ecrire("circulation",mesures.flux,true)
 
 func _parcours() -> void:
 	var j: CharacterBody3D = jeu.joueur

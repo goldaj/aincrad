@@ -1,6 +1,6 @@
 extends RefCounted
 
-## Le numéro d'un modèle dans talus.json dépend de l'ordre des familles et des
+## Le numéro d'un modèle dans les secteurs du couvert dépend de l'ordre des familles et des
 ## noms d'objets dans les sources glTF figées dans sources/horunka/nature.json.
 const NOMS = ["rock_moss_set_02","fern_02","periwinkle_plant","nettle_plant","flower_gazania","shrub_sorrel_01"]
 const NOMBRES = [6,4,6,6,8,11]
