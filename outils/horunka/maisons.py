@@ -6,6 +6,7 @@ import random
 
 from ornements import baie, menuiserie
 from portails import entree
+from volets import Ouvrants
 from maillage import (
     ÉTOFFE,
     CHAUME,
@@ -95,7 +96,7 @@ def jardiniere(m, v, p, f, rng):
             )
 
 
-def fenetre(m, v, centre, f, volet, rng, riche, plantes=False, etage=False):
+def fenetre(m, v, centre, f, rng, riche, plantes=False):
     p = V(centre)
     face = Z * f
     # Appui, embrasure, vitraux et linteau légèrement débordants.
@@ -110,23 +111,6 @@ def fenetre(m, v, centre, f, volet, rng, riche, plantes=False, etage=False):
         m.bloc(p + Y * y + 0.18 * face, (1.138, 0.06, 0.066), ton, BOIS)
     m.bloc(p - 0.783 * Y + 0.124 * face, (1.58, 0.12, 0.32), CHENE, BOIS)
     m.bloc(p + 0.792 * Y + 0.121 * face, (1.55, 0.116, 0.248), CHENE, BOIS)
-    if riche:
-        for i in (-1, 1):
-            q = p + X * 0.866 * i + 0.095 * face
-            m.bloc(q, (0.368, 1.45, 0.089), volet, BOIS)
-            m.bloc(q + face * 0.05, (0.019, 1.415, 0.023), melange(volet, 0.65), BOIS)
-            for s in (-1, 1):
-                m.bloc(q + Y * 0.47 * s + 0.062 * face, (0.397, 0.09, 0.064), melange(volet, 1.22), BOIS)
-            m.poutre(
-                q - X * 0.137 * i - 0.442 * Y + 0.064 * face,
-                q + X * 0.137 * i + 0.442 * Y + 0.064 * face,
-                0.07,
-                volet,
-                BOIS,
-                0.048,
-            )
-            if not etage:
-                m.bloc(p + X * 0.677 * i - 0.897 * Y + 0.088 * face, (0.103, 0.235, 0.179), NOYER, BOIS)
     if plantes:
         jardiniere(m, v, p - 0.71 * Y + 0.355 * face, f, rng)
 
@@ -329,12 +313,13 @@ def couverture(m, plan, w, d):
             m.fut((x + s * 0.219, h + 2.04, z), (x + s * 0.219, h + 2.047, z), 0.139, 0.149, OMBRE)
 
 
-def maison(plan, materiaux):
+def maison(plan, materiaux, depot):
     x, z, w, d, angle = plan["plan"]
     nom = plan["id"]
     m = Lot("Maison_" + nom, (x, plan["sol"], z), angle, "Maisons")
     v = Lot("Fleurs_" + nom, m.centre, angle, "Jardinières")
     rng = random.Random(nom)
+    fenetres = Ouvrants(m, plan, depot)
     f = plan["facade"]
     e = plan["egout"]
     a, b = w / 2 - 0.62, d / 2 - plan.get("retrait", 0.68)
@@ -399,7 +384,9 @@ def maison(plan, materiaux):
                     and ((k and j % 3 != 0) or j % 2 == 1)
                     and not (k and abs(u) < 0.1 and boutique)
                 )
-                fenetre(m, v, (u, yy, s * b), s, volet, rng, s == f and (j + int(w)) % 4 != 3, plantes, k)
+                riche = s == f and (j + int(w)) % 4 != 3
+                fenetre(m, v, (u, yy, s * b), s, rng, riche, plantes)
+                fenetres.poser((u, yy, s * b), s * Z, pas, riche, plantes, k)
                 if plantes and not k:
                     m.obstacle(
                         (u, 0.89, s * (b + 0.27)), (1.417, 1.26, 0.466), etiquette=m.nom + "-jardiniere"
@@ -422,6 +409,7 @@ def maison(plan, materiaux):
             m.bloc((s * (a + 0.21), 1.845, dz), (0.057, 1.36, 0.061), LIN, BOIS)
             m.bloc((s * (a + 0.21), 1.973, dz), (0.056, 0.073, 0.973), LIN, BOIS)
             m.bloc((s * (a + 0.118), 1.048, dz), (0.333, 0.128, 1.358), CHENE, BOIS)
+            fenetres.poser((s * a, 1.845, dz), s * X, b * 0.5, False, flanc=True)
             if haut:
                 di = 1 if j % 2 else -1
                 m.poutre(

@@ -125,6 +125,7 @@ void fragment() {
 		NORMAL_MAP=vec3(.5+.5*relief,1.);
 		NORMAL_MAP_DEPTH=force;
 		if (bois) {
+			if (glacis.w>11.5 && glacis.w<12.5) base*=glacis.rgb;
 			float grain=clamp(.243+ton*6.66,.196,2.38);
 			base*=mix(vec3(grain),vec3(.094)+pigmentation*6.93,.246);
 			base*=vec3(1.,.923,.918)*(.793+.416*patine);

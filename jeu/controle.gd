@@ -25,6 +25,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	var lots: Dictionary=jeu.village.statistiques.pieces
 	var foyer=jeu.village.foyer
 	_ok(foyer.is_inside_tree() and foyer.feu.multimesh.visible_instance_count>=7 and foyer.lumiere.light_energy>0. and foyer.volutes.multimesh.visible_instance_count>=5,"feu_du_four")
+	_ok(lots.fenetre >= 500 and jeu.village.modeles.has_all(["Persienne","Vantail","Vitrail","Embrasure","PetitsBois"]),"menuiseries")
 	_ok(lots.vaisselle>=27 and lots.pommes>=750 and lots.recolte>=18 and jeu.village.modeles.has_all(["Barrique","Banne","Reinette","Assiette","Tasse","Croissant","Tartelette"]),"tables_verger")
 	_ok(lots.fanal==jeu.village.statistiques.lanternes and jeu.village.modeles.has("Fanal"),"suspensions")
 	_ok(lots.arbre==2 and lots.rue>10000 and lots.floraison>1000 and lots.chute>100 and lots.jonchee>500,"pavage_ombrage_floraison")

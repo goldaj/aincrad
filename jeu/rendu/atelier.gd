@@ -53,6 +53,8 @@ func regler(o: Dictionary) -> void:
 			d=[8.,13.,24.,47.,81.][q]
 		if type=="rue":
 			d=[8.,12.,18.,25.,44.][q]
+		if type=="fenetre":
+			d=[46.,59.,82.,136.,210.][q]
 		if type=="vaisselle":
 			d=[11.,17.,24.,47.,82.][q]
 		if type=="recolte":
@@ -74,5 +76,5 @@ func regler(o: Dictionary) -> void:
 		m.visibility_range_end=minf(d,float(o.horizon)+8.)
 		m.visibility_range_end_margin=minf(d*.096,5.)
 		m.lod_bias=[.6,.79,1.08,1.47,2.38][q]
-		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre","recolte","vaisselle"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
+		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre","recolte","vaisselle","fenetre"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
 		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

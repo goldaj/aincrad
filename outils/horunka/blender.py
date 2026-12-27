@@ -52,6 +52,7 @@ from place import rue, amenagements  # noqa: E402
 from lisiere import campagne  # noqa: E402
 from recolte import provisions  # noqa: E402
 from terrasse import service  # noqa: E402
+from volets import reserves  # noqa: E402
 from ferronnerie import luminaires  # noqa: E402
 from fontaine import bassin  # noqa: E402
 from toits import toitures  # noqa: E402
@@ -225,8 +226,10 @@ def main():
     bpy.context.scene.unit_settings.scale_length = 1
     SOURCE.mkdir(parents=True, exist_ok=True)
     materiaux = [materiau(i, nom) for i, nom in enumerate(NOMS)]
+    pieces = []
+    reserves(materiaux)
     for plan in PROFIL["batis"]:
-        maison(plan, materiaux)
+        maison(plan, materiaux, pieces)
     sol = np.fromfile(MONDE / "relief.bin", dtype="<f4")
     n = round(len(sol) ** 0.5)
 
@@ -243,7 +246,6 @@ def main():
             + (sol[k + 1] - sol[k + n + 1]) * (1 - v)
         )
 
-    pieces = []
     toitures(PROFIL["batis"], materiaux, pieces)
     affaires(PROFIL["batis"], materiaux, pieces)
     etable(PROFIL, materiaux, pieces, altitude)
