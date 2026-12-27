@@ -1,6 +1,6 @@
 # Outillage partagé et méthode d’essai
 
-**Aincrad, branche main · 27 décembre 2026.** Les [outils de ce dépôt](outils/README.md) et la carte fonctionnent sans accès à Agent Toolkit. Les scripts de contrôle du dépôt privé sont un second moyen de vérifier un résultat.
+**Aincrad, branche main · 27 décembre 2026.** La [carte et les maquettes](outils/README.md) fonctionnent hors ligne. Les outils de production 3D utilisent une révision vérifiée d’Agent Toolkit.
 
 ## Choix pour Aincrad
 
@@ -8,7 +8,37 @@ Appliquer GOLD-R&D quand une décision repose sur une mesure vérifiable. Par ex
 
 Une retouche locale peut se limiter à un aperçu, un test et une entrée de journal. Ne pas traiter une préférence esthétique comme une expérience. L’origine d’un motif, la certitude du texte, la position retenue, l’appréciation de l’ambiance et la concordance numérique relèvent de décisions différentes. Les [instructions du projet](AGENTS.md) priment pour l’œuvre et sa géographie.
 
-## Référence vérifiée
+## Scènes 3D
+
+Les [deux modules partagés](https://github.com/goldaj/agent-toolkit/tree/817e076633d78a16231f258a8daaad2108c82e45/tools/game-development/scene-3d) et le [skill de contrôle](https://github.com/goldaj/agent-toolkit/blob/817e076633d78a16231f258a8daaad2108c82e45/skills/scene-3d-qa/SKILL.md) sont maintenus dans Agent Toolkit. Version retenue `817e076633d78a16231f258a8daaad2108c82e45`. Les [empreintes](outils/atelier3d/revision.json) couvrent les deux fichiers de code après normalisation des fins de ligne en LF. Le contrôle utilise les octets lus puis vérifiés. Aucune connexion au lancement.
+
+Le jeu Windows, son mode OpenXR, l’import Godot des ressources commises, la carte et les contrôles intégrés au jeu sont autonomes. La reconstruction des placements depuis Blender, le contrôle Python des ressources, l’assemblage du ZIP et le banc de vues utilisent ces deux modules. Pour les exécuter, désigner un clone de confiance à la bonne révision. Exemple depuis la racine d’Aincrad pour installer une copie de travail séparée. Choisir un chemin neuf pour `$kit`.
+
+```powershell
+$ref = Get-Content -Raw -Encoding utf8 outils/atelier3d/revision.json | ConvertFrom-Json
+$kit = Join-Path (Split-Path (Get-Location).Path) ('agent-toolkit-3d-' + $ref.revision.Substring(0,8))
+git clone --no-checkout $ref.depot $kit
+if ($LASTEXITCODE -ne 0) { throw 'Échec du clonage' }
+git -C $kit switch --detach $ref.revision
+if ((git -C $kit rev-parse HEAD) -ne $ref.revision) { throw 'Révision inattendue' }
+$env:AGENT_TOOLKIT = (Resolve-Path $kit).Path
+python -B outils/horunka/ressources.py
+```
+
+Pour une copie déjà présente, seule l’affectation de `AGENT_TOOLKIT` est nécessaire. Le second choix est un fichier local `.git/aincrad-toolkit` en UTF-8 contenant uniquement le chemin absolu du clone. Une configuration absente, périmée ou corrompue arrête le contrôle. Avec un dépôt de travail lié par `git worktree`, employer la variable. Ne jamais embarquer de chemin de poste dans le dépôt ou l’exécutable.
+
+| Lieu | Ce que l’on y change |
+|---|---|
+| Agent Toolkit | Lecture GLB, encodage MultiMesh, contrôle du tampon, captures, chronométrage et tests synthétiques sur données neutres. |
+| [atelier3d](outils/atelier3d) | Révision et empreintes des modules adoptés, liaison Python. |
+| [Profil d’export](outils/horunka/contrat.json), [adaptateur](outils/horunka/comparer.gd), [vues](outils/horunka/vues.json) | Ressources du jeu, conventions des canaux et des placements, correspondance avec le relief, caméra, profils graphiques et délais de stabilisation. |
+| [Atelier d’Aincrad](docs/atelier/README.md#dune-zone-à-la-suivante) | Déclinaison des relevés, du plan et de l’identité visuelle d’une zone. |
+
+La [recette source](https://github.com/goldaj/agent-toolkit/blob/817e076633d78a16231f258a8daaad2108c82e45/tools/game-development/scene-3d/PROVENANCE.md) a précédé le remplacement des outils du dépôt. La [dernière version autonome de la fabrication](https://github.com/goldaj/aincrad/tree/8e47fe2c44cfa9191a89a111fcb4bffc1e43d0a4) conserve le fichier Blender et le profil d’essai du transfert. Pour revenir au témoin, ouvrir ce commit dans une autre copie de travail. Ne pas réinitialiser une zone en cours.
+
+Pour une évolution générique, valider d’abord les tests de l’outil et sa scène de démonstration dans Agent Toolkit. Proposer le nouveau SHA et les empreintes des deux fichiers dans une évolution distincte ici. Refaire un export de référence, comparer les compteurs, les octets des placements et les vues fixes, puis mesurer séparément le coût en mouvement. Une option de jeu ou une pose de caméra reste locale.
+
+## Référence historique du contrôle cartographique
 
 Agent Toolkit, version 0.11.3, révision `07bcfb5b6f937871b8862972cf9b6d7a912b83e9`. Intégration par consultation du catalogue et exécution locale facultative, sans sous-module, téléchargement automatique ni copie de code partagé. Les compétences `research-protocol`, `scientific-validation` et `data-provenance-audit` ont servi à préparer le [contrôle AC-001-001](recherche/AC-001-001/rapport.md).
 
@@ -20,7 +50,7 @@ Agent Toolkit, version 0.11.3, révision `07bcfb5b6f937871b8862972cf9b6d7a912b83
 
 Les conventions du plateau, les plans d’intérieur, le repère des emprises et le dessin des tuiles restent propres au projet. Aucune modification du dépôt partagé, aucune contribution générique à reporter à cette étape. Aucune exécution en intégration continue n’est revendiquée.
 
-## Contrôle complémentaire facultatif
+## Contrôle cartographique complémentaire facultatif
 
 Avec une copie de la révision indiquée dans `$kit`, les dépendances de `requirements-research.txt` disponibles et la sortie du [contrôle local](recherche/AC-001-001/rapport.md) dans `$essai`, depuis la racine d’Aincrad.
 

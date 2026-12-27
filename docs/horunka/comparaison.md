@@ -4,6 +4,8 @@
 
 Le [banc de comparaison](../../outils/horunka/comparer.gd) construit le décor Godot à partir des ressources du projet. Il applique les profils PC du jeu sans lire les réglages du joueur. Les mêmes poses servent aux images puis aux mesures. Le parcours du joueur, les menus, la sauvegarde, le son et la réalité virtuelle se vérifient séparément avec `--controle` sur l’exécutable.
 
+Pour reconstruire les placements Blender, vérifier les ressources, produire des mesures comparables ou préparer le ZIP, configurer la [version 3D d’Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d). Le jeu et les contrôles de l’exécutable sont autonomes.
+
 ## Depuis la racine du dépôt
 
 Installer l’éditeur Godot 4.8 et renseigner le chemin de son exécutable. Python 3.11 suffit au contrôle des ressources. Les textures et les maillages sont déjà versionnés. Un premier import reconstruit uniquement le cache Godot. Employer un nouveau nom de dossier à chaque série pour préserver les témoins.

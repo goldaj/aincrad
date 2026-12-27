@@ -6,8 +6,13 @@ Y haut, Z sud. Chaque ligne suit le tampon MultiMesh, en petits-boutistes de 32 
 
 from array import array
 import json
+from pathlib import Path
 import sys
+
 from maillage import rgb, rotation, V
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from atelier3d.commun import scene_assets  # noqa: E402
 
 
 class Serie:
@@ -25,25 +30,7 @@ class Serie:
         # Les colonnes a, b, c incluent la dimension réelle de la pièce.
         x, y, z = (self.axe(v) for v in (a, b, c))
         o = self.centre + self.axe(p)
-        self.valeurs.extend(
-            (
-                x.x,
-                y.x,
-                z.x,
-                o.x,
-                x.y,
-                y.y,
-                z.y,
-                o.y,
-                x.z,
-                y.z,
-                z.z,
-                o.z,
-                *rgb(ton),
-                1.0,
-                *uv,
-            )
-        )
+        self.valeurs.extend(scene_assets.transform_row(o, x, y, z, (*rgb(ton), 1.0), uv))
 
 
 def enregistrer(depot, monde):
@@ -54,9 +41,7 @@ def enregistrer(depot, monde):
             if taille:
                 assert taille % 20 == 0 and serie.valeurs.itemsize == 4
                 lots.append({**serie.info, "debut": f.tell(), "nombre": taille // 20})
-                if sys.byteorder != "little":
-                    serie.valeurs.byteswap()
-                serie.valeurs.tofile(f)
+                f.write(scene_assets.encode_rows(serie.valeurs, 20))
     (monde / "pieces.json").write_text(
         json.dumps(lots, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )

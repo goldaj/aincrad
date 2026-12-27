@@ -4,9 +4,12 @@ from pathlib import Path
 import hashlib
 import json
 import re
-import struct
+import sys
 
 RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / "outils"))
+from atelier3d.commun import scene_assets  # noqa: E402
+
 SOURCES = RACINE / "sources/horunka"
 ART = RACINE / "jeu/art"
 
@@ -41,49 +44,12 @@ def catalogue():
 
 
 def verifier_geometrie(art=ART):
-    """Les prototypes dépendent désormais de plusieurs GLB. Vérifier la jonction hors ligne."""
-    modeles = set()
-    objets = set()
-    faces = 0
-    for lot in ("hameau", "modeles", "horizons", "accessoires"):
-        glb = art / (lot + ".glb")
-        if not glb.with_suffix(".glb.import").is_file():
-            raise FileNotFoundError("Import Godot absent — " + glb.name)
-        with glb.open("rb") as f:
-            magie, edition, taille, n, genre = struct.unpack("<4sIII4s", f.read(20))
-            if (
-                magie != b"glTF"
-                or edition != 2
-                or taille != glb.stat().st_size
-                or n > taille - 20
-                or genre != b"JSON"
-            ):
-                raise ValueError(f"{glb.name} · en-tête ou taille incorrecte")
-            modele = json.loads(f.read(n))
-        for mesh in modele["meshes"]:
-            nom = mesh["name"]
-            if nom in objets:
-                raise ValueError("Objet exporté deux fois — " + nom)
-            objets.add(nom)
-            if nom.startswith("Modele_"):
-                modeles.add(nom.removeprefix("Modele_"))
-            for prim in mesh["primitives"]:
-                if not {"POSITION", "NORMAL", "COLOR_0", "TEXCOORD_0", "TEXCOORD_1"}.issubset(
-                    prim["attributes"]
-                ):
-                    raise ValueError(f"{nom} · perte des coordonnées, de la couleur ou de la normale")
-                faces += modele["accessors"][prim["indices"]]["count"] // 3
-    monde = art.parent / "monde"
-    lots = json.loads((monde / "pieces.json").read_text(encoding="utf-8"))
-    fin = 0
-    for item in lots:
-        if item["modele"] not in modeles or item["debut"] != fin or item["nombre"] <= 0:
-            raise ValueError(f"{item['lieu']} · vérifier les placements de {item['modele']}")
-        fin += item["nombre"] * 80
-    if not fin or fin != (monde / "pieces.bin").stat().st_size:
-        raise ValueError("La taille du tampon de pièces ne correspond pas au catalogue.")
-    print(f"{len(objets)} maillages · {faces} triangles de base · {fin // 80} pièces placées.")
-    return len(objets), faces, fin // 80
+    """Le profil précise les groupes Blender, les canaux et le format du jeu."""
+    contrat = json.loads(Path(__file__).with_name("contrat.json").read_text(encoding="utf-8"))
+    resultat = scene_assets.audit(art.parent, contrat)
+    nombre, faces, pieces = (resultat[k] for k in ("meshes", "triangles", "instances"))
+    print(f"{nombre} maillages · {faces} triangles de base · {pieces} pièces placées.")
+    return nombre, faces, pieces
 
 
 def verifier():

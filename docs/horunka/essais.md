@@ -28,6 +28,8 @@ Les journaux, réglages et captures personnels restent hors Git. Les figures du 
 
 ## Reproduire les essais
 
+Pour reconstruire les placements Blender, vérifier les ressources, produire des mesures comparables ou préparer le ZIP, configurer la [version 3D d’Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d). Le jeu et les contrôles de l’exécutable sont autonomes.
+
 L’[éditeur Godot 4.8](https://godotengine.org/download/archive/) et son modèle Windows x86_64 de même version permettent de reconstruire. Le projet contient déjà les modèles et les données de l'atlas. Blender est nécessaire pour changer leur géométrie, voir la [procédure](fabrication.md). Utiliser un dossier de sortie neuf. L’outil de diffusion demande Python 3.11 ou plus récent.
 
 ```powershell
