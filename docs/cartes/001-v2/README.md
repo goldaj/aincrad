@@ -15,6 +15,7 @@ Sur GitHub, téléchargez l’archive, extrayez **`Aincrad-01.html`** puis ouvre
 - **Relief**. La grille de 10 m et les courbes de niveau montrent les dénivelés proposés. La mesure à la règle est une longueur à plat.
 - **Confiance**. Deux vues évaluent les appuis du placement et du détail. Elles décrivent la documentation du dessin au voisinage d’un repère.
 - **Plans**. Les 16 planches explicatives s’agrandissent et s’enregistrent en SVG. Ouvrez directement les coupes d’Horunka, de Medai, de la Cité et des vingt niveaux de la tour. On peut masquer le trajet et regarder les ramifications.
+- Dans **Plans**, accédez aussi à [Horunka en 3D et à la tour éclatée](../../atelier/README.md). Les fiches du village ouvrent directement les bâtiments associés. Dans la tour, chaque niveau donne accès à sa position dans la pile. **Retour carte** conserve le cadrage de départ. La maquette GLB et les vingt SVG s’exportent hors connexion.
 - **Sources**. Les 122 repères donnent accès aux passages et motifs retenus. Les 32 peintures du bouton **Décors** interprètent ces lieux selon les couleurs et les lumières de la série de 2012.
 
 | Raccourci | Action |

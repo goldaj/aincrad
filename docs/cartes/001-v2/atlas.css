@@ -2310,3 +2310,34 @@ body.large #map {
     height: min(9.3vh, 32px);
   }
 }
+
+/* Planches autonomes visibles à la demande, sans perdre la vue du plateau. */
+#atelier {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  inset: 0;
+  margin: 0;
+  border-radius: 0;
+  background: var(--nav);
+}
+#atelier iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.workshop .btn {
+  background: #e4efe8;
+  color: #0a5957;
+  border-color: #a9c5b9;
+}
+.workshop .btn:hover {
+  color: white;
+  background: #12675e;
+}
+.actions + .actions.workshop {
+  margin-top: -6px;
+}

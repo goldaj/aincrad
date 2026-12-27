@@ -32,11 +32,24 @@ def arguments():
     eclate = sub.add_parser("eclate", help="assembler une vue éclatée interactive hors connexion")
     eclate.add_argument("--serie", required=True, help="nom de série dans atelier.json, p. ex. tour")
     eclate.add_argument("--sortie", type=Path, required=True, help="fichier HTML de destination")
+    volume = sub.add_parser("maquette", help="passer d’une zone métrique au format glTF 2.0 binaire")
+    volume.add_argument(
+        "--zone", type=Path, required=True, help="fichier JSON exporté par le lecteur ou l’outil"
+    )
+    volume.add_argument(
+        "--profil", help="profil de quartier, p. ex. horunka. Sinon, sol et emprises seules"
+    )
+    volume.add_argument("--sortie", type=Path, required=True, help="fichier GLB de destination")
+    volume.add_argument("--vue", type=Path, help="vue HTML autonome facultative")
     return main, main.parse_args()
 
 
 def executer(args):
     p = Plateau(args.carte)
+    if args.action == "maquette":
+        from atelier.maquette import produire
+
+        return produire(p, args.zone, args.profil, args.sortie, args.vue)
     if args.action == "eclate":
         from atelier.eclate import produire
 
@@ -56,9 +69,12 @@ def executer(args):
         return
     zone = p.extraire(cadre)
     ecrire_json(args.sortie, zone)
-    print(
-        f"{args.sortie} · {cadre.cote} m · {len(zone['objets'])} emprises · {len(zone['reperes'])} repères"
-    )
+
+    def nombre(cle, nom):
+        n = len(zone[cle])
+        return f"{n} {nom}{'s' if n != 1 else ''}"
+
+    print(f"{args.sortie} · {cadre.cote} m · {nombre('objets', 'emprise')} · {nombre('reperes', 'repère')}")
 
 
 if __name__ == "__main__":

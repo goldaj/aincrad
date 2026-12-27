@@ -40,6 +40,7 @@
   const tag = (g) => `<i class="sig ${g}"></i>`;
   const btn = (a, t, i = "", v = "", c = "") =>
     `<button class="btn ${c}" data-act="${a}" data-id="${esc(v)}">${i ? icon(i) : ""}${esc(t)}</button>`;
+  const atelier = window.atelierAincrad(btn);
   const go = (id, label, clas = "primary", ico = "aim") => btn("go", label, ico, id, clas);
   const ext = (url, t) =>
     `<a href="${esc(url.startsWith("https://") ? url : book + url)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`;
@@ -100,7 +101,7 @@
       box.hidden = true;
     }, 3100);
   }
-  const inDialog = () => dom.dialog.open || dom.light.open;
+  const inDialog = () => dom.dialog.open || dom.light.open || atelier.actif();
   const releves = relever(A, s, { num, xy, btn, icon, esc, tag, alt: RELIEF.alt, visible: (q) => visible(q) });
   const map = creerCarte(A, state, {
     releves,
@@ -306,6 +307,7 @@
  ${s.clicked ? selectPointText() + scores(L.plateau) + '<p class="note">Le dessin comble ici un espace sans localisation plus précise. Aucune adresse de l’œuvre ne peut être déduite du clic.</p>' : ""}
  <p class="lead">Depuis la Cité du Départ, trois voies montent vers les moulins de Tolbana. Au-delà du bois, la tour rejoint la dalle supérieure.</p>
  <div class="actions">${go("place", "Place d’arrivée", "primary", "pin")}${btn("plans", "Plans et coupes", "plans")}</div>
+ ${atelier.menu()}
  ${rule("Provenance des repères")}
  <div class="intro-key">
  ${[
@@ -362,6 +364,7 @@
     return `${site}${cover(a.vue, title)}
  <div class="body">
  ${coupes.sites[a.id] ? '<div class="actions">' + btn("inner", a.id === "tour" ? "Explorer les 20 niveaux" : "Explorer le plan intérieur", "level", coupes.sites[a.id], "primary wide") + "</div>" : ""}
+ ${atelier.profil(a.id)}
  ${a.fait ? eye("o", a.genre === "o" ? qualite(a) : "Ce que disent les œuvres", `<p>${esc(a.fait)}</p>${sources(refs)}`) : ""}
  ${a.lecture ? eye("f", "Apport de fans", `<p>${esc(a.lecture)}</p><div class="pills">${a.fans.map((k) => refBtn(k, k + " · " + A.fans[k].support, "f")).join("")}</div>`) : ""}
  ${eye("x", "Interprétation du projet", `<p>${esc(a.choix)}</p>${!a.fait && refs.length ? sources(refs) : ""}`)}
@@ -539,6 +542,7 @@
  <div class="steps-nav">${step(q.prev, "← Descendre")}${step(q.next, "Monter →")}</div></div>`
      : ""
  }
+ ${tower ? atelier.niveau(q.key) : ""}
  ${chosen ? `<div class="callout"><h3>${tag(chosen.genre)} ${esc(chosen.name)}</h3><p>${esc(chosen.txt)}</p><p class="note">${xy(...chosen.point)} · z ${num(z, 2)} m</p></div>` : ""}
  <div class="actions">${btn("fitinner", "Vue entière", "aim")}${btn("trace", s.trace ? "Masquer le trajet" : "Voir le trajet", "route")}</div>
  ${chosen ? "" : eye("o", "Appui des œuvres", "<p>" + esc(q.appui) + "</p>" + sources(q.sources))}
@@ -862,7 +866,8 @@
   }
   const planKeys = Object.keys(PLANS);
   function allPlans() {
-    return `<p class="lead">Explorer les plans intérieurs</p>${innerMenu()}
+    return `<p class="lead">Études de volumes</p>${atelier.menu()}
+ <p class="lead">Explorer les plans intérieurs</p>${innerMenu()}
  <p class="lead">Lire les volumes et les enchaînements</p>
  <p class="note">Sélectionnez un dessin pour l’agrandir et remonter au passage. Les détails dorés suggèrent une manière de construire les raccords.</p>
  <div class="grid">${planKeys.map((k, i) => `<button data-act="plan" data-id="${k}"><span class="plan-tile">${schema(k, true)}</span><b>${String(i + 1).padStart(2, "0")} · ${esc(PLANS[k].nom)}</b><span class="sub">${esc(PLANS[k].title)}</span></button>`).join("")}</div>`;
@@ -1011,6 +1016,7 @@
     map.resize();
   }
   const actions = {
+    atelier: atelier.ouvrir,
     survey: toggleSurvey,
     object: (k) => {
       let item = releves.at(k);
@@ -1214,7 +1220,7 @@
     }
   });
   document.addEventListener("keydown", (e) => {
-    if (e.isComposing || e.altKey) return;
+    if (e.isComposing || e.altKey || atelier.actif()) return;
     const k = e.key.toLowerCase(),
       search = k === "k" && (e.ctrlKey || e.metaKey);
     if (!search && (e.ctrlKey || e.metaKey)) return;

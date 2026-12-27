@@ -2,6 +2,22 @@
 
 [Atlas du premier plateau](../cartes/001-v2/README.md) · [Commandes de l’atelier](../../outils/README.md) · [Contrôle du transfert](../../recherche/AC-001-001/rapport.md)
 
+Dans le [lecteur à télécharger](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip), ouvrez **Plans** puis **Horunka en 3D** ou **Tour éclatée**. Le ZIP contient un seul fichier HTML à extraire. Ces deux études, leurs sources et les téléchargements fonctionnent hors ligne. **Retour carte** retrouve la fiche et le cadrage de départ. Sur un niveau intérieur, le bouton d’éclaté ouvre ce niveau.
+
+## Horunka en 3D
+
+[**Ouvrir la maquette dans la copie locale**](001/horunka.html) · [Télécharger le GLB](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/atelier/001/horunka.glb) · [Relevé de départ](001/horunka.json) · [Profil du quartier](../cartes/001-v2/fabrication/quartiers/horunka.json)
+
+[![Les dix bâtiments entre la forêt, la porte du nord, le verger, les champs et les pâturages](001/horunka.jpg)](001/horunka.html)
+
+Cliquez sur un toit ou sur le plan de droite pour cadrer une façade. Essayez le restaurant aux auvents rayés, puis la boutique d’armes. Les flèches passent d’un bâtiment à l’autre. Faites glisser la scène pour tourner, maintenez **Maj** pour déplacer le point de vue et utilisez la molette ou deux doigts pour zoomer. **Dessus** remet le nord en haut. **Tout voir** montre la découpe complète de 250 × 250 m.
+
+Le bouton **Sources et mesures** sépare le motif littéraire de son dessin. Le récit *Le Premier Jour* sert au décompte des dix bâtiments. L’emplacement précis, les volumes, les ouvertures et les matières sont des choix du projet. Les 79 arbres de la maquette correspondent aux couronnes repérées individuellement dans le carré. La forêt d’arrière-plan relève d’une couche distincte.
+
+La visionneuse utilise WebGL 2. Le plan, les fiches et le fichier GLB restent accessibles sans accélération 3D. Le fichier est en mètres, X vers l’est, Y vers le haut et Z vers le sud. Son origine horizontale se trouve à (−2 834, 218) sur la carte. La valeur de Y garde l’altitude du plateau. Les hauteurs des toits affichées sur les fiches sont mesurées depuis le sol du bâtiment.
+
+C’est une maquette extérieure pour juger des proportions et de la circulation. Les façades ne s’ouvrent pas. Les huit axes passent le [contrôle en plan](../cartes/001-v2/fabrication/README.md#quartier-partagé-entre-le-dessin-et-la-maquette). Les intérieurs, la marche d’un joueur, les collisions physiques, l’ambiance sonore, le rendu définitif et le confort au casque restent à travailler.
+
 ## Tour du labyrinthe
 
 [**Ouvrir la vue éclatée dans la copie locale**](001/tour.html) · [Aperçu en pleine taille](001/tour.jpg) · [Plans de départ](../cartes/001-v2/donnees/interieurs.json)

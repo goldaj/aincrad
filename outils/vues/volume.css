@@ -1,0 +1,270 @@
+main {
+  grid-template-columns: minmax(0, 1.78fr) minmax(402px, 1fr);
+}
+.dessin {
+  overflow: hidden;
+}
+.dessin canvas {
+  touch-action: none;
+}
+.haut {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  position: absolute;
+  inset: 23px 24px auto;
+}
+.modes {
+  pointer-events: all;
+  margin: 0;
+  box-shadow: 0 2px 6px #0f26362e;
+}
+.rose {
+  background: #0b2433df;
+  border: 1px solid #c8d6ca7a;
+  box-shadow: 0 1px 5px #0d25364a;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.console {
+  margin: 0;
+  padding: 16px clamp(22px, 2.4vw, 40px);
+  background: #102838;
+}
+#feuillage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0;
+  cursor: pointer;
+  min-width: auto;
+}
+#arbres {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--or);
+  cursor: pointer;
+}
+.loupe {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: grid;
+  gap: 4px;
+}
+.loupe .carre {
+  border: 1px solid #87999d8f;
+  background: #0d2433ec;
+  color: #ffefcd;
+  box-shadow: 0 1px 6px #13263728;
+  font-size: 21px;
+}
+.echelle {
+  position: absolute;
+  background: #0a2335cb;
+  color: #fcf4db;
+  left: 22px;
+  bottom: 21px;
+  pointer-events: none;
+  font: 12px var(--mono);
+  padding: 7px 10px 9px;
+  border-radius: 3px;
+  text-align: center;
+  min-width: 50px;
+}
+.echelle i {
+  display: block;
+  border: 2px solid #ebe8d3;
+  border-top: none;
+  height: 6px;
+  margin-top: 3px;
+}
+#annotation {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  line-height: 1.2;
+  background: #112a38ef;
+  border: 1px solid #f4d595;
+  color: #fff4db;
+  font: 600 13px/1.35 var(--sans);
+  border-radius: 5px;
+  padding: 7px 11px;
+  white-space: nowrap;
+  box-shadow: 0 3px 14px #0f25362e;
+}
+#annotation:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--or);
+}
+.sansgl {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 40%;
+  text-align: center;
+  line-height: 1.6;
+  color: #ffebbe;
+}
+.papier {
+  --pad: clamp(20px, 2.2vw, 40px);
+}
+h1 {
+  font-size: clamp(26px, 2.05vw, 38px);
+  text-wrap: balance;
+}
+nav .carre {
+  width: 35px;
+  height: 35px;
+  font-size: 17px;
+}
+.mesures b {
+  font-size: clamp(16px, 1.18vw, 22px);
+}
+#plan {
+  margin: 15px 0 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ebece2, #f3f1e7);
+  border: 1px solid var(--bords);
+  border-radius: 5px;
+  padding: 4px;
+}
+#plan svg {
+  display: block;
+  height: clamp(265px, 40vh, 500px);
+  max-height: calc(min(35.9vw, 824px) - 2 * var(--pad));
+  max-width: 100%;
+  overflow: visible;
+}
+#plan [data-pick] {
+  cursor: pointer;
+}
+#plan [data-pick]:hover rect,
+#plan [data-pick]:focus rect {
+  fill: #de8235;
+  stroke: #883d24;
+  stroke-width: 1.4px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.select label {
+  font-size: 13px;
+  font-weight: 600;
+}
+select {
+  border: 1px solid #bec9c3;
+  border-radius: 4px;
+  background: #fffef6;
+  padding: 8px 12px;
+  color: #0b343f;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  font: 14px var(--sans);
+  cursor: pointer;
+}
+#description p {
+  line-height: 1.47;
+  font-size: 14px;
+  margin: 12px 0;
+  color: #364f58;
+}
+#description b {
+  font-weight: 600;
+  color: var(--eau);
+}
+#description .mesure {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  font: 12px/1.45 var(--mono);
+  color: #516a72;
+}
+@media (min-width: 861px) and (max-height: 810px) {
+  #plan {
+    margin: 11px 0 9px;
+  }
+  #plan svg {
+    height: clamp(220px, calc(100vh - 465px), 334px);
+  }
+  .console {
+    padding-block: 10px;
+  }
+  #description p {
+    font-size: 13px;
+    margin: 8px 0;
+  }
+}
+@media (max-width: 860px) {
+  .scene {
+    height: clamp(456px, 61dvh, 670px);
+  }
+  #plan svg {
+    height: clamp(280px, 81vw, 500px);
+    max-height: none;
+  }
+}
+@media (max-width: 560px) {
+  .haut {
+    inset: 12px 12px auto;
+  }
+  .loupe {
+    right: 12px;
+    bottom: 14px;
+  }
+  .loupe .carre {
+    width: 34px;
+    height: 34px;
+  }
+  .rose {
+    width: 44px;
+    height: 44px;
+  }
+  .rose svg {
+    width: 42px;
+    height: 42px;
+  }
+  .echelle {
+    left: 12px;
+    bottom: 14px;
+    font-size: 11px;
+  }
+  .console {
+    padding: 10px 14px;
+  }
+  .curseurs {
+    gap: 15px;
+  }
+  #feuillage {
+    font-size: 11px;
+  }
+  .papier {
+    --pad: 16px;
+  }
+  #annotation {
+    font-size: 11px;
+  }
+  #description p {
+    font-size: 13px;
+  }
+  #description .mesure {
+    font-size: 11px;
+  }
+  .mesures b {
+    font-size: 15px;
+  }
+}

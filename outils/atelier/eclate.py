@@ -18,7 +18,7 @@ def autonome(modele, donnees, sortie):
 
     marqueurs = {
         "@STYLE@": source("base.css") + "\n" + source(modele + ".css"),
-        "@LOGIQUE@": source(modele + ".js"),
+        "@LOGIQUE@": source("integration.js") + "\n" + source(modele + ".js"),
         "@DONNEES@": json.dumps(donnees, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         .replace("<", "\\u003c")
         .replace(">", "\\u003e")

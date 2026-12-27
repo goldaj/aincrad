@@ -1,12 +1,14 @@
 # Aincrad · Atlas documentaire des 100 étages
 
-**Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
+**Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 
-**[Atelier des cartes et volumes](docs/atelier/README.md)** · [Vue éclatée de la tour](docs/atelier/001/tour.jpg) · [Outils de fabrication](outils/README.md) · [Contrôle du transfert de la carte](recherche/AC-001-001/rapport.md)
+**[Atelier des cartes et volumes](docs/atelier/README.md)** · [Horunka en 3D](docs/atelier/001/horunka.jpg) · [Maquette GLB](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/atelier/001/horunka.glb) · [Vue éclatée de la tour](docs/atelier/001/tour.jpg) · [Outils de fabrication](outils/README.md) · [Contrôle du transfert de la carte](recherche/AC-001-001/rapport.md)
+
+Dans le lecteur, ouvrez **Plans** pour faire pivoter le village d’Horunka ou déployer les vingt niveaux de la tour. Depuis la fiche du restaurant, **Voir le bâtiment en 3D** cadre directement sa façade. Ces études, le modèle à télécharger et les plans vectoriels sont inclus dans le ZIP.
 
 [Bilan et priorités par étage](docs/bilan.md)　·　[Les cent étages](#les-cent-étages)　·　[Les lieux en japonais et leurs variantes](docs/lieux.md)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Dimensions](docs/cartes/echelles.md)　·　[Mesures par étage](docs/cartes/cotes.md)　·　[Les cartes](docs/cartes/README.md)　·　[Plans orientés](docs/cartes/positions.md)　·　[Cartes de fans](docs/cartes/lecteurs.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 

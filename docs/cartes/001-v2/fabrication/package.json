@@ -6,11 +6,15 @@
   "scripts": {
     "dessiner": "node --expose-gc rendu.cjs && node publier.cjs",
     "preparer": "node interieurs.cjs && node relief.cjs && python catalogue.py",
+    "tour": "python -B ../../../../outils/aincrad.py eclate --serie tour --sortie ../../../atelier/001/tour.html",
+    "horunka": "python -B ../../../../outils/aincrad.py extraire --lieu horunka --cote 250 --sortie ../../../atelier/001/horunka.json && python -B ../../../../outils/aincrad.py maquette --zone ../../../atelier/001/horunka.json --profil horunka --sortie ../../../atelier/001/horunka.glb --vue ../../../atelier/001/horunka.html",
+    "atelier": "npm run tour && npm run horunka",
+    "essai-atelier": "python -B -m unittest discover -s ../../../../outils/tests && node ../../../../outils/tests/vues.cjs",
     "autonome": "node autonome.cjs && python archive.py",
     "profils": "node navigation.cjs --export",
     "navigation": "node navigation.cjs",
     "test": "node verifier.cjs",
-    "recette": "npm test && python archive.py --verifier && node vegetation-test.cjs && node navigation.cjs --autonome"
+    "recette": "npm test && python archive.py --verifier && node vegetation-test.cjs && node navigation.cjs --autonome && npm run essai-atelier"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",

@@ -1,6 +1,6 @@
 # Atelier d’Aincrad
 
-Utiliser Python 3.10 ou plus récent depuis la racine du dépôt. Les commandes de travail n’installent rien. Seul le contrôle croisé du lecteur appelle aussi Node 24. Les exemples ci-dessous utilisent PowerShell. Le répertoire de travail peut être hors du dépôt.
+Utiliser Python 3.10 ou plus récent depuis la racine du dépôt. Les commandes de travail n’installent rien. Le contrôle croisé et les tests de l’interface utilisent aussi Node 24. Les exemples ci-dessous utilisent PowerShell. Le répertoire de travail peut être hors du dépôt.
 
 ```powershell
 $travail = 'D:\Codex\tmp\aincrad-atelier'
@@ -23,14 +23,31 @@ Le dossier [001-v2](../docs/cartes/001-v2/README.md) est utilisé par défaut. P
 
 Les unités sont les mètres. X augmente vers l’est, Y vers le sud et Z vers le haut. La rotation en plan augmente dans le sens horaire depuis l’est. La position et le volume d’une maison restent des propositions, même quand les romans attestent sa présence. [Sens des repères et des codes de sources](../docs/cartes/001-v2/donnees/README.md).
 
+## Construire une maquette
+
+```powershell
+python -B outils/aincrad.py maquette --zone "$travail\horunka.json" --profil horunka --sortie "$travail\horunka.glb" --vue "$travail\horunka.html"
+python -B outils/aincrad.py maquette --zone "$travail\bord.json" --sortie "$travail\bord.glb" --vue "$travail\bord.html"
+```
+
+Le premier exemple reconstitue [Horunka](../docs/atelier/README.md#horunka-en-3d). Pour l’alimenter depuis la carte, ouvrir la fiche **Horunka**, appuyer sur **B**, choisir **250 m**, puis exporter le carré en laissant les trois origines visibles. La fiche du restaurant centre le carré sur une autre adresse. Le profil de village demande le centre d’Horunka. Le second exemple donne un terrain sans profil, découpé au bord du plateau. Les emprises restent de simples surfaces posées à 8,2 cm du sol pour les rendre lisibles.
+
+- Le [générateur](atelier/maquette.py) relit les objets, l’édition, le cadre, le terrain et les repères du relevé. Une géométrie périmée interrompt la construction. Le GLB utilise l’écriture numérique de l’atelier après cette comparaison. Son attribut `zone_sha256` identifie la zone normalisée. Les repères masqués restent exclus.
+- Chaque [profil de quartier](../docs/cartes/001-v2/fabrication/quartiers/) décrit des choix propres au dessin. Pour chaque bâtiment, le type, le centre, les dimensions et l’angle doivent identifier une seule ligne du registre. Le profil fournit les choix d’élévation. Tester les débords d’architecture avec les [voies](atelier/voies.py).
+- Le fichier `.glb` est un glTF 2.0 binaire. Les coordonnées sont en mètres. Pour un point `(X,Y,Z)` du volume après transformation du nœud, la carte donne `(centre.x + X, centre.y + Z, Y)`. La rotation horaire en plan correspond à une rotation autour de l’axe −Y. Les teintes sont dans `COLOR_0`. Le bloc `scenes[0].extras` de format `aincrad.volume/1` fournit le cadre, les sources et les contrôles. `nodes[i].extras.emprise` rattache le volume à son identifiant de dessin quand il existe.
+- Le HTML facultatif lit directement le GLB qu’il contient. L’adresse `#E22379` ouvre le restaurant de cette édition. La reprise d’un GLB arbitraire, la navigation physique et les essais de casque sortent du périmètre de la visionneuse.
+
 ## Contrôler une modification
 
 ```powershell
 python -B -m unittest discover -s outils/tests -v
 python -B outils/audit/zones.py --sortie "$travail\comparaison"
+python -B outils/audit/maquettes.py
 ```
 
 La seconde commande exécute le lecteur de l’édition locale, sur une copie de confiance. Elle écrit deux tableaux des emprises et un bilan JSON. Le code de retour est non nul en cas d’écart. [Protocole AC-001-001](../recherche/AC-001-001/protocole.md) pour l’étude sur version gelée.
+
+La troisième commande exerce les exports sans profil sur les trois tailles des 122 repères et sur 48 portions du pourtour. Elle vérifie les limites, le sens des faces et la présence de chaque emprise, puis sérialise chaque scène en mémoire. Les 414 essais ont produit 1 439 061 triangles et 22 917 occurrences d’emprises, recouvrements compris. Ce contrôle ne juge ni l’architecture ni la fidélité aux œuvres.
 
 ## Assembler une vue éclatée
 
@@ -40,4 +57,4 @@ python -B outils/aincrad.py eclate --serie tour --sortie "$travail\tour.html"
 
 Le descripteur de la carte fixe la liste ordonnée des clés d’intérieur et le diamètre. [Le générateur](atelier/eclate.py) vérifie que les entrées sont à jour dans la carte, que les axes coïncident et que chaque escalier rejoint le plan suivant. La page obtenue contient les tracés, mesures et renvois nécessaires, le dessin et la navigation. Pour reconstruire la [planche publiée](../docs/atelier/README.md), utiliser `docs/atelier/001/tour.html` en sortie.
 
-Les modèles HTML, CSS et JavaScript sont dans [vues](vues/). Les visuels publiés se testent avec `node outils/tests/vues.cjs` après l’[installation de la carte](../docs/cartes/001-v2/fabrication/README.md#préparer-lenvironnement). L’option `--vues` régénère leurs aperçus. Les tests utilisent un Chromium séparé hors connexion. Ils vérifient les vingt téléchargements SVG, les commandes, la rotation, les zooms, les appuis et six formats d’écran. L’usage tactile sur téléphone physique reste à essayer.
+Les modèles HTML, CSS et JavaScript sont dans [vues](vues/). Les visuels publiés se testent avec `node outils/tests/vues.cjs` après l’[installation de la carte](../docs/cartes/001-v2/fabrication/README.md#préparer-lenvironnement). L’option `--vues` régénère leurs aperçus. Les tests utilisent un Chromium séparé hors connexion. Ils vérifient les vingt téléchargements SVG, la sélection 3D, le téléchargement GLB, les commandes, la rotation, les zooms, les appuis et six formats d’écran. Ils vérifient aussi le fonctionnement dégradé sans WebGL 2, l’export JSON depuis la fiche d’Horunka et les allers-retours entre chaque édition et les deux études. L’usage tactile sur téléphone physique reste à essayer.

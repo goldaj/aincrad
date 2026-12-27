@@ -17,6 +17,7 @@ Lire [les consignes du projet](../../../AGENTS.md) et [le journal](../../../docs
 $travail = 'D:\Codex\tmp\aincrad-atelier'
 python -B outils/aincrad.py eclate --serie tour --sortie "$travail\tour.html"
 python -B outils/aincrad.py extraire --lieu horunka --cote 250 --sortie "$travail\horunka.json"
+python -B outils/aincrad.py maquette --zone "$travail\horunka.json" --profil horunka --sortie "$travail\horunka.glb" --vue "$travail\horunka.html"
 ```
 
 ## Préparer une zone
@@ -24,6 +25,10 @@ python -B outils/aincrad.py extraire --lieu horunka --cote 250 --sortie "$travai
 Relever le lieu, l’édition et le commit. Dans le plan, x va vers l’est, y vers le sud et z vers le haut, en mètres. Recentrer toute maquette sur le cadre en conservant la transformation inverse. Avec l’axe vertical Y, utiliser les composantes locales (est, haut, sud). Vérifier sur deux repères asymétriques la rotation, l’échelle et le sens des faces.
 
 Distinguer le sol, une couronne, un tablier, un toit et une enveloppe de bâtiment. Ne déduire ni hauteur de mur, ni élévation de pont, ni rayon de collision d’une simple empreinte. Décrire toute convention de volume ajoutée. Utiliser les faits retenus par la carte et le vocabulaire de l’animé de 2012. Garder les options écartées dans les archives.
+
+Pour un autre cadre, omettre `--profil` pour produire le sol et les emprises projetées. Pour y dresser des bâtiments, employer un [profil partagé](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json) repris par le dessin et la maquette. Comparer les centres, angles et dimensions des empreintes. Garder les tracés locaux dans le profil et les prolongements dans les tracés du plateau. Après retouche des accès, contrôler aussi les débords des perrons, auvents et troncs.
+
+Dans le dossier de fabrication, `npm run atelier` renouvelle les deux études de cette édition. Refaire la copie autonome après les études, puis exercer les allers-retours entre fiche, plan et volume. Le [contrôle de tous les secteurs](../../../outils/audit/maquettes.py) se lance depuis la racine avec `python -B outils/audit/maquettes.py`.
 
 ## Vérifier et transmettre
 

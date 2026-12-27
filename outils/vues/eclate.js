@@ -28,7 +28,7 @@
     dy = 0,
     angle = 35,
     separation = 90;
-  const hash = () => niveaux.findIndex((p) => p.key === location.hash.slice(1));
+  const hash = () => niveaux.findIndex((p) => p.key === cibleInitiale());
   const actif = () => niveaux[index];
   const label = (q) => "Niveau " + indice(q.level);
   $("titre").textContent = A.titre;
@@ -38,6 +38,7 @@
   $("nombre").textContent = n;
   $("interieur").textContent = "Plateau " + indice(A.etage) + "  /  Plan intérieur";
   function lien(q) {
+    if (dansAtlas) return;
     const local = /\/docs\/atelier\/[^/]+\/[^/]+\.html$/i.test(location.pathname);
     $("carte").textContent = local ? "Plan dans l’atlas ↗" : "Registre des plans ↗";
     $("carte").href = local
@@ -525,7 +526,7 @@
   function choisir(i, ecrire = true) {
     index = limite(i, 0, n - 1);
     const q = actif();
-    if (ecrire && location.hash !== "#" + q.key) {
+    if (!dansAtlas && ecrire && location.hash !== "#" + q.key) {
       try {
         history.replaceState(null, "", "#" + q.key);
       } catch {

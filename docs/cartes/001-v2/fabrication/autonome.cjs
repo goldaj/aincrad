@@ -53,9 +53,14 @@ async function main() {
     /<link\s+rel="stylesheet"\s+href="atlas.css"\s*\/?>/,
     () => "<style>\n" + txt("atlas.css") + "\n</style>",
   );
+  // Les deux maquettes sont de véritables documents HTML, injectés seulement à l’ouverture.
+  const atelier = Object.fromEntries(
+    ["tour", "horunka"].map((k) => [k, txt("../../atelier/001/" + k + ".html")]),
+  );
+  const vues = JSON.stringify(atelier).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e");
   let first = true;
   html = html.replace(/<script\s+src="([^"]+)"><\/script>/g, (_, n) => {
-    let pre = first ? "window.COMPACT=" + JSON.stringify(data) + ";\n" : "";
+    let pre = first ? "window.ETUDES_VOLUME=" + vues + ";\nwindow.COMPACT=" + JSON.stringify(data) + ";\n" : "";
     first = false;
     return "<script>\n" + pre + txt(n).replaceAll("</script", "<\\/script") + "\n</script>";
   });
