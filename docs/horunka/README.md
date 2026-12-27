@@ -23,6 +23,8 @@ Les cinq qualités proposent des réglages de départ. Le menu permet ensuite de
 | Élevé | 1 140 m | 100 % | MSAA 4× |
 | Ultra | 1 800 m | 120 % | MSAA 4× |
 
+**En 0.2.0**, Ultra étend la visibilité à 1 800 m. Les objets passent encore à des modèles simplifiés à distance. Le [profil Max et le curseur de plein détail](../atelier/portees-de-rendu.md) sont prévus pour une version ultérieure.
+
 En Économie, Léger et Équilibré, le jeu calcule une échelle en fonction de la taille de la fenêtre. Elle est plafonnée respectivement à 70, 90 et 100 %. Elle ne varie pas en fonction des images par seconde. Déplacer le curseur désactive ce calcul. Les profils Élevé et Ultra démarrent à leur échelle fixe, quelle que soit la machine. Les modifications graphiques prennent effet ensemble en validant les réglages. Après une fermeture anormale sous forte charge, la visite peut reprendre en Équilibré. [Détails et limites](essais.md).
 
 **Pour comparer deux cartes graphiques**, lancer `Horunka-Mesure-Equilibre.cmd` sur chaque ordinateur, puis `Horunka-Mesure-Ultra.cmd` sur celui destiné à l’Ultra. Le test mesure la marche sur la place, à la treille, en sous-bois et près des racines. Il ouvre un rapport local et conserve les préférences de la visite. [Lire le résultat](comparaison.md#comparer-deux-pc-depuis-la-distribution).

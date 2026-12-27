@@ -26,7 +26,9 @@ Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé,
 | **4. Accomplir le premier voyage** | Horunka → champs → forêt → prairie de l’ouest → porte nord-ouest de la Cité, soit **2,52 km sur le plan**. Détailler les abords autant que l’axe principal. | Faire le voyage en sens inverse, sans saut de scène. Juger le moment où le rempart devient lisible puis celui où l’on retrouve l’entrée du bois au retour. Le seuil suffit pour cette étape. |
 | **5. Étendre la finition** | Parcourir les zones suivantes dans [l’ordre de travail](#ordre-de-travail-sur-le-plateau). Remplacer chaque forme provisoire localement. Garder les représentations lointaines qui correspondent au volume fini. | Vérifier les deux côtés de chaque limite et les vues depuis les lieux précédents. Terminer par les espaces entre les grands itinéraires et les détours jusqu’au rebord. |
 
-Le disque de 10 km de diamètre représente environ 78,5 km² en projection. La vue générale peut couvrir ce disque alors que seule une partie se parcourt à pied. Le moteur garde le détail près du visiteur, les silhouettes utiles à l’horizon et les autres étages hors chargement. La cible reste la visite **solo des extérieurs**, sans personnages, monstres, quêtes ni multijoueur.
+Le disque de 10 km de diamètre représente environ 78,5 km² en projection. La vue générale peut couvrir ce disque alors que seule une partie se parcourt à pied. Les autres étages restent hors chargement. La cible reste la visite **solo des extérieurs**, sans personnages, monstres, quêtes ni multijoueur.
+
+**[Distance de visibilité, plein détail et profil Max](portees-de-rendu.md).** Dès le premier raccord, prévoir deux curseurs indépendants. Le premier va jusqu’à **Sans limite**, le second conserve les transitions du profil ou étend le meilleur rendu des objets **jusqu’à l’horizon**. Au-dessus d’Ultra, Max sélectionne les deux extrêmes. Garder les combinaisons manuelles accessibles. Ces options sont prévues pour la suite.
 
 ## Premier raccord au sud
 
@@ -140,7 +142,7 @@ Avant de produire en série, décrire ce que le visiteur devrait reconnaître **
 ```markdown
 ### Secteur, voisin et état atteint
 - Révision du plan, sources consultées, apports de lecteurs, hypothèses et limites du cadre
-- Version témoin d’Horunka, profils, poses comparables et qualité recherchée
+- Version témoin d’Horunka, profils, visibilité et plein détail demandés et constatés, poses comparables et qualité recherchée
 - Repères propres au lieu, essais artistiques, répétitions détectées et corrections
 - Accès praticables, limites, objets de bord, itinéraire de retour et réserves
 - Ressources partagées, créations originales, licences, tutoriel et enseignement repris

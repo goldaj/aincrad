@@ -340,6 +340,10 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 > **Utilisateur** — Retient la stratégie recommandée et demande de consigner toutes les étapes pour l’agent suivant. Horunka servira de référence de qualité. Développer progressivement les outils d’industrialisation, conserver l’originalité et l’innovation et éviter la répétition visible des mêmes ressources.
 >
 > **Assistant** — La [feuille de route](../atelier/feuille-de-route-001.md) précise les cinq phases, les dix priorités de finition, les quatre états de production et la méthode de réemploi. La version 0.2.0 fournit un témoin disponible. Le relevé du premier raccord sud a été vérifié sur le plan. Les contrôles en jeu de cette extension restent à faire.
+>
+> **Utilisateur** — Demande de conserver le réglage de visibilité et de le prolonger jusqu’à « Sans limite ». Souhaite une seconde barre pour choisir la distance de plein détail, jusqu’aux objets à l’horizon, et un profil Max au-dessus d’Ultra. Demande si Ultra le fait déjà et tient à pouvoir régler les deux valeurs à la main.
+>
+> **Assistant** — La lecture de la 0.2.0 confirme un horizon de 1 800 m en Ultra et des réductions de détail propres aux familles d’objets. Les [deux curseurs et le profil Max](../atelier/portees-de-rendu.md) sont documentés pour la suite. Aucun changement du rendu pendant cette discussion.
 
 - **Utilisateur** — Faire d’Horunka et de ses abords un premier secteur explorable à l’échelle 1:1, avec l’animé pour référence visuelle. Demande de marche en vue subjective, de caméra libre et d’un mode VR. Pouvoir régler la qualité et l’horizon, suivre les performances et récupérer des journaux détaillés sur ce PC ou un autre.
 - **Assistant** — Choix d’un projet Godot natif pour Windows x64, avec un lancement OpenXR. Conserver le plan et les dix bâtiments du quartier. Aucun casque détecté au début de la séance.

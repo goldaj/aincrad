@@ -29,6 +29,8 @@ Juger en premier la promenade à pied à 1,67 m. Optimiser sans diminuer la qual
 
 Pour [comparer deux PC](../../../docs/horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution), utiliser la même distribution et `--controle --mesure=2` sur les deux postes. Mesurer l’Ultra séparément sur le poste adapté. Garder les rapports de sessions locaux.
 
+Pour les futures extensions, suivre les [deux portées et le profil Max](../../../docs/atelier/portees-de-rendu.md). Contrôler séparément la distance de visibilité et le maintien du plein détail par famille, y compris les effacements des matériaux. Garder Ultra comme témoin. Vérifier les choix manuels après rechargement et comparer Max sur une machine adaptée lorsqu’il sera disponible.
+
 Pour les changements de zone, de plantation, de caméra ou de distance, contrôler les [secteurs](../../../docs/horunka/secteurs.md) avec `--controle --secteurs`. Vérifier la libération au retour, le plan loin du village, les manques sous la caméra et le coût de la traversée. Distinguer les octets des matrices, les mesures du moteur et la mémoire physique. Se limiter à l’exploration solo de l’environnement.
 
 Suivre les [essais du jeu](../../../docs/horunka/essais.md) sur un nouvel export. Distinguer les résultats de l’éditeur, du jeu Windows, de la stéréo simulée et du casque. Préserver la version du joueur. Employer `livrer.py --existant` sur l’export contrôlé. Garder les captures personnelles et journaux locaux hors du dépôt. Documenter les limites observées et publier seulement les ressources de projet dont la diffusion est prévue.
