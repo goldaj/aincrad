@@ -47,8 +47,10 @@ from maillage import (  # noqa: E402
     decoupe,
 )
 from maisons import LANTERNES, maison  # noqa: E402
-from place import bassin, rue, campagne, amenagements  # noqa: E402
+from place import rue, campagne, amenagements  # noqa: E402
+from fontaine import bassin  # noqa: E402
 from vegetation import pepiniere  # noqa: E402
+from balcons import horizons  # noqa: E402
 
 ROOT = ICI.parents[1]
 ART = ROOT / "jeu/art"
@@ -198,9 +200,13 @@ def main():
         i, j = (x + PROFIL["demi"]) / PROFIL["pas"], (z + PROFIL["demi"]) / PROFIL["pas"]
         a, b = int(i), int(j)
         k = b * n + a
+        u, v = i - a, j - b
+        if u + v <= 1.0:
+            return float(sol[k] + (sol[k + 1] - sol[k]) * u + (sol[k + n] - sol[k]) * v)
         return float(
-            (1 - j + b) * ((1 - i + a) * sol[k] + (i - a) * sol[k + 1])
-            + (j - b) * ((1 - i + a) * sol[k + n] + (i - a) * sol[k + n + 1])
+            sol[k + n + 1]
+            + (sol[k + n] - sol[k + n + 1]) * (1 - u)
+            + (sol[k + 1] - sol[k + n + 1]) * (1 - v)
         )
 
     bassin(PROFIL, materiaux)
@@ -208,6 +214,8 @@ def main():
     campagne(PROFIL, materiaux, altitude)
     amenagements(PROFIL, materiaux, altitude)
     pepiniere(materiaux)
+    horizons(materiaux, sol, PROFIL, MONDE)
+    bpy.data.collections["Horizons"].hide_render = True
     bpy.data.collections["Pépinière"].hide_render = True
     for image in bpy.data.images:
         if image.source == "FILE" and image.filepath:

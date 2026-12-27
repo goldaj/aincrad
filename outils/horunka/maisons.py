@@ -24,6 +24,9 @@ from maillage import (
     CHAUX,
     BRANCHE,
     FLEUR,
+    POMMIER,
+    HETRE_VERT,
+    rotation,
     BLANC,
     melange,
 )
@@ -84,13 +87,17 @@ def jardiniere(m, v, p, f, rng):
         m.bloc(p + s * 0.5 * X, (0.076, 0.27, 0.347), FONTE)
     for i in range(5):
         c = p + (i - 2) * 0.253 * X + 0.18 * Y
-        m.boule(
-            c,
-            (0.238, rng.uniform(0.11, 0.185), 0.206),
-            rng.choice(["699336", "8aa847", "477f39"]),
-            n=5,
-            etages=3,
-        )
+        for k in range(5):
+            u, _, z = rotation(k * 2.399 + i)
+            v.panneau(
+                c + u * 0.064 + Y * 0.037,
+                z * 0.337,
+                u * 0.347 + Y * rng.uniform(0.187, 0.252),
+                "e1f4b4",
+                POMMIER if k % 2 else HETRE_VERT,
+                0.019,
+                True,
+            )
         v.panneau(
             c + 0.088 * Y + f * 0.092 * Z,
             0.51 * X + Z * rng.uniform(-0.13, 0.13),

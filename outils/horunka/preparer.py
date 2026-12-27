@@ -15,6 +15,7 @@ import sys
 import zlib
 
 import numpy as np
+from vallons import relief as vallons
 
 ROOT = Path(__file__).resolve().parents[2]
 # Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
@@ -196,17 +197,13 @@ def relief(plateau, centre):
         - 1.08 * butte(2, 106, 38, 33)
         + 8.92 * butte(156, -65, 39, 66)
     )
-    collines = (
-        0.5
-        + 0.21 * np.sin(0.023 * x + 0.031 * z)
-        + 0.115 * np.cos(0.034 * z - 0.052 * x)
-        + 0.16 * np.sin(0.026 * z - 0.014 * x)
-    )
     cote = lisser((r - 125.0) / 163.0)
+    proche = vallons(x, z, 82.0)
+    loin = vallons(x, z, 317.0)
     relief = (
         (val + 0.673 * sentier) * intensite
-        + cote * (16.3 * collines + 0.771 * sentier - 2.31)
-        + lisser((r - 394.0) / 881.0) * (42.2 * collines + 11.2 * np.sin(0.004 * x - 0.012 * z))
+        + cote * (20.36 * proche - 4.757)
+        + lisser((r - 387.0) / 744.0) * (113.351 * loin**1.621 - 4.9)
     )
     return (sol + relief).astype("<f4")
 

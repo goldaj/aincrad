@@ -60,17 +60,6 @@ void sky() {
 		ciel = mix(ciel,fil.rgb,fil.a*.374);
 		vec4 cumul = banc(d,h,tour,.0);
 		ciel = mix(ciel,cumul.rgb,cumul.a*.978);
-		for (int i=0;i<3;i++) {
-			float k = float(i);
-			vec2 t = d.xz*(0.187 + k*.102)+k*0.19;
-			float y = 0.103 - k*.026 + (relief(t)-0.5)*.127
-				+ .011*sin(9.0*a+k) + .019*(relief(t*3.13)-.43);
-			vec3 tons = mix(vec3(.475,.711,.746),vec3(.21,.446,.423),k*.49);
-			float pente = smoothstep(.367,.755,relief(t*3.23-vec2(.02,.0))+.152*sin(13.*a+k));
-			tons *= vec3(.79,.877,.937)+vec3(.353,.219,.144)*pente;
-			tons = mix(tons, vec3(.678,.313,.187)-k*vec3(.145,.065,.016),soir);
-			ciel = mix(ciel, tons, (1.0-smoothstep(y-.0017,y+.0028,d.y))*.88);
-		}
 		ciel = mix(horizon, ciel, smoothstep(-.007,.054,d.y));
 	}
 	float aureole = pow(angle,124.0)*0.78 + smoothstep(0.99964,0.99982,angle)*3.6;

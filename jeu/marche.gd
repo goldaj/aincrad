@@ -67,7 +67,7 @@ func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
 	add_child(mobile)
 	for c: Camera3D in [camera,mobile]:
 		c.near = .054
-		c.far = 3000.
+		c.far = 6480.
 	appliquer(pref)
 	if not xr:
 		camera.current = true

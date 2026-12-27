@@ -216,11 +216,18 @@ class Lot:
         j = axial(pts[1] - pts[0])[1]
         ordonnée = 0.0
         avant = []
+        lisse = mat in (LAITON, ÉMAIL, CUIVRE, GRÈS, FRUIT) and n >= 6
+        anorm = []
         for h, p in enumerate(pts):
             axe = (pts[min(h + 1, len(pts) - 1)] - pts[max(0, h - 1)]).normalized()
             k = axe.cross(j).normalized()
             j = k.cross(axe)
-            cercle = [p + (u * j + v * k) * rayons[h] for u, v in arcs]
+            ray = [u * j + v * k for u, v in arcs]
+            cercle = [p + u * rayons[h] for u in ray]
+            if lisse:
+                deb, fin = max(0, h - 1), min(h + 1, len(pts) - 1)
+                pente = (rayons[deb] - rayons[fin]) / max(0.00001, (pts[fin] - pts[deb]).length)
+                norm = [(e + axe * pente).normalized() for e in ray]
             if h:
                 pas = (p - pts[h - 1]).length
                 for a in range(n):
@@ -238,11 +245,14 @@ class Lot:
                         mat,
                         uv,
                         [(h - 1) * poids, (h - 1) * poids, h * poids, h * poids],
+                        normales=[anorm[a], anorm[b], norm[b], norm[a]] if lisse else None,
                     )
                 ordonnée -= pas
             elif cap:
                 self.face(cercle[::-1], ton, mat)
             avant = cercle
+            if lisse:
+                anorm = norm
         if cap:
             self.face(cercle, ton, mat, vent=vent)
 
@@ -260,6 +270,10 @@ class Lot:
         haut = [b + r1 * u for u in arceau]
         w, h = TAILLE.get(mat, (1.0, 1.0))
         pas, hy = (r0 + r1) * math.pi / n / w, d.length / h
+        lisse = n >= 8 and mat in (LAITON, ÉMAIL, CUIVRE, TERRE, GRÈS, LAMPE)
+        if lisse:
+            axe = d * ((r0 - r1) / max(d.length_squared, 0.000001))
+            norm = [(u + axe).normalized() for u in arceau]
         for i in range(n):
             suivant = (i + 1) % n
             uv = [(i * pas, hy), ((i + 1) * pas, hy), ((i + 1) * pas, 0), (i * pas, 0)]
@@ -269,7 +283,13 @@ class Lot:
             if r1 <= 1e-5:
                 self.face((bas[i], bas[suivant], haut[suivant]), couleur, mat, uv[:3])
             else:
-                self.face((bas[i], bas[suivant], haut[suivant], haut[i]), couleur, mat, uv)
+                self.face(
+                    (bas[i], bas[suivant], haut[suivant], haut[i]),
+                    couleur,
+                    mat,
+                    uv,
+                    normales=[norm[i], norm[suivant], norm[suivant], norm[i]] if lisse else None,
+                )
         if cap:
             self.face(list(reversed(bas)), ton, mat)
             if r1 > 1e-5:
@@ -279,6 +299,17 @@ class Lot:
         p = V(p)
         rx, ry, rz = taille
         nord, sud = p + Y * ry, p - Y * ry
+
+        def arrondi(points, teinte):
+            # Sur un ellipsoïde la normale suit le gradient, y compris aux pôles.
+            ns = None
+            if mat in (FRUIT, LAITON, ÉMAIL, CUIVRE, TERRE, GRÈS, LAMPE) and min(taille) > 0.0:
+                ns = [
+                    V((v.x / (rx * rx), v.y / (ry * ry), v.z / (rz * rz))).normalized()
+                    for v in (q - p for q in points)
+                ]
+            self.face(points, teinte, mat, normales=ns)
+
         precedent = []
         for j in range(1, etages):
             h = math.pi * j / etages
@@ -290,11 +321,11 @@ class Lot:
                 suivant = (i + 1) % n
                 couleur = melange(ton, 1 + nuance * sin(i * 701 + j * 49) + 0.21 * cos(h))
                 if j == 1:
-                    self.face([nord, cercle[suivant], cercle[i]], couleur, mat)
+                    arrondi([nord, cercle[suivant], cercle[i]], couleur)
                 else:
-                    self.face([precedent[i], precedent[suivant], cercle[suivant], cercle[i]], couleur, mat)
+                    arrondi([precedent[i], precedent[suivant], cercle[suivant], cercle[i]], couleur)
                 if j == etages - 1:
-                    self.face([cercle[i], cercle[suivant], sud], melange(couleur, 0.73), mat)
+                    arrondi([cercle[i], cercle[suivant], sud], melange(couleur, 0.91))
             precedent = cercle
 
     def panneau(self, p, a, b, ton, mat, vent=0.0, flexible=False):

@@ -61,7 +61,7 @@ func creer(marcheur: CharacterBody3D, pref: Dictionary, xr: XRInterface, simule 
 	origine.add_child(casque)
 	casque.name = "Tete"
 	casque.near = .055
-	casque.far = 3000.0
+	casque.far = 6480.0
 	for main: XRController3D in [gauche,droite]:
 		main.tracker = &"left_hand" if main == gauche else &"right_hand"
 		main.pose = &"aim"

@@ -8,12 +8,12 @@ uniform sampler2D campagne : source_color, filter_linear_mipmap_anisotropic, rep
 uniform float prairie = 15.;
 uniform float froment = 6.5;
 uniform float vent = 1.0;
-uniform float soir = 0.0;
+#include "res://rendu/air.gdshaderinc"
 varying flat float espece;
 varying float modulation;
 varying vec3 position_monde;
 varying vec3 axe;
-varying float soleil;
+varying float lumiere;
 
 void vertex() {
 	vec3 racine = MODEL_MATRIX[3].xyz;
@@ -23,7 +23,7 @@ void vertex() {
 	float rayon = max(.01,length(MODEL_MATRIX[0].xyz));
 	vec3 relatif = (centre-racine)/rayon;
 	axe=normalize(vec3(relatif.x,.637+.627*relatif.y,relatif.z));
-	soleil=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
+	lumiere=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
 	float rafale = .46+.54*smoothstep(-.8,1.,sin(TIME*1.08+centre.x*.321+centre.z*.123));
 	float force = (0.26 + 0.42*sin(TIME*1.73+centre.x*0.51+centre.z*0.38)
 		+ 0.29*sin(TIME*2.71+centre.y*2.1+centre.z*0.42))*rafale;
@@ -80,7 +80,7 @@ void fragment() {
 	if ((espece>=30. && espece<=33.) || espece==11.) {
 		vec3 clair=vec3(1.038,1.104,.872);
 		vec3 fonce=vec3(.287,.596,.399);
-		couleur*=mix(fonce,clair,clamp(soleil+.37*(modulation-.48),.17,1.));
+		couleur*=mix(fonce,clair,clamp(lumiere+.37*(modulation-.48),.17,1.));
 		couleur*=mix(vec3(.686,.913,.717),vec3(1.2,1.12,.876),modulation);
 	}
 	if (espece==38.) {
@@ -103,7 +103,10 @@ void fragment() {
 		couleur *= .94+.12*poches;
 	}
 	ALBEDO = couleur * (0.625 + v*0.536);
-	ALPHA = feuille.a;
+	vec3 delta=position_monde-CAMERA_POSITION_WORLD;
+	float effacement=smoothstep(.647*limite,limite+55.,length(delta));
+	ALPHA = feuille.a*(1.-effacement*.754);
+	FOG=air_au_sol(delta);
 	ALPHA_SCISSOR_THRESHOLD = espece >= 16. ? .277 : .39;
 	vec3 haut = mat3(VIEW_MATRIX)*vec3(0.0,1.0,0.0);
 	if ((espece>=30. && espece<=33.) || espece==11.) haut=mat3(VIEW_MATRIX)*axe;

@@ -4,7 +4,11 @@ extends Node3D
 var environnement := Environment.new()
 var soleil := DirectionalLight3D.new()
 var ciel := ShaderMaterial.new()
-var eau := ShaderMaterial.new()
+var eau := preload("res://rendu/fontaine.gd").new()
+var cretes := ShaderMaterial.new()
+var futaie := ShaderMaterial.new()
+var bosquets: Array[MultiMeshInstance3D] = []
+var balcons: Array[MeshInstance3D] = []
 var lointain := ShaderMaterial.new()
 var bruit: Texture2D
 var ombre_actuelle := -1
@@ -23,9 +27,14 @@ func construire(profil: Dictionary, points: Array) -> void:
 	ciel.shader = preload("res://rendu/ciel.gdshader")
 	ciel.set_shader_parameter("bruit", bruit)
 	ciel.set_shader_parameter("cumuls",preload("res://art/nuages.png"))
-	eau.shader = preload("res://rendu/eau.gdshader")
-	eau.set_shader_parameter("bruit", bruit)
 	lointain.shader = preload("res://rendu/lointain.gdshader")
+	lointain.set_shader_parameter("bruit",bruit)
+	cretes.shader=preload("res://rendu/cretes.gdshader")
+	cretes.set_shader_parameter("bruit",bruit)
+	futaie.shader=preload("res://rendu/futaie.gdshader")
+	futaie.set_shader_parameter("ecorce",preload("res://art/surfaces/ecorce/albedo.jpg"))
+	futaie.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
+	futaie.set_shader_parameter("ramures",preload("res://art/ramures.png"))
 	var fond := Sky.new()
 	fond.sky_material = ciel
 	fond.radiance_size = Sky.RADIANCE_SIZE_32
@@ -53,8 +62,8 @@ func construire(profil: Dictionary, points: Array) -> void:
 	soleil.directional_shadow_blend_splits = true
 	soleil.shadow_opacity = 0.96
 	add_child(soleil)
-	_hauteurs()
-	_fontaine(profil)
+	add_child(eau)
+	eau.initialiser(profil,bruit)
 	for point in points:
 		var lumiere := OmniLight3D.new()
 		lumiere.name = "Lanterne_%02d"%lanternes.size()
@@ -129,96 +138,67 @@ func regler(o: Dictionary) -> void:
 	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)
 	environnement.fog_depth_end = float(o.horizon)
 	environnement.fog_sun_scatter = lerpf(.026,.096,soir)
-	ciel.set_shader_parameter("soleil", dir)
-	for m in [ciel,eau,lointain]:
+	for m in [ciel,lointain,cretes,futaie]:
+		m.set_shader_parameter("soleil",dir)
+	cretes.set_shader_parameter("limite",float(o.horizon))
+	futaie.set_shader_parameter("vent",o.vent)
+	var distances: Array=[.0,[48.,57.,78.,111.,157.][o.vegetation],[157.,189.,286.,367.,564.][o.vegetation],3450.]
+	for arbres in bosquets:
+		var niv: int=arbres.get_meta("niveau")
+		arbres.visibility_range_begin=distances[niv]
+		arbres.visibility_range_end=distances[niv+1]
+	for ile in balcons:
+		ile.lod_bias=[.64,.77,1.26,1.86,3.8][o.qualite]
+	eau.regler(o,dir)
+	for m in [ciel,lointain,cretes,futaie]:
 		m.set_shader_parameter("soir", soir)
 
-func _surface(nom: String, st: SurfaceTool, materiau: Material, p: Vector3) -> void:
-	var noeud := MeshInstance3D.new()
-	noeud.name = nom
-	noeud.mesh = st.commit()
-	noeud.material_override = materiau
-	noeud.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	noeud.position = p
-	add_child(noeud)
+func _plantation(ile: MeshInstance3D, couronne: Mesh, groupe: Array, niveau: int) -> void:
+	var arbres:=MultiMeshInstance3D.new()
+	var lot:=MultiMesh.new()
+	lot.transform_format=MultiMesh.TRANSFORM_3D
+	lot.mesh=couronne
+	lot.instance_count=groupe.size()
+	arbres.multimesh=lot
+	arbres.material_override=futaie
+	arbres.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if niveau<2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	arbres.set_meta("niveau",niveau)
+	arbres.custom_aabb=AABB(Vector3(-111.,-2.,-111.),Vector3(222.,44.,222.))
+	for j in groupe.size():
+		var a: Array=groupe[j]
+		var rayon: float=a[3]
+		var b:=Basis(Vector3.UP,a[4]).scaled(Vector3(rayon,rayon*a[5],rayon))
+		lot.set_instance_transform(j,Transform3D(b,Vector3(a[0],a[1],a[2])))
+	ile.add_child(arbres)
+	bosquets.append(arbres)
 
-func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, ton: Color) -> void:
-	st.set_color(ton)
-	for v in [a,b,c,a,c,d]:
-		st.add_vertex(v)
-
-func _hauteurs() -> void:
-	# Signe graphique du ciel des plaines. Aucun point d'intérêt jouable à cet endroit.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5098
+func hauteurs(modeles: Dictionary,semis: Array) -> void:
+	var montagnes:=MeshInstance3D.new()
+	montagnes.name="Cretes"
+	montagnes.mesh=modeles["Horizon"]
+	montagnes.material_override=cretes
+	montagnes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(montagnes)
+	# Repères d'horizon sans collision. Les vues proches restent accessibles en vol.
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=5098
 	for i in range(13):
-		var angle := i*TAU/13 + rng.randf_range(-.172,.163)
-		var distance := rng.randf_range(904.0,1878.0)
-		var rayon := rng.randf_range(73.0,201.0)
-		var facteur := rng.randf_range(.625,1.19)
-		var haut_lieu := maxf(rayon*facteur*.84+51.,distance*rng.randf_range(.116,.238))
-		var p := Vector3(sin(angle)*distance, haut_lieu, -cos(angle)*distance)
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var niveaux := [Vector2(1,0),Vector2(.993,-.019),Vector2(.681,-.066),Vector2(.402,-.124),
-						Vector2(.215,-.196),Vector2(.074,-.327),Vector2(.034,-.493),Vector2(.004,-.818)]
-		for k in niveaux.size():
-			niveaux[k].y *= facteur
-		for j in range(44):
-			var u := Vector3(cos(j*TAU/44),0,sin(j*TAU/44))
-			var v := Vector3(cos((j+1)*TAU/44),0,sin((j+1)*TAU/44))
-			var lumiere := .72-.48*u.x+.08*cos(4.0*j)
-			_quad(st,Vector3.ZERO,u*rayon,v*rayon,Vector3.ZERO,Color(.165,.318,.146))
-			for k in range(niveaux.size()-1):
-				var t: Vector2 = niveaux[k]
-				var q: Vector2 = niveaux[k+1]
-				var a := (u*t.x+Vector3.UP*t.y)*rayon
-				var b := (v*t.x+Vector3.UP*t.y)*rayon
-				var c := (v*q.x+Vector3.UP*q.y)*rayon
-				var d := (u*q.x+Vector3.UP*q.y)*rayon
-				var ton := Color(.027,.083,.162).lerp(Color(.147,.373,.404), float(k)/6.0)
-				if k == 0:
-					ton = Color(.233,.428,.178)
-				_quad(st,a,b,c,d,ton*lumiere)
-		# Les houppiers et les petits pinacles dépassent du rebord, même vus de dessous.
-		for j in range(164):
-			var a := rng.randf_range(0, TAU)
-			var r := sqrt(rng.randf())*.95
-			var centre := Vector3(cos(a),0,sin(a))*r*rayon
-			var tour := j%9 == 0
-			var haut := (0.072 + pow(rng.randf(),3.4)*.249)*(1.0-.62*r)*rayon
-			var taille := rng.randf_range(.018,.056)*rayon*(.56 if tour else 1.0)
-			if tour: haut *= 1.24
-			for k in range(5):
-				var u := Vector3(cos(k*TAU/5.0),0,sin(k*TAU/5.0))*taille
-				var v := u.rotated(Vector3.UP,TAU/5.0)
-				var h := Vector3.UP*haut
-				var ton := Color(.347,.384,.319) if tour else Color(.116,.265,.123)
-				var e := .94 if tour else .28
-				_quad(st,centre+u,centre+v,centre+v*e+h,centre+u*e+h,ton*(.57+.239*k))
-				_quad(st,centre+u*e+h,centre+v*e+h,centre+h*1.16,centre+h*1.16,ton*.8)
-		_surface("Balcon_celeste_%02d"%i,st,lointain,p)
-
-func _fontaine(profil: Dictionary) -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_normal(Vector3.UP)
-	for i in range(48):
-		var a := Vector3(cos(i*TAU/48),0,sin(i*TAU/48))
-		var b := Vector3(cos((i+1)*TAU/48),0,sin((i+1)*TAU/48))
-		for g: Vector2 in [Vector2(2.536,.657),Vector2(.972,1.933)]:
-			var p := Vector3.UP*g.y
-			_quad(st,p,p+a*g.x,p+b*g.x,p,Color.WHITE)
-	for i in range(8):
-		var u := Vector3(cos(i*TAU/8),0,sin(i*TAU/8))
-		var v := u.cross(Vector3.UP)
-		for j in range(10):
-			var t := j*.1
-			var q := (j+1)*.1
-			var a := u*(1.16+.495*t)+Vector3.UP*(1.898+.085*t-1.339*t*t)
-			var b := u*(1.16+.495*q)+Vector3.UP*(1.898+.085*q-1.339*q*q)
-			for k in range(6):
-				var c := (v*cos(k*TAU/6)+u*sin(k*TAU/6))*.04
-				var d := (v*cos((k+1)*TAU/6)+u*sin((k+1)*TAU/6))*.04
-				_quad(st,a+c,a+d,b+d,b+c,Color.WHITE)
-	_surface("Eau",st,eau,Vector3(profil.eau[0],profil.sol,profil.eau[1]))
+		var angle:=i*TAU/13 + rng.randf_range(-.154,.159)
+		var d:=rng.randf_range(938.,1843.)
+		var rayon:=rng.randf_range(82.,185.)
+		var facteur:=rng.randf_range(.706,1.19)
+		var altitude:=maxf(rayon*facteur*.85+82.,d*rng.randf_range(.113,.258))
+		var ile:=MeshInstance3D.new()
+		ile.position=Vector3(sin(angle)*d,altitude,-cos(angle)*d)
+		ile.name="Balcon_celeste_%02d"%i
+		var type:=i%3
+		ile.mesh=modeles["Balcon%d"%type]
+		ile.material_override=lointain
+		ile.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		ile.rotation.y=i*2.399
+		ile.scale=Vector3(1.,facteur,rng.randf_range(.809,1.19))*rayon*.01
+		add_child(ile)
+		balcons.append(ile)
+		_plantation(ile,modeles["Loin"],semis[type],2)
+		_plantation(ile,modeles["Bois"],semis[type],1)
+		_plantation(ile,modeles["Hetre" if i%2==0 else "Chene"],semis[type],0)

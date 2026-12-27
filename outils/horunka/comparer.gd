@@ -71,7 +71,7 @@ func _lancer() -> void:
 	camera.current=true
 	camera.fov=int(args.fov)
 	camera.near=.054
-	camera.far=3000.
+	camera.far=6480.
 	montre=root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(montre,true)
 	materiel={"gpu":RenderingServer.get_video_adapter_name(),"moteur":Engine.get_version_info().string,

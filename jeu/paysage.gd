@@ -59,6 +59,7 @@ func construire() -> void:
 	_matieres()
 	_marque("matieres")
 	_charger_village()
+	ambiance.hauteurs(modeles,_json("balcons"))
 	herbier.importer(modeles,ambiance.bruit)
 	statistiques["herbier"]=herbier.noms.size()
 	add_child(prairie)
@@ -136,7 +137,7 @@ func _charger_village() -> void:
 				element.visibility_range_end_margin = 8.0
 			if nom.begins_with("Seuil_"):
 				element.visibility_range_end = 166.0
-			element.lod_bias = 1.53
+			element.lod_bias = 3.2 if nom == "Bassin" else 1.53
 	statistiques["maisons"] = batiments
 	statistiques["modeles"] = modeles.size()
 	add_child(village)
@@ -400,6 +401,9 @@ func regler(o: Dictionary) -> void:
 	feuilles.set_shader_parameter("vent",o.vent)
 	feuilles.set_shader_parameter("soir",o.soir)
 	terre.set_shader_parameter("soir",o.soir)
+	for mat in [terre,enduit,feuilles]:
+		mat.set_shader_parameter("limite",float(o.horizon))
+		mat.set_shader_parameter("soleil",ambiance.soleil.global_basis.z)
 	terre.set_shader_parameter("vent",o.vent)
 	var q: int = o.vegetation
 	var distances := [0.0,[48.0,54.0,67.0,97.0,165.0][q],[135.0,161.0,218.0,309.0,476.0][q],float(o.horizon)+71.0]
@@ -434,5 +438,3 @@ func regler(o: Dictionary) -> void:
 			if i==3: m.visibility_range_begin=details
 			else: m.visibility_range_end=details
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (champ and o.ombres >= 3) or (i==4 and o.ombres>=2) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for m in relief:
-		m.visibility_range_end = o.horizon+237.0

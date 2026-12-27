@@ -3,7 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
-uniform float soir = 0.0;
+#include "res://rendu/air.gdshaderinc"
 uniform float vent = 1.0;
 varying vec3 monde;
 varying flat float touche;
@@ -178,14 +178,26 @@ void fragment() {
 		EMISSION = base*(touche==26. ? 2.65+danse*3. : .45+soir*(3.46+danse));
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
-		float patine_metal = smoothstep(.552,.686,patine);
-		if (touche == 23.) base = mix(base,vec3(.097,.284,.242),patine_metal*.91);
-		base *= .87+.246*patine;
-		base += smoothstep(.73,.94,rayon.y)*vec3(.335,.247,.157)+vec3(.202,.214,.18)*bord;
-		rugosite = .179+.194*t;
-		METALLIC = (touche==9. || touche==23.) ? .612 : .051;
+		bool alliage = touche==9. || touche==23.;
+		float piqures=texture(bruit,cour*5.172).r;
+		float patine_metal = smoothstep(.529,.668,patine+.296*(piqures-.5));
+		if (touche == 23.) base = mix(base,vec3(.073,.243,.192),patine_metal*.884);
+		if (touche == 9.) base *= 1.029-.267*patine_metal;
+		base *= .729+.263*patine+.234*piqures;
+		float reflet_haut=smoothstep(.04,.18,rayon.y)*(1.-smoothstep(.52,.88,rayon.y));
+		vec3 lustre = mix(vec3(.026,.034,.031),vec3(.259,.316,.382),reflet_haut);
+		float liseret = smoothstep(.689,.916,rayon.y);
+		vec3 lumiere = (lustre+.63*vec3(1.,.823,.65)*liseret)*(1.-.699*soir);
+		base += (.182+.314*bord)*lumiere;
+		rugosite = alliage ? .169+.143*t+.207*patine_metal : (touche==10. ? .324 : .109)+.083*t;
+		METALLIC = alliage ? .759-.268*patine_metal : .032;
+		if (touche==25.) {
+			base+=bord*vec3(.021,.097,.092);
+			SPECULAR=.715;
+		}
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
 	ALBEDO = base*pied;
+	FOG=air_au_sol(monde-CAMERA_POSITION_WORLD);
 	ROUGHNESS = rugosite;
 }

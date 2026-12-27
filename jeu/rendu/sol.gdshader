@@ -6,7 +6,7 @@ uniform sampler2D masque : filter_linear_mipmap, repeat_disable;
 uniform sampler2D passage : filter_linear_mipmap, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float etendue = 768.0;
-uniform float soir = 0.0;
+#include "res://rendu/air.gdshaderinc"
 uniform float vent = 1.0;
 varying vec3 monde;
 
@@ -105,11 +105,16 @@ void fragment() {
 		sol.pente.x+=sin(sillon)*.34*terre*(1.-ble);
 		choix=transition(choix,sol,dur);
 	}
-	float soleil=smoothstep(.215,.623,maille+.074*variations.x);
-	vec3 teinte=mix(vec3(.606,.751,.844),vec3(1.176,1.102,1.034),soleil);
+	float ensoleille=smoothstep(.215,.623,maille+.074*variations.x);
+	vec3 teinte=mix(vec3(.606,.751,.844),vec3(1.176,1.102,1.034),ensoleille);
 	float cavite=clamp(choix.cavite*.633+.367,.0,1.);
 	teinte*=mix(vec3(1.),vec3(.323,.364,.417),ombre)*(.62+.38*cavite);
-	ALBEDO=choix.albedo*teinte;
+	float colline=smoothstep(72.,291.,profondeur);
+	float bois=texture(bruit,pos*.0343).r;
+	vec3 val=vec3(.157,.301,.067)*(.43+.927*plage+.183*grain);
+	vec3 prairie=mix(val*vec3(.496,.561,.571),val,smoothstep(.193,.747,bois+.437*variations.x));
+	ALBEDO=mix(choix.albedo*teinte,prairie,colline*.421*(1.-chemin));
+	FOG=air_au_sol(monde-CAMERA_POSITION_WORLD);
 	ROUGHNESS=clamp(choix.rugosite,.496,.984);
 	AO=cavite;
 	vec2 courbe=choix.pente*(1.-smoothstep(23.,109.,profondeur));

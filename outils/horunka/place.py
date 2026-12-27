@@ -11,13 +11,15 @@ from maillage import (
     Y,
     Z,
     rotation,
-    melange,
     BOIS,
     BLOC,
     CHAUX,
     LAITON,
     TUILE,
     BRANCHE,
+    HETRE_VERT,
+    POMMIER,
+    FLORAISON,
     FRUIT,
     FLEUR,
     PLEIN,
@@ -26,67 +28,6 @@ from maillage import (
 )
 from echoppes import ardoise, forge, petit_dejeuner
 from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND, lampe
-
-
-def voussoir(m, d, ep, angle, n, bas, haut, couleur, chanfrein=0.027):
-    """Pierre rayonnante à joint constant et arête biseautée, à hauteur des yeux."""
-
-    def boucle(h, retrait):
-        a, b = d - ep * 0.5 + retrait, d + ep * 0.5 - retrait
-        demi = pi / n - (0.009 + retrait) / d
-        u, v = (rotation(angle + da)[0] for da in (-demi, demi))
-        return [a * u + h * Y, a * v + h * Y, b * v + h * Y, b * u + h * Y]
-
-    fond = boucle(bas, 0.0)
-    rive = boucle(haut - chanfrein, 0.0)
-    table = boucle(haut, chanfrein)
-    for i in range(4):
-        k = (i + 1) % 4
-        m.face([fond[i], fond[k], rive[k], rive[i]], melange(couleur, 0.71), CHAUX)
-        m.face([rive[i], rive[k], table[k], table[i]], melange(couleur, 1.08), CHAUX)
-    m.face(table, couleur, CHAUX, [(0, 0), (0.72, 0), (0.72, 0.5), (0, 0.5)])
-
-
-def bassin(profil, mat):
-    x, z, r = profil["eau"]
-    m = Lot("Bassin", (x, profil["sol"], z), groupe="Place")
-    rng = random.Random(2551)
-    m.obstacle((0, 0.396, 0), (r + 0.032, 0.8))
-    m.fut(-Y * 0.048, Y * 0.611, r, r - 0.098, "e3ceb5", BLOC, 28)
-    m.fut(Y * 0.066, Y * 0.219, r + 0.093, r + 0.077, "c4ae8c", CHAUX, 28)
-    m.fut(Y * 0.521, Y * 0.582, r, r + 0.018, "e3ceb5", CHAUX, 28)
-    for k in range(5):
-        d = r - 0.125 if not k else r + 0.105 + 0.676 * (k - 0.5)
-        n = 28 if not k else round(tau * d / 0.975)
-        for j in range(n):
-            angle = tau * (j + (k % 2) / 2) / n
-            teinte = melange(
-                "fff1d2" if k == 0 else ["c2aa8d", "d7c6a9", "d5c6b0", "e4d1aa"][k - 1],
-                rng.uniform(0.81, 1),
-            )
-            if k == 0:
-                voussoir(m, d, 0.464, angle, n, 0.578, 0.805, teinte)
-            else:
-                voussoir(m, d, 0.664, angle, n, -0.017, rng.uniform(0.028, 0.039), teinte, 0.013)
-    # Liseré de métal et médaillons fixés au fût central.
-    m.fut(Y * 0.58, Y * 0.607, r + 0.008, r + 0.026, "b5915a", LAITON, 28, False)
-    for i in range(12):
-        u, y, v = rotation(i * tau / 12)
-        m.fut(0.392 * u + Y * 1.122, 0.481 * u + Y * 1.122, 0.082, 0.059, OR, LAITON, 6)
-        m.fut(0.475 * u + Y * 1.122, 0.498 * u + Y * 1.122, 0.036, 0.026, "51bfaf", FRUIT, 6)
-    m.fut(Y * 0.531, Y * 1.766, 0.58, 0.273, "f7e1bc", BLOC, 12)
-    for h, rad in [(1.02, 0.497), (1.212, 0.412), (1.483, 0.453)]:
-        m.fut(Y * h, Y * (h + 0.102), rad, rad * 1.07, "e0c290", CHAUX, 12)
-    m.fut(Y * 1.507, Y * 1.855, 0.432, 1.044, "eed7ac", CHAUX, 20)
-    m.fut(Y * 1.82, Y * 1.926, 1.071, 1.052, "f3e5c4", BLOC, 20)
-    m.fut(Y * 1.916, Y * 2.091, 0.403, 0.283, LIN, CHAUX, 16)
-    m.fut(Y * 2.078, Y * 2.21, 0.268, 0.102, OR, LAITON, 12)
-    m.boule(Y * 2.328, (0.154, 0.183, 0.154), "6be9dd", LAITON, 10, 5)
-    for i in range(8):
-        v = rotation(i * tau / 8)[0]
-        m.fut(v * 0.958 + Y * 1.875, v * 1.182 + Y * 1.897, 0.082, 0.098, OR, LAITON, 8)
-        m.fut(v * 1.178 + Y * 1.897, v * 1.184 + Y * 1.898, 0.066, 0.066, OMBRE, PLEIN, 8)
-    m.finir(mat)
 
 
 def table(m, p, a, parasol=False):
@@ -388,13 +329,20 @@ def amenagements(profil, mat, sol):
         m = Lot(f"Massif_{i}", (x, sol(x, z), z), a, "Jardins")
         for j in range(n):
             q = V((j * 0.431, 0.0, rng.uniform(-0.412, 0.412)))
-            m.boule(
-                q,
-                (rng.uniform(0.279, 0.467), rng.uniform(0.145, 0.316), 0.33),
-                rng.choice(["8eaf33", "92be48", "56883a", "83ae37"]),
-                n=6,
-                etages=3,
-            )
+            for k in range(9):
+                u, y, v = rotation(k * 2.399 + rng.uniform(-0.218, 0.218))
+                pied = q + u * 0.098
+                c = pied + u * rng.uniform(0.077, 0.191) + Y * rng.uniform(0.115, 0.319)
+                m.courbe([pied, pied + u * 0.064 + 0.138 * Y, c], [0.014, 0.011, 0.003], "765137", BOIS, 5)
+                m.panneau(
+                    c,
+                    v * rng.uniform(0.376, 0.577),
+                    y * 0.361 + u * 0.412,
+                    "deffb1",
+                    rng.choice([HETRE_VERT, POMMIER, FLORAISON]),
+                    0.027,
+                    True,
+                )
             for k in range(3):
                 u, y, v = rotation(rng.uniform(-pi, pi))
                 d = q + u * 0.241 + 0.257 * y
