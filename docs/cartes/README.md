@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Repères de taille](echelles.md) · [Cotes par étage](cotes.md) · [Noms et variantes](../lieux.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md) · [Cartes et propositions de lecteurs](lecteurs.md)
 
-**[Carte interactive du premier plateau](001-v2/README.md)** · [Télécharger en un fichier](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.html) · [Coupes, passages et données](001-v2/donnees/README.md)
+**[Carte interactive du premier plateau](001-v2/README.md)** · [Télécharger le ZIP](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip) · [Coupes, passages et données](001-v2/donnees/README.md)
 
 La deuxième édition adopte une géographie unique pour le travail en 3D. La provenance reste lisible sur le plan. Les schémas documentaires présentés dans le tableau gardent les variantes et les questions ouvertes.
 

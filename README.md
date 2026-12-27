@@ -2,7 +2,7 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances avant conception 3D pour PC et réalité virtuelle**
 
-**[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.html)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
+**[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 

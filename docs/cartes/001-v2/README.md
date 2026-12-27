@@ -1,10 +1,10 @@
 # Aincrad · Premier plateau · Deuxième édition
 
-**[Télécharger la carte interactive en un fichier](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.html)** · [Carte haute définition](index.html) · [Plan de 10 450 px](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/aincrad-001-v2.webp) · [32 vues du décor](vues/README.md)
+**[Télécharger la carte interactive · ZIP](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Carte haute définition](index.html) · [Plan de 10 450 px](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/aincrad-001-v2.webp) · [32 vues du décor](vues/README.md)
 
-Sur GitHub, enregistrez **`Aincrad-01.html`** puis ouvrez-le dans un navigateur. Il fonctionne hors connexion. Si vous avez déjà le dépôt, ouvrez plutôt **`index.html`** depuis ce dossier. La mosaïque locale donne davantage de détail au niveau des toits, des plantations et du pavage.
+Sur GitHub, téléchargez l’archive, extrayez **`Aincrad-01.html`** puis ouvrez-le dans un navigateur. Il fonctionne hors connexion. Si vous avez déjà le dépôt, ouvrez plutôt **`index.html`** depuis ce dossier. La mosaïque locale donne davantage de détail au niveau des toits, des plantations et du pavage.
 
-[![Le lecteur au démarrage. La Cité en bas du disque et les trois voies du nord.](lecteur.jpg)](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.html)
+[![Le lecteur au démarrage. La Cité en bas du disque et les trois voies du nord.](lecteur.jpg)](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)
 
 ## Parcourir le plateau
 
