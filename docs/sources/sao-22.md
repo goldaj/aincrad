@@ -8,7 +8,7 @@ Deux pièges symétriques traversent *Kiss and Fly*. Dans **The Day Before**, un
 
 - [SAO 22 chez KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/) et [registre des éditions vidéo](bonus.md). Les notices situent les récits dans l’histoire éditoriale.
 - [The Day Before, section 1](dengeki.md#sp1) et [section 5](dengeki.md#jp22v). Les extraits japonais ont été lus dans les résultats indexés de la publication anniversaire. Les adresses historiques peuvent aujourd’hui renvoyer à l’accueil de la collection. Les autres repères figurent sur la [fiche 22](../../etages/022.md).
-- [SAO 22 en anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) et [SAO 7 en anglais](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel). Les identifiants EN22A, EN22B et EN7M correspondent à des passages narratifs anglais indexés, localisés par scène. Les liens renvoient à la bibliographie. La fidélité de la transcription à l’édition imprimée et les mesures de l’original japonais restent à contrôler. La description de Panareze provient d’une transcription sans indication de tirage.
+- [SAO 22 en anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) et [SAO 7 en anglais](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel). Les identifiants EN22A, EN22B, EN22R, EN22S et EN7M correspondent à des passages narratifs anglais indexés, localisés par scène. Les liens renvoient à la bibliographie. La fidélité de la transcription à l’édition imprimée et les mesures de l’original japonais restent à contrôler. La description de Panareze provient d’une transcription sans indication de tirage.
 - [Tome 2 fourni, témoins T2 et F2](../lectures.md) et [épisode 3 de la saison 1](../visuel/03.md). Les paragraphes, les pages et les plans sont distingués des pièces consultées via index.
 
 ## The Day Before
@@ -59,7 +59,7 @@ Le [cartouche de l’épisode 3](../visuel/03.md) et la [chronologie japonaise](
 
 ## Rainbow Bridge et Sisters’ Prayer
 
-**Rainbow Bridge** · Dans les passages de fin consultés en anglais (EN22B, repères 170–171), le château au-dessus du monde des fées est le Nouvel Aincrad. Le rapprochement avec Midgard est une interprétation discutée dans la scène. Les interlocuteurs envisagent qu’un arc pourrait rejoindre le château une fois le 100ᵉ franchi. Le texte distingue l’absence actuelle de ce passage et une vision d’avenir. Aucune tête de pont ne peut être placée sur une façade du premier SAO. [D193](../divergences.md#d193).
+**Rainbow Bridge** · Dans les passages de fin consultés en anglais (EN22R, repères 170–171), le château au-dessus du monde des fées est le Nouvel Aincrad. Le rapprochement avec Midgard est une interprétation discutée dans la scène. Les interlocuteurs envisagent qu’un arc pourrait rejoindre le château une fois le 100ᵉ franchi. Le texte distingue l’absence actuelle de ce passage et une vision d’avenir. Aucune tête de pont ne peut être placée sur une façade du premier SAO. [D193](../divergences.md#d193).
 
 **Sisters’ Prayer** · Dans les passages lus en anglais (EN22S, lecture d’une nouvelle sur SAO, Teal Hills puis arrivée dans un autre monde), l’article sur l’opération de secours ne place pas les collines et les lacs dans SAO. Les collines à l’est relèvent de Serene Garden. La capitale évoquant la cour du Yamato appartient à Asuka Empire. L’envie exprimée de rejoindre le château ne constitue pas un relevé de son intérieur. Aucun de ces passages n’a reçu de numéro.
 

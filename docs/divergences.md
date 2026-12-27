@@ -192,6 +192,13 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D191 · Combien d’accès compte la salle cachée ?](#d191) | 27 | Un accès suivi, un second mécanisme, un chiffre extérieur |
 | [D192 · Un paysage d’ALO suffit-il à combler la carte de SAO ?](#d192) | 8, 22, 27 | Avertissement du récit lui-même |
 | [D193 · Bifröst rejoint-il le palais du 100ᵉ ?](#d193) | 100 | Projet dans ALO et construction dans un jeu |
+| [D194 · Faut-il dessiner un port ou six lacs à Medai ?](#d194) | 1 | Quantité et origine de la direction |
+| [D195 · La ville et la tour se font-elles face au bord du disque ?](#d195) | 1 | Deux plans de lecteurs et un axe textuel |
+| [D196 · Pourquoi les miles d’un site de jeu de rôle ne conviennent-ils pas ?](#d196) | 1 | Conversion et incohérence d’échelle |
+| [D197 · La carte illustrant le groupe 51 à 75 montre-t-elle ces étages ?](#d197) | 4 | Erreur d’indexation d’une image |
+| [D198 · Que rencontre-t-on à la sortie de Taft ?](#d198) | 11 | Trois sources sans raccord commun |
+| [D199 · Une tour au même nom garantit-elle la même direction ?](#d199) | 1, 5, 6, 8 | Comparaison de coordonnées d’un projet de fans |
+| [D200 · Quel terrain retenir lorsque même les variantes divergent ?](#d200) | 12, 13, 14, 16, 17 | Alternatives sans description du premier SAO |
 
 ## D01
 
@@ -866,7 +873,7 @@ Retenir la possibilité de deux vues du même système. Ne pas transformer le ba
 **Roman et adaptation ludique** · [25ᵉ](../etages/025.md)
 
 Le souvenir du 25ᵉ dans The Day Before insiste sur les détours, les fosses et des marais dangereux entre les zones habitées et la tour.<br>
-[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
 
 Le jeu Integral Factor comporte un lac de glace et une aurore. Ce sont des indices pour sa propre version.<br>
 [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
@@ -1697,7 +1704,7 @@ Dans The Day Before §4, le passage 十何層だかに renvoie à un étage dans
 [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022)
 
 La formulation anglaise peut faire penser à une douzaine de niveaux du château lui-même. L’index secondaire rattache le souvenir aux étages de la dizaine.<br>
-[SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index 1×](https://w.atwiki.jp/saop/pages/452.html)
+[SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index 1×](https://w.atwiki.jp/saop/pages/452.html)
 
 **Incidence sur la carte**
 
@@ -2612,7 +2619,7 @@ Conserver le tronçon de rue et le passage dans Taft. La présence d’eau dans 
 **Milieux selon la version** · [25ᵉ](../etages/025.md)
 
 SAO 22 en japonais signale marais toxiques et fosses après la ville principale. Hopeful Chant donne le nom de Giltstein en traduction.<br>
-[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
 
 Une surface de glace et un ciel à aurore apparaissent dans le jeu. Les noms de ses secteurs distinguent une berge et un lac gelé.<br>
 [IF · 25ᵉ, étendue de glace et aurore](https://www.4gamer.net/games/396/G039655/20200310078/) · [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
@@ -3502,6 +3509,132 @@ Le trajet de Cordial Chords dans la reconstitution du serveur cite un chemin dan
 **Incidence sur la carte**
 
 Rien ne permet de raccorder le pont du canal d’Integral Factor à un pont entre les mondes, ni d’ajouter l’un ou l’autre à la carte du premier SAO. Comparer D131.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D194
+
+### Faut-il dessiner un port ou six lacs à Medai ?
+
+**Quantité et origine de la direction** · [1ᵉʳ](../etages/001.md)
+
+Aria décrit une zone lacustre vers le nord-est à partir des prés et cite les commerces du village. Les récits annexes traduits placent un relief sur la route orientale. Aucun des passages cités ne dénombre les lacs ni n’identifie une jetée.<br>
+[Aria JP · 3](sources/dengeki.md#exp3) · [Aria JP · 5](sources/dengeki.md#exp5) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/)
+
+La quatrième carte SAOP met Medai près de plusieurs pièces d’eau en partie masquées par le texte. Le projet de gingadude15 parle de six lacs dans les prés du sud-est et place un petit port à l’ouest de la pièce d’eau principale.<br>
+[Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) · [Index SAOP · 1](https://w.atwiki.jp/saop/pages/13.html) · [gingadude15 · plan](https://www.worldanvil.com/w/aincrad-gingadude15/map/82673267-15c6-4811-ad09-5b3aba48e55f) · [gingadude15 · Région lacustre](https://www.worldanvil.com/w/aincrad-gingadude15/a/floor-one-lake-region-location) · [gingadude15 · Medai](https://www.worldanvil.com/w/aincrad-gingadude15/a/medai-village-settlement)
+
+**Incidence sur la carte**
+
+Séparer le secteur de la carte et la direction prise depuis la Cité, au sud du disque. Un déplacement vers le nord-est peut encore aboutir dans le quart sud-est. La rive occidentale, le nombre de lacs, la rivière et le port sont des propositions. Voir D114.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D195
+
+### La ville et la tour se font-elles face au bord du disque ?
+
+**Deux plans de lecteurs et un axe textuel** · [1ᵉʳ](../etages/001.md)
+
+La première ville est à la pointe sud dans le roman. La tour est tout au nord dans Aria. SAOP place un symbole de cité en bas et la marque de la tour en haut. La taille des symboles n’est pas donnée à l’échelle.<br>
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](sources/dengeki.md#ex2) · [Aria JP · 3](sources/dengeki.md#exp3) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png)
+
+Le plan de Project Aincrad place une ville circulaire en haut à gauche, avec un quartier de falaise plus à gauche. Le lieu marqué Dungeon est en retrait du rebord, à droite. Tolbana occupe le bas du dessin, à distance des deux autres sites.<br>
+[Project Aincrad · secteur](https://vierespada.github.io/ProjectAincrad/map1.html) · [Project Aincrad · ville](https://vierespada.github.io/ProjectAincrad/tob.html) · [Crédits Project Aincrad](https://vierespada.github.io/ProjectAincrad/)
+
+**Incidence sur la carte**
+
+Une rotation du plan ne change ni les distances au bord ni les écarts entre les sites. Reprendre éventuellement des types de chemin et de franchissement. Conserver l’implantation du roman et la vallée de Tolbana. D05, D67.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D196
+
+### Pourquoi les miles d’un site de jeu de rôle ne conviennent-ils pas ?
+
+**Conversion et incohérence d’échelle** · [1ᵉʳ](../etages/001.md)
+
+Le diamètre du disque avoisine 10 km et sa surface environ 78,54 km². Le tome 1 fournit l’ordre de grandeur provisoire de l’aire de la ville. Aria distingue un rempart en demi-cercle.<br>
+[Aria JP · 3](sources/dengeki.md#exp3) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+Living in Aincrad donne une aire de 50 miles carrés pour le premier plateau et un diamètre de 7 miles à la ville. À 1,609344 km par mile, cela ferait environ 129,5 km² de terrain et 11,27 km de diamètre urbain. Sa tour de 1 000 pieds sur 300 correspond à environ 305 m sur 91 m.<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+**Incidence sur la carte**
+
+Le diamètre proposé pour la ville dépasserait celui du plateau du roman. Garder les rapports de grandeur dans des variantes distinctes. Les chiffres arrondis en pieds ne remplacent pas les 300 m sur 100 m de la tour d’Aria. D67.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D197
+
+### La carte illustrant le groupe 51 à 75 montre-t-elle ces étages ?
+
+**Erreur d’indexation d’une image** · [4ᵉ](../etages/004.md)
+
+La carte japonaise du volume 9 montre l’escalier entre les 3ᵉ et 4ᵉ, le carré de Rovia, le lac de caldeira et les deux châteaux. Le tome 3 décrit l’arrivée sur l’îlot et les deux gorges.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003)
+
+Sur le guide JYCSD, l’illustration accompagnant le groupe 51 à 75 a le texte alternatif Floors 51-75. Le cartouche de l’escalier et les noms ロービア et ウスコ correspondent à la carte du 4ᵉ.<br>
+[Guide JYCSD · 51–75](https://sao.jycsd.com/guides/floors/) · [Rovia · image du guide](https://sao.jycsd.com/images/aincrad-floors.png)
+
+**Incidence sur la carte**
+
+Conserver l’erreur d’indexation ici seulement. Ces canaux ne sont ni un échantillon ni une carte d’ensemble des vingt-cinq étages annoncés. Il s’agit d’une reprise du même dessin, à ne pas recompter.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D198
+
+### Que rencontre-t-on à la sortie de Taft ?
+
+**Trois sources sans raccord commun** · [11ᵉ](../etages/011.md)
+
+Le roman évoque une voie à l’écart et le canal, l’auberge et l’arbre. L’épisode 3 de la série japonaise identifie la rue courbe au bord du bassin. Les limites de la ville et le paysage au-delà ne se lisent pas dans ces plans.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [The Day After · livret](https://taptaptaptaptap.net/the-day-after/) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+Catsy propose une forêt, un pied de montagne et un cours d’eau ramifié. Dans le projet communautaire Sword Art Offline, le bourg a quatre grandes portes, des carrières, une vallée et des canaux souterrains. Integral Factor montre un désert avec de l’eau près d’une pyramide.<br>
+[Catsy · plan du 11ᵉ](https://ayashi.net/sao/AincradFloor11.png) · [Catsy · statut](https://ayashi.net/sao/) · [Offline · 11](https://wiki.aincrad-guide.com/floor/11) · [IF · 11ᵉ, sable, falaises et pyramide](https://www.4gamer.net/games/396/G039655/20181024099/)
+
+**Incidence sur la carte**
+
+Comparer trois sorties possibles. Aucune ne permet de raccorder le bassin de la rue au réseau de canaux ou à une montagne déterminée. Les mines de Catsy ne sont pas une preuve d’un itinéraire obligatoire dans le roman. Voir D42, D143 et D152.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D199
+
+### Une tour au même nom garantit-elle la même direction ?
+
+**Comparaison de coordonnées d’un projet de fans** · [1ᵉʳ](../etages/001.md) · [5ᵉ](../etages/005.md) · [6ᵉ](../etages/006.md) · [8ᵉ](../etages/008.md)
+
+Aria place la première tour au nord. Sur le 5ᵉ, le récit et la planche traduits donnent le nord-est. Pour la sixième, la notice de terrain traduite situe un secteur oriental plutôt au sud-est. Pour la huitième, la carte japonaise distingue une tour au nord, en face du secteur d’arrivée.<br>
+[Aria JP · 3](sources/dengeki.md#exp3) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+Dans le wiki du projet de Team Offline, les indications depuis le milieu sont respectivement sud-est, nord-ouest, est et nord-est. Les descriptions de Stachion et de Talpha gardent pourtant des noms du roman.<br>
+[Offline · 1](https://wiki.aincrad-guide.com/floor/1) · [Offline · 5](https://wiki.aincrad-guide.com/floor/5) · [Offline · 6](https://wiki.aincrad-guide.com/floor/6) · [Offline · 8](https://wiki.aincrad-guide.com/floor/8)
+
+**Incidence sur la carte**
+
+Ne pas caler ces quatre cartes par une rotation commune. Les deux premières inversent des choix de terrain. Pour les deux autres, le secteur d’une tour et la direction d’un point depuis le centre n’ont pas la même précision. Distances en blocs, aucune conversion en mètres.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D200
+
+### Quel terrain retenir lorsque même les variantes divergent ?
+
+**Alternatives sans description du premier SAO** · [12ᵉ](../etages/012.md) · [13ᵉ](../etages/013.md) · [14ᵉ](../etages/014.md) · [16ᵉ](../etages/016.md) · [17ᵉ](../etages/017.md)
+
+Integral Factor donne un littoral au 12ᵉ, des landes au 13ᵉ, des gorges au 14ᵉ, un secteur géothermique au 16ᵉ et des bois au 17ᵉ. Les vues et le niveau de preuve diffèrent d’une fiche à l’autre.<br>
+[IF · 12ᵉ, deux visages du littoral](https://www.4gamer.net/games/396/G039655/20190124002/) · [Notice IF japonaise reprise · 12](https://mochiyuki39.com/saoif-floor12-addnews/) · [Notice IF japonaise reprise · 13](https://mochiyuki39.com/saoif-floor13-news/) · [Notice IF japonaise reprise · 14](https://mochiyuki39.com/saoif-floor14-news/) · [Annonce Steam · 16](https://store.steampowered.com/news/app/2371630/view/1825727806704263) · [Annonce Steam · 17](https://store.steampowered.com/news/app/2371630/view/5679673637648271183)
+
+Le jeu de Team Offline présente dans le même ordre une forêt géante, des aiguilles au-dessus des nuages, des îlots suspendus, un port avec un archipel et des dolines calcaires.<br>
+[Offline · 12](https://wiki.aincrad-guide.com/floor/12) · [Offline · 13](https://wiki.aincrad-guide.com/floor/13) · [Offline · 14](https://wiki.aincrad-guide.com/floor/14) · [Offline · 16](https://wiki.aincrad-guide.com/floor/16) · [Offline · 17](https://wiki.aincrad-guide.com/floor/17)
+
+**Incidence sur la carte**
+
+Garder une option par univers. Une étendue d’eau ou un pont en commun laisse de nombreuses solutions incompatibles. Les deux groupes sont exclus de la connaissance du premier SAO et restent accessibles dans les cinq fiches.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

@@ -1,0 +1,608 @@
+# Ce que proposent les lecteurs
+
+[Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
+
+**38 propositions ou vérifications sur 20 étages.** Pour 7 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+
+Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
+
+| Usage envisagé | Nombre | Lecture |
+|---|---:|---|
+| Raccord | 3 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
+| Détail | 9 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 12 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 11 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| À revoir | 1 | Source partielle, emplacement ou dessin non vérifié. |
+| Écarter | 2 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+
+## Accès par étage
+
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020)
+
+## Quelle confiance accorder au dessin ?
+
+- **SAOP sur Atwiki**. La mention 想像図 annonce un croquis imaginé. Les [quatre versions du premier plateau](../sources/premiers-jours.md) montrent comment la lecture change avec la publication des récits. Le cercle de la Cité reste un symbole. Les légendes recouvrent des liaisons possibles entre les eaux de Medai. Le nombre de lacs a donc été retiré du constat sur le dessin.
+- **World Anvil**. Le [disque de gingadude15](https://www.worldanvil.com/w/aincrad-gingadude15/map/82673267-15c6-4811-ad09-5b3aba48e55f) a été vu dans son aperçu public. Les descriptions de la région des lacs et des villages sont des passages indexés du même projet. Les symboles du dessin sans légende ne sont pas une preuve d’adresse. Sa silhouette ovale n’est pas un instrument de mesure.
+- **Project Aincrad**. Les deux vues ont été examinées sur le [site qui crédite VierEspada, RUSK et 96_mu](https://vierespada.github.io/ProjectAincrad/). Elles renseignent sur la distribution au sein de leur version. La signature individuelle des deux dessins n’a pas été établie.
+- **The Red Valkyrie**. [Catsy](https://ayashi.net/sao/) présente la carte comme une création pour son propre récit. Le dessin ne fixe ni le nord ni les dimensions. Le fait qu’une entrée se fasse par les mines est écrit sur cette carte.
+- **Living in Aincrad**. Le [répertoire de Dlayeth](https://lia-rp.weebly.com/floors.html) donne des indications sur huit étages. Les rubriques suivantes sont vides. Le renvoi Photobucket du 1ᵉʳ affiche une image de remplacement. Seul le texte est utilisé.
+- **Sword Art Offline**. Le [wiki des joueurs](https://wiki.aincrad-guide.com/floors) déclare décrire le projet Minecraft de Team Offline. Nous avons comparé vingt rubriques et les vignettes visibles pour les dix-neuf premières. Les coordonnées y sont en blocs et concernent uniquement ce jeu. Les [bonus vidéo japonais au titre voisin](../sources/bonus.md) sont indépendants.
+- **Autres pistes**. Le [wiki de SAO Minecraft](https://saominecraft.wiki.gg/wiki/Floors) indique dix étages jouables, donne trois lignes de détail dans la version lue et lie une [carte distincte](https://aincradmap.app/). Aucun contenu du plan interactif n’a été repris. Le dessin annoncé par Stalwart_simplicity sur Reddit n’a pas été confirmé visuellement. La discussion seule est citée.
+
+**Les lecteurs peuvent suggérer le remplissage d’un intervalle.** Dans le 1ᵉʳ, la rive ouest de Medai est une proposition locale. Dans le 11ᵉ, les choix de vallée ne permettent pas de placer le canal. Dans les 12ᵉ à 18ᵉ, plusieurs décors restent entièrement libres au regard des ouvrages examinés. La présence d’une option n’efface jamais cette lacune.
+
+## Étage 001
+
+**[Fiche et passages de référence](../../etages/001.md)** · De la Cité du Départ à Tolbana · connaissance du SAO initial 90 %
+
+### F001 · Le rebord central et ses passages
+
+**Raccord** · SAOP sur Atwiki · carte<br>
+[Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) · [Atwiki 1 · rév. 3](https://img.atwiki.jp/saop/attach/13/81/aincrad01_rev3.png) · [Atwiki 1 · rév. 2](https://img.atwiki.jp/saop/attach/13/21/aincrad01_rev2.png) · [Atwiki 1 · initiale](https://img.atwiki.jp/saop/attach/13/20/aincrad01.png) · [Index SAOP · 1](https://w.atwiki.jp/saop/pages/13.html)
+
+Les quatre états changent de lecture. Les deux derniers alignent grotte à gauche, canyon au milieu, ruines à droite. La quatrième version distingue le rebord et la terre haute.
+
+**Usage proposé** — Utiliser la quatrième version pour ordonner les passages et comparer les arrivées du côté de Tolbana.<br>
+**Limite** — La forme des entrées, les distances et la position des méandres restent des choix du dessin. Les anciens croquis sont utiles pour comprendre le déplacement des ruines.
+
+**Contrôle** — [SAO 1 JP · 3.5](../sources/dengeki.md#ex35) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [D115](../divergences.md#d115) · [D194](../divergences.md#d194)
+
+### F003 · Medai au bord du grand lac
+
+**Détail** · gingadude15, World Anvil · texte et carte<br>
+[gingadude15 · plan](https://www.worldanvil.com/w/aincrad-gingadude15/map/82673267-15c6-4811-ad09-5b3aba48e55f) · [gingadude15 · Région lacustre](https://www.worldanvil.com/w/aincrad-gingadude15/a/floor-one-lake-region-location) · [gingadude15 · Medai](https://www.worldanvil.com/w/aincrad-gingadude15/a/medai-village-settlement) · [gingadude15 · Présentation du 1ᵉʳ](https://www.worldanvil.com/w/aincrad-gingadude15/a/floor-1-location)
+
+Le dessin regroupe six lacs à droite. La notice place un petit port sur le côté ouest du plus grand. Un chemin venant du bas bifurque vers le lac et le bois.
+
+**Usage proposé** — Examiner l’arrivée en terrasse au-dessus du grand lac et l’option d’un débarcadère de pêche à l’ouest. Garder libre la relation entre les six plans d’eau.<br>
+**Limite** — La desserte du port, le nombre de lacs et la rive sont propres au projet. La montagne sur la route de Medai reste à représenter d’après les récits annexes.
+
+**Contrôle** — [Aria JP · 3](../sources/dengeki.md#exp3) · [Aria JP · 5](../sources/dengeki.md#exp5) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [D114](../divergences.md#d114) · [D194](../divergences.md#d194)
+
+### F004 · Lisières et arrivée à Horunka
+
+**Raccord** · gingadude15, World Anvil · texte et carte<br>
+[gingadude15 · plan](https://www.worldanvil.com/w/aincrad-gingadude15/map/82673267-15c6-4811-ad09-5b3aba48e55f) · [gingadude15 · Horunka](https://www.worldanvil.com/w/aincrad-gingadude15/a/horunka-settlement) · [gingadude15 · Tolbana](https://www.worldanvil.com/w/aincrad-gingadude15/a/tolbana-settlement) · [gingadude15 · Cité du Départ](https://www.worldanvil.com/w/aincrad-gingadude15/a/town-of-beginnings-settlement)
+
+Un chemin en fourche dessert les bois et le secteur lacustre. Une traverse rejoint les deux côtés du dessin. Le texte place Horunka dans la forêt au nord-ouest de la Cité, entre une entrée au sud et un départ au nord.
+
+**Usage proposé** — Étudier la traverse comme petite voie locale en forêt et distinguer le seuil du village du passage de la grotte.<br>
+**Limite** — Conserver la sortie nord-ouest. La fourche ne remplace pas les trois voies du roman et de ses compléments. Impossible d’identifier la vallée exacte des moulins par les symboles seuls.
+
+**Contrôle** — [SAO 1 JP · 3.5](../sources/dengeki.md#ex35) · [SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [D115](../divergences.md#d115) · [D161](../divergences.md#d161)
+
+### F005 · Chemins de corniche
+
+**Variante** · Project Aincrad, site VierEspada par RUSK et 96_mu · carte<br>
+[Project Aincrad · secteur](https://vierespada.github.io/ProjectAincrad/map1.html) · [Crédits Project Aincrad](https://vierespada.github.io/ProjectAincrad/)
+
+La carte montre une place en bord de falaise à gauche de la ville, des branches de chemin autour des collines et des passages près d’une cabane de pêche. Tolbana touche le bas du dessin, le donjon est à droite près d’une eau claire.
+
+**Usage proposé** — Comparer la densité des pistes en lacets et la façon dont un chemin secondaire contourne un éperon rocheux.<br>
+**Limite** — L’orientation et les distances relatives s’accordent mal avec les deux pôles du roman. Le point « Dungeon » identifie le lieu de ce projet, sans garantir sa fonction exacte dans SAO.
+
+**Contrôle** — [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](../sources/dengeki.md#ex2) · [Aria JP · 3](../sources/dengeki.md#exp3) · [Aria JP · 5](../sources/dengeki.md#exp5) · [D195](../divergences.md#d195)
+
+### F006 · Couronne d’eau et franchissements urbains
+
+**Détail** · Project Aincrad, site VierEspada par RUSK et 96_mu · carte<br>
+[Project Aincrad · ville](https://vierespada.github.io/ProjectAincrad/tob.html) · [Project Aincrad · secteur](https://vierespada.github.io/ProjectAincrad/map1.html) · [Crédits Project Aincrad](https://vierespada.github.io/ProjectAincrad/)
+
+Sur le plan de la ville, deux bandes rouges bordent la place centrale. Une suite de surfaces bleu clair coupées par de courts tabliers suit l’arc supérieur droit. Des carrés plantés et des fontaines occupent les interstices.
+
+**Usage proposé** — Retenir comme option de quartier un petit bassin courbe traversé par deux passages courts, au contact de placettes arborées.<br>
+**Limite** — Les couleurs ne permettent de fixer ni niveau d’eau ni matériau. Le dôme sombre n’a pas de légende de palais. Ne pas s’en servir pour orienter le plan ou imposer une rivière entre la place et l’église.
+
+**Contrôle** — [SAO 1 JP · 3.1](../sources/dengeki.md#ex31) · [SAO 1 JP · 3.2](../sources/dengeki.md#ex32) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [D67](../divergences.md#d67) · [D137](../divergences.md#d137) · [D167](../divergences.md#d167)
+
+### F009 · Bois entre Tolbana et la tour
+
+**À revoir** · Stalwart_simplicity sur Reddit · texte<br>
+[Stalwart_simplicity · limites](https://www.reddit.com/r/swordartonline/comments/1kke1uv/drew_a_rough_map_of_floor_1/)
+
+L’auteur indique avoir croisé Progressive et les deux récits des premiers jours. Il hésite entre la région de Medai et le bois d’Horunka pour un lieu du film et laisse ouverte la taille du bois en amont de la tour.
+
+**Usage proposé** — Conserver l’incertitude sur le bois. Revoir séparément les plans du film et le relief de chacun des deux secteurs.<br>
+**Limite** — Le texte de présentation a été lu. Les positions dessinées n’ont pas pu être vérifiées. Aucune grotte du film n’a reçu de coordonnées issues de ce message.
+
+**Contrôle** — [Aria JP · 2](../sources/dengeki.md#exp2) · [Aria JP · 3](../sources/dengeki.md#exp3) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [D114](../divergences.md#d114) · [D115](../divergences.md#d115)
+
+### F011 · La Cité de sept miles
+
+**Écarter** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Le site attribue à la ville un diamètre de 7 miles pour un plateau de 50 miles carrés. Il nomme Horunka à dix bâtiments et évoque une voie à travers les bois ou les lacs.
+
+**Usage proposé** — Revenir aux textes du roman pour les ordres de grandeur. Les dix bâtiments se contrôlent déjà dans Le Premier Jour.<br>
+**Limite** — Le diamètre urbain dépasserait celui du disque du roman. Le site d’hébergement ne renvoie plus le dessin avec la page lue.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [Aria JP · 3](../sources/dengeki.md#exp3) · [D67](../divergences.md#d67) · [D196](../divergences.md#d196)
+
+### F021 · Un bois, une arène, une tour au sud-est
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 1](https://wiki.aincrad-guide.com/floor/1)
+
+Une piste terreuse coupe un bois clair. Le texte place une arène au nord-ouest de la ville, des carrières de part et d’autre et la tour au sud-est du centre.
+
+**Usage proposé** — Examiner le changement de densité du bois au passage d’une piste. Conserver la variante de l’arène pour référence.<br>
+**Limite** — La tour du premier plateau est au nord dans Aria. L’orientation de ce jeu ne permet pas de retourner l’itinéraire du roman.
+
+**Contrôle** — [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [Aria JP · 3](../sources/dengeki.md#exp3) · [Aria JP · 5](../sources/dengeki.md#exp5) · [D195](../divergences.md#d195) · [D199](../divergences.md#d199)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 002
+
+**[Fiche et passages de référence](../../etages/002.md)** · Les mesas d’Urbus et de Taran · connaissance du SAO initial 75 %
+
+### F002 · L’étranglement entre les deux groupes de mesas
+
+**Raccord** · SAOP sur Atwiki · carte<br>
+[Atwiki · croquis du 2ᵉ](https://img.atwiki.jp/saop/attach/35/19/aincrad02.png) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html)
+
+Quatre hauteurs tabulaires occupent le haut du dessin, dont celle d’Urbus. Marome est plus à droite et un peu plus bas. En bas du croquis, le signe de Taran est voisin de celui de la tour. Une seule bande verte traverse les versants bruns.
+
+**Usage proposé** — Étudier une descente entre les deux groupes de reliefs. Garder les deux bourgades sur des hauteurs évidées et l’approche du vallon minier distincte.<br>
+**Limite** — Aucune échelle ni flèche nord imprimée. Le lien visible ne suffit pas à interdire des contournements. Le renvoi à la forge n’établit pas l’emprise d’un atelier.
+
+**Contrôle** — [Progressive 1 · Rondo JP](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [D07](../divergences.md#d07)
+
+### F012 · Clairière à la source
+
+**Détail** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Le texte lie la pointe sud à une hauteur avec un arbre solitaire, une source et des parois. L’ouest d’Urbus s’ouvre sur la savane puis des terres nues.
+
+**Usage proposé** — Garder le contraste entre la clairière fermée et l’horizon dégagé des pâtures. Le cheminement souterrain est à lire directement dans G2.<br>
+**Limite** — Les mentions de Marome dans les rubriques voisines lui donnent des apparences différentes. Ce projet ne tranche ni le gabarit du village ni le statut de la forge.
+
+**Contrôle** — [G2 · Interlude EN](../lectures.md#concordance-des-exemplaires) · [Gourmet Seekers 2 JP](https://booklive.jp/product/index/title_id/20070041/vol_no/002) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [D07](../divergences.md#d07)
+
+### F022 · Lagons et quais
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 2](https://wiki.aincrad-guide.com/floor/2)
+
+Une bande étroite de sable sépare deux étendues d’eau. Les lagons, les pitons de mer et un hameau de pêche au sud-ouest forment le décor.
+
+**Usage proposé** — Étudier la lisibilité d’un passage étroit entre deux eaux si une rive secondaire est retenue ailleurs.<br>
+**Limite** — Ce thème littoral ne décrit ni la mesa d’Urbus ni le vallon minier de Marome.
+
+**Contrôle** — [G2 · Interlude EN](../lectures.md#concordance-des-exemplaires) · [Progressive 1 · Rondo JP](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 003
+
+**[Fiche et passages de référence](../../etages/003.md)** · Zumfut et le passage occidental · connaissance du SAO initial 75 %
+
+### F013 · Camp, forêt et prairie
+
+**Détail** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Flora est un groupe de tentes de tailles différentes. Delilah est donné comme village principal dans une prairie. Un secteur de forêt réduit la visibilité.
+
+**Usage proposé** — Reprendre éventuellement la variation des tentes pour des campements hors champ, une fois les mesures du récit appliquées.<br>
+**Limite** — Le rôle de ville principale revient à Zumfut dans les romans. Les noms de ce projet et la prairie dominante restent propres au jeu de rôle.
+
+**Contrôle** — [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+### F023 · Oasis à distance du centre
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 3](https://wiki.aincrad-guide.com/floor/3)
+
+Une trouée d’eau et quelques arbres ponctuent les dunes. Trois bourgs sont disposés loin du centre, au sud, à l’ouest et au nord-ouest.
+
+**Usage proposé** — Garder le principe de petites localités distantes, à examiner sur leur réseau propre.<br>
+**Limite** — Le désert n’est pas le couvert boisé de la carte du roman et du camp de la gorge.
+
+**Contrôle** — [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 004
+
+**[Fiche et passages de référence](../../etages/004.md)** · De Rovia aux deux châteaux · connaissance du SAO initial 90 %
+
+### F010 · Rovia classée sous le groupe 51 à 75
+
+**Écarter** · Guide de lecteurs JYCSD · image<br>
+[Guide JYCSD · 51–75](https://sao.jycsd.com/guides/floors/) · [Rovia · image du guide](https://sao.jycsd.com/images/aincrad-floors.png)
+
+Le dessin montre les deux châteaux, la baie d’Usko, la ville rectangulaire et l’escalier depuis le 3ᵉ. Le texte alternatif de l’image vise les étages 51 à 75.
+
+**Usage proposé** — Retrouver la planche dans le tome 9 de Progressive et garder uniquement sa lecture pour le 4ᵉ.<br>
+**Limite** — Cette republication ne fournit aucun repère pour les 51ᵉ à 75ᵉ et ne confirme pas une seconde fois la planche de l’édition.
+
+**Contrôle** — [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [D197](../divergences.md#d197)
+
+### F014 · Bourg sous la neige
+
+**Variante** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Snowfrost juxtapose de petites maisons, une étendue gelée et un secteur de grotte.
+
+**Usage proposé** — Comparer l’éclairage d’un hameau dans la neige. Garder la proposition dans un croquis hivernal distinct.<br>
+**Limite** — Aucune preuve de gel de la boucle navigable de Rovia ou de ses deux défilés. Les canaux du roman gardent leur priorité.
+
+**Contrôle** — [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [D99](../divergences.md#d99) · [D100](../divergences.md#d100)
+
+### F024 · Colonnes et tumulus
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 4](https://wiki.aincrad-guide.com/floor/4)
+
+De grands fûts et des ruines dominent des herbes blondes. Un hameau agricole est situé au-delà de la tour dans le sud du plateau.
+
+**Usage proposé** — Conserver le contraste de taille du hameau et des colonnes comme référence de composition.<br>
+**Limite** — La vignette ne montre pas de Rovia. Ni ce décor ni la version sèche de la bêta ne changent les itinéraires d’eau du jeu d’origine.
+
+**Contrôle** — [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 005
+
+**[Fiche et passages de référence](../../etages/005.md)** · Karluin, les mines et le dédale · connaissance du SAO initial 80 %
+
+### F015 · Un passage entre deux bourgs
+
+**Variante** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Un canyon sec relie des agglomérations. Le projet place des habitations en dôme à Armadillo et une seule porte dans le mur de brique de Fortaleza.
+
+**Usage proposé** — Étudier l’effet d’un passage resserré entre deux échappées, à l’échelle d’une ruine seulement.<br>
+**Limite** — Le terrain désertique et les villes nommées ne remplacent ni Karluin ni les vestiges du nord-est.
+
+**Contrôle** — [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [D81](../divergences.md#d81)
+
+### F025 · Ruines humides
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 5](https://wiki.aincrad-guide.com/floor/5)
+
+Une eau claire, des paliers de rive sous de grands arbres et des vestiges noyés composent une forêt tropicale.
+
+**Usage proposé** — Comparer les paliers d’un bassin isolé avec les maçonneries des ruines.<br>
+**Limite** — Le caractère tropical, la tour au nord-ouest et le temple enfoui ne remplacent pas la ville du sud et la tour du nord-est.
+
+**Contrôle** — [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [D81](../divergences.md#d81) · [D199](../divergences.md#d199)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 006
+
+**[Fiche et passages de référence](../../etages/006.md)** · Stachion, le lac étoilé et les cinq secteurs · connaissance du SAO initial 85 %
+
+### F016 · Habitat de lisière
+
+**Détail** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+L’équipe propose des constructions en bois et des tentes au voisinage d’un bois serré, ainsi qu’une chute d’eau.
+
+**Usage proposé** — Évaluer de petits abris temporaires dans une lisière du secteur boisé, sans leur donner un nom de ville.<br>
+**Limite** — La forêt ne peut pas recouvrir indifféremment les cinq secteurs. Aucune cascade n’est placée au lac à partir de cette seule page.
+
+**Contrôle** — [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+### F026 · Un centre à découpes colorées
+
+**Détail** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 6](https://wiki.aincrad-guide.com/floor/6)
+
+La place de Stachion est couverte de motifs vifs autour d’un élément central. La notice associe au lac de Talpha des terrasses, des gorges, des falaises et des carrières au nord et au sud de la ville.
+
+**Usage proposé** — Examiner la distance à laquelle les contrastes restent lisibles sur le dallage. Les paliers d’herbes pourraient adoucir les bords des terrasses.<br>
+**Limite** — Les couleurs ne fixent ni le pas de la grille ni l’emplacement du portail. Le guide place la tour à l’est. La notice de terrain traduite la place plutôt au sud-est.
+
+**Contrôle** — [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [D87](../divergences.md#d87) · [D199](../divergences.md#d199)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 007
+
+**[Fiche et passages de référence](../../etages/007.md)** · Deux routes entre レクシオ et la tour · connaissance du SAO initial 85 %
+
+### F017 · Bourg de pierre en montagne
+
+**Variante** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+Nimbus se trouve dans une montagne, sous un plafond de cristaux lumineux verts. Un second bourg propose un ensemble bâti autour d’une arène.
+
+**Usage proposé** — Comparer le contraste entre un extérieur rocheux et un abri coloré, uniquement pour une variante des hauteurs.<br>
+**Limite** — Le premier plan reste celui des deux routes de Lexio à la tour et du bourg de loisirs au sud. La lumière verte ne caractérise pas le plateau entier.
+
+**Contrôle** — [Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [D94](../divergences.md#d94) · [D95](../divergences.md#d95)
+
+### F027 · Cavernes en eau
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 7](https://wiki.aincrad-guide.com/floor/7)
+
+Une traversée sombre entre des rives lumineuses accompagne des descriptions de mousse, de cristaux, de rivières et d’une voûte noyée.
+
+**Usage proposé** — Réserver ce mélange de reflets et de mousse à l’étude d’une éventuelle cavité.<br>
+**Limite** — Le plateau de Lexio possède des routes de montagne et un rivage fréquenté. Le souterrain du projet ne décrit pas l’ensemble de la surface.
+
+**Contrôle** — [Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [D94](../divergences.md#d94)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 008
+
+**[Fiche et passages de référence](../../etages/008.md)** · Friben et le lac annulaire · connaissance du SAO initial 80 %
+
+### F018 · Habitat suspendu
+
+**Détail** · Living in Aincrad, site tenu par Dlayeth · texte<br>
+[Living in Aincrad](https://lia-rp.weebly.com/floors.html)
+
+À Florenthia, les logements emploient de petites branches. Les boutiques et auberges occupent l’intérieur des troncs au-dessus de l’eau. Friben a une autre entrée dans la liste.
+
+**Usage proposé** — Conserver comme idée secondaire un palier entre galerie et alvéole dans un tronc, au-delà des points déjà repérés.<br>
+**Limite** — La grande agglomération et les ponts visibles du plateau ne doivent pas être déplacés. Aucun lien démontré entre ce village et le rocher de Friben.
+
+**Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [D96](../divergences.md#d96) · [D97](../divergences.md#d97)
+
+### F028 · Chemin entre les arbres
+
+**Détail** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 8](https://wiki.aincrad-guide.com/floor/8)
+
+La forêt inondée est parcourue par une longue passerelle de bois. De grands houppiers et des troncs espacés alternent de part et d’autre de l’axe.
+
+**Usage proposé** — Comparer un passage périphérique étroit et les franchissements majeurs sur le plan original.<br>
+**Limite** — Le nombre de ponts de Friben et la forme du lac annulaire ne se déduisent pas d’une vue d’approche. La tour de ce jeu est au nord-est.
+
+**Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [D96](../divergences.md#d96) · [D199](../divergences.md#d199)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 009
+
+**[Fiche et passages de référence](../../etages/009.md)** · Un lac aux environs de la capitale · connaissance du SAO initial 25 %
+
+### F029 · Lac ou coulée de lave
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 9](https://wiki.aincrad-guide.com/floor/9)
+
+Un passage sombre traverse une grande surface orangée. La notice mentionne une ancienne fonderie, de la cendre, des rivières de magma et un bassin thermal à l’est du refuge.
+
+**Usage proposé** — Garder le décor industriel comme variante autonome et documenter la chaleur de la scène.<br>
+**Limite** — La petite barque du souvenir japonais impose un lac navigable. Aucune équivalence avec la coulée de magma.
+
+**Contrôle** — [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [D89](../divergences.md#d89)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 010
+
+**[Fiche et passages de référence](../../etages/010.md)** · Une ville et un souvenir de la bêta · connaissance du SAO initial 5 %
+
+### F030 · Une source aux portes d’un bourg enneigé
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 10](https://wiki.aincrad-guide.com/floor/10)
+
+La page associe neige, sapins, un lac gelé et une source chaude au nord de Frostveil. La vue montre de hauts toits en pente dans les conifères.
+
+**Usage proposé** — Conserver l’idée d’une entrée de ville où l’eau chaude reste visible sous un couvert hivernal.<br>
+**Limite** — Le témoignage du roman sur un étal ne renseigne ni le climat ni le profil de la ville. La bêta et le nom du bourg de ce jeu restent séparés.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](../lectures.md#concordance-des-exemplaires) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 011
+
+**[Fiche et passages de référence](../../etages/011.md)** · Taft, le bassin et l’auberge · connaissance du SAO initial 35 %
+
+### F007 · Taft à la jonction de la forêt et des collines
+
+**Libre** · Catsy, The Red Valkyrie · carte<br>
+[Catsy · plan du 11ᵉ](https://ayashi.net/sao/AincradFloor11.png) · [Catsy · statut](https://ayashi.net/sao/)
+
+Taft apparaît en bas à droite, près de la lisière de Taftwood et d’un cours d’eau en Y. Un bras va vers Highcroft, un autre longe les collines et atteint une étendue d’eau près de Migrant Village. Le troisième rejoint le bas du disque.
+
+**Usage proposé** — Étudier une sortie de bourg en lisière, avec un paysage de piémont et un sentier au bord d’un bras d’eau.<br>
+**Limite** — Le plan n’impose ni cap, ni pente, ni sens du courant. Il ne fait pas entrer ce cours d’eau dans la ville. Son auteur qualifie expressément la carte de création pour son récit.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D42](../divergences.md#d42) · [D198](../divergences.md#d198)
+
+### F008 · La crête de Weilan et le trajet des mines
+
+**Libre** · Catsy, The Red Valkyrie · carte<br>
+[Catsy · plan du 11ᵉ](https://ayashi.net/sao/AincradFloor11.png) · [Catsy · statut](https://ayashi.net/sao/)
+
+La crête en diagonale porte l’indication d’un relief infranchissable. Le donjon est accessible par les mines selon la légende. Un autre lac, une fortification et un marais occupent le haut droit du dessin.
+
+**Usage proposé** — Tester deux bassins visuels séparés par un relief continu avec une traversée souterraine, sans décider de son entrée dans Taft.<br>
+**Limite** — Les deux vallées, le marais et les noms des lieux en dehors de Taft relèvent de la fiction. La vue ne donne ni coupe, ni jonction par l’eau.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [IF · 11ᵉ, sable, falaises et pyramide](https://www.4gamer.net/games/396/G039655/20181024099/) · [D143](../divergences.md#d143) · [D198](../divergences.md#d198)
+
+### F031 · Quatre portes et une vallée
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 11](https://wiki.aincrad-guide.com/floor/11)
+
+À Taft, un large emmarchement occupe une place encadrée de maisons sur deux niveaux ou davantage. La ville fortifiée donne sur des vallées par quatre grandes portes et plusieurs petites. Des carrières se trouvent au sud-ouest et au nord-est. Une grille marque un ancien drain dans les vallées lointaines.
+
+**Usage proposé** — Examiner un élargissement de la rue vers une place à degrés et la sortie par une porte secondaire près des ateliers.<br>
+**Limite** — Le drain du projet dessert cinq niveaux de canaux. Aucun raccord démontré avec la galerie du tome 2 ou le bassin de la rue de l’épisode 3.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [D42](../divergences.md#d42) · [D198](../divergences.md#d198)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 012
+
+**[Fiche et passages de référence](../../etages/012.md)** · Un littoral dans le jeu · connaissance du SAO initial 0 %
+
+### F032 · Une clairière au pied de la tour
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 12](https://wiki.aincrad-guide.com/floor/12)
+
+Un grand arbre sert de tour, avec un lac et des clairières dans un peuplement d’arbres géants. La vue montre une place presque circulaire bordée de parterres clairs au pied d’un tronc.
+
+**Usage proposé** — Option d’un dégagement clair au débouché d’une forêt, avec un repère vertical visible de loin.<br>
+**Limite** — Le littoral d’Integral Factor décrit un autre décor. La vision d’une chambre hésitant entre les 11ᵉ et 12ᵉ ne détermine aucun terrain de forêt.
+
+**Contrôle** — [IF · 12ᵉ, deux visages du littoral](https://www.4gamer.net/games/396/G039655/20190124002/) · [Notice IF japonaise reprise · 12](https://mochiyuki39.com/saoif-floor12-addnews/) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [D39](../divergences.md#d39) · [D200](../divergences.md#d200)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 013
+
+**[Fiche et passages de référence](../../etages/013.md)** · Les étendues du jeu · connaissance du SAO initial 0 %
+
+### F033 · Un tablier entre deux promontoires
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 13](https://wiki.aincrad-guide.com/floor/13)
+
+Le guide décrit prairies d’altitude et crêtes au-dessus des nuages. Sur la vue, une liaison étroite relie deux falaises dans la lumière basse.
+
+**Usage proposé** — Étudier un franchissement découvrant le vide entre deux promenades sur les hauteurs.<br>
+**Limite** — La lande et les cavités d’Integral Factor constituent une autre version. La hauteur du tablier et l’épaisseur de la brume sont inconnues.
+
+**Contrôle** — [Notice IF japonaise reprise · 13](https://mochiyuki39.com/saoif-floor13-news/) · [やかん · IF, 13ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867716544.html) · [D200](../divergences.md#d200)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 014
+
+**[Fiche et passages de référence](../../etages/014.md)** · Les gorges du jeu · connaissance du SAO initial 0 %
+
+### F034 · Cours et jardins disjoints
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 14](https://wiki.aincrad-guide.com/floor/14)
+
+Des jardins et des cours en partie ruinés flottent au-dessus du vide. Des mottes rocheuses isolées apparaissent au-dessus d’une couche claire de nuages.
+
+**Usage proposé** — Conserver comme option de paysage fragmenté, à comparer avec les gorges d’Integral Factor.<br>
+**Limite** — Les îlots vus dans le générique ou autour du château ne justifient pas de les accrocher à cet étage. Aucun sentier continu n’est attesté par cette vue.
+
+**Contrôle** — [Notice IF japonaise reprise · 14](https://mochiyuki39.com/saoif-floor14-news/) · [やかん · IF, 14ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867868874.html) · [D200](../divergences.md#d200)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 015
+
+**[Fiche et passages de référence](../../etages/015.md)** · Un étage sans affectation sûre · connaissance du SAO initial 0 %
+
+### F035 · Une lande et une tour éclairée
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 15](https://wiki.aincrad-guide.com/floor/15)
+
+La page propose une lande sombre, un bois suspendu et des sépultures. La vue de nuit montre un volume haut et ajouré, avec de rares points chauds au sol.
+
+**Usage proposé** — Comparer la silhouette verticale au ciel nocturne et le guidage du chemin par des lumières espacées.<br>
+**Limite** — Aucun repère du premier SAO ne localise cette lande. La mention d’une forteresse dans la dizaine ne fixe pas le 15ᵉ.
+
+**Contrôle** — [Index SAOP · 15](https://w.atwiki.jp/saop/pages/416.html)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 016
+
+**[Fiche et passages de référence](../../etages/016.md)** · Le réseau géothermique du jeu · connaissance du SAO initial 0 %
+
+### F036 · Front de mer de Halyard
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 16](https://wiki.aincrad-guide.com/floor/16)
+
+Une ville portuaire dessert vingt îles selon le wiki. Une tour se détache au-dessus d’un long front de quais sur supports verticaux.
+
+**Usage proposé** — Garder l’idée d’une ligne de quais et de traversées successives entre îles. Le nombre d’îles reste libre dans toute étude ultérieure.<br>
+**Limite** — Les vapeurs et les zones géothermiques du jeu Integral Factor ne complètent pas ce plan. Le wiki donne une position de tour tout en précisant que le labyrinthe est mal connu.
+
+**Contrôle** — [Annonce Steam · 16](https://store.steampowered.com/news/app/2371630/view/1825727806704263) · [やかん · IF, 16ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979847834.html) · [D200](../divergences.md#d200)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 017
+
+**[Fiche et passages de référence](../../etages/017.md)** · Le bois ancien du jeu · connaissance du SAO initial 0 %
+
+### F037 · Une doline en gradins
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 17](https://wiki.aincrad-guide.com/floor/17)
+
+Un bassin turquoise occupe le fond d’un grand creux dont les flancs sont étagés. La page évoque du calcaire, des gouffres et des marches de travertin.
+
+**Usage proposé** — Examiner une coupe où l’eau signale le fond de la doline, avec une promenade le long d’une terrasse haute.<br>
+**Limite** — Le bois ancien et les terrains volcaniques d’Integral Factor n’établissent ni le travertin ni cette dépression.
+
+**Contrôle** — [Annonce Steam · 17](https://store.steampowered.com/news/app/2371630/view/5679673637648271183) · [IF · 17ᵉ, forêt et arènes d’événement](https://gamebiz.jp/news/382441) · [やかん · IF, 17ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12882746869.html) · [D200](../divergences.md#d200)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 018
+
+**[Fiche et passages de référence](../../etages/018.md)** · Une position dans la dizaine · connaissance du SAO initial 0 %
+
+### F038 · L’enceinte en anneaux
+
+**Libre** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 18](https://wiki.aincrad-guide.com/floor/18)
+
+Le texte distribue fossés et ouvrages défensifs autour d’un château à enceintes successives. Une grande roue domine l’eau dans la vignette.
+
+**Usage proposé** — Garder le couple fossé et chaussée de franchissement comme proposition urbaine. Le rôle hydraulique de la roue reste ouvert.<br>
+**Limite** — Aucun texte du premier SAO consulté ne donne ce plan. L’allusion à une forteresse sous une montagne entre les 11ᵉ et 19ᵉ ne fixe pas le 18ᵉ.
+
+**Contrôle** — [Index SAOP · 18](https://w.atwiki.jp/saop/pages/419.html)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 019
+
+**[Fiche et passages de référence](../../etages/019.md)** · La colline de la Croix · connaissance du SAO initial 55 %
+
+### F039 · Prés humides et haies
+
+**Détail** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
+[Offline · 19](https://wiki.aincrad-guide.com/floor/19)
+
+Le paysage de Ralberg assemble vergers, prés irrigués, haies et un bois en marge. Un bâtiment haut en bois domine les parcelles. Les saisons du labyrinthe changent dans le jeu.
+
+**Usage proposé** — Examiner les haies comme transition secondaire entre la ville et la montée, sans déterminer la direction de la colline.<br>
+**Limite** — Les arbres nus, la dalle et l’ambiance brumeuse du récit priment sur les changements de saison du projet.
+
+**Contrôle** — [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [Re:Aincrad 5 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/005) · [D153](../divergences.md#d153)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 020
+
+**[Fiche et passages de référence](../../etages/020.md)** · La ruelle et la forêt claire · connaissance du SAO initial 45 %
+
+### F040 · Ancienne fête foraine
+
+**Variante** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte<br>
+[Offline · 20](https://wiki.aincrad-guide.com/floor/20)
+
+La page décrit un parc forain délaissé avec tentes, manèges et champs desséchés. Des excavations de carrière sont mentionnées séparément.
+
+**Usage proposé** — Conserver la fête foraine comme idée alternative autonome pour un secteur inconnu.<br>
+**Limite** — Le bois ensoleillé et l’étroite ruelle d’auberge restent les points de départ. Le manoir de Mystery Labyrinth est une troisième proposition, sans liaison à cette fête.
+
+**Contrôle** — [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Mystery Labyrinth · 迷宮館の殺人 JP](https://booklive.jp/product/index/title_id/20071229/vol_no/001) · [D125](../divergences.md#d125)
+
+[Retour aux étages](#accès-par-étage)
