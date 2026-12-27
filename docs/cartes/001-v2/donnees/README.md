@@ -33,3 +33,21 @@ La [grille PNG 16 bits](hauteurs.png) et la [grille brute R16 compressée](haute
 Le zéro du projet est la prairie de l’ouest. Du point de vue du roman, la sous-face de la dalle supérieure se voit à 100 m au-dessus de cette prairie. Les collines, le rebord et la pente des accès sont dessinés pour le projet. Tolbana occupe une terrasse à 13,40 m, les deux rives portant le tablier du pont. Le terrain nu descend sous celui-ci. Le fût repose à 0 m. Les altitudes des grands plans d’eau sont celles de la surface. Les fonds des lacs, le lit précis des rivières, les petits ouvrages, les étages des bâtiments et les collisions ne sont pas décrits par cette grille.
 
 Le [script de fabrication](../fabrication/relief.cjs) produit les deux grilles et [leur version locale pour le lecteur](hauteurs.js). La lecture au clic interpole les quatre sommets valides de la maille. Au bord du disque, elle normalise les poids en excluant les sommets de valeur nulle.
+
+## Galeries et tour
+
+Les [23 plans en coordonnées locales](interieurs.json) contiennent la grotte d’Horunka, les ruines de Medai, le passage sous la Cité et les vingt niveaux **du même fût**, à l’intérieur du premier plateau. Le colimaçon termine la montée à la dalle du deuxième. Le système métrique est le même qu’à l’extérieur.
+
+| Champ | Lecture |
+|---|---|
+| `spine` | Suite de points (x, y, z) sur le parcours principal. La longueur `distance` est sa projection horizontale en mètres. |
+| `annexes` | Lignes (x, y) de couloirs desservies par le réseau. Leur fond et leur plafond restent à modéliser. |
+| `pieces` | Centre (x, y), largeur, profondeur et type de salle. Une enveloppe de dessin peut entourer un sol irrégulier. |
+| `stairs` | Indices des deux extrémités d’une volée sur le parcours, depuis zéro, puis nombre de marches proposées. |
+| `stations` | Arrêts commentés. Le code `o` désigne un motif attesté et `x` une création. L’adresse de chaque arrêt est libre. |
+| `h`, `height` | Dans la tour, altitude du palier et hauteur du niveau avec sa dalle. `prev` et `next` désignent les niveaux raccordés. |
+| `sources`, `dims` | Numéros des passages L et identifiants des mesures C à l’appui du plan. `appui` et `dessin` précisent ce qui relève de l’œuvre et de la composition. |
+
+Les deux extrémités de la grotte et des ruines ainsi que les marches de la Cité coïncident avec la surface interpolée à moins de 3 cm dans le modèle numérique. C’est un contrôle des fichiers du projet. Les livres ne donnent pas cette précision. Les mouvements verticaux dans les cages d’escalier entre niveaux sont représentés par des paliers sur le même axe.
+
+La grotte fait 488 m au sol et sa chambre mesure environ 20 × 35 m. Les ruines s’étendent sur 421 m de trajet. Les marches de la Cité conduisent sur 674 m jusqu’au socle du cube. La montée dans la tour emprunte 19 niveaux de 4,6 m et un dernier volume de 12,6 m. Les parcours horizontaux dans le fût totalisent 7,85 km, hors colimaçons. Les longueurs des parcours, la distribution et les altitudes sont entièrement proposées.

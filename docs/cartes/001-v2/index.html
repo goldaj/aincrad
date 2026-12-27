@@ -1,110 +1,260 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102636">
-  <meta name="color-scheme" content="light">
-  <title>Aincrad · Atlas du premier plateau</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112736'/%3E%3Cpath fill='%23f4ce85' d='M16 1l5 8H11zm-9 10h18l-3 3H10zm-4 5h26l-4 4H7zm6 6h14l-7 9z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="atlas.css">
-</head>
-<body>
-  <svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
-    <symbol id="i-rose" viewBox="0 0 46 54"><g stroke="currentColor" fill="none" stroke-width="1.25"><path d="M23 1v9M23 44v9M2 27h6M38 27h6"/><path d="M10 13a19 19 0 0 0 7 32M36 13a19 19 0 0 1-7 32" stroke-opacity=".7"/><path d="m23 6 6 12H17zm-9 15h18l-2 4H16zm-4 7h26l-3 4H13zm3 7h20l-5 4H18zm6 7h8l-4 6z"/><path d="M20 15h6l-3-7ZM14 30h18m-14-7h10" fill="currentColor"/></g></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 17h9a3 3 0 1 0 0-6H8a2.5 2.5 0 0 1 0-5h8"/></symbol>
-    <symbol id="i-level" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 3-5 6 11zm4.5-8 2.5 2 2-2m-1 8 3-6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12 3 3 5.7-6M12 3V1m0 22v-2M3 12H1m22 0h-2"/></symbol>
-    <symbol id="i-plans" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h8v8m5-9h5m-10 1h2M11 3v5"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C8 3 6 3 2 3v15c4 0 7 0 10 3 3-3 6-3 10-3V3c-4 0-6 0-10 3zm0 0v15"/></symbol>
-    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
-    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
-    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22Zm3-3 3 3m0-6 2 2m1-5 3 3m0-6 2 2"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></symbol>
-    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 15V4h11m5 7v9H8M10 14 21 3h-5m5 0v6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.6-7.5 12-7.5 12S4.5 15.6 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-3v-.8"/></symbol>
-    <symbol id="i-images" viewBox="0 0 24 24"><path d="M2 4h20v16H2zm1 14 6-7 5 6 3-4 5 5"/><circle cx="15" cy="9" r="1.6"/></symbol>
-    <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
-    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/><path d="M17 3v7m-3.5-3.5h7"/></symbol>
-  </defs></svg>
-  <header id="head">
-    <button class="brand" data-act="home" title="Retour au plateau" aria-label="Aincrad, revenir au plateau"><svg><use href="#i-rose"/></svg><span>AINCRAD<small>Atlas du château</small></span><i></i><b>01<small lang="ja">第 1 層</small></b></button>
-    <nav id="modes" aria-label="Afficher la carte">
-      <button data-mode="map" aria-label="Carte" aria-pressed="true"><svg><use href="#i-map"/></svg><span>Carte</span></button>
-      <button data-mode="route" aria-label="Itinéraires" aria-pressed="false"><svg><use href="#i-route"/></svg><span>Itinéraires</span></button>
-      <button data-mode="height" aria-label="Relief" aria-pressed="false"><svg><use href="#i-level"/></svg><span>Relief</span></button>
-      <button data-mode="conf" aria-label="Confiance" aria-pressed="false"><svg><use href="#i-check"/></svg><span>Confiance</span></button>
-      <button data-act="plans" aria-label="Plans et coupes"><svg><use href="#i-plans"/></svg><span>Plans</span></button>
-      <button data-act="sources" aria-label="Sources du dessin"><svg><use href="#i-book"/></svg><span>Sources</span></button>
-    </nav>
-    <div class="top-tools">
-      <button data-act="gallery" title="Ouvrir les 32 vues de décor" aria-label="Vues de décor"><svg><use href="#i-images"/></svg><span>Décors</span></button>
-      <button data-act="help" class="square" title="Mode d’emploi et légende" aria-label="Mode d’emploi"><svg><use href="#i-info"/></svg></button>
-      <button data-act="find" class="square mini" aria-label="Rechercher"><svg><use href="#i-find"/></svg></button>
-    </div>
-  </header>
-  <main>
-    <section id="map" aria-label="Carte interactive">
-      <canvas id="ground" tabindex="0" aria-label="Plateau orienté au nord. Flèches pour naviguer, plus et moins pour zoomer. Rechercher un lieu avec la touche barre oblique."></canvas>
-      <div id="layers" aria-label="Repères par origine">
-        <button data-layer="o" aria-pressed="true" title="Afficher ou masquer les repères tirés des œuvres"><i class="sig o"></i>Officiel</button>
-        <button data-layer="f" aria-pressed="true" title="Propositions de lecteurs et compléments dessinés"><i class="sig f"></i>Fans</button>
-        <button data-layer="x" aria-pressed="true" title="Masquer pour passer au schéma sans paysage proposé"><i class="sig x"></i>Extrapolé</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102636" />
+    <meta name="color-scheme" content="light" />
+    <title>Aincrad · Atlas du premier plateau</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112736'/%3E%3Cpath fill='%23f4ce85' d='M16 1l5 8H11zm-9 10h18l-3 3H10zm-4 5h26l-4 4H7zm6 6h14l-7 9z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-rose" viewBox="0 0 46 54">
+          <g stroke="currentColor" fill="none" stroke-width="1.25">
+            <path d="M23 1v9M23 44v9M2 27h6M38 27h6" />
+            <path d="M10 13a19 19 0 0 0 7 32M36 13a19 19 0 0 1-7 32" stroke-opacity=".7" />
+            <path d="m23 6 6 12H17zm-9 15h18l-2 4H16zm-4 7h26l-3 4H13zm3 7h20l-5 4H18zm6 7h8l-4 6z" />
+            <path d="M20 15h6l-3-7ZM14 30h18m-14-7h10" fill="currentColor" />
+          </g>
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="5" cy="17" r="3" />
+          <circle cx="19" cy="6" r="3" />
+          <path d="M8 17h9a3 3 0 1 0 0-6H8a2.5 2.5 0 0 1 0-5h8" />
+        </symbol>
+        <symbol id="i-level" viewBox="0 0 24 24">
+          <path d="M2 19 9 6l4 7 3-5 6 11zm4.5-8 2.5 2 2-2m-1 8 3-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m7.8 12 3 3 5.7-6M12 3V1m0 22v-2M3 12H1m22 0h-2" />
+        </symbol>
+        <symbol id="i-plans" viewBox="0 0 24 24">
+          <path d="M3 3h18v18H3zM3 13h8v8m5-9h5m-10 1h2M11 3v5" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 6C8 3 6 3 2 3v15c4 0 7 0 10 3 3-3 6-3 10-3V3c-4 0-6 0-10 3zm0 0v15" />
+        </symbol>
+        <symbol id="i-find" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="i-aim" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+        </symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3.3" />
+        </symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24">
+          <path d="M2 16 16 2l6 6L8 22Zm3-3 3 3m0-6 2 2m1-5 3 3m0-6 2 2" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" /></symbol>
+        <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 15V4h11m5 7v9H8M10 14 21 3h-5m5 0v6" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19.5 10c0 5.6-7.5 12-7.5 12S4.5 15.6 4.5 10a7.5 7.5 0 1 1 15 0Z" />
+          <circle cx="12" cy="10" r="2.6" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 17v-6m0-3v-.8" />
+        </symbol>
+        <symbol id="i-images" viewBox="0 0 24 24">
+          <path d="M2 4h20v16H2zm1 14 6-7 5 6 3-4 5 5" />
+          <circle cx="15" cy="9" r="1.6" />
+        </symbol>
+        <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2" /></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z" />
+          <path d="M17 3v7m-3.5-3.5h7" />
+        </symbol>
+      </defs>
+    </svg>
+    <header id="head">
+      <button class="brand" data-act="home" title="Retour au plateau" aria-label="Aincrad, revenir au plateau">
+        <svg><use href="#i-rose" /></svg><span>AINCRAD<small>Atlas du château</small></span
+        ><i></i><b>01<small lang="ja">第 1 層</small></b>
+      </button>
+      <nav id="modes" aria-label="Afficher la carte">
+        <button data-mode="map" aria-label="Carte" aria-pressed="true">
+          <svg><use href="#i-map" /></svg><span>Carte</span>
+        </button>
+        <button data-mode="route" aria-label="Itinéraires" aria-pressed="false">
+          <svg><use href="#i-route" /></svg><span>Itinéraires</span>
+        </button>
+        <button data-mode="height" aria-label="Relief" aria-pressed="false">
+          <svg><use href="#i-level" /></svg><span>Relief</span>
+        </button>
+        <button data-mode="conf" aria-label="Confiance" aria-pressed="false">
+          <svg><use href="#i-check" /></svg><span>Confiance</span>
+        </button>
+        <button data-act="plans" aria-label="Plans et coupes">
+          <svg><use href="#i-plans" /></svg><span>Plans</span>
+        </button>
+        <button data-act="sources" aria-label="Sources du dessin">
+          <svg><use href="#i-book" /></svg><span>Sources</span>
+        </button>
+      </nav>
+      <div class="top-tools">
+        <button data-act="gallery" title="Ouvrir les 32 vues de décor" aria-label="Vues de décor">
+          <svg><use href="#i-images" /></svg><span>Décors</span>
+        </button>
+        <button data-act="help" class="square" title="Mode d’emploi et légende" aria-label="Mode d’emploi">
+          <svg><use href="#i-info" /></svg>
+        </button>
+        <button data-act="find" class="square mini" aria-label="Rechercher">
+          <svg><use href="#i-find" /></svg>
+        </button>
       </div>
-      <div id="note"></div>
-      <div class="controls">
-        <div>
-          <button id="plus" data-act="plus" class="square" title="Zoom avant (+)" aria-label="Zoom avant"><svg><use href="#i-zoom"/></svg></button>
-          <button id="minus" data-act="minus" class="square" title="Zoom arrière (−)" aria-label="Zoom arrière"><svg><use href="#i-minus"/></svg></button>
-          <button data-act="home" class="square" title="Recentrer le plateau (0)" aria-label="Recentrer le plateau"><svg><use href="#i-aim"/></svg></button>
-        </div><div>
-          <button data-act="ruler" class="square" title="Mesurer un trajet (M)" aria-label="Mesurer un trajet" aria-pressed="false"><svg><use href="#i-ruler"/></svg></button>
-          <button data-act="names" class="square" title="Repères et noms (R)" aria-label="Afficher les repères" aria-pressed="true"><svg><use href="#i-eye"/></svg></button>
-          <button data-act="sunset" class="square" title="Étude de lumière au couchant (L)" aria-label="Étude au couchant" aria-pressed="false"><svg><use href="#i-moon"/></svg></button>
-          <button data-act="full" class="square" title="Agrandir la carte (F)" aria-label="Agrandir la carte" aria-pressed="false"><svg><use href="#i-full"/></svg></button>
+    </header>
+    <main>
+      <section id="map" aria-label="Carte interactive">
+        <canvas
+          id="ground"
+          tabindex="0"
+          aria-label="Plateau orienté au nord. Flèches pour naviguer, plus et moins pour zoomer. Rechercher un lieu avec la touche barre oblique."
+        ></canvas>
+        <div id="layers" aria-label="Repères par origine">
+          <button data-layer="o" aria-pressed="true" title="Afficher ou masquer les repères tirés des œuvres">
+            <i class="sig o"></i>Officiel
+          </button>
+          <button data-layer="f" aria-pressed="true" title="Propositions de lecteurs et compléments dessinés">
+            <i class="sig f"></i>Fans
+          </button>
+          <button data-layer="x" aria-pressed="true" title="Masquer pour passer au schéma sans paysage proposé">
+            <i class="sig x"></i>Extrapolé
+          </button>
         </div>
-      </div>
-      <div id="bottom">
-        <div id="scale"><span></span><i></i></div>
-        <output id="coords"></output>
-        <div class="bottom-actions">
-          <output id="zoom"></output>
+        <div id="inside" hidden></div>
+        <div id="note"></div>
+        <div class="controls">
+          <div>
+            <button id="plus" data-act="plus" class="square" title="Zoom avant (+)" aria-label="Zoom avant">
+              <svg><use href="#i-zoom" /></svg>
+            </button>
+            <button
+              id="minus"
+              data-act="minus"
+              class="square"
+              title="Zoom arrière (−)"
+              aria-label="Zoom arrière"
+            >
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <button
+              data-act="home"
+              class="square"
+              title="Recentrer le plateau (0)"
+              aria-label="Recentrer le plateau"
+            >
+              <svg><use href="#i-aim" /></svg>
+            </button>
+          </div>
+          <div>
+            <button
+              data-act="ruler"
+              class="square"
+              title="Mesurer un trajet (M)"
+              aria-label="Mesurer un trajet"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-ruler" /></svg>
+            </button>
+            <button
+              data-act="names"
+              class="square"
+              title="Repères et noms (R)"
+              aria-label="Afficher les repères"
+              aria-pressed="true"
+            >
+              <svg><use href="#i-eye" /></svg>
+            </button>
+            <button
+              data-act="sunset"
+              class="square"
+              title="Étude de lumière au couchant (L)"
+              aria-label="Étude au couchant"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-moon" /></svg>
+            </button>
+            <button
+              data-act="full"
+              class="square"
+              title="Agrandir la carte (F)"
+              aria-label="Agrandir la carte"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-full" /></svg>
+            </button>
+          </div>
         </div>
-      </div>
-      <div id="legend" hidden></div>
-      <div id="measure" hidden></div>
-      <div id="toast" role="status" hidden></div>
-    </section>
-    <aside id="panel" aria-label="Fiche et mode de lecture">
-      <button id="grip" data-act="expand" aria-label="Agrandir ou réduire la fiche"><i></i></button>
-      <div id="bar"><button id="find" data-act="find"><svg><use href="#i-find"/></svg><span>Rechercher un lieu…</span><kbd>/</kbd></button></div>
-      <div id="content"></div>
-    </aside>
-  </main>
-  <dialog id="dialog" aria-labelledby="modal-title">
-    <header><span id="modal-title"></span><button data-act="close" class="square" aria-label="Fermer"><svg><use href="#i-close"/></svg></button></header>
-    <div id="modal"></div>
-  </dialog>
-  <dialog id="lightbox" aria-label="Étude de décor agrandie">
-    <button class="square" data-act="hide-picture" aria-label="Fermer l’image"><svg><use href="#i-close"/></svg></button><div id="picture"></div>
-  </dialog>
-  <noscript>Activez JavaScript dans votre navigateur pour explorer le premier plateau. Le plan statique se trouve dans apercu.jpg.</noscript>
-  <script src="donnees/atlas.js"></script>
-  <script src="apports.js"></script>
-  <script src="donnees/hauteurs.js"></script>
-  <script src="relief.js"></script>
-  <script src="plans.js"></script>
-  <script src="lectures.js"></script>
-  <script src="carte.js"></script>
-  <script src="atlas.js"></script>
-</body></html>
+        <div id="bottom">
+          <div id="scale"><span></span><i></i></div>
+          <output id="coords"></output>
+          <div class="bottom-actions">
+            <output id="zoom"></output>
+          </div>
+        </div>
+        <div id="legend" hidden></div>
+        <div id="measure" hidden></div>
+        <div id="toast" role="status" hidden></div>
+      </section>
+      <aside id="panel" aria-label="Fiche et mode de lecture">
+        <button id="grip" data-act="expand" aria-label="Agrandir ou réduire la fiche"><i></i></button>
+        <div id="bar">
+          <button id="find" data-act="find">
+            <svg><use href="#i-find" /></svg><span>Rechercher un lieu…</span><kbd>/</kbd>
+          </button>
+        </div>
+        <div id="content"></div>
+      </aside>
+    </main>
+    <dialog id="dialog" aria-labelledby="modal-title">
+      <header>
+        <span id="modal-title"></span
+        ><button data-act="close" class="square" aria-label="Fermer">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </header>
+      <div id="modal"></div>
+    </dialog>
+    <dialog id="lightbox" aria-label="Étude de décor agrandie">
+      <button class="square" data-act="hide-picture" aria-label="Fermer l’image">
+        <svg><use href="#i-close" /></svg>
+      </button>
+      <div id="picture"></div>
+    </dialog>
+    <noscript
+      >Activez JavaScript dans votre navigateur pour explorer le premier plateau. Le plan statique se trouve
+      dans apercu.jpg.</noscript
+    >
+    <script src="donnees/atlas.js"></script>
+    <script src="apports.js"></script>
+    <script src="donnees/hauteurs.js"></script>
+    <script src="relief.js"></script>
+    <script src="coupes.js"></script>
+    <script src="plans.js"></script>
+    <script src="lectures.js"></script>
+    <script src="carte.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>

@@ -156,6 +156,7 @@ def fabriquer():
               ecarts=changements,fans=fans,cotes=cotes,teintes=table('ambiances','1'),
               zones=zones_v1(),**{k:geog[k] for k in ('rayon','emprise','pistes','details','riviere','ponts','options','implantations','arbres_hors_villes')})
     data=pour_lecture(data)
+    data['interieurs']=json.loads(lire(OUT/'interieurs.json'))['interiors']
     print('Lecteur',sum(1 for q in data["lectures"] if q),'appuis',len(data["cotes"]),'cotes',len(data["fans"]),'emprunts',len(data["sources"]),'références')
     ecrire(OUT/'atlas.js','// Produit par fabrication/catalogue.py. Lecture locale, sans serveur.\nwindow.ATLAS='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';')
 

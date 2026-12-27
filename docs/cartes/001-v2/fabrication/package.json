@@ -5,10 +5,15 @@
   "description": "Cartographie du premier plateau, édition II",
   "scripts": {
     "dessiner": "node --expose-gc rendu.cjs && node publier.cjs",
+    "preparer": "node interieurs.cjs && node relief.cjs && python catalogue.py",
+    "autonome": "node autonome.cjs",
     "test": "node verifier.cjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",
     "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }
