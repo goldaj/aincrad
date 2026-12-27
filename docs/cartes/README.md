@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Repères de taille](echelles.md) · [Enveloppe du château](../chateau.md) · [Divergences](../divergences.md) · [Catalogue](../sources/README.md) · [Cartes et propositions de lecteurs](lecteurs.md)
 
-Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Les schémas des étages 76, 98 et 99 sont entièrement réservés aux jeux vidéo.
+Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Les schémas des étages 10, 36, 65 et 66 comparent des sources, avec des groupes séparés quand aucun trajet n’est établi. Les schémas des étages 76, 98 et 99 sont entièrement réservés aux jeux vidéo.
 
 **Plans orientés** · [4ᵉ, défilés](004.md) · [7ᵉ, routes](007.md) · [8ᵉ, ponts](008.md). Les [positions relevées](positions.md) utilisent les planches japonaises comme repère, sans les confondre avec des distances au sol.
 
@@ -17,6 +17,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [7ᵉ · De レクシオ à la tour de l’ouest](007.md) | La carte indique les voisinages et trois croisements du cours d’eau. Les profondeurs, les pentes et la continuité d’un parcours du palais à la tour restent à vérifier. |
 | [8ᵉ · Friben et les deux ponts de l’anneau](008.md) | La proximité de Friben et de l’escalier ne donne ni pente d’accès ni longueur de chemin. L’axe des ponts n’établit pas à lui seul un passage traversant le château. |
 | [9ᵉ · Le lac de la capitale et le palais du neuvième](009.md) | Le récit ne donne ni azimut ni distance entre ces éléments. Il peut s’agir d’une ville unique ou de deux localités. Aucune forêt issue du jeu ne fait partie de ce relevé. |
+| [10ᵉ · Un étal en ville et la fin de la bêta](010.md) | Aucune voie n’est établie entre la ville du jeu ouvert, le lieu agricole de l’annonce et le château de la bêta. |
 | [11ᵉ · Les lumières de Taft](011.md) | Le plan de la rue et du bassin est numéroté. Les plans du canal ne le sont pas. Aucun conduit entre ce bassin et le canal n’est dessiné. |
 | [19ᵉ · De la place à la colline](019.md) | Le numéro provient du roman et du cartouche de l’épisode 6 à 05:49. Le nom de la ville, le cap et la longueur du trajet restent ouverts. La vue de l’animé ne renseigne pas sur l’environnement diurne. |
 | [20ᵉ · Deux façades de la ville principale](020.md) | La vue ne prouve ni l’alignement exact des portes ni la largeur de la ruelle. Aucune liaison établie avec le manoir de la série Alternative ou un village agricole. |
@@ -25,6 +26,7 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [27ᵉ · Des villes dans la roche et une salle cachée](027.md) | La flèche d’accès à la salle ne donne pas de longueur. La ville centrale et la tour n’ont pas été reliées par une route supposée. La coupe des cristaux du Nouvel Aincrad n’est pas transférée. |
 | [28ᵉ · Le panorama de 狼ヶ原](028.md) | L’étendue d’eau pourrait être un lac ou un cours élargi. Le point de fuite du sentier ne suffit pas à établir une entrée de ville. Aucun de ces éléments ne reçoit un second exemplaire au 29ᵉ. |
 | [35ᵉ · Le village et la forêt à connexions variables](035.md) | Le schéma ne fixe pas de liaison permanente entre deux cases. La durée d’une minute vaut pour le changement des connexions. |
+| [36ᵉ · Une place décrite et deux rapprochements à écarter](036.md) | On ignore la forme de la place, le tracé des rues et la nature du terrain autour de la ville. |
 | [39ᵉ · La sortie de Nolfret et la source](039.md) | Les vingt minutes de course ne permettent pas d’en déduire une distance. On ne connaît ni le périmètre urbain ni la position de la tour. |
 | [40ᵉ · La ville close et la prison des terres arides](040.md) | Ni la taille de l’enceinte de Jaileum ni l’emplacement de la tour ne se déduisent de la hauteur des murs ou de la durée du trajet. |
 | [46ᵉ · La falaise et la sortie de la vallée](046.md) | Le chiffre de 30 m peut qualifier tout le petit défilé ou la partie empruntée. L’emplacement du départ, la profondeur des grottes et leur nombre restent à contrôler. La falaise ne donne pas une coupe de tout l’étage. |
@@ -38,6 +40,8 @@ Les schémas sont des lectures des relations entre les lieux, sans échelle et s
 | [58ᵉ · De la montée à la neige](058.md) | Aucune cote, pente, orientation de crête ou étendue d’enneigement. Une neige présente hors de l’hiver ne garantit pas une calotte permanente. |
 | [59ᵉ · Danac, une halte verte près du portail](059.md) | Une courte hauteur herbeuse ne donne ni relief régional ni limite précise de la ville. Le passage au 57ᵉ se fait par transfert. |
 | [61ᵉ · Selmburg et la rive intérieure](061.md) | Un château à flèches ne remplace pas automatiquement la tour qui mène à l’étage supérieur. Aucun pont vers le bord du plateau n’a été ajouté. |
+| [65ᵉ · Le vieux château, la forêt et le marché du jeu](065.md) | La jonction verticale reste à placer. Le souvenir de la forêt du fichier français ne suffit pas à ceindre le château de bois. |
+| [66ᵉ · Un ensemble sur deux niveaux et un itinéraire de lecteur](066.md) | Aucune salle particulière n’est attribuée au 66ᵉ par le passage étudié du tome 2. La succession des haltes appartient à la fiction. |
 | [72ᵉ · Ozmalt, forêt et terres humides](072.md) | Aucune direction depuis Ozmalt. La forêt et les terres humides pourraient se toucher ou se recouvrir. Le village central ne doit pas être confondu avec le dernier village. |
 | [74ᵉ · De la ville à la salle bleue](074.md) | La demi-heure de traversée boisée ne mesure ni le diamètre du plateau ni la longueur du chemin bleu. L’orientation géographique reste à contrôler. |
 | [75ᵉ · L’arène et le labyrinthe](075.md) | Deux volumes séparés. Le dôme est la salle de la tour du 75ᵉ, malgré sa place dans le dénouement du récit. |

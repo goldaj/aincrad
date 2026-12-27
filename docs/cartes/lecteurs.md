@@ -2,22 +2,22 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**48 propositions ou vérifications sur 25 étages.** Pour 7 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**88 propositions ou vérifications sur 57 étages.** Pour 21 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
-| Raccord | 4 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 13 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 13 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 11 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 5 | Source partielle, emplacement ou dessin non vérifié. |
-| Écarter | 2 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+| Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
+| Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 19 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 27 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| À revoir | 10 | Source partielle, emplacement ou dessin non vérifié. |
+| Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [28ᵉ](#étage-028) · [46ᵉ](#étage-046) · [49ᵉ](#étage-049) · [57ᵉ](#étage-057) · [59ᵉ](#étage-059)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [22ᵉ](#étage-022) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -33,6 +33,14 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 
 - **YaoiFan4Eva**. Le [guide publié en 2016](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) aide à retrouver des détails en revenant au texte ou à l’image. Ce retour a permis d’ajouter les grottes au 46ᵉ et d’examiner les hauteurs au 49ᵉ. Il faut vérifier les regroupements. La rubrique 59 décrit aussi Marten, au 57ᵉ.
 - **Spectateurs japonais**. La [transcription de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html) aide à lire les petites annonces de l’épisode 3. Le [tableau des inscriptions](../visuel/03.md#le-journal-dans-le-plan) précise quels chiffres sont visibles et lesquels restent des lectures indirectes.
+
+## Comment compléter un plateau encore vide
+
+Le deuxième groupe de guides permet de tester les détails d’une salle au 35ᵉ, le sens de marche au 74ᵉ et la présence d’une autre île au 61ᵉ. La formulation de Specter Wiki et de YaoiFan4Eva sur cette île est si proche qu’elle compte comme une seule piste. Les deux lectures du grès sont comparées aux traductions dans le [dossier des romans](../sources/lectures-croisees.md).
+
+Les propositions à partir de F069 comprennent aussi des **fictions de lecteurs**. Sur les 32ᵉ, 34ᵉ, 37ᵉ, 41ᵉ, 43ᵉ, 52ᵉ, 54ᵉ, 62ᵉ, 64ᵉ et 71ᵉ, elles donnent un premier choix de milieu à discuter alors que la géographie du SAO d’origine reste inconnue. Voir [D215](../divergences.md#d215). Pour le 41ᵉ, la grotte sonore et la pinède viennent de projets différents. Elles n’ont aucune position relative connue.
+
+Pour chaque choix, vérifier ce qu’on pourrait garder isolément. Au 37ᵉ, des maisons en terre peu visibles de loin sont une propriété du décor imaginé. Le nom de la ville, le réseau de rues, son emplacement et le choix d’un désert sont quatre décisions indépendantes. La fiche du 37ᵉ ne les adopte pas. Au 47ᵉ, la variété des fleurs peut donner une idée de palette sans imposer l’archipel du lecteur. [D214](../divergences.md#d214)
 
 ## Étage 001
 
@@ -658,6 +666,90 @@ Le guide interprète les murs étagés comme les ruines d’un temple offrant un
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 022
+
+**[Fiche et passages de référence](../../etages/022.md)** · Coral, les lacs et la maison · connaissance du SAO initial 90 %
+
+### F051 · Une enceinte de falaises en ellipse
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide prête un contour elliptique à la zone close du nord-ouest.
+
+**Usage proposé** — Comparer cette forme au parcours exceptionnel vers la maison déplacée.<br>
+**Limite** — Ce contour ne s’applique ni au lac de Coral ni à la position habituelle de la maison au sud-ouest. Vérifier la géométrie sur une planche avant de l’utiliser.
+
+**Contrôle** — [The Day Before JP · 6](../sources/dengeki.md#sp6) · [The Day Before JP · 7](../sources/dengeki.md#sp7) · [The Day Before JP · 8](../sources/dengeki.md#sp8) · [SAO 1 · fascicule 44 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/044) · [D15](../divergences.md#d15)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 024
+
+**[Fiche et passages de référence](../../etages/024.md)** · Le nord du quartier dans ALO · connaissance du SAO initial 0 %
+
+### F052 · Les ponts en éventail
+
+**Variante** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide associe des chapelets d’îles aux ponts flottants qui rayonnent depuis une île centrale construite.
+
+**Usage proposé** — Conserver le réseau de pontons comme variante si on souhaite s’inspirer de l’autre château.<br>
+**Limite** — Les passages de Mother’s Rosario concernant Panareze décrivent le Nouvel Aincrad d’ALO. On ne connaît pas le réseau du premier SAO.
+
+**Contrôle** — [SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [Mother’s Rosario JP](https://www.swordart-online.net/mothers/) · [S2 · galerie 19](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=19) · [D14](../divergences.md#d14)
+
+### F088 · Le bourg de シャリア
+
+**Variante** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 64](https://syosetu.org/novel/267031/64.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Cette fiction situe une localité principale et un restaurant au 24ᵉ de sa version de SAO.
+
+**Usage proposé** — Conserver ce nom comme variante d’auteur si un quartier de restauration est envisagé.<br>
+**Limite** — Le nom de Panareze renvoie aux sources d’ALO. Aucune de ces lectures n’autorise un nom assuré dans le premier SAO.
+
+**Contrôle** — [SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [Mother’s Rosario JP](https://www.swordart-online.net/mothers/) · [D214](../divergences.md#d214)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 025
+
+**[Fiche et passages de référence](../../etages/025.md)** · Giltstein et les dédales entre localités · connaissance du SAO initial 40 %
+
+### F053 · Une progression difficile à travers les marais
+
+**Raccord** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide étend les pièges et les itinéraires de type labyrinthe à l’ensemble de la surface.
+
+**Usage proposé** — Chercher si les passages étroits au-dessus des fonds humides se regroupent dans un secteur.<br>
+**Limite** — Le texte japonais appuie les marais et les pièges. Il ne chiffre pas la proportion de zones accessibles ou sèches.
+
+**Contrôle** — [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 027
+
+**[Fiche et passages de référence](../../etages/027.md)** · Les montagnes excavées et le labyrinthe · connaissance du SAO initial 45 %
+
+### F054 · Un village au creux de la roche
+
+**Variante** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide associe habitat creusé dans une montagne, bassin circulaire, grands cristaux et faible lumière.
+
+**Usage proposé** — Employer cette évocation comme repère visuel de l’autre version du plateau.<br>
+**Limite** — Le texte contrôlé pour l’extérieur est celui d’ALO. L’intérieur aux parois de grès du premier SAO se lit séparément.
+
+**Contrôle** — [SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D41](../divergences.md#d41) · [D192](../divergences.md#d192)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 028
 
 **[Fiche et passages de référence](../../etages/028.md)** · La plaine aux Loups · connaissance du SAO initial 40 %
@@ -673,6 +765,186 @@ Le guide propose un chemin en gravier hors de la ville.
 **Limite** — L’image établit le contraste du chemin avec l’herbe. Ni les grains, ni une porte de ville, ni la fonction de donjon ne se lisent directement.
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D17](../divergences.md#d17)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 030
+
+**[Fiche et passages de référence](../../etages/030.md)** · Limite du groupe ouvert dans ALO · connaissance du SAO initial 0 %
+
+### F055 · Une eau accessible pour la pêche
+
+**À revoir** · Encyclopédie collaborative Jendow · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+L’inventaire attribue une suggestion de pêche au 30ᵉ.
+
+**Usage proposé** — Retrouver d’abord la réplique dans un récit original. Si le lieu est confirmé, étudier un accès de berge ou un ponton.<br>
+**Limite** — Le tome 1 consulté place la scène du lac au 22ᵉ. Aucun renseignement confirmé sur la nature d’une autre étendue d’eau au 30ᵉ.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [D209](../divergences.md#d209)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 032
+
+**[Fiche et passages de référence](../../etages/032.md)** · Aucun site confirmé · connaissance du SAO initial 0 %
+
+### F069 · Une petite ville de passage
+
+**Libre** · mimitab_ · Re:βoot · texte<br>
+[Re:βoot · 1](https://syosetu.org/novel/116073/1.html)
+
+ヒュルゲンシュタイン est une agglomération éloignée du centre principal, presque vide durant le jour et dépourvue de commerce réputé.
+
+**Usage proposé** — Envisager un bourg secondaire qui serve de halte à l’écart d’une capitale plus active.<br>
+**Limite** — Le nom et la fonction sont inventés dans ce récit. Aucun emplacement ni axe de liaison n’est établi dans le roman.
+
+**Contrôle** — [Index SAOP · 32](https://w.atwiki.jp/saop/pages/422.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+### F070 · Un rendez-vous au portail
+
+**À revoir** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 64](https://syosetu.org/novel/267031/64.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Le chapitre 64 donne un point de rencontre devant la porte de transfert du 32ᵉ.
+
+**Usage proposé** — Utiliser ce repère comme liste de détails à rechercher à l’arrivée sur l’étage.<br>
+**Limite** — La scène n’a pas lieu dans la ville de Re:βoot. La simple existence d’une porte dans la fiction ne justifie ni sa position ni un dessin particulier.
+
+**Contrôle** — [Index SAOP · 32](https://w.atwiki.jp/saop/pages/422.html) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 034
+
+**[Fiche et passages de référence](../../etages/034.md)** · Aucune continuité forestière établie · connaissance du SAO initial 0 %
+
+### F071 · Une ville de briques et de vitraux
+
+**Libre** · カリーシュ · 串刺し公は勘違いされる様です · texte<br>
+[カリーシュ · 34ᵉ, chapitre 9](https://syosetu.org/novel/171357/9.html) · [カリーシュ · 34ᵉ, chapitre 37](https://syosetu.org/novel/171357/38.html)
+
+Le chapitre 9 insiste sur les ornements religieux. Au chapitre 37, la sortie du transfert met en vue des bâtiments de brique, des verrières colorées et des boutiques de verrerie et d’instruments.
+
+**Usage proposé** — Comparer l’aspect des façades éclairées par l’extérieur à la lumière transmise par les verrières.<br>
+**Limite** — Les deux chapitres relèvent du même projet. Aucune preuve d’une vocation artisanale du 34ᵉ dans SAO.
+
+**Contrôle** — [Index SAOP · 34](https://w.atwiki.jp/saop/pages/424.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 035
+
+**[Fiche et passages de référence](../../etages/035.md)** · Mishe et la forêt de l’Égarement · connaissance du SAO initial 75 %
+
+### F056 · Une table pour quatre
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide prévoit plusieurs tables de quatre au niveau d’entrée de la Girouette.
+
+**Usage proposé** — Comparer cette capacité au module formé par les bancs dans l’animé. Une même table peut avoir un côté libre.<br>
+**Limite** — La capacité n’est pas donnée dans les paragraphes japonais lus. Le comptoir et la place en retrait le sont.
+
+**Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [D206](../divergences.md#d206)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 037
+
+**[Fiche et passages de référence](../../etages/037.md)** · Le plateau entre deux mentions datées · connaissance du SAO initial 0 %
+
+### F072 · Une ville de terre dans un désert sans routes
+
+**Libre** · 鮑旭 · chapitre 16 · texte<br>
+[鮑旭 · 37ᵉ au chapitre 16](https://syosetu.org/novel/31179/17.html) · [鮑旭 · présentation](https://syosetu.org/?mode=ss_detail&nid=31179)
+
+L’approche de マーファ se fait sans piste et le bourg ne se révèle que de près. Des maisons de terre jaune brun bordent des voies peu aménagées qui suivent les quatre points cardinaux.
+
+**Usage proposé** — Étudier une entrée très lisible depuis le seuil, précédée d’une approche à faible visibilité.<br>
+**Limite** — Le désert et les axes sont inventés dans cette fiction croisée. Aucune reprise automatique du désert d’Integral Factor au 11ᵉ.
+
+**Contrôle** — [Index SAOP · 37](https://w.atwiki.jp/saop/pages/405.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+### F073 · Un restaurant discret
+
+**Libre** · なおTEL · Unlimited Incarnation · texte<br>
+[Unlimited Incarnation · annexe II](https://syosetu.org/novel/68934/7.html)
+
+Une annexe cite le petit établissement 皆縁 au 37ᵉ.
+
+**Usage proposé** — Garder une adresse modeste comme option de programme pour le futur quartier.<br>
+**Limite** — Ni capacité ni forme de façade. Cette adresse et la ville de terre viennent de deux œuvres indépendantes.
+
+**Contrôle** — [Index SAOP · 37](https://w.atwiki.jp/saop/pages/405.html) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 039
+
+**[Fiche et passages de référence](../../etages/039.md)** · Nolfret et les collines du nord-est · connaissance du SAO initial 70 %
+
+### F057 · Des ruisseaux entre les toits rouges
+
+**Raccord** · Encyclopédie collaborative Jendow · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+Le guide évoque des bois et des cours d’eau près d’un tissu serré de petites maisons à toit rouge.
+
+**Usage proposé** — Comparer une lisière au contact du bâti à une implantation au milieu des prairies.<br>
+**Limite** — La source des collines et ses abords ne fixent pas la traversée de la ville par un bras d’eau. La petite maison et le manoir restent à distinguer.
+
+**Contrôle** — [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [D104](../divergences.md#d104)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 041
+
+**[Fiche et passages de référence](../../etages/041.md)** · Aucun site vérifiable · connaissance du SAO initial 0 %
+
+### F074 · Une grotte où résonne l’eau
+
+**Libre** · 坂道 · The Cardinal Mind · texte<br>
+[The Cardinal Mind · 41ᵉ](https://syosetu.org/novel/6412/37.html)
+
+Le lieu ジオニール鍾乳洞 est une cavité humide dont les parois laissent suinter l’eau. Les gouttes font entendre l’étendue creuse.
+
+**Usage proposé** — Comparer la densité des concrétions et l’éclairage indirect dans une zone souterraine à définir.<br>
+**Limite** — Aucune cote et aucun emplacement par rapport aux constructions de surface. Une caverne locale ne détermine pas tout le socle.
+
+**Contrôle** — [Index SAOP · 41](https://w.atwiki.jp/saop/pages/408.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+### F075 · Une pinède et un village en périphérie
+
+**Libre** · PhLi · Aincradian · texte<br>
+[Aincradian · 41ᵉ](https://www.fanfiction.net/s/13474768/1/Aincradian)
+
+Cette fiction situe un village vers le bord du plateau. Un autre passage au 41ᵉ décrit le vent de fin d’automne dans les aiguilles d’une pinède.
+
+**Usage proposé** — Comparer une lisière sombre au dégagement lumineux du bord.<br>
+**Limite** — L’adjacence du village et du bois reste à établir. La caverne de F074 appartient à un autre projet.
+
+**Contrôle** — [Index SAOP · 41](https://w.atwiki.jp/saop/pages/408.html) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 043
+
+**[Fiche et passages de référence](../../etages/043.md)** · Aucun paysage identifié · connaissance du SAO initial 0 %
+
+### F076 · Une porte au fond du quartier
+
+**Libre** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 59](https://syosetu.org/novel/267031/59.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Après un transfert au 43ᵉ, une ruelle du quartier principal donne accès à une pièce vacante dont la porte est directement approchée.
+
+**Usage proposé** — Retenir la possibilité d’un local sur une voie secondaire et d’un parcours court depuis le transfert.<br>
+**Limite** — Le récit ne donne aucune distance mesurable. L’aspect du reste du quartier demeure inconnu.
+
+**Contrôle** — [Index SAOP · 43](https://w.atwiki.jp/saop/pages/410.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
 
 [Retour aux étages](#accès-par-étage)
 
@@ -706,6 +978,54 @@ L’article présente les 30 m comme la longueur de toute la vallée.
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 047
+
+**[Fiche et passages de référence](../../etages/047.md)** · Le jardin des Fleurs · connaissance du SAO initial 75 %
+
+### F058 · Un bois distinct de la colline
+
+**Détail** · YaoiFan4Eva et encyclopédie Jendow · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+Le guide anglophone place au nord une forêt de fleurs géantes. Jendow situe la colline des Souvenirs au sud, au-delà d’un pont.
+
+**Usage proposé** — Conserver deux désignations et vérifier les trajets qui les desservent dans le japonais.<br>
+**Limite** — Le sud de la colline est confirmé par le roman. L’existence de deux noms ne prouve pas qu’il y ait deux axes nord-sud symétriques.
+
+**Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO 2 · fascicule 73 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/073) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [D19](../divergences.md#d19)
+
+### F089 · Une île par famille de fleurs
+
+**Variante** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 64](https://syosetu.org/novel/267031/64.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+L’auteur étend le jardin du portail de Floria à plusieurs îles sur un lac. Chaque île a un thème floral.
+
+**Usage proposé** — Garder l’idée de palettes distinctes par secteur, même si on écarte le lac.<br>
+**Limite** — La rivière franchie par le pont et les parterres de la place sont attestés. Aucune connexion au lac proposé n’est démontrée.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [D214](../divergences.md#d214)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 048
+
+**[Fiche et passages de référence](../../etages/048.md)** · Les canaux de リンダース · connaissance du SAO initial 60 %
+
+### F059 · Plusieurs roues sur une façade
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide suggère des maisons à plusieurs roues, des moulins à farine et des métiers à tisser alimentés par les canaux.
+
+**Usage proposé** — Comparer un atelier à roue unique et une succession de petites roues entre deux ponts.<br>
+**Limite** — L’animation et le texte établissent les roues, dont une à la forge. Leurs autres usages et leur nombre par bâtiment restent à vérifier.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Sound of Water, Sound of Hammer · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 049
 
 **[Fiche et passages de référence](../../etages/049.md)** · Le marché de Myugen · connaissance du SAO initial 45 %
@@ -721,6 +1041,108 @@ L’auteur propose des immeubles à trois niveaux au-dessus ou autour d’arcade
 **Limite** — Quelques baies cintrées ne suffisent pas à établir un passage continu. Les logements, l’église et la tour d’horloge restent distincts.
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [D202](../divergences.md#d202)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 050
+
+**[Fiche et passages de référence](../../etages/050.md)** · Les quatre axes d’Algade · connaissance du SAO initial 45 %
+
+### F060 · Le rang démographique d’Algade
+
+**À revoir** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide distingue la taille de la Cité du Départ et une population plus nombreuse à Algade.
+
+**Usage proposé** — Conserver la sensation d’encombrement et la trame des commerces sans tirer d’effectif du classement.<br>
+**Limite** — La superficie relative est étayée. La densité ressentie et le nombre total de résidents sont des mesures différentes.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [D207](../divergences.md#d207)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 052
+
+**[Fiche et passages de référence](../../etages/052.md)** · Aucune géographie confirmée · connaissance du SAO initial 0 %
+
+### F077 · Une ville en anneau sous une cime
+
+**Libre** · 木野下ねっこ · Ring of Heart · texte<br>
+[Ring of Heart · 52ᵉ](https://www.akatsuki-novels.com/stories/view/8108/novel_id~622) · [Ring of Heart · présentation](https://www.akatsuki-novels.com/stories/view/7986/novel_id~622)
+
+La fiction imagine la ville ジュイン au pied d’un arbre central dont la couronne plonge presque tout le plateau dans la pénombre. Les feuilles, les pétales translucides et des particules lumineuses éclairent le sous-bois.
+
+**Usage proposé** — Comparer le contraste entre la lumière au sol et l’ombre de la couronne. Si cette piste est choisie, contrôler la place disponible sous la dalle.<br>
+**Limite** — Aucun diamètre ni hauteur confirmés. Cette ville n’est ni Zumfut ni Friben. Le texte de la fiction a été lu par extraits, ses illustrations restent à examiner.
+
+**Contrôle** — [Index SAOP · 52](https://w.atwiki.jp/saop/pages/426.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 054
+
+**[Fiche et passages de référence](../../etages/054.md)** · Aucun repère propre · connaissance du SAO initial 0 %
+
+### F078 · Un arbre près du bord
+
+**Libre** · 不可視の人狼 · 剣槍 · texte<br>
+[剣槍 · 54ᵉ](https://syosetu.org/novel/335279/11.html)
+
+Le récit place un terrain parcouru à pied vers la limite de l’étage. Un tronc ou son ombre y offre une cachette.
+
+**Usage proposé** — Retenir un point de vue abrité au bord d’une zone ouverte.<br>
+**Limite** — La scène ne dit pas que l’on voit le vide au-delà du plateau. Un arbre n’établit pas l’existence d’une forêt.
+
+**Contrôle** — [Index SAOP · 54](https://w.atwiki.jp/saop/pages/428.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 055
+
+**[Fiche et passages de référence](../../etages/055.md)** · La ville d’Acier et le sommet glacé · connaissance du SAO initial 75 %
+
+### F061 · Les champs, la rocaille et la montagne
+
+**Raccord** · YaoiFan4Eva et encyclopédie Jendow · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+Le premier guide rapproche les prairies ondulées du bourg et les canyons arides du labyrinthe. Il place la neige à l’ouest. Le second donne le nord pour le village enneigé.
+
+**Usage proposé** — Distinguer le versant aperçu de loin, le village et le trajet exact de la montée.<br>
+**Limite** — Vérifier le point d’observation. Le japonais de l’épisode 7 donne l’ouest pour la montagne. T2 laisse voir d’autres terrains au-delà du village.
+
+**Contrôle** — [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [SAO 1 · fascicule 38 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/038) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [D21](../divergences.md#d21) · [D22](../divergences.md#d22)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 056
+
+**[Fiche et passages de référence](../../etages/056.md)** · Pani et la hauteur du bastion · connaissance du SAO initial 60 %
+
+### F062 · L’enceinte en pieux de Pani
+
+**À revoir** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide donne une palissade avec une porte à l’ouest et la tour au-delà.
+
+**Usage proposé** — Étudier une limite basse en bois, distincte du porche creusé dans la roche.<br>
+**Limite** — L’emplacement n’est pas confirmé sur la feuille de l’épisode 5. Vérifier la version dessinée de The Progressors avant tout raccord au bastion.
+
+**Contrôle** — [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [D49](../divergences.md#d49) · [D208](../divergences.md#d208)
+
+### F063 · Un village qui ne serait jamais montré
+
+**Écarter** · Wiki japonais des spectateurs · texte<br>
+[Wiki de spectateurs · plateaux](https://w.atwiki.jp/swordart-online/pages/28.html)
+
+L’entrée consacrée à Pani dit ne pas avoir de vue du village dans l’épisode 5.
+
+**Usage proposé** — Retenir la présence des pitons percés et de la pelouse devant le porche dans le premier plan.<br>
+**Limite** — Le cartouche 第56層・パニ est lisible à 00:03. Ce plan partiel ne donne pas les limites du village.
+
+**Contrôle** — [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [D208](../divergences.md#d208)
 
 [Retour aux étages](#accès-par-étage)
 
@@ -742,6 +1164,24 @@ Le guide décrit des maisons rapprochées à tuiles rouges, souvent à deux ou t
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 058
+
+**[Fiche et passages de référence](../../etages/058.md)** · La route de la montagne enneigée · connaissance du SAO initial 25 %
+
+### F064 · Un sentier qui mène à la neige
+
+**Détail** · Encyclopédie collaborative Jendow · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+L’inventaire décrit une longue montée vers un sommet à une extrémité de l’étage.
+
+**Usage proposé** — Garder un chemin d’approche s’élevant par paliers comme possibilité de raccord.<br>
+**Limite** — Le relief éloigné et les conditions du sommet sont appuyés par le récit annexe. La longueur, la direction et la forme des paliers demeurent ouvertes.
+
+**Contrôle** — [Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [D107](../divergences.md#d107)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 059
 
 **[Fiche et passages de référence](../../etages/059.md)** · Le talus et les moulins de Danac · connaissance du SAO initial 60 %
@@ -757,5 +1197,245 @@ Le guide distingue des groupes habités séparés du petit centre de Danac par l
 **Limite** — Les intervalles précis et le statut des groupes d’habitations ne sont pas établis. La description de Marten dans la même rubrique concerne un autre étage.
 
 **Contrôle** — [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D204](../divergences.md#d204)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 060
+
+**[Fiche et passages de référence](../../etages/060.md)** · Un simple point de comparaison · connaissance du SAO initial 0 %
+
+### F079 · Une lande après la disparition de l’eau
+
+**Libre** · 不可視の人狼 · 剣槍 · texte<br>
+[剣槍 · 60ᵉ](https://syosetu.org/novel/335279/9.html)
+
+Cette version du 60ᵉ ouvre sur des terres desséchées parcourues en voiture à cheval. Une importante réserve d’eau disparue appartient au passé du lieu.
+
+**Usage proposé** — Envisager un passage assez dégagé pour un attelage dans une lande sèche.<br>
+**Limite** — Dans le tome 2, le 60ᵉ sert seulement de comparaison de difficulté. Aucune indication de paysage sec dans ce passage.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [Index SAOP · 60](https://w.atwiki.jp/saop/pages/377.html)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 061
+
+**[Fiche et passages de référence](../../etages/061.md)** · Selmburg sur le lac · connaissance du SAO initial 80 %
+
+### F065 · Une seconde île pour la tour
+
+**Libre** · YaoiFan4Eva et Specter Wiki · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Specter Wiki · 61ᵉ](https://specterscans.me/series/sword-art-online-progressive/world/places/61st-floor-aincrad)
+
+Les deux pages suggèrent deux îles principales, puis des terres montagneuses plus petites au milieu du lac.
+
+**Usage proposé** — Examiner l’éloignement visuel de la tour par rapport à la ville et la question du passage entre deux rives.<br>
+**Limite** — Le texte des deux inventaires se recoupe presque mot pour mot. Une seule piste, sans confirmation dans le passage japonais sur l’île de Selmburg.
+
+**Contrôle** — [SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [D24](../divergences.md#d24) · [D210](../divergences.md#d210)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 062
+
+**[Fiche et passages de référence](../../etages/062.md)** · Aucun terrain propre repéré · connaissance du SAO initial 0 %
+
+### F080 · Une grande maison serrée entre des logis plus petits
+
+**Libre** · 鮑旭 · chapitre 31 · texte<br>
+[鮑旭 · 62ᵉ au chapitre 31](https://syosetu.org/novel/31179/32.html) · [鮑旭 · présentation](https://syosetu.org/?mode=ss_detail&nid=31179)
+
+Une bourgade au caractère pastoral nommée パストラル abrite une grande demeure de bois entourée de plusieurs maisons de taille plus modeste.
+
+**Usage proposé** — Comparer les hauteurs relatives dans un groupe de bâtiments en bois et la vue de la grande toiture depuis les voies latérales.<br>
+**Limite** — Il s’agit d’une fiction croisée. Le nombre de bâtiments, leur statut et l’existence même de la localité restent hors du SAO d’origine.
+
+**Contrôle** — [Index SAOP · 62](https://w.atwiki.jp/saop/pages/381.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 064
+
+**[Fiche et passages de référence](../../etages/064.md)** · Aucun bâtiment authentifié · connaissance du SAO initial 0 %
+
+### F081 · Un secteur de bois
+
+**Libre** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 79](https://syosetu.org/novel/267031/79.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Au chapitre 79, une zone boisée du 64ᵉ est désignée comme lieu d’entraînement distinct des deux plateaux de château.
+
+**Usage proposé** — Garder l’idée d’un couvert en périphérie d’une zone de passage, sans le prolonger d’étage en étage.<br>
+**Limite** — Un nom de forêt ne donne ni essence ni plan. La mention au 64ᵉ n’explique pas la traduction forestière du 65ᵉ dans T5.
+
+**Contrôle** — [Index SAOP · 64](https://w.atwiki.jp/saop/pages/383.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 065
+
+**[Fiche et passages de référence](../../etages/065.md)** · Le vieux château et une forêt à vérifier · connaissance du SAO initial 15 %
+
+### F082 · Le château recouvre le centre
+
+**Variante** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 79](https://syosetu.org/novel/267031/79.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+La brume est constante. L’immense château enveloppe à la fois le quartier principal et la tour. Des terrains dégradés et de vieilles sépultures subsistent au-dehors.
+
+**Usage proposé** — Tester le principe d’une ville en partie intérieure et de lumières faibles en plein jour.<br>
+**Limite** — Les romans associent le vieux château aux 65ᵉ et 66ᵉ. Ils ne décrivent pas cette absorption de la ville ni cette couronne funéraire.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · vieux château](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [T5 · SAO 5 FR](../lectures.md#concordance-des-exemplaires) · [D25](../divergences.md#d25) · [D185](../divergences.md#d185)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 066
+
+**[Fiche et passages de référence](../../etages/066.md)** · Le second repère du château ancien · connaissance du SAO initial 15 %
+
+### F083 · Des points jaunes dans une ville presque noire
+
+**Variante** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 79](https://syosetu.org/novel/267031/79.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Le récit mène par un escalier en spirale à un décor d’abord semblable au précédent. Le centre a des bâtiments très sombres ponctués de lueurs jaunes. D’autres petites localités se succèdent avant la tour.
+
+**Usage proposé** — Comparer la lecture des bâtiments à distance quand les fenêtres éclairées en révèlent les hauteurs.<br>
+**Limite** — La série principale ne donne ni cette transition ni le nombre de haltes. Ne pas distribuer les salles du vieux château à partir de cette fiction.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · vieux château](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [D25](../divergences.md#d25)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 067
+
+**[Fiche et passages de référence](../../etages/067.md)** · Un jalon de progression · connaissance du SAO initial 0 %
+
+### F084 · Une salle haute à faible emprise
+
+**Libre** · 緑竜 · 泥中の蓮 · texte<br>
+[泥中の蓮 · 67ᵉ](https://syosetu.org/novel/65091/61.html)
+
+Le chapitre sur le labyrinthe du 67ᵉ décrit une pièce finale dont le sol tient dans un espace modeste alors que le plafond échappe au regard.
+
+**Usage proposé** — Comparer la découverte du volume par la lumière haute et sa lecture depuis l’entrée.<br>
+**Limite** — Ne pas convertir une perte de visibilité en hauteur dépassant la dalle. Les mentions des romans ne chiffrent pas la salle.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [Agil and Klein’s Exciting Meal · EN](https://www.kadokawa.co.jp/topics/418/)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 071
+
+**[Fiche et passages de référence](../../etages/071.md)** · Aucune attribution locale fiable · connaissance du SAO initial 0 %
+
+### F085 · Une descente abrupte depuis le bois
+
+**Libre** · Suradeku · Fire and Forge · texte<br>
+[Fire and Forge · 71ᵉ](https://www.fanfiction.net/s/14334940/1/Sword-Art-Online-Fire-and-Forge)
+
+Une pente d’entrée très raide mène vers une caverne où le silence succède au bruit des bois. L’air est plus frais et la lumière faible, tirant sur le jaune.
+
+**Usage proposé** — Examiner un franchissement par paliers ou un autre passage si ce rapport de hauteurs est retenu.<br>
+**Limite** — L’auteur décrit une descente à la corde. Le lieu ne doit pas être assimilé d’office à l’accès à la tour principale.
+
+**Contrôle** — [Index SAOP · 71](https://w.atwiki.jp/saop/pages/1361.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 073
+
+**[Fiche et passages de référence](../../etages/073.md)** · Le dernier étage avant la prairie bleue · connaissance du SAO initial 0 %
+
+### F086 · Des ruines au centre du terrain
+
+**Libre** · うずつるぎ · SAO with Yuuki · texte<br>
+[SAO with Yuuki · 91](https://syosetu.org/novel/267031/91.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+Un ensemble de ruines explorables s’étend au centre du 73ᵉ dans cette version.
+
+**Usage proposé** — Étudier une silhouette brisée servant de repère intermédiaire sur le plateau.<br>
+**Limite** — Le texte annexe officiel cité dans la fiche évoque le franchissement de l’étage sans montrer le terrain. Les ruines ne sont pas situées par rapport à la tour.
+
+**Contrôle** — [The Fourteenth Autumn · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002)
+
+### F087 · Une maison du centre utilisée comme lieu de réunion
+
+**Détail** · 鮑旭 · chapitre 47 · texte<br>
+[鮑旭 · 73ᵉ au chapitre 47](https://syosetu.org/novel/31179/48.html) · [鮑旭 · présentation](https://syosetu.org/?mode=ss_detail&nid=31179)
+
+Une pièce à vivre assez vaste donne lieu à une réunion autour d’une table dans une maison du bourg principal.
+
+**Usage proposé** — Envisager l’échelle d’un logement occupant un volume intermédiaire entre chambre et grande salle.<br>
+**Limite** — Cet intérieur et les ruines de F086 sont issus de récits différents. Leur position relative n’est pas donnée.
+
+**Contrôle** — [The Fourteenth Autumn · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 074
+
+**[Fiche et passages de référence](../../etages/074.md)** · Le chemin de la prairie bleue · connaissance du SAO initial 75 %
+
+### F066 · Des lichens sur les anciens troncs
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide propose des lichens et des lianes sur les vieux arbres juste avant la prairie fleurie.
+
+**Usage proposé** — Réserver ce traitement de surface à examiner au changement de lumière entre la forêt et la prairie.<br>
+**Limite** — Les traductions du passage de la prairie permettent de vérifier les arbres et les fleurs bleues. Le type exact de végétation sur l’écorce reste à contrôler.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+### F090 · Le choix du grès
+
+**À revoir** · Encyclopédie Jendow et Kashiwa · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Kashiwa · SAO 1](https://www.kashiwa1969.online/novel-sao-1-review/)
+
+Deux guides emploient le terme grès pour la tour. Le premier oriente aussi le chemin de la prairie vers l’ouest.
+
+**Usage proposé** — Garder la teinte chaude et vérifier l’aspect des blocs en revenant aux deux mentions de roche dans le tome 1.<br>
+**Limite** — Le texte chinois et le guide de langue chinoise sont très proches. Le compte rendu japonais ne remplace pas l’original japonais du roman. Le PDF fourni donne du calcaire.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](../lectures.md#concordance-des-exemplaires) · [SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [D211](../divergences.md#d211) · [D212](../divergences.md#d212)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 075
+
+**[Fiche et passages de référence](../../etages/075.md)** · Collinia, le colisée et le dôme · connaissance du SAO initial 65 %
+
+### F067 · Des façades de temples le long des canaux
+
+**Raccord** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide rapproche les édifices de forme antique, les grandes voies d’eau, les blocs clairs et la masse du colisée.
+
+**Usage proposé** — Examiner un rythme de façades interrompu par des rives. Conserver une vue dégagée depuis la place du portail.<br>
+**Limite** — Le vocabulaire des matériaux est appuyé par SAO 1. La longueur des quais et le nombre de fronts bâtis le long de l’eau restent à vérifier.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 100
+
+**[Fiche et passages de référence](../../etages/100.md)** · Le palais rouge · connaissance du SAO initial 35 %
+
+### F068 · Une silhouette marquée par les flèches
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide privilégie une masse rouge surmontée de flèches.
+
+**Usage proposé** — Prendre la silhouette de loin dans l’animé pour comparer le profil proposé.<br>
+**Limite** — Le guide n’établit aucun parcours continu entre la façade et l’intérieur. La couronne vue du dehors ne donne pas la forme du plateau inférieur.
+
+**Contrôle** — [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14) · [Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
 
 [Retour aux étages](#accès-par-étage)

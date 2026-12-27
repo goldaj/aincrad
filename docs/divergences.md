@@ -55,7 +55,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D50 · Arcade, Algade, Martin ou Marten ?](#d50) | 50, 57 | Noms propres et langues |
 | [D51 · Que désigne Cross Hill ?](#d51) | 19 | Toponyme et étendue |
 | [D52 · Grandum et Salemburg désignent-ils deux villes supplémentaires ?](#d52) | 55, 61 | Transcription et traduction |
-| [D53 · Calcaire roux ou falaise fracturée ?](#d53) | 74 | Échelle du plan |
+| [D53 · Une tour cylindrique derrière la falaise fracturée ?](#d53) | 74 | Échelle du plan |
 | [D54 · Galeries inondées et passages suspendus](#d54) | 74 | Secteur de la tour |
 | [D55 · Un croisement de carte est-il un carrefour ?](#d55) | 74 | Limite de la projection |
 | [D56 · Quel côté du lac porte le portail ?](#d56) | 61 | Cadrage et hors-champ |
@@ -204,6 +204,16 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D203 · Les gradins dans l’herbe appartiennent-ils à un temple ?](#d203) | 20 | Coupe au montage et rapprochement avec un jeu |
 | [D204 · Marten et Danac sont-elles au même étage ?](#d204) | 57, 59 | Numéro de rubrique et front de progression |
 | [D205 · Quels lieux peut-on situer d’après le journal de l’épisode 3 ?](#d205) | 1, 2, 3, 5, 10, 11, 15, 22, 28, 29 | Inscription dans le décor et transcription partielle |
+| [D206 · Comment meubler la salle et les chambres de la Girouette ?](#d206) | 35 | Détail du roman et cadrage animé |
+| [D207 · Algade dépasse-t-elle la Cité du Départ ?](#d207) | 50 | Superficie, population et impression urbaine |
+| [D208 · Faut-il fermer Pani par une palissade à l’ouest ?](#d208) | 56 | Décor d’animation et deux inventaires de lecteurs |
+| [D209 · Une suggestion de pêche permet-elle de tracer une mer ?](#d209) | 30 | Allusion attribuée et milieu inconnu |
+| [D210 · Faut-il placer le labyrinthe sur une seconde grande île ?](#d210) | 61 | Disposition supplémentaire proposée par un guide |
+| [D211 · La route de la prairie se dirige-t-elle vers l’ouest ?](#d211) | 74 | Précision absente de certaines traductions |
+| [D212 · La tour rouge brun est-elle en calcaire ou en grès ?](#d212) | 74 | Divergence de matières dans SAO 1 |
+| [D213 · Le blanc des blocs de Collinia fixe-t-il la roche ?](#d213) | 75 | Précision de traduction |
+| [D214 · Une ville lacustre et fleurie à Floria ?](#d214) | 24, 47 | Recomposition par un lecteur |
+| [D215 · Comment utiliser un décor quand aucun milieu du premier SAO n’a été retrouvé ?](#d215) | 32, 34, 37, 41, 43, 52, 54, 62, 64, 71 | Propositions indépendantes sans arbitrage officiel |
 
 ## D01
 
@@ -607,15 +617,15 @@ Conserver le lac dominant et l’île. Aucun de ces passages ne suffit à fixer 
 
 **Portée du souvenir** · [65ᵉ](../etages/065.md) · [66ᵉ](../etages/066.md)
 
-Le récit de la rosée associe aux deux étages un thème de château inquiétant. Le français et le PDF anglais les nomment ensemble.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+T2 §1525 et F2 p. 165–166 emploient le singulier et décrivent le labyrinthe du vieux château comme étendu sur le 65ᵉ et le 66ᵉ. La lecture en chinois rassemble les deux étages sous une même expression. Ce sont trois lectures du même souvenir.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · vieux château](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766)
 
-Phantom Bullet évoque le 65ᵉ en français, les environs du 65ᵉ en anglais. La mention forestière est particulière au texte français fourni.<br>
-[T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 5 EN · ruines du château](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [Ancien château · index](https://w.atwiki.jp/saop/pages/517.html)
+Une fiction de lecteur propose deux paysages voisins, reliés par un escalier en spirale, et des zones habitées distinctes. Le souvenir du tome 5 ne concerne explicitement le 65ᵉ que dans T5 et ses abords dans l’anglais.<br>
+[SAO with Yuuki · 79](https://syosetu.org/novel/267031/79.html) · [T5 · SAO 5 FR](lectures.md#concordance-des-exemplaires) · [SAO 5 EN · ruines du château](https://yenpress.com/titles/9780316560900-sword-art-online-5-phantom-bullet-light-novel) · [Ancien château · index](https://w.atwiki.jp/saop/pages/517.html)
 
 **Incidence sur la carte**
 
-Un thème commun ne démontre ni continuité verticale de l’édifice ni duplication d’une forêt au 66ᵉ. Les deux versions du tome 5 sont comparées en D185.
+La formulation des deux fichiers fournis favorise la lecture d’un même ensemble aux deux étages. Garder les autres lectures visibles. L’emprise de chaque aile, la traversée de la dalle et l’existence d’un escalier intérieur continu ne sont pas établies. D185 pour la forêt.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1053,7 +1063,7 @@ Conserver un identifiant par ville avec deux alias latins. La circulation entre 
 
 ## D53
 
-### Calcaire roux ou falaise fracturée ?
+### Une tour cylindrique derrière la falaise fracturée ?
 
 **Échelle du plan** · [74ᵉ](../etages/074.md)
 
@@ -1065,7 +1075,7 @@ L’épisode 8 montre un cylindre clair au loin à 13:47, puis un seuil appareil
 
 **Incidence sur la carte**
 
-Le soubassement et le fût peuvent coexister. La hauteur de la transition, les matériaux et la continuité d’une vue à l’autre sont à établir.
+Le soubassement et le fût peuvent coexister. La hauteur de la transition et la continuité des vues sont à établir. Pour la roche de la tour, comparer D212.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1075,7 +1085,7 @@ Le soubassement et le fût peuvent coexister. La hauteur de la transition, les m
 
 **Secteur de la tour** · [74ᵉ](../etages/074.md)
 
-Le roman suit un chemin passant du calcaire roux aux pierres bleutées, puis aux piliers gravés et à la pellicule d’eau, avant la porte en fer, §1038–1055.<br>
+Le témoin T1 suit un chemin passant du calcaire roux aux pierres bleutées, puis aux piliers gravés et à la pellicule d’eau, avant la porte en fer, §1038–1055. Une autre traduction emploie grès, voir D212.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
 
 Les plans de l’épisode 9 à 05:30 et 10:34 montrent des voies très claires au-dessus du vide, des supports striés et une haute ogive. Plusieurs sources de lumière changent de couleur.<br>
@@ -3730,6 +3740,186 @@ Des lecteurs ont également identifié les 1ᵉʳ, 2ᵉ et 3ᵉ pour d’autres 
 **Incidence sur la carte**
 
 Conserver les offres sans nombre de fermes ni parcelle localisée. Les mentions de la page ne sont pas des cartouches de lieu. Le 29ᵉ n’hérite ni des images du 28ᵉ ni des murs en gradins de la scène où on lit le journal.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D206
+
+### Comment meubler la salle et les chambres de la Girouette ?
+
+**Détail du roman et cadrage animé** · [35ᵉ](../etages/035.md)
+
+Le texte japonais décrit un grand restaurant, une place en retrait et un menu au comptoir. Il mentionne un large lit, la cloison à gauche et le bruit sous la fenêtre. La chambre voisine décrite en traduction comporte une lanterne au mur.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO 2 · fascicule 69 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/069) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Les images montrent des tables à longs bancs contre des fenêtres, une lampe posée et, dans une chambre, une lanterne suspendue. Le guide de lecteurs propose des tables de quatre et une disposition unique dans toutes les chambres.<br>
+[S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+**Incidence sur la carte**
+
+Distinguer le mobilier du restaurant de celui des chambres. La capacité par table, l’existence d’une terrasse et la répétition exacte des meubles de chambre en chambre demandent une autre vue.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D207
+
+### Algade dépasse-t-elle la Cité du Départ ?
+
+**Superficie, population et impression urbaine** · [50ᵉ](../etages/050.md)
+
+SAO 1 parle de la plus grande ville, puis précise aussitôt que la Cité du Départ est plus étendue. Quatre départs près de la place et une trame de ruelles donnent une impression de forte densité.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Le guide de lecteurs place Algade au deuxième rang par la superficie et au premier par la population. Il rattache ce classement à l’occupation de la Cité du Départ.<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+**Incidence sur la carte**
+
+Garder l’inégalité de superficie perceptible dans les traductions du tome 1. Ne pas en dériver un nombre d’habitants, un classement démographique ou un rapport numérique entre les deux superficies.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D208
+
+### Faut-il fermer Pani par une palissade à l’ouest ?
+
+**Décor d’animation et deux inventaires de lecteurs** · [56ᵉ](../etages/056.md)
+
+L’animé montre un porche et des pans rocheux percés de fenêtres. La vue de la carte sur la table montre des reliefs et deux zones claires. Elle ne porte pas de rose des vents exploitable. Le récit du tome 8 parle d’une voie sur une colline.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Un inventaire japonais déclare que l’épisode 5 ne montre pas le village. Le cartouche et les pitons de 00:03 contredisent cette absence d’image. Le guide de YaoiFan4Eva ajoute une enceinte de pieux et une porte à l’ouest vers le labyrinthe.<br>
+[Wiki de spectateurs · plateaux](https://w.atwiki.jp/swordart-online/pages/28.html) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+**Incidence sur la carte**
+
+Conserver le porche dans le rocher. Traiter la palissade et sa porte comme une autre limite possible, sous réserve d’une vue d’ensemble ou de la planche de The Progressors. Voir D49.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D209
+
+### Une suggestion de pêche permet-elle de tracer une mer ?
+
+**Allusion attribuée et milieu inconnu** · [30ᵉ](../etages/030.md)
+
+Dans la scène de pêche au 22ᵉ relue dans les deux textes du tome 1, la canne et le lac sont identifiables. Rien dans les passages contrôlés ne situe cette scène au 30ᵉ. Les dix plateaux rouverts dans ALO ne fournissent pas de plan du premier SAO.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18)
+
+L’encyclopédie Jendow attribue au 30ᵉ un autre site de pêche en rapport avec la fabrication d’une canne. Le récit indépendant de l’éditeur donne une prairie, sans en faire l’unique terrain du plateau.<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Miki · 17–18](https://note.com/straightedge/n/n3b91693d96e3) · [Miki · 19–20](https://note.com/straightedge/n/n02ce673b8b1d) · [Miki · 21–22](https://note.com/straightedge/n/n26df0f809ccf) · [Miki · 23–24](https://note.com/straightedge/n/nadd804568d4b) · [Miki · 25–fin](https://note.com/straightedge/n/n56e9ad96d6d1)
+
+**Incidence sur la carte**
+
+Conserver ces pistes distinctes. Une suggestion de pêche ne précise ni taille du plan d’eau ni salinité. Aucun rivage coté et aucun point pour le 30ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D210
+
+### Faut-il placer le labyrinthe sur une seconde grande île ?
+
+**Disposition supplémentaire proposée par un guide** · [61ᵉ](../etages/061.md)
+
+Selmburg sur une île et un lac qui couvre presque toute la surface sont les éléments les plus sûrs. L’angle depuis une autre rive ne fixe pas le contour du reste des terres.<br>
+[SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+
+YaoiFan4Eva et Specter Wiki proposent plusieurs îles montagneuses et distinguent deux grandes îles, celle du bourg et celle du labyrinthe. Leur formulation quasi identique donne une seule piste.<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Specter Wiki · 61ᵉ](https://specterscans.me/series/sword-art-online-progressive/world/places/61st-floor-aincrad)
+
+**Incidence sur la carte**
+
+Conserver l’île de la ville. L’île de la tour est une option pour une zone non décrite dans le passage contrôlé. Il n’y a pas de preuve du nombre exact d’îles ou d’un pont entre elles. Voir D24.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D211
+
+### La route de la prairie se dirige-t-elle vers l’ouest ?
+
+**Précision absente de certaines traductions** · [74ᵉ](../etages/074.md)
+
+Le texte anglais distinct du PDF et le passage en chinois décrivent la traversée du pré vers l’ouest. Les fleurs sont bleu clair. La reprise de l’encyclopédie en chinois présente les mêmes précisions.<br>
+[SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+Dans T1 §1003, V5 p. 75 et F1 p. 117–118, le chemin traverse la prairie en ligne droite, sans point cardinal. L’aperçu japonais suivant reprend après cette phrase.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 · fascicule 24 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/024)
+
+**Incidence sur la carte**
+
+Noter un axe ouest provisoire depuis la sortie de la forêt vers la tour. Aucun témoin contrôlé n’impose l’est. La direction de la route ne prouve pas une implantation de la tour à la périphérie ouest du disque.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D212
+
+### La tour rouge brun est-elle en calcaire ou en grès ?
+
+**Divergence de matières dans SAO 1** · [74ᵉ](../etages/074.md)
+
+T1 §1006 et 1039 ainsi que F1 p. 118 et 123 donnent du calcaire à la masse extérieure et au premier secteur intérieur. V5 p. 75 et 78 emploie pierre à chaux puis chaux.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+Le second texte anglais donne du grès dans les deux passages. Le chinois donne du grès à l’extérieur. Le compte rendu japonais emploie 砂岩. La feuille de Jendow répète la description chinoise.<br>
+[SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [Kashiwa · SAO 1](https://www.kashiwa1969.online/novel-sao-1-review/) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+**Incidence sur la carte**
+
+Conserver la teinte rouge brun et le changement de pierre dans la montée. Le grès est la piste de travail la mieux recoupée. Contrôler les deux phrases dans le roman japonais avant de trancher la composition de la roche. La forme du seuil dans l’animé relève de D53.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D213
+
+### Le blanc des blocs de Collinia fixe-t-il la roche ?
+
+**Précision de traduction** · [75ᵉ](../etages/075.md)
+
+Le roman japonais décrit des pierres de très grand format, équarries et caractérisées par 白亜. Le second texte anglais dit que les blocs sont d’un blanc de craie.<br>
+[SAO 1 · fascicule 34 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/034) · [SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel)
+
+Le mot calcaire est explicite dans T1 §1488, V5 p. 108 et le PDF anglais F1 p. 169. Le guide de lecteurs emploie la même précision.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+**Incidence sur la carte**
+
+Retenir les dimensions relatives, la taille et la blancheur crayeuse. Un calcaire clair reste compatible. Garder la distinction entre l’aspect de Collinia et les deux lectures de la tour rouge brun au 74ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D214
+
+### Une ville lacustre et fleurie à Floria ?
+
+**Recomposition par un lecteur** · [24ᵉ](../etages/024.md) · [47ᵉ](../etages/047.md)
+
+Dans l’animé et les passages du roman, la place de Floria comporte des parterres et des axes de promenade. Un pont enjambe un petit cours d’eau sur le chemin de la colline. Le grand réseau d’îlots et les pontons du tome 7 appartiennent à Panareze dans ALO.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel)
+
+La fiction SAO with Yuuki installe la ville fleurie sur plusieurs îles d’un lac, chaque île ayant son propre assortiment de fleurs. Elle nomme un autre centre au 24ᵉ, シャリア.<br>
+[SAO with Yuuki · 64](https://syosetu.org/novel/267031/64.html) · [SAO with Yuuki · auteur](https://syosetu.org/?mode=ss_detail&nid=267031)
+
+**Incidence sur la carte**
+
+Ne pas utiliser l’archipel de la fiction pour assigner une rive à la place du 47ᵉ ou relocaliser la ville d’ALO. Son principe de variété botanique d’un secteur à l’autre peut se discuter en dehors du tracé.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D215
+
+### Comment utiliser un décor quand aucun milieu du premier SAO n’a été retrouvé ?
+
+**Propositions indépendantes sans arbitrage officiel** · [32ᵉ](../etages/032.md) · [34ᵉ](../etages/034.md) · [37ᵉ](../etages/037.md) · [41ᵉ](../etages/041.md) · [43ᵉ](../etages/043.md) · [52ᵉ](../etages/052.md) · [54ᵉ](../etages/054.md) · [62ᵉ](../etages/062.md) · [64ᵉ](../etages/064.md) · [71ᵉ](../etages/071.md)
+
+La recherche par numéro et par lieu n’a pas donné de description exploitable de ces dix terrains dans le premier SAO. La chronologie officielle n’est pas une table de tous les lieux et le silence d’une page de fans ne vaut pas preuve d’absence.<br>
+[Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Index SAOP · 32](https://w.atwiki.jp/saop/pages/422.html) · [Index SAOP · 34](https://w.atwiki.jp/saop/pages/424.html) · [Index SAOP · 37](https://w.atwiki.jp/saop/pages/405.html) · [Index SAOP · 41](https://w.atwiki.jp/saop/pages/408.html) · [Index SAOP · 43](https://w.atwiki.jp/saop/pages/410.html) · [Index SAOP · 52](https://w.atwiki.jp/saop/pages/426.html) · [Index SAOP · 54](https://w.atwiki.jp/saop/pages/428.html) · [Index SAOP · 62](https://w.atwiki.jp/saop/pages/381.html) · [Index SAOP · 64](https://w.atwiki.jp/saop/pages/383.html) · [Index SAOP · 71](https://w.atwiki.jp/saop/pages/1361.html)
+
+Des fictions japonaises et anglaises donnent par exemple une ville de vitraux au 34ᵉ, un désert au 37ᵉ, une forêt couverte au 52ᵉ ou une caverne éclairée au 71ᵉ. Il s’agit d’inventions de leurs auteurs, détaillées dans la table des lecteurs.<br>
+[Re:βoot · 1](https://syosetu.org/novel/116073/1.html) · [カリーシュ · 34ᵉ, chapitre 37](https://syosetu.org/novel/171357/38.html) · [鮑旭 · 37ᵉ au chapitre 16](https://syosetu.org/novel/31179/17.html) · [The Cardinal Mind · 41ᵉ](https://syosetu.org/novel/6412/37.html) · [SAO with Yuuki · 59](https://syosetu.org/novel/267031/59.html) · [Ring of Heart · 52ᵉ](https://www.akatsuki-novels.com/stories/view/8108/novel_id~622) · [剣槍 · 54ᵉ](https://syosetu.org/novel/335279/11.html) · [鮑旭 · 62ᵉ au chapitre 31](https://syosetu.org/novel/31179/32.html) · [SAO with Yuuki · 79](https://syosetu.org/novel/267031/79.html) · [Fire and Forge · 71ᵉ](https://www.fanfiction.net/s/14334940/1/Sword-Art-Online-Fire-and-Forge)
+
+**Incidence sur la carte**
+
+Garder une connaissance à zéro. Utiliser les pistes comme options explicitement séparées, sans les intégrer par défaut ni relier les projets indépendants entre eux. La présence d’un portail générique ne constitue pas un plan.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
