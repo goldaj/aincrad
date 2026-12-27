@@ -51,3 +51,7 @@ Comparer le décor du commit `3a3d210` à sa révision de visibilité, de filtra
 | Arche | 64,0 | 78,9 | 17,25 | 14,13 | — | — |
 
 Dans le survol, le simple resserrement des volumes visibles atteint déjà 90,3 i/s. Les appels derrière l’auberge passent de 1 312 à 529 avec l’ensemble des réglages. Le blé, le sous-bois et la proximité des murs sollicitent des calculs différents. Les passes brèves sont sensibles à la température et à l’activité des autres applications. La mesure en grande fenêtre dépasse souvent le budget de 16,67 ms. Conserver l’option d’alléger la végétation et vérifier la fluidité sur une vraie marche. Voir les [paramètres retenus](rendu.md#ce-que-calcule-le-profil-de-départ).
+
+### Détail des épis
+
+Après la modélisation des glumes, la même vue `ble` coûte 17,29 ms GPU, 55,6 i/s avec les ombres des tiges proches. À profil 2, conserver l’ombrage des volumes environnants et réserver la projection par épi aux profils d’ombres 3 et 4 ramène la mesure à 15,67 ms GPU pour 61,6 i/s et un P95 de 17,83 ms sur 90 images. Au ras des épis, le P95 atteint encore 21,55 ms. Le profil Ultra conserve les tiges à forte densité et leurs ombres. En regardant vers les maisons à travers les épis, son compteur dépasse 12 millions de primitives en incluant les passes d’ombre.

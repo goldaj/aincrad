@@ -6,7 +6,7 @@ import random
 from maillage import X, Y, Z, Lot, rotation, melange, BRIN, TIGE, GRAIN
 
 
-def ruban(m, origine, points, largeurs, cote, tons, code, hauteur):
+def ruban(m, origine, points, largeurs, cote, tons, code):
     """Largeur décroissante. La courbure et la torsion existent avant le vent."""
     rr = (origine.x, origine.z)
 
@@ -15,7 +15,7 @@ def ruban(m, origine, points, largeurs, cote, tons, code, hauteur):
             p,
             mat=code,
             uv=[rr] * len(p),
-            vent=[max(0.0, min(1.0, q.y / hauteur)) for q in p],
+            vent=([0.0, 1.0, 0.5] if len(p) == 3 else [0.0, 1.0, 1.0, 0.0]),
             tons=couleurs,
         )
 
@@ -63,44 +63,90 @@ def prairie(mat, nom, cote, resolution):
             [v * cos(t * torsion) + u * sin(t * torsion) for t in etapes],
             [melange(ton, 0.366 + 0.791 * t) for t in etapes],
             BRIN,
-            hauteur,
         )
     m.finir(mat)
 
 
-def grain(m, p, q, t, rad, ton):
-    """Épillet en cuiller avec barbe. L'assombrissement entre les grains est modelé."""
+def grain(m, p, q, t, rad, ton, proche, rang):
+    """Deux glumes effilées de part et d'autre du rachis. Le trait clair suit l'arête."""
     u, _, v = rotation(t)
-    h = q + u * 0.013 + Y * 0.018
-    a, b = q - v * rad, q + v * rad
-    pointe = q + u * 0.018 + Y * 0.044
+    h = rad * (3.33 + 0.39 * cos(4.883 * rang))
+    centre = q + rad * u * 0.645 + Y * (h * 0.464)
+    pointe = q + u * (1.304 * rad) + Y * h
     o = (p.x, p.z)
-    poids = 0.916
-    m.face(
-        [a, h, pointe, b],
-        ton,
-        GRAIN,
-        [o] * 4,
-        poids,
-        tons=[melange(ton, 0.531), ton, melange(ton, 1.37), melange(ton, 0.76)],
-    )
-    m.face([a, b, h - 0.007 * u + 0.008 * Y, pointe], melange(ton, 0.84), GRAIN, [o] * 4, poids)
-    m.face(
-        [pointe - 0.0016 * v, pointe + 0.0016 * v, pointe + 0.065 * Y + 0.017 * u],
-        "ffe294",
-        GRAIN,
-        [o] * 3,
-        0.937,
-    )
+
+    def peau(points, couleurs, profil):
+        m.face(
+            points, mat=GRAIN, uv=[o] * len(points), vent=profil, tons=[melange(ton, k) for k in couleurs]
+        )
+
+    # Le bord aminci et la base brune permettent de lire les grains en contre-jour.
+    largeur = v * rad * 0.86
+    dos = centre + u * rad * 0.824
+    gauche, droite = centre - largeur, centre + largeur
+    if proche:
+        axe = (pointe - q).normalized()
+        avant = v.cross(axe).normalized()
+
+        # Deux cercles ovales. Les normales sont communes aux faces voisines. Le poids
+        # décrit la largeur sur la balle, utilisé pour ses nervures et son sillon.
+        def couronne(t, k, pente):
+            anneau = []
+            for j in range(5):
+                angle = tau * j / 5
+                direction = cos(angle) * avant + sin(angle) * v
+                x = q.lerp(pointe, t) + rad * k * (0.783 * cos(angle) * avant + 0.851 * sin(angle) * v)
+                anneau.append(
+                    (
+                        x,
+                        (direction + pente * axe).normalized(),
+                        0.5 + 0.5 * sin(angle),
+                        (0.714 + 0.245 * t) * (0.93 + 0.149 * cos(angle)),
+                    )
+                )
+            return anneau
+
+        def joindre(*coins):
+            xyz, normales, largeur_balle, nuances = zip(*coins)
+            m.face(
+                xyz,
+                mat=GRAIN,
+                uv=[o] * len(coins),
+                vent=largeur_balle,
+                normales=normales,
+                tons=[melange(ton, k) for k in nuances],
+            )
+
+        bas = couronne(0.306, 0.916, -0.363)
+        haut = couronne(0.632, 0.803, 0.439)
+        for i in range(5):
+            j = (i + 1) % 5
+            joindre((q, -axe, 0.5, 0.315), bas[j], bas[i])
+            joindre(bas[i], bas[j], haut[j], haut[i])
+            joindre(haut[i], haut[j], (pointe, axe, 0.5, 1.235))
+        for sens in [-1, 1]:
+            a = q.lerp(pointe, 0.093) + sens * 0.262 * largeur
+            b = q.lerp(pointe, 0.402) + sens * 1.014 * largeur + 0.168 * rad * avant
+            arrete = q.lerp(pointe, 0.529) + sens * 0.693 * largeur + 0.638 * rad * avant
+            e = pointe + 0.413 * sens * largeur + 0.0039 * Y
+            n = (0.96 * sens * v + 0.19 * avant).normalized()
+            joindre((a, n, 0.5, 0.268), (b, n, 0.04, 0.62), (arrete, avant, 0.48, 1.301))
+            joindre((b, n, 0.04, 0.62), (e, axe, 0.6, 1.051), (arrete, avant, 0.48, 1.301))
+    else:
+        peau([q, gauche, dos, droite], [0.281, 0.614, 1.231, 0.903], [0.5, 0.0, 0.5, 1.0])
+        peau([gauche, pointe, droite, dos], [0.651, 1.18, 0.856, 1.272], [0.0, 0.5, 1.0, 0.5])
+        peau([q, droite, pointe, gauche], [0.317, 0.613, 0.862, 0.777], [0.5, 1.0, 0.5, 0.0])
+    barbe = pointe + (0.038 + 0.027 * abs(cos(rang * 2.347))) * Y + 0.0123 * u
+    peau([pointe - 0.00094 * v, pointe + 0.00094 * v, barbe], [0.82, 1.351, 1.454], [0.0, 1.0, 0.53])
 
 
-def froment(mat, nom, cote, fin):
+def froment(mat, nom, cote, fin, proche=False):
     rng = random.Random(740 + cote)
     m = Lot("Modele_" + nom, groupe="Pépinière")
     for p in racines(rng, cote):
-        hauteur = rng.uniform(0.763, 1.039)
+        hauteur = rng.uniform(0.792, 1.045)
         u, _, v = rotation(rng.uniform(0, tau))
-        penche = rng.uniform(0.015, 0.178)
+        penche = rng.uniform(0.017, 0.141)
         epi = p + hauteur * Y + penche * u
         teinte = rng.choice(["deb354", "e9b957", "edbf69", "ffda84", "e8c35e"])
         for lateral in [u, v]:
@@ -108,11 +154,10 @@ def froment(mat, nom, cote, fin):
                 m,
                 p,
                 [p - 0.063 * Y, p + Y * 0.419 + 0.021 * u, epi, epi + Y * 0.144 + u * 0.034],
-                [0.0039, 0.0038, 0.0032, 0.0023],
+                [0.0037, 0.0030, 0.0025, 0.0016],
                 [lateral] * 4,
                 ["805323", "c9953e", teinte, teinte],
                 TIGE,
-                hauteur + 0.168,
             )
         for j in range(3 if fin else 2):
             c, _, d = rotation(rng.uniform(0, tau))
@@ -131,13 +176,23 @@ def froment(mat, nom, cote, fin):
                 [d, d, (u * 0.417 + d).normalized(), c],
                 ["a26d26", "d99e38", teinte, "edc672"],
                 TIGE,
-                hauteur + 0.155,
             )
         sens = rng.uniform(0.0, pi)
-        for j in range(10 if fin else 7):
-            t = j / (10.0 if fin else 7.0)
+        n = 12 if fin else 9
+        for j in range(n):
+            t = j / n
             q = epi + Y * (t * 0.138) + u * (0.034 * t**1.296)
-            grain(m, p, q, sens + j * 2.39, 0.012 * (1.0 - 0.36 * t), melange(teinte, 0.748 + 0.495 * t))
+            rayon = (0.00846 + 0.00247 * sin(pi * (0.17 + 0.892 * t))) * (1.0 - 0.28 * t**4)
+            grain(
+                m,
+                p,
+                q,
+                sens + j * 3.037 + 0.271 * sin(9.49 * j),
+                rayon,
+                melange(teinte, 0.699 + 0.481 * t),
+                proche,
+                j,
+            )
     m.finir(mat)
 
 
@@ -147,3 +202,5 @@ def tapis(mat):
     prairie(mat, "Drue", 23, 4)
     froment(mat, "Seigle", 10, False)
     froment(mat, "Froment", 15, True)
+    froment(mat, "SeigleMur", 10, False, True)
+    froment(mat, "FromentMur", 15, True, True)

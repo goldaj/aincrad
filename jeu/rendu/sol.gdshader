@@ -7,6 +7,7 @@ uniform sampler2D passage : filter_linear_mipmap, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float etendue = 768.0;
 #include "res://rendu/air.gdshaderinc"
+#include "res://rendu/champ.gdshaderinc"
 uniform float vent = 1.0;
 varying vec3 monde;
 
@@ -54,7 +55,10 @@ void fragment() {
 		vec3 grad=mix(sombre,printemps,herbes);
 		float pousse=smoothstep(.246,.585,tapis.albedo.g+.623*tapis.albedo.r+cote*.65);
 		vec3 h=grad*(.052+1.137*vert)*(.817+.291*pousse);
-		tapis.albedo=mix(h,tapis.albedo*vec3(.883,1.214,.909),.123);
+		float lointain=smoothstep(7.,46.,profondeur);
+		vec3 teinte_herbe=vec3(.149,.296,.026)*saison(pos);
+		vec3 mousse=teinte_herbe*(.656+.616*herbes+.667*cote+.186*(plage-.5));
+		tapis.albedo=mix(h*.92+tapis.albedo*.062,mousse,.206+.756*lointain);
 		tapis.pente*=.721;
 		float feuilles=smoothstep(.188,.771,ombre+variations.x*.226+tache*.244);
 		if (feuilles>.01) {
@@ -111,9 +115,10 @@ void fragment() {
 	teinte*=mix(vec3(1.),vec3(.323,.364,.417),ombre)*(.62+.38*cavite);
 	float colline=smoothstep(72.,291.,profondeur);
 	float bois=texture(bruit,pos*.0343).r;
-	vec3 val=vec3(.157,.301,.067)*(.43+.927*plage+.183*grain);
+	vec3 val=vec3(.124,.289,.034)*(.469+.947*plage+.232*grain);
 	vec3 prairie=mix(val*vec3(.496,.561,.571),val,smoothstep(.193,.747,bois+.437*variations.x));
 	ALBEDO=mix(choix.albedo*teinte,prairie,colline*.421*(1.-chemin));
+	SPECULAR=mix(.046,.313,dur);
 	FOG=air_au_sol(monde-CAMERA_POSITION_WORLD);
 	ROUGHNESS=clamp(choix.rugosite,.496,.984);
 	AO=cavite;

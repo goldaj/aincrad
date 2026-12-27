@@ -32,6 +32,7 @@ var statistiques := {}
 var niveaux := PackedFloat32Array()
 var prairie := Prairie.new()
 var masque_gpu: Texture2D
+var ornieres: Texture2D
 var masque: Image
 var grille: int
 var pas: int
@@ -72,7 +73,7 @@ func construire() -> void:
 	herbier.importer(modeles,ambiance.bruit)
 	statistiques["herbier"]=herbier.noms.size()
 	add_child(prairie)
-	prairie.initialiser(masque_gpu,niveaux,grille,pas,largeur,modeles)
+	prairie.initialiser(masque_gpu,niveaux,grille,pas,largeur,modeles,donnees.parcelles,ornieres)
 	_marque("batis")
 	_sol()
 	_marque("relief")
@@ -113,7 +114,8 @@ func _matieres() -> void:
 	var marques:=FileAccess.get_file_as_bytes("res://monde/passage.bin")
 	var traces:=Image.create_from_data(taille,taille,false,Image.FORMAT_RG8,marques.decompress(taille*taille*2,FileAccess.COMPRESSION_DEFLATE))
 	traces.generate_mipmaps()
-	terre.set_shader_parameter("passage",ImageTexture.create_from_image(traces))
+	ornieres=ImageTexture.create_from_image(traces)
+	terre.set_shader_parameter("passage",ornieres)
 	terre.set_shader_parameter("etendue",largeur)
 
 # Des boîtes plus petites que les murs laissent les avant-toits, les seuils

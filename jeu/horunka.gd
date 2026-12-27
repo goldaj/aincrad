@@ -403,6 +403,7 @@ func _physics_process(dt: float) -> void:
 		immersion.physique(dt)
 	else:
 		joueur.ecran(dt,commande_test if test else null)
+	village.prairie.passage(joueur.global_position,joueur.velocity)
 
 func _lieux() -> void:
 	var p := joueur.mobile.global_position if joueur.libre else joueur.position

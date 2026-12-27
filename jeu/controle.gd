@@ -21,6 +21,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	await _images(6)
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
 	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","Fleurs","Culture","Buisson","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
+	_ok(jeu.village.modeles.has_all(["FromentMur","SeigleMur"]),"epis_en_volume")
 	_ok(jeu.village.ambiance.balcons.size()==13 and jeu.village.ambiance.bosquets.size()==39,"sommets")
 	_ok(jeu.village.statistiques.pieces.toit>=25000 and jeu.village.statistiques.pieces.crete>=500 and jeu.village.modeles.has_all(["Losange","Ecaille","Botte","Franges","Faitiere"]),"toits_en_relief")
 	var lots: Dictionary=jeu.village.statistiques.pieces
@@ -235,6 +236,27 @@ func _parcours() -> void:
 	await _images(49)
 	jeu.commande_test = Vector3.ZERO
 	_ok(j.position.z>=10.10 and j.position.z<10.35,"blocage_bassin")
+	j.position=Vector3(-49.,0.,75.)
+	j.position.y=jeu.village.altitude(j.position)+.041
+	j.velocity=Vector3.ZERO
+	j.tangage=-.91
+	j.camera.rotation.x=j.tangage
+	jeu.commande_test=Vector3.FORWARD
+	await _images(16)
+	jeu.commande_test=Vector3.ZERO
+	var champ=jeu.village.prairie
+	var grains := 0
+	for touffe in champ.cultures.get_children():
+		if touffe.is_visible_in_tree() and touffe.multimesh==champ.minutieux:
+			grains+=1
+	_ok(champ.cultures.visible and (grains>0)==(champ.qualite>=2),"grains_a_portee")
+	if rendu:
+		var position_brins: Vector4=champ.tapis.get_shader_parameter("pas_joueur")
+		var sillage: Vector2=champ.tapis.get_shader_parameter("sillage")
+		_ok(j.position.z<74.8 and absf(position_brins.z-j.position.z)<.061 and sillage.y<-.01,"brins_en_marche")
+		await _photo("champ_en_marche")
+	j.tangage=.0
+	j.camera.rotation.x=j.tangage
 	j.position = Vector3(0.,jeu.village.altitude(Vector3(0,0,299))+.041,299.)
 	j.velocity = Vector3.ZERO
 	jeu.commande_test = Vector3.BACK

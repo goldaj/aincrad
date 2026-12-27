@@ -6,9 +6,11 @@ uniform float prairie = 15.;
 uniform float froment = 6.5;
 uniform float vent = 1.0;
 #include "res://rendu/vent.gdshaderinc"
+#include "res://rendu/champ.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 varying flat float espece;
 varying float modulation;
+varying vec3 nuance;
 varying vec3 position_monde;
 varying vec3 axe;
 varying float lumiere;
@@ -24,7 +26,17 @@ void vertex() {
 	lumiere=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
 	float poids = UV2.y;
 	if (poids>.6) poids*=.054;
-	VERTEX.xz+=oscillation(centre,poids,vent,TIME);
+	nuance=vec3(1.);
+	if (espece>=40.) {
+		float vague=houle(racine.xz,TIME);
+		vec2 derive=vec2(1.,.397)*vague*.225*vent;
+		float h=clamp(VERTEX.y,.0,1.183);
+		VERTEX+=mat3(transpose(MODEL_MATRIX))*vec3(derive.x,-.093*abs(derive.x),derive.y)*(h*h/max(.75,rayon*rayon));
+		nuance=blond(pousses(racine.xz),vague*vent);
+	} else {
+		VERTEX.xz+=oscillation(centre,poids,vent,TIME);
+		if (espece==38.) nuance=saison(racine.xz);
+	}
 	position_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
@@ -61,7 +73,7 @@ void fragment() {
 	vec3 couleur = feuille.rgb * COLOR.rgb;
 	float v = 1.0 - smoothstep(0.13, 0.91, UV.y);
 	if (espece>=40.) {
-		couleur*=vec3(.822,.951,.962)*(.797+modulation*.258);
+		couleur*=nuance*vec3(.917,1.011,1.664)*(.704+modulation*.553);
 	} else if (espece == 13.0) {
 		couleur = mix(vec3(0.064,0.234,0.026), vec3(0.357,0.711,0.078), v*0.64+modulation*0.36);
 		couleur *= 0.76+feuille.g*0.48;
@@ -78,7 +90,7 @@ void fragment() {
 	}
 	if (espece==38.) {
 		vec3 gazon=vec3(.113,.252,.035)*(.871+.413*modulation);
-		couleur=mix(gazon*(.69+.67*v),couleur,.44);
+		couleur=mix(gazon*(.69+.67*v),couleur,.44)*nuance;
 	}
 	if (espece==37.) {
 		vec3 ete=vec3(.727,1.193,.773);
