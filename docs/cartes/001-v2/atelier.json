@@ -1,0 +1,20 @@
+{
+  "format": "aincrad.plateau/1",
+  "edition": "001-v2",
+  "etage": 1,
+  "registre": "https://github.com/goldaj/aincrad/tree/main/docs/cartes/001-v2/donnees",
+  "relief": { "pas": 10, "zero_cm": 6400 },
+  "mosaique": { "colonnes": 10, "colonnes_details": 40 },
+  "series": {
+    "tour": {
+      "titre": "Tour du labyrinthe",
+      "diametre": 300,
+      "niveaux": [
+        "tour-01", "tour-02", "tour-03", "tour-04", "tour-05",
+        "tour-06", "tour-07", "tour-08", "tour-09", "tour-10",
+        "tour-11", "tour-12", "tour-13", "tour-14", "tour-15",
+        "tour-16", "tour-17", "tour-18", "tour-19", "tour-20"
+      ]
+    }
+  }
+}
