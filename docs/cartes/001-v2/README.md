@@ -1,6 +1,12 @@
 # Aincrad · Premier plateau · Deuxième édition
 
-[Carte précédente](../001-v1/README.md) · [Fiche du 1ᵉʳ](../../../etages/001.md) · [Textes et trois voies](../001.md) · [Dossier de la Cité](../../sources/cite-depart.md)
+**[Ouvrir le lecteur détaillé](index.html)** · [32 décors](vues/README.md) · [Données du dessin](donnees/README.md)
+
+Sur GitHub, récupérer le dossier `docs/cartes/001-v2` avec ses sous-dossiers, puis ouvrir `index.html` dans le navigateur. Les tuiles, les plans, les études et les fiches se lisent hors connexion. La barre de recherche accepte le nom français ou japonais. Les repères turquoise indiquent un motif des œuvres, les losanges violets un apport de fans et les triangles ambrés une invention. Le paysage et toutes les coordonnées restent des interprétations.
+
+Le plan retient une seule géographie. **SAO 1 fixe la Cité à la pointe sud.** La surface dessinée s’étend sur 15,71 km². C’est le cinquième du plateau donné en traduction, dans l’attente de la phrase japonaise. Progressive complète les lacunes compatibles. L’animé de 2012 guide les lumières, les matériaux et les décors.
+
+[Archives de la V1](../001-v1/README.md) · [Fiche du 1ᵉʳ](../../../etages/001.md) · [Textes et trois voies](../001.md) · [Dossier de la Cité](../../sources/cite-depart.md)
 
 [Trente-deux vues de décor et leurs références](vues/README.md) · [Consignes de dessin](fabrication/illustrations.md)
 

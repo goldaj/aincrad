@@ -43,6 +43,11 @@ def pour_lecture(corpus):
     plan['lectures'] = [x if n in ids else None for n, x in enumerate(liste,1)]
     # Plusieurs fiches documentaires rapprochent deux versions dans une même
     # observation. Ne présenter que le passage ou le motif utilisé sur ce plan.
+    liste[2]['repere'] = 'SAO 1 · fin du chapitre 3, début du fascicule japonais 11. PDF p. 56. Le Premier Jour donne le nom.'
+    liste[21].update(repere='Rosée matinale §2465, 2516 et 2518–2519.', sources='T2')
+    liste[24]['repere'] = 'Rosée matinale §1962–1963, 1986 et 2176. F2 p. 209–211 et 230.'
+    liste[30]['repere'] = 'Rosée matinale · T2 §2384, 2393–2401 et F2 p. 253–254. Direction du mouvement à contrôler en japonais.'
+    liste[41]['repere'] = 'S §53–55, 730–731, 751–755, 1035 et 1101–1107. G1 §740–744, 1011 et 1079–1080.'
     liste[23].update(constat='Les traductions de SAO 1 indiquent que la Cité du Départ occupe environ un cinquième du plateau. Cette proportion reste à contrôler dans le japonais du même passage.',
                      repere='SAO 1 · T1 §511, V5 p. 36, F1 p. 59. Passage sur les cinq mille résidents.',
                      sources='T1 V5 F1 EN1A ZN1A')

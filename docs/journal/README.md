@@ -286,3 +286,4 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 - **Assistant** — La Cité reste à la pointe sud avec l’emprise d’environ un cinquième lue dans les traductions de SAO 1.
 - **Utilisateur** — « ici il faut trancher, il ne faut pas faire montrer toutes les hypothèses »
 - **Assistant** — Décision appliquée au lecteur de la V2 et à ses plans. Une implantation unique par lieu. Les appuis et les inventions restent identifiés. Le détail des divergences et les variantes demeurent dans les archives du dépôt.
+- **Assistant** — Publication du [lecteur interactif du premier plateau](../cartes/001-v2/README.md). La vérification a porté sur 122 repères, 84 appuis, 20 cotes retenues, cinq emprunts de lecteurs, 85 références, 32 vues et 16 plans. Le relief de projet se consulte par courbes de niveau et profils. La grille de terrain de 10 m est aussi disponible en PNG 16 bits et en R16.
