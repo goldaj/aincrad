@@ -83,3 +83,9 @@ Le Renne au nez rouge, T2 §2617 et F2 p. 280, donne **environ 30 m en cinq seco
 - **Le talus du 74ᵉ**. Le retour sur le chemin après une halte en hauteur donne près de dix pieds ou trois mètres dans deux traductions. Le saut concerne une différence verticale locale. [D241](../divergences.md#d241).
 - **Les montants périphériques**. L’arrêt du jeu après environ 80 m d’ascension sur un support rocheux est rapporté au 22ᵉ. L’endroit de l’essai lui-même reste inconnu. [D243](../divergences.md#d243).
 - **Le défilé du 46ᵉ**. Le chinois traditionnel de SAO 2 donne une longueur totale voisine de 30 m. Le contour des falaises reste indépendant. [D201](../divergences.md#d201).
+
+## Courbure vue à faible distance
+
+La paroi sud du 1ᵉʳ paraît plane à courte distance dans la [nouvelle du premier recueil d’abec](../sources/abec.md). La scène est dans ALO. On peut vérifier l’ordre de grandeur par un calcul indépendant, en prenant comme hypothèse une section parfaitement circulaire de rayon 5 000 m, comme pour le calcul d’aire de la base de SAO.
+
+Pour une corde horizontale de longueur *c*, l’écart maximal à la paroi vaut *R − √(R² − c²/4)*. Sur 20 m de largeur, on obtient environ **1 cm** au milieu. Sur 100 m, environ **25 cm**. La courbure devient plus lisible sur une longue vue rasante. Ce calcul ne dit rien de la rectitude d’un panneau, de sa hauteur, de la présence de joints ou de la possibilité de circuler à l’extérieur du SAO initial. Voir [D291](../divergences.md#d291).

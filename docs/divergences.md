@@ -288,6 +288,8 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D287 · Le lit au niveau de la rue et le lit du fond sont-ils le même couchage ?](#d287) | 50 | Niveaux du commerce et image de la pièce |
 | [D288 · À l’aube, la neige brille-t-elle au sommet du puits ou à son pied ?](#d288) | 55 | Point éclairé et situation du regard |
 | [D289 · Une « place » au bout d’un transfert est-elle toujours la place du portail ?](#d289) | 50, 74, 75 | Départ, arrivée et raccord exceptionnel |
+| [D290 · Le château se resserre-t-il puis s’élargit-il à mi-hauteur ?](#d290) | 1, 100 | Forme du roman et liberté de l’illustrateur |
+| [D291 · Quels lieux fait-on réellement apparaître dans Chromatic Colors ?](#d291) | 1, 5, 8, 20, 22, 25, 29 | Décor du Nouvel Aincrad et numéros de comparaison |
 
 ## D01
 
@@ -781,8 +783,8 @@ Ni ordre de sortie ni langue du guide ne décide du décor du roman. Les deux it
 
 **Illustrations et perspectives** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
 
-L’illustration commune à F1 et F2 p. 7 et V5 p. 5 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
-[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+La vue couleur d’abec p. 4–5, commune à F1 et F2 p. 7 et V5 p. 5 montre des ruptures dans les anneaux, des surfaces vertes et une plate-forme sommitale rouge.<br>
+[abec · SAO 1 JP](https://booklive.jp/product/index/title_id/805742/vol_no/001) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 Le visuel japonais de la série met en avant des ceintures métalliques superposées, des éléments latéraux et un couronnement à flèche. Les angles masquent des régions différentes. À 19:09 de l’épisode 14, une couronne à arcades sert d’assise à plusieurs tours. La disparition du château est en cours.<br>
 [Visuel de la série](https://www.swordart-online.net/aincrad/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
@@ -3248,7 +3250,7 @@ Employer l’échelle des livres. La visibilité varie avec l’angle, le relief
 **Différence de silhouette et de point de vue** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
 
 En plongée, la planche du premier volume laisse lire le sol du sommet et masque la plus grande partie du dessous. La vue de profil du chapitre 4 de Design Works détaille bras, mâts et partie irrégulière très ajourée, puis la flèche rouge au-dessus des anneaux.<br>
-[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
+[abec · SAO 1 JP](https://booklive.jp/product/index/title_id/805742/vol_no/001) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
 
 Depuis le dessous, le visuel d’Aria présente une masse large aux dents nombreuses, encadrée de longs bras. Le plan 04 de la galerie d’Aria montre les bras latéraux au milieu des nuages. Au dernier épisode, la vue en cours de disparition coupe la base et privilégie la couronne supérieure.<br>
 [Aria · contre-plongée](https://a1p.jp/works/sao-aria/) · [Aria · campagne cinéma](https://sao-p.net/impressions/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
@@ -5326,6 +5328,42 @@ Le fascicule 52 annonce un passage jusqu’à un espace appelé 広場 devant la
 **Incidence sur la carte**
 
 Au 75ᵉ, distinguer la place de transfert de la ville, le passage temporaire, la galerie et le dôme. Le dégagement avant la porte ne prouve ni une seconde place urbaine ni une liaison continue en plein air. Garder le trajet du 50ᵉ au 74ᵉ dans une autre scène.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D290
+
+### Le château se resserre-t-il puis s’élargit-il à mi-hauteur ?
+
+**Forme du roman et liberté de l’illustrateur** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+Le prologue japonais établit la structure générale. T1 §2757 et F1 p. 302 décrivent un cône tronqué. La phrase du dernier chapitre reste à relire dans le roman en japonais. Les documents de la série montrent une enveloppe étagée et des saillies. Ils ne donnent pas les diamètres successifs des cent disques.<br>
+[SAO 1 JP · prologue](sources/dengeki.md#ex1) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
+
+Le croquis préparatoire d’abec présente deux masses superposées séparées par une taille marquée. Dans le commentaire japonais de la page 5, l’illustrateur rapporte les réactions sur l’écart avec la forme conique. Il commente une image, sans corriger le texte du roman.<br>
+[abec · SAO 1 JP](https://booklive.jp/product/index/title_id/805742/vol_no/001) · [abec · Art Works](https://www.kadokawa.co.jp/product/321510000003/)
+
+**Incidence sur la carte**
+
+Conserver le profil général du roman. Le resserrement, les décrochements et les appendices restent documentés à part. Aucun indice de rang n’est donné pour cette taille.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D291
+
+### Quels lieux fait-on réellement apparaître dans Chromatic Colors ?
+
+**Décor du Nouvel Aincrad et numéros de comparaison** · [1ᵉʳ](../etages/001.md) · [5ᵉ](../etages/005.md) · [8ᵉ](../etages/008.md) · [20ᵉ](../etages/020.md) · [22ᵉ](../etages/022.md) · [25ᵉ](../etages/025.md) · [29ᵉ](../etages/029.md)
+
+La nouvelle du recueil décrit un chalet au 22ᵉ, des ruines et un souterrain au 5ᵉ, puis une observation de la paroi sud du 1ᵉʳ dans ALO. La clé du 20ᵉ, le front du 29ᵉ et les bâtiments envisagés aux 8ᵉ et 25ᵉ changent la liste de numéros, sans situer le souterrain ailleurs.<br>
+[Chromatic Colors · ES](https://www.kadokawa.co.jp/product/322003000359/) · [abec · récit annexe](https://www.kadokawa.co.jp/product/322003000359/)
+
+La géographie du SAO initial dispose de références distinctes. Les similitudes de diamètre, de forêt, de vestiges ou de chalet ne donnent pas une identité de plan entre les mondes.<br>
+[SAO 1 JP · prologue](sources/dengeki.md#ex1) · [Aria JP · 3](sources/dengeki.md#exp3) · [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+**Incidence sur la carte**
+
+Conserver le phénomène de courbure apparente comme comparaison de perception. Aucun report de coordonnées ni de dimension architecturale de la nouvelle sur la carte initiale.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

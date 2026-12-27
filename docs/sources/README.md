@@ -2,12 +2,13 @@
 
 [Atlas](../../README.md) · [Japonais par étage](../originaux.md) · [Concordance des treize fichiers](../lectures.md) · [Table des écarts](../divergences.md) · [Toutes les références en CSV](../../donnees/sources.csv)
 
-Cette version du catalogue est arrêtée au 27 décembre 2026. Ses **1774 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **1595 adresses web de renvoi distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
+Cette version du catalogue est arrêtée au 27 décembre 2026. Ses **1786 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **1606 adresses web de renvoi distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
 
 Les [passages Dengeki indexés](dengeki.md) ont une adresse historique et une édition de remplacement. Le catalogue et le classeur donnent les liens des éditions. Le [tableau de correspondance](../../donnees/correspondance_dengeki.csv) garde les anciennes adresses et les repères des textes. Les anciennes adresses redirigées ne gonflent pas le décompte des liens.
 
 | Famille | Consultation réalisée | Ce qui reste à établir |
 |---|---|---|
+| [Les trois recueils d’abec](abec.md) | Sommet et croquis du premier tome avec commentaire de l’illustrateur. Ouverture des deux autres ouvrages et du livre des dix ans. Nouvelle Chromatic Colors en traduction. | Observer les pages de Progressive et les entretiens réédités signalés au sommaire. |
 | [Cartes et décors des films](films-decors.md) | Interface en relief, illustrations du studio, 24 images d’Aria et 98 images par épisode ou film, recueils et plans de production. | Noms et nord illisibles sur la carte en biais. Les films ne sont pas couverts plan par plan. |
 | [Souterrains et légende du château](genese.md) | Table ronde japonaise d’Ordinal Scale, textes traduits, carte du 8ᵉ, inscriptions du jeu, trois entretiens de l’équipe. | Notice de genèse sur les pages du livret hors aperçu et raccords souterrains. |
 | [Du récit Web aux light novels](version-web.md) | 81 livraisons repérées dans la traduction de reekilynn. Lectures comparées, dont l’emprise de la capitale, la vallée, le village enneigé et l’approche du 74ᵉ. | Manuscrit japonais original et vérification des passages chiffrés dans les éditions publiées. |

@@ -47,3 +47,7 @@ L’entretien traduit d’Itō mentionne deux soleils à titre d’exemple. Il n
 ## Dessins du film et documents de fabrication
 
 La [comparaison des décors de cinéma](films-decors.md) revient sur la carte suspendue d’Aria, l’état de la salle du 1ᵉʳ, le panorama attribué au 2ᵉ et les lumières de la tour du 5ᵉ. Elle distingue également les documents du stade de la salle du dernier plateau. La circulation des mêmes illustrations entre les produits et les galeries de presse n’augmente pas la confiance géographique.
+
+## Les deux masses de la vue du roman
+
+Le [premier recueil d’abec](abec.md) permet de lire la vue plongeante avec le dessin préparatoire et le commentaire japonais de son auteur. Le profil en deux masses superposées est visible dans l’esquisse en dehors des nuages. On ne peut donc pas expliquer tous les écarts de silhouette par le cadrage. La position et la largeur du resserrement restent inconnues.

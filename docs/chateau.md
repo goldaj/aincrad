@@ -6,11 +6,13 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 ## Forme et échelle
 
+La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290).
+
 Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux.
 
 | Élément | Information utilisable | Portée et repère |
 |---|---|---|
-| Structure | Pierre et acier, 100 plateaux superposés, profil global de cône tronqué. | [Prologue japonais](sources/dengeki.md#ex1), T1 §2–7 et §2757, F1 p. 9 et 302. [Édition japonaise](https://bookwalker.jp/dee3fcbcd2-ee0a-4c27-b944-8b0aa397ea02/). |
+| Structure | Pierre et acier, 100 plateaux superposés, profil global de cône tronqué. | [Prologue japonais](sources/dengeki.md#ex1), T1 §2–7 et F1 p. 9. Profil en T1 §2757 et F1 p. 302. [Commentaire japonais d’abec](sources/abec.md), p. 5, sur la forme conique. [Édition japonaise](https://bookwalker.jp/dee3fcbcd2-ee0a-4c27-b944-8b0aa397ea02/). |
 | Base | Diamètre d’environ 10 km. L’aire citée dans Aria est voisine de 80 km². | [Aria, section 3](sources/dengeki.md#exp3), G1 §128–131 et [entretien avec Kawahara et Futami](https://dengekionline.com/elem/000/001/067/1067367/). Pour un disque idéal de rayon 5 km, le calcul indépendant donne 78,54 km². |
 | Diamètres intermédiaires | Le 5ᵉ et le 6ᵉ sont tous deux donnés pour 10 km dans la narration. | [Scherzo, section 1](sources/progressive-4.md), [Canon II, section 6](sources/progressive-6.md). Une valeur arrondie ne donne pas une pente exacte. [D88](divergences.md#d88). |
 | Cité du Départ | Les traductions de SAO 1 indiquent environ 20 % du premier plateau, soit une quinzaine de km² si la base mesure 10 km de diamètre. Le japonais de cette phrase reste à retrouver. | T1 §511, V5 p. 36, F1 p. 59. [D67](divergences.md#d67). Le demi-cercle de 1 km de diamètre du japonais d’Aria concerne son enceinte, sans servir de limite à la ville de SAO 1. Le cercle du jeu est traité en [D166](divergences.md#d166). |
