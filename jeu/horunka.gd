@@ -27,6 +27,9 @@ var demarre := false
 var termine := false
 var premier_rendu := false
 var capture_en_cours := false
+var ecriture := Thread.new()
+var donnee_capture: Dictionary = {}
+var debut_capture_us := 0
 var neutre := false
 var dernier_lieu := ""
 var localisation := 0.
@@ -514,6 +517,9 @@ func _etat() -> Dictionary:
 
 func _process(dt: float) -> void:
 	if termine: return
+	if ecriture.is_started() and not ecriture.is_alive():
+		_conclure_capture(ecriture.wait_to_finish())
+	if not attente and not vr: joueur.presenter()
 	if redimensionnement > 0 and Time.get_ticks_msec() >= redimensionnement:
 		_adapter_resolution()
 	if not premier_rendu:
@@ -556,21 +562,40 @@ func presentation_des_mesures() -> void:
 	if not termine:
 		journal.ecrire("premier_rendu",_etat(),true)
 
+# Seule la copie depuis le GPU doit passer par le thread de rendu.
+# Une seule image en vol, même si F9 est maintenu ou pressé en rafale.
 func _capture() -> void:
 	if capture_en_cours or DisplayServer.get_name()=="headless": return
 	capture_en_cours = true
 	await RenderingServer.frame_post_draw
-	var fichier := "user://captures/"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(fichier))
+	if termine:
+		capture_en_cours = false
+		return
+	var dossier := "user://controle/"+journal.id+"/" if test else "user://captures/"
 	var nom := "horunka_"+Time.get_datetime_string_from_system().replace(":","-")+"_"+str(Time.get_ticks_msec())+".png"
+	debut_capture_us = Time.get_ticks_usec()
 	var im := get_viewport().get_texture().get_image()
-	var err := im.save_png(fichier+nom) if im else ERR_CANT_CREATE
-	var donnee := _etat()
-	donnee["fichier"] = nom
-	donnee["erreur"] = error_string(err)
-	journal.ecrire("capture",donnee,true)
-	_conseil("Capture enregistrée    ·    F3   diagnostic" if err==OK else "Capture indisponible")
+	donnee_capture = _etat()
+	donnee_capture.merge({"fichier":nom,"fov":profil.donnees.fov,
+		"extraction_ms":(Time.get_ticks_usec()-debut_capture_us)*.001})
+	var err := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
+	if err!=OK or not im or im.is_empty():
+		_conclure_capture(err if err!=OK else ERR_CANT_CREATE)
+		return
+	donnee_capture["taille_png"] = [im.get_width(),im.get_height()]
+	err = ecriture.start(_enregistrer_png.bind(im,dossier+nom),Thread.PRIORITY_LOW)
+	if err!=OK: _conclure_capture(im.save_png(dossier+nom))
+
+func _enregistrer_png(im: Image, chemin: String) -> int:
+	return im.save_png(chemin)
+
+func _conclure_capture(err: int) -> void:
+	donnee_capture["temps_total_ms"] = (Time.get_ticks_usec()-debut_capture_us)*.001
+	donnee_capture["erreur"] = error_string(err)
+	journal.ecrire("capture",donnee_capture,true)
 	capture_en_cours = false
+	if not termine and is_inside_tree():
+		_conseil("Capture enregistrée    ·    F3   diagnostic" if err==OK else "Capture indisponible")
 
 func _fermer(code := 0) -> void:
 	if termine: return
@@ -580,10 +605,13 @@ func _fermer(code := 0) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var fin := profil.fin_rendu() if profil!=null else OK
 	if fin!=OK: journal.ecrire("erreur_suivi",{"code":error_string(fin)})
+	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
 	son.eteindre()
 	await get_tree().create_timer(.088).timeout
 	get_tree().quit(code)
 
 func _exit_tree() -> void:
+	termine = true
+	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()

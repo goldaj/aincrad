@@ -110,23 +110,44 @@ void fragment() {
 		} else {
 			float plis=.073*sin(x*22.+y*.76);
 			tons+=.041+facteur*(plis+.17*axe);
-			if (grimpante) base*=vec3(.606,.563,.972);
-			base=mix(base,vec3(1.,.63,.143)*.96,(1.-smoothstep(.076,.384,y))*.872);
+			if (grimpante) {
+				// Le fond clair et le petit guide jaune sont au creux du pétale.
+				float gorge=length(vec2(x*.85,(y-.393)*1.75));
+				float aureole=(1.-smoothstep(.246,.552,gorge))*smoothstep(.23,.72,teinte.b);
+				float coeur=(1.-smoothstep(.053,.184,gorge))*aureole;
+				base*=mix(vec3(.33,.31,.752),vec3(.732,.714,1.083),smoothstep(.033,.836,y));
+				base=mix(base,vec3(.98,.791,.99),aureole*.856);
+				base=mix(base,vec3(.999,.624,.131),coeur);
+				tons*=.806+.375*smoothstep(.03,.862,y)+facteur*.076*sin(x*22.87+y*5.79);
+			} else {
+				base=mix(base,vec3(1.,.63,.143)*.96,(1.-smoothstep(.076,.384,y))*.872);
+			}
 		}
 		base*=tons;
 		#else
 		base*=.773+.22*y+.144*x;
 		if(surface>46.5){
-			if (grimpante) base*=vec3(.606,.563,.972);
-			base=mix(base,vec3(.984,.621,.177),.726*(1.-smoothstep(.096,.371,y)));
+			if (grimpante) base*=vec3(.681,.627,1.112);
+			else base=mix(base,vec3(.984,.621,.177),.726*(1.-smoothstep(.096,.371,y)));
 		} else {
 			base*=vec3(.936,1.,.746);
 		}
 		#endif
 		// Une normale de volume et une normale de peau, la tranche garde sa courbure.
 		vec3 a=mat3(VIEW_MATRIX)*normalize(haut+vec3(.0,.76,.0));
-		NORMAL=normalize(NORMAL*.798+a*.689);
+		NORMAL=normalize(NORMAL*.798+a*(surface>46.5?.312:.689));
 	}
+	#ifdef FIN
+	if (couronne && surface<.5) {
+		// Stries longitudinales des brindilles et renflements de l'écorce.
+		vec2 stries=vec2(UV.x*.210,UV.y*.572)+teinte.rg;
+		float matiere=texture(bruit,stries).r;
+		float tache=texture(bruit,stries*vec2(2.28,5.97)).r;
+		float grain=sin((UV.x+.113*matiere)*50.26548);
+		base*=.49+.468*matiere+.461*tache+.097*grain;
+		base=mix(base,vec3(.311,.273,.127),smoothstep(.688,.793,tache)*.473);
+	}
+	#endif
 	float ombre=couronne?mix(.687,1.034,clamp(altitude,0.,1.)):mix(.574,1.086,smoothstep(.011,.83,altitude));
 	base*=ombre*mix(vec3(1.),vec3(1.12,.983,.91),soir);
 	ALBEDO=base;

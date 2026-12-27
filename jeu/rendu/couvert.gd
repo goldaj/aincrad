@@ -255,6 +255,8 @@ func _poser(cle: Vector3i, contenu: Array) -> void:
 				massifs.append([famille,table])
 			var inclinaison: Basis=monde.herbier.inclinaisons[type]
 			if not inclinaison.is_equal_approx(Basis.IDENTITY):
+				# Les tableaux compacts se partagent par référence.
+				if type>=7: table=table.duplicate()
 				# L'inclinaison initiale appartient au seul modèle glTF.
 				# Les massifs de proximité gardent leur propre verticale.
 				for i in range(0,table.size(),12):

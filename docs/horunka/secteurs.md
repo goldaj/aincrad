@@ -18,7 +18,7 @@ La visite est **solo**. Le jeu ouvre le fichier d’Horunka sur le plateau 001. 
 | Arbres intermédiaires | 40 m | 3 499 | 218 m |
 | Silhouettes des arbres | 80 m | 1 142 | 821 m |
 | Roches et gros éléments | 32 m | 357 | 118 m |
-| Talus et sous-bois | 32 m | 361 | 66 m |
+| Talus et sous-bois | 32 m | 363 | 66 m |
 | Herbes et fleurs des champs | 32 m | 332 | 74 m |
 | Céréales | 32 m | 9 | 178 m |
 | Potagers | 8 m | 54 | 178 m |
@@ -29,15 +29,17 @@ La visite est **solo**. Le jeu ouvre le fichier d’Horunka sur le plateau 001. 
 
 ### Relire ou reconstruire
 
-Le [générateur](../../outils/horunka/couvert.py) produit 10 708 992 octets dont 10 410 388 de blocs. Format petit-boutiste `HC01`. L’en-tête `<4s7I` donne la signature, l’étage, le nombre de blocs, puis les effectifs de cylindres, de troncs solides, d’arbres, d’éléments de talus et de touffes. Viennent les lignes `<3i3I` de l’index (bande, X, Z, position absolue, taille stockée, taille déployée) et les cylindres `<5f` (X, Y, Z, rayon, hauteur). Les blocs plus petits que leur taille déployée utilisent zlib, [décompression DEFLATE dans Godot](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html). Chaque lot de même essence commence par `<II` (identifiant et effectif), puis douze flottants 32 bits par transformation. L’encodage commun vient d’[Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d).
+Le [générateur](../../outils/horunka/couvert.py) produit 10 877 935 octets dont 10 579 283 de blocs. Format petit-boutiste `HC01`. L’en-tête `<4s7I` donne la signature, l’étage, le nombre de blocs, puis les effectifs de cylindres, de troncs solides, d’arbres, d’éléments de talus et de touffes. Viennent les lignes `<3i3I` de l’index (bande, X, Z, position absolue, taille stockée, taille déployée) et les cylindres `<5f` (X, Y, Z, rayon, hauteur). Les blocs plus petits que leur taille déployée utilisent zlib, [décompression DEFLATE dans Godot](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html). Chaque lot de même essence commence par `<II` (identifiant et effectif), puis douze flottants 32 bits par transformation. L’encodage commun vient d’[Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d).
 
-Relancer `python -B outils/horunka/preparer.py` puis `python -B outils/horunka/ressources.py` dans [l’environnement de fabrication](fabrication.md). Contrôle des 9 253 blocs et reproduction à l’octet près sur deux générations. Lors de la conversion depuis `8be319d`, les positions X, Y, Z triées à précision 32 bits étaient identiques pour les trois représentations de chacun des 18 361 arbres, les 26 693 éléments de talus et les 248 972 touffes et cultures.
+Relancer `python -B outils/horunka/preparer.py` puis `python -B outils/horunka/ressources.py` dans [l’environnement de fabrication](fabrication.md). Le contrôle des 9 255 blocs et la reproduction à l’octet près sur deux générations couvrent aussi les 3 808 groupes de feuilles tombées et de fougères en pied d’arbre, soit 30 501 éléments de talus au total. Lors de la conversion depuis `8be319d`, les positions X, Y, Z triées à précision 32 bits étaient identiques pour les trois représentations de chacun des 18 361 arbres, les 26 693 éléments de talus et les 248 972 touffes et cultures. La séparation ultérieure de huit paires de troncs, tracée dans `pieds_ajustes`, a modifié localement les abords. La version actuelle compte 248 929 touffes et cultures.
 
 ## Vérification en mouvement
 
+La [marche à hauteur d’œil](comparaison.md#marche-à-hauteur-dœil) est le test prioritaire. Le trajet en vol accéléré éprouve le chargement dans un cas extrême.
+
 Depuis le dossier de l’export dans PowerShell, exécuter `.\Horunka.exe --xr-mode off --disable-vsync --max-fps 30 --resolution 1600x900 --audio-driver Dummy -- --controle --secteurs`. Le [scénario](../../jeu/controle.gd) traverse deux fois les bois en vol rapide, quitte le domaine, revient au marcheur et change l’horizon de 120 à 1 800 m. Lire `mesures.flux` dans le résultat et les champs `secteurs` dans les journaux. `manques` compte les blocs existants absents sous la caméra dans les bandes sondées. Un manque ou une erreur de lecture invalide le parcours. Surveiller aussi `delai_max_us`, `pic_us`, `perimes`, `depassements` et le retour de la file à zéro.
 
-Relevés du 27 décembre 2026 dans le moteur, GTX 1070, Windows, profil Équilibré. Les octets ci-dessous comptent uniquement les matrices de ces plantations. Ils excluent les structures du moteur, les autres géométries, les textures et les copies éventuelles du pilote.
+Relevés du 27 décembre 2026 dans le moteur, GTX 1070, Windows, profil Équilibré, sur les 9 253 blocs de la première version du découpage, avant ajout de la litière. Les octets ci-dessous comptent uniquement les matrices de ces plantations. Ils excluent les structures du moteur, les autres géométries, les textures et les copies éventuelles du pilote.
 
 | État | Blocs actifs | Groupes | Instances | Octets des matrices |
 |---|---:|---:|---:|---:|

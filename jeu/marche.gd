@@ -42,6 +42,7 @@ var tangage := 0.0
 var vitesse_libre := 8.0
 var attente_pose := false
 var hauteur_vue := YEUX
+var vue_precedente := Vector3.INF
 var manette := -1
 
 func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
@@ -95,6 +96,7 @@ func repartir(index: int) -> void:
 	p.y = paysage.altitude(p)+.041
 	position = p
 	pos_sure = p
+	_recaler_vue()
 	velocity = Vector3.ZERO
 	tangage = .044 if index==0 else .009
 	cap = atan2(p.x-float(q[3]),p.z-float(q[4]))
@@ -117,6 +119,7 @@ func basculer() -> void:
 		mobile.current = true
 		conseil.emit("Caméra libre    ·    Espace / Ctrl   hauteur    ·    Molette   vitesse    ·    G   se poser")
 	else:
+		_recaler_vue()
 		camera.current = true
 		cap = camera.rotation.y
 		tangage = camera.rotation.x
@@ -199,6 +202,7 @@ func _poser() -> void:
 			basculer()
 			position = p
 			pos_sure = p
+			_recaler_vue()
 			fait.emit("pose",{"p":coordonnees(p)})
 			return
 	conseil.emit("Sol indisponible    ·    Vise un espace dégagé dans les 300 m du village")
@@ -236,7 +240,24 @@ func _franchir(plan: Vector3) -> void:
 			if not mode_vr:
 				hauteur_vue -= h
 
+func _recaler_vue() -> void:
+	hauteur_vue=YEUX
+	vue_precedente=Vector3.INF
+	camera.position=Vector3.UP*YEUX
+
+# La capsule reste sur la simulation physique. À l'écran seul le déplacement
+# de l'œil est interpolé. La rotation de la souris est appliquée immédiatement.
+func presenter() -> void:
+	if mode_vr or libre: return
+	var cible:=position+Vector3.UP*hauteur_vue
+	var decalage:=Vector3.ZERO
+	if vue_precedente.is_finite() and vue_precedente.distance_squared_to(cible)<.36:
+		var f:=clampf(Engine.get_physics_interpolation_fraction(),0.,1.)
+		decalage=(vue_precedente-cible)*(1.-f)
+	camera.position=Vector3.UP*hauteur_vue+decalage
+
 func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> void:
+	if not mode_vr: vue_precedente=position+Vector3.UP*hauteur_vue
 	var p := position
 	var visee := direction.limit_length(1.)*vitesse
 	var accelerer := 21.0 if is_on_floor() else 9.0
@@ -269,6 +290,7 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		arrivee = false
 	if position.y < paysage.altitude(position)-1.0:
 		position = pos_sure
+		_recaler_vue()
 		velocity = Vector3.ZERO
 		fait.emit("reprise_sol",{"p":coordonnees(position)})
 	if is_on_wall():
@@ -287,7 +309,6 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 			metre = 0.
 	if not mode_vr:
 		hauteur_vue = lerpf(hauteur_vue,YEUX,1.-exp(-dt*13.0))
-		camera.position.y = hauteur_vue
 
 func coordonnees(v: Vector3) -> Array:
 	return [snappedf(v.x,.001),snappedf(v.y,.001),snappedf(v.z,.001)]

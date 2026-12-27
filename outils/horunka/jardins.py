@@ -4,6 +4,7 @@ from math import sin, cos, atan2, tau, pi, ceil, sqrt
 from random import Random
 
 from instances import Serie
+from botanique import limbe as limbe_ferme
 from maillage import (
     Lot,
     V,
@@ -12,7 +13,9 @@ from maillage import (
     Z,
     BLANC,
     PLEIN,
-    BOIS,
+    LIMBE,
+    PETALE,
+    COLLISIONS,
     CUIVRE,
     ÉMAIL,
     BLOC,
@@ -33,24 +36,25 @@ from ferronnerie import anneau
 
 
 # La corolle se colore par pied. Les feuilles et les étamines restent indépendantes.
-def limbe(m, p, d, b, hauteur, largeur, base, pointe, mat=PLEIN, recourbe=False):
-    a = d.cross(b).normalized()
-    o = p + d * 0.47 + hauteur * a
-    q = p + d
-    gauche = o - largeur * b
-    r = o + largeur * b
-    v = o + a * largeur * 0.22
-    c = melange(pointe, 0.71)
-    if recourbe:
-        gauche += d * 0.088
-        r += d * 0.031
-        h = q - d * 0.016
-        m.face([p, gauche, v, r], BLANC, mat, tons=[base, c, pointe, c])
-        m.face([gauche, q - b * largeur * 0.52, h, v], BLANC, mat, tons=[c, pointe, pointe, pointe])
-        m.face([v, h, q + b * largeur * 0.52, r], BLANC, mat, tons=[pointe, pointe, pointe, c])
-    else:
-        m.face([p, gauche, q, v], BLANC, mat, tons=[base, c, pointe, pointe])
-        m.face([p, v, q, r], BLANC, mat, tons=[base, c, pointe, c])
+def limbe(m, p, d, b, hauteur, largeur, base, pointe, mat=LIMBE, recourbe=False):
+    """Les roses et les mauves reprennent la géométrie fermée du sous-bois."""
+    axe = d.cross(b).normalized()
+    longueur = max(0.001, d.length)
+    ton = tuple(0.132 * a + 0.868 * z for a, z in zip(rgb(base), rgb(pointe)))
+    limbe_ferme(
+        m,
+        p,
+        d,
+        axe,
+        largeur,
+        ton,
+        "petale" if recourbe else "ovale",
+        0,
+        0.376 if recourbe else 0.166,
+        hauteur / longueur,
+        0.294 if recourbe else 0.181,
+        mat,
+    )
 
 
 def corolle(m, o, axe, r, rose, phase, rng):
@@ -74,7 +78,7 @@ def corolle(m, o, axe, r, rose, phase, rng):
                 r * (0.538 - k * 0.089),
                 "ad4451" if rose else "ff9478",
                 melange(BLANC, rng.uniform(0.813, 1)),
-                BOIS,
+                PETALE,
                 True,
             )
     m.boule(o + axe * r * (0.59 if rose else 0.241), (0.219 * r,) * 3, "ffd253", PLEIN, 7, 4)
@@ -133,23 +137,40 @@ def feuillage(mat):
     corolle_seule = Lot("Modele_Bouton", groupe="Pépinière")
     corolle(corolle_seule, V(), Y, 0.078, True, 0.0, Random("grimpante"))
     corolle_seule.finir(mat)
-    # Buisson bas persistant même lorsque les fleurs en volume ont disparu.
+    # Les touffes restent visibles sous les fleurs. Aucune planche de
+    # couronne ne doit être effacée par la proximité du visiteur.
     m = Lot("Modele_Feuillu", groupe="Pépinière")
     rng = Random(311)
-    for i in range(17):
-        angle = i * 2.39
-        u = cos(angle) * X + sin(angle) * Z
-        v = Y.cross(u)
-        o = Y * rng.uniform(0.168, 0.317) + u * rng.uniform(0.046, 0.252)
-        m.panneau(
-            o,
-            v * rng.uniform(0.427, 0.727),
-            Y * 0.427 + u * rng.uniform(0.092, 0.521),
-            rng.choice(["c4dc82", "c3d891", "f2ffae", "9eca81"]),
-            HETRE_VERT if i % 3 else POMMIER,
-            0.043,
-            True,
+    for i in range(12):
+        u, _, v = rotation(i * 2.399963)
+        t = (i + 1) / 12.0
+        bas = Y * -0.023 + u * 0.026
+        milieu = Y * (0.146 + 0.08 * (1.0 - t)) + u * 0.152 * t
+        p = (
+            Y * (0.398 - 0.159 * t + rng.uniform(-0.041, 0.048))
+            + u * (0.043 + 0.283 * t)
+            + v * rng.uniform(-0.053, 0.048)
         )
+        m.courbe([bas, milieu, p], [0.009, 0.006, 0.003], "6e723c", PLEIN, 4, lisser=True)
+        for k in range(6):
+            w, _, n = rotation(i * 0.71 + k * 2.399963)
+            axe = (u * 0.513 + w * 0.813 + Y * rng.uniform(0.067, 0.834)).normalized()
+            a = milieu.lerp(p, k / 5.0)
+            taille = rng.uniform(0.119, 0.212) * (1.0 if k < 5 else 0.862)
+            ton = rng.choice(["92ae3b", "688a33", "a2bf5e", "5c8836", "8fae49"])
+            limbe_ferme(
+                m,
+                a,
+                axe * taille,
+                Y + n * 0.42,
+                taille * 0.438,
+                ton,
+                "coeur" if i % 3 == 0 else "ovale",
+                0,
+                0.244,
+                0.139,
+                rng.uniform(-0.544, 0.487),
+            )
     m.finir(mat)
 
 
@@ -332,9 +353,48 @@ class Jardin:
         for a, b in zip(points, points[1:]):
             self.pan(a, b, lits, grimpant)
 
+    def degager(self, serie):
+        """Garder les pieds dans la terre, y compris au contact d'un muret en biais."""
+
+        def libre(x, z):
+            for _, ox, _, oz, angle, *taille in COLLISIONS:
+                u, v = x - ox, z - oz
+                if len(taille) == 2:
+                    if u * u + v * v < (taille[0] + 0.168) ** 2:
+                        return False
+                else:
+                    if abs(u) + abs(v) > taille[0] + taille[2] + 0.382:
+                        continue
+                    a, b = cos(angle), sin(angle)
+                    if (
+                        abs(u * a + v * b) < taille[0] * 0.5 + 0.162
+                        and abs(v * a - u * b) < taille[2] * 0.5 + 0.162
+                    ):
+                        return False
+            return True
+
+        t = serie.valeurs
+        for i in range(0, len(t), 20):
+            x, z = t[i + 3], t[i + 11]
+            if libre(x, z):
+                continue
+            # Rester dans la même plate-bande, sans consommer d'autres tirages.
+            h = t[i + 7] - self.sol(x, z)
+            for k in range(180):
+                d = 0.127 * sqrt(k + 1)
+                a = 2.399963 * k + i * 0.371
+                u, v = x + d * cos(a), z + d * sin(a)
+                if libre(u, v):
+                    t[i + 3], t[i + 7], t[i + 11] = u, self.sol(u, v) + h, v
+                    break
+            else:
+                raise ValueError(f"{self.id} · pied dans un ouvrage à {x:.2f}, {z:.2f}")
+
     def finir(self, mat):
         # Avec une densité partielle, préserver chaque massif, y compris les derniers du lot.
         for nom, serie in self.series.items():
+            if nom in ("Tremiere", "Eglantine", "Feuillu"):
+                self.degager(serie)
             if nom not in ("Tremiere", "Eglantine", "Bouton"):
                 continue
             brut = serie.valeurs
@@ -510,7 +570,8 @@ def jardins(mat, depot, sol, plan):
     j = Jardin("Chemin", sol, depot)
     j.massif(-11.894, 11.59, 2.583, 0.973, 0.344, "nacre", False, 0.651)
     j.massif(11.862, 9.586, 2.147, 0.784, 0.433, "ambre", False, 0.848)
-    j.massif(-16.651, 8.589, 2.0, 1.273, 0.884, "groseille", True, 0.751)
+    # Laisser libre le tour de l’enclume et de la forge.
+    j.massif(-16.651, 12.342, 2.0, 1.273, 0.384, "groseille", True, 0.751)
     j.massif(-10.262, -7.811, 2.691, 1.43, -0.477, "pervenche", True, 0.897)
     j.massif(8.546, -7.623, 1.672, 1.212, -0.077, "ambre", True, 0.824)
     j.massif(27.875, -3.46, 3.34, 1.012, -0.24, "nacre", True, 0.813)

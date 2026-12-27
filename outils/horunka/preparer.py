@@ -485,6 +485,45 @@ def repeupler(arbres, sol, couches, obstacles):
     return {"adultes": len(adultes), "jeunes": rejetons}
 
 
+def separer_troncs(arbres, sol, couches):
+    """Traduire les points serrés du plan en pieds distincts dans le volume de marche."""
+    route, _, _, cultures = couches
+    cases = {}
+    decalages = []
+    for i, (x, z, r, *_) in enumerate(arbres):
+        if math.hypot(x, z) > couvert.RAYON_SOLIDE + 5:
+            continue
+        cases.setdefault((math.floor(x / 8), math.floor(z / 8)), []).append(i)
+    for (a, b), indices in cases.items():
+        voisins = [
+            j for u in range(a - 1, a + 2) for v in range(b - 1, b + 2) for j in cases.get((u, v), ())
+        ]
+        for i in indices:
+            for j in voisins:
+                if i <= j:
+                    continue
+                x, z, r, *_ = arbres[i]
+                u, v, s, *_ = arbres[j]
+                d = math.hypot(x - u, z - v)
+                if d >= 0.102 * (r + s):
+                    continue
+                # Garder le centre de la paire, les deux houppiers et leur
+                # variété. Le passage entre les troncs reste utilisable.
+                angle = math.atan2(z - v, x - u)
+                ecart = 0.5 * (0.112 * (r + s) + 1.073 - d)
+                dx, dz = ecart * math.cos(angle), ecart * math.sin(angle)
+                for k, signe in ((i, 1), (j, -1)):
+                    arbre = arbres[k]
+                    avant = arbre[:2]
+                    p, q = round(avant[0] + signe * dx, 2), round(avant[1] + signe * dz, 2)
+                    if route[index(q), index(p)] > 0.01 or cultures[index(q), index(p)] > 0.01 or arbre[4]:
+                        raise ValueError(f"Vérifier le pied de l’arbre {k} contre la voie ou le verger")
+                    arbre[:2] = p, q
+                    arbre[5] = round(float(hauteur(sol, p, q)), 3)
+                    decalages.append([k, *avant, p, q])
+    return decalages
+
+
 def bois(zone, profil, centre, sol, couches):
     alea = random.Random(GRAINE)
     arbustes = []
@@ -527,6 +566,44 @@ def bois(zone, profil, centre, sol, couches):
     for arbre, h in zip(arbustes, alts):
         arbre.append(round(float(h), 3))
     return arbustes, locaux
+
+
+def litiere(sol, couches, arbres, detail):
+    """Quelques poches irrégulières entre les racines, y compris après replantation."""
+    rng = random.Random(GRAINE + 923)
+    route, _, _, champ = couches
+    ajouts = []
+    for x, z, rayon, no, pomme, _ in arbres:
+        distance = math.hypot(x, z)
+        if pomme or no >= 256 or distance < 71 or distance > 316:
+            continue
+        if rng.random() < 0.235:
+            continue
+        vent = math.atan2(0.52, 1.0) + rng.uniform(-math.pi, math.pi)
+        # Laisser des plages de sol nu, conserver la lecture des bifurcations.
+        for k in range(rng.randint(1, 3)):
+            theta = vent + rng.uniform(-1.04, 1.04) + k * 1.793
+            d = rayon * rng.uniform(0.184, 0.341)
+            u = round(x + d * math.cos(theta), 3)
+            v = round(z + d * math.sin(theta), 3)
+            col, lig = int((u + BORD) * ECHANTILLONS), int((v + BORD) * ECHANTILLONS)
+            if max(route[lig, col], champ[lig, col]) > 0.13:
+                continue
+            espece = 43
+            taille = rng.uniform(0.68, 1.19)
+            if k == 1 and rng.random() < 0.426:
+                espece = rng.randint(7, 10) if rng.random() < 0.366 else rng.randint(31, 41)
+                taille *= 0.516 if espece <= 10 else 1.163
+            ajouts.append(
+                [u, v, round(taille, 3), round(theta, 3), espece, 0.001 if espece == 43 else -0.008]
+            )
+    if not ajouts:
+        return 0
+    a, b = np.asarray(ajouts).T[:2]
+    for ligne, alt in zip(ajouts, hauteur(sol, a, b)):
+        ligne[5] = round(float(ligne[5] + alt), 4)
+    detail.extend(ajouts)
+    return len(ajouts)
 
 
 def abords(sol, couches, arbres, chemins):
@@ -885,7 +962,11 @@ def main():
     arbres, locaux = bois(zone, profil, cadre, sol, couches)
     assert locaux == 79 and sum(t[4] for t in arbres) == 25
     detail, obstacles = abords(sol, couches, arbres, chemins)
+    # Les petits objets et le couvert de l'atlas restent à leur place.
+    # Ajuster les volumes avant de poser les rejets et la litière des racines.
+    profil["pieds_ajustes"] = separer_troncs(arbres, sol, couches)
     profil["replants"] = repeupler(arbres, sol, couches, obstacles)
+    profil["litiere"] = litiere(sol, couches, arbres, detail)
     semis, touffes = semer(sol, couches)
     profil["couvert"] = couvert.ecrire(OUT / "horunka-001.bin", arbres, detail, touffes, sol, hauteur)
     masque = np.rint(np.stack(couches, axis=2) * 255).astype("u1")

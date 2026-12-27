@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, world_vertex_coords, specular_disabled;
+render_mode cull_back, world_vertex_coords, specular_disabled;
 #include "res://rendu/vent.gdshaderinc"
 
 uniform float vent=1.;

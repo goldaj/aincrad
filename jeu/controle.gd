@@ -51,6 +51,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	else:
 		await _menus()
 		await _commandes()
+		if "--marche" in args: await _promenade()
 		if "--court" not in args:
 			_herbier()
 			if "--secteurs" in args: await _secteurs()
@@ -217,6 +218,122 @@ func _commandes() -> void:
 	_ok(not jeu.attente,"reprise")
 	jeu.interface.hud.temps = 0.
 	jeu.interface.hud.depuis = 0.
+
+func _capture_en_marche() -> void:
+	# Dans le dossier du contrôle, sans toucher aux captures du joueur.
+	var j: CharacterBody3D=jeu.joueur
+	var debut:=j.position
+	jeu.commande_test=Vector3.BACK
+	_touche(KEY_F9)
+	_touche(KEY_F9)
+	var limite:=Time.get_ticks_msec()+8000
+	var n:=0
+	while jeu.capture_en_cours and Time.get_ticks_msec()<limite:
+		await get_tree().process_frame
+		n+=1
+	jeu.commande_test=Vector3.ZERO
+	var photo:Dictionary=jeu.donnee_capture
+	var ok:bool=not jeu.capture_en_cours and photo.get("erreur","")==error_string(OK)
+	_ok(ok,"capture_terminee")
+	if not ok: return
+	var png:=Image.load_from_file(dossier+photo.fichier)
+	_ok(png!=null and png.get_size()==get_window().size,"png_relu")
+	var distance:=debut.distance_to(j.position)
+	mesures["f9"]={"images":n,"distance_m":distance,"lecture_ms":photo.extraction_ms,"total_ms":photo.temps_total_ms}
+	_ok(n>1 and distance>.002,"capture_sans_pause")
+	var prises:=0
+	for nom in DirAccess.get_files_at(dossier):
+		if nom.begins_with("horunka_") and nom.ends_with(".png"): prises+=1
+	_ok(prises==1,"capture_unique")
+
+func _promenade() -> void:
+	# Parcours aux commandes de la capsule. Aucun déplacement de la caméra
+	# pendant les mesures et aucune lecture de pixels entre deux pas.
+	var j: CharacterBody3D=jeu.joueur
+	var c=jeu.village.couvert
+	var avant:=Engine.max_fps
+	var cible:float=jeu.journal.cible
+	Engine.max_fps=60
+	jeu.journal.cible=60.
+	var parcours: Array=[]
+	for etape in [
+		["place",.18,14.4,.18,1.4,.048],["treille",21.33,1.56,21.33,14.56,.217],
+		["sous_bois",-110.,-59.68,-99.65,-51.81,-.165],["racines",217.,-48.,230.,-48.,-.236]]:
+		var nom: String=etape[0]
+		var debut:=Vector3(etape[1],0.,etape[2])
+		var arrivee:=Vector3(etape[3],0.,etape[4])
+		var dir:Vector3=(arrivee-debut).normalized()
+		debut.y=jeu.village.altitude(debut)+.041
+		j.repartir(0)
+		j.position=debut
+		j.pos_sure=debut
+		j.cap=atan2(-dir.x,-dir.z)
+		j.tangage=etape[5]
+		j.camera.rotation=Vector3(j.tangage,j.cap,0)
+		var stable:=await _attendre_secteurs()
+		_ok(stable>0 and j.accessible(j.position) and j.is_on_floor(),"depart_"+nom)
+		var dt:Array[float]=[]
+		var cout:Array[float]=[]
+		var ecarts:Array[float]=[]
+		var brut:Array[float]=[]
+		var manques:=0
+		var pic_ramure:=0
+		var pic_rameaux:=0
+		var alertes:int=c.rattrapages
+		var pas_hors_sol:=0
+		var erreurs:int=c.erreurs
+		var chocs:int=j.nbr_collisions
+		var precedent:=Time.get_ticks_usec()
+		var oeil:Vector3=j.camera.global_position
+		var pied:Vector3=j.position
+		var tick:=Engine.get_physics_frames()
+		var instant:=tick+Engine.get_physics_interpolation_fraction()
+		jeu.commande_test=Vector3.FORWARD
+		while Engine.get_physics_frames()-tick<4*Engine.physics_ticks_per_second:
+			await get_tree().process_frame
+			if rendu: await RenderingServer.frame_post_draw
+			var t:=Time.get_ticks_usec()
+			var physique:=Engine.get_physics_frames()+Engine.get_physics_interpolation_fraction()
+			if physique-tick>.35*Engine.physics_ticks_per_second:
+				var attendu:float=(physique-instant)*j.VITESSE/Engine.physics_ticks_per_second
+				ecarts.append(1000.*absf((j.camera.global_position-oeil).dot(dir)-attendu))
+				brut.append(1000.*absf((j.position-pied).dot(dir)-attendu))
+				dt.append((t-precedent)*.001)
+				cout.append(c.cout_us*.001)
+				pic_ramure=maxi(pic_ramure,jeu.village.frondaison.dernier_cout_us)
+				pic_rameaux=maxi(pic_rameaux,jeu.village.frondaison.nombre)
+				if not j.is_on_floor(): pas_hors_sol+=1
+				for bande in [0,1,3,4,5,6,7]:
+					var cote:float=c.MAILLES[bande]
+					var cle:=Vector3i(floori(j.position.x/cote),bande,floori(j.position.z/cote))
+					if c.adresses.has(cle) and not c.actifs.has(cle): manques+=1
+			oeil=j.camera.global_position
+			pied=j.position
+			instant=physique
+			precedent=t
+		jeu.commande_test=Vector3.ZERO
+		var distance:float=(j.position-debut).dot(dir)
+		for tableau in [ecarts,brut,dt,cout]: tableau.sort()
+		var mesure:Dictionary={"lieu":nom,"distance_m":distance,"images":dt.size(),"manques":manques,
+			"pic_ramure_ms":pic_ramure*.001,"pic_rameaux":pic_rameaux,
+			"rattrapages":c.rattrapages-alertes,"hors_sol":pas_hors_sol,"chocs":j.nbr_collisions-chocs}
+		if dt.size()>1:
+			var p:=floori(dt.size()*.95)
+			if rendu: _ok(ecarts[p]<3.,"camera_reguliere_"+nom)
+			mesure.merge({"p50_ms":dt[dt.size()>>1],"p95_ms":dt[p],"pic_ms":dt.back(),"p95_secteurs_ms":cout[p],
+				"p95_ecart_oeil_mm":ecarts[p],"p95_ecart_physique_mm":brut[p]})
+		parcours.append(mesure)
+		_ok(distance>12.6 and distance<14.1 and j.nbr_collisions==chocs and j.is_on_floor(),"passage_"+nom)
+		_ok(manques==0 and c.erreurs==erreurs and pas_hors_sol==0,"sol_visible_"+nom)
+		await _images(9)
+		if rendu: await _photo("marche_"+nom)
+	mesures["marche"]=parcours
+	jeu.journal.ecrire("promenade",{"etapes":parcours},true)
+	if rendu: await _capture_en_marche()
+	j.repartir(0)
+	Engine.max_fps=avant
+	jeu.journal.cible=cible
+	await _attendre_secteurs()
 
 func _herbier() -> void:
 	var f=jeu.village.frondaison

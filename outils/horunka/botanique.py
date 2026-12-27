@@ -292,6 +292,94 @@ def lupin(m, loin):
         etendard(m, p, u, Y, e * (1.64 if loin else 1.0), 1.0 - t * t, loin)
 
 
+def fleur_glycine(m, p, u, e, t, phase, loin):
+    """Le haut de la grappe est épanoui, la pointe porte encore des boutons."""
+    # Y est orienté vers le bas. Le pédicelle incline la fleur entière.
+    v = u.cross(Y).normalized()
+    chute = 0.21 + 0.93 * t**3 + 0.127 * cos(phase)
+    axe = u * cos(chute) + Y * sin(chute)
+    haut = -Y * cos(chute) + u * sin(chute)
+    ouvert = 1.0 - t**4
+    a = axe * e
+    b = haut * e
+    q = p + a * (0.694 + 0.21 * sin(phase * 2.8)) + b * (0.12 + 0.134 * cos(phase))
+    if not loin:
+        m.fut(p, q - a * 0.144, e * 0.046, e * 0.034, TIGE, PLEIN, 4, False)
+        m.fut(q - a * 0.17, q + a * 0.09, e * 0.055, e * 0.149, "8c6384", PLEIN, 5, False)
+    else:
+        q = p + a * 0.213
+    if t >= 0.874:
+        # Deux pétales imbriqués autour de l'axe du bouton.
+        for s in (-1, 1):
+            limbe(
+                m,
+                q,
+                a * 0.983,
+                haut * s,
+                e * 0.334,
+                "cd9dea",
+                "petale",
+                0,
+                -0.472,
+                0.197,
+                0.244 * s,
+                PETALE,
+            )
+        return
+    # La lèvre haute se recourbe au-dessus des ailes, avec un creux
+    # axial et un décalage d'une corolle à la suivante.
+    limbe(
+        m,
+        q,
+        b * (0.462 + 0.476 * ouvert) + a * (1.01 - 0.664 * ouvert) + v * (e * 0.082 * sin(phase)),
+        axe,
+        e * (0.483 + 0.218 * ouvert),
+        "fff7fe",
+        "petale",
+        0 if loin else 1,
+        -0.253,
+        0.237,
+        0.39 * sin(phase),
+        PETALE,
+    )
+    if loin:
+        limbe(
+            m, q, a * 1.127 - b * 0.42, haut, e * 0.593, "c593df", "petale", 0, 0.579, -0.18, 0.235, PETALE
+        )
+        return
+    for s in (-1, 1):
+        biais = v * (s * e * (0.228 + 0.159 * ouvert))
+        limbe(
+            m,
+            q,
+            a * (0.887 + s * 0.079 * sin(phase)) - b * 0.352 + biais,
+            v * s + haut * 0.74,
+            e * 0.361,
+            "bd8cd4",
+            "petale",
+            0,
+            -0.394,
+            0.188,
+            0.192 * s,
+            PETALE,
+        )
+    # La carène plus claire émerge entre les deux ailes.
+    limbe(
+        m,
+        q + b * 0.087,
+        a * 1.064 - b * 0.166,
+        haut,
+        e * 0.268,
+        "ffe2ff",
+        "petale",
+        0,
+        0.625,
+        -0.086,
+        0.097,
+        PETALE,
+    )
+
+
 def grimpante(m, fleurie, loin):
     """+Y local va du point d'attache aux extrémités, y compris vers le bas."""
     rng = random.Random(1414 if fleurie else 4362)
@@ -338,43 +426,14 @@ def grimpante(m, fleurie, loin):
             )
         if not fleurie:
             continue
-        n = 14 if loin else 34
+        n = 13 if loin else 27
         for i in range(n):
             t = i / n
-            u, _, v = rotation(i * 2.399 + bras)
+            phase = i * 2.399 + bras * 1.88
+            u, _, _ = rotation(phase + 0.196 * sin(i * 1.873))
             q = tige(0.297 + t * 0.703)
-            e = (0.08 - 0.052 * t * t) * (0.95 + 0.092 * sin(i))
-            a = q + u * e * 0.107
-            etendard(m, a, u, Y, e * (1.27 if loin else 1.0), 1.0 - t * t, True)
-            if not loin:
-                limbe(
-                    m,
-                    a,
-                    u * e * 1.148 + Y * e * (0.338 + 0.35 * sin(23 * t)),
-                    -Y + v * 0.163,
-                    e * 0.63,
-                    "eccbec",
-                    "petale",
-                    1,
-                    0.514,
-                    0.164,
-                    -0.218,
-                    PETALE,
-                )
-                limbe(
-                    m,
-                    a,
-                    u * e * 0.718 + Y * e * 0.548,
-                    v,
-                    e * 0.297,
-                    "ffebd4",
-                    "petale",
-                    0,
-                    0.357,
-                    0.124,
-                    -0.025,
-                    PETALE,
-                )
+            e = (0.071 - 0.037 * t * t) * (0.93 + 0.107 * cos(phase * 2.36))
+            fleur_glycine(m, q, u, e * (1.43 if loin else 1.0), t, phase, loin)
 
 
 def corolle(m, o, h, e, n, loin):
@@ -612,7 +671,7 @@ def articulations(forme, graine, positions=False, m=None, loin=False):
         b = fin * 0.614 + Y * 0.089 + v * 0.039
         ligne = [depart, a, b, fin]
         if m:
-            m.courbe(ligne, [0.012, 0.0091, 0.0059, 0.0019], "877032", PLEIN, 4 if loin else 7)
+            m.courbe(ligne, [0.012, 0.0091, 0.0059, 0.0019], "6f5330", PLEIN, 4 if loin else 7, lisser=True)
         for k in range(3):
             s = -1.0 if (k + j) % 2 else 1.0
             o = ligne[k + 1]
@@ -621,7 +680,14 @@ def articulations(forme, graine, positions=False, m=None, loin=False):
             pointe = o + dir * (0.418 if k == 0 else 0.312 if k == 1 else 0.141)
             milieu = o.lerp(pointe, 0.464) + Y * 0.037
             if m:
-                m.courbe([o, milieu, pointe], [0.0061, 0.0044, 0.0016], "9a8746", PLEIN, 3 if loin else 5)
+                m.courbe(
+                    [o, milieu, pointe],
+                    [0.0056, 0.0042, 0.0016],
+                    "82673d",
+                    PLEIN,
+                    3 if loin else 5,
+                    lisser=True,
+                )
             if positions:
                 fleurs.append((pointe, dir))
                 if k == 0:
@@ -642,7 +708,7 @@ def articulations(forme, graine, positions=False, m=None, loin=False):
                 cambre = rng.uniform(0.061, 0.227)
                 if m:
                     if not loin:
-                        m.fut(p, q, 0.0033, 0.0021, "b0aa46", PLEIN, 4)
+                        m.courbe([p, q], [0.0026, 0.0016], "9a9c49", PLEIN, 4, lisser=True)
                     limbe(
                         m,
                         p if loin else q,

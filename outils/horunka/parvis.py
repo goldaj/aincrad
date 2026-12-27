@@ -290,6 +290,9 @@ def lobe(m, u, v, ampleur, couleur):
     for i, a in enumerate(bord):
         b = bord[(i + 1) % len(bord)]
         m.face([b, a, ampleur * (u * 0.015 + Y * 0.002)], couleur, tons=[couleur, couleur, "ffc790"])
+        # Une seconde courbure sous le pétale. La lèvre reste commune sur
+        # ses huit arêtes, y compris pour les pétales retombés sur les pavés.
+        m.face([a, b, ampleur * (u * 0.015 + Y * 0.0007)], couleur, tons=[couleur, couleur, "eb937b"])
 
 
 def floraison(fleurs, profil, mat, depot):

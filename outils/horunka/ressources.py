@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import json
+import math
 import re
 import sys
 import struct
@@ -66,6 +67,20 @@ def verifier_couvert(monde=ART.parent / "monde"):
         raise ValueError("En-tête de végétation incohérent")
     if detail != profil["details"] or touffes != sum(profil["semis"]):
         raise ValueError("Végétation en désaccord avec le quartier")
+    # Même cylindre que la capsule du promeneur rencontrera dans Godot.
+    # Vérifier la dernière étape, après conversion des positions en 32 bits.
+    cases = {}
+    for i in range(troncs):
+        x, _, z, r, h = struct.unpack_from("<5f", donnees, 32 + 24 * n + 20 * i)
+        if not (0 < r <= 4 and 0 < h <= 6.1 and abs(x) <= 335 and abs(z) <= 335):
+            raise ValueError(f"Tronc hors de la zone physique à la ligne {i}")
+        u, v = math.floor(x / 8), math.floor(z / 8)
+        for a in range(u - 1, u + 2):
+            for b in range(v - 1, v + 2):
+                for p, q, s in cases.get((a, b), ()):
+                    if math.hypot(p - x, q - z) < r + s:
+                        raise ValueError(f"Troncs confondus au voisinage de {x:.2f} {z:.2f}")
+        cases.setdefault((u, v), []).append((x, z, r))
     plages = [range(6), [0], [0], range(7), range(7, 44), [0, 1], [2], [3]]
     totaux = [0] * len(plages)
     cles = set()

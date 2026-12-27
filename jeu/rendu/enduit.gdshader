@@ -9,10 +9,16 @@ uniform float vent = 1.0;
 varying vec3 monde;
 varying flat float touche;
 varying flat vec4 glacis;
+// Un MultiMesh regroupe plusieurs arbres. Transmettre le repère du pied
+// depuis le sommet afin de conserver l’échelle et la position de chaque sujet.
+varying flat vec3 ancrage;
+varying flat vec2 proportions;
 
 void vertex() {
 	touche = round(UV2.x);
 	glacis = INSTANCE_CUSTOM;
+	ancrage=MODEL_MATRIX[3].xyz;
+	proportions=vec2(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz));
 	if (touche == 20. && UV2.y>5.) UV+=INSTANCE_CUSTOM.xy;
 	if ((touche == 1. || touche == 8. || touche == 27.) && UV2.y>7.5) {
 		UV += INSTANCE_CUSTOM.xy;
@@ -20,13 +26,18 @@ void vertex() {
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (touche==5. && UV2.y>.55 && UV2.y<2.5) {
 		// 1 pour l'empattement du tronc, 2 pour les racines qui suivent la terre.
-		float poids=UV2.y>1.5 ? smoothstep(.032,.132,length(VERTEX.xz)) :
-			(1.-smoothstep(.007,.171,VERTEX.y))*smoothstep(.023,.128,length(VERTEX.xz));
+		float poids=(1.-smoothstep(.015,.251,VERTEX.y))*smoothstep(.018,.158,length(VERTEX.xz));
 		if(poids>.0001){
 			float delta=(relief(monde.xz)-MODEL_MATRIX[3].y)*poids;
 			VERTEX.y+=delta/max(.016,length(MODEL_MATRIX[1].xyz));
 			monde.y+=delta;
 		}
+	}
+	if (touche==46.) {
+		// Les feuilles mortes sont ancrées à la surface sous chaque nervure.
+		float delta=relief(monde.xz)+.0016+VERTEX.y*proportions.y-monde.y;
+		VERTEX.y+=delta/max(.016,proportions.y);
+		monde.y+=delta;
 	}
 	if (touche == 21. || touche==44. || (touche == 22. && UV2.y>.001)) {
 		// Coordonnées continues sur les bandes cousues. Le bord attaché est immobile.
@@ -114,7 +125,7 @@ void fragment() {
 		profondeur=.015;
 	}
 	vec2 coord = UV*rotation;
-	if (touche==45.) coord+=MODEL_MATRIX[3].xz*.817;
+	if (touche==45.) coord+=ancrage.xz*.817;
 	vec2 tang = vec2(dot(VIEW,TANGENT),-dot(VIEW,BINORMAL))/(.325+abs(dot(VIEW,NORMAL)));
 	if (bois) {
 		coord = vec2(-coord.y,coord.x);
@@ -132,7 +143,34 @@ void fragment() {
 		if (qualite>=2 && proximite>.0) {
 			coord=creuser(source,coord,dx,dy,tang,profondeur*proximite);
 		}
+		// Projection cylindrique commune aux contreforts et aux racines.
+		// Le grain vertical s'infléchit vers le sol puis rejoint l'UV de la fibre.
+		float jonction=.0;
+		vec2 collet=coord;
+		vec3 contour=NORMAL;
+		if (touche==5. && UV2.y>.55 && UV2.y<2.5 && proximite>.0) {
+			vec3 p=monde-ancrage.xyz;
+			float echelle=max(.015,proportions.x);
+			float r=length(p.xz)/echelle;
+			float h=p.y/max(.015,proportions.y);
+			jonction=proximite*(1.-smoothstep(.143,.267,r))*(1.-smoothstep(.162,.314,h));
+			vec2 ecart=p.xz/max(.001,length(p.xz));
+			vec3 radial=normalize(vec3(ecart.x,.173+.55*smoothstep(.061,.177,r),ecart.y));
+			contour=normalize(mat3(VIEW_MATRIX)*radial);
+			float phase=atan(ecart.y,ecart.x+.00001)*.318309886;
+			float courbe=max(.0,r-.096);
+			collet=vec2(phase,(-h+1.123*courbe)*3.47)+fract(ancrage.xz*vec2(.31,.67));
+		}
+		vec2 ddx=dFdx(collet);
+		vec2 ddy=dFdy(collet);
+		ddx.x-=2.*round(ddx.x*.5);
+		ddy.x-=2.*round(ddy.x*.5);
 		Surface e=scan(source,coord,dx,dy);
+		if (jonction>.001) {
+			e=transition(e,scan(1.,collet,ddx,ddy),jonction);
+			base=mix(base,vec3(.785,.703,.586)*(.677+.323*smoothstep(.032,.472,monde.y-ancrage.y)),jonction);
+			NORMAL=normalize(mix(NORMAL,contour,jonction*.684));
+		}
 		vec3 pigmentation=e.albedo;
 		float ton=dot(pigmentation,vec3(.281,.607,.112));
 		rugosite=.283+.687*e.rugosite;
@@ -161,16 +199,39 @@ void fragment() {
 			base*=.682+n*.63;
 		} else if (touche==5.) {
 			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
-			float humidite=1.-smoothstep(.16,2.366,monde.y-MODEL_MATRIX[3].y);
+			float humidite=1.-smoothstep(.16,2.366,monde.y-ancrage.y);
 			float lichen=smoothstep(.594,.742,patine+.101*humidite);
 			float sous_ecorce=1.-smoothstep(2.2,9.,length(VERTEX));
 			if (sous_ecorce>.001 && UV2.y<5.5) {
 				vec2 detail=vec2(coord.x*3.06,coord.y*2.83)+vec2(.124,.917);
 				Surface vaisseau=scan(1.,detail,dx*3.06,dy*2.83);
+				if (jonction>.001) {
+					Surface grain=scan(1.,collet*vec2(3.,2.83),ddx*vec2(3.,2.83),ddy*vec2(3.,2.83));
+					vaisseau=transition(vaisseau,grain,jonction);
+				}
 				float fibre=dot(vaisseau.albedo,vec3(.317,.546,.137));
 				base*=mix(1.,clamp(.721+fibre*2.82,.69,1.547),sous_ecorce);
 				NORMAL_MAP.xy=clamp(NORMAL_MAP.xy+vaisseau.pente*.184*sous_ecorce,vec2(.02),vec2(.98));
 				lichen*=.63+.614*smoothstep(.041,.15,fibre);
+				if (UV2.y>.55 && UV2.y<2.5) {
+					// Coussinets humides sur les replats du collet. Les deux parties
+					// partagent les mêmes coordonnées pour que les plaques se raccordent.
+					vec2 sol=monde.xz+monde.y*vec2(.269,.451);
+					vec2 mousse_uv=sol*1.178;
+					vec2 largeur=dFdx(mousse_uv);
+					vec2 hauteur=dFdy(mousse_uv);
+					Surface mousse=scan(8.,mousse_uv,largeur,hauteur);
+					float replat=clamp((mat3(INV_VIEW_MATRIX)*NORMAL).y,.0,1.);
+					float duvet=texture(bruit,sol*.443).r;
+					float bord=texture(bruit,sol*3.23).r;
+					float masque=smoothstep(.543,.743,.62*duvet+.253*bord+.092*n+.234*replat-.039*fibre);
+					float proche=1.-smoothstep(.19,.984,monde.y-ancrage.y);
+					float manchon=masque*proche*sous_ecorce;
+					vec3 tapis=mousse.albedo*vec3(1.03,1.51,.91)*(.796+.833*bord);
+					base=mix(base,tapis,manchon*.838);
+					NORMAL_MAP.xy=mix(NORMAL_MAP.xy,.5+mousse.pente*.299,manchon*.821);
+					lichen*=1.-manchon*.857;
+				}
 			}
 			if (UV2.y>5.5) {
 				// Écorce sciée et séchée sous abri. Éviter la mousse humide du tronc vivant.
@@ -183,7 +244,7 @@ void fragment() {
 			base*=.038+pigmentation*vec3(2.208,2.493,3.164);
 			base*=.692+.627*patine;
 		} else if (touche==45.) {
-			float nature=fract(sin(dot(MODEL_MATRIX[3].xz,vec2(12.014,32.13)))*3231.34);
+			float nature=fract(sin(dot(ancrage.xz,vec2(12.014,32.13)))*3231.34);
 			base*=mix(vec3(.197,.164,.12),vec3(.947,.92,.886),nature);
 			base*=.439+ton*3.418;
 			rugosite=.84;
@@ -333,6 +394,15 @@ void fragment() {
 			base+=bord*vec3(.021,.097,.092);
 			SPECULAR=.715;
 		}
+	}
+	if (touche==46.) {
+		float x=abs(2.*UV.x-1.);
+		float axe=1.-smoothstep(.014,.093,x);
+		float ride=abs(fract(UV.y*6.46-.842*x)-.5);
+		float veine=1.-smoothstep(.013,.109,ride);
+		base*=.632+.448*texture(bruit,cour*4.85).r+.417*axe+.17*veine;
+		base*=mix(vec3(.74,.83,.62),vec3(1.19,1.121,.974),patine);
+		rugosite=.913;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
 	ALBEDO = base*pied;

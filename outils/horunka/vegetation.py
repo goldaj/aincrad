@@ -4,6 +4,7 @@ import math
 import random
 from arbres import bocage
 from brins import tapis
+from botanique import limbe
 
 from maillage import (
     Lot,
@@ -132,18 +133,22 @@ def prairie(mat, rng):
         p = u * rng.uniform(0.012, 0.417)
         u, _, v = rotation(rng.uniform(0, math.tau))
         h = rng.uniform(0.053, 0.133)
-        a = p + Y * rng.uniform(0.005, 0.03)
-        b = a + u * h
+        a = p + Y * rng.uniform(0.001, 0.003)
         d = a - u * h * 0.23
-        ligne = [
-            d,
-            a + v * h * 0.27 + u * h * 0.232 + Y * 0.006,
-            b,
-            a - v * h * 0.28 + u * h * 0.4 + Y * rng.uniform(0.0, 0.017),
-        ]
         ton = rng.choice(["7a5832", "90833a", "ad733b", "672f1d", "92813b", "b3a94a", "e3bc76"])
-        m.face([ligne[0], ligne[1], ligne[2]], ton)
-        m.face([ligne[0], ligne[2], ligne[3]], melange(ton, 0.72))
+        limbe(
+            m,
+            d,
+            u * h * 1.23,
+            Y + v * rng.uniform(-0.135, 0.19),
+            h * 0.3,
+            ton,
+            "chene" if i % 5 == 1 else "ovale",
+            0,
+            rng.uniform(0.09, 0.31),
+            rng.uniform(0.033, 0.144),
+            rng.uniform(-0.28, 0.374),
+        )
         if i % 5 == 1:
             m.courbe(
                 [p + 0.015 * Y, p + 0.133 * u + 0.013 * Y, p + 0.267 * u + 0.05 * v + 0.016 * Y],

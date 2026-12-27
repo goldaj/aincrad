@@ -28,7 +28,7 @@ ECORCE = "e7d8c6"
 AUBIER = "eed4a3"
 
 
-def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False, racine=False):
+def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False, racine=False, attaches=()):
     """Tube au profil irrégulier. Transport du repère et arêtes lissées sans écraser les UV."""
     p = ligne
     axe = (p[1] - p[0]).normalized()
@@ -41,6 +41,10 @@ def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False, racin
     decal = germe % 0.99
     for j, c in enumerate(p):
         axe = (p[min(j + 1, len(p) - 1)] - p[max(0, j - 1)]).normalized()
+        if attaches and c.y < 0.452:
+            # Au collet les coupes basses suivent le sol. Reprendre peu à peu
+            # l'inclinaison de la tige sans replier les anneaux sur eux-mêmes.
+            axe = Y.lerp(axe, max(0.0, (c.y - 0.117) / 0.335)).normalized()
         v = axe.cross(u).normalized()
         u = v.cross(axe)
         if j:
@@ -58,14 +62,23 @@ def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False, racin
             d = a * u + b * v
             dt = -b * u + a * v
             nervure *= deformation
-            pied = base and j < 6
-            lobes = max(0.0, cos(t * 6.0 + germe)) ** 1.7 if pied else 0.0
-            bosse = lobes * 0.453 * max(0.0, 1.0 - j * 0.203)
+            bosse = pente = sillon = 0.0
+            if attaches and c.y < 0.452:
+                for direction, force, hauteur in attaches:
+                    profil = max(0.0, 1.0 - max(0.0, c.y) / hauteur)
+                    alignement = max(0.0, d.dot(direction))
+                    lobe = 0.657 * force * alignement**16
+                    bosse += lobe * profil**2
+                    pente += lobe * 2.0 * r * profil / hauteur
+                    sillon += lobe * profil**2 * 11.0 * dt.dot(direction)
+            elif base and j < 6:
+                bosse = max(0.0, cos(t * 6.0 + germe)) ** 1.7 * 0.453 * max(0.0, 1.0 - j * 0.203)
             s.append(c + r * (1.0 + nervure + bosse) * d)
             norm.append(
                 (
                     d
-                    + axe * inclinaison
+                    + axe * (inclinaison + pente)
+                    - dt * sillon
                     - dt * deformation * (2.47 * cos(5 * t + t0) - 1.51 * sin(9 * t - t0))
                 ).normalized()
             )
@@ -183,7 +196,7 @@ def bouquets(m, q, d, r, typ, ton, rng, dense, fruit=False):
             )
 
 
-def racines(m, rayon, graine, rng):
+def racines(m, rayon, graine, rng, tronc, ligne):
     """Contreforts, racines ligneuses et radicelles. Les extrémités rejoignent le vrai relief."""
     fin = random.Random(graine + 79643)
 
@@ -209,43 +222,59 @@ def racines(m, rayon, graine, rng):
                 r.append((1.0 - t) * rayons[i] + t * rayons[i + 1])
         fibre(m, courbe + [points[-1]], r + [rayons[-1]], teinte, n, g, 0.071, racine=True)
 
+    # Les directions sont aussi utilisées pour sculpter l'assise continue
+    # du tronc. La séparation du bois et de la terre varie sur chaque rayon.
+    attaches = []
     for i in range(8):
         u, _, v = rotation((tau * i - graine) / 8 + rng.uniform(-0.22, 0.19))
-        depart = u * 0.032 + Y * rng.uniform(0.084, 0.159)
-        cote = rng.uniform(-0.116, 0.123)
-        longueur = max(0.238, rng.uniform(0.277, 0.545) * rayon)
-        a = 0.088 * u + Y * 0.114 + 0.017 * v
-        b = 0.146 * u + Y * 0.038 + v * cote * 0.19
-        c = 0.239 * u + Y * (0.008 + 0.014 * cos(7 * graine + i * 2.7)) + v * cote * 0.53
-        d = u * longueur * 0.792 + Y * rng.uniform(-0.027, 0.011) + v * cote
-        e = u * longueur - Y * 0.065 + v * cote * 1.343
-        if longueur < 0.32:
-            c = b.lerp(d, 0.49) - 0.009 * Y
-        # Décaler la cassure au départ pour alterner des formes courtes et longues.
-        a += Y * fin.uniform(-0.027, 0.058)
-        b += v * fin.uniform(-0.018, 0.032)
-        d += v * fin.uniform(-0.025, 0.021)
-        masse = fin.uniform(0.774, 1.114)
-        rayons = [masse * v for v in (0.067, 0.064, 0.052, 0.038, 0.015, 0.003)]
-        racine([depart, a, b, c, d, e], 3, rayons, ECORCE, 13, i + graine)
+        appui = rng.uniform(0.084, 0.159) / 0.141
+        sinuosite = rng.uniform(-0.116, 0.123)
+        etendue = rng.uniform(0.277, 0.545) * rayon
+        hauteur = rng.uniform(-0.027, 0.011)
+        principal = (i * 3 + graine) % 8
+        force = fin.uniform(0.844, 1.109) * (1.0 if principal < 4 else 0.69 if principal < 6 else 0.39)
+        hauteur_cote = tronc * (1.94 + appui) * fin.uniform(0.818, 1.219)
+        attaches.append((u, force, hauteur_cote))
+        longueur = max(2.81 * tronc, etendue * (0.878 + 0.315 * force))
+        if rayon < 0.7:
+            longueur = min(longueur, 0.279)
+        largeur = tronc * force
+        depart = ligne(1.48 * tronc) + u * (0.32 * tronc)
+        a = ligne(0.721 * tronc) + u * tronc + v * (sinuosite * 0.11)
+        b = u * min(1.79 * tronc, longueur * 0.479) + v * (sinuosite * 0.351)
+        b.y = tronc * (0.14 + 0.091 * appui) * force
+        c = u * min(2.49 * tronc, longueur * 0.65) + v * (sinuosite * 0.627)
+        c.y = tronc * fin.uniform(-0.116, 0.164) * force
+        d = u * longueur * 0.81 + v * (sinuosite + fin.uniform(-0.033, 0.019))
+        d.y = hauteur - (0.014 if principal >= 5 else 0.0)
+        e = u * longueur - Y * 0.038 + v * sinuosite * 1.247
+        rayons = [largeur * w for w in (0.51, 0.571, 0.411, 0.247, 0.118, 0.017)]
+        racine([depart, a, b, c, d, e], 3, rayons, ECORCE, 12, i + graine)
         for s in (-1, 1):
-            t = c + u * 0.078 + v * 0.061 * s
-            t.y = fin.uniform(-0.011, 0.016)
-            q = t + u * rng.uniform(0.076, 0.124) + v * (s * 0.105 + rng.uniform(-0.044, 0.044))
-            q.y = -0.068
-            k = t.lerp(q, 0.586) + u * 0.033
-            k.y = fin.uniform(-0.028, 0.002)
-            racine([c, t, k, q], 2, [0.026, 0.018, 0.009, 0.0018], ECORCE, 8, i * 1.61)
-            if (s + i + graine) % 3 != 0:
+            # Conserver la séquence des tirages du houppier quelle que soit
+            # la profondeur à laquelle une fourche disparaît sous la mousse.
+            avant = rng.uniform(0.076, 0.124)
+            ecart = rng.uniform(-0.044, 0.044)
+            if principal >= 6 or (s == 1 and principal % 3 != 0):
+                continue
+            base = b if (i + s) % 3 == 0 else c
+            masse = min(0.021, largeur * fin.uniform(0.134, 0.258))
+            t = base + u * fin.uniform(0.031, 0.096) + v * fin.uniform(0.035, 0.103) * s
+            t.y = masse * fin.uniform(-0.38, 0.37)
+            q = t + u * avant + v * (s * 0.105 + ecart)
+            q.y = -0.047
+            k = t.lerp(q, fin.uniform(0.411, 0.69)) + u * fin.uniform(-0.016, 0.038)
+            k.y = masse * fin.uniform(-0.784, 0.09)
+            racine([base, t, k, q], 3, [masse * w for w in (1.03, 0.841, 0.4, 0.082)], ECORCE, 8, i * 1.61)
+            if principal < 4:
                 y = t + u * fin.uniform(-0.014, 0.078) + s * v * 0.054
-                y.y = fin.uniform(0.001, 0.009)
+                y.y = fin.uniform(-0.003, 0.004)
                 z = y + u * 0.043 + s * v * fin.uniform(0.026, 0.079)
                 z.y = -0.031
-                racine([t, y, z], 2, [0.0089, 0.0051, 0.0007], "dec4a6", 6, i * 2.11 + s)
+                racine([t, y, z], 2, [0.0069, 0.0041, 0.0007], "dec4a6", 6, i * 2.11 + s)
         if (i + graine) % 3 == 0:
-            # La végétation au pied pousse par ailleurs depuis le sol. Le tirage
-            # conserve à l'identique le départ des branches et les corolles.
             rng.uniform(0.137, 0.284)
+    return attaches
 
 
 def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat, fleurs=None):
@@ -290,8 +319,10 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat,
         y = 0.452 + (niveau - 0.452) * t
         porte.append(ligne(y))
         rayons.append(tronc * (0.956 - 0.893 * t**1.181 + 0.049 * sin(24.0 * t + graine)))
-    fibre(m, porte, rayons, ECORCE, 24, graine, 0.064, True)
-    racines(m, 0.535 if fleurs is not None else min(1.18, tronc / 0.087), graine, rng)
+    attaches = racines(
+        m, 0.535 if fleurs is not None else min(1.18, tronc / 0.087), graine, rng, tronc, ligne
+    )
+    fibre(m, porte, rayons, ECORCE, 36, graine, 0.052, True, attaches=attaches)
     for side in (-1, 1):
         u, _, v = rotation(graine * 0.38 + side * 1.622)
         y = rng.uniform(0.324, 0.621)

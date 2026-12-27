@@ -64,6 +64,9 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 		if lot.famille in ["fleurs","rose"]:
 			groupe.material_override=jardins
 			groupe.extra_cull_margin=.213
+		if lot.famille=="arbrisseau":
+			groupe.material_override=massif
+			groupe.extra_cull_margin=.17
 		if lot.famille=="plantation":
 			var loin:=MultiMeshInstance3D.new()
 			loin.multimesh=mm.duplicate()
@@ -113,6 +116,8 @@ func regler(o: Dictionary) -> void:
 			d=[66.,88.,117.,158.,229.][q]
 		if type=="arbrisseau":
 			d=[38.,51.,72.,103.,143.][q]
+		if type=="arbrisseau":
+			d=[18.,27.,36.,54.,99.][q]
 		if type in ["fleurs","rose"]:
 			d=[13.,22.,32.,51.,94.][q]
 			var ratio:float=[.21,.38,.67,.91,1.][q]

@@ -62,4 +62,33 @@ Le [jeu de poses](../../outils/horunka/vues.json) ajoute une canopée au sud (`c
 
 Sur la GTX 1070 à 1 920 × 1 080 en Équilibré, champ vertical de 68°, après stabilisation et sans écriture de captures, la première version en volume donne 45,2 images/s sur la place. La simplification automatique des maillages seule donne 46,4 images/s. Une expérience consistant à masquer les massifs place le maximum de ce gain à environ 9 images/s sur la même vue. Le second maillage des tiges, leurs plages ajustées et l’allègement du calcul de matière à distance donnent 56,7 images/s. Sur la vue `bois`, limiter les rameaux qui participent à l’ombre donne 48,7 images/s contre 45,3 en gardant toute l’ombre. Le niveau maximal garde tous ces rameaux. Ces mesures brèves orientent le travail sur les deux vues. Elles précèdent le découpage en secteurs et ne garantissent pas la cadence d’une promenade.
 
-Le contrôle de la géométrie exportée a isolé les triangles dont l’attribut `TEXCOORD_1.x` vaut 46 (feuille) ou 47 (pétale) dans `herbier.glb`. Sur les 216 712 triangles de ces surfaces, en regroupant les sommets de coordonnées identiques au sein de chaque maillage, chaque arête est présente deux fois, en sens opposé. Cette vérification exclut un simple panneau rectangulaire ouvert dans ces modèles. Elle ne suffit pas à valider un niveau de détail importé ou une transition animée. Comparer aussi `foret_ouest`, `sentier_nord`, `lisiere_est`, `sous_bois` et `au_pied`.
+Le contrôle de la géométrie exportée a isolé les triangles dont l’attribut `TEXCOORD_1.x` vaut 46 (feuille) ou 47 (pétale) dans `herbier.glb` et `modeles.glb`. Sur les 215 632 et 6 340 triangles de ces surfaces respectivement, en regroupant les sommets de coordonnées identiques au sein de chaque maillage, chaque arête est présente deux fois, en sens opposé. Cette vérification exclut un simple panneau rectangulaire ouvert dans ces modèles. Elle ne suffit pas à valider un niveau de détail importé ou une transition animée. Comparer aussi `foret_ouest`, `sentier_nord`, `lisiere_est`, `sous_bois` et `au_pied`.
+
+## Marche à hauteur d’œil
+
+Le test principal parcourt la place, le passage sous la glycine, le sous-bois et l’approche du chêne oriental. Exécuter dans le dossier du jeu Windows.
+
+```powershell
+.\Horunka.exe --xr-mode off --disable-vsync --resolution 1920x1080 --audio-driver Dummy -- --controle --marche --court
+```
+
+Le [scénario](../../jeu/controle.gd) marche quatre fois quatre secondes avec la commande avant. Le personnage utilise la capsule, les pentes et la gravité du jeu, sans animation de caméra enregistrée. Départ après chargement local, œil à 1,67 m sur le plat, vitesse stabilisée à 3,32 m/s, plafond de 60 images/s. Les premières 350 ms de chaque marche servent à accélérer. Les photos de fin d’étape et le test F9 sont hors mesure. Retirer `--court` et ajouter `--secteurs` pour inclure aussi les [épreuves de charge](secteurs.md). Lire `mesures.marche` et `mesures.f9` dans `resultat.json`.
+
+La physique fonctionne à 90 Hz. [L’interpolation de Godot](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html) et le [suivi manuel d’une caméra](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/advanced_physics_interpolation.html) ont guidé [l’affichage de la vue](../../jeu/marche.gd). Le corps conserve sa position simulée. La translation à l’écran suit la fraction de pas écoulée. La souris reste immédiate et la pose OpenXR suit le casque. Réinitialiser la position précédente à chaque arrivée instantanée.
+
+L’écart mesuré en mm est la différence absolue entre l’avancée horizontale projetée sur le trajet et l’avancée attendue à vitesse constante pour la durée simulée, fraction du pas incluse. Le calcul porte aussi sur le corps brut pour comparaison. La pente contribue à l’écart. Sur ces quatre lignes, le test avec rendu exige moins de 3 mm au 95ᵉ percentile, aucune collision intempestive, le contact au sol et le secteur sous les pieds. Il ne valide ni le confort en casque ni les irrégularités du temps d’affichage.
+
+| Trajet | Avant interpolation, œil P95 | Après, œil P95 | Après, temps d’image P95 |
+|---|---:|---:|---:|
+| Place | 18,50 mm | 0,052 mm | 17,73 ms |
+| Treille | 23,06 mm | 0,036 mm | 20,58 ms |
+| Sous-bois | 26,97 mm | 0,966 mm | 20,40 ms |
+| Racines | 18,67 mm | 0,354 mm | 18,21 ms |
+
+Relevé de développement sous Vulkan, GTX 1070, Équilibré à 1 920 × 1 080, le 27 décembre 2026, avant la dernière reprise de la glycine. Sur 52,11 m, aucun secteur absent au pied de la caméra, rattrapage, choc ou perte de contact relevé. Les vues `chene_est` et `chene_retour` regardent les deux côtés du même arbre. Compléter avec `charme_ouest`, `hetre_bois`, `erable`, `pommier`, `racines_village`, `sous_glycine`, `tronc_bois`, `massif_roseraie`, `pied_enclume`, `mauves` et `mousse`.
+
+### Capturer pendant la promenade
+
+[Les règles de concurrence du moteur](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html), [la gestion d’un fil de travail](https://docs.godotengine.org/en/stable/tutorials/performance/using_multiple_threads.html) et [l’écriture d’une Image](https://docs.godotengine.org/en/stable/classes/class_image.html) séparent l’extraction de la compression dans [le jeu](../../jeu/horunka.gd). La copie du tampon et le relevé de la pose restent sur le fil principal. Un seul PNG est encodé et écrit à la fois, puis le jeu journalise le résultat. Une nouvelle pression pendant l’écriture est ignorée. La fermeture attend la fin de l’écriture déjà lancée.
+
+Le contrôle déclenche deux F9 consécutifs pendant un déplacement distinct, vérifie un seul PNG, sa relecture à la résolution de la fenêtre et la progression du joueur. Sur le même essai, la copie a coûté 25,04 ms et la fin d’écriture a été constatée au bout de 677 ms. Le personnage a continué sur 2,38 m pendant la séquence de test. La copie peut encore coûter une image ou davantage, surtout à haute résolution.
