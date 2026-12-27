@@ -1,0 +1,31 @@
+{
+  "etude": "AC-001-001",
+  "edition": "001-v2",
+  "tolerance_sol_m": 1e-05,
+  "temoins_rejetes": {
+    "sud_inverse": true,
+    "sol_plus_1mm": true,
+    "emprise_absente": true,
+    "source_modifiee": true,
+    "vide_remplace": true
+  },
+  "objets": 22760,
+  "erreur_max_sol_m": 0,
+  "centres": 122,
+  "cadres": 366,
+  "noeuds_avec_repetitions": 431998,
+  "dont_hors_disque": 7653,
+  "emprises_avec_repetitions": 22650,
+  "reperes_avec_repetitions": 1367,
+  "empreintes_sha256": {
+    "lecteur.csv": "af60694d712b0d97f8f7087839ba039ef32c6b071ffcdcaae3caac31b354a984",
+    "atelier.csv": "79af44c5dfd33cc5a73b738da08a34892434110c5b4da93911b8766a121ace8a"
+  },
+  "ecarts": {
+    "objets": 0,
+    "cadres": 0,
+    "effectifs": 0
+  },
+  "exemples": [],
+  "concordance": true
+}
