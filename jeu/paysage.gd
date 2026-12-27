@@ -3,19 +3,21 @@ extends Node3D
 
 const Panorama = preload("res://rendu/panorama.gd")
 var foyer := preload("res://rendu/foyer.gd").new()
+var frondaison := preload("res://rendu/frondaison.gd").new()
 var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
-	preload("res://art/modeles.glb"),preload("res://art/horizons.glb")]
+	preload("res://art/modeles.glb"),preload("res://art/herbier.glb"),preload("res://art/horizons.glb")]
 const Matieres = preload("res://rendu/matieres.gd")
 const Terroir = preload("res://rendu/terroir.gd")
 var terroir:=Terroir.new()
 const Prairie = preload("res://rendu/prairie.gd")
 const Herbier = preload("res://rendu/herbier.gd")
-const PLANTES = ["Herbe","Fleurs","Ble","Culture"]
+const PLANTES = ["Herbe","BotaFleurDesChampsLoin","Ble","Culture"]
 const TUILE = 32
 const CHAMP = 32.0
-const BOIS = 52.0
-const ESSENCES = ["Chene","Hetre","Pommier","Erable","Charme"]
+const BOIS = 40.0
+const ESSENCES = ["Chene","Hetre","Pommier","Erable","Charme","Taillis"]
+const HAUTEURS_CIMES = [2.525,2.887,2.061,2.458,2.91,2.51]
 const RAYON_SOLIDE = 335
 
 var donnees: Dictionary
@@ -71,12 +73,19 @@ func construire() -> void:
 		_masquer()
 	add_child(atelier)
 	atelier.disposer(modeles,_json("pieces"))
+	for m in [atelier.massif,atelier.suspensions]: m.set_shader_parameter("bruit",ambiance.bruit)
 	statistiques["pieces"]=atelier.compte
 	ambiance.hauteurs(modeles,_json("balcons"))
-	herbier.importer(modeles,ambiance.bruit)
+	add_child(frondaison)
+	frondaison.assembler(modeles,atelier,ambiance)
+	herbier.importer(modeles,ambiance.bruit,terre)
 	statistiques["herbier"]=herbier.noms.size()
 	add_child(prairie)
 	prairie.initialiser(masque_gpu,niveaux,grille,pas,largeur,modeles,donnees.parcelles,ornieres,terroir)
+	enduit.set_shader_parameter("terroir",terroir.texture)
+	enduit.set_shader_parameter("intervalle",terroir.pas)
+	enduit.set_shader_parameter("hauteurs",prairie.hauteurs)
+	enduit.set_shader_parameter("pas",pas)
 	_marque("batis")
 	_sol()
 	_marque("relief")
@@ -341,28 +350,42 @@ func _bois() -> void:
 		var pomme: bool = arbre[4] != 0
 		var cle := Vector2i(floori(p.x/BOIS),floori(p.z/BOIS))
 		if not cases.has(cle):
-			cases[cle] = [[],[],[],[],[],[]]
-		var hauteur := (0.879+0.023*(variete%11))*r
+			var tiroirs := []
+			for _i in ESSENCES.size()+1:
+				tiroirs.append([])
+			cases[cle] = tiroirs
+		var jeune := variete>=256
+		var famille: int = 2 if pomme else 5 if jeune else [0,1,3,4][variete%4]
+		var hauteur := (.947+.0133*(variete%13)+.169*sin(p.x*3.153+p.z*1.217))*r
+		var large := r*(.916+.187*cos(p.x*.357-p.z*.173))
+		var angle := variete*2.39996323+.26*sin(p.x*2.48+p.z*.411)
 		if pomme:
 			hauteur = r*.943
-		var t := Transform3D(Basis(Vector3.UP,variete*.3941).scaled(Vector3(r,hauteur,r)),p)
-		cases[cle][2 if pomme else [0,1,3,4][variete%4]].append(t)
-		cases[cle][5].append(t)
+			large = r
+			angle = variete*.3941
+		var tour := Basis(Vector3.UP,angle)
+		var t := Transform3D(tour.scaled_local(Vector3(r,hauteur,large)),p)
+		cases[cle][famille].append(t)
+		frondaison.planter(ESSENCES[famille],t)
+		# La cime distante suit la hauteur de chaque essence et la même orientation.
+		t.basis.y *= float(HAUTEURS_CIMES[famille])/2.591
+		cases[cle][ESSENCES.size()].append(t)
 		if p.length() < RAYON_SOLIDE:
 			if not corps.has(cle):
 				corps[cle] = _obstacle("Bosquet_%s_%s"%[cle.x,cle.y])
-			_cylindre(corps[cle],p+Vector3.UP*2.9,maxf(.19,r*.102),6.1)
+			var h := minf(6.1, hauteur*float(HAUTEURS_CIMES[famille])*.872)
+			_cylindre(corps[cle],p+Vector3.UP*(h*.5-.093),maxf(.095,r*.053) if jeune else maxf(.19,.102*r),h)
 			solides += 1
 	for cle: Vector2i in cases:
 		var groupes: Array = cases[cle]
-		# La caméra volante doit voir les cimes à toute altitude. Les sept dessins
+		# La caméra volante doit voir les cimes à toute altitude. Les différents dessins
 		# partagent le même centre pour se relayer sans trou aux changements de portée.
 		var debut := foret.size()
 		for i in ESSENCES.size():
 			if groupes[i].size() > 0:
 				foret.append(_lot(ESSENCES[i],groupes[i],cle,BOIS,0))
-		foret.append(_lot("Bois",groupes[5],cle,BOIS,1))
-		foret.append(_lot("Loin",groupes[5],cle,BOIS,2))
+		foret.append(_lot("Bois",groupes[ESSENCES.size()],cle,BOIS,1))
+		foret.append(_lot("Loin",groupes[ESSENCES.size()],cle,BOIS,2))
 		var bornes: AABB = foret[debut].multimesh.get_aabb()
 		for i in range(debut+1,foret.size()):
 			bornes=bornes.merge(foret[i].multimesh.get_aabb())
@@ -370,12 +393,14 @@ func _bois() -> void:
 			foret[i].custom_aabb=bornes
 	statistiques["arbres"] = arbres.size()
 	statistiques["troncs"] = solides
+	statistiques["replants"] = donnees.replants
 	var cailloux: Array = _json("talus")
 	var ensembles := {}
 	for item in cailloux:
 		var p := Vector3(item[0],item[5],item[1])
 		var r: float = item[2]
 		var type: int = item[4]
+		if type==0: r*=1.178
 		var cle := Vector3i(floori(p.x/CHAMP),type,floori(p.z/CHAMP))
 		var b: Basis=Basis(Vector3.UP,item[3])*herbier.inclinaisons[type]
 		if type==42 or type==43:
@@ -386,6 +411,10 @@ func _bois() -> void:
 			if type==42:
 				b=b*Basis.from_scale(Vector3(1.,.876+.316*cos(p.z*17.61),.907+.304*sin(p.x*19.711)))
 		var t := Transform3D(b.scaled(Vector3.ONE*r),p)
+		if type==0 or (type>=7 and type<=41):
+			var famille:=0 if type==0 else 2 if type<=10 else 3 if type<=16 else 4 if type<=22 else 5 if type<=30 else 6
+			var pousse:=Basis(Vector3.UP,item[3]).scaled(Vector3.ONE*r)
+			frondaison.semer(famille,Transform3D(pousse,p))
 		if not ensembles.has(cle):
 			ensembles[cle] = []
 		ensembles[cle].append(t)
@@ -429,6 +458,8 @@ func _herbages() -> void:
 			tampon[h+8] = -v
 			tampon[h+10] = u
 			tampon[h+11] = brut[k+2]
+			if espece==1:
+				frondaison.semer(1,Transform3D(Basis(Vector3.UP,a).scaled(Vector3.ONE*s),Vector3(brut[k],brut[k+1],brut[k+2])))
 		var semence:=_instances(PLANTES[espece],tampon,cle,8.0 if espece==3 else CHAMP,espece)
 		semis.append(semence)
 		if espece==3:
@@ -465,9 +496,11 @@ func regler(o: Dictionary) -> void:
 	_feuillage(o.vegetation >= 3)
 	ambiance.regler(o)
 	atelier.regler(o)
+	frondaison.regler(o,feuilles,ambiance.futaie)
 	foyer.regler(o)
 	prairie.regler(o)
-	herbier.regler(o)
+	herbier.regler(o,frondaison.BAS[o.vegetation])
+	feuilles.set_shader_parameter("densite_ombre",[.0,.243,.418,.778,1.][o.ombres])
 	feuilles.set_shader_parameter("prairie",Prairie.HERBE[o.vegetation])
 	feuilles.set_shader_parameter("froment",Prairie.BLE[o.vegetation])
 	for mat in [terre,enduit,ambiance.lointain]:

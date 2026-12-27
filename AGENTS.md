@@ -53,4 +53,6 @@ Documenter et fiabiliser les outils effectivement employés pour le livrable en 
 
 ## Prototype d’Horunka
 
+La première cible reste une promenade solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.
+
 Lire le [journal du prototype](docs/journal/README.md#27-décembre-2026--horunka-sur-pc-et-en-réalité-virtuelle). Avant chaque nouvelle création, consulter un tutoriel technique pertinent et noter ce qui a servi. Préserver les sources Blender éditables, les dimensions du plan et la possibilité de reproduire les résultats. Documenter les décisions, réglages, vérifications et limites avec chaque livraison. Pour le PC VR, les premiers profils visent le Rift CV1 et le Quest 1 relié à un PC, sans plafonner les niveaux de qualité sur du matériel plus puissant. Conserver les journaux de diagnostic sur la machine de test et hors du dépôt public.

@@ -4,8 +4,7 @@ uniform sampler2D masque : filter_linear, repeat_disable;
 uniform sampler2D passage : filter_linear, repeat_disable;
 uniform vec4 pas_joueur=vec4(0.);
 uniform vec2 sillage=vec2(0.);
-uniform sampler2D hauteurs : filter_nearest, repeat_disable;
-uniform float pas=10.;
+#include "res://rendu/relief.gdshaderinc"
 uniform float etendue=768.;
 uniform float prairie=15.;
 uniform float froment=6.5;
@@ -22,30 +21,6 @@ float hash(vec2 p) {
 	vec3 z=fract(p.xyx*vec3(.1031,.103,.0973));
 	z+=dot(z,z.yzx+33.33);
 	return fract((z.x+z.y)*z.z);
-}
-
-uniform sampler2D terroir : filter_nearest, repeat_disable;
-uniform float intervalle=.3125;
-float triangle_sol(vec2 st, sampler2D terrain, float maille) {
-	float n=float(textureSize(terrain,0).x);
-	vec2 uv=st/maille+(n-1.)*.5;
-	vec2 f=fract(uv);
-	ivec2 a=ivec2(clamp(floor(uv),vec2(0.),vec2(n-2.)));
-	float b = texelFetch(terrain,a+ivec2(1,0),0).r;
-	float c = texelFetch(terrain,a+ivec2(0,1),0).r;
-	if (f.x+f.y<1.) {
-		float h = texelFetch(terrain,a,0).r;
-		return h+(b-h)*f.x+(c-h)*f.y;
-	}
-	float h = texelFetch(terrain,a+ivec2(1,1),0).r;
-	return h+(c-h)*(1.-f.x)+(b-h)*(1.-f.y);
-}
-
-
-float relief(vec2 st) {
-	float demi=intervalle*float(textureSize(terroir,0).x-1)*.5;
-	if(max(abs(st.x),abs(st.y))<demi) return triangle_sol(st,terroir,intervalle);
-	return triangle_sol(st,hauteurs,pas);
 }
 
 void vertex(){
@@ -67,7 +42,7 @@ void vertex(){
 	if(max(abs(tc.x-.5),abs(tc.y-.5))>.496) code=vec4(0.);
 	float filon=hash(racine);
 	float s=.5+.225*sin(racine.x*1.968-racine.y*.832)+.19*sin(racine.x*.816+racine.y*1.13)+.085*sin(racine.x*5.13-racine.y*4.83);
-	float jardin=(1.-smoothstep(.02,.74,code.r+filon*.128))*(1.-smoothstep(.0,.28,code.a))*(1.-smoothstep(.54,.91,code.b));
+	float jardin=(1.-smoothstep(.02,.74,code.r+filon*.128))*(1.-smoothstep(.0,.28,code.a))*(1.-smoothstep(.292,.757,code.b+s*.063+(.5-filon)*.111));
 	// Quelques brins entre les deux traces de charrette. Le pavage et la terre
 	// tassée au fond des ornières restent dégagés.
 	if (!epi && code.r>.07 && code.g<.13 && max(abs(racine.x),abs(racine.y))<185.) {

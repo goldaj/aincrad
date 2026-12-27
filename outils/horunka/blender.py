@@ -180,6 +180,8 @@ def exporter():
     # ni la forêt ni l'horizon dans l'historique du projet.
     def lot(objet):
         nom = objet.name
+        if nom.startswith("Modele_Bota"):
+            return "herbier"
         if nom.startswith(("Modele_Horizon", "Modele_Balcon")):
             return "horizons"
         if nom.startswith(("Modele_", "Massif", "Recolte", "Enclos", "Porte_")):
@@ -257,8 +259,11 @@ def main():
     cours(PROFIL["batis"], materiaux, pieces)
     jardins(materiaux, pieces, altitude, PROFIL["jardin"])
     luminaires(materiaux, LANTERNES, pieces)
-    enregistrer(pieces, MONDE)
+    from botanique import installer
+
     pepiniere(materiaux)
+    installer(materiaux, pieces)
+    enregistrer(pieces, MONDE)
     horizons(materiaux, sol, PROFIL, MONDE)
     bpy.data.collections["Horizons"].hide_render = True
     bpy.data.collections["Pépinière"].hide_render = True

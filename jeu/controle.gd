@@ -20,9 +20,12 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	_preferences()
 	await _images(6)
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
-	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","Fleurs","Culture","Buisson","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
+	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","BotaFleurDesChamps","Culture","BotaFourre","BotaBrinChene","BotaFougere","BotaGlycine","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
 	_ok(jeu.village.modeles.has_all(["FromentMur","SeigleMur"]),"epis_en_volume")
-	_ok(jeu.village.ambiance.balcons.size()==13 and jeu.village.ambiance.bosquets.size()==39,"sommets")
+	var arbres_iles: Array[int]=[0,0,0]
+	for bosquet in jeu.village.ambiance.bosquets:
+		arbres_iles[bosquet.get_meta("niveau")]+=bosquet.multimesh.instance_count
+	_ok(jeu.village.ambiance.balcons.size()==4 and arbres_iles[0]>1000 and arbres_iles[0]==arbres_iles[1] and arbres_iles[1]==arbres_iles[2],"sommets")
 	_ok(jeu.village.statistiques.pieces.toit>=25000 and jeu.village.statistiques.pieces.crete>=500 and jeu.village.modeles.has_all(["Losange","Ecaille","Botte","Franges","Faitiere"]),"toits_en_relief")
 	var lots: Dictionary=jeu.village.statistiques.pieces
 	var foyer=jeu.village.foyer
@@ -49,6 +52,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 		await _menus()
 		await _commandes()
 		if "--court" not in args:
+			_herbier()
 			await _parcours()
 			await _simulation()
 	if rendu and "--court" not in args and not jeu.vr:
@@ -165,6 +169,27 @@ func _commandes() -> void:
 	_ok(not jeu.attente,"reprise")
 	jeu.interface.hud.temps = 0.
 	jeu.interface.hud.depuis = 0.
+
+func _herbier() -> void:
+	var f=jeu.village.frondaison
+	_ok(f.dessins.size()==8 and f.groupes.size()==8 and f.pres.size()==7,"essences_rameaux")
+	var lots:Dictionary=jeu.village.statistiques.pieces
+	_ok(lots.ramure==816 and lots.plantation==6780,"plantations")
+	for cas in [
+		["buisson",Vector3(75.2,4.574,78.247),false],
+		["canopée",Vector3(29.383,23.869,180.324),true],
+		["îlot",Vector3(294.952,302.566,-945.454),true],
+	]:
+		f.ajuster(cas[1])
+		var n: int=f.nombre if cas[2] else f.semis
+		mesures[cas[0]+"_instances"]=n
+		_ok(n>0,"volume_"+cas[0])
+	f.ajuster(Vector3(820.,871.,1310.))
+	var vide:bool=f.nombre==0 and f.semis==0
+	for m in f.pres+f.groupes:
+		vide=vide and not m.visible
+	_ok(vide,"loin_des_rameaux")
+	f.ajuster(get_viewport().get_camera_3d().global_position)
 
 func _parcours() -> void:
 	var j: CharacterBody3D = jeu.joueur

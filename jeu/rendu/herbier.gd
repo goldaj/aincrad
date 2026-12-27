@@ -4,21 +4,26 @@ extends RefCounted
 ## noms d'objets dans les sources glTF figées dans sources/horunka/nature.json.
 const NOMS = ["rock_moss_set_02","fern_02","periwinkle_plant","nettle_plant","flower_gazania","shrub_sorrel_01"]
 const NOMBRES = [6,4,6,6,8,11]
-var noms := ["Buisson"]
+var noms := ["BotaFourreLoin"]
 var matieres: Array[ShaderMaterial] = []
 var inclinaisons := [Basis.IDENTITY]
 
-func importer(modeles: Dictionary,bruit: Texture2D) -> void:
+func importer(modeles: Dictionary,bruit: Texture2D,terre: ShaderMaterial) -> void:
 	for i in NOMS.size():
 		var id: String=NOMS[i]
 		var prefixe: String="res://art/nature/%s/"%id
 		var m:=ShaderMaterial.new()
-		m.shader=preload("res://rendu/nature.gdshader")
-		m.set_shader_parameter("bruit",bruit)
-		m.set_shader_parameter("famille",i)
-		var cartes={"diffuse":"diff","normales":"nor_gl","arm":"arm"}
-		if i!=0 and i!=2:
-			cartes["contour"]="alpha"
+		var cartes={"diffuse":"diff","arm":"arm"}
+		if i==0:
+			m.shader=preload("res://rendu/roche.gdshader")
+			m.set_shader_parameter("bruit",bruit)
+			for plan in ["pigments","normales","epaisseur","reponse"]:
+				m.set_shader_parameter(plan,terre.get_shader_parameter(plan))
+			cartes["normale_scan"]="nor_gl"
+		else:
+			m.shader=preload("res://rendu/nature.gdshader")
+			cartes["normales"]="nor_gl"
+			if i!=2: cartes["contour"]="alpha"
 		for k in cartes:
 			var texture: Texture2D=load(prefixe+"textures/%s_%s_2k.jpg"%[id,cartes[k]])
 			m.set_shader_parameter(k,texture)
@@ -45,7 +50,10 @@ func importer(modeles: Dictionary,bruit: Texture2D) -> void:
 		noms.append(k)
 		inclinaisons.append(Basis.IDENTITY)
 
-func regler(o: Dictionary) -> void:
+func regler(o: Dictionary, seuil: float) -> void:
+	matieres[0].set_shader_parameter("qualite",o.qualite)
 	for m in matieres:
-		m.set_shader_parameter("vent",o.vent)
+		if m!=matieres[0]:
+			m.set_shader_parameter("joint",seuil)
+			m.set_shader_parameter("vent",o.vent)
 		m.set_shader_parameter("soir",o.soir)

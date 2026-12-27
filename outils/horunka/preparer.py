@@ -380,6 +380,111 @@ def index(x):
     return np.asarray((x + BORD) * ECHANTILLONS, dtype=int).clip(0, N - 1)
 
 
+def repeupler(arbres, sol, couches, obstacles):
+    """Relier le bois occidental aux chemins forestiers. Position de décor du jeu.
+
+    Les ancrages de l'atlas ont déjà été posés. Les profils décrivent des noyaux
+    de croissance, et non une frontière ou une densité cartographique connue.
+    """
+    route, _, occlusion, cultures = couches
+    alea = random.Random(GRAINE + 625)
+    cases = {}
+
+    def ranger(x, z, rayon):
+        cases.setdefault((math.floor(x / 8), math.floor(z / 8)), []).append((x, z, rayon))
+
+    for x, z, rayon, *_ in arbres:
+        if max(abs(x), abs(z)) < RAYON:
+            ranger(x, z, rayon)
+
+    for x, z, taille, *_ in obstacles:
+        ranger(x, z, taille * 1.28)
+
+    def libre(x, z, rayon):
+        # Un mélange d'arbres isolés et de bouquets qui se touchent par les cimes.
+        i, j = index(x), index(z)
+        if cultures[j, i] > 0.01 or route[j - 5 : j + 6, i - 5 : i + 6].max() > 0.012:
+            return False
+        for a in range(math.floor(x / 8) - 2, math.floor(x / 8) + 3):
+            for b in range(math.floor(z / 8) - 2, math.floor(z / 8) + 3):
+                for u, v, r in cases.get((a, b), ()):
+                    if (u - x) ** 2 + (v - z) ** 2 < (0.418 + (r + rayon) * 0.566) ** 2:
+                        return False
+        return True
+
+    # À l'ouest, garder une petite trouée au-delà des premiers troncs.
+    # Au nord, le verger garde toute son emprise. Le chemin de l'est ne se
+    # referme qu'après les pâturages, sur l'approche du bois.
+    sujets = []
+    for x0, z0, a, b, cap, n in [
+        (-99, -13, 30, 55, 0.176, 142),
+        (-110, 31, 51, 24, 0.419, 86),
+        (-151, 2, 45, 28, -0.637, 107),
+        (-165, -49, 39, 68, -0.452, 172),
+        (-123, -65, 53, 38, 0.32, 141),
+        (-88, -81, 33, 54, -0.28, 99),
+        (-141, -113, 49, 36, -0.78, 93),
+        (-84, -123, 61, 27, -0.12, 118),
+        (-32, -132, 47, 21, 0.03, 105),
+        (21, -136, 49, 22, 0.294, 69),
+        (74, -114, 28, 38, 0.09, 42),
+        (154, -39, 34, 24, -0.575, 61),
+        (182, -55, 33, 27, -0.32, 58),
+        (153, 1, 21, 33, -0.81, 51),
+        (182, -17, 26, 29, -0.17, 64),
+        (211, -40, 35, 29, 0.15, 69),
+        (204, -77, 42, 23, 0.017, 36),
+    ]:
+        for _ in range(n):
+            angle = alea.uniform(0.0, math.tau)
+            d = alea.random() ** 0.59
+            u, v = d * a * math.cos(angle), d * b * math.sin(angle)
+            x = x0 + u * math.cos(cap) - v * math.sin(cap)
+            z = z0 + u * math.sin(cap) + v * math.cos(cap)
+            if -63 < x < 124 and z > -112 or x > -77 and z > 30:
+                continue
+            if ((x + 121) / 20) ** 2 + ((z + 14) / 11) ** 2 < 1:
+                continue
+            relief = math.sin(0.074 * x + 0.12 * z) + 0.61 * math.cos(0.23 * x - 0.066 * z)
+            if relief + 0.5 * alea.random() < -1.02:
+                continue
+            r = alea.uniform(4.047, 7.143) + 0.421 * relief
+            sujets.append((round(x, 2), round(z, 2), r, alea.randrange(256)))
+
+    def planter(x, z, r, no):
+        if not libre(x, z, r):
+            return False
+        arbres.append([x, z, round(r, 3), no, 0, round(float(hauteur(sol, x, z)), 3)])
+        ranger(x, z, r)
+        return True
+
+    # Les jeunes sujets ont une ramure plus basse et un tronc très fin.
+    alea.shuffle(sujets)
+    adultes = [(x, z, r) for x, z, r, no in sujets if planter(x, z, r, no)]
+    rejetons = 0
+    for x, z, r in adultes:
+        if alea.random() > 0.43:
+            continue
+        angle = alea.random() * math.tau
+        for k in range(alea.randint(1, 4)):
+            d = r * alea.uniform(1.02, 1.43)
+            t = angle + alea.uniform(-0.793, 0.753)
+            u, v = round(x + d * math.cos(t), 2), round(z + d * math.sin(t), 2)
+            if (-61 < u < 120 and v > -108) or (-74 < u < 113 and v > 33):
+                continue
+            if planter(u, v, alea.uniform(0.836, 2.38), 256 + alea.randrange(256)):
+                rejetons += 1
+    # Ce couvert plus dense intervient après le placement des pierres et des
+    # fleurs. Une nouvelle rangée d'arbres ne déplace aucun ancien talus.
+    for x, z, rayon, _, pomme, _ in arbres:
+        if max(abs(x), abs(z)) >= BORD + 12 or pomme or (-55 < x < 100 and -109 < z < 79):
+            continue
+        poids = 0.658 + 0.078 * math.sin(x * 0.124 + z * 0.326)
+        ellipse(occlusion, x - 0.2, z, rayon * 1.17, rayon, poids, 0.81)
+        ellipse(occlusion, x, z, rayon * 0.34, rayon * 0.34, 0.94, 0.94)
+    return {"adultes": len(adultes), "jeunes": rejetons}
+
+
 def bois(zone, profil, centre, sol, couches):
     alea = random.Random(GRAINE)
     arbustes = []
@@ -395,7 +500,7 @@ def bois(zone, profil, centre, sol, couches):
         if max(abs(x), abs(z)) < BORD + 12:
             ellipse(occlusion, x - 0.2, z, rayon * 1.17, rayon, 0.44, 0.87)
             ellipse(occlusion, x, z, rayon * 0.34, rayon * 0.34, 0.94, 0.94)
-        arbustes.append([round(x, 2), round(z, 2), round(rayon, 3), no % 256, int(fruit)])
+        arbustes.append([round(x, 2), round(z, 2), round(rayon, 3), no, int(fruit)])
 
     for objet in zone["objets"]:
         if objet["type"] == "arbre":
@@ -416,7 +521,7 @@ def bois(zone, profil, centre, sol, couches):
                 continue
             if r > 410 and alea.random() > (410 / r) ** 2.4:
                 continue
-            ajouter(x, z, float(t["rayon_houppier_m"]), int(t["variante"]), False)
+            ajouter(x, z, float(t["rayon_houppier_m"]), int(t["variante"]) % 256, False)
     x, z, *_ = np.asarray(arbustes).T
     alts = hauteur(sol, x, z)
     for arbre, h in zip(arbustes, alts):
@@ -619,7 +724,7 @@ def abords(sol, couches, arbres, chemins):
     for ligne, y in zip(resultat, h):
         ligne[5] = round(float(ligne[5] + y), 4)
     ecrire(OUT / "talus.json", resultat)
-    return len(resultat)
+    return len(resultat), [item for item in resultat if 1 <= item[4] <= 6 and item[2] > 0.69]
 
 
 def passage(chemins):
@@ -687,6 +792,8 @@ def semer(sol, couches):
             o = ombre[jj, ii]
             gazon = (terre < 0.07) & (sentier < 0.08) & (o < 0.74)
             touffe = 0.5 + 0.21 * np.sin(0.63 * x + 0.17 * z) + 0.25 * np.sin(0.34 * z - 0.82 * x)
+            martelage = np.maximum(0.0, o - 0.206) * 1.726
+            gazon &= (martelage == 0) | (q + (0.5 - touffe) * 0.512 > martelage)
             rangs = np.mod((x * 0.99755 + z * 0.06994), 1.05) < 0.57
             # Distinguer une vraie planche des bordures interpolées d’un champ de blé.
             legume = (x > -34) & (x < 41)
@@ -781,7 +888,8 @@ def main():
     sol = (grille, fin)
     arbres, locaux = bois(zone, profil, cadre, sol, couches)
     assert locaux == 79 and sum(t[4] for t in arbres) == 25
-    detail = abords(sol, couches, arbres, chemins)
+    detail, obstacles = abords(sol, couches, arbres, chemins)
+    profil["replants"] = repeupler(arbres, sol, couches, obstacles)
     semis = semer(sol, couches)
     masque = np.rint(np.stack(couches, axis=2) * 255).astype("u1")
     (OUT / "sol.bin").write_bytes(zlib.compress(masque.tobytes(), level=6))

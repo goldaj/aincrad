@@ -8,19 +8,12 @@ from brins import tapis
 from maillage import (
     Lot,
     HERBE_FINE,
-    FLEURS_SAUVAGES,
     EPI,
     POTAGER,
     CULTURE,
-    CHENE_VERT,
-    HETRE_VERT,
-    POMMIER,
-    FLORAISON,
-    FOUGERE,
     Y,
     rotation,
     TRONC,
-    FLEUR,
     BLANC,
     SILEX,
     melange,
@@ -37,19 +30,6 @@ def prairie(mat, rng):
         u, _, v = rotation(j * 2.094)
         m.panneau(
             Y * 0.161 + v * 0.083, u * 0.537, Y * 0.446 + v * 0.174, "c8fa86", HERBE_FINE, 0.056, True
-        )
-    m.finir(mat)
-    m = lot("Fleurs")
-    for j in range(3):
-        u, _, v = rotation(j * 2.236)
-        m.panneau(
-            Y * 0.191 + v * 0.033,
-            u * (0.514 + j * 0.039),
-            Y * (0.487 + 0.048 * j) + v * 0.117,
-            BLANC,
-            FLEURS_SAUVAGES if j != 2 else FLEUR,
-            0.083,
-            True,
         )
     m.finir(mat)
     m = lot("Ble")
@@ -105,19 +85,6 @@ def prairie(mat, rng):
                     )
                     m.face(p, mat=CULTURE, uv=uv, vent=w, tons=c)
         m.finir(mat)
-    m = lot("Buisson")
-    for j in range(12):
-        u, y, v = rotation(j * 2.399)
-        p = u * rng.uniform(0.21, 0.647) + Y * rng.uniform(0.295, 0.751)
-        m.courbe(
-            [u * 0.109 - 0.061 * Y, u * 0.206 + 0.167 * Y, p], [0.021, 0.013, 0.004], "947252", TRONC, 5
-        )
-        for k in range(6):
-            a, _, b = rotation(j + k * 2.399)
-            typ = rng.choice([CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON])
-            m.panneau(p + a * 0.136, b * 0.737, Y * 0.57 + a * 0.623, "daffca", typ, 0.031, True)
-        m.panneau(u * 0.415 + Y * 0.194, v * 0.879, Y * 0.663, "ceff6f", FOUGERE, 0.024, True)
-    m.finir(mat)
     # Une seule pierre par transformation. Les plaques de graviers s'appuient
     # individuellement sur le relief. Le shader modifie la teinte selon la position.
     m = lot("Galets")

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
+#include "res://rendu/relief.gdshaderinc"
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 #include "res://rendu/air.gdshaderinc"
@@ -17,6 +18,16 @@ void vertex() {
 		UV += INSTANCE_CUSTOM.xy;
 	}
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (touche==5. && UV2.y>.55 && UV2.y<2.5) {
+		// 1 pour l'empattement du tronc, 2 pour les racines qui suivent la terre.
+		float poids=UV2.y>1.5 ? smoothstep(.032,.132,length(VERTEX.xz)) :
+			(1.-smoothstep(.007,.171,VERTEX.y))*smoothstep(.023,.128,length(VERTEX.xz));
+		if(poids>.0001){
+			float delta=(relief(monde.xz)-MODEL_MATRIX[3].y)*poids;
+			VERTEX.y+=delta/max(.016,length(MODEL_MATRIX[1].xyz));
+			monde.y+=delta;
+		}
+	}
 	if (touche == 21. || touche==44. || (touche == 22. && UV2.y>.001)) {
 		// Coordonnées continues sur les bandes cousues. Le bord attaché est immobile.
 		float theta = TIME*2.18 - monde.x*1.63 - monde.z*.417;
@@ -127,8 +138,8 @@ void fragment() {
 		rugosite=.283+.687*e.rugosite;
 		float creux=.34+.66*e.cavite;
 		AO=creux;
-		vec2 relief=bois ? vec2(-e.pente.y,e.pente.x) : e.pente;
-		NORMAL_MAP=vec3(.5+.5*relief,1.);
+		vec2 relief_local=bois ? vec2(-e.pente.y,e.pente.x) : e.pente;
+		NORMAL_MAP=vec3(.5+.5*relief_local,1.);
 		NORMAL_MAP_DEPTH=force;
 		if (bois) {
 			if (glacis.w>11.5 && glacis.w<12.5) base*=glacis.rgb;
@@ -152,6 +163,15 @@ void fragment() {
 			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
 			float humidite=1.-smoothstep(.16,2.366,monde.y-MODEL_MATRIX[3].y);
 			float lichen=smoothstep(.594,.742,patine+.101*humidite);
+			float sous_ecorce=1.-smoothstep(2.2,9.,length(VERTEX));
+			if (sous_ecorce>.001 && UV2.y<5.5) {
+				vec2 detail=vec2(coord.x*3.06,coord.y*2.83)+vec2(.124,.917);
+				Surface vaisseau=scan(1.,detail,dx*3.06,dy*2.83);
+				float fibre=dot(vaisseau.albedo,vec3(.317,.546,.137));
+				base*=mix(1.,clamp(.721+fibre*2.82,.69,1.547),sous_ecorce);
+				NORMAL_MAP.xy=clamp(NORMAL_MAP.xy+vaisseau.pente*.184*sous_ecorce,vec2(.02),vec2(.98));
+				lichen*=.63+.614*smoothstep(.041,.15,fibre);
+			}
 			if (UV2.y>5.5) {
 				// Écorce sciée et séchée sous abri. Éviter la mousse humide du tronc vivant.
 				lichen=0.;

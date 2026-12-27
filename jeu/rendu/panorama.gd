@@ -8,6 +8,10 @@ var eau := preload("res://rendu/fontaine.gd").new()
 var cretes := ShaderMaterial.new()
 var futaie := ShaderMaterial.new()
 var bosquets: Array[MultiMeshInstance3D] = []
+var pieds: Array=[]
+# Identifiants dans la première étude. Les points 1 et 5 restent visitables
+# aux positions testées en vol. La grande arche 9 et le bosquet 11 ferment l'ouest.
+const ILES = [1,5,9,11]
 var balcons: Array[MeshInstance3D] = []
 var lointain := ShaderMaterial.new()
 var bruit: Texture2D
@@ -208,7 +212,7 @@ func regler(o: Dictionary) -> void:
 	for m in [ciel,lointain,cretes,futaie]:
 		m.set_shader_parameter("soir", soir)
 
-func _plantation(ile: MeshInstance3D, couronne: Mesh, groupe: Array, niveau: int) -> void:
+func _plantation(ile: MeshInstance3D, couronne: Mesh, groupe: Array, niveau: int, centre: Vector2i) -> void:
 	var arbres:=MultiMeshInstance3D.new()
 	var lot:=MultiMesh.new()
 	lot.transform_format=MultiMesh.TRANSFORM_3D
@@ -218,12 +222,16 @@ func _plantation(ile: MeshInstance3D, couronne: Mesh, groupe: Array, niveau: int
 	arbres.material_override=futaie
 	arbres.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if niveau<2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arbres.set_meta("niveau",niveau)
-	arbres.custom_aabb=AABB(Vector3(-111.,-2.,-111.),Vector3(222.,44.,222.))
+	# Même enveloppe pour les trois distances. En rase-mottes, la lisière
+	# la plus proche reste détaillée, même si le centre de l'îlot est loin.
+	arbres.custom_aabb=AABB(Vector3(centre.x*48.-11.,-2.,centre.y*48.-11.),Vector3(70.,44.,70.))
 	for j in groupe.size():
 		var a: Array=groupe[j]
 		var rayon: float=a[3]
 		var b:=Basis(Vector3.UP,a[4]).scaled(Vector3(rayon,rayon*a[5],rayon))
-		lot.set_instance_transform(j,Transform3D(b,Vector3(a[0],a[1],a[2])))
+		var pied:=Transform3D(b,Vector3(a[0],a[1],a[2]))
+		lot.set_instance_transform(j,pied)
+		if niveau==0: pieds.append([couronne,ile.global_transform*pied])
 	ile.add_child(arbres)
 	bosquets.append(arbres)
 
@@ -243,6 +251,8 @@ func hauteurs(modeles: Dictionary,semis: Array) -> void:
 		var rayon:=rng.randf_range(82.,185.)
 		var facteur:=rng.randf_range(.706,1.19)
 		var altitude:=maxf(rayon*facteur*.85+82.,d*rng.randf_range(.113,.258))
+		var etirement:=rng.randf_range(.809,1.19)
+		if i not in ILES: continue
 		var ile:=MeshInstance3D.new()
 		ile.position=Vector3(sin(angle)*d,altitude,-cos(angle)*d)
 		ile.name="Balcon_celeste_%02d"%i
@@ -251,9 +261,16 @@ func hauteurs(modeles: Dictionary,semis: Array) -> void:
 		ile.material_override=lointain
 		ile.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		ile.rotation.y=i*2.399
-		ile.scale=Vector3(1.,facteur,rng.randf_range(.809,1.19))*rayon*.01
+		ile.scale=Vector3(1.,facteur,etirement)*rayon*.01
 		add_child(ile)
 		balcons.append(ile)
-		_plantation(ile,modeles["Loin"],semis[type],2)
-		_plantation(ile,modeles["Bois"],semis[type],1)
-		_plantation(ile,modeles["Hetre" if i%2==0 else "Chene"],semis[type],0)
+		var groupes: Dictionary={}
+		for p in semis[type]:
+			var cellule:=Vector2i(floori(p[0]/48.),floori(p[2]/48.))
+			if not groupes.has(cellule): groupes[cellule]=[]
+			groupes[cellule].append(p)
+		for cellule: Vector2i in groupes:
+			var groupe: Array=groupes[cellule]
+			_plantation(ile,modeles["Loin"],groupe,2,cellule)
+			_plantation(ile,modeles["Bois"],groupe,1,cellule)
+			_plantation(ile,modeles["Hetre" if i%2==0 else "Chene"],groupe,0,cellule)

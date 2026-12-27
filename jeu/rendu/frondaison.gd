@@ -1,0 +1,221 @@
+extends Node3D
+## Repères du dernier rameau de chaque essence, partagés par tous ses arbres.
+## Seuls les brins à portée du regard sont dépliés. L'œil gauche et l'œil droit
+## voient le même ensemble, indexé par la position de la tête.
+
+const CASE = 16.0
+const PLEIN = [2.41,3.04,4.69,6.37,8.17]
+const BAS = [3.,4.7,6.85,9.,12.7]
+const HERBES = ["Fourre","FleurDesChamps","Fougere","Pervenche","Ortie","Gazania","Oxalis"]
+const RAYON = [6.8,8.35,10.7,14.4,19.5]
+const SEUIL = .478
+const CIEL = 1.714
+var materiau:=ShaderMaterial.new()
+var dessins: Dictionary={}
+var touffes: Dictionary={}
+var pres: Array[MultiMeshInstance3D]=[]
+var seconde:=ShaderMaterial.new()
+var plantes:=ShaderMaterial.new()
+var lointain:=ShaderMaterial.new()
+var semis:=0
+var cellules: Dictionary={}
+var lots: Dictionary={}
+var groupes: Array[MultiMeshInstance3D]=[]
+var quantites: Array[int]=[]
+var lieu:=Vector3.INF
+var profil:=-1
+var nombre:=0
+var dernier_cout_us:=0
+
+class Ramure:
+	var lot: int
+	var reperes: Array[Transform3D]=[]
+	var teintes: PackedColorArray
+	var accords: PackedColorArray
+
+class Arbre:
+	var pied: Transform3D
+	var centre: Vector3
+	var ecart: float
+	var rameaux: Ramure
+
+func assembler(modeles: Dictionary, atelier: Node3D, panorama: Node3D) -> void:
+	name="Frondaisons"
+	materiau.shader=preload("res://rendu/botanique.gdshader")
+	materiau.set_shader_parameter("couronne",true)
+	plantes.shader=materiau.shader
+	lointain.shader=preload("res://rendu/rameau.gdshader")
+	seconde.shader=lointain.shader
+	seconde.set_shader_parameter("couronne",true)
+	for m in [plantes,lointain]:
+		m.set_shader_parameter("pleine_terre",true)
+		m.set_shader_parameter("bruit",panorama.bruit)
+	materiau.set_shader_parameter("bruit",panorama.bruit)
+	for cle in HERBES:
+		var noeud:=MultiMeshInstance3D.new()
+		var mm:=MultiMesh.new()
+		mm.transform_format=MultiMesh.TRANSFORM_3D
+		mm.mesh=modeles["Bota"+cle]
+		mm.instance_count=96
+		mm.visible_instance_count=0
+		noeud.name="Sol"+cle
+		noeud.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+		noeud.extra_cull_margin=.219
+		noeud.multimesh=mm
+		noeud.material_override=plantes
+		noeud.visible=false
+		add_child(noeud)
+		pres.append(noeud)
+	for cle in ["BotaFourreLoin","BotaFleurDesChampsLoin"]:
+		for k in modeles[cle].get_surface_count():
+			modeles[cle].surface_set_material(k,lointain)
+	for essence in atelier.ramures:
+		var germe: Array=atelier.ramures[essence]
+		var serie: PackedFloat32Array=germe[1]
+		var nom: String=germe[0]
+		if not lots.has(nom):
+			lots[nom]=groupes.size()
+			for cle in [nom,nom+"Loin"]:
+				var groupe:=MultiMeshInstance3D.new()
+				var mm:=MultiMesh.new()
+				mm.transform_format=MultiMesh.TRANSFORM_3D
+				mm.use_colors=true
+				mm.use_custom_data=true
+				mm.mesh=modeles[cle]
+				mm.instance_count=128
+				mm.visible_instance_count=0
+				groupe.name=cle
+				groupe.multimesh=mm
+				groupe.material_override=materiau if cle==nom else seconde
+				# Les couronnes légères portent déjà l'ombre sur le sol et les troncs.
+				groupe.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				groupe.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+				groupe.extra_cull_margin=.241
+				groupe.visible=false
+				add_child(groupe)
+				groupes.append(groupe)
+				quantites.append(0)
+		var branche=Ramure.new()
+		branche.lot=lots[nom]
+		for i in range(0,serie.size(),20):
+			branche.reperes.append(atelier.pose(serie,i))
+			branche.teintes.append(Color(serie[i+12],serie[i+13],serie[i+14],serie[i+15]))
+			branche.accords.append(Color(serie[i+16],serie[i+17],serie[i+18],serie[i+19]))
+		dessins[essence]=branche
+	for cle in atelier.place:
+		planter(cle,atelier.place[cle])
+	atelier.ramures.clear()
+	for pied in panorama.pieds:
+		planter("Chene" if pied[0]==modeles["Chene"] else "Hetre",pied[1])
+	panorama.pieds.clear()
+
+func planter(essence: String, racine: Transform3D) -> void:
+	var p:=racine.origin
+	var cellule:=Vector2i(floori(p.x/CASE),floori(p.z/CASE))
+	if not cellules.has(cellule):
+		cellules[cellule]=[]
+	var arbre=Arbre.new()
+	arbre.centre=p+racine.basis.y*1.713
+	arbre.pied=racine
+	arbre.ecart=2.156*racine.basis.get_scale()[racine.basis.get_scale().max_axis_index()]
+	arbre.rameaux=dessins[essence]
+	cellules[cellule].append(arbre)
+
+func regler(o: Dictionary,feuilles: ShaderMaterial,balcons: ShaderMaterial) -> void:
+	profil=o.vegetation
+	for m in [materiau,seconde,plantes,lointain]:
+		m.set_shader_parameter("limite",float(o.horizon))
+		m.set_shader_parameter("soir",o.soir)
+		m.set_shader_parameter("vent",o.vent)
+	plantes.set_shader_parameter("joint",BAS[profil])
+	lointain.set_shader_parameter("joint",-BAS[profil])
+	for i in pres.size():
+		pres[i].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (o.ombres>=3 or (i<3 and o.ombres>=2)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	feuilles.set_shader_parameter("portee",RAYON[profil])
+	balcons.set_shader_parameter("portee",CIEL*RAYON[profil])
+	lieu=Vector3.INF
+
+func _process(_dt:float) -> void:
+	var cam:=get_viewport().get_camera_3d()
+	if cam and profil>=0:
+		ajuster(cam.global_position)
+
+func ajuster(oeil: Vector3) -> void:
+	if lieu.distance_squared_to(oeil)<SEUIL*SEUIL: return
+	var t0:=Time.get_ticks_usec()
+	var haut:=oeil.y>130.
+	if not lieu.is_finite() or (lieu.y>130.)!=haut:
+		for mat in [materiau,seconde]:
+			mat.set_shader_parameter("portee",RAYON[profil]*(CIEL if haut else 1.))
+	lieu=oeil
+	var centre:=Vector2i(floori(oeil.x/CASE),floori(oeil.z/CASE))
+	var proche:float=PLEIN[profil]*(1.37 if haut else 1.)
+	var rayon:float=RAYON[profil]*(CIEL if haut else 1.)
+	var secteurs:=ceili((rayon+31.)/CASE)
+	var groupes_visibles: Array=[]
+	for i in groupes.size(): groupes_visibles.append([])
+	for dx in range(-secteurs,secteurs+1):
+		for dz in range(-secteurs,secteurs+1):
+			var cle:=centre+Vector2i(dx,dz)
+			if not cellules.has(cle): continue
+			for arbre: Arbre in cellules[cle]:
+				var bord:=rayon+arbre.ecart+1.
+				if oeil.distance_squared_to(arbre.centre)>bord*bord: continue
+				var ramure: Ramure=arbre.rameaux
+				var seuil:=maxf(proche,.319*arbre.ecart)
+				var fin:=rayon+maxf(.95,.238*arbre.ecart)
+				for k in ramure.reperes.size():
+					var tr:Transform3D=arbre.pied*ramure.reperes[k]
+					var distance2:=tr.origin.distance_squared_to(oeil)
+					if distance2>fin*fin:continue
+					var groupe:=ramure.lot+(0 if distance2<seuil*seuil else 1)
+					groupes_visibles[groupe].append([tr,ramure.teintes[k],ramure.accords[k]])
+	nombre=0
+	for i in groupes.size():
+		var series: Array=groupes_visibles[i]
+		var n:=series.size()
+		nombre+=n
+		quantites[i]=n
+		var noeud:=groupes[i]
+		noeud.visible=n>0
+		if not n:continue
+		var mm:=noeud.multimesh
+		if mm.instance_count<n: mm.instance_count=ceili(n/128.)*128
+		for j in n:
+			var s:Array=series[j]
+			mm.set_instance_transform(j,s[0])
+			mm.set_instance_color(j,s[1])
+			mm.set_instance_custom_data(j,s[2])
+		mm.visible_instance_count=n
+	_actualiser_sol(centre,oeil)
+	dernier_cout_us=Time.get_ticks_usec()-t0
+
+func semer(type: int, t: Transform3D) -> void:
+	var p:=t.origin
+	var cellule:=Vector2i(floori(p.x/CASE),floori(p.z/CASE))
+	if not touffes.has(cellule):
+		touffes[cellule]=[]
+	touffes[cellule].append([type,t])
+
+func _actualiser_sol(centre: Vector2i,oeil: Vector3) -> void:
+	var seuil:float=BAS[profil]+.94
+	var presences: Array=[[],[],[],[],[],[],[]]
+	semis=0
+	for x in range(-1,2):
+		for z in range(-1,2):
+			var cle:=centre+Vector2i(x,z)
+			if not touffes.has(cle): continue
+			for info in touffes[cle]:
+				var t:Transform3D=info[1]
+				if oeil.distance_squared_to(t.origin)>seuil*seuil: continue
+				presences[info[0]].append(t)
+				semis+=1
+	for k in pres.size():
+		var n:int=presences[k].size()
+		var groupe:=pres[k]
+		groupe.visible=n>0
+		if not n:continue
+		var mm:=groupe.multimesh
+		if mm.instance_count<n: mm.instance_count=ceili(n/96.)*96
+		for i in n: mm.set_instance_transform(i,presences[k][i])
+		mm.visible_instance_count=n

@@ -2,6 +2,8 @@ uniform sampler2D feuillage : source_color, FILTRE, repeat_disable;
 uniform sampler2D ramures : source_color, FILTRE, repeat_disable;
 uniform sampler2D botanique : source_color, FILTRE, repeat_disable;
 uniform sampler2D campagne : source_color, FILTRE, repeat_disable;
+uniform float portee=10.7;
+uniform float densite_ombre=1.;
 uniform float prairie = 15.;
 uniform float froment = 6.5;
 uniform float vent = 1.0;
@@ -23,7 +25,7 @@ void vertex() {
 	float rayon = max(.01,length(MODEL_MATRIX[0].xyz));
 	vec3 relatif = (centre-racine)/rayon;
 	axe=normalize(vec3(relatif.x,.637+.627*relatif.y,relatif.z));
-	lumiere=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
+	lumiere=clamp(.117+.442*(relatif.y-.647)+length(relatif.xz)*.157,.143,1.148);
 	float poids = UV2.y;
 	if (poids>.6) poids*=.054;
 	nuance=vec3(1.);
@@ -38,9 +40,23 @@ void vertex() {
 		if (espece==38.) nuance=saison(racine.xz);
 	}
 	position_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// Un choix par rameau entier. Les groupes qui traversent la couronne
+	// portent toujours leur ombre, y compris au pied de la caméra.
+	if (IN_SHADOW_PASS && espece>=30. && espece<=33. && densite_ombre<1.) {
+		float tri=fract(dot(COLOR.rgb,vec3(71.78,92.24,44.542)));
+		if (tri>densite_ombre) VERTEX=vec3(.0);
+	}
 }
 
 void fragment() {
+	// Le volume du premier plan remplace entièrement les planches à cette distance.
+	bool cime=(espece==11. || (espece>=30.&&espece<=33.));
+	float distance_branche=length(CAMERA_POSITION_WORLD-position_monde);
+	if(cime && !IN_SHADOW_PASS && distance_branche<portee*.658) discard;
+	// Vu de tranche un groupe lointain perd sa silhouette. Garder les groupes
+	// orientés vers la caméra sur les autres rameaux de la même couronne.
+	float angle=abs(dot(NORMAL,VIEW));
+	if(cime && !IN_SHADOW_PASS && angle<.197*(1.-smoothstep(27.,81.,distance_branche))) discard;
 	vec2 coin = (espece == 11.0) ? vec2(0.0) : (espece == 12.0) ? vec2(0.5,0.0)
 		: (espece == 14.0) ? vec2(0.5) : vec2(0.0,0.5);
 	vec4 feuille;
@@ -49,7 +65,7 @@ void fragment() {
 		feuille=texture(campagne,coin+.003+UV*.494);
 		feuille.a*=smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
 		float loin=distance(CAMERA_POSITION_WORLD,position_monde);
-		if (espece==38.) feuille.a*=.354+.528*smoothstep(.51*prairie,1.16*prairie,loin);
+		if (espece==38.) feuille.a*=.893*smoothstep(.491*prairie,1.015*prairie,loin);
 		if (espece>=40.) feuille.a*=smoothstep(.432*froment,.766*froment,loin);
 	} else if (espece==37.) {
 		float travers=abs(UV.x-.5)*2.;
@@ -84,9 +100,15 @@ void fragment() {
 	}
 	if ((espece>=30. && espece<=33.) || espece==11.) {
 		vec3 clair=vec3(1.038,1.104,.872);
-		vec3 fonce=vec3(.287,.596,.399);
+		vec3 fonce=vec3(.197,.429,.378);
 		couleur*=mix(fonce,clair,clamp(lumiere+.37*(modulation-.48),.17,1.));
-		couleur*=mix(vec3(.686,.913,.717),vec3(1.2,1.12,.876),modulation);
+		couleur*=mix(vec3(.659,.887,.827),vec3(1.19,1.098,.829),modulation);
+		// Détacher les cimes les unes des autres, même au-delà de la dernière
+		// cascade d'ombres. Le gradient dépend de la hauteur locale dans l'arbre.
+		float couvert=smoothstep(.142,1.08,lumiere+.061*(v-.5)+.095*(modulation-.44));
+		float distance_cime=smoothstep(29.,73.,length(CAMERA_POSITION_WORLD-position_monde));
+		couleur*=mix(vec3(1.),mix(vec3(.234,.313,.423),vec3(.946,1.024,.926),couvert),distance_cime);
+		if (espece==11.) couleur*=vec3(.724,.898,1.038);
 	}
 	if (espece==38.) {
 		vec3 gazon=vec3(.113,.252,.035)*(.871+.413*modulation);
@@ -110,7 +132,8 @@ void fragment() {
 	ALBEDO = couleur * (0.625 + v*0.536);
 	vec3 delta=position_monde-CAMERA_POSITION_WORLD;
 	float effacement=smoothstep(.647*limite,limite+55.,length(delta));
-	ALPHA = feuille.a*(1.-effacement*.754);
+	float reprise=(cime&&!IN_SHADOW_PASS)?smoothstep(portee*.663,portee*.968,distance_branche):1.;
+	ALPHA = feuille.a*(1.-effacement*.754)*reprise;
 	FOG=air_au_sol(delta);
 	ALPHA_SCISSOR_THRESHOLD = espece >= 16. ? .277 : .39;
 	vec3 haut = mat3(VIEW_MATRIX)*vec3(0.0,1.0,0.0);

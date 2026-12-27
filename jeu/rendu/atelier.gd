@@ -5,14 +5,33 @@ extends Node3D
 const OCTETS := 20*4
 var groupes: Array[MultiMeshInstance3D] = []
 var compte: Dictionary = {}
+var ramures: Dictionary = {}
+var place: Dictionary = {}
 var fleurs:=ShaderMaterial.new()
 var petales:=ShaderMaterial.new()
 var jardins:=ShaderMaterial.new()
+var massif:=ShaderMaterial.new()
+var suspensions:=ShaderMaterial.new()
+var buissons:=ShaderMaterial.new()
+var guirlandes:=ShaderMaterial.new()
+
+static func pose(table: PackedFloat32Array,k: int) -> Transform3D:
+	# La disposition 3×4 est commune au tampon des pièces et aux rameaux.
+	return Transform3D(Basis(Vector3(table[k],table[k+4],table[k+8]),
+		Vector3(table[k+1],table[k+5],table[k+9]),
+		Vector3(table[k+2],table[k+6],table[k+10])),
+		Vector3(table[k+3],table[k+7],table[k+11]))
 
 func disposer(modeles: Dictionary, lots: Array) -> void:
 	name="Pieces"
 	fleurs.shader=preload("res://rendu/petales.gdshader")
 	jardins.shader=preload("res://rendu/fleurs.gdshader")
+	massif.shader=preload("res://rendu/botanique.gdshader")
+	suspensions.shader=massif.shader
+	suspensions.set_shader_parameter("grimpante",true)
+	buissons.shader=preload("res://rendu/rameau.gdshader")
+	guirlandes.shader=buissons.shader
+	guirlandes.set_shader_parameter("grimpante",true)
 	petales.shader=fleurs.shader
 	petales.set_shader_parameter("chute",true)
 	var brut:=FileAccess.get_file_as_bytes("res://monde/pieces.bin")
@@ -22,13 +41,20 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 		var total:=int(lot.nombre)
 		assert(debut==fin and brut.size()>=debut+total*OCTETS)
 		fin=debut+total*OCTETS
+		var table:=brut.slice(debut,fin).to_float32_array()
+		if lot.famille=="ramure":
+			ramures[lot.lieu]=[lot.modele,table]
+			compte["ramure"]=int(compte.get("ramure",0))+total
+			continue
 		var mm:=MultiMesh.new()
 		mm.transform_format=MultiMesh.TRANSFORM_3D
 		mm.mesh=modeles[lot.modele]
 		mm.use_colors=true
 		mm.use_custom_data=true
 		mm.instance_count=total
-		mm.buffer=brut.slice(debut,fin).to_float32_array()
+		mm.buffer=table
+		if lot.famille=="arbre":
+			place[lot.modele]=pose(table,0)
 		var groupe:=MultiMeshInstance3D.new()
 		groupe.name=lot.lieu+"_"+lot.modele
 		groupe.multimesh=mm
@@ -38,6 +64,21 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 		if lot.famille in ["fleurs","rose"]:
 			groupe.material_override=jardins
 			groupe.extra_cull_margin=.213
+		if lot.famille=="plantation":
+			var loin:=MultiMeshInstance3D.new()
+			loin.multimesh=mm.duplicate()
+			loin.multimesh.mesh=modeles[lot.modele+"Loin"]
+			var grimpe: bool=lot.modele in ["BotaGlycine","BotaLierre"]
+			groupe.material_override=suspensions if grimpe else massif
+			loin.material_override=guirlandes if grimpe else buissons
+			var volume:=mm.get_aabb().merge(loin.multimesh.get_aabb())
+			for plante in [groupe,loin]:
+				plante.extra_cull_margin=.164
+				plante.custom_aabb=volume
+			loin.name=groupe.name+"_Loin"
+			loin.set_meta("famille","plantation_loin")
+			groupes.append(loin)
+			add_child(loin)
 		groupe.set_meta("famille",lot.famille)
 		groupes.append(groupe)
 		compte[lot.famille]=int(compte.get(lot.famille,0))+total
@@ -46,7 +87,9 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 
 func regler(o: Dictionary) -> void:
 	var q:=int(o.qualite)
-	for materiau in [fleurs,petales,jardins]:
+	for materiau in [fleurs,petales,jardins,massif,suspensions,buissons,guirlandes]:
+		if materiau in [massif,suspensions,buissons,guirlandes]:
+			materiau.set_shader_parameter("limite",float(o.horizon))
 		materiau.set_shader_parameter("vent",o.vent)
 		materiau.set_shader_parameter("soir",o.soir)
 	for m in groupes:
@@ -74,6 +117,12 @@ func regler(o: Dictionary) -> void:
 			d=[13.,22.,32.,51.,94.][q]
 			var ratio:float=[.21,.38,.67,.91,1.][q]
 			m.multimesh.visible_instance_count=ceili(m.multimesh.instance_count*ratio)
+		var massif_longe:=type=="plantation_loin"
+		var massif_fin:=type=="plantation"
+		if massif_longe or massif_fin:
+			var portee:float=[4.9,6.6,8.3,15.,26.][q]
+			m.visibility_range_begin=portee if massif_longe else 0.
+			d=[26.,34.,42.,79.,142.][q] if massif_longe else portee
 		if type=="fanal":
 			d=[80.,95.,127.,178.,234.][q]
 		if type=="arbre":
@@ -88,6 +137,12 @@ func regler(o: Dictionary) -> void:
 			d*=.787
 		m.visibility_range_end=minf(d,float(o.horizon)+8.)
 		m.visibility_range_end_margin=minf(d*.096,5.)
+		if massif_longe or massif_fin:
+			m.visibility_range_begin_margin=.0
+			m.visibility_range_end_margin=.0
 		m.lod_bias=[.6,.79,1.08,1.47,2.38][q]
+		if massif_longe or massif_fin:
+			m.lod_bias=[.267,.362,.561,1.14,2.4][q]
 		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre","recolte","bucher","pierres","vaisselle","fenetre"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
+		if massif_longe or massif_fin: ombre=(massif_fin and o.ombres>=2) or o.ombres>=4
 		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

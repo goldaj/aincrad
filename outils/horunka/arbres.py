@@ -7,6 +7,7 @@ L'écorce n'est pas appliquée au feuillage et les rameaux ne tournent pas avec 
 from math import cos, sin, tau
 import random
 
+from botanique import insertion
 from maillage import (
     X,
     Y,
@@ -17,7 +18,6 @@ from maillage import (
     TRONC,
     FRUIT,
     FEUILLE,
-    FOUGERE,
     CHENE_VERT,
     HETRE_VERT,
     POMMIER,
@@ -28,7 +28,7 @@ ECORCE = "e7d8c6"
 AUBIER = "eed4a3"
 
 
-def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False):
+def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False, racine=False):
     """Tube au profil irrégulier. Transport du repère et arêtes lissées sans écraser les UV."""
     p = ligne
     axe = (p[1] - p[0]).normalized()
@@ -82,11 +82,12 @@ def fibre(m, ligne, largeurs, ton, n, germe, deformation=0.06, base=False):
                     ton,
                     TRONC,
                     [(a, ancien), (b, ancien), (b, -arc * 3.47), (a, -arc * 3.47)],
+                    vent=2.0 if racine else 1.0 if base else 0.0,
                     tons=[avant[i], avant[suivant], teintes[suivant], teintes[i]],
                     normales=[n0[i], n0[suivant], norm[suivant], norm[i]],
                 )
         prev, n0, avant, ancien = s, norm, teintes, -arc * 3.47
-    m.face(prev, AUBIER, TRONC)
+    m.face(prev, AUBIER, TRONC, vent=2.0 if racine else 0.0)
 
 
 def chaton(m, attache, u, v, w, ton, espece, vent, pli):
@@ -94,11 +95,6 @@ def chaton(m, attache, u, v, w, ton, espece, vent, pli):
     pied = attache
     haut = pied + v
     travers = pied + v * 0.49 + w * pli
-    if getattr(m, "fleurs", None) is not None:
-        # Deux attaches mesurées sur la branche fleurie de la planche de ramures.
-        for t, s in [(0.53, 0.57), (0.72, 0.364), (0.827, 0.605)]:
-            p = travers.lerp(haut, (t - 0.49) / 0.51) + u * (s - 0.5)
-            m.fleurs.append((p, w, vent * t))
     a = travers - u * 0.50
     b = travers + u * 0.50
     # Origine du pédoncule dans chacune des images d'une branche.
@@ -123,6 +119,7 @@ def chaton(m, attache, u, v, w, ton, espece, vent, pli):
 
 def bouquets(m, q, d, r, typ, ton, rng, dense, fruit=False):
     """La cime est constituée de rameaux superposés dans les trois directions."""
+    insertion(m, q, d, r, ton, dense)
     u = Y.cross(d).normalized()
     n = 9 if dense else 5
     for i in range(n):
@@ -187,47 +184,68 @@ def bouquets(m, q, d, r, typ, ton, rng, dense, fruit=False):
 
 
 def racines(m, rayon, graine, rng):
+    """Contreforts, racines ligneuses et radicelles. Les extrémités rejoignent le vrai relief."""
+    fin = random.Random(graine + 79643)
+
+    def racine(points, passes, rayons, teinte, n, g):
+        # Cubique avec les mêmes valeurs aux embranchements.
+        courbe = []
+        r = []
+        for i in range(len(points) - 1):
+            a = points[max(0, i - 1)]
+            b, c = points[i : i + 2]
+            d = points[min(i + 2, len(points) - 1)]
+            for j in range(passes):
+                t = j / passes
+                courbe.append(
+                    0.5
+                    * (
+                        2 * b
+                        + (c - a) * t
+                        + (2 * a - 5 * b + 4 * c - d) * t * t
+                        + (3 * (b - c) + d - a) * t**3
+                    )
+                )
+                r.append((1.0 - t) * rayons[i] + t * rayons[i + 1])
+        fibre(m, courbe + [points[-1]], r + [rayons[-1]], teinte, n, g, 0.071, racine=True)
+
     for i in range(8):
         u, _, v = rotation((tau * i - graine) / 8 + rng.uniform(-0.22, 0.19))
         depart = u * 0.032 + Y * rng.uniform(0.084, 0.159)
         cote = rng.uniform(-0.116, 0.123)
-        longueur = rng.uniform(0.277, 0.545) * rayon
-        a = 0.084 * u + Y * 0.114 + 0.017 * v
+        longueur = max(0.238, rng.uniform(0.277, 0.545) * rayon)
+        a = 0.088 * u + Y * 0.114 + 0.017 * v
         b = 0.146 * u + Y * 0.038 + v * cote * 0.19
         c = 0.239 * u + Y * (0.008 + 0.014 * cos(7 * graine + i * 2.7)) + v * cote * 0.53
         d = u * longueur * 0.792 + Y * rng.uniform(-0.027, 0.011) + v * cote
-        e = u * longueur - Y * 0.075 + v * cote * 1.343
+        e = u * longueur - Y * 0.065 + v * cote * 1.343
         if longueur < 0.32:
             c = b.lerp(d, 0.49) - 0.009 * Y
-        fibre(
-            m,
-            [depart, a, b, c, d, e],
-            [0.061, 0.066, 0.053, 0.039, 0.016, 0.003],
-            ECORCE,
-            10,
-            i + graine,
-            0.074,
-        )
+        # Décaler la cassure au départ pour alterner des formes courtes et longues.
+        a += Y * fin.uniform(-0.027, 0.058)
+        b += v * fin.uniform(-0.018, 0.032)
+        d += v * fin.uniform(-0.025, 0.021)
+        masse = fin.uniform(0.774, 1.114)
+        rayons = [masse * v for v in (0.067, 0.064, 0.052, 0.038, 0.015, 0.003)]
+        racine([depart, a, b, c, d, e], 3, rayons, ECORCE, 13, i + graine)
         for s in (-1, 1):
             t = c + u * 0.078 + v * 0.061 * s
-            t.y = 0.012
-            fin = t + u * rng.uniform(0.076, 0.124) + v * (s * 0.105 + rng.uniform(-0.044, 0.044))
-            fin.y = -0.055
-            fibre(
-                m,
-                [c, t, t.lerp(fin, 0.586) + u * 0.033, fin],
-                [0.021, 0.016, 0.009, 0.002],
-                ECORCE,
-                6,
-                i * 1.61,
-            )
+            t.y = fin.uniform(-0.011, 0.016)
+            q = t + u * rng.uniform(0.076, 0.124) + v * (s * 0.105 + rng.uniform(-0.044, 0.044))
+            q.y = -0.068
+            k = t.lerp(q, 0.586) + u * 0.033
+            k.y = fin.uniform(-0.028, 0.002)
+            racine([c, t, k, q], 2, [0.026, 0.018, 0.009, 0.0018], ECORCE, 8, i * 1.61)
+            if (s + i + graine) % 3 != 0:
+                y = t + u * fin.uniform(-0.014, 0.078) + s * v * 0.054
+                y.y = fin.uniform(0.001, 0.009)
+                z = y + u * 0.043 + s * v * fin.uniform(0.026, 0.079)
+                z.y = -0.031
+                racine([t, y, z], 2, [0.0089, 0.0051, 0.0007], "dec4a6", 6, i * 2.11 + s)
         if (i + graine) % 3 == 0:
-            pied = u * rng.uniform(0.137, 0.284)
-            for j in range(3):
-                t, _, k = rotation(j * 2.094)
-                m.panneau(
-                    pied + Y * 0.044, t * 0.164, (Y + 0.487 * k) * 0.139, "ecffbd", FOUGERE, 0.005, True
-                )
+            # La végétation au pied pousse par ailleurs depuis le sol. Le tirage
+            # conserve à l'identique le départ des branches et les corolles.
+            rng.uniform(0.137, 0.284)
 
 
 def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat, fleurs=None):
@@ -238,6 +256,11 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat,
     # Un axe porteur légèrement torsadé, dont les racines s'effacent sous la prairie.
     niveau = hauteur - 0.391
     virage = rng.uniform(-0.147, 0.146)
+    # La masse du houppier déporte le fût. Garder stables les pommiers et les
+    # arbres de place, dont les pétales sont ancrés à leur géométrie.
+    libre = not fruit and fleurs is None
+    if libre:
+        virage += 0.335 * cos(graine * 0.533)
     porte = []
     rayons = []
 
@@ -245,6 +268,9 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat,
         t = y / niveau
         x = virage * t * t + 0.052 * sin(5.58 * t) * t + 0.023 * sin(y * 4.83)
         z = 0.121 * t * sin(graine + 3.46 * t) + 0.013 * sin(y * 5.715)
+        if libre:
+            x += 0.071 * sin(7.23 * t + graine) * min(1.0, t * 4.5)
+            z += 0.131 * sin(t * 5.746 + graine * 0.148) * min(1.0, t * 2.516)
         return X * x + Y * y + Z * z
 
     for y, r in [
@@ -282,6 +308,19 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat,
             0.055,
         )
         m.fut(p + 0.112 * u + 0.048 * Y, p + 0.119 * u + 0.057 * Y, 0.021, 0.019, AUBIER, TRONC, 15)
+    if libre:
+        # Rameaux bas au bord des taches de lumière, indépendants du tirage de cime.
+        tirage = random.Random(331 + graine)
+        for j in range(1 + graine % 2):
+            u, _, v = rotation(graine * 0.241 + j * 2.327)
+            p = ligne(0.481 + 0.139 * j + 0.038 * sin(graine))
+            q = p + u * 0.164 - v * 0.059 + Y * 0.033
+            r = q + u * 0.259 + v * 0.083 + Y * 0.104
+            fibre(m, [p, q, r], [tronc * 0.238, tronc * 0.111, 0.0048], ECORCE, 7, graine + j)
+            for x in (-1, 1):
+                a = r + v * x * 0.071 + u * 0.114 + Y * (0.087 if x < 0 else -0.039)
+                fibre(m, [r, a], [0.006, 0.002], ECORCE, 5, graine + j + x * 0.17)
+                bouquets(m, a, (u + v * 0.372 * x).normalized(), 0.119, feuilles, "bce690", tirage, False)
     couleur = teinte
     for j in range(14 if not fruit else 12):
         t = j / (13 if not fruit else 11)
@@ -339,13 +378,64 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat,
     m.finir(mat)
 
 
+def jeune(mat):
+    """Taillis à trois brins issus du même collet. Rayons des houppiers de 0,84 à 2,38 m."""
+    m = Lot("Modele_Taillis", groupe="Pépinière")
+    m.fleurs = None
+    rng = random.Random(2776)
+    for k in range(3):
+        u, _, v = rotation(2.399 * k + 0.57)
+        h = (2.51, 1.851, 1.43)[k]
+        rond = (0.043, 0.032, 0.025)[k]
+        s = (0.174, 0.396, 0.614)[k]
+
+        def noeud(t):
+            return u * (t * s + 0.043 * sin(7.0 * t)) + v * (0.063 * sin(t * 4.3) + 0.011 * t) + Y * (h * t)
+
+        ligne = [noeud(j / 10) for j in range(-1, 11)]
+        fibre(
+            m,
+            ligne,
+            [rond * (1 - 0.902 * j / 10 + 1.23 * max(0.0, 0.21 - j / 10)) for j in range(-1, 11)],
+            "efe6c5",
+            10,
+            k * 2.83,
+            0.083,
+            True,
+        )
+        for j in range(10 - k):
+            t = 0.239 + 0.073 * j
+            a, _, b = rotation(k * 1.76 + 2.399 * j)
+            x = noeud(t)
+            c = x + (a + 0.419 * u) * (0.213 + 0.058 * sin(k + j)) + Y * 0.089
+            q = c + (a - 0.213 * b) * (0.317 - 0.195 * t) + Y * rng.uniform(0.081, 0.311)
+            fibre(m, [x, c, q], [rond * 0.48, rond * 0.247, 0.003], "e1c09a", 5, j + 0.142)
+            for main in (-1, 1):
+                y = q + b * (0.137 * main) + a * 0.112 + Y * 0.102
+                fibre(m, [q, y], [0.004, 0.0013], "a09264", 4, j + 0.441)
+                typ = HETRE_VERT if (k + j) % 3 else CHENE_VERT
+                ton = melange(("fbffd5", "aed872", "dce88f")[k], rng.uniform(0.69, 1.176))
+                bouquets(
+                    m,
+                    y,
+                    (a + b * 0.411 * main).normalized(),
+                    rng.uniform(0.241, 0.382),
+                    typ,
+                    ton,
+                    rng,
+                    False,
+                )
+        bouquets(m, ligne[-1], u, 0.421, HETRE_VERT, "faf9af", rng, True)
+    m.finir(mat)
+
+
 def silhouette(mat, lointaine):
     """Deux couronnes ajourées, sans polyèdre central, y compris au survol."""
     nom = "Loin" if lointaine else "Bois"
     m = Lot("Modele_" + nom, groupe="Pépinière")
     rng = random.Random(30167)
     if lointaine:
-        m.fut(-Y * 0.071, Y * 1.825, 0.091, 0.024, "75573c", n=5, cap=False)
+        m.fut(-Y * 0.071, Y * 1.825 + X * 0.074, 0.093, 0.024, "534434", n=5, cap=False)
     else:
         fibre(
             m,
@@ -359,11 +449,12 @@ def silhouette(mat, lointaine):
         u, _, v = rotation(i * 2.399)
         h = i / (6.0 if lointaine else 9.0)
         p = u * (0.61 - 0.41 * h**2.0) + Y * (1.576 + 0.82 * h + rng.uniform(-0.135, 0.059))
+        p += X * (0.14 * h - 0.037) + Z * (0.113 * sin(i + 0.44))
         r = rng.uniform(0.468, 0.651)
         if lointaine:
             # Deux surfaces obliques par bouquet, dont une lisible quand on passe au-dessus.
-            m.panneau(p, v * r * 2.37, (Y - 0.171 * u) * r * 1.873, "fffee5", FEUILLE, 0.052)
-            m.panneau(p + 0.084 * Y, u * r * 2.092, (v - 0.438 * Y) * r * 1.964, "e8ffe2", FEUILLE, 0.052)
+            m.panneau(p, v * r * 2.37, (Y - 0.171 * u) * r * 1.873, "ccedc8", FEUILLE, 0.052)
+            m.panneau(p + 0.084 * Y, u * r * 2.092, (v - 0.438 * Y) * r * 1.964, "b4dbbc", FEUILLE, 0.052)
         else:
             c = Y * (0.84 + 0.653 * h)
             b = c.lerp(p, 0.53) + v * 0.057
@@ -375,12 +466,17 @@ def silhouette(mat, lointaine):
                     q,
                     perp * 1.67 * r,
                     (Y + t * (0.275 if k % 2 else -0.694)) * 1.417 * r,
-                    "e1ffdc",
-                    FEUILLE,
+                    "c5f6c1" if k % 3 else "bce3ad",
+                    (HETRE_VERT, CHENE_VERT, FEUILLE)[k % 3],
                     0.026,
                 )
                 m.panneau(
-                    q + 0.087 * Y, perp * r * 1.217, (t + 0.63 * Y) * 1.291 * r, "f1ffe3", CHENE_VERT, 0.036
+                    q + 0.087 * Y,
+                    perp * r * 1.217,
+                    (t + 0.63 * Y) * 1.291 * r,
+                    "d8ffbb",
+                    FEUILLE if k % 4 == 0 else CHENE_VERT,
+                    0.036,
                 )
     m.finir(mat)
 
@@ -391,5 +487,6 @@ def bocage(mat):
     arbre("Pommier", 2.061, 1.046, 0.083, 0.257, POMMIER, "e8ffa7", 679, mat)
     arbre("Erable", 2.458, 0.965, 0.078, 0.297, HETRE_VERT, "f8e689", 452, mat)
     arbre("Charme", 2.91, 1.052, 0.101, 0.351, CHENE_VERT, "b9ead2", 728, mat)
+    jeune(mat)
     silhouette(mat, False)
     silhouette(mat, True)

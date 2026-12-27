@@ -19,6 +19,7 @@ CHAUME, ROC, MOUSSE = range(27, 30)
 CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON = range(30, 34)
 BRIN, TIGE, GRAIN, CULTURE, HERBE_FINE, FLEURS_SAUVAGES, EPI, POTAGER = range(34, 42)
 FER, PATE, TOILE, SILEX = range(42, 46)
+LIMBE, PETALE = range(46, 48)
 
 
 def decoupe(t):
@@ -83,6 +84,8 @@ NOMS = [
     "Croûte",
     "Nappe",
     "Silex",
+    "Limbe",
+    "Pétale",
 ]
 BLANC = "ffffff"
 COLLISIONS = []
@@ -127,6 +130,21 @@ class Lot:
 
     def face(self, points, teinte=BLANC, mat=PLEIN, uv=None, vent=0.0, tons=None, normales=None):
         p = [V(q) for q in points]
+        if mat in (
+            LIERRE,
+            GLYCINE,
+            LUPIN,
+            FLEUR,
+            FLEURS_SAUVAGES,
+            BRANCHE,
+            HETRE_VERT,
+            POMMIER,
+            FLORAISON,
+        ) and not self.nom.startswith("Modele_"):
+            from botanique import pousse
+
+            pousse(self, p, mat, teinte)
+            return
         n, debut = len(p), len(self.sommets)
         self.sommets.extend(bvec(q) for q in p)
         if normales is not None:
