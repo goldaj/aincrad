@@ -329,6 +329,14 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 
 ### 27 décembre 2026 · Horunka sur PC et en réalité virtuelle
 
+> **Discussion parallèle du 27 décembre 2026 · [Après Horunka](../atelier/apres-horunka.md)**
+>
+> Échange distinct du travail de rendu ci-dessous. Heures des messages et ordre entre les séances indisponibles.
+>
+> **Utilisateur** — Comparer les possibilités d’extension du premier plateau après le village, avec une préférence pour une grande zone ou, surtout, pour l’étage entier en qualité réduite. Demande un tableau et une recommandation argumentée dans le dépôt selon GOLD-R&D. Aucun développement pour le moment.
+>
+> **Assistant** — Propose une représentation générale du plateau et une promenade qui s’étend depuis Horunka vers la porte nord-ouest de la Cité. Distingue la couverture visuelle, les trajets praticables et la finition de près. Le choix reste ouvert et les essais sont proposés pour plus tard.
+
 - **Utilisateur** — Faire d’Horunka et de ses abords un premier secteur explorable à l’échelle 1:1, avec l’animé pour référence visuelle. Demande de marche en vue subjective, de caméra libre et d’un mode VR. Pouvoir régler la qualité et l’horizon, suivre les performances et récupérer des journaux détaillés sur ce PC ou un autre.
 - **Assistant** — Choix d’un projet Godot natif pour Windows x64, avec un lancement OpenXR. Conserver le plan et les dix bâtiments du quartier. Aucun casque détecté au début de la séance.
 - **Utilisateur** — Suggère Blender pour les modèles et demande la consultation de tutoriels avant toute nouvelle création.

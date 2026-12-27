@@ -44,6 +44,8 @@ La géométrie des passages, escaliers et salles constitue une proposition de tr
 
 ## D’une zone à la suivante
 
+[**Après Horunka, comment agrandir le premier plateau ?**](apres-horunka.md) Cinq stratégies comparées, une première liaison proposée et les essais à prévoir avant de généraliser ce choix.
+
 La démarche suivante vaut pour chaque quartier du premier plateau et pour les autres étages après contrôle de leurs propres données. À ce jour, seul Horunka a un quartier jouable. L’outil d’extraction du plateau 001 dépend encore de son édition. Avant d’ouvrir un autre étage, vérifier sa fiche, la disponibilité du registre, la transformation et le relief. Ne pas dupliquer les hauteurs, la flore ou le rayon du premier plateau.
 
 | Étape | Point de départ | Vérification pour passer à la suite |
