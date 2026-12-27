@@ -1,0 +1,466 @@
+[
+  {
+    "couche": 0,
+    "matiere": "poutre",
+    "asset": "rough_wood",
+    "titre": "Rough Wood",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/rough_wood",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      500,
+      500
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_diff_2k.jpg",
+        "sha256": "0bd2b3195db9b54d55aa0f842801220ec5e1d389f5fc1e670b378bdaca3f8e7b"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_nor_gl_2k.jpg",
+        "sha256": "b75cb1e989407e442c3255f3e05ea8c40162c0e5dc2efc9ef2515fce61319194"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_arm_1k.jpg",
+        "sha256": "3d64915bf2898e6068fa4a55f9ffdd3361170265b47e145852eb3ef5e6196560"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_disp_1k.jpg",
+        "sha256": "054517a8996fc361cbc390250af27d3b45941213738b18462db16ae23c7649f7"
+      }
+    }
+  },
+  {
+    "couche": 1,
+    "matiere": "ecorce",
+    "asset": "bark_brown_02",
+    "titre": "Bark Brown 02",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/bark_brown_02",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      1000,
+      1000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_diff_2k.jpg",
+        "sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+        "sha256": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_arm_1k.jpg",
+        "sha256": "6bd86d37b3b9b40cc30a4b661e382ec41fa7463a8b1144ff44708b19fa675af1"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_disp_1k.jpg",
+        "sha256": "03a771fd43038257bffc2ebdd12e5599ebba8a30ffae2ed4774c05e4bbab4e45"
+      }
+    }
+  },
+  {
+    "couche": 2,
+    "matiere": "enduit",
+    "asset": "white_plaster_02",
+    "titre": "White Plaster 02",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      1000,
+      1000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+        "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+        "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_arm_1k.jpg",
+        "sha256": "2bb1115821715dfd8bbd1c5a294a5bb43b97d5c46b1aa8aa8f744bcaf5eeeb10"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_disp_1k.jpg",
+        "sha256": "72c6b1f2015cc35c0323c514be5b36a6460917336783aa7fe1200845f38ce56b"
+      }
+    }
+  },
+  {
+    "couche": 3,
+    "matiere": "muret",
+    "asset": "rustic_stone_wall_02",
+    "titre": "Rustic Stone Wall 02",
+    "auteurs": [
+      "Amal Kumar"
+    ],
+    "source": "https://polyhaven.com/a/rustic_stone_wall_02",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      1500,
+      1500
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rustic_stone_wall_02/rustic_stone_wall_02_diff_2k.jpg",
+        "sha256": "53def6dfefca9f0d8c1fbc004f83302f670e3a12bf9967bd855ac9b972c359cd"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rustic_stone_wall_02/rustic_stone_wall_02_nor_gl_2k.jpg",
+        "sha256": "1b3b92ab6f07df7cc31148460a0360e11cecd1329c8c84ef20782a9ff1581ca2"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_arm_1k.jpg",
+        "sha256": "119a2dd5a764d82396e1ea3736aff0c981295ab756847a0bc90d455c182cb411"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_disp_1k.jpg",
+        "sha256": "519503d9d866aa40dbcaef16146872b5986cab68350af1a2ed2d9821a8c9eae5"
+      }
+    }
+  },
+  {
+    "couche": 4,
+    "matiere": "tuiles",
+    "asset": "clay_roof_tiles_03",
+    "titre": "Clay Roof Tiles 03",
+    "auteurs": [
+      "Amal Kumar"
+    ],
+    "source": "https://polyhaven.com/a/clay_roof_tiles_03",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      2600,
+      2600
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_03/clay_roof_tiles_03_diff_2k.jpg",
+        "sha256": "9b9543b06de984f8b55a986978e7bd5ae40964ac3c0c592710381e1c3ce8bf12"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_03/clay_roof_tiles_03_nor_gl_2k.jpg",
+        "sha256": "e8d868b9a4fc98fc5b04bdcf13839990f42a15aaf8f251a172b1d3b6ea4a0abb"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_03/clay_roof_tiles_03_arm_1k.jpg",
+        "sha256": "0553be64eb6f3338da2b3d68bc5eb0a867d016d2dcd10a3fb9fd8d349fb7382d"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_03/clay_roof_tiles_03_disp_1k.jpg",
+        "sha256": "56b33a8b1f99deda783c239f6ddc830b1d549391cecbda3710b2fcdbc738ebe3"
+      }
+    }
+  },
+  {
+    "couche": 5,
+    "matiere": "ardoise",
+    "asset": "roof_slates_02",
+    "titre": "Roof Slates 02",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/roof_slates_02",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      3000,
+      3000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_diff_2k.jpg",
+        "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_nor_gl_2k.jpg",
+        "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_arm_1k.jpg",
+        "sha256": "a43d670bb04a70d32502e8b976b0cb97dd975ccab04b8a612ac6543f2b89ad2a"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_disp_1k.jpg",
+        "sha256": "7a75aab66664bc54dc16506cad0fb135216a3139d700637decca01426d6a203e"
+      }
+    }
+  },
+  {
+    "couche": 6,
+    "matiere": "chaume",
+    "asset": "thatch_roof_angled",
+    "titre": "Thatch Roof Angled",
+    "auteurs": [
+      "Rob Tuytel",
+      "Dimitrios Savva"
+    ],
+    "source": "https://polyhaven.com/a/thatch_roof_angled",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      540,
+      540
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_diff_2k.jpg",
+        "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_nor_gl_2k.jpg",
+        "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_arm_1k.jpg",
+        "sha256": "c953702de5afbae44cc975bd9867d0e4bbd4a33718b6789d8ecb692734999bc3"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_disp_1k.jpg",
+        "sha256": "18f570a72ab510843e8cf6dc278cb32ccaf949f81a52762f853a790c9cbb6e08"
+      }
+    }
+  },
+  {
+    "couche": 7,
+    "matiere": "roche",
+    "asset": "rock_face_03",
+    "titre": "Rock Face 03",
+    "auteurs": [
+      "Dario Barresi",
+      "Rico Cilliers"
+    ],
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      2700,
+      2700
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+        "sha256": "644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_gl_2k.jpg",
+        "sha256": "a498cef4ba6191f6959b6d03fb835263c77271948264a289af24497ab7111dec"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+        "sha256": "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_disp_1k.jpg",
+        "sha256": "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+      }
+    }
+  },
+  {
+    "couche": 8,
+    "matiere": "mousse",
+    "asset": "mossy_rock",
+    "titre": "Mossy Rock",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      3000,
+      3000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_diff_2k.jpg",
+        "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_nor_gl_2k.jpg",
+        "sha256": "78c05b52eb78617fcce4fde7a9ac4872a9725fb2d13aff33248cbdb9c6330563"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_arm_1k.jpg",
+        "sha256": "1c1b8da603c93e863ccb68a8f4fcc6ff02774b83d9a6e9422c7d4aa77397b6a3"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_disp_1k.jpg",
+        "sha256": "593ed7b5d842d1306e8d6094ac9f509af7616bed69af5ad26a5d46c651230149"
+      }
+    }
+  },
+  {
+    "couche": 9,
+    "matiere": "pave",
+    "asset": "cobblestone_floor_05",
+    "titre": "Cobblestone Floor 05",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/cobblestone_floor_05",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      2000,
+      2000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_05/cobblestone_floor_05_diff_2k.jpg",
+        "sha256": "1cad4662445b6c3699c96c0e4e61efd1f287b441b44ca7047989ae57b281f4d1"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_05/cobblestone_floor_05_nor_gl_2k.jpg",
+        "sha256": "8f427ebe3a45e54c4c5ae7d470380c26cad9a5467c09d6bbec1a657209a0289d"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_05/cobblestone_floor_05_arm_1k.jpg",
+        "sha256": "3de73c2598939d7699ec6bdb391ffe846d1c213f9d54ce71aebe1453e7278e52"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_05/cobblestone_floor_05_disp_1k.jpg",
+        "sha256": "8ec0948757c787a37baeb78f7a289251656de20f32eb6af6460b2ef78c551f5e"
+      }
+    }
+  },
+  {
+    "couche": 10,
+    "matiere": "galet",
+    "asset": "cobblestone_floor_13",
+    "titre": "Cobblestone Floor 13",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/cobblestone_floor_13",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      2000,
+      2000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_13/cobblestone_floor_13_diff_2k.jpg",
+        "sha256": "235e479175a847d13e3e6fca3acc0db3c4edd587b6ab00307c5f6c59d1800ce4"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_13/cobblestone_floor_13_nor_gl_2k.jpg",
+        "sha256": "b429a62843cdb8815a9d81b3ca24209ea8634e9c980599b4fdce4fcc2e6de561"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_13/cobblestone_floor_13_arm_1k.jpg",
+        "sha256": "71009153fa43e333cbe85caebf9a2fc8b91f464b69b023ee30dabda48b7902a5"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_13/cobblestone_floor_13_disp_1k.jpg",
+        "sha256": "935dd84108225d166f7564b47396c54eb0acc609cd270dd2a096d0e0d5a452e8"
+      }
+    }
+  },
+  {
+    "couche": 11,
+    "matiere": "piste",
+    "asset": "gravel_ground_01",
+    "titre": "Gravel Ground 01",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/gravel_ground_01",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      3000,
+      3000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_diff_2k.jpg",
+        "sha256": "b626c16301208b67eba976ad71860d98fd6fe82ae1c87d9d27692e70c1089cd2"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_nor_gl_2k.jpg",
+        "sha256": "571eb16b158eb8581ab5348579a26f42c3c711536941f347074795e79afe6329"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_arm_1k.jpg",
+        "sha256": "cf78bb8dd9c0079874ebceba2cbb58fc3eccf03d84204b3fccdcf0549b808e03"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_disp_1k.jpg",
+        "sha256": "9c496aef8c0bc684cf77a40fe2f211c0521734b33bf19c54615d7864e6266690"
+      }
+    }
+  },
+  {
+    "couche": 12,
+    "matiere": "gazon",
+    "asset": "leafy_grass",
+    "titre": "Leafy Grass",
+    "auteurs": [
+      "Charlotte Baglioni"
+    ],
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      2000,
+      2000
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+        "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+        "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_arm_1k.jpg",
+        "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_disp_1k.jpg",
+        "sha256": "3c78000885796046cc90cec2a61abea0f65cd8fb6585ac2a7b5987f73c5aa98e"
+      }
+    }
+  },
+  {
+    "couche": 13,
+    "matiere": "sous_bois",
+    "asset": "forest_leaves_02",
+    "titre": "Forest Leaves 02",
+    "auteurs": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/forest_leaves_02",
+    "licence": "CC0-1.0",
+    "dimensions_mm": [
+      3001,
+      3001
+    ],
+    "textures": {
+      "albedo": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_diffuse_2k.jpg",
+        "sha256": "9c38b2b151a0415457a6914966422cfca5a546c94674442e5395e0b1e908a196"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_nor_gl_2k.jpg",
+        "sha256": "af0346114834c347a8d6a138f6ea16a97b0bec8d6e4db32c24f1c7e482163235"
+      },
+      "arm": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_arm_1k.jpg",
+        "sha256": "af70dcaa5f6c8770504132b5a3c25e9b9b5b431148c8796226492c8fff2bd6eb"
+      },
+      "hauteur": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_disp_1k.jpg",
+        "sha256": "9a350cee97dce5c3a2da7f41c1adc526c4bcb3b47008860a82c27f04f29f2b08"
+      }
+    }
+  }
+]

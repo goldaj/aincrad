@@ -168,7 +168,47 @@ def relief(plateau, centre):
     # 2 km peuvent tomber en dehors du disque du plateau.
     alt = plateau.relief.altitude
     coords = range(-DEMI, DEMI + 1, PAS)
-    return np.array([[alt(centre.x + x, centre.y + z) or 0 for x in coords] for z in coords], dtype="<f4")
+    sol = np.array([[alt(centre.x + x, centre.y + z) or 0 for x in coords] for z in coords], dtype="<f4")
+    # Microrelief proposé pour la scène, sans modifier la carte source. Le noyau bâti,
+    # les chaînages de la porte et les deux enclos restent sur leur nivellement.
+    x = np.asarray(coords, dtype=float)[None, :]
+    z = x.T
+    r = np.hypot(x, z)
+    bourg = lisser((np.maximum(abs(x) - 61, abs(z) - 52) - 10) / 40)
+    enclos = lisser(
+        np.hypot(np.maximum(abs(z) - 52, 0), np.maximum(0, 52 - x) + np.maximum(0, x - 125)) / 24
+    )
+    intensite = np.minimum(bourg, enclos)
+
+    def butte(x0, z0, rx, rz):
+        return np.exp(-(((x - x0) / rx) ** 2) - ((z - z0) / rz) ** 2)
+
+    sentier = (
+        np.sin(0.105 * x - 0.061 * z + 0.39)
+        + 0.418 * np.cos(0.249 * z + 0.122 * x)
+        + 0.237 * np.sin(0.276 * x - 0.121 * z)
+    )
+    val = (
+        6.34 * butte(-123, -19, 76, 45)
+        + 4.22 * butte(24, -109, 77, 32)
+        + 7.82 * butte(87, 158, 105, 66)
+        + 5.48 * butte(-95, 109, 53, 71)
+        - 1.08 * butte(2, 106, 38, 33)
+        + 8.92 * butte(156, -65, 39, 66)
+    )
+    collines = (
+        0.5
+        + 0.21 * np.sin(0.023 * x + 0.031 * z)
+        + 0.115 * np.cos(0.034 * z - 0.052 * x)
+        + 0.16 * np.sin(0.026 * z - 0.014 * x)
+    )
+    cote = lisser((r - 125.0) / 163.0)
+    relief = (
+        (val + 0.673 * sentier) * intensite
+        + cote * (16.3 * collines + 0.771 * sentier - 2.31)
+        + lisser((r - 394.0) / 881.0) * (42.2 * collines + 11.2 * np.sin(0.004 * x - 0.012 * z))
+    )
+    return (sol + relief).astype("<f4")
 
 
 def hauteur(sol, x, z):
@@ -233,35 +273,229 @@ def bois(zone, profil, centre, sol, couches):
     return arbustes, locaux
 
 
-def abords(sol, couches):
-    """Affleurements bas et buissons dans les talus dégagés."""
+def abords(sol, couches, arbres, chemins):
+    """Le détail s'accroche aux troncs, affleurements, accotements et anciens passages.
+
+    0 = buisson, 1..6 = roches, 7..10 = fougères, 11..16 = pervenches,
+    17..22 = orties, 23..30 = gazanias, 31..41 = oxalis, 42..43 = sol.
+    Les variantes d'une même espèce sont triées par nom de maillage dans Godot.
+    """
     rng = random.Random(GRAINE + 14)
     resultat = []
-    route, _, pied, champ = couches
-    for _ in range(1940):
-        x, z = rng.uniform(-321, 321), rng.uniform(-321, 321)
-        if math.hypot(x, z) > 322 or abs(x) < 47 and abs(z) < 52:
+    route, pavement, pied, champ = couches
+
+    def noter(x, z, e, genre, h=0, angle=None):
+        a = rng.uniform(-math.pi, math.pi) if angle is None else angle
+        resultat.append([round(x, 3), round(z, 3), round(e, 3), round(a, 3), genre, h])
+
+    def touche(x, z):
+        return min(N - 1, max(0, int((z + BORD) * ECHANTILLONS))), min(
+            N - 1, max(0, int((x + BORD) * ECHANTILLONS))
+        )
+
+    def plantule(x, z, famille):
+        # Plantes qui supportent l'ombre, les sols déplacés, puis les fossés ensoleillés.
+        j, i = touche(x, z)
+        if max(route[j, i], champ[j, i]) > 0.33 or pied[j, i] > 0.73:
+            return
+        a, b, lo, hi = [
+            (7, 10, 0.63, 1.77),
+            (11, 16, 0.91, 1.42),
+            (17, 22, 1.18, 2.38),
+            (23, 30, 0.19, 0.38),
+            (31, 41, 1.27, 3.33),
+        ][famille]
+        noter(x, z, rng.uniform(lo, hi), rng.randint(a, b), -0.009)
+
+    def entourage(x, z, taille, n, famille):
+        for _ in range(n):
+            angle = rng.uniform(0.0, math.tau)
+            d = taille * rng.uniform(0.25, 1.31)
+            plantule(x + math.cos(angle) * d, z + math.sin(angle) * d, famille)
+
+    def roche(x, z, e, satellite=False):
+        genre = rng.choice([1, 2, 3, 4, 5, 6])
+        noter(x, z, e, genre, -0.087 * e)
+        ellipse(pied, x, z, 1.19 * e, 1.04 * e, 0.736, 0.94)
+        if satellite:
+            return
+        arc = rng.uniform(-math.pi, math.pi)
+        for k in range(rng.randint(2, 5)):
+            t = arc + rng.uniform(-1.6, 1.6)
+            d = e * rng.uniform(0.55, 1.19)
+            u, v = x + math.cos(t) * d, z + math.sin(t) * d
+            j, i = touche(u, v)
+            if route[j, i] > 0.16 or champ[j, i] > 0.1:
+                continue
+            if k % 2 == 0:
+                roche(u, v, e * rng.uniform(0.17, 0.61), True)
+            else:
+                plantule(u, v, 0)
+        if e > 0.65:
+            entourage(x + 0.41 * e, z - 0.39 * e, 0.69 * e, 3, 4)
+            noter(x + e * 0.72, z + e * 0.18, e * 0.92, 42, -0.01)
+
+    # Balises de mise en scène, adaptées au relief et écartées des accès.
+    for x, z, e in [
+        (-14.7, 30.2, 0.95),
+        (-9.8, 31.7, 0.45),
+        (13.7, 13.4, 0.75),
+        (11.2, 14.4, 0.49),
+        (-11.0, -41.0, 0.68),
+        (-7.0, -43.0, 1.24),
+        (4.9, 37.5, 0.73),
+        (-8.1, 45.0, 0.88),
+        (-39.5, 50.0, 0.77),
+        (-30.0, -48.0, 1.29),
+        (37.0, -68.2, 0.88),
+        (-72.0, -0.2, 2.67),
+        (-68.7, -2.5, 1.36),
+        (-75.0, -1.0, 1.59),
+        (59.0, -44.8, 1.69),
+        (41.2, -54.0, 1.45),
+        (73.0, 49.0, 1.28),
+    ]:
+        j, i = touche(x, z)
+        if route[j, i] < 0.16:
+            roche(x, z, e)
+    # Groupes asymétriques sur les contreforts avec de grands espaces de respiration.
+    for _ in range(2680):
+        x, z = rng.uniform(-334, 334), rng.uniform(-334, 334)
+        r = math.hypot(x, z)
+        if r > 332 or abs(x) < 47 and abs(z) < 52:
             continue
         if abs(x - 82) < 37 and abs(z) < 45 or abs(x - 23) < 51 and -112 < z < -48:
             continue
-        i, j = int(index(x)), int(index(z))
-        if max(route[j - 3 : j + 4, i - 3 : i + 4].max(), champ[j, i]) > 0.02 or pied[j, i] > 0.56:
+        j, i = touche(x, z)
+        if max(route[j - 4 : j + 5, i - 4 : i + 5].max(), champ[j, i]) > 0.02 or pied[j, i] > 0.47:
             continue
-        roche = rng.randrange(3) == 0
-        e = rng.uniform(0.26, 0.95) if roche else rng.uniform(0.46, 1.53)
-        angle = rng.uniform(-math.pi, math.pi)
-        ellipse(pied, x, z, 1.22 * e, 1.13 * e, 0.67, 0.91)
-        resultat.append(
-            [
-                round(x, 2),
-                round(z, 2),
-                round(e, 3),
-                round(angle, 3),
-                int(roche),
-                round(float(hauteur(sol, x, z)), 3),
-            ]
-        )
+        silex = 0.5 + 0.24 * math.sin(x * 0.057 + z * 0.091) + 0.26 * math.sin(z * 0.067 - x * 0.033)
+        if rng.random() < 0.25 + silex * 0.16:
+            e = rng.uniform(0.26, 0.77) + max(0, silex - 0.37) ** 2 * (7.64 if r > 114 else 3.76)
+            if e > 1 and route[j - 13 : j + 14, i - 13 : i + 14].max() > 0.01:
+                continue
+            roche(x, z, e)
+        elif silex < 0.58 or r < 170:
+            e = rng.uniform(0.46, 1.59)
+            noter(x, z, e, 0, -0.067 * e)
+            ellipse(pied, x, z, 1.22 * e, 1.13 * e, 0.597, 0.91)
+            if rng.random() < 0.354:
+                noter(x + e * 0.632, z + 0.517 * e, e * 0.619, 0, -0.037 * e)
+    for x, z, r, no, pomme, _ in arbres:
+        if math.hypot(x, z) > 333:
+            continue
+        proche = math.hypot(x, z) < 125
+        sous_bois = no % 5
+        for _ in range(rng.randint(2 if proche else 0, 7 if proche else 3)):
+            theta = rng.uniform(0, math.tau)
+            d = r * rng.uniform(0.153, 0.441)
+            u, v = x + math.cos(theta) * d, z + math.sin(theta) * d
+            j, i = touche(u, v)
+            if route[j, i] > 0.18:
+                continue
+            if proche or sous_bois == 0:
+                noter(u, v, rng.uniform(0.78, 1.63), 43, 0.006)
+            if rng.random() < 0.56:
+                plantule(u, v, 0)
+            elif proche:
+                entourage(u, v, 0.56, 4, rng.choice([2, 4, 1 if pomme else 0]))
+        if not proche and sous_bois in (1, 4):
+            plantule(x + 0.63, z - 0.65, 0)
+
+    # Des lacunes de largeur et d'espacement différentes évitent un double alignement mécanique.
+    for q in chemins:
+        for (x, z), (u, v) in zip(q["points"], q["points"][1:]):
+            longueur = math.hypot(x - u, z - v)
+            if longueur < 0.033 or math.hypot(x, z) > 341:
+                continue
+            dx, dz = (u - x) / longueur, (v - z) / longueur
+            for _ in range(int(longueur * 1.76 + rng.random())):
+                t = rng.random() * longueur
+                d = q["largeur"] * 0.58 * rng.choice([-1, 1])
+                a, b = x + t * dx - dz * d, z + t * dz + dx * d
+                j, i = touche(a, b)
+                if pavement[j, i] > 0.5 or champ[j, i] > 0.1:
+                    continue
+                e = rng.uniform(0.31, 0.82)
+                decal = rng.uniform(-0.48, 0.21)
+                noter(a - dz * decal, b + dx * decal, e, 42, -0.011 * e)
+                if rng.random() < 0.079:
+                    noter(x + dx * t - dz * d * 0.23, z + dz * t + dx * d * 0.23, e * 0.73, 42, -0.011 * e)
+                a -= dz * d * 0.37
+                b += dx * d * 0.37
+                if rng.random() < 0.28:
+                    entourage(a, b, 0.72, rng.randint(3, 9), rng.choice([0, 2, 3, 3, 4, 4, 1]))
+                if rng.random() < 0.109 and max(abs(a), abs(b)) > 43:
+                    j, i = touche(a, b)
+                    if route[j, i] < 0.01 and champ[j, i] < 0.01:
+                        noter(a, b, rng.uniform(0.11, 0.41), rng.randint(1, 6), -0.03)
+    # Les jardins des particuliers combinent plusieurs strates et ménagent une allée.
+    for x, z, d in [
+        (-12, 33, 3),
+        (12, 11, 4),
+        (22, 7, 3),
+        (-16, 14, 2),
+        (-7, -27, 4),
+        (14, -25, 2),
+        (39, 10, 5),
+        (-36, 17, 4),
+        (8.3, 25.9, 2),
+        (-25, -8, 2),
+        (30.4, -66, 3),
+        (-46, 44, 4),
+        (11.0, 18.5, 2),
+        (-8, 24, 2),
+    ]:
+        for _ in range(26):
+            u, v = x + rng.gauss(0, d * 0.6), z + rng.gauss(0, d * 0.39)
+            entourage(u, v, 0.731, rng.randint(3, 8), rng.choice([0, 1, 1, 3, 3, 4]))
+    a, b = np.asarray(resultat).T[:2]
+    h = hauteur(sol, a, b)
+    for ligne, y in zip(resultat, h):
+        ligne[5] = round(float(ligne[5] + y), 4)
     ecrire(OUT / "talus.json", resultat)
+    return len(resultat)
+
+
+def passage(chemins):
+    """Traces de roues à longueur'endroit où passent les charrettes. Un canal pour la
+    bande tassée, un pour ses ornières. L'extérieur du village reste franchissable."""
+    toile = np.zeros((N, N, 2), dtype=np.float32)
+    pixel = TAILLE / (2 * N)
+    for numero, q in enumerate(chemins):
+        if q["largeur"] < 2.45:
+            continue
+        cumul = 0.0
+        for (x, z), (u, v) in zip(q["points"], q["points"][1:]):
+            dx, dz = u - x, v - z
+            longueur = math.hypot(dx, dz)
+            if longueur < 0.001:
+                continue
+
+            def cadre(a, b):
+                return max(0, int((min(a, b) - 2.5) / pixel + N / 2)), min(
+                    N, 1 + int((max(a, b) + 2.5) / pixel + N / 2)
+                )
+
+            i, j = cadre(x, u)
+            k, o = cadre(z, v)
+            if i >= j or k >= o:
+                cumul += longueur
+                continue
+            a = (np.arange(i, j)[None, :] + 0.5 - N / 2) * pixel - x
+            b = (np.arange(k, o)[:, None] + 0.5 - N / 2) * pixel - z
+            t = np.clip((a * dx + b * dz) / longueur, 0.0, longueur)
+            d = np.hypot(a - dx * t / longueur, b - dz * t / longueur) * np.sign(b * dx - a * dz)
+            distance = t + cumul
+            ecart = 0.68 + 0.049 * np.cos(0.506 * distance + numero)
+            centre = 0.185 * np.sin(0.341 * distance) + 0.127 * np.sin(0.719 * distance + 0.2)
+            r = np.abs(d - centre)
+            orniere = 1.0 - lisser((np.abs(r - ecart) - 0.024) / 0.263)
+            p = toile[k:o, i:j]
+            np.maximum(p[:, :, 0], (1.0 - lisser((r - 0.257) / 0.498)), out=p[:, :, 0])
+            np.maximum(p[:, :, 1], orniere, out=p[:, :, 1])
+            cumul += longueur
+    (OUT / "passage.bin").write_bytes(zlib.compress(np.rint(toile * 255.0).astype("u1").tobytes(), level=6))
 
 
 def semer(sol, couches):
@@ -288,21 +522,32 @@ def semer(sol, couches):
             gazon = (terre < 0.07) & (sentier < 0.08) & (o < 0.74)
             touffe = 0.5 + 0.21 * np.sin(0.63 * x + 0.17 * z) + 0.25 * np.sin(0.34 * z - 0.82 * x)
             rangs = np.mod((x * 0.99755 + z * 0.06994), 1.05) < 0.57
+            # Distinguer une vraie planche des bordures interpolées d’un champ de blé.
+            legume = (x > -34) & (x < 41)
             lots = [
                 gazon & (s < 0.58 + 0.36 * touffe),
                 gazon & (s > 0.78) & (touffe > 0.58),
                 (terre > 0.79),
-                (terre > 0.4) & (terre < 0.6) & rangs,
+                (terre > 0.4) & (terre < 0.6) & rangs & legume,
             ]
             for k, ids in enumerate(lots):
                 effectif = int(np.sum(ids))
                 if not effectif:
                     continue
                 a, b = x[ids], z[ids]
+                if k == 3:
+                    a = a - (np.mod(a * 0.99755 + b * 0.06994, 1.05) - 0.28) * 0.78
                 y = hauteur(sol, a, b)
                 tailles = (
-                    (0.53 + 0.69 * q[ids]) * (0.64 + 0.57 * touffe[ids]) if k < 2 else 0.8 + 0.35 * q[ids]
+                    (0.53 + 0.69 * q[ids]) * (0.64 + 0.57 * touffe[ids])
+                    if k < 2
+                    else 0.945 + 0.16 * q[ids]
+                    if k == 2
+                    else 0.685 + 0.535 * q[ids]
                 )
+                if k == 3:
+                    for tx, tz, e in zip(a, b, tailles):
+                        ellipse(ombre, tx, tz, 0.49 * e, 0.48 * e, 0.78, 0.85)
                 donnees.extend(struct.pack("<hhII", i, j, k, effectif))
                 donnees.extend(
                     np.stack([a, y, b, t[ids] * 6.283185, tailles], axis=1).astype("<f4").tobytes()
@@ -333,11 +578,12 @@ def main():
         b["sol"] = o["sol"]
     chemins = raccords(p, cadre, profil)
     couches = routes(chemins, profil)
+    passage(chemins)
     sol = relief(p, cadre)
     (OUT / "relief.bin").write_bytes(sol.tobytes())
     arbres, locaux = bois(zone, profil, cadre, sol, couches)
     assert locaux == 79 and sum(t[4] for t in arbres) == 25
-    abords(sol, couches)
+    detail = abords(sol, couches, arbres, chemins)
     semis = semer(sol, couches)
     masque = np.rint(np.stack(couches, axis=2) * 255).astype("u1")
     (OUT / "sol.bin").write_bytes(zlib.compress(masque.tobytes(), level=6))
@@ -351,6 +597,7 @@ def main():
             etendue=TAILLE,
             rayon=RAYON,
             semis=semis,
+            details=detail,
             locaux=locaux,
             sol=round(float(sol[DEMI // PAS, DEMI // PAS]), 3),
             sites=[

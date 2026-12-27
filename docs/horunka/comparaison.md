@@ -1,0 +1,34 @@
+# Rejouer les mêmes prises de vue
+
+[Guide du jeu](README.md) · [Fabrication](fabrication.md) · [Contrôles du jeu exporté](essais.md) · [Décisions visuelles](rendu.md)
+
+Le [banc de comparaison](../../outils/horunka/comparer.gd) construit le décor Godot à partir des ressources du projet. Il applique les profils PC du jeu sans lire les réglages du joueur. Les mêmes poses servent aux images puis aux mesures. Le parcours du joueur, les menus, la sauvegarde, le son et la réalité virtuelle se vérifient séparément avec `--controle` sur l’exécutable.
+
+## Depuis la racine du dépôt
+
+Installer l’éditeur Godot 4.8 et renseigner le chemin de son exécutable. Python 3.11 suffit au contrôle des ressources. Les textures et les maillages sont déjà versionnés. Un premier import reconstruit uniquement le cache Godot. Employer un nouveau nom de dossier à chaque série pour préserver les témoins.
+
+```powershell
+$godot = 'godot'
+$dossier = 'D:\Codex\tmp\horunka-essai-01'
+$script = (Resolve-Path outils/horunka/comparer.gd).Path
+& $godot --headless --path jeu --xr-mode off --import
+python -B outils/horunka/ressources.py
+$base = @('--path','jeu','--rendering-method','forward_plus','--xr-mode','off','--audio-driver','Dummy','--disable-vsync','--resolution','1920x1080','--script',$script,'--')
+$serie = @('--vues=place,bois,ble,vol','--profils=2,4','--fov=77')
+& $godot @base @serie "--sortie=$dossier\images"
+& $godot @base @serie "--sortie=$dossier\temps" --images=120
+```
+
+Le moteur doit pouvoir dessiner sur le GPU pour les deux dernières commandes. Les vues se rendent dans une fenêtre sans prise de contrôle du pointeur. Le pilote audio factice laisse la sortie audio disponible. La charge graphique peut rester importante. Attendre la fin de chaque essai avant de comparer au suivant. Le script s’arrête avec un code non nul si le dossier existe, si une vue manque ou si l’enregistrement échoue.
+
+## Relire le résultat
+
+- **Photographies**. Avec `--images=0`, valeur par défaut, laisser passer douze images puis écrire un PNG par vue. `2-place.png` et `4-place.png` partagent le même point de vue. Les nuages, les herbes, l’eau et le temps de préparation des shaders peuvent modifier les pixels entre deux exécutions.
+- **Temps de rendu**. Pour chaque vue, attendre 24 images, puis effectuer le déplacement latéral prescrit pendant 10 à 3 600 images. La synchronisation verticale et le plafond du profil sont coupés pendant ce relevé. L’écriture du fichier et le coût de la prise de vue sont exclus. Un passage froid aide à repérer les compilations. Refaire une passe sur le cache constitué pour juger la fluidité stable.
+- **Sortie**. Chaque `mesures.jsonl` contient un objet par pose et profil. Vérifier la taille de fenêtre réellement obtenue, l’échelle de rendu et les options, le GPU et la version du moteur. Les intervalles P50 et P95 incluent l’exécution de la scène. Les mesures CPU et GPU du viewport, en millisecondes, peuvent se recouvrir. Les appels, primitives et mébioctets de mémoire vidéo sont des compteurs du moteur pris après le préchauffage. Les primitives comprennent les passes auxiliaires.
+- **Interprétation**. Garder la même résolution, le même angle, les mêmes poses, le même pilote et la même charge de fond. À 60 images/s le budget est de 16,67 ms par image. Signaler les lieux qui dépassent ce budget, les changements de niveau de détail et les problèmes visuels restants. Une moyenne ne suffit pas à valider un casque.
+
+Le [catalogue](../../outils/horunka/vues.json) utilise `[x, hauteur, z, cible_x, cible_hauteur, cible_z]`. Les deux hauteurs sont relatives au terrain échantillonné séparément à chaque extrémité. Toutes les valeurs sont en mètres. Utiliser `--vues=tout` ou une liste de noms séparés par des virgules. Le réglage `--serie=chemin_absolu.json` accepte un autre catalogue, y compris privé. `--fov` va de 55 à 110 degrés. Les profils 0 à 4 suivent le menu du jeu.
+
+La commande de contrôle des [sources extérieures](../../outils/horunka/ressources.py) relit les fichiers et leurs empreintes SHA-256 hors ligne, vérifie les avis de licence et les fichiers d’import. Le même contrôle est lancé par `livrer.py` pour écrire `Licences/PolyHaven.txt`. Le contrôle de provenance s’effectue lors de la sélection des ressources [Poly Haven sous CC0](https://polyhaven.com/license). Les notices de modèle indiquent les artistes, l’URL, les fichiers et les empreintes des données reçues. La documentation technique consultée couvre les [options en ligne de commande](https://docs.godotengine.org/en/4.8/tutorials/editor/command_line_tutorial.html) et les [compteurs du rendu](https://docs.godotengine.org/en/4.8/classes/class_renderingserver.html).

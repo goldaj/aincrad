@@ -1,8 +1,6 @@
 shader_type spatial;
-render_mode cull_disabled, specular_disabled;
-
-uniform sampler2D architecture : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform sampler2D prairie : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+#include "res://rendu/matiere.gdshaderinc"
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float soir = 0.0;
@@ -24,14 +22,8 @@ void vertex() {
 	}
 }
 
-vec3 teinte(sampler2D atlas, vec2 p, vec2 dec, vec2 dx, vec2 dy) {
-	return textureGrad(atlas, dec + vec2(0.006) + fract(p)*0.488, dx*0.488, dy*0.488).rgb;
-}
-
 void fragment() {
 	vec3 base = COLOR.rgb;
-	vec2 dx = dFdx(UV);
-	vec2 dy = dFdy(UV);
 	vec3 ambre = vec3(1.,.527,.159);
 	NORMAL = normalize(NORMAL) * (FRONT_FACING ? 1.0 : -1.0);
 	vec3 vue_monde = mat3(INV_VIEW_MATRIX) * VIEW;
@@ -40,41 +32,103 @@ void fragment() {
 	float n = texture(bruit,cour*.132).r;
 	float t = texture(bruit,cour*.816).r;
 	float patine = .63*n+.37*t;
-	float rugosite = .92;
-	if (touche == 1.0 || touche == 8.0) {
-		vec3 tuile = teinte(architecture, UV, vec2(0.0), dx, dy);
-		if (touche == 1.0) {
-			base *= tuile * vec3(1.05, 1.35, 1.38);
-		} else {
-			base *= 0.18 + 1.69*dot(tuile, vec3(0.51, 0.34, 0.15));
+	float rugosite = .85;
+	float source = -1.;
+	float force = .87;
+	float profondeur = .008;
+	vec2 rotation = vec2(1.);
+	bool bois = touche == 2. || touche == 22.;
+	bool tuile = touche == 1. || touche == 8. || touche == 27.;
+	bool gres = touche == 20. || touche == 24. || touche == 3.;
+	if (bois) {
+		source=0.;
+		rotation=vec2(2.028,1.462);
+		force=.943;
+		profondeur=.004;
+	} else if (touche == 5.) {
+		source=1.;
+		force=1.264;
+		profondeur=.0096;
+	} else if (gres) {
+		source=touche==20. ? 7. : 2.;
+		rotation=touche==20. ? vec2(2.018) : vec2(2.86);
+		force=touche==20. ? .926 : .698;
+	} else if (touche == 4.) {
+		source=3.;
+		rotation=vec2(1.069,.897);
+		force=1.08;
+		profondeur=.017;
+	} else if (tuile) {
+		source=touche==1. ? 4. : touche==8. ? 5. : 6.;
+		profondeur=.013;
+	} else if (touche == 28. || touche == 29.) {
+		source=touche-21.;
+		force=1.02;
+		profondeur=.015;
+	}
+	vec2 coord = UV*rotation;
+	vec2 tang = vec2(dot(VIEW,TANGENT),-dot(VIEW,BINORMAL))/(.325+abs(dot(VIEW,NORMAL)));
+	if (bois) {
+		coord = vec2(-coord.y,coord.x);
+		tang = vec2(-tang.y,tang.x);
+	}
+	vec2 dx=dFdx(coord);
+	vec2 dy=dFdy(coord);
+	NORMAL_MAP=vec3(.5,.5,1.);
+	NORMAL_MAP_DEPTH=1.;
+	AO=1.;
+	METALLIC=.0;
+	if (source>=0.) {
+		float proximite = 1.-smoothstep(4.,14.,length(VERTEX));
+		if (qualite>=2 && proximite>.0) {
+			coord=creuser(source,coord,dx,dy,tang,profondeur*proximite);
 		}
-		float lichen = smoothstep(.605,.763,patine+sin(monde.x)*.04);
-		base = mix(base,vec3(.21,.286,.07)*(.47+patine),lichen*.61);
-		base *= .68+n*.59;
-	} else if (touche == 2.0 || touche == 22.) {
-		vec3 chene = teinte(architecture, UV, vec2(0.5, 0.0), dx, dy);
-		float grain = dot(chene, vec3(0.5, 0.4, 0.1));
-		float ombre = mix(.76,1.19,smoothstep(.25,.683,patine));
-		float fibre = (.41+grain*1.82)*ombre;
-		base *= vec3(1.023,.968,.965)*fibre;
-		base += .022*smoothstep(.626,.734,t)*vec3(1.0,.789,.56);
-		if (touche == 22.) base *= 1.02+.18*sin(UV.y*105.+n*9.2);
-		rugosite = .728;
-	} else if (touche == 3.0 || touche == 20. || touche == 24.) {
-		vec3 mur = teinte(architecture, UV, vec2(0.0, 0.5), dx, dy);
-		base *= mix(vec3(.534)+mur*.499,vec3(.224)+mur*.86,step(19.5,touche));
-		float pied_mur = smoothstep(2.84,3.8,monde.y+n*.89+.23*t);
-		float depot = smoothstep(.526,.698,patine)*(1.-pied_mur);
-		base *= mix(vec3(.505,.65,.477),vec3(1.),1.-depot);
-		base *= .855+patine*.312;
-	} else if (touche == 4.0) {
-		vec3 mur = teinte(architecture, UV, vec2(0.5, 0.5), dx, dy);
-		base *= vec3(0.081, 0.098, 0.131) + mur*vec3(1.09, 1.24, 1.42);
-		base *= .76+n*.47;
-	} else if (touche == 5.0) {
-		vec3 ecorce = teinte(prairie, UV, vec2(0.5), dx, dy);
-		base *= vec3(.068,.033,.026) + ecorce*vec3(1.09,1.36,1.67);
-		base = mix(base,vec3(.103,.158,.046),smoothstep(.597,.721,patine)*.74);
+		Surface e=scan(source,coord,dx,dy);
+		vec3 pigmentation=e.albedo;
+		float ton=dot(pigmentation,vec3(.281,.607,.112));
+		rugosite=.283+.687*e.rugosite;
+		float creux=.34+.66*e.cavite;
+		AO=creux;
+		vec2 relief=bois ? vec2(-e.pente.y,e.pente.x) : e.pente;
+		NORMAL_MAP=vec3(.5+.5*relief,1.);
+		NORMAL_MAP_DEPTH=force;
+		if (bois) {
+			float grain=clamp(.243+ton*6.66,.196,2.38);
+			base*=mix(vec3(grain),vec3(.094)+pigmentation*6.93,.246);
+			base*=vec3(1.,.923,.918)*(.793+.416*patine);
+			float usure=smoothstep(.417,.56,ton+.234*patine);
+			base=mix(base,vec3(.561,.401,.262),usure*.219);
+			float humidite=(1.-smoothstep(2.15,3.18,monde.y+patine*.51));
+			base*=mix(vec3(1.),vec3(.376,.493,.472),humidite*.874);
+			if (touche==22.) base*=1.067;
+		} else if (tuile) {
+			if (touche==1.) base*=mix(vec3(ton),pigmentation,.834)*vec3(1.937,1.672,1.67);
+			else if (touche==27.) base*=(.173+pigmentation*10.79)*vec3(.915,1.109,1.316);
+			else base*=.057+4.033*ton;
+			float mousse=smoothstep(.631,.744,patine+sin(monde.x)*.04);
+			base=mix(base,vec3(.168,.237,.061)*(.47+patine),mousse*.83);
+			base*=.682+n*.63;
+		} else if (touche==5.) {
+			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
+			float humidite=1.-smoothstep(.16,2.366,monde.y-MODEL_MATRIX[3].y);
+			float lichen=smoothstep(.594,.742,patine+.101*humidite);
+			base=mix(base,vec3(.131,.219,.046)*(.224+ton*5.7),lichen*.76);
+			base*=.63+.716*patine;
+		} else if (touche == 4.) {
+			base*=.038+pigmentation*vec3(2.208,2.493,3.164);
+			base*=.692+.627*patine;
+		} else if (source>=7.) {
+			if (touche==20.) base*=.31+ton*3.23;
+			else base*=pigmentation*vec3(1.514,1.903,2.531)+vec3(.015,.021,.027);
+			base*=.653+.647*patine;
+		} else {
+			base *= mix(vec3(.258+2.557*ton),vec3(.197)+pigmentation*2.91,.54);
+			float pied_mur=smoothstep(2.84,4.235,monde.y+n*.89+.23*t);
+			float depot=smoothstep(.512,.708,patine)*(1.-pied_mur);
+			base*=mix(vec3(.42,.54,.394),vec3(1.),1.-depot);
+			base*=.784+patine*.44;
+		}
+		base*=.414+creux*.586;
 	} else if (touche == 21.) {
 		float trame = texture(bruit,UV*4.667).r;
 		float grain = smoothstep(.34,.744,trame);
@@ -128,20 +182,10 @@ void fragment() {
 		if (touche == 23.) base = mix(base,vec3(.097,.284,.242),patine_metal*.91);
 		base *= .87+.246*patine;
 		base += smoothstep(.73,.94,rayon.y)*vec3(.335,.247,.157)+vec3(.202,.214,.18)*bord;
-		rugosite = .256;
+		rugosite = .179+.194*t;
+		METALLIC = (touche==9. || touche==23.) ? .612 : .051;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
 	ALBEDO = base*pied;
 	ROUGHNESS = rugosite;
-}
-
-void light() {
-	float nl = dot(NORMAL,LIGHT);
-	float diffus = .074 + .464*smoothstep(-.1,.19,nl)+.462*max(nl,0.);
-	if (!LIGHT_IS_DIRECTIONAL) diffus = .1+.9*max(nl,0.);
-	DIFFUSE_LIGHT += LIGHT_COLOR*(diffus*ATTENUATION/PI);
-	if (ROUGHNESS < .5) {
-		float reflet = pow(max(dot(NORMAL,normalize(VIEW+LIGHT)),.0),45.);
-		SPECULAR_LIGHT += LIGHT_COLOR*(reflet*ATTENUATION*.193);
-	}
 }

@@ -36,6 +36,15 @@ from maillage import (  # noqa: E402
     FEU,
     NOMS,
     COLLISIONS,
+    HERBE_FINE,
+    FLEURS_SAUVAGES,
+    EPI,
+    POTAGER,
+    CHENE_VERT,
+    HETRE_VERT,
+    POMMIER,
+    FLORAISON,
+    decoupe,
 )
 from maisons import LANTERNES, maison  # noqa: E402
 from place import bassin, rue, campagne, amenagements  # noqa: E402
@@ -53,6 +62,14 @@ TEXTURES = {
     BLOC: ("architecture", 3),
     TRONC: ("prairie", 3),
     ARDOISE: ("architecture", 0),
+    HERBE_FINE: ("campagne", 0),
+    FLEURS_SAUVAGES: ("campagne", 1),
+    EPI: ("campagne", 2),
+    POTAGER: ("campagne", 3),
+    CHENE_VERT: ("ramures", 0),
+    HETRE_VERT: ("ramures", 1),
+    POMMIER: ("ramures", 2),
+    FLORAISON: ("ramures", 3),
     FEUILLE: ("feuillage", 0),
     BRANCHE: ("feuillage", 1),
     TOUFFE: ("feuillage", 2),
@@ -106,7 +123,7 @@ def materiau(index, nom):
             gris = noeud("RGBToBW", -193, 95)
             relier(source, gris.inputs[0])
             source = gris.outputs[0]
-        if FEUILLE <= index <= FOUGERE:
+        if decoupe(index):
             relier(image.outputs["Alpha"], pbr.inputs["Alpha"])
             mat.surface_render_method = "DITHERED"
         mix = noeud("MixRGB", 57, 259)
@@ -132,7 +149,7 @@ def exporter():
         if objet.type != "MESH":
             continue
         mesh = objet.data
-        alpha = [FEUILLE <= NOMS.index(m.name) <= FOUGERE for m in mesh.materials]
+        alpha = [decoupe(NOMS.index(m.name)) for m in mesh.materials]
         anciens = [int(alpha[p.material_index]) for p in mesh.polygons]
         mesh.materials.clear()
         if 0 in anciens:

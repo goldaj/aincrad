@@ -19,7 +19,8 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	jeu.commande_test = Vector3.ZERO
 	await _images(6)
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
-	_ok(jeu.village.statistiques.modeles==11,"modeles_blender")
+	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","Fleurs","Culture","Buisson","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
+	_ok(jeu.village.statistiques.herbier==44 and jeu.village.statistiques.talus==jeu.village.donnees.details,"sous_bois")
 	_ok(jeu.village.statistiques.troncs>=1000,"troncs")
 	if "--vr" in args and not jeu.vr:
 		_ok(not jeu.alerte_xr.is_empty() and jeu.attente,"repli_ecran_vr")

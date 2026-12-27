@@ -7,6 +7,7 @@ import random
 from ornements import baie, menuiserie
 from maillage import (
     ÉTOFFE,
+    CHAUME,
     X,
     Y,
     Z,
@@ -40,7 +41,7 @@ VOLETS = ["467b78", "579178", "728853", "8e5240", "427c84", "8c503d"]
 PALETTE = {
     "rouge": (TUILE, "ffc4af", "b4442e"),
     "pots": (TUILE, "ffedbf", "b76039"),
-    "pailles": (ARDOISE, "fbc35e", "97633a"),
+    "pailles": (CHAUME, "fdda87", "97633a"),
     "pale": (ARDOISE, "e3dabe", "987257"),
     "ardoise": (ARDOISE, "64829b", "454960"),
 }

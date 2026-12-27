@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import zipfile
 
+from ressources import verifier
+
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 JEU = RACINE / "jeu"
@@ -25,6 +27,7 @@ def lancer(godot, *args):
 
 
 def livrer(godot, dossier, archive, existant):
+    notice_materiaux = verifier()
     dossier = dossier.resolve()
     chemin = dossier / "Horunka.exe"
     dossier.mkdir(parents=True, exist_ok=True)
@@ -47,6 +50,9 @@ def livrer(godot, dossier, archive, existant):
     fichiers.append(notice)
     licences = dossier / "Licences"
     licences.mkdir(exist_ok=True)
+    ressources = licences / "PolyHaven.txt"
+    ressources.write_text(notice_materiaux, encoding="utf-8-sig", newline="\r\n")
+    fichiers.append(ressources)
     moteur = licences / "Godot.txt"
     lancer(godot, "--script", ICI / "licences.gd", "--", moteur)
     if moteur.stat().st_size < 4096:

@@ -15,6 +15,15 @@ PLEIN, TUILE, BOIS, CHAUX, BLOC, TRONC, VITRE, LAMPE, ARDOISE, LAITON, FRUIT = r
 FEUILLE, BRANCHE, TOUFFE, FLEUR, BLE = range(11, 16)
 LIERRE, GLYCINE, LUPIN, FOUGERE = range(16, 20)
 GRÈS, ÉTOFFE, GRAVURE, CUIVRE, TERRE, ÉMAIL, FEU = range(20, 27)
+CHAUME, ROC, MOUSSE = range(27, 30)
+CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON = range(30, 34)
+BRIN, TIGE, GRAIN, CULTURE, HERBE_FINE, FLEURS_SAUVAGES, EPI, POTAGER = range(34, 42)
+
+
+def decoupe(t):
+    return FEUILLE <= t <= FOUGERE or CHENE_VERT <= t <= POTAGER
+
+
 TAILLE = {
     TUILE: (2.9, 2.45),
     BOIS: (2.8, 1.35),
@@ -54,6 +63,21 @@ NOMS = [
     "Argile",
     "Émail",
     "Braise",
+    "Chaume",
+    "Roche",
+    "Lichen",
+    "Chêne vert",
+    "Hêtre vert",
+    "Pommier",
+    "Floraison",
+    "Lame",
+    "Paille",
+    "Graine",
+    "Culture",
+    "Herbes fines",
+    "Floraison sauvage",
+    "Épis",
+    "Potager",
 ]
 BLANC = "ffffff"
 COLLISIONS = []
@@ -94,11 +118,14 @@ class Lot:
         self.sommets, self.faces, self.types, self.uv, self.uv2, self.col = [], [], [], [], [], []
         self.decal = (0, 0)
         self.vitrine = 3
+        self.normales = {}
 
-    def face(self, points, teinte=BLANC, mat=PLEIN, uv=None, vent=0.0, tons=None):
+    def face(self, points, teinte=BLANC, mat=PLEIN, uv=None, vent=0.0, tons=None, normales=None):
         p = [V(q) for q in points]
         n, debut = len(p), len(self.sommets)
         self.sommets.extend(bvec(q) for q in p)
+        if normales is not None:
+            self.normales[debut] = [bvec(q) for q in normales]
         self.faces.append(tuple(range(debut, debut + n)))
         self.types.append(mat)
         if mat == VITRE:
@@ -309,6 +336,13 @@ class Lot:
             "material_index", np.asarray([types.index(t) for t in self.types], dtype=np.int32)
         )
         mesh.update()
+        if self.normales:
+            # Chaque coin a son propre sommet. Le tronc paraît rond, y compris à la couture UV.
+            vecteurs = [(0.0, 0.0, 0.0)] * len(mesh.loops)
+            for debut, boucle in self.normales.items():
+                vecteurs[debut : debut + len(boucle)] = boucle
+            mesh.normals_split_custom_set(vecteurs)
+            mesh.update()
         objet = bpy.data.objects.new(self.nom, mesh)
         groupe = bpy.data.collections.get(self.groupe)
         if groupe is None:

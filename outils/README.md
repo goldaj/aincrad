@@ -66,3 +66,7 @@ Les modèles HTML, CSS et JavaScript sont dans [vues](vues/). Les visuels publi�
 Après une modification du relief ou du tirage de la carte, `npm run terrain` depuis le dossier de fabrication reconstruit [la vue 3D](../docs/atelier/README.md#relief-du-plateau). Relancer ensuite `npm run autonome`. Le pas de la grille vient de l’édition. Le [maillage](terrain/geometrie.js) garde le centre du plateau pour origine. Placer Horunka en (−2 834, 0, 218) dans le repère du terrain. Le terrain fournit le sol extérieur. Le quartier comprend aussi son propre sol et un socle de présentation à écarter lors de l’assemblage.
 
 Pour récupérer le même GLB sans navigateur ni nouvelle préparation des images, depuis la racine du dépôt avec Node 24, utiliser `node outils/terrain.cjs --depuis docs/atelier/001/terrain.html --sortie "$travail\terrain.glb"`. La vue simplifie la grille pendant une rotation et retrouve le pas natif au repos. Le GLB utilise toujours le pas natif.
+
+### Comparer un décor jouable
+
+Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) reprennent les profils du jeu. Lancer `python -B outils/horunka/ressources.py` pour vérifier les empreintes des ressources extérieures. Utiliser la [procédure de fabrication](../docs/horunka/fabrication.md) après toute modification des sources Blender ou des données de quartier.

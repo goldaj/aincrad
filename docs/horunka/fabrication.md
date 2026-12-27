@@ -24,13 +24,13 @@ python -B outils/horunka/preparer.py
 blender -b -t 2 -noaudio --factory-startup --python-exit-code 1 --python outils/horunka/blender.py
 ```
 
-1. [preparer.py](../../outils/horunka/preparer.py) vérifie les dix empreintes contre l’étude publiée. Il réutilise le lecteur de plateau et les courbes des [voies](../../outils/atelier/voies.py). Les largeurs sont multipliées par 1,16 comme sur le plan. Le pas est de 10 m. Une zone carrée de 3 840 m de côté couvre le lointain. Le sol de marche a un rayon de 300 m. Le sol du village reprend la surface de l’atlas.
-2. [blender.py](../../outils/horunka/blender.py) assemble [maisons](../../outils/horunka/maisons.py), [pignons, baies et treillage](../../outils/horunka/ornements.py), [terrasse et forge](../../outils/horunka/echoppes.py), [mobilier et enclos](../../outils/horunka/place.py), [végétaux](../../outils/horunka/vegetation.py). [Horunka.blend](../../sources/horunka/Horunka.blend) contient quatre images empaquetées et les matériaux d'édition. Utiliser l'aperçu des matériaux pour les lire. La collection Pépinière réunit les prototypes centrés à l’origine. La masquer pour inspecter les bâtiments. Le semis du paysage est effectué dans le moteur.
+1. [preparer.py](../../outils/horunka/preparer.py) vérifie les dix empreintes contre l’étude publiée. Il réutilise le lecteur de plateau et les courbes des [voies](../../outils/atelier/voies.py). Les largeurs sont multipliées par 1,16 comme sur le plan. Le pas est de 10 m. Une zone carrée de 3 840 m de côté couvre le lointain. Le sol de marche a un rayon de 300 m. Le centre conserve les seuils de l’atlas. Le relief de la promenade ajoute des talus et des ondulations à l’extérieur du centre, avec des raccords atténués autour des enclos. Ces cotes de projet restent dans le jeu.
+2. [blender.py](../../outils/horunka/blender.py) assemble [maisons](../../outils/horunka/maisons.py), [pignons, baies et treillage](../../outils/horunka/ornements.py), [terrasse et forge](../../outils/horunka/echoppes.py), [mobilier et enclos](../../outils/horunka/place.py), [végétaux](../../outils/horunka/vegetation.py). [Horunka.blend](../../sources/horunka/Horunka.blend) contient les planches de prévisualisation empaquetées et les matériaux d'édition. Utiliser l'aperçu des matériaux pour les lire. La collection Pépinière réunit les prototypes centrés à l’origine. La masquer pour inspecter les bâtiments. Le semis du paysage est effectué dans le moteur.
 3. [hameau.glb](../../jeu/art/hameau.glb) regroupe les faces en deux familles, opaques ou découpées. `Tissu` conserve les coordonnées répétées, `Surface` l’indice de matériau et la prise au vent, ou le code de vitrine pour le verre, `Patine` la teinte linéaire. Les matériaux définitifs sont appliqués par le jeu. [obstacles.json](../../jeu/monde/obstacles.json) décrit les boîtes orientées et cylindres en coordonnées du jeu.
 
 ### Fichiers numériques de jeu
 
-Le répertoire [monde](../../jeu/monde/) est généré. Les octets de `relief.bin` représentent 385 × 385 altitudes flottantes 32 bits petit-boutistes, ligne du nord vers le sud. `sol.bin` est une grille RGBA8 de 2 048 × 2 048 valeurs compressée avec zlib sur les 768 m centraux. Les canaux codent les chemins, les pavés, les ombres de contact et les cultures. `semis.bin` contient des cellules de 32 m. L’en-tête `<hhII` indique la cellule X et Z, l'espèce et l'effectif. Chaque plante occupe cinq flottants de 32 bits, X, Y, Z, angle et taille. Les sous-ensembles restent fixes entre deux chargements. Les arbres utilisent X, Z, rayon, variante, indicateur de verger, altitude. Les talus utilisent X, Z, taille, angle, indicateur de roche, altitude.
+Le répertoire [monde](../../jeu/monde/) est généré. Les octets de `relief.bin` représentent 385 × 385 altitudes flottantes 32 bits petit-boutistes, ligne du nord vers le sud. `sol.bin` est une grille RGBA8 de 2 048 × 2 048 valeurs compressée avec zlib sur les 768 m centraux. Les canaux codent les chemins, les pavés, les ombres de contact et les cultures. `semis.bin` contient des cellules de 32 m. L’en-tête `<hhII` indique la cellule X et Z, l'espèce et l'effectif. Chaque plante occupe cinq flottants de 32 bits, X, Y, Z, angle et taille. Les sous-ensembles restent fixes entre deux chargements. Les arbres utilisent X, Z, rayon, variante, indicateur de verger, altitude. Les talus utilisent X, Z, taille, angle, numéro de modèle de la [table des espèces](../../jeu/rendu/herbier.gd), altitude de pose. `passage.bin` conserve le milieu et les ornières d’une voie sur les 384 m centraux, deux canaux RG8 compressés avec zlib sur la même résolution.
 
 ## Guides étudiés pour ce lot
 
@@ -41,7 +41,7 @@ Le répertoire [monde](../../jeu/monde/) est généré. Les octets de `relief.bi
 
 ## Planches originales
 
-Les six PNG sont des créations assistées par le générateur d'images intégré, en 1 254 × 1 254 (1 536 × 1 024 pour le ciel), utilisées directement comme matière. Aucune capture de l'animé ni ressource d'un jeu commercial ne figure dans ces planches. Les requêtes de fabrication sont conservées ci-dessous. Les images versionnées font foi pour reproduire le rendu.
+Les huit PNG sont des créations assistées par le générateur d'images intégré, en 1 254 × 1 254 (1 536 × 1 024 pour le ciel), utilisées directement comme matière. Aucune capture de l'animé ni ressource d'un jeu commercial ne figure dans ces planches. Les requêtes de fabrication sont conservées ci-dessous. Les images versionnées font foi pour reproduire le rendu.
 
 ### [architecture.png](../../jeu/art/architecture.png)
 
@@ -110,3 +110,52 @@ BOTTOM LEFT QUARTER: medieval herbalist's dark apothecary back cabinet full of c
 BOTTOM RIGHT QUARTER: warm inn bedroom. Olive-green striped bedcover, soft cream linen pillows, oak headboard, wooden shelf above with leatherbound books, tiny framed landscape painting, a bright lit orange oil lamp on a bedside table, forest-green folded curtains on the right, dark exposed timber wall. Empty room.
 No border. No foreground window. All four room textures are side by side, fitted so each is the exact same size. No captions. No text.
 ```
+
+### [ramures.png](../../jeu/art/ramures.png)
+
+```text
+Original premium game foliage texture. Produce an ultra-fine high fidelity transparent cutout atlas of FOUR individual SMALL living green boughs from sunny deciduous trees for a AAA open world RPG. 1:1 square format; four separate squares in a precise borderless 2x2 grid. All four branch clusters are different and each is isolated with clear completely transparent padding all around. Each twig occupies exactly one quarter of the entire image. No labels. Clear gaps of transparency between independent individual leaves, a slender woody stem visible at the base at lower center of each quarter. Many small leaves on delicate twigs, biologically accurate. No background, no trunk, no ground, no tree, no bark plate, no shadows outside the leaves, no white or black backdrop. Sharp leaf edges, clean texture cutout including negative spaces between leaves. High fidelity photographic botanical realism with rich subtle color like an exquisitely painted Japanese animation background, no thick lines or black outlines. Broad range of leaf angles, including a few curled under. Detailed fine leaf veins and serrated edges. Ambient daylight, soft translucent lime in highlights, deep forest greens in shade. Diffuse albedo texture for a real time shader. Each full spray is roughly 1.1 meter across, organic asymmetrical spreading silhouettes.
+TOP LEFT QUARTER: thick horizontal cluster of 110-160 small subtly lobed leaves of a mature oak, leafy fan on spreading twigs, lush vibrant warm yellow green sunlight on the tips and deeper greens within. No acorns.
+TOP RIGHT QUARTER: wider, airier, irregular spreading sideways angular bough with 70-90 scattered translucent green small, pointed beech leaves. A few tendrils extend far beyond the densest part, natural gaps. Darker olive to deep jade leaves with pale spring green edges at the ends. Long twig tips.
+BOTTOM LEFT QUARTER: arcing cluster of 60-80 individual pointed oval apple tree leaves on thin brown twigs fanning up, some bronze, some olive and medium to deep green, NO fruits, branching out high toward the top right. Broad breeze-blown silhouette.
+BOTTOM RIGHT QUARTER: a single spreading delicate and elegant branch of a rural spring fruit tree with a dense scattering of tiny five-petal ivory blossoms among an abundance of small fresh green translucent, faceted leaves. Natural negative spaces. Flowers are TINY white specks with a hint of apricot in centers. No fruit.
+Use ACTUAL ALPHA TRANSPARENCY. No cutoff or crossing from one quadrant to another, no overlap, no grid lines, no typography, no margins beyond narrow clear padding between the four cutouts. No shadows outside the shapes.
+```
+
+### [campagne.png](../../jeu/art/campagne.png)
+
+```text
+Original premium game vegetation texture. Create a 1:1 square texture atlas of FOUR isolated, very high fidelity cutouts of grasses and crops for an AAA open world RPG on a real ALPHA TRANSPARENT background. FOUR COMPLETELY SEPARATE square images on a borderless 2x2 grid. Each of the four plant cutouts is contained in its equal square quadrant and has some clear transparent padding on ALL FOUR sides. Absolutely no visible grid or separation lines, no background. Ultra detailed photographic botanical realism with vibrant, natural color. Isolated matting clean for a 3D shader, no shadows outside the plant silhouette, crisp edges. Front orthographic views, parallel flat ground levels, plant bases are nearly straight and horizontal, each bottom just above the bottom of its quadrant. No soil, no visible floor, no horizon, floating isolated foilage only. Fine negative spaces between leaves. Leaves growing out of their own base, standing plants uncut in their entirety. Balanced diffuse daylight from above, paler luminous tips and darker cool greens near the roots. Foliage and plants only.
+TOP LEFT QUADRANT: low thick airy clump of lush European summer meadow grass, long slender curved and twisted blade shapes of different lengths, varied green and golden tips with wispy flowering tops, some of the long narrow blades bending down. Soft organic asymmetrical silhouette, warm olive, deep leafy dark shadows, hint of yellow, very natural.
+TOP RIGHT QUADRANT: one delicate grouping of small woodland summer flowers on thin long stems, a few vivid red poppies, some small blue cornflowers and a few tiny white daisies, intertwined with delicate grasses, richly green foliage at their base, air between flowers. Each flower is small, about 5% the width of the full group.
+BOTTOM LEFT QUADRANT: a naturally growing dense rectangular stand of about 55 slender stalks of mature ripe golden summer wheat. This patch is a single meter wide. Individual stalks are separate and emerge evenly from a nearly horizontal base of a field across the full width of this quadrant; not a bundle tied in the middle, no soil. The straw stands in soft wind, some seed heads bow slightly. Hundreds of tiny sunlit amber grains, long fine whiskers. Tall upright pale golden wheat ears at different heights, stalks and twisted leaves visible lower down, some small negative spaces between stalks. Warm pale cream tips and golden honey stems. Dense to the base.
+BOTTOM RIGHT QUADRANT: one individual ripe wheat stalk upper half, isolated and very detailed. The silhouette contains a single large full golden ear with detailed scales and fine upward awns in the upper HALF standing vertical, sturdy slender stalk extends straight down to the bottom, two fine graceful arching straw leaves on both sides. Symmetric centered subject.
+Truly ALPHA TRANSPARENT outside and between all four clusters. Every plant fits within its quadrant, no cross-over. No people, no containers, soil, lettering, logos, borders or shadows.
+```
+
+## Matériaux et végétaux partagés
+
+Les [14 jeux de textures](../../sources/horunka/surfaces.json) et les [six groupes de modèles](../../sources/horunka/nature.json) sont des ressources tierces de [Poly Haven sous CC0](https://polyhaven.com/license). Récupération par [l’API du fournisseur](https://polyhaven.com/our-api) avec vérification des empreintes, puis enregistrement des SHA-256 locaux. Les originaux conservés dans le dépôt suffisent à la fabrication hors ligne. Les auteurs ci-dessous ont produit les ressources, sans lien avec les choix de placement ni la géographie de l’œuvre.
+
+- [Rough Wood](https://polyhaven.com/a/rough_wood) par Rob Tuytel
+- [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) par Rob Tuytel
+- [White Plaster 02](https://polyhaven.com/a/white_plaster_02) par Rob Tuytel
+- [Rustic Stone Wall 02](https://polyhaven.com/a/rustic_stone_wall_02) par Amal Kumar
+- [Clay Roof Tiles 03](https://polyhaven.com/a/clay_roof_tiles_03) par Amal Kumar
+- [Roof Slates 02](https://polyhaven.com/a/roof_slates_02) par Rob Tuytel
+- [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) par Rob Tuytel, Dimitrios Savva
+- [Rock Face 03](https://polyhaven.com/a/rock_face_03) par Dario Barresi, Rico Cilliers
+- [Mossy Rock](https://polyhaven.com/a/mossy_rock) par Rob Tuytel
+- [Cobblestone Floor 05](https://polyhaven.com/a/cobblestone_floor_05) par Rob Tuytel
+- [Cobblestone Floor 13](https://polyhaven.com/a/cobblestone_floor_13) par Rob Tuytel
+- [Gravel Ground 01](https://polyhaven.com/a/gravel_ground_01) par Rob Tuytel
+- [Leafy Grass](https://polyhaven.com/a/leafy_grass) par Charlotte Baglioni
+- [Forest Leaves 02](https://polyhaven.com/a/forest_leaves_02) par Rob Tuytel
+- [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) par Kless Gyzen
+- [Fern 02](https://polyhaven.com/a/fern_02) par Rob Tuytel, Rico Cilliers
+- [Periwinkle Plant](https://polyhaven.com/a/periwinkle_plant) par Amal Kumar
+- [Nettle Plant](https://polyhaven.com/a/nettle_plant) par Rob Tuytel, Rico Cilliers
+- [Flower Gazania](https://polyhaven.com/a/flower_gazania) par James Ray Cock, Jenelle van Heerden
+- [Shrub Sorrel 01](https://polyhaven.com/a/shrub_sorrel_01) par Rico Cilliers
+
+Les [matériaux](../../jeu/rendu/matieres.gd) utilisent des tableaux de textures partagés pour la couleur, les normales OpenGL, l’occlusion avec rugosité et la hauteur. La taille des répétitions et le rendu colorimétrique sont des choix d’ambiance. Pour les modèles extérieurs, la scène glTF conserve les maillages et les cartes d’origine. La rotation de base est reprise, le placement de catalogue est remplacé par le placement local. Des versions réduites sont produites à l’import par Godot. Le [banc de comparaison](comparaison.md) décrit le contrôle des ressources et les prises de vue.

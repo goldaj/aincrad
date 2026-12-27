@@ -45,7 +45,7 @@ Pour la carte interactive du premier plateau, retenir **une seule implantation e
 
 ## Atelier réutilisable
 
-Les compétences du dépôt sont [aincrad-cartographie](.agents/skills/aincrad-cartographie/SKILL.md) pour les sources et les modifications 2D et [aincrad-volumes](.agents/skills/aincrad-volumes/SKILL.md) pour les éclatés et le passage aux volumes. Les [commandes](outils/README.md) restent utilisables sans assistant ni dépendance privée. Conserver les ajustements propres à chaque édition près des sources qui les portent. Faire évoluer les outils communs au fil des opérations répétées.
+Les compétences du dépôt sont [aincrad-cartographie](.agents/skills/aincrad-cartographie/SKILL.md) pour les sources et les modifications 2D et [aincrad-volumes](.agents/skills/aincrad-volumes/SKILL.md) pour les éclatés et le passage aux volumes. Pour le jeu, suivre [aincrad-rendu](.agents/skills/aincrad-rendu/SKILL.md) de la fabrication Blender aux mesures et à la livraison Windows et OpenXR. Les [commandes](outils/README.md) restent utilisables sans assistant ni dépendance privée. Conserver les ajustements propres à chaque édition près des sources qui les portent. Faire évoluer les outils communs au fil des opérations répétées.
 
 Commencer par un résultat utilisable et un test ciblé. Documenter les sources, les conventions et la manière de le reproduire. Appliquer [GOLD-R&D](PROJECT_TOOLKIT.md) aux décisions qui dépendent d’une mesure. Ne pas imposer un protocole complet à chaque retouche. Les données de conception, les degrés de confiance documentaire et les essais techniques restent distincts.
 

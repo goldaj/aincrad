@@ -1,179 +1,168 @@
 """Les modèles sont centrés au pied. Un rayon de houppier vaut une unité."""
 
-from math import tau
+import math
 import random
+from arbres import bocage
+from brins import tapis
 
 from maillage import (
     Lot,
-    X,
+    HERBE_FINE,
+    FLEURS_SAUVAGES,
+    EPI,
+    POTAGER,
+    CULTURE,
+    CHENE_VERT,
+    HETRE_VERT,
+    POMMIER,
+    FLORAISON,
+    FOUGERE,
     Y,
-    Z,
     rotation,
     TRONC,
-    FRUIT,
-    PLEIN,
-    BRANCHE,
-    TOUFFE,
-    FEUILLE,
     FLEUR,
     BLANC,
-    BLE,
-    CHAUX,
+    ROC,
+    melange,
 )
-
-TEINTES = ["5b903d", "649434", "629842", "52863a", "599044"]
-SOLEIL = ["daff8f", "eeffb2", "e5ff86", "e9ffad"]
-FRAIS = ["c2db81", "b6df94", "b4de92", "a6d485"]
-ECORCE = "e0c3ad"
 
 
 def lot(nom):
     return Lot("Modele_" + nom, groupe="Pépinière")
 
 
-def arbre(nom, hauteur, rng, mat, fruit=False):
-    m = lot(nom)
-    pied = -Y * 0.068
-    genou = 0.62 * Y + 0.039 * X
-    cime = Y * (hauteur - 0.569) + Z * 0.036
-    m.fut(pied, 0.202 * Y, 0.163, 0.101, ECORCE, TRONC, 9, False, 0.15)
-    m.fut(0.184 * Y, genou, 0.103, 0.091, ECORCE, TRONC, 9, False, 0.13)
-    m.fut(genou - 0.019 * Y, cime, 0.096, 0.035, ECORCE, TRONC, 8, False, 0.134)
-    for i in range(6):
-        u, y, v = rotation(i * tau / 6 + rng.uniform(-0.3, 0.3))
-        m.fut(
-            0.231 * Y + 0.063 * u,
-            u * rng.uniform(0.229, 0.392) - 0.038 * Y,
-            0.071,
-            0.018,
-            ECORCE,
-            TRONC,
-            5,
-            False,
-            0.089,
-        )
-    centres = []
-    for j in range(7):
-        a = j * 2.39
-        u, _, v = rotation(a + rng.uniform(-0.154, 0.154))
-        racine = genou.lerp(cime, 0.18 + j * 0.069)
-        point = u * rng.uniform(0.478, 0.656) + Y * (
-            hauteur - 1.024 + rng.uniform(-0.048, 0.142) + j * 0.048
-        )
-        noeud = racine.lerp(point, 0.607) + v * 0.062 - Y * 0.079
-        m.fut(racine, noeud, 0.064, 0.038, ECORCE, TRONC, 6, False)
-        m.fut(noeud - 0.009 * u, point, 0.039, 0.017, ECORCE, TRONC, 5, False)
-        m.fut(noeud, point + 0.217 * v - 0.098 * Y, 0.025, 0.009, ECORCE, TRONC, 4, False)
-        centres.append((point + 0.046 * Y, rng.uniform(0.369, 0.473)))
-    centres.append((Y * (hauteur - 0.46), 0.561))
-    for j, (p, r) in enumerate(centres):
-        # Cœur dense et rameaux orientés en volume. Les plans restent fixes en stéréo.
-        m.boule(p, (r * 0.863, r * 0.694, r * 0.854), rng.choice(TEINTES), n=6, etages=3, nuance=0.11)
-        for k in range(13):
-            h = rng.uniform(-0.78, 0.836)
-            i, y, z = rotation(k * 2.4 + 0.12 * j)
-            direction = i * (1 - h * h) ** 0.5 + y * h
-            q = p + direction * r * 0.778
-            a = z + Y * rng.uniform(-0.471, 0.471)
-            b = (y - i * h * 0.761 + z * rng.uniform(-0.12, 0.12)).normalized()
-            couleur = rng.choice(SOLEIL if h > -0.15 else FRAIS)
-            m.panneau(
-                q,
-                a * r * rng.uniform(1.46, 1.913),
-                b * r * rng.uniform(1.22, 1.69),
-                couleur,
-                FEUILLE if k % 4 else BRANCHE,
-                0.73,
-            )
-        if fruit and j != 7:
-            for k in range(3):
-                u, y, v = rotation(j * 2.39 + rng.uniform(-0.98, 0.98))
-                q = p + u * r * rng.uniform(0.518, 0.82) - Y * r * rng.uniform(0.58, 0.889)
-                m.fut(q + Y * 0.006, q + Y * 0.113, 0.0034, 0.0057, "583423", n=4, cap=False)
-                m.boule(
-                    q,
-                    (0.027, 0.029, 0.028),
-                    rng.choice(["e93827", "ff6931", "c51f18"]),
-                    FRUIT,
-                    n=5,
-                    etages=3,
-                )
-    m.finir(mat)
-
-
-def distance(mat):
-    m = lot("Bois")
-    m.fut(-Y * 0.091, 1.577 * Y, 0.113, 0.051, "82583f", TRONC, 5, False)
-    for j in range(5):
-        u, _, v = rotation(j * 2.399)
-        p = 0.467 * u + Y * (1.331 + j * 0.162)
-        m.fut(0.763 * Y, p, 0.053, 0.02, "705541", PLEIN, n=3, cap=False)
-        m.boule(p, (0.54, 0.481, 0.523), TEINTES[j], n=4, etages=2)
-        for k in range(4):
-            i, y, z = rotation(k * 1.56 + j)
-            m.panneau(p + 0.385 * i, z * 1.273, (Y - 0.188 * i) * 1.134, SOLEIL[k], FEUILLE, 0.47)
-    m.finir(mat)
-    m = lot("Loin")
-    m.fut(-0.097 * Y, 1.479 * Y, 0.131, 0.053, "725f45", n=3, cap=False)
-    m.boule(1.673 * Y, (0.949, 0.813, 0.965), "629537", n=5, etages=3)
-    m.finir(mat)
-
-
 def prairie(mat, rng):
-    for nom, hauteur, largeur, code, ton in [
-        ("Herbe", 0.388, 0.726, TOUFFE, "c1ff7f"),
-        ("Fleurs", 0.471, 0.565, FLEUR, BLANC),
-        ("Ble", 1.237, 0.798, BLE, "ffe69a"),
-        ("Culture", 0.683, 0.751, BRANCHE, "dbfd8b"),
-    ]:
+    m = lot("Herbe")
+    for j in range(3):
+        u, _, v = rotation(j * 2.094)
+        m.panneau(
+            Y * 0.161 + v * 0.083, u * 0.537, Y * 0.446 + v * 0.174, "c8fa86", HERBE_FINE, 0.056, True
+        )
+    m.finir(mat)
+    m = lot("Fleurs")
+    for j in range(3):
+        u, _, v = rotation(j * 2.236)
+        m.panneau(
+            Y * 0.191 + v * 0.033,
+            u * (0.514 + j * 0.039),
+            Y * (0.487 + 0.048 * j) + v * 0.117,
+            BLANC,
+            FLEURS_SAUVAGES if j != 2 else FLEUR,
+            0.083,
+            True,
+        )
+    m.finir(mat)
+    m = lot("Ble")
+    for j in range(4):
+        u, _, v = rotation(j * 2.399)
+        m.panneau(
+            Y * 0.469 + v * 0.194, u * 1.038, Y * (1.129 + 0.046 * j) + v * 0.214, BLANC, EPI, 0.174, True
+        )
+    for j in range(4):
+        u, _, v = rotation(j * 2.361)
+        point = u * 0.241 + Y * (0.964 + 0.046 * j)
+        m.panneau(point, v * 0.219, Y * 0.49 + u * 0.077, "ffebc1", POTAGER, 0.216)
+    m.finir(mat)
+    # Les nervures suivent les coordonnées de la feuille, y compris au niveau réduit.
+    # Les géométries proches et éloignées ont même rayon et hauteur.
+    for nom, n, nl, nc in (("Culture", 12, 3, 2), ("Rosette", 21, 10, 6)):
         m = lot(nom)
-        for i in range(2 if nom != "Ble" else 3):
-            u, _, v = rotation(i * 1.517)
-            m.panneau(
-                Y * (hauteur * 0.431) + v * 0.029,
-                u * largeur,
-                Y * hauteur + v * 0.083,
-                ton,
-                code,
-                hauteur * 0.19,
-                True,
-            )
-        if nom == "Ble":
-            for j in range(3):
-                u, _, v = rotation(j * 2.32)
-                p = u * 0.273 + Y * rng.uniform(0.791, 1.077)
-                m.face([u * 0.14, u * 0.195, p], "dcad5a")
-                m.boule(p, (0.032, 0.139, 0.032), "f8c667", n=3, etages=2)
+        for i in range(n):
+            f = i / n
+            u, _, v = rotation(i * 2.399 + math.sin(i) * 0.16)
+            r = 0.368 - 0.251 * f
+            h = 0.153 + 0.259 * math.sin(f * 2.39)
+            ton = "a5bc51" if f > 0.81 else "72963d" if f > 0.5 else "497539" if i % 2 else "3e682e"
+            lignes = []
+            for j in range(nl + 1):
+                t = j / nl
+                dt = math.sin(math.pi * t)
+                hauteur = h * t + (0.154 - 0.153 * f) * dt
+                coeur = (r * t + 0.077 * f * dt - 0.054 * f * t**4) * u + Y * (hauteur - 0.017)
+                ligne = []
+                for k in range(nc + 1):
+                    a = 2 * k / nc - 1
+                    largeur = 0.013 + (0.157 - 0.058 * f) * math.sin(t**1.457 * 3.14) ** 0.556
+                    frise = math.sin(35 * t + 11 * f + 2 * a) * 0.012 * abs(a) ** 3
+                    courbe = (0.059 - 0.034 * f) * abs(a) ** 1.39 + frise
+                    point = (
+                        coeur + v * largeur * a + (Y * (1.0 - f) - u * f) * (t * 0.15 + 0.85 * dt) * courbe
+                    )
+                    point += Y * (0.016 * math.sin(5.2 * t + i) * a * t + 0.022 * t * t * math.sin(i))
+                    ligne.append(
+                        (
+                            point,
+                            (0.5 + 0.5 * a, 1.0 - t),
+                            0.042 * t * t,
+                            melange(ton, 0.46 + 0.61 * t + 0.14 * abs(a) + 0.21 * math.cos(i)),
+                        )
+                    )
+                lignes.append(ligne)
+            for j in range(nl):
+                for k in range(nc):
+                    p, uv, w, c = zip(
+                        lignes[j][k], lignes[j][k + 1], lignes[j + 1][k + 1], lignes[j + 1][k]
+                    )
+                    m.face(p, mat=CULTURE, uv=uv, vent=w, tons=c)
         m.finir(mat)
     m = lot("Buisson")
-    for j in range(7):
+    for j in range(12):
         u, y, v = rotation(j * 2.399)
-        p = u * rng.uniform(0.18, 0.64) + Y * 0.312
-        m.boule(p, (0.413, 0.375, 0.427), rng.choice(TEINTES), n=5, etages=3)
-        for k in range(3):
-            a, _, b = rotation(j + k * 2.11)
-            m.panneau(p + a * 0.283, b * 0.917, Y * 0.737 - a * 0.157, rng.choice(SOLEIL), BRANCHE, 0.058)
-    m.finir(mat)
-    m = lot("Rocher")
-    for i in range(4):
-        u, _, v = rotation(i * 2.399)
-        r = 1 / (1 + 0.985 * i)
-        m.boule(
-            u * (1 - r),
-            (r * 0.74, r * 0.687, r * 0.912),
-            rng.choice(["bdbca9", "acaf9d", "ada991"]),
-            CHAUX,
-            6,
-            4,
-            0.21,
+        p = u * rng.uniform(0.21, 0.647) + Y * rng.uniform(0.295, 0.751)
+        m.courbe(
+            [u * 0.109 - 0.061 * Y, u * 0.206 + 0.167 * Y, p], [0.021, 0.013, 0.004], "947252", TRONC, 5
         )
+        for k in range(6):
+            a, _, b = rotation(j + k * 2.399)
+            typ = rng.choice([CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON])
+            m.panneau(p + a * 0.136, b * 0.737, Y * 0.57 + a * 0.623, "daffca", typ, 0.031, True)
+        m.panneau(u * 0.415 + Y * 0.194, v * 0.879, Y * 0.663, "ceff6f", FOUGERE, 0.024, True)
     m.finir(mat)
+    # Granulats libres, tessons et dépôts organiques le long des chemins.
+    for nom, n in (("Galets", 12), ("Humus", 19)):
+        m = lot(nom)
+        for i in range(n):
+            u, _, v = rotation(i * 2.3999)
+            p = u * rng.uniform(0.012, 0.417)
+            if nom == "Galets":
+                r = rng.uniform(0.024, 0.131)
+                m.boule(
+                    p,
+                    (r, r * rng.uniform(0.267, 0.586), r * rng.uniform(0.37, 0.88)),
+                    rng.choice(["a49583", "bdb9ac", "a59579", "9c9587", "7e7565"]),
+                    ROC,
+                    7,
+                    5,
+                    0.24,
+                )
+            else:
+                u, _, v = rotation(rng.uniform(0, math.tau))
+                h = rng.uniform(0.053, 0.133)
+                a = p + Y * rng.uniform(0.005, 0.03)
+                b = a + u * h
+                d = a - u * h * 0.23
+                ligne = [
+                    d,
+                    a + v * h * 0.27 + u * h * 0.232 + Y * 0.006,
+                    b,
+                    a - v * h * 0.28 + u * h * 0.4 + Y * rng.uniform(0.0, 0.017),
+                ]
+                ton = rng.choice(["7a5832", "90833a", "ad733b", "672f1d", "92813b", "b3a94a", "e3bc76"])
+                m.face([ligne[0], ligne[1], ligne[2]], ton)
+                m.face([ligne[0], ligne[2], ligne[3]], melange(ton, 0.72))
+                if i % 5 == 1:
+                    m.courbe(
+                        [p + 0.015 * Y, p + 0.133 * u + 0.013 * Y, p + 0.267 * u + 0.05 * v + 0.016 * Y],
+                        [0.012, 0.011, 0.007],
+                        "765137",
+                        TRONC,
+                        5,
+                    )
+        m.finir(mat)
 
 
 def pepiniere(mat):
     rng = random.Random(2174)
-    arbre("Chene", 2.612, rng, mat)
-    arbre("Hetre", 2.946, rng, mat)
-    arbre("Pommier", 2.337, rng, mat, True)
-    distance(mat)
+    bocage(mat)
+    tapis(mat)
     prairie(mat, rng)

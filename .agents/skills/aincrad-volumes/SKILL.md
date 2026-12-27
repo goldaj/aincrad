@@ -39,3 +39,5 @@ Pour comparer l’implantation d’un quartier au relief général, utiliser [le
 ## Horunka jouable
 
 Commencer par le [guide](../../../docs/horunka/README.md), les [essais sur écran et en stéréo](../../../docs/horunka/essais.md) et les [choix de rendu](../../../docs/horunka/rendu.md). Relever les vues avec F9 et retrouver l’événement `capture` de même nom dans le journal local. Comparer à position et qualité constantes. Conserver intact l’export testé par le joueur. Reconstruire dans un autre dossier selon la [fabrication](../../../docs/horunka/fabrication.md). Utiliser `outils/horunka/livrer.py --existant` pour emballer exactement la version testée. Ne publier ni capture personnelle ni journal brut. Ne pas confondre stéréo simulée et validation au casque.
+
+Pour la création des décors du jeu, les contrôles du rendu et les livraisons PC et VR, continuer avec [aincrad-rendu](../aincrad-rendu/SKILL.md).

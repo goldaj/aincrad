@@ -1,0 +1,20 @@
+---
+name: aincrad-rendu
+description: "Améliorer et tester les décors jouables d’Aincrad dans Blender et Godot, comparer les profils de qualité et livrer la promenade Windows et OpenXR. Pour une implantation ou une simple maquette de l’atlas, utiliser les compétences de cartographie et de volumes."
+---
+
+# Rendu jouable d’Aincrad
+
+Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/README.md). Travailler depuis la racine. Le [guide de jeu](../../../docs/horunka/README.md) indique la version jouable. Identifier le commit, le profil et les fichiers que le joueur a réellement testés.
+
+## Fabriquer
+
+- Partir du [profil d’implantation](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json). Dans Godot, une unité vaut un mètre, X pointe vers l’est, Y vers le haut et Z vers le sud. Les cotes des portes, les positions de référence et les hauteurs de plantation doivent s’accorder avec la diagonale du terrain physique.
+- Pour chaque nouveau type de création, étudier un tutoriel, indiquer ce qui est repris et qualifier les extrapolations dans les [notes de rendu](../../../docs/horunka/rendu.md). Juger l’ambiance par rapport aux références visuelles de l’animé et vérifier les volumes à hauteur d’œil.
+- Reprendre les [étapes de fabrication](../../../docs/horunka/fabrication.md) strictement utiles. Après un changement des données du sol, relancer la construction Blender qui pose les ouvrages sur ce sol. Pour un réglage de matériau, reprendre directement la scène Godot importée. Conserver les sources, les licences et les empreintes des éléments extérieurs. Lancer `python -B outils/horunka/ressources.py` avant de livrer.
+
+## Comparer puis livrer
+
+Utiliser le [banc de comparaison](../../../docs/horunka/comparaison.md) et ses [cadrages](../../../outils/horunka/vues.json). Comparer les mêmes vues dans le même rendu aux deux réglages visés. Inspecter une vue générale, les silhouettes de profil et les raccords vus de près. Rechercher particulièrement les flottements au sol, les textures étirées, les répétitions, les intersections et les sauts de niveau de détail. Vérifier ce que la qualité haute ajoute réellement à l’image. Mesurer séparément la fluidité au réglage de départ sur le matériel disponible.
+
+Suivre les [essais du jeu](../../../docs/horunka/essais.md) sur un nouvel export. Distinguer les résultats de l’éditeur, du jeu Windows, de la stéréo simulée et du casque. Préserver la version du joueur. Employer `livrer.py --existant` sur l’export contrôlé. Garder les captures personnelles et journaux locaux hors du dépôt. Documenter les limites observées et publier seulement les ressources de projet dont la diffusion est prévue.
