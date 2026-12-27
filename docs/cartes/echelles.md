@@ -2,6 +2,8 @@
 
 [Atlas](../../README.md) · [Schémas](README.md) · [Structure commune](../chateau.md) · [Vérifications japonaises](../originaux.md) · [Conflits](../divergences.md)
 
+Les [mesures classées par lieu](cotes.md) rassemblent les valeurs, le passage, les variantes et la portée de chaque chiffre. Télécharger le [tableau des cotes](../../donnees/cotes.csv) pour trier les longueurs converties, en conservant le signe et la source.
+
 **Ordre de lecture.** Les mesures de la série principale SAO priment. Les chiffres de Progressive précisent les emplacements laissés ouverts. Les lignes marquées « traduction » attendent le passage japonais correspondant. Une unité convertie garde la précision du texte initial. Un ouvrage qui indique « environ » ou « plus de » ne donne pas une borne rigide dans les deux sens.
 
 ## Du disque à la rue
@@ -24,10 +26,12 @@
 | [5 · champ de ruines](005.md) | Diamètre de 10 km, terrain naturel d’environ 30 % au plus | [Progressive 4 JP](../sources/progressive-4.md) | Le pourcentage ne donne pas la distribution des îlots naturels. |
 | [6 · plateau et lac](006.md) | Diamètre de 10 km. Traversée de l’eau proche de 1 km | [Progressive 6 JP](../sources/progressive-6.md) | Étoile à cinq branches. Éviter un disque d’eau régulier. |
 | [6 · place de Stachion](006.md) | Côté de 50 m. Dalles de 20 cm groupées par neuf | [Progressive 5 JP](../divergences.md#d87) | 27 groupes donneraient 48,6 m sans joints ni bordure. Le rythme a plus de valeur que l’ajustement au centimètre. |
+| [6 · Galey](../sources/progressive-6.md#trois-coupes-à-galey) | 20 m environ entre le toit et la cour, plus de 30 m au nord vers le sol extérieur, environ 6 m de dénivelé vers la passerelle sur la porte sud | Canon II, traduction anglaise, [D265](../divergences.md#d265) | Trois vues distinctes. Les quelque 80 m entre le mur et la source mesurent une autre direction. |
 | [7 · entre deux villes](007.md) | Environ 5 km, marche de l’ordre d’une heure | [Feuillet de 2023, traduction](../sources/feuillets.md) | Trajet de mémoire à distinguer d’un segment sur le plan. |
 | [7 · Volupta](007.md) | Salle de bains d’une dizaine de mètres de côté au moins, clôture de service d’au moins 3 m, petite pièce en contrebas d’environ 2,5 m de côté | [Progressive 8 JP, §§14–15](../sources/progressive-7-8.md) | Mesures de trois espaces distincts. La zone de lavage ne prend qu’environ la moitié de la salle. |
+| [7 · Harin](../sources/progressive-7-8.md#les-accès-de-harin) | Les pierres émergent d’environ 3 m. Une zone a moins d’un demi-mètre d’eau. Les derniers 100 m de progression précèdent la place. | Rhapsodie I, traductions anglaise et chinoise, [D266](../divergences.md#d266) | Hauteur émergée, profondeur locale et distance parcourue sont indépendantes. |
 | [7 · tour](007.md) | Environ 50 m avant un coude | [Progressive 9 JP, §2](../sources/progressive-9-10.md) | La longueur du couloir jusqu’au fond n’est pas donnée. |
-| [8 · Friben](008.md) | Formation rocheuse d’environ 50 m de haut | [Progressive 10 JP, §11](../sources/progressive-9-10.md) | Le toit plat et la place sont lisibles. Largeur et pente de la voie d’accès inconnues. |
+| [8 · Friben](008.md) | Formation rocheuse d’environ 50 m de haut | [Progressive 10 JP, §11](../sources/progressive-9-10.md) | La traduction du tome 9 distingue le rocher large d’environ 30 m et la place d’environ 20 m de diamètre. Largeur et pente de la voie d’accès inconnues. [D263](../divergences.md#d263) |
 | [8 · terrains habités](008.md) | Premier soubassement légèrement inférieur à 3 m par 3 m. D’autres font moins de 10 cm de haut | [Progressive 10 JP, §11](../sources/progressive-9-10.md) | La première indication porte sur une emprise, la seconde sur un ressaut local. |
 | [22 · ensemble](022.md) | Diamètre d’environ 8 km | SAO 2, T2 §1515 et F2 p. 165, [concordance](../lectures.md) | [9 km de diamètre](../divergences.md#d188) dans un commentaire japonais de Kawahara et [8 km de rayon](../divergences.md#d117) dans la traduction de Sugary Days. Valeurs à conserver séparément. |
 | [22 · salle du bain](../sources/sugary-days.md) | 2 × 4 m environ, baignoire de 2 m de long, volume estimé à 500 L | [Material 1 JP, description du matin](https://booklive.jp/product/index/title_id/20192883/vol_no/001) | Aucun plan ne donne le sens du grand côté. |
@@ -36,7 +40,7 @@
 | [39 · Nolfret](039.md) | Deux niveaux. Bureau de près de 2 m de large dans une pièce d’environ dix tatamis. Rocher de la source d’environ 3 m de haut hors de la ville | [Hopeful Chant, parties 2 et 4](../sources/hopeful-chant.md), traduction | La dimension d’un meuble, la superficie de la pièce et la hauteur d’une roche portent sur trois objets différents. |
 | [40 · Jaileum et ses abords](040.md) | Murs de ville de 20 m ou plus. Dans les ruines, cour d’environ 20 × 30 m, parois dépassant 10 m. Dans la tour, couloir de 6 m de large | [Hopeful Chant, parties 1, 3 et 5](../sources/hopeful-chant.md), traduction | Aucun de ces chiffres ne donne l’emprise de Jaileum. |
 | [48 · forge](048.md) | Deux niveaux, quatre pièces en haut. Une roue arrière. Deux roues à l’autre commerce au nord | [Récit de la forge](../sources/material.md), traduction et [SAO 2 JP](../../etages/048.md) pour le passage des portes | L’axe traverse le mur. Il ne faut pas placer la roue hydraulique à la place de la meule intérieure. |
-| [50 · Algade](050.md) | Portail métallique d’environ 5 m au centre d’une place ronde | SAO 1, [textes fournis](../../etages/050.md) | Le portail ne donne pas le diamètre de la place. |
+| [50 · Algade](050.md) | Portail métallique de 5 m de haut dans T1 et V5, de plus de 5 m dans F1. [D257](../divergences.md#d257) | SAO 1, [textes fournis](../../etages/050.md) | Le portail ne donne pas le diamètre de la place. |
 | [50 · ville basse](050.md) | 2 tables de 4 places et 4 sièges au comptoir | [Algade Showdown](../sources/material.md), traduction | 12 places décrites. Hauteur du comptoir inconnue. |
 
 ## Quelle verticale réserver ?

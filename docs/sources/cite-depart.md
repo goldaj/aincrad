@@ -44,7 +44,7 @@ flowchart TD
   D -->|descente| M["Pied des marches sous le niveau de l’eau"]
   M -->|ouverture à droite| E["Égouts étroits et humides"]
   E --> I["Entrée du donjon sous le palais"]
-  I --> G["Galeries de pierre noire"]
+  I --> G["Galeries de pierre noire · virage à droite"]
   G --> X["Carrefour quelques mètres avant la salle"]
   L["Branche gauche"] --- X --- R["Angle mort à droite"]
   X --> S["Salle carrée protégée · une seule entrée"]
@@ -58,3 +58,11 @@ flowchart TD
 - **À l’approche du fond**, T2 §2346, 2378, 2393–2402, 2465 et F2 p. 253–254 distinguent la galerie, la traversée latérale et la salle. Le bloc du roman et la forme visible dans l’épisode 12 sont comparés en [D60](../divergences.md#d60).
 
 La pente des égouts, la profondeur des fondations, le raccord éventuel entre rivière et douves ainsi que le plan complet des galeries restent inconnus. La position des branches de carrefour vaut pour la direction d’approche racontée.
+
+## Approche de la salle sous le palais
+
+Le [fascicule 107 en japonais](https://booklive.jp/product/index/title_id/20055902/vol_no/107) montre un marqueur sur un fond de carte encore vide. L’observation des sept dixièmes se rapporte à la distance déjà comblée à cet instant. Rien ne dit que les trois dixièmes restants suivent un trajet rectiligne. Le passage sur le carrefour se situe après la page accessible.
+
+Les trois traductions de SAO 2 permettent d’affiner la fin du parcours. Le virage à droite précède une zone éclairée de face. Un peu avant le seuil, une voie latérale traverse le trajet. Le chinois traditionnel indique un angle droit. Au §2400, la version T2 parle d’une provenance à gauche après avoir placé l’angle mort à droite. F2 p. 254 et ZN2F décrivent une entrée dans la voie gauche pour une dizaine de mètres. Cet écart concerne le sens du déplacement. La salle éclairée reste devant le visiteur. [D271](../divergences.md#d271).
+
+La forme carrée du local, la baie unique et le cube central concordent dans T2 §2465, F2 p. 262 et ZN2F. L’[épisode 12](../visuel/12.md) permet de retrouver la courbure des supports, le motif des voûtes et la lumière de la salle sans imposer de dimensions à partir de la perspective.
