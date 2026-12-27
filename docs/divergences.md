@@ -25,7 +25,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D17 · À quel étage se trouve 狼ヶ原 ?](#d17) | 28, 29 | Cartouche japonais lu · écart avec un index |
 | [D18 · Neige permanente ou épisode de Noël ?](#d18) | 35, 49 | État daté |
 | [D19 · La colline des Souvenirs est-elle au nord ?](#d19) | 47 | Traduction · japonais vérifié |
-| [D20 · Lindearth, Lindus, Rindaasu ou Lindarth ?](#d20) | 48 | Transcription · japonais vérifié |
+| [D20 · Lindearth, Lindus, Rindaasu, Lindarth ou Lindas ?](#d20) | 48 | Transcription · japonais vérifié |
 | [D21 · Montagne de l’ouest ou du nord ?](#d21) | 55 | Orientation résolue pour l’animé |
 | [D22 · Plaine stérile ou étage forestier enneigé ?](#d22) | 55 | Changement de point de vue |
 | [D23 · Trois lieux derrière la même intrigue](#d23) | 56, 57, 59 | Chronologie |
@@ -218,6 +218,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D217 · De combien dépassent les rebords des fenêtres de Yofel ?](#d217) | 4 | Unités de deux traductions |
 | [D218 · Le hall rond mène-t-il à une salle de 50 m ?](#d218) | 4 | Profondeur, genre de mesure et deux espaces |
 | [D219 · La salle terminale est-elle rectangulaire ou circulaire ?](#d219) | 74 | Volume du roman et sol visible |
+| [D220 · Un plan en quatre secteurs appartient-il à la Cité du Départ du premier SAO ?](#d220) | 1 | Même nom dans un jeu construit autrement |
+| [D221 · Que numérote la carte nommée « Aincrad inachevé » ?](#d221) | 1, 2, 3 | Secteurs d’une autre version du monde |
+| [D222 · Une allusion au 76ᵉ dans Millennium Twilight donne-t-elle un deuxième plan ?](#d222) | 76 | Renvoi à un autre titre |
 
 ## D01
 
@@ -527,19 +530,19 @@ La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit p
 
 ## D20
 
-### Lindearth, Lindus, Rindaasu ou Lindarth ?
+### Lindearth, Lindus, Rindaasu, Lindarth ou Lindas ?
 
 **Transcription · japonais vérifié** · [48ᵉ](../etages/048.md)
 
 La chronologie du 24 juin 2024 et le jeu donnent リンダース. L’image japonaise de l’épisode 7 le confirme à 00:03 et 15:38. Sa piste anglaise écrit Lindus.<br>
 [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
-T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth. Le projet communautaire Rebirth emploie Lindas pour le trajet du chapitre 7.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Rebirth · SAO 7](https://saomd.wiki/quests/1007)
 
 **Incidence sur la carte**
 
-Indexer un seul quartier sous la graphie japonaise et conserver les quatre formes comme alias. La transcription française à afficher reste à choisir.
+Indexer un seul quartier sous la graphie japonaise et conserver les cinq formes comme alias avec leur source. La transcription française à afficher reste à choisir.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -945,8 +948,8 @@ L’ordre des monuments est visible, la direction de la caméra ne l’est pas. 
 
 **Éclairage variable** · [1ᵉʳ](../etages/001.md)
 
-De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état.<br>
-[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [Re:Aincrad 2 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/002)
+De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état. Deux écrans de Memory Defrag conservent cet aspect à des instants d’usage différent.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [Re:Aincrad 2 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/002) · [Memory Defrag · image 3](https://dengekionline.com/elem/000/001/304/1304368/) · [Memory Defrag · image 15](https://dengekionline.com/elem/000/001/304/1304378/)
 
 À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria. Les torches du récit évoluent de l’orange au jaune en S §1035 et G1 §1011.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
@@ -3990,12 +3993,66 @@ Ces valeurs sont compatibles. Ne pas les moyenner. Elles concernent la profondeu
 T1 §1055, V5 p. 79 et F1 p. 124 donnent à la salle un plan rectangulaire. Dans le passage japonais contrôlé juste après, l’entrée est loin du centre. Le manga montre des dalles rectangulaires. La forme d’une dalle n’établit pas le contour du mur.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 · fascicule 26 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/026) · [Re:Aincrad 7 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/007)
 
-Le plan en plongée de l’épisode 9 à 10:40 montre le contour d’un sol circulaire strié d’anneaux et bordé de feux bleus sur fond jaune. Une image d’Integral Factor reprend ce motif.<br>
-[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [IF · 74ᵉ, pierres bleues et fond réutilisé](https://www.4gamer.net/games/396/G039655/20211013088/)
+Le plan en plongée de l’épisode 9 à 10:40 montre le contour d’un sol circulaire strié d’anneaux et bordé de feux bleus sur fond jaune. Une image d’Integral Factor et le didacticiel de Memory Defrag reprennent ce motif.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [IF · 74ᵉ, pierres bleues et fond réutilisé](https://www.4gamer.net/games/396/G039655/20211013088/) · [Memory Defrag · image 2](https://dengekionline.com/elem/000/001/304/1304367/) · [Memory Defrag · lecture du jeu](https://dengekionline.com/elem/000/001/304/1304360/) · [Memory Defrag · présentation](https://www.4gamer.net/games/347/G034798/20160628009/)
 
 **Incidence sur la carte**
 
 Retenir le rectangle comme lecture provisoire du roman. Le disque est un sol visible dans l’adaptation. L’inscrire dans le rectangle serait un raccord proposé, pas une mesure de la salle. Chercher le contour dans le texte japonais juste avant le fascicule 26.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D220
+
+### Un plan en quatre secteurs appartient-il à la Cité du Départ du premier SAO ?
+
+**Même nom dans un jeu construit autrement** · [1ᵉʳ](../etages/001.md)
+
+Les textes de SAO 1 et 2 placent la ville au sud du premier disque et font parcourir plusieurs quartiers. Le relief et les rues sont relatifs à la place, au palais et aux portes.<br>
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 3.1](sources/dengeki.md#ex31) · [SAO 1 JP · 3.4](sources/dengeki.md#ex34) · [SAO 2 · fascicule 86 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/086) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+Le manuel PS4 de Hollow Realization donne une place de transfert, une rue commerçante, un parc au lac et un belvédère. Le producteur explique que la terre d’Ainground est continue, même si les noms ont été repris.<br>
+[SAO Origin · plan du manuel](https://sao-hr.channel.or.jp/pdf/saohr_ps4manual.pdf#page=11) · [SAO Origin · principe géographique](https://dengekionline.com/elem/000/001/134/1134967/) · [SAO Origin · monde reconstruit](https://blog.ja.playstation.com/2016/05/13/20160513-saohr/) · [Catalogue japonais des jeux](https://sao-game.jp/special_index.php?ms_id=45)
+
+**Incidence sur la carte**
+
+Ne pas utiliser ce dessin pour fixer quatre quartiers au premier SAO ni pour placer un lac dans la ville. Les cinq traits décrivent des liaisons de menu et n’orientent pas les chemins. D150 concerne encore un autre découpage dans Integral Factor.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D221
+
+### Que numérote la carte nommée « Aincrad inachevé » ?
+
+**Secteurs d’une autre version du monde** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md)
+
+Dans les récits du premier SAO, on passe de la première tour à Urbus, puis au plateau de la forêt. Les deux premiers passages supérieurs relient trois disques indépendants.<br>
+[Progressive 1 · Rondo JP](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [Progressive JP 2](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+Un répertoire de joueur de Hollow Realization numérote les portions inachevées de 1 à 3 entre une voie d’accès et une zone profonde. Les trois cartes consultées ont le même en-tête de région. Les chiffres relèvent du classement du guide.<br>
+[SAO Origin · principe géographique](https://dengekionline.com/elem/000/001/134/1134967/) · [Zone nommée Aincrad](https://mudauchi.info/saohr/348) · [Aincrad inachevé · 1](https://mudauchi.info/saohr/351) · [Aincrad inachevé · 2](https://mudauchi.info/saohr/353) · [Aincrad inachevé · 3](https://mudauchi.info/saohr/354) · [Aincrad inachevé · 4](https://mudauchi.info/saohr/355) · [Aincrad inachevé · 5](https://mudauchi.info/saohr/554)
+
+**Incidence sur la carte**
+
+Écarter ces grilles lorsqu’une recherche d’image attribue le chiffre du guide à un étage du premier SAO. La rose graphique au fond des cartes n’est pas un plan de ville.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D222
+
+### Une allusion au 76ᵉ dans Millennium Twilight donne-t-elle un deuxième plan ?
+
+**Renvoi à un autre titre** · [76ᵉ](../etages/076.md)
+
+L’ancienne visite du 76ᵉ est mentionnée dans la rubrique de présentation d’une figure d’Infinity Moment. L’article place le jeu de rencontre à la jonction d’ALO et de Brain Burst.<br>
+[Millennium Twilight · chevauchement](https://blog.ja.playstation.com/2017/01/20/20170120-awvssao/) · [Millennium Twilight · édition anglaise](https://en.bandainamcoent.eu/sword-art-online/accel-world-vs-sword-art-online) · [Catalogue japonais des jeux](https://sao-game.jp/special_index.php?ms_id=45)
+
+Les cartes qui permettent la comparaison appartiennent à Infinity Moment et à Hollow Fragment. Aucun trajet supplémentaire du 76ᵉ n’apparaît dans la mention rétrospective.<br>
+[IM · Arc Sophia](https://dengekionline.com/elem/000/000/636/636782/) · [IM · quartiers](https://dengekionline.com/elem/000/000/636/636784/) · [Guide HF · 76](https://hf.saokouryaku.com/kouryaku/kaisou/76sou.php)
+
+**Incidence sur la carte**
+
+Conserver la référence au numéro avec le nom du premier jeu. La réapparition d’un lieu dans une biographie ne prouve pas sa réutilisation comme terrain parcourable.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

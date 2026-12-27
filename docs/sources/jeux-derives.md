@@ -1,0 +1,89 @@
+# Repérer Aincrad dans les autres jeux de la série
+
+[Catalogue des jeux](jeux.md) · [Guide des mondes](../mondes.md) · [Sources](../../donnees/sources.csv) · [Catalogue japonais de Bandai Namco](https://sao-game.jp/special_index.php?ms_id=45)
+
+Le nom d’un lieu peut désigner une zone jouable, un souvenir, un écran de sélection ou le décor d’un autre jeu. Ce dossier explique quelle lecture est possible à partir de chaque document consulté. Aucune de ces versions ne fait monter les notes des plateaux du premier SAO.
+
+## Deux Cités du Départ
+
+Dans le [premier SAO](cite-depart.md), le texte localise une ville au sud du 1ᵉʳ plateau, avec plusieurs quartiers et des points de repère comme le palais. Le [texte de présentation de Hollow Realization](https://blog.ja.playstation.com/2016/05/13/20160513-saohr/) parle aussi d’une reconstruction d’Aincrad. Le [producteur dans Dengeki](https://dengekionline.com/elem/000/001/134/1134967/) explique le point essentiel pour la carte. Ainground, dans Sword Art: Origin, constitue une terre continue. Il possède une ville de départ et des prairies, tout en abandonnant la superposition des plateaux.
+
+La [page 11 du manuel japonais de la PS4](https://sao-hr.channel.or.jp/pdf/saohr_ps4manual.pdf#page=11) montre ce que relie le sélecteur. Le dessin ci-dessous réorganise les cinq traits visibles pour isoler les deux lieux dont le schéma ne montre pas de connexion directe.
+
+```mermaid
+flowchart LR
+   M["Rue commerçante"] --- P["Parc au bord du lac"]
+   M --- T["Place du portail de transfert"]
+   P --- T
+   M --- V["Belvédère"]
+   P --- V
+```
+
+**Portée du dessin** — On peut changer de secteur par le menu. L’image ne mesure ni les rues ni le lac. Le haut de la page ne désigne pas le nord. La vue inférieure ajoute un tableau devant des arcades et un pavage concentrique. [D220](../divergences.md#d220) isole cette ville de la Cité du Départ et du partage en plusieurs écrans d’Integral Factor.
+
+### Une région du même jeu porte aussi le nom アインクラッド
+
+Le [guide de Mudauchi](https://mudauchi.info/saohr/348) montre les plans de quatre zones, puis renvoie à une fiche de fin. Les lignes concentriques et radiales du fond traversent aussi les vides. Les couloirs jouables sont les figures gris clair. Leur lecture diffère profondément de celle d’une carte des plateaux.
+
+| Page du guide | Ce qui permet d’identifier la feuille |
+|---|---|
+| [Voie inachevée](https://mudauchi.info/saohr/351) | Une grande croix, une tige venant d’un point de transfert, deux bras courts et un coude au-delà du trait pointillé. |
+| [Section 1](https://mudauchi.info/saohr/353) | Arrivée en bas à gauche. Plusieurs branches se rejoignent dans le haut autour d’un petit circuit. Une autre limite en pointillé est placée à gauche. |
+| [Section 2](https://mudauchi.info/saohr/354) | Point d’arrivée en bas à droite, petites boucles en bas et à gauche, circuit plus large près de la sortie haute. |
+| [Section 3](https://mudauchi.info/saohr/355) | Une branche traverse la partie moyenne du dessin. Deux grands ensembles se rejoignent par le haut et par le milieu. Le point d’arrivée se lit à gauche. |
+| [Secteur profond](https://mudauchi.info/saohr/554) | Notice de fin, traitée à part. Elle n’apporte pas un cinquième tracé comparable aux quatre précédents. |
+
+Les cartes des sections ont le même en-tête 未完層部. L’auteur du guide les distingue par leur numéro dans cette région. Une recherche « Aincrad 3 » peut donc ramener le mauvais milieu. [D221](../divergences.md#d221)
+
+## End World et Code Register
+
+**End World** — Le [communiqué japonais et ses treize images](https://www.4gamer.net/games/181/G018100/20130301029/) permettent d’identifier l’interface de GREE. La figure 001 montre la silhouette du château à l’arrière-plan. La figure 003, intitulée 階層選択, donne un numéro explicite pour une bande de prairie. La figure 005 montre une autre prairie sans preuve qu’il s’agisse du même endroit. On ne peut pas mesurer le disque d’après le dessin de fond ni placer la ville en utilisant ces deux vues.
+
+**Code Register** — Le [communiqué](https://www.4gamer.net/games/268/G026888/20140908021/) donne trois terrains de jeu. Les [images 001 à 003](https://www.4gamer.net/games/268/G026888/screenshot.html) ne rattachent pas à un plateau la plaine ocre aux rochers dressés. Dans les relevés japonais de la partie SAO, le [premier chapitre](https://w.atwiki.jp/coderegister/pages/36.html) donne les indications de prairie et de plaine, puis Horunka et la forêt. Le [deuxième](https://w.atwiki.jp/coderegister/pages/37.html) indique la direction de Tolbana, puis deux parties du labyrinthe du 1ᵉʳ. C’est une séparation en étapes. La hauteur du donjon reste à établir par les romans. Les tableaux [3](https://w.atwiki.jp/coderegister/pages/38.html) et [4](https://w.atwiki.jp/coderegister/pages/39.html) consultés donnent des numéros de sections sans noms de lieux assez précis. La colonne ALO commence aussi par un chapitre 1.
+
+## Memory Defrag
+
+Le [communiqué avec neuf images](https://www.4gamer.net/games/347/G034798/20160628009/) annonce une reprise du récit et de la série télévisée. Le [compte rendu japonais illustré](https://dengekionline.com/elem/000/001/304/1304360/) permet de distinguer des écrans d’accueil, des phases latérales et des plans repris pour les dialogues. Les dix-sept images de l’article ont été vues. L’ordre de placement diffère du numéro dans le nom des fichiers.
+
+| Image individuelle | Observation | Limite de transposition |
+|---|---|---|
+| [Accueil, 01](https://dengekionline.com/elem/000/001/304/1304366/) | Arcades pâles, appareil chaud sous les pieds et fût très sombre au premier plan | Aucun cartouche de ville |
+| [Didacticiel, 02](https://dengekionline.com/elem/000/001/304/1304367/) et [communiqué, 005](https://www.4gamer.net/games/347/G034798/20160628009/) | Sol en disques concentriques, récipient haut évasé, fond ambré | Comparer la [plongée de l’épisode 9](../visuel/09.md#la-plongée-de-1040) au 74ᵉ. Ni les dimensions ni la base des murs ne se voient ici |
+| [Salle, 03](https://dengekionline.com/elem/000/001/304/1304368/) et [composition du groupe, 13](https://dengekionline.com/elem/000/001/304/1304378/) | Supports mauves et panneaux lumineux irréguliers | Rapprochement avec le [1ᵉʳ](../visuel/02.md). Un fond de menu n’indique aucune autre salle |
+| [Montagne, 15](https://dengekionline.com/elem/000/001/304/1304380/) | Corniche bleue, festons de glace et neige sur la paroi | La légende de la rédaction renvoie directement à l’épisode 7. Le cartouche de [06:45](../visuel/07.md) fournit le côté ouest du 55ᵉ |
+
+### Titres de lieux dans le relevé de Rebirth
+
+La [page japonaise du premier chapitre](https://w.atwiki.jp/sao_md/pages/15.html) mentionne Horunka. La [suivante](https://w.atwiki.jp/sao_md/pages/16.html) donne Tolbana et la direction du labyrinthe. La table ci-dessous confronte le découpage à un autre projet, la base communautaire anglophone Rebirth. Ses quatorze pages ont livré **104 intitulés de séquences** à examiner. Ce nombre inclut les scènes sans lieu, les retours sur un même terrain et les répétitions. La base n’est pas un relevé certifié de toutes les éditions de l’application.
+
+| Chapitre | Repères utiles | Limite |
+|---|---|---|
+| [1](https://saomd.wiki/quests/1001) et [2](https://saomd.wiki/quests/1002) | Horunka, Tolbana, réunion du 1ᵉʳ et labyrinthe | Ne place pas chaque ville au bout d’une seule route |
+| [3](https://saomd.wiki/quests/1003) | Forêt du 20ᵉ, plaine du 28ᵉ et donjon du 27ᵉ | L’ordre de consultation n’est pas un sens de montée dans le château |
+| [4](https://saomd.wiki/quests/1004) | Forêt labyrinthique du 35ᵉ puis colline au 47ᵉ | Trois séquences de déplacement concernent la même colline |
+| [5](https://saomd.wiki/quests/1005) et [6](https://saomd.wiki/quests/1006) | Réunion au 56ᵉ, Algade au 50ᵉ, Martin au 57ᵉ, tombe au 19ᵉ | Martin est l’alias de マーテン dans cette table. Le [cartouche](../visuel/05.md) reste prioritaire |
+| [7](https://saomd.wiki/quests/1007) | Lindas au 48ᵉ puis montagne de l’ouest et chemin de glace au 55ᵉ | [D20](../divergences.md#d20) et [D21](../divergences.md#d21) séparent transcription et orientation |
+| [8](https://saomd.wiki/quests/1008) et [9](https://saomd.wiki/quests/1009) | Donjon au 74ᵉ, Selmburg au 61ᵉ, retour à Kamdet et secteur de repos | Aucun nombre d’îles ou d’étages intérieurs |
+| [10](https://saomd.wiki/quests/1010) | Voie rocheuse au 55ᵉ | Le chemin et la montagne glacée peuvent occuper deux secteurs différents |
+| [11](https://saomd.wiki/quests/1011) et [12](https://saomd.wiki/quests/1012) | Chalet et forêt profonde au 22ᵉ, retour au 1ᵉʳ puis souterrain du palais | Deux étapes ne donnent pas la profondeur de la descente |
+| [13](https://saomd.wiki/quests/1013) et [14](https://saomd.wiki/quests/1014) | Grandzam au 55ᵉ et labyrinthe du 75ᵉ. Pas de nouveau plateau chiffré dans les trois derniers intitulés | Ne situe aucune route vers le 76ᵉ |
+
+## Voir le château depuis un autre monde
+
+| Jeu et document lu | Lecture géographique | Erreur à éviter |
+|---|---|---|
+| [Lost Song](https://blog.ja.playstation.com/?p=7829) | La ville de ライン sert de départ vers les îles de Svart Alfheim. Prairies, moulins et ouvrages élevés composent une des vues de ヴォークリンデ. | Ces îles appartiennent à ALO. Une tour au loin et un portail proche ne suffisent pas à reconnaître un plateau d’Aincrad. |
+| [Accel World vs. Sword Art Online](https://blog.ja.playstation.com/2017/01/20/20170120-awvssao/) et [présentation anglaise](https://en.bandainamcoent.eu/sword-art-online/accel-world-vs-sword-art-online) | Le rapprochement de deux univers intervient dans ALO et Brain Burst. L’article revient sur une rencontre au 76ᵉ dans Infinity Moment. | [D222](../divergences.md#d222) distingue la référence rétrospective du parcours présent. |
+| [Fatal Bullet](https://blog.ja.playstation.com/2018/02/08/20180208-saofb/) | L’article nomme explicitement Gun Gale Online pour les terrains et les donjons. | Ne pas transposer une friche dans le château sur la seule foi de la marque SAO. |
+| [Alicization Lycoris](https://blog.ja.playstation.com/2020/01/14/20200114-saoal/) et [Last Recollection](https://blog.ja.playstation.com/2023/10/05/20231005-saolr/) | La première présentation distingue une bifurcation du récit. La seconde précise la séparation de la zone humaine et du territoire obscur de l’Underworld. | Ni les plaines, ni la porte entre ces régions, ni leurs cartes ne sont placées dans le premier SAO. |
+| [Deep Explorer](https://bandainamco-am.co.jp/am/vg/saoac/) | Le cadre nommé Unknown réunit des ressources de SAO, ALO et GGO. Le même texte est repris dans [Famitsu](https://www.famitsu.com/news/201811/21167976.html) et [Inside](https://www.inside-games.jp/article/2018/11/21/118848.html). | Deux reprises d’une annonce ne forment pas deux observations indépendantes. La présence d’un décor venu de SAO ne suffit pas à le situer. |
+| [Fractured Daydream](https://fd.sao-game.jp/) | Galaxia permet de restituer un passé simulé. Le [témoignage de monotane](https://note.com/monotane/n/n6dbb1699e4d7) identifie le château au-dessus d’une forêt et propose de reconnaître Arun et l’Arbre-Monde à l’horizon. | Le témoignage est secondaire. Depuis la forêt, la vue vers le château se lit comme une vue extérieure, sans localisation à l’intérieur. |
+| [Variant Showdown](fictions.md) | La reconstitution d’un chalet s’inscrit dans Cross Edge. | Le récit web ne remplace pas le chalet du 22ᵉ décrit dans le premier SAO. |
+
+## Unleash Blading et le nom employé comme style d’escrime
+
+Le [portail officiel](https://sao-game.jp/special_index.php?ms_id=193) donne accès à dix parties de l’arc 黒皇帝. Le texte japonais a été parcouru pour les noms de lieux, les mentions du château et les niveaux. Le repérage s’est fait dans le récit en ligne et non à partir du seul titre du jeu. Les pages [1](https://sao-game.jp/special_index.php?ms_id=193&html=scenario01.html), [2](https://sao-game.jp/special_index.php?ms_id=193&html=scenario02.html), [3](https://sao-game.jp/special_index.php?ms_id=193&html=scenario03.html), [4](https://sao-game.jp/special_index.php?ms_id=193&html=scenario04.html), [5](https://sao-game.jp/special_index.php?ms_id=193&html=scenario05.html), [6](https://sao-game.jp/special_index.php?ms_id=193&html=scenario06.html), [7](https://sao-game.jp/special_index.php?ms_id=193&html=scenario07.html), [8](https://sao-game.jp/special_index.php?ms_id=193&html=scenario08.html) et [9](https://sao-game.jp/special_index.php?ms_id=193&html=scenario09.html) ne donnent pas d’occurrence littérale du nom アインクラッド dans le texte recueilli. Elles évoquent notamment le territoire humain et la cathédrale.
+
+Les deux mentions dans la [partie 10](https://sao-game.jp/special_index.php?ms_id=193&html=scenario10.html) appartiennent à la désignation d’une école d’escrime. Les niveaux moyen et supérieur cités dans le passage sont ceux du bâtiment. Ce contrôle évite de placer la cathédrale dans un donjon de l’ancien château. Une [annonce de la période Alicization Blading](https://dengekionline.com/articles/15300/) qui mentionne l’arc d’Aincrad renseigne pour sa part une apparition, sans fournir de carte.
+
+**Limites de la recherche** — Ces contrôles ne couvrent pas tous les événements temporaires, dialogues, extensions, éditions régionales ni variantes retirées. Les rééditions, présentations et écrans servent à distinguer les mondes. Une occurrence ultérieure accompagnée d’un véritable environnement identifiable resterait à documenter séparément.
