@@ -37,4 +37,6 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 
 Conserver même pour simple référence les versions écartées et les documents non retenus, avec contexte et niveau de consultation. La priorité règle l’usage des données sur le plan, jamais leur conservation documentaire.
 
-La carte V1 de la séance parallèle est un test personnel. La laisser à part. Elle ne sert ni de source ni de mesure des connaissances ou de l’avancement.
+La carte V1 de la séance parallèle est un test personnel. La demande du 27 décembre 2026 lance sa mise à jour sous forme d’une nouvelle édition consultable. Conserver la V1 comme état antérieur. Aucune carte produite par le projet ne sert de source sur l’œuvre ou de mesure de la connaissance documentaire.
+
+Sur le premier plateau, interpréter librement les zones inconnues en respectant les faits et en recherchant la qualité des décors de l’animé. Sur la carte interactive, distinguer explicitement les œuvres officielles, les apports de fans et les inventions du projet. Qualifier séparément la position et l’aspect lorsque leurs sources diffèrent. Voir le [journal de la carte](docs/journal/README.md#carte-interactive-du-premier-plateau-27-décembre-2026).
