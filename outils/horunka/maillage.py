@@ -13,6 +13,8 @@ AXES = (X, Y, Z)
 # UV1 en répétitions, UV2.x type de surface, UV2.y prise au vent.
 PLEIN, TUILE, BOIS, CHAUX, BLOC, TRONC, VITRE, LAMPE, ARDOISE, LAITON, FRUIT = range(11)
 FEUILLE, BRANCHE, TOUFFE, FLEUR, BLE = range(11, 16)
+LIERRE, GLYCINE, LUPIN, FOUGERE = range(16, 20)
+GRÈS, ÉTOFFE, GRAVURE, CUIVRE, TERRE, ÉMAIL, FEU = range(20, 27)
 TAILLE = {
     TUILE: (2.9, 2.45),
     BOIS: (2.8, 1.35),
@@ -20,6 +22,9 @@ TAILLE = {
     BLOC: (3.4, 2.05),
     TRONC: (2.9, 4.5),
     ARDOISE: (2.9, 2.45),
+    GRÈS: (2.7, 2.7),
+    ÉTOFFE: (1.3, 1.3),
+    GRAVURE: (1.87, 0.62),
 }
 NOMS = [
     "Couleur",
@@ -38,6 +43,17 @@ NOMS = [
     "Graminées",
     "Marguerites",
     "Blé",
+    "Lierre",
+    "Glycine",
+    "Lupins",
+    "Fougère",
+    "Grès",
+    "Toile",
+    "Bois incisé",
+    "Cuivre",
+    "Argile",
+    "Émail",
+    "Braise",
 ]
 BLANC = "ffffff"
 COLLISIONS = []
@@ -76,6 +92,8 @@ class Lot:
     def __init__(self, nom, centre=(0, 0, 0), angle=0, groupe="Village"):
         self.nom, self.centre, self.angle, self.groupe = nom, V(centre), angle, groupe
         self.sommets, self.faces, self.types, self.uv, self.uv2, self.col = [], [], [], [], [], []
+        self.decal = (0, 0)
+        self.vitrine = 3
 
     def face(self, points, teinte=BLANC, mat=PLEIN, uv=None, vent=0.0, tons=None):
         p = [V(q) for q in points]
@@ -83,13 +101,31 @@ class Lot:
         self.sommets.extend(bvec(q) for q in p)
         self.faces.append(tuple(range(debut, debut + n)))
         self.types.append(mat)
+        if mat == VITRE:
+            # La vitrine est projetée derrière le plan du verre. Le repère d'une
+            # baie continue de l'appui au sommet, indépendamment des petits bois.
+            face = (p[1] - p[0]).cross(p[-1] - p[0]).normalized()
+            u = Y.cross(face).normalized()
+            xs, ys = [q.dot(u) for q in p], [q.y for q in p]
+            w, h = max(xs) - min(xs), max(ys) - min(ys)
+            vent = 5.0
+            if w > 0.547 and h > 0.61:
+                if uv is None:
+                    uv = [((x - min(xs)) / w, (max(ys) - y) / h) for x, y in zip(xs, ys)]
+                piece = self.vitrine if min(ys) < 3.01 else 3
+                lieu = (sum(xs) / n) * 0.777 + sum(ys) / n
+                vent = float(piece) + (math.floor(lieu * 7.0) % 8) * 0.0625
         if uv is None:
             i = (p[1] - p[0]).normalized()
             k = i.cross(p[-1] - p[0]).normalized()
             j = k.cross(i)
             w, d = TAILLE.get(mat, (1.0, 1.0))
             uv = [((a - p[0]).dot(i) / w, -(a - p[0]).dot(j) / d) for a in p]
-        self.uv.extend((u, 1.0 - v) for u, v in uv)
+        if mat in (BOIS, GRAVURE, CHAUX, GRÈS, TRONC):
+            x0, y0 = self.decal
+            self.uv.extend((u + x0, 1.0 - v - y0) for u, v in uv)
+        else:
+            self.uv.extend((u, 1.0 - v) for u, v in uv)
         self.uv2.extend((mat, 1.0 - v) for v in vent) if isinstance(
             vent, (list, tuple)
         ) else self.uv2.extend([(mat, 1.0 - vent)] * n)
@@ -100,8 +136,14 @@ class Lot:
 
     def bloc(self, p, taille, ton, mat=PLEIN, axes=AXES, dessous=True):
         """Les planches ont leur fil dans la direction la plus longue."""
-        a, b, c = (i * s * 0.5 for i, s in zip(axes, taille))
         p = V(p)
+        self.decal = ((0.41 * p.x + 0.15 * p.z) % 1, (0.219 * p.y + 0.281 * p.z) % 1)
+        if mat in (BOIS, GRAVURE) and min(taille) >= 0.108 and max(taille) > 0.492:
+            # Huit pans le long du fil. Les reflets restent visibles à hauteur d'œil.
+            k = max(range(3), key=lambda j: taille[j])
+            self.taille_douce(p, taille, ton, mat, axes, k, min(0.024, min(taille) * 0.127))
+            return
+        a, b, c = (i * s * 0.5 for i, s in zip(axes, taille))
         for u, v, t in ((a, b, c), (c, b, -a), (c, a, b)):
             if mat in (BOIS, TRONC) and ((u.length < v.length) == (mat == BOIS)):
                 u, v = v, -u
@@ -111,6 +153,71 @@ class Lot:
                 q = p + signe * t
                 x = u * signe
                 self.face([q - x - v, q + x - v, q + x + v, q - x + v], ton, mat)
+
+    def taille_douce(self, p, taille, ton, mat=BOIS, axes=AXES, k=1, coupe=0.026):
+        """Biseau dans la section d'une poutre. Axe k dans la longueur."""
+        a, b = (k + 1) % 3, (k + 2) % 3
+        u, v, t = axes[a], axes[b], axes[k]
+        g, h, r = taille[a] * 0.5, taille[b] * 0.5, taille[k] * 0.5
+        d = min(coupe, g * 0.69, h * 0.69)
+        anneau = [
+            V(p) + x * u + y * v
+            for x, y in (
+                (g - d, h),
+                (-g + d, h),
+                (-g, h - d),
+                (-g, -h + d),
+                (-g + d, -h),
+                (g - d, -h),
+                (g, -h + d),
+                (g, h - d),
+            )
+        ]
+        bas, haut = [[q + t * (r * s) for q in anneau] for s in (-1, 1)]
+        for i in range(8):
+            j = (i + 1) % 8
+            self.face([haut[i], bas[i], bas[j], haut[j]], melange(ton, 1.115) if i % 2 else ton, mat)
+        self.face(haut, ton, mat)
+        self.face(bas[::-1], ton, mat)
+
+    def courbe(self, points, rayons, ton, mat=BOIS, n=7, cap=True, vent=0.0):
+        """Anneaux continus transportés le long d'une fibre ou d'une branche."""
+        pts = [V(q) for q in points]
+        if isinstance(rayons, (int, float)):
+            rayons = [rayons] * len(pts)
+        arcs = [(cos(tau * i / n), sin(tau * i / n)) for i in range(n)]
+        j = axial(pts[1] - pts[0])[1]
+        ordonnée = 0.0
+        avant = []
+        for h, p in enumerate(pts):
+            axe = (pts[min(h + 1, len(pts) - 1)] - pts[max(0, h - 1)]).normalized()
+            k = axe.cross(j).normalized()
+            j = k.cross(axe)
+            cercle = [p + (u * j + v * k) * rayons[h] for u, v in arcs]
+            if h:
+                pas = (p - pts[h - 1]).length
+                for a in range(n):
+                    b = (a + 1) % n
+                    uv = [
+                        (a / n, ordonnée),
+                        ((a + 1) / n, ordonnée),
+                        ((a + 1) / n, ordonnée - pas),
+                        (a / n, ordonnée - pas),
+                    ]
+                    poids = vent / (len(pts) - 1)
+                    self.face(
+                        [avant[a], avant[b], cercle[b], cercle[a]],
+                        ton,
+                        mat,
+                        uv,
+                        [(h - 1) * poids, (h - 1) * poids, h * poids, h * poids],
+                    )
+                ordonnée -= pas
+            elif cap:
+                self.face(cercle[::-1], ton, mat)
+            avant = cercle
+        if cap:
+            self.face(cercle, ton, mat, vent=vent)
 
     def poutre(self, a, b, ep, ton, mat=BOIS, largeur=None):
         a, b = V(a), V(b)
@@ -127,15 +234,15 @@ class Lot:
         w, h = TAILLE.get(mat, (1.0, 1.0))
         pas, hy = (r0 + r1) * math.pi / n / w, d.length / h
         for i in range(n):
-            l = (i + 1) % n
+            suivant = (i + 1) % n
             uv = [(i * pas, hy), ((i + 1) * pas, hy), ((i + 1) * pas, 0), (i * pas, 0)]
             if mat == BOIS:
                 uv = [(v, u) for u, v in uv]
             couleur = melange(ton, 1 + nuance * cos(i * 83)) if nuance else ton
             if r1 <= 1e-5:
-                self.face((bas[i], bas[l], haut[l]), couleur, mat, uv[:3])
+                self.face((bas[i], bas[suivant], haut[suivant]), couleur, mat, uv[:3])
             else:
-                self.face((bas[i], bas[l], haut[l], haut[i]), couleur, mat, uv)
+                self.face((bas[i], bas[suivant], haut[suivant], haut[i]), couleur, mat, uv)
         if cap:
             self.face(list(reversed(bas)), ton, mat)
             if r1 > 1e-5:
@@ -153,14 +260,14 @@ class Lot:
                 p + V((rx * a * cos(tau * i / n), ry * cos(h), rz * a * sin(tau * i / n))) for i in range(n)
             ]
             for i in range(n):
-                l = (i + 1) % n
+                suivant = (i + 1) % n
                 couleur = melange(ton, 1 + nuance * sin(i * 701 + j * 49) + 0.21 * cos(h))
                 if j == 1:
-                    self.face([nord, cercle[l], cercle[i]], couleur, mat)
+                    self.face([nord, cercle[suivant], cercle[i]], couleur, mat)
                 else:
-                    self.face([precedent[i], precedent[l], cercle[l], cercle[i]], couleur, mat)
+                    self.face([precedent[i], precedent[suivant], cercle[suivant], cercle[i]], couleur, mat)
                 if j == etages - 1:
-                    self.face([cercle[i], cercle[l], sud], melange(couleur, 0.73), mat)
+                    self.face([cercle[i], cercle[suivant], sud], melange(couleur, 0.73), mat)
             precedent = cercle
 
     def panneau(self, p, a, b, ton, mat, vent=0.0, flexible=False):

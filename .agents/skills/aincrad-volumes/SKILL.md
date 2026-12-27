@@ -35,3 +35,7 @@ Dans le dossier de fabrication, `npm run atelier` renouvelle les deux études de
 Exécuter les tests ciblés de géométrie et les [essais hors ligne](../../../outils/README.md). Rejouer au moins une construction à partir de ses sources. Accompagner un livrable d’un point d’entrée, de ses unités et limites et de la commande de régénération. Déclarer explicitement si les collisions, les performances ou le confort VR n’ont pas été testés. Pour un arbitrage métrique, suivre [la méthode retenue](../../../PROJECT_TOOLKIT.md).
 
 Pour comparer l’implantation d’un quartier au relief général, utiliser [le terrain de l’édition](../../../outils/README.md#réutiliser-le-terrain-du-plateau). Revenir à 1:1 pour juger les proportions. Le tirage des toits sur le sol n’est pas un obstacle de collision.
+
+## Horunka jouable
+
+Commencer par le [guide](../../../docs/horunka/README.md), les [essais sur écran et en stéréo](../../../docs/horunka/essais.md) et les [choix de rendu](../../../docs/horunka/rendu.md). Relever les vues avec F9 et retrouver l’événement `capture` de même nom dans le journal local. Comparer à position et qualité constantes. Conserver intact l’export testé par le joueur. Reconstruire dans un autre dossier selon la [fabrication](../../../docs/horunka/fabrication.md). Utiliser `outils/horunka/livrer.py --existant` pour emballer exactement la version testée. Ne publier ni capture personnelle ni journal brut. Ne pas confondre stéréo simulée et validation au casque.

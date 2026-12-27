@@ -24,6 +24,7 @@ from maillage import (
     BLANC,
     BLE,
 )
+from echoppes import ardoise, forge, petit_dejeuner
 from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND, lampe
 
 
@@ -224,6 +225,9 @@ def rue(profil, mat):
         if type_ == "restaurant":
             table(m, p(6.056, 2.178), 0.047, True)
             table(m, p(-5.747, 1.975), -0.12)
+            petit_dejeuner(m, p(-5.747, 1.975) + Y * 0.856, -0.12)
+            petit_dejeuner(m, p(6.056, 2.178) + Y * 0.856, 0.047)
+            ardoise(m, p(2.897, 2.382), -0.321, "254343", "cafe")
             tonneau(m, p(3.127, 0.729))
             corbeille(m, p(-3.251, 0.646), 1.214)
         if type_ == "auberge":
@@ -246,6 +250,7 @@ def rue(profil, mat):
                         CHEVRON,
                     )
         if type_ == "armes":
+            forge(m, flanc)
             tonneau(m, p(-3.72, 0.694))
             tonneau(m, p(-4.615, 0.712), 0.847)
         if type_ == "objets":

@@ -25,8 +25,8 @@ blender -b -t 2 -noaudio --factory-startup --python-exit-code 1 --python outils/
 ```
 
 1. [preparer.py](../../outils/horunka/preparer.py) vérifie les dix empreintes contre l’étude publiée. Il réutilise le lecteur de plateau et les courbes des [voies](../../outils/atelier/voies.py). Les largeurs sont multipliées par 1,16 comme sur le plan. Le pas est de 10 m. Une zone carrée de 3 840 m de côté couvre le lointain. Le sol de marche a un rayon de 300 m. Le sol du village reprend la surface de l’atlas.
-2. [blender.py](../../outils/horunka/blender.py) assemble [maisons](../../outils/horunka/maisons.py), [mobilier et enclos](../../outils/horunka/place.py), [végétaux](../../outils/horunka/vegetation.py). [Horunka.blend](../../sources/horunka/Horunka.blend) contient les trois images empaquetées et les matériaux d'édition. Utiliser l'aperçu des matériaux pour les lire. La collection Pépinière réunit les prototypes centrés à l’origine. La masquer pour inspecter les bâtiments. Le semis du paysage est effectué dans le moteur.
-3. [hameau.glb](../../jeu/art/hameau.glb) regroupe les faces en deux familles, opaques ou découpées. `Tissu` conserve les coordonnées répétées, `Surface` l’indice de matériau et la prise au vent, `Patine` la teinte linéaire. Les matériaux définitifs sont appliqués par le jeu. [obstacles.json](../../jeu/monde/obstacles.json) décrit les boîtes orientées et cylindres en coordonnées du jeu.
+2. [blender.py](../../outils/horunka/blender.py) assemble [maisons](../../outils/horunka/maisons.py), [pignons, baies et treillage](../../outils/horunka/ornements.py), [terrasse et forge](../../outils/horunka/echoppes.py), [mobilier et enclos](../../outils/horunka/place.py), [végétaux](../../outils/horunka/vegetation.py). [Horunka.blend](../../sources/horunka/Horunka.blend) contient quatre images empaquetées et les matériaux d'édition. Utiliser l'aperçu des matériaux pour les lire. La collection Pépinière réunit les prototypes centrés à l’origine. La masquer pour inspecter les bâtiments. Le semis du paysage est effectué dans le moteur.
+3. [hameau.glb](../../jeu/art/hameau.glb) regroupe les faces en deux familles, opaques ou découpées. `Tissu` conserve les coordonnées répétées, `Surface` l’indice de matériau et la prise au vent, ou le code de vitrine pour le verre, `Patine` la teinte linéaire. Les matériaux définitifs sont appliqués par le jeu. [obstacles.json](../../jeu/monde/obstacles.json) décrit les boîtes orientées et cylindres en coordonnées du jeu.
 
 ### Fichiers numériques de jeu
 
@@ -41,7 +41,7 @@ Le répertoire [monde](../../jeu/monde/) est généré. Les octets de `relief.bi
 
 ## Planches originales
 
-Les trois PNG sont des créations assistées par le générateur d'images intégré, en 1 254 × 1 254, utilisées directement comme matière. Aucune capture de l'animé ni ressource d'un jeu commercial ne figure dans ces planches. Les requêtes de fabrication sont conservées ci-dessous. Les images versionnées font foi pour reproduire le rendu.
+Les six PNG sont des créations assistées par le générateur d'images intégré, en 1 254 × 1 254 (1 536 × 1 024 pour le ciel), utilisées directement comme matière. Aucune capture de l'animé ni ressource d'un jeu commercial ne figure dans ces planches. Les requêtes de fabrication sont conservées ci-dessous. Les images versionnées font foi pour reproduire le rendu.
 
 ### [architecture.png](../../jeu/art/architecture.png)
 
@@ -76,4 +76,37 @@ TOP RIGHT: one irregular cluster of smaller groups of deep emerald hand-painted 
 BOTTOM LEFT: a single curved cluster of tall tapered meadow grass blades, fine and medium shapes splaying from the bottom center into a wavy soft spray with a few pale golden wild grass stalks scattered, mossy green base, luminous yellow-green tips. Thin but legible cutout blades.
 BOTTOM RIGHT: a clump of Japanese anime meadow wildflowers, small individual white and yellow daisies and a few small blue bell flowers and thin leaves on slender arched green stems growing upward from bottom center. Soft cel-painted shadows. No ground or pot.
 Both top clusters wider and deeper than an individual branch, organic silhouettes with varied small brush-stroke leaf tips. The four isolated elements must fit comfortably in their own squares. Transparent PNG. Do not include lines, objects, environment, text, frame or watermark.
+```
+
+### [nuages.png](../../jeu/art/nuages.png)
+
+```text
+Use case: original game environment art. Asset type: transparent 2 by 2 texture atlas for a shader in a gorgeous hand painted high quality Japanese fantasy animation environment. Landscape image, wide 3:2, transparent background. FOUR COMPLETELY ISOLATED clouds floating by themselves, each in its equal quadrant with fully transparent margin all around. No sky color anywhere outside the clouds, no gradients in the empty areas. Clean grid alignment but no lines, sharp cinematic cutouts on real alpha transparency. Directional summer daylight, luminous pure white sunlit billows, dramatic cool light blue shaded undersides and subtly darker blue-violet and cyan reflected light along the bases. Hand drawn and painted by a background painter, details of giant rolling cumulus cloud with many overlapping cauliflower facets, varied crisp and soft brush edges. Wind-torn highlights on top left edges. Strong image shape design. No hyperrealistic or 3D shading, no outlines. The four clouds are separate and do not touch.
+TOP LEFT: one spectacular very tall Cumulus congestus tower that billows up and left from a wider almost flat base, isolated with delicate wisps at the edges, other clouds tucked into the main mass.
+TOP RIGHT: one medium wide asymmetric group of clouds blown to the right, with a large sculpted billow on the right, thinner pennant on the left, broken sunside edges.
+BOTTOM LEFT: one low spreading elongated bank formed from a succession of small and medium distant clouds with fissures of transparent space at the edges.
+BOTTOM RIGHT: distinct streaky horizontal windblown thin cirrus group with a few bright smaller cotton clouds.
+No sun, no horizon, no mountains, no land, rain, reflections, text, watermarks or frames. Four independent fully visible textures. Actual transparent background.
+```
+
+### [botanique.png](../../jeu/art/botanique.png)
+
+```text
+Use case: original game environment art. Asset type: square 2 by 2 texture atlas for detailed plant cutout clusters, transparent background, four different isolated botanical assets for a sunlit Japanese animation fantasy village. Painterly, bright spring garden gouache, confident angular detail, warm creamy light yellow-green illuminated edges on top left, deep cool blue green shadows, tiny golden notes and sparkles of reflected light, beautiful color design, no black ink outlines. Fine natural silhouettes and negative spaces between leaves. Orthographic front views with NO ground, NO soil, NO cast shadows, nothing behind. Leave 4% transparent padding around each specimen, each fits entire quarter, NO overlapping, perfectly aligned equal quadrants. No grid lines or text.
+TOP LEFT QUADRANT: a draping mass of climbing ivy on an invisible wall, a dense cushion of crisp star shaped leafy lobes at the top, several loose curling tendrils dangling to different lengths downward, with varied little heart-shaped chartreuse, emerald and deep jade ivy leaves. Make the mass wide at the TOP of the quadrant.
+TOP RIGHT QUADRANT: one hanging ornamental vine with lush emerald leaves at the top and elegant long clusters of fragrant lilac blue and pink wisteria blossoms cascading down and tapering off in sprays, intricate texture with many individual tiny purple hanging flowers lit by sunshine.
+BOTTOM LEFT QUADRANT: one natural meadow clump growing upward from the same base with 6 tall slender purple and violet lupine flower spikes and long palmately divided leaves, sawtooth grass blades, scattered little buttery yellow flowers at their feet.
+BOTTOM RIGHT QUADRANT: one lush woodland fern with many beautiful, distinctly articulated long, arching serrated fronds spreading out from a tight center, lime green at tips, deep forest green in midtones and cool dark teal in the shadows, a few curled young fiddleheads.
+No flowers in the IVY or FERN quadrants. Plants only, no container. Truly transparent background all across the image outside the plants.
+```
+
+### [vitrines.png](../../jeu/art/vitrines.png)
+
+```text
+An original game asset. A square high resolution 2 by 2 texture atlas for interior parallax mapping of four different shop windows of a gorgeous, sunlit hand painted Japanese fantasy anime countryside, early medieval European influences. Perfect square 2 by 2 grid. Four equal squares meeting exactly at center, zero borders between. PAINT ONLY THE INTERIORS as seen straight ahead, no window, no glass, no reflections, no shop facade or frame. Four separate frontal, head-on, flat orthographic elevations of the warm back wall of each tiny room, walls fill full square. No perspective distortion, no ceiling, no floor. Fine confident brushwork and crisp edges with strong graphic silhouettes. Dozens of delicate SMALL props against dark rich umber timber interiors with muted navy cool shadows, interesting warm ochre pools of light, spots of amber light, sunlit dust, painted background with deeply saturated colors. Purpose is to look in from outside so make all four relatively dark with clear highlighted objects. No words, letters, logos, labels, modern elements, people, animals, humanoids or creatures anywhere.
+TOP LEFT QUARTER: cozy restaurant kitchen. Three staggered rows of beautifully painted dark timber shelves stacked with loaves of golden bread, little earthenware pots, red apples, ceramic mugs, and a row of copper saucepans hanging on a rack above, small amber light at center-left.
+TOP RIGHT QUARTER: blacksmith's vaulted stone and wood workshop, wall with two crossed long bright silver swords over a circular wooden shield, a wooden stand full of long sword hilts, masonry arch with small glowing embers of an orange forge at bottom right. No text.
+BOTTOM LEFT QUARTER: medieval herbalist's dark apothecary back cabinet full of carefully arranged small glowing potions in turquoise and sapphire glass bottles in many different round shapes, scrolls, bunches of dried flowers and sage leaves hanging from a beam above.
+BOTTOM RIGHT QUARTER: warm inn bedroom. Olive-green striped bedcover, soft cream linen pillows, oak headboard, wooden shelf above with leatherbound books, tiny framed landscape painting, a bright lit orange oil lamp on a bedside table, forest-green folded curtains on the right, dark exposed timber wall. Empty room.
+No border. No foreground window. All four room textures are side by side, fitted so each is the exact same size. No captions. No text.
 ```

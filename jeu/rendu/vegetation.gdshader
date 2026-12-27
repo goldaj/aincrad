@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, specular_disabled, depth_draw_opaque;
 
 uniform sampler2D feuillage : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D botanique : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float vent = 1.0;
 uniform float soir = 0.0;
 varying flat float espece;
@@ -12,8 +13,10 @@ void vertex() {
 	vec3 racine = MODEL_MATRIX[3].xyz;
 	espece = round(UV2.x);
 	modulation = fract(sin(dot(racine.xz, vec2(32.637, 14.13)))*1322.559);
-	float force = (0.46 + 0.27*sin(TIME*1.73+racine.x*0.51+racine.z*0.38)
-		+ 0.19*sin(TIME*2.71+VERTEX.y*2.1+racine.z*0.42));
+	vec3 centre = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+	float rafale = .46+.54*smoothstep(-.8,1.,sin(TIME*1.08+centre.x*.321+centre.z*.123));
+	float force = (0.26 + 0.42*sin(TIME*1.73+centre.x*0.51+centre.z*0.38)
+		+ 0.29*sin(TIME*2.71+centre.y*2.1+centre.z*0.42))*rafale;
 	float poids = UV2.y;
 	if (poids > 0.6) {
 		poids *= 0.054;
@@ -25,7 +28,14 @@ void vertex() {
 void fragment() {
 	vec2 coin = (espece == 11.0) ? vec2(0.0) : (espece == 12.0) ? vec2(0.5,0.0)
 		: (espece == 14.0) ? vec2(0.5) : vec2(0.0,0.5);
-	vec4 feuille = texture(feuillage, coin + 0.004 + UV*0.492);
+	vec4 feuille;
+	if (espece >= 16.) {
+		coin = vec2(mod(espece,2.),step(17.5,espece))*.5;
+		feuille = texture(botanique,coin+.003+UV*.494);
+		feuille.a *= smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+	} else {
+		feuille = texture(feuillage, coin + 0.004 + UV*0.492);
+	}
 	vec3 couleur = feuille.rgb * COLOR.rgb;
 	float v = 1.0 - smoothstep(0.13, 0.91, UV.y);
 	if (espece == 13.0) {
@@ -36,6 +46,9 @@ void fragment() {
 	} else if (espece < 13.0) {
 		couleur = mix(couleur, feuille.rgb, 0.39) * (0.88 + 0.31*modulation);
 	}
+	if (espece == 16. || espece == 17.) {
+		couleur *= vec3(.8,.87,.96)*mix(.77,1.02,modulation);
+	}
 	if (espece >= 13.0) {
 		couleur *= mix(vec3(1.),vec3(1.52,1.146,.85),soir);
 	} else {
@@ -44,7 +57,7 @@ void fragment() {
 	}
 	ALBEDO = couleur * (0.625 + v*0.536);
 	ALPHA = feuille.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.39;
+	ALPHA_SCISSOR_THRESHOLD = espece >= 16. ? .277 : .39;
 	vec3 haut = mat3(VIEW_MATRIX)*vec3(0.0,1.0,0.0);
 	NORMAL = normalize(haut + 0.34*NORMAL*(FRONT_FACING ? 1.0 : -1.0));
 	ROUGHNESS = 1.0;

@@ -22,6 +22,7 @@ func construire(profil: Dictionary, points: Array) -> void:
 	bruit = ImageTexture.create_from_image(texture)
 	ciel.shader = preload("res://rendu/ciel.gdshader")
 	ciel.set_shader_parameter("bruit", bruit)
+	ciel.set_shader_parameter("cumuls",preload("res://art/nuages.png"))
 	eau.shader = preload("res://rendu/eau.gdshader")
 	eau.set_shader_parameter("bruit", bruit)
 	lointain.shader = preload("res://rendu/lointain.gdshader")
@@ -69,7 +70,45 @@ func construire(profil: Dictionary, points: Array) -> void:
 		add_child(lumiere)
 		lanternes.append(lumiere)
 
+func _lumiere_diffuse(niveau: int, soir: float) -> void:
+	var complet := RenderingServer.get_current_rendering_method() == "forward_plus"
+	# La douceur et les ombres d'angle suivent la qualité. Aucun filtrage variable
+	# dans les yeux du casque, même sur une machine capable de lancer le mode PC.
+	var e := environnement
+	e.ssao_enabled = complet and niveau >= 1
+	e.ssao_radius = 1.26
+	e.ssao_intensity = 2.92
+	e.ssao_power = 1.78
+	e.ssao_detail = .76
+	e.ssao_light_affect = .66
+	e.ssao_sharpness = .83
+	e.ssil_enabled = complet and niveau >= 3
+	e.ssil_radius = 2.83
+	e.ssil_intensity = 1.08
+	e.ssil_sharpness = .87
+	e.glow_enabled = complet and niveau >= 2
+	e.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
+	e.glow_normalized = true
+	e.glow_intensity = lerpf(.378,.557,soir)
+	e.glow_strength = .92
+	e.glow_bloom = .032
+	e.glow_hdr_threshold = .894
+	e.glow_hdr_scale = 1.55
+	e.adjustment_enabled = true
+	e.adjustment_brightness = 1.02
+	e.adjustment_contrast = 1.033
+	e.adjustment_saturation = .974
+	e.volumetric_fog_enabled = complet and niveau >= 3
+	e.volumetric_fog_length = 97.
+	e.volumetric_fog_detail_spread = 1.61
+	e.volumetric_fog_density = lerpf(.0013,.00265,soir)
+	e.volumetric_fog_albedo = Color("ccefff").lerp(Color("ffd8a9"),soir)
+	e.volumetric_fog_ambient_inject = .28
+	e.volumetric_fog_anisotropy = .666
+	e.volumetric_fog_sky_affect = .046
+
 func regler(o: Dictionary) -> void:
+	_lumiere_diffuse(o.qualite,o.soir)
 	var soir: float = o.soir
 	for lampe in lanternes:
 		lampe.visible = soir > .01 and o.ombres > 0
@@ -86,7 +125,7 @@ func regler(o: Dictionary) -> void:
 		ombre_actuelle = o.ombres
 		RenderingServer.directional_shadow_atlas_set_size([1024,2048,3072,4096,8192][o.ombres], true)
 	environnement.ambient_light_color = Color("b7d3ff").lerp(Color("bec3fc"),soir)
-	environnement.ambient_light_energy = lerpf(0.493,0.373,soir)
+	environnement.ambient_light_energy = lerpf(0.432,0.347,soir)
 	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)
 	environnement.fog_depth_end = float(o.horizon)
 	environnement.fog_sun_scatter = lerpf(.026,.096,soir)

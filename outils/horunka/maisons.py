@@ -4,7 +4,9 @@ import math
 from math import sin, cos, pi, tau
 import random
 
+from ornements import baie, menuiserie
 from maillage import (
+    ÉTOFFE,
     X,
     Y,
     Z,
@@ -245,13 +247,17 @@ def auvent(m, typ, f, flanc):
             a, b = bord(j / 5), bord((j + 1) / 5)
             if f == 1:
                 a, b = b, a
-            m.face([a - X * 0.281, a + X * 0.281, b + X * 0.281, b - X * 0.281], c, CHAUX)
+            prise = [0.033 * sin(pi * j / 5)] * 2 + [0.033 * sin(pi * (j + 1) / 5)] * 2
+            m.face(
+                [a - X * 0.279, a + X * 0.279, b + X * 0.279, b - X * 0.279], c, ÉTOFFE, vent=prise[::-f]
+            )
         bout = q + 3.137 * Y + s * 1.93
         frange = [bout + X * 0.279, bout - X * 0.279]
         for j in range(9):
             a = pi * j / 8
             frange.append(bout - X * 0.279 * cos(a) - (0.131 + 0.157 * sin(a)) * Y)
-        m.face(frange if f == 1 else frange[::-1], c, CHAUX)
+        poids = [0, 0] + [0.047 + 0.029 * sin(pi * j / 8) for j in range(9)]
+        m.face(frange[::f], c, ÉTOFFE, vent=poids[::f])
         m.poutre(bout - 0.277 * X - 0.047 * Y, bout + 0.277 * X - 0.047 * Y, 0.024, OR, PLEIN)
     m.poutre(p - 2.612 * X + 3.041 * Y + s * 1.835, p + 2.612 * X + 3.041 * Y + s * 1.835, 0.123, NOYER)
     for i in (-1, 1):
@@ -265,7 +271,7 @@ def auvent(m, typ, f, flanc):
         m.poutre(a + 2.519 * Y, a - 0.805 * s + 3.172 * Y, 0.089, CHENE)
         lampe(m, a + 2.579 * Y - s * 0.398, 0.84)
         m.poutre(a + 2.771 * Y - 0.4 * s, a + 2.771 * Y, 0.058, FONTE, PLEIN)
-    accroche = p + 3.094 * X
+    accroche = p + (-3.094 if typ == "armes" else 3.094) * X
     m.poutre(accroche + 3.126 * Y, accroche + 3.126 * Y + 1.79 * s, 0.121, NOYER)
     m.poutre(accroche + 2.54 * Y, accroche + 3.13 * Y + 0.573 * s, 0.087, CHENE)
     enseigne(m, accroche + 2.556 * Y + 1.155 * s, typ, ton)
@@ -332,25 +338,35 @@ def couverture(m, plan, w, d):
             8,
             False,
         )
-    if w > 16 and plan["type"] != "etable":
-        for i in (-1, 1):
+    lucarnes = {
+        "auberge-h": (-1.33, 1.33),
+        "logement": (-1.27,),
+        "maison-verger": (1.47,),
+        "maison-sud": (-0.997, 0.997),
+        "maison-est": (-1.31,),
+    }
+    if plan["id"] in lucarnes:
+        for i in lucarnes[plan["id"]]:
             f = plan["facade"]
             x, cy, z = w * i * 0.16, y + (h - y) * 0.51, b * 0.48 * f
             m.bloc((x, cy - 0.026, z), (2.12, 1.57, 1.847), LIN, CHAUX)
             m.bloc((x, cy + 0.66, z), (2.318, 0.157, 2.053), NOYER, BOIS)
             m.bloc((x, cy, z + f * 0.947), (1.593, 1.115, 0.149), CHENE, BOIS)
             m.bloc((x, cy, z + f * 1.044), (1.334, 0.903, 0.088), "5c8899", VITRE)
-            for l in (-1, 1):
-                m.bloc((x + 0.227 * l, cy, z + f * 1.103), (0.077, 0.951, 0.057), LIN)
+            for sens in (-1, 1):
+                m.bloc((x + 0.227 * sens, cy, z + f * 1.103), (0.077, 0.951, 0.057), LIN)
                 m.poutre(
-                    (x + 1.218 * l, cy + 0.73, z + f * 1.133), (x, cy + 1.493, z + f * 1.133), 0.136, CHENE
+                    (x + 1.218 * sens, cy + 0.73, z + f * 1.133),
+                    (x, cy + 1.493, z + f * 1.133),
+                    0.136,
+                    CHENE,
                 )
                 m.face(
                     [
-                        (x + l * 1.27, cy + 0.762, z + l * 1.19),
-                        (x + l * 1.27, cy + 0.762, z - l * 1.19),
-                        (x, cy + 1.54, z - l * 1.19),
-                        (x, cy + 1.54, z + l * 1.19),
+                        (x + sens * 1.27, cy + 0.762, z + sens * 1.19),
+                        (x + sens * 1.27, cy + 0.762, z - sens * 1.19),
+                        (x, cy + 1.54, z - sens * 1.19),
+                        (x, cy + 1.54, z + sens * 1.19),
                     ],
                     ton,
                     mat,
@@ -388,6 +404,7 @@ def maison(plan, materiaux):
     a, b = w / 2 - 0.62, d / 2 - plan.get("retrait", 0.68)
     haut = e > 5.5
     typ = plan["type"]
+    m.vitrine = {"restaurant": 0, "armes": 1, "objets": 2, "etable": 5}.get(typ, 3)
     annexe = typ == "etable"
     boutique = typ in BANNIERES
     volet = BANNIERES.get(typ, rng.choice(VOLETS))
@@ -419,10 +436,34 @@ def maison(plan, materiaux):
                     continue
                 if annexe and j % 2 == 0:
                     continue
+                milieu = j - champs // 2
+                if s == f and typ == "restaurant":
+                    if k and abs(milieu) <= 1:
+                        continue
+                    if not k:
+                        baie(m, (u, 0.849, s * b), s, 0.925, 1.349, 0.61, "87452e", dore=milieu > 0)
+                        continue
+                if s == f and typ == "auberge" and k and not milieu:
+                    continue
+                if s == f and typ in ("objets", "auberge", "armes") and not k and abs(milieu) == 1:
+                    baie(m, (u, 0.862, s * b), s, 0.851, 1.258, 0.644, volet)
+                    continue
+                if (s != f or not boutique) and (j * 5 + k + int(w)) % 4 == 0 and abs(milieu) > 0:
+                    for signe in (-1, 1):
+                        m.poutre(
+                            (u - 0.43 * pas, yy - 0.942 * signe, s * (b + 0.041)),
+                            (u + 0.43 * pas, yy + 0.942 * signe, s * (b + 0.041)),
+                            0.135,
+                            CHEVRON,
+                        )
+                    continue
                 plantes = (
-                    s == f and not annexe and (k or j % 2 == 1) and not (k and abs(u) < 0.1 and boutique)
+                    s == f
+                    and not annexe
+                    and ((k and j % 3 != 0) or j % 2 == 1)
+                    and not (k and abs(u) < 0.1 and boutique)
                 )
-                fenetre(m, v, (u, yy, s * b), s, volet, rng, s == f, plantes, k)
+                fenetre(m, v, (u, yy, s * b), s, volet, rng, s == f and (j + int(w)) % 4 != 3, plantes, k)
                 if plantes and not k:
                     m.obstacle(
                         (u, 0.89, s * (b + 0.27)), (1.417, 1.26, 0.466), etiquette=m.nom + "-jardiniere"
@@ -458,6 +499,7 @@ def maison(plan, materiaux):
         lampe(m, (1.398, 2.36, f * (b + 0.428)), 0.83)
         m.poutre((1.398, 2.676, f * b), (1.398, 2.676, f * (b + 0.449)), 0.062, FONTE)
     couverture(m, plan, w, d)
+    menuiserie(m, v, plan, PALETTE, materiaux)
     # Plantes sur les coins, sans géométrie plane tournée vers la caméra.
     for s in (-1, 1):
         j = rng.choice([-1, 1])

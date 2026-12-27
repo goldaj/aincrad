@@ -173,7 +173,7 @@ func _lancer_vr() -> void:
 	var args := PackedStringArray()
 	if OS.has_feature("editor"):
 		args.append_array(PackedStringArray(["--path",ProjectSettings.globalize_path("res://")]))
-	args.append_array(PackedStringArray(["--xr-mode","on","--","--vr","--profil="+profil.profil_vr]))
+	args.append_array(PackedStringArray(["--rendering-method","mobile","--xr-mode","on","--","--vr","--profil="+profil.profil_vr]))
 	journal.ecrire("redemarrage_vr",{"profil":profil.profil_vr},true)
 	OS.set_restart_on_exit(true,args)
 	_fermer()

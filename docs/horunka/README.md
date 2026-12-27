@@ -2,16 +2,48 @@
 
 Le village du premier étage japonais et ses abords forment le premier terrain d’essai de l'atlas. L’implantation suit [le profil commun](../cartes/001-v2/fabrication/quartiers/horunka.json). Voir les [choix et sources des modèles](fabrication.md). La visite couvre les extérieurs, sans personnages, combats ni quêtes. Les façades et les toits ont du volume. Les pièces ne sont pas aménagées.
 
+## Jouer à la version 0.1.0
+
+**[Télécharger Horunka pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.1.0-horunka/Horunka-v0.1.0-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.1.0-horunka/Horunka-v0.1.0-Windows-x64.zip.sha256) · [Essais et limites](essais.md) · [Références de rendu](rendu.md)
+
+1. Décompresser le dossier complet et laisser `Horunka.pck` à côté de `Horunka.exe`.
+2. Ouvrir `Horunka.exe` et appuyer sur **Entrée**. Depuis la place, marcher vers la tonnelle violette ou prendre la rue à gauche du restaurant pour rejoindre les pommiers.
+3. En cas de ralentissements, ouvrir **Échap → Réglages**. Commencer par baisser la portée de vue ou l’échelle de rendu. Le lanceur `Horunka-Leger.cmd` utilise le rendu Mobile et le profil Économie en fenêtre.
+4. Appuyer sur **F9** au moment d’une anomalie à l’écran. Le PNG se trouve dans `%APPDATA%\Aincrad\Horunka\captures`. Son nom permet de retrouver la position et la direction dans le journal de la partie.
+
+![Accueil du jeu](accueil.png)
+
+Les cinq qualités proposent des réglages de départ. Le menu permet ensuite de régler séparément la distance de 120 à 1 800 m, l’échelle de 55 à 160 %, l’anticrénelage jusqu’au MSAA 8×, la végétation et les ombres. Une marche couvre 300 m de rayon autour du centre. Le vol permet de sortir et d’inspecter le décor distant. Seuls les alentours du village sont prévus pour la promenade.
+
+| Qualité | Horizon de départ | Échelle | Anticrénelage |
+|---|---:|---:|---|
+| Économie | 290 m | 70 % | Sans |
+| Léger | 480 m | 90 % | MSAA 2× |
+| Équilibré · PC | 750 m | 100 % | MSAA 2× |
+| Élevé | 1 140 m | 100 % | MSAA 4× |
+| Ultra | 1 800 m | 120 % | MSAA 4× |
+
+## Casques reliés au PC
+
+Vérifier que le logiciel OpenXR du PC reconnaît le casque. Le paquet inclut deux raccourcis de commande avec des profils distincts. La partie repart sur écran si le casque reste indisponible. Le Quest 1 nécessite une liaison PC VR qui fonctionne avec la version installée de son logiciel. Le ZIP contient uniquement un jeu Windows.
+
+| Profil | Lanceur | Horizon | Échelle | Cible initiale |
+|---|---|---:|---:|---:|
+| Rift CV1 | `Horunka-Rift-CV1.cmd` | 450 m | 90 % | 90 Hz |
+| Quest 1 en PC VR | `Horunka-Quest-1.cmd` | 420 m | 85 % | 72 Hz |
+
+Sur les commandes Touch, viser à la gâchette et la relâcher pour se téléporter. Le stick droit tourne par crans. **X** ouvre les réglages, **Y** recentre, **A** rappelle les commandes et **B** active ou coupe le déplacement continu au stick gauche. Dans le menu, utiliser le stick droit et **A**. L’échelle du monde reste à un mètre par unité. Les cibles sont des budgets de calcul. Voir les [preuves disponibles et limites des essais](essais.md).
+
 ## Lancer depuis les sources
 
-Le [projet Godot](../../jeu/project.godot) utilise Godot 4.8 stable, le rendu Mobile sur Vulkan et GodotPhysics3D. Sur Windows x64, depuis la racine, avec `godot` dans le chemin de recherche, les commandes suivantes importent les ressources puis démarrent la visite.
+Le [projet Godot](../../jeu/project.godot) utilise Godot 4.8 stable, le rendu Forward+ sur PC et Mobile en PC VR, tous deux sur Vulkan, et GodotPhysics3D. Sur Windows x64, depuis la racine, avec `godot` dans le chemin de recherche, les commandes suivantes importent les ressources puis démarrent la visite.
 
 ```powershell
 godot --headless --path jeu --import --xr-mode off
 godot --path jeu
 ```
 
-Pour une visite OpenXR, choisir le casque dans **Réglages** puis **Réalité virtuelle** et **Lancer en VR**. Pour lancer directement le profil Rift CV1, utiliser `godot --path jeu --xr-mode on -- --vr --profil=cv1`. Le profil `quest` vise le Quest 1 relié à un PC compatible. Le rendu stéréo et les déplacements peuvent aussi être vérifiés sur le PC sans casque. Un essai réel du suivi, des contrôleurs et du confort est indispensable pour valider un modèle de casque.
+Pour une visite OpenXR, choisir le casque dans **Réglages** puis **Réalité virtuelle** et **Lancer en VR**. Pour lancer directement le profil Rift CV1, utiliser `godot --path jeu --rendering-method mobile --xr-mode on -- --vr --profil=cv1`. Le profil `quest` vise le Quest 1 relié à un PC compatible. Le rendu stéréo et les déplacements peuvent aussi être vérifiés sur le PC sans casque. Un essai réel du suivi, des contrôleurs et du confort est indispensable pour valider un modèle de casque.
 
 ## Se repérer
 
@@ -23,7 +55,7 @@ Pour une visite OpenXR, choisir le casque dans **Réglages** puis **Réalité vi
 | Passer en caméra libre, revenir au point de marche | F |
 | Monter, descendre, accélérer, changer de vitesse | Espace, Ctrl, Maj, molette |
 | Reprendre la marche sous la caméra si le sol est libre | G |
-| Alterner jour et soir | F6 |
+| Comparer les deux éclairages fixes existants | F6 |
 | Masquer l'interface, afficher les mesures | F2, F3 |
 | Enregistrer une vue et sa position | F9 |
 | Options et libération de la souris | Échap |

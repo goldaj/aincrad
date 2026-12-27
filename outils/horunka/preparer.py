@@ -17,9 +17,10 @@ import zlib
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+# Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
 sys.path.insert(0, str(ROOT / "outils"))
-from atelier.plateau import Plateau
-from atelier.voies import voies
+from atelier.plateau import Plateau  # noqa: E402
+from atelier.voies import voies  # noqa: E402
 
 CARTE = ROOT / "docs/cartes/001-v2"
 OUT = ROOT / "jeu/monde"
@@ -51,12 +52,12 @@ def lisser(f):
 def remplir(couche, x0, z0, x1, z1, f):
     """Peindre seulement les texels du voisinage demandé, en mètres."""
     i, j = max(0, int((x0 + BORD) * ECHANTILLONS)), max(0, int((z0 + BORD) * ECHANTILLONS))
-    k, l = min(N, int((x1 + BORD) * ECHANTILLONS + 1)), min(N, int((z1 + BORD) * ECHANTILLONS + 1))
-    if k <= i or l <= j:
+    k, fin_z = min(N, int((x1 + BORD) * ECHANTILLONS + 1)), min(N, int((z1 + BORD) * ECHANTILLONS + 1))
+    if k <= i or fin_z <= j:
         return
     x = (np.arange(i, k)[None, :] + 0.5) / ECHANTILLONS - BORD
-    z = (np.arange(j, l)[:, None] + 0.5) / ECHANTILLONS - BORD
-    vue = couche[j:l, i:k]
+    z = (np.arange(j, fin_z)[:, None] + 0.5) / ECHANTILLONS - BORD
+    vue = couche[j:fin_z, i:k]
     np.maximum(vue, f(x, z), out=vue)
 
 

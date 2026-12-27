@@ -1,5 +1,7 @@
 # Atelier d’Aincrad
 
+Pour **Horunka en jeu**, voir [le guide de construction et d’essai](../docs/horunka/essais.md). Les outils de [fabrication du décor](../docs/horunka/fabrication.md) passent par Blender puis Godot. Le [conditionnement Windows](horunka/livrer.py) vérifie séparément les octets de chaque fichier et du ZIP. Python 3.11 est nécessaire pour ce dernier.
+
 Utiliser Python 3.10 ou plus récent depuis la racine du dépôt. Les commandes de travail n’installent rien. Le contrôle croisé et les tests de l’interface utilisent aussi Node 24. Les exemples ci-dessous utilisent PowerShell. Le répertoire de travail peut être hors du dépôt.
 
 ```powershell

@@ -5,10 +5,12 @@ from pathlib import Path
 import sys
 
 import bpy
+import numpy as np
 
 ICI = Path(__file__).resolve().parent
+# Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
 sys.path.insert(0, str(ICI))
-from maillage import (
+from maillage import (  # noqa: E402
     BLOC,
     BOIS,
     CHAUX,
@@ -22,13 +24,22 @@ from maillage import (
     TOUFFE,
     BLE,
     FLEUR,
+    LIERRE,
+    GLYCINE,
+    LUPIN,
+    FOUGERE,
+    GRÈS,
+    ÉTOFFE,
+    GRAVURE,
+    CUIVRE,
+    ÉMAIL,
+    FEU,
     NOMS,
     COLLISIONS,
 )
-from maisons import LANTERNES, maison
-from place import bassin, rue, campagne, amenagements
-from vegetation import pepiniere
-import numpy as np
+from maisons import LANTERNES, maison  # noqa: E402
+from place import bassin, rue, campagne, amenagements  # noqa: E402
+from vegetation import pepiniere  # noqa: E402
 
 ROOT = ICI.parents[1]
 ART = ROOT / "jeu/art"
@@ -47,6 +58,13 @@ TEXTURES = {
     TOUFFE: ("feuillage", 2),
     BLE: ("feuillage", 2),
     FLEUR: ("feuillage", 3),
+    LIERRE: ("botanique", 0),
+    GLYCINE: ("botanique", 1),
+    LUPIN: ("botanique", 2),
+    FOUGERE: ("botanique", 3),
+    GRÈS: ("architecture", 2),
+    ÉTOFFE: ("architecture", 2),
+    GRAVURE: ("architecture", 1),
 }
 
 
@@ -88,7 +106,7 @@ def materiau(index, nom):
             gris = noeud("RGBToBW", -193, 95)
             relier(source, gris.inputs[0])
             source = gris.outputs[0]
-        if index >= FEUILLE:
+        if FEUILLE <= index <= FOUGERE:
             relier(image.outputs["Alpha"], pbr.inputs["Alpha"])
             mat.surface_render_method = "DITHERED"
         mix = noeud("MixRGB", 57, 259)
@@ -98,9 +116,9 @@ def materiau(index, nom):
         relier(source, mix.inputs[2])
         resultat = mix.outputs[0]
     relier(resultat, pbr.inputs["Base Color"])
-    pbr.inputs["Roughness"].default_value = 0.41 if index == LAITON else 0.833
-    pbr.inputs["Metallic"].default_value = 0.57 if index == LAITON else 0.018
-    if index == LAMPE:
+    pbr.inputs["Roughness"].default_value = 0.41 if index in (LAITON, CUIVRE, ÉMAIL) else 0.833
+    pbr.inputs["Metallic"].default_value = 0.57 if index in (LAITON, CUIVRE) else 0.018
+    if index in (LAMPE, FEU):
         relier(resultat, pbr.inputs["Emission Color"])
         pbr.inputs["Emission Strength"].default_value = 0.79
     return mat
@@ -114,7 +132,7 @@ def exporter():
         if objet.type != "MESH":
             continue
         mesh = objet.data
-        alpha = [NOMS.index(m.name) >= FEUILLE for m in mesh.materials]
+        alpha = [FEUILLE <= NOMS.index(m.name) <= FOUGERE for m in mesh.materials]
         anciens = [int(alpha[p.material_index]) for p in mesh.polygons]
         mesh.materials.clear()
         if 0 in anciens:

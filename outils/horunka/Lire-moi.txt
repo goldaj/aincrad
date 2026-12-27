@@ -1,0 +1,52 @@
+HORUNKA    /    Premier plateau    /    Prototype de promenade sur Windows x64
+
+Décompressez l’archive complète dans un dossier accessible en écriture.
+Ouvrez Horunka.exe, en gardant Horunka.pck dans le même dossier.
+Appuyez sur Entrée pour commencer la visite. La première ouverture peut
+prendre quelques secondes pendant la préparation des ressources graphiques.
+
+La visite couvre la place, dix bâtiments vus de l’extérieur, les cultures,
+la lisière et le verger. La marche couvre un rayon de 300 mètres. La caméra
+libre permet de regarder au-delà. Les paysages lointains sont un décor.
+Aucun personnage, combat ou objectif. La visite démarre de jour par défaut.
+
+Sur PC
+    ZQSD ou WASD et souris    marcher et regarder
+    Maj, Espace               courir, sauter
+    F                         alterner la marche et la caméra libre
+    Espace, Ctrl, molette     monter, descendre, régler la vitesse en vol
+    G                         se poser si le sol est accessible
+    R                         revenir sur la place
+    M                         ouvrir le plan et choisir parmi neuf vues
+    Échap                     pause, réglages, sortie
+    Alt + Entrée              changer de mode d’affichage
+    F2                        masquer l’interface
+    F3                        afficher le diagnostic
+    F9                        enregistrer une image et journaliser le point de vue
+
+Cinq qualités sont disponibles. Commencez en mode Équilibré. Ajustez la portée
+de vue, la végétation, les ombres et l’échelle de rendu selon votre machine.
+Si nécessaire, Horunka-Leger.cmd démarre en fenêtre avec un rendu simplifié.
+Le moteur utilise Vulkan. Gardez le pilote de la carte graphique à jour.
+
+Pour un retour sur une image, appuyez sur F9 au moment du problème.
+Dans l’Explorateur, collez %APPDATA%\Aincrad\Horunka puis ouvrez captures
+ou journaux. Le fichier horunka_*.jsonl associe l’image aux coordonnées,
+à la direction du regard et aux mesures de performance. Le fichier moteur.log
+contient les messages du moteur. Ces données restent sur ce PC.
+
+PC VR expérimental
+    Démarrez votre logiciel OpenXR, vérifiez la détection du casque, puis
+    utilisez Horunka-Rift-CV1.cmd ou Horunka-Quest-1.cmd. Le premier Quest
+    requiert une liaison PC VR qui fonctionne avec votre configuration.
+    Cette distribution ne contient pas d’application Android autonome.
+    Gâchette pour viser et se téléporter au relâchement, stick droit pour
+    pivoter par crans, X pour les réglages, Y pour recentrer, B pour changer
+    de mode de locomotion, A pour afficher l’aide.
+    En cas d’indisponibilité du casque, la visite sur écran reste accessible.
+    Le suivi physique, les contrôleurs et le confort demandent un essai réel.
+
+Projet indépendant de fans, non officiel. Les emplacements et ornements
+interprétés sont décrits dans la documentation du projet.
+https://github.com/goldaj/aincrad/tree/main/docs/horunka
+Les licences du moteur et des polices figurent dans le dossier Licences.

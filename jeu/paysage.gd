@@ -79,7 +79,10 @@ func _matieres() -> void:
 	enduit.shader = preload("res://rendu/enduit.gdshader")
 	enduit.set_shader_parameter("architecture",preload("res://art/architecture.png"))
 	enduit.set_shader_parameter("prairie",PRAIRIES)
+	enduit.set_shader_parameter("bruit",ambiance.bruit)
+	enduit.set_shader_parameter("vitrines",preload("res://art/vitrines.png"))
 	feuilles.shader = preload("res://rendu/vegetation.gdshader")
+	feuilles.set_shader_parameter("botanique",preload("res://art/botanique.png"))
 	feuilles.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
 	terre.shader = preload("res://rendu/sol.gdshader")
 	terre.set_shader_parameter("prairie",PRAIRIES)
@@ -113,6 +116,9 @@ func _charger_village() -> void:
 			if nom.begins_with("Fleurs_"):
 				element.visibility_range_end = 107.0
 				element.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if nom.begins_with("Patine_"):
+				element.visibility_range_end = 69.0
+				element.visibility_range_end_margin = 8.0
 			if nom.begins_with("Seuil_"):
 				element.visibility_range_end = 166.0
 			element.lod_bias = 1.53
@@ -362,6 +368,7 @@ func _herbages() -> void:
 func regler(o: Dictionary) -> void:
 	ambiance.regler(o)
 	enduit.set_shader_parameter("soir",o.soir)
+	enduit.set_shader_parameter("vent",o.vent)
 	feuilles.set_shader_parameter("vent",o.vent)
 	feuilles.set_shader_parameter("soir",o.soir)
 	terre.set_shader_parameter("soir",o.soir)

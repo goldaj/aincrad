@@ -1,11 +1,36 @@
 shader_type sky;
 
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
+uniform sampler2D cumuls : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 soleil = vec3(-0.41,0.73,0.51);
 uniform float soir = 0.0;
 
 float relief(vec2 st) {
 	return texture(bruit, st).r;
+}
+
+// Projection sphérique. Les masses peintes restent à l'infini pour les deux yeux.
+vec4 banc(vec3 d, float hauteur, float tour, float leger) {
+	float cadran = fract(tour) * 5.;
+	float cote = floor(cadran);
+	bool bas = cote == 1. || cote == 4. || leger > .5;
+	bool est = cote == 2. || cote == 4. || leger > .5;
+	vec2 origine = vec2(est ? .5 : .0,bas ? .567 : .0);
+	float amplitude = bas ? .31 : (cote == 0. ? .762 : .583);
+	float u = fract(cadran);
+	if (cote == 3. || cote == 1.) u = 1.-u;
+	float v = 1.-(hauteur-.046)/amplitude;
+	if (leger > .5) v = 1.-(hauteur-.40-.16*cos(cote*7.))/.45;
+	vec2 uv = vec2(u,v);
+	vec2 taille = vec2(.5,bas ? .416 : .565);
+	vec2 bord = smoothstep(vec2(.0),vec2(.047),min(uv,vec2(1.)-uv));
+	vec4 pigment = textureLod(cumuls,origine+clamp(uv,vec2(.0),vec2(1.))*taille,.19);
+	float lumiere = dot(pigment.rgb,vec3(.517,.337,.146));
+	vec3 ombre = mix(vec3(.217,.444,.759),vec3(.397,.103,.155),soir);
+	vec3 lin = mix(vec3(1.243,1.215,1.16),vec3(1.536,.807,.417),soir);
+	vec3 teinte = mix(ombre,lin,smoothstep(.145,.931,lumiere));
+	teinte *= .908+.142*pigment.rgb;
+	return vec4(teinte,pigment.a*bord.x*bord.y);
 }
 
 void sky() {
@@ -28,8 +53,13 @@ void sky() {
 		vec3 lin = mix(vec3(1.103,1.116,1.1),vec3(1.297,0.754,0.434),soir);
 		vec3 nuage = mix(ombre, lin, smoothstep(0.14,0.74,lumiere));
 		nuage += (1.0 - smoothstep(.521,.604,masse))*0.16;
-		ciel = mix(ciel, nuage, bords*smoothstep(.01,.132,h)*0.91);
+		ciel = mix(ciel, nuage, bords*smoothstep(.045,.87,h)*.343);
 		float a = atan(d.z,d.x);
+		float tour = a/TAU+.319+TIME*.000116;
+		vec4 fil = banc(d,h,tour+.087+TIME*.000057,1.);
+		ciel = mix(ciel,fil.rgb,fil.a*.374);
+		vec4 cumul = banc(d,h,tour,.0);
+		ciel = mix(ciel,cumul.rgb,cumul.a*.978);
 		for (int i=0;i<3;i++) {
 			float k = float(i);
 			vec2 t = d.xz*(0.187 + k*.102)+k*0.19;

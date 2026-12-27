@@ -2,6 +2,12 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
+**[Jouer à Horunka sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.1.0-horunka/Horunka-v0.1.0-Windows-x64.zip)** · [Commandes et réglages PC VR](docs/horunka/README.md) · [Essais et limites](docs/horunka/essais.md) · [Sources Blender](sources/horunka/Horunka.blend)
+
+[![La place en jeu, vue à hauteur des yeux](docs/horunka/place.png)](docs/horunka/README.md)
+
+Décompressez l’archive, ouvrez `Horunka.exe` et appuyez sur **Entrée**. Explorez la place, le verger et les champs au premier étage japonais. La version 0.1.0 est une promenade extérieure à l’échelle 1:1, indépendante des lecteurs 2D et 3D de l’atlas.
+
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
