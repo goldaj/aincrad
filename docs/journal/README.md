@@ -303,3 +303,12 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 - **Assistant** — Premier essai prévu sur les exports. Comparer les relevés du lecteur aux emprises, à la grille d’altitude et aux repères du dépôt avant d’utiliser ces zones pour la modélisation.
 - **Assistant** — Publication des commandes d’inventaire, de sélection de tuiles et d’extraction. Première tentative de contrôle croisé interrompue sous Windows avant toute mesure. Correction de la lecture du fichier de travail, ajout d’un test et conservation du [journal de l’essai](../../recherche/AC-001-001/rapport.md).
 - **Assistant** — Après correction, le [contrôle des relevés](../../recherche/AC-001-001/rapport.md) trouve zéro écart sur les 22 760 emprises et les 366 cadres. Les cinq témoins ont été rejetés. Une extraction propre de Git donne les mêmes résultats sur ce poste. Les [outils partagés](../../PROJECT_TOOLKIT.md) ont servi de contrôle complémentaire.
+
+### 27 décembre 2026 · Licence du projet
+
+Résumé des échanges disponibles sur la licence de ce dépôt. Heures individuelles indisponibles. Les informations privées et les échanges hors sujet sont exclus.
+
+- **Utilisateur** — Demande une licence très permissive pour partager ses créations et évoque MIT.
+- **Assistant** — Compare MIT et 0BSD et précise la différence sur la conservation des mentions.
+- **Utilisateur** — Retient MIT avec conservation du copyright et de la licence.
+- **Assistant** — Ajoute la licence et précise dans le README la portée de l’autorisation et les droits des tiers.

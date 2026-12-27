@@ -213,3 +213,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [100](etages/100.md) | Roman SAO · Planche · Animé · Manga | Une haute flèche et deux tours plus basses couronnent un volume circulaire percé d’arcades. Le survol du roman donne à voir une surface verte aux abords du palais. | 35 % | 70 % | [Plan](docs/cartes/100.md) · [Écarts](etages/100.md#points-à-arbitrer) · [Fans](docs/cartes/lecteurs.md#étage-100) |
 
 [Sommaire](#les-cent-étages)
+
+## Licence
+
+La [licence MIT](LICENSE) couvre les outils, les synthèses et les apports cartographiques originaux de goldaj. Les œuvres *Sword Art Online*, les illustrations officielles et les cartes de fans restent soumises aux droits de leurs auteurs. Les références du projet permettent de distinguer ces sources des contributions originales.
