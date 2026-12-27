@@ -2,6 +2,8 @@
 
 La source de départ est la [carte du premier plateau](../cartes/001-v2/README.md), commit `1b794fa`. Le [profil de quartier](../cartes/001-v2/fabrication/quartiers/horunka.json) fournit les cotes. La [maquette](../atelier/001/horunka.json) sert de contrôle. L'implantation retenue à l'échelle 1:1 est une décision de conception. Les limites de la connaissance documentaire restent celles du registre.
 
+Pour reconstruire les placements Blender, vérifier les ressources, produire des mesures comparables ou préparer le ZIP, configurer la [version 3D d’Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d). Le jeu et les contrôles de l’exécutable sont autonomes.
+
 ## Coordonnées et références
 
 Une unité Blender ou Godot vaut un mètre. Dans Godot, X pointe vers l’est, Y vers le haut et Z vers le sud. Ajouter −2 834 à X et 218 à Z pour retrouver l’abscisse et l’ordonnée du plan. Y est l’altitude du plateau. Les façades prennent appui à 2,10 m. Dans Blender les mêmes points sont (X, −Z, Y) et la rotation autour de la verticale est l'opposé de l’angle horaire du plan.

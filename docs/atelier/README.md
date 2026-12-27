@@ -41,3 +41,20 @@ Dans une copie du dépôt, ouvrir `001/tour.html` dans un navigateur. Le fichier
 - Les cartes d’entrée et de sortie sous le plan permettent de cadrer un seuil. Le bouton **Trajet** permet de retirer le fil du parcours. Le téléchargement SVG conserve le niveau entier, sa légende, son échelle et les références retenues, quel que soit le zoom. Les coordonnées du plan restent en mètres dans les données sources.
 
 La géométrie des passages, escaliers et salles constitue une proposition de travail. Cette planche ne mesure ni l’épaisseur structurelle des voûtes, ni la hauteur de passage sous les marches, ni la praticabilité en VR.
+
+## D’une zone à la suivante
+
+La démarche suivante vaut pour chaque quartier du premier plateau et pour les autres étages après contrôle de leurs propres données. À ce jour, seul Horunka a un quartier jouable. L’outil d’extraction du plateau 001 dépend encore de son édition. Avant d’ouvrir un autre étage, vérifier sa fiche, la disponibilité du registre, la transformation et le relief. Ne pas dupliquer les hauteurs, la flore ou le rayon du premier plateau.
+
+| Étape | Point de départ | Vérification pour passer à la suite |
+|---|---|---|
+| 1. Choisir le lieu | [Journal et priorités](../../AGENTS.md), fiche de l’étage, registre des repères et contradictions | Distinguer une source, une contribution de lecteur et un choix de décor. Conserver les divergences au dossier. Retenir un seul tracé dans le jeu. |
+| 2. Délimiter et raccorder | [Relevé de Horunka](001/horunka.json) au format `aincrad.zone/1` et [commandes d’extraction](../../outils/README.md) | Conserver édition, identifiant, centre et pas. Tester au moins deux repères non alignés avec l’origine et une coupe sur la limite voisine. Mettre les arbres et objets de bord dans une seule zone propriétaire. |
+| 3. Éprouver le volume | [Profil de quartier](../cartes/001-v2/fabrication/quartiers/horunka.json), `aincrad.quartier/1`, [guide des volumes](../../.agents/skills/aincrad-volumes/SKILL.md) | Retrouver chaque emprise une seule fois. Contrôler terrain, talus, éclaircie, portes et largeurs avant de détailler. Conserver le repère inverse vers le plan. |
+| 4. Construire | [Procédure Blender](../horunka/fabrication.md), [lecteur Godot](../../jeu/paysage.gd) et [guide de rendu](../../.agents/skills/aincrad-rendu/SKILL.md) | Choisir les modules réutilisables, puis définir les silhouettes propres au lieu. Conserver les semences de variation. Tester les contacts, l’échelle de texture, le passage à hauteur d’œil et le changement de distance. |
+| 5. Comparer | [Contrat de géométrie](../../outils/horunka/contrat.json), [poses](../../outils/horunka/vues.json), [outillage partagé](../../PROJECT_TOOLKIT.md#scènes-3d) | Photographier une entrée, un détail à portée de main, un raccord, un contre-jour et une vue d’ensemble. Mesurer à part le déplacement au réglage par défaut et au maximum. Contrôler les deux yeux puis le casque lorsqu’il est disponible. |
+| 6. Rejouer | [Essais du binaire](../horunka/essais.md) | Archiver la révision, le ZIP, son empreinte, les résultats et les limites observées. Mettre les lieux en relation dans le journal, même si les deux scènes sont encore séparées. |
+
+**Exemple de raccord.** Une position locale Godot `(x, y, z)` d’Horunka donne `(−2834 + x, 218 + z, y)` dans le repère du plan en mètres. Soustraire le centre du quartier voisin aux deux premières coordonnées puis replacer l’altitude sur l’axe vertical du moteur. Comparer la hauteur des deux sols sur la même diagonale de triangulation et le sens des pentes en traversant la limite. Vérifier les angles en degrés horaires du relevé et en radians horaires du profil. Les hauteurs des cadrages du banc sont mesurées depuis le sol sous chaque point.
+
+**Où placer le travail.** Les scènes, propositions, matériaux et recettes spécifiques à ce monde restent dans Aincrad. Mutualiser ici les composants qui servent à plusieurs régions. Le code transposable à un autre projet rejoint Agent Toolkit avec un cas neutre. Conserver les profils de chaque consommateur sur place. Aucun découpage en cent scènes vides n’est nécessaire.

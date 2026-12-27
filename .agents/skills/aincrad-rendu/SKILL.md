@@ -7,6 +7,11 @@ description: "Améliorer et tester les décors jouables d’Aincrad dans Blender
 
 Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/README.md). Travailler depuis la racine. Le [guide de jeu](../../../docs/horunka/README.md) indique la version jouable. Identifier le commit, le profil et les fichiers que le joueur a réellement testés.
 
+## Réutiliser
+
+- Vérifier [la répartition et la révision](../../../PROJECT_TOOLKIT.md#scènes-3d). Consulter `skills/scene-3d-qa/SKILL.md` dans la copie d’Agent Toolkit pour les GLB, placements et mesures. Lier cette version avant de lancer Blender, la validation des ressources, le banc ou l’emballage.
+- Pour chaque [nouvelle zone](../../../docs/atelier/README.md#dune-zone-à-la-suivante), commencer par ses repères, ses seuils, quelques vues et le raccord avec la zone voisine. Garder les modèles et les décisions propres au lieu séparés des composants du plateau. Factoriser ce qui est partagé par deux utilisations réelles. Un besoin commun à d’autres projets va dans Agent Toolkit avec exemple indépendant et preuve de parité.
+
 ## Fabriquer
 
 - Partir du [profil d’implantation](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json). Dans Godot, une unité vaut un mètre, X pointe vers l’est, Y vers le haut et Z vers le sud. Les cotes des portes, les positions de référence et les hauteurs de plantation doivent s’accorder avec la diagonale du terrain physique.
