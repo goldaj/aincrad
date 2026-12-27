@@ -231,6 +231,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D230 · Les deux disques de la carte du 75ᵉ sont-ils le même lieu ?](#d230) | 75 | Arène de ville et pièce terminale du jeu |
 | [D231 · Les cartes donnent-elles le chemin du jardin au palais ?](#d231) | 100 | Deux emprises, une transition incertaine |
 | [D232 · Pourquoi deux demi-disques identiques dans le relevé d’Algade ?](#d232) | 50 | Deux entrées terminales du guide de jeu |
+| [D233 · Quelle balustrade donne sur le lac ?](#d233) | 22 | Deux seuils dans la même séquence |
+| [D234 · Une grande baie ou deux fenêtres côté entrée ?](#d234) | 22 | Simplification de la gravure |
+| [D235 · Que signale le point posé sur la façade du château ?](#d235) | 72 | Projection, récit annexe et jeu |
+| [D236 · Peut-on retrouver un plateau grâce aux trois groupes du jeu de société ?](#d236) | 27 | Découpage des cartes et numéro de l’animé |
+| [D237 · Pointe du dessous, vide ou reflet sous le château ?](#d237) | 1, 100 | Produit intact et illustration de fin |
 
 ## D01
 
@@ -4243,6 +4248,96 @@ Le billet mentionne l’atelier comme secteur commun au donjon et au labyrinthe.
 **Incidence sur la carte**
 
 Conserver les deux enregistrements du jeu, sans déduire deux tours pour Algade. D225 pose la question de l’accès du jeu depuis l’atelier ou la carrière.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D233
+
+### Quelle balustrade donne sur le lac ?
+
+**Deux seuils dans la même séquence** · [22ᵉ](../etages/022.md)
+
+À 00:39 de l’épisode 11, une volée de marches part d’un chemin de pierres. À côté, le garde-corps à croisillons borde deux fenêtres fleuries. La terrasse devant le séjour est également mentionnée dans Sugary Days.<br>
+[S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [Material 1, ancienne et nouvelle rédaction](https://argos-cats.com/posts/material-1---sugary-days/) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
+
+À 00:41–01:02, une baie de la chambre ouvre face à l’eau sur un garde-corps à barreaux verticaux, avec panneau sculpté. SAO 1 donne depuis la chambre la vue vers le ciel, les bois et les lacs.<br>
+[S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Distinguer les deux seuils et leurs vues. La terrasse du séjour pourrait correspondre à la façade aux jardinières. L’angle entre les garde-corps, leur continuité et la direction du nord restent indéterminés.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D234
+
+### Une grande baie ou deux fenêtres côté entrée ?
+
+**Simplification de la gravure** · [22ᵉ](../etages/022.md)
+
+Le dos de la montre attribuée au 22ᵉ montre un bandeau de carreaux sans grand intervalle sur le côté droit de l’entrée. La lecture d’un étage habité sous le toit reste impossible.<br>
+[Montre · vue du dos](https://natalie.mu/comic/gallery/news/608765/2511974) · [Gravure · référence officielle](https://www.swordart-online.net/sp/goods/?item_id=9956)
+
+Les deux fenêtres visibles à 00:39 de l’épisode 11 sont nettement séparées par une portion de mur. Même disposition et jardinières à 00:42 du rêve de l’épisode 15.<br>
+[S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
+
+**Incidence sur la carte**
+
+Privilégier la séparation visible dans la première série. La gravure aide à reconnaître la maison, sans mesurer la longueur du mur ni le nombre de carreaux.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D235
+
+### Que signale le point posé sur la façade du château ?
+
+**Projection, récit annexe et jeu** · [72ᵉ](../etages/072.md)
+
+Le visuel de SCRAP associe un point d’une couronne au 72ᵉ et une image du spectacle donne un volume intérieur. Le descriptif d’un autre contenu, sonore, cite le labyrinthe. Le bois du prélude n’a pas de numéro vérifié.<br>
+[SCRAP · deux projections](https://www.scrapmagazine.com/column/sao/) · [SCRAP · supplément sonore](https://www.scrapmagazine.com/vd/) · [SCRAP · forêt du prologue](https://realdgame.jp/s/sao/nazo/) · [SCRAP · neuf produits](https://realdgame.jp/news/2021/09/sao-goods-voicedrama.html)
+
+La traduction de Material Edition 17 cite la ville, le village central, la forêt, la zone humide et la tour vue depuis un café. La forteresse dans l’eau provient d’Integral Factor. Ces documents ne fixent pas la hauteur du 72ᵉ en façade.<br>
+[The Much-Talked-About Esteemed Sub-leader · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html) · [IF · 72ᵉ, phare et forteresse isolée](https://sao-game.jp/news/detail.php?id=1772) · [SAOIFun · 72ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/72)
+
+**Incidence sur la carte**
+
+Conserver le point comme repère graphique de l’événement. On ne peut ni compter les étages sous cette couronne ni en tirer l’altitude du café. La forêt du prélude reste distincte de celle d’Agarla.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D236
+
+### Peut-on retrouver un plateau grâce aux trois groupes du jeu de société ?
+
+**Découpage des cartes et numéro de l’animé** · [27ᵉ](../etages/027.md)
+
+Les dos des cartes de Sword of Fellows répartissent la silhouette en trois groupes. Un quatrième dessin pour la fin reprend l’ensemble du château. Le visuel de la pièce rouge occupe une carte de la boîte.<br>
+[Sword of Fellows · cartes](https://www.4gamer.net/games/371/G037118/20170622129/) · [Sword of Fellows · matériel](https://dengekionline.com/elem/000/001/466/1466227/) · [Produit 2128 · Sword of Fellows](https://www.swordart-online.net/goods/?item_id=2128)
+
+La série situe cette salle par le cartouche 第27層・迷宮区 à 11:29 de l’épisode 3. Ses grandes dalles et le coffre se retrouvent dans le cadrage de 12:12. Le roman donne le contexte de la pièce.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Le recadrage du même plan vaut un renvoi. Ne pas s’en servir pour déduire un étage d’après sa hauteur sur le dos des cartes ni pour répartir les 100 étages par tiers.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D237
+
+### Pointe du dessous, vide ou reflet sous le château ?
+
+**Produit intact et illustration de fin** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+Le pendentif et la tasse non chauffée présentent des prolongements latéraux, une jupe à panneaux inclinés et une masse effilée en dessous. Les vues de l’épisode 1 et de Design Works aident à lire les ajours que le métal plein simplifie.<br>
+[Aniplex 2024 · Pendentif en relief](https://online.aniplex.co.jp/itemCChwXENK09.html) · [Aniplex 2024 · Tasse thermosensible](https://online.aniplex.co.jp/itemCChwXENK10.html) · [S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Aria · affiche et billets](https://sao-p.net/news/?id=57888) · [Dive to Stage · affiche](https://sao10th.net/stage/bddvd/) · [Article 2995 · Trois présentoirs et trois mondes](https://www.swordart-online.net/sp/goods/?item_id=2995) · [Article 5404 · Sous-face du château d’Aria](https://www.swordart-online.net/sp/goods/?item_id=5404)
+
+Le fond du diorama commémoratif représente une structure en cours de disparition. Des morceaux isolés et une réflexion dorée occupent l’espace sous les couronnes. Le plan de 18:05 dans l’épisode 14 et les derniers paragraphes du château observé depuis l’extérieur décrivent cet autre état.<br>
+[Aniplex 2024 · Fond amovible](https://online.aniplex.co.jp/itemCChwXENK01.html) · [Aniplex 2024 · Carte postale](https://online.aniplex.co.jp/itemCChwXENK04.html) · [Aniplex 2024 · Tirages encadrés](https://online.aniplex.co.jp/itemCChwXENK11.html) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Rattacher la pointe inférieure à l’enveloppe intacte. Ni le profil du produit, ni les découpes utilisées pour le moule, ni l’emplacement du reflet ne donnent une cote d’architecture. Le dernier plateau et le support extérieur sont séparés. Voir D174.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

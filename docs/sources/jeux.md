@@ -1,6 +1,6 @@
 # Jeux · comparatif des parcours
 
-[Catalogue](README.md) · [Atlas](../../README.md) · [Variantes](../divergences.md#d29) · [Plans et accès d’Integral Factor](integral-factor-plans.md)
+[Catalogue](README.md) · [Atlas](../../README.md) · [Variantes](../divergences.md#d29) · [Plans et accès d’Integral Factor](integral-factor-plans.md) · [Jeu de table](objets.md#27--une-seule-image-sur-deux-supports)
 
 Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’éditeur](https://www.bandainamcoent.com/news/sword-art-online-retrospective) situent les jeux dans leurs continuités. Ces pages, les communiqués et les guides de parcours ne valent pas une partie complète de chaque titre. Les lieux proviennent de cartes, de noms de zones ou de descriptions. Lorsqu’une annonce n’indique qu’un point de départ, son nom ne décrit pas le plateau entier.
 

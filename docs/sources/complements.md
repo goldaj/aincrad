@@ -1,6 +1,6 @@
 # Compléments · romans courts, conception et autres supports
 
-[Catalogue](README.md) · [Volumes](volumes.md) · [Jeux](jeux.md) · [Épisodes](animation.md)
+[Catalogue](README.md) · [Volumes](volumes.md) · [Jeux](jeux.md) · [Épisodes](animation.md) · [Produits et affiches](objets.md)
 
 Un résumé ne permet pas de déduire ce qui se trouve dans le reste du livre. Les extraits japonais de Dengeki Bunko encore indexés ont été lus dans leurs passages accessibles. Certaines adresses anciennes aboutissent à la nouvelle rubrique de l’éditeur. Leur série, leur intitulé, leur repère et un accès de remplacement quand il est connu sont conservés ici. La lecture porte sur les extraits effectivement retrouvés.
 
