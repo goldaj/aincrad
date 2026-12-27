@@ -2,22 +2,22 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**38 propositions ou vérifications sur 20 étages.** Pour 7 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**48 propositions ou vérifications sur 25 étages.** Pour 7 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
-| Raccord | 3 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 9 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 12 | Autre parti pris, à tenir séparé du plan des romans. |
+| Raccord | 4 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
+| Détail | 13 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 13 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 11 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 1 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 5 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 2 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [28ᵉ](#étage-028) · [46ᵉ](#étage-046) · [49ᵉ](#étage-049) · [57ᵉ](#étage-057) · [59ᵉ](#étage-059)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -30,6 +30,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 - **Autres pistes**. Le [wiki de SAO Minecraft](https://saominecraft.wiki.gg/wiki/Floors) indique dix étages jouables, donne trois lignes de détail dans la version lue et lie une [carte distincte](https://aincradmap.app/). Aucun contenu du plan interactif n’a été repris. Le dessin annoncé par Stalwart_simplicity sur Reddit n’a pas été confirmé visuellement. La discussion seule est citée.
 
 **Les lecteurs peuvent suggérer le remplissage d’un intervalle.** Dans le 1ᵉʳ, la rive ouest de Medai est une proposition locale. Dans le 11ᵉ, les choix de vallée ne permettent pas de placer le canal. Dans les 12ᵉ à 18ᵉ, plusieurs décors restent entièrement libres au regard des ouvrages examinés. La présence d’une option n’efface jamais cette lacune.
+
+- **YaoiFan4Eva**. Le [guide publié en 2016](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) aide à retrouver des détails en revenant au texte ou à l’image. Ce retour a permis d’ajouter les grottes au 46ᵉ et d’examiner les hauteurs au 49ᵉ. Il faut vérifier les regroupements. La rubrique 59 décrit aussi Marten, au 57ᵉ.
+- **Spectateurs japonais**. La [transcription de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html) aide à lire les petites annonces de l’épisode 3. Le [tableau des inscriptions](../visuel/03.md#le-journal-dans-le-plan) précise quels chiffres sont visibles et lesquels restent des lectures indirectes.
 
 ## Étage 001
 
@@ -131,6 +134,18 @@ Une piste terreuse coupe un bois clair. Le texte place une arène au nord-ouest 
 
 **Contrôle** — [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [Aria JP · 3](../sources/dengeki.md#exp3) · [Aria JP · 5](../sources/dengeki.md#exp5) · [D195](../divergences.md#d195) · [D199](../divergences.md#d199)
 
+### F048 · Une ferme sans localisation
+
+**À revoir** · Spectateurs japonais, reprise de 2012 · texte<br>
+[Weekly Argo · lectures de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html)
+
+La sixième ligne de recrutement a été lue comme une offre au 1ᵉʳ.
+
+**Usage proposé** — Conserver l’activité possible parmi les usages de la campagne.<br>
+**Limite** — La lecture ne situe pas la ferme par rapport à la Cité et la candidature n’est pas une preuve de parcelle.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 002
@@ -173,6 +188,18 @@ Une bande étroite de sable sépare deux étendues d’eau. Les lagons, les pito
 
 **Contrôle** — [G2 · Interlude EN](../lectures.md#concordance-des-exemplaires) · [Progressive 1 · Rondo JP](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
+### F049 · Une annonce pour une rizière
+
+**À revoir** · Spectateurs japonais, reprise de 2012 · texte<br>
+[Weekly Argo · lectures de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html)
+
+Une annonce au 2ᵉ concernerait une culture en eau.
+
+**Usage proposé** — Comparer cette possibilité à des secteurs irrigués au pied des reliefs.<br>
+**Limite** — Le petit caractère est peu net sur le fichier. Aucun barrage, réseau d’eau ni emplacement ne se lit dans le tableau.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 003
@@ -202,6 +229,18 @@ Une trouée d’eau et quelques arbres ponctuent les dunes. Trois bourgs sont di
 **Limite** — Le désert n’est pas le couvert boisé de la carte du roman et du camp de la gorge.
 
 **Contrôle** — [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
+
+### F050 · Deux offres de travail agricole
+
+**À revoir** · Spectateurs japonais, reprise de 2012 · texte<br>
+[Weekly Argo · lectures de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html)
+
+Deux lignes indiqueraient le 3ᵉ dans le tableau des fermes.
+
+**Usage proposé** — Conserver l’idée d’une activité agricole comme recherche complémentaire.<br>
+**Limite** — Deux offres peuvent concerner un même terrain. Aucune localisation par rapport à Zumfut ne se déduit des noms dans la colonne voisine.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
 
 [Retour aux étages](#accès-par-étage)
 
@@ -604,5 +643,119 @@ La page décrit un parc forain délaissé avec tentes, manèges et champs dessé
 **Limite** — Le bois ensoleillé et l’étroite ruelle d’auberge restent les points de départ. Le manoir de Mystery Labyrinth est une troisième proposition, sans liaison à cette fête.
 
 **Contrôle** — [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Mystery Labyrinth · 迷宮館の殺人 JP](https://booklive.jp/product/index/title_id/20071229/vol_no/001) · [D125](../divergences.md#d125)
+
+### F043 · Un refuge sur les terrasses
+
+**Variante** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide interprète les murs étagés comme les ruines d’un temple offrant un abri.
+
+**Usage proposé** — Envisager des murets colonisés par l’herbe dans un replat, en reprenant le dessin de l’animé.<br>
+**Limite** — Ni le temple, ni sa fonction, ni la continuité avec la forêt ne sont explicites dans le plan animé.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [IF · 20ᵉ, collines et grand escalier](https://www.4gamer.net/games/396/G039655/20190919096/) · [D203](../divergences.md#d203)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 028
+
+**[Fiche et passages de référence](../../etages/028.md)** · La plaine aux Loups · connaissance du SAO initial 40 %
+
+### F044 · Un sentier de gravier aux ruines
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide propose un chemin en gravier hors de la ville.
+
+**Usage proposé** — Examiner un sol plus clair et plus minéral sur l’axe qui descend vers les lumières.<br>
+**Limite** — L’image établit le contraste du chemin avec l’herbe. Ni les grains, ni une porte de ville, ni la fonction de donjon ne se lisent directement.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D17](../divergences.md#d17)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 046
+
+**[Fiche et passages de référence](../../etages/046.md)** · La vallée des Fourmis · connaissance du SAO initial 35 %
+
+### F041 · Grottes au pied de la falaise
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide associe plusieurs grottes à une falaise.
+
+**Usage proposé** — Se servir des vides sombres pour différencier le front rocheux de la petite entrée vers l’extérieur.<br>
+**Limite** — Les grottes sont recoupées dans les deux textes du tome 2. Le nombre et la distance au sol restent ouverts.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 112 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/112) · [D201](../divergences.md#d201)
+
+### F042 · Un défilé d’un seul tenant
+
+**À revoir** · Encyclopédie collaborative Jendow · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+L’article présente les 30 m comme la longueur de toute la vallée.
+
+**Usage proposé** — Étudier une version où le couloir principal occupe la totalité de la distance décrite.<br>
+**Limite** — On ne sait pas si la course débute au fond. Les volumes des cavités latérales ne sont pas concernés par la cote.
+
+**Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [D201](../divergences.md#d201)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 049
+
+**[Fiche et passages de référence](../../etages/049.md)** · Le marché de Myugen · connaissance du SAO initial 45 %
+
+### F045 · Les arcades face aux stands
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+L’auteur propose des immeubles à trois niveaux au-dessus ou autour d’arcades et une église près du marché.
+
+**Usage proposé** — Garder les rangées de fenêtres et essayer des arcs sur le tronçon immédiatement derrière les stands.<br>
+**Limite** — Quelques baies cintrées ne suffisent pas à établir un passage continu. Les logements, l’église et la tour d’horloge restent distincts.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [D202](../divergences.md#d202)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 057
+
+**[Fiche et passages de référence](../../etages/057.md)** · Marten et les deux lectures de la place · connaissance du SAO initial 70 %
+
+### F046 · Des rangées de deux ou trois niveaux
+
+**Détail** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide décrit des maisons rapprochées à tuiles rouges, souvent à deux ou trois niveaux.
+
+**Usage proposé** — Compléter certains îlots proches des arcades avec des hauteurs variées.<br>
+**Limite** — Marten est classée dans la rubrique du 59ᵉ, contrairement au roman. Le nombre de niveaux demeure indicatif.
+
+**Contrôle** — [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [D204](../divergences.md#d204)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 059
+
+**[Fiche et passages de référence](../../etages/059.md)** · Le talus et les moulins de Danac · connaissance du SAO initial 60 %
+
+### F047 · Quelques maisons détachées du bourg
+
+**Raccord** · YaoiFan4Eva · texte<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+Le guide distingue des groupes habités séparés du petit centre de Danac par les prés.
+
+**Usage proposé** — Examiner des interruptions dans l’alignement des maisons entre le bourg et les moulins.<br>
+**Limite** — Les intervalles précis et le statut des groupes d’habitations ne sont pas établis. La description de Marten dans la même rubrique concerne un autre étage.
+
+**Contrôle** — [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D204](../divergences.md#d204)
 
 [Retour aux étages](#accès-par-étage)

@@ -199,6 +199,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D198 · Que rencontre-t-on à la sortie de Taft ?](#d198) | 11 | Trois sources sans raccord commun |
 | [D199 · Une tour au même nom garantit-elle la même direction ?](#d199) | 1, 5, 6, 8 | Comparaison de coordonnées d’un projet de fans |
 | [D200 · Quel terrain retenir lorsque même les variantes divergent ?](#d200) | 12, 13, 14, 16, 17 | Alternatives sans description du premier SAO |
+| [D201 · Les 30 m correspondent-ils à l’ensemble de la vallée ?](#d201) | 46 | Portée d’une mesure |
+| [D202 · La grande flèche est-elle la tour d’horloge ?](#d202) | 49 | Texte traduit, décor animé et identification de lecteur |
+| [D203 · Les gradins dans l’herbe appartiennent-ils à un temple ?](#d203) | 20 | Coupe au montage et rapprochement avec un jeu |
+| [D204 · Marten et Danac sont-elles au même étage ?](#d204) | 57, 59 | Numéro de rubrique et front de progression |
+| [D205 · Quels lieux peut-on situer d’après le journal de l’épisode 3 ?](#d205) | 1, 2, 3, 5, 10, 11, 15, 22, 28, 29 | Inscription dans le décor et transcription partielle |
 
 ## D01
 
@@ -3635,6 +3640,96 @@ Le jeu de Team Offline présente dans le même ordre une forêt géante, des aig
 **Incidence sur la carte**
 
 Garder une option par univers. Une étendue d’eau ou un pont en commun laisse de nombreuses solutions incompatibles. Les deux groupes sont exclus de la connaissance du premier SAO et restent accessibles dans les cinq fiches.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D201
+
+### Les 30 m correspondent-ils à l’ensemble de la vallée ?
+
+**Portée d’une mesure** · [46ᵉ](../etages/046.md)
+
+Les deux exemplaires du tome 2 décrivent une course sur les 30 m de la vallée jusqu’à sa petite entrée. Le texte en anglais du tome 8 confirme la vallée au 46ᵉ. Le titre japonais et l’ouverture du tome 2 sont contrôlés, mais la phrase chiffrée dépasse l’aperçu.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [SAO 2 · fascicule 112 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/112)
+
+L’encyclopédie en chinois présente une longueur totale d’environ 30 m. Le guide de YaoiFan4Eva signale les grottes. Les deux sources dérivent de la même scène.<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 46](https://w.atwiki.jp/saop/pages/351.html)
+
+**Incidence sur la carte**
+
+Conserver un trajet d’environ 30 m. Le considérer comme une longueur totale est une lecture possible à contrôler. L’ancienne exclusion catégorique de cette lecture était trop forte. Ne pas contraindre la profondeur des grottes ni l’étendue des falaises.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D202
+
+### La grande flèche est-elle la tour d’horloge ?
+
+**Texte traduit, décor animé et identification de lecteur** · [49ᵉ](../etages/049.md)
+
+Le texte français donne une horloge sur la place de transfert. La version anglaise précise une tour. L’aperçu japonais commence dans la chambre et ne tranche pas ce point.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 119 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/119)
+
+L’épisode 3 montre un toit très haut à flèche, plusieurs rangs de fenêtres et des stands. Le guide de YaoiFan4Eva propose une église, des arcades et des immeubles de trois niveaux autour du marché.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html)
+
+**Incidence sur la carte**
+
+Garder l’horloge au portail. La tour reste une lecture anglaise. Vérifier la fonction de la grande construction et l’identité des deux places avant de mettre un cadran sur sa façade ou d’étendre une galerie à tout le pourtour.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D203
+
+### Les gradins dans l’herbe appartiennent-ils à un temple ?
+
+**Coupe au montage et rapprochement avec un jeu** · [20ᵉ](../etages/020.md)
+
+L’image nomme la forêt du 20ᵉ à 03:41. À 04:22, des murs en gradins soutiennent des replats verts sans qu’un nouveau cartouche fixe leur localisation. Le roman cité décrit une ruelle en ville.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Le guide de lecteurs propose un refuge dans les ruines d’un temple. Un joueur rapproche les marches de celles des collines d’Integral Factor. Les images du jeu ont une composition plus axiale et une cour en pierre.<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [やかん · IF, 20ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867973620.html) · [IF · 20ᵉ, collines et grand escalier](https://www.4gamer.net/games/396/G039655/20190919096/)
+
+**Incidence sur la carte**
+
+Conserver le détail des joints végétalisés et l’effet de retraits successifs. Le rapprochement ne prouve ni le statut de refuge, ni la fonction du site, ni sa connexion à la ville ou au manoir de D125.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D204
+
+### Marten et Danac sont-elles au même étage ?
+
+**Numéro de rubrique et front de progression** · [57ᵉ](../etages/057.md) · [59ᵉ](../etages/059.md)
+
+Le roman donne le 57ᵉ pour Marten et le 59ᵉ pour la sieste près de la place. La chronologie japonaise et les cartouches de l’épisode 5 distinguent les deux localités.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/)
+
+Le guide de YaoiFan4Eva place les deux noms sous la rubrique 59 et parle aussi du front au 59ᵉ. La prairie aux arbres noueux qui suit la description de Marten est reconnaissable dans le tome 8.<br>
+[Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
+
+**Incidence sur la carte**
+
+Garder les arbres noueux à la sortie du 57ᵉ. Les moulins, le talus ombragé et les champs au-delà de la clôture sont du côté de Danac au 59ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D205
+
+### Quels lieux peut-on situer d’après le journal de l’épisode 3 ?
+
+**Inscription dans le décor et transcription partielle** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md) · [5ᵉ](../etages/005.md) · [10ᵉ](../etages/010.md) · [11ᵉ](../etages/011.md) · [15ᵉ](../etages/015.md) · [22ᵉ](../etages/022.md) · [28ᵉ](../etages/028.md) · [29ᵉ](../etages/029.md)
+
+Les numéros 10 et 11 se lisent dans la colonne des emplacements de fermes. Un échange est indiqué au centre du 5ᵉ et un autre au 15ᵉ. Le 28ᵉ est à la une. Le lac et les maisons en rondins concernent le 22ᵉ.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+Des lecteurs ont également identifié les 1ᵉʳ, 2ᵉ et 3ᵉ pour d’autres annonces agricoles et une probable rizière au 2ᵉ. Une ligne reste indéchiffrée. L’article sur le 28ᵉ renvoie à des informations encore attendues sur le 29ᵉ.<br>
+[Weekly Argo · lectures de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html)
+
+**Incidence sur la carte**
+
+Conserver les offres sans nombre de fermes ni parcelle localisée. Les mentions de la page ne sont pas des cartouches de lieu. Le 29ᵉ n’hérite ni des images du 28ᵉ ni des murs en gradins de la scène où on lit le journal.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

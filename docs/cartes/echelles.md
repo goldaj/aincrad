@@ -59,3 +59,7 @@
 ## Hauteur physique et profondeur visuelle
 
 Le [dossier des décors](../sources/direction-artistique.md) confronte l’intention du réalisateur aux piliers visibles aux 22ᵉ et 61ᵉ. [D173](../divergences.md#d173) conserve la différence entre le dégagement de 100 m des romans et la sensation d’un ciel très éloigné. [D176](../divergences.md#d176) écarte une autre confusion d’échelle, celle des maquettes d’événement et de la place du 1ᵉʳ.
+
+## Course au 46ᵉ
+
+Le Renne au nez rouge, T2 §2617 et F2 p. 280, donne **environ 30 m en cinq secondes** avant de déboucher au-dehors. Les grottes sont décrites dans le passage précédent. Le premier point de la course est inconnu. On ne peut pas exclure que la distance corresponde à toute la vallée. On ne peut pas non plus s’en servir pour fixer le fond d’une cavité ou la longueur de la falaise. [Schéma du passage](046.md) · [D201](../divergences.md#d201).
