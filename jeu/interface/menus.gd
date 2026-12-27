@@ -256,14 +256,20 @@ func _curseur(nom: String, cle: String, a: float, b: float, pas: float, format_:
 	slider.step = pas
 	slider.value = options[cle]
 	slider.position = Vector2(371,y+7)
-	slider.size = Vector2(460,29)
+	slider.size = Vector2(325 if cle=="echelle" else 460,29)
 	slider.add_theme_stylebox_override("slider",_style(SOURD,4))
 	slider.add_theme_stylebox_override("grabber_area",_style(MENTHE,4))
 	slider.add_theme_stylebox_override("grabber_area_highlight",_style(OR,4))
 	contenu.add_child(slider)
+	var automatique: Button
+	if cle == "echelle":
+		automatique = _bouton(contenu,"Auto · oui" if options.auto_echelle else "Auto · non",Rect2(717,y,130,40),
+			func():_valeur("auto_echelle",not options.auto_echelle),false,true)
+		automatique.tooltip_text = "Adapte la résolution 3D à la taille de l’écran. Déplacer le curseur la fixe."
 	var label := _label(contenu,format_ % (slider.value*mult),853,y,141,41,17,MENTHE,gras,HORIZONTAL_ALIGNMENT_RIGHT)
 	slider.value_changed.connect(func(v: float):
 		_valeur(cle,int(round(v)) if typeof(Prefs.BASE[cle])==TYPE_INT else v)
+		if automatique: automatique.text = "Auto · non"
 		label.text = format_ % (v*mult))
 
 func _liste(nom: String, cle: String, noms: Array, valeurs: Array=[]) -> void:

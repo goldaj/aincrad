@@ -1,6 +1,9 @@
 extends RefCounted
 
-const FICHIER = "user://preferences.cfg"
+const FICHIER = "user://preferences-0.2.cfg"
+const ANCIEN = "user://preferences.cfg"
+const ECHELLES = [70,90,100,100,120]
+const PIXELS = [921600,1555200,2304000,3686400,8294400]
 const NOMS = ["Économie","Léger","Équilibré","Élevé","Ultra"]
 const PROFILS = ["pc", "cv1", "quest", "vr"]
 const LIBELLES = ["Écran PC","Rift CV1","Quest 1 · PC VR","OpenXR"]
@@ -9,7 +12,7 @@ const LIMITES = [30,45,60,72,90,120,144,165,240,0]
 const ANGLES = [15,30,45,60,90]
 const BASE = {
 	"qualite":2, "horizon":750, "echelle":100, "ombres":2, "vegetation":2, "aa":1,
-	"vent":1.0, "soir":0.0, "fov":77, "sensibilite":1.0, "inverse":false,
+	"auto_echelle":false, "vent":1.0, "soir":0.0, "fov":68, "sensibilite":1.0, "inverse":false,
 	"vol":8.0, "limite":60, "vsync":true, "plein_ecran":false, "son":0.56,
 	"fluidite":false, "angle":30, "vitesse_vr":1.4, "trace":true, "repere":true,
 	"distance_vr":9.0, "infos":false, "boussole":false, "main_gauche":false,
@@ -26,18 +29,32 @@ var profil := "pc"
 var configuration := ConfigFile.new()
 var lecture := OK
 var provisoire := false
+var migre := false
 var profil_vr := "cv1"
 
 func _init(test := false) -> void:
 	provisoire = test
-	if not test and FileAccess.file_exists(FICHIER):
-		lecture = configuration.load(FICHIER)
-		if lecture != OK:
-			configuration.clear()
+	if not test:
+		var premier := not FileAccess.file_exists(FICHIER)
+		var entree := ANCIEN if premier else FICHIER
+		if FileAccess.file_exists(entree):
+			lecture = configuration.load(entree)
+			if lecture != OK:
+				configuration.clear()
+			elif premier:
+				_reprendre_commandes()
 		var nom = configuration.get_value("commun","profil_vr","cv1")
 		if nom in PROFILS and nom != "pc":
 			profil_vr = nom
 	charger("pc")
+
+# Le nouvel Ultra a un tout autre coût. Conserver les commandes, les réglages
+# de confort et les profils casque sans toucher au fichier de la 0.1.
+func _reprendre_commandes() -> void:
+	for cle in ["qualite","horizon","echelle","auto_echelle","ombres","vegetation","aa","vent","soir"]:
+		if configuration.has_section_key("pc",cle):
+			configuration.erase_section_key("pc",cle)
+	migre = true
 
 func charger(nom: String) -> void:
 	profil = nom if nom in PROFILS else "pc"
@@ -78,7 +95,8 @@ func qualite(i: int) -> void:
 	i = clampi(i,0,4)
 	donnees.qualite = i
 	donnees.horizon = [290,480,750,1140,1800][i]
-	donnees.echelle = [70,90,100,100,120][i]
+	donnees.echelle = ECHELLES[i]
+	donnees.auto_echelle = profil == "pc" and i <= 2
 	donnees.ombres = i
 	donnees.vegetation = i
 	donnees.aa = [0,1,1,2,2][i]
@@ -104,10 +122,24 @@ func cible() -> float:
 		return float(donnees.limite)
 	return 90.0
 
+# Budget de pixels recalculé seulement quand la taille ou le profil change.
+# Le curseur manuel et les dimensions natives du casque restent prioritaires.
+func echelle_pour(taille: Vector2i) -> int:
+	if profil != "pc" or not donnees.auto_echelle or taille.x <= 0 or taille.y <= 0:
+		return donnees.echelle
+	var q: int = donnees.qualite
+	var facteur := sqrt(float(PIXELS[q]) / (float(taille.x)*taille.y))
+	return clampi(5 * roundi(20.0*facteur), 55, ECHELLES[q])
+
+func resolution(vue: Viewport, xr: bool) -> void:
+	if not xr:
+		donnees.echelle = echelle_pour(vue.get_window().size)
+	var filtrer: bool = not xr and donnees.echelle < 95 and donnees.qualite > 0 and RenderingServer.get_current_rendering_method() == "forward_plus"
+	vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if filtrer else Viewport.SCALING_3D_MODE_BILINEAR
+	vue.scaling_3d_scale = donnees.echelle*.01
+
 func appliquer(vue: Viewport, xr: bool, test: bool) -> void:
 	vue.msaa_3d = donnees.aa
-	vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vue.scaling_3d_scale = donnees.echelle*.01
 	var sync: bool = donnees.vsync and not xr and not test
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if sync else DisplayServer.VSYNC_DISABLED)
@@ -115,4 +147,5 @@ func appliquer(vue: Viewport, xr: bool, test: bool) -> void:
 			var plein := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 			if plein != donnees.plein_ecran:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if donnees.plein_ecran else DisplayServer.WINDOW_MODE_WINDOWED)
+	resolution(vue,xr)
 	Engine.max_fps = 30 if test else (0 if xr else int(donnees.limite))

@@ -29,6 +29,7 @@ var neutre := false
 var dernier_lieu := ""
 var localisation := 0.
 var delai_hud := .0
+var redimensionnement := 0
 var commande_test: Variant = null
 var commande_forcee := false
 var alerte_xr := ""
@@ -43,6 +44,8 @@ func _ready() -> void:
 	test = "--controle" in args
 	profil = Preferences.new(test)
 	journal.ouvrir(get_viewport(),test)
+	if profil.migre:
+		journal.ecrire("reprise_commandes",{"depuis":"0.1","profil_initial":"equilibre"})
 	if profil.lecture != OK:
 		journal.ecrire("preferences_illisibles",{"erreur":error_string(profil.lecture)})
 	var cherche_vr := "--vr" in args
@@ -268,11 +271,13 @@ func _modifier(cle: String, valeur: Variant) -> void:
 	elif cle == "profil_vr":
 		profil.profil_vr = valeur
 	else:
+		if cle == "echelle":
+			profil.donnees.auto_echelle = false
 		profil.donnees[cle] = valeur
 	journal.ecrire("option", {"cle":cle,"valeur":valeur})
 	if cle in ["horizon","qualite","ombres","vegetation","soir","vent"]:
 		village.regler(profil.donnees)
-	if cle in ["echelle","qualite","aa","plein_ecran","vsync","limite"]:
+	if cle in ["echelle","auto_echelle","qualite","aa","plein_ecran","vsync","limite"]:
 		profil.appliquer(get_viewport(),vr,test)
 		if not vr:
 			journal.cible = profil.cible()
@@ -281,7 +286,7 @@ func _modifier(cle: String, valeur: Variant) -> void:
 	if cle == "son": son.regler(valeur,not neutre)
 	if cle == "trace": journal.trace = valeur
 	interface._appliquer_hud()
-	if cle in ["qualite","profil_vr"] and attente and not vr:
+	if cle in ["qualite","profil_vr","auto_echelle"] and attente and not vr:
 		interface.call_deferred("ouvrir","options")
 	if vr:
 		_sauver()
@@ -379,6 +384,18 @@ func _notification(quoi: int) -> void:
 	if quoi==NOTIFICATION_WM_SIZE_CHANGED:
 		var s := DisplayServer.window_get_size()
 		journal.ecrire("fenetre",{"largeur":s.x,"hauteur":s.y})
+		redimensionnement = Time.get_ticks_msec()+300
+
+func _adapter_resolution() -> void:
+	redimensionnement = 0
+	if not profil.donnees.auto_echelle or vr:
+		return
+	var initiale: int = profil.donnees.echelle
+	profil.resolution(get_viewport(),false)
+	if initiale != profil.donnees.echelle:
+		journal.ecrire("resolution_auto",{"avant":initiale,"apres":profil.donnees.echelle})
+		if attente and interface.page=="options" and interface.onglet==0:
+			interface.call_deferred("ouvrir","options")
 
 func _physics_process(dt: float) -> void:
 	if termine or attente: return
@@ -421,6 +438,7 @@ func _etat() -> Dictionary:
 		"distance_m":snappedf(joueur.distance,.01),"sol":joueur.is_on_floor(),
 		"chocs":joueur.nbr_collisions,"horizon":profil.donnees.horizon,
 		"echelle":profil.donnees.echelle,"msaa":profil.donnees.aa,
+		"auto_echelle":profil.donnees.auto_echelle,"filtre":get_viewport().scaling_3d_mode,
 		"soiree":profil.donnees.soir,"lieu":dernier_lieu,"limite":Engine.max_fps,
 		"echelle_vue":get_viewport().scaling_3d_scale,"focus":not neutre}
 	if vr and immersion!=null:
@@ -429,6 +447,8 @@ func _etat() -> Dictionary:
 
 func _process(dt: float) -> void:
 	if termine: return
+	if redimensionnement > 0 and Time.get_ticks_msec() >= redimensionnement:
+		_adapter_resolution()
 	if not premier_rendu:
 		premier_rendu = true
 		presentation_des_mesures()

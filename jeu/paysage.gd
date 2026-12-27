@@ -62,6 +62,9 @@ func construire() -> void:
 	_matieres()
 	_marque("matieres")
 	_charger_village()
+	if RenderingServer.get_current_rendering_method()=="forward_plus" and DisplayServer.get_name()!="headless":
+		get_viewport().use_occlusion_culling=true
+		_masquer()
 	add_child(atelier)
 	atelier.disposer(modeles,_json("pieces"))
 	statistiques["pieces"]=atelier.compte
@@ -101,14 +104,10 @@ func _matieres() -> void:
 	enduit.shader = preload("res://rendu/enduit.gdshader")
 	enduit.set_shader_parameter("bruit",ambiance.bruit)
 	enduit.set_shader_parameter("vitrines",preload("res://art/vitrines.png"))
-	feuilles.shader = preload("res://rendu/vegetation.gdshader")
-	feuilles.set_shader_parameter("botanique",preload("res://art/botanique.png"))
-	feuilles.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
-	feuilles.set_shader_parameter("ramures",preload("res://art/ramures.png"))
+	_feuillage(false)
 	terre.shader = preload("res://rendu/sol.gdshader")
 	statistiques["matieres_octets"] = Matieres.monter([terre,enduit,ambiance.lointain])
 	terre.set_shader_parameter("bruit",ambiance.bruit)
-	feuilles.set_shader_parameter("campagne",preload("res://art/campagne.png"))
 	masque_gpu=ImageTexture.create_from_image(masque)
 	terre.set_shader_parameter("masque",masque_gpu)
 	var marques:=FileAccess.get_file_as_bytes("res://monde/passage.bin")
@@ -116,6 +115,22 @@ func _matieres() -> void:
 	traces.generate_mipmaps()
 	terre.set_shader_parameter("passage",ImageTexture.create_from_image(traces))
 	terre.set_shader_parameter("etendue",largeur)
+
+# Des boîtes plus petites que les murs laissent les avant-toits, les seuils
+# et les ouvertures visibles. Les deux vues OpenXR évitent ce calcul CPU.
+func _masquer() -> void:
+	for batiment in donnees.batis:
+		var plan:Array=batiment.plan
+		var taille:=Vector3(float(plan[2])-1.354,float(batiment.egout)-.241,
+			float(plan[3])-2.*float(batiment.get("retrait",.68))-.114)
+		var volume:=BoxOccluder3D.new()
+		volume.size=taille
+		var bloc:=OccluderInstance3D.new()
+		bloc.occluder=volume
+		bloc.name="Masque_"+str(batiment.id)
+		bloc.position=Vector3(plan[0],float(batiment.sol)+taille.y*.5+.09,plan[1])
+		bloc.rotation.y=-float(plan[4])
+		add_child(bloc)
 
 func _charger_village() -> void:
 	var village := Node3D.new()
@@ -300,14 +315,10 @@ func _instances(objet: String, tampon: PackedFloat32Array, cellule: Vector2i, la
 	nombre_instances += mm.instance_count
 	var m := MultiMeshInstance3D.new()
 	m.multimesh = mm
-	# Tous les groupes d'une même case changent de silhouette à la même distance.
-	var marge := 11.0 if largeur_lot == BOIS else 5.0
-	var a := Vector3(cellule.x*largeur_lot-marge,-8.0,cellule.y*largeur_lot-marge)
-	var dimension := Vector3(largeur_lot+2*marge,53.0 if largeur_lot == BOIS else 36.0,largeur_lot+2*marge)
-	if largeur_lot == BOIS and maxf(absf(a.x),absf(a.z))>381.:
-		a.y=-19.
-		dimension.y=138.
-	m.custom_aabb = AABB(a,dimension)
+	# Calcul natif des bornes à partir des transformations. On ajoute le débattement
+	# des feuilles au vent. La forêt rassemble ensuite tous ses niveaux dans une boîte commune.
+	m.extra_cull_margin = .79 if largeur_lot == BOIS else .31
+	m.name = "%s_%d_%d_%d" % [objet,cellule.x,cellule.y,niveau]
 	m.set_meta("niveau",niveau)
 	m.set_meta("plante",objet)
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -340,12 +351,19 @@ func _bois() -> void:
 			solides += 1
 	for cle: Vector2i in cases:
 		var groupes: Array = cases[cle]
-		# Toute cellule est visitable en vol. La distance à la vue décide du modèle actif.
+		# La caméra volante doit voir les cimes à toute altitude. Les sept dessins
+		# partagent le même centre pour se relayer sans trou aux changements de portée.
+		var debut := foret.size()
 		for i in ESSENCES.size():
 			if groupes[i].size() > 0:
 				foret.append(_lot(ESSENCES[i],groupes[i],cle,BOIS,0))
 		foret.append(_lot("Bois",groupes[5],cle,BOIS,1))
 		foret.append(_lot("Loin",groupes[5],cle,BOIS,2))
+		var bornes: AABB = foret[debut].multimesh.get_aabb()
+		for i in range(debut+1,foret.size()):
+			bornes=bornes.merge(foret[i].multimesh.get_aabb())
+		for i in range(debut,foret.size()):
+			foret[i].custom_aabb=bornes
 	statistiques["arbres"] = arbres.size()
 	statistiques["troncs"] = solides
 	var cailloux: Array = _json("talus")
@@ -403,11 +421,25 @@ func _herbages() -> void:
 		semis.append(_instances(PLANTES[espece],tampon,cle,CHAMP,espece))
 		if espece==3:
 			semis.append(_instances("Rosette",tampon,cle,CHAMP,4))
+			var commun: AABB=semis[-2].multimesh.get_aabb().merge(semis[-1].multimesh.get_aabb())
+			semis[-1].custom_aabb=commun
+			semis[-2].custom_aabb=commun
 		plantes += n
 	f.close()
 	statistiques["touffes"] = plantes
 
+func _feuillage(fin: bool) -> void:
+	var variante := preload("res://rendu/vegetation_fine.gdshader") if fin else preload("res://rendu/vegetation.gdshader")
+	if feuilles.shader == variante:
+		return
+	feuilles.shader = variante
+	feuilles.set_shader_parameter("botanique",preload("res://art/botanique.png"))
+	feuilles.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
+	feuilles.set_shader_parameter("ramures",preload("res://art/ramures.png"))
+	feuilles.set_shader_parameter("campagne",preload("res://art/campagne.png"))
+
 func regler(o: Dictionary) -> void:
+	_feuillage(o.vegetation >= 3)
 	ambiance.regler(o)
 	atelier.regler(o)
 	foyer.regler(o)

@@ -17,6 +17,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
 	print("CONTROLE ",ProjectSettings.globalize_path(dossier))
 	jeu.commande_test = Vector3.ZERO
+	_preferences()
 	await _images(6)
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
 	_ok(jeu.village.statistiques.modeles>=18 and jeu.village.modeles.has_all(["Chene","Hetre","Charme","Erable","Pommier","Loin","Bois","Herbe","Ble","Fleurs","Culture","Buisson","Galets","Rosette","Humus","Pousse","Prairie","Drue","Seigle","Froment"]),"modeles_blender")
@@ -84,6 +85,27 @@ func _touche(c: Key) -> void:
 	jeu._input(e)
 	jeu.commande_forcee = false
 
+func _preferences() -> void:
+	var p = preload("res://preferences.gd").new(true)
+	p.qualite(4)
+	p.donnees.fov = 55
+	p.donnees.son = .315
+	p.sauver()
+	p.charger("quest")
+	p.donnees.angle = 45
+	p.sauver()
+	p._reprendre_commandes()
+	p.charger("pc")
+	_ok(p.migre and p.donnees.fov==55 and p.donnees.son==.315 and p.donnees.qualite==2 and p.donnees.auto_echelle,"reprise_sans_ancien_ultra")
+	var uhd := Vector2i(3840,2160)
+	_ok(p.echelle_pour(Vector2i(1280,720))==100 and p.echelle_pour(Vector2i(1920,1080))==100 and p.echelle_pour(Vector2i(2560,1440))==80 and p.echelle_pour(uhd)==55,"echelle_selon_fenetre")
+	p.qualite(4)
+	_ok(not p.donnees.auto_echelle and p.echelle_pour(uhd)==120,"ultra_libre")
+	p.charger("quest")
+	_ok(p.donnees.angle==45 and p.echelle_pour(uhd)==85 and p.cible()==72,"profil_quest_independant")
+	p.charger("cv1")
+	_ok(p.echelle_pour(uhd)==90 and p.cible()==90,"profil_cv1_independant")
+
 func _menus() -> void:
 	_ok(jeu.attente,"entree_menu")
 	await _photo("accueil")
@@ -93,6 +115,13 @@ func _menus() -> void:
 		await _images(2)
 		_ok(jeu.interface.onglet==i,"onglet_%d"%i)
 		if i==0 or "--court" not in args: await _photo("reglages_%d"%i)
+	var initiale: int = jeu.profil.donnees.echelle
+	jeu._modifier("echelle",160)
+	jeu._adapter_resolution()
+	_ok(not jeu.profil.donnees.auto_echelle and is_equal_approx(get_viewport().scaling_3d_scale,1.60),"curseur_verrouille")
+	jeu._modifier("auto_echelle",true)
+	_ok(jeu.profil.donnees.echelle==initiale and jeu.profil.donnees.auto_echelle,"curseur_reinitialise")
+	await _images(1)
 	jeu._action("retour")
 	_touche(KEY_M)
 	await _photo("plan")

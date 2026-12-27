@@ -17,7 +17,7 @@ $script = (Resolve-Path outils/horunka/comparer.gd).Path
 & $godot --headless --path jeu --xr-mode off --import
 python -B outils/horunka/ressources.py
 $base = @('--path','jeu','--rendering-method','forward_plus','--xr-mode','off','--audio-driver','Dummy','--disable-vsync','--resolution','1920x1080','--script',$script,'--')
-$serie = @('--vues=place,bois,ble,vol','--profils=2,4','--fov=77')
+$serie = @('--vues=place,bois,ble,vol','--profils=2,4','--fov=68')
 & $godot @base @serie "--sortie=$dossier\images"
 & $godot @base @serie "--sortie=$dossier\temps" --images=120
 ```
@@ -31,6 +31,23 @@ Le moteur doit pouvoir dessiner sur le GPU pour les deux dernières commandes. L
 - **Sortie**. Chaque `mesures.jsonl` contient un objet par pose et profil. Le champ `stabilisation` indique le nombre d’images écartées avant la prise de vue ou la mesure. Vérifier la taille de fenêtre réellement obtenue, l’échelle de rendu et les options, le GPU et la version du moteur. Les intervalles P50 et P95 incluent l’exécution de la scène. Les mesures CPU et GPU du viewport, en millisecondes, peuvent se recouvrir. Les appels, primitives et mébioctets de mémoire vidéo sont des compteurs du moteur pris après le préchauffage. Les primitives comprennent les passes auxiliaires.
 - **Interprétation**. Garder la même résolution, le même angle, les mêmes poses, le même pilote et la même charge de fond. À 60 images/s le budget est de 16,67 ms par image. Signaler les lieux qui dépassent ce budget, les changements de niveau de détail et les problèmes visuels restants. Une moyenne ne suffit pas à valider un casque.
 
-Le [catalogue](../../outils/horunka/vues.json) utilise `[x, hauteur, z, cible_x, cible_hauteur, cible_z]`. Les deux hauteurs sont relatives au terrain échantillonné séparément à chaque extrémité. Toutes les valeurs sont en mètres. Utiliser `--vues=tout` ou une liste de noms séparés par des virgules. Le réglage `--serie=chemin_absolu.json` accepte un autre catalogue, y compris privé. `--fov` va de 55 à 110 degrés. Les profils 0 à 4 suivent le menu du jeu.
+Le [catalogue](../../outils/horunka/vues.json) utilise `[x, hauteur, z, cible_x, cible_hauteur, cible_z]`. Les deux hauteurs sont relatives au terrain échantillonné séparément à chaque extrémité. Toutes les valeurs sont en mètres. Utiliser `--vues=tout` ou une liste de noms séparés par des virgules. Le réglage `--serie=chemin_absolu.json` accepte un autre catalogue, y compris privé. `--fov` va de 55 à 110 degrés. Sa valeur par défaut est celle d’une installation neuve, 68° depuis la 0.2. Conserver explicitement 77° pour reprendre les anciens essais. Les profils 0 à 4 suivent le menu du jeu.
 
 La commande de contrôle des [sources extérieures](../../outils/horunka/ressources.py) relit les fichiers et leurs empreintes SHA-256 hors ligne, vérifie les avis de licence et les fichiers d’import. Le même contrôle est lancé par `livrer.py` pour écrire `Licences/PolyHaven.txt`. Le contrôle de provenance s’effectue lors de la sélection des ressources [Poly Haven sous CC0](https://polyhaven.com/license). Les notices de modèle indiquent les artistes, l’URL, les fichiers et les empreintes des données reçues. La documentation technique consultée couvre les [options en ligne de commande](https://docs.godotengine.org/en/4.8/tutorials/editor/command_line_tutorial.html) et les [compteurs du rendu](https://docs.godotengine.org/en/4.8/classes/class_renderingserver.html).
+
+## Coût du profil de départ · itération du 27 décembre 2026
+
+Comparer le décor du commit `3a3d210` à sa révision de visibilité, de filtrage et d’ombres, avant les retouches de campagne. Profil 2 PC, Godot 4.8, Vulkan Forward+, GTX 1070, angle 68°, 1 920 × 1 080 natif, MSAA 2×, horizon 750 m. Les 75 images mesurées sur chaque vue suivent 24 images de stabilisation. La fenêtre de 3 840 × 1 973 utilise le mode automatique, une échelle de 55 % et FSR 1, avec 90 images mesurées. Les tirets marquent les poses sans mesure à cette taille.
+
+| Vue | Avant, i/s | Après, i/s | Avant P95, ms | Après P95, ms | Grande fenêtre, i/s | Grande fenêtre P95, ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Place | 56,8 | 73,7 | 19,50 | 15,03 | 59,9 | 18,53 |
+| Bois | 44,8 | 83,8 | 24,05 | 13,45 | 65,2 | 16,47 |
+| Blés | 59,8 | 65,7 | 18,49 | 16,62 | 52,2 | 21,21 |
+| Porche | 73,1 | 103,6 | 15,27 | 11,26 | 77,8 | 14,50 |
+| Draps | 43,2 | 93,2 | 24,79 | 12,01 | 72,2 | 15,28 |
+| Vol | 53,9 | 100,7 | 20,34 | 11,35 | — | — |
+| Sphère | 63,4 | 74,5 | 17,59 | 14,58 | — | — |
+| Arche | 64,0 | 78,9 | 17,25 | 14,13 | — | — |
+
+Dans le survol, le simple resserrement des volumes visibles atteint déjà 90,3 i/s. Les appels derrière l’auberge passent de 1 312 à 529 avec l’ensemble des réglages. Le blé, le sous-bois et la proximité des murs sollicitent des calculs différents. Les passes brèves sont sensibles à la température et à l’activité des autres applications. La mesure en grande fenêtre dépasse souvent le budget de 16,67 ms. Conserver l’option d’alléger la végétation et vérifier la fluidité sur une vraie marche. Voir les [paramètres retenus](rendu.md#ce-que-calcule-le-profil-de-départ).

@@ -1,0 +1,115 @@
+uniform sampler2D feuillage : source_color, FILTRE, repeat_disable;
+uniform sampler2D ramures : source_color, FILTRE, repeat_disable;
+uniform sampler2D botanique : source_color, FILTRE, repeat_disable;
+uniform sampler2D campagne : source_color, FILTRE, repeat_disable;
+uniform float prairie = 15.;
+uniform float froment = 6.5;
+uniform float vent = 1.0;
+#include "res://rendu/vent.gdshaderinc"
+#include "res://rendu/air.gdshaderinc"
+varying flat float espece;
+varying float modulation;
+varying vec3 position_monde;
+varying vec3 axe;
+varying float lumiere;
+
+void vertex() {
+	vec3 racine = MODEL_MATRIX[3].xyz;
+	espece = round(UV2.x);
+	modulation = fract(sin(dot(racine.xz, vec2(32.637, 14.13)))*1322.559);
+	vec3 centre = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+	float rayon = max(.01,length(MODEL_MATRIX[0].xyz));
+	vec3 relatif = (centre-racine)/rayon;
+	axe=normalize(vec3(relatif.x,.637+.627*relatif.y,relatif.z));
+	lumiere=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
+	float poids = UV2.y;
+	if (poids>.6) poids*=.054;
+	VERTEX.xz+=oscillation(centre,poids,vent,TIME);
+	position_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 coin = (espece == 11.0) ? vec2(0.0) : (espece == 12.0) ? vec2(0.5,0.0)
+		: (espece == 14.0) ? vec2(0.5) : vec2(0.0,0.5);
+	vec4 feuille;
+	if (espece >= 38.) {
+		coin=vec2(mod(espece,2.),step(39.5,espece))*.5;
+		feuille=texture(campagne,coin+.003+UV*.494);
+		feuille.a*=smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+		float loin=distance(CAMERA_POSITION_WORLD,position_monde);
+		if (espece==38.) feuille.a*=.354+.528*smoothstep(.51*prairie,1.16*prairie,loin);
+		if (espece>=40.) feuille.a*=smoothstep(.432*froment,.766*froment,loin);
+	} else if (espece==37.) {
+		float travers=abs(UV.x-.5)*2.;
+		float pas=UV.y*5.45+travers*.698+.112*sin(travers*3.);
+		float veine=abs(fract(pas)-.5);
+		float grain=sin(UV.y*57.+cos(travers*27.))*.04+.939;
+		float nervure=1.-smoothstep(.0,.118,veine);
+		float cote=1.-smoothstep(.0,.116*UV.y+.027,travers);
+		feuille=vec4(vec3(grain+.218*nervure+.69*cote),1.);
+	} else if (espece >= 30.) {
+		coin = vec2(mod(espece,2.),step(31.5,espece))*.5;
+		feuille = texture(ramures,coin+.003+UV*.494);
+		feuille.a *= smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+	} else if (espece >= 16.) {
+		coin = vec2(mod(espece,2.),step(17.5,espece))*.5;
+		feuille = texture(botanique,coin+.003+UV*.494);
+		feuille.a *= smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+	} else {
+		feuille = texture(feuillage, coin + 0.004 + UV*0.492);
+	}
+	vec3 couleur = feuille.rgb * COLOR.rgb;
+	float v = 1.0 - smoothstep(0.13, 0.91, UV.y);
+	if (espece>=40.) {
+		couleur*=vec3(.822,.951,.962)*(.797+modulation*.258);
+	} else if (espece == 13.0) {
+		couleur = mix(vec3(0.064,0.234,0.026), vec3(0.357,0.711,0.078), v*0.64+modulation*0.36);
+		couleur *= 0.76+feuille.g*0.48;
+	} else if (espece == 15.0) {
+		couleur = mix(vec3(0.43,0.178,0.025), vec3(1.0,0.767,0.192), v);
+	} else if (espece < 13.0) {
+		couleur = mix(couleur, feuille.rgb, 0.39) * (0.88 + 0.31*modulation);
+	}
+	if ((espece>=30. && espece<=33.) || espece==11.) {
+		vec3 clair=vec3(1.038,1.104,.872);
+		vec3 fonce=vec3(.287,.596,.399);
+		couleur*=mix(fonce,clair,clamp(lumiere+.37*(modulation-.48),.17,1.));
+		couleur*=mix(vec3(.686,.913,.717),vec3(1.2,1.12,.876),modulation);
+	}
+	if (espece==38.) {
+		vec3 gazon=vec3(.113,.252,.035)*(.871+.413*modulation);
+		couleur=mix(gazon*(.69+.67*v),couleur,.44);
+	}
+	if (espece==37.) {
+		vec3 ete=vec3(.727,1.193,.773);
+		vec3 automne=vec3(.935,.897,.638);
+		couleur*=mix(ete,automne,modulation);
+		if (position_monde.x<0.) couleur*=mix(vec3(.72,.849,1.13),vec3(.745,.841,.982),smoothstep(.63,.91,modulation));
+	}
+	if (espece == 16. || espece == 17.) {
+		couleur *= vec3(.8,.87,.96)*mix(.77,1.02,modulation);
+	}
+	if (espece >= 13.0) {
+		couleur *= mix(vec3(1.),vec3(1.52,1.146,.85),soir);
+	} else {
+		float poches = sin(position_monde.x*3.1+position_monde.z*2.7+position_monde.y*4.8);
+		couleur *= .94+.12*poches;
+	}
+	ALBEDO = couleur * (0.625 + v*0.536);
+	vec3 delta=position_monde-CAMERA_POSITION_WORLD;
+	float effacement=smoothstep(.647*limite,limite+55.,length(delta));
+	ALPHA = feuille.a*(1.-effacement*.754);
+	FOG=air_au_sol(delta);
+	ALPHA_SCISSOR_THRESHOLD = espece >= 16. ? .277 : .39;
+	vec3 haut = mat3(VIEW_MATRIX)*vec3(0.0,1.0,0.0);
+	if ((espece>=30. && espece<=33.) || espece==11.) haut=mat3(VIEW_MATRIX)*axe;
+	NORMAL = normalize(haut + 0.51*NORMAL*(FRONT_FACING ? 1.0 : -1.0));
+	ROUGHNESS = 1.0;
+}
+
+void light() {
+	float diffus = 0.29 + 0.842*max(dot(NORMAL, LIGHT),0.0);
+	float soleil_dos=pow(max(.0,dot(-LIGHT,VIEW)),3.4);
+	diffus += soleil_dos*.581;
+	DIFFUSE_LIGHT += LIGHT_COLOR * (diffus*ATTENUATION/PI);
+}

@@ -45,7 +45,7 @@ func _lancer() -> void:
 
 
 func defaults() -> Dictionary:
-	return {"vues": "place,bois,ble,vol", "profils": "2", "fov": "77"}
+	return {"vues": "place,bois,ble,vol", "profils": "2", "fov": str(Options.BASE.fov)}
 
 
 func view_file() -> String:

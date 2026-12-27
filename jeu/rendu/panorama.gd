@@ -183,10 +183,11 @@ func regler(o: Dictionary) -> void:
 	soleil.light_angular_distance = .883 if o.ombres>=4 and RenderingServer.get_current_rendering_method()=="forward_plus" else .0
 	soleil.shadow_enabled = o.ombres != 0
 	soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if o.ombres < 3 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	soleil.directional_shadow_max_distance = [0.0,42.0,72.0,123.0,184.0][o.ombres]
+	soleil.directional_shadow_split_1 = .19 if o.ombres==2 else .08
+	soleil.directional_shadow_max_distance = [0.0,42.0,61.0,123.0,184.0][o.ombres]
 	if o.ombres != ombre_actuelle:
 		ombre_actuelle = o.ombres
-		RenderingServer.directional_shadow_atlas_set_size([1024,2048,3072,4096,8192][o.ombres], true)
+		RenderingServer.directional_shadow_atlas_set_size([1024,2048,2048,4096,8192][o.ombres], true)
 	environnement.ambient_light_color = Color("abcaff").lerp(Color("bec3fc"),soir)
 	environnement.ambient_light_energy = lerpf(.411,.382,soir)
 	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)

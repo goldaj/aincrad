@@ -15,12 +15,16 @@ var ombre := -1
 var repere := Vector2i(78933,89174)
 var hauteurs: Texture2D
 var pas := 10.0
+var relief: PackedFloat32Array
+var cote := 0
 
 func initialiser(carte: Texture2D, valeurs: PackedFloat32Array, grille: int, pas_sol: int,
 		etendue: float, modeles: Dictionary) -> void:
 	name="PremierPlan"
 	maillages=modeles
 	pas=pas_sol
+	relief=valeurs
+	cote=grille
 	tapis.shader=preload("res://rendu/brins.gdshader")
 	hauteurs=ImageTexture.create_from_image(Image.create_from_data(grille,grille,false,Image.FORMAT_RF,valeurs.to_byte_array()))
 	tapis.set_shader_parameter("masque",carte)
@@ -56,7 +60,6 @@ func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void
 			carre.position=Vector3(i*BLOC,0,j*BLOC)
 			carre.lod_bias=8.
 			carre.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombres else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			carre.custom_aabb=AABB(Vector3(-.79,-16.,-.79),Vector3(BLOC+1.58,117.,BLOC+1.58))
 			racine.add_child(carre)
 
 func regler(o: Dictionary) -> void:
@@ -72,6 +75,25 @@ func regler(o: Dictionary) -> void:
 	_parcelle(cultures,CEREALES[qualite],BLE[qualite],ombre>=2)
 	repere=Vector2i(78933,89174)
 
+func _borne(carre: MultiMeshInstance3D, ble:bool) -> void:
+	# La surface linéaire par triangle reste dans l’enveloppe de ses quatre nœuds.
+	# Évaluer seulement quand la grille suit le promeneur, jamais sur chaque brin.
+	var o := position+carre.position
+	var milieu := (cote-1)*.5
+	var x0:=clampi(floori((o.x-.11)/pas+milieu),0,cote-2)
+	var z0:=clampi(floori((o.z-.11)/pas+milieu),0,cote-2)
+	var x1:=clampi(ceili((o.x+BLOC+.11)/pas+milieu),x0+1,cote-1)
+	var z1:=clampi(ceili((o.z+BLOC+.11)/pas+milieu),z0+1,cote-1)
+	var bas:=INF
+	var haut:=-INF
+	for z in range(z0,z1+1):
+		for x in range(x0,x1+1):
+			var h:=relief[z*cote+x]
+			bas=minf(bas,h)
+			haut=maxf(haut,h)
+	var taille:=2.04 if ble else 1.07
+	carre.custom_aabb=AABB(Vector3(-.84,bas-.17,-.84),Vector3(BLOC+1.68,haut-bas+taille,BLOC+1.68))
+
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if not cam or qualite < 0:
@@ -82,6 +104,9 @@ func _process(_delta: float) -> void:
 		repere=zone
 		position=Vector3(zone.x*BLOC,0.,zone.y*BLOC)
 		# L'étendue du terrain varie, la forme des parcelles est tirée du masque.
+		for carre in herbe.get_children(): _borne(carre,false)
 		var rayon: float=BLE[qualite]+BLOC
 		cultures.visible = absf(position.z-75.)<26.+rayon and (absf(position.x+49.)<18.+rayon or absf(position.x-56.)<18.+rayon)
+		if cultures.visible:
+			for carre in cultures.get_children(): _borne(carre,true)
 	visible = absf(p.y)<97.+HERBE[qualite] and maxf(absf(p.x),absf(p.z)) < 1940.
