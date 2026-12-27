@@ -50,6 +50,7 @@ from maisons import LANTERNES, maison  # noqa: E402
 from place import rue, campagne, amenagements  # noqa: E402
 from fontaine import bassin  # noqa: E402
 from toits import toitures  # noqa: E402
+from etable import etable  # noqa: E402
 from auberge import galerie  # noqa: E402
 from comptoir import affaires  # noqa: E402
 from instances import enregistrer  # noqa: E402
@@ -164,20 +165,43 @@ def exporter():
             mesh.materials.append(decoupes)
         if len(mesh.materials) > 1:
             mesh.polygons.foreach_set("material_index", anciens)
-    bpy.ops.export_scene.gltf(
-        filepath=str(ART / "hameau.glb"),
-        export_format="GLB",
-        export_texcoords=True,
-        export_normals=True,
-        export_cameras=False,
-        export_lights=False,
-        export_vertex_color="ACTIVE",
-        export_materials="EXPORT",
-        export_animations=False,
-        export_yup=True,
-        export_skins=False,
-        export_morph=False,
-    )
+
+    # Isoler les ressources stables. Un changement de poignée de porte ne réécrit
+    # ni la forêt ni l'horizon dans l'historique du projet.
+    def lot(objet):
+        nom = objet.name
+        if nom.startswith(("Modele_Horizon", "Modele_Balcon")):
+            return "horizons"
+        if nom.startswith(("Modele_", "Massif", "Recolte", "Enclos", "Porte_")):
+            return "modeles"
+        if nom.startswith(("Maison_", "Fleurs_", "Patine_")):
+            return "hameau"
+        return "accessoires"
+
+    groupes = {}
+    for objet in bpy.context.scene.objects:
+        if objet.type == "MESH":
+            groupes.setdefault(lot(objet), []).append(objet)
+    for nom, objets in sorted(groupes.items()):
+        bpy.ops.object.select_all(action="DESELECT")
+        for objet in objets:
+            objet.select_set(True)
+        bpy.context.view_layer.objects.active = objets[0]
+        bpy.ops.export_scene.gltf(
+            filepath=str(ART / f"{nom}.glb"),
+            use_selection=True,
+            export_format="GLB",
+            export_texcoords=True,
+            export_normals=True,
+            export_cameras=False,
+            export_lights=False,
+            export_vertex_color="ACTIVE",
+            export_materials="EXPORT",
+            export_animations=False,
+            export_yup=True,
+            export_skins=False,
+            export_morph=False,
+        )
     (MONDE / "lanternes.json").write_text(
         json.dumps(LANTERNES, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
     )
@@ -216,6 +240,7 @@ def main():
     pieces = []
     toitures(PROFIL["batis"], materiaux, pieces)
     affaires(PROFIL["batis"], materiaux, pieces)
+    etable(PROFIL, materiaux, pieces, altitude)
     enregistrer(pieces, MONDE)
     galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)

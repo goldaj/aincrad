@@ -38,9 +38,11 @@ func regler(o: Dictionary) -> void:
 		var d:float=[24.,35.,54.,93.,157.][q]
 		if type=="crete":
 			d*=1.315
+		if type=="paille":
+			d=[8.,13.,24.,47.,81.][q]
 		if type=="marche":
 			d=[18.,24.,37.,55.,91.][q]
-		m.visible=q>0 or type!="toit"
+		m.visible=q>0 or type not in ["toit","paille"]
 		m.visibility_range_end=minf(d,float(o.horizon)+8.)
 		m.visibility_range_end_margin=minf(d*.096,5.)
 		m.lod_bias=[.6,.79,1.08,1.47,2.38][q]

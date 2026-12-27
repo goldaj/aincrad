@@ -1,7 +1,7 @@
 """Le seuil nord, l'abreuvoir, les cultures et la vie matérielle sans personnages."""
 
 import math
-from math import cos, sin, tau, pi
+from math import tau, pi
 import random
 
 from maillage import (
@@ -24,8 +24,8 @@ from maillage import (
     FLEUR,
     PLEIN,
     BLANC,
-    BLE,
 )
+from etable import roue
 from echoppes import ardoise, forge, petit_dejeuner
 from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND, lampe
 
@@ -110,14 +110,7 @@ def charrette(m, p, angle):
             0.105,
             CHEVRON,
         )
-        for i in range(14):
-
-            def cercle(j):
-                return q + (Y * cos(j * tau / 14) + v * sin(j * tau / 14)) * 0.52
-
-            m.poutre(cercle(i), cercle(i + 1), 0.096, CHENE, BOIS, 0.115)
-            m.poutre(q, cercle(i), 0.052, BOIS_BLOND)
-        m.fut(q - 0.083 * u, q + 0.083 * u, 0.126, 0.126, FONTE, n=10)
+        roue(m, q, u * s, v, 0.546, 0.116, random.Random(741 + s))
         for h in (0.774, 0.959, 1.138):
             m.bloc(p + u * 0.629 * s + Y * h, (0.058, 0.146, 1.799), BOIS_BLOND, BOIS, axes)
             m.bloc(p + v * 0.877 * s + Y * h, (1.222, 0.146, 0.074), CHENE, BOIS, axes)
@@ -243,18 +236,6 @@ def campagne(profil, mat, altitude):
             for h in (0.486, 1.099):
                 m.poutre(a + Y * h, b + Y * h, 0.167, CHENE, BOIS, 0.114)
             m.obstacle((a + b) * 0.5 + Y * 0.62, (d.length + 0.178, 1.32, 0.195), math.atan2(d.z, d.x))
-    for x, z in profil["meules"]:
-        p = V((x, altitude(x, z), z))
-        m.fut(p - 0.05 * Y, p + 1.189 * Y, 1.26, 1.059, "f3bc61", BOIS, 12, nuance=0.11)
-        m.fut(p + 1.189 * Y, p + 1.935 * Y, 1.089, 0.518, "f4c769", BOIS, 12, nuance=0.11)
-        m.fut(p + 1.935 * Y, p + 2.105 * Y, 0.518, 0.107, "ffd785", BOIS, 12)
-        for h in (0.442, 1.034):
-            r = 1.28 - 0.168 * h
-            m.fut(p + Y * h, p + Y * (h + 0.042), r, r - 0.004, "8c5c37", n=12, cap=False)
-        for i in range(21):
-            u, _, v = rotation(i * tau / 21)
-            m.panneau(p + u * 1.04 + 0.876 * Y, v * 0.624, Y * 1.758 - u * 0.419, "ffd293", BLE, 0.06, True)
-        m.obstacle(p + 0.926 * Y, (1.18, 1.91))
     m.finir(mat)
 
 

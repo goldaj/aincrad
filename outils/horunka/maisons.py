@@ -5,6 +5,7 @@ from math import sin, cos, pi, tau
 import random
 
 from ornements import baie, menuiserie
+from portails import entree
 from maillage import (
     ÉTOFFE,
     CHAUME,
@@ -147,60 +148,6 @@ def fenetre(m, v, centre, f, volet, rng, riche, plantes=False, etage=False):
                 m.bloc(p + X * 0.677 * i - 0.897 * Y + 0.088 * face, (0.103, 0.235, 0.179), NOYER, BOIS)
     if plantes:
         jardiniere(m, v, p - 0.71 * Y + 0.355 * face, f, rng)
-
-
-def entree(m, typ, f, flanc, largeur, volet, boutique):
-    devant = Z * f
-    p = devant * flanc
-    m.bloc(p + 1.55 * Y + 0.089 * devant, (largeur + 0.37, 2.834, 0.246), NOYER, BOIS)
-    m.bloc(p + 1.63 * Y + 0.221 * devant, (largeur + 0.08, 2.49, 0.04), OMBRE)
-    couleur = "995134" if boutique else volet
-    n = 12 if largeur > 2 else 8
-    for j in range(n):
-        q = p + X * ((j + 0.5) / n - 0.5) * largeur + 1.615 * Y + 0.26 * devant
-        m.bloc(q, (largeur / n - 0.011, 2.404, 0.062), melange(couleur, 1 + 0.08 * sin(j * 27)), BOIS)
-    for s in (-1, 1):
-        m.bloc(
-            p + X * s * (largeur / 2 + 0.102) + 1.55 * Y + 0.197 * devant, (0.203, 2.89, 0.195), CHENE, BOIS
-        )
-        for h in (0.48, 2.8):
-            m.bloc(
-                p + X * s * (largeur / 2 + 0.11) + h * Y + 0.23 * devant,
-                (0.278, 0.21, 0.218),
-                BOIS_BLOND,
-                BOIS,
-            )
-        for h in (0.76, 2.45):
-            m.bloc(
-                p + X * s * largeur * 0.324 + h * Y + 0.307 * devant, (largeur * 0.36, 0.081, 0.046), FONTE
-            )
-            for r in (0.19, 0.45):
-                m.fut(
-                    p + X * s * r * largeur + h * Y + 0.326 * devant,
-                    p + X * s * r * largeur + h * Y + 0.345 * devant,
-                    0.025,
-                    0.02,
-                    OR,
-                    LAITON,
-                    n=6,
-                )
-        if typ != "etable":
-            q = p + X * s * largeur * 0.245 + 2.065 * Y + 0.322 * devant
-            m.bloc(q, (0.403, 0.403, 0.062), NOYER, BOIS, (X + Y, Y - X, Z))
-            m.bloc(q + 0.037 * devant, (0.303, 0.303, 0.046), "648c92", VITRE, (X + Y, Y - X, Z))
-            for a in (X, Y):
-                m.bloc(q + 0.065 * devant, 0.032 * V((1, 1, 1)) + 0.552 * a, OR, LAITON)
-        q = p + 0.124 * s * X + 1.38 * Y + 0.321 * devant
-        m.bloc(q, (0.118, 0.273, 0.062), FONTE)
-        m.boule(q + 0.081 * devant, (0.072, 0.072, 0.072), OR, LAITON)
-    m.bloc(p + 2.947 * Y + 0.154 * devant, (largeur + 0.692, 0.195, 0.392), CHENE, BOIS)
-    for j in range(3):
-        h = 0.45 - 0.15 * j
-        centre = p + (h * 0.5 - 0.013) * Y + (0.39 + j * 0.37) * devant
-        m.bloc(centre, (largeur + 0.85, h + 0.026, 0.41), "eedabb", BLOC, dessous=False)
-        m.bloc(centre + Y * (h / 2 - 0.022), (largeur + 0.91, 0.062, 0.444), "edd5ae", CHAUX)
-        m.obstacle(centre, (largeur + 0.88, h + 0.026, 0.39), etiquette=m.nom + "-marche")
-    m.obstacle(p + Y * 1.52 + 0.215 * devant, (largeur + 0.43, 3.04, 0.326), etiquette=m.nom + "-porte")
 
 
 def enseigne(m, p, typ, tissu):
@@ -442,7 +389,7 @@ def maison(plan, materiaux):
             for k, yy in enumerate(([1.794, e * 0.51 + 1.348] if haut else [1.894])):
                 if not k and abs(u) < 0.02 and s == f:
                     continue
-                if annexe and j % 2 == 0:
+                if annexe and j not in (1, 5):
                     continue
                 milieu = j - champs // 2
                 if s == f and typ == "restaurant":
@@ -485,6 +432,8 @@ def maison(plan, materiaux):
                 )
         for j in range(1, 4):
             m.bloc((s * a, e / 2, -b + j * b * 0.5), (0.232, e, 0.182), CHEVRON, BOIS)
+        if annexe:
+            continue
         for j in range(4):
             dz = -b + (j + 0.5) * b * 0.5
             m.bloc((s * (a + 0.048), 1.845, dz), (0.137, 1.61, 1.179), NOYER, BOIS)

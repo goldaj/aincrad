@@ -3,7 +3,8 @@ extends Node3D
 
 const Panorama = preload("res://rendu/panorama.gd")
 var atelier := preload("res://rendu/atelier.gd").new()
-const HAMEAU = preload("res://art/hameau.glb")
+const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
+	preload("res://art/modeles.glb"),preload("res://art/horizons.glb")]
 const Matieres = preload("res://rendu/matieres.gd")
 const Prairie = preload("res://rendu/prairie.gd")
 const Herbier = preload("res://rendu/herbier.gd")
@@ -111,8 +112,10 @@ func _matieres() -> void:
 	terre.set_shader_parameter("etendue",largeur)
 
 func _charger_village() -> void:
-	var village := HAMEAU.instantiate()
+	var village := Node3D.new()
 	village.name = "Village"
+	for scene in HAMEAU:
+		village.add_child(scene.instantiate())
 	var batiments := 0
 	for element in village.find_children("*","MeshInstance3D",true,false):
 		var nom := str(element.name)

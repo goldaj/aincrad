@@ -161,10 +161,18 @@ class Lot:
         else:
             self.col.extend([(*rgb(teinte), 1.0)] * n)
 
+    def fibres(self, p):
+        # Déplacer à la fois le fil longitudinal et les cernes entre deux planches,
+        # y compris sur une porte dont tous les montants ont la même hauteur.
+        x, y, z = p
+        a = sin(17.314 * x + 11.517 * y + 7.113 * z)
+        b = cos(9.312 * x - 21.731 * y + 27.473 * z)
+        self.decal = ((0.127 * x + 0.536 * z + 0.76 * a) % 1.0, (0.254 * y + 0.217 * z + 0.578 * b) % 1.0)
+
     def bloc(self, p, taille, ton, mat=PLEIN, axes=AXES, dessous=True):
         """Les planches ont leur fil dans la direction la plus longue."""
         p = V(p)
-        self.decal = ((0.41 * p.x + 0.15 * p.z) % 1, (0.219 * p.y + 0.281 * p.z) % 1)
+        self.fibres(p)
         if mat in (BOIS, GRAVURE) and min(taille) >= 0.108 and max(taille) > 0.492:
             # Huit pans le long du fil. Les reflets restent visibles à hauteur d'œil.
             k = max(range(3), key=lambda j: taille[j])
@@ -183,6 +191,7 @@ class Lot:
 
     def taille_douce(self, p, taille, ton, mat=BOIS, axes=AXES, k=1, coupe=0.026):
         """Biseau dans la section d'une poutre. Axe k dans la longueur."""
+        self.fibres(p)
         a, b = (k + 1) % 3, (k + 2) % 3
         u, v, t = axes[a], axes[b], axes[k]
         g, h, r = taille[a] * 0.5, taille[b] * 0.5, taille[k] * 0.5
