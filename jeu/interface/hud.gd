@@ -94,7 +94,7 @@ func _graphique() -> void:
 		"Rendu   CPU %.2f   GPU %.2f ms"%[info.rendu_cpu_ms,info.rendu_gpu_ms],
 		"%d appels    %d primitives"%[info.appels,info.primitives],
 		"Vidéo %.0f Mio   Textures %.0f Mio"%[info.vram_mio,info.textures_mio],
-		"%d secteurs   +%d   ·   %.1f Mio au sol"%[info.secteurs.actifs,info.secteurs.attente,info.secteurs.tampons_octets/1048576.],
+		"%d secteurs (+%d)   %.1f Mio   %.2f ms"%[info.secteurs.actifs,info.secteurs.attente,info.secteurs.tampons_octets/1048576.,info.secteurs.cout_us*.001],
 		"%s   ·   %.1f m/s   ·   %.0f m"%[info.mode,info.vitesse,info.distance_m],
 		"X %+.2f    Y %.2f    Z %+.2f"%info.position,
 		"%s   ·   %d %%   ·   %d m"%[info.profil,info.echelle,info.horizon]]

@@ -63,6 +63,8 @@ var voisins: Array[Dictionary]=[]
 var limites: Array[Vector4i]=[]
 var retour: Dictionary={}
 var prioritaires:=0
+var rattrapages:=0
+var pic_rattrapage_us:=0
 var avance:=.0
 var initie:=false
 
@@ -446,8 +448,8 @@ func _recevoir() -> void:
 	else: _reponse(paquet)
 	paquet=null
 
-func _installer() -> void:
-	var bloc: Array=prets.pop_front()
+func _installer(i:=0) -> void:
+	var bloc: Array=prets.pop_at(i)
 	var cle: Vector3i=bloc[0]
 	var attente: int=Time.get_ticks_usec()-int(en_cours[cle])
 	en_cours.erase(cle)
@@ -483,21 +485,30 @@ func initialiser(oeil: Vector3) -> void:
 		while not prets.is_empty(): _installer()
 	monde.frondaison.lieu=Vector3.INF
 
-func _atterrir(p: Vector3) -> void:
-	# Saut discontinu sans préavis. Les quelques pieds autour de l'arrivée
-	# passent devant les lots encore en route. Aucun appel de ce type en marche.
-	var proche:=Lecture.new()
-	proche.chemin=chemin
+func _assurer_pied(p: Vector3, rayon: float) -> void:
+	# À l'arrivée après un saut, ou en franchissant une limite si le lecteur
+	# a pris du retard. Les données déjà décompressées passent en premier.
+	var proche: Lecture
+	var debut:=Time.get_ticks_usec()
 	for b in MAILLES.size():
 		if portees[b]<=.0: continue
 		var taille:float=MAILLES[b]
-		for x in range(floori((p.x-3.)/taille),floori((p.x+3.)/taille)+1):
-			for z in range(floori((p.z-3.)/taille),floori((p.z+3.)/taille)+1):
+		for x in range(floori((p.x-rayon)/taille),floori((p.x+rayon)/taille)+1):
+			for z in range(floori((p.z-rayon)/taille),floori((p.z+rayon)/taille)+1):
 				var cle:=Vector3i(x,b,z)
 				if not adresses.has(cle) or actifs.has(cle) or not _present(cle,false): continue
+				if en_cours.has(cle):
+					for i in prets.size():
+						if prets[i][0]==cle:
+							_installer(i)
+							break
+					if actifs.has(cle): continue
+				if proche==null:
+					proche=Lecture.new()
+					proche.chemin=chemin
 				proche.adresses[cle]=adresses[cle]
-				demandes.erase(cle)
-	if proche.adresses.is_empty(): return
+				if demandes.erase(cle): recadrer=true
+	if proche==null: return
 	proche.lire()
 	if not proche.erreur.is_empty():
 		_erreur(proche.erreur)
@@ -508,6 +519,9 @@ func _atterrir(p: Vector3) -> void:
 	for bloc in proche.resultat:
 		_poser(bloc[0],bloc[1])
 		prioritaires+=1
+	if rayon==0.:
+		rattrapages+=proche.adresses.size()
+		pic_rattrapage_us=maxi(pic_rattrapage_us,Time.get_ticks_usec()-debut)
 
 func suivre(oeil: Vector3,dt: float) -> void:
 	if not initie: return
@@ -521,12 +535,18 @@ func suivre(oeil: Vector3,dt: float) -> void:
 	else:
 		var vecteur:Vector3=((oeil-depart)*(.232/maxf(dt,.001))).limit_length(ANTICIPATION)
 		mouvement=mouvement.lerp(vecteur,minf(1.,dt*10.))
+	# Toutes les mailles sont des multiples de 8 m. Aucune vérification
+	# supplémentaire quand on reste dans le même carré élémentaire.
+	var franchit:=floori(oeil.x/8.)!=floori(depart.x/8.) or floori(oeil.z/8.)!=floori(depart.z/8.)
 	depart=oeil
 	cible=oeil+mouvement*.5
 	avance=mouvement.length()*.5
+	if tache>=0 and WorkerThreadPool.is_task_completed(tache): _recevoir()
 	if saut:
-		_atterrir(oeil)
+		_assurer_pied(oeil,3.)
 		origines.fill(Vector3.INF)
+	elif franchit and absf(oeil.y)<211.:
+		_assurer_pied(oeil,0.)
 	# Quand le vol accélère, les petites mailles doivent être revisitées
 	# avant que le bord de leur zone de garde ne passe derrière la caméra.
 	var reste:=4 if pas>12. else 2 if pas>4. else 1
@@ -538,7 +558,6 @@ func suivre(oeil: Vector3,dt: float) -> void:
 		cycle=(b+1)%MAILLES.size()
 		reste-=1
 		if reste<=0:break
-	if tache>=0 and WorkerThreadPool.is_task_completed(tache): _recevoir()
 	if tache<0 and prets.size()<TAILLE_LOT:
 		if recadrer: _priorites()
 		if not ordre.is_empty():
@@ -567,6 +586,7 @@ func bilan() -> Dictionary:
 		"lots":lots,"instances":instances,"tampons_octets":octets,"maximum_octets":maximum_octets,
 		"maximum_lots":maximum_lots,"lectures":lectures,"octets_lus":octets_lus,"entrees":entrees,
 		"sorties":sorties,"attente":attente(),"perimes":recus_tard,"erreurs":erreurs,"sauts":rappels,"retour":retour.size(),"prioritaires":prioritaires,
+		"rattrapages":rattrapages,"pic_rattrapage_us":pic_rattrapage_us,
 		"delai_us":age_us,"delai_max_us":attente_max_us,"lecture_us":dernier_io_us,"lecture_max_us":pic_io_us,
 		"cout_us":cout_us,"pic_us":pic_us,"budget_us":budget_us,"depassements":depassements}
 

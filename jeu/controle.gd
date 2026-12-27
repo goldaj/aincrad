@@ -111,6 +111,28 @@ func _preferences() -> void:
 	_ok(p.donnees.angle==45 and p.echelle_pour(uhd)==85 and p.cible()==72,"profil_quest_independant")
 	p.charger("cv1")
 	_ok(p.echelle_pour(uhd)==90 and p.cible()==90,"profil_cv1_independant")
+	p.charger("pc")
+	p.suivi=dossier+"reprise-test.cfg"
+	_ok(p.marquer_rendu()==OK and not FileAccess.file_exists(p.suivi),"equilibre_sans_temoin")
+	p.qualite(4)
+	p.donnees.aa=3
+	p.donnees.echelle=160
+	p.sauver()
+	_ok(p.dimensions(uhd)==Vector2i(6144,3456) and p.echantillons(uhd)==169869312,"charge_4k_maximale")
+	_ok(p.marquer_rendu()==OK and FileAccess.file_exists(p.suivi),"temoin_avant_rendu")
+	_ok(not p.reprendre_rendu() and p.donnees.qualite==4,"instance_en_cours")
+	_ok(p.fin_rendu()==OK and not FileAccess.file_exists(p.suivi),"fermeture_normale")
+	p.charger("pc")
+	_ok(not p.reprendre_rendu() and p.donnees.aa==3 and p.donnees.echelle==160,"ultra_retenu")
+	var temoin := ConfigFile.new()
+	temoin.set_value("session","processus",-1)
+	temoin.save(p.suivi)
+	p.charger("quest")
+	_ok(not p.reprendre_rendu() and p.donnees.angle==45 and FileAccess.file_exists(p.suivi),"suivi_pc_isole")
+	p.charger("pc")
+	_ok(p.reprendre_rendu() and p.donnees.qualite==2 and p.donnees.auto_echelle and p.donnees.aa==1,"repli_apres_interruption")
+	_ok(p.donnees.fov==55 and p.donnees.son==.315 and p.fin_rendu()==OK and not FileAccess.file_exists(p.suivi),"repli_garde_commandes")
+
 
 func _menus() -> void:
 	_ok(jeu.attente,"entree_menu")
@@ -121,15 +143,39 @@ func _menus() -> void:
 		await _images(2)
 		_ok(jeu.interface.onglet==i,"onglet_%d"%i)
 		if i==0 or "--court" not in args: await _photo("reglages_%d"%i)
+	jeu.interface._onglet(0)
 	var initiale: int = jeu.profil.donnees.echelle
-	jeu._modifier("echelle",160)
+	var aa: int=jeu.profil.donnees.aa
+	var base: int=jeu.profil.donnees.qualite
+	var distance: int=jeu.profil.donnees.horizon
+	var valeur: float=get_viewport().scaling_3d_scale
+	var avant: int=get_viewport().msaa_3d
+	# Cette succession reste une proposition. Même à la résolution maximale du
+	# moniteur de test, le GPU ne doit pas recevoir ces valeurs intermédiaires.
+	jeu._modifier("qualite",4)
+	for cr in range(55,161,5): jeu._modifier("echelle",cr)
+	jeu._modifier("aa",3)
 	jeu._adapter_resolution()
-	_ok(not jeu.profil.donnees.auto_echelle and is_equal_approx(get_viewport().scaling_3d_scale,1.60),"curseur_verrouille")
-	jeu._modifier("auto_echelle",true)
-	_ok(jeu.profil.donnees.echelle==initiale and jeu.profil.donnees.auto_echelle,"curseur_reinitialise")
-	await _images(1)
+	await _images(2)
+	_ok(jeu.edition.donnees.echelle==160 and not jeu.edition.donnees.auto_echelle,"curseur_verrouille")
+	_ok(jeu.profil.donnees.horizon==distance and jeu.profil.donnees.aa==aa and jeu.profil.donnees.qualite==base,"choix_en_attente")
+	_ok(is_equal_approx(get_viewport().scaling_3d_scale,valeur) and get_viewport().msaa_3d==avant,"pas_de_reallocation_intermediaire")
+	_ok(jeu.interface.pied.text.contains("MSAA 8×"),"apercu_charge")
+	if "--court" not in args: await _photo("charge_proposee")
+	jeu._action("defaut")
+	_ok(jeu.edition.donnees.qualite==2 and jeu.profil.donnees.qualite==base,"defaut_differe")
+	jeu._modifier("qualite",base)
+	jeu._modifier("echelle",70)
+	jeu._modifier("aa",0)
 	jeu._action("retour")
+	_ok(jeu.edition==null and not jeu.profil.donnees.auto_echelle and jeu.profil.donnees.aa==0 and is_equal_approx(get_viewport().scaling_3d_scale,.70),"validation_groupee")
+	jeu._action("options")
+	jeu._modifier("aa",aa)
+	jeu._modifier("auto_echelle",true)
+	_ok(jeu.edition.donnees.echelle==initiale and jeu.edition.donnees.auto_echelle,"curseur_reinitialise")
+	await _images(1)
 	_touche(KEY_M)
+	_ok(jeu.edition==null and jeu.profil.donnees.echelle==initiale and jeu.profil.donnees.aa==aa and is_equal_approx(get_viewport().scaling_3d_scale,valeur),"plan_valide_reglages")
 	_ok(jeu.interface.carte.arbres.size()==946,"arbres_du_plan")
 	await _photo("plan")
 	_touche(KEY_ESCAPE)

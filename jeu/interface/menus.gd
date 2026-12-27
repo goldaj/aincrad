@@ -71,6 +71,7 @@ func _appliquer_hud() -> void:
 func _dimension() -> void:
 	if corps.visible and is_instance_valid(panneau):
 		_placer()
+		if page=="options": estimer()
 
 func _placer() -> void:
 	if page == "accueil":
@@ -232,7 +233,25 @@ func _options() -> void:
 		3: _diagnostic()
 	_bouton(panneau,"Valeurs par défaut",Rect2(40,649,205,47),func():action.emit("defaut"),false,true)
 	_bouton(panneau,"Appliquer et revenir",Rect2(800,649,239,47),func():action.emit("retour"),true,true)
-	pied = _label(panneau,"Modifications enregistrées sur ce PC",269,651,518,45,15,CLAIR)
+	pied = _label(panneau,"",260,639,526,66,15,CLAIR,gras,HORIZONTAL_ALIGNMENT_CENTER)
+	estimer()
+
+func taille_prevue() -> Vector2i:
+	if options.plein_ecran and DisplayServer.get_name()!="headless":
+		return DisplayServer.screen_get_size(DisplayServer.window_get_current_screen())
+	return get_window().size
+
+func estimer() -> void:
+	if page!="options" or not is_instance_valid(pied): return
+	var taille := taille_prevue()
+	var d: Vector2i = pref.dimensions(taille)
+	var aa: int = 1 << int(options.aa)
+	var charge: int = pref.echantillons(taille)
+	var lourd := charge>=32000000
+	var premiere := "Rendu ≈ %d × %d   ·   %s   ·   %.1f M échantillons"%[d.x,d.y,"MSAA %d×"%aa if aa>1 else "Sans MSAA",charge/1000000.]
+	var seconde := "Charge très élevée   ·   Risque de saturation du GPU" if lourd else "Le rendu change au retour."
+	pied.text = premiere+"\n"+seconde
+	pied.add_theme_color_override("font_color",Color("ffb382") if lourd else CLAIR)
 
 func _onglet(i: int) -> void:
 	onglet = posmod(i,4)

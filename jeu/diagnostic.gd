@@ -103,7 +103,11 @@ func image(etat: Callable) -> bool:
 		return false
 	var dt := (t-precedent)*.001
 	precedent = t
-	var seuil := 1000.0/maxf(1.0,cible)
+	# Le fond et les menus ont leur propre limite. Ne pas traiter chacune de
+	# leurs images comme une longue pause du jeu.
+	var limite := Engine.max_fps
+	var effective := minf(cible,limite) if limite>0 else cible
+	var seuil := 1000.0/maxf(1.0,effective)
 	valeurs.append(snappedf(dt,.01))
 	serie.append(dt)
 	if serie.size() > SERIE:
@@ -111,13 +115,13 @@ func image(etat: Callable) -> bool:
 	total_images += 1
 	cumul_ms += dt
 	lente = maxf(lente,dt)
-	if dt > seuil:
+	if dt > seuil+.25:
 		depassements += 1
 		lot += 1
 	if dt > 1.5*seuil:
 		retards += 1
 	if dt > maxf(2.4*seuil,45.0):
-		ecrire("pic",{"dt_ms":snappedf(dt,.01),"image":total_images,"position":etat.call().get("position",[])})
+		ecrire("pic",{"dt_ms":snappedf(dt,.01),"cible":effective,"image":total_images,"position":etat.call().get("position",[])})
 	if t-fenetre < 1000000:
 		return false
 	var classe := valeurs.duplicate()
@@ -132,7 +136,7 @@ func image(etat: Callable) -> bool:
 	mesure_gpu = RenderingServer.viewport_get_measured_render_time_gpu(vue)
 	dernier = {
 		"images":n, "total":total_images,"fps":snappedf(n*1000.0/duree,.1),
-		"cible":cible, "budget_ms":snappedf(seuil,.01),
+		"cible":effective, "cible_jeu":cible, "budget_ms":snappedf(seuil,.01),"tolerance_ms":.25,
 		"p50_ms":_pct(classe,.5),"p95_ms":_pct(classe,.95),"p99_ms":_pct(classe,.99),
 		"max_ms":classe.back(),"bas_1_pct":snappedf(1000.0*plus_lentes/maxf(.001,somme),.1),
 		"hors_budget":lot, "rendu_cpu_ms":snappedf(mesure_cpu,.01),"rendu_gpu_ms":snappedf(mesure_gpu,.01),

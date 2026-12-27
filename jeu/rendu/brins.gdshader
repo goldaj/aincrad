@@ -58,7 +58,9 @@ void vertex(){
 	float croissance=epi?.887+.137*s+.118*filon:.331+1.15*s+.273*filon;
 	float intensite=densite*enveloppe;
 	if (intensite<.023) {
-		VERTEX=vec3(.0,-28.,.0);
+		// Rabattre le brin sur son pied. Une éventuelle différence de précision
+		// à la limite du masque ne peut pas étirer un triangle sur plusieurs mètres.
+		VERTEX=vec3(xy.x,base-.009,xy.y);
 		ton=vec3(0.);
 		bord=0.;
 	} else {

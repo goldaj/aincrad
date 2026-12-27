@@ -1,6 +1,7 @@
 extends RefCounted
 
 const FICHIER = "user://preferences-0.2.cfg"
+const SUIVI = "user://rendu-pc.cfg"
 const ANCIEN = "user://preferences.cfg"
 const ECHELLES = [70,90,100,100,120]
 const PIXELS = [921600,1555200,2304000,3686400,8294400]
@@ -31,9 +32,12 @@ var lecture := OK
 var provisoire := false
 var migre := false
 var profil_vr := "cv1"
+var suivi := SUIVI
+var marque := false
 
 func _init(test := false) -> void:
 	provisoire = test
+	if test: suivi = ""
 	if not test:
 		var premier := not FileAccess.file_exists(FICHIER)
 		var entree := ANCIEN if premier else FICHIER
@@ -131,21 +135,79 @@ func echelle_pour(taille: Vector2i) -> int:
 	var facteur := sqrt(float(PIXELS[q]) / (float(taille.x)*taille.y))
 	return clampi(5 * roundi(20.0*facteur), 55, ECHELLES[q])
 
+# Aucune de ces estimations n'altère la cible de rendu. La taille exacte peut
+# encore varier d'un pixel ou si la fenêtre change au moment de la validation.
+func dimensions(taille: Vector2i) -> Vector2i:
+	return Vector2i((Vector2(taille)*(.01*echelle_pour(taille))).round())
+
+func echantillons(taille: Vector2i) -> int:
+	var d := dimensions(taille)
+	return d.x*d.y*(1 << int(donnees.aa))
+
+func charge_elevee() -> bool:
+	return donnees.qualite>2 or donnees.vegetation>2 or donnees.ombres>2 or donnees.aa>1 or donnees.echelle>100
+
+# Témoin réservé au PC. Ne pas confondre une autre instance encore ouverte
+# avec une sortie anormale. Le profil de commandes et les casques restent intacts.
+func _proprietaire() -> int:
+	if suivi.is_empty() or not FileAccess.file_exists(suivi): return 0
+	var f := ConfigFile.new()
+	if f.load(suivi)!=OK: return -1
+	var pid = f.get_value("session","processus",-1)
+	return pid if typeof(pid)==TYPE_INT and pid>0 else -1
+
+func reprendre_rendu() -> bool:
+	if profil!="pc": return false
+	var autre := _proprietaire()
+	if autre==0: return false
+	if autre>0 and OS.is_process_running(autre):
+		if autre!=OS.get_process_id(): suivi=""
+		return false
+	marque = true
+	qualite(2)
+	return true
+
+func marquer_rendu() -> Error:
+	if suivi.is_empty() or profil!="pc" or marque or not charge_elevee(): return OK
+	var f := ConfigFile.new()
+	f.set_value("session","processus",OS.get_process_id())
+	var code := f.save(suivi)
+	marque = code==OK
+	return code
+
+func fin_rendu() -> Error:
+	if not marque: return OK
+	var autre := _proprietaire()
+	if autre>0 and autre!=OS.get_process_id() and OS.is_process_running(autre): return OK
+	marque=false
+	return DirAccess.remove_absolute(ProjectSettings.globalize_path(suivi)) if autre!=0 else OK
+
 func resolution(vue: Viewport, xr: bool) -> void:
 	if not xr:
 		donnees.echelle = echelle_pour(vue.get_window().size)
 	var filtrer: bool = not xr and donnees.echelle < 95 and donnees.qualite > 0 and RenderingServer.get_current_rendering_method() == "forward_plus"
-	vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if filtrer else Viewport.SCALING_3D_MODE_BILINEAR
-	vue.scaling_3d_scale = donnees.echelle*.01
+	# Enlever le FSR avant de suréchantillonner, l'activer après réduction.
+	if not filtrer and vue.scaling_3d_mode!=Viewport.SCALING_3D_MODE_BILINEAR:
+		vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	var facteur: float = donnees.echelle*.01
+	if not is_equal_approx(vue.scaling_3d_scale,facteur):
+		vue.scaling_3d_scale = facteur
+	if filtrer and vue.scaling_3d_mode!=Viewport.SCALING_3D_MODE_FSR:
+		vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
 
 func appliquer(vue: Viewport, xr: bool, test: bool) -> void:
-	vue.msaa_3d = donnees.aa
+	# Réduire les échantillons avant une hausse de résolution. Attendre la
+	# baisse de résolution avant d'ajouter des échantillons.
+	if vue.msaa_3d>donnees.aa: vue.msaa_3d=donnees.aa
 	var sync: bool = donnees.vsync and not xr and not test
 	if DisplayServer.get_name() != "headless":
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if sync else DisplayServer.VSYNC_DISABLED)
+		var mode := DisplayServer.VSYNC_ENABLED if sync else DisplayServer.VSYNC_DISABLED
+		if DisplayServer.window_get_vsync_mode()!=mode:
+			DisplayServer.window_set_vsync_mode(mode)
 		if not test and not xr:
 			var plein := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 			if plein != donnees.plein_ecran:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if donnees.plein_ecran else DisplayServer.WINDOW_MODE_WINDOWED)
 	resolution(vue,xr)
+	if vue.msaa_3d<donnees.aa: vue.msaa_3d=donnees.aa
 	Engine.max_fps = 30 if test else (0 if xr else int(donnees.limite))
