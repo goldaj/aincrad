@@ -66,3 +66,12 @@ Le [fascicule 107 en japonais](https://booklive.jp/product/index/title_id/200559
 Les trois traductions de SAO 2 permettent d’affiner la fin du parcours. Le virage à droite précède une zone éclairée de face. Un peu avant le seuil, une voie latérale traverse le trajet. Le chinois traditionnel indique un angle droit. Au §2400, la version T2 parle d’une provenance à gauche après avoir placé l’angle mort à droite. F2 p. 254 et ZN2F décrivent une entrée dans la voie gauche pour une dizaine de mètres. Cet écart concerne le sens du déplacement. La salle éclairée reste devant le visiteur. [D271](../divergences.md#d271).
 
 La forme carrée du local, la baie unique et le cube central concordent dans T2 §2465, F2 p. 262 et ZN2F. L’[épisode 12](../visuel/12.md) permet de retrouver la courbure des supports, le motif des voûtes et la lumière de la salle sans imposer de dimensions à partir de la perspective.
+
+## Quand la recherche en japonais mêle le roman et ses réécritures
+
+Pour retrouver la proportion du premier disque occupée par la ville, le voisinage utile associe le mot désignant le niveau de base, la comparaison avec un arrondissement de Tokyo et la capacité d’accueil de la ville. Une recherche de cette combinaison retrouve notamment trois fictions.
+
+- [なべさん, Innocent Assassin](https://www.akatsuki-novels.com/stories/view/7968/novel_id~480) et [チャキ, chapitre 3](https://syosetu.org/novel/290193/3.html) donnent environ deux dixièmes et cinq mille habitants. Le premier passage a été lu sur la page du récit, le second dans le texte indexé.
+- [咲哉, Gun Sword 01](https://www.akatsuki-novels.com/stories/view/24486/novel_id~2198) associe environ trois dixièmes et plusieurs dizaines de milliers de personnes. La [présentation du récit](https://www.akatsuki-novels.com/stories/index/novel_id~2198) précise que l’auteur prend pour modèle la version Web.
+
+Ces formulations aident à reconnaître deux traditions et à prévenir une fausse confirmation. **Aucune ne remplace le passage japonais de SAO 1.** Les 20 % des traductions du roman publié restent l’estimation provisoire de référence. Ni ces récits ni les 30 % de la version Web traduite ne donnent un tracé de rempart. Voir [D67](../divergences.md#d67), [D238](../divergences.md#d238) et [D292](../divergences.md#d292).

@@ -290,6 +290,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D289 · Une « place » au bout d’un transfert est-elle toujours la place du portail ?](#d289) | 50, 74, 75 | Départ, arrivée et raccord exceptionnel |
 | [D290 · Le château se resserre-t-il puis s’élargit-il à mi-hauteur ?](#d290) | 1, 100 | Forme du roman et liberté de l’illustrateur |
 | [D291 · Quels lieux fait-on réellement apparaître dans Chromatic Colors ?](#d291) | 1, 5, 8, 20, 22, 25, 29 | Décor du Nouvel Aincrad et numéros de comparaison |
+| [D292 · Les reprises en japonais confirment-elles l’emprise de la Cité ?](#d292) | 1 | Fictions de lecteurs et filiation des textes |
 
 ## D01
 
@@ -1403,7 +1404,7 @@ La section 3 japonaise d’Aria situe un rempart en demi-cercle de 1 km de diam�
 
 **Incidence sur la carte**
 
-La série principale prime pour l’étendue urbaine. Pour le chiffre de 30 % du récit Web traduit, voir D238. Le chiffre de 20 % reste provisoire tant que le japonais de SAO 1 n’a pas été vérifié. Réserver le demi-cercle d’Aria à l’enceinte décrite dans ce passage. Ne pas en faire la limite de la ville de SAO 1. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
+La série principale prime pour l’étendue urbaine. Voir D292 pour les occurrences dans des fictions japonaises de lecteurs. Pour le chiffre de 30 % du récit Web traduit, voir D238. Le chiffre de 20 % reste provisoire tant que le japonais de SAO 1 n’a pas été vérifié. Réserver le demi-cercle d’Aria à l’enceinte décrite dans ce passage. Ne pas en faire la limite de la ville de SAO 1. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4409,7 +4410,7 @@ Le japonais du roman situe la ville au sud. La série principale traduite donne 
 
 **Incidence sur la carte**
 
-Conserver le sud. Ne pas tracer de limite à partir des 30 % de la version Web. Garder les 20 % du roman principal en estimation provisoire et l’enceinte d’Aria à part. La parenté exacte des traductions et la cause de l’écart sont inconnues. D01 et D67.
+Conserver le sud. Ne pas tracer de limite à partir des 30 % de la version Web. Garder les 20 % du roman principal en estimation provisoire et l’enceinte d’Aria à part. La parenté exacte des traductions et la cause de l’écart sont inconnues. D01 et D67. La reprise par un auteur qui déclare suivre l’ancienne version est examinée en D292.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -5364,6 +5365,24 @@ La géographie du SAO initial dispose de références distinctes. Les similitude
 **Incidence sur la carte**
 
 Conserver le phénomène de courbure apparente comme comparaison de perception. Aucun report de coordonnées ni de dimension architecturale de la nouvelle sur la carte initiale.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D292
+
+### Les reprises en japonais confirment-elles l’emprise de la Cité ?
+
+**Fictions de lecteurs et filiation des textes** · [1ᵉʳ](../etages/001.md)
+
+Deux récits japonais de lecteurs reprennent un ordre de grandeur de deux dixièmes, avec cinq mille habitants. On retrouve cette association dans les traductions du premier roman. Aucun de ces récits ne constitue une édition du texte de Kawahara.<br>
+[Innocent Assassin · Cité](https://www.akatsuki-novels.com/stories/view/7968/novel_id~480) · [Monde virtuel · Cité](https://syosetu.org/novel/290193/3.html) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · première ville](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · première ville](https://www.bookwalker.com.tw/product/5087)
+
+Dans Gun Sword, trois dixièmes correspondent à une population bien supérieure. L’auteur indique suivre la version Web. Le passage est compatible avec la traduction de la première version, sans constituer un second témoignage du lieu.<br>
+[Gun Sword · Cité](https://www.akatsuki-novels.com/stories/view/24486/novel_id~2198) · [Gun Sword · origine revendiquée](https://www.akatsuki-novels.com/stories/index/novel_id~2198) · [Web · Aincrad · 01–04](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Les deux lectures numériques circulent donc en japonais en dehors de l’édition originale. Les recherches doivent garder la provenance du paragraphe. Aucun arbitrage supplémentaire en D67 et D238.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

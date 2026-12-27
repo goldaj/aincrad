@@ -15,7 +15,7 @@ Les fiches distinguent le support de la vérification effectuée. La mention sou
 
 ## Couverture du premier SAO
 
-Les nombres comptent les **observations** du tableau principal des fiches, souvenirs compris. Une scène peut fournir plusieurs observations. Un tiret signifie que cette catégorie n’a fourni aucun constat dans la fiche. Les variantes des jeux, les autres mondes, les pistes isolées et les lacunes sont exclues de ce décompte et restent dans le CSV.
+Les nombres comptent les **observations géographiques** retenues pour les fiches, souvenirs localisés compris. Les lignes du CSV marquées « Description ou localisation » et « Scène recoupée avec le roman » forment le même ensemble que le [bilan par étage](bilan.md). Les indices conditionnels et les mentions sans paysage figurent à part dans chaque fiche, sans augmenter les nombres ci-dessous. Une scène peut fournir plusieurs observations. Un tiret signifie que cette catégorie n’a fourni aucun constat dans la fiche. Les variantes des jeux, les autres mondes, les pistes isolées et les lacunes sont exclues de ce décompte et restent dans le CSV.
 
 - **SAO JP**, **Progressive JP** et **Autre texte JP** distinguent les constats issus du texte japonais du cycle principal, des romans Progressive et des autres récits. Une lecture d’extrait est comptée, sans impliquer celle du livre entier. La colonne « ensemble » du CSV donne la famille du premier témoin de chaque observation narrative ou visuelle.
 - **Animé** compte les relevés sur les fichiers fournis, avec minutage. **Autres images** réunit les cartes des éditions japonaises et les autres images observées, y compris galeries et dessins.
@@ -27,32 +27,32 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 
 | [001](../etages/001.md) | 13 | 7 | — | 13 | 7 | — | 32 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 19 |
-| [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 18 |
+| [003](../etages/003.md) | — | 6 | — | — | 1 | 2 | 18 |
 | [004](../etages/004.md) | — | 6 | — | — | 6 | 2 | 32 |
-| [005](../etages/005.md) | — | 4 | — | 1 | 1 | 3 | 17 |
+| [005](../etages/005.md) | — | 4 | — | — | 1 | 3 | 17 |
 | [006](../etages/006.md) | — | 13 | — | — | 2 | 3 | 27 |
 | [007](../etages/007.md) | — | 11 | — | — | 5 | 1 | 18 |
 | [008](../etages/008.md) | 1 | 7 | — | — | 4 | — | 11 |
-| [009](../etages/009.md) | — | 1 | — | — | — | — | 5 |
-| [010](../etages/010.md) | — | — | — | 1 | — | — | 1 |
-| [011](../etages/011.md) | — | — | — | 4 | 1 | — | 3 |
+| [009](../etages/009.md) | — | 1 | — | — | — | — | 4 |
+| [010](../etages/010.md) | — | — | — | — | — | — | 1 |
+| [011](../etages/011.md) | — | — | — | 1 | — | — | 1 |
 | [012](../etages/012.md) | — | — | — | — | — | — | — |
 | [013](../etages/013.md) | — | — | — | — | — | — | — |
 | [014](../etages/014.md) | — | — | — | — | — | — | — |
-| [015](../etages/015.md) | — | — | — | 1 | — | — | — |
+| [015](../etages/015.md) | — | — | — | — | — | — | — |
 | [016](../etages/016.md) | — | — | — | — | — | — | — |
 | [017](../etages/017.md) | — | — | — | — | — | — | — |
 | [018](../etages/018.md) | — | — | — | — | — | — | — |
 | [019](../etages/019.md) | — | — | — | 2 | 2 | — | 2 |
-| [020](../etages/020.md) | — | — | — | 2 | — | — | 2 |
+| [020](../etages/020.md) | — | — | — | 1 | — | — | 1 |
 | [021](../etages/021.md) | — | — | — | — | — | — | — |
-| [022](../etages/022.md) | 15 | — | 5 | 11 | 3 | 1 | 16 |
+| [022](../etages/022.md) | 13 | — | 5 | 9 | 3 | 1 | 16 |
 | [023](../etages/023.md) | — | — | — | — | — | — | — |
 | [024](../etages/024.md) | — | — | — | — | — | — | — |
-| [025](../etages/025.md) | 1 | — | — | — | — | 1 | 1 |
+| [025](../etages/025.md) | 1 | — | — | — | — | — | 1 |
 | [026](../etages/026.md) | — | — | — | — | — | — | — |
 | [027](../etages/027.md) | 1 | — | — | 3 | — | 1 | 2 |
-| [028](../etages/028.md) | — | — | — | 4 | — | — | — |
+| [028](../etages/028.md) | — | — | — | 3 | — | — | — |
 | [029](../etages/029.md) | — | — | — | — | — | — | — |
 | [030](../etages/030.md) | — | — | — | — | — | — | — |
 | [031](../etages/031.md) | — | — | — | — | — | — | — |
@@ -62,7 +62,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [035](../etages/035.md) | 5 | — | — | 5 | 1 | — | 5 |
 | [036](../etages/036.md) | — | — | — | — | — | 1 | 1 |
 | [037](../etages/037.md) | — | — | — | — | — | — | — |
-| [038](../etages/038.md) | — | — | — | — | — | — | 1 |
+| [038](../etages/038.md) | — | — | — | — | — | — | — |
 | [039](../etages/039.md) | — | — | — | — | — | — | 5 |
 | [040](../etages/040.md) | — | — | — | — | — | 1 | 5 |
 | [041](../etages/041.md) | — | — | — | — | — | — | — |
@@ -74,33 +74,33 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [047](../etages/047.md) | 2 | — | — | 3 | 2 | — | 4 |
 | [048](../etages/048.md) | 3 | — | — | 2 | 2 | 1 | 7 |
 | [049](../etages/049.md) | 1 | — | — | 2 | — | — | 1 |
-| [050](../etages/050.md) | 4 | — | 1 | 5 | — | 1 | 9 |
+| [050](../etages/050.md) | 3 | — | 1 | 5 | — | — | 8 |
 | [051](../etages/051.md) | — | — | — | — | — | — | — |
 | [052](../etages/052.md) | — | — | — | — | — | — | — |
 | [053](../etages/053.md) | — | — | — | — | — | — | — |
 | [054](../etages/054.md) | — | — | — | — | — | — | — |
 | [055](../etages/055.md) | 10 | — | — | 6 | 3 | — | 9 |
-| [056](../etages/056.md) | — | — | 1 | 3 | — | 1 | 3 |
-| [057](../etages/057.md) | 3 | — | — | 3 | 1 | 1 | 4 |
+| [056](../etages/056.md) | — | — | — | 3 | — | — | 2 |
+| [057](../etages/057.md) | 3 | — | — | 3 | — | 1 | 4 |
 | [058](../etages/058.md) | — | — | — | — | — | — | 1 |
-| [059](../etages/059.md) | — | — | — | 1 | 1 | 1 | 2 |
-| [060](../etages/060.md) | — | — | — | — | — | — | 1 |
-| [061](../etages/061.md) | 3 | — | — | 5 | — | — | 8 |
+| [059](../etages/059.md) | — | — | — | 1 | — | 1 | 2 |
+| [060](../etages/060.md) | — | — | — | — | — | — | — |
+| [061](../etages/061.md) | 3 | — | — | 5 | — | — | 7 |
 | [062](../etages/062.md) | — | — | — | — | — | — | — |
-| [063](../etages/063.md) | — | — | — | — | — | — | 1 |
+| [063](../etages/063.md) | — | — | — | — | — | — | — |
 | [064](../etages/064.md) | — | — | — | — | — | — | — |
 | [065](../etages/065.md) | — | — | — | — | — | — | 3 |
 | [066](../etages/066.md) | — | — | — | — | — | — | 2 |
-| [067](../etages/067.md) | — | — | — | — | — | — | 2 |
-| [068](../etages/068.md) | — | — | — | — | — | — | 1 |
-| [069](../etages/069.md) | — | — | — | — | — | — | 1 |
-| [070](../etages/070.md) | — | — | — | — | — | — | 2 |
+| [067](../etages/067.md) | — | — | — | — | — | — | — |
+| [068](../etages/068.md) | — | — | — | — | — | — | — |
+| [069](../etages/069.md) | — | — | — | — | — | — | — |
+| [070](../etages/070.md) | — | — | — | — | — | — | — |
 | [071](../etages/071.md) | — | — | — | — | — | — | — |
 | [072](../etages/072.md) | — | — | — | — | — | — | 2 |
-| [073](../etages/073.md) | — | — | — | — | — | — | 1 |
+| [073](../etages/073.md) | — | — | — | — | — | — | — |
 | [074](../etages/074.md) | 5 | — | — | 6 | 2 | 1 | 8 |
 | [075](../etages/075.md) | 4 | — | — | 5 | 1 | — | 5 |
-| [076](../etages/076.md) | — | — | — | — | — | — | 1 |
+| [076](../etages/076.md) | — | — | — | — | — | — | — |
 | [077](../etages/077.md) | — | — | — | — | — | — | — |
 | [078](../etages/078.md) | — | — | — | — | — | — | — |
 | [079](../etages/079.md) | — | — | — | — | — | — | — |
@@ -114,12 +114,12 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [087](../etages/087.md) | — | — | — | — | — | — | — |
 | [088](../etages/088.md) | — | — | — | — | — | — | — |
 | [089](../etages/089.md) | — | — | — | — | — | — | — |
-| [090](../etages/090.md) | — | — | — | — | — | — | 1 |
+| [090](../etages/090.md) | — | — | — | — | — | — | — |
 | [091](../etages/091.md) | — | — | — | — | — | — | — |
 | [092](../etages/092.md) | — | — | — | — | — | — | — |
 | [093](../etages/093.md) | — | — | — | — | — | — | — |
 | [094](../etages/094.md) | — | — | — | — | — | — | — |
-| [095](../etages/095.md) | — | — | — | — | — | — | 1 |
+| [095](../etages/095.md) | — | — | — | — | — | — | — |
 | [096](../etages/096.md) | — | — | — | — | — | — | — |
 | [097](../etages/097.md) | — | — | — | — | — | — | — |
 | [098](../etages/098.md) | — | — | — | — | — | — | — |

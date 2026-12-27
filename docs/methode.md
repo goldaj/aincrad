@@ -70,6 +70,12 @@ Les deux notes excluent les mondes étrangers, le Nouvel Aincrad d’ALO, les ca
 4. **Limiter la portée.** Un dessin en coupe ne livre pas un plan, un temps de marche ne vaut pas une distance métrique sans vitesse connue, un cadrage en hiver ne donne pas un climat. L’absence de lieu dans le corpus signifie « non retrouvé ».
 5. **Réviser par pièce.** Pour une nouvelle preuve, noter édition, langue, chapitre ou plan, site et version. Lier la divergence éventuelle, puis revoir seulement les domaines concernés et motiver tout changement de confiance dans l’historique Git.
 
+### Ce qui entre dans le bilan
+
+La colonne « Repère retenu » recense les familles d’appuis utilisées pour les descriptions et les scènes recoupées avec le roman. « Roman SAO » désigne la série principale. Les mentions de Progressive et Material sont distinctes. Les planches comprennent les illustrations des romans, y compris celles vues dans une édition traduite. La colonne signale un média dès qu’un de ses relevés est retenu, sans valider tous ses détails. Une notice de localisation peut compléter la lecture. Au 36ᵉ, le rôle de la chronologie officielle est déterminant pour nommer le lieu.
+
+Dans le [bilan](bilan.md) et le [décompte des contrôles](originaux.md), seuls « Description ou localisation » et « Scène recoupée avec le roman » sont comptés. Un indice conditionnel peut aider à interpréter une scène déjà localisée. Les mentions sans paysage, les hypothèses, les autres mondes et les pistes secondaires restent en dehors de ce décompte. Les nombres de lignes ne fixent aucune des deux notes.
+
 ### Conventions
 
 Les liens courts ouvrent la source ou la concordance des témoins privés. **JP** désigne la langue du document, **FR** le français et **EN** l’anglais. Une romanisation est un outil de recherche. Le japonais disponible figure à côté des formes instables. Le terme « étage » désigne un plateau entier. Les rubriques de parcours, d’ambiance et de vérification ne prescrivent aucun choix de production.

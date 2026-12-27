@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**93 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**96 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 19 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 20 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 32 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 10 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -157,6 +157,42 @@ La sixième ligne de recrutement a été lue comme une offre au 1ᵉʳ.
 **Limite** — La lecture ne situe pas la ferme par rapport à la Cité et la candidature n’est pas une preuve de parcelle.
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
+
+### F096 · Superficie de la Cité
+
+**À revoir** · なべさん · Innocent Assassin · texte<br>
+[Innocent Assassin · Cité](https://www.akatsuki-novels.com/stories/view/7968/novel_id~480)
+
+Le texte donne environ deux dixièmes du disque pour la ville et la compare à un petit arrondissement de Tokyo.
+
+**Usage proposé** — Identifier le passage à rechercher dans le premier roman, juste avant le second groupe.<br>
+**Limite** — Une formulation parallèle en japonais dans une fiction de lecteur ne confirme pas celle du roman.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](../lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · première ville](https://www.bookwalker.com.tw/product/5087) · [SAO 1 EN · première ville](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [D292](../divergences.md#d292) · [D67](../divergences.md#d67)
+
+### F097 · Accueil de cinq mille personnes
+
+**À revoir** · チャキ · 比企谷八幡と仮想世界（改稿版） · texte<br>
+[Monde virtuel · Cité](https://syosetu.org/novel/290193/3.html)
+
+Le chapitre 3 associe cinq mille habitants et une superficie voisine d’un cinquième du premier disque.
+
+**Usage proposé** — Retrouver l’énoncé en tenant compte des chiffres arabes ou en caractères japonais.<br>
+**Limite** — Parenté probable des formulations. Ne pas compter les occurrences comme des mesures distinctes.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [D292](../divergences.md#d292) · [D67](../divergences.md#d67)
+
+### F098 · Emprise de la Cité dans une variante Web
+
+**Variante** · 咲哉 · Gun Sword · texte<br>
+[Gun Sword · Cité](https://www.akatsuki-novels.com/stories/view/24486/novel_id~2198) · [Gun Sword · origine revendiquée](https://www.akatsuki-novels.com/stories/index/novel_id~2198)
+
+Environ trois dixièmes du disque dans le chapitre 01. L’auteur explique dans sa présentation qu’il suit la version Web.
+
+**Usage proposé** — Identifier la tradition suivie par ce récit. Conserver cette variante en dehors du périmètre du roman publié.<br>
+**Limite** — Ce choix de version ne fournit aucune limite de quartier dans le premier roman édité.
+
+**Contrôle** — [Web · Aincrad · 01–04](https://reekilynn.github.io/ultdonline/sao-web/) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [D292](../divergences.md#d292) · [D238](../divergences.md#d238)
 
 [Retour aux étages](#accès-par-étage)
 
