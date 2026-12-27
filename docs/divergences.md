@@ -236,6 +236,16 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D235 · Que signale le point posé sur la façade du château ?](#d235) | 72 | Projection, récit annexe et jeu |
 | [D236 · Peut-on retrouver un plateau grâce aux trois groupes du jeu de société ?](#d236) | 27 | Découpage des cartes et numéro de l’animé |
 | [D237 · Pointe du dessous, vide ou reflet sous le château ?](#d237) | 1, 100 | Produit intact et illustration de fin |
+| [D238 · La ville occupait-elle trois dixièmes du disque au nord ?](#d238) | 1 | Version Web antérieure en traduction |
+| [D239 · La ville est-elle à l’est sur un disque de 4 km ?](#d239) | 74 | Cote et emplacement propres à un témoin |
+| [D240 · La sortie vers la montagne aux cristaux se fait-elle au 55ᵉ ou au 58ᵉ ?](#d240) | 55, 58 | Déplacement entre témoins |
+| [D241 · Quelle est la dénivellation entre l’observatoire sous bois et le sentier ?](#d241) | 74 | Précision perdue dans certaines traductions |
+| [D242 · La vallée se trouve-t-elle deux ou trois étages sous le front du 49ᵉ ?](#d242) | 46, 47, 49 | Position absolue vérifiée en japonais |
+| [D243 · Les 80 m donnent-ils la hauteur des arbres, celle du plafond ou une limite de montée ?](#d243) | 22 | Changement d’objet pendant une conversation |
+| [D244 · Peut-on placer un quartier en ruine à Algade ?](#d244) | 50 | Nom de ville présent dans un seul témoin vérifié |
+| [D245 · Les références au 18ᵉ impliquent-elles un deuxième chalet ?](#d245) | 18, 22 | Correction signalée par le traducteur |
+| [D246 · Les îles de la version Web établissent-elles l’emplacement de la tour ?](#d246) | 61 | Confusion possible entre deux châteaux |
+| [D247 · Quelle porte de Floria précède la marche vers la colline ?](#d247) | 47 | Inversion répétée ou différence de version à établir |
 
 ## D01
 
@@ -251,7 +261,7 @@ Les traductions de SAO 1 indiquent le nord, T1 §92, F1 p. 18 et V5 p. 11. Le m�
 
 **Incidence sur la carte**
 
-Référence documentaire au sud. Contrôler séparément le passage de la clôture avant de lui attribuer une orientation. Une inversion générale de tous les points cardinaux casserait le panorama local.
+Référence documentaire au sud. Comparer D238 pour la version antérieure. Contrôler séparément le passage de la clôture avant de lui attribuer une orientation. Une inversion générale de tous les points cardinaux casserait le panorama local.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -539,7 +549,7 @@ Le français §108 et l’anglais p. 25 indiquent le nord. Ils font ensuite sort
 
 **Incidence sur la carte**
 
-La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit pas à déplacer toutes les portes. Le fascicule 73 confirme le pont, le cours d’eau et les arbres, sans donner de cap. Vérifier la sortie et la direction du chemin séparément.
+La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit pas à déplacer toutes les portes. Le fascicule 73 confirme le pont, le cours d’eau et les arbres, sans donner de cap. Vérifier la sortie et la direction du chemin séparément. D247 compare deux directions de marche.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -567,8 +577,8 @@ Indexer un seul quartier sous la graphie japonaise et conserver les cinq formes 
 
 **Orientation résolue pour l’animé** · [55ᵉ](../etages/055.md)
 
-À 06:45 de l’épisode 7, 第55層・西の山 désigne la montagne de l’ouest. T2 §810 et 861, F2 p. 93 et 98 concordent. Un index japonais distingue village du nord et montagne de l’ouest.<br>
-[SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
+À 06:45 de l’épisode 7, 第55層・西の山 désigne la montagne de l’ouest. T2 §810 et 861, F2 p. 93 et 98 concordent. La traduction ZN2C distingue village du nord et montagne de l’ouest, comme un index japonais.<br>
+[SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · village et neige](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [Index SAOP · 55](https://w.atwiki.jp/saop/pages/367.html)
 
 L’autre inventaire japonais place la montagne au nord. Le fascicule 38 du tome 1 situe par ailleurs le labyrinthe très loin à l’ouest en sortant de Granzam, sans établir sa proximité avec le sommet.<br>
 [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [SAO 1 · fascicule 38 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/038) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
@@ -1349,7 +1359,7 @@ La section 3 japonaise d’Aria situe un rempart en demi-cercle de 1 km de diam�
 
 **Incidence sur la carte**
 
-La série principale prime pour l’étendue urbaine. Le chiffre de 20 % reste provisoire tant que le japonais de SAO 1 n’a pas été vérifié. Réserver le demi-cercle d’Aria à l’enceinte décrite dans ce passage. Ne pas en faire la limite de la ville de SAO 1. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
+La série principale prime pour l’étendue urbaine. Pour le chiffre de 30 % du récit Web traduit, voir D238. Le chiffre de 20 % reste provisoire tant que le japonais de SAO 1 n’a pas été vérifié. Réserver le demi-cercle d’Aria à l’enceinte décrite dans ce passage. Ne pas en faire la limite de la ville de SAO 1. Une éventuelle zone administrative plus vaste serait une hypothèse sans limite tracée.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -3468,8 +3478,8 @@ Conserver la valeur du roman comme repère provisoire, sans moyenner. Pour un di
 Le premier passage de Fairy Dance et l’épisode 15 présentent une évocation du chalet du 22ᵉ. Le toit et la végétation n’ont pas la même portée qu’une vue pendant un trajet sur le plateau.<br>
 [SAO 3 · Fairy Dance JP](https://booklive.jp/product/index/title_id/382776/vol_no/003) · [T3 · SAO 3 FR](lectures.md#concordance-des-exemplaires) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
 
-Dans son commentaire japonais repris à l’occasion de la diffusion, Kawahara oppose cette ouverture à une scène de la version web en immersion sans apport sensoriel. L’ancienne page du roman n’a pas été vue.<br>
-[Kawahara · diffusion ép. 15](https://yaraon.blog109.fc2.com/blog-entry-12421.html)
+Dans son commentaire japonais repris à l’occasion de la diffusion, Kawahara oppose cette ouverture à une scène de la version web en immersion sans apport sensoriel. Le premier chapitre de la version Web traduite décrit effectivement la coupure des sens, puis un souvenir du chalet plus loin. La rédaction japonaise antérieure n’a pas été vue.<br>
+[Kawahara · diffusion ép. 15](https://yaraon.blog109.fc2.com/blog-entry-12421.html) · [Web · Fairy Dance · Chapter 1: Early Spring, 2015](https://reekilynn.github.io/ultdonline/sao-web/)
 
 **Incidence sur la carte**
 
@@ -3684,8 +3694,8 @@ Garder une option par univers. Une étendue d’eau ou un pont en commun laisse 
 Les deux exemplaires du tome 2 décrivent une course sur les 30 m de la vallée jusqu’à sa petite entrée. Le texte en anglais du tome 8 confirme la vallée au 46ᵉ. Le titre japonais et l’ouverture du tome 2 sont contrôlés, mais la phrase chiffrée dépasse l’aperçu.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [SAO 2 · fascicule 112 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/112)
 
-L’encyclopédie en chinois présente une longueur totale d’environ 30 m. Le guide de YaoiFan4Eva signale les grottes. Les deux sources dérivent de la même scène.<br>
-[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 46](https://w.atwiki.jp/saop/pages/351.html)
+Le passage en chinois traditionnel du tome 2 donne une longueur totale voisine de 30 m. L’encyclopédie en chinois présente une longueur totale d’environ 30 m. Le guide de YaoiFan4Eva signale les grottes. Dans la rédaction Web traduite, le §10 présente une longueur totale, mais le §6 implique le 47ᵉ. D242. Ces témoins reprennent une même scène.<br>
+[SAO 2 ZH · longueur de la vallée](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 46](https://w.atwiki.jp/saop/pages/351.html) · [Web · Ex1.3 · 赤鼻のトナカイ · 01–02](https://reekilynn.github.io/ultdonline/sao-web/)
 
 **Incidence sur la carte**
 
@@ -3851,7 +3861,7 @@ YaoiFan4Eva et Specter Wiki proposent plusieurs îles montagneuses et distinguen
 
 **Incidence sur la carte**
 
-Conserver l’île de la ville. L’île de la tour est une option pour une zone non décrite dans le passage contrôlé. Il n’y a pas de preuve du nombre exact d’îles ou d’un pont entre elles. Voir D24.
+Conserver l’île de la ville. L’île de la tour est une option pour une zone non décrite dans le passage contrôlé. Il n’y a pas de preuve du nombre exact d’îles ou d’un pont entre elles. Voir D24 et D246 pour les îles du château recréé.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4338,6 +4348,186 @@ Le fond du diorama commémoratif représente une structure en cours de dispariti
 **Incidence sur la carte**
 
 Rattacher la pointe inférieure à l’enveloppe intacte. Ni le profil du produit, ni les découpes utilisées pour le moule, ni l’emplacement du reflet ne donnent une cote d’architecture. Le dernier plateau et le support extérieur sont séparés. Voir D174.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D238
+
+### La ville occupait-elle trois dixièmes du disque au nord ?
+
+**Version Web antérieure en traduction** · [1ᵉʳ](../etages/001.md)
+
+Au §71 de l’ancienne version traduite, le nord porte la ville. Le §144 donne environ trois dixièmes du plateau. Sur 10 km de diamètre cela ferait 23,56 km². Au §164 le belvédère septentrional est clôturé.<br>
+[Web · Aincrad · 01–04](https://reekilynn.github.io/ultdonline/sao-web/)
+
+Le japonais du roman situe la ville au sud. La série principale traduite donne environ 20 %, soit 15,71 km² pour le même disque. Aria fournit une enceinte d’une autre échelle.<br>
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](sources/dengeki.md#ex2) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · première ville](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · première ville](https://www.bookwalker.com.tw/product/5087) · [Aria JP · 3](sources/dengeki.md#exp3)
+
+**Incidence sur la carte**
+
+Conserver le sud. Ne pas tracer de limite à partir des 30 % de la version Web. Garder les 20 % du roman principal en estimation provisoire et l’enceinte d’Aria à part. La parenté exacte des traductions et la cause de l’écart sont inconnues. D01 et D67.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D239
+
+### La ville est-elle à l’est sur un disque de 4 km ?
+
+**Cote et emplacement propres à un témoin** · [74ᵉ](../etages/074.md)
+
+Les §29–30 de l’ancienne version traduite décrivent un plateau de près de 4 km de diamètre, une ville du portail à l’est et une forêt avant le labyrinthe. Au chapitre 8, la marche après le bois se fait à l’ouest.<br>
+[Web · Aincrad · 01–04](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Aincrad · 08–11](https://reekilynn.github.io/ultdonline/sao-web/)
+
+SAO 1 publié confirme la ville et le portail. Les traductions décrivent la marche dans le bois et vers la tour. EN1C et ZN1B placent le chemin vers l’ouest, sans fournir ici le diamètre ni la position absolue de la ville.<br>
+[SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087)
+
+**Incidence sur la carte**
+
+Le cap de la prairie peut être commun. Il ne prouve pas l’emplacement absolu du départ ni le diamètre du plateau. Réserver les 4 km et la ville orientale au relevé Web tant que le roman japonais n’est pas confirmé. D211.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D240
+
+### La sortie vers la montagne aux cristaux se fait-elle au 55ᵉ ou au 58ᵉ ?
+
+**Déplacement entre témoins** · [55ᵉ](../etages/055.md) · [58ᵉ](../etages/058.md)
+
+Ex3 situe le village du nord et le massif de l’ouest au 58ᵉ. Au retour, le champ de neige porte à nouveau ce numéro. Une autre histoire, Cold Hand, Warm Heart, évoque une montagne enneigée du 58ᵉ dans sa traduction anglaise.<br>
+[Web · Ex3 · ココロの温度 · 01–02](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Ex3 · ココロの温度 · 03–04](https://reekilynn.github.io/ultdonline/sao-web/) · [Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+
+Dans le tome 2 publié, le fascicule 79 place le village au 55ᵉ. Le récit traduit et le cartouche japonais de l’épisode 7 situent ici la montée vers l’ouest. ZN2C donne le nord pour le village. Le fascicule 80 précise la vue depuis la place.<br>
+[SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · village et neige](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
+
+**Incidence sur la carte**
+
+Conserver le hameau, les cristaux et le puits au 55ᵉ pour le projet. Ne garder au 58ᵉ que les traits soutenus par la nouvelle distincte. L’existence d’une montagne au 58ᵉ ne démontre ni l’identité des sites ni la cause du changement. D21.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D241
+
+### Quelle est la dénivellation entre l’observatoire sous bois et le sentier ?
+
+**Précision perdue dans certaines traductions** · [74ᵉ](../etages/074.md)
+
+Les traductions fournies évoquent le bond au retour sur le chemin, sans chiffrer la différence de niveau. T1 §965–969 et 1001, V5 p. 75 et F1 p. 117.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+Le texte anglais EN1C donne près de dix pieds. Le chinois traditionnel ZN1B donne trois mètres. Le §54 de la version Web traduite donne également trois mètres.<br>
+[SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [Web · Aincrad · 08–11](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Noter environ 3 m au droit du saut, à vérifier sur l’édition japonaise du chapitre 8. Dix pieds mesurent 3,048 m. Le saut ne précise ni la longueur de la pente, ni la hauteur du buisson, ni le dénivelé du chemin entier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D242
+
+### La vallée se trouve-t-elle deux ou trois étages sous le front du 49ᵉ ?
+
+**Position absolue vérifiée en japonais** · [46ᵉ](../etages/046.md) · [47ᵉ](../etages/047.md) · [49ᵉ](../etages/049.md)
+
+L’intertitre du récit japonais indique le 46ᵉ. T2 §2613 et F2 p. 278 situent le lieu trois plateaux sous le 49ᵉ. Un rappel du tome 8 associe le lieu au 46ᵉ.<br>
+[SAO 2 · fascicule 112 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/112) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
+
+Dans Ex1.3, chapitres 1–2 §6, l’écart avec le 49ᵉ est de deux. Le 47ᵉ résulte du calcul. Le §10 décrit la longueur de la vallée et l’issue étroite.<br>
+[Web · Ex1.3 · 赤鼻のトナカイ · 01–02](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Garder la vallée au 46ᵉ. Ne pas créer un second défilé près de Floria ni une route d’accès depuis le 49ᵉ. La discussion du doublet ne change pas la longueur d’environ 30 m, D201.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D243
+
+### Les 80 m donnent-ils la hauteur des arbres, celle du plafond ou une limite de montée ?
+
+**Changement d’objet pendant une conversation** · [22ᵉ](../etages/022.md)
+
+T2 §1568–1569 et F2 p. 169 évoquent un arbre. Aux §1574–1576 le regard traverse la végétation et se porte sur les supports du bord. Le §1586 et F2 p. 170 évoquent un blocage pendant une tentative rapportée.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le jour 1 de 4 Days passe aussi de la cime aux supports et à la roche. La traduction chinoise de SAO 2 donne environ 80 m. La sous-face vers 100 m et le chalet temporairement à 90 m relèvent d’autres passages.<br>
+[Web · Ex2 · 4 Days · Day 1](https://reekilynn.github.io/ultdonline/sao-web/) · [SAO 2 ZH · diamètre et piliers](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022)
+
+**Incidence sur la carte**
+
+Conserver les 80 m comme limite observée pendant un essai d’escalade sur roche. Le lieu de l’essai, l’altitude exacte du départ et la généralisation de cette règle à tous les piliers sont inconnus. Ne pas coter les arbres ou l’épaisseur de la dalle par soustraction.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D244
+
+### Peut-on placer un quartier en ruine à Algade ?
+
+**Nom de ville présent dans un seul témoin vérifié** · [50ᵉ](../etages/050.md)
+
+Au tome 4, §659 du français fourni, le souvenir situe le jeu dans des ruines d’Aincrad. La ville n’est pas donnée. Le tome 1 situe le marché, les commerces et l’échoppe d’Algade sans relier ces lieux aux ruines.<br>
+[T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+La version Web traduite de Fairy Dance, chap. 3, troisième partie §511, donne explicitement le nom d’Algade pour la zone de ruines.<br>
+[Web · Fairy Dance · Chapter 3: The Cage in the Tree (Part 3)](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Conserver la mention comme variante au 50ᵉ. Attendre la formulation japonaise de SAO 4 avant de la rattacher au plan urbain, sans éloigner ou rapprocher par défaut ce secteur du centre.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D245
+
+### Les références au 18ᵉ impliquent-elles un deuxième chalet ?
+
+**Correction signalée par le traducteur** · [18ᵉ](../etages/018.md) · [22ᵉ](../etages/022.md)
+
+Les épisodes du récit Web Ex4 consacrés à la maison sont situés dans le Nouvel Aincrad. Le 22ᵉ est explicitement donné dans la première section de la traduction.<br>
+[Web · Ex4 · 絶剣 · 01–02](https://reekilynn.github.io/ultdonline/sao-web/)
+
+Aux §403 du lot 5–7 et §119 du lot 10–11, des notes signalent le remplacement d’occurrences du 18ᵉ par le 22ᵉ. Le manuscrit japonais correspondant n’a pas été vérifié.<br>
+[Web · Ex4 · 絶剣 · 05–07](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Ex4 · 絶剣 · 10–11](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Documenter la correction dans le corpus du château recréé. Aucune maison du 18ᵉ de SAO ne peut être retenue à partir de ces notes. Le chalet du premier SAO reste au 22ᵉ pour ses propres raisons, D15.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D246
+
+### Les îles de la version Web établissent-elles l’emplacement de la tour ?
+
+**Confusion possible entre deux châteaux** · [61ᵉ](../etages/061.md)
+
+La ville de l’original est sur une île. Le dossier D210 décrit la proposition de deux grandes îles selon deux guides ayant vraisemblablement un texte commun.<br>
+[SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Specter Wiki · 61ᵉ](https://specterscans.me/series/sword-art-online-progressive/world/places/61st-floor-aincrad)
+
+Dans le passage traduit d’Ex4, chap. 3–4 §5, des îles de tailles différentes entourent la ville, avec une petite île un peu au nord. Le cadre est le château recréé. Aucun labyrinthe n’est attribué à cette petite île.<br>
+[Web · Ex4 · 絶剣 · 01–02](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Ex4 · 絶剣 · 03–04](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Ne pas utiliser l’îlot septentrional du Nouvel Aincrad pour fixer la seconde grande île ou la tour du 61ᵉ de SAO. La cote de la rive et le nombre d’îles restent ouverts.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D247
+
+### Quelle porte de Floria précède la marche vers la colline ?
+
+**Inversion répétée ou différence de version à établir** · [47ᵉ](../etages/047.md)
+
+T2 §385 et 400 ainsi que F2 p. 51 et 53 donnent le nord pour la porte puis la marche. La forêt de fleurs géantes est au nord dans ces versions.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le chinois traditionnel de SAO 2 donne la porte sud puis une marche au sud. Les §72 et 88 du lot 6–9 d’Ex1 traduisent aussi un parcours au sud. Dans les deux cas, la forêt de fleurs géantes reste au nord. Le japonais vérifié situe la colline au sud.<br>
+[SAO 2 ZH · sortie de Floria](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [Web · Ex1 · 黒の剣士 · 06–09](https://reekilynn.github.io/ultdonline/sao-web/) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [SAO 2 · fascicule 73 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/073)
+
+**Incidence sur la carte**
+
+La colline est au sud, D19. Une sortie sud est une lecture plausible et cohérente, à contrôler sur le texte japonais de la porte et de la marche. Ne pas retourner comme un bloc toute la carte de Floria, notamment la forêt.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

@@ -73,3 +73,9 @@ Le Renne au nez rouge, T2 §2617 et F2 p. 280, donne **environ 30 m en cinq seco
 | Profondeur de la salle rectangulaire de la tour | Au moins 50 yards, soit au moins 45,72 m | Environ 50 m | Ordres de grandeur compatibles. Aucun diamètre du hall circulaire ne s’en déduit |
 
 [Coupe des accès de la tour et du château](../sources/progressive-3.md#deux-escaliers-et-une-vidange) · [D217](../divergences.md#d217) · [D218](../divergences.md#d218). Ces trois indications sont en attente du passage japonais.
+
+## Cotes locales à conserver séparément
+
+- **Le talus du 74ᵉ**. Le retour sur le chemin après une halte en hauteur donne près de dix pieds ou trois mètres dans deux traductions. Le saut concerne une différence verticale locale. [D241](../divergences.md#d241).
+- **Les montants périphériques**. L’arrêt du jeu après environ 80 m d’ascension sur un support rocheux est rapporté au 22ᵉ. L’endroit de l’essai lui-même reste inconnu. [D243](../divergences.md#d243).
+- **Le défilé du 46ᵉ**. Le chinois traditionnel de SAO 2 donne une longueur totale voisine de 30 m. Le contour des falaises reste indépendant. [D201](../divergences.md#d201).

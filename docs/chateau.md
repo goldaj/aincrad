@@ -105,3 +105,11 @@ La tour du 5ᵉ est décrite comme un cylindre étroit dont le diamètre vaut en
 Le [fascicule 24 de SAO 1](https://booklive.jp/product/index/title_id/20055902/vol_no/024) rappelle l’escalier vers le plateau supérieur à l’occasion du 74ᵉ. Le [souvenir du tome 11](sources/retours.md) précise la forme en spirale en traduction anglaise. Au passage du 1ᵉʳ au 2ᵉ, l’escalier tournant se situe avant le seuil de sortie sur la paroi. Les marches **à l’extérieur** de cette sortie sont une autre volée. Ne pas ajouter les 48 marches d’Aria à toutes les tours. [D160](divergences.md#d160) et [D184](divergences.md#d184).
 
 Un souterrain ou une grotte en zone sûre peuvent exister en dehors des tours de progression, comme le montre la [cache sans étage identifié du tome 5](sources/retours.md). Même dans une ville, la proximité d’une prison et d’un donjon n’atteste pas de galerie commune.
+
+### Limite de montée sur les supports
+
+Dans le tome 2, l’observation des cimes précède celle des montants du bord. T2 §1574–1586 et F2 p. 170 rapportent un essai d’escalade sur roche et un blocage du système à environ **80 m**. Ni le plateau où a eu lieu cette tentative ni l’altitude du point de départ ne sont précisés. Ce nombre ne donne donc aucune hauteur totale de pilier ou d’arbre. [D243](divergences.md#d243).
+
+### Mesures réservées à une autre rédaction
+
+Les [récits Web en traduction](sources/version-web.md) proposent pour la ville de départ un ordre de grandeur voisin de 30 % du premier plateau et un diamètre de près de 4 km pour le 74ᵉ. Ces propositions ne sont pas retenues pour calculer la décroissance des plateaux. Les [20 % du roman principal](divergences.md#d67) restent provisoires. La position de la ville au sud est confirmée en japonais.
