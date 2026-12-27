@@ -1,6 +1,5 @@
 """Le seuil nord, l'abreuvoir, les cultures et la vie matérielle sans personnages."""
 
-import math
 from math import tau, pi
 import random
 
@@ -9,13 +8,10 @@ from maillage import (
     Lot,
     X,
     Y,
-    Z,
     rotation,
     BOIS,
-    BLOC,
     CHAUX,
     LAITON,
-    TUILE,
     BRANCHE,
     HETRE_VERT,
     POMMIER,
@@ -27,7 +23,7 @@ from maillage import (
 )
 from etable import roue
 from echoppes import ardoise, forge, petit_dejeuner
-from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND, lampe
+from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND
 
 
 def table(m, p, a, parasol=False):
@@ -182,61 +178,6 @@ def rue(profil, mat):
             charrette(m, p(5.334, 1.404), -0.796)
             tonneau(m, p(-6.332, 1.099))
         m.finir(mat)
-
-
-def campagne(profil, mat, altitude):
-    gx, gz, delta = profil["porte"]
-    m = Lot("Porte_du_bois", (gx, altitude(gx, gz), gz), groupe="Paysage")
-    for s in (-1, 1):
-        p = s * delta * X
-        m.obstacle(p + 2.037 * Y, (1.472, 4.13))
-        m.fut(p - 0.129 * Y, p + 4.1 * Y, 1.48, 1.23, "e3ccb1", BLOC, n=8, angle=pi / 8)
-        for h, r, teinte in [
-            (0.21, 1.56, "b19982"),
-            (0.693, 1.484, "c1aa8d"),
-            (3.275, 1.372, NOYER),
-            (3.926, 1.447, CHENE),
-        ]:
-            m.fut(p + (h - 0.145) * Y, p + h * Y, r, r, teinte, BLOC if h < 1 else BOIS, 8, angle=pi / 8)
-        for j in range(8):
-            u, _, v = rotation(tau * j / 8)
-            m.bloc(p + u * 1.192 + 2.241 * Y, (0.14, 0.965, 0.252), OMBRE, axes=(u, Y, v))
-            m.poutre(p + u * 1.157 + Y * 3.543, p + u * 1.766 + Y * 4.095, 0.149, CHEVRON)
-            dir1, dir2 = rotation(tau * (j + 0.5) / 8)[0], rotation(tau * (j - 0.5) / 8)[0]
-            m.face(
-                [p + 2.03 * dir1 + 4.111 * Y, p + 2.03 * dir2 + 4.111 * Y, p + 6.5 * Y],
-                "ffd8ba",
-                TUILE,
-                [(0, 1.4), (0.57, 1.4), (0.285, 0)],
-            )
-            m.poutre(p + 2.03 * dir1 + 4.111 * Y, p + 6.5 * Y, 0.131, "ae4733")
-        m.fut(p + Y * 3.988, p + 4.123 * Y, 1.939, 2.032, CHEVRON, BOIS, 8, angle=pi / 8)
-        m.fut(p + Y * 6.375, p + Y * 6.721, 0.123, 0.135, OR, LAITON, 8)
-        m.boule(p + Y * 6.753, (0.143, 0.143, 0.143), OR, LAITON)
-        lampe(m, p - X * s * 1.587 + Y * 2.39, 1.47)
-        m.poutre(p - X * s * 1.04 + Y * 2.929, p - X * s * 1.677 + Y * 2.929, 0.071, FONTE)
-        ligne = X * s * (17 - delta) + Z * 4
-        m.poutre(p + 1.1 * Y, p + ligne + 1.1 * Y, 0.278, CHENE)
-        m.poutre(p + 0.524 * Y, p + ligne + 0.524 * Y, 0.15, CHEVRON)
-        for t in (0.31, 0.65, 1):
-            m.bloc(p + ligne * t + 0.739 * Y, (0.327, 1.579, 0.327), CHEVRON, BOIS)
-        m.obstacle(p + ligne * 0.5 + 0.649 * Y, (ligne.length, 1.348, 0.29), math.atan2(ligne.z, ligne.x))
-    m.finir(mat)
-    m = Lot("Enclos", groupe="Paysage")
-    for ligne in profil["barrieres"]:
-        for (x, z), (u, v) in zip(ligne, ligne[1:]):
-            a = V((x, altitude(x, z), z))
-            b = V((u, altitude(u, v), v))
-            d = b - a
-            n = math.ceil(d.length / 3.15)
-            for i in range(n + 1):
-                p = a + d * i / n
-                m.bloc(p + Y * 0.687, (0.235, 1.47, 0.235), CHEVRON, BOIS)
-                m.bloc(p + Y * 1.382, (0.261, 0.109, 0.263), BOIS_BLOND, BOIS)
-            for h in (0.486, 1.099):
-                m.poutre(a + Y * h, b + Y * h, 0.167, CHENE, BOIS, 0.114)
-            m.obstacle((a + b) * 0.5 + Y * 0.62, (d.length + 0.178, 1.32, 0.195), math.atan2(d.z, d.x))
-    m.finir(mat)
 
 
 def amenagements(profil, mat, sol):

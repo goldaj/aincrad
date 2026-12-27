@@ -19,6 +19,7 @@ from maillage import (  # noqa: E402
     ARDOISE,
     LAITON,
     LAMPE,
+    FER,
     FEUILLE,
     BRANCHE,
     TOUFFE,
@@ -47,7 +48,9 @@ from maillage import (  # noqa: E402
     decoupe,
 )
 from maisons import LANTERNES, maison  # noqa: E402
-from place import rue, campagne, amenagements  # noqa: E402
+from place import rue, amenagements  # noqa: E402
+from lisiere import campagne  # noqa: E402
+from ferronnerie import luminaires  # noqa: E402
 from fontaine import bassin  # noqa: E402
 from toits import toitures  # noqa: E402
 from parvis import parvis  # noqa: E402
@@ -141,8 +144,8 @@ def materiau(index, nom):
         relier(source, mix.inputs[2])
         resultat = mix.outputs[0]
     relier(resultat, pbr.inputs["Base Color"])
-    pbr.inputs["Roughness"].default_value = 0.41 if index in (LAITON, CUIVRE, ÉMAIL) else 0.833
-    pbr.inputs["Metallic"].default_value = 0.57 if index in (LAITON, CUIVRE) else 0.018
+    pbr.inputs["Roughness"].default_value = 0.41 if index in (FER, LAITON, CUIVRE, ÉMAIL) else 0.833
+    pbr.inputs["Metallic"].default_value = 0.57 if index in (FER, LAITON, CUIVRE) else 0.018
     if index in (LAMPE, FEU):
         relier(resultat, pbr.inputs["Emission Color"])
         pbr.inputs["Emission Strength"].default_value = 0.79
@@ -243,12 +246,13 @@ def main():
     affaires(PROFIL["batis"], materiaux, pieces)
     etable(PROFIL, materiaux, pieces, altitude)
     parvis(PROFIL, materiaux, MONDE, altitude, pieces)
-    enregistrer(pieces, MONDE)
+    campagne(PROFIL, materiaux, altitude, pieces)
     galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)
     rue(PROFIL, materiaux)
-    campagne(PROFIL, materiaux, altitude)
     amenagements(PROFIL, materiaux, altitude)
+    luminaires(materiaux, LANTERNES, pieces)
+    enregistrer(pieces, MONDE)
     pepiniere(materiaux)
     horizons(materiaux, sol, PROFIL, MONDE)
     bpy.data.collections["Horizons"].hide_render = True

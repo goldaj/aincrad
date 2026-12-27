@@ -220,7 +220,36 @@ void fragment() {
 		rugosite = .155;
 	} else if (touche == 7.0 || touche == 26.) {
 		float danse = (sin(TIME*9.+monde.z)+sin(TIME*15.3+monde.x*5.))*.075;
-		EMISSION = base*(touche==26. ? 2.65+danse*3. : .45+soir*(3.46+danse));
+		if (touche==26.) {
+			float pulsation=sin(TIME*3.+monde.z*10.+monde.x*14.)*.5+.5;
+			float eclat=smoothstep(.15,.83,t+.253*pulsation-.146);
+			base*=mix(.48,1.08,eclat);
+			EMISSION=base*(.96+eclat*2.85+danse);
+			rugosite=.663;
+		} else {
+			vec2 verre=UV-vec2(.5,.53+.08*danse);
+			float centre=1.-smoothstep(.0,.618,length(verre*vec2(.57,1.183)));
+			float reflet=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.84);
+			float bulle=texture(bruit,cour*4.529).r;
+			float foyer=centre*(.61+.56*bulle+.72*danse);
+			base=mix(vec3(.286,.104,.033),vec3(1.,.817,.449),foyer)*(.829+.28*t);
+			base+=.49*reflet*vec3(.39,.562,.832);
+			EMISSION=base*(.12+foyer*.449+soir*(.8+2.617*foyer));
+			rugosite=.135+.089*bulle;
+			SPECULAR=.812;
+		}
+	} else if (touche==42.) {
+		// Acier brossé et poli. Les fines rayures suivent les coordonnées de la forge.
+		float effleure=1.-clamp(dot(NORMAL,VIEW),0.,1.);
+		float traits=texture(bruit,UV*vec2(1.37,19.87)+.04*t).r;
+		float grain=texture(bruit,cour*6.79).r;
+		float usure=smoothstep(.531,.872,.6*patine+.307*traits+.16*grain);
+		base*=.814+.184*traits+.103*grain;
+		base=mix(base,vec3(.176,.093,.069),.392*usure);
+		float arete=smoothstep(.392,.853,dot(rayon,soleil));
+		base+=vec3(.72,.814,.95)*(.081*effleure*effleure+.089*arete);
+		rugosite=clamp(.318+.141*t-.182*traits+.234*usure-.201*base.r,.118,.681);
+		METALLIC=.854-.183*usure;
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
 		if (touche==25. && UV2.y>3.5) base=decor_poterie(UV,patine);

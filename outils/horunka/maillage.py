@@ -18,6 +18,7 @@ GRÈS, ÉTOFFE, GRAVURE, CUIVRE, TERRE, ÉMAIL, FEU = range(20, 27)
 CHAUME, ROC, MOUSSE = range(27, 30)
 CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON = range(30, 34)
 BRIN, TIGE, GRAIN, CULTURE, HERBE_FINE, FLEURS_SAUVAGES, EPI, POTAGER = range(34, 42)
+FER = 42
 
 
 def decoupe(t):
@@ -78,6 +79,7 @@ NOMS = [
     "Floraison sauvage",
     "Épis",
     "Potager",
+    "Acier",
 ]
 BLANC = "ffffff"
 COLLISIONS = []
@@ -225,7 +227,7 @@ class Lot:
         j = axial(pts[1] - pts[0])[1]
         ordonnée = 0.0
         avant = []
-        lisse = mat in (LAITON, ÉMAIL, CUIVRE, GRÈS, FRUIT) and n >= 6
+        lisse = mat in (FER, LAITON, ÉMAIL, CUIVRE, GRÈS, FRUIT) and n >= 6
         anorm = []
         for h, p in enumerate(pts):
             axe = (pts[min(h + 1, len(pts) - 1)] - pts[max(0, h - 1)]).normalized()
@@ -312,7 +314,7 @@ class Lot:
         def arrondi(points, teinte):
             # Sur un ellipsoïde la normale suit le gradient, y compris aux pôles.
             ns = None
-            if mat in (FRUIT, LAITON, ÉMAIL, CUIVRE, TERRE, GRÈS, LAMPE) and min(taille) > 0.0:
+            if mat in (FRUIT, FER, LAITON, ÉMAIL, CUIVRE, TERRE, GRÈS, LAMPE) and min(taille) > 0.0:
                 ns = [
                     V((v.x / (rx * rx), v.y / (ry * ry), v.z / (rz * rz))).normalized()
                     for v in (q - p for q in points)

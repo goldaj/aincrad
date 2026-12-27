@@ -53,6 +53,8 @@ func regler(o: Dictionary) -> void:
 			d=[8.,13.,24.,47.,81.][q]
 		if type=="rue":
 			d=[8.,12.,18.,25.,44.][q]
+		if type=="fanal":
+			d=[80.,95.,127.,178.,234.][q]
 		if type=="arbre":
 			d=minf(510.,float(o.horizon)+8.)
 		if type=="marche":

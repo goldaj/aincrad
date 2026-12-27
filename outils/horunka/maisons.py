@@ -1,7 +1,7 @@
 """Les dix maisons du plan. Tout détail de façade est une proposition du projet."""
 
 import math
-from math import sin, cos, pi, tau
+from math import sin, cos, pi
 import random
 
 from ornements import baie, menuiserie
@@ -21,7 +21,6 @@ from maillage import (
     PLEIN,
     BLOC,
     VITRE,
-    LAMPE,
     CHAUX,
     BRANCHE,
     FLEUR,
@@ -59,24 +58,6 @@ def lampe(m, p, taille=1):
     p = V(p)
     # Repère du verre en mètres. Le moteur peut éteindre la lumière sans cacher la lanterne.
     LANTERNES.append([round(v, 4) for v in (*m.monde(p), taille)])
-
-    def cone(y0, y1, r0, r1, ton, mat=PLEIN):
-        m.fut(p + Y * y0 * taille, p + Y * y1 * taille, r0 * taille, r1 * taille, ton, mat, n=6)
-
-    cone(-0.3, -0.16, 0.055, 0.185, FONTE)
-    cone(-0.16, 0.15, 0.143, 0.18, "ffd584", LAMPE)
-    cone(0.15, 0.31, 0.224, 0.05, FONTE)
-    cone(0.31, 0.38, 0.046, 0.044, OR, LAITON)
-    for i in range(6):
-        offset = X * cos(tau * i / 6) + Z * sin(tau * i / 6)
-        m.poutre(
-            p + (offset * 0.144 - Y * 0.17) * taille,
-            p + (offset * 0.181 + Y * 0.16) * taille,
-            0.019 * taille,
-            FONTE,
-            PLEIN,
-        )
-    cone(-0.34, -0.28, 0.04, 0.045, OR, LAITON)
 
 
 def jardiniere(m, v, p, f, rng):
