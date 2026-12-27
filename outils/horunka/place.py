@@ -1,12 +1,11 @@
 """Le seuil nord, l'abreuvoir, les cultures et la vie matérielle sans personnages."""
 
-from math import tau, pi
+from math import pi
 import random
 
 from maillage import (
     V,
     Lot,
-    X,
     Y,
     rotation,
     BOIS,
@@ -16,83 +15,18 @@ from maillage import (
     HETRE_VERT,
     POMMIER,
     FLORAISON,
-    FRUIT,
     FLEUR,
-    PLEIN,
     BLANC,
 )
 from etable import roue
-from echoppes import ardoise, petit_dejeuner
+from recolte import Etal
+from echoppes import ardoise
+from terrasse import table
 from forge import forge
-from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND
+from maisons import OR, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND
 
 
-def table(m, p, a, parasol=False):
-    p = V(p)
-    u, _, v = rotation(a)
-    for i in (-1, 0, 1):
-        m.bloc(p + Y * 0.808 + i * 0.267 * v, (1.697, 0.091, 0.251), BOIS_BLOND, BOIS, rotation(a))
-    for s in (-1, 1):
-        m.bloc(p + Y * 0.477 + 0.836 * s * v, (1.861, 0.087, 0.382), CHENE, BOIS, rotation(a))
-        for t in (-1, 1):
-            q = p + u * 0.631 * t
-            m.poutre(q + 0.437 * s * v, q + 0.207 * s * v + 0.765 * Y, 0.119, CHEVRON)
-            m.bloc(q + Y * 0.209 + 0.835 * s * v, (0.188, 0.449, 0.285), CHEVRON, BOIS, rotation(a))
-            m.bloc(q + Y * 0.357, (0.127, 0.11, 1.77), NOYER, BOIS, rotation(a))
-            centre = p + 0.343 * t * u + 0.203 * s * v + 0.856 * Y
-            m.fut(centre, centre + 0.023 * Y, 0.13, 0.157, "ede3c4", n=10)
-            m.fut(centre + 0.022 * Y, centre + 0.026 * Y, 0.117, 0.123, "c18e68", n=10)
-    m.obstacle(p + 0.39 * Y, (1.739, 0.795, 2.013), a)
-    if parasol:
-        m.fut(p + 0.72 * Y, p + 3.254 * Y, 0.045, 0.031, CHENE, BOIS, n=8)
-        for j in range(16):
-            u0 = rotation(tau * j / 16)[0]
-            u1 = rotation(tau * (j + 1) / 16)[0]
-            t = "b9432b" if j % 2 else LIN
-            q0, q1 = (p + 2.464 * Y + 1.623 * v for v in (u0, u1))
-            m.face([p + 3.203 * Y, q1, q0], t, CHAUX)
-            m.face([q0, q1, (q0 + q1) / 2 - Y * 0.204], t, CHAUX)
-            m.poutre(p + Y * 3.16, q0 - 0.023 * Y, 0.028, BOIS_BLOND)
-        m.boule(p + 3.24 * Y, (0.066, 0.1, 0.066), OR, LAITON)
-    else:
-        m.fut(p + 0.847 * Y, p + 1.125 * Y, 0.113, 0.067, POTERIE, CHAUX, 9)
-        for i in range(3):
-            m.panneau(p + 1.237 * Y, rotation(i * 1.047)[0] * 0.413, 0.393 * Y, LIN, FLEUR, 0.022, True)
-
-
-def tonneau(m, p, s=1.0):
-    p = V(p)
-    for h1, r1, h2, r2 in [(0, 0.363, 0.49, 0.448), (0.49, 0.448, 0.991, 0.36)]:
-        m.fut(p + Y * h1 * s, p + Y * h2 * s, r1 * s, r2 * s, CHENE, BOIS, n=14, nuance=0.12)
-    for h, r in [(0.073, 0.394), (0.283, 0.433), (0.718, 0.424), (0.919, 0.392)]:
-        m.fut(p + (h - 0.036) * s * Y, p + (h + 0.036) * s * Y, (r - 0.002) * s, r * s, FONTE, PLEIN, n=14)
-    m.fut(p + 0.99 * s * Y, p + s * Y, 0.291 * s, 0.295 * s, BOIS_BLOND, BOIS)
-    m.obstacle(p + Y * 0.5 * s, (0.432 * s, s))
-
-
-def corbeille(m, p, s=1.0, fruits=True):
-    rng = random.Random(str(p))
-    p = V(p)
-    m.fut(p, p + Y * 0.427 * s, 0.28 * s, 0.414 * s, BOIS_BLOND, BOIS, 16, nuance=0.135)
-    for i in range(5):
-        hauteur = (0.062 + i * 0.089) * s
-        r = (0.318 + 0.028 * i) * s
-        m.fut(
-            p + Y * hauteur, p + Y * (hauteur + 0.028 * s), r, r + 0.003 * s, CHENE, BOIS, n=16, cap=False
-        )
-    m.fut(p + 0.426 * s * Y, p + 0.43 * s * Y, 0.38 * s, 0.382 * s, OMBRE, n=12)
-    if fruits:
-        for i in range(21):
-            a = (i if i < 14 else i + 0.42) * tau / (14 if i < 14 else 6)
-            q = p + s * (Y * (0.456 if i < 14 else 0.516) + rotation(a)[0] * (0.303 if i < 14 else 0.145))
-            r = rng.uniform(0.067, 0.088) * s
-            m.boule(q, (r, 0.959 * r, r), rng.choice(["c93425", "e64e2a", "ffa13d"]), FRUIT, 6, 4)
-            m.poutre(q + Y * 0.04 * s, q + Y * 0.101 * s + X * 0.014, 0.012 * s, NOYER)
-        m.boule(p + Y * 0.564 * s, (0.083 * s, 0.078 * s, 0.082 * s), "f58230", FRUIT)
-    m.obstacle(p + Y * 0.264 * s, (0.416 * s, 0.543 * s))
-
-
-def charrette(m, p, angle):
+def charrette(m, p, angle, etal):
     p = V(p)
     axes = rotation(angle)
     u, _, v = axes
@@ -115,8 +49,8 @@ def charrette(m, p, angle):
             m.bloc(p + u * 0.662 * s + v * 0.718 * t + Y * 0.926, (0.102, 0.741, 0.093), NOYER, BOIS, axes)
     m.obstacle(p + 0.61 * Y, (1.843, 1.242, 1.867), angle)
     m.obstacle(p + 1.964 * v + 0.214 * Y, (1.047, 0.551, 2.073), angle)
-    corbeille(m, p + Y * 0.686 - 0.341 * v, 1.122)
-    corbeille(m, p + Y * 0.686 + 0.466 * v, 1.006)
+    etal.panier(p + Y * 0.686 - 0.341 * v, 1.122)
+    etal.panier(p + Y * 0.686 + 0.466 * v, 1.006)
 
 
 def fleurs(m, p, s, rng):
@@ -150,40 +84,38 @@ def rue(profil, mat, depot):
             if b["type"] == "armes" and i == 1:
                 continue
             fleurs(m, ((w * 0.5 - 1.397) * i, 0, f * (flanc + 0.439)), rng.uniform(0.834, 1.22), rng)
+        etal = Etal(m, depot)
         type_ = b["type"]
 
         def p(u, v):
             return V((u, 0, f * (flanc + v)))
 
         if type_ == "restaurant":
-            table(m, p(6.056, 2.178), 0.047, True)
-            table(m, p(-5.747, 1.975), -0.12)
-            petit_dejeuner(m, p(-5.747, 1.975) + Y * 0.856, -0.12)
-            petit_dejeuner(m, p(6.056, 2.178) + Y * 0.856, 0.047)
+            table(m, p(6.056, 2.178), 0.047, etal, True)
+            table(m, p(-5.747, 1.975), -0.12, etal)
             ardoise(m, p(2.897, 2.382), -0.321, "254343", "cafe")
-            tonneau(m, p(3.127, 0.729))
-            corbeille(m, p(-3.251, 0.646), 1.214)
+            etal.fut(p(3.127, 0.729))
+            etal.panier(p(-3.251, 0.646), 1.214)
         if type_ == "auberge":
-            table(m, p(-4.772, 2.073), -0.073)
-            tonneau(m, p(4.449, 0.636))
-            tonneau(m, p(5.465, 0.689), 1.07)
-            petit_dejeuner(m, p(-4.772, 2.073) + Y * 0.856, -0.073)
+            table(m, p(-4.772, 2.073), -0.073, etal)
+            etal.fut(p(4.449, 0.636))
+            etal.fut(p(5.465, 0.689), 1.07)
             ardoise(m, p(2.952, 2.911), 0.136, "413243", "cafe")
         if type_ == "armes":
             forge(m, flanc, mat, depot)
-            tonneau(m, p(-3.72, 0.694))
-            tonneau(m, p(-4.615, 0.712), 0.847)
+            etal.fut(p(-3.72, 0.694))
+            etal.fut(p(-4.615, 0.712), 0.847)
         if type_ == "objets":
-            corbeille(m, p(4.438, 1.07))
-            corbeille(m, p(3.612, 0.765), 1.118)
-            tonneau(m, p(-3.228, 0.792))
+            etal.panier(p(4.438, 1.07))
+            etal.panier(p(3.612, 0.765), 1.118)
+            etal.fut(p(-3.228, 0.792))
         if type_ == "etable":
-            charrette(m, p(5.334, 1.404), -0.796)
-            tonneau(m, p(-6.332, 1.099))
+            charrette(m, p(5.334, 1.404), -0.796, etal)
+            etal.fut(p(-6.332, 1.099))
         m.finir(mat)
 
 
-def amenagements(profil, mat, sol):
+def amenagements(profil, mat, sol, depot):
     """Des points de repos ponctuels. Les accès restent libres."""
     rng = random.Random(305)
     for i, (x, z, a) in enumerate(
@@ -216,11 +148,12 @@ def amenagements(profil, mat, sol):
         [(-4.12, -67.427, -0.4), (36.913, -84.77, 1.056), (9.145, -102.326, 0.907)]
     ):
         m = Lot(f"Recolte_{i}", (x, sol(x, z), z), a, "Verger")
+        etal = Etal(m, depot)
         for j in range(2):
-            corbeille(m, (0.917 * j, 0.004, 0.291 * j), rng.uniform(0.727, 0.988))
+            etal.panier((0.917 * j, 0.004, 0.291 * j), rng.uniform(0.727, 0.988))
         for j in range(5):
             p = V((rng.uniform(-1.27, 1.41), 0.066, rng.uniform(0.722, 1.41)))
-            m.boule(p, (0.076, 0.071, 0.074), rng.choice(["dd411b", "ef6233", "c6361c"]), FRUIT, 6, 4)
+            etal.fruit(p, 0.068, True)
         m.finir(mat)
     # Petits massifs le long des bordures, sans ajout de nouveaux arbres au plan.
     for i, (x, z, a, n) in enumerate(

@@ -1,21 +1,18 @@
 """Objets au pas de la porte, fabriqués et montés à la cote de chaque emplacement."""
 
-from math import cos, sin, tau
-import random
+from math import cos, sin, tau, pi
 
 from maillage import (
     V,
-    X,
     Y,
-    Z,
     rotation,
     PLEIN,
     GRAVURE,
     CUIVRE,
-    TERRE,
     ÉMAIL,
+    LAITON,
 )
-from maisons import LIN, CHENE, OMBRE, BOIS_BLOND
+from maisons import LIN, CHENE, BOIS_BLOND
 
 BRONZE = "b27946"
 ACIER = "9cb6bb"
@@ -25,102 +22,94 @@ FROID = "69868d"
 DECOR = "3d7673"
 
 
-def ceramique(m, p, profil, tons, s=1.0, mat=ÉMAIL, n=12):
-    """Profil et filets de couleur d'un pot, d'une cruche ou d'une tasse."""
-    for i, ((h, r), (k, u)) in enumerate(zip(profil, profil[1:])):
-        ton = tons[i % len(tons)]
-        m.fut(p + Y * h * s, p + Y * k * s, r * s, u * s, ton, mat, n, cap=False)
-    h, r = profil[-1]
-    m.fut(p + (h - 0.013) * s * Y, p + (h - 0.01) * s * Y, r * 0.969 * s, r * 0.982 * s, OMBRE, PLEIN, n)
-
-
 def pichet(m, p, angle, ton, s=1.0):
-    u = rotation(angle)[0]
-    ceramique(
-        m,
-        p,
-        [
-            (0, 0.073),
-            (0.041, 0.094),
-            (0.171, 0.121),
-            (0.261, 0.065),
-            (0.3, 0.069),
-            (0.321, 0.083),
-            (0.336, 0.087),
-        ],
-        [BRONZE, ton, ton, IVOIRE, ton, BRONZE],
-        s,
-    )
-    m.courbe(
-        [
-            p + s * (u * x + Y * y)
-            for x, y in ((0.055, 0.292), (0.116, 0.31), (0.163, 0.259), (0.153, 0.179), (0.091, 0.141))
-        ],
-        0.019 * s,
-        ton,
-        ÉMAIL,
-        7,
-    )
-    m.fut(
-        p + 0.281 * Y * s - u * 0.045 * s,
-        p + 0.34 * Y * s - u * 0.103 * s,
-        0.048 * s,
-        0.029 * s,
-        ton,
-        ÉMAIL,
-        9,
-    )
-
-
-def petit_dejeuner(m, p, angle):
-    rng = random.Random(round(p.x * 101))
+    """La lèvre et le bec sont un même volume. Le liquide est en retrait."""
     u, _, v = rotation(angle)
-    for i, (cx, cz) in enumerate([(-0.659, 0.213), (0.618, -0.18)]):
-        q = p + u * cx + v * cz
-        ceramique(
-            m,
-            q,
-            [(0, 0.047), (0.027, 0.051), (0.126, 0.071), (0.136, 0.072)],
-            ["975639", LIN, "538583"],
-            n=10,
+    n = 42
+    g = "edbc68"
+    profil = [
+        (0.002, 0.001, IVOIRE),
+        (0.068, 0.001, ton),
+        (0.076, 0.009, g),
+        (0.078, 0.018, ton),
+        (0.094, 0.046, ton),
+        (0.108, 0.077, ton),
+        (0.117, 0.106, IVOIRE),
+        (0.1175, 0.109, g),
+        (0.119, 0.117, ton),
+        (0.119, 0.155, ton),
+        (0.116, 0.179, g),
+        (0.114, 0.184, IVOIRE),
+        (0.112, 0.19, ton),
+        (0.104, 0.203, ton),
+        (0.082, 0.237, ton),
+        (0.066, 0.266, IVOIRE),
+        (0.063, 0.276, ton),
+        (0.061, 0.299, ton),
+        (0.067, 0.321, g),
+        (0.071, 0.327, g),
+        (0.068, 0.333, IVOIRE),
+        (0.062, 0.334, IVOIRE),
+        (0.058, 0.327, IVOIRE),
+        (0.053, 0.302, IVOIRE),
+        (0.054, 0.27, IVOIRE),
+        (0.073, 0.229, ton),
+        (0.108, 0.165, ton),
+        (0.111, 0.118, ton),
+        (0.086, 0.048, ton),
+        (0.001, 0.028, ton),
+    ]
+
+    def pos(i, j):
+        a = tau * i / n
+        r, h, _ = profil[j]
+        pointe = max(0.0, -cos(a)) ** 18
+        bec = max(0.0, (h - 0.261) / 0.073)
+        return p + s * (
+            u * (r * cos(a) - 0.068 * pointe * bec) + v * (r * sin(a)) + Y * (h + 0.023 * bec * pointe)
         )
-        anse = u if i else -u
-        m.courbe(
-            [
-                q + x * anse + Y * y
-                for x, y in ((0.06, 0.106), (0.099, 0.113), (0.105, 0.081), (0.097, 0.058), (0.051, 0.031))
-            ],
-            0.012,
-            LIN,
-            ÉMAIL,
-            6,
-        )
-        assiette = p + (0.343 * u - 0.203 * v) * (1 if i else -1)
-        m.boule(assiette + 0.077 * Y, (0.112, 0.063, 0.071), "c76726", TERRE, 10, 5)
-        for t in range(-1, 2):
-            c = assiette + t * 0.045 * X + Y * (0.131 - abs(t) * 0.005)
-            m.poutre(c - Z * 0.028 - X * 0.022, c + Z * 0.027 + X * 0.016, 0.012, "f4c888", TERRE)
-        for k in range(3):
-            m.boule(
-                assiette + X * rng.uniform(-0.13, 0.14) + Z * rng.uniform(-0.115, 0.096) + Y * 0.037,
-                (0.013, 0.014, 0.013),
-                rng.choice(["db7628", "ffa942", "ffcf84"]),
-                TERRE,
-                5,
-                3,
+
+    def normale(i, j):
+        tangent = pos(i + 1, j) - pos(i - 1, j)
+        return (pos(i, min(len(profil) - 1, j + 1)) - pos(i, max(0, j - 1))).cross(tangent).normalized()
+
+    for i in range(n):
+        for j in range(len(profil) - 1):
+            t = profil[j][2]
+            points = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+            m.face(
+                [pos(a, b) for a, b in points],
+                t,
+                LAITON if t == g else ÉMAIL,
+                normales=[normale(a, b) for a, b in points],
             )
-        couverts = assiette + u * 0.181
-        m.fut(
-            couverts + v * 0.097 + Y * 0.018,
-            couverts - v * 0.051 + Y * 0.022,
-            0.009,
-            0.006,
-            ACIER,
+    m.fut(p + 0.242 * Y * s, p + 0.25 * Y * s, 0.064 * s, 0.064 * s, "693a19", ÉMAIL, n)
+    for i in range(24):
+        d, _, e = rotation(tau * i / 24)
+        q = p + s * (0.12 * d + 0.145 * Y)
+        m.face(
+            [q - 0.019 * s * Y, q + 0.011 * s * e, q + 0.019 * s * Y, q - 0.011 * s * e],
+            g if i % 3 == 0 else IVOIRE,
             ÉMAIL,
-            5,
         )
-        m.boule(couverts - v * 0.076 + Y * 0.022, (0.016, 0.005, 0.033), ACIER, ÉMAIL, 7, 3)
-    pichet(m, p - 0.622 * u - 0.110 * v, 2.1, DECOR, 0.867)
+        m.boule(q + s * 0.003 * d, (0.0042 * s, 0.0046 * s, 0.0042 * s), ton, ÉMAIL, 8, 4)
+    a = p + s * (u * 0.056 + Y * 0.288)
+    b = p + s * (u * 0.207 + Y * 0.343)
+    c = p + s * (u * 0.171 + Y * 0.163)
+    d = p + s * (u * 0.094 + Y * 0.167)
+
+    def anse(t):
+        return a * (1 - t) ** 3 + 3.0 * b * t * (1 - t) ** 2 + 3.0 * c * t * t * (1 - t) + d * t**3
+
+    m.courbe(
+        [anse(i / 26) for i in range(27)],
+        [(0.017 - 0.0054 * sin(pi * i / 26)) * s for i in range(27)],
+        ton,
+        ÉMAIL,
+        12,
+    )
+    for i in (3, 5, 21):
+        m.fut(anse(i / 26), anse((i + 1) / 26), 0.017 * s, 0.0169 * s, g, LAITON, 14)
 
 
 def ardoise(m, p, angle, ton, theme):

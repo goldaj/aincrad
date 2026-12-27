@@ -854,17 +854,262 @@
     "nombre": 128
   },
   {
+    "modele": "Assiette",
+    "lieu": "Seuil_restaurant",
+    "famille": "vaisselle",
+    "debut": 4149520,
+    "nombre": 6
+  },
+  {
+    "modele": "Couvert",
+    "lieu": "Seuil_restaurant",
+    "famille": "vaisselle",
+    "debut": 4150000,
+    "nombre": 4
+  },
+  {
+    "modele": "Tasse",
+    "lieu": "Seuil_restaurant",
+    "famille": "vaisselle",
+    "debut": 4150320,
+    "nombre": 4
+  },
+  {
+    "modele": "Croissant",
+    "lieu": "Seuil_restaurant",
+    "famille": "vaisselle",
+    "debut": 4150640,
+    "nombre": 2
+  },
+  {
+    "modele": "Tartelette",
+    "lieu": "Seuil_restaurant",
+    "famille": "vaisselle",
+    "debut": 4150800,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Seuil_restaurant",
+    "famille": "pommes",
+    "debut": 4150960,
+    "nombre": 71
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Seuil_restaurant",
+    "famille": "pommes",
+    "debut": 4156640,
+    "nombre": 47
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Seuil_restaurant",
+    "famille": "recolte",
+    "debut": 4160400,
+    "nombre": 1
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Seuil_restaurant",
+    "famille": "recolte",
+    "debut": 4160480,
+    "nombre": 1
+  },
+  {
     "modele": "Ecaille",
     "lieu": "Appentis",
     "famille": "toit",
-    "debut": 4149520,
+    "debut": 4160560,
     "nombre": 301
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Seuil_armes-h",
+    "famille": "recolte",
+    "debut": 4184640,
+    "nombre": 2
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Seuil_objets-h",
+    "famille": "recolte",
+    "debut": 4184800,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Seuil_objets-h",
+    "famille": "pommes",
+    "debut": 4184960,
+    "nombre": 130
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Seuil_objets-h",
+    "famille": "pommes",
+    "debut": 4195360,
+    "nombre": 84
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Seuil_objets-h",
+    "famille": "recolte",
+    "debut": 4202080,
+    "nombre": 1
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Seuil_etable",
+    "famille": "recolte",
+    "debut": 4202160,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Seuil_etable",
+    "famille": "pommes",
+    "debut": 4202320,
+    "nombre": 130
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Seuil_etable",
+    "famille": "pommes",
+    "debut": 4212720,
+    "nombre": 89
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Seuil_etable",
+    "famille": "recolte",
+    "debut": 4219840,
+    "nombre": 1
+  },
+  {
+    "modele": "Assiette",
+    "lieu": "Seuil_auberge-h",
+    "famille": "vaisselle",
+    "debut": 4219920,
+    "nombre": 3
+  },
+  {
+    "modele": "Couvert",
+    "lieu": "Seuil_auberge-h",
+    "famille": "vaisselle",
+    "debut": 4220160,
+    "nombre": 2
+  },
+  {
+    "modele": "Tasse",
+    "lieu": "Seuil_auberge-h",
+    "famille": "vaisselle",
+    "debut": 4220320,
+    "nombre": 2
+  },
+  {
+    "modele": "Tartelette",
+    "lieu": "Seuil_auberge-h",
+    "famille": "vaisselle",
+    "debut": 4220480,
+    "nombre": 1
+  },
+  {
+    "modele": "Croissant",
+    "lieu": "Seuil_auberge-h",
+    "famille": "vaisselle",
+    "debut": 4220560,
+    "nombre": 1
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Seuil_auberge-h",
+    "famille": "pommes",
+    "debut": 4220640,
+    "nombre": 3
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Seuil_auberge-h",
+    "famille": "pommes",
+    "debut": 4220880,
+    "nombre": 1
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Seuil_auberge-h",
+    "famille": "recolte",
+    "debut": 4220960,
+    "nombre": 2
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Recolte_0",
+    "famille": "recolte",
+    "debut": 4221120,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Recolte_0",
+    "famille": "pommes",
+    "debut": 4221280,
+    "nombre": 135
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Recolte_0",
+    "famille": "pommes",
+    "debut": 4232080,
+    "nombre": 84
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Recolte_1",
+    "famille": "recolte",
+    "debut": 4238800,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Recolte_1",
+    "famille": "pommes",
+    "debut": 4238960,
+    "nombre": 135
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Recolte_1",
+    "famille": "pommes",
+    "debut": 4249760,
+    "nombre": 79
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Recolte_2",
+    "famille": "recolte",
+    "debut": 4256080,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Recolte_2",
+    "famille": "pommes",
+    "debut": 4256240,
+    "nombre": 135
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Recolte_2",
+    "famille": "pommes",
+    "debut": 4267040,
+    "nombre": 96
   },
   {
     "modele": "Fanal",
     "lieu": "Chemins",
     "famille": "fanal",
-    "debut": 4173600,
+    "debut": 4274720,
     "nombre": 19
   }
 ]

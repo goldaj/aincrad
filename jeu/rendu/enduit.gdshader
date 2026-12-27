@@ -17,7 +17,7 @@ void vertex() {
 		UV += INSTANCE_CUSTOM.xy;
 	}
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	if (touche == 21. || (touche == 22. && UV2.y>.001)) {
+	if (touche == 21. || touche==44. || (touche == 22. && UV2.y>.001)) {
 		// Coordonnées continues sur les bandes cousues. Le bord attaché est immobile.
 		float theta = TIME*2.18 - monde.x*1.63 - monde.z*.417;
 		float amplitude = .58+.25*sin(TIME*.85-monde.x*.41)+.17*sin(theta*1.42);
@@ -169,7 +169,20 @@ void fragment() {
 			base*=.784+patine*.44;
 		}
 		base*=.414+creux*.586;
-	} else if (touche == 21.) {
+	} else if (touche==43.) {
+		float croute=texture(bruit,cour*13.).r;
+		float grain=texture(bruit,cour*24.).r;
+		float farine=smoothstep(.636,.774,.72*croute+.274*grain);
+		base*=.739+.28*croute+.247*grain;
+		base=mix(base,vec3(.987,.86,.585),farine*.392);
+		rugosite=.48+.221*croute;
+		RIM = .15;
+		RIM_TINT=.847;
+	} else if (touche == 21. || touche==44.) {
+		if (touche==44.) {
+			float lignes=.326*(smoothstep(-.068,.064,sin(UV.x*91.14))+smoothstep(-.068,.064,sin(UV.y*91.14)));
+			base=mix(base,vec3(.984,.934,.799),lignes);
+		}
 		float trame = texture(bruit,UV*4.667).r;
 		float grain = smoothstep(.34,.744,trame);
 		base *= vec3(.87,.86,.89) + (.193*grain+.091*patine);
@@ -256,6 +269,15 @@ void fragment() {
 		EMISSION=vec3(.62,.774,.922)*(.031+.093*clairiere)*chanfrein*(1.-.798*soir);
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
+		if (touche==10. && UV2.y>1.5) {
+			float joue=sin(UV.x*6.283+glacis.x*6.283)*.48+.5;
+			vec2 epiderme=(UV+glacis.xy)*vec2(1.0,.62);
+			float presse=texture(bruit,epiderme*vec2(3.21,.723)).r;
+			float taches=smoothstep(.735,.851,texture(bruit,epiderme*3.13).r);
+			base=mix(base,vec3(.943,.348,.039),smoothstep(.527,.937,joue+.39*(presse-.56))*.748);
+			base*=.937+.116*presse;
+			base=mix(base,vec3(.77,.512,.214),taches*.441);
+		}
 		if (touche==25. && UV2.y>3.5) base=decor_poterie(UV,patine);
 		bool alliage = touche==9. || touche==23.;
 		float piqures=texture(bruit,cour*5.172).r;

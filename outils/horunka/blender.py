@@ -50,6 +50,8 @@ from maillage import (  # noqa: E402
 from maisons import LANTERNES, maison  # noqa: E402
 from place import rue, amenagements  # noqa: E402
 from lisiere import campagne  # noqa: E402
+from recolte import provisions  # noqa: E402
+from terrasse import service  # noqa: E402
 from ferronnerie import luminaires  # noqa: E402
 from fontaine import bassin  # noqa: E402
 from toits import toitures  # noqa: E402
@@ -250,7 +252,9 @@ def main():
     galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)
     rue(PROFIL, materiaux, pieces)
-    amenagements(PROFIL, materiaux, altitude)
+    provisions(materiaux)
+    service(materiaux)
+    amenagements(PROFIL, materiaux, altitude, pieces)
     luminaires(materiaux, LANTERNES, pieces)
     enregistrer(pieces, MONDE)
     pepiniere(materiaux)
