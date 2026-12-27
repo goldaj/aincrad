@@ -92,3 +92,43 @@ Relevé de développement sous Vulkan, GTX 1070, Équilibré à 1 920 × 1 080, 
 [Les règles de concurrence du moteur](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html), [la gestion d’un fil de travail](https://docs.godotengine.org/en/stable/tutorials/performance/using_multiple_threads.html) et [l’écriture d’une Image](https://docs.godotengine.org/en/stable/classes/class_image.html) séparent l’extraction de la compression dans [le jeu](../../jeu/horunka.gd). La copie du tampon et le relevé de la pose restent sur le fil principal. Un seul PNG est encodé et écrit à la fois, puis le jeu journalise le résultat. Une nouvelle pression pendant l’écriture est ignorée. La fermeture attend la fin de l’écriture déjà lancée.
 
 Le contrôle déclenche deux F9 consécutifs pendant un déplacement distinct, vérifie un seul PNG, sa relecture à la résolution de la fenêtre et la progression du joueur. Sur le même essai, la copie a coûté 25,04 ms et la fin d’écriture a été constatée au bout de 677 ms. Le personnage a continué sur 2,38 m pendant la séquence de test. La copie peut encore coûter une image ou davantage, surtout à haute résolution.
+
+## Comparer deux PC depuis la distribution
+
+Les deux lanceurs de mesure appellent les mêmes quatre trajets, avec le rendu Forward+ du jeu en version distribuée. L’exécutable inclut le parcours. La comparaison ne demande ni Blender ni Godot ni accès à GitHub.
+
+1. Décompresser la même version sur les deux postes. Lancer `Horunka-Mesure-Equilibre.cmd` une première fois pour la préparation du pilote puis conserver deux ou trois passages comparables. Laisser la fenêtre au premier plan. La touche **Échap** arrête le test.
+2. Sur le PC destiné à l’Ultra, lancer `Horunka-Mesure-Ultra.cmd`. Le profil de la visite reste enregistré séparément. Pour juger la qualité graphique, ouvrir ensuite `Horunka.exe` et visiter les mêmes lieux à la résolution de l’écran.
+3. Le [rapport local](https://docs.godotengine.org/en/stable/classes/class_os.html#class-os-method-shell-open) `promenade.txt` s’ouvre en fin de parcours lancé par raccourci. Il reste avec `resultat.json` dans le sous-dossier de session sous `%APPDATA%\Aincrad\Horunka\controle`. Les résultats incluent la version, les modèles de processeur et de carte graphique, le rendu, l’échelle de la scène, le champ de vision, l’anticrénelage et les conditions du test. Aucun envoi réseau.
+
+Les [arguments du moteur](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) demandent une fenêtre de 1 920 × 1 080, sans synchronisation verticale ni plafond de cadence. Le chemin de rendu de la promenade reste celui du profil choisi. Équilibré à 100 % et Ultra à 120 % rendent respectivement 1 920 × 1 080 et 2 304 × 1 296 si la fenêtre demandée est disponible. Tester la même configuration sur deux machines avant d’interpréter l’écart entre profils. Cette fenêtre sert au banc, elle ne limite pas la résolution de jeu.
+
+Pour lancer par exemple un passage en Équilibré sans ouvrir de document à la fin, utiliser la ligne suivante depuis le dossier décompressé.
+
+```powershell
+.\Horunka.exe --rendering-method forward_plus --xr-mode off --disable-vsync --windowed --resolution 1920x1080 --audio-driver Dummy -- --controle --mesure=2
+```
+
+Le paramètre `--mesure` accepte un profil de 0 à 4. Le test démarre avec des options indépendantes et ne prend aucune photo. Chaque étape attend les secteurs, laisse passer 24 images, puis mesure après l’accélération de la marche. Le [temps d’image](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html) est mesuré entre deux rendus, les temps GPU sont ceux du viewport et le [compteur vidéo](https://docs.godotengine.org/en/stable/classes/class_performance.html#class-performance-constant-render-video-mem-used) est lu en fin d’étape. Les P95 et P99 sur quelques secondes sont des indices de saccades, sensibles aux applications en parallèle. Distinguer une première ouverture, un chargement de secteur et une promenade stabilisée. La GTX 1070 disponible sert à éprouver les profils inférieurs jusqu’à Équilibré. Elle ne sert pas à fixer la qualité Ultra.
+
+### Mesures de l’exécutable 0.2.0
+
+Deux passages le 27 décembre 2026 sur un i5-6600K et une GTX 1070. Profil Équilibré, rendu Forward+ Vulkan à 1 920 × 1 080, 100 %, MSAA 2×, horizon de 750 m et angle vertical de 68°. Le processus a tourné avec une priorité réduite, sur deux cœurs et un bureau privé avec audio factice. La deuxième exécution emploie un répertoire de données de jeu vierge. Le cache du pilote et celui du système restent communs.
+
+| Tronçon | Cadence en i/s | P95 par image | P99 par image | Cadence au premier lancement dans un dossier vierge |
+|---|---:|---:|---:|---:|
+| Place | 66,3 | 17,15 ms | 17,76 ms | 66,5 i/s |
+| Glycine | 60,9 | 20,34 ms | 21,07 ms | 60,2 i/s |
+| Sous-bois | 55,9 | 18,85 ms | 19,21 ms | 55,8 i/s |
+| Racines | 77,2 | 13,78 ms | 13,90 ms | 76,6 i/s |
+
+Les deux parcours se sont terminés avec 19 contrôles réussis, sans choc et sans secteur manquant sous les pieds. Les temps dépassent ponctuellement les 16,67 ms correspondant à 60 images/s. Le résultat ne prédit ni la cadence en plein écran sur une dalle de résolution supérieure ni celle de l’Ultra sur un autre PC. Le profil Ultra reste à mesurer sur le matériel prévu.
+
+### Changement de modèle et visibilité
+
+- Le [relais des petits végétaux](../../jeu/rendu/vent.gdshaderinc) garde une silhouette à pleine taille pendant le changement. Deux transitions simultanées réduisaient la plante à mi-hauteur. Contrôler `fourre_approche`, `fourre_relais` puis `fourre_proche` en s’avançant au bord des blés. La vérification a porté sur 13 arrêts de 8,30 à 1,80 m à l’horizontale du même pied.
+- Les [brins proches](../../jeu/rendu/prairie.gd) couvrent les carrés pouvant contribuer à l’image depuis une position quelconque du mètre carré de la caméra. Leurs positions et orientations absolues restent identiques. En Équilibré, 837 carrés candidats au lieu de 1 620 avant élimination par la caméra. En Ultra, 5 869 au lieu de 7 956. Aucun changement de densité ni de rayon. Le contrôle `herbe_continue` examine les cinq enveloppes sur les lots construits.
+- Les [rameaux des cimes](../../jeu/rendu/frondaison.gd) ont chacun une sphère qui contient les deux niveaux de détail. Les [plans du champ de vision](https://docs.godotengine.org/en/stable/classes/class_camera3d.html#class-camera3d-method-get-frustum) servent à [écarter une sphère entièrement hors champ](https://learnopengl.com/Guest-Articles/2021/Scene/Frustum-Culling), avec une marge de 47,8 cm pour la translation, 35,8 cm pour le vent et une marge proportionnelle à la distance pour 5,73° de rotation. Un changement de champ ou de taille de fenêtre force un nouveau calcul. Les ombres des cimes restent indépendantes de ce filtrage. En VR, l’ensemble à proximité de la tête est conservé dans toutes les directions.
+- Épreuve sur la GTX 1070, Équilibré, point de vue `bois` à 1 920 × 1 080. Sur trois séries alternées de 38 images, 166 rameaux détaillés présentés au moteur sur 534, 54,1 puis 53,5 i/s avec filtrage, 50,0 i/s sans. Le gain varie selon l’orientation. Sur la place, les 70 rameaux du test restaient dans le volume utile.
+- Comparaison de la sortie RVB en conditions quasi fixes, vent coupé et temps du moteur fortement ralenti, avant, après, puis retour au témoin. Six cadrages de 1 440 × 810 identiques au pixel près. Sur vingt variantes de 1 280 × 720, demi-tours, regards vers les cimes, champs de 55°, 68° et 94°, déplacements latéraux de 46,7 cm, l’écart maximal est d’une unité sur 255 par canal, comme entre témoins. Sur dix comparaisons du découpage de l’herbe à 1 344 × 756, l’écart maximal est de deux unités, également observé entre témoins. Ces tests portent sur le profil 2 et les vues examinées.
+- Les essais de [coût GPU](https://docs.godotengine.org/en/stable/tutorials/performance/gpu_optimization.html) ont isolé les ombres et [l’occlusion ambiante](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html#screen-space-ambient-occlusion-ssao). Le réglage moyen du moteur utilise déjà la demi-résolution. Passer au réglage minimal a rapporté moins d’une milliseconde sur les deux vues étudiées. Conserver le réglage visuel d’Équilibré.

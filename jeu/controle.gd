@@ -17,6 +17,15 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
 	print("CONTROLE ",ProjectSettings.globalize_path(dossier))
 	jeu.commande_test = Vector3.ZERO
+	if jeu.mesure_pc>=0:
+		_ok(rendu and not jeu.vr,"mesure_sur_ecran")
+		if rendu and not jeu.vr:
+			jeu._jouer()
+			await _images(32)
+			await _promenade()
+			if not jeu.termine: _rapport_pc()
+		if not jeu.termine: _fin()
+		return
 	_preferences()
 	await _images(6)
 	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
@@ -253,7 +262,8 @@ func _promenade() -> void:
 	var c=jeu.village.couvert
 	var avant:=Engine.max_fps
 	var cible:float=jeu.journal.cible
-	Engine.max_fps=60
+	var mesurer:bool=jeu.mesure_pc>=0
+	Engine.max_fps=0 if mesurer else 60
 	jeu.journal.cible=60.
 	var parcours: Array=[]
 	for etape in [
@@ -270,10 +280,17 @@ func _promenade() -> void:
 		j.cap=atan2(-dir.x,-dir.z)
 		j.tangage=etape[5]
 		j.camera.rotation=Vector3(j.tangage,j.cap,0)
+		if mesurer:
+			jeu.interface.hud.avis("Mesure   ·   %s   ·   %d / 4   ·   Échap   interrompre"%[
+				jeu.profil.NOMS[jeu.mesure_pc],parcours.size()+1],30.)
 		var stable:=await _attendre_secteurs()
+		if mesurer: await _images(24)
+		if jeu.termine: return
 		_ok(stable>0 and j.accessible(j.position) and j.is_on_floor(),"depart_"+nom)
 		var dt:Array[float]=[]
 		var cout:Array[float]=[]
+		var gpu:Array[float]=[]
+		var duree_ms:=.0
 		var ecarts:Array[float]=[]
 		var brut:Array[float]=[]
 		var manques:=0
@@ -292,6 +309,7 @@ func _promenade() -> void:
 		while Engine.get_physics_frames()-tick<4*Engine.physics_ticks_per_second:
 			await get_tree().process_frame
 			if rendu: await RenderingServer.frame_post_draw
+			if jeu.termine: return
 			var t:=Time.get_ticks_usec()
 			var physique:=Engine.get_physics_frames()+Engine.get_physics_interpolation_fraction()
 			if physique-tick>.35*Engine.physics_ticks_per_second:
@@ -299,6 +317,8 @@ func _promenade() -> void:
 				ecarts.append(1000.*absf((j.camera.global_position-oeil).dot(dir)-attendu))
 				brut.append(1000.*absf((j.position-pied).dot(dir)-attendu))
 				dt.append((t-precedent)*.001)
+				duree_ms+=(t-precedent)*.001
+				if rendu: gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(jeu.journal.vue))
 				cout.append(c.cout_us*.001)
 				pic_ramure=maxi(pic_ramure,jeu.village.frondaison.dernier_cout_us)
 				pic_rameaux=maxi(pic_rameaux,jeu.village.frondaison.nombre)
@@ -313,29 +333,153 @@ func _promenade() -> void:
 			precedent=t
 		jeu.commande_test=Vector3.ZERO
 		var distance:float=(j.position-debut).dot(dir)
-		for tableau in [ecarts,brut,dt,cout]: tableau.sort()
+		for tableau in [ecarts,brut,dt,cout,gpu]: tableau.sort()
 		var mesure:Dictionary={"lieu":nom,"distance_m":distance,"images":dt.size(),"manques":manques,
 			"pic_ramure_ms":pic_ramure*.001,"pic_rameaux":pic_rameaux,
 			"rattrapages":c.rattrapages-alertes,"hors_sol":pas_hors_sol,"chocs":j.nbr_collisions-chocs}
 		if dt.size()>1:
 			var p:=floori(dt.size()*.95)
-			if rendu: _ok(ecarts[p]<3.,"camera_reguliere_"+nom)
+			if rendu:
+				mesure.merge({"fps":1000.*dt.size()/maxf(duree_ms,.01),"gpu_p95_ms":gpu[p],
+					"p99_ms":dt[floori(dt.size()*.99)],
+					"vram_mio":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.})
+				_ok(ecarts[p]<3.,"camera_reguliere_"+nom)
 			mesure.merge({"p50_ms":dt[dt.size()>>1],"p95_ms":dt[p],"pic_ms":dt.back(),"p95_secteurs_ms":cout[p],
 				"p95_ecart_oeil_mm":ecarts[p],"p95_ecart_physique_mm":brut[p]})
 		parcours.append(mesure)
 		_ok(distance>12.6 and distance<14.1 and j.nbr_collisions==chocs and j.is_on_floor(),"passage_"+nom)
 		_ok(manques==0 and c.erreurs==erreurs and pas_hors_sol==0,"sol_visible_"+nom)
 		await _images(9)
-		if rendu: await _photo("marche_"+nom)
+		if rendu and not mesurer: await _photo("marche_"+nom)
 	mesures["marche"]=parcours
 	jeu.journal.ecrire("promenade",{"etapes":parcours},true)
-	if rendu: await _capture_en_marche()
+	if rendu and not mesurer: await _capture_en_marche()
 	j.repartir(0)
 	Engine.max_fps=avant
 	jeu.journal.cible=cible
 	await _attendre_secteurs()
 
+func _rapport_pc() -> void:
+	var en_tete:Dictionary=jeu.journal.en_tete
+	var p:Dictionary=jeu.profil.donnees
+	var fenetre:=get_window().size
+	var taille:Vector2i=jeu.profil.dimensions(fenetre)
+	mesures["machine"]=en_tete
+	mesures["profil"]=p.duplicate()
+	mesures["taille_3d"]=[taille.x,taille.y]
+	_ok(p.qualite==jeu.mesure_pc and not p.vsync and p.limite==0,"profil_mesure")
+	_ok(fenetre==Vector2i(en_tete.fenetre[0],en_tete.fenetre[1]),"taille_constante")
+	var lignes:=PackedStringArray([
+		"Horunka %s   ·   Marche en %s   ·   %s UTC"%[en_tete.version,jeu.profil.NOMS[p.qualite],Time.get_datetime_string_from_system(true)],
+		"%s   ·   %s"%[en_tete.processeur,en_tete.gpu],
+		"Godot %s   ·   %s   ·   %s"%[en_tete.moteur,en_tete.rendu,en_tete.pilote],
+		"Fenêtre %d × %d   ·   Scène estimée %d × %d   ·   Échelle %d %%   ·   %s"%[
+			fenetre.x,fenetre.y,taille.x,taille.y,p.echelle,jeu.profil.AA[p.aa]],
+		"Horizon %d m   ·   Champ vertical %d°   ·   VSync coupée   ·   Cadence libre"%[p.horizon,p.fov],
+		"", "Trajet          i/s      P95 ms   P99 ms   GPU P95 ms    Mémoire Mio   Images"
+	])
+	var titres:={"place":"Place","treille":"Glycine","sous_bois":"Sous-bois","racines":"Racines"}
+	var manques:=0
+	var chocs:=0
+	for r in mesures.marche:
+		manques+=r.manques
+		chocs+=r.chocs
+		if not r.has("fps"):
+			lignes.append("%s   ·   Échantillon insuffisant"%titres[r.lieu])
+			_ok(false,"echantillon_"+r.lieu)
+			continue
+		lignes.append("%-13s %6.1f    %7.2f  %7.2f      %7.2f       %8.0f     %5d"%[
+			titres[r.lieu],r.fps,r.p95_ms,r.p99_ms,r.gpu_p95_ms,r.vram_mio,r.images])
+	lignes.append("")
+	lignes.append("%d secteurs manquants sous les pieds   ·   %d chocs   ·   %d contrôles en échec"%[manques,chocs,echecs.size()])
+	if not echecs.is_empty(): lignes.append("À examiner   "+", ".join(echecs))
+	lignes.append("Comparer à version, taille de fenêtre et profil identiques. Les écarts de pilote et de fréquence comptent.")
+	lignes.append("P95 et P99 indiquent les temps sous lesquels passent 95 et 99 % des images. À 60 i/s, le budget est de 16,67 ms.")
+	lignes.append("La mémoire vidéo est estimée par Godot à la fin de chaque trajet. Les mesures commencent après stabilisation.")
+	lignes.append("Détail local dans resultat.json. Aucun envoi automatique.")
+	var chemin:=dossier+"promenade.txt"
+	var sortie:=FileAccess.open(chemin,FileAccess.WRITE)
+	if not sortie:
+		_ok(false,"ecriture_rapport")
+		return
+	sortie.store_string("\ufeff"+"\r\n".join(lignes)+"\r\n")
+	sortie.close()
+	if "--ouvrir-rapport" in args:
+		OS.shell_open(ProjectSettings.globalize_path(chemin))
+
+func _portee_herbe() -> void:
+	# La caméra peut occuper n'importe quel point du mètre carré central.
+	# Vérifier les distances bord à bord, y compris aux coordonnées négatives.
+	var prairie=jeu.village.prairie
+	var donnees: Dictionary=jeu.profil.donnees
+	var options:=donnees.duplicate()
+	var compte: Array=[]
+	for niveau in 5:
+		options.vegetation=niveau
+		prairie.regler(options)
+		var rayon:float=prairie.HERBE[niveau]
+		var poses:Dictionary={}
+		var n:=0
+		for lot in prairie.herbe.get_children():
+			for i in lot.multimesh.instance_count:
+				var p:Vector3=lot.position+lot.multimesh.get_instance_transform(i).origin
+				poses[Vector2i(floori(p.x),floori(p.z))]=true
+				n+=1
+		var entier:=n==poses.size()
+		var bord:=ceili(rayon)+1
+		var regard:=Rect2(Vector2.ZERO,Vector2.ONE)
+		for x in range(-bord,bord+1):
+			for z in range(-bord,bord+1):
+				var cellule:=Rect2(Vector2(x,z),Vector2.ONE)
+				var proche:=Vector2(x,z).clamp(regard.position,regard.end)
+				var distance:=proche.distance_to(proche.clamp(cellule.position,cellule.end))
+				if distance<rayon and not poses.has(Vector2i(x,z)): entier=false
+		compte.append(n)
+		_ok(entier,"herbe_continue_%d"%niveau)
+	mesures["herbe_m2"]=compte
+	prairie.regler(donnees)
+
+func _demi_tour() -> void:
+	# La cime conserve tous les départs de rameaux visibles à l’écran.
+	var cam:=Camera3D.new()
+	add_child(cam)
+	var p:=Vector3(-66,0,4)
+	p.y=jeu.village.altitude(p)+1.67
+	cam.global_position=p
+	jeu.village.couvert.initialiser(p)
+	var f=jeu.village.frondaison
+	f.ajuster(p)
+	var origines:Array[Vector3]=[]
+	for groupe in f.groupes:
+		if not groupe.visible: continue
+		var m:MultiMesh=groupe.multimesh
+		for i in m.visible_instance_count: origines.append(m.get_instance_transform(i).origin)
+	var ecartes:=0
+	var controles:=0
+	var manques:=0
+	for angles in [Vector3(0,0,68),Vector3(0,5,68),Vector3(0,180,68),Vector3(67,180,55),
+			Vector3(71,-89,55),Vector3(61,62,110),Vector3(-20,63,110)]:
+		cam.rotation_degrees=Vector3(angles.x,angles.y,0)
+		cam.fov=angles.z
+		f.ajuster(p,cam)
+		ecartes=maxi(ecartes,f.hors_champ)
+		var vus:Dictionary={}
+		for groupe in f.groupes:
+			if not groupe.visible: continue
+			var m:MultiMesh=groupe.multimesh
+			for i in m.visible_instance_count: vus[m.get_instance_transform(i).origin]=true
+		for depart in origines:
+			if cam.is_position_in_frustum(depart):
+				controles+=1
+				if not vus.has(depart): manques+=1
+	cam.free()
+	mesures["orientations"]={"total":origines.size(),"hors_champ_max":ecartes,"sondes":controles,"manques":manques}
+	_ok(controles>0 and ecartes>0 and manques==0,"demi_tour_rameaux")
+
 func _herbier() -> void:
+	if rendu:
+		_portee_herbe()
+		_demi_tour()
 	var f=jeu.village.frondaison
 	_ok(f.dessins.size()==8 and f.groupes.size()==8 and f.pres.size()==7,"essences_rameaux")
 	var lots:Dictionary=jeu.village.statistiques.pieces

@@ -26,12 +26,14 @@ Sur PC
 
 Cinq qualités sont disponibles. Commencez en mode Équilibré. Ajustez la portée
 de vue, la végétation, les ombres et l’échelle de rendu selon votre machine.
-Le bouton Auto adapte la résolution 3D à la taille de la fenêtre. Déplacer
+Validez vos changements en quittant les réglages. Le bouton Auto adapte la
+résolution 3D à la taille de la fenêtre pour les trois premiers profils. Déplacer
 le curseur fixe le pourcentage. Ultra commence à 120 % et peut demander
 beaucoup de puissance, surtout en plein écran sur une dalle 4K.
 Les réglages de la version 0.2 sont dans preferences-0.2.cfg. Les anciennes
 commandes, le son et le champ de vision sont repris au premier démarrage.
-Si nécessaire, Horunka-Leger.cmd démarre en fenêtre avec un rendu simplifié.
+Après une interruption pendant un réglage lourd, le jeu peut redémarrer en
+Équilibré. Si nécessaire, Horunka-Leger.cmd démarre en fenêtre en Économie.
 Le moteur utilise Vulkan. Gardez le pilote de la carte graphique à jour.
 
 Pour un retour sur une image, appuyez sur F9 au moment du problème.
@@ -39,6 +41,19 @@ Dans l’Explorateur, collez %APPDATA%\Aincrad\Horunka puis ouvrez captures
 ou journaux. Le fichier horunka_*.jsonl associe l’image aux coordonnées,
 à la direction du regard et aux mesures de performance. Le fichier moteur.log
 contient les messages du moteur. Ces données restent sur ce PC.
+
+Mesurer la promenade sur deux PC
+    Horunka-Mesure-Equilibre.cmd    parcours de référence pour les deux PC
+    Horunka-Mesure-Ultra.cmd        essai exigeant sur un PC haut de gamme
+
+Ces deux raccourcis lancent la même marche automatique sans limite d’images
+par seconde, en demandant une fenêtre 1920 × 1080. Laissez le jeu au premier
+plan sans redimensionner. Échap interrompt l’essai. À la fin, le rapport
+promenade.txt s’ouvre. Il reste avec resultat.json dans le sous-dossier
+controle de la session, sans changement des préférences du jeu.
+Pour comparer deux cartes graphiques, lancez d’abord Équilibré sur les deux.
+Les mesures en Ultra sont à comparer entre machines à profil Ultra identique.
+Les réglages de la visite restent libres, y compris au-delà du profil Ultra.
 
 PC VR expérimental
     Démarrez votre logiciel OpenXR, vérifiez la détection du casque, puis

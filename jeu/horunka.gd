@@ -22,6 +22,7 @@ var xr: XRInterface
 var vr := false
 var stereo_test := false
 var test := false
+var mesure_pc := -1
 var attente := true
 var demarre := false
 var termine := false
@@ -91,6 +92,14 @@ func _ready() -> void:
 		profil.donnees.plein_ecran = false
 		profil.donnees.limite = 45
 		profil.donnees.infos = true
+	if test and not vr:
+		for q in 5:
+			if "--mesure=%d"%q in args:
+				mesure_pc=q
+				profil.qualite(q)
+				profil.donnees.limite=0
+				profil.donnees.vsync=false
+				break
 	if "--detail" in args:
 		profil.donnees.infos = true
 		profil.donnees.trace = true
@@ -360,6 +369,9 @@ func _conseil(msg: String) -> void:
 		interface.hud.avis(msg)
 
 func _input(e: InputEvent) -> void:
+	if mesure_pc>=0 and e is InputEventKey and e.pressed and e.keycode==KEY_ESCAPE:
+		_fermer(2)
+		return
 	if termine or profil==null or (test and not commande_forcee):
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
@@ -506,6 +518,7 @@ func _etat() -> Dictionary:
 		"soiree":profil.donnees.soir,"lieu":dernier_lieu,"limite":Engine.max_fps,
 		"echelle_vue":get_viewport().scaling_3d_scale,"focus":not neutre,
 		"secteurs":village.couvert.bilan(),"rameaux":village.frondaison.nombre,
+		"rameaux_hors_champ":village.frondaison.hors_champ,
 		"plantes_proches":village.frondaison.semis,"rameaux_us":village.frondaison.dernier_cout_us}
 	if vr and immersion!=null:
 		etat["xr"] = immersion.etat()
@@ -608,7 +621,16 @@ func _fermer(code := 0) -> void:
 	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
 	son.eteindre()
-	await get_tree().create_timer(.088).timeout
+	# Les boucles WAV sont libérées par la table de mixage au fil des tampons.
+	# La durée simulée peut s'écouler en une image après une capture lente,
+	# ou en quelques ms avec --fixed-fps. Laisser passer du temps réel.
+	var delai:=clampi(82+ceili(AudioServer.get_time_to_next_mix()*1000.),100,220)
+	var fin_audio:=Time.get_ticks_msec()+delai
+	var sans_ecran:=DisplayServer.get_name()=="headless"
+	for i in 2: await get_tree().process_frame
+	while Time.get_ticks_msec()<fin_audio:
+		if sans_ecran: OS.delay_msec(2)
+		await get_tree().process_frame
 	get_tree().quit(code)
 
 func _exit_tree() -> void:

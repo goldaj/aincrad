@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
+#include "res://rendu/vent.gdshaderinc"
 uniform sampler2D diffuse : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normales : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D arm : filter_linear_mipmap;
@@ -14,7 +15,7 @@ varying flat float variation;
 
 void vertex() {
 	vec3 base=MODEL_MATRIX[3].xyz;
-	VERTEX*=smoothstep(joint-.61,joint+.25,length(base-CAMERA_POSITION_WORLD));
+	VERTEX*=relais_sol(length(base-CAMERA_POSITION_WORLD),-joint);
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	float h=max(0.,monde.y-base.y);
 	variation=fract(dot(fract(base.xz*vec2(.157,.531)),vec2(13.71,7.53)));

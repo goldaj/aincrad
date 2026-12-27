@@ -48,17 +48,19 @@ func initialiser(carte: Texture2D, valeurs: PackedFloat32Array, grille: int, pas
 	herbe.name="Brins"
 	cultures.name="Grains"
 
-func _pieds(modele: String, taille: int) -> MultiMesh:
+func _pieds(modele: String, taille: int, emplacements: Array[Vector2i]=[]) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=maillages[modele]
-	mm.instance_count=taille*taille
-	# Une transformation par mètre carré. Les répétitions s'espacent avec
-	# des rotations stables des parcelles dans le programme de sommets.
-	for i in taille:
-		for j in taille:
-			var p := Vector3(i+.5,0,j+.5)
-			mm.set_instance_transform(i*taille+j,Transform3D(Basis.IDENTITY,p))
+	# Une transformation par mètre carré. Le programme des sommets tire la
+	# rotation du carré de sa position absolue, jamais de son rang dans le lot.
+	if emplacements.is_empty():
+		for i in taille:
+			for j in taille: emplacements.append(Vector2i(i,j))
+	mm.instance_count=emplacements.size()
+	for i in emplacements.size():
+		var p := Vector3(emplacements[i].x+.5,0,emplacements[i].y+.5)
+		mm.set_instance_transform(i,Transform3D(Basis.IDENTITY,p))
 	return mm
 
 func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void:
@@ -72,10 +74,22 @@ func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void
 	var r := ceili((portee+.99*taille)/taille)
 	for i in range(-r,r+1):
 		for j in range(-r,r+1):
-			if Vector2(i,j).length()*taille > portee+taille*1.467:
+			var pieds:=mm
+			if racine==herbe:
+				# Distance minimale entre le mètre carré du regard et celui de
+				# chaque touffe. Les bords de la couronne ont un lot partiel.
+				var semis: Array[Vector2i]=[]
+				for x in taille:
+					for z in taille:
+						var dx:=maxi(0,absi(i*taille+x)-1)
+						var dz:=maxi(0,absi(j*taille+z)-1)
+						if dx*dx+dz*dz<=portee*portee: semis.append(Vector2i(x,z))
+				if semis.is_empty(): continue
+				if semis.size()!=taille*taille: pieds=_pieds(modele,taille,semis)
+			elif Vector2(i,j).length()*taille > portee+taille*1.467:
 				continue
 			var carre := MultiMeshInstance3D.new()
-			carre.multimesh=mm
+			carre.multimesh=pieds
 			carre.material_override=tapis
 			carre.position=Vector3(i*taille,0,j*taille)
 			carre.lod_bias=8.
@@ -124,10 +138,10 @@ func _process(_delta: float) -> void:
 	if not cam or qualite < 0:
 		return
 	var p := cam.global_position
-	var zone := Vector2i(floori(p.x/BLOC),floori(p.z/BLOC))
+	var zone := Vector2i(floori(p.x),floori(p.z))
 	if zone!=repere:
 		repere=zone
-		position=Vector3(zone.x*BLOC,0.,zone.y*BLOC)
+		herbe.position=Vector3(zone.x,0.,zone.y)
 		# L'étendue du terrain varie, la forme des parcelles est tirée du masque.
 		for carre in herbe.get_children(): _borne(carre,false)
 	var grain := Vector2i(floori(p.x/SECTION),floori(p.z/SECTION))

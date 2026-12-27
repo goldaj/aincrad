@@ -2,9 +2,9 @@
 
 Le village du premier étage japonais et ses abords forment le premier terrain d’essai de l'atlas. L’implantation suit [le profil commun](../cartes/001-v2/fabrication/quartiers/horunka.json). Voir les [choix et sources des modèles](fabrication.md). La visite couvre les extérieurs, sans personnages, combats ni quêtes. Les façades et les toits ont du volume. Les pièces ne sont pas aménagées.
 
-## Jouer à la version 0.1.0
+## Jouer à la version 0.2.0
 
-**[Télécharger Horunka pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.1.0-horunka/Horunka-v0.1.0-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.1.0-horunka/Horunka-v0.1.0-Windows-x64.zip.sha256) · [Essais et limites](essais.md) · [Références de rendu](rendu.md)
+**[Télécharger Horunka pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.2.0-horunka/Horunka-v0.2.0-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.2.0-horunka/Horunka-v0.2.0-Windows-x64.zip.sha256) · [Essais et limites](essais.md) · [Références de rendu](rendu.md) · [Chargement des secteurs](secteurs.md) · [Comparer deux PC](comparaison.md#comparer-deux-pc-depuis-la-distribution)
 
 1. Décompresser le dossier complet et laisser `Horunka.pck` à côté de `Horunka.exe`.
 2. Ouvrir `Horunka.exe` et appuyer sur **Entrée**. Depuis la place, marcher vers la tonnelle violette ou prendre la rue à gauche du restaurant pour rejoindre les pommiers.
@@ -15,13 +15,17 @@ Le village du premier étage japonais et ses abords forment le premier terrain d
 
 Les cinq qualités proposent des réglages de départ. Le menu permet ensuite de régler séparément la distance de 120 à 1 800 m, l’échelle de 55 à 160 %, l’anticrénelage jusqu’au MSAA 8×, la végétation et les ombres. Une marche couvre 300 m de rayon autour du centre. Le vol permet de sortir et d’inspecter le décor distant. Seuls les alentours du village sont prévus pour la promenade.
 
-| Qualité | Horizon de départ | Échelle | Anticrénelage |
+| Qualité PC | Horizon de départ | Échelle à 1 920 × 1 080 | Anticrénelage |
 |---|---:|---:|---|
-| Économie | 290 m | 70 % | Sans |
-| Léger | 480 m | 90 % | MSAA 2× |
+| Économie | 290 m | 65 % | Sans |
+| Léger | 480 m | 85 % | MSAA 2× |
 | Équilibré · PC | 750 m | 100 % | MSAA 2× |
 | Élevé | 1 140 m | 100 % | MSAA 4× |
 | Ultra | 1 800 m | 120 % | MSAA 4× |
+
+En Économie, Léger et Équilibré, le jeu calcule une échelle en fonction de la taille de la fenêtre. Elle est plafonnée respectivement à 70, 90 et 100 %. Elle ne varie pas en fonction des images par seconde. Déplacer le curseur désactive ce calcul. Les profils Élevé et Ultra démarrent à leur échelle fixe, quelle que soit la machine. Les modifications graphiques prennent effet ensemble en validant les réglages. Après une fermeture anormale sous forte charge, la visite peut reprendre en Équilibré. [Détails et limites](essais.md).
+
+**Pour comparer deux cartes graphiques**, lancer `Horunka-Mesure-Equilibre.cmd` sur chaque ordinateur, puis `Horunka-Mesure-Ultra.cmd` sur celui destiné à l’Ultra. Le test mesure la marche sur la place, à la treille, en sous-bois et près des racines. Il ouvre un rapport local et conserve les préférences de la visite. [Lire le résultat](comparaison.md#comparer-deux-pc-depuis-la-distribution).
 
 ## Casques reliés au PC
 
@@ -63,4 +67,4 @@ Pour une visite OpenXR, choisir le casque dans **Réglages** puis **Réalité vi
 
 Sur manette standard, le stick gauche commande les déplacements et le droit le regard. Le clic gauche du stick accélère. A saute, Y change la caméra, les boutons d’épaule règlent la hauteur en vol. Le bouton de menu ouvre la pause.
 
-Les données de jeu restent dans `%APPDATA%\Aincrad\Horunka`. Le fichier `preferences.cfg` conserve des profils séparés. Les onglets de diagnostic permettent d'ouvrir `journaux` ou `captures`. Les mesures JSONL et le journal natif du moteur sont distincts.
+Les données de jeu restent dans `%APPDATA%\Aincrad\Horunka`. Le fichier `preferences-0.2.cfg` conserve des profils séparés. Les onglets de diagnostic permettent d'ouvrir `journaux` ou `captures`. Les mesures JSONL et le journal natif du moteur sont distincts.

@@ -28,10 +28,16 @@ var lieu:=Vector3.INF
 var profil:=-1
 var nombre:=0
 var dernier_cout_us:=0
+var hors_champ:=0
+var lieu_sol:=Vector3.INF
+var derniere_rotation:=Quaternion.IDENTITY
+var derniere_taille:=Vector2.ZERO
+var dernier_angle:=-1.
 
 class Ramure:
 	var lot: int
 	var reperes: Array[Transform3D]=[]
+	var rayons:=PackedFloat32Array()
 	var teintes: PackedColorArray
 	var accords: PackedColorArray
 
@@ -39,6 +45,7 @@ class Arbre:
 	var pied: Transform3D
 	var centre: Vector3
 	var ecart: float
+	var echelle: float
 	var rameaux: Ramure
 
 func assembler(modeles: Dictionary, atelier: Node3D, panorama: Node3D) -> void:
@@ -99,8 +106,15 @@ func assembler(modeles: Dictionary, atelier: Node3D, panorama: Node3D) -> void:
 				quantites.append(0)
 		var branche=Ramure.new()
 		branche.lot=lots[nom]
+		# Une borne du rameau en mètres locaux, commune aux deux versions.
+		var boite:AABB=modeles[nom].get_aabb().merge(modeles[nom+"Loin"].get_aabb())
 		for i in range(0,serie.size(),20):
-			branche.reperes.append(atelier.pose(serie,i))
+			var repere:=Atelier.pose(serie,i)
+			var rayon:=.0
+			for c in 8:
+				rayon=maxf(rayon,(repere.basis*boite.get_endpoint(c)).length())
+			branche.rayons.append(rayon)
+			branche.reperes.append(repere)
 			branche.teintes.append(Color(serie[i+12],serie[i+13],serie[i+14],serie[i+15]))
 			branche.accords.append(Color(serie[i+16],serie[i+17],serie[i+18],serie[i+19]))
 		dessins[essence]=branche
@@ -119,7 +133,9 @@ func planter(essence: String, racine: Transform3D) -> Arbre:
 	var arbre=Arbre.new()
 	arbre.centre=p+racine.basis.y*1.713
 	arbre.pied=racine
-	arbre.ecart=2.156*racine.basis.get_scale()[racine.basis.get_scale().max_axis_index()]
+	var taille:=racine.basis.get_scale().abs()
+	arbre.echelle=taille[taille.max_axis_index()]
+	arbre.ecart=2.156*arbre.echelle
 	arbre.rameaux=dessins[essence]
 	cellules[cellule].append(arbre)
 	return arbre
@@ -149,15 +165,32 @@ func regler(o: Dictionary,feuilles: ShaderMaterial,balcons: ShaderMaterial) -> v
 func _process(_dt:float) -> void:
 	var cam:=get_viewport().get_camera_3d()
 	if cam and profil>=0:
-		ajuster(cam.global_position)
+		ajuster(cam.global_position,null if get_viewport().use_xr else cam)
 
-func ajuster(oeil: Vector3) -> void:
-	if lieu.distance_squared_to(oeil)<SEUIL*SEUIL: return
+func ajuster(oeil: Vector3, cam: Camera3D=null) -> void:
+	# La tête VR conserve son entourage intégral, commun aux deux yeux.
+	var rotation_vue:Quaternion=cam.global_basis.get_rotation_quaternion() if cam else Quaternion.IDENTITY
+	var angle:float=cam.fov if cam else -1.
+	var taille:Vector2=get_viewport().get_visible_rect().size
+	var translation:=lieu.distance_squared_to(oeil)>=SEUIL*SEUIL
+	if not translation and taille==derniere_taille and angle==dernier_angle:
+		if not cam or absf(rotation_vue.dot(derniere_rotation))>.99875: return
 	var t0:=Time.get_ticks_usec()
+	var plans:Array[Plane]=[]
+	if cam:
+		plans=cam.get_frustum()
+		var dedans:=oeil-cam.global_basis.z
+		for i in plans.size():
+			if plans[i].is_point_over(dedans): plans[i]=-plans[i]
+	derniere_rotation=rotation_vue
+	derniere_taille=taille
+	dernier_angle=angle
+	hors_champ=0
 	var haut:=oeil.y>130.
 	if not lieu.is_finite() or (lieu.y>130.)!=haut:
 		for mat in [materiau,seconde]:
 			mat.set_shader_parameter("portee",RAYON[profil]*(CIEL if haut else 1.))
+	var deplacer_sol:=not lieu.is_finite() or lieu_sol.distance_squared_to(oeil)>=SEUIL*SEUIL
 	lieu=oeil
 	var centre:=Vector2i(floori(oeil.x/CASE),floori(oeil.z/CASE))
 	var proche:float=PLEIN[profil]*(1.37 if haut else 1.)
@@ -179,6 +212,15 @@ func ajuster(oeil: Vector3) -> void:
 					var tr:Transform3D=arbre.pied*ramure.reperes[k]
 					var distance2:=tr.origin.distance_squared_to(oeil)
 					if distance2>fin*fin:continue
+					if not plans.is_empty():
+						# Une translation entre contrôles, le vent et les 5,73°
+						# de rotation possibles autour de la position de référence.
+						var rayon_vue:=ramure.rayons[k]*arbre.echelle+SEUIL+.358+.112*sqrt(distance2)
+						if (plans[0].distance_to(tr.origin)>rayon_vue or
+							plans[2].distance_to(tr.origin)>rayon_vue or plans[4].distance_to(tr.origin)>rayon_vue or
+							plans[3].distance_to(tr.origin)>rayon_vue or plans[5].distance_to(tr.origin)>rayon_vue):
+							hors_champ+=1
+							continue
 					var groupe:=ramure.lot+(0 if distance2<seuil*seuil else 1)
 					groupes_visibles[groupe].append([tr,ramure.teintes[k],ramure.accords[k]])
 	nombre=0
@@ -198,7 +240,9 @@ func ajuster(oeil: Vector3) -> void:
 			mm.set_instance_color(j,s[1])
 			mm.set_instance_custom_data(j,s[2])
 		mm.visible_instance_count=n
-	_actualiser_sol(oeil)
+	if deplacer_sol:
+		lieu_sol=oeil
+		_actualiser_sol(oeil)
 	dernier_cout_us=Time.get_ticks_usec()-t0
 
 # Dictionnaire commun aux talus et aux semis. Seuls les quelques plants

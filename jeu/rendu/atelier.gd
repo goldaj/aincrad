@@ -115,8 +115,6 @@ func regler(o: Dictionary) -> void:
 		if type=="pierres":
 			d=[66.,88.,117.,158.,229.][q]
 		if type=="arbrisseau":
-			d=[38.,51.,72.,103.,143.][q]
-		if type=="arbrisseau":
 			d=[18.,27.,36.,54.,99.][q]
 		if type in ["fleurs","rose"]:
 			d=[13.,22.,32.,51.,94.][q]

@@ -18,8 +18,7 @@ void vertex(){
 	vec3 pied=MODEL_MATRIX[3].xyz;
 	vec3 axe=mat3(MODEL_MATRIX)*VERTEX;
 	if (pleine_terre) {
-		float transition=smoothstep(abs(joint)-.62,abs(joint)+.25,length(CAMERA_POSITION_WORLD-pied));
-		float part=joint<0.?transition:1.-transition;
+		float part=relais_sol(length(CAMERA_POSITION_WORLD-pied),joint);
 		VERTEX*=part;
 		axe*=part;
 	}

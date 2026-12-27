@@ -45,6 +45,17 @@ def livrer(godot, dossier, archive, existant):
         texte = '@echo off\r\nstart "" /D "%~dp0." "%~dp0Horunka.exe" --rendering-method mobile '
         cmd.write_bytes((texte + options + "\r\n").encode("ascii"))
         fichiers.append(cmd)
+    # Réutiliser les quatre trajets de la capsule et les mesures intégrées au jeu.
+    # Le test ne modifie pas les préférences ni la reprise après interruption.
+    for nom, qualite in (("Equilibre", 2), ("Ultra", 4)):
+        cmd = dossier / ("Horunka-Mesure-" + nom + ".cmd")
+        texte = (
+            '@echo off\r\nstart "" /D "%~dp0." "%~dp0Horunka.exe" --rendering-method forward_plus '
+            "--xr-mode off --disable-vsync --windowed --resolution 1920x1080 --audio-driver Dummy "
+            f"-- --controle --mesure={qualite} --ouvrir-rapport\r\n"
+        )
+        cmd.write_bytes(texte.encode("ascii"))
+        fichiers.append(cmd)
     notice = dossier / "Lire-moi.txt"
     notice.write_text((ICI / notice.name).read_text(encoding="utf-8"), encoding="utf-8-sig", newline="\r\n")
     fichiers.append(notice)

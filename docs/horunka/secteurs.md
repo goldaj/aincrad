@@ -54,6 +54,10 @@ Au démarrage, 91,7 % de groupes en moins et 73,0 % d’octets en moins pour les
 
 En vues fixes à 1 920 × 1 080, champ vertical de 68°, 76 images mesurées par vue, limite désactivée, [banc de comparaison](comparaison.md) séparé du test de circulation, la place atteint 65,7 images/s, le bois 54,7 et les blés 62,0. Le 95ᵉ percentile des temps d’image est de 15,98 ms, 19,15 ms et 16,75 ms respectivement. La charge en 4K ou en casque est différente.
 
+## Vérification de la distribution 0.2.0
+
+Sur l’exécutable Windows à 1 920 × 1 080, le parcours rapide a vérifié la présence des secteurs sur 444 échantillons, sans manque. La gestion sur le fil principal a pris au plus 2,503 ms dans 95 % des images du vol. Un résultat devenu inutile a été écarté. Les deux sorties lointaines ont retrouvé 53 blocs, 372 lots et 789 792 octets de matrices, puis les deux retours 728 blocs, 1 705 lots et 4 165 536 octets pour 86 782 instances. En marchant, ce travail a pris au plus 0,018 ms dans 95 % des images sur chacun des quatre tronçons du [contrôle](essais.md). Ces temps ne comprennent pas le rendu graphique.
+
 ## Quand une autre zone sera prête
 
 Raccorder deux zones voisines, donner à chaque objet de bord un seul propriétaire, puis mesurer l’aller et le retour. Étendre alors le même principe au relief, aux bâtiments et aux collisions mobiles autour du joueur. Conserver un index local par zone et ne charger que le plateau visité et la transition utile. Vérifier la libération de l’ancien index. La mesure d’Horunka ne démontre pas à elle seule le comportement d’un plateau entier.
