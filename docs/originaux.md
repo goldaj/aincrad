@@ -46,7 +46,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [019](../etages/019.md) | — | — | — | 2 | 2 | — | 2 |
 | [020](../etages/020.md) | — | — | — | 2 | — | — | 2 |
 | [021](../etages/021.md) | — | — | — | — | — | — | — |
-| [022](../etages/022.md) | 13 | — | 5 | 11 | 3 | 1 | 15 |
+| [022](../etages/022.md) | 14 | — | 5 | 11 | 3 | 1 | 16 |
 | [023](../etages/023.md) | — | — | — | — | — | — | — |
 | [024](../etages/024.md) | — | — | — | — | — | — | — |
 | [025](../etages/025.md) | 1 | — | — | — | — | 1 | 1 |

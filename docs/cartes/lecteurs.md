@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**88 propositions ou vérifications sur 57 étages.** Pour 21 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**93 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,13 +11,13 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 19 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 27 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 32 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 10 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [22ᵉ](#étage-022) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -43,6 +43,8 @@ Les propositions à partir de F069 comprennent aussi des **fictions de lecteurs*
 Pour chaque choix, vérifier ce qu’on pourrait garder isolément. Au 37ᵉ, des maisons en terre peu visibles de loin sont une propriété du décor imaginé. Le nom de la ville, le réseau de rues, son emplacement et le choix d’un désert sont quatre décisions indépendantes. La fiche du 37ᵉ ne les adopte pas. Au 47ᵉ, la variété des fleurs peut donner une idée de palette sans imposer l’archipel du lecteur. [D214](../divergences.md#d214)
 
 Le [relevé de 64 plans d’Integral Factor](../sources/integral-factor-plans.md) conserve les hypothèses des joueurs sur les trajets dans ce jeu. Les 197 liaisons restent en dehors des propositions pour la géographie du roman.
+
+Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent des milieux là où la numérotation seule, un autre monde ou une traduction disputée ne suffisent pas. Une ville de lecteurs n’hérite pas automatiquement du port, des remparts ou des environs d’un autre projet. [D272](../divergences.md#d272) · [D273](../divergences.md#d273).
 
 ## Étage 001
 
@@ -668,6 +670,24 @@ Le guide interprète les murs étagés comme les ruines d’un temple offrant un
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 021
+
+**[Fiche et passages de référence](../../etages/021.md)** · Ouverture dans ALO · connaissance du SAO initial 0 %
+
+### F091 · Une forêt tropicale dominante
+
+**Libre** · 鈴神 · 暁の忍 · texte<br>
+[暁の忍 · 16](https://syosetu.org/novel/8250/17.html)
+
+Le chapitre 16 introduit ボーイン et un paysage tropical dont au moins six dixièmes des espaces extérieurs sont densément boisés.
+
+**Usage proposé** — Comparer les endroits où la masse végétale coupe la vue avec les dégagements de lisière.<br>
+**Limite** — Le nom et la part de forêt sont propres à cette fiction. L’ouverture des 21ᵉ à 30ᵉ dans ALO ne les confirme pas.
+
+**Contrôle** — [Index SAOP · 21](https://w.atwiki.jp/saop/pages/332.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [S2 JP · Mother’s Rosario 1](https://www.swordart-online.net/mothers/story/?id=ep18) · [D272](../divergences.md#d272)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 022
 
 **[Fiche et passages de référence](../../etages/022.md)** · Coral, les lacs et la maison · connaissance du SAO initial 90 %
@@ -770,21 +790,51 @@ Le guide propose un chemin en gravier hors de la ville.
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 029
+
+**[Fiche et passages de référence](../../etages/029.md)** · La piste du 29ᵉ écartée pour l’animé · connaissance du SAO initial 0 %
+
+### F092 · Des îles avant et après les ponts
+
+**Libre** · MotherDema · Duet of Aincrad · texte<br>
+[Duet of Aincrad · 2](https://m.fanfiction.net/s/14211182/2/) · [Duet of Aincrad · 4](https://www.fanfiction.net/s/14211182/4/Sword-Art-Online-Duet-of-Aincrad)
+
+À l’arrivée, plusieurs îles flottantes sont séparées. La tour et la ville semblent occuper des îles éloignées. Les ponts sont évoqués lors du retour sur ce trajet deux chapitres plus tard.
+
+**Usage proposé** — Étudier des traversées ajoutées à un relief initialement discontinu, en conservant les deux états.<br>
+**Limite** — Le réseau et ses îles sont inventés. Aucune reprise de la plaine du 28ᵉ ni de Nolfret au 39ᵉ.
+
+**Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Index SAOP · 29](https://w.atwiki.jp/saop/pages/343.html) · [D272](../divergences.md#d272)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 030
 
 **[Fiche et passages de référence](../../etages/030.md)** · Limite du groupe ouvert dans ALO · connaissance du SAO initial 0 %
 
 ### F055 · Une eau accessible pour la pêche
 
-**À revoir** · Encyclopédie collaborative Jendow · texte<br>
-[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+**À revoir** · Jendow et Baidu Baike · texte<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Baidu Baike · Aincrad](https://bkso.baidu.com/item/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9/1372542)
 
-L’inventaire attribue une suggestion de pêche au 30ᵉ.
+Les deux index rapportent la même suggestion de pêche au 30ᵉ. La reprise presque mot pour mot empêche de compter deux indices indépendants.
 
 **Usage proposé** — Retrouver d’abord la réplique dans un récit original. Si le lieu est confirmé, étudier un accès de berge ou un ponton.<br>
 **Limite** — Le tome 1 consulté place la scène du lac au 22ᵉ. Aucun renseignement confirmé sur la nature d’une autre étendue d’eau au 30ᵉ.
 
-**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [D209](../divergences.md#d209)
+**Contrôle** — [SAO 1 · fascicule 45 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/045) · [SAO 1 · fascicule 47 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/047) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [D209](../divergences.md#d209)
+
+### F093 · Une île et des cavernes sous la mer
+
+**Libre** · MotherDema · Duet of Aincrad · texte<br>
+[Duet of Aincrad · 4](https://www.fanfiction.net/s/14211182/4/Sword-Art-Online-Duet-of-Aincrad)
+
+Dans la même fiction, le 30ᵉ présente une seule grande île, un océan, des grottes sous l’eau et un grand tourbillon.
+
+**Usage proposé** — Comparer l’horizon dégagé de cette version avec la prairie proposée dans le texte personnel de Kazuma Miki.<br>
+**Limite** — Il s’agit d’une création de lecteur. L’indication de pêche F055 ne démontre ni l’océan ni le tourbillon.
+
+**Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18) · [D209](../divergences.md#d209) · [D272](../divergences.md#d272)
 
 [Retour aux étages](#accès-par-étage)
 
@@ -947,6 +997,36 @@ Après un transfert au 43ᵉ, une ruelle du quartier principal donne accès à u
 **Limite** — Le récit ne donne aucune distance mesurable. L’aspect du reste du quartier demeure inconnu.
 
 **Contrôle** — [Index SAOP · 43](https://w.atwiki.jp/saop/pages/410.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 045
+
+**[Fiche et passages de référence](../../etages/045.md)** · Une traversée à retrouver · connaissance du SAO initial 0 %
+
+### F094 · Une bibliothèque presque aveugle
+
+**Libre** · 山石 悠 · ヨハンという男 · texte<br>
+[Bibliothèque de Gutenberg](https://syosetu.org/novel/193433/1.html)
+
+Au troisième niveau de la bibliothèque de グーテンベルク, les rayonnages disparaissent dans la pénombre et les lanternes fournissent la lumière. Seule l’entrée du niveau bas est dotée de fenêtres.
+
+**Usage proposé** — Garder le contraste de lumière entre le hall et les salles de livres comme une proposition isolée.<br>
+**Limite** — Le nom du bourg et le bâtiment viennent de cette fiction. Le 45ᵉ du message du tome 21 concerne un autre monde.
+
+**Contrôle** — [SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021) · [Index SAOP · 45](https://w.atwiki.jp/saop/pages/412.html) · [D273](../divergences.md#d273)
+
+### F095 · La vue du haut de la muraille
+
+**Libre** · グレイブブレイド · Dragon Fang · texte<br>
+[Dragon Fang · 18](https://syosetu.org/novel/97867/25.html) · [Dragon Fang · 20](https://syosetu.org/novel/97867/27.html) · [Dragon Fang · auteur](https://syosetu.org/?mode=ss_detail&nid=97867)
+
+La sortie vers la forêt mène à une muraille de pierre de près de 20 m de haut. Un escalier à côté du poste de passage donne sur le sommet. Au-delà s’élèvent des arbres d’environ 15 à 20 m.
+
+**Usage proposé** — Étudier une succession de vues depuis le quartier principal, le passage et le sommet du mur.<br>
+**Limite** — Les hauteurs viennent de cette version de Dragon Fang. Aucun rapport avec la bibliothèque de F094 ni avec le 45ᵉ du Nouvel Aincrad.
+
+**Contrôle** — [SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021) · [Index SAOP · 45](https://w.atwiki.jp/saop/pages/412.html) · [D273](../divergences.md#d273)
 
 [Retour aux étages](#accès-par-étage)
 

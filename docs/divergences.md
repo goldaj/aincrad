@@ -270,6 +270,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D269 · Quelle largeur donner à la rue en escalier de Volupta ?](#d269) | 7 | Arrondi ou adaptation des unités |
 | [D270 · Les quelque 80 m à Galey mesurent-ils la cour libre ?](#d270) | 6 | Texte et calcul sur deux cercles |
 | [D271 · D’où vient le mouvement au carrefour sous le palais ?](#d271) | 1 | Direction d’arrivée ou de sortie |
+| [D272 · Peut-on déduire le terrain des annonces de réouverture ?](#d272) | 21, 29, 30 | Concordance des numéros et créations extérieures |
+| [D273 · Le 45ᵉ possède-t-il une bibliothèque ou un rempart ?](#d273) | 45 | Fictions indépendantes et autre monde |
+| [D274 · Quel côté du chalet doit offrir la vue depuis la chambre ?](#d274) | 22 | Orientation omise dans certaines traductions |
 
 ## D01
 
@@ -313,8 +316,8 @@ Garder la sortie nord-ouest pour ce trajet. La porte nord existe aussi et desser
 
 **Échelle · contrôle croisé des romans** · [1ᵉʳ](../etages/001.md) · [7ᵉ](../etages/007.md) · [22ᵉ](../etages/022.md) · [48ᵉ](../etages/048.md) · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
 
-Au 1ᵉʳ, SAO 1 ch. 2 partie 4 situe la dalle du 2ᵉ à 100 m au-dessus de la prairie. Au 22ᵉ, le texte japonais de SAO 22, The Day Before §4, montre le chalet à 90 m au-dessus des observateurs, presque contre la dalle. Le plafond habituel est à environ 100 m dans F1 p. 225 et au premier plateau dans T1 §245 et 273. Au 55ᵉ, T2 §867 raisonne également sur 100 m. Au 48ᵉ depuis la boutique (T2 §1448 et F2 p. 156), puis au 61ᵉ devant le logement (T1 §816, F1 p. 95 et V5 p. 60), la même centaine de mètres revient.<br>
-[SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+Au 1ᵉʳ, SAO 1 ch. 2 partie 4 situe la dalle du 2ᵉ à 100 m au-dessus de la prairie. Au 22ᵉ, le texte japonais de SAO 22, The Day Before §4, montre le chalet à 90 m au-dessus des observateurs, presque contre la dalle. Le plafond habituel est à environ 100 m dans F1 p. 225, dans le passage en chinois traditionnel à la fenêtre du chalet et au premier plateau dans T1 §245 et 273. Au 55ᵉ, T2 §867 raisonne également sur 100 m. Au 48ᵉ depuis la boutique (T2 §1448 et F2 p. 156), puis au 61ᵉ devant le logement (T1 §816, F1 p. 95 et V5 p. 60), la même centaine de mètres revient.<br>
+[SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087)
 
 T1 §2030 et V5 p. 144 donnent 1 000 m au sujet de la vue depuis le chalet. Le chapitre 1 de Progressive 9 en japonais situe la sous-face à 100 m au-dessus, sauf au dernier plateau. La tour du premier mesure environ 100 m dans Aria.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Aria JP · 3](sources/dengeki.md#exp3)
@@ -493,8 +496,8 @@ Lier les occurrences portant le même nom. Ne pas reporter sans preuve la nuit d
 
 **Traduction · village au sud-ouest confirmé en japonais** · [22ᵉ](../etages/022.md)
 
-SAO 1 en japonais, ch. 16, donne 南西 pour le petit village entouré de lacs et de forêts. L’épisode 10 à 21:33 va dans le même sens. SAO 22 situe un grand lac au sud-ouest depuis Coral, puis un départ de sentier au sud-ouest depuis sa rive. Le tome 2 signale la maison au sud près du rebord.<br>
-[SAO 1 · fascicule 44 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/044) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+SAO 1 en japonais, ch. 16, donne 南西 pour le petit village entouré de lacs et de forêts. L’anglais EN1D, le chinois traditionnel et l’épisode 10 à 21:33 vont dans le même sens. SAO 22 situe un grand lac au sud-ouest depuis Coral, puis un départ de sentier au sud-ouest depuis sa rive. Le tome 2 signale la maison au sud près du rebord.<br>
+[SAO 1 · fascicule 44 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/044) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087) · [SAO 1 EN · vers la maison](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel)
 
 T1 §2010, V5 p. 142 et F1 p. 222 donnent le nord-ouest pour le village. Le nord-ouest existe dans The Day Before, mais il désigne un secteur isolé entre falaises après déplacement exceptionnel. Le manga reprend le déplacement.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [The Day Before JP · 6](sources/dengeki.md#sp6) · [The Day Before JP · 7](sources/dengeki.md#sp7) · [The Day Before JP · 8](sources/dengeki.md#sp8) · [Kiss and Fly 1](https://yenpress.com/titles/9781975365745-sword-art-online-kiss-and-fly-vol-1-manga)
@@ -1951,8 +1954,8 @@ Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tra
 
 **Dénombrement divergent** · [22ᵉ](../etages/022.md)
 
-SAO 1 §2029, F1 p. 225 et V5 p. 144 comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+SAO 1 §2029, F1 p. 225, V5 p. 144, EN1D et le témoin en chinois traditionnel comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087) · [SAO 1 EN · vers la maison](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel)
 
 Sugary Days §1 en japonais indique trois pièces. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
 [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
@@ -3448,8 +3451,8 @@ Retenir le château du tome 2 et isoler la forêt française. Le renvoi de lecte
 T1 §725 et V5 p. 54 décrivent un bâtiment sur deux niveaux à l’est du centre. Le PDF F1 p. 86 en donne trois. Dans ces versions, une montée précède la porte.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
 
-Le texte anglais EN1B situe le logement au troisième niveau, juste à l’est de l’artère. Le récit japonais de SAO 22 nomme le type d’habitation. Le commentaire de diffusion donne une distribution 1LDK. L’épisode 8 montre deux registres sur la façade à porte verte.<br>
-[SAO 1 EN · habitation à Selmburg](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [The Day Before JP · 1](sources/dengeki.md#sp1) · [Kawahara · diffusion ép. 10](https://kuroani404.blog.fc2.com/blog-entry-148.html) · [UR · le terme 1LDK](https://www.ur-net.go.jp/chintai/sp/college/202605/000502.html?relation=1) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+L’anglais EN1B et le chinois traditionnel ZN1C situent le logement au troisième niveau, juste à l’est de l’artère. Le récit japonais de SAO 22 nomme le type d’habitation. Le commentaire de diffusion donne une distribution 1LDK. L’épisode 8 montre deux registres sur la façade à porte verte.<br>
+[SAO 1 EN · habitation à Selmburg](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · habitation à Selmburg](https://www.bookwalker.com.tw/product/5087) · [The Day Before JP · 1](sources/dengeki.md#sp1) · [Kawahara · diffusion ép. 10](https://kuroani404.blog.fc2.com/blog-entry-148.html) · [UR · le terme 1LDK](https://www.ur-net.go.jp/chintai/sp/college/202605/000502.html?relation=1) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
 
 **Incidence sur la carte**
 
@@ -3859,15 +3862,15 @@ Conserver le porche dans le rocher. Traiter la palissade et sa porte comme une a
 
 **Allusion attribuée et milieu inconnu** · [30ᵉ](../etages/030.md)
 
-Dans la scène de pêche au 22ᵉ relue dans les deux textes du tome 1, la canne et le lac sont identifiables. Rien dans les passages contrôlés ne situe cette scène au 30ᵉ. Les dix plateaux rouverts dans ALO ne fournissent pas de plan du premier SAO.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18)
+La pêche au lac suit le déménagement au 22ᵉ dans le chapitre 18 du tome 1, en japonais et dans les deux textes fournis T1 et F1. La vue de l’épisode 13 est localisée aux abords de Coral. Rien dans les passages contrôlés ne situe cette scène au 30ᵉ. Les dix plateaux rouverts dans ALO ne fournissent pas de plan du premier SAO.<br>
+[SAO 1 · fascicule 45 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/045) · [SAO 1 · fascicule 47 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/047) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [S2 JP · Mother’s Rosario 1](https://www.swordart-online.net/mothers/story/?id=ep18) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18)
 
-L’encyclopédie Jendow attribue au 30ᵉ un autre site de pêche en rapport avec la fabrication d’une canne. Le récit indépendant de l’éditeur donne une prairie, sans en faire l’unique terrain du plateau.<br>
-[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Miki · 17–18](https://note.com/straightedge/n/n3b91693d96e3) · [Miki · 19–20](https://note.com/straightedge/n/n02ce673b8b1d) · [Miki · 21–22](https://note.com/straightedge/n/n26df0f809ccf) · [Miki · 23–24](https://note.com/straightedge/n/nadd804568d4b) · [Miki · 25–fin](https://note.com/straightedge/n/n56e9ad96d6d1)
+L’encyclopédie Jendow attribue au 30ᵉ un autre site de pêche en rapport avec la fabrication d’une canne. Baidu Baike reprend une formulation presque identique en caractères simplifiés. Le récit indépendant de l’éditeur donne une prairie, sans en faire l’unique terrain du plateau.<br>
+[Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9) · [Baidu Baike · Aincrad](https://bkso.baidu.com/item/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9/1372542) · [Miki · 17–18](https://note.com/straightedge/n/n3b91693d96e3) · [Miki · 19–20](https://note.com/straightedge/n/n02ce673b8b1d) · [Miki · 21–22](https://note.com/straightedge/n/n26df0f809ccf) · [Miki · 23–24](https://note.com/straightedge/n/nadd804568d4b) · [Miki · 25–fin](https://note.com/straightedge/n/n56e9ad96d6d1)
 
 **Incidence sur la carte**
 
-Conserver ces pistes distinctes. Une suggestion de pêche ne précise ni taille du plan d’eau ni salinité. Aucun rivage coté et aucun point pour le 30ᵉ.
+Compter les deux encyclopédies comme une seule piste tant qu’une publication d’origine manque. Une suggestion de pêche ne précise ni taille du plan d’eau ni salinité. Aucun rivage coté et aucun point pour le 30ᵉ.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4984,6 +4987,60 @@ F2 p. 253–254 et le texte en chinois traditionnel décrivent un mouvement vers
 **Incidence sur la carte**
 
 Garder le virage à droite avant le carrefour et la salle de face. Indiquer à titre provisoire une traversée de droite à gauche. Les 10 m ne donnent pas l’écart entre le carrefour et la salle. Ni le nord, ni la longueur de la branche gauche ne sont fixés.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D272
+
+### Peut-on déduire le terrain des annonces de réouverture ?
+
+**Concordance des numéros et créations extérieures** · [21ᵉ](../etages/021.md) · [29ᵉ](../etages/029.md) · [30ᵉ](../etages/030.md)
+
+La saison 2 concerne la réouverture d’un groupe dans le Nouvel Aincrad. Le visuel des plaines aux Loups de la première série porte le 28ᵉ. Le 29ᵉ cité pour Nolfret dans un témoin espagnol est contredit par les autres passages. Aucun de ces indices ne situe une île sur le 29ᵉ de SAO.<br>
+[S2 JP · Mother’s Rosario 1](https://www.swordart-online.net/mothers/story/?id=ep18) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html) · [Hopeful Chant · témoin ES](https://sao-movie.net/sp/theater/novelty.html)
+
+鈴神 imagine une forêt tropicale au 21ᵉ. MotherDema dispose des îles flottantes au 29ᵉ et une île principale entourée d’eau au 30ᵉ. Une évocation de pêche au 30ᵉ dans un index n’authentifie pas l’océan du second auteur.<br>
+[暁の忍 · 16](https://syosetu.org/novel/8250/17.html) · [Duet of Aincrad · 2](https://m.fanfiction.net/s/14211182/2/) · [Duet of Aincrad · 4](https://www.fanfiction.net/s/14211182/4/Sword-Art-Online-Duet-of-Aincrad) · [Encyclopédie Jendow · Aincrad](https://www.jendow.com.tw/wiki/%E8%89%BE%E6%81%A9%E8%91%9B%E6%9C%97%E7%89%B9)
+
+**Incidence sur la carte**
+
+Conserver trois propositions de lecteurs. La desserte par ponts au 29ᵉ et la présence de grottes sous-marines au 30ᵉ se rapportent à une fiction. D105 et D209. Aucun point de géographie du SAO initial.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D273
+
+### Le 45ᵉ possède-t-il une bibliothèque ou un rempart ?
+
+**Fictions indépendantes et autre monde** · [45ᵉ](../etages/045.md)
+
+Le début de SAO 21 évoque une sortie au 45ᵉ dans le Nouvel Aincrad. Le nom du lieu où le message est reçu, au 22ᵉ, ne donne aucun détail du 45ᵉ.<br>
+[SAO 21 JP](https://booklive.jp/product/index/title_id/382776/vol_no/021)
+
+Le texte de 山石 悠 situe une bibliothèque à グーテンベルク. Dragon Fang de グレイブブレイド décrit une muraille au bord d’une forêt. Il s’agit d’œuvres différentes.<br>
+[Bibliothèque de Gutenberg](https://syosetu.org/novel/193433/1.html) · [Dragon Fang · auteur](https://syosetu.org/?mode=ss_detail&nid=97867) · [Dragon Fang · 18](https://syosetu.org/novel/97867/25.html) · [Dragon Fang · 20](https://syosetu.org/novel/97867/27.html)
+
+**Incidence sur la carte**
+
+Conserver les détails architecturaux dans deux options indépendantes. Ne pas placer le bâtiment contre le rempart, ni présenter leurs mesures comme des références du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D274
+
+### Quel côté du chalet doit offrir la vue depuis la chambre ?
+
+**Orientation omise dans certaines traductions** · [22ᵉ](../etages/022.md)
+
+Les traductions EN1D et ZN1D précisent que la fenêtre de la chambre est orientée au sud. La scène s’ouvre sur les lacs, la forêt et une large trouée du ciel près du bord.<br>
+[SAO 1 EN · vers la maison](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087)
+
+Les exemplaires T1 §2029–2030, V5 p. 144 et F1 p. 225 réunissent les mêmes éléments sans donner ce cap. Le balcon à barreaux de l’épisode 11 fait face à l’eau. La cour au sud de Sugary Days est une autre indication. Aucune boussole ne rattache l’ensemble des façades au plan de l’animé.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [Sugary Days · 12 EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+**Incidence sur la carte**
+
+Conserver une ligne de vue possible vers le sud depuis la chambre, en attendant le japonais de SAO 1 ch. 17. Ne pas en déduire le cap des marches d’entrée, la continuité des balcons ou l’identité du lac. Voir D15 pour le secteur du village, D233 pour les barrières.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
