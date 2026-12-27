@@ -116,3 +116,16 @@ Le texte chinois décrit une saillie d’environ **50 cm**. L’anglais consult�
 Avant de voir l’eau dans la ville, le souvenir de la bêta décrit une chaussée pavée grise et des escaliers de pierre montant aux portes des maisons. Leur position au deuxième niveau paraît alors inhabituelle. Une fois les canaux visibles, la ville est blanche et la version définitive explique la position des seuils. Cela ne permet pas de fixer la profondeur des canaux à la hauteur d’un étage. [D216](../divergences.md#d216)
 
 **Passages contrôlés** — [Progressive 3 en anglais](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel), arrivée au quai, réception au château, sortie par le mur, seuil de la salle du sud et départ pour le 5ᵉ. [Progressive 3 en chinois](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1), section 8, hauteur et saillie à Yofel, lumière et profondeur de la salle. Les deux liens identifient les éditions. Les passages ont été lus en traduction dans des extraits indexés. L’[aperçu du texte japonais](https://booklive.jp/product/index/title_id/382778/vol_no/003) permet de consulter l’arrivée sur le plateau mais s’arrête en amont des deux cotes litigieuses.
+
+## Les portes d’arrivée
+
+Le prologue du [tome 3 en anglais](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) revient sur les seuils précédents avant de décrire celui du 4ᵉ. Une traduction en chinois traditionnel donne elle aussi l’escalier et la porte à la barque. L’[aperçu japonais de Barcarolle](https://booklive.jp/product/index/title_id/382778/vol_no/003) passe, dans le parcours consulté, de la couverture au début de la section 1. La première vue du pavillon et des défilés y est lisible. Le prologue reste à consulter en japonais.
+
+| Arrivée | Emplacement du motif | Limite |
+|---|---|---|
+| 2ᵉ | Tête bovine au sommet de l’escalier qui quitte le 1ᵉʳ. Dans les deux textes d’Aria fournis, la porte est suivie de la vue depuis la falaise. | Distinguer cette porte et la façade de la tour du 2ᵉ. Le rappel anglais apporte le motif. |
+| 3ᵉ | Grand arbre sculpté. Le Rondo évoquait déjà des troncs anciens noueux. | La comparaison porte sur la sculpture. Elle ne localise aucun arbre de Zumfut. |
+| 4ᵉ | Au sommet de la spirale depuis la salle du 3ᵉ, double porte gris-bleu d’environ 3 m de haut d’après les dix pieds de la traduction anglaise. Une barque au centre remplace l’image antérieure d’un défilé à sec. | Les battants s’écartent vers les côtés. Le texte ne donne ni gonds ni glissières. L’abri de pierre est ouvert. La position exacte de la porte par rapport à ses poteaux reste à relever. |
+| 5ᵉ | Le [début de Scherzo en japonais](https://booklive.jp/product/index/title_id/382778/vol_no/004) précise qu’une grande forteresse ancienne est sculptée sur la porte. | Le récit la compare à Yofel, qui se trouve au 4ᵉ. |
+
+L’[index SAOP des reliefs](https://w.atwiki.jp/saop/pages/1011.html) reprend cette succession et distingue les deux états du 4ᵉ. Son silence à un autre numéro ne prouve pas l’absence d’ornement. [D09](../divergences.md#d09) · [D286](../divergences.md#d286).

@@ -66,3 +66,11 @@ La [vue attribuée au deuxième plateau lors de la présentation du film](films-
 La dernière spirale effectue un tour le long de la paroi périphérique. Le Rondo en chinois mentionne **785 m**, la hauteur venant en plus. Le calcul π × 250 m ≈ 785,4 m explique la distance donnée en plan. Ce nombre ne dit pas si la cage est ouverte sur le vide. L’épaisseur de la paroi, la largeur de l’escalier et la montée réelle entre la salle et le 3ᵉ manquent. La hauteur du cylindre entier ne donne pas cette dernière mesure. [D278](../divergences.md#d278)
 
 Le haut de la montée mène à une porte massive ornée de vieux arbres. Puis vient le sol de pierre moussu et le chemin en descente décrit au début de *Concerto*. Les troncs sculptés appartiennent à la porte. L’orientation de cette porte ne se déduit pas de celle du chemin dans le bois.
+
+## Deux départs de Zumfut
+
+Dans le [Concerto, tome 2](https://www.sanmin.com.tw/product/index/004848817), la fin de la section 8 permet de distinguer de loin la haute masse sombre de la tour, au-delà d’une hauteur douce. La section 9 annonce un rendez-vous à la porte nord, un déplacement jusqu’à Dessell, la ville la plus proche du labyrinthe, et une halte avant d’entrer dans la tour. Ce passage en chinois traditionnel donne l’ordre des lieux. Il n’établit ni leur alignement ni l’itinéraire effectivement parcouru. La planche du sud s’arrête à la crête.
+
+La porte sud et la traversée du bois de [Sugary Days](sugary-days.md) documentent une autre sortie. La porte nord du rendez-vous, le passage de la chaîne et le secteur nord sont trois repères différents. Le petit village du lac sur la carte de la forêt n’est pas identifié à Dessell. [D181](../divergences.md#d181) · [D285](../divergences.md#d285).
+
+Trois intérieurs restent distincts. La grotte de la section 3 est à peine éclairée par la mousse. La descente de la section 9 mène au moins à un deuxième sous-sol et à une pièce dont on aperçoit l’intérieur par une fenêtre. La tour de passage du plateau est encore ailleurs. La liaison entre les deux plateaux part de la salle terminale de cette tour et monte par la [spirale du prologue de Barcarolle](progressive-3.md#les-portes-darrivée).

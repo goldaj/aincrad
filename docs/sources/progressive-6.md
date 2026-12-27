@@ -74,7 +74,7 @@ Le chapitre 8 du [tome 6 en anglais](https://yenpress.com/titles/9781975383336-s
 | Depuis | Vers | Lecture |
 |---|---|---|
 | Toit de l’aile ouest, côté cour | Dallage de la cour | Un parapet haut d’à peine un tiers de mètre borde un vide de l’ordre de 20 m. De l’autre côté du toit, presque 10 m de relief restent à franchir. Le faîte central atteint le rebord dans cette traduction. |
-| Pointe nord du massif | Sol extérieur et ouverture périphérique | Plus de 30 m à vue d’œil en contrebas. Sur la carte consultée dans le récit, la distance à l’ouverture du château flottant dépasse de peu 200 m. Cette dernière mesure est horizontale. |
+| Pointe nord du massif | Sol extérieur et ouverture périphérique | Plus de 30 m à vue d’œil en contrebas. Sur la carte consultée dans le récit, la distance à l’ouverture du château flottant dépasse de peu 200 m en anglais et reste en deçà en chinois. [D282](../divergences.md#d282). Cette dernière mesure est horizontale. |
 | Sommet rocheux à l’est de la porte sud | Passage entre les parapets, au-dessus de la porte | Environ 6 m de dénivelé. À l’ouest de ce passage, une entrée rectangulaire donne sur les marches vers la cour. |
 
 ### Du toit à la cour
@@ -86,8 +86,9 @@ flowchart TD
   C -.->|progression sur la couverture| D["Toit central à pignons"]
   D -.->|franchissement exceptionnel| E["Rebord rocheux"]
   E -->|plein nord| F["Pointe nord · falaise"]
-  F -->|vers l’est| G["Escalier à ciel ouvert taillé dans la pierre"]
-  G -.->|suite du parcours sur la crête| H["Au-dessus de la porte sud · côté est"]
+  F -->|vers l’est| M["Crête dégagée"]
+  M --- G["Marches à ciel ouvert · évent"]
+  M -.->|suite du parcours| H["Au-dessus de la porte sud · côté est"]
   H -.->|descente particulière| I["Passerelle sur la porte"]
   I --> J["Escalier à l’ouest de la passerelle"]
   J --> K["Cour dallée et source"]
@@ -95,4 +96,34 @@ flowchart TD
   A --> L["Chambre du 3ᵉ niveau"]
 ```
 
-Le parcours comporte plusieurs franchissements sans aménagement permanent décrit. On peut retenir un accès par l’escalier de l’aile et le retour depuis la passerelle tout en laissant ouverts les cheminements ordinaires entre les deux. L’escalier à ciel ouvert est rencontré sur le massif. Sa continuité avec l’escalier de la porte n’est pas donnée. [D265](../divergences.md#d265) · [D82](../divergences.md#d82).
+Le parcours comporte plusieurs franchissements sans aménagement permanent décrit. On peut retenir un accès par l’escalier de l’aile et le retour depuis la passerelle tout en laissant ouverts les cheminements ordinaires entre les deux. Les marches à ciel ouvert appartiennent à un évent. Aucune liaison par cet évent avec l’escalier de la porte n’est décrite. [D283](../divergences.md#d283) · [D265](../divergences.md#d265) · [D82](../divergences.md#d82).
+
+## Les marches de Galey et celles de Stachion
+
+Les sections 8, 10 et 14 de la traduction chinoise ont été examinées par passages indexés. La [notice de l’édition taïwanaise](https://www.sanmin.com.tw/product/index/007221597) mélange les fonctions du manga et celles du roman. Le texte du témoin consulté est narratif. L’identité de sa traduction avec celle de l’édition vendue reste à contrôler. Pour l’anglais, les rapprochements portent sur la [traduction de Stephen Paul](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel).
+
+À Galey, la volée à ciel ouvert présente des traces d’outil et une lueur monte de l’ouverture. Plus tard, le récit en explique la fonction. L’anglais précise que l’évent sert à une cheminée, le chinois parle d’aération. Tenir compte de la lumière et de la pente sans tracer une entrée principale à cet endroit. Sur l’aile, la porte de toit vient après un niveau appelé quatrième dans la traduction chinoise. Le cinquième niveau du corps principal figure aussi dans ce texte. [Comparer les mentions des tomes 5 et 6](../divergences.md#d83).
+
+À Stachion, le trajet de la section 10 commence par l’entrée du dédale au deuxième sous-sol de la résidence. Le second accès part de l’extérieur. Dans un coin de la cour arrière, le déplacement d’un socle découvre une descente qui rejoint la pièce terminale. Le texte n’établit ni la profondeur de cette pièce ni sa position sous le centre du jardin.
+
+```mermaid
+flowchart LR
+  A["Stachion · résidence du secteur nord"] --- B["Entrée du deuxième sous-sol"]
+  B -.->|itinéraire intérieur non détaillé| D["Pièce du fond"]
+  A --- C["Angle de la cour arrière"]
+  C --> E["Socle mobile"]
+  E -->|escalier dérobé| D
+```
+
+## Le pentagone du désert
+
+La section 14 apporte une forme et une échelle. La salle du dixième niveau interne prend presque toute la section de la tour. Elle est pentagonale, avec des coins très sombres et une étoile au plafond. Le gris-bleu se poursuit sur le sol et les parois. Le motif ne permet de déduire ni l’orientation de la pointe par rapport au plateau ni celle de la porte par rapport au lac.
+
+| Ce qu’on cherche | Appui dans le récit | Ce qu’on peut en faire |
+|---|---|---|
+| Proportions extérieures | Depuis le désert, la largeur semble être la moitié de la hauteur. | Conserver ce rapport visuel. |
+| Largeur | Le raisonnement suppose une hauteur de 100 m puis assimile la largeur à la diagonale du pentagone, environ 50 m. | L’hypothèse initiale et le calcul ne constituent pas deux mesures indépendantes. |
+| Longueur du côté | Le texte propose successivement 30 et 31 m. | La diagonale divisée par le nombre d’or donne environ 30,9 m. Les deux arrondis s’expliquent. |
+| Étendue intérieure | Le terme traduit par « diamètre » réapparaît avec 50 m. | Garder une portée de l’ordre de 50 m, sans déduire un cercle ni une épaisseur de paroi. [D284](../divergences.md#d284). |
+
+Les joints de 20 cm au pied de la tour, le bronze des portes et le courant d’air à l’entrée restent à confirmer. La correspondance avec les dalles vérifiées en japonais à [Stachion](../divergences.md#d87) ne suffit pas. Le registre conserve le [statut de chaque mesure](../cartes/cotes.md#étage-006).

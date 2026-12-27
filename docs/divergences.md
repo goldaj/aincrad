@@ -280,6 +280,11 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D279 · Le marbre noir du couloir tapisse-t-il aussi la salle ronde ?](#d279) | 5 | Matière, comparaison et état lumineux |
 | [D280 · Par quelle ouverture quitte-t-on les deux salles successives ?](#d280) | 4, 5, 6 | Disposition et état des accès |
 | [D281 · La tour du 2ᵉ s’élève-t-elle sur une ou plusieurs centaines de mètres ?](#d281) | 2 | Traduction de l’axe vertical |
+| [D282 · À quelle distance de la rive du plateau arrive-t-on au nord de Galey ?](#d282) | 6 | Deux traductions du même repérage |
+| [D283 · Les deux volées dissimulées constituent-elles des entrées ordinaires ?](#d283) | 6 | Fonction des accès |
+| [D284 · Les 50 m de la tour donnent-ils la longueur d’un mur ?](#d284) | 6 | Diagonale, côté et diamètre |
+| [D285 · Le départ par le nord contredit-il la sortie par le sud ?](#d285) | 3 | Deux itinéraires et une carte incomplète |
+| [D286 · Que désigne la sculpture au sommet de chaque escalier ?](#d286) | 2, 3, 4, 5 | Seuil d’arrivée ou façade d’une tour |
 
 ## D01
 
@@ -1640,12 +1645,12 @@ Dans les deux cas, dessiner un corps central plus élevé que les ailes. Garder 
 Au tome 5 en chinois, trois niveaux latéraux et un de plus au centre, avec le trésor au quatrième. L’index japonais donne aussi quatre niveaux au centre.<br>
 [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
 
-Le passage anglais du tome 6, repère 84, nomme un cinquième niveau interdit juste sous le toit. Il donne aussi un niveau de plus au centre que sur les ailes.<br>
-[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+Au tome 6, l’anglais et le chinois nomment un cinquième niveau interdit juste sous le toit principal. Dans le chinois, les marches de l’aile dépassent le quatrième niveau avant le toit. L’écart d’un niveau entre les volumes reste plausible.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597)
 
 **Incidence sur la carte**
 
-Conserver la différence relative. Une distinction entre étage habitable et comble, une erreur de traduction ou une évolution du texte restent à tester. Ni le chiffre quatre ni le chiffre cinq ne désignent le plateau du château flottant. Ne pas appliquer de décalage global.
+Garder l’écart entre les deux volumes construits. Comparer les passages japonais des deux livres. L’écart existe entre deux témoins chinois, même sans traduction française. Ne pas appliquer de décalage global.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1658,8 +1663,8 @@ Conserver la différence relative. Une distinction entre étage habitable et com
 L’index situe la grande salle à manger au deuxième niveau de l’aile ouest. Le souvenir de la bêta dans la version chinoise associe le bain à l’aile est au deuxième niveau.<br>
 [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
 
-Le texte chinois place le grand réfectoire à estrade au deuxième niveau du corps principal. Dans le jeu ouvert, l’itinéraire vers le bain descend depuis l’ouest. Le second tome du Canon en anglais recoupe ce trajet.<br>
-[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+Le texte chinois place le grand réfectoire à estrade au deuxième niveau du corps principal. Dans le jeu ouvert, l’itinéraire vers le bain descend depuis l’ouest. L’anglais et le chinois du second tome du Canon recoupent ce trajet.<br>
+[Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597)
 
 **Incidence sur la carte**
 
@@ -5174,6 +5179,96 @@ La traduction de travail anglaise RP1 emploie un pluriel, plusieurs centaines de
 **Incidence sur la carte**
 
 Privilégier provisoirement la centaine de mètres pour la verticale. Contrôler le japonais du Rondo au premier regard sur les deux pointes. Les 785 m de la spirale de D278 ne concernent pas cette hauteur.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D282
+
+### À quelle distance de la rive du plateau arrive-t-on au nord de Galey ?
+
+**Deux traductions du même repérage** · [6ᵉ](../etages/006.md)
+
+Canon II en anglais place le bord à un peu plus de 200 m sur la carte consultée au nord. Depuis le toit bas de l’aile, la crête est presque 10 m au-dessus.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+Dans la section 8 en chinois, il reste moins de 200 m en plan et la dénivellation sur le toit est d’au moins 5 m. Le vide de près de 20 m vers la cour et les 6 m au-dessus de la porte concordent avec l’anglais.<br>
+[Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597)
+
+**Incidence sur la carte**
+
+Les deux distances horizontales se situent de part et d’autre de 200 m. Conserver un ordre de grandeur. Les deux indications verticales sont compatibles, une borne basse ne remplace pas une estimation. D265 situe les coupes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D283
+
+### Les deux volées dissimulées constituent-elles des entrées ordinaires ?
+
+**Fonction des accès** · [6ᵉ](../etages/006.md)
+
+Sur le massif de Galey, le récit décrit d’abord un escalier à ciel ouvert taillé dans la pierre. Plus tard, le passage est nommé évent de cheminée en anglais et ouverture de ventilation en chinois. Une lumière monte des profondeurs.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597)
+
+À la résidence de Stachion, le chapitre 10 en chinois distingue une entrée au deuxième sous-sol et un chemin dérobé par un escalier sous le socle d’une statue dans l’arrière-cour.<br>
+[Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
+
+**Incidence sur la carte**
+
+Ne pas faire du conduit de Galey la porte du château. Rendre lisibles les deux accès de Stachion sans mettre l’arrivée du second au même niveau que le départ du premier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D284
+
+### Les 50 m de la tour donnent-ils la longueur d’un mur ?
+
+**Diagonale, côté et diamètre** · [6ᵉ](../etages/006.md)
+
+Canon II §14 en chinois pose une hauteur de 100 m pour l’estimation de la tour. Une largeur moitié moindre conduit à environ 50 m pour la diagonale du pentagone, puis environ 30 à 31 m pour un côté.<br>
+[Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597)
+
+Plus loin, la même traduction parle du diamètre d’un espace de 50 m. Le premier relevé automatique donnait le rapport de hauteur et la forme. L’index parle du pentagone sans donner de mur de 50 m.<br>
+[Progressive 6 ZH · Canon II](https://www.sanmin.com.tw/product/index/007221597) · [Progressive 6 PT · traduction automatique](https://bookwalker.jp/def8ff1893-7ea0-4a3c-af43-20cecb2c853b/) · [Index SAOP · 6](https://w.atwiki.jp/saop/pages/286.html)
+
+**Incidence sur la carte**
+
+Conserver la forme pentagonale décrite. Une diagonale de 50 m conduirait à un côté de 30,9 m. Le mot diamètre ne justifie ni un plan rond, ni un cercle circonscrit fixé à 50 m, ni des murs de cette longueur. Vérifier les termes japonais.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D285
+
+### Le départ par le nord contredit-il la sortie par le sud ?
+
+**Deux itinéraires et une carte incomplète** · [3ᵉ](../etages/003.md)
+
+Dans la section 9 du Concerto en traduction chinoise, la porte nord de Zumfut est le point de rassemblement pour gagner Dessell, puis la tour. La ville d’étape et la tour ne figurent pas sur la planche du seul secteur sud.<br>
+[Progressive 2 ZH · Concerto](https://www.sanmin.com.tw/product/index/004848817) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
+
+Dans le retour de Sugary Days, on sort par la porte sud, on quitte la route, puis on coupe à travers le bois jusqu’au défilé occidental. La destination immédiate est la cuvette.<br>
+[Material 1, ancienne et nouvelle rédaction](https://argos-cats.com/posts/material-1---sugary-days/) · [Sugary Days · épilogue EN](https://www.kadokawa.co.jp/product/322606000124/) · [Sugary Days · 14 EN](https://www.kadokawa.co.jp/product/322606000124/)
+
+**Incidence sur la carte**
+
+Conserver deux départs. Le rendez-vous au nord ne fixe ni le pont emprunté ni l’existence d’un deuxième col. Ne pas confondre le bourg près du lac occidental, Dessell et le lac reconnu dans la moitié nord.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D286
+
+### Que désigne la sculpture au sommet de chaque escalier ?
+
+**Seuil d’arrivée ou façade d’une tour** · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md) · [4ᵉ](../etages/004.md) · [5ᵉ](../etages/005.md)
+
+Le prologue de Barcarolle en anglais rappelle une tête bovine pour l’entrée au 2ᵉ et un arbre monumental pour le 3ᵉ. Le Rondo évoque des troncs noueux au sommet de sa spirale. Le relief de la tour vue depuis le 2ᵉ appartient à un autre site.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Reliefs des portes · index SAOP](https://w.atwiki.jp/saop/pages/1011.html)
+
+Pour l’entrée au 4ᵉ, le prologue oppose le canyon sec de la bêta à la barque de la version ouverte. Le début de Scherzo en japonais montre une forteresse massive sur le seuil suivant. Le texte la distingue du château de Yofel.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Reliefs des portes · index SAOP](https://w.atwiki.jp/saop/pages/1011.html)
+
+**Incidence sur la carte**
+
+Rattacher la sculpture au seuil du plateau qui commence. Ne pas dupliquer la tête bovine sur toutes les portes du 2ᵉ. Ne pas matérialiser le relief de forteresse du 5ᵉ comme une vue géographique précise du 4ᵉ.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
