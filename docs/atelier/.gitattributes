@@ -1,0 +1,4 @@
+*.html text eol=lf -diff linguist-generated=true
+*.glb binary
+*.zip binary
+*.json text eol=lf

@@ -1,0 +1,30 @@
+---
+name: aincrad-volumes
+description: "Préparer les volumes d’Aincrad depuis l’atlas métrique, assembler une vue éclatée, contrôler un escalier ou un palier, exporter un plan vectoriel, extraire une zone de terrain et construire une maquette 3D de travail pour la préparation PC et VR."
+---
+
+# Volumes d’Aincrad
+
+Lire [les consignes du projet](../../../AGENTS.md) et [le journal](../../../docs/journal/README.md). Travailler depuis la racine du dépôt, sur les entrées de l’édition demandée. Utiliser [l’atelier](../../../outils/README.md) et le [dictionnaire des données](../../../docs/cartes/001-v2/donnees/README.md). Identifier la version, les sources et les créations de projet avant de dessiner.
+
+## Assembler une série
+
+1. Lire `atelier.json` et `donnees/interieurs.json` dans la carte choisie. Prendre le même axe de projection pour chaque coupe. Vérifier l’ordre des niveaux, les liaisons, les altitudes et les débouchés de la première et de la dernière salle.
+2. Modifier les plans dans leur générateur. Pour le premier plateau, utiliser `fabrication/interieurs.cjs`, puis synchroniser les données de l’édition. Si l’escalier est décalé, corriger les coordonnées du plan qui porte l’erreur. Éviter les décalages de présentation qui masqueraient une rupture.
+3. Produire un HTML autonome dans le dossier de travail. Examiner les deux états, la vue du dessus orientée au nord, les appuis et les fichiers SVG. La distance entre les disques éclatés est purement graphique. Dans la tour, la hauteur du niveau inclut la dalle.
+
+```powershell
+$travail = 'D:\Codex\tmp\aincrad-atelier'
+python -B outils/aincrad.py eclate --serie tour --sortie "$travail\tour.html"
+python -B outils/aincrad.py extraire --lieu horunka --cote 250 --sortie "$travail\horunka.json"
+```
+
+## Préparer une zone
+
+Relever le lieu, l’édition et le commit. Dans le plan, x va vers l’est, y vers le sud et z vers le haut, en mètres. Recentrer toute maquette sur le cadre en conservant la transformation inverse. Avec l’axe vertical Y, utiliser les composantes locales (est, haut, sud). Vérifier sur deux repères asymétriques la rotation, l’échelle et le sens des faces.
+
+Distinguer le sol, une couronne, un tablier, un toit et une enveloppe de bâtiment. Ne déduire ni hauteur de mur, ni élévation de pont, ni rayon de collision d’une simple empreinte. Décrire toute convention de volume ajoutée. Utiliser les faits retenus par la carte et le vocabulaire de l’animé de 2012. Garder les options écartées dans les archives.
+
+## Vérifier et transmettre
+
+Exécuter les tests ciblés de géométrie et les [essais hors ligne](../../../outils/README.md). Rejouer au moins une construction à partir de ses sources. Accompagner un livrable d’un point d’entrée, de ses unités et limites et de la commande de régénération. Déclarer explicitement si les collisions, les performances ou le confort VR n’ont pas été testés. Pour un arbitrage métrique, suivre [la méthode retenue](../../../PROJECT_TOOLKIT.md).

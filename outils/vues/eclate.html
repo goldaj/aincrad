@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Aincrad · Éclaté des niveaux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e222f">
+  <style>@STYLE@</style>
+</head>
+<body>
+  <header>
+    <div class="house" aria-label="Aincrad">
+  <svg viewBox="0 0 52 54" width="48" height="49" fill="none" stroke="currentColor" aria-hidden="true">
+    <g stroke-width="1.4" stroke-linejoin="round"><path d="M26 2L5 38l21 12 21-12Z"/><path d="M8 32l18 9 18-9M12 25l14 7 14-7M17 17l9 5 9-5M4 38l22-9 22 9M12 25l14-6 14 6" opacity=".8"/><path d="M26 1v50" stroke-dasharray="2,3"/><path d="M5 11h7M8.5 7.5v7m33 7h6m-3-3v6" stroke-width="1"/></g>
+  </svg>
+  <div>AINCRAD<small id="edition">ATELIER DU PLATEAU</small></div>
+</div>
+    <div class="entete"><span id="titre"></span><small>Vue éclatée</small></div>
+    <a class="header-link" id="carte" href="#" target="_blank" rel="noopener"></a>
+  </header>
+  <main>
+    <section class="scene" aria-label="Projection des niveaux">
+      <div class="meta">
+        <div><small>Diamètre</small><span id="diametre"></span></div>
+        <div><small>Hauteur</small><span id="hauteur"></span></div>
+        <div><small>Niveaux</small><span id="nombre"></span></div>
+        <div class="modes" role="group" aria-label="Disposition">
+          <button type="button" id="ouvert">Éclaté</button>
+          <button type="button" id="ferme">Assemblé</button>
+        </div>
+      </div>
+      <div class="dessin">
+        <canvas id="pile" aria-label="Axonométrie de la tour. Faites glisser pour tourner. Les boutons à gauche et les flèches du clavier changent le niveau."></canvas>
+        <div id="regle" role="group" aria-label="Sélection par niveau"></div>
+        <div id="nomVue"><span></span><b></b></div>
+      </div>
+      <div class="console">
+        <div class="curseurs">
+          <label for="ecart">Écartement <output id="espace"></output><input type="range" id="ecart" min="0" max="100" step="1" value="90"></label>
+          <label for="angle">Rotation <output id="rotation"></output><input type="range" id="angle" min="0" max="360" step="1" value="35"></label>
+          <button id="retablir" title="Rétablir l’angle et l’écartement" aria-label="Rétablir l’angle et l’écartement" class="carre">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1.8 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <p id="aide">Sélectionnez un disque. Faites glisser la vue pour tourner.</p>
+      </div>
+    </section>
+    <section class="papier" aria-label="Plan du niveau sélectionné">
+      <div class="fiche">
+        <div class="chapeau">
+          <div>
+            <small id="interieur">INTÉRIEUR</small>
+            <h1 id="niveau" aria-live="polite"></h1>
+          </div>
+          <nav aria-label="Changer le niveau">
+            <button type="button" id="descendre" class="carre" aria-label="Niveau inférieur" title="Niveau inférieur (↓)">↓</button>
+            <button type="button" id="monter" class="carre" aria-label="Niveau supérieur" title="Niveau supérieur (↑)">↑</button>
+          </nav>
+        </div>
+        <div class="mesures">
+          <div><small>Altitude du sol</small><b id="sol"></b></div>
+          <div><small>Hauteur*</small><b id="hauteurN"></b></div>
+          <div><small>Chemin en plan</small><b id="distance"></b></div>
+        </div>
+        <div class="feuille">
+          <div id="plan" tabindex="0" aria-label="Plan au nord. Utiliser plus ou moins pour zoomer et faire glisser le plan pour se déplacer."></div>
+          <div class="zoom" role="group" aria-label="Zoom du plan">
+            <button class="carre" id="plus" aria-label="Agrandir">+</button>
+            <button class="carre" id="moins" aria-label="Réduire">−</button>
+            <button class="carre" id="ajuster" aria-label="Recentrer le plan" title="Recentrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legende">
+          <span><i class="rond"></i>Entrée</span><span><i class="repos"></i>Repos</span><span><i class="losange"></i>Sortie</span>
+          <button type="button" id="chemin" aria-pressed="true"><i></i>Trajet</button>
+        </div>
+        <div id="parcours"></div>
+        <div class="liens">
+          <button class="primaire" type="button" id="exporter">Télécharger le plan <span>SVG ↓</span></button>
+          <button type="button" id="source">Sources et choix</button>
+        </div>
+        <p class="note">* Hauteur de niveau, dalle comprise. Tracé intérieur et cotes verticales détaillées proposés par le projet.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="dossier" aria-labelledby="titreDossier">
+    <form method="dialog"><button class="carre" aria-label="Fermer">×</button></form>
+    <article id="sources"></article>
+  </dialog>
+  <script type="application/json" id="donnees">@DONNEES@</script>
+  <script>@LOGIQUE@</script>
+</body>
+</html>

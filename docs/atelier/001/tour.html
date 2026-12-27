@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Aincrad · Éclaté des niveaux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e222f">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --fond: #0c202e;
+  --bleu: #142f3e;
+  --or: #efce90;
+  --papier: #faf8f0;
+  --bords: #d7d9ce;
+  --eau: #086863;
+  --sauge: #50666b;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Inter, Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --bande: 76px;
+}
+body {
+  margin: 0;
+  color: var(--bleu);
+  background: var(--fond);
+  font: 15px/1.48 var(--sans);
+}
+button,
+input,
+a {
+  touch-action: manipulation;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  line-height: 1.2;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  filter: brightness(0.91);
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #d39227;
+  outline-offset: 3px;
+}
+a {
+  text-decoration: none;
+}
+button svg {
+  pointer-events: none;
+}
+header {
+  height: var(--bande);
+  display: flex;
+  align-items: center;
+  color: #fff4d9;
+  border-bottom: 1px solid #59707a76;
+  padding: 0 clamp(16px, 2.4vw, 48px);
+  gap: clamp(16px, 2vw, 40px);
+  background: #0d2433;
+}
+.house {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--or);
+  font: normal 23px/1.2 var(--serif);
+  letter-spacing: 0.15em;
+}
+small {
+  display: block;
+  font: 600 10.5px/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+}
+.house small {
+  font-size: 10px;
+  color: #c4d2d2;
+  letter-spacing: 0.18em;
+  margin-top: 3px;
+}
+.entete {
+  border-left: 1px solid #405461;
+  padding-left: clamp(16px, 2vw, 40px);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font: normal clamp(21px, 1.9vw, 33px)/1.1 var(--serif);
+}
+.entete small {
+  color: #bdd8d5;
+}
+.header-link {
+  margin-left: auto;
+  border: 1px solid #698083;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #f8ecd0;
+}
+.header-link:hover,
+.scene button:not(:disabled):hover {
+  background: #274c5b;
+  filter: none;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.33fr) minmax(405px, 1fr);
+  height: calc(100vh - var(--bande));
+  height: calc(100dvh - var(--bande));
+  min-height: 645px;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  color: #e3f1ea;
+  background: radial-gradient(ellipse at 42% 46%, #204756 0%, #122f40 40%, #0a1f2c 82%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, #afdfda0a 1px, transparent 1px), linear-gradient(#afdfda0a 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent);
+}
+.papier {
+  --pad: clamp(22px, 2.55vw, 52px);
+  height: 100%;
+  overflow: auto;
+  background: var(--papier);
+  box-shadow: -10px 0 35px #0e1e2f17;
+}
+.fiche {
+  margin: 0 auto;
+  padding: clamp(20px, 3.3vh, 38px) var(--pad) 18px;
+  max-width: 854px;
+}
+.chapeau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(29px, 2.45vw, 45px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.chapeau small,
+dialog small {
+  margin-bottom: 5px;
+  color: var(--eau);
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.carre {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border: 1px solid var(--bords);
+  font: 22px/1 var(--sans);
+  border-radius: 4px;
+  background: #fffdf6;
+}
+.mesures,
+.meta {
+  display: flex;
+  align-items: center;
+}
+.mesures {
+  margin-top: 16px;
+  border-block: 1px solid var(--bords);
+  padding-block: 10px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mesures b,
+.meta span {
+  font-size: clamp(16px, 1.34vw, 23px);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  display: block;
+  margin-top: 1px;
+  letter-spacing: -0.02em;
+}
+.mesures small {
+  color: var(--sauge);
+  font-size: 10px;
+  letter-spacing: 0.095em;
+}
+.meta {
+  padding: 20px clamp(18px, 2.75vw, 53px) 2px;
+  gap: clamp(16px, 2.35vw, 46px);
+  position: relative;
+}
+.meta span {
+  color: #f3e4c1;
+}
+.meta small {
+  font-size: 10px;
+  color: #b1ccce;
+}
+.modes {
+  margin-left: auto;
+  border: 1px solid #54778380;
+  background: #0e2230;
+  border-radius: 6px;
+  padding: 3px;
+  display: flex;
+}
+.modes button {
+  padding: 9px 13px;
+  color: #c7e1e4;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+.modes button[aria-pressed="true"] {
+  background: var(--or);
+  color: #152f3e;
+}
+.dessin {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.dessin canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.dessin canvas:active {
+  cursor: grabbing;
+}
+.console {
+  margin: 0 clamp(18px, 2.75vw, 53px);
+  padding: 16px 0 18px;
+  border-top: 1px solid #759eab48;
+}
+.curseurs {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+}
+.curseurs label {
+  flex: 1;
+  min-width: 0;
+  color: #f8f6e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+output {
+  float: right;
+  color: var(--or);
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] {
+  appearance: none;
+  display: block;
+  height: 24px;
+  width: 100%;
+  cursor: pointer;
+  margin: 1px 0 0;
+  background: none;
+  accent-color: var(--or);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: #54737d;
+  border-radius: 4px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow: 0 0 0 1px #0b2333;
+  width: 13px;
+  height: 13px;
+  border-radius: 100%;
+  background: #ffde9a;
+  margin-top: -5px;
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: #54737d;
+}
+input[type="range"]::-moz-range-thumb {
+  border: 1px solid #0b2333;
+  border-radius: 100%;
+  background: #ffde9a;
+}
+.console .carre {
+  border: 1px solid #7297a278;
+  color: #f5dcac;
+  background: #0e2837;
+  width: 36px;
+  height: 36px;
+}
+.console p,
+.note {
+  font-size: 12px;
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.console p {
+  color: #adc7cc;
+}
+.note {
+  color: #5d6b69;
+  margin-top: 12px;
+}
+.liens {
+  display: flex;
+  gap: 9px;
+  margin-top: 16px;
+}
+.liens button,
+.liens a {
+  flex: auto;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #c7cbc0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.liens .primaire {
+  background: var(--eau);
+  color: #fffff6;
+  border: 1px solid var(--eau);
+}
+.primaire span {
+  font: 600 12px var(--sans);
+  margin-left: 7px;
+  letter-spacing: 0.03em;
+  color: #d9f4e3;
+}
+dialog {
+  background: var(--papier);
+  color: var(--bleu);
+  border: none;
+  max-height: 85dvh;
+  width: min(560px, 92vw);
+  border-radius: 10px;
+  padding: 26px 32px;
+  box-shadow: 0 12px 50px #0823304d;
+}
+dialog::backdrop {
+  background: #05121eb5;
+}
+dialog form {
+  float: right;
+  margin-left: 12px;
+}
+dialog h2 {
+  font-size: 28px;
+  line-height: 1.18;
+}
+dialog h3 {
+  margin-top: 18px;
+  border-top: 1px solid var(--bords);
+  padding-top: 12px;
+  font-size: 21px;
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 9px 0;
+}
+dialog strong {
+  color: var(--eau);
+}
+dialog a {
+  text-decoration: underline;
+  color: var(--eau);
+}
+@media (max-height: 810px) and (min-width: 861px) {
+  :root {
+    --bande: 65px;
+  }
+  .fiche {
+    padding-top: 15px;
+  }
+  .meta {
+    padding-top: 12px;
+  }
+  .console {
+    padding: 10px 0 12px;
+  }
+  .mesures {
+    margin-top: 12px;
+    padding-block: 6px;
+  }
+  .liens {
+    margin-top: 10px;
+  }
+  .note {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 1090px) {
+  .entete small {
+    display: none;
+  }
+  .meta {
+    gap: 17px;
+  }
+  .modes button {
+    padding: 8px;
+  }
+  .liens button,
+  .liens a {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --bande: 64px;
+  }
+  header {
+    gap: 16px;
+  }
+  .house {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .house svg {
+    width: 38px;
+  }
+  .house small {
+    font-size: 8px;
+  }
+  main {
+    display: block;
+    height: auto;
+    min-height: unset;
+  }
+  .scene {
+    height: clamp(560px, 74dvh, 780px);
+  }
+  .papier {
+    height: auto;
+    overflow: visible;
+  }
+  .fiche {
+    padding: 24px var(--pad);
+  }
+  .meta {
+    gap: 22px;
+    padding-top: 14px;
+  }
+  .console {
+    padding-block: 11px 12px;
+  }
+  .mesures b,
+  .meta span {
+    font-size: 18px;
+  }
+  .entete {
+    font-size: 21px;
+  }
+}
+@media (max-width: 560px) {
+  :root {
+    --bande: 62px;
+  }
+  header {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .house svg {
+    width: 32px;
+  }
+  .house div {
+    display: none;
+  }
+  .entete {
+    display: block;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+  }
+  .entete small {
+    display: block;
+    font-size: 9px;
+    margin-top: 3px;
+  }
+  .header-link {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  .papier {
+    --pad: 17px;
+  }
+  .fiche {
+    padding-top: 17px;
+  }
+  .scene {
+    height: clamp(542px, 67dvh, 670px);
+  }
+  .meta {
+    gap: 13px;
+    padding: 12px 14px 0;
+  }
+  .meta small {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+  .meta span {
+    font-size: 14px;
+  }
+  .modes {
+    padding: 2px;
+  }
+  .modes button {
+    font-size: 11px;
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  .console {
+    margin: 0 14px;
+  }
+  .curseurs {
+    gap: 22px;
+  }
+  .curseurs label {
+    font-size: 12px;
+  }
+  .console p,
+  .note {
+    font-size: 11px;
+  }
+  .mesures {
+    gap: 6px;
+  }
+  .mesures b {
+    font-size: 16px;
+  }
+  .mesures small {
+    font-size: 9px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .liens button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .meta {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .meta small {
+    font-size: 8px;
+  }
+  .modes button {
+    padding: 4px;
+  }
+  .header-link {
+    padding: 6px;
+    font-size: 10px;
+  }
+  .entete {
+    font-size: 16px;
+  }
+  .curseurs {
+    gap: 12px;
+  }
+  .console {
+    margin-inline: 10px;
+  }
+}
+#regle {
+  position: absolute;
+  left: clamp(12px, 2.4vw, 47px);
+  width: 38px;
+  top: 0;
+  bottom: 0;
+}
+#regle button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  transform: translateY(-50%);
+  color: #bfced2;
+  font: 12px var(--mono);
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  line-height: 1;
+  text-align: center;
+  padding: 0;
+}
+#regle button[aria-pressed="true"] {
+  color: #102f3d;
+  background: #f4d296;
+  font-weight: bold;
+}
+#regle button:after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 7px;
+  top: 49%;
+  height: 1px;
+  background: #a8cede65;
+}
+#regle button[aria-pressed="true"]:after {
+  background: var(--or);
+  width: 15px;
+}
+#nomVue {
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1.35;
+  color: #ffe0a6;
+  text-shadow: 0 1px 5px #0e2331;
+}
+#nomVue b {
+  display: block;
+  color: #b8d7d4;
+  font: normal 12px var(--mono);
+}
+#nomVue span {
+  font: normal clamp(17px, 1.35vw, 25px)/1.4 var(--serif);
+}
+.feuille {
+  position: relative;
+  margin: 10px auto 5px;
+}
+#plan {
+  display: block;
+  height: clamp(280px, 44vh, 580px);
+  max-height: calc(min(42.9vw, 854px) - 2 * var(--pad));
+  touch-action: pan-y;
+  overflow: hidden;
+}
+#plan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+#plan[data-zoom="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+#plan[data-zoom="true"]:active {
+  cursor: grabbing;
+}
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+}
+.zoom .carre {
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
+  box-shadow: 0 1px 2px #192a3810;
+}
+.legende {
+  border-top: 1px solid var(--bords);
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: clamp(9px, 1.65vw, 32px);
+  padding-top: 10px;
+}
+.legende span,
+.legende button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legende i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+i.losange {
+  background: #bd561c;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+}
+i.rond {
+  border: 3px solid #0b7269;
+  border-radius: 100%;
+}
+i.repos {
+  background: #5b648c;
+  border: 1px solid #424e79;
+}
+.legende button {
+  margin-left: auto;
+  background: #fcf8ec;
+  border-radius: 4px;
+  border: 1px solid #c8caba;
+  color: #394e52;
+  padding: 6px 10px;
+  font-weight: 600;
+  min-height: 31px;
+}
+.legende button i {
+  border-top: 3px solid #bf5b20;
+  width: 20px;
+  height: 0;
+}
+.legende button[aria-pressed="false"] i {
+  border-top-style: dotted;
+  border-color: #857c70;
+}
+.legende button[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+#parcours {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+#parcours button {
+  padding: 10px 12px;
+  text-align: left;
+  background: #eeeee3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 6px;
+  border-radius: 4px;
+  box-shadow: inset 3px 0 var(--eau);
+}
+#parcours button b {
+  font-weight: 600;
+}
+#parcours button small {
+  font-size: 10px;
+  display: block;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #557176;
+  grid-column: 1;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#parcours button span {
+  grid-row: 1/3;
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  font-size: 18px;
+  color: #577377;
+}
+#parcours button + button {
+  box-shadow: inset 3px 0 #c76b2c;
+}
+@media (min-width: 861px) and (max-height: 810px) {
+  #plan {
+    height: clamp(240px, calc(100vh - 443px), 370px);
+  }
+  .feuille {
+    margin-top: 5px;
+  }
+  .legende {
+    padding-top: 6px;
+  }
+  #parcours {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 860px) {
+  #plan {
+    height: clamp(270px, 90vw, 540px);
+    max-height: none;
+  }
+  .legende {
+    gap: 20px;
+  }
+}
+@media (max-width: 560px) {
+  #regle {
+    width: 31px;
+  }
+  #regle button {
+    font-size: 11px;
+  }
+  #nomVue span {
+    font-size: 15px;
+  }
+  #nomVue b {
+    font-size: 11px;
+  }
+  .legende {
+    font-size: 11px;
+    gap: 13px;
+  }
+  .legende span {
+    gap: 5px;
+  }
+  #chemin {
+    padding: 5px;
+  }
+  #parcours button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  #parcours {
+    gap: 6px;
+  }
+  .zoom .carre {
+    width: 30px;
+    height: 30px;
+  }
+  .zoom {
+    bottom: 0;
+  }
+}</style>
+</head>
+<body>
+  <header>
+    <div class="house" aria-label="Aincrad">
+  <svg viewBox="0 0 52 54" width="48" height="49" fill="none" stroke="currentColor" aria-hidden="true">
+    <g stroke-width="1.4" stroke-linejoin="round"><path d="M26 2L5 38l21 12 21-12Z"/><path d="M8 32l18 9 18-9M12 25l14 7 14-7M17 17l9 5 9-5M4 38l22-9 22 9M12 25l14-6 14 6" opacity=".8"/><path d="M26 1v50" stroke-dasharray="2,3"/><path d="M5 11h7M8.5 7.5v7m33 7h6m-3-3v6" stroke-width="1"/></g>
+  </svg>
+  <div>AINCRAD<small id="edition">ATELIER DU PLATEAU</small></div>
+</div>
+    <div class="entete"><span id="titre"></span><small>Vue éclatée</small></div>
+    <a class="header-link" id="carte" href="#" target="_blank" rel="noopener"></a>
+  </header>
+  <main>
+    <section class="scene" aria-label="Projection des niveaux">
+      <div class="meta">
+        <div><small>Diamètre</small><span id="diametre"></span></div>
+        <div><small>Hauteur</small><span id="hauteur"></span></div>
+        <div><small>Niveaux</small><span id="nombre"></span></div>
+        <div class="modes" role="group" aria-label="Disposition">
+          <button type="button" id="ouvert">Éclaté</button>
+          <button type="button" id="ferme">Assemblé</button>
+        </div>
+      </div>
+      <div class="dessin">
+        <canvas id="pile" aria-label="Axonométrie de la tour. Faites glisser pour tourner. Les boutons à gauche et les flèches du clavier changent le niveau."></canvas>
+        <div id="regle" role="group" aria-label="Sélection par niveau"></div>
+        <div id="nomVue"><span></span><b></b></div>
+      </div>
+      <div class="console">
+        <div class="curseurs">
+          <label for="ecart">Écartement <output id="espace"></output><input type="range" id="ecart" min="0" max="100" step="1" value="90"></label>
+          <label for="angle">Rotation <output id="rotation"></output><input type="range" id="angle" min="0" max="360" step="1" value="35"></label>
+          <button id="retablir" title="Rétablir l’angle et l’écartement" aria-label="Rétablir l’angle et l’écartement" class="carre">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1.8 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <p id="aide">Sélectionnez un disque. Faites glisser la vue pour tourner.</p>
+      </div>
+    </section>
+    <section class="papier" aria-label="Plan du niveau sélectionné">
+      <div class="fiche">
+        <div class="chapeau">
+          <div>
+            <small id="interieur">INTÉRIEUR</small>
+            <h1 id="niveau" aria-live="polite"></h1>
+          </div>
+          <nav aria-label="Changer le niveau">
+            <button type="button" id="descendre" class="carre" aria-label="Niveau inférieur" title="Niveau inférieur (↓)">↓</button>
+            <button type="button" id="monter" class="carre" aria-label="Niveau supérieur" title="Niveau supérieur (↑)">↑</button>
+          </nav>
+        </div>
+        <div class="mesures">
+          <div><small>Altitude du sol</small><b id="sol"></b></div>
+          <div><small>Hauteur*</small><b id="hauteurN"></b></div>
+          <div><small>Chemin en plan</small><b id="distance"></b></div>
+        </div>
+        <div class="feuille">
+          <div id="plan" tabindex="0" aria-label="Plan au nord. Utiliser plus ou moins pour zoomer et faire glisser le plan pour se déplacer."></div>
+          <div class="zoom" role="group" aria-label="Zoom du plan">
+            <button class="carre" id="plus" aria-label="Agrandir">+</button>
+            <button class="carre" id="moins" aria-label="Réduire">−</button>
+            <button class="carre" id="ajuster" aria-label="Recentrer le plan" title="Recentrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legende">
+          <span><i class="rond"></i>Entrée</span><span><i class="repos"></i>Repos</span><span><i class="losange"></i>Sortie</span>
+          <button type="button" id="chemin" aria-pressed="true"><i></i>Trajet</button>
+        </div>
+        <div id="parcours"></div>
+        <div class="liens">
+          <button class="primaire" type="button" id="exporter">Télécharger le plan <span>SVG ↓</span></button>
+          <button type="button" id="source">Sources et choix</button>
+        </div>
+        <p class="note">* Hauteur de niveau, dalle comprise. Tracé intérieur et cotes verticales détaillées proposés par le projet.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="dossier" aria-labelledby="titreDossier">
+    <form method="dialog"><button class="carre" aria-label="Fermer">×</button></form>
+    <article id="sources"></article>
+  </dialog>
+  <script type="application/json" id="donnees">{"serie":"tour","titre":"Tour du labyrinthe","diametre":300,"hauteur":100.0,"etage":1,"edition":"001-v2","niveaux":[{"name":"Tour · niveau 1","kind":"tower","origin":"tour","view":"tolbana3","plan":"tour","fit":[-83,-4283,28.2],"level":1,"height":4.6,"h":0,"prev":"","next":"tour-02","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[-83,-4133,0],[-83,-4151,0],[-105,-4151,0],[-105,-4173,0],[-105,-4195,0],[-127,-4195,0],[-149,-4195,0],[-149,-4217,0],[-127,-4217,0],[-127,-4239,0],[-105,-4239,0],[-83,-4239,0],[-83,-4261,0],[-61,-4261,0],[-39,-4261,0],[-17,-4261,0],[5,-4261,0],[5,-4283,0],[5,-4305,0],[5,-4327,0],[5,-4349,0]],"annexes":[[[-61,-4173],[-83,-4173]],[[49,-4261],[27,-4261]],[[-105,-4371],[-127,-4371]],[[-127,-4239],[-149,-4239]],[[-149,-4305],[-171,-4305]],[[-127,-4349],[-149,-4349]],[[27,-4305],[5,-4305]],[[-83,-4349],[-105,-4349]],[[-171,-4217],[-193,-4217]],[[-171,-4261],[-193,-4261]],[[-61,-4217],[-83,-4217]],[[-39,-4283],[-61,-4283]],[[-171,-4239],[-193,-4239]],[[-61,-4327],[-83,-4327]],[[27,-4349],[5,-4349]],[[-83,-4261],[-105,-4261]],[[-149,-4239],[-171,-4239]],[[-39,-4305],[-61,-4305]],[[-105,-4283],[-127,-4283]],[[-39,-4393],[-61,-4393]],[[-171,-4305],[-193,-4305]],[[-127,-4327],[-149,-4327]],[[-61,-4349],[-83,-4349]],[[-17,-4371],[-39,-4371]],[[-105,-4349],[-127,-4349]],[[27,-4327],[5,-4327]],[[-149,-4327],[-171,-4327]],[[-83,-4349],[-83,-4371]],[[-39,-4327],[-61,-4327]],[[-171,-4305],[-171,-4327]],[[49,-4283],[27,-4283]],[[-61,-4151],[-83,-4151]],[[-61,-4305],[-83,-4305]],[[27,-4217],[27,-4239]],[[-171,-4283],[-193,-4283]],[[5,-4327],[-17,-4327]],[[49,-4305],[27,-4305]],[[-39,-4349],[-39,-4371]],[[-193,-4283],[-215,-4283]],[[-17,-4217],[-17,-4239]],[[-39,-4217],[-39,-4239]],[[5,-4371],[-17,-4371]],[[-149,-4283],[-171,-4283]],[[-83,-4327],[-83,-4349]],[[-105,-4261],[-105,-4283]],[[-61,-4415],[-83,-4415]],[[-127,-4393],[-149,-4393]],[[-61,-4305],[-61,-4327]],[[-39,-4305],[-39,-4327]],[[-83,-4371],[-83,-4393]],[[-105,-4349],[-105,-4371]],[[-193,-4217],[-193,-4239]],[[-105,-4173],[-127,-4173]],[[49,-4261],[49,-4283]],[[-83,-4195],[-105,-4195]],[[-61,-4261],[-61,-4283]],[[-61,-4283],[-83,-4283]],[[-215,-4283],[-215,-4305]],[[-61,-4393],[-83,-4393]],[[-193,-4261],[-215,-4261]],[[-17,-4305],[-17,-4327]],[[-83,-4305],[-105,-4305]],[[-39,-4349],[-61,-4349]],[[-17,-4393],[-39,-4393]],[[-17,-4327],[-17,-4349]],[[-215,-4261],[-215,-4283]],[[27,-4217],[5,-4217]],[[-127,-4305],[-149,-4305]],[[-193,-4327],[-193,-4349]],[[-17,-4349],[-39,-4349]],[[-193,-4283],[-193,-4305]],[[27,-4283],[5,-4283]],[[-105,-4217],[-127,-4217]],[[-17,-4261],[-17,-4283]],[[27,-4283],[27,-4305]],[[-127,-4261],[-149,-4261]],[[-127,-4283],[-127,-4305]],[[-39,-4195],[-39,-4217]],[[-17,-4195],[-39,-4195]],[[-39,-4173],[-61,-4173]],[[-127,-4371],[-149,-4371]],[[-61,-4393],[-61,-4415]],[[5,-4195],[-17,-4195]],[[-149,-4195],[-171,-4195]],[[-39,-4371],[-39,-4393]],[[-171,-4349],[-193,-4349]],[[27,-4239],[27,-4261]],[[27,-4239],[5,-4239]],[[-83,-4217],[-105,-4217]],[[-61,-4371],[-61,-4393]],[[-127,-4173],[-149,-4173]],[[-149,-4239],[-149,-4261]],[[-17,-4173],[-39,-4173]],[[-17,-4217],[-39,-4217]],[[-17,-4173],[-17,-4195]],[[-83,-4195],[-83,-4217]],[[-83,-4173],[-83,-4195]],[[-171,-4327],[-193,-4327]],[[-83,-4393],[-105,-4393]],[[-17,-4283],[-39,-4283]],[[-61,-4195],[-83,-4195]],[[5,-4239],[5,-4261]],[[-105,-4305],[-105,-4327]],[[-61,-4239],[-61,-4261]],[[-39,-4283],[-39,-4305]],[[-149,-4371],[-149,-4393]],[[-127,-4371],[-127,-4393]],[[-105,-4393],[-105,-4415]],[[27,-4261],[5,-4261]],[[-105,-4327],[-127,-4327]],[[-149,-4349],[-171,-4349]],[[-83,-4371],[-105,-4371]],[[-149,-4371],[-171,-4371]],[[-149,-4261],[-171,-4261]],[[5,-4283],[-17,-4283]]],"pieces":[[-105,-4415,13,10,"cul"],[-83,-4415,10,11,"cul"],[-127,-4393,11,11,"halle"],[-83,-4393,12,12,"rot"],[-61,-4393,17,17,"halle"],[-17,-4393,10,9,"cul"],[-171,-4371,10,11,"cul"],[-61,-4371,13,11,"cul"],[-39,-4371,12,12,"rot"],[5,-4371,10,10,"cul"],[-127,-4349,12,12,"rot"],[-105,-4349,17,17,"halle"],[-83,-4349,17,17,"halle"],[-39,-4349,17,17,"halle"],[5,-4349,15,15,"up"],[27,-4349,13,12,"cul"],[-171,-4327,12,12,"rot"],[-105,-4327,13,13,"rot"],[-61,-4327,13,11,"halle"],[-17,-4327,17,17,"halle"],[5,-4327,17,17,"halle"],[27,-4327,10,11,"cul"],[-215,-4305,13,10,"cul"],[-193,-4305,12,12,"rot"],[-127,-4305,12,12,"rot"],[-39,-4305,12,11,"halle"],[-17,-4305,13,10,"cul"],[27,-4305,11,11,"halle"],[49,-4305,13,9,"cul"],[-171,-4283,12,11,"halle"],[-149,-4283,13,10,"cul"],[-83,-4283,10,10,"cul"],[-61,-4283,10,10,"rot"],[-17,-4283,17,17,"halle"],[5,-4283,17,17,"halle"],[27,-4283,11,11,"rot"],[49,-4283,11,11,"halle"],[-171,-4261,14,14,"rot"],[-127,-4261,13,10,"cul"],[-83,-4261,12,11,"halle"],[-61,-4261,17,17,"halle"],[-17,-4261,17,17,"halle"],[5,-4261,17,17,"halle"],[-171,-4239,12,11,"halle"],[-83,-4239,16,13,"repos"],[-61,-4239,10,11,"cul"],[-39,-4239,13,10,"cul"],[-17,-4239,10,9,"cul"],[27,-4239,13,13,"rot"],[-193,-4217,12,12,"rot"],[-171,-4217,10,11,"cul"],[-149,-4217,10,10,"rot"],[-61,-4217,10,10,"cul"],[-39,-4217,17,17,"halle"],[5,-4217,10,12,"cul"],[27,-4217,11,11,"halle"],[-171,-4195,10,9,"cul"],[-83,-4195,17,17,"halle"],[-61,-4195,13,11,"cul"],[-17,-4195,11,11,"halle"],[5,-4195,13,9,"cul"],[-149,-4173,10,11,"cul"],[-127,-4173,12,12,"rot"],[-17,-4173,11,11,"rot"],[-105,-4151,13,13,"rot"],[-83,-4151,15,15,"vest"],[-61,-4151,13,11,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Entrée sud","point":[-83,-4133,0],"txt":"Au débouché du bois, deux bornes encadrent la porte du fût.","genre":"x"},{"name":"Repos","point":[-83,-4239,0],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 2","point":[5,-4349,0],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-01","distance":436,"stairs":[]},{"name":"Tour · niveau 2","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":2,"height":4.6,"h":4.6,"prev":"tour-01","next":"tour-03","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[5,-4349,4.6],[-17,-4349,4.6],[-39,-4349,4.6],[-61,-4349,4.6],[-83,-4349,4.6],[-83,-4371,4.6],[-105,-4371,4.6],[-127,-4371,4.6],[-149,-4371,4.6],[-149,-4349,4.6],[-171,-4349,4.6]],"annexes":[[[-39,-4239],[-39,-4261]],[[-127,-4283],[-127,-4305]],[[-193,-4217],[-193,-4239]],[[-193,-4305],[-193,-4327]],[[-83,-4173],[-105,-4173]],[[5,-4349],[5,-4371]],[[-127,-4393],[-149,-4393]],[[-39,-4195],[-61,-4195]],[[-61,-4217],[-83,-4217]],[[-17,-4393],[-39,-4393]],[[-105,-4393],[-127,-4393]],[[5,-4305],[5,-4327]],[[-171,-4261],[-171,-4283]],[[5,-4217],[5,-4239]],[[-83,-4239],[-105,-4239]],[[-61,-4151],[-83,-4151]],[[-149,-4261],[-149,-4283]],[[-149,-4305],[-149,-4327]],[[-17,-4371],[-39,-4371]],[[5,-4195],[5,-4217]],[[-83,-4217],[-105,-4217]],[[-127,-4239],[-127,-4261]],[[49,-4261],[49,-4283]],[[-215,-4283],[-215,-4305]],[[-127,-4195],[-149,-4195]],[[-127,-4173],[-149,-4173]],[[-39,-4283],[-39,-4305]],[[27,-4261],[27,-4283]],[[-17,-4283],[-17,-4305]],[[-105,-4217],[-127,-4217]],[[-61,-4239],[-83,-4239]],[[-149,-4195],[-171,-4195]],[[-83,-4195],[-105,-4195]],[[-61,-4195],[-83,-4195]],[[-83,-4415],[-105,-4415]],[[-193,-4327],[-193,-4349]],[[-61,-4217],[-61,-4239]],[[-127,-4349],[-149,-4349]],[[-17,-4173],[-39,-4173]],[[-193,-4261],[-193,-4283]],[[5,-4239],[-17,-4239]],[[49,-4283],[49,-4305]],[[-149,-4239],[-149,-4261]],[[-171,-4327],[-193,-4327]],[[-127,-4261],[-127,-4283]],[[-149,-4217],[-149,-4239]],[[27,-4305],[27,-4327]],[[5,-4217],[-17,-4217]],[[27,-4349],[5,-4349]],[[-61,-4393],[-83,-4393]],[[-39,-4195],[-39,-4217]],[[-105,-4173],[-127,-4173]],[[5,-4261],[5,-4283]],[[-83,-4393],[-83,-4415]],[[-105,-4327],[-105,-4349]],[[-193,-4283],[-193,-4305]],[[-61,-4327],[-61,-4349]],[[-39,-4327],[-61,-4327]],[[-39,-4173],[-39,-4195]],[[-171,-4239],[-193,-4239]],[[27,-4327],[27,-4349]],[[-61,-4327],[-83,-4327]],[[-17,-4327],[-17,-4349]],[[27,-4261],[5,-4261]],[[27,-4305],[5,-4305]],[[-83,-4327],[-105,-4327]],[[-149,-4327],[-171,-4327]],[[-61,-4371],[-83,-4371]],[[-105,-4239],[-127,-4239]],[[-149,-4371],[-171,-4371]],[[-149,-4327],[-149,-4349]],[[-127,-4327],[-127,-4349]],[[27,-4217],[27,-4239]],[[-171,-4217],[-193,-4217]],[[27,-4283],[27,-4305]],[[-171,-4239],[-171,-4261]],[[-149,-4195],[-149,-4217]],[[-61,-4173],[-83,-4173]],[[-17,-4261],[-17,-4283]],[[-17,-4239],[-17,-4261]],[[-83,-4393],[-105,-4393]],[[-105,-4393],[-105,-4415]],[[-17,-4239],[-39,-4239]],[[-105,-4371],[-105,-4393]],[[-171,-4305],[-171,-4327]],[[-83,-4151],[-105,-4151]],[[-127,-4239],[-149,-4239]],[[-193,-4283],[-215,-4283]],[[-127,-4327],[-149,-4327]],[[-61,-4173],[-61,-4195]],[[-127,-4305],[-149,-4305]],[[-215,-4261],[-215,-4283]],[[5,-4371],[-17,-4371]],[[-39,-4305],[-39,-4327]],[[-17,-4195],[-39,-4195]],[[-39,-4239],[-61,-4239]],[[5,-4305],[-17,-4305]],[[-17,-4349],[-17,-4371]],[[-149,-4261],[-171,-4261]],[[-17,-4371],[-17,-4393]],[[-83,-4151],[-83,-4173]],[[-61,-4415],[-83,-4415]],[[-61,-4195],[-61,-4217]],[[-193,-4239],[-193,-4261]],[[-127,-4217],[-149,-4217]],[[-39,-4217],[-39,-4239]],[[-127,-4305],[-127,-4327]],[[5,-4283],[5,-4305]],[[27,-4239],[27,-4261]],[[49,-4261],[27,-4261]],[[-127,-4195],[-127,-4217]]],"pieces":[[-105,-4415,12,12,"rot"],[-61,-4415,13,12,"cul"],[-149,-4393,10,10,"cul"],[-105,-4393,15,15,"halle"],[-83,-4393,11,11,"rot"],[-61,-4393,13,12,"cul"],[-39,-4393,10,10,"cul"],[-171,-4371,10,10,"cul"],[-127,-4371,12,12,"rot"],[-83,-4371,16,13,"repos"],[-61,-4371,10,10,"cul"],[-39,-4371,10,10,"cul"],[-17,-4371,15,15,"halle"],[-193,-4349,10,12,"cul"],[-171,-4349,15,15,"up"],[-149,-4349,15,15,"halle"],[-105,-4349,13,11,"cul"],[-61,-4349,12,12,"rot"],[-17,-4349,15,15,"halle"],[5,-4349,15,15,"down"],[-193,-4327,12,12,"rot"],[-149,-4327,15,15,"halle"],[-127,-4327,11,11,"rot"],[-39,-4327,12,11,"halle"],[-17,-4327,10,9,"cul"],[5,-4327,13,10,"cul"],[27,-4327,12,11,"halle"],[-215,-4305,13,11,"cul"],[-171,-4305,10,9,"cul"],[5,-4305,15,15,"halle"],[49,-4305,13,11,"cul"],[-171,-4283,13,9,"cul"],[-149,-4283,10,11,"cul"],[-39,-4283,10,11,"cul"],[-215,-4261,10,10,"cul"],[-39,-4261,10,11,"cul"],[-17,-4261,12,11,"halle"],[5,-4261,12,12,"rot"],[27,-4261,15,15,"halle"],[-149,-4239,15,15,"halle"],[-39,-4239,15,15,"halle"],[5,-4239,11,11,"rot"],[-171,-4217,10,12,"cul"],[-127,-4217,15,15,"halle"],[-61,-4217,15,15,"halle"],[-17,-4217,10,10,"cul"],[27,-4217,10,12,"cul"],[-171,-4195,13,11,"cul"],[-149,-4195,14,11,"halle"],[-105,-4195,10,11,"cul"],[-83,-4195,12,11,"halle"],[-61,-4195,15,15,"halle"],[-39,-4195,15,15,"halle"],[-17,-4195,13,10,"cul"],[5,-4195,10,11,"cul"],[-149,-4173,10,11,"cul"],[-17,-4173,10,11,"cul"],[-105,-4151,10,10,"cul"],[-83,-4151,13,11,"halle"],[-61,-4151,13,12,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[5,-4349,4.6],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-83,-4371,4.6],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 3","point":[-171,-4349,4.6],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-02","distance":220,"stairs":[]},{"name":"Tour · niveau 3","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":3,"height":4.6,"h":9.2,"prev":"tour-02","next":"tour-04","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-171,-4349,9.2],[-171,-4327,9.2],[-149,-4327,9.2],[-127,-4327,9.2],[-105,-4327,9.2],[-83,-4327,9.2],[-83,-4305,9.2],[-61,-4305,9.2],[-61,-4283,9.2],[-61,-4261,9.2],[-61,-4239,9.2],[-39,-4239,9.2],[-39,-4217,9.2],[-39,-4195,9.2],[-39,-4173,9.2]],"annexes":[[[-127,-4283],[-127,-4305]],[[-17,-4371],[-17,-4393]],[[-17,-4283],[-17,-4305]],[[-83,-4327],[-83,-4349]],[[-171,-4349],[-171,-4371]],[[-83,-4283],[-83,-4305]],[[-149,-4239],[-149,-4261]],[[-127,-4173],[-127,-4195]],[[-61,-4305],[-61,-4327]],[[5,-4217],[5,-4239]],[[-127,-4261],[-127,-4283]],[[-149,-4173],[-149,-4195]],[[-127,-4371],[-127,-4393]],[[-193,-4217],[-193,-4239]],[[49,-4261],[49,-4283]],[[-127,-4217],[-127,-4239]],[[-193,-4239],[-193,-4261]],[[-171,-4261],[-171,-4283]],[[-105,-4393],[-105,-4415]],[[-105,-4283],[-105,-4305]],[[-149,-4283],[-149,-4305]],[[-83,-4195],[-83,-4217]],[[27,-4261],[27,-4283]],[[-83,-4393],[-83,-4415]],[[-39,-4371],[-39,-4393]],[[-83,-4217],[-83,-4239]],[[-149,-4261],[-149,-4283]],[[27,-4305],[27,-4327]],[[-105,-4305],[-105,-4327]],[[27,-4217],[27,-4239]],[[-39,-4371],[-61,-4371]],[[-17,-4261],[-17,-4283]],[[-17,-4371],[-39,-4371]],[[-149,-4371],[-171,-4371]],[[27,-4239],[27,-4261]],[[5,-4327],[-17,-4327]],[[5,-4327],[5,-4349]],[[5,-4349],[5,-4371]],[[27,-4283],[5,-4283]],[[-105,-4327],[-105,-4349]],[[-61,-4415],[-83,-4415]],[[49,-4283],[27,-4283]],[[-17,-4173],[-17,-4195]],[[-105,-4261],[-105,-4283]],[[-105,-4173],[-127,-4173]],[[-83,-4371],[-105,-4371]],[[-61,-4393],[-83,-4393]],[[-61,-4371],[-61,-4393]],[[-61,-4327],[-61,-4349]],[[-105,-4349],[-105,-4371]],[[-127,-4305],[-149,-4305]],[[27,-4327],[27,-4349]],[[27,-4349],[5,-4349]],[[-105,-4305],[-127,-4305]],[[-61,-4371],[-83,-4371]],[[-171,-4195],[-171,-4217]],[[-171,-4349],[-193,-4349]],[[-127,-4239],[-127,-4261]],[[-105,-4217],[-105,-4239]],[[-171,-4283],[-193,-4283]],[[-127,-4349],[-127,-4371]],[[5,-4305],[5,-4327]],[[-149,-4371],[-149,-4393]],[[49,-4283],[49,-4305]],[[-105,-4217],[-127,-4217]],[[-83,-4151],[-105,-4151]],[[-83,-4173],[-105,-4173]],[[5,-4305],[-17,-4305]],[[-39,-4305],[-61,-4305]],[[-193,-4283],[-193,-4305]],[[-83,-4261],[-105,-4261]],[[-171,-4217],[-171,-4239]],[[-39,-4305],[-39,-4327]],[[-61,-4217],[-83,-4217]],[[5,-4239],[5,-4261]],[[-171,-4239],[-171,-4261]],[[-61,-4173],[-61,-4195]],[[27,-4239],[5,-4239]],[[-61,-4217],[-61,-4239]],[[-215,-4261],[-215,-4283]],[[-17,-4173],[-39,-4173]],[[-39,-4173],[-61,-4173]],[[-171,-4305],[-171,-4327]],[[-83,-4393],[-105,-4393]],[[-193,-4305],[-193,-4327]],[[-193,-4261],[-193,-4283]],[[-39,-4261],[-39,-4283]],[[-39,-4349],[-61,-4349]],[[5,-4195],[5,-4217]],[[49,-4305],[27,-4305]],[[-193,-4305],[-215,-4305]],[[-105,-4393],[-127,-4393]],[[-39,-4261],[-61,-4261]],[[-83,-4173],[-83,-4195]],[[-17,-4305],[-39,-4305]],[[-83,-4195],[-105,-4195]],[[-17,-4239],[-17,-4261]],[[-105,-4151],[-105,-4173]],[[-193,-4327],[-193,-4349]],[[-127,-4195],[-149,-4195]],[[-215,-4283],[-215,-4305]],[[-39,-4239],[-39,-4261]],[[-105,-4195],[-105,-4217]],[[-61,-4151],[-61,-4173]],[[-105,-4239],[-105,-4261]]],"pieces":[[-105,-4415,13,11,"cul"],[-61,-4415,13,11,"cul"],[-149,-4393,10,11,"cul"],[-127,-4393,12,11,"halle"],[-105,-4393,12,11,"halle"],[-83,-4393,11,11,"rot"],[-39,-4393,10,11,"cul"],[-17,-4393,13,11,"cul"],[-61,-4371,12,12,"rot"],[-39,-4371,12,11,"halle"],[5,-4371,10,10,"cul"],[-171,-4349,15,15,"down"],[-127,-4349,13,9,"cul"],[-83,-4349,13,12,"cul"],[-39,-4349,10,12,"cul"],[-193,-4327,14,14,"rot"],[-105,-4327,15,15,"halle"],[-39,-4327,10,10,"cul"],[-17,-4327,10,10,"cul"],[5,-4327,14,14,"rot"],[27,-4327,13,13,"rot"],[-193,-4305,13,13,"rot"],[-171,-4305,13,11,"cul"],[-149,-4305,13,13,"rot"],[-105,-4305,11,11,"rot"],[-61,-4305,16,13,"repos"],[-39,-4305,10,10,"rot"],[27,-4305,10,10,"rot"],[49,-4305,13,13,"rot"],[-171,-4283,13,13,"rot"],[-83,-4283,13,10,"cul"],[-39,-4283,13,12,"cul"],[5,-4283,10,12,"cul"],[49,-4283,13,11,"halle"],[-215,-4261,10,12,"cul"],[-171,-4261,11,11,"rot"],[-83,-4261,10,9,"cul"],[5,-4261,10,12,"cul"],[49,-4261,13,10,"cul"],[-171,-4239,11,11,"halle"],[-149,-4239,10,10,"cul"],[-83,-4239,10,10,"cul"],[-17,-4239,10,12,"cul"],[27,-4239,11,11,"rot"],[-193,-4217,10,11,"cul"],[-127,-4217,11,11,"halle"],[-83,-4217,12,11,"halle"],[5,-4217,13,11,"halle"],[27,-4217,13,11,"cul"],[-171,-4195,13,12,"cul"],[-61,-4195,10,10,"cul"],[-17,-4195,10,11,"cul"],[5,-4195,10,11,"cul"],[-149,-4173,10,12,"cul"],[-39,-4173,15,15,"up"],[-83,-4151,10,11,"cul"],[-61,-4151,10,12,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-171,-4349,9.2],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-61,-4305,9.2],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 4","point":[-39,-4173,9.2],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-03","distance":308,"stairs":[]},{"name":"Tour · niveau 4","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":4,"height":4.6,"h":13.8,"prev":"tour-03","next":"tour-05","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[-39,-4173,13.8],[-61,-4173,13.8],[-83,-4173,13.8],[-105,-4173,13.8],[-127,-4173,13.8],[-127,-4195,13.8],[-149,-4195,13.8],[-149,-4217,13.8],[-171,-4217,13.8],[-193,-4217,13.8],[-193,-4239,13.8],[-193,-4261,13.8]],"annexes":[[[-127,-4349],[-127,-4371]],[[-83,-4327],[-83,-4349]],[[-149,-4239],[-149,-4261]],[[-149,-4371],[-149,-4393]],[[-127,-4239],[-127,-4261]],[[27,-4217],[27,-4239]],[[-105,-4195],[-105,-4217]],[[-61,-4393],[-61,-4415]],[[-83,-4349],[-83,-4371]],[[-17,-4261],[-17,-4283]],[[-105,-4393],[-105,-4415]],[[-61,-4349],[-61,-4371]],[[-83,-4239],[-83,-4261]],[[-83,-4305],[-83,-4327]],[[-61,-4239],[-61,-4261]],[[-61,-4151],[-61,-4173]],[[-17,-4217],[-17,-4239]],[[-39,-4349],[-39,-4371]],[[-105,-4327],[-105,-4349]],[[-17,-4283],[-17,-4305]],[[-171,-4195],[-171,-4217]],[[-61,-4305],[-61,-4327]],[[-61,-4217],[-61,-4239]],[[-61,-4261],[-61,-4283]],[[-17,-4239],[-17,-4261]],[[-17,-4195],[-39,-4195]],[[-39,-4327],[-39,-4349]],[[-193,-4327],[-193,-4349]],[[-83,-4261],[-105,-4261]],[[-39,-4349],[-61,-4349]],[[-61,-4195],[-83,-4195]],[[-83,-4217],[-83,-4239]],[[-105,-4217],[-127,-4217]],[[-83,-4283],[-105,-4283]],[[27,-4239],[5,-4239]],[[-149,-4283],[-149,-4305]],[[-105,-4327],[-127,-4327]],[[-83,-4261],[-83,-4283]],[[-149,-4173],[-149,-4195]],[[-39,-4393],[-61,-4393]],[[-83,-4393],[-83,-4415]],[[-171,-4239],[-193,-4239]],[[5,-4195],[5,-4217]],[[-61,-4217],[-83,-4217]],[[-83,-4305],[-105,-4305]],[[-83,-4283],[-83,-4305]],[[-39,-4283],[-39,-4305]],[[-83,-4173],[-83,-4195]],[[-17,-4217],[-39,-4217]],[[-105,-4239],[-127,-4239]],[[-127,-4305],[-127,-4327]],[[-39,-4371],[-61,-4371]],[[-61,-4151],[-83,-4151]],[[-17,-4327],[-39,-4327]],[[-149,-4217],[-149,-4239]],[[-105,-4305],[-105,-4327]],[[27,-4327],[27,-4349]],[[-39,-4173],[-39,-4195]],[[-83,-4415],[-105,-4415]],[[-17,-4195],[-17,-4217]],[[-149,-4327],[-149,-4349]],[[-149,-4305],[-149,-4327]],[[-61,-4283],[-61,-4305]],[[-127,-4371],[-127,-4393]],[[-105,-4371],[-105,-4393]],[[5,-4371],[-17,-4371]],[[-105,-4349],[-127,-4349]],[[-17,-4371],[-17,-4393]],[[5,-4349],[5,-4371]],[[5,-4195],[-17,-4195]],[[-83,-4151],[-105,-4151]],[[-17,-4393],[-39,-4393]],[[-105,-4349],[-105,-4371]],[[-17,-4283],[-39,-4283]],[[-39,-4305],[-39,-4327]],[[-39,-4239],[-61,-4239]],[[-171,-4327],[-171,-4349]],[[5,-4239],[-17,-4239]],[[-127,-4393],[-149,-4393]],[[-105,-4195],[-127,-4195]],[[-39,-4217],[-39,-4239]],[[-39,-4261],[-61,-4261]],[[5,-4327],[5,-4349]],[[-127,-4283],[-127,-4305]],[[-105,-4283],[-127,-4283]],[[-171,-4349],[-171,-4371]],[[5,-4349],[-17,-4349]],[[-105,-4261],[-127,-4261]],[[-17,-4173],[-17,-4195]],[[-39,-4371],[-39,-4393]],[[-17,-4349],[-17,-4371]],[[-149,-4349],[-149,-4371]],[[-149,-4195],[-171,-4195]],[[-127,-4261],[-127,-4283]],[[-149,-4261],[-149,-4283]],[[27,-4327],[5,-4327]],[[-149,-4371],[-171,-4371]],[[-171,-4327],[-193,-4327]],[[-127,-4217],[-149,-4217]],[[-149,-4327],[-171,-4327]]],"pieces":[[-83,-4415,14,11,"halle"],[-61,-4415,10,10,"cul"],[-149,-4393,14,14,"rot"],[-127,-4393,10,10,"rot"],[-83,-4393,13,11,"cul"],[-149,-4371,12,12,"rot"],[-105,-4371,14,11,"halle"],[-83,-4371,10,11,"cul"],[-193,-4349,10,10,"cul"],[-105,-4349,17,17,"halle"],[-83,-4349,11,11,"halle"],[-39,-4349,17,17,"halle"],[-17,-4349,11,11,"halle"],[27,-4349,13,10,"cul"],[-193,-4327,13,13,"rot"],[-149,-4327,17,17,"halle"],[-83,-4327,12,11,"halle"],[-61,-4327,10,9,"cul"],[-17,-4327,13,10,"cul"],[5,-4327,12,12,"rot"],[-17,-4305,13,11,"cul"],[-127,-4283,12,11,"halle"],[-83,-4283,12,11,"halle"],[-61,-4283,12,12,"rot"],[-193,-4261,15,15,"up"],[-105,-4261,10,11,"halle"],[-61,-4261,12,11,"halle"],[-39,-4261,10,11,"cul"],[-17,-4261,11,11,"rot"],[-171,-4239,10,11,"cul"],[-105,-4239,10,11,"cul"],[-17,-4239,17,17,"halle"],[27,-4239,11,11,"halle"],[-193,-4217,11,11,"halle"],[-149,-4217,17,17,"halle"],[-83,-4217,12,12,"rot"],[5,-4217,10,11,"cul"],[27,-4217,10,11,"cul"],[-171,-4195,13,13,"rot"],[-149,-4195,16,13,"repos"],[-127,-4195,11,11,"halle"],[-61,-4195,13,10,"cul"],[-17,-4195,17,17,"halle"],[-149,-4173,10,11,"cul"],[-83,-4173,12,12,"rot"],[-61,-4173,14,11,"halle"],[-39,-4173,15,15,"down"],[-17,-4173,10,10,"cul"],[-105,-4151,10,11,"cul"],[-83,-4151,10,11,"halle"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-39,-4173,13.8],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-149,-4195,13.8],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 5","point":[-193,-4261,13.8],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-04","distance":242,"stairs":[]},{"name":"Tour · niveau 5","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":5,"height":4.6,"h":18.4,"prev":"tour-04","next":"tour-06","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[-193,-4261,18.4],[-193,-4239,18.4],[-193,-4217,18.4],[-171,-4217,18.4],[-149,-4217,18.4],[-149,-4239,18.4],[-149,-4261,18.4],[-149,-4283,18.4],[-149,-4305,18.4],[-149,-4327,18.4],[-149,-4349,18.4],[-127,-4349,18.4],[-105,-4349,18.4],[-83,-4349,18.4],[-61,-4349,18.4],[-39,-4349,18.4],[-39,-4371,18.4],[-39,-4393,18.4],[-61,-4393,18.4]],"annexes":[[[-127,-4393],[-149,-4393]],[[-83,-4393],[-105,-4393]],[[-105,-4393],[-127,-4393]],[[27,-4327],[27,-4349]],[[-61,-4305],[-83,-4305]],[[27,-4283],[27,-4305]],[[-171,-4327],[-171,-4349]],[[-193,-4305],[-193,-4327]],[[-127,-4261],[-127,-4283]],[[-171,-4239],[-171,-4261]],[[-39,-4217],[-61,-4217]],[[-17,-4305],[-17,-4327]],[[27,-4239],[27,-4261]],[[5,-4327],[5,-4349]],[[-149,-4371],[-171,-4371]],[[-105,-4283],[-105,-4305]],[[-61,-4261],[-61,-4283]],[[-17,-4195],[-39,-4195]],[[-61,-4151],[-83,-4151]],[[-17,-4217],[-39,-4217]],[[-127,-4217],[-149,-4217]],[[-83,-4195],[-83,-4217]],[[5,-4305],[-17,-4305]],[[-17,-4305],[-39,-4305]],[[-39,-4371],[-61,-4371]],[[-83,-4305],[-105,-4305]],[[-127,-4173],[-149,-4173]],[[-149,-4305],[-171,-4305]],[[-39,-4283],[-39,-4305]],[[-149,-4349],[-149,-4371]],[[-171,-4327],[-193,-4327]],[[49,-4283],[27,-4283]],[[5,-4327],[-17,-4327]],[[-171,-4349],[-171,-4371]],[[27,-4261],[5,-4261]],[[5,-4261],[5,-4283]],[[-17,-4371],[-17,-4393]],[[-61,-4239],[-83,-4239]],[[-17,-4283],[-39,-4283]],[[27,-4261],[27,-4283]],[[-105,-4371],[-105,-4393]],[[-83,-4327],[-83,-4349]],[[-61,-4195],[-83,-4195]],[[-127,-4173],[-127,-4195]],[[5,-4283],[-17,-4283]],[[-149,-4195],[-171,-4195]],[[-83,-4217],[-105,-4217]],[[5,-4195],[-17,-4195]],[[-193,-4261],[-193,-4283]],[[-193,-4327],[-193,-4349]],[[5,-4217],[-17,-4217]],[[-61,-4151],[-61,-4173]],[[-83,-4261],[-105,-4261]],[[-83,-4371],[-105,-4371]],[[-83,-4151],[-83,-4173]],[[-105,-4217],[-127,-4217]],[[-171,-4217],[-171,-4239]],[[27,-4217],[5,-4217]],[[-39,-4261],[-39,-4283]],[[-127,-4349],[-127,-4371]],[[-17,-4261],[-39,-4261]],[[-105,-4305],[-105,-4327]],[[-17,-4173],[-39,-4173]],[[-17,-4173],[-17,-4195]],[[27,-4305],[27,-4327]],[[-149,-4239],[-171,-4239]],[[5,-4371],[-17,-4371]],[[-17,-4217],[-17,-4239]],[[-105,-4195],[-105,-4217]],[[27,-4239],[5,-4239]],[[-215,-4261],[-215,-4283]],[[-39,-4261],[-61,-4261]],[[-61,-4283],[-83,-4283]],[[-61,-4393],[-61,-4415]],[[49,-4283],[49,-4305]],[[-193,-4305],[-215,-4305]],[[-215,-4283],[-215,-4305]],[[-149,-4283],[-171,-4283]],[[-61,-4327],[-61,-4349]],[[-83,-4415],[-105,-4415]],[[-105,-4195],[-127,-4195]],[[-171,-4195],[-171,-4217]],[[-61,-4283],[-61,-4305]],[[-105,-4239],[-105,-4261]],[[-105,-4261],[-127,-4261]],[[-17,-4327],[-17,-4349]],[[-61,-4371],[-83,-4371]],[[-105,-4349],[-105,-4371]],[[-17,-4239],[-17,-4261]],[[-61,-4217],[-83,-4217]],[[-39,-4195],[-61,-4195]],[[-61,-4173],[-61,-4195]],[[-61,-4261],[-83,-4261]],[[-17,-4371],[-39,-4371]],[[-83,-4393],[-83,-4415]],[[-127,-4261],[-149,-4261]],[[-61,-4217],[-61,-4239]],[[-149,-4371],[-149,-4393]],[[-17,-4195],[-17,-4217]],[[-127,-4283],[-127,-4305]],[[-105,-4173],[-105,-4195]],[[-83,-4151],[-105,-4151]],[[49,-4261],[49,-4283]],[[-171,-4283],[-171,-4305]],[[-83,-4173],[-105,-4173]],[[-83,-4327],[-105,-4327]],[[5,-4195],[5,-4217]],[[-127,-4305],[-149,-4305]],[[-127,-4371],[-127,-4393]]],"pieces":[[-105,-4415,10,10,"cul"],[-83,-4415,13,13,"rot"],[-61,-4415,10,9,"cul"],[-61,-4393,15,15,"up"],[-17,-4393,10,9,"cul"],[-171,-4371,11,11,"rot"],[-149,-4371,12,11,"halle"],[-61,-4371,12,11,"halle"],[-39,-4371,15,15,"halle"],[5,-4371,10,9,"cul"],[-193,-4349,10,12,"cul"],[-149,-4349,15,15,"halle"],[-127,-4349,11,11,"halle"],[-105,-4349,15,15,"halle"],[-83,-4349,13,13,"rot"],[-61,-4349,15,15,"halle"],[-17,-4349,13,11,"cul"],[5,-4349,10,10,"cul"],[27,-4349,13,12,"cul"],[-149,-4327,16,13,"repos"],[-61,-4327,13,12,"cul"],[27,-4327,10,10,"rot"],[-193,-4305,11,11,"rot"],[-149,-4305,15,15,"halle"],[-17,-4305,15,15,"halle"],[5,-4305,10,10,"cul"],[49,-4305,10,10,"cul"],[-193,-4283,13,9,"cul"],[-105,-4283,13,10,"cul"],[-83,-4283,13,11,"cul"],[-215,-4261,13,11,"cul"],[-193,-4261,15,15,"down"],[-171,-4261,10,11,"cul"],[-149,-4261,15,15,"halle"],[49,-4261,10,11,"cul"],[-149,-4239,10,10,"rot"],[-105,-4239,10,10,"cul"],[-83,-4239,13,11,"cul"],[5,-4239,10,11,"cul"],[-193,-4217,13,13,"rot"],[-171,-4217,15,15,"halle"],[-149,-4217,15,15,"halle"],[-105,-4217,15,15,"halle"],[-83,-4217,14,11,"halle"],[-61,-4217,13,13,"rot"],[-17,-4217,15,15,"halle"],[5,-4217,11,11,"rot"],[27,-4217,10,11,"cul"],[-149,-4195,13,12,"cul"],[-61,-4195,11,11,"rot"],[-17,-4195,15,15,"halle"],[5,-4195,12,11,"halle"],[-149,-4173,13,9,"cul"],[-105,-4173,12,11,"halle"],[-83,-4173,13,13,"rot"],[-61,-4173,11,11,"halle"],[-39,-4173,10,9,"cul"],[-105,-4151,13,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-193,-4261,18.4],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-149,-4327,18.4],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 6","point":[-61,-4393,18.4],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-05","distance":396,"stairs":[]},{"name":"Tour · niveau 6","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":6,"height":4.6,"h":23,"prev":"tour-05","next":"tour-07","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-61,-4393,23],[-61,-4371,23],[-61,-4349,23],[-61,-4327,23],[-61,-4305,23],[-83,-4305,23],[-83,-4283,23],[-83,-4261,23],[-83,-4239,23],[-61,-4239,23],[-61,-4217,23],[-39,-4217,23],[-39,-4195,23],[-17,-4195,23],[5,-4195,23],[5,-4217,23]],"annexes":[[[-105,-4151],[-105,-4173]],[[-149,-4305],[-149,-4327]],[[-193,-4305],[-193,-4327]],[[-17,-4349],[-17,-4371]],[[-215,-4261],[-215,-4283]],[[5,-4239],[5,-4261]],[[-149,-4195],[-149,-4217]],[[-17,-4305],[-17,-4327]],[[-149,-4371],[-149,-4393]],[[-83,-4173],[-83,-4195]],[[5,-4349],[5,-4371]],[[-149,-4261],[-149,-4283]],[[27,-4305],[27,-4327]],[[-127,-4327],[-127,-4349]],[[-171,-4195],[-171,-4217]],[[27,-4261],[27,-4283]],[[-193,-4283],[-193,-4305]],[[-61,-4283],[-61,-4305]],[[-105,-4195],[-105,-4217]],[[27,-4217],[27,-4239]],[[-127,-4371],[-127,-4393]],[[-17,-4261],[-17,-4283]],[[27,-4239],[27,-4261]],[[-215,-4283],[-215,-4305]],[[-105,-4283],[-105,-4305]],[[-105,-4195],[-127,-4195]],[[-127,-4349],[-149,-4349]],[[-105,-4349],[-105,-4371]],[[5,-4217],[5,-4239]],[[-105,-4327],[-105,-4349]],[[-105,-4305],[-105,-4327]],[[-39,-4283],[-61,-4283]],[[-17,-4327],[-17,-4349]],[[-39,-4239],[-61,-4239]],[[-83,-4327],[-83,-4349]],[[-83,-4371],[-105,-4371]],[[-61,-4217],[-83,-4217]],[[-149,-4349],[-149,-4371]],[[-127,-4349],[-127,-4371]],[[5,-4261],[5,-4283]],[[5,-4305],[5,-4327]],[[49,-4305],[27,-4305]],[[-17,-4349],[-39,-4349]],[[-83,-4415],[-105,-4415]],[[-105,-4173],[-127,-4173]],[[-61,-4173],[-61,-4195]],[[-83,-4195],[-105,-4195]],[[-127,-4195],[-149,-4195]],[[27,-4217],[5,-4217]],[[-193,-4261],[-215,-4261]],[[-193,-4305],[-215,-4305]],[[-127,-4217],[-127,-4239]],[[-61,-4415],[-83,-4415]],[[-83,-4371],[-83,-4393]],[[49,-4261],[27,-4261]],[[-193,-4327],[-193,-4349]],[[27,-4305],[5,-4305]],[[49,-4261],[49,-4283]],[[-39,-4195],[-61,-4195]],[[-171,-4327],[-171,-4349]],[[-39,-4305],[-39,-4327]],[[-83,-4349],[-83,-4371]],[[-105,-4327],[-127,-4327]],[[-17,-4261],[-39,-4261]],[[-105,-4239],[-127,-4239]],[[-127,-4261],[-149,-4261]],[[-149,-4327],[-149,-4349]],[[-127,-4283],[-127,-4305]],[[-127,-4173],[-149,-4173]],[[-105,-4217],[-105,-4239]],[[-193,-4239],[-193,-4261]],[[-61,-4327],[-83,-4327]],[[-39,-4393],[-61,-4393]],[[27,-4327],[27,-4349]],[[-83,-4173],[-105,-4173]],[[-105,-4393],[-127,-4393]],[[-61,-4393],[-61,-4415]],[[-149,-4217],[-171,-4217]],[[-193,-4217],[-193,-4239]],[[49,-4283],[49,-4305]],[[-39,-4283],[-39,-4305]],[[-127,-4239],[-149,-4239]],[[-17,-4217],[-39,-4217]],[[-17,-4371],[-17,-4393]],[[-105,-4261],[-105,-4283]],[[-127,-4305],[-127,-4327]],[[-39,-4173],[-39,-4195]],[[-39,-4371],[-61,-4371]],[[-83,-4305],[-105,-4305]],[[-83,-4151],[-105,-4151]],[[-17,-4217],[-17,-4239]],[[-171,-4327],[-193,-4327]],[[-149,-4305],[-171,-4305]],[[-39,-4327],[-39,-4349]],[[-171,-4239],[-171,-4261]],[[-61,-4239],[-61,-4261]],[[-39,-4371],[-39,-4393]],[[-149,-4349],[-171,-4349]],[[-61,-4151],[-61,-4173]],[[5,-4283],[5,-4305]],[[-39,-4261],[-39,-4283]],[[-171,-4283],[-171,-4305]],[[-83,-4261],[-105,-4261]],[[-171,-4261],[-193,-4261]],[[-105,-4239],[-105,-4261]],[[-127,-4261],[-127,-4283]],[[-17,-4173],[-17,-4195]],[[27,-4349],[5,-4349]],[[-171,-4349],[-171,-4371]],[[5,-4305],[-17,-4305]],[[5,-4327],[-17,-4327]]],"pieces":[[-105,-4415,13,10,"cul"],[-61,-4415,12,12,"rot"],[-149,-4393,13,9,"cul"],[-127,-4393,10,10,"rot"],[-105,-4393,10,12,"cul"],[-83,-4393,10,10,"cul"],[-61,-4393,15,15,"down"],[-17,-4393,13,10,"cul"],[-171,-4371,13,11,"cul"],[5,-4371,10,11,"cul"],[-193,-4349,10,12,"cul"],[-149,-4349,15,15,"halle"],[-127,-4349,15,15,"halle"],[-17,-4349,15,15,"halle"],[5,-4349,14,14,"rot"],[27,-4349,14,11,"halle"],[-83,-4327,13,13,"rot"],[-193,-4305,14,11,"halle"],[-149,-4305,13,11,"halle"],[-83,-4305,14,14,"rot"],[5,-4305,15,15,"halle"],[27,-4305,14,14,"rot"],[-193,-4283,10,12,"cul"],[-171,-4283,10,10,"cul"],[-149,-4283,13,11,"cul"],[-17,-4283,10,10,"cul"],[27,-4283,13,10,"cul"],[-127,-4261,12,12,"rot"],[-61,-4261,10,10,"cul"],[27,-4261,13,11,"halle"],[-171,-4239,10,10,"cul"],[-149,-4239,10,10,"cul"],[-83,-4239,16,13,"repos"],[-61,-4239,15,15,"halle"],[-39,-4239,10,12,"cul"],[-17,-4239,10,11,"cul"],[-193,-4217,13,12,"cul"],[-149,-4217,13,13,"rot"],[-127,-4217,10,10,"cul"],[-83,-4217,13,9,"cul"],[-61,-4217,15,15,"halle"],[5,-4217,15,15,"up"],[-171,-4195,10,12,"cul"],[-127,-4195,13,13,"rot"],[-61,-4195,11,11,"halle"],[-39,-4195,15,15,"halle"],[-149,-4173,10,9,"cul"],[-83,-4173,11,11,"halle"],[-39,-4173,13,9,"cul"],[-17,-4173,10,12,"cul"],[-83,-4151,13,11,"cul"],[-61,-4151,13,11,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-61,-4393,23],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-83,-4239,23],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 7","point":[5,-4217,23],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-06","distance":330,"stairs":[]},{"name":"Tour · niveau 7","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":7,"height":4.6,"h":27.6,"prev":"tour-06","next":"tour-08","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[5,-4217,27.6],[-17,-4217,27.6],[-39,-4217,27.6],[-39,-4239,27.6],[-61,-4239,27.6],[-83,-4239,27.6],[-83,-4217,27.6],[-105,-4217,27.6],[-105,-4239,27.6],[-127,-4239,27.6],[-149,-4239,27.6],[-171,-4239,27.6],[-171,-4217,27.6],[-149,-4217,27.6],[-149,-4195,27.6]],"annexes":[[[5,-4239],[-17,-4239]],[[27,-4261],[5,-4261]],[[5,-4371],[-17,-4371]],[[-17,-4393],[-39,-4393]],[[5,-4261],[-17,-4261]],[[-105,-4349],[-127,-4349]],[[27,-4217],[5,-4217]],[[-61,-4371],[-83,-4371]],[[-171,-4239],[-193,-4239]],[[-39,-4195],[-61,-4195]],[[-17,-4349],[-39,-4349]],[[-127,-4349],[-149,-4349]],[[-83,-4151],[-105,-4151]],[[-105,-4327],[-127,-4327]],[[49,-4261],[27,-4261]],[[-17,-4195],[-39,-4195]],[[5,-4283],[-17,-4283]],[[-193,-4283],[-215,-4283]],[[-61,-4173],[-83,-4173]],[[-127,-4393],[-149,-4393]],[[-171,-4239],[-171,-4261]],[[49,-4305],[27,-4305]],[[-17,-4261],[-17,-4283]],[[-171,-4261],[-171,-4283]],[[5,-4305],[5,-4327]],[[-105,-4173],[-127,-4173]],[[5,-4327],[5,-4349]],[[-149,-4371],[-171,-4371]],[[-171,-4261],[-193,-4261]],[[49,-4283],[49,-4305]],[[-171,-4349],[-193,-4349]],[[-83,-4173],[-83,-4195]],[[-171,-4217],[-193,-4217]],[[-61,-4151],[-83,-4151]],[[-149,-4195],[-171,-4195]],[[-149,-4327],[-149,-4349]],[[-83,-4151],[-83,-4173]],[[-149,-4283],[-171,-4283]],[[-127,-4261],[-127,-4283]],[[-17,-4283],[-39,-4283]],[[-61,-4217],[-83,-4217]],[[5,-4283],[5,-4305]],[[27,-4327],[27,-4349]],[[-39,-4173],[-39,-4195]],[[-193,-4305],[-215,-4305]],[[-105,-4349],[-105,-4371]],[[27,-4239],[5,-4239]],[[-83,-4349],[-83,-4371]],[[-61,-4195],[-83,-4195]],[[-61,-4393],[-83,-4393]],[[-149,-4239],[-149,-4261]],[[-17,-4371],[-17,-4393]],[[-17,-4305],[-39,-4305]],[[-17,-4371],[-39,-4371]],[[27,-4349],[5,-4349]],[[-61,-4415],[-83,-4415]],[[-215,-4283],[-215,-4305]],[[-39,-4371],[-61,-4371]],[[-61,-4327],[-83,-4327]],[[-149,-4327],[-171,-4327]],[[-39,-4283],[-39,-4305]],[[-17,-4261],[-39,-4261]],[[5,-4217],[5,-4239]],[[-83,-4415],[-105,-4415]],[[-17,-4349],[-17,-4371]],[[-39,-4349],[-61,-4349]],[[49,-4283],[27,-4283]],[[-39,-4327],[-61,-4327]],[[-61,-4349],[-61,-4371]],[[-127,-4283],[-127,-4305]],[[-193,-4305],[-193,-4327]],[[-105,-4393],[-127,-4393]],[[-105,-4371],[-105,-4393]],[[-61,-4195],[-61,-4217]],[[-83,-4327],[-105,-4327]],[[-17,-4173],[-39,-4173]],[[-127,-4305],[-127,-4327]],[[5,-4195],[-17,-4195]],[[27,-4305],[5,-4305]],[[-171,-4305],[-193,-4305]],[[-83,-4173],[-105,-4173]],[[-83,-4393],[-105,-4393]],[[-127,-4217],[-149,-4217]],[[-83,-4371],[-105,-4371]],[[5,-4349],[5,-4371]],[[-127,-4327],[-127,-4349]],[[-127,-4195],[-149,-4195]],[[-39,-4327],[-39,-4349]],[[-193,-4261],[-193,-4283]],[[-105,-4173],[-105,-4195]],[[-171,-4305],[-171,-4327]],[[-17,-4327],[-39,-4327]],[[-127,-4305],[-149,-4305]],[[-83,-4195],[-105,-4195]],[[-149,-4349],[-171,-4349]],[[-193,-4261],[-215,-4261]],[[-127,-4349],[-127,-4371]],[[-149,-4173],[-149,-4195]],[[-171,-4349],[-171,-4371]],[[5,-4195],[5,-4217]],[[-39,-4393],[-61,-4393]],[[-149,-4349],[-149,-4371]],[[-105,-4393],[-105,-4415]],[[-39,-4261],[-39,-4283]],[[27,-4283],[27,-4305]],[[-83,-4393],[-83,-4415]],[[-17,-4195],[-17,-4217]]],"pieces":[[-61,-4415,10,12,"cul"],[-149,-4393,10,11,"cul"],[-105,-4393,17,17,"halle"],[-17,-4393,13,13,"rot"],[-127,-4371,10,11,"cul"],[-17,-4371,17,17,"halle"],[-193,-4349,10,11,"cul"],[-149,-4349,17,17,"halle"],[-127,-4349,17,17,"halle"],[-83,-4349,10,9,"cul"],[-39,-4349,17,17,"halle"],[5,-4349,11,11,"halle"],[27,-4349,11,11,"halle"],[-193,-4327,13,11,"cul"],[-127,-4327,12,11,"halle"],[-105,-4327,12,12,"rot"],[-83,-4327,11,11,"halle"],[-17,-4327,10,10,"cul"],[27,-4327,10,12,"cul"],[-215,-4305,12,12,"rot"],[-193,-4305,11,11,"halle"],[-149,-4305,13,11,"cul"],[-39,-4305,11,11,"rot"],[-17,-4305,10,11,"cul"],[5,-4305,12,12,"rot"],[27,-4305,12,12,"rot"],[-171,-4283,11,11,"rot"],[-149,-4283,10,11,"cul"],[-17,-4283,17,17,"halle"],[27,-4283,13,13,"rot"],[-215,-4261,13,10,"cul"],[-149,-4261,13,12,"cul"],[-127,-4261,13,12,"cul"],[-39,-4261,14,11,"halle"],[49,-4261,13,9,"cul"],[-193,-4239,10,9,"cul"],[-171,-4239,17,17,"halle"],[-83,-4239,11,11,"halle"],[-39,-4239,12,11,"halle"],[-17,-4239,13,11,"cul"],[27,-4239,13,9,"cul"],[-193,-4217,13,10,"cul"],[-149,-4217,13,11,"halle"],[-127,-4217,13,11,"cul"],[-105,-4217,16,13,"repos"],[-17,-4217,17,17,"halle"],[5,-4217,15,15,"down"],[27,-4217,13,10,"cul"],[-171,-4195,10,9,"cul"],[-149,-4195,15,15,"up"],[-127,-4195,10,9,"cul"],[-149,-4173,13,9,"cul"],[-127,-4173,10,10,"cul"],[-83,-4173,17,17,"halle"],[-61,-4173,10,10,"cul"],[-17,-4173,10,11,"cul"],[-105,-4151,13,10,"cul"],[-61,-4151,13,9,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[5,-4217,27.6],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-105,-4217,27.6],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 8","point":[-149,-4195,27.6],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-07","distance":308,"stairs":[]},{"name":"Tour · niveau 8","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":8,"height":4.6,"h":32.2,"prev":"tour-07","next":"tour-09","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[-149,-4195,32.2],[-149,-4173,32.2],[-127,-4173,32.2],[-127,-4195,32.2],[-127,-4217,32.2],[-127,-4239,32.2],[-149,-4239,32.2],[-171,-4239,32.2],[-171,-4261,32.2],[-171,-4283,32.2],[-171,-4305,32.2],[-149,-4305,32.2],[-127,-4305,32.2],[-127,-4327,32.2],[-127,-4349,32.2],[-127,-4371,32.2],[-149,-4371,32.2]],"annexes":[[[-105,-4327],[-105,-4349]],[[-39,-4261],[-61,-4261]],[[-149,-4327],[-171,-4327]],[[-83,-4195],[-83,-4217]],[[-61,-4393],[-61,-4415]],[[5,-4305],[-17,-4305]],[[-105,-4217],[-105,-4239]],[[-149,-4371],[-149,-4393]],[[-127,-4283],[-149,-4283]],[[-171,-4349],[-193,-4349]],[[27,-4283],[5,-4283]],[[-83,-4217],[-83,-4239]],[[-39,-4305],[-39,-4327]],[[-83,-4217],[-105,-4217]],[[27,-4261],[27,-4283]],[[5,-4327],[-17,-4327]],[[-61,-4371],[-61,-4393]],[[-17,-4283],[-39,-4283]],[[-127,-4261],[-127,-4283]],[[-171,-4327],[-193,-4327]],[[-149,-4261],[-171,-4261]],[[-193,-4305],[-193,-4327]],[[-39,-4283],[-39,-4305]],[[27,-4217],[5,-4217]],[[-39,-4327],[-39,-4349]],[[-17,-4305],[-39,-4305]],[[-17,-4239],[-17,-4261]],[[-83,-4327],[-83,-4349]],[[-39,-4239],[-39,-4261]],[[-127,-4283],[-127,-4305]],[[-171,-4283],[-193,-4283]],[[27,-4349],[5,-4349]],[[-149,-4305],[-149,-4327]],[[-83,-4173],[-83,-4195]],[[-105,-4349],[-105,-4371]],[[-17,-4327],[-39,-4327]],[[-171,-4349],[-171,-4371]],[[-61,-4217],[-61,-4239]],[[-17,-4195],[-39,-4195]],[[-105,-4283],[-105,-4305]],[[-215,-4283],[-215,-4305]],[[-61,-4349],[-61,-4371]],[[-61,-4173],[-83,-4173]],[[27,-4327],[27,-4349]],[[-39,-4195],[-39,-4217]],[[-39,-4173],[-39,-4195]],[[-83,-4327],[-105,-4327]],[[5,-4283],[5,-4305]],[[-83,-4283],[-83,-4305]],[[-61,-4195],[-61,-4217]],[[-105,-4305],[-105,-4327]],[[-171,-4195],[-171,-4217]],[[-61,-4151],[-61,-4173]],[[-193,-4217],[-193,-4239]],[[-83,-4371],[-105,-4371]],[[-61,-4393],[-83,-4393]],[[-61,-4151],[-83,-4151]],[[-105,-4261],[-127,-4261]],[[-105,-4195],[-105,-4217]],[[5,-4371],[-17,-4371]],[[-105,-4393],[-105,-4415]],[[-193,-4305],[-215,-4305]],[[-61,-4305],[-83,-4305]],[[-17,-4371],[-39,-4371]],[[-39,-4217],[-39,-4239]],[[-61,-4283],[-61,-4305]],[[-39,-4305],[-61,-4305]],[[-127,-4327],[-149,-4327]],[[-61,-4261],[-83,-4261]],[[-83,-4239],[-83,-4261]],[[-171,-4327],[-171,-4349]],[[-83,-4305],[-105,-4305]],[[-61,-4195],[-83,-4195]],[[-39,-4371],[-39,-4393]],[[49,-4261],[27,-4261]],[[49,-4261],[49,-4283]],[[5,-4239],[5,-4261]],[[-171,-4261],[-193,-4261]],[[-17,-4371],[-17,-4393]],[[5,-4195],[5,-4217]],[[27,-4327],[5,-4327]],[[-83,-4393],[-105,-4393]],[[27,-4283],[27,-4305]],[[5,-4261],[5,-4283]],[[-105,-4173],[-127,-4173]],[[-39,-4393],[-61,-4393]],[[-105,-4305],[-127,-4305]],[[-39,-4349],[-39,-4371]],[[27,-4217],[27,-4239]],[[-193,-4239],[-193,-4261]],[[-39,-4261],[-39,-4283]],[[-105,-4173],[-105,-4195]],[[-61,-4327],[-61,-4349]],[[-17,-4239],[-39,-4239]],[[-17,-4173],[-39,-4173]],[[27,-4239],[27,-4261]],[[-171,-4217],[-171,-4239]],[[49,-4305],[27,-4305]],[[-105,-4151],[-105,-4173]],[[-193,-4327],[-193,-4349]],[[27,-4261],[5,-4261]],[[-83,-4283],[-105,-4283]],[[-127,-4371],[-127,-4393]],[[-83,-4305],[-83,-4327]],[[-83,-4393],[-83,-4415]],[[-83,-4371],[-83,-4393]],[[-193,-4261],[-215,-4261]],[[-105,-4349],[-127,-4349]],[[-215,-4261],[-215,-4283]],[[-61,-4371],[-83,-4371]],[[-61,-4349],[-83,-4349]],[[-105,-4217],[-127,-4217]]],"pieces":[[-105,-4415,10,9,"cul"],[-83,-4415,13,10,"cul"],[-61,-4415,10,11,"cul"],[-149,-4393,10,10,"cul"],[-127,-4393,10,11,"cul"],[-105,-4393,12,11,"halle"],[-83,-4393,15,15,"halle"],[-61,-4393,15,15,"halle"],[-17,-4393,10,10,"cul"],[-171,-4371,10,11,"cul"],[-149,-4371,15,15,"up"],[-127,-4371,13,11,"halle"],[-39,-4371,13,13,"rot"],[5,-4371,10,12,"cul"],[-171,-4349,13,13,"rot"],[-127,-4349,15,15,"halle"],[-105,-4349,15,15,"halle"],[-83,-4349,12,12,"rot"],[5,-4349,13,11,"cul"],[-149,-4327,15,15,"halle"],[-105,-4327,10,11,"halle"],[-83,-4327,11,11,"rot"],[-61,-4327,13,11,"cul"],[-127,-4305,15,15,"halle"],[-105,-4305,15,15,"halle"],[-83,-4305,15,15,"halle"],[-39,-4305,15,15,"halle"],[5,-4305,12,11,"halle"],[27,-4305,11,11,"rot"],[49,-4305,10,11,"cul"],[-193,-4283,10,11,"cul"],[-149,-4283,10,11,"cul"],[-61,-4283,10,10,"cul"],[-39,-4283,12,12,"rot"],[-17,-4283,10,10,"cul"],[5,-4283,11,11,"rot"],[49,-4283,13,10,"cul"],[-171,-4261,16,13,"repos"],[-149,-4261,13,11,"cul"],[-105,-4261,10,9,"cul"],[-17,-4261,10,9,"cul"],[27,-4261,15,15,"halle"],[-149,-4239,13,11,"halle"],[-105,-4239,10,9,"cul"],[-61,-4239,10,12,"cul"],[5,-4239,10,9,"cul"],[-193,-4217,13,10,"cul"],[-105,-4217,15,15,"halle"],[-83,-4217,15,15,"halle"],[-61,-4217,11,11,"halle"],[-171,-4195,13,10,"cul"],[-149,-4195,15,15,"down"],[-17,-4195,10,10,"cul"],[5,-4195,10,9,"cul"],[-149,-4173,14,11,"halle"],[-61,-4173,12,11,"halle"],[-39,-4173,11,11,"rot"],[-17,-4173,10,12,"cul"],[-105,-4151,10,12,"cul"],[-83,-4151,10,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-149,-4195,32.2],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-171,-4261,32.2],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 9","point":[-149,-4371,32.2],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-08","distance":352,"stairs":[]},{"name":"Tour · niveau 9","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":9,"height":4.6,"h":36.8,"prev":"tour-08","next":"tour-10","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-149,-4371,36.8],[-127,-4371,36.8],[-127,-4393,36.8],[-105,-4393,36.8],[-83,-4393,36.8],[-61,-4393,36.8],[-39,-4393,36.8],[-39,-4371,36.8],[-17,-4371,36.8],[-17,-4349,36.8],[5,-4349,36.8],[5,-4327,36.8],[-17,-4327,36.8],[-39,-4327,36.8],[-39,-4305,36.8],[-39,-4283,36.8],[-39,-4261,36.8],[-39,-4239,36.8],[-39,-4217,36.8],[-17,-4217,36.8],[5,-4217,36.8],[5,-4239,36.8],[27,-4239,36.8],[27,-4261,36.8]],"annexes":[[[-149,-4239],[-149,-4261]],[[-61,-4283],[-61,-4305]],[[-39,-4349],[-39,-4371]],[[-61,-4195],[-61,-4217]],[[-127,-4283],[-127,-4305]],[[-149,-4305],[-149,-4327]],[[-83,-4217],[-83,-4239]],[[-17,-4173],[-17,-4195]],[[-83,-4393],[-83,-4415]],[[-149,-4327],[-149,-4349]],[[-127,-4305],[-127,-4327]],[[-61,-4305],[-61,-4327]],[[-61,-4217],[-61,-4239]],[[-149,-4349],[-149,-4371]],[[-149,-4173],[-149,-4195]],[[-17,-4217],[-17,-4239]],[[-17,-4283],[-17,-4305]],[[-105,-4217],[-105,-4239]],[[27,-4327],[27,-4349]],[[-105,-4173],[-105,-4195]],[[-171,-4217],[-171,-4239]],[[-127,-4261],[-127,-4283]],[[-83,-4371],[-83,-4393]],[[-83,-4173],[-83,-4195]],[[-17,-4371],[-17,-4393]],[[-83,-4327],[-83,-4349]],[[-61,-4239],[-83,-4239]],[[-127,-4195],[-127,-4217]],[[-61,-4173],[-61,-4195]],[[-61,-4239],[-61,-4261]],[[-83,-4239],[-105,-4239]],[[-83,-4195],[-105,-4195]],[[-61,-4393],[-61,-4415]],[[-39,-4173],[-39,-4195]],[[-61,-4151],[-83,-4151]],[[-61,-4261],[-61,-4283]],[[-83,-4151],[-83,-4173]],[[-149,-4261],[-149,-4283]],[[-105,-4239],[-127,-4239]],[[-105,-4393],[-105,-4415]],[[-83,-4305],[-83,-4327]],[[5,-4195],[-17,-4195]],[[-105,-4371],[-105,-4393]],[[-105,-4195],[-127,-4195]],[[-83,-4283],[-105,-4283]],[[-83,-4349],[-105,-4349]],[[-39,-4349],[-61,-4349]],[[-149,-4327],[-171,-4327]],[[-149,-4217],[-171,-4217]],[[-171,-4195],[-171,-4217]],[[-83,-4349],[-83,-4371]],[[-149,-4217],[-149,-4239]],[[27,-4349],[5,-4349]],[[-61,-4151],[-61,-4173]],[[-61,-4327],[-61,-4349]],[[-17,-4305],[-17,-4327]],[[-193,-4327],[-193,-4349]],[[-17,-4239],[-17,-4261]],[[27,-4217],[27,-4239]],[[-105,-4239],[-105,-4261]],[[-193,-4217],[-193,-4239]],[[-83,-4261],[-105,-4261]],[[-149,-4195],[-149,-4217]],[[-171,-4327],[-171,-4349]],[[-105,-4283],[-105,-4305]],[[-17,-4195],[-17,-4217]],[[-105,-4283],[-127,-4283]],[[-127,-4261],[-149,-4261]],[[-171,-4327],[-193,-4327]],[[-61,-4349],[-61,-4371]],[[-105,-4327],[-127,-4327]],[[-105,-4151],[-105,-4173]],[[-127,-4239],[-127,-4261]],[[-105,-4349],[-127,-4349]],[[-149,-4371],[-149,-4393]],[[-39,-4195],[-39,-4217]],[[-127,-4173],[-127,-4195]],[[-171,-4349],[-171,-4371]],[[-105,-4349],[-105,-4371]],[[-127,-4327],[-127,-4349]],[[5,-4349],[5,-4371]],[[-171,-4239],[-193,-4239]],[[-105,-4371],[-127,-4371]],[[-127,-4173],[-149,-4173]],[[-83,-4151],[-105,-4151]]],"pieces":[[-105,-4415,10,11,"cul"],[-83,-4415,10,11,"cul"],[-61,-4415,10,9,"cul"],[-149,-4393,10,10,"cul"],[-105,-4393,15,15,"halle"],[-83,-4393,15,15,"halle"],[-17,-4393,13,10,"cul"],[-171,-4371,10,10,"cul"],[-149,-4371,15,15,"down"],[-105,-4371,11,11,"halle"],[-61,-4371,10,11,"cul"],[5,-4371,10,11,"cul"],[-193,-4349,13,12,"cul"],[-149,-4349,12,12,"rot"],[-127,-4349,12,12,"rot"],[-105,-4349,15,15,"halle"],[-83,-4349,15,15,"halle"],[-61,-4349,15,15,"halle"],[-39,-4349,11,11,"halle"],[5,-4349,15,15,"halle"],[-171,-4327,14,11,"halle"],[-149,-4327,14,14,"rot"],[-105,-4327,10,11,"cul"],[-17,-4327,16,13,"repos"],[27,-4327,13,10,"cul"],[-149,-4305,10,10,"cul"],[-105,-4305,13,10,"cul"],[-83,-4305,13,11,"cul"],[-17,-4305,11,11,"halle"],[-149,-4283,10,10,"cul"],[-83,-4283,10,12,"cul"],[-61,-4283,14,11,"halle"],[-17,-4283,13,9,"cul"],[-149,-4261,15,15,"halle"],[-127,-4261,13,13,"rot"],[-83,-4261,13,9,"cul"],[-17,-4261,13,10,"cul"],[27,-4261,15,15,"up"],[-193,-4239,12,11,"halle"],[-105,-4239,15,15,"halle"],[5,-4239,11,11,"halle"],[27,-4239,13,13,"rot"],[-193,-4217,10,10,"cul"],[-149,-4217,15,15,"halle"],[-127,-4217,10,10,"cul"],[-105,-4217,13,12,"cul"],[-83,-4217,13,10,"cul"],[-61,-4217,12,12,"rot"],[-39,-4217,15,15,"halle"],[-17,-4217,15,15,"halle"],[27,-4217,10,12,"cul"],[-171,-4195,10,9,"cul"],[-105,-4195,14,14,"rot"],[-61,-4195,14,11,"halle"],[-17,-4195,11,11,"rot"],[5,-4195,10,11,"cul"],[-127,-4173,13,11,"halle"],[-83,-4173,11,11,"halle"],[-39,-4173,13,10,"cul"],[-17,-4173,10,11,"cul"],[-61,-4151,14,14,"rot"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-149,-4371,36.8],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-17,-4327,36.8],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 10","point":[27,-4261,36.8],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-09","distance":506,"stairs":[]},{"name":"Tour · niveau 10","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":10,"height":4.6,"h":41.4,"prev":"tour-09","next":"tour-11","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[27,-4261,41.4],[5,-4261,41.4],[-17,-4261,41.4],[-39,-4261,41.4],[-61,-4261,41.4],[-61,-4239,41.4],[-61,-4217,41.4],[-61,-4195,41.4],[-61,-4173,41.4],[-83,-4173,41.4],[-105,-4173,41.4]],"annexes":[[[5,-4239],[-17,-4239]],[[-105,-4305],[-127,-4305]],[[-39,-4173],[-61,-4173]],[[-105,-4261],[-127,-4261]],[[-193,-4261],[-215,-4261]],[[-105,-4349],[-127,-4349]],[[-83,-4327],[-105,-4327]],[[-127,-4195],[-149,-4195]],[[-171,-4283],[-193,-4283]],[[-83,-4305],[-105,-4305]],[[-83,-4239],[-105,-4239]],[[-39,-4349],[-61,-4349]],[[-17,-4371],[-39,-4371]],[[-149,-4371],[-171,-4371]],[[-149,-4327],[-171,-4327]],[[49,-4305],[27,-4305]],[[-83,-4393],[-105,-4393]],[[27,-4349],[5,-4349]],[[-149,-4305],[-171,-4305]],[[5,-4327],[-17,-4327]],[[-105,-4283],[-127,-4283]],[[-127,-4371],[-149,-4371]],[[-61,-4349],[-83,-4349]],[[-171,-4305],[-193,-4305]],[[-17,-4217],[-39,-4217]],[[-105,-4195],[-127,-4195]],[[-127,-4283],[-149,-4283]],[[-105,-4173],[-127,-4173]],[[5,-4283],[-17,-4283]],[[-61,-4195],[-83,-4195]],[[-127,-4393],[-149,-4393]],[[-39,-4217],[-61,-4217]],[[-193,-4305],[-215,-4305]],[[-171,-4261],[-171,-4283]],[[27,-4305],[5,-4305]],[[-83,-4261],[-83,-4283]],[[-171,-4327],[-171,-4349]],[[-127,-4173],[-149,-4173]],[[-17,-4305],[-17,-4327]],[[-39,-4195],[-61,-4195]],[[-39,-4305],[-61,-4305]],[[-61,-4239],[-83,-4239]],[[-61,-4371],[-83,-4371]],[[-17,-4261],[-17,-4283]],[[-127,-4305],[-149,-4305]],[[-105,-4371],[-105,-4393]],[[-83,-4239],[-83,-4261]],[[-149,-4283],[-171,-4283]],[[-171,-4239],[-193,-4239]],[[-83,-4151],[-83,-4173]],[[5,-4349],[-17,-4349]],[[-171,-4195],[-171,-4217]],[[-127,-4173],[-127,-4195]],[[27,-4261],[27,-4283]],[[49,-4261],[49,-4283]],[[-83,-4217],[-105,-4217]],[[-171,-4217],[-193,-4217]],[[-83,-4195],[-105,-4195]],[[5,-4349],[5,-4371]],[[-61,-4217],[-83,-4217]],[[-83,-4151],[-105,-4151]],[[-105,-4195],[-105,-4217]],[[-105,-4393],[-127,-4393]],[[-61,-4327],[-83,-4327]],[[-193,-4261],[-193,-4283]],[[-171,-4283],[-171,-4305]],[[5,-4283],[5,-4305]],[[-17,-4349],[-39,-4349]],[[-149,-4195],[-149,-4217]],[[-127,-4217],[-149,-4217]],[[-83,-4349],[-83,-4371]],[[-193,-4305],[-193,-4327]],[[-17,-4195],[-17,-4217]],[[-149,-4371],[-149,-4393]],[[-61,-4415],[-83,-4415]],[[5,-4195],[-17,-4195]],[[-83,-4371],[-105,-4371]],[[-83,-4393],[-83,-4415]],[[27,-4239],[5,-4239]],[[49,-4261],[27,-4261]],[[-83,-4283],[-83,-4305]],[[-83,-4305],[-83,-4327]],[[-39,-4261],[-39,-4283]],[[-17,-4283],[-17,-4305]],[[-149,-4195],[-171,-4195]],[[-149,-4283],[-149,-4305]],[[-149,-4239],[-149,-4261]],[[-149,-4217],[-149,-4239]],[[27,-4327],[5,-4327]],[[-105,-4393],[-105,-4415]],[[-61,-4305],[-61,-4327]],[[-171,-4305],[-171,-4327]],[[-105,-4239],[-105,-4261]],[[-17,-4173],[-39,-4173]],[[-171,-4349],[-171,-4371]],[[-61,-4283],[-83,-4283]],[[-149,-4349],[-171,-4349]],[[-39,-4349],[-39,-4371]],[[-61,-4371],[-61,-4393]],[[-61,-4151],[-83,-4151]],[[27,-4327],[27,-4349]],[[-39,-4393],[-61,-4393]],[[-193,-4217],[-193,-4239]],[[27,-4239],[27,-4261]],[[-171,-4349],[-193,-4349]],[[-127,-4349],[-149,-4349]],[[27,-4217],[27,-4239]],[[-149,-4261],[-149,-4283]],[[-17,-4393],[-39,-4393]],[[-61,-4305],[-83,-4305]],[[-17,-4239],[-17,-4261]],[[5,-4305],[-17,-4305]],[[27,-4217],[5,-4217]],[[-193,-4327],[-193,-4349]],[[-193,-4283],[-215,-4283]],[[27,-4283],[27,-4305]],[[-127,-4349],[-127,-4371]],[[-127,-4283],[-127,-4305]]],"pieces":[[-105,-4415,13,11,"cul"],[-61,-4415,10,11,"cul"],[-105,-4393,17,17,"halle"],[-83,-4393,13,13,"rot"],[-17,-4393,10,10,"cul"],[-105,-4371,11,11,"rot"],[-83,-4371,13,13,"rot"],[-17,-4371,10,10,"cul"],[5,-4371,13,9,"cul"],[-171,-4349,17,17,"halle"],[-127,-4349,17,17,"halle"],[-105,-4349,10,10,"cul"],[-39,-4349,17,17,"halle"],[-17,-4349,13,11,"halle"],[-193,-4327,12,11,"halle"],[-149,-4327,13,10,"cul"],[-105,-4327,13,10,"cul"],[-215,-4305,10,11,"cul"],[-171,-4305,17,17,"halle"],[-149,-4305,12,11,"halle"],[-105,-4305,12,11,"halle"],[-83,-4305,17,17,"halle"],[-39,-4305,13,9,"cul"],[-17,-4305,17,17,"halle"],[5,-4305,11,11,"rot"],[49,-4305,13,10,"cul"],[-215,-4283,13,11,"cul"],[-171,-4283,17,17,"halle"],[-149,-4283,17,17,"halle"],[-105,-4283,10,11,"cul"],[-61,-4283,13,11,"cul"],[-39,-4283,13,11,"cul"],[-17,-4283,17,17,"halle"],[5,-4283,13,13,"rot"],[49,-4283,10,11,"cul"],[-215,-4261,10,10,"cul"],[-171,-4261,10,9,"cul"],[-127,-4261,10,10,"cul"],[-105,-4261,11,11,"halle"],[-17,-4261,17,17,"halle"],[5,-4261,10,11,"halle"],[27,-4261,15,15,"down"],[-193,-4239,11,11,"halle"],[-171,-4239,10,9,"cul"],[-61,-4239,16,13,"repos"],[-17,-4239,12,11,"halle"],[27,-4239,12,11,"halle"],[-127,-4217,10,10,"cul"],[-61,-4217,17,17,"halle"],[-39,-4217,11,11,"halle"],[-17,-4217,13,11,"halle"],[5,-4217,10,12,"cul"],[-127,-4195,12,12,"rot"],[-83,-4195,11,11,"halle"],[-61,-4195,17,17,"halle"],[-39,-4195,13,12,"cul"],[5,-4195,13,9,"cul"],[-149,-4173,10,12,"cul"],[-105,-4173,15,15,"up"],[-39,-4173,11,11,"halle"],[-17,-4173,10,9,"cul"],[-105,-4151,13,11,"cul"],[-61,-4151,13,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[27,-4261,41.4],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-61,-4239,41.4],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 11","point":[-105,-4173,41.4],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-10","distance":220,"stairs":[]},{"name":"Tour · niveau 11","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":11,"height":4.6,"h":46,"prev":"tour-10","next":"tour-12","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[-105,-4173,46],[-105,-4151,46],[-83,-4151,46],[-61,-4151,46],[-61,-4173,46],[-39,-4173,46],[-17,-4173,46],[-17,-4195,46],[-17,-4217,46],[-39,-4217,46],[-61,-4217,46],[-61,-4239,46],[-83,-4239,46],[-105,-4239,46],[-105,-4261,46],[-105,-4283,46],[-105,-4305,46],[-83,-4305,46],[-61,-4305,46],[-61,-4327,46],[-83,-4327,46],[-105,-4327,46],[-127,-4327,46],[-149,-4327,46],[-149,-4349,46],[-171,-4349,46],[-171,-4327,46],[-193,-4327,46]],"annexes":[[[-127,-4217],[-149,-4217]],[[-171,-4261],[-171,-4283]],[[-127,-4305],[-127,-4327]],[[-17,-4283],[-17,-4305]],[[-149,-4283],[-149,-4305]],[[-127,-4239],[-127,-4261]],[[-193,-4217],[-193,-4239]],[[-193,-4261],[-193,-4283]],[[-17,-4239],[-17,-4261]],[[-127,-4195],[-149,-4195]],[[-61,-4371],[-83,-4371]],[[27,-4261],[27,-4283]],[[-171,-4283],[-171,-4305]],[[-105,-4217],[-127,-4217]],[[-61,-4195],[-83,-4195]],[[5,-4371],[-17,-4371]],[[-39,-4239],[-61,-4239]],[[-193,-4283],[-193,-4305]],[[27,-4283],[27,-4305]],[[27,-4239],[27,-4261]],[[-83,-4371],[-105,-4371]],[[-83,-4217],[-105,-4217]],[[-105,-4239],[-127,-4239]],[[-17,-4261],[-17,-4283]],[[-127,-4371],[-149,-4371]],[[-193,-4305],[-193,-4327]],[[-127,-4283],[-149,-4283]],[[-127,-4371],[-127,-4393]],[[27,-4349],[5,-4349]],[[-17,-4217],[-17,-4239]],[[-105,-4327],[-105,-4349]],[[-149,-4217],[-171,-4217]],[[27,-4327],[27,-4349]],[[-83,-4283],[-105,-4283]],[[-39,-4327],[-39,-4349]],[[-149,-4195],[-171,-4195]],[[-149,-4239],[-171,-4239]],[[-39,-4393],[-61,-4393]],[[-149,-4217],[-149,-4239]],[[-127,-4349],[-127,-4371]],[[-61,-4349],[-61,-4371]],[[-83,-4415],[-105,-4415]],[[-127,-4195],[-127,-4217]],[[-39,-4371],[-39,-4393]],[[-61,-4349],[-83,-4349]],[[27,-4217],[27,-4239]],[[-149,-4239],[-149,-4261]],[[-39,-4239],[-39,-4261]],[[-215,-4283],[-215,-4305]],[[5,-4349],[5,-4371]],[[-39,-4195],[-61,-4195]],[[-149,-4283],[-171,-4283]],[[-61,-4173],[-61,-4195]],[[-39,-4305],[-61,-4305]],[[-17,-4327],[-17,-4349]],[[-17,-4393],[-39,-4393]],[[5,-4327],[5,-4349]],[[-127,-4305],[-149,-4305]],[[-105,-4393],[-105,-4415]],[[27,-4305],[5,-4305]],[[5,-4239],[-17,-4239]],[[-61,-4327],[-61,-4349]],[[-17,-4283],[-39,-4283]],[[-171,-4239],[-171,-4261]],[[-127,-4327],[-127,-4349]],[[5,-4327],[-17,-4327]],[[49,-4261],[27,-4261]],[[-17,-4371],[-17,-4393]],[[-193,-4239],[-193,-4261]],[[27,-4305],[27,-4327]],[[-17,-4349],[-39,-4349]],[[-83,-4393],[-83,-4415]],[[5,-4305],[5,-4327]],[[5,-4283],[5,-4305]],[[-149,-4371],[-171,-4371]],[[-193,-4327],[-193,-4349]],[[-149,-4173],[-149,-4195]],[[-105,-4349],[-127,-4349]],[[-61,-4261],[-61,-4283]],[[-39,-4327],[-61,-4327]],[[5,-4195],[5,-4217]],[[5,-4217],[5,-4239]],[[-105,-4173],[-127,-4173]],[[-83,-4261],[-105,-4261]],[[27,-4261],[5,-4261]],[[49,-4261],[49,-4283]],[[-39,-4261],[-61,-4261]],[[-105,-4393],[-127,-4393]],[[5,-4283],[-17,-4283]],[[-83,-4195],[-105,-4195]],[[27,-4327],[5,-4327]],[[5,-4261],[-17,-4261]],[[5,-4349],[-17,-4349]],[[-83,-4173],[-105,-4173]],[[-61,-4415],[-83,-4415]],[[-61,-4283],[-83,-4283]],[[49,-4283],[49,-4305]],[[-127,-4393],[-149,-4393]],[[-171,-4195],[-171,-4217]],[[-215,-4261],[-215,-4283]],[[-193,-4305],[-215,-4305]],[[-39,-4371],[-61,-4371]],[[27,-4239],[5,-4239]],[[-61,-4239],[-61,-4261]],[[-149,-4261],[-171,-4261]]],"pieces":[[-83,-4415,13,13,"rot"],[-61,-4415,10,12,"cul"],[-149,-4393,13,10,"cul"],[-127,-4393,10,11,"halle"],[-83,-4393,10,12,"cul"],[-61,-4393,13,11,"cul"],[-17,-4393,13,11,"halle"],[-171,-4371,13,10,"cul"],[-105,-4371,10,11,"cul"],[-39,-4371,11,11,"halle"],[-193,-4349,13,10,"cul"],[-127,-4349,15,15,"halle"],[-83,-4349,13,11,"cul"],[-61,-4349,15,15,"halle"],[-17,-4349,15,15,"halle"],[5,-4349,15,15,"halle"],[-193,-4327,15,15,"up"],[-149,-4327,11,11,"halle"],[-127,-4327,15,15,"halle"],[-61,-4327,15,15,"halle"],[5,-4327,15,15,"halle"],[-171,-4305,10,9,"cul"],[-149,-4305,11,11,"rot"],[-39,-4305,10,10,"cul"],[-17,-4305,10,12,"cul"],[49,-4305,10,11,"cul"],[-149,-4283,15,15,"halle"],[-127,-4283,13,11,"cul"],[-39,-4283,10,10,"cul"],[-17,-4283,15,15,"halle"],[27,-4283,12,11,"halle"],[-215,-4261,10,11,"cul"],[-127,-4261,13,10,"cul"],[-105,-4261,16,13,"repos"],[-83,-4261,10,10,"cul"],[27,-4261,15,15,"halle"],[49,-4261,12,11,"halle"],[-193,-4239,11,11,"halle"],[-149,-4239,15,15,"halle"],[-83,-4239,14,14,"rot"],[-61,-4239,15,15,"halle"],[-39,-4239,12,11,"halle"],[-17,-4239,15,15,"halle"],[5,-4239,13,11,"halle"],[-193,-4217,10,10,"cul"],[-171,-4217,12,11,"halle"],[-127,-4217,15,15,"halle"],[-105,-4217,13,11,"halle"],[-83,-4217,10,11,"cul"],[-39,-4217,10,11,"halle"],[-17,-4217,15,15,"halle"],[27,-4217,10,10,"cul"],[-105,-4195,10,10,"cul"],[-61,-4195,12,11,"halle"],[-39,-4195,10,11,"cul"],[5,-4195,10,11,"cul"],[-149,-4173,10,10,"cul"],[-127,-4173,10,12,"cul"],[-105,-4173,15,15,"down"],[-83,-4173,10,11,"cul"],[-83,-4151,11,11,"rot"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-105,-4173,46],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-105,-4261,46],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 12","point":[-193,-4327,46],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-11","distance":594,"stairs":[]},{"name":"Tour · niveau 12","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":12,"height":4.6,"h":50.6,"prev":"tour-11","next":"tour-13","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-193,-4327,50.6],[-171,-4327,50.6],[-171,-4305,50.6],[-171,-4283,50.6],[-193,-4283,50.6],[-193,-4261,50.6],[-193,-4239,50.6],[-171,-4239,50.6],[-171,-4217,50.6],[-171,-4195,50.6],[-149,-4195,50.6],[-149,-4217,50.6],[-127,-4217,50.6],[-105,-4217,50.6],[-83,-4217,50.6],[-83,-4239,50.6],[-61,-4239,50.6],[-39,-4239,50.6],[-39,-4261,50.6],[-17,-4261,50.6],[-17,-4283,50.6],[5,-4283,50.6],[27,-4283,50.6],[27,-4305,50.6],[27,-4327,50.6],[5,-4327,50.6],[-17,-4327,50.6],[-39,-4327,50.6],[-61,-4327,50.6],[-83,-4327,50.6],[-83,-4349,50.6],[-61,-4349,50.6],[-39,-4349,50.6],[-39,-4371,50.6],[-17,-4371,50.6]],"annexes":[[[-17,-4173],[-39,-4173]],[[-193,-4305],[-215,-4305]],[[5,-4239],[-17,-4239]],[[-17,-4393],[-39,-4393]],[[27,-4239],[5,-4239]],[[-171,-4261],[-193,-4261]],[[-105,-4393],[-127,-4393]],[[-127,-4305],[-149,-4305]],[[-61,-4173],[-83,-4173]],[[-127,-4327],[-149,-4327]],[[-39,-4371],[-61,-4371]],[[-127,-4261],[-149,-4261]],[[27,-4305],[5,-4305]],[[-193,-4261],[-215,-4261]],[[-127,-4349],[-149,-4349]],[[49,-4283],[27,-4283]],[[-193,-4283],[-215,-4283]],[[-127,-4195],[-149,-4195]],[[-149,-4305],[-171,-4305]],[[-61,-4415],[-83,-4415]],[[-149,-4371],[-171,-4371]],[[-83,-4195],[-105,-4195]],[[-83,-4173],[-105,-4173]],[[-39,-4195],[-61,-4195]],[[-83,-4371],[-83,-4393]],[[-17,-4283],[-17,-4305]],[[-105,-4349],[-127,-4349]],[[-149,-4239],[-149,-4261]],[[-171,-4305],[-193,-4305]],[[-127,-4371],[-149,-4371]],[[-171,-4349],[-193,-4349]],[[5,-4195],[-17,-4195]],[[-105,-4173],[-127,-4173]],[[-149,-4349],[-171,-4349]],[[27,-4217],[5,-4217]],[[-105,-4393],[-105,-4415]],[[-17,-4305],[-39,-4305]],[[-61,-4195],[-61,-4217]],[[-83,-4239],[-105,-4239]],[[-61,-4173],[-61,-4195]],[[-39,-4173],[-39,-4195]],[[-105,-4151],[-105,-4173]],[[-127,-4239],[-149,-4239]],[[5,-4261],[-17,-4261]],[[-17,-4217],[-39,-4217]],[[5,-4371],[-17,-4371]],[[-61,-4393],[-61,-4415]],[[-39,-4283],[-39,-4305]],[[-127,-4217],[-127,-4239]],[[-105,-4195],[-105,-4217]],[[-17,-4239],[-17,-4261]],[[-127,-4173],[-127,-4195]],[[-171,-4217],[-193,-4217]],[[-83,-4349],[-105,-4349]],[[-39,-4217],[-61,-4217]],[[-127,-4173],[-149,-4173]],[[-127,-4349],[-127,-4371]],[[-105,-4371],[-105,-4393]],[[-149,-4371],[-149,-4393]],[[5,-4217],[5,-4239]],[[-127,-4393],[-149,-4393]],[[5,-4283],[5,-4305]],[[-61,-4151],[-83,-4151]],[[-149,-4283],[-149,-4305]],[[-105,-4327],[-127,-4327]],[[-61,-4393],[-83,-4393]],[[-17,-4173],[-17,-4195]],[[-105,-4371],[-127,-4371]],[[49,-4305],[27,-4305]],[[-17,-4349],[-39,-4349]],[[-127,-4283],[-127,-4305]],[[27,-4261],[27,-4283]],[[-83,-4393],[-105,-4393]],[[-127,-4327],[-127,-4349]],[[5,-4349],[-17,-4349]],[[49,-4261],[27,-4261]],[[-39,-4371],[-39,-4393]],[[27,-4349],[5,-4349]],[[-83,-4151],[-105,-4151]],[[-83,-4151],[-83,-4173]]],"pieces":[[-105,-4415,13,11,"cul"],[-83,-4415,13,9,"cul"],[-105,-4393,15,15,"halle"],[-83,-4393,12,11,"halle"],[-17,-4393,13,10,"cul"],[-171,-4371,13,11,"cul"],[-83,-4371,10,12,"cul"],[-61,-4371,10,10,"cul"],[-39,-4371,15,15,"halle"],[-17,-4371,15,15,"up"],[5,-4371,10,10,"cul"],[-193,-4349,10,12,"cul"],[-127,-4349,15,15,"halle"],[27,-4349,10,12,"cul"],[-193,-4327,15,15,"down"],[-149,-4327,10,9,"cul"],[-105,-4327,10,10,"cul"],[-39,-4327,11,11,"halle"],[-215,-4305,13,11,"cul"],[-193,-4305,13,11,"halle"],[-171,-4305,15,15,"halle"],[-149,-4305,15,15,"halle"],[27,-4305,15,15,"halle"],[49,-4305,13,11,"cul"],[-215,-4283,13,10,"cul"],[-149,-4283,10,9,"cul"],[-127,-4283,13,11,"cul"],[-39,-4283,10,10,"cul"],[-17,-4283,15,15,"halle"],[27,-4283,15,15,"halle"],[49,-4283,13,11,"cul"],[-215,-4261,13,9,"cul"],[-193,-4261,15,15,"halle"],[-171,-4261,10,11,"cul"],[-127,-4261,13,10,"cul"],[-17,-4261,15,15,"halle"],[5,-4261,10,10,"cul"],[27,-4261,13,13,"rot"],[49,-4261,10,11,"cul"],[-105,-4239,13,10,"cul"],[-61,-4239,13,11,"halle"],[-39,-4239,16,13,"repos"],[27,-4239,10,10,"cul"],[-193,-4217,10,11,"cul"],[-83,-4217,13,13,"rot"],[-17,-4217,10,9,"cul"],[27,-4217,10,11,"cul"],[-83,-4195,13,10,"cul"],[-39,-4195,10,11,"halle"],[5,-4195,10,10,"cul"],[-149,-4173,10,9,"cul"],[-61,-4151,10,11,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-193,-4327,50.6],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-39,-4239,50.6],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 13","point":[-17,-4371,50.6],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-12","distance":748,"stairs":[]},{"name":"Tour · niveau 13","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":13,"height":4.6,"h":55.2,"prev":"tour-12","next":"tour-14","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[-17,-4371,55.2],[-39,-4371,55.2],[-61,-4371,55.2],[-61,-4349,55.2],[-61,-4327,55.2],[-39,-4327,55.2],[-39,-4305,55.2],[-39,-4283,55.2],[-17,-4283,55.2],[-17,-4261,55.2],[5,-4261,55.2],[5,-4239,55.2],[5,-4217,55.2],[5,-4195,55.2]],"annexes":[[[27,-4261],[5,-4261]],[[5,-4305],[-17,-4305]],[[-127,-4261],[-149,-4261]],[[-17,-4261],[-39,-4261]],[[-83,-4305],[-105,-4305]],[[-39,-4283],[-61,-4283]],[[-61,-4195],[-83,-4195]],[[5,-4195],[-17,-4195]],[[-105,-4239],[-127,-4239]],[[-105,-4283],[-127,-4283]],[[-171,-4349],[-193,-4349]],[[-193,-4261],[-215,-4261]],[[-127,-4195],[-149,-4195]],[[-17,-4327],[-39,-4327]],[[-61,-4283],[-83,-4283]],[[-83,-4217],[-105,-4217]],[[-61,-4349],[-83,-4349]],[[5,-4239],[-17,-4239]],[[-61,-4327],[-83,-4327]],[[-83,-4195],[-105,-4195]],[[-83,-4327],[-105,-4327]],[[-149,-4239],[-171,-4239]],[[-127,-4393],[-149,-4393]],[[-105,-4261],[-127,-4261]],[[-17,-4305],[-39,-4305]],[[-105,-4349],[-127,-4349]],[[-61,-4239],[-83,-4239]],[[-61,-4217],[-83,-4217]],[[-83,-4415],[-105,-4415]],[[-39,-4349],[-61,-4349]],[[27,-4283],[5,-4283]],[[-83,-4195],[-83,-4217]],[[-105,-4239],[-105,-4261]],[[-105,-4305],[-127,-4305]],[[-61,-4173],[-61,-4195]],[[-171,-4217],[-193,-4217]],[[49,-4305],[27,-4305]],[[-105,-4393],[-127,-4393]],[[-83,-4173],[-83,-4195]],[[-171,-4195],[-171,-4217]],[[-127,-4371],[-149,-4371]],[[-105,-4151],[-105,-4173]],[[49,-4261],[27,-4261]],[[-61,-4261],[-83,-4261]],[[-83,-4261],[-83,-4283]],[[-171,-4239],[-171,-4261]],[[-83,-4349],[-105,-4349]],[[-39,-4371],[-39,-4393]],[[-127,-4305],[-149,-4305]],[[-61,-4371],[-61,-4393]],[[5,-4261],[5,-4283]],[[-127,-4173],[-127,-4195]],[[-83,-4173],[-105,-4173]],[[-83,-4151],[-105,-4151]],[[-39,-4173],[-61,-4173]],[[-83,-4371],[-105,-4371]],[[-171,-4327],[-171,-4349]],[[5,-4327],[-17,-4327]],[[-149,-4305],[-171,-4305]],[[-61,-4393],[-83,-4393]],[[-127,-4195],[-127,-4217]],[[-215,-4261],[-215,-4283]],[[27,-4239],[5,-4239]],[[-83,-4217],[-83,-4239]],[[-105,-4283],[-105,-4305]],[[-83,-4283],[-105,-4283]],[[-61,-4151],[-61,-4173]],[[-105,-4195],[-127,-4195]],[[27,-4305],[27,-4327]],[[-149,-4283],[-149,-4305]],[[-171,-4349],[-171,-4371]],[[-61,-4239],[-61,-4261]],[[27,-4283],[27,-4305]],[[-171,-4283],[-193,-4283]],[[-193,-4261],[-193,-4283]],[[27,-4349],[5,-4349]],[[-61,-4415],[-83,-4415]],[[-83,-4393],[-105,-4393]],[[-83,-4371],[-83,-4393]],[[-171,-4261],[-193,-4261]],[[-17,-4393],[-39,-4393]],[[-105,-4371],[-127,-4371]],[[27,-4305],[5,-4305]],[[-39,-4217],[-39,-4239]],[[-193,-4283],[-193,-4305]],[[-61,-4305],[-83,-4305]],[[-39,-4239],[-39,-4261]],[[-61,-4261],[-61,-4283]],[[5,-4371],[-17,-4371]],[[-127,-4239],[-149,-4239]],[[-127,-4305],[-127,-4327]],[[-39,-4195],[-61,-4195]],[[-193,-4217],[-193,-4239]],[[-61,-4393],[-61,-4415]],[[-193,-4305],[-215,-4305]],[[-193,-4305],[-193,-4327]],[[-17,-4173],[-17,-4195]],[[-17,-4195],[-39,-4195]],[[-127,-4173],[-149,-4173]],[[27,-4217],[5,-4217]],[[-83,-4239],[-105,-4239]],[[-149,-4371],[-171,-4371]],[[-171,-4239],[-193,-4239]],[[-193,-4327],[-193,-4349]],[[49,-4283],[27,-4283]],[[5,-4349],[5,-4371]],[[-127,-4283],[-149,-4283]],[[-127,-4327],[-149,-4327]]],"pieces":[[-105,-4415,10,11,"cul"],[-149,-4393,13,11,"cul"],[-127,-4393,13,11,"halle"],[-83,-4393,12,11,"halle"],[-17,-4393,10,10,"cul"],[-105,-4371,12,11,"halle"],[-17,-4371,15,15,"down"],[-127,-4349,10,11,"cul"],[-61,-4349,17,17,"halle"],[-39,-4349,13,10,"cul"],[5,-4349,12,12,"rot"],[27,-4349,10,10,"cul"],[-193,-4327,10,10,"rot"],[-171,-4327,10,10,"cul"],[-149,-4327,13,10,"cul"],[-105,-4327,10,11,"cul"],[5,-4327,10,10,"cul"],[27,-4327,13,11,"cul"],[-215,-4305,10,10,"cul"],[-171,-4305,13,10,"cul"],[-61,-4305,10,12,"cul"],[5,-4305,12,12,"rot"],[27,-4305,17,17,"halle"],[49,-4305,13,10,"cul"],[-215,-4283,13,12,"cul"],[-171,-4283,10,11,"cul"],[-127,-4283,13,11,"halle"],[-83,-4283,11,11,"rot"],[-39,-4283,16,13,"repos"],[27,-4283,10,11,"halle"],[49,-4283,10,10,"cul"],[-149,-4261,10,10,"cul"],[-83,-4261,14,14,"rot"],[-61,-4261,10,10,"rot"],[-17,-4261,17,17,"halle"],[5,-4261,17,17,"halle"],[27,-4261,11,11,"rot"],[49,-4261,10,11,"cul"],[-171,-4239,14,11,"halle"],[-61,-4239,14,14,"rot"],[-39,-4239,11,11,"rot"],[-17,-4239,10,9,"cul"],[5,-4239,17,17,"halle"],[27,-4239,10,9,"cul"],[-127,-4217,10,11,"cul"],[-105,-4217,10,11,"cul"],[-83,-4217,17,17,"halle"],[-61,-4217,13,10,"cul"],[-39,-4217,10,11,"cul"],[27,-4217,10,10,"cul"],[-171,-4195,10,12,"cul"],[-149,-4195,10,11,"cul"],[-127,-4195,17,17,"halle"],[-83,-4195,17,17,"halle"],[-17,-4195,10,11,"halle"],[5,-4195,15,15,"up"],[-149,-4173,13,11,"cul"],[-83,-4173,12,12,"rot"],[-39,-4173,10,11,"cul"],[-17,-4173,13,10,"cul"],[-83,-4151,10,11,"cul"],[-61,-4151,10,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-17,-4371,55.2],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-39,-4283,55.2],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 14","point":[5,-4195,55.2],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-13","distance":286,"stairs":[]},{"name":"Tour · niveau 14","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":14,"height":4.6,"h":59.8,"prev":"tour-13","next":"tour-15","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[5,-4195,59.8],[5,-4217,59.8],[-17,-4217,59.8],[-17,-4195,59.8],[-39,-4195,59.8],[-61,-4195,59.8],[-83,-4195,59.8],[-105,-4195,59.8],[-105,-4217,59.8],[-127,-4217,59.8],[-149,-4217,59.8],[-171,-4217,59.8],[-193,-4217,59.8],[-193,-4239,59.8]],"annexes":[[[-39,-4217],[-61,-4217]],[[-39,-4239],[-39,-4261]],[[5,-4371],[-17,-4371]],[[-149,-4261],[-149,-4283]],[[-61,-4349],[-83,-4349]],[[-61,-4173],[-83,-4173]],[[-61,-4151],[-83,-4151]],[[-61,-4327],[-83,-4327]],[[-83,-4349],[-105,-4349]],[[-105,-4261],[-105,-4283]],[[-83,-4371],[-105,-4371]],[[-83,-4327],[-105,-4327]],[[-39,-4261],[-39,-4283]],[[-61,-4305],[-83,-4305]],[[-17,-4327],[-17,-4349]],[[-171,-4195],[-171,-4217]],[[-149,-4239],[-149,-4261]],[[-17,-4283],[-17,-4305]],[[-39,-4393],[-61,-4393]],[[5,-4349],[5,-4371]],[[-17,-4393],[-39,-4393]],[[-39,-4239],[-61,-4239]],[[-127,-4305],[-149,-4305]],[[-17,-4305],[-39,-4305]],[[-105,-4349],[-105,-4371]],[[-83,-4283],[-83,-4305]],[[-61,-4305],[-61,-4327]],[[-149,-4195],[-149,-4217]],[[-17,-4327],[-39,-4327]],[[-17,-4173],[-39,-4173]],[[-149,-4283],[-149,-4305]],[[-61,-4393],[-83,-4393]],[[-61,-4261],[-83,-4261]],[[-105,-4173],[-105,-4195]],[[-39,-4261],[-61,-4261]],[[-105,-4239],[-105,-4261]],[[-171,-4327],[-193,-4327]],[[-105,-4239],[-127,-4239]],[[-83,-4239],[-83,-4261]],[[-127,-4371],[-127,-4393]],[[-39,-4371],[-61,-4371]],[[-83,-4239],[-105,-4239]],[[27,-4217],[27,-4239]],[[-17,-4239],[-39,-4239]],[[-61,-4371],[-83,-4371]],[[-39,-4305],[-39,-4327]],[[5,-4349],[-17,-4349]],[[-39,-4327],[-39,-4349]],[[-61,-4151],[-61,-4173]],[[-149,-4371],[-171,-4371]],[[-105,-4305],[-105,-4327]],[[-127,-4195],[-127,-4217]],[[-83,-4393],[-105,-4393]],[[-39,-4349],[-61,-4349]],[[-127,-4283],[-127,-4305]],[[-127,-4371],[-149,-4371]],[[-17,-4173],[-17,-4195]],[[-105,-4173],[-127,-4173]],[[-127,-4327],[-149,-4327]],[[-61,-4283],[-61,-4305]],[[-171,-4217],[-171,-4239]],[[-127,-4349],[-149,-4349]],[[-83,-4217],[-105,-4217]],[[-105,-4283],[-105,-4305]],[[5,-4239],[-17,-4239]],[[-61,-4327],[-61,-4349]],[[-105,-4305],[-127,-4305]],[[-83,-4151],[-105,-4151]],[[-61,-4217],[-61,-4239]],[[-105,-4349],[-127,-4349]],[[-171,-4327],[-171,-4349]],[[-83,-4195],[-83,-4217]],[[-149,-4371],[-149,-4393]],[[-127,-4217],[-127,-4239]],[[-39,-4173],[-61,-4173]],[[-105,-4371],[-127,-4371]],[[-127,-4239],[-127,-4261]],[[-17,-4239],[-17,-4261]],[[-149,-4173],[-149,-4195]],[[27,-4217],[5,-4217]],[[-149,-4305],[-149,-4327]],[[-105,-4393],[-127,-4393]],[[-149,-4327],[-149,-4349]],[[-83,-4415],[-105,-4415]],[[-105,-4327],[-127,-4327]],[[-83,-4327],[-83,-4349]],[[-127,-4305],[-127,-4327]],[[-149,-4327],[-171,-4327]],[[5,-4327],[5,-4349]],[[-193,-4327],[-193,-4349]],[[5,-4327],[-17,-4327]],[[-39,-4327],[-61,-4327]],[[-39,-4371],[-39,-4393]],[[-83,-4151],[-83,-4173]],[[-61,-4283],[-83,-4283]],[[27,-4349],[5,-4349]],[[-61,-4415],[-83,-4415]],[[5,-4217],[5,-4239]],[[-61,-4393],[-61,-4415]],[[27,-4327],[27,-4349]],[[-39,-4305],[-61,-4305]],[[-105,-4261],[-127,-4261]],[[27,-4327],[5,-4327]],[[-149,-4349],[-171,-4349]]],"pieces":[[-105,-4415,10,12,"cul"],[-149,-4393,13,11,"cul"],[-83,-4393,11,11,"halle"],[-61,-4393,11,11,"rot"],[-39,-4393,13,11,"halle"],[-17,-4393,13,11,"cul"],[-171,-4371,10,11,"cul"],[-17,-4371,10,9,"cul"],[5,-4371,14,14,"rot"],[-193,-4349,13,10,"cul"],[-149,-4349,11,11,"rot"],[-127,-4349,10,11,"halle"],[-105,-4349,15,15,"halle"],[-83,-4349,15,15,"halle"],[-61,-4349,15,15,"halle"],[5,-4349,15,15,"halle"],[-193,-4327,13,13,"rot"],[-149,-4327,15,15,"halle"],[-61,-4327,15,15,"halle"],[-39,-4327,15,15,"halle"],[-17,-4327,15,15,"halle"],[5,-4327,13,11,"halle"],[27,-4327,12,12,"rot"],[-149,-4305,15,15,"halle"],[-127,-4305,15,15,"halle"],[-61,-4305,15,15,"halle"],[-17,-4305,12,11,"halle"],[-149,-4283,10,11,"halle"],[-127,-4283,13,11,"cul"],[-61,-4283,13,11,"halle"],[-39,-4283,10,12,"cul"],[-17,-4283,10,11,"cul"],[-105,-4261,13,11,"halle"],[-17,-4261,10,11,"cul"],[-193,-4239,15,15,"up"],[-171,-4239,10,10,"cul"],[-149,-4239,10,9,"cul"],[-61,-4239,12,11,"halle"],[-17,-4239,15,15,"halle"],[27,-4239,10,12,"cul"],[-171,-4217,15,15,"halle"],[-149,-4217,15,15,"halle"],[-127,-4217,15,15,"halle"],[-39,-4217,10,11,"cul"],[-17,-4217,13,13,"rot"],[5,-4217,15,15,"halle"],[-171,-4195,13,9,"cul"],[-149,-4195,11,11,"rot"],[-127,-4195,13,11,"cul"],[-105,-4195,16,13,"repos"],[5,-4195,15,15,"down"],[-149,-4173,13,9,"cul"],[-127,-4173,13,11,"cul"],[-105,-4173,10,10,"rot"],[-61,-4173,12,11,"halle"],[-105,-4151,10,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[5,-4195,59.8],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-105,-4195,59.8],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 15","point":[-193,-4239,59.8],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-14","distance":286,"stairs":[]},{"name":"Tour · niveau 15","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":15,"height":4.6,"h":64.4,"prev":"tour-14","next":"tour-16","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-193,-4239,64.4],[-193,-4261,64.4],[-215,-4261,64.4],[-215,-4283,64.4],[-215,-4305,64.4],[-193,-4305,64.4],[-171,-4305,64.4],[-171,-4283,64.4],[-149,-4283,64.4],[-127,-4283,64.4],[-127,-4305,64.4],[-105,-4305,64.4],[-105,-4327,64.4],[-83,-4327,64.4],[-83,-4305,64.4],[-83,-4283,64.4],[-61,-4283,64.4],[-39,-4283,64.4],[-17,-4283,64.4],[5,-4283,64.4],[5,-4305,64.4],[5,-4327,64.4],[-17,-4327,64.4],[-17,-4349,64.4],[-39,-4349,64.4],[-61,-4349,64.4],[-83,-4349,64.4],[-83,-4371,64.4],[-61,-4371,64.4],[-61,-4393,64.4],[-83,-4393,64.4]],"annexes":[[[-61,-4283],[-61,-4305]],[[5,-4239],[5,-4261]],[[-39,-4173],[-39,-4195]],[[-105,-4371],[-105,-4393]],[[-17,-4283],[-17,-4305]],[[-127,-4195],[-127,-4217]],[[-83,-4151],[-83,-4173]],[[-39,-4371],[-39,-4393]],[[-105,-4195],[-105,-4217]],[[-83,-4217],[-83,-4239]],[[-61,-4239],[-61,-4261]],[[-171,-4217],[-171,-4239]],[[-127,-4173],[-127,-4195]],[[-61,-4195],[-61,-4217]],[[-83,-4261],[-83,-4283]],[[-105,-4151],[-105,-4173]],[[-39,-4261],[-39,-4283]],[[-171,-4261],[-171,-4283]],[[-105,-4283],[-105,-4305]],[[-149,-4239],[-149,-4261]],[[-61,-4261],[-61,-4283]],[[-149,-4327],[-149,-4349]],[[-17,-4173],[-17,-4195]],[[-39,-4349],[-39,-4371]],[[-61,-4173],[-83,-4173]],[[-105,-4327],[-105,-4349]],[[-105,-4239],[-105,-4261]],[[-83,-4173],[-83,-4195]],[[-17,-4195],[-39,-4195]],[[-105,-4217],[-105,-4239]],[[-193,-4305],[-193,-4327]],[[-83,-4261],[-105,-4261]],[[-39,-4173],[-61,-4173]],[[-17,-4239],[-17,-4261]],[[-83,-4173],[-105,-4173]],[[49,-4261],[49,-4283]],[[27,-4305],[27,-4327]],[[-83,-4239],[-83,-4261]],[[-193,-4217],[-193,-4239]],[[-127,-4261],[-149,-4261]],[[-61,-4195],[-83,-4195]],[[-17,-4217],[-39,-4217]],[[-171,-4349],[-171,-4371]],[[-61,-4151],[-61,-4173]],[[-149,-4173],[-149,-4195]],[[-17,-4349],[-17,-4371]],[[-83,-4195],[-105,-4195]],[[-127,-4371],[-127,-4393]],[[-127,-4195],[-149,-4195]],[[5,-4349],[5,-4371]],[[-17,-4217],[-17,-4239]],[[-83,-4415],[-105,-4415]],[[-17,-4371],[-17,-4393]],[[27,-4305],[5,-4305]],[[-105,-4349],[-127,-4349]],[[27,-4261],[5,-4261]],[[-149,-4305],[-149,-4327]],[[-171,-4283],[-193,-4283]],[[-61,-4327],[-83,-4327]],[[-83,-4393],[-105,-4393]],[[27,-4283],[27,-4305]],[[-17,-4261],[-39,-4261]],[[5,-4195],[5,-4217]],[[-149,-4305],[-171,-4305]],[[-61,-4415],[-83,-4415]],[[49,-4261],[27,-4261]],[[5,-4261],[5,-4283]],[[5,-4371],[-17,-4371]],[[-149,-4349],[-171,-4349]],[[-171,-4239],[-171,-4261]],[[-171,-4195],[-171,-4217]],[[-149,-4261],[-171,-4261]],[[-17,-4371],[-39,-4371]],[[-149,-4327],[-171,-4327]],[[-171,-4327],[-193,-4327]],[[27,-4239],[27,-4261]],[[-127,-4349],[-127,-4371]],[[-149,-4239],[-171,-4239]],[[-105,-4393],[-105,-4415]],[[5,-4217],[5,-4239]],[[-127,-4393],[-149,-4393]],[[-149,-4349],[-149,-4371]],[[-127,-4371],[-149,-4371]],[[27,-4327],[27,-4349]],[[-193,-4327],[-193,-4349]],[[49,-4305],[27,-4305]],[[-39,-4283],[-39,-4305]],[[-105,-4173],[-127,-4173]],[[27,-4217],[5,-4217]],[[-149,-4217],[-149,-4239]]],"pieces":[[-83,-4415,10,11,"halle"],[-61,-4415,10,11,"cul"],[-149,-4393,13,10,"cul"],[-83,-4393,15,15,"up"],[-39,-4393,10,11,"cul"],[-17,-4393,10,9,"cul"],[-171,-4371,10,10,"cul"],[-149,-4371,11,11,"halle"],[-105,-4371,13,10,"cul"],[-39,-4371,12,11,"halle"],[-17,-4371,15,15,"halle"],[5,-4371,14,14,"rot"],[-193,-4349,10,10,"cul"],[-149,-4349,15,15,"halle"],[-127,-4349,11,11,"rot"],[-39,-4349,15,15,"halle"],[-17,-4349,15,15,"halle"],[5,-4349,10,12,"cul"],[27,-4349,13,12,"cul"],[-149,-4327,14,14,"rot"],[-83,-4327,11,11,"halle"],[-61,-4327,10,9,"cul"],[-17,-4327,10,10,"rot"],[27,-4327,13,11,"halle"],[-193,-4305,13,11,"halle"],[-149,-4305,13,11,"halle"],[-61,-4305,10,10,"cul"],[-39,-4305,10,10,"cul"],[-17,-4305,10,11,"cul"],[27,-4305,15,15,"halle"],[49,-4305,10,10,"cul"],[-193,-4283,13,11,"cul"],[-171,-4283,15,15,"halle"],[-105,-4283,13,10,"cul"],[-83,-4283,16,13,"repos"],[-61,-4283,15,15,"halle"],[-39,-4283,15,15,"halle"],[-17,-4283,15,15,"halle"],[27,-4283,10,9,"cul"],[49,-4283,13,11,"cul"],[-193,-4261,13,11,"halle"],[-149,-4261,11,11,"halle"],[-127,-4261,10,9,"cul"],[-83,-4261,11,11,"rot"],[-39,-4261,13,13,"rot"],[-193,-4239,15,15,"down"],[-61,-4239,13,9,"cul"],[5,-4239,13,13,"rot"],[27,-4239,10,11,"cul"],[-193,-4217,13,9,"cul"],[-171,-4217,13,13,"rot"],[-149,-4217,10,10,"cul"],[-127,-4217,10,11,"cul"],[-105,-4217,10,10,"rot"],[-83,-4217,10,10,"cul"],[-61,-4217,10,9,"cul"],[-39,-4217,13,9,"cul"],[5,-4217,13,13,"rot"],[27,-4217,10,11,"cul"],[-171,-4195,10,9,"cul"],[-61,-4195,14,11,"halle"],[5,-4195,10,10,"cul"],[-149,-4173,10,11,"cul"],[-83,-4173,15,15,"halle"],[-39,-4173,12,12,"rot"],[-17,-4173,13,9,"cul"],[-105,-4151,13,12,"cul"],[-83,-4151,10,10,"cul"],[-61,-4151,10,12,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-193,-4239,64.4],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-83,-4283,64.4],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 16","point":[-83,-4393,64.4],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-15","distance":660,"stairs":[]},{"name":"Tour · niveau 16","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":16,"height":4.6,"h":69,"prev":"tour-15","next":"tour-17","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[-83,-4393,69],[-83,-4371,69],[-83,-4349,69],[-61,-4349,69],[-61,-4327,69],[-61,-4305,69],[-61,-4283,69],[-61,-4261,69],[-61,-4239,69],[-61,-4217,69],[-39,-4217,69],[-17,-4217,69],[-17,-4195,69],[5,-4195,69],[5,-4217,69],[5,-4239,69],[27,-4239,69]],"annexes":[[[-83,-4283],[-83,-4305]],[[-61,-4173],[-61,-4195]],[[5,-4327],[5,-4349]],[[-17,-4371],[-17,-4393]],[[-171,-4349],[-171,-4371]],[[-127,-4173],[-127,-4195]],[[27,-4327],[27,-4349]],[[49,-4261],[49,-4283]],[[-149,-4349],[-149,-4371]],[[-149,-4261],[-149,-4283]],[[-83,-4305],[-83,-4327]],[[-83,-4393],[-83,-4415]],[[-105,-4305],[-105,-4327]],[[27,-4261],[27,-4283]],[[27,-4305],[27,-4327]],[[-83,-4217],[-83,-4239]],[[-83,-4195],[-83,-4217]],[[27,-4239],[27,-4261]],[[-127,-4283],[-127,-4305]],[[-171,-4261],[-171,-4283]],[[-39,-4305],[-39,-4327]],[[-193,-4283],[-193,-4305]],[[-61,-4151],[-61,-4173]],[[49,-4283],[49,-4305]],[[-17,-4261],[-17,-4283]],[[-149,-4195],[-149,-4217]],[[-17,-4283],[-17,-4305]],[[-61,-4393],[-61,-4415]],[[-39,-4261],[-39,-4283]],[[-149,-4283],[-149,-4305]],[[-83,-4261],[-83,-4283]],[[27,-4283],[5,-4283]],[[-17,-4239],[-17,-4261]],[[-171,-4239],[-171,-4261]],[[-83,-4151],[-105,-4151]],[[-127,-4239],[-127,-4261]],[[-149,-4261],[-171,-4261]],[[-171,-4283],[-193,-4283]],[[-193,-4283],[-215,-4283]],[[-171,-4327],[-171,-4349]],[[-105,-4283],[-127,-4283]],[[-83,-4393],[-105,-4393]],[[5,-4305],[-17,-4305]],[[-127,-4327],[-127,-4349]],[[-105,-4195],[-105,-4217]],[[-149,-4371],[-149,-4393]],[[-149,-4305],[-171,-4305]],[[-171,-4305],[-171,-4327]],[[-39,-4349],[-61,-4349]],[[-127,-4283],[-149,-4283]],[[-127,-4195],[-149,-4195]],[[-83,-4305],[-105,-4305]],[[5,-4239],[5,-4261]],[[-171,-4261],[-193,-4261]],[[-127,-4305],[-127,-4327]],[[-17,-4349],[-39,-4349]],[[-127,-4195],[-127,-4217]],[[-127,-4393],[-149,-4393]],[[-39,-4327],[-39,-4349]],[[-17,-4195],[-39,-4195]],[[-193,-4305],[-193,-4327]],[[-83,-4173],[-83,-4195]],[[-105,-4239],[-105,-4261]],[[-127,-4261],[-127,-4283]],[[-215,-4283],[-215,-4305]],[[-149,-4195],[-171,-4195]],[[-83,-4283],[-105,-4283]],[[-105,-4239],[-127,-4239]],[[-171,-4239],[-193,-4239]],[[-39,-4261],[-61,-4261]],[[-105,-4151],[-105,-4173]],[[-39,-4371],[-39,-4393]],[[-193,-4217],[-193,-4239]],[[-17,-4327],[-17,-4349]],[[-61,-4151],[-83,-4151]],[[-17,-4371],[-39,-4371]],[[-171,-4305],[-193,-4305]],[[5,-4283],[5,-4305]],[[27,-4217],[27,-4239]],[[-149,-4327],[-171,-4327]],[[49,-4283],[27,-4283]],[[-105,-4393],[-127,-4393]],[[-17,-4173],[-39,-4173]],[[-17,-4349],[-17,-4371]],[[-83,-4239],[-83,-4261]],[[-105,-4393],[-105,-4415]],[[-149,-4305],[-149,-4327]],[[27,-4305],[5,-4305]],[[-39,-4239],[-61,-4239]],[[-105,-4173],[-105,-4195]],[[-17,-4173],[-17,-4195]],[[-39,-4349],[-39,-4371]],[[-105,-4371],[-105,-4393]],[[-105,-4173],[-127,-4173]],[[-105,-4349],[-105,-4371]],[[-61,-4195],[-83,-4195]],[[-61,-4349],[-61,-4371]],[[-127,-4327],[-149,-4327]],[[-171,-4195],[-171,-4217]],[[-39,-4173],[-61,-4173]],[[-193,-4261],[-215,-4261]],[[5,-4349],[5,-4371]],[[-17,-4393],[-39,-4393]],[[-39,-4393],[-61,-4393]],[[-17,-4327],[-39,-4327]],[[-149,-4327],[-149,-4349]],[[27,-4349],[5,-4349]],[[-105,-4283],[-105,-4305]],[[-127,-4371],[-127,-4393]],[[-61,-4327],[-83,-4327]],[[49,-4305],[27,-4305]],[[-171,-4349],[-193,-4349]],[[-149,-4239],[-171,-4239]],[[-17,-4217],[-17,-4239]],[[-127,-4173],[-149,-4173]],[[-61,-4415],[-83,-4415]],[[-149,-4217],[-171,-4217]],[[-105,-4261],[-127,-4261]]],"pieces":[[-105,-4415,13,12,"cul"],[-127,-4393,12,12,"rot"],[-105,-4393,17,17,"halle"],[-83,-4393,15,15,"down"],[-61,-4393,10,11,"halle"],[-39,-4393,10,10,"rot"],[-17,-4393,11,11,"halle"],[-171,-4371,10,11,"cul"],[-127,-4371,10,12,"cul"],[-105,-4371,11,11,"rot"],[-83,-4371,13,11,"halle"],[-61,-4371,10,11,"cul"],[5,-4371,13,11,"cul"],[-193,-4349,10,10,"cul"],[-171,-4349,13,11,"halle"],[-127,-4349,10,10,"cul"],[-105,-4349,10,10,"cul"],[-83,-4349,13,13,"rot"],[-61,-4349,17,17,"halle"],[-39,-4349,17,17,"halle"],[-17,-4349,17,17,"halle"],[-193,-4327,10,10,"cul"],[-149,-4327,17,17,"halle"],[-105,-4327,10,10,"cul"],[-61,-4327,11,11,"rot"],[5,-4327,10,10,"cul"],[-215,-4305,10,12,"cul"],[-149,-4305,17,17,"halle"],[-105,-4305,12,12,"rot"],[-39,-4305,10,9,"cul"],[27,-4305,10,11,"halle"],[-149,-4283,17,17,"halle"],[-127,-4283,17,17,"halle"],[-83,-4283,13,11,"halle"],[-39,-4283,13,10,"cul"],[-215,-4261,10,11,"cul"],[-171,-4261,17,17,"halle"],[-39,-4261,12,11,"halle"],[5,-4261,10,10,"cul"],[49,-4261,10,10,"cul"],[-149,-4239,10,11,"cul"],[-61,-4239,16,13,"repos"],[-39,-4239,13,9,"cul"],[27,-4239,15,15,"up"],[-193,-4217,13,9,"cul"],[-127,-4217,10,11,"cul"],[-105,-4217,10,10,"cul"],[-83,-4217,13,13,"rot"],[-61,-4217,12,12,"rot"],[-17,-4217,17,17,"halle"],[5,-4217,13,11,"halle"],[27,-4217,10,10,"cul"],[-105,-4195,14,14,"rot"],[-83,-4195,12,11,"halle"],[-39,-4195,13,10,"cul"],[-17,-4195,17,17,"halle"],[-149,-4173,13,11,"cul"],[-127,-4173,11,11,"rot"],[-83,-4173,13,9,"cul"],[-61,-4173,12,11,"halle"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-83,-4393,69],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-61,-4239,69],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 17","point":[27,-4239,69],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-16","distance":352,"stairs":[]},{"name":"Tour · niveau 17","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":17,"height":4.6,"h":73.6,"prev":"tour-16","next":"tour-18","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.800000000000001,"spine":[[27,-4239,73.6],[27,-4261,73.6],[27,-4283,73.6],[5,-4283,73.6],[5,-4261,73.6],[5,-4239,73.6],[-17,-4239,73.6],[-39,-4239,73.6],[-61,-4239,73.6],[-61,-4217,73.6],[-83,-4217,73.6],[-105,-4217,73.6],[-127,-4217,73.6],[-149,-4217,73.6],[-149,-4195,73.6],[-149,-4173,73.6]],"annexes":[[[-171,-4239],[-171,-4261]],[[-17,-4393],[-39,-4393]],[[-83,-4239],[-105,-4239]],[[-83,-4327],[-105,-4327]],[[-39,-4393],[-61,-4393]],[[-149,-4283],[-149,-4305]],[[-215,-4261],[-215,-4283]],[[5,-4195],[-17,-4195]],[[-39,-4173],[-61,-4173]],[[-127,-4349],[-149,-4349]],[[-83,-4415],[-105,-4415]],[[-17,-4371],[-39,-4371]],[[-171,-4283],[-171,-4305]],[[5,-4327],[5,-4349]],[[-215,-4283],[-215,-4305]],[[-149,-4371],[-171,-4371]],[[-127,-4305],[-127,-4327]],[[-39,-4283],[-39,-4305]],[[-39,-4239],[-39,-4261]],[[-193,-4239],[-193,-4261]],[[-127,-4173],[-149,-4173]],[[49,-4261],[49,-4283]],[[-105,-4239],[-127,-4239]],[[-61,-4173],[-61,-4195]],[[-149,-4327],[-149,-4349]],[[-39,-4349],[-39,-4371]],[[-149,-4261],[-171,-4261]],[[-83,-4217],[-83,-4239]],[[-17,-4349],[-39,-4349]],[[-83,-4349],[-83,-4371]],[[-127,-4349],[-127,-4371]],[[49,-4305],[27,-4305]],[[5,-4195],[5,-4217]],[[-39,-4371],[-39,-4393]],[[5,-4283],[-17,-4283]],[[-171,-4327],[-193,-4327]],[[-193,-4283],[-215,-4283]],[[-105,-4173],[-127,-4173]],[[-17,-4173],[-39,-4173]],[[5,-4217],[5,-4239]],[[-83,-4349],[-105,-4349]],[[-149,-4217],[-149,-4239]],[[-39,-4173],[-39,-4195]],[[-39,-4217],[-61,-4217]],[[-149,-4327],[-171,-4327]],[[-39,-4305],[-39,-4327]],[[27,-4327],[5,-4327]],[[5,-4305],[-17,-4305]],[[27,-4283],[27,-4305]],[[-127,-4371],[-127,-4393]],[[-39,-4327],[-39,-4349]],[[-17,-4195],[-39,-4195]],[[-17,-4283],[-17,-4305]],[[-61,-4239],[-83,-4239]],[[-105,-4173],[-105,-4195]],[[-171,-4239],[-193,-4239]],[[-105,-4349],[-127,-4349]],[[-83,-4393],[-83,-4415]],[[-105,-4371],[-105,-4393]],[[-127,-4195],[-127,-4217]],[[-17,-4305],[-17,-4327]],[[-105,-4371],[-127,-4371]],[[5,-4283],[5,-4305]],[[-83,-4151],[-83,-4173]],[[-127,-4261],[-149,-4261]],[[-17,-4239],[-17,-4261]],[[-17,-4305],[-39,-4305]],[[5,-4217],[-17,-4217]],[[-171,-4349],[-193,-4349]],[[49,-4283],[49,-4305]],[[-193,-4261],[-193,-4283]],[[-149,-4305],[-149,-4327]],[[-105,-4327],[-105,-4349]],[[27,-4349],[5,-4349]],[[-61,-4327],[-61,-4349]],[[-61,-4371],[-83,-4371]],[[-83,-4151],[-105,-4151]],[[-83,-4371],[-83,-4393]],[[-149,-4349],[-149,-4371]],[[-61,-4371],[-61,-4393]],[[-83,-4195],[-83,-4217]],[[-61,-4349],[-83,-4349]],[[-171,-4283],[-193,-4283]],[[-171,-4349],[-171,-4371]],[[-149,-4283],[-171,-4283]],[[-83,-4173],[-83,-4195]],[[-61,-4349],[-61,-4371]],[[-149,-4195],[-171,-4195]],[[-127,-4305],[-149,-4305]],[[-127,-4283],[-127,-4305]],[[-127,-4239],[-149,-4239]],[[-61,-4327],[-83,-4327]],[[-171,-4217],[-171,-4239]],[[27,-4217],[27,-4239]],[[-149,-4239],[-171,-4239]],[[-193,-4305],[-193,-4327]],[[-61,-4393],[-61,-4415]],[[5,-4305],[5,-4327]],[[-127,-4393],[-149,-4393]],[[-61,-4151],[-83,-4151]],[[27,-4305],[5,-4305]],[[5,-4371],[-17,-4371]],[[-193,-4305],[-215,-4305]],[[-83,-4173],[-105,-4173]],[[-193,-4217],[-193,-4239]],[[-61,-4415],[-83,-4415]],[[-105,-4195],[-105,-4217]]],"pieces":[[-105,-4415,10,9,"cul"],[-61,-4415,13,11,"halle"],[-149,-4393,13,9,"cul"],[-127,-4393,11,11,"rot"],[-105,-4393,10,11,"cul"],[-17,-4393,10,11,"cul"],[-171,-4371,13,13,"rot"],[-127,-4371,13,11,"halle"],[-83,-4371,12,12,"rot"],[5,-4371,13,10,"cul"],[-193,-4349,13,9,"cul"],[-149,-4349,15,15,"halle"],[-127,-4349,15,15,"halle"],[-105,-4349,15,15,"halle"],[-83,-4349,15,15,"halle"],[-61,-4349,15,15,"halle"],[-17,-4349,10,10,"cul"],[27,-4349,13,9,"cul"],[-193,-4327,14,11,"halle"],[-171,-4327,12,11,"halle"],[-149,-4327,15,15,"halle"],[-127,-4327,10,10,"cul"],[-105,-4327,14,14,"rot"],[-83,-4327,12,12,"rot"],[-61,-4327,12,11,"halle"],[-39,-4327,12,11,"halle"],[-17,-4327,13,11,"cul"],[5,-4327,12,12,"rot"],[27,-4327,10,11,"cul"],[-215,-4305,10,10,"rot"],[-171,-4305,10,10,"cul"],[-149,-4305,15,15,"halle"],[-17,-4305,15,15,"halle"],[5,-4305,15,15,"halle"],[-127,-4283,10,11,"cul"],[-39,-4283,10,9,"cul"],[-17,-4283,11,11,"rot"],[5,-4283,15,15,"halle"],[-215,-4261,13,10,"cul"],[-149,-4261,11,11,"halle"],[-127,-4261,13,9,"cul"],[-39,-4261,10,12,"cul"],[-17,-4261,13,10,"cul"],[5,-4261,11,11,"halle"],[49,-4261,10,10,"cul"],[-171,-4239,15,15,"halle"],[-105,-4239,10,11,"halle"],[-61,-4239,16,13,"repos"],[-17,-4239,15,15,"halle"],[27,-4239,15,15,"down"],[-193,-4217,13,11,"cul"],[-171,-4217,13,9,"cul"],[-149,-4217,15,15,"halle"],[-127,-4217,11,11,"halle"],[-83,-4217,15,15,"halle"],[-61,-4217,15,15,"halle"],[-39,-4217,10,9,"cul"],[-17,-4217,13,11,"cul"],[27,-4217,10,12,"cul"],[-171,-4195,10,12,"cul"],[-127,-4195,10,9,"cul"],[-61,-4195,10,10,"cul"],[-149,-4173,15,15,"up"],[-17,-4173,10,10,"cul"],[-105,-4151,10,12,"cul"],[-61,-4151,10,11,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[27,-4239,73.6],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-61,-4239,73.6],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 18","point":[-149,-4173,73.6],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-17","distance":330,"stairs":[]},{"name":"Tour · niveau 18","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":18,"height":4.6,"h":78.2,"prev":"tour-17","next":"tour-19","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":4.7,"spine":[[-149,-4173,78.2],[-149,-4195,78.2],[-127,-4195,78.2],[-127,-4173,78.2],[-105,-4173,78.2],[-83,-4173,78.2],[-61,-4173,78.2],[-61,-4195,78.2],[-61,-4217,78.2],[-61,-4239,78.2],[-39,-4239,78.2],[-39,-4261,78.2],[-61,-4261,78.2],[-83,-4261,78.2],[-83,-4283,78.2],[-105,-4283,78.2],[-105,-4261,78.2],[-105,-4239,78.2],[-127,-4239,78.2],[-127,-4261,78.2],[-149,-4261,78.2],[-171,-4261,78.2],[-193,-4261,78.2],[-193,-4283,78.2],[-193,-4305,78.2],[-193,-4327,78.2],[-193,-4349,78.2],[-171,-4349,78.2],[-171,-4371,78.2]],"annexes":[[[-83,-4327],[-83,-4349]],[[-105,-4305],[-105,-4327]],[[27,-4217],[27,-4239]],[[-39,-4173],[-39,-4195]],[[-171,-4305],[-171,-4327]],[[5,-4195],[5,-4217]],[[-39,-4327],[-39,-4349]],[[49,-4283],[49,-4305]],[[-39,-4217],[-39,-4239]],[[-17,-4371],[-17,-4393]],[[5,-4327],[5,-4349]],[[-61,-4349],[-61,-4371]],[[-83,-4217],[-83,-4239]],[[-83,-4349],[-83,-4371]],[[5,-4349],[5,-4371]],[[5,-4239],[5,-4261]],[[-127,-4305],[-127,-4327]],[[-105,-4283],[-105,-4305]],[[27,-4239],[27,-4261]],[[5,-4305],[5,-4327]],[[-149,-4261],[-149,-4283]],[[-193,-4239],[-193,-4261]],[[-127,-4327],[-127,-4349]],[[-149,-4305],[-149,-4327]],[[-105,-4151],[-105,-4173]],[[-127,-4349],[-127,-4371]],[[-83,-4239],[-83,-4261]],[[-105,-4349],[-105,-4371]],[[-39,-4261],[-39,-4283]],[[-39,-4195],[-39,-4217]],[[-61,-4305],[-83,-4305]],[[-17,-4283],[-17,-4305]],[[-83,-4283],[-83,-4305]],[[-149,-4195],[-171,-4195]],[[-83,-4151],[-105,-4151]],[[27,-4239],[5,-4239]],[[-17,-4261],[-39,-4261]],[[-17,-4173],[-39,-4173]],[[-105,-4393],[-105,-4415]],[[-127,-4283],[-127,-4305]],[[-83,-4393],[-83,-4415]],[[49,-4261],[27,-4261]],[[5,-4371],[-17,-4371]],[[-105,-4327],[-105,-4349]],[[-215,-4261],[-215,-4283]],[[-83,-4327],[-105,-4327]],[[-39,-4283],[-61,-4283]],[[-17,-4305],[-39,-4305]],[[-17,-4305],[-17,-4327]],[[-149,-4371],[-149,-4393]],[[-105,-4217],[-105,-4239]],[[-127,-4327],[-149,-4327]],[[-127,-4371],[-127,-4393]],[[-39,-4371],[-39,-4393]],[[5,-4195],[-17,-4195]],[[-61,-4327],[-61,-4349]],[[-61,-4305],[-61,-4327]],[[-193,-4217],[-193,-4239]],[[27,-4217],[5,-4217]],[[27,-4261],[27,-4283]],[[-193,-4261],[-215,-4261]],[[-39,-4305],[-61,-4305]],[[-61,-4151],[-83,-4151]],[[-61,-4415],[-83,-4415]],[[-105,-4283],[-127,-4283]],[[-83,-4371],[-83,-4393]],[[-171,-4261],[-171,-4283]],[[-171,-4327],[-193,-4327]],[[27,-4283],[5,-4283]],[[-39,-4283],[-39,-4305]],[[27,-4305],[27,-4327]],[[-17,-4195],[-39,-4195]],[[-149,-4239],[-149,-4261]],[[27,-4327],[27,-4349]],[[-105,-4195],[-127,-4195]],[[-149,-4283],[-149,-4305]],[[-83,-4173],[-83,-4195]],[[-127,-4195],[-127,-4217]],[[-127,-4393],[-149,-4393]],[[-61,-4393],[-61,-4415]],[[-171,-4217],[-171,-4239]],[[5,-4239],[-17,-4239]],[[27,-4305],[5,-4305]],[[-105,-4371],[-105,-4393]],[[-171,-4239],[-171,-4261]],[[-83,-4415],[-105,-4415]],[[-39,-4305],[-39,-4327]],[[-39,-4349],[-39,-4371]],[[-17,-4393],[-39,-4393]],[[-215,-4283],[-215,-4305]],[[49,-4261],[49,-4283]],[[27,-4349],[5,-4349]],[[-61,-4327],[-83,-4327]],[[-171,-4305],[-193,-4305]],[[-193,-4305],[-215,-4305]],[[-105,-4327],[-127,-4327]]],"pieces":[[-83,-4415,10,11,"halle"],[-61,-4415,13,11,"halle"],[-61,-4393,10,11,"cul"],[-39,-4393,13,11,"halle"],[-171,-4371,15,15,"up"],[-149,-4371,10,12,"cul"],[-61,-4371,10,10,"cul"],[5,-4371,13,13,"rot"],[5,-4349,12,11,"halle"],[27,-4349,11,11,"halle"],[-127,-4327,15,15,"halle"],[-105,-4327,15,15,"halle"],[-61,-4327,11,11,"rot"],[-39,-4327,11,11,"rot"],[-17,-4327,10,12,"cul"],[27,-4327,13,11,"halle"],[-193,-4305,15,15,"halle"],[-61,-4305,12,11,"halle"],[-39,-4305,15,15,"halle"],[5,-4305,12,12,"rot"],[49,-4305,10,9,"cul"],[-193,-4283,11,11,"rot"],[-171,-4283,13,9,"cul"],[-105,-4283,15,15,"halle"],[-83,-4283,16,13,"repos"],[-61,-4283,10,9,"cul"],[-17,-4283,10,9,"cul"],[5,-4283,13,12,"cul"],[-193,-4261,15,15,"halle"],[-171,-4261,15,15,"halle"],[-149,-4261,15,15,"halle"],[-127,-4261,11,11,"halle"],[-39,-4261,15,15,"halle"],[-17,-4261,13,11,"cul"],[5,-4261,13,12,"cul"],[-193,-4239,13,13,"rot"],[-149,-4239,10,10,"cul"],[-61,-4239,11,11,"halle"],[-39,-4239,11,11,"halle"],[-17,-4239,10,11,"cul"],[5,-4239,13,11,"halle"],[-193,-4217,13,11,"cul"],[-171,-4217,10,12,"cul"],[-127,-4217,10,12,"cul"],[-105,-4217,13,11,"cul"],[-83,-4217,10,10,"cul"],[-61,-4217,11,11,"rot"],[27,-4217,13,11,"halle"],[-171,-4195,13,11,"cul"],[-127,-4195,15,15,"halle"],[-105,-4195,10,12,"cul"],[-83,-4195,10,12,"cul"],[-149,-4173,15,15,"down"],[-39,-4173,13,13,"rot"],[-17,-4173,13,12,"cul"],[-105,-4151,14,14,"rot"],[-61,-4151,13,10,"cul"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-149,-4173,78.2],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-83,-4283,78.2],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 19","point":[-171,-4371,78.2],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-18","distance":616,"stairs":[]},{"name":"Tour · niveau 19","kind":"tower","origin":"tour","view":"profondeurs3","plan":"tour","fit":[-83,-4283,28.2],"level":19,"height":4.6,"h":82.8,"prev":"tour-18","next":"tour-20","sources":[33,40,42,62],"dims":["C013","C014","C020"],"appui":"Le fût mesure environ 300 m de diamètre sur 100 m de haut. Le texte décrit des salles de repos en pierre et situe le terme du labyrinthe au 20ᵉ niveau intérieur.","dessin":"Je réserve une hauteur de 4,6 m, dalle comprise. Les couloirs, les chambres et le parcours de ce niveau sont entièrement proposés. L’escalier rejoint la même rotonde sur le plan au-dessus.","width":5.25,"spine":[[-171,-4371,82.8],[-149,-4371,82.8],[-127,-4371,82.8],[-127,-4349,82.8],[-127,-4327,82.8],[-105,-4327,82.8],[-83,-4327,82.8],[-83,-4305,82.8],[-61,-4305,82.8],[-61,-4283,82.8],[-39,-4283,82.8],[-39,-4261,82.8],[-39,-4239,82.8],[-17,-4239,82.8],[-17,-4217,82.8],[-39,-4217,82.8],[-39,-4195,82.8],[-61,-4195,82.8],[-83,-4195,82.8],[-83,-4173,82.8]],"annexes":[[[5,-4349],[-17,-4349]],[[-105,-4261],[-127,-4261]],[[-39,-4327],[-61,-4327]],[[-17,-4327],[-39,-4327]],[[-105,-4195],[-127,-4195]],[[5,-4327],[-17,-4327]],[[-83,-4415],[-105,-4415]],[[-61,-4261],[-83,-4261]],[[-105,-4217],[-127,-4217]],[[-61,-4349],[-83,-4349]],[[-149,-4195],[-171,-4195]],[[-61,-4371],[-83,-4371]],[[-171,-4239],[-193,-4239]],[[-105,-4305],[-127,-4305]],[[27,-4349],[5,-4349]],[[-17,-4261],[-39,-4261]],[[-127,-4393],[-149,-4393]],[[-61,-4327],[-83,-4327]],[[-105,-4393],[-127,-4393]],[[-17,-4393],[-39,-4393]],[[-83,-4173],[-105,-4173]],[[-127,-4261],[-149,-4261]],[[-17,-4173],[-39,-4173]],[[27,-4217],[5,-4217]],[[-105,-4173],[-127,-4173]],[[-17,-4195],[-39,-4195]],[[-17,-4305],[-39,-4305]],[[-127,-4305],[-149,-4305]],[[-39,-4393],[-61,-4393]],[[-83,-4371],[-105,-4371]],[[5,-4217],[-17,-4217]],[[-105,-4283],[-127,-4283]],[[-149,-4371],[-149,-4393]],[[-39,-4371],[-39,-4393]],[[-61,-4393],[-61,-4415]],[[-127,-4261],[-127,-4283]],[[-193,-4327],[-193,-4349]],[[27,-4239],[5,-4239]],[[-61,-4327],[-61,-4349]],[[-17,-4349],[-17,-4371]],[[-171,-4217],[-171,-4239]],[[-39,-4173],[-39,-4195]],[[-39,-4261],[-61,-4261]],[[5,-4371],[-17,-4371]],[[-127,-4239],[-149,-4239]],[[5,-4195],[5,-4217]],[[-105,-4371],[-127,-4371]],[[-127,-4217],[-127,-4239]],[[-127,-4349],[-149,-4349]],[[-61,-4393],[-83,-4393]],[[-83,-4151],[-105,-4151]],[[-61,-4151],[-61,-4173]],[[-17,-4283],[-17,-4305]],[[-105,-4239],[-127,-4239]],[[-17,-4349],[-39,-4349]],[[-83,-4305],[-105,-4305]],[[-105,-4349],[-105,-4371]],[[-83,-4393],[-105,-4393]],[[-83,-4261],[-83,-4283]],[[-17,-4327],[-17,-4349]],[[-149,-4305],[-149,-4327]],[[-105,-4393],[-105,-4415]],[[-39,-4305],[-39,-4327]],[[-149,-4349],[-171,-4349]],[[-83,-4151],[-83,-4173]],[[-83,-4283],[-105,-4283]],[[-61,-4217],[-83,-4217]],[[-61,-4195],[-61,-4217]],[[-127,-4327],[-149,-4327]],[[-127,-4195],[-149,-4195]],[[-149,-4195],[-149,-4217]],[[-149,-4239],[-149,-4261]],[[-83,-4239],[-105,-4239]],[[-61,-4151],[-83,-4151]],[[-171,-4217],[-193,-4217]],[[-127,-4217],[-149,-4217]],[[-149,-4217],[-171,-4217]],[[-171,-4327],[-193,-4327]],[[-105,-4371],[-105,-4393]],[[-127,-4173],[-149,-4173]],[[-39,-4239],[-61,-4239]],[[5,-4239],[-17,-4239]],[[-17,-4371],[-39,-4371]],[[-149,-4327],[-171,-4327]],[[-39,-4217],[-61,-4217]],[[-127,-4195],[-127,-4217]],[[-149,-4261],[-149,-4283]],[[27,-4327],[5,-4327]],[[-61,-4173],[-61,-4195]],[[27,-4327],[27,-4349]],[[-171,-4349],[-171,-4371]]],"pieces":[[-83,-4415,10,9,"cul"],[-61,-4415,10,12,"cul"],[-105,-4393,17,17,"halle"],[-61,-4393,13,13,"rot"],[-17,-4393,13,9,"cul"],[-171,-4371,15,15,"down"],[-105,-4371,17,17,"halle"],[-61,-4371,10,10,"cul"],[5,-4371,10,11,"cul"],[-193,-4349,13,12,"cul"],[-127,-4349,13,11,"halle"],[-105,-4349,10,12,"cul"],[-83,-4349,10,11,"cul"],[-39,-4349,10,11,"cul"],[-17,-4349,17,17,"halle"],[5,-4349,14,11,"halle"],[-105,-4327,10,11,"halle"],[-83,-4327,12,12,"rot"],[-61,-4327,12,12,"rot"],[-149,-4305,10,10,"rot"],[-83,-4305,12,11,"halle"],[-17,-4305,12,11,"halle"],[-149,-4283,13,11,"cul"],[-61,-4283,11,11,"rot"],[-39,-4283,16,13,"repos"],[-17,-4283,13,11,"cul"],[-149,-4261,17,17,"halle"],[-127,-4261,13,13,"rot"],[-105,-4261,13,12,"cul"],[-39,-4261,17,17,"halle"],[-17,-4261,10,11,"cul"],[-193,-4239,10,12,"cul"],[-127,-4239,12,11,"halle"],[-83,-4239,13,11,"cul"],[-61,-4239,13,10,"cul"],[-39,-4239,14,14,"rot"],[-17,-4239,17,17,"halle"],[27,-4239,10,11,"cul"],[-193,-4217,13,9,"cul"],[-149,-4217,17,17,"halle"],[-127,-4217,17,17,"halle"],[-105,-4217,13,10,"cul"],[-83,-4217,13,10,"cul"],[-39,-4217,17,17,"halle"],[27,-4217,13,11,"cul"],[-171,-4195,10,11,"cul"],[-105,-4195,10,12,"cul"],[-83,-4195,10,10,"rot"],[-61,-4195,17,17,"halle"],[-39,-4195,17,17,"halle"],[-17,-4195,13,10,"cul"],[5,-4195,13,12,"cul"],[-149,-4173,10,10,"cul"],[-83,-4173,15,15,"up"],[-17,-4173,13,9,"cul"],[-105,-4151,13,10,"cul"],[-61,-4151,14,14,"rot"]],"exits":["seuil-tour","tour"],"stations":[{"name":"Palier d’arrivée","point":[-171,-4371,82.8],"txt":"La rotonde partage son axe avec la montée du niveau précédent.","genre":"x"},{"name":"Repos","point":[-39,-4283,82.8],"txt":"Une salle de repos au milieu de ce parcours. Les dalles sont en pierre froide. Sa position et sa forme sont proposées.","genre":"x"},{"name":"Montée vers 20","point":[-83,-4173,82.8],"txt":"La rotonde d’escalier rejoint le palier du niveau supérieur.","genre":"x"}],"key":"tour-19","distance":418,"stairs":[]},{"name":"Tour · niveau 20","kind":"hall","level":20,"origin":"salle-tour","view":"profondeurs3","plan":"salle","fit":[-83,-4283,28.2],"h":87.4,"height":12.6,"prev":"tour-19","next":"","sources":[40,42,63,101],"dims":["C020","C021","C022"],"appui":"Au-delà des feux et du double battant s’étend une salle d’environ 20 × 100 m, avec deux rangées de piliers. Derrière le siège de l’estrade, une petite porte gagne la spirale du nord.","dessin":"Le dernier niveau occupe les 12,6 m sous la dalle. On passe à droite du siège. Le sol de l’estrade est à 89,2 m et le colimaçon gagne les 10,8 m restants sur son axe nord.","width":5.8,"spine":[[-83,-4173,87.4],[-83,-4192,87.4],[-55,-4192,87.4],[-55,-4220,87.4],[-83,-4220,87.4],[-83,-4240,87.4],[-83,-4320,87.4],[-83,-4325,89.2],[-80,-4328,89.2],[-80,-4334,89.2],[-83,-4337,89.2],[-83,-4340,89.2],[-83,-4353,89.2]],"annexes":[[[-83,-4192],[-136,-4192],[-136,-4233],[-192,-4233],[-192,-4283],[-164,-4283],[-164,-4322],[-130,-4322]],[[-136,-4233],[-136,-4260],[-114,-4260],[-114,-4300],[-143,-4300]],[[-192,-4283],[-211,-4283],[-211,-4310]],[[-164,-4322],[-164,-4355],[-129,-4355],[-129,-4389],[-91,-4389]],[[-55,-4192],[-25,-4192],[-25,-4233],[12,-4233],[12,-4290],[-36,-4290],[-36,-4335],[17,-4335],[17,-4314]],[[-25,-4233],[-25,-4261],[-55,-4261]],[[-36,-4290],[-56,-4290],[-56,-4324]],[[-36,-4335],[-36,-4398],[-82,-4398]],[[-36,-4372],[-7,-4372]]],"pieces":[[-83,-4173,15,15,"down"],[-83,-4290,20,100,"trone"],[-83,-4353,11,11,"spirale"],[-83,-4220,14,13,"repos"],[-136,-4233,14,17,"halle"],[-192,-4283,15,15,"rot"],[-164,-4322,14,14,"halle"],[-129,-4389,11,12,"cul"],[12,-4290,21,32,"halle"],[-36,-4335,15,14,"halle"],[-36,-4398,14,12,"cul"],[-25,-4233,18,14,"halle"],[-114,-4300,15,15,"cul"],[-55,-4192,14,14,"cul"]],"stairs":[[6,7,10]],"exits":["tour","spirale"],"stations":[{"name":"Arrivée du niveau 19","point":[-83,-4173,87.4],"txt":"La dernière montée débouche dans une rotonde au sud.","genre":"x"},{"name":"Repos","point":[-83,-4220,87.4],"txt":"Un espace minéral plus calme avant la porte.","genre":"x"},{"name":"Double battant","point":[-83,-4240,87.4],"txt":"Deux feux flanquent les panneaux de pierre grise ornés de reliefs.","genre":"o"},{"name":"Grande salle","point":[-83,-4290,87.4],"txt":"Deux files de colonnes rythment l’allée. Des entrelacs sertis courent entre les dalles.","genre":"o"},{"name":"Estrade","point":[-83,-4325,89.2],"txt":"Un seul escalier frontal conduit au siège. Le passage latéral se poursuit derrière lui.","genre":"o"},{"name":"Petite porte","point":[-83,-4340,89.2],"txt":"La porte derrière le siège ouvre sur le noyau du colimaçon.","genre":"o"},{"name":"Colimaçon","point":[-83,-4353,89.2],"txt":"Les marches gagnent le deuxième plateau. La hauteur de la dernière volée est un choix de projet.","genre":"o"}],"key":"tour-20","distance":238.485}],"cotes":{"C013":{"dimension":"Diamètre","lecture":"≈ 300 m","origine":"Progressive japonais","statut":"Complément","passage":"Aria §3, extrémité nord"},"C014":{"dimension":"Hauteur","lecture":"≈ 100 m","origine":"Progressive japonais","statut":"Complément","passage":"Aria §3, extrémité nord"},"C020":{"dimension":"Niveaux internes","lecture":"20 niveaux","origine":"Progressive traduit","statut":"Provisoire","passage":"Aria, G1 §740, S §730–751"},"C021":{"dimension":"Largeur de la dernière salle","lecture":"≈ 20 m","origine":"Progressive traduit","statut":"Provisoire","passage":"Aria, S §751 et G1 §740"},"C022":{"dimension":"Profondeur de la dernière salle","lecture":"≈ 100 m","origine":"Progressive traduit","statut":"Provisoire","passage":"Aria, S §751 et G1 §740"}},"passages":{"33":"Aria §130–134, 208, 261, 286","40":"G1 §740–744 et 1079–1080. S §751–755 et 1104–1107. Ne pas confondre avec l’étage 20 du château","42":"S §53–55, 730–731, 751–755, 1035 et 1101–1107. G1 §740–744, 1011 et 1079–1080.","62":"S1 épisode 2, 10:21–10:53. Cartouche 第1層・森のフィールド","63":"S1 épisode 2, 11:00–11:30, 15:00, 17:05, 17:55, 21:10–22:05. La salle précède la sortie vers le plateau supérieur","101":"Curable Pain, section 1. Dans Aria, l’escalier est situé au fond sans reprise automatique des directions"},"registre":"https://github.com/goldaj/aincrad/tree/main/docs/cartes/001-v2/donnees"}</script>
+  <script>// Une seule série de plans. Les déplacements de la vue éclatée ne sont jamais exportés en mètres.
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const A = JSON.parse($("donnees").textContent),
+    niveaux = A.niveaux,
+    n = niveaux.length,
+    [cx, cy] = niveaux[0].fit,
+    R = A.diametre / 2,
+    U = R / 150,
+    TAU = 2 * Math.PI;
+  const { sin, cos, hypot, min, max, round, abs, PI } = Math;
+  const fr = (value, d = 1) => Number(value).toLocaleString("fr-FR", { maximumFractionDigits: d }),
+    metre = (x) => fr(x) + " m",
+    indice = (x) => String(x).padStart(2, "0"),
+    limite = (x, a, b) => min(b, max(a, x)),
+    esc = (s) =>
+      String(s).replace(
+        /[&<>"']/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c],
+      ),
+    chemin = (points) => points.map(([x, y], j) => (j ? "L" : "M") + x + " " + y).join(""),
+    hauteur = (q) => (q.h > 0 ? "+" : "") + metre(q.h);
+  let index = 0,
+    route = true,
+    zoom = 1,
+    dx = 0,
+    dy = 0,
+    angle = 35,
+    separation = 90;
+  const hash = () => niveaux.findIndex((p) => p.key === location.hash.slice(1));
+  const actif = () => niveaux[index];
+  const label = (q) => "Niveau " + indice(q.level);
+  $("titre").textContent = A.titre;
+  $("edition").textContent = "ATELIER  /  PLATEAU " + indice(A.etage);
+  $("diametre").textContent = "≈ " + metre(A.diametre);
+  $("hauteur").textContent = "≈ " + metre(A.hauteur);
+  $("nombre").textContent = n;
+  $("interieur").textContent = "Plateau " + indice(A.etage) + "  /  Plan intérieur";
+  function lien(q) {
+    const local = /\/docs\/atelier\/[^/]+\/[^/]+\.html$/i.test(location.pathname);
+    $("carte").textContent = local ? "Plan dans l’atlas ↗" : "Registre des plans ↗";
+    $("carte").href = local
+      ? `../../cartes/${encodeURIComponent(A.edition)}/index.html#interieur:${q.key}`
+      : A.registre;
+  }
+  function sources(q) {
+    const cotes = q.dims
+      .map((k) => {
+        const v = A.cotes[k];
+        return `<p><strong>${esc(k)}</strong> · ${esc(v.dimension)} · ${esc(v.lecture)}<br>${esc(v.origine)} · ${esc(v.statut)}<br>${esc(v.passage)}</p>`;
+      })
+      .join("");
+    const textes = q.sources
+      .map((i) => `<p><strong>L${String(i).padStart(3, "0")}</strong> · ${esc(A.passages[i])}</p>`)
+      .join("");
+    $("sources").innerHTML =
+      `<small>${esc(A.titre)} · ${label(q)}</small><h2 id="titreDossier">Sources et choix</h2>
+  <h3>Appuis dans les œuvres</h3><p>${esc(q.appui)}</p><h3>Dessin du projet</h3><p>${esc(q.dessin)}</p>
+  <p>Les hauteurs sont comptées depuis le premier sol de la tour. Seule la vue assemblée conserve les proportions verticales. La rotation de l’éclaté ne change pas le nord du plan.</p>
+  <h3>Dimensions retenues</h3>${cotes}<h3>Passages et plans</h3>${textes}
+  <p><a target="_blank" rel="noopener" href="${esc(A.registre)}">Registre des données de l’édition ${esc(A.edition)} ↗</a></p>`;
+    $("dossier").showModal();
+    $("dossier").scrollTop = 0;
+  }
+
+  // Le dessin vectoriel et la feuille imprimable reprennent les mêmes coordonnées de sol.
+  function plan(q) {
+    const principal = chemin(q.spine),
+      secondaires = q.annexes.map(chemin).join("");
+    const corridors = (couleur, extra) =>
+      `<path d="${secondaires}" stroke="${couleur}" stroke-width="${q.width * 0.94 + extra}"/><path d="${principal}" stroke="${couleur}" stroke-width="${q.width + extra}"/>`;
+    const chambre = ([x, y, w, h, t], base) => {
+      const cercle = ["rot", "up", "down", "spirale"].includes(t);
+      const couleur = base
+        ? "#39515a"
+        : t === "trone"
+          ? "#ecd4a7"
+          : t === "repos"
+            ? "#61658b"
+            : cercle
+              ? "#d1e6de"
+              : "#fbf8ee";
+      const d = base ? 0.94 * U : 0;
+      return cercle
+        ? `<ellipse cx="${x}" cy="${y}" rx="${w / 2 + d}" ry="${h / 2 + d}" fill="${couleur}"/>`
+        : `<rect x="${x - w / 2 - d}" y="${y - h / 2 - d}" width="${w + 2 * d}" height="${h + 2 * d}" rx="${U}" fill="${couleur}"/>`;
+    };
+    const [sx, sy] = q.spine[0],
+      [tx, ty] = q.spine.at(-1),
+      salle = q.pieces.find((v) => v[4] === "trone");
+    let ornement = "";
+    if (salle) {
+      const [x, y, w, h] = salle;
+      for (let j = 0; j < 8; j++)
+        for (let d of [-1, 1])
+          ornement += `<circle cx="${x + d * w * 0.32}" cy="${y + (j - 3.5) * h * 0.104}" r="${1.35 * U}" fill="#58757a"/>`;
+      ornement += `<path d="M${x - w / 2} ${y + h / 2}h${w}" stroke="#aa6327" stroke-width="${1.65 * U}"/>`;
+    }
+    const cheminement = route
+      ? `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${principal}" stroke="#fff1cd" stroke-width="${4.3 * U}"/><path d="${principal}" stroke="#bc5620" stroke-width="${2.1 * U}"/></g>`
+      : "";
+    const trait = Array.from(
+      { length: 60 },
+      (_, i) => `<path transform="rotate(${i * 6})" d="M0 -154v${i % 5 === 0 ? -4 : -1.6}"/>`,
+    ).join("");
+    return `<circle r="150" fill="#dbe4dc"/><g stroke="#7ea197" stroke-width=".28" opacity=".8"><path d="M-148 0H148M0 -148V148"/><circle r="100" fill="none" stroke-dasharray="2 2"/><circle r="50" fill="none" stroke-dasharray="2 2"/></g>
+ <circle r="151" fill="none" stroke="#1b414c" stroke-width="1.5"/><g stroke="#557573" stroke-width=".7">${trait}</g>
+ <g transform="scale(${1 / U}) translate(${-cx} ${-cy})">
+ <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+ ${corridors("#39515a", U * 1.85)}${q.pieces.map((v) => chambre(v, true)).join("")}
+ ${corridors("#fbf8ee", 0)}${q.pieces.map((v) => chambre(v, false)).join("")}
+ </g>${ornement}${cheminement}
+ <g transform="translate(${sx} ${sy}) scale(${U})"><circle r="6" fill="#fcfff6" stroke="#0b7269" stroke-width="3"/><circle r="1.8" fill="#0b7269"/></g>
+ <path transform="translate(${tx} ${ty}) scale(${U})" d="M0 -8L8 0 0 8 -8 0Z" fill="#be541f" stroke="#fffae7" stroke-width="1.5"/>
+ </g>`;
+  }
+  const nord = `<g transform="translate(-147 -142)" fill="#284c55"><path d="M-7 11 0-11 7 11 0 6Z" fill="none" stroke="#284c55"/><path d="M0-11V6L-7 11Z"/><text y="-15" text-anchor="middle" font-family="Georgia,serif" font-size="12">N</text></g>`;
+  function barre() {
+    const ref = (50 * U) / zoom,
+      exp = 10 ** Math.floor(Math.log10(ref)),
+      longueur = [5, 2, 1].find((m) => m * exp <= ref) * exp;
+    const w = (longueur * zoom) / U;
+    return `<g transform="translate(-166 157)" fill="#254955"><path d="M0 -5V0H${w}V-5M${w / 2} -4V0" fill="none" stroke="#254955" stroke-width="1.3"/><text x="0" y="-8" font-family="Arial,sans-serif" font-size="10">${fr(longueur, 2)} m</text></g>`;
+  }
+  let fond = "";
+  function cadrer() {
+    const maxPan = 168 * (zoom - 1);
+    dx = limite(dx, -maxPan, maxPan);
+    dy = limite(dy, -maxPan, maxPan);
+    const target = $("plan");
+    target.dataset.zoom = zoom > 1;
+    target.querySelector(".image").setAttribute("transform", `translate(${dx},${dy}) scale(${zoom})`);
+    target.querySelector(".echelle").innerHTML = barre();
+    $("plus").disabled = zoom >= 5;
+    $("moins").disabled = zoom <= 1;
+    $("ajuster").disabled = zoom === 1;
+  }
+  function zoomer(k, x = 0, y = 0) {
+    const z = limite(k, 1, 5);
+    dx = x + ((dx - x) * z) / zoom;
+    dy = y + ((dy - y) * z) / zoom;
+    zoom = z;
+    cadrer();
+  }
+  function carte(q) {
+    fond = plan(q);
+    $("plan").innerHTML =
+      `<svg role="img" aria-label="${label(q)}, nord en haut" viewBox="-175 -175 350 350" xmlns="http://www.w3.org/2000/svg"><g class="image">${fond}</g>${nord}<g class="echelle"></g></svg>`;
+    cadrer();
+  }
+  function enregistrer() {
+    const q = actif();
+    let src = `<svg width="1420" height="1800" viewBox="0 0 426 540" xmlns="http://www.w3.org/2000/svg">
+  <title>${esc(A.titre)} · ${label(q)}</title><rect width="426" height="540" fill="#faf8f0"/>
+  <g font-family="Arial,sans-serif" fill="#173c48"><text x="24" y="24" font-size="9" letter-spacing="1.4">AINCRAD · PLATEAU ${indice(A.etage)} · ${esc(A.edition)}</text>
+  <text x="24" y="48" font-family="Georgia,serif" font-size="17">${esc(A.titre)} · ${label(q)}</text>
+  <text x="24" y="66" font-size="10">Sol ${hauteur(q)} · Hauteur ${metre(q.height)} · Parcours en plan ${metre(q.distance)}</text>
+  <g transform="translate(213 252)">${fond}${nord}${barreExport()}</g>
+  <path d="M24 437H402" stroke="#9eb2ad" stroke-width=".7"/>
+  <text x="24" y="456" font-size="10" fill="#086863">○ Entrée · ${esc(q.stations[0].name)} </text>
+  <text x="224" y="456" font-size="10" fill="#aa441c">◆ Sortie · ${esc(q.stations.at(-1).name)}</text>
+  <text x="24" y="477" font-size="9">■ Repos · Emprise et parcours du projet · Diamètre ≈ ${metre(A.diametre)}</text>
+  <text x="24" y="497" font-size="9">Appuis · ${q.dims.join(" · ")} · ${q.sources.map((x) => "L" + String(x).padStart(3, "0")).join(" · ")}</text>
+  <text x="24" y="517" font-size="8.5">Dessin interprété. Hauteurs depuis la base de la tour. Le nord est en haut.</text></g></svg>`;
+    const lien = document.createElement("a");
+    lien.download = "Aincrad-" + A.edition + "-" + q.key + ".svg";
+    const url = URL.createObjectURL(new Blob([src], { type: "image/svg+xml;charset=utf-8" }));
+    lien.href = url;
+    lien.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function barreExport() {
+    return `<g transform="translate(-166 157)" fill="#254955"><path d="M0 -5V0H50V-5M25 -4V0" fill="none" stroke="#254955"/><text y="-8" font-size="10">${fr(50 * U, 2)} m</text></g>`;
+  }
+
+  // Projeter les plans dans le même repère. La pente apparente est le sinus de l’angle de vue.
+  const canvas = $("pile"),
+    g = canvas.getContext("2d", { alpha: true }),
+    pente = 0.32,
+    cosVue = Math.sqrt(1 - pente ** 2);
+  const boutons = niveaux.map((q, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = indice(q.level);
+    b.setAttribute("aria-label", label(q));
+    b.addEventListener("click", () => choisir(i));
+    $("regle").append(b);
+    return b;
+  });
+  let formes = [],
+    W,
+    H;
+  const textures = new Map();
+  function gravure(q, selection) {
+    const key = q.key + (selection ? "*" : "");
+    if (textures.has(key)) return textures.get(key);
+    const e = document.createElement("canvas");
+    e.width = e.height = selection ? 1280 : 640;
+    const c = e.getContext("2d"),
+      s = e.width / (2 * R);
+    c.translate(e.width / 2, e.width / 2);
+    c.scale(s, s);
+    c.translate(-cx, -cy);
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    const bg = c.createRadialGradient(cx + 45 * U, cy - 66 * U, 0, cx, cy, R * 1.25);
+    bg.addColorStop(0, selection ? "#28616b" : "#1d4b5c");
+    bg.addColorStop(1, selection ? "#0c3341" : "#102c3d");
+    c.fillStyle = bg;
+    c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    for (const r of [0.33, 0.667, 0.954, 0.98]) {
+      c.strokeStyle = selection ? "#80c6bda8" : "#6199a577";
+      c.lineWidth = (r > 0.9 ? 1.5 : 0.6) * U;
+      c.beginPath();
+      c.arc(cx, cy, R * r, 0, TAU);
+      c.stroke();
+    }
+    c.beginPath();
+    for (let j = 0; j < 90; j++) {
+      const r = (j % 5 === 0 ? 0.89 : 0.934) * R,
+        a = (j * TAU) / 90;
+      c.moveTo(cx + cos(a) * r, cy + sin(a) * r);
+      c.lineTo(cx + cos(a) * R * 0.982, cy + sin(a) * R * 0.982);
+    }
+    c.strokeStyle = selection ? "#f7d291" : "#7cadb5";
+    c.lineWidth = 0.85 * U;
+    c.stroke();
+    const base = selection ? "#94c9c4" : "#548895";
+    c.strokeStyle = c.fillStyle = base;
+    c.lineWidth = q.width * 0.86;
+    c.stroke(new Path2D(q.annexes.map(chemin).join("") + chemin(q.spine)));
+    for (const [x, y, w, h, t] of q.pieces) {
+      c.fillStyle = t === "trone" ? "#c59753" : base;
+      if (["rot", "up", "down", "spirale"].includes(t)) {
+        c.beginPath();
+        c.ellipse(x, y, w / 2, h / 2, 0, 0, TAU);
+        c.fill();
+      } else c.fillRect(x - w / 2, y - h / 2, w, h);
+    }
+    if (selection && route) {
+      c.lineWidth = q.width * 1.6;
+      c.strokeStyle = "#392d21";
+      c.stroke(new Path2D(chemin(q.spine)));
+      c.lineWidth = q.width * 0.89;
+      c.strokeStyle = "#ffd78d";
+      c.stroke(new Path2D(chemin(q.spine)));
+    }
+    if (selection)
+      for (const [x, y] of [q.spine[0], q.spine.at(-1)]) {
+        c.fillStyle = "#ffe19f";
+        c.strokeStyle = "#6a4120";
+        c.lineWidth = 1.6 * U;
+        c.beginPath();
+        c.arc(x, y, 7.2 * U, 0, TAU);
+        c.fill();
+        c.stroke();
+      }
+    textures.set(key, e);
+    if (textures.size > n + 3) {
+      for (const k of textures.keys())
+        if (k.endsWith("*") && k !== key) {
+          textures.delete(k);
+          break;
+        }
+    }
+    return e;
+  }
+  function trait(pts, col, width = 1, pointille = []) {
+    g.beginPath();
+    pts.forEach(([x, y], j) => (j ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.lineWidth = width;
+    g.strokeStyle = col;
+    g.setLineDash(pointille);
+    g.stroke();
+    g.setLineDash([]);
+  }
+  function cercle(x, y, r, color, contour = "transparent", l = 1) {
+    g.beginPath();
+    g.arc(x, y, r, 0, TAU);
+    g.fillStyle = color;
+    g.fill();
+    g.strokeStyle = contour;
+    g.lineWidth = l;
+    g.stroke();
+  }
+  function disque(info, selection = false) {
+    const { x, y, r, d, i } = info,
+      ry = r * pente,
+      q = niveaux[i];
+    const gradient = g.createLinearGradient(x - r, 0, x + r, 0);
+    const colors = selection
+      ? ["#6d512e", "#bb8642", "#ffe2a6", "#b78547", "#5f4526"]
+      : ["#0c242f", "#315c68", "#367380", "#1b4456", "#0e2431"];
+    colors.forEach((v, j) => gradient.addColorStop(j / (colors.length - 1), v));
+    // Face apparente de la tranche, puis gravure des couloirs sur la dalle supérieure.
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, PI);
+    g.lineTo(x - r, y + d);
+    g.ellipse(x, y + d, r, ry, 0, PI, 0, true);
+    g.closePath();
+    g.fillStyle = gradient;
+    g.fill();
+    g.strokeStyle = selection ? "#f5d399" : "#638e96";
+    g.lineWidth = 0.7;
+    g.stroke();
+    g.save();
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    g.clip();
+    g.translate(x, y);
+    g.scale(1, pente);
+    g.rotate((angle * PI) / 180);
+    g.drawImage(gravure(q, selection), -r, -r, r * 2, r * 2);
+    g.restore();
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    g.strokeStyle = selection ? "#ffdb8d" : "#83bdbe";
+    g.lineWidth = selection ? 2 : 1.05;
+    g.stroke();
+    g.beginPath();
+    g.ellipse(x, y + d * 0.63, r, ry, 0, 0.03, PI - 0.03);
+    g.lineWidth = 0.7;
+    g.strokeStyle = selection ? "#6a441ec0" : "#071b29a8";
+    g.stroke();
+  }
+  function projeter({ x, y, r }, [u, v]) {
+    const t = (angle * PI) / 180,
+      a = ((u - cx) * r) / R,
+      b = ((v - cy) * r) / R;
+    return [x + a * cos(t) - b * sin(t), y + pente * (a * sin(t) + b * cos(t))];
+  }
+  function rosace(x, y, rayon) {
+    g.save();
+    g.translate(x, y);
+    g.rotate((angle * PI) / 180);
+    g.lineWidth = 1;
+    g.strokeStyle = "#81b3be95";
+    g.beginPath();
+    g.arc(0, 0, rayon, 0, TAU);
+    g.stroke();
+    trait(
+      [
+        [-rayon - 4, 0],
+        [rayon + 4, 0],
+      ],
+      "#92b9c9ae",
+    );
+    g.beginPath();
+    g.moveTo(0, -rayon - 4);
+    g.lineTo(rayon * 0.25, rayon * 0.53);
+    g.lineTo(0, rayon * 0.24);
+    g.lineTo(-rayon * 0.25, rayon * 0.53);
+    g.closePath();
+    g.fillStyle = "#edcf92";
+    g.fill();
+    g.restore();
+    g.font = "600 11px Georgia, serif";
+    g.fillStyle = "#f1d49a";
+    g.textBaseline = "middle";
+    g.textAlign = "center";
+    const a = (angle * PI) / 180;
+    g.fillText("N", x + sin(a) * (rayon + 14), y - cos(a) * (rayon + 14));
+  }
+  function dessiner() {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = min(window.devicePixelRatio || 1, 2);
+    W = w;
+    H = h;
+    if (canvas.width !== round(w * dpr) || canvas.height !== round(h * dpr)) {
+      canvas.width = round(w * dpr);
+      canvas.height = round(h * dpr);
+    }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const e = separation / 100,
+      ed = 1 - (1 - e) ** 2.4,
+      petit = w < 480;
+    const rayonMax = min(w * 0.38, h * 0.61),
+      rayonMin = min(w * (petit ? 0.177 : 0.188), h * 0.27),
+      r = rayonMax * (1 - ed) + rayonMin * ed,
+      x = w * (0.535 - ed * (petit ? 0.131 : 0.146)),
+      ry = r * pente,
+      s = (r / R) * cosVue,
+      hauteurPhysique = A.hauteur * s;
+    const amplitude = max(0, h - 2 * ry - 48 - hauteurPhysique),
+      supplement = (amplitude * e) / max(1, n - 1),
+      total = hauteurPhysique + (n - 1) * supplement,
+      base = h / 2 + total / 2,
+      depart = niveaux[0].h;
+    const avance = min(1, e * 3.1),
+      saut = (w * (petit ? 0.787 : 0.79) - x) * avance;
+    // Les numéros restent lisibles même quand la tour est assemblée.
+    const regle = $("regle"),
+      borne = regle.offsetLeft + regle.offsetWidth,
+      step = (h - 24) / n;
+    formes = niveaux.map((q, i) => {
+      let py = base - s * (q.h - depart) - i * supplement;
+      const by = h - 12 - step * (i + 0.5),
+        b = boutons[i];
+      b.style.top = by + "px";
+      b.style.height = min(30, step - 0.6) + "px";
+      b.setAttribute("aria-pressed", i === index);
+      // En position assemblée la tranche garde sa hauteur projetée intégrale.
+      const d = (1 - e) * q.height * s + e * min(q.height * s + 5.2, 12);
+      return { x, y: py - d, r, d, i, by };
+    });
+    const choisi = formes[index],
+      focus = { ...choisi, x: x + saut };
+    const haut = formes[n - 1].y,
+      bas = formes[0].y + formes[0].d;
+    const droite = w - 18;
+    for (const f of formes) {
+      const actif = f.i === index;
+      if (e > 0.34 || actif) {
+        const lead = borne + min((x - r - borne) * 0.33, 17);
+        trait(
+          [
+            [borne + 6, f.by],
+            [lead, f.by],
+            [x - r - 9, f.y + f.d / 2],
+            [x - r, f.y + f.d / 2],
+          ],
+          actif ? "#ffd291" : "#72a5b250",
+          actif ? 1.45 : 0.7,
+        );
+      }
+    }
+    // Génératrices et repère de la tranche tirée hors du fût.
+    for (const a of [-1, 0, 1])
+      trait(
+        [
+          [x + a * r, haut - ry * 0.25],
+          [x + a * r, bas + ry * 0.3],
+        ],
+        "#86b5bf9e",
+        1,
+        [2, 6],
+      );
+    if (avance > 0.2) {
+      g.beginPath();
+      g.ellipse(x, choisi.y, r, ry, 0, 0, TAU);
+      g.setLineDash([6, 3]);
+      g.strokeStyle = "#f5cd91";
+      g.fillStyle = "#edc97c18";
+      g.lineWidth = 1.3;
+      g.fill();
+      g.stroke();
+      g.setLineDash([]);
+      for (const k of [-0.88, 0.88])
+        trait(
+          [
+            [x, choisi.y + ry * k],
+            [focus.x, focus.y + ry * k],
+          ],
+          "#d8b381a6",
+          1,
+          [5, 4],
+        );
+    }
+    for (const f of formes) {
+      if (f.i !== index || avance < 0.2) disque(f, f.i === index);
+    }
+    if (avance >= 0.2) {
+      // Lignes des axes d'escalier vers les vrais points d'entrée et de sortie.
+      for (const i of [index - 1, index + 1]) {
+        if (i < 0 || i >= n) continue;
+        const haut = i > index,
+          station = haut ? actif().spine.at(-1) : actif().spine[0];
+        const cible = projeter(formes[i], station);
+        const axe = projeter(choisi, station);
+        trait([cible, axe, projeter(focus, station)], haut ? "#ffca73" : "#77e4d4", 1.3, [5, 3]);
+        cercle(...cible, 3.8, haut ? "#ffcb70" : "#73e8cd", "#0f2a35", 1.2);
+      }
+      g.save();
+      g.shadowColor = "#051a26";
+      g.shadowBlur = 14;
+      g.shadowOffsetY = 6;
+      disque(focus, true);
+      g.restore();
+      formes[index] = focus;
+    } else {
+      g.beginPath();
+      g.ellipse(x, choisi.y + choisi.d * 0.55, r, ry, 0, 0, PI);
+      g.strokeStyle = "#ffda91";
+      g.lineWidth = max(3, choisi.d * 0.86);
+      g.stroke();
+    }
+    const nom = $("nomVue"),
+      dessus = focus.y > h * 0.55;
+    const lx = limite(avance > 0.5 ? focus.x : w * 0.535, 80, w - (petit ? 51 : 76));
+    const ly = limite(dessus ? focus.y - ry - (petit ? 52 : 63) : focus.y + ry + focus.d + 14, 6, h - 46);
+    nom.style.left = lx + "px";
+    nom.style.top = (avance > 0.8 ? ly : limite(haut - ry - 60, 4, h - 45)) + "px";
+    nom.firstElementChild.textContent = label(actif());
+    nom.lastElementChild.textContent = "z " + hauteur(actif());
+    const hautLibre = index < n * 0.5;
+    rosace(droite - (petit ? 22 : 34), hautLibre ? (petit ? 40 : 56) : h - (petit ? 38 : 56), petit ? 13 : 18);
+  }
+
+  let attente = false;
+  function raf() {
+    if (!attente) {
+      attente = true;
+      requestAnimationFrame(() => {
+        attente = false;
+        dessiner();
+      });
+    }
+  }
+  function variation() {
+    $("espace").value = separation + " %";
+    $("rotation").value = angle + "°";
+    $("ecart").value = separation;
+    $("angle").value = angle;
+    $("ferme").setAttribute("aria-pressed", separation === 0);
+    $("ouvert").setAttribute("aria-pressed", separation !== 0);
+    $("aide").textContent = separation
+      ? "Sélectionnez un disque. Faites glisser la vue pour tourner."
+      : "Volumes assemblés à l’échelle. Changez de niveau avec les numéros.";
+    raf();
+  }
+  function choisir(i, ecrire = true) {
+    index = limite(i, 0, n - 1);
+    const q = actif();
+    if (ecrire && location.hash !== "#" + q.key) {
+      try {
+        history.replaceState(null, "", "#" + q.key);
+      } catch {
+        location.hash = q.key;
+      }
+    }
+    document.title = "Aincrad · " + A.titre + " · " + label(q);
+    $("niveau").textContent = label(q);
+    $("sol").textContent = hauteur(q);
+    $("hauteurN").textContent = metre(q.height);
+    $("distance").textContent = metre(q.distance);
+    $("descendre").disabled = index === 0;
+    $("monter").disabled = index === n - 1;
+    $("parcours").innerHTML = [q.stations[0], q.stations.at(-1)]
+      .map((s, i) => {
+        const [x, y, z] = s.point;
+        return `<button type="button" title="Cadrer sur le plan"><b>${esc(s.name)}</b><small>x ${fr(x)} · y ${fr(y)} · z ${fr(z)}</small><span aria-hidden="true">⌖</span></button>`;
+      })
+      .join("");
+    [...$("parcours").children].forEach((b, j) => {
+      const [u, v] = j ? q.spine.at(-1) : q.spine[0];
+      b.onclick = () => {
+        zoom = 2.7;
+        dx = (-(u - cx) * zoom) / U;
+        dy = (-(v - cy) * zoom) / U;
+        cadrer();
+      };
+    });
+    zoom = 1;
+    dx = dy = 0;
+    carte(q);
+    lien(q);
+    variation();
+  }
+  $("angle").oninput = () => {
+    angle = Number($("angle").value);
+    variation();
+  };
+  $("ecart").oninput = () => {
+    separation = Number($("ecart").value);
+    variation();
+  };
+  $("ouvert").onclick = () => {
+    separation = 90;
+    variation();
+  };
+  $("ferme").onclick = () => {
+    separation = 0;
+    variation();
+  };
+  $("retablir").onclick = () => {
+    separation = 90;
+    angle = 35;
+    variation();
+    zoomer(1);
+  };
+  $("monter").onclick = () => choisir(index + 1);
+  $("descendre").onclick = () => choisir(index - 1);
+  $("plus").onclick = () => zoomer(zoom * 1.5);
+  $("moins").onclick = () => zoomer(zoom / 1.5);
+  $("ajuster").onclick = () => zoomer(1);
+  $("chemin").onclick = () => {
+    route = !route;
+    $("chemin").setAttribute("aria-pressed", route);
+    for (const key of textures.keys()) if (key.endsWith("*")) textures.delete(key);
+    carte(actif());
+    raf();
+  };
+  $("source").onclick = () => sources(actif());
+  $("exporter").onclick = enregistrer;
+  $("dossier").onclick = (e) => {
+    if (e.target !== $("dossier")) return;
+    const r = e.target.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom)
+      e.target.close();
+  };
+  function glisser(el, move, tap, ok = () => true) {
+    let start;
+    el.addEventListener("pointerdown", (e) => {
+      if (start || e.button !== 0 || !ok()) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angle, dx, dy, moved: false };
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (start?.id !== e.pointerId) return;
+      const u = e.clientX - start.x,
+        v = e.clientY - start.y;
+      if (!start.moved && hypot(u, v) < 4) return;
+      start.moved = true;
+      move(start, u, v);
+    });
+    el.addEventListener("pointerup", (e) => {
+      if (start?.id !== e.pointerId) return;
+      const r = el.getBoundingClientRect();
+      if (!start.moved && tap) tap(e.clientX - r.left, e.clientY - r.top);
+      start = null;
+    });
+    el.addEventListener("lostpointercapture", (e) => {
+      if (start?.id === e.pointerId) start = null;
+    });
+  }
+  glisser(
+    canvas,
+    (s, x) => {
+      angle = ((round(s.a + (x * 300) / W) % 360) + 360) % 360;
+      variation();
+    },
+    (x, y) => {
+      if (separation < 8) return;
+      const candidats = formes.filter((f) => hypot((x - f.x) / f.r, (y - f.y) / (f.r * pente)) <= 1.06);
+      const cible = candidats.find((f) => f.i === index) || candidats.at(-1);
+      if (cible) choisir(cible.i);
+    },
+  );
+  const taille = () => min($("plan").clientWidth, $("plan").clientHeight) / 350;
+  glisser(
+    $("plan"),
+    (s, x, y) => {
+      dx = s.dx + x / taille();
+      dy = s.dy + y / taille();
+      cadrer();
+    },
+    null,
+    () => zoom > 1,
+  );
+  $("plan").addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey || !e.deltaY) return;
+      if ((zoom === 1 && e.deltaY > 0) || (zoom === 5 && e.deltaY < 0)) return;
+      e.preventDefault();
+      const b = $("plan").getBoundingClientRect();
+      zoomer(
+        zoom * (e.deltaY > 0 ? 0.8 : 1.25),
+        (e.clientX - b.left - b.width / 2) / taille(),
+        (e.clientY - b.top - b.height / 2) / taille(),
+      );
+    },
+    { passive: false },
+  );
+  window.addEventListener("keydown", (e) => {
+    if (
+      e.defaultPrevented ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      $("dossier").open ||
+      e.target.tagName === "INPUT"
+    )
+      return;
+    const actions = {
+      ArrowUp: () => choisir(index + 1),
+      ArrowDown: () => choisir(index - 1),
+      Home: () => choisir(0),
+      End: () => choisir(n - 1),
+      "+": () => zoomer(zoom * 1.5),
+      "-": () => zoomer(zoom / 1.5),
+      0: () => zoomer(1),
+    };
+    if (Object.hasOwn(actions, e.key)) {
+      e.preventDefault();
+      actions[e.key]();
+    }
+  });
+  window.addEventListener("hashchange", () => choisir(max(0, hash()), false));
+  new ResizeObserver(raf).observe(canvas);
+  choisir(max(0, hash()), false);
+})();</script>
+</body>
+</html>

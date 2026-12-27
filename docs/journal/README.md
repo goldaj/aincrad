@@ -312,3 +312,7 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 - **Assistant** — Compare MIT et 0BSD et précise la différence sur la conservation des mentions.
 - **Utilisateur** — Retient MIT avec conservation du copyright et de la licence.
 - **Assistant** — Ajoute la licence et précise dans le README la portée de l’autorisation et les droits des tiers.
+
+### 27 décembre 2026 · Livrables de l’atelier
+
+- **Assistant** — Publication de la [vue éclatée de la tour](../atelier/README.md), avec vingt plans exportables en SVG et dix-neuf raccords de paliers vérifiés. Les dessins sont dérivés des plans du lecteur. Deux compétences du dépôt, [cartographie](../../.agents/skills/aincrad-cartographie/SKILL.md) et [volumes](../../.agents/skills/aincrad-volumes/SKILL.md), expliquent comment renouveler ces opérations.

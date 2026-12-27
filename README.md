@@ -6,6 +6,8 @@
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 
+**[Atelier des cartes et volumes](docs/atelier/README.md)** · [Vue éclatée de la tour](docs/atelier/001/tour.jpg) · [Outils de fabrication](outils/README.md) · [Contrôle du transfert de la carte](recherche/AC-001-001/rapport.md)
+
 [Bilan et priorités par étage](docs/bilan.md)　·　[Les cent étages](#les-cent-étages)　·　[Les lieux en japonais et leurs variantes](docs/lieux.md)　·　[Quel monde ?](docs/mondes.md)　·　[Le château](docs/chateau.md)　·　[Dimensions](docs/cartes/echelles.md)　·　[Mesures par étage](docs/cartes/cotes.md)　·　[Les cartes](docs/cartes/README.md)　·　[Plans orientés](docs/cartes/positions.md)　·　[Cartes de fans](docs/cartes/lecteurs.md)　·　[Les plans de l’animé](docs/visuel/README.md)　·　[Vocabulaire des paysages](docs/visuel/langage.md)　·　[Nuancier](docs/visuel/nuancier.md)　·　[Vérification en japonais](docs/originaux.md)　·　[Les divergences](docs/divergences.md)　·　[Le corpus](docs/sources/README.md)
 
 Le [1ᵉʳ étage](etages/001.md) est le mieux placé pour étudier un parcours complet entre deux villes. Le [22ᵉ](etages/022.md) documente la relation entre le bâti, la rive et les bois. Le [74ᵉ](etages/074.md) permet de suivre le passage de la brume matinale à une tour obscure. À l’autre extrémité, le [100ᵉ](etages/100.md) offre une silhouette extérieure beaucoup mieux établie que son plan intérieur.

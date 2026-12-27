@@ -1,0 +1,4 @@
+interface:
+  display_name: "Volumes d’Aincrad"
+  short_description: "Passer des plans aux éclatés et maquettes 3D"
+  default_prompt: "Utilise $aincrad-volumes pour dériver des volumes depuis les plans du dépôt et contrôler les raccords et les unités."

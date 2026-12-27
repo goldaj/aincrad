@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cartographie d’Aincrad"
+  short_description: "Relier sources, repères et tracés du plateau"
+  default_prompt: "Utilise $aincrad-cartographie pour mettre à jour un secteur du plateau et vérifier les repères, les tuiles et les sources retenues."

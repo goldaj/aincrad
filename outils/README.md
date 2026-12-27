@@ -31,3 +31,13 @@ python -B outils/audit/zones.py --sortie "$travail\comparaison"
 ```
 
 La seconde commande exécute le lecteur de l’édition locale, sur une copie de confiance. Elle écrit deux tableaux des emprises et un bilan JSON. Le code de retour est non nul en cas d’écart. [Protocole AC-001-001](../recherche/AC-001-001/protocole.md) pour l’étude sur version gelée.
+
+## Assembler une vue éclatée
+
+```powershell
+python -B outils/aincrad.py eclate --serie tour --sortie "$travail\tour.html"
+```
+
+Le descripteur de la carte fixe la liste ordonnée des clés d’intérieur et le diamètre. [Le générateur](atelier/eclate.py) vérifie que les entrées sont à jour dans la carte, que les axes coïncident et que chaque escalier rejoint le plan suivant. La page obtenue contient les tracés, mesures et renvois nécessaires, le dessin et la navigation. Pour reconstruire la [planche publiée](../docs/atelier/README.md), utiliser `docs/atelier/001/tour.html` en sortie.
+
+Les modèles HTML, CSS et JavaScript sont dans [vues](vues/). Les visuels publiés se testent avec `node outils/tests/vues.cjs` après l’[installation de la carte](../docs/cartes/001-v2/fabrication/README.md#préparer-lenvironnement). L’option `--vues` régénère leurs aperçus. Les tests utilisent un Chromium séparé hors connexion. Ils vérifient les vingt téléchargements SVG, les commandes, la rotation, les zooms, les appuis et six formats d’écran. L’usage tactile sur téléphone physique reste à essayer.

@@ -29,11 +29,18 @@ def arguments():
     tuiles = sub.add_parser("tuiles", help="préparer une retouche 2D sans écrire dans la carte")
     ajouter_cadre(tuiles)
     tuiles.add_argument("--marge", type=float, default=0, help="extension du cadre en mètres par côté")
+    eclate = sub.add_parser("eclate", help="assembler une vue éclatée interactive hors connexion")
+    eclate.add_argument("--serie", required=True, help="nom de série dans atelier.json, p. ex. tour")
+    eclate.add_argument("--sortie", type=Path, required=True, help="fichier HTML de destination")
     return main, main.parse_args()
 
 
 def executer(args):
     p = Plateau(args.carte)
+    if args.action == "eclate":
+        from atelier.eclate import produire
+
+        return produire(p, args.serie, args.sortie)
     if args.action == "inventaire":
         for ident, site in p.sites.items():
             if args.mot.casefold() in (ident + " " + site["titre"]).casefold():
