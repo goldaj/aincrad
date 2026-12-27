@@ -188,6 +188,10 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D187 · Le chemin blanc appartient-il au 4ᵉ ?](#d187) | 4, 74 | Chiffre isolé dans une reprise japonaise |
 | [D188 · Le diamètre est-il plus proche de 8 ou 9 km ?](#d188) | 22 | Arrondis et commentaire de l’auteur |
 | [D189 · Pourquoi le chalet n’apparaît-il pas dans tous les prologues ?](#d189) | 22 | État du récit et nature de la vue |
+| [D190 · Horunka touche-t-elle le bord sud ?](#d190) | 1 | Un éditeur écrit une fiction personnelle |
+| [D191 · Combien d’accès compte la salle cachée ?](#d191) | 27 | Un accès suivi, un second mécanisme, un chiffre extérieur |
+| [D192 · Un paysage d’ALO suffit-il à combler la carte de SAO ?](#d192) | 8, 22, 27 | Avertissement du récit lui-même |
+| [D193 · Bifröst rejoint-il le palais du 100ᵉ ?](#d193) | 100 | Projet dans ALO et construction dans un jeu |
 
 ## D01
 
@@ -808,9 +812,9 @@ La rotation d’une roue peut s’entendre même quand le travail du métal est 
 **Souvenir et identification** · [11ᵉ](../etages/011.md) · [12ᵉ](../etages/012.md)
 
 Une première impression hésite entre les toits du 11ᵉ et ceux du 12ᵉ. La chambre a une fenêtre, un lit, un bureau et une lampe murale.<br>
-[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [The Day After · livret](https://taptaptaptaptap.net/the-day-after/)
 
-Le dialogue identifie ensuite l’auberge fréquentée au 11ᵉ et l’arbre dehors. L’épisode 3 ouvre sur Taft au 11ᵉ. Le tome 2 ne numérote pas le conduit évoqué dans cet épisode.<br>
+Le dialogue identifie l’auberge fréquentée au 11ᵉ et l’arbre dehors. L’épisode 3 ouvre sur Taft au 11ᵉ. Le tome 2 ne numérote pas le conduit évoqué dans cet épisode.<br>
 [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
@@ -862,7 +866,7 @@ Retenir la possibilité de deux vues du même système. Ne pas transformer le ba
 **Roman et adaptation ludique** · [25ᵉ](../etages/025.md)
 
 Le souvenir du 25ᵉ dans The Day Before insiste sur les détours, les fosses et des marais dangereux entre les zones habitées et la tour.<br>
-[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
 
 Le jeu Integral Factor comporte un lac de glace et une aurore. Ce sont des indices pour sa propre version.<br>
 [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
@@ -1693,7 +1697,7 @@ Dans The Day Before §4, le passage 十何層だかに renvoie à un étage dans
 [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022)
 
 La formulation anglaise peut faire penser à une douzaine de niveaux du château lui-même. L’index secondaire rattache le souvenir aux étages de la dizaine.<br>
-[SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index 1×](https://w.atwiki.jp/saop/pages/452.html)
+[SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Index 1×](https://w.atwiki.jp/saop/pages/452.html)
 
 **Incidence sur la carte**
 
@@ -2608,7 +2612,7 @@ Conserver le tronçon de rue et le passage dans Taft. La présence d’eau dans 
 **Milieux selon la version** · [25ᵉ](../etages/025.md)
 
 SAO 22 en japonais signale marais toxiques et fosses après la ville principale. Hopeful Chant donne le nom de Giltstein en traduction.<br>
-[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+[SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
 
 Une surface de glace et un ciel à aurore apparaissent dans le jeu. Les noms de ses secteurs distinguent une berge et un lac gelé.<br>
 [IF · 25ᵉ, étendue de glace et aurore](https://www.4gamer.net/games/396/G039655/20200310078/) · [Notice IF japonaise reprise · 25](https://mochiyuki39.com/saoif-floor25-news/) · [Guide IF · 25](https://mochiyuki39.com/saoif-floor25/)
@@ -3426,6 +3430,78 @@ Dans son commentaire japonais repris à l’occasion de la diffusion, Kawahara o
 **Incidence sur la carte**
 
 Ne pas opposer la présence d’un toit et le vide comme deux états physiques du plateau. Les vues des épisodes 10 à 13 et les descriptions directes du roman guident les volumes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D190
+
+### Horunka touche-t-elle le bord sud ?
+
+**Un éditeur écrit une fiction personnelle** · [1ᵉʳ](../etages/001.md)
+
+SAO 1 donne la sortie nord-ouest depuis la Cité, elle-même au sud. La route du Premier Jour de SAO 8 gagne Horunka par la plaine puis les bois. Les récits annexes distinguent l’axe d’Horunka du départ vers Medai.<br>
+[SAO 1 JP · 3.5](sources/dengeki.md#ex35) · [SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/)
+
+Miki situe littéralement Horunka à l’extrémité sud. Son introduction dit qu’il s’agit d’une création dérivée sans supervision de Kawahara.<br>
+[Miki · 5](https://note.com/straightedge/n/n7cd85cf7b153) · [Miki · 1](https://note.com/straightedge/n/n81c5c655933b)
+
+**Incidence sur la carte**
+
+Garder l’itinéraire du roman. Aucun nouveau contact du village avec le rebord sud. Ne pas confondre une moitié méridionale et la position extrême sur le disque.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D191
+
+### Combien d’accès compte la salle cachée ?
+
+**Un accès suivi, un second mécanisme, un chiffre extérieur** · [27ᵉ](../etages/027.md)
+
+Le Renne au nez rouge décrit la salle sans décompte dans les exemplaires consultés. Le souvenir du tome 22 en précise le grès. L’animé montre un battant orné en rotation à 11:47, une vue plongeante partielle à 11:59 et un panneau qui se lève à 12:04.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [The Day After · livret](https://taptaptaptaptap.net/the-day-after/) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
+
+Une note incluse au chapitre 20 de la fiction de Kazuma Miki donne explicitement trois accès. Le préambule précise que ce récit n’a pas été supervisé par Kawahara.<br>
+[Miki · 19–20](https://note.com/straightedge/n/n02ce673b8b1d) · [Miki · 1](https://note.com/straightedge/n/n81c5c655933b)
+
+**Incidence sur la carte**
+
+Placer le passage suivi depuis le couloir et signaler séparément le panneau. Le nombre de baies et la destination derrière chacune restent indéterminés. Aucune preuve d’une salle à trois issues permanentes.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D192
+
+### Un paysage d’ALO suffit-il à combler la carte de SAO ?
+
+**Avertissement du récit lui-même** · [8ᵉ](../etages/008.md) · [22ᵉ](../etages/022.md) · [27ᵉ](../etages/027.md)
+
+Dans The Day After, l’emplacement espéré de la maison du 22ᵉ est explicitement incertain à cause de différences possibles dans les paysages entre les deux châteaux. Il s’agit du même récit en deux états traduits.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [The Day After · livret](https://taptaptaptaptap.net/the-day-after/) · [SAO I · 9 · BD](https://www.swordart-online.net/sp/package/vol9.html)
+
+Le début japonais de Mother’s Rosario montre le chalet dans le Nouvel Aincrad. Les troncs du 8ᵉ et l’avancée métallique au 27ᵉ sont décrits pendant un trajet dans ce second monde. Les souvenirs de l’ancien jeu y sont distingués du terrain observé.<br>
+[SAO 7 · Mother’s Rosario JP](https://booklive.jp/product/index/title_id/382776/vol_no/007) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [The Day After · livret](https://taptaptaptaptap.net/the-day-after/)
+
+**Incidence sur la carte**
+
+La maison retrouvée dans le second château ne suffit pas à en déduire une identité de coordonnées. Examiner les éléments rappelés comme souvenirs du premier SAO séparément des conditions de la visite ultérieure.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D193
+
+### Bifröst rejoint-il le palais du 100ᵉ ?
+
+**Projet dans ALO et construction dans un jeu** · [100ᵉ](../etages/100.md)
+
+À la fin de Rainbow Bridge, un raccord par un arc au 100ᵉ du Nouvel Aincrad est souhaité et imaginé. Son absence à ce stade est explicite.<br>
+[SAO 22 · pont](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [Extra Edition · BD](https://www.swordart-online.net//bddvd/?id=5502) · [SAO 22 JP](https://www.kadokawa.co.jp/product/321904000061/)
+
+Le trajet de Cordial Chords dans la reconstitution du serveur cite un chemin dans le jardin. Un petit pont existe dans la version d’Integral Factor. Le premier tome et l’épisode 14 ne fournissent pas ce plan du jardin.<br>
+[Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html) · [IF · palais du 100ᵉ](https://www.4gamer.net/games/396/G039655/20221107013/) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+**Incidence sur la carte**
+
+Rien ne permet de raccorder le pont du canal d’Integral Factor à un pont entre les mondes, ni d’ajouter l’un ou l’autre à la carte du premier SAO. Comparer D131.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

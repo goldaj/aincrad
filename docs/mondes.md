@@ -4,6 +4,10 @@
 
 La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent plateaux du château de la version commerciale du premier SAO, depuis le lancement jusqu’à sa destruction. Une scène du château remémorée plus tard peut éclairer cet espace. Le décor qui entoure la personne au moment du souvenir appartient à son présent.
 
+**Le tome 22 signale lui-même la difficulté.** Dans la première section de [The Day After](sources/sao-22.md), une différence de terrain entre les deux châteaux pourrait modifier l’emplacement de la maison. Les deux états du texte lus en anglais concordent sur cette réserve. Elle n’établit aucun déplacement précis. Voir [D192](divergences.md#d192).
+
+Le même volume contient un projet de pont vers le 100ᵉ du Nouvel Aincrad et une évocation de SAO depuis Serene Garden. [Les deux derniers récits](sources/sao-22.md#rainbow-bridge-et-sisters-prayer) ne fournissent aucune implantation supplémentaire pour le premier jeu dans les passages consultés.
+
 ## Règles d’attribution
 
 | Contexte | Ce qu’on peut en conserver | Traitement dans l’atlas |

@@ -6,7 +6,7 @@ Deux pièges symétriques traversent *Kiss and Fly*. Dans **The Day Before**, un
 
 ## État des sources
 
-- [SAO 22 chez KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/) et [livret de la saison 2](https://www.swordart-online.net//bddvd/?id=5496). Les notices situent les récits dans l’histoire éditoriale.
+- [SAO 22 chez KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/) et [registre des éditions vidéo](bonus.md). Les notices situent les récits dans l’histoire éditoriale.
 - [The Day Before, section 1](dengeki.md#sp1) et [section 5](dengeki.md#jp22v). Les extraits japonais ont été lus dans les résultats indexés de la publication anniversaire. Les adresses historiques peuvent aujourd’hui renvoyer à l’accueil de la collection. Les autres repères figurent sur la [fiche 22](../../etages/022.md).
 - [SAO 22 en anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) et [SAO 7 en anglais](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel). Les identifiants EN22A, EN22B et EN7M correspondent à des passages narratifs anglais indexés, localisés par scène. Les liens renvoient à la bibliographie. La fidélité de la transcription à l’édition imprimée et les mesures de l’original japonais restent à contrôler. La description de Panareze provient d’une transcription sans indication de tirage.
 - [Tome 2 fourni, témoins T2 et F2](../lectures.md) et [épisode 3 de la saison 1](../visuel/03.md). Les paragraphes, les pages et les plans sont distingués des pièces consultées via index.
@@ -57,7 +57,13 @@ Le [cartouche de l’épisode 3](../visuel/03.md) et la [chronologie japonaise](
 - Au [24ᵉ](../../etages/024.md), le chapitre 3 décrit un lac, une ville insulaire artificielle et des ponts flottants. Depuis la rive sud d’un îlot au nord de Panareze, on regarde la ville de l’autre côté de l’eau. L’arbre est au centre de cet îlot. Le texte rapproche le paysage du 61ᵉ d’autrefois. Cette ressemblance n’établit pas le tracé du 24ᵉ d’origine.
 - Au [27ᵉ](../../etages/027.md), la descente dans une vallée circulaire révèle une ville creusée dans la roche. Les ouvertures étroites du plateau expliquent l’obscurité, les cristaux hexagonaux la lumière bleue, les lampes le contraste orange. Seul le motif de la roche excavée est ici recoupé pour le premier SAO par le souvenir du tome 22.
 
-Les deux autres récits du recueil, *Rainbow Bridge* et *Sisters’ Prayer*, restent à dépouiller pour d’éventuels renvois explicites. Leur appartenance au même livre ne situe pas leurs scènes dans le château initial.
+## Rainbow Bridge et Sisters’ Prayer
+
+**Rainbow Bridge** · Dans les passages de fin consultés en anglais (EN22B, repères 170–171), le château au-dessus du monde des fées est le Nouvel Aincrad. Le rapprochement avec Midgard est une interprétation discutée dans la scène. Les interlocuteurs envisagent qu’un arc pourrait rejoindre le château une fois le 100ᵉ franchi. Le texte distingue l’absence actuelle de ce passage et une vision d’avenir. Aucune tête de pont ne peut être placée sur une façade du premier SAO. [D193](../divergences.md#d193).
+
+**Sisters’ Prayer** · Dans les passages lus en anglais (EN22S, lecture d’une nouvelle sur SAO, Teal Hills puis arrivée dans un autre monde), l’article sur l’opération de secours ne place pas les collines et les lacs dans SAO. Les collines à l’est relèvent de Serene Garden. La capitale évoquant la cour du Yamato appartient à Asuka Empire. L’envie exprimée de rejoindre le château ne constitue pas un relevé de son intérieur. Aucun de ces passages n’a reçu de numéro.
+
+Les [éditions vidéo](bonus.md) identifient les récits. Le [tome anglais](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) est la référence de ces deux lectures partielles. Les citations géographiques restent à contrôler sur le japonais des nouvelles.
 
 ## Le chalet habité, du premier soir aux images de la série
 
@@ -76,3 +82,14 @@ Dans la maison, plusieurs lampes ajoutées après l’achat diffusent une lumiè
 ### Les deux accès du cellier
 
 Le [schéma du logement](sugary-days.md) distingue les pièces du texte japonais, le bain de 2 × 4 m et la cour. Il rapproche deux vues du cellier sans superposer leurs fenêtres. Le [contrôle de la mesure de l’étage](../divergences.md#d117) distingue diamètre et rayon.
+
+### Les deux versions de The Day After
+
+Le [livret du disque 9 de la première saison](https://www.swordart-online.net/sp/package/vol9.html), dans la [traduction de tap-trans](https://taptaptaptaptap.net/the-day-after/), précède le recueil. Les passages correspondants du tome 22 sont lus en anglais. La concordance de deux états traduits de la même histoire ne vaut pas deux témoignages indépendants. Distinguer quatre plans de lecture.
+
+| Scène | Mesure ou détail | Emploi sur les plans |
+|---|---|---|
+| ALO au 8ᵉ, sections 2–3 | Marbre noir, chemin sur plusieurs dizaines de mètres vers le sud en partant du refuge. Dans le couvert, vol ascendant d’environ 50 m et tronc d’environ 10 m de diamètre. | Dans le premier SAO, le souvenir précis concerne la possibilité de toucher la dalle du 9ᵉ en escaladant. Les dimensions du tronc restent à ALO. |
+| ALO entre les plateaux, section 3 | Pendant l’ascension, un écart de sept niveaux correspond à 700 m. Devant le 27ᵉ, une avancée en acier longue d’environ 3 m sert d’assise. | Comparer ce pas vertical de 100 m aux [repères indépendants](../cartes/echelles.md) du premier SAO. La poutre concerne cette seule vue extérieure du Nouvel Aincrad. Le dénivelé total entre le 8ᵉ et le 27ᵉ serait tout autre. |
+| Souvenir du 27ᵉ | Rochers, extraction, nom transcrit *Ronbaru* dans le livret et *Rombal* dans le recueil anglais. Une salle cachée se reconnaît aux blocs de grès. | Un même bourg probable, à contrôler sur le japonais. Le nombre de portes reste ouvert. [D41](../divergences.md#d41) et [D191](../divergences.md#d191). |
+| Vision de rue, conversation et souvenir de la chambre | L’eau s’entend sous les lumières diffuses de la brume. Un arbre voisine l’auberge du 11ᵉ. Dans la vision intérieure, une seule fenêtre cadre les toits. | Le récit hésite encore entre les 11ᵉ et 12ᵉ pour la chambre vue en souvenir. La position de l’auberge est plus solide que le raccord entre la fenêtre et le canal. [D39](../divergences.md#d39) et [D42](../divergences.md#d42). |

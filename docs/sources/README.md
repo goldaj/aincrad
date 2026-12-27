@@ -2,12 +2,14 @@
 
 [Atlas](../../README.md) · [Japonais par étage](../originaux.md) · [Concordance des treize fichiers](../lectures.md) · [Table des écarts](../divergences.md) · [Toutes les références en CSV](../../donnees/sources.csv)
 
-Cette version du catalogue est arrêtée au 26 décembre 2026. Ses **1283 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **1147 adresses web de renvoi distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
+Cette version du catalogue est arrêtée au 27 décembre 2026. Ses **1322 identifiants** incluent les treize fichiers de lecture, les [plans étudiés de la saison 1](../visuel/README.md) et **1185 adresses web de renvoi distinctes**. Ces nombres comptent des entrées bibliographiques, des pages d’épisodes, des notices, des planches et des guides. Une même œuvre peut avoir plusieurs entrées. Le nombre d’œuvres lues en entier ne se déduit pas de ces totaux.
 
 Les [passages Dengeki indexés](dengeki.md) ont une adresse historique et une édition de remplacement. Le catalogue et le classeur donnent les liens des éditions. Le [tableau de correspondance](../../donnees/correspondance_dengeki.csv) garde les anciennes adresses et les repères des textes. Les anciennes adresses redirigées ne gonflent pas le décompte des liens.
 
 | Famille | Consultation réalisée | Ce qui reste à établir |
 |---|---|---|
+| [Disques et livrets japonais](bonus.md) | 18 notices de saison et un spécial. Croisement avec les quatre récits de SAO 22 et Sugary Days. | Commentaires audio, livrets illustrés et montages bonus non examinés par ce relevé. |
+| [Fictions de Kazuma Miki](editeur.md) | Seize livraisons du feuilleton et un récit antérieur. Repérage dans les textes japonais, y compris les avertissements. | Publications indépendantes. Les indications de décor sont hors notes. |
 | [Romans transmis](../lectures.md) et [passages japonais de SAO 1 et 2](sao-1-2.md) | Indexation du texte des cinq PDF et des huit ODT. [Contrôle des doublons et des cartes](scans.md), [relecture d’Aria](aria.md). Lecture ciblée des scènes, repères croisés de paragraphes et de pages, examen des planches des PDF. | Édition précise des traductions et contrôle intégral sur originaux japonais. Les exemplaires qui se recouvrent ne sont pas cumulés comme témoignages autonomes. |
 | [Romans et mangas](volumes.md) | Notices japonaises des 29 volumes principaux et des 10 Progressive repérés. Éditions anglaises, adaptations et titres associés. [Mangas Aincrad, Re:Aincrad, Progressive, Kiss and Fly et Ordinal Scale](mangas.md). [Contrôles des tomes ultérieurs](retours.md). | Textes et planches qui ne figurent pas dans les exemplaires ou les extraits accessibles. |
 | [Commentaires japonais de Kawahara](commentaires.md) | Onze épisodes et les adresses des messages. Diamètre du 22ᵉ, logements du 61ᵉ, bornes du 74ᵉ, équipement de la forge et portails. |
