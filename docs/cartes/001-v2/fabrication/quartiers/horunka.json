@@ -6,7 +6,7 @@
   "statut": "Implantation, matériaux, élévations et ornements du projet. Les motifs documentés portent les références des fiches de l’atlas.",
   "batis": [
     { "id": "restaurant", "type": "restaurant", "plan": [-1, -13, 21, 11, -0.04], "toit": "rouge", "croupe": true, "cheminee": -1, "facade": 1, "egout": 6.6, "faite": 10.1 },
-    { "id": "logement", "type": "logement", "plan": [33, 29, 18, 12, -0.14], "toit": "pots", "croupe": true, "cheminee": 1, "facade": -1, "egout": 5.9, "faite": 9.4 },
+    { "id": "logement", "type": "logement", "plan": [33, 29, 18, 12, -0.14], "toit": "pots", "croupe": true, "cheminee": 1, "facade": -1, "egout": 5.9, "faite": 9.4, "retrait": 1.48 },
     { "id": "armes-h", "type": "armes", "plan": [-24, 4, 16, 11, 1.53], "toit": "ardoise", "croupe": false, "cheminee": -1, "facade": -1, "egout": 4.3, "faite": 8.3 },
     { "id": "objets-h", "type": "objets", "plan": [22, -10, 15, 10, -0.23], "toit": "rouge", "croupe": true, "cheminee": 1, "facade": 1, "egout": 5.9, "faite": 9.1 },
     { "id": "etable", "type": "etable", "plan": [55, -9, 21, 10, 0.03], "toit": "pailles", "croupe": false, "cheminee": -1, "facade": 1, "egout": 3.8, "faite": 7.9 },
@@ -21,8 +21,14 @@
     { "largeur": 2.64, "points": [[-11, -34], [23, -46], [28, -77], [27, -115]] },
     { "largeur": 3.8, "points": [[0, 0], [42, 3], [74, 1], [107, 6]] },
     { "largeur": 2.6, "points": [[-55, 22], [-17, 17], [16, 23], [42, 20]] },
-    { "largeur": 2.8, "points": [[-45, -52], [-30, -33], [-37, -11], [0, 0]] }
+    { "largeur": 2.8, "points": [[-45, -52], [-32, -39], [-27.9, -29], [-27.8, -22], [-32, -13], [-27, -9], [-17, -6.5], [-14, -4]] }
   ],
+  "prolongements": [
+    { "piste": "ouest", "axe": "sud", "depuis": 92 },
+    { "piste": "nord-bois", "axe": "nord", "depuis": 62 },
+    { "piste": "lisiere", "axe": "est", "depuis": 87 }
+  ],
+  "verger": { "ouest": -15, "sud": -60 },
   "parcelles": [
     [-49, 75, 28, 37, 0.07, true], [-18, 75, 28, 40, 0.07, false],
     [25, 75, 28, 43, 0.07, false], [56, 75, 28, 46, 0.07, true]
