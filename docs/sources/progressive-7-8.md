@@ -66,3 +66,54 @@ Le texte évoque un édifice de quatre niveaux et une clôture d’au moins 3 m.
 La note de connaissance passe de 70 à **85 %**. Les trois hausses de 5 points concernent le bâti et deux degrés supplémentaires d’ambiance. Les positions des villages, les points de passage et l’eau étaient déjà identifiés sur la planche traduite. La confiance passe de 85 à **90 %** grâce aux descriptions de lumière, de chaleur, de pierre, de ventilation et d’humidité. Les proportions de la rue en escalier et du tronc de Harin restent des valeurs de traduction à contrôler.
 
 **Témoins.** BJP7, BJP8 et BJP9 sont des passages ou planches consultés directement dans les aperçus japonais, via ブラウザ試し読み. EP7 et EP8 identifient les lectures anglaises par scènes. Les renvois commerciaux désignent les éditions de référence. Les passages indexés ne garantissent pas la pagination d’un tirage particulier. La bêta garde sa propre fiche de comparaison à la suite des observations du plateau.
+
+## Les accès de Harin
+
+La [planche japonaise du tome 8](https://booklive.jp/product/index/title_id/382778/vol_no/008) place quatre trouées dans la forêt. L’[index de lecteurs](https://w.atwiki.jp/saop/pages/1506.html) les décrit selon les directions cardinales. Pour la circulation au pied du palais, les deux témoins sont les passages indexés du [tome 7 en anglais](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) et du [tome 7 en chinois traditionnel](https://www.eslite.com/product/1001125122682111789005), identifiants EP7 et ZP7. Les liens désignent les éditions de référence. L’aperçu japonais de la carte ne suffit pas à valider les cotes des traductions.
+
+### Du couvert au tronc
+
+```mermaid
+flowchart LR
+  A["Seuil sombre de la forêt"] --> B["Terrasse de pierre"]
+  B --> C["File de piliers émergés"]
+  C -.->|chute locale| D["Eau peu profonde par endroits"]
+  D -->|retour à pied| E["Escalier taillé dans la paroi"]
+  E --> B
+  C --> F["Place sur des piliers serrés"]
+  F --- G["Ponts courbes vers les autres voies"]
+  F --> H["Passage entre deux racines"]
+  H --> I["Ouverture naturelle au sud et porte en retrait"]
+  J["Fenêtre du 7ᵉ niveau du tronc"] -.->|descente suspendue| K["Piliers au pied de l’arbre"]
+  K --> L["Passage ouest"]
+  L --> M["Sortie sur les collines · vue de la tour"]
+```
+
+Le schéma laisse le premier accès sans direction absolue. La place rejoint les autres voies par des ponts courbes. La sortie occidentale décrite au retour est proche du point où la descente suspendue aboutit. Aucun escalier extérieur permanent ne découle de cet épisode. [D267](../divergences.md#d267).
+
+| Scène | Anglais | Chinois traditionnel | Ce que l’on peut placer |
+|---|---|---|---|
+| Sous le couvert, vers les repères 107–111 | Environ 100 pieds de large et autant de haut | Environ 30 m sur les deux axes | La section de la trouée. La file de pierres à l’intérieur est bien plus étroite. |
+| Les appuis | Moins de deux pieds pour certains, plus de quatre pour d’autres | Petits sommets d’environ 50 cm, grands d’au moins 1 m. Un interstice de 3 cm et un appui de 70 cm sont décrits. | Varier les diamètres. Aucun pas régulier ou diamètre universel ne se déduit de ces exemples. |
+| Au-dessus de l’eau, vers 111–117 | Environ 10 pieds de surélévation, eau d’un pied et demi à l’endroit de la chute | Environ 3 m au-dessus de l’eau, profondeur locale inférieure à 50 cm | Le lit est irrégulier. Les parties plus profondes sont distinctes du retour à pied. [D266](../divergences.md#d266). |
+| Place et arbre, vers 121 | Environ 100 m en fin de parcours, au moins 150 pieds de diamètre pour l’arbre. Ouverture de près de 30 pieds | Même ordre de grandeur pour la fin du trajet. Tronc de 50 m, ouverture proche de 10 m puis décrite comme dépassant 5 m | Les deux bornes de hauteur sont compatibles. Le tronc est plus large que ceux de Zumfut. [D74](../divergences.md#d74) et [D268](../divergences.md#d268). |
+| Au retour, vers 145–151 | Environ 150 pieds jusqu’au sol | Environ 50 m au départ, puis plus de 40 m restant lors d’une halte | Des lectures successives du trajet de descente. Elles ne donnent pas la hauteur totale de l’arbre. |
+
+Le son de l’eau rejoint celui des pas lorsque la terre cède à la pierre. La lumière verdâtre vient de champignons. Un éclairage extérieur apporté près d’eux fait tomber leur luminosité de proche en proche. Pour l’ambiance, séparer la teinte normale de l’assombrissement passager. Au seuil du palais, on trouve des éléments de bois à motif de chevrons, derrière l’ouverture naturelle.
+
+### Deuxième sous-sol du palais
+
+Le texte anglais, vers les repères 121 à 132, place le départ dans la partie ouest. La source distingue le souvenir du plan avant de bouger et les ouvertures observées en progressant.
+
+```mermaid
+flowchart LR
+  W["Partie ouest · grille de bois"] --> C["Noyau central"]
+  C --- N["Nord · deux portes voisines"]
+  N --- B["Fenêtre à barreaux près de la porte de gauche"]
+  C -.->|emplacement rappelé de mémoire| S["Sud · montée par escalier"]
+  C --- E["Couloir vers l’est · suite ouverte"]
+```
+
+La grille intérieure est faite de bois à section carrée d’environ un pouce, avec des intervalles horizontaux et verticaux de six pouces. Le texte chinois donne environ 3 et 15 cm. L’entraxe exact n’est pas établi. Le septième niveau de la fenêtre et le deuxième sous-sol sont internes à ce même arbre.
+
+Les traductions ajoutent des mesures à vérifier en japonais et des circulations locales. L’emprise générale des chemins et la coupe de l’arbre restent incomplètes. Les notes demeurent à **85 % de connaissance** et **90 % de confiance**.

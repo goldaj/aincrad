@@ -43,7 +43,7 @@ Le nom et la forme du lac, les quatre premiers secteurs, l’ordre des deux fran
 
 ### Lecture d’une coupe
 
-Le rayon extérieur de la cuvette est proche de 100 mètres et celui du bassin central proche de 15 mètres. Si l’on suppose des cercles concentriques, l’intervalle radial est de l’ordre de 85 mètres. **Cette estimation inclut l’emprise des bâtiments.** Elle ne mesure pas une allée, une largeur de cour libre ou un écart vertical. Le fond de la cuvette, le toit bas et le faîte central sont trois références différentes. Il faut relever séparément l’écart entre chacune et le bord naturel du plateau.
+Le passage anglais du repère 165 chiffre directement la distance du mur à la source à **environ 80 m**. La première estimation calculée, 85 m, supposait deux cercles concentriques de diamètres 200 et 30 m. Ces deux résultats n’ont pas la même origine. Le texte est prioritaire pour cette relation. Il reste à identifier la face du mur et le secteur exact de la cour pour savoir quelle place prennent les bâtiments. [D270](../divergences.md#d270).
 
 ### Ce que les autres supports ne permettent pas de trancher
 
@@ -66,3 +66,33 @@ La page 36 reproduite dans [un cours de lecture du japonais](https://alexanderwe
 Au niveau du sable, les parois qui encadrent la plage, celles du fond à droite et à gauche et celle de face se lisent encore très nettement. La ligne basse de la rive opposée se perd dans une brume blanche. Ce contraste donne une règle de composition pour la vue vers le centre. La largeur entre parois à l’approche et la largeur du lac ont des extrémités différentes. Le récit ne donne pas cinq rayons mesurés.
 
 Dans les collines traversées avant la descente, le paragraphe sur les cactus précise deux ordres de grandeur, presque 10 cm pour les épines et environ 2 cm de diamètre pour les petits fruits rouges. On peut en voir beaucoup depuis un même point, mais on ignore la surface parcourue par le regard. Le nombre d’au moins cent concerne les **plantes**. Il ne mesure ni le nombre de fruits par plante ni le nombre de plantes par hectare.
+
+## Trois coupes à Galey
+
+Le chapitre 8 du [tome 6 en anglais](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel), EP6, distingue les repères suivants. Les premières vues sur les toits se retrouvent vers 84–85 et le retour près de la porte vers 111 dans le témoin numérique. La description japonaise examinée à la section 6 ne s’étend pas à ces mesures.
+
+| Depuis | Vers | Lecture |
+|---|---|---|
+| Toit de l’aile ouest, côté cour | Dallage de la cour | Un parapet haut d’à peine un tiers de mètre borde un vide de l’ordre de 20 m. De l’autre côté du toit, presque 10 m de relief restent à franchir. Le faîte central atteint le rebord dans cette traduction. |
+| Pointe nord du massif | Sol extérieur et ouverture périphérique | Plus de 30 m à vue d’œil en contrebas. Sur la carte consultée dans le récit, la distance à l’ouverture du château flottant dépasse de peu 200 m. Cette dernière mesure est horizontale. |
+| Sommet rocheux à l’est de la porte sud | Passage entre les parapets, au-dessus de la porte | Environ 6 m de dénivelé. À l’ouest de ce passage, une entrée rectangulaire donne sur les marches vers la cour. |
+
+### Du toit à la cour
+
+```mermaid
+flowchart TD
+  A["Aile ouest"] --> B["Escalier au milieu de l’aile"]
+  B --> C["Toit bas · bord de la cour"]
+  C -.->|progression sur la couverture| D["Toit central à pignons"]
+  D -.->|franchissement exceptionnel| E["Rebord rocheux"]
+  E -->|plein nord| F["Pointe nord · falaise"]
+  F -->|vers l’est| G["Escalier à ciel ouvert taillé dans la pierre"]
+  G -.->|suite du parcours sur la crête| H["Au-dessus de la porte sud · côté est"]
+  H -.->|descente particulière| I["Passerelle sur la porte"]
+  I --> J["Escalier à l’ouest de la passerelle"]
+  J --> K["Cour dallée et source"]
+  K --> A
+  A --> L["Chambre du 3ᵉ niveau"]
+```
+
+Le parcours comporte plusieurs franchissements sans aménagement permanent décrit. On peut retenir un accès par l’escalier de l’aile et le retour depuis la passerelle tout en laissant ouverts les cheminements ordinaires entre les deux. L’escalier à ciel ouvert est rencontré sur le massif. Sa continuité avec l’escalier de la porte n’est pas donnée. [D265](../divergences.md#d265) · [D82](../divergences.md#d82).

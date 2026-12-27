@@ -263,6 +263,12 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D262 · Un raccourci met-il les deux tours en contact ?](#d262) | 4, 5, 7, 8 | Continuité physique ou passage instantané |
 | [D263 · Quel contour mesure 6 km et lequel mesure 20 m ?](#d263) | 8 | Partie d’un domaine et emprise de ville |
 | [D264 · Le douzième de la taverne désigne-t-il un autre plateau ?](#d264) | 8 | Niveaux intérieurs et circulation discontinue |
+| [D265 · Trois dénivelés depuis la crête de Galey ?](#d265) | 6 | Origines et points d’arrivée |
+| [D266 · Le pont de Harin est-il haut de 3 m et l’eau profonde de 3 m ?](#d266) | 7 | Sol, surface de l’eau et sommets |
+| [D267 · Quatre accès à la forêt signifient-ils quatre portes du palais ?](#d267) | 7 | Échelle du plan et circulation |
+| [D268 · La porte de Harin dépasse-t-elle cinq ou neuf mètres ?](#d268) | 7 | Seuil et repères d’observation |
+| [D269 · Quelle largeur donner à la rue en escalier de Volupta ?](#d269) | 7 | Arrondi ou adaptation des unités |
+| [D270 · Les quelque 80 m à Galey mesurent-ils la cour libre ?](#d270) | 6 | Texte et calcul sur deux cercles |
 
 ## D01
 
@@ -1353,7 +1359,7 @@ Les poutres latérales, les pièces sous la base et les appuis entre deux dalles
 Le chapitre 3 japonais place le sommet au 第百層 et décrit 99 niveaux au-dessus du premier. La section 9 d’Aria part de la même structure. Le texte T1 §4 et 369 et la note en V5 p. 4 donnent la clé du comptage.<br>
 [SAO 1 JP · 3.3](sources/dengeki.md#ex33) · [Aria JP · 9](sources/dengeki.md#exp9) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
-La planche V5 p. 5 et le texte p. 13 donnent 99 étages. V5 p. 27 emploie aussi centième pour le sommet. T1 §130 emploie 100 comme la planche F1 p. 7. Le passage français mêle parfois étages à franchir et niveaux du château.<br>
+La planche V5 p. 5 et le texte p. 13 donnent 99 étages. V5 p. 27 emploie aussi centième pour le sommet. T1 §130 emploie 100 comme la planche F1 p. 7. Le prologue anglais F1 p. 9 semble placer 100 plateaux au-dessus de la base. Les pages 22 et 44 du même fichier en donnent 100 au total. Le passage français mêle parfois étages à franchir et niveaux du château.<br>
 [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
@@ -1461,8 +1467,8 @@ Séparer les deux camps. Garder la gorge et la forme circulaire sur le premier, 
 Le deuxième tome de Progressive donne environ 30 m pour la largeur des trois grands troncs. Le septième tome anglais évoque une centaine de pieds, soit 30,48 m.<br>
 [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Planche traduite · 3](https://x.com/Niono_beater/status/2067920911773094020)
 
-Le palais de Harin s’élève dans un autre arbre, d’au moins 150 pieds dans la version anglaise, environ 46 m. La comparaison porte aussi sur les surfaces de section.<br>
-[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/)
+Le palais de Harin s’élève dans un autre arbre, d’au moins 150 pieds dans la version anglaise, environ 46 m. Le même passage en chinois donne 50 m à Harin et 30 m à Zumfut, avec une comparaison des surfaces de section.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Progressive JP 7](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/) · [Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005)
 
 **Incidence sur la carte**
 
@@ -4851,6 +4857,114 @@ La traduction de Progressive 9 indique le douzième niveau dans la roche. Des pa
 **Incidence sur la carte**
 
 Ne créer aucune liaison vers un autre plateau. Garder l’enchaînement réel des escaliers et l’exemple pédagogique séparés. Le décor intérieur reste au 8ᵉ. Le décompte total des niveaux demeure inconnu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D265
+
+### Trois dénivelés depuis la crête de Galey ?
+
+**Origines et points d’arrivée** · [6ᵉ](../etages/006.md)
+
+Le récit anglais de Canon II fait rejoindre le rebord naturel par le faîte central. Depuis la toiture basse, le relief se poursuit sur une dizaine de mètres. Du même toit, le regard plonge sur le dallage de la cour environ 20 m en contrebas.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+À la pointe nord du massif, le bord abrupt domine le terrain de plus de 30 m à vue d’œil. Après avoir continué vers l’est, l’observateur regarde la passerelle sur la porte sud depuis une hauteur de 6 m environ.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+**Incidence sur la carte**
+
+Placer trois coupes différentes, vers la cour, au nord puis au-dessus de la porte. La somme du relief au-dessus des ailes et du dénivelé intérieur ne prouve pas que le sol extérieur au nord soit dans le prolongement de la cour. D82 pour le faîte.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D266
+
+### Le pont de Harin est-il haut de 3 m et l’eau profonde de 3 m ?
+
+**Sol, surface de l’eau et sommets** · [7ᵉ](../etages/007.md)
+
+Au premier aperçu, le sol inondé est situé environ dix pieds sous les sommets plats. La description suivante emploie la surface de l’eau comme origine. À un endroit l’eau a environ un pied et demi de profondeur.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+Le chinois décrit des fûts émergeant d’environ 3 m. L’eau fait moins de 50 cm lors de la chute. Des trous plus profonds sont évoqués et on remonte par des marches à l’entrée du passage.<br>
+[Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005) · [Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+**Incidence sur la carte**
+
+Garder une cote de circulation de l’ordre de 3 m au-dessus de l’eau, avec variation du fond. Les formulations arrondies ne donnent ni profondeur constante ni vide supplémentaire de 3 m sous l’eau.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D267
+
+### Quatre accès à la forêt signifient-ils quatre portes du palais ?
+
+**Échelle du plan et circulation** · [7ᵉ](../etages/007.md)
+
+La carte japonaise du tome 8 figure quatre percées convergentes et l’index de lecteurs cite les quatre directions cardinales.<br>
+[Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Index du palais de Harin](https://w.atwiki.jp/saop/pages/1506.html)
+
+Les traversées en anglais et en chinois font arriver les piliers sur une plateforme reliée à d’autres voies par des ponts arqués. La porte principale est au sud. Au retour, le parcours passe par le corridor ouest.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005)
+
+**Incidence sur la carte**
+
+Distinguer chemin, place périphérique et entrée du tronc. Deux directions sont vérifiées dans les traductions. Le nombre de portes extérieures du palais reste ouvert.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D268
+
+### La porte de Harin dépasse-t-elle cinq ou neuf mètres ?
+
+**Seuil et repères d’observation** · [7ᵉ](../etages/007.md)
+
+L’ouverture naturelle est estimée à presque 30 pieds en anglais, environ 9 m. La traduction chinoise donne près de 10 m au premier regard.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel) · [Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005)
+
+Après le passage entre les racines, le chinois décrit à nouveau la cavité, cette fois avec une borne de plus de 5 m. Le vantail en bois est en retrait.<br>
+[Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005)
+
+**Incidence sur la carte**
+
+Ces valeurs sont compatibles. Ne pas imposer une deuxième porte ni donner aux vantaux la taille de l’ouverture naturelle.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D269
+
+### Quelle largeur donner à la rue en escalier de Volupta ?
+
+**Arrondi ou adaptation des unités** · [7ᵉ](../etages/007.md)
+
+Dans l’anglais, les terrasses font de l’ordre de dix pieds de profondeur sur trente de large. La voie occidentale semble environ moitié moins large.<br>
+[Progressive 7 EN · texte](https://yenpress.com/titles/9781975339913-sword-art-online-progressive-7-light-novel)
+
+Dans le chinois, la première grandeur est associée à 3 m avec un mot évoquant la surface, la largeur à environ 10 m. Le contexte est celui d’une voie fleurie.<br>
+[Progressive 7 ZH · texte](https://www.eslite.com/product/1001125122682111789005)
+
+**Incidence sur la carte**
+
+Retenir provisoirement des paliers de l’ordre de 3 m sur 9 à 10 m. Aucune valeur ne décrit la hauteur d’une marche. Le texte japonais reste à vérifier.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D270
+
+### Les quelque 80 m à Galey mesurent-ils la cour libre ?
+
+**Texte et calcul sur deux cercles** · [6ᵉ](../etages/006.md)
+
+Le récit anglais donne un peu plus de 200 m pour la largeur de Galey, environ 30 m pour la source du centre et environ 80 m entre le mur et la source.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel)
+
+Un calcul sur deux cercles concentriques de 200 m et 30 m de diamètre donne 85 m entre les tracés. Le premier Canon place des bâtiments dans la dépression, avec une cour en mosaïque.<br>
+[Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 5 ZH · Canon I](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-5-1)
+
+**Incidence sur la carte**
+
+Privilégier les 80 m de la description traduite pour la relation mur-source. Les 85 m dépendent des formes supposées et de la face du mur choisie. Ni l’épaisseur des bâtiments, ni la largeur libre et uniforme de la cour ne sont établies.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

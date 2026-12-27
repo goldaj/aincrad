@@ -6,6 +6,8 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 ## Forme et échelle
 
+Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux.
+
 | Élément | Information utilisable | Portée et repère |
 |---|---|---|
 | Structure | Pierre et acier, 100 plateaux superposés, profil global de cône tronqué. | [Prologue japonais](sources/dengeki.md#ex1), T1 §2–7 et §2757, F1 p. 9 et 302. [Édition japonaise](https://bookwalker.jp/dee3fcbcd2-ee0a-4c27-b944-8b0aa397ea02/). |
