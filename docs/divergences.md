@@ -285,6 +285,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D284 · Les 50 m de la tour donnent-ils la longueur d’un mur ?](#d284) | 6 | Diagonale, côté et diamètre |
 | [D285 · Le départ par le nord contredit-il la sortie par le sud ?](#d285) | 3 | Deux itinéraires et une carte incomplète |
 | [D286 · Que désigne la sculpture au sommet de chaque escalier ?](#d286) | 2, 3, 4, 5 | Seuil d’arrivée ou façade d’une tour |
+| [D287 · Le lit au niveau de la rue et le lit du fond sont-ils le même couchage ?](#d287) | 50 | Niveaux du commerce et image de la pièce |
+| [D288 · À l’aube, la neige brille-t-elle au sommet du puits ou à son pied ?](#d288) | 55 | Point éclairé et situation du regard |
+| [D289 · Une « place » au bout d’un transfert est-elle toujours la place du portail ?](#d289) | 50, 74, 75 | Départ, arrivée et raccord exceptionnel |
 
 ## D01
 
@@ -5269,6 +5272,60 @@ Pour l’entrée au 4ᵉ, le prologue oppose le canyon sec de la bêta à la bar
 **Incidence sur la carte**
 
 Rattacher la sculpture au seuil du plateau qui commence. Ne pas dupliquer la tête bovine sur toutes les portes du 2ᵉ. Ne pas matérialiser le relief de forteresse du 5ᵉ comme une vue géographique précise du 4ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D287
+
+### Le lit au niveau de la rue et le lit du fond sont-ils le même couchage ?
+
+**Niveaux du commerce et image de la pièce** · [50ᵉ](../etages/050.md)
+
+SAO 1 au fascicule 36 donne un fauteuil à bascule au niveau 二階 et un lit sommaire aménagé au 一階. Les deux textes français parlent du premier étage et du rez-de-chaussée, F1 du second et du premier niveau. T1 §828 mentionne ailleurs un lit personnel à Algade.<br>
+[SAO 1 · fascicule 36 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/036) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+L’épisode 9 à 20:36 montre un lit le long du mur, une table et un tabouret. L’épisode 10 à 06:35 montre un ensemble comparable, avec des câbles et des façades au-delà du vitrage. Aucun plan ne suit un escalier depuis le comptoir.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+
+**Incidence sur la carte**
+
+Un niveau au-dessus de la rue et un couchage temporaire en bas sont établis dans le récit. Ne pas déplacer tout le mobilier du haut pour identifier un lit de l’animé. La présence d’un lit dans la pièce dessinée ne localise pas le domicile personnel. D141 pour les autres traductions de 二階.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D288
+
+### À l’aube, la neige brille-t-elle au sommet du puits ou à son pied ?
+
+**Point éclairé et situation du regard** · [55ᵉ](../etages/055.md)
+
+T2 §1067 situe le scintillement au sommet après plusieurs réflexions sur la glace. T2 §1068 parle d’un réchaud. Le japonais disponible à partir de la théière emploie ランタン pour le support et confirme la neige sur place.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 84 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/084)
+
+F2 p. 119 et le passage en chinois décrivent la neige accumulée au fond et une lanterne. Dans l’épisode 7 à 13:42, le fond est clair et la périphérie ombrée. Un éclairage chaud beaucoup plus local était visible à 11:37.<br>
+[F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · village et neige](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
+
+**Incidence sur la carte**
+
+Pour l’ambiance, le fond clair de l’animé est exploitable. Le passage japonais consulté commence après l’indication sur le scintillement. Garder la hauteur du reflet en suspens. Séparer la lumière du ciel et l’objet qui chauffe la théière.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D289
+
+### Une « place » au bout d’un transfert est-elle toujours la place du portail ?
+
+**Départ, arrivée et raccord exceptionnel** · [50ᵉ](../etages/050.md) · [74ᵉ](../etages/074.md) · [75ᵉ](../etages/075.md)
+
+Dans le tome 1, le déplacement ordinaire part d’Algade au 50ᵉ pour un rendez-vous devant le portail du 74ᵉ. Le fascicule 20 donne le nom de départ. Le numéro de l’arrivée se lit dans les traductions et ce portail est repris au fascicule 32.<br>
+[SAO 1 · fascicule 20 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/020) · [SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+Le fascicule 52 annonce un passage jusqu’à un espace appelé 広場 devant la salle terminale. Le français emploie « zone » à l’annonce puis décrit un large couloir à deux rangées de piliers. L’épisode 13 oppose la place de Collinia et une galerie couverte.<br>
+[SAO 1 · fascicule 52 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/052) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+**Incidence sur la carte**
+
+Au 75ᵉ, distinguer la place de transfert de la ville, le passage temporaire, la galerie et le dôme. Le dégagement avant la porte ne prouve ni une seconde place urbaine ni une liaison continue en plein air. Garder le trajet du 50ᵉ au 74ᵉ dans une autre scène.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
