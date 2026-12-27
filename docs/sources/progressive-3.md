@@ -72,3 +72,47 @@ flowchart LR
 Un autre souvenir dans la section 6 du [tome 6 japonais](progressive-6.md) situe bien un lac navigable près de la capitale. Rien n’impose que la promenade de Barcarolle ait lieu sur ce même lac. Le tracé retient une proximité entre capitale et lac, sans mettre la salle haute au bord de l’eau. Aucun élément de Yofel ne fournit le nombre de tours de la résidence du 9ᵉ.
 
 **Traçabilité.** [Édition anglaise du roman 3](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel), [édition japonaise](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/). Les références EP3, EP4, EP6 et EP7 sont des passages de texte indexés. Les liens d’éditeur identifient les éditions. Les conversions des mesures anglaises sont arrondies. Les sources japonaises originales restent prioritaires.
+
+## Deux escaliers et une vidange
+
+Au sud, le texte anglais situe un petit trajet entre la fin du défilé et le pied de la tour. Au sommet, le chapitre 8 permet de distinguer deux espaces contigus. La coupe suit le sens dans lequel l’eau peut s’écouler quand la porte est ouverte depuis le hall. Entre deux états, l’eau peut recouvrir ou révéler le sol.
+
+```mermaid
+flowchart TD
+  subgraph F["Partie supérieure du labyrinthe du 4e"]
+    S["Salle rectangulaire sans fenêtre · granit gris"]
+    D["Deux battants épais · joint vertical"]
+    H["Hall circulaire avant la porte"]
+    G["Clôture autour du hall"]
+    S -->|"eau sous pression"| D
+    D -->|"ouverture vers le hall"| H
+    H -->|"ruissellement rapide"| G
+  end
+  G -->|"cascade"| E["Escalier descendant dans la tour"]
+  S -.->|"suite de la progression · départ non coté"| T["Escalier en colimaçon vers le 5e"]
+```
+
+- **À la montée**, on atteint d’abord le hall protégé par une clôture. L’eau peut s’échapper par le joint des battants. Une fois la porte ouverte, elle traverse le hall et la clôture avant de descendre l’escalier. Ce sens d’écoulement appartient à cette scène précise.
+- **Au-delà de la porte**, le sol et les parois sont en granit gris. Des points bleus en haut des piliers fournissent la lumière dans la pièce aveugle. La profondeur vaut environ 50 m dans le passage en chinois. La formulation anglaise donne au moins 50 yards, environ 45,7 m ou plus. Les deux formulations sont compatibles. Le siège exact des piliers et la largeur du rectangle demeurent inconnus. [D218](../divergences.md#d218)
+- **Vers le 5ᵉ**, une montée en spirale succède à la salle. Ni sa position dans le plan ni sa relation structurelle avec l’escalier d’approche ne sont établies. Même si la couleur et la forme de la salle rappellent des descriptions du [74ᵉ](../cartes/074.md), aucune de ces proportions ne lui est transférée.
+
+## Le dernier niveau de Yofel
+
+```mermaid
+flowchart TD
+  E["Dernier escalier intérieur"] -->|"à droite en arrivant"| C["Grande porte au niveau 5"]
+  C -.-> M["Ouverture dissimulée dans la façade"]
+  M -->|"descente sur les saillies"| F["Rebords de fenêtres décalés"]
+  F --> B["Près de l’entrée du niveau 1"]
+  O["Bout ouest d’un couloir"] --- W["Grande fenêtre sur le couchant"]
+```
+
+Les deux traductions placent l’ouverture haute à environ **15 m du sol**. Cinquante pieds font 15,24 m. La valeur de 15 m est assez précise pour ce témoignage. Diviser par quatre donnerait une hauteur moyenne d’étage seulement si le sol extérieur coïncidait avec le premier niveau et si l’on connaissait la hauteur du seuil par rapport au plancher. Ces conditions restent à contrôler.
+
+Le texte chinois décrit une saillie d’environ **50 cm**. L’anglais consulté donne **deux pouces**, soit 5,08 cm. La différence affecte la possibilité d’un appui sur la façade. Garder les deux valeurs ouvertes. Le couchant au bout du couloir est un repère de lumière indépendant. Il ne justifie pas une façade de fuite dirigée vers l’ouest. [D217](../divergences.md#d217)
+
+## Pourquoi les entrées de Rovia sont hautes
+
+Avant de voir l’eau dans la ville, le souvenir de la bêta décrit une chaussée pavée grise et des escaliers de pierre montant aux portes des maisons. Leur position au deuxième niveau paraît alors inhabituelle. Une fois les canaux visibles, la ville est blanche et la version définitive explique la position des seuils. Cela ne permet pas de fixer la profondeur des canaux à la hauteur d’un étage. [D216](../divergences.md#d216)
+
+**Passages contrôlés** — [Progressive 3 en anglais](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel), arrivée au quai, réception au château, sortie par le mur, seuil de la salle du sud et départ pour le 5ᵉ. [Progressive 3 en chinois](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1), section 8, hauteur et saillie à Yofel, lumière et profondeur de la salle. Les deux liens identifient les éditions. Les passages ont été lus en traduction dans des extraits indexés. L’[aperçu du texte japonais](https://booklive.jp/product/index/title_id/382778/vol_no/003) permet de consulter l’arrivée sur le plateau mais s’arrête en amont des deux cotes litigieuses.

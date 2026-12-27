@@ -214,6 +214,10 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D213 · Le blanc des blocs de Collinia fixe-t-il la roche ?](#d213) | 75 | Précision de traduction |
 | [D214 · Une ville lacustre et fleurie à Floria ?](#d214) | 24, 47 | Recomposition par un lecteur |
 | [D215 · Comment utiliser un décor quand aucun milieu du premier SAO n’a été retrouvé ?](#d215) | 32, 34, 37, 41, 43, 52, 54, 62, 64, 71 | Propositions indépendantes sans arbitrage officiel |
+| [D216 · Faut-il placer les portes de Rovia au-dessus de l’eau ?](#d216) | 4 | État antérieur et bâti conservé |
+| [D217 · De combien dépassent les rebords des fenêtres de Yofel ?](#d217) | 4 | Unités de deux traductions |
+| [D218 · Le hall rond mène-t-il à une salle de 50 m ?](#d218) | 4 | Profondeur, genre de mesure et deux espaces |
+| [D219 · La salle terminale est-elle rectangulaire ou circulaire ?](#d219) | 74 | Volume du roman et sol visible |
 
 ## D01
 
@@ -3920,6 +3924,78 @@ Des fictions japonaises et anglaises donnent par exemple une ville de vitraux au
 **Incidence sur la carte**
 
 Garder une connaissance à zéro. Utiliser les pistes comme options explicitement séparées, sans les intégrer par défaut ni relier les projets indépendants entre eux. La présence d’un portail générique ne constitue pas un plan.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D216
+
+### Faut-il placer les portes de Rovia au-dessus de l’eau ?
+
+**État antérieur et bâti conservé** · [4ᵉ](../etages/004.md)
+
+Le texte anglais de Progressive 3 se souvient d’escaliers de pierre menant aux entrées du deuxième niveau dans la ville grise de la bêta. La différence de terrain entre les versions est explicite dans le roman japonais.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003)
+
+En découvrant la ville blanche, le récit anglais explique les entrées hautes par la présence du canal. Le plan du tome 9 et le manga montrent un réseau navigable. La vieille maison de l’atelier donne accès à un niveau en contrebas.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Barcarolle · manga 1 JP](https://booklive.jp/product/index/title_id/572067/vol_no/001) · [Barcarolle · manga 2 JP](https://booklive.jp/product/index/title_id/572067/vol_no/002)
+
+**Incidence sur la carte**
+
+Retenir le rapport entre le seuil et le quai. Ne pas convertir la hauteur d’une porte en un étage entier de submersion. La réutilisation de chaque ancien escalier reste à vérifier. Voir D09.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D217
+
+### De combien dépassent les rebords des fenêtres de Yofel ?
+
+**Unités de deux traductions** · [4ᵉ](../etages/004.md)
+
+Dans le texte anglais, la sortie cachée du cinquième niveau domine le sol d’environ cinquante pieds. Les encadrements en saillie avancent de deux pouces, soit 5,08 cm.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+Dans le texte en chinois, l’ouverture est à environ 15 m du sol et le débord des fenêtres approche 50 cm. Les deux valeurs portent respectivement sur la hauteur et la saillie.<br>
+[Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1)
+
+**Incidence sur la carte**
+
+Conserver environ 15 m pour l’ouverture, sans l’assimiler à la hauteur du château. Le rapport est presque de dix pour la saillie. Contrôler le terme, la valeur et l’unité en japonais avant d’en tirer un profil de façade ou un appui praticable.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D218
+
+### Le hall rond mène-t-il à une salle de 50 m ?
+
+**Profondeur, genre de mesure et deux espaces** · [4ᵉ](../etages/004.md)
+
+Dans le texte anglais, le hall est circulaire et la pièce au-delà des battants est rectangulaire, profonde d’au moins cinquante yards, soit environ 45,7 m ou davantage. Un écoulement brutal traverse le hall.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
+
+Dans le passage en chinois, le rectangle a une profondeur estimée à environ 50 m. Les deux textes décrivent le granit, l’absence de fenêtres et la lumière bleue. La formule chinoise n’est pas une borne inférieure.<br>
+[Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1)
+
+**Incidence sur la carte**
+
+Ces valeurs sont compatibles. Ne pas les moyenner. Elles concernent la profondeur de la pièce rectangulaire, et non le diamètre du hall. Le sens d’écoulement ne donne ni pente générale ni profondeur de l’eau dans la tour.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D219
+
+### La salle terminale est-elle rectangulaire ou circulaire ?
+
+**Volume du roman et sol visible** · [74ᵉ](../etages/074.md)
+
+T1 §1055, V5 p. 79 et F1 p. 124 donnent à la salle un plan rectangulaire. Dans le passage japonais contrôlé juste après, l’entrée est loin du centre. Le manga montre des dalles rectangulaires. La forme d’une dalle n’établit pas le contour du mur.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 · fascicule 26 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/026) · [Re:Aincrad 7 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/007)
+
+Le plan en plongée de l’épisode 9 à 10:40 montre le contour d’un sol circulaire strié d’anneaux et bordé de feux bleus sur fond jaune. Une image d’Integral Factor reprend ce motif.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [IF · 74ᵉ, pierres bleues et fond réutilisé](https://www.4gamer.net/games/396/G039655/20211013088/)
+
+**Incidence sur la carte**
+
+Retenir le rectangle comme lecture provisoire du roman. Le disque est un sol visible dans l’adaptation. L’inscrire dans le rectangle serait un raccord proposé, pas une mesure de la salle. Chercher le contour dans le texte japonais juste avant le fascicule 26.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

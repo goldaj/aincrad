@@ -28,7 +28,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [001](../etages/001.md) | 10 | 7 | — | 12 | 6 | — | 29 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 11 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
-| [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 16 |
+| [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 21 |
 | [005](../etages/005.md) | — | 4 | — | 1 | 1 | 3 | 12 |
 | [006](../etages/006.md) | — | 11 | — | — | 2 | 3 | 17 |
 | [007](../etages/007.md) | — | 11 | — | — | 5 | 1 | 8 |
@@ -98,7 +98,7 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | [071](../etages/071.md) | — | — | — | — | — | — | — |
 | [072](../etages/072.md) | — | — | — | — | — | — | 2 |
 | [073](../etages/073.md) | — | — | — | — | — | — | 1 |
-| [074](../etages/074.md) | 4 | — | — | 5 | 2 | 1 | 7 |
+| [074](../etages/074.md) | 4 | — | — | 6 | 2 | 1 | 7 |
 | [075](../etages/075.md) | 3 | — | — | 4 | 1 | — | 5 |
 | [076](../etages/076.md) | — | — | — | — | — | — | 1 |
 | [077](../etages/077.md) | — | — | — | — | — | — | — |

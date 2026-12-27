@@ -63,3 +63,13 @@ Le [dossier des décors](../sources/direction-artistique.md) confronte l’inten
 ## Course au 46ᵉ
 
 Le Renne au nez rouge, T2 §2617 et F2 p. 280, donne **environ 30 m en cinq secondes** avant de déboucher au-dehors. Les grottes sont décrites dans le passage précédent. Le premier point de la course est inconnu. On ne peut pas exclure que la distance corresponde à toute la vallée. On ne peut pas non plus s’en servir pour fixer le fond d’une cavité ou la longueur de la falaise. [Schéma du passage](046.md) · [D201](../divergences.md#d201).
+
+## Deux mesures à Yofel et une dans la tour
+
+| Élément du 4ᵉ | Anglais EP3 | Chinois ZP3 | Usage |
+|---|---|---|---|
+| Ouverture du dernier niveau de Yofel | Environ 50 pieds | Environ 15 m | Situer le seuil à environ 15 m du sol. Aucun renseignement sur la hauteur de la toiture |
+| Saillie extérieure des fenêtres | Deux pouces, soit 5,08 cm | Environ 50 cm | Mesure suspendue. Le facteur proche de dix change le profil de façade |
+| Profondeur de la salle rectangulaire de la tour | Au moins 50 yards, soit au moins 45,72 m | Environ 50 m | Ordres de grandeur compatibles. Aucun diamètre du hall circulaire ne s’en déduit |
+
+[Coupe des accès de la tour et du château](../sources/progressive-3.md#deux-escaliers-et-une-vidange) · [D217](../divergences.md#d217) · [D218](../divergences.md#d218). Ces trois indications sont en attente du passage japonais.
