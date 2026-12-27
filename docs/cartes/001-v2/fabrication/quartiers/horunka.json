@@ -1,0 +1,37 @@
+{
+  "format": "aincrad.quartier/1",
+  "repere": "horunka",
+  "cadre": 250,
+  "origine": "Centrer sur le repère du plan. X est, Y sud, en mètres. Angles locaux en radians horaires.",
+  "statut": "Implantation, matériaux, élévations et ornements du projet. Les motifs documentés portent les références des fiches de l’atlas.",
+  "batis": [
+    { "id": "restaurant", "type": "restaurant", "plan": [-1, -13, 21, 11, -0.04], "toit": "rouge", "croupe": true, "cheminee": -1, "facade": 1, "egout": 6.6, "faite": 10.1 },
+    { "id": "logement", "type": "logement", "plan": [33, 29, 18, 12, -0.14], "toit": "pots", "croupe": true, "cheminee": 1, "facade": -1, "egout": 5.9, "faite": 9.4 },
+    { "id": "armes-h", "type": "armes", "plan": [-24, 4, 16, 11, 1.53], "toit": "ardoise", "croupe": false, "cheminee": -1, "facade": -1, "egout": 4.3, "faite": 8.3 },
+    { "id": "objets-h", "type": "objets", "plan": [22, -10, 15, 10, -0.23], "toit": "rouge", "croupe": true, "cheminee": 1, "facade": 1, "egout": 5.9, "faite": 9.1 },
+    { "id": "etable", "type": "etable", "plan": [55, -9, 21, 10, 0.03], "toit": "pailles", "croupe": false, "cheminee": -1, "facade": 1, "egout": 3.8, "faite": 7.9 },
+    { "id": "auberge-h", "type": "auberge", "plan": [-41, -25, 19, 12, -0.45], "toit": "pale", "croupe": true, "cheminee": -1, "facade": 1, "egout": 7.1, "faite": 11.5 },
+    { "id": "maison-ouest", "type": "maison", "plan": [-44, 8, 15, 10, 0.22], "toit": "pots", "croupe": true, "cheminee": 1, "facade": 1, "egout": 4.1, "faite": 7.5 },
+    { "id": "maison-sud", "type": "maison", "plan": [-23, 34, 21, 12, 0.14], "toit": "pots", "croupe": true, "cheminee": 1, "facade": -1, "egout": 5.7, "faite": 9.2 },
+    { "id": "maison-verger", "type": "maison", "plan": [16, -33, 17, 10, -0.06], "toit": "rouge", "croupe": false, "cheminee": -1, "facade": 1, "egout": 4.2, "faite": 7.8 },
+    { "id": "maison-est", "type": "maison", "plan": [41, -31, 17, 10, 0.2], "toit": "pale", "croupe": false, "cheminee": -1, "facade": 1, "egout": 5.8, "faite": 9.8 }
+  ],
+  "chemins": [
+    { "largeur": 4.15, "points": [[0, 106], [0, 41], [0, 0], [-14, -4], [-15, -17], [-11, -34], [-19, -55], [-23, -73]] },
+    { "largeur": 2.64, "points": [[-11, -34], [23, -46], [28, -77], [27, -115]] },
+    { "largeur": 3.8, "points": [[0, 0], [42, 3], [74, 1], [107, 6]] },
+    { "largeur": 2.6, "points": [[-55, 22], [-17, 17], [16, 23], [42, 20]] },
+    { "largeur": 2.8, "points": [[-45, -52], [-30, -33], [-37, -11], [0, 0]] }
+  ],
+  "parcelles": [
+    [-49, 75, 28, 37, 0.07, true], [-18, 75, 28, 40, 0.07, false],
+    [25, 75, 28, 43, 0.07, false], [56, 75, 28, 46, 0.07, true]
+  ],
+  "barrieres": [
+    [[62, -16], [65, -41], [111, -37], [113, -4]],
+    [[100, 12], [99, 35], [62, 29], [60, 8]]
+  ],
+  "eau": [-8, 7, 2.8],
+  "porte": [-19, -55, 4.5],
+  "meules": [[40, -15], [43, -15], [46, -15], [49, -15]]
+}

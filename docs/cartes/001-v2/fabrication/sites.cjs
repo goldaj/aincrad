@@ -107,85 +107,21 @@ function horunka(q) {
     keep,
   } = q;
 
-  for (let j = 0; j < 4; j++) jardin(q, -49 + 31 * j + (j > 1 ? 12 : 0), 75, 28, 37 + 3 * j, 0.07, j % 3 === 0);
-  // Chemin du sud et embranchement entre la porte et le verger.
-  chemin(
-    q,
-    [
-      [0, 106],
-      [0, 41],
-      [0, 0],
-      [-14, -4],
-      [-15, -17],
-      [-11, -34],
-      [-19, -55],
-      [-23, -73],
-    ],
-    4.15,
-  );
-  chemin(
-    q,
-    [
-      [-11, -34],
-      [23, -46],
-      [28, -77],
-      [27, -115],
-    ],
-    2.64,
-  );
-  chemin(
-    q,
-    [
-      [0, 0],
-      [42, 3],
-      [74, 1],
-      [107, 6],
-    ],
-    3.8,
-  );
-  chemin(
-    q,
-    [
-      [-55, 22],
-      [-17, 17],
-      [16, 23],
-      [42, 20],
-    ],
-    2.6,
-  );
-  chemin(
-    q,
-    [
-      [-45, -52],
-      [-30, -33],
-      [-37, -11],
-      [0, 0],
-    ],
-    2.8,
-  );
-  // Restaurant au centre, logement au SE, atelier, échoppe et petite étable.
-  const batis = [
-    [-1, -13, 21, 11, -0.04, rouge, "restaurant"],
-    [33, 29, 18, 12, -0.14, pots, "logement"],
-    [-24, 4, 16, 11, 1.53, ardoise, "armes"],
-    [22, -10, 15, 10, -0.23, rouge, "objets"],
-    [55, -9, 21, 10, 0.03, pailles, "etable"],
-    [-41, -25, 19, 12, -0.45, pale, "auberge"],
-    [-44, 8, 15, 10, 0.22, pots, "maison"],
-    [-23, 34, 21, 12, 0.14, pots, "maison"],
-    [16, -33, 17, 10, -0.06, rouge, "maison"],
-    [41, -31, 17, 10, 0.2, pale, "maison"],
-  ];
-  for (let b of batis) {
-    const [x, y, w, h, a, c, lib] = b;
-    toit(x, y, w, h, a, c, true, "horunka-" + lib);
+  const plan = require("./quartiers/horunka.json");
+  const couleurs = { rouge, pots, ardoise, pailles, pale };
+  for (const parcelle of plan.parcelles) jardin(q, ...parcelle);
+  for (const rue of plan.chemins) chemin(q, rue.points, rue.largeur);
+  for (const b of plan.batis) {
+    const [x, y, w, h, a] = b.plan;
+    toit(x, y, w, h, a, couleurs[b.toit], true, "horunka-" + b.type, b);
     fl(x + w * 0.4, y + h * 0.47, 1.5);
   }
+  const [gx, gy, demi] = plan.porte;
   for (let j of [-1, 1]) {
-    disc(-19 + j * 4.5, -55, 2.1, brun);
-    dome(-19 + j * 4.5, -55, 2, rouge, 8);
-    line(-19 + j * 5, -55, -19 + j * 17, -51, brun, 0.83);
-    line(-19 + j * 5, -55.4, -19 + j * 17, -51.4, clair, 0.25);
+    disc(gx + j * demi, gy, 2.1, brun);
+    dome(gx + j * demi, gy, 2, rouge, 8);
+    line(gx + j * (demi + 0.5), gy, gx + j * 17, gy + 4, brun, 0.83);
+    line(gx + j * (demi + 0.5), gy - 0.4, gx + j * 17, gy + 3.6, clair, 0.25);
   }
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 5; j++) {
@@ -199,20 +135,7 @@ function horunka(q) {
       y = r(-40, -4);
     disc(x, y, 0.5, "#ffec92");
   }
-  for (let a of [
-    [
-      [62, -16],
-      [65, -41],
-      [111, -37],
-      [113, -4],
-    ],
-    [
-      [100, 12],
-      [99, 35],
-      [62, 29],
-      [60, 8],
-    ],
-  ]) {
+  for (const a of plan.barrieres) {
     path(joins(a), brun, 1.1);
     path(joins(a), "#fed495", 0.46);
     for (let pt of a) disc(...pt, 0.93, brun);
@@ -232,12 +155,12 @@ function horunka(q) {
     [9, 46],
   ])
     tree(x, y, 4.2, 3);
-  eauVive(-8, 7, 2.8);
+  eauVive(...plan.eau);
   box(-6, -6.8, 11, 1.8, brun);
   box(-5, -6.4, 10, 1.3, clair);
-  for (let i = 0; i < 4; i++) {
-    disc(40 + i * 3, -15, 1.3, "#816040");
-    disc(39.6 + i * 3, -15.4, 1.3, "#e7c576");
+  for (const [x, y] of plan.meules) {
+    disc(x, y, 1.3, "#816040");
+    disc(x - 0.4, y - 0.4, 1.3, "#e7c576");
   }
 }
 function village(q) {

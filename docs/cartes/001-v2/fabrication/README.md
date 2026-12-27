@@ -45,3 +45,11 @@ La numérotation des passages L suit [ordre-lectures.txt](ordre-lectures.txt). L
 - `node autonome.cjs chemin-de-sortie.html dossier-de-cache` garde facultativement des copies réduites de tuiles hors du dépôt. Ce cache est identifié par le contenu et les paramètres d’encodage. La copie portable emploie les mêmes fiches, coordonnées et profils. Les tuiles de 2 090 px passent à 836 px pour le paysage et à 1 092 px pour les gros plans.
 
 Les assertions mesurent la cohérence interne de cette édition. La fiabilité d’un fait relève de sa source. Un chemin continu en plan reste à valider avec les volumes en trois dimensions.
+
+## Quartier partagé entre le dessin et la maquette
+
+Le [profil d’Horunka](quartiers/horunka.json) porte les dix rectangles de toiture, les chemins locaux, les quatre parcelles, les enclos et plusieurs détails. Les positions sont relatives au centre du village, avec x est et y sud en mètres. Le cinquième nombre du tableau `plan` est l’angle en radians horaires. [Les pinceaux](pinceaux.cjs) et les [sites](sites.cjs) reprennent les mêmes emprises que la modélisation. Le CSV du lecteur les exprime en coordonnées de plateau et en degrés au centième.
+
+La forme de toiture et le côté de la cheminée sont fixés pour chaque bâtiment. L’ancien tirage pseudo-aléatoire reste consommé pour préserver les motifs voisins. `facade` désigne le côté de la porte sur l’axe local y. `egout` et `faite` donnent les hauteurs proposées en mètres au-dessus du terrain. Les variantes d’élévation ne changent aucune mesure de l’œuvre.
+
+Après retouche de ce quartier, extraire le cadre de 250 m et régénérer son étude de volumes. Pour le dessin, utiliser les commandes de [l’atelier](../../../../outils/README.md) et contrôler les feuilles touchées. La position des trois sorties au-delà de la zone bâtie reste dans [la géographie générale](geographie.cjs).

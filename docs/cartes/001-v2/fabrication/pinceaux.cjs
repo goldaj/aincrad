@@ -154,7 +154,7 @@ function outil(ctx, seed = 1615, collect = null) {
       box(i, y, 0.38, b, "#ffffe36d");
     }
   }
-  function toit(x, y, w, h, a = 0, c = choice(palette), detail = true, kind = "toit") {
+  function toit(x, y, w, h, a = 0, c = choice(palette), detail = true, kind = "toit", volume = null) {
     keep(kind, x, y, w, h, a);
     at(x, y, a);
     const X = -w / 2,
@@ -167,7 +167,7 @@ function outil(ctx, seed = 1615, collect = null) {
     box(X + dx * 0.19 - 1, Y + dy * 0.21 - 1, w + 2, h + 2, "#445166");
     box(X - 0.65, Y - 0.65, w + 1.3, h + 1.3, clair);
     tile(X, Y, w, h, c, detail);
-    let hipped = fade < 0.67;
+    const hipped = volume?.croupe ?? fade < 0.67;
     const l = hipped ? min(w * 0.29, h * 0.39) : 0.18;
     if (hipped) {
       poly(
@@ -201,7 +201,7 @@ function outil(ctx, seed = 1615, collect = null) {
     line(X + l, 0, -X - l, 0, "#5b444678", 1.25);
     line(X + l, -0.35, -X - l, -0.35, "#fffce7", 0.8);
     if (detail && w > 7) {
-      let q = fade < 0.55 ? 1 : -1;
+      const q = volume?.cheminee ?? (fade < 0.55 ? 1 : -1);
       stone(q * w * 0.24 - 1, Y * 0.6, 1.9, 1.7);
       box(q * w * 0.24 - 0.6, Y * 0.6 + 0.34, 1, 0.85, "#505364");
       if (w > 16) {
