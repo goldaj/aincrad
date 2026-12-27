@@ -95,7 +95,7 @@ def tableau(path, rows):
 
 
 def observer(p, flux, sortie):
-    attendus = json.loads(next(flux))
+    attendus = json.loads(flux.readline())
     obtenus = [dict(q, sol=p.relief.altitude(q["x"], q["y"])) for q in p.objets.values()]
     ecarts = {"objets": 0, "cadres": 0, "effectifs": 0}
     exemples = []
@@ -197,7 +197,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         bilan = lancer(args.sortie, args.carte, ETUDE if args.etude else None)
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError, StopIteration) as exc:
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         cli.error(f"Contrôle interrompu · {exc}")
     print(json.dumps(bilan, ensure_ascii=False, indent=2))
     sys.exit(0 if bilan["concordance"] else 1)

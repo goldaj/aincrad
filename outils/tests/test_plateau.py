@@ -2,12 +2,13 @@
 
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from atelier.plateau import Cadre, Plateau, centieme  # noqa: E402
-from audit.zones import different, egal, temoins  # noqa: E402
+from audit.zones import different, egal, observer, temoins  # noqa: E402
 
 
 class Lecture(unittest.TestCase):
@@ -78,6 +79,19 @@ class Lecture(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             list(self.p.tuiles(self.p.cadrer(lieu="cite"), -1))
+
+    def test_flux_enveloppe_windows(self):
+        # NamedTemporaryFile est itérable, mais next(f) n’est pas portable entre les systèmes.
+        class Exemple:
+            plan = {"implantations": 0}
+            objets, sites = {}, {}
+
+        with tempfile.TemporaryDirectory() as dossier, tempfile.NamedTemporaryFile(mode="w+b") as f:
+            f.write(b"[]\n")
+            f.seek(0)
+            obs = observer(Exemple(), f, Path(dossier))
+            self.assertEqual(obs["cadres"], 0)
+            self.assertFalse(any(obs["ecarts"].values()))
 
     def test_temoin(self):
         self.assertEqual(sum(temoins().values()), 5)
