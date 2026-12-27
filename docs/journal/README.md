@@ -336,6 +336,10 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 > **Utilisateur** — Comparer les possibilités d’extension du premier plateau après le village, avec une préférence pour une grande zone ou, surtout, pour l’étage entier en qualité réduite. Demande un tableau et une recommandation argumentée dans le dépôt selon GOLD-R&D. Aucun développement pour le moment.
 >
 > **Assistant** — Propose une représentation générale du plateau et une promenade qui s’étend depuis Horunka vers la porte nord-ouest de la Cité. Distingue la couverture visuelle, les trajets praticables et la finition de près. Le choix reste ouvert et les essais sont proposés pour plus tard.
+>
+> **Utilisateur** — Retient la stratégie recommandée et demande de consigner toutes les étapes pour l’agent suivant. Horunka servira de référence de qualité. Développer progressivement les outils d’industrialisation, conserver l’originalité et l’innovation et éviter la répétition visible des mêmes ressources.
+>
+> **Assistant** — La [feuille de route](../atelier/feuille-de-route-001.md) précise les cinq phases, les dix priorités de finition, les quatre états de production et la méthode de réemploi. La version 0.2.0 fournit un témoin disponible. Le relevé du premier raccord sud a été vérifié sur le plan. Les contrôles en jeu de cette extension restent à faire.
 
 - **Utilisateur** — Faire d’Horunka et de ses abords un premier secteur explorable à l’échelle 1:1, avec l’animé pour référence visuelle. Demande de marche en vue subjective, de caméra libre et d’un mode VR. Pouvoir régler la qualité et l’horizon, suivre les performances et récupérer des journaux détaillés sur ce PC ou un autre.
 - **Assistant** — Choix d’un projet Godot natif pour Windows x64, avec un lancement OpenXR. Conserver le plan et les dix bâtiments du quartier. Aucun casque détecté au début de la séance.

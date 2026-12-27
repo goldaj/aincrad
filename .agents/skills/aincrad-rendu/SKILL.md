@@ -9,6 +9,7 @@ Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/R
 
 ## Réutiliser
 
+- Pour étendre le premier plateau, commencer par le [point de reprise](../../../docs/atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). Comparer la qualité aux [vues témoins d’Horunka](../../../docs/atelier/feuille-de-route-001.md#horunka-comme-référence-de-qualité). Définir les silhouettes et les vues propres au lieu, conserver les retouches manuelles à la régénération et [rechercher les motifs répétés](../../../docs/atelier/feuille-de-route-001.md#industrialiser-en-gardant-des-lieux-reconnaissables) à pied et en hauteur. Compléter la fiche de reprise avec chaque livraison.
 - Vérifier [la répartition et la révision](../../../PROJECT_TOOLKIT.md#scènes-3d). Consulter `skills/scene-3d-qa/SKILL.md` dans la copie d’Agent Toolkit pour les GLB, placements et mesures. Lier cette version avant de lancer Blender, la validation des ressources, le banc ou l’emballage.
 - Pour chaque [nouvelle zone](../../../docs/atelier/README.md#dune-zone-à-la-suivante), commencer par ses repères, ses seuils, quelques vues et le raccord avec la zone voisine. Garder les modèles et les décisions propres au lieu séparés des composants du plateau. Factoriser ce qui est partagé par deux utilisations réelles. Un besoin commun à d’autres projets va dans Agent Toolkit avec exemple indépendant et preuve de parité.
 

@@ -2,17 +2,18 @@
 
 [Atelier](README.md#dune-zone-à-la-suivante) · [Carte V2](../cartes/001-v2/README.md) · [Promenade](../horunka/README.md) · [Journal](../journal/README.md#27-décembre-2026--horunka-sur-pc-et-en-réalité-virtuelle)
 
-**27 décembre 2026 · Proposition à discuter après la finition d’Horunka.** Aucun développement engagé, aucun essai de l’extension effectué.
+**27 décembre 2026 · Option 5 retenue à la suite de la discussion.** Consulter la [feuille de route et le point de reprise](feuille-de-route-001.md). Cette note conserve les variantes, les motifs du choix et le protocole à utiliser lors des futurs essais.
 
-Je recommande de **donner une forme à tout le plateau et de faire grandir la promenade depuis Horunka**. Le premier voyage aurait une destination visible au sortir des bois, la porte nord-ouest de la Cité du Départ. On pourrait la rejoindre avant de devoir dessiner chacune des rues derrière le rempart.
+Le projet vise à **donner une forme à tout le plateau et à faire grandir la promenade depuis Horunka**. Le premier voyage a pour destination la porte nord-ouest de la Cité du Départ. On pourrait la rejoindre avant de devoir dessiner chacune des rues derrière le rempart.
 
 ## Ce que signifie « avoir tout le premier étage »
 
 | État du décor | Ce que le visiteur peut faire | Ce qui reste à vérifier |
 |---|---|---|
 | Représenté | Survoler le relief, reconnaître les forêts et les villes, comprendre où passent les routes. | Une route dessinée peut encore buter sur un talus ou un pont sans tablier. |
-| Praticable | Marcher entre deux lieux, quitter le chemin sur les abords ouverts et revenir sans rupture. | Un trajet réussi ne dit rien des secteurs voisins ni de la finition. |
+| Explorable | Marcher entre deux lieux, quitter le chemin sur les abords ouverts et revenir sans rupture. | Un trajet réussi ne dit rien des secteurs voisins ni de la finition. |
 | Détaillé | S’arrêter à un pas d’un tronc, se retourner, inspecter un seuil et retrouver la qualité recherchée à Horunka. | L’appréciation visuelle du joueur reste distincte des contrôles de circulation. |
+| Finalisé | Retrouver la composition et les détails du secteur dans la version livrée. | Relire les [preuves de livraison](feuille-de-route-001.md#suivre-chaque-secteur) et les limites par profil. |
 
 Suivre séparément la surface représentée, les liaisons effectivement parcourues dans les deux sens et les secteurs revus à hauteur d’œil. Une seule jauge masquerait le travail restant.
 
@@ -26,7 +27,7 @@ Les avantages et les risques ci-dessous sont des hypothèses de production. Aucu
 | **2. Rendre tout l’extérieur praticable en version simplifiée**, puis détailler | On peut tenter de vraies traversées, juger les distances, contourner un massif et choisir les prochains lieux en les visitant. | Même sommaires, les traversées d’eau, les pentes et les rues demandent des raccords. On risque de refaire beaucoup de volumes provisoires et de laisser longtemps des lieux pauvres de près. | Si la liberté d’aller partout dès la première version prime sur la finition des abords. |
 | **3. Détailler un autre lieu isolé**, par exemple le pont et la ferme de Tolbana | On apprend à traiter une architecture différente et on obtient une seconde scène marquante. | Le voyage reste impossible. Des accès, niveaux ou perspectives peuvent devoir changer lors du raccord. | Pour lever une difficulté artistique précise avant de répéter un ouvrage ailleurs. |
 | **4. Relier d’abord deux destinations** par un seul parcours soigné | Chaque avancée se ressent en marchant. On découvre les défauts de transition sur un trajet complet. | Un détour ou un survol révèle vite les limites du décor. Les terres éloignées restent absentes. | Si l’objectif immédiat est une traversée mémorable. |
-| **5. Représenter tout le plateau et étendre la marche par régions voisines** | Le paysage lointain donne du sens aux trajets. Chaque nouvelle région prolonge la précédente et peut conserver ses formes simples pour les vues éloignées. | Il faut maintenir l’accord entre silhouette et décor proche. On peut voir une destination avant de pouvoir l’atteindre. | **Choix proposé** pour concilier l’échelle de l’étage, la liberté de détour et la priorité à la marche. |
+| **5. Représenter tout le plateau et étendre la marche par régions voisines** | Le paysage lointain donne du sens aux trajets. Chaque nouvelle région prolonge la précédente et peut conserver ses formes simples pour les vues éloignées. | Il faut maintenir l’accord entre silhouette et décor proche. On peut voir une destination avant de pouvoir l’atteindre. | **Choix retenu** pour concilier l’échelle de l’étage, la liberté de détour et la priorité à la marche. |
 
 ## Pourquoi combiner les deux premières approches
 
@@ -34,12 +35,9 @@ La [V2](../cartes/001-v2/donnees/README.md#mesurer-un-emplacement) dessine un di
 
 La [promenade actuelle](../horunka/secteurs.md) couvre un rayon de **300 m**. Les plantations se chargent par secteurs. Le terrain, les bâtiments et les collisions proches restent disponibles dans le pilote. Le premier risque à lever est donc le passage d’un sol et de ses obstacles au suivant. Une grande forêt supplémentaire testerait mal les vues sur la ville. Une maquette générale vue du ciel laisserait ce passage sans réponse.
 
-### Ordre proposé
+### Ordre retenu
 
-1. **Franchir une première limite.** Une fois Horunka terminé, partir de la place, sortir par les champs du sud, dépasser le rayon actuel dans le bois et revenir. Garder la version achevée du village comme témoin. Vérifier ce raccord avant de le multiplier.
-2. **Donner une silhouette à l’étage entier.** Reprendre le relief de la V2, les eaux, les masses forestières, le ressaut de Dalhari, les grands axes, les remparts et les volumes des bourgs. Garder la même implantation à toutes les distances. Limiter le chargement détaillé au voisinage utile du visiteur. Pour la porte, proposer dès ce stade une ouverture dans l’axe de la route et à son niveau. Les ferrures peuvent attendre.
-3. **Ouvrir une vraie région autour du premier trajet.** Depuis Horunka, traverser la forêt, déboucher dans la prairie de l’ouest et rejoindre la porte nord-ouest de la Cité. Prévoir des détours dans les prés et une vue de retour vers les bois. S’arrêter au seuil évite de faire dépendre la sortie de l’aménagement de la Cité entière.
-4. **Choisir la suite à pied.** Au nord, le chemin des racines mène jusqu’à l’entrée de la grotte, sur **1,63 km** de plan. Ce second axe éprouverait le sous-bois et la paroi. La galerie relève d’un chantier distinct. À chaque extension, conserver les formes utiles de loin et remplacer localement celles qui trahissent l’échelle de près.
+Les [cinq phases](feuille-de-route-001.md#les-cinq-phases) séparent le premier raccord, la représentation générale, l’extension des paysages naturels, le premier voyage et la finition progressive du plateau. Les [dix priorités](feuille-de-route-001.md#ordre-de-travail-sur-le-plateau) donnent les accès à préparer avant de détailler les lieux.
 
 **Pourquoi partir vers la Cité ?** En **2,52 km** de plan, on passerait d’un espace fermé sous les arbres à un paysage ouvert où le rempart aide à s’orienter. La marche inverse permettrait de juger si l’on retrouve le village depuis la prairie. Un unique tronçon confronte ainsi la qualité des feuilles à portée de main et la lecture d’une ville à distance.
 
