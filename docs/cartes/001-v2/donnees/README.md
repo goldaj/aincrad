@@ -2,7 +2,7 @@
 
 [Notice de la carte](../README.md) · [Dossier des textes](../../../sources/README.md) · [Registre des écarts](../../../divergences.md) · [Mesures](../../cotes.md#étage-001)
 
-Les points, angles, surfaces, altitudes proposées et dimensions de dessin sont des choix du projet. Les seules cotes issues des passages identifiés portent un identifiant C. Une description du lieu peut être précise sans que son adresse le soit.
+Les points, angles, surfaces, altitudes proposées et dimensions de dessin sont des choix du projet. Les seules cotes issues des passages identifiés portent un identifiant C. Une description du lieu peut être précise sans que son adresse le soit. La géographie de SAO 1 est prioritaire. La Cité touche la pointe sud et occupe 15,71 km² dans le dessin. Son emplacement est confirmé en japonais, sa superficie repose sur l’ordre de grandeur traduit d’un cinquième, en attente de vérification du passage original.
 
 ## Lire les fichiers
 
@@ -12,7 +12,7 @@ Les points, angles, surfaces, altitudes proposées et dimensions de dessin sont 
 - [Voies et implantation](traces.json) avec les polylignes de contrôle, le tracé SVG adouci `d`, les points d’arrêt, les rues, la rivière, les tabliers, la liste des options et les numéros des tuiles fines. Le type `trajet` indique un parcours appuyé sur un récit. Le chemin exact est proposé. Les segments de type `projet` ferment des lacunes. Les pistes `fans` sont désactivables. Les quartiers relèvent du type `ville`. L’ouverture de la grotte, les ruines, les escaliers et les étages d’un bâtiment ne se traitent pas comme des rues.
 - [Objets de dessin](implantations.csv) pour les éléments relevés au passage des pinceaux. Chaque ligne est un centre et une emprise ou une couronne, sans hauteur ni collision. Le nombre de dessins de toiture ne compte pas les habitations. Une église, par exemple, comprend un volume de repérage, une nef et des ailes. D’autres motifs, comme la pierre ou les auvents, sont dessinés directement dans les scripts.
 - [Végétation de fond](foret.csv.gz) au format CSV compressé avec gzip. Le rayon est celui d’une couronne de dessin, pas le rayon d’un tronc physique. Des couronnes et des ombres peuvent se chevaucher.
-- [Compilation locale](atlas.js) chargée directement par le lecteur. Elle réunit les 122 fiches, 147 observations, 221 références citées, 69 dossiers d’écarts, 12 contributions de fans, 12 groupes de couleurs, 12 entrées de noms, 27 cotes et une partie des tracés. Les images et les textes des œuvres ne sont pas redistribués.
+- [Compilation locale](atlas.js) chargée directement par le lecteur. Les 122 fiches renvoient à 84 appuis, 85 références, cinq contributions de lecteurs, 12 palettes, 12 entrées de noms et 20 mesures retenues. Le lecteur prend ses décisions dans [choix.py](../fabrication/choix.py). Les 69 dossiers d’écarts, 147 observations, 221 références consultées ou citées, 12 propositions de fans et 27 cotes restent dans les archives. Chaque numéro L garde son sens dans les deux ensembles. Les images et les textes des œuvres ne sont pas redistribués.
 
 ## Mesurer un emplacement
 

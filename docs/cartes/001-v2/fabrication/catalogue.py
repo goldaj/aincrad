@@ -8,6 +8,7 @@ import hashlib
 import sys
 import io
 from collections import Counter
+from choix import pour_lecture
 
 DIR = Path(__file__).resolve().parent
 V2 = DIR.parent
@@ -154,6 +155,8 @@ def fabriquer():
     data=dict(ref=ETAT,depuis=COMPARAISON,signaux=signaux,lieux=list(lieux.values()),lectures=docs,sources=sources,noms=noms,
               ecarts=changements,fans=fans,cotes=cotes,teintes=table('ambiances','1'),
               zones=zones_v1(),**{k:geog[k] for k in ('rayon','emprise','pistes','details','riviere','ponts','options','implantations','arbres_hors_villes')})
+    data=pour_lecture(data)
+    print('Lecteur',sum(1 for q in data["lectures"] if q),'appuis',len(data["cotes"]),'cotes',len(data["fans"]),'emprunts',len(data["sources"]),'références')
     ecrire(OUT/'atlas.js','// Produit par fabrication/catalogue.py. Lecture locale, sans serveur.\nwindow.ATLAS='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';')
 
     def serie(path, lignes):
