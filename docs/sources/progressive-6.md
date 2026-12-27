@@ -58,3 +58,11 @@ Le premier relevé sur les notices donnait 15 % de connaissance et 45 % de confi
 Le relief et les milieux ont chacun 20 points grâce à l’échelle du disque, à la structure des cinq secteurs et à la répartition des reliefs et de l’eau. Bâti, parcours et ambiance ont chacun 15 points. La description est précise pour la place, les collines et la traversée. Le contour détaillé de Galey, le croisement des galeries et le dessin des rives restent difficiles à définir. Les écarts de hauteur du château, les chiffres issus d’un index ou d’une traduction automatique et le jeu vidéo n’ajoutent aucun point.
 
 Au [9ᵉ](../../etages/009.md), la localisation du lac dans l’original porte la connaissance de 15 % à **25 %**. La relation avec la capitale est un indice de parcours et la petite embarcation confirme le type d’eau. La confiance passe de 40 % à **50 %**, sans supposer de silhouette particulière des rives.
+
+## Contrôle de la vue depuis le rivage
+
+La page 36 reproduite dans [un cours de lecture du japonais](https://alexanderweichart.de/2_Areas/Japanese/cure-dolly/92-will-english-eat-japanese-loan-word-invasion-is-it-really-a-threat) correspond au passage de [Canon II sur BookLive](https://booklive.jp/product/index/title_id/382778/vol_no/006) qui suit les deux kilomètres de marche. Ce renvoi localise la même description dans un exemplaire paginé.
+
+Au niveau du sable, les parois qui encadrent la plage, celles du fond à droite et à gauche et celle de face se lisent encore très nettement. La ligne basse de la rive opposée se perd dans une brume blanche. Ce contraste donne une règle de composition pour la vue vers le centre. La largeur entre parois à l’approche et la largeur du lac ont des extrémités différentes. Le récit ne donne pas cinq rayons mesurés.
+
+Dans les collines traversées avant la descente, le paragraphe sur les cactus précise deux ordres de grandeur, presque 10 cm pour les épines et environ 2 cm de diamètre pour les petits fruits rouges. On peut en voir beaucoup depuis un même point, mais on ignore la surface parcourue par le regard. Le nombre d’au moins cent concerne les **plantes**. Il ne mesure ni le nombre de fruits par plante ni le nombre de plantes par hectare.

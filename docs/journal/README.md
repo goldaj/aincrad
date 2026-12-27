@@ -231,3 +231,6 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 
 - **Assistant** — Après la publication de 740b0ff, lecture de l’aperçu officiel du livret de la huitième semaine d’Ordinal Scale et rapprochement avec les textes de conception traduits. Le centre de la ville, le centre du plateau et le centre de la projection sur Tokyo restent distincts. Aucune galerie ajoutée.
 - **Assistant** — Entretien de trois volets en japonais et contrôle des documents d’Echoes. Les deux forêts du contenu additionnel restent dans le groupe 1–2. Aucune réattribution d’un lieu à partir du réemploi d’un modèle dans le film.
+
+- **Assistant** — Après la publication de 8e34320, estimation d’environ 93 % pour la première passe sur le corpus accessible et 1 à 4 h de travail restant. Le lot comptait 1 150 observations, 253 comparaisons, 38 étages avec un repère exploitable du premier SAO et 23 à partir de 50 % de connaissance.
+- **Assistant** — Comparaison de l’édition de 2019 et de la notice révisée de 2021 pour Material Edition Remix. Distinction du nom de Pani et de son rang rapporté. Les postfaces et leurs traductions aident à classer les fascicules. Les accès de l’armurerie du premier plateau sont précisés par le japonais. Contrôle du point de vue et des échelles de la végétation du 6ᵉ dans le roman. Reproduction du bois du tome 8 signalée à part.

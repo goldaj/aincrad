@@ -80,3 +80,9 @@ Le plan du [61ᵉ](../cartes/061.md) maintient un accès à l’est. La hauteur 
 | [KC10, commentaire japonais rapporté](commentaires.md) | Logement à 1LDK | Distribution domestique, compatible avec une chambre et un espace de vie avec cuisine. Ce code ne mesure pas la hauteur du bâtiment. |
 
 Le français « au deuxième étage » pourrait dans un autre contexte désigner le niveau japonais 三階. L’énoncé français de ce passage décrit une habitation sur plusieurs niveaux. On ne peut pas appliquer au décompte du bâtiment un décalage conçu pour un numéro de palier. Le japonais du passage précis de SAO 1 demeure à vérifier. Les aperçus voisins 17 et 18 apportent le lac, le granite et les équipements de cuisine.
+
+## L’armurerie de la Cité
+
+Au chapitre 2 de [SAO 1 en japonais](https://booklive.jp/product/index/title_id/382776/vol_no/001), la première course en ville a une destination précise. La chaussée est pavée de pierre et le commerce bon marché se trouve dans les ruelles enchevêtrées. Le [texte anglais dans l’aperçu de Yen Press](https://books.google.fr/books?id=fBZVDgAAQBAJ&printsec=frontcover&hl=fr) situe également le trajet dans une ruelle. T1 §141, F1 p. 14 et V5 p. 14 donnent les pavés et le magasin. La précision sur l’accès disparaît. [D256](../divergences.md#d256).
+
+Cet établissement et celui d’Horunka sont deux repères distincts. Aucune distance mesurable à la place du portail ne s’en déduit. L’aperçu anglais consulté s’arrête au cours du chapitre 3. Il ne valide donc pas la superficie évoquée au chapitre 4 dans [D67](../divergences.md#d67).

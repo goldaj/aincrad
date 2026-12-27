@@ -25,12 +25,12 @@ Les nombres comptent les **observations** du tableau principal des fiches, souve
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 10 | 7 | — | 12 | 6 | — | 29 |
+| [001](../etages/001.md) | 11 | 7 | — | 12 | 6 | — | 30 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 11 |
 | [003](../etages/003.md) | — | 6 | — | — | 2 | 2 | 12 |
 | [004](../etages/004.md) | — | 6 | — | — | 5 | 2 | 21 |
 | [005](../etages/005.md) | — | 4 | — | 1 | 1 | 3 | 12 |
-| [006](../etages/006.md) | — | 11 | — | — | 2 | 3 | 17 |
+| [006](../etages/006.md) | — | 13 | — | — | 2 | 3 | 17 |
 | [007](../etages/007.md) | — | 11 | — | — | 5 | 1 | 8 |
 | [008](../etages/008.md) | 1 | 6 | — | — | 4 | — | 4 |
 | [009](../etages/009.md) | — | 1 | — | — | — | — | 5 |

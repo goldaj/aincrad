@@ -252,6 +252,9 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D251 · La carte de Tokyo permet-elle de centrer le palais au-dessus de la place du départ ?](#d251) | 1, 100 | Donnée directe de production japonaise |
 | [D252 · Un modèle partagé déplace-t-il un décor de jeu vers le numéro du film ?](#d252) | 91, 92 | Réemploi précisé par le producteur |
 | [D253 · La numérotation des deux nouvelles forêts se lit-elle dans l’ordre des images ?](#d253) | 1, 2 | Attribution spatiale non résolue |
+| [D254 · Pani est-il le nom de la ville principale ?](#d254) | 56 | Nom à l’image et rang rapporté |
+| [D255 · Les feuillets 4.1 et 4.2 décrivent-ils le même lieu ?](#d255) | 5, 6 | Succession éditoriale et changement de plateau |
+| [D256 · L’armurerie de la Cité donne-t-elle sur une grande voie ?](#d256) | 1 | Détail absent de la traduction française |
 
 ## D01
 
@@ -4642,6 +4645,60 @@ La galerie WORLD distingue les vues de l’extension de celles des deux premiers
 **Incidence sur la carte**
 
 Laisser les deux secteurs dans un dossier commun du jeu. L’ordre des noms et des images ne suffit pas à attribuer un étage et ne confirme pas une correspondance avec les arbres de la légende.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D254
+
+### Pani est-il le nom de la ville principale ?
+
+**Nom à l’image et rang rapporté** · [56ᵉ](../etages/056.md)
+
+Le cartouche donne パニ. Le passage anglais du tome 8 évoque une ville sous la colline du bastion sans l’appeler Pani. Les sommaires des deux éditions de Remix identifient le manga et les deux dessinateurs.<br>
+[S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Remix · Dengeki, 2019](https://dengekionline.com/articles/7989/) · [Remix · numérique, 2021](https://www.cmoa.jp/title/1101324154/)
+
+Deux inventaires japonais l’identifient à la localité principale. W56 précise que le rang proviendrait de Remix et le nom du seul cartouche. La planche du manga reste à vérifier.<br>
+[Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [Autre index](https://w.atwiki.jp/saoanwiki/pages/17.html)
+
+**Incidence sur la carte**
+
+Retenir les habitations dans les pitons de Pani. Conserver le statut de ville principale comme proposition et ne pas raccorder la voie de briques sans autre repère. Voir D49 et D208.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D255
+
+### Les feuillets 4.1 et 4.2 décrivent-ils le même lieu ?
+
+**Succession éditoriale et changement de plateau** · [5ᵉ](../etages/005.md) · [6ᵉ](../etages/006.md)
+
+La rue de Karluin au 5ᵉ ouvre 4.1 et le tome 5. Le 4 de la numérotation renvoie au volume précédent.<br>
+[SAOP 4.1 · feuille de 2016](https://dreadfuldecoding.argos-cats.com/posts/choukansha-2016-saop4-1/) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+La postface de 4.2 en traduction évoque une pièce au stade du 6ᵉ. Un index japonais situe le récit au 6ᵉ. Le texte complet reste à vérifier pour la pièce.<br>
+[Material · postfaces](https://reekilynn.github.io/ultdonline/sao-me/sao-me-p2-atogaki.html) · [Index de lecteurs · ME](https://privatter.net/p/2346846)
+
+**Incidence sur la carte**
+
+Ne pas transformer le numéro du titre en étage et ne pas rattacher la pièce à Karluin ou à un bâtiment précis de Stachion.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D256
+
+### L’armurerie de la Cité donne-t-elle sur une grande voie ?
+
+**Détail absent de la traduction française** · [1ᵉʳ](../etages/001.md)
+
+Le chapitre 2 en japonais donne le sol de pierre, puis un réseau de ruelles où se trouve un marchand à bas prix. L’anglais fait passer par une ruelle.<br>
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 · sommaire et ch. 1–3](https://books.google.fr/books?id=fBZVDgAAQBAJ&printsec=frontcover&hl=fr)
+
+Les versions françaises fournies donnent des routes pavées et le magasin mais omettent l’emplacement en retrait. Elles ne décrivent pas une façade directement sur la grande rue.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Retenir le commerce accessible par les petites rues, sans en déduire une distance, le numéro du district ou l’identité d’un commerce dans le marché. Cet indice ne fixe pas le chemin de la porte nord-ouest.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

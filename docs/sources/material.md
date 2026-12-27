@@ -14,11 +14,11 @@ Le [sommaire japonais de Material Edition Remix](https://store.kadokawa.co.jp/sh
 | 4 | うわさの副団長さま | MEAN17, trois relations spatiales au 72ᵉ. |
 | 5 | アルゲードの決斗 | MEAN6, intérieur du chalet puis ville basse du 50ᵉ. |
 | 6 | 十四回目の秋 | MEANA, restaurant de la Girouette à Mishe. [Écart D110](../divergences.md#d110) avec le tome 2 sur la précision de l’adresse. |
-| 7 | サルビアとMTB | Cadre terrestre d’après l’index. Un éventuel souvenir explicite de l’ancien château doit être vérifié à part. |
-| 8 | 冬の陽だまり | Maison du 22ᵉ du Nouvel Aincrad d’après l’index. |
+| 7 | サルビアとMTB | ME05. Le texte Web plus ancien de *Salvia* a été sondé, sans décor du premier SAO identifié. La réédition augmentée reste à vérifier. |
+| 8 | 冬の陽だまり | [SSCW](fictions.md). Séjour et fenêtre sud dans la traduction. Le cadre est le 22ᵉ du Nouvel Aincrad. |
 | 9 | セラミックハート | Deux versions du dessin au catalogue. Le classement en ALO doit être maintenu à part. |
-| 10 | モノクロマティック・カラーズ | Autre territoire d’ALO signalé. |
-| 11 | アーリーキャラクターズ | Document de conception signalé. Les décors éventuels restent à chercher. |
+| 10 | モノクロマティック・カラーズ | ME20. ニブルヘイム d’après la notice de lecteurs sur Privatter. Texte original à contrôler. |
+| 11 | アーリーキャラクターズ | ME02. Le commentaire traduit mentionne les premiers réglages des personnages. Aucun plan identifié dans cette notice. |
 
 [WMER, index japonais de lecteurs](https://w.atwiki.jp/saop/pages/929.html) fournit les orientations qui restent à vérifier. Il inscrit notamment le chapitre 5 au 55ᵉ, en conflit avec le passage de la nouvelle. Le numéro de l’action principale ne suffit pas non plus à exclure un autre étage cité dans la même histoire.
 
@@ -49,3 +49,27 @@ Le récit *The Much-Talked-About Esteemed Sub-leader* mentionne le 72ᵉ au mome
 3. En fin de récit, après le passage au portail d’Ozmalt, le projet est de franchir une zone humide pour atteindre le dernier village. La traversée n’est pas montrée. Ni une mer, ni une relation amont-aval avec la forêt ne sont établies.
 
 L’[index du 72ᵉ](https://w.atwiki.jp/saop/pages/939.html) donne les graphies オズモルト et アガーラ, ainsi que les renvois C4K 62, 72 et 90. Les deux graphies latines proviennent de tap-trans. [D26](../divergences.md#d26) conserve l’île du jeu et l’événement japonais à part.
+
+## Fascicules, tirage et révision
+
+Le [dossier japonais de Dengeki de 2019](https://dengekionline.com/articles/7989/) annonce huit nouvelles, des documents de conception et deux mangas. Les numéros 2 et 9 du sommaire proposent chacun le dessin de Kawahara et une reprise par 山田孝太郎. La [fiche de l’édition numérique du 30 octobre 2021](https://www.cmoa.jp/title/1101324154/) signale des additions et révisions du tirage d’août 2019. Un numéro de page n’est donc transposable qu’après vérification du dessin et de cette édition.
+
+### Les pitons du 56ᵉ
+
+[À 00:02–00:05 de l’épisode 5](../visuel/05.md), le cartouche japonais attribue le paysage à **Pani, 56ᵉ**. Le rang de la ville ne figure pas sur ce cartouche. [W56](https://w.atwiki.jp/saop/pages/370.html) associe au même village la mention de localité principale, qu’il attribue à *Remix* en précisant que le nom ne s’y trouve pas. [L’index des spectateurs](https://w.atwiki.jp/saoanwiki/pages/17.html) joint également les deux et ajoute le siège. Le texte de [SAO 8](sao-8.md) permet de tracer la pente et la route en briques au-dessus d’une ville. La présence d’un porche dans le rocher ne suffit pas à reconnaître son départ. [D254](../divergences.md#d254) maintient ce raccord ouvert.
+
+### Ce que les commentaires permettent de classer
+
+Le [commentaire des premiers numéros](https://reekilynn.github.io/ultdonline/sao-me/sao-me-p1-contents.html) et les [postfaces traduites](https://reekilynn.github.io/ultdonline/sao-me/sao-me-p2-atogaki.html) servent à relier les titres. Le classement reste provisoire tant que manque le fascicule japonais concerné. Le commentaire de ME25 cité ci-dessous est signé de l’illustrateur.
+
+| Fascicule | Lien entre les textes | Usage pour le dessin |
+|---|---|---|
+| ME01, 02 et 03 | Premier duel, réglages initiaux, puis *Ceramic Heart*. Le commentaire situe la première scène avant *Incident en zone sûre*. | Contrôler les deux dessins réédités avant d’identifier la salle à celle de la série. |
+| ME04 à 06 | Passage au format nouvelle, reprise de *Salvia*, puis prolongement d’*Incident en zone sûre*. | ME04 et ME06 se retrouvent aux entrées 1 et 5. Comparer le premier état de *Salvia* sous Ex1.1 dans [l’index Web](https://reekilynn.github.io/ultdonline/sao-web/), sans présumer une identité avec l’entrée 7. |
+| ME08 et ME09 | Premiers chapitres de *Rondo* et de *Concerto*. | [2ᵉ et 3ᵉ dans Progressive](progressive-1-2.md). Une reprise ne constitue pas un second témoignage indépendant. |
+| ME10 et suivants | Le début de *Sugary Days* prolonge *The Day Before*. Les numéros ne forment pas une suite ininterrompue. | [Le chalet et les déplacements](sugary-days.md). Ne pas appliquer chaque numéro de fascicule au terrain. |
+| ME20, 21 et 22 | Les résumés distinguent Niflheim, SAOP 4.2 puis *Augmented Magic*. Le [répertoire de lecteurs](https://privatter.net/p/2346846) n’a été accessible que par ses passages indexés. | 4.2 succède à 4.1. La postface évoque le 6ᵉ et une conversation intérieure. Aucune localisation de la pièce dans la rue du 5ᵉ. [D255](../divergences.md#d255). |
+| ME25 | くるすたつや mentionne son dessin du grand cèdre sur la carte du **tome** 9. | Le plan du [PDF du tome 9, p. 6](scans.md) se rapporte à l’Underworld. Aucun arbre géant ne peut en être déduit pour le 9ᵉ d’Aincrad. |
+| ME28 | *32 & 33* développe une autre issue des études à l’académie. | Aucun relevé pour les étages 32 et 33 du château. |
+
+Le contrôle des éditions porte sur les notices et les commentaires indiqués, sans lecture des deux versions intégrales des planches de *Remix*. Les indications de chaque récit consulté séparément restent attachées à ce récit.
