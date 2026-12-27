@@ -2,9 +2,9 @@
   "id": "AC-001-001",
   "project": "aincrad",
   "phase": "data-audit",
-  "commit": "fd37696a15c0b74b50c24af433865d1080b7f41a",
+  "commit": "a60d76fc96261e7f576b6be062c0a8635c0cda4c",
   "protocol_sha256": "ad2e59c46c76e17f7b56a930fe89a813216a58de6b409ced4d7061c18a0655ec",
-  "registered_at": "2026-12-27T09:46:05Z",
+  "registered_at": "2026-12-27T09:46:56Z",
   "hypothesis": "Le lecteur et les extractions hors navigateur conservent emprises, relief et provenance pour chaque cadre étudié.",
   "primary_metric": "Nombre d’objets hors tolérance, nombre de cadres différents et défauts d’effectif. Zéro exigé dans chaque catégorie.",
   "baseline": "Lecteur et données de 001-v2 au commit b4e6d85c1bb8508724a9db30bba13c40e0d05bf6. Couches d’origine visibles.",
@@ -72,7 +72,7 @@
     },
     {
       "id": "outils/audit/zones.py",
-      "sha256": "408f830c04ef6f43b10923714839e89792066b668ea93cb65f075570290be110",
+      "sha256": "cc26e0200ba5153170474598b74f4ea868b906761acb1355e02b2340ced30611",
       "role": "fixture"
     },
     {
