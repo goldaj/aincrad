@@ -46,7 +46,10 @@ func construire(profil: Dictionary, points: Array) -> void:
 	environnement.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environnement.ambient_light_sky_contribution = 0.0
 	environnement.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	environnement.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	environnement.tonemap_mode = Environment.TONE_MAPPER_AGX
+	environnement.tonemap_agx_contrast = 1.36
+	environnement.tonemap_agx_white = 3.604
+	environnement.tonemap_exposure = 1.444
 	environnement.fog_enabled = true
 	environnement.fog_mode = Environment.FOG_MODE_DEPTH
 	environnement.fog_sky_affect = 0.0
@@ -123,13 +126,21 @@ func _lumiere_diffuse(niveau: int, soir: float) -> void:
 	# dans les yeux du casque, même sur une machine capable de lancer le mode PC.
 	var e := environnement
 	_reflets(niveau if complet else 0,soir)
+	# L'ombre de contact est commune. Les rebonds en volume sont réservés au
+	# dernier profil de bureau et aux éléments fixes du terrain et des bâtiments.
+	e.sdfgi_enabled = complet and niveau >= 4
+	e.sdfgi_read_sky_light = true
+	e.sdfgi_energy = .993
+	e.sdfgi_cascades = 3
+	e.sdfgi_min_cell_size = .19
+	e.sdfgi_use_occlusion = true
 	e.ssr_enabled = complet and niveau>=4
 	e.ssr_max_steps=64
 	e.ssr_depth_tolerance=.093
 	e.ssao_enabled = complet and niveau >= 1
 	e.ssao_radius = 1.26
-	e.ssao_intensity = 2.92
-	e.ssao_power = 1.78
+	e.ssao_intensity = 2.95
+	e.ssao_power = 2.168
 	e.ssao_detail = .76
 	e.ssao_light_affect = .66
 	e.ssao_sharpness = .83
@@ -140,19 +151,19 @@ func _lumiere_diffuse(niveau: int, soir: float) -> void:
 	e.glow_enabled = complet and niveau >= 2
 	e.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
 	e.glow_normalized = true
-	e.glow_intensity = lerpf(.378,.557,soir)
+	e.glow_intensity = lerpf(.348,.436,soir)
 	e.glow_strength = .92
-	e.glow_bloom = .032
+	e.glow_bloom = .024
 	e.glow_hdr_threshold = .894
 	e.glow_hdr_scale = 1.55
 	e.adjustment_enabled = true
-	e.adjustment_brightness = 1.02
-	e.adjustment_contrast = 1.033
-	e.adjustment_saturation = .974
+	e.adjustment_brightness = .994
+	e.adjustment_contrast = 1.064
+	e.adjustment_saturation = lerpf(1.27,1.097,soir)
 	e.volumetric_fog_enabled = complet and niveau >= 3
 	e.volumetric_fog_length = 97.
 	e.volumetric_fog_detail_spread = 1.61
-	e.volumetric_fog_density = lerpf(.0013,.00265,soir)
+	e.volumetric_fog_density = lerpf(.0011,.00241,soir)
 	e.volumetric_fog_albedo = Color("ccefff").lerp(Color("ffd8a9"),soir)
 	e.volumetric_fog_ambient_inject = .28
 	e.volumetric_fog_anisotropy = .666
@@ -165,18 +176,19 @@ func regler(o: Dictionary) -> void:
 		lampe.visible = soir > .01 and o.ombres > 0
 		lampe.light_energy = soir*2.12
 		lampe.distance_fade_begin = [10.,13.,20.,29.,39.][o.ombres]
-	var dir := Vector3(-0.87,0.76,0.38).normalized().lerp(Vector3(-0.85,0.245,-0.41).normalized(),soir).normalized()
+	var dir := Vector3(-.767,.771,.516).normalized().lerp(Vector3(-0.85,0.245,-0.41).normalized(),soir).normalized()
 	soleil.look_at(soleil.global_position-dir)
-	soleil.light_color = Color("fff3db").lerp(Color("ffb563"),soir)
-	soleil.light_energy = lerpf(1.15,1.14,soir)
+	soleil.light_color = Color("ffedce").lerp(Color("ffb563"),soir)
+	soleil.light_energy = lerpf(1.517,1.263,soir)
+	soleil.light_angular_distance = .883 if o.ombres>=4 and RenderingServer.get_current_rendering_method()=="forward_plus" else .0
 	soleil.shadow_enabled = o.ombres != 0
 	soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if o.ombres < 3 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	soleil.directional_shadow_max_distance = [0.0,42.0,72.0,123.0,184.0][o.ombres]
 	if o.ombres != ombre_actuelle:
 		ombre_actuelle = o.ombres
 		RenderingServer.directional_shadow_atlas_set_size([1024,2048,3072,4096,8192][o.ombres], true)
-	environnement.ambient_light_color = Color("b7d3ff").lerp(Color("bec3fc"),soir)
-	environnement.ambient_light_energy = lerpf(0.432,0.347,soir)
+	environnement.ambient_light_color = Color("abcaff").lerp(Color("bec3fc"),soir)
+	environnement.ambient_light_energy = lerpf(.411,.382,soir)
 	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)
 	environnement.fog_depth_end = float(o.horizon)
 	environnement.fog_sun_scatter = lerpf(.026,.096,soir)

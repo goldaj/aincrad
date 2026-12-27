@@ -174,6 +174,8 @@ def routes(chemins, profil):
                 rectangle(ombre, seuil, -0.79, 1.38, 0.47)
     for f in profil["parcelles"]:
         rectangle(cultures, f, 0, 0.75, 0.99 if f[-1] else 0.53)
+    for x, z, _, _, _ in profil["parvis"]:
+        ellipse(ombre, x, z, 2.2, 2.2, 0.846, 0.51)
     x, z, r = profil["eau"]
     ellipse(ombre, x, z, r + 0.9, r + 0.9, 0.93, 0.49)
     for x, z in profil["meules"]:
@@ -590,6 +592,9 @@ def main():
             < 0.03
         ), b["id"]
         b["sol"] = o["sol"]
+    # Deux plantations de décor sur la place. Elles restent distinctes des 79
+    # ancrages de la carte et du relevé des 25 pommiers du premier plateau.
+    profil["parvis"] = [[-11.748, 0.99, "Aubepine", 4.429, -0.442], [7.356, 6.515, "Tilleul", 3.937, 0.831]]
     chemins = raccords(p, cadre, profil)
     couches = routes(chemins, profil)
     passage(chemins)

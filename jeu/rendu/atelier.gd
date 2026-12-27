@@ -5,9 +5,14 @@ extends Node3D
 const OCTETS := 20*4
 var groupes: Array[MultiMeshInstance3D] = []
 var compte: Dictionary = {}
+var fleurs:=ShaderMaterial.new()
+var petales:=ShaderMaterial.new()
 
 func disposer(modeles: Dictionary, lots: Array) -> void:
 	name="Pieces"
+	fleurs.shader=preload("res://rendu/petales.gdshader")
+	petales.shader=fleurs.shader
+	petales.set_shader_parameter("chute",true)
 	var brut:=FileAccess.get_file_as_bytes("res://monde/pieces.bin")
 	var fin:=0
 	for lot in lots:
@@ -25,6 +30,9 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 		var groupe:=MultiMeshInstance3D.new()
 		groupe.name=lot.lieu+"_"+lot.modele
 		groupe.multimesh=mm
+		if lot.famille in ["chute","floraison","jonchee"]:
+			groupe.material_override=petales if lot.famille=="chute" else fleurs
+			groupe.extra_cull_margin=10.2 if lot.famille=="chute" else .21
 		groupe.set_meta("famille",lot.famille)
 		groupes.append(groupe)
 		compte[lot.famille]=int(compte.get(lot.famille,0))+total
@@ -33,6 +41,9 @@ func disposer(modeles: Dictionary, lots: Array) -> void:
 
 func regler(o: Dictionary) -> void:
 	var q:=int(o.qualite)
+	for materiau in [fleurs,petales]:
+		materiau.set_shader_parameter("vent",o.vent)
+		materiau.set_shader_parameter("soir",o.soir)
 	for m in groupes:
 		var type:String=m.get_meta("famille")
 		var d:float=[24.,35.,54.,93.,157.][q]
@@ -40,10 +51,20 @@ func regler(o: Dictionary) -> void:
 			d*=1.315
 		if type=="paille":
 			d=[8.,13.,24.,47.,81.][q]
+		if type=="rue":
+			d=[8.,12.,18.,25.,44.][q]
+		if type=="arbre":
+			d=minf(510.,float(o.horizon)+8.)
 		if type=="marche":
 			d=[18.,24.,37.,55.,91.][q]
-		m.visible=q>0 or type not in ["toit","paille"]
+		m.visible=q>0 or type not in ["toit","paille","rue"]
+		if type in ["chute","floraison","jonchee"]:
+			var projection:float=[.17,.31,.604,.873,1.][q]
+			m.multimesh.visible_instance_count=ceili(m.multimesh.instance_count*projection)
+			if type=="chute": m.visible=o.vent>.05
+			d*=.787
 		m.visibility_range_end=minf(d,float(o.horizon)+8.)
 		m.visibility_range_end_margin=minf(d*.096,5.)
 		m.lod_bias=[.6,.79,1.08,1.47,2.38][q]
-		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if o.ombres>=3 or (type=="marche" and o.ombres>=1) or (type=="crete" and o.ombres>0) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var ombre:bool=(o.ombres>=3 or (type in ["marche","crete","arbre"] and o.ombres>0)) and type not in ["rue","chute","floraison","jonchee"]
+		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

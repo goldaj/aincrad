@@ -94,6 +94,11 @@ def chaton(m, attache, u, v, w, ton, espece, vent, pli):
     pied = attache
     haut = pied + v
     travers = pied + v * 0.49 + w * pli
+    if getattr(m, "fleurs", None) is not None:
+        # Deux attaches mesurées sur la branche fleurie de la planche de ramures.
+        for t, s in [(0.53, 0.57), (0.72, 0.364), (0.827, 0.605)]:
+            p = travers.lerp(haut, (t - 0.49) / 0.51) + u * (s - 0.5)
+            m.fleurs.append((p, w, vent * t))
     a = travers - u * 0.50
     b = travers + u * 0.50
     # Origine du pédoncule dans chacune des images d'une branche.
@@ -225,8 +230,9 @@ def racines(m, rayon, graine, rng):
                 )
 
 
-def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat):
+def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat, fleurs=None):
     m = Lot("Modele_" + nom, groupe="Pépinière")
+    m.fleurs = fleurs
     rng = random.Random(graine)
     fruit = feuilles == POMMIER
     # Un axe porteur légèrement torsadé, dont les racines s'effacent sous la prairie.
@@ -259,7 +265,7 @@ def arbre(nom, hauteur, amplitude, tronc, depart, feuilles, teinte, graine, mat)
         porte.append(ligne(y))
         rayons.append(tronc * (0.956 - 0.893 * t**1.181 + 0.049 * sin(24.0 * t + graine)))
     fibre(m, porte, rayons, ECORCE, 24, graine, 0.064, True)
-    racines(m, min(1.18, tronc / 0.087), graine, rng)
+    racines(m, 0.535 if fleurs is not None else min(1.18, tronc / 0.087), graine, rng)
     for side in (-1, 1):
         u, _, v = rotation(graine * 0.38 + side * 1.622)
         y = rng.uniform(0.324, 0.621)

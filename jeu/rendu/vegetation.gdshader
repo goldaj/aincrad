@@ -8,6 +8,7 @@ uniform sampler2D campagne : source_color, filter_linear_mipmap_anisotropic, rep
 uniform float prairie = 15.;
 uniform float froment = 6.5;
 uniform float vent = 1.0;
+#include "res://rendu/vent.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 varying flat float espece;
 varying float modulation;
@@ -24,14 +25,9 @@ void vertex() {
 	vec3 relatif = (centre-racine)/rayon;
 	axe=normalize(vec3(relatif.x,.637+.627*relatif.y,relatif.z));
 	lumiere=clamp(.27+.427*(relatif.y-.658)+length(relatif.xz)*.25,.265,1.14);
-	float rafale = .46+.54*smoothstep(-.8,1.,sin(TIME*1.08+centre.x*.321+centre.z*.123));
-	float force = (0.26 + 0.42*sin(TIME*1.73+centre.x*0.51+centre.z*0.38)
-		+ 0.29*sin(TIME*2.71+centre.y*2.1+centre.z*0.42))*rafale;
 	float poids = UV2.y;
-	if (poids > 0.6) {
-		poids *= 0.054;
-	}
-	VERTEX.xz += vec2(1.0, 0.38) * force * poids * vent;
+	if (poids>.6) poids*=.054;
+	VERTEX.xz+=oscillation(centre,poids,vent,TIME);
 	position_monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 

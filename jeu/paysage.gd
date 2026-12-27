@@ -78,6 +78,11 @@ func construire() -> void:
 	_marque("bois")
 	_herbages()
 	_marque("semis")
+	# Limiter la voxelisation au relief et au bâti. Les petites pièces, l'eau et
+	# les végétaux animés gardent leurs propres ombres et leur éclairage direct.
+	for objet in find_children("*","GeometryInstance3D",true,false):
+		if objet is MultiMeshInstance3D or objet.name.begins_with("Fleurs_") or ambiance.is_ancestor_of(objet):
+			objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	statistiques["lots"] = foret.size()+semis.size()+talus.size()
 	statistiques["instances"] = nombre_instances
 

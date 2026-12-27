@@ -281,7 +281,7 @@ def amenagements(profil, mat, sol):
     # Petits massifs le long des bordures, sans ajout de nouveaux arbres au plan.
     for i, (x, z, a, n) in enumerate(
         [
-            (7.637, 5.703, 0.121, 13),
+            (6.654, 7.946, 0.121, 8),
             (-16.887, -11.67, 1.535, 12),
             (10.372, -16.418, 1.553, 8),
             (-13.32, 14.01, -0.074, 8),

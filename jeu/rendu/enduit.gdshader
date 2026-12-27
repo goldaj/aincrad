@@ -12,6 +12,7 @@ varying flat vec4 glacis;
 void vertex() {
 	touche = round(UV2.x);
 	glacis = INSTANCE_CUSTOM;
+	if (touche == 20. && UV2.y>5.5) UV+=INSTANCE_CUSTOM.xy;
 	if ((touche == 1. || touche == 8. || touche == 27.) && UV2.y>7.5) {
 		UV += INSTANCE_CUSTOM.xy;
 	}
@@ -150,7 +151,14 @@ void fragment() {
 			base*=.038+pigmentation*vec3(2.208,2.493,3.164);
 			base*=.692+.627*patine;
 		} else if (source>=7.) {
-			if (touche==20.) base*=.31+ton*3.23;
+			if (touche==20. && UV2.y>5.5) {
+				float vase=smoothstep(.632,.773,patine+t*.061);
+				float pluie=smoothstep(.475,.746,patine-.192*(glacis.x-.5));
+				base*=mix(vec3(1.),vec3(.601,.684,.699),pluie)*(.432+ton*2.82);
+				base*=mix(vec3(1.),vec3(.727,.831,.679),vase);
+				rugosite=mix(.914,.389,pluie);
+				NORMAL_MAP_DEPTH=.713;
+			} else if (touche==20.) base*=.31+ton*3.23;
 			else base*=pigmentation*vec3(1.514,1.903,2.531)+vec3(.015,.021,.027);
 			base*=.653+.647*patine;
 		} else {

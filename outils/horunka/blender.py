@@ -50,6 +50,7 @@ from maisons import LANTERNES, maison  # noqa: E402
 from place import rue, campagne, amenagements  # noqa: E402
 from fontaine import bassin  # noqa: E402
 from toits import toitures  # noqa: E402
+from parvis import parvis  # noqa: E402
 from etable import etable  # noqa: E402
 from auberge import galerie  # noqa: E402
 from comptoir import affaires  # noqa: E402
@@ -241,6 +242,7 @@ def main():
     toitures(PROFIL["batis"], materiaux, pieces)
     affaires(PROFIL["batis"], materiaux, pieces)
     etable(PROFIL, materiaux, pieces, altitude)
+    parvis(PROFIL, materiaux, MONDE, altitude, pieces)
     enregistrer(pieces, MONDE)
     galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)
