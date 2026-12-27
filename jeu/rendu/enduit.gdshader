@@ -249,7 +249,11 @@ void fragment() {
 		float arete=smoothstep(.392,.853,dot(rayon,soleil));
 		base+=vec3(.72,.814,.95)*(.081*effleure*effleure+.089*arete);
 		rugosite=clamp(.318+.141*t-.182*traits+.234*usure-.201*base.r,.118,.681);
-		METALLIC=.854-.183*usure;
+		METALLIC=.782-.183*usure;
+		// Fin liseré de lumière froide sur les pans tournés vers le sol.
+		float clairiere=smoothstep(-.986,-.21,rayon.y);
+		float chanfrein=smoothstep(.087,.82,base.r);
+		EMISSION=vec3(.62,.774,.922)*(.031+.093*clairiere)*chanfrein*(1.-.798*soir);
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
 		if (touche==25. && UV2.y>3.5) base=decor_poterie(UV,patine);

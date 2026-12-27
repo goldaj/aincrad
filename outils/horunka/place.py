@@ -22,7 +22,8 @@ from maillage import (
     BLANC,
 )
 from etable import roue
-from echoppes import ardoise, forge, petit_dejeuner
+from echoppes import ardoise, petit_dejeuner
+from forge import forge
 from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND
 
 
@@ -138,7 +139,7 @@ def fleurs(m, p, s, rng):
     m.obstacle(p + Y * 0.319 * s, (0.334 * s, 0.646 * s))
 
 
-def rue(profil, mat):
+def rue(profil, mat, depot):
     rng = random.Random(708)
     for b in profil["batis"]:
         x, z, w, d, angle = b["plan"]
@@ -146,6 +147,8 @@ def rue(profil, mat):
         m = Lot("Seuil_" + b["id"], (x, b["sol"], z), angle, "Mobilier")
         flanc = d * 0.5 - b.get("retrait", 0.68)
         for i in [-1, 1]:
+            if b["type"] == "armes" and i == 1:
+                continue
             fleurs(m, ((w * 0.5 - 1.397) * i, 0, f * (flanc + 0.439)), rng.uniform(0.834, 1.22), rng)
         type_ = b["type"]
 
@@ -167,7 +170,7 @@ def rue(profil, mat):
             petit_dejeuner(m, p(-4.772, 2.073) + Y * 0.856, -0.073)
             ardoise(m, p(2.952, 2.911), 0.136, "413243", "cafe")
         if type_ == "armes":
-            forge(m, flanc)
+            forge(m, flanc, mat, depot)
             tonneau(m, p(-3.72, 0.694))
             tonneau(m, p(-4.615, 0.712), 0.847)
         if type_ == "objets":

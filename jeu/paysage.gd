@@ -2,6 +2,7 @@ extends Node3D
 ## Le même terrain sert aux deux yeux, à la marche, à la carte et à la caméra.
 
 const Panorama = preload("res://rendu/panorama.gd")
+var foyer := preload("res://rendu/foyer.gd").new()
 var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
 	preload("res://art/modeles.glb"),preload("res://art/horizons.glb")]
@@ -147,6 +148,9 @@ func _charger_village() -> void:
 			if nom.begins_with("Patine_"):
 				element.visibility_range_end = 69.0
 				element.visibility_range_end_margin = 8.0
+			if nom=="Atre":
+				element.add_child(foyer)
+				foyer.installer(ambiance.bruit)
 			if nom.begins_with("Seuil_"):
 				element.visibility_range_end = 166.0
 			element.lod_bias = 3.2 if nom == "Bassin" else 1.53
@@ -403,6 +407,7 @@ func _herbages() -> void:
 func regler(o: Dictionary) -> void:
 	ambiance.regler(o)
 	atelier.regler(o)
+	foyer.regler(o)
 	prairie.regler(o)
 	herbier.regler(o)
 	feuilles.set_shader_parameter("prairie",Prairie.HERBE[o.vegetation])

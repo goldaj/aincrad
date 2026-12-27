@@ -95,11 +95,13 @@ func _vue(nom: String, p: int) -> bool:
 		return false
 	camera.position=a
 	camera.look_at(b)
-	for i in (24 if nombre else 12):
+	# Les trois cascades d'éclairage indirect doivent se replacer après chaque saut.
+	var attente:=40 if p>=4 else (24 if nombre else 12)
+	for i in attente:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	var etat: Dictionary=materiel.duplicate()
-	etat.merge({"vue":nom,"profil":p,"reglages":options.donnees.duplicate(),"pose":vues[nom],
+	etat.merge({"vue":nom,"profil":p,"stabilisation":attente,"reglages":options.donnees.duplicate(),"pose":vues[nom],
 		"appels":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 		"primitives":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
 		"vram_mio":snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.,.1)})

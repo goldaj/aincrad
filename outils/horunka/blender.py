@@ -249,7 +249,7 @@ def main():
     campagne(PROFIL, materiaux, altitude, pieces)
     galerie(PROFIL, materiaux)
     bassin(PROFIL, materiaux)
-    rue(PROFIL, materiaux)
+    rue(PROFIL, materiaux, pieces)
     amenagements(PROFIL, materiaux, altitude)
     luminaires(materiaux, LANTERNES, pieces)
     enregistrer(pieces, MONDE)
