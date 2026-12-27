@@ -1,0 +1,14 @@
+{
+  "name": "aincrad-carte-001-v2",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Cartographie du premier plateau, édition II",
+  "scripts": {
+    "dessiner": "node --expose-gc rendu.cjs && node publier.cjs",
+    "test": "node verifier.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.35.6"
+  }
+}
