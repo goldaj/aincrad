@@ -118,9 +118,9 @@ Sur le plan de la ville, deux bandes rouges bordent la place centrale. Une suite
 L’auteur indique avoir croisé Progressive et les deux récits des premiers jours. Il hésite entre la région de Medai et le bois d’Horunka pour un lieu du film et laisse ouverte la taille du bois en amont de la tour.
 
 **Usage proposé** — Conserver l’incertitude sur le bois. Revoir séparément les plans du film et le relief de chacun des deux secteurs.<br>
-**Limite** — Le texte de présentation a été lu. Les positions dessinées n’ont pas pu être vérifiées. Aucune grotte du film n’a reçu de coordonnées issues de ce message.
+**Limite** — Le texte de présentation a été lu. Les positions dessinées n’ont pas pu être vérifiées. Les images de l’interface et de la galerie rocheuse ne fournissent pas de coordonnées pour trancher.
 
-**Contrôle** — [Aria JP · 2](../sources/dengeki.md#exp2) · [Aria JP · 3](../sources/dengeki.md#exp3) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [D114](../divergences.md#d114) · [D115](../divergences.md#d115)
+**Contrôle** — [Aria JP · 2](../sources/dengeki.md#exp2) · [Aria JP · 3](../sources/dengeki.md#exp3) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Aria · carte suspendue](https://www.oricon.co.jp/news/2209778/photo/2/) · [Aria · roche et galerie](https://www.oricon.co.jp/news/2209778/photo/3/) · [D114](../divergences.md#d114) · [D115](../divergences.md#d115) · [D275](../divergences.md#d275)
 
 ### F011 · La Cité de sept miles
 
@@ -162,7 +162,7 @@ La sixième ligne de recrutement a été lue comme une offre au 1ᵉʳ.
 
 ## Étage 002
 
-**[Fiche et passages de référence](../../etages/002.md)** · Les mesas d’Urbus et de Taran · connaissance du SAO initial 75 %
+**[Fiche et passages de référence](../../etages/002.md)** · Les mesas d’Urbus et de Taran · connaissance du SAO initial 80 %
 
 ### F002 · L’étranglement entre les deux groupes de mesas
 

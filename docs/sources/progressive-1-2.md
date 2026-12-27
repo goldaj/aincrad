@@ -46,3 +46,23 @@ Les deux camps décrits en détail s’ajoutent à la **base figurée sous la cr
 - **EP1** provient d’un témoin anglais composite. **RP1** correspond à une traduction anglaise partielle sous un titre différent. Les deux peuvent partager le même travail de traduction. La pagination du témoin ne vaut pas pagination commerciale.
 - **TP2** indique la langue du texte examiné. Le témoin portugais n’a pas d’origine éditoriale établie. Sa description du bois et de la ville concorde avec le plan du sud. Les rapprochements avec **EP4** et **EP7** portent sur des souvenirs dans d’autres romans du même auteur.
 - **C3** confirme les voisinages et l’orientation générale du secteur sud. Le sens d’écoulement de la rivière demeure [ouvert](../divergences.md#d75). Le col donne accès à la partie septentrionale, absente du dessin.
+
+## Traverser les deux milieux du deuxième plateau
+
+Une nouvelle comparaison entre le témoin anglais partiel RP1 et le texte du *Rondo* en chinois traditionnel ZP1 donne une traversée suivie sur une partie du 2ᵉ. Voici les [références japonaise](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) et [taïwanaise](https://www.sanmin.com.tw/product/index/004578526). Les dimensions relues dans la traduction doivent encore être contrôlées dans le japonais des scènes correspondantes.
+
+| Secteur | Indication de terrain | Raccord utilisable |
+|---|---|---|
+| Route vers le sud-ouest | Le terme de profondeur figure dans le chinois à propos du ravin sous le pont naturel. | Environ dix mètres vers le fond. Le pont est large, sans mesure de sa portée. [D276](../divergences.md#d276) |
+| Limite des pâtures | Sur le bord d’une petite mesa, des arbustes permettent d’observer une cuvette ovale d’environ 200 m par 50. La prairie continue dans le creux. | À l’extrémité de la cuvette, un défilé sinueux a des flancs lisses presque verticaux. Le franchissement se fait par le fond. L’origine du sentier depuis Urbus reste à établir. |
+| Débouché au sud | Les mesas persistent sur deux ou trois niveaux. La plaine passe du pâturage à une forêt serrée, dans la brume. La roche se couvre de lianes. | La silhouette à deux pointes reste visible au loin. Une route de pierre ressort du bois à Taran. Vingt minutes dans le passage traduit avec évitements. Ne pas convertir en ligne droite. |
+| Dernier bourg | Environ un kilomètre au sud-est depuis l’observation vers la tour. La traduction chinoise donne le dédale au-delà du dernier bourg, la traduction anglaise partielle place un donjon avant. | Taran est le bourg atteint ensuite. Le point de départ du kilomètre, l’identité du village annoncé et l’ordre du dernier raccord doivent rester distincts. [D277](../divergences.md#d277) |
+| Tour | Largeur estimée à 250 m dans les deux textes. La hauteur approche 100 m en chinois et plusieurs centaines en anglais de travail. La salle de type arène dépasse 100 m de diamètre en chinois. | La hauteur usuelle du château privilégie la centaine. Les deux cornes sont en haut. Un grand relief se voit de plus près. [D79](../divergences.md#d79) et [D281](../divergences.md#d281) |
+
+La [vue attribuée au deuxième plateau lors de la présentation du film](films-decors.md) offre une comparaison de relief et de brume. Ni la largeur de la bande verte sur l’illustration ni le diamètre de la tour ne permettent de mesurer les vides entre les deux milieux.
+
+### Sortir vers le troisième
+
+La dernière spirale effectue un tour le long de la paroi périphérique. Le Rondo en chinois mentionne **785 m**, la hauteur venant en plus. Le calcul π × 250 m ≈ 785,4 m explique la distance donnée en plan. Ce nombre ne dit pas si la cage est ouverte sur le vide. L’épaisseur de la paroi, la largeur de l’escalier et la montée réelle entre la salle et le 3ᵉ manquent. La hauteur du cylindre entier ne donne pas cette dernière mesure. [D278](../divergences.md#d278)
+
+Le haut de la montée mène à une porte massive ornée de vieux arbres. Puis vient le sol de pierre moussu et le chemin en descente décrit au début de *Concerto*. Les troncs sculptés appartiennent à la porte. L’orientation de cette porte ne se déduit pas de celle du chemin dans le bois.

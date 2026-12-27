@@ -79,7 +79,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D76 · La place de Rovia est-elle un carrefour navigable ?](#d76) | 4 | Simplification cartographique |
 | [D77 · De quel lac provient la valeur de 300 m ?](#d77) | 4 | Ordre de grandeur et unités |
 | [D78 · Quel château se voit dans la fenêtre ?](#d78) | 4, 9 | Site observé et lieu évoqué |
-| [D79 · Toutes les tours ont-elles la largeur de la première ?](#d79) | 1, 5 | Échelle variable |
+| [D79 · Toutes les tours ont-elles la largeur de la première ?](#d79) | 1, 2, 5 | Échelle variable |
 | [D80 · Le dédale est-il souterrain ?](#d80) | 5 | Trois ouvrages à séparer |
 | [D81 · La pierre de Karluin est-elle blanche, bleue ou sombre ?](#d81) | 5 | Matière et éclairage |
 | [D82 · Le faîte de Galey dépasse-t-il le plateau ?](#d82) | 6 | Références de hauteur |
@@ -182,7 +182,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D181 · Par quelle porte quitte-t-on Zumfut pour gagner la gorge ?](#d181) | 3 | Précision entre deux rédactions |
 | [D182 · Terrasse du séjour ou fenêtre supplémentaire ?](#d182) | 22 | Vocabulaire de la maison et de l’interface |
 | [D183 · Quelles cellules appartiennent au palais de Fer Noir ?](#d183) | 1, 40 | Fonction, localisation et accès |
-| [D184 · Un escalier en spirale oblige-t-il à répéter la même sortie ?](#d184) | 1, 2, 74, 75 | Souvenir et implantation locale |
+| [D184 · Un escalier en spirale oblige-t-il à répéter la même sortie ?](#d184) | 1, 2, 3, 4, 5, 6, 74, 75 | Souvenir et implantation locale |
 | [D185 · Forêt ancienne ou ruines du château au 65ᵉ ?](#d185) | 65, 66 | Traductions divergentes du même souvenir |
 | [D186 · Deux niveaux, trois niveaux ou une porte au troisième ?](#d186) | 61 | Bâtiment et niveau du logement |
 | [D187 · Le chemin blanc appartient-il au 4ᵉ ?](#d187) | 4, 74 | Chiffre isolé dans une reprise japonaise |
@@ -273,6 +273,13 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D272 · Peut-on déduire le terrain des annonces de réouverture ?](#d272) | 21, 29, 30 | Concordance des numéros et créations extérieures |
 | [D273 · Le 45ᵉ possède-t-il une bibliothèque ou un rempart ?](#d273) | 45 | Fictions indépendantes et autre monde |
 | [D274 · Quel côté du chalet doit offrir la vue depuis la chambre ?](#d274) | 22 | Orientation omise dans certaines traductions |
+| [D275 · Peut-on orienter la carte suspendue d’Aria ?](#d275) | 1 | Perspective et transcription |
+| [D276 · Les trente pieds du ravin mesurent-ils le pont ou le creux ?](#d276) | 2 | Axe d’une mesure traduite |
+| [D277 · Le dernier village précède-t-il le labyrinthe ?](#d277) | 2 | Ordre de marche traduit |
+| [D278 · Les 785 m sont-ils la longueur en pente de l’escalier ?](#d278) | 2, 3 | Projection et trajet réel |
+| [D279 · Le marbre noir du couloir tapisse-t-il aussi la salle ronde ?](#d279) | 5 | Matière, comparaison et état lumineux |
+| [D280 · Par quelle ouverture quitte-t-on les deux salles successives ?](#d280) | 4, 5, 6 | Disposition et état des accès |
+| [D281 · La tour du 2ᵉ s’élève-t-elle sur une ou plusieurs centaines de mètres ?](#d281) | 2 | Traduction de l’axe vertical |
 
 ## D01
 
@@ -388,8 +395,8 @@ Ne pas mesurer le plateau sur le cercle du menu. Pour les accès de Tolbana, con
 
 **Différence de fonction ou de date** · [2ᵉ](../etages/002.md)
 
-La traduction de Rondo mentionne peu de commerces et l’absence de forgeron PNJ à Marome. Elle explique ainsi les achats effectués à Urbus. L’index japonais donne le repère 187.<br>
-[Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+Les témoins anglais et chinois du Rondo indiquent des fournitures limitées à Marome. Le texte en chinois précise l’absence de forgeron PNJ chargé de l’entretien. Elle explique ainsi les achats effectués à Urbus. L’index japonais donne le repère 187.<br>
+[Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 1](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
 
 Dans Scherzo, un souvenir du 2ᵉ décrit le vallon minier et la conversion du minerai en lingots par le forgeron de Marome. L’armure est ensuite fabriquée par une autre personne. L’index propose le repère 217.<br>
 [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html) · [Progressive JP 4](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/)
@@ -985,8 +992,8 @@ Repérer le départ et le trajet, laisser ouverts les autres noms. Aucun quadril
 La vue plongeante de 02:10–02:12 place une enceinte entre une prairie et un jardin. Le regard passe par le bassin et la place puis se termine sur une masse à coupoles.<br>
 [S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [Re:Aincrad 1 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/001)
 
-Le roman situe le palais au nord de la place et le marché sur la descente au sud. La ville forme un demi-cercle à l’extrémité sud du plateau.<br>
-[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Aria JP · 3](sources/dengeki.md#exp3)
+L’extrait d’Aria cadre une coupole à travers une ouverture entre deux corps de bâtiment. Le roman situe le palais au nord de la place et le marché sur la descente au sud. La ville forme un demi-cercle à l’extrémité sud du plateau.<br>
+[Aria · la place](https://www.animatetimes.com/news/details.php?id=1635422653) · [SAO 1 JP · 3.1](sources/dengeki.md#ex31) · [SAO 1 JP · 3.2](sources/dengeki.md#ex32) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Aria JP · 3](sources/dengeki.md#exp3)
 
 **Incidence sur la carte**
 
@@ -1000,8 +1007,8 @@ L’ordre des monuments est visible, la direction de la caméra ne l’est pas. 
 
 **Éclairage variable** · [1ᵉʳ](../etages/001.md)
 
-De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état. Deux écrans de Memory Defrag conservent cet aspect à des instants d’usage différent.<br>
-[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [Re:Aincrad 2 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/002) · [Memory Defrag · image 3](https://dengekionline.com/elem/000/001/304/1304368/) · [Memory Defrag · image 15](https://dengekionline.com/elem/000/001/304/1304378/)
+De 11:15 à 11:30 l’intérieur d’abord sombre prend des teintes saturées. À 15:00 les parois, le plafond et le sol reflètent cet état. Les vues 14 et 19 à 23 du film Aria montrent les portiques, les plages de lumière facettées et les entrelacs au sol. Deux écrans de Memory Defrag conservent cet aspect à des instants d’usage différent.<br>
+[S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [Re:Aincrad 2 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/002) · [Memory Defrag · image 3](https://dengekionline.com/elem/000/001/304/1304368/) · [Memory Defrag · image 15](https://dengekionline.com/elem/000/001/304/1304378/) · [Aria · campagne cinéma](https://sao-p.net/impressions/) · [Aria · second plateau](https://cinema.u-cs.jp/event/sao-p_sa2/)
 
 À 17:55 et à 21:10 le décor est redevenu bleu sombre avec des piliers et des entrelacs au sol. Le détail des volumes peut être rapproché de la description d’Aria. Les torches du récit évoluent de l’orange au jaune en S §1035 et G1 §1011.<br>
 [S1 · 02, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep02) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires)
@@ -1556,10 +1563,10 @@ Distinguer le plan de Yofel, la ligne de vue depuis les bains royaux et une eau 
 
 ### Toutes les tours ont-elles la largeur de la première ?
 
-**Échelle variable** · [1ᵉʳ](../etages/001.md) · [5ᵉ](../etages/005.md)
+**Échelle variable** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [5ᵉ](../etages/005.md)
 
-Aria décrit une tour massive d’environ 300 m de diamètre et 100 m de haut à la pointe nord du 1ᵉʳ.<br>
-[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](sources/dengeki.md#exp3)
+Aria décrit une tour massive d’environ 300 m de diamètre et 100 m de haut à la pointe nord du 1ᵉʳ. En deux langues, le Rondo décrit une tour du 2ᵉ un peu moins large, proche de 250 m de diamètre. La hauteur diverge en D281.<br>
+[G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [Aria JP · 3](sources/dengeki.md#exp3) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526)
 
 Scherzo distingue des formes de tour différentes. La hauteur donnée en anglais est d’environ 300 pieds, la largeur du cylindre du 5ᵉ en représente environ le tiers. Les valeurs 300 m et 300 pieds ne décrivent ni le même axe ni le même lieu.<br>
 [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
@@ -1598,7 +1605,7 @@ La coupe utilise un aplat clair et sa légende des blocs bleutés. Le texte angl
 [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
 
 L’image promotionnelle de nuit donne une teinte chaude aux murs proches des fenêtres, des valeurs très sombres aux toitures et des tons rouges aux toiles. Les autres plans de la bande-annonce montrent des effets bleus et magenta durant l’action.<br>
-[Scherzo · panorama nocturne](https://sao-p.net/intro-character/story/) · [Scherzo · images du 4 novembre](https://dengekionline.com/articles/157229/) · [Scherzo · Aniplex](https://www.aniplex.co.jp/news/detail/?id=61218)
+[Scherzo · panorama nocturne](https://sao-p.net/intro-character/story/) · [Scherzo · images du 4 novembre](https://dengekionline.com/articles/157229/) · [Scherzo · Aniplex](https://www.aniplex.co.jp/news/detail/?id=61218) · [Scherzo · axes lumineux](https://a1p.jp/works/sao-scherzo/) · [Scherzo · parois colorées](https://www.animatetimes.com/news/details.php?id=1662709912) · [Scherzo · salle du 5ᵉ](https://www.oricon.co.jp/news/2255822/)
 
 **Incidence sur la carte**
 
@@ -3070,11 +3077,11 @@ Conserver la galerie sous le sol et distinguer la hauteur de la façade du traje
 
 **Périmètre des œuvres** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [5ᵉ](../etages/005.md)
 
-Dans ses entretiens, l’auteur évoque certaines différences entre SAO 1 et Progressive 1, puis présente le long métrage comme une œuvre autonome qui s’appuie sur le roman. Cet entretien ne localise aucune divergence géographique précise.<br>
+Dans ses entretiens, l’auteur évoque certaines différences entre SAO 1 et Progressive 1, puis présente le long métrage comme une œuvre autonome qui s’appuie sur le roman. Dans Asahi, il précise que la demande de scénario venue de la première série a suscité le travail narratif qui a donné naissance à Progressive. Les récits ont donc une origine partagée. Les entretiens ne délimitent aucune nouvelle zone.<br>
 [Kawahara · SPICE](https://spice.eplus.jp/articles/295536/amp) · [Entretien Kawahara](https://book.asahi.com/article/14487968)
 
 Les livrets japonais d’Aria et Scherzo accompagnent les films. Leurs scènes ou leurs mentions d’endroits peuvent rejoindre les romans, les prolonger ou laisser une question ouverte.<br>
-[Memorable Song](https://sao-p.net/aria/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/) · [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Curable Pain · ZH](https://sao-p.net/bddvd/)
+[Memorable Song](https://sao-p.net/aria/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/) · [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Curable Pain · ZH](https://sao-p.net/bddvd/) · [Aria · publication de Memorable Song](https://online.aniplex.co.jp/itemAcTZOiDu.html) · [Aria · édition](https://www.aniplex.co.jp/lineup/sao-p/products/detail/?id=4680) · [Scherzo · édition](https://www.aniplex.co.jp/lineup/sao-p2/products/detail/?id=4863)
 
 **Incidence sur la carte**
 
@@ -3235,8 +3242,8 @@ Employer l’échelle des livres. La visibilité varie avec l’angle, le relief
 En plongée, la planche du premier volume laisse lire le sol du sommet et masque la plus grande partie du dessous. La vue de profil du chapitre 4 de Design Works détaille bras, mâts et partie irrégulière très ajourée, puis la flèche rouge au-dessus des anneaux.<br>
 [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [Design Works · Aincrad](https://animationartbook.wordpress.com/2021/06/25/%E3%80%8Esword-art-online-i-ii%E3%80%8Fdesign-works/) · [Sony · décor et place](https://www.sonymusicsolutions.co.jp/s/sms/news/detail/02000215)
 
-Depuis le dessous, le visuel d’Aria présente une masse large aux dents nombreuses, encadrée de longs bras. Au dernier épisode, la vue en cours de disparition coupe la base et privilégie la couronne supérieure.<br>
-[Aria · contre-plongée](https://a1p.jp/works/sao-aria/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+Depuis le dessous, le visuel d’Aria présente une masse large aux dents nombreuses, encadrée de longs bras. Le plan 04 de la galerie d’Aria montre les bras latéraux au milieu des nuages. Au dernier épisode, la vue en cours de disparition coupe la base et privilégie la couronne supérieure.<br>
+[Aria · contre-plongée](https://a1p.jp/works/sao-aria/) · [Aria · campagne cinéma](https://sao-p.net/impressions/) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
 
 **Incidence sur la carte**
 
@@ -3410,10 +3417,10 @@ Conserver la prison comme secteur du palais, sans raccord aux galeries. Les dime
 
 ### Un escalier en spirale oblige-t-il à répéter la même sortie ?
 
-**Souvenir et implantation locale** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [74ᵉ](../etages/074.md) · [75ᵉ](../etages/075.md)
+**Souvenir et implantation locale** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md) · [4ᵉ](../etages/004.md) · [5ᵉ](../etages/005.md) · [6ᵉ](../etages/006.md) · [74ᵉ](../etages/074.md) · [75ᵉ](../etages/075.md)
 
-SAO 1 relie les étages par un escalier et son fascicule 24 le situe dans le labyrinthe. SAO 11 en anglais se souvient d’escaliers en spirale. Le seuil du 2ᵉ ouvre à flanc de falaise dans Aria.<br>
-[SAO 1 · fascicule 24 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/024) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [SAO 11 · escaliers et cellules](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel)
+SAO 1 relie les étages par un escalier et son fascicule 24 le situe dans le labyrinthe. SAO 11 en anglais se souvient d’escaliers en spirale. Le seuil du 2ᵉ ouvre à flanc de falaise dans Aria. En traduction, le Rondo conduit du 2ᵉ au 3ᵉ par une révolution contre la paroi de la tour. Au 4ᵉ, le mouvement de l’eau distingue l’escalier d’approche de celui qui continue vers le 5ᵉ. Au 5ᵉ, la spirale descend du plafond et prend appui devant l’escalier inférieur.<br>
+[SAO 1 · fascicule 24 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/024) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires) · [G2 · Interlude EN](lectures.md#concordance-des-exemplaires) · [SAO 11 · escaliers et cellules](https://yenpress.com/titles/9780316390446-sword-art-online-11-light-novel) · [Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 4 ZH · Scherzo](https://www.sanmin.com.tw/product/index/005952013)
 
 Une sortie dans une enceinte de pierre ressemblant à des ruines rappelle dans SAO 27 les sorties d’escalier du premier jeu. La maçonnerie que voit le narrateur appartient au monde ultérieur.<br>
 [SAO 27 · seuils des escaliers](https://yenpress.com/titles/9781975369774-sword-art-online-27-light-novel)
@@ -4027,7 +4034,7 @@ Conserver environ 15 m pour l’ouverture, sans l’assimiler à la hauteur du c
 Dans le texte anglais, le hall est circulaire et la pièce au-delà des battants est rectangulaire, profonde d’au moins cinquante yards, soit environ 45,7 m ou davantage. Un écoulement brutal traverse le hall.<br>
 [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel)
 
-Dans le passage en chinois, le rectangle a une profondeur estimée à environ 50 m. Les deux textes décrivent le granit, l’absence de fenêtres et la lumière bleue. La formule chinoise n’est pas une borne inférieure.<br>
+Dans le passage en chinois, le rectangle a une profondeur estimée à environ 50 m. Les deux textes décrivent le granit, l’absence de fenêtres et la lumière bleue. La formule chinoise n’est pas une borne inférieure. D280 détaille l’ouverture en période de submersion.<br>
 [Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1)
 
 **Incidence sur la carte**
@@ -5041,6 +5048,132 @@ Les exemplaires T1 §2029–2030, V5 p. 144 et F1 p. 225 réunissent les mêmes 
 **Incidence sur la carte**
 
 Conserver une ligne de vue possible vers le sud depuis la chambre, en attendant le japonais de SAO 1 ch. 17. Ne pas en déduire le cap des marches d’entrée, la continuité des balcons ou l’identité du lac. Voir D15 pour le secteur du village, D233 pour les barrières.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D275
+
+### Peut-on orienter la carte suspendue d’Aria ?
+
+**Perspective et transcription** · [1ᵉʳ](../etages/001.md)
+
+La prairie du roman japonais est à l’ouest de la Cité, la forêt est au nord du point de vue et l’eau au sud. Le premier plateau est décrit depuis son extrémité méridionale. Les premières traversées alternatives ont des repères locaux.<br>
+[SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](sources/dengeki.md#ex2) · [Aria JP · 3](sources/dengeki.md#exp3) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/) · [七日目 · The Seventh Day](https://sao-p.net/novelty/)
+
+Deux photographies de presse reproduisent la même interface oblique. Les signes dorés, le groupe d’arbres à gauche et le pointeur bicolore sont visibles. La correspondance avec les repères du texte n’est pas lisible. Un commentaire de lecteur signale aussi la difficulté de déchiffrer les noms.<br>
+[Aria · carte suspendue](https://www.oricon.co.jp/news/2209778/photo/2/) · [Aria · vue 1 sur 13](https://natalie.mu/comic/gallery/news/448658/1678882) · [Aria · lisibilité de l’interface](https://www.reddit.com/r/swordartonline/comments/1gj3na4/) · [Stalwart_simplicity · limites](https://www.reddit.com/r/swordartonline/comments/1kke1uv/drew_a_rough_map_of_floor_1/)
+
+**Incidence sur la carte**
+
+N’attribuer ni nord ni échelle à ce dessin. Les plaquettes jaunes ne donnent pas huit villages. Distinguer les bois vus en projection, la galerie sombre du film et les trois accès des récits. Ne pas faire pivoter le plan des lecteurs pour le faire coïncider.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D276
+
+### Les trente pieds du ravin mesurent-ils le pont ou le creux ?
+
+**Axe d’une mesure traduite** · [2ᵉ](../etages/002.md)
+
+L’anglais du Rondo associe une trentaine de pieds au ravin de la route sud-ouest, soit environ 9,14 m. L’étendue de la cuvette vue plus tard est une autre mesure.<br>
+[Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+
+L’expression 約十公尺深 de la traduction chinoise donne une profondeur d’environ 10 m. Le pont naturel est assez large pour traverser et le fond dispose d’une issue plus au sud. La portée du pont ne figure pas dans ces indications.<br>
+[Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526)
+
+**Incidence sur la carte**
+
+Retenir provisoirement une profondeur de l’ordre de 10 m. Réserver la largeur du ravin, la largeur du tablier et sa portée. Ne pas identifier la dépression après le pont à la cuvette allongée de D277 sans trajet continu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D277
+
+### Le dernier village précède-t-il le labyrinthe ?
+
+**Ordre de marche traduit** · [2ᵉ](../etages/002.md)
+
+Une traduction anglaise partielle place le dernier village à environ un kilomètre au sud-est depuis le point de vue sur la tour. Sa formulation place un donjon avant le village.<br>
+[Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+
+Le chinois indique le même cap, puis le dédale au-delà du dernier village. Plus loin, le chemin de pierre de la forêt débouche à Taran. Le japonais du Rondo §9 situe la place orientale à Taran. Le croquis de lecteurs place Taran près de la tour.<br>
+[Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Progressive 1 · Rondo JP](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Atwiki · croquis du 2ᵉ](https://img.atwiki.jp/saop/attach/35/19/aincrad02.png)
+
+**Incidence sur la carte**
+
+Utiliser la forêt, la route et le bourg. Le kilomètre se mesure depuis l’observation vers le dernier village, sans origine précise pour l’instant. Garder en pointillé le rapprochement avec Taran et ne pas déplacer la tour sur la foi de la traduction partielle.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D278
+
+### Les 785 m sont-ils la longueur en pente de l’escalier ?
+
+**Projection et trajet réel** · [2ᵉ](../etages/002.md) · [3ᵉ](../etages/003.md)
+
+Le Rondo indique un diamètre d’environ 250 m pour la tour du 2ᵉ dans deux langues. Le hall de type arène dépasse 100 m de diamètre d’après le chinois traditionnel.<br>
+[Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
+
+Le récit traduit décrit un tour le long de la paroi côté extérieur pour monter au 3ᵉ. Il donne 785 m et évoque la hauteur séparément. La notice de Concerto place la sortie dans la forêt.<br>
+[Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [Progressive JP 2](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/) · [Progressive 2 PT · Concerto](https://bookwalker.jp/de2b9b1ecc-684e-4ad9-b1f9-7b5d1416d5db/)
+
+**Incidence sur la carte**
+
+La circonférence de 250 m de diamètre vaut environ 785,4 m. Concordance interne, pas une seconde mesure indépendante. Le passage ne donne ni pente, ni hauteur à gravir depuis la salle, ni parcours à ciel ouvert. Les vingt niveaux dans la tour ne sont pas vingt plateaux du château.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D279
+
+### Le marbre noir du couloir tapisse-t-il aussi la salle ronde ?
+
+**Matière, comparaison et état lumineux** · [5ᵉ](../etages/005.md)
+
+Dans le chapitre 10 traduit, le couloir possède sol et plafond de marbre noir poli. L’escalier monte dans sa pleine largeur. Au-dessus, la salle d’environ 30 m de diamètre et 15 m de haut brille comme un cristal. Le sol prend ensuite une texture de blocs bleu-noir rugueux. Le diamètre est proche du tiers des 300 pieds anglais donnés à la hauteur de la tour.<br>
+[Progressive 4 ZH · Scherzo](https://www.sanmin.com.tw/product/index/005952013) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+Le visuel du studio et les images de bande-annonce montrent des lignes serrées, bleues ou magenta, à plusieurs hauteurs. Ces lumières ne renseignent pas sur la matière de la pièce quand elle est au repos.<br>
+[Scherzo · axes lumineux](https://a1p.jp/works/sao-scherzo/) · [Scherzo · parois colorées](https://www.animatetimes.com/news/details.php?id=1662709912) · [Scherzo · salle du 5ᵉ](https://www.oricon.co.jp/news/2255822/) · [Scherzo · images du 4 novembre](https://dengekionline.com/articles/157229/)
+
+**Incidence sur la carte**
+
+Isoler le couloir de marbre et la salle dont la surface change. La comparaison au cristal n’identifie pas un matériau. Ne pas déduire une épaisseur de paroi en soustrayant deux estimations arrondies. D79 et D81.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D280
+
+### Par quelle ouverture quitte-t-on les deux salles successives ?
+
+**Disposition et état des accès** · [4ᵉ](../etages/004.md) · [5ᵉ](../etages/005.md) · [6ᵉ](../etages/006.md)
+
+Au 4ᵉ les battants séparent deux salles. Pendant la submersion, ils peuvent être ouverts de l’extérieur d’après le souvenir rapporté au 5ᵉ. L’eau arrive alors dans le hall et les degrés d’accès. La montée vers le 5ᵉ est distincte.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 3 ZH · 船歌](https://www.kobo.com/tw/zh/ebook/sword-art-online-progressive-3-1) · [Progressive 4 ZH · Scherzo](https://www.sanmin.com.tw/product/index/005952013)
+
+Au 5ᵉ, l’entrée haute se fait par le plancher. Son escalier peut disparaître pendant la séquence. La spirale menant au 6ᵉ rejoint le sol à environ 3 m devant l’escalier qui redescend. Le texte suggère un retour par le portail du 6ᵉ, dont la place est décrite au tome suivant.<br>
+[Progressive 4 ZH · Scherzo](https://www.sanmin.com.tw/product/index/005952013) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+**Incidence sur la carte**
+
+Distinction de volumes et non contradiction. Représenter les deux accès du 5ᵉ dans leur état final utilisable. Ne pas ouvrir de battant latéral par analogie avec le 4ᵉ. La sortie au 6ᵉ et le portail de Stachion restent deux sites sans distance connue.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D281
+
+### La tour du 2ᵉ s’élève-t-elle sur une ou plusieurs centaines de mètres ?
+
+**Traduction de l’axe vertical** · [2ᵉ](../etages/002.md)
+
+Le chinois traditionnel du Rondo donne environ 100 m jusqu’à la sous-face du 3ᵉ. La prairie du premier dans le japonais de SAO 1 et la règle générale du début de Progressive 9 confirment l’ordre de grandeur du plafond. Aucun de ces passages japonais ne mesure directement la tour du 2ᵉ.<br>
+[Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526) · [SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+La traduction de travail anglaise RP1 emploie un pluriel, plusieurs centaines de mètres. En revanche les deux langues donnent environ 250 m pour le diamètre de cette tour.<br>
+[Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/) · [Progressive 1 ZH · Rondo](https://www.sanmin.com.tw/product/index/004578526)
+
+**Incidence sur la carte**
+
+Privilégier provisoirement la centaine de mètres pour la verticale. Contrôler le japonais du Rondo au premier regard sur les deux pointes. Les 785 m de la spirale de D278 ne concernent pas cette hauteur.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

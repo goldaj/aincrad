@@ -43,3 +43,7 @@ Au premier, l’[original japonais de SAO 1](dengeki.md#ex24) fournit une distan
 Sur AJ01 à **05:58–06:01**, le même cadrage montre sur plusieurs rebords un petit disque isolé ou un disque à l’intérieur d’un croissant. Vers la droite, une chute claire descend devant le relief noir jusqu’à un bassin. Un arc coloré très bas la précède. À **06:46**, un disque et la cascade se détachent beaucoup mieux. À **07:39**, un autre contre-jour laisse lire des couronnes de lumière et de fins traits radiaux.
 
 L’entretien traduit d’Itō mentionne deux soleils à titre d’exemple. Il ne dénombre pas ces formes sur ce plan. Leurs tailles apparentes et leur répétition auprès de rebords distincts invitent à enregistrer d’abord une **forme lumineuse associée à un lieu**, sans lui attribuer une fonction astronomique. [D175](../divergences.md#d175).
+
+## Dessins du film et documents de fabrication
+
+La [comparaison des décors de cinéma](films-decors.md) revient sur la carte suspendue d’Aria, l’état de la salle du 1ᵉʳ, le panorama attribué au 2ᵉ et les lumières de la tour du 5ᵉ. Elle distingue également les documents du stade de la salle du dernier plateau. La circulation des mêmes illustrations entre les produits et les galeries de presse n’augmente pas la confiance géographique.

@@ -61,3 +61,30 @@ La [présentation du manga japonais](https://www.kadokawa.co.jp/product/32200700
 ## Orthographe du village et cadrage du bain
 
 Le [volume 8 du roman](https://booklive.jp/product/index/title_id/382778/vol_no/008), section 14, et le [tome 2 du manga Scherzo](https://booklive.jp/product/index/title_id/20028117/vol_no/002), p. 3, donnent **シャーヤ**. Le second situe le village au nord. L’écriture **シヤーヤ** de l’index de lecteurs emploie un grand ヤ. Elle se conserve pour la recherche avec *Shiyaya*. Les dalles du bord du bassin, les feuilles larges et la paroi de bois sont visibles. La végétation ne permet pas de décider si le haut est ouvert. L’indice d’une couverture vient du texte anglais, où la vapeur se condense au plafond. [D123](../divergences.md#d123).
+
+## Du couloir au sixième
+
+[Référence japonaise](https://bookwalker.jp/dea3c4365b-2087-4c78-a45b-f38f1611749d/) · [Édition taïwanaise](https://www.sanmin.com.tw/product/index/005952013) · [Mesures du 5ᵉ](../cartes/cotes.md#étage-005) · [Comparaison avec le film](films-decors.md)
+
+Le chapitre 10 du texte en chinois traditionnel apporte les dimensions ci-dessous. Elles restent provisoires. Quatre seuils suffisent à rendre le parcours lisible sans inventer un étage d’accès supplémentaire.
+
+1. Un **couloir** aux murs gravés. Des registres sculptés s’empilent sur les piliers. Marbre noir poli au sol et au plafond.
+2. Un **escalier de toute la largeur du couloir** s’enfonce dans le plafond. La traversée reste sombre. Un air froid descend après environ cinq mètres parcourus dans l’ouverture. Quelques marches restent à gravir. Cette distance n’est pas l’épaisseur de la dalle qui sépare deux plateaux.
+3. Une **salle ronde** d’environ 30 m de diamètre et 15 m de haut. L’arrivée se fait près du centre. Le rappel d’une distance d’environ 15 m depuis le mur concorde avec le rayon. Le narrateur suppose que la salle occupe la section haute de la tour et que son plafond touche le dessous du 6ᵉ.
+4. Une **spirale de pierre** part du centre au plafond et vient reposer sur le sol, devant l’escalier inférieur. Trois mètres séparent les deux accès dans le sens décrit. Leur cap est inconnu.
+
+```mermaid
+flowchart BT
+  P["Couloir · marbre poli"] --> E["Escalier large · obscurité et courant froid"]
+  E --> A["Plancher de la salle · accès par-dessous"]
+  A --> R["Salle ronde · environ 30 m de largeur"]
+  R --> H["Sous-face supposée du 6ᵉ · environ 15 m au-dessus"]
+  A -->|3 m devant la descente| S["Départ de la spirale"]
+  S --> M["Haut de la spirale · centre du plafond"]
+  M -.->|liaison non précisée| V["Place du portail de Stachion"]
+  V -.->|retour proposé par transfert| K["Karluin"]
+```
+
+Les rainures fines de la salle s’allument et convergent en cercles. La comparaison au cristal noir décrit un reflet. Le retour des blocs rugueux bleu-noir donne un autre état de la surface. Le [visuel promotionnel du studio](https://a1p.jp/works/sao-scherzo/) et les images de l’action aident à lire les transformations de couleur. Réserver le marbre explicitement nommé au couloir. [D279](../divergences.md#d279)
+
+Le schéma retient les deux escaliers dans leur état final. La descente peut disparaître temporairement pendant la séquence. Le trajet jusqu’au portail du 6ᵉ puis vers Karluin est proposé, sans vue continue de la sortie jusqu’à la ville. Le passage du 4ᵉ par une porte latérale entre deux salles ne doit pas être recopié ici. [D280](../divergences.md#d280)
