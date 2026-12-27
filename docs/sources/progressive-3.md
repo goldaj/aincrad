@@ -61,7 +61,7 @@ flowchart LR
 
 **De la jetée vers la cour.** La lumière bleutée à l’extrémité du ponton guide le regard vers l’entrée de la pierre blanche. Les fenêtres en arc laissent passer une lumière orange au crépuscule. La toiture aiguë en ardoise grise tranche sur le ciel indigo. Dans le jardin, les clôtures en fonte, les arbres et les jardinières scintillent sous la neige. Quatre tours sont reliées sur trois côtés.
 
-**Dans le bâtiment.** La salle à manger est au niveau 2 de l’aile ouest. La suite au niveau 4 de l’aile est comporte deux chambres autour d’une pièce commune. La fenêtre nord donne dans l’axe jardin → portail → jetée. Le texte distingue aussi les bains, les commerces et les cellules. Les plateaux du château et les niveaux des bâtiments gardent des identifiants séparés. Les autres numéros proposés par [l’index japonais](https://w.atwiki.jp/saop/pages/282.html) restent à contrôler.
+**Dans le bâtiment.** La salle à manger est au niveau 2 de l’aile ouest. La suite au niveau 4 de l’aile est comporte deux chambres autour d’une pièce commune. Les traductions de Barcarolle donnent une vue au nord, du jardin vers le portail et la jetée. Dans [le tome 9](nocturne.md), le bateau accoste au sud. Comparer [D259](../divergences.md#d259) avant d’orienter l’axe. Le texte distingue aussi les bains, les commerces et les cellules. Les plateaux du château et les niveaux des bâtiments gardent des identifiants séparés. Les autres numéros proposés par [l’index japonais](https://w.atwiki.jp/saop/pages/282.html) restent à contrôler.
 
 ## Quand un dialogue déplace le regard vers le 9ᵉ
 

@@ -10,7 +10,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 |---|---|---|
 | [D01 · Où se trouve la Cité du Départ ?](#d01) | 1 | Traduction · japonais vérifié |
 | [D02 · Quelle porte conduit au village ?](#d02) | 1 | Traduction · japonais vérifié |
-| [D03 · Cent ou mille mètres sous la dalle ?](#d03) | 1, 7, 22, 55 | Échelle · contrôle croisé des romans |
+| [D03 · Cent ou mille mètres sous la dalle ?](#d03) | 1, 7, 22, 48, 55, 61 | Échelle · contrôle croisé des romans |
 | [D04 · Place de la fontaine ou gradins ?](#d04) | 1 | Adaptation japonaise |
 | [D05 · Le contour d’une ville n’est pas son symbole](#d05) | 1 | Carte secondaire |
 | [D06 · Le jeu est-il une mesure de la carte des livres ?](#d06) | 1, 2 | Adaptation et mise à jour |
@@ -254,7 +254,15 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D253 · La numérotation des deux nouvelles forêts se lit-elle dans l’ordre des images ?](#d253) | 1, 2 | Attribution spatiale non résolue |
 | [D254 · Pani est-il le nom de la ville principale ?](#d254) | 56 | Nom à l’image et rang rapporté |
 | [D255 · Les feuillets 4.1 et 4.2 décrivent-ils le même lieu ?](#d255) | 5, 6 | Succession éditoriale et changement de plateau |
-| [D256 · L’armurerie de la Cité donne-t-elle sur une grande voie ?](#d256) | 1 | Détail absent de la traduction française |
+| [D256 · L’armurerie de la Cité donne-t-elle sur une grande voie ?](#d256) | 1 | Détail variable selon la traduction |
+| [D257 · Le portail d’Algade mesure-t-il exactement 5 m ?](#d257) | 50 | Borne ou valeur arrondie |
+| [D258 · À quoi correspondent les 5 km à l’ouest de Granzam ?](#d258) | 55 | Longueur du trajet et ligne de vue |
+| [D259 · De quel côté de Yofel se trouve la jetée ?](#d259) | 4 | Direction du regard et face d’accostage |
+| [D260 · Le brouillard borne-t-il le rivage du lac de Yofel ?](#d260) | 4 | Effet de franchissement et météo |
+| [D261 · Que trouve-t-on au nord-est à l’arrivée sur le 5ᵉ ?](#d261) | 5 | Origines de direction différentes |
+| [D262 · Un raccourci met-il les deux tours en contact ?](#d262) | 4, 5, 7, 8 | Continuité physique ou passage instantané |
+| [D263 · Quel contour mesure 6 km et lequel mesure 20 m ?](#d263) | 8 | Partie d’un domaine et emprise de ville |
+| [D264 · Le douzième de la taverne désigne-t-il un autre plateau ?](#d264) | 8 | Niveaux intérieurs et circulation discontinue |
 
 ## D01
 
@@ -296,10 +304,10 @@ Garder la sortie nord-ouest pour ce trajet. La porte nord existe aussi et desser
 
 ### Cent ou mille mètres sous la dalle ?
 
-**Échelle · contrôle croisé des romans** · [1ᵉʳ](../etages/001.md) · [7ᵉ](../etages/007.md) · [22ᵉ](../etages/022.md) · [55ᵉ](../etages/055.md)
+**Échelle · contrôle croisé des romans** · [1ᵉʳ](../etages/001.md) · [7ᵉ](../etages/007.md) · [22ᵉ](../etages/022.md) · [48ᵉ](../etages/048.md) · [55ᵉ](../etages/055.md) · [61ᵉ](../etages/061.md)
 
-Au 1ᵉʳ, SAO 1 ch. 2 partie 4 situe la dalle du 2ᵉ à 100 m au-dessus de la prairie. Au 22ᵉ, le texte japonais de SAO 22, The Day Before §4, montre le chalet à 90 m au-dessus des observateurs, presque contre la dalle. Le plafond habituel est à environ 100 m dans F1 p. 225 et au premier plateau dans T1 §245 et 273. Au 55ᵉ, T2 §867 raisonne également sur 100 m.<br>
-[SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+Au 1ᵉʳ, SAO 1 ch. 2 partie 4 situe la dalle du 2ᵉ à 100 m au-dessus de la prairie. Au 22ᵉ, le texte japonais de SAO 22, The Day Before §4, montre le chalet à 90 m au-dessus des observateurs, presque contre la dalle. Le plafond habituel est à environ 100 m dans F1 p. 225 et au premier plateau dans T1 §245 et 273. Au 55ᵉ, T2 §867 raisonne également sur 100 m. Au 48ᵉ depuis la boutique (T2 §1448 et F2 p. 156), puis au 61ᵉ devant le logement (T1 §816, F1 p. 95 et V5 p. 60), la même centaine de mètres revient.<br>
+[SAO 1 JP · 2.4](sources/dengeki.md#ex24) · [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 T1 §2030 et V5 p. 144 donnent 1 000 m au sujet de la vue depuis le chalet. Le chapitre 1 de Progressive 9 en japonais situe la sous-face à 100 m au-dessus, sauf au dernier plateau. La tour du premier mesure environ 100 m dans Aria.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Aria JP · 3](sources/dengeki.md#exp3)
@@ -1522,7 +1530,7 @@ Les deux formulations sont compatibles. Ne mettre à l’échelle ni les falaise
 
 **Site observé et lieu évoqué** · [4ᵉ](../etages/004.md) · [9ᵉ](../etages/009.md)
 
-La vue au nord, la grille du jardin, la jetée et les gondoles amarrées décrivent Yofel, au 4ᵉ. L’architecture et les lumières s’accordent avec la scène d’arrivée.<br>
+Dans Barcarolle, la vue vers le nord, la grille du jardin, la jetée et les gondoles amarrées décrivent Yofel, au 4ᵉ. L’architecture et les lumières s’accordent avec la scène d’arrivée.<br>
 [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Planche traduite · 4](https://novelmania.com.br/novels/sword-art-online-progressive/capitulos/volume-9-ilustracoes)
 
 La promenade en petite barque concerne un souvenir d’une ville au 9ᵉ. Le récit situe ailleurs une pièce haute au palais royal de cet étage, sans attribuer à celui-ci les quatre tours de Yofel.<br>
@@ -1530,7 +1538,7 @@ La promenade en petite barque concerne un souvenir d’une ville au 9ᵉ. Le ré
 
 **Incidence sur la carte**
 
-Distinguer le plan de Yofel, la ligne de vue depuis les bains royaux et une eau navigable non localisée. Les rapprochements formels restent des options séparées.
+Distinguer le plan de Yofel, la ligne de vue depuis les bains royaux et une eau navigable non localisée. La direction d’accostage est discutée en D259.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4688,17 +4696,161 @@ Ne pas transformer le numéro du titre en étage et ne pas rattacher la pièce �
 
 ### L’armurerie de la Cité donne-t-elle sur une grande voie ?
 
-**Détail absent de la traduction française** · [1ᵉʳ](../etages/001.md)
+**Détail variable selon la traduction** · [1ᵉʳ](../etages/001.md)
 
-Le chapitre 2 en japonais donne le sol de pierre, puis un réseau de ruelles où se trouve un marchand à bas prix. L’anglais fait passer par une ruelle.<br>
+Le chapitre 2 en japonais donne le sol de pierre, puis un réseau de ruelles où se trouve un marchand à bas prix. L’aperçu anglais de Yen Press fait passer par une ruelle.<br>
 [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 · sommaire et ch. 1–3](https://books.google.fr/books?id=fBZVDgAAQBAJ&printsec=frontcover&hl=fr)
 
-Les versions françaises fournies donnent des routes pavées et le magasin mais omettent l’emplacement en retrait. Elles ne décrivent pas une façade directement sur la grande rue.<br>
+Les deux textes français et le PDF anglais transmis mentionnent les routes pavées et le magasin. Aucun des trois ne précise l’emplacement en retrait ni ne décrit une façade sur une grande rue.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
 
 Retenir le commerce accessible par les petites rues, sans en déduire une distance, le numéro du district ou l’identité d’un commerce dans le marché. Cet indice ne fixe pas le chemin de la porte nord-ouest.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D257
+
+### Le portail d’Algade mesure-t-il exactement 5 m ?
+
+**Borne ou valeur arrondie** · [50ᵉ](../etages/050.md)
+
+T1 §596 et V5 p. 44 donnent 5 m en hauteur. La place autour est circulaire.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+F1 p. 72 marque un dépassement de 5 m. L’état Web donne environ 5 m, sans la valeur précise de l’édition japonaise du livre.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [Web · Aincrad · 05–07](https://reekilynn.github.io/ultdonline/sao-web/)
+
+**Incidence sur la carte**
+
+Retenir un ordre de grandeur. La hauteur du cadre et la largeur du passage sont distinctes. Ne pas étendre cette cote aux arches des autres étages.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D258
+
+### À quoi correspondent les 5 km à l’ouest de Granzam ?
+
+**Longueur du trajet et ligne de vue** · [55ᵉ](../etages/055.md)
+
+Les trois exemplaires évoquent une marche puis la même distance parcourue très vite depuis la ville. La halte intervient quand la tour devient visible après les montagnes.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+Le fascicule japonais 38 montre que la tour est déjà visible très loin à l’ouest à la sortie. L’animé enchaîne herbe puis gorges devant le labyrinthe. Le texte japonais du chiffre manque.<br>
+[SAO 1 · fascicule 38 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/038) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10)
+
+**Incidence sur la carte**
+
+Représenter un parcours de l’ordre de 5 km et conserver les deux vues successives. Les montagnes peuvent masquer l’objectif entre les deux. Ni le rayon de l’étage, ni la distance droite jusqu’à l’entrée de la tour, ni la vitesse de marche habituelle ne sont établis.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D259
+
+### De quel côté de Yofel se trouve la jetée ?
+
+**Direction du regard et face d’accostage** · [4ᵉ](../etages/004.md)
+
+Dans deux traductions du tome 3, une fenêtre orientée au nord permet de regarder vers le jardin de devant, le portail et la jetée. Le texte en chinois simplifié et l’anglais coïncident.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 3 · vue vers la jetée ZH](https://bookwalker.jp/de5a61dbef-e8a0-42da-8ffc-3caab74a371b/)
+
+La planche japonaise du tome 9 figure une courte avancée au sud de l’île. Le récit en chinois traditionnel indique expressément une arrivée du nord, un détour à l’ouest et l’accostage au sud faute de prise au nord.<br>
+[Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190)
+
+**Incidence sur la carte**
+
+Pour la vue d’ensemble, garder l’indice sud de la planche. Suspendre l’orientation définitive de la façade. Un dessin en élévation peut être symbolique. Sans les deux phrases japonaises, ne pas conclure à une révision ou à l’existence de deux jetées.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D260
+
+### Le brouillard borne-t-il le rivage du lac de Yofel ?
+
+**Effet de franchissement et météo** · [4ᵉ](../etages/004.md)
+
+La première traversée dans Barcarolle rencontre une nappe blanche qui masque jusqu’à la proue.<br>
+[Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Index SAOP · Yofel](https://w.atwiki.jp/saop/pages/593.html)
+
+Au retour, la traduction du tome 9 distingue la brume matinale, une limite virtuelle environ 100 m en deçà de la berge et la visibilité presque nulle pendant son franchissement.<br>
+[Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009)
+
+**Incidence sur la carte**
+
+Ne pas dessiner de falaise blanche ou d’île supplémentaire. Préserver des vues très dégagées depuis le château. Le repère à 500 m du château lors d’un départ ultérieur a une autre origine.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D261
+
+### Que trouve-t-on au nord-est à l’arrivée sur le 5ᵉ ?
+
+**Origines de direction différentes** · [5ᵉ](../etages/005.md)
+
+Le retour du tome 9 place Karluin au nord-est du pavillon où débouche l’escalier du 4ᵉ. Le tome 4 place Karluin dans la partie sud du plateau.<br>
+[Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190) · [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel)
+
+La tour propre au 5ᵉ occupe le nord-est du plateau. Les ruines d’un château sont à l’est de Karluin.<br>
+[Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020)
+
+**Incidence sur la carte**
+
+La position de l’observateur change. Un débouché au sud-ouest de la ville est plausible, sans distance donnée. Garder la tour au nord-est du disque et le vieux château auprès de la ville.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D262
+
+### Un raccourci met-il les deux tours en contact ?
+
+**Continuité physique ou passage instantané** · [4ᵉ](../etages/004.md) · [5ᵉ](../etages/005.md) · [7ᵉ](../etages/007.md) · [8ᵉ](../etages/008.md)
+
+Les escaliers ordinaires conduisent à la dalle suivante, notamment du 4ᵉ au 5ᵉ et du 7ᵉ au 8ᵉ. Le tome 9 japonais décrit aussi une porte camouflée au fond d’une galerie du 7ᵉ.<br>
+[SAO 1 JP · prologue](sources/dengeki.md#ex1) · [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 9 · annexe et ouverture JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+Dans la suite du tome 9 en traduction, deux salles cachées des tours 4 et 7 sont reliées par un transfert de destination fixe. Pour rejoindre Friben, les portails des villes donnent d’autres trajets.<br>
+[Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190) · [Kashiwa · Progressive 9](https://www.kashiwa1969.online/novel-sao-p-9-review/)
+
+**Incidence sur la carte**
+
+Garder l’escalier, le transfert fixe des deux salles et les portails publics sur trois tracés distincts. Aucune galerie verticale de trois plateaux ni rotation de plan n’en découle.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D263
+
+### Quel contour mesure 6 km et lequel mesure 20 m ?
+
+**Partie d’un domaine et emprise de ville** · [8ᵉ](../etages/008.md)
+
+La légende japonaise distingue une couronne extérieure, un lac et le domaine boisé central. Le récit donne 50 m pour la hauteur du rocher de Friben. Le symbole du bourg sous le pont sud est petit.<br>
+[Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002)
+
+La traduction du tome 9 donne 6 km de diamètre à l’intérieur boisé. À Friben, elle distingue la largeur du rocher, environ 30 m, et le diamètre de la place, environ 20 m.<br>
+[Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190) · [Planche 8 traduite](https://argos-cats.com/posts/progressive-10/)
+
+**Incidence sur la carte**
+
+Ne pas déduire le diamètre du 8ᵉ ni l’épaisseur du rocher d’une largeur. Aucune échelle unique ne convient aux icônes de la planche. Les trois cotes traduites ne sont pas confirmées par le seul dessin.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D264
+
+### Le douzième de la taverne désigne-t-il un autre plateau ?
+
+**Niveaux intérieurs et circulation discontinue** · [8ᵉ](../etages/008.md)
+
+Le tome 2 de SAO rattache le quartier à l’étage 8. Le début du tome 10 de Progressive nomme 団栗屋 à Friben et décrit sa table en bois.<br>
+[SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010)
+
+La traduction de Progressive 9 indique le douzième niveau dans la roche. Des paliers ne communiquent pas et un autre exemple passe du 10 au 7 puis au 9. Un lecteur japonais confirme les nombreuses boutiques à l’intérieur.<br>
+[Progressive 9 · traduction ZH](https://www.kadokawa.com.tw/products/9786264455190) · [Kashiwa · Progressive 9](https://www.kashiwa1969.online/novel-sao-p-9-review/)
+
+**Incidence sur la carte**
+
+Ne créer aucune liaison vers un autre plateau. Garder l’enchaînement réel des escaliers et l’exemple pédagogique séparés. Le décor intérieur reste au 8ᵉ. Le décompte total des niveaux demeure inconnu.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

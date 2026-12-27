@@ -388,7 +388,7 @@ Une traversée sombre entre des rives lumineuses accompagne des descriptions de 
 
 ## Étage 008
 
-**[Fiche et passages de référence](../../etages/008.md)** · Friben et le lac annulaire · connaissance du SAO initial 80 %
+**[Fiche et passages de référence](../../etages/008.md)** · Friben et le lac annulaire · connaissance du SAO initial 85 %
 
 ### F018 · Habitat suspendu
 

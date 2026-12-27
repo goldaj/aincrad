@@ -18,11 +18,11 @@ La carte du 7ᵉ place la tour à l’ouest. La carte du 8ᵉ signale l’escali
 
 ## Sur le rocher de Friben
 
-La section 11 de Progressive 10 donne une coupe locale particulièrement exploitable.
+La section 11 de Progressive 10 donne une coupe locale particulièrement exploitable. Le [trajet de la place à la taverne](nocturne.md#dans-la-roche-de-friben) du tome 9 complète cette coupe. Les cotes et le trajet connus par la traduction sont séparés de la lecture du japonais.
 
 | Niveau de lecture | Ce que décrit le japonais | Limite pour la 3D |
 |---|---|---|
-| Pied du rocher | Flancs presque verticaux, silhouette plus proche de la tour que d’une montagne. | Le diamètre du rocher n’est pas donné. L’image de la ville est un symbole. |
+| Pied du rocher | Flancs presque verticaux, silhouette plus proche de la tour que d’une montagne. | Aucun diamètre donné dans cet extrait. Le tome 9 traduit indique une largeur de 30 m. L’image de la ville est un symbole. |
 | Dans la roche | La ville utilise un volume évidé. Dans la taverne, table en coupe de tronc, veinage visible, surface polie et plafond cintré. | L’ambiance de la taverne ne suffit pas à déduire la forme des rues. |
 | Sommet | Place de transfert sur un sommet aplani, à environ 50 m du pied. | [D97](../divergences.md#d97). Hauteur de la formation locale, indépendante de l’altitude générale. |
 | Vue vers la campagne | Peu d’obstacles dans l’axe d’un pré derrière la ville. Un éclat émis dans le pré se voit depuis la place. | Conserver la ligne de vue, sans convertir un effet temporaire en balise permanente ni inventer un azimut. |
@@ -45,3 +45,7 @@ Le récit revient ensuite sur la moitié occidentale du domaine extérieur. D’
 Au 8ᵉ, le relief de Friben, les volumes bâtis et la lisibilité des sols font passer la connaissance de 65 à **80 %**. La confiance passe de 75 à **85 %**. La hauteur du rocher est confirmée, mais la part exacte d’eau au sol, les accès intérieurs, la densité de la forêt et les vues depuis le château restent des questions de terrain.
 
 **Témoins.** BJN2, BJP9 et BJP10 sont les aperçus japonais consultés dans le lecteur public ブラウザ試し読み. Le contrôle porte sur les passages et planches cités. Les autres entrées se retrouvent par identifiant dans le [catalogue](../../donnees/sources.csv).
+
+## Complément sur la circulation
+
+Le [relevé de la circulation entre les tours et dans Friben](nocturne.md) distingue les trois départs d’escalier, l’exemple de paliers discontinus et le cheminement vers la taverne. En ajoutant la lumière, les sons et les matières des accès intérieurs, le domaine ambiance passe de 10 à 15 points. Le 8ᵉ passe de 80 à **85 %** de connaissance, la confiance reste à **85 %**.
