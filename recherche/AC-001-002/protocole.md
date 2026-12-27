@@ -1,5 +1,7 @@
 # AC-001-002 · Peut-on replacer tout le terrain 3D dans le repère du plan ?
 
+**Archivé sans exécution le 27 décembre 2026.** La priorité va aux outils déjà employés pour les livrables demandés. Aucune mesure, aucune conclusion et aucune tâche active pour ce protocole.
+
 **Plan fixé le 27 décembre 2026, avant fabrication et mesure du maillage complet.** Le [premier essai](../AC-001-001/rapport.md) vérifiait les relevés. Les tests de secteurs vérifiaient des découpes séparées. La question porte cette fois sur **un fichier glTF binaire couvrant le disque entier**, avec une seule surface texturée. Référence de conception de départ [4aba6ee](https://github.com/goldaj/aincrad/tree/4aba6eee4b990ebfc9586e129d3b962916c9271c/docs/cartes/001-v2).
 
 ## Décision de fabrication
