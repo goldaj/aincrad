@@ -98,3 +98,26 @@ Les différences entre traductions de *SAO 1* ne suivent pas seulement la langue
 | Ch. 17, fenêtre de la chambre | T1 §2029–2030, V5 p. 144 et F1 p. 225 décrivent la vue et deux pièces. | EN1D et ZN1D orientent la fenêtre au sud et conservent le même décompte. ZN1D donne aussi environ 100 m pour le plafond ordinaire. | Réserver la vue côté sud comme possibilité. Le nombre de pièces reste à confronter à celui du récit japonais *Sugary Days*. [D274](../divergences.md#d274) · [D102](../divergences.md#d102) · [D03](../divergences.md#d03) |
 
 Les débuts japonais des [fascicules 45](https://booklive.jp/product/index/title_id/20055902/vol_no/045) et [47](https://booklive.jp/product/index/title_id/20055902/vol_no/047) montrent respectivement les reflets sur le lac liés au séjour au 22ᵉ et le regard tourné vers l’eau pendant la pêche. Pour le ponton, voir [l’épisode 13](../visuel/13.md). Les reprises encyclopédiques d’une recommandation au 30ᵉ restent une piste sans localisation vérifiée dans un livre. [D209](../divergences.md#d209)
+
+## De la zone de repos à la sortie du 74ᵉ
+
+[Parcours comparés](../cartes/074.md) · [Plongées de l’épisode 9](../visuel/09.md) · [Fiche du 74ᵉ](../../etages/074.md)
+
+| Tronçon | Ce que permet le texte | Ce que les images changent |
+|---|---|---|
+| Pause dans le labyrinthe | T1 §1067–1068 et 1146–1147, V5 p. 82 et 86, F1 p. 128 et 135 donnent un mur d’appui et un autre en vis-à-vis. Le [fascicule 28](https://booklive.jp/product/index/title_id/20055902/vol_no/028) identifie les données du labyrinthe échangées dans cette scène. | À 05:30, palier bordé de gros supports et de bornes. Le vide entre les voies rend la lecture des hauteurs décisive. [D55](../divergences.md#d55) et [D294](../divergences.md#d294). |
+| Montée et galerie | T1 §1203–1215, V5 p. 89–90, F1 p. 140–141, ZN1F. Une demi-heure sépare le départ de la pause de l’arrivée au niveau interne supérieur, avec interruption en chemin. Suit un couloir bleu aux sons réverbérés. Deux rangs de piliers mènent à la porte. La pente du couloir est incertaine. | L’animé montre un passage blanc avant l’ogive. Aucune durée ne permet de déterminer la longueur du couloir. L’autre demi-heure concerne le trajet extérieur à travers le bois. [D295](../divergences.md#d295). |
+| Salle et retour | Le [fascicule 26](https://booklive.jp/product/index/title_id/20055902/vol_no/026) indique un centre loin de la porte. Le [fascicule 29](https://booklive.jp/product/index/title_id/20055902/vol_no/029) identifie l’impossibilité d’utiliser les cristaux dans la salle. T1 §1345 et F1 p. 154 situent leur réutilisation au seuil ou dans le passage. | Un mur courbe derrière les vasques et les colonnes se voit à 16:36. Un plan intégral du périmètre manque. [D219](../divergences.md#d219). |
+| Accès au plateau supérieur | En T1 §1347–1355, V5 p. 98–99 et F1 p. 154–155, une seconde porte occupe un coin. EN1F la situe au fond. Le narrateur attend un escalier derrière elle. Le [fascicule 24](https://booklive.jp/product/index/title_id/20055902/vol_no/024) donne le principe de la liaison. | Des marches visibles côté salle et une ouverture au niveau du sol ne donnent aucun plan de la cage jusqu’au plateau supérieur. [D296](../divergences.md#d296). |
+
+## Les couchages et le relief de la rive au 22ᵉ
+
+Le [fascicule 91](https://booklive.jp/product/index/title_id/20055902/vol_no/091) confirme le logement en rondins en pleine forêt. Les aperçus du [94](https://booklive.jp/product/index/title_id/20055902/vol_no/094) et du [95](https://booklive.jp/product/index/title_id/20055902/vol_no/095) encadrent la transition entre le lit occupé et la lumière blanche du matin. Dans l’intervalle, T2 §1700–1708 et 1718 et F2 p. 181–184 mentionnent plusieurs lits. La chambre a une teinte bleu pâle la nuit. L’[épisode 11 à 10:17](../visuel/11.md) montre la disposition. [D103](../divergences.md#d103) conserve le lit double de l’inventaire d’installation.
+
+Au bord du lac, le [fascicule 48](https://booklive.jp/product/index/title_id/20055902/vol_no/048) donne le vent et les reflets. En T1 §2199 et 2209, V5 p. 154 et F1 p. 241, le fond s’abaisse rapidement et une élévation de la rive permet de prendre du recul. EN1E décrit la position au-dessus de la rive. ZN1E emploie le terme 堤防. L’[épisode 13](../visuel/13.md) montre un talus engazonné et des pieux porteurs sous les planches. La nature du sous-sol et la profondeur en mètres restent inconnues. [D293](../divergences.md#d293).
+
+## Les auberges des étages bas et la forêt du 35ᵉ
+
+- Au **1ᵉʳ**, les deux souvenirs d’auberge ne portent pas d’enseigne. [Districts de la Cité du Départ](cite-depart.md).
+- Au **11ᵉ**, le [fascicule 37](https://booklive.jp/product/index/title_id/20055902/vol_no/037) situe l’attente dans l’hébergement temporaire avec une clé. Le [118](https://booklive.jp/product/index/title_id/20055902/vol_no/118) mentionne l’achat d’une petite maison. Seul le souvenir de l’auberge est rattaché au plateau dans *The Day After*. [D297](../divergences.md#d297).
+- Au **35ᵉ**, le [fascicule 64](https://booklive.jp/product/index/title_id/20055902/vol_no/064) associe au bois les teintes du soir. Le rouge de T2 §41 et la profondeur violette de [l’épisode 4](../visuel/04.md) concernent des moments d’éclairage différents.

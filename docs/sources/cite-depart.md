@@ -22,6 +22,7 @@ Le trajet établi par le roman commence au portail. Le raccourci vers le terrain
 
 | Passage de SAO 2, *Rosée matinale* | Fichiers de lecture | Ce que l’on peut placer |
 |---|---|---|
+| Place du portail | T2 §1888–1892, F2 p. 202–203 | La tour s’élève au centre du cercle pavé. Les parterres de fleurs, disposés en cercles, alternent avec des rangées de bancs blancs. La rue principale part vers le sud. La capacité de dix mille personnes ne donne ni la densité ni le diamètre de la place. [D61](../divergences.md#d61) |
 | Rue du marché et arbres | T2 §1888–1901 et 1918, F2 p. 204. [Japonais 99](https://booklive.jp/product/index/title_id/20055902/vol_no/099) | Sortie vers le sud, étals et charrettes. Des fruits jaunes dans les branches hautes des arbres de rue. La couleur automnale des feuilles correspond à cette scène. |
 | Arrivée à l’est | T2 §1912, 1945–1952, F2 p. 204, 207–208 | Une dizaine de minutes vers le sud-est dans de grandes rues, avec un enfant porté. Ni vitesse ni chemin rectiligne garantis. La flèche de l’église se lit au-dessus du bois sur la droite du trajet. |
 | Bâtiment de l’est 7 | T2 §1962–1986 et 2176. F2 p. 209–211, 230. [Japonais 100](https://booklive.jp/product/index/title_id/20055902/vol_no/100) | Un seul clocher. Les pièces latérales et un niveau supérieur sont contrôlés en japonais. La traduction situe la porte gauche près de l’autel. Deux longues tables occupent une pièce distincte. |
@@ -75,3 +76,9 @@ Pour retrouver la proportion du premier disque occupée par la ville, le voisina
 - [咲哉, Gun Sword 01](https://www.akatsuki-novels.com/stories/view/24486/novel_id~2198) associe environ trois dixièmes et plusieurs dizaines de milliers de personnes. La [présentation du récit](https://www.akatsuki-novels.com/stories/index/novel_id~2198) précise que l’auteur prend pour modèle la version Web.
 
 Ces formulations aident à reconnaître deux traditions et à prévenir une fausse confirmation. **Aucune ne remplace le passage japonais de SAO 1.** Les 20 % des traductions du roman publié restent l’estimation provisoire de référence. Ni ces récits ni les 30 % de la version Web traduite ne donnent un tracé de rempart. Voir [D67](../divergences.md#d67), [D238](../divergences.md#d238) et [D292](../divergences.md#d292).
+
+## Les auberges sans enseigne
+
+Le [fascicule 98](https://booklive.jp/product/index/title_id/20055902/vol_no/098) donne une chambre d’auberge dans la Cité, un lit et des murs. La couverture de T2 §1869 peut se trouver sur ce lit. Le [fascicule 101](https://booklive.jp/product/index/title_id/20055902/vol_no/101) rattache un autre souvenir à un coin de rue et à un hébergement en auberge. Voir aussi F2 p. 197, 199 et 215.
+
+Ces deux scènes ne permettent de compter ni les hôtels ni les lits de la ville. L’hébergement du deuxième souvenir ne se situe pas nécessairement dans le quartier de la petite église. Aucun trajet continu depuis la place n’est fourni. [D298](../divergences.md#d298).

@@ -102,7 +102,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D100 · Une seule jonction ou deux défilés à l’arrivée ?](#d100) | 4 | Plan général et détail local |
 | [D101 · Le repère à l’est du palais est-il une grotte ?](#d101) | 8 | Légende et récit indirect |
 | [D102 · Deux pièces ou trois dans le chalet ?](#d102) | 22 | Dénombrement divergent |
-| [D103 · Lit double ou deux couchages ?](#d103) | 22 | Mobilier et mise en scène |
+| [D103 · Lit double ou deux couchages ?](#d103) | 22 | Mobilier dans deux scènes du chalet |
 | [D104 · Maison modeste ou manoir à deux niveaux ?](#d104) | 39, 25 | Échelle et vocabulaire |
 | [D105 · Nolfret au 29ᵉ ou au 39ᵉ ?](#d105) | 29, 39 | Traduction discordante |
 | [D106 · Une seule prison ou plusieurs sites ?](#d106) | 40 | Même thème et lieux distincts |
@@ -291,6 +291,12 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D290 · Le château se resserre-t-il puis s’élargit-il à mi-hauteur ?](#d290) | 1, 100 | Forme du roman et liberté de l’illustrateur |
 | [D291 · Quels lieux fait-on réellement apparaître dans Chromatic Colors ?](#d291) | 1, 5, 8, 20, 22, 25, 29 | Décor du Nouvel Aincrad et numéros de comparaison |
 | [D292 · Les reprises en japonais confirment-elles l’emprise de la Cité ?](#d292) | 1 | Fictions de lecteurs et filiation des textes |
+| [D293 · Le mot « digue » impose-t-il un ouvrage d’art au bord du lac ?](#d293) | 22 | Traductions et profil visible |
+| [D294 · La zone de repos possède-t-elle des murs en vis-à-vis ?](#d294) | 74 | Disposition distincte selon le support |
+| [D295 · Le long couloir supérieur descend-il ?](#d295) | 74 | Ambiguïté de traduction et deux durées homonymes |
+| [D296 · Quel seuil donne accès à l’escalier vers le 75ᵉ ?](#d296) | 74 | Situation de la porte et ordre des marches |
+| [D297 · Où se trouve la maison dont la clé est rapportée à l’auberge ?](#d297) | 11 | Deux bâtiments et un seul rattachement au plateau |
+| [D298 · Plusieurs souvenirs désignent-ils la même auberge de la Cité du Départ ?](#d298) | 1 | Objets de chambre et lieux sans enseigne |
 
 ## D01
 
@@ -1180,8 +1186,8 @@ Conserver des descriptions distinctes du sol et du seuil par support. L’eau so
 
 **Limite de la projection** · [74ᵉ](../etages/074.md)
 
-À 20:40 de l’épisode 8 une grille cyan et plusieurs tracés sont affichés sous Dungeon Map. L’onglet Field Map est inactif.<br>
-[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08)
+À 20:40 de l’épisode 8 une grille cyan et plusieurs tracés sont affichés sous Dungeon Map. L’onglet Field Map est inactif. Le fascicule 28 de SAO 1 confirme la nature des données transmises dans la zone de repos.<br>
+[S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [SAO 1 · fascicule 28 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/028)
 
 La vue plongeante de l’épisode 9 à 05:30 montre des voies à des hauteurs différentes. L’échange de carte à 08:30 ne révèle pas toutes les altitudes.<br>
 [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09)
@@ -1288,8 +1294,8 @@ Conserver la position centrale et la baie unique. L’aspect en perspective ne d
 
 **Motifs possiblement distincts** · [1ᵉʳ](../etages/001.md)
 
-Le tome 2 §1892 nomme une horloge au sommet d’une tour et un portail dans sa partie basse. La description indique le centre d’une place ronde.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+Le tome 2 §1892 nomme une horloge au sommet d’une tour et un portail dans sa partie basse. La description indique le centre d’une place ronde. F2 p. 202 précise également la disposition des fleurs et des bancs.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 À 16:50 de l’épisode 11 le fût est tronqué par le cadrage. À 21:15 de l’épisode 12, la base sert de repère de transfert. L’horloge ne se lit pas dans ces deux plans. Le manga dérivé de Gourmet Seekers montre le cadran, au-dessus d’une volée de marches.<br>
 [S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [Gourmet Seekers · manga 1 JP](https://booklive.jp/product/index/title_id/20119754/vol_no/001)
@@ -1988,17 +1994,17 @@ La distribution de la cuisine reste ouverte. Distinguer une cuisine comprise dan
 
 ### Lit double ou deux couchages ?
 
-**Mobilier et mise en scène** · [22ᵉ](../etages/022.md)
+**Mobilier dans deux scènes du chalet** · [22ᵉ](../etages/022.md)
 
-Le premier inventaire de Sugary Days indique dans la chambre un lit double. Le logement vient d’être acquis et une partie du mobilier est déjà personnalisable.<br>
+Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 94 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/094) · [SAO 2 · fascicule 95 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/095) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation. Des choix de mobilier sont possibles.<br>
 [Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
-
-L’épisode 11 montre deux couchages parallèles séparés par un espace libre. Le point de vue change au cours de l’épisode.<br>
-[S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
 **Incidence sur la carte**
 
-Conserver deux distributions du mobilier. Le changement de meuble est possible. L’image ne permet pas de déduire une deuxième chambre ni une largeur précise de la pièce.
+Pour la scène de Rosée matinale, retenir provisoirement deux lits dans la même chambre. Réserver la phrase exacte du roman japonais. Un remplacement entre les deux scènes reste possible. Conserver la variante du lit double sans imposer une deuxième chambre.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4063,12 +4069,12 @@ Ces valeurs sont compatibles. Ne pas les moyenner. Elles concernent la profondeu
 T1 §1055, V5 p. 79 et F1 p. 124 donnent à la salle un plan rectangulaire. Dans le passage japonais contrôlé juste après, l’entrée est loin du centre. Le manga montre des dalles rectangulaires. La forme d’une dalle n’établit pas le contour du mur.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 · fascicule 26 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/026) · [Re:Aincrad 7 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/007)
 
-Le plan en plongée de l’épisode 9 à 10:40 montre le contour d’un sol circulaire strié d’anneaux et bordé de feux bleus sur fond jaune. Une image d’Integral Factor et le didacticiel de Memory Defrag reprennent ce motif.<br>
+Le plan en plongée de l’épisode 9 à 10:40 montre le contour d’un sol circulaire strié d’anneaux et bordé de feux bleus sur fond jaune. À 16:36, les joints restent concentriques. La paroi visible derrière les colonnes décrit un arc au droit d’une volée de marches. Une image d’Integral Factor et le didacticiel de Memory Defrag reprennent ce motif.<br>
 [S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [IF · 74ᵉ, pierres bleues et fond réutilisé](https://www.4gamer.net/games/396/G039655/20211013088/) · [Memory Defrag · image 2](https://dengekionline.com/elem/000/001/304/1304367/) · [Memory Defrag · lecture du jeu](https://dengekionline.com/elem/000/001/304/1304360/) · [Memory Defrag · présentation](https://www.4gamer.net/games/347/G034798/20160628009/)
 
 **Incidence sur la carte**
 
-Retenir le rectangle comme lecture provisoire du roman. Le disque est un sol visible dans l’adaptation. L’inscrire dans le rectangle serait un raccord proposé, pas une mesure de la salle. Chercher le contour dans le texte japonais juste avant le fascicule 26.
+Retenir le rectangle comme lecture provisoire du roman. L’animé montre un disque et une paroi au moins partiellement courbe. Un raccord avec le plan du roman demanderait de choisir la forme des murs. Aucun angle ne livre tout le contour. Chercher le contour dans le texte japonais juste avant le fascicule 26.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -5383,6 +5389,114 @@ Dans Gun Sword, trois dixièmes correspondent à une population bien supérieure
 **Incidence sur la carte**
 
 Les deux lectures numériques circulent donc en japonais en dehors de l’édition originale. Les recherches doivent garder la provenance du paragraphe. Aucun arbitrage supplémentaire en D67 et D238.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D293
+
+### Le mot « digue » impose-t-il un ouvrage d’art au bord du lac ?
+
+**Traductions et profil visible** · [22ᵉ](../etages/022.md)
+
+T1 §2199 et 2209, V5 p. 154 et F1 p. 241 signalent un fond qui se creuse vite et une surélévation à terre. Le français emploie « digue », F1 « embankment » et ZN1E 堤防. EN1E situe le repli sur la berge plus haute.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · talus du lac](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · berge de pêche](https://www.bookwalker.com.tw/product/5087)
+
+À 05:52, 06:04, 07:01 et 07:30 dans l’épisode 13, la pente est en herbe. La clôture est en retrait et le tablier du ponton est sans rambarde. Le texte japonais contrôlé établit le vent et les reflets, sans décrire cette coupe de la rive.<br>
+[S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [SAO 1 · fascicule 45 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/045) · [SAO 1 · fascicule 48 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/048)
+
+**Incidence sur la carte**
+
+Retenir les deux pentes, une sous l’eau et l’autre sur terre. Ni l’origine artificielle du relief, ni un mur de soutènement, ni un barrage traversant le lac ne sont établis. Laisser le matériau sous l’herbe ouvert. L’identité du lac reste en D16.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D294
+
+### La zone de repos possède-t-elle des murs en vis-à-vis ?
+
+**Disposition distincte selon le support** · [74ᵉ](../etages/074.md)
+
+T1 §1067–1068, 1146–1147, V5 p. 82 et 86, F1 p. 128 et 135 placent le repos dans une grande salle. Un mur sert d’appui et un autre lui fait face.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires)
+
+À 02:49, 05:15, 05:30 et 07:45, le dossier visible est un large support strié de vert. Des voies contournent le palier blanc, sans enceinte visible. La carte échangée ensuite concerne le labyrinthe dans les deux versions.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09) · [SAO 1 · fascicule 28 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/028)
+
+**Incidence sur la carte**
+
+Distinguer le volume décrit et le palier dessiné. Garder la salle du roman en priorité provisoire. Ne pas lui ajouter un vide sur tout le pourtour. Ce lieu est distinct de la grande salle bleue de D219.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D295
+
+### Le long couloir supérieur descend-il ?
+
+**Ambiguïté de traduction et deux durées homonymes** · [74ᵉ](../etages/074.md)
+
+T1 §1203–1215 et V5 p. 89–90 rapportent une montée interrompue, puis donnent une lecture descendante du long passage. La demi-heure s’arrête à l’arrivée au niveau interne supérieur.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires)
+
+F1 p. 140–141 emploie une tournure anglaise compatible avec la marche le long d’un couloir horizontal. ZN1F situe la demi-heure entre la zone de repos et la galerie supérieure. La forêt extérieure fait l’objet d’une autre estimation dans T1 §570.<br>
+[F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · montée au dernier niveau](https://www.bookwalker.com.tw/product/5087) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Reporter la montée, puis un couloir de pente inconnue avec deux files de piliers. Ne convertir aucune des deux durées en distance. Réserver le profil du sol au japonais de SAO 1.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D296
+
+### Quel seuil donne accès à l’escalier vers le 75ᵉ ?
+
+**Situation de la porte et ordre des marches** · [74ᵉ](../etages/074.md)
+
+Les exemplaires T1 §1345–1355, V5 p. 98–99 et F1 p. 154–155 distinguent l’entrée, où le transfert redevient possible, et une grande porte située dans un coin. L’escalier est attendu derrière celle-ci. EN1F donne le fond de la salle. Le japonais du fascicule 29 confirme la restriction de transfert dans la salle.<br>
+[T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [SAO 1 EN · issue de la salle](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 · fascicule 29 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/029) · [SAO 1 · fascicule 24 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/024)
+
+À 16:34–16:37 de l’épisode 9, des marches montent déjà depuis le sol annulaire jusqu’à la limite du champ. L’ogive vue à 19:04 est ouverte de plain-pied. Le raccord des deux ouvertures n’est pas montré en plan continu.<br>
+[S1 · 09, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep09)
+
+**Incidence sur la carte**
+
+Conserver deux seuils dans le relevé du roman, avec l’escalier attendu après le second. Pour l’animé, laisser ouverte la présence de marches supplémentaires derrière l’issue haute. Ne pas positionner l’arrivée au 75ᵉ d’après ce seul plan.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D297
+
+### Où se trouve la maison dont la clé est rapportée à l’auberge ?
+
+**Deux bâtiments et un seul rattachement au plateau** · [11ᵉ](../etages/011.md)
+
+Le fascicule 37 de SAO 1 place l’attente dans l’auberge servant de base temporaire. Le fascicule 118 de SAO 2 mentionne l’achat d’une petite maison. En T2 §2788–2789, 2799 et 2809–2811, le bar, puis la clé déposée sur la table se rattachent à l’hébergement. Le trajet ultérieur franchit la sortie de la ville avant le bord du plateau.<br>
+[SAO 1 · fascicule 37 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/037) · [SAO 2 · fascicule 118 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/118) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Le souvenir de The Day After nomme le 11ᵉ pour l’auberge. La vue de Taft ne situe pas la maison achetée. Le bar est au premier niveau dans F2 p. 302, au premier étage dans T2. Le libellé japonais du niveau reste à vérifier.<br>
+[SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Rattacher au 11ᵉ le souvenir de l’auberge et de son arbre. Garder la salle du bar sous réserve. Aucune parcelle pour la nouvelle maison, aucun précipice directement derrière l’hôtel, aucune déduction sur la distance de Taft au bord.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D298
+
+### Plusieurs souvenirs désignent-ils la même auberge de la Cité du Départ ?
+
+**Objets de chambre et lieux sans enseigne** · [1ᵉʳ](../etages/001.md)
+
+Le fascicule 98 de SAO 2 mentionne un lit et des murs. F2 p. 199 donne aussi le lit. T2 §1869 parle d’une couverture et des murs, deux descriptions compatibles.<br>
+[SAO 2 · fascicule 98 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/098) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+Dans le fascicule 101, après un coin de rue, un autre souvenir mentionne une auberge. T2 §1858 et 2025 et F2 p. 197 et 215 indiquent la diversité de l’offre puis évoquent cet hébergement. L’église de l’est 7 est décrite séparément.<br>
+[SAO 2 · fascicule 101 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/101) · [SAO 2 · fascicule 100 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/100) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Conserver deux repères de scène sans déduire deux bâtiments distincts. Aucune identification d’une façade sur le trajet du marché ou auprès de l’église. Le lit du texte japonais est retenu.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

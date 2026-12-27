@@ -25,7 +25,7 @@ Les nombres comptent les **observations géographiques** retenues pour les fiche
 | Étage | SAO JP | Progressive JP | Autre texte JP | Animé | Autres images | Édition | Traduction |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 
-| [001](../etages/001.md) | 13 | 7 | — | 13 | 7 | — | 32 |
+| [001](../etages/001.md) | 14 | 7 | — | 13 | 7 | — | 32 |
 | [002](../etages/002.md) | — | 4 | — | — | 1 | — | 19 |
 | [003](../etages/003.md) | — | 6 | — | — | 1 | 2 | 18 |
 | [004](../etages/004.md) | — | 6 | — | — | 6 | 2 | 32 |
@@ -46,7 +46,7 @@ Les nombres comptent les **observations géographiques** retenues pour les fiche
 | [019](../etages/019.md) | — | — | — | 2 | 2 | — | 2 |
 | [020](../etages/020.md) | — | — | — | 1 | — | — | 1 |
 | [021](../etages/021.md) | — | — | — | — | — | — | — |
-| [022](../etages/022.md) | 13 | — | 5 | 9 | 3 | 1 | 16 |
+| [022](../etages/022.md) | 15 | — | 5 | 11 | 3 | 1 | 18 |
 | [023](../etages/023.md) | — | — | — | — | — | — | — |
 | [024](../etages/024.md) | — | — | — | — | — | — | — |
 | [025](../etages/025.md) | 1 | — | — | — | — | — | 1 |
@@ -59,7 +59,7 @@ Les nombres comptent les **observations géographiques** retenues pour les fiche
 | [032](../etages/032.md) | — | — | — | — | — | — | — |
 | [033](../etages/033.md) | — | — | — | — | — | — | — |
 | [034](../etages/034.md) | — | — | — | — | — | — | — |
-| [035](../etages/035.md) | 5 | — | — | 5 | 1 | — | 5 |
+| [035](../etages/035.md) | 6 | — | — | 5 | 1 | — | 5 |
 | [036](../etages/036.md) | — | — | — | — | — | 1 | 1 |
 | [037](../etages/037.md) | — | — | — | — | — | — | — |
 | [038](../etages/038.md) | — | — | — | — | — | — | — |
@@ -98,7 +98,7 @@ Les nombres comptent les **observations géographiques** retenues pour les fiche
 | [071](../etages/071.md) | — | — | — | — | — | — | — |
 | [072](../etages/072.md) | — | — | — | — | — | — | 2 |
 | [073](../etages/073.md) | — | — | — | — | — | — | — |
-| [074](../etages/074.md) | 5 | — | — | 6 | 2 | 1 | 8 |
+| [074](../etages/074.md) | 7 | — | — | 8 | 2 | 1 | 11 |
 | [075](../etages/075.md) | 4 | — | — | 5 | 1 | — | 5 |
 | [076](../etages/076.md) | — | — | — | — | — | — | — |
 | [077](../etages/077.md) | — | — | — | — | — | — | — |
