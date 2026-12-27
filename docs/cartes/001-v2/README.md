@@ -12,7 +12,7 @@ Sur GitHub, téléchargez l’archive, extrayez **`Aincrad-01.html`** puis ouvre
 
 - **Carte**. Cliquez sur un nom pour cadrer le lieu. Cliquez entre deux repères pour interroger la zone sans changer le zoom. Sur téléphone, agrandissez la fiche en tirant sa poignée vers le haut. La recherche reconnaît aussi les noms japonais.
 - **Itinéraires**. Ouvrez un des 16 parcours. Le profil suit le chemin sur la surface, sous la falaise et sur le pont de Tolbana. Chaque voie est exportable en JSON.
-- **Relief**. La grille de 10 m et les courbes de niveau montrent les dénivelés proposés. La mesure à la règle est une longueur à plat.
+- **Relief**. La grille de 10 m et les courbes de niveau montrent les dénivelés proposés. La mesure à la règle est une longueur à plat. **Explorer le relief en 3D** permet de vérifier une coupe et d’exporter le terrain nu en mètres.
 - **Confiance**. Deux vues évaluent les appuis du placement et du détail. Elles décrivent la documentation du dessin au voisinage d’un repère.
 - **Plans**. Les 16 planches explicatives s’agrandissent et s’enregistrent en SVG. Ouvrez directement les coupes d’Horunka, de Medai, de la Cité et des vingt niveaux de la tour. On peut masquer le trajet et regarder les ramifications.
 - Dans **Plans**, accédez aussi à [Horunka en 3D et à la tour éclatée](../../atelier/README.md). Les fiches du village ouvrent directement les bâtiments associés. Dans la tour, chaque niveau donne accès à sa position dans la pile. **Retour carte** conserve le cadrage de départ. La maquette GLB et les vingt SVG s’exportent hors connexion.

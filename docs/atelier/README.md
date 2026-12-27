@@ -2,7 +2,17 @@
 
 [Atlas du premier plateau](../cartes/001-v2/README.md) · [Commandes de l’atelier](../../outils/README.md) · [Contrôle du transfert](../../recherche/AC-001-001/rapport.md)
 
-Dans le [lecteur à télécharger](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip), ouvrez **Plans** puis **Horunka en 3D** ou **Tour éclatée**. Le ZIP contient un seul fichier HTML à extraire. Ces deux études, leurs sources et les téléchargements fonctionnent hors ligne. **Retour carte** retrouve la fiche et le cadrage de départ. Sur un niveau intérieur, le bouton d’éclaté ouvre ce niveau.
+Dans le [lecteur à télécharger](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip), ouvrez **Plans** puis **Relief du plateau en 3D**, **Horunka en 3D** ou **Tour éclatée**. Le ZIP contient un seul fichier HTML à extraire. Ces trois études, leurs sources et les téléchargements fonctionnent hors ligne. **Retour carte** retrouve la fiche et le cadrage de départ. Sur un niveau intérieur, le bouton d’éclaté ouvre ce niveau.
+
+## Relief du plateau
+
+[**Ouvrir la vue locale**](001/terrain.html) · [Aperçu](001/terrain.jpg)
+
+[![Terrain du premier plateau, coupe sud-nord et points de repère](001/terrain.jpg)](001/terrain.html)
+
+Ouvrir **Relief** dans la carte, puis **Explorer le relief en 3D**. Choisir un repère ou cliquer sur le sol. La coupe suit la surface. Elle permet notamment de voir le ressaut de Dalhari entre la plaine et Tolbana. Les positions et altitudes sont celles du projet. Les points turquoise, violets et ambrés renvoient respectivement aux œuvres, aux apports de fans et aux créations du projet.
+
+La vue amplifie les hauteurs dix fois au départ. Le bouton **1:1** restitue les proportions du plan. **Terrain entier** exporte en mètres la surface texturée du disque, toujours à l’échelle. Le CSV suit la coupe de A vers B au pas maximal de 5 m. La texture montre des bâtiments, des arbres et des ponts. Le modèle de terrain contient uniquement le sol. Pour examiner les toitures en volume, ouvrir Horunka.
 
 ## Horunka en 3D
 

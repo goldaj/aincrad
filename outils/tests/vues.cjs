@@ -208,6 +208,30 @@ async function village({ p, click, texte, clavier, cadre, enregistrer, telecharg
   console.log("Horunka · 10 bâtiments, sélection 3D, plan, 6 formats, maquette GLB identique");
 }
 
+async function terrain({ p, click, texte, telecharger, cadre, enregistrer }) {
+  await p.locator("#chargement").waitFor({ state: "hidden" });
+  await cadre(1512, 946);
+  assert(await p.locator("#sansgl").isHidden());
+  assert.equal(await p.locator("#lieu option").count(), 123);
+  await enregistrer();
+  await click("#vrai");
+  await click("#altitudes");
+  await p.selectOption("#lieu", "dalhari");
+  assert.match(await texte("#objet"), /Dalhari/);
+  await p.selectOption("#portee", "250");
+  await p.selectOption("#coupe", "0");
+  const csv = (await telecharger("#csv")).octets.toString("utf8").trim().split(/\r?\n/);
+  assert.equal(csv.length, 52);
+  assert.equal(Number(csv.at(-1).split(",")[0]), 250);
+  const recu = (await telecharger("#exporter")).octets;
+  const { embarque } = require("../terrain.cjs"),
+    { ouvrir, mailler, exporter } = require("../terrain/geometrie.js");
+  const g = ouvrir(embarque(path.join(root, "terrain.html")));
+  assert(recu.equals(exporter(g, mailler(g))), "Écart entre le bureau et la visionneuse");
+  await cadre(390, 844);
+  await cadre(320, 640);
+  console.log("Terrain · repères, coupe de 250 m et GLB à l’échelle");
+}
 async function repli({ p, click, texte, telecharger }) {
   await p.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
@@ -304,8 +328,17 @@ async function parcours(browser, fichier) {
     await a("salle-tour", "tour-20");
     assert.equal(await vue.locator("#niveau").textContent(), "Niveau 20");
     await retour();
+    await p.setViewportSize({ width: 1366, height: 820 });
+    await a("mode:height", "terrain-plateau");
+    await vue.locator("#chargement").waitFor({ state: "hidden" });
+    assert(await vue.locator("#sansgl").isHidden());
+    assert.equal(await vue.locator("#objet").textContent(), "Premier plateau");
+    await vue.locator("#lieu").selectOption("horunka");
+    await vue.locator("#renvoi").click();
+    await p.locator("#atelier").waitFor({ state: "hidden" });
+    assert.equal(p.url(), url + "#horunka");
     assert.deepEqual(erreurs, []);
-    console.log(fichier, "· 4 allers-retours hors ligne et export GLB vérifiés");
+    console.log(fichier, "· 5 allers-retours hors ligne et export GLB vérifiés");
   } finally {
     await c.close();
   }
@@ -321,6 +354,7 @@ async function parcours(browser, fichier) {
     await controles(browser, "tour", tour);
     await controles(browser, "horunka", village);
     await controles(browser, "horunka", repli);
+    await controles(browser, "terrain", terrain);
     for (const page of ["index.html", "Aincrad-01.html"]) await parcours(browser, page);
   } finally {
     await browser.close();

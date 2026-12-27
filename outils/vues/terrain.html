@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Aincrad · Terrain du plateau</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e222f">
+  <style>@STYLE@</style>
+</head>
+<body>
+  <header>
+    <div class="house" aria-label="Aincrad">
+  <svg viewBox="0 0 52 54" width="48" height="49" fill="none" stroke="currentColor" aria-hidden="true">
+    <g stroke-width="1.4" stroke-linejoin="round"><path d="M26 2L5 38l21 12 21-12Z"/><path d="M8 32l18 9 18-9M12 25l14 7 14-7M17 17l9 5 9-5M4 38l22-9 22 9M12 25l14-6 14 6" opacity=".8"/><path d="M26 1v50" stroke-dasharray="2,3"/><path d="M5 11h7M8.5 7.5v7m33 7h6m-3-3v6" stroke-width="1"/></g>
+  </svg>
+  <div>AINCRAD<small id="edition">ATELIER DU PLATEAU</small></div>
+</div>
+    <div class="entete"><span id="titre"></span><small>Relief en 3D</small></div>
+    <a class="header-link" id="carte" href="#" target="_blank" rel="noopener"></a>
+  </header>
+  <main>
+    <section class="scene" aria-label="Surface du plateau">
+      <div class="meta">
+        <div><small>Diamètre</small><span id="diametre">10 km</span></div>
+        <div><small>Grille</small><span id="pas">10 m</span></div>
+        <div class="indicateur"><small>Hauteurs</small><span id="facteur">× 10</span></div>
+        <div class="modes" role="group" aria-label="Dessin du sol">
+          <button type="button" id="paysage" aria-pressed="true">Paysage</button>
+          <button type="button" id="altitudes" aria-pressed="false">Altitudes</button>
+        </div>
+      </div>
+      <div class="dessin">
+        <canvas id="rendu" aria-hidden="true"></canvas>
+        <canvas id="annotations" aria-label="Cliquez pour relever l’altitude du terrain ou ouvrir un repère. Faites glisser pour tourner. Maj et glisser pour déplacer."></canvas>
+        <div id="chargement" role="status">Préparation du plateau…</div>
+        <div id="sansgl" hidden>Mode 2D · WebGL 2 indisponible</div>
+        <div id="rampe" hidden><div></div><small id="bornes"></small></div>
+        <div class="loupe">
+          <button class="carre" id="boussole" title="Nord en haut" aria-label="Nord en haut">
+            <svg id="aiguille" viewBox="-22 -22 44 44" width="38" height="38" aria-hidden="true">
+              <path d="M-6 13 0-9 6 13 0 8Z" fill="#ffe1a0"/><path d="M0-9 0 8 6 13Z" fill="#edb563"/>
+              <text x="0" y="-11" fill="#ffefc9" font-size="9" text-anchor="middle" font-family="Georgia,serif">N</text>
+            </svg>
+          </button>
+          <button class="carre" id="plus" aria-label="Agrandir">+</button>
+          <button class="carre" id="moins" aria-label="Réduire">−</button>
+          <button class="carre" id="retablir" title="Vue générale" aria-label="Vue générale">↺</button>
+        </div>
+        <div class="options">
+          <label><input id="noms" type="checkbox" checked> Repères</label>
+          <label><input id="fil" type="checkbox" checked> Coupe</label>
+        </div>
+      </div>
+      <div class="console">
+        <div class="curseurs">
+          <label>Rotation <output id="deg"></output><input type="range" id="angle" min="0" max="360" value="8"></label>
+          <label>Inclinaison <output id="degP"></output><input type="range" id="pente" min="12" max="90" value="41"></label>
+          <label>Relief <output id="amp"></output><input type="range" id="relief" min="1" max="16" value="10"></label>
+          <button class="carre" id="vrai" aria-label="Revenir aux proportions réelles" title="Hauteurs à l’échelle du plan">1:1</button>
+        </div>
+        <p>Glissez pour tourner. Maj + glisser pour déplacer. La molette ou deux doigts règlent le zoom.</p>
+      </div>
+    </section>
+    <section class="papier" aria-label="Relevé et coupe du terrain">
+      <div class="fiche">
+        <div class="chapeau">
+          <div><small id="origine">Terrain proposé</small><h1 id="objet" aria-live="polite"></h1></div>
+          <button class="carre" type="button" id="centrer" aria-label="Cadrer ce point" title="Cadrer ce point">
+            <svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1V8M12 16V23M1 12H8M16 12H23"/></svg>
+          </button>
+        </div>
+        <div class="mesures" id="mesures"></div>
+        <div class="select"><label for="lieu">Repère</label><select id="lieu"></select></div>
+        <div class="actions">
+          <button id="renvoi">Fiche sur la carte ↗</button>
+          <button id="source">Sources et dessin</button>
+        </div>
+        <p id="aide"></p>
+        <div class="titreCoupe"><h2>Coupe du terrain</h2>
+          <select id="portee" aria-label="Largeur de coupe">
+            <option value="0">Bord à bord</option><option value="5000">5 km</option>
+            <option value="1000">1 km</option><option value="250">250 m</option>
+          </select>
+        </div>
+        <div class="transversal" id="courbe">
+          <canvas id="profil" aria-label="Coupe du terrain. Le trait mobile indique l’altitude et la distance depuis la première extrémité."></canvas>
+        </div>
+        <div class="suivi"><b id="lecture"></b><span id="longueur"></span></div>
+        <div class="select orientation">
+          <label for="coupe">Direction</label>
+          <select id="coupe">
+            <option value="-90">Sud → Nord</option>
+            <option value="0">Ouest → Est</option>
+            <option value="-45">Sud-ouest → Nord-est</option>
+            <option value="45">Nord-ouest → Sud-est</option>
+          </select>
+        </div>
+        <div class="liens">
+          <button class="primaire" id="exporter">Terrain entier <span>GLB ↓</span></button>
+          <button type="button" id="csv">Coupe <span>CSV ↓</span></button>
+        </div>
+        <p class="note" id="avertissement"></p>
+      </div>
+    </section>
+  </main>
+  <dialog id="dossier" aria-labelledby="titreDossier">
+    <form method="dialog"><button class="carre" aria-label="Fermer">×</button></form>
+    <article id="sources"></article>
+  </dialog>
+  <script type="application/json" id="terrain">@DONNEES@</script>
+  <script>@LOGIQUE@</script>
+</body>
+</html>

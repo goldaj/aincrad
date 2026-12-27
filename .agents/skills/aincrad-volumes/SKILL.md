@@ -33,3 +33,5 @@ Dans le dossier de fabrication, `npm run atelier` renouvelle les deux études de
 ## Vérifier et transmettre
 
 Exécuter les tests ciblés de géométrie et les [essais hors ligne](../../../outils/README.md). Rejouer au moins une construction à partir de ses sources. Accompagner un livrable d’un point d’entrée, de ses unités et limites et de la commande de régénération. Déclarer explicitement si les collisions, les performances ou le confort VR n’ont pas été testés. Pour un arbitrage métrique, suivre [la méthode retenue](../../../PROJECT_TOOLKIT.md).
+
+Pour comparer l’implantation d’un quartier au relief général, utiliser [le terrain de l’édition](../../../outils/README.md#réutiliser-le-terrain-du-plateau). Revenir à 1:1 pour juger les proportions. Le tirage des toits sur le sol n’est pas un obstacle de collision.

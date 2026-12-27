@@ -40,7 +40,13 @@
   const tag = (g) => `<i class="sig ${g}"></i>`;
   const btn = (a, t, i = "", v = "", c = "") =>
     `<button class="btn ${c}" data-act="${a}" data-id="${esc(v)}">${i ? icon(i) : ""}${esc(t)}</button>`;
-  const atelier = window.atelierAincrad(btn);
+  const atelier = window.atelierAincrad(btn, (id) => {
+    if (!Object.hasOwn(L, id)) return;
+    hideDialog(false);
+    s.mode = "map";
+    s.highlight = null;
+    select(id);
+  });
   const go = (id, label, clas = "primary", ico = "aim") => btn("go", label, ico, id, clas);
   const ext = (url, t) =>
     `<a href="${esc(url.startsWith("https://") ? url : book + url)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`;
@@ -460,7 +466,10 @@
  <div class="body">
  ${
    h
-     ? RELIEF.panel(s, pt)
+     ? '<div class="actions workshop">' +
+       btn("atelier", "Explorer le relief en 3D", "volume", "terrain-" + a.id, "wide") +
+       "</div>" +
+       RELIEF.panel(s, pt)
      : `<p>Deux appréciations distinctes. Choisissez un secteur pour lire les documents qui motivent les notes.</p>
  <div class="selectrow"><button data-act="score" data-id="0" class="${!s.score ? "active" : ""}">Implantation</button><button data-act="score" data-id="1" class="${s.score ? "active" : ""}">Détail dessiné</button></div>
  ${spectre()}
