@@ -990,7 +990,7 @@ Ne pas remplacer les marais par le lac glacé. Les parcourir séparément dans l
 
 **Carte à deux degrés de détail** · [1ᵉʳ](../etages/001.md)
 
-À 15:06 le disque porte sept points. À 19:15, une autre carte les replace sur un dessin plus détaillé. Le point du bas est cerclé. Le trajet vers le village se lit à 19:28–19:31.<br>
+Sept points roses à 15:06, six visibles à 19:15–19:21. Le repère en bas à gauche manque, celui du bas reste cerclé. Les chevrons se lisent à 19:28–19:31.<br>
 [S1 · 01, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep01)
 
 Aria mentionne de nombreuses implantations. Le roman principal privilégie la sortie nord-ouest. Le Premier Jour nomme Horunka, sans donner la légende de la carte animée.<br>

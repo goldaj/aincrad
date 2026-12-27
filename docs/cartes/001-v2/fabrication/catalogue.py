@@ -15,7 +15,7 @@ DOC = V2.parent.parent
 ROOT = DOC.parent
 OUT = V2 / 'donnees'
 OUT.mkdir(exist_ok=True)
-ETAT = '8414f43'
+ETAT = '8414f43 + AJ01 (D44)'
 COMPARAISON = '2f0a9a7'
 SENS = {'o': 'Œuvre officielle', 'f': 'Proposition de fans', 'x': 'Extrapolation'}
 
@@ -150,7 +150,8 @@ def fabriquer():
         site=lieux[option['id']]
         assert site['x']==option['x'] and site['y']==option['y']
         assert option['appui'] in site['fans'] or site['genre']=='x'
-    data=dict(ref=ETAT,depuis=COMPARAISON,lieux=list(lieux.values()),lectures=docs,sources=sources,noms=noms,
+    signaux=list(csv.DictReader(io.StringIO(lire(OUT/'signaux.csv'))))
+    data=dict(ref=ETAT,depuis=COMPARAISON,signaux=signaux,lieux=list(lieux.values()),lectures=docs,sources=sources,noms=noms,
               ecarts=changements,fans=fans,cotes=cotes,teintes=table('ambiances','1'),
               zones=zones_v1(),**{k:geog[k] for k in ('rayon','emprise','pistes','details','riviere','ponts','options','implantations','arbres_hors_villes')})
     ecrire(OUT/'atlas.js','// Produit par fabrication/catalogue.py. Lecture locale, sans serveur.\nwindow.ATLAS='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';')
