@@ -1,6 +1,6 @@
 # Reconnaître l’Aincrad du premier SAO
 
-[Atlas](../README.md) · [Barème](methode.md) · [Registre des différences](divergences.md) · [Index des images](cartes/README.md)
+[Atlas](../README.md) · [Barème](methode.md) · [Registre des différences](divergences.md) · [Index des images](cartes/README.md) · [Noms et variantes](lieux.md)
 
 La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent plateaux du château de la version commerciale du premier SAO, depuis le lancement jusqu’à sa destruction. Une scène du château remémorée plus tard peut éclairer cet espace. Le décor qui entoure la personne au moment du souvenir appartient à son présent.
 

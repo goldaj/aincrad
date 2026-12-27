@@ -14,7 +14,7 @@
 | [03](03.md) | 03:41 | [20](../../etages/020.md) | ひだまりの森 | 20 · Sunlit Forest | Numéro identique |
 | [03](03.md) | 06:26 | [28](../../etages/028.md) | 狼ヶ原 | 28 · Wolf Plains | Numéro identique. Un index attribuait le lieu au 29 |
 | [03](03.md) | 11:29 | [27](../../etages/027.md) | 迷宮区 | 27 · Dungeon | Numéro identique. Date du 12 juin à distinguer du tome 22 |
-| [03](03.md) | 13:25 | [49](../../etages/049.md) | ミュージェン | 49 · Myugen | Numéro identique. Graphie de la voyelle à contrôler |
+| [03](03.md) | 13:25 | [49](../../etages/049.md) | ミュージエン | 49 · Myugen | Numéro identique. Lecture provisoire du caractère エ. Voir D300 |
 | [03](03.md) | 15:18 | [35](../../etages/035.md) | 迷いの森 | 35 · Forest Maze | Numéro identique |
 | [04](04.md) | 00:06 | [35](../../etages/035.md) | 迷いの森 | 35 · Lost Forest | Numéro identique. La même forêt reçoit un autre nom anglais dans le fichier 3 |
 | [04](04.md) | 06:25 | [35](../../etages/035.md) | ミーシェ | 35 · Mishe | Numéro identique |

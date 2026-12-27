@@ -8,7 +8,7 @@ L’[aperçu japonais de Progressive 5](https://booklive.jp/product/index/title_
 
 | Repère | Lecture de référence | Limite pour la carte |
 |---|---|---|
-| Prologue, rue de カールイン | Après le feu d’artifice, la grande rue s’est vidée. Le souvenir d’une plage blanche avec palmiers dans le sud du 7ᵉ appartient à l’essai. | La rue est au 5ᵉ. Séparer le 7ᵉ de la bêta de celui de la visite ultérieure. |
+| Prologue, rue de カルルイン | Après le feu d’artifice, la grande rue s’est vidée. Le souvenir d’une plage blanche avec palmiers dans le sud du 7ᵉ appartient à l’essai. | La rue est au 5ᵉ. Séparer le 7ᵉ de la bêta de celui de la visite ultérieure. |
 | Sortie du portail, 1ᵉʳ janvier 2023 à 3 h | L’air reste froid, le vent du nord est sec. À l’opposé des vestiges réemployés de Karluin, les constructions de スタキオン présentent une pierre grise, brillante comme du granite, en modules de 20 cm. Les joints se poursuivent d’une rangée à l’autre. | Le granite est un rapprochement d’aspect. Le passage n’interdit pas la présence d’autres matériaux. |
 | Question sur le sol de la place | Le souvenir de la bêta est celui d’un arrêt en cours de dixième plateau. Les dalles de pierre ont la même trame de 20 cm que les bâtiments. Elles sont chiffrées à raison d’environ une sur quatre. | [D11](../divergences.md#d11) conserve la différence avec les traductions du premier roman. |
 | Départ vers l’auberge | Trois minutes de marche vers l’est sur une voie dallée. Bâtiment moyen d’apparence discrète, porte en bois, comptoir, montée au deuxième niveau. Couloir nu de deux mètres de large. La 202 précède la 201, à l’angle du fond. | Aucune vitesse de marche n’est donnée. Le temps ne vaut pas une distance exacte. |

@@ -297,6 +297,8 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D296 · Quel seuil donne accès à l’escalier vers le 75ᵉ ?](#d296) | 74 | Situation de la porte et ordre des marches |
 | [D297 · Où se trouve la maison dont la clé est rapportée à l’auberge ?](#d297) | 11 | Deux bâtiments et un seul rattachement au plateau |
 | [D298 · Plusieurs souvenirs désignent-ils la même auberge de la Cité du Départ ?](#d298) | 1 | Objets de chambre et lieux sans enseigne |
+| [D299 · Le nom de Floria est-il lisible dans l’animé ?](#d299) | 47 | Contre-exemple visible dans l’épisode |
+| [D300 · Comment lire la voyelle avant la dernière consonne de Myugen ?](#d300) | 49 | Taille de caractère et transcriptions japonaises |
 
 ## D01
 
@@ -613,8 +615,8 @@ La colline est au sud dans le texte japonais vérifié. Cette phrase ne suffit p
 La chronologie du 24 juin 2024 et le jeu donnent リンダース. L’image japonaise de l’épisode 7 le confirme à 00:03 et 15:38. Sa piste anglaise écrit Lindus.<br>
 [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Notice IF japonaise reprise · 48](https://mochiyuki39.com/saoif-floor48-news/) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
-T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth. Le projet communautaire Rebirth emploie Lindas pour le trajet du chapitre 7.<br>
-[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Rebirth · SAO 7](https://saomd.wiki/quests/1007)
+T2 §630 et 973 emploie Lindearth, §725 Lindus. F2 p. 77 et 109 emploie Rindaasu, p. 86 Lindus. Le récit anglais du tome 8 emploie Lindarth. La table BTT donne Lindas. Le projet communautaire Rebirth emploie Lindas pour le trajet du chapitre 7.<br>
+[T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [Rebirth · SAO 7](https://saomd.wiki/quests/1007) · [Glossaire de Baka-Tsuki](https://www.baka-tsuki.org/project/index.php?title=Sword_Art_Online%3ANames_and_Terminology_Guideline)
 
 **Incidence sur la carte**
 
@@ -1117,8 +1119,8 @@ Indexer les noms japonais avant les alias de traduction. Ces écarts ne modifien
 Le cartouche de 05:49 de l’épisode 6 donne 十字の丘 et son numéro 19. La piste anglaise place cette petite hauteur à la sortie du bourg à 09:46.<br>
 [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06)
 
-Le jeu emploie aussi ce nom dans le cadre d’une zone. Des index secondaires proposent un nom distinct pour la ville.<br>
-[Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081) · [Index SAOP · 19](https://w.atwiki.jp/saop/pages/325.html)
+Le jeu emploie aussi ce nom dans le cadre d’une zone. Des index secondaires proposent ラーベルグ pour la ville, également transcrit Ralberg ou Raalberg. La vérification du nom dans le roman japonais reste ouverte.<br>
+[Notice IF anglaise reprise · 19](https://saoif.nayu.fun/news/4081) · [Index SAOP · 19](https://w.atwiki.jp/saop/pages/325.html) · [Glossaire de Baka-Tsuki](https://www.baka-tsuki.org/project/index.php?title=Sword_Art_Online%3ANames_and_Terminology_Guideline) · [Index animé](https://w.atwiki.jp/swordart-online/pages/28.html)
 
 **Incidence sur la carte**
 
@@ -5497,6 +5499,42 @@ Dans le fascicule 101, après un coin de rue, un autre souvenir mentionne une au
 **Incidence sur la carte**
 
 Conserver deux repères de scène sans déduire deux bâtiments distincts. Aucune identification d’une façade sur le trajet du marché ou auprès de l’église. Le lit du texte japonais est retenu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D299
+
+### Le nom de Floria est-il lisible dans l’animé ?
+
+**Contre-exemple visible dans l’épisode** · [47ᵉ](../etages/047.md)
+
+Dans l’épisode 4 à 11:02–11:03, le cartouche 第47層・フローリア est net devant le parterre de fleurs bleues, sous le portique à cloche. La piste fournie écrit Floria.<br>
+[S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04)
+
+W47 renvoie au tome 2 mais dit que le nom ne figure pas dans l’animé. La graphie donnée dans cette même entrée et dans la table de lecteurs BTT concorde pourtant avec l’image.<br>
+[Index SAOP · 47](https://w.atwiki.jp/saop/pages/353.html) · [Glossaire de Baka-Tsuki](https://www.baka-tsuki.org/project/index.php?title=Sword_Art_Online%3ANames_and_Terminology_Guideline)
+
+**Incidence sur la carte**
+
+Conserver le nom du cartouche et signaler l’erreur de l’index. Ce nom identifie la ville. Il n’indique aucune direction vers la colline, qui est traitée en D19 et D247.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D300
+
+### Comment lire la voyelle avant la dernière consonne de Myugen ?
+
+**Taille de caractère et transcriptions japonaises** · [49ᵉ](../etages/049.md)
+
+Le cartouche de l’épisode 3 à 13:25–13:26 donne le 49ᵉ. En gros plan, le caractère après ジ est plus large que le petit ュ et sa taille paraît plus proche de エ. L’index W49 écrit ミュージエン.<br>
+[S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html)
+
+L’index des spectateurs et la table de Baka-Tsuki donnent ミュージェン avec un petit ェ. La piste anglaise écrit Myugen. Les extraits consultés de SAO 2 n’arbitrent pas cette graphie.<br>
+[Index animé](https://w.atwiki.jp/swordart-online/pages/28.html) · [Glossaire de Baka-Tsuki](https://www.baka-tsuki.org/project/index.php?title=Sword_Art_Online%3ANames_and_Terminology_Guideline) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Indexer les deux chaînes de recherche pour un seul marché. Privilégier provisoirement la lecture avec エ dans ce montage. Une différence de masque typographique ne justifie pas un second lieu.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
