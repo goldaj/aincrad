@@ -1,0 +1,500 @@
+extends Node3D
+
+const Paysage = preload("res://paysage.gd")
+const Marche = preload("res://marche.gd")
+const Immersion = preload("res://immersion.gd")
+const Menus = preload("res://interface/menus.gd")
+const Preferences = preload("res://preferences.gd")
+const Diagnostic = preload("res://diagnostic.gd")
+const Ambiance = preload("res://ambiance.gd")
+
+var village := Paysage.new()
+var joueur := Marche.new()
+var son := Ambiance.new()
+var interface := Menus.new()
+var journal := Diagnostic.new()
+var profil: Preferences
+var immersion: Immersion
+var presentation := Camera3D.new()
+var xr: XRInterface
+var vr := false
+var stereo_test := false
+var test := false
+var attente := true
+var demarre := false
+var termine := false
+var premier_rendu := false
+var capture_en_cours := false
+var neutre := false
+var dernier_lieu := ""
+var localisation := 0.
+var delai_hud := .0
+var commande_test: Variant = null
+var commande_forcee := false
+var alerte_xr := ""
+var lieu_demande := -1
+var position_precedente := Vector3.ZERO
+var vitesse_vue := 0.0
+var profil_souhaite := "pc"
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	var args := OS.get_cmdline_user_args()
+	test = "--controle" in args
+	profil = Preferences.new(test)
+	journal.ouvrir(get_viewport(),test)
+	if profil.lecture != OK:
+		journal.ecrire("preferences_illisibles",{"erreur":error_string(profil.lecture)})
+	var cherche_vr := "--vr" in args
+	for param in args:
+		if param.begins_with("--profil=") and param.trim_prefix("--profil=") in Preferences.PROFILS:
+			profil_souhaite = param.trim_prefix("--profil=")
+		if param.begins_with("--repere="):
+			lieu_demande = clampi(int(param.trim_prefix("--repere="))-1,0,Marche.POINTS.size()-1)
+	xr = XRServer.find_interface("OpenXR")
+	vr = xr != null and xr.is_initialized()
+	stereo_test = test and "--stereo" in args
+	if stereo_test and not vr:
+		xr = XRServer.find_interface("Native mobile")
+		if xr is MobileVRInterface:
+			xr.eye_height = 1.67
+			xr.iod = 6.4
+			xr.oversample = 1.0
+			vr = xr.initialize()
+	if "--retour" in args:
+		alerte_xr = "Session VR terminée. Tu peux reprendre la visite sur écran."
+	if cherche_vr or vr:
+		if profil_souhaite == "pc":
+			profil_souhaite = profil.profil_vr
+		if vr:
+			profil.charger(profil_souhaite)
+		else:
+			alerte_xr = "Casque indisponible. Vérifie la liaison au PC et le logiciel OpenXR actif, puis relance la VR. La visite sur écran reste accessible."
+			journal.ecrire("xr_indisponible",{"profil":profil_souhaite,"interface":xr!=null,
+				"option_openxr":ProjectSettings.get_setting("xr/openxr/enabled")},true)
+	if "--defaut" in args:
+		profil.defaut()
+	if "--leger" in args:
+		profil.qualite(0)
+		profil.donnees.plein_ecran = false
+		profil.donnees.limite = 45
+		profil.donnees.infos = true
+	if "--detail" in args:
+		profil.donnees.infos = true
+		profil.donnees.trace = true
+	profil.appliquer(get_viewport(),vr,test)
+	journal.cible = profil.cible() if not test or vr else 30.0
+	journal.trace = profil.donnees.trace
+	journal.ecrire("reglages",{"profil":profil.profil,"options":profil.donnees})
+	village.name = "Horunka"
+	add_child(village)
+	village.construire()
+	village.regler(profil.donnees)
+	journal.ecrire("construction",village.statistiques,true)
+	joueur.name = "Visiteur"
+	add_child(joueur)
+	joueur.fait.connect(journal.ecrire)
+	joueur.conseil.connect(_conseil)
+	joueur.pas.connect(son.marcher)
+	joueur.installer(village,profil.donnees,vr)
+	add_child(son)
+	son.regler(profil.donnees.son,true)
+	son.installer(village.donnees)
+	add_child(presentation)
+	presentation.name = "Entree"
+	presentation.far = 3000.
+	presentation.fov = 52.
+	presentation.position = Vector3(-14.34,4.474,15.389)
+	presentation.look_at(Vector3(-12.2,5.17,-6.8))
+	var calque := CanvasLayer.new()
+	add_child(calque)
+	calque.add_child(interface)
+	interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	interface.initialiser(profil,village)
+	interface.action.connect(_action)
+	interface.ajuster.connect(_modifier)
+	interface.point.connect(_repere)
+	if vr:
+		_immersion()
+	else:
+		interface.avis = alerte_xr
+		if ("--jouer" in args or lieu_demande>=0) and not cherche_vr:
+			if lieu_demande>=0:
+				joueur.repartir(lieu_demande)
+			_jouer()
+		else:
+			presentation.current = true
+			_menu("accueil")
+	journal.reprendre()
+	if test:
+		var script_test := load("res://controle.gd") as GDScript
+		if script_test == null:
+			_fermer(11)
+			return
+		var controle: Node = script_test.new()
+		add_child(controle)
+		controle.call_deferred("verifier",self,args)
+
+func _immersion() -> void:
+	immersion = Immersion.new()
+	add_child(immersion)
+	immersion.fait.connect(journal.ecrire)
+	immersion.regler.connect(_modifier)
+	immersion.quitter.connect(_fermer)
+	immersion.retour_ecran.connect(_retour_vr,CONNECT_ONE_SHOT)
+	interface.cacher()
+	interface.hide()
+	attente = false
+	demarre = true
+	immersion.creer(joueur,profil.donnees,xr)
+	if xr is OpenXRInterface:
+		var frequence := (xr as OpenXRInterface).get_display_refresh_rate()
+		if frequence > 30:
+			journal.cible = frequence
+	Engine.physics_ticks_per_second = clampi(roundi(journal.cible),60,144)
+	journal.ecrire("mode",{"vr":true,"profil":profil.profil,"cible":journal.cible})
+
+func _retour_vr() -> void:
+	if not vr or termine: return
+	# Les cibles multivues ont deux couches. Ne pas les réutiliser dans un
+	# framebuffer mono de même taille. Le prochain processus repart en 2D.
+	journal.ecrire("retour_ecran",{},true)
+	if not test:
+		var args := PackedStringArray()
+		if OS.has_feature("editor"):
+			args.append_array(PackedStringArray(["--path",ProjectSettings.globalize_path("res://")]))
+		args.append_array(PackedStringArray(["--xr-mode","off","--","--retour"]))
+		OS.set_restart_on_exit(true,args)
+	_fermer()
+
+func _lancer_vr() -> void:
+	if vr or test: return
+	_sauver()
+	var args := PackedStringArray()
+	if OS.has_feature("editor"):
+		args.append_array(PackedStringArray(["--path",ProjectSettings.globalize_path("res://")]))
+	args.append_array(PackedStringArray(["--xr-mode","on","--","--vr","--profil="+profil.profil_vr]))
+	journal.ecrire("redemarrage_vr",{"profil":profil.profil_vr},true)
+	OS.set_restart_on_exit(true,args)
+	_fermer()
+
+func _menu(page: String) -> void:
+	interface.show()
+	attente = true
+	joueur.velocity = Vector3.ZERO
+	joueur.clic_saut = false
+	joueur.attente_pose = false
+	interface.position_carte = joueur.mobile.global_position if joueur.libre else joueur.position
+	interface.angle_carte = joueur.cap
+	interface.pause = demarre
+	interface.hud.mode_libre = joueur.libre
+	if not test:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	interface.ouvrir(page)
+	Engine.max_fps = 30
+	journal.ecrire("menu",{"page":page})
+
+func _jouer() -> void:
+	if vr: return
+	attente = false
+	interface.cacher()
+	interface.avis = ""
+	if joueur.libre:
+		joueur.mobile.current = true
+	else:
+		joueur.camera.current = true
+	if not test:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not demarre:
+		interface.hud.lieu("Horunka")
+		interface.hud.avis("ZQSD   marcher     •     Maj   courir     •     F   caméra     •     M   plan     •     Échap   menu",6.)
+	demarre = true
+	profil.appliquer(get_viewport(),false,test)
+	journal.ecrire("reprise",_etat())
+
+func _action(nom: String) -> void:
+	match nom:
+		"jouer": _jouer()
+		"libre":
+			_jouer()
+			joueur.basculer()
+		"plan","options": _menu(nom)
+		"defaut":
+			profil.defaut()
+			_appliquer()
+			_sauver()
+			interface.ouvrir("options")
+		"retour":
+			_sauver()
+			if demarre: _jouer()
+			else: _menu("accueil")
+		"journaux","captures":
+			if test: return
+			var dossier := ProjectSettings.globalize_path("user://"+nom)
+			DirAccess.make_dir_recursive_absolute(dossier)
+			OS.shell_open(dossier)
+		"vr": _lancer_vr()
+		"quitter": _fermer()
+
+func _repere(index: int) -> void:
+	joueur.repartir(index)
+	_jouer()
+	dernier_lieu = Marche.POINTS[index][0]
+	interface.hud.lieu(dernier_lieu)
+
+func _sauver() -> void:
+	if test: return
+	var erreur := profil.sauver()
+	if erreur != OK:
+		journal.ecrire("erreur_preferences",{"erreur":error_string(erreur)})
+		interface.hud.erreur = "Échec de l’enregistrement des préférences"
+
+func _appliquer() -> void:
+	joueur.appliquer(profil.donnees)
+	village.regler(profil.donnees)
+	profil.appliquer(get_viewport(),vr,test)
+	interface.options = profil.donnees
+	interface._appliquer_hud()
+	if immersion: immersion.options = profil.donnees
+	son.regler(profil.donnees.son,not neutre)
+	if not vr:
+		journal.cible = profil.cible()
+		if attente: Engine.max_fps = 30
+	journal.trace = profil.donnees.trace
+
+func _modifier(cle: String, valeur: Variant) -> void:
+	if cle == "qualite":
+		profil.qualite(valeur)
+	elif cle == "profil_vr":
+		profil.profil_vr = valeur
+	else:
+		profil.donnees[cle] = valeur
+	journal.ecrire("option", {"cle":cle,"valeur":valeur})
+	if cle in ["horizon","qualite","ombres","vegetation","soir","vent"]:
+		village.regler(profil.donnees)
+	if cle in ["echelle","qualite","aa","plein_ecran","vsync","limite"]:
+		profil.appliquer(get_viewport(),vr,test)
+		if not vr:
+			journal.cible = profil.cible()
+			if attente: Engine.max_fps = 30
+	if cle in ["vol","fov"]: joueur.appliquer(profil.donnees)
+	if cle == "son": son.regler(valeur,not neutre)
+	if cle == "trace": journal.trace = valeur
+	interface._appliquer_hud()
+	if cle in ["qualite","profil_vr"] and attente and not vr:
+		interface.call_deferred("ouvrir","options")
+	if vr:
+		_sauver()
+
+func _conseil(msg: String) -> void:
+	if vr and immersion:
+		if not joueur.arrivee:
+			immersion.informer(msg)
+		else:
+			immersion.informer("Limite de la zone de marche")
+	else:
+		interface.hud.avis(msg)
+
+func _input(e: InputEvent) -> void:
+	if termine or profil==null or (test and not commande_forcee):
+		return
+	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_F9:
+			_capture()
+			return
+		if e.keycode==KEY_F3:
+			_modifier("infos",not profil.donnees.infos)
+			if attente and interface.page=="options":
+				interface.ouvrir("options")
+			return
+		if e.keycode==KEY_ESCAPE:
+			if vr:
+				immersion.menu(not immersion.en_menu)
+			elif not attente:
+				_menu("accueil")
+			elif interface.page!="accueil" or demarre:
+				_action("retour")
+			get_viewport().set_input_as_handled()
+			return
+		if vr: return
+		if e.keycode==KEY_ENTER and e.alt_pressed:
+			_modifier("plein_ecran",not profil.donnees.plein_ecran)
+			get_viewport().set_input_as_handled()
+			return
+		if e.keycode==KEY_TAB and attente and interface.page=="options":
+			interface._onglet(interface.onglet+(-1 if e.shift_pressed else 1))
+			get_viewport().set_input_as_handled()
+			return
+		if e.keycode==KEY_M:
+			if attente and interface.page=="plan": _action("retour")
+			else: _menu("plan")
+			return
+		if e.keycode==KEY_F and (not attente or interface.page=="accueil"):
+			_action("libre")
+			return
+		if not attente and e.keycode==KEY_R:
+			_repere(0)
+			return
+		if not attente and e.keycode==KEY_F2:
+			interface.visible = not interface.visible
+			return
+		if not attente and e.keycode==KEY_F6:
+			_modifier("soir",0.0 if profil.donnees.soir>.5 else 1.0)
+			return
+	if vr: return
+	if e is InputEventJoypadButton and e.pressed:
+		if e.button_index==JOY_BUTTON_START or (attente and e.button_index==JOY_BUTTON_B):
+			if attente:
+				if demarre or interface.page!="accueil":
+					_action("retour")
+			else: _menu("accueil")
+			get_viewport().set_input_as_handled()
+			return
+		if not attente and e.button_index==JOY_BUTTON_Y:
+			joueur.basculer()
+			return
+		if not attente and e.button_index==JOY_BUTTON_BACK:
+			_menu("plan")
+			return
+	if not attente:
+		joueur.commande(e)
+
+func _notification(quoi: int) -> void:
+	if quoi==NOTIFICATION_WM_CLOSE_REQUEST:
+		_fermer()
+	if not is_inside_tree() or not is_node_ready() or termine or test or vr:
+		return
+	if quoi==NOTIFICATION_APPLICATION_FOCUS_OUT:
+		neutre = true
+		if not attente:
+			_menu("accueil")
+		son.regler(profil.donnees.son,false)
+		Engine.max_fps = 12
+		journal.ecrire("arriere_plan",{},true)
+	if quoi==NOTIFICATION_APPLICATION_FOCUS_IN:
+		neutre = false
+		son.regler(profil.donnees.son,true)
+		Engine.max_fps = 30 if attente else profil.donnees.limite
+		journal.ecrire("premier_plan")
+	if quoi==NOTIFICATION_WM_SIZE_CHANGED:
+		var s := DisplayServer.window_get_size()
+		journal.ecrire("fenetre",{"largeur":s.x,"hauteur":s.y})
+
+func _physics_process(dt: float) -> void:
+	if termine or attente: return
+	if vr:
+		immersion.physique(dt)
+	else:
+		joueur.ecran(dt,commande_test if test else null)
+
+func _lieux() -> void:
+	var p := joueur.mobile.global_position if joueur.libre else joueur.position
+	var mini := 1.0
+	var nom := ""
+	if p.y<24.:
+		for lieu in village.donnees.sites:
+			var r := 13.0
+			match str(lieu[0]):
+				"horunka": r = 9.
+				"champs": r = 35.
+				"verger","pature":r=27.
+				"porte-bois":r=12.
+			var d := Vector2(p.x-lieu[2],p.z-lieu[3]).length()/r
+			if d<mini:
+				nom = lieu[1]
+				mini = d
+	if nom!=dernier_lieu:
+		dernier_lieu = nom
+		if not nom.is_empty():
+			if interface.hud.depuis<=0.0:
+				interface.hud.lieu(nom)
+			journal.ecrire("lieu",{"titre":nom,"position":joueur.coordonnees(p)})
+
+func _etat() -> Dictionary:
+	var cam := get_viewport().get_camera_3d()
+	var pos := cam.global_position if cam else Vector3.ZERO
+	var angles := cam.global_rotation_degrees if cam else Vector3.ZERO
+	var mode := "Menu" if attente else ("VR" if vr else ("Vol" if joueur.libre else "Marche"))
+	var etat := {"mode":mode,"profil":profil.profil,"qualite":profil.donnees.qualite,
+		"position":joueur.coordonnees(pos),"angles":joueur.coordonnees(angles),
+		"pieds":joueur.coordonnees(joueur.position),"vitesse":snappedf(vitesse_vue,.01),
+		"distance_m":snappedf(joueur.distance,.01),"sol":joueur.is_on_floor(),
+		"chocs":joueur.nbr_collisions,"horizon":profil.donnees.horizon,
+		"echelle":profil.donnees.echelle,"msaa":profil.donnees.aa,
+		"soiree":profil.donnees.soir,"lieu":dernier_lieu,"limite":Engine.max_fps,
+		"echelle_vue":get_viewport().scaling_3d_scale,"focus":not neutre}
+	if vr and immersion!=null:
+		etat["xr"] = immersion.etat()
+	return etat
+
+func _process(dt: float) -> void:
+	if termine: return
+	if not premier_rendu:
+		premier_rendu = true
+		presentation_des_mesures()
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		var v := cam.global_position.distance_to(position_precedente)/maxf(.001,dt)
+		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
+		position_precedente = cam.global_position
+	if journal.image(_etat):
+		interface.hud.info = journal.dernier
+		if not journal.etat_erreur.is_empty():
+			interface.hud.erreur = "Journal local indisponible    ·    "+journal.etat_erreur
+		if vr and immersion:
+			var info := journal.dernier
+			immersion.etat_stats = "%.1f i/s   ·   P95 %.1f ms   ·   GPU %.2f ms"%[info.fps,info.p95_ms,info.rendu_gpu_ms]
+	if vr and immersion:
+		immersion.afficher(dt)
+	else:
+		var hud := interface.hud
+		hud.temps -= dt
+		hud.depuis -= dt
+		hud.mode_libre = joueur.libre
+		hud.angle = joueur.cap
+		hud.distance = Vector2(joueur.position.x,joueur.position.z).length()
+		localisation -= dt
+		if not attente and localisation<=0.0:
+			_lieux()
+			localisation = .39
+		delai_hud -= dt
+		if hud.boussole or delai_hud<=0.0:
+			if hud.technique: hud.courbe = journal.serie
+			hud.queue_redraw()
+			delai_hud = .066
+
+func presentation_des_mesures() -> void:
+	if DisplayServer.get_name()!="headless":
+		await RenderingServer.frame_post_draw
+	if not termine:
+		journal.ecrire("premier_rendu",_etat(),true)
+
+func _capture() -> void:
+	if capture_en_cours or DisplayServer.get_name()=="headless": return
+	capture_en_cours = true
+	await RenderingServer.frame_post_draw
+	var fichier := "user://captures/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(fichier))
+	var nom := "horunka_"+Time.get_datetime_string_from_system().replace(":","-")+"_"+str(Time.get_ticks_msec())+".png"
+	var im := get_viewport().get_texture().get_image()
+	var err := im.save_png(fichier+nom) if im else ERR_CANT_CREATE
+	var donnee := _etat()
+	donnee["fichier"] = nom
+	donnee["erreur"] = error_string(err)
+	journal.ecrire("capture",donnee,true)
+	_conseil("Capture enregistrée    ·    F3   diagnostic" if err==OK else "Capture indisponible")
+	capture_en_cours = false
+
+func _fermer(code := 0) -> void:
+	if termine: return
+	termine = true
+	if profil: _sauver()
+	if not test:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	journal.fermer()
+	son.eteindre()
+	await get_tree().create_timer(.088).timeout
+	get_tree().quit(code)
+
+func _exit_tree() -> void:
+	journal.fermer()

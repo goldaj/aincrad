@@ -1,0 +1,380 @@
+extends Node3D
+## Le même terrain sert aux deux yeux, à la marche, à la carte et à la caméra.
+
+const Panorama = preload("res://rendu/panorama.gd")
+const HAMEAU = preload("res://art/hameau.glb")
+const PAIRIES = preload("res://art/prairie.png")
+const PLANTES = ["Herbe","Fleurs","Ble","Culture"]
+const TUILE = 32
+const CHAMP = 32.0
+const BOIS = 68.0
+const RAYON_SOLIDE = 335
+
+var donnees: Dictionary
+var ambiance := Panorama.new()
+var enduit := ShaderMaterial.new()
+var feuilles := ShaderMaterial.new()
+var terre := ShaderMaterial.new()
+var arbres: Array
+var semis: Array[MultiMeshInstance3D] = []
+var foret: Array[MultiMeshInstance3D] = []
+var talus: Array[MultiMeshInstance3D] = []
+var relief: Array[MeshInstance3D] = []
+var modeles := {}
+var statistiques := {}
+var niveaux := PackedFloat32Array()
+var masque: Image
+var grille: int
+var pas: int
+var demi: int
+var largeur: float
+var taille: int
+var rayon: float
+var debut_ms: int
+var nombre_instances := 0
+
+func _json(nom: String) -> Variant:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://monde/"+nom+".json"))
+
+func construire() -> void:
+	debut_ms = Time.get_ticks_msec()
+	donnees = _json("quartier")
+	pas = donnees.pas
+	demi = donnees.demi
+	grille = int(demi*2.0/pas)+1
+	largeur = donnees.etendue
+	taille = donnees.masque
+	rayon = donnees.rayon
+	niveaux = FileAccess.get_file_as_bytes("res://monde/relief.bin").to_float32_array()
+	assert(niveaux.size()==grille*grille)
+	add_child(ambiance)
+	ambiance.construire(donnees)
+	_matieres()
+	_marque("matieres")
+	_charger_village()
+	_marque("batis")
+	_sol()
+	_marque("relief")
+	_collisions()
+	_marque("obstacles")
+	_bois()
+	_marque("bois")
+	_herbages()
+	_marque("semis")
+	statistiques["lots"] = foret.size()+semis.size()+talus.size()
+	statistiques["instances"] = nombre_instances
+
+func _marque(id: String) -> void:
+	var maintenant := Time.get_ticks_msec()
+	statistiques[id+"_ms"] = maintenant-debut_ms
+	debut_ms = maintenant
+
+func _matieres() -> void:
+	var brut := FileAccess.get_file_as_bytes("res://monde/sol.bin")
+	var tampon := brut.decompress(taille*taille*4, FileAccess.COMPRESSION_DEFLATE)
+	assert(tampon.size()==taille*taille*4)
+	masque = Image.create_from_data(taille,taille,false,Image.FORMAT_RGBA8,tampon)
+	masque.generate_mipmaps()
+	enduit.shader = preload("res://rendu/enduit.gdshader")
+	enduit.set_shader_parameter("architecture",preload("res://art/architecture.png"))
+	enduit.set_shader_parameter("prairie",PAIRIES)
+	feuilles.shader = preload("res://rendu/vegetation.gdshader")
+	feuilles.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
+	terre.shader = preload("res://rendu/sol.gdshader")
+	terre.set_shader_parameter("prairie",PAIRIES)
+	terre.set_shader_parameter("bruit",ambiance.bruit)
+	terre.set_shader_parameter("masque",ImageTexture.create_from_image(masque))
+	terre.set_shader_parameter("etendue",largeur)
+
+func _charger_village() -> void:
+	var village := HAMEAU.instantiate()
+	village.name = "Village"
+	var batiments := 0
+	for element in village.find_children("*","MeshInstance3D",true,false):
+		var m: Mesh = element.mesh
+		for i in m.get_surface_count():
+			var original: Material = m.surface_get_material(i)
+			var mat := feuilles if original and original.resource_name == "Dentelles" else enduit
+			m.surface_set_material(i,mat)
+		var nom := str(element.name)
+		if nom.begins_with("Modele_"):
+			modeles[nom.trim_prefix("Modele_")] = m
+			element.free()
+		else:
+			if nom.begins_with("Maison_"):
+				batiments += 1
+			if nom.begins_with("Fleurs_"):
+				element.visibility_range_end = 107.0
+				element.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if nom.begins_with("Seuil_"):
+				element.visibility_range_end = 166.0
+			element.lod_bias = 1.53
+	statistiques["maisons"] = batiments
+	statistiques["modeles"] = modeles.size()
+	add_child(village)
+
+func altitude(p: Vector3) -> float:
+	var u := clampf((p.x+demi)/pas,0.0,grille-1.001)
+	var v := clampf((p.z+demi)/pas,0.0,grille-1.001)
+	var i := int(v)*grille+int(u)
+	var a := u-floorf(u)
+	var b := v-floorf(v)
+	if a+b <= 1.0:
+		return niveaux[i]+a*(niveaux[i+1]-niveaux[i])+b*(niveaux[i+grille]-niveaux[i])
+	return niveaux[i+grille+1]+(niveaux[i+grille]-niveaux[i+grille+1])*(1.0-a)+(niveaux[i+1]-niveaux[i+grille+1])*(1.0-b)
+
+func surface(p: Vector3) -> Color:
+	var i := clampi(int((p.x/largeur+.5)*taille),0,taille-1)
+	var j := clampi(int((p.z/largeur+.5)*taille),0,taille-1)
+	return masque.get_pixel(i,j)
+
+func _sol() -> void:
+	var indices := PackedInt32Array()
+	var cote := TUILE+1
+	for z in TUILE:
+		for x in TUILE:
+			var i := z*cote+x
+			indices.append_array(PackedInt32Array([i,i+1,i+cote,i+cote,i+1,i+cote+1]))
+	var normals := PackedVector3Array()
+	normals.resize(grille*grille)
+	for z in grille:
+		for x in grille:
+			var i := z*grille+x
+			var dx := niveaux[maxi(0,i-1)]-niveaux[mini(i+1,niveaux.size()-1)]
+			var dz := niveaux[maxi(0,i-grille)]-niveaux[mini(i+grille,niveaux.size()-1)]
+			normals[i] = Vector3(dx,pas*2.0,dz).normalized()
+	var lot := Node3D.new()
+	lot.name = "Terrain"
+	add_child(lot)
+	for z in range(0,grille-1,TUILE):
+		for x in range(0,grille-1,TUILE):
+			var sommets := PackedVector3Array()
+			var normales := PackedVector3Array()
+			sommets.resize(cote*cote)
+			normales.resize(cote*cote)
+			for j in cote:
+				for k in cote:
+					var i := (j+z)*grille+x+k
+					sommets[j*cote+k] = Vector3((x+k)*pas-demi,niveaux[i],(z+j)*pas-demi)
+					normales[j*cote+k] = normals[i]
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = sommets
+			arrays[Mesh.ARRAY_NORMAL] = normales
+			arrays[Mesh.ARRAY_INDEX] = indices
+			var m := ArrayMesh.new()
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var dalle := MeshInstance3D.new()
+			dalle.mesh = m
+			dalle.material_override = terre
+			dalle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			lot.add_child(dalle)
+			relief.append(dalle)
+	var corps := StaticBody3D.new()
+	corps.name = "Marche"
+	corps.collision_layer = 1
+	corps.collision_mask = 0
+	var volume := CollisionShape3D.new()
+	var forme := HeightMapShape3D.new()
+	forme.map_width = grille
+	forme.map_depth = grille
+	var brut := niveaux.duplicate()
+	for i in brut.size():
+		brut[i] /= pas
+	forme.map_data = brut
+	volume.shape = forme
+	volume.scale = Vector3.ONE*pas
+	corps.add_child(volume)
+	add_child(corps)
+
+func _forme(corps: StaticBody3D, p: Vector3, forme: Shape3D, angle := 0.0) -> void:
+	var i := corps.create_shape_owner(corps)
+	corps.shape_owner_add_shape(i,forme)
+	corps.shape_owner_set_transform(i,Transform3D(Basis(Vector3.UP,-angle),p))
+
+func _cylindre(corps: StaticBody3D,p: Vector3,r: float,h: float) -> void:
+	var forme := CylinderShape3D.new()
+	forme.radius = r
+	forme.height = h
+	_forme(corps,p,forme)
+
+func _obstacle(nom: String) -> StaticBody3D:
+	var corps := StaticBody3D.new()
+	corps.name = nom
+	corps.collision_layer = 2
+	corps.collision_mask = 0
+	add_child(corps)
+	return corps
+
+func _collisions() -> void:
+	var batis := _obstacle("Bati")
+	var marches := _obstacle("Perrons")
+	marches.collision_layer = 4
+	var table: Array = _json("obstacles")
+	for q in table:
+		var p := Vector3(q[1],q[2],q[3])
+		if q.size() == 7:
+			_cylindre(batis,p,q[5],q[6])
+		else:
+			var forme := BoxShape3D.new()
+			forme.size = Vector3(q[5],q[6],q[7])
+			_forme(marches if q[0].ends_with("-marche") else batis,p,forme,q[4])
+	statistiques["obstacles"] = table.size()
+
+
+func _lot(objet: String, positions: Array, cellule: Vector2i, largeur_lot: float, niveau: int) -> MultiMeshInstance3D:
+	var donnees_lot := PackedFloat32Array()
+	donnees_lot.resize(positions.size()*12)
+	for i in positions.size():
+		var tr: Transform3D = positions[i]
+		var b := tr.basis
+		var m := 12*i
+		donnees_lot[m] = b.x.x
+		donnees_lot[m+1] = b.y.x
+		donnees_lot[m+2] = b.z.x
+		donnees_lot[m+3] = tr.origin.x
+		donnees_lot[m+4] = b.x.y
+		donnees_lot[m+5] = b.y.y
+		donnees_lot[m+6] = b.z.y
+		donnees_lot[m+7] = tr.origin.y
+		donnees_lot[m+8] = b.x.z
+		donnees_lot[m+9] = b.y.z
+		donnees_lot[m+10] = b.z.z
+		donnees_lot[m+11] = tr.origin.z
+	return _instances(objet,donnees_lot,cellule,largeur_lot,niveau)
+
+func _instances(objet: String, tampon: PackedFloat32Array, cellule: Vector2i, largeur_lot: float, niveau: int) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = modeles[objet]
+	mm.instance_count = floori(tampon.size()/12.0)
+	mm.buffer = tampon
+	nombre_instances += mm.instance_count
+	var m := MultiMeshInstance3D.new()
+	m.multimesh = mm
+	# Tous les groupes d'une même case changent de silhouette à la même distance.
+	var marge := 9.0 if largeur_lot == BOIS else 1.8
+	var a := Vector3(cellule.x*largeur_lot-marge,-4.0,cellule.y*largeur_lot-marge)
+	var dimension := Vector3(largeur_lot+2*marge,55.0 if largeur_lot == BOIS else 13.0,largeur_lot+2*marge)
+	m.custom_aabb = AABB(a,dimension)
+	m.set_meta("niveau",niveau)
+	m.set_meta("plante",objet)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(m)
+	return m
+
+func _bois() -> void:
+	var cases := {}
+	var corps := {}
+	arbres = _json("arbres")
+	var solides := 0
+	for arbre in arbres:
+		var p := Vector3(arbre[0],arbre[5],arbre[1])
+		var r: float = arbre[2]
+		var variete: int = arbre[3]
+		var pomme: bool = arbre[4] != 0
+		var cle := Vector2i(floori(p.x/BOIS),floori(p.z/BOIS))
+		if not cases.has(cle):
+			cases[cle] = [[],[],[],[]]
+		var hauteur := (0.879+0.023*(variete%11))*r
+		if pomme:
+			hauteur = r*.943
+		var t := Transform3D(Basis(Vector3.UP,variete*.3941).scaled(Vector3(r,hauteur,r)),p)
+		cases[cle][2 if pomme else variete%2].append(t)
+		cases[cle][3].append(t)
+		if p.length() < RAYON_SOLIDE:
+			if not corps.has(cle):
+				corps[cle] = _obstacle("Bosquet_%s_%s"%[cle.x,cle.y])
+			_cylindre(corps[cle],p+Vector3.UP*2.9,maxf(.19,r*.102),6.1)
+			solides += 1
+	for cle: Vector2i in cases:
+		var groupes: Array = cases[cle]
+		var centre := (Vector2(cle)+Vector2(.5,.5))*BOIS
+		if centre.length() < 740.0:
+			for i in 3:
+				if groupes[i].size() > 0:
+					foret.append(_lot(["Chene","Hetre","Pommier"][i],groupes[i],cle,BOIS,0))
+		if centre.length() < 995.0:
+			foret.append(_lot("Bois",groupes[3],cle,BOIS,1))
+		foret.append(_lot("Loin",groupes[3],cle,BOIS,2))
+	statistiques["arbres"] = arbres.size()
+	statistiques["troncs"] = solides
+	var cailloux: Array = _json("talus")
+	var buissons := {}
+	for item in cailloux:
+		var p := Vector3(item[0],item[5],item[1])
+		var r: float = item[2]
+		var cle := Vector2i(floori(p.x/CHAMP),floori(p.z/CHAMP))
+		var type: int = item[4]
+		var t := Transform3D(Basis(Vector3.UP,item[3]).scaled(Vector3.ONE*r),p)
+		if not buissons.has(cle):
+			buissons[cle] = [[],[]]
+		buissons[cle][type].append(t)
+		if type == 1 and r > .56:
+			var groupe := Vector2i(floori(p.x/BOIS),floori(p.z/BOIS))
+			if not corps.has(groupe):
+				corps[groupe] = _obstacle("Talus_%s_%s"%[groupe.x,groupe.y])
+			_cylindre(corps[groupe],p+Vector3.UP*.205*r,r*.718,r*.682)
+	for cle: Vector2i in buissons:
+		for i in 2:
+			if buissons[cle][i].size():
+				talus.append(_lot("Buisson" if i==0 else "Rocher",buissons[cle][i],cle,CHAMP,0))
+	statistiques["talus"] = cailloux.size()
+
+func _herbages() -> void:
+	var f := FileAccess.open("res://monde/semis.bin",FileAccess.READ)
+	var fin := f.get_length()
+	var plantes := 0
+	while f.get_position()<fin:
+		var cle := Vector2i(f.get_buffer(2).decode_s16(0),f.get_buffer(2).decode_s16(0))
+		var espece := f.get_32()
+		var n := f.get_32()
+		var brut := f.get_buffer(n*20).to_float32_array()
+		var tampon := PackedFloat32Array()
+		tampon.resize(n*12)
+		for j in n:
+			var k := j*5
+			var h := j*12
+			var a := brut[k+3]
+			var s := brut[k+4]
+			var v := s*sin(a)
+			var u := s*cos(a)
+			tampon[h] = u
+			tampon[h+2] = v
+			tampon[h+3] = brut[k]
+			tampon[h+5] = s
+			tampon[h+7] = brut[k+1]
+			tampon[h+8] = -v
+			tampon[h+10] = u
+			tampon[h+11] = brut[k+2]
+		semis.append(_instances(PLANTES[espece],tampon,cle,CHAMP,espece))
+		plantes += n
+	f.close()
+	statistiques["touffes"] = plantes
+
+func regler(o: Dictionary) -> void:
+	ambiance.regler(o)
+	enduit.set_shader_parameter("soir",o.soir)
+	feuilles.set_shader_parameter("vent",o.vent)
+	var q: int = o.vegetation
+	var distances := [0.0,[75.0,93.0,116.0,148.0,190.0][q],[142.0,207.0,311.0,385.0,486.0][q],float(o.horizon)+71.0]
+	for m in foret:
+		var i: int = m.get_meta("niveau")
+		m.visible = distances[i] < o.horizon+67.0
+		m.visibility_range_begin = distances[i]
+		m.visibility_range_end = maxf(distances[i]+1.0,minf(distances[i+1],o.horizon+71.0))
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if i == 0 and o.ombres != 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for m in talus:
+		m.visibility_range_end = minf(93.0+q*39.0,o.horizon+29.0)
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if o.ombres >= 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for m in semis:
+		var i: int = m.get_meta("niveau")
+		var champ := i >= 2
+		var couverture := float([.18,.36,.63,.85,1.0][q])
+		if champ:
+			couverture = maxf(couverture,.6)
+		m.multimesh.visible_instance_count = ceili(m.multimesh.instance_count*couverture)
+		m.visibility_range_end = minf([44.0,57.0,74.0,95.0,133.0][q] if not champ else 178.0,o.horizon+23.0)
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if champ and o.ombres >= 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for m in relief:
+		m.visibility_range_end = o.horizon+237.0

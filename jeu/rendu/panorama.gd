@@ -1,0 +1,156 @@
+extends Node3D
+
+# Les motifs éloignés ont une profondeur et deux faces visibles depuis une caméra aérienne.
+var environnement := Environment.new()
+var soleil := DirectionalLight3D.new()
+var ciel := ShaderMaterial.new()
+var eau := ShaderMaterial.new()
+var lointain := ShaderMaterial.new()
+var bruit: Texture2D
+var ombre_actuelle := -1
+
+func construire(profil: Dictionary) -> void:
+	var generateur := FastNoiseLite.new()
+	generateur.seed = 43057
+	generateur.frequency = 0.012
+	generateur.fractal_octaves = 5
+	generateur.fractal_gain = 0.51
+	var texture := generateur.get_seamless_image(512, 512)
+	texture.generate_mipmaps()
+	bruit = ImageTexture.create_from_image(texture)
+	ciel.shader = preload("res://rendu/ciel.gdshader")
+	ciel.set_shader_parameter("bruit", bruit)
+	eau.shader = preload("res://rendu/eau.gdshader")
+	eau.set_shader_parameter("bruit", bruit)
+	lointain.shader = preload("res://rendu/lointain.gdshader")
+	var fond := Sky.new()
+	fond.sky_material = ciel
+	fond.radiance_size = Sky.RADIANCE_SIZE_32
+	environnement.background_mode = Environment.BG_SKY
+	environnement.sky = fond
+	environnement.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environnement.ambient_light_sky_contribution = 0.0
+	environnement.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	environnement.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	environnement.fog_enabled = true
+	environnement.fog_mode = Environment.FOG_MODE_DEPTH
+	environnement.fog_sky_affect = 0.0
+	environnement.fog_density = 1.0
+	environnement.fog_depth_begin = 3.0
+	environnement.fog_depth_curve = 0.84
+	var monde := WorldEnvironment.new()
+	monde.environment = environnement
+	add_child(monde)
+	soleil.name = "Soleil"
+	soleil.shadow_bias = 0.037
+	soleil.shadow_normal_bias = 1.35
+	soleil.directional_shadow_split_1 = 0.08
+	soleil.directional_shadow_split_2 = 0.23
+	soleil.directional_shadow_split_3 = 0.52
+	soleil.directional_shadow_blend_splits = true
+	soleil.shadow_opacity = 0.85
+	add_child(soleil)
+	_hauteurs()
+	_fontaine(profil)
+
+func regler(o: Dictionary) -> void:
+	var soir: float = o.soir
+	var dir := Vector3(-0.49,0.8,0.61).normalized().lerp(Vector3(-0.85,0.245,-0.41).normalized(),soir).normalized()
+	soleil.look_at(soleil.global_position-dir)
+	soleil.light_color = Color("fff3db").lerp(Color("ffb563"),soir)
+	soleil.light_energy = lerpf(1.03,1.14,soir)
+	soleil.shadow_enabled = o.ombres != 0
+	soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if o.ombres < 3 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	soleil.directional_shadow_max_distance = [0.0,42.0,72.0,123.0,184.0][o.ombres]
+	if o.ombres != ombre_actuelle:
+		ombre_actuelle = o.ombres
+		RenderingServer.directional_shadow_atlas_set_size([1024,2048,3072,4096,8192][o.ombres], true)
+	environnement.ambient_light_color = Color("b7d3ff").lerp(Color("bec3fc"),soir)
+	environnement.ambient_light_energy = lerpf(0.63,0.414,soir)
+	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)
+	environnement.fog_depth_end = float(o.horizon)
+	environnement.fog_sun_scatter = lerpf(.026,.096,soir)
+	ciel.set_shader_parameter("soleil", dir)
+	for m in [ciel,eau,lointain]:
+		m.set_shader_parameter("soir", soir)
+
+func _surface(nom: String, st: SurfaceTool, materiau: Material, p: Vector3) -> void:
+	var noeud := MeshInstance3D.new()
+	noeud.name = nom
+	noeud.mesh = st.commit()
+	noeud.material_override = materiau
+	noeud.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	noeud.position = p
+	add_child(noeud)
+
+func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, ton: Color) -> void:
+	st.set_color(ton)
+	for v in [a,b,c,a,c,d]:
+		st.add_vertex(v)
+
+func _hauteurs() -> void:
+	# Signe graphique du ciel des plaines. Aucun point d'intérêt jouable à cet endroit.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5098
+	for i in range(13):
+		var angle := i*TAU/13 + rng.randf_range(-.127,.128)
+		var distance := rng.randf_range(930.0,1696.0)
+		var rayon := rng.randf_range(91.0,216.0)
+		var p := Vector3(sin(angle)*distance, distance*rng.randf_range(.153,.279), -cos(angle)*distance)
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var niveaux := [Vector2(1,0),Vector2(.986,-.043),Vector2(.59,-.106),Vector2(.329,-.17),
+						Vector2(.182,-.27),Vector2(.103,-.381),Vector2(.054,-.52),Vector2(.004,-.793)]
+		for j in range(44):
+			var u := Vector3(cos(j*TAU/44),0,sin(j*TAU/44))
+			var v := Vector3(cos((j+1)*TAU/44),0,sin((j+1)*TAU/44))
+			var lumiere := .82+.21*u.x
+			_quad(st,Vector3.ZERO,u*rayon,v*rayon,Vector3.ZERO,Color(.165,.318,.146))
+			for k in range(niveaux.size()-1):
+				var t: Vector2 = niveaux[k]
+				var q: Vector2 = niveaux[k+1]
+				var a := (u*t.x+Vector3.UP*t.y)*rayon
+				var b := (v*t.x+Vector3.UP*t.y)*rayon
+				var c := (v*q.x+Vector3.UP*q.y)*rayon
+				var d := (u*q.x+Vector3.UP*q.y)*rayon
+				var ton := Color(.057,.133,.195).lerp(Color(.138,.338,.37), float(k)/6.0)
+				if k == 0:
+					ton = Color(.198,.307,.223)
+				_quad(st,a,b,c,d,ton*lumiere)
+		for j in range(112):
+			var a := rng.randf_range(0, TAU)
+			var r := sqrt(rng.randf())*.95
+			var centre := Vector3(cos(a),0,sin(a))*r*rayon
+			var haut := (0.046 + pow(rng.randf(),4.0)*.229)*(1.0-.65*r)*rayon
+			var taille := rng.randf_range(.014,.047)*rayon
+			for k in range(5):
+				var u := Vector3(cos(k*TAU/5.0),0,sin(k*TAU/5.0))*taille
+				var v := u.rotated(Vector3.UP,TAU/5.0)
+				var h := Vector3.UP*haut
+				var ton := Color(.135,.249,.192) if j%5 else Color(.418,.436,.317)
+				_quad(st,centre+u,centre+v,centre+v*.49+h,centre+u*.49+h,ton*(.68+.21*k))
+		_surface("Balcon_celeste_%02d"%i,st,lointain,p)
+
+func _fontaine(profil: Dictionary) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_normal(Vector3.UP)
+	for i in range(48):
+		var a := Vector3(cos(i*TAU/48),0,sin(i*TAU/48))
+		var b := Vector3(cos((i+1)*TAU/48),0,sin((i+1)*TAU/48))
+		for g: Vector2 in [Vector2(2.536,.657),Vector2(.972,1.933)]:
+			var p := Vector3.UP*g.y
+			_quad(st,p,p+a*g.x,p+b*g.x,p,Color.WHITE)
+	for i in range(8):
+		var u := Vector3(cos(i*TAU/8),0,sin(i*TAU/8))
+		var v := u.cross(Vector3.UP)
+		for j in range(10):
+			var t := j*.1
+			var q := (j+1)*.1
+			var a := u*(1.16+.495*t)+Vector3.UP*(1.898+.085*t-1.339*t*t)
+			var b := u*(1.16+.495*q)+Vector3.UP*(1.898+.085*q-1.339*q*q)
+			for k in range(6):
+				var c := (v*cos(k*TAU/6)+u*sin(k*TAU/6))*.04
+				var d := (v*cos((k+1)*TAU/6)+u*sin((k+1)*TAU/6))*.04
+				_quad(st,a+c,a+d,b+d,b+c,Color.WHITE)
+	_surface("Eau",st,eau,Vector3(profil.eau[0],profil.sol,profil.eau[1]))

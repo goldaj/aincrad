@@ -1,0 +1,277 @@
+extends Node
+
+## Exerce les commandes du jeu sans capturer le pointeur ni envoyer d'entrée au bureau.
+var jeu: Node3D
+var dossier := ""
+var echecs := []
+var mesures := {}
+var args: PackedStringArray
+var rendu := true
+var numero := 0
+
+func verifier(app: Node3D, arguments: PackedStringArray) -> void:
+	jeu = app
+	args = arguments
+	dossier = "user://controle/"+jeu.journal.id+"/"
+	rendu = DisplayServer.get_name()!="headless"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
+	print("CONTROLE ",ProjectSettings.globalize_path(dossier))
+	jeu.commande_test = Vector3.ZERO
+	await _images(6)
+	_ok(jeu.village.statistiques.maisons==10,"dix_batiments")
+	_ok(jeu.village.statistiques.modeles==11,"modeles_blender")
+	_ok(jeu.village.statistiques.troncs>=1000,"troncs")
+	if "--vr" in args and not jeu.vr:
+		_ok(not jeu.alerte_xr.is_empty() and jeu.attente,"repli_ecran_vr")
+	if "--stereo" in args:
+		_ok(jeu.vr and jeu.stereo_test,"simulateur_stereo")
+	if jeu.vr:
+		_ok(jeu.immersion!=null and get_viewport().use_xr,"vue_xr")
+		await _images(12)
+		if jeu.stereo_test:
+			await _stereo()
+	else:
+		await _menus()
+		await _commandes()
+		if "--court" not in args:
+			await _parcours()
+			await _simulation()
+	if rendu and "--court" not in args and not jeu.vr:
+		await _album()
+	_fin()
+
+func _images(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _ok(verifie: bool, nom: String) -> void:
+	numero += 1
+	mesures[nom] = verifie
+	if not verifie:
+		echecs.append(nom)
+		print("ECHEC ",nom)
+	jeu.journal.ecrire("controle",{"nom":nom,"ok":verifie})
+
+func _photo(nom: String) -> void:
+	if not rendu:
+		return
+	await _images(3)
+	await RenderingServer.frame_post_draw
+	var im := get_viewport().get_texture().get_image()
+	var code := im.save_png(dossier+nom+".png")
+	_ok(code==OK and im.get_width()>=640,"capture_"+nom)
+	jeu.journal.ecrire("illustration",{"nom":nom,"vue":jeu._etat()})
+
+func _touche(c: Key) -> void:
+	var e := InputEventKey.new()
+	e.pressed = true
+	e.physical_keycode = c
+	e.keycode = c
+	jeu.commande_forcee = true
+	jeu._input(e)
+	jeu.commande_forcee = false
+
+func _menus() -> void:
+	_ok(jeu.attente,"entree_menu")
+	await _photo("accueil")
+	jeu._action("options")
+	for i in 4:
+		jeu.interface._onglet(i)
+		await _images(2)
+		_ok(jeu.interface.onglet==i,"onglet_%d"%i)
+		if i==0 or "--court" not in args: await _photo("reglages_%d"%i)
+	jeu._action("retour")
+	_touche(KEY_M)
+	await _photo("plan")
+	_touche(KEY_ESCAPE)
+	jeu._action("jouer")
+	await _images(10)
+	_ok(not jeu.attente and jeu.joueur.camera.current,"entree_marche")
+	await _photo("place")
+
+func _commandes() -> void:
+	var j: CharacterBody3D = jeu.joueur
+	var p := j.position
+	jeu.commande_test = Vector3.FORWARD
+	await _images(15)
+	jeu.commande_test = Vector3.ZERO
+	await _images(7)
+	_ok(p.distance_to(j.position)>.23,"mouvement")
+	_touche(KEY_SPACE)
+	await _images(4)
+	_ok(j.position.y > p.y+.09,"saut")
+	await _images(23)
+	_ok(absf(j.position.y-2.1)<.05,"atterrissage")
+	_touche(KEY_F)
+	_ok(j.libre and j.mobile.current,"camera_libre")
+	var sol := j.position
+	jeu.commande_test = Vector3.UP
+	await _images(11)
+	jeu.commande_test = Vector3.ZERO
+	_ok(j.mobile.global_position.y>sol.y+2.03,"elevation")
+	_touche(KEY_F)
+	_ok(not j.libre and j.position.distance_to(sol)<.032,"retour_marche")
+	_touche(KEY_R)
+	_touche(KEY_F3)
+	await _images(10)
+	await _photo("diagnostic")
+	_touche(KEY_F3)
+	_touche(KEY_ESCAPE)
+	_ok(jeu.attente,"pause")
+	_touche(KEY_ESCAPE)
+	_ok(not jeu.attente,"reprise")
+	jeu.interface.hud.temps = 0.
+	jeu.interface.hud.depuis = 0.
+
+func _parcours() -> void:
+	var j: CharacterBody3D = jeu.joueur
+	var espace := get_viewport().world_3d.direct_space_state
+	for i in j.POINTS.size():
+		j.repartir(i)
+		_ok(j.accessible(j.position),"point_%d"%i)
+	var erreur := .0
+	for x in range(-225,229,37):
+		for z in range(-187,192,42):
+			var p := Vector3(x+.274,0.,z+.589)
+			var requete := PhysicsRayQueryParameters3D.create(p+Vector3.UP*18,p+Vector3.DOWN*18,1)
+			var touche := espace.intersect_ray(requete)
+			if touche.is_empty(): erreur = 999.
+			else: erreur = maxf(erreur,absf(touche.position.y-jeu.village.altitude(p)))
+	mesures["ecart_sol_m"] = erreur
+	_ok(erreur<=.002,"relief_physique")
+	j.position = Vector3(-.69,2.14,-1.)
+	j.velocity = Vector3.ZERO
+	jeu.commande_test = Vector3.FORWARD
+	j.cap = 0.
+	await _images(83)
+	jeu.commande_test = Vector3.ZERO
+	_ok(j.position.y>2.495 and j.position.z>-7.61 and j.position.z<-7.32,"marches_et_porte")
+	j.repartir(0)
+	j.position = Vector3(-8.,2.14,13.)
+	j.cap = 0.
+	jeu.commande_test = Vector3.FORWARD
+	await _images(49)
+	jeu.commande_test = Vector3.ZERO
+	_ok(j.position.z>=10.10 and j.position.z<10.35,"blocage_bassin")
+	j.position = Vector3(0.,jeu.village.altitude(Vector3(0,0,299))+.041,299.)
+	j.velocity = Vector3.ZERO
+	jeu.commande_test = Vector3.BACK
+	await _images(21)
+	jeu.commande_test = Vector3.ZERO
+	_ok(j.position.z>299.9 and j.position.z<=300.01,"limite_marche")
+	_touche(KEY_F)
+	j.mobile.global_position = Vector3(444.,28.,14.)
+	_touche(KEY_G)
+	await _images(2)
+	_ok(j.libre,"hors_zone_libre")
+	j.mobile.global_position = Vector3(-1.,8.,12.)
+	_touche(KEY_G)
+	await _images(4)
+	_ok(not j.libre and absf(j.position.y-2.1)<.05,"pose_valide")
+	j.repartir(0)
+
+func _simulation() -> void:
+	var j: CharacterBody3D = jeu.joueur
+	var xr = jeu.Immersion.new()
+	jeu.add_child(xr)
+	jeu.attente = true
+	xr.creer(j,jeu.profil.donnees,null,true)
+	await _images(2)
+	xr.physique(1./90.)
+	var tete: Vector3 = xr.casque.global_position
+	xr.tourner(PI/6.)
+	_ok(tete.distance_to(xr.casque.global_position)<.001,"pivot_sous_casque")
+	xr.casque.position += Vector3(.121,0.,-.32)
+	tete = xr.casque.global_position
+	xr.suivre()
+	_ok(tete.distance_to(xr.casque.global_position)<.002,"suivi_physique")
+	xr.valable = xr.trajectoire(xr.casque.global_position-Vector3.UP*.343,Vector3.FORWARD)
+	xr._dessiner()
+	var atterrissage: Vector3 = xr.destination
+	_ok(xr.transporter() and atterrissage.distance_to(j.position)<.03,"teleportation_sol")
+	_ok(not xr.trajectoire(Vector3(-.7,3.54,-4.71),Vector3.FORWARD),"teleportation_mur_refusee")
+	_ok(not xr.trajectoire(Vector3(-8.,3.84,11.86),Vector3(0,-.8,-1).normalized()),"teleportation_bassin_refusee")
+	xr.menu(true)
+	xr._naviguer(Vector2.ZERO)
+	xr._naviguer(Vector2(0.,-1.))
+	_ok(xr.choix==1,"navigation_menu_3d")
+	xr.menu(false)
+	xr.origine.queue_free()
+	xr.queue_free()
+	j.repartir(0)
+	jeu.attente = false
+	await _images(3)
+
+func _album() -> void:
+	jeu.interface.hide()
+	var j: CharacterBody3D = jeu.joueur
+	for i in [0,1,2,3,4,5,6,7,8]:
+		j.repartir(i)
+		await _images(4)
+		await _photo("lieu_%d"%i)
+	j.repartir(0)
+	j.basculer()
+	j.mobile.global_position = Vector3(8.7,16.3,22.17)
+	j.mobile.look_at(Vector3(-3.,4.7,-8))
+	await _photo("vol")
+	_touche(KEY_F6)
+	await _photo("coucher")
+	j.basculer()
+	_touche(KEY_F6)
+	jeu.interface.show()
+
+func _fin() -> void:
+	var rapport := {"total":numero,"echecs":echecs,"mesures":mesures,"rendu":rendu}
+	var f := FileAccess.open(dossier+"resultat.json",FileAccess.WRITE)
+	f.store_string(JSON.stringify(rapport,"\t"))
+	f.close()
+	jeu.journal.ecrire("rapport",rapport,true)
+	print("BILAN ",numero," contrôles, ",echecs.size()," écarts.")
+	jeu._fermer(0 if echecs.is_empty() else 9)
+
+var stereo_fini := false
+var stereos := {}
+
+func _stereo() -> void:
+	_ok(jeu.xr.get_view_count()==2,"deux_vues")
+	_ok(absf(jeu.immersion.origine.world_scale-1.0)<.0001,"un_metre")
+	await _images(10)
+	jeu.immersion.menu(true)
+	await _images(6)
+	await RenderingServer.frame_post_draw
+	var texture := get_viewport().get_texture().get_rid()
+	RenderingServer.call_on_render_thread(_lire_yeux.bind(texture,dossier))
+	for i in 120:
+		await _images(1)
+		if stereo_fini: break
+	_ok(stereo_fini and stereos.get("couches")==2,"stereo_recue")
+	_ok(stereos.get("differentes",false),"parallaxe")
+	_ok(stereos.get("sorties",0)==2,"enregistrement_yeux")
+	mesures["rendu_stereo"] = stereos
+	jeu.immersion.menu(false)
+	await _images(3)
+
+func _lire_yeux(texture: RID, nom: String) -> void:
+	var rd := RenderingServer.get_rendering_device()
+	var tex := RenderingServer.texture_get_rd_texture(texture,false)
+	var r := {"couches":0,"sorties":0}
+	if rd and tex.is_valid():
+		var fmt := rd.texture_get_format(tex)
+		r.couches = fmt.array_layers
+		r.largeur = fmt.width
+		r.hauteur = fmt.height
+		var precedente := PackedByteArray()
+		for i in fmt.array_layers:
+			var pixels := rd.texture_get_data(tex,i)
+			if pixels.size()==fmt.width*fmt.height*4:
+				if i>0: r.differentes = pixels!=precedente
+				precedente = pixels
+				var img := Image.create_from_data(fmt.width,fmt.height,false,Image.FORMAT_RGBA8,pixels)
+				img.convert(Image.FORMAT_RGB8)
+				if img.save_png(nom+"oeil_%d.png"%i)==OK:
+					r.sorties += 1
+	_stereo_recu.call_deferred(r)
+
+func _stereo_recu(resultat: Dictionary) -> void:
+	stereos = resultat
+	stereo_fini = true
