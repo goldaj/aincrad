@@ -113,3 +113,7 @@ Dans le tome 2, l’observation des cimes précède celle des montants du bord. 
 ### Mesures réservées à une autre rédaction
 
 Les [récits Web en traduction](sources/version-web.md) proposent pour la ville de départ un ordre de grandeur voisin de 30 % du premier plateau et un diamètre de près de 4 km pour le 74ᵉ. Ces propositions ne sont pas retenues pour calculer la décroissance des plateaux. Les [20 % du roman principal](divergences.md#d67) restent provisoires. La position de la ville au sud est confirmée en japonais.
+
+### Trois emprises de 10 km
+
+Une mesure de la base, un cercle de lumière dans une légende et un secteur de Tokyo dans la projection d’*Ordinal Scale* ont le même ordre de grandeur. Leur centre ne se transpose pas d’un document à l’autre. Voir [le passage du livret, les souterrains et les trois diamètres](sources/genese.md).

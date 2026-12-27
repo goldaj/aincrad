@@ -87,3 +87,7 @@ Le [portail officiel](https://sao-game.jp/special_index.php?ms_id=193) donne acc
 Les deux mentions dans la [partie 10](https://sao-game.jp/special_index.php?ms_id=193&html=scenario10.html) appartiennent à la désignation d’une école d’escrime. Les niveaux moyen et supérieur cités dans le passage sont ceux du bâtiment. Ce contrôle évite de placer la cathédrale dans un donjon de l’ancien château. Une [annonce de la période Alicization Blading](https://dengekionline.com/articles/15300/) qui mentionne l’arc d’Aincrad renseigne pour sa part une apparition, sans fournir de carte.
 
 **Limites de la recherche** — Ces contrôles ne couvrent pas tous les événements temporaires, dialogues, extensions, éditions régionales ni variantes retirées. Les rééditions, présentations et écrans servent à distinguer les mondes. Une occurrence ultérieure accompagnée d’un véritable environnement identifiable resterait à documenter séparément.
+
+## Production des cartes et partage de documentation
+
+Les [trois volets de l’entretien des dix ans](genese.md#comment-les-équipes-adaptent-le-paysage) documentent la liberté des équipes sur les cartes, les informations de décor apparues plus tard avec les films de Progressive et le décalage d’un modèle entre deux supports. La correspondance visuelle n’implique pas l’identité des itinéraires d’un jeu et du roman.

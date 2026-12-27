@@ -68,3 +68,11 @@ Le niveau de contraste est très variable dans la [galerie japonaise](https://eo
 Deux autres vues sont classées séparément comme donjons. La grotte aux concrétions est humide, ponctuée de feuillage et traversée de lumière froide. À l’inverse, dans la grande salle du temple, les sources chaudes sont à la base des parois. Les visuels du contenu additionnel distinguent un sol roux couvert de feuilles sous de hauts fûts et un sous-bois de fleurs bleues. Ils ne datent ni ne situent les forêts de l’Aincrad littéraire.
 
 Pour la cohérence future des couleurs, le [vocabulaire de la série 2012](../visuel/langage.md) et les [mesures des plans](../visuel/nuancier.md) demeurent la référence demandée.
+
+## Les deux forêts de l’extension
+
+La [présentation du contenu additionnel](https://eoa.sao-game.jp/products/dlc.php) situe le récit de *創世の巫女* sur les deux premiers plateaux. Son dessin de légende stylise les branches et un grand houppier en arcs superposés. L’image 02 du jeu montre des vestiges aux arches en pointe et une chaussée envahie de feuilles bleues.
+
+Les libellés de la [galerie WORLD](https://eoa.sao-game.jp/world/) distinguent la forêt blanche au sol roux et aux hauts fûts pâles de la forêt noire aux herbes bleues et aux petites surfaces d’eau. Les deux images sont groupées à part. La première n’est donc pas automatiquement une vue du 1ᵉʳ, ni la seconde une vue du 2ᵉ. [D253](../divergences.md#d253).
+
+Les inscriptions K020, K039 et K054 évoquent les deux arbres et la séparation de la terre. K173 parle du sanctuaire. Voir [le contrôle des termes et des lieux de lecture](genese.md).

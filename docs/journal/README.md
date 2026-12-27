@@ -228,3 +228,6 @@ Séquence propre à la carte, menée pendant le dépouillement ci-dessus. L’he
 
 - **Assistant** — Après la publication de 0f7a6a9, relevé de 81 entrées accessibles du récit Web traduit, avec lecture ciblée et contrôles sur SAO 1, SAO 2 et les retours des romans suivants. Conservation des corrections de traduction et des changements de monde. Le récit Web reste hors notes.
 - **Assistant** — Le japonais du tome 1 situe la ville au sud du premier plateau. Le chiffre de 30 % et le nord du récit Web restent en variante. Les 20 % du roman principal attendent la phrase japonaise. Village de la montagne au 55ᵉ et vallée au 46ᵉ selon le japonais du tome 2. Les sorties de Floria divergent. Le talus du 74ᵉ est coté à environ 3 m en traduction. Les 80 m d’escalade ne donnent pas la hauteur des arbres.
+
+- **Assistant** — Après la publication de 740b0ff, lecture de l’aperçu officiel du livret de la huitième semaine d’Ordinal Scale et rapprochement avec les textes de conception traduits. Le centre de la ville, le centre du plateau et le centre de la projection sur Tokyo restent distincts. Aucune galerie ajoutée.
+- **Assistant** — Entretien de trois volets en japonais et contrôle des documents d’Echoes. Les deux forêts du contenu additionnel restent dans le groupe 1–2. Aucune réattribution d’un lieu à partir du réemploi d’un modèle dans le film.

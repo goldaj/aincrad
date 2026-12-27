@@ -246,6 +246,12 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D245 · Les références au 18ᵉ impliquent-elles un deuxième chalet ?](#d245) | 18, 22 | Correction signalée par le traducteur |
 | [D246 · Les îles de la version Web établissent-elles l’emplacement de la tour ?](#d246) | 61 | Confusion possible entre deux châteaux |
 | [D247 · Quelle porte de Floria précède la marche vers la colline ?](#d247) | 47 | Inversion répétée ou différence de version à établir |
+| [D248 · Deux lieux sous le centre du même espace ?](#d248) | 1 | Différence d’origine et d’échelle |
+| [D249 · L’origine légendaire donne-t-elle plus de cent plateaux ?](#d249) | 1, 100 | Décompte et passage du mythe au lieu |
+| [D250 · Le sanctuaire, la stèle et la chapelle de la clé occupent-ils le même endroit ?](#d250) | 1, 2, 4, 8 | Noms voisins et récits emboîtés |
+| [D251 · La carte de Tokyo permet-elle de centrer le palais au-dessus de la place du départ ?](#d251) | 1, 100 | Donnée directe de production japonaise |
+| [D252 · Un modèle partagé déplace-t-il un décor de jeu vers le numéro du film ?](#d252) | 91, 92 | Réemploi précisé par le producteur |
+| [D253 · La numérotation des deux nouvelles forêts se lit-elle dans l’ordre des images ?](#d253) | 1, 2 | Attribution spatiale non résolue |
 
 ## D01
 
@@ -4528,6 +4534,114 @@ Le chinois traditionnel de SAO 2 donne la porte sud puis une marche au sud. Les 
 **Incidence sur la carte**
 
 La colline est au sud, D19. Une sortie sud est une lecture plausible et cohérente, à contrôler sur le texte japonais de la porte et de la marche. Ne pas retourner comme un bloc toute la carte de Floria, notamment la forêt.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D248
+
+### Deux lieux sous le centre du même espace ?
+
+**Différence d’origine et d’échelle** · [1ᵉʳ](../etages/001.md)
+
+SAO 2 en japonais situe le grand souterrain sous la partie centrale de la Cité du Départ et l’entrée sous le palais de Fer Noir. Le japonais du tome 1 place la ville à l’extrémité sud du plateau.<br>
+[SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [SAO 1 JP · 2.1](sources/dengeki.md#ex2) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
+
+La traduction du dossier attribué au livret de la semaine 8 d’Ordinal Scale place un sanctuaire scellé dans le sous-sol de la région centrale du premier plateau. Une reprise anglaise donne aussi le centre du plateau. Les pages japonaises offertes en aperçu ne contiennent pas ce passage.<br>
+[Ordinal Scale · genèse traduite](https://sao-movie.net/sp/theater/novelty.html) · [Genèse · autre témoin](https://www.reddit.com/r/swordartonline/comments/1vjx15s/discussion_about_progressive_and_unital_ring_and/) · [Ordinal Scale · livret de la semaine 8](https://sao-movie.net/sp/theater/novelty.html) · [Ordinal Scale · table ronde japonaise](https://sao-movie.net/sp/theater/ura/)
+
+**Incidence sur la carte**
+
+Distinguer centre urbain et centre du disque. Ne pas ajouter de tunnel entre le palais et le sanctuaire, ni entre le sanctuaire et la grotte d’Horunka. Le terme central ne suffit pas à centrer un point au mètre. D140.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D249
+
+### L’origine légendaire donne-t-elle plus de cent plateaux ?
+
+**Décompte et passage du mythe au lieu** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+Le japonais du roman distingue le premier plateau et les 99 au-dessus. La traduction chinoise de la légende mentionne plus d’une centaine de disques et un cercle de lumière de 10 km autour d’une plaine.<br>
+[SAO 1 JP · 3.3](sources/dengeki.md#ex33) · [SAO 1 JP · prologue](sources/dengeki.md#ex1) · [Ordinal Scale · genèse traduite](https://sao-movie.net/sp/theater/novelty.html)
+
+Une reprise en anglais présente cent disques. Un texte du jeu Echoes parle d’anneaux atteignant le nombre de cent et donne un cercle de 10 km au-dessus de la plaine.<br>
+[Genèse · autre témoin](https://www.reddit.com/r/swordartonline/comments/1vjx15s/discussion_about_progressive_and_unital_ring_and/) · [Echoes · Mont du labyrinthe · K054](https://eoa.saogamefans.com/ja/entries/worldview-1128)
+
+**Incidence sur la carte**
+
+Conserver 100 identifiants. Une légende sur des disques n’établit ni un 101ᵉ plateau ni le diamètre de chacun. Le diamètre de base et le décompte viennent séparément du roman. D66 et D172.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D250
+
+### Le sanctuaire, la stèle et la chapelle de la clé occupent-ils le même endroit ?
+
+**Noms voisins et récits emboîtés** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md) · [4ᵉ](../etages/004.md) · [8ᵉ](../etages/008.md)
+
+Sur la planche japonaise du 8ᵉ, 秘鍵の祠 est à l’est du château. Dans Progressive 3, la traduction du récit entendu à Yofel évoque six clés et la porte d’un sanctuaire, sans en donner l’emplacement dans ce passage.<br>
+[Progressive 10 · 8ᵉ étage JP](https://booklive.jp/product/index/title_id/382778/vol_no/010) · [Kashiwa · Progressive 10](https://www.kashiwa1969.online/novel-sao-p-10-review/) · [Progressive 3 · sanctuaire](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [Progressive 3 · lecture de Kashiwa](https://www.kashiwa1969.online/novel-sao-p-3-review/)
+
+La traduction de la légende parle d’un édifice caché sous la partie centrale du premier plateau. L’inscription K173 du deuxième plateau du jeu Echoes distingue les clés, six portes et la pierre du 聖堂.<br>
+[Ordinal Scale · genèse traduite](https://sao-movie.net/sp/theater/novelty.html) · [Genèse · autre témoin](https://www.reddit.com/r/swordartonline/comments/1vjx15s/discussion_about_progressive_and_unital_ring_and/) · [Echoes · Vallée de Lubas et forêt de l’extrémité ouest · K173](https://eoa.saogamefans.com/ja/entries/worldview-2024) · [Echoes · Kamigame · lieux](https://kamigame.jp/sao-eoa/page/429514389213682031.html)
+
+**Incidence sur la carte**
+
+Le 4ᵉ est le lieu de l’explication et le 2ᵉ celui d’une inscription du jeu. Lieux décrits et lieux de lecture sont différents. Ne pas donner six portes au petit sanctuaire de la planche ni le déclarer accessible depuis le 1ᵉʳ. D101 et D248.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D251
+
+### La carte de Tokyo permet-elle de centrer le palais au-dessus de la place du départ ?
+
+**Donnée directe de production japonaise** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
+
+Dans la table ronde japonaise d’Ordinal Scale, Itō situe une zone de 10 km de diamètre autour d’Akasaka. Kawahara précise que dans cette reconstitution le palais du sommet se superpose au site du siège d’Argus. La vignette montre une carte de Tokyo.<br>
+[Ordinal Scale · table ronde japonaise](https://sao-movie.net/sp/theater/ura/) · [Ordinal Scale · livret de la semaine 8](https://sao-movie.net/sp/theater/novelty.html)
+
+Le roman indique le diamètre du disque inférieur et place la Cité à sa pointe sud. Les images du sommet fournissent une silhouette. Aucune de ces données ne raccorde les rues à la carte du film.<br>
+[SAO 1 JP · prologue](sources/dengeki.md#ex1) · [SAO 1 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/001) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14)
+
+**Incidence sur la carte**
+
+Conserver la superposition comme choix de mise en scène dans la projection sur Tokyo. Ne pas utiliser les points rouges de la carte comme positions relatives de villages, de portes ou de tours du premier SAO.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D252
+
+### Un modèle partagé déplace-t-il un décor de jeu vers le numéro du film ?
+
+**Réemploi précisé par le producteur** · [91ᵉ](../etages/091.md) · [92ᵉ](../etages/092.md)
+
+Le producteur explique le réemploi au 91ᵉ du film d’un modèle lié au 92ᵉ d’Infinity Moment. Il décrit séparément les libertés de l’équipe pour les cartes et le partage de documentation avec l’animation.<br>
+[Futami · cartes et animation](https://dengekionline.com/articles/153210/)
+
+Dans la version PSP, le 91ᵉ comporte une flèche avec transfert. Le 92ᵉ possède un itinéraire en spirale et des voies à plusieurs hauteurs. Le guide de cette version n’attribue pas la spirale au 91ᵉ.<br>
+[IM · 91ᵉ](https://saokouryaku.com/kouryaku/91sou.html) · [IM · 92ᵉ](https://saokouryaku.com/kouryaku/92sou.html) · [IM · rôle du 76ᵉ](https://dengekionline.com/elem/000/001/112/1112136/)
+
+**Incidence sur la carte**
+
+Ne pas translater les numéros de carte à partir du réemploi d’un modèle. Garder les deux décors dans la colonne du jeu. Le cas ne démontre ni un décalage linguistique ni une règle générale pour le film.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D253
+
+### La numérotation des deux nouvelles forêts se lit-elle dans l’ordre des images ?
+
+**Attribution spatiale non résolue** · [1ᵉʳ](../etages/001.md) · [2ᵉ](../etages/002.md)
+
+La page du contenu additionnel nomme les forêts blanche et noire dans cet ordre. Elle annonce un récit sur les deux premiers plateaux et des recherches dans les zones existantes.<br>
+[Echoes · Création et forêts](https://eoa.sao-game.jp/products/dlc.php)
+
+La galerie WORLD distingue les vues de l’extension de celles des deux premiers étages. Les sous-bois roux et bleus sont nommés. La légende de la capture ne fournit pas un numéro pour chaque forêt.<br>
+[Echoes · monde](https://eoa.sao-game.jp/world/)
+
+**Incidence sur la carte**
+
+Laisser les deux secteurs dans un dossier commun du jeu. L’ordre des noms et des images ne suffit pas à attribuer un étage et ne confirme pas une correspondance avec les arbres de la légende.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
