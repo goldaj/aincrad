@@ -1,6 +1,6 @@
 # Integral Factor · 35 annonces vues de près
 
-[Catalogue](README.md) · [Campagne et itinéraires](jeux.md) · [Différences](../divergences.md#d142) · [Atlas](../../README.md)
+[Catalogue](README.md) · [Campagne et itinéraires](jeux.md) · [Différences](../divergences.md#d142) · [Plans et liaisons](integral-factor-plans.md) · [Atlas](../../README.md)
 
 Les visuels de Bandai Namco concernent le jeu *Integral Factor*. Le numéro renvoie au plateau mis en avant dans l’annonce. Une capture dans une annonce peut représenter un tout autre endroit. Les 35 annonces ont été retenues pour les détails lisibles sur leurs images. La campagne et les zones documentées uniquement par leur nom restent dans le [tableau des jeux](jeux.md).
 

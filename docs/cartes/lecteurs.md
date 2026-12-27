@@ -42,6 +42,8 @@ Les propositions à partir de F069 comprennent aussi des **fictions de lecteurs*
 
 Pour chaque choix, vérifier ce qu’on pourrait garder isolément. Au 37ᵉ, des maisons en terre peu visibles de loin sont une propriété du décor imaginé. Le nom de la ville, le réseau de rues, son emplacement et le choix d’un désert sont quatre décisions indépendantes. La fiche du 37ᵉ ne les adopte pas. Au 47ᵉ, la variété des fleurs peut donner une idée de palette sans imposer l’archipel du lecteur. [D214](../divergences.md#d214)
 
+Le [relevé de 64 plans d’Integral Factor](../sources/integral-factor-plans.md) conserve les hypothèses des joueurs sur les trajets dans ce jeu. Les 197 liaisons restent en dehors des propositions pour la géographie du roman.
+
 ## Étage 001
 
 **[Fiche et passages de référence](../../etages/001.md)** · De la Cité du Départ à Tolbana · connaissance du SAO initial 90 %

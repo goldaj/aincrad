@@ -221,6 +221,16 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D220 · Un plan en quatre secteurs appartient-il à la Cité du Départ du premier SAO ?](#d220) | 1 | Même nom dans un jeu construit autrement |
 | [D221 · Que numérote la carte nommée « Aincrad inachevé » ?](#d221) | 1, 2, 3 | Secteurs d’une autre version du monde |
 | [D222 · Une allusion au 76ᵉ dans Millennium Twilight donne-t-elle un deuxième plan ?](#d222) | 76 | Renvoi à un autre titre |
+| [D223 · De quelle rue part-on vers le labyrinthe du jeu ?](#d223) | 65 | Raccord estimé et relevé de terrain |
+| [D224 · Depuis quelle prairie atteint-on le labyrinthe dans Integral Factor ?](#d224) | 1 | Secteurs proches et noms répétés |
+| [D225 · Quels autres départs vers le labyrinthe du jeu restent en désaccord ?](#d225) | 16, 17, 19, 23, 24, 31, 44, 47, 50, 51, 61, 70, 75, 79, 81, 83, 85, 89, 91 | Dix-neuf rapprochements par secteur |
+| [D226 · Une zone événementielle complète-t-elle les donjons annexes ?](#d226) | 7, 9, 10 | Éléments absents du plan de la communauté |
+| [D227 · Où commencent les ruines de Sasuroto ?](#d227) | 69 | Doublon de légende |
+| [D228 · Le guide décrit-il deux lacs et deux chemins en forêt ?](#d228) | 22 | États du secteur de pêche |
+| [D229 · Le numéro dans une adresse web correspond-il à l’étage ?](#d229) | 33, 94 | Identifiant de carte et légende |
+| [D230 · Les deux disques de la carte du 75ᵉ sont-ils le même lieu ?](#d230) | 75 | Arène de ville et pièce terminale du jeu |
+| [D231 · Les cartes donnent-elles le chemin du jardin au palais ?](#d231) | 100 | Deux emprises, une transition incertaine |
+| [D232 · Pourquoi deux demi-disques identiques dans le relevé d’Algade ?](#d232) | 50 | Deux entrées terminales du guide de jeu |
 
 ## D01
 
@@ -4053,6 +4063,186 @@ Les cartes qui permettent la comparaison appartiennent à Infinity Moment et à 
 **Incidence sur la carte**
 
 Conserver la référence au numéro avec le nom du premier jeu. La réapparition d’un lieu dans une biographie ne prouve pas sa réutilisation comme terrain parcourable.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D223
+
+### De quelle rue part-on vers le labyrinthe du jeu ?
+
+**Raccord estimé et relevé de terrain** · [65ᵉ](../etages/065.md)
+
+SAOIFun indique la communication entre la rue sud et la rue nord. Le trait vers la zone labyrinthique part de la rue sud et porte la mention de raccord estimé. La présentation de campagne situe l’arrivée du second chapitre au sud.<br>
+[SAOIFun · 65ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/65) · [Annonce Steam · 65](https://store.steampowered.com/news/app/2371630/view/1833968530884950) · [Notice IF anglaise reprise · 65](https://saoif.nayu.fun/news/5226)
+
+Le billet de やかん place le donjon annexe et le labyrinthe sur la rue nord en ruine. Il indique que le donjon annexe reprend la même carte que cette rue.<br>
+[やかん · IF, 65ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979851422.html) · [IF · 65ᵉ, marché couvert et salle de bois](https://saoif.nayu.fun/news/5226)
+
+**Incidence sur la carte**
+
+Pour la variante du jeu, le témoignage explicite privilégie le nord. L’arrivée au sud est compatible avec cette lecture. Contrôler une sortie du jeu avant de figer la position. La question du château dans le roman relève de D25.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D224
+
+### Depuis quelle prairie atteint-on le labyrinthe dans Integral Factor ?
+
+**Secteurs proches et noms répétés** · [1ᵉʳ](../etages/001.md)
+
+Le plan distingue deux occurrences de 原始の草原. Il relie la première à deux prairies différentes et la deuxième au centre de Tolbana. L’accès à la tour part de la deuxième occurrence par un trait estimé.<br>
+[SAOIFun · 1ᵉʳ](https://saoif.nayu.fun/map/?lang=ja#floor/1) · [Guide IF · 1](https://mochiyuki39.com/saoif-floor1-kouryaku/)
+
+Le texte de terrain de やかん nomme la prairie 探求の草原 au nord-ouest de la première zone. Il indique explicitement que la prairie 競合の草原 ne donne pas cet accès.<br>
+[やかん · IF, 1ᵉʳ](https://ameblo.jp/ayakanryuuzi/entry-12867439872.html) · [やかん · IF, Cité du Départ](https://ameblo.jp/ayakanryuuzi/entry-12867432673.html)
+
+**Incidence sur la carte**
+
+Conserver comme piste du jeu la prairie nommée dans le billet. La première et la deuxième occurrence du plan ne prouvent pas qu’il y a deux lieux géographiques distincts. D150 explique une autre évolution des écrans de la ville.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D225
+
+### Quels autres départs vers le labyrinthe du jeu restent en désaccord ?
+
+**Dix-neuf rapprochements par secteur** · [16ᵉ](../etages/016.md) · [17ᵉ](../etages/017.md) · [19ᵉ](../etages/019.md) · [23ᵉ](../etages/023.md) · [24ᵉ](../etages/024.md) · [31ᵉ](../etages/031.md) · [44ᵉ](../etages/044.md) · [47ᵉ](../etages/047.md) · [50ᵉ](../etages/050.md) · [51ᵉ](../etages/051.md) · [61ᵉ](../etages/061.md) · [70ᵉ](../etages/070.md) · [75ᵉ](../etages/075.md) · [79ᵉ](../etages/079.md) · [81ᵉ](../etages/081.md) · [83ᵉ](../etages/083.md) · [85ᵉ](../etages/085.md) · [89ᵉ](../etages/089.md) · [91ᵉ](../etages/091.md)
+
+SAOIFun rattache notamment le labyrinthe au bois ancien du 17ᵉ, au jardin du 47ᵉ, au quartier arboré du 70ᵉ et au village du 81ᵉ. Chaque départ de cette série est classé comme estimation sur la carte.<br>
+[SAOIFun · 16ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/16) · [SAOIFun · 17ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/17) · [SAOIFun · 19ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/19) · [SAOIFun · 23ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/23) · [SAOIFun · 24ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/24) · [SAOIFun · 31ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/31) · [SAOIFun · 44ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/44) · [SAOIFun · 47ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/47) · [SAOIFun · 50ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/50) · [SAOIFun · 51ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/51) · [SAOIFun · 61ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/61) · [SAOIFun · 70ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/70) · [SAOIFun · 75ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/75) · [SAOIFun · 79ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/79) · [SAOIFun · 81ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/81) · [SAOIFun · 83ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/83) · [SAOIFun · 85ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/85) · [SAOIFun · 89ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/89) · [SAOIFun · 91ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/91)
+
+Les rubriques correspondantes du texte de やかん renvoient au bois volcanique, à la colline, à la forêt de mycélium et au bois millénaire. Le tableau des accès distingue chacun des dix-neuf cas par numéro et par secteur.<br>
+[やかん · IF, 16ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979847834.html) · [やかん · IF, 17ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12882746869.html) · [やかん · IF, 19ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12911201512.html) · [やかん · IF, 23ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12890739106.html) · [やかん · IF, 24ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12954310070.html) · [やかん · IF, 31ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12880976046.html) · [やかん · IF, 44ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12911596551.html) · [やかん · IF, 47ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12869480767.html) · [やかん · IF, 50ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12869701860.html) · [やかん · IF, 51ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12882618832.html) · [やかん · IF, 61ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12873244995.html) · [やかん · IF, 70ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979856377.html) · [やかん · IF, 75ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12874200310.html) · [やかん · IF, 79ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12881620493.html) · [やかん · IF, 81ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12874569724.html) · [やかん · IF, 83ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12881750534.html) · [やかん · IF, 85ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12875297900.html) · [やかん · IF, 89ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12954390124.html) · [やかん · IF, 91ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12877926270.html)
+
+**Incidence sur la carte**
+
+Comparer les deux entrées par étage dans le tableau des accès d’Integral Factor. Les billets sont les témoignages les plus explicites dans ces cas. Un point de transfert peut aussi coexister avec l’entrée d’une seconde zone. Aucune correspondance automatique avec la sortie du roman.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D226
+
+### Une zone événementielle complète-t-elle les donjons annexes ?
+
+**Éléments absents du plan de la communauté** · [7ᵉ](../etages/007.md) · [9ᵉ](../etages/009.md) · [10ᵉ](../etages/010.md)
+
+Sur ces trois feuilles, une zone d’événement a sa propre emprise et une liaison estimée. Les titres des secteurs consultés n’isolent ni le vieux dédale du 7ᵉ, ni la grotte sous la mer du 9ᵉ, ni la bambouseraie du 10ᵉ.<br>
+[SAOIFun · 7ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/7) · [SAOIFun · 9ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/9) · [SAOIFun · 10ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/10)
+
+Les trois billets de paysage distinguent ces terrains et les lieux de progression ordinaire. Le 7ᵉ comporte deux noms qui désignent des labyrinthes différents.<br>
+[やかん · IF, 7ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867644106.html) · [やかん · IF, 9ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867665321.html) · [やかん · IF, 10ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867688938.html)
+
+**Incidence sur la carte**
+
+Ne pas remplacer un site manquant par l’événement. Les petites cartes de fête et les versions saisonnières restent des représentations liées au jeu.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D227
+
+### Où commencent les ruines de Sasuroto ?
+
+**Doublon de légende** · [69ᵉ](../etages/069.md)
+
+La carte recense deux zones sous le même intitulé サスロト市街 et les relie. Le départ estimé vers le labyrinthe se rattache à la première.<br>
+[SAOIFun · 69ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/69) · [IF · 69ᵉ, rue à coupoles et salles ouvragées](https://dengekionline.com/article/202406/6863)
+
+Le joueur distingue la ville et サスロト遺跡. Les ruines reçoivent la mention du labyrinthe. Le donjon voisin reprendrait leur plan.<br>
+[やかん · IF, 69ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12886206381.html) · [Annonce Steam · 69](https://store.steampowered.com/news/app/2371630/view/5742731639326206517)
+
+**Incidence sur la carte**
+
+Conserver les lettres A et B pour la lecture de la feuille. L’ordre ne permet pas de choisir quelle emprise représente les ruines.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D228
+
+### Le guide décrit-il deux lacs et deux chemins en forêt ?
+
+**États du secteur de pêche** · [22ᵉ](../etages/022.md)
+
+Le guide présente cinq emprises. Deux portent le nom 静穏の湖畔 et deux le nom 安寧の林道. La première voie forestière dessert une maison. Le trait qui joint les deux groupes est estimé.<br>
+[SAOIFun · 22ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/22)
+
+Le billet de やかん nomme une rive et un chemin forestier dans le contexte de la pêche. Le texte du premier SAO décrit de nombreux lacs et une maison, mais sa topographie relève d’un autre récit.<br>
+[やかん · IF, 22ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12868151305.html) · [SAO 1 · fascicule 44 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/044) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
+
+**Incidence sur la carte**
+
+Un dédoublement d’écran n’est pas une preuve de deux plans d’eau. Le guide de jeu ne tranche pas D117 sur la largeur du plateau.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D229
+
+### Le numéro dans une adresse web correspond-il à l’étage ?
+
+**Identifiant de carte et légende** · [33ᵉ](../etages/033.md) · [94ᵉ](../etages/094.md)
+
+La page 33 de Fanadata porte Floor 94 et Forbidden Cage. SAOIFun repère au 94ᵉ la zone 禁忌の飼匣. Les vues de presse donnent un laboratoire.<br>
+[Fanadata · Forbidden Cage](https://saoif.fanadata.com/maps/33) · [SAOIFun · 94ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/94) · [IF · 94ᵉ, laboratoire au fond des bois](https://www.4gamer.net/games/396/G039655/20220921078/) · [Notice IF japonaise reprise · 94](https://mochiyuki39.com/saoif-floor94-addnews/)
+
+Le 33ᵉ porte dans la carte de SAOIFun un secteur de ville et un canyon. La présentation du secteur Hodge-Podge l’associe au western.<br>
+[SAOIFun · 33ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/33) · [Annonce Steam · 33](https://store.steampowered.com/news/app/2371630/view/1792751526000342) · [IF · 33ᵉ, trois paysages du western](https://saoif.nayu.fun/news/4254)
+
+**Incidence sur la carte**
+
+Lire le numéro affiché et le croiser avec le nom. Le 33 de l’adresse de Fanadata ne situe pas le laboratoire au 33ᵉ.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D230
+
+### Les deux disques de la carte du 75ᵉ sont-ils le même lieu ?
+
+**Arène de ville et pièce terminale du jeu** · [75ᵉ](../etages/075.md)
+
+L’arène de Collinia a un dessin concentrique et deux bandes parallèles. Elle rejoint la gorge par une liaison indiquée comme déplacement en jeu. La case de salle terminale est un autre disque, à l’autre bout du dessin.<br>
+[SAOIFun · 75ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/75) · [やかん · IF, 75ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12874200310.html)
+
+L’épisode 10 place le colisée dans la ville. L’épisode 13 et les images du jeu donnent d’autres vues de la salle terminale, sous une couverture. Les deux raccords du plan entre la gorge et la salle sont estimés.<br>
+[S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13) · [IF · 75ᵉ, salle aux appuis évasés](https://www.4gamer.net/games/396/G039655/20211130105/)
+
+**Incidence sur la carte**
+
+Garder les deux emprises indépendantes. Le plateau de l’arène n’est ni le toit ni la cour d’entrée de la salle sous dôme. Voir D28.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D231
+
+### Les cartes donnent-elles le chemin du jardin au palais ?
+
+**Deux emprises, une transition incertaine** · [100ᵉ](../etages/100.md)
+
+Le plan de lecteurs distingue 天望の園 et 紅玉宮. L’emprise du jardin suggère deux terrasses rectangulaires reliées sur l’axe. Le raccord de l’une au disque du palais est estimé.<br>
+[SAOIFun · 100ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/100) · [SAOIFun · vue du château](https://saoif.nayu.fun/map/?lang=ja)
+
+Les captures du jeu montrent un pont, un canal et un intérieur en rotonde. Un billet distingue aussi les deux lieux. Dans Cordial Chords, le jardin et le palais sont décrits dans le contexte d’un retour sur le serveur.<br>
+[IF · palais du 100ᵉ](https://www.4gamer.net/games/396/G039655/20221107013/) · [やかん · IF, 100ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12877948101.html) · [Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+**Incidence sur la carte**
+
+Ne pas transformer le lien estimé en un pont supplémentaire. Le plan du sol du jardin et la transition entre les deux emprises sont deux questions distinctes. D129 et D131 détaillent les autres lectures.
+
+[Retour au registre](#divergences-et-choix-à-conserver)
+
+## D232
+
+### Pourquoi deux demi-disques identiques dans le relevé d’Algade ?
+
+**Deux entrées terminales du guide de jeu** · [50ᵉ](../etages/050.md)
+
+La carte montre deux secteurs portant le même nom. Le premier communique avec le labyrinthe et le second est rattaché par estimation à l’atelier. Celui-ci est relié à la carrière.<br>
+[SAOIFun · 50ᵉ](https://saoif.nayu.fun/map/?lang=ja#floor/50) · [IF · 50ᵉ, quatre cadrages sans rattachement certain](https://www.4gamer.net/games/396/G039655/20210526079/)
+
+Le billet mentionne l’atelier comme secteur commun au donjon et au labyrinthe. Il évoque aussi une autre zone annexe. Un doublon de nom peut venir d’une réutilisation de la scène ou d’une variante.<br>
+[やかん · IF, 50ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12869701860.html) · [Notice IF japonaise reprise · 50](https://mochiyuki39.com/saoif-floor50-news/)
+
+**Incidence sur la carte**
+
+Conserver les deux enregistrements du jeu, sans déduire deux tours pour Algade. D225 pose la question de l’accès du jeu depuis l’atelier ou la carrière.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

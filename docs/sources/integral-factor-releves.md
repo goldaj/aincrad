@@ -1,6 +1,6 @@
 # Integral Factor · relevés de joueur
 
-[Jeux](jeux.md) · [Annonces et images examinées](integral-factor.md) · [Divergences](../divergences.md#d150) · [Atlas](../../README.md)
+[Jeux](jeux.md) · [Annonces et images examinées](integral-factor.md) · [Divergences](../divergences.md#d150) · [Plans et liaisons](integral-factor-plans.md) · [Atlas](../../README.md)
 
 La série [景色メモ de やかん sur Ameblo](https://ameblo.jp/ayakanryuuzi/entry-12867433785.html) distingue le premier parcours et les ajouts du deuxième chapitre. **59 billets concernent 58 plateaux**, la Cité du Départ et le reste du 1ᵉʳ faisant l’objet de deux articles. Sur les 62 numéros de la [campagne recensée](jeux.md), il manque dans ce relevé le 33ᵉ, le 36ᵉ, le 53ᵉ et le 72ᵉ. Ils ont des sources indépendantes. Le 22ᵉ ne traite que d’une zone de pêche. L’entrée générale de salle de guilde n’entre pas dans le compte des plateaux.
 
