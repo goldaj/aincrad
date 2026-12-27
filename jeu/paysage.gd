@@ -151,6 +151,9 @@ func _charger_village() -> void:
 			if nom=="Atre":
 				element.add_child(foyer)
 				foyer.installer(ambiance.bruit)
+			if nom.begins_with("Porche_"):
+				element.visibility_range_end = 198.0
+				element.visibility_range_end_margin = 9.0
 			if nom.begins_with("Seuil_"):
 				element.visibility_range_end = 166.0
 			element.lod_bias = 3.2 if nom == "Bassin" else 1.53

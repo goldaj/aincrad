@@ -172,6 +172,48 @@ def routes(chemins, profil):
                 rectangle(pavage, seuil, 0.006, 1.253, mineral)
             if abs(dx) > 3:
                 rectangle(ombre, seuil, -0.79, 1.38, 0.47)
+        # Pour les cours, mesurer depuis le véritable nu du mur, façade puis arrière.
+        # (sens, centre local, avance, largeur, profondeur, part de pavés, occlusion)
+        cours = {
+            "restaurant": [
+                (-1, 5.74, 1.56, 5.91, 3.54, 0.41, 0.42),
+                (-1, -3.96, 1.177, 8.48, 2.38, 0.58, 0.32),
+            ],
+            "armes-h": [(-1, 1.223, 1.81, 6.237, 4.189, 0.246, 0.517)],
+            "auberge-h": [(-1, 1.883, 1.31, 13.69, 3.36, 0.588, 0.44)],
+            "objets-h": [(-1, -0.974, 1.37, 9.733, 3.13, 0.584, 0.327)],
+            "logement": [
+                (1, 0.0, 1.263, 4.456, 2.621, 0.862, 0.459),
+                (-1, -3.725, 1.122, 5.27, 2.02, 0.52, 0.33),
+                (-1, 3.47, 2.313, 7.23, 1.488, 0.018, 0.063),
+            ],
+            "maison-ouest": [
+                (1, 0.0, 0.944, 3.774, 2.167, 0.72, 0.359),
+                (-1, 3.184, 0.896, 4.219, 2.302, 0.086, 0.438),
+                (-1, -4.41, 0.671, 2.397, 1.923, 0.15, 0.374),
+            ],
+            "maison-verger": [
+                (1, 0.011, 1.36, 4.467, 2.823, 0.781, 0.433),
+                (1, 4.044, 0.951, 3.147, 2.167, 0.108, 0.174),
+            ],
+            "maison-sud": [
+                (1, 0, 1.02, 8.82, 2.141, 0.694, 0.343),
+                (-1, -4.46, 1.699, 7.421, 4.266, 0.072, 0.428),
+                (-1, 4.873, 1.022, 7.146, 2.882, 0.277, 0.211),
+            ],
+            "maison-est": [
+                (1, 4.13, 0.79, 6.731, 2.13, 0.568, 0.272),
+                (-1, -1.03, 2.488, 6.944, 1.357, 0.118, 0.098),
+            ],
+        }
+        for sens, dx, avance, largeur, prof, mineral, force in cours.get(b["id"], []):
+            dz = (d / 2 - b.get("retrait", 0.68) + avance) * b["facade"] * sens
+            lx = x + dx * math.cos(a) - dz * math.sin(a)
+            lz = z + dx * math.sin(a) + dz * math.cos(a)
+            marque = (lx, lz, largeur, prof, a)
+            rectangle(routes, marque, 0.088, 1.48, 0.63 if force < 0.12 else 1.0)
+            rectangle(pavage, marque, -0.3, 1.54, mineral)
+            rectangle(ombre, marque, -0.549, 1.375, force)
     for f in profil["parcelles"]:
         rectangle(cultures, f, 0, 0.75, 0.99 if f[-1] else 0.53)
     for x, z, _, _, _ in profil["parvis"]:

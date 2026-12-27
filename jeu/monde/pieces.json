@@ -4,1364 +4,1539 @@
     "lieu": "restaurant",
     "famille": "fenetre",
     "debut": 0,
-    "nombre": 24
+    "nombre": 21
   },
   {
     "modele": "Vitrail",
     "lieu": "restaurant",
     "famille": "fenetre",
-    "debut": 1920,
-    "nombre": 10
+    "debut": 1680,
+    "nombre": 4
   },
   {
     "modele": "Vantail",
     "lieu": "restaurant",
     "famille": "fenetre",
-    "debut": 2720,
-    "nombre": 36
+    "debut": 2000,
+    "nombre": 28
   },
   {
     "modele": "PetitsBois",
     "lieu": "restaurant",
     "famille": "fenetre",
-    "debut": 5600,
-    "nombre": 5
+    "debut": 4240,
+    "nombre": 7
   },
   {
     "modele": "Embrasure",
     "lieu": "logement",
     "famille": "fenetre",
-    "debut": 6000,
+    "debut": 4800,
     "nombre": 25
   },
   {
     "modele": "Persienne",
     "lieu": "logement",
     "famille": "fenetre",
-    "debut": 8000,
+    "debut": 6800,
     "nombre": 32
   },
   {
     "modele": "PetitsBois",
     "lieu": "logement",
     "famille": "fenetre",
-    "debut": 10560,
+    "debut": 9360,
     "nombre": 13
   },
   {
     "modele": "Vitrail",
     "lieu": "logement",
     "famille": "fenetre",
-    "debut": 11600,
+    "debut": 10400,
     "nombre": 6
   },
   {
     "modele": "Embrasure",
     "lieu": "armes-h",
     "famille": "fenetre",
-    "debut": 12080,
-    "nombre": 13
+    "debut": 10880,
+    "nombre": 11
   },
   {
     "modele": "Vantail",
     "lieu": "armes-h",
     "famille": "fenetre",
-    "debut": 13120,
+    "debut": 11760,
     "nombre": 12
   },
   {
     "modele": "Vitrail",
     "lieu": "armes-h",
     "famille": "fenetre",
-    "debut": 14080,
+    "debut": 12720,
     "nombre": 3
   },
   {
     "modele": "PetitsBois",
     "lieu": "armes-h",
     "famille": "fenetre",
-    "debut": 14320,
-    "nombre": 5
+    "debut": 12960,
+    "nombre": 4
   },
   {
     "modele": "Embrasure",
     "lieu": "objets-h",
     "famille": "fenetre",
-    "debut": 14720,
-    "nombre": 22
+    "debut": 13280,
+    "nombre": 21
   },
   {
     "modele": "Persienne",
     "lieu": "objets-h",
     "famille": "fenetre",
-    "debut": 16480,
+    "debut": 14960,
     "nombre": 18
   },
   {
     "modele": "PetitsBois",
     "lieu": "objets-h",
     "famille": "fenetre",
-    "debut": 17920,
+    "debut": 16400,
     "nombre": 9
   },
   {
     "modele": "Vitrail",
     "lieu": "objets-h",
     "famille": "fenetre",
-    "debut": 18640,
+    "debut": 17120,
     "nombre": 6
   },
   {
     "modele": "Embrasure",
     "lieu": "auberge-h",
     "famille": "fenetre",
-    "debut": 19120,
-    "nombre": 28
+    "debut": 17600,
+    "nombre": 27
   },
   {
     "modele": "Vitrail",
     "lieu": "auberge-h",
     "famille": "fenetre",
-    "debut": 21360,
-    "nombre": 11
+    "debut": 19760,
+    "nombre": 12
   },
   {
     "modele": "Persienne",
     "lieu": "auberge-h",
     "famille": "fenetre",
-    "debut": 22240,
+    "debut": 20720,
     "nombre": 40
   },
   {
     "modele": "PetitsBois",
     "lieu": "auberge-h",
     "famille": "fenetre",
-    "debut": 25440,
-    "nombre": 10
-  },
-  {
-    "modele": "Embrasure",
-    "lieu": "maison-ouest",
-    "famille": "fenetre",
-    "debut": 26240,
-    "nombre": 15
-  },
-  {
-    "modele": "Vitrail",
-    "lieu": "maison-ouest",
-    "famille": "fenetre",
-    "debut": 27440,
-    "nombre": 4
-  },
-  {
-    "modele": "Vantail",
-    "lieu": "maison-ouest",
-    "famille": "fenetre",
-    "debut": 27760,
-    "nombre": 22
-  },
-  {
-    "modele": "PetitsBois",
-    "lieu": "maison-ouest",
-    "famille": "fenetre",
-    "debut": 29520,
+    "debut": 23920,
     "nombre": 7
   },
   {
     "modele": "Embrasure",
+    "lieu": "maison-ouest",
+    "famille": "fenetre",
+    "debut": 24480,
+    "nombre": 13
+  },
+  {
+    "modele": "Vitrail",
+    "lieu": "maison-ouest",
+    "famille": "fenetre",
+    "debut": 25520,
+    "nombre": 3
+  },
+  {
+    "modele": "Vantail",
+    "lieu": "maison-ouest",
+    "famille": "fenetre",
+    "debut": 25760,
+    "nombre": 20
+  },
+  {
+    "modele": "PetitsBois",
+    "lieu": "maison-ouest",
+    "famille": "fenetre",
+    "debut": 27360,
+    "nombre": 5
+  },
+  {
+    "modele": "Embrasure",
     "lieu": "maison-sud",
     "famille": "fenetre",
-    "debut": 30080,
-    "nombre": 31
+    "debut": 27760,
+    "nombre": 27
   },
   {
     "modele": "Vantail",
     "lieu": "maison-sud",
     "famille": "fenetre",
-    "debut": 32560,
-    "nombre": 48
+    "debut": 29920,
+    "nombre": 46
   },
   {
     "modele": "PetitsBois",
     "lieu": "maison-sud",
     "famille": "fenetre",
-    "debut": 36400,
-    "nombre": 14
+    "debut": 33600,
+    "nombre": 10
   },
   {
     "modele": "Vitrail",
     "lieu": "maison-sud",
     "famille": "fenetre",
-    "debut": 37520,
+    "debut": 34400,
     "nombre": 5
   },
   {
     "modele": "Embrasure",
     "lieu": "maison-verger",
     "famille": "fenetre",
-    "debut": 37920,
+    "debut": 34800,
     "nombre": 15
   },
   {
     "modele": "PetitsBois",
     "lieu": "maison-verger",
     "famille": "fenetre",
-    "debut": 39120,
+    "debut": 36000,
     "nombre": 10
   },
   {
     "modele": "Persienne",
     "lieu": "maison-verger",
     "famille": "fenetre",
-    "debut": 39920,
+    "debut": 36800,
     "nombre": 18
   },
   {
     "modele": "Vitrail",
     "lieu": "maison-verger",
     "famille": "fenetre",
-    "debut": 41360,
+    "debut": 38240,
     "nombre": 2
   },
   {
     "modele": "Embrasure",
     "lieu": "maison-est",
     "famille": "fenetre",
-    "debut": 41520,
-    "nombre": 25
+    "debut": 38400,
+    "nombre": 24
   },
   {
     "modele": "PetitsBois",
     "lieu": "maison-est",
     "famille": "fenetre",
-    "debut": 43520,
+    "debut": 40320,
     "nombre": 15
   },
   {
     "modele": "Persienne",
     "lieu": "maison-est",
     "famille": "fenetre",
-    "debut": 44720,
-    "nombre": 32
+    "debut": 41520,
+    "nombre": 30
   },
   {
     "modele": "Vitrail",
     "lieu": "maison-est",
     "famille": "fenetre",
-    "debut": 47280,
-    "nombre": 3
+    "debut": 43920,
+    "nombre": 2
   },
   {
     "modele": "Losange",
     "lieu": "restaurant",
     "famille": "toit",
-    "debut": 47520,
+    "debut": 44080,
     "nombre": 4034
   },
   {
     "modele": "Faitiere",
     "lieu": "restaurant",
     "famille": "crete",
-    "debut": 370240,
+    "debut": 366800,
     "nombre": 114
   },
   {
     "modele": "Losange",
     "lieu": "logement",
     "famille": "toit",
-    "debut": 379360,
+    "debut": 375920,
     "nombre": 3018
   },
   {
     "modele": "Faitiere",
     "lieu": "logement",
     "famille": "crete",
-    "debut": 620800,
+    "debut": 617360,
     "nombre": 96
   },
   {
     "modele": "Ecaille",
     "lieu": "armes-h",
     "famille": "toit",
-    "debut": 628480,
+    "debut": 625040,
     "nombre": 3666
   },
   {
     "modele": "Faitiere",
     "lieu": "armes-h",
     "famille": "crete",
-    "debut": 921760,
+    "debut": 918320,
     "nombre": 99
   },
   {
     "modele": "Losange",
     "lieu": "objets-h",
     "famille": "toit",
-    "debut": 929680,
+    "debut": 926240,
     "nombre": 2196
   },
   {
     "modele": "Faitiere",
     "lieu": "objets-h",
     "famille": "crete",
-    "debut": 1105360,
+    "debut": 1101920,
     "nombre": 81
   },
   {
     "modele": "Botte",
     "lieu": "etable",
     "famille": "toit",
-    "debut": 1111840,
+    "debut": 1108400,
     "nombre": 1044
   },
   {
     "modele": "Franges",
     "lieu": "etable",
     "famille": "toit",
-    "debut": 1195360,
+    "debut": 1191920,
     "nombre": 927
   },
   {
     "modele": "Faitiere",
     "lieu": "etable",
     "famille": "crete",
-    "debut": 1269520,
+    "debut": 1266080,
     "nombre": 106
   },
   {
     "modele": "Ecaille",
     "lieu": "auberge-h",
     "famille": "toit",
-    "debut": 1278000,
+    "debut": 1274560,
     "nombre": 4962
   },
   {
     "modele": "Faitiere",
     "lieu": "auberge-h",
     "famille": "crete",
-    "debut": 1674960,
+    "debut": 1671520,
     "nombre": 102
   },
   {
     "modele": "Losange",
     "lieu": "maison-ouest",
     "famille": "toit",
-    "debut": 1683120,
+    "debut": 1679680,
     "nombre": 2194
   },
   {
     "modele": "Faitiere",
     "lieu": "maison-ouest",
     "famille": "crete",
-    "debut": 1858640,
+    "debut": 1855200,
     "nombre": 81
   },
   {
     "modele": "Losange",
     "lieu": "maison-sud",
     "famille": "toit",
-    "debut": 1865120,
+    "debut": 1861680,
     "nombre": 3502
   },
   {
     "modele": "Faitiere",
     "lieu": "maison-sud",
     "famille": "crete",
-    "debut": 2145280,
+    "debut": 2141840,
     "nombre": 102
   },
   {
     "modele": "Losange",
     "lieu": "maison-verger",
     "famille": "toit",
-    "debut": 2153440,
+    "debut": 2150000,
     "nombre": 2356
   },
   {
     "modele": "Faitiere",
     "lieu": "maison-verger",
     "famille": "crete",
-    "debut": 2341920,
+    "debut": 2338480,
     "nombre": 93
   },
   {
     "modele": "Ecaille",
     "lieu": "maison-est",
     "famille": "toit",
-    "debut": 2349360,
+    "debut": 2345920,
     "nombre": 3576
   },
   {
     "modele": "Faitiere",
     "lieu": "maison-est",
     "famille": "crete",
-    "debut": 2635440,
+    "debut": 2632000,
     "nombre": 97
   },
   {
     "modele": "Verre",
     "lieu": "Objets",
     "famille": "marche",
-    "debut": 2643200,
+    "debut": 2639760,
     "nombre": 16
   },
   {
     "modele": "Ampoule",
     "lieu": "Objets",
     "famille": "marche",
-    "debut": 2644480,
+    "debut": 2641040,
     "nombre": 8
   },
   {
     "modele": "Cruche",
     "lieu": "Objets",
     "famille": "marche",
-    "debut": 2645120,
+    "debut": 2641680,
     "nombre": 4
   },
   {
     "modele": "Pot",
     "lieu": "Objets",
     "famille": "marche",
-    "debut": 2645440,
+    "debut": 2642000,
     "nombre": 3
   },
   {
     "modele": "Bol",
     "lieu": "Objets",
     "famille": "marche",
-    "debut": 2645680,
+    "debut": 2642240,
     "nombre": 4
   },
   {
     "modele": "Botte",
     "lieu": "Fenil",
     "famille": "toit",
-    "debut": 2646000,
+    "debut": 2642560,
     "nombre": 96
   },
   {
     "modele": "Franges",
     "lieu": "Fenil",
     "famille": "toit",
-    "debut": 2653680,
+    "debut": 2650240,
     "nombre": 101
   },
   {
     "modele": "Faitiere",
     "lieu": "Fenil",
     "famille": "crete",
-    "debut": 2661760,
+    "debut": 2658320,
     "nombre": 9
   },
   {
     "modele": "Franges",
     "lieu": "Gerbes",
     "famille": "paille",
-    "debut": 2662480,
+    "debut": 2659040,
     "nombre": 520
   },
   {
     "modele": "Corolle",
     "lieu": "Aubepine",
     "famille": "floraison",
-    "debut": 2704080,
+    "debut": 2700640,
     "nombre": 2379
   },
   {
     "modele": "Petale",
     "lieu": "Aubepine",
     "famille": "chute",
-    "debut": 2894400,
+    "debut": 2890960,
     "nombre": 185
   },
   {
     "modele": "Petale",
     "lieu": "Aubepine",
     "famille": "jonchee",
-    "debut": 2909200,
+    "debut": 2905760,
     "nombre": 758
   },
   {
     "modele": "Aubepine",
     "lieu": "Place",
     "famille": "arbre",
-    "debut": 2969840,
+    "debut": 2966400,
     "nombre": 1
   },
   {
     "modele": "Tilleul",
     "lieu": "Place",
     "famille": "arbre",
-    "debut": 2969920,
+    "debut": 2966480,
     "nombre": 1
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_5_1",
     "famille": "rue",
-    "debut": 2970000,
-    "nombre": 78
+    "debut": 2966560,
+    "nombre": 80
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_5_1",
     "famille": "rue",
-    "debut": 2976240,
+    "debut": 2972960,
     "nombre": 8
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_3_1",
     "famille": "rue",
-    "debut": 2976880,
-    "nombre": 479
+    "debut": 2973600,
+    "nombre": 445
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_4_1",
     "famille": "rue",
-    "debut": 3015200,
-    "nombre": 114
+    "debut": 3009200,
+    "nombre": 106
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_4_1",
     "famille": "rue",
-    "debut": 3024320,
+    "debut": 3017680,
     "nombre": 16
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_3_1",
     "famille": "rue",
-    "debut": 3025600,
-    "nombre": 65
+    "debut": 3018960,
+    "nombre": 73
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_6_1",
     "famille": "rue",
-    "debut": 3030800,
-    "nombre": 100
+    "debut": 3024800,
+    "nombre": 94
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_6_1",
     "famille": "rue",
-    "debut": 3038800,
-    "nombre": 19
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_7_1",
-    "famille": "rue",
-    "debut": 3040320,
-    "nombre": 42
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_7_1",
-    "famille": "rue",
-    "debut": 3043680,
-    "nombre": 5
+    "debut": 3032320,
+    "nombre": 15
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_1_1",
     "famille": "rue",
-    "debut": 3044080,
-    "nombre": 76
+    "debut": 3033520,
+    "nombre": 187
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_1_1",
     "famille": "rue",
-    "debut": 3050160,
-    "nombre": 16
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_2_1",
-    "famille": "rue",
-    "debut": 3051440,
-    "nombre": 5
+    "debut": 3048480,
+    "nombre": 36
   },
   {
     "modele": "GresBrise",
-    "lieu": "Dalles_2_1",
+    "lieu": "Dalles_7_1",
     "famille": "rue",
-    "debut": 3051840,
-    "nombre": 1
+    "debut": 3051360,
+    "nombre": 5
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_7_1",
+    "famille": "rue",
+    "debut": 3051760,
+    "nombre": 35
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_0_1",
     "famille": "rue",
-    "debut": 3051920,
-    "nombre": 1
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_1_2",
-    "famille": "rue",
-    "debut": 3052000,
-    "nombre": 488
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_2_2",
-    "famille": "rue",
-    "debut": 3091040,
-    "nombre": 479
+    "debut": 3054560,
+    "nombre": 24
   },
   {
     "modele": "GresBrise",
-    "lieu": "Dalles_2_2",
+    "lieu": "Dalles_0_1",
     "famille": "rue",
-    "debut": 3129360,
-    "nombre": 72
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_3_2",
-    "famille": "rue",
-    "debut": 3135120,
-    "nombre": 64
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_3_2",
-    "famille": "rue",
-    "debut": 3140240,
-    "nombre": 567
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_4_2",
-    "famille": "rue",
-    "debut": 3185600,
-    "nombre": 85
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_5_2",
-    "famille": "rue",
-    "debut": 3192400,
-    "nombre": 67
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_6_2",
-    "famille": "rue",
-    "debut": 3197760,
-    "nombre": 47
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_7_2",
-    "famille": "rue",
-    "debut": 3201520,
-    "nombre": 2
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_0_2",
-    "famille": "rue",
-    "debut": 3201680,
-    "nombre": 102
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_0_2",
-    "famille": "rue",
-    "debut": 3209840,
-    "nombre": 22
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_1_2",
-    "famille": "rue",
-    "debut": 3211600,
-    "nombre": 76
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_4_2",
-    "famille": "rue",
-    "debut": 3217680,
-    "nombre": 21
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_6_2",
-    "famille": "rue",
-    "debut": 3219360,
-    "nombre": 11
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_7_2",
-    "famille": "rue",
-    "debut": 3220240,
-    "nombre": 20
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_5_2",
-    "famille": "rue",
-    "debut": 3221840,
-    "nombre": 15
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_1_3",
-    "famille": "rue",
-    "debut": 3223040,
-    "nombre": 128
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_1_3",
-    "famille": "rue",
-    "debut": 3233280,
-    "nombre": 19
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_2_3",
-    "famille": "rue",
-    "debut": 3234800,
-    "nombre": 884
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_3_3",
-    "famille": "rue",
-    "debut": 3305520,
-    "nombre": 1377
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_3_3",
-    "famille": "rue",
-    "debut": 3415680,
-    "nombre": 180
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_5_3",
-    "famille": "rue",
-    "debut": 3430080,
-    "nombre": 401
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_5_3",
-    "famille": "rue",
-    "debut": 3462160,
-    "nombre": 57
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_2_3",
-    "famille": "rue",
-    "debut": 3466720,
-    "nombre": 107
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_4_3",
-    "famille": "rue",
-    "debut": 3475280,
-    "nombre": 126
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_4_3",
-    "famille": "rue",
-    "debut": 3485360,
-    "nombre": 846
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_7_3",
-    "famille": "rue",
-    "debut": 3553040,
-    "nombre": 93
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_7_3",
-    "famille": "rue",
-    "debut": 3560480,
-    "nombre": 14
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_6_3",
-    "famille": "rue",
-    "debut": 3561600,
-    "nombre": 55
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_6_3",
-    "famille": "rue",
-    "debut": 3566000,
-    "nombre": 10
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_2_4",
-    "famille": "rue",
-    "debut": 3566800,
-    "nombre": 395
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_3_4",
-    "famille": "rue",
-    "debut": 3598400,
-    "nombre": 624
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_4_4",
-    "famille": "rue",
-    "debut": 3648320,
-    "nombre": 753
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_4_4",
-    "famille": "rue",
-    "debut": 3708560,
-    "nombre": 107
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_5_4",
-    "famille": "rue",
-    "debut": 3717120,
-    "nombre": 477
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_5_4",
-    "famille": "rue",
-    "debut": 3755280,
-    "nombre": 81
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_6_4",
-    "famille": "rue",
-    "debut": 3761760,
-    "nombre": 542
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_6_4",
-    "famille": "rue",
-    "debut": 3805120,
-    "nombre": 97
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_2_4",
-    "famille": "rue",
-    "debut": 3812880,
-    "nombre": 53
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_3_4",
-    "famille": "rue",
-    "debut": 3817120,
-    "nombre": 117
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_7_4",
-    "famille": "rue",
-    "debut": 3826480,
-    "nombre": 40
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_7_4",
-    "famille": "rue",
-    "debut": 3829680,
-    "nombre": 7
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_0_4",
-    "famille": "rue",
-    "debut": 3830240,
-    "nombre": 109
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_0_4",
-    "famille": "rue",
-    "debut": 3838960,
-    "nombre": 15
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_1_4",
-    "famille": "rue",
-    "debut": 3840160,
-    "nombre": 107
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_1_4",
-    "famille": "rue",
-    "debut": 3848720,
-    "nombre": 10
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_3_5",
-    "famille": "rue",
-    "debut": 3849520,
-    "nombre": 675
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_4_5",
-    "famille": "rue",
-    "debut": 3903520,
-    "nombre": 589
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_4_5",
-    "famille": "rue",
-    "debut": 3950640,
-    "nombre": 114
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_2_5",
-    "famille": "rue",
-    "debut": 3959760,
-    "nombre": 479
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_2_5",
-    "famille": "rue",
-    "debut": 3998080,
-    "nombre": 65
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_3_5",
-    "famille": "rue",
-    "debut": 4003280,
-    "nombre": 111
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_1_5",
-    "famille": "rue",
-    "debut": 4012160,
-    "nombre": 252
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_1_5",
-    "famille": "rue",
-    "debut": 4032320,
-    "nombre": 37
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_6_5",
-    "famille": "rue",
-    "debut": 4035280,
-    "nombre": 293
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_6_5",
-    "famille": "rue",
-    "debut": 4058720,
-    "nombre": 44
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_5_5",
-    "famille": "rue",
-    "debut": 4062240,
-    "nombre": 435
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_5_5",
-    "famille": "rue",
-    "debut": 4097040,
-    "nombre": 53
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_1_6",
-    "famille": "rue",
-    "debut": 4101280,
-    "nombre": 66
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_3_6",
-    "famille": "rue",
-    "debut": 4106560,
-    "nombre": 185
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_4_6",
-    "famille": "rue",
-    "debut": 4121360,
-    "nombre": 142
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_5_6",
-    "famille": "rue",
-    "debut": 4132720,
-    "nombre": 42
-  },
-  {
-    "modele": "Gres",
-    "lieu": "Dalles_6_6",
-    "famille": "rue",
-    "debut": 4136080,
-    "nombre": 33
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_6_6",
-    "famille": "rue",
-    "debut": 4138720,
-    "nombre": 5
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_3_6",
-    "famille": "rue",
-    "debut": 4139120,
-    "nombre": 32
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_4_6",
-    "famille": "rue",
-    "debut": 4141680,
-    "nombre": 20
-  },
-  {
-    "modele": "GresBrise",
-    "lieu": "Dalles_5_6",
-    "famille": "rue",
-    "debut": 4143280,
+    "debut": 3056480,
     "nombre": 4
   },
   {
     "modele": "GresBrise",
+    "lieu": "Dalles_2_1",
+    "famille": "rue",
+    "debut": 3056800,
+    "nombre": 3
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_2_1",
+    "famille": "rue",
+    "debut": 3057040,
+    "nombre": 6
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_0_2",
+    "famille": "rue",
+    "debut": 3057520,
+    "nombre": 129
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_1_2",
+    "famille": "rue",
+    "debut": 3067840,
+    "nombre": 480
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_1_2",
+    "famille": "rue",
+    "debut": 3106240,
+    "nombre": 71
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_3_2",
+    "famille": "rue",
+    "debut": 3111920,
+    "nombre": 606
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_3_2",
+    "famille": "rue",
+    "debut": 3160400,
+    "nombre": 90
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_4_2",
+    "famille": "rue",
+    "debut": 3167600,
+    "nombre": 118
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_6_2",
+    "famille": "rue",
+    "debut": 3177040,
+    "nombre": 68
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_0_2",
+    "famille": "rue",
+    "debut": 3182480,
+    "nombre": 23
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_2_2",
+    "famille": "rue",
+    "debut": 3184320,
+    "nombre": 75
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_2_2",
+    "famille": "rue",
+    "debut": 3190320,
+    "nombre": 452
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_6_2",
+    "famille": "rue",
+    "debut": 3226480,
+    "nombre": 9
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_7_2",
+    "famille": "rue",
+    "debut": 3227200,
+    "nombre": 24
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_5_2",
+    "famille": "rue",
+    "debut": 3229120,
+    "nombre": 204
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_5_2",
+    "famille": "rue",
+    "debut": 3245440,
+    "nombre": 26
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_4_2",
+    "famille": "rue",
+    "debut": 3247520,
+    "nombre": 8
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_7_2",
+    "famille": "rue",
+    "debut": 3248160,
+    "nombre": 2
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_1_3",
+    "famille": "rue",
+    "debut": 3248320,
+    "nombre": 137
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_2_3",
+    "famille": "rue",
+    "debut": 3259280,
+    "nombre": 869
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_2_3",
+    "famille": "rue",
+    "debut": 3328800,
+    "nombre": 102
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_3_3",
+    "famille": "rue",
+    "debut": 3336960,
+    "nombre": 1316
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_3_3",
+    "famille": "rue",
+    "debut": 3442240,
+    "nombre": 200
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_4_3",
+    "famille": "rue",
+    "debut": 3458240,
+    "nombre": 819
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_5_3",
+    "famille": "rue",
+    "debut": 3523760,
+    "nombre": 428
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_5_3",
+    "famille": "rue",
+    "debut": 3558000,
+    "nombre": 49
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_1_3",
+    "famille": "rue",
+    "debut": 3561920,
+    "nombre": 10
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_7_3",
+    "famille": "rue",
+    "debut": 3562720,
+    "nombre": 93
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_6_3",
+    "famille": "rue",
+    "debut": 3570160,
+    "nombre": 56
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_7_3",
+    "famille": "rue",
+    "debut": 3574640,
+    "nombre": 10
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_4_3",
+    "famille": "rue",
+    "debut": 3575440,
+    "nombre": 118
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_6_3",
+    "famille": "rue",
+    "debut": 3584880,
+    "nombre": 7
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_4_4",
+    "famille": "rue",
+    "debut": 3585440,
+    "nombre": 741
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_2_4",
+    "famille": "rue",
+    "debut": 3644720,
+    "nombre": 386
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_2_4",
+    "famille": "rue",
+    "debut": 3675600,
+    "nombre": 56
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_3_4",
+    "famille": "rue",
+    "debut": 3680080,
+    "nombre": 660
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_3_4",
+    "famille": "rue",
+    "debut": 3732880,
+    "nombre": 85
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_4_4",
+    "famille": "rue",
+    "debut": 3739680,
+    "nombre": 121
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_5_4",
+    "famille": "rue",
+    "debut": 3749360,
+    "nombre": 483
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_5_4",
+    "famille": "rue",
+    "debut": 3788000,
+    "nombre": 68
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_6_4",
+    "famille": "rue",
+    "debut": 3793440,
+    "nombre": 510
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_6_4",
+    "famille": "rue",
+    "debut": 3834240,
+    "nombre": 83
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_7_4",
+    "famille": "rue",
+    "debut": 3840880,
+    "nombre": 42
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_7_4",
+    "famille": "rue",
+    "debut": 3844240,
+    "nombre": 8
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_0_4",
+    "famille": "rue",
+    "debut": 3844880,
+    "nombre": 116
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_0_4",
+    "famille": "rue",
+    "debut": 3854160,
+    "nombre": 22
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_1_4",
+    "famille": "rue",
+    "debut": 3855920,
+    "nombre": 97
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_1_4",
+    "famille": "rue",
+    "debut": 3863680,
+    "nombre": 20
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_3_5",
+    "famille": "rue",
+    "debut": 3865280,
+    "nombre": 684
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_3_5",
+    "famille": "rue",
+    "debut": 3920000,
+    "nombre": 98
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_4_5",
+    "famille": "rue",
+    "debut": 3927840,
+    "nombre": 623
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_4_5",
+    "famille": "rue",
+    "debut": 3977680,
+    "nombre": 103
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_2_5",
+    "famille": "rue",
+    "debut": 3985920,
+    "nombre": 508
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_2_5",
+    "famille": "rue",
+    "debut": 4026560,
+    "nombre": 77
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_1_5",
+    "famille": "rue",
+    "debut": 4032720,
+    "nombre": 32
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_1_5",
+    "famille": "rue",
+    "debut": 4035280,
+    "nombre": 258
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_6_5",
+    "famille": "rue",
+    "debut": 4055920,
+    "nombre": 323
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_6_5",
+    "famille": "rue",
+    "debut": 4081760,
+    "nombre": 47
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_5_5",
+    "famille": "rue",
+    "debut": 4085520,
+    "nombre": 466
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_5_5",
+    "famille": "rue",
+    "debut": 4122800,
+    "nombre": 63
+  },
+  {
+    "modele": "Gres",
     "lieu": "Dalles_1_6",
     "famille": "rue",
-    "debut": 4143600,
+    "debut": 4127840,
+    "nombre": 53
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_3_6",
+    "famille": "rue",
+    "debut": 4132080,
+    "nombre": 195
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_3_6",
+    "famille": "rue",
+    "debut": 4147680,
+    "nombre": 16
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_4_6",
+    "famille": "rue",
+    "debut": 4148960,
+    "nombre": 22
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_4_6",
+    "famille": "rue",
+    "debut": 4150720,
+    "nombre": 132
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_5_6",
+    "famille": "rue",
+    "debut": 4161280,
+    "nombre": 45
+  },
+  {
+    "modele": "Gres",
+    "lieu": "Dalles_6_6",
+    "famille": "rue",
+    "debut": 4164880,
+    "nombre": 35
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_1_6",
+    "famille": "rue",
+    "debut": 4167680,
     "nombre": 6
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_6_6",
+    "famille": "rue",
+    "debut": 4168160,
+    "nombre": 2
+  },
+  {
+    "modele": "GresBrise",
+    "lieu": "Dalles_5_6",
+    "famille": "rue",
+    "debut": 4168320,
+    "nombre": 8
   },
   {
     "modele": "Gres",
     "lieu": "Dalles_2_6",
     "famille": "rue",
-    "debut": 4144080,
-    "nombre": 45
+    "debut": 4168960,
+    "nombre": 44
   },
   {
     "modele": "GresBrise",
     "lieu": "Dalles_2_6",
     "famille": "rue",
-    "debut": 4147680,
+    "debut": 4172480,
     "nombre": 9
   },
   {
     "modele": "Losange",
     "lieu": "Bois",
     "famille": "toit",
-    "debut": 4148400,
+    "debut": 4173200,
     "nombre": 480
   },
   {
     "modele": "Faitiere",
     "lieu": "Bois",
     "famille": "crete",
-    "debut": 4186800,
+    "debut": 4211600,
     "nombre": 128
   },
   {
     "modele": "Assiette",
     "lieu": "Seuil_restaurant",
     "famille": "vaisselle",
-    "debut": 4197040,
+    "debut": 4221840,
     "nombre": 6
   },
   {
     "modele": "Couvert",
     "lieu": "Seuil_restaurant",
     "famille": "vaisselle",
-    "debut": 4197520,
+    "debut": 4222320,
     "nombre": 4
   },
   {
     "modele": "Tasse",
     "lieu": "Seuil_restaurant",
     "famille": "vaisselle",
-    "debut": 4197840,
+    "debut": 4222640,
     "nombre": 4
   },
   {
     "modele": "Croissant",
     "lieu": "Seuil_restaurant",
     "famille": "vaisselle",
-    "debut": 4198160,
+    "debut": 4222960,
     "nombre": 2
   },
   {
     "modele": "Tartelette",
     "lieu": "Seuil_restaurant",
     "famille": "vaisselle",
-    "debut": 4198320,
+    "debut": 4223120,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Seuil_restaurant",
     "famille": "pommes",
-    "debut": 4198480,
+    "debut": 4223280,
     "nombre": 71
   },
   {
     "modele": "Queue",
     "lieu": "Seuil_restaurant",
     "famille": "pommes",
-    "debut": 4204160,
+    "debut": 4228960,
     "nombre": 47
   },
   {
     "modele": "Barrique",
     "lieu": "Seuil_restaurant",
     "famille": "recolte",
-    "debut": 4207920,
+    "debut": 4232720,
     "nombre": 1
   },
   {
     "modele": "Banne",
     "lieu": "Seuil_restaurant",
     "famille": "recolte",
-    "debut": 4208000,
+    "debut": 4232800,
     "nombre": 1
   },
   {
     "modele": "Ecaille",
     "lieu": "Appentis",
     "famille": "toit",
-    "debut": 4208080,
+    "debut": 4232880,
     "nombre": 301
   },
   {
     "modele": "Barrique",
     "lieu": "Seuil_armes-h",
     "famille": "recolte",
-    "debut": 4232160,
+    "debut": 4256960,
     "nombre": 2
   },
   {
     "modele": "Banne",
     "lieu": "Seuil_objets-h",
     "famille": "recolte",
-    "debut": 4232320,
+    "debut": 4257120,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Seuil_objets-h",
     "famille": "pommes",
-    "debut": 4232480,
+    "debut": 4257280,
     "nombre": 130
   },
   {
     "modele": "Queue",
     "lieu": "Seuil_objets-h",
     "famille": "pommes",
-    "debut": 4242880,
+    "debut": 4267680,
     "nombre": 84
   },
   {
     "modele": "Barrique",
     "lieu": "Seuil_objets-h",
     "famille": "recolte",
-    "debut": 4249600,
+    "debut": 4274400,
     "nombre": 1
   },
   {
     "modele": "Banne",
     "lieu": "Seuil_etable",
     "famille": "recolte",
-    "debut": 4249680,
+    "debut": 4274480,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Seuil_etable",
     "famille": "pommes",
-    "debut": 4249840,
+    "debut": 4274640,
     "nombre": 130
   },
   {
     "modele": "Queue",
     "lieu": "Seuil_etable",
     "famille": "pommes",
-    "debut": 4260240,
+    "debut": 4285040,
     "nombre": 89
   },
   {
     "modele": "Barrique",
     "lieu": "Seuil_etable",
     "famille": "recolte",
-    "debut": 4267360,
+    "debut": 4292160,
     "nombre": 1
   },
   {
     "modele": "Assiette",
     "lieu": "Seuil_auberge-h",
     "famille": "vaisselle",
-    "debut": 4267440,
+    "debut": 4292240,
     "nombre": 3
   },
   {
     "modele": "Couvert",
     "lieu": "Seuil_auberge-h",
     "famille": "vaisselle",
-    "debut": 4267680,
+    "debut": 4292480,
     "nombre": 2
   },
   {
     "modele": "Tasse",
     "lieu": "Seuil_auberge-h",
     "famille": "vaisselle",
-    "debut": 4267840,
+    "debut": 4292640,
     "nombre": 2
   },
   {
     "modele": "Tartelette",
     "lieu": "Seuil_auberge-h",
     "famille": "vaisselle",
-    "debut": 4268000,
+    "debut": 4292800,
     "nombre": 1
   },
   {
     "modele": "Croissant",
     "lieu": "Seuil_auberge-h",
     "famille": "vaisselle",
-    "debut": 4268080,
+    "debut": 4292880,
     "nombre": 1
   },
   {
     "modele": "Reinette",
     "lieu": "Seuil_auberge-h",
     "famille": "pommes",
-    "debut": 4268160,
+    "debut": 4292960,
     "nombre": 3
   },
   {
     "modele": "Queue",
     "lieu": "Seuil_auberge-h",
     "famille": "pommes",
-    "debut": 4268400,
+    "debut": 4293200,
     "nombre": 1
   },
   {
     "modele": "Barrique",
     "lieu": "Seuil_auberge-h",
     "famille": "recolte",
-    "debut": 4268480,
+    "debut": 4293280,
     "nombre": 2
   },
   {
     "modele": "Banne",
     "lieu": "Recolte_0",
     "famille": "recolte",
-    "debut": 4268640,
+    "debut": 4293440,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Recolte_0",
     "famille": "pommes",
-    "debut": 4268800,
+    "debut": 4293600,
     "nombre": 135
   },
   {
     "modele": "Queue",
     "lieu": "Recolte_0",
     "famille": "pommes",
-    "debut": 4279600,
+    "debut": 4304400,
     "nombre": 84
   },
   {
     "modele": "Banne",
     "lieu": "Recolte_1",
     "famille": "recolte",
-    "debut": 4286320,
+    "debut": 4311120,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Recolte_1",
     "famille": "pommes",
-    "debut": 4286480,
+    "debut": 4311280,
     "nombre": 135
   },
   {
     "modele": "Queue",
     "lieu": "Recolte_1",
     "famille": "pommes",
-    "debut": 4297280,
+    "debut": 4322080,
     "nombre": 79
   },
   {
     "modele": "Banne",
     "lieu": "Recolte_2",
     "famille": "recolte",
-    "debut": 4303600,
+    "debut": 4328400,
     "nombre": 2
   },
   {
     "modele": "Reinette",
     "lieu": "Recolte_2",
     "famille": "pommes",
-    "debut": 4303760,
+    "debut": 4328560,
     "nombre": 135
   },
   {
     "modele": "Queue",
     "lieu": "Recolte_2",
     "famille": "pommes",
-    "debut": 4314560,
+    "debut": 4339360,
     "nombre": 96
+  },
+  {
+    "modele": "Losange",
+    "lieu": "Porche_restaurant",
+    "famille": "toit",
+    "debut": 4347040,
+    "nombre": 133
+  },
+  {
+    "modele": "Rondin",
+    "lieu": "Porche_restaurant",
+    "famille": "bucher",
+    "debut": 4357680,
+    "nombre": 191
+  },
+  {
+    "modele": "BoisFendu",
+    "lieu": "Porche_restaurant",
+    "famille": "bucher",
+    "debut": 4372960,
+    "nombre": 25
+  },
+  {
+    "modele": "Losange",
+    "lieu": "Porche_logement",
+    "famille": "toit",
+    "debut": 4374960,
+    "nombre": 128
+  },
+  {
+    "modele": "Faitiere",
+    "lieu": "Porche_logement",
+    "famille": "crete",
+    "debut": 4385200,
+    "nombre": 6
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Porche_logement",
+    "famille": "recolte",
+    "debut": 4385680,
+    "nombre": 1
+  },
+  {
+    "modele": "Ecaille",
+    "lieu": "Porche_armes-h",
+    "famille": "toit",
+    "debut": 4385760,
+    "nombre": 225
+  },
+  {
+    "modele": "Rondin",
+    "lieu": "Porche_armes-h",
+    "famille": "bucher",
+    "debut": 4403760,
+    "nombre": 179
+  },
+  {
+    "modele": "BoisFendu",
+    "lieu": "Porche_armes-h",
+    "famille": "bucher",
+    "debut": 4418080,
+    "nombre": 21
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Porche_auberge-h",
+    "famille": "recolte",
+    "debut": 4419760,
+    "nombre": 3
+  },
+  {
+    "modele": "Losange",
+    "lieu": "Porche_maison-ouest",
+    "famille": "toit",
+    "debut": 4420000,
+    "nombre": 84
+  },
+  {
+    "modele": "Faitiere",
+    "lieu": "Porche_maison-ouest",
+    "famille": "crete",
+    "debut": 4426720,
+    "nombre": 4
+  },
+  {
+    "modele": "Rondin",
+    "lieu": "Porche_maison-ouest",
+    "famille": "bucher",
+    "debut": 4427040,
+    "nombre": 148
+  },
+  {
+    "modele": "BoisFendu",
+    "lieu": "Porche_maison-ouest",
+    "famille": "bucher",
+    "debut": 4438880,
+    "nombre": 18
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Porche_maison-ouest",
+    "famille": "recolte",
+    "debut": 4440320,
+    "nombre": 2
+  },
+  {
+    "modele": "Losange",
+    "lieu": "Porche_maison-sud",
+    "famille": "toit",
+    "debut": 4440480,
+    "nombre": 192
+  },
+  {
+    "modele": "Rondin",
+    "lieu": "Porche_maison-sud",
+    "famille": "bucher",
+    "debut": 4455840,
+    "nombre": 254
+  },
+  {
+    "modele": "BoisFendu",
+    "lieu": "Porche_maison-sud",
+    "famille": "bucher",
+    "debut": 4476160,
+    "nombre": 36
+  },
+  {
+    "modele": "Losange",
+    "lieu": "Porche_maison-verger",
+    "famille": "toit",
+    "debut": 4479040,
+    "nombre": 144
+  },
+  {
+    "modele": "Faitiere",
+    "lieu": "Porche_maison-verger",
+    "famille": "crete",
+    "debut": 4490560,
+    "nombre": 6
+  },
+  {
+    "modele": "Banne",
+    "lieu": "Porche_maison-verger",
+    "famille": "recolte",
+    "debut": 4491040,
+    "nombre": 2
+  },
+  {
+    "modele": "Reinette",
+    "lieu": "Porche_maison-verger",
+    "famille": "pommes",
+    "debut": 4491200,
+    "nombre": 130
+  },
+  {
+    "modele": "Queue",
+    "lieu": "Porche_maison-verger",
+    "famille": "pommes",
+    "debut": 4501600,
+    "nombre": 82
+  },
+  {
+    "modele": "Barrique",
+    "lieu": "Porche_maison-verger",
+    "famille": "recolte",
+    "debut": 4508160,
+    "nombre": 1
   },
   {
     "modele": "Fanal",
     "lieu": "Chemins",
     "famille": "fanal",
-    "debut": 4322240,
+    "debut": 4508240,
     "nombre": 19
   }
 ]

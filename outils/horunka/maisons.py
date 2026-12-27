@@ -358,6 +358,47 @@ def maison(plan, materiaux, depot):
                 if annexe and j not in (1, 5):
                     continue
                 milieu = j - champs // 2
+                sur_rue = s == f
+                # Numéro de travée depuis le milieu. Un balcon ouvre sur de vraies portes-fenêtres.
+                sorties = {
+                    ("maison-est", True): {1},
+                    ("maison-sud", True): {0},
+                    ("maison-sud", False): {2},
+                    ("logement", False): {-1},
+                    ("restaurant", False): {-2},
+                    ("auberge-h", False): {0, 1},
+                    ("objets-h", False): {0},
+                }
+                if k and milieu in sorties.get((nom, sur_rue), ()):
+                    seuil = V((u, e * 0.51 + 0.219, s * b))
+                    baie(m, seuil, s, 0.693, 1.562, 0.417, volet, dore=True)
+                    for signe in (-1, 1):
+                        axe = seuil + 0.341 * signe * X + s * 0.21 * Z
+                        m.taille_douce(axe + Y * 0.24, (0.622, 0.444, 0.087), volet, BOIS)
+                        m.taille_douce(axe + Y * 0.241 + Z * 0.048 * s, (0.481, 0.342, 0.038), NOYER, BOIS)
+                        m.taille_douce(axe + Y * 0.241 + Z * 0.066 * s, (0.428, 0.282, 0.043), volet, BOIS)
+                        org = seuil + 0.907 * Y + X * 0.089 * signe
+                        m.fut(org + Z * 0.146 * s, org + Z * 0.257 * s, 0.021, 0.022, FONTE, LAITON)
+                        m.boule(org + Z * 0.268 * s, (0.037, 0.044, 0.035), OR, LAITON, 10, 5)
+                    continue
+                # Pour le bois de chauffe, les panneaux du bas sont aveugles, ventilés sous l'auvent.
+                if (
+                    not sur_rue
+                    and not k
+                    and milieu
+                    in {
+                        "restaurant": {1, 2},
+                        "maison-sud": {-2, -1},
+                        "maison-ouest": {1, 2},
+                        "armes-h": {0, 1},
+                    }.get(nom, ())
+                ):
+                    q = V((u, 2.351, s * b))
+                    m.taille_douce(q + s * Z * 0.076, (1.221, 0.365, 0.122), NOYER, BOIS, k=0)
+                    for k_lame in range(4):
+                        o = q + s * Z * 0.142 + (k_lame - 1.5) * 0.069 * Y
+                        m.taille_douce(o, (1.082, 0.041, 0.067), CHENE, BOIS, k=0, coupe=0.012)
+                    continue
                 if s == f and typ == "restaurant":
                     if k and abs(milieu) <= 1:
                         continue
@@ -421,7 +462,7 @@ def maison(plan, materiaux, depot):
     entree(m, typ, f, b, largeur, volet, boutique)
     if boutique and typ != "auberge":
         auvent(m, typ, f, b)
-    elif not boutique:
+    elif not boutique and nom not in ("logement", "maison-verger"):
         lampe(m, (1.398, 2.36, f * (b + 0.428)), 0.83)
         m.poutre((1.398, 2.676, f * b), (1.398, 2.676, f * (b + 0.449)), 0.062, FONTE)
     couverture(m, plan, w, d)

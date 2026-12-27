@@ -146,6 +146,11 @@ void fragment() {
 			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
 			float humidite=1.-smoothstep(.16,2.366,monde.y-MODEL_MATRIX[3].y);
 			float lichen=smoothstep(.594,.742,patine+.101*humidite);
+			if (UV2.y>5.5) {
+				// Écorce sciée et séchée sous abri. Éviter la mousse humide du tronc vivant.
+				lichen=0.;
+				base=base*vec3(1.34,1.219,1.124)+vec3(.039,.017,.007);
+			}
 			base=mix(base,vec3(.131,.219,.046)*(.224+ton*5.7),lichen*.76);
 			base*=.63+.716*patine;
 		} else if (touche == 4.) {
