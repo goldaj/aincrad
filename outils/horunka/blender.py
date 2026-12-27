@@ -25,8 +25,8 @@ from maillage import (
     NOMS,
     COLLISIONS,
 )
-from maisons import maison
-from place import bassin, rue, campagne
+from maisons import LANTERNES, maison
+from place import bassin, rue, campagne, amenagements
 from vegetation import pepiniere
 import numpy as np
 
@@ -137,6 +137,9 @@ def exporter():
         export_skins=False,
         export_morph=False,
     )
+    (MONDE / "lanternes.json").write_text(
+        json.dumps(LANTERNES, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
+    )
     (MONDE / "obstacles.json").write_text(
         json.dumps(COLLISIONS, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
@@ -168,6 +171,7 @@ def main():
     bassin(PROFIL, materiaux)
     rue(PROFIL, materiaux)
     campagne(PROFIL, materiaux, altitude)
+    amenagements(PROFIL, materiaux, altitude)
     pepiniere(materiaux)
     bpy.data.collections["Pépinière"].hide_render = True
     for image in bpy.data.images:

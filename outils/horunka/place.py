@@ -27,6 +27,25 @@ from maillage import (
 from maisons import OR, FONTE, LIN, NOYER, CHENE, CHEVRON, POTERIE, OMBRE, BOIS_BLOND, lampe
 
 
+def voussoir(m, d, ep, angle, n, bas, haut, couleur, chanfrein=0.027):
+    """Pierre rayonnante à joint constant et arête biseautée, à hauteur des yeux."""
+
+    def boucle(h, retrait):
+        a, b = d - ep * 0.5 + retrait, d + ep * 0.5 - retrait
+        demi = pi / n - (0.009 + retrait) / d
+        u, v = (rotation(angle + da)[0] for da in (-demi, demi))
+        return [a * u + h * Y, a * v + h * Y, b * v + h * Y, b * u + h * Y]
+
+    fond = boucle(bas, 0.0)
+    rive = boucle(haut - chanfrein, 0.0)
+    table = boucle(haut, chanfrein)
+    for i in range(4):
+        k = (i + 1) % 4
+        m.face([fond[i], fond[k], rive[k], rive[i]], melange(couleur, 0.71), CHAUX)
+        m.face([rive[i], rive[k], table[k], table[i]], melange(couleur, 1.08), CHAUX)
+    m.face(table, couleur, CHAUX, [(0, 0), (0.72, 0), (0.72, 0.5), (0, 0.5)])
+
+
 def bassin(profil, mat):
     x, z, r = profil["eau"]
     m = Lot("Bassin", (x, profil["sol"], z), groupe="Place")
@@ -36,21 +55,24 @@ def bassin(profil, mat):
     m.fut(Y * 0.066, Y * 0.219, r + 0.093, r + 0.077, "c4ae8c", CHAUX, 28)
     m.fut(Y * 0.521, Y * 0.582, r, r + 0.018, "e3ceb5", CHAUX, 28)
     for k in range(5):
-        d = r - 0.146 if k == 0 else r + 0.035 + 0.68 * (k - 0.5)
-        n = 24 if k == 0 else round(tau * d / 1.055)
+        d = r - 0.125 if not k else r + 0.105 + 0.676 * (k - 0.5)
+        n = 28 if not k else round(tau * d / 0.975)
         for j in range(n):
             angle = tau * (j + (k % 2) / 2) / n
-            direction = rotation(angle)
-            y = 0.691 if not k else rng.uniform(-0.041, -0.025)
-            t = melange("ffedcb" if k == 0 else "dac4a6", rng.uniform(0.79, 1))
-            m.bloc(
-                direction[0] * d + Y * y,
-                (0.439 if k == 0 else 0.645, 0.227 if not k else 0.099, tau * d / n - 0.033),
-                t,
-                CHAUX,
-                direction,
-                False,
+            teinte = melange(
+                "fff1d2" if k == 0 else ["c2aa8d", "d7c6a9", "d5c6b0", "e4d1aa"][k - 1],
+                rng.uniform(0.81, 1),
             )
+            if k == 0:
+                voussoir(m, d, 0.464, angle, n, 0.578, 0.805, teinte)
+            else:
+                voussoir(m, d, 0.664, angle, n, -0.017, rng.uniform(0.028, 0.039), teinte, 0.013)
+    # Liseré de métal et médaillons fixés au fût central.
+    m.fut(Y * 0.58, Y * 0.607, r + 0.008, r + 0.026, "b5915a", LAITON, 28, False)
+    for i in range(12):
+        u, y, v = rotation(i * tau / 12)
+        m.fut(0.392 * u + Y * 1.122, 0.481 * u + Y * 1.122, 0.082, 0.059, OR, LAITON, 6)
+        m.fut(0.475 * u + Y * 1.122, 0.498 * u + Y * 1.122, 0.036, 0.026, "51bfaf", FRUIT, 6)
     m.fut(Y * 0.531, Y * 1.766, 0.58, 0.273, "f7e1bc", BLOC, 12)
     for h, rad in [(1.02, 0.497), (1.212, 0.412), (1.483, 0.453)]:
         m.fut(Y * h, Y * (h + 0.102), rad, rad * 1.07, "e0c290", CHAUX, 12)
@@ -301,3 +323,84 @@ def campagne(profil, mat, altitude):
             m.panneau(p + u * 1.04 + 0.876 * Y, v * 0.624, Y * 1.758 - u * 0.419, "ffd293", BLE, 0.06, True)
         m.obstacle(p + 0.926 * Y, (1.18, 1.91))
     m.finir(mat)
+
+
+def amenagements(profil, mat, sol):
+    """Des points de repos ponctuels. Les accès restent libres."""
+    rng = random.Random(305)
+    for i, (x, z, a) in enumerate(
+        [
+            (-13.94, 8.98, 1.22),
+            (-10.61, 12.891, 0.39),
+            (12.07, 8.869, 0.32),
+            (22.75, -58.72, -0.55),
+            (52.67, 7.183, 0.11),
+            (-36.27, -45.21, -0.37),
+        ]
+    ):
+        m = Lot(f"Banc_{i}", (x, sol(x, z), z), a, "Mobilier")
+        for j in (-1, 0, 1):
+            m.bloc((0, 0.452, j * 0.167), (1.953, 0.086, 0.152), CHENE, BOIS)
+        for j in (-1, 1):
+            for k in (-1, 1):
+                m.bloc((j * 0.77, 0.195, 0.181 * k), (0.138, 0.511, 0.12), NOYER, BOIS)
+            m.poutre((j * 0.804, 0.36, 0.176), (j * 0.804, 1.017, 0.361), 0.101, CHEVRON)
+            m.poutre((j * 0.804, 0.631, -0.247), (j * 0.804, 0.633, 0.31), 0.103, CHENE)
+            m.bloc((j * 0.804, 0.561, -0.183), (0.087, 0.228, 0.088), NOYER, BOIS)
+            m.fut((j * 0.754, 0.775, 0.208), (j * 0.754, 0.775, 0.183), 0.022, 0.025, OR, LAITON, 6)
+        for j in (0, 1):
+            m.bloc((0, 0.736 + 0.181 * j, 0.231 + 0.049 * j), (1.993, 0.157, 0.088), CHENE, BOIS)
+        m.obstacle((0, 0.426, 0.04), (1.991, 0.945, 0.591))
+        if i % 2 == 0:
+            fleurs(m, (1.387, 0, 0.041), 0.987, rng)
+        m.finir(mat)
+    for i, (x, z, a) in enumerate(
+        [(-4.12, -67.427, -0.4), (36.913, -84.77, 1.056), (9.145, -102.326, 0.907)]
+    ):
+        m = Lot(f"Recolte_{i}", (x, sol(x, z), z), a, "Verger")
+        for j in range(2):
+            corbeille(m, (0.917 * j, 0.004, 0.291 * j), rng.uniform(0.727, 0.988))
+        for j in range(5):
+            p = V((rng.uniform(-1.27, 1.41), 0.066, rng.uniform(0.722, 1.41)))
+            m.boule(p, (0.076, 0.071, 0.074), rng.choice(["dd411b", "ef6233", "c6361c"]), FRUIT, 6, 4)
+        m.finir(mat)
+    # Petits massifs le long des bordures, sans ajout de nouveaux arbres au plan.
+    for i, (x, z, a, n) in enumerate(
+        [
+            (7.637, 5.703, 0.121, 13),
+            (-16.887, -11.67, 1.535, 12),
+            (10.372, -16.418, 1.553, 8),
+            (-13.32, 14.01, -0.074, 8),
+            (21.932, 19.92, -0.071, 5),
+            (-36.462, -18.938, -0.403, 9),
+            (27.07, -17.28, -0.238, 6),
+            (-16.11, -51.47, 0.257, 8),
+            (3.903, 37.414, 1.567, 17),
+            (53.331, -19.937, 0.393, 13),
+            (-19.1, 42.277, 0.112, 17),
+        ]
+    ):
+        m = Lot(f"Massif_{i}", (x, sol(x, z), z), a, "Jardins")
+        for j in range(n):
+            q = V((j * 0.431, 0.0, rng.uniform(-0.412, 0.412)))
+            m.boule(
+                q,
+                (rng.uniform(0.279, 0.467), rng.uniform(0.145, 0.316), 0.33),
+                rng.choice(["8eaf33", "92be48", "56883a", "83ae37"]),
+                n=6,
+                etages=3,
+            )
+            for k in range(3):
+                u, y, v = rotation(rng.uniform(-pi, pi))
+                d = q + u * 0.241 + 0.257 * y
+                m.panneau(d, v * 0.732, y * 0.661 + u * 0.225, "e7fa91", BRANCHE, 0.061, True)
+                m.panneau(
+                    d + 0.076 * y,
+                    u * 0.632,
+                    y * rng.uniform(0.414, 0.746) + v * 0.189,
+                    rng.choice([LIN, BLANC, "ff9783", "ffc299"]),
+                    FLEUR,
+                    0.086,
+                    True,
+                )
+        m.finir(mat)

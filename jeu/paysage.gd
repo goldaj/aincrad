@@ -3,7 +3,7 @@ extends Node3D
 
 const Panorama = preload("res://rendu/panorama.gd")
 const HAMEAU = preload("res://art/hameau.glb")
-const PAIRIES = preload("res://art/prairie.png")
+const PRAIRIES = preload("res://art/prairie.png")
 const PLANTES = ["Herbe","Fleurs","Ble","Culture"]
 const TUILE = 32
 const CHAMP = 32.0
@@ -48,7 +48,8 @@ func construire() -> void:
 	niveaux = FileAccess.get_file_as_bytes("res://monde/relief.bin").to_float32_array()
 	assert(niveaux.size()==grille*grille)
 	add_child(ambiance)
-	ambiance.construire(donnees)
+	ambiance.construire(donnees,_json("lanternes"))
+	statistiques["lanternes"] = ambiance.lanternes.size()
 	_matieres()
 	_marque("matieres")
 	_charger_village()
@@ -77,11 +78,11 @@ func _matieres() -> void:
 	masque.generate_mipmaps()
 	enduit.shader = preload("res://rendu/enduit.gdshader")
 	enduit.set_shader_parameter("architecture",preload("res://art/architecture.png"))
-	enduit.set_shader_parameter("prairie",PAIRIES)
+	enduit.set_shader_parameter("prairie",PRAIRIES)
 	feuilles.shader = preload("res://rendu/vegetation.gdshader")
 	feuilles.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
 	terre.shader = preload("res://rendu/sol.gdshader")
-	terre.set_shader_parameter("prairie",PAIRIES)
+	terre.set_shader_parameter("prairie",PRAIRIES)
 	terre.set_shader_parameter("bruit",ambiance.bruit)
 	terre.set_shader_parameter("masque",ImageTexture.create_from_image(masque))
 	terre.set_shader_parameter("etendue",largeur)
@@ -91,13 +92,19 @@ func _charger_village() -> void:
 	village.name = "Village"
 	var batiments := 0
 	for element in village.find_children("*","MeshInstance3D",true,false):
-		var m: Mesh = element.mesh
+		var nom := str(element.name)
+		var prototype := nom.begins_with("Modele_")
+		# Les variantes MultiMesh ont besoin du matériau sur le maillage. Les
+		# façades conservent les surfaces importées, partagées entre instances.
+		var m: Mesh = element.mesh.duplicate() if prototype else element.mesh
 		for i in m.get_surface_count():
 			var original: Material = m.surface_get_material(i)
 			var mat := feuilles if original and original.resource_name == "Dentelles" else enduit
-			m.surface_set_material(i,mat)
-		var nom := str(element.name)
-		if nom.begins_with("Modele_"):
+			if prototype:
+				m.surface_set_material(i,mat)
+			else:
+				element.set_surface_override_material(i,mat)
+		if prototype:
 			modeles[nom.trim_prefix("Modele_")] = m
 			element.free()
 		else:
@@ -356,13 +363,21 @@ func regler(o: Dictionary) -> void:
 	ambiance.regler(o)
 	enduit.set_shader_parameter("soir",o.soir)
 	feuilles.set_shader_parameter("vent",o.vent)
+	feuilles.set_shader_parameter("soir",o.soir)
+	terre.set_shader_parameter("soir",o.soir)
+	terre.set_shader_parameter("vent",o.vent)
 	var q: int = o.vegetation
 	var distances := [0.0,[75.0,93.0,116.0,148.0,190.0][q],[142.0,207.0,311.0,385.0,486.0][q],float(o.horizon)+71.0]
 	for m in foret:
 		var i: int = m.get_meta("niveau")
-		m.visible = distances[i] < o.horizon+67.0
-		m.visibility_range_begin = distances[i]
-		m.visibility_range_end = maxf(distances[i]+1.0,minf(distances[i+1],o.horizon+71.0))
+		# La caméra libre peut s'approcher des cellules qui ne disposent que de silhouettes.
+		var centre := m.custom_aabb.get_center()
+		var rayon_case := Vector2(centre.x,centre.z).length()
+		var premier := 0 if rayon_case < 740.0 else (1 if rayon_case < 995.0 else 2)
+		var debut: float = 0.0 if i == premier else distances[i]
+		m.visible = debut < o.horizon+71.0
+		m.visibility_range_begin = debut
+		m.visibility_range_end = maxf(debut+1.0,minf(distances[i+1],o.horizon+71.0))
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if i == 0 and o.ombres != 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for m in talus:
 		m.visibility_range_end = minf(93.0+q*39.0,o.horizon+29.0)

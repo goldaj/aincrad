@@ -5,6 +5,8 @@ uniform sampler2D prairie : source_color, filter_linear_mipmap_anisotropic, repe
 uniform sampler2D masque : filter_linear_mipmap, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float etendue = 768.0;
+uniform float soir = 0.0;
+uniform float vent = 1.0;
 varying vec3 monde;
 
 void vertex() {
@@ -22,12 +24,13 @@ void fragment() {
 	vec2 tc = (pos+variations*0.8)/etendue+0.5;
 	vec4 code = texture(masque, tc);
 	code *= 1.0-smoothstep(0.492,0.499,max(abs(tc.x-0.5),abs(tc.y-0.5)));
-	float maille = texture(bruit, pos*0.0025+vec2(TIME*0.0007,0.0)).r;
+	float maille = texture(bruit, pos*0.0039-vec2(TIME*0.0013,TIME*0.00034)*vent).r;
 	vec2 uv = pos * 0.195 + variations*0.12;
 	vec3 herbe = pinceau(uv,vec2(0.0));
 	herbe = mix(herbe, pinceau(pos.yx*0.082, vec2(0.0)), 0.29);
-	herbe *= mix(vec3(0.51,0.74,0.88),vec3(1.38,1.15,0.79),smoothstep(0.15,0.82,maille+variations.x*0.49));
-	herbe *= 1.0+variations.y*0.43;
+	herbe *= mix(vec3(0.36,0.66,0.85),vec3(1.29,1.27,0.75),smoothstep(0.15,0.82,maille+variations.x*0.49));
+	herbe *= 1.0+variations.y*0.53;
+	herbe *= mix(vec3(1.),vec3(1.37,.975,.78),soir);
 	vec3 terre = pinceau(pos*0.217+variations*0.061, vec2(0.5,0.0));
 	vec3 pierre = pinceau(pos*0.242,vec2(0.0,0.5));
 	vec3 chemin = mix(terre*vec3(1.03,1.01,0.94), pierre*vec3(1.25,1.15,1.03), smoothstep(0.05,0.94,code.g+variations.y*0.45));
@@ -37,7 +40,9 @@ void fragment() {
 	vec3 potager = mix(herbe*0.71,terre*0.48,lignes);
 	vec3 champ = mix(potager, terre*vec3(1.18,1.07,0.53),smoothstep(0.58,0.87,code.a));
 	couleur = mix(couleur,champ,smoothstep(0.02,0.41,code.a));
-	couleur *= mix(vec3(1.0),vec3(0.44,0.51,0.61),code.b*code.b);
+	float soleil = smoothstep(.226,.587,maille+.074*variations.x);
+	couleur *= mix(vec3(.595,.718,.858),vec3(1.14,1.087,1.021),soleil);
+	couleur *= mix(vec3(1.0),vec3(0.343,0.434,0.541),code.b);
 	ALBEDO = couleur;
 	ROUGHNESS = 1.0;
 }

@@ -45,8 +45,13 @@ PALETTE = {
 BANNIERES = {"restaurant": "c4382e", "armes": "324c67", "objets": "168a83", "auberge": "3e8567"}
 
 
+LANTERNES = []
+
+
 def lampe(m, p, taille=1):
     p = V(p)
+    # Repère du verre en mètres. Le moteur peut éteindre la lumière sans cacher la lanterne.
+    LANTERNES.append([round(v, 4) for v in (*m.monde(p), taille)])
 
     def cone(y0, y1, r0, r1, ton, mat=PLEIN):
         m.fut(p + Y * y0 * taille, p + Y * y1 * taille, r0 * taille, r1 * taille, ton, mat, n=6)

@@ -9,7 +9,9 @@ var lointain := ShaderMaterial.new()
 var bruit: Texture2D
 var ombre_actuelle := -1
 
-func construire(profil: Dictionary) -> void:
+var lanternes: Array[OmniLight3D] = []
+
+func construire(profil: Dictionary, points: Array) -> void:
 	var generateur := FastNoiseLite.new()
 	generateur.seed = 43057
 	generateur.frequency = 0.012
@@ -48,17 +50,35 @@ func construire(profil: Dictionary) -> void:
 	soleil.directional_shadow_split_2 = 0.23
 	soleil.directional_shadow_split_3 = 0.52
 	soleil.directional_shadow_blend_splits = true
-	soleil.shadow_opacity = 0.85
+	soleil.shadow_opacity = 0.96
 	add_child(soleil)
 	_hauteurs()
 	_fontaine(profil)
+	for point in points:
+		var lumiere := OmniLight3D.new()
+		lumiere.name = "Lanterne_%02d"%lanternes.size()
+		lumiere.position = Vector3(point[0],point[1]-.165,point[2])
+		lumiere.light_color = Color("ffac56")
+		lumiere.omni_range = 5.85*sqrt(float(point[3]))
+		lumiere.omni_attenuation = 1.61
+		lumiere.distance_fade_enabled = true
+		lumiere.distance_fade_begin = 29.
+		lumiere.distance_fade_length = 14.
+		lumiere.shadow_enabled = false
+		lumiere.visible = false
+		add_child(lumiere)
+		lanternes.append(lumiere)
 
 func regler(o: Dictionary) -> void:
 	var soir: float = o.soir
-	var dir := Vector3(-0.49,0.8,0.61).normalized().lerp(Vector3(-0.85,0.245,-0.41).normalized(),soir).normalized()
+	for lampe in lanternes:
+		lampe.visible = soir > .01 and o.ombres > 0
+		lampe.light_energy = soir*2.12
+		lampe.distance_fade_begin = [10.,13.,20.,29.,39.][o.ombres]
+	var dir := Vector3(-0.87,0.76,0.38).normalized().lerp(Vector3(-0.85,0.245,-0.41).normalized(),soir).normalized()
 	soleil.look_at(soleil.global_position-dir)
 	soleil.light_color = Color("fff3db").lerp(Color("ffb563"),soir)
-	soleil.light_energy = lerpf(1.03,1.14,soir)
+	soleil.light_energy = lerpf(1.15,1.14,soir)
 	soleil.shadow_enabled = o.ombres != 0
 	soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if o.ombres < 3 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	soleil.directional_shadow_max_distance = [0.0,42.0,72.0,123.0,184.0][o.ombres]
@@ -66,7 +86,7 @@ func regler(o: Dictionary) -> void:
 		ombre_actuelle = o.ombres
 		RenderingServer.directional_shadow_atlas_set_size([1024,2048,3072,4096,8192][o.ombres], true)
 	environnement.ambient_light_color = Color("b7d3ff").lerp(Color("bec3fc"),soir)
-	environnement.ambient_light_energy = lerpf(0.63,0.414,soir)
+	environnement.ambient_light_energy = lerpf(0.493,0.373,soir)
 	environnement.fog_light_color = Color("ccebf6").lerp(Color("ffc18c"),soir)
 	environnement.fog_depth_end = float(o.horizon)
 	environnement.fog_sun_scatter = lerpf(.026,.096,soir)
@@ -93,18 +113,22 @@ func _hauteurs() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5098
 	for i in range(13):
-		var angle := i*TAU/13 + rng.randf_range(-.127,.128)
-		var distance := rng.randf_range(930.0,1696.0)
-		var rayon := rng.randf_range(91.0,216.0)
-		var p := Vector3(sin(angle)*distance, distance*rng.randf_range(.153,.279), -cos(angle)*distance)
+		var angle := i*TAU/13 + rng.randf_range(-.172,.163)
+		var distance := rng.randf_range(904.0,1878.0)
+		var rayon := rng.randf_range(73.0,201.0)
+		var facteur := rng.randf_range(.625,1.19)
+		var haut_lieu := maxf(rayon*facteur*.84+51.,distance*rng.randf_range(.116,.238))
+		var p := Vector3(sin(angle)*distance, haut_lieu, -cos(angle)*distance)
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var niveaux := [Vector2(1,0),Vector2(.986,-.043),Vector2(.59,-.106),Vector2(.329,-.17),
-						Vector2(.182,-.27),Vector2(.103,-.381),Vector2(.054,-.52),Vector2(.004,-.793)]
+		var niveaux := [Vector2(1,0),Vector2(.993,-.019),Vector2(.681,-.066),Vector2(.402,-.124),
+						Vector2(.215,-.196),Vector2(.074,-.327),Vector2(.034,-.493),Vector2(.004,-.818)]
+		for k in niveaux.size():
+			niveaux[k].y *= facteur
 		for j in range(44):
 			var u := Vector3(cos(j*TAU/44),0,sin(j*TAU/44))
 			var v := Vector3(cos((j+1)*TAU/44),0,sin((j+1)*TAU/44))
-			var lumiere := .82+.21*u.x
+			var lumiere := .72-.48*u.x+.08*cos(4.0*j)
 			_quad(st,Vector3.ZERO,u*rayon,v*rayon,Vector3.ZERO,Color(.165,.318,.146))
 			for k in range(niveaux.size()-1):
 				var t: Vector2 = niveaux[k]
@@ -113,22 +137,27 @@ func _hauteurs() -> void:
 				var b := (v*t.x+Vector3.UP*t.y)*rayon
 				var c := (v*q.x+Vector3.UP*q.y)*rayon
 				var d := (u*q.x+Vector3.UP*q.y)*rayon
-				var ton := Color(.057,.133,.195).lerp(Color(.138,.338,.37), float(k)/6.0)
+				var ton := Color(.027,.083,.162).lerp(Color(.147,.373,.404), float(k)/6.0)
 				if k == 0:
-					ton = Color(.198,.307,.223)
+					ton = Color(.233,.428,.178)
 				_quad(st,a,b,c,d,ton*lumiere)
-		for j in range(112):
+		# Les houppiers et les petits pinacles dépassent du rebord, même vus de dessous.
+		for j in range(164):
 			var a := rng.randf_range(0, TAU)
 			var r := sqrt(rng.randf())*.95
 			var centre := Vector3(cos(a),0,sin(a))*r*rayon
-			var haut := (0.046 + pow(rng.randf(),4.0)*.229)*(1.0-.65*r)*rayon
-			var taille := rng.randf_range(.014,.047)*rayon
+			var tour := j%9 == 0
+			var haut := (0.072 + pow(rng.randf(),3.4)*.249)*(1.0-.62*r)*rayon
+			var taille := rng.randf_range(.018,.056)*rayon*(.56 if tour else 1.0)
+			if tour: haut *= 1.24
 			for k in range(5):
 				var u := Vector3(cos(k*TAU/5.0),0,sin(k*TAU/5.0))*taille
 				var v := u.rotated(Vector3.UP,TAU/5.0)
 				var h := Vector3.UP*haut
-				var ton := Color(.135,.249,.192) if j%5 else Color(.418,.436,.317)
-				_quad(st,centre+u,centre+v,centre+v*.49+h,centre+u*.49+h,ton*(.68+.21*k))
+				var ton := Color(.347,.384,.319) if tour else Color(.116,.265,.123)
+				var e := .94 if tour else .28
+				_quad(st,centre+u,centre+v,centre+v*e+h,centre+u*e+h,ton*(.57+.239*k))
+				_quad(st,centre+u*e+h,centre+v*e+h,centre+h*1.16,centre+h*1.16,ton*.8)
 		_surface("Balcon_celeste_%02d"%i,st,lointain,p)
 
 func _fontaine(profil: Dictionary) -> void:
