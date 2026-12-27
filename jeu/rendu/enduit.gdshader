@@ -92,12 +92,18 @@ void fragment() {
 		source=touche==1. ? 4. : touche==8. ? 5. : 6.;
 		profondeur=UV2.y>7.5 ? .002 : .013;
 		force=UV2.y>7.5 ? .618 : .901;
+	} else if (touche == 45.) {
+		source=7.;
+		profondeur=.001;
+		rotation=vec2(.079);
+		force=.512;
 	} else if (touche == 28. || touche == 29.) {
 		source=touche-21.;
 		force=1.02;
 		profondeur=.015;
 	}
 	vec2 coord = UV*rotation;
+	if (touche==45.) coord+=MODEL_MATRIX[3].xz*.817;
 	vec2 tang = vec2(dot(VIEW,TANGENT),-dot(VIEW,BINORMAL))/(.325+abs(dot(VIEW,NORMAL)));
 	if (bois) {
 		coord = vec2(-coord.y,coord.x);
@@ -156,6 +162,11 @@ void fragment() {
 		} else if (touche == 4.) {
 			base*=.038+pigmentation*vec3(2.208,2.493,3.164);
 			base*=.692+.627*patine;
+		} else if (touche==45.) {
+			float nature=fract(sin(dot(MODEL_MATRIX[3].xz,vec2(12.014,32.13)))*3231.34);
+			base*=mix(vec3(.197,.164,.12),vec3(.947,.92,.886),nature);
+			base*=.439+ton*3.418;
+			rugosite=.84;
 		} else if (source>=7.) {
 			if (touche==20. && UV2.y>5.5) {
 				float vase=smoothstep(.632,.773,patine+t*.061);

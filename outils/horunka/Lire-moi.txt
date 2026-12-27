@@ -26,6 +26,11 @@ Sur PC
 
 Cinq qualités sont disponibles. Commencez en mode Équilibré. Ajustez la portée
 de vue, la végétation, les ombres et l’échelle de rendu selon votre machine.
+Le bouton Auto adapte la résolution 3D à la taille de la fenêtre. Déplacer
+le curseur fixe le pourcentage. Ultra commence à 120 % et peut demander
+beaucoup de puissance, surtout en plein écran sur une dalle 4K.
+Les réglages de la version 0.2 sont dans preferences-0.2.cfg. Les anciennes
+commandes, le son et le champ de vision sont repris au premier démarrage.
 Si nécessaire, Horunka-Leger.cmd démarre en fenêtre avec un rendu simplifié.
 Le moteur utilise Vulkan. Gardez le pilote de la carte graphique à jour.
 
@@ -49,4 +54,5 @@ PC VR expérimental
 Projet indépendant de fans, non officiel. Les emplacements et ornements
 interprétés sont décrits dans la documentation du projet.
 https://github.com/goldaj/aincrad/tree/main/docs/horunka
-Les licences du moteur et des polices figurent dans le dossier Licences.
+Le dossier Licences contient les licences du projet, du moteur et des
+polices, ainsi que les crédits des ressources de Poly Haven.

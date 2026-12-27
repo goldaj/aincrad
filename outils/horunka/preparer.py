@@ -15,7 +15,7 @@ import sys
 import zlib
 
 import numpy as np
-from vallons import relief as vallons
+from vallons import bruit, relief as vallons, triangle, hauteur_campagne, PAS_TERROIR, DEMI_TERROIR
 
 ROOT = Path(__file__).resolve().parents[2]
 # Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
@@ -279,18 +279,101 @@ def relief(plateau, centre):
     return (sol + relief).astype("<f4")
 
 
-def hauteur(sol, x, z):
-    u, v = (x + DEMI) / PAS, (z + DEMI) / PAS
-    i, j = np.asarray(u).astype(int), np.asarray(v).astype(int)
-    a, b = u - i, v - j
-    # Même diagonale que les triangles du sol et le HeightMapShape.
-    gauche = sol[j, i] + (sol[j, i + 1] - sol[j, i]) * a + (sol[j + 1, i] - sol[j, i]) * b
-    droite = (
-        sol[j + 1, i + 1]
-        + (sol[j + 1, i] - sol[j + 1, i + 1]) * (1 - a)
-        + (sol[j, i + 1] - sol[j + 1, i + 1]) * (1 - b)
+def terroir(grille, couches, traces, chemins, profil):
+    """Modeler les chemins et les talus du hameau, sans toucher aux ancrages de la carte."""
+    pas = PAS_TERROIR
+    demi = DEMI_TERROIR
+    n = round(2 * demi / pas) + 1
+    x = np.arange(n, dtype=float)[None, :] * pas - demi
+    z = x.T
+    socle = triangle(grille, PAS, x, z)
+    # Largeur d'emprise de chaque voie, projections sur sa polyligne réelle.
+    # Les accotements sont modelés indépendamment à droite et à gauche.
+    bermes = np.zeros_like(socle)
+    pourtour = np.zeros_like(socle)
+    for num, voie in enumerate(chemins):
+        demie = voie["largeur"] * 0.58
+        marge = demie + 4.0
+        for (u, v), (a, b) in zip(voie["points"], voie["points"][1:]):
+            i = max(0, int((min(u, a) - marge + demi) / pas))
+            j = max(0, int((min(v, b) - marge + demi) / pas))
+            k = min(n, 1 + int((max(u, a) + marge + demi) / pas))
+            f = min(n, 1 + int((max(v, b) + marge + demi) / pas))
+            if k <= i or f <= j:
+                continue
+            xx = x[:, i:k]
+            zz = z[j:f, :]
+            dx, dz = a - u, b - v
+            t = np.clip(((xx - u) * dx + (zz - v) * dz) / max(0.001, dx * dx + dz * dz), 0, 1)
+            d = np.hypot(xx - u - t * dx, zz - v - t * dz) - demie
+            irr = bruit(xx, zz, 2.4, num + 46)
+            epaulement = 0.74 + bruit(xx, zz, 5.6, num + 18) * 0.87
+            talus = np.exp(-(((d - 0.41 - irr * 0.785) / epaulement) ** 2))
+            fosse = np.exp(-(((d - 0.13) / 0.72) ** 2))
+            cible = bermes[j:f, i:k]
+            np.maximum(cible, talus * (0.39 + 0.74 * irr), out=cible)
+            bord = pourtour[j:f, i:k]
+            np.maximum(bord, fosse, out=bord)
+    texel = (x + TAILLE * 0.5) * N / TAILLE - 0.5
+    i = np.floor(texel).astype(int)
+    a = texel - i
+
+    def echantillon(table):
+        p = table[i.T, i] * (1 - a) + table[i.T, i + 1] * a
+        q = table[i.T + 1, i] * (1 - a) + table[i.T + 1, i + 1] * a
+        return p * (1 - a.T) + q * a.T
+
+    route, pierre, _, culture = couches
+    route = echantillon(route)
+    pierre = echantillon(pierre)
+    culture = echantillon(culture)
+    texel = (x + TAILLE * 0.25) * N * 2 / TAILLE - 0.5
+    i = np.floor(texel).astype(int)
+    a = texel - i
+    orniere = echantillon(traces[:, :, 1])
+    mediane = echantillon(traces[:, :, 0])
+    # Protéger la place, les terrasses et le voisinage des fondations.
+    libre = lisser((np.hypot(0.98 * x, 1.08 * z) - 29.0) / 14.0)
+    for plan in profil["batis"]:
+        u, v, w, d, angle = plan["plan"]
+        xx = (x - u) * math.cos(angle) + (z - v) * math.sin(angle)
+        zz = (z - v) * math.cos(angle) - (x - u) * math.sin(angle)
+        libre *= lisser((np.maximum(abs(xx) - w * 0.5, abs(zz) - d * 0.5) - 3.5) / 4.3)
+    libre *= lisser((demi - 1.0 - np.maximum(abs(x), abs(z))) / 12.0)
+    libre *= 1.0 - lisser((pierre - 0.024) / 0.27)
+    # Les meules, la grange et les deux colonnes conservent leurs socles.
+    for u, v, r in [(-19, -55, 4.0), (55, -9, 12.0), *[(u, v, 2.45) for u, v in profil["meules"]]]:
+        libre *= lisser((np.hypot(x - u, z - v) - r) / 2.3)
+    tache = bruit(x, z, 8.73, 28)
+    terre = bruit(x, z, 1.428, 6) - 0.5
+    sable = bruit(x, z, 0.698, 9) - 0.5
+    ride = bruit(x, z, 3.8, 5) - 0.5
+    friche = bruit(x, z, 14.61, 18) - 0.5
+    raie = (x * 0.99755 + z * 0.06994) * 5.984 - 1.78
+    rang = (
+        (0.047 * np.cos(raie) + 0.037 * terre)
+        * lisser((culture - 0.06) / 0.32)
+        * (1.0 - lisser((culture - 0.639) / 0.21))
     )
-    return np.where(a + b <= 1, gauche, droite)
+    plantation = lisser((culture - 0.053) / 0.39)
+    sol = (0.081 * terre + 0.041 * sable + 0.153 * ride + 0.427 * friche) * (0.337 + 1.316 * tache)
+    sol += bermes * (0.094 + 0.352 * tache) - 0.064 * pourtour
+    sol = sol * (1 - plantation) + plantation * (0.035 * ride + 0.029 * terre + rang)
+    bande = 0.026 * terre + 0.016 * sable + 0.035 * ride
+    bande += mediane * (0.029 + 0.021 * friche) - orniere * (0.039 + 0.054 * tache)
+    sol = sol * (1.0 - route) + bande * route
+    fin = (socle + sol * libre).astype("<f4")
+    assert np.isfinite(fin).all() and np.max(np.abs(fin - socle)) < 1.125
+    for ligne in (0, -1):
+        assert np.allclose(fin[ligne], socle[ligne], rtol=0, atol=0.00001)
+        assert np.allclose(fin[:, ligne], socle[:, ligne], rtol=0, atol=0.00001)
+    return fin
+
+
+def hauteur(sol, x, z):
+    if isinstance(sol, tuple):
+        return hauteur_campagne(sol[0], PAS, sol[1], x, z)
+    return triangle(sol, PAS, x, z)
 
 
 def index(x):
@@ -517,6 +600,20 @@ def abords(sol, couches, arbres, chemins):
         for _ in range(26):
             u, v = x + rng.gauss(0, d * 0.6), z + rng.gauss(0, d * 0.39)
             entourage(u, v, 0.731, rng.randint(3, 8), rng.choice([0, 1, 1, 3, 3, 4]))
+    # Une taille et un ancrage par éclat, aussi sur les talus et les ornières.
+    # Le tirage garde la répartition des autres espèces identique.
+    groupes = [item for item in resultat if item[4] == 42]
+    resultat = [item for item in resultat if item[4] != 42]
+    rng = random.Random(GRAINE + 741)
+    for x, z, e, angle, _, _ in groupes:
+        radius = max(0.013, min(0.221, e * rng.uniform(0.047, 0.128)))
+        noter(x, z, radius, 42, -0.104 * radius, angle)
+        for _ in range(rng.randint(2, 7) if max(abs(x), abs(z)) < 172 else 1):
+            t = rng.uniform(-math.pi, math.pi)
+            d = e * rng.uniform(0.094, 0.932)
+            u, v = x + math.cos(t) * d, z + math.sin(t) * d
+            rad = radius * rng.uniform(0.168, 0.727)
+            noter(u, v, rad, 42, -0.074 * rad)
     a, b = np.asarray(resultat).T[:2]
     h = hauteur(sol, a, b)
     for ligne, y in zip(resultat, h):
@@ -526,7 +623,7 @@ def abords(sol, couches, arbres, chemins):
 
 
 def passage(chemins):
-    """Traces de roues à longueur'endroit où passent les charrettes. Un canal pour la
+    """Traces de roues à l'endroit où passent les charrettes. Un canal pour la
     bande tassée, un pour ses ornières. L'extérieur du village reste franchissable."""
     toile = np.zeros((N, N, 2), dtype=np.float32)
     pixel = TAILLE / (2 * N)
@@ -564,6 +661,7 @@ def passage(chemins):
             np.maximum(p[:, :, 1], orniere, out=p[:, :, 1])
             cumul += longueur
     (OUT / "passage.bin").write_bytes(zlib.compress(np.rint(toile * 255.0).astype("u1").tobytes(), level=6))
+    return toile
 
 
 def semer(sol, couches):
@@ -616,10 +714,18 @@ def semer(sol, couches):
                 if k == 3:
                     for tx, tz, e in zip(a, b, tailles):
                         ellipse(ombre, tx, tz, 0.49 * e, 0.48 * e, 0.78, 0.85)
-                donnees.extend(struct.pack("<hhII", i, j, k, effectif))
-                donnees.extend(
-                    np.stack([a, y, b, t[ids] * 6.283185, tailles], axis=1).astype("<f4").tobytes()
-                )
+                ensemble = np.stack([a, y, b, t[ids] * math.tau, tailles], axis=1).astype("<f4")
+                if k == 3:
+                    # La planche de légumes porte un modèle rapproché très dense. Garder
+                    # les coordonnées réelles dans chaque groupe pour la portée de vue.
+                    groupes = np.floor(ensemble[:, [0, 2]] / 8).astype(int)
+                    for ci, cj in np.unique(groupes, axis=0):
+                        rangs_courts = ensemble[(groupes[:, 0] == ci) & (groupes[:, 1] == cj)]
+                        donnees.extend(struct.pack("<hhII", ci, cj, k, len(rangs_courts)))
+                        donnees.extend(rangs_courts.tobytes())
+                else:
+                    donnees.extend(struct.pack("<hhII", i, j, k, effectif))
+                    donnees.extend(ensemble.tobytes())
                 totaux[k] += effectif
     (OUT / "semis.bin").write_bytes(donnees)
     return totaux
@@ -666,9 +772,13 @@ def main():
     }
     chemins = raccords(p, cadre, profil)
     couches = routes(chemins, profil)
-    passage(chemins)
-    sol = relief(p, cadre)
-    (OUT / "relief.bin").write_bytes(sol.tobytes())
+    traces = passage(chemins)
+    grille = relief(p, cadre)
+    fin = terroir(grille, couches, traces, chemins, profil)
+    del traces
+    (OUT / "relief.bin").write_bytes(grille.tobytes())
+    (OUT / "terroir.bin").write_bytes(fin.tobytes())
+    sol = (grille, fin)
     arbres, locaux = bois(zone, profil, cadre, sol, couches)
     assert locaux == 79 and sum(t[4] for t in arbres) == 25
     detail = abords(sol, couches, arbres, chemins)
@@ -681,13 +791,14 @@ def main():
             centre=[cadre.x, cadre.y],
             pas=PAS,
             demi=DEMI,
+            terroir=dict(pas=PAS_TERROIR, demi=DEMI_TERROIR),
             masque=N,
             etendue=TAILLE,
             rayon=RAYON,
             semis=semis,
             details=detail,
             locaux=locaux,
-            sol=round(float(sol[DEMI // PAS, DEMI // PAS]), 3),
+            sol=round(hauteur(sol, 0.0, 0.0), 3),
             sites=[
                 [r["id"], r["titre"], round(r["x"] - cadre.x, 3), round(r["y"] - cadre.y, 3)]
                 for r in zone["reperes"]
@@ -696,7 +807,7 @@ def main():
     )
     ecrire(OUT / "quartier.json", profil)
     print(
-        f"{locaux} arbres du quartier, {len(arbres)} au total, {sum(semis)} touffes, {sol.shape[0]}² altitudes"
+        f"{locaux} arbres du quartier, {len(arbres)} au total, {sum(semis)} touffes, {grille.shape[0]}² + {fin.shape[0]}² altitudes"
     )
 
 

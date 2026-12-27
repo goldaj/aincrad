@@ -22,7 +22,7 @@ from maillage import (
     TRONC,
     FLEUR,
     BLANC,
-    ROC,
+    SILEX,
     melange,
 )
 
@@ -118,47 +118,74 @@ def prairie(mat, rng):
             m.panneau(p + a * 0.136, b * 0.737, Y * 0.57 + a * 0.623, "daffca", typ, 0.031, True)
         m.panneau(u * 0.415 + Y * 0.194, v * 0.879, Y * 0.663, "ceff6f", FOUGERE, 0.024, True)
     m.finir(mat)
-    # Granulats libres, tessons et dépôts organiques le long des chemins.
-    for nom, n in (("Galets", 12), ("Humus", 19)):
-        m = lot(nom)
-        for i in range(n):
-            u, _, v = rotation(i * 2.3999)
-            p = u * rng.uniform(0.012, 0.417)
-            if nom == "Galets":
-                r = rng.uniform(0.024, 0.131)
-                m.boule(
-                    p,
-                    (r, r * rng.uniform(0.267, 0.586), r * rng.uniform(0.37, 0.88)),
-                    rng.choice(["a49583", "bdb9ac", "a59579", "9c9587", "7e7565"]),
-                    ROC,
-                    7,
-                    5,
-                    0.24,
+    # Une seule pierre par transformation. Les plaques de graviers s'appuient
+    # individuellement sur le relief. Le shader modifie la teinte selon la position.
+    m = lot("Galets")
+    flanc = [
+        (0.846, -0.386),
+        (0.21, -0.714),
+        (-0.538, -0.611),
+        (-0.934, -0.137),
+        (-0.746, 0.428),
+        (-0.272, 0.663),
+        (0.569, 0.614),
+        (1.0, 0.165),
+    ]
+    ranges = []
+    for ech, h, d in (
+        (0.63, -0.44, -0.11),
+        (1.0, -0.12, 0.0),
+        (0.937, 0.112, 0.03),
+        (0.643, 0.316, 0.012),
+        (0.415, 0.383, -0.079),
+    ):
+        points = []
+        for i, (x, z) in enumerate(flanc):
+            u, _, v = rotation(0.0)
+            p = u * (x * ech + d) + v * (z * ech + 0.068 * math.sin(4.3 * i + ech * 2.7))
+            points.append(p + Y * (h + 0.047 * math.sin(i * 3.679 + ech * 0.64) + 0.054 * x))
+        if ranges:
+            bas = ranges[-1]
+            j = len(ranges) - 1
+            for i, a in enumerate(points):
+                b = (i + 1) % len(points)
+                teinte = melange(
+                    "d6c6ab", (0.328, 0.629, 0.823, 0.956)[j] * (0.961 + 0.125 * math.cos(i * 3.825))
                 )
-            else:
-                u, _, v = rotation(rng.uniform(0, math.tau))
-                h = rng.uniform(0.053, 0.133)
-                a = p + Y * rng.uniform(0.005, 0.03)
-                b = a + u * h
-                d = a - u * h * 0.23
-                ligne = [
-                    d,
-                    a + v * h * 0.27 + u * h * 0.232 + Y * 0.006,
-                    b,
-                    a - v * h * 0.28 + u * h * 0.4 + Y * rng.uniform(0.0, 0.017),
-                ]
-                ton = rng.choice(["7a5832", "90833a", "ad733b", "672f1d", "92813b", "b3a94a", "e3bc76"])
-                m.face([ligne[0], ligne[1], ligne[2]], ton)
-                m.face([ligne[0], ligne[2], ligne[3]], melange(ton, 0.72))
-                if i % 5 == 1:
-                    m.courbe(
-                        [p + 0.015 * Y, p + 0.133 * u + 0.013 * Y, p + 0.267 * u + 0.05 * v + 0.016 * Y],
-                        [0.012, 0.011, 0.007],
-                        "765137",
-                        TRONC,
-                        5,
-                    )
-        m.finir(mat)
+                m.face([bas[i], bas[b], points[b], a], teinte, SILEX)
+        ranges.append(points)
+    for i, a in enumerate(ranges[-1]):
+        m.face([a, ranges[-1][(i + 1) % len(flanc)], Y * 0.414], "d5c7ac", SILEX)
+    m.finir(mat)
+
+    # Litière forestière et brindilles à la base des arbres.
+    m = lot("Humus")
+    for i in range(19):
+        u, _, v = rotation(i * 2.3999)
+        p = u * rng.uniform(0.012, 0.417)
+        u, _, v = rotation(rng.uniform(0, math.tau))
+        h = rng.uniform(0.053, 0.133)
+        a = p + Y * rng.uniform(0.005, 0.03)
+        b = a + u * h
+        d = a - u * h * 0.23
+        ligne = [
+            d,
+            a + v * h * 0.27 + u * h * 0.232 + Y * 0.006,
+            b,
+            a - v * h * 0.28 + u * h * 0.4 + Y * rng.uniform(0.0, 0.017),
+        ]
+        ton = rng.choice(["7a5832", "90833a", "ad733b", "672f1d", "92813b", "b3a94a", "e3bc76"])
+        m.face([ligne[0], ligne[1], ligne[2]], ton)
+        m.face([ligne[0], ligne[2], ligne[3]], melange(ton, 0.72))
+        if i % 5 == 1:
+            m.courbe(
+                [p + 0.015 * Y, p + 0.133 * u + 0.013 * Y, p + 0.267 * u + 0.05 * v + 0.016 * Y],
+                [0.012, 0.011, 0.007],
+                "765137",
+                TRONC,
+                5,
+            )
+    m.finir(mat)
 
 
 def pepiniere(mat):

@@ -7,6 +7,8 @@ var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
 	preload("res://art/modeles.glb"),preload("res://art/horizons.glb")]
 const Matieres = preload("res://rendu/matieres.gd")
+const Terroir = preload("res://rendu/terroir.gd")
+var terroir:=Terroir.new()
 const Prairie = preload("res://rendu/prairie.gd")
 const Herbier = preload("res://rendu/herbier.gd")
 const PLANTES = ["Herbe","Fleurs","Ble","Culture"]
@@ -57,6 +59,7 @@ func construire() -> void:
 	rayon = donnees.rayon
 	niveaux = FileAccess.get_file_as_bytes("res://monde/relief.bin").to_float32_array()
 	assert(niveaux.size()==grille*grille)
+	terroir.charger(donnees.terroir)
 	add_child(ambiance)
 	ambiance.construire(donnees,_json("lanternes"))
 	statistiques["lanternes"] = ambiance.lanternes.size()
@@ -73,7 +76,7 @@ func construire() -> void:
 	herbier.importer(modeles,ambiance.bruit)
 	statistiques["herbier"]=herbier.noms.size()
 	add_child(prairie)
-	prairie.initialiser(masque_gpu,niveaux,grille,pas,largeur,modeles,donnees.parcelles,ornieres)
+	prairie.initialiser(masque_gpu,niveaux,grille,pas,largeur,modeles,donnees.parcelles,ornieres,terroir)
 	_marque("batis")
 	_sol()
 	_marque("relief")
@@ -179,14 +182,9 @@ func _charger_village() -> void:
 	add_child(village)
 
 func altitude(p: Vector3) -> float:
-	var u := clampf((p.x+demi)/pas,0.0,grille-1.001)
-	var v := clampf((p.z+demi)/pas,0.0,grille-1.001)
-	var i := int(v)*grille+int(u)
-	var a := u-floorf(u)
-	var b := v-floorf(v)
-	if a+b <= 1.0:
-		return niveaux[i]+a*(niveaux[i+1]-niveaux[i])+b*(niveaux[i+grille]-niveaux[i])
-	return niveaux[i+grille+1]+(niveaux[i+grille]-niveaux[i+grille+1])*(1.0-a)+(niveaux[i+1]-niveaux[i+grille+1])*(1.0-b)
+	if maxf(absf(p.x),absf(p.z))<=terroir.demi:
+		return Terroir.hauteur(p,terroir.niveaux,terroir.grille,terroir.demi,terroir.pas)
+	return Terroir.hauteur(p,niveaux,grille,demi,pas)
 
 func surface(p: Vector3) -> Color:
 	var i := clampi(int((p.x/largeur+.5)*taille),0,taille-1)
@@ -205,8 +203,8 @@ func _sol() -> void:
 	for z in grille:
 		for x in grille:
 			var i := z*grille+x
-			var dx := niveaux[maxi(0,i-1)]-niveaux[mini(i+1,niveaux.size()-1)]
-			var dz := niveaux[maxi(0,i-grille)]-niveaux[mini(i+grille,niveaux.size()-1)]
+			var dx := niveaux[i-1 if x>0 else i]-niveaux[i+1 if x<grille-1 else i]
+			var dz := niveaux[i-grille if z>0 else i]-niveaux[i+grille if z<grille-1 else i]
 			normals[i] = Vector3(dx,pas*2.0,dz).normalized()
 	var lot := Node3D.new()
 	lot.name = "Terrain"
@@ -226,7 +224,20 @@ func _sol() -> void:
 			arrays.resize(Mesh.ARRAY_MAX)
 			arrays[Mesh.ARRAY_VERTEX] = sommets
 			arrays[Mesh.ARRAY_NORMAL] = normales
-			arrays[Mesh.ARRAY_INDEX] = indices
+			var select:=indices
+			var x0:=x*pas-demi
+			var z0:=z*pas-demi
+			if maxi(x0,z0)<terroir.demi and mini(x0,z0)+TUILE*pas > -terroir.demi:
+				select=PackedInt32Array()
+				for j in TUILE:
+					for k in TUILE:
+						var u:=x0+k*pas
+						var v:=z0+j*pas
+						if u>=-terroir.demi and u<terroir.demi and v>=-terroir.demi and v<terroir.demi:
+							continue
+						var debut:=(j*TUILE+k)*6
+						select.append_array(indices.slice(debut,debut+6))
+			arrays[Mesh.ARRAY_INDEX] = select
 			var m := ArrayMesh.new()
 			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 			var dalle := MeshInstance3D.new()
@@ -235,21 +246,12 @@ func _sol() -> void:
 			dalle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			lot.add_child(dalle)
 			relief.append(dalle)
+	terroir.carreaux(lot,terre,niveaux,grille,pas,relief)
 	var corps := StaticBody3D.new()
 	corps.name = "Marche"
 	corps.collision_layer = 1
 	corps.collision_mask = 0
-	var volume := CollisionShape3D.new()
-	var forme := HeightMapShape3D.new()
-	forme.map_width = grille
-	forme.map_depth = grille
-	var brut := niveaux.duplicate()
-	for i in brut.size():
-		brut[i] /= pas
-	forme.map_data = brut
-	volume.shape = forme
-	volume.scale = Vector3.ONE*pas
-	corps.add_child(volume)
+	terroir.marches(corps,niveaux,grille,pas)
 	add_child(corps)
 
 func _forme(corps: StaticBody3D, p: Vector3, forme: Shape3D, angle := 0.0) -> void:
@@ -376,6 +378,13 @@ func _bois() -> void:
 		var type: int = item[4]
 		var cle := Vector3i(floori(p.x/CHAMP),type,floori(p.z/CHAMP))
 		var b: Basis=Basis(Vector3.UP,item[3])*herbier.inclinaisons[type]
+		if type==42 or type==43:
+			var d:=.128
+			var pente:=Vector3(altitude(p-Vector3.RIGHT*d)-altitude(p+Vector3.RIGHT*d),
+				2.*d,altitude(p-Vector3.BACK*d)-altitude(p+Vector3.BACK*d)).normalized()
+			b=Basis(Quaternion(Vector3.UP,pente))*b
+			if type==42:
+				b=b*Basis.from_scale(Vector3(1.,.876+.316*cos(p.z*17.61),.907+.304*sin(p.x*19.711)))
 		var t := Transform3D(b.scaled(Vector3.ONE*r),p)
 		if not ensembles.has(cle):
 			ensembles[cle] = []
@@ -420,9 +429,14 @@ func _herbages() -> void:
 			tampon[h+8] = -v
 			tampon[h+10] = u
 			tampon[h+11] = brut[k+2]
-		semis.append(_instances(PLANTES[espece],tampon,cle,CHAMP,espece))
+		var semence:=_instances(PLANTES[espece],tampon,cle,8.0 if espece==3 else CHAMP,espece)
+		semis.append(semence)
 		if espece==3:
-			semis.append(_instances("Rosette",tampon,cle,CHAMP,4))
+			var rosette:=_instances("Rosette",tampon,cle,8.0,4)
+			var bornes := semence.multimesh.get_aabb().merge(rosette.multimesh.get_aabb())
+			semence.custom_aabb=bornes
+			rosette.custom_aabb=bornes
+			semis.append(rosette)
 			var commun: AABB=semis[-2].multimesh.get_aabb().merge(semis[-1].multimesh.get_aabb())
 			semis[-1].custom_aabb=commun
 			semis[-2].custom_aabb=commun
@@ -440,7 +454,14 @@ func _feuillage(fin: bool) -> void:
 	feuilles.set_shader_parameter("ramures",preload("res://art/ramures.png"))
 	feuilles.set_shader_parameter("campagne",preload("res://art/campagne.png"))
 
+var profil_sol:=2
+
+func _process(_dt: float) -> void:
+	var cam:=get_viewport().get_camera_3d()
+	if cam: terroir.ajuster(cam.global_position,profil_sol)
+
 func regler(o: Dictionary) -> void:
+	profil_sol=o.qualite
 	_feuillage(o.vegetation >= 3)
 	ambiance.regler(o)
 	atelier.regler(o)
@@ -489,7 +510,7 @@ func regler(o: Dictionary) -> void:
 		m.multimesh.visible_instance_count = ceili(m.multimesh.instance_count*couverture)
 		m.visibility_range_end = minf([44.0,57.0,74.0,95.0,133.0][q] if not champ else 178.0,o.horizon+23.0)
 		if i==3 or i==4:
-			var details: float=[24.,30.,39.,49.,68.][q]
+			var details: float=[8.,12.,16.,31.,54.][q]
 			if i==3: m.visibility_range_begin=details
 			else: m.visibility_range_end=details
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (champ and o.ombres >= 3) or (i==4 and o.ombres>=2) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

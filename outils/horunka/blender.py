@@ -10,6 +10,7 @@ import numpy as np
 ICI = Path(__file__).resolve().parent
 # Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
 sys.path.insert(0, str(ICI))
+from vallons import hauteur_campagne  # noqa: E402
 from maillage import (  # noqa: E402
     BLOC,
     BOIS,
@@ -234,19 +235,13 @@ def main():
         maison(plan, materiaux, pieces)
     sol = np.fromfile(MONDE / "relief.bin", dtype="<f4")
     n = round(len(sol) ** 0.5)
+    grille = sol.reshape(n, n)
+    fin = np.fromfile(MONDE / "terroir.bin", dtype="<f4")
+    t = round(len(fin) ** 0.5)
+    terroir = fin.reshape(t, t)
 
     def altitude(x, z):
-        i, j = (x + PROFIL["demi"]) / PROFIL["pas"], (z + PROFIL["demi"]) / PROFIL["pas"]
-        a, b = int(i), int(j)
-        k = b * n + a
-        u, v = i - a, j - b
-        if u + v <= 1.0:
-            return float(sol[k] + (sol[k + 1] - sol[k]) * u + (sol[k + n] - sol[k]) * v)
-        return float(
-            sol[k + n + 1]
-            + (sol[k + n] - sol[k + n + 1]) * (1 - u)
-            + (sol[k + 1] - sol[k + n + 1]) * (1 - v)
-        )
+        return hauteur_campagne(grille, PROFIL["pas"], terroir, x, z)
 
     toitures(PROFIL["batis"], materiaux, pieces)
     affaires(PROFIL["batis"], materiaux, pieces)

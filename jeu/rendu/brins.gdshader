@@ -24,19 +24,28 @@ float hash(vec2 p) {
 	return fract((z.x+z.y)*z.z);
 }
 
-float relief(vec2 st) {
-	float n=float(textureSize(hauteurs,0).x);
-	vec2 uv=st/pas+(n-1.)*.5;
+uniform sampler2D terroir : filter_nearest, repeat_disable;
+uniform float intervalle=.3125;
+float triangle_sol(vec2 st, sampler2D terrain, float maille) {
+	float n=float(textureSize(terrain,0).x);
+	vec2 uv=st/maille+(n-1.)*.5;
 	vec2 f=fract(uv);
 	ivec2 a=ivec2(clamp(floor(uv),vec2(0.),vec2(n-2.)));
-	float b = texelFetch(hauteurs,a+ivec2(1,0),0).r;
-	float c = texelFetch(hauteurs,a+ivec2(0,1),0).r;
+	float b = texelFetch(terrain,a+ivec2(1,0),0).r;
+	float c = texelFetch(terrain,a+ivec2(0,1),0).r;
 	if (f.x+f.y<1.) {
-		float h = texelFetch(hauteurs,a,0).r;
+		float h = texelFetch(terrain,a,0).r;
 		return h+(b-h)*f.x+(c-h)*f.y;
 	}
-	float h = texelFetch(hauteurs,a+ivec2(1,1),0).r;
+	float h = texelFetch(terrain,a+ivec2(1,1),0).r;
 	return h+(c-h)*(1.-f.x)+(b-h)*(1.-f.y);
+}
+
+
+float relief(vec2 st) {
+	float demi=intervalle*float(textureSize(terroir,0).x-1)*.5;
+	if(max(abs(st.x),abs(st.y))<demi) return triangle_sol(st,terroir,intervalle);
+	return triangle_sol(st,hauteurs,pas);
 }
 
 void vertex(){
@@ -65,7 +74,7 @@ void vertex(){
 		vec2 sillons=textureLod(passage,racine*(2./etendue)+.5,.0).rg;
 		float mousse=smoothstep(.22,.91,sillons.x-sillons.y)*smoothstep(.306,.83,s+filon*.47);
 		float liseron=(1.-smoothstep(.29,.7,code.r))*(1.-sillons.y);
-		jardin=max(jardin,.41*max(mousse,liseron)*(1.-smoothstep(.0,.13,code.g)));
+		jardin=max(jardin,.41*max(mousse*(.269+.793*smoothstep(.25,.71,pousses(racine))),liseron)*(1.-smoothstep(.0,.13,code.g)));
 	}
 	nervure=UV2.y;
 	enveloppe_grain=UV2.x>35.51?1.:0.;

@@ -18,7 +18,7 @@ GRÈS, ÉTOFFE, GRAVURE, CUIVRE, TERRE, ÉMAIL, FEU = range(20, 27)
 CHAUME, ROC, MOUSSE = range(27, 30)
 CHENE_VERT, HETRE_VERT, POMMIER, FLORAISON = range(30, 34)
 BRIN, TIGE, GRAIN, CULTURE, HERBE_FINE, FLEURS_SAUVAGES, EPI, POTAGER = range(34, 42)
-FER, PATE, TOILE = range(42, 45)
+FER, PATE, TOILE, SILEX = range(42, 46)
 
 
 def decoupe(t):
@@ -82,6 +82,7 @@ NOMS = [
     "Acier",
     "Croûte",
     "Nappe",
+    "Silex",
 ]
 BLANC = "ffffff"
 COLLISIONS = []

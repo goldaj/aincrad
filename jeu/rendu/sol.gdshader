@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
 
+uniform sampler2D terroir : filter_nearest, repeat_disable;
+uniform float intervalle=.3125;
 uniform sampler2D masque : filter_linear_mipmap, repeat_disable;
 uniform sampler2D passage : filter_linear_mipmap, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
@@ -13,6 +15,16 @@ varying vec3 monde;
 
 void vertex() {
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (UV2.x>.5) {
+		int n=textureSize(terroir,0).x-1;
+		ivec2 p=ivec2(round(monde.xz/intervalle+float(n)*.5));
+		float h=texelFetch(terroir,p,0).r;
+		float x=texelFetch(terroir,ivec2(max(0,p.x-1),p.y),0).r-texelFetch(terroir,ivec2(min(n,p.x+1),p.y),0).r;
+		float z=texelFetch(terroir,ivec2(p.x,max(0,p.y-1)),0).r-texelFetch(terroir,ivec2(p.x,min(n,p.y+1)),0).r;
+		VERTEX.y=h;
+		monde.y=h;
+		NORMAL=normalize(vec3(x,intervalle*2.,z));
+	}
 }
 
 void fragment() {
@@ -45,6 +57,8 @@ void fragment() {
 	choix.rugosite=.9;
 	choix.cavite=1.;
 	float dur=max(chemin,terre);
+	float sentier=chemin*(1.-pavage)*(1.-terre);
+	float humide=.0;
 	if (dur<.998) {
 		vec2 uv=pos*.412+variations*.124;
 		Surface tapis=scan(12.,uv,dx*.412,dy*.412);
@@ -71,14 +85,29 @@ void fragment() {
 	}
 	if (dur>.002) {
 		vec2 uv = pos*.424+variations*.041;
+		float detail=qualite<2 ? .0 : 1.-smoothstep(3.,16.,profondeur);
+		if (detail>.0 && sentier>.035) uv=creuser(11.,uv,dx*.424,dy*.424,vers,.008*detail);
 		Surface sol=scan(11.,uv,dx*.424,dy*.424);
 		sol.albedo*=vec3(1.743,1.473,1.191)*(.82+.367*plage+cote*.53);
-		sol.pente*=.83;
+		sol.pente*=1.011;
+		if (sentier>.015) {
+			float effritement=smoothstep(.04,.77,.332+variations.x*.56+tache*.73+cote*.88);
+			vec2 p=pos*1.193+variations*.201+vec2(.34,.58);
+			float bosse=textureGrad(epaisseur,vec3(p,10.),dx*1.193,dy*1.193).r;
+			float eclats=smoothstep(.612,.792,bosse+.348*effritement+.45*grain-.132);
+			if (eclats>.005) {
+				if (detail>.0) p=creuser(10.,p,dx*1.193,dy*1.193,vers,.026*detail);
+				Surface silex=scan(10.,p,dx*1.193,dy*1.193);
+				silex.albedo*=vec3(1.297,1.26,1.28)*(.893+.669*grain);
+				silex.pente*=1.523;
+				sol=transition(sol,silex,sentier*eclats*(.47+.529*effritement)*(1.-.604*traces.g));
+			}
+		}
 		if (pavage>.0 || chemin>.0) {
 			float repartition=smoothstep(.46,.632,plage+variations.x*.293+tache*.106);
 			float pierres=chemin*smoothstep(.591,.841,plage+variations.x*.71+.236*tache);
 			float bord=max(mix(pierres,1.-pavage*.736,pavage),pavage*repartition*.823);
-			float proche=qualite<2 ? .0 : 1.-smoothstep(3.,16.,profondeur);
+			float proche=detail;
 			if (bord>.01) {
 				vec2 p=pos*.556+variations*.148;
 				if (proche>.0) p=creuser(10.,p,dx*.556,dy*.556,vers,proche*.013);
@@ -96,12 +125,26 @@ void fragment() {
 				sol=transition(sol,ville,pavage*(1.-smoothstep(.688,.998,bord+.41*cote)));
 			}
 		}
-		float sentier=chemin*(1.-pavage)*(1.-terre);
-		float herbe_rare=sentier*traces.r*smoothstep(.327,.739,plage+variations.y*.941+grain*.467);
-		vec3 mousse=vec3(.156,.214,.057)*(.736+.591*plage+tache*.727+grain*.78);
-		sol.albedo=mix(sol.albedo,mousse,herbe_rare*.948);
-		sol.albedo*=1.-sentier*(traces.g*(.195+.279*plage)-.257*grain);
-		sol.pente+=vec2(dFdx(traces.g),dFdy(traces.g))*.66*(1.-smoothstep(8.,22.,profondeur))*sentier;
+		if (sentier>.015) {
+			float usure=smoothstep(.215,.71,plage+.86*variations.x+.71*tache+.196*grain);
+			float levee=smoothstep(.271,.701,pousses(pos)+.73*variations.x+tache*.619);
+			float herbe_rare=sentier*smoothstep(.26,.821,traces.r+.935*cote-.292*usure)*(.097+.863*levee);
+			if (herbe_rare>.023) {
+				vec2 p=pos*.583+variations*.088;
+				Surface talus=scan(12.,p,dx*.583,dy*.583);
+				talus.albedo=talus.albedo*vec3(.413,.796,.291)+vec3(.039,.061,.012)*(.743+.45*usure);
+				sol=transition(sol,talus,herbe_rare*.852);
+			}
+			float roue=traces.g*(.354+.447*usure);
+			float motte=smoothstep(.26,.64,plage+variations.y*.526+.34*grain);
+			sol.albedo*=mix(vec3(1.),vec3(1.137,1.028,.914)*(.804+motte*.197+.372*grain-.47*roue),sentier);
+			// Terre brune encore fraîche au creux de quelques passages de roue.
+			float mouille=smoothstep(.661,.873,plage+variations.x*.785+.378*tache);
+			humide=sentier*smoothstep(.38,.701,roue+.185*grain)*mouille;
+			sol.pente*=1.-.61*humide;
+			sol.rugosite=mix(sol.rugosite,.324+.17*grain,humide);
+			sol.albedo*=mix(vec3(1.),vec3(.686,.771,.791),humide);
+		}
 		float sillon=(pos.x*.99755+pos.y*.06994)*5.984-1.78;
 		float lignes=.683+.131*cos(sillon+.474*variations.y)+tache*.129;
 		float culture=mix(lignes,.663,ble);
@@ -118,9 +161,9 @@ void fragment() {
 	vec3 val=vec3(.124,.289,.034)*(.469+.947*plage+.232*grain);
 	vec3 prairie=mix(val*vec3(.496,.561,.571),val,smoothstep(.193,.747,bois+.437*variations.x));
 	ALBEDO=mix(choix.albedo*teinte,prairie,colline*.421*(1.-chemin));
-	SPECULAR=mix(.046,.313,dur);
+	SPECULAR=mix(.046,.313,dur)+.233*humide;
 	FOG=air_au_sol(monde-CAMERA_POSITION_WORLD);
-	ROUGHNESS=clamp(choix.rugosite,.496,.984);
+	ROUGHNESS=clamp(choix.rugosite,.496-.22*humide,.984);
 	AO=cavite;
 	vec2 courbe=choix.pente*(1.-smoothstep(23.,109.,profondeur));
 	vec3 perturbation=mat3(VIEW_MATRIX)*vec3(courbe.x,0.,-courbe.y);

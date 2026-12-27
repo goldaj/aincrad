@@ -25,7 +25,7 @@ var minutieux: MultiMesh
 var repere_grain := Vector2i(78933,89174)
 
 func initialiser(carte: Texture2D, valeurs: PackedFloat32Array, grille: int, pas_sol: int,
-		etendue: float, modeles: Dictionary, parcelles: Array, traces: Texture2D) -> void:
+		etendue: float, modeles: Dictionary, parcelles: Array, traces: Texture2D, village: RefCounted) -> void:
 	name="PremierPlan"
 	maillages=modeles
 	pas=pas_sol
@@ -33,6 +33,8 @@ func initialiser(carte: Texture2D, valeurs: PackedFloat32Array, grille: int, pas
 	cote=grille
 	tapis.shader=preload("res://rendu/brins.gdshader")
 	hauteurs=ImageTexture.create_from_image(Image.create_from_data(grille,grille,false,Image.FORMAT_RF,valeurs.to_byte_array()))
+	tapis.set_shader_parameter("terroir",village.texture)
+	tapis.set_shader_parameter("intervalle",village.pas)
 	tapis.set_shader_parameter("masque",carte)
 	tapis.set_shader_parameter("passage",traces)
 	for champ in parcelles:
@@ -46,13 +48,10 @@ func initialiser(carte: Texture2D, valeurs: PackedFloat32Array, grille: int, pas
 	herbe.name="Brins"
 	cultures.name="Grains"
 
-func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void:
-	for ancien in racine.get_children():
-		ancien.free()
+func _pieds(modele: String, taille: int) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=maillages[modele]
-	var taille := SECTION if racine==cultures else BLOC
 	mm.instance_count=taille*taille
 	# Une transformation par mètre carré. Les répétitions s'espacent avec
 	# des rotations stables des parcelles dans le programme de sommets.
@@ -60,10 +59,16 @@ func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void
 		for j in taille:
 			var p := Vector3(i+.5,0,j+.5)
 			mm.set_instance_transform(i*taille+j,Transform3D(Basis.IDENTITY,p))
+	return mm
+
+func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void:
+	for ancien in racine.get_children():
+		ancien.free()
+	var taille := SECTION if racine==cultures else BLOC
+	var mm:=_pieds(modele,taille)
 	if racine==cultures:
 		courant=mm
-		minutieux=mm.duplicate()
-		minutieux.mesh=maillages[modele+"Mur"]
+		minutieux=_pieds(modele+"Mur",taille)
 	var r := ceili((portee+.99*taille)/taille)
 	for i in range(-r,r+1):
 		for j in range(-r,r+1):
@@ -108,6 +113,9 @@ func _borne(carre: MultiMeshInstance3D, ble:bool) -> void:
 			var h:=relief[z*cote+x]
 			bas=minf(bas,h)
 			haut=maxf(haut,h)
+	if maxf(absf(o.x),absf(o.z))<170.:
+		bas-=1.13
+		haut+=1.13
 	var taille:=2.04 if ble else 1.07
 	carre.custom_aabb=AABB(Vector3(-1.,bas-.17,-1.),Vector3(largeur+2.,haut-bas+taille,largeur+2.))
 

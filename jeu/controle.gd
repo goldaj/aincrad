@@ -220,6 +220,30 @@ func _parcours() -> void:
 			var touche := espace.intersect_ray(requete)
 			if touche.is_empty(): erreur = 999.
 			else: erreur = maxf(erreur,absf(touche.position.y-jeu.village.altitude(p)))
+	# Les quatre raccords avec le relief de l'atlas et les traces du chemin.
+	var grille=jeu.village.terroir
+	var ecart_joint:=.0
+	for i in range(-159,160,2):
+		for h in [-160.017,-160.,-159.983,159.983,160.,160.017]:
+			for p in [Vector3(i+.378,0.,h),Vector3(h,0.,i-.184)]:
+				var scan:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*35,p+Vector3.DOWN*35,1)
+				var result:=espace.intersect_ray(scan)
+				ecart_joint=maxf(ecart_joint,999. if result.is_empty() else absf(result.position.y-jeu.village.altitude(p)))
+	mesures["ecart_joint_m"]=ecart_joint
+	_ok(ecart_joint<=.002,"raccord_terroir")
+	var ecart_voie:=.0
+	var creux:=.0
+	for i in range(500):
+		var p:=Vector3(sin(.1341*i)*1.291,0.,51.+.09271*i)
+		var scan:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*19,p+Vector3.DOWN*19,1)
+		var sol:=espace.intersect_ray(scan)
+		var calc:float=jeu.village.altitude(p)
+		ecart_voie=maxf(ecart_voie,999. if sol.is_empty() else absf(sol.position.y-calc))
+		var lointain:float=jeu.village.Terroir.hauteur(p,jeu.village.niveaux,jeu.village.grille,jeu.village.demi,jeu.village.pas)
+		creux=maxf(creux,lointain-calc)
+	mesures["ecart_voie_m"]=ecart_voie
+	mesures["orniere_m"]=creux
+	_ok(ecart_voie<=.002 and creux>.028 and grille.pas<.32,"orniere_physique")
 	mesures["ecart_sol_m"] = erreur
 	_ok(erreur<=.002,"relief_physique")
 	j.position = Vector3(-.69,2.14,-1.)
