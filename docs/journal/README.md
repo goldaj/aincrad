@@ -590,3 +590,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 16 h 58 — [AJ02](../visuel/02.md) : 21 images 05:00–10:00, gradins sous colonnes et retrait planté de nuit, détail de la lanterne et du pavage. [Registre visuel](../visuel/README.md) : 217 examens cumulés, aucune nouvelle localisation, score ou cote ; suite 10:00–15:00.
 
 - **Assistant**, 16 h 59 — [BN702](https://sao-game.jp/news/detail.php?id=702), texte et deux bandeaux de décor vus, troisième bandeau de récompense exclu : [IF](../sources/integral-factor.md), [8](../../etages/008.md) qualifient cette campagne neige/glace déjà connue. 1 820 sources / 1 636 URL, aucune modification K/E, carte ou jeu.
+
+- **Assistant**, 17 h 01 — F1 p. 17–24 lues intégralement, [roman](../sources/sao-1-2.md) et [registre](../lectures.md). Confirmation de D01 (erreur nord dans cette traduction), cent mètres des premiers jeux à distinguer du plafond et chemin pavé vers commerce déjà recensé. 24/322 pages ; pas de nouvelle cote, source, score ou modification du jeu.
