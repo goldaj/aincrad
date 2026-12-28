@@ -89,3 +89,11 @@ Les deux traductions ont été relues en entier le 28 décembre 2026, sans les c
 - G1 §347–349/S §348–350 : Horunka et Medai disposent de points de distribution de guides dans leurs boutiques, fait déjà recensé. Aucun lien direct entre les deux villages n'est donné.
 
 Piste de détaillage de la place de Tolbana (mur, bord de fontaine et visibilité vers la tour), à vérifier sur l'original japonais avant nouveau relevé. Aucun score ni plan changé.
+
+## Relecture séquentielle d'Aria · S et G1, §361–480
+
+Les deux tranches sont intégralement relues le 28 décembre 2026. Pour Tolbana, S §383 et G1 §381 concordent sur vingt niveaux internes du labyrinthe du 1ᵉʳ et l'accès terminal par une grande porte double. Il n'en découle ni hauteur individuelle des niveaux ni taille du passage. S §387 et G1 §385 situent un étal de PNJ à proximité de la place de la fontaine (plus précisément dans un coin de la place dans G1) ; sa fonction ponctuelle de distribution n'impose pas de stand permanent. À la fin du second rassemblement, les deux témoins donnent 44 personnes dans le groupe (§405/404), distinct du décompte litigieux de la première réunion. Cela n'établit aucune capacité du lieu.
+
+S §450–462 et G1 §447–459 distinguent les trois établissements reconnus par leur enseigne d'auberge des logements loués chez l'habitant. Le décompte est celui du personnage qui n'a visité que les auberges signalées, pas un inventaire de l'hôtellerie municipale. Les chambres économiques sont décrites comme petites (comparaison à moins de six tatamis), sombres, avec peu de mobilier ; ce repère n'implique pas de revêtement en tatamis ni une surface exacte. La ferme louée offre deux pièces, une vue et un bain ; premier étage en français, second floor en anglais, ce qui concorde pour le niveau au-dessus du rez-de-chaussée. Le texte japonais de la ferme à l'est est déjà appuyé par les sections 7–8 ; ne pas compter les traductions comme deux sources indépendantes. Les prix et l'horaire de réunion décrivent cette occurrence du jeu, pas des dimensions.
+
+Ces détails de type d'hébergement et d'usage de la place complètent la [fiche 1](../../etages/001.md) sans nouvelle cote, observation numérotée ou K/E. Suite §481–600 des deux témoins.
