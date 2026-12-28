@@ -654,3 +654,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 18 h 29 — [AJ03](../visuel/03.md) : 16 images 10:00–15:00, façades à arcades/lucarnes autour du site de transfert, relief des panneaux du 27ᵉ et décor saisonnier du 49ᵉ. [Registre visuel](../visuel/README.md) : 311 examens cumulés ; aucune nouvelle observation codée, cote, carte ou score. Suite 15:00–20:00.
 
 - **Assistant**, 18 h 31 — IF92STREAM/IF92D26 : deux annonces japonaises lues, [92](../../etages/092.md) et [dossier IF](../sources/integral-factor.md) ; diffusion 91 ≠ 92ᵉ, ancien château habité et revisité, aucun trajet inter-plateaux déduit. 1 829 sources / 1 645 URL. Pas de visuel, score, plan ou observation codée supplémentaire.
+
+- **Assistant**, 18 h 36 — IF89D25 : [89](../../etages/089.md), [dossier IF](../sources/integral-factor.md) ; article japonais, bandeau et quatre captures d'une même place, îlot végétalisé, grandes arcades et décor coloré ; état anormal distinct du décor initial. Pas de raccord à la zone en feu ni au Pit 51 démontré. 1 830 sources / 1 646 URL ; aucun nouveau score, carte ou observation codée.

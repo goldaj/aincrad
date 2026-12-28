@@ -82,3 +82,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, nouvelle option libre au 42ᵉ :** FSYD42, passage d'une fiction de lecteur anglophone, [F109](../cartes/lecteurs.md#étage-042), première option de surface à K=0, distincte de la mine IF. 1 827 sources / 1 643 URL, 107 propositions sur 64 étages. Aucun score ni plan modifié.
 
 **28 décembre, IF 92 :** IF92STREAM et IF92D26, [deux annonces japonaises](integral-factor.md#92ᵉ--chronologie-de-la-visite-et-numéro-de-diffusion) lues, non visuelles. Chronologie de visite distincte de l'ordre des mises à jour, numéro 91 de la diffusion distinct du plateau 92. 1 829 sources / 1 645 URL distinctes, aucun score ou plan modifié.
+
+**28 décembre, IF 89 :** IF89D25, [article japonais et cinq images](integral-factor.md#89ᵉ--décor-de-campagne-et-état-anormal-du-monde) examinés, un bandeau et quatre cadrages d'une même place. Le cadre anormal propre au jeu est confirmé. 1 830 identifiants / 1 646 URL, aucun score ou plan modifié.
