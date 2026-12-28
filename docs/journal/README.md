@@ -759,3 +759,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 21 h 42 — Reprise visuelle des annonces officielles ST65 et ST16 : quatre bandeaux examinés et reliés directement aux constats [65ᵉ](../../etages/065.md#versions-des-jeux), [16ᵉ](../../etages/016.md#versions-des-jeux) et [Integral Factor](../sources/integral-factor.md). Confirmation de variantes de campagne anormales et limites spatiales ; aucune image copiée, aucun nouveau lieu, score, plan ou identifiant de source.
+
+
+- **Assistant**, 21 h 48 — [T1 §2201–2300](../sources/sao-1-2.md#relecture-du-témoin-t1--22012300) : 100 paragraphes (2 250/2 902) ; [22ᵉ](../../etages/022.md), talus et herbe, perturbation de l'eau circonstancielle, banc du portail, trajet depuis le chalet non décrit. La place enherbée d'un souvenir ne se rattache pas à Coral dans ce passage. Aucun score, plan, cote ou visuel ajouté.
