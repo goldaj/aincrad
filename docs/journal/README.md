@@ -586,3 +586,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 16 h 55 — Relit T1 §801–1000 (1 000/2 902), [roman](../sources/sao-1-2.md) et [74](../../etages/074.md) : rapprochement planche F1 p. 4/dialogue, départ du portail et proportions ponctuelles distinctes des cotes de place, végétation déjà connue. [Registre](../lectures.md) complété. Aucun changement de score, plan ou observation codée.
 
 - **Assistant**, 16 h 57 — S/G1 §481–600 relus (600 chacun), [Aria](../sources/aria.md) : ruisseau et roue à eau, divergence arrière/côté, logement occupe le niveau supérieur entier ; évacuation du bain et seuil en chêne à recouper. [Fiche 1](../../etages/001.md) et [registre](../lectures.md) complétés. Aucune orientation de ruisseau inventée, aucune nouvelle cote ni score.
+
+- **Assistant**, 16 h 58 — [AJ02](../visuel/02.md) : 21 images 05:00–10:00, gradins sous colonnes et retrait planté de nuit, détail de la lanterne et du pavage. [Registre visuel](../visuel/README.md) : 217 examens cumulés, aucune nouvelle localisation, score ou cote ; suite 10:00–15:00.
