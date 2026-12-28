@@ -620,3 +620,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 28 — S et G1 §601–720 intégralement relus, [Aria](../sources/aria.md) : trois accès distincts de la pièce commune de la ferme, nuance orientation du seuil, divergence devant/sur le bord de fontaine. Départ par sentier boisé déjà connu, horaires G1 non recomptés. [Registre](../lectures.md) et [fiche 1](../../etages/001.md) complétés ; aucun score ni cote.
 
 - **Assistant**, 17 h 29 — F1 p. 25–32 lues (32/322), [roman](../sources/sao-1-2.md) et [registre](../lectures.md) : saisons et fraîcheur évoquées dans cette traduction, panorama du premier déjà confirmé en japonais, formulation tour/entrée extérieure non utilisée pour un nouveau raccord. Aucune cote, score ou observation codée.
+
+- **Assistant**, 17 h 36 — [AJ02](../visuel/02.md) : 15 images 20:00–23:30, volée de marches et baie haute, aucun panorama du deuxième avant générique. [Registre visuel](../visuel/README.md) : 263 examens cumulés ; passe par fenêtres AJ02 terminée, non visionnage image par image. Aucun score ni cote.
