@@ -246,3 +246,12 @@ Cent paragraphes relus le 28 décembre 2026 ; le repérage partiel §1951–2000
 - **61ᵉ**, §2080 : la comparaison orale du lac à une mer ne constitue pas un relevé de couverture intégrale ; conserver la formulation plus précise du témoin japonais déjà répertorié dans [D24](../divergences.md#d24).
 
 Aucune nouvelle observation codée, cote, score ou modification du jeu. Suite §2101–2200.
+
+
+## Relecture séquentielle du PDF F1 · pages 57–64
+
+Huit pages du lecteur relues le 28 décembre 2026 (numéros imprimés 56–63). P. 57 termine le chapitre 3 sans nouvelle localisation. P. 58–60 : les bâtiments du premier SAO sont décrits comme non destructibles ; ne pas en déduire une règle générale de collision de chaque élément mobile. Le chiffre de 20 % de la surface au p. 59 est une estimation de la ville dans le contexte de sa capacité d'accueil, non une emprise cadastrale ; il corrobore T1 et reste soumis à [D67](../divergences.md#d67). Le ciel extérieur peut être couvert, et l'éclairage d'une scène ne prouve pas une météo permanente. P. 60–61 : hébergement loué et maison achetée sont deux usages distincts ; quartier populaire et restaurants sont nommés sans géométrie.
+
+P. 60 et 63 : base de l'Armée et monument métallique sont deux usages du Palais de Fer Noir. Le lieu du monument était la salle de réapparition pendant la bêta ; ce ne sont ni deux palais ni deux volumes dont la coexistence serait prouvée. P. 64 mentionne plusieurs couches de nuages sous le château ; ne pas utiliser la description pour déduire une hauteur absolue, une distance au sol ou la géométrie du dispositif. La limite septentrionale de la ville n'est pas le nord du plateau entier.
+
+Deux avertissements de polices au rendu, texte principal lisible. Aucune nouvelle observation codée, cote, score, plan ou modification du jeu. Suite p. 65–72.

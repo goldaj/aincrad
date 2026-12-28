@@ -107,3 +107,5 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 
 
 **Concordance F1 p. 53 et 56 (28 décembre 2026).** Les voies rayonnantes quittent la place ; le même témoin suit ensuite un trajet de ruelles sinueuses jusqu'à la porte nord-ouest. Cela ne permet pas de choisir le nombre de rayons, de dessiner chaque voie droite vers le rempart ni d'attribuer une largeur aux ruelles. La direction nord-ouest rejoint EX35 ; l'orchestre entendu et la voiture à l'arrêt restent des états circonstanciels. [Contrôle de lecture](sao-1-2.md#relecture-séquentielle-du-pdf-f1--pages-4956).
+
+**Concordance F1 p. 57–64.** L'estimation de 20 % (p. 59) est contextualisée par l'accueil d'habitants, pas par un relevé de frontière ; quartiers d'hébergement et commerces ne reçoivent pas de coordonnées. Le rôle du palais évolue entre bêta et jeu commercial (p. 63) ; ne pas dessiner la salle de réapparition ancienne et le monument comme deux volumes nécessairement coexistants. [Relecture](sao-1-2.md#relecture-séquentielle-du-pdf-f1--pages-5764).

@@ -723,3 +723,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 20 h 47 — [79](../../etages/079.md) et [80](../../etages/080.md) : F122–F124, quatre passages japonais ciblés, variantes centre/eau, repos littoral et tour proche. [Dossier lecteurs](../cartes/lecteurs.md#étage-079), 1 863 références / 1 679 URL, 122 propositions sur 75 étages dont 40 à K=0. Aucun score, plan, observation codée ni modification jeu.
 
 - **Assistant**, 20 h 54 — [AJ04](../visuel/04.md#fenêtre-20002330) 15 vues 20:00–23:30 : disposition de chambre sous paroi inclinée, fenêtre haute, mobilier et intervalle de circulation ; emplacement et niveau non établis, générique exclu. [Registre](../visuel/README.md), 421 examens, AJ04 terminé par fenêtres. Suite AJ05. Aucun score, plan, observation codée ni modification du jeu.
+
+- **Assistant**, 20 h 55 — [F1 p. 57–64](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f1--pages-5764), huit pages examinées (64/322) : [Cité du Départ](../sources/cite-depart.md), contexte du 20 %, usages distincts du Palais selon époque, ciel variable. Aucun score, cote, observation codée, plan ni modification du jeu.
