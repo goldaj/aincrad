@@ -14,6 +14,8 @@ Cette visite solo des extérieurs à l’échelle 1:1 est indépendante des lect
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 
+[**Stratégie à long terme des 100 étages**](docs/strategie-long-terme.md) · [Ce qu’il faut anticiper dès maintenant](docs/strategie-long-terme.md#à-anticiper-dès-maintenant) · [Du premier au deuxième plateau](docs/strategie-long-terme.md#du-premier-au-deuxième-plateau)
+
 **[Atelier des cartes et volumes](docs/atelier/README.md)** · [Relief du plateau](docs/atelier/001/terrain.jpg) · [Horunka en 3D](docs/atelier/001/horunka.jpg) · [Maquette GLB](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/atelier/001/horunka.glb) · [Vue éclatée de la tour](docs/atelier/001/tour.jpg) · [Outils de fabrication](outils/README.md) · [Contrôle du transfert de la carte](recherche/AC-001-001/rapport.md)
 
 Dans le lecteur, ouvrez **Plans** pour examiner le relief en 3D, faire pivoter le village d’Horunka ou déployer les vingt niveaux de la tour. Depuis la fiche du restaurant, **Voir le bâtiment en 3D** cadre directement sa façade. Ces études, les deux modèles à télécharger et les plans vectoriels sont inclus dans le ZIP.

@@ -4,6 +4,8 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 
 ## Périmètre en cours
 
+La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les étapes futures du travail actuel. Pour chaque lieu repris, lire [ce qu’il faut anticiper dès maintenant](docs/strategie-long-terme.md#à-anticiper-dès-maintenant) et consigner les contraintes utiles dans sa fiche. Les intérieurs, le monde vivant, le jeu de rôle et le réseau éventuel restent des perspectives.
+
 - Conserver le corpus documentaire en français et développer les outils de cartographie, de coupe et de modélisation qui le mettent à l’épreuve. Décrire les paysages, l’architecture et les ambiances. L’environnement étudié reste vide de personnages, monstres et quêtes. Les intentions à long terme pour PC et VR sont consignées dans le [journal](docs/journal/README.md#atelier-de-cartographie-et-de-volumes-27-décembre-2026).
 - Distinguer l’Aincrad de SAO, les retours dans les récits ultérieurs, le Nouvel Aincrad, les adaptations et les univers de jeux. Garder les divergences et les inconnues visibles.
 - Donner la source, son niveau de consultation et son périmètre à chaque ajout. Séparer observation, piste indirecte et hypothèse. Documenter les changements de notation.

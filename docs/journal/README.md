@@ -427,6 +427,15 @@ Séance de développement, distincte de la discussion sur les portées. Heures i
 - **Assistant** — Maintient le raccord sud en tête. L’option Max avance en parallèle et conserve Ultra comme témoin. [Suivi de la production](../plateau/README.md).
 
 
+### Stratégie à long terme · 28 décembre 2026
+
+Discussion parallèle à la production du plateau. Les heures de chaque message et l’ordre entre les deux séances ne sont pas disponibles. Les échanges ci-dessous sont résumés dans leur ordre propre.
+
+- **Utilisateur** — Vise une carte complète, en partant des lieux connus pour mieux extrapoler. Ajouter des découvertes originales dans les espaces disponibles, puis les intérieurs, les donjons et les souterrains. Faire vivre le monde avant les combats, les niveaux et les objets de jeu. Envisager le multijoueur en ligne tout à la fin. Demande une critique de cet ordre et les points manquants.
+- **Assistant** — Propose dix étapes. Distingue les interactions avec des objets usuels de l’équipement de combat, ajoute les évolutions du milieu, la persistance et les activités pacifiques. Préconise quelques essais ciblés avant de généraliser une architecture, le maintien de la promenade libre et une décision séparée sur la coopération puis le monde persistant.
+- **Utilisateur** — Demande de documenter toute la stratégie dans le dépôt selon GOLD-R&D. Préciser les étapes et ce qu’il faut anticiper dès maintenant. Aucun développement à cette occasion.
+- **Assistant** — Consigne la [stratégie des 100 étages](../strategie-long-terme.md), les espaces à réserver dans les décors, les expériences futures entre les deux premiers plateaux et les critères de passage. La promenade solo extérieure conserve son périmètre. La séance se limite à la documentation.
+
 ### Suivi du premier plateau · 28 décembre 2026
 
 - **Utilisateur** — Demande le pourcentage d’avancement et souhaite que le développement continue en parallèle.

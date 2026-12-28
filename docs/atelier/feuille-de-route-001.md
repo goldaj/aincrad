@@ -20,6 +20,8 @@ Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé,
 
 ## Les cinq phases
 
+Ces cinq phases concernent les extérieurs du 001. Pour préparer les prochains plateaux, suivre la [stratégie à long terme](../strategie-long-terme.md) et relever les [contraintes à préserver dès maintenant](../strategie-long-terme.md#à-anticiper-dès-maintenant) dans la fiche du secteur.
+
 | Phase | Ce que l’on construit | Comment juger le résultat |
 |---|---|---|
 | **1. Franchir une limite** | Un seul voisin au sud d’Horunka, avec son sol, ses collisions, son couvert et le retour. | Aller et revenir à pied, survoler, revenir au sol, libérer ce qui est hors portée. Comparer à Horunka seul. Corriger le raccord avant de le reproduire. |
@@ -151,6 +153,7 @@ Avant de produire en série, décrire ce que le visiteur devrait reconnaître **
 - Outils réutilisés ou créés, paramètres, graines, retouches protégées et commande de reproduction
 - Question mesurée, témoin, seuils fixés avant essai, conditions, résultats, échecs et répétition
 - Export, empreinte, avis du joueur, vérifications PC et VR réalisées ou ouvertes
+- Contraintes préservées pour les étapes suivantes et décisions encore ouvertes
 - Dernier point vérifié, prochaine action concrète et condition de réussite
 ```
 
