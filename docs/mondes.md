@@ -61,3 +61,5 @@ La [grille de Fairy Dance](visuel/fairy-dance.md) écarte les sites dont les car
 ## Deux cartes rejetées
 
 La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. Celle de F10 p. 7 représente le secteur de l’Empire du Nord vers Centoria. **Aucune des deux cartes ne fait partie du château.** Voir le [détail par page](sources/scans.md). Il reste possible d’extraire, dans les mêmes volumes, les tours du 55ᵉ ou le diamètre du 1ᵉʳ lorsqu’un retour explicite au premier SAO les identifie.
+
+**Fractured Daydream** : [deux biographies officielles et une notice d'extension](sources/jeux-derives.md#fractured-daydream--distinguer-le-passé-alternatif-et-galaxia) distinguent Hollow Area d'une continuité alternative et un champ neigeux avec source thermale dans Galaxia. Ni le numéro d'étage ni une correspondance avec le château original ne sont attestés.

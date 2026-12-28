@@ -107,3 +107,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 53ᵉ et 63ᵉ :** FNOAH53, FSUZ63, [F114](../cartes/lecteurs.md#étage-053) et [F115](../cartes/lecteurs.md#étage-063) : passages ciblés de deux fictions japonaises, seuil interne de labyrinthe et centre ouvert de place. Options hors notes, distinctes des décors IF. 1 846 sources / 1 662 URL, 113 propositions sur 69 étages dont 34 à K=0. Aucun score ou plan modifié.
+
+
+**28 décembre, Fractured Daydream :** GFDSTREA, GFDPHILIA et GFDDLC3, [notices japonaises de l'éditeur](jeux-derives.md#fractured-daydream--distinguer-le-passé-alternatif-et-galaxia), distinction explicite de la continuité du Hollow Area et de Galaxia ; champ neigeux et source thermale sans étage. 1 849 sources, 1 665 URL. Aucun score, plan ou visuel supplémentaire.

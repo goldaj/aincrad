@@ -101,3 +101,11 @@ Les deux mentions dans la [partie 10](https://sao-game.jp/special_index.php?ms_i
 ## Production des cartes et partage de documentation
 
 Les [trois volets de l’entretien des dix ans](genese.md#comment-les-équipes-adaptent-le-paysage) documentent la liberté des équipes sur les cartes, les informations de décor apparues plus tard avec les films de Progressive et le décalage d’un modèle entre deux supports. La correspondance visuelle n’implique pas l’identité des itinéraires d’un jeu et du roman.
+
+## Fractured Daydream — distinguer le passé alternatif et Galaxia
+
+Les [notices officielles de Strea](https://fd.sao-game.jp/character/detail.php?chara=strea) et de [Philia](https://fd.sao-game.jp/character/detail.php?chara=philia) attribuent explicitement leur passé à une continuité différente d'Aincrad. Le rappel de Hollow Area appartient à cette continuité, non au SAO original. Les deux notices sont des témoignages du même éditeur et ne sont pas indépendantes.
+
+La [notice de l'extension III](https://fd.sao-game.jp/dlc/dlc_03.php) situe sa scène enneigée dans les mondes virtuels mélangés par Galaxia. Elle distingue une source thermale découverte dans un champ de neige, rendue accessible par un scénario additionnel après l'extension. Rien n'identifie une parcelle du château numéroté ni la liaison avec le secteur enneigé de Hollow Area. Comparer les décors à titre de référence artistique seulement ; pas de transplantation de la source thermale vers le 35ᵉ ou le 46ᵉ.
+
+GFDSTREA, GFDPHILIA, GFDDLC3 · Notices et synopsis japonais lus le 28 décembre 2026, images et jeu non examinés. La mention des autres mondes suffit au contrôle de périmètre, pas à une carte. Aucun point de connaissance, cote ni observation codée.
