@@ -15,16 +15,18 @@ Travailler depuis la racine du dépôt. Lire [les règles](../../../AGENTS.md) e
 
 ## Retoucher dans la bonne couche
 
-Identifier l’édition active et lire sa [notice de fabrication](../../../docs/cartes/001-v2/fabrication/README.md). Pour une retouche locale, repérer la fiche et les tuiles affectées. Exemple sur le premier plateau, à adapter à la portée réelle du dessin.
+Identifier l’édition active et lire sa notice de fabrication, [001-v2](../../../docs/cartes/001-v2/fabrication/README.md) ou [002-v1](../../../docs/cartes/002-v1/fabrication/README.md). Pour une nouvelle dalle, partir des [superficies retenues](../../../docs/cartes/superficies.md#les-100-étages), fixer le diamètre et vérifier les aplombs d’accès. Les hauteurs des deux plateaux ont des zéros distincts. Distinguer le cadre du fond peint, le cercle du plateau et la marge du tirage. Pour une retouche locale, repérer la fiche et les tuiles affectées. Exemple sur le premier plateau, à adapter à la portée réelle du dessin.
 
 ```powershell
 python -B outils/aincrad.py inventaire horunka
 python -B outils/aincrad.py tuiles --lieu horunka --cote 250 --marge 25
 ```
 
-- Modifier les registres et le fichier de composition du repère à la source. Pour la V2, les arbitrages vont dans `fabrication/choix.py`. Respecter les identifiants L, C et F. Les numéros E sont des rangs locaux qui peuvent changer après une nouvelle implantation.
+- Modifier les registres et le fichier de composition du repère à la source. Pour ces deux éditions, les arbitrages vont dans `fabrication/choix.py`. Respecter les identifiants L, C et F. Les numéros E sont des rangs locaux qui peuvent changer après une nouvelle implantation.
 - Pour un déplacement, couvrir les anciens et nouveaux cadres, ombres incluses. Utiliser d’abord le rendu local. Avant publication, synchroniser les tableaux, le relief, les profils, les tirages, le lecteur autonome et l’archive affectés. Ne jamais retoucher directement les tableaux JS compactés.
-- Pour une autre édition, sélectionner son descripteur avec `--carte chemin/edition` avant la commande. Vérifier la convention des axes et les unités. Une donnée absente au bord du plateau doit rester absente.
+- Pour une autre édition, sélectionner son descripteur avec `--carte chemin/edition`, par exemple `--carte docs/cartes/002-v1`, avant la commande. Vérifier la convention des axes et les unités. Une donnée absente au bord du plateau doit rester absente.
+
+Pour réemployer les [outils de dessin](../../../outils/cartographie/), conserver les paramètres du lieu dans son édition. Vérifier les points du bord, les emprises et le raccord des niveaux. Le [contrôle de la carte 002](../../../docs/cartes/002-v1/fabrication/controles.md) fournit un exemple de comparaison des lecteurs et du relevé de quartier.
 
 ## Prouver la retouche
 

@@ -19,6 +19,17 @@ python -B outils/aincrad.py extraire --xy 0 -5000 --cote 500 --sortie "$travail\
 
 Le dossier [001-v2](../docs/cartes/001-v2/README.md) est utilisé par défaut. Pour changer d’édition, placer `--carte chemin/edition` **avant** le nom de commande. Le descripteur [atelier.json](../docs/cartes/001-v2/atelier.json) donne la convention de stockage, les paramètres de la mosaïque et les séries de niveaux. Les dimensions du plateau viennent de `donnees/traces.json`. Les numéros E sont des adresses de ligne propres à une édition. Conserver l’édition et le commit avec chaque relevé.
 
+Pour le [deuxième plateau](../docs/cartes/002-v1/README.md), les mêmes commandes permettent de cadrer une rue, d’extraire le sol ou d’afficher les paliers de la tour.
+
+```powershell
+$carte = 'docs/cartes/002-v1'
+python -B outils/aincrad.py --carte $carte inventaire urbus
+python -B outils/aincrad.py --carte $carte tuiles --lieu urbus --cote 250 --marge 25
+python -B outils/aincrad.py --carte $carte extraire --lieu urbus --cote 250 --sortie "$travail\urbus.json"
+```
+
+Le [descripteur 002-v1](../docs/cartes/002-v1/atelier.json) précise les types d’emprises circulaires, la hauteur locale des raccords et le diamètre du fût. Les [pinceaux, motifs, grilles et générateur de galeries](cartographie/) sont indépendants des noms de lieux. Le [guide de fabrication](../docs/cartes/002-v1/fabrication/README.md) indique ce qui reste propre à chaque édition.
+
 ## Retoucher un secteur
 
 `tuiles` affiche une commande sans l’exécuter. L’exemple renvoie `52 d808 d809 d848 d849`. Les numéros commençant par d désignent les tuiles fines existantes. La marge en mètres doit couvrir les ombres, couronnes et effets de bord du dessin. Pour un déplacement, inclure l’ancien emplacement et le nouveau. Les retouches qui changent tout le paysage demandent une reconstruction complète. Suivre la [notice de fabrication](../docs/cartes/001-v2/fabrication/README.md) pour les sources éditables, les autres tirages et les tests.

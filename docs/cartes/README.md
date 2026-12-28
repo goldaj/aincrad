@@ -6,6 +6,10 @@
 
 La deuxième édition adopte une géographie unique pour le travail en 3D. La provenance reste lisible sur le plan. Les schémas documentaires présentés dans le tableau gardent les variantes et les questions ouvertes.
 
+**[Carte interactive du deuxième plateau](002-v1/README.md)** · [Télécharger le ZIP](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/002-v1/Aincrad-02.zip) · [Aperçu](002-v1/lecteur.jpg) · [Choix du dessin et relevés](002-v1/donnees/README.md)
+
+La route du seuil vers la tour relie Urbus au défilé puis à Taran. Les chemins de Marome et du jardin quittent cet axe. L’édition reprend les 9 920 m de diamètre des [superficies de conception](superficies.md#les-100-étages).
+
 Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Les schémas des étages 10, 36, 65 et 66 comparent des sources, avec des groupes séparés quand aucun trajet n’est établi. Les schémas des étages 76, 98 et 99 sont entièrement réservés aux jeux vidéo.
 
 **Plans orientés** · [4ᵉ, défilés](004.md) · [7ᵉ, routes](007.md) · [8ᵉ, ponts](008.md). Les [positions relevées](positions.md) utilisent les planches japonaises comme repère, sans les confondre avec des distances au sol.

@@ -1,0 +1,27 @@
+{
+  "name": "aincrad-carte-002-v1",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cartographie du deuxième plateau, première édition",
+  "scripts": {
+    "dessiner": "node --expose-gc rendu.cjs && node --expose-gc publier.cjs",
+    "preparer": "node interieurs.cjs && python -B catalogue.py",
+    "profils": "node navigation.cjs --export --export-seul",
+    "terrain": "node ../../../../outils/terrain.cjs --carte .. --vue ../../../atelier/002/terrain.html",
+    "tour": "python -B ../../../../outils/aincrad.py --carte .. eclate --serie tour --sortie ../../../atelier/002/tour.html",
+    "atelier": "npm run tour && npm run terrain",
+    "autonome": "node autonome.cjs && python -B archive.py",
+    "navigation": "node navigation.cjs --autonome",
+    "vues": "node navigation.cjs --prises",
+    "test": "node verifier.cjs && node voies.cjs",
+    "recette": "npm test && python -B archive.py --verifier && npm run navigation",
+    "reconstruire": "npm run dessiner && npm run preparer && npm run profils && npm run atelier && npm run autonome && npm run recette"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

@@ -172,7 +172,7 @@ class Plateau:
                 largeur=w,
                 profondeur=h,
                 rotation=angle,
-                forme="disque" if motif in DISQUES else "rectangle",
+                forme="disque" if motif in self.cfg.get("disques", DISQUES) else "rectangle",
             )
         if len(objets) != self.plan["implantations"]:
             raise ValueError("Nombre d’emprises différent de traces.json")

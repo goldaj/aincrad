@@ -1,0 +1,42 @@
+{
+  "format": "aincrad.plateau/1",
+  "edition": "002-v1",
+  "etage": 2,
+  "disques": ["arbre", "tour", "rocher", "colombier"],
+  "registre": "https://github.com/goldaj/aincrad/tree/main/docs/cartes/002-v1/donnees",
+  "relief": { "pas": 10, "zero_cm": 6400 },
+  "mosaique": { "colonnes": 10, "colonnes_details": 40 },
+  "raccords": {
+    "statut": "Étude de conception. Les Z de deux plateaux ne partagent pas un zéro commun.",
+    "entree": {
+      "id": "seuil",
+      "depuis": { "edition": "001-v2", "niveau": "tour-20", "station": "Colimaçon" },
+      "aplomb_m": [-83, -4353],
+      "z_local_m": 32,
+      "regard_est_sud": [0, 1],
+      "voie": "lacets",
+      "vers": "pied",
+      "passage_dans_la_dalle_m": null
+    },
+    "sortie": {
+      "id": "racines",
+      "niveau": "tour-20",
+      "aplomb_m": [1320, 4154],
+      "z_local_m": 100,
+      "vers_etage": 3,
+      "passage_dans_la_dalle_m": null
+    }
+  },
+  "series": {
+    "tour": {
+      "titre": "Tour du labyrinthe",
+      "diametre": 250,
+      "niveaux": [
+        "tour-01", "tour-02", "tour-03", "tour-04", "tour-05",
+        "tour-06", "tour-07", "tour-08", "tour-09", "tour-10",
+        "tour-11", "tour-12", "tour-13", "tour-14", "tour-15",
+        "tour-16", "tour-17", "tour-18", "tour-19", "tour-20"
+      ]
+    }
+  }
+}

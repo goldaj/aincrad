@@ -16,6 +16,10 @@ Cette visite solo des extérieurs à l’échelle 1:1 est indépendante des lect
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
 
+**[Deuxième plateau · carte interactive](docs/cartes/002-v1/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/002-v1/Aincrad-02.zip)** · [Aperçu](docs/cartes/002-v1/lecteur.jpg)
+
+Du seuil à mi-falaise jusqu’à la tour aux deux cornes, suivez **22 itinéraires** parmi **129 repères**. Les profils permettent de retrouver chaque montée sur la carte. Explorez les sept ponts d’Urbus, le courant sous la mesa et les vingt niveaux de la tour. [Données et choix du dessin](docs/cartes/002-v1/donnees/README.md) · [48 études de décor](docs/cartes/002-v1/vues/README.md)
+
 [**Stratégie à long terme des 100 étages**](docs/strategie-long-terme.md) · [Ce qu’il faut anticiper dès maintenant](docs/strategie-long-terme.md#à-anticiper-dès-maintenant) · [Du premier au deuxième plateau](docs/strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
 [**Superficies retenues pour les 100 plateaux**](docs/cartes/superficies.md) · [Tableau comparatif et cumuls en CSV](donnees/superficies.csv) · [Huit extensions du premier socle, réalisation différée](docs/chateau.md#les-huit-bras-du-socle)

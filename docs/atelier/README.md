@@ -4,6 +4,18 @@
 
 Dans le [lecteur à télécharger](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip), ouvrez **Plans** puis **Relief du plateau en 3D**, **Horunka en 3D** ou **Tour éclatée**. Le ZIP contient un seul fichier HTML à extraire. Ces trois études, leurs sources et les téléchargements fonctionnent hors ligne. **Retour carte** retrouve la fiche et le cadrage de départ. Sur un niveau intérieur, le bouton d’éclaté ouvre ce niveau.
 
+## Deuxième plateau
+
+L’[atlas 002-v1](../cartes/002-v1/README.md) comprend le [relief](002/terrain.html) et l’[éclaté de la tour aux deux cornes](002/tour.html). Le [lecteur autonome](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/002-v1/Aincrad-02.zip) les embarque tous les deux. Les 20 niveaux de cette tour sont distincts de ceux du 1ᵉʳ. La grille de 993 × 993 nœuds conserve le pas de 10 m sur un diamètre de 9 920 m. Voir les [emprises, accès et limites](../cartes/002-v1/donnees/README.md).
+
+| [Relief du deuxième plateau](002/terrain.jpg) | [Éclaté du labyrinthe](002/tour.jpg) |
+| --- | --- |
+| [![Prairies, falaises, ravin et jardin vus du sud](002/terrain.jpg)](002/terrain.jpg) | [![Les vingt niveaux et le trajet de l’arène aux portes](002/tour.jpg)](002/tour.jpg) |
+
+La vue de gauche amplifie les hauteurs dix fois. Le bouton **1:1** restitue la pente de travail. À droite, sélectionnez un niveau pour en lire la cote et enregistrer le plan en SVG. Les liens **Plan dans l’atlas** ramènent à la carte détaillée dans la copie locale.
+
+Les exemples d’Horunka et les vues qui suivent concernent le premier plateau.
+
 ## Relief du plateau
 
 [**Ouvrir la vue locale**](001/terrain.html) · [Aperçu](001/terrain.jpg)
