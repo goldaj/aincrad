@@ -116,3 +116,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Deep Explorer :** GDEMAN22, GDEASUNA, GDESINON, GDEARGO, [manuel et notices de cartes](jeux-derives.md#deep-explorer--numérotation-des-tours-et-des-récompenses), séparation Trial Tower / EX et numéros de récompenses. Textes seulement, rendu PDF indisponible. 1 855 références / 1 671 URL ; aucun nouveau score ou plan.
+
+
+**28 décembre, 68ᵉ :** FTWIL68 et FREAVER68, [F118/F119](../cartes/lecteurs.md#étage-068) ; passages japonais et anglais localisés, deux propositions indépendantes de la galerie IF. 1 857 références / 1 673 URL, 117 propositions sur 72 étages dont 37 à K=0. Aucun score, plan ou asset modifié.
