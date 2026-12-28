@@ -77,3 +77,15 @@ Le 28 décembre 2026, lecture intégrale des deux traductions parallèles. Le pa
 - G1 §227, 236 et S §228, 237 : mention d'une activité dans un village précédent et temps estimé de quête, sans identité de ferme ou itinéraire supplémentaire à ce stade.
 
 Détaillage candidate de Tolbana à recouper, aucune nouvelle observation numérotée ou cote ; K/E et plans inchangés.
+
+## Relecture séquentielle d'Aria · S et G1, §241–360
+
+Les deux traductions ont été relues en entier le 28 décembre 2026, sans les compter comme témoins indépendants.
+
+- §254–255 : horloge du grand moulin central entraînée par le vent, sonnerie à 16 h, proximité de l'espace de la fontaine. Déjà recensé. La présence de cette horloge ne fixe pas une distance du moulin au bassin ni leur alignement.
+- §260–270, §285–286, G1 §354/S §355 : un haut mur en pierre borde ou se trouve de l'autre côté de l'espace de réunion, et le bord de la fontaine centrale sert de support surélevé. Le récit français compte 45 participants et l'anglais 44 ; la première traduit le saut comme pris avec élan et la seconde sans élan. Aucune largeur, hauteur ou densité ne peut être déduite de ces deux divergences. Même site, pas deux réunions ou deux bassins nouveaux.
+- §295–297 : la tour du labyrinthe est visible au-dessus de la silhouette des toitures depuis le rassemblement. Le récit décrit vingt niveaux intérieurs et le passage du 18ᵉ au 19ᵉ ; aucun nouveau plateau du château. Piste de ligne de vue, pas mesure de l'angle ou de la distance.
+- G1 §332/S §333 : la géographie de la bêta est décrite comme largement similaire à la sortie officielle, avec modifications ponctuelles. Ne pas traiter les cartes bêta comme géométriquement identiques par défaut.
+- G1 §347–349/S §348–350 : Horunka et Medai disposent de points de distribution de guides dans leurs boutiques, fait déjà recensé. Aucun lien direct entre les deux villages n'est donné.
+
+Piste de détaillage de la place de Tolbana (mur, bord de fontaine et visibilité vers la tour), à vérifier sur l'original japonais avant nouveau relevé. Aucun score ni plan changé.

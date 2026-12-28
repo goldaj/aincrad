@@ -81,7 +81,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 |---|---|---|---|
 | T1 | §1–600, prologue et chapitres 1–5 en cours (600/2 902) | §601–800 | [Indices spatiaux et limites](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
 | F1 | Pages du lecteur 10–16 (7/322), visuellement lues | p. 1–9 puis 17 et suivantes, notamment les planches | [Contrôle des traductions](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
-| S | §1–240 (240/1 188) | §241–360 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
-| G1 | §1–240 (240/1 164) | §241–360 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
+| S | §1–360 (360/1 188) | §361–480 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
+| G1 | §1–360 (360/1 164) | §361–480 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
 
 Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
