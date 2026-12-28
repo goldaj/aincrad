@@ -141,3 +141,8 @@ Le portail de [Hollow Realization](https://hr.sao-game.jp/) distingue Sword Art:
 #### Intention de conception au-delà du 75ᵉ
 
 Dans l'[entretien officiel du 15 novembre 2018](https://sao-game.jp/news/detail.php?id=836) (BNFUTAMI2018), Futami explique que le premier jeu console a choisi de prolonger l'aventure au-delà du 75ᵉ, précisément parce que cette suite n'était pas montrée dans la série ni le roman. L'échange mentionne un emprunt ponctuel d'adversaire du jeu dans le film. Cela établit une circulation de certains éléments entre supports, non une validation globale des cartes PSP/Vita du 76ᵉ au 100ᵉ. Conserver les divergences par lieu et version ; aucun nouveau tracé.
+
+
+### Re: Hollow Fragment · Contrôle des bifurcations 83 et 84
+
+[Guide espagnol de 𝔈𝔩 ℜ2-𝔇2](https://steamcommunity.com/sharedfiles/filedetails/?id=1714849943) (HFSTEAM8390), sections 83–85 lues le 28 décembre 2026. La sortie gauche du carrefour Wayfarer's Choice vers Treefolk Trail et le retour vers Fungus Forest corroborent le sens relatif du [83ᵉ](../../etages/083.md) dans cette version. Le point de vue de jour est accessible par menu : aucune proximité spatiale n'en découle. Au [84ᵉ](../../etages/084.md), Combatants Valley mène par la sortie droite à Hollowed Rock 2 ; la quête optionnelle ne donne ni continuité vers le labyrinthe ni forme des cavités. Le deuxième niveau de la tour est un niveau de donjon, non un étage supplémentaire du château. Aucun visuel du guide contrôlé, pas de réutilisation d'images ni d'augmentation K/E.

@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**124 propositions ou vérifications sur 77 étages.** Pour 42 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**126 propositions ou vérifications sur 79 étages.** Pour 44 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -12,12 +12,12 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Détail | 23 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 25 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 49 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 16 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 18 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [90ᵉ](#étage-090) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1974,6 +1974,42 @@ L'auteur relie explicitement la faible superficie des étages supérieurs à une
 **Option de lecteur F126, à revoir, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : récit ALO situé au 82ᵉ d'un Aincrad postérieur, prairie ouverte et peu accidentée, herbes hautes et rochers. Examiner une variante de contraste visuel avec les galeries de falaise des jeux PSP/Vita, sans les raccorder. Page directe inaccessible ; début du chapitre indexé et signature contrôlés, licence inconnue. Aucun décor du SAO initial établi.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/82sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/82sou.html).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 083
+
+**[Fiche et passages de référence](../../etages/083.md)** · connaissance 0 %
+
+### F127 · Un bois sombre nommé Greenwood
+
+**À revoir** · 9a8wN38f9h · SAO Eternal, chapitre 1, fiction alternative anglaise<br>
+[Chapitre 1](https://www.fanfiction.net/s/12117872/1/SAO-Eternal)
+
+Le récit alternatif place au 83ᵉ un bois sombre appelé Greenwood. Il est évoqué en dialogue depuis un autre lieu, sans décrire de chemin, de village ou de champignons.
+
+**Usage proposé** — Comparer l'ambiance d'une forêt sombre aux variantes de jeux (forêt fongique et port), sans les fusionner.<br>
+**Limite** — Le synopsis annonce une continuité alternative après le 75ᵉ. Texte indexé accessible lors du premier contrôle, accès direct ultérieur refusé ; licence inconnue, aucune carte.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/83sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/83sou.html).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 090
+
+**[Fiche et passages de référence](../../etages/090.md)** · connaissance 0 %
+
+### F128 · Une salle forestière derrière une porte
+
+**À revoir** · 9a8wN38f9h · SAO Eternal, chapitre 1, fiction alternative anglaise<br>
+[Chapitre 1](https://www.fanfiction.net/s/12117872/1/SAO-Eternal)
+
+L'ouverture du chapitre situe la scène du 90ᵉ dans une clairière boisée accessible par une porte de donjon, avec des branches au-dessus de l'espace de combat.
+
+**Usage proposé** — Comparer une salle à décor forestier avec les îlots et niveaux de tour des jeux.<br>
+**Limite** — Fiction alternative, pas une carte du plateau entier ni un arbre à l'échelle. Même source que F127 ; accès direct ultérieur indisponible, licence inconnue.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
 
 [Retour aux étages](#accès-par-étage)
 
