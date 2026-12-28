@@ -67,3 +67,6 @@ Un résumé ne permet pas de déduire ce qui se trouve dans le reste du livre. L
 ## Sommaire de Material Edition Remix
 
 Le sommaire officiel réunit notamment *Cold Hand, Warm Heart*, *The Progressors*, 水音、槌音, うわさの副団長さま, アルゲードの決斗, 十四回目の秋, サルビアとMTB, 冬の陽だまり, *Ceramic Heart*, *Monochromatic Colors* et les premiers documents de personnages. Les titres sont des repères de recherche. Le 58ᵉ, le 72ᵉ et les retours sur le 56ᵉ doivent être vérifiés au passage près.
+
+
+Les [deux programmes de cinéma](livrets-progressive.md#programmes-de-cinéma--dessins-de-production-à-rechercher-28-décembre-2026) constituent un complément spécifique aux artbooks abec : 48 pages pour Aria, 52 pour Scherzo, notices annonçant des dessins de conception ou des planches de décors. Intérieurs non consultés ; ne pas assimiler aux récits bonus.

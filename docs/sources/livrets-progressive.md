@@ -77,3 +77,7 @@ Le recul de la maison par rapport à la paroi est estimé à près de 50 m. Le t
 ## 10ᵉ · Limite de la bêta
 
 La section 5 de *Curable Pain* fait une incursion au château 千蛇城. Un grand couloir s’achève devant une porte. La scène appartient au test. Elle ne continue pas dans le mur de la mesa du 2ᵉ et ne donne aucun tracé de la version commerciale du [10ᵉ](../../etages/010.md).
+
+## Programmes de cinéma : dessins de production à rechercher (28 décembre 2026)
+
+Deux notices Aniplex précisent le contenu des programmes originaux, à distinguer du roman bonus et des livrets Blu-ray. Le programme d’[Aria, ARF20](https://online.aniplex.co.jp/itemZxNXFCaE.html) est un A4 de 48 pages ; la description annonce des dessins de conception et des entretiens avec les équipes du roman et du film. Celui de [Scherzo, ARF13](https://online.aniplex.co.jp/itemSxcBtTAR01.html), déjà identifié dans le catalogue, est un A4 de 52 pages en papier ; la description nomme explicitement des planches de décors (アートボード). Leur période de vente officielle est close. Ces deux notices permettent de prioriser la recherche d’illustrations de conception du 1ᵉʳ et du 5ᵉ, mais ne permettent ni d'affirmer quelles vues figurent à l'intérieur ni de les attribuer à un endroit précis. Les pages intérieures ne sont pas examinées, aucune image ajoutée au dépôt privé. Références de notices uniquement, aucun achat.
