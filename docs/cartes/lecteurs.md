@@ -2,22 +2,22 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**126 propositions ou vérifications sur 79 étages.** Pour 44 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**131 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 23 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 25 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 49 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 18 | Source partielle, emplacement ou dessin non vérifié. |
+| Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [90ᵉ](#étage-090) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [90ᵉ](#étage-090) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1005,6 +1005,22 @@ Dans la même fiction, le 30ᵉ présente une seule grande île, un océan, des 
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 031
+
+**[Fiche et passages de référence](../../etages/031.md)** · connaissance du SAO initial 0 %
+
+### F129 · Une ville autour d'une oasis
+
+**À revoir** · The Blue Time Ranger · texte<br>
+[Memory Rosario HD Remix · ch. 2](https://www.fanfiction.net/s/14530170/2/Sword-Art-Online-Memory-Rosario-HD-Remix)
+
+Le passage indexé situe une ville autour d'une importante réserve d'eau, ouverte par des chemins sur le désert du 31ᵉ.
+
+**Usage proposé** — Examiner une variante d'oasis entourée de voies vers un milieu sec ; ne pas la fusionner avec le village rocheux d'IF.<br>
+**Limite** — Nouvel Aincrad d'ALO dans une fiction alternative. Page directe indisponible ; signature et passage indexés vérifiés, licence non vérifiée. Aucune image ni cote.
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 032
 
 **[Fiche et passages de référence](../../etages/032.md)** · Aucun site confirmé · connaissance du SAO initial 0 %
@@ -1089,6 +1105,32 @@ Le guide prévoit plusieurs tables de quatre au niveau d’entrée de la Girouet
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 036
+
+**[Fiche et passages de référence](../../etages/036.md)** · connaissance du SAO initial 5 %
+
+### F130 · Forêt, prairies et collines entre deux lieux habités
+
+**Libre** · hirotani · texte<br>
+[Paradise Lost · chapitre 6](https://syosetu.org/novel/101624/7.html)
+
+Le texte japonais situe au 36ᵉ des bois, des prés et des reliefs de colline. Il évoque un trajet boisé vers le quartier principal.
+
+**Usage proposé** — Conserver comme option de relief mixte avec parcours forestier ; vérifier avant tout raccord au portail.<br>
+**Limite** — Fiction alternative, pas d'itinéraire, de distance ou de forme de place attestés ; aucun rapprochement avec la mer de cristal d'IF. Lecture ciblée, licence inconnue.
+
+### F131 · Sentier étroit dans un bois d'arbres répétitifs
+
+**Détail** · wing// · texte<br>
+[Mugen no Senki · annexe 11](https://syosetu.org/novel/203695/231.html)
+
+Le récit nomme 針山の暗森 au 36ᵉ ; un sentier étroit traverse une forte densité d'arbres du même type.
+
+**Usage proposé** — Envisager isolément une circulation resserrée au milieu d'un peuplement végétal dense.<br>
+**Limite** — Autre fiction, sans preuve de relation avec le trajet F130 ; espèce fictive, pas de cote de sentier, licence inconnue.
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 037
 
 **[Fiche et passages de référence](../../etages/037.md)** · Le plateau entre deux mentions datées · connaissance du SAO initial 0 %
@@ -1148,6 +1190,18 @@ Extrait indexé chapitre 14 : prairie dominante opposée au caractère du secteu
 **Contrôle** — [fiche 38](../../etages/038.md), [plan du jeu](https://saoif.nayu.fun/map/?lang=ja#floor/38). Le château de Wantia d'IF est un troisième parti pris, pas la localisation de cette fiction.
 
 Ces deux options ne sont pas prouvées compatibles entre elles. Elles ne changent aucune note et restent à revoir avant toute adoption.
+
+### F132 · Habitat bas sous un couvert végétal lumineux
+
+**Libre** · ZhinoNeko · *The Survival Logs*, ch. 103, texte directement lu<br>
+[Chapitre 103](https://www.webnovel.com/book/17629339106027105/79388602177473556)
+
+Une clairière intérieure sous couvert végétal, avec habitat bas autour d'un arbre lumineux et chemin direct depuis l'accès. Le texte décrit une montée séparée vers un bâtiment sur le relief ligneux.
+
+**Usage proposé** — Étudier comme variante locale un repère lumineux végétal et une circulation plane puis ascendante.<br>
+**Limite** — Instance de fiction identifiée au 38ᵉ, localisation physique inconnue, aucune cote ou raccord au plateau ; licence inconnue, pas d'image. Chapitre 103 lu, titre/auteur vérifiés.
+
+**Contrôle** — [Fiche 38](../../etages/038.md) · [Plan IF](https://saoif.nayu.fun/map/?lang=ja#floor/38). Le château n'est pas le site décrit.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2008,6 +2062,18 @@ L'ouverture du chapitre situe la scène du 90ᵉ dans une clairière boisée acc
 
 **Usage proposé** — Comparer une salle à décor forestier avec les îlots et niveaux de tour des jeux.<br>
 **Limite** — Fiction alternative, pas une carte du plateau entier ni un arbre à l'échelle. Même source que F127 ; accès direct ultérieur indisponible, licence inconnue.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
+
+### F133 · Ville côtière, phare et accès à une arche
+
+**À revoir** · silentslender · *Sword Art Online Misfits*, ch. 153, texte indexé<br>
+[Chapitre 153](https://www.fanfiction.net/s/14001929/153/Sword-Art-Online-Misfits)
+
+Le passage indexé situe au 90ᵉ un bourg côtier avec place de transfert, marché, phare et, hors centre, une arche marine accessible par degrés.
+
+**Usage proposé** — Comparer un repère vertical depuis les rues et un parcours côtier avec les décors suspendus des jeux, sans les fusionner.<br>
+**Limite** — Fiction alternative, accès direct indisponible, auteur et texte indexés contrôlés ; aucune carte, mesure, orientation vérifiée ou licence.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
 
