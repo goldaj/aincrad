@@ -95,3 +95,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Hollow Fragment :** HFPROD14, HFUPD14, HFCORD14 et HFGUIDE565 : [extension de juillet 2014](jeux.md#hollow-area--extension-de-juillet-2014-et-deux-jardins-distincts), jardin protégé distinct de l'extérieur de Cordia, accès sud au palais, secteurs neige/volcan adjacents, évolution de la carte de missions. Notice du guide uniquement ; aucune carte ou image effectivement examinée. 1 839 identifiants / 1 655 URL distinctes, aucun score ou plan modifié.
+
+
+**28 décembre, Hollow Realization :** HRLAKES16 et HRROUTE16, [Jewel Peak et jardin suspendu](jeux-derives.md#jewel-peak-et-jardin-suspendu--deux-types-de-liaison), paysage aquatique de SA:Origin et deux accès par transfert au jardin de La Fastal. Pas de relation géographique avec Cordia ni avec les étages du SAO initial. 1 841 sources / 1 657 URL, aucun score ou plan modifié.
