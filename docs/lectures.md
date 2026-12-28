@@ -80,7 +80,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
 | T1 | §1–1800, prologue et chapitres 1–15 en cours (1 800/2 902) | §1801–2000 | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–40 (40/322), visuellement lues, dont planches 1–7 et 36 | p. 41–48 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
+| F1 | Pages du lecteur 1–48 (48/322), visuellement lues, dont planches 1–7 et 36 | p. 49–56 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | Nouvelle passe à commencer ; 169 paragraphes au total | §1–169 | [Aria et interlude](sources/aria.md) |
