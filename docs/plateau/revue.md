@@ -1,4 +1,4 @@
-# Revue de direction · premier plateau 0.3.1
+# Revue de direction · premier plateau 0.3.4
 
 [Visiter le plateau](README.md) · [Feuille de route](../atelier/feuille-de-route-001.md) · [Mesures](essais.md) · [Procédure de fabrication](fabrication.md)
 
@@ -55,6 +55,20 @@ La revue porte sur le jeu assemblé. Les contrôles du bâti, de la végétation
 | 10 · Autres régions | **4** sur les accès de Rēzeru, les jardins suspendus et les balcons, **3** aux belvédères, **2** sur les autres accès testés, **1** sur les lointains et la sous-face | Les [huit entrées](essais.md#les-huit-entrées-de-rēzeru), les [retours à la plaine](essais.md#balcons-et-retour-à-la-plaine) et le [survol du rebord](essais.md#rebord-et-nuées) délimitent la visite. |
 
 Le niveau 4 concerne les extérieurs nommés dans ce tableau. Hors des accès vérifiés, les surfaces visibles à distance restent au niveau 1 tant que la marche locale et les transitions n’ont pas été revues. Le relevé par itinéraire et les périmètres ci-dessus évitent d’attribuer un même niveau de finition à tout le disque.
+
+## Décision de livraison sur PC
+
+Le 28 décembre 2026, la direction retient la **0.3.4 pour la visite des extérieurs** sur le périmètre des dix priorités ci-dessus. La promenade commence sur la grande place de la Cité du Départ. Le village d’Horunka reste un point de voyage et le témoin de proximité. La décision inclut le retour à la place, le guidage et les deux cartes. Elle s’appuie sur les contrôles des trois spécialités et sur l’examen du [jeu assemblé](essais.md#version-windows-034).
+
+| Reprise demandée pendant les essais | Relecture de direction |
+|---|---|
+| Quatre vues des [jardinières](bati.md#jardinières-et-banquettes) | Les feuilles couvrent les abouts de la haie. Depuis les assises, les corolles passent devant et derrière les jeunes pousses. Les bacs de la vallée et de Medai emploient la même construction simplifiée. |
+| Vue de la [couronne fleurie](flore-place.md) | La pierre ferme les treize bandes. Les fleurs basses et hautes se détachent du lit de terre. La teinte plus douce du second essai corrige la grille rouge du premier. |
+| Quatre vues du [bâti](bati.md#de-la-devanture-à-la-façade-du-palais) | Lecture des aiguilles, du sertissage des baies et des deux collets du fanal. La tringle écarte le tissu des rampes lumineuses. La dernière version du globe conserve une jonction continue au pied. |
+| Deux vues de la [rive aux trois îlots](berge-aux-ilots.md) | Le pavage suit le coude de l’avenue. Les roseaux se dressent sur une bande plantée. La marche le long de la rive et le retour depuis le vol gardent les pieds sur le quai. |
+| [Carte pendant la marche](README.md#se-repérer-en-marchant) | Le joueur peut avancer, regarder autour de lui, suivre une promenade et changer d’échelle sans pause. La carte de voyage garde ses commandes. |
+
+Les onze prises de contrôle ont été refaites après assemblage. Les [mesures](essais.md#détails-de-la-cité) séparent les cadrages identiques des deux vues ajustées à la nouvelle hauteur du sol. Le degré de finition reste celui des lieux visités dans chaque région. Le bilan ne vaut ni validation de tous les angles possibles, ni avis du joueur sur cette version.
 
 ## Essais qui demandent un autre matériel
 

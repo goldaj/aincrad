@@ -9,6 +9,7 @@ const Portees = Prefs.Portees
 const Marche = preload("res://marche.gd")
 const Fond = preload("res://interface/ecrin.gd")
 const Hud = preload("res://interface/hud.gd")
+const MiniCarte = preload("res://interface/minicarte.gd")
 const Carte = preload("res://interface/carte.gd")
 const Guide = preload("res://plateau/guide.gd")
 const Voyages = preload("res://interface/voyages.gd")
@@ -26,6 +27,7 @@ var texte := FontVariation.new()
 var gras := FontVariation.new()
 var fond := Fond.new()
 var hud := Hud.new()
+var mini: MiniCarte
 var corps := Control.new()
 var onglet := 0
 var page := "accueil"
@@ -161,10 +163,25 @@ func _nettoyer() -> void:
 	carte = null
 	commande = null
 
+func carte_en_jeu(echelle: bool, manette: bool) -> void:
+	if echelle and (not mini or not mini.ouverte): return
+	if not mini:
+		mini=MiniCarte.new()
+		hud.add_child(mini)
+		mini.initialiser(du_jeu.plateau,gras)
+	mini.manette=manette
+	if echelle:
+		mini.changer()
+	else:
+		mini.ouverte=not mini.ouverte
+	mini.visible=mini.ouverte
+	mini.queue_redraw()
+
 func cacher() -> void:
 	fond.hide()
 	corps.hide()
 	hud.actif = true
+	if mini: mini.visible=mini.ouverte
 	hud.queue_redraw()
 	if get_viewport().gui_get_focus_owner()!=null:
 		get_viewport().gui_release_focus()
@@ -177,6 +194,7 @@ func ouvrir(nom: String) -> void:
 	fond.queue_redraw()
 	corps.show()
 	hud.actif = false
+	if mini: mini.hide()
 	hud.queue_redraw()
 	_nettoyer()
 	if page=="accueil":
@@ -203,7 +221,7 @@ func _accueil() -> void:
 	_label(panneau,"PREMIER PLATEAU",91,107,349,25,13,CLAIR,gras)
 	_label(panneau,"Aincrad",0,133,511,119,104,BLANC,titre)
 	var descriptions := [
-		["Reprendre" if pause else "Partir d’Horunka", "jouer", "Entrée"],
+		["Reprendre" if pause else "Partir de la Cité", "jouer", "Entrée"],
 		["Marche" if pause and hud.mode_libre else "Caméra libre", "libre", "F"],
 		["Carte du plateau","plan","M"],
 		["Réglages","options",""],
@@ -225,7 +243,7 @@ func _accueil() -> void:
 		avertissement.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	else:
 		_label(panneau,"ZQSD    Déplacer      •      Souris    Regarder",3,678,463,35,16,CLAIR)
-		_label(panneau,"Maj    Courir      •      Espace    Sauter",3,708,450,32,16,CLAIR)
+		_label(panneau,"Maj    Courir      •      Espace    Sauter      •      Tab    Mini-carte",3,708,490,32,16,CLAIR)
 	_label(panneau,"v"+str(ProjectSettings.get_setting("application/config/version"))+"     /     "+Prefs.LIBELLES[Prefs.PROFILS.find(pref.profil)],2,759,432,26,14,Color("bed1cf"))
 	var a := _label(corps,"F3     Performances",0,0,239,29,15,BLANC,gras,HORIZONTAL_ALIGNMENT_RIGHT)
 	a.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -406,7 +424,7 @@ func _deplacement() -> void:
 	_bascule("Point central","repere")
 	_bascule("Boussole","boussole")
 	_curseur("Volume","son",0,1,.01,"%d %%",100.)
-	_aide("ZQSD ou WASD pour marcher, Maj pour courir et Espace pour sauter. En vol, Espace ou E pour monter, Ctrl ou A sur AZERTY pour descendre. La molette règle la vitesse. G te pose sur un sol libre. F revient à la position de départ.",349.)
+	_aide("Tab affiche ou masque la mini-carte. V change son échelle. M ouvre la carte de voyage. ZQSD ou WASD pour marcher, Maj pour courir, Espace pour sauter. En vol, Espace ou E pour monter, Ctrl ou A sur AZERTY pour descendre. Molette pour la vitesse. G te pose sur un sol libre. F revient au départ du vol.",349.)
 
 func _casque() -> void:
 	var y := _nom("Profil au lancement VR")
@@ -449,7 +467,7 @@ func _accentuer(id: int) -> void:
 			origine_plan.text="Choisis une étape pour t’y rendre."
 			return
 		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
-		origine_plan.text=provenance+"   ·   "+("Horunka" if id==0 and region==0 else Marche.POINTS[id][0])
+		origine_plan.text=provenance+"   ·   "+(Marche.titre(id) if region==0 else Marche.POINTS[id][0])
 
 func basculer_plan() -> void:
 	promenades=not promenades
@@ -582,7 +600,7 @@ func _plan() -> void:
 		var id:int=ids[i]
 		var q:Array=Marche.POINTS[id]
 		var distance:=ici.distance_to(Vector2(q[1],q[2]))
-		var c: String="%02d    %s"%[i+1,q[0]] if local else "%d    %s"%[i+1,"Horunka" if id==0 else q[0]]
+		var c: String="%02d    %s"%[i+1,q[0]] if local else "%d    %s"%[i+1,Marche.titre(id) if region==0 else q[0]]
 		var b:=_bouton(panneau,c,Rect2(715,142+i*49,324,42),func():point.emit(id),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		var appui:Array=du_jeu.plateau.reseau.appuis[id]

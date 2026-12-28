@@ -43,6 +43,7 @@ var commande_test: Variant = null
 var commande_forcee := false
 var alerte_xr := ""
 var lieu_demande := -1
+var premier_lieu := Marche.DEPART
 var position_precedente := Vector3.ZERO
 var vitesse_vue := 0.0
 var profil_souhaite := "pc"
@@ -124,7 +125,7 @@ func _ready() -> void:
 		journal.ecrire("erreur_couvert",{"etage":village.couvert.etage},true)
 		journal.fermer()
 		if not test and DisplayServer.get_name()!="headless":
-			OS.alert("Index du décor illisible. Extrais de nouveau l’exécutable et son fichier PCK dans le même dossier.","Horunka")
+			OS.alert("Index du décor illisible. Extrais de nouveau l’exécutable et son fichier PCK dans le même dossier.","Aincrad")
 		get_tree().quit(12)
 		return
 	village.regler(profil.donnees)
@@ -134,16 +135,21 @@ func _ready() -> void:
 	joueur.fait.connect(journal.ecrire)
 	joueur.conseil.connect(_conseil)
 	joueur.pas.connect(son.marcher)
-	joueur.installer(village,profil.donnees,vr)
+	# Un accès demandé explicitement et les marches du banc conservent leur point.
+	if lieu_demande>=0 and not vr: premier_lieu=lieu_demande
+	if mesure_pc>=0: premier_lieu=0
+	joueur.installer(village,profil.donnees,vr,premier_lieu)
 	add_child(son)
 	son.regler(profil.donnees.son,true)
 	son.installer(village.donnees,village.plateau)
 	add_child(presentation)
 	presentation.name = "Entree"
 	presentation.far = Portees.SANS_LIMITE
-	presentation.fov = 52.
-	presentation.position = Vector3(-14.34,4.474,15.389)
-	presentation.look_at(Vector3(-12.2,5.17,-6.8))
+	# Le regard d’accueil laisse le portail à droite des boutons. La caméra
+	# du marcheur reprend le même appui et l’axe du portail dès l’entrée.
+	presentation.fov = 65.
+	presentation.global_transform = joueur.camera.global_transform
+	presentation.rotate_y(deg_to_rad(15.))
 	var calque := CanvasLayer.new()
 	add_child(calque)
 	calque.add_child(interface)
@@ -160,8 +166,6 @@ func _ready() -> void:
 			var retour := "Fermeture imprévue. Reprise en %s avec un rendu allégé. Tes commandes sont conservées."%Preferences.NOMS[profil.donnees.qualite]
 			interface.avis = retour if alerte_xr.is_empty() else "Casque indisponible. "+retour
 		if ("--jouer" in args or lieu_demande>=0) and not cherche_vr and not reprise_graphique:
-			if lieu_demande>=0:
-				joueur.repartir(lieu_demande)
 			_jouer()
 		else:
 			presentation.current = true
@@ -271,8 +275,8 @@ func _jouer() -> void:
 	if not test:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not demarre:
-		interface.hud.lieu("Horunka")
-		interface.hud.avis("ZQSD   marcher     •     Maj   courir     •     F   caméra     •     M   plan     •     Échap   menu",6.)
+		interface.hud.lieu(Marche.titre(premier_lieu))
+		interface.hud.avis("ZQSD   marcher    •    Maj   courir    •    F   caméra    •    Tab   mini-carte    •    M   carte    •    Échap   menu",6.)
 	demarre = true
 	Engine.max_fps = 30 if test else int(profil.donnees.limite)
 	journal.ecrire("reprise",_etat())
@@ -300,7 +304,7 @@ func _action(nom: String) -> void:
 			interface.hud.guide=piste
 			_jouer()
 			interface.hud.lieu(piste.depart)
-			interface.hud.avis("M   Revoir le tracé ou arrêter le suivi     •     F2   Masquer les indications",5.)
+			interface.hud.avis("Tab   Mini-carte     •     M   Revoir le tracé ou arrêter le suivi     •     F2   Masquer les indications",5.)
 			journal.ecrire("promenade",{"de":piste.depart,"vers":piste.but,"longueur_m":piste.longueur})
 		"defaut":
 			if edition==null: return
@@ -326,7 +330,7 @@ func _repere(index: int) -> void:
 	interface.hud.guide=null
 	joueur.repartir(index)
 	_jouer()
-	dernier_lieu = Marche.POINTS[index][0]
+	dernier_lieu = Marche.titre(index)
 	interface.hud.lieu(dernier_lieu)
 
 func _sauver() -> Error:
@@ -449,6 +453,10 @@ func _input(e: InputEvent) -> void:
 			_modifier("plein_ecran",not interface.options.plein_ecran)
 			get_viewport().set_input_as_handled()
 			return
+		if not attente and e.keycode in [KEY_TAB,KEY_V] and not e.alt_pressed and not e.meta_pressed and not e.ctrl_pressed:
+			interface.carte_en_jeu(e.keycode==KEY_V,false)
+			get_viewport().set_input_as_handled()
+			return
 		if e.keycode==KEY_TAB and attente and interface.page=="plan":
 			interface.onglet_carte(-1 if e.shift_pressed else 1)
 			get_viewport().set_input_as_handled()
@@ -469,7 +477,7 @@ func _input(e: InputEvent) -> void:
 			_action("libre")
 			return
 		if not attente and e.keycode==KEY_R:
-			_repere(0)
+			_repere(Marche.DEPART)
 			return
 		if not attente and e.keycode==KEY_F2:
 			interface.visible = not interface.visible
@@ -479,6 +487,10 @@ func _input(e: InputEvent) -> void:
 			return
 	if vr: return
 	if e is InputEventJoypadButton and e.pressed:
+		if not attente and e.button_index in [JOY_BUTTON_X,JOY_BUTTON_RIGHT_STICK]:
+			interface.carte_en_jeu(e.button_index==JOY_BUTTON_RIGHT_STICK,true)
+			get_viewport().set_input_as_handled()
+			return
 		if attente and interface.page=="plan" and e.button_index==JOY_BUTTON_X:
 			interface.basculer_plan()
 			get_viewport().set_input_as_handled()
@@ -652,6 +664,11 @@ func _process(dt: float) -> void:
 				hud.lieu(terme)
 				hud.avis("Fin du tracé    ·    M   Carte du plateau")
 				journal.ecrire("fin_promenade",{"lieu":terme})
+		if not attente and interface.mini and interface.mini.is_visible_in_tree():
+			if joueur.libre:
+				interface.mini.suivre(joueur.mobile.global_position,joueur.mobile.rotation.y,hud.guide)
+			else:
+				interface.mini.suivre(joueur.position,joueur.cap,hud.guide)
 		if hud.boussole or hud.guide or delai_hud<=0.0:
 			if hud.technique: hud.courbe = journal.serie
 			hud.queue_redraw()

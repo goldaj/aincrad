@@ -52,6 +52,7 @@ var bati: Node3D
 var tables: Node3D
 var hauts: Node3D
 var parcs: Node3D
+var berge:=preload("res://plateau/berge_ilot.gd").new()
 var milieux: Array[Node3D] = []
 var secteurs := Node3D.new()
 var physique := Node3D.new()
@@ -78,11 +79,14 @@ func initialiser(lieu: Node3D) -> void:
 	var cote := COTE + 1
 	var donnees := _ouvrir("plateau_sol",cote*cote*4)
 	if erreurs: return
+	berge.tracer(reseau)
+	berge.revers(donnees,PAS,ORIGINE,COTE)
 	niveaux = donnees.to_float32_array()
 	seuil_haut=_interpoler(Vector3(-283.,0.,-1701.),niveaux)
 	hauteurs = ImageTexture.create_from_image(Image.create_from_data(cote,cote,false,Image.FORMAT_RF,donnees))
 	donnees = _ouvrir("plateau_sol_rgba",COTE*COTE*4)
 	if erreurs: return
+	berge.corriger_plan(donnees,PAS,ORIGINE,COTE)
 	couleurs = Image.create_from_data(COTE,COTE,false,Image.FORMAT_RGBA8,donnees)
 	couleurs.generate_mipmaps()
 	masque = ImageTexture.create_from_image(couleurs)
@@ -138,6 +142,7 @@ func initialiser(lieu: Node3D) -> void:
 	milieux.append(hauts)
 	parcs=preload("res://plateau/parcs.gd").new()
 	milieux.append(parcs)
+	milieux.append(berge)
 	for module in milieux:
 		add_child(module)
 		module.initialiser(monde)
@@ -206,6 +211,10 @@ func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 	# Un repère en plan vise le tablier. Pour marcher ou se poser dans un
 	# ravin, un appui au-dessus de la capsule ne constitue jamais son sol.
 	var limite:=p.y+.42 if sous_les_pieds else INF
+	if absf(p.x-2834.)<215. and absf(p.z-3842.)<101.:
+		# La chaussée sur remblai est pleine. Même G sous la margelle ne
+		# doit pas trouver un autre sol entre la maçonnerie et le fond.
+		h=maxf(h,berge.palier(p))
 	if tables and p.y>=49.:
 		var palier:float=tables.palier(p)
 		if palier<=limite: h=maxf(h,palier)
@@ -265,6 +274,10 @@ func surface(p: Vector3) -> Color:
 	var i := clampi(floori((p.x-ORIGINE.x)/PAS),0,COTE-1)
 	var j := clampi(floori((p.z-ORIGINE.y)/PAS),0,COTE-1)
 	var nuance := couleurs.get_pixel(i,j)
+	if absf(p.x-2834.)<215. and absf(p.z-3842.)<101. and berge.palier(p)>=_interpoler(p,niveaux):
+		var retrait:=berge.distance(p)
+		if berge.pierre(p.x,p.z,retrait): return Color(1.,1.,0.,0.)
+		return Color(1.,0.,0.,0.) if retrait<1.88 else Color(0.,0.,0.,0.)
 	if _entree_jetee(p):
 		nuance.r=1.
 		nuance.g=0.
@@ -327,10 +340,19 @@ func distance_bord(p: Vector3) -> float:
 
 func praticable(p: Vector3) -> bool:
 	if distance_bord(p)<MARGE_BORD or erreurs: return false
+	if absf(p.x-2834.)<206. and absf(p.z-3842.)<92.:
+		return _profondeur(p)<.31
 	var y := _interpoler(p,eaux)
 	return y< -50. or y-altitude(p,true)<.31
 
 func _profondeur(p: Vector3) -> float:
+	# À la margelle, la limite suit le parement vertical. Une distance
+	# continue garde le glissement tangent de longer, y compris dans l'arc.
+	if absf(p.x-2834.)<206. and absf(p.z-3842.)<92.:
+		var bord:=berge.distance(p)
+		if bord<.61 and bord> -4.:
+			var pont:float=ouvrages.tablier(p)
+			if not is_finite(pont) or pont>p.y+.42: return .31+.04-bord
 	return _interpoler(p,eaux)-altitude(p,true)
 
 func longer(depart: Vector3, visee: Vector3) -> Vector3:

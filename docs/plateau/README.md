@@ -1,16 +1,28 @@
-# Premier plateau · à pied depuis Horunka
+# Premier plateau · à pied depuis la Cité du Départ
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Télécharger la promenade 0.3.1 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.1-plateau)
+**[Télécharger la promenade 0.3.4 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.4-plateau)
 
-[![Au seuil du pont suspendu de Tolbana, face aux maisons du bourg](vues/pont-de-tolbana.png)](vues/pont-de-tolbana.png)
+[![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
 ## Première sortie
 
-Le nom du programme vient du village de départ. Le même exécutable permet d’explorer le plateau entier. Décompressez l’archive Windows x64 dans un nouveau dossier. Gardez `Horunka.exe` à côté de `Horunka.pck`. Lancez l’exécutable et appuyez sur **Entrée**. Traversez la place, puis les champs du sud. Après le bois, le pont des châtaigniers marque le passage vers la prairie. En suivant la route, vous arriverez devant la porte nord-ouest de la Cité du Départ.
+Décompressez l’archive Windows x64 dans un nouveau dossier. Gardez `Aincrad.exe` à côté de `Aincrad.pck`. Lancez l’exécutable et appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
 
-Pour afficher le chemin dès la place, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Routes → Horunka → Porte N.-O.**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
+Pour une première balade de deux minutes, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
+
+Pour sortir de la ville à pied, sélectionnez **Traversées → Horunka → Grande place** puis **Inverser le sens** avant de partir. Au-delà de la porte nord-ouest, la route traverse la prairie et le pont des châtaigniers avant de remonter dans le bois. Pour une traversée plus courte au nord du plateau, essayez le [pont suspendu de Tolbana](vues/pont-de-tolbana.png).
+
+### Se repérer en marchant
+
+**Tab** affiche la mini-carte en haut à gauche, sans interrompre la marche ni le vol. Un deuxième appui la range. **V** fait défiler trois échelles. **Alentours** suit votre position dans une rue ou au détour d’un chemin. **Région** montre les quartiers et les routes voisines. **Plateau** laisse le disque entier en vue.
+
+La flèche turquoise indique votre position et la direction du regard. Le nord reste en haut. Les points dorés signalent les destinations. Quand une promenade est active, suivez le trait turquoise jusqu’au repère **B**. La carte revient à son échelle après une pause ou un voyage. **F2** la masque et la rétablit avec les autres indications.
+
+| Suivre le chemin | Situer la Cité sur le disque |
+|---|---|
+| [![Carte des alentours et itinéraire depuis Horunka](vues/mini-guide.png)](vues/mini-guide.png) | [![Carte du plateau depuis la grande place](vues/mini-plateau.png)](vues/mini-plateau.png) |
 
 ### Choisir sa balade
 
@@ -55,7 +67,7 @@ Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur 
 
 ### Six haltes à hauteur d’œil
 
-Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points de vue. Les images du guide proviennent de l’exécutable 0.3.0 en Équilibré à 1 920 × 1 080, avec le champ de vision de 68° et les portées du profil. Un clic ouvre la capture entière.
+Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points de vue. Les six vues ci-dessous et celle du pont de Tolbana proviennent de l’exécutable 0.3.0 en Équilibré à 1 920 × 1 080, avec le champ de vision de 68° et les portées du profil. Un clic ouvre la capture entière.
 
 | Dans les bois et les prés | Au fil de l’eau et des rues |
 |---|---|
@@ -72,20 +84,22 @@ Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points d
 |---|---|
 | Marcher et regarder | **ZQSD** ou **WASD** et la souris |
 | Courir, sauter | **Maj**, **Espace** |
-| Ouvrir ou fermer la carte | **M** |
+| Afficher ou masquer la mini-carte | **Tab** en marchant ou en vol |
+| Changer l’échelle de la mini-carte | **V** quand elle est visible |
+| Ouvrir ou fermer la carte de voyage | **M** |
 | Passer de Destinations à Promenades | **I** dans la carte |
-| Changer d’onglet | **Tab** ou **Maj + Tab** |
+| Changer d’onglet | **Tab** ou **Maj + Tab** dans les menus |
 | Zoomer, déplacer et recadrer le plan régional | Molette, glisser, clic droit |
 | Passer en caméra libre, revenir au point de marche | **F** |
 | Monter, descendre, accélérer et régler la vitesse en vol | **Espace**, **Ctrl**, **Maj**, molette |
 | Reprendre la marche sous la caméra | **G**, sur un sol accessible |
-| Revenir sur la place d’Horunka | **R** |
+| Revenir sur la grande place de la Cité du Départ | **R** |
 | Changer l’éclairage fixe | **F6** |
 | Masquer l’interface, afficher les mesures | **F2**, **F3** |
 | Enregistrer une image et la pose de la caméra | **F9** |
 | Pause et réglages, plein écran | **Échap**, **Alt + Entrée** |
 
-Sur manette, ouvrez la carte avec **Back**, alternez les deux listes avec **X**, changez d’onglet avec les boutons d’épaule et validez avec **A**. Pour le Rift CV1 et le Quest 1 reliés au PC, consultez le [guide des commandes OpenXR](immersion.md).
+Sur manette, appuyez sur **X** en chemin pour afficher ou masquer la mini-carte. Cliquez sur le **stick droit** pour changer l’échelle. Ouvrez la carte de voyage avec **Back**, alternez les deux listes avec **X**, changez d’onglet avec les boutons d’épaule et validez avec **A**. Pour le Rift CV1 et le Quest 1 reliés au PC, consultez le [guide des commandes OpenXR](immersion.md).
 
 ## Choisir une portée
 
@@ -93,9 +107,9 @@ Commencez en **Équilibré**. Dans **Réglages → Affichage**, choisissez d’a
 
 Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibré. [Depuis la 0.3.1](essais.md#redimensionnement-de-la-fenêtre--031), la résolution 3D s’ajuste après un changement de taille de la fenêtre. La carte et les menus gardent la finesse de l’écran. Le réglage manuel de la résolution prend la main si vous déplacez son curseur.
 
-**Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Horunka-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Horunka-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
+**Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Aincrad-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Aincrad-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
-Le jeu lit les réglages disponibles de la 0.2.0 et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
+La version 0.3.4 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
 
 ## Ce qui vient des œuvres
 

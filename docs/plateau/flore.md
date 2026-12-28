@@ -75,6 +75,8 @@ Sur les voies ouvertes, les anciens groupes minéraux venaient tous à moins de 
 
 ### Haie des fruitiers et jardins de la Cité
 
+Sur la grande place, distinguer les [treize bandes autour de la tour-horloge](flore-place.md) des [bacs qui surmontent les banquettes](bati.md#jardinières-et-banquettes). La mise au point des fleurs conserve le dessin V2 et les percées du réseau.
+
 Le [registre de l’est 7](../cartes/001-v2/fabrication/cite.cjs#L894) expose deux rangées espacées. Les fruits des couronnes restaient visibles isolément, les branches ne se rejoignaient pas. À partir du repère L007, *Rosée matinale* du tome 2, passage japonais relevé pour la V2 aux §1901–1918 et au feuillet F2 p. 204, dix mirabelliers complètent les vingt sujets du quartier. Les feuilles des rameaux bas rougissent et des grappes discontinues de fruits jaunes se détachent dans leur ombre. Le choix du mirabellier et le détail des branches sont des hypothèses de modelage. Le point (3 379 · 3 629) vers (3 380 · 5,808 · 3 643) en repère du jeu montre les deux rangées depuis le dessous de la voûte.
 
 Chaque greffe partage le pied et la hauteur animée du tronc. La charpentière rejoint le centre du passage à plus de cinq mètres de haut dans le gabarit. La structure reste franchissable sous les rameaux, sans appui supplémentaire. Le contrôle Python rapproche les coordonnées et hauteurs des dix paires de pièces. Vérifier également l’attache sous le vent et les intervalles entre les branches depuis le boulevard.

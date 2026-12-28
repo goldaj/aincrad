@@ -5,6 +5,8 @@ from math import cos, sin, tau, pi
 from maillage import ARDOISE, BOIS, BLOC, CHAUX, GRÈS, FER, LAITON, FEU, ÉMAIL, TUILE
 from bati_formes import CALCAIRE, IVOIRE, ASSISE, FER_NOIR, OR, BRONZE, CHENE, NOYER, ACAJOU
 from bati_verrieres import oratoire, serre
+from bati_nef import travee
+from bati_pavoisement import pavoiser
 from bati_ferrures import parement_du_hall, console_basse, naissance_du_tambour
 from bati_pavillon import pavillon
 from bati_transept import chevet, croisillon, pile, retours, tambour_clocher
@@ -363,7 +365,7 @@ def palais(m):
         m.bloc((21.651 * s, 11.013, 132.0), (4.24, 25.01, 6.06), FER_NOIR, FER)
         m.bloc((21.651 * s, 1.847, 132.0), (7.891, 4.93, 8.014), BLEUTE, FER)
         m.bloc((21.651 * s, 22.0, 132.0), (8.133, 2.231, 7.865), BLEUTE, FER)
-        m.banniere(s * 28.0, 22.87, 133.0, 3.947, 11.541, "305070")
+        pavoiser(m, s)
         for i in range(3):
             x = (24.7 + i * 4.021) * s
             with m.repere(x, 0, 131.493):
@@ -606,10 +608,7 @@ def basilique(m):
                     pile(m, pas * (j - n * 0.5), 24.52)
                     if j < n:
                         x = pas * (j + 0.5 - n * 0.5)
-                        m.baie(x, 11.876, 0.037, 4.223, 11.415, barres=True, arc=True)
-                        if m.pres:
-                            m.disque(x, 20.449, 0.167, 1.679, ASSISE, GRÈS, 14, 0.45)
-                            m.disque(x, 20.449, 0.424, 1.293, "497e90", ÉMAIL, 14, 0.197)
+                        travee(m, x, j + n + k)
     m.vantaux(0, 59.51, 7.23, 8.756, NOYER, CALCAIRE, ogive=True)
     m.rosace(0, 19.639, 59.56, 5.053, "538b9c")
     m.bloc((0, 25.137, 60.561), (49.074, 0.943, 2.076), ASSISE, GRÈS)

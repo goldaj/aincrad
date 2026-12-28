@@ -140,9 +140,9 @@ func _voyages() -> void:
 	xr._action("ax_button",xr.droite)
 	xr.afficher(1./90.)
 	xr.physique(1./90.)
-	_ok(j.position.distance_to(debut)<.002 and _sol() and _mur() and _tronc() and xr.sauts==2,"Raccourci direct vers la place et ses obstacles")
+	_ok(j.position.distance_to(debut)<.002 and j.accessible(j.position) and not s.hameau.bilan().physique and xr.sauts==2,"Raccourci direct vers la place et ses obstacles")
 	xr.afficher(.5)
-	_ok(not xr.voile.visible and xr.instruction.text.contains("Horunka"),"Fin du voile et nom du lieu")
+	_ok(not xr.voile.visible and xr.instruction.text.contains("Cité du Départ"),"Fin du voile et nom du lieu")
 	# Deux sols sur une même verticale. Dès la levée du voile, le pied doit
 	# être sur le jardin, avec son appui physique et la place pour la capsule.
 	for i in Marche.POINTS.size():
@@ -199,7 +199,7 @@ func _vol_exterieur() -> void:
 	_ok(_sol() and _mur() and _tronc(),"Retour à pied après vol extérieur")
 	var j:=Marche.new()
 	root.add_child(j)
-	j.installer(s,p.donnees,false)
+	j.installer(s,p.donnees,false,0)
 	var origine:=j.global_position
 	j.basculer()
 	for vue:Vector3 in [Vector3(43000.,240.,0.),Vector3(4080.,40000.,-560.)]:

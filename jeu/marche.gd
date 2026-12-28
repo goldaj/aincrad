@@ -11,6 +11,9 @@ const RAYON = .31
 const VITESSE = 3.32
 const COURSE = 6.25
 const GRAVITE = 18.0
+# Identifiants stables de la carte. Horunka reste le témoin de mesure.
+const DEPART := 19
+const CITE := "Cité du Départ"
 const POINTS = [
 	["Place",1.17,14.4,-3.48,-7.3],
 	["Bassin",-11.53,10.99,-5.7,3.8],
@@ -116,7 +119,7 @@ const INCLINAISONS := {
 	78:.157,79:.157,80:.157,81:.157,
 }
 const REGIONS = [
-	["Ensemble",[0,16,19,28,31,36,42,45,46]],
+	["Ensemble",[DEPART,0,16,28,31,36,42,45,46]],
 	["Horunka",[0,1,2,3,4,5,6,7,8]],
 	["Ouest",[9,10,11,12,77,13,14,15,16]],
 	["Cité",[18,19,20,21,22,23,24,25,26]],
@@ -153,7 +156,7 @@ var hauteur_vue := YEUX
 var vue_precedente := Vector3.INF
 var manette := -1
 
-func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
+func installer(lieu: Node3D, pref: Dictionary, xr: bool, premier:=DEPART) -> void:
 	paysage = lieu
 	mode_vr = xr
 	collision_layer = 8
@@ -184,7 +187,7 @@ func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
 	appliquer(pref)
 	if not xr:
 		camera.current = true
-	repartir(0)
+	repartir(premier)
 	if not Input.get_connected_joypads().is_empty():
 		manette = Input.get_connected_joypads()[0]
 	Input.joy_connection_changed.connect(_manette)
@@ -201,6 +204,10 @@ func appliquer(pref: Dictionary) -> void:
 	vitesse_libre = pref.vol
 	camera.fov = pref.fov
 	mobile.fov = pref.fov
+
+static func titre(index: int) -> String:
+	if index==DEPART: return CITE
+	return "Horunka" if index==0 else POINTS[index][0]
 
 func repartir(index: int) -> void:
 	var q: Array = POINTS[index]

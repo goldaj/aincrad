@@ -220,6 +220,52 @@ func _col() -> void:
 						n+=objet.multimesh.instance_count
 			_verifier(n==1,"Sorbier_Loin · pied unique")
 
+func _massifs() -> void:
+	# La couronne appartient à 103 segments de la grille de 24 m. Vérifier la
+	# présentation des plantations telle qu'elle est envoyée au MultiMesh.
+	var lecture:=flore.table.lot()
+	for x in range(111,126):
+		for z in range(121,135):
+			lecture.ajouter(Vector3i(x,Flore.SOL,z),1,true)
+	lecture.lire()
+	_verifier(lecture.erreur.is_empty(),"Relecture des plantations de la place")
+	var bouquets:=0
+	var traverses:=0
+	var pierres:=0
+	var marge:=INF
+	for reponse: Array in lecture.reponse:
+		var lots: Dictionary=reponse[1]
+		for type: int in lots:
+			var lignes: PackedFloat32Array=lots[type]
+			if type==Flore.JARDIN:
+				flore._parterre(lignes,true)
+				for i in range(0,lignes.size(),16):
+					pierres+=1
+					traverses+=roundi(lignes[i+12]+lignes[i+13])
+				continue
+			if not flore.info.noms[type] in Flore.FLEURS_PLACE: continue
+			if absf(Vector2(lignes[3],lignes[11]).distance_to(Flore.PLACE)-141.)>=5.67: continue
+			flore._parterre(lignes,false)
+			for i in range(0,lignes.size(),16):
+				bouquets+=1
+				var pied:=Vector2(lignes[i+3],lignes[i+11])-Flore.PLACE
+				var a:=fposmod(pied.angle(),TAU)
+				var arc:=floori(12.*a/TAU)
+				var t:=(a-arc*TAU/12.-.08)/Flore.PAS_ARC
+				var rang:=floori(t)
+				var cle:=arc*16+rang
+				var r:=pied.length()
+				var d:=minf(r-134.88,147.12-r)
+				if rang==0 or not flore.arcs_fleuris.has(cle-1):
+					d=minf(d,(t-rang)*r*Flore.PAS_ARC-.293)
+				if rang==15 or not flore.arcs_fleuris.has(cle+1):
+					d=minf(d,(rang+1.-t)*r*Flore.PAS_ARC-.293)
+				marge=minf(marge,d-.48*lignes[i+5])
+	_verifier(pierres==103 and traverses==26,"Pierres de bout sur les seuls segments ouverts")
+	_verifier(bouquets==35*pierres and marge>=0.,"Bouquets hors des dalles")
+	print("Couronne · %d lits, %d traverses, %d bouquets · marge au bord %.3f m."%
+			[pierres,traverses,bouquets,marge])
+
 func _controler() -> void:
 	if DisplayServer.get_name()!="headless":
 		lieu.free()
@@ -244,7 +290,7 @@ func _controler() -> void:
 		_utile(proche,nom)
 		var formes: Dictionary={}
 		for forme: String in flore.variantes.values(): formes[forme]=true
-		_verifier(proche.modeles==2*flore.info.noms.size()+33+3*formes.size(),nom+" · pépinière incomplète")
+		_verifier(proche.modeles==2*(flore.info.noms.size()+Flore.FLEURS_PLACE.size())+33+3*formes.size(),nom+" · pépinière incomplète")
 		_verifier(proche.octets_masque_brins==4096*4096,nom+" · masque des emprises")
 		_verifier(_compter(Flore.ARBRE,"Hetre_Pres")==1,nom+" · hêtre de la lisière")
 		_verifier(proche.troncs>0 and proche.rochers>0,nom+" · formes solides")
@@ -297,6 +343,7 @@ func _controler() -> void:
 			_verifier(proche[cle]==apres[cle],"Écart après survol du disque · "+cle)
 	if "--vallon" in OS.get_cmdline_user_args(): await _vallon(pref.donnees)
 	if "--col" in OS.get_cmdline_user_args(): await _col()
+	if "--massifs" in OS.get_cmdline_user_args(): _massifs()
 	print("Flore · %d vérifications, %d échecs, reprises de proximité %d, cellules au retour %d."%
 		[total,echecs.size(),retour.rattrapages,retour.actifs])
 	for cause in echecs: printerr(cause)

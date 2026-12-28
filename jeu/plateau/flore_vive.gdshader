@@ -31,10 +31,15 @@ void vertex() {
 	monde=pied;
 	rameau=vec3(.0,1.,.0);
 	bool sans_pousse=!sous_bois && abs(UV2.y+1.)<.5 && hasard<.494;
+	// 41 et 42 ferment la plate-bande, 43 et 44 sont ses feuilles d'ourlet.
+	float rive=jardin?round(UV2.y):.0;
+	bool ferme=rive==41. || rive==43.?INSTANCE_CUSTOM.x>.5:INSTANCE_CUSTOM.y>.5;
+	if ((rive==41. || rive==42.) && !ferme) sans_pousse=true;
 	float fin=sous_bois?relais.y:relais_bouquet(relais.y,UV2.y);
 	if (dist<relais.x || dist>=fin || sans_pousse) {
 		VERTEX=vec3(0.);
 	} else {
+		if (ferme && (rive==43. || rive==44.)) VERTEX.z+=rive==43.?.337:-.337;
 		vec3 rel=mat3(MODEL_MATRIX)*VERTEX;
 		if (jardin || (sous_bois && !greffe && (espece==5. || espece==29.))) {
 			VERTEX.y+=(pied_flore(pied.xz+rel.xz)-pied.y)/e;
@@ -92,8 +97,9 @@ void fragment() {
 	float relief=1.-smoothstep(2.15,7.36,distance_oeil);
 	float cavite=1.;
 	float rugosite=.923;
-	if (espece==5. || espece==28. || espece==29. || jardin) {
+	if (espece==5. || espece==28. || espece==29. || (jardin && espece<46.)) {
 		bool fut=espece==5.;
+		bool lit=jardin && espece==24.;
 		// Écorce dans le fil du tronc, rupture de strate en coordonnées monde
 		// sur les pierres, joint des bordures suivi par le maillage lui-même.
 		vec2 motif=monde.xz+monde.y*vec2(.471,.816);
@@ -103,8 +109,12 @@ void fragment() {
 		// dessinait des zébrures à la jonction du tronc et des contreforts.
 		vec3 poids=n*n;
 		vec3 echantillon=monde*vec3(.641,.407,.621);
-		vec3 nappes=vec3(texture(bruit,echantillon.yz).r,texture(bruit,echantillon.xz).r,
-			texture(bruit,echantillon.xy).r);
+		// Au ras des parterres, les trois anciennes projections se lisent
+		// à plat. Échelles et orientations indépendantes brisent le quadrillage.
+		vec2 humus=mat2(vec2(.119,.086),vec2(-.086,.119))*monde.xz;
+		vec2 feuilles=mat2(vec2(.773,-1.052),vec2(1.052,.773))*monde.xz;
+		vec3 nappes=vec3(texture(bruit,lit?humus:echantillon.yz).r,texture(bruit,echantillon.xz).r,
+			texture(bruit,lit?feuilles:echantillon.xy).r);
 		float grain=dot(poids,nappes)+.252*texture(bruit,1.3*motif).r;
 		float face=dot(n,normalize(vec3(-.6,.993,-.88)));
 		float couche=grain+.219*face+.269*hasard;
@@ -112,7 +122,7 @@ void fragment() {
 		float mousse=fut?smoothstep(1.042-.206*dore,1.299-.177*dore,couche+.264*pied)*(.14+.86*pied):
 			jardin?.0:smoothstep(.884,1.207,couche+.229*max(.0,n.y));
 		if (espece==29.) mousse=1.;
-		float plan=fut?1.:jardin?(ton.r>ton.g?3.:12.):7.;
+		float plan=fut?1.:lit?13.:jardin?(ton.r>ton.g?3.:12.):7.;
 		Surface peau;
 		if (pierre) {
 			peau=strate(plan,monde*1.124,n);
@@ -122,6 +132,13 @@ void fragment() {
 		}
 		vec3 base=ton*(fut?vec3(.33)+peau.albedo*vec3(4.22,4.4,4.751):
 			vec3(.254)+peau.albedo*vec3(3.82,3.54,3.12));
+		if (lit) {
+			// Fond de terre assourdi sous les coussinets de mousse.
+			float vert=smoothstep(.279,.722,dot(nappes,vec3(.481,.327,.192)));
+			base*=mix(vec3(.717,1.14,.912),vec3(.439,1.353,.913),vert);
+			base=mix(base,vec3(dot(base,vec3(.292,.58,.128))),.229);
+			mousse=.167+vert*(.437+.206*relief);
+		}
 		// Avant le changement de distance, reprendre la teinte de l'écorce
 		// et de la mousse du modèle suivant avec le même échantillon de bois.
 		vec3 loin=vec3(.0);
@@ -167,6 +184,12 @@ void fragment() {
 				ton*=mix(vec3(1.),vec3(1.431,.982,.792),roux);
 				EMISSION=ton*(.171+.127*roux+.126*cote);
 			}
+		} else if (sous_bois && UV2.y>6.5) {
+			// Pétales des massifs de la place, satinés au bord de la coupe.
+			float pli=.5+.5*cos((UV.x-.5)*(28.+6.*UV.y));
+			ton*=mix(vec3(1.076,.835,.794),vec3(.923,1.015,1.076),hasard);
+			ton*=.75+.173*smoothstep(.06,.91,UV.y)+.109*relief*pli;
+			EMISSION=ton*.037;
 		} else {
 			ton*=vec3(1.104,1.057,1.089);
 			EMISSION=ton*.072;

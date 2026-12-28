@@ -8,7 +8,7 @@ import zlib
 import numpy as np
 from maillage import BOIS, BLOC, GRÈS, LAITON, FER, ÉMAIL, LAMPE, GRAVURE, melange
 from bati_formes import CHENE, NOYER, CHATAIGNE, ASSISE, CALCAIRE, OR, BRONZE, FER_NOIR
-from bati_bourgs import jardiniere
+from bati_jardinieres import jardiniere
 from bati_charroi import chariot, paille
 
 from bati_plan import OFF, RACINE, RANGS_CULEES, SOLS

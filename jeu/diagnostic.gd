@@ -48,7 +48,7 @@ func ouvrir(ecran: Viewport, test: bool) -> void:
 		"hz_ecran":DisplayServer.screen_get_refresh_rate(),"physique_hz":Engine.physics_ticks_per_second,
 	}
 	_nouveau()
-	print("Horunka · Journal local ", chemin)
+	print("Aincrad · Journal local ", chemin)
 
 func _nouveau() -> void:
 	if fichier != null:

@@ -530,6 +530,18 @@ void fragment() {
 		if (touche==25.) {
 			base+=bord*vec3(.021,.097,.092);
 			SPECULAR=.715;
+			if (abs(UV2.y-2.75)<.05) {
+				// Verres montés au plomb de la nef. U va du bord au
+				// cœur de la pièce. L'enchâssement s'efface au loin.
+				float filtre_vitrail=fwidth(UV.x);
+				float epaisseur_joint=clamp(.035+.41*filtre_vitrail,.035,.28);
+				float serti=(1.-smoothstep(.0,epaisseur_joint,UV.x))*(1.-smoothstep(.19,.62,filtre_vitrail));
+				float bulles_verre=.85+.33*piqures+.19*(patine-.5);
+				base*=bulles_verre*(.896+.26*UV.x);
+				EMISSION=base*(.137+.486*soir)*(1.-serti);
+				base=mix(base,vec3(.021,.034,.049),serti);
+				rugosite=mix(.151+.041*piqures,.578,serti);
+			}
 		}
 	}
 	if (touche==.0 && UV2.y>11.5 && UV2.y<12.5) {
@@ -545,6 +557,32 @@ void fragment() {
 		base*=.632+.448*texture(bruit,cour*4.85).r+.417*axe+.17*veine;
 		base*=mix(vec3(.74,.83,.62),vec3(1.19,1.121,.974),patine);
 		rugosite=.913;
+	}
+	// Bacs en relief, à distinguer du tapis de feuilles mortes (46)
+	// et des autres fleurs de la scène (47). La teinte dépend de la
+	// plantation, pas du secteur ou de la représentation chargée.
+	if ((touche==46. || touche==47.) && abs(UV2.y-15.)<.1) {
+		float germe=fract(52.982*fract(dot(ancrage.xz,vec2(.06711056,.00583715))));
+		float pres=1.-smoothstep(3.,16.,length(VERTEX));
+		float x=2.*UV.x-1.;
+		float y=clamp(UV.y,0.,1.);
+		if (touche==47.) {
+			float veinule=cos(17.1*x/(.41+y)+2.36*y+2.7*t);
+			float variation=.91+.156*t+.072*veinule*pres;
+			float coeur=1.-smoothstep(.0,.53,y);
+			base*=variation*mix(vec3(1.,.839,.86),vec3(.959,1.094,1.114),germe);
+			base=mix(base,vec3(.926,.344,.024),coeur*.44);
+			EMISSION=base*(.113+.094*y)*(1.-.295*soir);
+			rugosite=.719;
+			RIM=.279;
+		} else {
+			base*=mix(vec3(.81,1.,1.14),vec3(1.13,1.031,.768),germe);
+			base*=1.141+.191*patine;
+			EMISSION=base*(.076+.047*y)*(1.-.417*soir);
+			rugosite=.776;
+			RIM=.156;
+		}
+		RIM_TINT=.913;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
 	ALBEDO = base*pied;

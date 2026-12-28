@@ -2,9 +2,9 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
-[Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
+[Version Windows 0.3.4](#version-windows-034) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
 
-Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, partir du **[cinquième export Windows](#cinquième-export-windows--promenade-030)** et des [contrôles des deux portées](../atelier/portees-de-rendu.md).
+Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, commencer par les [résultats de la version 0.3.4](#version-windows-034), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
 
 ## Lire les contrôles
 
@@ -742,10 +742,104 @@ Le binaire livré donne **12 vérifications réussies sur 12** au contrôle de f
 |---|---:|---|
 | `Horunka.exe` | 104 458 752 | `b6f5ef8465ce15949756ec7ab8645a60aedbdb38d25d319c612f1d4dcc04d736` |
 | `Horunka.pck` | 663 530 288 | `8f55fdd088eaff0170bdf75e3c125da21ed8fc4b8ee00f7c7eee0014d01217d4` |
-| [Archive Windows 0.3.1](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip) | 610 499 920 | [`68d748aad0965e7a201c6f9d755e49badcebcf1800731da8a564a9f5123702e7`](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip.sha256) |
+| Archive locale Windows 0.3.1 | 610 499 920 | `68d748aad0965e7a201c6f9d755e49badcebcf1800731da8a564a9f5123702e7` |
 
 Le programme reprend le nom du premier village pour garder les habitudes de lancement et le dossier des préférences. La version installée à part permet de quitter la première partie à son rythme. Les deux programmes lisent les mêmes préférences de la série 0.3.
 
 Les 14 fichiers extraits du ZIP ont les mêmes empreintes que les originaux. Les six lanceurs sont identiques à ceux éprouvés avec le dossier d’essai, y compris le lanceur Max. Les versions du produit et de l’exécutable Windows sont toutes deux `0.3.1.0`.
 
 Pour vérifier la reprise depuis Git, l’atelier a extrait de l’index 755 fichiers du jeu, de la carte, des sources de données et des outils dans un répertoire vide. Les 612 fichiers du jeu sont présents. Les contrôles retrouvent les deux index de placement à l’octet près, sans écart de contenu sur le reste de la sélection après prise en compte des fins de ligne des fichiers texte. Aucun cache de moteur n’est versionné.
+
+### Contrôle sur écran depuis le ZIP 0.3.1
+
+Avec le même exécutable extrait du ZIP, `--controle --marche --secteurs --plans` sous Windows x64, Vulkan Forward+, donne **388 vérifications sur 388**. La fenêtre mesure 2 560 × 1 440. Le profil Équilibré a la résolution automatique active. Sur les **73 relevés** du journal, dont 17 de menu, 48 de marche et 8 en vol, l’échelle effective vaut 80 % pour une cible 3D de 2 048 × 1 152. La lecture de la page Affichage à cette taille confirme la valeur présentée. Parmi les 44 prises du test, la comparaison visuelle porte notamment sur les quatre poses de marche, le sol et le pied des arbres.
+
+| Trajet de comparaison | Images | P95 par image | Pointe | P95 d’écart de l’œil |
+|---|---:|---:|---:|---:|
+| Place | 203 | 20,21 ms | 23,42 ms | 0,053 mm |
+| Treille | 186 | 23,12 ms | 24,10 ms | 0,037 mm |
+| Sous-bois | 177 | 22,40 ms | 23,64 ms | 1,058 mm |
+| Racines | 220 | 17,63 ms | 18,30 ms | 0,341 mm |
+
+Le lot parcourt 52,11 m sans choc, perte d’appui ni secteur manquant. Les quatre trajets restent dans la cible de 33,33 ms au P95. Aucun échec de compilation de script ou de matériau. Aucun temps d’attente du mixage au-dessus de 16 ms. La mémoire vidéo du moteur mesurée à la fin de chaque trajet va de 1 352,07 à 1 354,90 Mio. La séance démarre avec un plafond de 30 images/s et la marche de mesure lève le plafond. La sortie audio est muette.
+
+Ce contrôle a lieu après la fermeture de la partie sur écran, en parallèle de contrôles logiques en priorité minimale et de la préparation de la publication. Le nombre de pixels de la scène diffère du témoin de 1 920 × 1 080. Cette mesure atteste le fonctionnement de la grande fenêtre et le budget sur les quatre trajets. Elle ne sert pas au calcul d’une variation de vitesse par rapport au témoin.
+
+### Périmètre des reprises après le premier essai PC
+
+Pour respecter la priorité donnée à l’essai sur PC et limiter les répétitions, conserver [les premiers 5 km chronométrés et leurs deux alertes](#entre-horunka-et-la-porte-nord-ouest), les vingt franchissements locaux supplémentaires et les [quatre essais alternés](#premier-raccord). Le dernier contrôle graphique reprend les quatre marches de référence sur la version corrigée. Le second aller-retour chronométré de 5 km et l’[échantillon chronométré de rues chargées](#un-échantillon-de-rues-chargées) restent des protocoles disponibles si le jeu présente de nouveaux ralentissements. Les parcours à pas fixe ci-dessous contrôlent les déplacements. Leurs temps d’image seraient trompeurs pour juger la fluidité du jeu.
+
+## Couverture des 151 axes
+
+La vérification du 28 décembre 2026 réunit les rapports des versions PC d’essai suivantes. Les deux exports ont la même géométrie, les mêmes index, le même registre des chemins, le même calcul de déplacement et le même guide. La reprise de 0.3.1 porte sur la taille de la fenêtre. La [procédure](fabrication.md#vérifier-les-accès-sans-oublier-les-raccords) permet de produire les lots depuis le registre et de vérifier les rapports.
+
+| Lot à pas fixe, sans affichage | Contrôles réussis | Marches, avec les détours de la séance | Sondes | Vols |
+|---|---:|---:|---:|---:|
+| 0.3.0 · réseau principal, ouvrages, jardins et compléments | 1 288 sur 1 288 | 276 · 172 134,42 m | 118 378 | 92 |
+| 0.3.0 · rues | 380 sur 380 | 94 · 166 742,36 m | 195 328 | 47 |
+| 0.3.1 · liaisons et compléments depuis le ZIP | 78 sur 78 | 14 · 15 095,76 m | 60 510 | 12 |
+
+Le [rapprochement par nom, points et longueur](../../outils/plateau/couverture.py) retrouve **151 axes sur 151** dans chacune des trois familles. Les 162,442 km en plan comprennent les portions communes. En ne retenant que les allers et retours de ces axes, les **302 marches** totalisent 324 859,12 m, sans choc imprévu, perte d’appui ou secteur manquant. Les 384 marches de l’ensemble des séances, détours compris, couvrent environ 354 km. Le plus grand écart entre la semelle et la cote sous l’axe du corps est de 90,26 mm au retour de `sortie`, au franchissement de marches par la capsule de 31 cm de rayon.
+
+Les **374 216 sondes** ne rencontrent ni trou, ni obstacle, ni point inaccessible, ni absence d’appui sur les tracés. L’écart maximal entre le sol physique et la cote calculée atteint 0,122 mm en arrondissant par excès sur `greve-est`. Les 151 survols aboutissent, avec retour au point initial et dépose à destination. Le plus grand écart à la cible vaut 4,58 mm sur `pommiers`. La couverture porte sur les axes du registre. Elle laisse hors mesure les déplacements possibles entre ces axes.
+
+Sur la 0.3.0, l’épreuve indépendante `--controle --boussole=tout` réussit **102 contrôles sur 102**. Les **48 promenades dans les deux sens** aboutissent en suivant le cap, soit 96 trajets et 187 835,87 m, avec appui à l’arrivée et sans choc. L’écart le plus grand au tracé atteint 0,885 m en arrondissant par excès. Ces mesures à pas fixe portent sur le cheminement.
+
+## Grande place et version Windows 0.3.2
+
+L’[accueil](bati.md#arrivée-sur-la-grande-place), le bouton **Partir de la Cité**, les premiers pas puis la reprise sur place après pause ont été contrôlés sur Windows x64 en Vulkan Forward+. Le contrôle lit les coordonnées, le contact, la direction vers la tour, le libellé et l’état des obstacles du village. Après la caméra libre, **R** ramène à la Cité et la sélection du village rétablit ses obstacles. La vérification inclut l’examen de l’image de la [grande place](vues/grande-place.png), du plan d’ensemble et du retour à Horunka.
+
+Le contrôle court du projet réussit **210 vérifications sur 210**. L’exécutable PC **0.3.2** à 1 920 × 1 080, `--controle --marche --secteurs --plans`, en réussit **395 sur 395**. Le contrôle de redimensionnement dans l’archive locale en réussit **12 sur 12**. Le lancement direct `--jouer` avec un profil vierge rejoint la marche en Équilibré. Les 14 fichiers extraits sont identiques aux originaux. Les six lanceurs, déplacés dans un dossier avec espaces, accents, parenthèses et esperluette, transmettent le dossier et les arguments attendus à un programme de contrôle. Les mesures de haute qualité et les casques restent à essayer sur leur matériel.
+
+| Fichier de la version intermédiaire | Octets | SHA-256 |
+|---|---:|---|
+| `Aincrad.exe` | 104 458 752 | `8f46c12fa9c667d1e1ea3e5bb23509da79e04196d3bc9e98f49cda9c8f539d89` |
+| `Aincrad.pck` | 663 531 440 | `1cdffc0265c352f4938037e4a2e211969bcbf1820a6510f4f23fa7488ebc4633` |
+| Archive locale Windows 0.3.2 | 610 500 777 | `1228cf67d25add5a5a13d394ebc0d3d1a6edb95ce1148f68194b055fed8ad368` |
+
+## Carte pendant la marche · 0.3.3
+
+La version intermédiaire 0.3.3 a servi à la visite sur écran pendant la reprise des décors. Sur PC, les essais de **Tab** et **V** en marche et en vol couvrent les trois échelles et le changement de direction. La vérification inclut le passage au voyage, le suivi et le retrait d’une ligne de promenade, la pause, **F2**, **X** et le clic du stick droit par événements de manette simulés.
+
+Le contrôle court de cet export enregistre 226 réussites sur 227. `mini_marche` comparait la position du corps en mouvement à celle de la carte au début de la mise à jour suivante. Dans [le contrôle corrigé](../../jeu/controle.gd), la comparaison porte sur la même image terminée, avant de relâcher la marche. Dans le projet à 1 536 × 864, les 227 vérifications réussissent, avec un écart mesuré de 0 m pour une tolérance de 1 mm. Cette correction concerne le moment de la mesure. L’empreinte de l’archive locale 0.3.3 est `0af9c137be00d0627c655c6af1632201e2612f483ce7d7a0335d67af2c3bbe69`.
+
+## Détails de la Cité
+
+Les retours sur le jeu PC 0.3.2 concernent onze angles. Les [jardinières et banquettes](bati.md#jardinières-et-banquettes), les [parterres de la place](flore-place.md), les [façades et les fanaux](bati.md#de-la-devanture-à-la-façade-du-palais) et la [rive du jardin](berge-aux-ilots.md) ont été travaillés puis vérifiés ensemble. Les prises personnelles, les coordonnées complètes des caméras et les journaux de partie restent sur la machine de test.
+
+**Comparaison visuelle.** Le [banc de prises](../horunka/comparaison.md) a repris les onze cadrages dans les copies de développement 0.3.3 et 0.3.4, à 1 792 × 920, en Équilibré sous Godot 4.8 Forward+, à 55° au soir, avec 750 m de visibilité et le plein détail selon le profil. Neuf images de stabilisation précèdent chaque prise. Sur les neuf premiers angles, les yeux et les cibles restent aux mêmes coordonnées. Sur les deux derniers, le nouveau sol déplace les yeux de −2 et +753 mm. La cible reçoit le même décalage. Le recalage préserve l’inclinaison du regard et montre la rive à hauteur de marche.
+
+**Charge de dessin.** Une prise de mesures brève, à 1 600 × 822 après dix images de stabilisation et sur douze images par position, compare les mêmes réglages sur la GTX 1070. Elle porte sur les copies de développement. Sur les neuf poses fixes, le nombre de commandes de dessin augmente de zéro ou un par vue. La somme des primitives envoyées passe de 18 987 534 à 20 167 104, soit +6,21 %. L’augmentation maximale sur une seule vue atteint +18,26 % face aux fleurs d’un bac. Les deux vues au bord de l’eau sont exclues de ce calcul, car leur hauteur a changé.
+
+| Indicateur sur les neuf vues fixes | 0.3.3 | 0.3.4 |
+|---|---:|---:|
+| Médiane des commandes de dessin | 391 | 392 |
+| Médiane des durées GPU moyennes par vue | 5,94 ms | 6,67 ms |
+| Médiane des P95 des temps par image | 7,82 ms | 7,58 ms |
+| Médiane de la mémoire vidéo annoncée par le moteur | 1 243,5 Mio | 1 253,4 Mio |
+
+Les prises sont trop courtes pour conclure à une différence de fluidité sur une partie. Les valeurs à l’arrêt ne décrivent ni le défilement de nouveaux secteurs, ni les réglages plus élevés employés sur certaines captures du joueur. Les petits éléments proches ont volontairement reçu plus de géométrie. Les niveaux de détail des modèles de fond et les portées des profils sont conservés.
+
+## Version Windows 0.3.4
+
+**Exécutable livré.** Le programme démarre sur la [grande place de la Cité du Départ](bati.md#arrivée-sur-la-grande-place). Le [guide](README.md#se-repérer-en-marchant) montre comment afficher la mini-carte en marchant ou en vol. L’écran de départ, la place, les trois échelles et la superposition du guide ont été relus sur des images de cet export. Le test de la carte en mouvement relève 0 m d’écart entre le marqueur et le déplacement du joueur, sur l’image examinée.
+
+| Contrôle Windows x64 | Résultat et portée |
+|---|---|
+| `--controle --marche --secteurs --plans` | **412 sur 412**. Affichage à 1 920 × 1 080, Vulkan Forward+, profil Équilibré. Entrée et premiers pas, **R**, marche, caméra libre, retour, guide, carte, appuis et restitution. Le contrôle utilise un pilote audio muet. Aucun échec de compilation de script ou de shader relevé. |
+| `--controle --fenetre-auto` depuis le ZIP | **12 sur 12**. Vérification du changement d’échelle 3D automatique et du maintien d’un réglage manuel après agrandissement et réduction. |
+| `--controle --traversee=rue-01,ilot --releve=rue-01,ilot --survol=rue-01,ilot` depuis le ZIP | **20 sur 20**. Sans affichage, à pas fixe, aller et retour autour du boulevard et sur l’axe des îlots, survol puis dépose. |
+
+Les quatre marches témoins à Horunka couvrent respectivement 13,07 m sur la place, 13,07 m à la treille, 12,98 m en sous-bois et 13,02 m aux racines. Aucune collision, perte d’appui ou absence de secteur. Le P95 de l’écart de déplacement de l’œil reste inférieur à 0,89 mm sur chaque marche. L’assemblage de l’archive s’effectuait en parallèle de cette vérification fonctionnelle. Les [mesures comparatives des profils](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution) se font séparément.
+
+Les quatre traversées ciblées totalisent **9 832,78 m** dans les deux sens, sans choc, passage hors sol ni secteur absent. Les **11 639 sondes** du boulevard et de la liaison des îlots ne rencontrent ni trou, ni obstacle, ni point inaccessible. Les deux survols et les retours réussissent, avec dépose à moins de 0,30 mm de la cible. La [sonde verticale du quai](berge-aux-ilots.md#refaire-le-contrôle-sur-pc) contrôle séparément le parement, le sol physique et la limite de l’eau. Les autres axes conservent leurs [résultats des versions antérieures](#couverture-des-151-axes).
+
+**Intégrité.** Les 620 fichiers du projet de jeu figé pour l’export sont identiques aux sources de travail contrôlées. Les 287 identifiants sont cohérents. La reproduction du bâti retrouve les 17 203 poses et leurs index à l’octet près, avec 17 768 appuis et 1 698 secteurs. Les six sources de bâtiments reprises et la planche végétale du sol redonnent les sept GLB livrés. Les 91 fichiers du catalogue de ressources extérieures ont leurs empreintes attendues. Les 14 fichiers extraits du ZIP sont identiques aux fichiers emballés par `livrer.py --existant`.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Aincrad.exe` | 104 458 752 | `beff6412ad5f7d04d43d3de434ec87fe3f67e4323872c092704bcb3c5ff81008` |
+| `Aincrad.pck` | 669 730 484 | `028ccecc7a2466396577de2aba19d45ba2ed563512aa08a7cffdd5a0b5940593` |
+| [Archive Windows 0.3.4](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip) | 616 406 006 | `7d3502612b8a82a4435f41d0fa55faaf49657da46fc595bf88ee42dbc1463967` |
+
+Le contrôle sur écran est prioritaire pour cette livraison. Les [réserves de direction](revue.md#essais-qui-demandent-un-autre-matériel) restent ouvertes pour les profils lourds, l’écoute et les casques physiques. L’alerte observée lors d’un passage à la porte nord-ouest reste consignée dans [le relevé de marche](#entre-horunka-et-la-porte-nord-ouest).

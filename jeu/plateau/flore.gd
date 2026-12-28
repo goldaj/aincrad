@@ -16,6 +16,9 @@ const CENTRE := Vector2(2834.,-218.)
 const PAS := Lecture.PAS
 const COURONNE := 10.5
 const JARDIN := 38
+const PLACE := Vector2(2834.,3062.)
+const FLEURS_PLACE := ["Anemone","Pavot","Doree"]
+const PAS_ARC := .35/16.
 const INCONNU := Vector2i(99999,99999)
 enum {ARBRE, BOIS, LOIN, CIME, SOL, TALUS, HERBE, PRES, PRAIRIE}
 const PYRAMIDE := [24,48,96,192,24,48,8,12,24]
@@ -81,6 +84,7 @@ var info: Dictionary
 var table := Lecture.new()
 var modeles: Dictionary = {}
 var variantes: Dictionary = {}
+var arcs_fleuris: Dictionary = {}
 var matieres: Dictionary = {}
 var gabarits: Dictionary = {}
 var mailles: Array = []
@@ -221,6 +225,10 @@ func initialiser(paysage: Node3D) -> void:
 		for suffixe in ["Pres","Moyen","Loin"]:
 			if not modeles.has(forme.nom+"_"+suffixe): _erreur("Variante absente · "+forme.nom)
 		variantes[cle]=forme.nom
+	for indice in info.arcs_fleuris: arcs_fleuris[int(indice)]=true
+	for fleur: String in FLEURS_PLACE:
+		for suffixe in ["Pres","Moyen"]:
+			if not modeles.has("Place"+fleur+"_"+suffixe): _erreur("Fleur absente · "+fleur)
 	for nom in MOTTE:
 		for suffixe in ["Pres","Moyen"]:
 			if not modeles.has(nom+"_"+suffixe): _erreur("Graminée absente · "+nom)
@@ -427,6 +435,37 @@ func _volume_brins(p: Vector3, cote: int) -> AABB:
 			haut=maxf(haut,limites.y)
 	return AABB(Vector3(-3.,bas-p.y-2.,-3.),Vector3(cote+6.,haut-bas+10.,cote+6.))
 
+func _parterre(lignes: PackedFloat32Array,dalle: bool) -> void:
+	# Le semis conserve le centre de chaque bouquet et son échelle. Seule sa
+	# présentation tient compte du débord des feuilles à la limite du pavé.
+	for i in range(0,lignes.size(),16):
+		var pied:=Vector2(lignes[i+3],lignes[i+11])-PLACE
+		var a:=fposmod(pied.angle(),TAU)
+		var arc:=floori(a*12./TAU)
+		var t:=(a-arc*TAU/12.-.08)/PAS_ARC
+		var rang:=floori(t)
+		var indice:=16*arc+rang
+		var debut:=rang==0 or not arcs_fleuris.has(indice-1)
+		var fin:=rang==15 or not arcs_fleuris.has(indice+1)
+		if dalle:
+			# Masquer les traverses internes, garder celles des deux bouts.
+			lignes[i+12]=float(debut)
+			lignes[i+13]=float(fin)
+			continue
+		var r:=pied.length()
+		var emprise:=.52*lignes[i+5]
+		var bord:=maxf(.0,emprise-.46)
+		var dr:=(clampf(136.38-r,.0,1.04)-clampf(r-145.62,.0,1.04))*bord/1.04
+		var sortie:=(.303+emprise)/(PAS_ARC*r)
+		var da:=.0
+		if debut: da+=PAS_ARC*sortie*maxf(.0,1.-(t-rang)/.89)
+		if fin: da-=PAS_ARC*sortie*maxf(.0,1.-(rang+1.-t)/.89)
+		if da==.0 and dr==.0: continue
+		var pose:=PLACE+Vector2.from_angle(a+da)*(r+dr)
+		lignes[i+3]=pose.x
+		lignes[i+7]=monde.altitude(Vector3(pose.x,0.,pose.y))+.061
+		lignes[i+11]=pose.y
+
 func _poser(cle: Vector3i,groupes: Dictionary) -> void:
 	if actifs.has(cle): return
 	var secteur:=Parcelle.new()
@@ -447,12 +486,13 @@ func _poser(cle: Vector3i,groupes: Dictionary) -> void:
 	for type: int in groupes:
 		var mm: MultiMesh
 		var materiau:=id
+		var lignes: PackedFloat32Array
 		if id>=HERBE:
 			materiau+=type*10
 			mm=gabarits[materiau]
 		else:
 			var nom: String=(HORIZON[type] if secteur.eloignee else SILHOUETTE[type]) if id==CIME else info.noms[type]+"_"+NIVEAU[id]
-			var lignes: PackedFloat32Array=groupes[type]
+			lignes=groupes[type]
 			# Les variantes ont un lot individuel, contrôlé à la fabrication
 			# jusque dans les cellules de 192 m. Garder la cime et les appuis.
 			if id<CIME and lignes.size()==16:
@@ -461,6 +501,15 @@ func _poser(cle: Vector3i,groupes: Dictionary) -> void:
 			if id==SOL or id==TALUS:
 				if type<Lecture.TRONCS+Lecture.PIERRES: materiau+=10
 				elif type==JARDIN or type==JARDIN+1: materiau+=20
+				# Les groupes cultivés sont distincts des groupes sauvages
+				# de la même espèce, y compris au pas maximum de 192 m.
+				if type==JARDIN:
+					lignes=lignes.duplicate()
+					_parterre(lignes,true)
+				elif info.noms[type] in FLEURS_PLACE and absf(Vector2(lignes[3],lignes[11]).distance_to(PLACE)-141.)<5.67:
+					nom="Place"+nom
+					lignes=lignes.duplicate()
+					_parterre(lignes,false)
 			mm=MultiMesh.new()
 			mm.transform_format=MultiMesh.TRANSFORM_3D
 			mm.use_custom_data=true
@@ -478,7 +527,7 @@ func _poser(cle: Vector3i,groupes: Dictionary) -> void:
 			objet.extra_cull_margin=2.06 if id<SOL else .518
 			var selection:=Relais.new()
 			selection.sujet=objet
-			selection.lignes=groupes[type]
+			selection.lignes=lignes
 			selection.plage=matieres[materiau].get_shader_parameter("relais")
 			selection.jardin=type==JARDIN or type==JARDIN+1 or info.noms[type]=="Treille"
 			selection.trier(derniere_vue)

@@ -29,7 +29,7 @@ def lancer(godot, *args):
 def livrer(godot, dossier, archive, existant):
     notice_materiaux = verifier()
     dossier = dossier.resolve()
-    chemin = dossier / "Horunka.exe"
+    chemin = dossier / "Aincrad.exe"
     dossier.mkdir(parents=True, exist_ok=True)
     if not existant:
         if chemin.exists() or chemin.with_suffix(".pck").exists():
@@ -41,16 +41,16 @@ def livrer(godot, dossier, archive, existant):
         raise SystemExit("Export incomplet. Vérifier le modèle Windows x86_64.")
     # Liste positive. Ne jamais collecter un journal, une capture ou un fichier de travail voisin.
     for nom, options in LANCEURS.items():
-        cmd = dossier / ("Horunka-" + nom + ".cmd")
-        texte = '@echo off\r\nstart "" /D "%~dp0." "%~dp0Horunka.exe" --rendering-method mobile '
+        cmd = dossier / ("Aincrad-" + nom + ".cmd")
+        texte = '@echo off\r\nstart "" /D "%~dp0." "%~dp0Aincrad.exe" --rendering-method mobile '
         cmd.write_bytes((texte + options + "\r\n").encode("ascii"))
         fichiers.append(cmd)
     # Réutiliser les quatre trajets de la capsule et les mesures intégrées au jeu.
     # Le test ne modifie pas les préférences ni la reprise après interruption.
     for nom, qualite in (("Equilibre", 2), ("Ultra", 4), ("Max", 5)):
-        cmd = dossier / ("Horunka-Mesure-" + nom + ".cmd")
+        cmd = dossier / ("Aincrad-Mesure-" + nom + ".cmd")
         texte = (
-            '@echo off\r\nstart "" /D "%~dp0." "%~dp0Horunka.exe" --rendering-method forward_plus '
+            '@echo off\r\nstart "" /D "%~dp0." "%~dp0Aincrad.exe" --rendering-method forward_plus '
             "--xr-mode off --disable-vsync --windowed --resolution 1920x1080 --audio-driver Dummy "
             f"-- --controle --mesure={qualite} --ouvrir-rapport\r\n"
         )
@@ -79,7 +79,7 @@ def livrer(godot, dossier, archive, existant):
         shutil.copyfile(src, licences / dest)
         fichiers.append(licences / dest)
     archive.parent.mkdir(parents=True, exist_ok=True)
-    index = {"Horunka/" + p.relative_to(dossier).as_posix(): p for p in fichiers}
+    index = {"Aincrad/" + p.relative_to(dossier).as_posix(): p for p in fichiers}
     with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED, compresslevel=5) as z:
         for nom, p in index.items():
             z.write(p, nom)

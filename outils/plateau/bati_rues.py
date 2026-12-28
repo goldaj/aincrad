@@ -12,6 +12,7 @@ from bati_formes import CALCAIRE, CHENE, CHATAIGNE, NOYER, OMBRE, BRONZE, OR, IV
 from bati_maisons import console, store, enseigne
 from bati_bourgs import carafe, lucarne, toit_contre
 from bati_terrasse import volumes
+from bati_ciselure import cadran
 
 RETRAIT = 0.41
 
@@ -252,35 +253,6 @@ def couverture(m, profil, x, z, h, bois):
         return
     for u, w, hausse in formes:
         lucarne(m, u, h - 0.304, z + 0.178, w, hausse, profil.toit, profil.volets, profil.enduit, bois)
-
-
-def cadran(m, x, y, z, r, ton):
-    """Petit garde-temps ouvragé, uniquement ornemental."""
-    n = 18 if m.pres else 10
-    m.disque(x, y, z, r, BRONZE, LAITON, n, r * 0.273)
-    m.disque(x, y, z + r * 0.144, r * 0.852, ton, ÉMAIL, n, r * 0.099)
-    for a, longueur in ((2.621, 0.509), (0.712, 0.778)):
-        m.poutre(
-            (x, y, z + r * 0.241),
-            (x + r * longueur * cos(a), y + r * longueur * sin(a), z + r * 0.241),
-            r * 0.107,
-            OR,
-            LAITON,
-        )
-    if m.pres:
-        for j in range(12):
-            a = tau * j / 12
-            m.disque(
-                x + r * 0.702 * cos(a),
-                y + r * 0.702 * sin(a),
-                z + r * 0.227,
-                r * (0.087 if j % 3 == 0 else 0.038),
-                IVOIRE,
-                ÉMAIL,
-                5,
-                r * 0.072,
-            )
-        m.disque(x, y, z + r * 0.289, r * 0.094, IVOIRE, ÉMAIL, 6, r * 0.053)
 
 
 def ecu(m, x, y, z, r, teinte):

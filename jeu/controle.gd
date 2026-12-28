@@ -124,6 +124,14 @@ func _touche(c: Key) -> void:
 	jeu._input(e)
 	jeu.commande_forcee = false
 
+func _pad(bouton: JoyButton) -> void:
+	var e:=InputEventJoypadButton.new()
+	e.pressed=true
+	e.button_index=bouton
+	jeu.commande_forcee=true
+	jeu._input(e)
+	jeu.commande_forcee=false
+
 func _promenades() -> void:
 	var ui:Control=jeu.interface
 	var reseau:Dictionary=jeu.village.plateau.reseau
@@ -210,7 +218,12 @@ func _promenades() -> void:
 	await _images(9)
 	_ok(ui.hud.guide.avance>2. and jeu.joueur.position.distance_to(origine)>2.,"avance_promenade")
 	await _photo("guide")
+	_touche(KEY_TAB)
+	await _images(2)
+	_ok(ui.mini.ouverte and ui.mini.fond.voies.sentier==ui.hud.guide,"trace_sur_mini")
+	await _photo("mini_guide")
 	_touche(KEY_M)
+	_ok(not ui.mini.is_visible_in_tree() and ui.mini.ouverte,"carte_sans_superposition")
 	var place:Vector3=jeu.joueur.position
 	_ok(ui.promenades and ui.lancer.text.begins_with("Reprendre"),"carte_en_marche")
 	await _photo("plan_en_marche")
@@ -218,6 +231,9 @@ func _promenades() -> void:
 	_ok(not jeu.attente and place.distance_to(jeu.joueur.position)<.01,"reprise_sans_deplacement")
 	_touche(KEY_M)
 	jeu._action("arreter")
+	await _images(2)
+	_ok(ui.mini.is_visible_in_tree() and not ui.mini.fond.voies.sentier,"mini_sans_trace")
+	_touche(KEY_TAB)
 	_ok(not jeu.attente and ui.hud.guide==null and place.distance_to(jeu.joueur.position)<.01,"liberte_apres_suivi")
 	jeu._repere(0)
 	await _images(9)
@@ -265,9 +281,70 @@ func _preferences() -> void:
 	_ok(p.donnees.fov==55 and p.donnees.son==.315 and p.fin_rendu()==OK and not FileAccess.file_exists(p.suivi),"repli_garde_commandes")
 
 
+func _sur_la_place() -> bool:
+	var j:CharacterBody3D=jeu.joueur
+	var ici:=Vector2(j.position.x,j.position.z)
+	var avant:Vector3=-j.camera.global_basis.z
+	var portail:=Vector2(2834.,3062.)
+	return ici.distance_to(Vector2(2846.,3148.))<.035 and j.is_on_floor() and j.accessible(j.position) \
+		and j.camera.current and not j.libre and Vector2(avant.x,avant.z).normalized().dot((portail-ici).normalized())>.999 \
+		and jeu.interface.hud.nom=="Cité du Départ" and not jeu.village.hameau.bilan().physique
+
 func _menus() -> void:
 	_ok(jeu.attente,"entree_menu")
 	await _photo("accueil")
+	_ok(jeu.presentation.current and jeu.interface.commande.text=="Partir de la Cité","accueil_cite")
+	jeu.interface.commande.pressed.emit()
+	await _images(10)
+	_ok(not jeu.attente and _sur_la_place(),"arrivee_cite")
+	await _photo("grande_place")
+	var mode:=Input.mouse_mode
+	_touche(KEY_TAB)
+	await _images(3)
+	var mini:Control=jeu.interface.mini
+	_ok(not jeu.attente and mini.is_visible_in_tree() and mini.niveau==0 and mini.mouse_filter==Control.MOUSE_FILTER_IGNORE and mode==Input.mouse_mode,"mini_ouverte_en_jeu")
+	await _photo("mini_place")
+	var premiere:Vector2=mini.ici
+	jeu.commande_test=Vector3.FORWARD
+	await _images(15)
+	# process_frame précède _process. Comparer les pieds et la carte
+	# après l’actualisation de la même image, encore en pleine marche.
+	if rendu: await RenderingServer.frame_post_draw
+	else: await get_tree().physics_frame
+	var marche:Vector3=jeu.joueur.position
+	var erreur_m:float=mini.ici.distance_to(Vector2(marche.x,marche.z))
+	mesures["mini_ecart_m"]=erreur_m
+	_ok(erreur_m<.001 and mini.ici.distance_to(premiere)>.2 and mini.centre==mini.ici,"mini_marche")
+	jeu.commande_test=Vector3.ZERO
+	for i in ceili(Engine.physics_ticks_per_second*.2):
+		await get_tree().physics_frame
+	_ok(jeu.joueur.position.z<3147.76 and jeu.joueur.is_on_floor(),"premiers_pas_cite")
+	var ancre:Vector3=jeu.joueur.position
+	_touche(KEY_V)
+	await _images(2)
+	_ok(mini.niveau==1 and mini.centre==mini.ici and mini.pas>5.,"mini_region")
+	await _photo("mini_region")
+	_touche(KEY_V)
+	await _images(2)
+	_ok(mini.niveau==2 and mini.centre==Vector2(2834,-218) and mini.localiser(mini.ici).y>mini.size.y*.7,"mini_plateau")
+	await _photo("mini_plateau")
+	_touche(KEY_F2)
+	_ok(not mini.is_visible_in_tree(),"mini_sous_f2")
+	_touche(KEY_F2)
+	_touche(KEY_ESCAPE)
+	_ok(not mini.is_visible_in_tree() and mini.ouverte,"mini_sous_pause")
+	jeu.interface.commande.pressed.emit()
+	await _images(2)
+	_ok(jeu.joueur.position.distance_to(ancre)<.05 and not jeu.attente,"reprise_sur_place")
+	_ok(mini.is_visible_in_tree() and mini.niveau==2,"reprise_mini_plateau")
+	_touche(KEY_TAB)
+	_ok(not mini.ouverte and not mini.visible and not jeu.attente,"mini_fermee")
+	_pad(JOY_BUTTON_X)
+	_pad(JOY_BUTTON_RIGHT_STICK)
+	await _images(2)
+	_ok(mini.manette and mini.visible and mini.niveau==0 and mini.centre==mini.ici,"mini_manette")
+	_pad(JOY_BUTTON_X)
+	_touche(KEY_ESCAPE)
 	jeu._action("options")
 	for i in 4:
 		jeu.interface._onglet(i)
@@ -414,13 +491,24 @@ func _commandes() -> void:
 	_touche(KEY_F)
 	_ok(j.libre and j.mobile.current,"camera_libre")
 	var sol := j.position
-	jeu.commande_test = Vector3.UP
+	_touche(KEY_TAB)
+	jeu.commande_test = Vector3.UP+Vector3.FORWARD
 	await _images(11)
 	jeu.commande_test = Vector3.ZERO
 	_ok(j.mobile.global_position.y>sol.y+2.03,"elevation")
+	await _images(3)
+	var mini:Control=jeu.interface.mini
+	var camera:Vector3=j.mobile.global_position
+	_ok(mini.is_visible_in_tree() and mini.ici.distance_to(Vector2(camera.x,camera.z))<.02 and mini.ici.distance_to(Vector2(sol.x,sol.z))>.3 and is_equal_approx(mini.cap,j.mobile.rotation.y),"mini_vol")
+	_touche(KEY_TAB)
 	_touche(KEY_F)
 	_ok(not j.libre and j.position.distance_to(sol)<.032,"retour_marche")
 	_touche(KEY_R)
+	await _images(10)
+	_ok(_sur_la_place() and not jeu.interface.hud.guide,"retour_grande_place")
+	jeu._repere(0)
+	await _images(8)
+	_ok(jeu.interface.hud.nom=="Horunka" and jeu.village.hameau.bilan().physique,"temoin_horunka")
 	_touche(KEY_F3)
 	await _images(10)
 	await _photo("diagnostic")
@@ -575,7 +663,7 @@ func _rapport_pc() -> String:
 	_ok(p.qualite==jeu.mesure_pc and not p.vsync and p.limite==0,"profil_mesure")
 	_ok(fenetre==Vector2i(en_tete.fenetre[0],en_tete.fenetre[1]),"taille_constante")
 	var lignes:=PackedStringArray([
-		"Horunka %s   ·   Marche en %s   ·   %s UTC"%[en_tete.version,jeu.profil.NOMS[p.qualite],Time.get_datetime_string_from_system(true)],
+		"Aincrad %s   ·   Marche en %s   ·   %s UTC"%[en_tete.version,jeu.profil.NOMS[p.qualite],Time.get_datetime_string_from_system(true)],
 		"%s   ·   %s"%[en_tete.processeur,en_tete.gpu],
 		"Godot %s   ·   %s   ·   %s"%[en_tete.moteur,en_tete.rendu,en_tete.pilote],
 		"Fenêtre %d × %d   ·   Scène estimée %d × %d   ·   Échelle %d %%   ·   %s"%[

@@ -118,6 +118,8 @@ Le [compilateur de sol](../../outils/plateau/terrain.py) et celui des [promenade
 
 ## Quatorze jardins de la Cité
 
+Pour le grand bassin au sud de la place, voir [le tracé de la rive du jardin aux trois îlots](berge-aux-ilots.md), les quatre raccords de la margelle, les volumes d’appui et la lecture du bord sur la carte.
+
 Le [dessin adopté par le projet](../cartes/001-v2/fabrication/cite.cjs#L54-L69) sert de plan. La [routine graphique](../cartes/001-v2/fabrication/cite.cjs#L274-L298) indique les rotations, la croix, le rond de promenade à 63 % du rayon, les toits pâles et les centres en eau. Le [générateur](../../outils/plateau/parcs.py) relit les quatorze centres et leurs dimensions dans le dessin. Les calages de la promenade restent des interprétations. La composition change aux deux abris qui mordaient sur les rues, déplacés de 16 et 11 m environ. L’allée circulaire du petit jardin du chenal se resserre à 40,5 % du rayon pour rester au sec.
 
 - **Anse au nord-est.** [F006](../cartes/lecteurs.md#f006--couronne-deau-et-franchissements-urbains) consigne la lecture de la carte de [Project Aincrad](https://vierespada.github.io/ProjectAincrad/tob.html) sur le site VierEspada de RUSK et 96_mu. Les carrés plantés et les tabliers sur fond clair inspirent le motif. La position (810, 2 290), la forme du canal et la fontaine au milieu relèvent de la V2. La promenade creuse un arc de rayon 53 m, de largeur 15,70 m et de cote 0,661 m. Les deux passerelles mesurent 26 m, avec des flèches de 56 et 39 cm. Les quatre placettes réunissent bancs et fanaux. La couronne de saules accompagne l’eau sans la raccorder à la rivière. Le cercle de repérage de 117 m dans la fiche de l’Anse reste distinct du rayon de dessin de 124 m.
@@ -167,6 +169,8 @@ Le [sol des prés](../../jeu/plateau/herbages.gdshaderinc) prend le relais au-de
 
 
 ### Le Pré du couchant
+
+Le [nouveau relevé des traductions du premier roman](../sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) apporte des indices de détail sur la pente, les pierres et le couvert bas. Le détour dans les herbes entre les rochers et la [pente mesurée en jeu](essais.md#pré-du-couchant) sont compatibles avec ces indices. Le rocher cité en T1 §169 n’est ni localisé ni coté. Aucun bloc de la promenade ne lui est attribué. La phrase japonaise correspondant à ces détails reste à contrôler.
 
 La [description de SAO 1 au chapitre 2](../../etages/001.md#sources-sur-le-premier-sao) a été vérifiée en japonais dans le corpus du projet, dont le [relevé du passage](../sources/dengeki.md#ex2). Les quatre directions et les changements de couleur au soir guident la composition. Les [plans du premier épisode de 2012](../visuel/01.md) complètent le traitement de la lumière, des feuillages et des tables suspendues. Le roman ne donne aucune coordonnée pour le regard.
 

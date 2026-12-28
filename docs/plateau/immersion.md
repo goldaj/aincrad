@@ -4,7 +4,7 @@
 
 ## Choisir une promenade
 
-Depuis la place d’Horunka, essayez **Dernier bois → Clairière**. Ce chemin de 60 m permet de voir le cap, de tourner la tête puis de ranger la boussole avant de se lancer dans une traversée.
+Après avoir branché le casque au PC et démarré le logiciel OpenXR, utilisez `Aincrad-Rift-CV1.cmd` ou `Aincrad-Quest-1.cmd`. Le départ prévu est la grande place de la Cité du Départ. Pour un premier trajet guidé, essayez **Dernier bois → Clairière**. Ce chemin de 60 m permet de voir le cap, de tourner la tête puis de ranger la boussole avant de se lancer dans une traversée.
 
 1. Appuyez sur **X** à gauche. Sur le stick droit, remontez de quatre lignes jusqu’à **Promenades**, puis appuyez sur **A** à droite. Relâchez le stick entre deux crans.
 2. **Gauche et droite** changent de famille. **Haut et bas** font défiler ses huit itinéraires. La première ouverture affiche *Routes*. Passez à gauche sur *Découvertes* et descendez de trois lignes. La famille *Traversées* rassemble les longues liaisons. *Détours* permet notamment de longer l’anse ou de rejoindre un ponton. *Cité* relie le marché, les quais et les corniches. *Paysages* réunit les huit [balades courtes](README.md#huit-promenades-de-moins-de-trois-minutes), dont la traversée des deux mares et la montée vers les aiguilles. Les six familles offrent 48 promenades.
@@ -29,11 +29,11 @@ La boussole apparaît sous la ligne du regard pendant six secondes au départ. E
 
 **Pour quitter le suivi**, ouvrez **Promenades** et sélectionnez **Arrêter le suivi** sous la huitième ligne. Appuyez sur **A**. Vous restez à votre emplacement. À l’arrivée, le suivi s’arrête aussi de lui-même. Choisir une destination ou retourner directement à la place met également fin au suivi.
 
-### De l’anse à la Tour, puis retour au village
+### De l’anse à la Tour, puis retour à la Cité
 
 - **Bassin de l’anse**. Ouvrez **X**, remontez de deux lignes sur **Destinations** et confirmez avec **A**. Depuis *Ensemble*, un cran à gauche mène à *Haltes*. **Bassin de l’anse** est en tête. **A** vous y conduit. À la prochaine ouverture, le menu retrouve la dernière région consultée.
 - **De la Tour vers Horunka**. Ouvrez **Promenades**, passez sur *Traversées* et choisissez la première ligne **Horunka · Tour**. Appuyez sur **A** puis inversez le sens pour lire *Départ Tour* et *Arrivée Horunka*. Confirmez avec **A**. Après quelques bonds, ouvrez le menu pour faire une pause.
-- **Retour rapide**. Dans le menu principal ouvert avec **X**, remontez de trois lignes sur **Place d’Horunka** et validez avec **A**. Le jeu rétablit le village et ses obstacles sous le voile.
+- **Retour rapide**. Dans le menu principal ouvert avec **X**, remontez de trois lignes sur **Cité du Départ** et validez avec **A**. Sous le voile, le jeu rétablit le sol et les obstacles de la grande place. Pour le village, choisissez **Destinations → Ensemble → Place d’Horunka**.
 
 ## Régler le rendu dans le casque
 
@@ -150,3 +150,7 @@ La stéréo simulée sous Vulkan Mobile, 1 568 × 864 pour le Quest et 1 600 × 
 Une série de développement avec le catalogue des 48 promenades dans les deux sens a produit **19 paires d’images** et **117 vérifications réussies par profil**. Parmi les nouvelles vues figurent l’onglet Paysages, les épis, le regard vers la plaine, l’éperon, les deux mares et la grève orientale. L’essai couvre aussi l’arrêt du guide et l’écart à une bifurcation. Il précède les derniers ajustements du décor et la correction des contacts sur les dix boulevards. Le dénombrement des 96 sens de départ ne mesure pas autant de marches complètes en VR.
 
 La décision du 28 décembre 2026 donne la priorité à l’essai sur écran. Les deux lanceurs PC VR sont inclus et leurs arguments ont été vérifiés. L’appréciation de la stéréo, du suivi et du confort sur matériel réel reste ouverte après la validation du PC. La correction de l’échelle de la fenêtre en 0.3.1 concerne le mode écran.
+
+### Accueil dans la Cité
+
+Avec le départ sur la grande place, le contrôle du village et du retour des secteurs réussit 96 vérifications. Le scénario de menu et de promenade du profil CV1 simulé en réussit 79. Le retour rapide vise la Cité et la destination d’Horunka reste disponible. La mini-carte **Tab** et son raccourci **X** sont réservés au mode écran. Dans le casque, **X** continue d’ouvrir le menu de locomotion et de réglages.

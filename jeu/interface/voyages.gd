@@ -14,14 +14,13 @@ const ORIGINE:=Vector2(2834.,-218.)
 const RAYON:=5000.
 const LOIN:=Vector2(-1e5,-1e5)
 const NOMS={0:"Horunka",16:"Rēzeru",19:"Cité du Départ",28:"Rata",31:"Défilé",36:"Tolbana",42:"Labyrinthe",45:"Petit port",46:"Medai"}
-var carte:=ShaderMaterial.new()
+var fond:=preload("res://interface/fond_carte.gd").new()
 var centre:=ORIGINE
 var pas:=1.
 var police: Font
 var gras: Font
 var ici:=Vector2.ZERO
 var cap:=0.
-var reseau: Dictionary
 var selection:=0
 var indices: Array
 var marqueurs: Dictionary={}
@@ -29,9 +28,6 @@ var region:=0
 var prise:=LOIN
 var ancre:=Vector2.ZERO
 var glisse:=false
-var chemins: Array=[]
-var rues: Array=[]
-var tabliers: Array=[]
 var zoom_base:=1.
 var sentier: RefCounted
 
@@ -45,33 +41,11 @@ func initialiser(lieu: Node3D, p: Vector3, direction: float, f: Font, g: Font, g
 	region=groupe
 	indices=Marche.REGIONS[groupe][1]
 	selection=int(indices[0])
-	var plateau:Node3D=lieu.plateau
-	reseau=plateau.reseau
-	for id in reseau.public:
-		chemins.append(_ruban(reseau.routes[id]))
-	for voie in reseau.rues:
-		rues.append(_ruban(voie))
-	for d: Dictionary in plateau.ouvrages.liste:
-		var cote:Vector2=d.sens*d.longueur*.5
-		tabliers.append(PackedVector2Array([d.centre-cote,d.centre+cote]))
-	var fond:=ColorRect.new()
-	fond.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	fond.show_behind_parent=true
-	fond.size=size
-	carte.shader=preload("res://interface/plateau.gdshader")
-	carte.set_shader_parameter("regions",plateau.masque)
-	carte.set_shader_parameter("parvis",plateau.parvis)
-	carte.set_shader_parameter("altitudes",plateau.hauteurs)
-	carte.set_shader_parameter("cadre",size)
-	fond.material=carte
 	add_child(fond)
+	fond.initialiser(lieu.plateau)
 	mouse_exited.connect(func(): survol.emit(-1))
 	cadrer()
-
-func _ruban(points: Array) -> PackedVector2Array:
-	var pts:=PackedVector2Array()
-	for q in points: pts.append(Vector2(q[0],q[1]))
-	return pts
 
 func lieu(id:int) -> Vector2:
 	var q:Array=Marche.POINTS[id]
@@ -114,8 +88,7 @@ func _refresh() -> void:
 		centre=ORIGINE
 	elif centre.distance_to(ORIGINE)>RAYON:
 		centre=ORIGINE+ORIGINE.direction_to(centre)*RAYON
-	carte.set_shader_parameter("pas",pas)
-	carte.set_shader_parameter("centre",centre)
+	fond.cadrer(size,centre,pas,sentier)
 	_repartir()
 	queue_redraw()
 
@@ -195,23 +168,6 @@ func _texte(a: Vector2, s: String, couleur: Color, taille: int, centrer:=false) 
 func _draw() -> void:
 	if not police: return
 	var centre_plateau:=localiser(ORIGINE)
-	draw_set_transform(localiser(Vector2.ZERO),0.,Vector2.ONE/pas)
-	if pas<12.:
-		for ruban in rues:
-			if ruban.size()>1: draw_polyline(ruban,Color("f9d79daf"),maxf(2.,pas*1.1),true)
-	for ruban in chemins:
-		if ruban.size()>1: draw_polyline(ruban,Color("7d502db3"),maxf(3.9,pas*2.35),true)
-	for ruban in chemins:
-		if ruban.size()>1: draw_polyline(ruban,Color("ffe9ab"),maxf(2.8,pas*1.17),true)
-	if pas<13.:
-		for tablier in tabliers:
-			draw_polyline(tablier,ENCRE,pas*3.1,true)
-			draw_polyline(tablier,OR,pas*1.55,true)
-	if sentier:
-		var trace:PackedVector2Array=sentier.points
-		draw_polyline(trace,Color(ENCRE,.97),maxf(2.4,pas*6.4),true)
-		draw_polyline(trace,MENTHE,maxf(1.4,pas*3.4),true)
-	draw_set_transform(Vector2.ZERO)
 	draw_arc(centre_plateau,RAYON/pas+3.,0.,TAU,720,Color(OR,.93),1.6,true)
 	draw_arc(centre_plateau,RAYON/pas+8.,0.,TAU,720,Color(OR,.44),.75,true)
 	if not sentier and region==0 and pas>19.:

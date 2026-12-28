@@ -13,7 +13,7 @@ const Marche = preload("res://marche.gd")
 const Guide = preload("res://plateau/guide.gd")
 const ANGLES = Prefs.ANGLES
 const CHOIX = ["Reprendre", "Déplacement", "Rotation", "Main de visée", "Téléportation", "Qualité",
-	"Visibilité", "Plein détail", "Échelle", "Diagnostic", "Recentrer", "Promenades", "Place d’Horunka", "Destinations", "Quitter"]
+	"Visibilité", "Plein détail", "Échelle", "Diagnostic", "Recentrer", "Promenades", "Cité du Départ", "Destinations", "Quitter"]
 const VERT = Color("7affce")
 const ROUGE = Color("ff896b")
 const BANDEAU = Vector2(.876,.133)
@@ -299,7 +299,7 @@ func informer(titre: String, secondes := 3.2, lieu := false) -> void:
 	else: _devant(instruction,1.76,-.218)
 
 func _nom_repere(index: int) -> String:
-	return "Place d’Horunka" if index==0 else Marche.POINTS[index][0]
+	return "Place d’Horunka" if index==0 else Marche.titre(index)
 
 func _texte_destinations() -> void:
 	var groupe: Array=Marche.REGIONS[region]
@@ -579,7 +579,7 @@ func _modifier(signe: int, valider := false) -> void:
 				_texte_promenades()
 				return
 		12:
-			if valider: _voyager(0)
+			if valider: _voyager(Marche.DEPART)
 		13:
 			if valider:
 				destinations=true

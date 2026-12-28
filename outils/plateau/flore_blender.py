@@ -26,6 +26,7 @@ from arbres import fibre, chaton  # noqa: E402
 from botanique import limbe  # noqa: E402
 from flore_especes import ARBRES, SOL, HAUTEURS  # noqa: E402
 from flore_col import SORBIER, RAYON  # noqa: E402
+import flore_massifs  # noqa: E402
 
 FAMILLES = {"bocage": range(6), "sylve": range(6, 11), "rives": range(11, 15),
             "parcs": range(15, len(ARBRES)), "sol": ()}
@@ -1109,27 +1110,7 @@ def bouquet_sol(m, nom, detail):
         m.face(sections[-1], "80bd57")
         return
     if nom == "PlateBande":
-        # Un arc court. Les pierres biseautées alternent avec des joints
-        # sombres, sur une assise basse qui se franchit à pied.
-        n = 6 if pres else 3
-        for i in range(n):
-            a = (.35 / 16) * (i / n - .5)
-            b = (.35 / 16) * ((i + 1) / n - .5)
-            def point(r, h, angle):
-                return V((r * cos(angle) - 141., h, r * sin(angle)))
-            for r0, r1, niveau, teinte in ((134.44, 134.88, .082, "d3c4a8"),
-                                             (134.86, 147.14, .061, "657736"),
-                                             (147.12, 147.56, .082, "ceba92")):
-                vert = niveau < .08
-                jour = .0 if vert else .000029
-                sections = [(r0, -.14), (r0, niveau - .018), (r0 + .03, niveau),
-                            (r1 - .03, niveau), (r1, niveau - .018), (r1, -.14)]
-                f = [point(r, h, a + jour) for r, h in sections]
-                g = [point(r, h, b - jour) for r, h in sections]
-                m.face(f[::-1], teinte)
-                m.face(g, teinte)
-                for j in range(len(f) - 1):
-                    m.face((f[j], g[j], g[j + 1], f[j + 1]), melange(teinte, 1. + .068 * sin(i * 42)))
+        flore_massifs.plate_bande(m, pres)
         return
     if nom == "Fougere":
         penne(m, rng, detail)
@@ -1363,6 +1344,10 @@ def sol(mat):
             position = (32., -21. * j, 0) if nom == "Ilot" else (i % 6 * 3.5, (i // 6 * 2 + j) * -3., 0)
             if i>=20:
                 position = ((i-20)*3.5, -34.-6.*j, 0)
+            if nom == "PlateBande":
+                # Sur la planche seule, dégager la pleine largeur des deux
+                # plates-bandes en face de leurs six bouquets cultivés.
+                position = (23., -46.-6.*j, 0)
             tasser(m.finir(mat), mat, position)
     for k, nom in enumerate(("Fetuque", "Canche", "Laiche", "Fleurette")):
         for j, detail in enumerate((PRES, SECOND)):
@@ -1372,6 +1357,11 @@ def sol(mat):
     prairie = Lot("Modele_Prairie_Loin", groupe=LOIN)
     prairie_loin(prairie)
     tasser(prairie.finir(mat), mat, (14., -20., 0))
+    for i,nom in enumerate(flore_massifs.FLEURS):
+        for j,detail in enumerate((PRES, SECOND)):
+            m = Lot(f"Modele_Place{nom}_{detail}", groupe=detail)
+            flore_massifs.bouquet(m, nom, detail == PRES)
+            tasser(m.finir(mat), mat, (i*3.5, -46.-3.*j, 0))
 
 
 

@@ -292,7 +292,7 @@ Le [bilan de couverture](../../outils/plateau/couverture.py) prépare les lots �
 ```powershell
 python -B -X utf8 outils/plateau/couverture.py
 
-$jeu = "D:\Exemple\Horunka\Horunka.exe"
+$jeu = "D:\Exemple\Aincrad\Aincrad.exe"
 $arguments = @(
     '--headless', '--xr-mode', 'off', '--fixed-fps', '30',
     '--audio-driver', 'Dummy', '--', '--controle',
@@ -331,3 +331,11 @@ Ce contrôle parcourt le contenu décompressé en recherchant quelques motifs de
 ### Conserver les index à l’identique sous Windows
 
 Les générateurs du [bâti](../../outils/plateau/bati.py) et de la [flore](../../outils/plateau/flore.py) écrivent les fins de ligne LF explicitement. Le contrôle `bati_controle.py --rejouer` compare l’index et les poses octet par octet. Avec la conversion automatique de Git sur Windows, la relecture d’une ligne témoin par `git cat-file --filters` ajoutait un retour chariot. Les [attributs de ces deux fichiers](../../.gitattributes) imposent LF et le même essai rend les octets d’origine. Les scènes Blender sont marquées comme binaires. Leurs copies de sauvegarde numérotées restent locales.
+
+### Carte sans pause
+
+Les deux vues de la carte emploient le [même fond](../../jeu/interface/fond_carte.gd), les mêmes hauteurs, le même réseau et le même plan de la V2. Dans la [mini-carte](../../jeu/interface/minicarte.gd), X va vers la droite et Z vers le bas. Le centre suit le joueur ou la caméra en vol. Sur la vue d’ensemble, il se fixe sur l’axe du plateau. Les trois fenêtres couvrent 310, 1 752 et 10 920 m en largeur. Le cadre, les graduations de 50 m, 250 m et 2 km, le cap et le nom des destinations sont dessinés par le projet. Un nom gênant la lecture de la flèche cède sa place. L’échelle des alentours montre la tour au centre de la place, même quand la flèche recouvre le point de voyage.
+
+Les [dessins personnalisés dans Godot](https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html) ont servi à séparer les voies en mètres du cadre et des indications en pixels. Les segments changent de position avec la carte. Leur dessin est recalculé après changement d’échelle ou d’itinéraire. Le [filtre de souris des contrôles](https://docs.godotengine.org/en/stable/classes/class_control.html) laisse la main à la caméra. Le [traitement des entrées](https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html) permet de réserver les commandes de jeu au déplacement et de garder celles des onglets dans les menus.
+
+Reproduire les [vérifications dans l’export Windows](essais.md#version-windows-034) avec `--controle --marche --secteurs --plans`. Les vues de la mini-carte sont enregistrées dans le dossier du contrôle, à part des captures de la promenade.

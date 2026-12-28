@@ -58,6 +58,8 @@ Documenter et fiabiliser les outils effectivement employés pour le livrable en 
 
 Pour la suite du premier plateau, lire la [feuille de route et le point de reprise](docs/atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). **Horunka sert de référence de qualité.** Représenter l’ensemble du plateau et étendre la promenade par régions reliées. Développer les outils à partir des besoins rencontrés, préserver les compositions propres à chaque lieu et vérifier les répétitions en marchant. Actualiser la reprise à chaque livraison.
 
+La promenade du premier plateau commence sur la **grande place de la Cité du Départ**, face à la tour-horloge. L’accueil, le premier pas et le retour direct y sont liés. Conserver Horunka comme destination et témoin des mesures. Livrer la promenade Windows sous le nom `Aincrad.exe` et préserver le dossier de préférences existant. Préserver la [mini-carte en marche et en vol](docs/plateau/README.md#se-repérer-en-marchant) et la carte de voyage.
+
 Pour les prochaines évolutions du rendu, préserver Ultra et les [deux portées manuelles et le profil Max](docs/atelier/portees-de-rendu.md) introduits en 0.3.0. Le joueur peut régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunit les deux extrêmes. Lire le [bilan de la promenade](docs/plateau/revue.md) et ses réserves avant une nouvelle extension.
 
 La première cible reste une promenade solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.

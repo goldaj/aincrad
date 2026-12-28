@@ -601,15 +601,15 @@ func _pause_et_retour() -> void:
 	xr.edition.donnees.detail=50
 	_a()
 	_pas()
-	_ok(xr.voyage==0 and xr.voile.visible and xr.guide==piste,"Raccourci de retour à Horunka sous le voile")
+	_ok(xr.voyage==Marche.DEPART and xr.voile.visible and xr.guide==piste,"Raccourci de retour à la Cité sous le voile")
 	await _attendre(24)
-	_sans_validation("Retour direct à Horunka")
-	var place: Array=Marche.POINTS[0]
+	_sans_validation("Retour direct à la Cité")
+	var place: Array=Marche.POINTS[Marche.DEPART]
 	var ici:=Vector2(joueur.position.x,joueur.position.z)
-	_ok(ici.distance_to(Vector2(place[1],place[2]))<.01 and xr.instruction.text.contains("Horunka")
+	_ok(ici.distance_to(Vector2(place[1],place[2]))<.01 and xr.instruction.text.contains("Cité du Départ")
 		and not xr.guide and not xr.boussole.visible and not xr.voile.visible and joueur.is_on_floor()
-		and monde.hameau.bilan().physique and joueur.accessible(joueur.position),
-		"Pied et collisions de retour à Horunka sans reprise du guide")
+		and not monde.hameau.bilan().physique and joueur.accessible(joueur.position),
+		"Pied et collisions de retour à la Cité sans reprise du guide")
 	await _photo("retour")
 
 func _paysages_en_relief() -> void:

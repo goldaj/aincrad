@@ -5,6 +5,7 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D plateau : filter_nearest, repeat_disable;
 uniform sampler2D nappes : filter_nearest, repeat_disable;
 uniform sampler2D regions : filter_linear_mipmap, repeat_disable;
+uniform sampler2D arc_ilot : filter_linear, repeat_disable;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 #include "res://plateau/greve.gdshaderinc"
 uniform float vent=1.;
@@ -140,9 +141,30 @@ void fragment() {
 		teinte=mix(teinte,vert_clair*(.47+.725*grain+.429*feuille.z),couvert_lentilles*(.827+.173*pres));
 	}
 	float transition=1.-smoothstep(.027,.237,profondeur);
+	// Au pied de la margelle verticale, l'assise se reflète dans l'eau.
+	// La grève reste intacte autour des trois îlots et dans les autres lacs.
+	float abri=.0;
+	if (abs(p.x-2834.)<207. && abs(p.y-3842.)<93.) {
+		float nord=textureLod(arc_ilot,vec2((p.x-2618.5)/256.,.5),.0).r;
+		float rive=min(205.-abs(p.x-2834.),min(p.y-nord,3933.-p.y));
+		if(rive<3.8) {
+			float rayon=max(.0,rive-.089);
+			abri=1.-smoothstep(.07,.67,rayon+.146*n.x+.054*plis.y);
+			float filet=1.-smoothstep(.019,.071,abs(rayon-.076-.072*n.y-.012*sin(temps*1.52)));
+			float arc=1.-smoothstep(.09,.17,abs(rayon-.41-.297*n.x-.159*plis.x));
+			float reflet_pierre=arc*smoothstep(.023,.367,plis.y+n.y)*biais;
+			float proche=1.-smoothstep(.48,3.8,rayon);
+			teinte=mix(teinte,vec3(.036,.202,.192)*(.78+.46*lent)+reflet*biais*.247,proche*.76);
+			teinte=mix(teinte,vec3(.484,.391,.226),reflet_pierre*.55);
+			teinte*=1.-abri*.44;
+			mousse=mousse*(1.-proche)+filet*smoothstep(.027,.325,n.x+.834*plis.y+.268*derive.y)*.45;
+			transition*=1.-proche;
+			traits*=1.-.84*abri;
+		}
+	}
 	if (transition>.0) teinte=mix(teinte,laisses(p,profondeur,temps).rgb,transition);
 	ALBEDO=mix(teinte,vec3(.612,.826,.731),clamp(mousse*.46+traits*.436,0.,.75)*(1.-transition));
-	SPECULAR=(.51-.25*transition)*(1.-.338*mare-.441*couvert_lentilles);
+	SPECULAR=(.51-.25*transition)*(1.-.338*mare-.441*couvert_lentilles-.52*abri);
 	ROUGHNESS=.257+.151*lent+.185*transition+.098*mare+.218*couvert_lentilles;
 	EMISSION=vec3(.044,.118,.123)*(traits+mousse);
 	// À incidence rasante, on distingue le ciel et ses couleurs entre les

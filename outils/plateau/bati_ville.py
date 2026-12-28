@@ -1,10 +1,12 @@
 """Composition de la place et du marché sur le pavement du sud de la Cité."""
 
 from math import cos, sin, pi, tau
-from maillage import BOIS, GRÈS, LAITON, FER, LAMPE, ÉMAIL, ÉTOFFE, PATE, PLEIN, melange
+from maillage import BOIS, GRÈS, LAITON, FER, LAMPE, ÉMAIL, ÉTOFFE, PATE, melange
 from bati_formes import ASSISE, CALCAIRE, CHENE, CHATAIGNE, FER_NOIR, OR, IVOIRE, NOYER, BRONZE
-from bati_bourgs import jardiniere, carafe
+from bati_bourgs import carafe
+from bati_jardinieres import jardiniere
 from bati_cours import fanal
+from bati_ciselure import attaches, pommette
 
 MARBRE = "648187"
 PAVES = "ceb992"
@@ -148,7 +150,8 @@ def lanterne_de_rue(m, x, y, z, k, ton, verre, nb):
         m.couronne(0, -0.367 * k, 0, 0.392 * k, 0.073 * k, FER_NOIR, FER, n)
         m.couronne(0, 0.761 * k, 0, 0.114 * k, 0.112 * k, BRONZE, LAITON, n)
         for i in range(nb):
-            u, v = cos(tau * i / nb) * k, sin(tau * i / nb) * k
+            # Le premier sommet de fut() sur axe Y est en +Z, même sur les six pans.
+            u, v = sin(tau * i / nb) * k, cos(tau * i / nb) * k
             m.poutre(
                 (u * 0.344, -0.442 * k, v * 0.344), (u * 0.452, 0.379 * k, v * 0.452), 0.054 * k, FER_NOIR, FER
             )
@@ -197,8 +200,10 @@ def fanaux(m):
         m.fut((0, 0.771, 0), (0, haut, 0), 0.172, 0.122, FER_NOIR, FER, n)
         if m.lisible:
             m.fut((0, 0.791, 0), (0, 1.352, 0), 0.334, 0.211, VERDE, FER, n)
-            for h, r in ((0.916, 0.392), (1.322, 0.244), (1.547, 0.215), (2.817, 0.202), (haut - 0.159, 0.201)):
+            for h, r in ((0.916, 0.392), (1.322, 0.244), (1.547, 0.215), (2.817, 0.202)):
                 m.couronne(0, h, 0, r, 0.098, BRONZE, LAITON, n)
+            if profil == 3:
+                m.couronne(0, haut - 0.159, 0, 0.201, 0.098, BRONZE, LAITON, n)
         if profil in (0, 3):
             lanterne_de_rue(m, 0, haut + 0.65, 0, 1.269, "33526c" if profil else VERDE, "ffdf99", 6)
             if m.lisible:
@@ -210,6 +215,8 @@ def fanaux(m):
                     m.poutre((0, haut - 0.256, 0), (s * 1.567, haut - 0.011, 0), 0.138, FER_NOIR, FER)
                     m.poutre((0, haut - 1.228, 0), (s * 1.168, haut - 0.076, 0), 0.096, FER_NOIR, FER)
                     m.poutre((s * 1.413, haut - 0.027, 0), (s * 1.413, haut - 0.36, 0), 0.075, BRONZE, LAITON)
+                    if m.pres:
+                        attaches(m, s, haut)
                     lanterne_de_rue(
                         m,
                         s * 1.413,
@@ -225,11 +232,9 @@ def fanaux(m):
                             (s * 0.443, haut - 0.76, 0), (s * 0.443, haut - 0.146, 0), 0.059, BRONZE, LAITON
                         )
                         m.couronne(s * 1.413, haut - 1.808, 0, 0.099, 0.133, OR, LAITON, 6)
-            m.fut((0, haut - 0.085, 0), (0, haut + 0.439, 0), 0.213, 0.018, BRONZE, LAITON, n)
-            if m.lisible:
-                m.boule((0, haut + 0.167, 0), (0.213, 0.181, 0.213), VERDE, ÉMAIL, 8, 4)
-                if profil == 2:
-                    m.banniere(0, haut - 0.923, 0.191, 0.816, 1.83, "863e37")
+            pommette(m, haut, VERDE)
+            if m.lisible and profil == 2:
+                m.banniere(0, haut - 0.923, 0.191, 0.816, 1.83, "863e37")
         return
     m.couronne(0, 0.13, 0, 1.292, 0.79, ASSISE, GRÈS, 8)
     m.couronne(0, 0.718, 0, 1.139, 0.475, CALCAIRE, GRÈS, 8)
@@ -269,23 +274,39 @@ def fanaux(m):
 
 
 def corbeille(m):
-    """Deux assises adossées à un massif haut. L'ensemble reste en bord d'allée."""
+    """Banquette double, jardinières et haie basse sur la couronne de la place."""
+    from bati_jardinieres import buis
+
     m.bloc((0, 0.327, 0), (6.772, 1.538, 1.341), "c4b498", GRÈS)
     m.bloc((0, 1.146, 0), (7.086, 0.266, 1.694), CALCAIRE, GRÈS)
+    buis(m)
     if not m.lisible:
-        m.bloc((0, 1.41, 0), (6.633, 0.421, 1.284), "67783c", PLEIN)
         return
     for s in (-1, 1):
         with m.repere(a=pi if s < 0 else 0):
             m.bloc((0, 0.485, 0.894), (6.46, 0.178, 0.664), CALCAIRE, GRÈS)
             for x in (-2.899, 0, 2.899):
                 m.bloc((x, 0.118, 0.864), (0.356, 0.602, 0.563), ASSISE, GRÈS)
-            for k in (-1, 1):
-                jardiniere(m, k * 1.496, 1.373, 0.238, 2.918, "ba3347" if k * s > 0 else "ec9634", ASSISE)
                 if m.pres:
-                    m.disque(k * 1.296, 0.838, 0.684, 0.171, BRONZE, LAITON, 14, 0.118)
-    for k in (-1, 0, 1):
-        m.boule((k * 1.957, 1.448, 0), (1.128, 0.515, 0.476), "567836", PLEIN, 9, 5)
+                    m.bloc((x, 0.362, 0.914), (0.477, 0.091, 0.597), CALCAIRE, GRÈS)
+                    m.bloc((x, 0.045, 0.914), (0.507, 0.147, 0.604), CALCAIRE, GRÈS)
+            if m.pres:
+                # Débord de l’assise, fine gorge et moulure au-dessous des bacs.
+                m.bloc((0, 0.514, 1.225), (6.448, 0.074, 0.021), "e4cda6", GRÈS)
+                m.bloc((0, 1.01, 0.692), (6.89, 0.093, 0.162), "bda47b", GRÈS)
+                m.bloc((0, 1.247, 0.843), (7.013, 0.028, 0.022), "d6bf93", GRÈS)
+            for k in (-1, 1):
+                jardiniere(m, k * 1.496, 1.373, 0.238, 2.918, "ba3347" if k * s > 0 else "ec9634", CHATAIGNE)
+                if m.pres:
+                    x = k * 1.296
+                    m.disque(x, 0.812, 0.687, 0.162, BRONZE, LAITON, 28, 0.067)
+                    m.disque(x, 0.812, 0.722, 0.137, VERDE, ÉMAIL, 26, 0.017)
+                    for i in range(8):
+                        a = tau * i / 8
+                        m.disque(
+                            x + 0.092 * cos(a), 0.812 + 0.092 * sin(a), 0.733, 0.024, OR, LAITON, 10, 0.014
+                        )
+                    m.disque(x, 0.812, 0.739, 0.048, OR, LAITON, 18, 0.021)
 
 
 def objet_ville(m):

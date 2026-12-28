@@ -4,7 +4,7 @@ Chaque rang précise un volume, une polychromie, un toit et un usage de
 façade. Les différences de masse suivent le maillage jusqu'au dernier relais.
 """
 
-from math import cos, sin, pi, tau
+from math import sin, pi, tau
 
 from maillage import (
     BLOC,
@@ -12,11 +12,8 @@ from maillage import (
     CHAUX,
     ÉMAIL,
     FER,
-    FRUIT,
     GRÈS,
     LAITON,
-    PLEIN,
-    PETALE,
     VITRE,
     melange,
 )
@@ -35,6 +32,7 @@ from bati_formes import (
 )
 from bati_maisons import console, enseigne, pignon, store
 from bati_plan import HABITAT
+from bati_jardinieres import jardiniere
 
 # Rives de Tolbana. Le relief des toitures est aussi pensé depuis le lit du torrent.
 # Métier, niveaux, rez, toit, pente verticale, croupe, enduit, bois peint, charpente.
@@ -60,62 +58,6 @@ MED = [
     ("treille", 2, 3.18, "ardoise", 3.71, 0.0, "f4d796", "657b34", "662f22"),
     ("lucarnes", 1, 4.12, "rouge", 3.79, 0.0, "e9b880", "367481", "6e3929"),
 ]
-
-
-def jardiniere(m, x, y, z, largeur, fleurs, auge=CHATAIGNE):
-    """Bac à deux joues, gerbes qui retombent et bouquets sur le bord du seuil."""
-    if not m.lisible:
-        return
-    with m.repere(x, y, z):
-        m.bloc((0, -0.09, 0.166), (largeur, 0.253, 0.393), auge, BOIS)
-        m.bloc((0, 0.036, 0.168), (largeur + 0.08, 0.074, 0.443), NOYER, BOIS)
-        n = max(3, round(largeur / 0.254))
-        for i in range(n):
-            u = (i + 0.5 - n * 0.5) * largeur / n
-            h = 0.086 + 0.086 * (1 + sin(i * 4.631))
-            if not m.pres:
-                m.boule((u, h - 0.021, 0.258), (0.227, 0.191, 0.19), "54762b", PLEIN, 5, 3)
-                if i % 2 == 0:
-                    m.boule((u, h + 0.13, 0.34), (0.123, 0.127, 0.106), fleurs, PETALE, 5, 3)
-                continue
-            for j in range(7):
-                a = tau * (j / 7 + 0.203 * i)
-                d = 0.191 + 0.084 * sin(j * 9.39 + i * 7.42)
-                c, s = cos(a), sin(a)
-                sommet = (u + c * d, h + 0.12 * cos(j * 2.47), 0.235 + s * d)
-                base = (u, -0.041, 0.21)
-                milieu = (u + c * d * 0.75, h + 0.043, 0.23 + s * d * 0.75)
-                points = [
-                    base,
-                    (milieu[0] + s * 0.077, milieu[1] - 0.063, milieu[2] - c * 0.077),
-                    sommet,
-                    (milieu[0] - s * 0.077, milieu[1] - 0.063, milieu[2] + c * 0.077),
-                ]
-                # La matière 46 recale les feuilles mortes sur le relief. Une
-                # feuille de jardinière reste solidaire de son appui en étage.
-                m.face(points, ("44652d", "689139", "83953f")[j % 3], PLEIN, vent=[0, 0.006, 0.013, 0.007])
-            for j in range(3):
-                xx = u + 0.095 * sin(i * 7.182 + j * 2)
-                yy = h + (0.04, 0.068, -0.052)[j]
-                zz = 0.26 + 0.12 * j
-                m.fut((u, 0.012, 0.203), (xx, yy, zz), 0.014, 0.009, "44652d", PLEIN, 4, cap=False)
-                for k in range(5):
-                    a = tau * k / 5
-                    c, s = cos(a), sin(a)
-                    m.face(
-                        [
-                            (xx, yy, zz),
-                            (xx + 0.051 * c + 0.031 * s, yy + 0.051 * s - 0.031 * c, zz + 0.034),
-                            (xx + 0.082 * c, yy + 0.082 * s, zz + 0.049),
-                            (xx + 0.051 * c - 0.031 * s, yy + 0.051 * s + 0.031 * c, zz + 0.027),
-                        ],
-                        fleurs if j != 2 else IVOIRE,
-                        PETALE,
-                    )
-                m.disque(xx, yy, zz + 0.016, 0.025, "fbbb45", FRUIT, 5, 0.029)
-        if m.pres:
-            for k in (-1, 1):
-                m.bloc((k * largeur * 0.364, -0.13, 0.377), (0.072, 0.317, 0.045), FER_NOIR, FER)
 
 
 def carafe(m, x, y, z, k, ton):

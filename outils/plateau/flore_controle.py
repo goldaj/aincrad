@@ -36,16 +36,30 @@ def verifier_maillages(jeu):
     noms = set()
     for nom in profil["glb"]:
         b = (jeu / nom).read_bytes()
-        doc = json.loads(b[20:20 + struct.unpack_from("<I", b, 12)[0]])
+        fin = 20 + struct.unpack_from("<I", b, 12)[0]
+        doc = json.loads(b[20:fin])
         for noeud in doc["nodes"]:
             exige(not {"rotation", "matrix", "scale", "translation"} & noeud.keys(),
                   f"Origine de plantation déplacée dans {nom}")
             piece = doc["meshes"][noeud["mesh"]]
             exige(piece["name"] == noeud["name"] and len(piece["primitives"]) == 1, nom)
             noms.add(piece["name"])
+            if piece["name"].startswith("Modele_Place"):
+                # La garde du contrôle Godot se mesure sur la projection du
+                # bouquet avant le vent. Inclure les pétales, même en retrait.
+                a = doc["accessors"][piece["primitives"][0]["attributes"]["POSITION"]]
+                vue = doc["bufferViews"][a["bufferView"]]
+                exige((a["type"], a["componentType"]) == ("VEC3", 5126), piece["name"])
+                debut = fin + 8 + vue.get("byteOffset", 0) + a.get("byteOffset", 0)
+                xyz = np.ndarray((a["count"], 3), "<f4", buffer=b, offset=debut,
+                                 strides=(vue.get("byteStride", 12), 4))
+                exige(np.hypot(xyz[:, 0], xyz[:, 2]).max() <= .48,
+                      f"Enveloppe du bouquet dépassée dans {piece['name']}")
     attendus = {f"Modele_{nom}_{profil}" for nom in [*NOMS, *MOTTES] for profil in ("Pres", "Moyen")}
     attendus.update(f"Modele_{a.nom}_Loin" for a in ARBRES)
     attendus.update(f"Modele_{flore_col.SORBIER.nom}_{profil}" for profil in ("Pres", "Moyen", "Loin"))
+    attendus.update(f"Modele_Place{nom}_{profil}" for nom in ("Anemone", "Pavot", "Doree")
+                    for profil in ("Pres", "Moyen"))
     attendus.update(("Modele_Bocage_Cime", "Modele_Epicea_Cime", "Modele_Prairie_Loin",
                      "Modele_Bocage_Horizon", "Modele_Epicea_Horizon"))
     exige(noms == attendus, f"Contrat incomplet des gabarits {attendus ^ noms}")
@@ -243,6 +257,33 @@ def pied_rendu(grille, x, z):
                     se+(so-se)*(1.-u)+(ne-se)*(1.-v))
 
 
+def verifier_parterres(meta, lignes, genres):
+    """Relire les emprises FL01 et les lots individuels des fleurs de la place."""
+    def arcs(selection):
+        a = np.arctan2(lignes[selection, 11].astype(float)-3062.,
+                       lignes[selection, 3].astype(float)-2834.) % (2*np.pi)
+        secteur = np.floor(a/(np.pi/6)).astype(int)
+        rang = np.floor((a-secteur*(np.pi/6)-.08)/(.35/16)).astype(int)
+        exige(((rang>=0) & (rang<16)).all(), "Segment planté hors des couronnes")
+        return (secteur*16+rang).tolist()
+
+    indices = sorted(arcs(genres==NOMS.index("PlateBande")))
+    exige(indices==meta["arcs_fleuris"] and len(indices)==len(set(indices)), "Registre d’arcs périmé")
+    ensemble = set(indices)
+    bouts = sum(i%16==0 or i-1 not in ensemble for i in indices)
+    familles = np.isin(genres, [NOMS.index(n) for n in ("Anemone", "Pavot", "Doree")])
+    pieds = np.flatnonzero(familles)
+    r = np.hypot(lignes[pieds, 3]-2834., lignes[pieds, 11]-3062.)
+    lit = abs(r-141.)<5.67
+    exige(Counter(arcs(pieds[lit]))==Counter({i:35 for i in indices}), "Couronne discontinue")
+    # Les mailles inférieures sont des subdivisions du même carré de 192 m.
+    # Les fleurs des prés restent sur leurs propres modèles à chaque portée.
+    cellules = ((lignes[pieds, 3]//192).astype(int)*256+
+                (lignes[pieds, 11]//192).astype(int))*64 + genres[pieds]
+    exige(not np.intersect1d(cellules[lit], cellules[~lit]).size, "Bouquets de prairie et de place mêlés")
+    print(f"Couronnes · {len(indices)} segments, {2*bouts} traverses, {lit.sum()} bouquets.")
+
+
 def verifier_appuis(jeu, lignes, genres, obstacles):
     sol = terrain_du_jeu(jeu)
     emprises = Emprises(obstacles)
@@ -294,6 +335,7 @@ def verifier_appuis(jeu, lignes, genres, obstacles):
         exige((h[sous_pont] > niveau + pente*v[sous_pont] + .04).all(),
               f"Pied dans le ruisseau des {nom}")
     place = np.hypot(x, z-3280.)
+    verifier_parterres(meta, lignes, genres)
     parterre = (abs(place - 141.) < 5.67) & np.isin(genres, [NOMS.index(n) for n in ("Anemone", "Pavot", "Doree")])
     ecart[parterre] -= .061
     ilot = (((x > 188.85) & (x < 194.72)) | ((x > 200.28) & (x < 211.43))) & (z > -3080.25) & (z < -3065.16)

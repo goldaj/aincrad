@@ -137,15 +137,15 @@ class Emprises:
         self.tabliers = ouvrages()["tabliers"]
         for pont in self.tabliers:
             x,z,a = pont["x"]-2834.,pont["z"]+218.,pont["a"]
-            l,w = pont["longueur"],pont["largeur"]
+            longueur,largeur = pont["longueur"],pont["largeur"]
             souple = (pont["genre"]=="jardin" or pont["nom"].startswith("Boulevard")
                       or pont["nom"] in {"Chataigniers","Joncs","Brumes","TroisArches",
                                          "Chenaux","Hauts","Peche","Barques"})
-            self.ajouter(x,z,l+10.,w+10.,a,gazon=not souple)
+            self.ajouter(x,z,longueur+10.,largeur+10.,a,gazon=not souple)
             if souple:
                 # Seul le gazon bas peut reprendre sur l'accotement. Les
                 # semis, les arbres et les pierres gardent les cinq mètres.
-                self.formes.append((x,z,l*.5+.993,w*.5+.622,cos(a),sin(a)))
+                self.formes.append((x,z,longueur*.5+.993,largeur*.5+.622,cos(a),sin(a)))
         from parcs import allees
         from cour_est import obstacles as cour
         from placette import BACS
@@ -297,6 +297,7 @@ class Semis:
         self.refus = Counter()
         self.fixes = Counter()
         self.variantes = []
+        self.arcs_fleuris = []
         self.appliquer_bord()
 
     def appliquer_bord(self):
@@ -549,6 +550,7 @@ class Semis:
             "gazon": {"cote": gazon.shape[0], "format": "R8"},
             "troncs": [s.tronc for s in ARBRES], "rochers": RAYONS, "hauteurs_rochers": HAUTEURS,
             "variantes": self.variantes,
+            "arcs_fleuris": self.arcs_fleuris,
             "quantites": self.quantite, "regions": self.regions, "compositions": self.fixes,
             "exclusions": self.refus,
         }
@@ -899,6 +901,7 @@ def parterres(semis):
             x, z = 141. * u, 3280 + 141. * v
             h = semis.sol.altitude(*local(x, z))
             semis.placer(SOL0 + SOL.index("PlateBande"), x, h, z, angle, 1., 1., 1., "parterres")
+            semis.arcs_fleuris.append(16*arc+j)
             # Les fleurs alternent par vagues radiales, pas à l'unité.
             for k in range(35):
                 a = angle + rng.uniform(-.0107, .0107)

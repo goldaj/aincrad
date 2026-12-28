@@ -34,7 +34,7 @@ Après une fermeture imprévue sous forte charge, le jeu reprend sur PC avec les
 
 - **X** ouvre le menu. Le stick droit choisit la ligne verticalement et modifie sa valeur horizontalement. Le premier cran manuel de détail vaut 50 m. Les distances progressent par 50 m jusqu’à 1 800 m, puis par 250 m à partir de 2 km. Maintenir le stick fait défiler les distances après une demi-seconde environ.
 - **Y** sur la ligne **Qualité** rappelle le préréglage affiché dans l’aperçu. **A** sur une ligne de rendu valide le groupe qualité, visibilité, plein détail et échelle. **X** applique et ferme. **B** abandonne les changements graphiques en attente. Les options de déplacement et de diagnostic prennent effet immédiatement. Le défilement ne réinstalle pas les secteurs à chaque cran.
-- **Destinations** reprend les groupes de la [carte du plateau](../../jeu/marche.gd). Le stick droit change de région horizontalement et de lieu verticalement. **B** revient au menu. **A** prépare le lieu sous un voile opaque et recentre l’origine du suivi en conservant la hauteur du casque. **Place d’Horunka** est le retour direct.
+- **Destinations** reprend les groupes de la [carte du plateau](../../jeu/marche.gd). Le stick droit change de région horizontalement et de lieu verticalement. **B** revient au menu. **A** prépare le lieu sous un voile opaque et recentre l’origine du suivi en conservant la hauteur du casque. **Cité du Départ** ramène directement à la grande place.
 - **A** pour voyager, revenir à Horunka, démarrer, reprendre ou arrêter une promenade abandonne l’aperçu graphique en attente. Pour garder de nouveaux réglages pendant le voyage, les valider d’abord avec **A** sur une ligne de rendu. La rotation et les autres commandes déjà modifiées restent actives.
 - Si une portée rend le démarrage du casque difficile, revenir sur écran, sélectionner le modèle de casque dans les réglages VR et utiliser **Lancer avec le rendu VR par défaut**. Ce lancement reprend le rendu initial du casque choisi et conserve les commandes. Les autres appareils gardent leurs propres valeurs.
 
@@ -250,10 +250,10 @@ La sous-face reste un décor du premier. [La grille mobile](../../jeu/plateau/da
 
 La [mesure sur écran](../../jeu/controle.gd) indique séparément la visibilité et le plein détail dans `promenade.txt`. Avec Max, le texte reprend **Sans limite** et **Jusqu’à l’horizon**. L’objet `portees` du résultat JSON contient aussi les valeurs brutes, les drapeaux et la distance effective. Un ancien tirage du rapport indiquait la valeur de garde de 32 768 m et omettait la portée de plein détail. Dans les données numériques, regarder `sans_limite` avant d’interpréter les mètres.
 
-Sur le poste destiné aux hautes qualités, comparer d’abord Équilibré et Ultra en suivant les [consignes du témoin](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution). Pour mesurer le profil Max sur les quatre mêmes trajets, lancer `Horunka-Mesure-Max.cmd` dans le dossier décompressé de la version 0.3.1. Max demande la totalité du plateau au meilleur niveau de détail. Prévoir une charge de démarrage et de mémoire très élevée. Le mode de mesure laisse les réglages enregistrés intacts. Dans PowerShell, la commande équivalente est la suivante.
+Sur le poste destiné aux hautes qualités, comparer d’abord Équilibré et Ultra en suivant les [consignes du témoin](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution). Pour mesurer le profil Max sur les quatre mêmes trajets, lancer `Aincrad-Mesure-Max.cmd` dans le dossier décompressé de la version 0.3.4. Max demande la totalité du plateau au meilleur niveau de détail. Prévoir une charge de démarrage et de mémoire très élevée. Le mode de mesure laisse les réglages enregistrés intacts. Dans PowerShell, la commande équivalente est la suivante.
 
 ```powershell
-& .\Horunka.exe --rendering-method forward_plus --xr-mode off --disable-vsync --windowed `
+& .\Aincrad.exe --rendering-method forward_plus --xr-mode off --disable-vsync --windowed `
     --resolution 1920x1080 --audio-driver Dummy -- --controle --mesure=5 --ouvrir-rapport
 ```
 
