@@ -4,7 +4,7 @@
 
 **[Télécharger la promenade 0.3.5 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.5-plateau)
 
-**[Pilote 0.4.0 · Trois portes ouvertes à Horunka](https://github.com/goldaj/aincrad/releases/download/v0.4.0-interieurs/Aincrad-v0.4.0-Windows-x64.zip)** · [Visite et essais](../horunka/interieurs.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.4.0-interieurs/Aincrad-v0.4.0-Windows-x64.zip.sha256). Dans le pilote, choisissez **M → Horunka**. Les trois portes s’ouvrent à l’approche du marcheur. Les indications de la version stable ci-dessous restent celles des extérieurs.
+**[Horunka 0.4.1 · Les dix portes du village](https://github.com/goldaj/aincrad/releases/download/v0.4.1-horunka/Aincrad-v0.4.1-Windows-x64.zip)** · [Visite et essais](../horunka/interieurs.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.4.1-horunka/Aincrad-v0.4.1-Windows-x64.zip.sha256). Dans cette version, ouvrez **M → Maisons** pour rejoindre le perron de votre choix. Le départ reste dans la Cité. Pour une visite directe du village, lancez `Aincrad-Horunka.cmd`. Les indications de la version stable ci-dessous restent celles des extérieurs.
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
@@ -59,7 +59,7 @@ Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur 
 
 ### Changer de point de vue
 
-**M → Destinations** donne accès à 82 lieux dans la 0.3.5 et 84 dans la 0.4.0, répartis sur 11 onglets. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif.
+**M → Destinations** donne accès à 90 lieux répartis sur 12 onglets dans la 0.4.1. Le plan **Maisons** est aussi disponible depuis **Horunka → Les dix maisons**. Les numéros du plan rapproché suivent sa propre liste. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif. Les versions 0.3.5 et 0.4.0 conservent leurs 11 onglets et respectivement 82 et 84 destinations.
 
 - **Cascades.** Choisissez **Bassin irisé** pour voir la chute des Sources d’en bas, puis **Jardin des Sources** pour remonter le courant au-dessus du vide. À l’est, la **Chute des lacs** traverse des bancs clairs. Cherchez le pin en surplomb de la **Chute du ravin**.
 - **Balcons.** Depuis la **Flèche des érables**, suivez la sente jusqu’à la balustrade. En vol, descendez le long de la pointe rocheuse et cherchez un terrain libre sous l’îlot. **G** y pose le marcheur. **F** termine le vol à l’endroit où vous l’aviez commencé.

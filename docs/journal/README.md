@@ -531,6 +531,7 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Assistant** — Livre le [pilote PC 0.4.0](../horunka/interieurs.md) avec trois portes, leurs repères et un lancement facultatif à Horunka. Le départ usuel reste dans la Cité. Le comparatif local des 18 retouches reste disponible à côté des 24 vues du pilote.
 - **Utilisateur** — A testé les bâtiments, apprécie le résultat et signale que certains détails graphiques intérieurs peuvent encore être améliorés. Demande de continuer sur tous les bâtiments d’Horunka.
 - **Assistant** — Conserve le pilote et prépare l’ouverture des sept autres bâtiments avec la reprise des détails intérieurs.
+- **Assistant** — Livre les [dix bâtiments d’Horunka en 0.4.1](../horunka/interieurs.md). Reprend les trois premiers et ajoute sept aménagements originaux. Préserve le départ dans la Cité et le lanceur du village. Le plan Maisons montre les dix perrons et précise l’origine des motifs. La revue de direction a couvert les dix allers-retours sur PC. Une galerie locale de 65 vues permet de les retrouver sur le plan. La validation personnelle des sept nouvelles visites reste ouverte.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 

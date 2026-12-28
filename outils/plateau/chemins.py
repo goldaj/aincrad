@@ -36,6 +36,7 @@ MOTIFS = [
     "anse", "cadran", "aqueduc", "parvis-r", "theatre", "etang-n", "promenade", "-", "terrain", "prairie",
     "-", "-", "-", "-",
     "objets-h", "-",  # Maison de l'est, proposition du projet.
+    "armes-h", "etable", "logement", "-", "-", "-",  # Ouest, sud et verger sont proposés.
 ]
 
 

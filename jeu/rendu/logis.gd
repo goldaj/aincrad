@@ -1,5 +1,5 @@
 extends RefCounted
-## Remplacement local de trois coques du hameau. Les maillages ouverts gardent
+## Remplacement local des dix coques du hameau. Les maillages ouverts gardent
 ## le pivot du GLB d'origine, les ferrures tournent autour des gonds de la rue.
 const Foyer := preload("res://rendu/foyer.gd")
 const COUCHE_PIECES := 1 << 8
@@ -23,7 +23,7 @@ func installer(lieu: Node3D, plans: Array, catalogue: Dictionary) -> void:
 		if not catalogue.has(id): continue
 		var d:Dictionary=catalogue[id]
 		var p:Array=bati.plan
-		d.pose=Transform3D(Basis(Vector3.UP,-float(p[4])),Vector3(p[0],bati.sol,p[1]))
+		d.pose=Transform3D(Basis(Vector3.UP,-float(p[4])+(PI if bati.facade<0 else 0.)),Vector3(p[0],bati.sol,p[1]))
 		d.plafond=bati.egout
 		d.chemin="res://art/logis/"+id.replace("-","_")+".glb"
 		d.attente=false
@@ -93,7 +93,7 @@ func _ajouter(id:String, d:Dictionary, physique:bool) -> void:
 		var signe:=1. if nom=="Droite" else -1.
 		var largeur:=float(d.porte)
 		var pivot:=Vector3(signe*largeur*.5,0.,float(d.murs[1])+.263)
-		var taille:=largeur*.5 if largeur>2. else largeur
+		var taille:=largeur*.5 if d.double else largeur
 		var milieu:=pivot+Vector3(-signe*taille*.5,1.63,0.)
 		var verrou:=-1
 		if physique:
@@ -113,8 +113,8 @@ func _ajouter(id:String, d:Dictionary, physique:bool) -> void:
 		feu.light_energy=l[5]
 		feu.light_cull_mask=COUCHE_PIECES
 		feu.omni_attenuation=1.38
-		feu.light_size=.253
-		feu.light_specular=.13
+		feu.light_size=.315
+		feu.light_specular=.075
 		if l[3]=="ff953d": a.foyer=feu
 		piece.add_child(feu)
 	a.parois=parois
@@ -159,7 +159,7 @@ func portes(pied:Vector3, dt:float) -> void:
 		var a:Dictionary=actifs[id]
 		if a.has("foyer"):
 			var t:=Time.get_ticks_msec()*.001+float(a.noeud.position.x)
-			a.foyer.light_energy=1.148+.079*sin(t*7.33)+.052*sin(t*9.77)
+			a.foyer.light_energy=.78+.055*sin(t*7.33)+.037*sin(t*9.77)
 		if not a.physique: continue
 		var d:Dictionary=fiches[id]
 		var p:Vector3=d.pose.affine_inverse()*pied
@@ -195,6 +195,7 @@ func nom(p:Vector3) -> String:
 		var q:Vector3=d.pose.affine_inverse()*p
 		if q.y<.3 or q.y>=d.plafond or absf(q.x)>d.murs[0] or absf(q.z)>d.murs[1]: continue
 		var escalier:Array=d.escalier
+		if escalier.is_empty(): return d.pieces[0]
 		if absf(q.z-escalier[1])<.98 and absf(q.x)<escalier[0]: return "Escalier · "+d.nom
 		return d.pieces[1 if q.y>d.etage-.15 else 0]
 	return ""

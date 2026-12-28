@@ -17,7 +17,7 @@ const CITE := "Cité du Départ"
 const POINTS = [
 	["Place",1.17,14.4,-3.48,-7.3],
 	["Bassin",-11.53,10.99,-5.7,3.8],
-	["Restaurant",2.3,-1.7,-1.,-9.],
+	["Restaurant",2.3,-1.7,-1.,-13.],
 	["Auberge",-35.42,-14.5,-41.,-25.],
 	["Porte du bois",-15.59,-40.38,-19.,-55.],
 	["Verger",28.,-70.,41.9,-91.],
@@ -108,6 +108,12 @@ const POINTS = [
 	["Tour des brumes",-1050.5026,-904.9005,-1062.855,-908.601,71.4895],
 	["Boutique d’objets",24.12475,-.92543,22.,-10.],
 	["Maison de l’est",39.1484,-21.86578,41.,-31.],
+	["Boutique d’armes",-13.93838,3.58929,-24.,4.],
+	["Petite étable",54.71294,0.56569,55.,-9.],
+	["Logement du sud-est",31.63666,19.32559,33.,29.],
+	["Maison de l’ouest",-46.08846,17.33934,-44.,8.],
+	["Maison du sud",-21.52503,23.53342,-23.,34.],
+	["Maison du verger",16.57386,-23.44722,16.,-33.],
 ]
 # Inclinaisons du premier regard sur écran, en radians. En casque, le
 # port de tête appartient au visiteur.
@@ -122,10 +128,18 @@ const INCLINAISONS := {
 }
 # L'index de voyage ne change pas quand on ouvre un bâtiment existant.
 # Le second champ situe la visite. La provenance du motif vient de l'atlas.
+const MAISONS := 11
 const PORTES = {
+	2:["restaurant","Tables du pommier et salon à l’étage"],
 	3:["auberge-h","Sous le porche · Salle et chambres"],
 	82:["objets-h","Guides à gauche en entrant"],
 	83:["maison-est","Métier à tisser près des fleurs"],
+	84:["armes-h","Boucliers et râteliers de la forge"],
+	85:["etable","Foin sec et harnais au fond de l’étable"],
+	86:["logement","Herbier et chambre au sud-est"],
+	87:["maison-ouest","Atelier de poterie et tour à pied"],
+	88:["maison-sud","Fournil et chambre du meunier"],
+	89:["maison-verger","Pressoir à vis et pommes du verger"],
 }
 const REGIONS = [
 	["Ensemble",[DEPART,0,16,28,31,36,42,45,46]],
@@ -139,6 +153,7 @@ const REGIONS = [
 	["Quartiers",[59,60,61,62,63,64,65,66,67]],
 	["Balcons",[78,79,80,81,52,53,54]],
 	["Haltes",[68,69,70,71,72,73,74,75,76]],
+	["Maisons",[2,3,82,83,84,85,86,87,88,89]],
 ]
 
 var camera := Camera3D.new()

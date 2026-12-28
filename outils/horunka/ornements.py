@@ -348,7 +348,15 @@ def restaurant(m, v, b, rng, tons):
     """Le pignon couleur de pomme domine la terrasse, la tonnelle protège une seule table."""
     face = b + 0.901
     # Avant-corps au-dessus des portes, traverses et encorbellements.
-    m.bloc((0, 5.19, b + 0.327), (6.06, 3.051, 1.159), "fff2d6", CHAUX)
+    if getattr(m, "logis", None):
+        # Tableau traversant de la baie en encorbellement au-dessus du restaurant.
+        for s in (-1,1):
+            m.bloc((s*2.0075,5.19,b+0.453),(2.045,3.051,0.906),"fff2d6",CHAUX)
+        m.bloc((0,3.838,b+0.453),(1.97,0.348,0.906),"fff2d6",CHAUX)
+        m.bloc((0,6.463,b+0.453),(1.97,0.506,0.906),"fff2d6",CHAUX)
+        m.bloc((0,4.004,b+0.291),(2.073,0.118,1.193),PAIN,GRAVURE)
+    else:
+        m.bloc((0, 5.19, b + 0.327), (6.06, 3.051, 1.159), "fff2d6", CHAUX)
     m.bloc((0, 3.701, b + 0.772), (6.426, 0.217, 1.004), N, BOIS)
     m.bloc((0, 3.878, b + 0.821), (6.239, 0.156, 1.168), PAIN, GRAVURE)
     for s in (-1, 1):

@@ -2,7 +2,7 @@
 
 **[Promenade du premier plateau · 0.3.5](../plateau/README.md)**. La visite du plateau commence sur la grande place de la Cité du Départ. Le village reste accessible par la carte et par la route. Cette page conserve les commandes et la portée de la version 0.2.0 utilisée pour les comparaisons.
 
-**[Premiers intérieurs · 0.4.0](interieurs.md)**. Depuis **M → Horunka**, les doubles cercles signalent l’auberge, la boutique d’objets et la maison de l’est.
+**[Les dix bâtiments ouverts · 0.4.1](interieurs.md)**. Depuis **M → Maisons**, choisissez une façade et avancez à pied. Six bâtiments ont un étage accessible et quatre sont de plain-pied. **M → Horunka** conserve le plan des environs.
 
 Le village du premier étage japonais et ses abords forment le premier terrain d’essai de l'atlas. L’implantation suit [le profil commun](../cartes/001-v2/fabrication/quartiers/horunka.json). Voir les [choix et sources des modèles](fabrication.md). Dans le témoin 0.2.0, la visite couvre les extérieurs, sans personnages, combats ni quêtes. Les façades et les toits ont du volume. Les pièces ne sont pas aménagées.
 

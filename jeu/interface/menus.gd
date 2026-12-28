@@ -582,15 +582,18 @@ func _plan() -> void:
 	var pas:=1006./Marche.REGIONS.size()
 	for i in Marche.REGIONS.size():
 		var rect:=Rect2(39+roundf(i*pas),83,floorf(pas)-6.,39)
-		var tab:=_onglet_plan(Marche.REGIONS[i][0],rect,func():region_plan(i),region==i,15)
+		var tab:=_onglet_plan(Marche.REGIONS[i][0],rect,func():region_plan(i),region==i,14)
 		tab.tooltip_text="Tab pour parcourir les régions"
-	var local:bool=region==1
+	var local:bool=region==1 or region==Marche.MAISONS
 	carte=Carte.new() if local else Voyages.new()
 	carte.position=Vector2(39,142)
 	carte.size=Vector2(656,512)
 	panneau.add_child(carte)
 	if local:
-		carte.initialiser(du_jeu,position_carte,angle_carte,texte)
+		carte.initialiser(du_jeu,position_carte,angle_carte,texte,region)
+		var retour:=region==Marche.MAISONS
+		_bouton(panneau,"Tout Horunka" if retour else "Les dix maisons",Rect2(708,28,158,42),
+				func():region_plan(1 if retour else Marche.MAISONS),false,true)
 	else:
 		carte.initialiser(du_jeu,position_carte,angle_carte,texte,gras,region)
 		_bouton(panneau,"Ma position",Rect2(708,28,144,42),func():carte.recentrer(),false,true)

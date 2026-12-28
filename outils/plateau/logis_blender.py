@@ -1,4 +1,4 @@
-"""Trois maisons traversables. Les perrons et les feuillages restent dans le village."""
+"""Les dix bâtiments d'Horunka. Les perrons et les feuillages restent dans le village."""
 
 import json
 from math import atan2, ceil, cos, hypot, pi, sin
@@ -12,10 +12,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ensembles_blender import ROOT, preparer, livrer
 from maisons import maison, CHEVRON, NOYER, CHENE, BOIS_BLOND, LIN, OR
 from maillage import Lot, X, Y, Z, V, BLOC, BOIS, CHAUX, GRAVURE, GRÈS, LAITON, ÉTOFFE, melange
-from mobilier_logis import amenager
+from mobilier_logis import amenager, MIEL
+from maisons_village import completer
 
 SEUIL = 0.45
 LIEUX = {
+    "restaurant": ("Restaurant", "Salle du pommier", "Salon de la terrasse", "a3432e"),
+    "logement": ("Logement du sud-est", "Foyer du sud-est", "Chambre et herbiers", "96584d"),
+    "armes-h": ("Boutique d’armes", "Armurerie d’Horunka", "", "325579"),
+    "etable": ("Petite étable", "Stalles et fenil", "", "ac7744"),
+    "maison-ouest": ("Maison de l’ouest", "Atelier de poterie", "", "267780"),
+    "maison-sud": ("Maison du sud", "Fournil des champs", "Chambre du meunier", "8a5033"),
+    "maison-verger": ("Maison du verger", "Pressoir du verger", "", "749047"),
     "maison-est": ("Maison de l’est", "Atelier de tissage", "Chambre et grenier", "8d4351"),
     "objets-h": ("Boutique d’objets", "Comptoir des guides", "Réserve et écritoire", "24747a"),
     "auberge-h": ("Auberge", "Salle commune", "Chambres des voyageurs", "346458"),
@@ -33,11 +41,17 @@ class Logis:
         self.centre = (x, plan["sol"], z)
         self.a, self.b = w / 2 - 0.62, d / 2 - plan.get("retrait", 0.68)
         self.e = plan["egout"]
-        self.etage = self.e * 0.51 + 0.155
-        self.porte = 1.65 if plan["type"] == "maison" else 2.3
+        self.f = plan["facade"]
+        if self.f < 0:
+            self.angle += pi
+        assert bool(self.haut) == (self.e > 5.5)
+        self.etage = self.e * 0.51 + 0.155 if self.haut else self.e
+        self.porte = 1.65 if plan["type"] in ("maison", "logement") else 2.3
+        self.double = self.porte > 2.0 or self.id in ("maison-sud", "logement")
+        self.demi_volee, self.axe = 0.0, 0.0
         self.rng = random.Random("Logis/" + self.id)
         self.trous = {(flanc, f): [] for f in (-1, 1) for flanc in (False, True)}
-        self.trous[(False, 1)].append((0, self.porte / 2, SEUIL, 2.81))
+        self.trous[(False, self.f)].append((0, self.porte / 2, SEUIL, 2.81))
         self.formes, self.feux = [], []
         self.atre = []
         self.salles = self.lot("Pieces")
@@ -45,7 +59,7 @@ class Logis:
         self.ombres = self.lot("Contacts")
         self.meubles = self.lot("Meubles")
         gauche = self.lot("Gauche")
-        self.battants = {-1: gauche, 1: gauche if self.porte < 2 else self.lot("Droite")}
+        self.battants = {-self.f: gauche, self.f: self.lot("Droite") if self.double else gauche}
 
     def lot(self, nom):
         return Lot(nom + "_" + self.id, self.centre, self.angle, self.nom)
@@ -69,8 +83,12 @@ class Logis:
             m.bloc(p - n * 0.206 + u * t * (r + 0.033), (0.078, 1.43, 0.134), CHENE, GRAVURE, axes)
             m.bloc(p - n * 0.206 + Y * t * 0.687, (2 * r + 0.23, 0.079, 0.216), BOIS_BLOND, BOIS, axes)
         self.vitres.bloc(p + n * 0.142, (2 * r, 1.32, 0.008), LIN, axes=axes)
+        # La feuillure côté pièce rejoint la traverse extérieure à travers l'épaisseur du mur.
+        m.bloc(p - n * 0.101, (0.035, 1.321, 0.066), BOIS_BLOND, GRAVURE, axes)
+        m.bloc(p - n * 0.101 + Y * 0.121, (2 * r, 0.038, 0.066), BOIS_BLOND, GRAVURE, axes)
+        m.bloc(p - n * 0.156 + Y * 0.092, (0.114, 0.035, 0.038), OR, LAITON, axes)
         # Tringle et plis froncés côté pièce. Le bord laisse la vue sur le village.
-        if not flanc and f == 1:
+        if not flanc and f == self.f:
             q = p - n * 0.348
             self.salles.fut(q + 0.84 * Y - u * 0.91, q + 0.84 * Y + u * 0.91, 0.023, 0.023, NOYER, BOIS)
             for s in (-1, 1):
@@ -105,6 +123,77 @@ class Logis:
         m.bloc(p - n * 0.19, (r * 2 + 0.29, 0.091, 0.295), CHENE, BOIS)
         self.vitres.face([q + n * 0.131 for q in (p - X * f * r, p + X * f * r, *arc)], LIN)
 
+    def lambris(self, u, n, distance, largeur, flanc, trous):
+        """Araser les panneaux au droit des baies, sans masquer les fenêtres basses."""
+        m = self.salles
+        axes = (u, Y, n)
+        champs = 4 if flanc else 7 if self.a > 8.5 else 5
+        paroi = n * (distance - 0.2)
+
+        def planche(x, y, z, w, h, d, c, mat=BOIS):
+            m.bloc(paroi + x * u + y * Y - z * n, (w, h, d), c, mat, axes)
+
+        for sol in [SEUIL, self.etage] if self.haut else [SEUIL]:
+            plafond = self.etage if sol == SEUIL else self.e
+            ton = {
+                "restaurant": "914d35",
+                "auberge-h": "794028",
+                "objets-h": "79513d",
+                "armes-h": "4e3c39",
+                "maison-ouest": "9b6343",
+                "logement": "b47c51",
+            }.get(self.id, "905136")
+            bas = sol + 0.223
+            haut = sol + (0.829 if self.id in ("armes-h", "auberge-h", "restaurant") else 0.694)
+            h = plafond - sol
+            # Le bord du panneau se cale sous l'appui ou au nu du jambage.
+            jours = [
+                (x - r - 0.122, x + r + 0.122, max(bas, min(haut, y - 0.137)))
+                for x, r, y, t in trous
+                if t > bas and y < haut + 0.137
+            ]
+            bords = sorted({-largeur + 0.08, largeur - 0.08} | {t for jour in jours for t in jour[:2]})
+            for a, b in zip(bords, bords[1:]):
+                milieu = (a + b) / 2
+                top = min([haut] + [t for gauche, droite, t in jours if gauche < milieu < droite])
+                if top <= bas + 0.128 or self.id == "etable":
+                    continue
+                w = b - a
+                planche(milieu, (top + bas) / 2, 0.019, w, top - bas, 0.05, ton)
+                planche(milieu, top - 0.036, 0.045, w, 0.067, 0.097, CHENE, GRAVURE)
+                planche(milieu, top - 0.079, 0.058, w, 0.017, 0.024, self.ton if sol == SEUIL else MIEL)
+                nombre = max(1, round(w / 0.716))
+                for i in range(nombre):
+                    x = a + (i + 0.5) * w / nombre
+                    planche(
+                        x,
+                        (bas + top - 0.078) / 2,
+                        0.052,
+                        w / nombre - 0.047,
+                        top - bas - 0.119,
+                        0.021,
+                        melange(ton, 1.18 if i % 2 else 1.058),
+                    )
+            for i in range(champs + 1):
+                x = (2 * largeur - 0.16) * (i / champs - 0.5)
+                if any(abs(x - c) < r + 0.13 and t > sol + 0.241 and y < plafond for c, r, y, t in trous):
+                    continue
+                planche(x, sol + h / 2, 0.055, 0.139, h, 0.131, NOYER)
+                planche(x, sol + h / 2, 0.12, 0.064, h, 0.019, CHENE, GRAVURE)
+                for k in (0.222, h - 0.294):
+                    planche(x, sol + k, 0.063, 0.177, 0.104, 0.159, MIEL, GRAVURE)
+                if i in (0, champs):
+                    continue
+                for s in (-1, 1):
+                    q = paroi + u * x - n * 0.069 + Y * (plafond - 0.259)
+                    if any(
+                        abs(x + 0.282 * s - c) < r + 0.338 and t > plafond - 0.771 and y < plafond
+                        for c, r, y, t in trous
+                    ):
+                        continue
+                    m.poutre(q - Y * 0.525, q + u * s * 0.574, 0.113, CHENE, BOIS)
+            planche(0, plafond - 0.189, 0.048, 2 * largeur, 0.113, 0.123, NOYER, GRAVURE)
+
     def mur(self, m, flanc, f, enduit):
         """Diviser le mur aux montants. La paroi physique continue protège les fenêtres."""
         n = f * (X if flanc else Z)
@@ -126,12 +215,12 @@ class Logis:
                         u * x + n * (distance - 0.1) + Y * ((h + y) / 2),
                         (b - a, h - y, 0.2),
                         enduit,
-                        CHAUX,
+                        BOIS if self.id == "etable" else CHAUX,
                         axes,
                     )
         # Solin, lisses et plinthe intérieure arrêtés aux jambages.
         for h, ep, saillie, ton, mat in self.bandeaux:
-            ouverture = self.porte / 2 if not flanc and f == 1 and h < 2.81 else 0.0
+            ouverture = self.porte / 2 if not flanc and f == self.f and h < 2.81 else 0.0
             spans = [(-largeur, -ouverture), (ouverture, largeur)] if ouverture else [(-largeur, largeur)]
             for a, b in spans:
                 m.bloc(
@@ -141,19 +230,20 @@ class Logis:
                     mat,
                     axes,
                 )
-        debut = self.porte / 2 if not flanc and f == 1 else 0.0
+        debut = self.porte / 2 if not flanc and f == self.f else 0.0
         for a, b in [(-largeur, -debut), (debut, largeur)] if debut else [(-largeur, largeur)]:
             p = n * (distance - 0.1) + u * ((a + b) / 2)
             self.collision(p + Y * (self.e / 2), (0.31, self.e, b - a) if flanc else (b - a, self.e, 0.31))
-            for sol in (SEUIL, self.etage):
+            for sol in [SEUIL, self.etage] if self.haut else [SEUIL]:
                 self.salles.bloc(p - n * 0.116 + Y * (sol + 0.102), (b - a, 0.204, 0.073), NOYER, BOIS, axes)
                 self.salles.bloc(p - n * 0.134 + Y * (sol + 0.21), (b - a, 0.044, 0.087), CHENE, BOIS, axes)
+        self.lambris(u, n, distance, largeur, flanc, trous)
         if debut:
-            self.collision((0, (self.e + 2.81) / 2, self.b), (self.porte, self.e - 2.81, 0.45))
+            self.collision((0, (self.e + 2.81) / 2, self.b * f), (self.porte, self.e - 2.81, 0.45))
 
     def menuiserie(self, m):
         # Tenon, loquet intérieur et panneaux du revers suivent le gond extérieur.
-        double = self.porte > 2
+        double = self.double
         w = self.porte / 2 if double else self.porte
         for s in (-1, 1):
             m.bloc((s * (self.porte / 2 + 0.086), 1.59, self.b - 0.037), (0.193, 2.58, 0.486), NOYER, BOIS)
@@ -173,6 +263,16 @@ class Logis:
             q = o - s * X * (w / 2 - 0.184) + Y * 1.488 - Z * 0.092
             l.fut(q + 0.05 * Z, q - 0.037 * Z, 0.09, 0.05, OR, LAITON, 12)
             l.boule(q - 0.066 * Z, (0.078,) * 3, OR, LAITON, 12, 6)
+            for k in (-1, 1):
+                for h in (0.597, 2.666):
+                    p = o + X * (w / 2 - 0.121) * k + Y * h - Z * 0.082
+                    l.fut(p + Z * 0.019, p - Z * 0.018, 0.033, 0.027, OR, LAITON, 8)
+            # Petit écu et losange gravé sur le panneau du haut.
+            c = o + Y * 2.045 - Z * 0.066
+            l.fut(c, c - Z * 0.017, 0.137, 0.129, self.ton, BOIS, 8)
+            for i in range(4):
+                t = pi * i / 2
+                l.poutre(c - Z * 0.024, c - Z * 0.024 + (X * cos(t) + Y * sin(t)) * 0.113, 0.019, OR, LAITON)
         m.bloc((0, 2.894, self.b - 0.05), (self.porte + 0.485, 0.181, 0.501), CHENE, GRAVURE)
         m.bloc((0, SEUIL - 0.057, self.b + 0.016), (self.porte + 0.091, 0.113, 0.437), "e1c49f", GRÈS)
         self.collision((0, SEUIL - 0.068, self.b + 0.017), (self.porte, 0.136, 0.419), 4)
@@ -301,17 +401,37 @@ class Logis:
             pente,
         )
 
+    def retourner(self, m):
+        """Les façades du nord ont les mêmes cotes de circulation dans le repère du visiteur."""
+        if self.f > 0:
+            return
+        # Lot conserve déjà ses points au repère Blender (X, -Z, Y).
+        # Tourner le décor existant autour de sa verticale avant de meubler.
+        m.angle = self.angle
+        for lot in (m, self.vitres, self.salles, *dict.fromkeys(self.battants.values())):
+            lot.sommets[:] = [(-x, -y, z) for x, y, z in lot.sommets]
+            for i, normales in lot.normales.items():
+                lot.normales[i] = [(-x, -y, z) for x, y, z in normales]
+        self.battants = {-s: lot for s, lot in self.battants.items()}
+        for forme in self.formes:
+            forme[0] *= -1
+            forme[2] *= -1
+
     def coque(self, m, enduit, soubassement):
         self.bandeaux = [(0.243, 0.805, 0.162, "dfc6aa", BLOC), (0.064, 0.178, 0.192, "9b8c80", BLOC)]
-        for h in (soubassement, self.e - 0.27, self.e * 0.51):
+        for h in [soubassement, self.e - 0.27] + ([self.e * 0.51] if self.haut else []):
             self.bandeaux.extend([(h, 0.198, 0.121, CHEVRON, BOIS), (h + 0.091, 0.046, 0.145, CHENE, BOIS)])
         for flanc, f in self.trous:
             self.mur(m, flanc, f, enduit)
+        self.retourner(m)
         self.menuiserie(m)
         self.plancher(-self.a + 0.18, self.a - 0.18, -self.b + 0.18, self.b - 0.18, SEUIL)
         self.plancher(-self.a + 0.18, self.a - 0.18, -self.b + 0.18, self.b - 0.18, self.e, True)
-        self.escalier()
-        amenager(self)
+        if self.haut:
+            self.escalier()
+        if self.id in ("maison-est", "objets-h", "auberge-h"):
+            amenager(self)
+        completer(self)
 
     def exporter(self, mats):
         objets = [maison(self.plan, mats, [], self)]
@@ -331,7 +451,8 @@ class Logis:
             "etage": round(self.etage, 4),
             "murs": [self.a, self.b],
             "porte": self.porte,
-            "escalier": [round(self.demi_volee, 4), round(self.axe, 4)],
+            "double": self.double,
+            "escalier": [round(self.demi_volee, 4), round(self.axe, 4)] if self.haut else [],
             "formes": self.formes,
             "lumieres": self.feux,
             "atre": self.atre,
@@ -348,7 +469,7 @@ def produire():
         ident = plan["id"]
         if ident not in LIEUX:
             continue
-        assert plan["facade"] == 1
+        assert plan["facade"] in (-1, 1)
         lots[ident.replace("-", "_")], fiches[ident] = Logis(plan).exporter(mats)
     assert set(fiches) == set(LIEUX)
     livrer("LogisHorunka", "logis", lots, lots["maison_est"][0].location.copy(), 18.0, masques=())

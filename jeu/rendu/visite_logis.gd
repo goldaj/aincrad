@@ -65,7 +65,7 @@ func _trajet(id:int) -> void:
 	ident=Marche.PORTES[id][0]
 	if not jeu.attente:
 		controle._touche(KEY_M)
-		jeu.interface.region_plan(1)
+		jeu.interface.region_plan(Marche.MAISONS)
 	jeu.interface.reperes[id].pressed.emit()
 	Engine.max_fps=0
 	await controle._images(12)
@@ -73,8 +73,9 @@ func _trajet(id:int) -> void:
 	pose=d.pose
 	var a:Dictionary=logis.actifs[ident]
 	var b:float=d.murs[1]
-	var axe:float=d.escalier[1]
-	var l:float=d.escalier[0]+.723
+	var etage:bool=not d.escalier.is_empty()
+	var axe:float=d.escalier[1] if etage else -b+1.95
+	var l:float=d.escalier[0]+.723 if etage else 0.
 	var depart:=_pied()
 	var chocs:int=joueur.nbr_collisions
 	var distance:float=joueur.distance
@@ -83,8 +84,14 @@ func _trajet(id:int) -> void:
 	_ok(a.physique and a.ouverture==0. and joueur.is_on_floor() and depart.z>b+3.4,"perron")
 	_ok(not jeu.village.get_node("Village").find_child("Maison_"+ident,true,false).visible,"coque_unique")
 	await _vue("rue",0.,b,.104)
-	var parcours:Array[Vector2]=[Vector2(0.,b-1.144),Vector2(0.,-.097),Vector2(-l,-.097),Vector2(-l,axe),
-		Vector2(l,axe),Vector2(l,-.221),Vector2(.016,-.221)]
+	if absf(depart.x)>.12:
+		_ok(await _vers(Vector2(0.,b+2.688)),"approche")
+	var parcours:Array[Vector2]=[Vector2(0.,b-1.785),Vector2(0.,-.097)]
+	if etage:
+		parcours.append_array([Vector2(-l,-.097),Vector2(-l,axe),Vector2(l,axe),
+			Vector2(l,-.221),Vector2(.016,-.221)])
+	else:
+		parcours.append_array([Vector2(.825,-.891),Vector2(0.,axe)])
 	if ident=="auberge-h": parcours.append_array([Vector2(5.489,-.541),Vector2(5.489,2.074)])
 	for i in parcours.size():
 		if not await _vers(parcours[i]):
@@ -98,7 +105,11 @@ func _trajet(id:int) -> void:
 			await _vue("droite",4.1,.551,-.108)
 		if i==3:
 			_ok(a.ouverture<.01,"refermee")
-			await _vue("escalier",l,axe,.193)
+			if etage:
+				await _vue("escalier",l,axe,.193)
+			else:
+				await _vue("atelier",-4.29,-.218,-.141)
+				await _vue("retour",1.686,b,-.138)
 		if i==4:
 			_ok(absf(_pied().y-d.etage)<.055 and logis.nom(joueur.position)==d.pieces[1],"palier")
 			await _vue("etage",0.,.857,-.117)
@@ -141,7 +152,7 @@ func verifier(c:Node) -> void:
 	await controle._images(10)
 	_ok(logis.actifs.is_empty() and controle._sur_la_place(),"depart_cite")
 	controle._touche(KEY_M)
-	jeu.interface.region_plan(1)
+	jeu.interface.region_plan(Marche.MAISONS)
 	var ui:Control=jeu.interface
 	await controle._images(4)
 	var carte:Control=ui.carte
@@ -151,10 +162,10 @@ func verifier(c:Node) -> void:
 		for j in carte.marqueurs:
 			if j!=i and p.distance_to(carte.marqueurs[j])<36.: libre=false
 		if carte._choix(p)!=i or ui.reperes[i].get_rect().end.y>587.: libre=false
-	_ok(libre and carte.marqueurs.size()==11,"plan")
+	_ok(libre and carte.marqueurs.size()==10 and logis.fiches.size()==10,"plan")
 	for id in Marche.PORTES:
 		ui._accentuer(id)
-		var attendu:String=Marche.PORTES[id][0] if id!=83 else ""
+		var attendu:String=Marche.PORTES[id][0] if id in [2,3,82,84,85,86] else ""
 		_ok(ui.origine_plan.text.contains(Marche.PORTES[id][1]) and
 			jeu.village.plateau.reseau.appuis[id][0]==attendu,"origine_"+str(id))
 	if album:
@@ -173,5 +184,7 @@ func verifier(c:Node) -> void:
 		if not village.find_child("Maison_"+id,true,false).visible or (masque and not masque.visible): libere=false
 	_ok(libere and not logis.actifs.has("maison-est"),"retour_coques")
 	jeu._repere(Marche.DEPART)
-	await controle._images(15)
+	for i in 180:
+		await controle._images(1)
+		if not logis.charge and i>=14: break
 	_ok(logis.actifs.is_empty() and not logis.charge and controle._sur_la_place(),"retour_cite")

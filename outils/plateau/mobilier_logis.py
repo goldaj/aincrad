@@ -1,4 +1,4 @@
-"""Aménagements proposés pour les trois seuils d'Horunka. Les cotes sont en mètres."""
+"""Mobilier commun et aménagement des trois premiers intérieurs d'Horunka, en mètres."""
 
 from math import cos, sin, pi, tau
 
@@ -257,9 +257,11 @@ class Poste:
             for t in (-1, 1):
                 q = p + 0.095 * (self.u * s + self.v * t)
                 self.m.fut(q - 0.146 * Y, q + 0.15 * Y, 0.012, 0.012, OR, LAITON, 6)
-        self.l.lumiere(p - Y * 0.185, "ffdaaa", 4.56, 1.21)
+        # Placer la source dans le verre. Un point juste sous le culot
+        # brûlait le laiton et les objets situés à hauteur d'œil.
+        self.l.lumiere(p, "ffdaaa", 4.93, 0.934)
 
-    def livre(self, x, h, z, ton, ouvert=False, taille=1.0):
+    def livre(self, x, h, z, ton, ouvert=False, taille=1.0, guide=False, herbier=False):
         p = self.p(x, h, z)
         if ouvert:
             for s in (-1, 1):
@@ -269,6 +271,13 @@ class Poste:
                 q = p + u * s * 0.166 * taille
                 self.m.bloc(q + Y * 0.018, (0.334 * taille, 0.038, 0.416 * taille), ton, BOIS, axes)
                 self.m.bloc(q + Y * 0.049, (0.315 * taille, 0.043, 0.393 * taille), "ffe6bb", ÉTOFFE, axes)
+                if herbier and s > 0:
+                    self.planche_botanique(q + Y * 0.073, u, y, taille)
+                    continue
+                if guide and s > 0:
+                    # Croquis en perspective sur la page de droite. Le nord est en haut.
+                    self.vignette(q + Y * 0.073, u, y, taille)
+                    continue
                 for j in range(11):
                     long = self.r.uniform(0.126, 0.217) * taille
                     self.m.bloc(
@@ -293,9 +302,54 @@ class Poste:
         self.bois((x + 0.015, h + 0.062, z), (0.086, 0.004, 0.104), ton, BOIS)
         self.bois((x + 0.015, h + 0.066, z), (0.05, 0.004, 0.037), LIN, ÉTOFFE)
 
-    def ecritoire(self, guides=False):
+    def planche_botanique(self, p, u, y, t):
+        """Feuilles pressées et fixées sur le feuillet droit."""
+
+        def sur(a, b, c=0):
+            return p + (a * u + b * self.v) * t + y * c
+
+        self.m.poutre(sur(-0.059, 0.128, 0.004), sur(0.047, -0.157, 0.004), 0.005, "4b6938", ÉTOFFE, 0.007)
+        for i in range(7):
+            a, b = -0.041 + 0.01 * i, 0.076 - 0.031 * i
+            s = 1 if i % 2 else -1
+            base = sur(a, b, 0.006)
+            pointe = sur(a + 0.092 * s, b - 0.064, 0.006)
+            for j in (-1, 1):
+                self.m.face(
+                    [base, sur(a + 0.046 * s + j * 0.012, b - 0.031 + j * 0.026, 0.008), pointe],
+                    "366147" if j > 0 else "769348",
+                    ÉTOFFE,
+                )
+        for i in range(5):
+            q = sur(0.047 + 0.021 * cos(i * tau / 5), -0.145 + 0.021 * sin(i * tau / 5), 0.008)
+            self.m.boule(q, (0.022, 0.006, 0.022), ROUGE, ÉTOFFE, 6, 3)
+
+    def vignette(self, p, u, y, t):
+        """Un itinéraire illustré, sans prétendre restituer une planche du guide."""
+
+        def point(a, b, c=0):
+            return p + (a * u + b * self.v) * t + y * c
+
+        axes = (u, y, self.v)
+        self.m.bloc(p, (0.266 * t, 0.004, 0.314 * t), "d6cc97", ÉTOFFE, axes)
+        for a, b in ((-0.082, -0.081), (-0.058, -0.118), (-0.031, -0.094), (0.081, 0.062), (-0.105, -0.051)):
+            self.m.fut(point(a, b, 0.004), point(a, b, 0.007), 0.026 * t, 0.023 * t, "4a8051", ÉTOFFE, 9)
+        chemin = [
+            point(a, b, 0.009)
+            for a, b in ((-0.095, 0.137), (-0.063, 0.051), (0.029, 0.006), (0.022, -0.076), (0.072, -0.137))
+        ]
+        self.m.courbe(chemin, 0.005, ROUGE, ÉTOFFE, 6)
+        for a, b in [(-0.016, 0.031), (0.058, -0.024), (0.01, -0.062), (-0.049, 0.091)]:
+            self.m.bloc(point(a, b, 0.011), (0.027 * t, 0.004, 0.021 * t), NOYER, GRAVURE, axes)
+        for i in range(8):
+            a = tau * i / 8
+            o = point(0.081, 0.107, 0.008)
+            r = (0.039 if i % 2 == 0 else 0.024) * t
+            self.m.poutre(o, o + r * (u * sin(a) + self.v * cos(a)), 0.004, INDIGO, ÉTOFFE, 0.007)
+
+    def ecritoire(self, guides=False, herbier=False):
         self.table(2.24, 0.978, 0.906, True)
-        self.livre(-0.174, 0.91, 0.083, VERT, True, 1.28)
+        self.livre(-0.174, 0.91, 0.083, VERT, True, 1.28, guides, herbier)
         for x, z, n in ((0.454, -0.196, 4), (0.779, 0.129, 3), (-0.743, 0.192, 2)):
             for i in range(n):
                 self.livre(x + i * 0.009, 0.906 + i * 0.058, z, INDIGO if guides else self.r.choice(TISSUS))
@@ -355,7 +409,7 @@ class Poste:
                         self.bois((x, y, 0.186), (r * 0.9, 0.013, 0.008), OR, LAITON)
                     x += r + 0.012
             else:
-                n = int(w / 0.306)
+                n = int(w / 0.334)
                 for i in range(n):
                     if self.r.random() < 0.095:
                         continue
@@ -363,6 +417,26 @@ class Poste:
                     couleur = (
                         VERNIS[(j + i // 3) % len(VERNIS)] if style == "fioles" else self.r.choice(VERNIS)
                     )
+                    # Donner du rythme aux travées. Faïence empilée, timbales ou
+                    # bouteilles de deux tailles avec une étiquette en parchemin.
+                    if style == "vaisselle" and (j + i) % 3 != 0:
+                        if i % 2:
+                            for k in range(2):
+                                self.pot(u, h, 0.115 - 0.211 * k, 0.153, couleur, "gobelet")
+                        else:
+                            for k in range(3 + (i + j) % 3):
+                                p = self.p(u, h + 0.026 * k, 0.03)
+                                self.m.fut(p, p + Y * 0.023, 0.094, 0.139, couleur, ÉMAIL, 16)
+                                self.m.fut(p + Y * 0.023, p + Y * 0.026, 0.126, 0.112, LIN, ÉMAIL, 16)
+                        continue
+                    if style == "fioles" and (j + i) % 3 == 1:
+                        for k in (-1, 1):
+                            v = 0.172 + 0.039 * ((i + j + k) % 2)
+                            x = u + 0.069 * k
+                            self.pot(x, h, 0.066 + k * 0.021, v, couleur)
+                            p = self.p(x, h + v * 0.193, 0.066 + k * 0.021)
+                            self.m.fut(p, p + 0.036 * Y, v * 0.307, v * 0.307, LIN, ÉTOFFE, 12, False)
+                        continue
                     self.pot(
                         u,
                         h,
@@ -409,19 +483,57 @@ class Poste:
         self.bois((0, 0.744, 1.034), (largeur, 0.378, 0.12), MIEL, BOIS, 0)
         self.bois((0, 0.931, 1.034), (largeur + 0.096, 0.061, 0.159), NOYER, GRAVURE, 0)
         self.bois((0, 0.54, 0), (largeur - 0.06, 0.24, 1.991), LIN, ÉTOFFE, 0, 0.101)
-        # Couette piquée, pli et traversin.
-        for j in range(11):
-            x = (j - 5) * (largeur - 0.029) / 11
-            self.bois(
-                (x, 0.669, -0.261),
-                ((largeur - 0.021) / 11, 0.12, 1.403),
-                melange(ton, 1.0 + 0.037 * (j % 3)),
-                ÉTOFFE,
-                2,
-                0.026,
-            )
-        for z, ep, c in ((0.371, 0.191, "ffe8c9"), (-0.739, 0.051, CLAIR), (-0.657, 0.017, CLAIR)):
-            self.bois((0, 0.748, z), (largeur, 0.056, ep), c, ÉTOFFE, 0)
+        # Le dessus de lit se courbe sur les côtés. Les points des losanges
+        # reprennent le relief du matelassage sans flotter au-dessus du tissu.
+        n = 32
+        a = (largeur - 0.021) / 2
+
+        def drap(i, j, relief=0):
+            x = i / n * 2 - 1
+            z = j / 20
+            piqure = 0.018 * abs(sin(pi * (x * 3 + z * 4)) * sin(pi * (x * 3 - z * 4)))
+            y = 0.731 - 0.055 * x**8 + piqure + 0.006 * cos(4 * pi * z + 2.13 * x)
+            return self.p(a * x, y + relief, 1.411 * z - 0.979)
+
+        for i in range(n):
+            for j in range(20):
+                rang = j in (2, 4, 16)
+                teinte = CLAIR if rang else melange(ton, 1.0 + 0.046 * sin(i))
+                points = [drap(u, v) for u, v in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))]
+                uv = [(x / n, y / 20) for x, y in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))]
+                self.m.face(points, teinte, ÉTOFFE, uv=uv)
+            for k in (0, 20):
+                if k:
+                    p, q = drap(i + 1, k), drap(i, k)
+                else:
+                    p, q = drap(i, k), drap(i + 1, k)
+                self.m.face([p, q, q - Y * 0.106, p - Y * 0.106], ton, ÉTOFFE)
+        for i in (0, n):
+            for j in range(20):
+                p, q = drap(i, j), drap(i, j + 1)
+                u = self.u * (0.039 if i else -0.039)
+                v = p + u * (1.0 + 0.31 * sin(j * 1.7)) - Y * (0.207 + 0.027 * cos(j * 1.7))
+                w = q + u * (1.0 + 0.31 * sin((j + 1) * 1.7)) - Y * (0.207 + 0.027 * cos((j + 1) * 1.7))
+                self.m.face(
+                    [p, q, w, v] if i else [q, p, v, w], ton if j not in (2, 4, 16) else CLAIR, ÉTOFFE
+                )
+                self.m.poutre(v, w, 0.015, MIEL, ÉTOFFE)
+        self.bois((0, 0.749, 0.371), (largeur, 0.097, 0.192), "ffe8c9", ÉTOFFE, 0, 0.043)
+        self.bois((0, 0.788, 0.341), (largeur - 0.069, 0.026, 0.032), ton, ÉTOFFE, 0, 0.011)
+        for i in range(-3, 4):
+            j = (1 + i * 0.265) * n / 2
+            q = drap(j, 3, 0.009)
+            for k in range(4):
+                t = k * pi / 2
+                self.m.face(
+                    [
+                        q,
+                        drap(j + 1.23 * sin(t), 3 + 0.73 * cos(t), 0.007),
+                        drap(j + 1.23 * cos(t), 3 - 0.73 * sin(t), 0.007),
+                    ],
+                    MIEL if k % 2 else LIN,
+                    ÉTOFFE,
+                )
         for s in (-1, 1):
             self.m.boule(
                 self.p(largeur * s * 0.224, 0.719, 0.723),
@@ -496,7 +608,7 @@ class Poste:
             self.pot(-0.431, 1.767, 0.348, 0.269, ROUGE, "pichet")
             # Cloche sur la marmite suspendue à la crémaillère.
             q = self.p(0, 0.928, 0.174)
-            self.m.boule(q, (0.329, 0.217, 0.286), "65453b", FER, 16, 8)
+            self.m.boule(q, (0.329, 0.217, 0.286), "664741", TERRE, 16, 8)
             self.m.fut(q + Y * 0.103, q + Y * 0.147, 0.304, 0.31, MIEL, CUIVRE, 16)
             for s in (-1, 1):
                 self.m.poutre(q + self.u * s * 0.283 + Y * 0.091, q + Y * 0.379, 0.026, NOIR, FER)
@@ -506,7 +618,7 @@ class Poste:
             self.livre(-0.147, 1.767, 0.322, VERT)
         for i in range(2):
             self.bougie(0.582 + i * 0.261, 1.767, 0.374, 0.248 - i * 0.081)
-        self.l.lumiere(self.p(0, 0.748, 0.769), "ff953d", 3.016, 1.37)
+        self.l.lumiere(self.p(0, 0.431, 1.152), "ff953d", 3.016, 0.78)
         self.conduit()
 
     def conduit(self):
@@ -541,7 +653,7 @@ class Poste:
         self.m.fut(self.p(0, 1.43, -0.23), self.p(0, haut, -0.23), 0.131, 0.132, "995642", CUIVRE, 14)
         for y in (1.446, 1.611, haut - 0.412):
             self.m.fut(self.p(0, y, -0.23), self.p(0, y + 0.087, -0.23), 0.163, 0.158, NOIR, FER, 14)
-        self.l.lumiere(self.p(0, 0.84, 0.718), "ffac53", 2.917, 0.918)
+        self.l.lumiere(self.p(0, 0.81, 1.051), "ffac53", 2.917, 0.714)
         self.pot(-0.177, 1.469, 0.153, 0.391, "639a93", "pichet")
 
     def suspension_ronde(self):
@@ -565,7 +677,7 @@ class Poste:
                 self.m.fut(p, centre, 0.018, 0.017, NOIR, FER, 6)
         self.m.fut(q, centre, 0.053, 0.053, NOYER, BOIS, 9)
         self.m.boule(q - 0.069 * Y, (0.127, 0.164, 0.127), OR, LAITON, 10, 6)
-        self.l.lumiere(q - Y * 0.298, "ffd299", 5.176, 1.757)
+        self.l.lumiere(q - Y * 0.058, "ffd299", 5.185, 1.254)
 
     def cles(self):
         """Le tableau est réellement fixé au lambris sous l'escalier."""
