@@ -70,3 +70,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, IF 8 :** [BN702](integral-factor.md#8ᵉ--contrôle-direct-de-la-campagne-neige-et-glace) : annonce de Bandai et deux bandeaux de décor réellement examinés, même campagne que IF8V. Registre 1 820 identifiants / 1 636 URL distinctes. Aucun nouveau relevé du roman, score ou modification du jeu.
 
 **28 décembre, Minezation Aincradia :** FMCMINE, trois captures publiques de l'auteur (4, 5 et 6), notice du mod et version affichée 0.7.81, sans lancement ni téléchargement. [Dossier lecteurs](../cartes/lecteurs.md), 104 propositions sur 61 étages. 1 821 sources / 1 637 URL distinctes. Aucun score, plan ou média modifié.
+
+**28 décembre, contrôle des mises à jour Echoes :** EOUPDATES, notes éditeur sur versions 1.0.6, 1.1.1 et 1.1.2, notamment état persistant du pont de Rasta et ajustements de terrain non localisés. [Dossier Echoes](echoes.md#état-de-version-des-parcours--28-décembre-2026). EODLC contre-lu sans nouvelle source de décor. 1 822 identifiants / 1 638 URL distinctes. Aucun nouveau score ni plan.

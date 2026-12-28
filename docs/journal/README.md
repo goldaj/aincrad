@@ -610,3 +610,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 13 — T1 §1001–1200 relus intégralement (1 200/2 902), [roman](../sources/sao-1-2.md) et [74](../../etages/074.md) : échos, éclairage diffus et continuité des motifs, distinction niveau interne et plateau, salle sûre non métrique. [Registre](../lectures.md) complété ; aucune nouvelle observation codée, cote ou score.
 
 - **Assistant**, 17 h 14 — [AJ02](../visuel/02.md) : 16 images 15:00–20:00, confirmation en deux états d'éclairage des liaisons transversales et des bases de colonnes, différenciation motif axial et zones latérales. [Registre visuel](../visuel/README.md) : 248 examens cumulés. Aucun score ni cote ; représentation abstraite exclue.
+
+- **Assistant**, 17 h 21 — [EOUPDATES](https://eoa.sao-game.jp/update/) : sauvegarde du pont du canyon Rasta corrigée en 1.0.6, terrain ajusté dans des secteurs non nommés en 1.0.6/1.1.1. [Echoes](../sources/echoes.md), version et état de quête distingués du plan ; EODLC contre-lu sans nouvel indice spatial. 1 822 sources / 1 638 URL distinctes, aucun score ou plan modifié.
