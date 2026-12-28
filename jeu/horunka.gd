@@ -558,6 +558,7 @@ func _adapter_resolution() -> void:
 
 func _physics_process(dt: float) -> void:
 	if termine or attente: return
+	village.logis.portes(joueur.position,dt)
 	if vr:
 		immersion.physique(dt)
 	else:
@@ -567,7 +568,8 @@ func _physics_process(dt: float) -> void:
 func _lieux() -> void:
 	var p := joueur.mobile.global_position if joueur.libre else joueur.position
 	var mini := 1.0
-	var nom:String=village.plateau.tables.nom(p)
+	var nom:String=village.logis.nom(p)
+	if nom.is_empty(): nom=village.plateau.tables.nom(p)
 	if nom.is_empty() and p.y>=49.: nom=village.plateau.hauts.nom(p)
 	if nom.is_empty() and p.y-village.altitude(p,true)<24.:
 		for lieu in village.donnees.sites:
@@ -633,7 +635,7 @@ func _process(dt: float) -> void:
 		var v := cam.global_position.distance_to(position_precedente)/maxf(.001,dt)
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
-		son.suivre(position_precedente,dt)
+		son.suivre(position_precedente,dt,not village.logis.nom(position_precedente).is_empty())
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():

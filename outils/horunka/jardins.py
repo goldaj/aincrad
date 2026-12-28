@@ -390,6 +390,29 @@ class Jardin:
             else:
                 raise ValueError(f"{self.id} · pied dans un ouvrage à {x:.2f}, {z:.2f}")
 
+    def liberer_perron(self):
+        """Conserver les plants du premier massif et les écarter des vantaux de l'auberge."""
+        a, b = cos(-0.45), sin(-0.45)
+        for lot in self.series.values():
+            if lot.info["modele"] not in ("Feuillu", "Eglantine"):
+                continue
+            t = lot.valeurs
+            for i in range(0, len(t), 20):
+                x, z = t[i+3], t[i+11]
+                u = (x+41)*a + (z+25)*b
+                v = (z+25)*a - (x+41)*b
+                if abs(u)>1.782 or not 6.91<v<8.786:
+                    continue
+                # La table borde l'arcade de gauche. À droite, laisser libre
+                # le chevalet de l'entrée et le passage jusqu'au dernier pilier.
+                ancrage = t[i+7]-self.sol(x,z)
+                if u<0:
+                    u, v = -2.251+u*0.924, v+0.638
+                else:
+                    u, v = 3.905+u*1.103, v+0.196
+                x, z = -41+u*a-v*b, -25+u*b+v*a
+                t[i+3], t[i+7], t[i+11] = x, self.sol(x,z)+ancrage, z
+
     def finir(self, mat):
         # Avec une densité partielle, préserver chaque massif, y compris les derniers du lot.
         for nom, serie in self.series.items():
@@ -402,6 +425,8 @@ class Jardin:
             Random("parterre/" + self.id + nom).shuffle(lignes)
             for i, ligne in enumerate(lignes):
                 brut[20 * i : 20 * i + 20] = ligne
+        if self.id == "Auberge":
+            self.liberer_perron()
         self.m.finir(mat)
         self.v.finir(mat)
 

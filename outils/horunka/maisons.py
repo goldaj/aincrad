@@ -100,10 +100,12 @@ def fenetre(m, v, centre, f, rng, riche, plantes=False):
     p = V(centre)
     face = Z * f
     # Appui, embrasure, vitraux et linteau légèrement débordants.
-    m.bloc(p + 0.052 * face, (1.34, 1.63, 0.14), NOYER, BOIS)
-    m.bloc(
-        p + 0.135 * face, (1.1, 1.34, 0.049), rng.choice(["416473", "477380", "557785", "516a72"]), VITRE
-    )
+    couleur = rng.choice(["416473", "477380", "557785", "516a72"])
+    if getattr(m, "logis", None):
+        m.logis.fenetre(m, p, f)
+    else:
+        m.bloc(p + 0.052 * face, (1.34, 1.63, 0.14), NOYER, BOIS)
+        m.bloc(p + 0.135 * face, (1.1, 1.34, 0.049), couleur, VITRE)
     ton = LIN if riche else BOIS_BLOND
     for x in (-0.545, 0, 0.545):
         m.bloc(p + X * x + 0.18 * face, (0.062, 1.4, 0.061), ton, BOIS)
@@ -313,10 +315,11 @@ def couverture(m, plan, w, d):
             m.fut((x + s * 0.219, h + 2.04, z), (x + s * 0.219, h + 2.047, z), 0.139, 0.149, OMBRE)
 
 
-def maison(plan, materiaux, depot):
+def maison(plan, materiaux, depot, logis=None):
     x, z, w, d, angle = plan["plan"]
     nom = plan["id"]
     m = Lot("Maison_" + nom, (x, plan["sol"], z), angle, "Maisons")
+    m.logis = logis
     v = Lot("Fleurs_" + nom, m.centre, angle, "Jardinières")
     rng = random.Random(nom)
     fenetres = Ouvrants(m, plan, depot)
@@ -333,13 +336,14 @@ def maison(plan, materiaux, depot):
         volet = "508579"
     enduit = "bd8051" if annexe else "ffecc9" if boutique else rng.choice(["ffe3af", "ffe5bb", "f9d5a5"])
     soubassement = 0.77 if typ == "auberge" else 0.62
-    m.bloc((0, e * 0.5, 0), (a * 2, e, b * 2), enduit, BOIS if annexe else CHAUX)
-    m.obstacle((0, e * 0.5, 0), (a * 2 + 0.38, e, b * 2 + 0.38))
-    m.bloc((0, 0.243, 0), (a * 2 + 0.325, 0.805, b * 2 + 0.325), "dfc6aa", BLOC, dessous=False)
-    m.bloc((0, 0.064, 0), (a * 2 + 0.384, 0.178, b * 2 + 0.384), "9b8c80", BLOC, dessous=False)
-    for h in [soubassement, e - 0.27] + ([e * 0.51] if haut else []):
-        m.bloc((0, h, 0), (a * 2 + 0.241, 0.198, b * 2 + 0.241), CHEVRON, BOIS)
-        m.bloc((0, h + 0.091, 0), (a * 2 + 0.29, 0.046, b * 2 + 0.29), CHENE, BOIS)
+    if not logis:
+        m.bloc((0, e * 0.5, 0), (a * 2, e, b * 2), enduit, BOIS if annexe else CHAUX)
+        m.obstacle((0, e * 0.5, 0), (a * 2 + 0.38, e, b * 2 + 0.38))
+        m.bloc((0, 0.243, 0), (a * 2 + 0.325, 0.805, b * 2 + 0.325), "dfc6aa", BLOC, dessous=False)
+        m.bloc((0, 0.064, 0), (a * 2 + 0.384, 0.178, b * 2 + 0.384), "9b8c80", BLOC, dessous=False)
+        for h in [soubassement, e - 0.27] + ([e * 0.51] if haut else []):
+            m.bloc((0, h, 0), (a * 2 + 0.241, 0.198, b * 2 + 0.241), CHEVRON, BOIS)
+            m.bloc((0, h + 0.091, 0), (a * 2 + 0.29, 0.046, b * 2 + 0.29), CHENE, BOIS)
     largeur = 2.3 if annexe or boutique else 1.65
     champs = 7 if w > 18 else 5
     pas = a * 2 / champs
@@ -445,8 +449,11 @@ def maison(plan, materiaux, depot):
             continue
         for j in range(4):
             dz = -b + (j + 0.5) * b * 0.5
-            m.bloc((s * (a + 0.048), 1.845, dz), (0.137, 1.61, 1.179), NOYER, BOIS)
-            m.bloc((s * (a + 0.152), 1.845, dz), (0.078, 1.329, 0.919), "416776", VITRE)
+            if logis:
+                logis.fenetre(m, V((s * a, 1.845, dz)), s, flanc=True)
+            else:
+                m.bloc((s * (a + 0.048), 1.845, dz), (0.137, 1.61, 1.179), NOYER, BOIS)
+                m.bloc((s * (a + 0.152), 1.845, dz), (0.078, 1.329, 0.919), "416776", VITRE)
             m.bloc((s * (a + 0.21), 1.845, dz), (0.057, 1.36, 0.061), LIN, BOIS)
             m.bloc((s * (a + 0.21), 1.973, dz), (0.056, 0.073, 0.973), LIN, BOIS)
             m.bloc((s * (a + 0.118), 1.048, dz), (0.333, 0.128, 1.358), CHENE, BOIS)
@@ -459,7 +466,7 @@ def maison(plan, materiaux, depot):
                     0.179,
                     CHEVRON,
                 )
-    entree(m, typ, f, b, largeur, volet, boutique)
+    entree(m, typ, f, b, largeur, volet, boutique, logis.battants if logis else None)
     if boutique and typ != "auberge":
         auvent(m, typ, f, b)
     elif not boutique and nom not in ("logement", "maison-verger"):
@@ -480,5 +487,8 @@ def maison(plan, materiaux, depot):
                 BRANCHE,
                 0.03,
             )
+    if logis:
+        logis.coque(m, enduit, soubassement)
+        return m.finir(materiaux)
     m.finir(materiaux)
     v.finir(materiaux)

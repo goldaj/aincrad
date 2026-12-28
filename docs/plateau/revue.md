@@ -99,7 +99,9 @@ Pour une reprise, consulter les [façades et objets](bati.md#de-la-galerie-aux-r
 
 ## Contrôle de reconnaissance des lieux emblématiques
 
-**À appliquer lors du [lot important à venir](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt).** Ce contrôle ne modifie pas rétroactivement la validation PC. Pour chaque lieu concerné, joindre le résultat à sa fiche.
+**À appliquer dès les travaux sur un point d’intérêt et lors du [relevé important](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt).** Ce contrôle ne modifie pas rétroactivement la validation PC. Pour chaque lieu concerné, joindre le résultat à sa fiche.
+
+- [ ] Au début de chaque intervention, identifier les points d’intérêt affectés, y compris les abords et les vues depuis la rue. Inclure leur traitement et leur contrôle cartographique dans le même lot. Préciser ce qui est connu uniquement par le texte ou proposé par le projet. Ne pas attribuer une image à un lieu si son identification reste incertaine.
 
 - [ ] Rechercher pour chaque lieu les **planches de l’animé et/ou les illustrations du light novel**. Relever les caractéristiques reconnaissables de chaque image disponible et consultée, son contexte, son édition ou son minutage. Une illustration du roman seule ou un plan de l’animé seul suffit. Comparer les deux quand ils existent. Garder les images de travail en privé.
 - [ ] Rejoindre à pied une vue comparable, relever position et champ de vision. Vérifier à hauteur de joueur les rapports de taille, silhouettes, lignes de fuite, premier plan, arrière-plan, couleurs et lumière. Expliquer les écarts imposés par la géographie de référence.

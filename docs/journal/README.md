@@ -523,7 +523,14 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Assistant** — Ajoute le [lot différé](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt) et sa [grille de revue](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques). Conserve l’ordre des travaux en cours.
 - **Utilisateur**, 16 h 31 (Paris) — Précise que les planches à reconnaître viennent de l’animé et/ou du light novel lorsqu’elles existent.
 - **Assistant** — Précise dans la feuille de route et les contrôles qu’un seul de ces supports suffit et que les deux seront examinés lorsqu’ils existent.
-- **Assistant**, 17 h 52 (Paris) — Remet la [0.3.5 pour Windows](../plateau/essais.md#version-windows-035) avec le raccourci Aincrad et un comparatif local des 21 paires. [La direction clôt les 18 réserves](../plateau/revue.md#finitions-après-livraison) sur les vues examinées. La validation personnelle du propriétaire reste celle de la 0.3.4. La reconnaissance des lieux emblématiques reste différée. Prochaine étape autorisée, les intérieurs d’Horunka.
+- **Assistant** — Remet la [0.3.5 pour Windows](../plateau/essais.md#version-windows-035) avec le raccourci Aincrad et un comparatif local des 21 paires. [La direction clôt les 18 réserves](../plateau/revue.md#finitions-après-livraison) sur les vues examinées. La validation personnelle du propriétaire reste celle de la 0.3.4. La reconnaissance des lieux emblématiques reste différée. Prochaine étape autorisée, les intérieurs d’Horunka.
+- **Utilisateur** — Demande de profiter des travaux touchant un point d’intérêt pour en traiter aussi la qualité et le repérage.
+- **Assistant** — Ajoute la reprise locale aux contrôles et réserve le relevé général au lot important. Commence par les trois bâtiments témoins d’Horunka avec leurs accès depuis la rue.
+- **Utilisateur** — Autorise l’improvisation en l’absence de détails, dans une ambiance cohérente.
+- **Assistant** — Donne un atelier de tissage à la maison de l’est, réserve une table de guides dans la boutique et ouvre la salle commune et les chambres de l’auberge. Distingue ces choix des motifs attestés. Corrige les obstacles aux escaliers, les pertes d’appui sur les perrons et déplace les 28 plants de l’accès de l’auberge.
+- **Assistant** — Livre le [pilote PC 0.4.0](../horunka/interieurs.md) avec trois portes, leurs repères et un lancement facultatif à Horunka. Le départ usuel reste dans la Cité. Le comparatif local des 18 retouches reste disponible à côté des 24 vues du pilote.
+- **Utilisateur** — A testé les bâtiments, apprécie le résultat et signale que certains détails graphiques intérieurs peuvent encore être améliorés. Demande de continuer sur tous les bâtiments d’Horunka.
+- **Assistant** — Conserve le pilote et prépare l’ouverture des sept autres bâtiments avec la reprise des détails intérieurs.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 

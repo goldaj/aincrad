@@ -274,7 +274,13 @@ func _ecouter(p: Vector3) -> void:
 			zone+=q*influence*influence
 	if poids>0.: cible=zone/poids
 
-func suivre(p: Vector3, dt:float) -> void:
+var abri:=0.
+
+func suivre(p: Vector3, dt:float, interieur:=false) -> void:
+	if interieur or abri>0.:
+		abri=move_toward(abri,1. if interieur else 0.,dt*1.56)
+		vent.volume_db=-6.8-11.5*abri
+		fontaine.volume_db=-2.6-8.*abri
 	_moulin(p,dt)
 	prochaine-=dt
 	var distance:=p.distance_squared_to(echantillon)
@@ -288,7 +294,7 @@ func suivre(p: Vector3, dt:float) -> void:
 		rives.position=cible
 	else:
 		rives.position=rives.position.lerp(cible,1.-exp(-dt*7.))
-	var gain:=maxf(.0001,.548*couvert)
+	var gain:=maxf(.0001,.548*couvert*(1.-.72*abri))
 	feuilles.volume_linear=lerpf(feuilles.volume_linear,gain,1.-exp(-dt*2.7))
 
 func regler(niveau: float, audible: bool) -> void:

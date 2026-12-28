@@ -8,6 +8,8 @@
 
 La **version 0.3.5** commence sur la **grande place de la Cité du Départ**. Décompressez l’archive, ouvrez `Aincrad.exe` et appuyez sur **Entrée**. Le portail bleu brille au pied de la tour-horloge. **R** vous ramène sur la place. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) en chemin et **V** en change l’échelle.
 
+**[Essayer les trois premiers intérieurs d’Horunka · 0.4.0](https://github.com/goldaj/aincrad/releases/download/v0.4.0-interieurs/Aincrad-v0.4.0-Windows-x64.zip)**. Dans cette version, ouvrez la carte avec **M**, choisissez **Horunka** et suivez les doubles cercles. [Visite en images, aménagements et essais](docs/horunka/interieurs.md).
+
 Pour rejoindre la basilique, ouvrez la carte avec **M**, puis les promenades avec **I** et choisissez **Cité → Place → Basilique**. Les **48 trajets** se prennent dans les deux sens. La carte dessert **82 destinations**, dont Horunka, Rata, Medai, Tolbana et la tour du labyrinthe.
 
 Cette visite solo des extérieurs à l’échelle 1:1 est indépendante des lecteurs de l’atlas. Les [choix et réserves par région](docs/plateau/revue.md), le [profil Max](docs/atelier/portees-de-rendu.md) et la [feuille de route](docs/atelier/feuille-de-route-001.md) accompagnent la version. [Horunka 0.2.0](docs/horunka/README.md) reste disponible pour la comparaison.

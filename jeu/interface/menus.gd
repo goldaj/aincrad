@@ -468,6 +468,8 @@ func _accentuer(id: int) -> void:
 			return
 		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
 		origine_plan.text=provenance+"   ·   "+(Marche.titre(id) if region==0 else Marche.POINTS[id][0])
+		if Marche.PORTES.has(id):
+			origine_plan.text=provenance+" · Intérieur imaginé\n"+Marche.PORTES[id][1]
 
 func basculer_plan() -> void:
 	promenades=not promenades
@@ -601,17 +603,26 @@ func _plan() -> void:
 		var q:Array=Marche.POINTS[id]
 		var distance:=ici.distance_to(Vector2(q[1],q[2]))
 		var c: String="%02d    %s"%[i+1,q[0]] if local else "%d    %s"%[i+1,Marche.titre(id) if region==0 else q[0]]
-		var b:=_bouton(panneau,c,Rect2(715,142+i*49,324,42),func():point.emit(id),false,true)
+		var rect:=Rect2(715,142+i*40,324,36) if local else Rect2(715,142+i*49,324,42)
+		var b:=_bouton(panneau,c,rect,func():point.emit(id),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		var appui:Array=du_jeu.plateau.reseau.appuis[id]
 		b.tooltip_text="%s\nPosition et décor interprétés par le projet"%appui[1]
+		if Marche.PORTES.has(id):
+			b.tooltip_text+="\nPorte automatique · "+Marche.PORTES[id][1]
+			var signal_visite:=ColorRect.new()
+			signal_visite.color=OR
+			signal_visite.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			signal_visite.position=Vector2(2,7)
+			signal_visite.size=Vector2(3,rect.size.y-14)
+			b.add_child(signal_visite)
 		if appui[0]!="":
 			b.tooltip_text+="\nAtlas V2 · "+appui[2]
 			if appui[3]!="": b.tooltip_text+="\nLectures · "+appui[3]
 			if appui[4]!="": b.tooltip_text+="\nApports de lecteurs · "+appui[4]
 		b.add_theme_stylebox_override("normal",_style(Color(SOURD,.84),5,Color(CLAIR,.15),1))
 		var d:="%.1f km"%(distance*.001) if distance>=1000. else "%d m"%roundi(distance)
-		var dist:=_label(b,d.replace(".",","),235,0,74,42,14,CLAIR,texte,HORIZONTAL_ALIGNMENT_RIGHT)
+		var dist:=_label(b,d.replace(".",","),235,0,74,rect.size.y,14,CLAIR,texte,HORIZONTAL_ALIGNMENT_RIGHT)
 		b.mouse_entered.connect(func():_accentuer(id); dist.add_theme_color_override("font_color",ENCRE))
 		b.mouse_exited.connect(func():dist.add_theme_color_override("font_color",CLAIR))
 		b.focus_entered.connect(func():_accentuer(id))
@@ -619,7 +630,7 @@ func _plan() -> void:
 		if i==0: commande=b
 	origine_plan=_label(panneau,"",715,587,325,57,15,OR,gras)
 	origine_plan.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_label(panneau,"Distances à vol d’oiseau",715,633,322,35,14,CLAIR)
+	_label(panneau,"Double cercle   ·   Bâtiment visitable" if local else "Distances à vol d’oiseau",715,633,322,35,14,OR if local else CLAIR)
 	var aide:="Tab    Régions      •      M    Fermer le plan" if local else "Molette    Zoomer      •      Glisser    Déplacer      •      Clic droit    Vue d’ensemble"
 	_label(panneau,aide,39,666,670,34,15,CLAIR)
 	_label(panneau,"Positions et décors interprétés",715,666,328,34,14,CLAIR)

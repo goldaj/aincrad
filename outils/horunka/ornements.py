@@ -107,7 +107,10 @@ def baie(m, p, f, r=0.78, haut=1.09, montee=0.69, ton=BRUN, verre="487078", dore
         centre + t * 0.132 + X * f * (r * cos(pi * i / 14)) + Y * (montee * sin(pi * i / 14))
         for i in range(15)
     )
-    m.face(carreau, verre, VITRE)
+    if getattr(m, "logis", None):
+        m.logis.arcade(m, p, f, r, haut, montee)
+    else:
+        m.face(carreau, verre, VITRE)
     arc(m, centre + 0.125 * t, f, r + 0.06, montee + 0.039, 0.118, ton)
     arc(m, centre + 0.182 * t, f, r - 0.016, montee - 0.014, 0.033, CREME)
     arc(m, centre + 0.202 * t, f, r * 0.49, montee * 0.6, 0.027, OR if dore else PAIN)

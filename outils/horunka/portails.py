@@ -174,7 +174,7 @@ def seuil(m, p, t, largeur, rng):
     m.obstacle(p + Y * 1.52 + 0.215 * t, (largeur + 0.43, 3.04, 0.326), etiquette=m.nom + "-porte")
 
 
-def entree(m, typ, f, flanc, largeur, volet, boutique):
+def entree(m, typ, f, flanc, largeur, volet, boutique, battants=None):
     t = f * Z
     p = flanc * t
     nom = m.nom.removeprefix("Maison_")
@@ -183,12 +183,14 @@ def entree(m, typ, f, flanc, largeur, volet, boutique):
     if not boutique:
         accent = volet
     double = largeur > 2.0 or nom in ("maison-sud", "logement")
-    m.bloc(p + 1.55 * Y + 0.089 * t, (largeur + 0.37, 2.834, 0.246), FONCE, BOIS)
-    m.bloc(p + 1.63 * Y + 0.221 * t, (largeur + 0.08, 2.49, 0.04), NOIR)
+    if not battants:
+        m.bloc(p + 1.55 * Y + 0.089 * t, (largeur + 0.37, 2.834, 0.246), FONCE, BOIS)
+        m.bloc(p + 1.63 * Y + 0.221 * t, (largeur + 0.08, 2.49, 0.04), NOIR)
     n = 12 if largeur > 2 else 8
     for j in range(n):
         q = p + X * ((j + 0.5) / n - 0.5) * largeur + 1.615 * Y + (0.263 + rng.uniform(-0.002, 0.003)) * t
-        m.taille_douce(
+        vantail = battants[-1 if j < n // 2 else 1] if battants else m
+        vantail.taille_douce(
             q,
             (largeur / n - 0.003, 2.404, 0.06),
             melange(couleur, rng.uniform(0.736, 1.175)),
@@ -207,6 +209,8 @@ def entree(m, typ, f, flanc, largeur, volet, boutique):
                 pos = c + Y * (h + (1 if h < 1.0 else -1.0) * [0.0, 0.124, 0.174][i]) + 0.014 * t
                 m.taille_douce(pos, (w, ep, d), ton, GRAVURE, coupe=0.031)
         # Les logements d'une seule travée ont un unique battant large.
+        cadre = m
+        m = battants[s] if battants else m
         if double or s == -1:
             for h in (0.596, 2.645):
                 penture(
@@ -253,9 +257,11 @@ def entree(m, typ, f, flanc, largeur, volet, boutique):
                 teinte,
                 boutique,
             )
+        m = cadre
     if double:
         for i in (-1, 1):
-            m.taille_douce(
+            vantail = battants[i] if battants else m
+            vantail.taille_douce(
                 p + i * X * 0.033 + Y * 1.634 + t * 0.304,
                 (0.042, 2.392, 0.053),
                 FONCE,

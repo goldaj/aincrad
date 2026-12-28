@@ -53,7 +53,7 @@ Le générateur du bâti et celui de la flore conservent leurs scènes d’origi
 
 ```powershell
 $sortie = Join-Path $travail "relecture"
-foreach ($source in "Ouvrages","Dalhari","Tables","Parcs","Balcons","Rocailles") {
+foreach ($source in "Ouvrages","Dalhari","Tables","Parcs","Balcons","Rocailles","LogisHorunka") {
     & $blender -b -t 2 -noaudio --factory-startup --disable-autoexec --python-exit-code 1 `
         --python outils/plateau/ensembles_blender.py -- "sources/plateau/$source.blend" $sortie
     if ($LASTEXITCODE) { throw "Échec de $source" }

@@ -45,6 +45,11 @@ def livrer(godot, dossier, archive, existant):
         texte = '@echo off\r\nstart "" /D "%~dp0." "%~dp0Aincrad.exe" --rendering-method mobile '
         cmd.write_bytes((texte + options + "\r\n").encode("ascii"))
         fichiers.append(cmd)
+    # Cette entrée PC choisit le porche de l'auberge pour une seule ouverture.
+    # Le programme ordinaire et le retour R gardent la grande place de la Cité.
+    village = dossier / "Aincrad-Horunka.cmd"
+    village.write_bytes(b'@echo off\r\nstart "" /D "%~dp0." "%~dp0Aincrad.exe" --xr-mode off -- --repere=4\r\n')
+    fichiers.append(village)
     # Réutiliser les quatre trajets de la capsule et les mesures intégrées au jeu.
     # Le test ne modifie pas les préférences ni la reprise après interruption.
     for nom, qualite in (("Equilibre", 2), ("Ultra", 4), ("Max", 5)):

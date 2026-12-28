@@ -39,10 +39,12 @@ func initialiser(lieu: Node3D, p: Vector3, cap: float, f: Font) -> void:
 	sol.material = m
 	add_child(sol)
 	var decalages:=[Vector2(32,18),Vector2(-39,-1),Vector2(22,-40),Vector2(-34,-22),
-		Vector2(-44,-22),Vector2(30,-16),Vector2(27,26),Vector2(26,-28),Vector2(-31,-22)]
-	for j in decalages.size():
-		var a:Array=Marche.POINTS[j]
-		marqueurs[j]=_local(a[1],a[2])+decalages[j]
+		Vector2(-44,-22),Vector2(30,-16),Vector2(27,26),Vector2(26,-28),Vector2(-31,-22),
+		Vector2(70,23),Vector2(27,-45)]
+	var ids:Array=Marche.REGIONS[1][1]
+	for j in ids.size():
+		var a:Array=Marche.POINTS[ids[j]]
+		marqueurs[ids[j]]=_local(a[1],a[2])+decalages[j]
 	mouse_exited.connect(func(): survol.emit(-1); pointeur=-1; prise=-1)
 	queue_redraw()
 
@@ -98,10 +100,18 @@ func _draw() -> void:
 		var p := _local(a[1],a[2])
 		var b: Vector2 = marqueurs[j]
 		var actif:bool=j==selection
+		var visitable:=Marche.PORTES.has(j)
 		draw_line(p,b,ENCRE,1.7,true)
+		if visitable:
+			var mur:=_local(a[3],a[4])
+			draw_line(mur,p,OR,1.7,true)
+			draw_circle(mur,4.6,ENCRE,true,-1.,true)
+			draw_circle(mur,3.2,OR,true,-1.,true)
+			draw_arc(b,17.1,0.,TAU,32,OR,2.4,true)
 		draw_circle(b,15.2,ENCRE,true,-1.,true)
 		draw_circle(b,13.7,Color("90ffec") if actif else OR,actif,-1. if actif else 1.,true)
-		draw_string(police,b+Vector2(-12,5),"%02d"%(j+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,ENCRE if actif else OR)
+		var numero:int=Marche.REGIONS[1][1].find(j)+1
+		draw_string(police,b+Vector2(-12,5),"%02d"%numero,HORIZONTAL_ALIGNMENT_CENTER,24,14,ENCRE if actif else OR)
 	var actuel := position_joueur.clamp(Vector2.ONE*14,size-Vector2.ONE*14)
 	draw_set_transform(actuel,-orientation)
 	draw_circle(Vector2.ZERO,11.,Color("105360"),true,-1.,true)

@@ -35,6 +35,7 @@ MOTIFS = [
     "arcades", "margelle", "fruits", "oratoire", "fruitiers", "eglise", "occasion", "pavillon", "balcon",
     "anse", "cadran", "aqueduc", "parvis-r", "theatre", "etang-n", "promenade", "-", "terrain", "prairie",
     "-", "-", "-", "-",
+    "objets-h", "-",  # Maison de l'est, proposition du projet.
 ]
 
 

@@ -5,6 +5,7 @@ const Panorama = preload("res://rendu/panorama.gd")
 const Foyer = preload("res://rendu/foyer.gd")
 var foyer: Foyer
 var hameau := preload("res://rendu/hameau.gd").new()
+var logis := preload("res://rendu/logis.gd").new()
 var frondaison := preload("res://rendu/frondaison.gd").new()
 var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
@@ -45,6 +46,7 @@ func construire() -> void:
 	debut_ms = Time.get_ticks_msec()
 	hameau.monde=self
 	donnees = _json("quartier")
+	logis.installer(self,donnees.batis,_json("logis"))
 	pas = donnees.pas
 	demi = donnees.demi
 	grille = int(demi*2.0/pas)+1
@@ -197,6 +199,7 @@ func praticable(p: Vector3) -> bool:
 func preparer_visite(p: Vector3) -> void:
 	plateau.suivre(p,p,true)
 	hameau.suivre(p,p,true)
+	logis.suivre(p,p)
 
 func surface(p: Vector3) -> Color:
 	if Vector2(p.x,p.z).length()>=335.: return plateau.surface(p)
@@ -205,6 +208,7 @@ func surface(p: Vector3) -> Color:
 	return masque.get_pixel(i,j)
 
 func semelle(p: Vector3) -> String:
+	if not logis.nom(p).is_empty(): return "bois"
 	var matiere:String=plateau.ouvrages.matiere(p)
 	if not matiere.is_empty(): return matiere
 	if p.y>=49.:
@@ -238,10 +242,11 @@ func _appui_local() -> void:
 	terroir.appui(corps)
 	add_child(corps)
 
-func _forme(corps: StaticBody3D, p: Vector3, forme: Shape3D, angle := 0.0) -> void:
+func _forme(corps: StaticBody3D, p: Vector3, forme: Shape3D, angle := 0.0) -> int:
 	var i := corps.create_shape_owner(corps)
 	corps.shape_owner_add_shape(i,forme)
 	corps.shape_owner_set_transform(i,Transform3D(Basis(Vector3.UP,-angle),p))
+	return i
 
 func _cylindre(corps: StaticBody3D,p: Vector3,r: float,h: float) -> void:
 	var forme := CylinderShape3D.new()
@@ -268,7 +273,10 @@ func _collisions() -> void:
 		else:
 			var forme := BoxShape3D.new()
 			forme.size = Vector3(q[5],q[6],q[7])
-			_forme(marches if q[0].ends_with("-marche") else batis,p,forme,q[4])
+			if q[0].ends_with("-marche"):
+				logis.memoriser(marches,q[0],_forme(marches,p,forme,q[4]))
+			else:
+				logis.memoriser(batis,q[0],_forme(batis,p,forme,q[4]))
 	# Le premier test de capsule suit immédiatement la pose G. Monter la
 	# forme complète avant l’ajout au monde physique, comme pour le sol.
 	add_child(batis)
@@ -293,6 +301,7 @@ func _process(_dt: float) -> void:
 	if cam:
 		ambiance.au_dessus_du_plateau(cam.global_position,plateau.CENTRE)
 		hameau.suivre(cam.global_position,plateau.marcheur)
+		logis.suivre(cam.global_position,plateau.marcheur)
 		if not terroir.patchs.is_empty(): terroir.ajuster(cam.global_position,profil_sol)
 		couvert.suivre(cam.global_position,_dt)
 		plateau.suivre(cam.global_position,plateau.marcheur)
@@ -352,6 +361,7 @@ func regler(o: Dictionary) -> void:
 	plateau.regler(o)
 	var cam:=get_viewport().get_camera_3d()
 	hameau.suivre(cam.global_position if cam else plateau.marcheur,plateau.marcheur,true)
+	logis.suivre(cam.global_position if cam else plateau.marcheur,plateau.marcheur)
 	if not statistiques.has("premier_couvert_ms"):
 		statistiques["premier_couvert_ms"]=(Time.get_ticks_usec()-debut)*.001
 		statistiques["lots"]=couvert.lots

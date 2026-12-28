@@ -58,6 +58,8 @@ func _echelle() -> void:
 		var titre:String=Voyages.NOMS[id] if niveau==2 else q[0]
 		# Sur le plan rapproché, le monument donne un repère même quand
 		# le point d’arrivée du voyage est caché sous la flèche du joueur.
+		if Marche.PORTES.has(id) and niveau==0:
+			point=Vector2(q[3],q[4])
 		if id==Marche.DEPART and niveau==0:
 			point=Vector2(q[3],q[4])
 			titre="Horloge"
@@ -122,6 +124,10 @@ func _reperes(fleche: Vector2, zone: Rect2) -> void:
 		var point:=localiser(reperes[i])
 		if not zone.has_point(point): continue
 		var distance:=point.distance_to(fleche)
+		if niveau==0 and Marche.PORTES.has(i) and distance>11.:
+			draw_circle(point,5.,ENCRE,true,-1.,true)
+			draw_circle(point,4.,OR,false,1.,true)
+			draw_circle(point,1.7,OR,true,-1.,true)
 		if distance<19. and niveau!=2: continue
 		var proche:=false
 		for r in reserves:

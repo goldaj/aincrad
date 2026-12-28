@@ -37,11 +37,12 @@ func installer(bruit:Texture2D) -> void:
 	retour.distance_fade_begin=22.
 	retour.distance_fade_length=7.
 	add_child(retour)
-	_grappe(feu,"Flammes",0,25,bruit)
-	_grappe(escarbilles,"Escarbilles",1,95,bruit)
-	_grappe(volutes,"Tirage",2,27,bruit)
+	grappe(feu,"Flammes",0,25,bruit)
+	grappe(escarbilles,"Escarbilles",1,95,bruit)
+	grappe(volutes,"Tirage",2,27,bruit)
+	for lot in [feu,escarbilles,volutes]: add_child(lot)
 
-func _grappe(objet: MultiMeshInstance3D,nom: String,type:int,nombre:int,bruit:Texture2D) -> void:
+static func grappe(objet: MultiMeshInstance3D,nom: String,type:int,nombre:int,bruit:Texture2D) -> void:
 	objet.name=nom
 	var sphere:=SphereMesh.new()
 	sphere.radius=.5
@@ -76,7 +77,6 @@ func _grappe(objet: MultiMeshInstance3D,nom: String,type:int,nombre:int,bruit:Te
 	objet.custom_aabb=AABB(Vector3(-1.,.839,-1.35),Vector3(2.,1.61,2.1))
 	if type==2:
 		objet.custom_aabb=AABB(Vector3(-2.,5.8,-1.71),Vector3(13.,6.1,7.2))
-	add_child(objet)
 
 func regler(o:Dictionary) -> void:
 	var q:=Portees.niveau(o)

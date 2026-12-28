@@ -4,6 +4,8 @@
 
 **[Télécharger la promenade 0.3.5 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.5-plateau)
 
+**[Pilote 0.4.0 · Trois portes ouvertes à Horunka](https://github.com/goldaj/aincrad/releases/download/v0.4.0-interieurs/Aincrad-v0.4.0-Windows-x64.zip)** · [Visite et essais](../horunka/interieurs.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.4.0-interieurs/Aincrad-v0.4.0-Windows-x64.zip.sha256). Dans le pilote, choisissez **M → Horunka**. Les trois portes s’ouvrent à l’approche du marcheur. Les indications de la version stable ci-dessous restent celles des extérieurs.
+
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
 ## Première sortie
@@ -57,7 +59,7 @@ Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur 
 
 ### Changer de point de vue
 
-**M → Destinations** donne accès à 82 lieux sur 11 onglets. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif.
+**M → Destinations** donne accès à 82 lieux dans la 0.3.5 et 84 dans la 0.4.0, répartis sur 11 onglets. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif.
 
 - **Cascades.** Choisissez **Bassin irisé** pour voir la chute des Sources d’en bas, puis **Jardin des Sources** pour remonter le courant au-dessus du vide. À l’est, la **Chute des lacs** traverse des bancs clairs. Cherchez le pin en surplomb de la **Chute du ravin**.
 - **Balcons.** Depuis la **Flèche des érables**, suivez la sente jusqu’à la balustrade. En vol, descendez le long de la pointe rocheuse et cherchez un terrain libre sous l’îlot. **G** y pose le marcheur. **F** termine le vol à l’endroit où vous l’aviez commencé.
@@ -115,7 +117,7 @@ La version 0.3.5 conserve les réglages de la série 0.3. Si vous venez de la 0.
 
 Ce projet indépendant de fans propose **une implantation** du premier plateau du SAO d’origine. Les romans de la série principale priment sur Progressive. La Cité occupe au sud environ un cinquième du disque, lecture provisoire de SAO 1 en traduction. La phrase japonaise reste à contrôler. Les [repères et leurs sources](../cartes/001-v2/donnees/README.md) distinguent les motifs officiels, les contributions de lecteurs et les propositions du projet. Les formes exactes, la disposition d’une façade ou le choix d’une essence peuvent être des interprétations même quand le lieu est attesté. La promenade et la carte ne constituent pas des sources sur l’œuvre.
 
-Le plateau est une promenade solo à l’échelle humaine. Les intérieurs, le souterrain sous Dalhari et la traversée des ruines restent fermés. Les seuils hauts et bas se rejoignent séparément par les voies extérieures. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
+Le plateau est une promenade solo à l’échelle humaine. Dans la 0.3.5, les intérieurs, le souterrain sous Dalhari et la traversée des ruines restent fermés. Les seuils hauts et bas se rejoignent séparément par les voies extérieures. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
 
 ### Atelier
 

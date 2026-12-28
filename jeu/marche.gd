@@ -106,6 +106,8 @@ const POINTS = [
 	["Flèche des érables",772.9949,825.7416,787.957,813.358,67.8552],
 	["Campanile des vents",-1000.9757,418.0869,-986.861,403.901,71.9723],
 	["Tour des brumes",-1050.5026,-904.9005,-1062.855,-908.601,71.4895],
+	["Boutique d’objets",24.12475,-.92543,22.,-10.],
+	["Maison de l’est",39.1484,-21.86578,41.,-31.],
 ]
 # Inclinaisons du premier regard sur écran, en radians. En casque, le
 # port de tête appartient au visiteur.
@@ -118,9 +120,16 @@ const INCLINAISONS := {
 	74:-.084,75:-.091,76:.036,77:-.049,
 	78:.157,79:.157,80:.157,81:.157,
 }
+# L'index de voyage ne change pas quand on ouvre un bâtiment existant.
+# Le second champ situe la visite. La provenance du motif vient de l'atlas.
+const PORTES = {
+	3:["auberge-h","Sous le porche · Salle et chambres"],
+	82:["objets-h","Guides à gauche en entrant"],
+	83:["maison-est","Métier à tisser près des fleurs"],
+}
 const REGIONS = [
 	["Ensemble",[DEPART,0,16,28,31,36,42,45,46]],
-	["Horunka",[0,1,2,3,4,5,6,7,8]],
+	["Horunka",[0,1,2,3,4,5,6,7,8,82,83]],
 	["Ouest",[9,10,11,12,77,13,14,15,16]],
 	["Cité",[18,19,20,21,22,23,24,25,26]],
 	["Dalhari",[27,17,33,28,29,30,31,32,34]],
@@ -336,7 +345,7 @@ func _poser() -> void:
 	var p := mobile.global_position
 	if paysage.praticable(p):
 		paysage.preparer_visite(p)
-		p.y = paysage.altitude(p,true)
+		p.y = paysage.logis.appui(p,paysage.altitude(p,true))
 		# G descend vers un appui. Sous la dalle, le sol en plan peut être
 		# des centaines de mètres au-dessus de la caméra libre.
 		p.y = _assise(p)

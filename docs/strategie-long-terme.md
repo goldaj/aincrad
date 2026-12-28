@@ -4,7 +4,7 @@
 
 **Construire d’abord un monde dans lequel on a envie de se promener.** Le rendre ensuite habitable, y développer une aventure solo et garder la possibilité de le partager. L’exploration libre restera disponible même si les étapes suivantes aboutissent.
 
-**Périmètre actuel.** La promenade solo en extérieur reste prioritaire. Les [cinq phases du premier plateau](atelier/feuille-de-route-001.md#les-cinq-phases) organisent la production de ce décor. Les dix étapes ci-dessous concernent le projet entier. Elles décrivent une direction, sans lancer de développement. Les expériences proposées pour les intérieurs, les personnages, les combats et le réseau restent futures.
+**Périmètre actuel.** La promenade solo en extérieur reste prioritaire. Les [cinq phases du premier plateau](atelier/feuille-de-route-001.md#les-cinq-phases) organisent la production de ce décor. Les dix étapes ci-dessous concernent le projet entier. Elles décrivent une direction, sans lancer de développement. Le [premier essai de trois intérieurs à Horunka](horunka/interieurs.md) a été livré. La poursuite porte sur les autres bâtiments de ce village. Les personnages, les combats et le réseau restent futurs.
 
 [À anticiper maintenant](#à-anticiper-dès-maintenant) · [Dix étapes](#les-dix-étapes) · [Du premier au deuxième plateau](#du-premier-au-deuxième-plateau) · [Modes de visite](#les-modes-de-visite) · [Industrialisation](#industrialiser-sans-uniformiser) · [Décisions et essais](#décider-avec-gold-rd)
 
@@ -109,7 +109,7 @@ Un monde persistant en ligne demanderait une décision supplémentaire sur l’h
 | Ordre | Cas utile | Ce qu’il faut établir avant de généraliser |
 |---|---|---|
 | 1 | Revoir la promenade extérieure du 001 avec le joueur. | Comparer les mêmes poses à hauteur d’œil, reprendre les défauts de contact et de transition, puis documenter séparément les [essais sur les autres matériels](plateau/revue.md#essais-qui-demandent-un-autre-matériel). |
-| 2 | Essayer une maison, une boutique et une auberge d’Horunka. | Aligner façade, pièce et escalier sans déplacer la rue. Un bâtiment étroit ou monumental éprouvera ensuite les limites de la méthode. |
+| 2 | [Première maison, boutique et auberge d’Horunka](horunka/interieurs.md) testées. Poursuivre les intérieurs du village. | Aligner façade, pièce et escalier sans déplacer la rue. Un bâtiment étroit ou monumental éprouvera ensuite les limites de la méthode. |
 | 3 | Ouvrir la grotte d’Horunka puis les ruines de Medai. | Relier pour chaque site les deux seuils déjà approchables séparément. Éprouver obscurité, orientation, retour à la lumière et nouvel itinéraire extérieur. |
 | 4 | Construire un niveau témoin du labyrinthe avec ses raccords. | Tester une salle, une volée, un palier et les hauteurs libres. Les [23 plans V2](cartes/001-v2/donnees/README.md#galeries-et-tour) comprennent **20 niveaux d’une seule tour du 001**, la grotte, les ruines et le passage sous la Cité. Ce sont des études de conception. |
 | 5 | Préparer le [plateau 002](../etages/002.md) autour de l’arrivée et d’Urbus, puis étendre ses extérieurs. | Établir son repère, ses dimensions et ses propres milieux. Distinguer colimaçon du 001, seuil à mi-falaise du 002 et descente extérieure. Les [48 marches en traduction](divergences.md#d160) laissent la portée du décompte et le dénivelé ouverts. |
