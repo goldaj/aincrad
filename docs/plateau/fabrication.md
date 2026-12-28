@@ -2,6 +2,8 @@
 
 [Promenade](README.md) · [Implantations et coupes](terrain.md) · [Bâti](bati.md) · [Flore](flore.md) · [Fabrication d’Horunka](../horunka/fabrication.md)
 
+Pour la grotte, les ruines et le niveau témoin de la tour, voir les [plans, les sources Blender et les commandes de la 0.5.0](passages.md#fabrication-et-lumière).
+
 ## Choisir le point de départ
 
 Pour visiter le plateau depuis les sources, importer `jeu/project.godot` avec Godot 4.8 standard, puis lancer la scène principale. Les maillages, placements, sols, polices, textures et sons sont inclus. Un export Windows demande les modèles d’export de même version. La visite utilise le répertoire utilisateur d’Horunka. Les [contrôles](essais.md) écrivent dans un répertoire séparé.

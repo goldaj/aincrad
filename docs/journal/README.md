@@ -532,6 +532,9 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — A testé les bâtiments, apprécie le résultat et signale que certains détails graphiques intérieurs peuvent encore être améliorés. Demande de continuer sur tous les bâtiments d’Horunka.
 - **Assistant** — Conserve le pilote et prépare l’ouverture des sept autres bâtiments avec la reprise des détails intérieurs.
 - **Assistant** — Livre les [dix bâtiments d’Horunka en 0.4.1](../horunka/interieurs.md). Reprend les trois premiers et ajoute sept aménagements originaux. Préserve le départ dans la Cité et le lanceur du village. Le plan Maisons montre les dix perrons et précise l’origine des motifs. La revue de direction a couvert les dix allers-retours sur PC. Une galerie locale de 65 vues permet de les retrouver sur le plan. La validation personnelle des sept nouvelles visites reste ouverte.
+- **Utilisateur** — Rappelle le pilote de quelques bâtiments, demande de suivre le plan vers les grottes et les donjons et de conserver environ 3 % du quota.
+- **Assistant** — Reprend les étapes 3 et 4 de la [stratégie](../strategie-long-terme.md). Les deux traversées du premier plateau précèdent le niveau témoin de sa tour. Conserve les dix visites déjà livrées.
+- **Assistant** — Livre les [passages 0.5.0](../plateau/passages.md). La grotte d’Horunka et les ruines de Medai relient chacune deux accès. Le premier niveau du labyrinthe se visite jusqu’au palier. Ajoute les plans, la lanterne et un départ facultatif près de la grotte. Les références du récit et de l’épisode 2 sont distinguées des aménagements imaginés. Après revue de direction de la version Windows, conserve la galerie locale de 42 vues pour le joueur. La 3D du plateau 002 reste à préparer.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 

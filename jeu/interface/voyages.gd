@@ -203,6 +203,8 @@ func _draw() -> void:
 			var a:=b+Vector2(-20.-v if gauche else 20.,5.)
 			_texte(a,titre,SEL,14)
 		var actuel:bool=id==selection
+		if preload("res://plateau/passages.gd").SEUILS.has(id):
+			draw_circle(b,18.3,OR,false,1.42,true)
 		var couleur:=MENTHE if actuel else OR
 		draw_circle(b,16. if actuel else 13.6,ENCRE,true,-1.,true)
 		draw_circle(b,14.4 if actuel else 12.5,couleur,actuel,-1. if actuel else 1.15,true)

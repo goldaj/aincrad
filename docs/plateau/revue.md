@@ -99,6 +99,8 @@ Pour une reprise, consulter les [façades et objets](bati.md#de-la-galerie-aux-r
 
 ## Contrôle de reconnaissance des lieux emblématiques
 
+**Application du 28 décembre 2026.** La [revue des cinq accès en 0.5.0](passages.md#reconnaissance-et-raccords) traite les vues de la tour dans AJ02, la chambre d’Horunka décrite en traduction et le tracé proposé à Medai. Elle consigne les positions, les différences de portée des sources et les [résultats du contrôle en jeu](passages.md#revue-de-direction-sur-pc).
+
 **À appliquer dès les travaux sur un point d’intérêt et lors du [relevé important](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt).** Ce contrôle ne modifie pas rétroactivement la validation PC. Pour chaque lieu concerné, joindre le résultat à sa fiche.
 
 - [ ] Au début de chaque intervention, identifier les points d’intérêt affectés, y compris les abords et les vues depuis la rue. Inclure leur traitement et leur contrôle cartographique dans le même lot. Préciser ce qui est connu uniquement par le texte ou proposé par le projet. Ne pas attribuer une image à un lieu si son identification reste incertaine.

@@ -39,6 +39,13 @@ var du_jeu: Node3D
 var suivant: Control
 var carte: Control
 var promenades:=false
+const Seuils=preload("res://plateau/passages.gd")
+const SITES=["Grotte","Medai","Tour"]
+const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe   ·   Niveau 1"]
+var passages:Node3D
+var souterrain:=""
+var montrer_trace:=true
+var bouton_passages:Button
 var pistes: Array[RefCounted]=[]
 var famille:=1
 var choix:=0
@@ -169,6 +176,8 @@ func carte_en_jeu(echelle: bool, manette: bool) -> void:
 		mini=MiniCarte.new()
 		hud.add_child(mini)
 		mini.initialiser(du_jeu.plateau,gras)
+		mini.passages=passages
+		mini.afficher_trace=montrer_trace
 	mini.manette=manette
 	if echelle:
 		mini.changer()
@@ -223,7 +232,7 @@ func _accueil() -> void:
 	var descriptions := [
 		["Reprendre" if pause else "Partir de la Cité", "jouer", "Entrée"],
 		["Marche" if pause and hud.mode_libre else "Caméra libre", "libre", "F"],
-		["Carte du plateau","plan","M"],
+		["Plan du passage" if passages and passages.actif() else "Carte du plateau","plan","M"],
 		["Réglages","options",""],
 		["Lancer en VR","vr","OpenXR"],
 		["Quitter","quitter",""]]
@@ -424,7 +433,7 @@ func _deplacement() -> void:
 	_bascule("Point central","repere")
 	_bascule("Boussole","boussole")
 	_curseur("Volume","son",0,1,.01,"%d %%",100.)
-	_aide("Tab affiche ou masque la mini-carte. V change son échelle. M ouvre la carte de voyage. ZQSD ou WASD pour marcher, Maj pour courir, Espace pour sauter. En vol, Espace ou E pour monter, Ctrl ou A sur AZERTY pour descendre. Molette pour la vitesse. G te pose sur un sol libre. F revient au départ du vol.",349.)
+	_aide("Tab affiche ou masque la mini-carte. V change son échelle. M ouvre la carte. Dans Passages, E franchit le seuil à pied et L commande la lanterne. ZQSD ou WASD pour marcher, Maj pour courir, Espace pour sauter. En vol, Espace ou Ctrl pour la hauteur, molette pour la vitesse, G pour se poser.",349.)
 
 func _casque() -> void:
 	var y := _nom("Profil au lancement VR")
@@ -450,6 +459,7 @@ func _diagnostic() -> void:
 	_bouton(contenu,"Ouvrir les captures",Rect2(312,325,286,52),func():action.emit("captures"),false,true)
 
 func region_plan(i: int) -> void:
+	souterrain=""
 	region=posmod(i,Marche.REGIONS.size())
 	ouvrir("plan")
 
@@ -468,15 +478,20 @@ func _accentuer(id: int) -> void:
 			return
 		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
 		origine_plan.text=provenance+"   ·   "+(Marche.titre(id) if region==0 else Marche.POINTS[id][0])
-		if Marche.PORTES.has(id):
+		if Seuils.SEUILS.has(id):
+			origine_plan.text=provenance+"    ·    E   Entrer au seuil\n"+Seuils.SEUILS[id][2]
+		elif Marche.PORTES.has(id):
 			origine_plan.text=provenance+" · Intérieur imaginé\n"+Marche.PORTES[id][1]
 
 func basculer_plan() -> void:
+	souterrain=""
 	promenades=not promenades
 	ouvrir("plan")
 
 func onglet_carte(sens: int) -> void:
-	if promenades:
+	if not souterrain.is_empty():
+		choisir_passage(SITES[posmod(SITES.find(souterrain)+sens,SITES.size())])
+	elif promenades:
 		serie(posmod(famille+sens,Guide.GROUPES.size()))
 	else:
 		region_plan(region+sens)
@@ -573,12 +588,17 @@ func _promenades() -> void:
 
 func _plan() -> void:
 	reperes.clear()
+	if not souterrain.is_empty():
+		_plan_passage()
+		return
 	if promenades:
 		_promenades()
 		return
+	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
+	bouton_passages.tooltip_text="Grottes, ruines et tour du labyrinthe"
 	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
 	marches.tooltip_text="I    Choisir un parcours à pied"
-	_label(panneau,"Carte du premier plateau",36,13,640,61,44,BLANC,titre)
+	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
 	var pas:=1006./Marche.REGIONS.size()
 	for i in Marche.REGIONS.size():
 		var rect:=Rect2(39+roundf(i*pas),83,floorf(pas)-6.,39)
@@ -611,8 +631,11 @@ func _plan() -> void:
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		var appui:Array=du_jeu.plateau.reseau.appuis[id]
 		b.tooltip_text="%s\nPosition et décor interprétés par le projet"%appui[1]
-		if Marche.PORTES.has(id):
-			b.tooltip_text+="\nPorte automatique · "+Marche.PORTES[id][1]
+		if Marche.PORTES.has(id) or Seuils.SEUILS.has(id):
+			if Seuils.SEUILS.has(id):
+				b.tooltip_text+="\nE   Entrer au seuil · "+Seuils.SEUILS[id][2]
+			else:
+				b.tooltip_text+="\nPorte automatique · "+Marche.PORTES[id][1]
 			var signal_visite:=ColorRect.new()
 			signal_visite.color=OR
 			signal_visite.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -638,3 +661,73 @@ func _plan() -> void:
 	_label(panneau,aide,39,666,670,34,15,CLAIR)
 	_label(panneau,"Positions et décors interprétés",715,666,328,34,14,CLAIR)
 	_accentuer(ids[0])
+
+func choisir_passage(id:String) -> void:
+	promenades=false
+	souterrain=id
+	ouvrir("plan")
+
+func _tracer_passage() -> void:
+	montrer_trace=not montrer_trace
+	if mini: mini.afficher_trace=montrer_trace
+	ouvrir("plan")
+
+func _voir_etape(i:int,t:Array) -> void:
+	carte.accent=i
+	carte.queue_redraw()
+	legende.text=t[3]
+
+func _plan_passage() -> void:
+	var dedans:bool=passages and passages.site==souterrain
+	var d:Dictionary=passages.plan if dedans else du_jeu._json("passages").lieux[souterrain]
+	var indice:=SITES.find(souterrain)
+	_label(panneau,"Passages du premier plateau",36,13,469,61,36,BLANC,titre)
+	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
+	_bouton(panneau,"Plateau",Rect2(708,28,144,42),func():region_plan(0),false,true)
+	for j in SITES.size():
+		var tab:=_onglet_plan(TITRES[j],Rect2(39+336*j,83,328,40),func():choisir_passage(SITES[j]),j==indice,16)
+		if j==indice: commande=tab
+	carte=preload("res://interface/plan_passage.gd").new()
+	carte.position=Vector2(39,142)
+	carte.size=Vector2(581,509)
+	carte.trace=montrer_trace
+	panneau.add_child(carte)
+	carte.initialiser(d,gras)
+	if dedans:
+		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2)
+	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
+	detail+=["64 marches","4 volées","Palier à 4,6 m"][indice]
+	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
+	var ys:=177.
+	for i in d.stations.size():
+		var t:Array=d.stations[i]
+		var nom:String=t[0]
+		if souterrain=="Tour" and i==2: nom="Escalier et palier"
+		var b:=_bouton(panneau,"  %d     %s"%[i+1,nom],Rect2(644,ys+i*34,395,31),
+				func():_voir_etape(i,t),false,true)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size",15)
+		b.mouse_entered.connect(func():_voir_etape(i,t))
+		b.focus_entered.connect(func():_voir_etape(i,t))
+	legende=_label(panneau,"",645,ys+d.stations.size()*34,391,79,15,CLAIR)
+	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if souterrain=="Tour":
+		_label(panneau,"Seul le premier niveau de la tour est ouvert.\nLe palier ramène à la salle de repos par le même escalier.",645,386,384,100,16,OR)
+	_label(panneau,"Voyager vers un accès extérieur",645,524,391,34,16,OR,gras)
+	for j in d.reperes.size():
+		var id:=int(d.reperes[j])
+		var b:=_bouton(panneau,"  "+Seuils.SEUILS[id][3],Rect2(644,562+j*47,395,41),func():point.emit(id),false,true)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		reperes[id]=b
+	var depart:=0
+	if dedans:
+		var proche:=INF
+		for i in d.stations.size():
+			var t:Array=d.stations[i]
+			var distance:float=carte.ici.distance_to(Vector2(t[1],t[2]))
+			if distance<proche:
+				proche=distance
+				depart=i
+	_voir_etape(depart,d.stations[depart])
+	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
+	_label(panneau,["Récit annexe","Récit annexe","Romans et animé"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

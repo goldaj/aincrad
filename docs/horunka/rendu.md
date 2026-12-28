@@ -2,6 +2,8 @@
 
 [Guide du jeu](README.md) · [Sources du décor et textures](fabrication.md) · [Essais](essais.md)
 
+La [lumière des passages en 0.5.0](../plateau/passages.md#fabrication-et-lumière) prolonge le travail sur les décors du plateau. Les réglages de la pénombre, les tutoriels consultés et les vues du jour au fond de la grotte y sont réunis.
+
 ## Décision de décembre 2026
 
 La version 0.2.0 sert à juger les extérieurs en marchant, à taille humaine. La géographie vient du [plan commun](../cartes/001-v2/fabrication/quartiers/horunka.json). La hiérarchie des romans japonais et des supports reste celle de l'[atlas](../../AGENTS.md). Les vues du premier SAO fournies au projet servent d'étalon pour le dessin, les valeurs, le ciel et la végétation. La prairie de l'épisode 1 vers 03 min 19 s, sa lumière déclinante vers 06 min 01 s et le bassin de Tolbana de l'épisode 2 vers 00 min 16 s servent de comparaisons visuelles. Tolbana reste un autre lieu. Se reporter au [nuancier](../visuel/nuancier.md) pour le contexte.

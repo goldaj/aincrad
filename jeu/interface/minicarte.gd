@@ -3,6 +3,7 @@ extends Control
 ## regard. L’échelle du plateau fixe le centre sur l’axe du château.
 const Voyages=preload("res://interface/voyages.gd")
 const Marche=preload("res://marche.gd")
+const Seuils=preload("res://plateau/passages.gd")
 const Fond=preload("res://interface/fond_carte.gd")
 const ENCRE=Color("0a2731")
 const OR=Voyages.OR
@@ -13,6 +14,11 @@ const PORTEES:=[310.,1752.,10920.]
 const MESURES:=[50.,250.,2000.]
 var police: Font
 var fond:=Fond.new()
+var galerie:=preload("res://interface/plan_passage.gd").new()
+var fenetre:=Control.new()
+var passages:Node3D
+var afficher_trace:=true
+var site:=""
 var bord:=StyleBoxFlat.new()
 var ouverte:=false
 var manette:=false
@@ -42,6 +48,12 @@ func initialiser(plateau: Node3D, texte: Font) -> void:
 	fond.show_behind_parent=true
 	add_child(fond)
 	fond.initialiser(plateau)
+	fenetre.clip_contents=true
+	fenetre.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	fenetre.show_behind_parent=true
+	add_child(fenetre)
+	fenetre.add_child(galerie)
+	fenetre.hide()
 	_echelle()
 
 func _echelle() -> void:
@@ -60,6 +72,9 @@ func _echelle() -> void:
 		# le point d’arrivée du voyage est caché sous la flèche du joueur.
 		if Marche.PORTES.has(id) and niveau==0:
 			point=Vector2(q[3],q[4])
+		if niveau==0 and Seuils.SEUILS.has(id):
+			point=Seuils.SEUILS[id][4]
+			titre=Seuils.SEUILS[id][3]
 		if id==Marche.DEPART and niveau==0:
 			point=Vector2(q[3],q[4])
 			titre="Horloge"
@@ -74,6 +89,30 @@ func changer() -> void:
 
 func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 	var position_xz:=Vector2(p.x,p.z)
+	var lieu:String=passages.site if passages else ""
+	if site!=lieu:
+		site=lieu
+		fond.visible=site.is_empty()
+		fenetre.visible=not site.is_empty()
+		if not site.is_empty():
+			galerie.size=size
+			galerie.initialiser(passages.plan,police,true)
+		else:
+			_echelle()
+			galerie.plan={}
+		ici=Vector2.INF
+	if not site.is_empty():
+		if ici==position_xz and cap==direction and galerie.trace==afficher_trace: return
+		ici=position_xz
+		cap=direction
+		fenetre.size=size
+		galerie.size=size
+		galerie.trace=afficher_trace
+		galerie.suivre(ici,cap,niveau)
+		pas=galerie.pas
+		centre=galerie.centre+Vector2(galerie.plan.centre[0],galerie.plan.centre[2])
+		queue_redraw()
+		return
 	if ici==position_xz and cap==direction and fond.voies.sentier==guide: return
 	ici=position_xz
 	cap=direction
@@ -88,12 +127,12 @@ func _draw() -> void:
 	if not ici.is_finite(): return
 	draw_style_box(bord,Rect2(-6,-6,size.x+12.,size.y+44.))
 	draw_rect(Rect2(Vector2.ZERO,size),Color(OR,.72),false,1.3,true)
-	if niveau==2:
+	if niveau==2 and site.is_empty():
 		draw_arc(size*.5,Voyages.RAYON/pas+2.,0.,TAU,160,OR,1.3,true)
 	var zone:=Rect2(Vector2.ZERO,size).grow(-12.)
 	var fleche:=localiser(ici).clamp(zone.position,zone.end)
-	_reperes(fleche,zone)
-	var guide:RefCounted=fond.voies.sentier
+	if site.is_empty(): _reperes(fleche,zone)
+	var guide:RefCounted=fond.voies.sentier if site.is_empty() else null
 	if guide:
 		var but:=localiser(guide.points[-1])
 		if zone.has_point(but) and but.distance_to(fleche)>24.:
@@ -124,7 +163,7 @@ func _reperes(fleche: Vector2, zone: Rect2) -> void:
 		var point:=localiser(reperes[i])
 		if not zone.has_point(point): continue
 		var distance:=point.distance_to(fleche)
-		if niveau==0 and Marche.PORTES.has(i) and distance>11.:
+		if niveau==0 and (Marche.PORTES.has(i) or Seuils.SEUILS.has(i)) and distance>11.:
 			draw_circle(point,5.,ENCRE,true,-1.,true)
 			draw_circle(point,4.,OR,false,1.,true)
 			draw_circle(point,1.7,OR,true,-1.,true)
@@ -134,7 +173,7 @@ func _reperes(fleche: Vector2, zone: Rect2) -> void:
 			if r.has_point(point):
 				proche=true
 				break
-		if not proche and distance>=19.:
+		if not proche and distance>=19. and (niveau!=0 or not Seuils.SEUILS.has(i)):
 			draw_circle(point,4.7,ENCRE,true,-1.,true)
 			draw_circle(point,2.9,OR,true,-1.,true)
 		elif niveau!=2: continue
@@ -163,8 +202,8 @@ func _legende() -> void:
 	var touche:="R3" if manette else "V"
 	draw_rect(Rect2(7,y-10,23,20),Color(OR,.18))
 	draw_string(police,Vector2(7,y+5),touche,HORIZONTAL_ALIGNMENT_CENTER,23,13,OR)
-	draw_string(police,Vector2(39,y+5),NOMS[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
-	var m:float=MESURES[niveau]
+	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else ["Galerie","Détour","Plan entier"][niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
+	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
 	var t:="2 km" if m>=1000. else "%d m"%m
 	var fin:=size.x-16.-police.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var debut:=fin-m/pas

@@ -5,6 +5,7 @@ signal fait(nom: String, infos: Dictionary)
 signal conseil(message: String)
 
 const Portees = preload("res://rendu/portees.gd")
+const INTERIEUR=preload("res://plateau/passages.gd").COUCHE
 const YEUX = 1.67
 const HAUTEUR = 1.79
 const RAYON = .31
@@ -159,6 +160,7 @@ const REGIONS = [
 var camera := Camera3D.new()
 var mobile := Camera3D.new()
 var paysage: Node3D
+var passages:Node3D
 var capsules := CapsuleShape3D.new()
 var perrons := PhysicsShapeQueryParameters3D.new()
 var libre := false
@@ -251,10 +253,12 @@ func _assise(p: Vector3) -> float:
 			return maxf(p.y,contact.position.y)
 	return p.y
 
-func placer(p: Vector3, direction: float, inclinaison: float) -> void:
-	p.y = paysage.altitude(p)
-	paysage.preparer_visite(p)
-	p.y = _assise(p)+.041
+func placer(p: Vector3, direction: float, inclinaison: float, interieur:=false) -> void:
+	if not interieur:
+		if passages: passages.liberer()
+		p.y = paysage.altitude(p)
+		paysage.preparer_visite(p)
+		p.y = _assise(p)+.041
 	position = p
 	pos_sure = p
 	_recaler_vue()
@@ -345,7 +349,11 @@ func ecran(dt: float, entree_forcee: Variant=null) -> void:
 	if libre:
 		var vitesse := vitesse_libre*(3.25 if course else 1.0)
 		var dd := mobile.global_basis*dir + Vector3.UP*axe_y
-		mobile.global_position += dd.limit_length(1.0)*vitesse*dt
+		var essai:=dd.limit_length(1.0)*vitesse*dt
+		if collision_mask==INTERIEUR:
+			mobile.global_position=passages.deplacement(mobile.global_position,essai)
+		else:
+			mobile.global_position+=essai
 		var plan:=Portees.plan_lointain(mobile.global_position,paysage.plateau.CENTRE,paysage.plateau.RAYON)
 		if absf(mobile.far-plan)>.01: mobile.far=plan
 		if attente_pose:
@@ -358,6 +366,18 @@ func ecran(dt: float, entree_forcee: Variant=null) -> void:
 
 func _poser() -> void:
 	var p := mobile.global_position
+	if collision_mask==INTERIEUR:
+		var cible:Vector3=passages.appui(p)
+		if cible.is_finite() and accessible(cible):
+			camera.rotation=Vector3(tangage,cap,0.)
+			basculer()
+			position=cible
+			pos_sure=cible
+			_recaler_vue()
+			fait.emit("pose",{"p":coordonnees(position)})
+		else:
+			conseil.emit("Sol indisponible    ·    Vise un emplacement dégagé dans la galerie")
+		return
 	if paysage.praticable(p):
 		paysage.preparer_visite(p)
 		p.y = paysage.logis.appui(p,paysage.altitude(p,true))
@@ -378,12 +398,12 @@ func _poser() -> void:
 	conseil.emit("Sol indisponible    ·    Vise un espace dégagé sur le plateau")
 
 func accessible(p: Vector3, inclure_marches := true) -> bool:
-	if not paysage.praticable(p) or paysage.plateau.hauts.bord_franchi(p):
+	if collision_mask!=INTERIEUR and (not paysage.praticable(p) or paysage.plateau.hauts.bord_franchi(p)):
 		return false
 	var param := PhysicsShapeQueryParameters3D.new()
 	param.shape = capsules
 	param.transform = Transform3D(Basis.IDENTITY,p+Vector3.UP*(capsules.height*.5+.019))
-	param.collision_mask = 6 if inclure_marches else 2
+	param.collision_mask = INTERIEUR if collision_mask==INTERIEUR else (6 if inclure_marches else 2)
 	return get_world_3d().direct_space_state.intersect_shape(param,1).is_empty()
 
 func _franchir(plan: Vector3) -> void:
@@ -450,11 +470,12 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		velocity.y = maxf(velocity.y-GRAVITE*dt,-25.)
 	else:
 		velocity.y = -.13
-		_franchir(horizontale*dt)
+		if collision_mask!=INTERIEUR: _franchir(horizontale*dt)
 	var verticale:=velocity.y
 	move_and_slide()
 	# Le centre du disque est décalé par rapport à la place du village.
-	if not paysage.praticable(position):
+	var interieur:=collision_mask==INTERIEUR
+	if not interieur and not paysage.praticable(position):
 		var lateral:Vector3=paysage.plateau.longer(p,position)
 		position = p
 		velocity = lateral/dt+Vector3.UP*verticale
@@ -472,8 +493,8 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 			fait.emit("limite",{"p":coordonnees(position)})
 			arrivee=true
 	elif arrivee and p.distance_squared_to(position)>.00001: arrivee=false
-	paysage.plateau.mobiliser(position)
-	if position.y < paysage.altitude(position,true)-1.0:
+	if not interieur: paysage.plateau.mobiliser(position)
+	if position.y < (pos_sure.y-1.42 if interieur else paysage.altitude(position,true)-1.0):
 		position = pos_sure
 		_recaler_vue()
 		velocity = Vector3.ZERO
@@ -489,7 +510,7 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		distance += v
 		pos_sure = position + Vector3.UP*.021
 		if metre > (.936 if vitesse > VITESSE else .765):
-			pas.emit(position,paysage.semelle(position),vitesse>VITESSE)
+			pas.emit(position,passages.sol(position) if interieur else paysage.semelle(position),vitesse>VITESSE)
 			metre = 0.
 	if not mode_vr:
 		hauteur_vue = lerpf(hauteur_vue,YEUX,1.-exp(-dt*13.0))

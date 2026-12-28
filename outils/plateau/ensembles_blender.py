@@ -15,7 +15,8 @@ from blender import materiau
 from maillage import NOMS, X, Z, LIMBE, melange
 
 REGISTRE = "Aincrad_ensembles_1"
-SCENES = {"LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
+SCENES = {"Passages": "passages",
+          "LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}
 
 

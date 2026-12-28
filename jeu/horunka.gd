@@ -12,6 +12,7 @@ const Anomalies = preload("res://anomalies.gd")
 
 var village := Paysage.new()
 var joueur := Marche.new()
+var passages := preload("res://plateau/passages.gd").new()
 var son := Ambiance.new()
 var interface := Menus.new()
 var journal := Diagnostic.new()
@@ -155,6 +156,11 @@ func _ready() -> void:
 	calque.add_child(interface)
 	interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	interface.initialiser(profil,village)
+	add_child(passages)
+	if not vr:
+		passages.installer(self)
+		joueur.passages=passages
+		interface.passages=passages
 	interface.action.connect(_action)
 	interface.ajuster.connect(_modifier)
 	interface.point.connect(_repere)
@@ -249,6 +255,7 @@ func _menu(page: String) -> void:
 	interface.angle_carte = joueur.mobile.rotation.y if joueur.libre else joueur.cap
 	if page=="plan":
 		interface.region=0
+		interface.souterrain=passages.site
 		interface.promenades=interface.hud.guide!=null
 		if interface.promenades:
 			interface.famille=interface.hud.guide.groupe
@@ -277,6 +284,7 @@ func _jouer() -> void:
 	if not demarre:
 		interface.hud.lieu(Marche.titre(premier_lieu))
 		interface.hud.avis("ZQSD   marcher    •    Maj   courir    •    F   caméra    •    Tab   mini-carte    •    M   carte    •    Échap   menu",6.)
+		if passages.SEUILS.has(premier_lieu): _approche(premier_lieu)
 	demarre = true
 	Engine.max_fps = 30 if test else int(profil.donnees.limite)
 	journal.ecrire("reprise",_etat())
@@ -332,6 +340,15 @@ func _repere(index: int) -> void:
 	_jouer()
 	dernier_lieu = Marche.titre(index)
 	interface.hud.lieu(dernier_lieu)
+	if not vr and passages.SEUILS.has(index):
+		_approche(index)
+
+func _approche(index:int) -> void:
+	var porte:Vector2=passages.SEUILS[index][4]
+	var dir:=Vector2(joueur.position.x,joueur.position.z)-porte
+	joueur.cap=atan2(dir.x,dir.y)
+	joueur.camera.rotation.y=joueur.cap
+	interface.hud.avis("Avance vers le seuil    ·    E   Entrer    ·    M   Passages",5.2)
 
 func _sauver() -> Error:
 	if test: return OK
@@ -376,7 +393,9 @@ func _valider(rendu_vr: Dictionary = {}, conserver_rendu_pc := false) -> void:
 		if not vr:
 			journal.cible=30. if test else profil.cible()
 			if attente: Engine.max_fps=30
-	if scene: village.regler(profil.donnees)
+	if scene:
+		village.regler(profil.donnees)
+		passages.regler()
 	if not vr:
 		joueur.appliquer(profil.donnees)
 		interface._appliquer_hud()
@@ -405,6 +424,7 @@ func _modifier(cle: String, valeur: Variant) -> void:
 		return
 	if cle in ["horizon","detail","qualite","ombres","vegetation","soir","vent"]:
 		village.regler(profil.donnees)
+		passages.regler()
 	if cle in ["echelle","auto_echelle","qualite","aa","plein_ecran","vsync","limite"]:
 		profil.appliquer(get_viewport(),vr,test)
 		if not vr:
@@ -476,6 +496,12 @@ func _input(e: InputEvent) -> void:
 		if e.keycode==KEY_F and (not attente or interface.page=="accueil"):
 			_action("libre")
 			return
+		if not attente and e.keycode==KEY_L and passages.actif():
+			passages.basculer_lanterne()
+			return
+		if not attente and e.keycode==KEY_E and not joueur.libre:
+			passages.demander()
+			return
 		if not attente and e.keycode==KEY_R:
 			_repere(Marche.DEPART)
 			return
@@ -505,6 +531,12 @@ func _input(e: InputEvent) -> void:
 					_action("retour")
 			else: _menu("accueil")
 			get_viewport().set_input_as_handled()
+			return
+		if not attente and e.button_index==JOY_BUTTON_DPAD_UP and passages.actif():
+			passages.basculer_lanterne()
+			return
+		if not attente and e.button_index==JOY_BUTTON_B:
+			passages.demander()
 			return
 		if not attente and e.button_index==JOY_BUTTON_Y:
 			joueur.basculer()
@@ -558,16 +590,23 @@ func _adapter_resolution() -> void:
 
 func _physics_process(dt: float) -> void:
 	if termine or attente: return
-	village.logis.portes(joueur.position,dt)
+	if not vr and passages.transition(dt): return
+	if not passages.actif(): village.logis.portes(joueur.position,dt)
 	if vr:
 		immersion.physique(dt)
 	else:
 		joueur.ecran(dt,commande_test if test else null)
-	village.prairie.passage(joueur.global_position,joueur.velocity)
+	if not passages.actif(): village.prairie.passage(joueur.global_position,joueur.velocity)
 
 func _lieux() -> void:
 	var p := joueur.mobile.global_position if joueur.libre else joueur.position
 	var mini := 1.0
+	if passages.actif():
+		var chambre:=passages.lieu(p)
+		if chambre!=dernier_lieu:
+			dernier_lieu=chambre
+			if not chambre.is_empty() and interface.hud.depuis<=0.: interface.hud.lieu(chambre)
+		return
 	var nom:String=village.logis.nom(p)
 	if nom.is_empty(): nom=village.plateau.tables.nom(p)
 	if nom.is_empty() and p.y>=49.: nom=village.plateau.hauts.nom(p)
@@ -611,6 +650,7 @@ func _etat() -> Dictionary:
 		"plantes_proches":village.frondaison.semis,"rameaux_us":village.frondaison.dernier_cout_us}
 	if test or journal.trace:
 		etat["plateau"]=village.plateau.bilan()
+		if passages.actif(): etat["passage"]=passages.site
 		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:
 		etat["xr"] = immersion.etat()
@@ -635,7 +675,8 @@ func _process(dt: float) -> void:
 		var v := cam.global_position.distance_to(position_precedente)/maxf(.001,dt)
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
-		son.suivre(position_precedente,dt,not village.logis.nom(position_precedente).is_empty())
+		if passages.actif(): passages.suivre(position_precedente)
+		son.suivre(position_precedente,dt,passages.actif() or not village.logis.nom(position_precedente).is_empty())
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():

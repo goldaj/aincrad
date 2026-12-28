@@ -33,6 +33,10 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 		if not rendu and not jeu.vr: await _essai_fenetre()
 		_fin()
 		return
+	if "--passages" in args:
+		await preload("res://rendu/visite_passages.gd").new().verifier(self)
+		_fin()
+		return
 	if "--logis" in args:
 		await preload("res://rendu/visite_logis.gd").new().verifier(self)
 		_fin()
@@ -479,6 +483,12 @@ func _menus() -> void:
 	_ok(not jeu.attente and jeu.joueur.camera.current,"entree_marche")
 	await _photo("place")
 
+# La simulation tourne à 90 Hz sur écran. Mesurer la durée des déplacements
+# avant de vérifier leur résultat, y compris avec un rendu forcé à 60 i/s.
+func _duree_physique(secondes:float) -> void:
+	for i in ceili(Engine.physics_ticks_per_second*secondes):
+		await get_tree().physics_frame
+
 func _commandes() -> void:
 	var j: CharacterBody3D = jeu.joueur
 	var p := j.position
@@ -488,10 +498,10 @@ func _commandes() -> void:
 	await _images(7)
 	_ok(p.distance_to(j.position)>.23,"mouvement")
 	_touche(KEY_SPACE)
-	await _images(4)
+	await _duree_physique(.13)
 	_ok(j.position.y > p.y+.09,"saut")
-	await _images(23)
-	_ok(absf(j.position.y-2.1)<.05,"atterrissage")
+	await _duree_physique(.75)
+	_ok(j.is_on_floor() and absf(j.position.y-2.1)<.05,"atterrissage")
 	_touche(KEY_F)
 	_ok(j.libre and j.mobile.current,"camera_libre")
 	var sol := j.position
@@ -903,8 +913,8 @@ func _parcours() -> void:
 	# raccourci de visite peut désormais se trouver à plusieurs kilomètres.
 	j.repartir(0)
 	await _images(2)
-	# La capsule doit entrer entre les piliers et franchir les marches, même après
-	# une modification de la devanture. Les portes restent closes dans cette visite.
+	# Depuis la place, les battants doivent être fermés au repos et
+	# les marches accessibles. Le parcours du restaurant les ouvre plus bas.
 	for b in jeu.village.donnees.batis:
 		var plan:Array=b.plan
 		var avant:=Vector3(-sin(plan[4]),0.,cos(plan[4]))*float(b.facade)
@@ -980,18 +990,33 @@ func _parcours() -> void:
 	_ok(ecart_voie<=.002 and creux>.028 and grille.pas<.32,"orniere_physique")
 	mesures["ecart_sol_m"] = erreur
 	_ok(erreur<=.002,"relief_physique")
-	j.position = Vector3(-.69,2.14,-1.)
-	j.velocity = Vector3.ZERO
-	jeu.commande_test = Vector3.FORWARD
-	j.cap = 0.
-	await _images(83)
-	jeu.commande_test = Vector3.ZERO
-	_ok(j.position.y>2.495 and j.position.z>-7.61 and j.position.z<-7.32,"marches_et_porte")
+	# L'ancien témoin s'arrêtait devant la coque close de la 0.3.5.
+	# Mesurer le franchissement dans le repère du restaurant, indépendamment du rendu.
+	var resto:Dictionary=jeu.village.logis.fiches.restaurant
+	var entree_resto:Transform3D=resto.pose
+	var local_resto:=entree_resto.affine_inverse()
+	var seuil:float=resto.murs[1]
+	var axe_resto:=entree_resto.basis.z
+	j.placer(entree_resto*Vector3(0.,0.,seuil+6.78),atan2(axe_resto.x,axe_resto.z),0.)
+	for i in 9: await get_tree().physics_frame
+	var chocs_avant:int=j.nbr_collisions
+	jeu.commande_test=Vector3.FORWARD
+	for i in 4*Engine.physics_ticks_per_second:
+		await get_tree().physics_frame
+		if (local_resto*j.position).z<seuil-1.42: break
+	jeu.commande_test=Vector3.ZERO
+	for i in 12: await get_tree().physics_frame
+	var pied_resto:Vector3=local_resto*j.position
+	var ouverture:float=jeu.village.logis.actifs.restaurant.ouverture
+	mesures["restaurant"]={"pied":j.coordonnees(pied_resto),"ouverture":ouverture}
+	_ok(absf(pied_resto.y-.45)<.055 and pied_resto.z<seuil-1.3 and ouverture>.99 and j.is_on_floor()
+			and j.nbr_collisions==chocs_avant and jeu.village.logis.nom(j.position)==resto.pieces[0]
+			and jeu.village.semelle(j.position)=="bois","marches_et_porte")
 	j.repartir(0)
 	j.position = Vector3(-8.,2.14,13.)
 	j.cap = 0.
 	jeu.commande_test = Vector3.FORWARD
-	await _images(49)
+	await _duree_physique(1.6)
 	jeu.commande_test = Vector3.ZERO
 	_ok(j.position.z>=10.10 and j.position.z<10.35,"blocage_bassin")
 	j.position=Vector3(-49.,0.,75.)
@@ -1018,7 +1043,7 @@ func _parcours() -> void:
 	j.position = Vector3(0.,jeu.village.altitude(Vector3(0,0,299))+.041,299.)
 	j.velocity = Vector3.ZERO
 	jeu.commande_test = Vector3.BACK
-	await _images(21)
+	await _duree_physique(.7)
 	jeu.commande_test = Vector3.ZERO
 	_ok(j.position.z>300.1 and j.is_on_floor(),"franchissement_300_m")
 	_touche(KEY_F)

@@ -19,6 +19,8 @@ var depuis := 0.0
 var mode_libre := false
 var distance := 0.0
 var erreur := ""
+var passage:=""
+var voile:=.0
 const OR = Color("ffda8b")
 const EAU = Color("8af3d4")
 const ENCRE = Color("07212dee")
@@ -64,6 +66,12 @@ func _draw() -> void:
 			var h := 122. if boussole else 96.
 			_centre(nom,dico,h,44,Color(1,.992,.905,a))
 			draw_line(Vector2(size.x*.5-n*.37,h+14),Vector2(size.x*.5+n*.37,h+14),Color(OR,a),1.,true)
+		if not passage.is_empty() and not mode_libre:
+			var r:=fonte.get_string_size(passage,HORIZONTAL_ALIGNMENT_CENTER,-1,18).x+51.
+			var y:=size.y-154. if temps>0. else size.y-94.
+			draw_rect(Rect2((size.x-r)*.5,y,r,46),Color(ENCRE,.9))
+			draw_line(Vector2((size.x-r)*.5,y),Vector2((size.x+r)*.5,y),OR,1.)
+			_centre(passage,fonte,y+29.,18,OR)
 		if temps>0.0:
 			var a := minf(1.0,temps*2.15)
 			var n := fonte.get_string_size(texte,HORIZONTAL_ALIGNMENT_CENTER,-1,17).x+46.
@@ -75,6 +83,8 @@ func _draw() -> void:
 		_graphique()
 	if not erreur.is_empty():
 		_centre(erreur,fonte,size.y-25,17,Color("ffba9a"))
+	if actif and voile>0.:
+		draw_rect(Rect2(Vector2.ZERO,size),Color(.014,.026,.041,smoothstep(.0,1.,voile)))
 
 func _traversee() -> void:
 	var msg:String=guide.indication()

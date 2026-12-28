@@ -20,6 +20,10 @@ var echantillon := Vector3.INF
 var prochaine := .0
 var cible := Vector3.INF
 var semelles: Array[AudioStreamPlayer3D] = []
+var galerie:=""
+var sources: Array[Vector3]=[]
+var reverberation:=AudioEffectReverb.new()
+const BUS_GALERIE:="Pas dans les galeries"
 var pas := {}
 var dernier := {}
 var numero := 0
@@ -56,6 +60,8 @@ func _process(_dt: float) -> void:
 
 func _exit_tree() -> void:
 	_fin_mixage()
+	var bus:=AudioServer.get_bus_index(BUS_GALERIE)
+	if bus>0: AudioServer.remove_bus(bus)
 
 func bilan() -> Dictionary:
 	return {"images":attentes,"moyenne_us":float(attente_us)/maxi(1,attentes),"pic_us":pic_us,
@@ -69,6 +75,13 @@ func _boucle(son: AudioStreamWAV) -> AudioStreamWAV:
 
 func installer(profil: Dictionary, sol_plateau: Node3D) -> void:
 	plateau = sol_plateau
+	# Seuls les bruits de pas empruntent cette voie, jamais la sortie du système.
+	var bus:=AudioServer.bus_count
+	AudioServer.add_bus()
+	AudioServer.set_bus_name(bus,BUS_GALERIE)
+	reverberation.damping=.613
+	reverberation.wet=.27
+	AudioServer.add_bus_effect(bus,reverberation)
 	alea.seed = 190154
 	for sol in ["terre","pierre","herbe","bois"]:
 		pas[sol] = []
@@ -274,12 +287,24 @@ func _ecouter(p: Vector3) -> void:
 			zone+=q*influence*influence
 	if poids>0.: cible=zone/poids
 
+func passage(nom:String, plan:Dictionary={}) -> void:
+	galerie=nom
+	sources.clear()
+	echantillon=Vector3.INF
+	if nom=="Grotte":
+		for q:Array in plan.bassins:
+			sources.append(Vector3(plan.centre[0]+q[0],q[1],plan.centre[2]+q[2]))
+	if not nom.is_empty():
+		reverberation.room_size=.831 if nom=="Medai" else (.713 if nom=="Grotte" else .564)
+	for s in semelles:
+		s.bus=&"Master" if nom.is_empty() else BUS_GALERIE
+
 var abri:=0.
 
 func suivre(p: Vector3, dt:float, interieur:=false) -> void:
 	if interieur or abri>0.:
 		abri=move_toward(abri,1. if interieur else 0.,dt*1.56)
-		vent.volume_db=-6.8-11.5*abri
+		vent.volume_db=-6.8-11.5*abri-(.0 if galerie.is_empty() else 9.38*abri)
 		fontaine.volume_db=-2.6-8.*abri
 	_moulin(p,dt)
 	prochaine-=dt
@@ -287,7 +312,13 @@ func suivre(p: Vector3, dt:float, interieur:=false) -> void:
 	if distance>49. or (prochaine<0. and distance>.171):
 		prochaine=.183
 		echantillon=p
-		_ecouter(p)
+		if galerie.is_empty():
+			_ecouter(p)
+		else:
+			cible=Vector3.INF
+			couvert=0.
+			for source in sources:
+				if source.distance_squared_to(p)<529.: cible=source
 	if not cible.is_finite():
 		rives.position=Vector3.DOWN*300.
 	elif rives.position.distance_squared_to(cible)>484.:

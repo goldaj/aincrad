@@ -2,6 +2,8 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+**Intérieurs sur PC.** Les [dix bâtiments 0.4.1](../horunka/interieurs.md#revue-de-direction-sur-pc) et [les cinq accès des passages 0.5.0](passages.md#revue-de-direction-sur-pc) ont leurs propres parcours. L’export 0.5.0 a également servi à reprendre les contrôles du village et du chargement des secteurs extérieurs.
+
 [Version Windows 0.3.5](#version-windows-035) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
 
 Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, commencer par les [résultats de la version 0.3.5](#version-windows-035), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
