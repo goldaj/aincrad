@@ -109,3 +109,12 @@ Les [notices officielles de Strea](https://fd.sao-game.jp/character/detail.php?c
 La [notice de l'extension III](https://fd.sao-game.jp/dlc/dlc_03.php) situe sa scène enneigée dans les mondes virtuels mélangés par Galaxia. Elle distingue une source thermale découverte dans un champ de neige, rendue accessible par un scénario additionnel après l'extension. Rien n'identifie une parcelle du château numéroté ni la liaison avec le secteur enneigé de Hollow Area. Comparer les décors à titre de référence artistique seulement ; pas de transplantation de la source thermale vers le 35ᵉ ou le 46ᵉ.
 
 GFDSTREA, GFDPHILIA, GFDDLC3 · Notices et synopsis japonais lus le 28 décembre 2026, images et jeu non examinés. La mention des autres mondes suffit au contrôle de périmètre, pas à une carte. Aucun point de connaissance, cote ni observation codée.
+
+
+## Deep Explorer — numérotation des tours et des récompenses
+
+Le [manuel officiel daté par son nom de fichier du 10 juin 2022](https://bandainamco-am.co.jp/am/vg/saoac/images/manual.pdf#page=10) précise les règles de la Trial Tower, dans l'espace Unknown de The Seed. Le franchissement d'un palier multiple de dix ouvre les dix niveaux suivants ; l'achèvement du niveau 70 débloque une tour EX, distincte. La transcription de l'interface montre un choix de niveaux EX, mais la page PDF n'a pas pu être rendue en image lors du contrôle. Le guide rapproche une espèce de boss d'un boss du premier SAO ; cette comparaison d'espèce ne place pas le lieu du combat sur le 1ᵉʳ plateau.
+
+Les catalogues officiels de cartes confirment l'usage des numéros comme origine de récompense : [Asuna](https://bandainamco-am.co.jp/am/vg/saoac/card/detail.php?character=%E3%82%A2%E3%82%B9%E3%83%8A) au niveau 35 et ailleurs, [Sinon](https://bandainamco-am.co.jp/am/vg/saoac/card/detail.php?character=%E3%82%B7%E3%83%8E%E3%83%B3) aux 82/88, [Argo](https://bandainamco-am.co.jp/am/vg/saoac/card/detail.php?character=%E3%82%A2%E3%83%AB%E3%82%B4) au niveau 2 de sections EX séparées (煉獄 et 金殿). Ne pas assimiler ces niveaux aux plateaux 35, 82, 88 ou 2 du château, ni les noms de cartes et de récompenses à des paysages. Ce sont des mentions d'interface de la version arcade, pas une géographie attestée.
+
+GDEMAN22, GDEASUNA, GDESINON, GDEARGO, textes japonais ciblés lus le 28 décembre 2026. Visuels non contrôlés, aucun nouveau plan, cote ou score du SAO initial.

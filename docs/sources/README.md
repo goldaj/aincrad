@@ -113,3 +113,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 51ᵉ et 70ᵉ :** FREAVER51 et FDESP70, [F116](../cartes/lecteurs.md#étage-051) et [F117](../cartes/lecteurs.md#étage-070), deux textes de lecteurs en anglais et signatures vérifiées. Habitat isolé, relation eau/cavité ; options sans adoption, 1 851 sources / 1 667 URL, 115 propositions sur 71 étages dont 36 à K=0. Aucun score ou plan modifié.
+
+
+**28 décembre, Deep Explorer :** GDEMAN22, GDEASUNA, GDESINON, GDEARGO, [manuel et notices de cartes](jeux-derives.md#deep-explorer--numérotation-des-tours-et-des-récompenses), séparation Trial Tower / EX et numéros de récompenses. Textes seulement, rendu PDF indisponible. 1 855 références / 1 671 URL ; aucun nouveau score ou plan.
