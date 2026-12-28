@@ -46,3 +46,14 @@ Le numéro japonais inscrit dans l’image prime. Un numéro prononcé peut dés
 Les 25 vidéos représentent ensemble environ 9 h 52 min 37 s. Un passage régulier à raison d’une image toutes les cinq secondes a produit 7 121 points de repérage. Les planches de consultation utilisent des intervalles variables. Les cartouches, cartes et changements de plan ont fait l’objet de vérifications supplémentaires à la seconde ou à une fraction de seconde près. Un contrôle détaillé de chaque image du flux vidéo reste hors de ce relevé. Chaque fichier contient une piste de sous-titres de type ASS. Une seule piste est étiquetée en anglais dans le conteneur. Dans les 24 autres, la langue se reconnaît dans le contenu. Les 7 504 entrées minutées indexées comprennent des effets de texte, des titres et des doublons d’affichage. Ce total ne correspond pas au nombre de phrases prononcées.
 
 Les textes et images d’origine restent dans les exemplaires consultés. L’atlas publie des observations, des repères temporels et des schémas interprétatifs.
+
+## Suivi de la nouvelle passe locale (depuis le 28 décembre 2026)
+
+| Épisode | Fenêtres et images effectivement revues | Suite de la revue |
+|---|---|---|
+| [AJ01](01.md#relecture-ciblée-de-la-cité-et-du-couchant--28-décembre-2026) | 00:00–10:00, 41 images espacées de 15 s ; 02:31–03:11, 21 images espacées de 2 s | Approfondir les autres décors du même épisode, puis 10:00–fin. |
+| [AJ02](02.md#deux-décors-de-production-à-rapprocher) | 5 images : 02:17, 03:20, 05:00, 17:55, 18:40 | Revue par fenêtres. |
+| [AJ08](08.md#décor-de-production-du-bord-deau) | 26 images, 07:01, 07:05–07:49 par pas de 2 s, 07:30 et 07:50 | Revue par fenêtres. |
+| [AJ11](11.md#vue-de-production-sans-le-montage-narratif) | 9 images, 00:35–01:00 à instants ciblés | Revue par fenêtres. |
+
+**102 images inspectées dans la nouvelle passe** en plus de l'ancien travail documenté (62 pour AJ01, 40 auparavant). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.

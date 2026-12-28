@@ -82,3 +82,7 @@ Ces formulations aident à reconnaître deux traditions et à prévenir une faus
 Le [fascicule 98](https://booklive.jp/product/index/title_id/20055902/vol_no/098) donne une chambre d’auberge dans la Cité, un lit et des murs. La couverture de T2 §1869 peut se trouver sur ce lit. Le [fascicule 101](https://booklive.jp/product/index/title_id/20055902/vol_no/101) rattache un autre souvenir à un coin de rue et à un hébergement en auberge. Voir aussi F2 p. 197, 199 et 215.
 
 Ces deux scènes ne permettent de compter ni les hôtels ni les lits de la ville. L’hébergement du deuxième souvenir ne se situe pas nécessairement dans le quartier de la petite église. Aucun trajet continu depuis la place n’est fourni. [D298](../divergences.md#d298).
+
+### Relecture visuelle complémentaire du début de la série
+
+[AJ01, contrôle du marché à 02:31–02:43 et de la venelle à 02:45–03:11](../visuel/01.md#relecture-ciblée-de-la-cité-et-du-couchant--28-décembre-2026) : opposition entre rue commerçante dégagée au centre et passage encaissé entre baies grillagées. L'arche, la tour coiffée et les toits visibles depuis le marché ne suffisent pas à localiser cette rue par rapport au centre ou à la porte de sortie. Garder ce rapprochement indépendant de la voie sud vers le marché citée par T2. Le seuil de mise en place des matériaux dans les plans du projet reste une décision de conception, pas une mesure de cette image.
