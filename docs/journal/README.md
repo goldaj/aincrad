@@ -584,3 +584,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 16 h 50 — [F103](../cartes/lecteurs.md#étage-069), billet japonais de jury11 : canal/poste de passage proposés au futur, non observés dans IF. [69](../../etages/069.md) obtient une première piste libre, hors notes. 101 propositions sur 61 étages, 26 à K=0 ; 1 819 sources / 1 635 URL. Aucun score, plan ou média modifié.
 
 - **Assistant**, 16 h 55 — Relit T1 §801–1000 (1 000/2 902), [roman](../sources/sao-1-2.md) et [74](../../etages/074.md) : rapprochement planche F1 p. 4/dialogue, départ du portail et proportions ponctuelles distinctes des cotes de place, végétation déjà connue. [Registre](../lectures.md) complété. Aucun changement de score, plan ou observation codée.
+
+- **Assistant**, 16 h 57 — S/G1 §481–600 relus (600 chacun), [Aria](../sources/aria.md) : ruisseau et roue à eau, divergence arrière/côté, logement occupe le niveau supérieur entier ; évacuation du bain et seuil en chêne à recouper. [Fiche 1](../../etages/001.md) et [registre](../lectures.md) complétés. Aucune orientation de ruisseau inventée, aucune nouvelle cote ni score.
