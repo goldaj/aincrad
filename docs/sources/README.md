@@ -68,3 +68,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, nouvelle option libre au 69ᵉ :** FJURY69, billet japonais de lecteur analysant IF, à distinguer d'une scène lue ou vue ; [F103](../cartes/lecteurs.md#étage-069) propose un canal futur. 1 819 identifiants / 1 635 URL distinctes, 101 propositions sur 61 étages (26 étages à K=0 avec piste). Aucun nouveau relevé du roman, score ou modification du jeu, classeur du 27 décembre inchangé.
 
 **28 décembre, IF 8 :** [BN702](integral-factor.md#8ᵉ--contrôle-direct-de-la-campagne-neige-et-glace) : annonce de Bandai et deux bandeaux de décor réellement examinés, même campagne que IF8V. Registre 1 820 identifiants / 1 636 URL distinctes. Aucun nouveau relevé du roman, score ou modification du jeu.
+
+**28 décembre, Minezation Aincradia :** FMCMINE, trois captures publiques de l'auteur (4, 5 et 6), notice du mod et version affichée 0.7.81, sans lancement ni téléchargement. [Dossier lecteurs](../cartes/lecteurs.md), 104 propositions sur 61 étages. 1 821 sources / 1 637 URL distinctes. Aucun score, plan ou média modifié.

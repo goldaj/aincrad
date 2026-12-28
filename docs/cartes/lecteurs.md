@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**101 propositions ou vérifications sur 61 étages.** Pour 26 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**104 propositions ou vérifications sur 61 étages.** Pour 26 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 20 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 23 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 37 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -355,6 +355,20 @@ De grands fûts et des ruines dominent des herbes blondes. Un hameau agricole es
 
 [Retour aux étages](#accès-par-étage)
 
+### F104 · Salle inondée
+
+**Variante** · sakushun_n · image du mod Minezation : Aincradia<br>
+[Notice et galerie publique](https://www.curseforge.com/minecraft/mc-mods/sao-aincrad-addon)
+
+Une image de l'arène de niveau montre des voies étroites surélevées au-dessus de l'eau et une plateforme centrale.
+
+**Usage proposé** — Comparer le contraste entre sol accessible et eau dans un espace de combat générique.<br>
+**Limite** — Arène du mod avec chronomètre ; ni orientation, ni relation avec les châteaux du roman, ni cote. Tous droits réservés ; aucun asset repris.
+
+**Contrôle** — [Fiche du roman](../../etages/004.md)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 005
 
 **[Fiche et passages de référence](../../etages/005.md)** · Karluin, les mines et le dédale · connaissance du SAO initial 80 %
@@ -385,6 +399,20 @@ Une eau claire, des paliers de rive sous de grands arbres et des vestiges noyés
 
 [Retour aux étages](#accès-par-étage)
 
+### F105 · Place marchande et arcades
+
+**Variante** · sakushun_n · image du mod Minezation : Aincradia<br>
+[Notice et galerie publique](https://www.curseforge.com/minecraft/mc-mods/sao-aincrad-addon)
+
+La place de Karluin montrée par le mod associe étals, sol à motifs réguliers et grands arcs de pierre.
+
+**Usage proposé** — Comparer le rythme des devantures avec une variante de quartier de ruines ; conserver le réseau souterrain séparé.<br>
+**Limite** — Image de jeu de fans, pas preuve du passage dans les catacombes ni des proportions de la place. Tous droits réservés ; aucun asset repris.
+
+**Contrôle** — [Fiche du roman](../../etages/005.md)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 006
 
 **[Fiche et passages de référence](../../etages/006.md)** · Stachion, le lac étoilé et les cinq secteurs · connaissance du SAO initial 85 %
@@ -412,6 +440,20 @@ La place de Stachion est couverte de motifs vifs autour d’un élément central
 **Limite** — Les couleurs ne fixent ni le pas de la grille ni l’emplacement du portail. Le guide place la tour à l’est. La notice de terrain traduite la place plutôt au sud-est.
 
 **Contrôle** — [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 6 EN · géographie](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [Progressive 6 EN · texte](https://yenpress.com/titles/9781975383336-sword-art-online-progressive-6-light-novel) · [D87](../divergences.md#d87) · [D199](../divergences.md#d199)
+
+[Retour aux étages](#accès-par-étage)
+
+### F106 · Paliers et escalier central
+
+**Variante** · sakushun_n · image du mod Minezation : Aincradia<br>
+[Notice et galerie publique](https://www.curseforge.com/minecraft/mc-mods/sao-aincrad-addon)
+
+Une vue de Stachion montre une grande chaussée grise, des terrasses reliées par un large escalier et des plantations carrées.
+
+**Usage proposé** — Étudier une organisation lisible des niveaux de rue, sans reprendre le plan voxel.<br>
+**Limite** — Terrasses et alignements propres au mod, aucune localisation du lac, de la place littéraire ou du niveau du sol. Tous droits réservés ; aucun asset repris.
+
+**Contrôle** — [Fiche du roman](../../etages/006.md)
 
 [Retour aux étages](#accès-par-étage)
 
