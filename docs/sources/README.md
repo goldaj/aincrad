@@ -66,3 +66,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, Integral Factor :** BN691 (trois visuels et annonce éditeur), IFHISAKA (chronologie de joueur et contenu par type de carte). Confirmation de la couverture annoncée de 62 plateaux, distinction sous-sols B1F–B9F et plateaux. Registre 1 818 identifiants / 1 634 URL ; aucun nouveau relevé du roman, score ou modification du jeu.
 
 **28 décembre, nouvelle option libre au 69ᵉ :** FJURY69, billet japonais de lecteur analysant IF, à distinguer d'une scène lue ou vue ; [F103](../cartes/lecteurs.md#étage-069) propose un canal futur. 1 819 identifiants / 1 635 URL distinctes, 101 propositions sur 61 étages (26 étages à K=0 avec piste). Aucun nouveau relevé du roman, score ou modification du jeu, classeur du 27 décembre inchangé.
+
+**28 décembre, IF 8 :** [BN702](integral-factor.md#8ᵉ--contrôle-direct-de-la-campagne-neige-et-glace) : annonce de Bandai et deux bandeaux de décor réellement examinés, même campagne que IF8V. Registre 1 820 identifiants / 1 636 URL distinctes. Aucun nouveau relevé du roman, score ou modification du jeu.
