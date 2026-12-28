@@ -255,3 +255,10 @@ Huit pages du lecteur relues le 28 décembre 2026 (numéros imprimés 56–63). 
 P. 60 et 63 : base de l'Armée et monument métallique sont deux usages du Palais de Fer Noir. Le lieu du monument était la salle de réapparition pendant la bêta ; ce ne sont ni deux palais ni deux volumes dont la coexistence serait prouvée. P. 64 mentionne plusieurs couches de nuages sous le château ; ne pas utiliser la description pour déduire une hauteur absolue, une distance au sol ou la géométrie du dispositif. La limite septentrionale de la ville n'est pas le nord du plateau entier.
 
 Deux avertissements de polices au rendu, texte principal lisible. Aucune nouvelle observation codée, cote, score, plan ou modification du jeu. Suite p. 65–72.
+
+
+## Relecture du témoin T1 · §2101–2200
+
+Cent paragraphes selon la convention des titres et paragraphes non vides (2 902 éléments au total), relus le 28 décembre 2026. **22ᵉ** : §2105–2110 confirme l'usage de la cuisine et de la table pour trois personnes, sans disposition cotée ni largeur. §2115–2127 distingue la difficulté particulière du lac de pêche de celle des autres lacs de la région et signale un commerce d'objets dans le village ; pas d'enseigne ni d'emplacement, et aucun lien établi avec le lac de résidence. §2159 décrit un groupe d'environ trente personnes pour l'événement ; ce nombre ne permet pas de calculer la capacité de la rive. §2168–2169 : trajet partant du chalet avant le lever du soleil, à travers un bois de grands pins, puis découverte de l'eau entre les troncs ; chaleur relative au début de la saison froide. Aucun cap, aucune durée définie, pas de liaison métrique ni nouvelle localisation. §2197–2199 confirme la pente subaquatique rapide au bord, déjà recensée dans D293. §2157 évoque le front au 75ᵉ, pas un déplacement du chalet. Voir [fiche 22](../../etages/022.md).
+
+Aucune illustration nouvelle à archiver : le fichier ODT n'en contient pas. Pas de nouvelle observation codée, score, cote ni modification du jeu. Suite §2201–2300 ; §1951–2000 demeure partiel.

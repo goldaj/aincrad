@@ -746,3 +746,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 - **Jason**, 21 h 21–21 h 22 — Refuse tout inventaire documentaire séparé ; chaque vue doit être directement dans la fiche pertinente ou liée au fichier image privé exact.
 - **Assistant**, 21 h 23 — 54 fichiers privés reliés à leurs constats précis dans les 15 fiches d'étage et le château, avec renvois dans les fiches d'épisodes et de source. Suppression des sections génériques de références en fin de fiches ; pas de nouvelle observation ou de score. Le dépôt privé sert au stockage, pas à une seconde documentation. Suite : compléter les fiches déjà documentées, notamment AJ03/AJ04, marché AJ01 et seuil AJ02.
+
+- **Assistant**, 21 h 28 — [T1 §2101–2200](../sources/sao-1-2.md#relecture-du-témoin-t1--21012200), 100 paragraphes relus (2 150/2 902), [fiche 22](../../etages/022.md) : distinction des difficultés de pêche des lacs, village avec commerce non localisé, passage par les pins, groupe d'environ trente personnes sans capacité mesurable. Pas d'illustration ODT, aucun score ou plan modifié.
