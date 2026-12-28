@@ -70,6 +70,10 @@ Le 28 décembre 2026, la direction retient la **0.3.4 pour la visite des extéri
 
 Les onze prises de contrôle ont été refaites après assemblage. Les [mesures](essais.md#détails-de-la-cité) séparent les cadrages identiques des deux vues ajustées à la nouvelle hauteur du sol. Le degré de finition reste celui des lieux visités dans chaque région. Le bilan ne vaut ni validation de tous les angles possibles, ni avis du joueur sur cette version.
 
+## Finitions après livraison
+
+La [liste des reprises de priorité mineure](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) précise les écarts encore visibles sur la 0.3.4, du dessous des arcades au pied de la corniche de Dalhari. Les 17 observations au sol et celle en vol concernent les angles indiqués. Le passage du marcheur et la qualité du décor s’évaluent séparément.
+
 ## Essais qui demandent un autre matériel
 
 - **Ultra et Max**. Refaire les [marches de comparaison](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution) avec la même archive sur la machine prévue. Pour Max, conserver les deux portées extrêmes et relever leur valeur effective. La validation des calculs de portée et du menu laisse ouverte la fluidité réelle.

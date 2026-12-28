@@ -507,6 +507,14 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Assistant** — 15 h 36 (Paris). Prend en compte la [confirmation visuelle des décors de production](../plateau/bati.md#gradins-de-tolbana-et-décor-de-production) et les [indications de la relecture du tome 1](../plateau/terrain.md#le-pré-du-couchant). Les détails déjà présents restent compatibles avec les relevés. Conserve les cotes du plan et les réserves de lecture.
 - **Assistant** — Valide en direction la [livraison des extérieurs sur PC](../plateau/revue.md#décision-de-livraison-sur-pc) après les vérifications des contributeurs et la revue du jeu assemblé. Les profils lourds sur le matériel prévu et le confort en casque restent ouverts. La validation du joueur viendra après l’essai sur écran.
 
+- **Utilisateur** — Demande le répertoire des copies de travail à enlever lui-même, la liste des lieux dont la finition reste insuffisante et leur inscription en priorité mineure pour plus tard.
+- **Assistant** — Distingue les 19 dossiers temporaires du reste de l’atelier. Reprend les vues des lieux proposés par les trois spécialités et les compare à Horunka.
+- **Utilisateur** — Confie à l’assistant le retrait des neuf caches Godot des copies de travail.
+- **Assistant** — Constate l’absence du premier cache, envoie les huit autres à la Corbeille et vérifie que les neuf projets sont conservés.
+- **Utilisateur** — Indique avoir vidé les quatre derniers répertoires d’export, avec une difficulté pour les répertoires eux-mêmes.
+- **Assistant** — Vérifie que les 19 chemins ont disparu. Après revue de direction des vues de la 0.3.4, inscrit [18 finitions mineures](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) avec les points de vue et les résultats attendus. Le jeu reste inchangé.
+- **Assistant** — Remet une copie illustrée de cette liste dans le dossier local de comparaison. Les 21 vues viennent du jeu et du banc, sans capture du joueur. Conserve le rythme des arcades et la distinction entre lumière et matière relevés dans la seconde moitié de l’épisode 1.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
