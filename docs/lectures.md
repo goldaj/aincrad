@@ -79,7 +79,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
-| T1 | §1–1950 et §2001–2400 (2 350/2 902) ; §1951–2000 repérage spatial seulement | §2401–2500 ; conserver le statut partiel de §1951–2000 | [Indices spatiaux et limites](sources/sao-1-2.md) |
+| T1 | §1–1950 et §2001–2500 (2 450/2 902) ; §1951–2000 repérage spatial seulement | §2501–2600 ; conserver le statut partiel de §1951–2000 | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | F1 | Pages du lecteur 1–80 (80/322), visuellement lues, dont planches 1–7, 36 et 49 | p. 81–88 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
