@@ -1990,7 +1990,7 @@ Le récit de lecteur décrit un bâtiment mixte : restauration au niveau de l'en
 
 Une place de transfert s'ouvre par une porte hors zone sûre sur une chaîne de terres suspendues et sinueuses. Un cristal à destination fixe conduit à un bois de brume très dense.
 
-**Usage proposé** — Examiner un parcours à deux altitudes relié par transfert ponctuel plutôt que par une pente supposée.<br>
+**Usage proposé** — Examiner deux secteurs reliés par transfert ponctuel, sans présumer leur différence d'altitude ou une pente.<br>
 **Limite** — Fiction alternative qui emprunte des éléments de Hollow Area ; la brume sous les terres n'est pas formellement raccordée au bois, le temps de parcours ne mesure pas la distance et la visibilité réduite ne fixe pas une longueur de galerie. Licence inconnue ; texte ciblé lu le 29 décembre 2026.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/77sou.php) · [Notice IF](https://mochiyuki39.com/saoif-floor77-addnews/). Le récit proche des jeux ne constitue pas un témoin indépendant du premier SAO.
