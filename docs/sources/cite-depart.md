@@ -98,3 +98,7 @@ T1 §258 présente des réverbères là où le passage japonais [EX31](dengeki.m
 ### Contrôle du contexte de la superficie et de la sortie (28 décembre)
 
 T1 §460, 491–499, 511 : la forme rayonnante des voies est confirmée, le véhicule momentanément arrêté ne constitue pas un élément de plan fixe. La traduction française fait sortir au nord ; le japonais [EX35](dengeki.md#ex35) privilégie le nord-ouest. Le chiffre de 20 % est donné dans un raisonnement de capacité d'accueil, pas un relevé de limite urbaine. Le chapitre suivant évoque auberges et maisons (§518–525), sans localisation de quartiers. Conserver les divergences D67/D140 sans transformer l'estimation en dimension de rempart.
+
+### Contrôle du service de guilde dans Integral Factor
+
+L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=691) confirme le comptoir de création de guilde sur une place au fond du secteur commercial. La mini-carte publiée et l'icône du service sont déjà recensées via la même campagne de presse. Cette confirmation éditoriale ne géolocalise pas le service dans la ville du roman. [Dossier IF](integral-factor.md).

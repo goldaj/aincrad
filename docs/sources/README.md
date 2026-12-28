@@ -62,3 +62,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, entretiens complémentaires :** BNFUTAMI2018 explique [la continuation console volontaire](jeux.md), EOFAM2026 qualifie [les dimensions évoquées et le recours partiel à Progressive](echoes.md). 1 813 identifiants / 1 629 adresses distinctes, aucun relevé géométrique supplémentaire.
 
 **28 décembre, projets Minecraft :** FMCALYA, FMCASURA et FMCLEF qualifiés dans le [comparatif lecteurs](../cartes/lecteurs.md). Une variante d'îlot/berge ajoutée au 1ᵉʳ (F102), 100 propositions sur 60 étages. Registre 1 816 identifiants / 1 632 URL, pas de nouveau score ni de plan.
+
+**28 décembre, Integral Factor :** BN691 (trois visuels et annonce éditeur), IFHISAKA (chronologie de joueur et contenu par type de carte). Confirmation de la couverture annoncée de 62 plateaux, distinction sous-sols B1F–B9F et plateaux. Registre 1 818 identifiants / 1 634 URL ; aucun nouveau relevé du roman, score ou modification du jeu.
