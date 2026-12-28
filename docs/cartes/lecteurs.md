@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**106 propositions ou vérifications sur 63 étages.** Pour 28 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**107 propositions ou vérifications sur 64 étages.** Pour 29 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,13 +11,13 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 23 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 39 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 40 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1148,6 +1148,22 @@ Cette fiction situe un village vers le bord du plateau. Un autre passage au 41�
 **Contrôle** — [Index SAOP · 41](https://w.atwiki.jp/saop/pages/408.html) · [D215](../divergences.md#d215)
 
 [Retour aux étages](#accès-par-étage)
+
+## Étage 042
+
+**[Fiche et passages de référence](../../etages/042.md)** · connaissance du SAO initial 0 %
+
+### F109 · Surface forestière et petite source chaude
+
+**Libre** · Sydidell · fiction de lecteur<br>
+[Life of Aincrad, chapitre 8, rubrique Floor 42](https://www.fanfiction.net/s/10248308/8/Life-of-Aincrad)
+
+Dans cette variante, une petite ville s'ouvre sur un bois au pied d'un relief et une source chaude se trouve en clairière. 
+
+**Usage proposé** — Examiner une alternative libre de paysage de surface, où un chemin forestier relie habitat et relief ; la galerie minière d'Integral Factor reste une proposition de jeu distincte.<br>
+**Limite** — Le passage marqué Floor 42 a été lu, pas tout le chapitre. Aucun emplacement, nom de ville, durée, taille de bassin ni continuité avec la mine n'est attesté dans le roman initial. Aucune licence de réutilisation établie, aucun extrait ni média repris.
+
+**Contrôle** — [Presse IF 42](https://gamebiz.jp/news/370661) · [Plan IF 42](https://saoif.nayu.fun/map/?lang=ja#floor/42).
 
 ## Étage 043
 

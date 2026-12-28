@@ -78,3 +78,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, nouvelle option libre au 26ᵉ :** FBAO26, ouverture d'une fiction croisée japonaise, [F108](../cartes/lecteurs.md#étage-026) ; première proposition sur ce plateau à K=0, variante littorale sans lien attesté avec IF. 1 825 sources / 1 641 URL, 106 propositions sur 63 étages. Aucun score ni plan modifié.
 
 **28 décembre, IF 23 :** IF23D24, article japonais de Dengeki et six visuels effectivement examinés : place bâtie et enceinte du jeu, deux répétitions de cadrages et bandeau partiel. [Dossier IF](integral-factor.md). 1 826 sources / 1 642 URL, aucun score ou plan modifié.
+
+**28 décembre, nouvelle option libre au 42ᵉ :** FSYD42, passage d'une fiction de lecteur anglophone, [F109](../cartes/lecteurs.md#étage-042), première option de surface à K=0, distincte de la mine IF. 1 827 sources / 1 643 URL, 107 propositions sur 64 étages. Aucun score ni plan modifié.
