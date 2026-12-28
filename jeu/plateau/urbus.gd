@@ -1,0 +1,150 @@
+extends RefCounted
+## Ressources du deuxième plateau. Une seule vallée est active à la fois.
+const Portees=preload("res://rendu/portees.gd")
+const Sol=preload("res://plateau/urbus.gdshader")
+const FALAISE=201
+const PLACE=202
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus"}
+var prairie:=ShaderMaterial.new()
+var feuilles:=ShaderMaterial.new()
+var plafond:=ShaderMaterial.new()
+var lueur:=ShaderMaterial.new()
+var fanaux:Array[OmniLight3D]=[]
+var soleil:DirectionalLight3D
+var couvert:Array[Array]=[]
+var vue:=Vector3.INF
+var portee:=0.
+var detail:=0.
+var herbes:=0.
+
+func construire(p:Node) -> void:
+	prairie.shader=Sol
+	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
+	feuilles.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	prairie.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	for cle:String in p.MAT.PLANS.values():
+		prairie.set_shader_parameter(cle,p.monde.terre.get_shader_parameter(cle))
+		feuilles.set_shader_parameter(cle,p.monde.terre.get_shader_parameter(cle))
+	var voute:=MeshInstance3D.new()
+	var nappe:=PlaneMesh.new()
+	nappe.size=Vector2.ONE*10006.
+	nappe.subdivide_depth=255
+	nappe.subdivide_width=255
+	voute.mesh=nappe
+	voute.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	voute.position=Vector3.UP*100.-p.salle.position
+	voute.extra_cull_margin=16.
+	plafond.shader=preload("res://plateau/plafond.gdshader")
+	plafond.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	plafond.set_shader_parameter("centre_plateau",Vector2.ZERO)
+	plafond.set_shader_parameter("rayon_plafond",4920.)
+	plafond.set_shader_parameter("axe_tour",Vector2(1.e5,1.e5))
+	voute.material_override=plafond
+	p.salle.add_child(voute)
+	var repere:=MeshInstance3D.new()
+	var voile:=QuadMesh.new()
+	voile.size=Vector2(23.,92.)
+	repere.position=Vector3.UP*46.
+	repere.mesh=voile
+	repere.extra_cull_margin=14.
+	repere.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lueur.shader=preload("res://plateau/lueur_urbus.gdshader")
+	repere.material_override=lueur
+	p.salle.add_child(repere)
+	soleil=DirectionalLight3D.new()
+	p.salle.add_child(soleil)
+	p.joueur.camera.environment=p.monde.ambiance.environnement.duplicate()
+	p.joueur.mobile.environment=p.joueur.camera.environment
+	# Regrouper les silhouettes par zone. La banque de proximité n'est
+	# utilisée que pour les bouquets effectivement visibles du promeneur.
+	var b:Dictionary=p.banques.quartiers
+	for nom:String in p.plan.motifs:
+		var lots:={}
+		var arbre:=nom.begins_with("Bosquet")
+		var pres:=nom.begins_with("Herbes") or nom.begins_with("Gres")
+		var pas:=86. if arbre or pres else 72.
+		var feuillage:=arbre or nom.begins_with("Herbes") or nom=="Retombee"
+		for t:Array in p.plan.motifs[nom]:
+			if nom=="Fanal":
+				var lanterne:OmniLight3D=p._foyer("ffa459",6.646,0.)
+				lanterne.position=Vector3(t[0],t[1]+2.943*t[5],t[2])
+				fanaux.append(lanterne)
+			var cellule:=Vector2i(floori(t[0]/pas),floori(t[2]/pas))
+			if not lots.has(cellule): lots[cellule]=[]
+			var axes:=Basis(Vector3.UP,-t[3])*Basis.from_scale(Vector3(t[4],t[5],t[6]))
+			lots[cellule].append(Transform3D(axes,Vector3(t[0],t[1],t[2])))
+		var enduit:bool=nom.begins_with("Maison") or nom.begins_with("Echoppe") or nom.begins_with("Marche")
+		for c:Vector2i in lots:
+			var plein:=_placer(p.salle,lots[c],b[nom],p.monde.enduit if enduit else (feuilles if feuillage else p.surface))
+			var loin:MultiMeshInstance3D
+			if arbre:
+				loin=_placer(p.salle,lots[c],b[nom.replace("Bosquet","Cime")],feuilles)
+			var milieu:=Vector3((c.x+.5)*pas,4.,(c.y+.5)*pas)
+			couvert.append([milieu,plein,loin,pres])
+
+func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material) -> MultiMeshInstance3D:
+	var mm:=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.mesh=mesh
+	mm.instance_count=poses.size()
+	for i in poses.size(): mm.set_instance_transform(i,poses[i])
+	var m:=MultiMeshInstance3D.new()
+	m.multimesh=mm
+	m.material_override=mat
+	m.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+	parent.add_child(m)
+	return m
+
+func regler(p:Node,opt:Dictionary) -> void:
+	var src:DirectionalLight3D=p.monde.ambiance.soleil
+	soleil.global_basis=src.global_basis
+	soleil.light_color=src.light_color
+	soleil.light_energy=src.light_energy
+	soleil.shadow_enabled=src.shadow_enabled
+	soleil.directional_shadow_max_distance=src.directional_shadow_max_distance
+	soleil.shadow_bias=src.shadow_bias
+	soleil.shadow_normal_bias=src.shadow_normal_bias
+	prairie.set_shader_parameter("qualite",Portees.niveau(opt))
+	feuilles.set_shader_parameter("qualite",Portees.niveau(opt))
+	feuilles.set_shader_parameter("vent",opt.vent)
+	feuilles.set_shader_parameter("soir",opt.soir)
+	portee=opt.horizon
+	plafond.set_shader_parameter("limite",portee)
+	lueur.set_shader_parameter("portee",portee)
+	lueur.set_shader_parameter("soir",opt.soir)
+	for lanterne in fanaux:
+		lanterne.light_energy=2.381*opt.soir
+		lanterne.distance_fade_enabled=true
+		lanterne.distance_fade_begin=42.
+		lanterne.distance_fade_length=16.
+		lanterne.visible=opt.soir>.015
+	plafond.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
+	plafond.set_shader_parameter("soleil",soleil.global_basis.z)
+	plafond.set_shader_parameter("soir",opt.soir)
+	detail=Portees.etendre(69.+17.*Portees.niveau(opt),opt)
+	herbes=Portees.etendre(49.+13.*Portees.niveau(opt),opt)
+	var ciel:Environment=p.joueur.camera.environment
+	var source:Environment=p.monde.ambiance.environnement
+	ciel.ambient_light_color=source.ambient_light_color
+	ciel.ambient_light_energy=source.ambient_light_energy
+	ciel.fog_depth_end=source.fog_depth_end
+	ciel.fog_light_color=source.fog_light_color
+	ciel.fog_light_energy=source.fog_light_energy
+	vue=Vector3.INF
+	suivre(p.joueur.position-p.salle.position)
+
+func suivre(q:Vector3) -> void:
+	if q.distance_squared_to(vue)<16.: return
+	vue=q
+	for t:Array in couvert:
+		var d:=q.distance_to(t[0])-61.
+		var proche:MultiMeshInstance3D=t[1]
+		var loin:MultiMeshInstance3D=t[2]
+		proche.visible=d<=portee and (d<=herbes if t[3] else (not loin or d<=detail))
+		if loin: loin.visible=d<=portee and not proche.visible
+
+func position(id:int) -> Vector3:
+	return Vector3(0.,3.055,14.) if id==PLACE else Vector3(915.31,32.061,-403.)
+
+func au_bord(q:Vector3) -> bool:
+	return q.x< -234. or q.x>1084. or q.z< -454. or q.z>284.

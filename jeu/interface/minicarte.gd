@@ -90,7 +90,7 @@ func changer() -> void:
 func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 	var position_xz:=Vector2(p.x,p.z)
 	var lieu:String=passages.site if passages else ""
-	if site!=lieu:
+	if site!=lieu or (lieu=="Tour" and galerie.plan.get("numero",1)!=passages.niveau):
 		site=lieu
 		fond.visible=site.is_empty()
 		fenetre.visible=not site.is_empty()
@@ -202,7 +202,8 @@ func _legende() -> void:
 	var touche:="R3" if manette else "V"
 	draw_rect(Rect2(7,y-10,23,20),Color(OR,.18))
 	draw_string(police,Vector2(7,y+5),touche,HORIZONTAL_ALIGNMENT_CENTER,23,13,OR)
-	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else ["Galerie","Détour","Plan entier"][niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
+	var libelles:=["Rue","Quartier","Vallée"] if site=="Urbus" else ["Galerie","Détour","Plan entier"]
+	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
 	var t:="2 km" if m>=1000. else "%d m"%m
 	var fin:=size.x-16.-police.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x

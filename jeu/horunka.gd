@@ -292,6 +292,10 @@ func _jouer() -> void:
 func _action(nom: String) -> void:
 	match nom:
 		"jouer": _jouer()
+		"halte":
+			_jouer()
+			dernier_lieu=""
+			passages.halte.reprendre(passages)
 		"libre":
 			_jouer()
 			joueur.basculer()
@@ -335,6 +339,11 @@ func _action(nom: String) -> void:
 		"quitter": _fermer()
 
 func _repere(index: int) -> void:
+	if not vr and passages.Urbus.POINTS.has(index):
+		_jouer()
+		passages.vers_urbus(index)
+		dernier_lieu=""
+		return
 	interface.hud.guide=null
 	joueur.repartir(index)
 	_jouer()
@@ -650,7 +659,10 @@ func _etat() -> Dictionary:
 		"plantes_proches":village.frondaison.semis,"rameaux_us":village.frondaison.dernier_cout_us}
 	if test or journal.trace:
 		etat["plateau"]=village.plateau.bilan()
-		if passages.actif(): etat["passage"]=passages.site
+		if passages.actif():
+			etat["passage"]=passages.site
+			etat["plateau"]=2 if passages.vallee else 1
+			etat["niveau_tour"]=passages.niveau
 		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:
 		etat["xr"] = immersion.etat()
@@ -676,7 +688,7 @@ func _process(dt: float) -> void:
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
-		son.suivre(position_precedente,dt,passages.actif() or not village.logis.nom(position_precedente).is_empty())
+		son.suivre(position_precedente,dt,not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():
@@ -693,7 +705,7 @@ func _process(dt: float) -> void:
 		hud.depuis -= dt
 		hud.mode_libre = joueur.libre
 		hud.angle = joueur.cap
-		hud.distance = village.plateau.RAYON-village.plateau.distance_bord(joueur.position)
+		hud.distance = 0. if passages.actif() else village.plateau.RAYON-village.plateau.distance_bord(joueur.position)
 		localisation -= dt
 		if not attente and localisation<=0.0:
 			_lieux()

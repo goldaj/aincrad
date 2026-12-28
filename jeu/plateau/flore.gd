@@ -859,7 +859,18 @@ func suivre(oeil: Vector3,pied: Vector3,force: bool=false) -> void:
 	cout_us=Time.get_ticks_usec()-debut
 	if not force: pic_us=maxi(pic_us,cout_us)
 
-func _vider() -> void:
+func suspendre() -> void:
+	# Garder seulement les gabarits réutilisables, jamais leurs poses en terrain.
+	_vider(true)
+	for entree:Array in appuis.values():
+		if entree[0]!=null: entree[0].free()
+	appuis.clear()
+	troncs=0
+	rochers=0
+	pied_actuel=INCONNU
+	ancre_retour=INCONNU
+
+func _vider(garder_modeles:=false) -> void:
 	_joindre()
 	lecteur=null
 	for cle: Vector3i in actifs.keys(): _restituer(cle)
@@ -868,7 +879,7 @@ func _vider() -> void:
 	attente.clear()
 	retraits.clear()
 	zone.clear()
-	gabarits.clear()
+	if not garder_modeles: gabarits.clear()
 	derniere_vue=Vector3.INF
 	precedente=Vector3.INF
 	garde=INCONNU

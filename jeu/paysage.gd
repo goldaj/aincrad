@@ -196,6 +196,9 @@ func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 func praticable(p: Vector3) -> bool:
 	return plateau.praticable(p)
 
+func _exit_tree() -> void:
+	logis.terminer_lectures()
+
 func preparer_visite(p: Vector3) -> void:
 	plateau.suivre(p,p,true)
 	hameau.suivre(p,p,true)

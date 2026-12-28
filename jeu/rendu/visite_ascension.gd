@@ -1,0 +1,424 @@
+extends "res://rendu/visite_passages.gd"
+## Contrôles sur la capsule du visiteur. Les vues en pose restent distinctes des marches.
+
+func verifier(c:Node) -> void:
+	controle=c
+	jeu=c.jeu
+	joueur=jeu.joueur
+	passages=jeu.passages
+	arbre=jeu.get_tree()
+	joueur.fait.connect(_fait)
+	album="--album" in c.args
+	if "--ascension" in c.args:
+		if album: await _album_tour()
+		elif "--raccords" in c.args: await _raccords()
+		elif "--cadence" in c.args and controle.rendu: await _cadence()
+		else: await _essai_tour()
+	else:
+		ident="urbus"
+		controle._touche(KEY_M)
+		jeu.interface.bouton_passages.pressed.emit()
+		jeu.interface.choisir_passage("Urbus")
+		_ok(jeu.interface.reperes.has(201) and jeu.interface.reperes.has(202),"carte")
+		jeu.interface.reperes[201].pressed.emit()
+		Engine.max_fps=0
+		await _attendre(14)
+		_ok(passages.site=="Urbus" and joueur.is_on_floor() and absf(joueur.position.y-32.)<.08 and cos(joueur.cap)<-.99,"vue_sud")
+		if passages.site=="Urbus":
+			if album: await _album_urbus()
+			else: await _route()
+	var noeud:Node3D=passages.salle
+	controle._touche(KEY_R)
+	await _attendre(10)
+	_ok(not passages.actif() and jeu.village.visible and joueur.position.distance_to(Vector3(2846,joueur.position.y,3148))<.2,"cite")
+	_ok(passages.vallee==null and not is_instance_valid(noeud) and passages.banques.is_empty() and joueur.collision_mask==7,"liberation")
+	joueur.fait.disconnect(_fait)
+	if FileAccess.file_exists(passages.halte.chemin):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(passages.halte.chemin))
+
+func _attendre_seuil() -> void:
+	for i in 90:
+		await arbre.physics_frame
+		if passages.bascule<0 and passages.fondu<=0. and joueur.is_on_floor(): return
+	_ok(false,"fin_transition")
+
+func _memoire_001() -> bool:
+	var monde:Node3D=jeu.village.plateau
+	return monde.en_veille and monde.actives.is_empty() and monde.sols.is_empty() and monde.liquides.is_empty() and monde.flore.actifs.is_empty() and monde.flore.appuis.is_empty() and monde.bati.visibles.is_empty() and monde.bati.contacts.is_empty() and not jeu.village.logis.charge and jeu.village.logis.actifs.is_empty()
+
+func _verifier_halte() -> void:
+	var pose:Vector3=joueur.position
+	var yaw:float=joueur.cap
+	var tangage:float=joueur.tangage
+	var etage:int=passages.niveau
+	controle._touche(KEY_M)
+	var ui:Control=jeu.interface
+	if ui.enregistrer_halte.disabled:
+		_ok(false,"bouton_halte")
+		controle._touche(KEY_M)
+		return
+	ui.enregistrer_halte.pressed.emit()
+	_ok(not ui.retour_halte.disabled and not passages.halte.lire().is_empty(),"ecriture")
+	controle._touche(KEY_M)
+	controle._touche(KEY_R)
+	Engine.max_fps=0
+	await _attendre(8)
+	var plateau:Node3D=jeu.village.plateau
+	_ok(not plateau.en_veille and not plateau.actives.is_empty() and not plateau.sols.is_empty() and joueur.is_on_floor(),"restauration_001")
+	controle._touche(KEY_M)
+	ui.bouton_passages.pressed.emit()
+	ui.choisir_passage("Tour")
+	ui.retour_halte.pressed.emit()
+	Engine.max_fps=0
+	await _attendre(15)
+	_ok(passages.actif() and passages.niveau==etage and pose.distance_to(joueur.position)<.095 and absf(angle_difference(yaw,joueur.cap))<.003 and absf(tangage-joueur.tangage)<.003 and joueur.is_on_floor(),"reprise")
+
+func _raccords() -> void:
+	# Sondages distincts de la marche. Les branches vont jusqu'au bord
+	# des volées, dont l'axe est essayé séparément à la montée et au retour.
+	jeu._repere(42)
+	Engine.max_fps=0
+	for n in range(2,21):
+		ident="sondes_%02d"%n
+		if passages.actif(): passages.liberer(true)
+		passages.entrer(42,n)
+		await _attendre(9)
+		if passages.niveau!=n:
+			_ok(false,"niveau")
+			return
+		var d:Dictionary=passages.plan
+		var nb:=0
+		var ecarts:=0
+		var fin:Array=d.axe[-3]
+		for chemin:Array in d.annexes:
+			for i in range(1,chemin.size()):
+				var a:=Vector3(chemin[i-1][0],0.,chemin[i-1][1])
+				var b:=Vector3(chemin[i][0],0.,chemin[i][1])
+				var compte:=ceili(a.distance_to(b)/1.37)
+				for k in compte+1:
+					var q:=a.lerp(b,float(k)/compte)
+					if n<20 and q.distance_to(Vector3(fin[0],0.,fin[1]))<7.5: continue
+					nb+=1
+					var pied:Vector3=passages.appui(passages.salle.position+q+Vector3.UP*.716)
+					if not pied.is_finite() or not joueur.accessible(pied) or absf(pied.y-passages.salle.position.y)>.184:
+						if ecarts<2: print(ident," appui ",q," sol ",pied)
+						ecarts+=1
+		print(ident," ",nb," points, écarts ",ecarts)
+		controle.mesures[ident]={"points":nb,"ecarts":ecarts,"branches":d.annexes.size()}
+		_ok(ecarts==0 and _memoire_001(),"annexes")
+		if n==13:
+			var t:Array=d.stations[1]
+			joueur.placer(passages.salle.position+Vector3(t[1],.077,t[2]),1.231,-.217,true)
+			await _attendre(9)
+			await _verifier_halte()
+	for i in 2:
+		ident="urbus_%d"%i
+		jeu._repere(202 if i==0 else 201)
+		Engine.max_fps=0
+		await _attendre(12)
+		_ok(passages.vallee!=null and _memoire_001(),"vallee")
+		if i==0:
+			_regard(Vector3.LEFT,.126)
+			await _verifier_halte()
+		jeu._repere(201)
+		Engine.max_fps=0
+		await _attendre(8)
+		controle._touche(KEY_E)
+		await _attendre_seuil()
+		_ok(passages.niveau==20 and not passages.vallee and passages.banques.has("tour20") and not passages.banques.has("vallee"),"retour")
+		print(ident," sommet ",joueur.position," contact ",joueur.is_on_floor()," action ",passages.trouver()," fondu ",passages.fondu)
+		controle._pad(JOY_BUTTON_B)
+		await _attendre_seuil()
+		print(ident," retour ",passages.site," terrain 001 au repos ",_memoire_001())
+		_ok(passages.vallee!=null and not passages.banques.has("tour20") and _memoire_001(),"aller")
+
+	# Revenir au restaurant avec ses vrais contacts, puis suspendre aussi
+	# les maisons si on reprend la visite du 002 depuis le village.
+	ident="horunka"
+	jeu._repere(2)
+	Engine.max_fps=0
+	await _attendre(10)
+	var logis:RefCounted=jeu.village.logis
+	_ok(not passages.actif() and logis.actifs.has("restaurant") and joueur.is_on_floor(),"retour")
+	jeu._repere(201)
+	Engine.max_fps=0
+	await _attendre(10)
+	_ok(_memoire_001() and passages.vallee!=null and joueur.is_on_floor(),"suspension")
+	jeu._repere(2)
+	Engine.max_fps=0
+	await _attendre(10)
+	_ok(logis.actifs.has("restaurant") and logis.actifs.restaurant.physique and joueur.is_on_floor(),"reouverture")
+
+func _cadence() -> void:
+	# Petites sections sans compilation ni temps de chargement dans la mesure.
+	# Mesurer sur le temps observé, indépendamment du pas physique.
+	jeu._repere(42)
+	Engine.max_fps=0
+	for d:Array in [
+		[4,"jardin",Vector3(0.,0.,5.42),Vector3.FORWARD],
+		[20,"nef",Vector3(0.,0.,18.),Vector3.FORWARD],
+		[0,"falaise",Vector3(910.,0.,-356.),Vector3.FORWARD],
+		[0,"marche",Vector3(0.,0.,94.),Vector3.FORWARD],
+		[0,"place",Vector3(-1.,3.,15.),Vector3.FORWARD],
+	]:
+		if d[0]!=passages.niveau or not passages.actif():
+			if passages.actif(): passages.liberer()
+			if d[0]==0: passages.vers_urbus(201)
+			else: passages.entrer(42,d[0])
+		ident="cadence_"+d[1]
+		var p:Vector3=d[2]
+		if d[0]==4:
+			var station:Array=passages.plan.stations[1]
+			p+=Vector3(station[1],0.,station[2])
+		joueur.placer(passages.salle.position+p+Vector3.UP*.067,0.,.252 if d[1]=="falaise" else .049,true)
+		await controle._images(22)
+		var a:=Time.get_ticks_usec()
+		var dt:=PackedFloat32Array()
+		var appels:=0
+		var triangles:=0
+		var depart:float=joueur.distance
+		var collisions:int=joueur.nbr_collisions
+		jeu.commande_test=d[3]*.472
+		while dt.size()<144 and joueur.distance-depart<5.24:
+			await arbre.process_frame
+			var b:=Time.get_ticks_usec()
+			dt.append((b-a)*.001)
+			a=b
+			appels+=int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+			triangles+=int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+		jeu.commande_test=Vector3.ZERO
+		dt.sort()
+		var n:=dt.size()
+		var echantillon:={"images":n,"distance":joueur.distance-depart,"appels":roundi(float(appels)/n),
+			"primitives":roundi(float(triangles)/n),"mediane_ms":dt[n/2],"p95_ms":dt[ceili(.95*n)-1],
+			"qualite":jeu.profil.donnees.qualite,"echelle":jeu.profil.donnees.echelle}
+		controle.mesures[ident]=echantillon
+		print(ident," ",echantillon)
+		_ok(joueur.distance-depart>.5 and joueur.nbr_collisions==collisions and joueur.is_on_floor(),"avance")
+
+func _angle(nom:String,q:Vector3,cible:Vector3,angle:float) -> void:
+	var pose:Vector3=passages.salle.position+q+Vector3.UP*.068
+	joueur.placer(pose,atan2(q.x-cible.x,q.z-cible.z),angle,true)
+	await _attendre(8)
+	await controle._photo("tour_"+nom)
+
+func _album_tour() -> void:
+	jeu._repere(42)
+	Engine.max_fps=0
+	jeu.interface.hide()
+	for n in range(1,21):
+		if "--sommet" in controle.args and n<20: continue
+		passages.liberer(true)
+		passages.entrer(42,n)
+		await _attendre(6)
+		var d:Dictionary=passages.plan
+		if n==20: break
+		if n>1:
+			var a:Array=d.stations[1]
+			var t:=Vector3(a[1],0.,a[2])
+			var signe:=1 if n%4<2 else -1
+			var q:=t+Vector3(0.,0.,-signe*3.93)
+			await _angle("halte_%02d"%n,q,t+Vector3(signe*1.78,0.,signe*3.5),-.052)
+		if n in [2,6,9,13,16,19]:
+			var a:Array=d.axe[1]
+			var b:Array=d.axe[2]
+			var p:=Vector3(a[0],0.,a[1])
+			var cible:=Vector3(b[0],0.,b[1])
+			await _angle("galerie_%02d"%n,p.lerp(cible,.24),cible,.054)
+		if n in [1,2,7,14,19]:
+			var c:Array=d.axe[-1]
+			var b:Array=d.axe[-5] if n>1 else d.axe[-3]
+			var t:=Vector3(c[0],0.,c[1])
+			var u:=(Vector3(b[0],0.,b[1])-t).normalized()
+			await _angle("escalier_%02d"%n,t+u*13.8,t,.318)
+		if n==7:
+			jeu.interface.show()
+			jeu.interface.hud.depuis=0.
+			jeu.interface.hud.temps=0.
+			controle._touche(KEY_TAB)
+			await controle._photo("tour_mini")
+			controle._touche(KEY_M)
+			await controle._photo("tour_plan")
+			controle._touche(KEY_M)
+			controle._touche(KEY_TAB)
+			Engine.max_fps=0
+			jeu.interface.hide()
+	for t:Array in [
+		["battants",0.,0.,51.,0.,33.,.144],
+		["nef",0.,0.,37.,0.,-27.,.09],
+		["plafond",.63,0.,20.,5.,8.,.682],
+		["axe",0.,0.,-6.,0.,-40.,-.215],
+		["trone",.21,0.,-32.,0.,-49.,.156],
+		["chaire",-2.24,1.8,-42.2,0.,-48.,.293],
+		["marqueterie",3.41,1.8,-42.1,-.38,-17.,-.168],
+		["derriere",2.84,1.8,-51.87,0.,-57.,.02],
+		["colimacon",0.,1.8,-64.7,1.9,-69.,.25],
+		["vis",3.17,3.15,-70.,1.41,-73.,.245],
+		["sortie",.49,12.6,-66.8,0.,-71.,-.03],
+	]:
+		await _angle(t[0],Vector3(t[1],t[2],t[3]),Vector3(t[4],0.,t[5]),t[6])
+	jeu.interface.show()
+	controle._touche(KEY_M)
+	await controle._photo("tour_plan20")
+	controle._touche(KEY_M)
+	Engine.max_fps=0
+
+func _essai_tour() -> void:
+	var debut:=1
+	for arg in controle.args:
+		if arg.begins_with("--depuis="): debut=clampi(arg.get_slice("=",1).to_int(),1,20)
+	if debut==1:
+		if not await _seuil(42): return
+	else:
+		jeu._repere(42)
+		passages.entrer(42,debut)
+		Engine.max_fps=0
+		await _attendre(14)
+	for sens in [1,-1]:
+		var liste:=range(debut,21) if sens==1 else range(20,debut-1,-1)
+		for numero:int in liste:
+			ident="tour_%02d_%s"%[numero,"aller" if sens>0 else "retour"]
+			if passages.niveau!=numero:
+				_ok(false,"erreur_de_niveau")
+				return
+			var ancien:Node3D=passages.salle
+			var d:Dictionary=passages.plan
+			var parcours:Array=d.axe.duplicate()
+			if sens<0: parcours.reverse()
+			var chocs:int=joueur.nbr_collisions
+			var depart:float=joueur.distance
+			max_pas=0.
+			perdus=0
+			rattrapages=0
+			if numero in [2,13,20]:
+				controle._touche(KEY_TAB)
+				await controle._images(3)
+				_ok(jeu.interface.mini.galerie.plan.get("numero",1)==numero,"mini")
+				controle._touche(KEY_TAB)
+				controle._touche(KEY_M)
+				_ok(jeu.interface.carte.plan.get("numero",1)==numero,"carte")
+				controle._touche(KEY_M)
+				Engine.max_fps=0
+			for i in range(1,parcours.size()):
+				var t:Array=parcours[i]
+				var q:=ancien.position+Vector3(t[0],0.,t[1])
+				if not await _suivre(q):
+					_ok(false,"marche_"+str(i))
+					return
+			var distance:float=joueur.distance-depart
+			controle.mesures[ident+"_marche"]={"distance":distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+			print(ident," ",controle.mesures[ident+"_marche"]," à ",joueur.position)
+			_ok(distance>=float(d.longueur)*.98 and chocs==joueur.nbr_collisions and rattrapages==0 and max_pas<.112 and perdus<10,"trajet")
+			var prevu:int=passages.MONTEE if sens>0 else (passages.DESCENTE if numero>1 else 42)
+			if passages.trouver()!=prevu:
+				_ok(false,"aucun_palier")
+				return
+			var position:Vector3=joueur.position
+			controle._touche(KEY_E)
+			await _attendre_seuil()
+			_ok(not is_instance_valid(ancien),"liberation")
+			if numero==20 and sens>0:
+				_ok(passages.vallee!=null and absf(joueur.position.y-32.)<.08 and cos(joueur.cap)<-.99,"vue_sud")
+				_ok(_memoire_001(),"liberation_secteurs")
+				var precedent:=ident
+				ident="urbus"
+				await _route()
+				ident=precedent
+				_ok(passages.trouver()==passages.DESCENTE,"battant")
+				controle._pad(JOY_BUTTON_B)
+				await _attendre_seuil()
+				_ok(joueur.position.distance_to(position)<.128 and passages.niveau==20 and not passages.vallee,"retour_sommet")
+			elif numero==1 and sens<0:
+				_ok(not passages.actif() and joueur.collision_mask==7,"retour_001")
+			else:
+				_ok(joueur.position.distance_to(position)<.151 and joueur.is_on_floor(),"aplomb")
+
+func _route() -> void:
+	max_pas=0.
+	perdus=0
+	rattrapages=0
+	var depart:float=joueur.distance
+	var chocs:int=joueur.nbr_collisions
+	var d:Dictionary=passages.plan
+	for sens in 2:
+		var marche:=0.
+		var axe:Array=d.axe
+		for i in range(axe.size()):
+			var j:=i if not sens else axe.size()-1-i
+			var t:Array=axe[j]
+			var q:Vector3=passages.salle.position+Vector3(t[0],d.cotes[j],t[1])
+			if not await _suivre(q):
+				_ok(false,"appui_"+str(j))
+				return
+			marche=maxf(marche,absf(q.y-joueur.position.y))
+			if i in [27,130,241]: print(ident," ",sens," point ",j," ",joueur.position)
+			if not sens and i==26:
+				controle._touche(KEY_F)
+				await _attendre(4)
+				controle._touche(KEY_F)
+				await _attendre(8)
+				_ok(not joueur.libre and joueur.position.distance_to(q)<.19,"retour_sol")
+		_ok(marche<.36,"ecart_sol_"+str(sens))
+		print(ident," écart au profil ",marche)
+		if not sens: _ok(joueur.position.distance_to(Vector3(-1000,3,-3950))<.125,"arche")
+	var distance:float=joueur.distance-depart
+	controle.mesures["urbus_marche"]={"distance":distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+	print("Urbus ",controle.mesures.urbus_marche)
+	_ok(distance>d.longueur*1.98 and joueur.nbr_collisions==chocs and rattrapages==0 and max_pas<.11 and perdus<10,"aller_retour")
+
+const VUES_002=[
+	["seuil",915.31,32,-403,942,-403,-.233],
+	["taureau",917.,32,-401.53,915,-406,.253],
+	["lacets",935,24,-398,908,-365,-.32],
+	["falaise",910,0,-353,925,-403,.42],
+	["champ",567.,3.,-102.,0.,0.,.079],
+	["lisiere",21.,1.,211.,0.,139.,.133],
+	["prairie",490,2.4,-73,427,-52,-.072],
+	["mesa",127,1.4,177,-8,146,.118],
+	["approche",0,0,175,0,134,.172],
+	["sud",0,0,139,0,45,.11],
+	["marche",1,0,88,-8,80,-.03],
+	["degres",0,0,49,0,0,.129],
+	["arche",0,3,14,0,0,.112],
+	["temple",11,3,5,39,0,.276],
+	["passerelles",-9,3,-13,4,0,1.03],
+	["venelle",-55,3,-42,-62,-46,.074],
+	["patisserie",-52.,3,-46.,-58.,-46.,.116],
+	["comptoir",-55.33,3,-47.6,-58.,-46.,-.073],
+	["charrette",-1.26,0,71.9,-6.66,66.94,-.056],
+	["colonne",-.37,3,-119.6,-8.66,-129.,.156],
+	["quartier",-29.71,3,-6.,-38.,-20.,.189],
+	["auberge",65.,3,17.,70.,35.,.122],
+	["arcades",0.,3.,-17.41,4.,19.,.157],
+	["toits",-11.53,40,-32,-53,-141,-.38],
+]
+
+func _album_urbus() -> void:
+	jeu.interface.hide()
+	var centre:Vector3=passages.salle.position
+	for pose:Array in VUES_002:
+		var q:=centre+Vector3(pose[1],pose[2]+.066,pose[3])
+		joueur.placer(q,atan2(pose[1]-pose[4],pose[3]-pose[5]),pose[6],true)
+		await _attendre(9)
+		await controle._photo("urbus_"+pose[0])
+		if pose[0] in ["auberge","degres","arche","champ"]:
+			controle._touche(KEY_F6)
+			await _attendre(8)
+			await controle._photo("urbus_soir_"+pose[0])
+			controle._touche(KEY_F6)
+			await _attendre(4)
+		if pose[0]=="sud":
+			jeu.interface.show()
+			jeu.interface.hud.depuis=0.
+			jeu.interface.hud.temps=0.
+			controle._touche(KEY_TAB)
+			await controle._photo("urbus_mini")
+			controle._touche(KEY_M)
+			await controle._photo("urbus_plan")
+			jeu.interface.carte.cadrer()
+			await controle._photo("urbus_vallee")
+			controle._touche(KEY_M)
+			controle._touche(KEY_TAB)
+			Engine.max_fps=0
+			jeu.interface.hide()
+	jeu.interface.show()

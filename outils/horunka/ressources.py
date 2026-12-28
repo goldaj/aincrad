@@ -55,6 +55,51 @@ def verifier_geometrie(art=ART):
     return nombre, faces, pieces
 
 
+def verifier_traversee(art=ART):
+    """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers"]
+    chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
+    profil = {
+        "schema": "scene-3d/1",
+        "glb": [f"art/{nom}.glb" for nom in chemins],
+        "attributes": ["POSITION", "NORMAL", "COLOR_0", "TEXCOORD_0", "TEXCOORD_1"],
+        "godot_import": True,
+    }
+    resultat = scene_assets.audit(art.parent, profil)
+
+    def plan(nom):
+        return json.loads((art.parent / "monde" / f"{nom}.json").read_text(encoding="utf-8"))
+
+    tour = plan("passages")["lieux"]["Tour"]
+    registre = plan("ascension")
+    niveaux = registre["niveaux"]
+    if registre["format"] != "aincrad.ascension/1" or set(niveaux) != {str(i) for i in range(2, 21)}:
+        raise ValueError("Registre d’ascension incomplet")
+    for n in range(2, 21):
+        suivant = niveaux[str(n)]
+        x, h, z = suivant["centre"]
+        if (suivant["numero"] != n or [x, z] != [2751, -4501]
+                or not math.isclose(h, 4.6*(n-1))
+                or tour["axe"][-1] != suivant["axe"][0] or suivant["cotes"][0] != 0
+                or len(suivant["axe"]) != len(suivant["cotes"])
+                or (n < 20 and suivant["cotes"][-1] != 4.6)):
+            raise ValueError(f"Tour, raccord du niveau {n} à contrôler")
+        tour = suivant
+    # Revenir en coordonnées de carte avant de comparer les deux plateaux.
+    # Les origines de hauteur diffèrent de part et d'autre de la porte.
+    x, h, z = tour["centre"]
+    a, b = tour["axe"][-1]
+    vallee = plan("urbus")
+    u, _, v = vallee["centre"]
+    i, j = vallee["axe"][0]
+    if (not math.isclose(h + tour["cotes"][-1], 100.)
+            or [x+a-2834, z+b+218] != [u+i, v+j] or [u+i, v+j] != [-83, -4353]
+            or vallee["cotes"][0] != 32 or vallee["axe"][1][0] <= i
+            or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
+        raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
+    print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")
+
+
 def verifier_couvert(monde=ART.parent / "monde"):
     """Vérifier le plateau, les intervalles lisibles et les comptes de chaque couche."""
     profil = json.loads((monde / "quartier.json").read_text(encoding="utf-8"))
@@ -124,6 +169,7 @@ def verifier_couvert(monde=ART.parent / "monde"):
 
 def verifier():
     verifier_geometrie()
+    verifier_traversee()
     verifier_couvert()
     nombre = 0
     notices = ["Ressources de Poly Haven", "CC0 1.0 · https://polyhaven.com/license", ""]

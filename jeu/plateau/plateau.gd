@@ -32,6 +32,7 @@ var sols: Dictionary = {}
 var actives: Dictionary = {}
 var liquides: Dictionary = {}
 var ancre := LOIN
+var en_veille:=false
 var position_vue := Vector3.INF
 var marcheur := Vector3.ZERO
 var charges := 0
@@ -505,7 +506,31 @@ func _vue(p: Vector3) -> void:
 			liquides[id].queue_free()
 			liquides.erase(id)
 
+func suspendre() -> void:
+	if en_veille: return
+	en_veille=true
+	# Le jeu conserve les index et les ressources communes de l'atelier.
+	# Rendre les instances du sol, de l'eau, de la végétation et des quartiers.
+	for dalle:MeshInstance3D in actives.values(): dalle.queue_free()
+	for rive:MeshInstance3D in liquides.values(): rive.queue_free()
+	for corps:StaticBody3D in sols.values():
+		corps.collision_layer=0
+		corps.queue_free()
+	retraits+=actives.size()
+	sortie_sol+=sols.size()
+	actives.clear()
+	liquides.clear()
+	sols.clear()
+	disque_charge=false
+	disque_fin=false
+	ancre=LOIN
+	position_vue=Vector3.INF
+	flore.suspendre()
+	bati.suspendre()
+	monde.logis.suspendre()
+
 func suivre(oeil: Vector3, pied: Vector3, force: bool=false) -> void:
+	if en_veille: return
 	if erreurs: return
 	var t := Time.get_ticks_usec()
 	mobiliser(pied)

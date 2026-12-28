@@ -40,12 +40,15 @@ var suivant: Control
 var carte: Control
 var promenades:=false
 const Seuils=preload("res://plateau/passages.gd")
-const SITES=["Grotte","Medai","Tour"]
-const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe   ·   Niveau 1"]
+const SITES=["Grotte","Medai","Tour","Urbus"]
+const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus"]
 var passages:Node3D
 var souterrain:=""
 var montrer_trace:=true
 var bouton_passages:Button
+var vue_urbus:Button
+var enregistrer_halte:Button
+var retour_halte:Button
 var pistes: Array[RefCounted]=[]
 var famille:=1
 var choix:=0
@@ -213,7 +216,7 @@ func ouvrir(nom: String) -> void:
 		var retour:="Valider    Échap" if page=="options" else "Retour    Échap"
 		_bouton(panneau,retour,Rect2(867,28,172,42),func():action.emit("retour"),false,true)
 		if page=="options":
-			_label(panneau,"A I N C R A D     /     0 1",39,25,399,29,14,OR,gras)
+			_label(panneau,"A I N C R A D",39,25,399,29,14,OR,gras)
 			_label(panneau,"Réglages",36,49,746,61,49,BLANC,titre)
 			_options()
 		else:
@@ -227,7 +230,7 @@ func _accueil() -> void:
 	panneau.size = Vector2(434,810)
 	corps.add_child(panneau)
 	_label(panneau,"P R O M E N A D E",90,75,349,32,19,OR,gras)
-	_label(panneau,"PREMIER PLATEAU",91,107,349,25,13,CLAIR,gras)
+	_label(panneau,"DE LA CITÉ DU DÉPART À URBUS",91,107,349,25,13,CLAIR,gras)
 	_label(panneau,"Aincrad",0,133,511,119,104,BLANC,titre)
 	var descriptions := [
 		["Reprendre" if pause else "Partir de la Cité", "jouer", "Entrée"],
@@ -236,9 +239,12 @@ func _accueil() -> void:
 		["Réglages","options",""],
 		["Lancer en VR","vr","OpenXR"],
 		["Quitter","quitter",""]]
+	if not pause and passages and passages.halte:
+		var halte:String=passages.halte.titre()
+		if not halte.is_empty(): descriptions.insert(1,["Reprendre ma halte","halte",halte])
 	for i in descriptions.size():
 		var desc: Array = descriptions[i]
-		var y := 292.+i*62.
+		var y := 292.+i*62. if descriptions.size()==6 else 274.+i*55.5
 		var cle: String = desc[1]
 		var b := _bouton(panneau,desc[0],Rect2(1,y,372,51),func():action.emit(cle),i==0)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -595,7 +601,7 @@ func _plan() -> void:
 		_promenades()
 		return
 	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grottes, ruines et tour du labyrinthe"
+	bouton_passages.tooltip_text="Grotte, ruines, vingt niveaux de la tour et arrivée à Urbus"
 	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
 	marches.tooltip_text="I    Choisir un parcours à pied"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
@@ -672,51 +678,88 @@ func _tracer_passage() -> void:
 	if mini: mini.afficher_trace=montrer_trace
 	ouvrir("plan")
 
+func _zoom_urbus(quartier:bool) -> void:
+	if quartier: carte.quartier()
+	else: carte.cadrer()
+	vue_urbus.text="Vue vallée" if quartier else "Vue de la ville"
+
 func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
+	if souterrain=="Urbus":
+		_zoom_urbus(i>=2)
+
 	carte.queue_redraw()
 	legende.text=t[3]
 
+func _garder_halte() -> void:
+	var erreur:int=passages.halte.retenir(passages)
+	if erreur==OK:
+		enregistrer_halte.text="Position enregistrée"
+		retour_halte.disabled=false
+		retour_halte.text="Reprendre    ·    "+passages.halte.titre()
+	else:
+		enregistrer_halte.text="Échec de l’écriture"
+
+func _signet(dedans:bool) -> void:
+	var nom:String=passages.halte.titre()
+	var possible:bool=dedans and passages.halte.disponible(passages)
+	var message:="Enregistrer ma position" if possible else "Enregistrement à pied"
+	enregistrer_halte=_bouton(panneau,message,Rect2(39,611,281,40),_garder_halte,false,true)
+	enregistrer_halte.disabled=not possible
+	enregistrer_halte.tooltip_text="Un seul emplacement, commun à la tour et au plateau 002. Remplace la halte précédente." if possible else "Dans la tour ou à Urbus, ouvre ton plan à pied et à l’arrêt."
+	retour_halte=_bouton(panneau,("Reprendre    ·    "+nom) if not nom.is_empty() else "Aucune halte",Rect2(331,611,289,40),func():action.emit("halte"),false,true)
+	retour_halte.disabled=nom.is_empty()
+	retour_halte.tooltip_text="Retrouver la position et le regard enregistrés sur cet ordinateur."
+
 func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
-	var d:Dictionary=passages.plan if dedans else du_jeu._json("passages").lieux[souterrain]
+	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
 	var indice:=SITES.find(souterrain)
-	_label(panneau,"Passages du premier plateau",36,13,469,61,36,BLANC,titre)
+	_label(panneau,"Passages et plateaux",36,13,469,61,36,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
-	_bouton(panneau,"Plateau",Rect2(708,28,144,42),func():region_plan(0),false,true)
+	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
 	for j in SITES.size():
-		var tab:=_onglet_plan(TITRES[j],Rect2(39+336*j,83,328,40),func():choisir_passage(SITES[j]),j==indice,16)
+		var tab:=_onglet_plan(TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
-	carte.size=Vector2(581,509)
+	var halte:bool=passages!=null and souterrain in ["Tour","Urbus"]
+	carte.size=Vector2(581,458 if halte else 509)
+	if halte: _signet(dedans)
 	carte.trace=montrer_trace
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
+	if souterrain=="Urbus":
+		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.pas>1.6),false,true)
 	if dedans:
 		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2)
 	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
-	detail+=["64 marches","4 volées","Palier à 4,6 m"][indice]
+	detail+=["64 marches","4 volées","Palier à 4,6 m",""][indice]
+	if souterrain=="Urbus": detail="%.0f m    ·    Falaise, prairie et ville"%d.longueur
+	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
 	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
 	var ys:=177.
+	var pas_etape:=30 if d.stations.size()>7 else 34
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
-		if souterrain=="Tour" and i==2: nom="Escalier et palier"
-		var b:=_bouton(panneau,"  %d     %s"%[i+1,nom],Rect2(644,ys+i*34,395,31),
+		if souterrain=="Tour" and i==2 and d.get("numero",1)<20: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
+		var b:=_bouton(panneau,"  %d     %s"%[i+1,nom],Rect2(644,ys+i*pas_etape,395,pas_etape-3),
 				func():_voir_etape(i,t),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size",15)
 		b.mouse_entered.connect(func():_voir_etape(i,t))
 		b.focus_entered.connect(func():_voir_etape(i,t))
-	legende=_label(panneau,"",645,ys+d.stations.size()*34,391,79,15,CLAIR)
+	legende=_label(panneau,"",645,ys+d.stations.size()*pas_etape,391,79,15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	if souterrain=="Tour":
-		_label(panneau,"Seul le premier niveau de la tour est ouvert.\nLe palier ramène à la salle de repos par le même escalier.",645,386,384,100,16,OR)
+	if souterrain=="Tour" and d.get("numero",1)<20:
+		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
 	_label(panneau,"Voyager vers un accès extérieur",645,524,391,34,16,OR,gras)
-	for j in d.reperes.size():
-		var id:=int(d.reperes[j])
-		var b:=_bouton(panneau,"  "+Seuils.SEUILS[id][3],Rect2(644,562+j*47,395,41),func():point.emit(id),false,true)
+	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
+	for j in acces.size():
+		var id:=int(acces[j])
+		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
+		var b:=_bouton(panneau,"  "+titre_acces,Rect2(644,562+j*47,395,41),func():point.emit(id),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
 	var depart:=0
@@ -729,5 +772,6 @@ func _plan_passage() -> void:
 				proche=distance
 				depart=i
 	_voir_etape(depart,d.stations[depart])
+	if dedans and souterrain=="Urbus" and carte.ici.length()>166.: _zoom_urbus(false)
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
-	_label(panneau,["Récit annexe","Récit annexe","Romans et animé"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)
+	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

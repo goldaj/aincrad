@@ -1,13 +1,16 @@
 shader_type spatial;
-// La voûte appartient au premier décor. Le dessus n'est jamais un autre sol.
+// Sous-face du plateau supérieur. Le dessus n'est pas un sol jouable.
 render_mode cull_front, unshaded, shadows_disabled, fog_disabled, depth_draw_never;
 #include "brume_voute.gdshaderinc"
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
 uniform float soir;
 uniform vec3 soleil;
 uniform float limite=750.;
+uniform vec2 axe_tour=vec2(2751.,-4501.);
 uniform float plein_detail=0.;
 uniform bool decouper=false;
+uniform vec2 centre_plateau=vec2(2834.,-218.);
+uniform float rayon_plafond=4933.5;
 varying vec3 monde;
 varying float irregularite;
 
@@ -38,8 +41,8 @@ void vertex() {
 	}
 	monde = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	vec2 p = monde.xz;
-	float d = distance(p,vec2(2751.,-4501.));
-	float r = length(p-vec2(2834.,-218.));
+	float d = distance(p,axe_tour);
+	float r = length(p-centre_plateau);
 	// La transition avec le fond dépend du regard continu et s'achève
 	// dans la grille fine. Aucun relief proche ne suit le pivot par bonds.
 	float hauteur=max(6.,100.-CAMERA_POSITION_WORLD.y);
@@ -48,7 +51,7 @@ void vertex() {
 	if (plein_detail>.0) proche=max(proche,1.-smoothstep(.0,76.,trajet-plein_detail));
 	vec2 decale=p+soleil.xz*2.6;
 	float h=parement(p,r);
-	float cote=parement(decale,distance(decale,vec2(2834.,-218.)));
+	float cote=parement(decale,distance(decale,centre_plateau));
 	irregularite=h*proche;
 	lumiere=clamp((cote-h)*.366,-.44,.44)*proche;
 	VERTEX.y = mix(-.09*proche,clamp(irregularite,-9.6,4.35),smoothstep(185.,263.,d));
@@ -66,9 +69,9 @@ float filet(float s, float demi) {
 }
 
 void fragment() {
-	vec2 xz=monde.xz-vec2(2834.,-218.);
+	vec2 xz=monde.xz-centre_plateau;
 	float r=length(xz);
-	if (r>4933.5 || CAMERA_POSITION_WORLD.y>103.75) discard;
+	if (r>rayon_plafond || CAMERA_POSITION_WORLD.y>103.75) discard;
 	vec3 dir=normalize(monde-CAMERA_POSITION_WORLD);
 	float d=length(monde-CAMERA_POSITION_WORLD);
 	// Les couches de brume font disparaître le dessin des plaques en vue rasante.
@@ -78,7 +81,7 @@ void fragment() {
 	float a=texture(bruit,monde.xz*.0032).r;
 	float b=texture(bruit,monde.xz*.0093-vec2(a*.037)).r;
 	float lit=pow(max(.0,dot(soleil,dir)),9.);
-	float support=distance(monde.xz,vec2(2751.,-4501.));
+	float support=distance(monde.xz,axe_tour);
 	float tour=1.-smoothstep(149.,206.,support);
 	float fractal=texture(bruit,monde.xz*.042+vec2(b*.052,a*.027)).r;
 	// Un réseau de voussoirs accompagne la roche, avec une seule bague

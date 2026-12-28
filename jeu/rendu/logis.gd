@@ -127,6 +127,20 @@ func _retirer(id:String) -> void:
 	actifs.erase(id)
 	_coque(id,false)
 
+func terminer_lectures() -> void:
+	# Chaque requête asynchrone doit être consommée, même si la visite
+	# se termine avant la prochaine mise à jour des maisons.
+	for d:Dictionary in fiches.values():
+		if d.attente:
+			ResourceLoader.load_threaded_get(d.chemin)
+			d.attente=false
+
+func suspendre() -> void:
+	terminer_lectures()
+	for id:String in actifs.keys(): _retirer(id)
+	for d:Dictionary in fiches.values(): d.erase("modele")
+	charge=false
+
 func suivre(oeil:Vector3, pied:Vector3) -> void:
 	# La caméra libre peut s'approcher sans transférer les appuis du marcheur.
 	if actifs.is_empty() and not charge and minf(oeil.length_squared(),pied.length_squared())>160.*160.:

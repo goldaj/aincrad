@@ -289,15 +289,16 @@ func _ecouter(p: Vector3) -> void:
 
 func passage(nom:String, plan:Dictionary={}) -> void:
 	galerie=nom
+	var dehors:=nom in ["","Urbus"]
 	sources.clear()
 	echantillon=Vector3.INF
 	if nom=="Grotte":
 		for q:Array in plan.bassins:
 			sources.append(Vector3(plan.centre[0]+q[0],q[1],plan.centre[2]+q[2]))
-	if not nom.is_empty():
+	if not dehors:
 		reverberation.room_size=.831 if nom=="Medai" else (.713 if nom=="Grotte" else .564)
 	for s in semelles:
-		s.bus=&"Master" if nom.is_empty() else BUS_GALERIE
+		s.bus=&"Master" if dehors else BUS_GALERIE
 
 var abri:=0.
 

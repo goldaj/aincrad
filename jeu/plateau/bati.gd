@@ -176,12 +176,27 @@ func _sol(pied: Vector3) -> void:
 		if d<=CONTACT*CONTACT:
 			if not contacts.has(i): _appuis(i)
 		elif d>(CONTACT+24.)*(CONTACT+24.) and contacts.has(i):
-			var ancre: Node3D=contacts[i]
-			appuis.remove_child(ancre)
-			ancre.queue_free()
-			contacts.erase(i)
-			volumes-=int(secteurs[i][2][3][2])
-			sorties_sol+=1
+			_rendre_appui(i)
+
+func _rendre_appui(i:int) -> void:
+	var ancre: Node3D=contacts[i]
+	appuis.remove_child(ancre)
+	ancre.queue_free()
+	contacts.erase(i)
+	volumes-=int(secteurs[i][2][3][2])
+	sorties_sol+=1
+
+func suspendre() -> void:
+	set_process(false)
+	retenues.clear()
+	demande.clear()
+	Ensembles.terminer_lectures(chargements)
+	for i:int in visibles.keys(): _retirer(i)
+	for i:int in contacts.keys(): _rendre_appui(i)
+	restitutions+=palettes.size()
+	palettes.clear()
+	dernier_oeil=Vector3.INF
+	dernier_pied=Vector3.INF
 
 func _preparer(cle: String) -> void:
 	if palettes.has(cle) or chargements.has(cle): return

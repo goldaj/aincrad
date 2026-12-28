@@ -1,6 +1,6 @@
 Aincrad
 
-Premier plateau · 0.5.1 · Windows x64
+De la Cité du Départ à Urbus · 0.6.0 · Windows x64
 
 Avec l’installateur, choisissez « Installer et jouer ». Pour les prochaines
 visites, recherchez Aincrad dans le menu Démarrer. Le programme peut être
@@ -30,9 +30,23 @@ Les passages du premier plateau sur PC
   02   Ruines de Medai     Descendez les marches jusqu’au parvis englouti
        et cherchez le canal sec à deux files de colonnes. Après le canal,
        trois volées remontent au portique. Le trajet inverse est ouvert.
-  03   Tour du labyrinthe  Le premier niveau conduit de la porte sud
-       à la salle de repos puis à l’escalier. La visite s’arrête au palier
-       supérieur. Redescendez pour retrouver l’entrée ou utilisez la carte.
+  03   Tour du labyrinthe  Montez les vingt niveaux. Les filets de cuivre
+       longent le chemin et les chevrons indiquent le sens de la montée.
+       Sur le palier, appuyez sur E. Le chiffre romain annonce la destination.
+       Après la grande salle, longez le trône par la droite. La petite porte
+       derrière le siège mène au colimaçon. En haut, appuyez sur E.
+
+  04   Plateau 002 · Urbus  À la sortie, l’escalier est à gauche. Descendez
+       les quatre volées et suivez le chemin de terre dans la prairie.
+       Passez sous la porte sud. Au bout de la rue du marché, montez
+       l’escalier de pierre. L’arche se trouve au milieu de la place.
+       Pour revenir, retrouvez la porte au taureau et appuyez sur E.
+       M → Passages → 002 · Urbus donne aussi accès aux deux extrémités.
+
+  Pour faire une pause, ouvrez M à pied dans la tour ou dans la vallée.
+  « Enregistrer ma position » remplace la halte précédente. Retrouvez-la
+  depuis l’accueil ou le plan de la tour ou d’Urbus, même après avoir quitté.
+  La halte conserve votre emplacement et votre regard. R ramène à la Cité.
 
   M affiche le plan du lieu. Survolez un nom pour le repérer. « Masquer
   le tracé » permet de chercher son chemin. Avec Tab, la mini-carte suit
@@ -65,10 +79,11 @@ Quelques promenades à l’extérieur
   M → Cascades → Chute des lacs. Remontez la grève jusqu’aux bancs de tuf.
   M → Haltes → Cadran des herbes. Faites le tour du cadran à pied.
 
-La promenade à pied s’étend au premier plateau. Vous pouvez sortir du chemin,
-contourner un bâtiment et emprunter les ponts. Les eaux profondes et le vide
-arrêtent la marche. Les bâtiments hors d’Horunka et les autres niveaux
-de la tour restent fermés. L’environnement est vide de personnages et de quêtes.
+La visite comprend le premier plateau, les vingt niveaux de sa tour et
+la vallée d’arrivée du deuxième plateau jusqu’à Urbus. Les autres régions
+du deuxième plateau et les bâtiments hors d’Horunka restent fermés.
+Les passerelles au-dessus de la place sont accessibles en caméra libre.
+L’environnement est vide de personnages et de quêtes.
 
 Sur PC
     ZQSD ou WASD et souris    marcher et regarder
@@ -163,7 +178,7 @@ Vulkan. Gardez le pilote de la carte graphique à jour.
 
 Pour un retour sur une image, appuyez sur F9 au moment du problème.
 Dans l’Explorateur, collez %APPDATA%\Aincrad\Horunka puis ouvrez captures
-ou journaux. Le fichier horunka_*.jsonl associe l’image aux coordonnées,
+ou journaux. Le fichier aincrad_*.jsonl associe l’image aux coordonnées,
 à la direction du regard et aux mesures de performance. Le fichier moteur.log
 contient les messages du moteur. Ces données restent sur ce PC.
 

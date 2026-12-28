@@ -1,0 +1,69 @@
+extends RefCounted
+## Un signet local de promenade, sans modification du point de départ.
+## Repère relatif à la salle, stable si son origine change de plateau.
+var chemin:="user://halte_aincrad.json"
+
+func _init(controle:bool) -> void:
+	if controle: chemin="user://controle/halte_%d.json"%OS.get_process_id()
+
+func lire() -> Dictionary:
+	if not FileAccess.file_exists(chemin): return {}
+	var f:=FileAccess.open(chemin,FileAccess.READ)
+	if not f or f.get_length()>2048: return {}
+	var d:Variant=JSON.parse_string(f.get_as_text())
+	if not d is Dictionary or d.get("format")!="aincrad.halte/1": return {}
+	for cle in ["niveau","x","y","z","cap","tangage"]:
+		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
+	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
+	if (d.niveau==0 and d.get("lieu")!="002.urbus") or (d.niveau>0 and d.get("lieu")!="001.tour"): return {}
+	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
+	if absf(d.y)>150. or maxf(absf(d.x),absf(d.z))>(2400. if d.niveau==0 else 240.): return {}
+	return d
+
+func titre() -> String:
+	var d:=lire()
+	if d.is_empty(): return ""
+	return "Urbus" if d.niveau==0 else "Tour %02d"%int(d.niveau)
+
+func disponible(p:Node) -> bool:
+	return (p.niveau>0 or p.vallee!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0
+
+func retenir(p:Node) -> Error:
+	if not disponible(p): return ERR_UNAVAILABLE
+	var q:Vector3=p.joueur.position-p.salle.position
+	var d:={"format":"aincrad.halte/1","lieu":"001.tour" if p.niveau>0 else "002.urbus",
+		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
+		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
+	var f:=FileAccess.open(chemin+".tmp",FileAccess.WRITE)
+	if not f: return FileAccess.get_open_error()
+	if not f.store_string(JSON.stringify(d)): return ERR_FILE_CANT_WRITE
+	f.flush()
+	var statut:=f.get_error()
+	f.close()
+	if statut!=OK: return statut
+	var dir:=DirAccess.open(chemin.get_base_dir())
+	if not dir: return DirAccess.get_open_error()
+	return dir.rename(chemin.get_file()+".tmp",chemin.get_file())
+
+func reprendre(p:Node) -> void:
+	var d:=lire()
+	if d.is_empty():
+		p.jeu.interface.hud.avis("Aucune halte enregistrée")
+		return
+	var n:=int(d.niveau)
+	if p.actif(): p.liberer()
+	if n==0: p.vers_urbus(p.Urbus.FALAISE)
+	else: p.entrer(42,n)
+	if not p.actif(): return
+	var salle:Node3D=p.salle
+	var q:=salle.position+Vector3(d.x,d.y,d.z)
+	# Attendre la publication des collisions avant de valider le sol exact.
+	await p.get_tree().physics_frame
+	if not is_instance_valid(salle) or p.salle!=salle: return
+	var sol:Vector3=p.appui(q+Vector3.UP*.43)
+	if not sol.is_finite() or absf(q.y-sol.y)>.19 or not p.joueur.accessible(sol):
+		p.jeu.interface.hud.avis("Appui modifié    ·    Reprise au seuil",4.)
+		return
+	p.joueur.placer(sol,d.cap,d.tangage,true)
+	p.suivre(p.joueur.camera.global_position,sol,true)
+	p.jeu.interface.hud.avis("Halte retrouvée    ·    "+titre(),3.4)
