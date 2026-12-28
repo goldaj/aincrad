@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**113 propositions ou vérifications sur 69 étages.** Pour 34 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**115 propositions ou vérifications sur 71 étages.** Pour 36 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,13 +11,13 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 23 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 44 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 46 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 14 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1395,6 +1395,24 @@ Le guide distingue la taille de la Cité du Départ et une population plus nombr
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 051
+
+**[Fiche et passages de référence](../../etages/051.md)** · connaissance du SAO initial 0 %
+
+### F116 · Habitat isolé et seuil de transfert
+
+**Libre** · Reis123 · Shattered, ch. 228 · texte<br>
+[Chapitre](https://en.webnovel.com/book/25543079706469105/91901508223817992) · [Présentation de l'auteur](https://www.webnovel.com/book/25543079706469105)
+
+La fiction place un grand logement au bord d'un lac hors du bourg protégé. La desserte des pièces combine étage, escalier et couloir ; un espace de transfert est latéral à l'entrée.
+
+**Usage proposé** — Examiner une variante libre d'habitat isolé, avec zone d'accueil et liaison distinctes des espaces domestiques.<br>
+**Limite** — Les jeux IF décrivent une ville en cuvette, sans attester ce logement ni le lac adjacent. Ne pas importer le nom, les quantités de pièces ou le rayon de protection spécifiques au récit. Licence de réutilisation non vérifiée ; aucun asset, plan ni texte d'origine repris.
+
+**Contrôle** — [Annonce IF 51](https://store.steampowered.com/news/app/2371630/view/5395937983660551522) · [Carte IF](https://saoif.nayu.fun/map/?lang=ja#floor/51).
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 052
 
 **[Fiche et passages de référence](../../etages/052.md)** · Aucune géographie confirmée · connaissance du SAO initial 0 %
@@ -1710,6 +1728,24 @@ Le lecteur imagine un futur canal commercial, un point de contrôle et un habita
 **Limite** — Le billet présente une extrapolation et renvoie à une conversation avec une IA ; l'image ou la vidéo du jeu n'a pas été vérifiée. Le canal est un projet proposé par le lecteur, pas un cours d'eau attesté. Aucun axe géographique, mesure ou licence de réutilisation confirmé. Ne pas importer le récit politique comme fait du jeu ni du roman.
 
 **Contrôle** — [Presse IF 69](https://dengekionline.com/article/202406/6863) · [Carte de joueurs IF](https://saoif.nayu.fun/map/?lang=ja#floor/69) (ne montrent pas ce projet de canal).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 070
+
+**[Fiche et passages de référence](../../etages/070.md)** · connaissance du SAO initial 0 %
+
+### F117 · Eau et cavité à la lisière du bois
+
+**Libre** · Kuuhaku_28 · Multiverse: Journey of Desperado, ch. 191 · texte<br>
+[Chapitre](https://www.webnovel.com/book/29892661600743405/82252442347041696) · [Présentation de l'auteur](https://www.webnovel.com/book/29892661600743405)
+
+Un récit de lecteur situe un chemin menant à une cascade dont l'entrée de cavité est peu visible ; roches humides et lumière réfléchie. Un grand arbre sert de repère dans le secteur exploré.
+
+**Usage proposé** — Examiner une transition entre végétation, eau et roche sombre comme option de paysage, sans reprendre la scène ni ses dispositifs narratifs.<br>
+**Limite** — Fiction multivers, traductions automatiques déclarées ; pas d'orientation du cours d'eau, hauteur de chute ni raccord aux quartiers forestiers IF attestés. Licence de réutilisation non vérifiée ; aucun asset ni texte d'origine repris.
+
+**Contrôle** — [Annonce IF 70](https://store.steampowered.com/news/app/2371630/view/1842846814439052) · [Carte IF](https://saoif.nayu.fun/map/?lang=ja#floor/70).
 
 [Retour aux étages](#accès-par-étage)
 

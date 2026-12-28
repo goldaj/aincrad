@@ -110,3 +110,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Fractured Daydream :** GFDSTREA, GFDPHILIA et GFDDLC3, [notices japonaises de l'éditeur](jeux-derives.md#fractured-daydream--distinguer-le-passé-alternatif-et-galaxia), distinction explicite de la continuité du Hollow Area et de Galaxia ; champ neigeux et source thermale sans étage. 1 849 sources, 1 665 URL. Aucun score, plan ou visuel supplémentaire.
+
+
+**28 décembre, 51ᵉ et 70ᵉ :** FREAVER51 et FDESP70, [F116](../cartes/lecteurs.md#étage-051) et [F117](../cartes/lecteurs.md#étage-070), deux textes de lecteurs en anglais et signatures vérifiées. Habitat isolé, relation eau/cavité ; options sans adoption, 1 851 sources / 1 667 URL, 115 propositions sur 71 étages dont 36 à K=0. Aucun score ou plan modifié.
