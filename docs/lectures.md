@@ -70,3 +70,7 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 ## Éviter les faux positifs
 
 Le deuxième niveau d’une auberge, l’étage d’un hôpital, un niveau de difficulté, le front du jour et le plateau où se déroule la scène sont cinq informations différentes. Par exemple, T4 §2187 désigne un étage hospitalier. Le 63ᵉ de T2 §844 est le front et le 55ᵉ est le lieu de l’expédition. Les numéros 80 et 99 associés à la Cathédrale centrale dans les romans ultérieurs ne sont pas des preuves sur Aincrad.
+
+## Nouveau contrôle des exemplaires disponibles · 28 décembre 2026
+
+Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture technique de `content.xml` dans les 8 ODT, avec la convention § ci-dessus : les nombres de paragraphes concordent tous (T1 2 902, T2 2 972, T3 2 724, T4 2 650, T5 2 343, S 1 188, G1 1 164, G2 169). Aucun ODT ne contient d'image embarquée dans son dossier Pictures. Ce contrôle confirme la correspondance des exemplaires ; il ne remplace ni la lecture ciblée antérieure ni la relecture séquentielle des passages peu indexés. Les PDF et leurs illustrations restent à vérifier directement dans ce nouveau parcours. Aucun fichier privé, extrait textuel ni chemin personnel n'est publié.
