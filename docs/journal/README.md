@@ -721,3 +721,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 20 h 42 — [76](../../etages/076.md) : F120/F121, lectures ciblées de ソーナ et 夕凪楓, colline périurbaine et niveaux d'hébergement. [Dossier lecteurs](../cartes/lecteurs.md#étage-076), 1 859 références / 1 675 URL, 119 propositions sur 73 étages dont 38 à K=0. Aucun score, plan, observation codée ni modification du jeu.
 
 - **Assistant**, 20 h 47 — [79](../../etages/079.md) et [80](../../etages/080.md) : F122–F124, quatre passages japonais ciblés, variantes centre/eau, repos littoral et tour proche. [Dossier lecteurs](../cartes/lecteurs.md#étage-079), 1 863 références / 1 679 URL, 122 propositions sur 75 étages dont 40 à K=0. Aucun score, plan, observation codée ni modification jeu.
+
+- **Assistant**, 20 h 54 — [AJ04](../visuel/04.md#fenêtre-20002330) 15 vues 20:00–23:30 : disposition de chambre sous paroi inclinée, fenêtre haute, mobilier et intervalle de circulation ; emplacement et niveau non établis, générique exclu. [Registre](../visuel/README.md), 421 examens, AJ04 terminé par fenêtres. Suite AJ05. Aucun score, plan, observation codée ni modification du jeu.
