@@ -128,3 +128,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, programmes de cinéma Progressive :** [ARF20 et ARF13](livrets-progressive.md#programmes-de-cinéma--dessins-de-production-à-rechercher-28-décembre-2026), notices japonaises des programmes de 48 et 52 pages ; nouveau document catalogué, un ancien complété. 1 864 références / 1 680 URL. Pages intérieures non consultées, des planches à rechercher ; aucune image, observation ou note ajoutée.
+
+
+**28 décembre, IF 70 :** [ST70 et IF70D26](integral-factor.md#70ᵉ--deux-bandeaux-officiels-de-la-campagne-de-septembre-2026), deux bandeaux de campagne examinés et directement liés dans la fiche 70. Date de préannonce distinguée de la sortie. 1 865 sources / 1 681 URL, aucune nouvelle image privée, observation ou note.
