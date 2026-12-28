@@ -4,6 +4,10 @@
 
 Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’éditeur](https://www.bandainamcoent.com/news/sword-art-online-retrospective) situent les jeux dans leurs continuités. Ces pages, les communiqués et les guides de parcours ne valent pas une partie complète de chaque titre. Les lieux proviennent de cartes, de noms de zones ou de descriptions. Lorsqu’une annonce n’indique qu’un point de départ, son nom ne décrit pas le plateau entier.
 
+### Qualification des continuités par les producteurs
+
+[Entretien Bandai Namco de 2020 avec le producteur Futami](https://funfare.bandainamcoent.co.jp/5444/), lu le 28 décembre 2026 : il distingue le principe des adaptations mobiles, généralement proches du matériau d'origine, de la continuité construite pour la série de jeux sur consoles, qui diverge de l'anime et des romans. Il présente Alicization Lycoris comme un jalon de cette continuité, dont la réutilisation future n'était pas prévue. C'est un témoignage de production daté, pas une règle d'identité géométrique : même une adaptation mobile ne garantit pas la topographie de chaque plateau. Le catalogue des jeux maintient donc les variantes séparées ; aucune promotion K/E.
+
 ## Echoes of Aincrad
 
 [Plans des deux plateaux, traversées et divergences](echoes.md) · [177 repères croisés par secteur](echoes-reperes.md).
