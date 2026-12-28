@@ -66,3 +66,14 @@ Passage relu en entier dans les deux fichiers le 28 décembre 2026 ; mêmes scè
 | Clairière de 7 à 8 m et tour distante d'environ 100 m. | G1 §82–87, S §81–86 | Confirmation de la lecture antérieure, pas de nouveau décompte. Le changement de regard de 90° ne donne aucun azimut absolu. |
 
 Pistes de détaillage du premier labyrinthe ; elles restent à confronter à l'original japonais et à intégrer avec les registres/observations existants. Aucun score, plan ou nouvelle observation numérotée à cette étape.
+
+## Relecture séquentielle d'Aria · S et G1, §121–240
+
+Le 28 décembre 2026, lecture intégrale des deux traductions parallèles. Le panorama (G1 §127–134, S §128–136) confirme les valeurs et orientations déjà recensées : diamètre du plateau, enceinte de la Cité, massifs, lacs, tour et largeur du bourg. Il s'agit de la même description, pas d'une nouvelle mesure ni d'un témoin indépendant.
+
+- G1 §159–160 et S §162–163 : une petite voie adjacente à la rue permet de rejoindre un endroit en retrait, au pied d'une habitation de PNJ. Repère de morphologie locale (venelle et bâti résidentiel), sans largeur, position, cul-de-sac ni plan de quartier attestés.
+- G1 §197 et S §197 : parois blanches des moulins nuancées d'orange après 15 h, déjà recensées. Le français les décrit autour de la ville tandis que l'anglais les rattache à sa silhouette ; impossible d'en déduire une couronne régulière de moulins.
+- G1 §205 et S §205 : plusieurs fontaines assurent un accès à l'eau ; G1 §208 situe un banc en bois dans l'angle de l'espace ouvert de la fontaine du centre. Le français indique seulement sa proximité avec la fontaine ; pas de coin précisément positionné sans le japonais. Ne pas confondre cette place avec l'amphithéâtre.
+- G1 §227, 236 et S §228, 237 : mention d'une activité dans un village précédent et temps estimé de quête, sans identité de ferme ou itinéraire supplémentaire à ce stade.
+
+Détaillage candidate de Tolbana à recouper, aucune nouvelle observation numérotée ou cote ; K/E et plans inchangés.
