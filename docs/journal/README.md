@@ -643,3 +643,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 18 h 09 — S/G1 §721–840 intégralement relus, [Aria](../sources/aria.md) et [1](../../etages/001.md) : ouvertures hautes latérales, nuance trous/alcôves, portes ouvertes et progression des éclairages ; dimensions 20 × 100 m déjà confirmées, aucune nouvelle cote. [Registre](../lectures.md) complété ; pas de score, plan ou observation codée modifié.
 
 - **Assistant**, 18 h 11 — [IF 36](https://dengekionline.com/article/202610/92386) : deux bandeaux de décor réellement examinés, un troisième de récompense exclu ; qualification d'apparence cristalline, aucun parcours ni nappe d'eau attestée. [Dossier IF](../sources/integral-factor.md), source déjà inscrite, aucun score ni plan modifié.
+
+- **Assistant**, 18 h 18 — F1 p. 33–40 lues, dont planche p. 36 (40/322). [Roman](../sources/sao-1-2.md) et [Cité](../sources/cite-depart.md) : confirmation du désaccord de mobilier urbain, plafond et château/palais ; la figure de l'annonce n'est pas un étalon architectural. [Registre](../lectures.md) complété, aucune nouvelle cote, observation codée, score ni plan.
