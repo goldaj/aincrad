@@ -53,3 +53,16 @@ La distinction japonaise entre 一階 et 二階 se rapporte au logement. Chaque 
 ## Les autres accès
 
 Les [deux récits annexes](premiers-jours.md) donnent le rôle des portes de la Cité du Départ, la traversée de la barrière rocheuse et une seconde vue du bourg. Garder la place à la fontaine et l’amphithéâtre distincts. Un [erratum d’Aniplex](../divergences.md#d113) concerne Urbus au 2ᵉ.
+
+## Relecture séquentielle du début d'Aria · S et G1, §1–120
+
+Passage relu en entier dans les deux fichiers le 28 décembre 2026 ; mêmes scènes, traductions parallèles, pas deux témoins indépendants.
+
+| Indice | Repères contrôlés | Portée |
+|---|---|---|
+| Ligne de vue entre un angle de carrefour et une personne appuyée contre le mur d'un couloir, à environ 15 m. | G1 §13–17, S §12–16 | La distance concerne le point de vue du personnage ; elle ne fixe ni largeur de couloir ni entraxe des carrefours. |
+| Ordres de grandeur du retour depuis ce secteur : environ une heure jusqu'à la sortie du dédale, puis une demi-heure de marche rapide vers le bourg le plus proche. | G1 §43–47, S §43–47 | Temps estimés par un personnage ; terrain et vitesse non uniformes, aucune longueur déduite, aucun chemin direct imposé. |
+| Reconnaissance d'une salle de repos : quatre coins signalés par des sources lumineuses colorées, sol de pierre froide, absence de lit, bruits d'activité alentour. | G1 §55, S §55 | La couleur exacte n'est pas donnée ; le texte anglais exclut l'entrée des monstres, le français plutôt leur apparition. Ne pas en déduire une barrière physique, ni une répartition universelle des salles. L'heure de repos évoquée est pratique, pas un délai imposé par le système. |
+| Clairière de 7 à 8 m et tour distante d'environ 100 m. | G1 §82–87, S §81–86 | Confirmation de la lecture antérieure, pas de nouveau décompte. Le changement de regard de 90° ne donne aucun azimut absolu. |
+
+Pistes de détaillage du premier labyrinthe ; elles restent à confronter à l'original japonais et à intégrer avec les registres/observations existants. Aucun score, plan ou nouvelle observation numérotée à cette étape.
