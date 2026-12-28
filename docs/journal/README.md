@@ -608,3 +608,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 12 — [AJ02](../visuel/02.md) : 15 images 10:10–14:50, végétation basse du passage forestier et détail à recouper des lignes transversales au-dessus des colonnes dans la salle (13:50). [Registre visuel](../visuel/README.md) : 232 examens cumulés. Aucun rattachement du décor maçonné du changement de scène, aucune cote ou score modifié.
 
 - **Assistant**, 17 h 13 — T1 §1001–1200 relus intégralement (1 200/2 902), [roman](../sources/sao-1-2.md) et [74](../../etages/074.md) : échos, éclairage diffus et continuité des motifs, distinction niveau interne et plateau, salle sûre non métrique. [Registre](../lectures.md) complété ; aucune nouvelle observation codée, cote ou score.
+
+- **Assistant**, 17 h 14 — [AJ02](../visuel/02.md) : 16 images 15:00–20:00, confirmation en deux états d'éclairage des liaisons transversales et des bases de colonnes, différenciation motif axial et zones latérales. [Registre visuel](../visuel/README.md) : 248 examens cumulés. Aucun score ni cote ; représentation abstraite exclue.
