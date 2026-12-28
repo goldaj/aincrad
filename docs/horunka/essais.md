@@ -72,13 +72,13 @@ L'option `--existant` de [livrer.py](../../outils/horunka/livrer.py) assemble un
 
 ## Exploiter les retours
 
-Dans le jeu sur écran, **F3** affiche la cadence, le graphe des temps d’image et les principaux compteurs. **F9** écrit une image PNG et un événement `capture` avec le fichier, le mode de déplacement, la position et les angles. Pour retrouver un point de vue, chercher le nom exact du PNG dans les fichiers `horunka_*.jsonl`. Les coordonnées sont locales, en mètres. Les captures n'ont pas de purge automatique.
+Dans le jeu sur écran, **F3** affiche la cadence, le graphe des temps d’image et les principaux compteurs. **F9** écrit une image PNG et un événement `capture` avec le fichier, le mode de déplacement, la position et les angles. Pour retrouver un point de vue, chercher le nom exact du PNG dans les fichiers `aincrad_*.jsonl` depuis la 0.5.1 ou `horunka_*.jsonl` pour les sessions plus anciennes. Les nouvelles captures portent elles aussi le préfixe `aincrad_`. Les coordonnées sont locales, en mètres. Les captures n'ont pas de purge automatique.
 
 ```powershell
 $racine = Join-Path $env:APPDATA 'Aincrad\Horunka'
 $image = Get-ChildItem "$racine\captures" -Filter '*.png' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if ($image) {
-    Select-String -Path "$racine\journaux\horunka_*.jsonl" -SimpleMatch -Pattern $image.Name |
+    Select-String -Path "$racine\journaux\*.jsonl" -SimpleMatch -Pattern $image.Name |
         ForEach-Object { ($_.Line | ConvertFrom-Json).data } |
         Select-Object fichier,position,angles,mode,lieu,qualite,horizon
 }

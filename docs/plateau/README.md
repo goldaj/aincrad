@@ -2,7 +2,7 @@
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Aincrad 0.5.1 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip.sha256)
+**[Aincrad 0.5.1 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip.sha256)
 
 La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md) et les [trois passages](passages.md). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
@@ -10,17 +10,17 @@ La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d�
 
 ## Première sortie
 
-1. Téléchargez **[Aincrad-Windows.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
+1. Téléchargez **[Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
 2. Choisissez **Installer et jouer**. L’installation se fait dans votre session Windows, dans `%LOCALAPPDATA%\Programs\Aincrad`. Le jeu se lance sur écran. Vous pourrez le rouvrir depuis Démarrer. L’installateur laisse intact un raccourci de bureau déjà nommé Aincrad.
 3. Appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
 
-**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions comprennent les mêmes ressources et les lanceurs facultatifs `Aincrad-Passages.cmd` et `Aincrad-Horunka.cmd`.
+**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions contiennent le même jeu. Les commandes de mesure, de rendu léger et de casque sont regroupées dans le dossier `Options`.
 
 Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais.md#version-windows-051) sont disponibles avec les deux ZIP. La désinstallation depuis les applications Windows conserve les préférences et les captures.
 
 **M → Passages** vous conduit à l’une des cinq entrées. Avancez et appuyez sur **E** pour entrer, **L** pour la lanterne. La grotte et les ruines se traversent dans les deux sens. La tour se visite jusqu’au palier. **M → Maisons** place le joueur au perron de son choix.
 
-Pour une première balade de deux minutes, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
+Pour une première balade d’un peu plus d’une minute, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
 
 Pour sortir de la ville à pied, sélectionnez **Traversées → Horunka → Grande place** puis **Inverser le sens** avant de partir. Au-delà de la porte nord-ouest, la route traverse la prairie et le pont des châtaigniers avant de remonter dans le bois. Pour une traversée plus courte au nord du plateau, essayez le [pont suspendu de Tolbana](vues/pont-de-tolbana.png).
 
@@ -36,38 +36,38 @@ La flèche turquoise indique votre position et la direction du regard. Le nord r
 
 ### Choisir sa balade
 
-Les 48 promenades se prennent dans les deux sens. Les distances suivent les chemins sur le plan. Les durées ci-dessous sont des estimations pour une marche continue à 3,32 m/s, hors pauses et dénivelé.
+Les 48 promenades se prennent dans les deux sens. Les durées sur écran sont estimées à partir des distances arrondies du tableau, à 6,25 m/s en marchant et 10 m/s en courant. Elles excluent les pauses, les changements d’allure et le dénivelé.
 
-| Envie | Où chercher | Trajet | Au pas |
-|---|---|---|---:|
-| Regarder les arbres s’ouvrir sur une clairière | Découvertes | Dernier bois → Clairière · 60 m | 18 s |
-| Traverser le pont suspendu et gagner la ferme | Découvertes | Tolbana → Ferme · 235 m | 1 min 11 |
-| Descendre entre les murs de pierre jusqu’au vide | Découvertes | Portail → Bord du vide · 141 m | 43 s |
-| Lire la façade depuis la grande place | Cité | Place → Basilique · 433 m | 2 min 11 |
-| Suivre le bord de l’eau jusqu’au bois du ponton | Détours | Prairie → Jetée du lac · 979 m | 4 min 55 |
-| Remonter les racines au nord du verger | Routes | Horunka → Grotte · 1,63 km | 8 min 12 |
-| Sortir d’Horunka vers la Cité | Routes | Horunka → Porte N.-O. · 2,52 km | 12 min 38 |
-| Passer par la plaine, les marais et le col | Routes | Porte nord → Tolbana · 5,02 km | 25 min 13 |
-| Traverser le plateau par les chemins ouverts | Traversées | Horunka → Tour · 13,11 km | 1 h 06 |
+| Envie | Où chercher | Trajet | Marche | Course |
+|---|---|---|---:|---:|
+| Regarder les arbres s’ouvrir sur une clairière | Découvertes | Dernier bois → Clairière · 60 m | 10 s | 6 s |
+| Traverser le pont suspendu et gagner la ferme | Découvertes | Tolbana → Ferme · 235 m | 38 s | 24 s |
+| Descendre entre les murs de pierre jusqu’au vide | Découvertes | Portail → Bord du vide · 141 m | 23 s | 14 s |
+| Lire la façade depuis la grande place | Cité | Place → Basilique · 433 m | 1 min 09 s | 43 s |
+| Suivre le bord de l’eau jusqu’au bois du ponton | Détours | Prairie → Jetée du lac · 979 m | 2 min 37 s | 1 min 38 s |
+| Remonter les racines au nord du verger | Routes | Horunka → Grotte · 1,63 km | 4 min 21 s | 2 min 43 s |
+| Sortir d’Horunka vers la Cité | Routes | Horunka → Porte N.-O. · 2,52 km | 6 min 43 s | 4 min 12 s |
+| Passer par la plaine, les marais et le col | Routes | Porte nord → Tolbana · 5,02 km | 13 min 23 s | 8 min 22 s |
+| Traverser le plateau par les chemins ouverts | Traversées | Horunka → Tour · 13,11 km | 34 min 58 s | 21 min 51 s |
 
 ### Huit promenades de moins de trois minutes
 
 Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur et redescendre dans le bois, sélectionnez **Corniche → Aiguilles** puis **Inverser le sens**.
 
-| Parcours | Distance | Au pas | Où regarder |
-|---|---:|---:|---|
-| Corniche → Aiguilles | 256 m | 1 min 17 | Suivez les éclats de schiste sous les arbres jusqu’à l’ouverture sur la plaine. |
-| Bois → Prairie | 235 m | 1 min 11 | Sur le pont des châtaigniers, retournez-vous vers la lisière. |
-| Herbages → Couchant | 130 m | 39 s | Essayez **F6** à l’arrivée pour voir le reflet du soir sur le lac. |
-| Joncs → Brumes | 330 m | 1 min 39 | Comparez les épis cuivrés au premier pont et les épis clairs au second. |
-| Défilé → Haut de Rata | 455 m | 2 min 17 | Suivez les changements de hauteur des parois de part et d’autre de la voie. |
-| Carrefour → Sorbier du col | 78 m | 24 s | Après les baies orange, regardez vers le nord. Avec une visibilité de 750 m ou plus, les ailes du moulin apparaissent entre les lisières à près de 700 m. |
-| Falaise → Pont des Hauts | 57 m | 17 s | Arrêtez-vous au milieu du tablier pour regarder les croisillons de la charpente. |
-| Belvédère → Chute des lacs | 194 m | 58 s | Longez la grève jusqu’aux bancs de pierre claire sous la chute. |
+| Parcours | Distance | Marche | Course | Où regarder |
+|---|---:|---:|---:|---|
+| Corniche → Aiguilles | 256 m | 41 s | 26 s | Suivez les éclats de schiste sous les arbres jusqu’à l’ouverture sur la plaine. |
+| Bois → Prairie | 235 m | 38 s | 24 s | Sur le pont des châtaigniers, retournez-vous vers la lisière. |
+| Herbages → Couchant | 130 m | 21 s | 13 s | Essayez **F6** à l’arrivée pour voir le reflet du soir sur le lac. |
+| Joncs → Brumes | 330 m | 53 s | 33 s | Comparez les épis cuivrés au premier pont et les épis clairs au second. |
+| Défilé → Haut de Rata | 455 m | 1 min 13 s | 46 s | Suivez les changements de hauteur des parois de part et d’autre de la voie. |
+| Carrefour → Sorbier du col | 78 m | 12 s | 8 s | Après les baies orange, regardez vers le nord. Avec une visibilité de 750 m ou plus, les ailes du moulin apparaissent entre les lisières à près de 700 m. |
+| Falaise → Pont des Hauts | 57 m | 9 s | 6 s | Arrêtez-vous au milieu du tablier pour regarder les croisillons de la charpente. |
+| Belvédère → Chute des lacs | 194 m | 31 s | 19 s | Longez la grève jusqu’aux bancs de pierre claire sous la chute. |
 
 ### Changer de point de vue
 
-**M → Destinations** donne accès à 90 lieux répartis sur 12 onglets dans la 0.4.1. Le plan **Maisons** est aussi disponible depuis **Horunka → Les dix maisons**. Les numéros du plan rapproché suivent sa propre liste. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif. Les versions 0.3.5 et 0.4.0 conservent leurs 11 onglets et respectivement 82 et 84 destinations.
+**M → Destinations** donne accès à 90 lieux répartis sur 12 onglets depuis la 0.4.1. Le plan **Maisons** est aussi disponible depuis **Horunka → Les dix maisons**. Les numéros du plan rapproché suivent sa propre liste. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif. Les versions 0.3.5 et 0.4.0 conservent leurs 11 onglets et respectivement 82 et 84 destinations.
 
 - **Cascades.** Choisissez **Bassin irisé** pour voir la chute des Sources d’en bas, puis **Jardin des Sources** pour remonter le courant au-dessus du vide. À l’est, la **Chute des lacs** traverse des bancs clairs. Cherchez le pin en surplomb de la **Chute du ravin**.
 - **Balcons.** Depuis la **Flèche des érables**, suivez la sente jusqu’à la balustrade. En vol, descendez le long de la pointe rocheuse et cherchez un terrain libre sous l’îlot. **G** y pose le marcheur. **F** termine le vol à l’endroit où vous l’aviez commencé.
@@ -119,7 +119,7 @@ Commencez en **Équilibré**. Dans **Réglages → Affichage**, choisissez d’a
 
 Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibré. [Depuis la 0.3.1](essais.md#redimensionnement-de-la-fenêtre--031), la résolution 3D s’ajuste après un changement de taille de la fenêtre. La carte et les menus gardent la finesse de l’écran. Le réglage manuel de la résolution prend la main si vous déplacez son curseur.
 
-**Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Aincrad-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Aincrad-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
+**Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Options\Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Options\Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
 La version 0.5.1 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
 

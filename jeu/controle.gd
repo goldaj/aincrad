@@ -587,7 +587,7 @@ func _capture_en_marche() -> void:
 	_ok(n>1 and distance>.002,"capture_sans_pause")
 	var prises:=0
 	for nom in DirAccess.get_files_at(dossier):
-		if nom.begins_with("horunka_") and nom.ends_with(".png"): prises+=1
+		if nom.begins_with("aincrad_") and nom.ends_with(".png"): prises+=1
 	_ok(prises==1,"capture_unique")
 
 func _promenade() -> void:

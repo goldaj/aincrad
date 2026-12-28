@@ -733,7 +733,7 @@ func _capture() -> void:
 		capture_en_cours = false
 		return
 	var dossier := "user://controle/"+journal.id+"/" if test else "user://captures/"
-	var nom := "horunka_"+Time.get_datetime_string_from_system().replace(":","-")+"_"+str(Time.get_ticks_msec())+".png"
+	var nom := "aincrad_"+Time.get_datetime_string_from_system().replace(":","-")+"_"+str(Time.get_ticks_msec())+".png"
 	debut_capture_us = Time.get_ticks_usec()
 	var im := get_viewport().get_texture().get_image()
 	donnee_capture = _etat()

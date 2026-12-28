@@ -63,6 +63,8 @@ Pour la suite du premier plateau, lire la [feuille de route et le point de repri
 
 La promenade du premier plateau commence sur la **grande place de la Cité du Départ**, face à la tour-horloge. L’accueil, le premier pas et le retour direct y sont liés. Conserver Horunka comme destination et témoin des mesures. Livrer la promenade Windows sous le nom `Aincrad.exe` et préserver le dossier de préférences existant. Préserver la [mini-carte en marche et en vol](docs/plateau/README.md#se-repérer-en-marchant) et la carte de voyage.
 
+**Le livrable s’appelle exclusivement Aincrad.** Le ZIP principal est `Aincrad.zip`, le jeu `Aincrad.exe`, le raccourci et le nom de la publication « Aincrad ». Proposer un seul lancement du jeu à la racine. Garder les options de test, de rendu léger et de casque dans `Options`. Les noms des lieux servent aux destinations du jeu. Ne plus créer de lanceur ni de raccourci au nom d’une destination. Conserver le chemin interne des préférences pour la compatibilité des installations existantes.
+
 Pour les prochaines évolutions du rendu, préserver Ultra et les [deux portées manuelles et le profil Max](docs/atelier/portees-de-rendu.md) introduits en 0.3.0. Le joueur peut régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunit les deux extrêmes. Lire le [bilan de la promenade](docs/plateau/revue.md) et ses réserves avant une nouvelle extension.
 
 La première cible reste une promenade solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.

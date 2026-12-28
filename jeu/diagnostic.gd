@@ -55,7 +55,7 @@ func _nouveau() -> void:
 		fichier.flush()
 		fichier.close()
 	segment += 1
-	chemin = dossier+"horunka_"+id+"_%03d.jsonl"%segment
+	chemin = dossier+"aincrad_"+id+"_%03d.jsonl"%segment
 	fichier = FileAccess.open(chemin,FileAccess.WRITE)
 	if fichier == null:
 		etat_erreur = error_string(FileAccess.get_open_error())
@@ -63,9 +63,10 @@ func _nouveau() -> void:
 		return
 	var candidats := []
 	for entree in DirAccess.get_files_at(dossier):
-		if entree.begins_with("horunka_") and entree.ends_with(".jsonl"):
+		if (entree.begins_with("aincrad_") or entree.begins_with("horunka_")) and entree.ends_with(".jsonl"):
 			candidats.append(entree)
-	candidats.sort()
+	# Les deux préfixes ont huit caractères. Conserver l’ordre chronologique.
+	candidats.sort_custom(func(a:String,b:String) -> bool: return a.substr(8)<b.substr(8))
 	while candidats.size() > RETENUS:
 		var ancien: String = candidats.pop_front()
 		if ancien != chemin.get_file():

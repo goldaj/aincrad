@@ -4,7 +4,7 @@
 
 ## Jouer au premier plateau sur Windows x64
 
-**[Télécharger et installer Aincrad · 0.5.1 · ZIP de 715 Mo](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages)
+**[Télécharger et installer Aincrad · 0.5.1 · ZIP de 715 Mo](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.5.1)
 
 Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 

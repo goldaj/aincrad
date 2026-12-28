@@ -4,7 +4,7 @@
 
 ## Choisir une promenade
 
-Après avoir branché le casque au PC et démarré le logiciel OpenXR, utilisez `Aincrad-Rift-CV1.cmd` ou `Aincrad-Quest-1.cmd`. Le départ prévu est la grande place de la Cité du Départ. Pour un premier trajet guidé, essayez **Dernier bois → Clairière**. Ce chemin de 60 m permet de voir le cap, de tourner la tête puis de ranger la boussole avant de se lancer dans une traversée.
+Après avoir branché le casque au PC et démarré le logiciel OpenXR, utilisez `Options\Rift-CV1.cmd` ou `Options\Quest-1.cmd`. Le départ prévu est la grande place de la Cité du Départ. Pour un premier trajet guidé, essayez **Dernier bois → Clairière**. Ce chemin de 60 m permet de voir le cap, de tourner la tête puis de ranger la boussole avant de se lancer dans une traversée.
 
 1. Appuyez sur **X** à gauche. Sur le stick droit, remontez de quatre lignes jusqu’à **Promenades**, puis appuyez sur **A** à droite. Relâchez le stick entre deux crans.
 2. **Gauche et droite** changent de famille. **Haut et bas** font défiler ses huit itinéraires. La première ouverture affiche *Routes*. Passez à gauche sur *Découvertes* et descendez de trois lignes. La famille *Traversées* rassemble les longues liaisons. *Détours* permet notamment de longer l’anse ou de rejoindre un ponton. *Cité* relie le marché, les quais et les corniches. *Paysages* réunit les huit [balades courtes](README.md#huit-promenades-de-moins-de-trois-minutes), dont la traversée des deux mares et la montée vers les aiguilles. Les six familles offrent 48 promenades.

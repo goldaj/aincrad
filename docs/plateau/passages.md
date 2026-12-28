@@ -1,12 +1,12 @@
 # Passages du premier plateau · 0.5.1
 
-**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
+**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
 À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour s’ouvre sur un premier labyrinthe. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
 ## Choisir une promenade
 
-Dans le ZIP principal, lancez `Installer-Aincrad.exe` puis choisissez **Installer et jouer**. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un des trois lieux et cliquez sur un accès extérieur à droite. Pour commencer devant la grotte, utilisez directement **`Aincrad-Passages.cmd`**.
+Dans le ZIP principal, lancez `Installer-Aincrad.exe` puis choisissez **Installer et jouer**. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un des trois lieux et cliquez sur un accès extérieur à droite. Choisissez la grotte d’Horunka pour commencer au pied de la falaise.
 
 | En promenade | Commande |
 |---|---|

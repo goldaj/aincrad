@@ -4,7 +4,7 @@
 
 Depuis la grande place de la Cité du Départ, ouvrez **M → Maisons**. Pour partir des environs, choisissez **M → Horunka → Les dix maisons**. La carte vous dépose dans la rue devant la façade. Avancez pour ouvrir la porte. Dans les six maisons à deux niveaux, vous trouverez l’escalier au fond à gauche. Redescendez et revenez au seuil pour ressortir. **R** ramène à la Cité du Départ.
 
-Pour commencer directement devant l’auberge, lancez `Aincrad-Horunka.cmd`. Ce choix vaut pour cette ouverture du jeu. L’exécutable habituel `Aincrad.exe` garde la grande place. **Tab** commande la mini-carte et **V** en change l’échelle. À l’échelle des alentours, le double cercle repère le bâtiment. La flèche reste à la position du joueur.
+Lancez `Aincrad.exe`, puis choisissez **M → Maisons → Auberge** pour arriver devant l’auberge depuis la grande place. **Tab** commande la mini-carte et **V** en change l’échelle. À l’échelle des alentours, le double cercle repère le bâtiment. La flèche reste à la position du joueur.
 
 [![Le plan Maisons, ses dix destinations et la provenance du repère sélectionné](interieurs/maisons.png)](interieurs/maisons.png)
 

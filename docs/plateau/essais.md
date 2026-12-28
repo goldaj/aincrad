@@ -4,14 +4,14 @@
 
 ## Version Windows 0.5.1
 
-**[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Les passages en images](passages.md) · [Dix bâtiments d’Horunka](../horunka/interieurs.md#revue-de-direction-sur-pc)
+**[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Les passages en images](passages.md) · [Dix bâtiments d’Horunka](../horunka/interieurs.md#revue-de-direction-sur-pc)
 
 Le 28 décembre 2026, la version Windows x64 réunit la promenade, les dix maisons et les trois passages sur écran. Les synthèses précédentes restent datées dans cette page.
 
-| ZIP de la [publication](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) | Octets | SHA-256 |
+| ZIP de la [publication](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) | Octets | SHA-256 |
 |---|---:|---|
-| [Aincrad-Windows.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip.sha256) | 715 450 824 | `6115b004fd66364862b0546c2cb0ab221cb266b4768865bb61e070b72f74a066` |
-| [Aincrad-v0.5.1-Windows-x64.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip.sha256) | 709 821 464 | `058adb6c84a5b2b2c3ae851677733103dd3108b3d1aa43c7420a6049f38432ad` |
+| [Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip.sha256) | 715 450 628 | `88928f93a095f52a1059b1f22fb2e1e2972a94b85037b571e9bc84c669cea134` |
+| [Aincrad-Portable.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip.sha256) | 709 821 270 | `e63e4ba8cfd82f597e7b5c342d0a261365369462ce1f41c27cbbf2d20bc38a16` |
 
 ### Déplacements sur écran
 
@@ -28,25 +28,27 @@ Les contrôles du binaire ont donné 353 résultats conformes en `--secteurs --m
 
 ### Installation et désinstallation
 
-Le [constructeur des deux archives](../../outils/horunka/livrer.py) garde la même liste de 16 fichiers, notices et lanceurs compris. Il relit les ZIP et compare les octets. L’[installateur français](../../outils/horunka/installer.iss) repose sur Inno Setup 7.1.1. Les réglages suivent les guides du [mode par utilisateur](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm), de la [page de confirmation](https://jrsoftware.org/ishelp/topic_setup_disablereadypage.htm) et du [lancement en fin d’installation](https://jrsoftware.org/ishelp/topic_runsection.htm). Le profil du joueur reste en dehors du dossier installé.
+Le [constructeur des deux archives](../../outils/horunka/livrer.py) garde la même liste de 14 fichiers. Seul `Aincrad.exe` lance le jeu à la racine. Le dossier `Options` regroupe six commandes techniques. Il relit les ZIP et compare les octets. L’[installateur français](../../outils/horunka/installer.iss) repose sur Inno Setup 7.1.1. Les réglages suivent les guides du [mode par utilisateur](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm), de la [page de confirmation](https://jrsoftware.org/ishelp/topic_setup_disablereadypage.htm) et du [lancement en fin d’installation](https://jrsoftware.org/ishelp/topic_runsection.htm). Le profil du joueur reste en dehors du dossier installé.
 
 Exemple depuis la racine du dépôt, sur un export déjà contrôlé. Utiliser un dossier de publication neuf, Godot 4.8 et ISCC sur le chemin des exécutables. Sans `--iscc`, la commande produit uniquement la version portable.
 
 ```powershell
-python -B outils/horunka/livrer.py --existant --godot godot --iscc ISCC.exe export/Windows-0.5.1 publication/Aincrad-v0.5.1-Windows-x64.zip
+python -B outils/horunka/livrer.py --existant --godot godot --iscc ISCC.exe export/Windows-0.5.1 publication/Aincrad-Portable.zip
 ```
 
-Le test local a extrait l’unique exécutable du ZIP, puis installé le jeu dans un dossier temporaire avec espaces et accent. Les [options silencieuses](https://jrsoftware.org/ishelp/topic_setupcmdline.htm) `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, le dossier donné par `/DIR` et l’option du projet `/Verification=1` ont laissé les raccourcis et l’[enregistrement Windows](https://jrsoftware.org/ishelp/topic_setup_createuninstallregkey.htm) du joueur intacts. Les 16 fichiers installés étaient identiques à l’export. L’exécutable installé a produit les 46 images du contrôle `--passages --album-passages`, avec 63 contrôles conformes. La désinstallation du dossier d’essai a réussi sans redémarrage.
+Le test local a extrait l’unique exécutable du ZIP, puis installé le jeu dans un dossier temporaire avec espaces et accent. Les [options silencieuses](https://jrsoftware.org/ishelp/topic_setupcmdline.htm) `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, le dossier donné par `/DIR` et l’option du projet `/Verification=1` ont laissé les raccourcis et l’[enregistrement Windows](https://jrsoftware.org/ishelp/topic_setup_createuninstallregkey.htm) du joueur intacts. Les 14 fichiers installés étaient identiques à l’export. L’exécutable installé a produit les 46 images du contrôle `--passages --album-passages`, avec 63 contrôles conformes. La désinstallation du dossier d’essai a réussi sans redémarrage.
 
 La confirmation graphique, les raccourcis créés par l’installateur et le lancement automatique sont désactivés pendant cet essai silencieux. Le jeu a été lancé séparément depuis le dossier installé. Les exécutables sont distribués sans signature de code. Aucun test de cette livraison sur un autre PC, en Ultra, en Max ou en casque.
 
+**Diagnostic de fermeture.** Le contrôle abrégé sans affichage (`--court` seul) a signalé deux puis quatre objets Godot non libérés à la fermeture après 194 contrôles conformes. L’avertissement n’est pas apparu sur les trois parcours complets ni sur l’essai court avec affichage, marche et capture F9 (228 contrôles conformes). Sa cause reste à établir. Les nouveaux fichiers de diagnostic et les captures utilisent le préfixe `aincrad_`. Le chemin des préférences reste inchangé.
+
 [Version Windows 0.3.5](#version-windows-035) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
 
-Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, commencer par les [résultats de la version 0.3.5](#version-windows-035), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
+Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour le bilan historique des extérieurs, commencer par les [résultats de la version 0.3.5](#version-windows-035), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
 
 ## Lire les contrôles
 
-- **Mesure de marche**. Le jeu oriente et avance la capsule du promeneur, à 3,32 m/s. Un aller-retour sur un axe est continu. Le changement d’axe indépendant place la capsule au départ suivant. Les longs trajets assemblés permettent de vérifier les jonctions. Une perte d’appui, un choc, une tuile absente ou une arrivée manquée fait échouer le contrôle.
+- **Mesure de marche**. Les relevés antérieurs à la 0.5.1 utilisaient une marche à 3,32 m/s. Cette allure reste celle des quatre mesures comparatives du rendu. La marche à pleine commande sur écran est désormais de 6,25 m/s. Un aller-retour sur un axe est continu. Le changement d’axe indépendant place la capsule au départ suivant. Les longs trajets assemblés permettent de vérifier les jonctions. Une perte d’appui, un choc, une tuile absente ou une arrivée manquée fait échouer le contrôle.
 - **Sondage des voies**. Le jeu charge les appuis et les obstacles le long de la polyligne, interroge le sol et le volume de la capsule tous les 50 cm au plus, extrémités comprises. Il signale les trous, les anomalies de pente, les écarts verticaux supérieurs à 23 mm, l’eau profonde et les obstacles. Les sondages et la distance marchée sont comptés séparément.
 - **Fluidité**. Pour chaque trajet, les mesures portent sur les temps d’image observés par le jeu, après les cinq premières images. Le 95ᵉ centile, ou P95, laisse les 5 % d’images les plus lentes au-dessus de la valeur affichée. Les vérifications sans rendu à pas fixe servent uniquement à la géométrie, aux états et aux entrées. Les résultats d’un casque simulé ne mesurent pas la latence du suivi physique.
 - **Mémoire**. L’échantillonnage Windows du processus est distinct de la mémoire vidéo attribuée au rendu par le moteur. Un maximum de mémoire résidente est relevé pour la session. La variation entre deux échantillons stabilisés inclut les caches du moteur et les allocations de la visite. Les comptes d’objets avant et après retour complètent cette mesure.

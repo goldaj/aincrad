@@ -542,6 +542,9 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — Fixe l’ancienne course comme minimum pour la nouvelle marche et demande une course plus rapide.
 - **Assistant** — Retient 6,25 m/s pour la marche et 10 m/s pour la course sur écran. Préserve les réglages de vol et du casque.
 - **Assistant** — Reprend les deux rives de la grotte, les ruines, la tour et leurs cinq seuils en [0.5.1](../plateau/passages.md). Compare 27 cadrages en local, confirme en jeu les allures et le franchissement du perron d’Horunka. Valide en direction les trois parcours sur PC. Assemble l’[installateur et l’archive portable](../plateau/essais.md#version-windows-051) à partir du même export. Vérifie les fichiers, le lancement séparé du jeu installé et sa désinstallation dans un dossier temporaire. La validation personnelle du joueur reste distincte.
+- **Utilisateur** — Rappelle que le nom du livrable est **Aincrad**, seul.
+- **Assistant** — Retire le raccourci de village et interrompt l’envoi du premier brouillon avant sa publication. Conserve une seule entrée pour le jeu, avec la Cité du Départ au lancement. Le nom du village reste celui du lieu. Le dossier historique des préférences est conservé.
+- **Assistant** — Prépare [Aincrad](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) sous le nom de fichier `Aincrad.zip`, avec une version portable facultative. Le bureau propose une entrée Aincrad. Le jeu, ses nouvelles captures et ses journaux reprennent ce nom. Les commandes de mesure, de rendu léger et de casque passent dans le dossier `Options`. Le guide distingue les temps estimés à la marche et en course sur dix-sept parcours.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
