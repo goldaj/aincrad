@@ -340,6 +340,8 @@ Le répertoire rassemble **104 repères sur les 38 plateaux documentés**. Une p
 |---|---|---|---|---|
 | **Marten**<br>Ville | マーテン<br>Roman SAO | Martin (piste de l’épisode 5)<br>[Ép. 05 à 06:07](visuel/05.md) · Martin | Café et place du portail. Ne pas dédoubler la ville d’après la transcription. | [BJN8](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [AJ05](https://www.swordart-online.net/aincrad/story/?id=ep05) · [EN8I](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [D47](divergences.md#d47) · [D50](divergences.md#d50) |
 
+| **yaMahya Lodge**<br>Enseigne d'auberge | Nom japonais non établi ; inscription latine stylisée | AJ05 11:20 | Marten par continuité, cinq étoiles représentées ; adresse et classement non confirmés. | [AJ05 · image de l'enseigne](https://github.com/goldaj/aincrad-visual-references/blob/70179f8629fd34a4d37451990bbed78fa496df5a/etages/057/anime/AJ05-0680000-marten-enseigne-auberge.jpg) · [Fiche 57](../etages/057.md) |
+
 ## Étage 058
 
 [La route de la montagne enneigée](../etages/058.md) · [Schéma](cartes/058.md) · [Étages](#accès-par-étage)
