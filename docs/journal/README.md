@@ -786,3 +786,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 22 h 09 — Contrôle des 74 références privées : deux liens déplacés vers leur constat exact, plongée rouge AJ03 à 12:00 et salle commune AJ05 à 06:10 (dans la fiche épisode et 57ᵉ). Aucun fichier image ni observation supplémentaire.
+
+- **Assistant**, 22 h 13 — [88ᵉ](../../etages/088.md) à [91ᵉ](../../etages/091.md) : extension de HFSTEAM8390 aux quatre fiches, en distinguant déplacements par menu, étages du château et niveaux du labyrinthe. Le cristal près du bord est décrit au 90ᵉ dans la section du 91ᵉ. Aucun visuel consulté, aucun score ou plan modifié ; 1 870 identifiants / 1 686 URL, sans nouveau doublon.
