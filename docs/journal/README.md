@@ -633,3 +633,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 40 — [IF23D24](https://dengekionline.com/article/202408/15976) : six visuels examinés, deux décors distincts de campagne du 23ᵉ (place à façades de bois, enceinte), versions de développement et répétitions distinguées. [Dossier IF](../sources/integral-factor.md), 1 826 sources / 1 642 URL. Pas de localisation précise, aucune observation codée ni score.
 
 - **Assistant**, 17 h 42 — [F109](../cartes/lecteurs.md#étage-042) : première option libre au 42ᵉ, habitat forestier et source chaude en clairière (FSYD42, fiction de lecteur anglophone). Aucun rattachement à Jewelime. 107 propositions sur 64 étages, 29 à K=0 ; 1 827 sources / 1 643 URL. Aucun score ou plan modifié.
+
+- **Assistant**, 17 h 48 — [AJ03](../visuel/03.md) : 16 images 00:00–05:00, vérification des deux niveaux visibles de façade, ossature et soubassement de taverne, mur à joints plantés de la halte, sans rattachement géométrique supplémentaire. [Registre visuel](../visuel/README.md) : 279 examens cumulés ; aucune nouvelle observation codée, cote ou score. Suite 05:00–10:00.
