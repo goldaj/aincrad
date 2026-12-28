@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**96 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**99 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,7 +11,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 20 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 32 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 35 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
@@ -33,6 +33,12 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 
 - **YaoiFan4Eva**. Le [guide publié en 2016](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) aide à retrouver des détails en revenant au texte ou à l’image. Ce retour a permis d’ajouter les grottes au 46ᵉ et d’examiner les hauteurs au 49ᵉ. Il faut vérifier les regroupements. La rubrique 59 décrit aussi Marten, au 57ᵉ.
 - **Spectateurs japonais**. La [transcription de 2012](https://someoneone.blog116.fc2.com/blog-entry-2493.html) aide à lire les petites annonces de l’épisode 3. Le [tableau des inscriptions](../visuel/03.md#le-journal-dans-le-plan) précise quels chiffres sont visibles et lesquels restent des lectures indirectes.
+
+### Contrôles de provenance supplémentaires · 28 décembre 2026
+
+Le [wiki de la partie de rôle japonaise livinginsao](https://w.atwiki.jp/livinginsao/pages/89.html), état de page indiqué au 10 avril 2017, mélange références au roman et descriptions inventées. Il identifie explicitement les ajouts étoilés et les niveaux de jeu inventés. Les lignes 90 et 97 sont dépourvues de décor : elles ne comblent pas ces lacunes. Trois idées de terrain sont décrites aux 15ᵉ–17ᵉ, à conserver comme alternatives libres, jamais comme confirmation du canon. Texte uniquement ; licence de réutilisation non établie.
+
+La [notice de PurplePlaysTV sur Planet Minecraft](https://www.planetminecraft.com/project/aincrad-sao-full-working/) du 9 juillet 2018 annonce des substitutions délibérées de décors d'étage (le 10ᵉ inspiré du 2ᵉ et le 20ᵉ du 11ᵉ). Le projet était déclaré partiel ; aucune carte de ces zones n'a été vue. Écarter toute attribution basée sur la seule numérotation de ce projet, en particulier le 90ᵉ annoncé mais non décrit. Pas d'asset réutilisé et aucune licence vérifiée.
 
 ## Comment compléter un plateau encore vide
 
@@ -602,6 +608,18 @@ La page propose une lande sombre, un bois suspendu et des sépultures. La vue de
 
 **Contrôle** — [Index SAOP · 15](https://w.atwiki.jp/saop/pages/416.html)
 
+### F099 · Vallée sèche et marché
+
+**Libre** · Wiki de jeu de rôle japonais livinginsao · texte consulté<br>
+[Tableau des plateaux](https://w.atwiki.jp/livinginsao/pages/89.html)
+
+Ce jeu de rôle de lecteurs imagine un marché près de vestiges, dans un environnement aride.
+
+**Usage proposé** — Examiner séparément une palette minérale et une zone d'échanges abritée du vent.<br>
+**Limite** — Le site marque cette description comme inventée. Ni cité nommée, ni orientation, ni lien avec une forteresse du premier SAO.
+
+**Contrôle** — [Autre source de la fiche](https://w.atwiki.jp/saop/pages/416.html)
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 016
@@ -620,6 +638,18 @@ Une ville portuaire dessert vingt îles selon le wiki. Une tour se détache au-d
 
 **Contrôle** — [Annonce Steam · 16](https://store.steampowered.com/news/app/2371630/view/1825727806704263) · [やかん · IF, 16ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12979847834.html) · [D200](../divergences.md#d200)
 
+### F100 · Habitat clair près d'une oasis
+
+**Libre** · Wiki de jeu de rôle japonais livinginsao · texte consulté<br>
+[Tableau des plateaux](https://w.atwiki.jp/livinginsao/pages/89.html)
+
+Le collectif imagine un habitat en maçonnerie blanchie auprès d'un point d'eau dans un milieu chaud.
+
+**Usage proposé** — Comparer ce choix de contraste eau/terre et bâti clair au front de mer du projet Offline, sans les fusionner.<br>
+**Limite** — Décor déclaré inventé ; aucun lien aux zones géothermiques du jeu ni preuve de climat du premier SAO.
+
+**Contrôle** — [Autre source de la fiche](https://store.steampowered.com/news/app/2371630/view/1825727806704263)
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 017
@@ -637,6 +667,18 @@ Un bassin turquoise occupe le fond d’un grand creux dont les flancs sont étag
 **Limite** — Le bois ancien et les terrains volcaniques d’Integral Factor n’établissent ni le travertin ni cette dépression.
 
 **Contrôle** — [Annonce Steam · 17](https://store.steampowered.com/news/app/2371630/view/5679673637648271183) · [IF · 17ᵉ, forêt et arènes d’événement](https://gamebiz.jp/news/382441) · [やかん · IF, 17ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12882746869.html) · [D200](../divergences.md#d200)
+
+### F101 · Espace souterrain humide
+
+**Libre** · Wiki de jeu de rôle japonais livinginsao · texte consulté<br>
+[Tableau des plateaux](https://w.atwiki.jp/livinginsao/pages/89.html)
+
+Le tableau de jeu de rôle place un ensemble souterrain à l'intérieur d'une montagne et décrit un milieu humide.
+
+**Usage proposé** — Conserver comme variante de principe l'idée de distinguer environnement extérieur et souterrain humide.<br>
+**Limite** — Attribution à un jeu de rôle non corroborée, même si la description n'est pas entièrement étoilée. Rien ne relie ce souterrain à la forêt d'Integral Factor ou à la doline Offline.
+
+**Contrôle** — [Autre source de la fiche](https://store.steampowered.com/news/app/2371630/view/5679673637648271183)
 
 [Retour aux étages](#accès-par-étage)
 
