@@ -780,3 +780,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 22 h 03 — [Aria](../sources/films-decors.md), trois illustrations du studio A-1 effectivement revues (sap1 contre-plongée, sap2 paysage nocturne, sap3 composition avec ville réfléchie). Liens directs dans [château](../chateau.md), [1ᵉʳ](../../etages/001.md) et passage source, pas de copie. Une image inaccessible et logo exclu, aucune cote/attribution, maintien des scores et des 1 869 références.
+
+
+- **Assistant**, 22 h 07 — [85ᵉ](../../etages/085.md), [86ᵉ](../../etages/086.md), [87ᵉ](../../etages/087.md) : contrôle complémentaire du guide Steam espagnol Re: HF (source HFSTEAM8390 étendue), bifurcations et niveaux de donjon ; exclusion d'un prétendu tunnel 86→100, explicitement un poisson d'avril dans The Hollow Instructor (FNOTUNNEL86, source partielle). 1 870 sources / 1 686 URL ; aucun nouveau fanon exploitable, 126 propositions sur 79 étages. Aucun score, plan ou visuel ajouté.
