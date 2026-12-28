@@ -125,3 +125,16 @@ Au bord du lac, le [fascicule 48](https://booklive.jp/product/index/title_id/200
 ## Contrôle bibliographique du 28 décembre 2026
 
 La [notice japonaise de SAO 2](https://www.kadokawa.co.jp/product/200907000284/), le [catalogue BookWalker des fascicules](https://bookwalker.jp/series/399940/) et la [notice du premier fascicule](https://www.kadokawa.co.jp/product/302302000421/) confirment qu'il s'agit d'une édition fractionnée du même texte, pas de récits supplémentaires. Le numéro du fascicule ne désigne pas le plateau. Les passages de BookLive déjà documentés ci-dessus comprennent notamment des repères 73 (47ᵉ), 79–80 (55ᵉ) et 45/47/49 (22ᵉ). Les routes supplémentaires n'ont pas fourni de lecture nouvelle ; aucun doublon ajouté aux observations ou aux notes. Les priorités restent les passages japonais non couverts de ces fiches et de [la Cité du Départ](cite-depart.md).
+
+## Relecture séquentielle du témoin T1 · §1–200
+
+28 décembre 2026. Lecture directe du prologue et des premiers 200 paragraphes de T1 fourni, sans recherche préalable par mot-clé ; confrontation des p. 10–16 du lecteur F1 (anglais). Cela complète l'indexation ancienne sans la compter comme lecture indépendante.
+
+| Ancre | Indice local | Portée |
+|---|---|---|
+| T1 §27, 45, 47, 54 ; F1 p. 11, 13–14 | Humidité et reflets du sol dans un espace sombre, lumière vacillante, courant d'air froid, mur accessible ; le retour vers la ville est envisagé après 15 h, avant la nuit. | Le chapitre 1 ne nomme pas le numéro du labyrinthe. Le prologue situe seulement le front au 74ᵉ. Conserver cette ambiance comme piste non attribuée, pas de distance calculable à partir de l'heure. |
+| T1 §60, 68, 73 ; F1 p. 15–16 | La zone de chasse voisine de la Cité possède un relief local incliné, du sous-bois bas et des éléments pierreux. | Les deux traductions concordent ; ni pente mesurable, ni point exact. Le panorama §91–92 est traité dans D01, et l'orientation erronée du nord dans T1 n'est pas reprise. |
+| T1 §115, 141, 169 | Vent sur la plaine, voies pavées dans la Cité, rocher sur lequel on peut s'asseoir au lieu de chasse. | Détails de surface sans emplacement distinct, ni tracé continu depuis la boutique. Contrôle F1 de ces paragraphes encore à faire. |
+| T1 §130–133 | Possibilité de compétences productives et de vie pastorale. | La présentation des activités ne localise pas un pâturage, atelier ou bâtiment supplémentaire. |
+
+Le niveau 82 au §23 concerne un adversaire et non le 82ᵉ plateau ; le passage a été écarté de l'index des étages. Les descriptions de matériel extérieur au jeu et d'interface des §100–114 et 168–200 ne définissent pas une géographie du château. Aucun ajout déplacé dans une fiche d'étage, ni nouvelle cote ou score. Les détails de terrain au 1ᵉʳ sont une piste pour la validation locale du décor, à vérifier sur l'original japonais avant de coder de nouvelles observations.

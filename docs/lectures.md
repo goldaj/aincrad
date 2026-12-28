@@ -74,3 +74,12 @@ Le deuxième niveau d’une auberge, l’étage d’un hôpital, un niveau de di
 ## Nouveau contrôle des exemplaires disponibles · 28 décembre 2026
 
 Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture technique de `content.xml` dans les 8 ODT, avec la convention § ci-dessus : les nombres de paragraphes concordent tous (T1 2 902, T2 2 972, T3 2 724, T4 2 650, T5 2 343, S 1 188, G1 1 164, G2 169). Aucun ODT ne contient d'image embarquée dans son dossier Pictures. Ce contrôle confirme la correspondance des exemplaires ; il ne remplace ni la lecture ciblée antérieure ni la relecture séquentielle des passages peu indexés. Les PDF et leurs illustrations restent à vérifier directement dans ce nouveau parcours. Aucun fichier privé, extrait textuel ni chemin personnel n'est publié.
+
+### Relecture séquentielle (nouveau parcours)
+
+| Témoin | Passage effectivement relu | Suite | Dossier |
+|---|---|---|---|
+| T1 | §1–200, prologue et début des chapitres 1–2 (200/2 902) | §201–400 | [Indices spatiaux et limites](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
+| F1 | Pages du lecteur 10–16 (7/322), visuellement lues | p. 1–9 puis 17 et suivantes, notamment les planches | [Contrôle des traductions](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
+
+Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
