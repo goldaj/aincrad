@@ -80,12 +80,9 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
 | T1 | §1–1950 et §2001–2100 (2 050/2 902) ; §1951–2000 repérage spatial seulement | §2101–2200 ; conserver le statut partiel de §1951–2000 | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–64 (64/322), visuellement lues, dont planches 1–7, 36 et 49 | p. 65–72 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
+| F1 | Pages du lecteur 1–64 (64/322), visuellement lues, dont planches 1–7, 36 et 49 | p. 65–72 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
 
 Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
-
-
-**Illustrations pertinentes dans le dépôt privé (28 décembre 2026).** [F1-p003](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/etages/050/light-novel/F1-p003-algade-boutique.jpg) : Algade, mobilier, décor partiellement occulté ; [F1-p007](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/chateau/light-novel/F1-p007-silhouette-chateau.jpg) : silhouette du château, perspective non métrique. Ces deux références sont des planches déjà examinées dans le témoin local F1, non de nouvelles lectures. Aucun chapitre ni volume complet archivé ; les octets restent exclusivement dans le dépôt privé.

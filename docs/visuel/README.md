@@ -61,14 +61,4 @@ Les textes et images d’origine restent dans les exemplaires consultés. L’at
 
 **421 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09, 88 AJ02, dont frontières répétées, 79 AJ03 dont frontières répétées, 79 AJ04 dont frontières répétées). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
 
-
-## Références visuelles privées
-
-À la demande du propriétaire le 28 décembre 2026 à 20 h 59, les vues pertinentes examinées dans les exemplaires locaux sont regroupées dans le [dépôt privé de références](https://github.com/goldaj/aincrad-visual-references). Premier lot : **32 images, 30 captures muettes de l'animé et 2 illustrations du light novel fourni, réparties sur 15 étages et le château**. [Catalogue CSV privé](https://github.com/goldaj/aincrad-visual-references/blob/main/catalogue.csv) et [premier commit](https://github.com/goldaj/aincrad-visual-references/commit/209d690095b1103439809a5a6c51f70f6fd7bb7a). Chaque fichier porte un identifiant source + instant ou page, une attribution documentée et une empreinte ; les fiches des lieux dirigent vers les fichiers correspondants.
-
-Le dépôt public ne contient pas les octets des images et reste consultable sans accès au dépôt privé. Le catalogue est progressif et non exhaustif. Les 30 captures ne sont pas 30 nouveaux décors ; une partie correspond aux réexamens déjà recensés. Les sources Web de production dont la copie est interdite (Bamboo) restent référencées par URL. Ne pas reproduire de médias du corpus dans le jeu ou les publications publiques.
-
-
-### Reprise du stock existant (28 décembre)
-
-Le propriétaire demande aussi de reprendre les références des fiches déjà terminées. [Inventaire de reprise et exclusions](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/reprise-stock.md) couvre AJ01–14, AJ15–25 (souvenirs Aincrad et variantes, sans confusion avec Alfheim), romans, Progressive, manga, jeux et sources de production. Premier lot : 26 vues examinées, 22 ajoutées au catalogue, 4 écartées ; total **54 images privées** (52 captures et 2 illustrations). Les repères manquants du marché et du seuil de la tour restent à reprendre. Suite AJ03/AJ04. Ce décompte est distinct des examens séquentiels et ne constitue pas un nouveau score de connaissance.
+Les images de référence examinées sont liées directement aux constats dans les fiches d’épisodes, d’étages et les dossiers de source concernés : pas de registre documentaire parallèle. Les captures muettes et illustrations issues des exemplaires de Jason restent stockées dans le dépôt privé [aincrad-visual-references](https://github.com/goldaj/aincrad-visual-references), sans octets dans le dépôt public ni assets du jeu. Les sources web dont les droits de copie ne sont pas établis restent des liens directs. Les travaux de reprise des anciennes fiches ne constituent pas de nouveaux décors ni de nouveaux scores.

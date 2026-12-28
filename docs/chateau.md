@@ -8,7 +8,7 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 **Pour dimensionner les plans**, consulter les [100 superficies retenues](cartes/superficies.md) et les [huit bras du premier socle](#les-huit-bras-du-socle). Les trois modèles permettent un choix de conception là où les textes ne déterminent pas la série complète des diamètres.
 
-La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290).
+La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290). **Vue(s) de référence (privé) :** [F1-p007 — Illustration liminaire du château et des dalles, perspective non métrique](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/chateau/light-novel/F1-p007-silhouette-chateau.jpg).
 
 Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux.
 
@@ -151,8 +151,3 @@ Les [récits Web en traduction](sources/version-web.md) proposent pour la ville 
 ### Trois emprises de 10 km
 
 Une mesure de la base, un cercle de lumière dans une légende et un secteur de Tokyo dans la projection d’*Ordinal Scale* ont le même ordre de grandeur. Leur centre ne se transpose pas d’un document à l’autre. Voir [le passage du livret, les souterrains et les trois diamètres](sources/genese.md).
-
-
-## Références visuelles privées
-
-Images de travail issues des exemplaires fournis, dans le [dépôt privé Aincrad](https://github.com/goldaj/aincrad-visual-references/tree/main/chateau). L'accès est réservé au propriétaire et aux collaborateurs autorisés du dépôt privé. Ces références ne sont pas des assets, n'ajoutent pas de preuve métrique et ne modifient pas les scores. 1 fichier(s) sélectionné(s) et vérifié(s) : [F1-p007](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/chateau/light-novel/F1-p007-silhouette-chateau.jpg). Pour le contexte, consulter le [catalogue privé](https://github.com/goldaj/aincrad-visual-references/blob/main/catalogue.csv) et les fiches de source existantes.
