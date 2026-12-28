@@ -612,3 +612,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 14 — [AJ02](../visuel/02.md) : 16 images 15:00–20:00, confirmation en deux états d'éclairage des liaisons transversales et des bases de colonnes, différenciation motif axial et zones latérales. [Registre visuel](../visuel/README.md) : 248 examens cumulés. Aucun score ni cote ; représentation abstraite exclue.
 
 - **Assistant**, 17 h 21 — [EOUPDATES](https://eoa.sao-game.jp/update/) : sauvegarde du pont du canyon Rasta corrigée en 1.0.6, terrain ajusté dans des secteurs non nommés en 1.0.6/1.1.1. [Echoes](../sources/echoes.md), version et état de quête distingués du plan ; EODLC contre-lu sans nouvel indice spatial. 1 822 sources / 1 638 URL distinctes, aucun score ou plan modifié.
+
+- **Assistant**, 17 h 22 — [F107](../cartes/lecteurs.md#étage-023) : proposition libre de relief sec et quartier artisanal au 23ᵉ, à partir de deux ouvertures de chapitres du même auteur japonais (FJACK23A/B). Différence avec IF annoncée dans le préambule. 105 propositions sur 62 étages, 27 à K=0 ; 1 824 sources / 1 640 URL. Aucun score ou plan modifié.

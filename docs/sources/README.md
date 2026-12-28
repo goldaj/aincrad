@@ -72,3 +72,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, Minezation Aincradia :** FMCMINE, trois captures publiques de l'auteur (4, 5 et 6), notice du mod et version affichée 0.7.81, sans lancement ni téléchargement. [Dossier lecteurs](../cartes/lecteurs.md), 104 propositions sur 61 étages. 1 821 sources / 1 637 URL distinctes. Aucun score, plan ou média modifié.
 
 **28 décembre, contrôle des mises à jour Echoes :** EOUPDATES, notes éditeur sur versions 1.0.6, 1.1.1 et 1.1.2, notamment état persistant du pont de Rasta et ajustements de terrain non localisés. [Dossier Echoes](echoes.md#état-de-version-des-parcours--28-décembre-2026). EODLC contre-lu sans nouvelle source de décor. 1 822 identifiants / 1 638 URL distinctes. Aucun nouveau score ni plan.
+
+**28 décembre, nouvelle option libre au 23ᵉ :** FJACK23A/B, ouvertures de deux chapitres du même auteur (fiction japonaise), divergence explicite d'Integral Factor. [F107](../cartes/lecteurs.md#étage-023), première proposition sur ce plateau à K=0. 1 824 sources / 1 640 URL, 105 propositions sur 62 étages. Aucun score ni plan modifié.
