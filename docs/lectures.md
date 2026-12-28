@@ -79,7 +79,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
-| T1 | §1–600, prologue et chapitres 1–5 en cours (600/2 902) | §601–800 | [Indices spatiaux et limites](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
+| T1 | §1–800, prologue et chapitres 1–6 en cours (800/2 902) | §801–1000 | [Indices spatiaux et limites](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
 | F1 | Pages du lecteur 10–16 (7/322), visuellement lues | p. 1–9 puis 17 et suivantes, notamment les planches | [Contrôle des traductions](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
 | S | §1–360 (360/1 188) | §361–480 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
 | G1 | §1–360 (360/1 164) | §361–480 | [Aria : début](sources/aria.md#relecture-séquentielle-du-début-daria--s-et-g1-1120) |
