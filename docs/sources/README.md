@@ -122,3 +122,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 76ᵉ :** FSOONA76 et FMOON76, [F120/F121](../cartes/lecteurs.md#étage-076) ; passages japonais ciblés, colline périurbaine et hébergement mixte. Les deux continuités alternatives ne qualifient ni emplacement ni géométrie du SAO initial. 1 859 références / 1 675 URL, 119 propositions sur 73 étages dont 38 à K=0. Aucun score ni plan modifié.
+
+
+**28 décembre, 79ᵉ et 80ᵉ :** FSEN79, FSOONA79, FBEAST80 et FPAR80, [F122](../cartes/lecteurs.md#étage-079) et [F123/F124](../cartes/lecteurs.md#étage-080) ; passages japonais ciblés, centre/lac, littoral de repos, proximité qualitative ville-tour. Quatre sources de lecteurs, pas de confirmations indépendantes des jeux. 1 863 références / 1 679 URL, 122 propositions sur 75 étages dont 40 à K=0. Aucun score ni plan modifié.

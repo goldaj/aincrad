@@ -2,22 +2,22 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**119 propositions ou vérifications sur 73 étages.** Pour 38 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**122 propositions ou vérifications sur 75 étages.** Pour 40 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 22 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 24 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 48 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Détail | 23 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 25 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 49 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 14 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1902,6 +1902,54 @@ Le récit de lecteur décrit un bâtiment mixte : restauration au niveau de l'en
 **Limite** — Cette fiction contredit le canon sur la poursuite du jeu ; aucun plan ni emplacement établi par les sources PSP/Vita, nombre total de niveaux inconnu. Ne pas considérer les descriptions concordantes de canaux et de commerces comme témoins indépendants du jeu. Aucune licence de réutilisation établie.
 
 **Contrôle** — [Plan PSP](https://dengekionline.com/elem/000/000/636/636782/) et [comparaison PSP/Vita](https://www.4gamer.net/games/236/G023617/20131202030/).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 079
+
+**[Fiche et passages de référence](../../etages/079.md)** · connaissance du SAO initial 0 %
+
+### F122 · Une ville en relation avec l'eau
+
+**Détail** · Senritsu et ソーナ · deux fictions japonaises dans des continuités apparentées aux jeux<br>
+[明日へ繋ぐ切先 · passage annexe 2](https://syosetu.org/novel/38495/16.html) · [Fiction HF · épisode 136](https://syosetu.org/novel/144804/143.html)
+
+Le premier récit place le transfert au centre de la ville dans un milieu de gorges et chutes. Le second imagine une ville développée autour du lac.
+
+**Usage proposé** — Comparer la relation du centre urbain à l'eau et l'accès depuis la périphérie ; ne pas combiner les deux parcours comme s'ils décrivaient une seule carte.<br>
+**Limite** — Les deux récits reprennent une continuité de jeu : ne pas les compter comme confirmations indépendantes des sources HF/IM. Aucun lien avec les galeries industrielles IF, aucune largeur ou forme de rive attestée. Licence non vérifiée.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/79sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/79sou.html).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 080
+
+**[Fiche et passages de référence](../../etages/080.md)** · connaissance du SAO initial 0 %
+
+### F123 · Un espace de détente littoral
+
+**Variante** · クジュラ・レイ · キリト・イン・ビーストテイマー, chapitre 13 de la section · texte japonais<br>
+[Passage au 80ᵉ](https://syosetu.org/novel/46019/86.html)
+
+Le récit alternatif décrit un secteur de plage, eau et relief végétal destiné aux loisirs.
+
+**Usage proposé** — Comparer l'ambiance d'un secteur de repos avec celle du défilé et des constructions closes des jeux. Garder les deux options distinctes.<br>
+**Limite** — Le statut de zone entièrement sûre est propre à cette fiction. Aucun accès, plan, dimension ou contour de côte établi. Aucune licence de réutilisation établie.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/80sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/80sou.html).
+
+### F124 · Une tour proche du centre habité
+
+**Libre** · hirotani · Paradise Lost, chapitre 21 · texte japonais<br>
+[Passage au 80ᵉ](https://syosetu.org/novel/101624/24.html)
+
+L'auteur relie explicitement la faible superficie des étages supérieurs à une proximité de la tour du labyrinthe et de la ville principale.
+
+**Usage proposé** — Examiner une variante de trajet court et lisible entre les pôles de l'étage lors des futures études d'échelle.<br>
+**Limite** — La proximité est qualitative et ne découle pas mathématiquement de la superficie du disque ; aucun métrage ou relation à l'entrée de prison des jeux. Licence non vérifiée.
+
+**Contrôle** — [Guide IM](https://saokouryaku.com/kouryaku/80sou.html) · [Repères de taille](echelles.md).
 
 [Retour aux étages](#accès-par-étage)
 
