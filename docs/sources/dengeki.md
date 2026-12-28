@@ -137,7 +137,7 @@ Approche de la porte et niveaux internes de la tour.
 
 **Progressive 1 · Aria, 7** · [Édition japonaise](https://booklive.jp/product/index/title_id/382778/vol_no/001) · [Adresse historique redirigée](https://dengekibunko.jp/novecomi/novel/16817330648099677277/16817330648100128415.html)
 
-Ferme à l’est, pâturage, pièce commune et chambre. **Contre-lecture le 28 décembre 2026 :** l'extrait textuel du site éditeur toujours indexé précise que le ruisseau longe le côté du terrain (_敷地の脇_) ; une petite roue à eau est mentionnée. Écurie et corps de logis sont distingués. Ni rive, orientation, raccord hydraulique, cote, ni type de mécanisme établis. La page historique redirige : lecture du passage indexé, non de l'édition intégrale. [Comparaison des traductions S/G1](aria.md#relecture-séquentielle-d'aria--s-et-g1-481600).
+Ferme à l’est, pâturage, pièce commune et chambre. **Contre-lecture le 28 décembre 2026 :** l'extrait textuel du site éditeur toujours indexé précise que le ruisseau longe le côté du terrain (_敷地の脇_) ; une petite roue à eau est mentionnée. Écurie et corps de logis sont distingués. Ni rive, orientation, raccord hydraulique, cote, ni type de mécanisme établis. La page historique redirige : lecture du passage indexé, non de l'édition intégrale. [Comparaison des traductions S/G1](aria.md#relecture-séquentielle-daria--s-et-g1-481600).
 
 ## EXP8
 
