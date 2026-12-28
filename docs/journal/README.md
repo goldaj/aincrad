@@ -774,3 +774,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 22 h 02 — [83ᵉ](../../etages/083.md), [84ᵉ](../../etages/084.md) et [90ᵉ](../../etages/090.md) : F127/F128, deux propositions forestières du même récit alternatif, source indexée et signature vérifiée, accès direct ultérieur indisponible. Guide Steam espagnol Re: HF : contrôle des sorties du carrefour 83 et de la grotte 84, aucune cardinalité. Deux sources supplémentaires, 1 869 références / 1 685 URL ; 126 propositions sur 79 étages (44 à K=0). Aucun score, plan, visuel ou canon ajouté.
+
+
+- **Assistant**, 22 h 03 — Contrôle du CSV : correction du guillemet manquant dans la consultation ARF14 (phrase avec virgule), sans modification de source ni de contenu. 1 869 identifiants distincts ; 126 propositions.
