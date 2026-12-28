@@ -76,3 +76,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, nouvelle option libre au 23ᵉ :** FJACK23A/B, ouvertures de deux chapitres du même auteur (fiction japonaise), divergence explicite d'Integral Factor. [F107](../cartes/lecteurs.md#étage-023), première proposition sur ce plateau à K=0. 1 824 sources / 1 640 URL, 105 propositions sur 62 étages. Aucun score ni plan modifié.
 
 **28 décembre, nouvelle option libre au 26ᵉ :** FBAO26, ouverture d'une fiction croisée japonaise, [F108](../cartes/lecteurs.md#étage-026) ; première proposition sur ce plateau à K=0, variante littorale sans lien attesté avec IF. 1 825 sources / 1 641 URL, 106 propositions sur 63 étages. Aucun score ni plan modifié.
+
+**28 décembre, IF 23 :** IF23D24, article japonais de Dengeki et six visuels effectivement examinés : place bâtie et enceinte du jeu, deux répétitions de cadrages et bandeau partiel. [Dossier IF](integral-factor.md). 1 826 sources / 1 642 URL, aucun score ou plan modifié.

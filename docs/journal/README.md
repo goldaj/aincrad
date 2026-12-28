@@ -629,3 +629,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 29 — F1 p. 25–32 lues (32/322), [roman](../sources/sao-1-2.md) et [registre](../lectures.md) : saisons et fraîcheur évoquées dans cette traduction, panorama du premier déjà confirmé en japonais, formulation tour/entrée extérieure non utilisée pour un nouveau raccord. Aucune cote, score ou observation codée.
 
 - **Assistant**, 17 h 36 — [AJ02](../visuel/02.md) : 15 images 20:00–23:30, volée de marches et baie haute, aucun panorama du deuxième avant générique. [Registre visuel](../visuel/README.md) : 263 examens cumulés ; passe par fenêtres AJ02 terminée, non visionnage image par image. Aucun score ni cote.
+
+- **Assistant**, 17 h 40 — [IF23D24](https://dengekionline.com/article/202408/15976) : six visuels examinés, deux décors distincts de campagne du 23ᵉ (place à façades de bois, enceinte), versions de développement et répétitions distinguées. [Dossier IF](../sources/integral-factor.md), 1 826 sources / 1 642 URL. Pas de localisation précise, aucune observation codée ni score.
