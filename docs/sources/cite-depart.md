@@ -102,3 +102,5 @@ T1 §460, 491–499, 511 : la forme rayonnante des voies est confirmée, le véh
 ### Contrôle du service de guilde dans Integral Factor
 
 L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=691) confirme le comptoir de création de guilde sur une place au fond du secteur commercial. La mini-carte publiée et l'icône du service sont déjà recensées via la même campagne de presse. Cette confirmation éditoriale ne géolocalise pas le service dans la ville du roman. [Dossier IF](integral-factor.md).
+
+**Contre-lecture F1, p. 33–40 (28 décembre 2026)** — Le PDF anglais reprend les réverbères de T1 plutôt que les arbres du japonais, la sous-face à 100 m, et distingue le palais de l'ensemble du château. La planche p. 36 ne donne aucune emprise exploitable de la place : une apparition temporaire de taille décrite ne constitue pas un étalon de bâtiment. [Dossier roman](sao-1-2.md).
