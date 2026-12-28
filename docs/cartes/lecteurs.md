@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**134 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**135 propositions ou vérifications sur 82 étages.** Pour 46 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,14 +10,14 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 28 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 29 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [90ᵉ](#étage-090) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [77ᵉ](#étage-077) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [90ᵉ](#étage-090) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1976,6 +1976,24 @@ Le récit de lecteur décrit un bâtiment mixte : restauration au niveau de l'en
 **Limite** — Cette fiction contredit le canon sur la poursuite du jeu ; aucun plan ni emplacement établi par les sources PSP/Vita, nombre total de niveaux inconnu. Ne pas considérer les descriptions concordantes de canaux et de commerces comme témoins indépendants du jeu. Aucune licence de réutilisation établie.
 
 **Contrôle** — [Plan PSP](https://dengekionline.com/elem/000/000/636/636782/) et [comparaison PSP/Vita](https://www.4gamer.net/games/236/G023617/20131202030/).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 077
+
+**[Fiche et passages de référence](../../etages/077.md)** · connaissance 0 %
+
+### F137 · Terres suspendues et bois de brume
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · Infinite Online · 孤高の剣士, chapitre 107 深まる闇<br>
+[Chapitre 107](https://syosetu.org/novel/100615/116.html)
+
+Une place de transfert s'ouvre par une porte hors zone sûre sur une chaîne de terres suspendues et sinueuses. Un cristal à destination fixe conduit à un bois de brume très dense.
+
+**Usage proposé** — Examiner un parcours à deux altitudes relié par transfert ponctuel plutôt que par une pente supposée.<br>
+**Limite** — Fiction alternative qui emprunte des éléments de Hollow Area ; la brume sous les terres n'est pas formellement raccordée au bois, le temps de parcours ne mesure pas la distance et la visibilité réduite ne fixe pas une longueur de galerie. Licence inconnue ; texte ciblé lu le 29 décembre 2026.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/77sou.php) · [Notice IF](https://mochiyuki39.com/saoif-floor77-addnews/). Le récit proche des jeux ne constitue pas un témoin indépendant du premier SAO.
 
 [Retour aux étages](#accès-par-étage)
 
