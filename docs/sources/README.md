@@ -86,3 +86,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, IF 89 :** IF89D25, [article japonais et cinq images](integral-factor.md#89ᵉ--décor-de-campagne-et-état-anormal-du-monde) examinés, un bandeau et quatre cadrages d'une même place. Le cadre anormal propre au jeu est confirmé. 1 830 identifiants / 1 646 URL, aucun score ou plan modifié.
 
 **28 décembre, IF 53 :** IF53D26, [communiqué et vues 24–26](integral-factor.md#53ᵉ--deux-vues-sans-montage-de-la-bibliothèque-volante), image 19 écartée. La bibliothèque est visible sans montage et un nouveau cadrage de galerie couvert ; aucun raccord entre vaisseaux établi. 1 831 sources / 1 647 URL distinctes, aucun score ou plan modifié.
+
+**28 décembre, IF 65 :** IF65D26, [texte japonais](integral-factor.md#65ᵉ--la-ville-transférée-ne-décrit-pas-le-terrain-dorigine) distinguant le cadre naturel préalable et une ville moderne transférée. 1 832 sources / 1 648 URL distinctes, aucun score ou plan modifié.
