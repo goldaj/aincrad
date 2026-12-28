@@ -80,7 +80,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
 | T1 | §1–1950, prologue et chapitres 1–16 en cours (1 950/2 902) ; §1951–2000 repérage spatial seulement | §1951–2000 en lecture séquentielle puis §2001–2100 | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–48 (48/322), visuellement lues, dont planches 1–7 et 36 | p. 49–56 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
+| F1 | Pages du lecteur 1–56 (56/322), visuellement lues, dont planches 1–7, 36 et 49 | p. 57–64 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |

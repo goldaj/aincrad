@@ -226,3 +226,12 @@ Huit pages du lecteur intégralement examinées le 28 décembre 2026 (pagination
 - **61ᵉ** : §1915–1925 confirme séjour meublé et cuisine distincte, table et divan. §1930–1934 : réglage d'éclairage par interaction avec le mur près de la fenêtre, à distinguer d'un interrupteur matériel ; éclairage depuis les lampadaires extérieurs visible par les baies. L'image bleue découle aussi du mode de vision nocturne activé, elle ne suffit pas à colorer les murs ou la lumière des rues. §1972, passage ciblé : bougie sur une table, emplacement exact et plan de la pièce non précisés. L'éclairage temporaire n'établit pas le réseau de luminaires de l'appartement.
 
 Aucun ajout d'observation codée, score, cote ou plan. Suite : §1951–2000 (lecture séquentielle restant à faire), puis §2001–2100.
+
+
+## Relecture séquentielle du PDF F1 · pages 49–56
+
+Huit pages du lecteur examinées le 28 décembre 2026 ; p. 49 est une planche de personnages sur fond neutre, p. 50–56 portent les numéros imprimés 49–55. Aucun nouveau paysage dans la planche. La taille des avatars change selon leur état de calibration (p. 50) : ne pas s'en servir comme unité de mesure géométrique fixe. P. 51–52 confirme le ciel rouge circonstanciel de l'annonce, puis sa disparition. Vent au-dessus de la place et orchestre de PNJ audible : ambiance, sans adresse permanente du point d'émission.
+
+P. 53, les rues rayonnent depuis la place ; la voiture à l'arrêt constitue un abri ponctuel, non un repère fixe. P. 56, confirmation explicite en anglais de la direction nord-ouest du village et de la porte, après plusieurs ruelles sinueuses. Cette précision concorde avec [EX35](dengeki.md#ex35) et corrige la lecture nord seul de T1. Les ruelles sinueuses du trajet ne contredisent pas les voies rayonnantes à la sortie immédiate de la place : elles se situent à des échelles différentes. Plaines et bois sont successifs sur le trajet ; ni distances ni angles des bifurcations ne sont donnés dans ces pages. P. 56 s'arrête au milieu de la phrase, ne pas compléter la destination à partir de cette seule page.
+
+Deux avertissements de polices au rendu, texte principal lisible. Aucune nouvelle observation codée, cote, score ou modification du jeu. Suite p. 57–64.
