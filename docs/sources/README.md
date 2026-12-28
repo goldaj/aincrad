@@ -92,3 +92,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, Hollow Fragment :** HFCRIQUE14, [texte japonais et six secteurs](jeux.md#hollow-area--six-secteurs-pas-six-plateaux-supplémentaires) recoupés avec hfo2, retour de mission non géographique. 1 833 sources / 1 649 URL distinctes, aucun score ou plan modifié.
 
 **28 décembre, deux premières options libres aux 33ᵉ et 44ᵉ :** FINT33 et FSNK44, passages japonais ciblés, [F110](../cartes/lecteurs.md#étage-033) et [F111](../cartes/lecteurs.md#étage-044). 1 835 sources / 1 651 URL, 109 propositions sur 66 étages dont 31 à K=0. Aucun score ou plan modifié.
+
+
+**28 décembre, Hollow Fragment :** HFPROD14, HFUPD14, HFCORD14 et HFGUIDE565 : [extension de juillet 2014](jeux.md#hollow-area--extension-de-juillet-2014-et-deux-jardins-distincts), jardin protégé distinct de l'extérieur de Cordia, accès sud au palais, secteurs neige/volcan adjacents, évolution de la carte de missions. Notice du guide uniquement ; aucune carte ou image effectivement examinée. 1 839 identifiants / 1 655 URL distinctes, aucun score ou plan modifié.
