@@ -81,7 +81,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 |---|---|---|---|
 | T1 | §1–1400, prologue et chapitres 1–12 en cours (1 400/2 902) | §1401–1600 | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | F1 | Pages du lecteur 1–32 (32/322), visuellement lues, dont planches 1–7 | p. 33–40 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
-| S | §1–720 (720/1 188) | §721–840 | [Aria : début](sources/aria.md) |
-| G1 | §1–720 (720/1 164) | §721–840 | [Aria : début](sources/aria.md) |
+| S | §1–840 (840/1 188) | §841–960 | [Aria : début](sources/aria.md) |
+| G1 | §1–840 (840/1 164) | §841–960 | [Aria : début](sources/aria.md) |
 
 Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
