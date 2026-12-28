@@ -39,6 +39,7 @@ Le même volume contient un projet de pont vers le 100ᵉ du Nouvel Aincrad et u
 | [Épisode 18 de SAO II](https://www.swordart-online.net/mothers/story/?id=ep18) et suite | Le bloc 21–30 s’ouvre dans le Nouvel Aincrad. Le retour au 22ᵉ concerne le chalet à cette date. | Le plan initial s’établit par les [romans et la vue du 22ᵉ](../etages/022.md). La réouverture ne donne pas dix cartes de SAO. |
 | [Le sous-sol du premier plateau](../etages/001.md) | La comparaison à une difficulté de niveau 60 concerne les profondeurs sous la Cité du Départ. | Aucun couloir attribué au 60ᵉ. |
 | [La salle du 75ᵉ](../etages/075.md) et [le palais du 100ᵉ](../etages/100.md) | Fin de la partie, sommet architectural et point de vue extérieur ont des positions distinctes. | Aucun déplacement de la salle finale au sommet. |
+| [Memory Defrag × Persona 5 Royal](sources/jeux-derives.md#memory-defrag--le-château-de-lévénement-p5r) | Synopsis officiel de février 2020 : château flottant analogue dans ALO, distinct du Nouvel Aincrad, objectif de cent niveaux. | Exclure les décors de cet événement du SAO initial et du Nouvel Aincrad. Le nombre de niveaux ne prouve aucune identité. |
 | [Les trois tours du 98ᵉ](cartes/098.md) | Le guide décrit une branche d’un parcours de *Hollow Fragment*. | Schéma réservé au jeu. Aucun point de connaissance pour le plateau d’origine. |
 
 ## Lecture des données

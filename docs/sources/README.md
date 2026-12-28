@@ -98,3 +98,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Hollow Realization :** HRLAKES16 et HRROUTE16, [Jewel Peak et jardin suspendu](jeux-derives.md#jewel-peak-et-jardin-suspendu--deux-types-de-liaison), paysage aquatique de SA:Origin et deux accès par transfert au jardin de La Fastal. Pas de relation géographique avec Cordia ni avec les étages du SAO initial. 1 841 sources / 1 657 URL, aucun score ou plan modifié.
+
+
+**28 décembre, Memory Defrag × P5R :** MDP5R20, [synopsis éditeur du 17 février 2020](jeux-derives.md#memory-defrag--le-château-de-lévénement-p5r) : château analogue distinct du Nouvel Aincrad. L'objectif de cent niveaux ne valide ni une carte ni un décor de SAO. 1 842 sources / 1 658 URL, aucun score ou plan modifié.

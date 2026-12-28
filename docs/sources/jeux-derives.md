@@ -74,6 +74,10 @@ La [page japonaise du premier chapitre](https://w.atwiki.jp/sao_md/pages/15.html
 | [11](https://saomd.wiki/quests/1011) et [12](https://saomd.wiki/quests/1012) | Chalet et forêt profonde au 22ᵉ, retour au 1ᵉʳ puis souterrain du palais | Deux étapes ne donnent pas la profondeur de la descente |
 | [13](https://saomd.wiki/quests/1013) et [14](https://saomd.wiki/quests/1014) | Grandzam au 55ᵉ et labyrinthe du 75ᵉ. Pas de nouveau plateau chiffré dans les trois derniers intitulés | Ne situe aucune route vers le 76ᵉ |
 
+### Memory Defrag · le château de l'événement P5R
+
+Le [communiqué de Bandai Namco du 17 février 2020](https://www.4gamer.net/games/347/G034798/20200217088/) (MDP5R20) présente un château flottant dans ALO mais explicitement distinct du Nouvel Aincrad. La géographie est décrite comme ressemblante et l'objectif annoncé porte sur cent niveaux. Le [relais Dengeki](https://dengekionline.com/articles/26603/) reprend le même texte, pas une confirmation indépendante. Ne pas rattacher les scènes de cette collaboration Persona 5 Royal aux 104 séquences de la campagne principale, ni leur attribuer les numéros de l'atlas d'origine sur une simple ressemblance. Seul le synopsis éditeur est lu ; aucun parcours, carte ou visuel examiné. Le nombre cible n'atteste pas que cent cartes ont été livrées ou jouées.
+
 ## Voir le château depuis un autre monde
 
 | Jeu et document lu | Lecture géographique | Erreur à éviter |
