@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**129 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**131 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,8 +11,8 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 25 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 50 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 19 | Source partielle, emplacement ou dessin non vérifié. |
+| Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -1191,6 +1191,18 @@ Extrait indexé chapitre 14 : prairie dominante opposée au caractère du secteu
 
 Ces deux options ne sont pas prouvées compatibles entre elles. Elles ne changent aucune note et restent à revoir avant toute adoption.
 
+### F132 · Habitat bas sous un couvert végétal lumineux
+
+**Libre** · ZhinoNeko · *The Survival Logs*, ch. 103, texte directement lu<br>
+[Chapitre 103](https://www.webnovel.com/book/17629339106027105/79388602177473556)
+
+Une clairière intérieure sous couvert végétal, avec habitat bas autour d'un arbre lumineux et chemin direct depuis l'accès. Le texte décrit une montée séparée vers un bâtiment sur le relief ligneux.
+
+**Usage proposé** — Étudier comme variante locale un repère lumineux végétal et une circulation plane puis ascendante.<br>
+**Limite** — Instance de fiction identifiée au 38ᵉ, localisation physique inconnue, aucune cote ou raccord au plateau ; licence inconnue, pas d'image. Chapitre 103 lu, titre/auteur vérifiés.
+
+**Contrôle** — [Fiche 38](../../etages/038.md) · [Plan IF](https://saoif.nayu.fun/map/?lang=ja#floor/38). Le château n'est pas le site décrit.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 039
@@ -2050,6 +2062,18 @@ L'ouverture du chapitre situe la scène du 90ᵉ dans une clairière boisée acc
 
 **Usage proposé** — Comparer une salle à décor forestier avec les îlots et niveaux de tour des jeux.<br>
 **Limite** — Fiction alternative, pas une carte du plateau entier ni un arbre à l'échelle. Même source que F127 ; accès direct ultérieur indisponible, licence inconnue.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
+
+### F133 · Ville côtière, phare et accès à une arche
+
+**À revoir** · silentslender · *Sword Art Online Misfits*, ch. 153, texte indexé<br>
+[Chapitre 153](https://www.fanfiction.net/s/14001929/153/Sword-Art-Online-Misfits)
+
+Le passage indexé situe au 90ᵉ un bourg côtier avec place de transfert, marché, phare et, hors centre, une arche marine accessible par degrés.
+
+**Usage proposé** — Comparer un repère vertical depuis les rues et un parcours côtier avec les décors suspendus des jeux, sans les fusionner.<br>
+**Limite** — Fiction alternative, accès direct indisponible, auteur et texte indexés contrôlés ; aucune carte, mesure, orientation vérifiée ou licence.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
 
