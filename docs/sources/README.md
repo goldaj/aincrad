@@ -131,3 +131,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, IF 70 :** [ST70 et IF70D26](integral-factor.md#70ᵉ--deux-bandeaux-officiels-de-la-campagne-de-septembre-2026), deux bandeaux de campagne examinés et directement liés dans la fiche 70. Date de préannonce distinguée de la sortie. 1 865 sources / 1 681 URL, aucune nouvelle image privée, observation ou note.
+
+
+**28 décembre, 81ᵉ et 82ᵉ :** [F125](../cartes/lecteurs.md#étage-081) et [F126](../cartes/lecteurs.md#étage-082), deux passages indexés seulement (pages directes indisponibles), signatures vérifiées. 1 867 références / 1 683 URL, 124 propositions sur 77 étages dont 42 à K=0. Deux options à revoir, ni score, plan ni fichier image modifié.
