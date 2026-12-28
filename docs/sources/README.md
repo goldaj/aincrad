@@ -119,3 +119,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 68ᵉ :** FTWIL68 et FREAVER68, [F118/F119](../cartes/lecteurs.md#étage-068) ; passages japonais et anglais localisés, deux propositions indépendantes de la galerie IF. 1 857 références / 1 673 URL, 117 propositions sur 72 étages dont 37 à K=0. Aucun score, plan ou asset modifié.
+
+
+**28 décembre, 76ᵉ :** FSOONA76 et FMOON76, [F120/F121](../cartes/lecteurs.md#étage-076) ; passages japonais ciblés, colline périurbaine et hébergement mixte. Les deux continuités alternatives ne qualifient ni emplacement ni géométrie du SAO initial. 1 859 références / 1 675 URL, 119 propositions sur 73 étages dont 38 à K=0. Aucun score ni plan modifié.

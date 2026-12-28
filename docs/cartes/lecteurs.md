@@ -2,22 +2,22 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**117 propositions ou vérifications sur 72 étages.** Pour 37 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**119 propositions ou vérifications sur 73 étages.** Pour 38 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Détail | 22 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 24 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 47 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 48 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 14 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1872,6 +1872,36 @@ Le guide rapproche les édifices de forme antique, les grandes voies d’eau, le
 **Limite** — Le vocabulaire des matériaux est appuyé par SAO 1. La longueur des quais et le nombre de fronts bâtis le long de l’eau restent à vérifier.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 076
+
+**[Fiche et passages de référence](../../etages/076.md)** · connaissance du SAO initial 0 %
+
+### F120 · Une colline herbeuse à la périphérie urbaine
+
+**Libre** · ソーナ · série de fiction dans la continuité HF, épisode 131 · texte japonais<br>
+[Passage au 76ᵉ](https://syosetu.org/novel/144804/138.html)
+
+L'auteur situe un espace ouvert et herbeux en hauteur à la périphérie d'Arc Sophia.
+
+**Usage proposé** — Examiner une transition entre la zone urbaine dense et un espace de repos extérieur ; la liaison exacte reste à concevoir.<br>
+**Limite** — Fiction fondée sur une continuité de jeu. Aucun angle, portail, distance ou vue vers la ville explicités. Ne pas traiter la colline comme une sectorisation officielle. Aucune licence de réutilisation établie.
+
+**Contrôle** — [Plan PSP](https://dengekionline.com/elem/000/000/636/636782/) et [comparaison PSP/Vita](https://www.4gamer.net/games/236/G023617/20131202030/).
+
+### F121 · Distribution verticale d'un hébergement en ville
+
+**Détail** · 夕凪楓 · prologue de 月夜の黒猫 · texte japonais<br>
+[Passage au 76ᵉ](https://syosetu.org/novel/119634/1.html)
+
+Le récit de lecteur décrit un bâtiment mixte : restauration au niveau de l'entrée et chambres desservies par un escalier, avec une petite salle d'eau adjacente à une chambre.
+
+**Usage proposé** — Comparer la séparation des usages publics et privés et la distribution verticale d'un intérieur de ville, sans emprunter l'identité de la boutique.<br>
+**Limite** — Cette fiction contredit le canon sur la poursuite du jeu ; aucun plan ni emplacement établi par les sources PSP/Vita, nombre total de niveaux inconnu. Ne pas considérer les descriptions concordantes de canaux et de commerces comme témoins indépendants du jeu. Aucune licence de réutilisation établie.
+
+**Contrôle** — [Plan PSP](https://dengekionline.com/elem/000/000/636/636782/) et [comparaison PSP/Vita](https://www.4gamer.net/games/236/G023617/20131202030/).
 
 [Retour aux étages](#accès-par-étage)
 
