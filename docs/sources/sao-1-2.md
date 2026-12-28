@@ -235,3 +235,14 @@ Huit pages du lecteur examinées le 28 décembre 2026 ; p. 49 est une planche de
 P. 53, les rues rayonnent depuis la place ; la voiture à l'arrêt constitue un abri ponctuel, non un repère fixe. P. 56, confirmation explicite en anglais de la direction nord-ouest du village et de la porte, après plusieurs ruelles sinueuses. Cette précision concorde avec [EX35](dengeki.md#ex35) et corrige la lecture nord seul de T1. Les ruelles sinueuses du trajet ne contredisent pas les voies rayonnantes à la sortie immédiate de la place : elles se situent à des échelles différentes. Plaines et bois sont successifs sur le trajet ; ni distances ni angles des bifurcations ne sont donnés dans ces pages. P. 56 s'arrête au milieu de la phrase, ne pas compléter la destination à partir de cette seule page.
 
 Deux avertissements de polices au rendu, texte principal lisible. Aucune nouvelle observation codée, cote, score ou modification du jeu. Suite p. 57–64.
+
+
+## Relecture du témoin T1 · §2001–2100
+
+Cent paragraphes relus le 28 décembre 2026 ; le repérage partiel §1951–2000 reste explicitement distinct.
+
+- **22ᵉ** : §2010 qualifie le secteur proposé de nord-ouest, mais ne fixe pas à lui seul l'adresse de la maison finalement achetée. §2025–2030 confirme faible densité d'habitation, grands bois et lacs, deux pièces pour le chalet, lumière naturelle et vue ouverte près du bord du plateau. Les mille mètres sont une hauteur de plafond habituelle évoquée dans ce témoin, pas une mesure au chalet ni un espacement constant. Voir les divergences déjà répertoriées dans la [fiche 22](../../etages/022.md).
+- §2048–2059 ajoute une caractéristique de terrain au bord du lac : la rive utilisée pour la pêche est accessible en descendant une pente. Vent froid sur l'eau, soleil se reflétant dans les rides de surface. Aucun angle, profondeur du lac ni trajet exact depuis le chalet n'est fourni. Le calendrier du monde et les règles de pêche ne prouvent pas un cycle météorologique détaillé.
+- **61ᵉ**, §2080 : la comparaison orale du lac à une mer ne constitue pas un relevé de couverture intégrale ; conserver la formulation plus précise du témoin japonais déjà répertorié dans [D24](../divergences.md#d24).
+
+Aucune nouvelle observation codée, cote, score ou modification du jeu. Suite §2101–2200.
