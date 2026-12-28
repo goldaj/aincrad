@@ -5588,6 +5588,8 @@ Le texte japonais de Progressive 5, section 1, situe la fin du test en cours de 
 
 Pour Progressive, retenir le 10ᵉ sur le témoignage japonais. Ne pas convertir cet étage de test en relevé de la version ouverte. Le détail du château provient d’Aria.
 
+Contre-lecture de G2 §19 le 28 décembre 2026 : l'interlude anglais évoque neuf ouvertures de villes en bêta. Le compte est compatible avec l'arrivée au 10ᵉ si l'ouverture initiale n'en fait pas partie ; ce n'est pas une nouvelle preuve indépendante, ni un décompte de plateaux explorés en détail. Il ne résout pas la formulation du premier roman.
+
 [Retour aux notes](#notes-de-lecture)
 
 ## D34
