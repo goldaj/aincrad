@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**132 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**134 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 26 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 28 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1018,6 +1018,26 @@ Le passage indexé situe une ville autour d'une importante réserve d'eau, ouver
 
 **Usage proposé** — Examiner une variante d'oasis entourée de voies vers un milieu sec ; ne pas la fusionner avec le village rocheux d'IF.<br>
 **Limite** — Nouvel Aincrad d'ALO dans une fiction alternative. Page directe indisponible ; signature et passage indexés vérifiés, licence non vérifiée. Aucune image ni cote.
+
+### F135 · Cratère, donjon profond et refuge intérieur
+
+**Variante** · うずつるぎ · SAO with Yuuki, chapitre 150<br>
+[Passage japonais](https://syosetu.org/novel/267031/150.html)
+
+Un souvenir propre au récit situe au 31ᵉ un donjon volcanique, un accès descendant depuis le cratère, un réseau intérieur complexe et une zone sûre où faire halte.
+
+**Usage proposé** — Examiner un parti de circulation verticale entre cratère, profondeur et refuge, sans inventer d'itinéraire précis.<br>
+**Limite** — Nouvel Aincrad d'ALO dans une fiction alternative. Passage japonais ciblé lu le 29 décembre 2026 ; pas de plan, cote, direction, ni licence de réutilisation établie.
+
+### F136 · Labyrinthe à grande hauteur libre
+
+**Variante** · 鏡秋雪 · ヘルマプロディートスの恋, annexe 1 広がる絆　広がる世界<br>
+[Passage japonais](https://syosetu.org/novel/2800/31.html)
+
+Le texte place au 31ᵉ un labyrinthe dont la couverture est assez haute pour permettre le vol à l'intérieur ; des créatures terrestres et volantes occupent le même espace.
+
+**Usage proposé** — Étudier un volume intérieur permettant deux plans d'évolution, au sol et en hauteur.<br>
+**Limite** — Nouvel Aincrad d'ALO, autre fiction que F135 ; la hauteur n'est pas chiffrée, aucun raccord au volcan ni au décor IF. Passage japonais ciblé lu le 29 décembre 2026 ; licence non établie.
 
 [Retour aux étages](#accès-par-étage)
 
