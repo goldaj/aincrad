@@ -582,3 +582,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 16 h 44 — Relit F1 p. 1–9 (16/322 pages vues avec p. 10–16). [Roman](../sources/sao-1-2.md), [scans](../sources/scans.md), [50](../../etages/050.md) : illustration du commerce et correspondance T1 §603, p. 7 vue oblique non métrique, D66 non tranché. [Registre](../lectures.md) complété ; aucune illustration publiée ni nouvelle cote ou score.
 
 - **Assistant**, 16 h 50 — [F103](../cartes/lecteurs.md#étage-069), billet japonais de jury11 : canal/poste de passage proposés au futur, non observés dans IF. [69](../../etages/069.md) obtient une première piste libre, hors notes. 101 propositions sur 61 étages, 26 à K=0 ; 1 819 sources / 1 635 URL. Aucun score, plan ou média modifié.
+
+- **Assistant**, 16 h 55 — Relit T1 §801–1000 (1 000/2 902), [roman](../sources/sao-1-2.md) et [74](../../etages/074.md) : rapprochement planche F1 p. 4/dialogue, départ du portail et proportions ponctuelles distinctes des cotes de place, végétation déjà connue. [Registre](../lectures.md) complété. Aucun changement de score, plan ou observation codée.
