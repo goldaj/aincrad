@@ -84,3 +84,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, IF 92 :** IF92STREAM et IF92D26, [deux annonces japonaises](integral-factor.md#92ᵉ--chronologie-de-la-visite-et-numéro-de-diffusion) lues, non visuelles. Chronologie de visite distincte de l'ordre des mises à jour, numéro 91 de la diffusion distinct du plateau 92. 1 829 sources / 1 645 URL distinctes, aucun score ou plan modifié.
 
 **28 décembre, IF 89 :** IF89D25, [article japonais et cinq images](integral-factor.md#89ᵉ--décor-de-campagne-et-état-anormal-du-monde) examinés, un bandeau et quatre cadrages d'une même place. Le cadre anormal propre au jeu est confirmé. 1 830 identifiants / 1 646 URL, aucun score ou plan modifié.
+
+**28 décembre, IF 53 :** IF53D26, [communiqué et vues 24–26](integral-factor.md#53ᵉ--deux-vues-sans-montage-de-la-bibliothèque-volante), image 19 écartée. La bibliothèque est visible sans montage et un nouveau cadrage de galerie couvert ; aucun raccord entre vaisseaux établi. 1 831 sources / 1 647 URL distinctes, aucun score ou plan modifié.
