@@ -1,14 +1,19 @@
-HORUNKA    /    Premier plateau    /    Prototype de promenade sur Windows x64
+AINCRAD    /    Premier plateau    /    Promenade 0.3.1    /    Windows x64
 
 Décompressez l’archive complète dans un dossier accessible en écriture.
 Ouvrez Horunka.exe, en gardant Horunka.pck dans le même dossier.
 Appuyez sur Entrée pour commencer la visite. La première ouverture peut
 prendre quelques secondes pendant la préparation des ressources graphiques.
 
-La visite couvre la place, dix bâtiments vus de l’extérieur, les cultures,
-la lisière et le verger. La marche couvre un rayon de 300 mètres. La caméra
-libre permet de regarder au-delà. Les paysages lointains sont un décor.
-Aucun personnage, combat ou objectif. La visite démarre de jour par défaut.
+Depuis la place d’Horunka, traversez les champs du sud, puis les bois.
+Le pont des châtaigniers mène à la prairie et à la porte nord-ouest de la
+Cité. La route fait environ 2,52 km jusqu’à cette porte. À l’opposé, la
+pente boisée conduit à l’entrée de la grotte occidentale.
+
+La promenade à pied s’étend au premier plateau. Vous pouvez sortir du chemin,
+contourner un bâtiment et emprunter les ponts. Les eaux profondes et le vide
+arrêtent la marche. Les bâtiments, les ruines, la grotte et la tour se
+visitent de l’extérieur. L’environnement est vide de personnages et de quêtes.
 
 Sur PC
     ZQSD ou WASD et souris    marcher et regarder
@@ -17,24 +22,77 @@ Sur PC
     Espace, Ctrl, molette     monter, descendre, régler la vitesse en vol
     G                         se poser si le sol est accessible
     R                         revenir sur la place
-    M                         ouvrir le plan et choisir parmi neuf vues
+    M                         ouvrir ou fermer la carte du plateau
     Échap                     pause, réglages, sortie
     Alt + Entrée              changer de mode d’affichage
     F2                        masquer l’interface
     F3                        afficher le diagnostic
+    F6                        passer du jour à l’éclairage du soir ou revenir
     F9                        enregistrer une image et journaliser le point de vue
 
-Cinq qualités sont disponibles. Commencez en mode Équilibré. Ajustez la portée
-de vue, la végétation, les ombres et l’échelle de rendu selon votre machine.
-Validez vos changements en quittant les réglages. Le bouton Auto adapte la
-résolution 3D à la taille de la fenêtre pour les trois premiers profils. Déplacer
-le curseur fixe le pourcentage. Ultra commence à 120 % et peut demander
-beaucoup de puissance, surtout en plein écran sur une dalle 4K.
-Les réglages de la version 0.2 sont dans preferences-0.2.cfg. Les anciennes
-commandes, le son et le champ de vision sont repris au premier démarrage.
-Après une interruption pendant un réglage lourd, le jeu peut redémarrer en
-Équilibré. Si nécessaire, Horunka-Leger.cmd démarre en fenêtre en Économie.
-Le moteur utilise Vulkan. Gardez le pilote de la carte graphique à jour.
+Sur la carte
+    I                         alterner les destinations et les promenades
+    Tab, Maj + Tab            changer de région ou de groupe de promenades
+    Molette, glisser          zoomer et déplacer la carte régionale
+    Clic droit                retrouver le cadrage de la région
+    Clic sur un numéro        rejoindre le lieu, aussi sur le plan d’Horunka
+
+Les onze onglets donnent accès à 82 lieux. Pour voir la chute depuis
+le haut, ouvrez Cascades puis Jardin des Sources. Pour la découvrir depuis
+la rive, choisissez Bassin irisé. Survolez un lieu de la liste à la souris
+pour lire les origines du motif. Les positions et la mise en scène suivent
+l’interprétation du projet.
+
+Dans Balcons, essayez la Flèche des érables ou le Campanile des vents.
+Le sentier du bosquet mène à la balustrade. Une branche rejoint la porte
+de la tour. Pour rejoindre la prairie en contrebas, passez en vol avec F,
+contournez le bord de l’îlot, descendez sous son niveau puis visez un
+espace dégagé et appuyez sur G. F seul vous ramène au point de départ du vol.
+
+Pour suivre un chemin, ouvrez la carte (M) puis Promenades (I). Choisissez
+un des 48 tracés. « Inverser le sens » échange A et B. « Partir du point A »
+vous amène au départ. Suivez la flèche ou partez librement hors du chemin.
+La distance indique ce qu’il reste à marcher, puis l’écart au tracé quand
+vous vous éloignez. M permet de reprendre ou d’arrêter le suivi sur place.
+En vol, la flèche s’efface jusqu’au retour au sol. Avec une manette, ouvrez
+la carte avec Back, puis X pour basculer entre les deux listes. Utilisez
+les boutons d’épaule pour changer d’onglet et A pour sélectionner et partir.
+
+Paysages réunit huit chemins de moins de trois minutes. Essayez Corniche
+vers Aiguilles pour voir la plaine depuis Dalhari ou Joncs vers Brumes
+pour traverser les deux mares de Rata. Depuis le Belvédère, le chemin
+vers la Chute des lacs longe la grève.
+
+Pour une première balade de quelques minutes, essayez la Place vers la
+Basilique dans Cité. Pour une traversée, Horunka vers la Tour vous emmène
+sur 13,11 km par les bois, la Cité, Rata et Tolbana.
+
+Pour voir le couchant, choisissez Ouest puis Pré du couchant et appuyez
+sur F6. La lumière se règle aussi dans les options. Face au lac, tournez à droite
+pour voir le soleil ou à gauche pour chercher la porte de la Cité.
+La porte est à 1,44 km. Si votre PC le permet, réglez la visibilité
+sur 2 km en conservant le plein détail du profil.
+
+Réglages
+    Commencez en Équilibré. Choisissez d’abord la qualité, puis les distances.
+    Visibilité règle l’étendue du paysage jusqu’à « Sans limite ».
+    Plein détail garde les modèles proches sur une distance donnée.
+    « Selon le profil » reprend les transitions normales de la qualité choisie.
+    « Jusqu’à l’horizon » suit la visibilité, même si vous la modifiez.
+    Choisir de nouveau la même qualité rétablit ses valeurs habituelles.
+    Max étend le détail d’Ultra à tout le plateau, sans limite de visibilité.
+    Ce réglage est expérimental et très coûteux en mémoire
+    et en calcul. Pour retrouver de la fluidité, réduisez le plein détail.
+    Le bouton Auto adapte la résolution à la fenêtre sur les trois premières
+    qualités. Après un agrandissement, laissez la fenêtre se stabiliser
+    un instant. L’échelle de la 3D s’ajuste sans réduire la taille du texte.
+    « Appliquer et revenir » valide le groupe de réglages.
+
+Le jeu relit les préférences 0.2 disponibles et enregistre la suite dans
+preferences-plateau.cfg. Après une interruption avec un réglage lourd, il
+reprend au plus en Équilibré. En cas de difficulté au démarrage, utilisez
+Horunka-Leger.cmd pour ouvrir une fenêtre en Économie. Le moteur utilise
+Vulkan. Gardez le pilote de la carte graphique à jour.
 
 Pour un retour sur une image, appuyez sur F9 au moment du problème.
 Dans l’Explorateur, collez %APPDATA%\Aincrad\Horunka puis ouvrez captures
@@ -45,15 +103,19 @@ contient les messages du moteur. Ces données restent sur ce PC.
 Mesurer la promenade sur deux PC
     Horunka-Mesure-Equilibre.cmd    parcours de référence pour les deux PC
     Horunka-Mesure-Ultra.cmd        essai exigeant sur un PC haut de gamme
+    Horunka-Mesure-Max.cmd          tout le plateau au détail maximal
 
-Ces deux raccourcis lancent la même marche automatique sans limite d’images
+Ces trois raccourcis lancent la même marche automatique sans limite d’images
 par seconde, en demandant une fenêtre 1920 × 1080. Laissez le jeu au premier
 plan sans redimensionner. Échap interrompt l’essai. À la fin, le rapport
 promenade.txt s’ouvre. Il reste avec resultat.json dans le sous-dossier
 controle de la session, sans changement des préférences du jeu.
 Pour comparer deux cartes graphiques, lancez d’abord Équilibré sur les deux.
 Les mesures en Ultra sont à comparer entre machines à profil Ultra identique.
-Les réglages de la visite restent libres, y compris au-delà du profil Ultra.
+Réservez la mesure Max au PC prévu pour les hautes qualités après l’essai
+en Ultra. Le chargement initial peut être long et la mémoire nécessaire
+très importante. Le rapport distingue la visibilité et le plein détail.
+Ces trois mesures laissent les réglages de la visite libres.
 
 PC VR expérimental
     Démarrez votre logiciel OpenXR, vérifiez la détection du casque, puis
@@ -61,13 +123,20 @@ PC VR expérimental
     requiert une liaison PC VR qui fonctionne avec votre configuration.
     Cette distribution ne contient pas d’application Android autonome.
     Gâchette pour viser et se téléporter au relâchement, stick droit pour
-    pivoter par crans, X pour les réglages, Y pour recentrer, B pour changer
-    de mode de locomotion, A pour afficher l’aide.
+    pivoter par crans, X pour les réglages, Y pour recentrer et B pour
+    changer de mode de locomotion. A rappelle le cap pendant une promenade.
+    Dans le menu, choisissez Destinations avec le stick droit. Gauche et
+    droite changent de région, haut et bas sélectionnent un départ. A pour
+    voyager, B pour revenir. Dans Promenades, A ouvre la fiche du trajet.
+    Gauche ou droite inverse le sens, A confirme le départ. Sélectionnez
+    Arrêter le suivi sous le huitième trajet pour continuer librement.
+    Sur la ligne Qualité, Y rappelle les valeurs du profil en aperçu.
+    X ferme le menu et applique les réglages. B les abandonne.
     En cas d’indisponibilité du casque, la visite sur écran reste accessible.
     Le suivi physique, les contrôleurs et le confort demandent un essai réel.
 
 Projet indépendant de fans, non officiel. Les emplacements et ornements
 interprétés sont décrits dans la documentation du projet.
-https://github.com/goldaj/aincrad/tree/main/docs/horunka
+https://github.com/goldaj/aincrad/tree/main/docs/plateau
 Le dossier Licences contient les licences du projet, du moteur et des
 polices, ainsi que les crédits des ressources de Poly Haven.

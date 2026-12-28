@@ -1,4 +1,6 @@
 extends Node3D
+
+const Portees = preload("res://rendu/portees.gd")
 ## Ce nœud ne gère que les plantations de l'aire active du plateau.
 ## Le relief de marche et les collisions du visiteur restent indépendants
 ## de la position de la caméra en vol libre.
@@ -38,6 +40,7 @@ var origines: Array[Vector3]=[]
 var niveaux: Array[float]=[]
 var portees: Array[float]=[]
 var options: Dictionary
+var plein_detail:=.0
 var etage: int
 var cout_us:=0
 var pic_us:=0
@@ -67,6 +70,10 @@ var rattrapages:=0
 var pic_rattrapage_us:=0
 var avance:=.0
 var initie:=false
+var solides:=PackedFloat32Array()
+var souches: Array[StaticBody3D]=[]
+var index_sol: Array=[]
+var cylindres:=0
 
 func ouvrir(village: Node3D, source: Dictionary) -> bool:
 	name="Couvert"
@@ -107,20 +114,42 @@ func ouvrir(village: Node3D, source: Dictionary) -> bool:
 		adresses[cle]=bloc
 		adresse+=bloc.y
 	if adresse!=flux.get_length(): return _erreur("Longueur inattendue")
-	# Seuls l'index et les cylindres dans le rayon de marche sont résidents.
-	var solides:=flux.get_buffer(obstacles*20).to_float32_array()
+	# Conserver les cotes des obstacles, libérer leurs corps hors du village.
+	solides=flux.get_buffer(obstacles*20).to_float32_array()
 	flux.close()
 	if solides.size()!=obstacles*5: return _erreur("Collisions incomplètes")
-	var corps: Dictionary={}
+	var mailles: Dictionary={}
 	for i in range(0,solides.size(),5):
-		var p:=Vector3(solides[i],solides[i+1],solides[i+2])
-		var cle:=Vector2i(floori(p.x/40.),floori(p.z/40.))
-		if not corps.has(cle):
-			corps[cle]=monde._obstacle("Bosquet_%d_%d"%[cle.x,cle.y])
-		monde._cylindre(corps[cle],p,solides[i+3],solides[i+4])
+		var cle:=Vector2i(floori(solides[i]/40.),floori(solides[i+2]/40.))
+		if not mailles.has(cle): mailles[cle]=PackedInt32Array()
+		mailles[cle].append(i)
+	for cle in mailles: index_sol.append([cle,mailles[cle]])
+	installer_solides(0)
 	actif_par_bande.resize(MAILLES.size())
 	origines.resize(MAILLES.size())
 	origines.fill(Vector3.INF)
+	return true
+
+func installer_solides(fin_us: int) -> bool:
+	while souches.size()<index_sol.size():
+		var lot: Array=index_sol[souches.size()]
+		var cle: Vector2i=lot[0]
+		var corps: StaticBody3D=monde._obstacle("Bosquet_%d_%d"%[cle.x,cle.y])
+		for i: int in lot[1]:
+			var p:=Vector3(solides[i],solides[i+1],solides[i+2])
+			monde._cylindre(corps,p,solides[i+3],solides[i+4])
+		monde.add_child(corps)
+		souches.append(corps)
+		cylindres+=lot[1].size()
+		if fin_us and Time.get_ticks_usec()>=fin_us: return false
+	return true
+
+func retirer_solides(fin_us: int) -> bool:
+	while not souches.is_empty():
+		var corps: StaticBody3D=souches.pop_back()
+		corps.free()
+		cylindres-=index_sol[souches.size()][1].size()
+		if fin_us and Time.get_ticks_usec()>=fin_us: return false
 	return true
 
 func plan(centre: Vector2, etendue: Vector2) -> PackedVector3Array:
@@ -156,29 +185,43 @@ func _erreur(texte:String) -> bool:
 func regler(o: Dictionary) -> void:
 	var q:=int(o.vegetation)
 	var horizon:=float(o.horizon)
-	var changement:bool=options.is_empty() or options.vegetation!=q or options.horizon!=horizon or options.ombres!=o.ombres
+	var changement:bool=options.is_empty() or options.vegetation!=q or options.horizon!=horizon or options.ombres!=o.ombres or plein_detail!=Portees.detail(o)
 	if not changement: return
 	options=o.duplicate()
+	plein_detail=Portees.detail(o)
 	var fin:=horizon+71.
 	var pres:float=[48.,54.,67.,97.,165.][q]
 	var milieu:float=[135.,161.,218.,309.,476.][q]
 	var bord:=horizon+29.
+	if plein_detail>0.:
+		# Continuer à mesurer depuis le centre commun des niveaux d’un bosquet.
+		# La marge couvre les pieds et couronnes en bord de maille.
+		pres+=plein_detail+31.
+		milieu+=plein_detail+31.
 	niveaux=[minf(pres,fin),minf(milieu,fin),fin]
 	portees=[
 		niveaux[0],
 		niveaux[1] if fin>pres else 0.,
 		fin if fin>milieu else 0.,
-		minf([75.,93.,118.,152.,219.][q],bord),
-		minf([47.,59.,66.,87.,116.][q],bord),
-		minf([44.,57.,74.,95.,133.][q],horizon+23.),
-		minf(178.,horizon+23.),minf(178.,horizon+23.)]
+		minf([75.,93.,118.,152.,219.][q]+plein_detail,bord),
+		minf([47.,59.,66.,87.,116.][q]+plein_detail,bord),
+		minf([44.,57.,74.,95.,133.][q]+plein_detail,horizon+23.),
+		minf(178.+plein_detail,horizon+23.),minf(178.+plein_detail,horizon+23.)]
 	for cle: Vector3i in actifs:
 		_regler_carre(cle,actifs[cle])
 	for cle: Vector3i in actifs:
 		if cle.y!=ECORCE and cle.y<=LOIN: _lier(cle)
 	origines.fill(Vector3.INF)
 	if not initie:
-		initialiser(Vector3(-14.34,4.474,15.389))
+		var accueil:=Vector3(-14.34,4.474,15.389)
+		if plein_detail>0. or horizon>1800.:
+			# Les grandes portées ne doivent pas bloquer l’accueil. Préparer
+			# immédiatement le point de départ, puis reprendre la file normale.
+			depart=accueil
+			cible=accueil
+			_assurer_pied(accueil,32.)
+		else:
+			initialiser(accueil)
 		initie=true
 
 func _regler_carre(cle: Vector3i,carre: Carre) -> void:
@@ -198,7 +241,7 @@ func _regler_carre(cle: Vector3i,carre: Carre) -> void:
 			if bande<LOIN and portees[bande+1]>0.: d+=45.
 		elif bande<=TALUS:
 			var fougere:=espece>=7 and espece<=10
-			if bande==TALUS and not fougere: d=minf(d,[39.,45.,53.,66.,91.][q])
+			if bande==TALUS and not fougere: d=minf(d,[39.,45.,53.,66.,91.][q]+plein_detail)
 			biais=[.37,.54,.79,1.12,1.76][q]
 			ombre=ombres>=2 and (bande==ROCHES or (ombres>=3 and fougere) or ombres>=4)
 		else:
@@ -207,13 +250,13 @@ func _regler_carre(cle: Vector3i,carre: Carre) -> void:
 			if champ: couverture=.776 if q==0 else .914 if q==1 else 1.
 			m.multimesh.visible_instance_count=ceili(m.multimesh.instance_count*couverture)
 			if espece>=3:
-				var details: float=[8.,12.,16.,31.,54.][q]
+				var details: float=[8.,12.,16.,31.,54.][q]+plein_detail
 				if espece==3: debut=details
 				else: d=details
 			ombre=(champ and ombres>=3) or (espece==4 and ombres>=2)
-		m.visible=portees[bande]>0.
+		m.visible=portees[bande]>0. and debut<d
 		m.visibility_range_begin=debut
-		m.visibility_range_end=maxf(1.,d)
+		m.visibility_range_end=Portees.fin_visible(maxf(1.,d))
 		m.lod_bias=biais
 		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -471,6 +514,7 @@ func _liberer() -> void:
 func initialiser(oeil: Vector3) -> void:
 	# Démarrage avant la première image, ou mise en place d'un banc de mesure.
 	# Pendant la partie, y compris au retour d'un vol, seule suivre() est appelée.
+	oeil=Portees.regard_des_secteurs(oeil,monde.plateau.CENTRE,options.horizon)
 	depart=oeil
 	cible=oeil
 	mouvement=Vector3.ZERO
@@ -527,6 +571,7 @@ func _assurer_pied(p: Vector3, rayon: float) -> void:
 
 func suivre(oeil: Vector3,dt: float) -> void:
 	if not initie: return
+	oeil=Portees.regard_des_secteurs(oeil,monde.plateau.CENTRE,options.horizon)
 	var t0:=Time.get_ticks_usec()
 	var pas:=oeil.distance_to(depart)
 	var saut:=pas>68.
@@ -584,7 +629,9 @@ func attente() -> int:
 
 func bilan() -> Dictionary:
 	return {
+		"hameau":monde.hameau.bilan(),
 		"etage":etage,"disponibles":adresses.size(),"actifs":actifs.size(),"par_bande":Array(actif_par_bande),
+		"portees":Portees.bilan(options),"limites_m":portees.duplicate(),
 		"lots":lots,"instances":instances,"tampons_octets":octets,"maximum_octets":maximum_octets,
 		"maximum_lots":maximum_lots,"lectures":lectures,"octets_lus":octets_lus,"entrees":entrees,
 		"sorties":sorties,"attente":attente(),"perimes":recus_tard,"erreurs":erreurs,"sauts":rappels,"retour":retour.size(),"prioritaires":prioritaires,

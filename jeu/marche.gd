@@ -4,6 +4,7 @@ signal pas(p: Vector3, sol: String, course: bool)
 signal fait(nom: String, infos: Dictionary)
 signal conseil(message: String)
 
+const Portees = preload("res://rendu/portees.gd")
 const YEUX = 1.67
 const HAUTEUR = 1.79
 const RAYON = .31
@@ -20,12 +21,119 @@ const POINTS = [
 	["Champs",0.,66.4,8.,80.],
 	["Enclos",76.,2.15,59.,-9.],
 	["Lisière",217.,-48.,191.,-36.],
+	# Ouest. Les poses restent dans le repère du village. Le titre repère
+	# une destination, les deux nombres suivants visent son premier regard.
+	["Bois du sud",-71.826,519.017,-57.983,539.811],
+	["Pont des châtaigniers",72.1,759.3,96.,817.],
+	["Prairie de l’ouest",435,1582,692,2045],
+	["Tables suspendues",-676.6,1858.2,-848.,1694.61],
+	["Chemin du lac",-604.2,2557.6,-583.3,2579.],
+	["Cabane de pêche",-531,2681.5,-514,2683],
+	["Portail de Rēzeru",-1178.27,2461.13,-1191.9,2477.57],
+	["Arche de Rēzeru",-1273.9,2551.,-1280.8,2537.],
+	["Grotte occidentale",-443.7,-1325.2,-441.,-1360.],
+	# Cité du Départ.
+	["Porte nord-ouest",640.6,2009.6,728,2059],
+	["Place de l’horloge",2846,3148,2834,3062],
+	["Palais de Fer Noir",2834,2851,2834,2741],
+	["Jardin aux trois îlots",3049.,3777.,2969.,3830.],
+	["Pointe sud",2834,4744.8,2834,4753],
+	["Pont des jardins",4175.781,3717.982,4153.346,3679.231],
+	["Grande porte nord",2834.,1154.9,2834.,1100.],
+	["Porte nord-est",4615.4,1801.9,4644,1778],
+	["Ruelle des armes",2621,3419.1,2633,3406],
+	# De la plaine à la corniche de Dalhari.
+	["Chemin des racines",-188.4,-530.7,-187.9,-560.6],
+	["Plaine de Rata",2590.,602.,2573.,577.3],
+	["Passage des joncs",2555.4,-295.8,2545.8,-324.2],
+	["Marais de Rata",2423.04,-530,2402,-554],
+	["Défilé de Rata",2363.,-1175.7,2372.9,-1203.9],
+	["Corniche de Dalhari",1755.495,-1970.193,1763.68,-1960.1],
+	["Belvédère de la grotte",-282,-1722.16,-279,-1704],
+	["Col des deux vallées",3003.,-2620.,2998.,-2596.],
+	# Vallée de Tolbana et chemin du labyrinthe.
+	["Entrée du val",3007.8,-3075.,3023.3,-3100.6],
+	["Tolbana",3046,-3291,3025,-3303],
+	["Pont suspendu",3051.,-3301.,3096.,-3301.],
+	["Ferme orientale",3214.8,-3312.9,3254.,-3335.],
+	["Route des moulins",3065,-3397,3096,-3356],
+	["Bois de la tour",2824.2,-3805.2,2832.6,-3833.9],
+	["Clairière dorée",2817.,-4268.,2859.,-4276.],
+	["Tour du labyrinthe",2785.1,-4308.1,2756,-4350],
+	# Le versant oriental.
+	["Pâturages de l’est",4423.3,754.2,4395.8,742.3],
+	["Passerelle de rive",4501.4,542.8,4528.8,530.6],
+	["Port des lacs",4660.,382.,4611.,382.,9.81],
+	["Medai",3659.,-668.,3683.,-671.],
+	["Route des hauteurs",3987.7,-1095.6,4013.5,-1110.8],
+	["Versant des lacs",4694.1,-1300.8,4718.9,-1317.7],
+	["Ruines du levant",5106.,-1787.7,5126.,-1810.],
+	["Portique supérieur",4974.44,-2030.1,4964,-2009],
+	# Sol puis jardins. La sixième cote indique un départ sur la terrasse.
+	["Bassin irisé",-835.,1738.,-848.,1694.6],
+	["Jardin des Sources",-844.1,1648.,-848.,1623.,61.72],
+	["Sphère de cuivre",-366,1493,-366,1476,55.36],
+	["Verger suspendu",-1107.5,1885.6,-1080,1872,64.15],
+	["Chute des lacs",5558,879.4,5564,851],
+	["Chute du ravin",6697.209,-1305.341,6716.209,-1336.341],
+	["Belvédère des lacs",5367,894,5369,881],
+	["Trois Arches",4445,559,4490,538],
+	# Quartiers de la Cité, du portique à la serre.
+	["Arcades",2703,2905,2686,2903],
+	["Grande margelle",3186.22,2809.6,3178.58,2802.63],
+	["Tonneaux du marché",2859,3459,2865,3465],
+	["Oratoire",2437,3014,2434,2961],
+	["Voûte aux fruits",3371.4,3626,3383,3638],
+	["Église du district 7",3832,3880,3832,3802],
+	["Magasin d’occasion",3904,3382,3924,3393],
+	["Pavillon du jardin",2689.52,3877.05,2691.13,3843],
+	["Serre du sud",3175,4153,3194,4132],
+	# Haltes et détours.
+	["Bassin de l’anse",3717.83,2046.53,3644,2072],
+	["Cadran des herbes",1064,1229,1071,1225],
+	["Arches de la corniche",1245,-2055,1234,-2071],
+	["Parvis du rebord",-1310.7,2557.2,-1291,2539],
+	["Amphithéâtre",2986,-3339,2986,-3359],
+	["Étang des hauteurs",5684,-1269,5620,-1370],
+	["Placette au banc",2585.9,4516.14,2583.5,4509.9],
+	["Jetée de pêche",-514,2698,-513,2718],
+	["Terrain vague",3955.36,3422.26,3947,3408],
+	["Pré du couchant",-702.,2235.,-761.,2810.],
+	["Arches des hêtres",321.7081,-883.9885,311.697,-912.329,69.6782],
+	["Flèche des érables",772.9949,825.7416,787.957,813.358,67.8552],
+	["Campanile des vents",-1000.9757,418.0869,-986.861,403.901,71.9723],
+	["Tour des brumes",-1050.5026,-904.9005,-1062.855,-908.601,71.4895],
+]
+# Inclinaisons du premier regard sur écran, en radians. En casque, le
+# port de tête appartient au visiteur.
+const INCLINAISONS := {
+	0:.044,9:.082,11:.036,12:.213,14:.025,15:.14,16:-.026,17:.113,18:.212,19:.324,20:.288,
+	22:-.111,23:-.022,25:.184,26:.123,30:.008,31:.096,32:-.043,33:.028,34:.022,36:.183,39:.225,
+	42:.253,45:.022,47:.028,49:.123,50:.094,51:.338,52:.064,53:.332,54:.1,55:.11,
+	56:.114,57:.153,58:.018,59:.173,60:-.114,61:-.028,62:.19,63:.308,64:.25,
+	65:.121,66:.135,67:.106,68:.04,69:.032,70:.395,71:.028,72:.088,73:.017,
+	74:-.084,75:-.091,76:.036,77:-.049,
+	78:.157,79:.157,80:.157,81:.157,
+}
+const REGIONS = [
+	["Ensemble",[0,16,19,28,31,36,42,45,46]],
+	["Horunka",[0,1,2,3,4,5,6,7,8]],
+	["Ouest",[9,10,11,12,77,13,14,15,16]],
+	["Cité",[18,19,20,21,22,23,24,25,26]],
+	["Dalhari",[27,17,33,28,29,30,31,32,34]],
+	["Nord",[35,36,37,38,39,40,41,42]],
+	["Est",[43,44,45,46,47,48,49,50]],
+	["Cascades",[51,52,53,54,55,56,57,58]],
+	["Quartiers",[59,60,61,62,63,64,65,66,67]],
+	["Balcons",[78,79,80,81,52,53,54]],
+	["Haltes",[68,69,70,71,72,73,74,75,76]],
 ]
 
 var camera := Camera3D.new()
 var mobile := Camera3D.new()
 var paysage: Node3D
 var capsules := CapsuleShape3D.new()
+var perrons := PhysicsShapeQueryParameters3D.new()
 var libre := false
 var mode_vr := false
 var options := {}
@@ -59,6 +167,10 @@ func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
 	capsules.height = HAUTEUR
 	capsules.radius = RAYON
 	volume.shape = capsules
+	var voisinage:=BoxShape3D.new()
+	voisinage.size=Vector3(3.,4.,3.)
+	perrons.shape=voisinage
+	perrons.collision_mask=4
 	volume.position.y = HAUTEUR*.5
 	add_child(volume)
 	camera.name = "Marche"
@@ -68,7 +180,7 @@ func installer(lieu: Node3D, pref: Dictionary, xr: bool) -> void:
 	add_child(mobile)
 	for c: Camera3D in [camera,mobile]:
 		c.near = .054
-		c.far = 6480.
+		c.far = Portees.SANS_LIMITE
 	appliquer(pref)
 	if not xr:
 		camera.current = true
@@ -92,25 +204,43 @@ func appliquer(pref: Dictionary) -> void:
 
 func repartir(index: int) -> void:
 	var q: Array = POINTS[index]
-	var p := Vector3(q[1],0,q[2])
-	p.y = paysage.altitude(p)+.041
+	var p := Vector3(q[1],q[5] if q.size()>5 else 0.,q[2])
+	var regard:=float(INCLINAISONS.get(index,.009))
+	placer(p,atan2(p.x-float(q[3]),p.z-float(q[4])),regard)
+	fait.emit("repere", {"lieu":q[0],"p":coordonnees(position)})
+
+func _assise(p: Vector3) -> float:
+	# Lorsque la marche recouvre la grille, la carte et la dépose en vol
+	# visent la même assise. Un obstacle plus haut garde sa collision.
+	var espace:=get_world_3d().direct_space_state
+	if espace:
+		var sonde:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.219,p,4)
+		var contact:=espace.intersect_ray(sonde)
+		if not contact.is_empty() and contact.normal.y>.84:
+			return maxf(p.y,contact.position.y)
+	return p.y
+
+func placer(p: Vector3, direction: float, inclinaison: float) -> void:
+	p.y = paysage.altitude(p)
+	paysage.preparer_visite(p)
+	p.y = _assise(p)+.041
 	position = p
 	pos_sure = p
 	_recaler_vue()
 	velocity = Vector3.ZERO
-	tangage = .044 if index==0 else .009
-	cap = atan2(p.x-float(q[3]),p.z-float(q[4]))
+	tangage = inclinaison
+	cap = direction
 	camera.rotation = Vector3(tangage,cap,0)
 	metre = 0.0
 	arrivee = false
 	if libre:
 		basculer()
-	fait.emit("repere", {"lieu":q[0],"p":coordonnees(p)})
 
 func basculer() -> void:
 	if mode_vr:
 		return
 	libre = not libre
+	attente_pose = false
 	paysage.couvert.garder(position if libre else Vector3.INF)
 	velocity = Vector3.ZERO
 	clic_saut = false
@@ -185,6 +315,8 @@ func ecran(dt: float, entree_forcee: Variant=null) -> void:
 		var vitesse := vitesse_libre*(3.25 if course else 1.0)
 		var dd := mobile.global_basis*dir + Vector3.UP*axe_y
 		mobile.global_position += dd.limit_length(1.0)*vitesse*dt
+		var plan:=Portees.plan_lointain(mobile.global_position,paysage.plateau.CENTRE,paysage.plateau.RAYON)
+		if absf(mobile.far-plan)>.01: mobile.far=plan
 		if attente_pose:
 			attente_pose = false
 			_poser()
@@ -195,9 +327,15 @@ func ecran(dt: float, entree_forcee: Variant=null) -> void:
 
 func _poser() -> void:
 	var p := mobile.global_position
-	if Vector2(p.x,p.z).length() <= paysage.rayon:
-		p.y = paysage.altitude(p)+.037
-		if accessible(p):
+	if paysage.praticable(p):
+		paysage.preparer_visite(p)
+		p.y = paysage.altitude(p,true)
+		# G descend vers un appui. Sous la dalle, le sol en plan peut être
+		# des centaines de mètres au-dessus de la caméra libre.
+		p.y = _assise(p)
+		var dessous := p.y > mobile.global_position.y+.005
+		p.y += .037
+		if not dessous and accessible(p):
 			camera.rotation = Vector3(tangage,cap,0)
 			basculer()
 			position = p
@@ -205,10 +343,11 @@ func _poser() -> void:
 			_recaler_vue()
 			fait.emit("pose",{"p":coordonnees(p)})
 			return
-	conseil.emit("Sol indisponible    ·    Vise un espace dégagé dans les 300 m du village")
+	paysage.preparer_visite(position)
+	conseil.emit("Sol indisponible    ·    Vise un espace dégagé sur le plateau")
 
 func accessible(p: Vector3, inclure_marches := true) -> bool:
-	if Vector2(p.x,p.z).length() > paysage.rayon:
+	if not paysage.praticable(p) or paysage.plateau.hauts.bord_franchi(p):
 		return false
 	var param := PhysicsShapeQueryParameters3D.new()
 	param.shape = capsules
@@ -220,6 +359,12 @@ func _franchir(plan: Vector3) -> void:
 	# La capsule arrondie touche les nez de marche avant que son axe ne les surplombe.
 	if plan.length_squared()<.000001 or velocity.y>0.0:
 		return
+	# Seuls les perrons peuvent déclencher la montée. La boîte englobe le
+	# pas testé, ses 9,5 cm d'avance et la capsule debout ou accroupie.
+	# Aux grandes vitesses conserver la sonde complète sans filtre.
+	if plan.length_squared()<=.25:
+		perrons.transform=Transform3D(Basis.IDENTITY,global_position+Vector3.UP*1.1)
+		if get_world_3d().direct_space_state.intersect_shape(perrons,1).is_empty(): return
 	var hauteur_max := .219
 	var contact := KinematicCollision3D.new()
 	var pas_test := plan.normalized()*(plan.length()+.095)
@@ -275,20 +420,29 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 	else:
 		velocity.y = -.13
 		_franchir(horizontale*dt)
+	var verticale:=velocity.y
 	move_and_slide()
-	var dist := Vector2(position.x,position.z).length()
-	if dist > paysage.rayon:
-		var d: Vector2 = Vector2(position.x,position.z).normalized() * (paysage.rayon-.003)
-		position.x = d.x
-		position.z = d.y
-		velocity = Vector3.ZERO
-	if dist > paysage.rayon-13.0 and not arrivee:
-		arrivee = true
-		conseil.emit("Lisière du secteur    ·    F   survoler au-delà    ·    R   revenir sur la place")
-		fait.emit("limite",{"p":coordonnees(position)})
-	if dist < paysage.rayon-18.0:
-		arrivee = false
-	if position.y < paysage.altitude(position)-1.0:
+	# Le centre du disque est décalé par rapport à la place du village.
+	if not paysage.praticable(position):
+		var lateral:Vector3=paysage.plateau.longer(p,position)
+		position = p
+		velocity = lateral/dt+Vector3.UP*verticale
+		move_and_slide()
+		if not paysage.praticable(position):
+			# Une paroi oblique peut dévier le glissement. Rendre uniquement
+			# l'avancée horizontale et conserver la gravité sur place.
+			position=p
+			velocity=Vector3.UP*verticale
+			move_and_slide()
+			position.x=p.x
+			position.z=p.z
+		if not arrivee:
+			conseil.emit("Bord du plateau" if paysage.plateau.distance_bord(position)<2. else "Eau profonde    ·    Cherche un gué ou un pont")
+			fait.emit("limite",{"p":coordonnees(position)})
+			arrivee=true
+	elif arrivee and p.distance_squared_to(position)>.00001: arrivee=false
+	paysage.plateau.mobiliser(position)
+	if position.y < paysage.altitude(position,true)-1.0:
 		position = pos_sure
 		_recaler_vue()
 		velocity = Vector3.ZERO
@@ -304,8 +458,7 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		distance += v
 		pos_sure = position + Vector3.UP*.021
 		if metre > (.936 if vitesse > VITESSE else .765):
-			var type: Color = paysage.surface(position)
-			pas.emit(position,"pierre" if type.r>.36 and type.g>.5 else ("terre" if type.r>.39 else "herbe"),vitesse>VITESSE)
+			pas.emit(position,paysage.semelle(position),vitesse>VITESSE)
 			metre = 0.
 	if not mode_vr:
 		hauteur_vue = lerpf(hauteur_vue,YEUX,1.-exp(-dt*13.0))

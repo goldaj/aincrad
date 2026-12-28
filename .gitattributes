@@ -1,0 +1,4 @@
+# Préserver les scènes éditables et les index de placement contrôlés à l’octet.
+sources/**/*.blend binary
+jeu/monde/bati.json text eol=lf
+jeu/monde/flore.json text eol=lf

@@ -3,6 +3,7 @@ uniform sampler2D ramures : source_color, FILTRE, repeat_disable;
 uniform sampler2D botanique : source_color, FILTRE, repeat_disable;
 uniform sampler2D campagne : source_color, FILTRE, repeat_disable;
 uniform float portee=10.7;
+uniform float plein_detail=0.;
 uniform float densite_ombre=1.;
 uniform float prairie = 15.;
 uniform float froment = 6.5;
@@ -51,7 +52,7 @@ void vertex() {
 void fragment() {
 	// Le volume du premier plan remplace entièrement les planches à cette distance.
 	bool cime=(espece==11. || (espece>=30.&&espece<=33.));
-	float distance_branche=length(CAMERA_POSITION_WORLD-position_monde);
+	float distance_branche=max(.0,length(CAMERA_POSITION_WORLD-position_monde)-plein_detail);
 	if(cime && !IN_SHADOW_PASS && distance_branche<portee*.658) discard;
 	// Vu de tranche un groupe lointain perd sa silhouette. Garder les groupes
 	// orientés vers la caméra sur les autres rameaux de la même couronne.
@@ -64,7 +65,7 @@ void fragment() {
 		coin=vec2(mod(espece,2.),step(39.5,espece))*.5;
 		feuille=texture(campagne,coin+.003+UV*.494);
 		feuille.a*=smoothstep(.0,.017,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
-		float loin=distance(CAMERA_POSITION_WORLD,position_monde);
+		float loin=distance_branche;
 		if (espece==38.) feuille.a*=.893*smoothstep(.491*prairie,1.015*prairie,loin);
 		if (espece>=40.) feuille.a*=smoothstep(.432*froment,.766*froment,loin);
 	} else if (espece==37.) {
@@ -131,7 +132,7 @@ void fragment() {
 	}
 	ALBEDO = couleur * (0.625 + v*0.536);
 	vec3 delta=position_monde-CAMERA_POSITION_WORLD;
-	float effacement=smoothstep(.647*limite,limite+55.,length(delta));
+	float effacement=limite>12000.?0.:smoothstep(max(.647*limite,plein_detail),limite+55.,length(delta));
 	float reprise=(cime&&!IN_SHADOW_PASS)?smoothstep(portee*.663,portee*.968,distance_branche):1.;
 	ALPHA = feuille.a*(1.-effacement*.754)*reprise;
 	FOG=air_au_sol(delta);

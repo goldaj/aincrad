@@ -1,5 +1,7 @@
 # Horunka · Visite du premier plateau
 
+**[Promenade du premier plateau · 0.3.1](../plateau/README.md)**. Depuis le village, on peut désormais rejoindre la Cité, les bourgs et le pied de la tour. Cette page conserve les commandes et la portée de la version 0.2.0 utilisée pour les comparaisons.
+
 Le village du premier étage japonais et ses abords forment le premier terrain d’essai de l'atlas. L’implantation suit [le profil commun](../cartes/001-v2/fabrication/quartiers/horunka.json). Voir les [choix et sources des modèles](fabrication.md). La visite couvre les extérieurs, sans personnages, combats ni quêtes. Les façades et les toits ont du volume. Les pièces ne sont pas aménagées.
 
 ## Jouer à la version 0.2.0

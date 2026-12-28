@@ -2,6 +2,8 @@
 
 [Jeu](README.md) · [Fabrication](fabrication.md) · [Essais Windows et VR](essais.md) · [Raccorder la prochaine zone](../atelier/README.md#dune-zone-à-la-suivante)
 
+Cette étude porte sur le témoin **0.2.0**. Pour le découpage du disque, les contacts de la version 0.3.0 et le retour en vol, voir [Secteurs et contacts](../plateau/terrain.md#secteurs-et-contacts) et les [mesures de marche](../plateau/essais.md).
+
 La visite est **solo**. Le jeu ouvre le fichier d’Horunka sur le plateau 001. Les 99 autres étages n’ont aucun décor jouable dans cette version. Le nombre de blocs indiqué ici inclut les niveaux de détail d’un même endroit. Ce nombre ne mesure ni la taille du monde ni sa couverture documentaire.
 
 ## Ce qui reste chargé

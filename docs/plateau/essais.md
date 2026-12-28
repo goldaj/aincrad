@@ -1,0 +1,751 @@
+# Vérifications de la promenade
+
+[Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
+
+[Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
+
+Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, partir du **[cinquième export Windows](#cinquième-export-windows--promenade-030)** et des [contrôles des deux portées](../atelier/portees-de-rendu.md).
+
+## Lire les contrôles
+
+- **Mesure de marche**. Le jeu oriente et avance la capsule du promeneur, à 3,32 m/s. Un aller-retour sur un axe est continu. Le changement d’axe indépendant place la capsule au départ suivant. Les longs trajets assemblés permettent de vérifier les jonctions. Une perte d’appui, un choc, une tuile absente ou une arrivée manquée fait échouer le contrôle.
+- **Sondage des voies**. Le jeu charge les appuis et les obstacles le long de la polyligne, interroge le sol et le volume de la capsule tous les 50 cm au plus, extrémités comprises. Il signale les trous, les anomalies de pente, les écarts verticaux supérieurs à 23 mm, l’eau profonde et les obstacles. Les sondages et la distance marchée sont comptés séparément.
+- **Fluidité**. Pour chaque trajet, les mesures portent sur les temps d’image observés par le jeu, après les cinq premières images. Le 95ᵉ centile, ou P95, laisse les 5 % d’images les plus lentes au-dessus de la valeur affichée. Les vérifications sans rendu à pas fixe servent uniquement à la géométrie, aux états et aux entrées. Les résultats d’un casque simulé ne mesurent pas la latence du suivi physique.
+- **Mémoire**. L’échantillonnage Windows du processus est distinct de la mémoire vidéo attribuée au rendu par le moteur. Un maximum de mémoire résidente est relevé pour la session. La variation entre deux échantillons stabilisés inclut les caches du moteur et les allocations de la visite. Les comptes d’objets avant et après retour complètent cette mesure.
+
+## Premier raccord
+
+Le [témoin 0.2.0](../horunka/essais.md) a été rejoué avant l’extension. Les 169 contrôles de marche et de secteurs sont passés, avec les 444 secteurs nécessaires à la vue du village. Le test de mesure en Équilibré a passé ses 19 contrôles. Les P95 étaient de 17,02 ms sur la place, 20,23 sous la treille, 19,13 dans le sous-bois et 13,75 aux racines. Une autre instance du jeu était présente au début de la séance. Ces quatre passages restent des points de comparaison locaux. L’ancienne marche s’arrêtait à 300 m.
+
+La [sortie sud](terrain.md#raccord-dhorunka) dure environ quatre minutes, avec détour, survol et pose. À partir du même export de développement de la 0.3.0, l’option `--raccord-seul` borne à 595 m le chargement visuel des nouveaux secteurs, avec les mêmes appuis, le même village et la même végétation proche. L’autre passage rétablit les 750 m de l’Équilibré. Cette comparaison mesure le supplément de visibilité entre ces deux portées. Elle ne supprime ni les grilles communes ni le coût local du nouveau voisin.
+
+Deux premières sessions, toutes deux à dix contrôles réussis, ont enregistré des pointes de 2 108,33 et 135,49 ms pendant les allers. Des lancements concurrents de fabrication et de test avaient lieu sur le même poste. La série suivante réserve le créneau de la machine aux mesures de l’équipe, sans arrêter les services du propriétaire. Elle permet d’isoler le coût en usage normal. Elle ne prouve pas l’origine exacte de chacune des deux pointes précédentes.
+
+| Ordre | Portée des nouveaux secteurs | P95 aller / retour en ms | Pointe aller / retour en ms | Résident maximal en Mio | Hausse entre relevés en Mio |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 750 m | 17,51 / 21,47 | 20,39 / 24,66 | 1 400,38 | 23,10 |
+| 2 | 595 m | 18,20 / 21,31 | 24,13 / 24,66 | 1 398,58 | 4,60 |
+| 3 | 750 m | 18,35 / 21,56 | 56,70 / 24,91 | 1 399,94 | 30,06 |
+| 4 | 595 m | 18,21 / 21,32 | 50,46 / 24,61 | 1 411,89 | 26,61 |
+
+Les quatre passages de 818,6 à 818,8 m passent chacun dix vérifications. Aucune perte d’appui, collision ou tuile manquante. Écart vertical maximal observé de 13,57 mm. Chacun a conservé 23 appuis de hauteur autour du corps pendant le vol accéléré. Les deux tests à 750 m retrouvent 108 tuiles visibles, ceux à 595 m en retrouvent 72 contre 74 à l’ouverture. La position et le dernier centre de sélection dans le rayon d’actualisation ne sont pas strictement identiques entre l’entrée et la sortie. Les entrées et sorties durant le survol confirment la restitution des tuiles.
+
+Le P95 des mises à jour du plateau mesuré côté processeur atteint 0,19 ms et la mémoire vidéo relevée en fin de branche 1 161,49 Mio au plus. Les relevés du résident comparent les échantillons Windows à environ 7,5 s du début et deux secondes avant fermeture. Cette courte série ne révèle aucune dérive de 20 % du P95 dans un sens ou l’autre. Elle ne permet pas de départager finement les deux portées. Maintien du réglage Équilibré à 750 m. Les essais suivants de la version assemblée intègrent les dernières reprises des seuils, du tilleul, du bâti et de la dalle.
+
+## Corrections pendant l’assemblage
+
+- Le premier passage de la piste du port a échoué sur un flanc du cours d’eau à 49°. Le [viaduc des Trois Arches](terrain.md#eaux-et-ouvrages) suit la courbe au-dessus du bras découvert pendant l’essai. À la passerelle suivante, des sondes sur toute la largeur ont fait reprendre un talus qui traversait le bord du plancher.
+- Deux bollards condamnaient un départ de ponton. Des vérifications transversales ont aussi fait dégager sept façades de la Cité et leurs perrons. Dans le ravin de Tolbana, le calcul du sol choisissait le pont au-dessus du marcheur. Le contrôle vérifie désormais la marche en dessous, sur le tablier et à ses extrémités.
+- À Rēzeru, des volumes de marche séparés faisaient perdre le contact du pied dans la descente. Après correction, le contrôle passe autant par les trois volées que par les paliers. La pose en vol essaie séparément cinq girons et recherche la hauteur de la marche sous les pieds.
+- Les nouveaux passages de l’interface vérifient le tracé et le cap dans les deux sens. La première jonction `districts` → `venelles` ajoutait une desserte en impasse qui exigeait de repartir sur ses pas et perturbait la projection sur le tracé. Les deux itinéraires d’étude sont conservés. `passage-est` quitte le premier au carrefour. Le jeu a refait ses 2 087 m à pied dans les deux sens. Les 48 mises au départ et les 48 approches finales ont ensuite été vérifiées dans le moteur. Ces essais se déroulent sans périphérique physique.
+- Un shader de nénuphar mal assemblé a laissé passer des vérifications logiques qui ne dépendaient pas de son image. Après correction, contrôle des journaux du moteur, y compris les messages de compilation, et lecture des prises en complément du bilan automatique.
+
+### Deuxième export de développement
+
+Avant le dernier lissage des accotements, l’export a passé 398 contrôles à pas fixe, sans rendu. Le total de 129 452,81 m additionne des allers et retours, des itinéraires qui se recouvrent, les trois grandes liaisons et les trois jardins. Aucun des 128 passages n’a manqué son arrivée. Aucun choc de marche, secteur absent ou perte d’appui sur 1 171 017 images de simulation. L’écart vertical maximal pendant le mouvement est de 96,21 mm, nez de marches inclus.
+
+Les 58 relevés distincts ont sondé 102 563 points sur 45 678,89 m de tracés. Écart maximal de 0,076 mm entre le rayon au repos et l’appui calculé. Pente maximale de 29,95° par arrondi supérieur. Les 59 escales ont été contrôlées dans le même lancement.
+
+### La sortie du bois
+
+Un aller et retour continu avec rendu à 1 600 × 900 et 18 prises par sens a fait ressortir une arête de terre au milieu du chemin à environ 982 m d’Horunka. Elle était invisible dans les taux d’échec de la capsule. Le rendu peut aussi montrer une coupure de la courtine quand le secteur suivant sort de la portée de l’Équilibré. Le premier essai employait une simulation à 12 images par seconde, avec écriture de PNG pendant la marche. Ce mode sert à l’examen visuel.
+
+Le [contrôle de profil](../../outils/plateau/controle.py) passe une coupe de 16 m tous les cinq mètres environ, avec 33 cotes séparées de 50 cm. Il examine le terrain sous les tabliers, y compris les fossés. Le dévers est la valeur absolue de la différence de hauteur divisée par la distance horizontale. Dans la bande centrale de 10 m, on compte également les coupes dont au moins une pente dépasse 25 %.
+
+| Axe | Dévers P95 initial | Avec raccord | Part des coupes > 25 % avant | Après |
+|---|---:|---:|---:|---:|
+| Horunka → porte nord-ouest | 27,6 % | 13,4 % | 25,0 % | 3,2 % |
+| Bois du nord | 17,9 % | 13,8 % | 12,5 % | 7,3 % |
+| Rata | 16,8 % | 5,8 % | 9,6 % | 0 % |
+| Porte nord-est → ruines | 17,0 % | 5,4 % | 10,7 % | 0 % |
+| Ferme, témoin local | 2,9 % | 2,9 % | 0 % | 0 % |
+
+Les seuils de non-régression sur `ouest`, 17 % de P95 et 6 % de coupes fortes, sont fixés après cette comparaison. L’ajustement change 166 299 cotes et 185 valeurs du masque de rive. Il préserve les hauteurs de l’eau, les trois points du premier raccord et les 59 121 sommets communs avec Horunka. Les 26 tabliers, les bases de Dalhari et celles des jardins ont été recalculés. Après enregistrement, réouverture et export des trois scènes Blender, les 30 GLB correspondent à l’octet près aux sorties de la première génération.
+
+Les dernières silhouettes de maçonnerie emploient désormais le même fondu que le sol. Les secteurs restent disponibles jusqu’au bout de la transition, 45 m après le rayon demandé en plan. La sélection du détail garde la distance réelle, hauteur comprise. Le mode sans limite n’ajoute pas ce fondu.
+
+
+## Distance aux pistes
+
+Essai du 28 décembre 2026 sur les segments de la V2 transposés en coordonnées du jeu. L’objectif est de conserver la trace des roues entre les texels tout en évitant une carte très dense sur 100 km². [Le programme](../../outils/plateau/usure.py) calcule la distance signée en mètres à la ligne la plus proche. Pour chaque tronçon, il relit le résultat au milieu, sur l’axe et à 76 cm de part et d’autre. Il écarte les lectures de force absolue inférieure ou égale à 0,35 aux embranchements et aux changements d’usage. Ainsi le nombre de lectures varie légèrement. Le P95 retenu est celui du chemin ayant le P95 le plus élevé.
+
+| Côté | RG8 décompressé | Lectures | Plus grand P95 | Plus grand écart |
+|---:|---:|---:|---:|---:|
+| 1 536 | 4,5 Mio | 16 949 | 8,04 cm | 205,71 cm |
+| **2 048** | **8 Mio** | **16 954** | **3,91 cm** | **24,94 cm** |
+| 2 560 | 12,5 Mio | 16 951 | 2,79 cm | 17,88 cm |
+
+Le petit format coupe trop tôt la distance dans les virages. Le format retenu préserve le dessin pour un coût inférieur de 4,5 Mio au plus grand. L’écart isolé le plus fort du format retenu se trouve sur la piste de la tour. Les seuils de régression de 8 cm de P95 et 30 cm au maximum sont fixés après la comparaison. Pour reprendre l’essai depuis `outils/plateau`, appeler `list(ecart(compiler(n=n)))` avec les fonctions de `usure.py` pour chacun des trois côtés.
+
+Le contrôle visuel en Équilibré a porté sur 25 vues avant et après ajout des traces et de la projection verticale dans les escarpements. La première passe conservait des droites trop nettes près des roseaux. La seconde associe le même léger déport aux herbes et à la terre. La [recette complète](fabrication.md) a aussi permis de retirer les 64 derniers texels de l’ancien puits de l’anse sur le plan. Les onze fichiers se reproduisent ensuite à contenu identique.
+
+## Rebord et nuées
+
+Le banc enregistre les six poses absolues de [la série de la couronne](../../outils/plateau/cotes.json) dans l’ordre du tableau. Fenêtre de 1 920 × 1 080, champ 68°, profils automatiques sur le même écran, sans limite de cadence, processeur graphique GTX 1070. Les colonnes donnent le P95 en millisecondes par image à chaud. Chaque profil garde sa propre résolution interne. L’œil au sud est exceptionnellement placé **au-delà du garde-corps** pour examiner la matière de la lèvre par comparaison avec le parvis accessible à Rēzeru. Les six mesures fixes sont distinctes des marches.
+
+| Pose | Ancien fond, Équilibré | Nuées en pleine résolution, Équilibré | Demi-résolution, Équilibré | Avec la nouvelle couronne, Équilibré | Léger | Économie |
+|---|---:|---:|---:|---:|---:|---:|
+| `rezeBas` | 5,41 | 22,16 | 6,15 | 6,80 | 4,60 | 2,43 |
+| `sudDebout` | 3,95 | 17,99 | 4,89 | 5,52 | 4,34 | 1,75 |
+| `nues` | 1,92 | 17,63 | 3,21 | 3,21 | 2,33 | 1,11 |
+| `plateau` | 7,87 | 19,35 | 9,82 | 9,70 | 6,25 | 2,75 |
+| `fuite` | 4,33 | 11,57 | 5,18 | 5,61 | 3,76 | 1,35 |
+| `soleil` | 3,14 | 17,26 | 4,02 | 3,91 | 2,82 | 1,17 |
+
+Le premier passage à moindre résolution laissait des stries en visée rasante et coûtait encore 12,63 ms à Rēzeru. Les essais suivants ont séparé la transmission précalculée, les petites déchirures des nuages et la découpe des rayons. Les trois dernières colonnes couvrent les mêmes 170 images par prise sur la révision avec les joints du rebord et la voûte mobile. Ces écarts portent sur des révisions de travail successives et le décor évoluait entre les prises. Ils indiquent le coût de la scène, sans attribuer chaque différence au seul matériau.
+
+Le contrôle des nuées exige que les deux tranches extrêmes soient vides et que la variation au raccord horizontal reste inférieure à 1,5 fois la variation moyenne entre voisins. Le masque au-dessus de 16/255 occupe 45,7 % du volume. Les douze sorties du [générateur](fabrication.md) se reproduisent après décompression et normalisation des fins de ligne.
+
+### Saut, diagonale et dépose
+
+`--controle --corniches` exerce la marche, le saut et la caméra libre. Le garde-corps à 4 m du bord arrête le marcheur avant la limite du disque. À Rēzeru, l’essai initial laissait la capsule à 78 cm du sol en maintenant la marche pendant un saut. En biais, l’avancée latérale s’arrêtait à 55 cm. Le rejet de tout le déplacement annulait aussi la chute. La nouvelle réponse fait rejouer le déplacement autorisé par le moteur physique, gravité comprise. Au bassin des Sources, la première tangente s’arrêtait dès qu’une section de terrain différait de la précédente. Une correction de profondeur limitée à 17 mm de déplacement horizontal suffit ici à franchir le raccord.
+
+- Les 28 contrôles sans affichage passent à 13, 30 et 60 images simulées par seconde. Le pas de physique reste identique. En deux secondes, le trajet oblique parcourt 4,51 m le long du parvis et 3,65 m le long de la rive. La bordure laisse au moins 44 cm au centre du marcheur. La profondeur sous les pieds reste inférieure à 31 cm.
+- À l’arrivée au parvis, la vue charge 8 pans de couronne sur 112 en Équilibré. Elle en chargeait 112 parce que le sol local se situe sous zéro. Le choix du pan tient désormais compte de la distance à son axe radial. Au retour à Horunka, les 8 pans sont restitués.
+- Les essais de dépose dans le vide, sous le rebord, au centre du bassin et au large échouent comme prévu. Le retour par **F** conserve l’appui du marcheur.
+
+
+Une vérification indépendante a montré que le premier cas « sous le rebord » se trouvait à 5 172 m du centre, donc déjà à l’extérieur du disque. La commande **G** pouvait alors remonter à travers la dalle. Trois nouvelles sondes sous le parvis, sous la place et à 13 cm sous les pieds vérifient le refus des poses ascendantes. Un **F** reçu entre la demande de pose et le pas suivant doit également annuler la demande. Les 33 contrôles de corniche passent à 13, 30 et 60 images simulées par seconde après correction.
+
+### Portée de la voûte
+
+La première grille perdait ses reliefs au plus tard à 268 m, même en portée manuelle. Le [contrôle de la dalle](../../outils/plateau/test_dalle.gd) couvre onze couples de distances, du retour au réglage du profil jusqu’au plein détail sans limite. Il vérifie la portée du matériau, le passage aux plaques, la couverture du disque par visée et le retour à la grille mobile. Une première sonde à 47 km appelait la dalle directement sans la réduction du regard d’index que réalise le lecteur. Avec le chemin réel, 98 contrôles réussissent sans affichage. Les 268 plaques fines et les 112 pans de couronne sont demandés sans limite. Les plaques fines ne sont plus demandées au retour à 750 m selon le profil.
+
+J’ai aussi examiné le zénith, le survol de la forêt, la prairie, la jonction de la Tour et le bord de Rēzeru en Équilibré à 896 × 504, puis avec la seule voûte étendue à 400 m. Les joints se prolongent vers la fuite de l’horizon sans rupture de carreau. Cette vérification ne mesure pas Max sur le PC de destination.
+
+```powershell
+& $godot --headless --path jeu --xr-mode off --script "$PWD\outils\plateau\test_dalle.gd"
+```
+
+### Herbe et ombres en vue haute
+
+Pour départager le tapis uniforme et les nappes qui reprennent le mouvement des brins, neuf poses en Équilibré à 1 920 × 1 080, 163 images par pose. La première variante laissait des cases en vol, la deuxième traçait des bandes trop régulières. La troisième déforme l’ondulation et réduit les éclats. L’ajout des ombres lointaines à cette troisième version donne les temps suivants.
+
+| Vue | P95 avant, ms | P95 retenu, ms | Temps graphique avant puis après, ms |
+|---|---:|---:|---:|
+| Plaine de haut | 11,76 | 13,54 | 10,46 → 12,54 |
+| Chaumes à 72,78 m | 9,12 | 11,41 | 8,06 → 10,31 |
+| Est | 9,73 | 11,24 | 8,88 → 10,49 |
+| Arbre | 10,34 | 12,23 | 9,22 → 11,21 |
+| Pluie de fleurs | 9,47 | 9,95 | 8,19 → 8,73 |
+| Pétales | 10,92 | 11,70 | 9,73 → 10,57 |
+| Feuillage | 12,85 | 12,97 | 11,88 → 12,34 |
+| Anse | 10,45 | 11,91 | 9,65 → 11,32 |
+| Marais | 9,58 | 11,42 | 8,01 → 10,06 |
+
+La dégradation de 25 % sur les chaumes déclenche une comparaison par retrait sur une copie unique. À 137 images par essai, le P95 de 11,51 ms redescend à 9,97 ms sans les ombres, à 10,81 ms sans la couverture des herbages et à 11,43 ms sans les irrégularités du chemin. Les écarts ne s’additionnent pas. Je garde les deux effets. Les cimes restent ancrées quand les ombres dynamiques s’arrêtent, les fleurs ne virent plus d’un coup au vert en montant. Les vues de marche testées restent sous la cible. Ces poses fixes ne mesurent pas les arrivées de secteurs.
+
+### Fenêtres et fermeture du comparateur
+
+Une série de deux vues du village en 864 × 486 a écrit ses deux images et ses deux mesures, puis dépassé les 140 s accordées au processus. Une attente comparable était déjà survenue avec le témoin. Aucune cause isolée. Sur copie, avec les mêmes douze images de préparation et des marqueurs de sortie autour du retrait du journal, de la libération du village et de la fin de la boucle, les trois nouveaux essais se sont terminés en 12,24 s, 7,58 s et 7,05 s. Les premiers essais lancés sans le dossier de vues explicite sur cette copie sont écartés. Le jeu garde ses attentes de fin des lectures et des captures en cours. Un avertissement de ressource encore en vie à la fermeture de l’une des séries de l’atelier du bâti ne s’est pas répété en mode détaillé.
+
+### Marcher dans la Cité
+
+Le premier essai sur 47 traits et 21 variantes a trouvé un obstacle, une pente ou une limite sur 19 traits et 4 variantes parmi 210 457 sondes. Cette mesure comprend des points de travail, comme le premier départ décalé près du Palais. Après les [reprises de voirie](terrain.md#du-trait-de-la-carte-au-passage-entre-les-maisons), le deuxième essai en copie a vérifié 195 329 points sur 83 377,66 m sans obstruction. La version réintégrée lit les décimales d’origine pour tous les points conservés. Une subdivision à 50 cm disparaît à l’arrondi. Le troisième essai couvre les mêmes 83 377,66 m et **195 328 points**, avec un écart maximal au sol de 0,041 mm et une pente maximale de 4,25°.
+
+Le deuxième relief intervient seulement dans la campagne et dans les raccords de l’eau quand le chemin est déplacé. En tout, 37 097 hauteurs changent dont le plus grand écart atteint 2,42 m. Le sol, la nappe, les tuiles, les masques, Dalhari, les semis et les appuis du bâti sont recalculés. Les 28 ouvrages, les trois tables et les 13 nouveaux centres de jardin conservent les mêmes définitions. Les empreintes des seuils comprennent 16 442 parcelles et 1 120 jonctions.
+
+À 30 images simulées par seconde, les départs et fins de trajet des 40 promenades dans chaque sens, les escales, les sondes et les 47 survols aboutissent à **476 contrôles sans écart**. Le vol rapide a traversé 674 secteurs cumulés en 6 004 images. Aucun secteur manquant, aucune perte du point de retour et 47 poses au sol, à moins de 0,32 mm du niveau attendu. Cette vérification accompagne la marche continue. Les contrôles sans rendu n’indiquent pas la fluidité de la promenade.
+
+
+La marche en continu sur la copie des rues précédant le dernier arrondi a passé 333 contrôles avec vol. Les 94 parcours à 24 images simulées par seconde représentent 166 745,97 m et 1 206 051 images de marche. Aucun choc, perte d’appui ou secteur absent. Le plus grand écart vertical de marche vaut 14,68 mm par arrondi supérieur. Les tests de la version assemblée reprennent ces rues avec leurs coordonnées de livraison.
+
+### Jardins au sol et passages en vol
+
+Les 22 chemins traversent les huit préaux dans les deux axes et font le tour des cinq fontaines et de la serre. Le banc a parcouru 3 380,96 m en 44 trajets, sans choc ni perte d’appui. Les 4 144 sondes sur 1 690,30 m et la marche ont passé 114 contrôles. L’écart vertical maximal de la marche est de 2,87 mm.
+
+Le premier vol groupé a passé 377 des 379 tests. À Medai, le son de la terre restait audible sur la mosaïque. Aux ruines orientales, une dépose par **G** visait le sol sous les dalles situées environ 85 mm plus haut. La [carte des parvis](terrain.md#seuils-et-circulation) couvre désormais les placettes, la détection de pierre suit le dessin des deux seuils et la dépose cherche d’abord tout dallage proche sous les pieds. La seconde passe a réussi 380 contrôles, dont les refus de dépose dans les cinq vasques et la restitution des fontaines après éloignement.
+
+Les 84 vols à environ 64 m au-dessus des axes, ouvrages et jardins ont traversé 443 secteurs cumulés en 3 244 images sur 47 753,87 m. Le pilote déplace la caméra par bonds de 16 m au plus. À chaque arrivée, il vérifie le retour de la caméra aux pieds, refait le vol puis demande la pose à l’autre bout. Aucune absence de tuile requise, aucune perte du point de retour. Les 84 déposes ont abouti. Le plus grand écart à la surface du terrain est de 84,8 mm, sur les dalles elles-mêmes.
+
+### Pré du couchant
+
+La retouche de la [crête de l’ouest](terrain.md#le-pré-du-couchant) a changé 5 027 sommets du relief. Le bassin, les masques de voies et les positions des ouvrages, jardins et bâtiments restent identiques. Les implantations végétales reprennent les hauteurs du sol. Depuis l’œil à 11,598 m, l’essai relève 7 001 points de terrain vers le reflet à −5,20 m et autant vers la porte à 28,89 m. Dégagement minimal de 1,64 m sur le terrain seul. Le contrôle automatique garde une marge minimale de 1 m. Les prises à hauteur d’œil en Équilibré avec visibilité portée à 2 km, champ de 68° et lumière du soir à 100 % vérifient les feuillages et la ligne de remparts. Un premier reflet trop rouge a été repris. Le dernier essai ajoute le contre-jour d’un banc de nuages bas à l’ouest.
+
+Le lot `--traversee=couchant --releve=couchant --survol=couchant --escales --corniches` a passé 166 contrôles à 30 images simulées par seconde. Les 303 sondes du sentier de 129,52 m relèvent une pente maximale de 11,93° et un écart inférieur à 0,016 mm. Aucun choc ni appui manqué. La dépose après le vol est à moins de 0,29 mm de l’appui prévu.
+
+### Suivre la flèche en marchant
+
+La marche de contrôle habituelle vise les points successifs du chemin. Ici, `--boussole=tout` oriente le marcheur d’après la seule direction proposée à l’écran, actualisée par le pilote toutes les 0,2 s. Cette première campagne porte sur les 40 promenades disponibles à ce stade, dans les deux sens. La simulation rejette un choc, une perte d’appui, un écart de 3 m, un trajet dépassant 125 % de la longueur et 5 m de marge ou trois secondes sans progrès. On peut isoler le premier tronçon d’un itinéraire ou un groupe, numéroté à partir de zéro, par exemple `--boussole=theatre,entre-quais` ou `--boussole=2` pour les Traversées.
+
+- Avec une visée à 9 m, cinq des 44 premiers trajets ont touché un obstacle à l’amphithéâtre, sur les parvis et le long des quais. Le retour entre les quais s’est arrêté après 728 m. La [nouvelle visée](../../jeu/plateau/guide.gd) raccourcit la corde du virage si elle s’éloigne des sommets intermédiaires de plus de 27 cm. Sa portée minimale est de 1,55 m. Huit trajets de reprise ont parcouru 7 034 m sans choc, en restant à moins de 50 cm du tracé.
+- À la grande place, le parcours nord cumulait deux fois le même accès de 10 m. Le point projeté repartait vers l’entrée au retour sur cette portion. Les quatre passages bloqués sur les liaisons Horunka–Tour et porte nord-ouest–Tolbana sont à moins de 30 cm les uns des autres. La [liaison longue](../../outils/plateau/chemins.py) quitte désormais l’anneau au carrefour. L’accès à la place reste intégral pour ceux qui y arrivent ou qui en partent. Le contrôle de fabrication signale les doublons adjacents et les demi-tours sur place sur les 144 parcours.
+
+
+Les seize trajets du groupe Traversées rejoués après modification ont couvert 98,10 km sans choc, à 84 cm au plus de leur tracé. À l’issue du correctif sonore ci-dessous, les cinq groupes ont passé ensemble **85 contrôles**. Les 80 trajets de 40 promenades ont parcouru **184 411,8 m simulés** en cumulant les deux sens et les tronçons communs. Les 80 arrivées étaient valides, avec appui, sans choc et à moins de 89 cm du tracé pendant toute la marche. Banc du projet sur Godot 4.8 standard, sans rendu, pas fixé à 20 images/s et sortie audio Dummy. Les distances sont tirées des bilans de trajet. Le rapport du premier banc conservait seulement un booléen par ligne. La version suivante distingue le détail `boussole_…` de la réussite `passage_boussole_…` dans `resultat.json`.
+
+### Interruption native sur les marches accélérées
+
+Trois parcours précédents ont quitté le processus Windows pendant les trajets 16, 26 et 76, sans bilan final. Sur le troisième, le débogueur et les symboles de Godot 4.8 standard ont localisé la violation d’accès dans le thread du mélangeur audio, lors de la [copie des réglages de bus](https://github.com/godotengine/godot/blob/4.8-stable/servers/audio/audio_server.cpp#L227-L231). La même pile s’est présentée à la seconde notification.
+
+Les [anciens réglages](https://github.com/godotengine/godot/blob/4.8-stable/servers/audio/audio_server.cpp#L1455-L1469) sont libérés après une image supplémentaire. La [mise à jour audio](https://github.com/godotengine/godot/blob/4.8-stable/main/main.cpp#L5161-L5163) suit le traitement de la scène. L’hypothèse est que le thread du mélangeur est parfois retardé pendant la copie, alors que le jeu sans rendu enchaîne plusieurs centaines d’images par seconde. La pile établit le point de la faute. Elle ne démontre pas à elle seule l’ordre des accès.
+
+Le [pilote muet](https://github.com/godotengine/godot/blob/4.8-stable/servers/audio/audio_driver_dummy.cpp#L62-L69) tient le verrou pendant son travail. [Ambiance](../../jeu/ambiance.gd) le prend et le relâche aussitôt pendant le traitement de chaque image et à la fermeture, sans calcul ni attente volontaire entre les deux opérations. Le but est de laisser finir le bloc audio déjà en cours avant le retrait des réglages anciens. Voir [AudioServer.lock](https://docs.godotengine.org/en/stable/classes/class_audioserver.html#class-audioserver-method-lock) et le [passage du verrou au pilote](https://github.com/godotengine/godot/blob/4.8-stable/servers/audio/audio_server.cpp#L1496-L1502).
+
+Une répétition complète sur ce banc a franchi 1,11 million d’images avec une moyenne de 22,6 µs pour l’appel et une pointe de 147,3 ms pendant des travaux concurrents. Il faut mesurer le comportement en jeu rendu à part. Le compteur de l’export donne le numéro de l’image la plus lente et le nombre d’attentes dépassant 1, 16 et 60 ms. Un parcours réussi avec Dummy n’écarte pas tout risque d’intermittence et ne mesure aucune sortie matérielle.
+
+Sur l’export Windows d’essai antérieur aux retouches du district est 5, la même commande passe **86 contrôles sur 86** avec le relevé de synchronisation actif. Les 80 trajets cumulent 184 411,5 m. Le plus grand écart à la ligne atteint 0,884 m. Le processus se termine normalement après 1 112 489 images, 15,7 µs en moyenne pour l’appel, 8 755 attentes de plus de 1 ms et 15 de plus de 16 ms. Deux dépassent 60 ms. Les pointes de 74,15 et 75,41 ms coïncident avec la préparation de la végétation et le lancement d’un autre contrôle graphique. Les journaux n’établissent pas de lien de causalité.
+
+### Balcons et retour à la plaine
+
+Le premier contrôle des quatre îlots a couvert 648,17 m. Le second ajoute la marche jusqu’aux quatre portes, les empreintes des pas, la présence de l’herbe en relief et son retrait. Sur le banc sans rendu à 30 images simulées par seconde, `--controle --balcons` passe **58 contrôles**, 12 trajets, 6 490 images et 710,28 m. Les 12 arrivées sont franchies sans choc, sans trou ni perte d’appui. Écart vertical maximal du marcheur de 33,5 mm. Les quatre déposes sur les tours sont refusées. La pose en haut puis au sol sous chaque île fonctionne. À Horunka, les quatre groupes de collisions ont été restitués, sans banque, touffe ou objet de ces îles restant dans le gestionnaire de proximité.
+
+Les 4 486 positions des arbres et massifs présentent au plus 1,58 mm d’écart par rapport aux triangles importés, après prise en compte de l’enfouissement des racines. Sur ces mêmes positions et les 138 jalons des sentiers, le quadrillage des touffes donne un écart de 3,82 mm au P95 et 17,20 mm au maximum par rapport aux cotes. La marche emploie les triangles. Vérifier la lisibilité des seuils à `porte_hetres`, `porte_erables`, `porte_cloches` et `porte_brumes` dans les [cadrages](../../outils/plateau/cotes.json).
+
+
+### Accès à Rēzeru
+
+Le contrôle local `--controle --corniches --traversee=vallon --releve=vallon --survol=vallon` passe **43 contrôles** à 30 images simulées par seconde après la reprise du sol. Le trajet depuis la prairie et son retour représentent 4 504,41 m et 40 725 images, sans choc ni perte de pied. L’écart vertical maximal est de 29,2 mm. Le relevé indépendant couvre 4 983 sondes. Après les 17 changements de secteur en vol, la pose à l’extrémité s’écarte de 1,72 mm de la cible. Trois rayons atteignent bien les nouvelles arêtes. Les appuis se libèrent au retour.
+
+La [vérification des maillages](../../outils/plateau/controle.py) sépare les 1 114 pierres exportées par composantes connexes après réunion des coutures. Chacune traverse le nu du terrain. Le pied le moins enfoncé reste à 19,3 mm sous ce nu. Les 122 silhouettes physiques ménagent le passage des axes de marche. Les douze comparaisons Vulkan Équilibré vont de la croupe au dernier dégagement. La première passe sur la pierre laissait filer quelques joints dans la terre. La correction limite leur relief à l’emprise pavée. Six prises figurent dans les [cadrages absolus](../../outils/plateau/cotes.json) sous `reze_`.
+
+
+### Carte et chaussées du troisième export de développement
+
+Avant la nouvelle passe sur les jardins et les talus, l’export 0.3.0 de travail sur Windows passe 192 contrôles avec `--court --plans`, puis 215 avec `--escales --album-plateau`. Les vues des 82 arrivées et les 11 onglets ont été examinés à 1 536 × 864 en Équilibré. Le premier regard au Jardin des Sources était tourné vers l’abri et laissait la fontaine hors champ. Le second cadrage suit le canal depuis la bordure du chemin. Les séances suivantes reprennent cet emplacement.
+
+Le même binaire avec `--headless --fixed-fps 30 -- --controle --traversee=rues --releve=rues --survol=rues` donne **380 contrôles réussis**. Les 94 traversées couvrent 166 742,51 m et 1 507 534 images, sans choc imprévu, perte d’appui ou secteur absent. L’écart vertical maximal atteint 58,1 mm. Les 47 relevés cumulent 195 328 sondes sur 83 377,66 m, avec 4,25° de pente maximale. Les 47 survols traversent 674 limites de carreau. Chaque retour au point d’ancrage et chaque pose à l’autre bout ont abouti, à moins de 0,32 mm du point visé.
+
+Le moteur sans affichage a partagé le PC avec les essais de l’atelier. L’attente du mixage sur cet essai a une moyenne de 14,0 µs, avec 11 attentes au-delà de 60 ms et un maximum de 549,9 ms. Une mise à jour des secteurs pendant les survols a pris 673,3 ms. Ces événements sont conservés dans le bilan local. Cet essai vérifie les trajets. Les mesures de cadence nécessitent un rendu à vitesse réelle et une session isolée.
+
+### Transition des arbres du panorama
+
+Question de la revue visuelle du 28 décembre. Une avance de 64 cm autour de 78 m éclaircissait une grande partie de la couronne des quatre îlots à la fois. Pour vérifier le raccord, conserver le centre et l’axe d’approche de la cellule la plus peuplée de chaque île, le profil Équilibré, le champ de 68° et la résolution de 1 536 × 864. Deux paires de vues par île encadrent les changements à 78 et 286 m. Comparer à l’œil puis mesurer la variation maximale des trois canaux sRGB par carré de 8 × 8 pixels dans le cadre central, en retenant les carrés dont le vert dépasse le bleu de quatre niveaux dans l’une des deux images. Garder la médiane, le 95ᵉ centile et les cas qui dépassent quinze niveaux. Le cadre mesure 336 × 240 pixels au premier seuil et 144 × 96 au second. L’image bouge et les brins ondulent. Il s’agit d’un indicateur de saut collectif, sans interprétation en fidélité colorimétrique absolue.
+
+
+Les seize positions `front_` sont dans le [jeu de cadrages](../../outils/plateau/cotes.json). Pour chaque paire, les valeurs ci-dessous donnent la médiane, le 95ᵉ centile et le nombre de carrés au-dessus de 15. Le déplacement au deuxième seuil est de 71 cm.
+
+| Îlot | 78 m avant | 78 m après | 286 m avant | 286 m après |
+|---|---:|---:|---:|---:|
+| Hêtres | 4,9 · 46,7 · 376 | 2,3 · 9,1 · 8 | 0,9 · 9,3 · 1 | 0,7 · 2,6 · 0 |
+| Érables | 4,2 · 50,6 · 327 | 2,2 · 8,5 · 5 | 0,8 · 5,9 · 2 | 0,6 · 2,5 · 0 |
+| Cloches | 9,3 · 42,0 · 474 | 2,4 · 9,2 · 10 | 1,1 · 12,8 · 2 | 0,7 · 2,2 · 0 |
+| Brumes | 3,3 · 51,0 · 241 | 2,1 · 10,2 · 22 | 0,9 · 8,3 · 0 | 0,8 · 2,5 · 0 |
+
+La bascule d’une cellule entière cède la place à un fondu par houppier. Chacun a le même centre dans ses trois représentations. Le facteur de couleur des deux modèles légers varie selon l’essence. Le plan des Érables conserve sa dominante au franchissement de la limite et les huit paires montrent une baisse du 95ᵉ centile. Un point des Brumes atteint encore 37,4 sur 255. Les bordures, le déplacement de la caméra et les feuilles en mouvement contribuent tous à la mesure. Ces couples fixes ne mesurent ni le scintillement en mouvement continu ni le confort au casque.
+
+
+Le parcours accéléré avec affichage, `--controle --balcons --escales` en Vulkan Équilibré à 1 366 × 768 et pas de temps imposé à 12 images/s, réussit 194 contrôles. Il couvre le nouveau toit des pavillons, les vignes, les pelouses et les quatre bois en altitude. La vérification suivante relit les 1 113 centres des couronnes sur les trois niveaux par l’interface de rendu. Les positions coïncident au centimètre, la marge minimale de visibilité au-delà du fondu est de 6 cm. La lecture des transformations d’instances rend des valeurs factices avec un serveur sans affichage. Elle a été séparée du [balayage des distances](../../outils/horunka/test_portees.gd) qui contrôle les bornes, les effectifs et les réglages. Celui-ci donne 292 contrôles réussis avec `--balayage --brins`, y compris les refus d’écriture simulés.
+
+### Voyages du troisième export de développement
+
+Le 28 décembre, la séance Windows sans affichage à 30 images/s de simulation enchaîne les contrôles ci-dessous dans le même processus, en plus de la séance des rues. Elle précède la nouvelle finition des bords de chute et le dégagement des perrons de Rēzeru. Le parcours de la boussole et les franchissements repassent volontairement sur plusieurs tronçons. Les distances parcourues ne représentent donc pas des kilomètres de voies différentes.
+
+```powershell
+$epreuves = @(
+    '--traversee=tout', '--traversee=ouvrages', '--traversee=jardins',
+    '--traversee=voie-haute,chemin-est,vallon,passage-est,reflet,couchant',
+    '--balcons', '--escales', '--corniches', '--departs', '--voyage-guide',
+    '--releve=tout', '--releve=ouvrages', '--releve=jardins',
+    '--releve=passage-est,reflet,couchant', '--survol=tout',
+    '--survol=ouvrages', '--survol=jardins', '--survol=couchant'
+)
+& .\Horunka.exe --headless --audio-driver Dummy --xr-mode off --fixed-fps 30 -- --controle @epreuves
+```
+
+Les **1 084 contrôles** aboutissent. Les 202 marches totalisent 166 896,05 m et 1 509 262 images. Aucun choc imprévu, perte d’appui ou secteur absent. Le plus grand écart de la semelle à la cote sous l’axe de la capsule atteint 90,3 mm sur le retour de `sortie`. Les 87 relevés couvrent 50 942,12 m avec 114 698 sondes. La différence maximale entre le sol calculé et son appui physique est de 0,058 mm. La pente longitudinale la plus forte du relevé atteint 23,43° au pont de Rēzeru.
+
+Les 85 survols couvrent 47 884,05 m, soit 446 changements de secteur en 3 254 images. Tous les retours et atterrissages aboutissent, le plus grand écart à la cible étant de 84,8 mm sur `est`. Les chargements en vol atteignent ponctuellement 2 274 ms au `parvis-r` et 1 729 ms à `sud-cite`. Le contrôle du mixage donne 14,5 µs en moyenne, 9 attentes au-dessus de 60 ms et 277,8 ms au maximum. Le survol accéléré coïncide avec la fabrication et l’import de plusieurs scènes sur le poste. La mémoire physique disponible est descendue à environ 540 Mio. La suite des mesures isole les changements de zone à vitesse réelle des passages accélérés.
+
+### Les huit entrées de Rēzeru
+
+Le contrôle de rue laissait de côté le court trajet perpendiculaire qui mène aux maisons. Lors de la revue croisée, les captures de l’atelier de bâti ont révélé des ardoises à la place du perron de la huitième maison. La première vérification sur les maillages a reproduit l’empiétement sur `Plaque_138`. Sur l’ensemble des plaques, seize ardoises entraient dans la réserve des façades, bûchers ou marches. Le remplacement de la roche par une zone dénudée conserve l’exclusion de semis à l’identique. Quatre éclats du second lot ont laissé place aux accès, sans altérer la graine des 1 110 autres.
+
+La [vérification des seuils](../../outils/plateau/controle.py) lit séparément les triangles des affleurements et des falaises, à leurs deux niveaux de représentation. Dans la première correction, les 57 220 triangles des secteurs proches laissent les huit axes dégagés. La plus petite saillie des éclats est de 2,7 mm. Le premier essai `--corniches --escales --balcons` étendu à la marche sur ces huit accès passe 247 contrôles sur 248. Le passage devant `Reze7` est libre. En amont du perron de `Reze6`, la capsule signale un choc en montant la berge du ravin, bien qu’aucune ardoise ne se trouve dans ce couloir. L’écart entre le pied et le sol atteint 14,4 cm. Il faut vérifier la pente transversale en plus de la pente le long du passage.
+
+Objectif pour la reprise du relief. Garder la faille sous l’arche, le terrain d’appui de ses deux culées, les huit maisons et leurs perrons. Obtenir les seize trajets sans collision ni perte du sol. Reprendre la même série au pas de 12 images/s, vérifier aussi à 30 et 60 et examiner les vues de l’entrée et de la sortie du couloir à hauteur d’œil. Refaire le trajet de la place au rebord.
+
+
+La reprise resserre l’érosion au droit de l’accès de `Reze6`, puis adoucit la pente au pied de la première marche. Sur 4 100 sondes, le nez reste de 13,2 à 13,4 cm au-dessus du terrain et la pente locale culmine à 7,86°. La modification touche 61 sommets du terrain. Les huit venelles rejoignent la voie à moins de 3 mm et laissent chacune un passage de 96 cm jusque devant la première marche. Au maximum, la pente atteint 11,76° sur ces bandes. Le [cadrage](../../outils/plateau/cotes.json) `porte_rezeru7` retrouve l’entrée autrefois recouverte, `porte_rezeru6` le perron dégagé et `passage_rezeru6` le pont vu depuis la maison.
+
+| Répétition du contrôle `--corniches` | Contrôles | Seize passages cumulés | Écart maximal du pied à la cote sous l’axe |
+| --- | ---: | ---: | ---: |
+| 12 i/s simulées, sans rendu | 53 sur 53 | 443,82 m | 32,5 mm |
+| 12 i/s simulées, avec rendu Vulkan en 1 366 × 768, `--escales --balcons` | 249 sur 249 | 443,83 m | 32,5 mm |
+| 30 i/s simulées, `--traversee=vallon --releve=vallon --survol=vallon` | 61 sur 61 | 440,80 m | 70,7 mm |
+| 60 i/s simulées, `--traversee=parvis-r` | 57 sur 57 | 439,57 m | 73,6 mm |
+
+Aucun choc, aucun secteur absent, aucune perte du sol. Le point de demi-tour se situe au premier échantillon à moins de 28 cm du dernier repère. La distance parcourue varie donc légèrement avec le pas de temps. La répétition à 60 i/s avec la position de l’écart maximal situe les 73,6 mm en quittant la première marche de la voie principale pour `Reze4`. À 1,782 m de l’axe, le centre dépasse le bord latéral de la dalle de 1,2 cm, alors que le talon de la capsule repose encore dessus. Le pied est à −0,806 m pour une dalle à −0,8084 m et une terre voisine à −0,880 m. La traversée du vallon donne 4 504,40 m sur les deux sens et 4 983 sondes au sol, sans trou, avec un écart maximal de 0,055 mm entre le calcul et la collision. Le retour après le survol de 17 secteurs aboutit, l’atterrissage se trouve à 1,72 mm de la cible. La vérification distincte entre la place et le rebord couvre 282,33 m. Les cadences imposées servent à vérifier les contacts. Pour les performances, employer une exécution sans `--fixed-fps`.
+
+### Les deux chutes
+
+La première vue depuis l’amont révélait une lame d’eau transversale au-dessus de la brume. La grille de la rivière dépassait de 70,75 cm la trajectoire théorique de la chute. La transition est maintenant en retrait sous le rideau et se confond avec la rivière en amont. Pour chacun des deux sites, 89 187 sondes vérifient le couloir central, jusqu’à 34 % de la largeur de part et d’autre de l’axe. Au maximum du clapot, la marge minimale au rideau théorique est de 5,1 cm aux lacs et de 5,2 cm au ravin. Les bords de ce couloir passent sous les pierres. L’examen en vol, de face et à la lèvre complète les sondes.
+
+L’essai `--escales` lit les ancrages des deux nappes et trouve les huit appuis de berge au lancer de rayon. L’écart mesuré au contact avec le lit atteint 0,492 mm aux lacs et 0,122 mm au ravin. Les [vues](../../outils/plateau/cotes.json) `chute_lacs` et `chute_ravin` se complètent par `_seuil` et `_vol`. Les sinuosités des rives modifient 1 819 et 1 686 sommets de terrain, 1 045 valeurs du masque d’eau et 328 hauteurs de nappe. Sur 153 157 cellules de semis présentes dans l’une ou l’autre fabrication, 30 changent aux lacs et 39 au ravin. Toutes les autres conservent leur contenu binaire.
+
+
+### Le terrain derrière le magasin
+
+Le premier examen du repère `Terrain vague` ne montrait qu’une tache de terre sur un espace traversé par le boulevard. Le [relevé de la cour](terrain.md#le-terrain-vague-du-district-est-5) distingue le passage du roman et les compléments dessinés. La première implantation ajoutait un orme et 93 plantes. Les retours de murs en écartent trois. Le dernier semis ajoute au quartier 24 asters, 13 digitales, 33 fougères et 20 fragons. Les six cellules ajoutées à l’échelle de 24 m sont toutes dans le quartier. Le masque d’herbe et celui des pieds d’arbres sont recalculés séparément.
+
+Les [prises à hauteur d’œil](../../outils/plateau/cotes.json) gardent la vue d’arrivée `arriere_cour`, le treuil de biais `arriere_puits`, la coupe du seau devant l’eau `arriere_seau`, les trois caisses, la porte du magasin et les deux porches. `arriere_vol` permet de revoir les murs le long du boulevard et les sorties libres.
+
+Avec `--escales --traversee=rue-36,rue-37 --releve=rue-02,rue-26,rue-36,rue-37,rue-39,venelles,passage-est` à 20 i/s simulées, 168 contrôles sur 168 passent. La [marche dans la cour](../../jeu/plateau/verification.gd) assure les deux sens de la traversée nord-sud, le passage de la porte arrière jusqu’au puits et une boucle complète à son pied, soit 380,40 m, sans choc et à moins de 2,82 mm de la cote du sol. Le bruit de pas passe du pavé à la terre. La touche G conserve le marcheur sur son dernier appui dans les sept tentatives de descente à l’intérieur des caisses, du puits, d’un pilier ou d’un mur. Les sept itinéraires totalisent 26 103 sondes sur 11 277,94 m, sans défaut de passage.
+
+Le second essai remplace `--releve` par `--traversee` et `--survol` sur la même liste de sept parcours, à 12 i/s simulées. Les 53 contrôles passent. Les quatorze marches cumulent 22 554,83 m sans choc, perte d’appui ou secteur absent. Les sept vols passent 87 changements de secteur avec retour au sol à moins de 0,30 mm de la cible. Sur les deux essais, pas de rendu et pilote audio muet. Les distances incluent les tronçons communs.
+
+
+### Banc, pavillon et margelle
+
+L’examen de la placette montrait le banc posé sur un dallage uniforme. Le [pavé, les jardinières et les six fosses](terrain.md#la-placette-sud-et-la-margelle-de-la-cité) donnent au marcheur un repère de face comme de dos. Les 366 plantes supplémentaires se limitent à six cellules du semis, avec 66 achillées, 82 anémones, 30 asters, 56 épilobes, 71 fougères, 29 fragons et 32 trèfles. Les empreintes des arbres et des pierres restent identiques. La comparaison du revêtement de la Cité montre 4 644 valeurs différentes dans la seule emprise de la placette à la précision du masque, soit 1,50 m.
+
+Le premier chargement du contrôle a demandé d’expliciter trois booléens. Deux séries de comparaison du sol ont été écartées par le banc à cause de variables en conflit avec le relief et la texture d’usure. Les vues conservées après correction comprennent les deux côtés du banc, une vue en surplomb, le pied du troisième tronc et les deux floraisons de profil. Les [cadrages](../../outils/plateau/cotes.json) `margelle_visite`, `margelle_blocs` et `margelle_reflet` contrôlent la lecture de la rue et de la rive. `pavillon_visite` reprend la traversée validée au [pavillon de l’îlot ouest](bati.md#pavillon-de-lîlot-ouest).
+
+- Essai sans affichage à 20 i/s simulées, `--controle --escales --traversee=rue-43,rue-10 --releve=rue-03,rue-43,rue-10,rue-32`. Les 172 contrôles passent. Les boucles du banc et du bassin totalisent 166,43 m, les deux chaussées 5 012,82 m aller et retour. Pas de choc, d’appui perdu ou de secteur manquant. Écart au sol sous 2,84 mm. Les 30 678 sondes couvrent 13 083,60 m d’axes sans obstacle ni trou.
+- Essai affiché en Équilibré à 1 536 × 864, 68°, 12 i/s simulées, `--controle --corniches --escales --album-plateau --balcons`. Les 346 contrôles passent, dont les 82 arrivées et les 46 marches à pied sur 1 832,91 m. Les 168,02 m du banc et de la margelle donnent au plus 2,81 mm d’écart. Le contrôle fait le tour de la margelle et passe des deux côtés du banc. Le sol de chacune des six fosses est distinct du pavé voisin pour les bruits de pas.
+- La relecture des maillages a repéré des doublons sur le pont de Tolbana et deux toitures. Les câbles répétaient les 23 traverses, soit 644 triangles de trop. Les deux versants des abris `Ormes` et `Fuseaux` répétaient chacun 424 triangles aux angles. Après correction, les 12 fichiers des ouvrages et les 6 des parcs sont reproduits à l’octet depuis les scènes rouvertes. Les six familles du [contrôle](../../outils/plateau/controle.py) passent le test des faces reprises et celui des surfaces nulles. Le contrôle des feuilles et pétales fermés réunit 334 568 triangles.
+
+### Préparation de la mesure de la tour des Brumes
+
+Dans la série `--balcons` à douze images/s simulées, la marche de la tour des Brumes dépasse deux fois la cible de 33,33 ms au 95ᵉ centile. À 1 366 × 768 les deux sens donnent 40,2 et 43,1 ms. À 1 536 × 864 les valeurs sont de 47,5 et 47,0 ms. Le profil est Équilibré à 68°. La flèche des Érables atteint 33,9 ms au retour dans la seconde série. Ce sont des signaux en essai fonctionnel.
+
+Pour isoler la charge, reprendre des poses sur ces chemins à 1,67 m, regarder aussi vers la plaine, puis dans les branches. Départager le coût des ramures fines, du panorama d’arbres, du sol, des herbes, des ombres et du plateau visible autour des îlots. Les retraits de familles ne servent qu’au diagnostic sur copie. Comparer les temps du moteur et les primitives mesurés après stabilisation, sans plafond, sur la GTX 1070. Contrôler les chemins et les transitions sur les deux autres îlots. Conserver les quantités, les teintes et les portées. En cas de solution technique, alterner le témoin et la candidate au moins deux fois et inspecter les mêmes prises de jour. Une baisse obtenue par retrait d’un détail visible serait à rejeter.
+
+### Les appuis vus à travers les triangles · 28 décembre 2026
+
+Deux départs en rase-mottes devant le pont des Jardins ont révélé un obstacle visible que la capsule ignorait. À 12 mm du bord, le dépassement maximal de la maçonnerie allait de 0,286 à 0,481 m selon le boulevard. Le même contrôle a trouvé 71 mm sur le vieux pont de Rēzeru. Au premier essai après reprise, une fissure horizontale dépassait encore de 20,2 mm sur ce dernier. Son profil a été repris. Un joint du plancher lointain des Châtaigniers descendait 117 mm sous l’appui, au milieu du passage.
+
+Le contrôle `assises` de [controle.py](../../outils/plateau/controle.py) lance des verticales à travers les triangles des GLB le long de cinq ou sept lignes par modèle. L’écart mesuré est la plus haute intersection sous 2,10 m au-dessus du profil, moins la hauteur du profil linéaire de [la marche](../../jeu/plateau/ouvrages.gd). Le pas longitudinal ne dépasse pas 5 cm. La première et la dernière sonde sont à 12 mm du bord. Sur les deux jetées, les lignes restent dans la bande entre les casiers. Les potelets et les rives du platelage ne sont pas assimilés au passage.
+
+| Surface | Modèles | Sondes | Minimum | Maximum |
+|---|---:|---:|---:|---:|
+| Bois de près | 11 | 43 481 | −33,7 mm | +4,3 mm |
+| Bois de loin | 11 | 43 481 | −48,9 mm | −25,3 mm |
+| Pierre de près | 17 | 196 320 | −11,9 mm | +9,6 mm |
+| Pierre de loin | 17 | 196 320 | −37,0 mm | −2,5 mm |
+
+Les creux du bois comprennent les joints au-dessus de la sous-face continue. Le dessin ne règle pas l’altitude du marcheur. Les deux versions gardent les mêmes profils, appuis et angles. Les 12 GLB de la scène `Ouvrages.blend` rouvrent sur 56 maillages et 909 310 triangles, avec des réexports identiques. Les six ensembles de décor et les 422 maillages du bâti passent un contrôle commun des triangles écrasés et des faces de même orientation superposées. Les faces de contact opposées entre deux pierres restent admises. Les limbes et les pétales détaillés vérifiés sur les parois, terrasses, chutes, corbeilles et murs comptent 359 912 triangles. Toutes leurs arêtes ont une contrepartie en sens inverse.
+
+### Tour des Brumes, mesure et décision · 28 décembre 2026
+
+**Diagnostic.** La pose `brumes_couronne` de [cotes.json](../../outils/plateau/cotes.json) se trouve au-dessus du sentier. La première vue vers les érables s’appelle `erables_couronne`. Utiliser les altitudes absolues, 68° de champ, le profil 2 et Forward+. Toutes les mesures graphiques ci-dessous emploient la GTX 1070. Sur copie, en 1 536 × 864, la pose chargée passait de 38,99 à 10,96 ms de temps graphique quand on masquait les rameaux, de 38,99 à 36,95 ms en masquant les arbres de fond et à 34,77 ms en coupant toutes les ombres. Le témoin sans retrait revenait à 38,94 ms. Au retour, les deux premiers temps étaient de 36,45 et 12,90 ms. Ces masquages n’existent pas dans la distribution.
+
+Dans la vue d’aller, le volume réellement demandé aux rameaux, effectifs des objets répétés compris, atteignait 16 913 100 triangles et 40 380 756 sommets. Le compteur de primitives du banc compte une géométrie par groupe et ne mesure pas seul cette charge. L’indexation garde le nombre de triangles et ramène le total des sommets soumis à environ 21,67 millions. Avec la sélection directionnelle on relève 13 801 500 triangles et 17 738 204 sommets en 1 280 × 720 au même rapport 16:9. Répartir chacun des six départs d’un rameau dans un lot distinct ne laissait espérer qu’environ 5 % de triangles en moins pour un risque de sextupler les appels concernés. Cette hypothèse de calcul est restée en dehors du jeu.
+
+**Poses fixes.** Comparaisons sans plafond en 1 920 × 1 080, 94 images par vue après préparation, sur les six cadrages ci-dessus, dans l’ordre `brumes_couronne`, `brumes_retour`, `brumes_lisiere`, `brumes_feuilles`, `erables_couronne`, `brumes_sentier`. Les résultats représentent le plus haut 95ᵉ centile des six temps par image et la moyenne des six temps graphiques. Ordre des essais H, J, K, F, J, K, F, H. Le témoin F possède déjà le plateau, les nouveaux sous-bois et les quatre îlots accessibles.
+
+| Variante | P95 maximal, deux passages | Moyenne GPU, deux passages |
+|---|---:|---:|
+| F, herbier non réindexé | 48,06 et 53,60 ms | 38,78 et 41,99 ms |
+| H, réindexation et limite sphérique | 33,50 et 39,76 ms | 24,97 et 30,30 ms |
+| J, pas d’observation raccourci | 32,89 et 35,49 ms | 24,23 et 28,18 ms |
+| K, boîte et sphère projetées | 31,68 et 37,28 ms | 24,03 et 28,47 ms |
+
+Seconde série sur les quatre premières poses, 86 images après préparation. Ordre K, L, M, M, L, K. K atteint 31,56 puis 36,98 ms. L, avec les deux programmes réservés aux cimes, 31,42 puis 33,26 ms. M, avec une transformation manuelle des sommets, 31,89 puis 34,31 ms. Les fréquences médianes de calcul de la carte sous charge ont baissé de 1 784 à 1 506 MHz au fil de cette série. Les écarts de quelques dixièmes ne départagent pas les programmes à fréquence constante. L a été retenu pour sa simplicité et remis à l’épreuve en marche.
+
+**Contrôle d’image.** Vent nul et pas de temps imposé pour 20 paires en 1 536 × 864. La réindexation seule laisse deux images identiques. Les autres présentent au plus deux niveaux sur 255 d’écart par composante. Le passage à H donne 20 images identiques à la réindexation seule. Une variante abandonnant les tangentes changeait des valeurs de plus de 200 niveaux. Elle a été écartée. La marge de rotation du choix L a ensuite été étendue jusqu’au bout du rameau. Ses enveloppes restent prudentes à 150 % de vent.
+
+Par rapport à la seule réindexation, cette sélection plus précise laisse 18 images identiques. Elle modifie deux pixels de la glycine de moins de deux niveaux et 48 pixels d’un hêtre en `brumes_retour`, dont huit dépassent deux niveaux. Dans une série séparée de trois poses, ce dernier écart disparaît quand on élargit la marge de vue de 1,50 m, et les deux versions sont identiques si l’on impose le niveau de maillage maximal. Le changement d’enveloppe du groupe influe donc sur le niveau automatique. Le biais de 1,125 de la version retenue garde ce hêtre détaillé. Dans les 20 paires, 17 images deviennent identiques, la différence de la glycine reste limitée à un niveau, et deux autres vues montrent le modèle plus détaillé du hêtre. Dans ces deux vues, 19 et 2 pixels sur 1 327 104 s’écartent de plus de deux niveaux, avec des pointes à 59 et 76. Les positions des plantes, silhouettes et densités sont inchangées.
+
+**Marche à vitesse normale.** `--controle --balcons` dans une copie du jeu de développement, en 1 920 × 1 080 sans synchronisation verticale ni plafond. Le profil de départ est Équilibré. Les 59 contrôles comprennent les quatre allers-retours et les trajets des seuils. Les deux valeurs de P95 du tableau concernent la tour des Brumes. La pointe couvre l’ensemble des quatre îlots.
+
+| État | P95 aller | P95 retour | Pointe | Distance sur les quatre îlots |
+|---|---:|---:|---:|---:|
+| H | 35,5 ms | 35,3 ms | 42,2 ms | 710,12 m |
+| L | 32,8 ms | 31,6 ms | 35,8 ms | 709,78 m |
+| Choix avec marge de rotation étendue et biais de 1,125 | 32,3 ms | 32,5 ms | 36,5 ms | 709,61 m |
+
+La dernière marche représente 11 038 images. Aucun choc, perte d’appui ou secteur absent. Le plus grand écart entre la position du pied et la surface évaluée sous son axe est de 3,29 cm. Le retour des Érables atteint 26,1 ms au P95. La carte est passée de 63 à 85 °C avec une pointe à 87 °C, sans intervention sur les réglages matériels. La marge à 33,33 ms est étroite. Ce résultat porte sur la promenade dans cette version de développement et ne garantit ni le coût de chaque visée fixe ni le comportement de la machine Ultra.
+
+
+Vérification complémentaire de la préférence de 1,125. En portant cette valeur à 128 dans une copie, pour imposer les triangles détaillés des rameaux, les 20 vues restent identiques sur les trois composantes de couleur. Le gain de précision relevé sur les deux vues de hêtre correspond bien au niveau le plus détaillé de ces modèles. Ce constat est limité à la série.
+
+### Mesurer le changement de feuillage depuis le dessous des Érables
+
+Une relecture du calcul de portée a signalé un cas manquant. Le feuillage détaillé prenait la portée du village jusqu’au moment où les yeux franchissaient le plan Y = 48 m. La silhouette de relais utilisait la portée des îlots pendant tout le vol. À 40 m de plein détail, un rameau du bord pouvait donc avoir déjà disparu alors que le relais était encore transparent.
+
+Dix images de référence à 1 536 × 864, puis dix avec [le choix par arbre](../../jeu/rendu/frondaison.gd). Profil Équilibré, plein détail 40 m, 68°, pas fixe de 1/60 s. L’œil est en X = 861,246 et Z = 882,035. La cible est (819,905, 64,9, 853,282). Faire varier Y entre 47,12 et 52,4 m. Les sept images à partir de 48,02 m sont inchangées à l’octet près en RVB. Sur celle de 47,98 m, 1 274 pixels changent de plus de 16 niveaux sur 255 sur au moins une composante. Ils se trouvent tous sur les couronnes. De 47,98 à 48,02 m, l’écart d’une image à la suivante dépasse ce seuil sur 29 293 pixels du témoin et 28 496 du candidat. Dans la bande des cimes repérée après examen, X de 262 à 1 273 et Y de 380 à 458, on passe de 2 625 à 1 828. Le mouvement de la caméra contribue aussi aux différences.
+
+### Ruines, grottes et marches du levant
+
+Le scénario `--controle --seuils` approche chacun des [quatre fronts de Dalhari](terrain.md#descendre-sous-le-rempart-revenir-à-la-lumière-du-col) sur trois lignes dans les deux sens. Les deux premières volées à arêtes vives laissaient la capsule sans appui pendant 2 à 16 images dans les essais en échec. La première série limitée aux ruines a échoué à 12 contrôles sur 29. Après ajout des biseaux aux surfaces de contact, deux répétitions ont passé les 29 contrôles. Le terrain réentaillé change 54 sommets. La reproduction du semis conserve le contenu des 153 188 cellules considérées.
+
+| Relevé sur les fichiers de jeu | Volée basse | Volée haute |
+|---|---:|---:|
+| Sondes de la pierre au-dessus de la terre | 120 790 | 217 422 |
+| Dégagement minimal et maximal | 6,3 à 37,2 cm | 1,4 à 44,3 cm |
+| Sondes sur le parement, écart minimal | 3 094 à −29,0 mm | 5 902 à −4,0 mm |
+| Sondes sur les triangles d’appui | 3 770 | 6 786 |
+| Centres de rangs retrouvés par le moteur | 30 sur 30 | 54 sur 54 |
+
+Le creux des rainures est compris dans la mesure du parement. La différence de cote des 84 centres contrôlés reste sous 0,002 mm. Le test de fermeture touche les quatre fonds sur neuf rayons chacun. Douze déposes par G, depuis 18 m sur les ruines et 2,143 m dans les deux abris, retrouvent le sol attendu. Les 13 fichiers de décor ouverts depuis `Dalhari.blend` redonnent les mêmes empreintes après réexport. La vérification des fleurs, frondes et feuilles fermées de l’ensemble du décor couvre alors 611 468 triangles.
+
+La première série étendue passe les 47 contrôles. Une autre instance du moteur a démarré pendant cette session accélérée. La pointe de 2,056 s a motivé une répétition seule à vitesse normale. Sur le poste local, en développement, Équilibré 1 920 × 1 080, la répétition passe les **47 contrôles**. Les 24 trajets couvrent 404,52 m en 9 212 images, sans choc imprévu, perte d’appui ou secteur absent. Le P95 le plus élevé est de 19,30 ms et la pointe atteint 22,59 ms. L’écart vertical maximal sous l’axe du corps est de 9,69 cm lors des passages d’une marche à l’autre. L’attente du mixage en sortie muette culmine à 1,875 ms sur 9 563 images du processus.
+
+La lecture d’image a porté d’abord sur 72 vues des anciens seuils puis, après les reprises de maçonnerie, sur 78 vues des portails et des grottes. Les 34 dernières vues des deux abris confirment les fougères en bas et les fleurs groupées sur quelques fissures en haut. Les 14 cadrages à reprendre sont dans [cotes.json](../../outils/plateau/cotes.json).
+
+
+### La faille, les portes et les deux jetées
+
+**28 décembre 2026.** Les premiers madriers restaient sous la terre jusqu’à 3,63 m à la cabane de pêche et 4,84 m au petit port. Après la reprise des profils, 205 971 sondes à la cabane et 312 471 au port placent le dernier contact à 17 et 7 cm du bord. On compare les deux surfaces tous les centimètres sur 71 lignes. L’écart d’entrée reste sous 6 mm et le bois dégage la terre de plus de 2 mm dès 30 cm. Sur la traverse de la porte nord-est, 7 373 lectures du pavement donnent au moins 123,8 sur 255 après filtrage, pour une valeur écrite de 127.
+
+Dans la gorge de Rēzeru, le rayon vertical trouve l’intrados à 5,375 m au-dessus du lit sec. `G` permet de se poser dessous. Deux sondes latérales au pied des maçonneries y interdisent la pose. On entendrait de la terre en bas et de la pierre en haut, d’après les deux matériaux retournés. Le relevé des huit entrées examine 72 230 triangles. Les 1 359 pierres de la gorge et du bourg comprennent 172 roches qui subsistent de loin. Aucun nez de marche ne dépasse 13,4 cm sur le perron de la faille.
+
+Les 19 fichiers de `Tables`, `Ouvrages` et `Rocailles` reproduisent leurs empreintes après réouverture des scènes Blender. Les montages des végétaux dans les quatre banques détaillées contrôlées par [`plis`](../../outils/plateau/controle.py) comptent 580 540 triangles fermés après redistribution des touffes sur les parois des cascades. Les 156 contrôles de la voûte passent avec les nouvelles consoles.
+
+`--seuils` reprend les quatre seuils du levant et du couchant, les trois grandes portes dans l’axe du rempart, la galerie nord-est et le passage sous l’arche. Sur le jeu de développement, le premier essai sans affichage élargi aux ouvrages, aux huit rues et aux escales passe **304 contrôles**. Les 86 marches totalisent 2 843,11 m. Puis la commande suivante isole les temps en marche au réglage Équilibré, à 1 920 × 1 080, sans limitation du débit.
+
+```powershell
+& $godot --path jeu --rendering-method forward_plus --windowed --resolution 1920x1080 --disable-vsync --audio-driver Dummy --xr-mode off -- --controle --seuils --traversee=jetee-peche,port-est,pont-rezeru,vue-moulin
+```
+
+Le test graphique passe **78 contrôles**. Les 42 trajets totalisent 1 461,25 m et 35 038 images sans perte de secteur, choc imprévu ou image sans appui. Le maximum des P95 vaut 19,04 ms à la sortie basse de la grotte, la pointe générale 22,95 ms. L’écart à la cote sous l’axe de la capsule atteint 96,8 mm dans les escaliers. Les attentes de mixage donnent 16,7 µs en moyenne et 1,91 ms au maximum sur les 35 607 images de la session.
+
+### Reprise isolée des quatre survols
+
+Après les [ralentissements en charge concurrente](#voyages-du-troisième-export-de-développement), `--controle --survol=parvis-r,sud-cite,est,direct` reprend les quatre itinéraires sans autre fabrication lourde sur le poste, sous le même rendu graphique à 1 920 × 1 080. Le programme avance la vue par bonds d’au moins 11 m, sauf le dernier de chaque tronçon. Les temps de ce tableau mesurent le travail du plateau, hors reste de l’image.
+
+| Survol | Tracé | Images | Secteurs rencontrés | P95 | Pointe |
+|---|---:|---:|---:|---:|---:|
+| Parvis de Rēzeru | 142 m | 10 | 2 | 3,24 ms | 3,30 ms |
+| Sud de la Cité | 2 270 m | 160 | 15 | 4,61 ms | 5,04 ms |
+| Porte nord-est vers Medai | 5 060 m | 338 | 43 | 5,86 ms | 6,96 ms |
+| Grande porte nord vers Rata | 3 077 m | 206 | 24 | 4,33 ms | 6,04 ms |
+
+**16 contrôles sur 16**. Chaque `F` conserve l’appui du marcheur et retrouve sa position. Chaque `G` aboutit à moins de 2 mm de la destination. Le plus long délai de mixage atteint 1,30 ms. La forte pause n’est pas reproduite dans ces conditions. Le faible nombre de mesures au parvis et les changements de contenu depuis le troisième export empêchent d’attribuer cet écart à une cause unique.
+
+
+### Le terrain, les sons et les distances
+
+L’épreuve `--escales` ajoute neuf contrôles pour les sons de Tolbana. Elle examine la position du pignon et la lecture unique de la cloche. Elle vérifie la détection du changement d’heure aux valeurs limites, l’entrée et la sortie de portée des meules et des deux fontaines, l’accélération des ailes et l’arrêt du vent. La session sans affichage associée aux seuils passe **292 contrôles**. Aucun signal horaire n’est attendu pour une arrivée juste après l’heure ou avec le son coupé. Les mesures de la boucle finale donnent une crête à −7,01 dBFS et un saut de quatre unités d’échantillon sur 32 768 au raccord. La cloche culmine à −4,5 dBFS environ 92 ms après son départ. L’écoute dans le moteur reste à faire sur les enceintes ou le casque du joueur.
+
+Au cours de la préparation du rapport, l’essai sur Windows a montré qu’une demande de création de dossier pouvait renvoyer un résultat positif alors que le chemin visait déjà un fichier. [`controle.gd`](../../jeu/controle.gd) vérifie que le répertoire existe effectivement, vérifie les sorties du compte rendu et signale les erreurs de compilation. Vingt vérifications locales du rapport passent, y compris les quatre fautes provoquées. Elles couvrent l’emplacement occupé, les échecs d’écriture JSON et texte et une erreur de shader.
+
+Le [test des portées](../../outils/horunka/test_portees.gd) avec `--balayage --brins` passe **304 contrôles**. Le calcul porte aussi bien sur les pieds des arbres que sur les origines de leurs rameaux. Les 3 205 arbres du village et du raccord donnent une plage de 0,70 à 36,56 m. Les 1 113 arbres des quatre balcons donnent 62,44 à 82,09 m. La séparation à 48 m est donc applicable sur le CPU et dans les deux programmes de feuillage. Le passage à l’horizon sans limite appelle 3 206 tuiles de relief et 524 d’eau. Le retour à 750 m à la place du village retrouve 108 tuiles de relief et une d’eau. Les quatre mailles centrales du relief sont prises en charge par le terroir fin.
+
+Une séance graphique distincte vérifie `--leger --seuils --escales --album-plateau --survol=parvis-r,sud-cite,est,direct` sous Vulkan Mobile, 1 280 × 720, à 20 images/s de simulation. L’option `--leger` sélectionne le profil de secours Économie, horizon confirmé à 290 m. **321 contrôles** passent et les 82 vues d’arrivée sont produites. Il s’agit du jeu sur écran en développement, avant les massifs de rive, sans mesure du débit graphique.
+
+### La terre au bout des planches
+
+Les 24 vues témoins montraient un dégagement d’herbe rase sans trace d’usure devant les premiers madriers. Après la pose des galets et des bouquets, la première version a passé **179 contrôles** avec `--controle --traversee=jetee-peche,port-est --escales`, dont 15 sondes par jetée, de la terre à la planche. La lecture des sommets a cependant montré que trois feuilles de la cabane et neuf du port restaient entièrement dans le terrain. L’attache passe de 21 à 9 mm sous le pied de la rosette et le départ de chaque limbe se rapproche de l’axe.
+
+| Jetée, matière | Pièces jointes par leurs sommets | Pied le plus haut | Sommet le plus bas |
+|---|---:|---:|---:|
+| Cabane, galets | 235 | −2,62 mm | +1,86 mm |
+| Cabane, feuilles | 2 038 | −7,22 mm | +11,24 mm |
+| Port, galets | 294 | −2,68 mm | +1,90 mm |
+| Port, feuilles | 2 197 | −7,21 mm | +5,87 mm |
+
+Les [sondes sur le GLB](../../outils/plateau/controle.py) rassemblent les sommets aux coutures des normales et des coordonnées de texture, puis isolent chaque feuille et chaque pierre. Les onze flotteurs de grès du filet de chaque ponton sont décomptés séparément. Les 12 banques d’ouvrages se reproduisent après réouverture des deux versions. Seule `amarrages.glb` change. La vérification d’épaisseur de l’ensemble des quatre familles couvre alors 639 640 triangles fermés. La revue de 30 puis 16 vues, à hauteur humaine et en surplomb, a conduit à prolonger le sentier jusqu’au pas de la cabane.
+
+
+### Profil Léger et nouveau passage par les mares
+
+Le même parcours de contrôle que sur Économie a été refait avec `--controle --mesure=1 --seuils --escales --album-plateau --survol=parvis-r,sud-cite,est,direct` sous Vulkan Mobile, 1 280 × 720, à 20 images/s de simulation. Le parcours régional prend la priorité sur la mesure de la place. L’horizon lu au départ et au retour est de **480 m**. La version en développement, avec la première plantation de Rata et la tour détaillée, passe les **323 contrôles**. Les 82 escales ont une image et un contact au sol vérifié. Les quatre vols couvrent 10,55 km sans perte de secteur, avec retour et atterrissage. Un calcul Blender distinct s’est déroulé pendant une partie de la séance. Ces résultats portent sur le fonctionnement.
+
+Les 36 vues témoins des deux mares et des jetées montraient une rive claire, de nombreux points d’écume et des accès peu plantés à Rata. La première reprise distingue les deux teintes d’eau et les épis. La lecture des sommets confirme l’attache des 4 160 feuilles et 243 hampes. La revue des 36 mêmes vues sur écran montre encore deux bandes de terre régulières à côté des entrées. La seconde version introduit des touffes basses, de petites rosettes et des pierres aux teintes de la berge. La relecture des [GLB](../../outils/plateau/controle.py) donne les résultats suivants.
+
+| Tablier | Feuilles de rive | Hampes | Galets | Pied végétal le plus haut | Rayon du modèle |
+|---|---:|---:|---:|---:|---:|
+| Joncs | 3 605 | 94 | 99 | −8,72 mm | 24,687 m |
+| Brumes | 3 452 | 149 | 98 | −8,65 mm | 20,148 m |
+
+Les deux versions ont redonné les 12 fichiers d’ouvrages à l’octet près depuis la source réouverte dans Blender. Seule la banque `pilotis.glb` change par rapport à la livraison des jetées. Les contrôles portent sur l’enracinement, la largeur disponible, la hauteur du sommet de chaque feuille sur la berge et la continuité de la prise au vent des tiges. Les plantes peuvent être partiellement immergées. Les 197 galets recoupent le sol. Les 79 feuilles flottantes de ces deux franchissements se comptent séparément.
+
+### Revue de Rata et de la tour sur le jeu assemblé
+
+La direction a contrôlé les nouvelles ressources dans le jeu après les vérifications de l’atelier. Série de 34 cadrages du jour et de 18 vues du soir, 1 120 × 630, champ vertical de 68°, Équilibré, en plus des séries consacrées à la [tour](bati.md). Les vues `joncs_pilotis`, `joncs_boue`, `rata_epis` et `rata_nympheas` du [carnet](../../outils/plateau/cotes.json) laissent distinguer les groupes bas, les hautes tiges et les parties dégagées au milieu de l’eau. La sente rejoint aussi la porte de la cabane de pêche en vue inverse depuis les premières lames.
+
+Les anneaux et la patine des attaches restent lisibles de près au pied de la tour. Les deux bornes restent distinctes derrière les arbres au soleil bas. Les quatre vues `tour_vol0`, `tour_vol1`, `tour_loin1` et `tour_loin2` conservent les liserés du fût sous la voûte. La légère variation de silhouette du premier relais du seuil mesurée en atelier est acceptée. Elle épargne le sol et le débouché du sentier. Les deux ensembles sont retenus pour la distribution.
+
+
+### Des chemins courts sur l’écran et sur le terrain
+
+Le volet **Paysages** porte le catalogue à 48 promenades. Les séries `--court --plans` sont passées à 199 contrôles réussis, à 1 536 × 864 sur Forward+ et à 1 280 × 720 sur Mobile avec `--leger`. Les marges des boutons prennent en compte la largeur des lettres dans la police du jeu. Le test vérifie les six onglets dans leur ordre d’affichage, la sélection de **Corniche → Aiguilles** et ses 256,13 m. Ces prises limitées à 40 images par seconde servent à l’examen de l’interface.
+
+Sur la copie de travail, la [sente de Dalhari](terrain.md#un-détour-au-bord-de-dalhari) modifie 554 points sur deux tuiles, pour une surélévation maximale de 8,55 m. Dans l’image des accès, 552 cellules changent à Dalhari et 80 à Tolbana autour de la maison déplacée. Les tuiles de l’eau, les lits de pierre sous la corniche et le reste du disque conservent leurs données. La banque proche de Rēzeru est restée identique à l’octet.
+
+L’essai à 3 m de large laissait 109 des 5 274 sondes préliminaires au seuil du son sur terre ou en dessous. À 3,50 m, le tracé du jeu atteignait encore une valeur de 68/255 dans un virage. Après passage du centre à 91/255, les 5 278 sondes de l’axe restent à 71/255 ou plus dans la lecture ponctuelle du pas et à 82,1/255 ou plus dans la lecture bilinéaire du sol. La pente longitudinale maximale atteint 25,2 %. À l’arrivée, 34 833 sondes couvrent 17 visées vers le sud sur 57° et 232 m. Ces lignes contrôlent le relief seul.
+
+Les trois banques de `Rocailles.blend` ont été réexportées à l’identique. La lecture des sommets et des faces du GLB rattache au sol les 434 pierres de l’éperon. La base la moins enterrée pénètre de 24,8 mm dans la terre. Les cercles contenant les triangles des 74 appuis laissent au moins 2,253 m entre leur bord et l’axe de la sente.
+
+
+### Regroupement du col, du quai et de la sente
+
+Après les essais des [plantations](flore.md#assemblage-avec-la-sente-de-dalhari-et-le-quai-de-tolbana) et du [bâti](bati.md#rue-au-bord-du-pont-de-tolbana), la direction a rejoué les onze allers-retours le long de la maison déplacée. Les 287,28 m ne donnent aucun heurt ni perte de contact. La plus forte montée entre deux pas atteint 2,45 mm et la descente 1,44 mm. On voit la sortie vers le pont dans l’intervalle entre les jardinières et le garde-corps. La contre-plongée au ras des lanternes et le retour depuis le pont conservent le passage libre.
+
+Sur PC, le complément de contrôle sur les conseils de promenade porte les deux séries `--court --plans` à **203/203** chacune. Dans la vue du sorbier, le premier réglage oriente vers les ailes du moulin et le second vers les baies orange. Aucun bouton ne recouvre la ligne de conseil aux deux résolutions testées.
+
+Série hors rendu, `--departs --boussole=5 --escales` et les neuf itinéraires `eperon,chataigniers,couchant,deux-mares,defile,vue-moulin,pont-hauts,greve-est,quai-tolbana` donnés à `--traversee`, `--releve` puis `--survol`. **453 vérifications réussies** sur l’assemblage, avant la reprise de la lèvre devant l’éperon.
+
+| Exercice | Résultat |
+|---|---|
+| Suivre la flèche dans les deux sens sur Paysages | 16 directions, 3 423,14 m, aucun choc, écart latéral maximal 0,767 m |
+| Parcourir les neuf axes et les escales dans les deux sens | 36 marches, 4 229,27 m, 38 291 images, aucun choc, aucun secteur requis absent, aucun pied décollé |
+| Sonder les axes | 4 115 sondes sur 1 777,96 m, aucun trou ni passage obstrué |
+| Survoler puis revenir au sol | 9 parcours, 1 780,28 m, écart maximal 1,72 mm |
+
+La série `--paysages` du [banc VR](immersion.md) sur le profil CV1 simulé passe 310 vérifications. En plus de ses témoins locaux, elle parcourt les huit itinéraires dans les deux sens par le stick, puis par téléportations successives. Ces vérifications fonctionnelles à pas forcé n’établissent aucune cadence graphique.
+
+
+### Les deux mares et les jetées à vitesse réelle
+
+Le premier essai à 1 920 × 1 080 a atteint sa limite de 330 s avant le retour de la dernière terrasse. Il ne valide pas toute la série. La reprise sur le jeu assemblé, après la plantation de Dalhari et avant la reprise de son front de pierre, passe **187 contrôles sur 187**. Exécution de développement, Godot 4.8, Vulkan Forward+, Équilibré sans plafond ni synchronisation verticale, pilote audio Dummy, sans autre essai lourd. Commande `--controle --mesure=2 --traversee=pont-joncs,pont-brumes,jetee-peche,port-est --escales`. Les marches régionales remplacent le parcours de mesure de la place dans cette commande.
+
+| Aller-retour | Distance réelle | Images de marche | Plus grand P95 des deux sens | Pointe |
+|---|---:|---:|---:|---:|
+| Joncs | 83,15 m | 2 376 | 12,26 ms | 13,69 ms |
+| Brumes | 87,15 m | 2 469 | 12,24 ms | 22,07 ms |
+| Jetée de pêche | 73,90 m | 2 575 | 11,73 ms | 13,32 ms |
+| Port de l’est | 109,92 m | 3 073 | 13,48 ms | 17,77 ms |
+
+Avec les autres escales, les 26 parcours couvrent 1 026,09 m sur 26 611 images, sans choc ni perte de contact ou de secteur requis. Le P95 le plus élevé est celui du retour de la rose de pierre, à 18,90 ms. La pointe absolue atteint 26,60 ms. Les limites de travail de la marche sont respectées ici. Pic résident du processus de 1 768,18 Mio et plus grand relevé vidéo du moteur de 1 351,63 Mio. La synchronisation du mixage a pris en moyenne 15,85 µs et au plus 1,95 ms sur 27 169 images, transitions comprises. La carte graphique atteint 85 °C pendant la séance. Ces résultats ne valent que pour les vues et trajets mesurés.
+
+
+### La vue depuis l’éperon
+
+La première série à hauteur d’œil suivait les pierres de la fourche, la trouée, l’entrée sous les arbres et la vue de retour. La forêt cachait bien les aiguilles jusqu’à la montée. En s’avançant de quelques mètres, le marcheur voyait une rangée presque uniforme de rochers. La direction a demandé une reprise des formes de la lèvre à partir des mêmes poses, puis une seconde lecture à la hauteur des failles et depuis la plaine.
+
+Le [profil retenu](fabrication.md#le-front-gris-depuis-la-corniche) creuse le milieu du panorama entre deux bancs inclinés. Six genévriers s’attachent aux failles, une forme relevée à droite dans le champ du marcheur et plusieurs formes rampantes plus basses. La première implantation emprisonnait des rameaux dans la pierre. Les deux petits sujets sur le revers poussaient dans un lit recouvert par une dalle. Même après déplacement, le pied d’un tronc restait 42,9 mm au-dessus du rocher dans les triangles livrés. La correction projette les troncs après la création de tous les bancs et lit les diagonales du maillage via Blender.
+
+| Contrôle sur la dernière géométrie | Résultat |
+|---|---|
+| Réouverture de la source | 13 GLB reproduits à l’octet, dont 4 identiques à ceux d’avant la reprise de la lèvre |
+| Contact du front | 482 bancs traversent le terrain. Les 573 feuillets ont au moins un point de base à 30,7 cm ou plus sous le dessus de la pierre. |
+| Continuité | Les triangles de pierre du nouveau front gardent les mêmes positions dans les banques proches et dans la silhouette utilisée pour les contacts. |
+| Six troncs | À la base, le sommet de maillage le plus enterré de chaque tronc pénètre d’au moins 11,3 cm dans la banque proche et 9,9 cm dans la silhouette. |
+| Feuillage à l’arrêt | 50 054 positions distinctes proches et 3 198 au relais, au moins 16,7 cm au-dessus des pans du front. Cette mesure verticale porte sur les sommets des éventails. |
+
+La direction retient les prises de jour et du soir, respectivement 31 et 25 cadrages lors de la dernière revue, en Équilibré à 1 120 × 630 et 68°. La lumière basse permet de suivre le fil ocre de la cassure. Le houppier se détache du bois du fond. Les poses `dalhari_fourche`, `dalhari_humus`, `dalhari_versant`, `dalhari_percee`, `dalhari_seuil`, `dalhari_arret` et `dalhari_retour` gardent le parcours du marcheur dans le [carnet](../../outils/plateau/cotes.json). Les poses `dalhari_racines`, `dalhari_genevrier` et `dalhari_rampant` utilisent la caméra de vol à proximité des plantes.
+
+### Reproduction avant le quatrième export
+
+- Deux reconstructions dans des dossiers neufs reproduisent les 15 sorties de `controle.py --refaire` après décompression et normalisation des fins de ligne. La dernière vérifie aussi le pied des genévriers. Dans les banques proches des parois, terrasses, chutes, corbeilles et murs, 824 400 triangles de limbes et pétales forment des volumes fermés.
+- `bati_controle.py --rejouer` reproduit `bati.json` et `bati.bin` à l’octet. Les 17 203 implantations restent en place entre les trois niveaux. Le registre de 1 698 secteurs comporte 17 768 obstacles. Les 242 874 sondes sur 107 parcours laissent au moins 1,215 m de marge latérale.
+- `flore_controle.py --toits` vérifie 531 347 obstacles, 28 tabliers et 2 611 volumes de relief. Les 119 axes et passages transversaux laissent 1,642 m libres au moins. L’écart d’appui maximal est de 0,1583 mm, hors flexion des racines. Aucune des 312 proximités entre troncs et bâti, ni des 660 entre houppiers et ouvrages ouverts, ne donne de contact. `ombres_futaie.py --verifier` confirme les deux canaux du masque, 29 491 200 octets après décompression.
+
+
+## Quatrième export Windows · promenade 0.3.0
+
+**Version comparée.** Copie figée à l’issue du contrôle des crêtes, Windows x64, Godot 4.8 stable. Même scène pour les mesures et les essais de déplacement. Les numéros d’export permettent de distinguer les essais de développement de la promenade distribuée. Les rapports et les images de diagnostic restent sur la machine.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Horunka.exe` | 104 458 752 | `b89a96d8d8ad76bbe63f35d7311301b6c44e6208c06da40139980577ad0a8cf2` |
+| `Horunka.pck` | 663 526 528 | `599d06adae2a8c2e0aa828b77c98d5a531958bdb6c01554f1ce2911a7b2842cf` |
+
+### Les quatre marches témoins sur les deux versions
+
+Conditions du [protocole](README.md#protocole-avant-le-premier-essai--27-décembre-2026), Intel Core i5-6600K, GTX 1070, pilote 32.0.15.6094, Vulkan Forward+, MSAA 2×, scène à 100 % de 1 920 × 1 080, option `--controle --mesure=2`. La fenêtre reste sur le bureau d’essai, sans fenêtre mise au premier plan sur le bureau du joueur. Les essais ne font tourner ni Blender ni les parcours longs en parallèle. Le rapport du jeu indique une visibilité de 750 m et le plein détail selon le profil.
+
+Sur la place, le premier relevé isolé de la nouvelle version, 20,98 ms au P95, dépassait de 23 % les 17,02 ms du premier passage de la 0.2.0. Cette différence a déclenché la comparaison rapprochée prévue au-delà de 20 %. Trois passages de chaque version, dans l’ordre **0.2, 0.3, 0.3, 0.2, 0.3, 0.2**. Sur les fenêtres de charge relevées, la médiane de fréquence du processeur graphique passe de 1 797 MHz sur la première série à 1 506 MHz sur les trois dernières. Température maximale de 84 °C. Le tableau donne les médianes de chaque indicateur par version.
+
+| Étape | P95 0.2 en ms | P95 0.3 en ms | Écart | Images/s 0.2 → 0.3 | P95 GPU 0.2 → 0.3 en ms |
+|---|---:|---:|---:|---:|---:|
+| Place | 20,64 | 21,76 | +5,4 % | 54,6 → 52,0 | 20,39 → 21,40 |
+| Treille | 25,38 | 26,49 | +4,4 % | 50,1 → 45,1 | 24,94 → 26,17 |
+| Sous-bois | 23,14 | 24,86 | +7,4 % | 46,9 → 43,7 | 22,66 → 24,19 |
+| Racines | 16,21 | 17,57 | +8,4 % | 64,7 → 61,0 | 16,01 → 17,30 |
+
+Les six séries passent leurs contrôles, 19 par passage dans la 0.2 et 20 dans la 0.3. Aucun secteur absent sous les pieds, aucun choc. Le surcoût médian se confirme, sans retrouver le dépassement de 20 % sur la place. Le P95 le plus élevé des douze marches de l’extension atteint 26,51 ms. La mémoire vidéo rapportée par Godot au village augmente d’environ 478 Mio sur ces quatre marches, pour un maximum médian de 1 261,41 Mio. Le pic résident le plus haut du processus atteint 1 693 Mio, contre 1 099,1 Mio pour le témoin. Les deux valeurs portent sur des mémoires différentes. Cette comparaison inclut l’ensemble des changements de la version et ne permet pas d’attribuer l’écart à une seule ressource.
+
+### Visite et carte
+
+Les deux séries suivantes portent sur l’exécutable de distribution. Chacune démarre dans une aire de test distincte de celle du joueur, utilise le pilote audio muet et se termine d’elle-même. Les options de la dernière colonne se placent après `-- --controle`.
+
+| Affichage | Contrôles réussis | Images de contrôle | Options |
+|---|---:|---:|---|
+| Vulkan Forward+, 1 920 × 1 080, Équilibré | 388 sur 388 | 44 | `--marche --secteurs --plans` |
+| Vulkan Mobile, 1 280 × 720, Économie | 203 sur 203 | 23 | `--court --leger --plans` |
+
+La première session vérifie les dix bâtiments du village, les contacts de marche, les appuis pendant le vol et après le retour, le déclenchement de la capture et la navigation dans les écrans. La seconde repasse la carte et les réglages sur une fenêtre plus petite. À 1 280 × 720, les onze onglets de destination tiennent sur une ligne. La liste de huit chemins de *Paysages* et les deux actions de départ et d’inversion restent lisibles. En Économie, l’échelle de 70 % et la visibilité de 290 m s’affichent ensemble. L’aperçu d’une combinaison très coûteuse prévient du risque de saturation. L’essai du menu n’applique ni Ultra ni Max à la scène.
+
+Le plus long passage dans la synchronisation du mixage est de 1,711 ms sur les 1 829 images de la première session et de 0,756 ms sur les 228 de la seconde. La présence de prises d’écran dans ces sessions réserve la comparaison de fluidité au protocole précédent.
+
+### Entre Horunka et la porte nord-ouest
+
+La session de mesure utilise l’exécutable Windows en Équilibré, à 1 920 × 1 080, sans plafond d’images ni capture, en reprenant les conditions de la comparaison des quatre marches. La cadence est celle de la machine. Le promeneur quitte la place à 3,32 m/s, atteint la porte, fait demi-tour et revient sur ses pas. Les 505 jalons suivent 2 517,71 m du plan par sens. On peut rejouer intégralement ce trajet depuis le dossier contenant l’exécutable.
+
+```powershell
+.\Horunka.exe --rendering-method forward_plus --windowed --resolution 1920x1080 --xr-mode off --disable-vsync --audio-driver Dummy -- --controle --mesure=2 --traversee=ouest
+```
+
+**Pointe à l’aller.** À 97 m environ du bout du tracé, près du point local (640,85, 1,11, 2 009,07), l’intervalle entre deux mesures du trajet atteint 230,80 ms. Le journal de suivi des images enregistre 242,17 ms dans la même seconde. Les horloges encadrent des parties différentes de l’image. Ce seul épisode dépasse le seuil des 60 ms pendant l’aller. Cinq nouveaux appuis de terrain ont rejoint le voisinage lors du franchissement de X = 640 m. Le moniteur de physique indique 227,64 ms dans le relevé suivant. Dans les relevés voisins, le coût des mises à jour visuelles du plateau culmine à 3,08 ms et la synchronisation du mixage à 2,25 ms. La coïncidence avec une frontière ne désigne pas encore une cause.
+
+**Décision avant répétition.** Extraire dans une copie de mesure les points 476 à 490 inclus de `ouest`, indexés depuis zéro. Refaire cinq allers-retours avec le même profil. Relever les temps de création des appuis, du glissement, de la vérification des accès et du pas de physique. Séparer ces prises du temps d’image observé sur le binaire distribué. Repasser ensuite les 5 km complets sur ce dernier. Si l’épisode se reproduit au même endroit, isoler la partie coûteuse avant livraison. Dans les deux cas, conserver le premier résultat et les occurrences au-dessus du seuil. La méthode du [profileur de Godot](https://docs.godotengine.org/en/4.8/tutorials/scripting/debug/the_profiler.html#measuring-manually-in-microseconds) motive les compteurs temporaires en microsecondes. Le [moniteur de physique](https://docs.godotengine.org/en/4.8/classes/class_performance.html#class-performance-constant-time-physics-process) porte sur un pas physique.
+
+**Premier aller-retour sur la distribution.** Huit vérifications réussies en environ 25 min 25 s, démarrage compris. La marche totalise 5 035,10 m et 97 047 images. Aucun choc, aucun décollage et aucun secteur absent sous les pieds. Le départ est retrouvé à environ 3,3 cm en plan. Le retour compte de nouveau 108 tuiles de relief et 21 appuis du plateau. Les 186 entrées de secteurs de bâti ont toutes une sortie. La mémoire résidente culmine à 1 683,44 Mio, avec une médiane de 1 653,58 Mio entre les secondes 10 et 20 contre 1 617,46 Mio sur la fenêtre symétrique de fin. Le processeur graphique a atteint 86 °C. Les journaux de diagnostic sont conservés en local.
+
+| Sens | Images | Temps médian | P95 du trajet | Pointe du trajet | Plus grand écart au sol | Mémoire vidéo à l’arrivée |
+|---|---:|---:|---:|---:|---:|---:|
+| Horunka → Cité | 49 809 | 14,77 ms | 18,50 ms | 230,80 ms | 13,57 mm | 1 296,23 Mio |
+| Cité → Horunka | 47 238 | 15,45 ms | 21,97 ms | 66,45 ms | 11,2 mm | 1 260,99 Mio |
+
+Au retour, la pointe est située sur l’approche du pont des châtaigniers en (88,80, 2,27, 797,76). Le suivi enregistre 77,01 ms puis une mesure de physique à 63,39 ms. La synchronisation du mixage a connu son maximum de 35,58 ms ailleurs. Ajouter cinq boucles autour du pont, points 179 à 193 inclus. Observer la matière sous le pied et le déclenchement du son à chaque changement de support.
+
+Les **P95 par partie du trajet** ci-dessous utilisent les temps d’image du suivi du jeu. Chaque seconde est rattachée à la position de fin d’intervalle. Les limites sont donc approximatives à quelques mètres. Les deux sens présentent des points de vue différents.
+
+| Distance depuis Horunka | Vers la Cité | Vers Horunka |
+|---|---:|---:|
+| Village et premiers champs, 0 à 410 m | 19,20 ms | 27,04 ms |
+| Bois, 410 à 804 m | 19,22 ms | 20,32 ms |
+| Châtaigniers, 804 à 1 039 m | 18,43 ms | 17,84 ms |
+| Prairie, 1 039 à 2 318 m | 16,95 ms | 17,17 ms |
+| Porte, 2 318 m à l’arrivée | 15,53 ms | 14,60 ms |
+
+**Reprises instrumentées des deux franchissements.** Les mesures proviennent d’une copie de travail avec compteurs supplémentaires. Le retour sur le binaire de distribution reste un contrôle distinct. Les fenêtres couvrent chacune environ 70 m dans chaque sens, avec cinq allers-retours. Les deux séries réussissent chacune 24 contrôles. Aucun choc, perte d’appui ou secteur absent au cours de ces 1 399 m.
+
+| Emplacement | Images en marche | Plus haut P95 d’un passage | Plus longue image | Mise en place de cinq appuis | Plus longue attente du mixage |
+|---|---:|---:|---:|---:|---:|
+| Avant la porte, X = 640 m | 13 877 | 17,83 ms | 28,9 ms | 0,885 à 1,068 ms | 2,016 ms |
+| Près du pont, Z = 800 m | 11 197 | 23,29 ms | 31,8 ms | 0,880 à 1,103 ms | 1,859 ms |
+
+Deux passages du code chronométré à la porte dépassent 1,5 ms, avec un maximum de 2,45 ms. Au pont, aucun ne dépasse 1,5 ms, et le traitement d’un son de pas reste sous la milliseconde. L’écart vertical maximal mesuré est de 2,9 mm à la porte et 5,5 mm au pont. Les vingt franchissements ne reproduisent pas les pointes longues. Le coût courant des changements d’appui ne suffit pas à les expliquer.
+
+### Un échantillon de rues chargées
+
+**Sélection avant mesure.** La porte donne sur un espace dégagé. Pour mesurer aussi le coût du bâti dense, prendre dans le registre les 77 tracés de moins de 1 450 m dont tous les points ont une coordonnée Z locale supérieure ou égale à 1 200 m. À un sommet sur cinq, calculer en plan les intersections des disques de rayon 62, 234 et 801 m avec les boîtes de secteurs du [bâti](../../jeu/monde/bati.json). Ces trois distances reprennent les seuils de première apparition en Équilibré. Ignorer pour cette estimation la hauteur de l’œil, l’orientation du regard et la marge de maintien des modèles déjà présents. Pour chaque famille de modèles, la taille du bloc moins les huit octets de chaque groupe, divisée par 64, donne le nombre d’instances. Les trois lectures donnent bien 17 203 instances sur le disque entier.
+
+- `rue-34`, près du district est 7, présente le maximum de poses dans les secteurs proches de cet échantillon, 78 au voisinage le plus dense.
+- `oratoire` rassemble en moyenne 129 groupes dans les 234 m, jusqu’à 138 sur cette voie.
+- `allee-fuseaux`, au jardin, atteint 347 poses au même rayon.
+- `vers-transept` donne un autre type d’approche, de la grande place à la basilique.
+
+Les disques se recouvrent. On ne doit pas additionner ces comptes. Ils servent à choisir les points de mesure. Le jeu effectue ensuite sa propre sélection du détail et le moteur détermine les objets réellement dessinés. Reprendre le protocole de marche en remplaçant le dernier argument par `--traversee=rue-34,oratoire,allee-fuseaux,vers-transept`. Cible P95 de 33,33 ms, examen des pointes au-delà de 60 ms et contrôle de l’appui dans les deux sens.
+
+### Album du plateau sur écran
+
+Le test `--controle --escales --album-plateau`, sur le quatrième export en Équilibré sous Vulkan Forward+, réussit 253 contrôles. Les 82 images de 1 920 × 1 080 sont distinctes et ont été relues. La série en Léger sous Vulkan Mobile, 1 280 × 720, avec `--controle --mesure=1 --seuils --escales --album-plateau --survol=parvis-r,sud-cite,est,direct`, donne 323 contrôles réussis et 82 vues distinctes. Les pas de temps imposés à 15 et 20 images/s et la prise de vues ne servent pas à juger la fluidité.
+
+Le [guide](README.md#six-haltes-à-hauteur-dœil) utilise des prises de la première série. Sur les deux panneaux urbains, le profil Équilibré montre d’abord le rempart à travers les fleurs, puis les feuilles rousses au-dessus des pavés. Sur les vues de forêt, distinguer la lisière du champ, le chemin du verger et les vieux troncs du bois de la tour. Les répétitions de façades sont plus visibles hors des places principales. Douze paires ont aussi fait l’objet d’une comparaison visuelle entre ces profils. En Léger, le détail au sol et les ombres proches sont plus discrets, la porte de la Cité entre plus tôt dans la brume. Le bouquet de la tour, la voûte de feuillage, l’arc du bassin irisé et les couleurs des balcons restent lisibles.
+
+### Contrôle des deux seuils de l’est
+
+L’exécutable du quatrième export donne un premier tour des rues à **380 contrôles sur 380**, dont 94 traversées, 47 relevés et 47 survols. Sur les autres secteurs, deux contrôles sur 1 288 échouent, puis un sur 78 pour le dernier lot de raccords. Les échecs concernent les relevés `est`, `est-raccord` et `chemin-est`. Les marches sur ces mêmes chemins vont à leur terme. Les deux vérifications observent le terrain de façon différente.
+
+- Au portique du levant, six sondages par approche relèvent un écart de 7,05 à 16,05 cm. Deux tracés empruntent cette même arrivée.
+- Au seuil haut, douze sondages du départ vers le col relèvent jusqu’à 4,95 cm.
+- Le contrôle interrogeait seulement la couche 1 du terrain à ces endroits. La dalle de marche appartient à la couche 4, que le marcheur prend en compte. Les rayons passaient au travers de la dalle jusqu’au sol en dessous. Une copie de contrôle compare les deux masques à chaque position. Pour les 24 observations signalées, la surface sur la couche 4 appartient bien à la géologie des ruines et suit la cote prévue. Le même contrôle couvre `fin-est`, `sortie`, `vallon`, `pont-boulevard07` et `rue-13`. Sur ces huit tracés, le plus grand écart à la surface attendue descend à 0,055 mm environ.
+- La [sonde](../../jeu/plateau/verification.gd) retient maintenant les appuis de ces deux paliers en plus des marches de Rēzeru et de Dalhari. Les perrons des maisons restent exclus du sondage des routes. Le seuil de 23 mm, la limite de pente et les appels à la capsule restent inchangés. Refaire le relevé de tout le réseau sur un nouvel export.
+
+### Revoir les tabliers des boulevards
+
+Le premier aller sur `rue-13` réussit les contrôles d’arrivée et d’appui. Il présente cependant un écart de **58,09 mm** sous la surface du pont `Boulevard07`. Des relevés sur chaque pas de physique à 90 Hz, sur le jeu de développement avec les mêmes données, retrouvent le mouvement en (4 193,759, 0,107, 3 697,679). Le rayon vertical reste à 0,04 mm de la cote du modèle dans cette fenêtre. Le corps descend de 59,96 mm et remonte de 58,76 mm aux deux pas consécutifs, en gardant le statut d’appui. Ce défaut peut être manqué en observant une image sur trois.
+
+Le [guide des formes de collision](https://docs.godotengine.org/en/4.5/tutorials/physics/collision_shapes_3d.html) distingue la précision de la surface triangulée et celle du contact. Voir aussi les propriétés [du corps et de son appui](https://docs.godotengine.org/en/4.5/classes/class_characterbody3d.html). Le moteur de la visite est GodotPhysics3D. Conserver la capsule de rayon 31 cm, sa marge de 3 mm et son rappel au sol de 244 mm. Faire varier uniquement les triangles de contact. À section constante, chaque rectangle de 22 m de large sur environ 1,964 m de long avait deux triangles. Le partager en cinq ou onze bandes sur la largeur conserve la pente et les deux extrémités. Sur les 18 m centrés sur le point d’alerte, les deux variantes donnent un déplacement vertical maximal de 5,26 mm, les deux sens et les deux approches confondus.
+
+**Départage sur les dix boulevards.** Dans une copie d’essai, marcher entre les abscisses −53 m et +53 m du tablier en 27 tronçons égaux. Faire l’aller et le retour sur l’axe et aux déports ±1,099, ±4,02, ±6,61 et ±9,46 m. Soit 180 passages par configuration. Interroger les appuis à 90 Hz, indépendamment de la cadence simulée à 30 images/s. Vérifier le rayon, l’appui, la distance à la cote et les variations d’un pas au suivant. Compter les sauts de plus de 12 mm et de 24 mm sur ces pentes régulières. Préférer une variante sans saut au-dessus de 12 mm et sans enfoncement au-delà de 12 mm. À résultats comparables, retenir la solution qui demande le moins de triangles. La mesure porte sur le contact. Les modèles visibles et le jeu de textures restent inchangés.
+
+La comparaison en cours distingue nettement le découpage d’origine de ceux à cinq et onze bandes. Étendre l’essai à **deux puis trois bandes** avec les mêmes neuf lignes et critères pour déterminer le plus petit maillage à retenir. À trois bandes sur 22 m, le rapport de la largeur à la longueur d’un rectangle est proche de celui des Trois Arches, le plus allongé des dix-huit autres tabliers.
+
+Le passage à deux et trois bandes produit encore des variations de plus de 12 mm. Essayer aussi quatre bandes. Vérifier les dix-huit autres tabliers avant d’appliquer la décision, avec neuf tracés de même orientation. Sur chaque tablier étroit, garder 2,6 m jusqu’à chaque extrémité et 0,85 m jusqu’à chaque bord, pour éviter de confondre contact sur le tablier, franchissement et collision latérale. Mesurer aussi les huit écarts et l’axe sur la largeur restante. Toute collision volontaire avec une borne doit être identifiée à part.
+
+**Dernier contrôle, en biais.** Un découpage ajoute des joints parallèles à la chaussée. Pour les traverser aussi de biais, reprendre les mêmes neuf déports et les 27 tronçons en inversant progressivement le déport entre les deux extrémités. L’axe reste droit. Entre les variantes à quatre et cinq bandes, appliquer les mêmes critères aux lignes transversales et aux lignes parallèles.
+
+**Résultats au pas sur les 180 passages parallèles.** Chaque configuration réussit les 364 contrôles ordinaires, qui portent notamment sur l’appui, le chemin parcouru, les retours et la restitution des secteurs. Le compteur ajouté dans la copie d’essai lit le corps et le rayon à chaque pas de simulation durant le trajet. Le tableau donne les maxima sur l’ensemble de la série. La petite différence des nombres de pas vient des points de passage et des reprises d’appui.
+
+| Bandes | Pas relevés | Sauts > 12 mm | Dont > 24 mm | Descente sous la surface | Variation la plus forte |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 517 686 | 556 | 8 | 57,54 mm | 62,33 mm |
+| 2 | 517 677 | 20 | 8 | 57,81 mm | 62,44 mm |
+| 3 | 517 614 | 2 | 0 | 12,04 mm | 16,67 mm |
+| 4 | 517 638 | 0 | 0 | 0,62 mm | 5,97 mm |
+| 5 | 517 734 | 0 | 0 | 0,67 mm | 5,97 mm |
+| 11 | 517 596 | 0 | 0 | 0,61 mm | 5,97 mm |
+
+**Autres tabliers.** Sur les 319 passages lancés, les 324 645 pas relevés donnent un maximum de 10,98 mm, sans perte d’appui. Sept contrôles de passage sur 642 échouent à cause des paniers de pêche qui occupent une partie des deux jetées. Cinq allers interrompus ne déclenchent pas de retour. Les arrêts aux abscisses locales −4,73 m, 12,53 m, 12,54 m et −6,68 m correspondent aux trois groupes de paniers élargis du rayon du marcheur. Deux trajets glissent le long du panier de la petite jetée. Le joueur doit pouvoir les contourner, et les collisions doivent rester en place. En écartant ces obstacles des lignes de marche, soit des déports de 25 cm au maximum sur la petite jetée et 80 cm sur la grande, les 36 passages et les 76 contrôles réussissent. La variation maximale sur 30 510 pas atteint 2,70 mm.
+
+**Contrôle reproductible.** Sur l’export, exécuter la commande suivante pour reprendre les 90 lignes et leurs retours. La variante intégrée observe le corps dans [`_physics_process`](https://docs.godotengine.org/en/4.5/tutorials/physics/ray-casting.html), après la mise à jour des déplacements. Elle ajoute les instants de stabilisation en bout de trajet et les mesures de fidélité au tablier dans `resultat.json`. Garder les mesures de cadence séparées.
+
+```powershell
+.\Horunka.exe --headless --fixed-fps 30 --xr-mode off --audio-driver Dummy -- --controle --boulevards
+```
+
+Le test rejoué avec le contact d’origine signale 48 lignes sur 90 au-delà de 12 mm sur au moins un pas, dont 36 avec un enfoncement au-delà de 12 mm. Sur ces 522 546 pas, le mouvement vertical maximal atteint 62,44 mm. Le rayon et la cote du profil concordent à moins de 0,05 mm.
+
+**Décision.** Les 180 passages en biais donnent 520 770 pas à quatre bandes et 520 746 à cinq. Les deux variantes restent à 5,97 mm de variation maximale, sans perte d’appui. La descente maximale sous la cote atteint respectivement 0,73 mm et 2,52 mm. Retenir **quatre bandes** pour les dix tabliers de 22 m. Au droit de l’alerte sur `rue-13`, le contrôle local sur 18 m donne aussi 5,26 mm avec quatre bandes, dans les deux sens. Les dix-huit autres tabliers gardent un rectangle par section. Aucun changement de profil, de largeur ni de silhouette.
+
+### Écouter les passages du jeu
+
+Trois séries ont été enregistrées en interne sur les sources du jeu de développement du quatrième export. L’atelier de test ajoute [AudioEffectCapture](https://docs.godotengine.org/en/4.5/classes/class_audioeffectcapture.html) à la fin de la chaîne d’effets du [bus principal](https://docs.godotengine.org/en/4.5/tutorials/audio/audio_buses.html). L’effet fournit des paires d’échantillons stéréo en virgule flottante, avant le réglage de sortie. Le bus de jeu est à 56 %, soit −5,04 dB. Le pilote Dummy laisse les haut-parleurs muets. Aucune entrée audio, aucune capture des autres applications. La lecture se fait en continu dans un tampon de trois secondes. Compter les échantillons écartés, mesurer la crête et la moyenne quadratique stéréo, puis écouter des extraits autour des changements de sol et des moulins. Les durées correspondent aux paires reçues à 44 100 Hz. L’horloge du pilote muet peut s’écarter du temps réel.
+
+| Allers et retours | Durée audio | Crête en dBFS | Niveau efficace en dBFS |
+|---|---:|---:|---:|
+| Pont des Joncs | 24,52 s | −8,22 | −27,38 |
+| Châtaigniers, vue du moulin, pont de Tolbana, quai, ferme, jetée de pêche et allée des Aulnes | 396,41 s | −7,54 | −27,85 |
+| Éperon, pont des Hauts, grève orientale et théâtre | 356,84 s | −8,15 | −27,58 |
+
+Les 60 vérifications de trajet réussissent. Aucune des 34 299 904 paires n’a été rejetée par le tampon. Aucun échantillon ne touche la limite numérique. Sur les Joncs, le suivi des pas dénombre 14 appuis sur terre et 93 sur bois. Sur les Châtaigniers, le roulement des pas change au tablier et on entend l’eau sous la traversée. Sur l’éperon, l’ambiance de feuilles monte sous les arbres. Au théâtre, la trajectoire passe à environ 15 m du mécanisme le plus proche. Les relevés distinguent les pas en pierre du mouvement de la roue. Les sources et le mixage sont contrôlés, l’écoute sur le matériel du joueur reste à faire.
+
+## Cinquième export Windows · promenade 0.3.0
+
+Un nouveau relevé des empreintes de `jeu/`, hors cache d’import, isole les changements depuis le [quatrième export](#quatrième-export-windows--promenade-030). Le fichier [ouvrages.gd](../../jeu/plateau/ouvrages.gd) raccourcit les triangles de contact sur les dix boulevards. Le fichier [verification.gd](../../jeu/plateau/verification.gd) observe les dalles dans les ruines, comme le fait le marcheur, et ajoute l’épreuve des boulevards. Garder les mêmes cadrages et les mêmes seuils que pour le quatrième export.
+
+Les empreintes SHA-256 des 612 fichiers du projet concordent avec celles du répertoire utilisé pour l’export de distribution. Tous les essais ci-dessous utilisent la sortie muette et des répertoires de préférences distincts de ceux du joueur. Les mesures de cadence portent sur des marches avec rendu, à vitesse réelle. Les séries à pas fixe servent à contrôler les passages, les distances, les images ou les commandes.
+
+### Reprise des essais sur le projet exporté
+
+Depuis le projet Godot ayant servi à l’export, les commandes de [fabrication](fabrication.md) et les contrôles du [profil Max](../atelier/portees-de-rendu.md) donnent les résultats suivants en simulation à pas fixe.
+
+| Vérification | Résultat |
+|---|---:|
+| Portées, options seules | 144/144 |
+| Portées, balayage et brins, options comprises | 307/307 |
+| Village et vol extérieur | 96/96 |
+| Plafond et sous-face | 156/156 |
+| Disque forestier, vallon et col | 131/131 |
+| Carte, menus et parcours courts en VR simulée | 79/79 pour chaque profil |
+
+Le test des plantations examine 241 poses sur la banque de 426 417 arbres. La simulation des réglages ne charge pas le plateau entier en rendu Max sur le matériel du test.
+
+### Dalles de l’est et ponts de la Cité
+
+Le [contrôle de contact](#revoir-les-tabliers-des-boulevards) avec `--boulevards --releve=est-raccord,est,chemin-est,fin-est,sortie,vallon,pont-boulevard07,rue-13` réussit **463 vérifications sur 463** dans le projet. Sur 53 923 sondages, on mesure un écart maximal de 0,055 mm avec le sol attendu, sans trou, obstacle ni pose inaccessible.
+
+Les 90 lignes et leurs retours donnent **522 498 pas de physique**, sans perte d’appui. Sur les dix tabliers, l’enfoncement maximal mesuré est de 0,62 mm, le mouvement vertical maximal par pas de 5,97 mm et l’écart maximal à la surface de 3,92 mm. Auparavant, le même contrôle signalait 48 lignes sur 90. Les deux sens cumulent 19,08 km, parcourus plusieurs fois sur des voies parallèles.
+
+Sur l’exécutable Windows, `--controle --boulevards` réussit aussi les **455 contrôles**. Les 180 passages reproduisent les 522 498 pas, 5,97 mm de variation maximale et 0,62 mm de descente sans aucune perte d’appui. Ce test n’active ni la carte graphique ni une présentation en temps réel.
+
+### Version remise pour l’essai sur PC
+
+L’exécutable du dossier portable a réussi **203 contrôles sur 203** en 1 920 × 1 080, sous Vulkan Forward+ en Équilibré, avec `--controle --court --plans` et une cadence plafonnée à 30 images/s. Le contrôle vérifie notamment les deux présentations de la carte. Un démarrage ordinaire sans `--controle`, avec un exemple de préférences Équilibré de la version 0.2.0, a atteint le menu, affiché la scène et quitté normalement. Le fichier antérieur reste identique. Ce contrôle emploie une fenêtre de test, une limite de 30 images/s, le pilote audio muet et l’arrêt après 181 images. Aucune préférence du joueur ne sert de fichier d’essai.
+
+- Les [ressources extérieures](../../outils/horunka/ressources.py) concordent sur 91 fichiers. Le contrôle des références d’import et des identifiants a vérifié 283 entrées du projet.
+- L’[outil de livraison](../../outils/horunka/livrer.py) a assemblé l’exécutable et son paquet de données avec `--existant`. Les empreintes des 14 fichiers extraits concordent avec celles du dossier de la distribution. L’ouverture du ZIP par le script et l’extraction sous Windows ont été contrôlées séparément.
+- Les six fichiers de commande extraits ont été copiés dans un répertoire contenant espaces, accents, parenthèses et esperluette. Au lieu de charger le moteur pour cet essai de chemin, un programme de contrôle y a relevé le répertoire initial et chaque argument transmis. Les deux profils de casque, le lancement léger et les trois niveaux de mesure donnent le bon dossier et la commande attendue. Cela vérifie le passage de `--mesure=5` au lancement, sans mesurer le rendu de Max.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Horunka.exe` | 104 458 752 | `b89a96d8d8ad76bbe63f35d7311301b6c44e6208c06da40139980577ad0a8cf2` |
+| `Horunka.pck` | 663 529 104 | `a31953d18cc074d0e35b2334fb9b957b0aa95b580ed1c7001888d888bca9e717` |
+| Archive PC d’essai 0.3.0 | 610 499 144 | `a58048161787ee572b04c01bfd71eec7af8de63aeffab8be44fb78dd0b80d6a3` |
+
+La version de test PC est installée à côté du témoin 0.2.0. Pour l’essai du joueur, les traversées automatiques restantes sont isolées de la partie, sans fenêtre de rendu, avec des préférences séparées et en priorité minimale. La consigne du 28 décembre donne la priorité à l’essai sur écran. Les contrôles VR déjà réalisés sont conservés dans le [bilan d’immersion](immersion.md). Les captures d’arrivée relues sur le quatrième export restent celles du guide. Les changements sur ce cinquième export portent sur le contact des tabliers et la vérification des appuis.
+
+## Redimensionnement de la fenêtre · 0.3.1
+
+L’essai PC de la 0.3.0 a montré un écart entre les dimensions calculées dans les réglages et l’échelle réelle après agrandissement de la fenêtre. La scène restait à 100 % alors que le jeu prévoyait 55 % en Équilibré avec Auto. L’écart change fortement le nombre de pixels calculés par la carte graphique. Les parcours à taille de fenêtre fixe ne testent pas ce changement.
+
+La [notification de redimensionnement](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-size-changed) est réservée au nœud Window. La scène de promenade est un enfant de cette fenêtre. Elle écoute maintenant [le signal de changement de taille](https://docs.godotengine.org/en/stable/classes/class_viewport.html#class-viewport-signal-size-changed) de la fenêtre principale. Elle attend 300 ms après la dernière variation avant de réévaluer la résolution. Un réglage manuel ou un aperçu encore ouvert dans le menu garde sa valeur propre. Les commandes et le texte conservent la résolution de la fenêtre. La vue du casque et les niveaux de détail du décor restent inchangés.
+
+**Contrôle ciblé.** La [procédure](../../jeu/controle.gd) modifie la taille de la fenêtre Godot du test, sans présentation à l’écran et sans toucher aux paramètres du joueur. Sur le projet, les **12 contrôles** passent. Les valeurs sont relevées sur la propriété d’échelle 3D de la vue, en plus de la préférence. Elles ne mesurent pas la fluidité sur la carte graphique.
+
+```powershell
+.\Horunka.exe --headless --max-fps 30 --xr-mode off --audio-driver Dummy -- --controle --fenetre-auto
+```
+
+| État de la fenêtre d’essai | Échelle appliquée | Aperçu dans les réglages |
+|---|---:|---:|
+| 1 280 × 720 au départ | 100 % | — |
+| 2 560 × 1 440 puis 3 840 × 2 160, en rafale | 55 % | — |
+| 2 560 × 1 440, menu ouvert | 80 % | 80 % |
+| 1 920 × 1 080, édition manuelle en cours | 100 % | 75 % |
+| 3 840 × 2 160, échelle manuelle validée | 75 % | — |
+
+L’essai utilise le même plafond de pixels et les mêmes crans que la version précédente. Il complète le contrôle des [deux portées](../atelier/portees-de-rendu.md) en isolant la résolution.
+
+### Distribution Windows 0.3.1
+
+Le binaire livré donne **12 vérifications réussies sur 12** au contrôle de fenêtre. La comparaison des versions 0.3.0 et 0.3.1 porte sur les 612 fichiers du projet, en excluant le cache de l’éditeur. Seuls changent le raccordement du signal de fenêtre, le contrôle dédié, la version de l’application et des lignes vides en fin de fichiers. Les données du monde, les modèles, les textures et les sons sont identiques. La marche et le guide conservent leur code. Les contrôles de parcours ci-dessus gardent le numéro du binaire sur lequel ils ont été effectués.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Horunka.exe` | 104 458 752 | `b6f5ef8465ce15949756ec7ab8645a60aedbdb38d25d319c612f1d4dcc04d736` |
+| `Horunka.pck` | 663 530 288 | `8f55fdd088eaff0170bdf75e3c125da21ed8fc4b8ee00f7c7eee0014d01217d4` |
+| [Archive Windows 0.3.1](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip) | 610 499 920 | [`68d748aad0965e7a201c6f9d755e49badcebcf1800731da8a564a9f5123702e7`](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip.sha256) |
+
+Le programme reprend le nom du premier village pour garder les habitudes de lancement et le dossier des préférences. La version installée à part permet de quitter la première partie à son rythme. Les deux programmes lisent les mêmes préférences de la série 0.3.
+
+Les 14 fichiers extraits du ZIP ont les mêmes empreintes que les originaux. Les six lanceurs sont identiques à ceux éprouvés avec le dossier d’essai, y compris le lanceur Max. Les versions du produit et de l’exécutable Windows sont toutes deux `0.3.1.0`.
+
+Pour vérifier la reprise depuis Git, l’atelier a extrait de l’index 755 fichiers du jeu, de la carte, des sources de données et des outils dans un répertoire vide. Les 612 fichiers du jeu sont présents. Les contrôles retrouvent les deux index de placement à l’octet près, sans écart de contenu sur le reste de la sélection après prise en compte des fins de ligne des fichiers texte. Aucun cache de moteur n’est versionné.

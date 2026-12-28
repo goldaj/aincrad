@@ -1,5 +1,7 @@
 extends Node
 
+const Portees = preload("res://rendu/portees.gd")
+
 ## Exerce les commandes du jeu sans capturer le pointeur ni envoyer d'entrée au bureau.
 var jeu: Node3D
 var dossier := ""
@@ -14,17 +16,35 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 	args = arguments
 	dossier = "user://controle/"+jeu.journal.id+"/"
 	rendu = DisplayServer.get_name()!="headless"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
+	var cible:=ProjectSettings.globalize_path(dossier)
+	var ouverture:=DirAccess.make_dir_recursive_absolute(cible)
+	# Sous Windows, un fichier peut déjà porter ce nom et la création
+	# récursive renvoyer OK. Vérifier le dossier avant les longs parcours.
+	if ouverture==OK and not DirAccess.dir_exists_absolute(cible): ouverture=ERR_CANT_CREATE
+	if ouverture!=OK:
+		_ok(false,"dossier_controle")
+		print("Dossier de contrôle indisponible · ",error_string(ouverture))
+		jeu._fermer(9)
+		return
 	print("CONTROLE ",ProjectSettings.globalize_path(dossier))
 	jeu.commande_test = Vector3.ZERO
+	if "--fenetre-auto" in args:
+		_ok(not rendu and not jeu.vr,"fenetre_sans_ecran")
+		if not rendu and not jeu.vr: await _essai_fenetre()
+		_fin()
+		return
+	if preload("res://plateau/verification.gd").demande(args):
+		var regional:=preload("res://plateau/verification.gd").new()
+		await regional.verifier(self)
+		_fin()
+		return
 	if jeu.mesure_pc>=0:
 		_ok(rendu and not jeu.vr,"mesure_sur_ecran")
 		if rendu and not jeu.vr:
 			jeu._jouer()
 			await _images(32)
 			await _promenade()
-			if not jeu.termine: _rapport_pc()
-		if not jeu.termine: _fin()
+		if not jeu.termine: _fin(rendu and not jeu.vr)
 		return
 	_preferences()
 	await _images(6)
@@ -87,6 +107,9 @@ func _photo(nom: String) -> void:
 		return
 	await _images(3)
 	await RenderingServer.frame_post_draw
+	_instantane(nom)
+
+func _instantane(nom: String) -> void:
 	var im := get_viewport().get_texture().get_image()
 	var code := im.save_png(dossier+nom+".png")
 	_ok(code==OK and im.get_width()>=640,"capture_"+nom)
@@ -100,6 +123,104 @@ func _touche(c: Key) -> void:
 	jeu.commande_forcee = true
 	jeu._input(e)
 	jeu.commande_forcee = false
+
+func _promenades() -> void:
+	var ui:Control=jeu.interface
+	var reseau:Dictionary=jeu.village.plateau.reseau
+	var Guide=preload("res://plateau/guide.gd")
+	var total:=0
+	var valides:=0
+	for k in Guide.CHOIX.size():
+		for j in Guide.CHOIX[k].size():
+			var longueur:=.0
+			for inverse in [false,true]:
+				var chemin:RefCounted=Guide.new()
+				chemin.preparer(reseau,k,j,inverse)
+				var bon:bool=chemin.ecart<.004 and not chemin.arrive()
+				if inverse: bon=bon and absf(chemin.longueur-longueur)<.025
+				longueur=chemin.longueur
+				var points:PackedVector2Array=chemin.points
+				for i in range(1,points.size()):
+					chemin.suivre(points[i])
+					bon=bon and points[i-1].distance_to(points[i])<5.02 and chemin.ecart<.17 and is_finite(chemin.direction)
+				bon=bon and chemin.arrive()
+				chemin.suivre(Vector2(-2097.,-3906.))
+				bon=bon and chemin.ecart>10. and chemin.indication().begins_with("Hors tracé")
+				total+=1
+				if bon: valides+=1
+				else: print("GUIDE ",chemin.depart," ",chemin.but)
+	_ok(valides==total and total==16*Guide.GROUPES.size(),"promenades_dans_les_deux_sens")
+	_touche(KEY_M)
+	_touche(KEY_I)
+	_ok(ui.promenades and ui.pistes.size()==8 and ui.selection_trace.depart=="Horunka","choix_promenades")
+	await _photo("itineraires")
+	_touche(KEY_TAB)
+	_ok(ui.famille==2 and ui.selection_trace.longueur>13100.,"traversee_plateau")
+	await _photo("traversee")
+	ui.inverser()
+	_ok(ui.selection_trace.but=="Horunka" and ui.selection_trace.depart=="Tour","sens_inverse")
+	ui.inverser()
+	ui.serie(3)
+	_ok(ui.pistes.size()==8 and ui.selection_trace.depart=="Anse nord","detours_en_ville")
+	await _photo("detours")
+	ui.serie(4)
+	_ok(ui.pistes.size()==8 and ui.selection_trace.depart=="District est 6","promenades_de_la_cite")
+	await _photo("rues")
+	_touche(KEY_TAB)
+	_ok(ui.famille==5 and ui.pistes.size()==8 and ui.selection_trace.depart=="Corniche","promenades_paysages")
+	_ok(absf(ui.selection_trace.longueur-256.13)<.1,"sente_des_aiguilles")
+	await _photo("paysages")
+	var bornes_valides:=true
+	var onglets:=0
+	var borne:=32.
+	for enfant in ui.panneau.get_children():
+		if enfant is Button and enfant.text in Guide.GROUPES:
+			var rect:Rect2=enfant.get_rect()
+			if rect.position.x<borne+6. or rect.end.x>695.: bornes_valides=false
+			onglets+=1
+			borne=rect.end.x
+	_ok(bornes_valides and onglets==Guide.GROUPES.size(),"titres_des_promenades")
+	var lisible:=true
+	for i in ui.pistes.size():
+		ui.choisir_piste(i)
+		var b:Button=ui.reperes[i]
+		var titre:float=ui.gras.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
+		var texte:float=ui.texte.get_string_size(ui.regard.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
+		if titre+15.>234. or texte>651. or ui.regard.text.is_empty(): lisible=false
+	_ok(lisible,"legendes_des_paysages")
+	ui.choisir_piste(5)
+	var sorbier:RefCounted=ui.selection_trace
+	_ok(sorbier.a_voir(750.).contains("moulin") and sorbier.a_voir(480.).contains("sorbier")
+		and ui.regard.text==sorbier.a_voir(ui.options.horizon),"portee_de_la_vue_du_col")
+	_ok(ui.pistes[2].a_voir(750.).contains("lac") and ui.pistes[2].a_voir(450.).contains("herbes"),
+		"portee_de_la_vue_du_pre")
+	await _photo("sorbier")
+	ui.serie(1)
+	ui.reperes[0].pressed.emit()
+	_ok(ui.lancer.has_focus(),"depart_accessible_manette")
+	ui.lancer.pressed.emit()
+	await _images(9)
+	_ok(not jeu.attente and ui.hud.guide!=null and jeu.joueur.is_on_floor(),"depart_promenade")
+	var regard:float=jeu.joueur.cap
+	_ok(absf(wrapf(regard-ui.hud.guide.direction,-PI,PI))<.055,"orientation_promenade")
+	var origine:Vector3=jeu.joueur.position
+	jeu.commande_test=Vector3.FORWARD
+	for k in Engine.physics_ticks_per_second: await get_tree().physics_frame
+	jeu.commande_test=Vector3.ZERO
+	await _images(9)
+	_ok(ui.hud.guide.avance>2. and jeu.joueur.position.distance_to(origine)>2.,"avance_promenade")
+	await _photo("guide")
+	_touche(KEY_M)
+	var place:Vector3=jeu.joueur.position
+	_ok(ui.promenades and ui.lancer.text.begins_with("Reprendre"),"carte_en_marche")
+	await _photo("plan_en_marche")
+	ui.lancer.pressed.emit()
+	_ok(not jeu.attente and place.distance_to(jeu.joueur.position)<.01,"reprise_sans_deplacement")
+	_touche(KEY_M)
+	jeu._action("arreter")
+	_ok(not jeu.attente and ui.hud.guide==null and place.distance_to(jeu.joueur.position)<.01,"liberte_apres_suivi")
+	jeu._repere(0)
+	await _images(9)
 
 func _preferences() -> void:
 	var p = preload("res://preferences.gd").new(true)
@@ -184,12 +305,95 @@ func _menus() -> void:
 	jeu._modifier("auto_echelle",true)
 	_ok(jeu.edition.donnees.echelle==initiale and jeu.edition.donnees.auto_echelle,"curseur_reinitialise")
 	await _images(1)
-	_touche(KEY_M)
-	_ok(jeu.edition==null and jeu.profil.donnees.echelle==initiale and jeu.profil.donnees.aa==aa and is_equal_approx(get_viewport().scaling_3d_scale,valeur),"plan_valide_reglages")
-	_ok(jeu.interface.carte.arbres.size()==946,"arbres_du_plan")
-	await _photo("plan")
 	_touche(KEY_ESCAPE)
-	jeu._action("jouer")
+	_ok(jeu.edition==null and jeu.profil.donnees.echelle==initiale and jeu.profil.donnees.aa==aa and is_equal_approx(get_viewport().scaling_3d_scale,valeur),"echap_valide_reglages")
+	# Préparer les arguments des deux lancements sans relancer le processus.
+	var depart:Dictionary=jeu.profil.donnees.duplicate()
+	var casque:String=jeu.profil.profil_vr
+	jeu._action("options")
+	jeu._modifier("profil_vr","quest")
+	jeu._modifier("horizon",120)
+	jeu._modifier("echelle",70)
+	jeu._modifier("soir",.5)
+	var secours:PackedStringArray=jeu._preparer_vr(true)
+	_ok("--profil=quest" in secours and "--rendu-vr-par-defaut" in secours and jeu.profil.donnees==depart and jeu.edition==null,"secours_vr_garde_rendu_pc")
+	jeu._action("options")
+	jeu._modifier("profil_vr",casque)
+	jeu._modifier("limite",45)
+	var normal:PackedStringArray=jeu._preparer_vr(false)
+	_ok("--profil="+casque in normal and "--rendu-vr-par-defaut" not in normal and jeu.profil.donnees.limite==45,"lancement_vr_valide_reglages")
+	jeu._action("options")
+	jeu._modifier("limite",depart.limite)
+	jeu._modifier("inverse",not depart.inverse)
+	_touche(KEY_ESCAPE)
+	jeu._action("options")
+	jeu._modifier("inverse",depart.inverse)
+	jeu._modifier("horizon",120)
+	jeu._modifier("detail",10)
+	jeu._modifier("aa",0)
+	_touche(KEY_M)
+	_ok(jeu.edition==null and jeu.profil.donnees==depart and get_viewport().msaa_3d==avant and jeu.village.plateau.horizon==distance,"plan_garde_rendu_pc_et_commandes")
+	var ui:Control=jeu.interface
+	_ok(ui.region==0 and ui.carte.marqueurs.size()==9,"ensemble_plateau")
+	await _photo("plateau")
+	var atlas:Control=ui.carte
+	var pivot:=atlas.size*.5+Vector2(12.,17.)
+	var p:Vector2=atlas.centre+(pivot-atlas.size*.5)*atlas.pas
+	atlas.zoom(.45,pivot)
+	_ok(atlas.localiser(p).distance_to(pivot)<.008,"zoom_ancre")
+	atlas.recentrer()
+	_ok(atlas.localiser(atlas.ici).distance_to(atlas.size*.5)<.2,"recentrer")
+	atlas.cadrer()
+	_touche(KEY_TAB)
+	_ok(ui.region==1 and ui.carte.arbres.size()==946,"arbres_du_plan")
+	await _photo("plan")
+	_ok(jeu.village.plateau.reseau.appuis.size()==jeu.joueur.POINTS.size(),"appui_de_chaque_lieu")
+	var annonces: Dictionary={}
+	for i in range(1,jeu.joueur.REGIONS.size()):
+		if i>1: _touche(KEY_TAB)
+		var groupe:Array=jeu.joueur.REGIONS[i][1]
+		_ok(ui.region==i and ui.reperes.size()==groupe.size() and ui.carte.marqueurs.size()==groupe.size(),"carte_region_"+str(i))
+		for id in groupe:
+			annonces[id]=true
+			_ok(ui.carte._choix(ui.carte.marqueurs[id])==id,"pastille_"+str(id))
+		if "--plans" in args and i>1: await _photo("carte_"+str(i))
+	_ok(annonces.size()==jeu.joueur.POINTS.size(),"ensemble_destinations")
+	var manette:=InputEventJoypadButton.new()
+	manette.button_index=JOY_BUTTON_RIGHT_SHOULDER
+	manette.pressed=true
+	jeu.commande_forcee=true
+	jeu._input(manette)
+	_ok(ui.region==0,"region_manette_suivante")
+	manette.button_index=JOY_BUTTON_LEFT_SHOULDER
+	jeu._input(manette)
+	jeu.commande_forcee=false
+	_ok(ui.region==jeu.joueur.REGIONS.size()-1,"region_manette_precedente")
+	ui.region_plan(7)
+	var vue:Control=ui.carte
+	var clic:=InputEventMouseButton.new()
+	clic.button_index=MOUSE_BUTTON_LEFT
+	clic.pressed=true
+	clic.position=vue.marqueurs[52]
+	vue._gui_input(clic)
+	var glisser:=InputEventMouseMotion.new()
+	glisser.position=clic.position+Vector2(12.,38.)
+	glisser.button_mask=MOUSE_BUTTON_MASK_LEFT
+	vue._gui_input(glisser)
+	clic.pressed=false
+	vue._gui_input(clic)
+	_ok(jeu.attente and vue.centre!=vue.ancre,"glisser_sans_voyager")
+	clic.position=vue.marqueurs[52]
+	clic.pressed=true
+	vue._gui_input(clic)
+	clic.pressed=false
+	vue._gui_input(clic)
+	await _images(6)
+	_ok(not jeu.attente and jeu.joueur.position.distance_to(Vector3(-844.1,61.72,1648.))<.1,"clic_terrasse")
+	_touche(KEY_M)
+	_ok(ui.region==0 and ui.carte.ici.distance_to(Vector2(-844.1,1648.))<.1,"position_depuis_terrasse")
+	_touche(KEY_ESCAPE)
+	if "--plans" in args: await _promenades()
+	jeu._repere(0)
 	await _images(10)
 	_ok(not jeu.attente and jeu.joueur.camera.current,"entree_marche")
 	await _photo("place")
@@ -359,13 +563,14 @@ func _promenade() -> void:
 	jeu.journal.cible=cible
 	await _attendre_secteurs()
 
-func _rapport_pc() -> void:
+func _rapport_pc() -> String:
 	var en_tete:Dictionary=jeu.journal.en_tete
 	var p:Dictionary=jeu.profil.donnees
 	var fenetre:=get_window().size
 	var taille:Vector2i=jeu.profil.dimensions(fenetre)
 	mesures["machine"]=en_tete
 	mesures["profil"]=p.duplicate()
+	mesures["portees"]=Portees.bilan(p)
 	mesures["taille_3d"]=[taille.x,taille.y]
 	_ok(p.qualite==jeu.mesure_pc and not p.vsync and p.limite==0,"profil_mesure")
 	_ok(fenetre==Vector2i(en_tete.fenetre[0],en_tete.fenetre[1]),"taille_constante")
@@ -375,7 +580,8 @@ func _rapport_pc() -> void:
 		"Godot %s   ·   %s   ·   %s"%[en_tete.moteur,en_tete.rendu,en_tete.pilote],
 		"Fenêtre %d × %d   ·   Scène estimée %d × %d   ·   Échelle %d %%   ·   %s"%[
 			fenetre.x,fenetre.y,taille.x,taille.y,p.echelle,jeu.profil.AA[p.aa]],
-		"Horizon %d m   ·   Champ vertical %d°   ·   VSync coupée   ·   Cadence libre"%[p.horizon,p.fov],
+		Portees.resume(p),
+		"Champ vertical %d°   ·   VSync coupée   ·   Cadence libre"%p.fov,
 		"", "Trajet          i/s      P95 ms   P99 ms   GPU P95 ms    Mémoire Mio   Images"
 	])
 	var titres:={"place":"Place","treille":"Glycine","sous_bois":"Sous-bois","racines":"Racines"}
@@ -397,15 +603,7 @@ func _rapport_pc() -> void:
 	lignes.append("P95 et P99 indiquent les temps sous lesquels passent 95 et 99 % des images. À 60 i/s, le budget est de 16,67 ms.")
 	lignes.append("La mémoire vidéo est estimée par Godot à la fin de chaque trajet. Les mesures commencent après stabilisation.")
 	lignes.append("Détail local dans resultat.json. Aucun envoi automatique.")
-	var chemin:=dossier+"promenade.txt"
-	var sortie:=FileAccess.open(chemin,FileAccess.WRITE)
-	if not sortie:
-		_ok(false,"ecriture_rapport")
-		return
-	sortie.store_string("\ufeff"+"\r\n".join(lignes)+"\r\n")
-	sortie.close()
-	if "--ouvrir-rapport" in args:
-		OS.shell_open(ProjectSettings.globalize_path(chemin))
+	return "\ufeff"+"\r\n".join(lignes)+"\r\n"
 
 func _portee_herbe() -> void:
 	# La caméra peut occuper n'importe quel point du mètre carré central.
@@ -487,7 +685,7 @@ func _herbier() -> void:
 	for cas in [
 		["buisson",Vector3(75.2,4.574,78.247),false],
 		["canopée",Vector3(29.383,23.869,180.324),true],
-		["îlot",Vector3(294.952,302.566,-945.454),true],
+		["îlot",Vector3(312.352,74.207,-916.54),true],
 	]:
 		jeu.village.couvert.initialiser(cas[1])
 		f.ajuster(cas[1])
@@ -526,7 +724,7 @@ func _secteurs() -> void:
 	var lieu:Vector3=j.position
 	await _images(3)
 	var b:Dictionary=c.bilan()
-	_ok(b.etage==1 and b.disponibles==jeu.village.donnees.couvert.secteurs and b.actifs*3<b.disponibles,"seul_plateau_actif")
+	_ok(b.etage==1 and b.disponibles==jeu.village.donnees.couvert.secteurs and b.actifs<b.disponibles and jeu.village.plateau.actives.size()<jeu.village.plateau.grille.size(),"seul_plateau_actif")
 	var n_reperes:=0
 	var historique: Array=[]
 	var passages:=0
@@ -579,7 +777,7 @@ func _secteurs() -> void:
 		_ok(duree>0 and c.lectures>lectures and arrivee.actifs>dehors.actifs and arrivee.retour==0,"recharge_%d"%tour)
 		_ok(c.get_child_count()==c.lots and c.entrees-c.sorties==c.actifs.size(),"liberation_lots_%d"%tour)
 		erreurs+=c.erreurs
-	_ok(erreurs==0 and passages>100,"lecture_en_vol")
+	_ok(erreurs==0 and passages>=190 and historique.size()==4,"lecture_en_vol")
 	_ok(manques==0,"presence_sous_camera")
 	var petit:=contexte.duplicate()
 	petit.horizon=120
@@ -592,10 +790,10 @@ func _secteurs() -> void:
 	c.regler(grand)
 	tr=await _attendre_secteurs()
 	var maximum:Dictionary=c.bilan()
-	_ok(tr>0 and maximum.actifs>b.actifs and maximum.actifs<maximum.disponibles,"etendre_horizon")
+	_ok(tr>0 and maximum.actifs>=b.actifs and maximum.actifs<maximum.disponibles and maximum.actifs>=minimum.actifs+55 and maximum.tampons_octets>minimum.tampons_octets,"etendre_horizon")
 	c.regler(contexte)
 	tr=await _attendre_secteurs()
-	_ok(tr>0 and c.actifs.size()<maximum.actifs,"rendre_horizon")
+	_ok(tr>0 and c.actifs.size()<=maximum.actifs and c.actifs.size()<=b.actifs+6,"rendre_horizon")
 	serie.sort()
 	ouvriers.sort()
 	mesures["flux"]={"points":passages,"manques":manques,"cycles":historique,"petit":minimum,
@@ -609,6 +807,10 @@ func _parcours() -> void:
 	for i in j.POINTS.size():
 		j.repartir(i)
 		_ok(j.accessible(j.position),"point_%d"%i)
+	# Les sondes suivantes couvrent les deux côtés du village. Le dernier
+	# raccourci de visite peut désormais se trouver à plusieurs kilomètres.
+	j.repartir(0)
+	await _images(2)
 	# La capsule doit entrer entre les piliers et franchir les marches, même après
 	# une modification de la devanture. Les portes restent closes dans cette visite.
 	for b in jeu.village.donnees.batis:
@@ -655,7 +857,9 @@ func _parcours() -> void:
 			var p := Vector3(x+.274,0.,z+.589)
 			var requete := PhysicsRayQueryParameters3D.create(p+Vector3.UP*18,p+Vector3.DOWN*18,1)
 			var touche := espace.intersect_ray(requete)
-			if touche.is_empty(): erreur = 999.
+			if touche.is_empty():
+				if erreur<999.: mesures["premier_trou_sol"]=j.coordonnees(p)
+				erreur = 999.
 			else: erreur = maxf(erreur,absf(touche.position.y-jeu.village.altitude(p)))
 	# Les quatre raccords avec le relief de l'atlas et les traces du chemin.
 	var grille=jeu.village.terroir
@@ -665,6 +869,7 @@ func _parcours() -> void:
 			for p in [Vector3(i+.378,0.,h),Vector3(h,0.,i-.184)]:
 				var scan:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*35,p+Vector3.DOWN*35,1)
 				var result:=espace.intersect_ray(scan)
+				if result.is_empty() and ecart_joint<999.: mesures["premier_trou_joint"]=j.coordonnees(p)
 				ecart_joint=maxf(ecart_joint,999. if result.is_empty() else absf(result.position.y-jeu.village.altitude(p)))
 	mesures["ecart_joint_m"]=ecart_joint
 	_ok(ecart_joint<=.002,"raccord_terroir")
@@ -723,9 +928,9 @@ func _parcours() -> void:
 	jeu.commande_test = Vector3.BACK
 	await _images(21)
 	jeu.commande_test = Vector3.ZERO
-	_ok(j.position.z>299.9 and j.position.z<=300.01,"limite_marche")
+	_ok(j.position.z>300.1 and j.is_on_floor(),"franchissement_300_m")
 	_touche(KEY_F)
-	j.mobile.global_position = Vector3(444.,28.,14.)
+	j.mobile.global_position = Vector3(-2230.,28.,14.)
 	_touche(KEY_G)
 	await _images(2)
 	_ok(j.libre,"hors_zone_libre")
@@ -785,11 +990,74 @@ func _album() -> void:
 	_touche(KEY_F6)
 	jeu.interface.show()
 
-func _fin() -> void:
-	var rapport := {"total":numero,"echecs":echecs,"mesures":mesures,"rendu":rendu}
-	var f := FileAccess.open(dossier+"resultat.json",FileAccess.WRITE)
-	f.store_string(JSON.stringify(rapport,"\t"))
+func _enregistrer(nom: String, contenu: String) -> bool:
+	var f:=FileAccess.open(dossier+nom,FileAccess.WRITE)
+	if f==null:
+		print("Ouverture impossible · ",nom," · ",error_string(FileAccess.get_open_error()))
+		return false
+	var ok:=f.store_string(contenu)
+	f.flush()
+	var code:=f.get_error()
 	f.close()
+	if not ok or code!=OK:
+		print("Écriture incomplète · ",nom)
+		return false
+	return true
+
+func _essai_fenetre() -> void:
+	# Dans le pilote sans écran, modifier la vraie Window du jeu. Les signaux
+	# et l’échelle de la vue restent observables sans ouvrir de fenêtre PC.
+	var fenetre:=get_window()
+	var taille_initiale:=fenetre.size
+	jeu.profil.qualite(2)
+	jeu.profil.donnees.plein_ecran=false
+	fenetre.size=Vector2i(1280,720)
+	jeu.profil.resolution(fenetre,false)
+	await _images(2)
+	_ok(is_equal_approx(fenetre.scaling_3d_scale,1.),"fenetre_initiale")
+	# Les deux changements doivent donner une seule adaptation, à la dernière taille.
+	fenetre.size=Vector2i(2560,1440)
+	fenetre.size=Vector2i(3840,2160)
+	await _images(2)
+	_ok(jeu.redimensionnement>0,"fenetre_signal")
+	await _attendre_format()
+	_ok(jeu.profil.donnees.echelle==55 and is_equal_approx(fenetre.scaling_3d_scale,.55),"fenetre_4k")
+	jeu._menu("options")
+	fenetre.size=Vector2i(2560,1440)
+	await _attendre_format()
+	_ok(jeu.edition.donnees.echelle==80 and jeu.profil.donnees.echelle==80 and is_equal_approx(fenetre.scaling_3d_scale,.8),"fenetre_apercu")
+	jeu._modifier("echelle",75)
+	fenetre.size=Vector2i(1920,1080)
+	await _attendre_format()
+	_ok(jeu.edition.donnees.echelle==75 and jeu.profil.donnees.echelle==100 and is_equal_approx(fenetre.scaling_3d_scale,1.),"fenetre_distincte")
+	jeu._valider()
+	fenetre.size=Vector2i(3840,2160)
+	await _attendre_format()
+	_ok(not jeu.profil.donnees.auto_echelle and is_equal_approx(fenetre.scaling_3d_scale,.75),"fenetre_manuelle")
+	fenetre.size=taille_initiale
+
+func _attendre_format() -> void:
+	await _images(2)
+	var limite:=Time.get_ticks_msec()+2200
+	while jeu.redimensionnement>0 and Time.get_ticks_msec()<limite:
+		await get_tree().process_frame
+	_ok(jeu.redimensionnement==0,"fenetre_stabilisee")
+
+func _fin(avec_mesure:=false) -> void:
+	var erreurs:Dictionary=jeu.anomalies.bilan()
+	mesures["compilation"]=erreurs
+	if jeu.son!=null: mesures["mixage_en_fin"]=jeu.son.bilan()
+	_ok(erreurs.shaders==0 and erreurs.scripts==0,"compilation_sans_erreur")
+	# Achever les contrôles avant de dénombrer les échecs du rapport PC.
+	var texte:=_rapport_pc() if avec_mesure else ""
+	if avec_mesure and not _enregistrer("promenade.txt",texte):
+		_ok(false,"ecriture_rapport")
+	var rapport := {"total":numero,"echecs":echecs,"mesures":mesures,"rendu":rendu}
+	if not _enregistrer("resultat.json",JSON.stringify(rapport,"\t")):
+		_ok(false,"ecriture_resultat")
+		rapport.total=numero
+	elif avec_mesure and "--ouvrir-rapport" in args and "ecriture_rapport" not in echecs:
+		OS.shell_open(ProjectSettings.globalize_path(dossier+"promenade.txt"))
 	jeu.journal.ecrire("rapport",rapport,true)
 	print("BILAN ",numero," contrôles, ",echecs.size()," écarts.")
 	jeu._fermer(0 if echecs.is_empty() else 9)

@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 import numpy as np
@@ -10,6 +11,7 @@ import numpy as np
 ICI = Path(__file__).resolve().parent
 # Le lancement direct du script ne place pas les modules locaux dans le chemin de recherche.
 sys.path.insert(0, str(ICI))
+from source_blender import enregistrer_source  # noqa: E402
 from vallons import hauteur_campagne  # noqa: E402
 from maillage import (  # noqa: E402
     BLOC,
@@ -64,6 +66,7 @@ from etable import etable  # noqa: E402
 from auberge import galerie  # noqa: E402
 from comptoir import affaires  # noqa: E402
 from instances import enregistrer  # noqa: E402
+from ramures import partager  # noqa: E402
 from vegetation import pepiniere  # noqa: E402
 from balcons import horizons  # noqa: E402
 
@@ -158,12 +161,12 @@ def materiau(index, nom):
     return mat
 
 
-def exporter():
+def exporter(herbier=None):
     """Un matériau animé et un opaque par lot dans le jeu, sans copie des images."""
     opaques = bpy.data.materials.new("Boiseries")
     decoupes = bpy.data.materials.new("Dentelles")
     for objet in bpy.context.scene.objects:
-        if objet.type != "MESH":
+        if objet.type != "MESH" or (herbier and not objet.name.startswith("Modele_Bota")):
             continue
         mesh = objet.data
         alpha = [decoupe(NOMS.index(m.name)) for m in mesh.materials]
@@ -194,13 +197,16 @@ def exporter():
     for objet in bpy.context.scene.objects:
         if objet.type == "MESH":
             groupes.setdefault(lot(objet), []).append(objet)
+    if "herbier" not in groupes:
+        raise ValueError("Aucune collection de plantes dans cette scène")
     for nom, objets in sorted(groupes.items()):
+        if herbier and nom != "herbier":
+            continue
         bpy.ops.object.select_all(action="DESELECT")
         for objet in objets:
             objet.select_set(True)
         bpy.context.view_layer.objects.active = objets[0]
-        bpy.ops.export_scene.gltf(
-            filepath=str(ART / f"{nom}.glb"),
+        options = dict(
             use_selection=True,
             export_format="GLB",
             export_texcoords=True,
@@ -214,6 +220,18 @@ def exporter():
             export_skins=False,
             export_morph=False,
         )
+        if nom == "herbier":
+            destination = herbier or ART / "herbier.glb"
+            with TemporaryDirectory(prefix="ramures-", dir=destination.parent) as temp:
+                initial = Path(temp) / "herbier.glb"
+                nouveau = Path(temp) / "compact.glb"
+                bpy.ops.export_scene.gltf(filepath=str(initial), **options)
+                partager(initial, nouveau)
+                nouveau.replace(destination)
+        else:
+            bpy.ops.export_scene.gltf(filepath=str(ART / f"{nom}.glb"), **options)
+    if herbier:
+        return
     (MONDE / "lanternes.json").write_text(
         json.dumps(LANTERNES, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
     )
@@ -278,10 +296,19 @@ def main():
                 espace.region_3d.view_distance = 88
                 espace.shading.color_type = "VERTEX"
                 espace.overlay.show_floor = False
-    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "Horunka.blend"), compress=True, relative_remap=False)
+    enregistrer_source(SOURCE / "Horunka.blend")
     exporter()
     print("Horunka", len(bpy.context.scene.objects), "objets,", len(COLLISIONS), "collisions")
 
 
 if __name__ == "__main__":
-    main()
+    arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if arguments and arguments[0] == "--herbier":
+        if len(arguments) != 2 or not bpy.data.filepath:
+            raise ValueError("Charger la scène Horunka.blend et fournir --herbier suivi du chemin GLB")
+        cible = Path(arguments[1]).resolve()
+        if cible.suffix.lower() != ".glb" or cible.exists():
+            raise ValueError("Indiquer un nouveau fichier .glb pour l'essai")
+        exporter(cible)
+    else:
+        main()

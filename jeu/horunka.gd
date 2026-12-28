@@ -5,8 +5,10 @@ const Marche = preload("res://marche.gd")
 const Immersion = preload("res://immersion.gd")
 const Menus = preload("res://interface/menus.gd")
 const Preferences = preload("res://preferences.gd")
+const Portees = Preferences.Portees
 const Diagnostic = preload("res://diagnostic.gd")
 const Ambiance = preload("res://ambiance.gd")
+const Anomalies = preload("res://anomalies.gd")
 
 var village := Paysage.new()
 var joueur := Marche.new()
@@ -22,6 +24,7 @@ var xr: XRInterface
 var vr := false
 var stereo_test := false
 var test := false
+var anomalies: Anomalies
 var mesure_pc := -1
 var attente := true
 var demarre := false
@@ -48,6 +51,9 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	var args := OS.get_cmdline_user_args()
 	test = "--controle" in args
+	if test:
+		anomalies=Anomalies.new()
+		OS.add_logger(anomalies)
 	profil = Preferences.new(test)
 	journal.ouvrir(get_viewport(),test)
 	if profil.migre:
@@ -76,7 +82,7 @@ func _ready() -> void:
 		if profil_souhaite == "pc":
 			profil_souhaite = profil.profil_vr
 		if vr:
-			profil.charger(profil_souhaite)
+			profil.charger(profil_souhaite,"--rendu-vr-par-defaut" in args)
 		else:
 			alerte_xr = "Casque indisponible. Vérifie la liaison au PC et le logiciel OpenXR actif, puis relance la VR. La visite sur écran reste accessible."
 			journal.ecrire("xr_indisponible",{"profil":profil_souhaite,"interface":xr!=null,
@@ -84,7 +90,7 @@ func _ready() -> void:
 	if not vr:
 		reprise_graphique = profil.reprendre_rendu()
 		if reprise_graphique:
-			journal.ecrire("reprise_graphique",{"qualite":"equilibre","motif":"sortie_inattendue"},true)
+			journal.ecrire("reprise_graphique",{"qualite":["economie","leger","equilibre"][profil.donnees.qualite],"motif":"sortie_inattendue"},true)
 	if "--defaut" in args:
 		profil.defaut()
 	if "--leger" in args:
@@ -93,7 +99,7 @@ func _ready() -> void:
 		profil.donnees.limite = 45
 		profil.donnees.infos = true
 	if test and not vr:
-		for q in 5:
+		for q in Preferences.NOMS.size():
 			if "--mesure=%d"%q in args:
 				mesure_pc=q
 				profil.qualite(q)
@@ -103,6 +109,8 @@ func _ready() -> void:
 	if "--detail" in args:
 		profil.donnees.infos = true
 		profil.donnees.trace = true
+	if not vr:
+		get_window().size_changed.connect(_taille_modifiee)
 	_proteger_rendu()
 	profil.appliquer(get_viewport(),vr,test)
 	journal.cible = profil.cible() if not test or vr else 30.0
@@ -129,10 +137,10 @@ func _ready() -> void:
 	joueur.installer(village,profil.donnees,vr)
 	add_child(son)
 	son.regler(profil.donnees.son,true)
-	son.installer(village.donnees)
+	son.installer(village.donnees,village.plateau)
 	add_child(presentation)
 	presentation.name = "Entree"
-	presentation.far = 3000.
+	presentation.far = Portees.SANS_LIMITE
 	presentation.fov = 52.
 	presentation.position = Vector3(-14.34,4.474,15.389)
 	presentation.look_at(Vector3(-12.2,5.17,-6.8))
@@ -149,7 +157,7 @@ func _ready() -> void:
 	else:
 		interface.avis = alerte_xr
 		if reprise_graphique:
-			var retour := "Après une fermeture imprévue, le rendu a repris en Équilibré. Tes commandes sont conservées."
+			var retour := "Fermeture imprévue. Reprise en %s avec un rendu allégé. Tes commandes sont conservées."%Preferences.NOMS[profil.donnees.qualite]
 			interface.avis = retour if alerte_xr.is_empty() else "Casque indisponible. "+retour
 		if ("--jouer" in args or lieu_demande>=0) and not cherche_vr and not reprise_graphique:
 			if lieu_demande>=0:
@@ -173,6 +181,7 @@ func _immersion() -> void:
 	add_child(immersion)
 	immersion.fait.connect(journal.ecrire)
 	immersion.regler.connect(_modifier)
+	immersion.rendu_valide.connect(_valider)
 	immersion.quitter.connect(_fermer)
 	immersion.retour_ecran.connect(_retour_vr,CONNECT_ONE_SHOT)
 	interface.cacher()
@@ -201,14 +210,20 @@ func _retour_vr() -> void:
 		OS.set_restart_on_exit(true,args)
 	_fermer()
 
-func _lancer_vr() -> void:
-	if vr or test: return
-	_sauver()
+func _preparer_vr(rendu_par_defaut: bool) -> PackedStringArray:
+	if edition!=null: _valider({},rendu_par_defaut)
+	else: _sauver()
 	var args := PackedStringArray()
 	if OS.has_feature("editor"):
 		args.append_array(PackedStringArray(["--path",ProjectSettings.globalize_path("res://")]))
 	args.append_array(PackedStringArray(["--rendering-method","mobile","--xr-mode","on","--","--vr","--profil="+profil.profil_vr]))
-	journal.ecrire("redemarrage_vr",{"profil":profil.profil_vr},true)
+	if rendu_par_defaut: args.append("--rendu-vr-par-defaut")
+	return args
+
+func _lancer_vr(rendu_par_defaut := false) -> void:
+	if vr or test: return
+	var args:=_preparer_vr(rendu_par_defaut)
+	journal.ecrire("redemarrage_vr",{"profil":profil.profil_vr,"rendu_par_defaut":rendu_par_defaut},true)
 	OS.set_restart_on_exit(true,args)
 	_fermer()
 
@@ -220,14 +235,21 @@ func _menu(page: String) -> void:
 			edition.profil_vr=profil.profil_vr
 			interface.pref=edition
 	elif edition!=null:
-		_valider()
+		_valider({},page=="plan")
 	interface.show()
 	attente = true
 	joueur.velocity = Vector3.ZERO
 	joueur.clic_saut = false
 	joueur.attente_pose = false
 	interface.position_carte = joueur.mobile.global_position if joueur.libre else joueur.position
-	interface.angle_carte = joueur.cap
+	interface.angle_carte = joueur.mobile.rotation.y if joueur.libre else joueur.cap
+	if page=="plan":
+		interface.region=0
+		interface.promenades=interface.hud.guide!=null
+		if interface.promenades:
+			interface.famille=interface.hud.guide.groupe
+			interface.choix=interface.hud.guide.indice
+			interface.retour=interface.hud.guide.inverse
 	interface.pause = demarre
 	interface.hud.mode_libre = joueur.libre
 	if not test:
@@ -262,6 +284,24 @@ func _action(nom: String) -> void:
 			_jouer()
 			joueur.basculer()
 		"plan","options": _menu(nom)
+		"arreter":
+			interface.hud.guide=null
+			_jouer()
+			interface.hud.avis("Fin du suivi    ·    Promenade libre")
+		"suivre":
+			var piste:RefCounted=interface.selection_trace
+			if not piste: return
+			var actif:RefCounted=interface.hud.guide
+			if actif and actif.groupe==piste.groupe and actif.indice==piste.indice and actif.inverse==piste.inverse:
+				_jouer()
+				return
+			var debut:Vector2=piste.points[0]
+			joueur.placer(Vector3(debut.x,.0,debut.y),piste.direction,-.046)
+			interface.hud.guide=piste
+			_jouer()
+			interface.hud.lieu(piste.depart)
+			interface.hud.avis("M   Revoir le tracé ou arrêter le suivi     •     F2   Masquer les indications",5.)
+			journal.ecrire("promenade",{"de":piste.depart,"vers":piste.but,"longueur_m":piste.longueur})
 		"defaut":
 			if edition==null: return
 			edition.defaut()
@@ -279,53 +319,65 @@ func _action(nom: String) -> void:
 			DirAccess.make_dir_recursive_absolute(dossier)
 			OS.shell_open(dossier)
 		"vr": _lancer_vr()
+		"vr_secours": _lancer_vr(true)
 		"quitter": _fermer()
 
 func _repere(index: int) -> void:
+	interface.hud.guide=null
 	joueur.repartir(index)
 	_jouer()
 	dernier_lieu = Marche.POINTS[index][0]
 	interface.hud.lieu(dernier_lieu)
 
-func _sauver() -> void:
-	if test: return
+func _sauver() -> Error:
+	if test: return OK
 	var erreur := profil.sauver()
 	if erreur != OK:
 		journal.ecrire("erreur_preferences",{"erreur":error_string(erreur)})
 		interface.hud.erreur = "Échec de l’enregistrement des préférences"
+	return erreur
 
 func _proteger_rendu() -> void:
 	if vr or test: return
 	var code := profil.marquer_rendu()
 	if code!=OK: journal.ecrire("erreur_suivi",{"code":error_string(code)},true)
 
-func _valider() -> void:
-	if edition==null: return
+func _valider(rendu_vr: Dictionary = {}, conserver_rendu_pc := false) -> void:
+	if edition==null and rendu_vr.is_empty(): return
+	var nouveaux := edition.donnees if edition!=null else rendu_vr
+	# M et le lancement VR de secours gardent le rendu déjà actif sur PC.
+	# Conserver les commandes, le son, le diagnostic et le casque choisi.
+	if edition!=null and conserver_rendu_pc:
+		for cle in Preferences.RENDU+["soir","plein_ecran","vsync","limite"]:
+			nouveaux[cle]=profil.donnees[cle]
 	var scene := false
 	var ecran := false
-	for cle in ["horizon","qualite","ombres","vegetation","soir","vent"]:
-		if profil.donnees[cle]!=edition.donnees[cle]: scene=true
+	for cle in ["horizon","detail","qualite","ombres","vegetation","soir","vent"]:
+		if nouveaux.has(cle) and profil.donnees[cle]!=nouveaux[cle]: scene=true
 	for cle in ["echelle","auto_echelle","qualite","aa","plein_ecran","vsync","limite"]:
-		if profil.donnees[cle]!=edition.donnees[cle]: ecran=true
-	profil.donnees.merge(edition.donnees,true)
-	profil.profil_vr=edition.profil_vr
-	edition=null
-	interface.pref=profil
-	interface.options=profil.donnees
+		if nouveaux.has(cle) and profil.donnees[cle]!=nouveaux[cle]: ecran=true
+	profil.donnees.merge(nouveaux,true)
+	if edition!=null:
+		profil.profil_vr=edition.profil_vr
+		edition=null
+		interface.pref=profil
+		interface.options=profil.donnees
 	if scene or ecran:
 		_proteger_rendu()
 		var taille := interface.taille_prevue()
 		journal.ecrire("application_graphique",{"options":profil.donnees,"sortie":[taille.x,taille.y],
 			"echantillons_estimes":profil.echantillons(taille)},true)
 	if ecran:
-		profil.appliquer(get_viewport(),false,test)
-		journal.cible=30. if test else profil.cible()
-		if attente: Engine.max_fps=30
+		profil.appliquer(get_viewport(),vr,test)
+		if not vr:
+			journal.cible=30. if test else profil.cible()
+			if attente: Engine.max_fps=30
 	if scene: village.regler(profil.donnees)
-	joueur.appliquer(profil.donnees)
-	interface._appliquer_hud()
-	son.regler(profil.donnees.son,not neutre)
-	journal.trace=profil.donnees.trace
+	if not vr:
+		joueur.appliquer(profil.donnees)
+		interface._appliquer_hud()
+		son.regler(profil.donnees.son,not neutre)
+		journal.trace=profil.donnees.trace
 	_sauver()
 
 func _modifier(cle: String, valeur: Variant) -> void:
@@ -347,7 +399,7 @@ func _modifier(cle: String, valeur: Variant) -> void:
 		else:
 			interface.estimer()
 		return
-	if cle in ["horizon","qualite","ombres","vegetation","soir","vent"]:
+	if cle in ["horizon","detail","qualite","ombres","vegetation","soir","vent"]:
 		village.regler(profil.donnees)
 	if cle in ["echelle","auto_echelle","qualite","aa","plein_ecran","vsync","limite"]:
 		profil.appliquer(get_viewport(),vr,test)
@@ -397,8 +449,16 @@ func _input(e: InputEvent) -> void:
 			_modifier("plein_ecran",not interface.options.plein_ecran)
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode==KEY_TAB and attente and interface.page=="plan":
+			interface.onglet_carte(-1 if e.shift_pressed else 1)
+			get_viewport().set_input_as_handled()
+			return
 		if e.keycode==KEY_TAB and attente and interface.page=="options":
 			interface._onglet(interface.onglet+(-1 if e.shift_pressed else 1))
+			get_viewport().set_input_as_handled()
+			return
+		if e.keycode==KEY_I and attente and interface.page=="plan":
+			interface.basculer_plan()
 			get_viewport().set_input_as_handled()
 			return
 		if e.keycode==KEY_M:
@@ -419,6 +479,14 @@ func _input(e: InputEvent) -> void:
 			return
 	if vr: return
 	if e is InputEventJoypadButton and e.pressed:
+		if attente and interface.page=="plan" and e.button_index==JOY_BUTTON_X:
+			interface.basculer_plan()
+			get_viewport().set_input_as_handled()
+			return
+		if attente and interface.page=="plan" and e.button_index in [JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER]:
+			interface.onglet_carte(-1 if e.button_index==JOY_BUTTON_LEFT_SHOULDER else 1)
+			get_viewport().set_input_as_handled()
+			return
 		if e.button_index==JOY_BUTTON_START or (attente and e.button_index==JOY_BUTTON_B):
 			if attente:
 				if demarre or interface.page!="accueil":
@@ -452,10 +520,15 @@ func _notification(quoi: int) -> void:
 		son.regler(interface.options.son,true)
 		Engine.max_fps = 30 if attente else profil.donnees.limite
 		journal.ecrire("premier_plan")
-	if quoi==NOTIFICATION_WM_SIZE_CHANGED:
-		var s := DisplayServer.window_get_size()
-		journal.ecrire("fenetre",{"largeur":s.x,"hauteur":s.y})
-		redimensionnement = Time.get_ticks_msec()+300
+
+# Seule la Window reçoit la notification native de redimensionnement.
+# Son signal couvre aussi l’agrandissement et le passage en plein écran.
+func _taille_modifiee() -> void:
+	if termine or vr or not is_inside_tree(): return
+	var s:=get_window().size
+	if s.x<=0 or s.y<=0: return
+	journal.ecrire("fenetre",{"largeur":s.x,"hauteur":s.y})
+	redimensionnement=Time.get_ticks_msec()+300
 
 func _adapter_resolution() -> void:
 	redimensionnement = 0
@@ -482,10 +555,11 @@ func _physics_process(dt: float) -> void:
 func _lieux() -> void:
 	var p := joueur.mobile.global_position if joueur.libre else joueur.position
 	var mini := 1.0
-	var nom := ""
-	if p.y<24.:
+	var nom:String=village.plateau.tables.nom(p)
+	if nom.is_empty() and p.y>=49.: nom=village.plateau.hauts.nom(p)
+	if nom.is_empty() and p.y-village.altitude(p,true)<24.:
 		for lieu in village.donnees.sites:
-			var r := 13.0
+			var r: float = lieu[4] if lieu.size()>4 else 13.0
 			match str(lieu[0]):
 				"horunka": r = 9.
 				"champs": r = 35.
@@ -513,6 +587,7 @@ func _etat() -> Dictionary:
 		"pieds":joueur.coordonnees(joueur.position),"vitesse":snappedf(vitesse_vue,.01),
 		"distance_m":snappedf(joueur.distance,.01),"sol":joueur.is_on_floor(),
 		"chocs":joueur.nbr_collisions,"horizon":profil.donnees.horizon,
+		"detail":profil.donnees.detail,"portees":Portees.bilan(profil.donnees),
 		"echelle":profil.donnees.echelle,"msaa":profil.donnees.aa,
 		"auto_echelle":profil.donnees.auto_echelle,"filtre":get_viewport().scaling_3d_mode,
 		"soiree":profil.donnees.soir,"lieu":dernier_lieu,"limite":Engine.max_fps,
@@ -520,6 +595,9 @@ func _etat() -> Dictionary:
 		"secteurs":village.couvert.bilan(),"rameaux":village.frondaison.nombre,
 		"rameaux_hors_champ":village.frondaison.hors_champ,
 		"plantes_proches":village.frondaison.semis,"rameaux_us":village.frondaison.dernier_cout_us}
+	if test or journal.trace:
+		etat["plateau"]=village.plateau.bilan()
+		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:
 		etat["xr"] = immersion.etat()
 	else:
@@ -543,6 +621,7 @@ func _process(dt: float) -> void:
 		var v := cam.global_position.distance_to(position_precedente)/maxf(.001,dt)
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
+		son.suivre(position_precedente,dt)
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():
@@ -550,6 +629,7 @@ func _process(dt: float) -> void:
 		if vr and immersion:
 			var info := journal.dernier
 			immersion.etat_stats = "%.1f i/s   ·   P95 %.1f ms   ·   GPU %.2f ms"%[info.fps,info.p95_ms,info.rendu_gpu_ms]
+			immersion.etat_stats += "\nVue %s   ·   Détail %s"%[Portees.libelle(info.horizon),Portees.indications(info)]
 	if vr and immersion:
 		immersion.afficher(dt)
 	else:
@@ -558,13 +638,21 @@ func _process(dt: float) -> void:
 		hud.depuis -= dt
 		hud.mode_libre = joueur.libre
 		hud.angle = joueur.cap
-		hud.distance = Vector2(joueur.position.x,joueur.position.z).length()
+		hud.distance = village.plateau.RAYON-village.plateau.distance_bord(joueur.position)
 		localisation -= dt
 		if not attente and localisation<=0.0:
 			_lieux()
 			localisation = .39
 		delai_hud -= dt
-		if hud.boussole or delai_hud<=0.0:
+		if not attente and hud.guide and not joueur.libre:
+			hud.guide.suivre(Vector2(joueur.position.x,joueur.position.z))
+			if hud.guide.terme(joueur.position,village):
+				var terme:String=hud.guide.but
+				hud.guide=null
+				hud.lieu(terme)
+				hud.avis("Fin du tracé    ·    M   Carte du plateau")
+				journal.ecrire("fin_promenade",{"lieu":terme})
+		if hud.boussole or hud.guide or delai_hud<=0.0:
 			if hud.technique: hud.courbe = journal.serie
 			hud.queue_redraw()
 			delai_hud = .066
@@ -613,11 +701,12 @@ func _conclure_capture(err: int) -> void:
 func _fermer(code := 0) -> void:
 	if termine: return
 	termine = true
-	if profil: _sauver()
+	if profil:
+		var sauvegarde:=_sauver()
+		var fin:=profil.fin_rendu(sauvegarde)
+		if sauvegarde==OK and fin!=OK: journal.ecrire("erreur_suivi",{"code":error_string(fin)})
 	if not test:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var fin := profil.fin_rendu() if profil!=null else OK
-	if fin!=OK: journal.ecrire("erreur_suivi",{"code":error_string(fin)})
 	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
 	son.eteindre()
@@ -637,3 +726,4 @@ func _exit_tree() -> void:
 	termine = true
 	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
+	if anomalies!=null: OS.remove_logger(anomalies)

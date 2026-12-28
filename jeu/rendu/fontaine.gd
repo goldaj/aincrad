@@ -1,9 +1,12 @@
 extends Node3D
+
+const Portees = preload("res://rendu/portees.gd")
 ## Le pied du modèle Blender donne l'origine. Les jets partent des huit ajutages en bronze.
 var nappes:=ShaderMaterial.new()
 var filets:=ShaderMaterial.new()
 var perles:=ShaderMaterial.new()
-var gouttes:=MultiMeshInstance3D.new()
+var gouttes: MultiMeshInstance3D
+var surfaces: Array[Mesh]=[]
 const GRAPPE=56
 const BOUCHES=8
 const AXE=1.673
@@ -22,21 +25,53 @@ func initialiser(profil: Dictionary,bruit: Texture2D) -> void:
 	_verse()
 	_ecume()
 
+func retirer() -> void:
+	for noeud in get_children(): noeud.free()
+	gouttes=null
+
+func restaurer() -> void:
+	# Les deux maillages générés sont des prototypes, comme les GLB.
+	_placer("Bassin et vasque",surfaces[0],nappes)
+	_placer("Ruissellement",surfaces[1],filets)
+	_ecume()
+
+# Les fontaines des autres régions restent actives après le retrait de
+# celle d'Horunka. Les jets partagent les maillages et les matériaux,
+# chaque emplacement possède ses propres nœuds et son nuage de gouttes.
+func replique(o: Dictionary, dir: Vector3) -> Node3D:
+	var eau:=new()
+	eau.surfaces=surfaces
+	eau.nappes=nappes
+	eau.filets=filets
+	eau.perles=perles
+	eau.restaurer()
+	eau.regler(o,dir)
+	return eau
+
 func regler(o: Dictionary, dir: Vector3) -> void:
+	if gouttes==null: return
 	for m in [nappes,filets]:
-		m.set_shader_parameter("qualite",o.qualite)
+		m.set_shader_parameter("qualite",Portees.niveau(o))
 		m.set_shader_parameter("soleil",dir)
 	for m in [nappes,filets,perles]:
 		m.set_shader_parameter("soir",o.soir)
-	gouttes.multimesh.visible_instance_count=BOUCHES*[6,12,23,37,GRAPPE][o.qualite]
+	gouttes.multimesh.visible_instance_count=BOUCHES*[6,12,23,37,GRAPPE][Portees.niveau(o)]
+	for jet in get_children():
+		jet.visibility_range_end=Portees.fin_visible(maxf(39. if jet==gouttes else 184.,Portees.detail(o)+4.))
 
 func _surface(nom: String, st: SurfaceTool, mat: Material) -> void:
+	st.index()
+	var surface:=st.commit()
+	surfaces.append(surface)
+	_placer(nom,surface,mat)
+
+func _placer(nom: String, surface: Mesh, mat: Material) -> void:
 	var mesh:=MeshInstance3D.new()
 	mesh.name=nom
-	st.index()
-	mesh.mesh=st.commit()
+	mesh.mesh=surface
 	mesh.material_override=mat
 	mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mesh.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	mesh.visibility_range_end=184.
 	add_child(mesh)
 
@@ -81,6 +116,7 @@ func _verse() -> void:
 	_surface("Ruissellement",st,filets)
 
 func _ecume() -> void:
+	gouttes=MultiMeshInstance3D.new()
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=190782
 	var goutte:=SphereMesh.new()
@@ -101,6 +137,7 @@ func _ecume() -> void:
 	gouttes.multimesh=lot
 	gouttes.material_override=perles
 	gouttes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gouttes.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	gouttes.visibility_range_end=39.
 	gouttes.custom_aabb=AABB(Vector3(-2.39,.602,-2.39),Vector3(4.78,.537,4.78))
 	add_child(gouttes)

@@ -414,3 +414,46 @@ Résumé des échanges disponibles sur la licence de ce dépôt. Heures individu
 - **Utilisateur** — Optimiser à qualité visuelle égale. Le PC disponible sert aux essais des profils inférieurs. Il ne détermine pas les détails, les plafonds ni les performances visées en Ultra. Les essais de cette qualité se feront sur la machine d’un ami.
 - **Assistant** — Les tests des optimisations de visibilité conservent les mêmes pixels sur six prises fixes et restent dans la variation des témoins sur les autres vues comparées. Le jeu garde la densité d’herbe, les distances, le traitement de l’occlusion ambiante et les paramètres Ultra. Les [mesures des deux PC](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution) peuvent désormais être réalisées avec la même archive, sans outil de développement.
 - **Assistant** — Horunka 0.2.0 est installé dans un dossier distinct et le raccourci Bureau a été actualisé. Le [contrôle Windows](../horunka/essais.md) a passé 169 vérifications. Le profil Équilibré a parcouru les quatre trajets, y compris au premier démarrage dans un répertoire vierge. Un processus Économie est resté ouvert après avoir écrit son bilan, puis six relances se sont terminées normalement. Le casque débranché a permis de vérifier le repli sur écran. Les deux profils ont été examinés en stéréo simulée. La validation physique et la mesure de l’Ultra sur l’autre ordinateur restent ouvertes.
+
+### Extension du premier plateau · 27 décembre 2026
+
+Séance de développement, distincte de la discussion sur les portées. Heures individuelles des échanges non fournies. Résumé des décisions accessibles, sans données personnelles.
+
+- **Utilisateur** — Demande les grandes étapes avant de lancer les travaux.
+- **Assistant** — Propose les cinq phases de la [feuille de route](../atelier/feuille-de-route-001.md), du franchissement au sud aux régions secondaires. Prévoit la conservation du témoin, des livraisons jouables et la comparaison des parcours à pied.
+- **Utilisateur** — Valide les cinq phases. Confie les arbitrages et la poursuite autonome du travail à l’équipe. Relire régulièrement les consignes, prendre en compte leurs évolutions, distinguer les écosystèmes et les essences dans le respect des références. Le responsable de projet valide également chaque livraison après les contrôles des contributeurs.
+- **Assistant** — Répartit les travaux entre relief et parcours, architecture, écosystèmes et réglages. Prépare une vérification d’ensemble et reprend la consigne sur les deux distances.
+- **Utilisateur** — Intégrer le mode Max dans les réglages, avec une priorité mineure.
+- **Assistant** — Maintient le raccord sud en tête. L’option Max avance en parallèle et conserve Ultra comme témoin. [Suivi de la production](../plateau/README.md).
+
+
+### Suivi du premier plateau · 28 décembre 2026
+
+- **Utilisateur** — Demande le pourcentage d’avancement et souhaite que le développement continue en parallèle.
+- **Assistant** — Estime alors la livraison à environ 80 %. À ce stade, le jeu de développement propose 82 destinations, 40 promenades réversibles et le profil Max. Des finitions, la validation de direction et les essais de la distribution finale restent à faire. Les essais sur les casques physiques et la machine puissante restent séparés de cette estimation.
+
+- **Assistant** — Porte ensuite l’estimation de livraison à environ 85 %. La validation porte sur le jeu assemblé puis sur le binaire Windows. Confirme les contrôles de passage sous l’arche, des jetées, des deux profils de casque simulés et des distances du profil Max. La tour, une rue de la Cité et le col font encore l’objet de reprises.
+
+
+- **Assistant** — Estime ensuite la livraison à environ 88 %. Avec les huit trajets courts, le catalogue atteint 48 promenades dans les deux sens. La revue de direction retient les assemblages des façades et l’arbre du col, dégage l’angle du quai de Tolbana et ajoute le détour de la corniche. Le regroupement des plantations et la validation de la distribution restent à faire.
+
+
+- **Assistant** — Situe la livraison à environ 90 % après regroupement du décor, de la végétation et du rendu. Fige les fichiers de jeu pour l’export Windows. Réserve notamment le parcours à vitesse réelle jusqu’à la porte et l’assemblage de l’archive à la vérification sur cette version.
+
+- **Assistant** — Unifie l’enregistrement des scènes Blender du village et du plateau pour conserver les chemins de projet. Rouvre les 22 sources, vérifie les planches intégrées et compare les 64 fichiers GLB réexportés avec les modèles du jeu. Documente la [procédure de contrôle](../plateau/fabrication.md#enregistrement-des-scènes-blender) avant publication.
+
+- **Assistant** — La revue de l’export détecte trois contrôles de hauteur en défaut aux ruines et une secousse d’un pas de physique sur un pont de la Cité. Ajoute les appuis des dalles au sondage de l’est et compare plusieurs découpages des tabliers sur les dix boulevards. Conserve les dimensions du plan et prévoit une nouvelle vérification de la distribution. Les résultats d’écoute interne du jeu restent distincts des essais sur le matériel du joueur.
+
+- **Assistant** — Situe la livraison à environ 93 % après la revue des [dix boulevards](../plateau/essais.md#revoir-les-tabliers-des-boulevards). Retient quatre bandes par section pour la surface de contact. Vérifie les empreintes des fichiers utilisés pour le cinquième export. Relance les marches du plateau et de la Cité sur l’exécutable.
+
+- **Utilisateur** — Souhaite tester la promenade sur PC dès le 28 décembre. Demande de préserver les moyens nécessaires pour finir, de limiter les essais redondants et de donner la priorité au PC. L’essai VR personnel viendra après la validation sur écran.
+- **Assistant** — Priorise le dossier jouable et les vérifications de démarrage et de marche sur écran. Diffère les essais VR supplémentaires.
+- **Utilisateur** — Confirme la mise à disposition immédiate et demande de poursuivre le travail en parallèle de sa partie.
+- **Assistant** — Met à disposition le dossier Windows 0.3.0 et actualise le raccourci Horunka en conservant la 0.2.0. Valide le démarrage avec des préférences antérieures de test et 203 contrôles sur écran. Les parcours en cours continuent sans rendu graphique à priorité minimale. La [procédure de mesure](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) inclut désormais un lanceur pour Max sur le PC plus puissant.
+
+- **Utilisateur** — Demande pourquoi la promenade du premier étage porte encore le nom d’Horunka dans le nom du programme.
+- **Assistant** — Explique l’origine du nom de fichier et son emploi par les lanceurs de la première version. Le village est le lieu de départ de la promenade du plateau.
+
+- **Assistant** — Une mesure pendant l’essai sur écran révèle que l’échelle de résolution effective peut rester à 100 % après agrandissement alors qu’Auto prévoit une réduction. Rectifie une première suggestion de contournement, qui dépendait d’une valeur effectivement modifiée. Branche le signal de taille de la fenêtre et ajoute un [essai de redimensionnement](../plateau/essais.md#redimensionnement-de-la-fenêtre--031) pour la 0.3.1 en cours de montage à côté de la version déjà lancée.
+
+- **Assistant** — Livre localement la 0.3.1 dans son propre dossier. Le programme Windows réussit les douze vérifications d’agrandissement et de réduction avec une échelle automatique ou manuelle. Actualise le raccourci sans interrompre la partie lancée sur la version d’essai.

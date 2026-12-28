@@ -1,4 +1,6 @@
 extends Node3D
+
+const Portees = preload("res://rendu/portees.gd")
 ## L'origine est le pied de l'âtre Blender. Les mouvements restent communs aux deux yeux.
 
 var feu:=MultiMeshInstance3D.new()
@@ -77,10 +79,13 @@ func _grappe(objet: MultiMeshInstance3D,nom: String,type:int,nombre:int,bruit:Te
 	add_child(objet)
 
 func regler(o:Dictionary) -> void:
-	var q:=int(o.qualite)
+	var q:=Portees.niveau(o)
+	var detail:=Portees.detail(o)
 	retour.visible=q>=4 and RenderingServer.get_current_rendering_method()=="forward_plus"
 	retour.light_energy=lerpf(.577,.211,o.soir)
-	lumiere.distance_fade_begin=[8.,12.,16.,22.,37.][q]
+	lumiere.distance_fade_begin=maxf([8.,12.,16.,22.,37.][q],detail)
+	lumiere.distance_fade_shadow=maxf(14.,detail)
+	retour.distance_fade_begin=maxf(22.,detail)
 	lumiere.shadow_enabled=o.ombres>=2
 	lumiere.shadow_opacity=.84
 	base=lerpf(2.09,1.91,o.soir)
@@ -90,7 +95,7 @@ func regler(o:Dictionary) -> void:
 	for i in groupes.size():
 		var g:MultiMeshInstance3D=groupes[i]
 		g.multimesh.visible_instance_count=n[i][q]
-		g.visibility_range_end=[29.,38.,61.,94.,126.][q]*(2.73 if i==2 else 1.)
+		g.visibility_range_end=Portees.fin_visible(maxf([29.,38.,61.,94.,126.][q]*(2.73 if i==2 else 1.),detail+13.))
 		g.visibility_range_end_margin=3.857
 		g.material_override.set_shader_parameter("vent",o.vent)
 		g.material_override.set_shader_parameter("soir",o.soir)

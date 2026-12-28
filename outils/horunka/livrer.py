@@ -47,7 +47,7 @@ def livrer(godot, dossier, archive, existant):
         fichiers.append(cmd)
     # Réutiliser les quatre trajets de la capsule et les mesures intégrées au jeu.
     # Le test ne modifie pas les préférences ni la reprise après interruption.
-    for nom, qualite in (("Equilibre", 2), ("Ultra", 4)):
+    for nom, qualite in (("Equilibre", 2), ("Ultra", 4), ("Max", 5)):
         cmd = dossier / ("Horunka-Mesure-" + nom + ".cmd")
         texte = (
             '@echo off\r\nstart "" /D "%~dp0." "%~dp0Horunka.exe" --rendering-method forward_plus '

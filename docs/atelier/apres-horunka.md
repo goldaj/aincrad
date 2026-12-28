@@ -4,6 +4,8 @@
 
 **27 décembre 2026 · Option 5 retenue à la suite de la discussion.** Consulter la [feuille de route et le point de reprise](feuille-de-route-001.md). Cette note conserve les variantes, les motifs du choix et le protocole à utiliser lors des futurs essais.
 
+**Mise en œuvre du 28 décembre 2026.** [Visiter le plateau](../plateau/README.md) · [Comparer le premier raccord](../plateau/essais.md#premier-raccord) · [Décisions par région](../plateau/revue.md). La discussion qui suit précède la construction.
+
 Le projet vise à **donner une forme à tout le plateau et à faire grandir la promenade depuis Horunka**. Le premier voyage a pour destination la porte nord-ouest de la Cité du Départ. On pourrait la rejoindre avant de devoir dessiner chacune des rues derrière le rempart.
 
 ## Ce que signifie « avoir tout le premier étage »

@@ -1,6 +1,6 @@
 # Horunka 0.2.0 · Vérifier la promenade
 
-[Retour au jeu](README.md) · [Fabrication](fabrication.md) · [Décisions visuelles](rendu.md)
+[Témoin 0.2.0](README.md) · [Mesures du plateau 0.3.1](../plateau/essais.md) · [Fabrication](fabrication.md) · [Décisions visuelles](rendu.md)
 
 ## Ce que couvre cette version
 

@@ -2,13 +2,13 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
-**[Jouer à Horunka sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.2.0-horunka/Horunka-v0.2.0-Windows-x64.zip)** · [Commandes et réglages PC VR](docs/horunka/README.md) · [Essais et limites](docs/horunka/essais.md) · [Sources Blender](sources/horunka/Horunka.blend)
+**[Jouer au premier plateau sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip)** · [Commandes et promenades](docs/plateau/README.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau)
 
-[![La place en jeu, vue à hauteur des yeux](docs/horunka/place.png)](docs/horunka/README.md)
+[![Au seuil du pont suspendu de Tolbana, face aux maisons du bourg](docs/plateau/vues/pont-de-tolbana.png)](docs/plateau/README.md)
 
-Décompressez l’archive, ouvrez `Horunka.exe` et appuyez sur **Entrée**. Explorez la place, le verger et les champs au premier étage japonais. La version 0.2.0 est une promenade solo en extérieur à l’échelle 1:1, indépendante des lecteurs 2D et 3D de l’atlas.
+La **version 0.3.1** relie Horunka, la Cité du Départ, Rata, Medai, Tolbana et la tour. Décompressez l’archive, ouvrez `Horunka.exe` et appuyez sur **Entrée**. Suivez les champs du sud, traversez le bois et cherchez le rempart au-delà des châtaigniers. Pour essayer une autre balade, ouvrez la carte avec **M**, puis les promenades avec **I**. Les **48 trajets** se prennent dans les deux sens. La carte dessert **82 destinations**.
 
-[**Du village au premier plateau · feuille de route**](docs/atelier/feuille-de-route-001.md) — Les cinq phases d’extension, le premier voyage vers la Cité et la méthode pour conserver la qualité d’Horunka en variant les paysages.
+Cette visite solo des extérieurs à l’échelle 1:1 est indépendante des lecteurs de l’atlas. Les [choix et réserves par région](docs/plateau/revue.md), le [profil Max](docs/atelier/portees-de-rendu.md) et la [feuille de route](docs/atelier/feuille-de-route-001.md) accompagnent la version. [Horunka 0.2.0](docs/horunka/README.md) reste disponible pour la comparaison.
 
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 

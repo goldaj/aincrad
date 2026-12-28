@@ -1,0 +1,123 @@
+# Premier plateau · à pied depuis Horunka
+
+[Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
+
+**[Télécharger la promenade 0.3.1 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.1-plateau/Horunka-v0.3.1-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.1-plateau)
+
+[![Au seuil du pont suspendu de Tolbana, face aux maisons du bourg](vues/pont-de-tolbana.png)](vues/pont-de-tolbana.png)
+
+## Première sortie
+
+Le nom du programme vient du village de départ. Le même exécutable permet d’explorer le plateau entier. Décompressez l’archive Windows x64 dans un nouveau dossier. Gardez `Horunka.exe` à côté de `Horunka.pck`. Lancez l’exécutable et appuyez sur **Entrée**. Traversez la place, puis les champs du sud. Après le bois, le pont des châtaigniers marque le passage vers la prairie. En suivant la route, vous arriverez devant la porte nord-ouest de la Cité du Départ.
+
+Pour afficher le chemin dès la place, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Routes → Horunka → Porte N.-O.**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
+
+### Choisir sa balade
+
+Les 48 promenades se prennent dans les deux sens. Les distances suivent les chemins sur le plan. Les durées ci-dessous sont des estimations pour une marche continue à 3,32 m/s, hors pauses et dénivelé.
+
+| Envie | Où chercher | Trajet | Au pas |
+|---|---|---|---:|
+| Regarder les arbres s’ouvrir sur une clairière | Découvertes | Dernier bois → Clairière · 60 m | 18 s |
+| Traverser le pont suspendu et gagner la ferme | Découvertes | Tolbana → Ferme · 235 m | 1 min 11 |
+| Descendre entre les murs de pierre jusqu’au vide | Découvertes | Portail → Bord du vide · 141 m | 43 s |
+| Lire la façade depuis la grande place | Cité | Place → Basilique · 433 m | 2 min 11 |
+| Suivre le bord de l’eau jusqu’au bois du ponton | Détours | Prairie → Jetée du lac · 979 m | 4 min 55 |
+| Remonter les racines au nord du verger | Routes | Horunka → Grotte · 1,63 km | 8 min 12 |
+| Sortir d’Horunka vers la Cité | Routes | Horunka → Porte N.-O. · 2,52 km | 12 min 38 |
+| Passer par la plaine, les marais et le col | Routes | Porte nord → Tolbana · 5,02 km | 25 min 13 |
+| Traverser le plateau par les chemins ouverts | Traversées | Horunka → Tour · 13,11 km | 1 h 06 |
+
+### Huit promenades de moins de trois minutes
+
+Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur et redescendre dans le bois, sélectionnez **Corniche → Aiguilles** puis **Inverser le sens**.
+
+| Parcours | Distance | Au pas | Où regarder |
+|---|---:|---:|---|
+| Corniche → Aiguilles | 256 m | 1 min 17 | Suivez les éclats de schiste sous les arbres jusqu’à l’ouverture sur la plaine. |
+| Bois → Prairie | 235 m | 1 min 11 | Sur le pont des châtaigniers, retournez-vous vers la lisière. |
+| Herbages → Couchant | 130 m | 39 s | Essayez **F6** à l’arrivée pour voir le reflet du soir sur le lac. |
+| Joncs → Brumes | 330 m | 1 min 39 | Comparez les épis cuivrés au premier pont et les épis clairs au second. |
+| Défilé → Haut de Rata | 455 m | 2 min 17 | Suivez les changements de hauteur des parois de part et d’autre de la voie. |
+| Carrefour → Sorbier du col | 78 m | 24 s | Après les baies orange, regardez vers le nord. Avec une visibilité de 750 m ou plus, les ailes du moulin apparaissent entre les lisières à près de 700 m. |
+| Falaise → Pont des Hauts | 57 m | 17 s | Arrêtez-vous au milieu du tablier pour regarder les croisillons de la charpente. |
+| Belvédère → Chute des lacs | 194 m | 58 s | Longez la grève jusqu’aux bancs de pierre claire sous la chute. |
+
+### Changer de point de vue
+
+**M → Destinations** donne accès à 82 lieux sur 11 onglets. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif.
+
+- **Cascades.** Choisissez **Bassin irisé** pour voir la chute des Sources d’en bas, puis **Jardin des Sources** pour remonter le courant au-dessus du vide. À l’est, la **Chute des lacs** traverse des bancs clairs. Cherchez le pin en surplomb de la **Chute du ravin**.
+- **Balcons.** Depuis la **Flèche des érables**, suivez la sente jusqu’à la balustrade. En vol, descendez le long de la pointe rocheuse et cherchez un terrain libre sous l’îlot. **G** y pose le marcheur. **F** termine le vol à l’endroit où vous l’aviez commencé.
+- **Quartiers.** Depuis la **Voûte aux fruits**, gagnez les passages entre les façades. Au **Magasin d’occasion**, contournez la boutique pour retrouver le terrain vague du district est 5.
+- **Ouest.** Au **Pré du couchant**, appuyez sur **F6** pour passer à la lumière du soir. Face au lac, cherchez le soleil à droite. À gauche, la porte de la Cité se trouve à environ 1,44 km. Pour la voir au loin, essayez une visibilité de 2 km avec le plein détail **Selon le profil**.
+- **Haltes.** L’**Amphithéâtre**, le **Bassin de l’anse** et la **Placette au banc** font partie des petits détours. Au **Parvis du rebord**, remontez vers le pont pour regarder l’arche de Rēzeru depuis la rive.
+
+### Six haltes à hauteur d’œil
+
+Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points de vue. Les images du guide proviennent de l’exécutable 0.3.0 en Équilibré à 1 920 × 1 080, avec le champ de vision de 68° et les portées du profil. Un clic ouvre la capture entière.
+
+| Dans les bois et les prés | Au fil de l’eau et des rues |
+|---|---|
+| [![Sous les vieux arbres moussus du bois de la tour](vues/bois-de-la-tour.png)](vues/bois-de-la-tour.png) | [![Les massettes et la passerelle du marais de Rata](vues/marais-de-rata.png)](vues/marais-de-rata.png) |
+| **Bois de la tour** · Suivez le chemin dans l’ombre des troncs jusqu’à la clairière. | **Marais de Rata** · Prenez le pont de bois entre les joncs pour longer les deux mares. |
+| [![Le rempart et ses tours à la sortie de la prairie](vues/porte-nord-ouest.png)](vues/porte-nord-ouest.png) | [![L’allée de feuillages roux au milieu des maisons de la Cité](vues/voute-aux-fruits.png)](vues/voute-aux-fruits.png) |
+| **Porte nord-ouest** · Passez sous le rempart et retournez-vous pour retrouver la prairie. | **Voûte aux fruits** · Regardez les ombres des branches sur les pavés de la Cité. |
+| [![La tour aux garnitures rouges derrière les érables du balcon](vues/fleche-des-erables.png)](vues/fleche-des-erables.png) | [![L’arc-en-ciel dans les embruns sous le jardin suspendu](vues/bassin-irise.png)](vues/bassin-irise.png) |
+| **Flèche des érables** · Montez la pente en restant à droite de la tour. | **Bassin irisé** · Suivez du regard la chute jusqu’au bord du jardin suspendu. |
+
+## Commandes sur écran
+
+| Action | Commande |
+|---|---|
+| Marcher et regarder | **ZQSD** ou **WASD** et la souris |
+| Courir, sauter | **Maj**, **Espace** |
+| Ouvrir ou fermer la carte | **M** |
+| Passer de Destinations à Promenades | **I** dans la carte |
+| Changer d’onglet | **Tab** ou **Maj + Tab** |
+| Zoomer, déplacer et recadrer le plan régional | Molette, glisser, clic droit |
+| Passer en caméra libre, revenir au point de marche | **F** |
+| Monter, descendre, accélérer et régler la vitesse en vol | **Espace**, **Ctrl**, **Maj**, molette |
+| Reprendre la marche sous la caméra | **G**, sur un sol accessible |
+| Revenir sur la place d’Horunka | **R** |
+| Changer l’éclairage fixe | **F6** |
+| Masquer l’interface, afficher les mesures | **F2**, **F3** |
+| Enregistrer une image et la pose de la caméra | **F9** |
+| Pause et réglages, plein écran | **Échap**, **Alt + Entrée** |
+
+Sur manette, ouvrez la carte avec **Back**, alternez les deux listes avec **X**, changez d’onglet avec les boutons d’épaule et validez avec **A**. Pour le Rift CV1 et le Quest 1 reliés au PC, consultez le [guide des commandes OpenXR](immersion.md).
+
+## Choisir une portée
+
+Commencez en **Équilibré**. Dans **Réglages → Affichage**, choisissez d’abord le préréglage. La **distance de visibilité** règle la limite du paysage. La **distance de plein détail** règle jusqu’où garder les modèles les plus détaillés. Pour lire un repère lointain, augmentez d’abord la visibilité seule. Validez avec **Appliquer et revenir** ou **Échap**. Ouvrir la carte pendant la prévisualisation abandonne les changements graphiques en attente.
+
+Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibré. [Depuis la 0.3.1](essais.md#redimensionnement-de-la-fenêtre--031), la résolution 3D s’ajuste après un changement de taille de la fenêtre. La carte et les menus gardent la finesse de l’écran. Le réglage manuel de la résolution prend la main si vous déplacez son curseur.
+
+**Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Horunka-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Horunka-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
+
+Le jeu lit les réglages disponibles de la 0.2.0 et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
+
+## Ce qui vient des œuvres
+
+Ce projet indépendant de fans propose **une implantation** du premier plateau du SAO d’origine. Les romans de la série principale priment sur Progressive. La Cité occupe au sud environ un cinquième du disque, lecture provisoire de SAO 1 en traduction. La phrase japonaise reste à contrôler. Les [repères et leurs sources](../cartes/001-v2/donnees/README.md) distinguent les motifs officiels, les contributions de lecteurs et les propositions du projet. Les formes exactes, la disposition d’une façade ou le choix d’une essence peuvent être des interprétations même quand le lieu est attesté. La promenade et la carte ne constituent pas des sources sur l’œuvre.
+
+Le plateau est une promenade solo à l’échelle humaine. Les intérieurs, le souterrain sous Dalhari et la traversée des ruines restent fermés. Les seuils hauts et bas se rejoignent séparément par les voies extérieures. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
+
+### Atelier
+
+[Relief, eau et accès](terrain.md) · [Architecture](bati.md) · [Végétation](flore.md) · [Sources Blender](../../sources/plateau) · [Procédure de fabrication](fabrication.md) · [Résultats et réserves](essais.md)
+
+[Feuille de route](../atelier/feuille-de-route-001.md) · [Périmètre et décisions](../journal/README.md#extension-du-premier-plateau--27-décembre-2026) · [Horunka 0.2.0](../horunka/essais.md)
+
+## Organisation
+
+**Horunka 0.2.0** reste la version témoin. La production de la 0.3.0 suit les [cinq phases](../atelier/feuille-de-route-001.md#les-cinq-phases) et les dix priorités validées au départ. Après les contrôles du bâti, de la végétation et du rendu, la [revue de direction](revue.md) reprend les propositions sur le jeu assemblé, distingue les accès vérifiés des parties plus lointaines et consigne les réserves. Les retours du joueur et les mesures sur le matériel prévu pour les hautes qualités restent distincts.
+
+## Protocole avant le premier essai · 27 décembre 2026
+
+**Question.** Peut-on quitter le village, traverser la lisière et revenir avec le même sol sous les pieds, y compris avec le relief général visible ?
+
+- Témoin de jeu [0.2.0](https://github.com/goldaj/aincrad/releases/tag/v0.2.0-horunka), sources `54bb901`, ZIP SHA-256 `cd6e7b7e3579602c7a30d5c8b6282a72372a70e48f019bb432ef845274bff1d6`. Carte 001 V2. Poste Windows, GTX 1070, pilote 32.0.15.6094, Godot 4.8 Vulkan Forward+, 1 920 × 1 080, Équilibré, champ 68°, horizon 750 m, plein détail du profil. Bureau de test isolé à priorité basse et sans son. Signaler la charge concurrente. Essai fonctionnel à 30 images/s et mesures distinctes sans plafond.
+- Conserver les quatre marches locales et les deux survols. Franchir la limite sur le tronçon ouest en sens inverse, dépasser le rayon de 335 m et atteindre le point distant de 409,68 m sur le tracé. Vérifier détour, demi-tour, vol et retour au sol. Refaire le trajet avec et sans l’horizon étendu, au moins deux fois dans chaque configuration, en alternance.
+- Échec de passage si un secteur requis manque, une chute, une collision parasite, une fissure ou un doublon survient. Vérifier les sorties et les objets conservés au retour. Pour les mesures à chaud du pas, cible P95 de 33,33 ms, rechercher toute dérive de plus de 20 % à charge équivalente et les pointes au raccord au-delà de 60 ms hors démarrage. Cibles de travail de 3 Gio résidents, 4 Gio de mémoire vidéo comptée par le moteur, moins de 100 Mio de hausse résiduelle par retour stabilisé. Distinguer une cible manquée d’une mesure indisponible.
+- Comparer les contacts à 1,67 m, le profil des feuilles, les ombres, la lisibilité des chemins et des points de repère au retour. Les journaux, réglages et prises personnelles restent locaux. L’Ultra, Max et les casques doivent être éprouvés sur les matériels prévus.

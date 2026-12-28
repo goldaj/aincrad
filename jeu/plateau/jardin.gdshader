@@ -1,0 +1,143 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+#include "res://rendu/matiere.gdshaderinc"
+#include "res://rendu/air.gdshaderinc"
+#include "res://plateau/plan_jardin.gdshaderinc"
+
+uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
+uniform vec2 rayons=vec2(98.,84.);
+uniform float plein_detail=0.;
+uniform int jardin=0;
+varying vec3 monde;
+varying vec2 p;
+
+void vertex() {
+	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+	p=VERTEX.xz;
+}
+
+float filet(float d,float largeur,float pixel) {
+	return 1.-smoothstep(max(.0,largeur-pixel),largeur+pixel,abs(d));
+}
+
+// Trois calepinages. Les contours sont métriques, les petits joints
+// s'amortissent dès que leur largeur devient inférieure à celle du pixel.
+vec3 mosaique(vec3 sol,vec2 lieu,int id,float pixel,float usure) {
+	vec2 q=lieu+vec2(.0,id==0?4.25:.0);
+	float r=length(q);
+	if (r>9.87 || pixel>.46) return sol;
+	float a=atan(q.y,q.x+.0001);
+	float R=id==1?8.47:7.08;
+	float anneau=r-R;
+	float or_fin=max(filet(anneau-.22,.039,pixel),filet(anneau+.27,.047,pixel));
+	float bande=filet(anneau,.228,pixel);
+	float email=.0;
+	float clair=.0;
+	float bronze=.0;
+	vec3 ton=vec3(.043,.203,.196);
+	vec3 fil=vec3(.694,.372,.088);
+	vec3 lait=vec3(.557,.534,.417);
+	if (id==0) {
+		// Les douze axes de la corolle répondent aux colonnes du kiosque.
+		float angle=mod(a+.2617994,.5235988)-.2617994;
+		vec2 t=vec2(r*cos(angle),r*sin(angle));
+		float contour=length((t-vec2(3.783,.0))/vec2(2.637,.713))-.96;
+		float petale=abs(t.y)-.177+.053*(t.x-3.89)*(t.x-3.89);
+		float bord=filet(contour,.057,pixel);
+		email=1.-smoothstep(-pixel,pixel,contour);
+		clair=(1.-smoothstep(-pixel,pixel,petale))*email;
+		bronze=max(filet(t.y,.038,pixel)*email,bord);
+		bronze=max(bronze,filet(r-1.11,.116,pixel));
+		email=max(email,1.-smoothstep(.93,1.06,r));
+		clair=max(clair,1.-smoothstep(.49,.55,r));
+	} else if (id==1) {
+		// Pointes longues des quatre directions, pointes courtes des diagonales.
+		float angle=mod(a+.3926991,.7853982)-.3926991;
+		float bras=step(.0,cos(4.*a));
+		float rayon=6.831+bras*1.231;
+		float bord=abs(r*sin(angle))-.385*(rayon-r*cos(angle));
+		email=(1.-smoothstep(-pixel,pixel,bord))*smoothstep(5.31,5.46,r);
+		bronze=filet(bord,.048,pixel)*smoothstep(5.314,5.428,r);
+		clair=email*step(.0,angle)*.873;
+		bronze=max(bronze,filet(r-5.31,.127,pixel));
+		float graduation=abs(sin(a*36.))*r/36.;
+		or_fin=max(or_fin,filet(graduation,.029,pixel)*bande);
+		ton=vec3(.051,.102,.164);
+		fil=vec3(.811,.468,.096);
+	} else {
+		// Un rameau de terre cuite porte deux rangs de feuilles en fuseau.
+		float axe=4.98+.731*sin(4.*a);
+		float ecart=r-axe;
+		bronze=filet(ecart,.078,pixel);
+		float t=mod(28.*a+step(.0,ecart)*PI,TAU)-PI;
+		float feuille=length(vec2((t-.771*abs(ecart))*.48,(abs(ecart)-.639)*1.89))-.91;
+		email=1.-smoothstep(-pixel,pixel,feuille);
+		clair=filet(feuille,.057,pixel);
+		bande=max(bande,filet(r-2.46,.079,pixel));
+		bronze=max(bronze,filet(r-1.39-.357*cos(8.*a),.069,pixel));
+		ton=vec3(.19,.254,.073);
+		fil=vec3(.338,.095,.044);
+	}
+	vec3 resultat=mix(sol,ton,max(bande,email));
+	resultat=mix(resultat,lait,clair);
+	resultat=mix(resultat,fil,max(bronze,or_fin));
+	float tesson=abs(fract(8.76*r)-.5);
+	float joint=filet(tesson-.5,.041,pixel*7.61);
+	float masque=max(max(bande,email),max(bronze,or_fin));
+	resultat*=1.+(.136*(usure-.5)-.243*joint)*masque;
+	return mix(sol,resultat,.942*(1.-smoothstep(.083,.46,pixel)));
+}
+
+void fragment() {
+	vec2 polaire=p/rayons;
+	float rho=length(polaire);
+	float d=length(monde-CAMERA_POSITION_WORLD);
+	float large=1.-smoothstep(8.,28.,max(.0,d-plein_detail));
+	vec2 st=monde.xz*.617;
+	vec2 dx=dFdx(st),dy=dFdy(st);
+	float nuage=texture(bruit,monde.xz*.127).r;
+	float tache=texture(bruit,monde.xz*.038).r;
+	float distance_voie=allees_jardin(p,rayons,jardin);
+	float pave=1.-smoothstep(-.08,.114,distance_voie+.237*(nuage-.5));
+	float seuil=smoothstep(.04,.139,distance_voie)*(1.-smoothstep(.259,.315,distance_voie));
+	float ornement=smoothstep(.334,.38,distance_voie)*(1.-smoothstep(.403,.431,distance_voie));
+	float index=pave>.5?9.:12.;
+	if (qualite>1 && large>.0) {
+		vec3 visee=normalize(CAMERA_POSITION_WORLD-monde);
+		st=creuser(index,st,dx,dy,visee.xz,.024*large);
+	}
+	Surface revetement=scan(index,st,dx,dy);
+	vec2 ortho=vec2(.81*st.x-.58*st.y,.58*st.x+.81*st.y)*.621;
+	vec2 ddx=dFdx(ortho),ddy=dFdy(ortho);
+	float dessin=texture(bruit,monde.xz*.32+nuage*.059).r;
+	if (pave<.99 && d<81.+plein_detail) {
+		Surface biais_sol=scan(12.,ortho,ddx,ddy);
+		biais_sol.pente=mat2(vec2(.81,-.58),vec2(.58,.81))*biais_sol.pente;
+		revetement=transition(revetement,biais_sol,smoothstep(.33,.63,dessin*.43+nuage*.57)*(1.-pave));
+	}
+	float ombre=1.-.327*(1.-smoothstep(.51,1.56,abs(distance_voie)));
+	float frais=smoothstep(.221,.791,tache*.536+nuage*.384+dessin*.178);
+	vec3 pelouse=mix(vec3(.073,.135,.021),vec3(.036,.16,.056),frais)*ombre;
+	pelouse*=.67+.366*dessin+.273*tache+.191*nuage;
+	if (jardin==1) pelouse*=vec3(.824,.932,1.41);
+	if (jardin==2) pelouse*=vec3(1.47,.939,.804);
+	vec3 dalle=jardin==0 ? vec3(.385,.342,.266) : jardin==1 ? vec3(.354,.321,.282) : vec3(.422,.308,.181);
+	vec3 pierre=dalle*(.716+.429*tache+.211*nuage);
+	float pixel=clamp(.721*(length(dx)+length(dy)),.004,.62);
+	vec3 fond=mix(pelouse,pierre,pave);
+	vec3 couleur_bord=jardin==2?vec3(.25,.099,.063):vec3(.086,.184,.174);
+	fond=mix(fond,couleur_bord,.925*seuil);
+	fond=mix(fond,vec3(.697,.439,.132),ornement);
+	fond=mosaique(fond,p,jardin,pixel,dessin);
+	// Cordons de pierre aux terrasses et bord incliné du canal.
+	float talus=1.-smoothstep(.012,.036,abs(rho-.974));
+	float gorge=jardin==0 ? (1.-smoothstep(.0,.86,abs(abs(p.x)-2.68)))*smoothstep(32.,34.,p.y) : 0.;
+	fond*=1.-.251*talus-.375*gorge;
+	vec3 grain=revetement.albedo;
+	ALBEDO=fond*mix(vec3(1.),.589+1.79*grain,.49+.41*large);
+	ROUGHNESS=mix(.935,.617,pave);
+	SPECULAR=.139+.182*pave;
+	AO=.549+.451*revetement.cavite;
+	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(revetement.pente.x,0.,-revetement.pente.y)*(.24+.63*large));
+	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+}

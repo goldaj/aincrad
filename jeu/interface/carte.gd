@@ -1,5 +1,8 @@
 extends Control
 
+signal arrivee(indice: int)
+signal survol(indice: int)
+
 const Marche = preload("res://marche.gd")
 const FACTEUR = 1.568
 const OR = Color("ffe9ab")
@@ -12,6 +15,10 @@ var origine := Vector2.ZERO
 var position_joueur := Vector2.ZERO
 var orientation := 0.0
 var police: Font
+var marqueurs:Dictionary={}
+var selection:=-1
+var prise:=-1
+var pointeur:=-1
 
 func initialiser(lieu: Node3D, p: Vector3, cap: float, f: Font) -> void:
 	clip_contents = true
@@ -31,7 +38,36 @@ func initialiser(lieu: Node3D, p: Vector3, cap: float, f: Font) -> void:
 	m.shader = preload("res://interface/plan.gdshader")
 	sol.material = m
 	add_child(sol)
+	var decalages:=[Vector2(32,18),Vector2(-39,-1),Vector2(22,-40),Vector2(-34,-22),
+		Vector2(-44,-22),Vector2(30,-16),Vector2(27,26),Vector2(26,-28),Vector2(-31,-22)]
+	for j in decalages.size():
+		var a:Array=Marche.POINTS[j]
+		marqueurs[j]=_local(a[1],a[2])+decalages[j]
+	mouse_exited.connect(func(): survol.emit(-1); pointeur=-1; prise=-1)
 	queue_redraw()
+
+func accentuer(id: int) -> void:
+	selection=id
+	queue_redraw()
+
+func _choix(p: Vector2) -> int:
+	for id in marqueurs:
+		if p.distance_to(marqueurs[id])<16.: return id
+	return -1
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
+		var id:=_choix(e.position)
+		if e.pressed: prise=id
+		elif id!=-1 and id==prise: arrivee.emit(id)
+		if not e.pressed: prise=-1
+		accept_event()
+	if e is InputEventMouseMotion:
+		var id:=_choix(e.position)
+		if id!=pointeur:
+			pointeur=id
+			survol.emit(id)
+		mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if id!=-1 else Control.CURSOR_ARROW
 
 func _local(x: float, z: float) -> Vector2:
 	return origine + Vector2(x,z)*FACTEUR
@@ -57,16 +93,15 @@ func _draw() -> void:
 	draw_circle(_local(profil.eau[0],profil.eau[1]),profil.eau[2]*FACTEUR,Color("3fafb4"),true,-1.,true)
 	for s in [-1,1]:
 		draw_circle(_local(-19+4.5*s,-55),3.12,Color("794235"),true,-1.,true)
-	var decalages := [Vector2(32,18),Vector2(-39,-1),Vector2(22,-40),Vector2(-34,-22),
-		Vector2(-44,-22),Vector2(30,-16),Vector2(27,26),Vector2(26,-28),Vector2(-31,-22)]
-	for j in Marche.POINTS.size():
+	for j in marqueurs:
 		var a: Array = Marche.POINTS[j]
 		var p := _local(a[1],a[2])
-		var b: Vector2 = p+decalages[j]
+		var b: Vector2 = marqueurs[j]
+		var actif:bool=j==selection
 		draw_line(p,b,ENCRE,1.7,true)
-		draw_circle(b,14.4,ENCRE,true,-1.,true)
-		draw_circle(b,13.7,OR,false,1.,true)
-		draw_string(police,b+Vector2(-12,5),"%02d"%(j+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,OR)
+		draw_circle(b,15.2,ENCRE,true,-1.,true)
+		draw_circle(b,13.7,Color("90ffec") if actif else OR,actif,-1. if actif else 1.,true)
+		draw_string(police,b+Vector2(-12,5),"%02d"%(j+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,ENCRE if actif else OR)
 	var actuel := position_joueur.clamp(Vector2.ONE*14,size-Vector2.ONE*14)
 	draw_set_transform(actuel,-orientation)
 	draw_circle(Vector2.ZERO,11.,Color("105360"),true,-1.,true)

@@ -2,10 +2,13 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
 #include "res://rendu/relief.gdshaderinc"
+#include "res://plateau/clapot.gdshaderinc"
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+#include "res://plateau/baies.gdshaderinc"
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 #include "res://rendu/air.gdshaderinc"
 uniform float vent = 1.0;
+uniform float plein_detail = 0.;
 varying vec3 monde;
 varying flat float touche;
 varying flat vec4 glacis;
@@ -19,7 +22,7 @@ void vertex() {
 	glacis = INSTANCE_CUSTOM;
 	ancrage=MODEL_MATRIX[3].xyz;
 	proportions=vec2(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz));
-	if (touche == 20. && UV2.y>5.) UV+=INSTANCE_CUSTOM.xy;
+	if (touche == 20. && UV2.y>5. && UV2.y<17.5) UV+=INSTANCE_CUSTOM.xy;
 	if ((touche == 1. || touche == 8. || touche == 27.) && UV2.y>7.5) {
 		UV += INSTANCE_CUSTOM.xy;
 	}
@@ -33,7 +36,37 @@ void vertex() {
 			monde.y+=delta;
 		}
 	}
-	if (touche==46.) {
+	if (touche==.0 && UV2.y>11.5 && UV2.y<12.5) {
+		// Feuilles en eau libre. L'origine du maillage reste sur le tablier.
+		float hausse=onde_feuille(monde.xz,vent*TIME);
+		VERTEX.y+=hausse;
+		monde.y+=hausse;
+	}
+	if (touche==.0 && UV2.y>=31.5) {
+		// Épis et tiges de Rata. La hauteur au-dessus de la souche
+		// pilote le mouvement, y compris au sommet des ramifications.
+		float h=clamp(UV2.y-32.,0.,1.62);
+		float souffle=sin(.967*TIME-.66*monde.x+.428*monde.z);
+		vec3 geste=vec3(.031,-.003,.018)*souffle*vent*h*h;
+		VERTEX+=transpose(mat3(MODEL_MATRIX))*geste;
+		monde+=geste;
+	}
+	if (touche==25. && (abs(UV2.y-15.)<.1 || abs(UV2.y-16.)<.1)) {
+		vec2 p=monde.xz-ancrage.xz;
+		float sec=TIME*vent;
+		float dy=.0042*sin(dot(p,vec2(4.4,1.76))-2.3*sec)+.0023*sin(dot(p,vec2(-2.87,6.12))+2.91*sec);
+		VERTEX.y+=dy/max(.016,proportions.y);
+		monde.y+=dy;
+	}
+	if (touche==46. && UV2.y>12.5) {
+		// 13 pour les feuilles suspendues. L'attache suit sa tige,
+		// seule la pointe joue dans le vent.
+		float souffle=sin(.967*TIME-.66*monde.x+.428*monde.z);
+		float prise=UV2.y>13.5 ? .227 : 1.;
+		vec3 geste=vec3(.039,.017,.024)*souffle*vent*prise*pow(clamp(UV.y,0.,1.),1.81);
+		VERTEX+=geste;
+		monde+=geste;
+	} else if (touche==46.) {
 		// Les feuilles mortes sont ancrées à la surface sous chaque nervure.
 		float delta=relief(monde.xz)+.0016+VERTEX.y*proportions.y-monde.y;
 		VERTEX.y+=delta/max(.016,proportions.y);
@@ -74,6 +107,40 @@ vec3 decor_poterie(vec2 p, float grain) {
 	return fond*(.628+.54*smoothstep(.04,.881,v));
 }
 
+// Le pavement reste aligné d'une travée à l'autre. Trois ponts de la
+// Cité portent une marqueterie dans l'épaisseur des mêmes dalles.
+vec3 motif_du_pont(vec2 p, float pont, vec3 pierre, float grain, float cavite, float largeur_px) {
+	float r=length(p);
+	if (r>4.5 || !(pont==1. || pont==6. || pont==8.)) return pierre;
+	float a=atan(p.y,p.x+.00001);
+	float n=pont==6. ? 6. : pont==1. ? 4. : 8.;
+	float t=cos(n*a);
+	float bord=smoothstep(.86,1.,sin(a*n*3.));
+	float feuille=pow(max(.0,.5+.5*t),.69);
+	float contour=2.58+.552*t;
+	float fleur=r-(1.14+1.328*feuille);
+	float trait=abs(r-contour);
+	float cerne=min(abs(r-3.676),abs(r-3.197));
+	float bande=abs(r-3.432);
+	float aa=clamp(largeur_px*.58,.004,.32);
+	float lisere=1.-smoothstep(.043-aa,.043+aa,min(min(trait,cerne),abs(r-.662)));
+	float clair=1.-smoothstep(.052-aa,.052+aa,abs(fleur));
+	float aureole=1.-smoothstep(.249-aa,.249+aa,bande);
+	float jardin=1.-smoothstep(-aa,aa,fleur);
+	vec3 couleur=pont==1. ? vec3(.702,.346,.226) :
+	    pont==6. ? vec3(.177,.552,.631) : vec3(.509,.564,.174);
+	float tige=1.-smoothstep(.045-aa,.045+aa,abs(sin(a*n*.5))*r);
+	float coeur=1.-smoothstep(.653-aa,.653+aa,r);
+	vec3 incrustation=mix(vec3(1.),couleur,aureole*(.863+.124*bord));
+	incrustation=mix(incrustation,couleur*(.721+.354*feuille),jardin);
+	incrustation=mix(incrustation,vec3(1.47,1.34,.961),max(clair,tige*jardin));
+	incrustation=mix(incrustation,vec3(1.131,.764,.217),max(lisere,coeur));
+	incrustation=mix(incrustation,couleur,(1.-smoothstep(.273-aa,.273+aa,r)));
+	float usure=(.598+.426*grain)*(1.-smoothstep(.087,.441,largeur_px));
+	usure*=.371+.629*smoothstep(.285,.913,cavite);
+	return pierre*mix(vec3(1.),incrustation,usure);
+}
+
 void fragment() {
 	vec3 base = COLOR.rgb;
 	vec3 ambre = vec3(1.,.527,.159);
@@ -91,6 +158,7 @@ void fragment() {
 	vec2 rotation = vec2(1.);
 	bool bois = touche == 2. || touche == 22.;
 	bool tuile = touche == 1. || touche == 8. || touche == 27.;
+	bool tablier = touche==20. && UV2.y>17.5 && UV2.y<18.75;
 	bool gres = touche == 20. || touche == 24. || touche == 3.;
 	if (bois) {
 		source=0.;
@@ -101,6 +169,11 @@ void fragment() {
 		source=1.;
 		force=1.264;
 		profondeur=.0096;
+	} else if (tablier) {
+		source=9.;
+		rotation=vec2(.332,.361);
+		force=1.018;
+		profondeur=.012;
 	} else if (gres) {
 		source=touche==20. ? 7. : 2.;
 		rotation=touche==20. ? vec2(2.018) : vec2(2.86);
@@ -139,7 +212,7 @@ void fragment() {
 	METALLIC=.0;
 	SPECULAR=.5;
 	if (source>=0.) {
-		float proximite = 1.-smoothstep(4.,14.,length(VERTEX));
+		float proximite = 1.-smoothstep(4.,14.,max(.0,length(VERTEX)-plein_detail));
 		if (qualite>=2 && proximite>.0) {
 			coord=creuser(source,coord,dx,dy,tang,profondeur*proximite);
 		}
@@ -201,7 +274,7 @@ void fragment() {
 			base*=vec3(.042,.036,.027)+pigmentation*vec3(2.08,2.616,3.34);
 			float humidite=1.-smoothstep(.16,2.366,monde.y-ancrage.y);
 			float lichen=smoothstep(.594,.742,patine+.101*humidite);
-			float sous_ecorce=1.-smoothstep(2.2,9.,length(VERTEX));
+			float sous_ecorce=1.-smoothstep(2.2,9.,max(.0,length(VERTEX)-plein_detail));
 			if (sous_ecorce>.001 && UV2.y<5.5) {
 				vec2 detail=vec2(coord.x*3.06,coord.y*2.83)+vec2(.124,.917);
 				Surface vaisseau=scan(1.,detail,dx*3.06,dy*2.83);
@@ -248,6 +321,11 @@ void fragment() {
 			base*=mix(vec3(.197,.164,.12),vec3(.947,.92,.886),nature);
 			base*=.439+ton*3.418;
 			rugosite=.84;
+		} else if (tablier) {
+			float dalle_px=max(length(dx),length(dy))*2.91;
+			vec3 dalle=base*(vec3(.039)+pigmentation*vec3(2.054,2.52,3.051));
+			dalle*=.768+.51*patine;
+			base=motif_du_pont(coord/rotation,round((UV2.y-18.)*16.),dalle,patine,e.cavite,dalle_px);
 		} else if (source>=7.) {
 			if (touche==20. && UV2.y>5.5) {
 				float vase=smoothstep(.632,.773,patine+t*.061);
@@ -284,7 +362,7 @@ void fragment() {
 		float trame = texture(bruit,UV*4.667).r;
 		float grain = smoothstep(.34,.744,trame);
 		base *= vec3(.87,.86,.89) + (.193*grain+.091*patine);
-		float finesse=1.-smoothstep(1.48,4.27,length(VERTEX));
+		float finesse=1.-smoothstep(1.48,4.27,max(.0,length(VERTEX)-plein_detail));
 		vec2 motif=sin(UV*vec2(216.,301.));
 		base*=1.+.043*finesse*(motif.x+motif.y);
 		RIM = .272;
@@ -296,8 +374,12 @@ void fragment() {
 		float ciel = smoothstep(-.429,.416,rayon.y);
 		float bris = texture(bruit,reflet*vec2(.73,.38)+.004*TIME).r;
 		float arbre = smoothstep(.46,.547,bris+.269-.53*ciel);
-		float id = floor(UV2.y+.01);
+		float usage = floor(UV2.y+.01);
 		float variante = fract(UV2.y+.01)*2.;
+		float maison=fract(dot(floor(ancrage.xz*4.),vec2(.1271,.7518)));
+		float id=assortiment(usage,variante,maison);
+		bool quartier=usage>=5.5;
+		if (quartier) variante=fract(variante+maison*2.174);
 		vec3 normale = mat3(INV_VIEW_MATRIX)*NORMAL;
 		vec3 droite = normalize(cross(vec3(.000013,1.,.000011),normale));
 		float incidence = max(.01,dot(vue_monde,normale));
@@ -308,20 +390,25 @@ void fragment() {
 		if (variante>.449) fond.x = 1.-fond.x;
 		float bord = max(abs(fond.x-.5),abs(fond.y-.5));
 		float mur = smoothstep(.431,.544,bord);
-		vec2 section = vec2(mod(id,2.),step(1.5,id))*.5;
-		vec2 interieur = section+vec2(.01)+clamp(fond,.0,1.)*.48;
-		vec3 salle = textureGrad(vitrines,interieur,dx*.32,dy*.32).rgb;
-		float nuit = 1.-.54*step(.704,variante)*step(2.5,id);
-		float vitre_pleine=step(3.5,id);
+		vec3 salle=fonds_baies(id,fond,dx,dy);
+		float habitation=quartier ? float(usage==7.) : step(2.5,id);
+		float nuit = 1.-.54*step(.704,variante)*habitation;
+		float vitre_pleine=quartier ? .0 : step(3.5,id);
 		vec3 voute = vec3(.012,.01,.021)+vec3(.14,.064,.03)*patine;
 		salle = mix(salle,voute,max(vitre_pleine,mur));
 		float rideau = abs(UV.x-.5+.067*regard.x);
 		float drape = smoothstep(.415,.43,rideau-.079*sin(UV.y*3.43)+variante*.102);
 		float pli = .42+.297*cos(rideau*92.+2.71*sin(UV.y*5.42));
-		float ferme = step(2.5,id)*(1.-step(.383,variante));
+		float ferme = habitation*(1.-step(.383,variante));
 		drape = max(drape,ferme*(1.-smoothstep(.0,.038,.047-rideau)));
-		salle = mix(salle,mix(vec3(.647,.39,.194),vec3(.316,.217,.138),ferme)*pli,drape*(1.-vitre_pleine));
-		salle *= (.79-.284*step(2.5,id))*(.692+.339*variante)+.077;
+		vec3 tissu=mix(vec3(.647,.39,.194),vec3(.316,.217,.138),ferme);
+		if (quartier) {
+			if (maison<.24) tissu=vec3(.079,.247,.233);
+			else if (maison>.771) tissu=vec3(.44,.108,.086);
+			else if (maison>.473) tissu=vec3(.519,.464,.297);
+		}
+		salle=mix(salle,tissu*pli,drape*(1.-vitre_pleine));
+		salle *= (.79-.284*habitation)*(.692+.339*variante)+.077;
 		vec3 vitre = mix(vec3(.043,.092,.096),vec3(.327,.644,.836),ciel)*(1.-.623*arbre);
 		float trait = .073*smoothstep(.919,.97,fract(reflet.y*1.11+reflet.x*.386));
 		float fresnel = pow(1.-clamp(incidence,.0,1.),3.);
@@ -329,6 +416,13 @@ void fragment() {
 		base = mix(salle*.765,vitre+trait,part);
 		EMISSION = (.281+soir*nuit*1.253)*salle*(1.-part)+ambre*soir*nuit*.108+vitre*.103;
 		rugosite = .155;
+	} else if (touche==7. && UV2.y>13.5) {
+		// Disques opalins des tables. Le croissant reste visible de jour.
+		float biais=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.);
+		base*=.891+.15*patine;
+		EMISSION=base*(.87+.792*soir+.536*biais);
+		rugosite=.228;
+		SPECULAR=.74;
 	} else if (touche == 7.0 || touche == 26.) {
 		float danse = (sin(TIME*9.+monde.z)+sin(TIME*15.3+monde.x*5.))*.075;
 		if (touche==26.) {
@@ -365,6 +459,49 @@ void fragment() {
 		float clairiere=smoothstep(-.986,-.21,rayon.y);
 		float chanfrein=smoothstep(.087,.82,base.r);
 		EMISSION=vec3(.62,.774,.922)*(.031+.093*clairiere)*chanfrein*(1.-.798*soir);
+	} else if (touche==25. && (abs(UV2.y-15.)<.1 || abs(UV2.y-16.)<.1)) {
+		// La grande margelle et celle de Medai partagent le même module.
+		// Le treuil du terrain vague surplombe un puits plus étroit.
+		vec2 local=monde.xz-ancrage.xz;
+		float rive=(UV2.y>15.5 ? 2.459 : 4.707)*proportions.x-length(local);
+		float sec=TIME*vent;
+		float loin=1.-smoothstep(12.,36.,max(.0,length(VERTEX)-plein_detail));
+		vec2 ondes=vec2(dot(local,vec2(4.4,1.76))-2.3*sec,dot(local,vec2(-2.87,6.12))+2.91*sec);
+		vec2 pente=.0042*cos(ondes.x)*vec2(4.4,1.76)+.0023*cos(ondes.y)*vec2(-2.87,6.12);
+		// Les petites rides se réfléchissent sur le mur de la margelle.
+		// Décaler les deux trains d'ondes par une dérive plus lente.
+		// Un motif de carreaux se lisait depuis le haut de la margelle.
+		float rides_claires=texture(bruit,local*vec2(.115,.268)+sec*vec2(.031,.01)).r;
+		vec2 courant=local+vec2(.317,-.228)*(rides_claires-.5);
+		vec2 vitesse_a=vec2(dot(courant,vec2(.458,.377)),dot(courant,vec2(-.631,1.32)));
+		vec2 vitesse_b=vec2(dot(courant,vec2(-.291,.314)),dot(courant,vec2(1.37,.625)));
+		vec2 rides=vec2(texture(bruit,vitesse_a+sec*vec2(.031,-.072)).r,
+		                texture(bruit,vitesse_b+sec*vec2(.022,.106)).r)-.5;
+		// Réserver l'écho circulaire au parement. Au centre, les lignes de
+		// lumière suivent les petites vagues obliques, sans foyer de rayons.
+		float echo=cos(17.23*rive-3.26*sec+rides.x*3.47+.744*sin(ondes.x))
+				*(1.-smoothstep(.213,1.542,rive));
+		float eclat_front=sin(ondes.x*1.173+2.35*sin(ondes.y*.313)+rides.y*5.58+rides_claires*5.12);
+		float eclat_travers=cos(ondes.y*1.854+.172*sec+rides.x*4.796-rides_claires*4.982);
+		float croisement=(.761*eclat_front+.511*eclat_travers);
+		pente+=loin*(.227*rides+.021*echo*local/(.014+length(local)));
+		vec3 normale=normalize(vec3(-pente.x,1.,-pente.y));
+		NORMAL=mat3(VIEW_MATRIX)*normale;
+		vec3 reflet_puits=reflect(-vue_monde,normale);
+		float effleure=1.-clamp(dot(normale,vue_monde),.0,1.);
+		float bord=smoothstep(-.06,.431,rive);
+		float cerne=1.-smoothstep(.006,.026,abs(rive-.061+.014*echo+.023*rides.y));
+		vec3 ciel=mix(vec3(.377,.651,.723),vec3(.149,.416,.517),smoothstep(.057,.84,reflet_puits.y));
+		// Une trouée de ciel, interrompue au ras de la margelle.
+		float pan=smoothstep(.134,.258,reflet_puits.y+.186*rides.x+.068*echo+.047*croisement);
+		vec3 lueur=mix(vec3(.064,.074,.047),mix(ciel,vec3(.931,.523,.296),soir),pan);
+		float lisere=smoothstep(.48,.92,echo*.425+.482*croisement+.2+rides.y+.28*rides.x);
+		float soleil_eau=pow(max(.0,dot(soleil,reflet_puits)),231.);
+		EMISSION=(lueur*(.028+.267*effleure*effleure)+vec3(.92,.983,.976)*(.188*cerne+.127*lisere*loin*smoothstep(.28,.725,rides_claires)+.821*soleil_eau))*
+				(.487+.513*bord)*(1.-.779*soir);
+		base*=vec3(.509,.731,.818)*(.363+.298*bord+.33*rides_claires+.257*(rides.x+rides.y));
+		rugosite=.216+.043*echo;
+		SPECULAR=.317;
 	} else if (touche == 9.0 || touche == 10.0 || touche == 23. || touche == 25.) {
 		float bord = pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.46);
 		if (touche==10. && UV2.y>1.5) {
@@ -395,6 +532,11 @@ void fragment() {
 			SPECULAR=.715;
 		}
 	}
+	if (touche==.0 && UV2.y>11.5 && UV2.y<12.5) {
+		base*=1.24+.39*t;
+		rugosite=.397;
+		SPECULAR=.371;
+	}
 	if (touche==46.) {
 		float x=abs(2.*UV.x-1.);
 		float axe=1.-smoothstep(.014,.093,x);
@@ -406,6 +548,6 @@ void fragment() {
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
 	ALBEDO = base*pied;
-	FOG=air_au_sol(monde-CAMERA_POSITION_WORLD);
+	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	ROUGHNESS = rugosite;
 }

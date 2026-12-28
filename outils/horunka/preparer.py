@@ -968,6 +968,20 @@ def main():
     profil["replants"] = repeupler(arbres, sol, couches, obstacles)
     profil["litiere"] = litiere(sol, couches, arbres, detail)
     semis, touffes = semer(sol, couches)
+    # La forêt de l'étage prend le relais à la fin des collisions du pilote.
+    # Conserver les tirages antérieurs et leurs exclusions jusqu'à cette étape
+    # évite de changer une plante au centre lorsque le lointain est remplacé.
+    limite = couvert.RAYON_SOLIDE ** 2
+    arbres = [a for a in arbres if a[0] ** 2 + a[1] ** 2 + a[5] ** 2 < limite]
+    detail = [a for a in detail if a[0] ** 2 + a[1] ** 2 < limite]
+    retenues = []
+    semis = [0] * 4
+    for i, j, espece, poses in touffes:
+        lot = poses[poses[:, 0] ** 2 + poses[:, 2] ** 2 < limite]
+        if len(lot):
+            retenues.append((i, j, espece, lot))
+            semis[espece] += len(lot)
+    touffes = retenues
     profil["couvert"] = couvert.ecrire(OUT / "horunka-001.bin", arbres, detail, touffes, sol, hauteur)
     masque = np.rint(np.stack(couches, axis=2) * 255).astype("u1")
     (OUT / "sol.bin").write_bytes(zlib.compress(masque.tobytes(), level=6))

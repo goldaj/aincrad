@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Portees = preload("res://rendu/portees.gd")
+
 ## Le numéro d'un modèle dans les secteurs du couvert dépend de l'ordre des familles et des
 ## noms d'objets dans les sources glTF figées dans sources/horunka/nature.json.
 const NOMS = ["rock_moss_set_02","fern_02","periwinkle_plant","nettle_plant","flower_gazania","shrub_sorrel_01"]
@@ -24,6 +26,7 @@ func importer(modeles: Dictionary,bruit: Texture2D,terre: ShaderMaterial) -> voi
 			m.shader=preload("res://rendu/nature.gdshader")
 			cartes["normales"]="nor_gl"
 			if i!=2: cartes["contour"]="alpha"
+			else: m.set_shader_parameter("pervenche",true)
 		for k in cartes:
 			var texture: Texture2D=load(prefixe+"textures/%s_%s_2k.jpg"%[id,cartes[k]])
 			m.set_shader_parameter(k,texture)
@@ -51,7 +54,8 @@ func importer(modeles: Dictionary,bruit: Texture2D,terre: ShaderMaterial) -> voi
 		inclinaisons.append(Basis.IDENTITY)
 
 func regler(o: Dictionary, seuil: float) -> void:
-	matieres[0].set_shader_parameter("qualite",o.qualite)
+	matieres[0].set_shader_parameter("qualite",4 if Portees.detail(o)>0. else Portees.niveau(o))
+	matieres[0].set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(o)))
 	for m in matieres:
 		if m!=matieres[0]:
 			m.set_shader_parameter("joint",seuil)

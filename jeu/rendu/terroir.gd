@@ -3,6 +3,7 @@ extends RefCounted
 ## Le plan du hameau se raccorde exactement aux intervalles de 10 m de l'atlas.
 ## Même diagonale pour le maillage, la carte physique et la plantation.
 const SEGMENTS := 64
+const Portees = preload("res://rendu/portees.gd")
 var pas: float
 var demi: int
 var grille: int
@@ -73,13 +74,29 @@ func _modele(facteur: int) -> ArrayMesh:
 	terrain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	return terrain
 
+var plein_detail:=.0
+
+func portee(metres: float) -> void:
+	plein_detail=metres
+	repere=Vector3.INF
+
 func ajuster(position: Vector3, profil: int) -> void:
+	if plein_detail==Portees.SANS_LIMITE:
+		# Une seule mise en place, quelle que soit la distance du vol.
+		if not repere.is_finite():
+			for carre in patchs: carre.mesh=variantes[0]
+			repere=position
+		return
 	if qualite==profil and repere.distance_squared_to(position)<16.:
 		return
 	repere=position
 	qualite=profil
 	var detail:float=[25.,31.,46.,74.,129.][profil]
 	var moyen:float=[49.,66.,92.,128.,269.][profil]
+	if plein_detail>0.:
+		# 14,15 m de demi-diagonale et jusqu’à 4 m avant actualisation.
+		detail=maxf(detail,plein_detail+19.)
+		moyen=maxf(moyen,detail+32.)
 	for carre in patchs:
 		var d:=position.distance_squared_to(carre.position+Vector3(10.,3.,10.))
 		var modele:=variantes[0 if d<detail*detail else 1 if d<moyen*moyen else 2]
@@ -87,8 +104,9 @@ func ajuster(position: Vector3, profil: int) -> void:
 			carre.mesh=modele
 
 func carreaux(parent: Node3D, matiere: ShaderMaterial, atlas: PackedFloat32Array, n: int, maille: int, lots: Array) -> void:
-	for facteur in [1,2,4]:
-		variantes.append(_modele(facteur))
+	repere=Vector3.INF
+	if variantes.is_empty():
+		for facteur in [1,2,4]: variantes.append(_modele(facteur))
 	var largeur:=pas*SEGMENTS
 	var pas_carte:=roundi(largeur/maille)
 	var depart:=floori((n-1)*.5-demi/float(maille))
@@ -114,6 +132,17 @@ func carreaux(parent: Node3D, matiere: ShaderMaterial, atlas: PackedFloat32Array
 			parent.add_child(carre)
 			lots.append(carre)
 			patchs.append(carre)
+
+func appui(corps: StaticBody3D) -> void:
+	# La grille RF conserve les hauteurs signées. L’échelle de la forme
+	# s’applique aux trois axes, convertir les mètres verticaux en cellules.
+	var image:=Image.create_from_data(grille,grille,false,Image.FORMAT_RF,niveaux.to_byte_array())
+	var forme:=HeightMapShape3D.new()
+	forme.update_map_data_from_image(image,0.,1./pas)
+	var volume:=CollisionShape3D.new()
+	volume.shape=forme
+	volume.scale=Vector3.ONE*pas
+	corps.add_child(volume)
 
 static func collision(corps: StaticBody3D, valeurs: PackedFloat32Array, n: int, pas_sol: float,
 		x0: int,z0: int,x1: int,z1: int) -> void:

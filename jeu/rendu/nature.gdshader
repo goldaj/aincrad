@@ -6,6 +6,7 @@ uniform sampler2D diffuse : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normales : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D arm : filter_linear_mipmap;
 uniform sampler2D contour : filter_linear_mipmap, hint_default_white;
+uniform bool pervenche=false;
 uniform float vent=1.;
 uniform float soir=0.;
 uniform float joint=6.85;
@@ -41,6 +42,13 @@ void fragment() {
 	teinte*=.477+.651*croissance;
 	BACKLIGHT=teinte*vec3(.571,.588,.482);
 	NORMAL_MAP_DEPTH=.713;
+	if (pervenche) {
+		// De loin, le relief des petites feuilles jetait des points noirs
+		// au ras de la route. Garder leur contre-jour jusqu'au dernier relais.
+		float loin=smoothstep(5.7,12.5,length(CAMERA_POSITION_WORLD-monde));
+		NORMAL_MAP_DEPTH=.713*(1.-.85*loin);
+		EMISSION=vec3(.009,.026,.008)*loin*(1.-.665*soir);
+	}
 	vec3 haut=mat3(VIEW_MATRIX)*vec3(0.,1.,0.);
 	NORMAL=normalize(.728*NORMAL+haut*.527);
 	ALBEDO=teinte*ao*mix(vec3(1.),vec3(1.124,.935,.857),soir);

@@ -7,6 +7,7 @@ uniform vec2 sillage=vec2(0.);
 #include "res://rendu/relief.gdshaderinc"
 uniform float etendue=768.;
 uniform float prairie=15.;
+uniform float plein_detail=0.;
 uniform float froment=6.5;
 uniform float vent=1.;
 uniform float soir=0.;
@@ -25,7 +26,7 @@ float hash(vec2 p) {
 
 void vertex(){
 	vec2 origine=MODEL_MATRIX[3].xz;
-	vec3 oeil=CAMERA_POSITION_WORLD;
+	vec3 oeil=(IN_SHADOW_PASS && plein_detail>0.)?MAIN_CAM_INV_VIEW_MATRIX[3].xyz:CAMERA_POSITION_WORLD;
 	float x=hash(origine);
 	float a=1.57079633*floor(3.999*x);
 	mat2 tour=mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
@@ -36,7 +37,9 @@ void vertex(){
 	float rayon=epi?froment:prairie;
 	float base=relief(racine);
 	float distance_oeil=length(vec3(oeil.x-racine.x,oeil.y-base-1.56,oeil.z-racine.y));
-	float enveloppe=1.-smoothstep(.68*rayon,rayon,distance_oeil);
+	float enveloppe=1.-smoothstep(.68*rayon,rayon,max(.0,distance_oeil-plein_detail));
+	// Le plateau prend le relais au-delà des plantations du village.
+	enveloppe*=1.-smoothstep(322.,335.,length(racine));
 	vec2 tc=racine/etendue+.5;
 	vec4 code=textureLod(masque,tc,0.);
 	if(max(abs(tc.x-.5),abs(tc.y-.5))>.496) code=vec4(0.);

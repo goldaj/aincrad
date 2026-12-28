@@ -1,9 +1,11 @@
 shader_type sky;
+render_mode use_half_res_pass;
 
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform sampler2D cumuls : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 soleil = vec3(-0.41,0.73,0.51);
 uniform float soir = 0.0;
+#include "res://plateau/nuees.gdshaderinc"
 
 float relief(vec2 st) {
 	return texture(bruit, st).r;
@@ -33,15 +35,14 @@ vec4 banc(vec3 d, float hauteur, float tour, float leger) {
 	return vec4(teinte,pigment.a*bord.x*bord.y);
 }
 
-void sky() {
-	vec3 d = normalize(EYEDIR);
+vec3 ciel_haut(vec3 d, bool cube) {
 	float h = max(0.0, d.y);
 	vec3 horizon = mix(vec3(0.611,0.901,0.93),vec3(1.033,0.516,0.198),soir);
 	vec3 azur = mix(vec3(0.065,0.324,0.638),vec3(0.146,0.154,0.337),soir);
 	float angle = max(0.0,dot(d,soleil));
 	vec3 ciel = mix(horizon, azur, smoothstep(0.0,0.81,pow(h,0.68)));
 	ciel += 0.22*pow(angle,7.0)*vec3(1.0,0.813,0.574);
-	if (!AT_CUBEMAP_PASS && d.y > -0.02) {
+	if (!cube && d.y > -0.02) {
 		vec2 plan = d.xz/(max(d.y,0.0)+0.114);
 		vec2 derive = vec2(TIME*0.0021, TIME*0.00051);
 		vec2 uv = plan*0.127 + vec2(0.712,-0.068)+derive;
@@ -60,13 +61,35 @@ void sky() {
 		ciel = mix(ciel,fil.rgb,fil.a*.374);
 		vec4 cumul = banc(d,h,tour,.0);
 		ciel = mix(ciel,cumul.rgb,cumul.a*.978);
-		ciel = mix(horizon, ciel, smoothstep(-.007,.054,d.y));
+		// Frange basse à l'ouest, avec le contre-jour des derniers rayons.
+		if (soir>.0 && d.x<-.45 && h<.47) {
+			vec4 couchant=banc(d,h*1.68+.021,tour+.28,.0);
+			float halo=smoothstep(.86,.99,angle);
+			vec3 cuivre=couchant.rgb*vec3(1.13,1.10,.86)+vec3(.18,.057,.009);
+			cuivre+=vec3(.44,.24,.085)*halo;
+			float voile=couchant.a*smoothstep(.45,.92,-d.x)*soir*(.78-.20*halo);
+			ciel=mix(ciel,cuivre,voile);
+		}
 	}
-	if (AT_CUBEMAP_PASS) {
+	if (!cube) ciel = mix(horizon, ciel, smoothstep(-.007,.054,d.y));
+	if (cube) {
 		vec3 bordure = mix(vec3(.132,.093,.069),vec3(.236,.252,.129),smoothstep(-.761,-.015,d.y));
 		ciel = mix(bordure*(1.-.56*soir),ciel,smoothstep(-.051,.193,d.y));
 	}
 	float aureole = pow(angle,124.0)*0.78 + smoothstep(0.99964,0.99982,angle)*3.6;
 	ciel += vec3(.585,.253,.061)*pow(angle,12.)*soir;
-	COLOR = ciel + vec3(1.0,0.849,0.488)*aureole;
+	return ciel + vec3(1.0,0.849,0.488)*aureole;
+}
+
+void sky() {
+	if (AT_HALF_RES_PASS) {
+		vec3 origine=POSITION-vec3(2834.,0.,-218.);
+		vec3 d=normalize(EYEDIR);
+		vec3 fond=mix(vec3(.611,.901,.93),vec3(1.033,.516,.198),soir);
+		fond+=vec3(.585,.253,.061)*pow(max(.0,dot(soleil,d)),12.)*soir;
+		COLOR=(!AT_CUBEMAP_PASS && d.y<-.016) ? mer_de_nuages(origine,d,fond,max(.0,dot(soleil,d)),TIME,floor(SCREEN_UV*vec2(1007.,580.))) : fond;
+	} else {
+		COLOR=ciel_haut(normalize(EYEDIR),AT_CUBEMAP_PASS);
+		if (!AT_CUBEMAP_PASS) COLOR=mix(COLOR,HALF_RES_COLOR.rgb,1.-smoothstep(-.084,-.021,EYEDIR.y));
+	}
 }

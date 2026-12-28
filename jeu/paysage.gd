@@ -2,7 +2,9 @@ extends Node3D
 ## Le même terrain sert aux deux yeux, à la marche, à la carte et à la caméra.
 
 const Panorama = preload("res://rendu/panorama.gd")
-var foyer := preload("res://rendu/foyer.gd").new()
+const Foyer = preload("res://rendu/foyer.gd")
+var foyer: Foyer
+var hameau := preload("res://rendu/hameau.gd").new()
 var frondaison := preload("res://rendu/frondaison.gd").new()
 var atelier := preload("res://rendu/atelier.gd").new()
 const HAMEAU = [preload("res://art/hameau.glb"),preload("res://art/accessoires.glb"),
@@ -13,7 +15,7 @@ var terroir:=Terroir.new()
 const Prairie = preload("res://rendu/prairie.gd")
 const Herbier = preload("res://rendu/herbier.gd")
 var couvert:=preload("res://rendu/couvert.gd").new()
-const TUILE = 32
+var plateau := preload("res://plateau/plateau.gd").new()
 var donnees: Dictionary
 var ambiance := Panorama.new()
 var enduit := ShaderMaterial.new()
@@ -41,13 +43,14 @@ func _json(nom: String) -> Variant:
 
 func construire() -> void:
 	debut_ms = Time.get_ticks_msec()
+	hameau.monde=self
 	donnees = _json("quartier")
 	pas = donnees.pas
 	demi = donnees.demi
 	grille = int(demi*2.0/pas)+1
 	largeur = donnees.etendue
 	taille = donnees.masque
-	rayon = donnees.rayon
+	rayon = plateau.RAYON
 	niveaux = FileAccess.get_file_as_bytes("res://monde/relief.bin").to_float32_array()
 	assert(niveaux.size()==grille*grille)
 	terroir.charger(donnees.terroir)
@@ -64,7 +67,7 @@ func construire() -> void:
 	atelier.disposer(modeles,_json("pieces"))
 	for m in [atelier.massif,atelier.suspensions]: m.set_shader_parameter("bruit",ambiance.bruit)
 	statistiques["pieces"]=atelier.compte
-	ambiance.hauteurs(modeles,_json("balcons"))
+	ambiance.hauteurs(modeles,_json("hauts"))
 	add_child(frondaison)
 	frondaison.assembler(modeles,atelier,ambiance)
 	herbier.importer(modeles,ambiance.bruit,terre)
@@ -103,6 +106,7 @@ func _matieres() -> void:
 	enduit.shader = preload("res://rendu/enduit.gdshader")
 	enduit.set_shader_parameter("bruit",ambiance.bruit)
 	enduit.set_shader_parameter("vitrines",preload("res://art/vitrines.png"))
+	enduit.set_shader_parameter("devantures",preload("res://art/devantures.png"))
 	_feuillage(false)
 	terre.shader = preload("res://rendu/sol.gdshader")
 	statistiques["matieres_octets"] = Matieres.monter([terre,enduit,ambiance.lointain])
@@ -130,9 +134,10 @@ func _masquer() -> void:
 		bloc.name="Masque_"+str(batiment.id)
 		bloc.position=Vector3(plan[0],float(batiment.sol)+taille.y*.5+.09,plan[1])
 		bloc.rotation.y=-float(plan[4])
-		add_child(bloc)
+		get_node("Village").add_child(bloc)
 
 func _charger_village() -> void:
+	portee_modeles=-1.
 	var village := Node3D.new()
 	village.name = "Village"
 	for scene in HAMEAU:
@@ -141,6 +146,9 @@ func _charger_village() -> void:
 	for element in village.find_children("*","MeshInstance3D",true,false):
 		var nom := str(element.name)
 		var prototype := nom.begins_with("Modele_")
+		if prototype and modeles.has(nom.trim_prefix("Modele_")):
+			element.free()
+			continue
 		# Les variantes MultiMesh ont besoin du matériau sur le maillage. Les
 		# façades conservent les surfaces importées, partagées entre instances.
 		var m: Mesh = element.mesh.duplicate() if prototype else element.mesh
@@ -159,11 +167,13 @@ func _charger_village() -> void:
 				batiments += 1
 			if nom.begins_with("Fleurs_"):
 				element.visibility_range_end = 107.0
+				element.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 				element.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if nom.begins_with("Patine_"):
 				element.visibility_range_end = 69.0
 				element.visibility_range_end_margin = 8.0
 			if nom=="Atre":
+				foyer=Foyer.new()
 				element.add_child(foyer)
 				foyer.installer(ambiance.bruit)
 			if nom.begins_with("Porche_"):
@@ -176,77 +186,56 @@ func _charger_village() -> void:
 	statistiques["modeles"] = modeles.size()
 	add_child(village)
 
-func altitude(p: Vector3) -> float:
+func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 	if maxf(absf(p.x),absf(p.z))<=terroir.demi:
 		return Terroir.hauteur(p,terroir.niveaux,terroir.grille,terroir.demi,terroir.pas)
-	return Terroir.hauteur(p,niveaux,grille,demi,pas)
+	return plateau.altitude(p,sous_les_pieds)
+
+func praticable(p: Vector3) -> bool:
+	return plateau.praticable(p)
+
+func preparer_visite(p: Vector3) -> void:
+	plateau.suivre(p,p,true)
+	hameau.suivre(p,p,true)
 
 func surface(p: Vector3) -> Color:
+	if Vector2(p.x,p.z).length()>=335.: return plateau.surface(p)
 	var i := clampi(int((p.x/largeur+.5)*taille),0,taille-1)
 	var j := clampi(int((p.z/largeur+.5)*taille),0,taille-1)
 	return masque.get_pixel(i,j)
 
+func semelle(p: Vector3) -> String:
+	var matiere:String=plateau.ouvrages.matiere(p)
+	if not matiere.is_empty(): return matiere
+	if p.y>=49.:
+		matiere=plateau.hauts.matiere(p)
+		if not matiere.is_empty(): return matiere
+		matiere=plateau.tables.matiere(p)
+		if not matiere.is_empty(): return matiere
+	var type:=surface(p)
+	return "pierre" if type.r>.36 and type.g>.5 else ("terre" if type.r>.39 else "herbe")
+
 func _sol() -> void:
-	var indices := PackedInt32Array()
-	var cote := TUILE+1
-	for z in TUILE:
-		for x in TUILE:
-			var i := z*cote+x
-			indices.append_array(PackedInt32Array([i,i+1,i+cote,i+cote,i+1,i+cote+1]))
-	var normals := PackedVector3Array()
-	normals.resize(grille*grille)
-	for z in grille:
-		for x in grille:
-			var i := z*grille+x
-			var dx := niveaux[i-1 if x>0 else i]-niveaux[i+1 if x<grille-1 else i]
-			var dz := niveaux[i-grille if z>0 else i]-niveaux[i+grille if z<grille-1 else i]
-			normals[i] = Vector3(dx,pas*2.0,dz).normalized()
-	var lot := Node3D.new()
-	lot.name = "Terrain"
+	add_child(plateau)
+	plateau.initialiser(self)
+	if plateau.erreurs:
+		couvert.erreurs+=1
+		return
+	_relief_local()
+	_appui_local()
+
+func _relief_local() -> void:
+	var lot:=Node3D.new()
+	lot.name="Terroir"
 	add_child(lot)
-	for z in range(0,grille-1,TUILE):
-		for x in range(0,grille-1,TUILE):
-			var sommets := PackedVector3Array()
-			var normales := PackedVector3Array()
-			sommets.resize(cote*cote)
-			normales.resize(cote*cote)
-			for j in cote:
-				for k in cote:
-					var i := (j+z)*grille+x+k
-					sommets[j*cote+k] = Vector3((x+k)*pas-demi,niveaux[i],(z+j)*pas-demi)
-					normales[j*cote+k] = normals[i]
-			var arrays := []
-			arrays.resize(Mesh.ARRAY_MAX)
-			arrays[Mesh.ARRAY_VERTEX] = sommets
-			arrays[Mesh.ARRAY_NORMAL] = normales
-			var select:=indices
-			var x0:=x*pas-demi
-			var z0:=z*pas-demi
-			if maxi(x0,z0)<terroir.demi and mini(x0,z0)+TUILE*pas > -terroir.demi:
-				select=PackedInt32Array()
-				for j in TUILE:
-					for k in TUILE:
-						var u:=x0+k*pas
-						var v:=z0+j*pas
-						if u>=-terroir.demi and u<terroir.demi and v>=-terroir.demi and v<terroir.demi:
-							continue
-						var debut:=(j*TUILE+k)*6
-						select.append_array(indices.slice(debut,debut+6))
-			arrays[Mesh.ARRAY_INDEX] = select
-			var m := ArrayMesh.new()
-			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			var dalle := MeshInstance3D.new()
-			dalle.mesh = m
-			dalle.material_override = terre
-			dalle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			lot.add_child(dalle)
-			relief.append(dalle)
 	terroir.carreaux(lot,terre,niveaux,grille,pas,relief)
-	var corps := StaticBody3D.new()
-	corps.name = "Marche"
-	corps.collision_layer = 1
-	corps.collision_mask = 0
-	terroir.marches(corps,niveaux,grille,pas)
+
+func _appui_local() -> void:
+	var corps:=StaticBody3D.new()
+	corps.name="Marche"
+	corps.collision_layer=1
+	corps.collision_mask=0
+	terroir.appui(corps)
 	add_child(corps)
 
 func _forme(corps: StaticBody3D, p: Vector3, forme: Shape3D, angle := 0.0) -> void:
@@ -265,7 +254,6 @@ func _obstacle(nom: String) -> StaticBody3D:
 	corps.name = nom
 	corps.collision_layer = 2
 	corps.collision_mask = 0
-	add_child(corps)
 	return corps
 
 func _collisions() -> void:
@@ -281,6 +269,10 @@ func _collisions() -> void:
 			var forme := BoxShape3D.new()
 			forme.size = Vector3(q[5],q[6],q[7])
 			_forme(marches if q[0].ends_with("-marche") else batis,p,forme,q[4])
+	# Le premier test de capsule suit immédiatement la pose G. Monter la
+	# forme complète avant l’ajout au monde physique, comme pour le sol.
+	add_child(batis)
+	add_child(marches)
 	statistiques["obstacles"] = table.size()
 
 
@@ -299,23 +291,51 @@ var profil_sol:=2
 func _process(_dt: float) -> void:
 	var cam:=get_viewport().get_camera_3d()
 	if cam:
-		terroir.ajuster(cam.global_position,profil_sol)
+		ambiance.au_dessus_du_plateau(cam.global_position,plateau.CENTRE)
+		hameau.suivre(cam.global_position,plateau.marcheur)
+		if not terroir.patchs.is_empty(): terroir.ajuster(cam.global_position,profil_sol)
 		couvert.suivre(cam.global_position,_dt)
+		plateau.suivre(cam.global_position,plateau.marcheur)
+
+const Portees = preload("res://rendu/portees.gd")
+var portee_modeles := -1.
+var seuil_initial := -1.
+var objets_limites: Dictionary = {}
+
+func _portee_des_modeles(detail: float) -> void:
+	if portee_modeles==detail: return
+	if seuil_initial<0.:
+		seuil_initial=get_viewport().mesh_lod_threshold
+	if objets_limites.is_empty() and has_node("Village"):
+		# Les accessoires visibles à distance limitée doivent pouvoir aussi
+		# retrouver exactement leur portée au retour au réglage du profil.
+		for objet in get_node("Village").find_children("*","MeshInstance3D",true,false):
+			if objet.visibility_range_end>0.:
+				objets_limites[objet]=objet.visibility_range_end
+	portee_modeles=detail
+	get_viewport().mesh_lod_threshold=0. if detail>0. else seuil_initial
+	for objet: MeshInstance3D in objets_limites:
+		var marge:=objet.get_aabb().size.length()*.5+objet.visibility_range_end_margin if detail>0. else 0.
+		objet.visibility_range_end=Portees.fin_visible(maxf(objets_limites[objet],detail+marge))
+	terroir.portee(detail)
 
 func regler(o: Dictionary) -> void:
-	profil_sol=o.qualite
-	_feuillage(o.vegetation >= 3)
+	hameau.options=o.duplicate()
+	profil_sol=Portees.niveau(o)
+	var detail:=Portees.detail(o)
+	_portee_des_modeles(detail)
+	_feuillage(o.vegetation >= 3 or detail>0.)
 	ambiance.regler(o)
 	atelier.regler(o)
 	frondaison.regler(o,feuilles,ambiance.futaie)
-	foyer.regler(o)
-	prairie.regler(o)
-	herbier.regler(o,frondaison.BAS[o.vegetation])
+	if foyer: foyer.regler(o)
+	if hameau.jardins_actifs(): prairie.regler(o)
+	herbier.regler(o,frondaison.BAS[o.vegetation]+detail)
 	feuilles.set_shader_parameter("densite_ombre",[.0,.243,.418,.778,1.][o.ombres])
 	feuilles.set_shader_parameter("prairie",Prairie.HERBE[o.vegetation])
 	feuilles.set_shader_parameter("froment",Prairie.BLE[o.vegetation])
 	for mat in [terre,enduit,ambiance.lointain]:
-		mat.set_shader_parameter("qualite",o.qualite)
+		mat.set_shader_parameter("qualite",4 if detail>0. else profil_sol)
 	enduit.set_shader_parameter("soir",o.soir)
 	enduit.set_shader_parameter("vent",o.vent)
 	feuilles.set_shader_parameter("vent",o.vent)
@@ -323,11 +343,15 @@ func regler(o: Dictionary) -> void:
 	terre.set_shader_parameter("soir",o.soir)
 	for mat in [terre,enduit,feuilles]:
 		mat.set_shader_parameter("limite",float(o.horizon))
+		mat.set_shader_parameter("plein_detail",Portees.portee_shader(detail))
 		mat.set_shader_parameter("soleil",ambiance.soleil.global_basis.z)
 	terre.set_shader_parameter("vent",o.vent)
 	var debut:=Time.get_ticks_usec()
 	couvert.budget_us=850 if get_viewport().use_xr else 1200
 	couvert.regler(o)
+	plateau.regler(o)
+	var cam:=get_viewport().get_camera_3d()
+	hameau.suivre(cam.global_position if cam else plateau.marcheur,plateau.marcheur,true)
 	if not statistiques.has("premier_couvert_ms"):
 		statistiques["premier_couvert_ms"]=(Time.get_ticks_usec()-debut)*.001
 		statistiques["lots"]=couvert.lots

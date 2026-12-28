@@ -1,5 +1,8 @@
 extends Control
 
+const Portees = preload("res://rendu/portees.gd")
+
+var guide: RefCounted
 var fonte: Font
 var dico: Font
 var info := {}
@@ -51,6 +54,7 @@ func _draw() -> void:
 				else:
 					draw_line(Vector2(xx,30),Vector2(xx,36),Color.WHITE,1.2,true)
 			draw_colored_polygon([Vector2(x-4,17),Vector2(x+4,17),Vector2(x,24)],OR)
+		if guide and not mode_libre: _traversee()
 		if afficher_visee:
 			draw_circle(size*.5,2.9,Color(.07,.1,.1,.49),true,-1.,true)
 			draw_circle(size*.5,1.6,Color(1,1,.96,.78),true,-1.,true)
@@ -65,17 +69,37 @@ func _draw() -> void:
 			var n := fonte.get_string_size(texte,HORIZONTAL_ALIGNMENT_CENTER,-1,17).x+46.
 			draw_rect(Rect2((size.x-n)*.5,size.y-84,n,46),Color(ENCRE,.83*a))
 			_centre(texte,fonte,size.y-55,17,Color(1,.995,.934,a))
-		if distance > 284.0 and not mode_libre:
-			_centre("Limite de marche    ·    %.0f m"%maxf(0.,300.-distance),fonte,size.y-112,17,OR)
+		if distance > 4984.0 and not mode_libre:
+			_centre("Rebord du plateau    ·    %.0f m"%maxf(0.,5000.-distance),fonte,size.y-112,17,OR)
 	if actif and technique and not info.is_empty():
 		_graphique()
 	if not erreur.is_empty():
 		_centre(erreur,fonte,size.y-25,17,Color("ffba9a"))
 
+func _traversee() -> void:
+	var msg:String=guide.indication()
+	var longueur:=maxf(259.,fonte.get_string_size(msg,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+82.)
+	var x:=Vector2(35.,size.y-151.)
+	var teinte:=OR if guide.ecart>10. or guide.denivele!=0. else EAU
+	draw_rect(Rect2(x,Vector2(longueur,62)),Color(ENCRE,.84))
+	draw_string(fonte,x+Vector2(57,30),msg,HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("fffae9"))
+	draw_rect(Rect2(x+Vector2(57,43),Vector2(longueur-76.,3)),Color(teinte,.25))
+	var part:=clampf(guide.avance/guide.longueur,.0,1.)
+	draw_rect(Rect2(x+Vector2(57,43),Vector2((longueur-76.)*part,3)),teinte)
+	var pivot:=x+Vector2(29,31)
+	draw_circle(pivot,17.,Color(teinte,.44),false,1.,true)
+	if guide.denivele!=0.:
+		var y:=signf(guide.denivele)
+		draw_polyline([pivot+Vector2(-8,4*y),pivot+Vector2(0,-5*y),pivot+Vector2(8,4*y)],teinte,3.,true)
+		return
+	draw_set_transform(pivot,angle-guide.direction)
+	draw_colored_polygon([Vector2(0,-13),Vector2(8,10),Vector2(0,6),Vector2(-8,10)],teinte)
+	draw_set_transform(Vector2.ZERO)
+
 func _graphique() -> void:
 	var o := Vector2(size.x-402,22)
-	draw_rect(Rect2(o,Vector2(380,335)),ENCRE)
-	draw_rect(Rect2(o,Vector2(4,335)),EAU)
+	draw_rect(Rect2(o,Vector2(380,360)),ENCRE)
+	draw_rect(Rect2(o,Vector2(4,360)),EAU)
 	var x := o+Vector2(19,31)
 	var titre := "%.1f i/s   ·   %.1f ms   ·   cible %.0f"%[info.fps,info.p50_ms,info.cible]
 	draw_string(fonte,x,titre,HORIZONTAL_ALIGNMENT_LEFT,-1,20,EAU)
@@ -97,6 +121,7 @@ func _graphique() -> void:
 		"%d secteurs (+%d)   %.1f Mio   %.2f ms"%[info.secteurs.actifs,info.secteurs.attente,info.secteurs.tampons_octets/1048576.,info.secteurs.cout_us*.001],
 		"%s   ·   %.1f m/s   ·   %.0f m"%[info.mode,info.vitesse,info.distance_m],
 		"X %+.2f    Y %.2f    Z %+.2f"%info.position,
-		"%s   ·   %d %%   ·   %d m"%[info.profil,info.echelle,info.horizon]]
+		"%s   ·   %d %%   ·   Visibilité %s"%[info.profil,info.echelle,Portees.libelle(info.horizon)],
+		"Détail   "+Portees.indications(info)]
 	for i in textes.size():
-		draw_string(fonte,x+Vector2(0,105+25*i),textes[i],HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("eff5e9") if i!=7 else OR)
+		draw_string(fonte,x+Vector2(0,105+25*i),textes[i],HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("eff5e9") if i<7 else OR)

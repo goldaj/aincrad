@@ -5,10 +5,13 @@ signal ajuster(cle: String, valeur: Variant)
 signal point(numero: int)
 
 const Prefs = preload("res://preferences.gd")
+const Portees = Prefs.Portees
 const Marche = preload("res://marche.gd")
 const Fond = preload("res://interface/ecrin.gd")
 const Hud = preload("res://interface/hud.gd")
 const Carte = preload("res://interface/carte.gd")
+const Guide = preload("res://plateau/guide.gd")
+const Voyages = preload("res://interface/voyages.gd")
 const BLANC = Color("fff7de")
 const OR = Color("f5cd80")
 const MENTHE = Color("8bdfcb")
@@ -33,6 +36,20 @@ var pref: RefCounted
 var du_jeu: Node3D
 var suivant: Control
 var carte: Control
+var promenades:=false
+var pistes: Array[RefCounted]=[]
+var famille:=1
+var choix:=0
+var retour:=false
+var selection_trace: RefCounted
+var legende: Label
+var note_trace: Label
+var regard: Label
+var recadrer: Label
+var lancer: Button
+var region:=0
+var reperes: Dictionary={}
+var origine_plan: Label
 var ligne := 0
 var contenu: Control
 var panneau: Control
@@ -166,10 +183,11 @@ func ouvrir(nom: String) -> void:
 		_accueil()
 	else:
 		panneau = _zone(corps,Rect2(0,0,1080,728),Color("0d2832f8"))
-		_label(panneau,"A I N C R A D     /     0 1",39,25,399,29,14,OR,gras)
-		_label(panneau,"Réglages" if page=="options" else "Le village et ses abords",36,49,746,61,49,BLANC,titre)
-		_bouton(panneau,"Retour    Échap",Rect2(867,38,172,49),func():action.emit("retour"),false,true)
+		var retour:="Valider    Échap" if page=="options" else "Retour    Échap"
+		_bouton(panneau,retour,Rect2(867,28,172,42),func():action.emit("retour"),false,true)
 		if page=="options":
+			_label(panneau,"A I N C R A D     /     0 1",39,25,399,29,14,OR,gras)
+			_label(panneau,"Réglages",36,49,746,61,49,BLANC,titre)
 			_options()
 		else:
 			_plan()
@@ -181,13 +199,13 @@ func _accueil() -> void:
 	panneau = Control.new()
 	panneau.size = Vector2(434,810)
 	corps.add_child(panneau)
-	_label(panneau,"A I N C R A D",90,75,349,32,21,OR,gras)
+	_label(panneau,"P R O M E N A D E",90,75,349,32,19,OR,gras)
 	_label(panneau,"PREMIER PLATEAU",91,107,349,25,13,CLAIR,gras)
-	_label(panneau,"Horunka",0,133,511,119,98,BLANC,titre)
+	_label(panneau,"Aincrad",0,133,511,119,104,BLANC,titre)
 	var descriptions := [
-		["Reprendre" if pause else "Entrer dans le village", "jouer", "Entrée"],
+		["Reprendre" if pause else "Partir d’Horunka", "jouer", "Entrée"],
 		["Marche" if pause and hud.mode_libre else "Caméra libre", "libre", "F"],
-		["Plan du village","plan","M"],
+		["Carte du plateau","plan","M"],
 		["Réglages","options",""],
 		["Lancer en VR","vr","OpenXR"],
 		["Quitter","quitter",""]]
@@ -247,11 +265,25 @@ func estimer() -> void:
 	var d: Vector2i = pref.dimensions(taille)
 	var aa: int = 1 << int(options.aa)
 	var charge: int = pref.echantillons(taille)
-	var lourd := charge>=32000000
+	var plein:=Portees.detail(options)
+	var lourd:=charge>=32000000 or plein>=100.
+	if onglet==0:
+		var prereglage:=contenu.get_node("Prereglage") as OptionButton
+		prereglage.text=Prefs.nom_qualite(options,true)
 	var premiere := "Rendu ≈ %d × %d   ·   %s   ·   %.1f M échantillons"%[d.x,d.y,"MSAA %d×"%aa if aa>1 else "Sans MSAA",charge/1000000.]
 	var seconde := "Charge très élevée   ·   Risque de saturation du GPU" if lourd else "Le rendu change au retour."
+	if lourd and plein>0.:
+		seconde = "Plein détail   ·   Charge élevée   ·   Saturation du GPU possible"
+	elif plein>0.:
+		seconde = ("Visibilité étendue   ·   Plein détail   ·   Charge accrue" if options.horizon>1800
+			else "Plein détail   ·   Charge accrue sur toute la vue")
+	elif not lourd and options.horizon>1800:
+		seconde = "Visibilité étendue   ·   Chargement plus important au retour"
+	if onglet==0 and options.detail>options.horizon:
+		seconde = "Plein détail limité à %s par la visibilité"%Portees.libelle(options.horizon)
+		if lourd: seconde += "   ·   Charge élevée"
 	pied.text = premiere+"\n"+seconde
-	pied.add_theme_color_override("font_color",Color("ffb382") if lourd else CLAIR)
+	pied.add_theme_color_override("font_color",Color("ffb382") if lourd or plein>0. else CLAIR)
 
 func _onglet(i: int) -> void:
 	onglet = posmod(i,4)
@@ -262,10 +294,44 @@ func _valeur(cle: String, valeur: Variant) -> void:
 	_appliquer_hud()
 
 func _nom(s: String) -> float:
-	var y := ligne*48.
+	var y := ligne*(44. if onglet==0 else 48.)
 	_label(contenu,s,6,y,337,41,17,BLANC,gras)
 	ligne += 1
 	return y
+
+func _portee(plein: bool) -> void:
+	var cle := "detail" if plein else "horizon"
+	var y := _nom("Distance de plein détail" if plein else "Distance de visibilité")
+	var valeurs := Portees.crans(plein)
+	var position_: int = valeurs.find(options[cle])
+	# Préserver les valeurs intermédiaires d’un ancien fichier de profil.
+	if position_<0:
+		position_ = 0
+		while position_<valeurs.size()-1 and valeurs[position_]<options[cle]:
+			position_+=1
+		valeurs.insert(position_,options[cle])
+	var slider := HSlider.new()
+	slider.name = "PleinDetail" if plein else "Visibilite"
+	slider.tooltip_text = ("Le plein détail conserve les modèles proches sur la distance choisie. Même à 10 m, il augmente la charge sur toute la vue. Le dernier cran suit la visibilité." if plein
+		else "Ajuste la visibilité indépendamment des détails. Le dernier cran montre le plateau sans limite de distance.")
+	slider.min_value = 0
+	slider.max_value = valeurs.size()-1
+	slider.step = 1
+	slider.value = position_
+	_reglette(slider,y,422.)
+	var texte_valeur := _label(contenu,Portees.libelle(options[cle]),802,y,192,41,17,MENTHE,gras,HORIZONTAL_ALIGNMENT_RIGHT)
+	slider.value_changed.connect(func(v: float):
+		var metres := valeurs[roundi(v)]
+		_valeur(cle,metres)
+		texte_valeur.text = Portees.libelle(metres))
+
+func _reglette(slider: HSlider, y: float, largeur: float) -> void:
+	slider.position = Vector2(371,y+7)
+	slider.size = Vector2(largeur,29)
+	slider.add_theme_stylebox_override("slider",_style(SOURD,4))
+	slider.add_theme_stylebox_override("grabber_area",_style(MENTHE,4))
+	slider.add_theme_stylebox_override("grabber_area_highlight",_style(OR,4))
+	contenu.add_child(slider)
 
 func _curseur(nom: String, cle: String, a: float, b: float, pas: float, format_: String, mult:=1.) -> void:
 	var y := _nom(nom)
@@ -274,12 +340,7 @@ func _curseur(nom: String, cle: String, a: float, b: float, pas: float, format_:
 	slider.max_value = b
 	slider.step = pas
 	slider.value = options[cle]
-	slider.position = Vector2(371,y+7)
-	slider.size = Vector2(325 if cle=="echelle" else 460,29)
-	slider.add_theme_stylebox_override("slider",_style(SOURD,4))
-	slider.add_theme_stylebox_override("grabber_area",_style(MENTHE,4))
-	slider.add_theme_stylebox_override("grabber_area_highlight",_style(OR,4))
-	contenu.add_child(slider)
+	_reglette(slider,y,325. if cle=="echelle" else 460.)
 	var automatique: Button
 	if cle == "echelle":
 		automatique = _bouton(contenu,"Auto · oui" if options.auto_echelle else "Auto · non",Rect2(717,y,130,40),
@@ -294,6 +355,10 @@ func _curseur(nom: String, cle: String, a: float, b: float, pas: float, format_:
 func _liste(nom: String, cle: String, noms: Array, valeurs: Array=[]) -> void:
 	var y := _nom(nom)
 	var c := OptionButton.new()
+	if cle=="qualite":
+		c.name="Prereglage"
+		c.allow_reselect=true
+		c.tooltip_text="Choisis à nouveau ce préréglage pour rétablir ses distances et ses options graphiques."
 	c.position = Vector2(368,y+1)
 	c.size = Vector2(626,40)
 	c.add_theme_font_size_override("font_size",16)
@@ -323,10 +388,11 @@ func _aide(s: String, y: float) -> void:
 
 func _affichage() -> void:
 	_liste("Préréglage graphique","qualite",Prefs.NOMS)
-	_curseur("Distance de visibilité","horizon",120,1800,10,"%d m")
+	_portee(false)
+	_portee(true)
 	_curseur("Résolution du rendu","echelle",55,160,5,"%d %%")
 	_liste("Ombres","ombres",["Désactivées","Courtes","Moyennes","Longues","Très longues"])
-	_liste("Végétation","vegetation",Prefs.NOMS)
+	_liste("Végétation","vegetation",Prefs.VEGETATION)
 	_liste("Anticrénelage","aa",Prefs.AA)
 	_curseur("Lumière du soir","soir",0,1,.05,"%d %%",100.)
 	_curseur("Vent","vent",0,1.5,.05,"%d %%",100.)
@@ -349,9 +415,11 @@ func _casque() -> void:
 		_bouton(contenu,["Rift CV1","Quest 1 · PC VR","OpenXR"][i],Rect2(369+i*211,y,201,40),func():_valeur("profil_vr",s),pref.profil_vr==s,true)
 	_label(contenu,"La VR démarre dans une nouvelle session.",6,74,996,36,23,BLANC,gras)
 	_aide("Branche le casque et vérifie que son logiciel PC est actif comme environnement OpenXR. Le Quest de première génération nécessite une liaison PC VR compatible. Le jeu reste accessible sur écran en cas d’échec.",127.)
-	_aide("Dans le casque, vise avec la gâchette et relâche pour te téléporter. Le stick droit tourne par crans. X ouvre les réglages, B active la marche et Y recentre. La qualité, la portée et l’échelle se règlent aussi depuis le casque.",223.)
+	_aide("Gâchette pour te téléporter, B pour marcher et Y pour recentrer. X ouvre le menu. Dans Destinations, choisis une région et un lieu au stick droit, puis valide avec A. Sur la ligne Qualité, Y rappelle le préréglage. X applique et ferme le menu.",223.)
 	_bouton(contenu,"Lancer en VR",Rect2(5,339,259,59),func():action.emit("vr"),true)
-	_label(contenu,"Échelle du monde fixe    ·    1 unité = 1 m",308,343,658,50,17,MENTHE)
+	var secours:=_bouton(contenu,"Lancer avec le rendu VR par défaut",Rect2(282,339,409,59),func():action.emit("vr_secours"),false,true)
+	secours.tooltip_text = "Rétablit les paramètres graphiques de ce casque. Garde tes commandes et les réglages du PC."
+	_label(contenu,"Échelle du monde    ·    1 unité = 1 m",711,343,290,50,16,MENTHE)
 
 func _diagnostic() -> void:
 	_bascule("Affichage technique    ·    F3","infos")
@@ -363,16 +431,178 @@ func _diagnostic() -> void:
 	_bouton(contenu,"Ouvrir les journaux",Rect2(5,325,286,52),func():action.emit("journaux"),false,true)
 	_bouton(contenu,"Ouvrir les captures",Rect2(312,325,286,52),func():action.emit("captures"),false,true)
 
-func _plan() -> void:
-	carte = Carte.new()
-	carte.position = Vector2(39,124)
-	carte.size = Vector2(656,557)
+func region_plan(i: int) -> void:
+	region=posmod(i,Marche.REGIONS.size())
+	ouvrir("plan")
+
+func _accentuer(id: int) -> void:
+	if page!="plan" or not is_instance_valid(carte): return
+	carte.accentuer(id)
+	for index in reperes:
+		var b:Button=reperes[index]
+		if not is_instance_valid(b): continue
+		var couleur:=MENTHE if index==id else BLANC
+		b.add_theme_color_override("font_color",couleur)
+		b.add_theme_color_override("font_focus_color",couleur)
+	if is_instance_valid(origine_plan):
+		if id<0:
+			origine_plan.text="Choisis une étape pour t’y rendre."
+			return
+		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
+		origine_plan.text=provenance+"   ·   "+("Horunka" if id==0 and region==0 else Marche.POINTS[id][0])
+
+func basculer_plan() -> void:
+	promenades=not promenades
+	ouvrir("plan")
+
+func onglet_carte(sens: int) -> void:
+	if promenades:
+		serie(posmod(famille+sens,Guide.GROUPES.size()))
+	else:
+		region_plan(region+sens)
+
+func serie(groupe: int) -> void:
+	famille=groupe
+	choix=0
+	ouvrir("plan")
+
+func inverser() -> void:
+	retour=not retour
+	ouvrir("plan")
+
+func _confirmer_piste(i: int) -> void:
+	choisir_piste(i)
+	lancer.grab_focus()
+
+func choisir_piste(i: int) -> void:
+	choix=i
+	selection_trace=pistes[choix]
+	carte.montrer(selection_trace)
+	var halte:String=selection_trace.a_voir(options.horizon)
+	recadrer.visible=not halte.is_empty()
+	regard.text=halte if not halte.is_empty() else "Distance sur le tracé    ·    Clic droit pour le recadrer"
+	for j in pistes.size():
+		var b:Button=reperes[j]
+		var normal:=j==choix
+		b.add_theme_stylebox_override("normal",_style(Color("30514f") if normal else Color(SOURD,.84),5,MENTHE if normal else Color(CLAIR,.15),2 if normal else 1))
+		b.add_theme_color_override("font_color",MENTHE if normal else BLANC)
+		b.add_theme_color_override("font_focus_color",MENTHE if normal else BLANC)
+	legende.text="A   "+selection_trace.depart+"      →      B   "+selection_trace.but
+	var actif:bool=hud.guide!=null and hud.guide.groupe==famille and hud.guide.indice==choix and hud.guide.inverse==retour
+	lancer.text="Reprendre la promenade" if actif else "Partir du point A"
+	note_trace.text="Depuis ta position actuelle" if actif else "Place le marcheur au départ"
+
+func _onglet_plan(nom: String, rect: Rect2, fn: Callable, actif: bool, px: int) -> Button:
+	var tab:=_bouton(panneau,nom,rect,fn,actif,true)
+	tab.add_theme_font_size_override("font_size",px)
+	for etat in ["normal","hover","pressed","focus"]:
+		var style:=tab.get_theme_stylebox(etat) as StyleBoxFlat
+		style.content_margin_left=6
+		style.content_margin_right=6
+	return tab
+
+func _promenades() -> void:
+	pistes.clear()
+	_label(panneau,"Promenades à pied",36,13,425,61,44,BLANC,titre)
+	if hud.guide:
+		_bouton(panneau,"Arrêter le suivi",Rect2(392,28,152,42),func():action.emit("arreter"),false,true)
+	_bouton(panneau,"Destinations",Rect2(557,28,140,42),basculer_plan,false,true)
+	_bouton(panneau,"Ma position",Rect2(708,28,144,42),func():carte.recentrer(),false,true)
+	# Laisser le même blanc autour de « Cité » et de « Découvertes »,
+	# même si le fichier de police ou le nombre de familles change.
+	var utilisable:=656.-7.*(Guide.GROUPES.size()-1)
+	var largeurs:=PackedFloat32Array()
+	for nom: String in Guide.GROUPES:
+		var largeur:=ceilf(gras.get_string_size(nom,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x)
+		utilisable-=largeur
+		largeurs.append(largeur)
+	var gauche:=39.
+	for j in Guide.GROUPES.size():
+		var droite:=gauche+largeurs[j]+utilisable/Guide.GROUPES.size()
+		var rect:=Rect2(roundf(gauche),83,roundf(droite)-roundf(gauche),39)
+		var tab:=_onglet_plan(Guide.GROUPES[j],rect,func():serie(j),j==famille,16)
+		tab.tooltip_text="Tab pour parcourir les familles de promenades"
+		gauche=droite+7.
+	_bouton(panneau,"Inverser le sens",Rect2(715,83,324,39),inverser,retour,true)
+	carte=Voyages.new()
+	carte.position=Vector2(39,142)
+	carte.size=Vector2(656,512)
 	panneau.add_child(carte)
-	carte.initialiser(du_jeu,position_carte,angle_carte,texte)
-	for i in Marche.POINTS.size():
-		var c: String = "%02d    %s"%[i+1,Marche.POINTS[i][0]]
-		var b := _bouton(panneau,c,Rect2(724,124+i*53,314,44),func():point.emit(i),i==0,true)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		if i==0:
-			commande = b
-	_label(panneau,"Choisis un lieu pour t’y rendre.",724,614,328,47,16,CLAIR)
+	carte.initialiser(du_jeu,position_carte,angle_carte,texte,gras,0)
+	legende=_label(panneau,"",39,657,651,35,17,OR,gras)
+	regard=_label(panneau,"",39,687,651,25,15,CLAIR)
+	for j in Guide.CHOIX[famille].size():
+		var chemin:=Guide.new()
+		chemin.preparer(du_jeu.plateau.reseau,famille,j,retour)
+		pistes.append(chemin)
+		var nom:=chemin.depart+"  →  "+chemin.but
+		var b:=_bouton(panneau,nom,Rect2(715,142+j*51,324,44),_confirmer_piste.bind(j),false,true)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size",15)
+		b.tooltip_text="Tracé du projet    ·    "+Guide.mesure(chemin.longueur)+"\nSélectionner pour voir le départ A et l’arrivée B."
+		var d:=_label(b,Guide.mesure(chemin.longueur),234,0,81,44,14,CLAIR,texte,HORIZONTAL_ALIGNMENT_RIGHT)
+		b.mouse_entered.connect(func(): d.add_theme_color_override("font_color",ENCRE))
+		b.mouse_exited.connect(func(): d.add_theme_color_override("font_color",CLAIR))
+		reperes[j]=b
+		if j==choix: commande=b
+	_label(panneau,"Tracés et décors du projet",715,551,324,24,15,CLAIR)
+	recadrer=_label(panneau,"Clic droit sur le plan pour le recadrer",715,573,324,21,14,CLAIR)
+	lancer=_bouton(panneau,"Partir du point A",Rect2(715,602,324,52),func():action.emit("suivre"),true)
+	note_trace=_label(panneau,"",715,662,324,34,15,CLAIR,texte,HORIZONTAL_ALIGNMENT_CENTER)
+	choisir_piste(choix)
+
+func _plan() -> void:
+	reperes.clear()
+	if promenades:
+		_promenades()
+		return
+	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
+	marches.tooltip_text="I    Choisir un parcours à pied"
+	_label(panneau,"Carte du premier plateau",36,13,640,61,44,BLANC,titre)
+	var pas:=1006./Marche.REGIONS.size()
+	for i in Marche.REGIONS.size():
+		var rect:=Rect2(39+roundf(i*pas),83,floorf(pas)-6.,39)
+		var tab:=_onglet_plan(Marche.REGIONS[i][0],rect,func():region_plan(i),region==i,15)
+		tab.tooltip_text="Tab pour parcourir les régions"
+	var local:bool=region==1
+	carte=Carte.new() if local else Voyages.new()
+	carte.position=Vector2(39,142)
+	carte.size=Vector2(656,512)
+	panneau.add_child(carte)
+	if local:
+		carte.initialiser(du_jeu,position_carte,angle_carte,texte)
+	else:
+		carte.initialiser(du_jeu,position_carte,angle_carte,texte,gras,region)
+		_bouton(panneau,"Ma position",Rect2(708,28,144,42),func():carte.recentrer(),false,true)
+	carte.arrivee.connect(func(i:int):point.emit(i))
+	carte.survol.connect(_accentuer)
+	var ids:Array=Marche.REGIONS[region][1]
+	var ici:=Vector2(position_carte.x,position_carte.z)
+	for i in ids.size():
+		var id:int=ids[i]
+		var q:Array=Marche.POINTS[id]
+		var distance:=ici.distance_to(Vector2(q[1],q[2]))
+		var c: String="%02d    %s"%[i+1,q[0]] if local else "%d    %s"%[i+1,"Horunka" if id==0 else q[0]]
+		var b:=_bouton(panneau,c,Rect2(715,142+i*49,324,42),func():point.emit(id),false,true)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		var appui:Array=du_jeu.plateau.reseau.appuis[id]
+		b.tooltip_text="%s\nPosition et décor interprétés par le projet"%appui[1]
+		if appui[0]!="":
+			b.tooltip_text+="\nAtlas V2 · "+appui[2]
+			if appui[3]!="": b.tooltip_text+="\nLectures · "+appui[3]
+			if appui[4]!="": b.tooltip_text+="\nApports de lecteurs · "+appui[4]
+		b.add_theme_stylebox_override("normal",_style(Color(SOURD,.84),5,Color(CLAIR,.15),1))
+		var d:="%.1f km"%(distance*.001) if distance>=1000. else "%d m"%roundi(distance)
+		var dist:=_label(b,d.replace(".",","),235,0,74,42,14,CLAIR,texte,HORIZONTAL_ALIGNMENT_RIGHT)
+		b.mouse_entered.connect(func():_accentuer(id); dist.add_theme_color_override("font_color",ENCRE))
+		b.mouse_exited.connect(func():dist.add_theme_color_override("font_color",CLAIR))
+		b.focus_entered.connect(func():_accentuer(id))
+		reperes[id]=b
+		if i==0: commande=b
+	origine_plan=_label(panneau,"",715,587,325,57,15,OR,gras)
+	origine_plan.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_label(panneau,"Distances à vol d’oiseau",715,633,322,35,14,CLAIR)
+	var aide:="Tab    Régions      •      M    Fermer le plan" if local else "Molette    Zoomer      •      Glisser    Déplacer      •      Clic droit    Vue d’ensemble"
+	_label(panneau,aide,39,666,670,34,15,CLAIR)
+	_label(panneau,"Positions et décors interprétés",715,666,328,34,14,CLAIR)
+	_accentuer(ids[0])

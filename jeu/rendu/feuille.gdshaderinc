@@ -1,9 +1,15 @@
 #include "res://rendu/vent.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform float vent=1.;
-uniform float portee=10.7;
-uniform bool couronne=false;
+uniform vec3 rayons=vec3(10.7,18.3398,48.);
+uniform float plein_detail=0.;
+#ifdef CIME
+const bool couronne=true;
+const bool pleine_terre=false;
+#else
+const bool couronne=false;
 uniform bool pleine_terre=false;
+#endif
 uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
 uniform float joint=0.;
 uniform bool grimpante=false;
@@ -29,7 +35,8 @@ void vertex(){
 	altitude=clamp(VERTEX.y,.0,1.3);
 	if(couronne){
 		// Réduire les repousses derrière la silhouette lointaine sans aucune transparence.
-		float r=1.-smoothstep(portee*.842,portee+1.24,length(pied-CAMERA_POSITION_WORLD));
+		float portee=pied.y>rayons.z ? rayons.y : rayons.x;
+		float r=1.-smoothstep(portee*.842,portee+1.24,max(.0,length(pied-CAMERA_POSITION_WORLD)-plein_detail));
 		VERTEX*=r;
 		axe*=r;
 	}

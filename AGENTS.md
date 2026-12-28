@@ -55,7 +55,7 @@ Documenter et fiabiliser les outils effectivement employés pour le livrable en 
 
 Pour la suite du premier plateau, lire la [feuille de route et le point de reprise](docs/atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). **Horunka sert de référence de qualité.** Représenter l’ensemble du plateau et étendre la promenade par régions reliées. Développer les outils à partir des besoins rencontrés, préserver les compositions propres à chaque lieu et vérifier les répétitions en marchant. Actualiser la reprise à chaque livraison.
 
-Pour les prochaines évolutions du rendu, préserver Ultra et prévoir [deux portées manuelles et un profil Max](docs/atelier/portees-de-rendu.md) au-dessus d’Ultra. Le joueur pourra régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunira les deux extrêmes.
+Pour les prochaines évolutions du rendu, préserver Ultra et les [deux portées manuelles et le profil Max](docs/atelier/portees-de-rendu.md) introduits en 0.3.0. Le joueur peut régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunit les deux extrêmes. Lire le [bilan de la promenade](docs/plateau/revue.md) et ses réserves avant une nouvelle extension.
 
 La première cible reste une promenade solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.
 

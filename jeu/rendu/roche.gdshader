@@ -6,6 +6,7 @@ uniform sampler2D normale_scan : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D arm : filter_linear_mipmap;
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float soir=0.;
+uniform float plein_detail=0.;
 varying vec3 monde;
 varying float croissance;
 varying flat float variation;
@@ -45,9 +46,10 @@ void fragment() {
 	vec3 pt=monde*1.467;
 	vec3 dx=dFdx(pt);
 	vec3 dy=dFdy(pt);
-	if (loin<12. && qualite>0) {
-		float part=1.-smoothstep(3.82,12.,loin);
-		float relief=1.-smoothstep(1.46,4.52,loin);
+	float distance_detail=max(.0,loin-plein_detail);
+	if (distance_detail<12. && qualite>0) {
+		float part=1.-smoothstep(3.82,12.,distance_detail);
+		float relief=1.-smoothstep(1.46,4.52,distance_detail);
 		vec3 poids=n*n;
 		poids*=poids*poids;
 		poids/=max(.001,poids.x+poids.y+poids.z);

@@ -1,8 +1,17 @@
 extends Node3D
+
+const Portees = preload("res://rendu/portees.gd")
 ## Les carrés masqués par le relief ne nécessitent aucune génération au fil des pas.
 ## Des instances partagées se recalent sur la grille. Leur vent dépend du monde.
 const BLOC = 6
 const SECTION = 3
+const LIMITE_VILLAGE = 335.
+# Jusqu’à deux crans de détail sur PC, les lots mobiles couvrent toute la
+# portée pour un coût inférieur à l’installation des parcelles du village.
+const MOBILE = 20.
+const LOT_HERBE = 18
+const LOT_BLE = 6
+var plein_detail:=.0
 const VUE_GRAIN = [0., 0., 2.25, 3.34, 4.65]
 const HERBE = [7.,10.,15.,25.,42.]
 const BLE = [3.,4.5,6.5,9.,15.]
@@ -96,17 +105,62 @@ func _parcelle(racine: Node3D,modele: String,portee: float,ombres: bool) -> void
 			carre.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombres else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			racine.add_child(carre)
 
+# Sur une grande portée, le nombre de carreaux dépend de l’emprise réelle
+# des cultures, jamais de la taille du disque de visibilité. Un seul tampon
+# par géométrie, déplacé avec le nœud. Les carreaux restent immobiles.
+func _parcelle_etendue(racine: Node3D, ble: bool) -> void:
+	for ancien in racine.get_children(): ancien.free()
+	racine.position=Vector3.ZERO
+	racine.visible=true
+	var taille:=LOT_BLE if ble else LOT_HERBE
+	var pieds:=_pieds("FromentMur" if ble else "Drue",taille)
+	var cadre:=ceili(LIMITE_VILLAGE/taille)
+	for i in range(-cadre,cadre):
+		for j in range(-cadre,cadre):
+			var centre:=Vector2(i+.5,j+.5)*taille
+			if centre.length()>LIMITE_VILLAGE+taille*.708: continue
+			if ble and not _dans_les_bles(centre,taille*.708+.64): continue
+			var carre:=MultiMeshInstance3D.new()
+			carre.multimesh=pieds
+			carre.material_override=tapis
+			carre.position=Vector3(i*taille,0,j*taille)
+			carre.lod_bias=8.
+			carre.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre>=3 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			carre.visibility_range_end=Portees.fin_visible(plein_detail+(BLE[qualite] if ble else HERBE[qualite])+taille*.708+4.)
+			racine.add_child(carre)
+			_borne(carre,ble)
+
+func retirer() -> void:
+	for racine in [herbe,cultures]:
+		for carre in racine.get_children(): carre.free()
+	courant=null
+	minutieux=null
+	qualite=-1
+	plein_detail=0.
+	visible=false
+
 func regler(o: Dictionary) -> void:
 	tapis.set_shader_parameter("vent",o.vent)
 	tapis.set_shader_parameter("soir",o.soir)
-	if o.vegetation==qualite and o.ombres==ombre:
+	var demande:=Portees.detail(o)
+	if o.vegetation==qualite and o.ombres==ombre and demande==plein_detail:
 		return
+	var actualiser:bool=plein_detail>MOBILE and demande>MOBILE and o.vegetation==qualite and o.ombres==ombre
+	plein_detail=demande
+	tapis.set_shader_parameter("plein_detail",Portees.portee_shader(plein_detail))
 	qualite=o.vegetation
 	ombre=o.ombres
 	tapis.set_shader_parameter("prairie",HERBE[qualite])
 	tapis.set_shader_parameter("froment",BLE[qualite])
-	_parcelle(herbe,GRAMINEES[qualite],HERBE[qualite],ombre>=3)
-	_parcelle(cultures,CEREALES[qualite],BLE[qualite],ombre>=3)
+	if actualiser:
+		for carre in herbe.get_children(): carre.visibility_range_end=Portees.fin_visible(plein_detail+HERBE[qualite]+LOT_HERBE*.708+4.)
+		for carre in cultures.get_children(): carre.visibility_range_end=Portees.fin_visible(plein_detail+BLE[qualite]+LOT_BLE*.708+4.)
+	elif plein_detail>MOBILE:
+		_parcelle_etendue(herbe,false)
+		_parcelle_etendue(cultures,true)
+	else:
+		_parcelle(herbe,"Drue" if plein_detail>0. else GRAMINEES[qualite],HERBE[qualite]+plein_detail,ombre>=3)
+		_parcelle(cultures,"Froment" if plein_detail>0. else CEREALES[qualite],BLE[qualite]+plein_detail,ombre>=3)
 	repere=Vector2i(78933,89174)
 	repere_grain=repere
 
@@ -115,6 +169,7 @@ func _borne(carre: MultiMeshInstance3D, ble:bool) -> void:
 	# Évaluer seulement quand la grille suit le promeneur, jamais sur chaque brin.
 	var o := carre.global_position
 	var largeur := SECTION if ble else BLOC
+	if plein_detail>MOBILE: largeur=LOT_BLE if ble else LOT_HERBE
 	var milieu := (cote-1)*.5
 	var x0:=clampi(floori((o.x-.11)/pas+milieu),0,cote-2)
 	var z0:=clampi(floori((o.z-.11)/pas+milieu),0,cote-2)
@@ -127,7 +182,7 @@ func _borne(carre: MultiMeshInstance3D, ble:bool) -> void:
 			var h:=relief[z*cote+x]
 			bas=minf(bas,h)
 			haut=maxf(haut,h)
-	if maxf(absf(o.x),absf(o.z))<170.:
+	if maxf(absf(o.x),absf(o.z))<maxi(170,160+largeur):
 		bas-=1.13
 		haut+=1.13
 	var taille:=2.04 if ble else 1.07
@@ -138,6 +193,11 @@ func _process(_delta: float) -> void:
 	if not cam or qualite < 0:
 		return
 	var p := cam.global_position
+	if plein_detail>MOBILE:
+		visible=true
+		return
+	visible = absf(p.y)<97.+HERBE[qualite]+plein_detail and Vector2(p.x,p.z).length()<LIMITE_VILLAGE+HERBE[qualite]+plein_detail+3.
+	if not visible: return
 	var zone := Vector2i(floori(p.x),floori(p.z))
 	if zone!=repere:
 		repere=zone
@@ -149,16 +209,15 @@ func _process(_delta: float) -> void:
 		repere_grain=grain
 		var point := (Vector2(grain)+Vector2(.5,.5))*SECTION
 		cultures.global_position=Vector3(grain.x*SECTION,0.,grain.y*SECTION)
-		cultures.visible = _dans_les_bles(point,BLE[qualite]+SECTION*1.48)
+		cultures.visible = _dans_les_bles(point,BLE[qualite]+plein_detail+SECTION*1.48)
 		if cultures.visible:
 			for carre in cultures.get_children():
 				var centre: Vector2 = point + Vector2(carre.position.x,carre.position.z)
 				carre.visible = _dans_les_bles(centre,SECTION*.708+.64)
 				if not carre.visible: continue
-				var proche: bool=VUE_GRAIN[qualite]>.0 and point.distance_to(centre)<VUE_GRAIN[qualite]+SECTION*.708
+				var proche: bool=plein_detail>0. or (VUE_GRAIN[qualite]>.0 and point.distance_to(centre)<VUE_GRAIN[qualite]+SECTION*.708)
 				carre.multimesh=minutieux if proche else courant
 				_borne(carre,true)
-	visible = absf(p.y)<97.+HERBE[qualite] and maxf(absf(p.x),absf(p.z)) < 1940.
 
 func _dans_les_bles(point: Vector2, marge: float) -> bool:
 	for champ in champs:

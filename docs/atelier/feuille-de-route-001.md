@@ -8,13 +8,15 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 
 ## Reprise par le prochain agent
 
-| État au 27 décembre 2026 | Travail à reprendre |
+| Étape du 28 décembre 2026 | État du travail |
 |---|---|
-| **Témoin disponible** | [Horunka 0.2.0](https://github.com/goldaj/aincrad/releases/tag/v0.2.0-horunka), [sources 54bb901](https://github.com/goldaj/aincrad/tree/54bb901894c905f057ab6f2b85013e6aee43618b). La cible artistique est Horunka achevé. Conserver cette version de comparaison et relever la version effectivement retenue en fin de finition. |
-| **Prochaine action** | À la reprise du développement, lire le dernier retour sur Horunka et vérifier la version en cours. Terminer les retouches du village encore demandées. Puis préparer l’aller-retour **place → champs du sud → premier secteur du bois → place** décrit ci-dessous. |
-| **Limite actuelle** | La marche couvre 300 m de rayon. Seules les plantations ont fait l’objet du [premier découpage dynamique](../horunka/secteurs.md). Aucun raccord jouable entre deux régions n’est validé ici. Les [essais 0.2.0](../horunka/essais.md) laissent ouverts les casques physiques et l’Ultra sur la machine prévue. |
+| **Point de départ** | [Horunka 0.2.0](https://github.com/goldaj/aincrad/releases/tag/v0.2.0-horunka), [sources 54bb901](https://github.com/goldaj/aincrad/tree/54bb901894c905f057ab6f2b85013e6aee43618b). Conserver le village, ses dix bâtiments et les quatre marches de comparaison. Le rayon de marche de 300 m et l’ancien [découpage des plantations](../horunka/secteurs.md) concernent ce témoin. |
+| **Promenade 0.3.1** | [Partir d’Horunka](../plateau/README.md) et consulter la [revue des dix priorités](../plateau/revue.md). Le relief du disque entier, les extérieurs et les seuils séparés sont en jeu. La boussole dessert 48 parcours réversibles. La carte compte 82 destinations. Pour chercher un défaut, relever le point, la direction et les deux portées avec F9. |
+| **Correction sur écran** | [Échelle automatique de la 0.3.1](../plateau/essais.md#redimensionnement-de-la-fenêtre--031). Vérifier que la taille prévue de la 3D et son échelle effective concordent aussi après un agrandissement, en conservant une échelle manuelle si elle a été choisie. |
+| **Dernier raccord repris** | [Quai de Tolbana](../plateau/bati.md#rue-au-bord-du-pont-de-tolbana), [sente de l’éperon](../plateau/terrain.md#un-détour-au-bord-de-dalhari) et [vue du col](../plateau/flore.md#col-des-deux-vallées-le-28-décembre-2026). Regarder vers le moulin depuis le sorbier. Refaire en sens inverse, en vol puis au sol. Contrôler que les essences et les roches des deux autres sites restent en place lors d’une retouche. |
+| **À la prochaine intervention** | Relever les retours du joueur sur cette version et comparer les mêmes poses dans le profil réellement utilisé. Priorité aux contacts et aux changements de détail à hauteur d’œil. Consulter les [réserves de validation](../plateau/revue.md#essais-qui-demandent-un-autre-matériel). Sur les machines prévues, reprendre la mesure Ultra, puis Max et les essais sur casques physiques. Conserver les comparaisons locales jusqu’à Équilibré. |
 
-Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé, son témoin, les réserves et la prochaine action. Garder les anciennes décisions dans le journal. Ce plan organise la suite du travail. Sa rédaction n’ouvre aucun chantier de développement.
+Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé, son témoin, les réserves et la prochaine action. Garder les anciennes décisions dans le journal. Les phases et les critères de passage ci-dessous conservent le plan adopté le 27 décembre.
 
 ## Les cinq phases
 
@@ -28,7 +30,7 @@ Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé,
 
 Le disque de 10 km de diamètre représente environ 78,5 km² en projection. La vue générale peut couvrir ce disque alors que seule une partie se parcourt à pied. Les autres étages restent hors chargement. La cible reste la visite **solo des extérieurs**, sans personnages, monstres, quêtes ni multijoueur.
 
-**[Distance de visibilité, plein détail et profil Max](portees-de-rendu.md).** Dès le premier raccord, prévoir deux curseurs indépendants. Le premier va jusqu’à **Sans limite**, le second conserve les transitions du profil ou étend le meilleur rendu des objets **jusqu’à l’horizon**. Au-dessus d’Ultra, Max sélectionne les deux extrêmes. Garder les combinaisons manuelles accessibles. Ces options sont prévues pour la suite.
+**[Distance de visibilité, plein détail et profil Max](portees-de-rendu.md).** La version 0.3.0 propose deux curseurs indépendants. Le premier va jusqu’à **Sans limite**, le second conserve les transitions du profil ou étend le meilleur rendu des objets **jusqu’à l’horizon**. Au-dessus d’Ultra, Max sélectionne les deux extrêmes. Les combinaisons manuelles restent accessibles sur écran et dans le casque.
 
 ## Premier raccord au sud
 

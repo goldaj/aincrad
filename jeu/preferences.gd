@@ -1,25 +1,30 @@
 extends RefCounted
 
-const FICHIER = "user://preferences-0.2.cfg"
+const Portees = preload("res://rendu/portees.gd")
+const FICHIER = "user://preferences-plateau.cfg"
+const HORUNKA = "user://preferences-0.2.cfg"
 const SUIVI = "user://rendu-pc.cfg"
 const ANCIEN = "user://preferences.cfg"
+const RENDU = ["qualite","horizon","detail","echelle","auto_echelle","ombres","vegetation","aa","vent"]
 const ECHELLES = [70,90,100,100,120]
 const PIXELS = [921600,1555200,2304000,3686400,8294400]
-const NOMS = ["Économie","Léger","Équilibré","Élevé","Ultra"]
+const VEGETATION = ["Économie","Léger","Équilibré","Élevé","Ultra"]
+const NOMS = VEGETATION + ["Max"]
 const PROFILS = ["pc", "cv1", "quest", "vr"]
 const LIBELLES = ["Écran PC","Rift CV1","Quest 1 · PC VR","OpenXR"]
 const AA = ["Sans","MSAA 2×","MSAA 4×","MSAA 8×"]
 const LIMITES = [30,45,60,72,90,120,144,165,240,0]
 const ANGLES = [15,30,45,60,90]
 const BASE = {
-	"qualite":2, "horizon":750, "echelle":100, "ombres":2, "vegetation":2, "aa":1,
+	"qualite":2, "horizon":750, "detail":Portees.SELON_PROFIL, "echelle":100, "ombres":2, "vegetation":2, "aa":1,
 	"auto_echelle":false, "vent":1.0, "soir":0.0, "fov":68, "sensibilite":1.0, "inverse":false,
 	"vol":8.0, "limite":60, "vsync":true, "plein_ecran":false, "son":0.56,
 	"fluidite":false, "angle":30, "vitesse_vr":1.4, "trace":true, "repere":true,
 	"distance_vr":9.0, "infos":false, "boussole":false, "main_gauche":false,
 }
 const BORNES = {
-	"qualite":[0,4], "horizon":[120,1800], "echelle":[55,160], "ombres":[0,4],
+	"qualite":[0,Portees.MAXIMUM], "horizon":[120,Portees.SANS_LIMITE],
+	"detail":[Portees.JUSQU_AU_BOUT,Portees.DERNIER_METRE], "echelle":[55,160], "ombres":[0,4],
 	"vegetation":[0,4], "aa":[0,3], "vent":[0.,1.5], "soir":[0.,1.],
 	"fov":[55,110], "sensibilite":[.12,3.8], "vol":[.5,160.0], "son":[0.,1.],
 	"vitesse_vr":[.5,2.4], "distance_vr":[3.,15.]
@@ -40,12 +45,14 @@ func _init(test := false) -> void:
 	if test: suivi = ""
 	if not test:
 		var premier := not FileAccess.file_exists(FICHIER)
-		var entree := ANCIEN if premier else FICHIER
+		var entree := FICHIER
+		if premier:
+			entree = HORUNKA if FileAccess.file_exists(HORUNKA) else ANCIEN
 		if FileAccess.file_exists(entree):
 			lecture = configuration.load(entree)
 			if lecture != OK:
 				configuration.clear()
-			elif premier:
+			elif entree == ANCIEN:
 				_reprendre_commandes()
 		var nom = configuration.get_value("commun","profil_vr","cv1")
 		if nom in PROFILS and nom != "pc":
@@ -60,18 +67,21 @@ func _reprendre_commandes() -> void:
 			configuration.erase_section_key("pc",cle)
 	migre = true
 
-func charger(nom: String) -> void:
+func charger(nom: String, rendu_par_defaut := false) -> void:
 	profil = nom if nom in PROFILS else "pc"
 	if profil != "pc":
 		profil_vr = profil
 	defaut()
 	for k in BASE:
+		if rendu_par_defaut and k in RENDU: continue
 		var valeur = configuration.get_value(profil,k,donnees[k])
 		if typeof(valeur) != typeof(BASE[k]):
 			continue
 		if BORNES.has(k):
 			if not is_finite(float(valeur)) or valeur < BORNES[k][0] or valeur > BORNES[k][1]:
 				continue
+		if k=="horizon" and valeur>Portees.DERNIER_METRE and valeur!=Portees.SANS_LIMITE:
+			continue
 		if (k=="limite" and valeur not in LIMITES) or (k=="angle" and valeur not in ANGLES):
 			continue
 		donnees[k] = valeur
@@ -95,16 +105,30 @@ func defaut() -> void:
 		donnees.vsync = false
 		donnees.limite = 0
 
+static func _prereglage(i: int, pc: bool) -> Dictionary:
+	var choix:=clampi(i,0,Portees.MAXIMUM)
+	var complet:=choix==Portees.MAXIMUM
+	var niveau:=Portees.niveau({"qualite":choix})
+	return {
+		"qualite":choix,
+		"horizon":Portees.SANS_LIMITE if complet else [290,480,750,1140,1800][niveau],
+		"detail":Portees.JUSQU_AU_BOUT if complet else Portees.SELON_PROFIL,
+		"echelle":ECHELLES[niveau], "auto_echelle":pc and niveau<=2,
+		"ombres":niveau, "vegetation":niveau, "aa":[0,1,1,2,2][niveau],
+		"vent":[0.0,0.65,1.0,1.0,1.0][niveau]
+	}
+
 func qualite(i: int) -> void:
-	i = clampi(i,0,4)
-	donnees.qualite = i
-	donnees.horizon = [290,480,750,1140,1800][i]
-	donnees.echelle = ECHELLES[i]
-	donnees.auto_echelle = profil == "pc" and i <= 2
-	donnees.ombres = i
-	donnees.vegetation = i
-	donnees.aa = [0,1,1,2,2][i]
-	donnees.vent = [0.0,0.65,1.0,1.0,1.0][i]
+	donnees.merge(_prereglage(i,profil=="pc"),true)
+
+static func nom_qualite(o: Dictionary, pc: bool) -> String:
+	var reference:=_prereglage(o.qualite,pc)
+	var nom:=str(NOMS[o.qualite])
+	for cle in reference:
+		# La résolution automatique suit aussi la taille de la fenêtre.
+		if cle=="echelle" and o.auto_echelle: continue
+		if o[cle]!=reference[cle]: return nom+" · ajusté"
+	return nom
 
 func sauver(section := "") -> Error:
 	var nom := profil if section.is_empty() else section
@@ -131,7 +155,7 @@ func cible() -> float:
 func echelle_pour(taille: Vector2i) -> int:
 	if profil != "pc" or not donnees.auto_echelle or taille.x <= 0 or taille.y <= 0:
 		return donnees.echelle
-	var q: int = donnees.qualite
+	var q := Portees.niveau(donnees)
 	var facteur := sqrt(float(PIXELS[q]) / (float(taille.x)*taille.y))
 	return clampi(5 * roundi(20.0*facteur), 55, ECHELLES[q])
 
@@ -145,7 +169,7 @@ func echantillons(taille: Vector2i) -> int:
 	return d.x*d.y*(1 << int(donnees.aa))
 
 func charge_elevee() -> bool:
-	return donnees.qualite>2 or donnees.vegetation>2 or donnees.ombres>2 or donnees.aa>1 or donnees.echelle>100
+	return donnees.horizon>1800 or donnees.detail!=0 or donnees.qualite>2 or donnees.vegetation>2 or donnees.ombres>2 or donnees.aa>1 or donnees.echelle>100
 
 # Témoin réservé au PC. Ne pas confondre une autre instance encore ouverte
 # avec une sortie anormale. Le profil de commandes et les casques restent intacts.
@@ -164,23 +188,44 @@ func reprendre_rendu() -> bool:
 		if autre!=OS.get_process_id(): suivi=""
 		return false
 	marque = true
-	qualite(2)
+	# Une fermeture pendant l'application peut laisser les anciennes
+	# préférences légères sur disque avec le témoin du nouvel essai.
+	if not charge_elevee():
+		fin_rendu()
+		return false
+	var avant:=donnees.duplicate()
+	qualite(mini(avant.qualite,2))
+	for cle in ["horizon","ombres","vegetation","aa","vent"]:
+		donnees[cle]=min(avant[cle],donnees[cle])
+	if not avant.auto_echelle and avant.echelle<=donnees.echelle:
+		donnees.auto_echelle=false
+		donnees.echelle=avant.echelle
 	return true
 
 func marquer_rendu() -> Error:
-	if suivi.is_empty() or profil!="pc" or marque or not charge_elevee(): return OK
+	if suivi.is_empty() or profil!="pc": return OK
+	if not charge_elevee():
+		if not marque: return OK
+		# Une seconde interruption ne doit pas rappeler le rendu lourd
+		# encore sur disque. Désarmer seulement après l'enregistrement.
+		return fin_rendu(sauver())
+	if marque: return OK
 	var f := ConfigFile.new()
 	f.set_value("session","processus",OS.get_process_id())
 	var code := f.save(suivi)
 	marque = code==OK
 	return code
 
-func fin_rendu() -> Error:
+func fin_rendu(enregistrement: Error = OK) -> Error:
+	# Le fichier peut encore contenir le rendu lourd de la session précédente.
+	# Garder le témoin même en cas de fermeture normale si l'écriture a échoué.
+	if enregistrement!=OK: return enregistrement
 	if not marque: return OK
 	var autre := _proprietaire()
 	if autre>0 and autre!=OS.get_process_id() and OS.is_process_running(autre): return OK
-	marque=false
-	return DirAccess.remove_absolute(ProjectSettings.globalize_path(suivi)) if autre!=0 else OK
+	var code:=DirAccess.remove_absolute(ProjectSettings.globalize_path(suivi)) if autre!=0 else OK
+	if code==OK: marque=false
+	return code
 
 func resolution(vue: Viewport, xr: bool) -> void:
 	if not xr:

@@ -2,6 +2,8 @@
 
 Pour reconstruire les placements Blender, vérifier les ressources, produire des mesures comparables ou préparer le ZIP, configurer la [version 3D d’Agent Toolkit](../PROJECT_TOOLKIT.md#scènes-3d). Le jeu et les contrôles de l’exécutable sont autonomes.
 
+Pour la **promenade du premier plateau**, le [guide de fabrication](../docs/plateau/fabrication.md) donne les commandes de [contrôle](plateau/controle.py), l’ordre de régénération et l’export des scènes Blender. Les [essais du plateau](../docs/plateau/essais.md) distinguent marche, survol, relevés, vérifications à pas fixe et mesures de fluidité. Le [bilan de couverture](../docs/plateau/fabrication.md#vérifier-les-accès-sans-oublier-les-raccords) prépare les lots de marche, de relevé et de vol et signale les parcours manquants. Le test `--controle --boulevards` mesure le mouvement du corps sur les [dix tabliers larges](../docs/plateau/essais.md#revoir-les-tabliers-des-boulevards) à chaque pas de physique. Voir aussi les outils du [bâti](../docs/plateau/bati.md#reproduction) et du [couvert végétal](../docs/plateau/flore.md#reproduire-et-vérifier).
+
 Pour **Horunka en jeu**, voir [le guide de construction et d’essai](../docs/horunka/essais.md). Les outils de [fabrication du décor](../docs/horunka/fabrication.md) passent par Blender puis Godot. Le [conditionnement Windows](horunka/livrer.py) vérifie séparément les octets de chaque fichier et du ZIP. Python 3.11 est nécessaire pour ce dernier.
 
 Utiliser Python 3.10 ou plus récent depuis la racine du dépôt. Les commandes de travail n’installent rien. Le contrôle croisé et les tests de l’interface utilisent aussi Node 24. Les exemples ci-dessous utilisent PowerShell. Le répertoire de travail peut être hors du dépôt.
@@ -71,4 +73,4 @@ Pour récupérer le même GLB sans navigateur ni nouvelle préparation des image
 
 ### Comparer un décor jouable
 
-Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) reprennent les profils du jeu. Lancer `python -B outils/horunka/ressources.py` pour vérifier les empreintes des ressources extérieures. Utiliser la [procédure de fabrication](../docs/horunka/fabrication.md) après toute modification des sources Blender ou des données de quartier.
+Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) reprennent les profils du jeu. Lancer `python -B outils/horunka/ressources.py` pour vérifier les empreintes des ressources extérieures. Utiliser la [procédure de fabrication](../docs/horunka/fabrication.md) après toute modification des sources Blender ou des données de quartier. Avant publication, contrôler les [chemins des scènes Blender](../docs/plateau/fabrication.md#enregistrement-des-scènes-blender) avec `python -B outils/horunka/source_blender.py`.
