@@ -134,3 +134,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 81ᵉ et 82ᵉ :** [F125](../cartes/lecteurs.md#étage-081) et [F126](../cartes/lecteurs.md#étage-082), deux passages indexés seulement (pages directes indisponibles), signatures vérifiées. 1 867 références / 1 683 URL, 124 propositions sur 77 étages dont 42 à K=0. Deux options à revoir, ni score, plan ni fichier image modifié.
+
+
+**28 décembre, Scherzo :** [KCOMSCH000](mangas.md#la-forêt-les-canaux-et-les-ruines-dans-progressive), notice KadoComi avec aperçu non rendu, deux couvertures sans décor utile. 1 871 références / 1 687 URL distinctes ; le guide HFSTEAM8390 est mis à jour jusqu'au 99ᵉ. Aucun score, plan ou fichier image supplémentaire.
