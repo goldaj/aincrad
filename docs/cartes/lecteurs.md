@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**100 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**101 propositions ou vérifications sur 61 étages.** Pour 26 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,13 +11,13 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 20 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 36 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 37 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1498,6 +1498,24 @@ Le chapitre sur le labyrinthe du 67ᵉ décrit une pièce finale dont le sol tie
 **Limite** — Ne pas convertir une perte de visibilité en hauteur dépassant la dalle. Les mentions des romans ne chiffrent pas la salle.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [Agil and Klein’s Exciting Meal · EN](https://www.kadokawa.co.jp/topics/418/)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 069
+
+**[Fiche et passages de référence](../../etages/069.md)** · La ville étrangère du jeu · connaissance du SAO initial 0 %
+
+### F103 · Canal et poste de passage
+
+**Libre** · jury11 · texte d'analyse spéculative d'Integral Factor<br>
+[Billet japonais du 11 janvier 2026](https://note.com/juror/n/n9bb7a0aa3b70)
+
+Le lecteur imagine un futur canal commercial, un point de contrôle et un habitat à son extrémité. Il raisonne aussi sur les ressources en eau du milieu désertique.
+
+**Usage proposé** — Comparer une variante libre de quartier d'échanges au secteur à coupoles déjà documenté dans IF, sans relier automatiquement les deux.<br>
+**Limite** — Le billet présente une extrapolation et renvoie à une conversation avec une IA ; l'image ou la vidéo du jeu n'a pas été vérifiée. Le canal est un projet proposé par le lecteur, pas un cours d'eau attesté. Aucun axe géographique, mesure ou licence de réutilisation confirmé. Ne pas importer le récit politique comme fait du jeu ni du roman.
+
+**Contrôle** — [Presse IF 69](https://dengekionline.com/article/202406/6863) · [Carte de joueurs IF](https://saoif.nayu.fun/map/?lang=ja#floor/69) (ne montrent pas ce projet de canal).
 
 [Retour aux étages](#accès-par-étage)
 
