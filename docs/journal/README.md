@@ -788,3 +788,16 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 22 h 07 — [85ᵉ](../../etages/085.md), [86ᵉ](../../etages/086.md), [87ᵉ](../../etages/087.md) : contrôle complémentaire du guide Steam espagnol Re: HF (source HFSTEAM8390 étendue), bifurcations et niveaux de donjon ; exclusion d'un prétendu tunnel 86→100, explicitement un poisson d'avril dans The Hollow Instructor (FNOTUNNEL86, source partielle). 1 870 sources / 1 686 URL ; aucun nouveau fanon exploitable, 126 propositions sur 79 étages. Aucun score, plan ou visuel ajouté.
+
+
+- **Assistant**, 22 h 09 — Contrôle des 74 références privées : deux liens déplacés vers leur constat exact, plongée rouge AJ03 à 12:00 et salle commune AJ05 à 06:10 (dans la fiche épisode et 57ᵉ). Aucun fichier image ni observation supplémentaire.
+
+- **Assistant**, 22 h 13 — [88ᵉ](../../etages/088.md) à [91ᵉ](../../etages/091.md) : extension de HFSTEAM8390 aux quatre fiches, en distinguant déplacements par menu, étages du château et niveaux du labyrinthe. Le cristal près du bord est décrit au 90ᵉ dans la section du 91ᵉ. Aucun visuel consulté, aucun score ou plan modifié ; 1 870 identifiants / 1 686 URL, sans nouveau doublon.
+
+- **Assistant**, 22 h 18 — [AJ05 05:00–10:00](../visuel/05.md#fenêtre-05001000) : 31 examens au pas de 10 s, cinq vues sélectionnées (Danac couchant et Marten repas, place, embrasure, seuil). [Stockage privé](https://github.com/goldaj/aincrad-visual-references/commit/b0e55502f2c477ed6a1e10775b427114dacc5e30) : 79 images, 77 anime et 2 F1. Liens directement dans les constats [57ᵉ](../../etages/057.md), [59ᵉ](../../etages/059.md) et les cellules de la fiche épisode. 483 examens réguliers au total ; les plans intermédiaires ne sont pas tous couverts. Aucun score, cote, plan ou observation codée modifié. Suite 10:00–15:00.
+
+- **Assistant**, 22 h 19 — [T1 §2301–2400](../sources/sao-1-2.md#relecture-du-témoin-t1--23012400), 100 éléments relus. Banc d'acier dans la salle de Grandum (55ᵉ) et seuil refermable de la salle du 75ᵉ, sans géométrie déduite de l'état temporaire. 2 350/2 902 T1, 4 871 éléments séquentiels tous témoins confondus. Aucune nouvelle cote, image, observation codée ou modification K/E. Suite §2401–2500.
+
+- **Assistant**, 22 h 23 — [IF91V](../sources/integral-factor.md), 8 vignettes du communiqué officiel Bandai repris par 4Gamer (010–017) revues ; 6 liens directs intégrés aux constats du [91ᵉ](../../etages/091.md) et au tableau IF, deux cadrages redondants exclus. Le texte distingue une ville du front (ディシール) éloignée du quartier principal ; l'image de rue n'en établit pas l'identité. Aucun fichier copié, aucune nouvelle source, cote, observation codée, score ni plan.
+
+- **Assistant**, 22 h 24 — [Aria, panorama du 2ᵉ](../sources/films-decors.md) : image officielle de présentation SAOP_yuke_visual revue avec le texte japonais qui identifie le plateau, lien direct dans la [fiche 2](../../etages/002.md) et la cellule source, sans copie ni nouvelle cote. Galerie Aria impressions et Natalie inaccessibles lors de ce contrôle, Oricon notice seule ; pas de nouvelle lecture visuelle revendiquée pour ces deux sources. Aucun score, plan ou source distincte ajouté.
