@@ -762,3 +762,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 21 h 48 — [T1 §2201–2300](../sources/sao-1-2.md#relecture-du-témoin-t1--22012300) : 100 paragraphes (2 250/2 902) ; [22ᵉ](../../etages/022.md), talus et herbe, perturbation de l'eau circonstancielle, banc du portail, trajet depuis le chalet non décrit. La place enherbée d'un souvenir ne se rattache pas à Coral dans ce passage. Aucun score, plan, cote ou visuel ajouté.
+
+
+- **Assistant**, 21 h 51 — [Galerie officielle IF, Monde](../sources/integral-factor.md#deux-plans-du-premier-plateau) : huit vues en développement examinées, liens directs intégrés aux comparaisons [1ᵉʳ](../../etages/001.md#versions-des-jeux) et arrière-plans non localisés. Aucune attribution nouvelle, ni image copiée, ni score, ni plan. Source ifsite existante actualisée.
