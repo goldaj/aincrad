@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**131 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**132 propositions ou vérifications sur 81 étages.** Pour 45 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 25 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 26 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2074,6 +2074,18 @@ Le passage indexé situe au 90ᵉ un bourg côtier avec place de transfert, marc
 
 **Usage proposé** — Comparer un repère vertical depuis les rues et un parcours côtier avec les décors suspendus des jeux, sans les fusionner.<br>
 **Limite** — Fiction alternative, accès direct indisponible, auteur et texte indexés contrôlés ; aucune carte, mesure, orientation vérifiée ou licence.
+
+**Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
+
+### F134 · Bibliothèque forestière et îlot fluvial
+
+**Variante** · (ﾟДﾟ≡ﾟДﾟ)? · fiction japonaise, partie 4 邂逅<br>
+[Chapitre 4](https://syosetu.org/novel/2989/4.html)
+
+Le récit place au 90ᵉ une bibliothèque en plein milieu naturel : rayonnages dispersés sous le couvert, dans des creux d'arbre et sur un îlot de rivière.
+
+**Usage proposé** — Examiner un aménagement hybride où le mobilier suit la végétation et l'eau, sans décider de la traversée de la rivière.<br>
+**Limite** — Continuité alternative postérieure à SAO, vol et magie présents ; texte japonais ciblé lu le 28 décembre 2026, auteur vérifié. Aucune carte, cote, orientation ou licence de réutilisation établie.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/90sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/90sou.html).
 
