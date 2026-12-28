@@ -113,6 +113,8 @@ L’[itinéraire 002 V1](../cartes/002-v1/README.md) conserve l’aplomb au poin
 
 Le passage japonais de *Scherzo* consulté en [L002](../cartes/002-v1/donnees/lectures.csv) retient les prairies. Depuis le bas de la descente, la lueur au-dessus de la mesa vers l’ouest-sud-ouest reprend un indice du livret **L030**, dans sa version traduite. La teinte des herbes, les groupes d’arbres, les fleurs et l’érosion de la roche sont proposés pour cette vallée. Le chemin entre le seuil et l’arche représente **1 396 m en plan**, lacets et traversée de la ville compris. Le kilomètre approximatif du récit concerne l’approche d’Urbus.
 
+**Autre version, film *Progressive*.** Le [relevé du panorama du 002](../sources/films-decors.md) décrit un premier plan ocre et herbeux, une corniche dans la brume et des tables vertes au loin. La vallée reprend ces familles de relief et de couleur. Le [visuel promotionnel présenté en salle, SAOP_yuke_visual](https://cinema.u-cs.jp/wp-content/uploads/2021/11/SAOP_yuke_visual.jpg), reproduit dans le [compte rendu japonais de Cinema Art Online](https://cinema.u-cs.jp/event/sao-p_sa2/), ne fixe ni le cap de la sortie ni la disposition des rues. Comparaison d’après la [fiche du 002](../../etages/002.md) révisée le 28 décembre 2026.
+
 ### Dans les rues d’Urbus
 
 | En venant de la porte sud | La venelle de la pâtisserie |
