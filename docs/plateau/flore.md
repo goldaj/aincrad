@@ -605,3 +605,14 @@ La [sente](terrain.md#un-détour-au-bord-de-dalhari) réserve 1,88 m de chaque c
 Dans la réserve de l’éperon, le tirage retire une pierre calcaire, un granite, deux schistes, un aster, sept bruyères et quatre fougères. Seules 18 des 153 190 cellules changent de contenu. La distribution réunit **426 417 arbres, 125 615 pierres et 651 435 autres poses** dans cette banque. Les plantations propres au village, aux ouvrages et aux îlots se comptent séparément.
 
 Le masque des brins change en 109 points près de l’éperon et 13 près du quai. Les ombres gardent le canal des cimes intact et changent en 29 points du canal des pierres. Les modifications de ces deux lieux respectent notamment les groupes du col et la dalle de schiste de la route des hauteurs.
+
+## Lisières, grèves et prairies · 0.3.5
+
+L’[ancienne série de cadrages](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) a servi à reconnaître les répétitions. Les espèces, les petits groupes et les silhouettes sont des choix paysagers du projet dans les milieux existants. La position des voies, les trouées vers la cabane et les réservations des seuils restent prioritaires.
+
+- Dans les [prairies](../../outils/plateau/flore_prairies.py), une traînée oblique d’avoine, de pavots et d’achillées rejoint les trembles de Rata. Côté pâturages, les épilobes se groupent autour du granite. Des nappes de trèfle beaucoup plus basses ouvrent le premier plan.
+- Le [semis des bordures](../../outils/plateau/flore_bordures.py) ajoute dans le Bois du sud 14 jeunes arbres et cépées, dont huit noisetiers. Trois troncs couchés, 84 fougères et des groupes de fragon, d’anémones et de digitales étagent le bord du chemin.
+- Le même semis a retenu 180 poses le long du chemin du lac, 204 en aval de la chute, 110 dans le district est et 320 en face. Ces nombres comprennent les pierres et les plantes. Les massettes, iris et linaigrettes suivent les dessins successifs de la grève. Les taches rocheuses portent des bruyères et genêts à Dalhari, plus de fougères et de fragon dans le défilé. La combe de Rēzeru reste sèche et dénudée.
+- À la hauteur du cadran, le [matériau des brins](../../jeu/plateau/flore_brins.gdshader) ménage les graduations en réduisant localement les touffes. La zone centrale conserve de l’herbe.
+
+Le registre FL01 compte désormais 426 431 arbres, 125 727 pierres et 652 520 autres poses. Les mêmes exclusions s’appliquent aux troncs, aux toits et aux couloirs de marche. [Fabrication et vérification](fabrication.md#reprises-de-la-promenade-035).

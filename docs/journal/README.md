@@ -515,6 +515,16 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Assistant** — Vérifie que les 19 chemins ont disparu. Après revue de direction des vues de la 0.3.4, inscrit [18 finitions mineures](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) avec les points de vue et les résultats attendus. Le jeu reste inchangé.
 - **Assistant** — Remet une copie illustrée de cette liste dans le dossier local de comparaison. Les 21 vues viennent du jeu et du banc, sans capture du joueur. Conserve le rythme des arcades et la distinction entre lumière et matière relevés dans la seconde moitié de l’épisode 1.
 
+- **Utilisateur** — Demande ce qui reste à faire sur le premier plateau avant le deuxième.
+- **Assistant** — Propose une validation PC des extérieurs puis trois intérieurs témoins à Horunka, des liaisons souterraines et un niveau de tour avant de généraliser la construction.
+- **Utilisateur** — Valide personnellement la promenade PC 0.3.4 sous réserve des 18 finitions identifiées. Décide de les réaliser maintenant avant d’entamer les intérieurs des bâtiments d’Horunka.
+- **Assistant** — Prend les 21 cadrages de la revue comme témoins et garde la 0.3.4 jouable pendant les retouches.
+- **Utilisateur**, 16 h 25 (Paris) — Demande de retrouver en promenade les lieux emblématiques des planches et de l’animé, avec une grande fidélité visuelle et des points d’intérêt sur la carte. Inscrire les contrôles et ce lot en priorité importante, sans les réaliser maintenant.
+- **Assistant** — Ajoute le [lot différé](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt) et sa [grille de revue](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques). Conserve l’ordre des travaux en cours.
+- **Utilisateur**, 16 h 31 (Paris) — Précise que les planches à reconnaître viennent de l’animé et/ou du light novel lorsqu’elles existent.
+- **Assistant** — Précise dans la feuille de route et les contrôles qu’un seul de ces supports suffit et que les deux seront examinés lorsqu’ils existent.
+- **Assistant**, 17 h 52 (Paris) — Remet la [0.3.5 pour Windows](../plateau/essais.md#version-windows-035) avec le raccourci Aincrad et un comparatif local des 21 paires. [La direction clôt les 18 réserves](../plateau/revue.md#finitions-après-livraison) sur les vues examinées. La validation personnelle du propriétaire reste celle de la 0.3.4. La reconnaissance des lieux emblématiques reste différée. Prochaine étape autorisée, les intérieurs d’Horunka.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

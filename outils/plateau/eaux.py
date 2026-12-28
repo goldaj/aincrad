@@ -118,6 +118,14 @@ def berge_rezeru(h, s, x, z):
     talus = lisse((6.1-abs(large))/3.45) * lisse((long-2.25)/2.34) * lisse((15.42-long)/4.)
     seuil = bas - .134 + .025*(long-nez)
     h[s] += (seuil-h[s])*talus
+    # Sillon à sec en amont et épaulement plus court à l'aval. Le courant
+    # ancien attaquait le flanc extérieur puis repartait vers l'autre bord.
+    # Ne pas toucher aux têtes du pont, à la banquette ni au haut des rues.
+    veine = r - 4954.72 - .92*np.sin(.39*travers+.51)
+    flanc = lisse((3.91-abs(veine))/3.1)
+    amont = lisse((-travers+3.1)/7.1) * lisse((travers+22.)/8.)
+    aval = lisse((travers-1.6)/4.3) * lisse((11.3-travers)/3.7)
+    h[s] -= (1.-talus) * (1.182*flanc*amont + .842*lisse((3.6-abs(r-4947.45))/2.7)*aval)
     if abs(float(triangle(h,u,v))-cote)>.0001:
         raise ValueError("Fondation de la maison 6 déplacée à Rēzeru")
 

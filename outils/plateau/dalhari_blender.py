@@ -14,6 +14,7 @@ from ensembles_blender import preparer, livrer, ROOT, limbe, surface_pierre
 from levre_blender import GENEVRIERS, crete, planter
 from vestiges_blender import Porche
 from abris_blender import niche, couvrir
+from eclats_blender import diaclases, eboulis_mur, pied_defile
 from maillage import (Lot, X, Y, Z, rotation, melange, rgb, ROC, GRÈS, ARDOISE, LAITON, PLEIN,
                        TRONC, MOUSSE, CUIVRE, BLOC)
 
@@ -68,6 +69,13 @@ def strate(o,r,g,p,w,d,h,a,fin):
             z=d*(q*s+pivot*f+r.uniform(-.046,.046))
             anneau.append(p+u*x+v*z+Y*y)
         anneaux.append(anneau)
+    # Un gros plan de la gorge ou des ruines découvre les pans transversaux.
+    x,_,z=p+o.centre
+    if ((g=="defile" and abs(x-2371)<50 and abs(z+1194)<77) or
+            (abs(x-5189)<126 and abs(z+1821)<65 and h>4.)):
+        lignes=diaclases(list(zip(*anneaux)),round(317.*x+278.*z),p,2.7,min(1.46,h*.13))
+        anneaux=list(zip(*lignes))
+        n=len(lignes)
     # La masse et les cassures principales gardent la même empreinte à distance.
     palette = [r.uniform(.772,1.176) for _ in range(n)]
     detail=random.Random(r.getrandbits(30))
@@ -267,14 +275,19 @@ def grotte(o,r,p,a,fin,dalles):
         o.boule(p+u*x+v*z-Y*.013,(w,w*.46,w*.77),r.choice(CALCAIRE),ROC,6,3)
 
 
-def mur(o,r,p,w,d,h,a,fin):
+def mur(o,r,p,w,d,h,a,fin,graine):
     u,_,v=rotation(a)
     n=max(2,round(h/.633))
     tons=[r.choice(CALCAIRE) for _ in range(n)]
     # Les rangées érodées ne s'arrêtent pas toutes sur le même joint vertical.
-    if not fin:
-        o.bloc(p+Y*h*.49,(2*w,h*.98,2*d),tons[0],BLOC,(u,Y,v))
-        return
+    brise=random.Random(graine+24391)
+    lierre=random.Random(graine+51577)
+    coupe=brise.choice((-1,1))
+    pente=brise.uniform(.35,.91)
+    eboulis_mur(o,graine,fin,p,w,d,h,a)
+    taille=h/n
+    if not fin and n>3:
+        o.bloc(p+Y*taille*(n-3)*.5,(2*w,taille*(n-3),2*d),tons[0],BLOC,(u,Y,v))
     for i in range(n):
         taille=h/n
         inc = -.047 if i==n-1 else .018
@@ -286,16 +299,37 @@ def mur(o,r,p,w,d,h,a,fin):
                 x2=w
             for signe in [-1,1]:
                 y=taille*(i+.48)
-                if i==n-1:
-                    y-=r.uniform(0,.255)
-                q = p+Y*y+u*((x1+x2)*.5)+v*(signe*(d*.5+r.uniform(-.035,.035)))
-                o.taille_douce(q,(max(.096,x2-x1-.034),taille-.018,d-.012),
-                               melange(tons[i],r.uniform(.78,1.04)),GRÈS,(u,Y,v),1,.043)
+                milieu=(x1+x2)*.5
+                bord=.5+.5*coupe*milieu/w
+                perte=min(n-1,int((bord*pente+.173+.114*signe)*min(n*.62,2.98)))
+                if i>=n-perte:
+                    continue
+                dernier=i==n-1-perte
+                rogne=brise.uniform(.062,.35) if dernier else .0
+                recul=brise.uniform(-.174,.097) if dernier else brise.uniform(-.041,.039)
+                q = p+Y*(y-rogne*taille*.5)+u*milieu+v*(signe*(d*.5+recul))
+                dimensions=(max(.096,x2-x1-.034),taille*(1.-rogne)-.018,d-.012)
+                ton=melange(tons[i],brise.uniform(.71,1.11))
+                axes=rotation(a+(brise.uniform(-.143,.127) if dernier else .0))
+                if not fin and i<n-3:
+                    continue
+                if fin:
+                    o.taille_douce(q,dimensions,ton,GRÈS,axes,1,.082 if dernier else .039)
+                    if dernier and q.y>p.y+1. and lierre.random()<.54:
+                        # Les touffes suivent le joint de la pierre réellement
+                        # posée, y compris les claveaux qui ont basculé.
+                        ex,_,ez=axes
+                        depart=q+ez*(signe*(dimensions[2]*.5-.061))+Y*(dimensions[1]*.5-.026)
+                        for k in range(lierre.randrange(3,8)):
+                            pos=depart+ex*(dimensions[0]*lierre.uniform(-.39,.39))
+                            t=lierre.uniform(.077,.191)
+                            o.boule(pos,(t*1.41,t*.57,t),lierre.choice(("798e4a","607541","768d53")),MOUSSE,7,4)
+                            if k<3:
+                                ramille(o,lierre,pos+ez*signe*.073,ex,ez*signe,lierre.uniform(.56,min(3.21,h)))
+                else:
+                    o.bloc(q,dimensions,ton,GRÈS,axes)
             x1=x2
             l+=1
-    for j in range(r.randrange(4)):
-        s = r.choice([-1,1])
-        ramille(o,r,p+u*r.uniform(-w,w)+Y*(h-.13)+v*s*(d+.034),u,v*s,r.uniform(.49,min(h,2.3)))
 
 
 def colonne(o,r,p,h,a,fin):
@@ -401,13 +435,15 @@ def produire():
                 elif genre=="porche":
                     grotte(o,r,p,a,fin,dalles)
                 elif genre=="bastion":
-                    mur(o,r,p,w,d,h,a,fin)
+                    mur(o,r,p,w,d,h,a,fin,graine)
                 elif genre=="colonne":
                     colonne(o,r,p,h,a,fin)
                 elif genre in ("arc","haut"):
                     arc(o,r,p,genre=="haut",fin,dalles)
                 else:
                     raise ValueError(genre)
+            if nom=="Plaque_093":
+                pied_defile(o,fin)
             planter(o,front,fin)
             if not fin and dalles.faces:
                 lots["silhouettes"].append(dalles.finir(mats))

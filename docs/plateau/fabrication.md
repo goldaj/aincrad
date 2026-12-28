@@ -339,3 +339,29 @@ Les deux vues de la carte emploient le [même fond](../../jeu/interface/fond_car
 Les [dessins personnalisés dans Godot](https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html) ont servi à séparer les voies en mètres du cadre et des indications en pixels. Les segments changent de position avec la carte. Leur dessin est recalculé après changement d’échelle ou d’itinéraire. Le [filtre de souris des contrôles](https://docs.godotengine.org/en/stable/classes/class_control.html) laisse la main à la caméra. Le [traitement des entrées](https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html) permet de réserver les commandes de jeu au déplacement et de garder celles des onglets dans les menus.
 
 Reproduire les [vérifications dans l’export Windows](essais.md#version-windows-034) avec `--controle --marche --secteurs --plans`. Les vues de la mini-carte sont enregistrées dans le dossier du contrôle, à part des captures de la promenade.
+
+## Reprises de la promenade 0.3.5
+
+La [fiche de revue](revue.md#finitions-après-livraison) relie les changements aux lieux. Utiliser Blender 4.5, Python avec les dépendances du plateau et le [lien vers Agent Toolkit](../../PROJECT_TOOLKIT.md). Travailler dans une copie si les scènes éditables ont reçu des retouches manuelles. Les instructions ci-dessous régénèrent les scènes à partir des recettes.
+
+```text
+python -B outils/plateau/terrain.py
+python -B outils/plateau/ouvrages.py
+python -B outils/plateau/rocailles.py
+blender -b --factory-startup -t 2 -noaudio --disable-autoexec --python-exit-code 1 --python outils/plateau/ouvrages_blender.py
+blender -b --factory-startup -t 2 -noaudio --disable-autoexec --python-exit-code 1 --python outils/plateau/rocailles_blender.py
+blender -b --factory-startup -t 2 -noaudio --disable-autoexec --python-exit-code 1 --python outils/plateau/dalhari_blender.py
+blender -b --factory-startup -t 2 -noaudio --disable-autoexec --python-exit-code 1 --python outils/plateau/terrasses_blender.py
+blender -b --factory-startup -t 2 -noaudio --disable-autoexec --python-exit-code 1 --python outils/plateau/bati_blender.py -- --banque monuments --banque verrieres --banque ville --banque confins
+python -B outils/plateau/bati.py
+python -B outils/plateau/flore.py
+python -B outils/plateau/ombres_futaie.py
+python -B outils/plateau/bati_controle.py
+python -B outils/plateau/bati_geometrie.py
+python -B outils/plateau/controle.py
+python -B outils/plateau/flore_controle.py --toits
+python -B outils/plateau/ombres_futaie.py --verifier
+python -B outils/horunka/ressources.py
+```
+
+Le réglage du cadran et la bordure du district est sont dans les matériaux. La géométrie des 28 ouvrages a été recalculée séparément, les douze GLB résultants sont identiques à ceux conservés. Les dessins des jetées, les lits de terrain hors de Rēzeru et les réservations des voies restent ceux de la livraison précédente. Voir les [contrôles Windows](essais.md#version-windows-035) et les [méthodes consultées](../horunka/rendu.md#du-témoin-aux-dix-huit-reprises-du-plateau--28-décembre-2026).

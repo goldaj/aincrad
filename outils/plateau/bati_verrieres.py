@@ -1,6 +1,7 @@
 """L'oratoire et la serre. Montrer les embrasures en profondeur sans ouvrir les bâtiments."""
 
 from math import cos, sin, pi, tau
+from bati_galerie import soleil, vitrail_ouest, ramure
 from maillage import BOIS, BLOC, GRÈS, PLEIN, FER, LAITON, ÉMAIL, FEU, ÉTOFFE, melange
 from bati_formes import CALCAIRE, IVOIRE, ASSISE, BLEU, FER_NOIR, OR, BRONZE, CHENE, NOYER, EAU
 
@@ -106,7 +107,10 @@ def oratoire(m):
     # Le retour de maçonnerie forme réellement la baie, sans cloison dans l'ouverture.
     m.bloc((0, 6.077, -2.548), (26.0, 14.137, 46.904), CALCAIRE, BLOC)
     for a, b, y, h in [
-        (-13, 4.59, 6.077, 14.137),
+        (-13, -10.114, 6.077, 14.137),
+        (-10.114, -4.59, -0.286, 1.595),
+        (-10.114, -4.59, 8.739, 8.807),
+        (-4.59, 4.59, 6.077, 14.137),
         (10.114, 13, 6.077, 14.137),
         (4.59, 10.114, -0.286, 1.595),
         (4.59, 10.114, 8.739, 8.807),
@@ -151,7 +155,7 @@ def oratoire(m):
         # Sur le pignon, une seule baie ouvre sur la table. Le pendant est un vitrail.
         x = k * 7.352
         if k < 0:
-            verre(m, x, 2.42, 25.571, 5.451, 3.757, 1)
+            vitrail_ouest(m)
         m.bloc((x, 0.532, 25.692), (6.328, 0.261, 0.662), IVOIRE, GRÈS)
         m.bloc((x, 4.373, 25.702), (6.129, 0.348, 0.43), ASSISE, GRÈS)
         for s in (-1, 1):
@@ -161,6 +165,8 @@ def oratoire(m):
         ogive(m, x, 4.412, 25.722, 2.872, 2.112, 0.185, CALCAIRE)
         m.disque(x, 5.347, 25.549, 0.793, ASSISE, GRÈS, 16, 0.397)
         m.disque(x, 5.347, 25.803, 0.597, BLEU, ÉMAIL, 16, 0.217)
+        if m.lisible:
+            soleil(m, x, 5.347, 25.951, .568)
         for u, w, h in [(k * 12.262, 1.516, 12.85), (k * 3.554, 1.151, 11.347)]:
             m.bloc((u, h * 0.5 - 0.413, 25.476), (w, h + 1.14, 0.718), ASSISE, BLOC)
             m.bloc((u, h * 0.5, 25.737), (w * 0.71, h, 0.428), IVOIRE, GRÈS)
@@ -258,7 +264,11 @@ def pot(m, i, x, y, z, k):
             "493628",
             GRÈS,
         )
-        feuillage(m, (0, 0.443 * k, 0), (0.937 + 0.128 * (i % 3)) * k, 0.596 * k, ton, m.echelle(13, 6, 5))
+        if i % 4 == 2:
+            ramure(m, 0, .443*k, 0, k, "48816b")
+        else:
+            h, r = ((1.443,.417),(.718,.693),(1.,.51),(1.149,.569))[i%4]
+            feuillage(m, (0, .443*k, 0), h*k, r*k, ton, m.echelle(17, 7, 5))
         if i % 7 == 3:
             return
         for j in range(m.echelle(3, 1, 1)):
@@ -388,17 +398,20 @@ def serre(m):
                             a = j * tau / 6
                             m.disque(0.233 * cos(a), 5.073 + 0.233 * sin(a), 0.479, 0.092, OR, LAITON, 7, 0.046)
                         m.disque(0, 5.073, 0.484, 0.125, OR, LAITON, 9, 0.057)
-    for i in range(18):
-        a = pi * i / 18
-        b = pi * (i + 1) / 18
+    divisions = m.echelle(60, 36, 18)
+    for i in range(divisions):
+        a = pi * i / divisions
+        b = pi * (i + 1) / divisions
         m.face(
             [
                 (x, 5.81 + 7.928 * sin(t), 8.533 * cos(t))
                 for x, t in ((-17.443, a), (17.443, a), (17.443, b), (-17.443, b))
             ],
-            BLEU,
+            melange("579bad", .875+.144*sin(a)),
             ÉMAIL,
         )
+        if m.lisible and i % (divisions//6) == 0:
+            m.bloc((0,5.81+7.932*sin(a),8.545*cos(a)),(34.918,.083,.084),PATINE,FER)
         for k in (-1, 1):
             m.face(
                 [
@@ -411,7 +424,7 @@ def serre(m):
             )
     for i in range(-6, 7, 1 if m.lisible else 2):
         m.courbe(
-            [(i * 2.897, 5.821 + 7.942 * sin(pi * j / 18), 8.565 * cos(pi * j / 18)) for j in range(19)],
+            [(i * 2.897, 5.821 + 7.942 * sin(pi * j / divisions), 8.565 * cos(pi * j / divisions)) for j in range(divisions+1)],
             0.148,
             OR,
             LAITON,

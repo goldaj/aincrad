@@ -542,7 +542,9 @@ def marche(m, ton):
         m.bloc((0, 2.866, 2.103), (0.183, 0.168, 0.061), OR, LAITON)
         for i in range(10):
             x = (i - 4.5) * 0.705
-            carafe(m, x, 1.125, 1.721, 1.063 + 0.282 * cos(i * 4.731), tissus[(i + 4) % 7])
+            from bati_comptoirs import cruche
+
+            cruche(m, i, x, tissus[(i + 4) % 7])
             if m.pres:
                 for j in range((3, 2, 2, 3, 1)[i % 5]):
                     carafe(

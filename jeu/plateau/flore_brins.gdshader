@@ -55,6 +55,10 @@ void vertex() {
 		}
 		libre*=1.-smoothstep(4996.8,4999.,length(territoire));
 		libre*=1.-pente_rezeru(pied);
+		// Réserver le bord des graduations. Les brins du pré reviennent
+		// progressivement à leur hauteur de part et d'autre des pierres.
+		vec2 cadran=pied-vec2(1071.,1225.);
+		if (dot(cadran,cadran)<64.) libre*=smoothstep(.97,1.71,abs(length(cadran)-5.91));
 		libre*=1.-smoothstep(.064,.63,fond_abri(pied).x);
 		libre*=1.-smoothstep(.26,.873,entree_jetee(pied));
 		if (abs(pied.x-3956.)<36. && abs(pied.y-3404.)<38.) libre*=1.-smoothstep(.19,.62,terre_arriere(pied));

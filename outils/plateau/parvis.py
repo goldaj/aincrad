@@ -165,7 +165,7 @@ def compiler(source=MONDE):
                     acces += 1
                     break
     for p in citadins():
-        if p.nom in {"Clos", "Blanc", "Baril", "Banc", "Chariot"}:
+        if p.nom.rstrip("0123456789") in {"Clos", "Blanc", "Baril", "Banc", "Chariot"}:
             continue
         if p.nom.startswith(("Arcade", "Voute")):
             facades.append(rectangle(p.x, p.z, 14., 32., p.angle))

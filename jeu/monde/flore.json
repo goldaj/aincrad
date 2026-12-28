@@ -108,17 +108,17 @@
     "Achillee": 748,
     "Anemone": 668,
     "Aster": 559,
-    "Aubepine": 35,
+    "Aubepine": 36,
     "Aulne": 46,
     "Avoine": 224,
     "Bouleau": 66,
     "Bruyere": 488,
-    "Charme": 72,
-    "Chene": 59,
+    "Charme": 74,
+    "Chene": 60,
     "Digitale": 366,
     "Doree": 323,
     "Epilobe": 582,
-    "Erable": 26,
+    "Erable": 27,
     "Fougere": 878,
     "Fragon": 458,
     "FreneOr": 2,
@@ -129,8 +129,8 @@
     "Massettes": 62,
     "Meleze": 5,
     "Mirabellier": 29,
-    "Noisetier": 66,
-    "Orme": 59,
+    "Noisetier": 74,
+    "Orme": 60,
     "Pavot": 471,
     "Peuplier": 35,
     "Pin": 21,
@@ -161,6 +161,7 @@
     "compose_contact": 23,
     "compose_eau_route": 144,
     "compose_site": 8,
+    "lisiere-jeunes_eau_route": 1,
     "lisiere-rata_contact": 1,
     "lisiere-rata_eau_route": 2,
     "parc-00_fleur_voie": 8,
@@ -256,55 +257,55 @@
     "Epilobe",
     "Treille"
   ],
-  "octets": 51468212,
+  "octets": 51503766,
   "pas": 24,
   "plateau": 1,
   "quantites": {
-    "Achillee": 1379,
-    "Anemone": 47954,
-    "Aster": 30899,
-    "Aubepine": 11202,
+    "Achillee": 1398,
+    "Anemone": 47992,
+    "Aster": 30902,
+    "Aubepine": 11203,
     "Aulne": 25314,
-    "Avoine": 920,
+    "Avoine": 946,
     "Bouleau": 63458,
-    "Bruyere": 51006,
-    "Calcaire": 32008,
-    "Charme": 9557,
-    "Chene": 27106,
-    "Digitale": 30346,
-    "Doree": 40611,
-    "Epilobe": 1141,
-    "Erable": 25048,
-    "Fougere": 175099,
-    "Fragon": 71843,
+    "Bruyere": 51018,
+    "Calcaire": 32050,
+    "Charme": 9559,
+    "Chene": 27107,
+    "Digitale": 30402,
+    "Doree": 40607,
+    "Epilobe": 1120,
+    "Erable": 25049,
+    "Fougere": 175244,
+    "Fragon": 71892,
     "FreneOr": 8598,
-    "Galet": 12585,
-    "Genet": 24586,
+    "Galet": 12655,
+    "Genet": 24589,
     "Granite": 39044,
     "Hetre": 28614,
     "Ilot": 2,
-    "Iris": 15933,
-    "Linaigrette": 738,
-    "Massettes": 8168,
+    "Iris": 16133,
+    "Linaigrette": 912,
+    "Massettes": 8456,
     "Meleze": 36254,
     "Mirabellier": 49,
-    "Noisetier": 8349,
-    "Orme": 11436,
-    "Pavot": 21613,
+    "Noisetier": 8357,
+    "Orme": 11437,
+    "Pavot": 21615,
     "Peuplier": 6480,
     "Pin": 38404,
     "PlateBande": 103,
     "Poirier": 2890,
-    "Ronce": 85919,
+    "Ronce": 85968,
     "RouvreOr": 6792,
     "Sapin": 68164,
     "Saule": 10789,
     "Schiste": 41978,
     "Tilleul": 11188,
-    "Trefle": 41084,
+    "Trefle": 41127,
     "Treille": 10,
     "Tremble": 26725,
-    "Tronc": 2081
+    "Tronc": 2084
   },
   "regions": {
     "accotements": {
@@ -326,6 +327,14 @@
       "Schiste": 2431,
       "Trefle": 8600,
       "Tronc": 117
+    },
+    "affleurements": {
+      "Bruyere": 6,
+      "Digitale": 26,
+      "Fougere": 21,
+      "Fragon": 26,
+      "Genet": 3,
+      "Ronce": 28
     },
     "berges": {
       "Fougere": 1156,
@@ -447,6 +456,35 @@
       "Iris": 26,
       "Massettes": 30
     },
+    "greve-aval": {
+      "Calcaire": 22,
+      "Fougere": 40,
+      "Galet": 14,
+      "Iris": 40,
+      "Linaigrette": 38,
+      "Massettes": 50
+    },
+    "greve-district": {
+      "Calcaire": 5,
+      "Galet": 13,
+      "Iris": 33,
+      "Linaigrette": 29,
+      "Massettes": 30
+    },
+    "greve-opposee": {
+      "Calcaire": 6,
+      "Galet": 32,
+      "Iris": 67,
+      "Linaigrette": 74,
+      "Massettes": 141
+    },
+    "greve-peche": {
+      "Calcaire": 9,
+      "Galet": 11,
+      "Iris": 60,
+      "Linaigrette": 33,
+      "Massettes": 67
+    },
     "hauts": {
       "Bouleau": 33217,
       "Meleze": 33302,
@@ -487,18 +525,19 @@
       "Massettes": 173
     },
     "herbage-patures": {
-      "Aster": 72,
-      "Bruyere": 93,
-      "Epilobe": 357,
-      "Pavot": 210,
-      "Trefle": 119
+      "Aster": 75,
+      "Bruyere": 99,
+      "Epilobe": 336,
+      "Pavot": 195,
+      "Trefle": 147
     },
     "herbage-rata": {
-      "Achillee": 240,
-      "Anemone": 56,
-      "Avoine": 381,
-      "Doree": 106,
-      "Trefle": 47
+      "Achillee": 259,
+      "Anemone": 67,
+      "Avoine": 407,
+      "Doree": 102,
+      "Pavot": 17,
+      "Trefle": 62
     },
     "lacs": {
       "Aulne": 21890,
@@ -517,6 +556,14 @@
       "Meleze": 1,
       "Pin": 3,
       "Sapin": 2
+    },
+    "lisiere-jeunes": {
+      "Aubepine": 1,
+      "Charme": 2,
+      "Chene": 1,
+      "Erable": 1,
+      "Noisetier": 8,
+      "Orme": 1
     },
     "lisiere-joncs": {
       "Aulne": 2,
@@ -828,6 +875,14 @@
       "Ronce": 99,
       "Tronc": 52
     },
+    "taillis-sud": {
+      "Anemone": 27,
+      "Digitale": 30,
+      "Fougere": 84,
+      "Fragon": 23,
+      "Ronce": 21,
+      "Tronc": 3
+    },
     "tolbana": {
       "Tilleul": 1
     },
@@ -872,7 +927,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153190,
+  "secteurs": 153201,
   "troncs": [
     0.083,
     0.071,

@@ -148,7 +148,7 @@ def genevrier(o,graine,p,e,a,fin,ancrer):
     ecorce=r.choice(("6f4835","704e44","624839"))
     # Les branches basses des formes rampantes se soulèvent au-dessus des
     # lames, tout en conservant la souche dans la fissure.
-    garde=.127 if e<1. else 0.
+    garde=.273 if e<.5 else .127 if e<1. else 0.
     noeuds=[p+e*(port*x*u+z*v*direction+(poussee*y)*Y)+Y*(garde if y>.28 else 0.)
             for x,y,z in
             ((0.,-.18,0.),(-.026,.146,.039),(-.193,.387,.058),
@@ -254,6 +254,11 @@ def crete(o,r,graine,p,w,d,h,a,fin,nuances):
             flanc=u*(w*lat)+v*(d*prof)
             ligne.append(p+flanc+Y*(h*niveau*(taille if j else 1.)))
         aretes.append(ligne)
+
+    if graine in {528629221,189209828,544763205,984527956} or (5150.<x<5365. and -1880.<z< -1760.):
+        from eclats_blender import diaclases
+        aretes=diaclases(aretes,graine+285,p,2.41,1.176 if x<5000. else 2.13)
+        n=len(aretes)
 
     # La couleur de la tranche et celle du surplomb sont disjointes. Le code
     # 22 désigne le lit commun à toute la corniche, y compris les feuillets.

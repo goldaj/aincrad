@@ -2,11 +2,11 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
-**[Jouer au premier plateau sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip)** · [Commandes et promenades](docs/plateau/README.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau)
+**[Jouer au premier plateau sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Commandes et promenades](docs/plateau/README.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau)
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
 
-La **version 0.3.4** commence sur la **grande place de la Cité du Départ**. Décompressez l’archive, ouvrez `Aincrad.exe` et appuyez sur **Entrée**. Le portail bleu brille au pied de la tour-horloge. **R** vous ramène sur la place. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) en chemin et **V** en change l’échelle.
+La **version 0.3.5** commence sur la **grande place de la Cité du Départ**. Décompressez l’archive, ouvrez `Aincrad.exe` et appuyez sur **Entrée**. Le portail bleu brille au pied de la tour-horloge. **R** vous ramène sur la place. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) en chemin et **V** en change l’échelle.
 
 Pour rejoindre la basilique, ouvrez la carte avec **M**, puis les promenades avec **I** et choisissez **Cité → Place → Basilique**. Les **48 trajets** se prennent dans les deux sens. La carte dessert **82 destinations**, dont Horunka, Rata, Medai, Tolbana et la tour du labyrinthe.
 

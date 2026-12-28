@@ -2,7 +2,7 @@
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Télécharger la promenade 0.3.4 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.4-plateau)
+**[Télécharger la promenade 0.3.5 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.5-plateau)
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
@@ -109,7 +109,7 @@ Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibr
 
 **Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Aincrad-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Aincrad-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
-La version 0.3.4 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
+La version 0.3.5 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
 
 ## Ce qui vient des œuvres
 

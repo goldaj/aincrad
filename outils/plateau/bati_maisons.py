@@ -8,6 +8,7 @@ from bati_plan import HABITAT
 from bati_charroi import chariot
 from bati_mobilier import siege, puits
 from bati_passages import echoppe
+from bati_comptoirs import baril, service, remise
 
 FRONTS = {
     # Famille, largeur, profondeur, étages habitables, couverture, élévation de faîtage.
@@ -19,6 +20,7 @@ FRONTS = {
     "Grange": ("Tol", 16.0, 9.0, 1, "pale", 4.33),
     "Boutique": ("Med", 16.0, 9.0, 2, "pots", 3.624),
     "Remise": ("Med", 12.0, 8.0, 1, "ardoise", 3.4),
+    "Remise1": ("Med", 12.0, 8.0, 1, "rouge", 3.4),
     "Cabane": ("Reze", 12.0, 8.0, 1, "pailles", 3.28),
 }
 OCRES = ("faf0d7", "ffe1b5", "ecdbbc", "ffd49d", "f6e8cd", "f2cea1")
@@ -254,7 +256,7 @@ def maison(m):
             "Reze": ("pale", "ardoise", "pailles", "pots"),
         }[base][variante % 4]
         montee = d * (0.369 if variante % 2 and base != "Reze" else 0.318)
-    ferme = m.code in ("Grange", "Ecurie", "Remise")
+    ferme = m.code in ("Grange", "Ecurie", "Remise", "Remise1")
     hangar = m.code == "Grange"
     if ferme:
         rez = 4.26 if not hangar else 5.08
@@ -290,6 +292,8 @@ def maison(m):
         chene = (CHENE, NOYER, "936348", "714834")[variante % 4]
     hauteur = rez + (etages - 1) * 3.11
     corps = CHATAIGNE if ferme else fond
+    if m.code == "Remise1":
+        corps, fond = "618c78", "efd7a9"
     retrait = RETRAIT if profil else 0
     if profil:
         linteau = rez - 0.218
@@ -411,9 +415,12 @@ def maison(m):
                         chene if bois else CALCAIRE,
                         BOIS if bois else GRÈS,
                     )
+            if m.code.startswith("Remise"):
+                remise(m, j, largeur)
             if avant and profil:
                 devanture(m, profil, pas, largeur)
             elif j == 2 and m.code == "Occasion":
+                service(m, largeur, rez)
                 # La légende V2 place une seconde sortie vers la terre battue.
                 m.vantaux(0, -0.151, 2.127, 2.553, NOYER, CALCAIRE)
                 seuil(m, 2.127, 3, "c1a684")
@@ -460,6 +467,8 @@ def maison(m):
                             continue
                     u = (i + 0.5) * pas - largeur * 0.5
                     if ferme:
+                        if m.code == "Remise1" and j != 0:
+                            continue
                         if m.pres:
                             m.bloc((u, 2.49, 0.082), (baie_l, 0.812, 0.126), OMBRE, BOIS)
                             for t in range(4):
@@ -471,6 +480,14 @@ def maison(m):
                                 )
                         continue
                     volet = menuiserie if not lat and base != "Reze" and b >= 1 else None
+                    if j == 2 and m.code == "Occasion":
+                        from bati_bourgs import volet as battants
+                        teinte_volet = ("597465", "884e35", "4f6362", "83412e")[(i + 2*b) % 4]
+                        if (b and i in (0, 3, 5, 6, 8)) or (not b and i in (2, 7)):
+                            with m.repere(z=0 if b else -.106):
+                                battants(m, u, y, baie_l, 1.376 if b else 1.481, teinte_volet,
+                                         i in (2, 3, 8), False)
+                            continue
                     if avant and profil and b == 0:
                         m.bloc(
                             (u, 1.703, -0.216),
@@ -533,25 +550,6 @@ def maison(m):
                 m.bloc((0, 1.21, 0), (3.36, 2.42, 3.2), fond, CHAUX)
                 m.toit(3.92, 3.48, 2.39, 1.287, teinte, 0.71, tuiles=False)
                 m.baie(0, 1.37, 1.6, 1.16, 1.22, menuiserie)
-
-
-def baril(m):
-    for h, k, r0, r1 in ((-0.045, 0.51, 0.5, 0.581), (0.51, 0.997, 0.581, 0.493)):
-        m.fut((0, h, 0), (0, k, 0), r0, r1, CHATAIGNE, BOIS, m.echelle(18, 12, 8), nuance=0.119)
-    for h, r in ((0.136, 0.536), (0.839, 0.539), (0.944, 0.515)):
-        m.couronne(0, h, 0, r, 0.067, FER_NOIR, FER, 16)
-    if m.pres:
-        for i in range(54):
-            a = 2.39996 * i
-            r = 0.41 * (i / 53) ** 0.5
-            m.boule(
-                (cos(a) * r, 1.041 + (0.4 - r) * 0.186, sin(a) * r),
-                (0.075, 0.054, 0.072),
-                "e6a14c" if i % 3 else "b14d29",
-                FRUIT,
-                6,
-                3,
-            )
 
 
 def etal(m):
@@ -626,7 +624,7 @@ def decor(m):
         echoppe(m)
     elif m.code.startswith("Etal"):
         etal(m)
-    elif m.code == "Baril":
+    elif m.code.startswith("Baril"):
         baril(m)
     elif m.code == "Chariot":
         chariot(m)

@@ -278,3 +278,17 @@ Le repère `hauts` des [données V2](../cartes/001-v2/donnees/reperes.csv) propo
 Dans le jeu, la route haute conserve son axe. Depuis sa position initiale, les sapins masquaient le bord à plus de 300 m. Le point **Corniche de Dalhari** avance de 40 m sur la route, à (−1 078,505 m, −1 752,193 m) sur le plan. Un petit groupe de pierres apparaît au départ. En quittant la voie vers le sud, on peut suivre un sol plus pâle, puis les éclats de schiste. Le bois se referme à mi-chemin. Au sortir des arbres, deux groupes d’aiguilles encadrent la vue sur la plaine en contrebas.
 
 La sente fait 256 m et se termine sur un épaulement à (−926,5 m, −1 562,5 m), à la cote 27,90 m du jeu. L’arrêt est dans **Promenades → Paysages** dans les deux sens. La sente, les rochers, le point de vue et leurs cotes sont des créations pour la marche, extérieures aux trois franchissements. La V2 reste inchangée.
+
+## Contacts au sol et en vol · 0.3.5
+
+Les [cadrages de la 0.3.4](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) et les contrôles du modèle du projet ont guidé ces changements. Les couches de schiste et de tuf, les marques d’érosion et les dépôts sont des interprétations locales. Les sources géographiques et le rayon du disque restent inchangés.
+
+**Dalhari et Rata.** Les [cassures](../../outils/plateau/eclats_blender.py) recoupent les grands flancs en conservant les lignes de contact dans le modèle de collision. Les [petites dalles](../../outils/plateau/rocailles.py) suivent les pentes des triangles du jeu. Les plus basses sont purement visuelles. Les épaules de la piste et la sente au-dessus du front restent libres. Les genévriers prennent appui sur le maillage final.
+
+**Ruines du levant.** Les [dernières assises](../../outils/plateau/dalhari_blender.py) se terminent en pans brisés. Les pierres déchaussées et les premières frondes sont calées sur le sol. La ligne des rochers orientaux reçoit des fractures en profondeur. Les deux seuils restent séparés en prévision de leur raccord intérieur.
+
+**Rēzeru.** Dans le [lit sec](../../outils/plateau/eaux.py), le sillon change de bord entre l’amont et l’aval du pont. La comparaison des grilles avant et après trouve 42 nœuds abaissés de 1,182 m au plus. Les dépôts d’ardoise et de grès laissent la rigole centrale dégagée. Les abords dénudés, l’escalier, les huit accès et les cotes des culées restent en place.
+
+**Chute des lacs et district est.** Sur les [gradins du lac](../../outils/plateau/ressauts_blender.py), les pans obliques et les éboulis prolongent les berges de chaque côté de la chute. Le déversoir, l’axe et la nappe gardent leurs cotes. Devant le district est 6, deux lits de bordure décalés et le mélange [gravier, sable et joints](../../jeu/plateau/sol_local.gdshaderinc) précisent la fin de la rue dans le matériau du sol. Les plantations suivent les deux rives sans créer de quai ni de nouvelle traversée.
+
+**Tour et voûte.** Dans le survol de référence, la brume rasante effaçait le plafond en dehors de la bague. La [densité de la voûte](../../jeu/plateau/brume_voute.gdshaderinc) dépend aussi de la hauteur et de la proximité du fût. La transition commence au-dessus de 44 m et atteint son effet maximal à 83 m à proximité de la tour. Le regard au sol, la hauteur du plafond, les limites de visibilité et le logement d’un futur raccord vertical restent inchangés.

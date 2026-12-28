@@ -1,4 +1,4 @@
-# Revue de direction · premier plateau 0.3.4
+# Revue de direction · premier plateau 0.3.5
 
 [Visiter le plateau](README.md) · [Feuille de route](../atelier/feuille-de-route-001.md) · [Mesures](essais.md) · [Procédure de fabrication](fabrication.md)
 
@@ -72,7 +72,40 @@ Les onze prises de contrôle ont été refaites après assemblage. Les [mesures]
 
 ## Finitions après livraison
 
-La [liste des reprises de priorité mineure](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente) précise les écarts encore visibles sur la 0.3.4, du dessous des arcades au pied de la corniche de Dalhari. Les 17 observations au sol et celle en vol concernent les angles indiqués. Le passage du marcheur et la qualité du décor s’évaluent séparément.
+**Décision de direction · 28 décembre 2026.** Le propriétaire a validé sur son PC la promenade 0.3.4 avec 18 réserves. La revue de la 0.3.5 lève ces réserves pour les [cadrages observés](../atelier/feuille-de-route-001.md#finitions-visuelles-en-attente). Les revues du bâti, du sol, de la végétation et des distances ont été suivies d’une seconde lecture d’ensemble des 21 paires. Cinq lieux disposent de mesures de passage complémentaires. Les [essais sur la distribution](essais.md#version-windows-035) ne remplacent ni un avis du propriétaire sur la nouvelle version, ni les essais en casque.
+
+| N° | Lieu | Résultat observé |
+|---|---|---|
+| 1 | Dalhari · éperon | Les bancs de schiste se décalent au-dessus du talus. Des dalles inclinées se fragmentent en éclats jusqu’au pré. La sente reste libre sur la crête. |
+| 2 | Cité · arcades | Un plafond à caissons bleu-vert suit les travées. Les nervures, les chapiteaux et le soleil en relief se détachent à contre-jour. |
+| 3 | Chute des lacs | Des fractures obliques traversent les bancs de tuf. Galets, frondes et massettes prolongent les deux rives en aval de la chute. |
+| 4 | Cité · oratoire | Dans la baie de gauche, une verrière à losanges se tient en retrait de l’encadrement. Les deux embrasures sont distinctes et la façade reste fermée. |
+| 5 | Cité · marché | Les cinq fûts ont des profils, des cerclages et des chargements variés. Les cols, les anses et les silhouettes des cruches changent d’une pièce à l’autre. |
+| 6 | Défilé de Rata | Des pans en retrait et des éboulis coupent le pied des parois. Des touffes de fougères et de mousse s’installent entre les pierres. |
+| 7 | Arche de Rēzeru | Le lit sec s’incurve en amont et en aval de l’arche. Des dépôts de grès et d’ardoise longent la rigole. La pente reste dénudée. |
+| 8 | Cité · district est 6 | Deux rangs de pierres usées terminent la rue. Le gravier se mêle au sable. Des touffes de plantes humides ponctuent aussi la rive opposée. |
+| 9 | Cité · terrain vague de l’est 5 | Un petit auvent protège la porte de service. Les volets changent de position et de teinte, avec des jardinières sous certaines fenêtres. |
+| 10 | Cité · serre du sud | Les arceaux suivent une courbe plus fine. La patine des attaches et les silhouettes des plantes se lisent à travers les vitres. |
+| 11 | Port des lacs | Le séchoir à tissus et la remise aux avirons ont des charpentes, des menuiseries et des accessoires distincts. La venelle reste ouverte. |
+| 12 | Ruines du levant | Le sommet du mur est ébréché. Du lierre retombe sur les assises et les fragments se mêlent aux fougères. Les rochers à droite ont des cassures plus fines. |
+| 13 | Chemin du lac | Iris, linaigrettes, massettes et galets dessinent des avancées irrégulières. La cabane reste visible depuis le sentier. |
+| 14 | Bois du sud | De jeunes charmes, noisetiers et érables étagent le sous-bois devant les troncs clairs. Les fougères entourent le bois mort. |
+| 15 | Plaine de Rata | Une nappe oblique d’avoine et d’achillées rejoint les trembles. Des pavots isolés et des espaces ouverts dégagent l’autre côté du chemin. |
+| 16 | Pâturages de l’est | Les épilobes poussent surtout derrière les granites. Du trèfle bas et de longues trouées dégagent le premier plan. |
+| 17 | Cadran des herbes | Les grandes graduations se distinguent par leurs flèches et leur émail. La hauteur de l’herbe diminue au bord du cercle. |
+| 18 | Tour du labyrinthe | En vol, la brume se dissipe sous la voûte près de la tour. La bague et la pierre se rejoignent sans déplacer le plafond de 100 mètres. |
+
+Pour une reprise, consulter les [façades et objets](bati.md#de-la-galerie-aux-remises--035), les [contacts du terrain](terrain.md#contacts-au-sol-et-en-vol--035), les [plantations](flore.md#lisières-grèves-et-prairies--035) et la [fabrication](fabrication.md#reprises-de-la-promenade-035). Les crêtes lointaines conservent des facettes et la rive opposée se lit surtout par ses pierres à cette distance. Les corrections restent localisées. Le passage aux premiers intérieurs d’Horunka est autorisé.
+
+## Contrôle de reconnaissance des lieux emblématiques
+
+**À appliquer lors du [lot important à venir](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt).** Ce contrôle ne modifie pas rétroactivement la validation PC. Pour chaque lieu concerné, joindre le résultat à sa fiche.
+
+- [ ] Rechercher pour chaque lieu les **planches de l’animé et/ou les illustrations du light novel**. Relever les caractéristiques reconnaissables de chaque image disponible et consultée, son contexte, son édition ou son minutage. Une illustration du roman seule ou un plan de l’animé seul suffit. Comparer les deux quand ils existent. Garder les images de travail en privé.
+- [ ] Rejoindre à pied une vue comparable, relever position et champ de vision. Vérifier à hauteur de joueur les rapports de taille, silhouettes, lignes de fuite, premier plan, arrière-plan, couleurs et lumière. Expliquer les écarts imposés par la géographie de référence.
+- [ ] Masquer le nom et les aides. Vérifier que les repères suffisent pour reconnaître le lieu en arrivant, puis se déplacer sur les côtés et inspecter les raccords du décor.
+- [ ] Réafficher la carte. Vérifier que le point d’intérêt porte le bon nom, se situe au bon endroit et permet de rejoindre la vue par une voie praticable.
+- [ ] Consigner l’avis de la spécialité et la décision de la direction, avec les éventuels écarts encore à corriger. Une référence non consultée reste à vérifier.
 
 ## Essais qui demandent un autre matériel
 

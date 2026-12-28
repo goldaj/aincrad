@@ -50,5 +50,5 @@ void fragment() {
 	pierre+=(.087*courbe+.27*aplomb)*lumiere*mix(vec3(1.,.823,.614),vec3(1.,.39,.18),soir);
 	vec3 voile=mix(vec3(.499,.544,.779),vec3(.744,.342,.443),soir);
 	ALBEDO=mix(pierre,voile,smoothstep(.082,.596,fuite)*(.979-.46*detail));
-	ALPHA=brume_sous_face(rayon,fuite,detail,vue.y,CAMERA_POSITION_WORLD.y,0.,r,limite);
+	ALPHA=brume_sous_face(rayon,fuite,detail,vue.y,CAMERA_POSITION_WORLD,0.,r,limite);
 }

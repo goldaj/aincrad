@@ -160,6 +160,59 @@ def approche():
         if ok: yield p
 
 
+def pied_eperon():
+    """Un paquet incliné sous la lèvre, puis des dalles qui se délitent dans le pré."""
+    r = random.Random(490511)
+    for x,z,w,d,h,a in (
+        (1883.4,-1752.1,3.8,1.94,3.53,.39),
+        (1889.2,-1752.6,2.77,2.22,5.94,-.32),
+        (1890.8,-1751.2,2.02,1.62,3.81,-.55),
+        (1891.8,-1748.3,2.69,1.84,2.32,1.58),
+        (1895.2,-1745.9,3.16,1.98,3.18,.73),
+        (1896.4,-1747.4,1.68,1.38,1.98,.44),
+        (1900.1,-1742.9,4.07,1.93,3.61,.91),
+        (1903.7,-1740.2,2.96,2.21,1.56,.93),
+        (1909.3,-1738.5,2.04,1.24,2.12,-.17),
+        (1893.5,-1751.3,1.38,.94,.87,-.57),
+        (1901.7,-1747.3,1.46,1.04,.61,.77),
+        (1886.1,-1754.6,1.94,1.17,.92,-.23),
+    ):
+        yield "schiste",x,z,w,d,h,a
+        for i in range(7):
+            u,v=pivoter(r.uniform(-w,w),-d*r.uniform(.69,1.62),a)
+            e=r.uniform(.31,1.29)*(1.-.094*i)
+            yield "ardoise" if i%4==0 else "schiste",x+u,z+v,e,e*r.uniform(.43,.88),e*r.uniform(.39,1.16),a+r.uniform(-.35,.67)
+        for i in range(26):
+            u,v=pivoter(r.gauss(.0,w*.71),-d*r.uniform(1.,2.74),a)
+            e=r.uniform(.065,.377)
+            yield "schiste" if i%3 else "ardoise",x+u,z+v,e,e*.58,min(.089,e*.411),a+r.uniform(-1.6,1.6)
+
+
+def lit_sec():
+    """Dépôts en oblique au pied du grès, protégés des deux fronts de rue."""
+    r = random.Random(90532)
+    a = pi-.59
+    for u,v,w,h,cap in (
+        (-5.35,-4.43,1.48,.93,-.62),(-5.12,-8.19,1.8,1.02,-.41),
+        (-4.2,-10.71,1.23,.67,-.08),(4.33,-5.22,1.41,.63,.36),
+        (6.2,-4.63,1.81,1.2,.72),(4.31,5.14,1.52,.68,.44),
+        (5.46,8.17,.88,.51,.51),(-4.42,8.7,.74,.36,.15),
+        (-5.2,12.53,1.92,.98,-.84),(4.45,13.,1.16,.41,.68),
+        (6.42,20.36,2.36,1.21,.17),(-3.85,20.6,1.87,.88,-.17),
+    ):
+        for j in range(8):
+            m=w*r.uniform(.844,1.12)*.807**j
+            x,z=pivoter(u*(1.-.054*j),v+r.uniform(-.93,.89),a)
+            yield "ardoise" if j%4 else "sable",x-1280,z+2537,m,m*r.uniform(.481,.716),m*h/w,a+pi/2+cap
+        for j in range(42):
+            b=u*r.uniform(.254,.961)
+            if abs(b)<1.36:
+                continue
+            x,z=pivoter(b,v+r.gauss(.0,1.62),a)
+            m=r.uniform(.078,.346)
+            yield r.choice(("sable","sable","ardoise","ocre")),x-1280,z+2537,m,.73*m,min(.089,m*.383),a+r.uniform(-1.3,1.3)
+
+
 class Eboulis:
     def __init__(self):
         self.sol=Terrain()
@@ -192,6 +245,9 @@ class Eboulis:
         self.portes=list(venelles_rezeru(acces))
         self.versant("Rezeru",rezeru(),obstacles,acces,[PORTAIL,(-1269.,2530.)],(-1238.,2508.))
         self.versant("Eperon",approche(),[],[],[],eperon.CENTRE)
+        # Ajouter après le tirage des deux lots pour conserver leurs graines.
+        self.versant("Eperon",pied_eperon(),[],[],[(1897.,-1758.)],eperon.CENTRE)
+        self.versant("Rezeru",lit_sec(),obstacles,acces,[PORTAIL,(-1269.,2530.)],(-1238.,2508.))
 
     def relief(self,lot):
         x,z,w,d,h,a=np.array([p[2:] for p in lot],dtype=float).T

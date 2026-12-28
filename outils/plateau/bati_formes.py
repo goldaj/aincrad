@@ -86,7 +86,7 @@ class Facade(Lot):
             n = len(points)
             x, y, z = (sum(q[i] for q in points) / n for i in range(3))
             seuil = {"Armes": 8, "Boutique": 9, "Occasion": 10, "Auberge": 11,
-                     "Ferme": 12, "Grange": 12, "Ecurie": 12, "Remise": 12, "Cabane": 12}
+                     "Ferme": 12, "Grange": 12, "Ecurie": 12, "Remise": 12, "Remise1": 12, "Cabane": 12}
             usage = 7 if y > 3.64 else seuil.get(self.code, 6)
             variation = (round(17 * x + 23 * z + 11 * y) % 16) / 32
             self.uv2[-n:] = [(VITRE, 1.0 - usage - variation)] * n

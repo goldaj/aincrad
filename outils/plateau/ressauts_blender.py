@@ -38,12 +38,14 @@ def roche(o,r,p,w,d,h,a,fin,usage):
         t=angle+(i+r.uniform(-.1,.1))*tau/n
         c,s=cos(t),sin(t)
         if lac:
-            c=(1 if c>0 else -1)*abs(c)**.744
-            s=(1 if s>0 else -1)*abs(s)**.812
-        flanc.append((u*(c*w)+v*(s*d))*r.uniform(.927,1.04))
-    toit=min(w,h)*r.uniform(-.191 if lac else -.115,.191 if lac else .115)
+            # À la différence des prismes volcaniques, le tuf est entaillé
+            # en oblique, avec des becs et une face plus délitée que l'autre.
+            c+=.116*sin(3.*t+a)+.061*cos(5.*t+.37)
+            s+=.088*cos(2.*t-a)-.072*sin(4.*t+.34)
+        flanc.append((u*(c*w)+v*(s*d))*r.uniform(.81 if lac else .927,1.11 if lac else 1.04))
+    toit=min(w,h)*r.uniform(-.412 if lac else -.115,.419 if lac else .115)
     devers=radial(r.uniform(0,tau))*min(w,h)*r.uniform(.039,.162)
-    variations=[toit*cos(angle+i*tau/n)+r.uniform(-.038,.036)*min(w,h) for i in range(n)]
+    variations=[toit*cos(angle+i*tau/n)+r.uniform(-.104 if lac else -.038,.136 if lac else .036)*min(w,h) for i in range(n)]
     if lac:
         # Le banc se délite à une hauteur variable. Les fentes ne
         # reprennent pas systématiquement le même tour de la colonne.
@@ -51,8 +53,8 @@ def roche(o,r,p,w,d,h,a,fin,usage):
         lit=r.uniform(.448,.706)
         pente=r.uniform(.846,.993)
         battue=r.uniform(.091,.236)
-        profils=[(-.121,.939,.476),(base,1.,.738),(lit,pente,.928),
-                 (1.-battue,r.uniform(.849,1.061),.986),(.991,r.uniform(.648,.866),1.063)]
+        profils=[(-.217,.891,.404),(base,1.,.731),(lit,pente,.922),
+                 (1.-battue,r.uniform(.788,1.072),.986),(.991,r.uniform(.581,.811),1.063)]
     else:
         chanfrein=min(.084,.138*w/h)
         profils=[(-.083,1.014,.424),(.523,1.,.774),(1.-chanfrein,.971,1.),(1.,.844,1.021)]
@@ -61,7 +63,7 @@ def roche(o,r,p,w,d,h,a,fin,usage):
     for y,q,clart in profils:
         anneau=[]
         for i,b in enumerate(flanc):
-            biais=r.uniform(-.039,.039) if lac else r.uniform(-.012,.011)
+            biais=r.uniform(-.101,.086) if lac else r.uniform(-.012,.011)
             anneau.append(p+Y*y*(h+variations[i])+b*(q+biais)+devers*y)
         vol.append(anneau)
     # Une ceinture d'érosion partielle sur la couche la plus tendre.
@@ -227,7 +229,7 @@ def ressaut(o,nom,d,cours,fin):
         if lac:
             # La dalle fait saillie sur l'assise du dessous. Petits éboulis
             # entre les deux bancs de rive et au débouché du bassin.
-            n=1 if bord>10 else min(6,1+int(h/r.uniform(2.56,4.52)))
+            n=1 if bord>10 else min(5,1+int(h/r.uniform(3.82,6.574)))
             parts=[r.uniform(.568,1.497) for _ in range(n)]
             cumul=0.
             phase=r.uniform(.0,tau)
@@ -236,9 +238,9 @@ def ressaut(o,nom,d,cours,fin):
                 pas=h*part/sum(parts)
                 b=cumul/h
                 rayon=w*(.989-.166*b+.091*sin(phase+j*7.52))
-                q=p+Y*cumul+radial(phase)*w*b*.245+radial(phase+pi*.5)*w*.074*sin(j*4.667)
-                debord=1.+min(.135,.249*parts[j+1]/part) if j+1<n else 1.
-                haut,anneau=roche(o,r,q,rayon,rayon*g,pas*debord,a+j*.073,fin,LAC)
+                q=p+Y*cumul+radial(phase)*w*b*.329+radial(phase+pi*.5)*w*.147*sin(j*4.667)
+                debord=1.+min(.157,.261*parts[j+1]/part) if j+1<n else 1.
+                haut,anneau=roche(o,r,q,rayon,rayon*g,pas*debord,a+j*.387,fin,LAC)
                 cumul+=pas
                 # Une poche de terre sur certaines banquettes, au contact du
                 # triangle supérieur et en dehors du ressaut de l'assise suivante.
@@ -293,3 +295,32 @@ def ressaut(o,nom,d,cours,fin):
             point=haut.lerp(anneau[k-1].lerp(anneau[k],r.uniform(.13,.84)),t)
             if point.y>cours["bas"]+.097:
                 bouquet(o,r,point-Y*.021,taille*(.61 if j else 1.),not lac)
+    if lac:
+        pied_lac(o,fin,cours)
+
+
+def pied_lac(o,fin,cours):
+    """Petits cônes de tuf partiellement noyés et frondes poussant entre les dalles."""
+    from eclats_blender import cote
+    for i,(x,z,e,h,a) in enumerate((
+        (-11.6,19.7,2.38,4.09,.19),(-8.1,20.7,1.9,2.97,.91),(-7.3,22.4,1.24,1.41,.84),
+        (-9.8,24.8,1.97,1.04,.47),(-8.6,26.8,1.13,.91,-.32),(-7.1,31.9,1.19,.67,.91),
+        (14.3,18.26,1.76,1.85,-.83),(17.65,20.2,2.31,1.26,-.44),
+        (17.89,22.7,1.11,.78,.28),(18.56,29.3,1.37,.91,-.41),
+        (21.9,31.6,1.26,.78,.46))):
+        r=random.Random(13717+i)
+        for j in range(32):
+            rayon=e if not j else e*r.uniform(.31,.77)*.864**j if j<9 else r.uniform(.061,.37)
+            q=V((x,0.,z)) if not j else V((x+r.gauss(0.,e*.75),0.,z+r.gauss(.31,e*1.03)))
+            saillie=h if not j else rayon*r.uniform(.439,.974) if j<9 else min(.089,rayon*.325)
+            if q.length+rayon>41. or q.z<16. or abs(q.x-.166*q.z)<6.13 or (not fin and saillie<=.09):
+                continue
+            q.y=cote(o.centre.x+q.x,o.centre.z+q.z)-.38*saillie
+            if q.y+1.38*saillie<cours["bas"]-.21:
+                continue
+            haut,anneau=roche(o,random.Random(i*809+j),q,rayon,rayon*.739,saillie*1.38,a+.317*j,fin,LAC)
+            if fin and j<6 and haut.y>cours["bas"]+.083:
+                g=random.Random(3361+i*172+j)
+                base=haut.lerp(anneau[1].lerp(anneau[2],.273),.417)-Y*.036
+                for k in range(7):
+                    penne(o,g,base,radial(k*2.4+i),g.uniform(.441,1.18),g.choice(FOUGERE))

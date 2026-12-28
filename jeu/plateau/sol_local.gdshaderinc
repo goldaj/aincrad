@@ -6,6 +6,45 @@ float graine_bloc(vec2 p) {
 	return fract((v.x+v.y)*v.z);
 }
 
+// Au débouché du district est, deux rangs de pierres en retrait ferment
+// la rue. Le joint s'ensable, la grève reste libre jusque dans l'eau.
+void fin_de_rue(vec2 p,vec2 dx,vec2 dy,vec2 veine,float grain,float pluie,float chemin,
+		float profondeur,vec3 lumiere,inout vec3 fond,inout vec2 relief,inout float rugueux) {
+	vec2 d=p-vec2(4209.4,3580.73);
+	vec2 axe=vec2(.694,-.72);
+	vec2 rive=vec2(-.72,-.694);
+	float u=dot(d,axe);
+	float v=dot(d,rive);
+	float recul=.272+.126*sin(.723*u)+.069*cos(1.913*u)+.134*veine.x;
+	float t=v-recul;
+	if (abs(u-1.)>19. || t<-.41 || t>5.) return;
+	float portee=(1.-smoothstep(11.,19.,abs(u-1.)))*(1.-smoothstep(29.,56.,profondeur));
+	float entree=1.-smoothstep(6.6,9.43,abs(u-1.8));
+	vec2 lit=vec2(u/.823,(t-.53)/.464)+.079*veine;
+	lit.x+=.487*mod(floor(lit.y),2.);
+	float tirage=graine_bloc(floor(lit));
+	vec2 centre=fract(lit)-.5;
+	vec2 coin=abs(centre);
+	float face=max(coin.x,coin.y)+.27*max(.0,coin.x+coin.y-.68)+.057*grain;
+	float joint=smoothstep(.417,.486,face);
+	float biseau=smoothstep(.377,.461,face)*(1.-joint);
+	float roche=smoothstep(.027,.292,tirage+.12*grain);
+	float bord=(1.-smoothstep(.817,1.08,abs(lit.y-1.)))*roche*entree*portee;
+	Surface dalle=scan(7.,p*.743,dx*.743,dy*.743);
+	vec3 bloc=mix(vec3(.171,.158,.138),dalle.albedo,.68)*(.86+.478*tirage);
+	fond=mix(fond,bloc*lumiere*(1.-joint*.727),bord);
+	vec2 pente=coin.x>coin.y ? axe*sign(centre.x) : rive*sign(centre.y);
+	relief=mix(relief,dalle.pente*.77+pente*biseau*.48,bord);
+	// Les petits galets suivent des langues concaves. L'eau lèche les bords
+	// de ces langues et laisse les dalles les plus hautes presque sèches.
+	float plage=smoothstep(-.36,.137,t)*(1.-smoothstep(.52,1.39,t-.632*pluie));
+	float gravier=portee*plage*(1.-.84*bord)*(1.-.32*chemin);
+	Surface eclat=scan(10.,p*1.082,dx*1.082,dy*1.082);
+	fond=mix(fond,eclat.albedo*vec3(.764,.752,.669)*lumiere,gravier*.828);
+	relief=mix(relief,eclat.pente,gravier*.76);
+	rugueux=mix(rugueux,.716,gravier);
+}
+
 // La roche qui ressort des terres sèche en plaques sur les épaules.
 // Deux textures, trois lames de schiste et du sable plus chaud sous les roues.
 void rezeru(vec2 p,vec2 dx,vec2 dy,vec2 veine,float grain,float pluie,float plage,

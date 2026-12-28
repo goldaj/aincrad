@@ -393,14 +393,33 @@ def cadran(m):
         if 0.25 < i / n < 0.34 or 0.606 < i / n < 0.722:
             continue
         a, b = i * tau / n, (i + 1) * tau / n
-        voussoir(m, 5.12, 6.376, -0.844, 0.164 + 0.086 * sin(i * 13.9), a, b, PIERRE, BLOC)
+        sommet = .19 + .022 * sin(i * 13.9)
+        voussoir(m, 5.12, 6.376, -.844, sommet, a+.001, b-.001, PIERRE, BLOC)
         if m.lisible:
-            with m.repere(a=(a + b) * 0.5):
-                m.bloc((0, 0.234, -5.572), (0.096, 0.143, 0.92 if i % 5 == 0 else 0.479), OR, LAITON)
+            majeur = i % (n // 12) == 0
+            voussoir(m, 5.221, 6.263, sommet-.013, sommet+.018, a+.005, b-.005,
+                     "446a69" if majeur else "675546", GRÈS)
+            with m.repere(a=(a+b)*.5):
+                # La flèche désigne le centre. La queue de chaque index est sertie dans le lit sombre.
+                y = sommet+.021
+                m.bloc((0,y,-5.921),(.124 if majeur else .069,.041,.508 if majeur else .298),OR,LAITON)
+                if majeur:
+                    m.face([(-.186,y+.023,-5.698),(0,y+.024,-5.304),(.186,y+.023,-5.698)],OR,LAITON)
+                    m.couronne(0,y+.028,-5.696,.074,.042,"72c4b5",ÉMAIL,9)
+                elif m.pres:
+                    m.couronne(0,y+.021,-5.54,.046,.023,IVOIRE,GRÈS,8)
     m.couronne(0, 0.026, 0, 0.79, 0.562, ASSISE, BLOC, 12)
     m.moulure(0, 0.289, 0, 0.704, 0.151, BRONZE, CUIVRE, 16)
     m.colonne(0, 0, 0.256, 2.609, 0.304, BRONZE, CUIVRE)
-    m.boule((0, 2.787, 0), (0.317,) * 3, OR, LAITON, 12, 6)
+    m.boule((0, 2.787, 0), (0.317,) * 3, OR, LAITON, 20, 10)
+    if m.lisible:
+        for i in range(12):
+            with m.repere(a=i*tau/12):
+                m.poutre((0,.332,-.539),(0,.452,-.304),.074,OR,LAITON)
+                m.disque(0,.154,.789,.114,BRONZE,CUIVRE,10,.041)
+                m.disque(0,.154,.818,.068,"4a9695",ÉMAIL,10,.027)
+        for i in range(3):
+            m.moulure(0,.516+.854*i,0,.33-.02*i,.114,OR,LAITON,20)
     if m.lisible:
         m.fut((0, 2.951, 0), (0, 3.377, 0), 0.167, 0.013, BRONZE, CUIVRE, 12)
 

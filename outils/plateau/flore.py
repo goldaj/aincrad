@@ -1169,6 +1169,8 @@ def construire(sortie, plan):
     s.variante(flore_col.PARENT, flore_col.SORBIER.nom, *flore_col.CRETE,
                flore_col.RAYON, flore_col.ANGLE, flore_col.COL)
     s.installer_plantes(list(flore_col.accotements()), flore_col.COL)
+    from flore_bordures import abords_locaux
+    abords_locaux(s)
     s.ecrire(sortie)
 
 

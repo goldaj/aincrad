@@ -634,7 +634,7 @@ def citadins():
             yield p.appui(0, 0, 8.6, 4.2, 2.4)
         for i in range(5):
             yield Pose(
-                "Baril", signe * 31, 3678 + i * 2.35, i * 0.774, couleur=COULEURS[i + 1], rayon=1, haut=2
+                "Baril" + (str(i) if i else ""), signe * 31, 3678 + i * 2.35, i * 0.774, couleur=COULEURS[i + 1], rayon=1, haut=2
             ).appui(0, 0, 1.2, 0, 1.04)
     yield Pose("Chariot", 119, 3693, 0.45, rayon=5, haut=3).appui(0, 0, 5.9, 3.15, 2.0)
     yield Pose("Banc", -330, 3539, 0.02, rayon=3, haut=1.6).appui(0, 0, 4, 0.65, 1.1)
@@ -1006,7 +1006,7 @@ def confins():
     yield Pose("Cadran", -1763, 1443, 0.25, rayon=8, haut=4).appui(0, 0, 0.68, 0, 2.7)
     yield Pose("Cabane", -3349, 2892, -0.12, (0.78, 0.96, 0.78), rayon=10, haut=8).appui(0, 0, 10.6, 6.6, 4)
     for i, (x, z, a) in enumerate([(1770, 592.5, -0.35), (1782, 605.5, pi * 0.49)]):
-        yield Pose("Remise", x, z, a, (0.65, 0.91, 0.65), COULEURS[i + 1], rayon=9, haut=8).appui(
+        yield Pose("Remise1" if i else "Remise", x, z, a, (0.65, 0.91, 0.65), COULEURS[i + 1], rayon=9, haut=8).appui(
             0, 0, 10.6, 6.6, 4
         )
     p = Pose("Belvedere", 2535, 1098, 0.1, rayon=12, haut=10)

@@ -155,18 +155,25 @@ ROCHES = {
 # Principales bandes de couleur. Largeur, profondeur et inflexion varient
 # ensemble pour que les franges soient plus légères que le cœur des îlots.
 MASSIFS = {
-    "rata": [(-5.4, 6., 21, 23), (-8., 10., 20, 29), (6.6, 11., 20, 15),
-             (11., 13., 21, 27), (15., 16., 21, 32), (-15., 18., 21, 38),
-             (-9., 22., 21, 23), (7., 27., 20, 21)],
+    # Une seule coulée d'avoine part du bord gauche et file vers les trembles.
+    # Les achillées sont en retrait dans le pré, les pavots sont clairsemés.
+    "rata": [(-5.6, 6., 11, 6), (-6.7, 8.6, 21, 14), (-9.3, 10.1, 21, 24),
+             (-12., 11.6, 21, 23), (-14.4, 13., 20, 27), (-17., 15., 21, 29),
+             (-20., 18., 21, 22), (-21., 22., 21, 23), (-24., 27., 11, 13),
+             (9.94, 8.1, 15, 11), (11.4, 7.6, 11, 6), (7., 26., 20, 16),
+             (11., 27., 21, 25), (15., 28., 21, 19), (17., 32., 20, 28)],
     "joncs": [(-6., 8., 22, 18), (6., 13., 8, 12), (-13., 17., 7, 26),
               (-9., 19., 7, 18), (15., 22., 22, 33), (9., 22., 22, 26)],
     "marais": [(5.9, 6., 22, 33), (11., 7.4, 22, 32), (14., 9., 7, 16),
                (20., 12., 8, 22), (-5.6, 8., 7, 19), (-10., 9., 7, 26), (-20., 12., 22, 27)],
     "col": [(-7., 10., 9, 17), (-11., 11., 9, 15), (-6.1, 8., 13, 22),
             (8., 13., 9, 9), (15., 20., 9, 14), (9.1, 24., 13, 21)],
-    "patures": [(5.9, 7., 23, 21), (8., 11., 23, 18), (12., 12., 11, 29),
-                (9., 15., 23, 17), (-7.4, 14., 11, 27), (-10., 17., 23, 19),
-                (-6., 8., 15, 14), (-8., 24., 23, 26)],
+    # Les épilobes se concentrent derrière les granites, avec des vides
+    # devant les pierres. L'avant-plan est dominé par le trèfle bas.
+    "patures": [(5.5, 6.7, 15, 12), (4.4, 19., 23, 13), (6.4, 17.4, 23, 31),
+                (8.7, 16.9, 23, 20), (10.4, 18.1, 14, 15), (5.8, 14.6, 12, 8),
+                (-10.9, 7.3, 23, 16), (-12.9, 8.7, 23, 12), (-9.1, 6.6, 14, 7),
+                (-4.2, 8., 15, 14), (-7., 22.8, 11, 9), (-14., 36., 23, 23)],
     "hauts": [(6., 8., 14, 23), (9., 13., 14, 18), (-7., 12., 14, 24),
               (-9., 8., 12, 16), (-11., 19., 16, 18), (-7., 24., 14, 33)],
     "lacs": [(-6., 8., 8, 17), (-9., 9., 8, 17), (-13., 11., 4, 17), (6., 14., 8, 18),
@@ -206,6 +213,10 @@ def bosquets(semis):
                 x,z = point(a + u*cos(angle)-v*sin(angle), b+u*sin(angle)+v*cos(angle))
                 g = dominante if rng.random()>.249 else rng.choice(palette)
                 r = taille*rng.uniform(.826,1.208)*(1.13-.319*t)
+                if lieu=="patures" and dominante==15:
+                    g, r = 15, .658*r
+                if lieu=="rata" and dominante in (11,15):
+                    r *= .709
                 if lieu in ("joncs", "marais") and g==7:
                     r *= .768
                 graines.append((x,z,r,g,rng.random()*tau))

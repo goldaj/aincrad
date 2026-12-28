@@ -2,9 +2,9 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
-[Version Windows 0.3.4](#version-windows-034) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
+[Version Windows 0.3.5](#version-windows-035) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
 
-Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, commencer par les [résultats de la version 0.3.4](#version-windows-034), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
+Les résultats ci-dessous portent sur des versions successives. Les premières comparaisons conservent les défauts et les reprises qui ont guidé la fabrication. Pour juger la version distribuée, commencer par les [résultats de la version 0.3.5](#version-windows-035), puis lire les [vérifications des parcours](#couverture-des-151-axes) et les [contrôles des deux portées](../atelier/portees-de-rendu.md).
 
 ## Lire les contrôles
 
@@ -843,3 +843,25 @@ Les quatre traversées ciblées totalisent **9 832,78 m** dans les deux sens, sa
 | [Archive Windows 0.3.4](https://github.com/goldaj/aincrad/releases/download/v0.3.4-plateau/Aincrad-v0.3.4-Windows-x64.zip) | 616 406 006 | `7d3502612b8a82a4435f41d0fa55faaf49657da46fc595bf88ee42dbc1463967` |
 
 Le contrôle sur écran est prioritaire pour cette livraison. Les [réserves de direction](revue.md#essais-qui-demandent-un-autre-matériel) restent ouvertes pour les profils lourds, l’écoute et les casques physiques. L’alerte observée lors d’un passage à la porte nord-ouest reste consignée dans [le relevé de marche](#entre-horunka-et-la-porte-nord-ouest).
+
+## Version Windows 0.3.5
+
+Le propriétaire a validé sur son PC la promenade 0.3.4 sous réserve de [18 finitions](revue.md#finitions-après-livraison). Le 28 décembre 2026, reprise des 17 situations au sol et de la jonction en vol. [Régénération des sources](fabrication.md#reprises-de-la-promenade-035). La 0.3.4 est le témoin conservé pour la comparaison.
+
+| Contrôle sur l’exécutable Windows x64 | Résultat |
+|---|---|
+| `--controle --escales --album-plateau --mesure=2` | 253 contrôles sans écart. Rendu Vulkan Forward+ sur GTX 1070. Les 82 destinations ont un appui et une image. |
+| `--controle --secteurs --marche` | 327 contrôles sans écart dans chaque version en mode sans rendu. Chargement, marche, vol, retour au sol et restitution locale des secteurs. |
+| `--controle --corniches --seuils --releve=defile,eperon,peche,rue-40,oratoire` | 116 contrôles sans écart sur la 0.3.5. Simulation sans rendu à pas fixe de 60 images par seconde. Les cinq relevés sont des sondes distinctes des allers-retours aux seuils. |
+
+**Revue des images.** Comparaison de 15 départs sur les deux distributions et de six poses du banc Godot sur leurs sources respectives. Équilibré de jour, 1 440 × 810, ouverture de 68°, horizon à 750 m, plein détail selon le profil. [Positions complémentaires](../atelier/feuille-de-route-001.md#retrouver-les-vues-et-clore-une-reprise). Les images et les journaux de diagnostic restent sur le poste de mesure. Le vent et l’eau se déplacent entre deux prises. Aucune conclusion de fluidité ne découle de ces prises ni des passages à pas fixe.
+
+**Géométrie.** Le registre du bâti rassemble 17 203 placements, 17 768 obstacles et 437 modèles répartis sur les trois niveaux. Les 107 parcours de contrôle gardent une marge minimale de 1,215 m sur les 242 874 échantillons de la première passe. Aucun contact tronc/toit. Sur la corniche, le premier ajustement des fractures a enterré des feuilles de genévrier. La reprise conserve les bancs porteurs du côté est et redresse les rameaux bas. Les feuilles restent à 13,5 cm au moins de la pierre au repos sur le maillage proche, et à 16,5 cm dans la silhouette. À Rēzeru, les huit portes restent accessibles. Les 149 appuis du pierrier de l’éperon gardent au moins 2,253 m de marge sur la sente.
+
+**Distribution.** La vérification des 91 fichiers de ressources, puis celle des 14 fichiers lus dans l’archive, n’a signalé aucune différence. Godot 4.8 stable. Les [réserves matérielles](revue.md#essais-qui-demandent-un-autre-matériel) et la pointe ponctuelle de la porte nord-ouest restent ouvertes.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Aincrad.exe` | 104 458 752 | `1171fbcc11204e3ec66de4d9ad4c14b34042fe79dfc821ca78aa12c59126b30c` |
+| `Aincrad.pck` | 708 827 780 | `1923f2816f04bba79a504d9e1ddc54dad874ae6f4f14857082263ed4c6b6c426` |
+| [Archive Windows 0.3.5](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip) | 652 534 551 | `6b2a486bc65096bdd51322c2be48d0d2dd1e0b0b875bdce07a8f7dc1a46be00a` |

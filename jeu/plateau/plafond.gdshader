@@ -118,8 +118,10 @@ void fragment() {
 	float plots=1.-smoothstep(.125,.24,abs(fract(atan(monde.z+4501.,monde.x-2751.)*72./TAU+.5)-.5));
 	pierre=mix(pierre,vec3(.081,.096,.178)*(1.+plots*.395),tour*.887);
 	pierre+=collerette*vec3(.425,.301,.148);
-	ALBEDO=mix(pierre,voile,smoothstep(.046,.568,fuite)*(.985-.46*detail));
+	float survol=sous_voute(CAMERA_POSITION_WORLD);
+	float appui=(1.-smoothstep(148.,312.,support))*survol;
+	ALBEDO=mix(pierre,voile,smoothstep(.046,.568,fuite)*(.985-.46*max(detail,.62*survol)-.108*appui));
 	// Conserver la fente d'horizon et la lumière basse latérale. Une visée
 	// haute aboutit sur la pierre, même en contre-jour.
-	ALPHA=brume_sous_face(rayon,fuite,detail,dir.y,CAMERA_POSITION_WORLD.y,tour,r,limite);
+	ALPHA=brume_sous_face(rayon,fuite,detail,dir.y,CAMERA_POSITION_WORLD,tour,r,limite);
 }

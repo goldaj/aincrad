@@ -347,6 +347,9 @@ void fragment() {
 			humide=max(humide,bande*(.48+.515*sable.a));
 			choix.pente*=1.-bande*.71;
 		}
+		if (profondeur<56. && abs(pos.x-4209.4)<22. && abs(pos.y-3580.73)<22.)
+			fin_de_rue(pos,dx,dy,variations,grain,tache,chemin,profondeur,teinte,
+					fond,choix.pente,choix.rugosite);
 		fond*=mix(vec3(1.),vec3(.397,.525,.674),ombre_table(monde,CAMERA_POSITION_WORLD));
 		fond*=ombres_futaie(monde,VERTEX,zone.a,cote_greve,dx,dy,n);
 		couleur=mix(couleur,fond,raccord);

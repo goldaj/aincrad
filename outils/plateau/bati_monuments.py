@@ -27,10 +27,14 @@ def arcades(m):
     """
     from math import tan
 
+    from bati_galerie import plafond, soleil
+
     limite = int(m.code[-1])
 
     def demi(z):
         return (217 - z) * tan(pi / 100)
+
+    plafond(m, demi)
 
     for k in (-1, 1):
         z = 13.744 * k
@@ -97,7 +101,8 @@ def arcades(m):
             m.arc(0, 6.077, 0, 10.981, 0.985, 1.863, CALCAIRE, GRÈS, 0.526, m.echelle(28, 16, 10))
             if m.lisible:
                 m.disque(0, 14.481, 1.626, 1.783, BRONZE, LAITON, 20, 0.36)
-                m.disque(0, 14.481, 1.83, 1.36, "b44932", ÉMAIL, 18, 0.26)
+                m.disque(0, 14.481, 1.83, 1.36, "b44932", ÉMAIL, 24, 0.26)
+                soleil(m, 0, 14.481, 2.013, 1.254)
                 for k in (-1, 1):
                     m.banniere(k * 9.462, 13.864, 1.883, 1.794, 6.334, "387980")
     if m.code.startswith("Voute"):
