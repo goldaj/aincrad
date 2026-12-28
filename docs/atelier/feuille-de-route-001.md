@@ -8,6 +8,8 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 
 ## Reprise par le prochain agent
 
+**À conserver pour plus tard · ne pas modéliser les huit bras du socle.** Leur utilisation future est acquise. Le propriétaire décidera de leur fonction et de leurs accès avant leur réalisation. La reprise du disque, de ses falaises ou de la vue lointaine ne déclenche pas ce chantier. Le [premier plateau](../cartes/superficies.md#les-100-étages) garde ses 10 km de diamètre et ses 78,54 km² projetés. Voir le [relevé des huit extensions](../chateau.md#les-huit-bras-du-socle).
+
 | Étape du 28 décembre 2026 | État du travail |
 |---|---|
 | **Version témoin** | [Horunka 0.2.0](https://github.com/goldaj/aincrad/releases/tag/v0.2.0-horunka), [sources 54bb901](https://github.com/goldaj/aincrad/tree/54bb901894c905f057ab6f2b85013e6aee43618b). Conserver le village, ses dix bâtiments et les quatre marches de comparaison. Le rayon de marche de 300 m et l’ancien [découpage des plantations](../horunka/secteurs.md) concernent ce témoin. |

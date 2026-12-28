@@ -4,6 +4,8 @@
 
 Les [mesures classées par lieu](cotes.md) rassemblent les valeurs, le passage, les variantes et la portée de chaque chiffre. Télécharger le [tableau des cotes](../../donnees/cotes.csv) pour trier les longueurs converties, en conservant le signe et la source.
 
+**Dimensionnement du projet.** Consulter les [100 superficies retenues](superficies.md#les-100-étages), les [écarts avec les récits](superficies.md#repères-du-récit-et-écarts-conservés) et le [calcul en CSV](../../donnees/superficies.csv). Le cumul de 3 283,30 km² exclut les [huit bras du premier socle](../chateau.md#les-huit-bras-du-socle). Les valeurs de conception restent séparées du registre des cotes.
+
 **Ordre de lecture.** Les mesures de la série principale SAO priment. Les chiffres de Progressive précisent les emplacements laissés ouverts. Les lignes marquées « traduction » attendent le passage japonais correspondant. Une unité convertie garde la précision du texte initial. Un ouvrage qui indique « environ » ou « plus de » ne donne pas une borne rigide dans les deux sens.
 
 ## Du disque à la rue

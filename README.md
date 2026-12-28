@@ -18,6 +18,8 @@ Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une s
 
 [**Stratégie à long terme des 100 étages**](docs/strategie-long-terme.md) · [Ce qu’il faut anticiper dès maintenant](docs/strategie-long-terme.md#à-anticiper-dès-maintenant) · [Du premier au deuxième plateau](docs/strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
+[**Superficies retenues pour les 100 plateaux**](docs/cartes/superficies.md) · [Tableau comparatif et cumuls en CSV](donnees/superficies.csv) · [Huit extensions du premier socle, réalisation différée](docs/chateau.md#les-huit-bras-du-socle)
+
 **[Atelier des cartes et volumes](docs/atelier/README.md)** · [Relief du plateau](docs/atelier/001/terrain.jpg) · [Horunka en 3D](docs/atelier/001/horunka.jpg) · [Maquette GLB](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/atelier/001/horunka.glb) · [Vue éclatée de la tour](docs/atelier/001/tour.jpg) · [Outils de fabrication](outils/README.md) · [Contrôle du transfert de la carte](recherche/AC-001-001/rapport.md)
 
 Dans le lecteur, ouvrez **Plans** pour examiner le relief en 3D, faire pivoter le village d’Horunka ou déployer les vingt niveaux de la tour. Depuis la fiche du restaurant, **Voir le bâtiment en 3D** cadre directement sa façade. Ces études, les deux modèles à télécharger et les plans vectoriels sont inclus dans le ZIP.

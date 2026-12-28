@@ -6,6 +6,8 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 ## Forme et échelle
 
+**Pour dimensionner les plans**, consulter les [100 superficies retenues](cartes/superficies.md) et les [huit bras du premier socle](#les-huit-bras-du-socle). Les trois modèles permettent un choix de conception là où les textes ne déterminent pas la série complète des diamètres.
+
 La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290).
 
 Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux.
@@ -69,6 +71,34 @@ Les personnages, les combats et les quêtes ne sont pas des composantes du futur
 À 02:15–02:20, la caméra s’éloigne de l’enveloppe. Des prolongements latéraux apparaissent sur un même plan horizontal. À 15:06–15:08, une représentation pédagogique passe du disque vu d’en haut à une vue oblique qui montre la dalle et les volumes verticaux. L’animation de 15:15–15:16 condense ensuite la progression. Ce changement de vue aide à distinguer **extension latérale**, **anneau visible** et **plateau habitable**. Le nombre d’anneaux à l’extérieur ne donne pas une coupe exacte des cent sols.
 
 Voir [le relevé du premier épisode](visuel/01.md) pour le rapport entre les points affichés, le tracé du chemin et la vue de la ville. La comparaison avec les deux illustrations en page 7 reste ouverte pour les éléments de structure masqués par la perspective.
+
+## Les huit bras du socle
+
+**Décision du 28 décembre 2026 · à réaliser plus tard.** Le projet utilisera **huit extensions radiales** rattachées au socle du premier plateau. **Ne pas les modéliser maintenant.** Leur destination, les éventuels passages depuis le plateau et la date de réalisation seront décidés avec le propriétaire. Le [point de reprise](atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) maintient ce chantier à part, y compris pour un travail sur les falaises ou l’horizon.
+
+### Ce que montrent les œuvres
+
+| Appui | Observation | Limite |
+|---|---|---|
+| [Épisode 1 de 2012, exemplaire fourni](visuel/01.md#les-bras-sur-le-schéma-de-kayaba), AJ01, 02:20,95 puis 15:07,43–15:07,95 | Le profil de départ superpose les bras. La rotation du schéma de Kayaba permet d’en distinguer huit puis de voir leurs attaches sur les pans inclinés, sous la lèvre du disque. Le plateau suivant est au-dessus. | Décompte sur un schéma pédagogique. Une liaison avec le socle n’établit aucun passage depuis le sol. |
+| [Croquis japonais d’abec, p. 5](sources/abec.md), BJA1, aperçu consulté | La mention 一層 désigne la lèvre du 1ᵉʳ, au-dessus des retombées. | L’étiquette désigne l’étage. Elle ne nomme pas les bras. |
+| [Design Works, ch. 4, photo de Linda et panneau Sony](sources/direction-artistique.md), DWA et VRSM1 | Les pointes verticales, la large ceinture et les retombées ajourées aident à lire le profil. | La peinture est reprise sur le panneau. Le nombre d’appuis cachés reste incertain. |
+| [Vue de dessous d’*Aria* par A-1 Pictures](https://a1p.jp/works/sao-aria/), DWAR, [illustration consultée](https://a1p.jp/wp/wp-content/uploads/2020/11/sap1.png) | Des bras triangulaires divergent autour de la ceinture. Des mâts dépassent à la fois au-dessus et au-dessous. | La contre-plongée masque une partie du pourtour. |
+| [Double page de titre de *Re:Aincrad* 1](sources/mangas.md) et [objets Aniplex](sources/objets.md#deux-profils-pour-un-seul-château) | Le manga et les objets représentant le château intact reprennent le motif rayonnant. | Ces adaptations et réductions ne donnent pas de cote de circulation. |
+
+Le relevé complète [D174](divergences.md#d174). Le projet reprend les huit départs visibles sur **ce schéma** sans imposer leur nombre à toutes les représentations. [D237](divergences.md#d237) distingue la base intacte de sa disparition. Les ressauts des étages supérieurs, les îlots dans les nuages et les sept points de la carte sont d’autres objets. Aucun nom officiel, usage, accès, orientation cardinale ou symétrie exacte des bras n’a été confirmé dans les sources examinées.
+
+### Envergure apparente
+
+Le témoin est le même plan de 1 280 × 720 à **02:20,95**. Mesurer horizontalement depuis le coin supérieur gauche. À y = 400, le corps juste au-dessus des pans va de x ≈ 470 à 790, soit 320 px. À y = 433, les extrémités visibles vont de x ≈ 195 à 1 047, soit 852 px. Un second pointage à 196 et 1 046 donne 850 px. En assimilant les 320 px à 10 km, les deux calculs (10 × 852 / 320 et 10 × 850 / 320) donnent environ 26,6 km. Retenir seulement l’ordre de grandeur de **26 à 27 km d’envergure**. Cela représente un dépassement moyen apparent de **8 à 8,5 km par côté** après soustraction des 10 km et division par deux.
+
+Cette estimation suppose une échelle commune et répartit le dépassement sur les deux côtés. La profondeur, l’orientation des bras et l’évasement du socle restent inconnus. Le contrôle par la bascule à 15:07 confirme leur implantation radiale. Il ne valide ni une longueur individuelle ni une largeur de tablier. **Écarter tout calcul d’aire à partir de cette envergure.** Le [disque retenu de 78,54 km²](cartes/superficies.md#les-100-étages) garde son diamètre de 10 km.
+
+### Quand le chantier sera ouvert
+
+1. Revenir aux deux plans de l’épisode et confronter le profil aux dessins de production. Vérifier de nouveau les romans et documents de création pour le nom, les attaches et l’accès.
+2. Choisir avec le propriétaire la fonction des huit extensions. Les idées d’observatoires, de jardins suspendus, de ruines, de sanctuaires ou de donjons reliés aux souterrains restent de simples pistes. Rien n’impose qu’un joueur puisse les parcourir.
+3. Fixer alors l’orientation, les dimensions, le dénivelé et les raccords. Vérifier la silhouette de côté, de dessous et depuis le plateau. Si un sol supplémentaire devient praticable, en relever l’emprise séparément et éviter de compter deux fois la jonction avec le disque.
 
 ## Trois cadrages de la saison 1
 

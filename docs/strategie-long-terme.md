@@ -36,6 +36,10 @@ L’ordre décrit ce que le visiteur découvrira progressivement. Tester une dif
 
 ### 1. Cartographier en partant du connu
 
+**Échelle de travail.** Partir des [100 superficies de conception](cartes/superficies.md). Les minima par étage totalisent environ 3 300 km² projetés. Le cumul dépasse la moitié dès le 26ᵉ. Confronter la ligne du plateau aux passages de sa fiche avant de tracer ses limites. Les [arrondis pratiques](cartes/superficies.md#arrondis-pour-les-plans) sont permis. La surface ne mesure ni la finition ni la durée du chantier.
+
+**À reprendre plus tard.** Le monde utilisera les [huit bras du socle du 1ᵉʳ](chateau.md#les-huit-bras-du-socle). Leur modélisation reste différée jusqu’à la décision sur leur rôle et leur accès. Ils restent hors du cumul et des travaux en cours.
+
 Viser une carte continue de chaque plateau, avec ses accès, ses destinations et ses relations avec les étages voisins. Le [bilan documentaire du 27 décembre 2026](bilan.md) compte 100 fiches, dont 38 avec un repère exploitable du premier SAO. Pour les 62 autres, la première passe n’a retenu aucun décor de ce monde. Ces nombres décrivent le dossier des sources. La surface représentée, les chemins praticables et la finition ont leur [suivi propre](atelier/feuille-de-route-001.md#suivre-chaque-secteur).
 
 Appliquer [l’ordre de référence](../AGENTS.md#ordre-de-référence-pour-la-géographie). Vérifier le monde, privilégier la série principale de SAO et le japonais, compléter par les autres romans puis les autres documents officiels. Employer l’animé de 2012 pour les aspects compatibles, les contributions de lecteurs créditées pour les lacunes restantes. Distinguer lecture de l’original, traduction provisoire, image, notice et piste indirecte.

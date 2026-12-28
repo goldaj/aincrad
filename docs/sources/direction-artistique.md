@@ -16,6 +16,8 @@ Sur le [panneau publié par Sony, secteur 04](https://www.sonymusicsolutions.co.
 
 Le [volume 1 vendu par Aniplex](https://online.aniplex.co.jp/itemlvjsCYfj.html) et [l’annonce de sa préparation](https://www.aniplex.co.jp/lineup/swordartonline/news/detail/?id=32793) permettent d’identifier la publication. La photo de Linda montre la double page **BG ART · AINCRAD** du premier volume. Elle n’établit pas le contenu de l’ensemble des 296 pages. Le [dernier épisode, à partir de 18:05](../visuel/14.md), est très utile pour la couronne rouge. La base en cours de disparition ne peut plus servir de vue de côté du château intact. Voir [D174](../divergences.md#d174).
 
+Le [schéma tournant de l’épisode 1](../visuel/01.md#les-bras-sur-le-schéma-de-kayaba) permet de compter les départs de bras sur cette représentation. Les [huit extensions prévues pour plus tard](../chateau.md#les-huit-bras-du-socle) restent hors du [calcul des aires par étage](../cartes/superficies.md#reproduire-le-calcul).
+
 ## Les indications de l’équipe, selon le document disponible
 
 | Document lu | Apport | Portée |

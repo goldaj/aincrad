@@ -436,6 +436,25 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — Demande de documenter toute la stratégie dans le dépôt selon GOLD-R&D. Préciser les étapes et ce qu’il faut anticiper dès maintenant. Aucun développement à cette occasion.
 - **Assistant** — Consigne la [stratégie des 100 étages](../strategie-long-terme.md), les espaces à réserver dans les décors, les expériences futures entre les deux premiers plateaux et les critères de passage. La promenade solo extérieure conserve son périmètre. La séance se limite à la documentation.
 
+### Superficies et extensions du socle
+
+28 décembre 2026, heures UTC de la conversation de dimensionnement. Synthèse dans l’ordre de cette séance, distincte du suivi de production et des relectures en parallèle. Le relevé local conserve les messages accessibles. La capture fournie et les images de contrôle restent hors du dépôt public.
+
+- **Utilisateur, 14 h 08** — Demande les superficies approximatives d’après les références déjà réunies.
+- **Assistant, 14 h 09** — Sépare les indications des romans, les traductions et la version Web. Propose comme première simulation 10 km de diamètre puis 80 m de moins par passage. Compare les disques à des temps de traversée et conserve les réserves sur les 5ᵉ, 6ᵉ, 22ᵉ et 74ᵉ.
+- **Utilisateur, 14 h 15 puis 14 h 27** — Demande une extrapolation indépendante par les images extérieures calées sur le premier diamètre, puis une réponse chiffrée.
+- **Assistant, 14 h 27** — Présente deux profils, environ 4 350 km² pour la série et 4 500 km² pour *Aria*. Leur moyenne d’environ 4 425 km² est une étape de comparaison.
+- **Utilisateur, 14 h 28** — Demande de remettre le calcul par décroissance en troisième colonne et de prendre la plus petite valeur de chaque ligne en quatrième colonne.
+- **Assistant, 14 h 29** — Calcule les minima. Les trois méthodes coïncident au départ. Seuls les 4ᵉ et 5ᵉ étages prennent un minimum inférieur au calcul linéaire.
+- **Utilisateur, 14 h 30** — Retient systématiquement ces minima et demande le cumul des 100 étages.
+- **Assistant, 14 h 32** — Fournit les 100 aires et leurs cumuls, soit **3 283,30 km²** projetés, hors surfaces supplémentaires.
+- **Utilisateur, 14 h 36** — Montre la silhouette extérieure et demande si les grandes avancées latérales, évoquant des terrasses, se rattachent à un étage documenté.
+- **Assistant, 14 h 38** — Rapproche le profil et le schéma tournant de l’épisode 1. Distingue huit bras sur le socle du premier plateau. Estime l’envergure apparente à 26–27 km, laisse ouverts accès et fonction et propose de les traiter à part.
+- **Utilisateur, 14 h 41** — Adopte la dernière proposition. Demande de documenter les tailles, les méthodes et les huit extensions dans le dépôt selon GOLD-R&D. Leur usage futur est acquis. **Ne pas les modéliser maintenant.** La destination sera décidée plus tard. Aucun développement pendant cette séance.
+- **Assistant, 14 h 41 à 14 h 46** — Reprend les points de mesure, les écarts avec les récits et le calcul sans arrondi intermédiaire pour le [tableau des 100 plateaux](../cartes/superficies.md).
+- **Utilisateur, 14 h 47** — Autorise de petits arrondis en fonction des besoins.
+- **Assistant, 14 h 48 et suite** — Distingue les [arrondis de tracé](../cartes/superficies.md#arrondis-pour-les-plans) du calcul reproductible. Intègre le [relevé du socle](../chateau.md#les-huit-bras-du-socle) et rappelle le report aux agents dans les [instructions](../../AGENTS.md) et la [reprise du premier plateau](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). Les cartes, le jeu et les scores documentaires restent inchangés.
+
 ### Suivi du premier plateau · 28 décembre 2026
 
 - **Utilisateur** — Demande le pourcentage d’avancement et souhaite que le développement continue en parallèle.
