@@ -783,3 +783,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 22 h 07 — [85ᵉ](../../etages/085.md), [86ᵉ](../../etages/086.md), [87ᵉ](../../etages/087.md) : contrôle complémentaire du guide Steam espagnol Re: HF (source HFSTEAM8390 étendue), bifurcations et niveaux de donjon ; exclusion d'un prétendu tunnel 86→100, explicitement un poisson d'avril dans The Hollow Instructor (FNOTUNNEL86, source partielle). 1 870 sources / 1 686 URL ; aucun nouveau fanon exploitable, 126 propositions sur 79 étages. Aucun score, plan ou visuel ajouté.
+
+
+- **Assistant**, 22 h 09 — Contrôle des 74 références privées : deux liens déplacés vers leur constat exact, plongée rouge AJ03 à 12:00 et salle commune AJ05 à 06:10 (dans la fiche épisode et 57ᵉ). Aucun fichier image ni observation supplémentaire.
