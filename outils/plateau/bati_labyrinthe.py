@@ -519,6 +519,96 @@ def tympan(m):
             m.bloc(((j - 4) * 1.51, 15.319, -2.398), (0.272, 0.365, 3.317), BRONZE, CUIVRE)
 
 
+def cerclages(m, x):
+    """Les bandes de bronze reprennent les losanges des pentures de la porte."""
+    for y, r, h, c, mat in [
+        (0.699, 1.77, 0.136, FER_NOIR, FER),
+        (0.773, 1.81, 0.061, OR, LAITON),
+        (2.861, 1.801, 0.098, FER_NOIR, FER),
+        (2.954, 1.792, 0.074, JASPE, ÉMAIL),
+        (3.502, 1.791, 0.117, FER_NOIR, FER),
+        (3.923, 1.42, 0.079, OR, LAITON),
+        (4.265, 1.391, 0.209, JASPE, ÉMAIL),
+        (4.398, 1.393, 0.065, OR, LAITON),
+        (7.336, 1.011, 0.092, OR, LAITON),
+        (7.496, 1.019, 0.208, JASPE, ÉMAIL),
+        (7.61, 1.021, 0.067, OR, LAITON),
+        (8.669, 1.587, 0.114, FER_NOIR, FER),
+        (9.187, 1.964, 0.074, FER_NOIR, FER),
+        (9.285, 1.866, 0.137, BRONZE, CUIVRE),
+    ]:
+        m.couronne(x, y, -0.4, r, h, c, mat, 24)
+    m.fut((x, 9.288, -0.4), (x, 9.724, -0.4), 1.552, 1.818, FER_NOIR, FER, 24)
+    m.moulure(x, 9.716, -0.4, 1.894, 0.163, OR, LAITON)
+    m.couronne(x, 9.793, -0.4, 1.639, 0.066, "de4f18", FEU, 24)
+    for k in range(12):
+        with m.repere(x, 0.0, -0.4, tau * (k + 0.5) / 12):
+            for y, r in [(3.287, 1.824), (8.996, 1.854)]:
+                anneau(m, (0, y, r), 0.142, 0.042, 0.076, BRONZE, CUIVRE, 10)
+                cabochon(m, (0, y, r + 0.036), 0.093, JASPE, ÉMAIL, 8)
+            for s in (-1, 1):
+                m.poutre((s * 0.275, 0.669, 1.785), (s * 0.275, 2.899, 1.785), 0.04, BRONZE, CUIVRE)
+                m.poutre((s * 0.145, 4.291, 1.281), (s * 0.108, 7.503, 0.924), 0.041, OR, LAITON)
+                m.poutre((s * 0.423, 9.69, 1.794), (0.0, 9.307, 1.591), 0.068, OR, LAITON)
+            if k % 2 == 0:
+                relief(
+                    m,
+                    (0, 1.813, 1.821),
+                    [(0, -0.477), (0.157, 0), (0, 0.477), (-0.157, 0)],
+                    0.076,
+                    BRONZE,
+                    CUIVRE,
+                )
+                cabochon(m, (0, 1.813, 1.877), 0.087, JASPE, ÉMAIL, 8)
+            else:
+                relief(
+                    m,
+                    (0, 1.803, 1.827),
+                    [(0, -0.573), (0.154, 0), (0, 0.573), (-0.154, 0)],
+                    0.067,
+                    JASPE,
+                    ÉMAIL,
+                )
+                cabochon(m, (0, 1.803, 1.856), 0.092, OR, LAITON)
+            for y, r in [(4.28, 1.348), (7.49, 0.991)]:
+                cabochon(m, (0, y, r), 0.108, OR, LAITON)
+            m.poutre((0, 8.339, 1.119), (0, 8.978, 1.792), 0.077, OR, LAITON)
+            m.poutre((0, 9.714, 1.82), (0, 9.962, 1.843), 0.115, FER_NOIR, FER)
+            cabochon(m, (0, 9.961, 1.842), 0.087, OR, LAITON)
+
+
+def flammes(m, x, s):
+    """Le blanc du foyer s'atténue au sommet de chaque langue de feu."""
+    for i in range(17):
+        a = tau * i / 11
+        rayon = 0.016 if not i else (1.161 if i < 12 else 0.642)
+        r = 0.726 if not i else (0.361 if i < 12 else 0.514)
+        h = 2.847 if not i else (1.031 if i < 12 else 1.947) + 0.469 * sin(7.23 * i + 1.57 * s)
+        w = x + rayon * cos(a)
+        z = -0.4 + rayon * sin(a)
+        sections = []
+        for j, (dy, k, c) in enumerate(
+            [
+                (0, 0.71, "e96323"),
+                (0.146, 1.0, "ffce56"),
+                (0.432, 0.741, "ffab35"),
+                (0.724, 0.373, "ef7731"),
+                (1.0, 0.017, "d04616"),
+            ]
+        ):
+            phi = i * 1.719 + s * 1.11 + j * 1.54
+            u = w + h * dy * (0.112 + 0.089 * sin(phi))
+            v = z + dy * 0.247 * cos(phi)
+            ring = [
+                (u + cos(tau * t / 7) * r * k, 9.774 + dy * h, v + sin(tau * t / 7) * r * k) for t in range(7)
+            ]
+            if sections:
+                points, ton = sections[-1]
+                for k in range(7):
+                    m.face([points[k - 1], points[k], ring[k], ring[k - 1]], mat=FEU, tons=[ton, ton, c, c])
+            sections.append((ring, c))
+
+
 def brasier(m, s):
     """Les deux bornes gardent leur portée et leurs feux sans lumière supplémentaire."""
     x = s * 14.0
@@ -565,7 +655,10 @@ def brasier(m, s):
                         CUIVRE,
                     )
                     cabochon(m, (0, 1.802, 1.793), 0.072, FER_NOIR, FER)
-    # La silhouette de chaque brasier reste celle des six flammes proches.
+        cerclages(m, x)
+        flammes(m, x, s)
+        return
+    # À distance, le brasier tient en six flammes.
     for j in range(6):
         t = tau * j / 5
         z = -0.4 if j == 0 else -0.28 + 0.729 * sin(t)
@@ -582,10 +675,27 @@ def brasier(m, s):
 
 
 def portail_tour(m):
-    """La route s'achève devant l'ouvrage fermé, sans intérieur à explorer."""
+    """Seuil méridional du premier niveau. L’entrée en jeu se fait à proximité."""
     m.bloc((0, 9.0, -7.792), (17.912, 24.68, 7.044), "66514a", BOIS)
     for s in (-1, 1):
         jambage(m, s)
         battant(m, s)
         brasier(m, s)
     tympan(m)
+    if m.pres:
+        for s in (-1, 1):
+            # Joncs et frise minérale au droit du seuil.
+            for x in (6.48, 7.236):
+                chanfrein(m, (s * x, 7.82, 0.313), (0.256, 15.46, 0.332), JASPE, ÉMAIL, 1, 0.048)
+                chanfrein(m, (s * x, 7.82, 0.504), (0.079, 15.46, 0.113), OR, LAITON, 1, 0.017)
+            for i in range(10):
+                y = 1.354 + i * 1.418
+                relief(
+                    m,
+                    (s * 6.86, y, 0.386),
+                    [(0, -0.469), (0.326, 0), (0, 0.469), (-0.326, 0)],
+                    0.289,
+                    BRONZE,
+                    CUIVRE,
+                )
+                cabochon(m, (s * 6.86, y, 0.561), 0.147, JASPE, ÉMAIL, 8)

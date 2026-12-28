@@ -13,7 +13,9 @@ void vertex() {
 	couche=round(UV2.x);
 	if (couche==26.) {
 		float k=sin(TIME*4.83+monde.x*3.59+monde.z*2.71);
-		VERTEX.xz+=vec2(.034*k,.019*sin(TIME*7.61+monde.x))*VERTEX.y;
+		float pointe=clamp(UV2.y,0.,1.);
+		VERTEX.xz+=vec2(.044*k,.031*sin(TIME*7.61+monde.x))*pointe;
+		VERTEX.y+=pointe*(.057*k+.041*sin(TIME*7.13+monde.x*14.));
 	}
 }
 
@@ -66,21 +68,80 @@ void fragment() {
 		teinte=vec3(.01);
 	} else if (couche==7. || couche==26.) {
 		float flamme=couche==26.? (.83+.22*sin(TIME*5.42+monde.z*7.46)+.085*grain):1.;
-		emission=teinte*flamme*(couche==26.? 2.64:(lieu==0 ? .98:1.174));
+		emission=teinte*flamme*(couche==26.? 2.71-.71*UV2.y:(lieu==0 ? .98:1.04));
 		teinte*=.19;
+	} else if (couche==10.) {
+		float regard=pow(abs(dot(NORMAL,VIEW)),.83);
+		emission=teinte*mix(.126,.774,regard)*(.861+.23*marbre);
+		teinte*=.19+.23*regard;
+		rug=.217;
+		brillant=.327;
 	} else if (couche==6.) {
-		float front=sin(monde.x*12.+TIME*1.3+marbre*2.75)*cos(monde.z*8.15+TIME*1.65);
-		teinte*=.61+.56*variation;
-		emission=vec3(.012,.068,.083)*(.71+.31*front);
-		brillant=.86;
-		rug=.154;
-		relief=vec2(front,marbre-.5)*.24;
+		// Lit de galets vu au travers des rides. Le miroir s'éclaircit vers
+		// la rive en suivant la forme de la poche, sans carrelage de vagues.
+		vec2 uv=monde.xz;
+		float t=TIME*.036;
+		vec2 courant=vec2(
+			texture(bruit,uv*.223+vec2(.31*t,t)).r,
+			texture(bruit,mat2(vec2(.71,.71),vec2(-.71,.71))*uv*.33-vec2(t,t*.47)).r)-.5;
+		vec2 reflets=vec2(texture(bruit,uv*.763+courant*.31+vec2(t,-t)).r,
+			texture(bruit,uv*.944+courant*.19-vec2(t*.4,t)).r)-.5;
+		float profondeur=1.-smoothstep(.31,1.08,UV.y+.51*courant.x+.15*reflets.x);
+		float caustique=pow(clamp(1.-6.7*abs(courant.x+.4*courant.y+reflets.x*.31),0.,1.),4.);
+		vec2 lit=uv*.353+courant*.077+reflets*.032;
+		Surface fond=scan(10.,lit,dx*.353,dy*.353);
+		float ras=pow(1.-max(0.,dot(NORMAL,VIEW)),3.);
+		vec3 bord=vec3(.132,.289,.218)*(.52+1.49*fond.albedo);
+		vec3 profond=vec3(.018,.138,.152)*(.67+marbre*.57);
+		teinte=mix(bord,profond,profondeur);
+		teinte+=vec3(.054,.155,.13)*caustique*(1.-profondeur*.71);
+		emission=vec3(.005,.061,.064)*(.28+.73*profondeur+.28*caustique)
+				+vec3(.038,.063,.071)*ras*(.53+courant.x);
+		brillant=.418;
+		rug=.229+.16*abs(courant.x);
+		relief=courant*.32+reflets*.224;
+	} else if (couche==22.) {
+		// Le cristal prend sa couleur dans l'épaisseur des facettes. Les arêtes
+		// ne deviennent franches qu'en incidence rasante.
+		float t=clamp(UV2.y,0.,1.);
+		float ras=pow(1.-abs(dot(NORMAL,VIEW)),3.);
+		float inclusion=smoothstep(.72,.86,grain*.44+marbre*.47+variation*.29);
+		emission=teinte*(.09+.481*t+.216*ras+.067*inclusion);
+		teinte*=.72+.41*inclusion;
+		brillant=.53;
+		rug=.214+.11*grain;
+		metal=.176;
 	} else if (couche==9. || couche==23. || couche==42. || couche==25.) {
 		metal=couche==25.?.092:.313;
 		rug=.26+.157*marbre;
 		teinte*=.84+.32*grain;
-		brillant=.76;
-	} else if (couche==46. || couche==29.) {
+		brillant=.52;
+		float usure=smoothstep(.57,.846,.48*variation+.3*marbre+.33*grain);
+		rug+=.127*usure;
+		teinte*=1.-.264*usure;
+		if(couche==25.) brillant=.284;
+	} else if(couche==21.) {
+		// Trame du drap et du passepoil, retirée en amont du moiré.
+		vec2 f=UV*vec2(71.,93.);
+		vec2 fondu=vec2(1.)-smoothstep(vec2(.12),vec2(.51),fwidth(f));
+		vec2 fibres=sin(6.283*f)*fondu;
+		teinte*=.72+.29*marbre+.28*grain+.091*(fibres.x+fibres.y);
+		relief=vec2(.071)*fibres;
+		rug=.895;
+	} else if(couche==2.) {
+		Surface bois=scan(0.,UV,dFdx(UV),dFdy(UV));
+		teinte*=.55+2.2*dot(bois.albedo,vec3(.3,.57,.13));
+		relief=bois.pente*.35;
+		rug=.31+.44*bois.rugosite;
+		ao=.43+.57*bois.cavite;
+	} else if (couche==46. || couche==29. || couche==47.) {
+		if(couche==47.) emission=.148*teinte;
+		if(couche==29.) {
+			Surface mousse=scan(8.,pos*.81,dx*.81,dy*.81);
+			teinte*=.54+2.613*dot(mousse.albedo,vec3(.29,.55,.16));
+			relief=mousse.pente*.57;
+			ao=mousse.cavite*.79+.21;
+		}
 		teinte*=.71+.29*marbre+.24*grain;
 		rug=.72;
 	} else {
@@ -91,6 +152,27 @@ void fragment() {
 		float index=graviers ? 10. : 7.;
 		float k=graviers ? .537 : (roc?.212:.124);
 		Surface roche=scan(index,pos*k,dx*k,dy*k);
+		// Conserver la strate continue sur les pans obliques. Les dalles et
+		// culs-de-lampe ne paient pas les lectures des deuxième et troisième axes.
+		if (roc && !graviers && qualite>=1 && d<29.) {
+			vec3 poid=pow(an,vec3(3.));
+			poid/=max(.001,poid.x+poid.y+poid.z);
+			vec3 point=monde*k;
+			vec3 px=dFdx(point);
+			vec3 py=dFdy(point);
+			float total=max(poid.x,max(poid.y,poid.z));
+			float fondu=1.-smoothstep(20.,29.,d);
+			if(poid.x>.018 && an.x<max(an.y,an.z)) {
+				roche=transition(roche,scan(7.,point.zy,px.zy,py.zy),fondu*poid.x/(total+poid.x));
+				total+=poid.x;
+			}
+			if(poid.y>.018 && !sol) {
+				roche=transition(roche,scan(7.,point.xz,px.xz,py.xz),fondu*poid.y/(total+poid.y));
+				total+=poid.y;
+			}
+			if(poid.z>.018 && an.z<max(an.x,an.y))
+				roche=transition(roche,scan(7.,point.xy,px.xy,py.xy),fondu*poid.z/(total+poid.z));
+		}
 		float motif=dot(roche.albedo,vec3(.25,.55,.2));
 		float patine=clamp(.554+motif*1.93,.493,1.52);
 		teinte*=patine*(.715+.31*variation+.217*marbre+.12*grain);
@@ -106,12 +188,35 @@ void fragment() {
 			if (lieu==2) {
 				teinte*=appareil ? vec3(.794,.733,.77) : vec3(.81,.784,.733);
 				if(appareil) {
-					float base=1.-smoothstep(.85,1.02,monde.y+.018*marbre);
+					float base=1.-smoothstep(.85,1.02,UV2.y+.018*marbre);
 					teinte=mix(teinte,teinte*vec3(.39,.55,.69),base);
-					float liseret=1.-smoothstep(.012,.034,abs(monde.y-1.024));
+					float liseret=1.-smoothstep(.012,.034,abs(UV2.y-1.024));
 					teinte=mix(teinte,vec3(.564,.361,.125),liseret);
+					float bande=abs(UV2.y-.873);
+					float rainure=abs(abs(fract(pos.x*.633)-.5)*1.58+bande*2.85-.432);
+					float net=1.-smoothstep(14.,42.,d);
+					float bordure=(1.-smoothstep(.017,.041+fwidth(rainure),rainure))*net;
+					float filet=1.-smoothstep(.004,.012,abs(bande-.117));
+					teinte=mix(teinte,vec3(.416,.268,.096),max(filet,bordure)*step(bande,.144));
+					teinte*=.594+.406*smoothstep(.689,.87,UV2.y);
+					teinte*=1.-.236*smoothstep(3.21,3.717,UV2.y);
+				} else {
+					// Ponctuation discrète des intersections du dallage.
+					vec2 dd=abs(fract(origine+.5)-.5);
+					float taille=dd.x+dd.y;
+					float ligne=abs(taille-.078);
+					float net=1.-smoothstep(10.,23.,d);
+					teinte=mix(teinte,vec3(.073,.124,.174),net*(1.-smoothstep(.08,.094,taille)));
+					teinte=mix(teinte,vec3(.42,.274,.104),net*(1.-smoothstep(.004,.014,ligne)));
+					teinte*=.917+dessin.z*.138;
 				}
 			} else {
+				if(appareil) {
+					float pied=1.-smoothstep(.691,1.56,UV2.y);
+					float ombre=1.-smoothstep(.664,.874,UV2.y);
+					teinte*=mix(vec3(1.),vec3(.46,.656,.468),pied*(.538+.64*marbre));
+					teinte*=1.-.47*ombre;
+				}
 				float moisissure=smoothstep(.592,.78,.62*variation+.38*marbre+.121*grain);
 				teinte*=mix(vec3(.918,.953,.884),vec3(.443,.594,.288),moisissure*.85);
 			}
@@ -128,15 +233,38 @@ void fragment() {
 		}
 		if (roc) {
 			float h=monde.y+.186*monde.x+.213*monde.z;
-			float strate=sin(h*8.9+1.93*marbre+.68*grain+2.73*variation);
+			float strate=sin(h*7.68+3.46*marbre+.88*grain+6.84*variation);
 			float fil=smoothstep(.79,.99,strate)*smoothstep(.36,.78,variation+.23*grain);
-			teinte=mix(teinte,vec3(.79,.639,.462),fil*(graviers?.091:.34));
+			teinte=mix(teinte,vec3(.694,.549,.371),fil*(graviers?.054:.185));
+			if(couche==45.) {
+				float sillon=sin(monde.y*24.+6.*grain+11.*marbre);
+				teinte*=vec3(1.02,1.068,1.106)*(.934+.081*sillon);
+				relief*=.77;
+				emission=teinte*vec3(.035,.047,.061);
+			}
+			if (!graviers) {
+				float oxyde=smoothstep(.47,.81,.76*variation+.24*marbre+.15*grain);
+				teinte*=mix(vec3(.74,.831,.87),vec3(1.09,.907,.74),oxyde);
+			}
 			teinte*=mix(vec3(.74,.749,.821),vec3(1.3,1.17,1.07),marbre);
 			float humide=smoothstep(.537,.777,.61*variation+.39*marbre+.117*grain);
 			rug=mix(rug,.275,humide*.874+float(couche==45.)*.085);
 			brillant=.306+.234*humide;
+			if(couche==45.) {
+				brillant=.19+.096*humide;
+				rug=max(.412,rug);
+			}
 			if (graviers) {
 				float terre=smoothstep(-1393.,-1363.,monde.z);
+				Surface sable=scan(11.,pos*.313,dx*.313,dy*.313);
+				float depot=smoothstep(.36,.74,variation*.72+marbre*.47+.081*grain);
+				teinte=mix(teinte,sable.albedo*vec3(1.34,1.652,1.758),.71*depot);
+				relief=mix(relief,sable.pente*.44,depot);
+				rug=mix(rug,.632,depot*.74);
+				float flaque=smoothstep(.794,.887,.643*variation+.53*marbre+.062*grain);
+				teinte*=1.-.46*flaque;
+				relief=mix(relief,vec2(grain-.5,marbre-.5)*.069,flaque);
+				rug=mix(rug,.19,flaque);
 				teinte=mix(teinte,vec3(.262,.141,.064)*patine,terre*.76);
 			}
 		}

@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from ensembles_blender import preparer, livrer, ROOT, limbe, surface_pierre
 from levre_blender import GENEVRIERS, crete, planter
 from vestiges_blender import Porche
+from passages_lisieres import lisiere, tambour
 from abris_blender import niche, couvrir
 from eclats_blender import diaclases, eboulis_mur, pied_defile
 from maillage import (Lot, X, Y, Z, rotation, melange, rgb, ROC, GRÈS, ARDOISE, LAITON, PLEIN,
@@ -261,6 +262,7 @@ def grotte(o,r,p,a,fin,dalles):
     if not fin:
         return
     ancrer=couvrir(o,p,u,v,h,haut,debut)
+    lisiere(o,p,u,v,h,haut,ancrer)
     for i in range(10):
         b=pi*(i+r.uniform(.12,.83))/10
         q=p+u*(cos(b)*5.52)+Y*(sin(b)*(h-1)+2.23)+v*1.57
@@ -362,6 +364,7 @@ def colonne(o,r,p,h,a,fin):
               CALCAIRE[1],GRÈS,5)
         if i%3==0:
             ramille(o,r,p+d*(1.439-h*.041)+Y*(h-.089),Y.cross(d),d,min(h-1.,r.uniform(1.07,5.48)))
+    tambour(o,p,h,a)
 
 
 def arc(o,r,p,haut,fin,dalles):

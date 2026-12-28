@@ -2,19 +2,23 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
-**[Jouer au premier plateau sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Commandes et promenades](docs/plateau/README.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau)
+## Jouer au premier plateau sur Windows x64
+
+**[Télécharger et installer Aincrad · 0.5.1 · ZIP de 715 Mo](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages)
+
+Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
 
-La **version 0.3.5** commence sur la **grande place de la Cité du Départ**. Décompressez l’archive, ouvrez `Aincrad.exe` et appuyez sur **Entrée**. Le portail bleu brille au pied de la tour-horloge. **R** vous ramène sur la place. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) en chemin et **V** en change l’échelle.
+Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ, face au portail bleu et à la tour-horloge. **R** vous y ramène. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) et **V** en change l’échelle. À pied, la marche passe à **6,25 m/s** et la course avec **Maj** à **10 m/s**.
 
-**[Traverser les grottes et les ruines · 0.5.0 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip)** · [Visite en images et plans](docs/plateau/passages.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip.sha256). Cette préversion PC inclut la grotte d’Horunka, les ruines de Medai, le premier niveau de la tour du labyrinthe et les dix maisons du village. Avec `Aincrad-Passages.cmd`, partez au pied de la falaise. Depuis la Cité, ouvrez **M → Passages**. Franchissez les seuils avec **E** et essayez **L** dans la salle des aiguilles.
+- **M → Passages** mène aux cinq entrées de la [grotte d’Horunka, des ruines de Medai et de la tour du labyrinthe](docs/plateau/passages.md). Avancez jusqu’au seuil, appuyez sur **E** et utilisez **L** pour la lanterne.
+- **M → Maisons** permet de choisir le perron de l’un des [dix bâtiments d’Horunka](docs/horunka/interieurs.md). Approchez de la porte pour l’ouvrir.
+- **M → I → Cité → Place → Basilique** lance l’une des 48 promenades réversibles.
 
-**[Visiter les dix bâtiments d’Horunka · 0.4.1 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.4.1-horunka/Aincrad-v0.4.1-Windows-x64.zip)**. Ouvrez **M → Maisons** pour choisir une porte et avancez pour l’ouvrir. Le lanceur `Aincrad-Horunka.cmd` permet aussi de commencer devant l’auberge. [Visite en images, aménagements et essais](docs/horunka/interieurs.md).
+[Commandes et installation Windows](docs/plateau/README.md) · [Rendu et profil Max](docs/atelier/portees-de-rendu.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau) · [Feuille de route](docs/atelier/feuille-de-route-001.md)
 
-Dans la version 0.3.5, pour rejoindre la basilique, ouvrez la carte avec **M**, puis les promenades avec **I** et choisissez **Cité → Place → Basilique**. Les **48 trajets** se prennent dans les deux sens. La carte dessert **82 destinations**, dont Horunka, Rata, Medai, Tolbana et la tour du labyrinthe.
-
-Cette visite solo des extérieurs à l’échelle 1:1 est indépendante des lecteurs de l’atlas. Les [choix et réserves par région](docs/plateau/revue.md), le [profil Max](docs/atelier/portees-de-rendu.md) et la [feuille de route](docs/atelier/feuille-de-route-001.md) accompagnent la version. [Horunka 0.2.0](docs/horunka/README.md) reste disponible pour la comparaison.
+La promenade solo est indépendante des lecteurs de l’atlas. Les [versions précédentes](https://github.com/goldaj/aincrad/releases) conservent notamment les extérieurs de la 0.3.5 et le [témoin d’Horunka 0.2.0](docs/horunka/README.md).
 
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 

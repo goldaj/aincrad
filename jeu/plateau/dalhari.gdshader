@@ -50,7 +50,7 @@ void fragment() {
 	bool lauze=couche==20. && monde.x<.0;
 	bool calcaire=couche==20. && monde.x>4842. && monde.z< -1641. && monde.z> -2110.;
 	bool metal=couche==9. || couche==23.;
-	bool plante=couche==46. || couche==47. || couche==5.;
+	bool plante=couche==46. || couche==47. || couche==5. || couche==29.;
 	if (roc || ombre) {
 		// De fines traces d'eau épousent la pente sans modifier l'aplomb.
 		humide=smoothstep(.644,.87,texture(bruit,monde.xz*.97+monde.y*.079).r*.86+.32*dessin);
@@ -232,6 +232,16 @@ void fragment() {
 			brillant=mix(brillant,.726,eau);
 			EMISSION=vec3(.076,.124,.144)*reflet*(1.-creux);
 		}
+		if(couche==29.) {
+			float sporanges=texture(bruit,monde.xy*6.28).r;
+			pierre*=.467+.691*sporanges+.433*dessin;
+			EMISSION=vec3(.016,.023,.005)*sporanges;
+		}
+		if(couche==46.) {
+			float bordure=texture(bruit,monde.xy*1.912).r;
+			pierre*=.763+.514*bordure;
+			EMISSION+=pierre*vec3(.109,.181,.122)*(.692+.32*bordure);
+		}
 		// La face tournée vers le jour garde de minces reflets froids,
 		// même sur la pierre profonde. Les creux restent dans la pénombre.
 		if (couche==5.) {
@@ -239,6 +249,7 @@ void fragment() {
 			vec2 ec=UV*vec2(.781,.476);
 			vec3 ecorce=texture(pigments,vec3(ec,1.)).rgb;
 			pierre*=mix(vec3(.71,.76,.827),vec3(3.783,3.416,3.032)*ecorce,.788);
+			pierre+=vec3(.039,.022,.008)*(.53+.81*tache);
 			vec2 grain=texture(normales,vec3(ec,1.)).xy*2.-1.;
 			NORMAL=normalize(NORMAL+.318*vec3(grain.x,grain.y,.0));
 		}
@@ -262,6 +273,8 @@ void fragment() {
 			float dessous=smoothstep(1.94,5.81,entree);
 			EMISSION+=pierre*bouche*(vec3(.035,.075,.113)+vec3(.052,.085,.136)*vive)
 				*(1.-.577*dessous)*(1.-.65*soir);
+			float reflet_froid=smoothstep(.193,.783,dessin)*smoothstep(1.37,4.7,entree);
+			EMISSION+=pierre*vec3(.069,.184,.259)*reflet_froid*front;
 			brillant+=poli*.319;
 			rugueux-=.192*poli;
 		}

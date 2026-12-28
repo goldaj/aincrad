@@ -2,7 +2,7 @@
 
 [Guide du jeu](README.md) · [Sources du décor et textures](fabrication.md) · [Essais](essais.md)
 
-La [lumière des passages en 0.5.0](../plateau/passages.md#fabrication-et-lumière) prolonge le travail sur les décors du plateau. Les réglages de la pénombre, les tutoriels consultés et les vues du jour au fond de la grotte y sont réunis.
+Les [retouches des passages en 0.5.1](../plateau/passages.md#fabrication-et-lumière) emploient la projection sur trois axes du [guide des matériaux Godot](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping) sur les roches obliques. Les bords de bronze et de pierre reprennent les profils du [tutoriel Blender sur les biseaux](https://docs.blender.org/manual/id/4.5/modeling/meshes/editing/edge/bevel.html). Le dossier des passages distingue références visuelles, inventions des décors, cadrages à hauteur de joueur et contrôles sur la distribution Windows.
 
 ## Décision de décembre 2026
 

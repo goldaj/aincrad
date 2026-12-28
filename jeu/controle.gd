@@ -87,6 +87,7 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 			await _stereo()
 	else:
 		await _menus()
+		await _allures()
 		await _commandes()
 		if "--marche" in args: await _promenade()
 		if "--court" not in args:
@@ -489,6 +490,34 @@ func _duree_physique(secondes:float) -> void:
 	for i in ceili(Engine.physics_ticks_per_second*secondes):
 		await get_tree().physics_frame
 
+func _allures() -> void:
+	var j:CharacterBody3D=jeu.joueur
+	var debut:=j.position
+	var cap:float=j.cap
+	var angle:float=j.tangage
+	# Segment dégagé en bordure de la place d’Horunka.
+	for course:bool in [false,true]:
+		j.placer(Vector3(.18,0.,14.4),0.,0.)
+		await _duree_physique(.14)
+		var avant:int=j.nbr_collisions
+		jeu.commande_test=Vector4(0.,0.,-1.,1. if course else 0.)
+		await _duree_physique(.39)
+		var p:=j.position
+		var n:=roundi(Engine.physics_ticks_per_second*.5)
+		for k in n: await get_tree().physics_frame
+		var vitesse:float=(p.z-j.position.z)*Engine.physics_ticks_per_second/n
+		var depart:=j.position
+		jeu.commande_test=Vector3.ZERO
+		await _duree_physique(.25)
+		var arret:=depart.distance_to(j.position)
+		var cle:="course" if course else "marche"
+		mesures["allure_"+cle]={"metres_seconde":vitesse,"arret_m":arret}
+		print("Allure ",cle," ",vitesse," m/s, arrêt ",arret," m")
+		_ok(absf(vitesse-(10. if course else 6.25))<.035,"vitesse_"+cle)
+		_ok(arret<(.58 if course else .25) and j.nbr_collisions==avant and j.velocity.length()<.05,"arret_"+cle)
+	j.placer(debut,cap,angle)
+	await _duree_physique(.14)
+
 func _commandes() -> void:
 	var j: CharacterBody3D = jeu.joueur
 	var p := j.position
@@ -611,7 +640,10 @@ func _promenade() -> void:
 		var pied:Vector3=j.position
 		var tick:=Engine.get_physics_frames()
 		var instant:=tick+Engine.get_physics_interpolation_fraction()
-		jeu.commande_test=Vector3.FORWARD
+		# Les quatre témoins font environ treize mètres. Conserver leurs extrémités
+		# et leurs quatre secondes pour comparer les rendus antérieurs.
+		const VITESSE_TEMOIN:=3.32
+		jeu.commande_test=Vector3.FORWARD*(VITESSE_TEMOIN/j.VITESSE)
 		while Engine.get_physics_frames()-tick<4*Engine.physics_ticks_per_second:
 			await get_tree().process_frame
 			if rendu: await RenderingServer.frame_post_draw
@@ -619,7 +651,7 @@ func _promenade() -> void:
 			var t:=Time.get_ticks_usec()
 			var physique:=Engine.get_physics_frames()+Engine.get_physics_interpolation_fraction()
 			if physique-tick>.35*Engine.physics_ticks_per_second:
-				var attendu:float=(physique-instant)*j.VITESSE/Engine.physics_ticks_per_second
+				var attendu:float=(physique-instant)*VITESSE_TEMOIN/Engine.physics_ticks_per_second
 				ecarts.append(1000.*absf((j.camera.global_position-oeil).dot(dir)-attendu))
 				brut.append(1000.*absf((j.position-pied).dot(dir)-attendu))
 				dt.append((t-precedent)*.001)
@@ -997,21 +1029,23 @@ func _parcours() -> void:
 	var local_resto:=entree_resto.affine_inverse()
 	var seuil:float=resto.murs[1]
 	var axe_resto:=entree_resto.basis.z
-	j.placer(entree_resto*Vector3(0.,0.,seuil+6.78),atan2(axe_resto.x,axe_resto.z),0.)
-	for i in 9: await get_tree().physics_frame
-	var chocs_avant:int=j.nbr_collisions
-	jeu.commande_test=Vector3.FORWARD
-	for i in 4*Engine.physics_ticks_per_second:
-		await get_tree().physics_frame
-		if (local_resto*j.position).z<seuil-1.42: break
-	jeu.commande_test=Vector3.ZERO
-	for i in 12: await get_tree().physics_frame
-	var pied_resto:Vector3=local_resto*j.position
-	var ouverture:float=jeu.village.logis.actifs.restaurant.ouverture
-	mesures["restaurant"]={"pied":j.coordonnees(pied_resto),"ouverture":ouverture}
-	_ok(absf(pied_resto.y-.45)<.055 and pied_resto.z<seuil-1.3 and ouverture>.99 and j.is_on_floor()
-			and j.nbr_collisions==chocs_avant and jeu.village.logis.nom(j.position)==resto.pieces[0]
-			and jeu.village.semelle(j.position)=="bois","marches_et_porte")
+	for course:bool in [false,true]:
+		var suffixe:="_course" if course else ""
+		j.placer(entree_resto*Vector3(0.,0.,seuil+6.78),atan2(axe_resto.x,axe_resto.z),0.)
+		for i in 9: await get_tree().physics_frame
+		var chocs_avant:int=j.nbr_collisions
+		jeu.commande_test=Vector4(0.,0.,-1.,1. if course else 0.)
+		for i in 4*Engine.physics_ticks_per_second:
+			await get_tree().physics_frame
+			if (local_resto*j.position).z<seuil-1.42: break
+		jeu.commande_test=Vector3.ZERO
+		for i in 12: await get_tree().physics_frame
+		var pied_resto:Vector3=local_resto*j.position
+		var ouverture:float=jeu.village.logis.actifs.restaurant.ouverture
+		mesures["restaurant"+suffixe]={"pied":j.coordonnees(pied_resto),"ouverture":ouverture,"contacts":j.nbr_collisions-chocs_avant}
+		_ok(absf(pied_resto.y-.45)<.055 and pied_resto.z<seuil-1.3 and ouverture>.99 and j.is_on_floor()
+				and j.nbr_collisions==chocs_avant and jeu.village.logis.nom(j.position)==resto.pieces[0]
+				and jeu.village.semelle(j.position)=="bois","marches_et_porte"+suffixe)
 	j.repartir(0)
 	j.position = Vector3(-8.,2.14,13.)
 	j.cap = 0.

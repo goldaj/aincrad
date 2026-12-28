@@ -9,8 +9,10 @@ const INTERIEUR=preload("res://plateau/passages.gd").COUCHE
 const YEUX = 1.67
 const HAUTEUR = 1.79
 const RAYON = .31
-const VITESSE = 3.32
-const COURSE = 6.25
+# Vitesses de déplacement sur écran, en mètres par seconde. Le casque
+# et le vol disposent chacun de leur propre réglage.
+const VITESSE = 6.25
+const COURSE = 10.0
 const GRAVITE = 18.0
 # Identifiants stables de la carte. Horunka reste le témoin de mesure.
 const DEPART := 19
@@ -168,7 +170,7 @@ var mode_vr := false
 var options := {}
 var pos_sure := Vector3.ZERO
 var volume := CollisionShape3D.new()
-var metre := 0.0
+var cycle_pas := 0.0
 var distance := 0.0
 var nbr_collisions := 0
 var arrivee := false
@@ -266,7 +268,7 @@ func placer(p: Vector3, direction: float, inclinaison: float, interieur:=false) 
 	tangage = inclinaison
 	cap = direction
 	camera.rotation = Vector3(tangage,cap,0)
-	metre = 0.0
+	cycle_pas = 0.0
 	arrivee = false
 	if libre:
 		basculer()
@@ -341,7 +343,7 @@ func ecran(dt: float, entree_forcee: Variant=null) -> void:
 	if entree_forcee != null:
 		avance = entree_forcee if typeof(entree_forcee)==TYPE_VECTOR2 else Vector2(entree_forcee.x,entree_forcee.z)
 		axe_y = entree_forcee.y
-		course = false
+		course = typeof(entree_forcee)==TYPE_VECTOR4 and entree_forcee.w>0.
 	else:
 		_regard(_stick(JOY_AXIS_RIGHT_X,JOY_AXIS_RIGHT_Y)*dt*options.sensibilite*2.35)
 	avance = avance.limit_length(1.0)
@@ -457,6 +459,10 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 	var p := position
 	var visee := direction.limit_length(1.)*vitesse
 	var accelerer := 21.0 if is_on_floor() else 9.0
+	if not mode_vr and is_on_floor():
+		# Garder l’arrêt précis dans les encadrements, même en quittant la course.
+		var avant:=Vector3(velocity.x,0.,velocity.z)
+		accelerer=96. if visee.dot(avant)<avant.length_squared()-.01 else 43.
 	var horizontale := Vector3(velocity.x,0.,velocity.z).move_toward(visee,accelerer*dt)
 	velocity.x = horizontale.x
 	velocity.z = horizontale.z
@@ -506,12 +512,17 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 			fait.emit("obstacle",{"p":coordonnees(position),"normale":coordonnees(get_wall_normal())})
 	if is_on_floor():
 		var v := Vector2(position.x-p.x,position.z-p.z).length()
-		metre += v
 		distance += v
 		pos_sure = position + Vector3.UP*.021
-		if metre > (.936 if vitesse > VITESSE else .765):
-			pas.emit(position,passages.sol(position) if interieur else paysage.semelle(position),vitesse>VITESSE)
-			metre = 0.
+		var course:=vitesse>(3.32 if mode_vr else VITESSE)
+		var foulee:=.936 if course else .765
+		if not mode_vr:
+			# Adapter l’intervalle à la vitesse réelle, y compris au petit débattement du stick.
+			foulee=clampf(0.55+(v/dt)*.168,.765,2.1)
+		cycle_pas += v/foulee
+		if cycle_pas >= 1.:
+			pas.emit(position,passages.sol(position) if interieur else paysage.semelle(position),course)
+			cycle_pas = .0 if mode_vr else fmod(cycle_pas,1.)
 	if not mode_vr:
 		hauteur_vue = lerpf(hauteur_vue,YEUX,1.-exp(-dt*13.0))
 

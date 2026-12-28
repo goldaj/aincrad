@@ -1,7 +1,12 @@
-AINCRAD    /    Premier plateau    /    Les passages 0.5.0    /    Windows x64
+AINCRAD    /    Premier plateau    /    Les passages 0.5.1    /    Windows x64
 
-Décompressez l’archive complète dans un dossier accessible en écriture.
-Ouvrez Aincrad.exe, en gardant Aincrad.pck dans le même dossier.
+Avec l’installateur, choisissez « Installer et jouer ». Pour les prochaines
+visites, recherchez Aincrad dans le menu Démarrer. Le programme peut être
+désinstallé depuis les applications de Windows. Vos réglages et captures
+restent dans votre profil Windows.
+
+Avec le ZIP portable, extrayez tout le dossier et ouvrez Aincrad.exe.
+Gardez le fichier Aincrad.pck dans le même dossier que l’exécutable.
 Appuyez sur Entrée pour commencer la visite. La première ouverture peut
 prendre quelques secondes pendant la préparation des ressources graphiques.
 
@@ -67,7 +72,8 @@ de la tour restent fermés. L’environnement est vide de personnages et de quê
 
 Sur PC
     ZQSD ou WASD et souris    marcher et regarder
-    Maj, Espace               courir, sauter
+    Maj                       courir à 10 m/s au lieu de marcher à 6,25 m/s
+    Espace                    sauter
     E                         entrer ou sortir à pied au seuil d’un passage
     L                         allumer ou éteindre la lanterne des passages
     F                         alterner la marche et la caméra libre

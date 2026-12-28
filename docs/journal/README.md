@@ -535,6 +535,13 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — Rappelle le pilote de quelques bâtiments, demande de suivre le plan vers les grottes et les donjons et de conserver environ 3 % du quota.
 - **Assistant** — Reprend les étapes 3 et 4 de la [stratégie](../strategie-long-terme.md). Les deux traversées du premier plateau précèdent le niveau témoin de sa tour. Conserve les dix visites déjà livrées.
 - **Assistant** — Livre les [passages 0.5.0](../plateau/passages.md). La grotte d’Horunka et les ruines de Medai relient chacune deux accès. Le premier niveau du labyrinthe se visite jusqu’au palier. Ajoute les plans, la lanterne et un départ facultatif près de la grotte. Les références du récit et de l’épisode 2 sont distinguées des aménagements imaginés. Après revue de direction de la version Windows, conserve la galerie locale de 42 vues pour le joueur. La 3D du plateau 002 reste à préparer.
+- **Utilisateur** — Juge la finition des passages inférieure à celle d’Horunka et au minimum attendu pour ce jeu.
+- **Assistant** — Reprend les trois lieux à hauteur de joueur avant le deuxième plateau.
+- **Utilisateur** — Demande un ZIP public directement accessible sur GitHub pour installer le jeu sous Windows et le lancer sans configuration.
+- **Assistant** — Prépare un installateur français et conserve la distribution portable.
+- **Utilisateur** — Fixe l’ancienne course comme minimum pour la nouvelle marche et demande une course plus rapide.
+- **Assistant** — Retient 6,25 m/s pour la marche et 10 m/s pour la course sur écran. Préserve les réglages de vol et du casque.
+- **Assistant** — Reprend les deux rives de la grotte, les ruines, la tour et leurs cinq seuils en [0.5.1](../plateau/passages.md). Compare 27 cadrages en local, confirme en jeu les allures et le franchissement du perron d’Horunka. Valide en direction les trois parcours sur PC. Assemble l’[installateur et l’archive portable](../plateau/essais.md#version-windows-051) à partir du même export. Vérifie les fichiers, le lancement séparé du jeu installé et sa désinstallation dans un dossier temporaire. La validation personnelle du joueur reste distincte.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 

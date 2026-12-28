@@ -2,17 +2,23 @@
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Télécharger la promenade 0.3.5 pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.3.5-plateau)
+**[Aincrad 0.5.1 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip.sha256)
 
-**[Passages 0.5.0 · Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip)** · [Visite des trois lieux et essais PC](passages.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.0-passages). Depuis la grande place, **M → Passages** permet de choisir l’une des cinq entrées. Le lanceur `Aincrad-Passages.cmd` commence directement devant la grotte d’Horunka. Avancez et appuyez sur **E** pour entrer. Essayez **L** pour la lanterne et **Tab** pour la mini-carte. Les deux traversées débouchent sur un autre versant. La visite du premier niveau de la tour se termine au palier. Le village de la 0.4.1 reste ouvert.
-
-**[Horunka 0.4.1 · Les dix portes du village](https://github.com/goldaj/aincrad/releases/download/v0.4.1-horunka/Aincrad-v0.4.1-Windows-x64.zip)** · [Visite et essais](../horunka/interieurs.md) · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.4.1-horunka/Aincrad-v0.4.1-Windows-x64.zip.sha256). Dans cette version, ouvrez **M → Maisons** pour rejoindre le perron de votre choix. Le départ reste dans la Cité. Pour une visite directe du village, lancez `Aincrad-Horunka.cmd`. Les indications de la version stable ci-dessous restent celles des extérieurs.
+La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md) et les [trois passages](passages.md). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
 ## Première sortie
 
-Décompressez l’archive Windows x64 dans un nouveau dossier. Gardez `Aincrad.exe` à côté de `Aincrad.pck`. Lancez l’exécutable et appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
+1. Téléchargez **[Aincrad-Windows.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
+2. Choisissez **Installer et jouer**. L’installation se fait dans votre session Windows, dans `%LOCALAPPDATA%\Programs\Aincrad`. Le jeu se lance sur écran. Vous pourrez le rouvrir depuis Démarrer. L’installateur laisse intact un raccourci de bureau déjà nommé Aincrad.
+3. Appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
+
+**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions comprennent les mêmes ressources et les lanceurs facultatifs `Aincrad-Passages.cmd` et `Aincrad-Horunka.cmd`.
+
+Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais.md#version-windows-051) sont disponibles avec les deux ZIP. La désinstallation depuis les applications Windows conserve les préférences et les captures.
+
+**M → Passages** vous conduit à l’une des cinq entrées. Avancez et appuyez sur **E** pour entrer, **L** pour la lanterne. La grotte et les ruines se traversent dans les deux sens. La tour se visite jusqu’au palier. **M → Maisons** place le joueur au perron de son choix.
 
 Pour une première balade de deux minutes, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
 
@@ -86,8 +92,10 @@ Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points d
 
 | Action | Commande |
 |---|---|
-| Marcher et regarder | **ZQSD** ou **WASD** et la souris |
-| Courir, sauter | **Maj**, **Espace** |
+| Marcher à 6,25 m/s et regarder | **ZQSD** ou **WASD** et la souris |
+| Courir à 10 m/s, sauter | **Maj**, **Espace** |
+| Entrer dans un passage ou le quitter à pied | **E** au seuil |
+| Allumer ou éteindre la lanterne dans un passage | **L** |
 | Afficher ou masquer la mini-carte | **Tab** en marchant ou en vol |
 | Changer l’échelle de la mini-carte | **V** quand elle est visible |
 | Ouvrir ou fermer la carte de voyage | **M** |
@@ -113,13 +121,13 @@ Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibr
 
 **Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Aincrad-Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Aincrad-Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
-La version 0.3.5 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
+La version 0.5.1 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`.
 
 ## Ce qui vient des œuvres
 
 Ce projet indépendant de fans propose **une implantation** du premier plateau du SAO d’origine. Les romans de la série principale priment sur Progressive. La Cité occupe au sud environ un cinquième du disque, lecture provisoire de SAO 1 en traduction. La phrase japonaise reste à contrôler. Les [repères et leurs sources](../cartes/001-v2/donnees/README.md) distinguent les motifs officiels, les contributions de lecteurs et les propositions du projet. Les formes exactes, la disposition d’une façade ou le choix d’une essence peuvent être des interprétations même quand le lieu est attesté. La promenade et la carte ne constituent pas des sources sur l’œuvre.
 
-Le plateau est une promenade solo à l’échelle humaine. Dans la 0.3.5, les intérieurs, le souterrain sous Dalhari et la traversée des ruines restent fermés. Les seuils hauts et bas se rejoignent séparément par les voies extérieures. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
+La marche sur écran atteint 6,25 m/s à pleine commande. La manette permet une approche plus lente. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
 
 ### Atelier
 

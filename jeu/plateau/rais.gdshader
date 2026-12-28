@@ -19,13 +19,13 @@ void fragment() {
 	if (type_voie==29.) {
 		float t=distance(UV,vec2(.5));
 		intensite=.562*(1.-smoothstep(.085,.5,t))*(.63+.34*sin(TIME*1.59+UV2.y*6.28));
-	} else if (type_voie==6.) {
-		float t=phase*1.218;
+	} else if (type_voie==24.) {
+		float t=phase*1.72;
 		float y=1.-t*t;
 		intensite=.316*(1.-smoothstep(.005,.051,abs(UV.y-y)))*(1.-smoothstep(.071,.49,abs(UV.x-.5)));
 	} else if (type_voie==25.) {
 		float r=length(UV-.5);
-		float t=fract(phase+.179);
+		float t=fract(phase+1.-1./1.72);
 		float ride=abs(r-.485*t);
 		intensite=.41*(1.-smoothstep(.002,.021,ride))*(1.-smoothstep(.05,.81,t));
 	} else {

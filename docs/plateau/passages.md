@@ -1,12 +1,12 @@
-# Passages du premier plateau · 0.5.0
+# Passages du premier plateau · 0.5.1
 
-**[Télécharger pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip)** · [Somme SHA-256](https://github.com/goldaj/aincrad/releases/download/v0.5.0-passages/Aincrad-v0.5.0-Windows-x64.zip.sha256) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.0-passages) · [Promenade](README.md) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
+**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
 À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour s’ouvre sur un premier labyrinthe. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
 ## Choisir une promenade
 
-Décompressez l’archive dans un dossier distinct et gardez les fichiers ensemble. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un des trois lieux et cliquez sur un accès extérieur à droite. Pour commencer devant la grotte, utilisez directement **`Aincrad-Passages.cmd`**.
+Dans le ZIP principal, lancez `Installer-Aincrad.exe` puis choisissez **Installer et jouer**. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un des trois lieux et cliquez sur un accès extérieur à droite. Pour commencer devant la grotte, utilisez directement **`Aincrad-Passages.cmd`**.
 
 | En promenade | Commande |
 |---|---|
@@ -23,6 +23,10 @@ Décompressez l’archive dans un dossier distinct et gardez les fichiers ensemb
 
 À la première fourche, tournez à gauche pour trouver la poche des gouttes. Éteignez la lanterne près du bassin. De retour à la fourche, prenez cette fois à droite et gardez la direction du belvédère. Dans la chambre des aiguilles, le jour découpe les silhouettes des concrétions. Les 64 marches du fond font passer de 10,40 à 21,80 m. Pour changer la lecture de la descente, repartez du belvédère.
 
+[![Rive irrégulière du bassin et concrétions sous le puits de jour](passages/bassin.png)](passages/bassin.png)
+
+**Finition 0.5.1.** Les lèvres de calcite au bord des deux bassins n’ont plus la même courbe. À la verticale des impacts dans l’eau, les concrétions rejoignent la roche. Des cristaux clairs, des mycènes et des plantes basses ponctuent les creux. Les deux versants portent des feuillages différents. La sortie haute laisse la place dégagée devant le belvédère.
+
 [![Mini-carte en marche au premier embranchement de la grotte](passages/fourche.png)](passages/fourche.png)
 
 **Appui narratif.** Dans le premier SAO, le récit annexe *The Seventh Day* situe la voie naturelle au nord d’Horunka. Le [relevé en traduction anglaise, L046 et L048–050](../cartes/001-v2/donnees/lectures.csv), distingue sous-bois, brève prairie, terre et herbes à l’entrée, gravier, fissures humides et au moins deux embranchements. La lumière arrière se perd. La grande chambre d’environ **20 × 35 m** reste lisible sans torche grâce au jour du fond. La longueur de l’ensemble et la hauteur des voûtes restent inconnues. Le texte japonais de ces passages reste à contrôler.
@@ -37,6 +41,8 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 
 [![Le puits de jour du parvis, les colonnes et les niches de pierre](passages/parvis.png)](passages/parvis.png)
 
+**Finition 0.5.1.** La frise verte des fûts extérieurs revient sur les marches. En bas, les chapiteaux intacts alternent avec des tambours couchés et des cassures à nu. Les joints portent du lichen, les voûtes du canal ont perdu des pierres et les vasques sur le côté sont à sec. Garder dégagés le fond du canal, les passages entre les piles et les deux paliers.
+
 **Appui narratif.** [L046](../cartes/001-v2/donnees/lectures.csv) place le franchissement oriental dans des ruines au nord de Medai. Le canyon et la grotte occupent deux voies distinctes. La traduction de *Memorable Song* [L098](../cartes/001-v2/donnees/lectures.csv) conserve un motif souterrain oriental dans la version du film *Progressive*. Cette variante reste séparée du premier récit. Aucune de ces indications ne cote le parcours.
 
 **Choix du projet.** Le plan `ruines` donne 421 m d’axe, une largeur de référence de 6,40 m, onze salles et huit tracés secondaires. Les colonnes, l’atrium, le canal de 57 × 15 m, les lichens et les lianes donnent des repères aux bifurcations. La première volée descend de 8,50 à 1,30 m sur 42 marches. Après la galerie en pente douce, les trois autres remontent de 4,20 à 8,20 m, puis à 12,20 et 22,40 m en 24, 24 et 60 marches. Préserver les paliers, le débouché du portique et les vues en travers du canal si les ruines changent.
@@ -44,6 +50,10 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 ## Tour du labyrinthe
 
 [![Entrée méridionale de la tour, battants bruns et deux feux](passages/tour.png)](passages/tour.png)
+
+[![La sphère armillaire du vestibule et le cadran au fond](passages/vestibule.png)](passages/vestibule.png)
+
+**Finition 0.5.1.** Une sphère armillaire éclaire la rose du vestibule. Les salles latérales se distinguent par leurs panneaux, leurs plafonds à caissons et leurs objets de pierre ou de métal. Les banquettes de la halte portent des rouleaux de voyage, une besace et des feuilles dessinées. Au-dessus du dernier escalier, les suspensions et les nervures soulignent le pourtour de la verrière. Ces objets sont des repères de décor. Le palier ne commande aucune transition.
 
 La porte sud conduit au **premier niveau d’une seule tour du plateau 001**. Repérez la salle de repos aux bannières rouge et bleue. Au-delà, suivez les arches vers l’est, puis le grand axe des colonnes. Une verrière circulaire éclaire la dernière volée. Au palier, la porte est fermée. Revenez en sens inverse ou choisissez un accès extérieur sur la carte.
 
@@ -88,15 +98,22 @@ Le [calcul du plan](../../outils/plateau/passages_plan.py) réunit les couloirs 
 - Le [guide Godot des environnements et du post-traitement](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) a servi au réglage de la lumière ambiante, du brouillard, des halos et de la courbe ACES. Un environnement propre aux deux caméras garde le ciel extérieur intact. Les [surfaces](../../jeu/plateau/passages.gdshader) et les [rais](../../jeu/plateau/rais.gdshader) suivent les réglages du joueur. La sélection des lumières suit aussi la caméra en vol.
 - Le [son](../../jeu/ambiance.gd) reprend le clapot du projet près des bassins. Les pas passent par une réverbération propre au lieu. La sortie restaure les sons et les matériaux du sol extérieur.
 
+- Les projections sur trois axes du [guide des matériaux de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping) servent à raccorder le grain des pans obliques. Les pentes de la roche sont mélangées près de la caméra dans le [matériau des passages](../../jeu/plateau/passages.gdshader). Le mouvement de l’eau suit les impacts sous les pointes.
+- Le [guide du biseau dans Blender 4.5](https://docs.blender.org/manual/id/4.5/modeling/meshes/editing/edge/bevel.html) a servi pour les filets des appliques, les sertissages des [bronzes](../../outils/plateau/passages_bronzes.py) et le [portail extérieur](../../outils/plateau/bati_labyrinthe.py). Les chanfreins sont construits dans les profils. Les générateurs de la [grotte](../../outils/plateau/passages_calcaire.py), de [Medai](../../outils/plateau/passages_medai.py) et de la [tour](../../outils/plateau/passages_tour.py) restent séparées. Les [plantes des seuils](../../outils/plateau/passages_lisieres.py) se greffent sur les pierres du lieu.
+
 À l’entrée, seul le volume demandé accompagne les motifs partagés. Le monde extérieur est masqué, son traitement est suspendu et les contacts changent de couche. Le monde reste en mémoire. La sortie libère la salle, ses lumières et ses ressources locales avant de rétablir les contacts et la vue du plateau. Cette solution tient pour une visite locale. Le futur changement de plateau nécessitera une politique de chargement distincte.
 
 ### Reproduire les passages
 
-Depuis la racine du dépôt, avec Blender 4.5.17 et Godot 4.8 sur le chemin des exécutables, choisir l’une des deux commandes Blender. **La première reconstruit aussi la source**. Conserver toute retouche manuelle avant de la relancer.
+Depuis la racine du dépôt, avec Blender 4.5.17 et Godot 4.8 sur le chemin des exécutables, choisissez entre reconstruction et réexport. La reconstruction réécrit les sources Blender. Conservez toute retouche manuelle avant de la relancer.
 
 ```powershell
 # Reconstruction depuis les plans et les scripts
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/passages_blender.py
+
+# Pour les seuls abords extérieurs, reconstruire aussi les seuils et le portail
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/dalhari_blender.py
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/bati_blender.py -- --banque tour
 
 # Ou réexport des maillages après une retouche de la source
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Passages.blend .
@@ -107,20 +124,22 @@ python -B outils/horunka/ressources.py
 python -B outils/horunka/source_blender.py
 ```
 
-La [source éditable](../../sources/plateau/Passages.blend) contient 53 objets. Réouverte, elle reproduit à l’octet près les quatre [GLB](../../jeu/art/passages). Le réexport seul conserve le registre des emplacements. Si l’axe, les cotes, les pivots ou les obstacles changent, mettre les générateurs en accord et reconstruire également le registre. Dans la tour, `axe` ajoute le point de retour sur le palier au tracé du plan. Les `cotes` décrivent le sol du niveau 1. La hauteur du palier vient de `volees`.
+La [source éditable](../../sources/plateau/Passages.blend) contient 91 objets. Le réexport des trois scènes réouvertes a reproduit à l’octet près les quatre [GLB des passages](../../jeu/art/passages), les treize de [Dalhari](../../sources/plateau/Dalhari.blend) et la [banque de la tour](../../sources/plateau/Bati-tour.blend). Le réexport seul conserve le registre des emplacements. Si l’axe, les cotes, les pivots ou les obstacles changent, mettre les générateurs en accord et reconstruire également le registre. Dans la tour, `axe` ajoute le point de retour sur le palier au tracé du plan. Les `cotes` décrivent le sol du niveau 1. La hauteur du palier vient de `volees`.
 
 ## Revue de direction sur PC
 
-La direction retient les trois parcours pour l’essai sur écran du 28 décembre 2026. La première passe a fait déplacer une borne qui gênait la marche, dégager la lumière du fond dans la grande chambre et différencier le canal envahi par les plantes des galeries régulières de la tour. La galerie locale comprend 42 vues de l’exécutable, avec les deux éclairages de la chambre, les entrées, les sorties et les plans.
+La [0.5.0](https://github.com/goldaj/aincrad/releases/tag/v0.5.0-passages) avait reçu un avis technique favorable. Le joueur a ensuite jugé sa finition en dessous du niveau d’Horunka. La direction retient la **0.5.1** pour diffusion le 28 décembre 2026 après comparaison de 27 cadrages des deux versions en Équilibré, le soir à 55°, puis revue des vues à hauteur d’œil de la distribution installée. Les cadrages personnels restent locaux.
+
+Ont compté dans cette décision la continuité de la rive et des gouttes, la lecture du jour au-delà des aiguilles, les ruptures et la végétation de Medai, la variété des salles et la séparation claire entre le vestibule et le palier. Le contrôle a repris la tour claire et les deux battants avec feux décrits dans [la comparaison AJ02](#reconnaissance-et-raccords). Aucun nouveau document ne fixe la forme des intérieurs. **L’appréciation de la nouvelle finition par le joueur reste ouverte.**
 
 | Contrôle sur la distribution Windows x64 | Résultat et portée |
 |---|---|
 | `--passages` | 91 sur 91. Arrivées par la carte, marches depuis les cinq accès, lanterne, mini-carte, plan, vol et retour au sol, sorties, reprise du chemin, libération, retour à la Cité. |
 | `--passages --album-passages` | 63 sur 63. Contrôle avec rendu Forward+ sous Vulkan, GTX 1070, en 1 440 × 810. Les prises de vue utilisent des positions fixes. |
 | `--logis` | 114 sur 114 pour les dix visites du village. |
-| `--secteurs` | 336 sur 336. Le contrôle historique du restaurant suit désormais le perron, les vantaux et l’entrée. Les attentes de stabilisation suivent le temps de simulation. |
+| `--secteurs --marche` | 353 sur 353. Trajets extérieurs, retour au sol, chargement, mesure des allures et franchissement du perron du restaurant à la marche puis en courant. |
 
-Les deux sens de la grotte totalisent 973,37 m et ceux des ruines 839,31 m. Avec les 881,80 m aller-retour de la tour, le corps du joueur parcourt **2 694,49 m** à l’intérieur. La distance parcourue commence après le fondu et inclut les pentes. Aucun choc, rattrapage ou défaut d’appui relevé sur les cinq axes parcourus. Le plus grand déplacement vertical atteint 22,45 mm par pas de physique à 90 Hz.
+Les deux sens de la grotte totalisent 973,35 m et ceux des ruines 839,29 m. Avec les 881,74 m aller-retour de la tour, le corps du joueur parcourt **2 694,38 m** à l’intérieur. La distance parcourue commence après le fondu et inclut les pentes. Aucun choc, rattrapage ou défaut d’appui relevé sur les cinq axes parcourus. Le plus grand déplacement vertical atteint 33,88 mm par pas de physique à 90 Hz.
 
 Les branches ont fait l’objet de **3 014 sondages** du sol et du dégagement de la capsule, en écartant l’emprise de la montée centrale. Les rayons vers le haut partent à 6,1 cm au-dessus du sol. Le minimum jusqu’au plafond de collision atteint 3,90 m pour 465 points de la grotte, 6,26 m pour 482 points de Medai et 4,17 m pour 2 067 points de la tour. Ces sondages complètent les marches sur les axes principaux. Ils ne couvrent pas les recoins au pied de chaque décor.
 
@@ -130,7 +149,7 @@ Depuis le dossier décompressé, relancer uniquement le contrôle concerné par 
 .\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --passages
 .\Aincrad.exe --windowed --resolution 1440x810 --disable-vsync --fixed-fps 20 --audio-driver Dummy --xr-mode off -- --controle --passages --album-passages
 .\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --logis
-.\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --secteurs
+.\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --secteurs --marche
 ```
 
 **Réserves.** Ces essais à pas fixe et sortie audio muette laissent à apprécier le confort, l’écoute réelle, la lisibilité sans tracé et le retour au jour. Ils ne donnent aucune mesure de fluidité sur une autre machine, en Ultra ou en Max. La visite des trois passages est réservée à l’écran. Les essais personnels du joueur et la suite en casque restent distincts. Aucune sauvegarde de progression, rencontre ou traversée vers le plateau 002 n’est activée.

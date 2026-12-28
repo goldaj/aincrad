@@ -3,8 +3,10 @@
 import argparse
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 
 from ressources import verifier
@@ -26,7 +28,59 @@ def lancer(godot, *args):
     )
 
 
-def livrer(godot, dossier, archive, existant):
+def empreinte(archive):
+    with archive.open("rb") as f:
+        signature = hashlib.file_digest(f, "sha256").hexdigest()
+    archive.with_suffix(".zip.sha256").write_text(
+        f"{signature}  {archive.name}\n", encoding="ascii", newline="\n"
+    )
+    return signature
+
+
+def installateur(iscc, index, cible):
+    """Compiler exactement la même liste de fichiers, sans recherche par joker."""
+    version = re.search(
+        r'^config/version="(\d+\.\d+\.\d+)"$', (JEU / "project.godot").read_text(encoding="utf-8"), re.M
+    )
+    if not version:
+        raise SystemExit("Version du jeu manquante")
+    lignes = []
+    for nom, fichier in index.items():
+        dest = Path(nom).relative_to("Aincrad").parent
+        dossier = "{app}" if dest == Path(".") else "{app}\\" + str(dest)
+        origine = str(fichier).replace("{", "{{")
+        lignes.append(f'Source: "{origine}"; DestDir: "{dossier}"; Flags: ignoreversion')
+    with tempfile.TemporaryDirectory(prefix="aincrad-", dir=cible.parent) as temp:
+        liste = Path(temp, "fichiers.iss")
+        liste.write_text("\n".join(lignes) + "\n", encoding="utf-8-sig")
+        subprocess.run(
+            [
+                iscc,
+                "/Q",
+                f"/O{temp}",
+                f"/DVersionJeu={version[1]}",
+                f"/DListeFichiers={liste}",
+                ICI / "installer.iss",
+            ],
+            check=True,
+        )
+        exe = Path(temp, "Installer-Aincrad.exe")
+        # L'autodécompresseur est déjà compressé. Un seul fichier à ouvrir dans Windows.
+        with zipfile.ZipFile(cible, "x", zipfile.ZIP_STORED) as z:
+            z.write(exe, exe.name)
+        with zipfile.ZipFile(cible) as z:
+            if z.namelist() != [exe.name]:
+                raise SystemExit("Contenu inattendu du ZIP d’installation")
+            with z.open(exe.name) as a, exe.open("rb") as b:
+                if hashlib.file_digest(a, "sha256").digest() != hashlib.file_digest(b, "sha256").digest():
+                    raise SystemExit("Installateur altéré")
+    print(cible.name, cible.stat().st_size, "octets.", empreinte(cible))
+
+
+def livrer(godot, dossier, archive, existant, iscc=None):
+    cible = archive.resolve().parent / "Aincrad-Windows.zip"
+    if iscc and (cible.exists() or cible == archive.resolve()):
+        raise SystemExit("Choisir un nouveau répertoire de publication pour le ZIP d’installation.")
     notice_materiaux = verifier()
     dossier = dossier.resolve()
     chemin = dossier / "Aincrad.exe"
@@ -96,19 +150,19 @@ def livrer(godot, dossier, archive, existant):
             with z.open(nom) as a, p.open("rb") as b:
                 if hashlib.file_digest(a, "sha256").digest() != hashlib.file_digest(b, "sha256").digest():
                     raise SystemExit("Contenu altéré pour " + nom)
-    with archive.open("rb") as f:
-        signature = hashlib.file_digest(f, "sha256").hexdigest()
-    archive.with_suffix(".zip.sha256").write_text(
-        f"{signature}  {archive.name}\n", encoding="ascii", newline="\n"
-    )
-    print(len(index), "fichiers vérifiés,", archive.stat().st_size, "octets.", signature)
+    print(len(index), "fichiers vérifiés,", archive.stat().st_size, "octets.", empreinte(archive))
+    if iscc:
+        installateur(iscc, index, cible)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--godot", default="godot", help="Exécutable de l’éditeur Godot 4.8")
     cli.add_argument("--existant", action="store_true", help="Emballer le binaire testé sans le recompiler")
+    cli.add_argument(
+        "--iscc", type=Path, help="Compiler aussi Aincrad-Windows.zip avec Inno Setup 7 (ISCC.exe)"
+    )
     cli.add_argument("dossier", type=Path, help="Dossier de sortie Windows")
     cli.add_argument("archive", type=Path, help="Nouveau fichier ZIP")
     args = cli.parse_args()
-    livrer(args.godot, args.dossier, args.archive, args.existant)
+    livrer(args.godot, args.dossier, args.archive, args.existant, args.iscc)

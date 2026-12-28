@@ -31,7 +31,6 @@ from maillage import (
     MOUSSE,
     PLEIN,
     CHAUX,
-    VITRE,
 )
 from passages_plan import plans, enveloppe, coord
 
@@ -123,26 +122,46 @@ class Galerie:
                 palette = ("766554", "ad9274", "94867b", "908579", "a09685", "706963")
                 for i, t in enumerate(palette):
                     self.parement.face(
-                        [ga[i], gb[i], gb[i + 1], ga[i + 1]], melange(t, self.r.uniform(0.858, 1.103)), ROC
+                        [ga[i], gb[i], gb[i + 1], ga[i + 1]],
+                        melange(t, self.r.uniform(0.858, 1.103)),
+                        ROC,
                     )
             else:
                 t = "95aabd" if p.tour else "86a5a1"
                 self.parement.face(
                     [ga[0], gb[0], gb[1], ga[1]],
                     mat=CHAUX,
+                    vent=[0.0, 0.0, gb[1].y - gb[0].y, ga[1].y - ga[0].y],
                     tons=[melange(t, f) for f in (0.59, 0.59, 1.0, 1.0)],
                 )
                 # Plinthe chanfreinée en trois lits, ajustée sur la pente.
                 d = (gb[0] - ga[0]) * v(1.0, 0.0, 1.0)
                 n = v(-d.z, 0, d.x).normalized()
-                for y, yy, k, kk, ton in [
+                plinthe = [
                     (-0.08, 0.28, 0.22, 0.22, "647981"),
                     (0.28, 0.39, 0.22, 0.108, "a8b8b4"),
                     (0.39, 0.65, 0.108, 0.108, "708790"),
                     (0.65, 0.68, 0.108, 0.0, "bfc5bb"),
-                ]:
+                ]
+                if p.tour:
+                    # Corniche continue, sans interruption au débouché des bras.
+                    plinthe.extend(
+                        [
+                            (3.681, 3.717, 0, 0.114, "b7b29b"),
+                            (3.717, 3.771, 0.114, 0.114, "c19e66"),
+                            (3.771, 3.84, 0.114, 0.067, "495775"),
+                            (3.84, 4.031, 0.067, 0.067, "43596e"),
+                            (4.031, 4.12, 0.067, 0.217, "9eaabc"),
+                            (4.12, 4.241, 0.217, 0.217, "4d637a"),
+                        ]
+                    )
+                for y, yy, k, kk, ton in plinthe:
                     bas_pan, r = Y * y + n * k, Y * yy + n * kk
-                    self.art.face([ga[0] + bas_pan, gb[0] + bas_pan, gb[0] + r, ga[0] + r], ton, GRÈS)
+                    self.art.face(
+                        [ga[0] + bas_pan, gb[0] + bas_pan, gb[0] + r, ga[0] + r],
+                        ton,
+                        GRÈS,
+                    )
             self.contact.face(
                 [
                     ga[0] - Y * 0.29,
@@ -171,7 +190,12 @@ class Galerie:
                         gauche = c + s * aile
                         droite = d + s * aile
                         self.contact.face(
-                            [gauche + Y * 1.12, droite + Y * 1.12, droite - Y * 5.0, gauche - Y * 5.0]
+                            [
+                                gauche + Y * 1.12,
+                                droite + Y * 1.12,
+                                droite - Y * 5.0,
+                                gauche - Y * 5.0,
+                            ]
                         )
                 self.art.bloc(b - Z * 1.47 - Y * 2.3, (largeur, 4.6, 2.94), pierre, BLOC)
                 self.contact.face(
@@ -191,12 +215,26 @@ class Galerie:
                     self.art.bloc((x, y * 0.5, u.z), (largeur, y, -pas.z), t, GRÈS)
                 else:
                     # Dessus légèrement plus haut que la rampe continue.
-                    self.art.bloc((x, y - 0.5 * h - 0.046, u.z), (larg, h + 0.126, -pas.z), t, GRÈS)
+                    self.art.bloc(
+                        (x, y - 0.5 * h - 0.046, u.z),
+                        (larg, h + 0.126, -pas.z),
+                        t,
+                        GRÈS,
+                    )
                 ton = "d3cbb6" if p.naturel else "c3cfd5"
                 cote = 1 if pas.y > 0 else -1
-                nez = v(x, y + (0.0 if p.tour else 0.017), u.z - cote * (pas.z * 0.5 + 0.018))
+                nez = v(
+                    x,
+                    y + (0.0 if p.tour else 0.017),
+                    u.z - cote * (pas.z * 0.5 + 0.018),
+                )
                 self.art.taille_douce(
-                    nez - Y * 0.029, (larg + 0.013, 0.067, 0.078), ton, GRÈS, k=0, coupe=0.012
+                    nez - Y * 0.029,
+                    (larg + 0.013, 0.067, 0.078),
+                    ton,
+                    GRÈS,
+                    k=0,
+                    coupe=0.012,
                 )
                 if p.tour and i % 4 == 2:
                     self.art.bloc((x, y + 0.006, u.z), (3.1, 0.012, 0.042), "d3ad69", LAITON)
@@ -220,7 +258,10 @@ class Galerie:
                         self.poser("Borne", t - X * s * 0.24, s * pi * 0.5, 0.71)
                     if s < 0 or p.naturel:
                         self.eclairer(
-                            t - X * s * 0.97 + Y * 1.03, "87e2fe" if p.naturel else "ffc785", 7.0, 1.43
+                            t - X * s * 0.97 + Y * 1.03,
+                            "87e2fe" if p.naturel else "ffc785",
+                            7.0,
+                            1.43,
                         )
 
     def issues(self):
@@ -241,7 +282,12 @@ class Galerie:
                 ]
             )
             self.clair.face(
-                [q - X * r - Y * 0.094, q + X * r - Y * 0.094, q + X * r + Y * h, q - X * r + Y * h],
+                [
+                    q - X * r - Y * 0.094,
+                    q + X * r - Y * 0.094,
+                    q + X * r + Y * h,
+                    q - X * r + Y * h,
+                ],
                 "ffefbf",
                 PLEIN,
                 uv=[(0, 0), (1, 0), (1, 1), (0, 1)],
@@ -250,14 +296,29 @@ class Galerie:
                 for j in range(13):
                     a = j * pi / 12
                     u = q + X * (r * cos(a)) + Y * (1.9 + (h - 1.89) * sin(a)) + Z * s * 0.42
-                    self.art.boule(u, (0.67, 0.67 + self.r.random() * 0.93, 0.47), "8f8873", ROC, 7, 5)
+                    self.art.boule(
+                        u,
+                        (0.67, 0.67 + self.r.random() * 0.93, 0.47),
+                        "8f8873",
+                        ROC,
+                        7,
+                        5,
+                    )
                 for k in (-1, 1):
                     self.art.boule(
-                        q + X * (r * k) + Y * 0.88 + Z * s * 0.44, (0.604, 1.58, 0.71), "777564", ROC
+                        q + X * (r * k) + Y * 0.88 + Z * s * 0.44,
+                        (0.604, 1.58, 0.71),
+                        "777564",
+                        ROC,
                     )
                     self.poser("Fronde0", q + X * ((r - 0.67) * k) + Z * s * 0.94, k, 1.3)
             else:
-                self.poser("Arc" + str(int(p.tour)), q + Z * s * 0.57, 0.0, (r * 0.402, h / 4.08, 1.0))
+                self.poser(
+                    "Arc" + str(int(p.tour)),
+                    q + Z * s * 0.57,
+                    0.0,
+                    (r * 0.402, h / 4.08, 1.0),
+                )
                 for k in (-1, 1):
                     self.poser("Borne", q + X * ((r - 0.57) * k) + Z * s * 1.28)
             for k in (-1, 1):
@@ -279,7 +340,11 @@ class Galerie:
                     "Crete" + str(r.randrange(3)),
                     q - u * 0.426,
                     atan2(-u.x, u.z),
-                    (r.uniform(0.56, 1.437), r.uniform(0.331, 2.218), r.uniform(0.48, 0.88)),
+                    (
+                        r.uniform(0.56, 1.437),
+                        r.uniform(0.331, 2.218),
+                        r.uniform(0.48, 0.88),
+                    ),
                 )
                 self.obstacle(q - u * 0.351, 0.814, 0.866)
             elif k < 0.33:
@@ -288,10 +353,18 @@ class Galerie:
                 self.poser("Mycenes", q + u * 0.29, r.random() * tau, r.uniform(0.42, 1.12))
             elif k < 0.56:
                 self.poser(
-                    "Druse" + str(r.randrange(3)), q + u * 0.21, r.random() * tau, r.uniform(0.35, 0.91)
+                    "Druse" + str(r.randrange(3)),
+                    q + u * 0.21,
+                    r.random() * tau,
+                    r.uniform(0.35, 0.91),
                 )
             elif k < 0.69:
-                self.poser("Fronde" + str(int(z < 53)), q + u * 0.18, r.random() * tau, r.uniform(0.24, 0.81))
+                self.poser(
+                    "Fronde" + str(int(z < 53)),
+                    q + u * 0.18,
+                    r.random() * tau,
+                    r.uniform(0.24, 0.81),
+                )
             else:
                 f = r.uniform(0.286, 0.757)
                 self.poser(
@@ -320,7 +393,12 @@ class Galerie:
                 q = self.point(u, t)
                 h = p.plafond(u, t)
                 k = r.uniform(0.419, 1.147) * (1.26 if nef else 0.87)
-                self.poser("Draperie" + str(j % 3), q + Y * h, a, (k, r.uniform(0.28, 0.65) * h, k * 0.75))
+                self.poser(
+                    "Draperie" + str(j % 3),
+                    q + Y * h,
+                    a,
+                    (k, r.uniform(0.28, 0.65) * h, k * 0.75),
+                )
                 # Dégager l'axe des couloirs, y compris les petites branches.
                 if abs(t - z) < 1.9 or abs(u - x) < 2.57 or (not nef and not self.libre(u, t, 1.99)):
                     continue
@@ -329,22 +407,9 @@ class Galerie:
                 self.obstacle(q, k * 0.766, hauteur * 0.73)
                 self.poser("Eclats0", q + Z * 0.66, a, 1.13)
             if typ == "goutte":
-                # Miroir peu profond, avec une lèvre de calcite au bord du bassin.
-                q = self.point(x, z, 0.087)
-                points = []
-                for j in range(32):
-                    a = j * tau / 32
-                    t = q + X * w * 0.288 * cos(a) + Z * profondeur * (0.265 + 0.026 * sin(5 * a)) * sin(a)
-                    points.append(t)
-                for j, t in enumerate(points):
-                    self.art.face([q, t, points[j - 1]], "3a8995", VITRE)
-                self.art.courbe(points + points[:1], 0.116, "c3b9a2", SILEX, 7)
-                self.humidite(q, p.plafond(x, z), r)
-                self.info["bassins"].append(coord(q))
-                for j in (3, 7, 9, 16, 19, 25):
-                    self.poser("Druse" + str(j % 3), points[j], j, r.uniform(0.81, 1.39))
-                self.eclairer(q + Y * 1.6, "53dfef", 10.0, 3.52)
-            elif nef:
+                # L'atelier du calcaire construit les rives après le plafond.
+                continue
+            if nef:
                 for s in (-1, 1):
                     for j in range(3):
                         q = self.point(x + s * (4.1 + j * 0.35), z + 8.8 - j * 9.54)
@@ -356,10 +421,16 @@ class Galerie:
                         )
                         self.obstacle(q, 1.12, 5.92)
                         self.poser(
-                            "Druse" + str((j + s) % 3), q - X * s * 1.866 + Z * 0.623, 0.4, 0.689 + 0.129 * j
+                            "Druse" + str((j + s) % 3),
+                            q - X * s * 1.866 + Z * 0.623,
+                            0.4,
+                            0.689 + 0.129 * j,
                         )
                         self.eclairer(
-                            q - X * s * 1.47 + Y * 2.35, "6be6f5" if s < 0 else "ffbf80", 11.1, 3.98
+                            q - X * s * 2.54 + Y * 2.617 + Z * 1.174,
+                            "6be6f5" if s < 0 else "ffbf80",
+                            11.1,
+                            2.29,
                         )
                 self.eclairer(self.point(x, z - 13.0, 4.7), "fff1cf", 16.0, 6.4)
             else:
@@ -380,7 +451,12 @@ class Galerie:
                 if principal and j > 15:
                     continue
                 choix = ["Druse1", "FleurDeSel", "Druse0", "Mycenes", "Druse2"][j % 5]
-                self.poser(choix, q, r.uniform(-1.0, 1.0), r.uniform(0.68, 1.19) if principal else 0.65)
+                self.poser(
+                    choix,
+                    q,
+                    r.uniform(-1.0, 1.0),
+                    r.uniform(0.68, 1.19) if principal else 0.65,
+                )
                 self.eclairer(
                     q + Y * 0.94 - n * sens * 0.63,
                     ("86cdff" if j % 3 else "8de7cd") if principal else "b0acff",
@@ -391,7 +467,10 @@ class Galerie:
                 for k in range(4):
                     m = v(a[0], 0, a[1]) + d * r.random() + n * r.uniform(-0.951, 0.951)
                     self.poser(
-                        "Eclats0", self.point(m.x, m.z, 0.003), r.uniform(-pi, pi), r.uniform(0.087, 0.324)
+                        "Eclats0",
+                        self.point(m.x, m.z, 0.003),
+                        r.uniform(-pi, pi),
+                        r.uniform(0.087, 0.324),
                     )
 
     def libre(self, x, z, marge):
@@ -438,9 +517,18 @@ class Galerie:
             if tour:
                 # Clé des coupoles. Une fine ligne de laiton sur le trajet de repos.
                 if principal:
-                    self.art.bloc(q + Y * 0.006, (1.83, 0.012, 0.09), "dabe83", LAITON, rotation(yaw))
+                    self.art.bloc(
+                        q + Y * 0.006,
+                        (1.83, 0.012, 0.09),
+                        "dabe83",
+                        LAITON,
+                        rotation(yaw),
+                    )
                 self.eclairer(
-                    q + Y * 2.7, "ffc589" if principal and j % 2 else "82cdff", 10.9, 1.24 if arche else 2.71
+                    q + Y * 2.7,
+                    "ffc589" if principal and j % 2 else "82cdff",
+                    10.9,
+                    1.24 if arche else 2.71,
                 )
             else:
                 self.eclairer(q + Y * 3.78, "9ed6fa" if j % 2 else "81eedf", 14.0, 2.4)
@@ -459,7 +547,12 @@ class Galerie:
                 t = q + n * r.uniform(0.29, 0.83)
                 self.poser("Eclats1", t, r.random() * tau, r.uniform(0.36, 1.13))
                 if r.random() < 0.54:
-                    self.poser("Fronde" + str(r.randrange(2)), t, r.uniform(-pi, pi), r.uniform(0.58, 1.71))
+                    self.poser(
+                        "Fronde" + str(r.randrange(2)),
+                        t,
+                        r.uniform(-pi, pi),
+                        r.uniform(0.58, 1.71),
+                    )
             if d.length < 0.88 or r.random() > d.length * 0.27:
                 continue
             if any((q - t).length_squared < intervalle**2 for t in recent[-120:]):
@@ -529,7 +622,10 @@ class Galerie:
                         )
                 if j % 2 == i % 2:
                     self.eclairer(
-                        t - v(sx * 1.14, -1.62, sz * 1.14), "ffbd6b" if i % 3 else "80dbfe", 7.75, 1.94
+                        t - v(sx * 1.14, -1.62, sz * 1.14),
+                        "ffbd6b" if i % 3 else "80dbfe",
+                        7.75,
+                        1.94,
                     )
         if not tour:
             for x, z in [(-73, -46), (-81, -44.3), (-78.4, -49), (-75.63, -49.1)]:
@@ -554,7 +650,13 @@ class Galerie:
         self.art.fut(t, t + Y * 0.413, k, k + 0.64, "607675", GRÈS, 8)
         self.art.fut(t - Y * 0.043, t, k * 0.739, k * 0.786, "bcf3ff", LAMPE, 8)
         for j in range(4):
-            self.art.bloc(t - Y * 0.102, (k * 1.69, 0.13, 0.115), "4c6769", FER, rotation(j * pi / 4))
+            self.art.bloc(
+                t - Y * 0.102,
+                (k * 1.69, 0.13, 0.115),
+                "4c6769",
+                FER,
+                rotation(j * pi / 4),
+            )
         self.eclairer(t - Y * 1.72, "89e9ff", 18.0, 7.14)
         self.rayon(t - Y * 0.174, q + X * 1.297 + Z * 1.89, k * 0.967, "b8ebfe", 0.89)
         self.eclairer(q + Y * 3.16, "acfbff" if i % 2 else "ffdb99", 11.0, 2.54)
@@ -577,19 +679,55 @@ class Galerie:
                 q = centre + axe * a + n * (s * d * 0.305)
                 self.colonne(self.point(q.x, q.z), (i - 2 * s) % 7 == 1)
                 if (i + s) % 3:
-                    self.poser("Fronde0", self.point(q.x - s * n.x, q.z - s * n.z), i * 0.857, 1.26)
+                    self.poser(
+                        "Fronde0",
+                        self.point(q.x - s * n.x, q.z - s * n.z),
+                        i * 0.857,
+                        1.26,
+                    )
             q = centre + axe * a
-            self.eclairer(self.point(q.x, q.z, 4.228), "91e9fa" if i % 3 else "ffcb76", 12.31, 4.38)
+            self.eclairer(
+                self.point(q.x, q.z, 4.228),
+                "91e9fa" if i % 3 else "ffcb76",
+                12.31,
+                4.38,
+            )
             if w > profondeur:
                 hauteur = self.p.plafond(q.x, q.z)
                 self.poser(
-                    "Traverse", self.point(q.x, q.z, hauteur - 1.296), pi * 0.5, (d * 0.305 / 4.183, 1.0, 1.0)
+                    "Traverse",
+                    self.point(q.x, q.z, hauteur - 1.296),
+                    pi * 0.5,
+                    (d * 0.305 / 4.183, 1.0, 1.0),
                 )
                 if i % 2 == 0:
                     t = self.point(q.x, q.z, hauteur - 1.72)
                     self.poser("Liane" + str(i % 2), t + Z * d * 0.257, pi / 2, 1.376)
                     self.art.fut(t, t + Y * 0.973, 0.51, 0.574, "5e8068", CUIVRE, 8)
                     self.art.fut(t - Y * 0.047, t, 0.416, 0.427, "a9c5c6", LAMPE, 8)
+                    for h0, r0, ton in [
+                        (0.028, 0.592, "cea86d"),
+                        (0.212, 0.553, "428e82"),
+                        (0.729, 0.581, "c69a62"),
+                    ]:
+                        self.art.fut(t + Y * h0, t + Y * (h0 + 0.084), r0, r0 + 0.016, ton, CUIVRE, 12)
+                    for j in range(8):
+                        u = radial(j * pi / 4)
+                        v = Y.cross(u)
+                        a = t + Y * 0.444 + u * 0.536
+                        self.art.poutre(
+                            t + u * 0.411 - Y * 0.066, t + u * 0.098 - Y * 0.124, 0.047, "a0764c", CUIVRE
+                        )
+                        self.art.face(
+                            [a - v * 0.158, a + Y * 0.229 + u * 0.032, a + v * 0.158, a - Y * 0.172],
+                            "4f938c",
+                            ÉMAIL,
+                        )
+                        a += u * 0.041
+                        self.art.face(
+                            [a - v * 0.096, a + Y * 0.156, a + v * 0.096, a - Y * 0.116], "d3aa5e", LAITON
+                        )
+                    self.art.boule(t - Y * 0.094, (0.147, 0.108, 0.147), "bbfff4", LAMPE, n=8, etages=4)
                     self.rayon(t - Y * 0.066, q + X * 1.04, 1.975, "bce5ef", 0.671)
         if w < profondeur:
             self.jour(centre, self.p.plafond(x, z), w, profondeur, 2)
@@ -601,7 +739,11 @@ class Galerie:
             u, vv = x + (i / 24 - 0.5) * w, x + ((i + 1) / 24 - 0.5) * w
             a = self.point(u, z, 0.042)
             b = self.point(vv, z, 0.042)
-            self.art.face([a - Z * 0.68, a + Z * 0.68, b + Z * 0.68, b - Z * 0.68], "3b5358", ARDOISE)
+            self.art.face(
+                [a - Z * 0.68, a + Z * 0.68, b + Z * 0.68, b - Z * 0.68],
+                "3b5358",
+                ARDOISE,
+            )
             for s in (-1, 1):
                 self.art.poutre(a + Z * s * 0.73, b + Z * s * 0.73, 0.112, "b9bdac", GRÈS, 0.19)
             if i % 3:
@@ -609,14 +751,15 @@ class Galerie:
             if i in (0, 5, 11, 17, 23):
                 for j in range(4):
                     self.art.bloc(
-                        a + X * (0.12 * j - 0.18) + Y * 0.037, (0.06, 0.062, 1.381), "765535", CUIVRE
+                        a + X * (0.12 * j - 0.18) + Y * 0.037,
+                        (0.06, 0.062, 1.381),
+                        "765535",
+                        CUIVRE,
                     )
 
     def niche(self, x, z, w, profondeur, i):
         q = self.point(x, z)
-        if i % 3 == 0:
-            self.poser("Boussole1", q, i, 1.52)
-        else:
+        if i % 3:
             for sx in (-1, 1):
                 for sz in (-1, 1):
                     t = q + X * sx * w * 0.283 + Z * sz * profondeur * 0.285
@@ -640,7 +783,12 @@ class Galerie:
                 ]:
                     self.art.taille_douce(t + Y * y, (3.84, h, large), teinte, GRÈS, k=0, coupe=0.047)
                 self.art.taille_douce(
-                    t + Y * 0.736 + Z * s * 0.383, (3.84, 0.93, 0.185), "748497", ARDOISE, k=0, coupe=0.068
+                    t + Y * 0.736 + Z * s * 0.383,
+                    (3.84, 0.93, 0.185),
+                    "748497",
+                    ARDOISE,
+                    k=0,
+                    coupe=0.068,
                 )
                 self.contact.bloc(t + Y * 0.39, (3.84, 0.844, 0.92), "6b8a98")
                 self.eclairer(t - Z * s * 1.04 + Y * 1.852, "ffb65b", 7.5, 2.53)
@@ -661,7 +809,13 @@ class Galerie:
         self.art.fut(t - Y * 0.043, t + Y * 0.32, 2.69, 2.94, "81d9ff", LAMPE, 24)
         for i in range(12):
             u = radial(i * pi / 6)
-            self.art.poutre(t + u * 0.14 - Y * 0.131, t + u * 6.293 - Y * 0.131, 0.123, "927650", CUIVRE)
+            self.art.poutre(
+                t + u * 0.14 - Y * 0.131,
+                t + u * 6.293 - Y * 0.131,
+                0.123,
+                "927650",
+                CUIVRE,
+            )
             self.art.fut(t + u * 5.83 - Y * 1.13, t + u * 5.83, 0.061, 0.061, "705a42", CUIVRE)
             self.art.boule(t + u * 5.83 - Y * 1.27, (0.19, 0.33, 0.19), "ffc781", LAMPE, 8)
         for s in (-1, 1):
@@ -682,16 +836,29 @@ class Galerie:
                 w = X * s * (0.42 + 0.618 * j)
                 for k in (-1, 1):
                     self.art.bloc(
-                        t + w + Y * (2.03 + k * 1.616) + Z * 0.254, (0.468, 0.319, 0.056), "45616c", ÉMAIL
+                        t + w + Y * (2.03 + k * 1.616) + Z * 0.254,
+                        (0.468, 0.319, 0.056),
+                        "45616c",
+                        ÉMAIL,
                     )
                     tige = t + w + Y * (2.03 + k * 1.616) + Z * 0.293
                     self.art.boule(tige, (0.058, 0.061, 0.041), "dfbf74", LAITON)
         for y in (0.16, 0.764, 3.319, 3.835):
             self.art.taille_douce(
-                t + Y * y + Z * 0.24, (4.35, 0.095, 0.152), "b29c67", LAITON, k=0, coupe=0.026
+                t + Y * y + Z * 0.24,
+                (4.35, 0.095, 0.152),
+                "b29c67",
+                LAITON,
+                k=0,
+                coupe=0.026,
             )
         for i in range(9):
-            self.art.bloc(t + X * (i - 4) * 0.438 + Y * 1.98 + Z * 0.16, (0.072, 3.911, 0.122), "66757b", FER)
+            self.art.bloc(
+                t + X * (i - 4) * 0.438 + Y * 1.98 + Z * 0.16,
+                (0.072, 3.911, 0.122),
+                "66757b",
+                FER,
+            )
         for s in (-1, 1):
             self.art.poutre(
                 t + X * s * 2.154 + Z * 0.232,
@@ -710,7 +877,12 @@ class Galerie:
             u = X * cos(i * pi / 6) + Y * sin(i * pi / 6)
             n = Y * cos(i * pi / 6) - X * sin(i * pi / 6)
             self.art.face(
-                [t + u * 0.248, t + u * 0.647 + n * 0.127, t + u * 1.067, t + u * 0.647 - n * 0.127],
+                [
+                    t + u * 0.248,
+                    t + u * 0.647 + n * 0.127,
+                    t + u * 1.067,
+                    t + u * 0.647 - n * 0.127,
+                ],
                 "db9e4a" if i % 2 else "8edbe0",
                 LAITON if i % 2 else ÉMAIL,
             )
@@ -726,7 +898,12 @@ class Galerie:
             a = t + radial(i * 2.39) * (0.213 * largeur)
             b = u + radial(i * 2.39) * (0.411 * largeur)
             self.air.face(
-                [a - n * largeur * 0.54, b - n * largeur, b + n * largeur, a + n * largeur],
+                [
+                    a - n * largeur * 0.54,
+                    b - n * largeur,
+                    b + n * largeur,
+                    a + n * largeur,
+                ],
                 melange(ton, volume),
                 PLEIN,
                 uv=[(0, 0), (0, 1), (1, 1), (1, 0)],
@@ -747,7 +924,21 @@ class Galerie:
         # La salle profonde doit recevoir le jour même si la lampe s'éteint.
         # Fissure au-dessus de la montée. Les bords masquent la source oblique.
         q = self.point(84, -135.52, 4.558)
-        a = [-2.814, -2.36, -1.882, -1.49, -1.13, -0.54, -0.26, 0.233, 0.82, 1.485, 2.1, 2.62, 2.99]
+        a = [
+            -2.814,
+            -2.36,
+            -1.882,
+            -1.49,
+            -1.13,
+            -0.54,
+            -0.26,
+            0.233,
+            0.82,
+            1.485,
+            2.1,
+            2.62,
+            2.99,
+        ]
         for j in range(len(a) - 1):
 
             def bord(i, k):
@@ -759,7 +950,11 @@ class Galerie:
                     + Z * (0.67 * k + 0.14 * cos(x))
                 )
 
-            self.art.face([bord(j, 0), bord(j + 1, 0), bord(j + 1, 1), bord(j, 1)], "ffedbb", LAMPE)
+            self.art.face(
+                [bord(j, 0), bord(j + 1, 0), bord(j + 1, 1), bord(j, 1)],
+                "ffedbb",
+                LAMPE,
+            )
             for k in (0, 1):
                 u, w = bord(j, k), bord(j + 1, k)
                 r = v(0.211, (k - 0.5) * 1.76, -0.38)
@@ -775,9 +970,21 @@ class Galerie:
             self.poser("Crete" + str(sens + 1), t, sens * pi * 0.51, (2.25, 7.88, 1.697))
             self.obstacle(t, 1.49, 7.4)
             self.art.boule(t + Y * 6.71 - Z * 0.77, (1.93, 3.8, 2.4), "78695a", ROC, 9, 6)
-            self.art.boule(t + Y * 8.46 + X * sens * 0.53 - Z * 0.24, (3.18, 3.73, 2.28), "867260", ROC, 9, 6)
             self.art.boule(
-                t + Y * 3.594 - X * sens * 1.16 - Z * 0.93, (1.138, 1.016, 1.31), "8e785e", ROC, 8, 5
+                t + Y * 8.46 + X * sens * 0.53 - Z * 0.24,
+                (3.18, 3.73, 2.28),
+                "867260",
+                ROC,
+                9,
+                6,
+            )
+            self.art.boule(
+                t + Y * 3.594 - X * sens * 1.16 - Z * 0.93,
+                (1.138, 1.016, 1.31),
+                "8e785e",
+                ROC,
+                8,
+                5,
             )
         for j in range(5):
             self.art.boule(
@@ -807,15 +1014,56 @@ class Galerie:
                 self.poser("Crete" + str(i % 3), u, k * pi / 2, (2.174, 1.772 + i * 0.36, 1.43))
                 self.obstacle(u, 1.32, 1.67)
 
-    def humidite(self, q, h, r):
+    def humidite(self, q, toit, r):
         for i in range(7):
             a = q + radial(i * 2.394) * r.uniform(0.23, 1.827)
-            t = a + Y * (h - 0.55)
+            accroche = toit(a.x, a.z)
+            t = accroche - Y * r.uniform(0.69, 2.47)
+            self.art.courbe(
+                [accroche + Y * 0.57, accroche - Y * 0.16, accroche.lerp(t, 0.61), t],
+                [0.59, 0.33, 0.173, 0.027],
+                "978678",
+                SILEX,
+                9,
+                lisser=True,
+            )
+            self.art.boule(t, (0.031, 0.066, 0.031), "a4e5e3", LAMPE, 6, 4)
+            # Épaississements autour de chaque point humide. Quelques plis
+            # rejoignent la voûte avant la rupture de la goutte.
+            self.art.boule(accroche, (0.685, 0.513, 0.641), "aa987a", SILEX, 8, 4)
+            for k in range(5):
+                d = radial(k * 2.39 + i) * r.uniform(0.145, 0.394)
+                self.art.courbe(
+                    [
+                        accroche + d + Y * 0.261,
+                        accroche + d - Y * 0.258,
+                        accroche.lerp(t, 0.623) + d * 0.713,
+                        t + Y * 0.071,
+                    ],
+                    [0.176, 0.131, 0.071, 0.017],
+                    "c4ad88",
+                    SILEX,
+                    6,
+                    lisser=True,
+                )
+            if i % 2 == 0:
+                self.eclairer(t + X * 0.71 - Y * 0.151, "93d6e4", 3.347, 0.57)
+            self.poser(
+                "Orgue" + str(i % 3),
+                accroche + Y * 0.037,
+                r.random() * tau,
+                (0.46, 0.74, 0.43),
+            )
             demi_largeur = X * 0.018 + Z * 0.018
             self.air.face(
-                [a - demi_largeur, t - demi_largeur, t + demi_largeur, a + demi_largeur],
+                [
+                    a - demi_largeur,
+                    t - demi_largeur,
+                    t + demi_largeur,
+                    a + demi_largeur,
+                ],
                 "cdebf5",
-                VITRE,
+                TERRE,
                 vent=i * 0.147,
                 uv=[(0, 0), (0, 1), (1, 1), (1, 0)],
             )
@@ -886,16 +1134,13 @@ class Galerie:
                 ):
                     continue
                 if p.tour:
-                    if r.random() < 0.752:
-                        self.poser("Fanion" + str(int((x + z * 0.83) // 42 % 3)), q + Y * 3.756, yaw, 1.19)
-                    else:
-                        self.poser("Niche1", q + Y * 0.412, yaw, 0.973)
-                    self.eclairer(q + n * 1.252 + Y * 2.951, "ffb774" if j % 2 else "95d2f3", 5.2, 0.891)
+                    from passages_tour import travee
+
+                    travee(self, q, yaw, n, r.random())
                 else:
-                    self.poser("Niche0", q + Y * 0.441, yaw, (1.243, 1.301, 1.0))
-                    self.poser("Liane" + str(j % 2), q + Y * 4.11 + n * 0.302 + d * 0.877, yaw, 1.143)
-                    self.poser("Eclats1", q + n * 0.718, yaw, 0.963)
-                    self.poser("Fronde0", q + n * 0.774 - d * 1.31, yaw, 1.528)
+                    from passages_medai import travée
+
+                    travée(self, q, d, n, yaw, j, r)
         for i, (x, z, w, profondeur, typ) in enumerate(p.pieces):
             if p.tour:
                 if typ in ("up", "vest", "rot", "repos", "cul"):
@@ -905,7 +1150,12 @@ class Galerie:
                     for u, n in ((X, Z), (Z, X)):
                         b = min(w, profondeur) * 0.286
                         self.art.poutre(
-                            q + u * s * b + n * b, q + u * s * b - n * b, 0.18, "4e5e6b", GRÈS, 0.273
+                            q + u * s * b + n * b,
+                            q + u * s * b - n * b,
+                            0.18,
+                            "4e5e6b",
+                            GRÈS,
+                            0.273,
                         )
                         self.art.poutre(
                             q + u * s * b + n * b - Y * 0.104,
@@ -929,14 +1179,23 @@ class Galerie:
                     for j in range(6):
                         n = radial(j * pi / 6)
                         self.art.poutre(
-                            q + n * 1.287 - Y * 0.183, q - n * 1.287 - Y * 0.183, 0.061, "855b44", CUIVRE
+                            q + n * 1.287 - Y * 0.183,
+                            q - n * 1.287 - Y * 0.183,
+                            0.061,
+                            "855b44",
+                            CUIVRE,
                         )
             else:
                 for j in range(7):
                     a = j * 2.128 + i
                     q = self.point(x + w * 0.377 * cos(a), z + profondeur * 0.357 * sin(a))
                     if self.libre(q.x, q.z, 2.1):
-                        self.poser("Crete" + str(j % 3), q - Y * 0.064, -a, (0.72, 0.413, 0.567))
+                        self.poser(
+                            "Crete" + str(j % 3),
+                            q - Y * 0.064,
+                            -a,
+                            (0.72, 0.413, 0.567),
+                        )
                         self.poser("Fronde" + str(j % 2), q + 0.264 * Z, a, 0.942)
 
     def fabriquer(self):
@@ -946,9 +1205,20 @@ class Galerie:
         if self.p.naturel:
             self.concretions(rives, normales)
             self.percee()
+            from passages_calcaire import galerie
+
+            galerie(self, rives, normales)
         else:
             self.architecture(rives)
             self.sculptures(rives)
+            if self.p.tour:
+                from passages_tour import galerie
+
+                galerie(self)
+            else:
+                from passages_medai import nervures
+
+                nervures(self)
 
 
 def main():
@@ -976,7 +1246,8 @@ def main():
     monde = sortie / "jeu/monde"
     monde.mkdir(parents=True, exist_ok=True)
     (monde / "passages.json").write_text(
-        json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+        json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
     )
 
 

@@ -2,7 +2,43 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
-**Intérieurs sur PC.** Les [dix bâtiments 0.4.1](../horunka/interieurs.md#revue-de-direction-sur-pc) et [les cinq accès des passages 0.5.0](passages.md#revue-de-direction-sur-pc) ont leurs propres parcours. L’export 0.5.0 a également servi à reprendre les contrôles du village et du chargement des secteurs extérieurs.
+## Version Windows 0.5.1
+
+**[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip) · [Les passages en images](passages.md) · [Dix bâtiments d’Horunka](../horunka/interieurs.md#revue-de-direction-sur-pc)
+
+Le 28 décembre 2026, la version Windows x64 réunit la promenade, les dix maisons et les trois passages sur écran. Les synthèses précédentes restent datées dans cette page.
+
+| ZIP de la [publication](https://github.com/goldaj/aincrad/releases/tag/v0.5.1-passages) | Octets | SHA-256 |
+|---|---:|---|
+| [Aincrad-Windows.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-Windows.zip.sha256) | 715 450 824 | `6115b004fd66364862b0546c2cb0ab221cb266b4768865bb61e070b72f74a066` |
+| [Aincrad-v0.5.1-Windows-x64.zip](https://github.com/goldaj/aincrad/releases/download/v0.5.1-passages/Aincrad-v0.5.1-Windows-x64.zip.sha256) | 709 821 464 | `058adb6c84a5b2b2c3ae851677733103dd3108b3d1aa43c7420a6049f38432ad` |
+
+### Déplacements sur écran
+
+Le test de [marche](../../jeu/controle.gd) mesure une demi-seconde à allure établie sur terrain plat à Horunka, puis la distance jusqu’à l’arrêt après relâchement. La physique tourne à 90 Hz, la simulation à 60 images par seconde. Les mesures portent sur la commande à fond.
+
+| Allure | 0.5.0 | 0.5.1 réglée | 0.5.1 mesurée | Freinage mesuré |
+|---|---:|---:|---:|---:|
+| Marche | 3,32 m/s | 6,25 m/s | 6,249 m/s | 0,17 m |
+| Course, Maj | 6,25 m/s | 10,00 m/s | 9,999 m/s | 0,47 m |
+
+L’[accélération au sol](../../jeu/marche.gd) passe à 43 m/s², le freinage à 96 m/s². La cadence sonore tient compte de la distance parcourue. Le stick garde son débattement progressif. Les allures du casque et de la caméra libre sont inchangées. Les quatre trajets de mesure graphique gardent par commande partielle leur référence de 3,32 m/s sur quatre secondes, pour conserver leurs cadrages.
+
+Les contrôles du binaire ont donné 353 résultats conformes en `--secteurs --marche`, 114 en `--logis` et 91 en `--passages`. Le perron du restaurant a été franchi aux deux vitesses, porte ouverte et sans collision. Les [mesures des cinq trajets et les réserves](passages.md#revue-de-direction-sur-pc) distinguent marche réelle de la capsule et sondages de branches.
+
+### Installation et désinstallation
+
+Le [constructeur des deux archives](../../outils/horunka/livrer.py) garde la même liste de 16 fichiers, notices et lanceurs compris. Il relit les ZIP et compare les octets. L’[installateur français](../../outils/horunka/installer.iss) repose sur Inno Setup 7.1.1. Les réglages suivent les guides du [mode par utilisateur](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm), de la [page de confirmation](https://jrsoftware.org/ishelp/topic_setup_disablereadypage.htm) et du [lancement en fin d’installation](https://jrsoftware.org/ishelp/topic_runsection.htm). Le profil du joueur reste en dehors du dossier installé.
+
+Exemple depuis la racine du dépôt, sur un export déjà contrôlé. Utiliser un dossier de publication neuf, Godot 4.8 et ISCC sur le chemin des exécutables. Sans `--iscc`, la commande produit uniquement la version portable.
+
+```powershell
+python -B outils/horunka/livrer.py --existant --godot godot --iscc ISCC.exe export/Windows-0.5.1 publication/Aincrad-v0.5.1-Windows-x64.zip
+```
+
+Le test local a extrait l’unique exécutable du ZIP, puis installé le jeu dans un dossier temporaire avec espaces et accent. Les [options silencieuses](https://jrsoftware.org/ishelp/topic_setupcmdline.htm) `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, le dossier donné par `/DIR` et l’option du projet `/Verification=1` ont laissé les raccourcis et l’[enregistrement Windows](https://jrsoftware.org/ishelp/topic_setup_createuninstallregkey.htm) du joueur intacts. Les 16 fichiers installés étaient identiques à l’export. L’exécutable installé a produit les 46 images du contrôle `--passages --album-passages`, avec 63 contrôles conformes. La désinstallation du dossier d’essai a réussi sans redémarrage.
+
+La confirmation graphique, les raccourcis créés par l’installateur et le lancement automatique sont désactivés pendant cet essai silencieux. Le jeu a été lancé séparément depuis le dossier installé. Les exécutables sont distribués sans signature de code. Aucun test de cette livraison sur un autre PC, en Ultra, en Max ou en casque.
 
 [Version Windows 0.3.5](#version-windows-035) · [Arrivée sur la place](#grande-place-et-version-windows-032) · [Revue de direction](revue.md) · [Correctif 0.3.1](#redimensionnement-de-la-fenêtre--031) · [Bilans de la 0.3.0](#cinquième-export-windows--promenade-030) · [Écrans et carte](#visite-et-carte) · [Accès au casque](immersion.md)
 
