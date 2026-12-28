@@ -127,7 +127,7 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, 79ᵉ et 80ᵉ :** FSEN79, FSOONA79, FBEAST80 et FPAR80, [F122](../cartes/lecteurs.md#étage-079) et [F123/F124](../cartes/lecteurs.md#étage-080) ; passages japonais ciblés, centre/lac, littoral de repos, proximité qualitative ville-tour. Quatre sources de lecteurs, pas de confirmations indépendantes des jeux. 1 863 références / 1 679 URL, 122 propositions sur 75 étages dont 40 à K=0. Aucun score ni plan modifié.
 
 
-**28 décembre, programmes de cinéma Progressive :** [ARF20 et ARF13](livrets-progressive.md#programmes-de-cinéma--dessins-de-production-à-rechercher-28-décembre-2026), notices japonaises des programmes de 48 et 52 pages ; nouveau document catalogué, un ancien complété. 1 864 références / 1 680 URL. Pages intérieures non consultées, des planches à rechercher ; aucune image, observation ou note ajoutée.
+**28 décembre, programmes de cinéma Progressive :** [ARFPARIA et ARF13](livrets-progressive.md#programmes-de-cinéma--dessins-de-production-à-rechercher-28-décembre-2026), notices japonaises des programmes de 48 et 52 pages ; nouveau document catalogué, un ancien complété. 1 864 références / 1 680 URL. Pages intérieures non consultées, des planches à rechercher ; aucune image, observation ou note ajoutée.
 
 
 **28 décembre, IF 70 :** [ST70 et IF70D26](integral-factor.md#70ᵉ--deux-bandeaux-officiels-de-la-campagne-de-septembre-2026), deux bandeaux de campagne examinés et directement liés dans la fiche 70. Date de préannonce distinguée de la sortie. 1 865 sources / 1 681 URL, aucune nouvelle image privée, observation ou note.
