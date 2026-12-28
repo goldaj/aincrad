@@ -545,6 +545,11 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — Rappelle que le nom du livrable est **Aincrad**, seul.
 - **Assistant** — Retire le raccourci de village et interrompt l’envoi du premier brouillon avant sa publication. Conserve une seule entrée pour le jeu, avec la Cité du Départ au lancement. Le nom du village reste celui du lieu. Le dossier historique des préférences est conservé.
 - **Assistant** — Prépare [Aincrad](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) sous le nom de fichier `Aincrad.zip`, avec une version portable facultative. Le bureau propose une entrée Aincrad. Le jeu, ses nouvelles captures et ses journaux reprennent ce nom. Les commandes de mesure, de rendu léger et de casque passent dans le dossier `Options`. Le guide distingue les temps estimés à la marche et en course sur dix-sept parcours.
+- **Utilisateur** — Demande de poursuivre selon la feuille de route et s’interroge sur le chemin du 001 au 002 par les vingt niveaux de la tour.
+- **Assistant** — Distingue la préparation de la sortie et d’Urbus, prévue en premier, de la traversée de la tour. Garde l’aplomb des deux cartes et les trois directions distinctes du raccord. Le visiteur doit pouvoir reconnaître les deux côtés de la porte.
+- **Utilisateur** — Rappelle l’importance de la qualité des finitions.
+- **Assistant** — Prépare puis relie la vallée d’Urbus au premier plateau. Après la première traversée, reprend les haltes des niveaux 2 à 19, le couloir et le garde-corps du niveau 20, les strates de la falaise, les boutiques et les éclairages. Ajoute une seule halte locale facultative pour retrouver position et regard. La Cité reste le point de départ. Conserve les repères visuels au fil de la [fiche des passages](../plateau/passages.md#de-la-tour-à-urbus).
+- **Assistant** — Livre [Aincrad 0.6.0 sur PC](../plateau/essais.md#version-windows-060). Le trajet depuis le pied de la tour jusqu’à l’arche d’Urbus et retour couvre 18,99 km. Vérifie les raccords, les deux échelles du plan et la reprise, puis corrige la fermeture pendant le chargement des maisons. Garde la portée de l’essai en Équilibré et l’avis de direction distincts du retour personnel du joueur. Les autres régions du 002 et la visite en casque restent ouvertes.
 
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 

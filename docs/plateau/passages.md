@@ -1,12 +1,12 @@
-# Passages du premier plateau · 0.5.1
+# Passages et ascension de la tour · 0.6.0
 
-**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.5.1) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
+**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.0) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
-À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour s’ouvre sur un premier labyrinthe. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
+À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour rejoint le [plateau 002 et Urbus](#de-la-tour-à-urbus) par ses vingt niveaux. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
 ## Choisir une promenade
 
-Dans le ZIP principal, lancez `Installer-Aincrad.exe` puis choisissez **Installer et jouer**. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un des trois lieux et cliquez sur un accès extérieur à droite. Choisissez la grotte d’Horunka pour commencer au pied de la falaise.
+Dans le ZIP principal, lancez `Installer-Aincrad.exe` puis choisissez **Installer et jouer**. Avec `Aincrad.exe`, **Entrée** vous place sur la grande place de la Cité du Départ. Ouvrez **M → Passages**, choisissez un lieu et cliquez sur un accès extérieur à droite. Choisissez la grotte d’Horunka pour commencer au pied de la falaise.
 
 | En promenade | Commande |
 |---|---|
@@ -53,19 +53,81 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 
 [![La sphère armillaire du vestibule et le cadran au fond](passages/vestibule.png)](passages/vestibule.png)
 
-**Finition 0.5.1.** Une sphère armillaire éclaire la rose du vestibule. Les salles latérales se distinguent par leurs panneaux, leurs plafonds à caissons et leurs objets de pierre ou de métal. Les banquettes de la halte portent des rouleaux de voyage, une besace et des feuilles dessinées. Au-dessus du dernier escalier, les suspensions et les nervures soulignent le pourtour de la verrière. Ces objets sont des repères de décor. Le palier ne commande aucune transition.
+**Finition 0.5.1.** Une sphère armillaire éclaire la rose du vestibule. Les salles latérales se distinguent par leurs panneaux, leurs plafonds à caissons et leurs objets de pierre ou de métal. Les banquettes de la halte portent des rouleaux de voyage, une besace et des feuilles dessinées. Au-dessus du dernier escalier, les suspensions et les nervures soulignent le pourtour de la verrière. Ces objets sont des repères de décor. Le palier marquait alors la fin de la visite.
 
-La porte sud conduit au **premier niveau d’une seule tour du plateau 001**. Repérez la salle de repos aux bannières rouge et bleue. Au-delà, suivez les arches vers l’est, puis le grand axe des colonnes. Une verrière circulaire éclaire la dernière volée. Au palier, la porte est fermée. Revenez en sens inverse ou choisissez un accès extérieur sur la carte.
+La porte sud conduit au **premier niveau d’une seule tour du plateau 001**. Repérez la salle de repos aux bannières rouge et bleue. Au-delà, suivez les arches vers l’est, puis le grand axe des colonnes. Une verrière circulaire éclaire la dernière volée. Au palier, avancez face à la porte et appuyez sur **E** pour entrer au niveau 2 de la tour. Vous pouvez aussi redescendre.
 
 | La salle de repos | La montée au palier |
 |---|---|
 | [![Pierre claire, bannières et rose des vents](passages/repos.png)](passages/repos.png) | [![Volée sous la verrière](passages/escalier.png)](passages/escalier.png) |
 
-**Origine des repères.** Le [passage japonais d’*Aria* indexé en L033](../cartes/001-v2/donnees/lectures.csv) situe tout au nord le fût de 300 m de diamètre et de 100 m de haut. Les traductions [L040 et L042](../cartes/001-v2/donnees/lectures.csv) indiquent des dalles de pierre froide dans les salles de repos. Elles placent au **vingtième niveau interne** la grande salle et le passage derrière le trône. Le [colimaçon](../sources/aria.md) vers le plateau 002 appartient à cette autre extrémité de la tour. Son tracé et le seuil à mi-falaise du plateau suivant restent à traiter séparément. La confrontation de ces détails au texte japonais reste ouverte.
+**Origine des repères.** Le [passage japonais d’*Aria* indexé en L033](../cartes/001-v2/donnees/lectures.csv) situe tout au nord le fût de 300 m de diamètre et de 100 m de haut. Les traductions [L040 et L042](../cartes/001-v2/donnees/lectures.csv) indiquent des dalles de pierre froide dans les salles de repos. Elles placent au **vingtième niveau interne** la grande salle et le passage derrière le trône. Le [colimaçon](../sources/aria.md) vers le plateau 002 appartient à cette autre extrémité de la tour. Son tracé et le seuil à mi-falaise du plateau suivant sont distincts. La confrontation de ces détails au texte japonais reste ouverte.
 
-**Choix du projet.** Le plan `tour-01` propose un axe de 436 m et de 5,25 m de large, 67 salles et 115 tracés secondaires. Le couloir courant laisse 4,23 m sous plafond. À la rotonde, une trémie porte la voûte à 8,92 m et donne la place nécessaire aux 26 marches. Le palier est à **+4,60 m**. La position des salles, les rosaces, le code des étoffes, les luminaires, le pas vertical et la volée droite sont proposés pour ce premier essai. La suite comprendrait dix-neuf autres niveaux internes, à étudier avant de les ouvrir.
+**Choix du projet.** Le plan `tour-01` propose un axe de 436 m et de 5,25 m de large, 67 salles et 115 tracés secondaires. Le couloir courant laisse 4,23 m sous plafond. À la rotonde, une trémie porte la voûte à 8,92 m et donne la place nécessaire aux 26 marches. Le palier est à **+4,60 m**. La position des salles, les rosaces, le code des étoffes, les luminaires, le pas vertical et la volée droite sont proposés pour ce premier essai. Le niveau témoin a permis de régler les hauteurs libres et le retour avant d’ouvrir les dix-neuf suivants.
 
 [![Plan du niveau témoin, joueur à la salle de repos et parcours principal en surbrillance](passages/plan.png)](passages/plan.png)
+
+## De la tour à Urbus
+
+La promenade de la **0.6.0** relie les deux cartes sur PC. Depuis la Cité, ouvrez **M → Passages → Tour du labyrinthe → Entrée du niveau 1**. Comptez environ **25 minutes de marche** ou **16 minutes de course** dans le sens de la montée pour les 9,49 km du trajet principal jusqu’à la place d’Urbus, hors pauses, détours et franchissements. On peut rentrer par le même chemin.
+
+**Reprendre en cours de route.** Arrêtez-vous à pied dans la tour ou dans la vallée. Dans **M**, cliquez sur **Enregistrer ma position**. La nouvelle halte remplace la précédente. Le niveau, la position et la direction du regard sont mémorisés dans le [profil local](../../jeu/plateau/halte.gd). Utilisez **Reprendre ma halte** à l’accueil ou **Reprendre** sur le plan de la tour ou d’Urbus. En cas de changement du sol, le jeu privilégie l’accès sûr. Le départ par **Entrée** reste la place de la Cité.
+
+### Les dix-neuf paliers
+
+Les filets de cuivre longent les galeries. Les chevrons montrent le sens de la montée. Aux portes, les chiffres romains annoncent le niveau d’arrivée. Sur le palier, regardez la porte et faites **E** ou **B**. Le retour se fait de la même façon à l’autre bout du niveau. Le [plan du niveau 20](passages/tour_plan20.png) illustre la différence entre le tracé principal et les galeries latérales.
+
+| Le jardin des racines, niveau 4 | La bibliothèque de schiste, niveau 11 |
+|---|---|
+| [![Lianes sous la corniche, feuilles en médaillon et rose de pierre verte](passages/tour_halte_04.png)](passages/tour_halte_04.png) | [![Rayonnages, bougies et dalles sous la voûte claire](passages/tour_halte_11.png)](passages/tour_halte_11.png) |
+
+Les [plans du premier plateau](../cartes/001-v2/donnees/README.md#galeries-et-tour) règlent la position des escaliers et des embranchements. La galerie des marées, les jardins, les citernes, les cloches et les autres [haltes](../../outils/plateau/haltes.py) sont des créations du projet. Les alcôves, l’éclairage, les incrustations, les objets et le dessin des [galeries](../../outils/plateau/ouvrages_tour.py) varient dans une même architecture. À la montée, levez les yeux vers la [verrière au-dessus de la volée du niveau 2](passages/tour_escalier_02.png).
+
+### Niveau 20 et colimaçon
+
+[![Perspective entre deux files de colonnes sous la voûte colorée](passages/tour_nef.png)](passages/tour_nef.png)
+
+**Références visuelles.** Dans l’[épisode 2 de 2012](../visuel/02.md), la [salle sombre à 11:15](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ02-0675000-tour-sombre.jpg) laisse deviner le fond surélevé. Les [traverses à 13:50](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ02-0830000-tour-plafond.jpg) coupent la lumière en hauteur. À [17:55, la vue plongeante](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ02-1075000-tour-salle.jpg) permet de lire les deux rangées de piliers et l’entrelacs au sol. Ces trois vues ont été revues sur l’exemplaire fourni, accessible avec les droits du dépôt privé. Le projet retient le bleu violacé de la salle calme et la profondeur de l’axe. Les [verrières](../../jeu/plateau/verre.gdshader) sont dessinées par le jeu. Les couleurs de chaque panneau, les cotes et le rythme des travées restent des choix de conception.
+
+[![Marches de l’estrade et siège au fond de la salle](passages/tour_trone.png)](passages/tour_trone.png)
+
+Dans le même exemplaire, les [marches à 21:00](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ02-1260000-tour-marches.jpg) et la [porte du fond à 22:00](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ02-1320000-tour-porte-haute.jpg) montrent une sortie surélevée. Ces images ne montrent pas le paysage au-delà. Le passage derrière le trône et l’escalier terminal suivent les [traductions d’*Aria*](../sources/aria.md). Les motifs du siège et de la porte, la position du virage et les deux tours du colimaçon sont des propositions du projet. La vérification des passages en japonais reste ouverte.
+
+**Pour sortir**, montez sur l’estrade et longez le trône par la droite. Passez la petite porte, suivez les flèches autour du noyau, puis appuyez sur **E** devant la double porte au sommet. Le premier palier se trouve à +4,60 m, le niveau 20 à +87,40 m, le trône à +89,20 m. Les 60 marches du colimaçon terminent la montée à +100 m dans le repère du 001.
+
+| Derrière le trône | Les deux tours du colimaçon |
+|---|---|
+| [![Petite porte dans l’ombre de l’estrade](passages/tour_derriere.png)](passages/tour_derriere.png) | [![Colimaçon, noyau métallique et oculus](passages/tour_colimacon.png)](passages/tour_colimacon.png) |
+
+### La falaise et la prairie du plateau 002
+
+**Pour voir la sortie directement**, choisissez **M → Passages → 002 · Urbus → Porte de la falaise**. En regardant vers la vallée, descendez à gauche. Pour rentrer dans la tour, tournez-vous vers la tête de taureau et appuyez sur **E**. La descente extérieure et le colimaçon intérieur sont deux escaliers distincts.
+
+| La porte vue depuis le balcon | Les lacets vus de la prairie |
+|---|---|
+| [![Porte en bois à tête de taureau et anneau](passages/urbus_taureau.png)](passages/urbus_taureau.png) | [![Quatre volées de pierre au pied des strates de la falaise](passages/urbus_falaise.png)](passages/urbus_falaise.png) |
+
+L’[itinéraire 002 V1](../cartes/002-v1/README.md) conserve l’aplomb au point X −83, Z −4 353 m des deux plans. Le visiteur se tient à 1,69 m du départ des marches, face au sud. La fin d’*Aria* en traduction situe la porte à mi-falaise et la descente à gauche en lacets ([L005](../cartes/002-v1/donnees/lectures.csv)). Le texte laisse ouverte la portée du compte de 48 marches. Pour rejoindre la prairie à partir de +32 m, le projet retient **quatre volées de 48 marches**, chacune avec 8 m de dénivelé. Le livret *Curable Pain* en traduction propose une sortie à plus de 50 m. Les deux lectures sont conservées en [D160](../divergences.md#d160). Ces hauteurs sont locales au 002.
+
+[![Dans les herbes au coucher du soleil, chemin et lueur au-dessus de la paroi](passages/urbus_soir_champ.png)](passages/urbus_soir_champ.png)
+
+Le passage japonais de *Scherzo* consulté en [L002](../cartes/002-v1/donnees/lectures.csv) retient les prairies. Depuis le bas de la descente, la lueur au-dessus de la mesa vers l’ouest-sud-ouest reprend un indice du livret **L030**, dans sa version traduite. La teinte des herbes, les groupes d’arbres, les fleurs et l’érosion de la roche sont proposés pour cette vallée. Le chemin entre le seuil et l’arche représente **1 396 m en plan**, lacets et traversée de la ville compris. Le kilomètre approximatif du récit concerne l’approche d’Urbus.
+
+### Dans les rues d’Urbus
+
+| En venant de la porte sud | La venelle de la pâtisserie |
+|---|---|
+| [![Auvents colorés et étals de la rue du marché](passages/urbus_marche.png)](passages/urbus_marche.png) | [![Petits gâteaux exposés à la fenêtre sous un auvent](passages/urbus_venelle.png)](passages/urbus_venelle.png) |
+
+La rue du marché file vers le nord. Montez l’escalier de pierre pour voir l’arche au centre et le temple à l’est. La mesa creuse de 300 m de diamètre, l’arrivée par le sud, le grand escalier et l’ouverture de 5 m sans barre ni battant s’appuient sur l’*Interlude* en traduction ([L006, L013 et L018](../cartes/002-v1/donnees/lectures.csv)). Les maisons, les étals, les fanaux et les couleurs des auvents relèvent du projet. Les enseignes d’auberge au crépuscule reprennent un motif de *Rondo* en traduction, **L009**. La position précise de l’auberge est proposée. Les façades restent fermées.
+
+[![L’arche d’Urbus au couchant, au centre de la place sous le disque de pierre](passages/urbus_soir_arche.png)](passages/urbus_soir_arche.png)
+
+Sur la place, levez les yeux. Sept passerelles relient un disque d’environ 10 m au bord de la mesa, à 40 m au-dessus de la ville. La colonne abîmée du nord et les passerelles proviennent de la variante *Curable Pain* traduite, **L032 et L033**. L’affectation des rues suit le [plan d’Urbus](../cartes/002-v1/README.md). La géométrie des ponts et leur répartition autour du disque restent des choix de modélisation. L’arche est un repère de la promenade. La circulation entre plateaux passe par la tour.
+
+**Neuf points d’intérêt** figurent sur le plan de la vallée et de la ville. La porte au taureau et la prairie précèdent la porte sud, le marché, l’arche, le temple, la pâtisserie, la colonne du nord et l’auberge. Survolez les noms dans **M**, alternez entre **Vue vallée** et **Vue de la ville**, ou rendez-vous directement à **Arche d’Urbus**. Sur l’itinéraire retour, **Tab** et **V** gardent la mini-carte à portée de main. Les [contrôles PC](essais.md#version-windows-060) couvrent le retour à la tour et à la Cité.
+
+**À conserver pour la suite.** Garder les ouvertures de la mesa, les perspectives de la rue sud, la pièce haute du bâtiment oriental à prévoir avec vue sur la place et les raccords du plateau autour de cette première vallée. Les quartiers au-delà de la zone construite, les autres villes et les intérieurs du 002 restent à réaliser. Pour toute nouvelle planche du roman ou de l’animé, reprendre la comparaison depuis les points d’intérêt correspondants. Aucune image protégée n’entre dans les ressources du jeu.
 
 ## Reconnaissance et raccords
 
@@ -73,7 +135,7 @@ La porte sud conduit au **premier niveau d’une seule tour du plateau 001**. Re
 
 Aucune planche de roman identifiée dans le [corpus consulté](../lectures.md) ne permet ici de fixer le dessin des trois parcours. Pour la grotte, la comparaison porte sur la lumière derrière les aiguilles et la taille de la chambre. Pour Medai, seul le type de passage est étayé. Le canal couvert sert à s’orienter dans la création du projet. Garder les [comparaisons iconographiques](revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) ouvertes si une planche est retrouvée. Les images de cette page sont exclusivement des captures du jeu créé pour l’atlas.
 
-**Points de vue.** Œil à 1,67 m du sol, champ vertical de 68°, cadre 16:9. Les [poses de contrôle](../../jeu/rendu/visite_passages.gd) utilisent des coordonnées locales converties ici en coordonnées du jeu. Sans indications à l’écran, on peut comparer les profils de la roche à contre-jour dans la grotte (X −283, Z −1 634, nord), la perspective du canal à Medai (5 054, −1 924, ouest) et l’axe des vantaux de la tour (2 751, −4 331,50, nord). En réaffichant la carte, les cinq accès conduisent devant les ouvertures. Les points intérieurs servent à lire le plan. Le déplacement rapide s’arrête dehors.
+**Points de vue.** Œil à 1,67 m du sol, champ vertical de 68°, cadre 16:9. Les [poses de contrôle](../../jeu/rendu/visite_passages.gd) utilisent des coordonnées locales converties ici en coordonnées du jeu. Sans indications à l’écran, on peut comparer les profils de la roche à contre-jour dans la grotte (X −283, Z −1 634, nord), la perspective du canal à Medai (5 054, −1 924, ouest) et l’axe des vantaux de la tour (2 751, −4 331,50, nord). En réaffichant la carte, les cinq accès conduisent devant les ouvertures. Les points intérieurs servent à lire le plan. Le voyage rapide dessert les accès extérieurs. La halte personnelle peut restituer une position intérieure.
 
 ### Retrouver les cinq seuils
 
@@ -101,7 +163,31 @@ Le [calcul du plan](../../outils/plateau/passages_plan.py) réunit les couloirs 
 - Les projections sur trois axes du [guide des matériaux de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping) servent à raccorder le grain des pans obliques. Les pentes de la roche sont mélangées près de la caméra dans le [matériau des passages](../../jeu/plateau/passages.gdshader). Le mouvement de l’eau suit les impacts sous les pointes.
 - Le [guide du biseau dans Blender 4.5](https://docs.blender.org/manual/id/4.5/modeling/meshes/editing/edge/bevel.html) a servi pour les filets des appliques, les sertissages des [bronzes](../../outils/plateau/passages_bronzes.py) et le [portail extérieur](../../outils/plateau/bati_labyrinthe.py). Les chanfreins sont construits dans les profils. Les générateurs de la [grotte](../../outils/plateau/passages_calcaire.py), de [Medai](../../outils/plateau/passages_medai.py) et de la [tour](../../outils/plateau/passages_tour.py) restent séparées. Les [plantes des seuils](../../outils/plateau/passages_lisieres.py) se greffent sur les pierres du lieu.
 
-À l’entrée, seul le volume demandé accompagne les motifs partagés. Le monde extérieur est masqué, son traitement est suspendu et les contacts changent de couche. Le monde reste en mémoire. La sortie libère la salle, ses lumières et ses ressources locales avant de rétablir les contacts et la vue du plateau. Cette solution tient pour une visite locale. Le futur changement de plateau nécessitera une politique de chargement distincte.
+Dans la grotte, les ruines et au premier niveau, seul le volume demandé accompagne les motifs partagés. Le monde extérieur est masqué, son traitement est suspendu et les contacts changent de couche. Le plateau garde ses secteurs en mémoire pour ces visites locales. La suite de la tour et la vallée utilisent la [suspension des secteurs](#chargement-et-fabrication-de-la-liaison).
+
+### Chargement et fabrication de la liaison
+
+Le [calcul de la tour](../../outils/plateau/ascension_plan.py) conserve les 20 axes du plan V2 et vérifie que chaque extrémité rejoint l’origine suivante. Les paliers ont une interaction à pied. Au fondu, le [gestionnaire des passages](../../jeu/plateau/passages.gd) remplace le volume actif, avec des maillages de décor communs à plusieurs niveaux. Chaque sol, obstacle et escalier a ses contacts propres. Les marches visibles du [colimaçon](../../outils/plateau/couronnement.py) recouvrent une rampe hélicoïdale. La reprise utilise les coordonnées relatives au volume.
+
+À partir du niveau 2 et dans la vallée, le [premier plateau](../../jeu/plateau/plateau.gd) suspend le suivi. Il libère les instances du terrain, de l’eau, de la végétation et du bâti par secteur, y compris les maisons ouvertes. Les index et des ressources communes restent en mémoire. La [vallée](../../jeu/plateau/urbus.gd) utilise son propre relief, son éclairage et son repère. L’origine d’Urbus est à X −1 000, Z −3 950 m sur le disque de 9 920 m du 002. Les coordonnées du 001 et du 002 restent distinctes. Au retour, le sol et les contacts sont rétablis autour de l’arrivée.
+
+Pour la [tour](../../outils/plateau/ascension_blender.py) et la [vallée](../../outils/plateau/urbus_blender.py), les indications du [guide des bibliothèques de maillages Godot](https://docs.godotengine.org/en/stable/tutorials/3d/using_gridmaps.html) ont servi à distinguer les motifs réutilisables des coques et des contacts. Le [tutoriel MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) motive la répartition des objets par lots pour la visibilité. Le [modèle de maillage Blender](https://docs.blender.org/api/current/bpy.types.Mesh.html) guide l’écriture des faces, des couleurs et des matériaux. Le [relief et les rues](../../outils/plateau/urbus_plan.py) déterminent les cotes des [façades et des étals](../../outils/plateau/urbus_artisans.py).
+
+Depuis la racine, dans l’[environnement de fabrication](fabrication.md), reconstruire seulement la scène concernée. Les deux premières commandes réécrivent les sources et les registres de placement. Pour garder une retouche de maillage dans Blender sans changer de pivot ni de cote, choisir le réexport seul.
+
+```powershell
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ascension_blender.py -- .
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/urbus_blender.py -- .
+
+# Pour un simple réexport depuis les sources éditables
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Ascension.blend .
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Urbus.blend .
+
+godot --headless --path jeu --import --xr-mode off
+python -B outils/horunka/ressources.py
+```
+
+La réouverture d’[Ascension.blend](../../sources/plateau/Ascension.blend) et d’[Urbus.blend](../../sources/plateau/Urbus.blend) dans Blender 4.5.17 a reproduit à l’octet près les 20 [fichiers de la tour](../../jeu/art/ascension) et les deux [fichiers de la vallée](../../jeu/art/urbus). Le [contrôle de livraison](../../outils/horunka/ressources.py) confronte les 162 maillages aux registres [ascension.json](../../jeu/monde/ascension.json) et [urbus.json](../../jeu/monde/urbus.json). Le niveau 1 et les motifs communs restent fournis par la source des passages.
 
 ### Reproduire les passages
 
@@ -128,6 +214,8 @@ La [source éditable](../../sources/plateau/Passages.blend) contient 91 objets. 
 
 ## Revue de direction sur PC
 
+Pour la tour complète et l’arrivée à Urbus, voir la [revue de direction 0.6.0](essais.md#version-windows-060). Le bilan ci-dessous conserve le périmètre des versions 0.5.
+
 La [0.5.0](https://github.com/goldaj/aincrad/releases/tag/v0.5.0-passages) avait reçu un avis technique favorable. Le joueur a ensuite jugé sa finition en dessous du niveau d’Horunka. La direction retient la **0.5.1** pour diffusion le 28 décembre 2026 après comparaison de 27 cadrages des deux versions en Équilibré, le soir à 55°, puis revue des vues à hauteur d’œil de la distribution installée. Les cadrages personnels restent locaux.
 
 Ont compté dans cette décision la continuité de la rive et des gouttes, la lecture du jour au-delà des aiguilles, les ruptures et la végétation de Medai, la variété des salles et la séparation claire entre le vestibule et le palier. Le contrôle a repris la tour claire et les deux battants avec feux décrits dans [la comparaison AJ02](#reconnaissance-et-raccords). Aucun nouveau document ne fixe la forme des intérieurs. **L’appréciation de la nouvelle finition par le joueur reste ouverte.**
@@ -152,6 +240,6 @@ Depuis le dossier décompressé, relancer uniquement le contrôle concerné par 
 .\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --secteurs --marche
 ```
 
-**Réserves.** Ces essais à pas fixe et sortie audio muette laissent à apprécier le confort, l’écoute réelle, la lisibilité sans tracé et le retour au jour. Ils ne donnent aucune mesure de fluidité sur une autre machine, en Ultra ou en Max. La visite des trois passages est réservée à l’écran. Les essais personnels du joueur et la suite en casque restent distincts. Aucune sauvegarde de progression, rencontre ou traversée vers le plateau 002 n’est activée.
+**Réserves.** Ces essais à pas fixe et sortie audio muette laissent à apprécier le confort, l’écoute réelle, la lisibilité sans tracé et le retour au jour. Ils ne donnent aucune mesure de fluidité sur une autre machine, en Ultra ou en Max. La visite des trois passages est réservée à l’écran. Les essais personnels du joueur et la suite en casque restent distincts. La 0.5.1 restait dépourvue de halte personnelle, de rencontre et de traversée vers le plateau 002.
 
-La [suite prévue](../strategie-long-terme.md#du-premier-au-deuxième-plateau) commence par l’arrivée et Urbus sur le plateau 002, puis l’étude des deux extrémités de la liaison. La tour du premier plateau conserve son palier fermé pendant ces travaux.
+La [séquence retenue](../strategie-long-terme.md#du-premier-au-deuxième-plateau) demandait de préparer l’arrivée et Urbus sur le plateau 002 avant d’ouvrir les niveaux supérieurs. La 0.6.0 réalise la jonction.

@@ -2,6 +2,61 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Version Windows 0.6.0
+
+**[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad-Portable.zip) · [De la tour à Urbus en images](passages.md#de-la-tour-à-urbus) · [Reconstruction](passages.md#chargement-et-fabrication-de-la-liaison)
+
+**Revue de direction PC du 28 décembre 2026.** Avis favorable à la diffusion pour la promenade sur écran. Les vingt niveaux, le passage derrière le trône, le colimaçon et la descente extérieure sont reliés dans les deux sens. La vallée et les rues d’Urbus constituent la première zone du 002. L’appréciation de la nouvelle promenade par le joueur reste ouverte.
+
+| ZIP de la [publication](https://github.com/goldaj/aincrad/releases/tag/v0.6.0) | Octets | SHA-256 |
+|---|---:|---|
+| [Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad.zip.sha256) | 745 768 615 | `ed1f92cc4e7f924069c774cd6455723508f87167f30029befa04ea6e705d682c` |
+| [Aincrad-Portable.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad-Portable.zip.sha256) | 739 896 082 | `c6fbf7eaf7a0cbad506f84fdf6425468d69c2d6c9cd19d0f11e12f868eae8799` |
+
+### Traversée et retour
+
+Le [parcours de contrôle](../../jeu/rendu/visite_ascension.gd) commande la capsule sur le chemin principal. Les commandes de porte sont envoyées à pied, dans la zone de contact. Le test part du pied de la tour. Il exclut le voyage de la Cité à la tour et la durée des fondus. Le contrôle final depuis l’export a donné **147 résultats conformes**.
+
+| Parcours au sol | Distance effective | Plus grand déplacement vertical par pas de physique |
+|---|---:|---:|
+| Niveaux 1 à 20, colimaçon compris | 8 098,28 m | 54,8 mm |
+| Plateau 002, falaise → place d’Urbus → falaise | 2 792,03 m | 41,0 mm |
+| Niveaux 20 à 1 | 8 099,93 m | 39,6 mm |
+
+Sur **18 990,24 m**, aucun choc, aucune perte d’appui ni reprise automatique de position. Les légers écarts de distance dans les deux sens viennent des points d’arrêt aux seuils. Les 37 contrôles de raccord supplémentaires couvrent 34 218 sondages d’appui et de dégagement des branches des niveaux 2 à 20, deux cycles entre le sommet et la falaise, la reprise de position et d’orientation au niveau 13 et à Urbus, le retour au restaurant d’Horunka, sa libération puis la réouverture de ses contacts. Les sondages ne représentent pas une marche continue dans chaque impasse. Les abords immédiats des volées sont vérifiés sur l’axe en mouvement.
+
+La revue visuelle porte sur les chambres de repos et leurs entrées, la hauteur du couloir derrière l’estrade, la sortie du colimaçon, le premier regard vers la vallée, le retour vers la porte au taureau et la lecture de la place sous deux éclairages. Le garde-corps du colimaçon et les extrémités des rambardes dans les lacets ont été repris après détection de points d’arrêt. Les chevrons, les variations des haltes, la lueur au-dessus de la paroi et les détails du marché ont été revus à hauteur d’œil. Les [repères et leurs sources](passages.md#de-la-tour-à-urbus) distinguent le roman, l’animé et l’interprétation du projet.
+
+Sur le premier export Windows de cette version, les deux albums en 1 440 × 810 ont donné 46 et 36 contrôles conformes. Les passages précédents en ont donné 91, les logis 114 et les secteurs avec marche 353. Une fermeture très rapide pendant les lectures des logis a ensuite révélé un avertissement de Godot. Le jeu récupère désormais les requêtes en attente avant de quitter et lors de la suspension du premier plateau. Le dernier export inclut cette correction sans modification des maillages ni des matériaux. Le parcours et les raccords ci-dessus ont été rejoués sur cet export.
+
+### Mesure locale de cinq sections
+
+Sur la GTX 1070, Windows x64, Godot 4.8, Forward+ Vulkan, Équilibré, rendu à 100 % en 1 920 × 1 080, synchronisation verticale désactivée. Le test commence après 22 images de préparation par section. Il avance à commande partielle et s’arrête à 144 images ou vers 5,24 m. La médiane et le 95ᵉ centile sont en millisecondes par image. Les distances et le nombre d’images diffèrent donc entre essais.
+
+| Section | Depuis le projet, médiane | Premier export, médiane | Installation finale, médiane | Installation finale, 95ᵉ centile | Images du dernier essai |
+|---|---:|---:|---:|---:|---:|
+| Jardin du niveau 4 | 9,77 | 14,30 | 14,53 | 16,00 | 124 |
+| Nef du niveau 20 | 7,13 | 11,17 | 11,46 | 12,68 | 144 |
+| Falaise | 9,69 | 13,60 | 13,84 | 15,00 | 131 |
+| Marché | 12,03 | 17,17 | 17,38 | 18,40 | 104 |
+| Place de l’arche | 11,05 | 16,03 | 16,19 | 16,77 | 112 |
+
+La rue du marché reste la section la plus coûteuse de ce petit échantillon. La cause de l’écart entre le lancement depuis le projet et les exports reste indéterminée. Pour une prochaine mesure, conserver le même binaire, le même cadre, le même parcours et le même profil. Ces sections excluent les chargements et ne prédisent ni la cadence de toute la traversée ni celle d’un autre PC. Les essais Ultra, Max et en casque physique restent ouverts.
+
+### Vérification du ZIP final
+
+L’[outil de livraison](../../outils/horunka/livrer.py) a relu les deux ZIP. L’installation silencieuse isolée selon le [protocole 0.5.1](#installation-et-désinstallation) a restitué **14 fichiers identiques** par SHA-256. Sur cette installation, 194 contrôles courts et 8 contrôles de cadence ont réussi. L’avertissement de fermeture a disparu. Le désinstalleur a supprimé la copie d’essai sans redémarrage. Cette vérification exclut la confirmation graphique, les raccourcis de l’installateur et le lancement automatique. Les exécutables sont distribués sans signature de code.
+
+Pour rejouer uniquement l’essai nécessaire depuis le dossier du jeu, utiliser l’une des commandes ci-dessous. Le mode de contrôle isole son fichier de halte de celui du visiteur.
+
+```powershell
+.\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --ascension
+.\Aincrad.exe --headless --fixed-fps 60 --audio-driver Dummy --xr-mode off -- --controle --ascension --raccords
+.\Aincrad.exe --windowed --resolution 1440x810 --disable-vsync --fixed-fps 20 --audio-driver Dummy --xr-mode off -- --controle --ascension --album
+.\Aincrad.exe --windowed --resolution 1440x810 --disable-vsync --fixed-fps 20 --audio-driver Dummy --xr-mode off -- --controle --urbus --album
+.\Aincrad.exe --windowed --resolution 1920x1080 --disable-vsync --audio-driver Dummy --xr-mode off -- --controle --ascension --cadence --mesure=2
+```
+
 ## Version Windows 0.5.1
 
 **[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.5.1/Aincrad-Portable.zip) · [Les passages en images](passages.md) · [Dix bâtiments d’Horunka](../horunka/interieurs.md#revue-de-direction-sur-pc)
