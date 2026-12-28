@@ -101,3 +101,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Memory Defrag × P5R :** MDP5R20, [synopsis éditeur du 17 février 2020](jeux-derives.md#memory-defrag--le-château-de-lévénement-p5r) : château analogue distinct du Nouvel Aincrad. L'objectif de cent niveaux ne valide ni une carte ni un décor de SAO. 1 842 sources / 1 658 URL, aucun score ou plan modifié.
+
+
+**28 décembre, 38ᵉ :** FSILVER38 et FTWIN38, [F112/F113](../cartes/lecteurs.md#étage-038) : deux extraits indexés de fictions, signatures contrôlées, pages live inaccessibles. Littoral et contraste de milieu, options à revoir hors notes. 1 844 sources / 1 660 URL, 111 propositions sur 67 étages dont 32 à K=0. Aucun score ou plan modifié.

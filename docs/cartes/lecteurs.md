@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**109 propositions ou vérifications sur 66 étages.** Pour 31 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**111 propositions ou vérifications sur 67 étages.** Pour 32 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -12,12 +12,12 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 23 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 42 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 14 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1116,6 +1116,38 @@ Une annexe cite le petit établissement 皆縁 au 37ᵉ.
 **Limite** — Ni capacité ni forme de façade. Cette adresse et la ville de terre viennent de deux œuvres indépendantes.
 
 **Contrôle** — [Index SAOP · 37](https://w.atwiki.jp/saop/pages/405.html) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 038
+
+**[Fiche et passages de référence](../../etages/038.md)** · Un événement sans cadre décrit · connaissance du SAO initial 0 %
+
+### F112 · Ville portuaire et relief de collines
+
+**À revoir** · Andrew And Tony · passage indexé<br>
+[Fiction de lecteur](https://www.fanfiction.net/s/10607451/4/The-Silver-Flags-A-Story-of-Redemption)
+
+Passage indexé de chapitre 4 : collines dans la partie terrestre, bourg maritime d'inspiration antique et île au large.
+
+**Usage proposé** — Comparer un système libre de desserte maritime et un repère insulaire.<br>
+**Limite** — Page live inaccessible ; passage indexé seulement, dimensions et positions non attestées dans SAO. Aucun asset repris, licence non vérifiée.
+
+**Contrôle** — [fiche 38](../../etages/038.md), [plan du jeu](https://saoif.nayu.fun/map/?lang=ja#floor/38). Le château de Wantia d'IF est un troisième parti pris, pas la localisation de cette fiction.
+
+### F113 · Contraste de milieu à l'intérieur d'un même plateau
+
+**À revoir** · WaterBendingQueen88 · passage indexé<br>
+[Fiction de lecteur](https://m.fanfiction.net/s/13908609/14/Twinblade-and-Angel-of-Death)
+
+Extrait indexé chapitre 14 : prairie dominante opposée au caractère du secteur sud-ouest ; état précis de ce secteur non vérifié.
+
+**Usage proposé** — Examiner une différenciation locale sans rendre tout le plateau homogène.<br>
+**Limite** — Page live inaccessible ; pas de nature du secteur sud-ouest confirmée au-delà de l'opposition, cap fanon. Aucun asset repris, licence non vérifiée.
+
+**Contrôle** — [fiche 38](../../etages/038.md), [plan du jeu](https://saoif.nayu.fun/map/?lang=ja#floor/38). Le château de Wantia d'IF est un troisième parti pris, pas la localisation de cette fiction.
+
+Ces deux options ne sont pas prouvées compatibles entre elles. Elles ne changent aucune note et restent à revoir avant toute adoption.
 
 [Retour aux étages](#accès-par-étage)
 
