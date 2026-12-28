@@ -85,3 +85,7 @@ La [présentation du contenu additionnel](https://eoa.sao-game.jp/products/dlc.p
 Les libellés de la [galerie WORLD](https://eoa.sao-game.jp/world/) distinguent la forêt blanche au sol roux et aux hauts fûts pâles de la forêt noire aux herbes bleues et aux petites surfaces d’eau. Les deux images sont groupées à part. La première n’est donc pas automatiquement une vue du 1ᵉʳ, ni la seconde une vue du 2ᵉ. [D253](../divergences.md#d253).
 
 Les inscriptions K020, K039 et K054 évoquent les deux arbres et la séparation de la terre. K173 parle du sanctuaire. Voir [le contrôle des termes et des lieux de lecture](genese.md).
+
+## Dimensions évoquées en entretien et dimensions de référence
+
+Le [producteur interrogé par Famitsu le 6 mars 2026](https://www.famitsu.com/article/202603/67828) (EOFAM2026) donne un ordre de grandeur de dix kilomètres de côté pour expliquer le coût de réalisation des cent plateaux. Ce n'est pas un relevé de surface du jeu ni une révision du diamètre donné par le roman : ne pas convertir cette formule en cent plateaux carrés de 100 km². L'entretien confirme que le jeu reconstruit les deux premiers plateaux à partir des débuts de SAO avec certains éléments de Progressive, sans en suivre intégralement le texte. Cela ne permet pas de reporter les frontières de secteur sur la carte littéraire. La conicité et les surfaces de l'atlas gardent leur propre provenance.

@@ -123,3 +123,7 @@ Les reportages de [Famitsu](https://www.famitsu.com/news/201404/11051163.html) e
 ## Autres jeux et prolongements
 
 Le portail de [Hollow Realization](https://hr.sao-game.jp/) distingue Sword Art: Origin. Le [récit web de Variant Showdown](https://sao-game.jp/special_index.php?html=chapter_01_02.html&ms_id=215) est un autre corpus. Les noms d’univers et les références à des expériences antérieures doivent être séparés des indications d’étage. Le [contrôle des autres jeux](jeux-derives.md) situe les terrains et les références à des étages, avec le [plan d’Ainground](jeux-derives.md#deux-cités-du-départ). Les retours, événements temporaires et contenus additionnels demandent encore un contrôle spécifique. Aucun décor de leur monde principal n’est transposé à un plateau par homonymie.
+
+#### Intention de conception au-delà du 75ᵉ
+
+Dans l'[entretien officiel du 15 novembre 2018](https://sao-game.jp/news/detail.php?id=836) (BNFUTAMI2018), Futami explique que le premier jeu console a choisi de prolonger l'aventure au-delà du 75ᵉ, précisément parce que cette suite n'était pas montrée dans la série ni le roman. L'échange mentionne un emprunt ponctuel d'adversaire du jeu dans le film. Cela établit une circulation de certains éléments entre supports, non une validation globale des cartes PSP/Vita du 76ᵉ au 100ᵉ. Conserver les divergences par lieu et version ; aucun nouveau tracé.
