@@ -151,3 +151,8 @@ Les [récits Web en traduction](sources/version-web.md) proposent pour la ville 
 ### Trois emprises de 10 km
 
 Une mesure de la base, un cercle de lumière dans une légende et un secteur de Tokyo dans la projection d’*Ordinal Scale* ont le même ordre de grandeur. Leur centre ne se transpose pas d’un document à l’autre. Voir [le passage du livret, les souterrains et les trois diamètres](sources/genese.md).
+
+
+## Références visuelles privées
+
+Images de travail issues des exemplaires fournis, dans le [dépôt privé Aincrad](https://github.com/goldaj/aincrad-visual-references/tree/main/chateau). L'accès est réservé au propriétaire et aux collaborateurs autorisés du dépôt privé. Ces références ne sont pas des assets, n'ajoutent pas de preuve métrique et ne modifient pas les scores. 1 fichier(s) sélectionné(s) et vérifié(s) : [F1-p007](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/chateau/light-novel/F1-p007-silhouette-chateau.jpg). Pour le contexte, consulter le [catalogue privé](https://github.com/goldaj/aincrad-visual-references/blob/main/catalogue.csv) et les fiches de source existantes.

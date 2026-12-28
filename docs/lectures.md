@@ -86,3 +86,6 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
 
 Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
+
+
+**Illustrations pertinentes dans le dépôt privé (28 décembre 2026).** [F1-p003](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/etages/050/light-novel/F1-p003-algade-boutique.jpg) : Algade, mobilier, décor partiellement occulté ; [F1-p007](https://github.com/goldaj/aincrad-visual-references/blob/209d690095b1103439809a5a6c51f70f6fd7bb7a/chateau/light-novel/F1-p007-silhouette-chateau.jpg) : silhouette du château, perspective non métrique. Ces deux références sont des planches déjà examinées dans le témoin local F1, non de nouvelles lectures. Aucun chapitre ni volume complet archivé ; les octets restent exclusivement dans le dépôt privé.

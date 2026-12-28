@@ -60,3 +60,10 @@ Les textes et images d’origine restent dans les exemplaires consultés. L’at
 | [AJ11](11.md#vue-de-production-sans-le-montage-narratif) | 9 images, 00:35–01:00 à instants ciblés | Revue par fenêtres. |
 
 **421 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09, 88 AJ02, dont frontières répétées, 79 AJ03 dont frontières répétées, 79 AJ04 dont frontières répétées). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
+
+
+## Références visuelles privées
+
+À la demande du propriétaire le 28 décembre 2026 à 20 h 59, les vues pertinentes examinées dans les exemplaires locaux sont regroupées dans le [dépôt privé de références](https://github.com/goldaj/aincrad-visual-references). Premier lot : **32 images, 30 captures muettes de l'animé et 2 illustrations du light novel fourni, réparties sur 15 étages et le château**. [Catalogue CSV privé](https://github.com/goldaj/aincrad-visual-references/blob/main/catalogue.csv) et [premier commit](https://github.com/goldaj/aincrad-visual-references/commit/209d690095b1103439809a5a6c51f70f6fd7bb7a). Chaque fichier porte un identifiant source + instant ou page, une attribution documentée et une empreinte ; les fiches des lieux dirigent vers les fichiers correspondants.
+
+Le dépôt public ne contient pas les octets des images et reste consultable sans accès au dépôt privé. Le catalogue est progressif et non exhaustif. Les 30 captures ne sont pas 30 nouveaux décors ; une partie correspond aux réexamens déjà recensés. Les sources Web de production dont la copie est interdite (Bamboo) restent référencées par URL. Ne pas reproduire de médias du corpus dans le jeu ou les publications publiques.
