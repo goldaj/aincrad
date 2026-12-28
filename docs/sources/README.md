@@ -47,6 +47,6 @@ Les [critères de séparation des mondes](../mondes.md) consignent aussi les pi�
 
 Ces priorités indiquent les pièces qui pourraient faire évoluer la carte.
 
-## Compléments de recherche à partir du 28 décembre 2026
+### Enrichissement documentaire continu
 
-[Consulter les lots documentaires et leurs niveaux de vérification](complements-20261228/README.md). Les constats de ces lots restent distincts des compteurs de la version du 27 décembre jusqu'à intégration contrôlée dans les registres.
+Les recherches réalisées depuis le 28 décembre enrichissent directement les dossiers de ce catalogue, les [fiches des étages](../../README.md#les-cent-étages), les [observations](../../donnees/observations.csv) et les registres associés, selon leur niveau de preuve. Les vérifications de doublons et les sources non encore exploitables restent dans les dossiers correspondants, sans nouveau décompte injustifié. Le [journal](../journal/README.md) consigne les décisions et les limites de chaque passe. Aucun atlas parallèle.
