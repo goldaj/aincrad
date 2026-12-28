@@ -80,7 +80,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
 | T1 | §1–1200, prologue et chapitres 1–10 en cours (1 200/2 902) | §1201–1400 | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–24 (24/322), visuellement lues, dont planches 1–7 | p. 25–32 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md#relecture-séquentielle-du-témoin-t1--1200) |
+| F1 | Pages du lecteur 1–32 (32/322), visuellement lues, dont planches 1–7 | p. 33–40 puis suivantes | [Contrôle des traductions](sources/sao-1-2.md) |
 | S | §1–720 (720/1 188) | §721–840 | [Aria : début](sources/aria.md) |
 | G1 | §1–720 (720/1 164) | §721–840 | [Aria : début](sources/aria.md) |
 
