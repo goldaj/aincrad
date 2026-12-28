@@ -4,7 +4,7 @@
 
 ## Jouer au premier plateau sur Windows x64
 
-**[Télécharger et installer Aincrad · 0.6.0 · ZIP de 746 Mo](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad-Portable.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.6.0)
+**[Télécharger et installer Aincrad · 0.6.1 · ZIP de 749 Mo](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.6.1)
 
 Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 
@@ -14,6 +14,7 @@ Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ,
 
 - **M → Passages** mène aux cinq entrées de la [grotte d’Horunka, des ruines de Medai et de la tour du labyrinthe](docs/plateau/passages.md). Avancez jusqu’au seuil, appuyez sur **E** et utilisez **L** pour la lanterne.
 - **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans la tour et la vallée, **M → Enregistrer ma position** garde une halte pour la prochaine visite. **M → Passages → 002 · Urbus** mène aussi directement à la falaise ou à la place du deuxième plateau.
+- **[Visite de la 0.6.1](docs/plateau/essais.md#version-windows-061)** · Regardez les entrelacs sous les verrières du niveau 20, descendez les [lacets de la falaise](docs/plateau/passages.md#la-falaise-et-la-prairie-du-plateau-002) et traversez le [marché d’Urbus](docs/plateau/passages.md#dans-les-rues-durbus). **F6** fait passer au crépuscule.
 - **M → Maisons** permet de choisir le perron de l’un des [dix bâtiments d’Horunka](docs/horunka/interieurs.md). Approchez de la porte pour l’ouvrir.
 - **M → I → Cité → Place → Basilique** lance l’une des 48 promenades réversibles.
 

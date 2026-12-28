@@ -136,6 +136,14 @@ class Niveau:
             if panneau and cote < 18:
                 continue
             compte = max(1, int(cote / 8.1))
+            # Les ressauts sont placés entre les appliques, uniquement le
+            # long d'un segment de mur entier. Préserver les angles libres.
+            for k in range(compte):
+                t = debut.lerp(fin, k / compte) if k else debut + u * 0.833
+                if cote > 7.4 and not panneau and not self.special(t):
+                    self.poser("Contrefort" + self.famille, t, cap(n))
+            if cote > 9.0 and not panneau and not self.special(fin - u * 0.833):
+                self.poser("Contrefort" + self.famille, fin - u * 0.833, cap(n))
             for k in range(compte):
                 q = debut.lerp(fin, (k + 0.5) / compte)
                 if self.special(q):
@@ -183,8 +191,10 @@ class Niveau:
             lateral = Y.cross(u)
             # Une travée sur trois varie de section selon la famille de galerie.
             if l >= 13:
-                for j in range(max(1, round(l / 10.7))):
-                    b = q.lerp(t, (j + 0.5) / max(1, round(l / 10.7)))
+                baies = max(1, round(l / 10.7))
+                precedente = None
+                for j in range(baies):
+                    b = q.lerp(t, (j + 0.5) / baies)
                     if self.special(b) or any(
                         abs(b.x - x) < dx * 0.5 + 0.8 and abs(b.z - z) < dz * 0.5 + 0.8
                         for x, z, dx, dz, _ in p.pieces
@@ -192,6 +202,15 @@ class Niveau:
                         continue
                     forme = "Travee" + self.famille if (j + p.n) % 3 != 0 else ("Arc1" if i % 2 else "Liernes")
                     self.poser(forme, b, cap(u), (w / 2.63, 1.0, 1.0))
+                    if precedente is not None and (b - precedente).length < 1.05 * l / baies:
+                        centre = b.lerp(precedente, 0.5)
+                        if (trajet or i % 3 == 0) and not self.special(centre):
+                            self.poser(
+                                "Plafond" + self.famille, centre, cap(u), (w / 2.63, 1.0, (l / baies) / 9.0)
+                            )
+                            if trajet and (j + p.n) % 2 == 0:
+                                self.eclairer(centre + Y * 3.55, self.col, 6.943, 1.493)
+                    precedente = b
                 if (trajet or i % 4 == 0) and not self.special(milieu):
                     self.eclairer(milieu + Y * 3.21, self.col, 8.85, 1.079)
             if trajet:

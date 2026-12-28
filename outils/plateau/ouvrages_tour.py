@@ -320,6 +320,115 @@ def travee(o, k):
         anneau(o, q - Y * 0.338, X, Y, 0.337, 0.036, cuivre, LAITON, 17)
 
 
+def plafond(o, k):
+    """Entre deux arcades, une travée de 9 m ajustée à chaque galerie."""
+    metal = ["c3c0a3", "e2a04b", "b7925b", "99c5dc", "d6ae6e", "dab175", "a97846"][k]
+    pierre = ["487384", "86513e", "43584b", "43486c", "333c55", "674158", "633e2d"][k]
+    couleur = ["61c3d6", "ffa742", "a3c35c", "b793e0", "adaefe", "f29563", "ffa852"][k]
+    mat = BOIS if k in (2, 6) else GRÈS
+    c = Y * 4.182
+    for s in (-1, 1):
+        p = c + X * s * 2.452
+        # Une retombée franche au raccord de la voûte avec les murs.
+        o.bloc(p - Y * 0.098, (0.387, 0.262, 8.94), pierre, mat)
+        o.bloc(p - Y * 0.238, (0.413, 0.054, 8.937), metal, LAITON)
+        for h in (-1, 1):
+            t = p + Z * h * 4.396 - Y * 0.633
+            if k in (0, 1, 3, 4):
+                # Quart de nervure avec clef de voûte au centre.
+                ligne = [t.lerp(c, j / 8.0) + Y * 0.133 * sin(pi * j / 8.0) for j in range(9)]
+                o.courbe(ligne, 0.101, pierre, mat, n=6)
+                o.courbe([m - Y * 0.084 for m in ligne], 0.028, metal, LAITON, n=5)
+            else:
+                o.poutre(t, t - s * X * 0.709 + Y * 0.617, 0.177, pierre, mat)
+        if k in (1, 5, 6):
+            o.bloc(c + X * s * 1.332 - Y * 0.028, (0.168, 0.167, 8.912), pierre, mat)
+            o.bloc(c + X * s * 1.334 - Y * 0.123, (0.082, 0.041, 8.902), metal, LAITON)
+        if k == 2:
+            for j in range(-2, 3):
+                q = p - X * s * 0.258 + Z * j * 1.721
+                o.poutre(q - X * 0.297, q + X * 0.297, 0.114, pierre, BOIS)
+                if (s + j) % 2 == 0:
+                    vigne(
+                        o,
+                        q - Y * 0.11,
+                        0.688 + 0.243 * cos(j * 3.4),
+                        Random(185 + j + s),
+                        ["40884b", "91a540", "697e3d"],
+                        "f0bf6b",
+                    )
+        if k == 5:
+            # Deux lés tendus, retombées à chaque clef, passepoils aux lisières.
+            for j in range(12):
+
+                def bord(i, x):
+                    return (
+                        c
+                        + Z * (i / 12 - 0.5) * 8.799
+                        + X * s * (1.281 + x)
+                        - Y * (0.159 + 0.387 * sin(pi * i / 12) + 0.096 * cos(x * 2.0))
+                    )
+
+                a, b, d, e = bord(j, -0.751), bord(j, 0.751), bord(j + 1, 0.751), bord(j + 1, -0.751)
+                o.face([a, b, d, e], "873145" if s == 1 else "223756", ÉTOFFE)
+                o.poutre(a, e, 0.042, metal, LAITON)
+                o.poutre(b, d, 0.042, metal, LAITON)
+    if k in (2, 6):
+        for j in range(-4, 5):
+            p = c + Z * j * 1.031
+            o.bloc(p - Y * 0.028, (4.872, 0.16, 0.173), pierre, BOIS)
+    if k in (0, 1, 3, 4):
+        for d in (1.088, 1.161):
+            anneau(o, c - Y * 0.142, X, Z, d, 0.036, metal, LAITON, 28, rayon_v=d * 1.81)
+        for i in range(8):
+            a = tau * i / 8
+            u = X * (1.08 * cos(a)) + Z * (1.93 * sin(a))
+            o.poutre(c - Y * 0.129, c - Y * 0.129 + u, 0.041, metal, LAITON)
+    o.fut(c - Y * 0.166, c + Y * 0.03, 0.619, 0.818, pierre, mat, 12)
+    if k == 4:
+        # Anneaux de la famille de l'observatoire, inclinés dans deux plans.
+        for s in (-1, 1):
+            anneau(o, c - Y * 0.442, X, (Z + Y * s * 0.41).normalized(), 0.789, 0.04, metal, LAITON, 24)
+        o.boule(c - Y * 0.437, (0.206, 0.206, 0.206), couleur, LAMPE, 10, 5)
+    elif k == 1:
+        for i in range(3):
+            p = c + radial(i * tau / 3) * 0.338
+            o.fut(p - Y * 0.162, p - Y * 0.411, 0.019, 0.016, metal, LAITON, 6)
+            o.fut(p - Y * 0.403, p - Y * 0.622, 0.106, 0.171, metal, LAITON, 10)
+            o.boule(p - Y * 0.633, (0.087, 0.122, 0.087), couleur, LAMPE, 6, 3)
+    else:
+        o.fut(c - Y * 0.216, c - Y * 0.184, 0.438, 0.487, metal, LAITON, 12)
+        o.boule(c - Y * 0.213, (0.398, 0.176, 0.398), couleur, LAMPE, 12, 4)
+
+
+def contrefort(o, k):
+    """Ressaut contre le parement, sans pilier ajouté aux embranchements."""
+    metal = ["bcbfba", "dca669", "b69157", "bcbacb", "d1a96b", "c89255", "aa8241"][k]
+    mur = ["526d79", "7d5649", "49594a", "626686", "4c5171", "614354", "6d4933"][k]
+    pierre = BOIS if k in (2, 6) else GRÈS
+    for h, l, ep, d, col, mat in (
+        (0.168, 0.789, 0.332, 0.367, mur, pierre),
+        (0.348, 0.762, 0.058, 0.381, metal, LAITON),
+        (0.496, 0.621, 0.242, 0.287, mur, pierre),
+        (1.949, 0.466, 2.73, 0.19, mur, pierre),
+        (3.377, 0.516, 0.184, 0.284, metal, LAITON),
+        (3.568, 0.665, 0.265, 0.32, mur, pierre),
+        (3.745, 0.803, 0.116, 0.43, metal, LAITON),
+        (3.966, 0.951, 0.336, 0.473, mur, pierre),
+    ):
+        o.bloc(Y * h + Z * (d * 0.5 - 0.011), (l, ep, d), col, mat)
+    for s in (-1, 1):
+        q = X * s * 0.136 + Z * 0.185
+        if k % 2 == 0:
+            o.fut(q + Y * 0.586, q + Y * 3.349, 0.06, 0.044, melange(mur, 1.245), pierre, 8)
+        else:
+            o.bloc(q + Y * 1.94, (0.049, 2.767, 0.044), metal, LAITON)
+        for z in (-1, 1):
+            a = Y * 1.913 + Z * 0.252
+            o.poutre(a + X * s * 0.184, a + Y * z * 0.439, 0.038, metal, LAITON)
+    o.boule(Y * 1.913 + Z * 0.236, (0.093, 0.204, 0.039), metal, ÉMAIL, 7, 4)
+
+
 def pavement(o, k):
     """Mosaïque sertie, bords en réserve. Les chevrons passent au-dessus."""
     c = ["388493", "803d31", "426343", "43417c", "202955", "6c2e41", "42323e"][k]

@@ -141,7 +141,7 @@ class Etage:
         def axe(k):
             coupes = {r[k + t] for r in self.rectangles for t in (0, 2)}
             if self.n == 20:
-                coupes.update((-10, 10) if not k else (-64.5, -57, 43))
+                coupes.update((-10, 10) if not k else (-64.5, -57, 43, 56.5))
             else:
                 coupes.update(self.axe[-1][k] + s * 7.5 for s in (-1, 1))
             return sorted(coupes)
@@ -152,6 +152,10 @@ class Etage:
             m[zs.index(z) : zs.index(v), xs.index(x) : xs.index(u)] = 1
         if self.n == 20:
             m[zs.index(-57) : zs.index(43), xs.index(-10) : xs.index(10)] = 2
+            # Dévoiler les deux vantaux avant le franchissement. Le volume
+            # du dernier couloir rejoint la corniche, le tracé reste au sol.
+            vestibule = m[zs.index(43) : zs.index(56.5), xs.index(-2.9) : xs.index(2.9)]
+            vestibule[vestibule == 1] = 5
             # Maintenir la hauteur libre au-dessus du couloir déjà rehaussé de 1,80 m.
             troncon = m[zs.index(-64.5) : zs.index(-57)]
             troncon[troncon == 1] = 4
@@ -160,7 +164,7 @@ class Etage:
         else:
             x, z = self.axe[-1]
             m[zs.index(z - 7.5) : zs.index(z + 7.5), xs.index(x - 7.5) : xs.index(x + 7.5)] = 2
-        hauteurs = [0, 4.23, 12.32 if self.n == 20 else 8.86, 16.3, 6.35]
+        hauteurs = [0, 4.23, 12.32 if self.n == 20 else 8.86, 16.3, 6.35, 7.72]
         # Chaque intervalle horizontal est prolongé dans les rangées identiques.
         sols = []
         ouverts = {}

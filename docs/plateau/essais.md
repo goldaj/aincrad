@@ -2,6 +2,51 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Version Windows 0.6.1
+
+**[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** · [Archive portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip) · [La montée et la vallée en images](passages.md#de-la-tour-à-urbus) · [Refaire les maillages](passages.md#chargement-et-fabrication-de-la-liaison)
+
+**Revue de direction PC du 28 décembre 2026.** Avis favorable à la diffusion. Le contrôle final a porté sur la lecture de l’axe en marchant, l’appui du décor, les vues depuis les seuils dans les deux sens et la tenue des détails en lumière rasante. La promenade conserve le départ à la Cité, les accès du premier plateau, les vingt niveaux de la tour et la portion du deuxième plateau déjà ouverte. Le joueur pourra apprécier ces retouches à sa prochaine visite.
+
+### Écarts observés et décisions de finition
+
+| Lieu | Constat sur la 0.6.0 | Contrôle en 0.6.1 |
+|---|---|---|
+| Galeries du 001 | De longs plafonds uniformes atténuaient les différences entre niveaux. | Les 298 travées des niveaux 2 à 19 tiennent compte de la largeur et des croisements. Comparaison de la [bibliothèque](passages/tour_voute_11.png) et de la [rotonde](passages/tour_voute_13.png) depuis l’allée. |
+| Grande salle | La hauteur d’une baie servait à implanter le socle suivant. Neuf colonnes de droite commençaient 4,82 à 5,59 m trop haut. Le défaut touchait aussi les contacts. | Le contrôle a échoué sur les deux maillages de la 0.6.0. Sur l’export 0.6.1, les vingt socles et leurs contacts atteignent le sol ou le haut de l’estrade à 25 mm près. Les deux battants sont visibles depuis le vestibule. [Axe](passages/tour_nef.png) et [sol](passages/tour_incrustation.png) ont été revus à hauteur d’œil. |
+| Dernier seuil | Le reflet central effaçait le relief du bois. Les appuis des volées extérieures étaient peu lisibles depuis la prairie. | Les [lumières latérales](passages/tour_sortie.png) laissent les poignées visibles. Les [piles et les arcs](passages/urbus_arches.png) reprennent la pente. La sortie et les quatre volées se franchissent à pied. |
+| Urbus | Certaines maisons laissaient un jour sous les fondations. La pente enfouissait en partie la porte de l’auberge. La rangée ouest du marché présentait son dos aux visiteurs. | À la fabrication, contrôle des quatre angles et des deux perrons des 121 maisons et deux boutiques. Inspection du [marché](passages/urbus_marche.png), du [temple](passages/urbus_temple.png), des [tables de l’auberge](passages/urbus_soir_terrasse.png) et de la pâtisserie. |
+| Vallée | Les arbres perdaient leur port de loin. Les plantes suspendues gardaient leur maillage de proximité à grande distance. | Les silhouettes reprennent la charpente des cinq variantes. Vérification du relais des arbres et lianes et de leur plein détail à l’horizon dans les réglages de Max. |
+
+### Vérifications sur la distribution
+
+Le [contrôle de marche](../../jeu/rendu/visite_ascension.gd) a parcouru **18 990,24 m** sur l’axe aller-retour du pied de la tour à l’arche. Montée de 8 098,28 m, vallée aller-retour de 2 792,02 m et descente de 8 099,93 m. La capsule n’a subi aucun choc, aucune perte d’appui et aucun rattrapage de position. Les plus grands pas verticaux mesurés sont respectivement de 54,8 mm, 41,0 mm et 39,6 mm. Les **147 contrôles de parcours** et les **41 contrôles de raccord, d’appui et de portée** sont conformes. Les branches ont fait l’objet de 34 218 sondages. La marche continue concerne l’axe. Les reprises de halte et le retour à Horunka ont été essayés.
+
+Les deux albums de contrôle ont donné 54 et 53 résultats conformes sur le rendu Windows. La revue des images comprend les cadrages des [références disponibles](passages.md#niveau-20-et-colimaçon), les neuf repères de la vallée, les changements d’échelle du plan et les vues du marché en fin de journée. Les aperçus publiés viennent du rendu du jeu. Les comparaisons avec les planches restent limitées aux vues effectivement disponibles pour chaque lieu.
+
+### Comparaison courte sur la GTX 1070
+
+Deux exécutables Windows x64, Godot 4.8, Forward+ Vulkan, profil Équilibré à 100 % en 1 920 × 1 080, synchronisation verticale désactivée. Même commande `--controle --ascension --cadence --mesure=2`, 22 images de préparation puis 144 images au plus ou environ 5,24 m. L’essai utilise le dossier jouable 0.6.0 et l’installation isolée du ZIP 0.6.1. Les temps proviennent d’un passage par version. Une durée plus basse correspond à une image calculée plus vite.
+
+| Section | Médiane 0.6.0 en ms | Médiane 0.6.1 en ms | 95ᵉ centile 0.6.0 en ms | 95ᵉ centile 0.6.1 en ms | Images 0.6.0 / 0.6.1 |
+|---|---:|---:|---:|---:|---:|
+| Jardin du niveau 4 | 14,69 | 14,87 | 15,84 | 16,05 | 123 / 121 |
+| Nef du niveau 20 | 11,61 | 12,02 | 12,60 | 12,91 | 144 / 144 |
+| Falaise | 14,02 | 14,92 | 15,05 | 15,86 | 130 / 122 |
+| Marché | 17,41 | 16,81 | 18,39 | 17,75 | 104 / 107 |
+| Place de l’arche | 16,60 | 16,05 | 17,58 | 17,27 | 109 / 113 |
+
+Le marché et la place sont un peu plus rapides sur ces sections. À la falaise, l’habillage des soutènements et des corniches s’accompagne d’environ 0,89 ms de plus en médiane. Le compteur moyen de primitives descend de 6,58 à 5,08 millions au marché. Ces mesures brèves excluent les chargements. Elles ne suffisent pas à prédire la cadence sur tout le trajet. Le lancement depuis le projet reste séparé des exécutables. L’appréciation sur matériel Ultra, le débit réel en Max et les essais en casque restent ouverts.
+
+### Archives Windows
+
+L’[outil de livraison](../../outils/horunka/livrer.py) a vérifié les deux archives. Les 14 fichiers installés dans le dossier d’essai ont les mêmes empreintes SHA-256 que ceux du dossier jouable. Cette installation a passé 194 contrôles courts et huit contrôles de cadence. La désinstallation d’essai s’est achevée sans redémarrage. Le mode silencieux exclut les dialogues, la création de raccourcis et l’ouverture automatique du jeu. Les exécutables sont diffusés sans signature de code.
+
+| Fichier de la [publication](https://github.com/goldaj/aincrad/releases/tag/v0.6.1) | Octets | SHA-256 |
+|---|---:|---|
+| [Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip.sha256) | 748 768 658 | `74b9991581ed584aff7f479b563f1ba63bfcf06d1b38bc58a95edd8da825c564` |
+| [Aincrad-Portable.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip.sha256) | 742 873 920 | `0e96e7036b263da74d1a187460352512c526ca204b01c6d022a9e736e67fd5a1` |
+
 ## Version Windows 0.6.0
 
 **[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.0/Aincrad-Portable.zip) · [De la tour à Urbus en images](passages.md#de-la-tour-à-urbus) · [Reconstruction](passages.md#chargement-et-fabrication-de-la-liaison)

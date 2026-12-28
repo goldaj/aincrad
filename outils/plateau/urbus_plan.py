@@ -4,15 +4,25 @@ from pathlib import Path
 import csv
 import gzip
 import json
-from math import hypot, radians
+from math import cos, sin, hypot, radians
 
 import numpy as np
 
 DOSSIER = Path(__file__).resolve().parents[2] / "docs/cartes/002-v1/donnees"
 CENTRE = (-1000, 0, -3950)
 # L'échantillonnage suit le sol des lacets et les deux nez du grand escalier.
-EST = np.array(sorted(set(range(-1400, 2201, 25)) | set(range(-250, 1101, 5)) | {-83 + 1000, 933}))
-SUD = np.array(sorted(set(range(-750, 1501, 25)) | set(range(-470, 301, 5)) | {31, 43, -379, -403}))
+EST = np.array(
+    sorted(
+        set(range(-1400, 2201, 25))
+        | set(range(-250, 1101, 5))
+        | {*range(-63, -51, 2), *range(63, 102, 2), *range(107, 121, 2), -83 + 1000, 933}
+    )
+)
+SUD = np.array(
+    sorted(
+        set(range(-750, 1501, 25)) | set(range(-470, 301, 5)) | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
+    )
+)
 
 
 def lire(f):
@@ -96,6 +106,20 @@ class Quartier:
         h += (chemin - h) * rampe((18.0 - d) / 12.0)
         r = np.hypot(x, z)
         h += (np.clip((43 - z) / 4.0, 0.0, 3.0) - h) * rampe((175.0 - r) / 21.0)
+        # Le long de la pente, les deux portes de l'auberge se rejoignent à la
+        # cote du plancher. Limiter le replat aux abords directs des perrons.
+        _, ax, az, _, profondeur, _ = next(t for t in self.ouvrages if t[0] == "auberge")
+        replat = rampe((5.5 - abs(x - ax)) / 3.3) * rampe((profondeur * 0.5 + 6.6 - abs(z - az)) / 4.6)
+        h += (np.clip((43 - az) / 4.0, 0.0, 3.0) - h) * replat
+        # Les seuils des quatre maisons implantées en biais coupent à leur
+        # tour la pente. Conserver le profil de la rue au-delà de l'entrée.
+        for nom, ax, az, _, profondeur, a in self.ouvrages:
+            if nom != "urbus-maison" or not 31.0 < az < 43.0 or abs(cos(a)) < 0.2:
+                continue
+            u = (x - ax) * cos(a) + (z - az) * sin(a)
+            v = (z - az) * cos(a) - (x - ax) * sin(a)
+            appui = rampe((4.15 - abs(u)) / 2.95) * rampe((3.75 - abs(abs(v) - profondeur * 0.552)) / 2.55)
+            h += (np.clip((43 - az) / 4.0, 0.0, 3.0) - h) * appui
         # Le chemin et la rue partagent exactement le seuil sud.
         h *= 1 - rampe((24.0 - abs(x)) / 10.0) * rampe((41.0 - abs(z - 150)) / 17.0)
         self.h = h

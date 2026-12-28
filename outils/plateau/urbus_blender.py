@@ -8,7 +8,7 @@ import json
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ensembles_blender import preparer, livrer, ROOT, anneau, radial, limbe
+from ensembles_blender import preparer, livrer, ROOT, anneau, radial
 from maillage import (
     Lot,
     V,
@@ -40,6 +40,10 @@ from maillage import (
 )
 from urbus_plan import Quartier, CENTRE, EST, SUD, DOSSIER, local
 import urbus_artisans as artisans
+import urbus_flore as flore
+import urbus_parvis as parvis
+import urbus_rues as rues
+import urbus_falaise as falaise
 
 
 def v(x, y, z):
@@ -73,6 +77,7 @@ class Urbus:
         self.carte = Quartier()
         self.plan = self.carte.plan()
         self.plan["motifs"] = defaultdict(list)
+        self.plan["masques"] = []
         self.r = Random(45803)
         self.lots = {}
         self.modeles = {}
@@ -94,6 +99,10 @@ class Urbus:
 
     def corps(self, p, taille, angle=0):
         self.appuis.bloc(p, taille, "cccccc", PLEIN, rotation(angle))
+
+    def masque(self, p, taille, a=0.0):
+        """Un volume conservateur, rentré dans les murs pleins uniquement."""
+        self.plan["masques"].append([round(float(t), 5) for t in (*p, a, *taille)])
 
     def sol(self, x, z, h=0.0):
         return v(x, self.carte.mesure(x, z) + h, z)
@@ -289,6 +298,7 @@ class Urbus:
             t = p + Z * j * 8 - Y * j * 8 + (X * 16 if s < 0 else X * 0)
             q = t - u * 2.18 - (Z * 4 if j else Z * 0.31)
             d = 12.52 if j else 5.16
+            falaise.piles(self, o, t, q, j)
             o.bloc(q - Y * 0.41, (4.36, 0.82, d), "ae9580", BLOC)
             self.corps(q - Y * 0.44, (4.36, 0.88, d))
             self.garde(o, q - u * 2.08 - Z * (d * 0.5 - 0.12), q - u * 2.08 + Z * (d * 0.5 - 0.12))
@@ -377,6 +387,7 @@ class Urbus:
                 if k == 6:
                     o.bloc(q + Y * 1.075, (4.11, 0.07, 7.77), "eac894", GRÈS, (u, Y, n))
             self.corps(p + Y * 18, (5.57, 44, 7.78), a)
+            self.masque(p + Y * 18.933, (3.18, 41.08, 7.728), a)
         for i in range(4):
             a = i * pi / 2
             n = radial(a)
@@ -385,8 +396,22 @@ class Urbus:
             # Les portes sont des ouvertures dans la table, sans portail rapporté.
             o.bloc(p + Y * 23.37, (8.11, 27.05 - (0 if i == 1 else 3), 4.09), "bc805c", ROC, (u, Y, n))
             o.bloc(p + Y * (38.36 if i == 1 else 35.36), (8.0, 3.28, 4.0), "c79470", ROC, (u, Y, n))
-            o.bloc(p + Y * 9.54, (9.1, 2.9, 5.19), "cb9367", ROC, (u, Y, n))
-            self.corps(p + Y * 22.87, (8.07, 29.52, 4.9), a - pi / 2)
+            # Le cintre est libre jusqu'à 8,77 m. Aucune dalle horizontale
+            # ne doit couper les claveaux vus depuis la rue.
+            o.bloc(p + Y * 10.161, (9.1, 2.194, 5.19), "cb9367", ROC, (u, Y, n))
+            self.corps(p + Y * 23.27, (8.07, 28.94, 4.9), a - pi / 2)
+            for s in (-1, 1):
+                for k in range(5):
+                    a0 = pi * (k + 0.5) / 12
+                    x0 = 3.73 * cos(a0)
+                    h = 5.45 + 3.68 * sin(a0)
+                    o.bloc(
+                        p + u * s * (x0 + 4.41) * 0.5 + Y * (h + 9.59) * 0.5,
+                        (4.41 - x0, 9.59 - h, 5.08),
+                        "bc805c",
+                        ROC,
+                        (u, Y, n),
+                    )
             arc(o, p + Y * 5.45, u, 3.32, 0.93, 6.15, "e1bd88", n=23)
             for s in (-1, 1):
                 q = p + s * u * 3.79
@@ -394,7 +419,7 @@ class Urbus:
                 for h in (0.28, 0.77, 4.56, 5.28):
                     o.bloc(q + Y * h, (1.32, 0.311, 6.58), "f3ce96", GRÈS, (u, Y, n))
                 for side in (-1, 1):
-                    self.poser("Fanal", q + side * n * 3.59 + u * s * 0.12, a)
+                    self.poser("Fanal", q + side * n * 4.938 + u * s * 0.12, a)
         p = Y * 40
         o.fut(p - Y, p, 5, 5, "cfbba7", BLOC, 48)
         self.appuis.fut(p - Y, p, 5, 5, "ffffff", n=40)
@@ -428,6 +453,7 @@ class Urbus:
             q = p + u * 6.28
             o.bloc(q, (0.37, 0.066, 0.32 if i % 3 == 0 else 0.094), "efc66c", LAITON, (u, Y, n))
         arc(o, p + Y * 3.4, X, 2.5, 1.03, 1.65, "e2d6bd", n=19)
+        parvis.arche(o, p)
         for s in (-1, 1):
             t = p + 3.015 * X * s
             self.corps(t + Y * 1.71, (1.04, 3.42, 1.66))
@@ -499,7 +525,7 @@ class Urbus:
     def eclairage(self):
         o = self.modele("Fanal")
         o.fut(-Y * 0.24, Y * 0.435, 0.341, 0.249, "c59d6f", GRÈS, 8)
-        o.fut(Y * 0.422, Y * 2.49, 0.082, 0.054, "65594d", FER, 8)
+        o.fut(Y * 0.422, Y * 2.634, 0.082, 0.054, "65594d", FER, 8)
         for h in (0.41, 0.62, 2.28, 2.52, 3.21):
             o.fut(
                 Y * h,
@@ -531,7 +557,8 @@ class Urbus:
         h = 6.15 + 0.21 * (i % 4)
         toit = 2.64 + 0.32 * (i % 3)
         w, d = 10.0, 8.0
-        o.bloc(v(0, 0.29, 0), (w + 0.08, 1.97, d + 0.08), "b29773", BLOC)
+        # Sur le versant sud, une même façade traverse jusqu'à trois mètres de dénivelé.
+        o.bloc(v(0, -0.91, 0), (w + 0.08, 4.37, d + 0.08), "b29773", BLOC)
         o.bloc(v(0, h * 0.5 + 0.56, 0), (w, h - 1.11, d), col, CHAUX)
         for t in (1.23, 3.36, h - 0.14):
             o.bloc(v(0, t, 0), (w + 0.16, 0.17, d + 0.19), ton, BOIS)
@@ -571,7 +598,7 @@ class Urbus:
                         cadre(x, 1.14, 0.186, 1.26, 2.27, 0.082, laque)
                         for a in range(-2, 3):
                             cadre(x + a * 0.246, 1.154, 0.236, 0.018, 2.29, 0.033, ton)
-                        cadre(x, 0.117, 0.279, 1.92, 0.23, 0.74, "b6a384", GRÈS)
+                        cadre(x, -0.924, 0.279, 1.92, 2.312, 0.74, "b6a384", GRÈS)
                         o.boule(
                             u * (x + 0.381) + Y * 1.07 + n * (l + 0.31), (0.088, 0.09, 0.092), "dbab5b", LAITON
                         )
@@ -608,9 +635,6 @@ class Urbus:
                     c = laque if a % 2 else "f9dfa1"
                     o.poutre(p, b, 0.083, c, ÉTOFFE, 0.437)
                     cadre(a * 0.424, 2.41, 1.082, 0.432, 0.228, 0.076, c, ÉTOFFE)
-            if boutique and j == 0:
-                cadre(2.08, 2.19, 1.33, 0.16, 1.41, 0.84, ton)
-                o.boule(u * 2.186 + n * 5.36 + Y * 2.28, (0.131, 0.449, 0.401), "dcb766", LAITON, 10, 5)
 
         artisans.pignon(o, i, h, toit, ton, tuile, col, laque, boutique)
         if boutique and i == 1:
@@ -635,6 +659,7 @@ class Urbus:
                     o.courbe(
                         [q, q + Y * 0.096 + Z * 0.047, q + Y * 0.183 + Z * 0.015], 0.019, "f5e1ba", ÉMAIL, n=4
                     )
+        rues.ferrures(o, i)
         # Les feuilles des jardinières restent solidaires de la façade. La
         # variante par défaut du matériau les dépose au sol du premier plateau.
         o.uv2 = [(t, -12.0 if t == LIMBE else y) for t, y in o.uv2]
@@ -642,6 +667,7 @@ class Urbus:
     def marche(self):
         for i, col in enumerate(("b44932", "407e79", "cc8f3d")):
             o = self.modele("Marche" + str(i))
+            rues.auvent(o, i, col)
             for x in (-3.46, 3.46):
                 for z in (-1.53, 1.53):
                     o.bloc(v(x, 1.32, z), (0.164, 2.91, 0.163), "95673a", BOIS)
@@ -690,7 +716,7 @@ class Urbus:
                             TERRE,
                         )
             for s in (-1, 1):
-                for h in (0.18, 1.06, 2.47):
+                for h in (0.18, 1.06, 2.47) if s == 1 else (2.47,):
                     o.bloc(v(0, h, s * -1.611), (7.13, 0.11, 0.098), "7c513e", BOIS)
                 for j in range(4):
                     o.fut(
@@ -707,6 +733,7 @@ class Urbus:
         o = self.lot("Sanctuaire", "Place")
         o.bloc(p + Y * 5.6, (19, 11.38, 14), "f2d5a5", CHAUX)
         self.corps(p + Y * 5.65, (19, 11.44, 14))
+        self.masque(p + Y * 5.61, (18.57, 10.994, 13.701))
         for h in (0.62, 4.99, 10.99):
             o.bloc(p + Y * h, (19.71, 0.56, 14.61), "c69d6a", GRÈS)
         for s in (-1, 1):
@@ -725,26 +752,16 @@ class Urbus:
             o.fut(q + Y * 15.42, q + Y * 19.8, 2.09, 0.076, "397175", ÉMAIL, 10)
             for h in (1.11, 4.86, 11.21, 15.37):
                 o.fut(q + Y * h, q + Y * (h + 0.39), 1.81, 1.88, "deb465", GRÈS, 10)
-            for j in range(5):
-                t = p + Z * s * 7.061 + X * (j - 2) * 3.38
-                o.bloc(t + Y * 5.22, (1.91, 7.27, 0.18), "416070", VITRE)
-                for a in (-1, 1):
-                    o.bloc(t + Y * 4.79 + X * 1.24 * a, (0.257, 8.85, 0.414), "c69b58", GRÈS)
+            for j in range(1, 5):
+                t = p + Z * s * 7.133 + X * (j - 2) * 3.38
                 arc(o, t + Y * 8.89, X, 0.943, 0.253, 0.57, "d9b06d", n=9)
-                o.bloc(t + Y * 5.46, (0.12, 7.67, 0.342), "b68044", LAITON)
         q = p - X * 9.71
         o.bloc(q + Y * 2.666, (0.58, 5.6, 4.28), "724738", BOIS)
         arc(o, q + Y * 4.517, Z, 2.147, 0.62, 1.28, "f8dc9c")
         for s in (-1, 1):
             t = q + Z * 2.41 * s
             o.fut(t, t + Y * 4.69, 0.418, 0.319, "deb076", GRÈS, 12)
-        a = q + Y * 9.219
-        for radius in (1.6, 1.88):
-            anneau(o, a, Z, Y, radius, 0.126, "ccac61", LAITON, 36)
-        for j in range(12):
-            u = Z * sin(j * pi / 6) + Y * cos(j * pi / 6)
-            o.boule(a + u * 0.88, (0.11, 0.432, 0.421), "65b1ba" if j % 2 else "f6c683", ÉMAIL, 9, 5)
-            o.poutre(a, a + u * 1.711, 0.11, "ce9d56", LAITON)
+        parvis.sanctuaire(self, o, p)
 
     def quartiers(self):
         for i in range(8):
@@ -762,7 +779,14 @@ class Urbus:
             elif type_ == "temple":
                 self.temple(p)
             elif type_ == "auvent":
-                self.poser("Marche" + str(i % 3), p, a)
+                # Les deux rangées présentent leur comptoir à l'allée centrale.
+                if x < 0:
+                    a += pi
+                self.poser("Marche" + str((i + int(x > 0)) % 3), p, a)
+                u, _, n = rotation(a)
+                for s in (-1, 1):
+                    q = p + u * s * 2.153 + n * 0.965 + Y * 2.148
+                    self.plan["lumieres"].append([*q, "ffdfb2", 3.9, 1.917, 0.0])
                 self.corps(p + Y, (7.12, 2.17, 3.24), a)
             else:
                 sy = self.r.uniform(0.961, 1.112)
@@ -779,65 +803,19 @@ class Urbus:
                 if n.dot(p) > 0:
                     a += pi
                 self.poser(nom, p, a, (w / 10.0, sy, d / 8.0))
-                self.corps(p + Y * 3.0, (w + 0.18, 7.4 * sy, d + 0.16), a)
-
-    def arbre(self, i):
-        r = self.r
-        o = self.modele("Bosquet" + str(i))
-        silhouette = self.modele("Cime" + str(i))
-        vert = ["648139", "8fa13e", "447659", "ab823b", "537144"][i]
-        bois = ["665039", "88654b", "b39e7a", "795138", "604438"][i]
-        h = [5.1, 4.7, 6.43, 4.6, 6.28][i]
-        pente = 0.32 * sin(i * 1.52 + 0.42)
-        tronc = [v(pente * sin(k * 1.26), k * h * 0.213, pente * sin(k * 0.57)) for k in range(6)]
-        tronc[0].y = -0.78
-        o.courbe(tronc, [0.457, 0.271, 0.237, 0.18, 0.124, 0.046], bois, TRONC, n=9, lisser=True)
-        silhouette.fut(-Y * 0.7, Y * h, 0.362, 0.151, bois, TRONC, 6)
-        for k in range(5):
-            n = radial(k * 1.256 + i)
-            o.fut(tronc[1] * 0.62, n * 0.85 - Y * 0.236, 0.205, 0.061, bois, TRONC, 6)
-        for k in range(9):
-            u, _, n = rotation(k * 2.39 + i)
-            sommet = k / 8
-            largeur = (1.0 - sommet * 0.881) * (1.96 if i != 2 else 1.22)
-            q = Y * (h * (0.776 + 0.474 * sommet)) + u * largeur
-            b = tronc[2 + k // 4]
-            t = b.lerp(q, 0.58) - Y * r.uniform(0.13, 0.5)
-            o.courbe([b, t, q], [0.143, 0.093, 0.027], bois, TRONC, n=6)
-            f = r.uniform(0.81, 1.26)
-            col = melange(vert, 0.63 + sommet * 0.58 + r.random() * 0.24)
-            for m in (o, silhouette):
-                m.boule(
-                    q, (1.39 * f, 1.16 * f, 1.224 * f), col, LIMBE, 7 if m == o else 5, 4 if m == o else 3, 0.22
-                )
-            # Dentelure des branches basses et bouquets orientés en volume.
-            for j in range(14):
-                a = r.random() * tau
-                g = radial(a)
-                w = q + g * f * r.uniform(0.83, 1.25) + Y * r.uniform(-0.74, 0.81)
-                ton = melange(col, r.uniform(0.812, 1.39))
-                o.boule(w, (0.492, 0.356, 0.428), ton, LIMBE, n=7, etages=4, nuance=0.247)
-                for k2 in range(5):
-                    a2 = a + 2.2 * k2
-                    e, _, d = rotation(a2)
-                    b = w + g * 0.291 + Y * (0.212 * sin(k2 * 1.87))
-                    c = b + e * 0.497 + Y * r.uniform(-0.374, 0.271)
-                    milieu = (b + c) * 0.5
-                    lm = milieu + Y * 0.037
-                    o.face([b, milieu - d * 0.117, lm], melange(ton, 1.04), LIMBE)
-                    o.face([milieu - d * 0.117, c, lm], melange(ton, 1.19), LIMBE)
-                    o.face([lm, c, milieu + d * 0.117, b], melange(ton, 0.89), LIMBE)
-                    if i in (0, 2, 4) and j % 2 == 0:
-                        p = c - e * 0.132
-                        limbe(
-                            o,
-                            [p, p + d * 0.159 - Y * 0.032, p + d * 0.212 - Y * 0.224, p - Y * 0.099],
-                            melange(ton, 1.185),
-                            souffle=0.0,
-                        )
-                    else:
-                        o.face([b, milieu + Y * 0.111, c, milieu - Y * 0.128], melange(ton, 0.91), LIMBE)
-        return o
+                self.masque(p + Y * (2.51 * sy), (w * 0.972, 6.641 * sy, d * 0.961), a)
+                # Contrôler les deux perrons et l'appui des quatre angles sur
+                # les mêmes triangles que les contacts du visiteur.
+                u, _, n = rotation(a)
+                for s in (-1, 1):
+                    seuil = p + n * s * d * 0.528
+                    ecart = abs(self.carte.mesure(seuil.x, seuil.z) - p.y)
+                    assert ecart < 0.093, (nom, seuil, ecart)
+                    for k in (-1, 1):
+                        angle = p + n * s * d * 0.505 + u * k * w * 0.504
+                        prise = self.carte.mesure(angle.x, angle.z) - p.y + 3.095 * sy
+                        assert prise > 0.051, (nom, angle, prise)
+                self.corps(p + Y * (3.0 - 1.2 * sy), (w + 0.18, 9.8 * sy, d + 0.16), a)
 
     def prairie(self):
         import csv
@@ -845,7 +823,7 @@ class Urbus:
 
         r = self.r
         for i in range(5):
-            self.arbre(i)
+            flore.arbre(self, i)
         # Plusieurs strates au bord de la piste. Chaque touffe est un petit massif.
         for i in range(7):
             o = self.modele("Herbes" + str(i))
@@ -860,21 +838,11 @@ class Urbus:
                 a = p.lerp(b, 0.453) + Y * 0.056
                 o.face([p + n * l, p - n * l, a - n * l * 0.72, a + n * l * 0.72], ton, LIMBE)
                 o.face([a + n * l * 0.72, a - n * l * 0.72, b], melange(ton, 1.26), LIMBE)
-                if i < 4 and j % 5 == 0:
-                    c = b + Y * 0.228
-                    o.poutre(b - Y * 0.108, c, 0.015, "73913a", PLEIN)
-                    for k in range(5):
-                        a1 = radial(k * tau / 5 + j * 1.723)
-                        f = c + a1 * 0.081
-                        l1 = a1.cross(Y) * 0.05
-                        o.face(
-                            [c, f + l1, f + a1 * 0.062 + Y * 0.041, f - l1],
-                            ["fce49c", "ef9663", "eadff6", "8eaeef"][i],
-                            PETALE,
-                        )
-                    o.boule(c + Y * 0.018, (0.036, 0.039, 0.037), "fcbc42", PETALE, 5, 3)
+                if i < 4 and j % 5 == 0 or i in (4, 5) and j % 9 == 0:
+                    flore.fleurs(o, i, p, u, n, j)
         for i in range(3):
             o = self.modele("Gres" + str(i))
+            flore.garenne(o, i)
             o.boule(-Y * 0.11, (0.81, 0.438, 0.741), ["a48362", "b8885e", "998367"][i], ROC, 7, 4, 0.196)
             for j in range(7):
                 a = j * 0.891
@@ -1011,7 +979,7 @@ class Urbus:
                     "76503b" if i % 3 else "673c28",
                     BOIS,
                 )
-            for h in (0.33, 1.671, 3.579, 5.059):
+            for h in (0.33, 1.671, 3.579, 4.472):
                 o.bloc(t - X * 0.161 + Y * h, (0.11, 0.19, 2.079), "624536", FER)
                 for k in range(6):
                     o.boule(
@@ -1027,7 +995,9 @@ class Urbus:
             t = p - X * 0.293 + Z * 0.348 * s + Y * 1.641
             anneau(o, t, Z, Y, 0.212, 0.04, "e4bd7a", LAITON, 18)
             o.boule(t + Y * 0.215, (0.156, 0.116, 0.122), "d3a454", LAITON)
-            self.poser("Parterre", p - X * 1.663 + Z * s * 4.186, 0, 0.786)
+            t = p - X * 1.663 + Z * s * 4.186
+            self.poser("Parterre", t, 0, 0.786)
+            self.appuis.fut(t - Y * 0.157, t + Y * 0.538, 1.281, 1.236, "ffffff", n=12)
         # Les colonnes de la rue principale portent des enseignes, simples et mobiles.
         for j in range(8):
             s = 1 if j % 2 else -1
@@ -1071,7 +1041,12 @@ class Urbus:
                     o.boule(t, (3.94, 0.894, 3.39), "84953f", MOUSSE, 7, 4)
                     for k in range(4):
                         p = t + u * s * (2.22 + r.random()) + n * (k - 2)
-                        self.poser("Retombee", p, a if s == 1 else a + pi, (1.0, r.uniform(0.413, 1.584), 1.0))
+                        self.poser(
+                            "Retombee" + str((i // 2 + k) % 3),
+                            p,
+                            a if s == 1 else a + pi,
+                            (1.0, r.uniform(0.413, 1.584), 1.0),
+                        )
         # La végétation épouse des veines de la paroi, avec des interruptions.
         for i in range(78):
             x = 925 + r.uniform(-98, 98)
@@ -1087,35 +1062,13 @@ class Urbus:
                 o.boule(q + Y * 0.56, (4.59, 0.48, 2.299), "7d8637", MOUSSE, 7, 4)
                 for j in range(4):
                     self.poser(
-                        "Retombee",
+                        "Retombee" + str((i + j) % 3),
                         q + Z * 2.183 + X * (j - 2) * 1.293 + Y * 0.641,
                         pi / 2,
                         (1.0, r.uniform(0.75, 1.841), 1.0),
                     )
-        o = self.modele("Retombee")
-        for i in range(7):
-            a = r.uniform(-0.2, 0.2)
-            u = radial(a)
-            b = Z * (i - 3) * 0.253
-            n = r.randint(4, 17)
-            pts = [
-                b + u * (0.235 * sin(0.31 * x) + 0.154) - Y * 0.271 * x + Z * 0.121 * sin(i + x * 0.64)
-                for x in range(n)
-            ]
-            o.courbe(pts, 0.026, "61552c", TRONC, 4)
-            for j, t in enumerate(pts):
-                k = 1.0 - 0.55 * j / n
-                o.boule(
-                    t,
-                    (0.314 * k, 0.331 * k, 0.302 * k),
-                    r.choice(["708335", "5c722e", "909934"]),
-                    LIMBE,
-                    5,
-                    3,
-                    0.271,
-                )
-                if i % 2 and j % 5 == 1:
-                    o.boule(t + u * 0.248 - Y * 0.23, (0.087, 0.174, 0.101), "f1ba73", PETALE, 5, 3)
+        for i in range(3):
+            flore.rideau(self, i)
 
     def generer(self):
         mat = preparer()
@@ -1129,8 +1082,13 @@ class Urbus:
         self.parure()
         self.erosion()
         artisans.parement(self)
+        falaise.gorge(self)
+        falaise.corniche(self)
         artisans.mobilier(self)
-        assert set(self.plan["motifs"]) <= set(self.modeles)
+        rues.prevoir(self)
+        rues.installer(self)
+        absents = set(self.plan["motifs"]) - set(self.modeles)
+        assert not absents, absents
         lots = {
             "vallee": [o.finir(mat) for o in self.lots.values() if o.faces],
             "quartiers": [o.finir(mat) for o in self.modeles.values()],

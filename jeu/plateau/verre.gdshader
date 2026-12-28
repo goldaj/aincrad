@@ -15,12 +15,14 @@ vec2 germe(vec2 id) {
 }
 
 void fragment() {
-	vec2 uv=vec2(monde.z+4501.,abs(axe.y)>.6 ? monde.x-2751. : monde.y);
 	bool voute=abs(axe.y)>.6;
-	vec2 p=uv*(voute ? vec2(.44,.326) : vec2(.51,.37));
-	float verre=texture(bruit,uv*.219).r;
-	p+=.189*sin(p.yx*2.37)+.264*vec2(verre,texture(bruit,uv*.083).r);
-	p.y+=.46*sin(p.x*1.16);
+	vec2 uv=vec2(monde.z+4501.,voute ? monde.x-2751. : monde.y-87.4);
+	// Les lignes de plomb restent lisibles dans les travées lointaines.
+	// La teinte traverse plusieurs pièces successives comme une coulée de verre.
+	vec2 p=uv*(voute ? vec2(.391,.292) : vec2(.433,.363));
+	float veine=textureLod(bruit,uv*.084,4.).r;
+	vec2 torsion=vec2(sin(p.y*1.52+p.x*.47),cos(p.x*1.47+.441*p.y));
+	p+=.245*torsion+.174*vec2(veine,textureLod(bruit,uv*.124+.17,4.2).r);
 	vec2 c=floor(p);
 	vec2 f=fract(p);
 	float proche=8.;
@@ -36,21 +38,24 @@ void fragment() {
 		}
 	}
 	float fil=sqrt(second)-sqrt(proche);
-	float largeur=max(fwidth(fil)*.45,.012);
-	float plomb=smoothstep(.047-largeur,.069+largeur,fil);
+	float largeur=clamp(fwidth(fil)*.45,.009,.083);
+	float verre=smoothstep(.047-largeur,.068+largeur,fil);
 	vec2 choix=germe(id+23.);
-	vec3 ton=mix(vec3(.083,.12,.43),vec3(.113,.443,.667),choix.x);
-	ton=mix(ton,vec3(.341,.153,.553),smoothstep(.41,.78,choix.y));
-	ton=mix(ton,vec3(.742,.332,.275),smoothstep(.742,.849,choix.y)*.71);
-	float lueur=texture(bruit,uv*.065+TIME*.002).r;
-	float feu=sin(uv.x*1.01+sin(uv.y*.63+verre*.68)*3.3)*.5+.5;
-	vec3 nacre=mix(vec3(.24,.56,.58),vec3(.69,.31,.51),feu);
-	ton=mix(ton,nacre,.353);
-	ton*=.467+.94*verre+.084*sin(p.x*7.+lueur*8.);
-	ton+=vec3(.46,.398,.232)*pow(max(0.,2.2*verre-.558),2.)*(.23+.6*feu);
-	float bord=smoothstep(.085,.295,fil);
-	vec3 couleur=mix(vec3(.018,.021,.047),ton*(.68+.54*bord),plomb);
-	ALBEDO=couleur*.184;
-	float eclat=voute ? 1.48 : .475+.27*smoothstep(.04,1.,UV.y);
-	EMISSION=couleur*(.373+.913*lueur)*eclat;
+	vec2 ruban=uv+torsion*1.21+vec2(.7,1.142)*veine;
+	float trace=.5+.5*sin(ruban.y*1.042+sin(ruban.x*.573)*2.3+choix.x*2.7);
+	float nuage=.5+.5*cos(ruban.x*.67+ruban.y*.582+choix.y*2.18);
+	float lueur=textureLod(bruit,ruban*.076,3.8).r;
+	vec3 froid=mix(vec3(.107,.145,.617),vec3(.113,.748,.841),nuage);
+	vec3 rose=mix(vec3(.812,.137,.472),vec3(1.,.724,.255),nuage);
+	vec3 teinte=mix(froid,rose,smoothstep(.19,.872,trace));
+	teinte=mix(teinte,vec3(.693,.881,.382),.481*smoothstep(.46,.812,choix.y*nuage));
+	float reflet=textureLod(bruit,vec2(ruban.x*.104,ruban.y*.22),2.6).r;
+	teinte=mix(teinte,vec3(.94,.892,.794),.046+.573*smoothstep(.316,.831,reflet*.747+lueur*.433));
+	float relief=.613+.45*smoothstep(.064,.217,fil);
+	float eclat=voute ? 3.18 : .269+.642*smoothstep(.13,1.,UV.y);
+	float irise=1.+.041*cos(uv.x*1.916+TIME*.29);
+	vec3 plomb=vec3(.015,.013,.039)+vec3(.023,.018,.023)*veine;
+	vec3 couleur=mix(plomb,teinte*(.71+.748*veine)*relief,verre);
+	ALBEDO=couleur*(voute ? .52 : .164);
+	EMISSION=couleur*eclat*irise;
 }

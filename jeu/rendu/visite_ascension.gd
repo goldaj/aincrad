@@ -1,5 +1,6 @@
 extends "res://rendu/visite_passages.gd"
 ## Contrôles sur la capsule du visiteur. Les vues en pose restent distinctes des marches.
+const Portees=preload("res://rendu/portees.gd")
 
 func verifier(c:Node) -> void:
 	controle=c
@@ -73,6 +74,63 @@ func _verifier_halte() -> void:
 	await _attendre(15)
 	_ok(passages.actif() and passages.niveau==etage and pose.distance_to(joueur.position)<.095 and absf(angle_difference(yaw,joueur.cap))<.003 and absf(tangage-joueur.tangage)<.003 and joueur.is_on_floor(),"reprise")
 
+func _assises_colonnes() -> void:
+	# La capsule parcourt l'axe central. Contrôler aussi les deux files
+	# latérales dans les maillages réellement chargés après l'import glTF.
+	for nom:String in ["Sanctuaire_tour20","Appuis_tour20"]:
+		var mesh:Mesh=passages.banques.tour20[nom]
+		var assises:=PackedFloat32Array()
+		assises.resize(20)
+		assises.fill(INF)
+		for surface in mesh.get_surface_count():
+			var points:PackedVector3Array=mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+			for q:Vector3 in points:
+				if absf(absf(q.x)-6.71)>1.02: continue
+				var i:=roundi((38.2-q.z)/9.94)
+				if i<0 or i>9 or absf(q.z-38.2+9.94*i)>1.02: continue
+				var k:=i+(10 if q.x>0. else 0)
+				assises[k]=minf(assises[k],q.y)
+		var valide:=true
+		for k in 20:
+			var sol:=1.8 if k%10==9 else 0.
+			if absf(assises[k]-sol)>.025: valide=false
+		if not valide: print(nom," pieds des colonnes ",assises)
+		_ok(valide,"assises_"+nom)
+
+func _portees_vallee() -> void:
+	# Sondage en lecture seule du profil. Vérifier les deux représentations
+	# dans la même image de physique, sans enregistrer le réglage temporaire.
+	var opt:Dictionary=jeu.profil.donnees.duplicate()
+	var v=passages.vallee
+	var origine:=Vector3(0.,4.7,14.)
+	var loin:=0
+	var proches:=0
+	var juste:=true
+	opt.horizon=1800
+	opt.detail=Portees.SELON_PROFIL
+	opt.qualite=2
+	v.regler(passages,opt)
+	v.suivre(origine)
+	for t:Array in v.couvert:
+		if not t[3]: continue
+		var distance:=origine.distance_to(origine.clamp(t[0],t[1]))
+		var seuil:float=v.detail if t[4]==v.Portee.ARBRE else v.lianes
+		if distance<seuil and not t[2].visible: juste=false
+		if distance>seuil+7. and t[2].visible: juste=false
+		if t[2].visible==t[3].visible: juste=false
+		if t[2].visible: proches+=1
+		else: loin+=1
+	_ok(juste and loin>0 and proches>0,"relais_des_plantations")
+	opt.horizon=Portees.SANS_LIMITE
+	opt.detail=Portees.JUSQU_AU_BOUT
+	opt.qualite=Portees.MAXIMUM
+	v.regler(passages,opt)
+	var plein:=true
+	for t:Array in v.couvert:
+		if not t[2].visible or (t[3] and t[3].visible): plein=false
+	_ok(plein,"portee_max")
+	passages.regler()
+
 func _raccords() -> void:
 	# Sondages distincts de la marche. Les branches vont jusqu'au bord
 	# des volées, dont l'axe est essayé séparément à la montée et au retour.
@@ -87,6 +145,7 @@ func _raccords() -> void:
 			_ok(false,"niveau")
 			return
 		var d:Dictionary=passages.plan
+		if n==20: _assises_colonnes()
 		var nb:=0
 		var ecarts:=0
 		var fin:Array=d.axe[-3]
@@ -118,6 +177,7 @@ func _raccords() -> void:
 		await _attendre(12)
 		_ok(passages.vallee!=null and _memoire_001(),"vallee")
 		if i==0:
+			_portees_vallee()
 			_regard(Vector3.LEFT,.126)
 			await _verifier_halte()
 		jeu._repere(201)
@@ -225,6 +285,14 @@ func _album_tour() -> void:
 			var p:=Vector3(a[0],0.,a[1])
 			var cible:=Vector3(b[0],0.,b[1])
 			await _angle("galerie_%02d"%n,p.lerp(cible,.24),cible,.054)
+		if n in [4,8,11,13,16,19]:
+			for nom:String in d.motifs:
+				if not nom.begins_with("Plafond"): continue
+				var t:Array=d.motifs[nom][0]
+				var axe:=Vector3(-sin(t[3]),0.,cos(t[3]))
+				var baie:=Vector3(t[0],t[1],t[2])
+				await _angle("voute_%02d"%n,baie-axe*3.921,baie,.289)
+				break
 		if n in [1,2,7,14,19]:
 			var c:Array=d.axe[-1]
 			var b:Array=d.axe[-5] if n>1 else d.axe[-3]
@@ -247,6 +315,8 @@ func _album_tour() -> void:
 		["battants",0.,0.,51.,0.,33.,.144],
 		["nef",0.,0.,37.,0.,-27.,.09],
 		["plafond",.63,0.,20.,5.,8.,.682],
+		["piliers",2.56,0.,22.84,7.36,9.7,.215],
+		["incrustation",2.07,0.,-3.52,-.65,-9.,-.63],
 		["axe",0.,0.,-6.,0.,-40.,-.215],
 		["trone",.21,0.,-32.,0.,-49.,.156],
 		["chaire",-2.24,1.8,-42.2,0.,-48.,.293],
@@ -371,6 +441,10 @@ const VUES_002=[
 	["taureau",917.,32,-401.53,915,-406,.253],
 	["lacets",935,24,-398,908,-365,-.32],
 	["falaise",910,0,-353,925,-403,.42],
+	["arches",925,0,-365.46,922,-391,.561],
+	["repos",914.92,16,-389.58,933,-383,.067],
+	["passage",1.3,0,158.73,0.,146.,.383],
+	["retour",0.,0,137.16,0.,147.,.326],
 	["champ",567.,3.,-102.,0.,0.,.079],
 	["lisiere",21.,1.,211.,0.,139.,.133],
 	["prairie",490,2.4,-73,427,-52,-.072],
@@ -381,6 +455,13 @@ const VUES_002=[
 	["degres",0,0,49,0,0,.129],
 	["arche",0,3,14,0,0,.112],
 	["temple",11,3,5,39,0,.276],
+	["vitrail",24.2,3,7.44,33.2,.3,.49],
+	["flanc",50.3,3,15.,39.,6.,.337],
+	["rose",-3.3,19.,14.,0.,1.,-.92],
+	["emaux",3.744,3,4.35,1.66,0.,.616],
+	["verger",-15.98,3,16.9,-22.,12.,.205],
+	["etal",-4.01,0,89.46,-8.01,88.64,-.083],
+	["herbes",1.24,0.,167.,5.,159.,-.164],
 	["passerelles",-9,3,-13,4,0,1.03],
 	["venelle",-55,3,-42,-62,-46,.074],
 	["patisserie",-52.,3,-46.,-58.,-46.,.116],
@@ -389,6 +470,10 @@ const VUES_002=[
 	["colonne",-.37,3,-119.6,-8.66,-129.,.156],
 	["quartier",-29.71,3,-6.,-38.,-20.,.189],
 	["auberge",65.,3,17.,70.,35.,.122],
+	["terrasse",67.7,2.,26.74,70.1,30.5,.126],
+	["fenetre",73.19,2.,27.56,67.1,30.4,.046],
+	["pomme",-5.49,0.,89.51,-8.,88.36,-.188],
+	["gateau",-56.23,3.,-46.91,-57.45,-46.68,-.316],
 	["arcades",0.,3.,-17.41,4.,19.,.157],
 	["toits",-11.53,40,-32,-53,-141,-.38],
 ]
@@ -401,7 +486,7 @@ func _album_urbus() -> void:
 		joueur.placer(q,atan2(pose[1]-pose[4],pose[3]-pose[5]),pose[6],true)
 		await _attendre(9)
 		await controle._photo("urbus_"+pose[0])
-		if pose[0] in ["auberge","degres","arche","champ"]:
+		if pose[0] in ["auberge","degres","arche","champ","pomme","terrasse"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("urbus_soir_"+pose[0])

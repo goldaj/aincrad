@@ -5,6 +5,7 @@ uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
 uniform int lieu=0;
 uniform float soir=0.;
 uniform bool ouverture=false;
+uniform bool salle_du_trone=false;
 varying vec3 monde;
 varying flat float couche;
 
@@ -181,6 +182,7 @@ void fragment() {
 		rug=.46+.37*roche.rugosite;
 		if (appareil || dalle) {
 			vec2 pas=appareil?vec2(1.48,.65):vec2(1.28,1.28);
+			if(salle_du_trone && dalle && sol && abs(monde.x-2751.)<10.) pas=vec2(3.333,3.319);
 			vec2 origine=pos/pas;
 			if (lieu==1) origine+=.012*(marbre-.5);
 			vec3 dessin=joints(origine,appareil);
@@ -211,14 +213,14 @@ void fragment() {
 					teinte*=.917+dessin.z*.138;
 				}
 			} else {
-				if(appareil) {
+				if(appareil && lieu>=0) {
 					float pied=1.-smoothstep(.691,1.56,UV2.y);
 					float ombre=1.-smoothstep(.664,.874,UV2.y);
 					teinte*=mix(vec3(1.),vec3(.46,.656,.468),pied*(.538+.64*marbre));
 					teinte*=1.-.47*ombre;
 				}
 				float moisissure=smoothstep(.592,.78,.62*variation+.38*marbre+.121*grain);
-				teinte*=mix(vec3(.918,.953,.884),vec3(.443,.594,.288),moisissure*.85);
+				teinte*=mix(vec3(.918,.953,.884),vec3(.443,.594,.288),moisissure*(lieu<0?.194:.85));
 			}
 			ao*=.51+.49*dessin.y;
 			vec2 bord=fract(origine)-.5;
@@ -267,6 +269,25 @@ void fragment() {
 				rug=mix(rug,.19,flaque);
 				teinte=mix(teinte,vec3(.262,.141,.064)*patine,terre*.76);
 			}
+		}
+	}
+	// Reflet diffus de la verrière au niveau 20, limité aux dalles de
+	// la nef et aux rubans incrustés. Les autres salles gardent leur patine.
+	if(salle_du_trone && n.y>.78 && (couche==4. || couche==25. || couche==9.)) {
+		vec2 local=monde.xz-vec2(2751.,-4501.);
+		if (abs(local.x)<10. && local.y> -42. && local.y<43. && monde.y<88.) {
+			vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
+			vec2 projection=local+12.1*r.xz/max(.38,r.y);
+			float nuance=texture(bruit,projection*.068+relief*.16).r;
+			float panneau=smoothstep(.04,.16,abs(fract((projection.y-38.2)/9.94+.5)-.5));
+			float teinte_froide=.5+.5*sin(.409*projection.x+nuance*5.);
+			vec3 couleur=mix(vec3(.582,.259,.414),vec3(.136,.391,.832),teinte_froide);
+			float luisant=.017+.086*pow(1.-clamp(dot(VIEW,NORMAL),0.,1.),2.);
+			emission+=couleur*(.684+.511*panneau)*luisant*(.56+.981*marbre);
+			if (couche==4.) teinte*=vec3(1.05,1.017,1.062);
+			if (couche==9.) emission+=teinte*.214;
+			if (couche==25.) emission+=teinte*.146;
+			rug=min(rug,.354+.113*grain);
 		}
 	}
 	vec3 perturbe=axe*relief.x+up*relief.y;

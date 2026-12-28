@@ -208,6 +208,7 @@ func _matiere(issue:bool) -> ShaderMaterial:
 	mat.set_shader_parameter("bruit",monde.ambiance.bruit)
 	mat.set_shader_parameter("lieu",["Grotte","Medai","Tour"].find(site))
 	mat.set_shader_parameter("ouverture",issue)
+	mat.set_shader_parameter("salle_du_trone",niveau==20)
 	for parametre:String in MAT.PLANS.values():
 		mat.set_shader_parameter(parametre,monde.terre.get_shader_parameter(parametre))
 	return mat

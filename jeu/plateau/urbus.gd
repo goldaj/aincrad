@@ -16,6 +16,8 @@ var vue:=Vector3.INF
 var portee:=0.
 var detail:=0.
 var herbes:=0.
+var lianes:=0.
+enum Portee { HORIZON, HERBE, ARBRE, LIANE }
 
 func construire(p:Node) -> void:
 	prairie.shader=Sol
@@ -57,13 +59,23 @@ func construire(p:Node) -> void:
 	p.joueur.mobile.environment=p.joueur.camera.environment
 	# Regrouper les silhouettes par zone. La banque de proximité n'est
 	# utilisée que pour les bouquets effectivement visibles du promeneur.
+	if p.get_viewport().use_occlusion_culling:
+		for t:Array in p.plan.masques:
+			var volume:=BoxOccluder3D.new()
+			volume.size=Vector3(t[4],t[5],t[6])
+			var mur:=OccluderInstance3D.new()
+			mur.occluder=volume
+			mur.position=Vector3(t[0],t[1],t[2])
+			mur.rotation.y=-t[3]
+			p.salle.add_child(mur)
 	var b:Dictionary=p.banques.quartiers
 	for nom:String in p.plan.motifs:
 		var lots:={}
 		var arbre:=nom.begins_with("Bosquet")
+		var liane:=nom.begins_with("Retombee")
 		var pres:=nom.begins_with("Herbes") or nom.begins_with("Gres")
-		var pas:=86. if arbre or pres else 72.
-		var feuillage:=arbre or nom.begins_with("Herbes") or nom=="Retombee"
+		var pas:=52. if liane or pres else 72.
+		var feuillage:=arbre or nom.begins_with("Herbes") or liane
 		for t:Array in p.plan.motifs[nom]:
 			if nom=="Fanal":
 				var lanterne:OmniLight3D=p._foyer("ffa459",6.646,0.)
@@ -77,19 +89,32 @@ func construire(p:Node) -> void:
 		for c:Vector2i in lots:
 			var plein:=_placer(p.salle,lots[c],b[nom],p.monde.enduit if enduit else (feuilles if feuillage else p.surface))
 			var loin:MultiMeshInstance3D
-			if arbre:
-				loin=_placer(p.salle,lots[c],b[nom.replace("Bosquet","Cime")],feuilles)
-			var milieu:=Vector3((c.x+.5)*pas,4.,(c.y+.5)*pas)
-			couvert.append([milieu,plein,loin,pres])
+			var type:=Portee.HORIZON
+			if arbre or liane:
+				var distant:=nom.replace("Bosquet","Cime") if arbre else nom.replace("Retombee","Liane")
+				loin=_placer(p.salle,lots[c],b[distant],feuilles)
+				type=Portee.ARBRE if arbre else Portee.LIANE
+			elif pres:
+				type=Portee.HERBE
+			plein.visible=false
+			var limites:=plein.custom_aabb
+			if loin: limites=limites.merge(loin.custom_aabb)
+			couvert.append([limites.position,limites.end,plein,loin,type])
 
 func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material) -> MultiMeshInstance3D:
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=mesh
 	mm.instance_count=poses.size()
-	for i in poses.size(): mm.set_instance_transform(i,poses[i])
+	var gabarit:=mesh.get_aabb()
+	var limites:AABB=poses[0]*gabarit
+	for i in poses.size():
+		var pose:Transform3D=poses[i]
+		mm.set_instance_transform(i,pose)
+		limites=limites.merge(pose*gabarit)
 	var m:=MultiMeshInstance3D.new()
 	m.multimesh=mm
+	m.custom_aabb=limites.grow(.20)
 	m.material_override=mat
 	m.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	parent.add_child(m)
@@ -123,6 +148,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	plafond.set_shader_parameter("soir",opt.soir)
 	detail=Portees.etendre(69.+17.*Portees.niveau(opt),opt)
 	herbes=Portees.etendre(49.+13.*Portees.niveau(opt),opt)
+	lianes=Portees.etendre(46.+12.*Portees.niveau(opt),opt)
 	var ciel:Environment=p.joueur.camera.environment
 	var source:Environment=p.monde.ambiance.environnement
 	ciel.ambient_light_color=source.ambient_light_color
@@ -135,12 +161,18 @@ func regler(p:Node,opt:Dictionary) -> void:
 
 func suivre(q:Vector3) -> void:
 	if q.distance_squared_to(vue)<16.: return
+	var recalcul:=not vue.is_finite()
 	vue=q
+	# Distance à la boîte réelle du lot, hauteur des falaises comprise. Une marge
+	# au retrait évite l'alternance de deux silhouettes en longeant une lisière.
+	var seuils:=[portee,herbes,detail,lianes]
 	for t:Array in couvert:
-		var d:=q.distance_to(t[0])-61.
-		var proche:MultiMeshInstance3D=t[1]
-		var loin:MultiMeshInstance3D=t[2]
-		proche.visible=d<=portee and (d<=herbes if t[3] else (not loin or d<=detail))
+		var d:=q.distance_to(q.clamp(t[0],t[1]))
+		var proche:MultiMeshInstance3D=t[2]
+		var loin:MultiMeshInstance3D=t[3]
+		var seuil:float=seuils[t[4]]
+		if proche.visible and not recalcul: seuil+=7.
+		proche.visible=d<=portee and d<=seuil
 		if loin: loin.visible=d<=portee and not proche.visible
 
 func position(id:int) -> Vector3:

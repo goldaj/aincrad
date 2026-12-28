@@ -12,8 +12,10 @@ from maillage import (
     melange,
     GRÈS,
     FER,
+    BOIS,
     CUIVRE,
     ÉMAIL,
+    ÉTOFFE,
     LAITON,
     LAMPE,
     ARDOISE,
@@ -27,6 +29,7 @@ NUIT = "363651"
 ARGENT = "aaaed4"
 OR = "dfb476"
 ACIER = "636885"
+BRONZE = "b57b45"
 
 
 def v(x, y, z):
@@ -40,7 +43,7 @@ def battants(g, o, z, large, hauteur, base):
     rayon = large * 0.5
     # Portes posées ouvertes. Les battants laissent l'axe entièrement libre.
     for s in (-1, 1):
-        a = (-0.82 if grand else -0.94) * s
+        a = (-1.953 if grand else -0.94) * s
         u, _, n = rotation(a)
         u *= s
         pied = origine + X * rayon * s
@@ -90,6 +93,7 @@ def battants(g, o, z, large, hauteur, base):
     o.bloc(q + Y * 0.517, (large + 1.88, 0.166, 1.23), OR, LAITON)
     if grand:
         g.decor.bloc(q + Y * 3.1, (19.94, 5.86, 0.391), NUIT, BLOC)
+        portail(o, origine)
     else:
         # Deux jambages hauts masquent les côtés du couloir. Les battants
         # s'ouvrent en arrière du nu de maçonnerie, vers la cage d'escalier.
@@ -129,15 +133,131 @@ def battants(g, o, z, large, hauteur, base):
         o.boule(q + Y * 0.168 + X * x + Z * 0.557, (0.062, 0.121, 0.076), "e8ce93", LAITON, 6, 3)
 
 
+def portail(o, p):
+    """Intrados lisible depuis le seuil, en retrait des deux braseros."""
+    for s in (-1, 1):
+        biais = X * s
+        # Nef au sud des piliers. Les membrures s'arrêtent aux deux
+        # piédroits de la porte, sans entrer dans le passage central.
+        for i in range(3):
+            t = p + Z * (0.25 + 5.86 * i)
+            q = t + biais * 2.757
+            o.bloc(q + Y * 3.625, (0.29, 7.36, 0.497), "48506b", GRÈS)
+            for h in (0.279, 1.21, 4.013, 5.626, 7.24):
+                o.taille_douce(q + Y * h, (0.471, 0.235, 0.651), ARGENT, GRÈS, coupe=0.055)
+                o.bloc(q + Y * (h + 0.092), (0.488, 0.031, 0.675), OR, LAITON)
+            o.bloc(q - biais * 0.153 + Y * 3.437, (0.059, 4.167, 0.167), NUIT, ARDOISE)
+            a = q - biais * 0.163 + Y * 5.614
+            b = t + Y * 7.42 + biais * 0.946
+            o.poutre(a, b, 0.344, ACIER, GRÈS, 0.414)
+            o.poutre(a - Y * 0.179, b - Y * 0.176, 0.083, OR, LAITON)
+            for d in (-1, 1):
+                u = a + (b - a) * 0.53 + Z * 0.216 * d
+                o.fut(u, u + Z * 0.047 * d, 0.183, 0.131, OR, LAITON, 8)
+            if s == 1:
+                o.bloc(t + Y * 7.511, (5.83, 0.354, 0.444), NUIT, GRÈS)
+                o.bloc(t + Y * 7.32, (5.83, 0.039, 0.488), OR, LAITON)
+        for k in range(2):
+            q = p + Z * (3.174 + 5.86 * k) + biais * 2.866
+            o.bloc(q + Y * 3.59, (0.143, 6.99, 5.177), "383f62", ARDOISE)
+            for j in range(3):
+                u = q + Z * ((j - 1) * 1.58) - biais * 0.098
+                for d in (-1, 1):
+                    a = u + Z * d * 0.689 + Y * 4.594
+                    o.poutre(a, u + Y * 5.775, 0.092, ARGENT, GRÈS)
+                    o.poutre(a, u + Z * d * 0.689 + Y * 0.42, 0.09, ARGENT, GRÈS)
+                for h in (0.472, 1.128):
+                    o.bloc(u + Y * h, (0.116, 0.099, 1.382), OR, LAITON)
+                anneau(o, u + Y * 3.248, Z, Y, 0.456, 0.034, OR, LAITON, 24, rayon_v=1.04)
+                a = u + Y * 3.248
+                o.fut(a, a - biais * 0.062, 0.172, 0.143, "87ccec", ÉMAIL, 8)
+        q = p + X * s * 0.387 + Z * 0.687 + Y * 6.811
+        for d in (-1, 1):
+            o.poutre(q - X * 0.174 * d - Y * 0.217, q + X * 0.174 * d + Y * 0.217, 0.058, "fae6af", LAMPE)
+        # Feu latéral, pétales en cuivre et coupes serties.
+        q = p + biais * 2.174 + Z * 1.418
+        for i in range(10):
+            u = radial(tau * i / 10)
+            o.courbe(
+                [q + Y * 0.93 + u * 0.181, q + Y * 1.492 + u * 0.575, q + Y * 1.882 + u * 0.673],
+                [0.078, 0.065, 0.016],
+                OR,
+                LAITON,
+                n=5,
+            )
+        for h, r in ((0.114, 0.473), (0.88, 0.342), (1.318, 0.432)):
+            anneau(o, q + Y * h, X, Z, r, 0.042, "be844b", CUIVRE, 16)
+
+
+def ruban(o, points, epaisseur, ton, bord):
+    """Sertir une bande d'émail à plat, avec deux filets sur les rives."""
+    n = len(points)
+    profils = []
+    for j, p in enumerate(points):
+        u = Y.cross(points[(j + 1) % n] - points[j - 1]).normalized()
+        profils.append([p + u * e * epaisseur for e in (-1.0, -0.76, 0.76, 1.0)])
+    for i, b in enumerate(profils):
+        a = profils[i - 1]
+        for j in range(3):
+            o.face([a[j], b[j], b[j + 1], a[j + 1]], ton if j == 1 else bord, ÉMAIL if j == 1 else LAITON)
+
+
+def entrelacs(o):
+    # Chaque nœud se referme. Aux passages croisés, la branche du dessus
+    # garde un filet de métal continu. Hauteur maximale de l'insert 21 mm.
+    for j in range(11):
+        q = v(0, 0.014, 39.12 - j * 6.92)
+        for s in (-1, 1):
+            pts = []
+            for k in range(120):
+                t = tau * k / 120
+                x = s * (0.847 + 1.452 * sin(2 * t) + 0.243 * cos(t))
+                z = 2.851 * cos(t) + 0.112 * sin(3 * t)
+                pts.append(q + X * x + Z * z + Y * (0.0028 * sin(t) + s * 0.0017))
+            ruban(o, pts, 0.173, "a15348" if s == 1 else "88483f", "f6dfb6")
+        for s in (-1, 1):
+            # Deux anses rabattues. Les bandes traversent les boucles
+            # précédentes mais s'effacent devant la pierre de taille.
+            pts = []
+            for k in range(64):
+                t = tau * k / 64
+                x = 2.225 * cos(t)
+                z = s * (1.316 + 0.799 * sin(t) + 0.367 * cos(2 * t))
+                pts.append(q + X * x + Z * z + Y * (0.0038 * cos(2 * t) - 0.0006))
+            ruban(o, pts, 0.107, "626579", "ddd9c8")
+        for s in (-1, 1):
+            b = q + Z * s * 3.14
+            o.face([b + Z * 0.255, b + X * 0.191, b - Z * 0.255, b - X * 0.191], "e3c289", LAITON)
+            o.face(
+                [
+                    b + Y * 0.002 + Z * 0.174,
+                    b + Y * 0.002 + X * 0.103,
+                    b + Y * 0.002 - Z * 0.174,
+                    b + Y * 0.002 - X * 0.103,
+                ],
+                "68474b",
+                ÉMAIL,
+            )
+        o.fut(q + Y * 0.004, q + Y * 0.007, 0.281, 0.281, "f6d79d", LAITON, 16)
+        o.fut(q + Y * 0.007, q + Y * 0.009, 0.207, 0.19, "537887", ÉMAIL, 12)
+        for s in (-1, 1):
+            a = q + X * s * 2.713
+            for d in (-1, 1):
+                c = a + Z * 3.486 * d
+                b = a + Z * 0.784 * d - X * 0.128 * s
+                o.face([a + X * 0.032, c + X * 0.032, c - X * 0.032, a - X * 0.032], "ddc3a2", LAITON)
+                o.face([b + Z * 0.412, b + X * 0.132, b - Z * 0.412, b - X * 0.132], "b6926a", LAITON)
+
+
 def colonnade(g, o, ailes):
     # Base carrée, trois tronçons de fût et pierre de couronnement. Entre les
     # deux files, la bande de marqueterie reste libre sur les cent mètres.
     for i in range(10):
         z = 38.2 - i * 9.94
-        base = 1.8 if z <= -42 else 0
+        assise = 1.8 if z <= -42 else 0
         for s in (-1, 1):
-            t = v(6.71 * s, base, z)
-            h = 11.94 - base
+            t = v(6.71 * s, assise, z)
+            h = 11.94 - assise
             g.contact.bloc(t + Y * (h * 0.5), (1.45, h, 1.45), "ffffff")
             for y, d, w, c, mat in (
                 (0.119, 0.272, 1.97, "484869", ARDOISE),
@@ -231,35 +351,113 @@ def colonnade(g, o, ailes):
     for s in (-1, 1):
         o.bloc(v(6.7 * s, 11.92, -7), (0.476, 0.517, 100), NUIT, ARDOISE)
         for k in (-1, 1):
-            t = v(s * 2.897 + k * 0.096, 0.017, 3.0)
-            o.bloc(t, (0.073, 0.028, 79.8), OR if k == 1 else "6578a0", LAITON)
-    o.bloc(v(0, 0.006, 3.0), (5.831, 0.011, 79.87), "344363", ÉMAIL)
-    # Trois brins entrelacés. Une large fleur anticipe le bord de l'estrade.
-    for j in range(11):
-        q = v(0, 0.026, 39.12 - j * 6.92)
-        for s in (-1, 1):
-            pts = []
-            for k in range(81):
-                a = tau * k / 80
-                p = q + X * s * (0.798 + 1.43 * sin(2 * a)) + Z * 2.938 * cos(a)
-                pts.append(p + Y * 0.012 * sin(a * 4))
-            o.courbe(pts, 0.059, "e6bc76", LAITON, 6, cap=False, lisser=True)
-            o.courbe([t + X * s * 0.179 for t in pts], 0.026, "94c7e6", ÉMAIL, 5, cap=False, lisser=True)
-        for s in (-1, 1):
+            t = v(s * 2.868 + k * 0.045, 0.008, 3.0)
+            o.bloc(t, (0.042, 0.005, 79.8), OR if k == 1 else "6578a0", LAITON)
+    o.bloc(v(0, 0.002, 3.0), (5.831, 0.007, 79.87), "3e4659", ÉMAIL)
+    entrelacs(o)
+    for j in range(1, 11, 2):
+        g.eclairer(v(0, 2.452, 39.12 - j * 6.92), "ada4de", 9.56, 1.42)
+
+
+def ciselure(o, t):
+    """Le fauteuil se lit aussi de profil et de dos en prenant la petite porte."""
+    # Velours bombé au-dessus du seuil en pierre et bourrelet de passementerie.
+    o.taille_douce(t + Y * 1.381 + Z * 0.218, (2.12, 0.302, 1.936), "823650", ÉTOFFE, k=0, coupe=0.129)
+    for s in (-1, 1):
+        p = t + X * 0.997 * s + Y * 1.417
+        o.fut(p - Z * 0.771, p + Z * 1.27, 0.025, 0.026, "edb667", LAITON, 6)
+        for k in range(8):
+            b = t + X * s * (0.124 + 0.244 * k) + Y * 0.259 + Z * 1.73
+            o.bloc(b, (0.111, 0.044, 0.036), OR, LAITON)
+        for d in (-1, 1):
+            q = t + X * s * 1.693 + Y * 1.162 + Z * 0.574 * d
+            o.taille_douce(q, (0.081, 1.402, 0.927), "28304b", ARDOISE, k=2, coupe=0.027)
+            a = q + X * s * 0.051
+            anneau(o, a, Y, Z, 0.551, 0.03, OR, LAITON, 24, rayon_v=0.377)
+            for x in (-1, 1):
+                for y in (-1, 1):
+                    o.poutre(a + Y * x * 0.396, a + Z * y * 0.268, 0.048, OR, LAITON)
+            o.boule(a, (0.087, 0.266, 0.144), "416473", ÉMAIL, 9, 5)
+        for j in range(4):
+            q = t + X * (0.417 + 0.477 * j) * s - Z * 1.345
+            h = 6.01 - j * 0.541
             for z in (-1, 1):
-                o.poutre(q + X * s * 0.793, q + Z * z * 1.238, 0.071, OR, LAITON)
-        o.boule(q, (0.315, 0.038, 0.531), "72a0be", ÉMAIL, 12, 4)
+                p = q + Z * z * 0.262
+                o.bloc(p + Y * h * 0.556, (0.197, h * 0.851, 0.041), "434667", GRÈS)
+                for k in (-1, 1):
+                    o.bloc(p + X * k * 0.164 + Y * h * 0.553, (0.04, h * 0.856, 0.063), "b79361", LAITON)
+            for y in (0.63, h - 0.147, h + 0.059):
+                o.bloc(q + Y * y, (0.56, 0.087, 0.58), OR, LAITON)
+        # Nervures de feuille sous les cabochons des accoudoirs.
+        c = t + X * 1.371 * s + Z * 1.219 + Y * 2.087
+        for j in range(7):
+            u = radial(j * tau / 7)
+            o.courbe(
+                [c + u * 0.121, c + u * 0.346 + Y * 0.151, c + u * 0.263 + Y * 0.437],
+                [0.093, 0.052, 0.009],
+                OR,
+                LAITON,
+                5,
+            )
+        for z in (-0.717, -1.689):
+            q = t + Z * z + Y * 2.612 + X * s * 1.084
+            o.bloc(q, (0.082, 4.418, 0.099), OR, LAITON)
+    u = t - Z * 1.69 + Y * 3.47
+    o.bloc(u, (2.18, 3.892, 0.055), "492d49", ÉMAIL)
+    for k in (0, 1, 2):
+        anneau(
+            o,
+            u - Z * 0.037,
+            X,
+            Y,
+            0.672 + k * 0.108,
+            0.039,
+            "d1b37c" if k != 1 else "495173",
+            LAITON,
+            32,
+            rayon_v=1.29 + k * 0.161,
+        )
+    for k in range(8):
+        a = tau * k / 8
+        d = X * cos(a) + Y * 1.75 * sin(a)
+        n = X * sin(a) - Y * 1.75 * cos(a)
+        p = u - Z * 0.047
+        o.face(
+            [p + d * 0.078, p + d * 0.366 + n * 0.123, p + d * 0.642, p + d * 0.366 - n * 0.123],
+            "ddb574" if k % 2 else "91acc9",
+            ÉMAIL,
+        )
+    o.boule(u - Z * 0.058, (0.196, 0.293, 0.123), "72aeeb", LAMPE, 9, 4)
+
+
+def fut_helicoidal(o, axe):
+    # Le noyau se couvre d'un filet qui monte parallèlement à l'escalier.
+    for j in range(2):
+        ligne = []
+        for i in range(121):
+            a = tau * i / 60
+            h = i * 0.09 + 0.886 + j * 0.291
+            if h > 10.39:
+                break
+            r = 1.46 - h * 0.006
+            ligne.append(axe + Y * h + (X * sin(a) + Z * cos(a)) * r)
+        o.courbe(ligne, 0.028 if j else 0.049, "ddbc83", LAITON, 6)
+    for j in range(12):
+        n, _, u = rotation(j * pi / 6)
         for k in range(6):
-            a = tau * k / 6.0
-            u, _, direction = rotation(a)
-            f = q + u * 0.425
-            b = q + u * 1.014
-            o.face([f, q + u * 0.619 + direction * 0.112, b, q + u * 0.619 - direction * 0.112], "7986ac", ÉMAIL)
+            h = 1.57 + 1.46 * k
+            r = 1.449 - 0.006 * h
+            p = axe + n * r + Y * h
+            o.bloc(
+                p - n * 0.047, (0.433, 1.262, 0.103), "334269" if (k + j) % 3 else "526083", ARDOISE, (u, Y, -n)
+            )
             for s in (-1, 1):
-                o.poutre(f, q + u * 0.619 + direction * 0.112 * s, 0.034, ARGENT, LAITON)
-                o.poutre(b, q + u * 0.619 + direction * 0.112 * s, 0.034, ARGENT, LAITON)
-        if j % 2:
-            g.eclairer(q + Y * 2.432, "968bdb", 9.56, 1.42)
+                for t in (-1, 1):
+                    o.poutre(
+                        p + u * s * 0.18 + n * 0.022, p + Y * t * 0.496 + n * 0.022, 0.041, "ab9e8c", LAITON
+                    )
+            if (k + j) % 4 == 0:
+                o.boule(p + n * 0.018, (0.083, 0.179, 0.083), "8ec4ec", LAMPE, 8, 4)
 
 
 def estrade(g, o):
@@ -283,6 +481,7 @@ def estrade(g, o):
         o.bloc(q, taille, "7b819a", BLOC)
         g.contact.bloc(q, taille, "ffffff")
     t = v(0, 1.8, -48.3)
+    ciselure(o, t)
     g.contact.bloc(t + Y * 1.73, (3.574, 3.61, 3.379), "ffffff")
     for h, w, d, k, col in (
         (0.112, 4.353, 3.88, 0.224, ACIER),
@@ -343,8 +542,92 @@ def estrade(g, o):
     g.eclairer(v(3.74, 4.91, -49.0), "a5baff", 10.0, 3.12)
 
 
+def dernier_seuil(o, p):
+    """Le soleil levant, au niveau des mains, puis les deux cornes vers la vallée."""
+    for s in (-1, 1):
+        u = X * s
+        # Panneaux embrevés, moulures et cabochon de l'anneau.
+        for h, haut in ((0.809, 0.727), (2.768, 0.267)):
+            a = p + Y * h + u * 0.749 + Z * 0.219
+            o.taille_douce(a, (1.107, haut, 0.061), "754433", BOIS, k=2, coupe=0.047)
+            for k in (-1, 1):
+                o.bloc(a + X * 0.561 * k, (0.043, haut + 0.042, 0.082), BRONZE, CUIVRE)
+                o.bloc(a + Y * (haut * 0.5 * k), (1.136, 0.043, 0.081), BRONZE, CUIVRE)
+            o.bloc(
+                a + Z * 0.051,
+                (haut * 0.42, haut * 0.42, 0.071),
+                "386f79",
+                ÉMAIL,
+                ((X + Y).normalized(), (Y - X).normalized(), Z),
+            )
+            o.fut(a + Z * 0.083, a + Z * 0.121, haut * 0.138, haut * 0.076, OR, LAITON, 8)
+        b = p + u * 0.352 + Y * 1.259 + Z * 0.237
+        o.fut(b, b + Z * 0.051, 0.194, 0.169, NUIT, FER, 12)
+        anneau(o, b + Z * 0.073, X, Y, 0.166, 0.019, OR, LAITON, 14)
+        o.fut(b + Z * 0.099, b + Z * 0.169, 0.069, 0.056, OR, LAITON, 9)
+        for h in (0.48, 2.369, 2.814):
+            a = p + u * 1.346 + Y * h + Z * 0.254
+            o.fut(a - Y * 0.128, a + Y * 0.126, 0.058, 0.056, ACIER, FER, 8)
+            o.bloc(a - u * 0.082, (0.227, 0.061, 0.034), BRONZE, CUIVRE)
+        # Socles et cannelures. Le fanal est fixé au fût, en retrait du chemin.
+        a = p + u * 1.616
+        for h in (0.166, 0.881, 2.661, 2.979):
+            o.fut(a + Y * (h - 0.083), a + Y * (h + 0.081), 0.261, 0.254, "bb8847", LAITON, 10)
+        o.fut(a - Y * 0.037, a + Y * 0.49, 0.301, 0.238, NUIT, BLOC, 10)
+        for k in (-1, 0, 1):
+            t = a + X * 0.107 * k + Z * (0.191 - 0.036 * abs(k))
+            o.fut(t + Y * 0.511, t + Y * 2.613, 0.028, 0.026, ACIER, FER, 5)
+        t = a + Z * 0.305 + Y * 1.933
+        o.bloc(t - Z * 0.116, (0.185, 0.196, 0.24), ACIER, FER)
+        o.fut(t - Y * 0.219, t + Y * 0.227, 0.101, 0.142, "a5ecea", LAMPE, 7)
+        o.fut(t - Y * 0.346, t - Y * 0.204, 0.061, 0.172, OR, LAITON, 7)
+        o.fut(t + Y * 0.223, t + Y * 0.37, 0.186, 0.018, OR, LAITON, 7)
+        for j in range(5):
+            n = radial(j * tau / 5)
+            o.fut(t - Y * 0.207 + n * 0.114, t + Y * 0.241 + n * 0.15, 0.013, 0.012, "70472c", FER, 4)
+        # Demi-soleil par battant, aucun relief ne traverse la feuillure.
+        t = p + Y * 1.989 + Z * 0.276 + u * 0.057
+        for j in range(7):
+            a = pi * (j + 0.5) / 7
+            d = Y * cos(a) + u * sin(a)
+            b = t + d * (0.411 if j % 2 else 0.323)
+            f = d.cross(Z)
+            o.face([t + d * 0.181 + f * 0.044, b, t + d * 0.181 - f * 0.044], OR, LAITON)
+        for r in (0.135, 0.179):
+            anneau(o, t, Y, u, r, 0.026, OR, LAITON, 12, 0, pi)
+        for j in range(12):
+            a, b = j * pi / 12, (j + 1) * pi / 12
+            o.face(
+                [t, t + (Y * cos(a) + u * sin(a)) * 0.149, t + (Y * cos(b) + u * sin(b)) * 0.149],
+                "ffcb70",
+                LAMPE,
+            )
+        # Bordures du palier et entretoises sous les deux mains courantes.
+        o.bloc(p + Z * 1.607 + u * 1.374 + Y * 0.004, (0.116, 0.012, 2.491), "345476", ÉMAIL)
+        o.bloc(p + Z * 1.607 + u * 1.474 + Y * 0.008, (0.029, 0.012, 2.491), OR, LAITON)
+        for k in range(4):
+            q = p + u * 1.72 + Z * (0.294 + 0.681 * k) + Y * 0.716
+            for z in (-1, 1):
+                e = q + Y * 0.34 * z
+                o.poutre(e, q + Z * 0.234, 0.044, OR, LAITON)
+                o.poutre(e, q - Z * 0.234, 0.044, OR, LAITON)
+    # Rose de seuil en retrait des anneaux. Les filets affleurent sans relief de marche.
+    q = p + Z * 1.539 + Y * 0.011
+    for r in (0.323, 0.904, 1.04):
+        anneau(o, q, X, Z, r, 0.013, OR, LAITON, 40)
+    for k in range(12):
+        u, _, n = rotation(k * tau / 12)
+        a = q + u * 0.349
+        b = q + u * 0.852
+        c = q + u * 0.552
+        o.face([a, c + n * 0.13, b, c - n * 0.13], "365476" if k % 2 else "8a4037", ÉMAIL)
+        o.face([a + Y * 0.003, c + n * 0.036 + Y * 0.002, b + Y * 0.002, c - n * 0.036 + Y * 0.002], OR, LAITON)
+    o.fut(q - Y * 0.006, q + Y * 0.003, 0.262, 0.256, "4e7683", ÉMAIL, n=20)
+
+
 def spirale(g, o):
     axe = v(0, 1.8, -70)
+    fut_helicoidal(o, axe)
 
     # Deux tours de trente marches. La ligne de foulée suit le même rayon
     # dans le plan, dans le maillage de marche et dans le contrôle du moteur.
@@ -441,18 +724,24 @@ def spirale(g, o):
     for s in (-1, 1):
         for i in range(5):
             o.bloc(
-                t + X * s * (0.163 + 0.288 * i) + Y * 1.499 + Z * 0.141, (0.269, 2.971, 0.108), "875234", CUIVRE
+                t + X * s * (0.163 + 0.288 * i) + Y * 1.499 + Z * 0.141,
+                (0.269, 2.971, 0.108),
+                "8f5536" if i % 2 else "814831",
+                BOIS,
             )
         for j in range(3):
             o.bloc(t + X * s * 0.78 + Y * (0.318 + 1.106 * j) + Z * 0.197, (1.542, 0.099, 0.098), OR, LAITON)
         o.fut(t + X * 1.62 * s, t + X * 1.62 * s + Y * 3.397, 0.23, 0.184, ARGENT, GRÈS, 10)
         o.courbe(
             [
-                t + Y * 1.91 + Z * 0.32 + X * s * 0.178,
-                t + Y * 1.733 + Z * 0.32 + X * s * 0.59,
+                t + Y * 1.874 + Z * 0.266 + X * s * 0.251,
+                t + Y * 1.781 + Z * 0.289 + X * s * 0.439,
+                t + Y * 1.736 + Z * 0.313 + X * s * 0.592,
+                t + Y * 1.791 + Z * 0.333 + X * s * 0.781,
+                t + Y * 1.958 + Z * 0.363 + X * s * 1.026,
                 t + Y * 2.252 + Z * 0.39 + X * s * 1.15,
             ],
-            [0.056, 0.121, 0.011],
+            [0.043, 0.103, 0.128, 0.089, 0.064, 0.011],
             OR,
             LAITON,
             n=9,
@@ -477,9 +766,11 @@ def spirale(g, o):
     for j in range(12):
         b = t + Y * 3.289 + X * (j - 5.5) * 0.274 + Z * 0.27
         o.boule(b, (0.062, 0.088, 0.043), OR, LAITON, 6, 3)
-    o.bloc(t + Z * 0.226 + Y * 1.483, (0.052, 2.928, 0.076), "fff0a3", LAMPE)
-    o.bloc(t + Z * 0.187 + Y * 3.0, (3.045, 0.098, 0.112), "ffe798", LAMPE)
-    g.eclairer(t + Z * 1.189 + Y * 2.392, "ffdd97", 6.36, 2.05)
+    o.bloc(t + Z * 0.226 + Y * 1.483, (0.019, 2.928, 0.076), "fff0a3", LAMPE)
+    o.bloc(t + Z * 0.187 + Y * 3.0, (3.045, 0.046, 0.112), "ffe798", LAMPE)
+    dernier_seuil(o, t)
+    g.eclairer(t + Z * 0.863 + Y * 2.852 - X * 0.855, "ffe0ac", 5.84, 1.097)
+    g.eclairer(t + Z * 1.211 + Y * 1.841 + X * 1.36, "ace5ff", 4.643, 0.84)
 
 
 def grande_salle(g):

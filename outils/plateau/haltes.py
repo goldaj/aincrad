@@ -262,10 +262,12 @@ def modeles():
         lots.append(o)
         return o
 
-    from ouvrages_tour import travee, pavement, niche, herbier, atelier
+    from ouvrages_tour import travee, pavement, niche, herbier, atelier, plafond, contrefort
 
     for i in range(7):
         travee(modele("Travee" + str(i)), i)
+        plafond(modele("Plafond" + str(i)), i)
+        contrefort(modele("Contrefort" + str(i)), i)
         pavement(modele("Mosaique" + str(i)), i)
         niche(modele("Panneau" + str(i)), i)
     for i in (4, 12, 15):

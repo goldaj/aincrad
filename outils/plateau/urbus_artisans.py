@@ -3,6 +3,7 @@
 from math import sin, cos, pi, tau
 from random import Random
 
+from urbus_rues import dessert
 from ensembles_blender import anneau, radial
 from maillage import (
     X,
@@ -186,20 +187,7 @@ def boulange(o):
         o.bloc(a, (1.53, 0.036, 0.676), "755d4d", BOIS, axes)
         for k in range(8):
             b = a + u * (k % 4 - 1.5) * 0.347 + n * (k // 4 - 0.5) * 0.291 + Y * 0.107
-            if j in (0, 2):
-                o.fut(b - Y * 0.086, b + Y * 0.036, 0.111, 0.137, "c77736", TERRE, 9)
-                o.fut(b + Y * 0.027, b + Y * 0.087, 0.115, 0.099, "fff2ce", ÉMAIL, 10)
-                o.boule(b + Y * 0.122, (0.061, 0.071, 0.061), "ae2536" if j == 0 else "70679c", ÉMAIL, 7, 4)
-            else:
-                o.boule(b, (0.12, 0.11, 0.165), "e2a04b", TERRE, 8, 4)
-                for d in (-1, 0, 1):
-                    o.poutre(
-                        b + Y * 0.088 + u * (0.046 * d) - n * 0.066,
-                        b + Y * 0.093 + u * (0.046 * d + 0.023) + n * 0.058,
-                        0.021,
-                        "f8c56d",
-                        TERRE,
-                    )
+            dessert(o, b, j, k)
     # Une part de gâteau à la cerise se voit depuis les deux bouts de la rue.
     a = t + u * 3.46 + n * 1.308 + Y * 3.45
     o.poutre(a - n * 1.483, a + n * 0.772, 0.088, FERRE, FER)
@@ -383,7 +371,9 @@ def parement(g):
             if r.random() < 0.681:
                 b = milieu * ray + Y * haut
                 o.boule(b, (2.479, 0.751, 2.192), "899242", MOUSSE, 9, 4, 0.153)
-                g.poser("Retombee", b + milieu * 1.66, a, (1.0, r.uniform(0.392, 1.292), 1.0))
+                g.poser(
+                    "Retombee" + str(int(a * 31) % 3), b + milieu * 1.66, a, (1.0, r.uniform(0.392, 1.292), 1.0)
+                )
             a += angle
         for s in (-1, 1):
             n = radial(offset)
