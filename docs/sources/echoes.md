@@ -16,6 +16,15 @@
 
 La numérotation jaune du guide repart à 1 à chaque étage, avec 65 entrées de terrain pour le premier et 44 pour le second. Le tableau des donjons a ses propres numéros. Dans le CSV, **K001 à K177** désignent uniquement les positions dans le relevé illustré. Les codes **G01 à G37** regroupent les observations par secteur ou par thème pour les comparer. Quatre associations de titres sont à contrôler.
 
+## Périmètre des cartes : secteur de quête, pas plateau continu
+
+Deux entretiens de l'équipe de développement du 6 mars 2026, consultés le 28 décembre, permettent de qualifier les blancs des cartes et les limites des relevés.
+
+- [4Gamer, réponse de Yahata sur la structure des terrains](https://www.4gamer.net/games/985/G098507/20260219038/) : les cartes du 1ᵉʳ et du 2ᵉ sont assemblées à partir de secteurs de quête. Le chemin entre le bourg et le labyrinthe est conçu comme relié ; les quêtes secondaires peuvent ouvrir des secteurs voisins. Il serait erroné d'en déduire une surface exhaustive et continue du plateau.
+- [Inside, entretiens Futami et Yahata](https://www.inside-games.jp/article/2026/03/06/178248.html) : les zones sûres de la première approche de développement étaient prévues plus nombreuses, avant une réorientation en 2021. Dans la présentation de mars 2026, une zone sûre révèle les alentours sur la carte, et une zone peut être commune à plusieurs quêtes. Ne pas compter chaque occurrence comme un secteur indépendant. Le vide d'une carte avant exploration ne prouve pas l'absence de terrain. Le nombre de zones de l'état préliminaire et les positions supprimées restent inconnus.
+
+Les deux sources sont des déclarations de production concernant ce jeu, pas deux mesures indépendantes. Les extraits du guide 1.0.6 restent le témoin visuel de parcours. Aucune nouvelle observation de l'Aincrad littéraire, aucun report de longueur ou d'orientation depuis ces entretiens ; K/E et plans inchangés.
+
 ## Premier plateau · lecture du plan
 
 Les pages 104 et 110 montrent au bas du dessin une zone urbaine large avec un axe central. L’extrait détaillé montre une voie qui se poursuit vers le haut, coupe la plaine puis se divise. Vers la droite, le bord de la colline se rapproche du chemin de Maian. L’encadré de la page 111 précise que les tronçons ne se raccordent pas directement. Une ouverture dans la roche permet de remonter vers le nord-est. La [planche des onze points de ville et des routes](https://kamigame.jp/sao-eoa/page/429216629532974466.html) donne un deuxième cadrage.

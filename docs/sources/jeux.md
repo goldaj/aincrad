@@ -15,6 +15,8 @@ Le [portail de Bandai Namco](https://sao-game.jp/) et la [rétrospective de l’
 - [World](https://eoa.sao-game.jp/world/) · [Tutoriel des cartes](https://eoa.sao-game.jp/how_to/) · [Guide anglais](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-guide-aincrad) · [Présentation](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-everything-you-need-know). Les vues officielles distinguent les deux premiers plateaux, les donjons et le contenu additionnel.
 - [Entretien des développeurs](https://dengekionline.com/article/202603/66509) · [Questions sur les décors](https://dengekionline.com/article/202605/75451) · [Prise en main](https://news.denfaminicogamer.jp/kikakuthetower/260306o/2). Une superficie différente est admise. La végétation et les zones humides du premier niveau contrastent avec la roche et le sable du deuxième. Le système de parcours par secteurs ne donne pas une échelle du roman.
 
+Les [entretiens de mars 2026 sur les secteurs et zones sûres](echoes.md#périmètre-des-cartes--secteur-de-quête-pas-plateau-continu) précisent pourquoi les cartes du jeu ne représentent pas un plateau continu exhaustif.
+
 ## Integral Factor
 
 Voir les [décors, mini-cartes et arrière-plans récurrents](integral-factor.md) pour distinguer les lieux attestés du décor des dialogues. À part, les [59 billets de やかん](integral-factor-releves.md) apportent des témoignages sur les voies praticables et les impasses.
