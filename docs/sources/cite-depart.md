@@ -94,3 +94,7 @@ T1 §258 présente des réverbères là où le passage japonais [EX31](dengeki.m
 ### Deuxième moitié d'AJ01 : lecture des matières et des interfaces
 
 [AJ01, seconde fenêtre 10:00–23:30](../visuel/01.md) : la coloration de la place pendant l'annonce change tandis que le revêtement et la structure des arcades persistent. Distinguer éclairage événementiel et couleur intrinsèque du bâti. La venelle tardive est visible à travers une baie depuis un espace sombre ; ne pas fusionner son emplacement avec la venelle du début sans raccord. Aucun nouveau tracé.
+
+### Contrôle du contexte de la superficie et de la sortie (28 décembre)
+
+T1 §460, 491–499, 511 : la forme rayonnante des voies est confirmée, le véhicule momentanément arrêté ne constitue pas un élément de plan fixe. La traduction française fait sortir au nord ; le japonais [EX35](dengeki.md#ex35) privilégie le nord-ouest. Le chiffre de 20 % est donné dans un raisonnement de capacité d'accueil, pas un relevé de limite urbaine. Le chapitre suivant évoque auberges et maisons (§518–525), sans localisation de quartiers. Conserver les divergences D67/D140 sans transformer l'estimation en dimension de rempart.
