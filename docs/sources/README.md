@@ -137,3 +137,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, Scherzo :** [KCOMSCH000](mangas.md#la-forêt-les-canaux-et-les-ruines-dans-progressive), notice KadoComi avec aperçu non rendu, deux couvertures sans décor utile. 1 871 références / 1 687 URL distinctes ; le guide HFSTEAM8390 est mis à jour jusqu'au 99ᵉ. Aucun score, plan ou fichier image supplémentaire.
+
+
+**28 décembre, 31ᵉ et 36ᵉ :** [F129](../cartes/lecteurs.md#étage-031) et [F130/F131](../cartes/lecteurs.md#étage-036), oasis alternative ALO indexée seulement ; deux textes japonais ciblés lus, relief mixte et sentier dense. 1 874 références / 1 690 URL ; 129 propositions sur 81 étages, 45 à K=0 avec au moins une entrée. Aucun score, plan ou fichier image supplémentaire.
