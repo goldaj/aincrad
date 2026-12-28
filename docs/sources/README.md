@@ -104,3 +104,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **28 décembre, 38ᵉ :** FSILVER38 et FTWIN38, [F112/F113](../cartes/lecteurs.md#étage-038) : deux extraits indexés de fictions, signatures contrôlées, pages live inaccessibles. Littoral et contraste de milieu, options à revoir hors notes. 1 844 sources / 1 660 URL, 111 propositions sur 67 étages dont 32 à K=0. Aucun score ou plan modifié.
+
+
+**28 décembre, 53ᵉ et 63ᵉ :** FNOAH53, FSUZ63, [F114](../cartes/lecteurs.md#étage-053) et [F115](../cartes/lecteurs.md#étage-063) : passages ciblés de deux fictions japonaises, seuil interne de labyrinthe et centre ouvert de place. Options hors notes, distinctes des décors IF. 1 846 sources / 1 662 URL, 113 propositions sur 69 étages dont 34 à K=0. Aucun score ou plan modifié.
