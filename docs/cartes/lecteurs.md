@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**107 propositions ou vérifications sur 64 étages.** Pour 29 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**109 propositions ou vérifications sur 66 étages.** Pour 31 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,13 +11,13 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 23 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 40 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 42 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [37ᵉ](#étage-037) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [52ᵉ](#étage-052) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [69ᵉ](#étage-069) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1035,6 +1035,24 @@ Le chapitre 64 donne un point de rencontre devant la porte de transfert du 32ᵉ
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 033
+
+**[Fiche et passages de référence](../../etages/033.md)** · connaissance du SAO initial 0 %
+
+### F110 · Continuité apparente entre bourg et hauteur fortifiée
+
+**Libre** · 神谷 キリン · texte<br>
+[SAO Intensive, chapitre 8](https://syosetu.org/novel/398698/10.html)
+
+Dans cette fiction, un bourg à architecture japonaise est desservi par une montée vers une fortification. Le changement de zone de sécurité se produit sur la voie sans changement visible de revêtement ou de style.
+
+**Usage proposé** — Tester une transition visuellement discrète entre deux zones d'usage, plutôt que poser systématiquement un mur ou une porte pour séparer leurs règles.<br>
+**Limite** — Variante libre, distincte du bourg western d'Integral Factor. Aucun toponyme, distance, climat ni seuil de sécurité retenu comme canon. Fiction de lecteur, passages du seuil seulement consultés, aucun asset repris.
+
+**Contrôle** — [Plan IF 33](https://saoif.nayu.fun/map/?lang=ja#floor/33) · [Fiche 33](../../etages/033.md)
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 034
 
 **[Fiche et passages de référence](../../etages/034.md)** · Aucune continuité forestière établie · connaissance du SAO initial 0 %
@@ -1180,6 +1198,24 @@ Après un transfert au 43ᵉ, une ruelle du quartier principal donne accès à u
 **Limite** — Le récit ne donne aucune distance mesurable. L’aspect du reste du quartier demeure inconnu.
 
 **Contrôle** — [Index SAOP · 43](https://w.atwiki.jp/saop/pages/410.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 044
+
+**[Fiche et passages de référence](../../etages/044.md)** · connaissance du SAO initial 0 %
+
+### F111 · Relief périphérique et ruine exploratoire
+
+**Libre** · あまねぎ · texte<br>
+[Fiction croisée SNK et SAO, chapitre 1](https://syosetu.org/novel/9400/1.html)
+
+Le récit place une ruine isolée sur un terrain de collines colorées du secteur nord. La périphérie reste partiellement inexplorée même lorsque le passage du plateau a été ouvert.
+
+**Usage proposé** — Examiner l'alternative d'une exploration périphérique facultative, avec une ruine servant de repère local.<br>
+**Limite** — Fiction croisée ; aucun nord, couleur, dimension, connexion au jardin ou à Petra-Pagina d'IF attestés dans le SAO original. Ouverture seulement consultée, aucun asset repris.
+
+**Contrôle** — [Plan IF 44](https://saoif.nayu.fun/map/?lang=ja#floor/44) · [Fiche 44](../../etages/044.md)
 
 [Retour aux étages](#accès-par-étage)
 

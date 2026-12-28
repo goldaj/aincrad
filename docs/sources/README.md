@@ -90,3 +90,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, IF 65 :** IF65D26, [texte japonais](integral-factor.md#65ᵉ--la-ville-transférée-ne-décrit-pas-le-terrain-dorigine) distinguant le cadre naturel préalable et une ville moderne transférée. 1 832 sources / 1 648 URL distinctes, aucun score ou plan modifié.
 
 **28 décembre, Hollow Fragment :** HFCRIQUE14, [texte japonais et six secteurs](jeux.md#hollow-area--six-secteurs-pas-six-plateaux-supplémentaires) recoupés avec hfo2, retour de mission non géographique. 1 833 sources / 1 649 URL distinctes, aucun score ou plan modifié.
+
+**28 décembre, deux premières options libres aux 33ᵉ et 44ᵉ :** FINT33 et FSNK44, passages japonais ciblés, [F110](../cartes/lecteurs.md#étage-033) et [F111](../cartes/lecteurs.md#étage-044). 1 835 sources / 1 651 URL, 109 propositions sur 66 étages dont 31 à K=0. Aucun score ou plan modifié.
