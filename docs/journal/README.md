@@ -466,3 +466,8 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Assistant** — Une mesure pendant l’essai sur écran révèle que l’échelle de résolution effective peut rester à 100 % après agrandissement alors qu’Auto prévoit une réduction. Rectifie une première suggestion de contournement, qui dépendait d’une valeur effectivement modifiée. Branche le signal de taille de la fenêtre et ajoute un [essai de redimensionnement](../plateau/essais.md#redimensionnement-de-la-fenêtre--031) pour la 0.3.1 en cours de montage à côté de la version déjà lancée.
 
 - **Assistant** — Livre localement la 0.3.1 dans son propre dossier. Le programme Windows réussit les douze vérifications d’agrandissement et de réduction avec une échelle automatique ou manuelle. Actualise le raccourci sans interrompre la partie lancée sur la version d’essai.
+
+### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
+
+- **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
+- **Assistant** — Organise les [compléments documentaires](../sources/complements-20261228/README.md) et leurs contrôles de provenance. Commence par un [contrôle de doublons](../sources/complements-20261228/00-demarrage.md). Les cinq volets ne modifient pas les plans ou le jeu ; aucune augmentation de K/E à cette étape.

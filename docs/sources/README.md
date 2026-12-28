@@ -46,3 +46,7 @@ Les [critères de séparation des mondes](../mondes.md) consignent aussi les pi�
 5. Pour les plateaux sans preuve spatiale propre au premier SAO, conserver la lacune tant qu’une publication ou un document visuel ne donne pas une attribution contrôlable.
 
 Ces priorités indiquent les pièces qui pourraient faire évoluer la carte.
+
+## Compléments de recherche à partir du 28 décembre 2026
+
+[Consulter les lots documentaires et leurs niveaux de vérification](complements-20261228/README.md). Les constats de ces lots restent distincts des compteurs de la version du 27 décembre jusqu'à intégration contrôlée dans les registres.
