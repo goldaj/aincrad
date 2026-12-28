@@ -616,3 +616,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 22 — [F107](../cartes/lecteurs.md#étage-023) : proposition libre de relief sec et quartier artisanal au 23ᵉ, à partir de deux ouvertures de chapitres du même auteur japonais (FJACK23A/B). Différence avec IF annoncée dans le préambule. 105 propositions sur 62 étages, 27 à K=0 ; 1 824 sources / 1 640 URL. Aucun score ou plan modifié.
 
 - **Assistant**, 17 h 26 — [F108](../cartes/lecteurs.md#étage-026) : première piste libre au 26ᵉ, variante de desserte d'une ville littorale (FBAO26, fiction croisée de lecteur). Ne pas la confondre avec le chemin à marée d'IF. 106 propositions sur 63 étages, 28 à K=0 ; 1 825 sources / 1 641 URL. Aucun score ou plan modifié.
+
+- **Assistant**, 17 h 28 — S et G1 §601–720 intégralement relus, [Aria](../sources/aria.md) : trois accès distincts de la pièce commune de la ferme, nuance orientation du seuil, divergence devant/sur le bord de fontaine. Départ par sentier boisé déjà connu, horaires G1 non recomptés. [Registre](../lectures.md) et [fiche 1](../../etages/001.md) complétés ; aucun score ni cote.
