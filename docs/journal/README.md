@@ -652,3 +652,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 18 h 23 — T1 §1401–1600 relus intégralement (1 600/2 902), [roman](../sources/sao-1-2.md), [55](../../etages/055.md), [75](../../etages/075.md), [50](../../etages/050.md) : distinction salle ronde et vitrages, oppositions des espaces d'attente de Collinia et marquage temporaire, logement de l'échoppe. [Registre](../lectures.md) complété ; aucune nouvelle observation codée, cote, score ou plan.
 
 - **Assistant**, 18 h 29 — [AJ03](../visuel/03.md) : 16 images 10:00–15:00, façades à arcades/lucarnes autour du site de transfert, relief des panneaux du 27ᵉ et décor saisonnier du 49ᵉ. [Registre visuel](../visuel/README.md) : 311 examens cumulés ; aucune nouvelle observation codée, cote, carte ou score. Suite 15:00–20:00.
+
+- **Assistant**, 18 h 31 — IF92STREAM/IF92D26 : deux annonces japonaises lues, [92](../../etages/092.md) et [dossier IF](../sources/integral-factor.md) ; diffusion 91 ≠ 92ᵉ, ancien château habité et revisité, aucun trajet inter-plateaux déduit. 1 829 sources / 1 645 URL. Pas de visuel, score, plan ou observation codée supplémentaire.
