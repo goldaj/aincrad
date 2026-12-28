@@ -53,7 +53,8 @@ Les textes et images d’origine restent dans les exemplaires consultés. L’at
 |---|---|---|
 | [AJ01](01.md#relecture-ciblée-de-la-cité-et-du-couchant--28-décembre-2026) | 00:00–10:00, 41 images à 15 s ; 02:31–03:11, 21 à 2 s ; 10:00–23:30, 55 images à 15 s (10:00 répété) | Revoir AJ02 par fenêtres ; détails intermédiaires AJ01 selon lacunes. |
 | [AJ02](02.md#deux-décors-de-production-à-rapprocher) | 5 images : 02:17, 03:20, 05:00, 17:55, 18:40 | Revue par fenêtres. |
-| [AJ08](08.md#décor-de-production-du-bord-deau) | 26 images, 07:01, 07:05–07:49 par pas de 2 s, 07:30 et 07:50 | Revue par fenêtres. |
+| [AJ08](08.md#décor-de-production-du-bord-deau) | 26 images, 07:01, 07:05–07:49 par pas de 2 s, 07:30 et 07:50 ; 11 images complémentaires 07:56–08:05 et 10:35 | Revue par fenêtres. |
+| [AJ09](09.md) | 7 images 10:39–10:41 et 16:34–16:37 | Revue par fenêtres. |
 | [AJ11](11.md#vue-de-production-sans-le-montage-narratif) | 9 images, 00:35–01:00 à instants ciblés | Revue par fenêtres. |
 
-**157 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 pour AJ01 dont une répétition de frontière, 40 auparavant). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
+**175 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
