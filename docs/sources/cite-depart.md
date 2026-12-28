@@ -86,3 +86,7 @@ Ces deux scènes ne permettent de compter ni les hôtels ni les lits de la ville
 ### Relecture visuelle complémentaire du début de la série
 
 [AJ01, contrôle du marché à 02:31–02:43 et de la venelle à 02:45–03:11](../visuel/01.md#relecture-ciblée-de-la-cité-et-du-couchant--28-décembre-2026) : opposition entre rue commerçante dégagée au centre et passage encaissé entre baies grillagées. L'arche, la tour coiffée et les toits visibles depuis le marché ne suffisent pas à localiser cette rue par rapport au centre ou à la porte de sortie. Garder ce rapprochement indépendant de la voie sud vers le marché citée par T2. Le seuil de mise en place des matériaux dans les plans du projet reste une décision de conception, pas une mesure de cette image.
+
+### Contrôle de vocabulaire du premier roman (28 décembre 2026)
+
+T1 §258 présente des réverbères là où le passage japonais [EX31](dengeki.md#ex31) apporte les arbres d'alignement. Conserver le japonais pour le mobilier végétal ; la traduction française ne suffit pas à compter des luminaires ou à éliminer des arbres. T1 §307 puis §369 distinguent la notion de château (Aincrad tout entier) du palais au nord de la place (§361). Ces deux désignations ne justifient pas un second palais. Aucun nouveau tracé.
