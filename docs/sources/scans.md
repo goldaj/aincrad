@@ -51,3 +51,7 @@ Les numéros du tableau sont ceux du lecteur. Sur F9 et F10 la pagination imprim
 Pour choisir une ambiance sonore, on peut rapprocher F9 p. 248, le moulin de Tolbana dans [Aria §4](dengeki.md#exp4) et le souvenir de la chapelle de la ville initiale en T4 §2251. L’indication fonctionnelle se répète. La mécanique, le timbre et l’implantation doivent être vérifiés ville par ville.
 
 Le contrôle suivant complète la piste du 9ᵉ. Le château est nommé et décrit à distance dans [Progressive 3](progressive-3.md). Cette preuve indépendante concerne le bâtiment, alors que le rappel de SAO 10 p. 247 ne décrit que l’objet.
+
+### Nouvelle passe des images F1
+
+Pages du lecteur 1–9 examinées le 28 décembre : la planche p. 3 est rapprochée du commerce d'Algade de T1 §603, p. 7 de la description générale et p. 9 du prologue. La perspective du château n'est pas un plan à l'échelle. [Dossier SAO 1–2](sao-1-2.md), [registre des lectures](../lectures.md). Les planches non attribuées ne sont pas projetées sur une fiche de plateau.
