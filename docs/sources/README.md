@@ -60,3 +60,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **28 décembre, projets de lecteurs :** deux notices nouvelles FLIVJP et FPMCPURPLE, dont [trois variantes libres aux 15ᵉ–17ᵉ et un contrôle de mauvaise attribution](../cartes/lecteurs.md#contrôles-de-provenance-supplémentaires--28-décembre-2026). Registre **1 811 sources / 1 627 liens distincts**, 99 propositions de lecteurs, 60 étages inchangés. Aucun score, plan ou observation du roman modifié ; classeur à régénérer plus tard.
 
 **28 décembre, entretiens complémentaires :** BNFUTAMI2018 explique [la continuation console volontaire](jeux.md), EOFAM2026 qualifie [les dimensions évoquées et le recours partiel à Progressive](echoes.md). 1 813 identifiants / 1 629 adresses distinctes, aucun relevé géométrique supplémentaire.
+
+**28 décembre, projets Minecraft :** FMCALYA, FMCASURA et FMCLEF qualifiés dans le [comparatif lecteurs](../cartes/lecteurs.md). Une variante d'îlot/berge ajoutée au 1ᵉʳ (F102), 100 propositions sur 60 étages. Registre 1 816 identifiants / 1 632 URL, pas de nouveau score ni de plan.

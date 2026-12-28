@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**99 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**100 propositions ou vérifications sur 60 étages.** Pour 25 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -11,7 +11,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 21 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 20 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 35 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Libre | 36 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 12 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
@@ -52,7 +52,22 @@ Le [relevé de 64 plans d’Integral Factor](../sources/integral-factor-plans.md
 
 Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent des milieux là où la numérotation seule, un autre monde ou une traduction disputée ne suffisent pas. Une ville de lecteurs n’hérite pas automatiquement du port, des remparts ou des environs d’un autre projet. [D272](../divergences.md#d272) · [D273](../divergences.md#d273).
 
+### Contrôles de provenance de trois cartes Minecraft (28 décembre)
+
+- [Alyaaa](https://www.curseforge.com/minecraft/worlds/sao-map-floor-1) (FMCALYA, dernière version indiquée juillet 2025) distingue explicitement des localités conçues pour sa carte. La [galerie](https://www.curseforge.com/minecraft/worlds/sao-map-floor-1/gallery) ne fournit pas d'image examinable ; licence tous droits réservés. Aucun lien métrique aux romans ou localisation d'un village retenus.
+- [Lerfing](https://www.planetminecraft.com/project/sword-art-online-map-project-aincrad-100-floors/) (FMCLEF) affiche 100 % mais le texte et les annonces V2 ne détaillent pas les cent plateaux. Les ajouts décrits concernent notamment des villages et milieux neigeux/désertiques sans localisation individuelle. Ne pas convertir l'annonce en preuve que les plateaux inconnus possèdent une carte consultée.
+- [AsuraZoma95](https://www.planetminecraft.com/project/aincrad-sao-rpg-server/) (FMCASURA, journal du 26 juin 2015) annonce les cent étages mais la notice ne propose explicitement que le premier à la consultation téléchargeable, et désigne le rendu en vue d'ensemble comme une ébauche. Trois images effectivement examinées, dont l'îlot et Tolbana. Les modifications de la place, des routes et maisons sont déclarées propres au jeu ; ne pas déduire une carte canonique.
+
 ## Étage 001
+
+### F102 · Îlot et berge dans une ébauche de lecteur
+
+**Libre** · AsuraZoma95 · carte et images<br>
+[Projet](https://www.planetminecraft.com/project/aincrad-sao-rpg-server/) · [ébauche du plateau](https://static.planetminecraft.com/files/resource_media/screenshot/1447/aincrad18356157_lrg.jpg) · [vue de berge](https://static.planetminecraft.com/files/resource_media/screenshot/1447/48356170_lrg.jpg)
+
+La vue d'ensemble sépare une zone aquatique à îlot d'une succession de bassins ; la vue de terrain montre une rive claire aménagée en gradins, une forêt et un relief arrondi. Une troisième image, [Tolbana de nuit](https://static.planetminecraft.com/files/resource_media/screenshot/1515/2015-04-10_2031198819638_lrg.jpg), propose une place avec fontaine et massifs de verdure, façades et chaussées. Il manque un raccord vérifié entre les lieux, l'orientation et l'échelle.
+
+**Usage proposé** — Comparer la transition rive-forêt en variante libre. Ne pas imposer l'île ni son tracé ; l'auteur qualifie lui-même la vue de brouillon. Droits de reproduction non établis, liens seulement. **Contrôle** — [Aria](../sources/aria.md), [AJ01](../visuel/01.md).
 
 **[Fiche et passages de référence](../../etages/001.md)** · De la Cité du Départ à Tolbana · connaissance du SAO initial 90 %
 
