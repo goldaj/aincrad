@@ -2,7 +2,7 @@
 
 [Atlas](../README.md) · [Cartes et coupes](cartes/README.md) · [Registre des lectures](lectures.md) · [Divergences](divergences.md)
 
-Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l’eau, une forêt et, sur le côté où la dalle s’arrête, un horizon de nuages. Cette possibilité de voir le ciel latéralement sous un plafond massif est une contrainte plus générale que la forme d’un village. Elle se retrouve dans la description de la lumière du soir au 74ᵉ et dans la vue depuis le chalet du 22ᵉ.
+Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l’eau, une forêt et, sur le côté où la dalle s’arrête, un horizon de nuages. Cette possibilité de voir le ciel latéralement sous un plafond massif est une contrainte plus générale que la forme d’un village. F1 p. 68 décrit l’ouverture habituelle du bord, entre les piliers porteurs, dans le contexte du 74ᵉ ; cela ne fixe ni le nombre ni l’espacement des supports. [Relecture F1](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f1--pages-6572). Elle se retrouve dans la description de la lumière du soir au 74ᵉ et dans la vue depuis le chalet du 22ᵉ.
 
 ## Forme et échelle
 
