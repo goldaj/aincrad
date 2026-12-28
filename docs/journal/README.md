@@ -765,3 +765,6 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 
 
 - **Assistant**, 21 h 51 — [Galerie officielle IF, Monde](../sources/integral-factor.md#deux-plans-du-premier-plateau) : huit vues en développement examinées, liens directs intégrés aux comparaisons [1ᵉʳ](../../etages/001.md#versions-des-jeux) et arrière-plans non localisés. Aucune attribution nouvelle, ni image copiée, ni score, ni plan. Source ifsite existante actualisée.
+
+
+- **Assistant**, 21 h 56 — Reprise du stock [AJ03](../visuel/03.md) et [AJ04](../visuel/04.md) : 24 vues revues, 15 retenues (12 rattachées aux fiches 27,28,35,47,49 ; trois décors non localisés uniquement liés à leurs passages AJ03), neuf écartées pour redondance ou faible intérêt spatial. [Stockage privé](https://github.com/goldaj/aincrad-visual-references/commit/0cba30f6fc099459d3685b39ce50b3a50d4e9822) : 69 fichiers contrôlés, 67 anime/2 planches F1. Tous les liens sont directement au constat correspondant, pas de nouvelle observation, cote, score ou modification du jeu. Suite : AJ05 et réexamens du stock restant.
