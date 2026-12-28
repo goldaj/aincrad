@@ -35,6 +35,12 @@ Le [guide de Mudauchi](https://mudauchi.info/saohr/348) montre les plans de quat
 
 Les cartes des sections ont le même en-tête 未完層部. L’auteur du guide les distingue par leur numéro dans cette région. Une recherche « Aincrad 3 » peut donc ramener le mauvais milieu. [D221](../divergences.md#d221)
 
+### Jewel Peak et jardin suspendu : deux types de liaison
+
+Le [communiqué relayé par Dengeki le 13 mai 2016](https://dengekionline.com/elem/000/001/269/1269571/) (HRLAKES16) décrit Jewel Peak (ジュエルピーク湖沼群) comme un secteur parcouru d'eau courante. Il se situe dans Sword Art: Origin, monde reconstruit, non dans l'Aincrad numéroté de SAO. La [présentation PlayStation déjà recensée](https://blog.ja.playstation.com/2016/05/13/20160513-saohr/) reprend la même campagne ; pas de second témoin indépendant ni de géométrie des lacs déduite.
+
+Le [guide de joueur Grimm Tsushin](https://xn--zck9awe6d820vk6qg9be46k.com/saohorou/26319/) (HRROUTE16, octobre 2016, actualisé janvier 2017) distingue deux points d'arrivée du jardin suspendu de La Fastal (ラ・ファスタル空中庭園) : portail avant depuis un transfert de la source Waanfall et portail arrière par un transfert de Sedol. Le guide différencie ainsi accès fonctionnels et chemin intérieur ; l'ordre de progression ne suffit ni à établir une route continue entre source et jardin ni à orienter ses portes. Le jardin n'est pas celui de l'[extension Cordia de Hollow Fragment](jeux.md#hollow-area--extension-de-juillet-2014-et-deux-jardins-distincts). Aucun plan ou image effectivement examiné, noms anglais indicatifs. Ne pas attribuer ce jardin, les marais ou les lacs à un étage sans autre preuve.
+
 ## End World et Code Register
 
 **End World** — Le [communiqué japonais et ses treize images](https://www.4gamer.net/games/181/G018100/20130301029/) permettent d’identifier l’interface de GREE. La figure 001 montre la silhouette du château à l’arrière-plan. La figure 003, intitulée 階層選択, donne un numéro explicite pour une bande de prairie. La figure 005 montre une autre prairie sans preuve qu’il s’agisse du même endroit. On ne peut pas mesurer le disque d’après le dessin de fond ni placer la ville en utilisant ces deux vues.
