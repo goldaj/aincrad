@@ -635,3 +635,5 @@ Séance distincte du suivi de la promenade. Horaires UTC des messages accessible
 - **Assistant**, 17 h 42 — [F109](../cartes/lecteurs.md#étage-042) : première option libre au 42ᵉ, habitat forestier et source chaude en clairière (FSYD42, fiction de lecteur anglophone). Aucun rattachement à Jewelime. 107 propositions sur 64 étages, 29 à K=0 ; 1 827 sources / 1 643 URL. Aucun score ou plan modifié.
 
 - **Assistant**, 17 h 48 — [AJ03](../visuel/03.md) : 16 images 00:00–05:00, vérification des deux niveaux visibles de façade, ossature et soubassement de taverne, mur à joints plantés de la halte, sans rattachement géométrique supplémentaire. [Registre visuel](../visuel/README.md) : 279 examens cumulés ; aucune nouvelle observation codée, cote ou score. Suite 05:00–10:00.
+
+- **Assistant**, 18 h 00 — [AJ03](../visuel/03.md) : 16 images 05:00–10:00, organisation intérieure, retrait du portail et ressauts maçonnés au canal, grille dans un retrait à 09:20 ; pas de seconde rive confirmée ni de nouveau raccord. [Registre visuel](../visuel/README.md) : 295 examens cumulés. Aucun score, cote ou plan modifié.
