@@ -8,12 +8,16 @@ Une rue peut conduire au même endroit dans plusieurs récits et n’avoir qu’
 
 | Témoin | Passage et niveau de contrôle |
 |---|---|
-| [Memorable Song, livret d’Aria](https://sao-p.net/aria/bddvd/) | La présentation japonaise nomme レーゼルの村 à l’extrémité du 1ᵉʳ. Le récit de Kawahara a été lu par passages en traduction chinoise de 拉斯观测组, trad. 日暮樱花, billet du 25 juillet 2022, sections 2 à 4. Repère MSZH. |
+| [Memorable Song, livret d’Aria](https://sao-p.net/aria/bddvd/) | La présentation japonaise nomme レーゼルの村 à l’extrémité du 1ᵉʳ. Le récit de Kawahara a été lu par passages en traduction chinoise de 拉斯观测组, trad. 日暮樱花, billet du 25 juillet 2022, sections 2 à 4. Repère MSZH. [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) (MSJP), cinq écrans gratuits intégralement lus en japonais le 29 décembre ; ils couvrent l'ouverture seulement. |
 | [Curable Pain, livret de Scherzo](https://sao-p.net/bddvd/) | Récit de Kawahara, traduction chinoise de 拉斯观测组, billet du 26 juin 2023, sections 1 à 5 et passage de la terrasse. Repère CPZH. [Curable Pain JP, p. 4–15](https://sao-p.net/bddvd/sample/) (CPJP), six doubles pages gratuites lues en entier, sections 1 et début 2 seulement. L’[erratum japonais](https://sao-p.net/news/?id=63067) corrige ズムフト en ウルバス, p. 13, l. 13. [D113](../divergences.md#d113). |
 | [Aria et interlude transmis](../lectures.md) | S et G1 pour la falaise, G2 pour la rue principale, les toits et l’observation vers la place. G2 est en anglais. Son premier repère de ville est le §2. |
 | [Croquis de lecteurs, version 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) et [notice de Curable Pain](https://w.atwiki.jp/saop/pages/925.html) | Deux pistes secondaires. La carte concorde avec l’emplacement relaté du village et l’index signale une terrasse. Ils peuvent dépendre des mêmes livrets. |
 
 Les liens des deux récits pointent vers leur édition japonaise. Les directions et mesures provenant des traductions sont **provisoires**. Les dessins qui suivent transcrivent des relations, sans échelle et sans reprise de planche.
+
+## 1ᵉʳ · Confirmation japonaise du bois et du relief
+
+[Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) (5/5 écrans, quatre doubles pages et une page finale). P. 2–4 : souvenirs du monde réel et fenêtre d'interface, pas de décor d'Aincrad. P. 5–6 : la sous-face de l'étage supérieur couvre le ciel, des nuages gris et une pluie froide arrivent ; la narratrice relie un changement météo soudain au passage du château à travers des nuages. L'estimation de pluie imminente ne mesure ni vitesse, altitude ni tranche de climat permanent. P. 6 : le bois d’Horunka (ホルンカの森) s'étend à l'ouest du premier plateau ; le relief rocheux ダルハリ地塁 le sépare en deux parties nord/sud, avec une cavité au nord du bois qui est, selon la bêta-testeuse, le parcours optimal pour deux joueurs. P. 7 : intention de traverser le relief vers Tolbana au nord le lendemain, non trajet accompli. P. 8–10 : scène de combat évoquée et marche sous pluie, sans autre localisation. Aucun tracé métrique, aucune ouverture de porte urbaine directement dite dans ces pages. La notice annonce レーゼル ; le village, les deux places et les trois franchissements des sections 2–4 ne sont pas atteints par cet extrait. D161/D162 restent ouverts. La mention des nuages est une explication narrative propre au film, pas une prescription physique de l'atlas.
 
 ## 1ᵉʳ · Deux places à レーゼル
 
