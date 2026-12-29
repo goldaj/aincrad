@@ -1359,7 +1359,7 @@ T1 §2422–2449 décrit la galerie, la porte et la salle de la tour d’origine
 
 **Incidence sur la carte**
 
-Limiter le rapprochement à la forme générale en dôme. Conserver les lianes et le semis d’ouvertures dans la variante d’un autre jeu.
+Limiter le rapprochement à la forme générale en dôme. Conserver les lianes et le semis d’ouvertures dans la variante d’un autre jeu. [AJ14 04:20 · motif apical de la voûte](https://github.com/goldaj/aincrad-visual-references/blob/d04601e5a926967be9d0e6f2dee8ecc7c06c0ea6/etages/075/anime/AJ14-0260000-dome-voute-motif-apical.jpg), vue locale vérifiée le 29 décembre : bandes sombres effilées et motif pâle, sans feuille ou liane identifiable. D64 maintenue, cette vue n'établit ni végétation, ni ouverture ou source lumineuse physique.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -3175,7 +3175,7 @@ Le théâtre est un bon point de comparaison visuelle. Un même théâtre ne suf
 Sur la vue générale du guide japonais, la zone 26 est à droite de la zone 6. Les secteurs nord et est du désert bordent l’approche de Marome. Le parcours de sortie vers la route de l’arbre de pierre se développe au-dessus de la ville sur ces plans.<br>
 [Echoes · Le guide complet](https://dengekionline.com/article/202609/89447) · [Echoes · Kamigame · désert](https://kamigame.jp/sao-eoa/page/430529418163688078.html) · [Echoes · Kamigame · Marome](https://kamigame.jp/sao-eoa/page/430537051411082676.html) · [Echoes · Gamecap · itinéraires](https://gamecap.jp/eoasao/quest.html)
 
-Le guide anglais The Games Wiki évoque une arrivée par les sables de l’ouest depuis la ville principale. Une indication d’itinéraire ne donne pas nécessairement l’azimut à vol d’oiseau.<br>
+Le guide anglais The Games Wiki évoque une arrivée par les sables de l’ouest depuis la ville principale. Une indication d’itinéraire ne donne pas nécessairement l’azimut à vol d’oiseau. Le [répertoire mis à jour](https://thegameswiki.com/echoes-of-aincrad/map/floor-2?m=eastern-trochhi-grasslands-region,central-wilderness-region,western-primordial-sands-region,western-badlands-region,grasslands-of-the-sacred-cow-region,sacred-mountain-of-lulue-region) et le [guide Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/marome-village) répètent le trajet par les sables occidentaux, mais le répertoire précise que les repères sont groupés par zones et ne donnent pas de coordonnées ; même site secondaire assisté par IA, non confirmation indépendante.<br>
 [Echoes · Urbus et Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/floor-2-urbus) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
 
 **Incidence sur la carte**
@@ -3198,7 +3198,7 @@ La vue du puits et son repère vont de pair. Le repère est à gauche de l’axe
 
 **Incidence sur la carte**
 
-Retenir la relation locale, à gauche pour un lecteur qui regarde le plan porte en bas. L’alignement des cartes intérieure et extérieure n’est pas garanti. Les légendes semblables ne permettent pas de fixer le nord géographique du quartier.
+Retenir la relation locale, à gauche pour un lecteur qui regarde le plan porte en bas. L’alignement des cartes intérieure et extérieure n’est pas garanti. Les légendes semblables ne permettent pas de fixer le nord géographique du quartier. Le [guide anglophone Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/marome-village) désigne aussi le sud-est dans sa liste de collecte ; sa [capture](https://1cb6tlwvfkhv5nag.public.blob.vercel-storage.com/games/echoes-of-aincrad/wiki/echoes-of-aincrad-marome-village-de03635f0744d25192.webp) ne porte pas de repère nord absolu vérifié, ni identification directe du puits. Ne pas traiter la répétition comme une nouvelle concordance indépendante.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
