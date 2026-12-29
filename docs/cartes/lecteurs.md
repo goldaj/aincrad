@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**148 propositions ou vérifications sur 95 étages.** Pour 59 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**151 propositions ou vérifications sur 98 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,14 +10,14 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 42 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 45 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [77ᵉ](#étage-077) · [78ᵉ](#étage-078) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [84ᵉ](#étage-084) · [85ᵉ](#étage-085) · [86ᵉ](#étage-086) · [87ᵉ](#étage-087) · [88ᵉ](#étage-088) · [89ᵉ](#étage-089) · [90ᵉ](#étage-090) · [91ᵉ](#étage-091) · [92ᵉ](#étage-092) · [93ᵉ](#étage-093) · [94ᵉ](#étage-094) · [95ᵉ](#étage-095) · [96ᵉ](#étage-096) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [77ᵉ](#étage-077) · [78ᵉ](#étage-078) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [84ᵉ](#étage-084) · [85ᵉ](#étage-085) · [86ᵉ](#étage-086) · [87ᵉ](#étage-087) · [88ᵉ](#étage-088) · [89ᵉ](#étage-089) · [90ᵉ](#étage-090) · [91ᵉ](#étage-091) · [92ᵉ](#étage-092) · [93ᵉ](#étage-093) · [94ᵉ](#étage-094) · [95ᵉ](#étage-095) · [96ᵉ](#étage-096) · [97ᵉ](#étage-097) · [98ᵉ](#étage-098) · [99ᵉ](#étage-099) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -2360,6 +2360,60 @@ Le château est décrit comme un volume vertical depuis la gorge du 95, avec rem
 **Limite** — Campagne D&D de lecteur, monde alternatif. Ramparts et bourg ne confirment ni les verrous HF ni la cour d'eau et la ménagerie IF ; les salles mobiles relèvent du système fictif. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
 
 **Contrôle** — [HF](https://hf.saokouryaku.com/kouryaku/kaisou/96sou.php) · [IM](https://saokouryaku.com/kouryaku/96sou.html) · [IF](https://dengekionline.com/article/202501/31352).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 097
+
+**[Fiche et passages de référence](../../etages/097.md)** · connaissance 0 %
+
+### F151 · Plateau d'orage et abris de pierre
+
+**Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
+[Storm Vestibule](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16f2-71f8-8511-3ab741efc8a5)
+
+La campagne décrit un plateau sombre aux dalles de roche, piliers marqués par la foudre et gorges couvertes de végétation basse. Les abris prennent place sous des arches ; une ville partiellement enfouie occupe un bassin plus calme.
+
+**Usage proposé** — Étudier le contraste de l'exposition au vent et des zones abritées, sans imposer de météo permanente.<br>
+**Limite** — Campagne D&D de lecteur, monde alternatif. L'orage et les abris n'établissent ni le volume funéraire ni les niveaux du dédale de HF. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
+
+**Contrôle** — [HF](https://hf.saokouryaku.com/kouryaku/kaisou/97sou.php) · [IM](https://saokouryaku.com/kouryaku/97sou.html).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 098
+
+**[Fiche et passages de référence](../../etages/098.md)** · connaissance 0 %
+
+### F152 · Terrasses de verre noir et refuge minimal
+
+**Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
+[Obsidian Reach](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16f2-7350-bc75-8e3a4d13d5f1)
+
+La campagne propose des replats tranchants en verre volcanique noir, un air froid et une lumière stellaire sans soleil visible. Une citadelle sombre resserrée et un unique abri sont mentionnés, sans ville importante.
+
+**Usage proposé** — Examiner un relief quasi nu et un contraste lumière/ombre, en gardant ouverte la composition des tours.<br>
+**Limite** — Campagne D&D de lecteur, monde alternatif. Ni verre, ni absence de soleil, ni citadelle ne confirment les deux ou trois tours des jeux. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
+
+**Contrôle** — [HF](https://hf.saokouryaku.com/kouryaku/kaisou/98sou.php) · [IM](https://saokouryaku.com/kouryaku/98sou.html).
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 099
+
+**[Fiche et passages de référence](../../etages/099.md)** · connaissance 0 %
+
+### F153 · Ville-forteresse, galeries et hautes voûtes
+
+**Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
+[Granite Palace](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16f2-7450-97a1-e4d076d263e4)
+
+Une ville-forteresse de granit gris est proposée, avec murs massifs, galeries métalliques, salles cérémonielles très longues, torches et voûtes qui disparaissent dans l'ombre. Casernes et forges y sont situées.
+
+**Usage proposé** — Examiner les changements d'échelle intérieure et une enceinte sobre en pierre, sans en déduire une longueur ni un tracé.<br>
+**Limite** — Campagne D&D de lecteur, monde alternatif. Ni le matériau ni la dimension des salles ne sont établis dans le premier SAO ; les îles et cascades d'IF sont une autre proposition. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
+
+**Contrôle** — [HF](https://hf.saokouryaku.com/kouryaku/kaisou/99sou.php) · [IM](https://saokouryaku.com/kouryaku/99sou.html) · [IF](https://www.4gamer.net/games/396/G039655/20221013117/).
 
 [Retour aux étages](#accès-par-étage)
 
