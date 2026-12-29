@@ -4582,7 +4582,7 @@ Ne pas utiliser l’îlot septentrional du Nouvel Aincrad pour fixer la seconde 
 
 **Inversion répétée ou différence de version à établir** · [47ᵉ](../etages/047.md)
 
-T2 §385 et 400 ainsi que F2 p. 51 et 53 donnent le nord pour la porte puis la marche. La forêt de fleurs géantes est au nord dans ces versions.<br>
+T2 §385 et 400 ainsi que F2 p. 51 et 53 donnent le nord pour la porte puis la marche. La forêt de fleurs géantes est au nord dans ces versions. Le contrôle visuel des pages F2 49–56 confirme ces deux mentions distinctes et le pont p. 56, sans fournir de carte ni nouvelle confirmation indépendante de T2. [Relecture](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-4956).<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 Le chinois traditionnel de SAO 2 donne la porte sud puis une marche au sud. Les §72 et 88 du lot 6–9 d’Ex1 traduisent aussi un parcours au sud. Dans les deux cas, la forêt de fleurs géantes reste au nord. Le japonais vérifié situe la colline au sud.<br>
