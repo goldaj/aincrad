@@ -108,12 +108,12 @@ def baie(m, x, y, z, w, h, *, arc=True, barres=0, tons="9c8572", vitrine=False):
         for signe in (-1, 1):
             m.bloc((signe * (r + l * 0.5), 0.5 * k, 0.031), (l, k, 0.132), tons, GRÈS)
         if barres and m.pres:
-            col = "86948a" if barres >= 7 else "604843"
-            e = 0.013 if barres >= 7 else 0.018
+            col = "77766d" if barres >= 7 else "604843"
+            e = 0.009 if barres >= 7 else 0.018
             for i in range(1, barres + 1):
                 a = w * i / (barres + 1) - r
                 m.fut((a, 0.0, 0.057), (a, k, 0.057), e, e, col, FER, 6, cap=False)
-            m.fut((-r, k - 0.017, 0.061), (r, k - 0.017, 0.061), 0.021, 0.021, col, FER, 7, cap=False)
+            m.fut((-r, k - 0.017, 0.061), (r, k - 0.017, 0.061), 0.014, 0.014, col, FER, 7, cap=False)
             if vitrine:
                 for j in range(1, 6):
                     a = k * j / 6.0
@@ -211,7 +211,7 @@ def maison(m, j, s, f, a, b, h, k):
             baie(m, 9.979 - (a + b) * 0.5, 1.582, 0, 0.943, 1.579, barres=7, tons="d7bc91")
         elif j == 5:
             for xx in (-0.661, 0.012, 0.693):
-                baie(m, xx, 1.572, 0, 0.418, 0.649, arc=False, tons="c3a17c")
+                baie(m, xx, 1.512, 0, 0.388, 0.357, arc=False, tons="c3a17c")
         elif a > 0.0:
             for i in (-1, 1):
                 baie(
@@ -256,12 +256,22 @@ def beffroi(m):
     m.couronne(x, 7.713, z, 1.475, 0.122, "efd8aa", GRÈS, n)
     m.couronne(x, 9.533, z, 1.876, 0.105, "673f3a", BOIS, n)
     m.moulure(x, 9.623, z, 1.902, 0.108, "b46952", GRÈS, n)
-    m.fleche(x, 9.653, z, 1.886, 2.788, "rouge", n)
-    m.fut((x, 12.295, z), (x, 12.719, z), 0.044, 0.009, "eace8b", LAITON, 8)
-    m.boule((x, 12.428, z), (0.076, 0.097, 0.076), IVOIRE, LAITON, 8)
+    m.fleche(x, 9.653, z, 1.886, 2.612, "rouge", n)
+    m.fut((x, 12.197, z), (x, 12.465, z), 0.044, 0.009, "eace8b", LAITON, 8)
+    m.boule((x, 12.29, z), (0.076, 0.097, 0.076), IVOIRE, LAITON, 8)
     if not m.lisible:
         return
-    m.couronne(x, 8.723, z, 0.424, 1.699, "50413b", BOIS, 14)
+    m.couronne(x, 8.704, z, 0.872, 1.756, "372f38", BOIS, 18)
+    # La main courante et ses losanges se détachent devant le noyau sombre.
+    for y, r, t in ((7.421, 1.36, 0.033), (7.817, 1.326, 0.039), (8.163, 1.317, 0.034), (8.219, 1.299, 0.022)):
+        m.couronne(x, y, z, r, t, "996449", LAITON, n)
+    for i in range(60):
+        with m.repere(x, 0.0, z, tau * i / 60.0):
+            for s in (-1, 1):
+                m.poutre((-0.069 * s, 7.838, 1.27), (0.069 * s, 8.149, 1.27), 0.027, "b69059", LAITON, 0.03)
+        if m.pres and i % 2 == 0:
+            with m.repere(x, 0.0, z, tau * i / 60.0):
+                m.bloc((0, 6.926, 1.372), (0.092, 0.166, 0.024), "423730", FER)
     for i in range(10):
         a = tau * i / 10
         with m.repere(x, 0, z, a):
@@ -281,13 +291,15 @@ def darses(m):
     """La coupole vue en bout de rue dépasse le toit du rempart occidental."""
     for x, z, y, r, h, ton in [
         (-7.684, -5.173, 8.819, 2.637, 2.624, "535467"),
-        (-5.279, -4.262, 8.442, 1.367, 1.774, "737280"),
+        (-5.225, -4.138, 8.652, 1.54, 1.768, "97939a"),
         (-6.536, -6.871, 8.427, 1.755, 1.862, "535062"),
     ]:
-        n = m.echelle(36, 20, 12)
+        n = m.echelle(64, 32, 16)
         m.couronne(x, (7.7 + y) * 0.5, z, r * 0.95, y - 7.69, "d2bda6", GRÈS, n)
         m.moulure(x, y, z, r, 0.144, "d9cdb5", GRÈS, n)
-        m.dome(x, y + 0.051, z, r, h, ton, FER, n, True)
+        arcs = m.echelle(18, 9, 6)
+        meridien = [(h * sin(i * 1.564 / arcs), r * cos(i * 1.564 / arcs)) for i in range(arcs + 1)]
+        tour(m, (x, y + 0.051, z), meridien, ton, FER, n, nuance=0.002, doux=0.97)
         m.fut((x, y + h - 0.067, z), (x, y + h + 0.495, z), 0.048, 0.006, FER_NOIR, FER, 8)
         if m.pres:
             for i in range(20):

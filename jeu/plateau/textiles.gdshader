@@ -36,7 +36,7 @@ void fragment() {
 	float feu=pan(p.x,3.272,3.957,.079)*pan(p.z,9.376,16.891,.352);
 	float auvent=pan(p.z-.321*(3.211-p.y),11.872,15.819,.081)*(1.-smoothstep(3.92,4.122,p.y));
 	float niche=feu*auvent;
-	float abri=max(toile(p,-1.863,16.153,20.239,2.123),toile(p,-1.863,11.727,15.283,2.132));
+	float abri=max(toile(p,-1.876,16.153,19.505,2.079),toile(p,-1.863,11.727,15.283,2.132));
 	abri=max(abri,toile(p,-1.34,6.892,10.719,2.042));
 	float reflet=pan(p.x,2.45,8.94,.104)*pan(p.z,17.584,17.794,.021);
 	float fond=pan(p.z,15.868,17.672,.024)*pan(p.x,2.305,2.62,.029);
@@ -67,17 +67,26 @@ void fragment() {
 	if(sol>.0) {
 		float humidite=poussiere(p.xz*.113+grain*.052);
 		float lichen=smoothstep(.33,.86,humidite+.179*cos(.46*p.z));
-		vec3 pierre=couche*mix(vec3(.123,.149,.106),vec3(1.287,1.741,1.241),jour);
+		vec3 pierre=couche*mix(vec3(.123,.149,.106),vec3(1.027,1.277,1.012),jour);
 		pierre=mix(pierre,pierre*vec3(.741,1.094,.469),lichen*.718);
 		pierre*=1.-.34*smoothstep(.916,3.24,abs(p.x));
 		pierre*=1.-.343*arc;
-		float store=smoothstep(-.162,.176,p.x+.099*cos(1.63*p.z)+.004);
+		// Cassure de l'ombre entre l'étal et la saillie d'angle.
+		float plis=.037*sin(2.84*p.z)+.016*cos(8.166*p.z);
+		float saillie=.093*(p.z-16.412)+.653*smoothstep(17.084,17.274,p.z)-.241*smoothstep(17.56,18.493,p.z);
+		saillie=clamp(saillie,-.331,.761);
+		float store=smoothstep(-.079,.057,p.x+plis+saillie-.022);
 		store*=pan(p.z,9.31,20.781,.782);
-		pierre*=1.-.808*store*jour;
+		// La galerie et le store interceptent le même jour. Le rebond
+		// reste unique dans leur recouvrement, y compris sur les joints.
+		vec3 ombre_portee=couche*vec3(.113,.184,.128)*(.78+.36*humidite);
+		pierre=mix(pierre,ombre_portee,store);
 		pierre*=1.-.306*pan(p.x,-4.46,-1.62,.242)*aile;
 		float vert=poussiere(p.xz*.147+humidite*.03);
-		pierre+=(vec3(.362,.315,.093)*smoothstep(.26,.671,vert)+vec3(.066,.36,.158)*smoothstep(.33,.661,humidite)-.116)*jour*(1.-store);
-		pierre*=1.-.128*pan(p.z,14.61,18.86,.42)*smoothstep(.169,.661,humidite);
+		pierre+=(vec3(.256,.261,.074)*smoothstep(.23,.677,vert)+vec3(.127,.324,.173)*smoothstep(.33,.661,humidite)-.136)*jour*(1.-store);
+		pierre*=1.-.162*pan(p.z,14.61,18.86,.42)*smoothstep(.127,.694,humidite);
+		pierre=mix(pierre,pierre*vec3(.514,.899,.719)+vec3(.044,.091,.062),pan(p.x,-2.16,-.192,.386)*pan(p.z,15.632,19.194,.75)*jour*.822*(1.-store));
+		pierre=mix(pierre,pierre*vec3(1.057,.784,.708)+vec3(.124,.021,.022),pan(p.x,-.89,.291,.331)*pan(p.z,16.59,17.666,.318)*(1.-store)*jour);
 		float contact=.0;
 		for(int j=0;j<7;j++){
 			vec2 pot=j==0?vec2(1.518,11.831):j==1?vec2(1.537,12.56):j==2?vec2(.822,18.62):j==3?vec2(1.924,18.136):j==4?vec2(-2.057,19.39):j==5?vec2(-2.159,18.243):vec2(-2.122,17.536);
@@ -131,11 +140,13 @@ void fragment() {
 			float glacure=pow(max(.0,dot(n,normalize(vec3(-.821,.42,.287)))),6.);
 			ton=mix(couche,vec3(dot(couche,vec3(.272,.625,.103))),.716)*(.196+.213*n.y);
 			ton+=(.127+.974*pot)*gris*(.003+.065*bord+.016*liseret+.482*lobe+.114*brillant+.173*vernis+.247*glacure);
-			ton+=vec3(.356,.366,.328)*(1.-pot)*pow(max(.0,dot(n,normalize(vec3(.44,.07,.87)))),11.);
+			ton+=vec3(.363,.397,.328)*(1.-pot)*pow(max(.0,dot(n,normalize(vec3(.44,.07,.87)))),11.);
 			ton*=.582+.43*smoothstep(.051,.861,p.y);
 			ton+=vec3(.022,.029,.028)*liseret*(.8+grain);
 			ton*=.683+.36*grain+.341*poussiere((p.zy+.73*p.x)*1.477);
-			ton*=1.-.554*step(.275,p.x)*(1.-pot);
+			ton*=1.-.613*step(.275,p.x)*(1.-pot);
+			ton*=1.-.422*pot*pow(abs(n.z),2.);
+			ton*=1.-.426*pot*pow(max(0.,-n.y),1.31);
 			ton*=1.-.36*pow(max(.0,-n.y),3.);
 		}else if(touche==10.){
 			ton=couche*(.206+.453*bord+.221*lumiere)*(.511+.731*max(.0,-n.x));
@@ -147,28 +158,33 @@ void fragment() {
 	}
 	if(touche==21.){
 		float bleu=smoothstep(.01,.08,couche.b-couche.r);
-		float soie=pan(p.z,18.436,20.021,.067)*pan(p.y,2.21,3.43,.063);
+		float soie=pan(p.z,19.119,20.861,.037)*pan(p.y,2.144,3.137,.063);
 		float dessous=soie*(1.-smoothstep(.021,.164,abs(n.x)));
 		float pli=poussiere(p.xy*.438+p.z*.21);
 		float papier=pan(p.z,10.81,15.821,.018)*(1.-smoothstep(.893,1.296,p.y));
 		ton=couche*mix(vec3(.806,.782,.713),vec3(1.083,1.097,1.117),.43+.428*jour+.161*n.y);
 		ton*=1.-.722*papier;
 		ton*=mix(vec3(1.),vec3(.436,.312,.262),bleu);
-		ton*=1.-.377*soie;
+		ton*=1.-.307*soie;
 		ton+=vec3(.114,.129,.143)*(.168+.356*pli)*bleu;
-		float drap=pan(p.x,1.58,3.764,.048)*pan(p.z,12.362,16.051,.077)*pan(p.y,2.207,4.022,.078);
-		vec3 azur=mix(vec3(.029,.061,.099),vec3(.158,.264,.378),smoothstep(2.31,3.972,p.y));
+		float drap=pan(p.x,1.58,3.764,.048)*pan(p.z,12.362,16.982,.077)*pan(p.y,2.207,4.022,.078);
+		vec3 azur=mix(vec3(.018,.035,.065),vec3(.123,.204,.31),smoothstep(2.31,3.972,p.y));
 		azur*=.769+.239*pli+.161*poussiere(p.zx*.295);
 		ton=mix(ton,azur,drap*bleu*.86);
 		ton*=1.-.151*(1.-smoothstep(.0,.79,abs(n.x)))*pan(p.z,17.29,20.61,.12);
 		float soierie=pan(p.x,-2.131,-1.743,.093)*pan(p.y,1.641,2.137,.023)*pan(p.z,16.,20.294,.037);
 		ton*=1.+soierie*(.441*pli-.146+.148*cos(8.13*p.z+19.*p.y)-.173*grain);
 		ton+=soierie*vec3(.091,.136,.153)*smoothstep(.31,.88,pli);
-		ton*=1.-.692*dessous;
+		ton*=1.-.864*dessous;
+		ton*=1.-.396*soie*(1.-dessous)*pow(.5+.5*cos(p.z*14.64+p.y*1.72),5.);
+		ton+=vec3(.138,.053,.008)*smoothstep(.714,.914,poussiere(p.xy*.323+p.z*.099))*soie;
+		ton*=1.-.281*soierie*pow(.5+.5*cos(17.224*p.z+8.77*p.y),3.7);
+		ton=mix(ton,vec3(.824,.732,.741),soierie*smoothstep(18.958,19.314,p.z)*.177);
+		ton*=.986-.103*(1.-smoothstep(.765,1.36,p.y));
 		ton*=1.-.219*pan(p.z,11.103,16.185,.184)*pan(p.y,.617,1.64,.073);
 		ton*=1.- .047*pan(p.z,17.711,20.411,.15)*pan(p.y,.719,2.041,.115);
 		ton*=1.-.233*pan(p.z,11.214,16.739,.027)*smoothstep(.741,.889,abs(n.x))*(1.-bleu);
-		ton+=vec3(.133,.073,.049)*pow(max(.0,-n.y),4.)*(.741-.682*bleu)*soie;
+		ton+=vec3(.096,.027,.014)*pow(max(.0,-n.y),4.)*(.741-.682*bleu)*soie;
 	}
 	ton*=1.-.099*fin*(1.-aile)*(1.-sol);
 	float filets=smoothstep(.494,.814,poussiere((p.xy+p.z*vec2(.441,.122))*.412));
@@ -178,15 +194,42 @@ void fragment() {
 	}
 	if(touche==2.){
 		vec2 ruban=vec2(32.4*p.y,1.3*(p.z+p.x));
-		float strie=pow(.5+.5*cos(ruban.x*2.71+.917*grain),6.);
+		float strie=pow(.5+.5*cos(ruban.x*2.71+.917*grain),9.);
 		float tranche=entree*(1.-smoothstep(.1,.673,n.y));
-		ton*=1.-.321*strie*tranche;
+		ton*=1.-.118*strie*tranche;
+		ton*=1.-.647*tranche*pan(p.z,13.438,13.793,.018)*smoothstep(-.37,.761,n.z);
+		ton*=1.-.405*tranche*pan(p.z,13.802,14.802,.39)*(1.-smoothstep(.859,1.027,p.y));
 		float coutures=1.-smoothstep(.019,.087,abs(fract(p.z/.148)+.017*grain-.5));
 		float debouture=pan(p.x,1.931,2.139,.083)*pan(p.z,10.473,15.83,.085)*pan(p.y,.018,.812,.021);
 		ton*=1.-.481*debouture*coutures;
 		ton+=vec3(.039,.032,.011)*abs(n.y);
 		float chaine=pan(p.x,1.066,1.896,.034)*pan(p.z,13.928,14.823,.037)*pan(p.y,.132,.694,.02);
 		ton+=vec3(.029,.031,.018)*chaine*sin(217.*p.y+1.512*grain);
+		ton*=1.-.561*frais*(1.-smoothstep(.642,.941,p.y));
+	}
+	float vinaigre=pan(p.z,17.503,18.958,.116)*pan(p.x,.43,2.438,.122);
+	ton*=1.-.67*vinaigre*(1.-sol)*pan(p.y,.056,1.869,.067);
+	float noir=pan(p.x,-2.441,-1.733,.186)*pan(p.z,18.131,18.54,.044);
+	if(touche==21.){
+		ton+=vec3(.446,.461,.522)*noir*(1.-smoothstep(.514,.581,p.y));
+		ton+=vec3(.091,.078,.042)*pan(p.z,11.67,12.879,.075)*pan(p.y,.758,1.441,.072);
+	}
+	float etain=pan(p.z,11.38,12.974,.035)*pan(p.x,1.102,1.866,.174);
+	if (touche==25.) {
+		float ventre=pow(max(.0,dot(n,normalize(vec3(-.919,.244,.268)))),8.);
+		ton+=vec3(.186,.181,.166)*ventre*etain;
+	}
+	if (touche==2.) {
+		float caisse=pan(p.z,13.139,13.881,.048)*pan(p.x,1.211,1.927,.036);
+		float bord=smoothstep(.15,.83,-n.x);
+		float trait=smoothstep(.641,.957,.5+.5*cos(p.y*37.77));
+		ton*=mix(vec3(1.),mix(vec3(.44,.637,.417),vec3(1.369,1.376,1.079),bord)*(.669+.436*smoothstep(.72,1.45,p.y)+.169*trait),caisse);
+		ton*=1.-.554*caisse*pow(.5+.5*cos(p.y*82.122),12.);
+		float panneau=pan(p.z,11.24,15.872,.129)*pan(p.x,1.903,2.206,.026)*(1.-smoothstep(.69,.92,p.y));
+		ton*=1.-.55*panneau*pow(.5+.5*sin(p.z*41.7),19.);
+	}
+	if (touche==43. || touche==9.) {
+		ton+=vec3(.016,.017,.007)*pan(p.x,3.271,3.586,.097)*pan(p.z,9.43,10.624,.074)*pan(p.y,1.622,3.212,.061);
 	}
 	ton+=mix(vec3(.017,.011,.002),vec3(.022,.005,.021),smoothstep(1.601,2.536,p.y))*niche*(1.-step(42.5,touche));
 	float angle=abs(dot(n,r));
@@ -195,9 +238,18 @@ void fragment() {
 	ton*=1.-.553*pan(p.z,11.365,11.481,.024)*pan(p.x,3.379,3.836,.08);
 	ton*=1.-.167*step(8.15,p.y);
 	float loggia=pan(p.z,-.335,3.319,.182)*pan(p.x,1.433,4.629,.175)*pan(p.y,5.25,9.525,.212);
-	ton+=vec3(.696,.784,.641)*loggia*(.327+.517*grain)*smoothstep(.014,.29,couche.g);
+	ton+=vec3(.696,.784,.641)*loggia*(.327+.517*grain)*smoothstep(.026,.218,couche.g);
 	ton+=vec3(.512,.473,.389)*pow(clamp(dot(n,normalize(vec3(.56,.71,.402))),.0,1.),13.)*step(8.43,p.y);
 	ton*=1.-.311*pan(p.z,8.231,15.741,.49)*smoothstep(1.162,1.952,p.x)*(1.-smoothstep(.431,1.586,p.y))*(1.-smoothstep(.251,.598,angle));
+	if(touche==20.) {
+		float patine=pan(p.z,15.961,17.872,.028)*pan(p.x,2.369,5.816,.034)*(1.-feu);
+		float grain_pierre=poussiere((p.xy+p.zy)*.44);
+		ton*=1.+.612*(grain_pierre-.474)*patine;
+		ton+=vec3(.099,.094,.047)*patine*pow(smoothstep(.519,.736,poussiere((p.xy+p.zy)*3.222)),4.)*grain_pierre;
+		ton*=1.-.488*pan(p.z,11.278,11.462,.025)*pan(p.x,3.414,3.878,.052)*smoothstep(.17,.97,n.z*-1.);
+	}
+	float dome=pan(p.z,-9.6,-2.16,.27)*pan(p.x,-11.,-2.084,.166)*smoothstep(8.42,8.697,p.y);
+	ton*=mix(vec3(1.),vec3(.299,.631,.752),dome*(1.-.525*pow(max(0.,dot(n,normalize(vec3(.561,.41,.69)))),6.)));
 	ton=mix(ton,ton*vec3(1.131,.626,.341)+vec3(.021,.006,.003),soir);
 	ALBEDO=distance_rue(ton,monde,oeil);
 }
