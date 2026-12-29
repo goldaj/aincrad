@@ -2,6 +2,28 @@
 
 Avant toute modification, lire ces instructions et [le journal de conversation](docs/journal/README.md). Ajouter les nouvelles décisions dans l’ordre des échanges avec leur rôle et, si disponibles, leurs dates réelles. Indiquer toute lacune. Préserver localement les échanges accessibles expurgés. Ne publier aucun secret, identifiant privé, raisonnement interne ou résultat brut d’outil.
 
+## Git · plan commun à tous les agents
+
+**À lire au démarrage, à la reprise et avant chaque fusion.** `main` est la version intégrée et vérifiée. Chaque chantier parallèle garde sa branche, sa copie de travail et ses exports. [Décision du 29 décembre 2026](docs/journal/README.md#coordination-git-des-chantiers).
+
+1. **Identifier son chantier.** Depuis sa copie, lancer `git worktree list`, `git status -sb`, `git fetch origin` et `git branch -vv`. Confirmer la branche, le suivi distant et le point de départ. Pour un nouveau chantier, partir de `origin/main` à jour avec une branche nommée et une copie distincte. Si HEAD est détachée avec du travail en cours, créer la branche sur le commit courant et conserver les fichiers. Ne jamais nettoyer, réinitialiser ou changer de branche dans la copie d’un autre agent.
+2. **Répartir le travail.** Indiquer dans le journal la branche, le périmètre et les fichiers communs concernés. Pour le moteur, les outils partagés, les registres, les imports ou la livraison, convenir d’un responsable et de l’ordre d’intégration avant des changements concurrents. Ajouter ses propres entrées au journal. Préserver les décisions et modifications locales des autres.
+3. **Sauvegarder par petits lots.** Relire `git diff` et les fichiers non suivis. Sélectionner les chemins ou les morceaux voulus avec `git add -p` pour les fichiers partagés. Examiner `git diff --cached` et `git diff --cached --check`. Écarter le bruit de fins de ligne et les réécritures automatiques de Godot après vérification des `.import`. Respecter la séparation des références privées. Valider chaque lot cohérent et publier tôt avec `git push -u origin <branche>`. Vérifier que la branche suit son homonyme distant. Les fichiers non validés restent locaux.
+4. **Rester compatible avec les autres.** Après un changement partagé et avant remise, refaire `git fetch origin` puis `git rev-list --left-right --count origin/main...HEAD` (retard, avance). Depuis une copie propre, intégrer les nouveautés de `origin/main` dans le chantier. Préserver l’historique partagé, sans poussée forcée. Résoudre chaque conflit avec les deux intentions sous les yeux. Pour une sortie générée, rapprocher les sources puis la régénérer. Rejouer les contrôles affectés avec [GOLD-R&D](PROJECT_TOOLKIT.md).
+5. **Remettre et fusionner.** Donner la branche, les commits source et cible, les dépendances, les fichiers partagés, les essais, leurs résultats et les réserves dans la demande de fusion ou la note de reprise. L’agent chargé de l’intégration vérifie les branches une par une dans une copie propre. Examiner `git diff --stat origin/main...HEAD`, essayer la fusion sur le dernier `main` et contrôler le résultat combiné, notamment les trajets voisins si le jeu change. Si la cible avance, refaire la vérification. Publier sur `main` après validation, sans inclure le travail inachevé d’un autre agent.
+6. **Vérifier avant de ranger.** Confirmer sur GitHub le résultat et les versions publiées. Pour une fusion qui conserve les commits, contrôler `git merge-base --is-ancestor <commit-livré> origin/main` après actualisation. Pour une fusion condensée, vérifier la demande fusionnée et le contenu repris. Conserver les tags. Retirer branche et copie seulement après confirmation de l’intégration, de la fin du chantier et de l’absence de modifications ou fichiers non suivis à préserver.
+
+**Répartition au 29 décembre 2026** · Vérifier les branches actives à chaque reprise.
+
+| Branche | Périmètre et point de vigilance |
+|---|---|
+| `decors/001-lieux-emblematiques` | Lieux et cadrages du 001. Garder les exports séparés du 002. |
+| `decors/002-reliefs` | Détails et reliefs du 002. Préserver les accès et contrôler la liaison avec le 001. |
+| `cartes/003-100` | Cartes des plateaux documentés. Vérifier les fichiers nouveaux, les sources et les sorties avant publication. |
+| `main` | Intégration et lots vérifiés. Les premiers abords d’Urbus de `decors/002-abords-urbus` sont déjà intégrés. |
+
+À la jonction dans [les passages](docs/plateau/passages.md), conserver les deux sujets indépendants, les premières pistes d’Urbus et l’étude différée sous le palais de Fer Noir. Leur rapprochement documentaire ne lance aucun nouveau chantier.
+
 ## Périmètre en cours
 
 La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les étapes futures du travail actuel. Pour chaque lieu repris, lire [ce qu’il faut anticiper dès maintenant](docs/strategie-long-terme.md#à-anticiper-dès-maintenant) et consigner les contraintes utiles dans sa fiche. Les dix bâtiments d’Horunka et les [trois passages sur PC](docs/plateau/passages.md) sont les premiers intérieurs visitables. La [liaison 001 ↔ 002](docs/plateau/passages.md#de-la-tour-à-urbus) est jouable depuis la 0.6.0. Le monde vivant, le jeu de rôle et le réseau éventuel restent des perspectives.
