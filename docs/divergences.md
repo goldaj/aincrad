@@ -954,7 +954,7 @@ Distinguer appareillage et matériau. Un rendu lumineux ne suffit pas à identif
 
 **Cadrages à rapprocher** · [11ᵉ](../etages/011.md)
 
-Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’un conduit à l’écart de la rue principale.<br>
+Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’un conduit à l’écart de la rue principale. [Relecture §2753–2754 et §2772](sources/sao-1-2.md#relecture-du-témoin-t2--27012800) : sol de pierre et humidité évoquée ; la lumière des bâtiments visible depuis l'ouverture ne permet ni une distance, ni de déduire un écoulement permanent.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 Dans l’épisode 3, 07:55–09:44, un franchissement en maçonnerie, une galerie d’eau bordée d’un passage bas et des parois en losanges apparaissent. La sortie en demi-cercle n’est pas donnée par ces cadrages.<br>
@@ -5490,7 +5490,7 @@ Le souvenir de The Day After nomme le 11ᵉ pour l’auberge. La vue de Taft ne 
 
 **Incidence sur la carte**
 
-Rattacher au 11ᵉ le souvenir de l’auberge et de son arbre. Garder la salle du bar sous réserve. Aucune parcelle pour la nouvelle maison, aucun précipice directement derrière l’hôtel, aucune déduction sur la distance de Taft au bord.
+Rattacher au 11ᵉ le souvenir de l’auberge et de son arbre. Garder la salle du bar sous réserve. Ne pas l'identifier à la taverne évoquée en T2 §2714 au retour d'un labyrinthe. Aucune parcelle pour la nouvelle maison, aucun précipice directement derrière l’hôtel, aucune déduction sur la distance de Taft au bord.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
