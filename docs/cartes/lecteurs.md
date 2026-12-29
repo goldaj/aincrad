@@ -162,6 +162,8 @@ Le site attribue à la ville un diamètre de 7 miles pour un plateau de 50 miles
 
 Une piste terreuse coupe un bois clair. Le texte place une arène au nord-ouest de la ville, des carrières de part et d’autre et la tour au sud-est du centre.
 
+*Complément du 29 décembre.* La vignette reprise présente une piste terreuse à plages de teinte alternée, troncs dispersés et volume blanc lointain au-delà du couvert. Le guide indique un escalier couvert après bois et prairies vers cinq niveaux de tombes. Ni le volume blanc ni cet accès ne sont identifiés à la tour ou au chemin canonique. [Vignette exacte](https://wiki.aincrad-guide.com/e/da7081df3b2bdfa0.jpg)
+
 **Usage proposé** — Examiner le changement de densité du bois au passage d’une piste. Conserver la variante de l’arène pour référence.<br>
 **Limite** — La tour du premier plateau est au nord dans Aria. L’orientation de ce jeu ne permet pas de retourner l’itinéraire du roman.
 
@@ -276,6 +278,8 @@ Le texte lie la pointe sud à une hauteur avec un arbre solitaire, une source et
 
 Une bande étroite de sable sépare deux étendues d’eau. Les lagons, les pitons de mer et un hameau de pêche au sud-ouest forment le décor.
 
+*Complément du 29 décembre.* La vignette reprise montre une langue de sable à bord dentelé, eau de part et d'autre et petits volumes au loin, dont un apparemment ajouré. Le guide situe le hameau de pêche au-delà de la tour vers le sud-ouest et une grotte à escalier. Aucun raccord du hameau ou de la grotte à la langue de sable n'est établi. [Vignette exacte](https://wiki.aincrad-guide.com/e/53a2552476e07762.jpg)
+
 **Usage proposé** — Étudier la lisibilité d’un passage étroit entre deux eaux si une rive secondaire est retenue ailleurs.<br>
 **Limite** — Ce thème littoral ne décrit ni la mesa d’Urbus ni le vallon minier de Marome.
 
@@ -329,6 +333,8 @@ Flora est un groupe de tentes de tailles différentes. Delilah est donné comme 
 [Offline · 3](https://wiki.aincrad-guide.com/floor/3)
 
 Une trouée d’eau et quelques arbres ponctuent les dunes. Trois bourgs sont disposés loin du centre, au sud, à l’ouest et au nord-ouest.
+
+*Complément du 29 décembre.* La vignette reprise montre des paliers de sable et un îlot végétalisé à arbres espacés autour d'une surface bleutée. La notice distingue trois implantations de frontière et un accès couvert à une citerne périphérique. Le bassin visible ne prouve ni le tracé des bourgs ni la liaison à la citerne. [Vignette exacte](https://wiki.aincrad-guide.com/e/9e7c145a179a250b.jpg)
 
 **Usage proposé** — Garder le principe de petites localités distantes, à examiner sur leur réseau propre.<br>
 **Limite** — Le désert n’est pas le couvert boisé de la carte du roman et du camp de la gorge.
@@ -395,6 +401,8 @@ Snowfrost juxtapose de petites maisons, une étendue gelée et un secteur de gro
 [Offline · 4](https://wiki.aincrad-guide.com/floor/4)
 
 De grands fûts et des ruines dominent des herbes blondes. Un hameau agricole est situé au-delà de la tour dans le sud du plateau.
+
+*Complément du 29 décembre.* La vignette reprise montre trois grands volumes verticaux d'aspect monumental, des corniches à saillies et une rangée basse d'ouvertures au centre. Le guide mentionne des cavités de grès accessibles par un escalier et des salles à fermetures conditionnelles. Ni circulation intérieure, ni fonction des fûts, ni raccord à la cavité ne sont visibles. [Vignette exacte](https://wiki.aincrad-guide.com/e/8c83523fc011b8c7.jpg)
 
 **Usage proposé** — Conserver le contraste de taille du hameau et des colonnes comme référence de composition.<br>
 **Limite** — La vignette ne montre pas de Rovia. Ni ce décor ni la version sèche de la bêta ne changent les itinéraires d’eau du jeu d’origine.
