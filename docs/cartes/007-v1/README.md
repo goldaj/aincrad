@@ -1,4 +1,4 @@
-<!-- édition-2d:e75679d1a385032a -->
+<!-- édition-2d:1d3a848a54998aff -->
 # Aincrad · Plateau 007 · Les deux routes du vent
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/007.md) · [Schéma documentaire](../007.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **007** en haut d
 |---:|---:|---:|---:|
 | 9 520 m | 71,18 km² | 36 | 13,61 km |
 
-Sur la carte, ouvrez **[« Le circuit du sud »](../index.html#007/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le circuit du sud »](../index.html#007/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

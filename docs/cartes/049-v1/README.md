@@ -1,4 +1,4 @@
-<!-- édition-2d:ce82a7d2cfd49b09 -->
+<!-- édition-2d:18fd97b559998950 -->
 # Aincrad · Plateau 049 · Le marché de Myugen
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/049.md) · [Schéma documentaire](../049.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **049** en haut d
 |---:|---:|---:|---:|
 | 6 160 m | 29,80 km² | 18 | 6,50 km |
 
-Sur la carte, ouvrez **[« De l’étang au carillon »](../index.html#049/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« De l’étang au carillon »](../index.html#049/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

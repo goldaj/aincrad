@@ -128,6 +128,31 @@ const Carte=(()=>{
     g.restore();
     if(!exporter)cibles=hit;
   }
+  // En lecture continue, réserver un peu de fond au-delà de l'écran.
+  // Le tracé, les noms et le point courant restent à la résolution de l'écran.
+  let fondMobile=null;
+  function paysage(g,p,exporter,u){
+    const {w,h,s,rect}=p,ratio=g.getTransform().a/s;
+    if(exporter||!opts.defile||w*h*ratio*ratio>8e6){
+      if(!exporter)fondMobile=null;
+      Peinture.peindre(g,d,decor,rect,s,exporter?{...opts,impression:u}:opts);
+      return;
+    }
+    const cle=[d.etage,w,h,s,opts.soir,opts.terrain,opts.fans].join("|");
+    const e=s*ratio;
+    let f=fondMobile;
+    if(!f||cle!==f.cle||Math.abs(e-f.e)>.00001||rect[0]<f.x||rect[1]<f.y||
+       rect[2]>f.x+f.img.width/e||rect[3]>f.y+f.img.height/e){
+      const ext=ceil(min(256,Math.max(h,w)*ratio*.22));
+      const img=f?.img||document.createElement("canvas");
+      img.width=ceil(w*ratio)+2*ext;img.height=ceil(h*ratio)+2*ext;
+      const x=rect[0]-ext/e,y=rect[1]-ext/e;
+      const ctx=img.getContext("2d");ctx.setTransform(e,0,0,e,-x*e,-y*e);
+      Peinture.peindre(ctx,d,decor,[x,y,x+img.width/e,y+img.height/e],s,opts);
+      f=fondMobile={img,cle,x,y,e};
+    }
+    g.drawImage(f.img,f.x,f.y,f.img.width/f.e,f.img.height/f.e);
+  }
   function tracer(g,w,h,vue=monde,exporter=false,labels=true) {
     if(!d)return;
     const u=exporter?max(1,w/1280):1;
@@ -152,7 +177,7 @@ const Carte=(()=>{
       }
     }
     g.translate(x,y);g.scale(s,s);
-    Peinture.peindre(g,d,decor,rect,s,exporter?{...opts,impression:u}:opts);
+    paysage(g,P,exporter,u);
     if(opts.mode==="relief"&&opts.terrain)Peinture.courbes(g,d,decor,rect,s,opts.pas);
     g.beginPath();g.arc(0,0,R,0,T);g.clip();
     if(opts.mode==="confiance"){
@@ -313,7 +338,7 @@ const Carte=(()=>{
   }
   function bouger(x,y){monde.x+=x/proj().s;monde.y+=y/proj().s;recaler();}
   function installer(a,b,c){
-    d=a;decor=b;actions=c;
+    d=a;decor=b;actions=c;fondMobile=null;
     large=canvas.clientWidth;haut=canvas.clientHeight;viser();
   }
   function png(tout,labels){

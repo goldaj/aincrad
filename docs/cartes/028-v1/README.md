@@ -1,4 +1,4 @@
-<!-- édition-2d:8bb74008c7d23ae3 -->
+<!-- édition-2d:958e51a1c3be23cd -->
 # Aincrad · Plateau 028 · Les lumières de la plaine aux Loups
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/028.md) · [Schéma documentaire](../028.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **028** en haut d
 |---:|---:|---:|---:|
 | 7 840 m | 48,27 km² | 17 | 7,97 km |
 
-Sur la carte, ouvrez **[« La trace pâle et la route des tables »](../index.html#028/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« La trace pâle et la route des tables »](../index.html#028/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

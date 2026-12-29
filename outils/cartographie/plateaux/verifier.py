@@ -176,7 +176,8 @@ def verifier(n, bilan):
     if a["objets"] != [[r[k] for k in ("type", "x", "y", "largeur", "profondeur", "rotation")]
                         for r in p.objets.values()]:
         diagnostic(n, "Répertoire d’emprises différent")
-    if a["voies"][-nb:] != p.plan["voies"]:
+    if a["voies"][-nb:] != p.plan["voies"] or any(
+            a[cle] != p.plan[cle] for cle in ("rues", "villes", "ponts", "formes", "lacs", "rivieres")):
         diagnostic(n, "Tracés différents")
     cadres = [p.cadrer(lieu=k, cote=100) for k in p.sites]
     cadres += [p.cadrer(lieu=k, cote=250) for k in a["vues"]]
@@ -185,6 +186,7 @@ def verifier(n, bilan):
     b = json.loads(subprocess.run(["node", str(ICI / "verifier.cjs"), str(n)], check=True,
         input=json_court([vars(c) for c in cadres]).encode(), capture_output=True).stdout)
     bilan["paires"] += distances(n, a, b["reseau"])
+    bilan.update(b["ruelles"])
     if len(b["zones"]) != len(cadres) or (n < 100 and b["max"] >= 100):
         diagnostic(n, "Cadres ou plage d’altitude de projet à contrôler")
     for zone, c in zip(b["zones"], cadres):

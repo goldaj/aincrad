@@ -1,4 +1,4 @@
-<!-- édition-2d:75dadce300cb4f86 -->
+<!-- édition-2d:1df44f3f8136698a -->
 # Aincrad · Plateau 100 · Le palais rouge
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/100.md) · [Schéma documentaire](../100.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **100** en haut d
 |---:|---:|---:|---:|
 | 2 080 m | 3,40 km² | 19 | 0,94 km |
 
-Sur la carte, ouvrez **[« La dernière montée »](../index.html#100/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« La dernière montée »](../index.html#100/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

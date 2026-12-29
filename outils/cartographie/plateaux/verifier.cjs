@@ -141,6 +141,43 @@ function relations({a,h,grille,sols}){
     case 100:assert.ok(!p("tour")&&!p("sortie"));break;
   }
 }
+function ruelles({a,h}){
+  assert.deepEqual(require("./axes.cjs").conflits({...a,voies:a.rues},.5),[],"Une rue empiète sur le bâti");
+  const bilan={rues:0,metres:0,passerelles:0,echantillons:0};
+  for(let [i,v] of a.rues.entries()){
+    const pont=v.mode==="passerelle";
+    assert.ok(["rue","quai","passerelle"].includes(v.mode)&&v.largeur>0&&v.trace.length>=2);
+    bilan.rues++;if(pont)bilan.passerelles++;
+    let base=Infinity;
+    for(let j=1;j<v.trace.length;j++){
+      const [x,y]=v.trace[j-1],[u,b]=v.trace[j],l=Math.hypot(u-x,b-y),m=Math.ceil(l);
+      assert.ok(l>0&&Math.hypot(x,y)<=a.rayon&&Math.hypot(u,b)<=a.rayon);
+      bilan.metres+=l;
+      for(let k=0;k<=m;k++){
+        const f=k/m,z=h(x+(u-x)*f,y+(b-y)*f);
+        if(z==null)throw Error(a.etage+" · rue hors du relief "+i);
+        base=Math.min(base,z);bilan.echantillons++;
+      }
+    }
+    if(!pont&&base<=1.05)throw Error(a.etage+" · rue à fleur d’eau "+i+" · "+JSON.stringify(v.trace.slice(0,2)));
+    if(pont&&base>1.5)throw Error(a.etage+" · passerelle loin de l’eau "+i);
+  }
+  if(a.etage===4){
+    assert.equal(bilan.passerelles,20,"Rovia · passerelles des quatre quartiers");
+    assert.ok(a.rues.some(v=>v.mode==="quai"));
+    const v=a.voies.find(v=>v.mode==="canal"&&v.etapes.includes("chantier"));
+    assert.equal(v.largeur,4.6);
+    const tour=a.voies.find(v=>v.mode==="barque"&&v.etapes.includes("theatre"));
+    assert.deepEqual(tour.trace[0],tour.trace.at(-1));
+    assert.deepEqual(tour.etapes,["rovia","theatre","marche","logis","rovia"]);
+  }
+  if(a.etage===6){
+    assert.equal(bilan.passerelles,4,"Suribus · quatre franchissements secondaires");
+    assert.equal(a.rues.filter(v=>v.mode==="quai").length,2,"Une rue sur chaque rive");
+    assert.equal(a.formes.filter(([m])=>m==="passerelle").length,0,"Ancien dessin à retirer");
+  }
+  return bilan;
+}
 function reseau(a){
   const r=require("../../../docs/cartes/lecteur/reseau.js").construire(a);
   const pts=Array.from(r.acces.values());
@@ -182,7 +219,7 @@ if(require.main===module){
   relations(res);
   const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify({
-    reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
+    ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
     zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
   }));
 }

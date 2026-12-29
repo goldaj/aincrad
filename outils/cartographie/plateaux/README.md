@@ -8,6 +8,7 @@ Pour une première visite, ouvrez [le lecteur](../../../docs/cartes/index.html#0
 
 - **Voir une autre échelle.** Zoomez sur les trois troncs de [Zumfut](../../../docs/cartes/index.html#003/zumfut). Dans les plans, ouvrez la place et suivez le numéro d’un arbre. Le repère retrouve le tronc correspondant. Les coupes, élévations et vues éclatées renseignent l’implantation en hauteur.
 - **Suivre une route.** Sur le [004](../../../docs/cartes/index.html#004/trajet:0), faites glisser le curseur du profil. La courbe donne le relief sur le tracé. Sur les ponts ou sous une dalle, le sol du modèle peut être très différent de la surface parcourue. À la tour du sud, le niveau 18 mène à la porte froide du 007. Le colimaçon du niveau 20 mène au 005.
+- **Entrer dans Rovia au couchant.** Ouvrez [le plan de la ville](../../../docs/cartes/index.html#004/plan:rovia). Le cartouche **Le tour** mène au [circuit des quatre quartiers](../../../docs/cartes/index.html#004/trajet:20). Lancez **Parcourir**, puis appuyez sur **L**. Les deux flèches passent d’un jalon à l’autre. Pour voir la mise à l’eau, ouvrez le cartouche **Chenal**. Dans le [pont de Suribus](../../../docs/cartes/index.html#006/pont), l’escalier borde le tablier. Sur la [voie des marchands](../../../docs/cartes/index.html#050/rue), les câbles et les enseignes traversent la vue à hauteur des toits.
 - **Trouver un passage.** Sur le [022](../../../docs/cartes/index.html#022/relier:coral:chalet), remplacez le chalet par un autre repère. La longueur en ligne droite entre le repère et la voie la plus proche reste affichée séparément. Le château des falaises est isolé. Le point d’approche ne valide aucun passage jusqu’à lui.
 - **Comparer des appuis.** Sur le [055](../../../docs/cartes/index.html#055/granzam), distinguez le motif décrit dans l’œuvre, le choix du quartier et l’aspect retenu. Depuis un repère, ouvrez un appui puis un autre lieu concerné. Sur une carte, le calque **Confiance** sépare la position de l’aspect. Les pourcentages locaux sont des appréciations du projet. Les valeurs K et E appartiennent à la fiche documentaire de l’étage.
 - **Emporter une vue.** La touche **V** lance les quatre haltes du disque. Parcourez les vues avec les flèches. Vous pouvez télécharger une carte postale de 2 160 × 1 440 px indiquant l’emplacement. Le passage au prochain dessin saute les étages sans carte et le hors série. Il ne matérialise aucun escalier entre deux plateaux éloignés.
@@ -22,6 +23,8 @@ Pour une première visite, ouvrez [le lecteur](../../../docs/cartes/index.html#0
 | P, V, Échap | Plans, voyage illustré, retour |
 
 Le tirage du disque entier peut conserver les noms ou les enlever. Un plan de lieu s’enregistre en PNG ou en SVG. Une mesure, un itinéraire et un quartier ont leurs propres exports JSON. L’ensemble du dessin et des textes est disponible avec **Exporter**. Le lecteur importe uniquement les données du plateau choisi. La recherche commune emploie les noms, les variantes renseignées, les titres des plans et les cotes. La partie commune du lecteur s’arrête à l’entrée des éditions 001 V2 et 002 V1, qui gardent leurs propres commandes.
+
+Dans un itinéraire ou un trajet entre deux points, **Parcourir** déplace le cadre sur la ligne. Les boutons du bandeau permettent de faire une pause, de choisir un jalon et de changer l’allure. Le curseur du profil permet de reprendre à une distance précise. Une manipulation directe de la carte suspend la lecture. Échap revient au trajet entier. L’allure est celle d’une lecture du dessin. Elle ne sert pas au calcul des temps de déplacement.
 
 ## De la source au dessin
 
@@ -38,6 +41,10 @@ Chaque dossier `NNN-v1` contient son choix de géographie. On y retrouve les doc
 ## Travailler en mètres
 
 Le centre du plateau est l’origine. X augmente vers l’est, Y vers le sud. Le rayon est la moitié du [diamètre équivalent de conception](../../../donnees/superficies.csv) arrondie aux 10 m les plus proches. La grille de relief garde un nœud au centre. Un échantillon de valeur nulle est hors sol. Ailleurs, l’altitude locale vaut `(valeur − 6400) / 100` mètres. La surface du disque est complète. La grille ne décrit ni le dessous de la dalle, ni les étages d’un bâtiment, ni la garde libre sous un pont.
+
+Les [rues secondaires](ruelles.cjs) sont stockées dans `donnees/traces.json`, dans le tableau `rues`. Les modes `rue`, `quai` et `passerelle` différencient ruelles, quais et petits franchissements. La coupe au droit des façades tient compte de l’orientation et de la largeur. Dans les îlots serrés, le dessin réserve une distance entre les façades en projetant les emprises sur les normales de leurs quatre côtés. Les rues restent des détails locaux. Le calcul du trajet s’appuie sur les tronçons nommés du tableau `voies`. Le profil d’eau n’indique pas de hauteur libre pour passer sous un pont.
+
+Les [détails de quartier](../../../docs/cartes/lecteur/bourgs.js) mettent en place les quais et les boutiques de Rovia d’après L009, L010, L012 et L020, la cale d’après L011 et L044 et les deux rives de Suribus d’après L021 à L023 du 006. Les maisons, ferrures, terrasses, couleurs et lumières restent proposées. L004 et L005 du 048 guident la cour de la forge et la place du café. Les câbles et auvents d’Algade s’appuient sur les vues de l’animé citées en L013 et L014 du 050. Les plans détaillés de Rovia et de Collinia reprennent le tracé des rues et les toits du disque.
 
 Les [raccords du 003](../../../docs/cartes/003-v1/atelier.json) prolongent le 002 en (1 320, 4 154) m. Un raccord compare les aplombs, jamais les zéros verticaux de deux dalles. Lorsque le nord du dessin change, la matrice de l’arrivée transforme le point du plan précédent. Le lecteur ne propose de franchissement direct que pour les voisins retenus ou la porte documentée. Le 058 n’en fait pas partie.
 
@@ -85,7 +92,7 @@ python -B "$atelier/verifier.py" 4 6
 ```
 
 - Sans numéro, `choix.py` reprend tous les dossiers possédant une composition. `--lire` recalcule les lectures, repères et métadonnées d’atelier, sans dessin. `--texte` réemploie le fond et les implantations après une correction de texte. Après un changement des emprises, du relief ou des chemins, refaire le dessin complet du plateau concerné.
-- `apercu.cjs` produit le plan entier, la vignette et la vue du lecteur. Le 003 produit aussi la vue du sélecteur. On peut examiner un point avec `node "$atelier/apercu.cjs" 22/chalet/plan:chalet`. Pour rafraîchir tous les aperçus, passer la liste des étages compilés en terminant par le 003.
+- `apercu.cjs` produit le plan entier, la vignette et la vue du lecteur. Le 003 produit aussi la vue du sélecteur. On peut examiner un point avec `node "$atelier/apercu.cjs" 22/chalet/plan:chalet`. Les suffixes `/soir` et `/noms` basculent l’éclairage et les toponymes. Pour rafraîchir tous les aperçus, passer la liste des étages compilés en terminant par le 003.
 - `notices.py` actualise les guides d’édition, le registre du dessin et les paragraphes de carte des fiches existantes. Il vérifie une empreinte avant de remplacer un passage. En cas d’écart, reprendre les ajouts utiles dans les sources, réconcilier le texte et régénérer le bloc concerné. Les autres paragraphes restent indépendants.
 - Le lecteur se lance avec `docs/cartes/index.html`. Le relevé suivant lit séparément les CSV et le relief du dépôt.
 

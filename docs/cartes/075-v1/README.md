@@ -1,4 +1,4 @@
-<!-- édition-2d:39f54ffc2de19f2a -->
+<!-- édition-2d:c9a3badf080a607f -->
 # Aincrad · Plateau 075 · Collinia, le colisée et le dôme
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/075.md) · [Schéma documentaire](../075.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **075** en haut d
 |---:|---:|---:|---:|
 | 4 080 m | 13,07 km² | 19 | 3,52 km |
 
-Sur la carte, ouvrez **[« Des blocs blancs à l’obsidienne »](../index.html#075/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Des blocs blancs à l’obsidienne »](../index.html#075/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 
@@ -39,7 +39,7 @@ Ces quatre études de paysage sont des créations du projet. Dans **Voyage illus
 
 Le colisée se dresse devant le portail de transfert. La piste ocre et les gradins sont à ciel ouvert. Une galerie de service passe derrière les grilles.
 
-*Parti du dessin.* J’oriente l’axe des accès d’ouest en est. Le portail est au sud de l’anneau. Les canaux côtoient les temples à l’est. La tour est ailleurs sur le disque.
+*Parti du dessin.* Je tourne les accès vers l’ouest et l’est. Le portail est au sud de l’anneau. La largeur et le tracé des canaux relèvent du dessin. La tour est ailleurs.
 
 **[Au sommet de la tour d’obsidienne](../index.html#075/plan:dome)** · Plan et coupe du dôme
 

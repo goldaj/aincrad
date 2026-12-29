@@ -30,7 +30,7 @@ async function fond(contexte,n){
   }
   const p=await contexte.newPage();
   try{
-    for(const nom of ["geometrie","pinceaux","bocage","peinture"])
+    for(const nom of ["geometrie","pinceaux","bocage","bourgs","peinture"])
       await p.addScriptTag({path:path.join(rep,"lecteur",nom+".js")});
     for(const nom of ["hauteurs","atlas","paysage","semis"])
       await p.addScriptTag({path:path.join(version(n),"donnees",nom+".js")});

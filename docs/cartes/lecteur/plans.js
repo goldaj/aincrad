@@ -240,7 +240,7 @@ const Planches=(()=>{
       suite(4,j=>{r(102-j*13,397+j*14,201+26*j,14,sol,encre,1.3);
         suite(4,i=>o(111-9*j+64*i,408+j*14,5,pres,vert,.8));});
       for(let x of [50,70,347,328])for(let i=0;i<3;i++)arbre(x+i*7,395-i*21,17);
-      tag(209,508,"002 → 003",vert);
+      passage("ancien:2","Revenir au 002",()=>tag(209,508,"002 → 003",vert));
       r(461,94,313,22,pierre,encre,2);r(461,410,313,25,pierre,encre,2);
       r(461,116,29,294,sol,mur,1.5);r(743,116,31,294,sol,mur,1.5);
       r(560,89,108,32,fond,vide,0);
@@ -256,31 +256,68 @@ const Planches=(()=>{
       trace("M522 380V165Q521 140 550 136",vert,2.5);
       fleche(550,136,0,vert);passage("autreplan:4:ilot","Monter sur l’îlot du 004",()=>tag(615,508,"003 → 004",vert));
     });
+  // Le plan de quartier réemploie le cadastre et les rubans de rue du disque.
+  // Les légendes et les grossissements de détail gardent l'unité de la planche.
+  function quartier(d,cx,cy,dx,dy,s,w,h){
+    const X=x=>dx+(x-cx)*s,Y=y=>dy+(y-cy)*s;
+    const dans=(x,y,r=0)=>Math.abs(x-cx)<w+r&&Math.abs(y-cy)<h+r;
+    const chemin=p=>p.map(([x,y],i)=>(i?"L":"M")+dec(X(x))+" "+dec(Y(y))).join("");
+    for(let v of d.rues){
+      if(v.mode==="passerelle"||!v.trace.some(q=>dans(...q,450)))continue;
+      tr(chemin(v.trace),v.mode==="quai"?"#738888":"#4d6265",v.largeur*s);
+    }
+    for(let v of d.rues)if(v.mode==="passerelle"&&v.trace.some(q=>dans(...q,45))){
+      const p=chemin(v.trace);
+      tr(p,ombre,v.largeur*s+2.6);tr(p,or,v.largeur*s+1);
+      tr(p,bois,v.largeur*s-.5);
+    }
+    for(const [t,x,y,a,b,rot] of d.objets){
+      if(!dans(x,y,5)||!["toit","kiosque","arbre","auberge","forge"].includes(t))continue;
+      const u=X(x),v=Y(y),l=a*s,m=b*s;
+      if(t==="arbre"){o(u,v,l*.45,pres,vert,.74);continue;}
+      groupe(u,v,rot,()=>{
+        r(-l/2,-m/2,l,m,t==="toit"?roc:bois,t==="toit"?mur:or,.76);
+        tr("M"+dec(-.42*l)+" 0h"+dec(.84*l),t==="toit"?"#bdb99e":or,.82);
+        if(l>12)tr("M"+dec(-.49*l)+" "+dec(-.48*m)+"l"+dec(.19*l)+" "+dec(.48*m)+" -"+dec(.19*l)+" "+dec(.48*m),mur,.65);
+      });
+    }
+  }
   ins(4,"rovia","Rovia au croisement des canaux","Plan des quartiers",
-    "Les quatre quartiers s’organisent de part et d’autre de la croix d’eau. La place couvre l’intersection. Des quais publics desservent le nord et le sud.",
-    "Le quadrillage secondaire, le plan du théâtre et les pontons sont dessinés pour rejoindre les adresses. L’eau sous la place apparaît en tirets.",
-    [["quai-n",401,38,"Quai nord"],["logis",215,106,"Logis"],["theatre",565,116,"Théâtre et parc"],["rovia",400,280,"Place sur l’eau"],["marche",550,365,"Marché de jour"],["auberge",213,355,"Auberges"],["chantier",339,470,"Chantier naval"],["porte",400,527,"Sortie vers les rapides"]],()=>{
-      r(0,0,800,566,lac,ciel,1);
-      r(150,33,500,500,sol,encre,6);
-      eauVive("M400 0V566",27);eauVive("M148 283H652",26);
-      for(let u of [165,432])for(let v of [45,312]){
-        eauVive("M"+(u+68)+" "+(v-7)+"v211h146v-211",7);
-        eauVive("M"+u+" "+(v+74)+"h215",7);
-        suite(3,i=>suite(3,j=>{
-          if(u===432&&v===45&&i<=1&&j<=1)return;
-          if(u===165&&v===312&&i===2&&j===2)return;
-          toit(u+i*73+3,v+j*70+12,51,25);
-          if((i+j)%2)toit(u+i*73+3,v+j*70+43,29,17);
-          else arbre(u+i*73+37,v+j*70+52,9);
-        }));
-      }
-      r(433,46,137,135,jardin,vert,1);
-      for(let i=0;i<5;i++)tr("M"+(446+8*i)+" 113a"+(54-i*8)+" "+(54-i*8)+" 0 0 0 "+(108-i*16)+" 0",or,4);
-      r(474,95,52,22,bois,or,1);foret(455,65,112,20,5,1,10);
-      r(354,237,92,92,sol,encre,3);trace("M400 234V332M351 283H449",ciel);
-      for(const y of [41,524])for(const x of [373,417])r(x,y-20,10,40,parquet,or,1.3);
-      r(309,453,62,47,parquet,or,1.5);l(325,465,325,511,or,3);l(357,465,357,511,or,3);
-      tag(72,282,"Canal",ciel);tag(721,481,"Rapides",ciel);nord();
+    "Quatre quartiers s’organisent autour de la croix d’eau. Les quais publics desservent le nord et le sud. Un chenal d’environ 4,6 m passe dans le chantier.",
+    "Le tour des quartiers en tirets et les passerelles sont proposés. Le détail de la cale agrandit le passage sous la maison, sans mesurer la longueur du bief.",
+    [["quai-n",400,24,"Quai nord"],["logis",216,104,"Logis"],["theatre",584,95,"Théâtre et parc"],["rovia",400,283,"Place sur l’eau"],["marche",584,463,"Marché de jour"],["auberge",215,463,"Auberges"],["chantier",338,475,"Chantier naval"],["porte",400,542,"Sortie vers les rapides"]],d=>{
+      r(0,0,800,566,lac,ciel,1);r(150,33,500,500,sol,encre,5);
+      for(const x of [275,525])eauVive("M"+x+" 36V530",8);
+      for(const y of [158,408])eauVive("M153 "+y+"H647",8);
+      eauVive("M400 0V566",15);eauVive("M150 283H650",15);
+      eauVive("M337.5 408V478",4);
+      quartier(d,1040,-2920,400,283,500/616,308,308);
+      // Place carrée et jetées des quatre orientations.
+      r(372.4,255.4,55.2,55.2,sol,encre,2.4);
+      for(let j=0;j<4;j++)groupe(400,283,j*90,()=>{
+        for(let cote of [-1,1])r(cote*5-1.6,-(j%2?36:41),3.2,j%2?8:13,parquet,or,.9);
+        l(-13,-23,13,-23,or,1);
+      });
+      o(584,95,42,jardin,vert,1.3);
+      for(let i=0;i<6;i++)tr("M"+(551+i*4)+" 100a"+(33-i*4)+" "+(33-i*4)+" 0 0 1 "+(66-i*8)+" 0",or,2.8);
+      r(563,100,42,10,bois,or,1);
+      suite(5,i=>suite(5,j=>{if(i!==2&&j!==2)r(553+i*14,434+j*13,9,10,i%2?bois:pres,or,1);}));
+      trace("M400 263V158H525V408H275V158H400",ciel,2);
+      fleche(472,158,0,ciel);fleche(525,347,90,ciel);fleche(416,408,180,ciel);fleche(275,217,-90,ciel);
+      r(12,82,124,170,fond,mur,1,7);txt(74,114,"En barque",ciel,17,600);
+      tr("M74 130Q39 172 74 217Q109 172 74 130Z",or,1.6,bois);
+      r(63,157,22,32,roc,or,1.5);l(64,171,84,171,or,2);o(74,145,3.8,or,or,1);o(74,204,3.8,or,or,1);
+      passage("trajet:20","Suivre le tour des quatre quartiers",()=>tag(74,240,"Le tour →",ciel,16));
+      l(23,446,104.17,446,encre,3);for(let x of [23,63.58,104.17])l(x,441,x,451,encre,1.3);
+      txt(64,477,"100 m",encre,17,600);nord(739,41);
+      r(667,180,120,278,fond,mur,1,5);
+      txt(727,213,"La cale",or,18,600);
+      r(678,239,98,148,pierre,encre,1.6);r(704,236,46,153,lac,ciel,1.5);
+      for(let x of [693,761])for(let y of [249,284,319,355,378])o(x,y,4.7,bois,or,1.2);
+      for(let y of [259,343])l(693,y,761,y,or,3.3);
+      tr("M728 274Q702 306 728 338Q754 306 728 274Z",or,1.7,bois);
+      cote(704,401,750,401,"4,6 m");
+      passage("trajet:21","Voir le chenal du chantier",()=>tag(727,441,"Chenal →",ciel,15));
     });
   ins(4,"yofel","Les ailes du château de Yofel","Plan et élévation",
     "Une jetée arrive par le sud. Le château compte quatre tours et cinq niveaux. Salle à manger à l’ouest au deuxième, séjour à l’est au quatrième.",
@@ -1376,29 +1413,38 @@ const Planches=(()=>{
       for(const y of [279,321])porte(406,y,42,-90);
       escal(61,14,72,109,14);porte(96,122,46,180);
       trace("M800 302H228Q101 302 101 168V23",or);fleche(101,23,-90);
-      tag(276,72,"Vers le 75ᵉ",or);tag(571,168,"Mince nappe d’eau",ciel);
+      passage("saut:75:seuil","Monter au 075",()=>tag(276,72,"Vers le 75ᵉ",or));tag(571,168,"Mince nappe d’eau",ciel);
       tag(597,451,"Depuis la montée",vert);tag(221,516,"Sol de grandes dalles",ciel);
     });
   ins(75,"colisee","Le colisée de Collinia","Plan de la ville antique",
     "Le colisée se dresse devant le portail de transfert. La piste ocre et les gradins sont à ciel ouvert. Une galerie de service passe derrière les grilles.",
-    "J’oriente l’axe des accès d’ouest en est. Le portail est au sud de l’anneau. Les canaux côtoient les temples à l’est. La tour est ailleurs sur le disque.",
-    [["portail",303,503,"Place du portail"],["colisee",304,84,"Gradins en plein air"],["piste",301,238,"Piste ocre"],["galerie",106,237,"Galerie grillée"],["canaux",655,244,"Canaux de la ville"]],()=>{
-      r(0,0,800,566,sol,mur,1);eauVive("M648 0V566",54);eauVive("M488 470H800",44);
-      for(let i=0;i<5;i++)for(let x of [17,501,699]){
-        r(x,16+i*84,75,63,roc,or,1.8);
-        for(let j=0;j<4;j++)o(x+9+18*j,24+i*84,3.8,encre,encre,1);
-        toit(x+8,35+i*84,59,32);
+    "Je tourne les accès vers l’ouest et l’est. Le portail est au sud de l’anneau. La largeur et le tracé des canaux relèvent du dessin. La tour est ailleurs.",
+    [["portail",267,453,"Place du portail"],["colisee",267,88,"Gradins en plein air"],["piste",267,215,"Piste ocre"],["galerie",108,215,"Galerie grillée"],["canaux",698,321,"Canaux de la ville"]],d=>{
+      r(0,0,800,566,sol,mur,1);eauVive("M698 0V566",58);
+      eauVive("M0 22H800",58);
+      quartier(d,-410,0,267,453,1.45,385,312);
+      tr("M0 453H800",pale,14);tr("M267 453V331",or,9);
+      for(let cote of [-1,1]){
+        const x=267+cote*86;
+        l(x,379,x,432,mur,9);
+        suite(5,i=>o(x,380+i*13,4.2,encre,or,1.2));
       }
-      o(303,504,55,sol,encre,3);o(303,504,22,lac,ciel,2);
-      e(303,238,238,190,roc,encre,5);
-      for(let i=0;i<9;i++)e(303,238,224-i*10,177-i*10,vide,i%2?or:encre,1.5);
-      suite(32,i=>{const a=i*TAU/32;l(303+142*cos(a),238+94*sin(a),303+231*cos(a),238+184*sin(a),mur,2.4);});
-      for(let x of [42,427]){
-        r(x,217,129,42,sol,or,2);for(let j=0;j<6;j++)l(x+37+4*j,217,x+37+4*j,259,or,1.2);
+      o(267,453,66.7,sol,encre,3);o(267,453,27,roc,or,1.7);o(267,453,22,lac,ciel,2);
+      e(267,215,180,142,roc,encre,4);
+      for(let i=0;i<12;i++)e(267,215,173-i*6,135-i*5,vide,i%2?or:encre,1.5);
+      suite(32,i=>{const a=i*TAU/32;l(267+109*cos(a),215+80*sin(a),267+173*cos(a),215+135*sin(a),mur,2.2);});
+      for(let x of [79,374]){
+        r(x,203,81,24,sol,or,1.8);
+        for(let j=0;j<6;j++)l(x+31+3*j,203,x+31+3*j,227,or,1.1);
       }
-      e(303,238,136,88,bois,or,4);e(303,238,126,78,vide,"#e3bf88",1);
-      l(303,162,303,314,or,1,"5 5");trace("M33 237H171M560 237H432",ciel);
-      tag(132,489,"Accès opposés",or);nord(598,30);
+      e(267,215,109,80,bois,or,4);e(267,215,100,74,vide,"#e3bf88",1);
+      trace("M75 215H158M455 215H374",ciel);
+      l(267,145,267,287,or,1,"5 5");
+      r(480,339,160,63,fond,mur,1.4,4);
+      l(497,360,569.5,360,encre,3);for(let x of [497,569.5])l(x,355,x,365,encre,1.3);
+      txt(560,389,"50 m",encre,17,600);
+      r(725,58,66,85,fond,mur,1.4,4);nord(758,88);
+      tag(270,547,"Portail au sud",or,16);
     });
   ins(75,"dome","Au sommet de la tour d’obsidienne","Plan et coupe du dôme",
     "Le roman compare la largeur de la salle à celle de la piste en ville. L’animé montre un sol porté, des supports évasés, des marches et un motif au sommet.",

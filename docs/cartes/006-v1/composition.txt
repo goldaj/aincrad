@@ -1,6 +1,6 @@
 titre|Les cinq rives de Talpha
 accroche|Tournez dans le sens inverse des aiguilles d’une montre. Après Stachion viennent le grès de Galey, les marais, les cavernes du sud puis les dunes. Au centre, les crêtes découpent un lac en étoile.
-choix|La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
+choix|La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. Les petits ponts de Suribus franchissent la rivière du même secteur. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
 reserve|Préserver le damier de 50 m, les deux accès souterrains de la résidence, le passage sous le pont habité de Suribus, l’aile ouest et l’évent de Galey. La surface au-dessus de Goskai est la couverture de la caverne. Protéger les paliers, le regard vers les cinq avancées et le niveau 10 de la tour pentagonale lors du passage en volume.
 sol aride 19 41 13 terre
 p seuil 3150 -3500 seuil 11 1 43/36 33|Arrivée du cinquième|Le pavillon donne sur les arbres du premier secteur. L’aplomb rejoint le centre du fût étroit du plateau inférieur.
@@ -12,7 +12,7 @@ p marches 2200 -2220 escalier 13 3 66/51 19,C129|Les paliers du sud|Le bâti de 
 p lisiere 3390 -1440 tentes 42 2 18/26 F016|Les abris de la lisière|Le projet de Dlayeth inspire des abris démontables sur le sentier. La lisière reste libre de construction permanente.
 p pilier 560 -4440 pilier 64 2 65/47 21|Grand pilier du nord|Le pied du grand fût cache la naissance du courant. Il se distingue de la tour du désert.
 p cascade 536 -4330 chute 32 3 63/46 21|La cascade|Une nappe claire se brise sur deux tables avant de rejoindre les berges de Suribus.
-p suribus 735 -2720 port 216 1 68/64 21,22,23,C130|Suribus|Les rues accompagnent la rivière sur ses deux rives. Le centre est à environ 1,5 km à vol d’oiseau de Stachion.
+p suribus 735 -2720 port 216 1 68/64 21,22,23,C130|Suribus|Deux rues longent les berges éclairées de lampes orange. Au pont habité s’ajoutent ici quatre passerelles. Le nombre et la place des petits ponts sont libres. Le centre est à environ 1,5 km à vol d’oiseau de Stachion.
 p pont 707 -2760 pont 12.5 3 48/68 22,C131,C132|Le pont habité|Au-dessus du tablier de 25 m sur 6, des arches portent une habitation en enfilade. Le petit escalier se niche au pied du pilier.
 p rive 805 -2880 auberge 14 3 56/53 23,C133|Auberge des balcons|Quatre niveaux en rive gauche. Les terrasses donnent au couchant sur l’eau et sur les arches du pont.
 p galerie1 -390 -3300 grotte 26 2 38/37 7,24,39,40|Galerie de la lande|Les dernières racines s’accrochent à la bouche orientale. La galerie évite la marche sur la crête.
@@ -88,8 +88,6 @@ z craie -352 -340 120 48 -46
 z sable -353 -340 75 29 -46
 f arcade 6 694,-2760 720,-2760
 f voie 7 2210,-2420 2260,-2420
-f passerelle 6 681,-2660 717,-2660
-f passerelle 6 701,-2830 742,-2830
 f mur 5 1865,-2750 2535,-2750 2535,-2090 1865,-2090 1865,-2750
 h stachion 15 192 219
 h residence 24 99 114

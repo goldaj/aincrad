@@ -398,12 +398,11 @@ function altimetrie(d,ch){
       z[k]=melange(z[k],cible,f);
     }
   }
-  // Un défilé de 3 m est plus étroit que la maille. Les quatre sommets de
+  // Le défilé de 3 m et le chenal de 4,6 m sont plus étroits que la maille. Les quatre sommets de
   // chaque cellule traversée gardent le niveau d'eau. Le dessin vectoriel,
   // et lui seul, porte la largeur. L'îlot de départ conserve son pavillon.
   if(d.etage===4){
-    const canal=d.voies.find(v=>v.mode==="canal"&&v.largeur===3);
-    for(let i=1;i<canal.trace.length;i++){
+    for(const canal of d.voies.filter(v=>v.mode==="canal"&&v.largeur<=4.6))for(let i=1;i<canal.trace.length;i++){
       const [x,y]=canal.trace[i-1],[u,b]=canal.trace[i],long=ceil(hypot(u-x,b-y));
       for(let j=0;j<=long;j++){
         const a=floor((R+melange(x,u,j/long))/10),c=floor((R+melange(y,b,j/long))/10);

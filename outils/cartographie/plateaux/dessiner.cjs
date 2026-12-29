@@ -4,6 +4,7 @@ const {min,max,abs,round,cos,sin,PI,sqrt,hypot,floor,ceil,atan2}=Math;
 const Geo=require("../../../docs/cartes/lecteur/geometrie.js");
 const {alea,cent,proche,courbe}=Geo;
 const {terrain}=require("./terrain.cjs");
+const Ruelles=require("./ruelles.cjs");
 const d=JSON.parse(fs.readFileSync(0,"utf8")),out=process.argv[2];
 const R=d.rayon,N=R/5+1;
 const tau=2*PI;
@@ -26,11 +27,23 @@ const distance=(x,y,p)=>hypot(x-p[0],y-p[1]);
 const direction=(a,b)=>atan2(b[1]-a[1],b[0]-a[0]);
 const pointsSurs=d.sites.filter(s=>!commun.includes(s.dessin)&&!["eau","val","bois","pic","plage","vue","roc","marais","brume","bosquet","champ","rivage","ile"].includes(s.dessin));
 const boites=new Map();
-function autour(x,y,r,ajouter){
+// Sur les quais et dans les grands quartiers resserrés, le débord de
+// chaque toit est réservé sur les quatre normales des deux emprises.
+// Les disques restent contrôlés par leur rayon.
+function recouvrement(a,b,garde){
+  if(!a||!b)return true;
+  const [x,y,w,h,t]=a,[u,v,W,H,T]=b,c=cos(t),s=sin(t),C=cos(T),S=sin(T);
+  for(const [i,j] of [[c,s],[-s,c],[C,S],[-S,C]]){
+    const l=abs(c*i+s*j)*w+abs(c*j-s*i)*h+abs(C*i+S*j)*W+abs(C*j-S*i)*H;
+    if(abs(i*(u-x)+j*(v-y))>=l/2+garde)return false;
+  }
+  return true;
+}
+function autour(x,y,r,ajouter,emprise){
   for(let i=floor((x-r)/40);i<=floor((x+r)/40);i++)for(let j=floor((y-r)/40);j<=floor((y+r)/40);j++){
     const k=j*5000+i;
     if(ajouter){if(!boites.has(k))boites.set(k,[]);boites.get(k).push(ajouter);}
-    else if(boites.get(k)?.some(q=>hypot(x-q[0],y-q[1])<q[2]+r))return true;
+    else if(boites.get(k)?.some(q=>hypot(x-q[0],y-q[1])<q[2]+r&&recouvrement(emprise,q[3],1.5)))return true;
   }
   return false;
 }
@@ -43,6 +56,10 @@ function ajouter(type,x,y,w,h,ang=0,fixe=false){
     if(fixe)throw Error("Objet majeur en bord de disque "+type+" "+x+" "+y);
     return;
   }
+  const serre=(d.etage===50&&hypot(x,y)<740)||(d.etage===4&&abs(x-1040)<309&&abs(y+2920)<309)||
+    (d.etage===6&&hypot(x-735,y+2720)<220)||(d.etage===75&&abs(x+410)<528&&abs(y)<528)||
+    (d.etage===48&&hypot(x,y)<450);
+  const emprise=serre&&!d.disques.includes(type)?[x,y,w,h,ang]:null;
   if(!fixe){
     if(d.etage===74&&abs(x-1281)<r+106&&abs(y+116)<r+29)return;
     if(d.etage===75&&abs(x+410)<r+68&&y>-78&&y<50)return;
@@ -54,7 +71,7 @@ function ajouter(type,x,y,w,h,ang=0,fixe=false){
     if(d.etage===48&&abs(x-69)<r+19&&abs(y-187)<r+14)return;
     if(d.etage===47&&abs(x)<r+47&&abs(y+237)<r+57)return;
     if(d.etage===35&&abs(x-230)<r+26&&abs(y-1080)<r+73)return;
-    if(eau(x,y)<r+3||autour(x,y,r+1.5)||pointsSurs.some(p=>hypot(x-p.x,y-p.y)<min(160,p.rayon)+r+1))return;
+    if(eau(x,y)<r+3||autour(x,y,r+1.5,null,emprise)||pointsSurs.some(p=>hypot(x-p.x,y-p.y)<min(160,p.rayon)+r+1))return;
     if(ch.routes[index(x,y)]<r+10){
       for(const v of d.voies){
         if(["barque","canal","nage","souterrain","variable"].includes(v.mode)) continue;
@@ -67,7 +84,7 @@ function ajouter(type,x,y,w,h,ang=0,fixe=false){
     }
   }
   objects.push([type,x,y,w,h,ang*180/PI].map((v,i)=>i?cent(v):v));
-  autour(x,y,r,[x,y,r]);
+  autour(x,y,r,[x,y,r,emprise]);
 }
 const volumes={
   tour:"tour", moulin:"moulin", tronc:"tronc", tente:"tente", moulinet:"moulin",
@@ -125,30 +142,9 @@ function ville(v){
     if(t==="arbre"||t==="kiosque") w=b=min(10,w*.78);
     ajouter(t,x,y,w,b,a);
   }
-  if(d.etage===50&&v.id==="algade"){
-    // Quatre chaussées rayonnent de la place. Les îlots commerciaux
-    // se décalent un par un aux carrefours étroits des rues secondaires.
-    const m=46;
-    for(let i=1;i<16;i++)for(let q of [-1,1]){
-      const dev=q*i*m,ext=sqrt(r*r-dev*dev);
-      const points=[[dev,-ext]];
-      for(let j=1-floor(ext/m);j<ext/m;j++)points.push([dev+(j===0||i%4===0?0:h(-5,5)),j*m]);
-      points.push([dev,ext]);
-      rue(points,i%4===0?5:3);
-      rue(points.map(([a,b])=>[b,a]),i%4===0?5:3);
-    }
-    for(let i=-16;i<16;i++)for(let j=-16;j<16;j++){
-      const centreX=(i+.5)*m,centreY=(j+.5)*m;
-      if(hypot(centreX,centreY)>r-20||hypot(centreX,centreY)<seuil+8)continue;
-      const nord=h()<.5,etat=h(-.035,.035);
-      for(let k=-1;k<=1;k++)for(let l of [-1,1]){
-        const a=centreX+(nord?12*k:8.5*l),b=centreY+(nord?8.5*l:12*k);
-        if(h()<.074)continue;
-        ajouter("toit",a,b,h(8,10.8),h(11,14),etat+(nord?0:PI/2));
-      }
-    }
-    return;
-  }
+  if(d.etage===4&&v.id==="rovia")return Ruelles.rovia(v,rue,ajouter,h);
+  if(d.etage===6&&v.id==="suribus")return Ruelles.suribus(d,v,rue,ajouter,h);
+  if(d.etage===50&&v.id==="algade")return Ruelles.algade(v,rue,ajouter,h);
   if(carre || style==="quartier"){
     const ratio=style==="quais"?1.5:1;
     const cases=max(2,round(r/(46*ratio))), pas=r/cases;
@@ -289,7 +285,7 @@ for(const route of d.voies){
   }
 }
 const traces={unite:"m",x:"est",y:"sud",origine:[0,0],rayon:R,emprise:2*R,details:[],
-  implantations:objects.length,voies:d.voies,ponts,rues,villes:d.villes,
+  implantations:objects.length,voies:d.voies,ponts,rues:Ruelles.decouper(d,objects,rues,ch),villes:d.villes,
   massifs:d.massifs,rivieres:d.rivieres,lacs:d.lacs,zones:d.zones,formes:d.formes};
 sauver("traces.json",JSON.stringify(traces));
 sauver("implantations.csv","type,x_est_m,y_sud_m,largeur_m,profondeur_m,angle_horaire_deg,statut_geometrie\n"+

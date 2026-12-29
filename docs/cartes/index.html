@@ -56,6 +56,10 @@
           <circle cx="12" cy="12" r="2" />
           <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
         </symbol>
+        <symbol id="i-lire" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="3.7"/></symbol>
+        <symbol id="i-precedent" viewBox="0 0 24 24"><path d="M18 5L8 12 18 19Z" fill="currentColor"/><path d="M5 5V19" stroke-width="2.4"/></symbol>
+        <symbol id="i-suivant" viewBox="0 0 24 24"><path d="M6 5L16 12 6 19Z" fill="currentColor"/><path d="M19 5V19" stroke-width="2.4"/></symbol>
         <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
         <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
         <symbol id="i-eye" viewBox="0 0 24 24">
@@ -107,6 +111,7 @@
         <div id="feuille" tabindex="0" aria-label="Agrandir avec la molette, déplacer avec les flèches"></div>
         <div id="loupes" aria-label="Commandes du plan"></div>
       </section>
+      <div id="suivi" role="group" aria-label="Lecture de l’itinéraire" hidden></div>
       <div id="origines" aria-label="Origine des repères"></div>
       <div id="commandes" aria-label="Navigation"></div>
       <div class="rose" aria-hidden="true">
@@ -142,12 +147,14 @@
   <script src="lecteur/geometrie.js"></script>
   <script src="lecteur/bocage.js"></script>
   <script src="lecteur/pinceaux.js"></script>
+  <script src="lecteur/bourgs.js"></script>
   <script src="lecteur/peinture.js"></script>
   <script src="lecteur/reseau.js"></script>
   <script src="lecteur/carte.js"></script>
   <script src="lecteur/plans.js"></script>
   <script src="lecteur/loupe.js"></script>
   <script src="lecteur/souvenir.js"></script>
+  <script src="lecteur/suivi.js"></script>
   <script src="lecteur/interface.js"></script>
 </body>
 </html>

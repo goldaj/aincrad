@@ -1,4 +1,4 @@
-<!-- édition-2d:f71c79a599786dfd -->
+<!-- édition-2d:cf92cdb3d431a1c7 -->
 # 048-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/048.md) · [Schéma et variantes](../../048.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -75,4 +75,4 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Le retour des claies](../../index.html#048/trajet:9) | chemin | 1,49 km | Hameau des claies |
 | [La route des poiriers](../../index.html#048/trajet:10) | chemin | 1,44 km | — |
 
-Les [tracés](traces.json) et les **602** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+Les [tracés](traces.json) et les **877** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.

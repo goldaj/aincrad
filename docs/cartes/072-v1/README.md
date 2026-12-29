@@ -1,4 +1,4 @@
-<!-- édition-2d:7ad53cfdaf648894 -->
+<!-- édition-2d:6cec14a2f94c20da -->
 # Aincrad · Plateau 072 · D’Ozmalt aux terres humides
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/072.md) · [Schéma documentaire](../072.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **072** en haut d
 |---:|---:|---:|---:|
 | 4 320 m | 14,66 km² | 16 | 5,19 km |
 
-Sur la carte, ouvrez **[« Le grand contournement du nord »](../index.html#072/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le grand contournement du nord »](../index.html#072/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

@@ -1,4 +1,4 @@
-<!-- édition-2d:e81ef7feb406010e -->
+<!-- édition-2d:58c0686d4423c3f6 -->
 # 050-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/050.md) · [Schéma et variantes](../../050.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -72,4 +72,4 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Le tour du bassin](../../index.html#050/trajet:12) | chemin | 4,87 km | — |
 | [La sente des sacs rouges](../../index.html#050/trajet:13) | chemin | 0,91 km | Tour des quatre vents |
 
-Les [tracés](traces.json) et les **2 435** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+Les [tracés](traces.json) et les **5 330** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.

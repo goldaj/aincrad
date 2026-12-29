@@ -10,7 +10,7 @@ La deuxième édition adopte une géographie unique pour le travail en 3D. La pr
 
 La route du seuil vers la tour relie Urbus au défilé puis à Taran. Les chemins de Marome et du jardin quittent cet axe. L’édition reprend les 9 920 m de diamètre des [superficies de conception](superficies.md#les-100-étages).
 
-<!-- cartes-2d:fbaa24d477d2ebe5 -->
+<!-- cartes-2d:403d9aad2a9d3aae -->
 ## Choisir un plateau
 
 **[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)
@@ -21,7 +21,7 @@ Le **livre** réunit toutes les cartes, depuis la Cité du Départ. Ouvrez le so
 
 [![Sélecteur du château, du premier plateau au palais](lecteur/etages.jpg)](lecteur/etages.jpg)
 
-Pour une première visite, essayez les canaux du [004](004-v1/README.md), puis ouvrez le dix-huitième niveau de sa tour. La porte cachée conduit à un plan du [007](007-v1/README.md). Pour une promenade plus courte, rejoignez le chalet du [022](022-v1/README.md) depuis Coral, ou longez le front d’eau du [061](061-v1/README.md). La touche **V** démarre le voyage illustré.
+Pour une première visite, essayez les canaux du [004](004-v1/README.md). Lancez **Parcourir** sur le [tour des quartiers de Rovia](index.html#004/trajet:20), puis **L** pour voir les reflets du soir. Ouvrez ensuite le dix-huitième niveau de sa tour. La porte cachée conduit à un plan du [007](007-v1/README.md). Pour une promenade plus courte, rejoignez le chalet du [022](022-v1/README.md) depuis Coral, ou longez le front d’eau du [061](061-v1/README.md). La touche **V** démarre le voyage illustré.
 
 Les **31 nouveaux plateaux retenus** représentent environ **1 322 km²** de dessin et **701 repères**. Chaque carte va jusqu’au bord de la dalle. Le titre ouvre l’édition avec les itinéraires et les choix de placement. La vignette ouvre le plan légendé. Les distances sont celles du tracé proposé.
 

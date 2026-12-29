@@ -21,22 +21,28 @@ function coupe(o,u,v,marge=0){
 }
 function conflits(a,marge=0){
   const cas=[];
+  // Indexer les segments. Les bâtiments sont contrôlés en
+  // largeur sur tous leurs voisins, y compris au-delà d'une limite de case.
+  const rues=require("./ruelles.cjs").quadrillage();
+  for(const [indice,v] of a.voies.filter(v=>v.mode!=="combiné").entries()){
+    if(["variable","souterrain","canal","nage","barque"].includes(v.mode))continue;
+    const chemin=v.trace,m=v.largeur*marge;
+    for(let j=1;j<chemin.length;j++){
+      const u=chemin[j-1],z=chemin[j];
+      rues.placer(u,z,m,{indice,u,z,m,tour:v.etapes?.includes("tour")});
+    }
+  }
   for(const [id,o] of a.objets.entries()){
     const [type,x,y,w,b]=o;
     if(["portail","arbre","pilier","fontaine","statue","horloge","puits","borne","dome"].includes(type))continue;
-    const r=hypot(w,b)*.5;
-    for(const [indice,v] of a.voies.filter(v=>v.mode!=="combiné").entries()){
-      if(["variable","souterrain","canal","nage","barque"].includes(v.mode))continue;
-      if(type==="tour"&&v.etapes.includes("tour"))continue;
-      const chemin=v.trace;
-      for(let j=1;j<chemin.length;j++){
-        const u=chemin[j-1],z=chemin[j],m=v.largeur*marge;
-        if(max(u[0],z[0])<x-r-m||min(u[0],z[0])>x+r+m||max(u[1],z[1])<y-r-m||min(u[1],z[1])>y+r+m)continue;
-        if(!(a.disques.includes(type)?Geo.proche(x,y,u,z)<w/2+m:coupe(o,u,z,m)))continue;
-        const cle=a.sites.find(p=>p.x===x&&p.y===y)?.id;
-        cas.push([a.etage,cle||("E"+(id+1)),type,x,y,indice+1]);
-        break;
-      }
+    const r=hypot(w,b)*.5,vus=new Set();
+    for(const {indice,u,z,m,tour} of rues.voisins([x,y],[x,y],r)){
+      if(vus.has(indice)||type==="tour"&&tour)continue;
+      if(max(u[0],z[0])<x-r-m||min(u[0],z[0])>x+r+m||max(u[1],z[1])<y-r-m||min(u[1],z[1])>y+r+m)continue;
+      if(!(a.disques.includes(type)?Geo.proche(x,y,u,z)<w/2+m:coupe(o,u,z,m)))continue;
+      const cle=a.sites.find(p=>p.x===x&&p.y===y)?.id;
+      cas.push([a.etage,cle||("E"+(id+1)),type,x,y,indice+1]);
+      vus.add(indice);
     }
   }
   return cas;

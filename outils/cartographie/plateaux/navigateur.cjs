@@ -73,6 +73,32 @@ async function mesure(browser,mobile=false){
     assert.equal(await p.locator('#adresses [data-act="saut:4"]').count(),1);
     assert.equal(await p.evaluate(()=>{const q=document.querySelector("#dialogue");return q.scrollWidth>q.clientWidth+3;}),false);
     await cliquer("saut:4","#contenu ");await arrivee(4);await tailles();
+    // La promenade suit le circuit de Rovia sans changer d'étage à son retour.
+    await suivre("004/plan:rovia");
+    await p.locator('#feuille [data-act="trajet:20"] text')[mobile?"tap":"click"]();
+    assert.equal(new URL(p.url()).hash,"#004/trajet:20");
+    const jouer=p.locator("#parcourir"),controle=k=>p.locator('#suivi [data-lecture="'+k+'"]');
+    await jouer[mobile?"tap":"click"]();await p.waitForFunction(()=>Carte.opts.defile&&+document.getElementById("distance").value>2);
+    await controle("lire").click();
+    assert.equal(await p.evaluate(()=>Carte.opts.defile),false);
+    const position=await p.inputValue("#distance");await img();assert.equal(await p.inputValue("#distance"),position);
+    await tailles();
+    await controle("allure").click();assert.equal(await controle("allure").innerText(),"×2");
+    await controle("apres").click();
+    assert.equal(await p.locator("#suivi b").textContent(),"Théâtre et parc");
+    await controle("avant").click();assert.equal(await p.inputValue("#distance"),"0");
+    await controle("lire").click();await p.waitForFunction(()=>+document.getElementById("distance").value>1);
+    await p.keyboard.press("Escape");assert.ok(await p.locator("#suivi").isHidden());
+    assert.equal(await p.evaluate(()=>Carte.opts.defile),false);
+    await suivre("004/plan:rovia");await p.locator('#feuille [data-act="trajet:21"] text').click();
+    assert.equal(new URL(p.url()).hash,"#004/trajet:21");
+    await jouer.click();
+    await p.locator("#distance").focus();await p.keyboard.press("End");
+    await p.waitForFunction(()=>document.getElementById("distance").value==="1000"&&!Carte.opts.defile);
+    assert.deepEqual(await p.evaluate(()=>Carte.opts.profil),[963,-2690]);
+    assert.equal(await jouer.innerText(),"Rejouer");
+    await controle("fin").click();
+    await cliquer("debut","header ");await arrivee(4);
     // Le même éclaté s’ouvre depuis la carte, une adresse de niveau et un détail de la tour voisine.
     await cliquer("niveaux:1","#details ");
     const tour=p.frameLocator("#volume iframe");
@@ -367,7 +393,8 @@ async function mesure(browser,mobile=false){
         for(let q of selection(parcours)){
           await naviguer(q);
           const c=document.getElementById("distance");
-          if(!c||!Carte.opts.profil)throw Error(k+" · profil absent "+q);
+          if(!c||!Carte.opts.profil||!document.getElementById("parcourir")||Suivi.visible()||Carte.opts.defile)
+            throw Error(k+" · profil absent ou lecture non sollicitée "+q);
           c.value="1000";c.dispatchEvent(new Event("input"));
           if(!Carte.opts.profil||!document.querySelector("#lecture").innerText.includes("Altitude"))throw Error(k+" · lecture du profil "+q);
           compteur.profils++;compteur.itineraires++;

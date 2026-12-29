@@ -1,4 +1,4 @@
-<!-- édition-2d:624ad5927fc912e0 -->
+<!-- édition-2d:2f793cb6bb83670f -->
 # Aincrad · Plateau 039 · La source de Nolfret
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/039.md) · [Schéma documentaire](../039.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **039** en haut d
 |---:|---:|---:|---:|
 | 6 960 m | 38,05 km² | 18 | 7,44 km |
 
-Sur la carte, ouvrez **[« Le grand chemin de Nolfret »](../index.html#039/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le grand chemin de Nolfret »](../index.html#039/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

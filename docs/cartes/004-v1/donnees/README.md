@@ -1,11 +1,11 @@
-<!-- édition-2d:4ad33ef7ff80d2d4 -->
+<!-- édition-2d:f20be72a4a965c75 -->
 # 004-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/004.md) · [Schéma et variantes](../../004.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
 
 ## Implantation retenue
 
-Les neuf repères de la planche japonaise guident la composition. Le texte impose deux ouvertures à l’îlot. La jetée de Yofel s’ouvre au sud pour garder l’accostage décrit au retour et le petit appendice dessiné. Le défilé de la tour et le conduit sous la montagne restent deux passages distincts.
+Les neuf repères de la planche japonaise guident la composition. Le texte impose deux ouvertures à l’îlot. La jetée de Yofel s’ouvre au sud pour garder l’accostage décrit au retour et le petit appendice dessiné. Le défilé de la tour et le conduit sous la montagne restent deux passages distincts. Dans Rovia, deux paires de petits canaux et vingt passerelles sont proposées. Le tour des quartiers montre les adresses depuis l’eau. Les escales du théâtre, du marché et des logis sont au coin de leur îlot.
 
 Distinguer le plan des canaux de la coupe des fonds. Laisser 3 m au goulet de sortie, les quatre quais du portail, l’atelier plus bas que la rue et deux accès sur l’île de Yofel entre le ponton et les ailes du château. Préserver la vue depuis les bains sur la plage ouest. La grille de surface ne simule ni chute, ni courant, ni tirant d’eau.
 
@@ -65,12 +65,12 @@ Les L désignent les [passages avec leur niveau de consultation](lectures.csv), 
 | [Passe de trois mètres](../../index.html#004/lieu:goulet) | Œuvre | 82 / 74 % | Le dernier coude masque le débouché du défilé sur le courant principal. | [L006](lectures.csv) [L007](lectures.csv) [C075](../../cotes.md#étage-004) |
 | [La rivière de l’est](../../index.html#004/lieu:canal-n) | Œuvre | 72 / 56 % | Au débouché de la faille, l’eau tourne vers l’est. La voie de dessin s’élargit pour recevoir les gondoles. | [L007](lectures.csv) [L038](lectures.csv) [C076](../../cotes.md#étage-004) |
 | [Quai nord](../../index.html#004/lieu:quai-n) | Œuvre | 78 / 68 % | Le quai s’étire sur une trentaine de mètres. Au sud commence l’axe des boutiques blanches. | [L009](lectures.csv) [L022](lectures.csv) [C079](../../cotes.md#étage-004) [C080](../../cotes.md#étage-004) |
-| [Rovia · ロービア](../../index.html#004/lieu:rovia) | Œuvre | 84 / 81 % | Les canaux délimitent quatre quartiers dans une enceinte carrée. La place recouvre la croix d’eau. Les quais collectifs sont au nord et au sud. | [L002](lectures.csv) [L003](lectures.csv) [L009](lectures.csv) [L010](lectures.csv) [L012](lectures.csv) [L020](lectures.csv) [L022](lectures.csv) [L035](lectures.csv) [L038](lectures.csv) [L041](lectures.csv) [L042](lectures.csv) [L045](lectures.csv) [C080](../../cotes.md#étage-004) |
+| [Rovia · ロービア](../../index.html#004/lieu:rovia) | Œuvre | 84 / 81 % | Les canaux délimitent quatre quartiers dans une enceinte carrée. La place carrée recouvre la croix d’eau. Les quais du nord et du sud accueillent les grandes gondoles. À l’est et à l’ouest, les embarcations privées trouvent deux quais plus courts. Les petits ponts et leurs emplacements sont proposés. | [L002](lectures.csv) [L003](lectures.csv) [L009](lectures.csv) [L010](lectures.csv) [L012](lectures.csv) [L020](lectures.csv) [L022](lectures.csv) [L035](lectures.csv) [L038](lectures.csv) [L041](lectures.csv) [L042](lectures.csv) [L045](lectures.csv) [C080](../../cotes.md#étage-004) |
 | [Îlot des logis](../../index.html#004/lieu:logis) | Œuvre | 78 / 40 % | Les cours les plus calmes occupent le quart nord-ouest, derrière un premier front de maisons. | [L010](lectures.csv) |
 | [Théâtre et parc](../../index.html#004/lieu:theatre) | Œuvre | 78 / 48 % | Dans le quart nord-est, des degrés de pierre descendent vers une scène à ciel ouvert. | [L010](lectures.csv) |
 | [Marché de jour](../../index.html#004/lieu:marche) | Œuvre | 79 / 51 % | Les toiles tendues dominent la rive sud-est. On garde le passage libre jusqu’au débarcadère privé. | [L010](lectures.csv) [L035](lectures.csv) |
 | [Auberges du couchant](../../index.html#004/lieu:auberge) | Œuvre | 78 / 48 % | Les façades des auberges suivent les canaux du quartier sud-ouest. | [L010](lectures.csv) |
-| [Chantier naval](../../index.html#004/lieu:chantier) | Œuvre | 40 / 65 % | Le vestibule de la vieille maison dissimule la mise à l’eau en contrebas. Les palans restent en retrait du petit chenal. | [L011](lectures.csv) [L044](lectures.csv) [C081](../../cotes.md#étage-004) |
+| [Chantier naval](../../index.html#004/lieu:chantier) | Œuvre | 40 / 65 % | Le vestibule dissimule la mise à l’eau en contrebas. Je prolonge le chenal intérieur de 4,6 m jusqu’au bras nord du quartier des auberges. Des montants de bois bordent la fosse. | [L011](lectures.csv) [L044](lectures.csv) [C081](../../cotes.md#étage-004) |
 | [Porte d’eau sud](../../index.html#004/lieu:porte) | Œuvre | 76 / 66 % | La passe collective débouche sur les rapides. Deux môles bas laissent passer la lumière. | [L014](lectures.csv) [L021](lectures.csv) |
 | [Forêt des Ours · 熊の森](../../index.html#004/lieu:ours) | Œuvre | 79 / 54 % | Des racines couvrent la corniche. La branche de l’ouest permet de rejoindre la ville. | [L013](lectures.csv) [L021](lectures.csv) [L038](lectures.csv) [C082](../../cotes.md#étage-004) |
 | [Village de l’ouest](../../index.html#004/lieu:ouest) | Œuvre | 70 / 26 % | Le village se tient au creux du premier grand virage. Des terrasses de pierre maintiennent les maisons au sec. | [L038](lectures.csv) |
@@ -121,5 +121,7 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Le chenal des viviers](../../index.html#004/trajet:17) | canal | 4,12 km | Viviers des collines |
 | [Montée au fanal](../../index.html#004/trajet:18) | sentier | 0,90 km | Fanal de pierre |
 | [Les deux quais privés](../../index.html#004/trajet:19) | canal | 0,62 km | Rovia |
+| [Tour des quatre quartiers de Rovia](../../index.html#004/trajet:20) | barque | 1,54 km | Rovia → Théâtre et parc → Marché de jour → Îlot des logis → Rovia |
+| [La mise à l’eau du chantier naval](../../index.html#004/trajet:21) | canal | 0,08 km | Chantier naval |
 
-Les [tracés](traces.json) et les **351** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+Les [tracés](traces.json) et les **538** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.

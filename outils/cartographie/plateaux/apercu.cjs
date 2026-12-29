@@ -50,6 +50,7 @@ async function capture(browser,n,options={}){
     }
     for(const etape of options.points||[]){
       if(etape==="mobile")await p.setViewportSize({width:390,height:844});
+      else if(etape==="soir"||etape==="noms")await p.keyboard.press(etape==="soir"?"l":"r");
       else if(etape==="assemble"||etape==="eclate")await p.frameLocator("#volume iframe").locator(etape==="assemble"?"#ferme":"#ouvert").click();
       else await p.evaluate(q=>{location.hash=q;},k+"/"+etape);
       await p.waitForTimeout(360);

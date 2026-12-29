@@ -1,4 +1,4 @@
-<!-- édition-2d:db083001ce0a93d0 -->
+<!-- édition-2d:28300ea6428c9221 -->
 # Aincrad · Plateau 074 · Le chemin de la prairie bleue
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/074.md) · [Schéma documentaire](../074.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **074** en haut d
 |---:|---:|---:|---:|
 | 4 160 m | 13,59 km² | 22 | 4,33 km |
 
-Sur la carte, ouvrez **[« De Kamdet à la tour »](../index.html#074/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« De Kamdet à la tour »](../index.html#074/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

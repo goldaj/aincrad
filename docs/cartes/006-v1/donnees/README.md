@@ -1,11 +1,11 @@
-<!-- édition-2d:d53df1f2be53e45c -->
+<!-- édition-2d:e7e8be6125fa5098 -->
 # 006-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/006.md) · [Schéma et variantes](../../006.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
 
 ## Implantation retenue
 
-La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
+La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. Les petits ponts de Suribus franchissent la rivière du même secteur. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
 
 Préserver le damier de 50 m, les deux accès souterrains de la résidence, le passage sous le pont habité de Suribus, l’aile ouest et l’évent de Galey. La surface au-dessus de Goskai est la couverture de la caverne. Protéger les paliers, le regard vers les cinq avancées et le niveau 10 de la tour pentagonale lors du passage en volume.
 
@@ -60,7 +60,7 @@ Les L désignent les [passages avec leur niveau de consultation](lectures.csv), 
 | [Les abris de la lisière](../../index.html#006/lieu:lisiere) | Lecteurs | 18 / 26 % | Le projet de Dlayeth inspire des abris démontables sur le sentier. La lisière reste libre de construction permanente. | [F016](../../lecteurs.md#étage-006) |
 | [Grand pilier du nord](../../index.html#006/lieu:pilier) | Œuvre | 65 / 47 % | Le pied du grand fût cache la naissance du courant. Il se distingue de la tour du désert. | [L021](lectures.csv) |
 | [La cascade](../../index.html#006/lieu:cascade) | Œuvre | 63 / 46 % | Une nappe claire se brise sur deux tables avant de rejoindre les berges de Suribus. | [L021](lectures.csv) |
-| [Suribus · スリバス](../../index.html#006/lieu:suribus) | Œuvre | 68 / 64 % | Les rues accompagnent la rivière sur ses deux rives. Le centre est à environ 1,5 km à vol d’oiseau de Stachion. | [L021](lectures.csv) [L022](lectures.csv) [L023](lectures.csv) [C130](../../cotes.md#étage-006) |
+| [Suribus · スリバス](../../index.html#006/lieu:suribus) | Œuvre | 68 / 64 % | Deux rues longent les berges éclairées de lampes orange. Au pont habité s’ajoutent ici quatre passerelles. Le nombre et la place des petits ponts sont libres. Le centre est à environ 1,5 km à vol d’oiseau de Stachion. | [L021](lectures.csv) [L022](lectures.csv) [L023](lectures.csv) [C130](../../cotes.md#étage-006) |
 | [Le pont habité](../../index.html#006/lieu:pont) | Œuvre | 48 / 68 % | Au-dessus du tablier de 25 m sur 6, des arches portent une habitation en enfilade. Le petit escalier se niche au pied du pilier. | [L022](lectures.csv) [C131](../../cotes.md#étage-006) [C132](../../cotes.md#étage-006) |
 | [Auberge des balcons](../../index.html#006/lieu:rive) | Œuvre | 56 / 53 % | Quatre niveaux en rive gauche. Les terrasses donnent au couchant sur l’eau et sur les arches du pont. | [L023](lectures.csv) [C133](../../cotes.md#étage-006) |
 | [Galerie de la lande](../../index.html#006/lieu:galerie1) | Œuvre | 38 / 37 % | Les dernières racines s’accrochent à la bouche orientale. La galerie évite la marche sur la crête. | [L007](lectures.csv) [L024](lectures.csv) [L039](lectures.csv) [L040](lectures.csv) |
@@ -121,4 +121,4 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [La galerie des reflets](../../index.html#006/trajet:18) | souterrain | 0,83 km | Vasques de la lanterne |
 | [Les arches de gypse](../../index.html#006/trajet:19) | sentier | 2,65 km | Village du désert → Désert oriental → Arches de gypse |
 
-Les [tracés](traces.json) et les **892** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+Les [tracés](traces.json) et les **901** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.

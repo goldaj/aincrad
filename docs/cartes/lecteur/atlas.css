@@ -261,3 +261,39 @@ dialog:has(.selecteur){width:1032px;scrollbar-gutter:stable}
 .borne .pointer[aria-pressed=true]{color:white;background:#136265}
 .total{display:flex;align-items:center;justify-content:space-between;font-size:13px;border-block:1px solid var(--ligne);margin:14px 0;padding:11px 0}
 .total strong{font:24px/1.1 var(--titre);color:#10665d}
+/* Lecture continue du profil. La carte et la barre d'échelle restent libres. */
+#suivi{position:absolute;z-index:3;left:50%;bottom:49px;transform:translateX(-50%);width:min(468px,calc(100% - 130px));display:flex;align-items:center;gap:12px;box-shadow:0 6px 21px #06182855;background:#0d283bf2;color:#fff4d8;border:1px solid #ffe4a955;border-radius:8px;overflow:hidden;padding:7px 8px 9px 16px}
+#suivi .lecture-texte{flex:1;display:grid;min-width:0;gap:3px}
+#suivi b,#suivi small{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#suivi b{font:600 16px/1.26 var(--titre)}
+#suivi small{font-size:11px;color:#c2d7dd;font-variant-numeric:tabular-nums}
+#suivi .lecture-commandes{display:flex;align-items:center;gap:2px}
+#suivi button{padding:0 6px;min-width:33px;height:34px;color:#fff9e7;font-weight:650;font-size:12px}
+#suivi button:not(:disabled):hover{background:#ffffff24}
+#suivi [data-lecture=lire]{background:var(--or);color:#0e2d38;border-radius:50%}
+#suivi [data-lecture=lire]:hover{background:#ffe5a7}
+#suivi :is([data-lecture=fin],[data-lecture=allure]){margin-left:3px}
+#suivi button:disabled{opacity:.33;cursor:default}
+#suivi button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55}
+#suivi i{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--or);transform-origin:left center}
+#coupe h3{margin-bottom:5px}
+.lecture-du-profil{margin:0 0 7px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.lecture-du-profil h3{margin:0}
+#parcourir{display:flex;align-items:center;gap:6px;padding:7px 12px;color:#184944;background:#e3f2ea;border:1px solid #9bbfb2;font-size:12px;font-weight:650}
+#parcourir:hover{background:#c9e6d9}
+#parcourir svg{width:14px;height:14px}
+@media(max-width:940px){
+  #suivi{left:auto;right:13px;width:min(422px,calc(100% - 65px));transform:none;gap:6px;padding-left:9px}
+}
+@media(max-width:740px){
+  #suivi{bottom:38px;right:max(9px,calc((100% - 468px)/2));width:min(468px,calc(100% - 57px))}
+  #suivi button{height:32px;min-width:30px}
+  #suivi b{font-size:14px}
+}
+@media(max-width:405px){
+  #suivi{padding:7px 5px}
+  #suivi .lecture-commandes{gap:0}
+  #suivi :is([data-lecture=fin],[data-lecture=allure]){margin-left:0}
+  #suivi b{font-size:12px}
+  #suivi small{font-size:10px}
+}

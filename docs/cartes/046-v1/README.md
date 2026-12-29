@@ -1,4 +1,4 @@
-<!-- édition-2d:2ae5d00f6cbb9de1 -->
+<!-- édition-2d:ef8e139c1d7d2d81 -->
 # Aincrad · Plateau 046 · La vallée des Fourmis
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/046.md) · [Schéma documentaire](../046.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **046** en haut d
 |---:|---:|---:|---:|
 | 6 400 m | 32,17 km² | 17 | 6,75 km |
 
-Sur la carte, ouvrez **[« Le défilé et la corniche »](../index.html#046/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le défilé et la corniche »](../index.html#046/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

@@ -75,7 +75,8 @@ def article(a, plans):
         "## La traversée",
         "| Diamètre du disque | Surface dessinée | Repères | Parcours principal |\n|---:|---:|---:|---:|\n| "+resume(a)+" |",
         f"Sur la carte, ouvrez **[« {a['voies'][0]['titre']} »](../index.html#{i}/trajet:0)** dans **Itinéraires**. "
-        "Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. "
+        "Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. "
+        "Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. "
         "Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.",
         "## Quatre haltes",
     ]
@@ -264,7 +265,8 @@ def index(monde, plans):
         "et choisissez un étage. Les plans détaillés et les coupes suivent la carte. Les noms liés sur le disque "
         "et les numéros de page conduisent aux agrandissements. Le pied de page ramène au plan et au sommaire.",
         "[![Sélecteur du château, du premier plateau au palais](lecteur/etages.jpg)](lecteur/etages.jpg)",
-        "Pour une première visite, essayez les canaux du [004](004-v1/README.md), puis ouvrez le dix-huitième "
+        "Pour une première visite, essayez les canaux du [004](004-v1/README.md). Lancez **Parcourir** sur le "
+        "[tour des quartiers de Rovia](index.html#004/trajet:20), puis **L** pour voir les reflets du soir. Ouvrez ensuite le dix-huitième "
         "niveau de sa tour. La porte cachée conduit à un plan du [007](007-v1/README.md). "
         "Pour une promenade plus courte, rejoignez le chalet du [022](022-v1/README.md) depuis Coral, "
         "ou longez le front d’eau du [061](061-v1/README.md). La touche **V** démarre le voyage illustré.",

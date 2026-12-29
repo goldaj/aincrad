@@ -1,4 +1,4 @@
-<!-- édition-2d:bbce27f93a64c523 -->
+<!-- édition-2d:636e0645d3936890 -->
 # Aincrad · Plateau 057 · La place et les jardins de Marten
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/057.md) · [Schéma documentaire](../057.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **057** en haut d
 |---:|---:|---:|---:|
 | 5 520 m | 23,93 km² | 22 | 5,51 km |
 
-Sur la carte, ouvrez **[« Des toits de Marten au chemin des arbres »](../index.html#057/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Des toits de Marten au chemin des arbres »](../index.html#057/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

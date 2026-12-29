@@ -1,4 +1,4 @@
-<!-- édition-2d:728257dc42a716fc -->
+<!-- édition-2d:eea21d34e7271ee3 -->
 # Aincrad · Plateau 006 · Les cinq rives de Talpha
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/006.md) · [Schéma documentaire](../006.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **006** en haut d
 |---:|---:|---:|---:|
 | 9 600 m | 72,38 km² | 37 | 20,26 km |
 
-Sur la carte, ouvrez **[« Le tour des cinq secteurs »](../index.html#006/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le tour des cinq secteurs »](../index.html#006/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 
@@ -65,7 +65,7 @@ Le chemin du désert touche le pan nord-ouest. Au dixième, l’étoile reprend 
 
 ## Du plan au terrain
 
-La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
+La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. Les petits ponts de Suribus franchissent la rivière du même secteur. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
 
 Le dessin rassemble **37 repères**. Les motifs principaux se répartissent entre les œuvres officielles (31), les contributions de lecteurs (1) et les inventions du projet (5). Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.
 

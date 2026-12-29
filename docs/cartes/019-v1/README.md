@@ -1,4 +1,4 @@
-<!-- édition-2d:3879b27e4e5a25f8 -->
+<!-- édition-2d:9f2ecfcd2a0fb4dc -->
 # Aincrad · Plateau 019 · La colline de la Croix
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/019.md) · [Schéma documentaire](../019.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **019** en haut d
 |---:|---:|---:|---:|
 | 8 560 m | 57,55 km² | 19 | 8,28 km |
 
-Sur la carte, ouvrez **[« Le grand chemin des collines »](../index.html#019/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« Le grand chemin des collines »](../index.html#019/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 

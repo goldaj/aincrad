@@ -1,4 +1,4 @@
-<!-- édition-2d:909940e3522c7284 -->
+<!-- édition-2d:6c21b6c18fb61119 -->
 # Aincrad · Plateau 004 · Les défilés de Rovia
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/004.md) · [Schéma documentaire](../004.md) · [Registre du dessin](donnees/README.md)
@@ -17,7 +17,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **004** en haut d
 |---:|---:|---:|---:|
 | 9 700 m | 73,90 km² | 35 | 18,28 km |
 
-Sur la carte, ouvrez **[« De l’îlot à la tour »](../index.html#004/trajet:0)** dans **Itinéraires**. Faites glisser le curseur du profil pour suivre le relief, ou choisissez vos deux repères pour calculer un trajet. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« De l’îlot à la tour »](../index.html#004/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 
@@ -37,9 +37,9 @@ Ces quatre études de paysage sont des créations du projet. Dans **Voyage illus
 
 **[Rovia au croisement des canaux](../index.html#004/plan:rovia)** · Plan des quartiers
 
-Les quatre quartiers s’organisent de part et d’autre de la croix d’eau. La place couvre l’intersection. Des quais publics desservent le nord et le sud.
+Quatre quartiers s’organisent autour de la croix d’eau. Les quais publics desservent le nord et le sud. Un chenal d’environ 4,6 m passe dans le chantier.
 
-*Parti du dessin.* Le quadrillage secondaire, le plan du théâtre et les pontons sont dessinés pour rejoindre les adresses. L’eau sous la place apparaît en tirets.
+*Parti du dessin.* Le tour des quartiers en tirets et les passerelles sont proposés. Le détail de la cale agrandit le passage sous la maison, sans mesurer la longueur du bief.
 
 **[Les ailes du château de Yofel](../index.html#004/plan:yofel)** · Plan et élévation
 
@@ -77,7 +77,7 @@ Depuis le quai du canyon, le chemin atteint la face nord. Le refuge du dixième 
 
 ## Du plan au terrain
 
-Les neuf repères de la planche japonaise guident la composition. Le texte impose deux ouvertures à l’îlot. La jetée de Yofel s’ouvre au sud pour garder l’accostage décrit au retour et le petit appendice dessiné. Le défilé de la tour et le conduit sous la montagne restent deux passages distincts.
+Les neuf repères de la planche japonaise guident la composition. Le texte impose deux ouvertures à l’îlot. La jetée de Yofel s’ouvre au sud pour garder l’accostage décrit au retour et le petit appendice dessiné. Le défilé de la tour et le conduit sous la montagne restent deux passages distincts. Dans Rovia, deux paires de petits canaux et vingt passerelles sont proposées. Le tour des quartiers montre les adresses depuis l’eau. Les escales du théâtre, du marché et des logis sont au coin de leur îlot.
 
 Le dessin rassemble **35 repères**. Les motifs principaux se répartissent entre les œuvres officielles (30), les contributions de lecteurs (0) et les inventions du projet (5). Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.
 

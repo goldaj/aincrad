@@ -91,6 +91,8 @@ const Peinture=(()=>{
       for(let i=floor(x0/p);i<=x1/p;i++)for(let j=floor(y0/p);j<=y1/p;j++)g.drawImage(grain,i*p,j*p,p,p);
       g.globalAlpha=1;
     }
+    const bourg=Bourgs(g,d,s,options,vue,P,segment);
+    bourg.fond();
     // Les filets d'eau plus fins que deux mailles sont repris à leur largeur
     // de dessin. Les raccords exacts restent lisibles à l'échelle d'un quai.
     for(const [w,p] of [...d.rivieres,...d.voies.filter(v=>v.mode==="canal").map(v=>[v.largeur,v.points])]){
@@ -132,12 +134,7 @@ const Peinture=(()=>{
       }
       end();
     }
-    for(const v of d.rues){
-      if(!v.trace.some(p=>vue(...p,115))&&!(v.trace.length===2&&vue((v.trace[0][0]+v.trace[1][0])/2,(v.trace[0][1]+v.trace[1][1])/2,hypot(v.trace[0][0]-v.trace[1][0],v.trace[0][1]-v.trace[1][1])/2)))continue;
-      segment(v.trace,"#736753aa",v.largeur*1.28);
-      segment(v.trace,"#faeacc",v.largeur);
-      if(s>1)segment(v.trace,"#e3cfac",v.largeur*.63);
-    }
+    for(const v of d.rues)if(v.mode!=="passerelle")bourg.voie(v);
     for(const v of d.villes)if(vue(v.x,v.y,v.r*1.25)){
       if(v.style==="damier"){
         at(v.x,v.y);
@@ -156,7 +153,7 @@ const Peinture=(()=>{
         for(let i of [-1,1])dome(i*60,-57,16,P.pots,10);
         dalle(0,0,27);eauVive(0,0,15);
         end();
-      }else dalle(v.x,v.y,v.seuil);
+      }else if(v.id!=="rovia")dalle(v.x,v.y,v.seuil);
     }
     if(d.etage===74&&vue(-1150,-180,498)){
       const h=alea(74);
@@ -289,17 +286,11 @@ const Peinture=(()=>{
       if(s>.5){
         segment(p,"#ffefcc99",lw*.48);
         if(chaussée&&s>1.5){
-          g.setLineDash([.15,1.6]);segment(p,"#7254365c",lw*.84);g.setLineDash([]);
+          g.save();g.lineCap="butt";g.setLineDash([.15,1.6]);segment(p,"#7254365c",lw*.84);g.restore();
         }
       }
     }
-    for(const pont of d.ponts){
-      const {trace,largeur:w}=pont;
-      if(!trace.some(q=>vue(...q,26)))continue;
-      for(let [b,c] of [[1.75,"#1d334ba8"],[1.32,"#f7d99c"],[1,"#886145"],[.82,"#e3b879"]])
-        segment(trace,c,max(w,.95/s)*b);
-      if(s>.4){g.setLineDash([.19,1.3]);segment(trace,"#58382e",w*.86);g.setLineDash([]);}
-    }
+    for(const pont of d.ponts)bourg.pont(pont);
     if(d.etage===8&&vue(0,-320,465)){
       disc(2,-317,450,ombre,10);
       disc(0,-320,450,"#7f735d",8);
@@ -321,9 +312,11 @@ const Peinture=(()=>{
       if(!c)throw Error("Trait absent "+mode);
       segment(p,ombre,w*1.58);segment(p,c[0],w*1.31);segment(p,c[1],w);
       if(mode==="cloture"||mode==="arcade"||mode==="rempart"){
-        g.setLineDash([w,w*1.4]);segment(p,clair,w*1.3);g.setLineDash([]);
+        g.save();g.lineCap="butt";g.setLineDash([w,w*1.4]);segment(p,clair,w*1.3);g.restore();
       }
     }
+    for(const v of d.rues)if(v.mode==="passerelle")bourg.pont(v,false);
+    bourg.devantures();
     if(d.etage===47){
       if(vue(0,-242,70)){
         box(-46,-291,92,104,"#e2cb9a");
@@ -528,6 +521,8 @@ const Peinture=(()=>{
           }
           break;
         case "arene":case "colisee":
+          if(d.etage===4&&p.id==="theatre"){bourg.theatre(r);break;}
+          if(d.etage===75&&p.id==="colisee"){bourg.colisee(r);break;}
           ellipse(0,0,r,r*.79,ombre);
           for(let i=0;i<9;i++){
             const q=r*(.985-i*.052);
@@ -561,6 +556,7 @@ const Peinture=(()=>{
           for(let i=0;i<13;i++)ellipse(h(-r*.62,r*.62),h(-r*.51,r*.51),r*.27,r*h(.36,.9),"#edfdf5ab",.2);
           break;
         case "jardin":case "roses":case "champ":
+          if(d.etage===48&&p.id==="cour")break;
           couronne(0,0,r,8);
           for(let i=0;i<8;i++){
             at(0,0,i*PI/4);box(-.17*r,-.85*r,.34*r,.52*r,"#497741");
@@ -582,6 +578,7 @@ const Peinture=(()=>{
           dalle(0,0,r);
           step(0,-r*.9,r*.63,r*1.62,13);break;
         case "marche-couvert":
+          if(d.etage===4&&p.id==="marche"){bourg.marchéDeJour(r);break;}
           if(d.etage===49){
             for(let k=0;k<16;k++){
               const a=k*T/16;
@@ -738,9 +735,14 @@ const Peinture=(()=>{
             end();
           }else q.toit(x,y,w,b,a,col,w*s>13);
           break;
+        case "boutique":
+          q.toit(x,y,w,b,a,col,w*s>13);
+          if((d.etage===48&&x===-34)||(d.etage===50&&x<0))bourg.boutique(x,y,r);
+          break;
         default:q.toit(x,y,w,b,a,col,w*s>13);break;
       }
     }
+    bourg.marche();
     if(d.etage===61&&vue(0,-201,250)){
       for(let j=0;j<20;j++)for(let cote of [-1,1]){
         const x=7.6*cote,y=-45-j*18.5;
@@ -795,17 +797,7 @@ const Peinture=(()=>{
         box(-1.5,-1,3,2,"#49392e");box(-1.3,-1,2.6,.59,"#c9ac71");end();
       }
     }
-    if(options.soir){
-      g.fillStyle="#71255539";g.fillRect(-R,-R,2*R,2*R);
-      const halo=g.createLinearGradient(-R,0,R,R*.2);
-      halo.addColorStop(0,"#ffbe6354");halo.addColorStop(.55,"#322d6656");halo.addColorStop(1,"#122a5092");
-      g.fillStyle=halo;g.fillRect(-R,-R,2*R,2*R);
-      g.globalCompositeOperation="screen";
-      for(let [m,x,y,w,b] of d.objets){
-        if(!vue(x,y,65)||["arbre","tent","roche"].includes(m))continue;
-        disc(x,y+b*.52,12,grad(x,y+b*.52,12,["#ffbe43c9","#ffa02d00"],0,0));
-      }
-    }
+    if(options.soir)bourg.nuitTombee();
     g.restore();
   }
   // Les courbes suivent les triangles SW-NE des carrés de la grille de 10 m.
