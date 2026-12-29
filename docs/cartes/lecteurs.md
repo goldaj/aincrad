@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**162 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**163 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -13,7 +13,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Variante | 54 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
-| Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+| Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
@@ -341,6 +341,17 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 **Pistes de vérification (29 décembre)** — Le [résultat indexé pour les quêtes principales](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main) distingue la falaise, la prairie au sud d’une montagne, Kaelor, le bassin entouré de stèles et le défilé vers une entrée sous une tête de bovidé. Le [résultat indexé pour le bestiaire](https://saominecraft.wiki.gg/wiki/Bestiary) associe des créatures à des zones arides, au nid Ember, à une oasis et aux donjons. Les deux pages sont restées inaccessibles à l’ouverture ; texte complet, carte, images et distances non vérifiés. Ces indices appartiennent au même serveur que l’annonce FMCSTUDIO23, ne constituent pas une nouvelle proposition indépendante et n’autorisent pas à tracer les liaisons. Ne pas confondre l’ordre d’une quête, le transfert via menu et un trajet continu.
 
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md).
+
+### F165 · Arbre au nord et source thermale à l'ouest
+
+**Écarter** · ShinyDiamond & Rose Quartz, *Sword Art Online: Sanctuary* ; texte du jeu de rôle de 2013, édition affichée 2018.
+
+[Notice de campagne, rubrique Aincrad](https://www.pokecommunity.com/threads/%C2%ABsword-art-online-sanctuary%C2%BB-ooc-su-t.301338/) : un arbre et un premier donjon sont placés à 5 km au nord d'Urbus, un second donjon et des bains à 2 km à l'ouest de Marome. Les valeurs d'Urbus et de Marome déjà connues y coexistent avec ces choix.
+
+**Usage proposé** — Ne pas importer les positions dans le 002-v1 ; conserver comme exemple de contamination entre récit et adaptation de lecteur.<br>
+**Limite** — Aucun plan ni image vu, texte de campagne, pas de preuve que les éléments correspondent à la clairière méridionale ou à la source du roman.
+
+**Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Dossier Progressive](../sources/progressive-1-2.md) · [Fiche 002](../../etages/002.md).
 
 [Retour aux étages](#accès-par-étage)
 
