@@ -25,7 +25,7 @@ L’animé fourni est la référence d’ambiance souhaitée. La géographie de 
 
 ### Après le premier château
 
-- [15 · Le toit du chalet à travers le souvenir](15.md).
+- [15 · Le toit du chalet à travers le souvenir](15.md). Échantillonnage local 0–23:40 achevé ; hors rêve d'ouverture, cadre réel et transition vers ALfheim exclus.
 - [15 à 25 · Tableau de contrôle des lieux et des exclusions](fairy-dance.md).
 - [22 · Le dôme de l’Arbre-Monde rappelle la salle du 75ᵉ](22.md).
 - [23 · Le montage de souvenirs entre 03:13 et 03:36](23.md).
