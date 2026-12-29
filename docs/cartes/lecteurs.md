@@ -953,6 +953,9 @@ Le chapitre 16 introduit ボーイン et un paysage tropical dont au moins six d
 
 **[Fiche et passages de référence](../../etages/022.md)** · Coral, les lacs et la maison · connaissance du SAO initial 90 %
 
+
+**Contrôle de provenance des recréations VRChat du chalet (29 décembre).** [FVR22IF](https://search.vrcwwt.com/worlds/wrld_f83706db-9db9-4b29-9f4d-6e01a5cc5ce9/) : Ƙirito indique Integral Factor dans le descriptif. [FVRCABINLHD](https://search.vrcwwt.com/worlds/wrld_e14b0853-b3cb-493a-8427-7d49ad1bd40a/) : Takato Matsuki identifie *Lovely Honey Days VR* comme origine. [FVRCABINFD](https://search.vrcwwt.com/worlds/wrld_ae527a3e-64f5-4bd4-8b41-dfebc9de6633/) : Sinoո identifie *Fractured Daydream*, et le monde est déclaré en cours de réalisation. [FVRCABIN20](https://search.vrcwwt.com/worlds/wrld_3fd363c3-8cbe-43c5-8cb8-e6faa1ecc8d7/) : Sewo/benjben59, version 2.0 datant de 2018–2019 ; la source graphique n'est pas déclarée, deux versions du même auteur sont aussi indexées. Ces quatre notices de mondes ne sont donc pas quatre attestations indépendantes de la maison du premier SAO. Les trois vignettes sollicitées du chalet n'ont pas été rendues et aucun monde n'a été visité. Pas de licence établissant une réutilisation, aucune image ou asset copié. Aucun nouveau tracé, aucune nouvelle option ; ne pas fusionner le chalet du Nouvel Aincrad avec celui du premier SAO à partir d'une transposition de jeu.
+
 ### F051 · Une enceinte de falaises en ellipse
 
 **Détail** · YaoiFan4Eva · texte<br>
