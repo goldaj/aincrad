@@ -234,6 +234,11 @@ def sculpter(g, o):
     g.r.getrandbits(2327 * 32)
     r = Random(290483)
     lignes = [_profil(g, *p) for p in _axe(r)]
+    # Reporter sur le plan le bord de la prairie haute et le pied des bancs.
+    g.plan["front"] = [
+        [round(q[0].x, 2), round(q[len(BANCS)-1].z, 2), round(max(p.z for p in q[:len(BANCS)]), 2)]
+        for q in lignes
+    ]
     o.face(lignes[0], "926745", ROC)
     o.face(lignes[-1][::-1], "956c43", ROC)
     levres = []

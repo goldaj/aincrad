@@ -2,6 +2,12 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Prairie du 002 · Phase 2
+
+Sur le même chantier Windows, les [deux vues de la clairière](passages.md#la-falaise-et-la-prairie-du-plateau-002) montrent la transition entre les fruitiers et le découvert. `--abords --album --prairie` et le même essai avec `--leger` ont donné chacun 19 vues et 24 contrôles réussis. Vérification visuelle de la fourche des troncs, du dessous des feuillages, du bas-côté et des masses depuis le ciel. Les couronnes de la première tentative formaient des pointes. Les petits bouquets ont maintenant deux rangs de feuilles plus courtes.
+
+Les 127 contrôles de la traversée à pied et en vol réussissent sur ce même état. Les positions des arbres et des champs de chaumes sont inchangées depuis la phase 1. Le nombre de poses passe de 30 681 à 46 436 pour la vallée, dont 3 851 groupes de fougères, 2 220 de ronces et 9 685 de graminées basses. Contrôle du plan régénéré à partir de 115 coupes de falaise avec les rebords des éperons. 237 maillages vérifiés pour la tour et la vallée, 91 fichiers contrôlés par empreinte. Les durées d’affichage de la végétation restent à isoler dans la phase 5.
+
 ## Seuil du 002 · Phase 1
 
 29 décembre 2026 · Branche `decors/002-reliefs`. Godot 4.8, projet importé sur Windows. Essais sur bureau séparé, sortie audio factice. La [vue réelle d’arrivée](passages/seuil_sans_tourner.png) et les [cadrages de retour](passages.md#la-falaise-et-la-prairie-du-plateau-002) viennent du profil Équilibré à 1 440 × 810. La comparaison conserve une première série avec les volumes de la 0.6.2, puis les nouvelles prises après réimport.

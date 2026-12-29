@@ -91,6 +91,8 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
         precedent = etage
         if h == t + 0.07:
             levre = etage
+    if hauteur > 4.2:
+        g.plan.setdefault("eperons", []).append([[round(q.x, 2), round(q.z, 2)] for q in levre])
     haut = p + Y * hauteur + devers * rayon
     for i in range(n):
         a, b = precedent[i - 1], precedent[i]

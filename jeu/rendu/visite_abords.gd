@@ -65,6 +65,23 @@ const VOLS_ARRIVEE=[
 	["front",918.,46.,-343.,921.,-415.,-.27],
 	["dessus",947.,81.,-455.,921.,-405.,-.63],
 ]
+# Coordonnées locales, du pied de la porte à la table puis aux deux lisières.
+const VUES_PRAIRIE=[
+	["depart_champ",917.,-368.,900.,-280.,-.106],
+	["lisiere_est",889.8,-275.1,862.,-234.,-.1],
+	["ombrage",818.48,-206.5,827.96,-202.2,.075],
+	["ecorce",825.64,-202.39,828.,-202.22,-.218],
+	["saule",727.7,-167.,728.5,-159.8,.14],
+	["fruitiers",731.6,-173.5,730.,-179.,.186],
+	["clairiere",629.8,-150.,561.,-101.,-.058],
+	["prairie_lointaine",452.2,-62.8,0.,0.,.004],
+	["premiers_toits",286.,40.6,100.,152.,-.024],
+	["vers_entree",129.5,160.7,-15.,163.,-.011],
+	["haut_champ",0.,252.,0.,329.,-.082],
+	["paturage",-9.05,355.1,-19.,385.,-.092],
+	["pacage",-175.,0.,-221.,0.,.028],
+	["sec",-310.,26.,-370.,58.,-.069],
+]
 const VUES_RELIEF=[
 	["lanterne_est",933.94,-404.22,969.,-404.,-.055,25.,24.],
 	["flanc",936.95,-399.71,985.,-397.,-.12,25.,24.],
@@ -78,7 +95,7 @@ const VOLS_RELIEF=[
 	["crete",119.44,41.52,91.72,130.,99.,-.48],
 	["raccord",989.82,16.96,-403.34,960.,-424.,.44],
 	["bord",116.84,42.71,90.01,123.,81.,-.248],
-	["epaule",962.,22.,-348.,998.,-398.,-.144],
+	["epaule",952.,25.,-348.,998.,-398.,-.144],
 	["passerelle",117.85,41.,80.99,48.,58.,-.423],
 ]
 
@@ -88,6 +105,8 @@ func _album_urbus() -> void:
 	var details:bool="--details" in controle.args
 	var seuil:bool="--arrivee" in controle.args
 	var vues:Array=VUES_ARRIVEE if seuil else (VUES_RELIEF if details else VUES_ABORDS+VUES_RELIEF)
+	var champs:bool="--prairie" in controle.args
+	if champs: vues=VUES_PRAIRIE
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -100,7 +119,7 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0] in ["premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -122,6 +141,7 @@ func _album_urbus() -> void:
 			jeu.interface.hide()
 	var vols:Array=VOLS_RELIEF if details else VOLS_RELIEF+[["prairie",12.,36.,290.,-6.,342.],["ouest",-301.,34.,24.,-365.,84.]]
 	if seuil: vols=VOLS_ARRIVEE
+	if champs: vols=[["herbage",724.,35.,-195.,681.,-163.,-.397],["bouquets",892.,52.,-397.,830.,-233.,-.4]]
 	for v:Array in vols:
 		controle._touche(KEY_F)
 		joueur.mobile.global_position=centre+Vector3(v[1],v[2],v[3])

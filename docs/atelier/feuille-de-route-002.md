@@ -4,7 +4,7 @@
 
 ## Point de reprise
 
-**Phase 2 en cours · paysage et végétation.** Suivre les bouquets au pied des marches, l’approche d’Urbus, puis les sorties ouest et sud. Distinguer les arbres de la vallée du lieu nommé « verger » plus à l’est. Reprendre ensuite la colonne nord. Deux fûts occupent aujourd’hui deux emplacements différents. Conserver un seul modèle détaillé au repère V1 (6, −126) dans le plan de la ville.
+**Phase 3 en cours · Urbus.** [Phase 2, prairie et plantations](../plateau/essais.md#prairie-du-002--phase-2) contrôlée de la lisière au découvert et vers les deux sorties. Distinguer les arbres de la vallée du lieu nommé « verger » plus à l’est. Reprendre d’abord la colonne nord. Deux fûts occupent aujourd’hui deux emplacements différents. Conserver un seul modèle détaillé au repère V1 (6, −126) dans le plan de la ville.
 
 La [phase 1](../plateau/essais.md#seuil-du-002--phase-1) dispose de [vues du jeu](../plateau/passages.md#la-falaise-et-la-prairie-du-plateau-002). Garder le contrôle de performance sur export, la stéréo et les mesures de chargement pour le bilan de la phase 5. Départ de la [0.6.2](../plateau/essais.md#version-windows-062). Conserver le contour et les onze repères pendant les cinq premières phases. La limite choisie le matin du 29 décembre est provisoire. Le propriétaire a ensuite demandé de poursuivre, région par région, jusqu’à l’intégralité du 002. Un lot fini laisse ici la première action à reprendre, ce qui a été réellement testé et les réserves. Les résultats et les images vont dans les fiches habituelles de leur lieu.
 

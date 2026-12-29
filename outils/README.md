@@ -75,6 +75,7 @@ $jeu = "D:\Codex\outputs\Aincrad\0.6.2\Aincrad\Aincrad.exe"
 $essai = Join-Path "D:\Codex\tmp" ("urbus-" + [guid]::NewGuid())
 python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
 python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --album --arrivee
+python -B outils/horunka/controle_isole.py $jeu "$essai\prairie" -- --abords --album --prairie
 python -B outils/horunka/controle_isole.py $jeu "$essai\relief" -- --abords --album --details
 python -B outils/horunka/controle_isole.py $jeu "$essai\liaison" --delai 1200 -- --ascension
 python -B outils/horunka/controle_isole.py $jeu "$essai\stereo" -- --stereo --profil=quest

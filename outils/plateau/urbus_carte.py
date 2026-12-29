@@ -47,6 +47,23 @@ def fond(plan):
     def pixel(x, z):
         return round(x - x0), round(z - z0)
 
+    # Le grès est sous les arbres sur la carte aussi. La lèvre haute et le
+    # pied de la paroi viennent des mêmes coupes que les contacts de la scène.
+    dessin = ImageDraw.Draw(terrain)
+    front = plan.get("front")
+    if not front or not plan.get("eperons"):
+        raise ValueError("Rebâtir les volumes d’Urbus avec les empreintes des parois")
+    for i, (a, b) in enumerate(zip(front, front[1:])):
+        x, z, pied = a
+        u, v, bas = b
+        if not (x < u and z <= pied and v <= bas):
+            raise ValueError("Coupe de falaise incohérente")
+        dessin.polygon([pixel(x,z-2), pixel(u,v-2), pixel(u,bas+1), pixel(x,pied+1)],
+                       fill=("#865e44","#855c41","#806049")[i%3])
+    dessin.line([pixel(x,z-2) for x,z,_ in front],fill="#cfa56a",width=2)
+    for bord in plan["eperons"]:
+        points=[pixel(*q) for q in bord]
+        dessin.polygon(points, fill="#666d44", outline="#c6935b")
     botanique = Image.new("RGBA", terrain.size)
     crayon = ImageDraw.Draw(botanique)
     for nom, lot in plan["motifs"].items():
@@ -66,16 +83,6 @@ def fond(plan):
     terrain.paste(botanique, mask=botanique.getchannel("A"))
     terrain = terrain.filter(ImageFilter.GaussianBlur(0.62))
     dessin = ImageDraw.Draw(terrain)
-    # Profil simplifié des 41 pans de la falaise (Urbus.paroi). La route
-    # de l'escalier reste le tracé interactif, dessiné par le lecteur.
-    x, z = plan["axe"][0]
-    for i in range(-20, 21):
-        u, v = x + 8 + i * 7.8, z - 9 - 0.21 * i * i
-        points = [
-            pixel(u + a, v + b) for a, b in [(-6, -34), (5, -34), (6, -3), (3, 3 + i % 2), (-3, 4), (-5, 1)]
-        ]
-        dessin.polygon(points, fill=["#72533c", "#835f45", "#795937"][i % 3])
-        dessin.line(points[2:], fill="#b68e64", width=3)
     # Donner un repère de circulation à courte portée, notamment dans les
     # allées entre les clôtures. Les trois traverses marquent la fin des pistes.
     lieux = plan["abords"]

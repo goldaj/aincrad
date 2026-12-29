@@ -47,6 +47,7 @@ import urbus_falaise as falaise
 import urbus_abords as abords
 import urbus_relief as relief
 import urbus_paroi as paroi
+import urbus_prairie as herbage
 import urbus_taureau as taureau
 import urbus_lacets as lacets
 
@@ -768,12 +769,7 @@ class Urbus:
                     p = v(a[0], 0, a[1]) + axe * r.random() + s * n * (2.88 + 15 * r.random() ** 2)
                     if hypot(p.x, p.z) < 154 or (abs(p.x - 918) < 23 and p.z < -373):
                         continue
-                    self.poser(
-                        "Herbes" + str(r.randrange(7)),
-                        self.sol(p.x, p.z),
-                        r.random() * tau,
-                        r.uniform(0.63, 1.384),
-                    )
+                    herbage.bouquet(self, p, n * s, r.randrange(7), r.random() * tau, r.uniform(0.63, 1.384))
 
         # Quelques bouquets entre le sentier et les premiers arbres.
         # Les bandes de couleur restent liées aux replis du terrain de la V1.
@@ -949,6 +945,7 @@ class Urbus:
         abords.installer(self)
         relief.touffes(self)
         relief.versants(self)
+        herbage.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         lots = {

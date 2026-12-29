@@ -122,6 +122,20 @@ void fragment() {
 		poudre=mix(poudre,prairie,motte*.531);
 		float prairie_humide=smoothstep(.4,.8,texture(bruit,xz*.034).r);
 		prairie=mix(prairie,prairie*vec3(.68,.91,1.21),prairie_humide*.95);
+		// Couches de petites graminées orientées par le vent. Le même
+		// dessin continue du fond de la prairie au talus vu en vol.
+		vec2 vent=vec2(.833*xz.x+.553*xz.y,.833*xz.y-.553*xz.x);
+		float foin=texture(bruit,vent*vec2(.049,.139)+.363*ep).r;
+		float frais_sol=smoothstep(.267,.776,.38*lande+.233*ep+.43*foin);
+		vec3 teinte_tige=mix(vec3(1.24,1.06,.747),vec3(.474,.823,.967),frais_sol);
+		float venelle=1.-smoothstep(.059,.397,abs(foin*.63+ep*.24+grain*.13-.61));
+		prairie*=teinte_tige*(.748+.31*venelle+.093*grain);
+		float tapis=1.-smoothstep(8.,58.,length(VERTEX));
+		float lit=texture(bruit,vent*vec2(.923,3.433)+.17*ep).r;
+		float tige=smoothstep(.502,.821,.67*lit+.39*grain);
+		prairie*=1.+tapis*(tige-.29)*.367;
+		float herbes_route=smoothstep(1.463,2.799,ecart)*smoothstep(.45,.766,.631*foin+.443*grain);
+		poudre=mix(poudre,prairie,herbes_route*.831);
 		float roche=smoothstep(.596,.74,grain*.727+.338*ep);
 		poudre*=.813+.19*roche+.214*lande;
 		float paille=smoothstep(188.,286.,-rue.x+26.*(ep-.5))*smoothstep(-128.,-53.,rue.y)
