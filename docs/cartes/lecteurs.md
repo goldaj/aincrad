@@ -273,6 +273,8 @@ Le texte lie la pointe sud à une hauteur avec un arbre solitaire, une source et
 **Usage proposé** — Garder le contraste entre la clairière fermée et l’horizon dégagé des pâtures. Le cheminement souterrain est à lire directement dans G2.<br>
 **Limite** — Les mentions de Marome dans les rubriques voisines lui donnent des apparences différentes. Ce projet ne tranche ni le gabarit du village ni le statut de la forge.
 
+**Filiation documentaire (29 décembre).** Les deux [notices secondaires du 2ᵉ](https://specterscans.me/series/sword-art-online-progressive/world/places/2nd-floor-aincrad) et [d'Urbus](https://specterscans.me/series/sword-art-online-progressive/world/places/urbus) déclarent reprendre Fandom sous CC BY-SA. La première interprète les 48 marches comme propres à chacune des volées et place déductivement la sortie au nord ; elle répète des motifs du relevé de lecteurs (savane, clairière, source) sans établir de témoin indépendant. La seconde reprend le diamètre de 300 m. Le texte japonais du livret confirme ce diamètre, mais ne confirme pas le nombre de marches par volée. Ne pas cumuler ces notices comme votes sur les cotes. La parenté exacte avec le site de Dlayeth ou le guide 2016 n'est pas établie : la formulation semblable ne démontre ni l'auteur premier ni l'orientation. Aucun nouveau choix ou proposition.
+
 **Contrôle** — [G2 · Interlude EN](../lectures.md#concordance-des-exemplaires) · [Gourmet Seekers 2 JP](https://booklive.jp/product/index/title_id/20070041/vol_no/002) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 4 EN · Scherzo](https://yenpress.com/titles/9780316545426-sword-art-online-progressive-4-light-novel) · [D07](../divergences.md#d07)
 
 ### F022 · Lagons et quais
@@ -952,6 +954,9 @@ Le chapitre 16 introduit ボーイン et un paysage tropical dont au moins six d
 ## Étage 022
 
 **[Fiche et passages de référence](../../etages/022.md)** · Coral, les lacs et la maison · connaissance du SAO initial 90 %
+
+
+**Contrôle de provenance des recréations VRChat du chalet (29 décembre).** [FVR22IF](https://search.vrcwwt.com/worlds/wrld_f83706db-9db9-4b29-9f4d-6e01a5cc5ce9/) : Ƙirito indique Integral Factor dans le descriptif. [FVRCABINLHD](https://search.vrcwwt.com/worlds/wrld_e14b0853-b3cb-493a-8427-7d49ad1bd40a/) : Takato Matsuki identifie *Lovely Honey Days VR* comme origine. [FVRCABINFD](https://search.vrcwwt.com/worlds/wrld_ae527a3e-64f5-4bd4-8b41-dfebc9de6633/) : Sinoո identifie *Fractured Daydream*, et le monde est déclaré en cours de réalisation. [FVRCABIN20](https://search.vrcwwt.com/worlds/wrld_3fd363c3-8cbe-43c5-8cb8-e6faa1ecc8d7/) : Sewo/benjben59, version 2.0 datant de 2018–2019 ; la source graphique n'est pas déclarée, deux versions du même auteur sont aussi indexées. Ces quatre notices de mondes ne sont donc pas quatre attestations indépendantes de la maison du premier SAO. Les trois vignettes sollicitées du chalet n'ont pas été rendues et aucun monde n'a été visité. Pas de licence établissant une réutilisation, aucune image ou asset copié. Aucun nouveau tracé, aucune nouvelle option ; ne pas fusionner le chalet du Nouvel Aincrad avec celui du premier SAO à partir d'une transposition de jeu.
 
 ### F051 · Une enceinte de falaises en ellipse
 

@@ -80,8 +80,8 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | Témoin | Passage effectivement relu | Suite | Dossier |
 |---|---|---|---|
 | T1 | §1–2902 intégralement relus (2 902/2 902) ; §1951–2000 repris en entier le 29 décembre | Terminé pour ce témoin, pas pour l'édition japonaise ; T2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| T2 | §1–2300 relus en séquence (2 300/2 972) | §2301–2400, puis suite | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–272 (272/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215 et 270 (215 et 270 exclues des références de décor) | p. 273–280 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
+| T2 | §1–2400 relus en séquence (2 400/2 972) | §2401–2500, puis suite | [Indices spatiaux et limites](sources/sao-1-2.md) |
+| F1 | Pages du lecteur 1–280 (280/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215 et 270 (215 et 270 exclues des références de décor) | p. 281–288 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
@@ -93,3 +93,7 @@ Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées ant
 **Livret de film Memorable Song JP (29 décembre 2026).** [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) : cinq écrans intégralement lus (p. 2–9 en quatre doubles pages et p. 10 seule). Apparition narrative de pluie sous la dalle supérieure et passage du château dans les nuages, bois occidental d'Horunka, graphie ダルハリ地塁, cavité au nord du bois recommandée pour franchissement et Tolbana au nord. Ni village レーゼル ni porte de la Cité dans l'extrait. [Détails](sources/livrets-progressive.md#1ᵉʳ--confirmation-japonaise-du-bois-et-du-relief). Ne pas ajouter cet aperçu au compteur des fichiers locaux.
 
 **Manga japonais Progressive 4, MP4BW (29 décembre 2026).** [Progressive manga 4 JP, aperçu BookWalker](https://bookwalker.jp/dede583534-8dc1-48b9-afe9-2a19c6a9c735/?sample=1) : lecteur public 23/23, chapitre 016 p. 3–20 ; même adaptation que BJQ4, dont les pages 3–7 avaient déjà été lues. Ouverture de porte et décor de salle aux supports évasés p. 17–20. [Relevé](sources/mangas.md#progressive-manga-4--chapitre-016-aperçu-japonais), aucun fichier local ajouté au compteur.
+
+**Gourmet Seekers manga japonais, KCOMGOUR001A (29 décembre 2026).** [Chapitre 1①](https://comic-walker.com/detail/KC_005902_S/episodes/KC_0059020000200011_E?episodeType=first) : 9/9 écrans du lecteur KadoComi, dont 8 narratifs/titre et 1 fin commerciale. Place centrale et étals aux écrans 6–7. [Relevé](sources/mangas.md#gourmet-seekers--chapitre-1-kcomgour001a). Source alternative distincte des exemplaires locaux ; pas de hausse du compteur ODT/PDF.
+
+**Gourmet Seekers manga japonais, KCOMGOUR001B (29 décembre 2026).** [Chapitre 1②](https://comic-walker.com/detail/KC_005902_S/episodes/KC_0059020000200021_E?episodeType=first) : 7/7 écrans du lecteur KadoComi, dont six narratifs et un commercial. [Relevé](sources/mangas.md#gourmet-seekers--chapitre-1-kcomgour001b). Aucun accroissement des compteurs locaux ODT/PDF.
