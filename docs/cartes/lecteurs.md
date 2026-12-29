@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**160 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**161 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 52 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 53 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -312,6 +312,18 @@ La surface présente une ville près du milieu entourée de deux rebords rocheux
 **Limite** — Carte de Minecraft publiée par DelayedCode, révision du 30 octobre 2026 ; 2150×2150 pixels pour chacune des deux images. Pas de licence trouvée dans le dépôt, ni convention d’orientation ou identification des lieux par cette image. Pas de preuve qu’un rebord soit un chemin ou que des réseaux disjoints soient réellement inaccessibles entre eux. Urbus et Taran occupent des mesas évidées dans le roman, pas une ville unique centrale à doubles anneaux démontrée. Auteur original des textures et indépendance du serveur non établis.
 
 **Contrôle** — [Dossier de l’étage](../../etages/002.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
+
+### F163 · Redimensionnement de la mesa et des espaces de quête
+
+**À revoir** · Kyoketsu_Shoge / Minecrad · texte de projet<br>
+[Minecrad, billet de Kyoketsu_Shoge](https://www.minecraftforum.net/forums/servers-java-edition/pc-servers/764260-moved-minecrad-the-world-of-sword-art-online) (2 novembre 2013, édité le 27 décembre 2013).
+
+L'équipe annonce qu'elle agrandit la carte du 2ᵉ pour accueillir la ville principale et le labyrinthe tout en conservant l'ancien relief montagneux. L'excavation d'Urbus est déclarée préparée, mais la ville est annoncée à seulement 5 % d'avancement ; Marome et Taran sont prévus à distance, pas démontrés comme construits. La taille relative visée est un choix de jeu (proche du premier plateau, légèrement inférieure).
+
+**Usage proposé** — Comparer la méthode consistant à réserver l'emprise de la mesa, de la tour et des connexions avant le détail des villages. Ne pas adopter la taille ou le tracé du projet.<br>
+**Limite** — Capture de l'ancien relief annoncée dans le billet, [image publiée](https://i.imgur.com/s5NOeIv.png) non rendue lors du contrôle du 29 décembre. Ne pas transformer une intention ou un pourcentage d'avancement en topographie mesurée. Licence CC BY-NC-ND 4.0 déclarée par l'auteur ; aucun média copié ni serveur visité. Aucun raccord au modèle 002-v1.
+
+**Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md) · [Données de construction 002-v1](002-v1/donnees/README.md).
 
 [Retour aux étages](#accès-par-étage)
 
