@@ -81,7 +81,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 |---|---|---|---|
 | T1 | §1–2902 intégralement relus (2 902/2 902) ; §1951–2000 repris en entier le 29 décembre | Terminé pour ce témoin, pas pour l'édition japonaise ; T2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | T2 | §1–2500 relus en séquence (2 500/2 972) | §2501–2600, puis suite | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–280 (280/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215 et 270 (215 et 270 exclues des références de décor) | p. 281–288 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
+| F1 | Pages du lecteur 1–288 (288/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215 et 270 (215 et 270 exclues des références de décor) | p. 289–296 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
