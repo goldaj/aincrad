@@ -2,14 +2,14 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**153 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**154 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 47 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
@@ -214,6 +214,18 @@ Environ trois dixièmes du disque dans le chapitre 01. L’auteur explique dans 
 **Limite** — Ce choix de version ne fournit aucune limite de quartier dans le premier roman édité.
 
 **Contrôle** — [Web · Aincrad · 01–04](https://reekilynn.github.io/ultdonline/sao-web/) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [D292](../divergences.md#d292) · [D238](../divergences.md#d238)
+
+### F156 · Places, jardins et eau en ville (Minecraft)
+
+**Détail** · sven14smeets et un ami · images et notice<br>
+[Aincrad floor 1, galerie](https://www.planetminecraft.com/project/aincrad-floor-1/) (2019, journal n°19 du 13 septembre 2026).
+
+Le premier rendu montre un espace largement dallé, des arcades répétées courbes et une horloge sur un socle au milieu ([vue 1](https://static.planetminecraft.com/files/resource_media/screenshot/12622308_lrg.png)). La [vue 2](https://static.planetminecraft.com/files/resource_media/screenshot/19955905_lrg.png) montre des bassins rectangulaires bordés de cheminements et de haies, traversés par un étroit tablier. La [vue 3](https://static.planetminecraft.com/files/resource_media/screenshot/19951235_lrg.png) montre une placette minérale et un pont à garde-corps bas entre deux eaux. La [vue 4](https://static.planetminecraft.com/files/resource_media/screenshot/19951238_lrg.png) présente une composition axiale de bassins en gradins, bordés de deux bâtiments et d'escaliers latéraux. La [vue 5](https://static.planetminecraft.com/files/resource_media/screenshot/19951240_lrg.png) propose un quai jardiné avec bancs, bacs plantés, piliers et longue façade de l'autre côté d'un plan d'eau. Les cinq vues sont celles du projet de lecteur, non les cinq lieux géographiquement raccordés.
+
+**Usage proposé** — Étudier des exemples de circulation piétonne entre eau, plantations, bâti et place dégagée ; tenir la composition des quartiers libres séparée des repères canoniques.<br>
+**Limite** — Projet Minecraft de sven14smeets et un ami, 30 % annoncé, dernière modification 13 septembre 2026 ; cinq premières vues et texte effectivement vus le 29 décembre. La légende individuelle ne localise pas ces espaces. L'horloge de Gourmet Seekers est en haut d'un grand escalier, tandis que le rendu Minecraft présente un socle seul ; ne pas assimiler ce décor à la place du palais. Pas d'échelle, licence de réutilisation ni jonction établie, aucun fichier de carte ou image copié.
+
+**Contrôle** — [SAO 1 JP, 3.1](../sources/dengeki.md#ex31) · [3.2](../sources/dengeki.md#ex32) · [AJ01](../visuel/01.md) · [Fiche du 1ᵉʳ](../../etages/001.md).
 
 [Retour aux étages](#accès-par-étage)
 
