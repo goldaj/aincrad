@@ -1042,7 +1042,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_bambou", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_brume", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1065,7 +1065,7 @@ class Urbus:
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
-        self._nappe("Levant", EST[EST >= LEVANT], 0, int(SUD.searchsorted(PIED)))
+        self._nappe("Levant", EST[(EST >= LEVANT) & (EST <= 2775)], 0, int(SUD.searchsorted(PIED)))
         self.appuis = self.lot("AppuisMarome", "Contacts")
         marome.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
@@ -1101,6 +1101,7 @@ class Urbus:
         }
         livrer("Foret", "urbus", lots, (-540, -3220, 15), 185., ("Contacts",))
         self._taran()
+        self._mare()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"
@@ -1110,12 +1111,25 @@ class Urbus:
         )
 
 
+    def _mare(self, ancien=None):
+        import mare_blender
+        self.lots.clear()
+        mat = preparer()
+        self.appuis = self.lot("AppuisMare", "Contacts")
+        mare_blender.installer(self)
+        if ancien is not None:
+            for cle in ("mare","contour","pistes","fonds","plans_urbus"):
+                if self.plan[cle] != ancien[cle]:
+                    raise RuntimeError(f"Reconstruction intégrale nécessaire · {cle}")
+        objets = [o.finir(mat) for o in self.lots.values() if o.faces]
+        livrer("Mare", "urbus", {"mare":objets}, (2470, -3100, 5), 85., ("Contacts",))
+
     def _taran(self, ancien=None):
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
         self._nappe("Chaussee", EST[EST <= LEVANT], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
-        self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 2650)], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
+        self._nappe("Orient", EST[EST >= LEVANT], int(SUD.searchsorted(6800)), len(SUD)-1)
         self.appuis = self.lot("AppuisTaran", "Contacts")
         import taran_blender
         taran_blender.installer(self)
@@ -1141,7 +1155,10 @@ class Urbus:
 
 if __name__ == "__main__":
     atelier = Urbus()
-    if "--taran-seul" in sys.argv:
+    if "--mare-seule" in sys.argv:
+        racine = Path(sys.argv[sys.argv.index("--") + 1])
+        atelier._mare(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
+    elif "--taran-seul" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])
         atelier._taran(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
         produire_contacts(racine, verifier=True)

@@ -2,6 +2,20 @@ extends "res://rendu/visite_ascension.gd"
 ## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
 ## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
 
+const VUES_MARE=[
+	["trouee",2959.538,7377.169,2950.,7353.,.004],
+	["roseaux_haut",2950.,7353.,2954.,7348.,.18],
+	["saule",3500.128,7200.914,3509.,7180.,.03],
+	["au_bord",3484.,7133.,3492.,7127.,.037],
+	["lames",3490.,7128.,3497.,7105.,-.097,3.,1.361],
+	["sortie_nord",3567.,7022.,3559.,7045.,-.14,3.,1.361],
+	["pont_courbe",3550.,7081.,3535.,7099.,-.098,3.,1.361],
+	["mare",3550.,7081.,3470.,7050.,-.088,3.,1.361],
+	["nord_vers_lac",3560.53,7055.,3470.,7050.,-.21,3.,1.361],
+	["brume",3620.,7120.,3648.,7068.,-.034],
+	["echalier_est",3740.615,6878.771,3743.,6874.,-.091],
+	["vers_ponton",3470.,7050.,3550.,7081.,.026],
+]
 const VUES_PARVIS=[
 	["depart_est",1255.,7880.,1291.,7880.,.042,5.6,3.],
 	["sous_les_branches",1404.833,7906.288,1443.3,7919.16,.126],
@@ -371,6 +385,7 @@ func _album_urbus() -> void:
 	if "--foret" in controle.args: vues=VUES_FORET
 	if "--taran" in controle.args: vues=VUES_TARAN
 	if "--parvis" in controle.args: vues=VUES_PARVIS
+	if "--mare" in controle.args: vues=VUES_MARE
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -391,7 +406,7 @@ func _album_urbus() -> void:
 			await controle._photo("abords_cornes_4200")
 			jeu._modifier("horizon",ancienne)
 			await _attendre(9)
-		if v[0] in ["feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -455,6 +470,9 @@ func _album_urbus() -> void:
 	if "--parvis" in controle.args:
 		vols=[["lampes",1439.,32.,7893.,1504.,7944.,-.302],["rosace",2119.,58.,8049.,2140.,8060.,-1.10],["tour",2052.,63.,7985.,2320.,8220.,-.084],["profil",2170.,62.,8005.,2231.,8125.,.034],["arcs",2265.,32.,8055.,2245.,8120.,-.23],["corne",2382.,72.,8053.,2348.,8110.,-.367]]
 		await _plan_parvis(true)
+	if "--mare" in controle.args:
+		vols=[["mare",3490.,117.,7160.,3470.,7050.,-.795],["ponton",3540.,32.,7103.,3553.,7072.,-.793],["joncs",2957.,27.,7381.,2950.,7353.,-.716]]
+		await _plan_mare(true)
 	if "--marome" in controle.args:
 		vols=[["marome",2018.,88.,2171.,2121.,2121.,-.58],["hameau",2098.,39.,2135.,2147.,2111.,-.481],["vallon_minier",2489.,53.,2478.,2534.,2415.,-.47]]
 		await _plan_marome(true)
@@ -576,9 +594,15 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==72 and d.pistes.size()==24 and d.contour.size()==143,"reperes")
+	_ok(d.stations.size()==80 and d.pistes.size()==25 and d.contour.size()==166,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if "--mare" in controle.args:
+		_sols()
+		if "--profils" in controle.args: return
+		_contacts()
+		await _essai_mare()
+		return
 	if "--parvis" in controle.args:
 		_sols()
 		if "--profils" in controle.args: return
@@ -640,11 +664,11 @@ func _route() -> void:
 	_sols()
 	_contacts()
 	if not await _marche_haute(): return
-	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,202]:
+	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,202]:
 		ident="depart_%d"%id
 		controle._touche(KEY_M)
 		var ui:Control=jeu.interface
-		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222]),"acces")
+		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224]),"acces")
 		if not ui.reperes.has(id): return
 		ui._voir_etape(4,d.stations[4])
 		_ok(ui.carte.pas<1.6,"ville")
@@ -666,7 +690,7 @@ func _route() -> void:
 			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage.is_empty(),"liberation_carte")
 			_champ(id==203)
 			_ok(passages.vallee.filet.playing==(id==204),"eau_locale")
-		if id in [206,207,211,215,218,220,222]: await _verifier_halte()
+		if id in [206,207,211,215,218,220,222,224]: await _verifier_halte()
 	if not await _chemin("porte_ouest",ouest): return
 	if not await _ouest(d): return
 	for chemin in [["porte_ouest_retour",ouest],["rue_sud",sud],["croix",d.pistes.croix],
@@ -703,6 +727,92 @@ func _plan_levant(vues:bool) -> void:
 		controle._touche(KEY_TAB)
 		ui.hide()
 
+func _plan_mare(vues:bool) -> void:
+	var ui:Control=jeu.interface
+	ui.show()
+	controle._touche(KEY_M)
+	var ok:bool=ui.reperes.has_all([223,224]) and ui.lieux_002.size()==passages.plan.stations.size()
+	_ok(ok,"acces_mare")
+	if ok:
+		for i in [72,74,76,79]:
+			ui.lieux_002[i].pressed.emit()
+			await _attendre(4)
+			_ok(ui.carte.pas<.81 and ui.carte.accent==i and ui.reperes[224].visible and ui.lieux_002[i].visible,"mare_%d"%i)
+			if vues and i in [72,76]: await controle._photo("abords_plan_mare_%d"%i)
+		ui.reperes[224].pressed.emit()
+	else: controle._touche(KEY_M)
+	Engine.max_fps=0
+	await _attendre(20)
+	_ok(joueur.is_on_floor() and joueur.position.distance_to(passages.salle.position+passages.vallee.position(224))<.09,"depart_ponton")
+	if vues:
+		controle._touche(KEY_TAB)
+		await _attendre(5)
+		await controle._photo("abords_mini_mare")
+		controle._touche(KEY_TAB)
+		ui.hide()
+
+func _essai_mare() -> void:
+	ident="mare"
+	var d:Dictionary=passages.plan
+	var p:Vector3=passages.salle.position
+	var t:Dictionary=d.pistes
+	var m:Dictionary=d.mare
+	_ok(t.bambou.size()==382 and t.bambou[-1]==t.brume[0] and t.brume.size()==55 and m.ponton.size()==170,"pistes")
+	await _plan_mare(false)
+	await _verifier_halte()
+	var pont:Array=[]
+	var manques:=0
+	var essais:=0
+	for i in m.ponton.size():
+		var a:Array=m.ponton[maxi(0,i-1)]
+		var b:Array=m.ponton[mini(m.ponton.size()-1,i+1)]
+		var r:Array=m.ponton[i]
+		var normal:=Vector3(b[1]-a[1],0.,a[0]-b[0]).normalized()
+		for j in [-1,0,1]:
+			var but:Vector3=p+Vector3(r[0],1.3,r[1])+normal*(.56*j)
+			var sol:Vector3=passages.appui(but+Vector3.UP*.708)
+			essais+=1
+			if not sol.is_finite() or absf(sol.y-but.y-.061)>.054 or not joueur.accessible(sol):
+				if manques<3: print("Écart platelage ",i," ",j," à ",but-p," sol ",sol-p)
+				manques+=1
+		pont.append([r[0],r[1],1.3])
+	print("Platelage sondé ",essais," points, ",manques," défauts")
+	_ok(manques==0,"lames")
+	var lignes:Dictionary={}
+	for k:String in m.sentes:
+		var voie:Array=[]
+		for r:Array in m.sentes[k]:
+			var sol:Vector3=passages.appui(p+Vector3(r[0],6.,r[1]))
+			if not sol.is_finite():
+				_ok(false,"sente_"+k)
+				return
+			voie.append([r[0],r[1],sol.y-p.y-.061])
+		lignes[k]=voie
+	if not await _chemin("ponton",pont): return
+	if not await _chemin("ponton_retour",pont): return
+	if not await _chemin("nord_retour",lignes.nord): return
+	if not await _chemin("brume",t.brume.slice(14)): return
+	if not await _chemin("brume_retour",t.brume): return
+	if not await _chemin("clairiere_retour",t.bambou.slice(352)): return
+	if not await _chemin("rive_sud",lignes.sud): return
+	if not await _chemin("rive_sud_retour",lignes.sud): return
+	if not await _chemin("joncs_retour",t.bambou.slice(233,353)): return
+	if not await _chemin("trouee",lignes.joncs): return
+	if not await _chemin("trouee_retour",lignes.joncs): return
+	if not await _chemin("sous_bois_retour",t.bambou.slice(0,234)): return
+	if not await _chemin("bambou",t.bambou): return
+	if not await _chemin("brume_nord",t.brume.slice(0,15)): return
+	if not await _chemin("nord",lignes.nord): return
+	var bord:Vector3=p+Vector3(3550.,1.3,7081.)
+	controle._touche(KEY_F)
+	await _attendre(5)
+	joueur.mobile.global_position=bord+Vector3.UP*26.
+	await _attendre(7)
+	controle._touche(KEY_G)
+	await _attendre(12)
+	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(bord)<.1,"poser_ponton")
+	await _verifier_halte()
+
 func _plan_parvis(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
@@ -734,11 +844,11 @@ func _essai_parvis() -> void:
 	await _plan_parvis(false)
 	await _verifier_halte()
 	var route:Array=t.corne
-	_ok(route.size()==227 and t.bambou.size()==21 and route[0]==t["t-est"][-1],"entree")
+	_ok(route.size()==227 and t.bambou.size()==382 and route[0]==t["t-est"][-1],"entree")
 	var avant:Array=route.slice(0,202)+[t.bambou[0]]
 	var apres:Array=[t.bambou[0]]+route.slice(202)+[[2247.4,8123.2,0.],[2249.8,8126.4,0.]]
-	if not await _chemin("roseaux",t.bambou): return
-	if not await _chemin("roseaux_retour",t.bambou): return
+	if not await _chemin("roseaux",t.bambou.slice(0,21)): return
+	if not await _chemin("roseaux_retour",t.bambou.slice(0,21)): return
 	if not await _chemin("bois_lampes_retour",avant): return
 	if not await _chemin("bois_lampes",avant): return
 	if not await _chemin("parvis",apres): return
@@ -1338,7 +1448,9 @@ func _bords() -> void:
 		var u:=Vector3(b.y-a.y,0.,a.x-b.x).normalized()
 		var p:=Vector3(m.x,64.,m.y)
 		var choc:Vector3=passages.deplacement(centre+p-u*18.,u*24.)
-		ok=ok and v.au_bord(p-u*7.) and not v.au_bord(p-u*13.) and choc.distance_to(centre+p-u*.24)<.022
+		if not (v.au_bord(p-u*7.) and not v.au_bord(p-u*13.) and choc.distance_to(centre+p-u*.24)<.022):
+			print("Contour ",i," à ",p," attendu ",p-u*.24," contact ",choc-centre," marge ",v.au_bord(p-u*7.)," / ",v.au_bord(p-u*13.))
+			ok=false
 	_ok(ok,"limites_de_la_vallee")
 	for q:Vector3 in [Vector3(-244.,6.,10.),Vector3(0.,6.,293.)]:
 		var dir:=Vector3.LEFT if q.x<0. else Vector3.BACK

@@ -145,6 +145,17 @@ def fond(plan):
             ],
             fill="#827663",
         )
+    from mare_plan import rive
+    for echelle,ton in ((1.075,"#c6b577"),(1.013,"#a3d8b7"),(1.,"#639c99"),(.876,"#45818d"),(.61,"#35697e")):
+        dessin.polygon([pixel(*rive(tau*i/128,echelle)) for i in range(128)],fill=ton)
+    for chemin in plan["mare"]["sentes"].values():
+        dessin.line([pixel(*p) for p in chemin],fill="#d3bd8f",width=2)
+    platelage = [pixel(*p) for p in plan["mare"]["ponton"]]
+    dessin.line(platelage, fill="#614531", width=6)
+    dessin.line(platelage, fill="#f3bd75", width=4)
+    for x,_,z in plan["mare"]["lampes"]:
+        u,v=pixel(x,z)
+        dessin.ellipse((u-2,v-2,u+2,v+2),fill="#ffdf91")
     # Les sept axes complets se superposent en vectoriel à hauteur de pont.
     for u, v in plan["ponts"]:
         dessin.line([pixel(0, 0), pixel(u * 0.25, v * 0.25)], fill="#89947f", width=2)
@@ -161,7 +172,10 @@ def distance_pistes(q):
     À une jonction, l'écart signé d'une seule piste décrirait une couture
     entre deux chemins. Ici chaque segment contribue à l'écart minimum.
     """
-    x0, z0, x1, z1 = -1336, -96, 2624, 8448
+    # Les sentes et le fondu de la chaussée peuvent dépasser le dernier
+    # échantillon de marche. Garder une tuile de 32 m après la limite.
+    x0, z0 = -1336, -96
+    x1, z1 = ((max(p[k] for p in CONTOUR)//32+2)*32 for k in (0,1))
     xs = np.arange(x0, x1, 0.5) + 0.25
     zs = np.arange(z0, z1, 0.5) + 0.25
     resultat = np.full((len(zs), len(xs)), 12., dtype=np.float32)
@@ -169,7 +183,7 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "ouest-haut"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "ouest-haut"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))
@@ -180,6 +194,9 @@ def distance_pistes(q):
     import taran_carte
     for acces, largeur in taran_carte.circulation():
         voies.append(([[x,z,3.] for x,z in acces],largeur))
+    from mare_plan import sentes
+    for acces in sentes(q).values():
+        voies.append(([[x,z,1.30] for x,z in acces],1.81))
     for voie, largeur in voies:
         for (u, v, _), (a, b, _) in zip(voie, voie[1:]):
             i = slice(*xs.searchsorted([min(u, a) - 13, max(u, a) + 13]))
@@ -197,11 +214,7 @@ def distance_pistes(q):
     return emballer(x0,z0,brut)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verifier", action="store_true")
-    args = parser.parse_args()
-    jeu = Path(__file__).resolve().parents[2] / "jeu"
+def dessiner(jeu, args):
     plan = json.loads((jeu / "monde/urbus.json").read_text(encoding="utf-8"))
     image = fond(plan)
     x0,z0 = np.min(CONTOUR,axis=0)
@@ -215,6 +228,16 @@ def main():
                     raise SystemExit(f"Fond à régénérer · {nom}")
         else:
             tuile.save(cible,compress_level=9)
+    return image.size
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier", action="store_true")
+    parser.add_argument("--chemins",action="store_true",help="Recalculer seulement les distances aux pistes, sans retoucher les fonds.")
+    args=parser.parse_args()
+    jeu = Path(__file__).resolve().parents[2] / "jeu"
+    taille = "inchangé" if args.chemins else dessiner(jeu,args)
     champ = jeu / "monde/chemins_urbus.bin"
     donnees = distance_pistes(Quartier())
     if args.verifier:
@@ -223,7 +246,7 @@ def main():
             raise SystemExit("Champ de distance des pistes à régénérer")
     else:
         champ.write_bytes(donnees)
-    print("Plan d’Urbus", image.size, "chemins", len(donnees), "octets")
+    print("Plan d’Urbus", taille, "chemins", len(donnees), "octets")
 
 
 if __name__ == "__main__":

@@ -86,7 +86,30 @@ CONTOUR = [
     [1735, 7780],
     [1735, 7850],
     [2030, 7850],
-    [2030, 7968],
+    [2100, 7850],
+    [2100, 7790],
+    [2470, 7790],
+    [2470, 7550],
+    [2600, 7550],
+    [2600, 7420],
+    [2750, 7420],
+    [2750, 7260],
+    [3280, 7260],
+    [3280, 6870],
+    [3760, 6870],
+    [3760, 7290],
+    [3530, 7290],
+    [3530, 7400],
+    [3340, 7400],
+    [3340, 7480],
+    [2990, 7480],
+    [2990, 7520],
+    [2890, 7520],
+    [2890, 7610],
+    [2760, 7610],
+    [2760, 7720],
+    [2680, 7720],
+    [2680, 7968],
     [2510, 7968],
     [2510, 8410],
     [2105, 8410],
@@ -183,7 +206,8 @@ PORTEES = {
     "taran": 128,
     "t-est": 61,
     "corne": 1128,
-    "bambou": 100,
+    "bambou": 1901,
+    "brume": 270,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -207,7 +231,8 @@ def contient(x, z):
 EST = np.array(
     sorted(
         set(range(-2350, 2776, 25))
-        | set(range(-1800, 2651, 5))
+        | set(range(-1800, 3851, 5))
+        | set(range(3475,3506,1)) | set(range(3554,3581,1))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
         | {
@@ -226,6 +251,7 @@ SUD = np.array(
         | set(range(2635, 8501, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
+        | set(range(7009,7036)) | set(range(7115,7142))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
     )
 )
@@ -260,6 +286,11 @@ def rampe(v):
 
 class Quartier:
     def __init__(self):
+        # Le découpage par intervalles et les murs d’appui partagent
+        # les mêmes segments horizontaux et verticaux non dégénérés.
+        for a,b in zip(CONTOUR[-1:]+CONTOUR,CONTOUR):
+            if (a[0]==b[0]) == (a[1]==b[1]):
+                raise ValueError(f"Vérifier le décrochement du bord du 002 entre {a} et {b}")
         troncons = lire("itineraires.json")["troncons"]
         self.routes = {k: [[*local(x, z), h] for _, x, z, h in v["points"]] for k, v in troncons.items()}
         self.pistes = {}
@@ -269,7 +300,7 @@ class Quartier:
             donnees = troncons[cle]
             self.largeurs[cle] = donnees["largeur_m"]
             abscisses = [p[0] for p in donnees["points"]]
-            if cle == "bambou":
+            if cle in ("bambou", "brume"):
                 # La V1 atteint la forêt depuis le nord-est. Partir de la rosace.
                 self.routes[cle].reverse()
                 abscisses = [abscisses[-1] - d for d in reversed(abscisses)]
@@ -288,11 +319,14 @@ class Quartier:
             for rue in lire("traces.json")["rues"]
             if rue["bourg"] == "marome"
         ]
+        self.arbres_mare = []
         self.marome = []
         with (DOSSIER / "implantations.csv").open(encoding="utf-8") as f:
             self.ouvrages = []
             for t in csv.DictReader(f):
                 x, z = local(float(t["x_est_m"]), float(t["y_sud_m"]))
+                if hypot(x - 3470., z - 7050.) < 170 and t["type"]=="arbre":
+                    self.arbres_mare.append([x,z,float(t["largeur_m"])])
                 if hypot(x - 2121, z - 2121) < 180:
                     self.marome.append([t["type"], x, z, float(t["largeur_m"]), float(t["profondeur_m"]),
                                         radians(float(t["angle_horaire_deg"]))])
@@ -307,6 +341,7 @@ class Quartier:
                             radians(float(t["angle_horaire_deg"])),
                         ]
                     )
+        assert len(self.arbres_mare) == 128
         assert len(self.marome) == 96
         assert len(self.ouvrages) == 162
         self.chemin = self.routes["lacets"] + self.routes["prairie"][1:] + self.routes["entree"][1:]
@@ -364,6 +399,7 @@ class Quartier:
             self.sillons["t-est"],
             self.sillons["corne"],
             self.sillons["bambou"],
+            self.sillons["brume"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -464,6 +500,8 @@ class Quartier:
         # raccord conserve la pente d'approche sur les 20 derniers mètres.
         tour = np.hypot(x-2320., z-8220.)
         h *= rampe((tour-135.)/10.)
+        import mare_plan
+        mare_plan.relief(self, EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -707,16 +745,27 @@ class Quartier:
             ["Bois des lampes",1501,7950,"Sous les hautes branches, longer les lampes. La route dessine deux coudes avant la clairière."],
             ["Coude des piliers",1820,8090,"Au coude, suivre le sous-bois vers le nord-est, puis redescendre vers la rosace."],
             ["Rosace de la forêt",2140,8060,"Entre les deux piliers, la branche du nord-est gagne les grands roseaux. Continuer en face vers les cornes."],
-            ["Grands roseaux",2192,7975,"La piste du nord-est s’arrête à l’échalier. Revenir entre les piliers pour retrouver la tour."],
+            ["Sous les branches",2192,7975,"En sortant de la rosace, suivre la piste vers le nord-est et la trouée des grands roseaux."],
             ["Parvis du labyrinthe",2245,8120,"Sur la dernière pente, regarder en hauteur puis suivre les nervures du porche jusqu'au seuil."],
             ["Cornes de la façade",2348,8110,"Le relief couronne le portail. Pour l’embrasser du regard, reculer jusqu’à la rosace ou longer le front en vol."],
             ["Tour du labyrinthe",2320,8220,"Le cylindre mesure 250 m de diamètre. Son accès est au nord-ouest, dans l’axe du parvis."],
         ])
+        stations.extend([
+            ["Les grands roseaux",2950,7353,"Au nord de la courbe, les tiges blondes se détachent devant le bois."],
+            ["Bifurcation des berges",3500,7201,"Suivre la sente sous les arbres pour aborder la mare par le sud."],
+            ["Rive sud",3490,7128,"Les premières lames conduisent vers le levant, sous les fanaux."],
+            ["Mare des racines",3470,7050,"Une lame d’eau peu profonde occupe la dépression. Regarder les nénuphars depuis le ponton."],
+            ["Platelage courbe",3550,7081,"Deux bois alternent sur la courbe de la rive. Les bornes dessinent le retour au sec."],
+            ["Rive nord",3567,7022,"À la sortie des planches, repartir vers l’est pour rejoindre le chemin de brume."],
+            ["Chemin de brume",3620,7120,"La piste de la rosace s’infléchit vers le nord. Une sente rejoint le bord de l’eau."],
+            ["Échalier du levant",3741,6879,"La promenade s’arrête avant les gours. La sente repart au sud-ouest vers les arbres."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4)):
-            x, z, _ = self.pistes[cle][i]
-            a, b, _ = self.pistes[cle][j]
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4)):
+            piste=self.pistes["bambou" if cle=="roseaux" else cle]
+            x, z, _ = piste[i]
+            a, b, _ = piste[j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
         departs["falun"][3:] = [-1., 25.]
         # Depuis le haut, regarder dans l'axe du lit au coude de la remontée.
@@ -725,11 +774,15 @@ class Quartier:
         departs["paves"][3:] = [1860.,1050.]
         departs["t-est"][3:] = [-12.,-14.]
         departs["bambou"][3:] = [105.,60.]
+        departs["roseaux"][3:] = [2950.-departs["roseaux"][0],7353.-departs["roseaux"][2]]
+        departs["brume"] = [3567., 1.355, 7022., -16., 40.]
+        import mare_plan
         from taran_carte import reseau
         taran = reseau()
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
+            mare=mare_plan.plan(self),
             montee=epaule,
             taran=json.loads(json.dumps(taran)),
             contour=CONTOUR,

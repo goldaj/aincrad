@@ -358,6 +358,10 @@ func _coque(banque:Dictionary) -> void:
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
 		if vallee and (nom in ["Roches","Talus"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
+		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
+		if vallee and nom=="MareSurface":
+			m.material_override=vallee.mare
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if vallee and nom in ["EauAbreuvoir","EauSourceTaran"]:
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/abreuvoir.gdshader")
@@ -447,7 +451,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
@@ -460,7 +464,8 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_charger("foret",true)
 	_charger("chaussee",true)
 	_charger("taran",true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran"]) or d.is_empty():
+	_charger("mare",true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -502,6 +507,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_coque(banques.foret)
 	var foret:=Time.get_ticks_usec()
 	_coque(banques.chaussee)
+	_coque(banques.mare)
 	_coque(banques.taran)
 	var taran:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)

@@ -95,6 +95,9 @@ class Rive:
     def ajouter(self, points, ids, uv):
         a, b, c = points
         axe, autre, sens, cote = self.axe, 2 - self.axe, self.sens, self.cote
+        # La pièce d’en face peut ne commencer qu’à mi-hauteur de la lisière.
+        if max(a[autre], b[autre], c[autre]) <= self.debut or min(a[autre], b[autre], c[autre]) >= self.fin:
+            return
         distance = min(sens * (a[axe] - cote), sens * (b[axe] - cote), sens * (c[axe] - cote))
         if distance > 0:
             return
@@ -206,9 +209,11 @@ def verifier(dossier, sud=False):
         relever(dossier / "bassin.glb", "Relief_Bassin", nouvelle, cuvette)
         lisiere, bois = (Rive(2, 7350., sens, OUEST, EST) for sens in (-1, 1))
         ville, orient = (Rive(0, EST, sens, 7350., 8500.) for sens in (-1, 1))
-        relever(dossier / "defile.glb", "Relief_Defile", foret, lisiere)
+        lac, rives = (Rive(0, EST, sens, 6800., 7350.) for sens in (-1, 1))
+        relever(dossier / "defile.glb", "Relief_Defile", foret, lisiere, lac)
         relever(dossier / "chaussee.glb", "Relief_Chaussee", bois, ville)
-        relever(dossier / "chaussee.glb", "Relief_Orient", orient)
+        relever(dossier / "chaussee.glb", "Relief_Orient", orient, rives)
+        comparer(lac, rives)
         comparer(lisiere, bois)
         comparer(ville, orient)
         comparer(cuvette, foret)

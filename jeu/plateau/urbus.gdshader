@@ -388,7 +388,22 @@ void fragment() {
 				humidite=max(humidite,place_humide*rond);
 			}
 			teinte=mix(teinte,gravier,bourg);
-			float pave=smoothstep(7169.,7177.,rue.y)*max(chemin,rond);
+			// La chaussée reste au sud de la rosace. Au nord, les roseaux
+			// bordent une piste en terre, ponctuée de gravillons de craie.
+			float embranchement=smoothstep(2120.,2155.,rue.x)*(1.-smoothstep(8031.,8047.,rue.y));
+			vec3 terre_claire=vec3(.317,.23,.118)*(.561+.56*ep+.54*grain+.23*lit);
+			float caillou=smoothstep(.641,.745,.66*grain+.39*lit);
+			teinte=mix(teinte,terre_claire*mix(.92,1.52,caillou),embranchement*chemin*.868);
+			if(distance(rue,vec2(3470.,7050.))<143.) {
+				float eau_basse=monde.y+.16*(lit-.5)+.086*grain;
+				float vase=1.-smoothstep(.774,1.28,eau_basse);
+				float trempe=1.-smoothstep(.561,.695,eau_basse);
+				vec3 berge=mix(vec3(.238,.174,.086),vec3(.48,.411,.217),.528*ep+.528*lit);
+				berge*=.485+.77*grain+.28*caillou;
+				teinte=mix(teinte,berge*(1.-.39*trempe),vase);
+				m.rugosite=mix(m.rugosite,.254,trempe);
+			}
+			float pave=smoothstep(7169.,7177.,rue.y)*max(chemin,rond)*(1.-embranchement);
 			if(pave>.0) {
 				vec2 taille=vec2(.89,.46);
 				vec2 uv=vec2(dot(rue,vec2(.783,-.622)),dot(rue,vec2(.622,.783)));

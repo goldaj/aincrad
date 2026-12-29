@@ -2,6 +2,16 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La mare et le ponton
+
+Le 29 décembre, dans le projet, test de la [boucle des berges](passages.md#des-grands-roseaux-à-la-mare-des-racines) sur le contour à 166 sommets. La piste des grands roseaux mesure 1 900,071 m sur la V1. Le chemin de brume commence à son extrémité et se parcourt sur 269,702 m jusqu’au dernier pas avant l’échalier. Le tracé par les deux sentes et le platelage est une promenade supplémentaire. Le plan du jeu propose 80 stations et 24 destinations.
+
+- Au premier essai, le mur du contour était en diagonale sur le revers du parvis et le dernier échalier se trouvait encore à l’intérieur du secteur. Les deux tests ont échoué. Rétablissement du coude à (2 510, 7 968) et déplacement de l’échalier à (3 742,848, 6 874,304). Vérifier maintenant à la construction que chaque segment du contour est horizontal ou vertical. Le premier lancement de capture a été interrompu après une erreur de typage dans le contrôle du tablier. La correction est vérifiée sur les deux moteurs de rendu.
+- **Marche** · 73 contrôles sur 73, dont 510 sondes à trois positions transversales sur les 170 points du guide. Quinze trajets totalisent 5 057,74 m au compteur, aucun choc ni pas sans sol. L’écart vertical d’un pas au suivant reste sous 1,32 cm. Le vol se termine sur le point du platelage de la V1. Reprise d’une halte sur le bois au retour de la Cité.
+- **Rendu** · 36 contrôles sur 36 et 25 vues pour chacun des profils Forward+ et Mobile. Depuis la trouée, la piste de terre remplace les pavés qui débordaient depuis Taran. Fougères au sol, feuilles sur l’eau et ancrage des tiges sont vérifiés en gros plan. Refaire le trajet à l’échalier après toute extension de la piste.
+- **Relief et chargement** · Les huit lignes communes entre banques conservent leurs XYZ et UV0. Sur 12 894 secteurs et 1 304 810 triangles porteurs, 36 secteurs et 2 788 triangles restent actifs à l’arrivée. Les neuf contrôles de secteurs passent, dont 8 470 sondes et 3 123 contrôles de joints. Aucune reprise. Sur cette exécution, 95 % des déplacements prennent au plus 1,211 ms avec une pointe à 109,256 ms. Son origine reste à étudier en charge comparable.
+- **Masque des chemins** · Le champ s’arrêtait à X 3 712 avant la dernière borne, repéré à X 3 713,811 par le contrôle des ressources. Le dimensionnement suit maintenant les maxima du contour avec une marge de tuile. Les fonds restent identiques. Après recalcul du seul champ, sa relecture passe, de même que les 11 123 points de contrôle de chemins et les 91 fichiers vérifiés. Les 52 592 centres d’arbres du 002 sont distincts.
+
 ## Exports de Taran puis du labyrinthe
 
 Deux exports locaux du 29 décembre depuis `decors/002-reliefs`. Décompresser dans des répertoires distincts, lancer `Aincrad.exe` et conserver les options à part dans `Options`. Les deux paquets s’appellent `Aincrad.zip`. Les journaux détaillés sont locaux. Les mesures sur ces exécutables restent séparées de celles dans le projet.

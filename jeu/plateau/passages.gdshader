@@ -7,12 +7,18 @@ uniform float soir=0.;
 uniform bool ouverture=false;
 uniform bool salle_du_trone=false;
 uniform bool arene_002=false;
+uniform float vent_roseaux=0.;
 varying vec3 monde;
 varying flat float couche;
 
 void vertex() {
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	couche=round(UV2.x);
+	if (vent_roseaux>0. && (couche==46. || couche==47.)) {
+		float vague=sin(dot(monde.xz,vec2(.41,.216))+TIME*1.63);
+		float rafale=.742+.264*sin(dot(monde.xz,vec2(.066,-.092))+TIME*.747);
+		VERTEX.xz+=vent_roseaux*clamp(UV2.y,0.,1.)*rafale*vec2(.172*vague,.087*sin(monde.z*.82+TIME*2.07));
+	}
 	if (couche==26.) {
 		float k=sin(TIME*4.83+monde.x*3.59+monde.z*2.71);
 		float pointe=clamp(UV2.y,0.,1.);

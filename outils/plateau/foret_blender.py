@@ -40,8 +40,16 @@ def _couvert(g):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 8410.0 and -204.0 < x < 2510.0 and contient(x, z)):
+            if not (4540.0 < z < 8410.0 and -204.0 < x < 3760.0 and contient(x, z)):
                 continue
+            if x>3260. and hypot(x-3470.,z-7050.) < 152.:
+                continue
+            if (x>2860. and hypot(x-2950.,z-7353.)<38.):
+                continue
+            if x>3380. and 6970.<z<7220.:
+                import mare_plan
+                if any(mare_plan.ecart(x,z,chemin)<5.4 for chemin in g.plan["mare"]["sentes"].values()):
+                    continue
             if x > 1400 and z > 7870 and parvis_002.reserve(x, z):
                 continue
             if (hypot(x - 2320, z - 8220) < 140. + rayon
@@ -307,6 +315,14 @@ def installer(g):
     g.appuis = g.lot("AppuisForet", "Contacts")
     troncs = _couvert(g)
     _sous_bois(g, troncs)
+    import mare_blender
+    mare_blender.plantations(g)
+    # Les 128 arbres dessinés autour du bassin priment sur le semis de forêt.
+    for i, (x,z,largeur) in enumerate(g.carte.arbres_mare):
+        e = min(1.81, max(.61, largeur*.138))
+        p=g.sol(x,z,-.11)
+        g.poser("BosquetForet"+str(i%3),p,i*2.39,(e,e*(1.09+.18*sin(i)),e))
+        g.appuis.fut(p-Y*.62,p+Y*2.65*e,.351*e,.248*e,"ffffff",n=7)
     _rideau(g)
     parvis_002.installer(g)
     entree_tour_002.installer(g)

@@ -4,11 +4,13 @@
 
 ## Point de reprise
 
-**Phase 7 · labyrinthe du 002.** Du [parvis](../plateau/passages.md#de-taran-au-parvis-du-labyrinthe), avancer de quatre mètres et appuyer sur E. Les [vingt niveaux et la porte aux racines](../plateau/passages.md#du-vestibule-à-la-porte-aux-racines) sont ouverts à la marche dans les deux sens. Les [essais du labyrinthe](../plateau/essais.md#les-vingt-niveaux-du-labyrinthe-du-002) suivent les 19 paliers et la reprise à +100 m. Conserver la halte hors de l’arène, les branches latérales et l’unique tour de spirale. Le projet s’arrête à l’aplomb de la sortie vers le 003. Conserver les [contrôles du seuil](../plateau/essais.md#la-rosace-et-le-parvis), de l’éclairage, de la charge des arbres et de [Taran](../plateau/essais.md#la-place-et-la-chambre-de-taran).
+**Phase 7 · mare du levant.** Repartir du [ponton nord](../plateau/passages.md#des-grands-roseaux-à-la-mare-des-racines) vers la piste de brume. La branche est ouverte sur 269,70 m au-delà du raccord de la mare. [Mesures](../plateau/essais.md#la-mare-et-le-ponton) et [exports précédents](../plateau/essais.md#exports-de-taran-puis-du-labyrinthe). La suite passe par les Filets d’argent, les sept gours puis la spire. Sur le dessin certains motifs entrent dans la chaussée. Garder la piste sèche sous les pieds et consigner la forme retenue.
+
+**Labyrinthe du 002.** Du [parvis](../plateau/passages.md#de-taran-au-parvis-du-labyrinthe), avancer de quatre mètres et appuyer sur E. Les [vingt niveaux et la porte aux racines](../plateau/passages.md#du-vestibule-à-la-porte-aux-racines) sont ouverts à la marche dans les deux sens. Les [essais du labyrinthe](../plateau/essais.md#les-vingt-niveaux-du-labyrinthe-du-002) suivent les 19 paliers et la reprise à +100 m. Conserver la halte hors de l’arène, les branches latérales et l’unique tour de spirale. Le projet s’arrête à l’aplomb de la sortie vers le 003. Conserver les [contrôles du seuil](../plateau/essais.md#la-rosace-et-le-parvis), de l’éclairage, de la charge des arbres et de [Taran](../plateau/essais.md#la-place-et-la-chambre-de-taran).
 
 **Suite en surface** · Reprendre à la rosace vers le nord-est. Dans la [V1](../cartes/002-v1/README.md), les pistes des roseaux et de la brume se lisent à rebours depuis ce côté. Maintenir les accès et les vues du parvis pendant les travaux. L’ordre proposé ménage des retours par une autre voie.
 
-1. Prolonger la piste jusqu’aux grands roseaux, à la mare, aux deux bouts de son ponton et au départ de la brume. Vérifier la berge, la vue depuis le bois et la continuité jusqu’à la rosace.
+1. **Ouvert.** Prolonger la piste jusqu’aux grands roseaux, à la mare, aux deux bouts de son ponton et au départ de la brume. Vérifier la berge, la vue depuis le bois et la continuité jusqu’à la rosace.
 2. Suivre la brume par la cascade et les gours, remonter de la spire au verger. Refermer le réseau oriental par la piste rouge de Marome, la corniche et la piste des fossiles.
 3. Raccorder le désert et la voie haute de l’ouest à la citerne. Suivre l’oued jusqu’à l’aqueduc, le balcon jusqu’au col. Revenir au défilé par la traverse et la piste ocre.
 4. Monter à la grotte, construire le parcours intérieur de l’eau et le jardin. Revoir les plans intérieurs et tous les retours.
@@ -31,8 +33,9 @@ Utiliser `python -B outils/plateau/couverture_002.py --racine .`. Le contour pri
 | [Forêt et éclaircie](../plateau/essais.md#la-traverse-et-la-forêt) | 10,5252 / 77,2882 km² · 13,62 % | 64 / 129 · 49,61 % | 25 486,33 / 57 366,74 m · 44,43 % |
 | [Taran et chambre](../plateau/essais.md#la-place-et-la-chambre-de-taran) | 10,8710 / 77,2882 km² · 14,07 % | 76 / 129 · 58,91 % | 26 636,85 / 57 366,74 m · 46,43 % |
 | [Parvis](../plateau/essais.md#la-rosace-et-le-parvis) | 11,3057 / 77,2882 km² · 14,63 % | 86 / 129 · 66,67 %, dont 4 projections de la tour | 27 824,11 / 57 366,74 m · 48,50 % |
+| [Mare des racines](../plateau/essais.md#la-mare-et-le-ponton) | 11,8728 / 77,2882 km² · 15,36 % | 89 / 129 · 68,99 % | 29 895,87 / 57 366,74 m · 52,11 % |
 
-Ces trois relevés ne disent rien de la qualité des vues ou du temps restant. Le 29 décembre, l’évaluation de l’effort accompli était d’environ un quart, en tenant compte des lieux denses déjà travaillés, de la promenade hors piste à compléter, du travail sur Taran et des vingt niveaux de tour encore à faire.
+Ces trois relevés ne disent rien de la qualité des vues ou du temps restant. Lors de la boucle de la fourche, le 29 décembre, l’évaluation de l’effort accompli était d’environ un quart, en tenant compte des lieux denses déjà travaillés, de la promenade hors piste à compléter, du travail sur Taran et des vingt niveaux de tour encore à faire.
 
 ## Les sept phases
 

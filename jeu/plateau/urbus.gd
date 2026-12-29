@@ -24,12 +24,16 @@ const PORTE_BOIS=219
 const TARAN=220
 const ROSACE=221
 const PARVIS=222
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne"}
+const ROSEAUX=223
+const PONTON=224
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume"}
 var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
+var mare:=ShaderMaterial.new()
+var roseaux:ShaderMaterial
 var gres:=ShaderMaterial.new()
 var feuilles:=ShaderMaterial.new()
 var plafond:=ShaderMaterial.new()
@@ -70,6 +74,9 @@ var champs:Array[Champ]=[]
 
 func construire(p:Node) -> void:
 	prairie.shader=Sol
+	roseaux=p.surface.duplicate()
+	mare.shader=preload("res://plateau/mare_002.gdshader")
+	mare.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	gres.shader=preload("res://plateau/gres_urbus.gdshader")
 	gres.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	departs=p.plan.departs
@@ -175,7 +182,7 @@ func construire(p:Node) -> void:
 			mur.position=Vector3(t[0],t[1],t[2])
 			mur.rotation.y=-t[3]
 			p.salle.add_child(mur)
-	for t:Array in p.plan.lampes_bois:
+	for t:Array in p.plan.lampes_bois+p.plan.mare.lampes:
 		var lampe:OmniLight3D=p._foyer("ffc781",6.5,0.)
 		lampe.position=Vector3(t[0],t[1],t[2])
 		fanaux.append(lampe)
@@ -304,6 +311,11 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.shadow_normal_bias=src.shadow_normal_bias
 	prairie.set_shader_parameter("qualite",Portees.niveau(opt))
 	gres.set_shader_parameter("qualite",Portees.niveau(opt))
+	mare.set_shader_parameter("soir",opt.soir)
+	mare.set_shader_parameter("vent",opt.vent)
+	roseaux.set_shader_parameter("vent_roseaux",opt.vent)
+	roseaux.set_shader_parameter("qualite",Portees.niveau(opt))
+	roseaux.set_shader_parameter("soir",opt.soir)
 	feuilles.set_shader_parameter("qualite",Portees.niveau(opt))
 	feuilles.set_shader_parameter("vent",opt.vent)
 	feuilles.set_shader_parameter("soir",opt.soir)

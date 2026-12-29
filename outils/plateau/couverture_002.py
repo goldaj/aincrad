@@ -208,12 +208,21 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
     for nom, piste in jeu["pistes"].items():
         ligne = lignes[nom]
         verifier(jeu["largeurs"][nom] == ligne["largeur_m"], f"Largeur · {nom}")
-        points = ligne["points"][::-1] if nom == "bambou" else ligne["points"]
+        points = ligne["points"][::-1] if nom in ("bambou","brume") else ligne["points"]
         controler(nom, piste, [p[1:] for p in points[: len(piste)]])
     for nom in ("ravin", "marome"):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
+        if nom == "brume":
+            proches(jeu["mare"]["ponton"][0], [x,z], "platelage nord")
+            proches(jeu["mare"]["sentes"]["sud"][-1],jeu["mare"]["ponton"][-1],"platelage sud")
+            proches(jeu["pistes"]["bambou"][-1],jeu["pistes"]["brume"][0],"piste des roseaux")
+            continue
+        if nom=="roseaux":
+            proches(jeu["pistes"]["bambou"][233][:2],[x,z],"sente des roseaux")
+            proches([x0+x+dx,z0+z+dz],reperes["roseaux"],"vue des roseaux")
+            continue
         chemin = jeu["montee"] if nom == "mesa" else jeu["pistes"][nom]
         verifier(any(p[:2] == [x, z] for p in chemin), f"Départ hors chemin · {nom}")
         if nom == "mesa":
@@ -312,7 +321,7 @@ def bilan(racine, secteurs, detail):
     print("Raccords V1 · arrivée, circuits, passages et paliers du 002 jusqu’à l’aplomb du 003 conformes")
     def parcouru(nom, piste):
         points = voies["troncons"][nom]["points"]
-        if nom == "bambou":
+        if nom in ("bambou","brume"):
             return points[-1][0] - points[-len(piste)][0]
         return points[len(piste) - 1][0]
     print("Axes du jeu · accueil, pistes, six rues et sept départs de pont conformes au plan")
