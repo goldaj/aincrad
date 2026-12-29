@@ -42,7 +42,7 @@ La [notice de PurplePlaysTV sur Planet Minecraft](https://www.planetminecraft.co
 
 ## Comment compléter un plateau encore vide
 
-Le deuxième groupe de guides permet de tester les détails d’une salle au 35ᵉ, le sens de marche au 74ᵉ et la présence d’une autre île au 61ᵉ. La formulation de Specter Wiki et de YaoiFan4Eva sur cette île est si proche qu’elle compte comme une seule piste. Les deux lectures du grès sont comparées aux traductions dans le [dossier des romans](../sources/lectures-croisees.md).
+Le deuxième groupe de guides permet de tester les détails d’une salle au 35ᵉ, le sens de marche au 74ᵉ et la présence d’une autre île au 61ᵉ. La formulation de Specter Wiki et de YaoiFan4Eva sur cette île est si proche qu’elle compte comme une seule piste. Specter indique désormais explicitement que la notice du 61ᵉ reprend Fandom (CC BY-SA). Les deux lectures du grès sont comparées aux traductions dans le [dossier des romans](../sources/lectures-croisees.md).
 
 Les propositions à partir de F069 comprennent aussi des **fictions de lecteurs**. Sur les 32ᵉ, 34ᵉ, 37ᵉ, 41ᵉ, 43ᵉ, 52ᵉ, 54ᵉ, 62ᵉ, 64ᵉ et 71ᵉ, elles donnent un premier choix de milieu à discuter alors que la géographie du SAO d’origine reste inconnue. Voir [D215](../divergences.md#d215). Pour le 41ᵉ, la grotte sonore et la pinède viennent de projets différents. Elles n’ont aucune position relative connue.
 
@@ -918,7 +918,7 @@ Le chapitre 16 introduit ボーイン et un paysage tropical dont au moins six d
 **Détail** · YaoiFan4Eva · texte<br>
 [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897)
 
-Le guide prête un contour elliptique à la zone close du nord-ouest.
+Le guide prête un contour elliptique à la zone close du nord-ouest. [Specter Wiki · 22ᵉ](https://specterscans.me/series/sword-art-online-progressive/world/places/22nd-floor-aincrad) reprend les mêmes formulations pour l'ellipse, le diamètre approximatif de l'étage et le village ; la page déclare reprendre Fandom sous CC BY-SA. [Coral](https://specterscans.me/series/sword-art-online-progressive/world/places/coral) appartient au même index et situe le portail près de la clôture, sans plan. Ces notices ne sont pas un contrôle indépendant. Ne pas transférer la cote d'environ 1 km du lac du trajet sud-ouest au grand lac central sans vérification spécifique de l'original.
 
 **Usage proposé** — Comparer cette forme au parcours exceptionnel vers la maison déplacée.<br>
 **Limite** — Ce contour ne s’applique ni au lac de Coral ni à la position habituelle de la maison au sud-ouest. Vérifier la géométrie sur une planche avant de l’utiliser.
