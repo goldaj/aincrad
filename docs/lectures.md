@@ -13,7 +13,7 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | T1 | SAO 1 · Aincrad, français | 2 902 § | Prologue, 25 chapitres, postface. Profil extérieur, ville initiale, front, vie quotidienne et sommet |
 | F1 | SAO 1 · Aincrad, anglais, traduction Sharramon/Baka-Tsuki selon crédits p. 321 | 322 pages | Contrôle du même récit, dont le nord erroné et la hauteur du plafond ; édition commerciale anglaise non attestée |
 | T2 | SAO 2 · Aincrad, français | 2 972 § | Quatre nouvelles. Localités éloignées du front, chemins, lacs, montagnes et souterrains |
-| F2 | SAO 2 · Aincrad, anglais | 330 pages | Contrôle des orientations, matières et distances |
+| F2 | SAO 2 · Aincrad, anglais, traduction communautaire Baka-Tsuki (crédits p. 329) | 330 pages | Contrôle des orientations, matières et distances ; traducteurs distincts selon les nouvelles |
 | T3 | SAO 3 · Fairy Dance, français | 2 724 § | Réminiscences du 22ᵉ et du 50ᵉ. §392 donne une approximation autour du 40ᵉ, trop vague pour relocaliser le 35ᵉ |
 | T4 | SAO 4 · Fairy Dance, français | 2 650 § | §691, 1107, 1172, 2251, 2299. Écologie du 61ᵉ, salle du 75ᵉ, cloche du 1ᵉʳ, souvenir alimentaire du 74ᵉ |
 | T5 | SAO 5 · Phantom Bullet, français | 2 343 § | §490, 511, 1362, 1940 et 2021–2035. Distinguer souvenir du 22ᵉ, magasin du 50ᵉ d’ALO, [forêt ou ruines du 65ᵉ](divergences.md#d185), grotte sans numéro et prison du palais |
@@ -82,6 +82,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | T1 | §1–2902 intégralement relus (2 902/2 902) ; §1951–2000 repris en entier le 29 décembre | Terminé pour ce témoin, pas pour l'édition japonaise ; T2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | T2 | §1–2972 intégralement relus (2 972/2 972) | Terminé pour cet exemplaire ; F2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | F1 | Pages du lecteur 1–322 (322/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215, 270 et 289 (215, 270 et 289 exclues des références de décor) | Terminé pour cet exemplaire, pas pour l'édition japonaise ; crédits p. 321 | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
+| F2 | Pages du lecteur 1–16 et 329–330 visuellement examinées (18/330 distinctes, dont 16 séquentielles) | Suite p. 17–24 ; p. 329–330 déjà vues, ne pas recompter | [Début et crédits](sources/sao-1-2.md#début-de-la-relecture-séquentielle-du-pdf-f2--pages-18-et-crédits), [p. 9–16](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-916) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
