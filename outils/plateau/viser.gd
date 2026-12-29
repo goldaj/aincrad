@@ -51,6 +51,13 @@ func _lancer() -> void:
 		if "--visibilite" in args: options.donnees.horizon = int(args["--visibilite"])
 		options.donnees.soir = float(args.get("--soir", "0"))
 		options.appliquer(root, false, true)
+		# Une vue prise sous un autre profil ne peut pas faire foi pour lui.
+		var o: Dictionary = options.donnees
+		print("Profil ",Options.nom_qualite(o,true)," · horizon ",o.horizon,
+			" · détail ",o.detail," · ombres ",o.ombres," · végétation ",o.vegetation,
+			" · MSAA ",1 << int(root.msaa_3d),"x · échelle ",snappedf(root.scaling_3d_scale,.01),
+			" · estimation interne ",options.dimensions(root.size))
+		Engine.max_fps = clampi(int(args.get("--cadence", "15")),1,30)
 		lieu.regler(options.donnees)
 	for nom in poses:
 		var pose: Array = poses[nom]
@@ -78,12 +85,47 @@ func _lancer() -> void:
 			quit(3)
 			return
 		if controle_seul: continue
+		if not await _attendre_lieu(lieu,point):
+			printerr("Vue incomplète ",nom)
+			quit(6)
+			return
 		for i in attente: await process_frame
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
+		print("Capture ",nom," ",image.get_size())
 		if image.save_png(sortie.path_join(str(numeroprofil) + "-" + String(nom) + ".png")) != OK:
 			quit(4)
 			return
 	OS.remove_logger(anomalies)
 	var bilan := anomalies.bilan()
 	quit(9 if bilan.shaders > 0 or bilan.scripts > 0 else 0)
+
+# L'horizon étendu se peuple par couronnes. Les mêmes fonctions de
+# chargement peuvent progresser plusieurs fois entre deux rafraîchissements.
+# On ne modifie ni les seuils de détail, ni le budget de la promenade.
+func _attendre_lieu(lieu:Paysage,point:Vector3) -> bool:
+	var terrain = lieu.plateau
+	var debut := Time.get_ticks_msec()
+	var tour := 0
+	var confirmations := 0
+	while Time.get_ticks_msec()-debut<240000:
+		await process_frame
+		var fin := Time.get_ticks_msec()+37
+		for i in 28:
+			var arbres:Dictionary=terrain.flore.bilan()
+			var murs:Dictionary=terrain.bati.bilan()
+			if terrain.erreurs or arbres.erreurs or murs.erreurs:
+				return false
+			if arbres.attente==0 and arbres.a_poser==0 and arbres.tache<0 and murs.en_attente==0 and murs.en_lecture==0:
+				confirmations+=1
+				if confirmations>=2:
+					print("Prêt · portée ",arbres.perimetre," · flore ",arbres.actifs," · bâti ",murs.actifs," · files vides")
+					return true
+				break
+			confirmations=0
+			if i==0 and tour%43==0:
+				print("Portée ",arbres.perimetre," m · flore en attente ",arbres.attente," · bâti ",murs.en_attente)
+			terrain.suivre(point,point)
+			if Time.get_ticks_msec()>=fin: break
+		tour+=1
+	return false

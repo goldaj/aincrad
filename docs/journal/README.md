@@ -691,6 +691,18 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** L'[allée de l'église et les deux tables](../plateau/bati.md#les-trois-roses-et-les-deux-tables) portent la comparaison à 34 couples pour 28 sources. La porte de côté et le lien à pied entre les salles sont des choix de conception. Entrée et retour contrôlés dans la promenade. La reconstitution des deux pièces ne donne aucun accès au souterrain du palais.
 
+**Utilisateur, 29 décembre, vers 16 h 43 UTC.** Réaffirme le périmètre exclusif du plateau 001. Un autre agent traite le suivant.
+
+**Assistant.** Urbus appartient au 002. L’atelier des lieux emblématiques reste limité au premier plateau dans sa branche et son export propres. La carte et l’intégration commune gardent leurs responsables.
+
+**Utilisateur, vers 16 h 45 puis 16 h 46 UTC.** Souhaite juger trois vues en cours pendant les travaux. Demande à les voir ici sur son téléphone, chacune en regard du plan de l’animé.
+
+**Assistant.** Retient le déversoir au couchant, les auvents et l’allée de l’église. Envoie les trois couples à la conversation, référence à gauche et jeu à droite. Reprend dans la passe les arbres de la vallée et du parvis ainsi que la découpe des ombres du marché. Les images de travail restent hors du dépôt public.
+
+**Utilisateur, vers 16 h 48 UTC.** Souhaite les trois mêmes captures en Élevé ou en Ultra et s’interroge sur la capacité du PC.
+
+**Assistant.** Trois vues réalisées dans la scène 3D en Ultra, présentées avec l’image correspondante de l’animé. Une attente fixe laissait des ombres portées sur un sol sans arbres. L’outil de visée vérifie désormais la fin des chargements. Les prises de vue ponctuelles ne renseignent pas la fluidité de la marche.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
