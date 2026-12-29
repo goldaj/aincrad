@@ -1315,6 +1315,7 @@ Ne pas supprimer l’horloge d’après un cadrage partiel. Revoir la hauteur en
 **Image d’explication du système** · [1ᵉʳ](../etages/001.md) · [100ᵉ](../etages/100.md)
 
 À 14:10–14:19 de l’épisode 12, un volume vertical couvert de signes lumineux et d’extensions horizontales accompagne l’explication du système de gestion.<br>
+[AJ12 14:10 · visualisation du système (pas architecture)](https://github.com/goldaj/aincrad-visual-references/blob/9d893c7440160c5a08085bf75a08517a9c36d5bc/a-verifier/AJ12-0850000-aincrad-visualisation-systeme.jpg) · 
 [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
 
 La silhouette à bandes concentriques et à sommet rouge est visible en extérieur à 18:05 et 19:09 de l’épisode 14. T1 §2757 et §2803–2806 décrit l’empilement et son dernier palais.<br>
