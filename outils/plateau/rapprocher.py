@@ -66,6 +66,19 @@ button,select{cursor:pointer;font:inherit;padding:.42rem .67rem;border-radius:.4
 button:hover,a:hover{color:#ffd69a}button:focus,select:focus,a:focus{outline-color:#deb970}
 h1{font:500 clamp(1.45rem,2.4vw,2.6rem)/1.2 Georgia,serif;margin:1.15rem 0}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:1vw}figure{min-width:0}figure>div{background:#090b11;overflow:hidden;height:min(27vw,65vh);cursor:zoom-in}
+figure>div{position:relative}
+figure>div::after{pointer-events:none;content:'';position:absolute;inset:0;display:none}
+.grille figure>div::after{
+ display:block;
+ background:linear-gradient(to right,#ffe7a670 1px,transparent 1px) 0 0/10% 100%,
+ linear-gradient(to bottom,#ffe7a670 1px,transparent 1px) 0 0/100% 10%,
+ linear-gradient(to right,transparent calc(50% - .5px),#ffe4a3 50%,transparent calc(50% + 1px)),
+ linear-gradient(to bottom,transparent calc(50% - .5px),#ffe4a3 50%,transparent calc(50% + 1px))}
+figure>div::before{content:'';position:absolute;pointer-events:none;inset:0;z-index:1;display:none}
+.pointe figure>div::before{display:block;
+ background:linear-gradient(to right,#7affee,#7affee) var(--ax) 0/1px 100% no-repeat,
+ linear-gradient(to bottom,#7affee,#7affee) 0 var(--ay)/100% 1px no-repeat}
+button[aria-pressed=true]{color:#111720;background:#e3c88a}
 img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center}
 .zoom figure>div{cursor:zoom-out}.zoom img{transform:scale(2.5)}
 figcaption{color:#ecf0f5;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;margin-bottom:.6em}
@@ -77,9 +90,9 @@ footer{border-top:1px solid #3c4652;padding:1rem 0}
 </style>
 <nav><strong>AINCRAD</strong><span id="n"></span><button aria-label="Précédent" id="prev">←</button>
 <select aria-label="Choisir le point de vue" id="vue">CHOIX</select>
-<button aria-label="Suivant" id="next">→</button><button id="zoom">Agrandir les deux</button></nav>
+<button aria-label="Suivant" id="next">→</button><button id="zoom">Agrandir les deux</button><button id="grille" aria-pressed="false">Grille commune</button></nav>
 <main>PAIRES</main>
-<footer>← et → changent de lieu. Un clic agrandit les deux images autour du même point. Déplacer la souris pour les parcourir. Échap rétablit la vue entière.</footer>
+<footer>← et → changent de lieu. Un clic agrandit les deux images autour du même point. La grille partage les deux cadres en dixièmes. Le réticule suit la souris dans les deux cadres. Échap rétablit la vue entière.</footer>
 <script>
 const $=s=>document.querySelector(s),t=[...document.querySelectorAll('article')],choix=$('#vue')
 let index=0,large=false
@@ -92,13 +105,24 @@ function taille(on){
 function placer(evt){
  const r=evt.currentTarget.getBoundingClientRect()
  const x=(evt.clientX-r.left)/r.width*100,y=(evt.clientY-r.top)/r.height*100
+ document.body.classList.add('pointe')
+ document.body.style.setProperty('--ax',x+'%')
+ document.body.style.setProperty('--ay',y+'%')
  for(let img of t[index].querySelectorAll('img')) img.style.transformOrigin=x+'% '+y+'%'
 }
 for(let cadre of document.querySelectorAll('figure>div')){
  cadre.onclick=e=>{placer(e);taille(!large)}
- cadre.onpointermove=e=>{if(large)placer(e)}
+ cadre.onpointermove=e=>{if(large||document.body.classList.contains('grille'))placer(e)}
+ cadre.onpointerleave=()=>document.body.classList.remove('pointe')
 }
+function grille(){
+ const active=document.body.classList.toggle('grille')
+ $('#grille').setAttribute('aria-pressed',String(active))
+ if(!active)document.body.classList.remove('pointe')
+}
+$('#grille').onclick=grille
 function voir(i){
+ document.body.classList.remove('pointe')
  taille(false)
  index=(i+t.length)%t.length
  t.forEach((v,j)=>v.hidden=j!==index)
@@ -115,7 +139,7 @@ $('#next').onclick=()=>voir(index+1)
 $('#zoom').onclick=()=>taille(!large)
 choix.onchange=()=>voir(choix.selectedIndex)
 document.onkeydown=e=>{
- if(e.key==='Escape')taille(false)
+ if(e.key==='Escape'){taille(false);document.body.classList.remove('pointe')}
  if(e.target!==choix && ['ArrowLeft','ArrowRight'].includes(e.key))voir(index+(e.key==='ArrowRight'?1:-1))
 }
 window.onhashchange=ancre

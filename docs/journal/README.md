@@ -628,6 +628,10 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant.** Réouverture conjointe de l’allée et de la place du palais. Revoir la silhouette au-dessus de la porte, les marches, la profondeur des embrasures, la taille et la matière des colonnes, l’éclairage du buis, le tombé des plantes et les dalles. Conserver les angles témoins de cet envoi pour documenter les écarts et les corrections.
 
+**Utilisateur, 29 décembre, vers 11 h 54 UTC.** Les différences auraient dû être repérées sans son intervention. Demande de refaire la revue de l’existant et d’appliquer la même exigence à toutes les constructions futures.
+
+**Assistant.** Réexamen des lieux déjà montrés. Inscription de la [contre-vérification visuelle](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) avant chaque remise. La conformité technique et la reconnaissance artistique ont deux conclusions distinctes.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

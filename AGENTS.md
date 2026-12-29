@@ -51,6 +51,8 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 
 **Les lieux emblématiques des 100 étages** doivent retrouver la composition des scènes retenues et recevoir le meilleur niveau de finition du jeu. Rendre chaque cadrage reproductible depuis un point d’intérêt accessible en jeu. Présenter systématiquement au propriétaire la référence à gauche et la capture à droite, au même format. Vérifier la lumière, l’atmosphère et la qualité des volumes jusque dans leurs détails, y compris en mouvement. Une idée générale ou quelques objets communs laissent le lieu en travaux. Suivre la [revue de direction](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
 
+**Relecture de l’existant et des futures constructions.** Faire soi-même la contre-vérification visuelle avant la remise. Revoir aussi les lieux déjà présentés et les abords affectés. Chercher ce qui trahit encore le décor aux différents angles. Signaler les écarts persistants et distinguer l’avis de direction du retour du propriétaire. Ne pas attendre que celui-ci repère les défauts.
+
 - Distinguer les plateaux du château et les niveaux d’un bâtiment. Lire le numéro à l’image en japonais puis comparer la traduction de chaque édition. Aucune conversion automatique entre les deux numérotations.
 
 - Pour chaque passage, le texte ou le document japonais original a priorité sur toutes les traductions. Les contributions de fans restent complémentaires. Distinguer une source japonaise effectivement consultée de son simple référencement bibliographique et signaler les vérifications manquantes.

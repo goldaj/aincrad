@@ -46,7 +46,7 @@ python -B outils/plateau/cadrage.py corniche_55 --fov 55 --plan .6703 .4007 61.9
 
 ### Confronter les deux images sur le poste de travail
 
-Le [lecteur local](plateau/rapprocher.py) rapproche chaque fichier du fonds de la capture originale en jeu, à proportion constante. Les deux cadres partagent un zoom et le point visé par la souris. Les flèches horizontales changent de paire. Les fichiers restent à leur emplacement. La page obtenue contient des chemins locaux vers les originaux et reste privée, comme le fichier de séance et les captures de contrôle.
+Le [lecteur local](plateau/rapprocher.py) rapproche chaque fichier du fonds de la capture originale en jeu, à proportion constante. Les deux cadres partagent un zoom et le point visé par la souris. **Grille commune** affiche dix subdivisions de chaque côté et un réticule synchronisé. Vérifier les marges si les proportions des deux images diffèrent. Comparer les alignements, revoir les silhouettes à taille normale et finir sur les détails agrandis. Les flèches horizontales changent de paire. Les fichiers restent à leur emplacement. La page obtenue contient des chemins locaux vers les originaux et reste privée, comme le fichier de séance et les captures de contrôle.
 
 Créer hors des dépôts un fichier UTF-8 `seance.json` et un dossier `Vues` qui contient les captures. Un paquet de comparaison minimal s’écrit ainsi.
 
@@ -67,6 +67,16 @@ python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Com
 ```
 
 Le lecteur vérifie l’empreinte du fichier source dans le catalogue et refuse une capture prise dans le répertoire des références. Les chemins relatifs des captures partent de la séance. Consigner le champ vertical, la lumière, le profil et le mode de déplacement. Vérifier également l’approche et le contrechamp. Une comparaison directe reste nécessaire après les contrôles géométriques.
+
+### Contrôler une matière
+
+[Nuances](plateau/nuances.py) lit directement les originaux avec NumPy et Pillow. Repérer un rectangle dans les deux cadres en se servant de la grille du lecteur. Sur une grille commune de 960 × 540, donner les coins supérieur gauche et inférieur droit. Ajouter un deuxième rectangle à la suite du premier si la zone homologue a bougé dans le jeu. Pour une autre proportion, préciser `--cadre largeur hauteur`. Ignorer les marges du lecteur et les éléments étrangers au décor.
+
+```powershell
+python -B outils/plateau/nuances.py $reference $capture --zone bronze 69 185 158 246 --zone feuillage 451 138 509 196
+```
+
+Lire d’abord la référence puis le jeu. Chaque groupe donne les trois médianes RVB et l’écart type de la somme pondérée des canaux sRGB sur 255. Un métal trop uniforme ou une baie trop sombre se voient vite. Contrôler aussi les pixels les plus clairs, le dessin des reflets, la profondeur des embrasures et l’allure en mouvement. Une différence de cadrage peut faire entrer un bout de ciel ou de mur dans la mesure. Aucun score de reconnaissance ne découle de ces chiffres.
 
 ## Retoucher un secteur
 
