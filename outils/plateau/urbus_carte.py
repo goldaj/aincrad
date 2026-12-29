@@ -84,7 +84,7 @@ def fond(plan, q=None):
         arbre = nom.startswith("Bosquet")
         if not (arbre or nom.startswith("Chaume")):
             continue
-        for u, _, v, angle, e, _, _ in lot:
+        for u, _, v, angle, e, *_ in lot:
             if not contient(u, v) or u * u + v * v < 150**2:
                 continue
             r = (6.3 if "Ombelle" in nom else 3.9) * e if arbre else 2.6 * e
@@ -157,6 +157,15 @@ def fond(plan, q=None):
         dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
         dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
     dessin.line([pixel(x,z) for x,z,_ in plan["sources"]["voie"]],fill="#f7cf8e",width=3)
+    for voie in plan["falun"].values():
+        dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
+    for x,z,d,c in ((3130,808,6,"#4d9884"),(3781,1625,5,"#a04338"),(2041,228,9,"#f1deb6")):
+        a,b=pixel(x,z)
+        dessin.ellipse((a-d,b-d,a+d,b+d),fill=c,outline="#895836")
+    for x,z,l,h,a,c in ([(2699,718,10,7,.13,"#c79d5e")]
+        +[(3170+7*i,2141+6*j,5.8,4.5,.21,"#a25b48") for j in range(4) for i in range(11)]):
+        dessin.polygon([pixel(x+i*l*cos(a)-j*h*sin(a),z+i*l*sin(a)+j*h*cos(a))
+            for i,j in [(-.5,-.5),(-.5,.5),(.5,.5),(.5,-.5)]],fill=c)
     for x,z,d in plan["sources"]["arbres"]:
         a,b=pixel(x,z)
         dessin.ellipse((a-d*.5,b-d*.5,a+d*.5,b+d*.5),fill="#dec342",outline="#b07638")
@@ -209,6 +218,9 @@ def distance_pistes(q):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     from sente_sources import trace
     voies.append((trace(),2.32))
+    import acces_falun, refuge_002
+    voies.append((refuge_002.trace(), 2.26))
+    voies.extend((t, 2.12) for t in acces_falun.chemins().values())
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))
     from cours_marome import circulation, sols

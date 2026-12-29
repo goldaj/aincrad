@@ -17,18 +17,18 @@ PAS = 32
 DEBORD = 25
 # Inclure explicitement les coques ordinaires. Les volées adaptées à la
 # marche et la galerie escamotable gardent leur propre cycle d’activation.
-RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume", "falun", "flanc")
+RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume", "falun", "centre", "flanc")
 APPUIS = {
     "vallee": ("Appuis", "AppuisNef"),
     **{nom: ("Appuis" + nom.capitalize(),) for nom in
-       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "brume", "craie", "terrasses")},
+       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "craie", "terrasses")},
 }
 # Coordonnée réservée hors du disque. Les rares grandes parois et le
 # périmètre restent actifs sans imposer leur largeur à tous les secteurs.
 FIXE = (0x7FFFFFFF, 0x7FFFFFFF)
 
 
-def lister(racine):
+def lister(racine, plan=None):
     lots = defaultdict(bytearray)
     dossier = racine / "jeu/art/urbus"
     fichiers = {f.stem for f in dossier.glob("*.glb")}
@@ -64,13 +64,20 @@ def lister(racine):
                     lots[cle].extend(TRIANGLE.pack(*a, *c, *b))
                     compte += 1
                 exiger(compte > 0, f"Contacts absents de {banque} : {nom}")
+    from troncs_002 import inserer, patrons
+    if plan is None:
+        plan = json.loads((racine / "jeu/monde/urbus.json").read_text(encoding="utf-8"))
+    exiger(plan["futs"] == patrons(), "Coques de secours des troncs")
+    n = inserer(plan["motifs"], lots, PAS, DEBORD)
+    exiger(n > 0, "Aucun tronc de forêt")
+    print(n, "troncs dans les secteurs")
     return lots
 
 
-def produire(racine, verifier=False):
-    lots = lister(racine)
+def produire(racine, verifier=False, plan=None):
+    lots = lister(racine, plan)
     chemin = racine / "jeu/monde/sol_urbus.bin"
-    entete = ENTETE.pack(b"SU03", PAS, DEBORD, len(lots))
+    entete = ENTETE.pack(b"SU04", PAS, DEBORD, len(lots))
     if verifier:
         # Deux versions de zlib peuvent produire des octets différents.
         contenu = chemin.read_bytes()

@@ -29,7 +29,6 @@ def _trouee(x, z, r):
 
 
 def brume(g):
-    g.appuis = g.lot("AppuisBrume", "Contacts")
     _sous_bois(g, _couvert(g, brume=True))
 
 
@@ -128,9 +127,7 @@ def _couvert(g, brume=False):
             if haut:
                 h *= 0.841
             g.poser(nom, p, s * 0.319, (e, h, e))
-            g.appuis.fut(
-                p - Y * 0.62, p + Y * 2.33 * h, 0.358 * e, 0.243 * e, "ffffff", n=6
-            )
+            g.plan["motifs"][nom][-1].append(6)
             if 6200.0 < z < 7748.0 and pres < 13.9:
                 pris.append((p, s, e, h))
     for (x, z), (rayon, s) in taillis.items():

@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La boucle des faluns
+
+Sur `decors/002-reliefs` le 29 décembre, la [boucle](passages.md#du-banc-des-fossiles-à-la-carrière) couvre les 711 points des faluns, 407 de la piste rouge et 260 des vergers. Sur la première génération, les 38 contrôles de profils passent. Les trois axes donnent 4 134 sondes et un écart maximal au tracé de 3,47 cm. La charge de la végétation passe les 21 contrôles, dont 15 903 344 examens du relais des plantations. Le premier album de 28 vues a motivé une seconde passe sur les reliefs derrière les gradins, le sol des tailleurs et le mobilier du refuge. Après cette passe, un arbre a été retiré du front de taille.
+
+Les deux générations passent chacune les 93 contrôles de `--abords --faluns`. Le second parcours de 25 tronçons cumule 17 000,72 m, retours inclus, avec un pas vertical maximal de 1,67 cm. Aucun choc, perte d’appui ou rattrapage enregistré. Les 36 destinations se répartissent sur trois pages. Le contrôle ouvre les sept stations des faluns et traverse les accès au refuge, au clocher et au pigeonnier.
+
+**Appuis des arbres.** Avec la nouvelle emprise, le nombre de centres distincts passe de 58 787 à 142 802. Garder les coques répétées dans les GLB aurait alourdi les banques et les imports. Les 128 668 fûts signalés dans le plan rejoignent directement le fichier de secteurs, les autres gardent leur coque. La [leçon Godot sur les formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) a guidé le regroupement dans une forme statique par corps. La banque de forêt passe de 81 460 492 à 6 880 812 octets, celle de brume de 36 471 248 à 18 443 140. Le fichier des appuis passe de 24 664 383 à 57 138 295 octets.
+
+Sur la première génération, comparer seulement les 44 918 fûts dont l’implantation et le gabarit sont communs avec la version des vergers. Les 562 388 sommets de contact sont retrouvés à 1,01 mm près. Cette comparaison exclut les arbres déplacés ou remplacés. Un essai indépendant du repli sans secteurs sous Godot reconstruit 2 000 troncs sur deux corps, soit 44 000 triangles et moins de 0,25 mm d’écart radial ou vertical. Le contrôle reproductible des secteurs porte sur les maillages générés et les 18 rayons au contact des troncs.
+
+L’index des intervalles horizontaux du contour a aussi été comparé au test polygonal antérieur sur 586 306 points dont 113 646 intérieurs, sans différence. Sur ce lot et cette machine partagée, le temps Python est passé de 42,37 s à 0,285 s. Ce test concerne la préparation des ressources.
+
+Les albums normal et léger passent chacun 46 contrôles pour 32 images. En léger, l’intérieur reçoit davantage de lumière et la végétation lointaine se raréfie. La lecture du relief, du métier de taille et de la réserve a été comparée sur les deux profils. Sur le projet final de cette étape, les 10 contrôles de secteurs passent, dont 12 944 appuis et 4 746 sondes de couture, sans manque ni reprise. Écart maximal de 6,89 cm. Les 18 rayons retrouvent les mêmes distances. Au départ 37 secteurs sur 39 179 chargent 15 491 triangles sur 7 103 141. Le suivi atteint 2,67 ms au 95ᵉ centile et un pic de 68,27 ms à réexaminer. Ces mesures sur le projet ne valident ni le casque physique ni le débit en Ultra.
+
 ## Les terrasses du levant
 
 Les [sources, le balcon et les vergers](passages.md#de-la-spire-aux-vergers-du-levant) prolongent le flanc sur la V1. La piste suit 824 points sur 4 114,35 m. La piste rouge et celle des vergers commencent dans l’autre sens au pressoir. La projection au sol couvre 14,4322 km² sur 77,2882. Le contour contient 97 centres sur 129 et 36 449,08 m sur 57 366,74 m de tracés de surface, dont 37 en entier, 6 en partie et 5 hors contour. La sente d’environ 603 m ajoutée aux sources reste hors de ces longueurs V1.
@@ -17,6 +31,8 @@ Après la [défaillance de l’export précédent](#export-de-la-cascade-et-de-l
 Après l’examen des vues, des concrétions interrompent le contour régulier des vasques. Les pentes des vergers et les claies du séchoir portent feuillage et récolte. Le second parcours passe les 100 contrôles du premier. L’album léger donne 37 vues sur 53 contrôles. Un dernier filtre écarte 136 éléments de prairie ou éclats de roche du périmètre des eaux, y compris un recul de 8 % autour des vasques. Après ce retrait, l’essai de charge du projet passe 21 contrôles.
 
 L’export Windows **Sources et vergers** du 29 décembre est un jalon de la branche du 002. Les 14 fichiers du ZIP pèsent ensemble 1 044 437 906 octets après compression. Empreinte SHA-256 de l’archive `8a18facd8cdb907e60f8ba3fa1d1d127d7fedfacad95690a4c8124ab2a1ea95d`. Les 37 vues illustrant la finition proviennent de l’essai de cet exécutable avec 53 contrôles conformes.
+
+Sur cette archive, les **11 essais** donnent **956 contrôles conformes** au total, avec répétitions entre parcours. Les 53 de l’album et les 22 des rampants s’ajoutent aux 10 des secteurs, 100 du flanc (10 557,78 m), 37 de la galerie, 11 de la nef, 37 en stéréo simulée, 162 de l’ascension depuis le 001, 173 de Taran, 45 du raccord et 306 des abords avec leurs 30 destinations. Dans la vallée, 10 892 sondes portent sur le terrain, dont 3 990 sur les coutures. L’écart maximal aux coutures atteint 6,27 cm. Au départ, 37 secteurs portent 16 411 des 3 060 379 triangles. Le suivi passe sous 1,38 ms au 95ᵉ centile et atteint 31,34 ms au maximum dans cet essai. Les mesures fluctuent avec les travaux simultanés. La stéréo simulée laisse ouverte l’épreuve du casque.
 
 ## Export de la cascade et de la spire
 

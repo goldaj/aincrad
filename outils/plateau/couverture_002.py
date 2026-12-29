@@ -214,6 +214,20 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
+        if nom in jeu["falun"]:
+            chemin=jeu["falun"][nom]
+            proches(chemin[0][:2],[x,z],"accès des faluns")
+            axe,indice={"fossiles":("falun",317),"clocher":("falun",612),"refuge":("falun",510),
+                        "corniche":("falun",710),"pigeonnier":("vergers",141),"carriere":("rouge",244)}[nom]
+            proches(jeu["pistes"][axe][indice],chemin[0],"raccord de "+nom)
+            if nom in ("refuge","corniche"):
+                proches([x+dx,z+dz],chemin[4][:2],"visée de "+nom)
+            else:
+                proches([x+x0+dx,z+z0+dz],reperes[nom],"visée de "+nom)
+            for a,b in pairwise(chemin):
+                u,v=((x0+p[0],z0+p[1]) for p in (a,b))
+                verifier(fraction(u,v,[enveloppe])>=1-EPS,"Approche hors contour · "+nom)
+            continue
         if nom == "brume":
             proches(jeu["mare"]["ponton"][0], [x,z], "platelage nord")
             proches(jeu["mare"]["sentes"]["sud"][-1],jeu["mare"]["ponton"][-1],"platelage sud")
@@ -259,6 +273,8 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
             proches([x0 + x, z0 + z], reperes["lisiere"], "éclaircie des cornes")
             proches([x0 + x + dx, z0 + z + dz], reperes["tour"], "visée de la tour du 002")
         elif nom == "rouge":
+            proches(jeu["pistes"]["falun"][-1],jeu["pistes"]["vergers"][-1],"corniche")
+            proches(jeu["pistes"]["mine"][-1],jeu["pistes"]["rouge"][-1],"filon rouge")
             proches(jeu["pistes"]["flanc"][-1],jeu["pistes"]["rouge"][0],"carrefour du verger")
             proches(jeu["pistes"]["flanc"][-1],jeu["pistes"]["vergers"][0],"accès des vergers")
             proches([x0+x,z0+z],reperes["verger"],"verger")

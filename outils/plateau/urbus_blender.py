@@ -1045,7 +1045,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_rouge", "Echalier_vergers", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1119,7 +1119,9 @@ class Urbus:
         self._registre(sortie)
 
     def _registre(self, sortie):
-        produire_contacts(sortie)
+        from troncs_002 import patrons
+        self.plan["futs"] = patrons()
+        produire_contacts(sortie, plan=self.plan)
         d = sortie / "jeu/monde"
         d.mkdir(parents=True, exist_ok=True)
         (d / "urbus.json").write_text(
@@ -1146,6 +1148,10 @@ class Urbus:
         travertin_002.installer(self)
         balcon_levant.installer(self)
         self.plan["balcons"]=[list(t) for t in balcon_levant.sommets(self)]
+        import refuge_002, clocher_falun, pierres_falun
+        refuge_002.installer(self)
+        clocher_falun.installer(self)
+        pierres_falun.installer(self)
         marome_blender.taillis_est(self)
         import finition_levant
         finition_levant.degager(self.plan)
@@ -1169,7 +1175,7 @@ class Urbus:
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         livrer("Brume", "urbus", {"brume": [finir(o) for o in self.lots.values() if o.faces]},
-               (2900, -2350, 15), 180., ("Contacts",))
+               (2900, -2350, 15), 180., ())
 
     def _craie(self, ancien=None):
         import craie_blender
@@ -1235,7 +1241,7 @@ if __name__ == "__main__":
         else:
             avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
             formes = list(avant["motifs"])
-        for k in ("contour","pistes","fonds","verger","sources","craie","plans_urbus"):
+        for k in ("contour","pistes","fonds","verger","sources","falun","craie","plans_urbus"):
             if avant[k] != atelier.plan[k]:
                 raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
         atelier.modeles = {k:None for k in formes}

@@ -360,7 +360,7 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
-		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBalcon"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
+		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
 		if vallee and nom in ["EauTravertin","FilsTravertin"]:
 			m.material_override=vallee.gours["GoursEau" if nom=="EauTravertin" else "FiletsArgent"]
@@ -503,6 +503,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	else:
 		push_warning("Secteurs de collision du 002 absents ou invalides. Utilisation des maillages.")
 		sol_urbus=null
+		SolUrbus.troncs_de_secours(salle,COUCHE,plan)
 	_coque(banques.vallee)
 	var ville:=Time.get_ticks_usec()
 	_coque(banques.ouest)
@@ -537,6 +538,11 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if id==Urbus.SPIRE: inclinaison=.53
 	if id in [Urbus.SAILLIE,Urbus.LEVRE]: inclinaison=.243
 	if id==Urbus.VERGER: inclinaison=.045
+	if id==Urbus.SPIRALE: inclinaison=.135
+	if id==Urbus.REFUGE: inclinaison=.071
+	if id==Urbus.CLOCHER: inclinaison=.124
+	if id==Urbus.PIGEONNIER: inclinaison=.176
+	if id==Urbus.CARRIERE: inclinaison=.062
 	if depuis_tour_002:
 		joueur.placer(salle.position+SEUIL_002+AXE_002*4.+Vector3.UP*.061,atan2(.6,.8),-.044,true)
 	else:

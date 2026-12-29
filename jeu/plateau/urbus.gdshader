@@ -11,9 +11,6 @@ uniform vec4 marome;
 uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
-uniform float fin_falun;
-uniform vec4 fin_rouge;
-uniform vec4 fin_vergers;
 uniform float soir_taran;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
@@ -166,10 +163,7 @@ void fragment() {
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
-		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
 		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
-		if (distance(rue,fin_rouge.xy)<48.) fin=max(fin,dot(rue-fin_rouge.xy,fin_rouge.zw));
-		if (distance(rue,fin_vergers.xy)<48.) fin=max(fin,dot(rue-fin_vergers.xy,fin_vergers.zw));
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -296,6 +290,13 @@ void fragment() {
 			}
 			float sous_bois=1.-smoothstep(11.,52.,length(rue-vec2(-1110.,1380.))+9.*(lande-.5));
 			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
+		}
+		if (rue.x>3130. && rue.x<3280. && rue.y>2085. && rue.y<2210.) {
+			vec2 front=(rue-vec2(3205.,2149.))*vec2(.787,1.36);
+			float copeaux=1.-smoothstep(27.,54.,length(front)+8.*(ep+lande-1.));
+			float eclats=smoothstep(.71,.836,grain*.72+ep*.28);
+			vec3 gres=mix(vec3(.595,.271,.131),vec3(.87,.615,.313),eclats);
+			prairie=mix(prairie,gres*(.323+.3*ep+.45*grain+.3*lande),copeaux*(.86+.12*grain));
 		}
 		if (rue.x>4190. && rue.x<4700.) {
 			if (rue.y>3960. && rue.y<4190.) {

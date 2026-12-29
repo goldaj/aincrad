@@ -1,5 +1,6 @@
 """Le seuil du deuxième plateau et Urbus, édition 002-v1. Hauteurs propres à ce plateau."""
 
+from bisect import bisect_right
 from pathlib import Path
 import csv
 import gzip
@@ -22,142 +23,27 @@ LIMITE_BOIS = 7350
 CONTOUR = [
     [-244, -463],
     [1094, -463],
-    [1094, 615],
-    [1163, 615],
-    [1163, 933],
-    [1275, 933],
-    [1275, 1095],
-    [1382, 1095],
-    [1382, 1278],
-    [1524, 1278],
-    [1524, 1405],
-    [1660, 1405],
-    [1660, 1542],
-    [1780, 1542],
-    [1780, 1720],
-    [1952, 1720],
-    [1952, 1885],
-    [2080, 1885],
-    [2080, 1982],
-    [2250, 1982],
-    [2250, 2115],
-    [2355, 2115],
-    [2355, 2225],
-    [2475, 2225],
-    [2475, 2310],
-    [2606, 2310],
-    [2606, 2490],
-    [2383, 2490],
-    [2383, 2422],
-    [2276, 2422],
-    [2276, 2310],
-    [2188, 2310],
-    [2188, 2360],
-    [1830, 2360],
-    [1830, 2450],
-    [1600, 2450],
-    [1600, 2545],
-    [1350, 2545],
-    [1350, 2600],
-    [690, 2600],
-    [690, 2520],
-    [510, 2520],
-    [510, 2960],
-    [965, 2960],
-    [965, 3610],
-    [462, 3610],
-    [462, 4560],
-    [588, 4560],
-    [588, 5120],
-    [463, 5120],
-    [463, 6100],
-    [524, 6100],
-    [524, 6540],
-    [712, 6540],
-    [712, 7308],
-    [862, 7308],
-    [862, 7360],
-    [1055, 7360],
-    [1055, 7496],
-    [1236, 7496],
-    [1236, 7710],
-    [1470, 7710],
-    [1470, 7780],
-    [1735, 7780],
-    [1735, 7850],
-    [2030, 7850],
-    [2100, 7850],
-    [2100, 7790],
-    [2470, 7790],
-    [2470, 7550],
-    [2600, 7550],
-    [2600, 7420],
-    [2750, 7420],
-    [2750, 7260],
-    [3280, 7260],
-    [3280, 6870],
-    [3560, 6870],
-    [3560, 6680],
-    [3690, 6680],
-    [3690, 6410],
-    [3740, 6410],
-    [3740, 5930],
-    [3900, 5930],
-    [3900, 5680],
-    [3965, 5680],
-    [3965, 5340],
-    [4110, 5340],
-    [4110, 5200],
-    [4270, 5200],
-    [4270, 4950],
-    [4540, 4950],
-    [4540, 4790],
-    [4700, 4790],
-    [4700, 4570],
-    [4560, 4570],
-    [4560, 4330],
-    [4320, 4330],
-    [4320, 3870],
-    [4820, 3870],
-    [4820, 4020],
-    [5120, 4020],
-    [5120, 3700],
-    [5240, 3700],
-    [5240, 3180],
-    [5060, 3180],
-    [5060, 3060],
-    [4800, 3060],
-    [4800, 2900],
-    [4660, 2900],
-    [4660, 2650],
-    [4500, 2650],
-    [4500, 2280],
-    [4194, 2280],
-    [4194, 1760],
-    [4580, 1760],
-    [4580, 1950],
-    [4780, 1950],
-    [4780, 2260],
-    [4950, 2260],
-    [4950, 2630],
-    [5130, 2630],
-    [5130, 2760],
-    [5360, 2760],
-    [5360, 2940],
-    [5540, 2940],
-    [5540, 3510],
-    [5670, 3510],
-    [5670, 4150],
-    [5510, 4150],
-    [5510, 4330],
-    [5320, 4330],
-    [5320, 4510],
-    [5090, 4510],
-    [5090, 4970],
-    [4830, 4970],
-    [4830, 5070],
-    [4610, 5070],
-    [4610, 5220],
+    [1094,-80],
+    [2760,-80],
+    [2760,500],
+    [3640,500],
+    [3640,1030],
+    [4160,1030],
+    [4160,1500],
+    [4600,1500],
+    [4600,1920],
+    [4920,1920],
+    [4920,2390],
+    [5350,2390],
+    [5350,2830],
+    [5680,2830],
+    [5680,4330],
+    [5450,4330],
+    [5450,4550],
+    [5040,4550],
+    [5040,5070],
+    [4670,5070],
+    [4670,5220],
     [4400, 5220],
     [4400, 5380],
     [4280, 5380],
@@ -285,26 +171,39 @@ PORTEES = {
     "bambou": 1901,
     "brume": 2328,
     "flanc": 4115,
-    "rouge": 185,
-    "vergers": 185,
+    "rouge": 2030,
+    "vergers": 1292,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
     "mine": 561,
     "relais": 2381,
-    "falun": 540,
+    "falun": 3549,
     "dorsale": 1452,
 }
 
 
+def bandes(contour):
+    # Le bord est orthogonal. Pour une cote z donnée, compter les
+    # verticales strictement à droite en conservant la convention [bas, haut[.
+    niveaux = sorted({z for _, z in contour})
+    tranches = [()]
+    for z in niveaux:
+        tranches.append(tuple(sorted(
+            x for (x, a), (_, b) in zip(contour, contour[1:] + contour[:1])
+            if min(a, b) <= z < max(a, b)
+        )))
+        if len(tranches[-1]) % 2:
+            raise ValueError(f"Contour ouvert en Z = {z}")
+    return niveaux, tranches
+
+
+NIVEAUX, TRANCHES = bandes(CONTOUR)
+
+
 def contient(x, z):
-    return (
-        sum(
-            (b <= z < d or d <= z < b) and x < a for (a, b), (_, d) in zip(CONTOUR, CONTOUR[1:] + CONTOUR[:1])
-        )
-        % 2
-        == 1
-    )
+    bords = TRANCHES[bisect_right(NIVEAUX, z)]
+    return bool(bisect_right(bords, x) % 2)
 
 
 EST = np.array(
@@ -596,6 +495,10 @@ class Quartier:
             r=np.hypot(x[j,i]-u,z[j,i]-v)
             f=rampe((89.-r)/32.)*rampe((d[j,i]-5.8)/6.7)
             h[j,i]+=(y-h[j,i])*f
+        import acces_falun
+        import refuge_002
+        acces_falun.relief(EST, SUD, h, d)
+        refuge_002.relief(EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -875,6 +778,15 @@ class Quartier:
             ["Hangar de séchage",4368,1974,"De l’autre côté du chemin, la couverture de paille abrite des clayettes."],
             ["Deux pistes",4211,1960,"À droite, la piste des vergers repart vers la corniche. À gauche, la piste rouge redescend vers Marome."],
         ])
+        stations.extend([
+            ["Banc de fossiles",2041,228,"Sur le talus sud, observer la grande spirale dans le grès depuis le bord ouest."],
+            ["Sente du refuge",2680,606,"Suivre la sente qui quitte la route vers le sud. La haie marque la dernière montée."],
+            ["Refuge des roches hautes",2699,718,"Depuis le banc, longer la haie et rentrer par le pignon. Le foyer donne sur la pièce ouverte."],
+            ["Toit des clochettes",3130,808,"La piste passe au sud du toit de cuivre. Gravir le socle pour passer sous le bourdon."],
+            ["Corniche des arbres clairs",3460,1180,"Observer les rochers au nord du chemin. Vers le sud-est, la piste descend vers le pigeonnier."],
+            ["Pigeonnier",3781,1625,"La porte donne sur le nord. En sortant, suivre les cinq arbres vers le verger."],
+            ["Carrière des grès rouges",3205,2151,"Le banc de taille s’ouvre au sud. La piste continue jusqu’au filon de Marome."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
@@ -903,9 +815,19 @@ class Quartier:
         import craie_plan
         from taran_carte import reseau
         taran = reseau()
+        import acces_falun
+        import refuge_002
+        approches = acces_falun.chemins()
+        approches["refuge"] = refuge_002.trace()
+        for nom, (u, v) in (("fossiles",(2041.,228.)),("refuge",approches["refuge"][4][:2]),
+                            ("clocher",(3130.,808.)),("corniche",(3442.,1198.)),
+                            ("pigeonnier",(3781.,1625.)),("carriere",(3205.,2151.))):
+            x,z,_ = approches[nom][0]
+            departs[nom] = [x, round(self.mesure(x, z)+.055, 4), z, u-x, v-z]
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
+            falun=approches,
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
             sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),

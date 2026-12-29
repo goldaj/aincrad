@@ -396,7 +396,7 @@ def _campagne(g):
         for t in it:
             x, z, d, s = map(float, t)
             x, z = local(x, z)
-            if not (1004 < z <= 4540 and 1019 <= x < 2775 and contient(x, z)):
+            if not (1005 <= z <= 4540 and 1019 <= x < 2775 and contient(x, z)):
                 continue
             if hypot(x - 2121, z - 2121) < 119:
                 continue
@@ -411,13 +411,23 @@ def taillis_est(g):
     # trouée en plus de celle des axes V1 de la lèvre et du verger.
     import mare_plan
     sente = [p[:2] for p in g.plan["sources"]["voie"]]
+    refuge = [p[:2] for p in g.plan["falun"]["refuge"]]
     with gzip.open(DOSSIER / "foret.csv.gz", "rt", encoding="utf-8") as f:
         it = csv.reader(f)
         next(it)
         for t in it:
             x,z,d,s=map(float,t)
             x,z=local(x,z)
-            if not (x>=2775 and (z<=4540 or x>=4650) and contient(x,z) and taillis(s,x,z)):
+            est = x>=2775 and (z<=4540 or x>=4650)
+            bois = (x>=1240 and z<495) or (x>=1164 and 495<=z<1005)
+            if not ((est or bois) and contient(x,z) and taillis(s,x,z)):
+                continue
+            if (hypot(x-2699,z-718)<22. or hypot(x-3130,z-808)<17. or
+                    hypot(x-3781,z-1625)<12. or hypot(x-3793,z-1638)<14. or
+                    hypot(x-2041,z-228)<16. or hypot(x-3460,z-1180)<46. or
+                    (abs(x-3205)<51. and abs(z-2151)<(32. if z<2150. else 19.))):
+                continue
+            if 2610<x<2780 and 582<z<750 and mare_plan.ecart(x,z,refuge)<5.4:
                 continue
             if (hypot(x-4380,z-1960)<118. or hypot(x-4900,z-2790)<60. or
                     hypot(x-5550,z-3850)<60. or hypot(x-4540,z-4063)<158.):
@@ -435,13 +445,14 @@ def taillis(s, x, z):
 def feuillu(g, x, z, d, s):
     p = g.sol(x, z, -0.11)
     e = min(1.37, max(0.66, d * 0.267))
+    nom = "Bosquet" + str(int(s * 29) % 5)
     g.poser(
-        "Bosquet" + str(int(s * 29) % 5),
+        nom,
         p,
         s * 0.179,
         (e, e * (0.788 + 0.15 * sin(s)), e),
     )
-    g.appuis.fut(p - Y * 0.4, p + Y * 2.7, 0.299 * e, 0.248 * e, "ffffff", n=7)
+    g.plan["motifs"][nom][-1].append(7)
 
 
 def _mine(g):

@@ -25,7 +25,7 @@ var pic_us:=0
 
 func ouvrir(noeud:Node3D,masque:int) -> bool:
 	fichier=FileAccess.open("res://monde/sol_urbus.bin",FileAccess.READ)
-	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU03": return false
+	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU04": return false
 	pas=fichier.get_32()
 	debord=fichier.get_32()
 	var n:=fichier.get_32()
@@ -46,21 +46,32 @@ func ouvrir(noeud:Node3D,masque:int) -> bool:
 	if index.has(FIXE): _charger(FIXE)
 	return true
 
+# Sur une installation privée de son index, les GLB gardent leurs coques
+# propres. Les troncs de série ont deux patrons joints au plan de vallée.
+static func troncs_de_secours(parent:Node3D,masque:int,plan:Dictionary) -> void:
+	if not plan.has("futs"): return
+	var faces:=PackedVector3Array()
+	for nom:String in plan.motifs:
+		if not nom.begins_with("Bosquet"): continue
+		for pose:Array in plan.motifs[nom]:
+			if pose.size()!=8: continue
+			var n:=int(pose[7])
+			var centre:=Vector3(pose[0],pose[1],pose[2])
+			var e:=float(pose[4])
+			var h:=float(pose[5]) if n==6 else 1.
+			for v:Array in plan.futs[str(n)]:
+				faces.append(centre+Vector3(v[0]*e,v[1]*h if v[1]>0. else v[1],v[2]*e))
+			if faces.size()>=90000:
+				_corps(parent,masque,faces)
+				faces.clear()
+	if not faces.is_empty(): _corps(parent,masque,faces)
+
 func _charger(cle:Vector2i) -> void:
 	var t:=Time.get_ticks_usec()
 	var lot:=index[cle]
 	fichier.seek(lot.x)
 	var donnees:=fichier.get_buffer(lot.y).decompress(lot.z,FileAccess.COMPRESSION_DEFLATE)
-	var forme:=ConcavePolygonShape3D.new()
-	forme.backface_collision=true
-	forme.set_faces(donnees.to_vector3_array())
-	var support:=CollisionShape3D.new()
-	support.shape=forme
-	var corps_sol:=StaticBody3D.new()
-	corps_sol.collision_layer=couche
-	corps_sol.collision_mask=0
-	corps_sol.add_child(support)
-	salle.add_child(corps_sol)
+	var corps_sol:=_corps(salle,couche,donnees.to_vector3_array())
 	actifs[cle]=corps_sol
 	corps[corps_sol.get_rid()]=true
 	triangles+=lot.z/36
@@ -68,6 +79,19 @@ func _charger(cle:Vector2i) -> void:
 	var dt:=Time.get_ticks_usec()-t
 	duree_us+=dt
 	pic_us=maxi(pic_us,dt)
+
+static func _corps(parent:Node3D,masque:int,faces:PackedVector3Array) -> StaticBody3D:
+	var forme:=ConcavePolygonShape3D.new()
+	forme.backface_collision=true
+	forme.set_faces(faces)
+	var support:=CollisionShape3D.new()
+	support.shape=forme
+	var solide:=StaticBody3D.new()
+	solide.collision_layer=masque
+	solide.collision_mask=0
+	solide.add_child(support)
+	parent.add_child(solide)
+	return solide
 
 func _autour(a:Vector2,b:Vector2,r:float) -> void:
 	var debut:=Vector2i(((a.min(b)-Vector2.ONE*(debord+r))/pas).floor())
