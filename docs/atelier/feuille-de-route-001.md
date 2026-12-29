@@ -113,6 +113,14 @@ Les dix priorités portent sur la **finition**. Préparer plus tôt les accès s
 
 <a id="finitions-visuelles-en-attente"></a>
 
+### Sous le palais de Fer Noir · priorité importante
+
+- [ ] **Lot différé par le propriétaire le 29 décembre 2026**, jusqu’à la salle blanche incluse. Reprendre [les vues du passage et de la salle](../plateau/passages.md#sous-le-palais-de-fer-noir) lors de la création de ce souterrain du 001. Préserver la distinction entre la cour, la galerie du palais et le donjon. Réserver l’accès, la remontée et le repère à cette future intervention. Pour l’instant, travailler la cour et les volumes en surface.
+
+### Plateformes en hauteur · backlog mineur du 29 décembre 2026
+
+- [ ] Répartir davantage de plateformes flottantes à l’échelle du 001. La retenue demandée autour d’Horunka reste locale. Quatre plateformes pour le disque entier ne suffiraient pas. Alterner les profondeurs, les couronnes et les vides, sans obstruer les perspectives du village. Examiner la silhouette dans les deux sens et au survol. Ajouter dès la reprise d’une [vue emblématique de l’ouest](../visuel/01.md#repères-dambiance) celles qu’exige sa composition. La densification générale vient après les lieux emblématiques. Décompter séparément les formes en l’air et les terres accessibles. Conserver les limites du plateau et la décision sur les huit bras.
+
 ## Dix-huit finitions de la promenade · reprises en 0.3.5
 
 **Registre clos pour ces cadrages le 28 décembre 2026.** Les 17 observations au sol et celle en vol ont d’abord été classées en priorité mineure. Après sa validation PC de la 0.3.4, le propriétaire les a avancées pour les terminer avant les premiers intérieurs. Le tableau conserve l’état initial et la demande de reprise. Les [résultats des 18 lignes](../plateau/revue.md#finitions-après-livraison) et les [contrôles Windows](../plateau/essais.md#version-windows-035) sont consignés séparément. La fidélité des lieux emblématiques fait l’objet du lot distinct ci-dessus.

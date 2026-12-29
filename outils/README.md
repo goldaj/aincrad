@@ -30,6 +30,20 @@ python -B outils/aincrad.py --carte $carte extraire --lieu urbus --cote 250 --so
 
 Le [descripteur 002-v1](../docs/cartes/002-v1/atelier.json) précise les types d’emprises circulaires, la hauteur locale des raccords et le diamètre du fût. Les [pinceaux, motifs, grilles et générateur de galeries](cartographie/) sont indépendants des noms de lieux. Le [guide de fabrication](../docs/cartes/002-v1/fabrication/README.md) indique ce qui reste propre à chaque édition.
 
+## Cadrer un lieu emblématique
+
+Le [contrôle des références](audit/references.py) travaille en lecture seule sur le fonds privé local. Avec Python 3.10 ou plus récent et Git, fixer `$fonds` à sa racine. Remplacer la révision par celle de la dernière lecture complète ou omettre `--depuis` pour le premier passage.
+
+```powershell
+python -B outils/audit/references.py $fonds --etage 001 --depuis 9d893c7
+python -B outils/plateau/cadrage.py approche_cascade --point -848 61.9 1685.78 --point -848 1.63 1694.61
+python -B outils/plateau/cadrage.py approche_cascade --plan .67 .414 61.9
+```
+
+- **Fonds.** Contrôler l’intégrité de tous les secteurs et vérifier les liens directs du secteur demandé dans ses fiches d’étage et de source. Les changements depuis une révision concernent tout le fonds pour retrouver aussi les déplacements de fichier. Un écart produit une erreur. Relire les vues et vérifier les légendes sur place. L’existence d’un lien ne certifie pas l’association à l’étage. Le contrôle n’écrit ni image ni galerie.
+- **Caméra.** Le [calcul](plateau/cadrage.py) lit une ligne des [positions absolues](plateau/cotes.json) ou d’une série donnée par `--serie`. Les six valeurs en mètres décrivent l’œil puis sa cible. Conserver le Y absolu pour le banc Godot avec `--altitudes=absolues`. Caler le champ vertical avec `--fov` et le rapport largeur sur hauteur avec `--format`. Valeurs initiales de 68° et 16/9. Une cible verticale ou un plan parallèle au rayon est indéterminé.
+- **Lecture.** Avec `--point`, le coin haut gauche vaut (0, 0), le bas droit (1, 1). Des valeurs hors cadre restent utiles. La projection ne tient pas compte des obstacles. Avec `--plan`, les deux premières coordonnées repèrent une position dans l’image, la dernière fixe l’altitude choisie. Plusieurs plans peuvent expliquer la même silhouette. Comparer les cotes au sol et depuis le contrechamp. Renseigner la fiche du lieu et le [contrôle de reconnaissance](../docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
+
 ## Retoucher un secteur
 
 `tuiles` affiche une commande sans l’exécuter. L’exemple renvoie `52 d808 d809 d848 d849`. Les numéros commençant par d désignent les tuiles fines existantes. La marge en mètres doit couvrir les ombres, couronnes et effets de bord du dessin. Pour un déplacement, inclure l’ancien emplacement et le nouveau. Les retouches qui changent tout le paysage demandent une reconstruction complète. Suivre la [notice de fabrication](../docs/cartes/001-v2/fabrication/README.md) pour les sources éditables, les autres tirages et les tests.

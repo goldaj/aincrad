@@ -13,6 +13,13 @@ Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/R
 - Vérifier [la répartition et la révision](../../../PROJECT_TOOLKIT.md#scènes-3d). Consulter `skills/scene-3d-qa/SKILL.md` dans la copie d’Agent Toolkit pour les GLB, placements et mesures. Lier cette version avant de lancer Blender, la validation des ressources, le banc ou l’emballage.
 - Pour chaque [nouvelle zone](../../../docs/atelier/README.md#dune-zone-à-la-suivante), commencer par ses repères, ses seuils, quelques vues et le raccord avec la zone voisine. Garder les modèles et les décisions propres au lieu séparés des composants du plateau. Factoriser ce qui est partagé par deux utilisations réelles. Un besoin commun à d’autres projets va dans Agent Toolkit avec exemple indépendant et preuve de parité.
 
+## Décor emblématique
+
+- Lire la [fiche et les contrôles du lieu](../../../docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques). L’image de l’animé fait référence pour le design, même face à un texte japonais différent. Conserver les deux lectures. La géographie et l’appartenance au bon monde se décident séparément. Une image manquante permet une interprétation signalée.
+- [Contrôler le fonds, puis cadrer](../../../outils/README.md#cadrer-un-lieu-emblématique). Lors d’une reprise exhaustive, parcourir toutes les images y compris les non attribuées, puis vérifier les ajouts ou remplacements. Garder les images privées dans leur seul dépôt. Placer les liens au point précis où la fiche décrit chaque vue.
+- Enregistrer la position des yeux et la cible du regard avant de modifier le décor. Revenir au même réglage, puis marcher quelques pas de côté et regarder en sens inverse. Distinguer une ressemblance obtenue en vol de celle qui se retrouve sur le chemin. Soigner le premier plan, les ajours, la lumière et l’arrière-plan au-delà de l’axe principal.
+- Réutiliser les [profils de construction](../../../outils/plateau/profils.py) et les [bandes végétales](../../../outils/plateau/bosquets.py) lorsque le lieu s’y prête. Conserver les proportions, les seuils et les palettes dans son générateur. Vérifier les jonctions au changement de détail et le repère sur la carte ou transmettre sa clé à la personne chargée de l’intégration.
+
 ## Fabriquer
 
 - Partir du [profil d’implantation](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json). Dans Godot, une unité vaut un mètre, X pointe vers l’est, Y vers le haut et Z vers le sud. Les cotes des portes, les positions de référence et les hauteurs de plantation doivent s’accorder avec la diagonale du terrain physique.

@@ -553,6 +553,34 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur** — Demande de poursuivre l’amélioration de la qualité aux endroits qui en ont encore besoin.
 - **Assistant** — Reprend les galeries de la tour, rectifie les socles et les contacts de neuf colonnes au niveau 20, puis travaille la sortie du colimaçon, les quatre volées extérieures, la végétation et les rues d’Urbus. Conserve les parcours et les deux plateaux séparés. Revoit sa première comparaison de cadence en reprenant les deux exécutables Windows dans le même profil. La [revue de direction 0.6.1](../plateau/essais.md#version-windows-061) couvre l’aller-retour, les raccords, les rendus et l’installation. La validation personnelle du joueur reste distincte.
 
+### Décors emblématiques du premier plateau · 29 décembre 2026
+
+**Utilisateur.** Reprendre les lieux reconnaissables du 001 d’après les images disponibles et soigner particulièrement leur finition. Interpréter le hors-champ, appliquer GOLD-R&D et réutiliser les méthodes aux étages suivants. Réserver une branche, une copie de travail et un export distincts aux décors du 001. Urbus, la carte du jeu, les essais communs et la livraison 0.6.2 sont traités à part. Coordonner toute évolution du moteur partagé ou de la publication.
+
+**Assistant.** Départ sur `0f3b26a` dans la branche `decors/001-lieux-emblematiques`. Premier examen des plans AJ01, AJ02, AJ11 et AJ12 classés au 001. Les éléments extrapolés restent identifiables dans les fiches du lieu.
+
+**Utilisateur.** Garder le jeu en tâche de fond pendant les vidéos.
+
+**Assistant.** Import et fabrication sans interface. Réserver les prises de vue à un rendu isolé, sans son ni prise de focus. Décaler tout chronométrage partagé. L’échange local conserve les messages accessibles. L’heure de rédaction de chaque message et les échanges des autres copies de travail ne sont pas établis ici.
+
+**Utilisateur.** Quatre images précisent le niveau demandé pour le sous-bois, la prairie occidentale et la cascade des plateformes au soir. La limite autour d’Horunka ne vaut pas pour tout l’étage. Prévoir davantage de silhouettes en hauteur, en priorité mineure, et en ajouter dès maintenant là où le décor emblématique le demande.
+
+**Assistant.** Inscription de la [répartition générale](../atelier/feuille-de-route-001.md#plateformes-en-hauteur--backlog-mineur-du-29-décembre-2026) et priorité aux vues fournies.
+
+**Utilisateur.** Pour le design, les images de l’animé priment sur toute autre source, même une description contraire dans le texte original.
+
+**Assistant.** La [règle visuelle](../../AGENTS.md) remplace l’ancienne restriction aux détails compatibles. La géographie suit toujours le classement des sources du premier SAO. Les deux versions restent lisibles en cas d’écart.
+
+**Utilisateur.** Parcourir toutes les références disponibles pour identifier les lieux emblématiques, au-delà des quatre exemples fournis. En cas de doute, poser la question sans bloquer les autres travaux.
+
+**Assistant.** Examen étendu au château, aux images des autres étages, aux planches de roman et aux plans encore sans attribution. Rattacher un motif au 001 exige toujours de vérifier son contexte.
+
+**Assistant.** À l’arrivée de deux vues supplémentaires du 001, demander si la nouvelle descente sous le palais fait partie de la passe.
+
+**Utilisateur.** Garder ce nouveau souterrain en priorité importante pour plus tard.
+
+**Assistant.** Inscription du [lot différé](../atelier/feuille-de-route-001.md#sous-le-palais-de-fer-noir--priorité-importante) et des [indices visuels à reprendre](../plateau/passages.md#sous-le-palais-de-fer-noir). La salle blanche et le bloc veiné restent avec le souterrain. La cour du palais reste au programme.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
