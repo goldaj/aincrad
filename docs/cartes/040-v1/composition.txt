@@ -1,0 +1,62 @@
+titre|Les deux prisons de Jaileum
+accroche|À l’intérieur des quatre murailles de Jaileum, les anciennes cellules abritent des échoppes. Au-delà du café de la porte ouest, les vues se ferment. À travers le dédale des escarpements, la dernière grille donne sur une cour à ciel ouvert.
+choix|La ville habitée et la prison en ruine sont deux ensembles distincts. Je place la seconde à l’ouest de la première, au bout d’une course brève entre des ressauts de roche. Les huit minutes du récit incluent des arrêts. La tour et sa piste restent une proposition indépendante.
+reserve|Maintenir les murs de pierre de 20 m ou plus et l’angle nord-ouest de la place carrée. La seconde cour est large de 20 m et profonde de 30 m. Son toit est ouvert, ses murs dépassent 10 m. Préserver la herse et les ouvertures latérales. La galerie de 6 m est au niveau intérieur 23 de la tour, distinct du numéro du plateau.
+sol basalte 25 36 4 fer
+p seuil 2850 -660 seuil 11 1 11/16 -|Escalier des courtines|La descente de Nolfret rejoint un étroit passage à travers les premières barres rocheuses.
+p jaileum 1100 -310 carre 400 1 44/75 1,2,C224|Jaileum|Les anciennes cellules occupent les quatre côtés de la couronne urbaine. Le tracé retient des murs hauts de 22 m et un pavage de pierre grise pour la place du portail.
+p angle 1066 -344 borne 3 3 71/51 1|Angle nord-ouest|Le coin de la place se trouve au croisement d’une voie de ronde et d’un petit passage vers les grilles.
+p porte 700 -310 porte 20 1 77/63 2,3|Porte occidentale|Le seuil à barreaux quitte le quartier des commerces. Le premier tournant cache bientôt le haut de la prison ruinée.
+p cafe 773 -338 boutique 12 2 72/63 2|Le café de la porte|Les tables en terrasse prolongent une ancienne cellule. Les fenêtres gardent leurs barreaux malgré les nouveaux auvents.
+p cellules 940 -437 boutique 17 2 56/61 2|Allée des cellules|Une rangée de cellules reconverties sert de rue commerçante. Les murs de pierre sombre conservent leurs petites ouvertures.
+p dedale 63 -164 gorge 48 1 65/61 3|Le dédale des escarpements|Une série de crochets oblige à perdre de vue les murailles. Ni la vitesse de course ni le temps d’arrêt ne sont mesurés.
+p ruines -710 -506 prison 169 1 58/69 3,4|La seconde prison|L’ancienne enceinte est rompue sur un angle. Son intérieur reste sans couverture au centre et des passages noirs s’ouvrent dans les parois.
+p grille -695 -506 porte 6 3 61/68 4|La grille levante|Le passage d’approche s’élargit avant la grille. Le mécanisme glisse au-dessus du seuil oriental de la cour.
+p cour -710 -506 cour-prison 15 2 66/78 4,C225,C226,C227|Cour à ciel ouvert|À partir de la grille, 30 m jusqu’au mur du fond et 20 m de largeur. La carte place deux percées de chaque côté comme hypothèse.
+p roche 1730 1110 mine 128 2 8/14 -|Les carrières noires|Des bassins à sec témoignent d’anciens travaux. Un chemin de service rejoint le glacis sud.
+p relais 450 2270 tentes 48 2 7/12 -|Bivouac des fissures|Les pans de tente se tendent près des dernières armatures de fer. Les épaulements abritent l’aire de repos.
+p grotte -1550 1790 grotte 55 2 7/12 -|Souterrain du vent|Une ouverture basse interrompt le pied de la falaise. La sortie se devine à la lumière du bord.
+p seuil-bas -2310 1480 grotte 43 2 7/12 -|Sous la barre de cendre|Le jour gris revient au pied d’une suite de grands degrés de pierre volcanique.
+p reserve -2140 -1620 puits 37 2 6/11 -|Puits des herbes sèches|Des madriers retiennent les pierres d’un large puits à sec. De rares herbes s’y enracinent.
+p bourg 50 -2160 bastide 153 2 7/13 -|Cour des ferronniers|Quatre ateliers regardent une ruelle partiellement couverte. La grande halle s’ouvre sur le chemin du bord.
+p guet 1880 -2020 bastion 91 2 7/12 -|Le poste des brèches|Une série de parapets suit les éboulis du glacis. Le sud de la terrasse donne sur Jaileum.
+p tour -2860 610 tour 62 1 28/53 5,6,C228|Tour du quarantième|La piste rejoint le fût par une dernière chicane. Le récit atteste une galerie au vingt-troisième niveau et la salle terminale. Le nombre de niveaux demeure ouvert.
+t 1 2|Le grand contournement
+r dalles 7 seuil 2320,-510 1980,-120 1670,-310 1500,-310 jaileum|Les quatre murs
+r chemin 6 jaileum 1100,92 1240,467 690,970 488,1550 relais -721,1930 grotte -1890,2110 -2650,1470 -2520,1000 tour|Vers la tour par les failles
+r rue 7 jaileum 882,-310 775,-310 porte|La rue de la porte ouest
+r sentier 4 porte 493,-310 377,-28 252,-52 237,-311 140,-354 dedale -170,-156 -186,-415 -368,-486 -422,-387 -540,-506 grille cour|La course de la prison
+r dalles 5 1240,467 1840,624 roche 1350,1750 relais|Au fond des carrières
+r souterrain 5 grotte -1710,1680 -1950,1660 seuil-bas|Le passage sous la barre
+r sentier 3 seuil-bas -2520,1000|Le raccourci de cendre
+r chemin 5 1980,-120 2240,-1230 guet 1110,-2510 bourg -1240,-2300 reserve -2760,-758 -2520,1000|Le chemin des ferronniers
+r rue 3 882,-310 882,-437 cellules@919,-437|Les boutiques derrière les grilles
+m table 802 81 jaileum
+m crete 337 188 2080,-1380 2630,-1040 3140,400
+m crete 95 120 577,-130 512,33 390,220 200,130
+m crete 99 129 433,-576 347,-393 330,-210
+m crete 113 137 272,-562 102,-541 -92,-430 -88,-315
+m crete 109 118 201,-130 45,74 -330,8 -312,-283
+m crete 412 189 -1490,-1170 -891,-1060 208,-1350 1390,-1070
+m table 557 108 -1140,730 -560,740 -77,860
+m crete 493 242 -640,3110 -1480,2620 -2210,1720 -1900,310 -1760,-710
+m table 484 162 -2070,-2210 -760,-2900 1100,-2750
+m crete 495 141 1560,1630 2020,1440 2370,369
+m cratere 366 88 roche
+z cendre -1620 840 1670 1260 -37
+z aride 1860 -630 1300 1160 28
+z roc -620 -1640 1740 1100 -41
+z canyon 780 2240 1750 785 -25
+z basalte -175 -333 1280 841 0
+f dalle 1 1066,-344 1134,-344 1134,-276 1066,-276
+f dalle 1 704,-351 793,-351 793,-274 704,-274
+f gradin 4 -2090,1370 -1970,1410 -1900,1540
+f gradin 4 -2140,1410 -2000,1450 -1930,1570
+h jaileum 31 547 154
+h ruines 24 164 93
+h tour 16 75 172
+
+v jaileum|Les quatre murs de Jaileum|Depuis les hauteurs, le contour de l’ancienne prison est encore net. Des maisons et des rues occupent maintenant toute la cour.
+v cafe|Un café devant les grilles|Les fenêtres ont gardé leurs barreaux. Sous les auvents du café, les tables gagnent la place de la porte ouest.
+v cour|Le carré de ciel|De l’autre côté du dédale, la grille se lève sur une cour à ciel ouvert. Les premières ombres remplissent les passages latéraux.
+v tour|Au-delà des escarpements|J’ai fait zigzaguer la piste le long des parois. Tout au fond, le pied de la tour disparaît dans un creux de la lande.

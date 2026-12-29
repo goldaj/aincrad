@@ -1,0 +1,64 @@
+titre|La forêt ensoleillée
+accroche|À l’ombre des maisons, la ruelle se replie sur une enseigne. Un peu plus loin, le chemin de terre ocre s’élargit dans la lumière entre les troncs pâles. La rivière accompagne la lisière vers le sud.
+choix|La scène de forêt numérotée et la vue de l’auberge sur le débit de boissons donnent deux lieux à préserver. J’interprète le reste du disque comme une alternance de futaies et de clairières traversées par une rivière. Les terrasses enherbées sont un rapprochement incertain. Le manoir du récit dérivé reste dans la documentation.
+reserve|Dégager la vue depuis la fenêtre haute jusqu’à la petite porte juste en face. Préserver le détour depuis la rue, la terre ocre, la distance entre les grands arbres et la brume lumineuse de la clairière. Éviter de donner aux murs en gradins une fonction de temple. Contrôler les ouvertures du couvert depuis le pont.
+sol foret 18 43 63 chaume
+p seuil -1780 -3490 seuil 11 1 16/20 -|Escalier de la futaie|Dans l’axe de la tour du dix-neuvième, le seuil suit la pente vers les premiers toits.
+p ville -1570 -1680 quartier 344 1 34/43 1|Quartier principal|Une grande rue de marché dessert le haut de la ville. Les commerces s’insèrent dans des îlots assez serrés pour masquer la courbe de la ruelle.
+p ruelle -1460 -1595 borne 1 2 42/64 1|La ruelle en coude|Les façades rapprochées laissent un peu plus de deux mètres au point le plus étroit du passage.
+p auberge -1448 -1604 auberge 7 3 62/53 1|Fenêtre de l’auberge|Au-dessus du linteau, la fenêtre de la chambre ouvre directement sur l’autre côté du passage.
+p taverne -1448 -1590 boutique 6 3 62/60 1|Le débit de boissons|La porte et la petite enseigne restent visibles depuis l’auberge. La largeur et les matériaux sont choisis pour le dessin.
+p foret 675 -481 clairiere 78 1 34/83 2|Forêt ensoleillée|Les grands troncs pâles montent au-dessus d’une poche de terre ocre. Les plus lointains se perdent dans la lumière. Une frange de fougères et de hautes herbes encadre le passage.
+p terrasses 1450 392 ruine 68 2 18/45 4|Replats enherbés|Le chemin se resserre entre trois restes de soutènement. L’association de cette halte avec la forêt du vingtième demeure hypothétique.
+p champs -2220 1850 hameau 154 2 14/26 3|Le hameau des charrues|J’ai dessiné ce petit village agricole d’après une éventualité évoquée dans le roman. La réplique ne localise aucun village précis.
+p pont 80 -1000 pont 36 1 8/14 -|Pont des menthes|Deux arches de pierre claire se rejoignent sur une pile couverte de mousse. La rivière apparaît dans l’axe d’une trouée.
+p coupe -260 -2620 tentes 45 2 7/12 -|Les coupes du nord|Les cadres des scies en bois s’abritent derrière des toiles près de l’orée.
+p vallee 2380 -2450 hameau 136 2 6/11 -|Les Perches|De hauts poteaux soutiennent des auvents entre deux maisons. Des sentiers rayonnent jusqu’au bord de la forêt.
+p perches 3420 -1130 tronc 31 2 7/12 -|L’observatoire vert|Une petite plateforme au creux des branches donne sur les arbres presque blancs de la clairière.
+p sources 645 -3380 source 51 2 7/11 -|Source des pommes d’or|La source coule derrière deux rangées de pommiers et rejoint un ancien chenal dans l’ombre.
+p roche -3370 -1260 grotte 61 2 6/12 -|La roche creuse|Une cavité sombre à mi-pente recueille les eaux qui passent sous la forêt.
+p souches -2960 400 ruine 74 2 6/13 -|Carré des souches|Des pierres noyées de mousse tracent le dernier carré d’une maison de pierre dans l’herbe.
+p lac -1100 2610 eau 395 2 7/12 -|Lac de la clairière basse|Un plan d’eau irrégulier borde la rive des prairies. Le chemin des champs rejoint son extrémité occidentale.
+p moulin -505 970 moulin 17 2 7/12 -|Le moulin des herbes|Une longue pente tondue dégage le vent derrière le moulin. Le chemin passe sous les ailes.
+p jardin 2070 1405 jardin 115 2 7/12 -|Jardin des semis|Un parc étagé rassemble les jeunes arbres. Des treilles séparent les rangées et abritent les allées.
+p tour 1920 3430 tour 53 1 11/14 -|Tour du bois clair|La dernière partie de la marche suit le rebord entre les arbres et la paroi d’un fût de pierre blanche.
+r chemin 7 seuil -1650,-2870 -1980,-2440 -1570,-2080 ville -1200,-1680 -580,-1180 pont 389,-920 foret 1040,-118 terrasses 1780,950 jardin 1750,2150 2140,2890 tour|De l’ombre à la lumière
+r rue 2.6 ville -1504,-1680 -1490,-1640 -1475,-1632 ruelle -1448,-1597 -1420,-1599 -1400,-1580 -1355,-1607 -1320,-1680|Le détour de l’enseigne
+r sentier 4 -1570,-2080 -880,-2100 coupe 116,-3150 577,-3360|La taille des pommiers
+r chemin 5 foret 1360,-1170 1200,-2060 vallee 3090,-1750 perches@3459,-1130 3180,-140 2740,516 jardin|Par les cimes de l’est
+r sentier 4 -1980,-2440 -2760,-2120 roche -3440,-444 souches -2700,1080 champs|La boucle des arbres creux
+r dalles 5 ville -1860,-910 -1410,-170 -1580,1210 champs|La route des charrues
+r sentier 4 -1580,1210 -1020,735 moulin@-505,944 499,1200 1190,1660 1750,2150|La traverse des herbes
+r sentier 4 champs -1960,2700 -1710,3160 -512,3520 675,3150 1750,2150|Sous les branches du lac
+e 36 sources 460,-2780 776,-1960 449,-1510 pont 100,-225 -236,570 -210,1280 -840,2470
+l lac -1050 2570 647 504 14
+m crete 725 102 -2990,-2380 -3650,-1210 -3330,356
+m table 883 86 vallee 3310,-1240
+m colline 593 52 terrasses 2140,720
+m colline 702 96 -760,3360 10,2910 910,3500
+m table 565 110 tour
+z pres -1700 -1800 818 840 22
+z fleurs -620 -2830 1450 722 -15
+z brume 1640 -1100 1510 999 -38
+z verger -2540 1320 1310 1020 -25
+z pres -1730 1710 1530 1040 12
+z jonc -1180 2910 1140 489 44
+z jardin 2070 1400 720 648 -22
+z pins 3000 1820 860 1740 -32
+f gradin 4 1360,337 1420,314 1500,308
+f gradin 3 1330,369 1400,344 1510,338
+f gradin 3 1330,402 1390,380 1500,377
+f champ 2 -2480,1950 -2640,1940 -2690,2210 -2480,2250
+f champ 2 -2600,1650 -2470,1560 -2350,1720 -2510,1790
+h foret 9 81 110
+h perches 58 45 143
+h ville 13 336 145
+h tour 19 65 170
+
+v ruelle|La rue qui tourne|Au prochain coude, les maisons se serrent. Cherchez une enseigne assez discrète pour passer devant sans la voir.
+v auberge|De la chambre à l’enseigne|Quand les lampes s’allument, il suffit d’ouvrir la fenêtre pour savoir quelle porte pousser en bas.
+v pont|La courbe du pont|J’ai glissé une arche de pierre entre les racines. Regardez-la depuis l’eau pour voir son reflet se refermer en cercle.
+v foret|Des taches de soleil|Le chemin se perd dans une lumière blanche. Au pied des troncs, on distingue encore chaque fougère à son ombre.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j foret AJ03-0221000

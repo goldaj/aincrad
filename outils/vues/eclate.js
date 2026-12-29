@@ -7,6 +7,7 @@
     n = niveaux.length,
     [cx, cy] = niveaux[0].fit,
     R = A.diametre / 2,
+    pans = niveaux[0].facettes || 0,
     U = R / 150,
     TAU = 2 * Math.PI;
   const { sin, cos, hypot, min, max, round, abs, PI } = Math;
@@ -21,6 +22,16 @@
       ),
     chemin = (points) => points.map(([x, y], j) => (j ? "L" : "M") + x + " " + y).join(""),
     hauteur = (q) => (q.h > 0 ? "+" : "") + metre(q.h);
+  function sommets(x, y, rayon, rotation = 0, echelleY = 1) {
+    return Array.from({ length: pans }, (_, i) => {
+      const t = TAU * i / pans + rotation;
+      return [x + rayon * sin(t), y - rayon * cos(t) * echelleY];
+    });
+  }
+  function etoile(x, y, rayon) {
+    const coins = sommets(x, y, rayon);
+    return chemin([0, 2, 4, 1, 3].map(i => coins[i])) + "Z";
+  }
   let index = 0,
     route = true,
     zoom = 1,
@@ -33,12 +44,18 @@
   const label = (q) => "Niveau " + indice(q.level);
   $("titre").textContent = A.titre;
   $("edition").textContent = "ATELIER  /  PLATEAU " + indice(A.etage);
+  if (pans) $("diametre").previousElementSibling.textContent = "Ø autour";
   $("diametre").textContent = "≈ " + metre(A.diametre);
   $("hauteur").textContent = "≈ " + metre(A.hauteur);
   $("nombre").textContent = n;
   $("interieur").textContent = "Plateau " + indice(A.etage) + "  /  Plan intérieur";
   function lien(q) {
     if (dansAtlas) return;
+    if (q.renvois && /\/cartes\/\d{3}-v\d+\/tour\.html$/i.test(location.pathname)) {
+      $("carte").textContent = "Plan dans l’atlas ↗";
+      $("carte").href = "../index.html#" + String(A.etage).padStart(3, "0") + "/interieur:" + q.key;
+      return;
+    }
     const local = /\/docs\/atelier\/[^/]+\/[^/]+\.html$/i.test(location.pathname);
     $("carte").textContent = local ? "Plan dans l’atlas ↗" : "Registre des plans ↗";
     $("carte").href = local
@@ -59,6 +76,7 @@
       `<small>${esc(A.titre)} · ${label(q)}</small><h2 id="titreDossier">Sources et choix</h2>
   <h3>Appuis dans les œuvres</h3><p>${esc(q.appui)}</p><h3>Dessin du projet</h3><p>${esc(q.dessin)}</p>
   <p>Les hauteurs sont comptées depuis le premier sol de la tour. Seule la vue assemblée conserve les proportions verticales. La rotation de l’éclaté ne change pas le nord du plan.</p>
+  ${pans ? '<p>Le diamètre indiqué est celui du cercle passant par les sommets du pentagone. La diagonale du sol est plus courte. Le niveau de la salle est donné, la hauteur du fût est une hypothèse du texte.</p>' : ''}
   <h3>Dimensions retenues</h3>${cotes}<h3>Passages et plans</h3>${textes}
   <p><a target="_blank" rel="noopener" href="${esc(A.registre)}">Registre des données de l’édition ${esc(A.edition)} ↗</a></p>`;
     $("dossier").showModal();
@@ -98,6 +116,34 @@
           ornement += `<circle cx="${x + d * w * 0.32}" cy="${y + (j - 3.5) * h * 0.104}" r="${1.35 * U}" fill="#58757a"/>`;
       ornement += `<path d="M${x - w / 2} ${y + h / 2}h${w}" stroke="#aa6327" stroke-width="${1.65 * U}"/>`;
     }
+    for (const [x, y, w, h, genre] of q.pieces) {
+      if (genre === "granit") {
+        for (let j = 0; j < 5; j++)
+          for (const s of [-1, 1])
+            ornement += `<circle cx="${x + w * .38 * s}" cy="${y + (j-2) * h * .18}" r="1.15" fill="#85d4e5" stroke="#154665" stroke-width=".6"/>`;
+        ornement += `<path d="M${x-w/2} ${y+h/2}h${w/2-4}m8 0h${w/2-4}" stroke="#476077" stroke-width="1.3"/>`;
+      } else if (genre === "cache") {
+        ornement += `<g transform="translate(${x} ${y})"><circle r="3" fill="#c9bbdc" stroke="#624582"/><path d="M-1.6 0 0-1.6 1.6 0 0 1.6Z" fill="#624582"/></g>`;
+      }
+    }
+    const cadre = pans
+      ? `<path d="${chemin(sommets(0, 0, 150))}Z" fill="#dbe4dc" stroke="#1b414c" stroke-width="1.5"/>`
+      : '<circle r="150" fill="#dbe4dc"/><circle r="151" fill="none" stroke="#1b414c" stroke-width="1.5"/>';
+    const masque = pans ? 'M0 -150V121M-120 0H120' : 'M-148 0H148M0 -148V148';
+    if (q.chambre === "etoile") {
+      const t = sommets(cx, cy, 25 / sin(2 * PI / 5));
+      ornement = `<path d="${chemin(t)}Z" fill="#bfdae3" stroke="#384c5d" stroke-width=".34"/>
+        <path d="${etoile(cx, cy, R*.78)}${etoile(cx, cy, R*.6084)}" fill="none" stroke="#4b8098" stroke-width=".21"/>` + ornement;
+      for (const [x, y, w, h, genre] of q.pieces) {
+        if (["down", "spirale"].includes(genre)) {
+          ornement += chambre([x, y, w, h, genre], true) + chambre([x, y, w, h, genre], false);
+          for (let i=0; i<20; i++){
+            const t=TAU*i/20;
+            ornement += `<path d="M${x+.4*cos(t)} ${y+.4*sin(t)}L${x+w*.48*cos(t)} ${y+w*.48*sin(t)}" fill="none" stroke="#577580" stroke-width=".11"/>`;
+          }
+        }
+      }
+    }
     const cheminement = route
       ? `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${principal}" stroke="#fff1cd" stroke-width="${4.3 * U}"/><path d="${principal}" stroke="#bc5620" stroke-width="${2.1 * U}"/></g>`
       : "";
@@ -105,8 +151,8 @@
       { length: 60 },
       (_, i) => `<path transform="rotate(${i * 6})" d="M0 -154v${i % 5 === 0 ? -4 : -1.6}"/>`,
     ).join("");
-    return `<circle r="150" fill="#dbe4dc"/><g stroke="#7ea197" stroke-width=".28" opacity=".8"><path d="M-148 0H148M0 -148V148"/><circle r="100" fill="none" stroke-dasharray="2 2"/><circle r="50" fill="none" stroke-dasharray="2 2"/></g>
- <circle r="151" fill="none" stroke="#1b414c" stroke-width="1.5"/><g stroke="#557573" stroke-width=".7">${trait}</g>
+    return `${cadre}<g stroke="#7ea197" stroke-width=".28" opacity=".8"><path d="${masque}"/><circle r="100" fill="none" stroke-dasharray="2 2"/><circle r="50" fill="none" stroke-dasharray="2 2"/></g>
+ <g stroke="#557573" stroke-width=".7">${trait}</g>
  <g transform="scale(${1 / U}) translate(${-cx} ${-cy})">
  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
  ${corridors("#39515a", U * 1.85)}${q.pieces.map((v) => chambre(v, true)).join("")}
@@ -161,7 +207,7 @@
   <path d="M24 437H402" stroke="#9eb2ad" stroke-width=".7"/>
   <text x="24" y="456" font-size="10" fill="#086863">○ Entrée · ${esc(q.stations[0].name)} </text>
   <text x="224" y="456" font-size="10" fill="#aa441c">◆ Sortie · ${esc(q.stations.at(-1).name)}</text>
-  <text x="24" y="477" font-size="9">■ Repos · Emprise et parcours du projet · Diamètre ≈ ${metre(A.diametre)}</text>
+  <text x="24" y="477" font-size="9">■ Repos · Emprise et parcours du projet · Ø ${pans ? 'circonscrit ' : ''}≈ ${metre(A.diametre)}</text>
   <text x="24" y="497" font-size="9">Appuis · ${q.dims.join(" · ")} · ${q.sources.map((x) => "L" + String(x).padStart(3, "0")).join(" · ")}</text>
   <text x="24" y="517" font-size="8.5">Dessin interprété. Hauteurs depuis la base de la tour. Le nord est en haut.</text></g></svg>`;
     const lien = document.createElement("a");
@@ -239,11 +285,16 @@
         c.fill();
       } else c.fillRect(x - w / 2, y - h / 2, w, h);
     }
+    if (q.chambre === "etoile") {
+      c.lineWidth = .30;
+      c.strokeStyle = "#b8e3f2";
+      c.stroke(new Path2D(etoile(cx, cy, R*.78) + etoile(cx, cy, R*.6084)));
+    }
     if (selection && route) {
-      c.lineWidth = q.width * 1.6;
+      c.lineWidth = pans ? min(q.width * 1.6, 9.5 * U) : q.width * 1.6;
       c.strokeStyle = "#392d21";
       c.stroke(new Path2D(chemin(q.spine)));
-      c.lineWidth = q.width * 0.89;
+      c.lineWidth = pans ? min(q.width * 0.89, 5.3 * U) : q.width * .89;
       c.strokeStyle = "#ffd78d";
       c.stroke(new Path2D(chemin(q.spine)));
     }
@@ -285,6 +336,13 @@
     g.lineWidth = l;
     g.stroke();
   }
+  function contour(x, y, r) {
+    g.beginPath();
+    if (pans) {
+      sommets(x, y, r, angle * PI/180, pente).forEach(([u,v], i) => i ? g.lineTo(u,v) : g.moveTo(u,v));
+      g.closePath();
+    } else g.ellipse(x, y, r, r*pente, 0, 0, TAU);
+  }
   function disque(info, selection = false) {
     const { x, y, r, d, i } = info,
       ry = r * pente,
@@ -295,30 +353,40 @@
       : ["#0c242f", "#315c68", "#367380", "#1b4456", "#0e2431"];
     colors.forEach((v, j) => gradient.addColorStop(j / (colors.length - 1), v));
     // Face apparente de la tranche, puis gravure des couloirs sur la dalle supérieure.
-    g.beginPath();
-    g.ellipse(x, y, r, ry, 0, 0, PI);
-    g.lineTo(x - r, y + d);
-    g.ellipse(x, y + d, r, ry, 0, PI, 0, true);
-    g.closePath();
     g.fillStyle = gradient;
-    g.fill();
     g.strokeStyle = selection ? "#f5d399" : "#638e96";
     g.lineWidth = 0.7;
-    g.stroke();
+    if (pans) {
+      const pts = sommets(x, y, r, angle * PI/180, pente);
+      for (let i=0; i<pans; i++) {
+        const [u,v] = pts[i], [a,b] = pts[(i+1)%pans];
+        if (u<=a) continue;
+        g.beginPath();
+        g.moveTo(u,v); g.lineTo(a,b); g.lineTo(a,b+d); g.lineTo(u,v+d);
+        g.closePath(); g.fill(); g.stroke();
+      }
+    } else {
+      g.beginPath();
+      g.ellipse(x, y, r, ry, 0, 0, PI);
+      g.lineTo(x - r, y + d);
+      g.ellipse(x, y + d, r, ry, 0, PI, 0, true);
+      g.closePath();
+      g.fill();
+      g.stroke();
+    }
     g.save();
-    g.beginPath();
-    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    contour(x, y, r);
     g.clip();
     g.translate(x, y);
     g.scale(1, pente);
     g.rotate((angle * PI) / 180);
     g.drawImage(gravure(q, selection), -r, -r, r * 2, r * 2);
     g.restore();
-    g.beginPath();
-    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    contour(x, y, r);
     g.strokeStyle = selection ? "#ffdb8d" : "#83bdbe";
     g.lineWidth = selection ? 2 : 1.05;
     g.stroke();
+    if (pans) return;
     g.beginPath();
     g.ellipse(x, y + d * 0.63, r, ry, 0, 0.03, PI - 0.03);
     g.lineWidth = 0.7;
@@ -379,17 +447,20 @@
     const e = separation / 100,
       ed = 1 - (1 - e) ** 2.4,
       petit = w < 480;
-    const rayonMax = min(w * 0.38, h * 0.61),
-      rayonMin = min(w * (petit ? 0.177 : 0.188), h * 0.27),
+    // Une tour haute et étroite doit rester cadrée même en position assemblée.
+    const margeTitre = pans ? (petit ? 55 : 66) * (1-ed) : 0;
+    const rayonHauteur = (h - 48 - margeTitre) / (A.hauteur / R * cosVue + 2 * pente);
+    const rayonMax = min(w * 0.38, h * 0.61, rayonHauteur),
+      rayonMin = min(w * (petit ? 0.177 : 0.188), h * 0.27, rayonHauteur * .78),
       r = rayonMax * (1 - ed) + rayonMin * ed,
       x = w * (0.535 - ed * (petit ? 0.131 : 0.146)),
       ry = r * pente,
       s = (r / R) * cosVue,
       hauteurPhysique = A.hauteur * s;
-    const amplitude = max(0, h - 2 * ry - 48 - hauteurPhysique),
+    const amplitude = max(0, h - margeTitre - 2 * ry - 48 - hauteurPhysique),
       supplement = (amplitude * e) / max(1, n - 1),
       total = hauteurPhysique + (n - 1) * supplement,
-      base = h / 2 + total / 2,
+      base = (h + margeTitre + total) / 2,
       depart = niveaux[0].h;
     const avance = min(1, e * 3.1),
       saut = (w * (petit ? 0.787 : 0.79) - x) * avance;
@@ -441,8 +512,7 @@
         [2, 6],
       );
     if (avance > 0.2) {
-      g.beginPath();
-      g.ellipse(x, choisi.y, r, ry, 0, 0, TAU);
+      contour(x, choisi.y, r);
       g.setLineDash([6, 3]);
       g.strokeStyle = "#f5cd91";
       g.fillStyle = "#edc97c18";
@@ -482,7 +552,7 @@
       disque(focus, true);
       g.restore();
       formes[index] = focus;
-    } else {
+    } else if (!pans) {
       g.beginPath();
       g.ellipse(x, choisi.y + choisi.d * 0.55, r, ry, 0, 0, PI);
       g.strokeStyle = "#ffda91";
@@ -519,7 +589,7 @@
     $("ferme").setAttribute("aria-pressed", separation === 0);
     $("ouvert").setAttribute("aria-pressed", separation !== 0);
     $("aide").textContent = separation
-      ? "Sélectionnez un disque. Faites glisser la vue pour tourner."
+      ? "Sélectionnez un niveau. Faites glisser la vue pour tourner."
       : "Volumes assemblés à l’échelle. Changez de niveau avec les numéros.";
     raf();
   }
@@ -531,6 +601,27 @@
         history.replaceState(null, "", "#" + q.key);
       } catch {
         location.hash = q.key;
+      }
+    }
+    if (q.renvois) {
+      $("interieur").textContent = "Plateau " + indice(A.etage) + " / " + q.name;
+      $("renvois")?.remove();
+      if (dansAtlas) {
+        const envoyer = (commande) => window.parent.postMessage({ plan: q.key, commande }, "*");
+        envoyer();
+        if (q.renvois.length) {
+          const liens = document.createElement("div");
+          liens.className = "liens";
+          liens.id = "renvois";
+          for (const [action, texte] of q.renvois) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = texte + " →";
+            b.onclick = () => envoyer(action);
+            liens.append(b);
+          }
+          $("parcours").after(liens);
+        }
       }
     }
     document.title = "Aincrad · " + A.titre + " · " + label(q);
