@@ -13,6 +13,8 @@
 | [Kamigame, 世界観](https://kamigame.jp/sao-eoa/page/429514389213682031.html) | 177 paires carte et vue locale examinées en vignettes, puis lecture agrandie et recoupements sur les cas litigieux. | Le cadre signale où trouver l’information. L’objet décrit peut être distant, enterré, invisible ou relever d’une tradition rapportée. |
 | [SAO Game Fans, index japonais](https://eoa.saogamefans.com/ja/entries?category=worldview) | 177 notices rapprochées par titre et lieu, depuis les huit pages de la rubrique. [Détail](echoes-reperes.md) et [correspondances](../../donnees/echoes.csv). | Transcriptions secondaires, sans vérification directe dans les fichiers du jeu. Les références EO désignent les notices de ce site. |
 | [Gamecap, points](https://gamecap.jp/eoasao/sekaikan.html) et [itinéraires](https://gamecap.jp/eoasao/quest.html) | Contrôles sur la Cité, les liaisons du deuxième plateau et le puits. | Les formulations très proches de Kamigame peuvent provenir d’un même relevé. |
+| [Carte communautaire J. Calandre (Torna)](https://echoesofaincrad.info/) | Les deux cartes Overworld ont été effectivement rendues et examinées le 29 décembre ; filtre Regions seul, sans filtre de quête. | Fonds et repères du jeu, version/échelle non attestées ; aucun nouveau contrôle indépendant des passages ni copie de carte. |
+| [EchoesHub, interface de carte](https://echoes-of-aincrad.org/map/) | Les sélections 1st Floor et 2nd Floor ont été contrôlées ; fond explicitement provisoire vide. | Index d'interface communautaire v1.0.0, pas un plan ni une source de décor. |
 
 La numérotation jaune du guide repart à 1 à chaque étage, avec 65 entrées de terrain pour le premier et 44 pour le second. Le tableau des donjons a ses propres numéros. Dans le CSV, **K001 à K177** désignent uniquement les positions dans le relevé illustré. Les codes **G01 à G37** regroupent les observations par secteur ou par thème pour les comparer. Quatre associations de titres sont à contrôler.
 
@@ -26,6 +28,8 @@ Deux entretiens de l'équipe de développement du 6 mars 2026, consultés le 28 
 Les deux sources sont des déclarations de production concernant ce jeu, pas deux mesures indépendantes. Les extraits du guide 1.0.6 restent le témoin visuel de parcours. Aucune nouvelle observation de l'Aincrad littéraire, aucun report de longueur ou d'orientation depuis ces entretiens ; K/E et plans inchangés.
 
 ## Premier plateau · lecture du plan
+
+Le [plan de joueurs de J. Calandre (Torna)](https://echoesofaincrad.info/), sélection « Floor 1 - Overworld », filtre Regions seul, confirme dans ce jeu une silhouette jouable allongée : la Cité se situe au bas du dessin, les terrains intermédiaires se déploient à droite et à gauche, avec le secteur de la citadelle en saillie droite ; Tolbana se trouve à proximité du rétrécissement vers le mont Elfa en haut. Les zones de marais sont subdivisées, et le mont sacré occupe le groupe à gauche, distinct du mont du labyrinthe. Le rouge délimite les surfaces explorables ; le violet identifie l'extension Genesis Maidens. Un contour de secteur ne prouve ni passage direct ni limite réelle du disque. Aucun nord géographique, métrique ni carte indépendante du jeu n'en est déduit.
 
 Les pages 104 et 110 montrent au bas du dessin une zone urbaine large avec un axe central. L’extrait détaillé montre une voie qui se poursuit vers le haut, coupe la plaine puis se divise. Vers la droite, le bord de la colline se rapproche du chemin de Maian. L’encadré de la page 111 précise que les tronçons ne se raccordent pas directement. Une ouverture dans la roche permet de remonter vers le nord-est. La [planche des onze points de ville et des routes](https://kamigame.jp/sao-eoa/page/429216629532974466.html) donne un deuxième cadrage.
 
@@ -48,6 +52,8 @@ Les traits simples donnent un ordre sur le plan. Les flèches suivent le parcour
 - **Deux hauteurs distinctes.** Le mont du labyrinthe et le mont sacré possèdent chacun une montée et des noms de parcours propres. Le pont brisé de la route en spirale ne peut donc pas servir à compléter la montée vers le labyrinthe sans pièce supplémentaire.
 
 ## Deuxième plateau · relations vérifiables
+
+Le [plan de joueurs de J. Calandre (Torna)](https://echoesofaincrad.info/), sélection « Floor 2 - Overworld », filtre Regions seul, donne Urbas près du nœud central, Marome à droite vers les sables, Talan plus bas et les bois morts subdivisés en secteurs à l'extrémité basse. La voie de l'arbre de pierre se développe en trois secteurs vers le haut et la droite ; la voie occidentale en trois secteurs sur la gauche. La légende distingue explorabilité, zones non accessibles dans le récit et extension Genesis Maidens. Le dernier statut est une condition d'accès, pas une absence de terrain. Le blanc hors contour n'est pas automatiquement classé non accessible ; contiguïté visuelle ≠ passage, aucune orientation cardinale, longueur ou cote ni raccord au roman.
 
 Dans la table p. 105, les repères **6, 26 et 34** sont respectivement Urbus, Marome et Taran. La silhouette des zones dessinées et les tronçons colorés n’expliquent pas ce qui existe dans tous les espaces laissés blancs.
 
