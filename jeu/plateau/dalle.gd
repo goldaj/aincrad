@@ -31,9 +31,7 @@ const PROFIL:=[
 var monde: Node3D
 var ciel:=MeshInstance3D.new()
 var plafond:=ShaderMaterial.new()
-var crepuscule:=MeshInstance3D.new()
-var contrejour:=ShaderMaterial.new()
-var couchant:=false
+var lumieres:=preload("res://plateau/ambiances.gd").new()
 var rebord:=ShaderMaterial.new()
 var bandeau:=ShaderMaterial.new()
 var corniche: ArrayMesh
@@ -71,22 +69,8 @@ func initialiser(lieu: Node3D) -> void:
 	ciel.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	ciel.extra_cull_margin=16.
 	add_child(ciel)
-	# Dans le vallon de l'ouest, la nappe de poussière et les ombres
-	# portées passent avant les embruns. Les autres régions s'en passent.
-	var plan:=QuadMesh.new()
-	plan.size=Vector2(2.,2.)
-	contrejour.shader=preload("res://plateau/contrejour.gdshader")
-	contrejour.set_shader_parameter("bruit",monde.ambiance.bruit)
-	contrejour.render_priority=1
-	crepuscule.name="LueursOuest"
-	crepuscule.position=Vector3(-811.,64.,1760.)
-	crepuscule.material_override=contrejour
-	crepuscule.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	crepuscule.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
-	crepuscule.extra_cull_margin=1104.
-	crepuscule.mesh=plan
-	crepuscule.visible=false
-	add_child(crepuscule)
+	add_child(lumieres)
+	lumieres.creer(monde.ambiance.bruit)
 	armature=_profil()
 	corniche=_corniche()
 	bandeau.shader=preload("res://plateau/corniche.gdshader")
@@ -214,9 +198,8 @@ func regler(o: Dictionary) -> void:
 	rebord.set_shader_parameter("qualite",Portees.niveau(o))
 	bandeau.set_shader_parameter("limite",horizon)
 	bandeau.set_shader_parameter("plein_detail",Portees.portee_shader(detail))
-	couchant=o.soir>.627
-	contrejour.set_shader_parameter("limite",horizon)
-	for m in [plafond,rebord,bandeau,contrejour]:
+	lumieres.regler(o,monde.ambiance.soleil.global_basis.z)
+	for m in [plafond,rebord,bandeau]:
 		m.set_shader_parameter("soir",o.soir)
 		m.set_shader_parameter("soleil",monde.ambiance.soleil.global_basis.z)
 	regard=Vector3.INF
@@ -262,8 +245,7 @@ func _sous_face(p: Vector2) -> void:
 
 func suivre(oeil: Vector3, _pied: Vector3, force:=false) -> void:
 	ciel.visible=oeil.y<104.
-	crepuscule.visible=couchant and oeil.y> -1. and oeil.y<94. and (
-			Vector2(oeil.x+811.,oeil.z-1760.).length_squared()<659.*659.)
+	lumieres.suivre(oeil)
 	if not force and regard.distance_squared_to(oeil)<484.: return
 	regard=oeil
 	var p:=Vector2(oeil.x-CENTRE.x,oeil.z-CENTRE.z)

@@ -155,7 +155,7 @@
     "bourg_contact": 15,
     "bourg_eau_route": 41,
     "bourg_site": 154,
-    "bourg_voie": 260,
+    "bourg_voie": 261,
     "compose_bati": 1,
     "compose_bloc": 6,
     "compose_contact": 23,
@@ -268,7 +268,7 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51852714,
+  "octets": 51852620,
   "pas": 24,
   "plateau": 1,
   "quantites": {
@@ -278,7 +278,7 @@
     "Aubepine": 11303,
     "Aulne": 25397,
     "Avoine": 1286,
-    "Bouleau": 63854,
+    "Bouleau": 63853,
     "Bruyere": 51078,
     "Calcaire": 32048,
     "Charme": 9579,
@@ -307,14 +307,14 @@
     "Peuplier": 7110,
     "Pin": 38738,
     "PlateBande": 103,
-    "Poirier": 2890,
+    "Poirier": 2891,
     "Ronce": 86110,
     "RouvreOr": 6816,
     "Sapin": 71279,
     "Saule": 10797,
     "Schiste": 41969,
     "Scolopendre": 570,
-    "Tilleul": 11180,
+    "Tilleul": 11179,
     "Trefle": 41225,
     "Treille": 10,
     "Tremble": 26748,
@@ -366,12 +366,12 @@
     },
     "cite": {
       "Aubepine": 1088,
-      "Bouleau": 541,
+      "Bouleau": 540,
       "Erable": 548,
       "Hetre": 515,
       "Peuplier": 527,
-      "Poirier": 537,
-      "Tilleul": 1634
+      "Poirier": 538,
+      "Tilleul": 1633
     },
     "clairiere": {
       "Ronce": 50
@@ -1009,7 +1009,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153584,
+  "secteurs": 153583,
   "troncs": [
     0.083,
     0.071,

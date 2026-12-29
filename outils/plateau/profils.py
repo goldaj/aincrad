@@ -142,3 +142,21 @@ def rinceau(m, points, ep, ton, mat=LAITON, *, n=5, pas=5):
             ligne.append(a * u**3 + b * 3 * t * u * u + c * 3 * t * t * u + d * t**3)
     rayons = [ep * (0.24 + 0.76 * sin(pi * i / (len(ligne) - 1)) ** 0.61) for i in range(len(ligne))]
     m.courbe(ligne, rayons, ton, mat, n=n, lisser=True)
+
+
+def proportionner(m, debut, echelles, pivot=(0.0, 0.0, 0.0)):
+    """Reprendre un sous-ensemble après pose, avec sa normale inverse transposée.
+
+    Les coordonnées du pivot et les facteurs suivent les axes du jeu.
+    m.sommets est déjà dans le repère Blender. Les faces sont indépendantes.
+    """
+    sx, sy, sz = echelles
+    ox, oy, oz = pivot
+    if min(echelles) <= 0 or not 0 <= debut < len(m.sommets):
+        raise ValueError("Échelle ou point de départ du groupe incorrect")
+    m.sommets[debut:] = [
+        (ox + (x - ox) * sx, -oz + (y + oz) * sz, oy + (z - oy) * sy) for x, y, z in m.sommets[debut:]
+    ]
+    for i, directions in m.normales.items():
+        if i >= debut:
+            m.normales[i] = [tuple(V((x / sx, y / sz, z / sy)).normalized()) for x, y, z in directions]

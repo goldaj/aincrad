@@ -134,7 +134,7 @@ def arbre_du_parvis(m):
                 m.bloc((s * 2.967, 0.795, k * 1.871), (0.348, 2.184, 0.345), "bd8952", BOIS)
                 m.bloc((s * 2.967, 1.908, k * 1.871), (0.422, 0.113, 0.433), OR, LAITON)
     pied = V((-0.238, 1.366, -0.11))
-    fourche = V((0.141, 3.84, 0.182))
+    fourche = V((0.141, 4.53, 0.182))
     m.courbe(
         [
             pied,
@@ -153,9 +153,9 @@ def arbre_du_parvis(m):
     for j in range(11):
         a = j * 2.39996
         u = V((cos(a), 0, sin(a)))
-        rayon = r.uniform(0.94, 1.31)
-        p = fourche + u * (1.387 if j < 7 else 0.799)
-        p.y = r.uniform(3.887, 4.82) if j < 7 else r.uniform(5.383, 6.11)
+        rayon = r.uniform(1.377, 1.918)
+        p = fourche + u * (1.752 if j < 7 else 1.192)
+        p.y = r.uniform(4.72, 5.828) if j < 7 else r.uniform(7.135, 8.19)
         m.courbe(
             [fourche - 0.947 * Y, fourche + 0.689 * u - 0.239 * Y, p], [0.145, 0.123, 0.064], "825d34", TRONC, 6
         )

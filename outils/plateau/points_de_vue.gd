@@ -29,20 +29,45 @@ func poser(position:Vector3,cote:float,nom:String) -> void:
 	var ecart:=joueur.position.distance_to(Vector3(position.x,cote,position.z))
 	noter(not joueur.libre and joueur.is_on_floor() and ecart<.15,nom,ecart)
 
+func marches_stele() -> void:
+	# La plaque fait face à l'est du boulevard. Partir au-delà du premier
+	# nez, traverser les quatre girons, lire le panneau puis redescendre.
+	var centre:=Vector3(2856.24,0.,2945.86)
+	centre.y=village.altitude(centre)
+	var cote:=Vector3(sin(.591),0.,cos(.591))
+	joueur.placer(centre+cote*5.73,.591,0.)
+	for i in 12:
+		await physics_frame
+		joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+	for sens:float in [-1.,1.]:
+		var attendu:=centre+cote*(1.68 if sens<0. else 5.73)
+		if sens<0.: attendu.y+=.588
+		for i in 155:
+			await physics_frame
+			joueur.avancer(cote*sens,3.8,dt)
+			if (attendu-joueur.position).dot(cote)*sens<=.057: break
+		for i in 22:
+			await physics_frame
+			joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+		var ecart:=attendu.distance_to(joueur.position)
+		noter(joueur.is_on_floor() and ecart<.157,"lecture" if sens<0. else "redescente",ecart)
+
 func examiner() -> void:
 	var serie:String=get_script().resource_path.get_base_dir().path_join("cotes.json")
 	var noms:=PackedStringArray()
 	var jardins:=false
+	var stele:=false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--serie="): serie=a.trim_prefix("--serie=")
 		elif a.begins_with("--vues="): noms=a.trim_prefix("--vues=").split(",",false)
 		elif a=="--jardins": jardins=true
+		elif a=="--stele": stele=true
 		else:
 			push_error("Option inconnue "+a)
 			quit(2)
 			return
 	var poses:Variant=JSON.parse_string(FileAccess.get_file_as_string(serie))
-	if not poses is Dictionary or (noms.is_empty() and not jardins):
+	if not poses is Dictionary or (noms.is_empty() and not jardins and not stele):
 		push_error("Indiquer --vues=a,b ou --jardins et une série de poses absolues lisible.")
 		quit(2)
 		return
@@ -68,6 +93,7 @@ func examiner() -> void:
 			joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
 		var ecart:=cible.distance_to(joueur.position)
 		noter(joueur.is_on_floor() and ecart<.15 and joueur.accessible(joueur.position,false),id,ecart)
+	if stele: await marches_stele()
 	if jardins:
 		for d in village.plateau.tables.plates:
 			if not d.has("pres"): continue

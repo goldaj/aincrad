@@ -163,6 +163,16 @@ def perron(p, h):
     return plan
 
 
+def socle_grave(p, h):
+    """Le haut du quatrième nez rejoint le plan du monument d'arrivée."""
+    volume = []
+    for z, y in ((4.563, -.019), (3.09, .588), (-3.073, .588), (-3.073, -.37), (4.563, -.37)):
+        for u in (-2.963, 2.963):
+            x, v = p.local(u, z)
+            volume.append([x + OFF[0], h + y, v + OFF[1]])
+    return volume
+
+
 def sons_de_la_terrasse(poses, altitudes):
     """Référencer les émetteurs et leur axe avant la division en secteurs."""
     sources = {"fontaines": [], "moulins": []}
@@ -222,14 +232,14 @@ def produire(dossier, poses, grille_v2=False):
             tampons.extend(brut)
         obstacles = bytearray()
         for p, h in contenu:
-            if p.nom in ("Gradins", "Tol4"):
+            if p.nom in ("Gradins", "Tol4", "Memorial"):
                 cle = len(secteurs)
                 tr, pentes = escaliers.get(cle, (b"", []))
                 if p.nom == "Gradins":
                     tri, volumes = marches(p, h)
                     escaliers[cle] = tr + tri, pentes + volumes
                     continue
-                escaliers[cle] = tr, pentes + [perron(p, h)]
+                escaliers[cle] = tr, pentes + [socle_grave(p, h) if p.nom == "Memorial" else perron(p, h)]
             for a, b, w, d, t, haut, bas in p.obstacles:
                 obstacles += struct.pack(
                     "<7f", a + OFF[0], h + (haut + bas) / 2, b + OFF[1], w, haut - bas, d, t

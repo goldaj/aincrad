@@ -2,7 +2,7 @@
 
 from math import sin, cos, pi, tau
 
-from maillage import GRÈS, FER, CUIVRE, LAITON, ÉMAIL, FEU, melange
+from maillage import V, GRÈS, FER, CUIVRE, LAITON, ÉMAIL, FEU, melange
 from bati_formes import OR, BRONZE, IVOIRE, ASSISE
 from profils import tour, cercle, rinceau
 
@@ -21,6 +21,9 @@ def carillon(m):
     """Lanternon ajouré. La cloche reste visible entre les colonnettes."""
     n = m.echelle(80, 48, 32)
     y = 58.83
+    # Le chapeau du cadran se poursuit en retrait jusqu'à la cloche.
+    m.couronne(0, 52.199, 0, 9.02, 1.367, CALCITE, GRÈS, n)
+    m.couronne(0, 52.317, 0, 9.139, 0.144, OR_PALE, LAITON, n)
     m.couronne(0, 53.01, 0, 9.28, 0.45, BRUN, LAITON, n)
     tour(
         m,
@@ -202,15 +205,17 @@ def socle(m):
         with m.repere(a=k * pi / 2):
             # Goussets en pente avec leurs volutes incrustées.
             for s in (-1, 1):
-                m.taille_douce((8.124 * s, 1.33, 8.124), (2.57, 1.31, 2.57), CALCITE, GRÈS, coupe=0.147)
-                m.taille_douce((8.124 * s, 2.079, 8.124), (2.68, 0.189, 2.68), OR_PALE, LAITON, coupe=0.154)
-                m.fut((8.124 * s, 2.104, 8.124), (8.124 * s, 9.782, 8.124), 1.01, 0.57, TERRE, GRÈS, 8)
-                for h, r, e, c in [
-                    (2.421, 1.18, 0.38, BRUN),
-                    (2.703, 1.074, 0.159, OR_PALE),
-                    (9.46, 0.86, 0.265, OR_PALE),
-                ]:
-                    m.couronne(8.124 * s, h, 8.124, r, e, c, LAITON, 12)
+                # La pile est commune à deux faces contiguës du portail.
+                if s == 1:
+                    m.taille_douce((8.124 * s, 1.33, 8.124), (2.57, 1.31, 2.57), CALCITE, GRÈS, coupe=0.147)
+                    m.taille_douce((8.124 * s, 2.079, 8.124), (2.68, 0.189, 2.68), OR_PALE, LAITON, coupe=0.154)
+                    m.fut((8.124 * s, 2.104, 8.124), (8.124 * s, 9.782, 8.124), 1.01, 0.57, TERRE, GRÈS, 8)
+                    for h, r, e, c in [
+                        (2.421, 1.18, 0.38, BRUN),
+                        (2.703, 1.074, 0.159, OR_PALE),
+                        (9.46, 0.86, 0.265, OR_PALE),
+                    ]:
+                        m.couronne(8.124 * s, h, 8.124, r, e, c, LAITON, 12)
                 if m.lisible:
                     for j in range(5):
                         m.bloc((s * (4.97 + j * 0.413), 1.136, 9.053), (0.291, 0.826, 0.744), TERRE, GRÈS)
@@ -321,3 +326,28 @@ def horloge(m):
                 m.bloc((0, y, 5.059), (5.767, 0.185, 0.196), CALCITE, GRÈS)
             cadran(m)
     carillon(m)
+
+    # La vue plongeante découvre la cloche et la face du cadran au-delà
+    # de la coupole. Conserver le perron et ne pas ovaliser le cadran.
+    def mesures(y):
+        if y <= 12.023:
+            return 1.0, y, 1.0
+        if y < 15.392:
+            return 1.0 - 0.293 * (y - 12.023) / 3.369, y, 1.0
+        if y <= 38.568:
+            return 0.707, y, 1.0
+        if y <= 53.24:
+            return 0.707, 38.568 + (y - 38.568) * 0.707, 0.707
+        reprise = 38.568 + (53.24 - 38.568) * 0.707
+        if y < 58.55:
+            f = (61.93 - reprise) / (58.55 - 53.24)
+            return 0.707, reprise + (y - 53.24) * f, f
+        if y < 72.55:
+            return 0.707, 61.93 + (y - 58.55) * 0.702, 0.702
+        return 0.707, 61.93 + 14.0 * 0.702 + (y - 72.55) * 1.253, 1.253
+
+    for i, (x, y, z) in enumerate(m.sommets):
+        k, altitude, hausse = mesures(z)
+        m.sommets[i] = (x * k, y * k, altitude)
+        if i in m.normales and (k != 1.0 or hausse != 1.0):
+            m.normales[i] = [tuple(V((a / k, b / k, c / hausse)).normalized()) for a, b, c in m.normales[i]]

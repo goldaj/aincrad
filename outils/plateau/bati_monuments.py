@@ -2,11 +2,12 @@
 
 from math import cos, sin, tau, pi
 
-from maillage import ARDOISE, BOIS, BLOC, CHAUX, GRÈS, FER, LAITON, FEU, ÉMAIL, TUILE
-from bati_formes import CALCAIRE, IVOIRE, ASSISE, FER_NOIR, OR, BRONZE, CHENE, NOYER, ACAJOU
+from maillage import ARDOISE, BOIS, BLOC, GRÈS, FER, LAITON, FEU, ÉMAIL
+from bati_formes import CALCAIRE, IVOIRE, ASSISE, FER_NOIR, OR, BRONZE, NOYER
 from bati_beffroi import horloge
 from bati_soutien import soutien
-from bati_couronne import arcades
+from bati_couronne import arcades, ajour
+from bati_memorial import memorial
 from bati_verrieres import oratoire, serre
 from bati_nef import travee
 from bati_pavoisement import pavoiser
@@ -236,7 +237,7 @@ def palais(m):
     m.couronne(0, 25.224, -12, 72.99, 17.358, FER_NOIR, FER, 48)
     m.dome(0, 33.0, -12, 73.0, 14.27, "344559", FER, m.echelle(48, 36, 24), False)
     naissance_du_tambour(m)
-    tambour(m, 0, 84, 43.72, 30.23, 20)
+    tambour(m, 0, 105, 29.72, 30.23, 20)
     cour_du_palais(m)
     for s in (-1, 1):
         for k in range(5):
@@ -427,6 +428,10 @@ def monument(m):
     fonction = {
         "Soutien": soutien,
         "Arcade": arcades,
+        "Parvis": arcades,
+        "Terrasse": arcades,
+        "Ajour": ajour,
+        "Memorial": memorial,
         "Voute": arcades,
         "Palais": palais,
         "Horloge": horloge,

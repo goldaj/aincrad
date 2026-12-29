@@ -595,7 +595,13 @@ def compositions():
 def arbres_bourg():
     with (CARTE / "implantations.csv").open("r", encoding="utf-8-sig", newline="") as f:
         # Le sujet du terrain vague est posé par cour_est, au bord du trottoir.
-        return np.array([(float(r["x_est_m"]), float(r["y_sud_m"]), float(r["largeur_m"]) * .5, 283)
+        # Deux arbres reportés sur les flancs du même mail. Respecter la
+        # percée entre horloge et dôme, ainsi que l'axe du buis dans son bac.
+        flancs = {(-28.03, 3113.34): (-85.4, 3134.1), (26.42, 3113.08): (83.6, 3132.6)}
+        def pied(r):
+            p = float(r["x_est_m"]), float(r["y_sud_m"])
+            return flancs.get(p, p)
+        return np.array([(*pied(r), float(r["largeur_m"]) * .5, 283)
                          for r in csv.DictReader(f) if r["type"] == "arbre"
                          and (float(r["x_est_m"]), float(r["y_sud_m"])) != (1145., 3601.)], dtype=float)
 

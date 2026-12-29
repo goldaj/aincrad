@@ -622,6 +622,12 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant, reprise à 10 h 45 UTC.** Lecture du plan commun dans la branche `decors/001-lieux-emblematiques`. Le lot est limité aux décors du 001, à leurs repères et à la comparaison privée. La synchronisation demandera de conserver ensemble les consignes, le journal, la fiche des passages et le guide des outils. Le moteur commun, la carte jouable et la livraison publique restent chez l’intégrateur. Les appuis et les reliefs du 002 restent à leur branche.
 
+**Assistant, 29 décembre, vers 11 h 38 UTC.** Envoi de deux comparaisons de la Cité et extension de la consultation privée aux 281 images du moment. Douze ajouts sans nouveau repère sur le 001.
+
+**Utilisateur.** Après examen des deux paires, signale que des différences importantes demeurent entre les images de l’animé et la place dans le jeu.
+
+**Assistant.** Réouverture conjointe de l’allée et de la place du palais. Revoir la silhouette au-dessus de la porte, les marches, la profondeur des embrasures, la taille et la matière des colonnes, l’éclairage du buis, le tombé des plantes et les dalles. Conserver les angles témoins de cet envoi pour documenter les écarts et les corrections.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

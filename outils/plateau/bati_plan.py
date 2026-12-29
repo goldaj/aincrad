@@ -241,8 +241,13 @@ ENSEMBLES = {
         "Rose",
         "Lanterneau",
     ],
+    # La masse du palais est chargée sur son propre rayon de présence.
+    "palais": ["Palais"],
     "monuments": [
-        "Palais",
+        "Parvis",
+        "Terrasse",
+        "Ajour",
+        "Memorial",
         "Horloge",
         "Arcade",
         "Voute",
@@ -532,11 +537,11 @@ def enceinte():
 def citadins():
     """Rythme de la place, venelles, marché et monuments du plan."""
     palais = (
-        Pose("Palais", 0, 2887, rayon=215, haut=89)
+        Pose("Palais", 0, 2887, rayon=215, haut=89.55)
         .appui(0, -14, 304, 210, 26)
         .appui(0, 45.5, 326, 89, 23)
         .appui(0, 92.435, 29.956, 5.082, 24)
-        .appui(0, 144.131, 6.38, 4.12, 1.53)
+        .appui(0, 144.131, 9.828, 4.902, 2.231)
     )
     for s in (-1, 1):
         for x, z, r in [(106, -76, 45), (124, 62, 47), (88, 93, 22), (145, 90, 17.245)]:
@@ -548,9 +553,16 @@ def citadins():
         palais.appui(s * 11.077, 112.24, 7.571, 34.93, 1.352)
         palais.appui(s * 13.285, 132.914, 9.602, 6.731, 23)
         palais.appui(s * 9.336, 136.113, 2.123, 0, 13)
-        palais.appui(s * 42.07, 127.9, 12.62, 0, 29)
+        palais.appui(s * 47.04, 137.76, 12.62, 0, 29)
     yield palais
     yield Pose("Horloge", 0, 3280, rayon=20, haut=82).appui(0, 0, 21.3, 21.3, 42.0)
+    # Le socle gravé est en retrait de la seconde ligne de plantations.
+    memorial = Pose("Memorial", 22.24, 3163.86, -.591, rayon=7.1, haut=14.75)
+    memorial.appui(0, -1.767, 3.461, 3.004, 12.89)
+    for s in (-1, 1):
+        memorial.appui(s * 2.504, 2.656, .73, .71, 2.684)
+        memorial.appui(s * 2.504, -2.656, .73, .71, 2.684)
+    yield memorial
     # Les grandes voies interrompent les travées du portique en hémicycle.
     axes = [
         atan2(4200 - CR * cos(radians(a)) - 3280, CR * sin(radians(a)))
@@ -577,22 +589,40 @@ def citadins():
         if any(cos(a - u) > cos(0.116 if i in (1, 4, 10, 14, 15) else 0.078) for i, u in enumerate(axes)):
             continue
         traves.append(j)
+    # Les arcades se rejoignent en hauteur sans rétrécir les voies.
+    # L'échancrure du palais entre 73 et 76 reste à ciel ouvert.
+    for a, b in zip(traves,traves[1:]+[traves[0]+100]):
+        interruption = b-a-1
+        if not interruption or a==73:
+            continue
+        angle = pi*(a+b+1)/100
+        yield Pose("Ajour"+str(interruption),217*cos(angle),3280+217*sin(angle),
+                   angle+pi/2, rayon=16.+interruption*7.31,haut=31.8)
     for j in traves:
         a = tau * (j + 0.5) / 100
         limite = int((j - 1) % 100 not in traves) + 2 * int((j + 1) % 100 not in traves)
+        # La paroi de retrait ferme le fond du portique, hors débouchés.
+        nom = ("Parvis" if j in (73, 76) else "Terrasse" if 69 <= j <= 79
+               else "Voute" if j % 8 == 1 else "Arcade")
         p = Pose(
-            ("Voute" if j % 8 == 1 else "Arcade") + str(limite),
+            nom + str(limite),
             217 * cos(a),
             3280 + 217 * sin(a),
             a + pi / 2,
             rayon=19.0,
-            haut=28.0,
+            haut=31.5,
         )
         for k in (-1, 1):
-            p.appui(0, 12.1 * k, 2.45, 0, 17)
+            p.appui(0, 12.1 * k, (4.72 if k < 0 else 4.12) if j in (73, 76) else 2.86, 0, 17)
+            if j in (73, 76):
+                continue
             for s in (-1, 1):
                 if limite & (1 if s < 0 else 2):
                     p.appui(5.246 * s, 12.1 * k, 2.079, 0, 17)
+        if nom == "Terrasse":
+            p.appui(0, -12.141, 14.394, 1.275, 12)
+        if nom == "Parvis":
+            p.appui(-3.13 if j == 73 else 3.13, -12.141, 8.115, 1.275, 12)
         yield p
     for j in range(12):
         for k in range(4):

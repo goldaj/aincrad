@@ -274,23 +274,21 @@ def console_basse(m, largeur, sortie, haut=4.131):
 
 def naissance_du_tambour(m):
     """Le tambour est porté à la rencontre des deux blocs du grand hall."""
-    # Dégager l'axe du passage sous la coupole. Les contreforts de la
-    # couronne centrale prennent sur les côtés, au-delà de |x| = 36 m.
+    # Les deux joues de la galerie reprennent la charge de la coupole.
+    # Chaque appui s'arrête côté intérieur avant la balustrade.
+    m.couronne(0, 27.679, 105, 29.7, 7.763, LAME, FER, 40)
     for s in (-1, 1):
         for i in range(-4, 5):
-            a = i * 0.111
-            with m.repere(s * 39.12 * cos(a), 0, 84 + 39.12 * sin(a), a * s):
-                m.bloc((0, 14.957, 0), (8.97, 22.409, 4.76), LAME, FER)
-                m.bloc((0, 4.104, 0), (9.283, 0.892, 4.812), FONTE, FER)
-    m.couronne(0, 27.679, 84, 43.7, 7.763, LAME, FER, 32)
+            a = i * 0.159
+            with m.repere(s * 26.97 * cos(a), 0, 105 + 26.97 * sin(a), a * s):
+                m.bloc((0, 14.957, 0), (6.47, 22.409, 4.76), LAME, FER)
+                m.bloc((0, 4.104, 0), (7.283, 0.892, 4.812), FONTE, FER)
     for s in (-1, 1):
         for i in range(3):
-            x = 36.5 * s
-            z = 93.242 + i * 5.221
+            x = 26.5 * s
+            z = 94.821 + i * 5.377
             with m.repere(x, 0, z, -s * pi / 2):
-                # Le nez de chaque console passe sous la corde du tambour à
-                # son extrémité la plus éloignée du centre.
-                sortie = sqrt(43.27**2 - (z + 1.0 - 84.0) ** 2) - 36.5
+                sortie = sqrt(29.67**2 - (z + 1.0 - 105.0) ** 2) - 26.5
                 console_basse(m, 1.884, sortie, 4.058)
                 if m.lisible:
                     m.bloc((0, 4.061, 0.48 * sortie), (2.391, 0.315, sortie + 0.14), LAME, FER)

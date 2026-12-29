@@ -241,6 +241,7 @@ func _ombre(objet: GeometryInstance3D,niveau: int) -> void:
 	# Les travées d'arc et les coupoles ont déjà leur silhouette dédiée.
 	# Une seconde réduction automatique peut y creuser un trou à distance.
 	var monument: bool=(palettes.has("monuments") and palettes.monuments.has(str(objet.name))) \
+		or (palettes.has("palais") and palettes.palais.has(str(objet.name))) \
 		or (palettes.has("verrieres") and palettes.verrieres.has(str(objet.name)))
 	objet.lod_bias=128. if niveau==0 or monument else 1.
 

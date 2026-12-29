@@ -2,18 +2,17 @@
 
 from math import sin, cos, tau, pi
 
-from maillage import GRÈS, FER, LAITON, ÉMAIL, FEU, melange
+from maillage import GRÈS, FER, LAITON, ÉMAIL, melange
 from bati_formes import BRONZE, FER_NOIR
 from bati_relief import cabochon, chanfrein, anneau, palmette
 from bati_topiaires import arbre_du_parvis, courtine
-from profils import tour, cercle, ogive, cintre, voussure
+from profils import tour, cercle, cintre, voussure, proportionner
 
 ETAIN = "8796a2"
 BLEU = "475767"
 ANTHRACITE = "28313f"
 NUIT = "191e2c"
 PERLE = "c2ced0"
-LUNE = "8bb9ce"
 
 
 def aiguille(m, x, z, fut, fleche, r):
@@ -93,18 +92,18 @@ def calotte(m):
     """Révolution lisse barrée de joints fins. Le rayon diminue derrière la loggia."""
     n = m.echelle(72, 48, 32)
     p = m.echelle(24, 16, 10)
-    r = 40.796
-    z = 84
+    r = 27.996
+    z = 105
 
     def galbe(i):
         a = pi * 0.498 * i / p
-        return 34.375 + 35.68 * sin(a), r * cos(a)
+        return 34.375 + 26.23 * sin(a), r * cos(a)
 
-    tour(m, (0, 0, z), [(30.0, 43.54), (31.96, 43.743), (33.145, 41.25), (34.41, 40.596)], BLEU, FER, n)
+    tour(m, (0, 0, z), [(30.0, 29.54), (31.96, 29.743), (33.145, 28.46), (34.41, 27.98)], BLEU, FER, n)
     for y, rayon, ep, ton, mat in (
-        (31.854, 43.9, 0.26, ETAIN, FER),
-        (33.047, 41.91, 0.127, BRONZE, LAITON),
-        (34.467, 41.245, 0.314, ANTHRACITE, FER),
+        (31.854, 29.9, 0.26, ETAIN, FER),
+        (33.047, 28.91, 0.127, BRONZE, LAITON),
+        (34.467, 28.445, 0.314, ANTHRACITE, FER),
     ):
         m.couronne(0, y, z, rayon, ep, ton, mat, n)
     tour(m, (0, 0, z), [galbe(i) for i in range(p + 1)], "333945", FER, n, nuance=0.045)
@@ -119,14 +118,14 @@ def calotte(m):
         m,
         (0, 0, z),
         [
-            (69.741, 4.412),
-            (70.201, 3.719),
-            (70.79, 1.18),
-            (71.919, 0.8),
-            (73.507, 0.304),
-            (74.22, 0.857),
-            (75.291, 0.371),
-            (79.17, 0.029),
+            (60.291, 4.412),
+            (60.751, 3.719),
+            (61.340, 1.18),
+            (62.469, 0.8),
+            (64.057, 0.304),
+            (64.770, 0.857),
+            (65.841, 0.371),
+            (69.720, 0.029),
         ],
         "a88859",
         LAITON,
@@ -170,7 +169,7 @@ def calotte(m):
     for s in (-1, 1):
         # Deux tours portées par les flancs du porche. Les pointes restent
         # sous le creux maximal de la sous-face de pierre (90,4 m).
-        x, z = 42.07 * s, 127.9
+        x, z = 47.04 * s, 137.76
         tour(
             m,
             (x, 0, z),
@@ -211,8 +210,8 @@ def calotte(m):
                     m.disque(0, 4.353, 0.349, 0.463, ETAIN, FER, 10, 0.142)
                     m.disque(0, 4.353, 0.467, 0.314, "233549", ÉMAIL, 10, 0.118)
         courtine(m, x, 25.44, z + 6.283, 4.638, 19.416, "Aiguille/" + str(s))
-        aiguille(m, x, z, 69.966, 88.792, 2.964)
-        aiguille(m, s * 34.18, 104.81, 55.814, 73.743, 1.923)
+        aiguille(m, x, z, 70.966, 89.297, 2.834)
+        aiguille(m, s * 39.58, 122.61, 48.176, 63.104, 1.839)
         m.bloc((s * 47.064, 26.01, 78.029), (24.342, 12.624, 24.047), BLEU, FER)
         m.bloc((s * 47.064, 32.4, 78.029), (24.911, 1.663, 24.311), ANTHRACITE, FER)
         for i in range(6):
@@ -225,13 +224,22 @@ def ogive_du_palais(m):
     n = m.echelle(18, 12, 8)
 
     def profil(r, y):
-        return [(r, -0.84)] + [(u, 12.91 + v) for u, v in ogive(r, y, n)]
+        # Pointe à deux naissances presque tangentes au piédroit.
+        # L'arrondi ralentit avant la clef et laisse lire la pointe de loin.
+        def point(i):
+            t = i / n
+            q = 1.0 - t
+            return r * q * (q * q + 3 * q * t + 2.043 * t * t), 12.91 + y * t * (
+                1.398 * q * q + 1.993 * q * t + t * t
+            )
 
-    cintre(m, profil(8.574, 8.94), 29.79, 24.436, 136.249, 129.478, PERLE, GRÈS, voute="495267")
+        return [(r, -0.84)] + [point(i) for i in range(n + 1)]
+
+    cintre(m, profil(8.574, 8.27), 29.79, 24.436, 136.249, 129.478, PERLE, GRÈS, voute="495267")
     for r, h, z, ep, c, mat in (
-        (8.544, 8.94, 136.211, 0.271, ANTHRACITE, FER),
-        (8.978, 9.443, 136.312, 0.196, ETAIN, FER),
-        (9.329, 9.807, 136.303, 0.082, BRONZE, LAITON),
+        (8.544, 8.27, 136.211, 0.271, ANTHRACITE, FER),
+        (8.978, 8.73, 136.312, 0.196, ETAIN, FER),
+        (9.329, 9.147, 136.303, 0.082, BRONZE, LAITON),
     ):
         if m.lisible or ep > 0.214:
             voussure(m, profil(r, h), z, ep, c, mat, n=m.echelle(8, 6, 4))
@@ -358,7 +366,7 @@ def colonnade(m, s):
                 (20.465, 1.912),
                 (21.071, 1.912),
             ],
-            "474755",
+            "454454",
             FER,
             n,
             nuance=0.036,
@@ -380,10 +388,10 @@ def colonnade(m, s):
                     for k in (-1, 1):
                         m.bloc((k * 1.856, 8.678, 0.214), (0.423, 11.029, 0.257), ANTHRACITE, FER)
                         m.bloc((k * 1.856, 8.679, 0.364), (0.054, 10.773, 0.081), "346788", ÉMAIL)
-                    m.disque(0, 5.035, 0.328, 0.666, NUIT, FER, 16, 0.47)
-                    anneau(m, (0, 5.032, 0.539), 0.59, 0.086, 0.056, BLEU, FER)
-                    m.disque(0, 5.036, 0.581, 0.411, "162139", ÉMAIL, 16, 0.168)
-                    m.disque(0, 5.036, 0.706, 0.081, LUNE, FEU, 12, 0.162)
+                    m.disque(0, 16.035, 0.328, 0.666, NUIT, FER, 16, 0.47)
+                    anneau(m, (0, 16.032, 0.539), 0.59, 0.086, 0.056, BLEU, FER)
+                    m.disque(0, 16.036, 0.581, 0.411, "162139", ÉMAIL, 16, 0.168)
+
     x = 7.513 * s
     for h, w, d, c in (
         (0.034, 0.414, 0.326, ANTHRACITE),
@@ -405,7 +413,7 @@ def colonnade(m, s):
             continue
         for k in range(1, 9):
             zz = z + k * 4.277 / 9
-            m.bloc((x, 0.533, zz), (0.173, 0.74, 0.144), ANTHRACITE, FER)
+            m.bloc((x, 0.533, zz), (0.172, 0.74, 0.184), ANTHRACITE, FER)
             if m.pres:
                 m.bloc((x, 0.289, zz), (0.237, 0.186, 0.223), FER_NOIR, FER)
                 m.bloc((x, 0.756, zz), (0.224, 0.164, 0.225), BLEU, FER)
@@ -429,7 +437,10 @@ def cour_du_palais(m):
         m.bloc((s * 15.774, 11.558, 132.54), (3.211, 25.948, 5.121), ANTHRACITE, FER)
         m.bloc((s * 18.793, 16.877, 131.547), (4.697, 15.148, 2.777), BLEU, FER)
         courtine(m, s * 30.801, 24.836, 133.417, 7.246, 25.674, "Palais/Tenture/" + str(s))
-        courtine(m, s * 17.134, 23.742, 135.067, 3.113, 14.224, "Palais/Autour/" + str(s))
+        courtine(m, s * 17.134, 23.742, 135.067, 4.27, 24.852, "Palais/Autour/" + str(s))
+        courtine(m, s * 22.416, 24.336, 135.381, 4.932, 25.336, "Palais/Pendantes/" + str(s))
     ogive_du_palais(m)
+    debut = len(m.sommets)
     with m.repere(y=-0.162, z=144.131):
         arbre_du_parvis(m)
+    proportionner(m, debut, (1.54, 1.395, 1.195), (0, -0.162, 144.131))
