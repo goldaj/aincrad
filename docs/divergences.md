@@ -1234,7 +1234,7 @@ SAO 1, début du chapitre 13, donne コリニア comme nom sur la carte du 75ᵉ
 
 **Incidence sur la carte**
 
-Une seule ville. Conserver コリニア comme identifiant, Collinia comme transcription de travail et Yurinia comme anomalie de la piste.
+Une seule ville. Conserver コリニア comme identifiant, Collinia comme transcription de travail et Yurinia comme anomalie de la piste. L'[extrait allemand du manga de Nakamura, PDF p. 20](https://api.pageplace.de/preview/DT0400.9783842021655_A25163077/preview-9783842021655_A25163077.pdf#page=20) emploie la graphie Colinia et indique le 75ᵉ le jour du duel ; c'est une autre transcription dans une adaptation, non nouvelle localité.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
