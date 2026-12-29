@@ -8,6 +8,7 @@ from random import Random
 from maillage import X, Y, Z, rotation
 from urbus_lisiere import affleurement
 from urbus_plan import DOSSIER, contient, local
+import urbus_vallon as vallon
 
 
 def _rives(g):
@@ -39,6 +40,13 @@ def _rives(g):
                         q.x * 0.184 + q.z * 0.068
                     )
                     a = r.random() * tau
+                    if aride > 0.13:
+                        # Les touffes suivent le lit des eaux anciennes.
+                        vague = sin(0.056 * q.x - 0.118 * q.z) + 0.711 * cos(
+                            0.442 * q.z + 0.077 * q.x
+                        )
+                        if r.random() < aride * (0.673 - 0.489 * vague) and d < 8.0:
+                            continue
                     if d < 3.1 or i < 10:
                         nom = (
                             "HerbesFolles"
@@ -51,7 +59,9 @@ def _rives(g):
                     ):
                         if r.random() > 0.16:
                             continue
-                        nom = "Gres" + str(r.randrange(3))
+                        nom = ("GresEclats" if aride > 0.43 else "Gres") + str(
+                            r.randrange(3)
+                        )
                         e = r.uniform(0.214, 1.049)
                     elif r.random() < 0.85 - aride * 0.39:
                         nom = "Chaume" + str(
@@ -179,5 +189,6 @@ def installer(g):
     try:
         _arbres(g, _gres(g))
         _rives(g)
+        vallon.installer(g)
     finally:
         g.appuis = principal

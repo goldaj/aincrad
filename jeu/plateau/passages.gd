@@ -11,6 +11,7 @@ const Halte=preload("res://plateau/halte.gd")
 var halte:Halte
 var registre:Dictionary={}
 var verre:ShaderMaterial
+var entree_vallee_ms:Dictionary={}
 
 func _haut() -> Vector3:
 	var a:Array=plan.axe[-1]
@@ -274,7 +275,8 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
-		if nom.begins_with("Appuis") or nom.begins_with("Relief") or (vallee and nom in ["Roches","Porte"]):
+		var terrain:=nom.begins_with("Relief") and not (vallee and nom.ends_with("_Fond"))
+		if nom.begins_with("Appuis") or terrain or (vallee and nom in ["Roches","Porte"]):
 			var forme:=CollisionShape3D.new()
 			var f:=mesh.create_trimesh_shape()
 			f.backface_collision=true
@@ -366,10 +368,13 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 
 
 func vers_urbus(id:int) -> void:
+	var debut:=Time.get_ticks_usec()
 	var d:Dictionary=monde._json("urbus")
 	var attente_avant:=fondu
 	if actif(): liberer()
 	dossier="res://art/urbus/"
+	var lecture:=Time.get_ticks_usec()
+	for cle in ["vallee","quartiers","ouest"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
@@ -379,6 +384,7 @@ func vers_urbus(id:int) -> void:
 		dossier="res://art/passages/"
 		joueur.repartir(42)
 		return
+	var charge:=Time.get_ticks_usec()
 	fondu=attente_avant
 	entree=id
 	site="Urbus"
@@ -391,8 +397,11 @@ func vers_urbus(id:int) -> void:
 	vallee=Urbus.new()
 	monde.plateau.suspendre()
 	vallee.construire(self)
+	var lots:=Time.get_ticks_usec()
 	_coque(banques.vallee)
+	var ville:=Time.get_ticks_usec()
 	_coque(banques.ouest)
+	var ouest:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
@@ -409,7 +418,10 @@ func vers_urbus(id:int) -> void:
 	if id==Urbus.PLACE: avis="Les sept passerelles    ·    M   Carte"
 	if Urbus.PISTES.has(id): avis=Urbus.POINTS[id]+"    ·    Tab   Mini-carte    ·    M   Carte"
 	jeu.interface.hud.avis(avis,5.2)
-	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id})
+	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
+		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
+		"presentation":(Time.get_ticks_usec()-ouest)*.001}
+	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
 	var a:Array=SEUILS[id]

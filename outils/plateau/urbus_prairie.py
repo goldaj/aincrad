@@ -105,6 +105,10 @@ def _sous_bois(g):
         for p in ps
     ]
     for nom, (x, y, z, angle, e, hauteur, _) in arbres:
+        # Garder le domaine de tirage de la première vallée. Les nouvelles
+        # rives ont leur propre suite, sans redistribuer le sous-bois d'Urbus.
+        if x < -389 or (x < -244 and not -85 <= z < 195):
+            continue
         if not contient(x, z) or hypot(x, z) < 172 or z < -333.0 or x > 944:
             continue
         if abs(y - g.carte.mesure(x, z)) > 0.43 or r.random() < 0.188:

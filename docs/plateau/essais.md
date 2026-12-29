@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Finition du vallon · Phase 7
+
+Le 29 décembre, le premier essai après le relief a trouvé un contrefort en travers de la voie au point 120. Le générateur réserve désormais la distance à la piste, la demi-longueur d’un segment et la largeur du passage avant de construire chaque avancée. Les 423 points testés dans le vallon redeviennent libres. Le parcours dédié passe 34 contrôles. Il atteint à pied la lèvre sud du guet, sonde le regard vers le fond et revient par la rampe ouest. Depuis le point local (−1 640, 9,647, 744,101), le rayon atteint (−1 640, 3,2, 750) sans obstacle. [Positions et rendus](passages.md#la-savane-et-le-vallon-des-deux-roches).
+
+Le relief lointain est visible au-delà de l’enceinte de la visite. La construction des contacts s’arrête désormais à une bande de sécurité de 16 m autour du contour, cellules tangentes comprises. Les trois scènes sont demandées ensemble. Les 506 176 triangles du terrain ont été comparés dans les GLB avant et après découpage, indépendamment de leur ordre. Mêmes positions, même orientation et mêmes coordonnées UV, dont 266 112 triangles du côté d’Urbus et 240 064 à l’ouest. Parmi eux, 186 508 conservent une surface de contact. L’épreuve de jointure contrôle toujours les 352 segments.
+
+Dans le projet sans écran, deux séries dédiées de trois réouvertures donnent 3,42 / 3,56 / 3,48 s avant puis 2,24 / 2,07 / 2,40 s après. Le poids principal reste la construction des contacts. Les deux changements sont mesurés ensemble. Un premier passage avec d’autres travaux simultanés allait de 6,27 à 10,96 s avant le découpage. Ces résultats ne garantissent pas le temps de transition sur une machine occupée. Après découpage, les 2 591 840 comparaisons du relais des lots sont conformes. L’album du secteur donne 33 contrôles et 28 prises de vue. La traversée générale du projet compte 149 contrôles réussis.
+
 ## De la porte ouest au vallon · Phase 6
 
 Le 29 décembre avec le projet Godot. Le [contrôle des GLB](../../outils/plateau/couture_002.py) confirme 353 sommets identiques en XYZ et UV et 352 arêtes continues sur les 2 250 m du raccord. Le [bilan de la V1](../../outils/plateau/couverture_002.py) trouve 32 centres de repères sur 129 dans le contour et 5 327,92 m sur 57 366,74 m de tracés de surface. Ces mesures en plan incluent les chemins qui traversent la zone sans avoir été réalisés.

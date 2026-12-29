@@ -131,27 +131,54 @@ class Urbus:
         self._limites()
 
     def _nappe(self, nom, colonnes):
-        o = self.lot("Relief_" + nom, "Prairie")
+        # Conserver tous les triangles de la vue. Seul le contact dans
+        # l'enceinte et dans une bande d'appui hors des murs est utile.
         q = self.carte
-        # Les sommets partagés réduisent le volume de la source. UV porte
-        # l'écart signé à la piste et la distance au dernier segment valide.
-        n = len(colonnes)
         debut = int(EST.searchsorted(colonnes[0]))
-        uv = []
-        for j, z in enumerate(SUD):
-            for i, x in enumerate(colonnes):
-                k = debut + i
-                o.sommets.append((float(x), -float(z), float(q.h[j, k])))
-                uv.append((float(q.u[j, k]), 1.0 - float(q.v[j, k])))
-                if not i or not j:
-                    continue
-                a = j * n + i
-                for indices in [(a - n - 1, a - 1, a - n), (a, a - n, a - 1)]:
-                    o.faces.append(indices)
-                    o.uv.extend(uv[k] for k in indices)
-        o.types = [PLEIN] * len(o.faces)
-        o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
-        o.uv2 = [(0.0, 1.0)] * len(o.uv)
+        bord = self.plan["contour"]
+        visites = {}
+        for j in range(len(SUD) - 1):
+            z, fin = float(SUD[j]), float(SUD[j + 1])
+            intervalles = sorted(
+                a
+                for (a, b), (_, d) in zip(bord, bord[1:] + bord[:1])
+                if min(b, d) <= (z + fin) * 0.5 < max(b, d)
+            )
+            assert len(intervalles) % 2 == 0
+            plages = list(zip(intervalles[::2], intervalles[1::2]))
+            # Les faces touchant la bordure ou les angles rentrants sont
+            # aussi portantes, même si leur milieu est hors du contour.
+            for (a, b), (c, d) in zip(bord, bord[1:] + bord[:1]):
+                if min(b, d) - 16 <= fin and max(b, d) + 16 >= z:
+                    plages.append((min(a, c) - 16, max(a, c) + 16))
+            for i in range(len(colonnes) - 1):
+                x, bout = float(colonnes[i]), float(colonnes[i + 1])
+                appui = any(a <= bout and b >= x for a, b in plages)
+                cle = f"{nom}_{i // 96}_{j // 88}" if appui else nom + "_Fond"
+                if cle not in visites:
+                    visites[cle] = (self.lot("Relief_" + cle, "Prairie"), {}, [])
+                o, indices, uv = visites[cle]
+                sommets = []
+                for v, u in ((j, i), (j + 1, i), (j, i + 1), (j + 1, i + 1)):
+                    if (v, u) not in indices:
+                        k = debut + u
+                        indices[v, u] = len(o.sommets)
+                        o.sommets.append(
+                            (float(colonnes[u]), -float(SUD[v]), float(q.h[v, k]))
+                        )
+                        uv.append((float(q.u[v, k]), 1.0 - float(q.v[v, k])))
+                    sommets.append(indices[v, u])
+                a, b, c, d = sommets
+                for face in [(a, b, c), (d, c, b)]:
+                    o.faces.append(face)
+                    o.uv.extend(uv[k] for k in face)
+        assert sum(len(o.faces) for o, _, _ in visites.values()) == 2 * (
+            len(colonnes) - 1
+        ) * (len(SUD) - 1)
+        for o, _, _ in visites.values():
+            o.types = [PLEIN] * len(o.faces)
+            o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
+            o.uv2 = [(0.0, 1.0)] * len(o.uv)
 
     def _limites(self):
         # Toujours hors du contour jouable, y compris dans les angles rentrants.

@@ -235,7 +235,19 @@ La prochaine passe porte sur les détails à l’intérieur de ce contour. Garde
 
 **Chantier du 002, 29 décembre.** Depuis la porte ouest, suivre la route au milieu des grandes herbes. Elle rejoint la savane après 1 014 m puis redescend sur 700 m entre les roches. Au fond, le chemin tourne vers les terres nues. Les 80 premiers mètres de cette troisième piste sont ouverts. Sur la carte des passages, les boutons **Savane de l’ouest** et **Vallon des deux roches** donnent accès à la fin de chaque grand tronçon. Le plan du 002 comporte désormais quinze étapes et six accès.
 
+| [Les hautes gerbes, premier virage](passages/savane_gerbes.png) | [Les grands arbres de la savane](passages/savane_ombelles.png) |
+|---|---|
+| [![Piste entre les gerbes](passages/savane_gerbes.png)](passages/savane_gerbes.png) | [![Couronnes étalées sur la plaine](passages/savane_ombelles.png)](passages/savane_ombelles.png) |
+
+Les [deux roches](passages/savane_deux_roches.png) s’écartent à l’entrée du vallon. Depuis le [survol](passages/savane_vol_vallon.png), les bancs du sud se succèdent en longues marches. Des cheminées plus hautes découpent la rive nord. Le [plan de la vallée](passages/savane_plan_goulet.png) distingue les deux points voisins, au fond et sur le replat. Ces vues du 29 décembre sont celles du projet. Les formes du grès, les éboulis et les arbres en parasol prolongent les indications du texte. Aucune planche de l’animé de 2012 consultée ne fixe cette perspective.
+
 Le replat est au nord du coude. Pour l’atteindre à pied, suivre la piste vers l’ouest sur une quarantaine de mètres. Remonter le flanc à droite puis longer la rive haute en revenant vers l’est. L’écart vertical de 5 m et l’ordre des paysages viennent du [récit de Rondo, Interlude, témoin anglais](../../etages/002.md). Le côté nord, l’approche à pied et la forme des dalles sont des choix du projet. Garder la vue dégagée depuis la lèvre, le passage bas dans les deux sens et les futures arrivées depuis les terres arides.
+
+| Au pied de la roche | Au bord du replat, regard vers le sud |
+|---|---|
+| [![Joints de grès et petites touffes dans les ressauts](passages/savane_pied_replat.png)](passages/savane_pied_replat.png) | [![Au pied du guet, la piste reste visible derrière la lèvre](passages/savane_guet.png)](passages/savane_guet.png) |
+
+Pour retrouver ce regard en jeu, se placer environ neuf mètres au sud du repère 15, juste avant le décrochement. Viser le milieu du sentier puis faire un pas de côté et regarder [vers Urbus, à l’est](passages/savane_guet_est.png). L’examen depuis la hauteur des yeux laisse ouverte la vue plus basse du texte.
 
 ## Reconnaissance et raccords
 
@@ -284,6 +296,8 @@ Pour la [tour](../../outils/plateau/ascension_blender.py) et la [vallée](../../
 Pour la 0.6.1, le principe des [retraits à épaisseur régulière de Blender](https://docs.blender.org/manual/id/4.5/modeling/meshes/editing/face/inset_faces.html) a servi au dessin des filets et des panneaux. Le générateur construit ces formes dans le maillage. Dans Godot, les [portées et la marge de changement de représentation](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont guidé le relais des couronnes et des lianes. La [gestion du couvert](../../jeu/plateau/urbus.gd) mesure la distance à chaque boîte en trois dimensions et conserve 7 m de marge au retrait. Les réglages manuels et Max restent prioritaires. Le [masquage des volumes cachés](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html) emploie des boîtes en retrait des façades et de la mesa lorsque le moteur active ce calcul. Les quatre ouvertures et les toits restent dégagés.
 
 Le [tutoriel sur la construction d’une surface à partir d’une grille](https://blender.stackexchange.com/questions/295630/generate-terrain-from-heightmap-array/332217) a servi au partage des sommets par lignes et colonnes. La [grille du 002](../../outils/plateau/urbus_plan.py) reste unique. Blender livre deux terrains découpés à X local −425 m, soit −1 425 m dans le plateau, avec la même diagonale de contact et les mêmes coordonnées de texture. La [vérification de jointure](../../outils/plateau/couture_002.py) lit les deux exports. La carte reprend leur interpolation. Les [principes de disposition en grille](https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html) servent au rangement des quinze étapes dans deux colonnes du cadre existant.
+
+Le principe des [coupes intermédiaires entre boucles dans Blender](https://docs.blender.org/manual/en/4.2/modeling/meshes/editing/edge/bridge_edge_loops.html) a servi aux plaques du [vallon](../../outils/plateau/urbus_vallon.py). Les points de chaque lit sont reliés dans le même ordre. Les ressauts et les teintes changent avec la hauteur. Leurs faces portent le joueur. Les [lectures en arrière-plan](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) sont lancées ensemble avant de récupérer chaque scène dans Godot.
 
 Pour les cloches, le [guide des sources spatiales de Godot](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html) a servi au choix du lecteur 3D et de sa portée. Le générateur inscrit dans le plan les deux points d’émission issus des volumes de bronze. Les deux lecteurs utilisent le son de cloche déjà présent dans le jeu. Le maître conserve le volume choisi par le visiteur. La réponse reste possible à l’arrêt et s’annule à la sortie du quartier.
 

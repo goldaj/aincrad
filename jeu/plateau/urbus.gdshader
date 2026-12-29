@@ -192,8 +192,21 @@ void fragment() {
 			float ocre=smoothstep(.35,.759,.5*foin+.275*ep+.35*lande);
 			prairie=mix(prairie,prairie*vec3(2.07,1.31,.815)+vec3(.118,.054,.009),sec*(.283+.717*ocre));
 			poudre*=mix(vec3(1.),vec3(1.14,.841,.71),rives);
+			// Les écoulements coupent la pente et rejoignent le fond.
+			// Des plages de gravier et des liserés clairs longent les lits.
+			float val=smoothstep(1180.,1520.,-rue.x);
+			vec2 lit_sec=vec2(.992*rue.x+.178*rue.y,rue.y);
+			float zone=texture(bruit,lit_sec*vec2(.091,.027)+ep*.129).r;
+			float alluvion=texture(bruit,lit_sec*vec2(1.37,.603)+.33*zone).r;
+			float argile=smoothstep(.33,.697,.471*zone+.295*ep+.23*alluvion+.139*grain);
+			float chenal=1.-smoothstep(.043,.134,abs(.64*zone+.29*ep+.17*lande-.53));
+			vec3 brique=mix(vec3(.39,.17,.078),vec3(.813,.512,.236),(.73*zone+.34*grain));
+			brique*=.562+1.94*dot(gazon.albedo,vec3(.25,.5,.25));
+			prairie=mix(prairie,brique,val*(.17+.54*argile+.17*chenal));
+			prairie*=1.+val*(.436*(alluvion-.473)+.943*(grain-.533)-.183*chenal);
+			poudre*=1.+val*(.649*(alluvion-.479)+.23*(ep-.38)-.113*chenal);
 			float sable=smoothstep(1582.,1724.,-rue.x+62.*(ep-.5));
-			prairie=mix(prairie,vec3(.63,.38,.185)*(.413+.837*grain+.227*lande),sable*(.722+.267*foin));
+			prairie=mix(prairie,vec3(.63,.38,.185)*(.327+.777*grain+.272*lande+.273*alluvion),sable*(.46+.263*foin));
 		}
 		teinte=mix(prairie,poudre,chemin);
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;

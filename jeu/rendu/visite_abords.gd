@@ -111,9 +111,9 @@ const VUES_SAVANE=[
 	["deux_roches",-1450.,632.,-1551.,711.,.014],
 	["goulet",-1538.,703.,-1598.,747.,.007],
 	["pied_replat",-1640.,750.,-1640.,735.,.206],
-	["guet",-1640.,739.3,-1640.,750.,-.446],
-	["guet_est",-1644.,739.2,-1595.,749.,-.16],
-	["guet_ouest",-1636.,739.2,-1688.,750.,-.139],
+	["guet",-1640.,744.15,-1640.,750.,-.819],
+	["guet_est",-1643.,743.68,-1595.,757.,-.294],
+	["guet_ouest",-1636.,743.42,-1688.,756.,-.237],
 	["issu",-1666.,750.,-1724.,754.,.04],
 	["borne",-1719.,753.,-1724.,754.,-.128],
 ]
@@ -291,9 +291,32 @@ func _ouest(d:Dictionary) -> bool:
 		var sol:Vector3=passages.appui(passages.salle.position+Vector3(q.x,13.,q.y))
 		par_le_flanc.append([q.x,q.y,sol.y-.061])
 	if not await _chemin("replat",par_le_flanc): return false
+	if not await _guet(): return false
 	if not await _chemin("replat_retour",par_le_flanc): return false
 	for cle in ["vallon","herbes"]:
 		if not await _chemin(cle+"_retour",d.pistes[cle]): return false
+	return true
+
+func _guet() -> bool:
+	var centre:Vector3=passages.salle.position
+	var rebord:=centre+Vector3(-1640.,8.06,744.15)
+	var haut:=centre+Vector3(-1640.,8.,735.)
+	var fond:=centre+Vector3(-1640.,3.2,750.)
+	var appui:Vector3=passages.appui(rebord+Vector3.UP)
+	_ok(appui.is_finite() and appui.distance_to(rebord)<.14,"levre")
+	if not appui.is_finite(): return false
+	var heurts:int=joueur.nbr_collisions
+	if not await _suivre(rebord):
+		_ok(false,"acces_levre")
+		return false
+	var regard:Vector3=joueur.position+Vector3.UP*1.61
+	var vise:Vector3=passages.deplacement(regard,fond-regard)
+	print("Vue du guet ",regard-centre," vers ",vise-centre)
+	_ok(vise.distance_to(fond)<.002 and joueur.is_on_floor(),"fond_visible")
+	if not await _suivre(haut):
+		_ok(false,"sortie_levre")
+		return false
+	_ok(heurts==joueur.nbr_collisions and joueur.position.distance_to(haut)<.14,"retour_levre")
 	return true
 
 func _bords() -> void:
@@ -564,9 +587,14 @@ func _cadence_abords() -> void:
 	var palier:Vector3=passages.appui(passages.salle.position+Vector3(935.16,25.,-403.42))
 	joueur.placer(palier,-PI*.5,-.129,true)
 	await _chronometrer(Vector3.RIGHT)
-	for pose:Array in [["sortie",0.,237.,0.,280.],["carrefour",0.,319.,-1.,330.],
+	var prises:=[["sortie",0.,237.,0.,280.],["carrefour",0.,319.,-1.,330.],
 			["pature",-9.,353.,-18.,376.],["coude",-230.,3.7,-260.,18.],
-			["herbes",-338.,66.,-366.,77.]]:
+			["herbes",-338.,66.,-366.,77.]]
+	if "--savane" in controle.args:
+		prises.append_array([["jointure",-422.,89.7,-449.,94.],["epis",-582.,122.,-604.,134.],
+			["savane",-1069.,379.5,-1104.,396.],["goulet",-1538.,703.,-1598.,747.],
+			["vallon",-1640.,750.,-1678.,750.]])
+	for pose:Array in prises:
 		ident="cadence_"+pose[0]
 		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],11.,pose[2]))
 		joueur.placer(q,atan2(pose[1]-pose[3],pose[2]-pose[4]),-.064,true)

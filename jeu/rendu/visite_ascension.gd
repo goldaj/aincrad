@@ -144,6 +144,7 @@ func _charge() -> void:
 		v.suivre(joueur.position-passages.salle.position)
 		var echantillon:={"ouverture_ms":.001*attente,"lots":v.couvert.size(),"prets":prets,"visibles":utiles,
 				"suivi_ms":dt[100],"p95_ms":dt[189],"pic_ms":dt[-1]}
+		echantillon["etapes_ms"]=passages.entree_vallee_ms
 		var cle:="ouverture_002_"+str(tour)
 		print(cle," ",echantillon)
 		controle.mesures[cle]=echantillon
