@@ -3758,7 +3758,7 @@ Le passage en chinois traditionnel du tome 2 donne une longueur totale voisine d
 
 **Incidence sur la carte**
 
-Conserver un trajet d’environ 30 m. Le considérer comme une longueur totale est une lecture possible à contrôler. L’ancienne exclusion catégorique de cette lecture était trop forte. Ne pas contraindre la profondeur des grottes ni l’étendue des falaises.
+Conserver un trajet d’environ 30 m. Le considérer comme une longueur totale est une lecture possible à contrôler. L’ancienne exclusion catégorique de cette lecture était trop forte. Ne pas contraindre la profondeur des grottes ni l’étendue des falaises. La relecture T2 §2614–2617 confirme ce terme et l'attente de groupes à la sortie, mais pas le début du parcours ni une aire d'attente construite. [Contrôle de lecture](sources/sao-1-2.md#relecture-du-témoin-t2--26012700).
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
