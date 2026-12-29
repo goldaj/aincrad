@@ -2,6 +2,28 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les terrasses du levant
+
+Les [sources, le balcon et les vergers](passages.md#de-la-spire-aux-vergers-du-levant) prolongent le flanc sur la V1. La piste suit 824 points sur 4 114,35 m. La piste rouge et celle des vergers commencent dans l’autre sens au pressoir. La projection au sol couvre 14,4322 km² sur 77,2882. Le contour contient 97 centres sur 129 et 36 449,08 m sur 57 366,74 m de tracés de surface, dont 37 en entier, 6 en partie et 5 hors contour. La sente d’environ 603 m ajoutée aux sources reste hors de ces longueurs V1.
+
+Le premier atelier a cherché des contacts absents sur une scène de terrain. Le deuxième a rencontré un fond entièrement extérieur au périmètre de marche dans la banque centrale. Les contacts s’appliquent aux pièces accessibles. La comparaison de la surface visible contrôle aussi les fonds. Les **18 jonctions** ont conservé les mêmes positions XYZ et les mêmes UV0. Le contrôle de ressources a vérifié 59 banques, 768 maillages de tour et de vallée, 58 787 centres d’arbres distincts, 12 435 positions sur le champ des chemins et 91 fichiers par empreinte. Les six fonds couvrent 7 401 × 8 873 m au pas du mètre.
+
+La première marche du projet a passé **100 contrôles**. Les 17 parcours totalisent 10 557,78 m, sans choc, reprise ou perte d’appui. Le plus grand pas vertical mesure 25,31 mm. Les 2 472 sondages du flanc ont un écart maximal de 7,56 mm. L’essai inclut les fonds des trois vasques, l’accès depuis la route, les quatre allers-retours entre les rangées, le séchoir et le pressoir, neuf appuis sur chacun des six sommets et deux poses en vol. L’album initial comporte 37 vues sur 53 contrôles. La craie et son raccord conservent 85 contrôles conformes.
+
+Le test de secteurs passe 10 contrôles sur 10. Les 10 892 sondages comprennent 3 990 points de jonction. Les 18 visées contre les troncs conservent leurs trois distances à moins de 1 mm. À la porte, 37 secteurs sur 15 910 et 16 411 triangles sur 3 060 379 sont chargés. Le 95ᵉ centile vaut 2,569 ms. Le pic à 364,613 ms sur le parcours technique exige une nouvelle mesure isolée avant de conclure sur la fluidité. La stéréo simulée ne valide pas le confort en casque.
+
+Après la [défaillance de l’export précédent](#export-de-la-cascade-et-de-la-spire), le contrôle ciblé des toits passe 22 sur 22. Les rayons atteignent les 246 versants des 123 bâtiments avec **0,196 mm** d’écart maximal. La pente autorise 182 des 246 poses et le joueur se pose sur le toit ouest. La montée complète depuis la tour du 001 et le retour passent **162 contrôles sur 162** dans le projet.
+
+Après l’examen des vues, des concrétions interrompent le contour régulier des vasques. Les pentes des vergers et les claies du séchoir portent feuillage et récolte. Le second parcours passe les 100 contrôles du premier. L’album léger donne 37 vues sur 53 contrôles. Un dernier filtre écarte 136 éléments de prairie ou éclats de roche du périmètre des eaux, y compris un recul de 8 % autour des vasques. Après ce retrait, l’essai de charge du projet passe 21 contrôles.
+
+L’export Windows **Sources et vergers** du 29 décembre est un jalon de la branche du 002. Les 14 fichiers du ZIP pèsent ensemble 1 044 437 906 octets après compression. Empreinte SHA-256 de l’archive `8a18facd8cdb907e60f8ba3fa1d1d127d7fedfacad95690a4c8124ab2a1ea95d`. Les 37 vues illustrant la finition proviennent de l’essai de cet exécutable avec 53 contrôles conformes.
+
+## Export de la cascade et de la spire
+
+Le paquet local issu de `4da1789` contient 14 fichiers. Le ZIP pèse 989 797 848 octets et porte l’empreinte SHA-256 `7a74e0b83d6dbd66db88b092fbcf6d338b4a0f77f57e371843549882669ca84d`. Les dix essais de cet exécutable donnent **784 contrôles réussis sur 785**. La cascade (82), la mare (74), la charge (21), les secteurs (10), la stéréo simulée (37), les vues en mode léger (38), le sommet du labyrinthe (35), les abords (281) et les raccords (45) passent. Les relevés incluent 26 vues légères et deux vues stéréo. Les 9 161 sondages de sol comprennent 3 378 échantillons de jonction. À l’arrivée, 37 secteurs et 16 043 triangles sont actifs sur les 2 825 165 triangles découpés.
+
+Le dernier essai, la montée du 001, donne 161 sur 162. Le contrôle `urbus_rampants` a signalé 230 écarts sur 246 versants. Depuis le seuil, les rayons de cet essai interrogeaient le monde physique directement, sans charger les secteurs des maisons éloignées. Les mesures de la nef et de Taran procédaient aussi par requête directe. La révision suivante passe par `Passages.sonder` pour ces visées, les appuis et les déplacements en vol. Elle conserve les normales, la hauteur attendue et la tolérance de 6 cm sur les toits. L’archive initiale conserve son résultat d’origine.
+
 ## La piste de brume et la spire
 
 Le [chemin entre les vasques](passages.md#de-la-mare-à-la-spire-par-les-filets-dargent) porte la surface accessible à **12,4654 km² sur 77,2882** en projection horizontale. Le contour inclut 92 des 129 centres, soit 71,32 %. Il contient 32 071,33 m sur 57 366,74 m de pistes de surface, soit 55,91 %. Sur ces tracés, 36 sont entiers, 6 partiels et 6 extérieurs. L’aire, les abscisses et les centres mesurent trois couvertures différentes. La piste de brume compte 467 stations d’échantillonnage et le début du flanc 24. Les mêmes coordonnées se lisent depuis la mare dans le sens inverse de la V1.

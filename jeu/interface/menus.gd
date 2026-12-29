@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71],"Mare":[72,73,74,75,76,77,78,79],"Craie":[80,81,82,83,84,85,86,87]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71],"Mare":[72,73,74,75,76,77,78,79],"Craie":[80,81,82,83,84,85,86,87],"Levant":[88,89,90,91,92,93,94,95,96]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -692,7 +692,14 @@ func _zoom_urbus(quartier:bool) -> void:
 	var parvis:bool=carte.accent in PARCOURS_002["Parvis"]
 	var mare:bool=carte.accent in PARCOURS_002["Mare"]
 	var craie:bool=carte.accent in PARCOURS_002["Craie"]
-	if quartier and craie:
+	var levant:bool=carte.accent in PARCOURS_002["Levant"]
+	if quartier and levant:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(4540.,4063.) if carte.accent in [89,90] else (Vector2(4380.,1960.) if carte.accent in [93,94,95] else Vector2(t[1],t[2]))
+		carte.pas=(366. if carte.accent in [89,90] else (176. if carte.accent in [93,94,95] else 221.))/carte.size.y
+		carte.queue_redraw()
+	elif quartier and craie:
 		carte.interieur=""
 		var t:Array=carte.plan.stations[carte.accent]
 		carte.centre=Vector2(3886.,6095.) if carte.accent in [81,82] else (Vector2(4450.,5090.) if carte.accent>=84 else Vector2(t[1],t[2]))
@@ -727,7 +734,7 @@ func _zoom_urbus(quartier:bool) -> void:
 		carte.queue_redraw()
 	elif quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else ("Craie" if craie else "Mare" if mare else "Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
+	vue_urbus.text="Vue vallée" if quartier else ("Levant" if levant else "Craie" if craie else "Mare" if mare else "Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
 
 func _groupe_002(i:int) -> void:
 	for j in secteurs_002.size():

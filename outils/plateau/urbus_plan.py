@@ -110,8 +110,54 @@ CONTOUR = [
     [4110, 5200],
     [4270, 5200],
     [4270, 4950],
-    [4563, 4950],
-    [4563, 5220],
+    [4540, 4950],
+    [4540, 4790],
+    [4700, 4790],
+    [4700, 4570],
+    [4560, 4570],
+    [4560, 4330],
+    [4320, 4330],
+    [4320, 3870],
+    [4820, 3870],
+    [4820, 4020],
+    [5120, 4020],
+    [5120, 3700],
+    [5240, 3700],
+    [5240, 3180],
+    [5060, 3180],
+    [5060, 3060],
+    [4800, 3060],
+    [4800, 2900],
+    [4660, 2900],
+    [4660, 2650],
+    [4500, 2650],
+    [4500, 2280],
+    [4194, 2280],
+    [4194, 1760],
+    [4580, 1760],
+    [4580, 1950],
+    [4780, 1950],
+    [4780, 2260],
+    [4950, 2260],
+    [4950, 2630],
+    [5130, 2630],
+    [5130, 2760],
+    [5360, 2760],
+    [5360, 2940],
+    [5540, 2940],
+    [5540, 3510],
+    [5670, 3510],
+    [5670, 4150],
+    [5510, 4150],
+    [5510, 4330],
+    [5320, 4330],
+    [5320, 4510],
+    [5090, 4510],
+    [5090, 4970],
+    [4830, 4970],
+    [4830, 5070],
+    [4610, 5070],
+    [4610, 5220],
     [4400, 5220],
     [4400, 5380],
     [4280, 5380],
@@ -238,7 +284,9 @@ PORTEES = {
     "corne": 1128,
     "bambou": 1901,
     "brume": 2328,
-    "flanc": 115,
+    "flanc": 4115,
+    "rouge": 185,
+    "vergers": 185,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -262,7 +310,7 @@ def contient(x, z):
 EST = np.array(
     sorted(
         set(range(-2350, 2776, 25))
-        | set(range(-1800, 4651, 5))
+        | set(range(-1800, 5701, 5))
         | set(range(3475,3506,1)) | set(range(3554,3581,1))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
@@ -331,7 +379,7 @@ class Quartier:
             donnees = troncons[cle]
             self.largeurs[cle] = donnees["largeur_m"]
             abscisses = [p[0] for p in donnees["points"]]
-            if cle in ("bambou", "brume", "flanc"):
+            if cle in ("bambou", "brume", "flanc", "rouge", "vergers"):
                 # La V1 atteint la forêt depuis le nord-est. Partir de la rosace.
                 self.routes[cle].reverse()
                 abscisses = [abscisses[-1] - d for d in reversed(abscisses)]
@@ -432,6 +480,8 @@ class Quartier:
             self.sillons["bambou"],
             self.sillons["brume"],
             self.sillons["flanc"],
+            self.sillons["rouge"],
+            self.sillons["vergers"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -536,6 +586,16 @@ class Quartier:
         mare_plan.relief(self, EST, SUD, h, d)
         import craie_plan
         craie_plan.relief(EST, SUD, h, d)
+        import sente_sources
+        import verger_002
+        sente_sources.relief(EST, SUD, h, d)
+        verger_002.relief(EST, SUD, h, d)
+        for u,v,y in ((4900.,2790.,3.565),(5550.,3850.,2.89)):
+            i=slice(*EST.searchsorted([u-100.,u+100.]))
+            j=slice(*SUD.searchsorted([v-100.,v+100.]))
+            r=np.hypot(x[j,i]-u,z[j,i]-v)
+            f=rampe((89.-r)/32.)*rampe((d[j,i]-5.8)/6.7)
+            h[j,i]+=(y-h[j,i])*f
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -802,12 +862,23 @@ class Quartier:
             ["Arche de la brume",4428,5114,"Le chemin de la mare passe entre les deux premiers groupes de la spire."],
             ["Spire orientale",4450,5090,"Se placer à la fourche et regarder au nord-ouest. L’aiguille la plus haute marque la fin du bois humide."],
             ["Surplomb du flanc",4467,5084,"Laisser l’arche dans le dos. Le chemin tourne vers les roches de droite."],
-            ["Échalier du flanc",4552,5037,"Le prochain tronçon se dirige vers les terrasses du verger."],
+            ["Pied du flanc",4552,5037,"Le sentier quitte le couvert humide et remonte au nord vers le grand balcon."],
+        ])
+        stations.extend([
+            ["Vers les sources",4944,4493,"Prendre à gauche en montant depuis la spire. La sente s’élève au-dessus de la forêt et passe entre deux parois claires."],
+            ["Sous les feuilles d’or",4600,4118,"Le dernier virage de la sente traverse un rideau d’arbres jaunes et donne sur la plus basse des vasques."],
+            ["Vasques de travertin",4540,4063,"Trois étages de pierre blonde retiennent les sources. Des rigoles perlent sur leur lèvre sud-est."],
+            ["Entrée du grand balcon",5550,3850,"Au coude oriental, regarder les quatre saillies au levant. L’autre direction conduit au bassin des sources."],
+            ["Lèvre de l’est",4900,2790,"Les ressauts de la lèvre claire se font face de chaque côté de la piste."],
+            ["Vergers du levant",4380,1960,"La piste du flanc rejoint les deux parcelles du verger. Entre les grands arbres, suivre les murets de pierres sèches."],
+            ["Pressoir des terrasses",4393,1954,"Le panier à douves se découvre sous le toit de tuiles. La vis en bois applique le plateau sur les fruits."],
+            ["Hangar de séchage",4368,1974,"De l’autre côté du chemin, la couverture de paille abrite des clayettes."],
+            ["Deux pistes",4211,1960,"À droite, la piste des vergers repart vers la corniche. À gauche, la piste rouge redescend vers Marome."],
         ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4)):
-            piste=self.pistes[{"roseaux":"bambou","cascade":"brume"}.get(cle,cle)]
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
+            piste=self.pistes[{"roseaux":"bambou","cascade":"brume","sources":"flanc","saillie":"flanc","levre":"flanc"}.get(cle,cle)]
             x, z, _ = piste[i]
             a, b, _ = piste[j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -822,6 +893,12 @@ class Quartier:
         departs["brume"] = [3567., 1.355, 7022., -16., 40.]
         departs["cascade"][3:] = [3886.-departs["cascade"][0],6084.-departs["cascade"][2]]
         departs["flanc"][3:] = [-19.17,-17.57]
+        import sente_sources
+        import travertin_002
+        import verger_002
+        sente=sente_sources.trace()
+        for nom, (u,v) in (("sources",sente[7][:2]),("saillie",(5550.,3850.)),("levre",(4900.,2790.)),("rouge",(4393.,1954.))):
+            departs[nom][3:] = [u-departs[nom][0],v-departs[nom][2]]
         import mare_plan
         import craie_plan
         from taran_carte import reseau
@@ -831,6 +908,8 @@ class Quartier:
             fonds=fonds(),
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
+            sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),
+            verger=[list(t) for t in verger_002.fruitiers()],
             montee=epaule,
             taran=json.loads(json.dumps(taran)),
             contour=CONTOUR,

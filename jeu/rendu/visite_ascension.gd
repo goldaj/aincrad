@@ -777,7 +777,6 @@ func _toitures() -> void:
 	var pire:=0.
 	var poses:=0
 	var centre:Vector3=passages.salle.position
-	var espace:=passages.get_world_3d().direct_space_state
 	for nom:String in passages.plan.motifs:
 		if not nom.begins_with("Maison") and not nom.begins_with("Echoppe"): continue
 		var i:=int(nom.right(1))
@@ -791,7 +790,7 @@ func _toitures() -> void:
 				var p:Vector3=centre+Vector3(t[0],t[1],t[2])+u*(s*1.41*t[4])
 				var niveau:float=p.y+t[5]*(h+toit+.152-1.41*pente+.1205*sqrt(1.+pente*pente))
 				var rayon:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*18.,p,passages.COUCHE)
-				var trouve:=espace.intersect_ray(rayon)
+				var trouve:Dictionary=passages.sonder(rayon)
 				if trouve.is_empty():
 					ecarts+=1
 					continue
@@ -806,7 +805,7 @@ func _toitures() -> void:
 	for x in [-2.49,2.49]:
 		var depart:=centre+Vector3(x,4.27,1.3)
 		var rayon:=PhysicsRayQueryParameters3D.create(depart,depart-Vector3.BACK*2.6,passages.COUCHE)
-		if espace.intersect_ray(rayon).is_empty(): libres+=1
+		if passages.sonder(rayon).is_empty(): libres+=1
 	_ok(libres==2,"arche_cinq_metres")
 
 func _cloches() -> void:

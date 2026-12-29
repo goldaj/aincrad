@@ -4,14 +4,14 @@
 
 ## Point de reprise
 
-**Phase 7 · piste de brume.** La [cascade, les gours et la spire](../plateau/passages.md#de-la-mare-à-la-spire-par-les-filets-dargent) sont accessibles depuis le [ponton nord](../plateau/passages.md#des-grands-roseaux-à-la-mare-des-racines). Voir les [mesures de la piste](../plateau/essais.md#la-piste-de-brume-et-la-spire) et la [gestion des contacts des troncs](../plateau/essais.md#les-troncs-sur-la-limite-des-secteurs). Repartir des premiers 115 m du flanc vers les sources et le verger. Prévoir une desserte à pied pour les vasques de travertin en retrait de la route. Garder les accès aux terrasses et le profil des saillies au balcon. Revenir ensuite à Marome et à la corniche.
+**Phase 7 · vergers du levant.** Depuis la [spire](../plateau/passages.md#de-la-mare-à-la-spire-par-les-filets-dargent), suivre le flanc par les [sources de travertin et la lèvre](../plateau/passages.md#de-la-spire-aux-vergers-du-levant). Garder les [essais du flanc et des toits](../plateau/essais.md#les-terrasses-du-levant) et le [chargement local des troncs](../plateau/essais.md#les-troncs-sur-la-limite-des-secteurs). Les 185 premiers mètres des deux pistes du verger sont ouverts. Réunir la piste rouge au filon, remonter par la corniche et revenir à la bifurcation des fossiles. Mesurer les contacts et la taille des banques avant d’ouvrir les pentes au centre du réseau.
 
 **Labyrinthe du 002.** Du [parvis](../plateau/passages.md#de-taran-au-parvis-du-labyrinthe), avancer de quatre mètres et appuyer sur E. Les [vingt niveaux et la porte aux racines](../plateau/passages.md#du-vestibule-à-la-porte-aux-racines) sont ouverts à la marche dans les deux sens. Les [essais du labyrinthe](../plateau/essais.md#les-vingt-niveaux-du-labyrinthe-du-002) suivent les 19 paliers et la reprise à +100 m. Conserver la halte hors de l’arène, les branches latérales et l’unique tour de spirale. Le projet s’arrête à l’aplomb de la sortie vers le 003. Conserver les [contrôles du seuil](../plateau/essais.md#la-rosace-et-le-parvis), de l’éclairage, de la charge des arbres et de [Taran](../plateau/essais.md#la-place-et-la-chambre-de-taran).
 
 **Suite en surface** · Le cheminement depuis la rosace se poursuit par l’est. Dans la [V1](../cartes/002-v1/README.md), les pistes des roseaux et de la brume se lisent à rebours depuis ce côté. Maintenir les accès et les vues du parvis pendant les travaux. L’ordre proposé ménage des retours par une autre voie.
 
 1. **Ouvert.** Prolonger la piste jusqu’aux grands roseaux, à la mare, aux deux bouts de son ponton et au départ de la brume. Vérifier la berge, la vue depuis le bois et la continuité jusqu’à la rosace.
-2. **Ouvert jusqu’à la spire.** Suivre la brume par la cascade et les gours, remonter de la spire au verger. Refermer le réseau oriental par la piste rouge de Marome, la corniche et la piste des fossiles.
+2. **Ouvert jusqu’aux vergers.** Suivre la brume par la cascade et les gours, remonter de la spire au verger. Refermer le réseau oriental par la piste rouge de Marome, la corniche et la piste des fossiles.
 3. Raccorder le désert et la voie haute de l’ouest à la citerne. Suivre l’oued jusqu’à l’aqueduc, le balcon jusqu’au col. Revenir au défilé par la traverse et la piste ocre.
 4. Monter à la grotte, construire le parcours intérieur de l’eau et le jardin. Revoir les plans intérieurs et tous les retours.
 5. Achever les secteurs intercalaires et le pourtour du disque, tester les détours en marche, en vol et au retour au sol. Reprendre les vues, le suivi des ressources et le contrôle de chaque région sur l’export combiné.
@@ -34,6 +34,8 @@ Utiliser `python -B outils/plateau/couverture_002.py --racine .`. Le contour pri
 | [Taran et chambre](../plateau/essais.md#la-place-et-la-chambre-de-taran) | 10,8710 / 77,2882 km² · 14,07 % | 76 / 129 · 58,91 % | 26 636,85 / 57 366,74 m · 46,43 % |
 | [Parvis](../plateau/essais.md#la-rosace-et-le-parvis) | 11,3057 / 77,2882 km² · 14,63 % | 86 / 129 · 66,67 %, dont 4 projections de la tour | 27 824,11 / 57 366,74 m · 48,50 % |
 | [Mare des racines](../plateau/essais.md#la-mare-et-le-ponton) | 11,8728 / 77,2882 km² · 15,36 % | 89 / 129 · 68,99 % | 29 895,87 / 57 366,74 m · 52,11 % |
+| [Spire](../plateau/essais.md#la-piste-de-brume-et-la-spire) | 12,4654 / 77,2882 km² · 16,13 % | 92 / 129 · 71,32 % | 32 071,33 / 57 366,74 m · 55,91 % |
+| [Vergers du levant](../plateau/essais.md#les-terrasses-du-levant) | 14,4322 / 77,2882 km² · 18,67 % | 97 / 129 · 75,19 % | 36 449,08 / 57 366,74 m · 63,54 % |
 
 Ces trois relevés ne disent rien de la qualité des vues ou du temps restant. Lors de la boucle de la fourche, le 29 décembre, l’évaluation de l’effort accompli était d’environ un quart, en tenant compte des lieux denses déjà travaillés, de la promenade hors piste à compléter, du travail sur Taran et des vingt niveaux de tour encore à faire.
 

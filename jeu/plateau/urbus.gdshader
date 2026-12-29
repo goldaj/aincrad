@@ -12,7 +12,8 @@ uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
 uniform float fin_falun;
-uniform vec4 fin_roseaux;
+uniform vec4 fin_rouge;
+uniform vec4 fin_vergers;
 uniform float soir_taran;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
@@ -167,7 +168,8 @@ void fragment() {
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
 		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
-		if (distance(rue,fin_roseaux.xy)<48.) fin=max(fin,dot(rue-fin_roseaux.xy,fin_roseaux.zw));
+		if (distance(rue,fin_rouge.xy)<48.) fin=max(fin,dot(rue-fin_rouge.xy,fin_rouge.zw));
+		if (distance(rue,fin_vergers.xy)<48.) fin=max(fin,dot(rue-fin_vergers.xy,fin_vergers.zw));
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -294,6 +296,27 @@ void fragment() {
 			}
 			float sous_bois=1.-smoothstep(11.,52.,length(rue-vec2(-1110.,1380.))+9.*(lande-.5));
 			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
+		}
+		if (rue.x>4190. && rue.x<4700.) {
+			if (rue.y>3960. && rue.y<4190.) {
+				// Les trois auréoles du plan de travertin se rejoignent.
+				float rayon=2.;
+				for(int j=0;j<3;j++){
+					vec2 q=rue-vec2(4487.,4037.)-float(j)*vec2(50.,32.);
+					vec2 axes=vec2(dot(q,vec2(.9759,-.2182)),dot(q,vec2(.2182,.9759)));
+					vec2 taille=vec2(1.34,1.7)*(vec2(38.,22.)-float(j)*vec2(4.,2.));
+					rayon=min(rayon,length(axes/taille));
+				}
+				float plaques=1.-smoothstep(.85,1.08,rayon+.19*(grain-.5)+.22*(ep-.5));
+				vec3 tuf=mix(vec3(.39,.267,.132),vec3(.864,.78,.546),smoothstep(.28,.65,.56*grain+.44*ep));
+				prairie=mix(prairie,tuf,plaques);
+				poudre=mix(poudre,tuf,plaques*.527);
+			}
+			if (rue.y>1830. && rue.y<2090.) {
+				vec2 cour=rue-vec2(4380.,1960.);
+				float battu=1.-smoothstep(.72,1.07,length(vec2(cour.x*.041,(cour.y+.56*cour.x)*.068))+.29*(grain-.5)+.31*(ep-.5));
+				prairie=mix(prairie,poudre*vec3(.87,.774,.72),battu*(.68+.21*lande));
+			}
 		}
 		teinte=mix(prairie,poudre,chemin);
 		// La prairie continue dans l’ovale, plus verte en contrebas.

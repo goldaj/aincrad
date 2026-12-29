@@ -1032,6 +1032,9 @@ class Urbus:
         nef.installer(self)
         import foret_blender
         foret_blender.modeles(self)
+        import verger_002, travertin_002
+        verger_002.modeles(self)
+        travertin_002.modeles(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         ouest = {
@@ -1042,7 +1045,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_flanc", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_rouge", "Echalier_vergers", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1104,7 +1107,18 @@ class Urbus:
         self._mare()
         self._brume()
         self._craie()
+        # Le lot de terrasses est le dernier à ajouter des plantations.
+        # Une reprise locale peut les remplacer sans réexporter les villages.
+        self.plan["avant_terrasses"]={k:len(l) for k,l in self.plan["motifs"].items()}
+        if "--jalon-terrasses" in sys.argv:
+            # Sauvegarde de travail privée, absente des livraisons.
+            jalon = Path(sys.argv[sys.argv.index("--jalon-terrasses")+1])
+            jalon.write_text(json.dumps([self.plan,list(self.modeles)],ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+        self._terrasses()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
+        self._registre(sortie)
+
+    def _registre(self, sortie):
         produire_contacts(sortie)
         d = sortie / "jeu/monde"
         d.mkdir(parents=True, exist_ok=True)
@@ -1113,13 +1127,44 @@ class Urbus:
         )
 
 
+    def _terrasses(self):
+        import verger_002, travertin_002, balcon_levant, marome_blender
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        self._nappe("Rouge", EST[EST >= 2775], 0, int(SUD.searchsorted(PIED)))
+        livrer("Falun", "urbus", {"falun": [finir(o) for o in self.lots.values() if o.faces]},
+               (2380, 2900, 15), 180., ())
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        self._nappe("Centre", EST[(EST >= LEVANT) & (EST <= 2775)], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
+        self._nappe("Flanc", EST[EST >= 2775], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
+        self._nappe("Saillie", EST[EST >= 4650], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
+        self.appuis = self.lot("AppuisTerrasses","Contacts")
+        verger_002.installer(self)
+        travertin_002.installer(self)
+        balcon_levant.installer(self)
+        self.plan["balcons"]=[list(t) for t in balcon_levant.sommets(self)]
+        marome_blender.taillis_est(self)
+        import finition_levant
+        finition_levant.degager(self.plan)
+        absents = set(self.plan["motifs"])-set(self.modeles)
+        assert not absents, absents
+        lots = {
+            "centre": [finir(o) for k,o in self.lots.items() if o.faces and k.startswith("Relief_Centre")],
+            "flanc": [finir(o) for k,o in self.lots.items() if o.faces and k.startswith(("Relief_Flanc","Relief_Saillie"))],
+            "terrasses": [finir(o) for k,o in self.lots.items() if o.faces and not k.startswith("Relief_")],
+        }
+        livrer("Terrasses", "urbus", lots, (3540, -113, 15), 180., ("Contacts",))
+
     def _brume(self):
         import foret_blender
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
-        self._nappe("Brume", EST[EST >= LEVANT], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
-        self._nappe("Delta", EST[EST >= 3850], int(SUD.searchsorted(6800)), int(SUD.searchsorted(LIMITE_BOIS)))
+        self._nappe("Brume", EST[(EST >= LEVANT) & (EST <= 4650)], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
+        self._nappe("Delta", EST[(EST >= 3850) & (EST <= 4650)], int(SUD.searchsorted(6800)), int(SUD.searchsorted(LIMITE_BOIS)))
         foret_blender.brume(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
@@ -1182,7 +1227,23 @@ class Urbus:
 
 if __name__ == "__main__":
     atelier = Urbus()
-    if "--craie-seule" in sys.argv:
+    if "--terrasses-seules" in sys.argv:
+        racine = Path(sys.argv[sys.argv.index("--") + 1])
+        if "--jalon-terrasses" in sys.argv:
+            jalon = Path(sys.argv[sys.argv.index("--jalon-terrasses")+1])
+            avant, formes = json.loads(jalon.read_text(encoding="utf-8"))
+        else:
+            avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
+            formes = list(avant["motifs"])
+        for k in ("contour","pistes","fonds","verger","sources","craie","plans_urbus"):
+            if avant[k] != atelier.plan[k]:
+                raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
+        atelier.modeles = {k:None for k in formes}
+        avant["motifs"] = defaultdict(list,{k:avant["motifs"][k][:n] for k,n in avant["avant_terrasses"].items()})
+        atelier.plan = avant
+        atelier._terrasses()
+        atelier._registre(racine)
+    elif "--craie-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])
         registre = racine/"jeu/monde/urbus.json"
         avant = json.loads(registre.read_text(encoding="utf-8"))

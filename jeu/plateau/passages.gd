@@ -360,8 +360,11 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
-		if vallee and (nom in ["Roches","Talus","GresSpire"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
+		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBalcon"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
+		if vallee and nom in ["EauTravertin","FilsTravertin"]:
+			m.material_override=vallee.gours["GoursEau" if nom=="EauTravertin" else "FiletsArgent"]
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if vallee and vallee.gours.has(nom):
 			m.material_override=vallee.gours[nom]
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -457,7 +460,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
@@ -473,7 +476,8 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_charger("mare",true)
 	_charger("brume",true)
 	_charger("craie",true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie"]) or d.is_empty():
+	for cle in ["falun","centre","flanc","terrasses"]: _charger(cle,true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -518,6 +522,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_coque(banques.mare)
 	_coque(banques.brume)
 	_coque(banques.craie)
+	for cle in ["falun","centre","flanc","terrasses"]: _coque(banques[cle])
 	_coque(banques.taran)
 	var taran:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
@@ -530,6 +535,8 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if id==Urbus.LISIERE: inclinaison=.021
 	if id==Urbus.CASCADE: inclinaison=.213
 	if id==Urbus.SPIRE: inclinaison=.53
+	if id in [Urbus.SAILLIE,Urbus.LEVRE]: inclinaison=.243
+	if id==Urbus.VERGER: inclinaison=.045
 	if depuis_tour_002:
 		joueur.placer(salle.position+SEUIL_002+AXE_002*4.+Vector3.UP*.061,atan2(.6,.8),-.044,true)
 	else:
@@ -674,20 +681,25 @@ func liberer(en_chaine:=false) -> void:
 		monde.set_process(true)
 		monde.show()
 
+# Toute visée distante, y compris les contrôles de façade, doit charger
+# les cellules traversées avant la requête physique. La galerie est isolée.
+func sonder(rayon:PhysicsRayQueryParameters3D) -> Dictionary:
+	if sol_urbus and not galerie.active():
+		sol_urbus.sonder(rayon.from-salle.position,rayon.to-salle.position)
+	return get_world_3d().direct_space_state.intersect_ray(rayon)
+
 func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	if ecart.is_zero_approx(): return a
 	# Ne pas traverser par mégarde la voûte ou une galerie voisine en vol libre.
 	var dir:=ecart.normalized()
-	if sol_urbus and not galerie.active(): sol_urbus.sonder(a-salle.position,a+ecart+dir*.24-salle.position)
 	var rayon:=PhysicsRayQueryParameters3D.create(a,a+ecart+dir*.24,COUCHE)
-	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
+	var choc:=sonder(rayon)
 	if choc.is_empty(): return a+ecart
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
-	if sol_urbus and not galerie.active(): sol_urbus.sonder(q-salle.position,q-salle.position)
 	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*30.,COUCHE)
-	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
+	var choc:=sonder(rayon)
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
 	# du même corps ou du même terrain, de hauteur et pente compatibles.
@@ -696,7 +708,7 @@ func appui(q:Vector3) -> Vector3:
 		for dx in [-.002,.002]:
 			rayon.from=q+Vector3.RIGHT*dx
 			rayon.to=rayon.from-Vector3.UP*30.
-			var voisin:=get_world_3d().direct_space_state.intersect_ray(rayon)
+			var voisin:=sonder(rayon)
 			if voisin.is_empty() or voisin.normal.y<.75: return Vector3.INF
 			if not rive.is_empty():
 				if voisin.rid!=rive.rid and not (sol_urbus and sol_urbus.corps.has(voisin.rid) and sol_urbus.corps.has(rive.rid)): return Vector3.INF

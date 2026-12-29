@@ -17,11 +17,11 @@ PAS = 32
 DEBORD = 25
 # Inclure explicitement les coques ordinaires. Les volées adaptées à la
 # marche et la galerie escamotable gardent leur propre cycle d’activation.
-RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume")
+RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume", "falun", "flanc")
 APPUIS = {
     "vallee": ("Appuis", "AppuisNef"),
     **{nom: ("Appuis" + nom.capitalize(),) for nom in
-       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "brume", "craie")},
+       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "brume", "craie", "terrasses")},
 }
 # Coordonnée réservée hors du disque. Les rares grandes parois et le
 # périmètre restent actifs sans imposer leur largeur à tous les secteurs.
@@ -46,7 +46,8 @@ def lister(racine):
                       and not o["name"].startswith(("AppuisVolee", "AppuisGalerie"))}
             attendues = set(APPUIS.get(banque, ()))
             exiger(coques == attendues, f"Contacts à déclarer dans {banque} : {coques ^ attendues}")
-            terrain = any(o.get("name", "").startswith("Relief_") for o in doc["nodes"])
+            terrain = any(o.get("name", "").startswith("Relief_") and not o["name"].endswith("_Fond")
+                          for o in doc["nodes"])
             exiger(terrain == (banque in RELIEFS), f"Déclaration du terrain de {banque}")
             noms = (("Relief",) if banque in RELIEFS else ()) + APPUIS.get(banque, ())
             for nom in noms:

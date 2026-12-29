@@ -2,6 +2,28 @@ extends "res://rendu/visite_ascension.gd"
 ## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
 ## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
 
+const VUES_TERRASSES=[
+	["bifurcation_source",4944.47,4492.606,4935.,4477.,.04],
+	["arbres_jaunes",4614.,4116.,4594.,4101.,.026,5.],
+	["travertin",4600.,4118.,4573.,4098.,-.084,5.],
+	["eau_ambre",4587.,4101.,4611.,4118.,.039,6.],
+	["palier_ambre",4537.,4069.,4487.,4037.,.03,5.],
+	["rive_haute",4487.,4037.,4537.,4069.,.011,6.],
+	["entree_balcon",5519.076,3874.921,5564.59,3880.58,.22],
+	["balcon_est",5522.524,3855.235,5522.59,3828.16,.262],
+	["vue_balcon",5523.028,3850.262,5550.,3850.,.243],
+	["levre",4932.396,2791.353,4912.66,2767.9,.186,6.],
+	["virage_est",4919.301,2776.243,4900.,2790.,.243,6.],
+	["terrasses",4410.,1982.5,4380.,1960.,.029,7.],
+	["parvis_pressoir",4380.,1960.,4393.,1954.,.045,6.],
+	["panier",4389.5,1956.,4393.1,1953.6,.02,5.6],
+	["presse",4392.,1957.6,4393.,1953.5,-.03,5.6],
+	["abri_paille",4380.,1960.,4368.,1974.,.04,6.],
+	["sechoir_est",4369.49,1973.83,4367.,1973.,-.097,5.2],
+	["fruitiers_est",4358.26,1987.24,4320.28,1996.13,.061,7.],
+	["haut_est",4369.25,1927.75,4406.88,1922.45,.027,8.],
+	["retour_pressoir",4370.538,1956.846,4388.,1957.,.076,6.],
+]
 const VUES_CRAIE=[
 	["fougeres",3888.101,6381.507,3894.,6350.,-.042],
 	["argent",3884.429,6132.859,3886.,6084.,.14],
@@ -401,6 +423,7 @@ func _album_urbus() -> void:
 	if "--parvis" in controle.args: vues=VUES_PARVIS
 	if "--mare" in controle.args: vues=VUES_MARE
 	if "--craie" in controle.args: vues=VUES_CRAIE
+	if "--terrasses" in controle.args: vues=VUES_TERRASSES
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -421,7 +444,7 @@ func _album_urbus() -> void:
 			await controle._photo("abords_cornes_4200")
 			jeu._modifier("horizon",ancienne)
 			await _attendre(9)
-		if v[0] in ["filets","ecume","gours","arche_brume","pitons","trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["travertin","arbres_jaunes","levre","entree_balcon","parvis_pressoir","presse","sechoir_est","fruitiers_est","filets","ecume","gours","arche_brume","pitons","trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -491,6 +514,9 @@ func _album_urbus() -> void:
 	if "--craie" in controle.args:
 		vols=[["gours",4098.,38.,5521.,4081.,5508.,-1.10],["chutes",3909.,24.,6126.,3886.,6095.,-.383],["haute_spire",4430.83,32.76,5072.43,4473.,5106.,-.25],["arches",4380.,56.,5152.,4450.,5090.,-.48]]
 		await _plan_craie(true)
+	if "--terrasses" in controle.args:
+		vols=[["verger",4457.,78.,2017.,4380.,1960.,-.67],["pressoir",4404.,23.,1976.,4393.,1954.,-.52],["sources",4650.,124.,4180.,4540.,4063.,-.646],["balcon",5511.,62.,3930.,5550.,3850.,-.56],["levre",4940.,43.,2824.,4900.,2790.,-.531]]
+		await _plan_terrasses(true)
 	if "--marome" in controle.args:
 		vols=[["marome",2018.,88.,2171.,2121.,2121.,-.58],["hameau",2098.,39.,2135.,2147.,2111.,-.481],["vallon_minier",2489.,53.,2478.,2534.,2415.,-.47]]
 		await _plan_marome(true)
@@ -543,6 +569,7 @@ func _essai_secteurs() -> void:
 	var parcours:Dictionary=passages.plan.pistes.duplicate()
 	parcours["lit"]=passages.plan.faille.lit
 	parcours["mesa"]=passages.plan.montee
+	parcours["sources"]=passages.plan.sources.voie
 	for cle:String in parcours:
 		var voie:Array=parcours[cle]
 		var loin:Vector3=centre+Vector3(voie[-1][0],voie[-1][2],voie[-1][1])
@@ -630,7 +657,7 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==88 and d.pistes.size()==26 and d.contour.size()==196,"reperes")
+	_ok(d.stations.size()==97 and d.pistes.size()==28 and d.contour.size()==242,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
 	if "--mare" in controle.args:
@@ -644,6 +671,12 @@ func _route() -> void:
 		if "--profils" in controle.args: return
 		_contacts()
 		await _essai_craie()
+		return
+	if "--terrasses" in controle.args:
+		_sols()
+		if "--profils" in controle.args: return
+		_contacts()
+		await _essai_terrasses()
 		return
 	if "--parvis" in controle.args:
 		_sols()
@@ -706,11 +739,11 @@ func _route() -> void:
 	_sols()
 	_contacts()
 	if not await _marche_haute(): return
-	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,202]:
+	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,202]:
 		ident="depart_%d"%id
 		controle._touche(KEY_M)
 		var ui:Control=jeu.interface
-		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226]),"acces")
+		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230]),"acces")
 		if not ui.reperes.has(id): return
 		ui._voir_etape(4,d.stations[4])
 		_ok(ui.carte.pas<1.6,"ville")
@@ -732,7 +765,7 @@ func _route() -> void:
 			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage.is_empty(),"liberation_carte")
 			_champ(id==203)
 			_ok(passages.vallee.filet.playing==(id==204),"eau_locale")
-		if id in [206,207,211,215,218,220,222,224,226]: await _verifier_halte()
+		if id in [206,207,211,215,218,220,222,224,226,228,230]: await _verifier_halte()
 	if not await _chemin("porte_ouest",ouest): return
 	if not await _ouest(d): return
 	for chemin in [["porte_ouest_retour",ouest],["rue_sud",sud],["croix",d.pistes.croix],
@@ -768,6 +801,97 @@ func _plan_levant(vues:bool) -> void:
 		await controle._photo("abords_mini_levant")
 		controle._touche(KEY_TAB)
 		ui.hide()
+
+func _plan_terrasses(vues:bool) -> void:
+	var ui:Control=jeu.interface
+	ui.show()
+	controle._touche(KEY_M)
+	var ok:bool=ui.reperes.has_all([227,228,229,230]) and ui.lieux_002.size()==passages.plan.stations.size() and ui.pages_002.size()==3
+	_ok(ok,"acces_levant")
+	if ok:
+		for i in [88,89,90,91,92,93,94,95,96]:
+			ui.lieux_002[i].pressed.emit()
+			await _attendre(4)
+			_ok(ui.carte.pas<.98 and ui.carte.accent==i and ui.reperes[230].visible and ui.lieux_002[i].visible,"levant_%d"%i)
+			if vues and i in [90,91,94]: await controle._photo("abords_plan_levant_%d"%i)
+		ui.reperes[230 if vues else 227].pressed.emit()
+	else: controle._touche(KEY_M)
+	Engine.max_fps=0
+	await _attendre(21)
+	var cible:Vector3=passages.vallee.position(230 if vues else 227)
+	_ok(joueur.is_on_floor() and joueur.position.distance_to(passages.salle.position+cible)<.09,"depart_levant")
+	if vues:
+		controle._touche(KEY_TAB)
+		await _attendre(5)
+		await controle._photo("abords_mini_verger")
+		controle._touche(KEY_TAB)
+		ui.hide()
+
+func _parcelle(nom:String,points:Array) -> bool:
+	var voie:Array=[]
+	var p:Vector3=passages.salle.position
+	for i in range(1,points.size()):
+		var a:Vector2=points[i-1]
+		var b:Vector2=points[i]
+		var n:=ceili(a.distance_to(b)/.57)
+		for j in range(0 if i==1 else 1,n+1):
+			var t:=a.lerp(b,float(j)/n)
+			var sol:Vector3=passages.appui(p+Vector3(t.x,5.42 if nom in ["presse","abri"] else 7.72,t.y))
+			if not sol.is_finite() or not joueur.accessible(sol):
+				print("Passage à rouvrir ",nom," ",t," ",sol-p)
+				_ok(false,"approche_"+nom)
+				return false
+			voie.append([t.x,t.y,sol.y-p.y-.061])
+	if not await _chemin(nom,voie): return false
+	return await _chemin(nom+"_retour",voie)
+
+func _essai_terrasses() -> void:
+	ident="terrasses"
+	var d:Dictionary=passages.plan
+	var p:Vector3=passages.salle.position
+	var t:Dictionary=d.pistes
+	var s:Dictionary=d.sources
+	_ok(t.flanc.size()==824 and t.flanc[177]==s.voie[0] and t.flanc[-1]==t.rouge[0] and t.rouge[0]==t.vergers[0],"jonctions")
+	_ok(d.verger.size()==102 and s.arbres.size()==90 and d.balcons.size()==6 and s.eaux.size()==3 and passages.banques.has_all(["terrasses","centre","falun","flanc"]),"verger")
+	await _plan_terrasses(false)
+	await _verifier_halte()
+	for bassin:Dictionary in s.eaux:
+		var cote:=Vector3(bassin.centre[0],bassin.eau,bassin.centre[1])
+		var fond:Vector3=passages.appui(p+cote+Vector3.UP*.48)
+		_ok(fond.is_finite() and absf(fond.y-p.y-cote.y+.214)<.032,"source_"+str(cote.x))
+	if not await _chemin("source_haute",s.voie): return
+	if not await _chemin("source_haute_retour",s.voie): return
+	if not await _chemin("vers_spire_retour",t.flanc.slice(0,178)): return
+	if not await _chemin("flanc_entier",t.flanc): return
+	await _verifier_halte()
+	var q:=Vector2(4380.,1960.)
+	if not await _parcelle("presse",[q,Vector2(4389.5,1956.),Vector2(4392.,1957.6)]): return
+	if not await _parcelle("abri",[q,Vector2(4372.,1968.),Vector2(4369.49,1973.83)]): return
+	if not await _parcelle("pommiers",[q,Vector2(4369.25,1927.75),Vector2(4406.88,1922.45)]): return
+	if not await _parcelle("fruitiers",[q,Vector2(4350.,1969.38),Vector2(4358.26,1987.24),Vector2(4320.28,1996.13)]): return
+	if not await _chemin("rouge",t.rouge): return
+	if not await _chemin("rouge_retour",t.rouge): return
+	if not await _chemin("vergers",t.vergers): return
+	if not await _chemin("vergers_retour",t.vergers): return
+	if not await _chemin("flanc_nord_retour",t.flanc.slice(177)): return
+	for i in d.balcons.size():
+		var a:Array=d.balcons[i]
+		var piton:=Vector3(a[0],a[1],a[2])
+		var juste:=true
+		for j in 9:
+			var but:=piton+Vector3.RIGHT.rotated(Vector3.UP,j*PI*.25)*(1.02 if j<8 else .0)
+			var sol:Vector3=passages.appui(p+but+Vector3.UP*2.)
+			if not sol.is_finite() or absf(sol.y-p.y-but.y-.061)>.055 or not joueur.accessible(sol): juste=false
+		_ok(juste,"atterrissage_"+str(i))
+		if i not in [0,3]: continue
+		controle._touche(KEY_F)
+		await _attendre(6)
+		joueur.mobile.global_position=p+piton+Vector3.UP*21.
+		await _attendre(9)
+		controle._touche(KEY_G)
+		await _attendre(16)
+		_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(p+piton)<.105,"poser_balcon_"+str(i))
+		await _verifier_halte()
 
 func _plan_craie(vues:bool) -> void:
 	var ui:Control=jeu.interface
@@ -810,8 +934,8 @@ func _essai_craie() -> void:
 	if not await _chemin("filets_retour",t.brume.slice(0,215)): return
 	if not await _chemin("brume",t.brume): return
 	_ok(not passages.vallee.ressauts[0].playing and not passages.vallee.ressauts[1].playing,"silence_spire")
-	if not await _chemin("flanc",t.flanc): return
-	if not await _chemin("flanc_retour",t.flanc): return
+	if not await _chemin("flanc",t.flanc.slice(0,24)): return
+	if not await _chemin("flanc_retour",t.flanc.slice(0,24)): return
 	if not await _chemin("brume_retour",t.brume.slice(214)): return
 	var haut:Vector3=Vector3.ZERO
 	for a:Array in d.cimes_spire:
@@ -1033,7 +1157,7 @@ func _essai_taran() -> void:
 	var libres:=0
 	for cible:Vector3 in [Vector3(1182.,3.052,7866.),Vector3(1180.63,3.994,7865.812),Vector3(1182.338,4.012,7865.73),Vector3(1194.,3.15,7880.)]:
 		var rayon:=PhysicsRayQueryParameters3D.create(yeux,yeux.lerp(p+cible,.981),passages.COUCHE)
-		var choc:=passages.get_world_3d().direct_space_state.intersect_ray(rayon)
+		var choc:Dictionary=passages.sonder(rayon)
 		if choc.is_empty(): libres+=1
 		else: print("Vue de Taran masquée ",cible," à ",choc.position-p)
 	_ok(libres==4,"regard_tapis")
@@ -1982,17 +2106,16 @@ func _nef(vues:bool) -> void:
 	if not await _chemin("nef_aller",axe.slice(0,3)): return
 	if vues: await _regard_local("nef_escalier",Vector3(49.,7.,5.),.247)
 	if not await _chemin("nef_haute",axe.slice(3)): return
-	var espace:=passages.get_world_3d().direct_space_state
 	var yeux:Vector3=joueur.position+Vector3.UP*joueur.YEUX
 	var libres:=0
 	for cible in [Vector3(0.,6.,0.),Vector3(0.,4.,0.),Vector3(0.,7.,-1.6),Vector3(0.,7.,1.6)]:
 		var rayon:=PhysicsRayQueryParameters3D.create(yeux,yeux.lerp(base+cible,.879),passages.COUCHE)
-		var choc:=espace.intersect_ray(rayon)
+		var choc:Dictionary=passages.sonder(rayon)
 		if not choc.is_empty() and absf(choc.position.x-base.x-33.616)<.016 and absf(choc.position.z-base.z)<1.32 and choc.position.y>11.76 and choc.position.y<13.55:
 			# Le verre de sécurité a un contact à x = 33,616. Vérifier
 			# le cône jusqu'au vitrage puis au-delà, sur la même droite.
 			rayon.from=yeux.lerp(base+cible,(yeux.x-base.x-33.48)/(yeux.x-base.x))
-			choc=espace.intersect_ray(rayon)
+			choc=passages.sonder(rayon)
 		if choc.is_empty(): libres+=1
 		else: print("Vue interceptée ",cible," à ",choc.position-base)
 	_ok(libres==4,"regard_fenetre")

@@ -28,8 +28,12 @@ const ROSEAUX=223
 const PONTON=224
 const CASCADE=225
 const SPIRE=226
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord",CASCADE:"Filets d’argent",SPIRE:"Spire orientale"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume",CASCADE:"cascade",SPIRE:"flanc"}
+const SOURCES=227
+const SAILLIE=228
+const LEVRE=229
+const VERGER=230
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord",CASCADE:"Filets d’argent",SPIRE:"Spire orientale",SOURCES:"Sentier des sources",SAILLIE:"Grand balcon",LEVRE:"Lèvre de l’est",VERGER:"Verger du levant"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume",CASCADE:"cascade",SPIRE:"flanc",SOURCES:"sources",SAILLIE:"saillie",LEVRE:"levre",VERGER:"rouge"}
 var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
@@ -99,7 +103,9 @@ func construire(p:Node) -> void:
 	var barrieres:Array=abords.barrieres
 	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][0],barrieres[2][0]))
 	var fin:Array=barrieres[4]
-	prairie.set_shader_parameter("fin_roseaux",Vector4(fin[0],fin[1],cos(fin[2]),sin(fin[2])))
+	prairie.set_shader_parameter("fin_rouge",Vector4(fin[0],fin[1],cos(fin[2]),sin(fin[2])))
+	fin=barrieres[5]
+	prairie.set_shader_parameter("fin_vergers",Vector4(fin[0],fin[1],cos(fin[2]),sin(fin[2])))
 	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
 	# Reprendre le son de bassin de la promenade, en source ponctuelle.
 	# La vallée et les galeries gardent leurs propres ambiances.

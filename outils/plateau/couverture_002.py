@@ -208,7 +208,7 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
     for nom, piste in jeu["pistes"].items():
         ligne = lignes[nom]
         verifier(jeu["largeurs"][nom] == ligne["largeur_m"], f"Largeur · {nom}")
-        points = ligne["points"][::-1] if nom in ("bambou","brume","flanc") else ligne["points"]
+        points = ligne["points"][::-1] if nom in ("bambou","brume","flanc","vergers","rouge") else ligne["points"]
         controler(nom, piste, [p[1:] for p in points[: len(piste)]])
     for nom in ("ravin", "marome"):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
@@ -218,6 +218,15 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
             proches(jeu["mare"]["ponton"][0], [x,z], "platelage nord")
             proches(jeu["mare"]["sentes"]["sud"][-1],jeu["mare"]["ponton"][-1],"platelage sud")
             proches(jeu["pistes"]["bambou"][-1],jeu["pistes"]["brume"][0],"piste des roseaux")
+            continue
+        if nom in ("sources","saillie","levre"):
+            indice={"sources":177,"saillie":354,"levre":622}[nom]
+            proches(jeu["pistes"]["flanc"][indice][:2],[x,z],"flanc du levant")
+            if nom=="sources":
+                proches(jeu["sources"]["voie"][0][:2],[x,z],"sente des sources")
+                proches([x+dx,z+dz],jeu["sources"]["voie"][7][:2],"visée de la sente")
+            else:
+                proches([x0+x+dx,z0+z+dz],reperes["flanc" if nom=="levre" else "saillie"],nom)
             continue
         if nom=="cascade":
             proches(jeu["pistes"]["brume"][214][:2],[x,z],"pied des filets")
@@ -249,6 +258,11 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         elif nom == "paves":
             proches([x0 + x, z0 + z], reperes["lisiere"], "éclaircie des cornes")
             proches([x0 + x + dx, z0 + z + dz], reperes["tour"], "visée de la tour du 002")
+        elif nom == "rouge":
+            proches(jeu["pistes"]["flanc"][-1],jeu["pistes"]["rouge"][0],"carrefour du verger")
+            proches(jeu["pistes"]["flanc"][-1],jeu["pistes"]["vergers"][0],"accès des vergers")
+            proches([x0+x,z0+z],reperes["verger"],"verger")
+            proches([x0+x+dx,z0+z+dz],reperes["pressoir"],"visée du pressoir")
         elif nom == "flanc":
             proches(jeu["pistes"]["brume"][-1],jeu["pistes"]["flanc"][0],"arche du flanc")
             proches([x0+x,z0+z],reperes["spire"],"spire orientale")
@@ -328,7 +342,7 @@ def bilan(racine, secteurs, detail):
     print("Raccords V1 · arrivée, circuits, passages et paliers du 002 jusqu’à l’aplomb du 003 conformes")
     def parcouru(nom, piste):
         points = voies["troncons"][nom]["points"]
-        if nom in ("bambou","brume","flanc"):
+        if nom in ("bambou","brume","flanc","vergers","rouge"):
             return points[-1][0] - points[-len(piste)][0]
         return points[len(piste) - 1][0]
     print("Axes du jeu · accueil, pistes, six rues et sept départs de pont conformes au plan")

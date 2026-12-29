@@ -396,7 +396,7 @@ def _campagne(g):
         for t in it:
             x, z, d, s = map(float, t)
             x, z = local(x, z)
-            if not (1004 < z <= 4540 and x >= 1019 and contient(x, z)):
+            if not (1004 < z <= 4540 and 1019 <= x < 2775 and contient(x, z)):
                 continue
             if hypot(x - 2121, z - 2121) < 119:
                 continue
@@ -404,6 +404,28 @@ def _campagne(g):
                 continue
             if taillis(s, x, z) and g.carte.mesure(x, z, g.carte.v) >= 6.13:
                 feuillu(g, x, z, d, s)
+
+
+def taillis_est(g):
+    # La desserte des sources est ajoutée au plan 3D. Maintenir sa
+    # trouée en plus de celle des axes V1 de la lèvre et du verger.
+    import mare_plan
+    sente = [p[:2] for p in g.plan["sources"]["voie"]]
+    with gzip.open(DOSSIER / "foret.csv.gz", "rt", encoding="utf-8") as f:
+        it = csv.reader(f)
+        next(it)
+        for t in it:
+            x,z,d,s=map(float,t)
+            x,z=local(x,z)
+            if not (x>=2775 and (z<=4540 or x>=4650) and contient(x,z) and taillis(s,x,z)):
+                continue
+            if (hypot(x-4380,z-1960)<118. or hypot(x-4900,z-2790)<60. or
+                    hypot(x-5550,z-3850)<60. or hypot(x-4540,z-4063)<158.):
+                continue
+            if 4550<x<5010 and 3970<z<4535 and mare_plan.ecart(x,z,sente)<5.6:
+                continue
+            if g.carte.mesure(x,z,g.carte.v)>=6.13:
+                feuillu(g,x,z,d,s)
 
 
 def taillis(s, x, z):

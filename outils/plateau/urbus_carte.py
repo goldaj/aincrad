@@ -36,8 +36,9 @@ def _ombrer(q, x, haut, bas):
     return Image.fromarray(encre.clip(0, 255).astype("uint8"))
 
 
-def fond(plan):
-    q = Quartier()
+def fond(plan, q=None):
+    if q is None:
+        q = Quartier()
     # Les poses et les lampes viennent de Blender. Les données géographiques
     # doivent encore coïncider avec la V1 au moment du contrôle du fond.
     attendu = q.plan()
@@ -146,15 +147,26 @@ def fond(plan):
             fill="#827663",
         )
     # Même découpe au bord de la piste que sur les huit nappes d'eau.
-    for bassin in plan["craie"]:
+    for bassin in plan["craie"]+plan["sources"]["eaux"]:
         dessin.polygon([pixel(*p) for p in bassin["bord"]],fill="#489f9d",outline="#d5ecd5")
     for x in (3882.,3886.,3891.):
         dessin.line([pixel(x+2.,6068.),pixel(x-1.,6085.),pixel(x+3.,6109.)],fill="#b5f3ed",width=2)
-    for x,h,z in sorted(plan["cimes_spire"],key=lambda s:s[1]):
+    for x,h,z in sorted(plan["cimes_spire"]+plan["balcons"],key=lambda s:s[1]):
         u,v = pixel(x,z)
         r = 2+h*.14
         dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
         dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
+    dessin.line([pixel(x,z) for x,z,_ in plan["sources"]["voie"]],fill="#f7cf8e",width=3)
+    for x,z,d in plan["sources"]["arbres"]:
+        a,b=pixel(x,z)
+        dessin.ellipse((a-d*.5,b-d*.5,a+d*.5,b+d*.5),fill="#dec342",outline="#b07638")
+    for x,z,r in plan["verger"]:
+        a,b=pixel(x,z)
+        dessin.ellipse((a-r,b-r,a+r,b+r),fill="#859f47",outline="#436133")
+    import verger_002
+    for (x,z,w,h,ang),ton in ((verger_002.PRESSOIR,"#c65843"),(verger_002.HANGAR,"#e4be6c")):
+        dessin.polygon([pixel(x+i*w*cos(ang)-j*h*sin(ang),z+i*w*sin(ang)+j*h*cos(ang))
+            for i,j in [(-.5,-.5),(-.5,.5),(.5,.5),(.5,-.5)]],fill=ton)
     from mare_plan import rive
     for echelle,ton in ((1.075,"#c6b577"),(1.013,"#a3d8b7"),(1.,"#639c99"),(.876,"#45818d"),(.61,"#35697e")):
         dessin.polygon([pixel(*rive(tau*i/128,echelle)) for i in range(128)],fill=ton)
@@ -193,8 +205,10 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "ouest-haut"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
+    from sente_sources import trace
+    voies.append((trace(),2.32))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))
     from cours_marome import circulation, sols
@@ -224,9 +238,9 @@ def distance_pistes(q):
     return emballer(x0,z0,brut)
 
 
-def dessiner(jeu, args):
+def dessiner(jeu, args, q):
     plan = json.loads((jeu / "monde/urbus.json").read_text(encoding="utf-8"))
-    image = fond(plan)
+    image = fond(plan, q)
     x0,z0 = np.min(CONTOUR,axis=0)
     for nom,x,z,w,h,g,n,d,s in plan["fonds"]:
         cible = jeu / "art/urbus" / (nom+".png")
@@ -247,9 +261,10 @@ def main():
     parser.add_argument("--chemins",action="store_true",help="Recalculer seulement les distances aux pistes, sans retoucher les fonds.")
     args=parser.parse_args()
     jeu = Path(__file__).resolve().parents[2] / "jeu"
-    taille = "inchangé" if args.chemins else dessiner(jeu,args)
+    q = Quartier()
+    taille = "inchangé" if args.chemins else dessiner(jeu,args,q)
     champ = jeu / "monde/chemins_urbus.bin"
-    donnees = distance_pistes(Quartier())
+    donnees = distance_pistes(q)
     if args.verifier:
         # Accepter les différents niveaux de compression d’un même atlas.
         if vars(Plan(champ.read_bytes())) != vars(Plan(donnees)):
