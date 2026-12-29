@@ -102,7 +102,7 @@ Cette estimation suppose une échelle commune et répartit le dépassement sur l
 
 ## Trois cadrages de la saison 1
 
-1. **Vu depuis les arbres**. Le [22ᵉ, épisode 12 à 22:00](visuel/12.md) montre comment un pilier rejoint la dalle et comment son ombre prolonge sa silhouette sous le plafond. La luminosité de la bande de ciel varie entre les appuis.
+1. **Vu depuis les arbres**. Le [22ᵉ, épisode 12 à 22:00](visuel/12.md) montre comment un pilier rejoint la dalle et comment son ombre prolonge sa silhouette sous le plafond. La luminosité de la bande de ciel varie entre les appuis. [AJ12 22:00 · appuis et sous-face](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/022/anime/AJ12-1320000-coral-appuis-sous-face.jpg) montre explicitement le raccord supérieur du support de fond et sa longue ombre oblique, le support proche étant partiellement masqué par un sommet. La perspective ne permet pas de mesurer les diamètres ni la hauteur du plafond.
 2. **Vu de l’extérieur**. L’[épisode 14 à 18:05 et 19:09](visuel/14.md) donne la silhouette circulaire et le détail de la grande flèche. Le support de plusieurs étages est déjà en cours de disparition.
 3. **Vu depuis un autre jeu**. Les intervalles dorés, les structures suspendues sous la base et les flèches latérales de l’[épisode 25](visuel/25.md) appartiennent à l’apparition du Nouvel Aincrad. T4 §2598 y mentionne trois appuis. [D65](divergences.md#d65) explique les limites de la comparaison.
 

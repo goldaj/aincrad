@@ -350,7 +350,7 @@ T1 §2030 et V5 p. 144 donnent 1 000 m au sujet de la vue depuis le chalet. Le c
 
 **Incidence sur la carte**
 
-Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le japonais de la série principale. Les 90 m sont la hauteur d’une apparition temporaire au-dessus de la clairière. Ni la hauteur exacte en chaque lieu, ni l’épaisseur de la dalle, ni le pas vertical des plateaux ne s’en déduisent. La phrase du §2030 de SAO 1 elle-même reste à contrôler en japonais.
+Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le japonais de la série principale. Les 90 m sont la hauteur d’une apparition temporaire au-dessus de la clairière. Ni la hauteur exacte en chaque lieu, ni l’épaisseur de la dalle, ni le pas vertical des plateaux ne s’en déduisent. La phrase du §2030 de SAO 1 elle-même reste à contrôler en japonais. [AJ12 22:00 · appuis et sous-face](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/022/anime/AJ12-1320000-coral-appuis-sous-face.jpg) : deux appuis sur reliefs et ombre d'un support sur la sous-face, ciel latéral visible. L'image appuie la distinction dalle/ciel, mais n'arbitre pas l'échelle.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
