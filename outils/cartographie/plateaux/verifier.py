@@ -26,6 +26,35 @@ def diagnostic(n, message):
     raise ValueError(f"{n:03} · {message}")
 
 
+def couverture():
+    """Relire les cent rangs. Un nouvel appui invite à reprendre la décision d’édition."""
+    fiches = table("etages")
+    if sorted(int(f["etage"]) for f in fiches) != list(range(1, 101)):
+        raise ValueError("Le tableau des étages ne couvre pas une seule fois les cent rangs")
+    disponibles = set(editions()) | {1, 2}
+    candidats = set()
+    locaux = []
+    for fiche in fiches:
+        n = int(fiche["etage"])
+        for champ in ("fiche", "schema"):
+            if champ == "schema" and not fiche[champ] and not int(fiche["connaissance_pct"]):
+                continue
+            if not (RACINE / fiche[champ]).is_file():
+                diagnostic(n, "Renvoi à revoir " + fiche[champ])
+        if int(fiche["confiance_pct"]) >= 50:
+            candidats.add(n)
+        elif int(fiche["connaissance_pct"]):
+            locaux.append(n)
+    if disponibles != candidats:
+        raise ValueError(f"Sélection à relire · candidats sans carte {sorted(candidats - disponibles)}, "
+                         f"cartes sous le seuil de cette édition {sorted(disponibles - candidats)}")
+    if 58 not in candidats or 55 not in candidats:
+        raise ValueError("Réexaminer les deux attributions de la montagne avec D107 et D240")
+    print(f"100 fiches · deux cartes antérieures · {len(candidats)-3} nouvelles retenues · "
+          f"hors série 058 · repères isolés {sorted(locaux)} · "
+          f"{100-len(candidats)-len(locaux)} sans décor retenu", flush=True)
+
+
 def reseau(p, a):
     """Les sommets communs, y compris au milieu d'un parcours, font jonction."""
     n = a["etage"]
@@ -49,8 +78,15 @@ def reseau(p, a):
         if any(pt not in points for pt in v["points"]):
             diagnostic(n, "Sommet perdu sur " + v["titre"])
     debut = xy(p.sites["seuil"])
-    fin = xy(p.sites["tour" if n < 100 else "sommet"])
     vers = a["voies"][0]
+    if n < 100:
+        fin = xy(p.sites["tour"])
+    else:
+        # La voie du palais s'arrête sur le parvis, à 8 m du cercle enveloppe.
+        tour = next(x for x in a["sites"] if x["id"] == "sommet")
+        fin = [tour["x"], tour["y"] + tour["rayon"] + 8]
+        if vers["etapes"][-1] != "sommet":
+            diagnostic(n, "La flèche doit rester la dernière destination")
     if vers["trace"][0] != debut or vers["trace"][-1] != fin:
         diagnostic(n, "La traversée ne relie pas les deux seuils")
     vus, reste = set(), [tuple(debut)]
@@ -138,6 +174,16 @@ def verifier(n, bilan):
     p = Plateau(rep)
     if a["etage"] != n or a["edition"] != rep.name:
         diagnostic(n, "Édition incorrecte")
+    source = next(x for x in table("etages") if int(x["etage"]) == n)
+    if (a["K"], a["E"]) != (int(source["connaissance_pct"]), int(source["confiance_pct"])):
+        diagnostic(n, "Les notes du lecteur ne correspondent plus à la fiche")
+    if bool(a.get("horsSerie")) != (n == 58):
+        diagnostic(n, "Classement du hors série, voir D107")
+    if n == 58 and any(s["origine"] == "œuvre" for s in a["sites"]):
+        diagnostic(n, "Attribution de la montagne au 058 non retenue")
+    for cle, voisin in (("entree", n-1), ("sortie", n+1)):
+        if 58 in (n, voisin) and "Hors série" not in p.cfg["raccords"][cle].get("statut", ""):
+            diagnostic(n, "Raccord d’étude du 058 sans avertissement")
     if sorted(v["id"] for v in a["haltes"]) != sorted(a["vues"]):
         diagnostic(n, "Haltes et feuille de peintures")
     if len(set(a["vues"])) != 4 or not set(a["vues"]) <= p.sites.keys():
@@ -188,6 +234,7 @@ def verifier(n, bilan):
     bilan["paires"] += distances(n, a, b["reseau"])
     bilan.update(b["ruelles"])
     bilan.update(b["assises"])
+    bilan.update(b["coupes"])
     if len(b["zones"]) != len(cadres) or (n < 100 and b["max"] >= 100):
         diagnostic(n, "Cadres ou plage d’altitude de projet à contrôler")
     for zone, c in zip(b["zones"], cadres):
@@ -207,7 +254,10 @@ def verifier(n, bilan):
 if __name__ == "__main__":
     q = argparse.ArgumentParser(description=__doc__)
     q.add_argument("etages", type=int, nargs="*")
-    selection = q.parse_args().etages or editions()
+    selection = q.parse_args().etages
+    if not selection:
+        couverture()
+        selection = editions()
     totaux = collections.Counter()
     erreurs = []
     for n in selection:

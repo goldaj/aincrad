@@ -99,6 +99,22 @@ for(const p of d.sites){
   if(["seuil","porte","arche","portail"].includes(p.dessin)) ajouter("portail",p.x,p.y,p.rayon*1.35,min(3,p.rayon*.4),0,true);
   if(p.dessin==="place"||p.dessin==="ilot"||p.dessin==="rocher") ajouter("portail",p.x,p.y,6,2,0,true);
 }
+// Les toitures du palais ont leur propre peinture mais gardent une
+// emprise de travail dans le relevé de quartier et dans le CSV.
+if(d.etage===100){
+  const repere=id=>d.sites.find(p=>p.id===id);
+  const c=repere("sommet"),a=repere("aile");
+  ajouter("fleche",c.x,c.y,2*c.rayon,2*c.rayon,0,true);
+  ajouter("pignons",a.x,a.y,50,150,0,true);
+  for(const i of [-1,1]){
+    ajouter("galerie",i*168,0,149,22,PI/2,true);
+    ajouter("galerie",i*206,0,218,17,PI/2,true);
+    for(const j of [-1,1]){
+      ajouter("galerie",i*147,j*162,89,18,i*j*-.78,true);
+      ajouter("galerie",i*70,j*215,107,17,0,true);
+    }
+  }
+}
 function rue(points,w=3,mode="rue"){
   let trace=points.map(p=>p.map(cent));
   if(d.etage===48&&trace.length===2){

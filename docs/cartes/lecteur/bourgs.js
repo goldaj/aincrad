@@ -335,6 +335,223 @@ const Bourgs=(()=>{
         verriere(0,-3.3,8.8,6.6,0,abs(7*i+j));end();
       }
     }
+    // Le sommet. L003 donne le vert du pourtour et ses traces pâles.
+    // Les allées, les buis taillés et leur floraison sont proposés.
+    const couleursFleurs=["#f8eaca","#e27174","#fec465","#b54461","#d8b8ea","#ffedb2"];
+    function ruban(points){
+      if(!dans(points[0][0],points[0][1],177))return;
+      segment(points,ombre,6,true);poly(points,"#37684a");poly(points,"#e3cf9b",2);
+      at(0,0);
+      g.beginPath();points.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();
+      const h=alea(494);
+      if(points[0][0]<0)g.scale(-1,1);
+      const feuille=new Path2D("M0 -21 C-13 -6 -11 9 0 21 C11 9 13 -6 0 -21Z");
+      const rosace=(x,y,j)=>{
+        at(x,y,j*PI*.06);
+        for(let i=0;i<6;i++){
+          at(0,0,T*i/6);g.translate(0,-20);
+          g.fillStyle=couleursFleurs[(i+j)%6];g.fill(feuille);
+          g.strokeStyle="#b7c84c";g.lineWidth=1.2;g.stroke(feuille);
+          if(s>.66)for(let k=0;k<52;k++){
+            const v=h(-17,17);
+            disc(h(-5.4,5.4)*(1-abs(v)/20),v,h(.28,.92),k%2?"#fff0c164":"#a226445e");
+          }
+          end();
+        }
+        disc(0,0,9,"#f4ce91");disc(0,0,7,"#46754c");disc(0,0,4,"#fff1c8");end();
+      };
+      rosace(50,742,1);rosace(57,810,2);end();
+      for(const [x,y] of points){
+        disc(x+1.6,y+3,4.7,ombre);disc(x,y,4.2,grad(x,y,4.2,["#dddb66","#638539","#255745"]));
+      }
+    }
+    function jardins(id){
+      const h=alea(id==="haies"?239:id==="rosier"?281:480);
+      function buis(u,v,t){
+        disc(u+t*.47,v+t*.75,t*1.14,ombre);disc(u,v,t,grad(u,v,t,["#c8d95b","#87a343","#326244"]));
+      }
+      function bouton(u,v,t,c){
+        disc(u+.2*t,v+.34*t,t*1.28,"#6630595e");disc(u,v,t,c);
+        if(t*s>2.2)disc(u-.24*t,v-.3*t,.44*t,"#fff8dd8a");
+      }
+      if(id==="rosier"){
+        at(0,0,Math.atan2(19,84));
+        disc(1.7,3.8,62.2,ombre);disc(0,0,62,"#e4d3a6");disc(0,0,59,"#578342");
+        disc(0,0,50,"#d4c695",4);disc(0,0,20,"#dbcb9e");
+        box(-64,-2.35,128,4.7,"#e8dcb8");box(-2.35,-62,4.7,124,"#e8dcb8");
+        for(let i=0;i<56;i++)if(i%14!==0)buis(58*cos(i*T/56),58*sin(i*T/56),2.65);
+        for(let i=0;i<12;i++){
+          at(0,0,T*(i+.5)/12);
+          const feuille=new Path2D("M0 -47 C12 -39 7 -27 0 -22 C-7 -27 -12 -39 0 -47Z");
+          g.fillStyle=i%2?"#a73552":"#eb7b87";g.fill(feuille);
+          g.strokeStyle="#c0ca60";g.lineWidth=1.18;g.stroke(feuille);
+          if(s>.36)for(let j=0;j<68;j++){
+            const v=h(-44,-25),u=h(-5.6,5.6)*sin(PI*(v+46)/23);
+            bouton(u,v,h(.41,1.14),["#d94459","#a43151","#fff3d4","#f69baf"][j%4]);
+          }
+          end();
+        }
+        disc(1,2,12,ombre);disc(0,0,12,"#fff3c9");
+        disc(0,0,10,grad(0,0,10,["#93dfd4","#28909b","#1a606f"]));
+        disc(0,0,7.5,"#dbffef",.55);disc(0,0,5,"#dbffef",.44);
+        disc(0,0,2.4,"#f4d0a6");end();
+      }else if(id==="parterre"){
+        // Trois paires de carrés de plus en plus petits vers le pavillon de l'aube.
+        at(0,0,-.46365);box(-68,-2,130,4,"#f5e1b5");box(-2,-61,4,117,"#f4e3ba");
+        for(const [i,x,y,t] of [[0,-40,24,18],[1,21,24,15],[2,54,24,12]]){
+          for(let signe of [-1,1]){
+            at(x,y*signe,0);box(-t,-t,2*t,2*t,"#255d49");
+            box(-t+2,-t+2,2*t-4,2*t-4,"#779846");
+            for(let a of [-1,1])for(let b of [-1,1])buis(a*(t-1),b*(t-1),2.45);
+            for(let j=0;j<4;j++){
+              at(0,0,j*T/4);
+              ellipse(0,-t*.54,t*.29,t*.36,couleursFleurs[(2*i+(signe===1?0:1))%6]);
+              if(s>.45)for(let k=0;k<35;k++){
+                const v=h(-1,1),u=h(-1,1)*sqrt(1-v*v);
+                bouton(u*t*.23,(v*.29-.54)*t,h(.29,.83),couleursFleurs[(k+i)%6]);
+              }
+              end();
+            }
+            buis(0,0,t*.23);end();
+          }
+        }
+        for(const x of [-60,-39,-18,6,26,47])for(const y of [-45,45]){
+          buis(x,y,3.4);
+          for(let i of [1,3,5])disc(x+2*sin(i),y+1.46*cos(i),.64,"#f39939");
+        }
+        end();
+      }else{
+        at(0,0,Math.atan2(-10,73));
+        for(let j of [-1,0,1]){
+          const v=j*32;
+          for(let i=0;i<33;i++){
+            const x=-53+i*3.9-abs(j)*4,y=v*(1-i/32);
+            box(x-1.6,y-1.28,3.2,2.54,i%2?"#d2c49c":"#f6e2b9");
+          }
+        }
+        for(let a of [-1,1])for(let j=0;j<2;j++){
+          at(0,0);g.scale(1,a);
+          g.beginPath();
+          if(j===0){
+            g.moveTo(-44,40);
+            g.bezierCurveTo(-31,27,6,46,40,19);
+          }else{
+            g.moveTo(-49,13);
+            g.bezierCurveTo(-31,24,-3,4,27,6);
+          }
+          g.lineWidth=j===1?6:7;g.strokeStyle="#20523c";g.stroke();
+          g.lineWidth=j===1?3:4;g.strokeStyle="#98b946";g.stroke();end();
+        }
+        for(let i=0;i<11;i++)for(let a of [-1,1]){
+          const x=-39+7*i,y=50-1.4*i;
+          buis(x,y*a,5.3-i*.24);
+        }
+        end();
+      }
+    }
+    // La flèche est seule à cette hauteur. Les deux tours basses ferment
+    // les pignons, à l'est. Le toit est lu en plan, sans les fractures d'AJ14.
+    function palais(){
+      at(5,51);
+      toit(122,6,121,42,PI/2,P.rouge,s>.44);
+      for(let j=0;j<3;j++){
+        toit(135,-22+27*j,37,22,0,P.rouge,s>.52);
+        line(120,-22+27*j,151,-22+27*j,"#ffdd9f",.98);
+      }
+      for(const y of [-51,62]){
+        at(122,y,.074);
+        box(-12,-12,32,40,ombre);box(-16,-16,32,32,"#5a3842");box(-15,-15,30,30,"#fad299");
+        poly([[-14,-14],[14,-14],[14,14],[-14,14]],"#b7432e");
+        poly([[-14,-14],[14,-14],[1,-1],[-4,-3]],"#de7550");
+        poly([[14,-14],[14,14],[1,-1]],"#753048");
+        poly([[14,14],[-14,14],[1,-1]],"#8e2c32");
+        for(let i of [-1,1])for(let j of [-1,1])line(14*i,14*j,0,0,"#ffc778",1.3);
+        disc(0,0,2,"#fbd287");end();
+      }
+      for(let j=0;j<5;j++)toit(-67+j*31,32,27,19,PI/2,P.rouge,s>.72);
+      end();
+      const oct=(k,r)=>[cos(PI/8+k*PI/4)*r,sin(PI/8+k*PI/4)*r];
+      const base=(r)=>Array.from({length:8},(_,k)=>oct(k,r));
+      const teintes=["#702438","#6e2739","#872f32","#a03a26","#db6838","#ec8851","#c15134","#9b382c"];
+      at(17,21);poly(base(105),"#201c306a");end();
+      at(7,11);poly(base(105),"#221c3489");end();
+      for(const [j,t] of [105,74,45,21].entries()){
+        const dessous=t*.84,larg=t*.39;
+        poly(base(t),"#402130");poly(base(t),"#f6d29e",1.6);
+        for(let i=0;i<8;i++){
+          poly([oct(i,t-1),oct(i+1,t-1),oct(i+1,dessous),oct(i,dessous)],teintes[i]);
+          at(0,0,i*PI/4);
+          if(t>29)for(let k=-4;k<=4;k++){
+            const x=k*t*.073;
+            line(x,-t*.918,x*.82,-t*.786,"#ffd28d91",.7);
+          }
+          box(-larg,-t*.917,2*larg,.98,"#ffb35a");
+          end();
+        }
+        poly(base(dessous),"#7e302b");poly(base(dessous),"#fbc78c",1.25);
+        if(t>35)for(let i=0;i<8;i++){
+          at(0,0,i*PI/4);
+          for(let k=-2;k<3;k++){
+            box(k*t*.102-1.6,-t*.757,3.2,t*.058,"#462239");
+            box(k*t*.102-1.4,-t*.757,2.7,.67,"#ffe5a0");
+          }
+          end();
+        }
+        if(j<3){at(t*.048,t*.051);poly(base(t*.78),"#1d122864");end();}
+      }
+      for(let j=0;j<8;j++){
+        const [u,v]=oct(j,16);
+        poly([[0,0],[u,v],oct(j+1,16)],teintes[j]);
+        line(0,0,u,v,"#ffdeb4",1.2);
+      }
+      disc(0,0,4.4,"#ffe7a0");disc(0,0,2.9,"#f49b4c");
+    }
+    function chaussée(orient){
+      at(0,0,orient?PI/2:0);
+      const b=orient?3.5:6.5;
+      box(2-b,333,b*2+9,137,"#23162677");
+      pave(-b,332,b*2,134,"#e1c49a",1.76);
+      for(const signe of [-1,1]){
+        const u=(b-.3)*signe;
+        line(u,332,u,466,"#78514b",1.8);
+        line(u-.31,332,u-.31,466,"#fffad9",.66);
+        for(let i=0;i<11;i++){
+          const y=334+13*i;
+          box(u-1,y-.5,3.3,3.7,"#725344a1");box(u-1.09,y-1.09,2.18,2.18,"#ffeac5");
+          disc(u,y,.75,"#9f5732");disc(u-.18,y-.18,.44,"#fee57a");
+        }
+      }
+      for(let i=0;i<7;i++){
+        at(0,338+20*i,PI/4);const l=orient?1.1:2.26;
+        box(-l,-l,2*l,2*l,"#864441");box(-.77*l,-.77*l,1.54*l,1.54*l,"#ecc477");
+        box(-.49*l,-.49*l,.98*l,.98*l,"#ad6538");end();
+      }
+      end();
+    }
+    function allumerPalais(){
+      const lampe=(x,y,r,c)=>{
+        if(!dans(x,y,r))return;
+        disc(x,y,r,grad(x,y,r,[c+"ce",c+"71",c+"22",c+"00"],0,0));
+        disc(x,y,min(1.65,r*.11),"#ffe9a7");
+      };
+      for(let j=0;j<60;j++){
+        const a=T*j/60;
+        lampe(192*sin(a),192*cos(a),15,j%3?"#ff8b27":"#ffba3a");
+      }
+      for(let j=0;j<16;j++){
+        const a=T*j/16;
+        lampe(95*sin(a),-51+91*cos(a),12,"#ff6023");
+      }
+      for(let j=0;j<11;j++)for(let cote of [-1,1]){
+        lampe(cote*6.2,334+j*13,8,"#ffa733");lampe(-334-j*13,cote*3.2,5,"#f7a353");
+      }
+      for(let j=0;j<20;j++)for(const cote of [-1,1]){
+        if(abs(477+21*j-677)>=10)lampe(9.4*cote,477+21*j,12,"#ffa235");
+      }
+      for(const [x,y] of [[0,-51],[127,-51],[127,62],[-31,315],[31,315]])
+        lampe(x,y,x===0?38:22,"#ff9730");
+      for(let j=0;j<6;j++)lampe(19+j*10.4,82,9,"#79efff");
+    }
     function soirSurLeau(){
       // Une lumière chaude sur la pierre, un trait brisé sur le courant.
       // L012 au 004 et L021 au 006. Les distances rythment le dessin.
@@ -393,9 +610,10 @@ const Bourgs=(()=>{
         const {x,y,r}=ville,ray=r*1.78;
         disc(x,y,ray,grad(x,y,ray,["#071f4c82","#0d244f75","#11295452","#11295400"],0,0));
       }
+      if(n===100&&dans(0,0,534))disc(0,0,533,grad(0,0,533,["#38133635","#35173f5e","#25153b8c","#2d1f4600"],0,0));
       g.globalCompositeOperation="screen";
       for(let [m,x,y,w,b,rot] of d.objets){
-        if(!dans(x,y,max(65,w))||["arbre","tente","roche","pilier","puits"].includes(m))continue;
+        if(!dans(x,y,max(65,w))||["arbre","tente","roche","pilier","puits","fleche","pignons","galerie"].includes(m))continue;
         if(!options.fans&&d.sites.some(p=>p.origine==="fans"&&hypot(p.x-x,p.y-y)<p.rayon))continue;
         const t=hache(9*x,17*y,n);
         if(t%5===0&&m==="toit")continue;
@@ -410,9 +628,10 @@ const Bourgs=(()=>{
         }
         end();
       }
+      if(n===100)allumerPalais();
       soirSurLeau();
     }
-    return {fond,voie,pont,devantures,marche,nuitTombee,theatre,colisee,boutique,marchéDeJour};
+    return {fond,voie,pont,ruban,jardins,palais,chaussée,devantures,marche,nuitTombee,theatre,colisee,boutique,marchéDeJour};
   }
   return quartier;
 })();

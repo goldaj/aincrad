@@ -297,3 +297,9 @@ dialog:has(.selecteur){width:1032px;scrollbar-gutter:stable}
   #suivi b{font-size:12px}
   #suivi small{font-size:10px}
 }
+.parties{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0;align-items:center}
+.parties button{display:inline-flex;gap:5px;align-items:center;border:1px solid #d5dad4;border-radius:20px;padding:5px 9px;color:#29404a;font-size:12px}
+.parties button[aria-pressed=true]{border-color:var(--signe);background:white;box-shadow:0 1px 3px #142e4524}
+.parties button:hover{background:#e8eee8}
+.parties button i{border-radius:50%;width:9px;height:9px;background:var(--signe)}
+.parties button b{font-size:11px;color:#58696d}

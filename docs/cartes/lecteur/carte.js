@@ -218,7 +218,7 @@ const Carte=(()=>{
         g.beginPath();g.arc(...p,4.4*u/s,0,T);g.fill();g.stroke();
       }
     }
-    if(opts.profil){
+    if(opts.profil&&(exporter||!Suivi.repere(g,...opts.profil,u/s))){
       g.beginPath();g.arc(...opts.profil,7*u/s,0,T);
       g.fillStyle="#b93b31";g.fill();g.lineWidth=3*u/s;g.strokeStyle="#fff6d8";g.stroke();
     }

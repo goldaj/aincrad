@@ -176,12 +176,10 @@ const Peinture=(()=>{
         box(7,184,6,12,"#fff8d8");
         end();
       }
+      for(const [type,x,y,w,b,a] of d.objets)if(type==="galerie")
+        toit(x,y,w,b,a*PI/180,abs(a)>1&&abs(a)<80?P.pots:P.rouge,s>.65);
       for(let i of [-1,1]){
-        toit(i*168,0,28,149,0,P.rouge,s>.65);
         for(let j of [-1,1])dome(i*168,j*70,15,P.rouge,10,true);
-        toit(i*206,0,17,218,0,P.rouge,s>.65);
-        for(let j of [-1,1])toit(i*144,j*174,98,19,i*j*-.78,P.pots,s>.8);
-        for(let j of [-1,1])toit(i*70,j*215,107,17,0,P.rouge,s>.8);
         for(let j of [-1,1])dome(i*119,j*215,14,P.rouge,8);
         for(let j of [-1,1])dome(i*147,j*300,13,P.rouge,10);
         dome(i*31,315,14,P.rouge,8);
@@ -301,6 +299,8 @@ const Peinture=(()=>{
       }
     }
     for(let [mode,w,p] of d.formes){
+      if(mode==="parterre"&&d.etage===100){bourg.ruban(p);continue;}
+      if(mode==="passerelle"&&d.etage===100){bourg.chaussée(p[0][0]<0);continue;}
       if(mode==="champ"||mode==="parterre"){
         poly(p,mode==="champ"?"#d4aa52bb":"#bf586dcd");poly(p,clair,w);continue;
       }
@@ -479,20 +479,7 @@ const Peinture=(()=>{
           break;
         case "fort":case "prison":case "chateau":case "palais":case "bastion":
           const palais=m==="palais",fer=m==="prison";
-          if(d.etage===100&&p.id==="sommet"){
-            // Aile basse, deux aiguilles et une flèche dominante en retrait.
-            toit(122,57,42,121,0,P.rouge,s>.5);
-            for(let u of [-1,1])dome(122,57+u*56,18,P.rouge,9,true);
-            for(let u of [-1,1])toit(0,79*u,96,23,0,P.rouge,s>.5);
-            for(let j=0;j<4;j++){
-              const t=r*(1-j*.173),pts=polygone(0,0,t,8,PI/8);
-              poly(pts,"#614041");poly(pts,"#fff0c7",t*.048);
-              dome(0,0,t*.91,P.rouge,8,true);
-              for(let i of [-1,1])for(let q of [-1,1])dome(i*t*.6,q*t*.6,t*.157,P.rouge,7,true);
-            }
-            dome(0,0,r*.342,P.rouge,12,true);disc(0,0,3.8,"#ffe483");
-            break;
-          }
+          if(d.etage===100&&p.id==="sommet"){bourg.palais();break;}
           if(p.id==="yofel"){
             box(-r*.76,-r*.62,1.52*r,1.23*r,"#d7dcba");
             for(const a of [-1,1]){
@@ -556,6 +543,7 @@ const Peinture=(()=>{
           for(let i=0;i<13;i++)ellipse(h(-r*.62,r*.62),h(-r*.51,r*.51),r*.27,r*h(.36,.9),"#edfdf5ab",.2);
           break;
         case "jardin":case "roses":case "champ":
+          if(d.etage===100&&["rosier","parterre","haies"].includes(p.id)){bourg.jardins(p.id);break;}
           if(d.etage===48&&p.id==="cour")break;
           couronne(0,0,r,8);
           for(let i=0;i<8;i++){
@@ -637,6 +625,7 @@ const Peinture=(()=>{
     for(let i=0;i<d.objets.length;i++){
       const [m,x,y,w,b,rot]=d.objets[i];
       if(!vue(x,y,w*1.6)||w*s<.55)continue;
+      if(d.etage===100&&["fleche","pignons","galerie"].includes(m))continue;
       if(!options.fans&&d.sites.some(p=>p.origine==="fans"&&hypot(p.x-x,p.y-y)<p.rayon))continue;
       const r=w/2,a=rot*PI/180,seed=hache(x*13,y*11,d.etage);
       const q=P.outil(g,seed),col=teintes[seed%teintes.length];
@@ -740,6 +729,13 @@ const Peinture=(()=>{
           if((d.etage===48&&x===-34)||(d.etage===50&&x<0))bourg.boutique(x,y,r);
           break;
         default:q.toit(x,y,w,b,a,col,w*s>13);break;
+      }
+    }
+    if(d.etage===100&&vue(0,674,228)){
+      for(let j=0;j<20;j++)for(const cote of [-1,1]){
+        const x=9.4*cote,y=477+21*j;
+        if(Math.abs(y-677)<10)continue;
+        disc(x+.72,y+1.4,1.52,ombre);disc(x,y,1.34,"#755848");disc(x,y,.91,"#ffe591");
       }
     }
     bourg.marche();

@@ -153,6 +153,14 @@ def registre(a):
         t.insert(2, "> **Étude du seul témoin MEAN4.** [D107](../../../divergences.md#d107) "
                  "rattache le sommet de référence au [055](../../055-v1/README.md). "
                  "Les positions de cette étude ne sont pas reprises pour la continuité du château.")
+    if n == 100:
+        t.append("Le [plan et son élévation](../../index.html#100/plan:sommet) reprennent la [lecture des vues extérieures](../../100.md). "
+                 "Le plan garde les chemins de la carte. La silhouette distingue la flèche et les deux tours étroites. "
+                 "Le [jardin de la visite ultérieure](../../../sources/cordial-chords.md) reste une comparaison. "
+                 "Les trois jardins de la couronne et le dessin des deux parterres sont des inventions de cette édition.")
+        t.append("Dans le relevé, `fleche` est le cercle enveloppe de la tour à retraits, `pignons` le rectangle de l’aile orientale et `galerie` une file de toits. "
+                 "Les deux registres du socle circulaire sont superposés. On ne les additionne pas à la surface du plateau. La montée arrive à 8 m du cercle, à la façade sud. "
+                 "Les deux passages de 134 m sont dessinés par-dessus le fossé sec. Les altitudes de la grille donnent le fond du fossé.")
     if source["ecarts"]:
         t.append("**Dossiers à comparer** · " + " · ".join(f"[{k}](../../../divergences.md#{k.lower()})"
                                                         for k in source["ecarts"].split()))

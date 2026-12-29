@@ -295,7 +295,7 @@ def compiler(n):
             for p in a["sites"]])
     if n == 58:
         a["horsSerie"] = "Étude de l’ancienne traduction MEAN4. Le japonais réédité et le manga situent la montée au 55ᵉ. Voir D107."
-    a["disques"] = CERCLES
+    a["disques"] = CERCLES + (["fleche"] if n == 100 else [])
     def seuil(k):
         x, y = points[k]
         return dict(id=k, aplomb_m=[x, y], passage_dans_la_dalle_m=None)
@@ -312,7 +312,7 @@ def compiler(n):
         if n != 59:
             raccords["sortie"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
     atelier = dict(format="aincrad.plateau/1", edition=rep.name, etage=n,
-                   disques=CERCLES, registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
+                   disques=a["disques"], registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
                    mosaique=dict(colonnes=1, colonnes_details=1), raccords=raccords)
     spec = lire_specification(rep)
     if spec:

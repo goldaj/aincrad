@@ -1,28 +1,28 @@
 titre|Le palais rouge
 accroche|Un chemin clair traverse la couronne verte vers la masse rouge du palais. La terrasse centrale se détache derrière une coupure sombre. Au-dessus des arcades, une haute flèche domine une aile basse et deux tours étroites. Ici s’arrête la montée.
-choix|La vue plongeante donne la couronne et le tracé anguleux. J’y inscris le volume à retraits et les tours vus de profil. J’interprète la coupure comme un fossé sec, les points rouges comme des pavillons et les lignes claires comme des allées. Les franchissements et la cour sont imaginés. Le dessin ne déduit aucun itinéraire des fractures de la fin.
-reserve|Maintenir le profil à une flèche dominante et deux tours secondaires. Distinguer l’assise cylindrique à deux registres du terre-plein anguleux. Le départ au sud, les ponts et les pièces intérieures restent libres. Aucun accès au-delà du 100ᵉ. Les points de vue extérieurs au château ne sont pas des destinations de cette carte.
+choix|La vue plongeante donne la couronne et le tracé anguleux. J’y inscris le volume à retraits et les tours vus de profil. J’interprète la coupure comme un fossé sec, les points rouges comme des pavillons et les lignes claires comme des allées. Les deux parterres de l’allée, les ponts et la cour sont proposés. La visite ultérieure de Cordial Chords donne une image voisine, sans localiser ces jardins dans le premier SAO. Je restitue les arcades intactes, sans déduire d’itinéraire des fractures de la fin.
+reserve|Maintenir le profil à une flèche dominante et deux tours secondaires. Distinguer l’assise cylindrique à deux registres du terre-plein anguleux. Conserver le retrait des étages de la tour et l’alignement des pignons sur l’aile basse. Garder les terrasses circulables et la perspective sur le portail entre les deux parterres. Le départ au sud, les ponts et les pièces intérieures restent libres. Aucun accès au-delà du 100ᵉ. Les points de vue extérieurs au château ne sont pas des destinations de cette carte.
 sol jardin 17 10 24 rubis
 p seuil 0 885 seuil 11 1 8/14 -|Perron de la dernière dalle|L’arrivée depuis le 99ᵉ est laissée à l’écart du palais. Quelques marches découvrent l’allée et une partie de la haute flèche au-dessus de la courtine.
 p couronne -478 533 val 209 1 71/68 3,7|La couronne verte|Je garde une surface d’herbe continue assez large pour séparer les constructions rouges. Les haies sont les plus basses dans l’axe des flèches.
-p allee 0 677 vue 137 2 38/44 3|Le fil clair|Les fins traits de la vue oblique deviennent ici des chemins de pierre blanche. Leur jonction avec le palais est une interprétation.
-p rupture 340 354 val 77 1 62/53 3|Coupure sombre|Un fossé octogonal sec sépare la couronne du terre-plein. La vue ne donne ni profondeur ni matériau. Des cheminements continus longent ses deux bords.
+p allee 0 677 vue 137 2 38/44 3|Le fil clair|Les fins traits de la vue oblique deviennent ici des chemins de pierre blanche. La jonction avec le palais et les deux rubans de fleurs de part et d’autre de l’axe sud sont proposés.
+p rupture 296 306 val 77 1 62/53 3|Coupure sombre|Un fossé octogonal sec sépare la couronne du terre-plein. La vue ne donne ni profondeur ni matériau. Des cheminements continus longent ses deux bords.
 p passage 0 405 vue 68 1 12/24 -|Chaussée du couchant|Un tablier de pierre franchit l’ombre devant le portail rouge. La largeur et l’accès relèvent du projet.
 p porte 0 320 porte 22 2 16/31 -|Porte du terre-plein|La galerie périphérique s’ouvre sur un arc très haut à deux petits pavillons latéraux. Les premières marches se poursuivent droit vers la cour.
 p terrasse -167 210 vue 172 1 64/63 3,7|Terre-plein anguleux|Les pans rectilignes de la terrasse ménagent une couronne de passage autour du noyau bâti. Le trait rouge devient une enceinte.
-p arcades 0 177 vue 83 2 67/73 4,5|Les deux registres d’arcades|La couronne cylindrique porte les toitures. Les grandes ouvertures se lisent à l’étage inférieur. Une galerie de ronde est proposée au-dessus.
+p arcades 0 177 vue 83 2 67/73 4,5|Les deux registres d’arcades|Les grandes arcades sont percées dans le registre bas de la couronne cylindrique. Des fentes verticales rythment le registre haut. Je restitue le volume avant sa dislocation.
 p cour 0 96 vue 70 1 15/29 -|La cour des reflets|J’écarte le flanc des galeries pour laisser entrer la lumière. Une mince pièce d’eau à l’est reflète les pignons et la flèche centrale.
-p sommet 0 -51 palais 105 1 79/81 1,2,3,4,5,6,7|Palais du sommet|Le noyau est un empilement de retraits rouges. Sa flèche la plus haute domine la silhouette et la cour. Le plateau terminal n’appelle aucun étage supplémentaire.
-p aile 124 5 vue 63 2 68/71 4|Aile aux pignons|Le grand volume bas accompagne la tour sans en reprendre la hauteur. Deux petites tours se tiennent aux extrémités de son faîte.
-p aiguilles 122 -56 vue 18 2 34/48 F068|Les pointes secondaires|Le profil éloigné sert à doser la finesse des aiguilles de l’aile. Leur écart et leur section sont inventés.
+p sommet 0 -51 palais 105 1 79/81 1,2,3,4,5,6,7|Palais du sommet|Le noyau est un empilement de retraits rouges. Sa flèche la plus haute domine la silhouette et la cour. La montée finit devant la façade sud. Le centre du cercle d’emprise marque l’aplomb de la flèche. Le plateau terminal n’appelle aucun étage supplémentaire.
+p aile 131 6 vue 63 2 68/71 4|Aile aux pignons|Le grand volume bas accompagne la tour sans en reprendre la hauteur. Deux petites tours se tiennent aux extrémités de son faîte.
+p aiguilles 127 -51 vue 18 2 34/48 F068|Les pointes secondaires|Le profil éloigné sert à doser la finesse des aiguilles de l’aile. Leur écart et leur section sont inventés.
 p kiosque -665 187 kiosque 22 2 29/38 ~3|Pavillon du vent|Une marque rouge sur la couronne inspire un kiosque bas dans les jardins. La fonction du signe d’origine reste inconnue.
-p rosier -481 -550 roses 71 2 7/14 -|Clos des roses|Un petit enclos de roses à la jointure de deux allées laisse la vue libre vers les grands toits.
+p rosier -464 -515 roses 64 2 7/14 -|Clos des roses|Un petit enclos de roses à la jointure de deux allées laisse la vue libre vers les grands toits.
 p point 0 -876 vue 103 1 7/14 -|Belvédère du nord|Le regard suit par le nord les décrochements de la flèche. Le jardin reste ouvert sur la couronne extérieure.
-p haies 625 -318 jardin 65 2 7/14 -|Le jardin des courbes|Les haies et les bosquets ont une hauteur décroissante à l’approche du large. Trois alignements de dalles rejoignent l’anneau.
+p haies 625 -318 jardin 61 2 7/14 -|Le jardin des courbes|Les haies et les bosquets ont une hauteur décroissante à l’approche du large. Trois alignements de dalles rejoignent l’anneau.
 p est 779 245 kiosque 17 2 7/14 -|Pavillon de l’aube|Le toit rouge indique l’angle de la dernière montée. La façade ouvre sur l’herbe et le vide du levant.
 p ouest -387 0 vue 52 2 8/14 -|Passerelle occidentale|Un seul passage étroit à l’ouest complète le grand tablier du sud. Les deux autres allées s’arrêtent à la lèvre du fossé.
 p parterre 456 588 roses 73 2 7/13 -|Les carrés de l’orangerie|Les six petits enclos de fleurs ferment l’angle de l’allée basse. Leur taille décroît en direction du pavillon de l’aube.
-r rue 12 seuil allee 0,465 passage porte 0,259 arcades cour 0,37 sommet|La dernière montée
+r rue 12 seuil allee 0,465 passage porte 0,259 arcades cour sommet@0,62|La dernière montée
 r dalles 6 allee -348,653 couronne -632,349 -695,235 -700,151 -704,0 -617,-343 -548,-534 -360,-704 point 331,-726 562,-507 698,-328 779,0 756,225 636,441 417,510 168,602 allee|La promenade des pavillons
 r rue 7 -704,0 -480,0 ouest -320,0 -262,0 -231,180 -145,259 0,259|L’accès de l’ouest
 r rue 5 0,259 145,259 262,154 262,-154 145,-259 -145,-259 -262,-154 -262,0|Le tour de la terrasse
@@ -30,6 +30,9 @@ r rue 5 point 0,-671 0,-462|Allée du nord
 r rue 5 779,0 618,0 476,0|Le regard vers les pignons
 r rue 4 0,465 -213,465 -480,207 -480,0 -480,-207 -213,-466 0,-462 214,-464 476,-208 476,0 476,208 215,465 0,465|La rive du fossé
 r sentier 3 -700,151 -683,140 -646,142 -622,177 -594,240 -480,207|Le jardin du vent
+r dalles 3 -548,-534 rosier|L’entrée du clos
+r dalles 3 698,-328 haies|Les haies du levant
+r dalles 4 417,510 433,542 parterre|Le passage des orangers
 m colline 653 42 0,0
 m colline 236 28 -707,115
 m colline 197 29 532,-617
@@ -42,17 +45,25 @@ z fleurs 486 586 278 214 21
 z cuivre 0 0 349 349 0
 f rempart 7 -20,320 -169,320 -320,169 -320,20
 f rempart 7 -320,-20 -320,-169 -169,-320 169,-320 320,-169 320,169 169,320 20,320
-f passerelle 13 0,450 0,354
-f passerelle 7 -450,0 -354,0
+f passerelle 13 0,466 0,332
+f passerelle 7 -466,0 -332,0
 f arcade 5 -146,224 -36,224
 f arcade 5 36,224 146,224
-f parterre 2 -374,747 -298,597 -254,611 -321,771
-f parterre 2 374,747 298,597 254,611 321,771
+f parterre 2 -102,840 -79,707 -19,723 -19,822
+f parterre 2 102,840 79,707 19,723 19,822
 f haie 4 -585,-671 -681,-547 -771,-326
 f haie 4 557,-616 718,-451 787,-260
 f haie 4 485,645 413,724 223,802
 h seuil 22 30 87
 h sommet 55 161 132
+h rosier 28 70 93
+h haies 25 64 77
+h parterre 24 75 82
+
+# Une seule image à 19 min 10 documente ces trois échelles du même volume.
+j sommet AJ14-1150000
+j aile AJ14-1150000
+j arcades AJ14-1150000
 
 v couronne|Le sommet par les jardins|Un pavillon rouge marque le détour au bord de la pelouse. Par-delà les douves apparaît la première ligne des remparts.
 v passage|De l’autre côté du pont|Les balustres défilent au-dessus du vide. À mi-chemin, la grande porte rouge encadre déjà une seconde arche.

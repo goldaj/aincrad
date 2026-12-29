@@ -10,7 +10,7 @@ const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
+const resultats={cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,libelles:0,haltes:0,niveaux:0};
 const erreurs=[];
 async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
@@ -98,7 +98,30 @@ async function mesure(browser,mobile=false){
     assert.deepEqual(await p.evaluate(()=>Carte.opts.profil),[963,-2690]);
     assert.equal(await jouer.innerText(),"Rejouer");
     await controle("fin").click();
-    await cliquer("debut","header ");await arrivee(4);
+    const section=async t=>{
+      const bouton=p.locator('#coupe [data-milieu="'+t+'"]');
+      await bouton[mobile?"tap":"click"]();
+      assert.equal(await bouton.getAttribute("aria-pressed"),"true");
+      assert.equal(await p.evaluate(()=>Carte.opts.milieu),t);
+      return p.inputValue("#distance");
+    };
+    await section("eau");
+    await suivre("008/trajet:0");await arrivee(8);
+    const rive=await section("pont");
+    assert.notEqual(await section("pont"),rive);
+    assert.equal(await section("pont"),rive);
+    await suivre("100/relier:sommet:seuil");await arrivee(100);
+    await section("pont");
+    const q=await p.evaluate(()=>Carte.opts.profil);
+    assert.ok(Math.abs(q[1]-399)<.001&&Math.abs(q[0])<.001);
+    if(!mobile){
+      await suivre("007/trajet:14");await arrivee(7);await section("variable");
+      assert.match(await p.textContent("#coupe .avertir"),/Harin/);
+      await suivre("035/trajet:2");await arrivee(35);await section("variable");
+      assert.match(await p.textContent("#coupe .avertir"),/Égarement/);
+      await suivre("006/trajet:0");await arrivee(6);await section("souterrain");
+    }
+    await suivre("004");await arrivee(4);
     // Le même éclaté s’ouvre depuis la carte, une adresse de niveau et un détail de la tour voisine.
     await cliquer("niveaux:1","#details ");
     const tour=p.frameLocator("#volume iframe");
@@ -358,7 +381,7 @@ async function mesure(browser,mobile=false){
       }),"Illustration manquante "+k);
       const images=Object.fromEntries(lire(n).a.sites.map(s=>[s.id,s.images||[]]));
       const bilan=await p.evaluate(async({k,rapide,item,images})=>{
-        const compteur={liens:0,extraits:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,haltes:0};
+        const compteur={liens:0,extraits:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,libelles:0,haltes:0};
         const naviguer=async cle=>{
           history.replaceState(null,"","#"+k+"/"+cle);dispatchEvent(new HashChangeEvent("hashchange"));
           await new Promise(t=>requestAnimationFrame(()=>t(1)));
@@ -407,6 +430,33 @@ async function mesure(browser,mobile=false){
                 throw Error([k,plan.id,"texte hors cadre",el.textContent,q.x,q.y].join(" · "));
             }
           }
+          // La vue numérique et la planche imprimée partagent le SVG. Contrôler
+          // aussi la police de repli sur les postes sans Segoe UI.
+          const echelle=Math.abs(dessin.getScreenCTM().a);
+          const recouvre=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>echelle &&
+                                Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>echelle;
+          const jetons=[...dessin.querySelectorAll('[data-act^="lieu:"] ellipse:nth-of-type(2)')];
+          if(jetons.length!==plan.points.length)throw Error(k+" · pastilles manquantes");
+          const centres=jetons.map(e=>e.getBoundingClientRect());
+          for(const [i,b] of centres.entries())for(const c of centres.slice(0,i))
+            if(Math.hypot(b.x-c.x,b.y-c.y)<32*echelle)throw Error(k+" · pastilles superposées "+plan.id);
+          const textes=[...dessin.querySelectorAll("text")];
+          for(const famille of ["","Arial, sans-serif"]){
+            dessin.style.fontFamily=famille;
+            const mesures=textes.map(e=>e.getBoundingClientRect());
+            for(const [i,el] of textes.entries()){
+              const b=mesures[i],precedent=el.previousElementSibling,nom=k+" · "+plan.id+" · "+el.textContent;
+              if(precedent?.localName==="rect"&&precedent.getAttribute("rx")==="4"&&
+                +precedent.getAttribute("width")-el.getComputedTextLength()<8)
+                throw Error("Cartouche étroit · "+nom);
+              const j=mesures.slice(0,i).findIndex(c=>recouvre(b,c));
+              if(j>=0)throw Error("Textes superposés · "+nom+" / "+textes[j].textContent);
+              if(el.closest("[clip-path]")&&centres.some(c=>recouvre(b,c)))
+                throw Error("Légende sous une pastille · "+nom);
+            }
+          }
+          dessin.style.removeProperty("font-family");
+          compteur.libelles+=textes.length;
           for(const [j,g] of [...dessin.querySelectorAll('[data-act^="lieu:"]')].entries()){
             if(g.tabIndex!==0||g.getAttribute("role")!=="link"||!g.getAttribute("aria-label")||g.dataset.act!=="lieu:"+plan.points[j].lieu||!item.noms.some(([id])=>id===plan.points[j].lieu))
               throw Error(k+" · attache "+plan.id);

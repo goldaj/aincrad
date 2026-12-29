@@ -10,7 +10,7 @@ La deuxième édition adopte une géographie unique pour le travail en 3D. La pr
 
 La route du seuil vers la tour relie Urbus au défilé puis à Taran. Les chemins de Marome et du jardin quittent cet axe. L’édition reprend les 9 920 m de diamètre des [superficies de conception](superficies.md#les-100-étages).
 
-<!-- cartes-2d:266ab8953255a492 -->
+<!-- cartes-2d:f811ef2619666183 -->
 ## Choisir un plateau
 
 **[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)
@@ -57,7 +57,7 @@ Les **31 nouveaux plateaux retenus** représentent environ **1 322 km²** de d
 | [072 · D’Ozmalt aux terres humides](072-v1/README.md) | [![Plan du 072](072-v1/apercu.webp)](072-v1/plan.webp) | 4 320 m | 14,66 km² | 16 | 5,19 km |
 | [074 · Le chemin de la prairie bleue](074-v1/README.md) | [![Plan du 074](074-v1/apercu.webp)](074-v1/plan.webp) | 4 160 m | 13,59 km² | 22 | 4,33 km |
 | [075 · Collinia, le colisée et le dôme](075-v1/README.md) | [![Plan du 075](075-v1/apercu.webp)](075-v1/plan.webp) | 4 080 m | 13,07 km² | 19 | 3,52 km |
-| [100 · Le palais rouge](100-v1/README.md) | [![Plan du 100](100-v1/apercu.webp)](100-v1/plan.webp) | 2 080 m | 3,40 km² | 19 | 0,94 km |
+| [100 · Le palais rouge](100-v1/README.md) | [![Plan du 100](100-v1/apercu.webp)](100-v1/plan.webp) | 2 080 m | 3,40 km² | 19 | 0,82 km |
 
 ### Pourquoi ces étages
 

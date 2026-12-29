@@ -107,6 +107,69 @@ const Reseau=(()=>{
     }
     return {acces,relier};
   }
-  return {construire};
+  // Les indices relatifs à la coupe sont des longueurs sur le tracé,
+  // indépendantes de la vitesse de lecture et du sens de la traversée.
+  const milieux={
+    marche:["À pied","#b75c22"],eau:["Sur l’eau","#11758d"],
+    pont:["Pont","#946229"],souterrain:["Sous terre","#7d438f"],variable:["Variable","#b32862"]
+  };
+  const franchissements=new WeakMap();
+  function sections(d,v){
+    let ponts=franchissements.get(d);
+    const clef=(a,b)=>cle(a)+"|"+cle(b);
+    if(!ponts){
+      ponts=new Set();
+      for(const {trace} of d.ponts){
+        for(let i=1;i<trace.length;i++){
+          ponts.add(clef(trace[i-1],trace[i]));ponts.add(clef(trace[i],trace[i-1]));
+        }
+      }
+      franchissements.set(d,ponts);
+    }
+    const supports=[];
+    if(v.portions){
+      for(const q of v.portions)for(let i=q.debut;i<q.fin;i++)supports.push(q.mode);
+    }else if(v.troncons){
+      const debut=d.voies.findIndex(r=>r.mode!=="combiné");
+      for(const k of v.troncons){
+        const q=d.voies[debut+k-1];
+        for(let i=1;i<q.trace.length;i++)supports.push(q.mode);
+      }
+    }else for(let i=1;i<v.trace.length;i++)supports.push(v.mode);
+    if(supports.length!==v.trace.length-1)throw Error("Découpage des voies différent du tracé");
+    const tranches=[];
+    let s=0;
+    function troncon(type,l){
+      if(l<=1e-8)return;
+      if(tranches.at(-1)?.type===type)tranches.at(-1).fin=s+l;
+      else tranches.push({type,debut:s,fin:s+l});
+      s+=l;
+    }
+    for(let i=0;i<supports.length;i++){
+      const a=v.trace[i],b=v.trace[i+1],m=supports[i],l=distance(a,b);
+      if(["canal","barque","nage"].includes(m)){troncon("eau",l);continue;}
+      if(m==="variable"||m==="souterrain"){troncon(m,l);continue;}
+      if(ponts.has(clef(a,b))){troncon("pont",l);continue;}
+      // Au dernier plateau, deux tabliers sur le fossé sec, sans rivière.
+      // Les autres passerelles hors des axes tracés restent des détails locaux.
+      if(d.etage===100){
+        let couvert=false;
+        for(const [type,,[p,q]] of d.formes){
+          if(type!=="passerelle")continue;
+          const fixe=p[0]===q[0]?0:1,axe=1-fixe;
+          if(a[fixe]!==p[fixe]||b[fixe]!==p[fixe]||l===0)continue;
+          const sens=Math.sign(b[axe]-a[axe]),u=sens*(p[axe]-a[axe]),w=sens*(q[axe]-a[axe]);
+          const x=Math.max(0,Math.min(u,w)),y=Math.min(l,Math.max(u,w));
+          if(y<=x)continue;
+          troncon("marche",x);troncon("pont",y-x);troncon("marche",l-y);
+          couvert=true;break;
+        }
+        if(couvert)continue;
+      }
+      troncon("marche",l);
+    }
+    return tranches;
+  }
+  return {construire,sections,milieux};
 })();
 if(typeof module!=="undefined")module.exports=Reseau;

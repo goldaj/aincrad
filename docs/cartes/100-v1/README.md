@@ -1,4 +1,4 @@
-<!-- édition-2d:1df44f3f8136698a -->
+<!-- édition-2d:4b662f4f55dd54ec -->
 # Aincrad · Plateau 100 · Le palais rouge
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/100.md) · [Schéma documentaire](../100.md) · [Registre du dessin](donnees/README.md)
@@ -15,7 +15,7 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **100** en haut d
 
 | Diamètre du disque | Surface dessinée | Repères | Parcours principal |
 |---:|---:|---:|---:|
-| 2 080 m | 3,40 km² | 19 | 0,94 km |
+| 2 080 m | 3,40 km² | 19 | 0,82 km |
 
 Sur la carte, ouvrez **[« La dernière montée »](../index.html#100/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
@@ -37,18 +37,18 @@ Ces quatre études de paysage sont des créations du projet. Dans **Voyage illus
 
 **[Le palais et la dernière couronne](../index.html#100/plan:sommet)** · Plan et élévation
 
-Le palais rouge domine des volumes en retrait. Des pointes secondaires émergent près des pignons. La vue plongeante montre une couronne verte et une coupure sombre.
+Le survol japonais donne le vert et la coupure sombre. À 19 min 10 dans AJ14, la flèche et l’aile dominent le cylindre. Les grandes arcades occupent le bas.
 
-*Parti du dessin.* Les marques rouges deviennent des pavillons. Je franchis la coupure par un pont et j’inscris les arcades dans le terre-plein. Les hauteurs ne sont pas cotées.
+*Parti du dessin.* Le plan reprend les deux ponts et les chemins du disque. Je restitue les deux registres avant la rupture. Leur hauteur, les jardins et les passages sont proposés.
 
 Les numéros du dessin ouvrent les repères sur le plateau. Le lecteur propose un tirage en PNG et un dessin vectoriel SVG.
 
 ## Du plan au terrain
 
-La vue plongeante donne la couronne et le tracé anguleux. J’y inscris le volume à retraits et les tours vus de profil. J’interprète la coupure comme un fossé sec, les points rouges comme des pavillons et les lignes claires comme des allées. Les franchissements et la cour sont imaginés. Le dessin ne déduit aucun itinéraire des fractures de la fin.
+La vue plongeante donne la couronne et le tracé anguleux. J’y inscris le volume à retraits et les tours vus de profil. J’interprète la coupure comme un fossé sec, les points rouges comme des pavillons et les lignes claires comme des allées. Les deux parterres de l’allée, les ponts et la cour sont proposés. La visite ultérieure de Cordial Chords donne une image voisine, sans localiser ces jardins dans le premier SAO. Je restitue les arcades intactes, sans déduire d’itinéraire des fractures de la fin.
 
 Le dessin rassemble **19 repères**. Les motifs principaux se répartissent entre les œuvres officielles (7), les contributions de lecteurs (1) et les inventions du projet (11). Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.
 
-Maintenir le profil à une flèche dominante et deux tours secondaires. Distinguer l’assise cylindrique à deux registres du terre-plein anguleux. Le départ au sud, les ponts et les pièces intérieures restent libres. Aucun accès au-delà du 100ᵉ. Les points de vue extérieurs au château ne sont pas des destinations de cette carte.
+Maintenir le profil à une flèche dominante et deux tours secondaires. Distinguer l’assise cylindrique à deux registres du terre-plein anguleux. Conserver le retrait des étages de la tour et l’alignement des pignons sur l’aile basse. Garder les terrasses circulables et la perspective sur le portail entre les deux parterres. Le départ au sud, les ponts et les pièces intérieures restent libres. Aucun accès au-delà du 100ᵉ. Les points de vue extérieurs au château ne sont pas des destinations de cette carte.
 
 [Repères, cotes et apports retenus](donnees/README.md) · [Composition du plateau](composition.txt) · [Méthode et contrôles](../../../outils/cartographie/plateaux/README.md)

@@ -33,8 +33,8 @@ const Planches=(()=>{
     add('<g data-act="'+cmd+'" tabindex="0" role="link" aria-label="'+ech(t)+'" style="cursor:pointer"><title>'+ech(t)+'</title>');
     fn();add('</g>');
   }
-  function tag(x,y,t,c=encre,taille=17){
-    const w=Array.from(t).length*taille*.54+18;
+  function tag(x,y,t,c=encre,taille=17,mini=0){
+    const w=max(mini,Array.from(t).length*taille*.54+18);
     r(x-w/2,y-taille+1,w,taille+8,fond,c,.68,4);txt(x,y,t,c,taille,560);
   }
   function groupe(x,y,a,fn){
@@ -522,7 +522,7 @@ const Planches=(()=>{
   ins(6,"stachion","Le pavement de Stachion","Plan et détail de sol",
     "La place carrée de 50 m est revêtue de dalles de 20 cm. Des joints forts dessinent des groupes de neuf sur neuf. La grille du centre cède la place au portail.",
     "Je conserve les 27 groupes suggérés par le souvenir de la bêta. Une bordure rattrape le reliquat. Les chiffres de l’agrandissement forment un exemple.",
-    [["stachion",245,258,"Portail au centre"],["stachion",393,119,"Groupe agrandi"],["stachion",645,354,"Dalle chiffrée"]],()=>{
+    [["stachion",245,258,"Portail au centre"],["stachion",393,119,"Groupe agrandi"],["stachion",614,354,"Dalle chiffrée"]],()=>{
       r(20,33,450,450,sol,encre,4);
       suite(28,i=>{
         const t=26.3+16.2*i;
@@ -538,6 +538,7 @@ const Planches=(()=>{
         r(x+1.5,y+1.5,25,25,acier,mur,1);
         if((i*11+j*19+i*j*6)%8<2)txt(x+14,y+20,1+(i*4+j*5)%9,encre,17,620);
       }));
+      r(632.5,341.5,25,25,vide,vert,2.4,2);
       cote(519,429,771,429,"1,80 m hors joints");tag(645,496,"20 cm par dalle",ciel);
     });
   ins(6,"galey","La cour de Galey","Plan de la forteresse",
@@ -683,7 +684,7 @@ const Planches=(()=>{
       for(const a of [-90,0,90])groupe(193,186,a,()=>escal(-19,-147,38,61,9));
       r(163,219,60,54,sol,or,2);o(193,241,16,eau,vert,2);escal(176,207,34,16,3);
       cote(83,370,303,370,"≈ 20 m");cote(28,418,358,418,"≈ 30 m");
-      tag(194,489,"Sommet dégagé",vert);nord(343,45);
+      tag(194,489,"Sommet dégagé",vert,17,170);nord(343,45);
       l(391,13,391,546,mur,1,"6 6");txt(593,44,"Depuis l’est",or,23,620,"middle",true);
       tr("M411 96H484L540 149H610L687 257L734 214H787V298H409Z",mur,2,pierre);
       trace("M428 87H487L548 141H615L689 244L732 202H785",ciel);
@@ -941,7 +942,7 @@ const Planches=(()=>{
         r(688,y+66,39,39,bois,or,2,6);r(696,y+112,23,19,acier,or,1);o(570,y+40,5,or,or,2);
         baie(763,y+109,53,90);tr("M760 "+(y+102)+"l-92 32 92 3Z",or,1,bois);
       }
-      tag(628,48,"Chambres",or);tag(631,523,"Lumière du matin",ciel);
+      tag(628,48,"Chambres",or,17,120);tag(631,523,"Lumière du matin",ciel);
     });
   ins(35,"foret","Les seuils du bois de l’Égarement","Schéma des liaisons",
     "De grands arbres masquent les cases. Les liaisons changent après une minute. En hiver, la limite visible à une cinquantaine de mètres précède le sapin courbé.",
@@ -1298,7 +1299,7 @@ const Planches=(()=>{
     "Une ancienne traduction situe ici la montée enneigée. La réédition japonaise et le manga rattachent la montagne au 55ᵉ. Aucun lieu de ce dessin ne fait référence.",
     "Le profil suit le sol des lacets de l’étude avec une échelle verticale amplifiée. Sens, altitude et route sont fictifs. Le puits reste uniquement au 55ᵉ.",
     [["route",88,385,"Bas de la montée"],["lacets",320,324,"Lacets proposés"],["neige",534,263,"Lisérés de forêt"],["sommet",734,184,"Neige en bordure"]],(d,z)=>{
-      tag(400,60,"MONTAGNE RETENUE AU 55ᵉ",rose,22);
+      tag(400,60,"MONTAGNE RETENUE AU 55ᵉ",rose,22,360);
       const t=d.voies.find(v=>v.mode==="dalles"&&v.etapes.includes("sommet")).trace;
       const {s}=profil(d,z,t,81,750,449,3.2);
       tag(380,528,"Profil du tracé d’étude · "+round(s)+" m",or);
@@ -1371,12 +1372,13 @@ const Planches=(()=>{
   ins(72,"terrasse","Ce que l’on voit depuis Ozmalt","Coupe topographique réelle du dessin",
     "Depuis le café en plein air, la tour s’aperçoit à peine au loin. Les sources ne donnent ni l’azimut ni la distance. La forêt d’Agarla est un autre repère.",
     "Coupe de la grille de projet du café vers l’est. Ligne du regard à 1,60 m, sommet testé à 95 m et hauteurs amplifiées. Les toits et les arbres ne sont pas calculés.",
-    [["terrasse",90,284,"Terrasse du café"],["trouee",395,333,"Prés de la trouée"],["tour",728,143,"Haut du fût"]],(d,z)=>{
+    [["terrasse",119,273,"Terrasse du café"],["trouee",395,333,"Prés de la trouée"],["tour",728,143,"Haut du fût"]],(d,z)=>{
       const a=d.sites.find(p=>p.id==="terrasse"),b=d.sites.find(p=>p.id==="tour");
       const t=Array.from({length:401},(_,i)=>[a.x+(b.x-a.x)*i/400,a.y]);
       const {py,s}=profil(d,z,t,90,732,437,3.15);
       r(712,py(95),40,py(z(b.x,b.y))-py(95),sol,encre,2);
       r(79,py(z(a.x,a.y))-14,20,13,bois,or,1.5);
+      l(119,273,91,py(z(a.x,a.y))-14,vert,1.8);
       trace("M90 "+py(z(a.x,a.y)+1.6)+"L732 "+py(95),or,3);
       nuages(467,158,310,-27,4);tag(406,237,"Ligne de visée",or);
       cote(90,506,732,506,round(s).toLocaleString("fr-FR")+" m");
@@ -1484,37 +1486,114 @@ const Planches=(()=>{
       tag(109,412,"En coupe",ciel);tag(110,486,"Hauteurs libres",pale);
     });
   ins(100,"sommet","Le palais et la dernière couronne","Plan et élévation",
-    "Le palais rouge domine des volumes en retrait. Des pointes secondaires émergent près des pignons. La vue plongeante montre une couronne verte et une coupure sombre.",
-    "Les marques rouges deviennent des pavillons. Je franchis la coupure par un pont et j’inscris les arcades dans le terre-plein. Les hauteurs ne sont pas cotées.",
-    [["couronne",215,106,"Couronne de jardins"],["rupture",324,392,"Coupure sombre"],["terrasse",220,223,"Terre-plein"],["passage",215,375,"Pont proposé"],["sommet",571,191,"Flèche dominante"],["aiguilles",698,252,"Pointes secondaires"],["arcades",619,466,"Deux registres"]],()=>{
-      o(215,279,201,jardin,encre,3);
-      for(let j=0;j<8;j++)groupe(215,279,j*45,()=>{
-        l(0,-195,0,-103,encre,2.3);toit(13,-167,17,14,"#7f3742");
+    "Le survol japonais donne le vert et la coupure sombre. À 19 min 10 dans AJ14, la flèche et l’aile dominent le cylindre. Les grandes arcades occupent le bas.",
+    "Le plan reprend les deux ponts et les chemins du disque. Je restitue les deux registres avant la rupture. Leur hauteur, les jardins et les passages sont proposés.",
+    [["couronne",117,375,"Couronne de jardins"],["rupture",270,331,"Coupure sombre"],
+     ["terrasse",179,312,"Terre-plein"],["passage",212,352,"Pont du sud"],
+     ["rosier",122,174,"Clos des roses"],["haies",334,212,"Jardin des courbes"],
+     ["parterre",301,388,"Carrés de l’orangerie"],["sommet",557,180,"Tour et flèche"],
+     ["aile",700,328,"Aile à pignons"],["aiguilles",714,236,"Proportion des pointes"],
+     ["arcades",636,452,"Deux registres"]],d=>{
+      const x=212,y=273,u=202/d.rayon;
+      const blanc="#f9edcb",vin="#823143",rouge="#ac493c",brun="#512a39",metal="#c2825d";
+      const plan=(pts,close=false)=>pts.map(([a,b],i)=>(i?"L":"M")+dec(x+a*u)+" "+dec(y+b*u)).join("")+(close?"Z":"");
+      function enceinte(q){
+        const a=320+q,b=169+(Math.SQRT2-1)*q;
+        return plan([[-a,-b],[-b,-a],[b,-a],[a,-b],[a,b],[b,a],[-b,a],[-a,b]],true);
+      }
+      o(x,y,202,jardin,encre,2.4);
+      tr(enceinte(138),mur,1,ombre);tr(enceinte(13),or,1.3,sol);
+      o(x,y,198*u,pierre,blanc,2.2);
+      for(const v of d.voies)if(v.mode!=="combiné")
+        tr(plan(v.trace),encre,Math.max(1.15,v.largeur*u));
+      for(const [type,largeur,pts] of d.formes){
+        if(type==="parterre")tr(plan(pts,true),or,.9,rose);
+        if(type==="passerelle"||type==="rempart"){
+          tr(plan(pts),or,Math.max(4,largeur*u));
+          tr(plan(pts),type==="rempart"?vin:bois,2);
+        }
+        if(type==="haie")tr(plan(pts),vert,1.8);
+      }
+      for(const p of d.sites){
+        const a=x+p.x*u,b=y+p.y*u;
+        if(p.dessin==="kiosque")toit(a-5,b-4,10,8,vin);
+        if(p.dessin==="roses"||p.id==="haies")o(a,b,p.rayon*u,pres,vert,2.4);
+      }
+      suite(4,i=>{
+        const rayon=20-3.85*i;
+        const pts=Array.from({length:8},(_,j)=>[cos(TAU*j/8+PI/8)*rayon/u,-51+sin(TAU*j/8+PI/8)*rayon/u]);
+        tr(plan(pts,true),rose,1.3,i%2?rouge:vin);
       });
-      o(215,279,113,ombre,mur,2);
-      tr("M133 237L173 197H257L297 237V321L257 361H173L133 321Z",rose,2,sol);
-      o(215,279,54,pierre,or,2);r(204,361,22,32,parquet,or,1.5);
-      for(let j=0;j<4;j++)r(179+7*j,230+7*j,72-14*j,71-14*j,"#823341",rose,1.5);
-      toit(249,253,17,53,"#78333d");nord(366,49);
-      tag(215,520,"Plan du noyau",vert);l(432,42,432,534,mur,1,"5 6");
-      const vermeil="#813845";
-      for(let j=0;j<5;j++){
-        const w=148-j*23,x=573-w/2,y=324-j*46;
-        r(x,y,w,56,vermeil,rose,2);
-        tr("M"+(x-8)+" "+y+"h"+(w+16)+"l-13 -21H"+(x+6)+"Z",or,1.5,vermeil);
-        for(let a=-2;a<=2;a++)l(573+a*w/6,y+12,573+a*w/6,y+28,or,1.4);
+      toit(x+19,y-11,9,24,vin);
+      for(const sig of [-1,1])o(x+23.5,y+sig*11,3.8,rouge,or,1);
+      r(x+3,y+16,11,6,eau,ciel,1);
+      nord(378,31);l(425,22,425,544,mur,1,"5 6");
+      txt(212,40,"Le plateau entier",vert,20,600,"middle",true);
+      const lg=500*u;
+      l(36,516,36+lg,516,ciel,2);
+      for(const taux of [0,.5,1])l(36+lg*taux,509,36+lg*taux,523,ciel,2);
+      txt(36+lg/2,544,"500 m",ciel,16,600);
+      txt(391,522,"Ø 2,08 km",encre,17,600,"end");
+      txt(391,545,"diamètre du dessin",pale,15,450,"end");
+
+      // Le profil est redessiné sur les retraits visibles dans AJ14. Les
+      // ouvertures et les proportions fines restent des choix d'architecture.
+      nuages(451,109,91,-8,3);nuages(660,119,108,14,4);
+      nuages(737,248,53,-6,3);nuages(442,228,78,-16,3);
+      const fut=(cx,bas,haut,rayon,nb)=>{
+        const h=bas-haut;
+        groupe(cx,haut,0,()=>{
+          r(-rayon,0,rayon*2,h,vin,rose,1.7);
+          for(let j=0;j<nb;j++){
+            const l0=-rayon*cos(PI*j/nb),l1=-rayon*cos(PI*(j+1)/nb);
+            r(l0,2,l1-l0,h-4,j<nb*.44?rouge:j<nb*.67?vin:brun,metal,.88);
+            if(l1-l0>=7){
+              const centre=(l0+l1)*.5;
+              r(centre-1.42,8,2.84,h-17,ombre,or,.7,1.4);
+              l(centre,h-14,centre,h-10,blanc,1.2);
+            }
+          }
+          tr("M"+(-rayon-4)+" 1l4 -6h"+(rayon*2)+"l4 6Z",or,1.6,vin);
+          l(-rayon-2,h,rayon+2,h,or,2);
+          l(-rayon,h-5,rayon,h-5,metal,1.7);
+        });
+      };
+      tr("M565 132L574 26L584 132Z",or,2,vin);l(574,119,574,22,blanc,1.2);
+      fut(574,146,101,12,4);o(574,83,4,or,blanc,1.2);
+      for(const [y0,y1,r0,k] of [[201,142,24,6],[272,198,45,9],[378,269,69,13]])fut(574,y0,y1,r0,k);
+      for(let j=0;j<4;j++)groupe(530+j*30,350,0,()=>{
+        tr("M-12 24V-3L0 -18L12 -3V24Z",or,1.1,vin);
+        r(-3,-6,6,23,ombre,metal,1);
+      });
+      r(660,305,91,73,vin,or,1.2);
+      for(let i=0;i<7;i++)r(667+12*i,313,4,53,ombre,metal,.8,1.4);
+      tr("M644 303L678 275H732L754 303Z",or,2,rouge);
+      for(const [xx,yy] of [[675,221],[743,206]]){
+        groupe(xx,yy,0,()=>{
+          r(-13,10,26,364-yy,vin,or,1.2);r(3,10,10,364-yy,brun,metal,1);
+          tr("M-16 9L-6 -19L14 -23L16 9Z",or,1.5,rouge);l(-5,-19,3,8,or,1);
+          for(let i of [-8,-2,7])r(i,19,3,43,ombre,metal,.7);
+          l(-14,69,14,69,or,1.6);
+        });
       }
-      tr("M557 123L573 21L589 123Z",or,2,vermeil);
-      for(const x of [672,736]){
-        r(x-13,289,26,95,vermeil,rose,1.8);tr("M"+(x-20)+" 290l20 -102 20 102Z",or,1.6,vermeil);
+      for(let j=0;j<3;j++)groupe(657+j*32,337,0,()=>{
+        tr("M-16 36V-7L0 -27L16 -7V36Z",or,1.4,vin);
+        tr("M-18 -6L0 -30L18 -6",rose,2.7);r(-4,-6,8,32,ombre,metal,1,3);
+      });
+      r(461,371,318,129,roc,encre,2);
+      for(let j=0;j<13;j++){
+        const a=620-159*cos(j*PI/13),b=620-159*cos((j+1)*PI/13),w=b-a;
+        r(a,374,w,121,j<6?"#765657":j<9?"#624950":"#4e4048",metal,1);
+        for(let i=1;i<=3;i++)l(a+w*i/4,381,a+w*i/4,412,i===2?or:metal,i===2?1.2:.81);
+        const u=(b-a)*.32;
+        groupe((a+b)*.5,486,0,()=>{
+          tr("M"+(-u)+" 0V-38a"+u+" 13 0 0 1 "+(2*u)+" 0V0Z",metal,1.2,ombre);
+          l(-u+1,-28,-u+1,-2,or,1);
+        });
       }
-      r(686,338,38,47,sol,or,1.8);tr("M681 338L706 302L729 338Z",or,2,vermeil);
-      r(466,381,308,113,sol,encre,3);l(466,424,774,424,or,4);
-      for(let j=0;j<8;j++){
-        const x=473+j*38;tr("M"+x+" 492v-38a14 14 0 0 1 28 0v38Z",or,1.5,ombre);
-        r(x,391,28,21,roc,mur,1);
-      }
-      tag(617,533,"Élévation proposée",or);
+      for(const y of [373,421,488,498])r(457,y-2,326,4,bois,or,1);
+      l(450,504,790,504,or,2);
+      txt(620,535,"Élévation sans échelle",or,19,540,"middle",true);
     });
   return {rep,svg};
 })();

@@ -92,6 +92,7 @@ const Suivi=(()=>{
       const titre=ici?ici.nom:prochain?"→ "+prochain.nom:"Arrivée";
       if(nom.textContent!==titre){nom.textContent=titre;nom.title=titre;}
       bilan.textContent=longueur(t*dist)+" / "+longueur(dist);
+      if(opts.milieu)bilan.title=Reseau.milieux[opts.milieu][0];
       barre.style.transform="scaleX("+t+")";
       avant.disabled=t<=0;apres.disabled=t>=1;
     }
@@ -145,5 +146,35 @@ const Suivi=(()=>{
     if(!actif)return false;
     actif.glisser(t);return true;
   }
-  return {ouvrir,pause,liberer,arreter,curseur,visible:()=>!cadre.hidden};
+  // Symbole de position à taille fixe sur l'écran. Ne pas le confondre
+  // avec une embarcation ou un ouvrage mesuré en mètres sur le plan.
+  function repere(g,x,y,k){
+    if(cadre.hidden||!opts.milieu)return false;
+    const type=opts.milieu;
+    g.save();g.translate(x,y);g.rotate(opts.cap||0);g.scale(k,k);
+    g.lineJoin="round";g.lineCap="round";
+    function forme(d,c,t,w){
+      const p=new Path2D(d);
+      if(c){g.fillStyle=c;g.fill(p);}
+      if(t){g.strokeStyle=t;g.lineWidth=w;g.stroke(p);}
+    }
+    if(type==="eau"){
+      if(opts.defile){
+        forme("M-5-7Q-16-9 -27-15M-5 7Q-16 9 -27 15M-12-5Q-20-6 -29-9M-12 5Q-20 6 -29 9",null,"#b6faffad",1.3);
+      }
+      const coque="M18 0Q9-6 0-6Q-10-6 -17 0Q-10 6 0 6Q9 6 18 0Z";
+      forme(coque,"#45232b","#152f45b7",5);
+      forme(coque,"#903d23","#fff0c1",2.5);
+      forme("M11 0Q3-5 -9 0Q3 5 11 0Z","#ffe2a5");
+      forme("M-6-4V4M-2-4V4M5-3V3M-12-1L-14-2M-17 0L-20-1",null,"#431f1a",1.56);
+      forme("M-10-8L-3 9M-5 9L-3 12",null,"#ffd291",1.5);
+    }else{
+      const fleche="M14 0L-9-9L-5 0L-9 9Z";
+      forme(fleche,Reseau.milieux[type][1],"#1b243c9f",5);
+      forme(fleche,null,"#fff4d0",2.23);
+      forme("M-4 0L11 0L-6 6Z","#5a28368a");
+    }
+    g.restore();return true;
+  }
+  return {ouvrir,pause,liberer,arreter,curseur,repere,visible:()=>!cadre.hidden};
 })();

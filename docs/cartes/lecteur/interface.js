@@ -53,7 +53,7 @@
   function reinit(mode="carte"){
     Suivi.liberer();
     if(Loupe.active())Loupe.fermer();
-    Object.assign(o,{mode,selection:null,halte:null,circuit:null,piquet:null,itineraire:null,mesure:[],profil:null,releve:false,regle:false});
+    Object.assign(o,{mode,selection:null,halte:null,circuit:null,piquet:null,itineraire:null,mesure:[],profil:null,milieu:null,cap:0,releve:false,regle:false});
     idObjet=null;requete.value="";
     if(mode!=="carte"&&mode!=="sources"&&mode!=="confiance")o.terrain=true;
     onglets();
@@ -315,14 +315,13 @@
         '<small>'+label+'</small></div>';
     }
     const enMarche=c.portions.length>0;
-    const reserve=c.portions.some(q=>q.mode==="variable")?'<p class="avertir">Dans la forêt de l’Égarement, cette connexion ne représente qu’un état possible des portes.</p>':"";
     const ecarts=[c.a,c.b].filter(q=>q.ecart>=.005);
     const isolement=d.etage===22&&[debut,fin].includes("falaises")?'<p class="avertir">L’enceinte du nord-ouest reste isolée. Aucun chemin représenté ne franchit sa falaise.</p>':"";
     montrer(btn("mode:routes","Tous les itinéraires","back","retour")+titre("Relier deux lieux")+
       borne(c.a,"a","Départ")+borne(c.b,"b","Arrivée")+
       actions(btn("relier:"+fin+":"+debut,"Inverser","return"),btn("encadrer","Vue du trajet","route"))+
       '<div class="total"><span>Sur les voies tracées</span><strong>'+longueur(c.longueur)+'</strong></div>'+
-      isolement+reserve+(ecarts.length?'<p class="compact">Les écarts indiquent la distance en ligne droite du repère à son jalon ou, à défaut, au point du réseau le plus proche. Ils restent hors du trajet. L’accès sur place est à vérifier.</p>':"")+
+      isolement+(ecarts.length?'<p class="compact">Les écarts indiquent la distance en ligne droite du repère à son jalon ou, à défaut, au point du réseau le plus proche. Ils restent hors du trajet. L’accès sur place est à vérifier.</p>':"")+
       (enMarche?'<div id="coupe"></div>'+actions(btn("suivre","Voir ici","aim","fort"),btn("calculJSON","Tracé · JSON","more")):
         '<p>Les deux repères partagent le même point sur le réseau. Examinez les abords en gros plan.</p>')+
       (enMarche?h3("Chemin le plus court sur le plan")+c.portions.map((q,i)=>ligne("segment:"+i,q.titre,longueur(q.longueur)+" · "+q.mode,pict("route"))).join(""):"")+
@@ -359,7 +358,7 @@
       '<div class="sous"><span>Projection horizontale</span><strong>'+longueur(v.longueur)+'</strong></div>'+
       '<div id="coupe"></div>'+actions(btn("suivre","Voir ici","aim","fort"),btn("traversee","Vue entière","route"))+
       h3("Étapes du dessin")+v.etapes.map(k=>ligneSite(site(k))).join("")+
-      '<p class="compact">Le profil suit le terrain de surface. Les escaliers, tabliers, bateaux et galeries ont leur propre niveau. Les repères ne garantissent pas la praticabilité en 3D.</p>');
+      '<p class="compact">Le profil suit le terrain de surface. Les escaliers, tabliers, bateaux et galeries ont leur propre niveau. Les pastilles colorées permettent de rejoindre les tronçons correspondants. Les repères ne garantissent pas la praticabilité en 3D.</p>');
     profil(v.trace);
   }
   function dist(a,b){return hypot(a[0]-b[0],a[1]-b[1]);}
@@ -383,11 +382,59 @@
       '<button id="parcourir" title="Suivre la ligne sur la carte">'+pict("lire")+'<span>Parcourir</span></button></div>':h3("Profil du sol");
     $("#coupe").innerHTML=entete+'<canvas id="profil" width="720" height="280" aria-label="Profil du terrain le long du trajet"></canvas><input id="distance" type="range" min="0" max="1000" value="0" aria-label="Distance sur le profil"><div class="sous" id="lecture"></div>';
     const img=$("#profil"),curseur=$("#distance"),g=img.getContext("2d");
+    const parcours=lecture&&(o.circuit||d.voies[o.itineraire]);
+    const sections=parcours?Reseau.sections(d,parcours):[];
+    const milieux=Reseau.milieux,types=[...new Set(sections.map(v=>v.type))];
+    const particulier=types.some(k=>k!=="marche");
+    if(particulier){
+      const legende=document.createElement("div");
+      legende.className="parties";legende.setAttribute("role","group");
+      legende.setAttribute("aria-label","Rejoindre une partie du tracé");
+      for(const type of types){
+        const groupe=sections.filter(q=>q.type===type);
+        const [nom,teinte]=milieux[type];
+        const bouton=document.createElement("button");
+        bouton.type="button";bouton.dataset.milieu=type;
+        bouton.style.setProperty("--signe",teinte);
+        const w=groupe.reduce((s,q)=>s+q.fin-q.debut,0);
+        bouton.title=nom+" · "+longueur(w)+" au total · "+(groupe.length>1?"Montrer le tronçon suivant":"Montrer sur la carte");
+        bouton.innerHTML='<i></i>'+nom+(groupe.length>1?' <b>×'+groupe.length+'</b>':"");
+        let indice=0;
+        bouton.onclick=()=>{
+          const q=groupe[indice];indice=(indice+1)%groupe.length;
+          changer((q.debut+q.fin)/(s*2));
+          viser(...o.profil,borne(d.rayon/Math.max(56,.82*(q.fin-q.debut)),2,98));
+        };
+        legende.append(bouton);
+      }
+      $("#coupe").append(legende);
+      if(types.includes("variable")){
+        const texte=document.createElement("p");texte.className="avertir";
+        texte.textContent=d.etage===7?"À Harin, les pierres émergent de l’eau. Les intervalles entre les appuis varient. Le tracé retient une suite de passages possible.":
+          "Dans la forêt de l’Égarement, cette connexion ne représente qu’un état possible des portes.";
+        $("#coupe").append(texte);
+      }
+    }
+    const cles=$("#coupe").querySelectorAll("[data-milieu]");
+    let actif=null;
     const tr=v=>[12+696*v.s/s,236-187*(v.z-minZ)/max(1,maxZ-minZ)];
     const base=document.createElement("canvas");base.width=720;base.height=280;
     function fond(g){
       g.clearRect(0,0,720,280);
       g.font="22px Segoe UI";g.fillStyle="#556d74";g.fillText(fr(maxZ,1)+" m",10,24);g.fillText(fr(minZ,1)+" m",10,271);
+      if(particulier){
+        for(const q of sections){
+          const x=12+696*q.debut/s,w=696*(q.fin-q.debut)/s;
+          g.fillStyle=milieux[q.type][1];
+          g.fillRect(x,32,Math.max(1,w),9);
+        }
+        // Un pont peut mesurer moins d’un pixel au milieu d’un long trajet.
+        for(const q of sections)if(q.type==="pont"){
+          const x=12+348*(q.debut+q.fin)/s;
+          g.fillStyle="#87511d";g.fillRect(x-2.5,26,5,21);
+          g.fillStyle="#ffe596";g.fillRect(x-1,26,2,21);
+        }
+      }
       g.lineWidth=1.5;g.strokeStyle="#b9c9bf";
       for(let q=0;q<5;q++){g.beginPath();g.moveTo(12,48+47*q);g.lineTo(708,48+47*q);g.stroke();}
       const couleurs=g.createLinearGradient(0,45,0,239);
@@ -407,12 +454,25 @@
       const p=f<=0?v0.p:f>=1?v1.p:v0.p.map((q,i)=>Geo.melange(q,v1.p[i],f));
       const v={p,s:longueurVisee,z:decor.z(...p)??Geo.melange(v0.z,v1.z,f)};
       const [x,y]=tr(v);
+      if(lecture){
+        const portion=sections.find(q=>v.s<q.fin)||sections.at(-1);
+        o.cap=Math.atan2(v1.p[1]-v0.p[1],v1.p[0]-v0.p[0]);
+        o.milieu=portion.type;
+        if(actif!==portion){
+          actif=portion;
+          for(const el of cles){
+            const courant=el.dataset.milieu===portion.type;
+            el.setAttribute("aria-pressed",courant);
+          }
+        }
+      }
       o.profil=p;
       g.clearRect(0,0,720,280);g.drawImage(base,0,0);
       g.beginPath();g.moveTo(x,38);g.lineTo(x,237);g.strokeStyle="#9f5823";g.lineWidth=3;g.stroke();
       g.beginPath();g.arc(x,y,7,0,Math.PI*2);g.fillStyle="#fff";g.fill();g.stroke();
       $("#lecture").innerHTML="<b>"+longueur(v.s)+"</b><span>Altitude locale "+fr(v.z,1)+" m</span>";
-      curseur.value=round(t*1000);raf();
+      curseur.value=round(t*1000);
+      curseur.setAttribute("aria-valuetext",longueur(v.s)+(lecture?" · "+milieux[o.milieu][0]:"")+" · Altitude du sol "+fr(v.z,1)+" m");raf();
     }
     if(lecture)Suivi.ouvrir(d,pts,mesures,s,position);
     const changer=t=>{if(!lecture||!Suivi.curseur(t))position(t);};
@@ -445,7 +505,7 @@
       const a=d.objets[Number(idObjet.slice(1))-1];if(a[1]!==cent(m.x)||a[2]!==cent(m.y))idObjet=null;
     }
     const z=lieuReleve();
-    $("#releve").innerHTML=z?'<b>'+xyk(z.cadre.x,z.cadre.y)+'</b><p>'+z.objets.length+' emprises · '+z.reperes.length+' repères</p>'+
+    $("#releve").innerHTML=z?'<b>'+xyk(z.cadre.x,z.cadre.y)+'</b><p>'+z.objets.length+' emprise'+(z.objets.length>1?'s':'')+' · '+z.reperes.length+' repère'+(z.reperes.length>1?'s':'')+'</p>'+
       (idObjet?'<p>'+idObjet+" · "+ech(z.objets.find(q=>q.id===idObjet)?.type||"")+"</p>":"")+
       '<p>'+z.terrain.colonnes+' × '+z.terrain.lignes+' nœuds de terrain</p>':"Ramenez le centre dans le disque.";
     $('[data-act="zoneJSON"]').disabled=!z;

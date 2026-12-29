@@ -138,7 +138,24 @@ function relations({a,h,grille,sols}){
     case 72:assert.ok(p("tour").x>p("terrasse").x);pointDeVue("terrasse","tour");break;
     case 74:assert.equal(h(310,-120)-h(310,-110),3);break;
     case 75:assert.ok(dist("colisee","dome")>1000&&dist("dome","tour")<p("tour").rayon);break;
-    case 100:assert.ok(!p("tour")&&!p("sortie"));break;
+    case 100:{
+      assert.ok(!p("tour")&&!p("sortie"));
+      for(const [id,t] of [["sommet","fleche"],["aile","pignons"]]){
+        const v=a.objets.find(q=>q[0]===t);assert.deepEqual(v.slice(1,3),[p(id).x,p(id).y]);
+      }
+      assert.equal(a.objets.filter(q=>q[0]==="galerie").length,12);
+      assert.equal(a.formes.filter(q=>q[0]==="parterre").length,2);
+      assert.equal(h(p("rupture").x,p("rupture").y),5);
+      const traverses=a.formes.filter(q=>q[0]==="passerelle");
+      assert.equal(traverses.length,2);
+      for(const [,w,[u,v]] of traverses){
+        assert.ok(h(...u)>18&&h(...v)>34&&h((u[0]+v[0])/2,(u[1]+v[1])/2)===5);
+        assert.ok(w>=7);
+      }
+      for(const id of ["rosier","haies","parterre"])
+        assert.ok(a.voies.some(v=>v.etapes.includes(id)&&v.mode==="dalles"));
+      break;
+    }
   }
 }
 function ruelles({a,h}){
@@ -226,8 +243,30 @@ function assises({a,h}){
   }
   return {assises:volumes.length,surEau};
 }
+function chronologie(a){
+  const {sections,milieux}=require("../../../docs/cartes/lecteur/reseau.js");
+  let tabliers=0,largeur=0;
+  for(const v of a.voies){
+    const portions=sections(a,v);
+    let s=0;
+    for(const q of portions){
+      assert.ok(milieux[q.type]&&q.fin>q.debut);
+      assert.equal(q.debut,s);s=q.fin;
+      if(q.type==="pont"&&v.mode!=="combiné"){tabliers++;largeur+=q.fin-q.debut;}
+    }
+    const l=v.trace.slice(1).reduce((t,p,i)=>t+Math.hypot(p[0]-v.trace[i][0],p[1]-v.trace[i][1]),0);
+    assert.ok(Math.abs(s-l)<1e-5,v.titre+" fin du profil");
+    if(["canal","nage","barque"].includes(v.mode))assert.deepEqual(portions.map(q=>q.type),["eau"]);
+    if(["souterrain","variable"].includes(v.mode))assert.deepEqual(portions.map(q=>q.type),[v.mode]);
+  }
+  const enPlus=a.etage===100?2:0;
+  assert.equal(tabliers,a.ponts.length+enPlus);
+  const cible=a.ponts.reduce((s,p)=>s+p.longueur,0)+134*enPlus;
+  assert.ok(Math.abs(largeur-cible)<.005*a.ponts.length+1e-5,"Longueur des ponts sur la coupe");
+  return {tabliers,metres_sur_pont:largeur};
+}
 function reseau(a){
-  const r=require("../../../docs/cartes/lecteur/reseau.js").construire(a);
+  const {sections,construire}=require("../../../docs/cartes/lecteur/reseau.js"),r=construire(a);
   const pts=Array.from(r.acces.values());
   const liaisons=[],arcs=new Map();
   for(const [i,p] of pts.entries()){
@@ -257,6 +296,15 @@ function reseau(a){
         precedent=v.fin;
       }
       assert.equal(precedent,c.trace.length-1);
+      const t=sections(a,c);
+      assert.ok(Math.abs((t.at(-1)?.fin||0)-c.longueur)<1e-5,"Coupe du trajet incomplète");
+      const inverse={trace:[...c.trace].reverse(),portions:[...c.portions].reverse()};
+      const retour=sections(a,inverse).reverse();
+      assert.equal(t.length,retour.length);
+      t.forEach((v,i)=>{
+        const rev=retour[i];assert.equal(v.type,rev.type);
+        assert.ok(Math.abs(v.fin+rev.debut-c.longueur)<1e-5);
+      });
       liaisons.push(c.longueur);
     }
   }
@@ -267,7 +315,7 @@ if(require.main===module){
   relations(res);
   const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify({
-    assises:assises(res),ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
+    coupes:chronologie(a),assises:assises(res),ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
     zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
   }));
 }
