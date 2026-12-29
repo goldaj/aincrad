@@ -50,14 +50,43 @@ void fragment() {
 		mousse=smoothstep(.535,.888,.51*ruban+.56*reflet+.23*lisere);
 		eau=mix(vec3(.026,.201,.259),vec3(.372,.781,.74),ruban);
 	} else if (mode_eau==3) {
-		// L'axe V longe le courant du seuil haut vers le jardin.
-		float talus=abs(2.*UV.x-1.);
-		float s=UV.y-.53*TIME;
-		vec2 ruban=vec2(UV.x*.38,s*.18);
-		float reflets=texture(bruit,ruban+vec2(0.,.17*talus)).r;
-		float remous=texture(bruit,vec2(.857*UV.x,s*.441-.042*TIME)+.19*reflets).r;
-		eau=mix(vec3(.012,.087,.126),vec3(.148,.59,.56),.27*talus+.41*reflets+.22*remous);
-		mousse=smoothstep(.57,.788,.49*reflets+.37*remous+.185*smoothstep(.72,.993,talus));
+		// 0,4 unité de V par mètre, de la grotte vers le jardin.
+		// Le gravier reste fixe quand le courant accélère.
+		vec2 rive=site.xz;
+		float limon=texture(bruit,rive*.169).r;
+		float galets=texture(bruit,rive*.76).r;
+		float roche=texture(bruit,rive*1.63).r;
+		float t=UV.x*2.-1.;
+		float coude=abs(t+.17*(limon-.5)+.055*sin(2.83*UV.y));
+		float eau_basse=smoothstep(.57,1.08,coude+.39*(galets-.5));
+		float sec=smoothstep(.85,1.04,coude+.44*(limon-.43)+.237*(galets-.5));
+		// Deux trains décalés d'une demi-période. Le fil s'étire
+		// au centre et contourne les galets avant de se reformer.
+		float phase=fract(.59*TIME+.48*limon);
+		float phase_b=fract(phase+.5);
+		vec2 flux=vec2(.093*(galets-.5),.227+.64*(1.-eau_basse));
+		vec2 coord=vec2(UV.x*1.37,UV.y*.596)+vec2(.174*limon,.054*galets);
+		vec2 a=coord-flux*phase;
+		vec2 b=coord-flux*phase_b+vec2(.37,.191);
+		float k=abs(2.*phase-1.);
+		float remous=mix(texture(bruit,a).r,texture(bruit,b).r,k);
+		float fins=mix(texture(bruit,a*vec2(2.13,3.8)).r,texture(bruit,b*vec2(2.13,3.8)).r,k);
+		float filet=sin((UV.x+.143*remous+.102*limon)*57.+.7*fins);
+		float veine=smoothstep(.802,.989,filet)*smoothstep(.392,.717,remous);
+		float ride=smoothstep(.433,.759,.47*remous+.53*fins);
+		vec3 azur=mix(vec3(.006,.045,.073),vec3(.012,.263,.236),smoothstep(.21,.72,limon+.31*(galets-.5)));
+		azur=mix(azur,vec3(.128,.509,.352),.64*eau_basse);
+		vec3 gris=mix(vec3(.018,.034,.039),vec3(.139,.19,.143),galets)*(.56+.76*roche);
+		vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		vec3 vers_oeil=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+		n.xz+=vec2(.296*(fins-.5),.329*(remous-.5)+.034*filet)*(1.-sec);
+		n=normalize(n);
+		NORMAL=normalize(mat3(VIEW_MATRIX)*n);
+		float reflet=pow(1.-clamp(dot(n,vers_oeil),0.,1.),3.);
+		eau=mix(azur,vec3(.347,.738,.744),.039+.47*reflet+.14*ride);
+		eau=mix(eau,gris,sec);
+		float ecume=smoothstep(.49,.81,.41*galets+.48*fins+.13*eau_basse);
+		mousse=clamp(.24*veine+.61*ecume+.31*ride*eau_basse+.27*smoothstep(.91,1.,ride),0.,1.)*(1.-sec);
 	} else {
 		mousse=.58+.31*texture(bruit,site.xy*.6-vec2(.13,.74)*TIME).r;
 		eau=vec3(.23,.61,.58);

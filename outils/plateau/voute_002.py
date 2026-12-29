@@ -177,10 +177,31 @@ def _ruisseau(g):
         for u, v in ((-600.0, 8170.0), (-554.0, 8244.0), (-466.0, 8315.0)):
             rayon += 1.46 * max(0.0, 1.0 - hypot(x - u, z - v) * 0.079)
 
-        def rive(k):
-            return g.sol(x - dz * rayon * k, z + dx * rayon * k, 0.076)
+        # L'axe de marche reste au centre du karst. Décaler le lit dans
+        # ses berges par petites anses indépendantes sur chaque rive.
+        retrait = min(1.0, s * 0.18, max(0.0, (463.0 - s) * 0.14))
+        coude = retrait * (0.221 * sin(0.247 * s + 0.85) + 0.098 * sin(0.713 * s))
+        gauche = 1.0 + retrait * (0.162 * sin(0.819 * s) + 0.066 * cos(1.927 * s))
+        droite = 1.0 + retrait * (0.143 * cos(0.646 * s) + 0.087 * sin(1.23 * s))
+        vase_g = 0.255 + retrait * (0.131 * sin(0.67 * s) + 0.075 * sin(1.83 * s))
+        vase_d = 0.267 + retrait * (0.137 * cos(0.81 * s) + 0.073 * cos(1.61 * s))
 
-        suivant = [rive(k) for k in (-1.36, -1.0, -0.51, 0.0, 0.51, 1.0, 1.36)]
+        def rive(k):
+            d = rayon * (k + coude)
+            return g.sol(x - dz * d, z + dx * d, 0.076)
+
+        suivant = [
+            rive(k)
+            for k in (
+                -gauche - vase_g,
+                -gauche,
+                -gauche * 0.51,
+                0.0,
+                droite * 0.51,
+                droite,
+                droite + vase_d,
+            )
+        ]
         if avant:
             for j in range(6):
                 pan = [avant[j], suivant[j], suivant[j + 1], avant[j + 1]]
@@ -202,20 +223,36 @@ def _ruisseau(g):
         old = s
         if s > 461.0 or s < 4.0:
             continue
-        if i % 4 == 0:
-            q = suivant[r.choice([0, 6])]
-            for j in range(3):
+        # Galets aplatis et petits éclats. Le côté abrité de chaque
+        # anse retient plus de gravier. Le roseau pousse sur le bord sec.
+        for signe, largeur in ((-1, gauche), (1, droite)):
+            tas = 0.51 + 0.29 * sin(0.44 * s + 1.68 * signe) + 0.18 * cos(0.251 * s)
+            if r.random() > 0.17 + 0.79 * tas:
+                continue
+            d = largeur * r.uniform(0.88, 1.18)
+            for k in range(2 + round(tas * 5)):
+                l = d + r.uniform(-0.135, 0.24)
+                q = rive(signe * l)
+                u = r.uniform(-0.546, 0.546)
+                e = r.uniform(0.066, 0.198) if k else r.uniform(0.171, 0.274)
+                a, b = q.x + u * dx, q.z + u * dz
                 bords.boule(
-                    q + V((r.uniform(-0.165, 0.165), -0.071, r.uniform(-0.169, 0.169))),
-                    (
-                        r.uniform(0.116, 0.21),
-                        r.uniform(0.067, 0.165),
-                        r.uniform(0.114, 0.23),
+                    g.sol(a, b, 0.041),
+                    (e, e * r.uniform(0.44, 0.77), e * r.uniform(0.73, 1.27)),
+                    r.choice(
+                        ("566265", "618986", "745941", "9b8067", "93836d", "536e5e")
                     ),
-                    r.choice(("566265", "618986", "745941", "9b8067")),
                     ROC,
                     n=6,
                     etages=2,
+                )
+            if tas > 0.71:
+                q = rive(signe * (largeur + 0.46))
+                g.poser(
+                    "HerbesFougeres",
+                    g.sol(q.x, q.z),
+                    r.random() * tau,
+                    r.uniform(0.36, 0.74),
                 )
 
 

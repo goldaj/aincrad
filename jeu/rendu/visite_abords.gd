@@ -193,6 +193,8 @@ const VUES_TARAN=[
 	["chambre",1169.,7908.,1171.,7903.,-.093,11.,9.4],
 	["sieges",1173.85,7908.,1171.,7903.,-.21,11.,9.4],
 	["fenetre",1171.,7903.,1182.,7866.,-.175,11.,9.4],
+	["fenetre_gauche",1170.26,7903.,1182.,7866.,-.175,11.,9.4],
+	["fenetre_droite",1171.74,7903.,1182.,7866.,-.175,11.,9.4],
 	["table_taran",1171.,7903.,1172.5,7906.6,-.21,11.,9.4],
 	["vers_tour",1226.,7880.,1255.,7880.,.127,7.,3.],
 	["portail_est",1278.,7880.,1255.,7880.,.215,7.,3.],
@@ -789,6 +791,7 @@ func _essai_transferts() -> void:
 		print("Voyage 002 ",id," ",temps[-1]," + ",attente[-1]-temps[-1]," us")
 	temps.sort()
 	attente.sort()
+	_ok(meme==liste.size(),"conservation")
 	var bilan:={"n":liste.size(),"identiques":meme,"actifs":cumul,"mediane_ms":(temps[2]+temps[3])*.0005,
 		"attente_mediane_ms":(attente[2]+attente[3])*.0005,"max_ms":temps[-1]*.001}
 	print("Transferts 002 ",bilan)
@@ -1727,6 +1730,13 @@ func _essai_taran() -> void:
 		if choc.is_empty(): libres+=1
 		else: print("Vue de Taran masquée ",cible," à ",choc.position-p)
 	_ok(libres==4,"regard_tapis")
+	var bord:Array=[[1170.26,7903.,9.4],[1171.74,7903.,9.4],[1171.,7903.,9.4]]
+	for i in bord.size():
+		if not await _chemin("appui_fenetre_"+str(i),[bord[i]]): return
+		var point:Vector3=joueur.position+Vector3.UP*joueur.YEUX
+		for cible:Vector3 in [Vector3(1182.,3.052,7866.),Vector3(1180.63,3.994,7865.812),Vector3(1182.338,4.012,7865.73)]:
+			var rayon:=PhysicsRayQueryParameters3D.create(point,point.lerp(p+cible,.981),passages.COUCHE)
+			_ok(passages.sonder(rayon).is_empty(),"regard_lateral_%d_%s"%[i,str(cible.x)])
 	if not await _chemin("chambre_taran_retour",chambre): return
 	for lieu:String in d.taran.lieux:
 		if lieu=="chambre": continue
@@ -2355,8 +2365,8 @@ func _couronne() -> void:
 	_portance("couronne",points)
 
 func _marche_haute() -> bool:
-	# La pose par G est possible depuis le vol. L'échelle du livret
-	# et l'accès souterrain restent à construire.
+	# La pose par G contrôle le survol. _maison parcourt la galerie
+	# et l’échelle dans les deux sens avant de rejoindre la nef.
 	controle._touche(KEY_F)
 	await _attendre(4)
 	joueur.mobile.global_position=passages.salle.position+Vector3.UP*43.
@@ -2658,15 +2668,22 @@ func _maison(vues:bool) -> void:
 	await _attendre(50)
 	_ok(not g.active() and passages.salle.visible and joueur.is_on_floor() and joueur.position.distance_to(base+g.PORTE)<.156 and joueur.camera.v_offset==0.,"retour")
 	if not await _chemin("rue_du_nord_retour",cour): return
-	await _nef(vues)
+	# La rue rejoint la place sous l’arche. Reprendre le décalage
+	# des deux piédroits sur le tracé oriental de la V1.
+	var parvis:Array=[[0.,-13.,3.]]
+	for a:Array in passages.plan.annexes[2]: parvis.append([a[0],a[1],3.])
+	if not await _chemin("maison_vers_nef",parvis): return
+	await _nef(vues,true)
+	if not await _chemin("maison_vers_nef_retour",parvis): return
 	if vues: jeu.interface.show()
 
-func _nef(vues:bool) -> void:
+func _nef(vues:bool,a_pied:=false) -> void:
 	ident="nef"
 	var base:Vector3=passages.salle.position
 	var axe:Array=[[30.,0.,3.],[37.,0.,3.],[37.,5.,3.],[49.,5.,7.],
 			[49.,-4.,7.],[38.,-4.,11.],[38.,0.,11.],[34.,0.,11.]]
-	joueur.placer(base+Vector3(30.,3.053,0.),-PI*.5,0.,true)
+	if not a_pied:
+		joueur.placer(base+Vector3(30.,3.053,0.),-PI*.5,0.,true)
 	await _attendre(16)
 	if vues: await _regard_local("nef_entree",Vector3(46.,0.,0.),.266)
 	if not await _chemin("nef_aller",axe.slice(0,3)): return

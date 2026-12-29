@@ -455,6 +455,16 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 
 func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	var debut:=Time.get_ticks_usec()
+	# Un déplacement de surface sur le même disque réemploie le décor et
+	# les plans. La galerie et les transitions entre étages gardent leur
+	# propre cycle de libération des appuis, des plans et de la caméra.
+	if vallee and site=="Urbus" and not depuis_tour_002 and not galerie.active() and bascule<0 and fondu<=0.:
+		entree=id
+		lanterne.visible=false
+		jeu.interface.hud.passage=""
+		_presenter_vallee(id,false)
+		jeu.journal.ecrire("trajet_002",{"repere":id,"duree_ms":(Time.get_ticks_usec()-debut)*.001})
+		return
 	var d:Dictionary=monde._json("urbus")
 	var attente_avant:=fondu
 	if actif(): liberer()
@@ -531,6 +541,13 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
+	_presenter_vallee(id,depuis_tour_002)
+	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
+		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
+		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"foret":(foret-cuvette)*.001,"taran":(taran-foret)*.001,"presentation":(Time.get_ticks_usec()-taran)*.001}
+	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
+
+func _presenter_vallee(id:int,depuis_tour_002:bool) -> void:
 	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
 	if id==Urbus.MESA: inclinaison=-.191
 	if id==Urbus.LISIERE: inclinaison=.021
@@ -568,10 +585,6 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if id==Urbus.PLACE: avis="Les sept passerelles    ·    M   Carte"
 	if Urbus.PISTES.has(id): avis=Urbus.POINTS[id]+"    ·    Tab   Mini-carte    ·    M   Carte"
 	jeu.interface.hud.avis(avis,5.2)
-	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
-		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
-		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"foret":(foret-cuvette)*.001,"taran":(taran-foret)*.001,"presentation":(Time.get_ticks_usec()-taran)*.001}
-	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
 	var autre:=id==Urbus.PARVIS

@@ -2,6 +2,31 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## De la maison nord à la porte aux racines
+
+### Voyages sur le même plateau
+
+Le 29 décembre, la visite `--abords --transferts` passe par M pour choisir successivement l’arche d’Urbus, la rosace, la citerne des sables, la grotte, les hautes herbes et la porte de la falaise. Les numéros testés sont 202, 221, 238, 248, 203 et 201. Le compteur commence juste avant l’activation du bouton. La seconde mesure inclut les quatorze images de simulation suivantes. Les essais du projet ont lieu sur PC partagé, sans affichage à 60 pas fixes par seconde. Ils mesurent le travail du jeu, sans garantir le délai perçu au premier rendu sur un autre matériel.
+
+| Variante | Médiane des six activations | Avec quatorze images | Maximum d’activation | Réemplois |
+|---|---:|---:|---:|---:|
+| Rechargement, avant la reprise des pelouses | 9 140,79 ms | 9 557,01 ms | 10 761,40 ms | 0 / 6 |
+| Rechargement, profil du balcon à 421 points | 6 346,38 ms | 6 741,19 ms | 15 386,94 ms | 0 / 6 |
+| Même profil, conservation de la vallée | 180,36 ms | 190,07 ms | 193,16 ms | 6 / 6 |
+| Après reprise du courant | 163,76 ms | 173,44 ms | 174,43 ms | 6 / 6 |
+
+Les deux lignes centrales comparent le même décor. Les 29 vérifications communes passent, ainsi que celle ajoutée sur l’identité de la scène. Les six arrivées gardent la position, le cap, le contact, la lanterne éteinte et la suspension du 001. Maximum de 37 secteurs actifs. La [routine de voyage](../../jeu/plateau/passages.gd) réserve ce chemin aux déplacements de surface hors galerie et hors transition. Changer de plateau, entrer dans le labyrinthe ou revenir à la Cité conserve la libération. Le contrôle `--urbus --charge` demande trois réouvertures complètes après libération.
+
+### Reconnaissance et marche
+
+- À Urbus, le retour de la [maison au nord](passages/urbus_approche_maison.png) reprend la rue puis la place jusqu’à [la nef](passages/urbus_nef_entree.png), avec le décalage prévu devant les piédroits. La visite revient sur ses pas. Le repositionnement à la porte du temple est conservé pour l’essai court de la nef seule. Marche de la galerie 39 contrôles sur 39 et album de la galerie 62 sur 62.
+- À Taran, la marche passe par les deux côtés de la fenêtre et revient au centre. Les neuf visées supplémentaires retrouvent le tapis et les outils. [Côté gauche](passages/taran_fenetre_gauche.png) et [côté droit](passages/taran_fenetre_droite.png), captures en perspective du 29 décembre. La [situation dans la place](passages.md#taran-de-la-porte-du-bois-au-tapis) est attestée, ces décalages latéraux relèvent du contrôle du projet. Marche 185 sur 185 et album 72 sur 72.
+- Sous la mesa, les 79 contrôles de l’album passent avec le nouveau courant, puis avec les [anses et les îlots de gravier](passages.md#le-courant-et-le-jardin). L’index de contact reste identique. Les végétaux de rive rejoignent les lots de proximité.
+
+### Première livraison Windows avec la tranche complète
+
+L’archive de travail conserve la base 0.6.2. Elle contient **14 fichiers** et pèse **1 199 494 386 octets**. Empreinte SHA-256 `5ea05947184372c338dc542fa2d31f6093a6007de156d90fa25192b927fea360`. Le rendu léger du jardin sur l’exécutable valide 79 contrôles et produit 47 images. Les six transferts donnent 30 contrôles réussis et une médiane d’activation de 131,781 ms hors affichage. La [série de visites](../../outils/plateau/visites_002.py) garde les empreintes des deux fichiers de jeu et un résultat distinct par essai. Son lecteur de bilan a été éprouvé sur quatre réussites, un écart réel de terrain et six cas synthétiques de résultat incomplet ou invalide.
+
 ## Le disque et le balcon
 
 ### Ce que couvrent les mesures
