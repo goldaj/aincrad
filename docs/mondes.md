@@ -69,3 +69,5 @@ La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. C
 **Fractured Daydream** : [deux biographies officielles et une notice d'extension](sources/jeux-derives.md#fractured-daydream--distinguer-le-passé-alternatif-et-galaxia) distinguent Hollow Area d'une continuité alternative et un champ neigeux avec source thermale dans Galaxia. Ni le numéro d'étage ni une correspondance avec le château original ne sont attestés.
 
 **Deep Explorer** : [manuel et catalogues de l'arcade](sources/jeux-derives.md#deep-explorer--numérotation-des-tours-et-des-récompenses). Les niveaux de Trial Tower et de ses sections EX désignent des quêtes dans Unknown, non des plateaux du château original. Un boss de même espèce ou une récompense ne constitue pas un repère géographique.
+
+**Hollow Area, roches flottantes** : [quatre vues de la présentation Vita de décembre 2013](sources/jeux.md#hollow-area--six-secteurs-pas-six-plateaux-supplémentaires) confirment les îlots et une structure centrale haute dans la variante du jeu, sans localisation numérique. Ne pas convertir ces îlots en relief du 77ᵉ ni en étages supplémentaires.
