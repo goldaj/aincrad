@@ -12,11 +12,13 @@ const ENTREES := [
 const CHEMIN := [
 	Vector4(2851.1,-3894.7,2.74,.178), Vector4(2857.4,-3901.2,1.36,.162),
 	Vector4(2855.1,-3904.9,2.943,.214), Vector4(2867.2,-3908.1,1.69,.129),
-	Vector4(2858.3,-3912.6,1.66,.214), Vector4(2853.7,-3916.5,2.67,.234),
-	Vector4(2866.7,-3915.6,1.817,.251), Vector4(2865.01,-3916.7,.83,.227),
-	Vector4(2862.6,-3918.2,2.574,.276), Vector4(2858.67,-3921.4,2.1,.207),
+	Vector4(2858.3,-3912.6,1.66,.214), Vector4(2853.7,-3916.5,1.894,.103),
+	Vector4(2866.7,-3915.6,1.217,.025), Vector4(2865.01,-3916.7,.47,.039),
+	Vector4(2862.6,-3918.2,1.715,.057), Vector4(2858.67,-3921.4,1.526,.101),
 	Vector4(2868.2,-3924.3,1.857,.227), Vector4(2878.3,-3922.8,2.73,.251),
-	Vector4(2856.1,-3924.25,4.118,.192), Vector4(2851.2,-3926.3,2.57,.196),
+	Vector4(2856.1,-3924.25,2.541,.088), Vector4(2851.2,-3926.3,2.57,.196),
+	Vector4(2863.36,-3919.512,1.613,.182), Vector4(2861.625,-3920.094,.63,.156),
+	Vector4(2862.874,-3916.908,.87,.017), Vector4(2864.544,-3918.856,.626,.071),
 	Vector4(2856.3,-3938.4,2.2,.118), Vector4(2864.7,-3942.3,2.86,.221),
 	Vector4(2853.1,-3946.41,2.38,.191), Vector4(2857.35,-3953.73,2.7,.223)
 ]
@@ -25,6 +27,7 @@ const LISIERE := [
 	Vector4(2849.2,-3987.93,2.27,.21), Vector4(2840.92,-4010.1,1.76,.152),
 	Vector4(2833.4,-4025.3,3.3,.171), Vector4(2832.74,-4042.4,1.96,.204)
 ]
+const Rameaux := preload("res://plateau/rameaux.gd")
 const GROUPES := [ENTREES,CHEMIN,LISIERE]
 const CENTRES := [Vector2(2839.,-3849.),Vector2(2862.,-3926.),Vector2(2843.,-4006.)]
 var actifs: Dictionary={}
@@ -66,8 +69,10 @@ func _creer(parent:Node3D,monde:Node3D,id:int) -> void:
 	if not materiau:
 		materiau=ShaderMaterial.new()
 		materiau.shader=preload("res://plateau/clairiere.gdshader")
+		materiau.render_priority=3
 		pollen=ShaderMaterial.new()
 		pollen.shader=preload("res://plateau/pollen.gdshader")
+		pollen.render_priority=4
 		for mat in [materiau,pollen]:
 			mat.set_shader_parameter("soir",heure)
 			mat.set_shader_parameter("vent",vent)
@@ -75,6 +80,11 @@ func _creer(parent:Node3D,monde:Node3D,id:int) -> void:
 	groupe.name="Jours"+str(id)
 	parent.add_child(groupe)
 	actifs[id]=groupe
+	if id==1:
+		var peau:ShaderMaterial=parent.matieres[parent.ARBRE]
+		var rive:=Vector3(.676,0.,-.737)
+		for t:Array in parent.info.get("fourches",[]):
+			Rameaux.fourche(groupe,monde,peau,Vector2(t[0],t[1]),rive.rotated(Vector3.UP,1.31 if int(t[6])==647 else 0.)*float(t[2]),t[3],t[4],t[5],int(t[6]))
 	var points:Array=GROUPES[id]
 	var boite:=BoxMesh.new()
 	boite.size=Vector3.ONE*2.

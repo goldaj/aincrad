@@ -100,14 +100,14 @@
     "Fragon": 458,
     "FreneOr": 44,
     "Genet": 361,
-    "Hetre": 85,
+    "Hetre": 97,
     "Iris": 228,
     "Linaigrette": 57,
     "Massettes": 62,
     "Meleze": 1619,
     "Mirabellier": 144,
     "Noisetier": 373,
-    "Orme": 115,
+    "Orme": 127,
     "Pavot": 471,
     "Peuplier": 847,
     "Pin": 383,
@@ -148,7 +148,7 @@
     "lisiere-sillage_contact": 48,
     "lisiere-sillage_eau_route": 59,
     "lisiere-sillage_site": 6,
-    "lisiere-sous-bois_contact": 12,
+    "lisiere-sous-bois_contact": 13,
     "lisiere-sous-bois_eau_route": 1,
     "parc-00_fleur_voie": 8,
     "parc-00_voie": 2,
@@ -190,6 +190,44 @@
     "ruisseau_Chenaux": 30,
     "vallon_bati": 2
   },
+  "fourches": [
+    [
+      2864.032,
+      -3914.16,
+      1,
+      1.756,
+      0.109,
+      24.858154296875,
+      908
+    ],
+    [
+      2863.279,
+      -3918.696,
+      1,
+      1.804,
+      0.114,
+      28.423095703125,
+      113
+    ],
+    [
+      2862.143,
+      -3916.21,
+      -1,
+      2.073,
+      0.081,
+      25.979248046875,
+      647
+    ],
+    [
+      2859.822,
+      -3918.932,
+      1,
+      2.561,
+      0.11,
+      29.01513671875,
+      451
+    ]
+  ],
   "gazon": {
     "cote": 4096,
     "format": "R8"
@@ -250,16 +288,16 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51835828,
+  "octets": 51844114,
   "pas": 24,
   "plateau": 1,
   "quantites": {
     "Achillee": 1516,
-    "Anemone": 48102,
+    "Anemone": 48100,
     "Aster": 31162,
     "Aubepine": 11193,
     "Aulne": 25426,
-    "Avoine": 1338,
+    "Avoine": 1337,
     "Bouleau": 63795,
     "Bruyere": 51201,
     "Calcaire": 32053,
@@ -269,38 +307,38 @@
     "Doree": 40394,
     "Epilobe": 1079,
     "Erable": 25076,
-    "Fougere": 175477,
-    "Fragon": 72027,
+    "Fougere": 175498,
+    "Fragon": 72098,
     "FreneOr": 8640,
     "Galet": 12653,
     "Genet": 24690,
     "Granite": 39037,
-    "Hetre": 28558,
+    "Hetre": 28570,
     "Ilot": 2,
     "Iris": 16215,
     "Linaigrette": 912,
     "Massettes": 8263,
     "Meleze": 37868,
     "Mirabellier": 159,
-    "Myrtille": 688,
+    "Myrtille": 754,
     "Noisetier": 8644,
-    "Orme": 11485,
+    "Orme": 11497,
     "Pavot": 21301,
     "Peuplier": 7220,
     "Pin": 38766,
     "PlateBande": 80,
     "Poirier": 2816,
-    "Ronce": 86110,
+    "Ronce": 86137,
     "RouvreOr": 6816,
     "Sapin": 71368,
     "Saule": 10814,
     "Schiste": 41970,
-    "Scolopendre": 593,
+    "Scolopendre": 623,
     "Tilleul": 10985,
     "Trefle": 41470,
     "Treille": 10,
     "Tremble": 26782,
-    "Troene": 296,
+    "Troene": 368,
     "Tronc": 2084
   },
   "regions": {
@@ -577,13 +615,13 @@
       "Noisetier": 2
     },
     "lisiere-frondes": {
-      "Anemone": 119,
-      "Avoine": 114,
-      "Fougere": 135,
-      "Fragon": 160,
-      "Myrtille": 427,
-      "Scolopendre": 570,
-      "Troene": 142
+      "Anemone": 117,
+      "Avoine": 113,
+      "Fougere": 130,
+      "Fragon": 159,
+      "Myrtille": 419,
+      "Scolopendre": 581,
+      "Troene": 150
     },
     "lisiere-hauts": {
       "Meleze": 1,
@@ -672,6 +710,10 @@
       "Erable": 1,
       "Noisetier": 2
     },
+    "lisiere-perches": {
+      "Hetre": 12,
+      "Orme": 13
+    },
     "lisiere-pierres-sud": {
       "Calcaire": 5,
       "Galet": 4,
@@ -683,7 +725,15 @@
     },
     "lisiere-rejets": {
       "Myrtille": 234,
-      "Troene": 154
+      "Troene": 153
+    },
+    "lisiere-revers": {
+      "Fougere": 26,
+      "Fragon": 72,
+      "Myrtille": 74,
+      "Ronce": 27,
+      "Scolopendre": 19,
+      "Troene": 65
     },
     "lisiere-sillage": {
       "Aubepine": 104,
@@ -705,7 +755,7 @@
       "Charme": 20,
       "FreneOr": 42,
       "Hetre": 14,
-      "Orme": 17,
+      "Orme": 16,
       "RouvreOr": 24
     },
     "massifs": {

@@ -17,7 +17,8 @@ void vertex() {
 	float fauche=1.-smoothstep(.76*portee,portee,d);
 	float energie=INSTANCE_CUSTOM.x;
 	float bord=INSTANCE_CUSTOM.y;
-	float saison=INSTANCE_CUSTOM.z;
+	float saison=INSTANCE_CUSTOM.z==1. ? 1. : 0.;
+	bool foret=INSTANCE_CUSTOM.z>1.5;
 	float graine=INSTANCE_CUSTOM.w;
 	vec3 herbe=VERTEX;
 	// Les sept lames basculent à des vitesses différentes. Donner aux
@@ -53,6 +54,12 @@ void vertex() {
 		soir_or=or_du_pre(s,vague,h,lumiere);
 	}
 	couleur=mix(mix(feuille,sec,saison),soir_or,soir);
+	if (foret) {
+		float eclaircie=.57+.227*sin(base.x*1.773-base.z*.831)+.216*cos(base.z*2.997+.58*base.x);
+		float t=vert*vert*eclaircie;
+		couleur=mix(vec3(.021,.071,.037),vec3(.547,.851,.092),t)*(.492+.786*touffe);
+		couleur*=mix(vec3(1.),vec3(1.07,.561,.351),soir);
+	}
 }
 
 void fragment() {

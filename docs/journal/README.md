@@ -705,6 +705,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Reprise des deux prés de l’ouest. Les [quatre horizons et la traversée](../plateau/terrain.md) et les [lames d’herbe](../plateau/flore.md#luzerne-et-épis-au-couchant) sont visibles depuis le sol. Deux nouveaux couples présentés en Ultra, soit 36 rapprochements pour 30 images distinctes. Les différences de pente, de végétation et de silhouette sont consignées avec les vues. Les 45 sondes de parcours et d’appui ne valent pas validation artistique.
 
+**Assistant.** La [trouée du bois de la tour](../plateau/flore.md#les-quatre-fourches-du-bois-de-la-tour) porte la série à 37 comparaisons pour 31 plans distincts. La vue à hauteur des yeux est présentée en Ultra. Les quatre attaches de branches et les 29,42 m d’approche et de traversée ont été vérifiés. Les correspondances de silhouettes et les écarts de végétation restent à apprécier séparément.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

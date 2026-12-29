@@ -40,6 +40,13 @@ void vertex() {
 		VERTEX=vec3(0.);
 	} else {
 		if (ferme && (rive==43. || rive==44.)) VERTEX.z+=rive==43.?.337:-.337;
+		if (sous_bois && !pierre && !jardin && !greffe && abs(pied.x-2860.)<8. && abs(pied.z+3920.)<8.) {
+			// Végétation basse dans la combe qui ouvre sur la piste ocre.
+			vec2 ecart=pied.xz-vec2(2860.26,-3919.93);
+			vec2 forme=vec2(dot(ecart,vec2(.676,-.737)),dot(ecart,vec2(-.737,-.676))*.543);
+			float bas=1.-smoothstep(.753,2.184,length(forme));
+			VERTEX.y*=1.-bas*.716;
+		}
 		vec3 rel=mat3(MODEL_MATRIX)*VERTEX;
 		if (jardin || (sous_bois && !greffe && (espece==5. || espece==29.))) {
 			VERTEX.y+=(pied_flore(pied.xz+rel.xz)-pied.y)/e;
@@ -55,6 +62,16 @@ void vertex() {
 				dore=ornee;
 			}
 			vec3 mouvement=courbure_flore(pied+rel,hauteur,h,hasard);
+			if (!sous_bois && !pierre && h>18. && abs(pied.x-2855.)<23. && abs(pied.z+3927.)<27.) {
+				// Les hêtres cherchent le jour au-dessus de la strate basse.
+				// Pied fixe. La cime rejoint le centre du houppier enregistré.
+				float portee=min(4.23,hauteur)*(1.-smoothstep(4.,14.,hauteur));
+				float pousse=.023+.082*sin(.182*pied.z+2.983*pied.x);
+				float avant=1.-smoothstep(.13,2.1,distance(pied.xz,vec2(2864.032,-3914.16)));
+				pousse=mix(pousse,.054,avant);
+				pousse=mix(pousse,.046,1.-smoothstep(.13,1.26,distance(pied.xz,vec2(2865.576,-3916.404))));
+				mouvement.xz+=vec2(.676,-.737)*pousse*max(.0,portee);
+			}
 			// Les petites tiges plient dans la même direction que les herbes.
 			if (sous_bois && !greffe) mouvement*=vec3(1.31,1.,1.31);
 			float flexion=espece>=46.?.015*UV.y:.0;
@@ -183,6 +200,30 @@ void fragment() {
 			vec3 ecorce=mix(vec3(.372,.692,1.137),vec3(.773,1.03,.921),pli*ombre);
 			ton*=mix(vec3(1.),ecorce,bois);
 			ton+=vec3(.016,.052,.025)*bois*mousse*pli;
+			if (bois>.0 && hauteur<10.) {
+				float epais=(1.-smoothstep(10.,31.,length(monde.xz-vec2(2863.,-3918.))))*(1.-smoothstep(6.,10.,hauteur));
+				vec2 s=vec2(dot(monde.xz,vec2(.719,-.963)),monde.y);
+				vec2 pentes=vec2(.91*s.x+.044*s.y,.11*s.y);
+				float fente=texture(bruit,pentes*1.76+vec2(.089*grain,.013)).r;
+				float ruban=texture(bruit,pentes*.733-vec2(.047*grain,.107)).r;
+				float arrache=smoothstep(.441,.767,.47*fente+.383*ruban+.26*grain);
+				float lierre=smoothstep(.48,.723,.44*ruban+.37*grain+.181*fente);
+				float tache=.51+.33*texture(bruit,monde.xy*.56).r+.21*texture(bruit,monde.zy*.72).r;
+				float ombrelle=smoothstep(.14,.886,.44+.513*dot(n,normalize(vec3(-.81,.16,.35))));
+				vec3 ecorce_mousse=mix(vec3(.021,.036,.027),vec3(.197,.267,.092),arrache);
+				ecorce_mousse=mix(ecorce_mousse,vec3(.236,.462,.056)*tache,lierre*.86);
+				ecorce_mousse*=.39+ombrelle*1.062;
+				ton=mix(ton,ecorce_mousse,epais*.913);
+				// Plages d'écorce mouillée et de mousse vive en poinçons.
+				vec2 sillage=monde.xz-vec2(2864.12,-3914.27);
+				vec2 z=vec2(dot(sillage,vec2(.676,-.737)),monde.y-6.);
+				float fuite=z.y+.574*z.x;
+				float brin=texture(bruit,vec2(z.x*1.912+.049*sin(z.y*6.8),z.y*.202)).r;
+				float jour=smoothstep(.367,.829,.22*sin(fuite*14.77)+.71*texture(bruit,vec2(.434*z.x,fuite*1.296)).r+.355*brin);
+				float pluie=smoothstep(.22,.818,brin*1.062+.15*grain);
+				ton+=vec3(.039,.081,.013)*epais*pluie;
+				ton*=1.+epais*(2.416*jour*pluie-.184);
+			}
 		}
 		cavite=mix(cavite,1.,proche_releve);
 		rugosite=mix(rugosite,.96,proche_releve);

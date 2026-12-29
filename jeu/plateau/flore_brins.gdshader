@@ -79,6 +79,8 @@ void vertex() {
 		densite*=smoothstep(-.171,.33,.183+.43*pre.x+.261*energie-.2*place.b+.047*nappe);
 		if (famille==3) {
 			float poches=(1.-place.b)+taillis*smoothstep(.643,.947,pre.z+.208*nappe)*.674;
+			// Les houppes des sous-bois prennent le pas sur les fleurs de pré.
+			poches*=smoothstep(6.7,14.4,length(pied-vec2(2864.67,-3915.81)));
 			densite*=smoothstep(.48,.83,.8*pre.z+.45*energie)*poches;
 		}
 		if (famille==4) {

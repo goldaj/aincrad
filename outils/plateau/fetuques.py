@@ -28,6 +28,7 @@ class Pre:
 PRES = (
     Pre(1923, -203.76, 1694.46, 13.43, 174.0, 0.132, 0),
     Pre(7253, -132.79, 1846.633, 22.07, 146.0, 0.359, 1),
+    Pre(1175, 2863.06, -3916.325, 10.77, 132.0, 0.192, 2),
 )
 PAS = 6.0
 FORMAT = struct.Struct("<ffffII")
@@ -44,6 +45,10 @@ def planter(sol, pre):
     # Une répartition continue des pieds fait disparaître les coutures
     # des cases. La périphérie se fond dans l'herbe commune.
     surface = sol.surface(x, z)
+    if pre.style == 2:
+        # Le canal du couvert indique précisément où semer les laîches.
+        # Conserver les exclusions des voies, des dalles et de l'eau.
+        surface = surface[:, [0, 1, 3]]
     libre = 1.0 - lisse((surface.max(axis=1) - 0.047) / 0.33)
     densite = (1.0 - lisse((d - 0.407) / 0.59)) * (1.0 - 0.72 * lisse((d - 0.287) / 0.347))
     garde = r.random(n) < libre * densite
@@ -65,8 +70,18 @@ def planter(sol, pre):
         varie *= 0.486 + 1.123 * bord
     else:
         varie *= 0.917 + 0.459 * r.random(n)
+    if pre.style == 2:
+        # Houppes discontinues en chapelet dans les trous de la canopée.
+        u = 0.6756 * (x - 2867.0) - 0.7373 * (z + 3913.0)
+        q = -0.7373 * (x - 2867.0) - 0.6756 * (z + 3913.0)
+        bande = np.abs(u + 0.37 * np.sin(1.32 * q) - 0.153 * q)
+        bord = lisse((bande - 0.36) / 0.73)
+        nappe = 0.41 + 0.41 * np.sin(q * 3.63 + 1.33 * u + 2.98 * bouquets)
+        varie *= 0.31 + 0.54 * bord + 0.563 * nappe
     e = pre.haut * varie * (1.0 - 0.327 * lisse((d - 0.673) / 0.251))
     w = (0.413 + 0.314 * r.random(n)) * (0.239 if pre.style else 0.158)
+    if pre.style == 2:
+        w *= 0.626
     if not pre.style:
         w *= 0.714 + 0.317 * bord
     # Trois lignes de la matrice affine, puis énergie, lisière,

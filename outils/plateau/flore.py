@@ -297,6 +297,8 @@ class Semis:
         self.refus = Counter()
         self.fixes = Counter()
         self.variantes = []
+        self.perches = {}
+        self.fourches = []
         self.arcs_fleuris = []
         self.appliquer_bord()
 
@@ -423,6 +425,10 @@ class Semis:
                     large *= .617 if pays == "lisiere-aiguilles" else .751
                     hauteur *= 1.24 if pays == "lisiere-aiguilles" else 1.128
                 hauteur = min(hauteur, (88.5 - h) / mod.hauteur)
+            if pays == "lisiere-perches":
+                # Sous la futaie, la branche la plus basse s'élève au-dessus
+                # du sentier. Les troncs restent à leur diamètre d'origine.
+                hauteur = (18.71 + 2.67 * min(r, 4.) + 5.12 * ((cle >> 5) % 97)/96.) / mod.hauteur
             if pays == "sylve":
                 hauteur *= 1.142
             if parc or pays in ("cite", "fruitiers", "medai", "parc", "voute"):
@@ -446,6 +452,8 @@ class Semis:
                 seuils.append((x,z,r,genre,angle,hauteur,large,pays))
                 continue
             taille = self.placer(genre, x, h, z, angle, r, hauteur, large, pays)
+            if pays == "lisiere-perches" and taille is not None:
+                self.perches[tuple(round(q, 3) for q in local(x, z))] = taille
             retenus.append((x, z, r, genre, taille) if pays == "voute" else (x, z, r, genre))
         # Déplacer les pieds en conflit avec le nouveau seuil de façade après
         # avoir réservé tous les autres, sans leur faire perdre le moindre sujet.
@@ -523,6 +531,16 @@ class Semis:
                 continue
             if fixe:
                 self.fixes[SOL[genre]] += 1
+            if not roche and pays in ("lisiere-revers","lisiere-rejets","lisiere-frondes"):
+                # À l'abri des grands hêtres, les rosettes descendent au ras
+                # des racines. Conserver la ligne haute sur la bordure ouest.
+                a, b = local(x, z)
+                dist = hypot(a-2867.12,b+3913.)
+                if dist < 12.36:
+                    taille = min(1., (dist/11.38)**1.712)
+                    r *= .517 + .417*taille
+                    if 5.8 < dist < 11.59 and abs((a-2867.)*.677-(b+3913.)*.736) < 1.31:
+                        r *= .687
             if pays == "filon-hauts" and genre == 0 and abs(x-1158.46) < .01 and abs(z+887.25) < .01:
                 # Un seul éclat de la route des hauteurs présentait ses deux
                 # fentes sur le même axe que les grandes dalles à l'arrière.
@@ -563,6 +581,7 @@ class Semis:
             "gazon": {"cote": gazon.shape[0], "format": "R8"},
             "troncs": [s.tronc for s in ARBRES], "rochers": RAYONS, "hauteurs_rochers": HAUTEURS,
             "variantes": self.variantes,
+            "fourches": self.fourches,
             "arcs_fleuris": self.arcs_fleuris,
             "quantites": self.quantite, "regions": self.regions, "compositions": self.fixes,
             "exclusions": self.refus,
