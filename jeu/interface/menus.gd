@@ -607,7 +607,7 @@ func _plan() -> void:
 		_promenades()
 		return
 	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grotte, ruines, vingt niveaux de la tour et arrivée à Urbus"
+	bouton_passages.tooltip_text="Grotte, ruines, tours des plateaux 001 et 002, vallée d’Urbus"
 	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
 	marches.tooltip_text="I    Choisir un parcours à pied"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
@@ -797,11 +797,12 @@ func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
 	var indice:=SITES.find(souterrain)
+	var labyrinthe:bool=passages and passages.tour_002()
 	_label(panneau,"Passages et plateaux",36,13,469,61,36,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
 	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
 	for j in SITES.size():
-		var tab:=_onglet_plan(TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
+		var tab:=_onglet_plan("002   ·   Labyrinthe" if labyrinthe and j==2 else TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
@@ -857,7 +858,8 @@ func _plan_passage() -> void:
 	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,61 if groupes else 79,14 if groupes else 15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if souterrain=="Tour" and d.get("numero",1)<20:
-		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
+		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
+		_label(panneau,indication,645,386,384,109,16,OR)
 	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
 	pages_002.clear()
@@ -870,7 +872,7 @@ func _plan_passage() -> void:
 			pages_002.append(onglet_acces)
 	for j in acces.size():
 		var id:=int(acces[j])
-		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
+		var titre_acces:String=Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
 		if groupes: cadre=Rect2(644+(j%2)*202,513+floori((j%ACCES_PAR_PAGE)*.5)*25,193,23)
@@ -890,6 +892,9 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
+	if dedans and labyrinthe and d.has("depart_spirale") and carte.ici.length()>111.:
+		# La porte haute se projette exactement sur le début de la rampe.
+		depart=clampi(3+roundi((position_carte.y-d.centre[1])/3.15),3,7)
 	if dedans and souterrain=="Urbus" and d.has("plans_urbus") and passages.galerie.active():
 		var i:=19 if carte.ici.y> -94. else (20 if carte.ici.y> -101. else (21 if carte.ici.y> -137. else 22))
 		_voir_etape(i,d.stations[i])
@@ -903,6 +908,6 @@ func _plan_passage() -> void:
 			var voisin:bool=carte.ici.distance_to(Vector2(1160.,7880.))<116.
 			var chambre:bool=depart==63 and voisin and position_carte.y>9.2 and position_carte.y<12.93
 			if not chambre:
-				_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109. or (depart>=44 and depart<=55) or voisin)
+				_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109. or (depart>=44 and depart<=55) or voisin or depart>=65)
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
 	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

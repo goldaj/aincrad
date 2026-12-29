@@ -89,6 +89,11 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\mesa" -- --abords --cuve
 python -B outils/horunka/controle_isole.py $jeu "$essai\parvis" -- --abords --parvis
 python -B outils/horunka/controle_isole.py $jeu "$essai\portail" -- --abords --parvis --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\parvis_mobile" -- --abords --parvis --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\labyrinthe" --delai 1200 -- --ascension --labyrinthe
+python -B outils/horunka/controle_isole.py $jeu "$essai\branches" -- --ascension --labyrinthe --annexes
+python -B outils/horunka/controle_isole.py $jeu "$essai\travees" -- --ascension --labyrinthe --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\arene" -- --ascension --labyrinthe --album --sommet --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\spirale" -- --ascension --labyrinthe --depuis=20
 python -B outils/horunka/controle_isole.py $jeu "$essai\cadence_taran" -- --abords --taran --cadence --mesure=2
 python -B outils/plateau/taran_carte.py
 python -B outils/horunka/controle_isole.py $jeu "$essai\taran" -- --abords --taran

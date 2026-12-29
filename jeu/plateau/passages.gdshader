@@ -6,6 +6,7 @@ uniform int lieu=0;
 uniform float soir=0.;
 uniform bool ouverture=false;
 uniform bool salle_du_trone=false;
+uniform bool arene_002=false;
 varying vec3 monde;
 varying flat float couche;
 
@@ -305,6 +306,34 @@ void fragment() {
 			if (couche==9.) emission+=teinte*.214;
 			if (couche==25.) emission+=teinte*.146;
 			rug=min(rug,.354+.113*grain);
+		}
+	}
+	// Jour diffus de l'oculus et de la corniche, avec le reflet large de l'anneau
+	// au sol. Sa portée n'est pas liée à l'activation des petites lampes proches.
+	if(arene_002) {
+		vec2 local=monde.xz-vec2(1320.,4270.);
+		float rayon=length(local);
+		float y=monde.y-87.4;
+		if(rayon<66.38 && couche!=7. && couche!=26.) {
+			float au_bord=smoothstep(48.,61.,rayon);
+			float front=max(0.,dot(n.xz,-local/max(.1,rayon)));
+			vec3 indirect=vec3(.132,.195,.272)*(.42+.74*front+.24*abs(n.y));
+			indirect+=vec3(.274,.166,.064)*au_bord*(.16+.84*smoothstep(2.,9.2,y));
+			emission+=teinte*indirect;
+			if(n.y>.79 && y<.21) {
+				vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
+				float proj=length(local+r.xz*(12.2/max(.075,r.y)));
+				float flou=.85+1.85*grain;
+				float reflet=1.-smoothstep(.2,flou+.7,abs(proj-9.78));
+				reflet+=.97*(1.-smoothstep(2.,4.5+flou,proj));
+				float halo=1.-smoothstep(4.,25.,rayon);
+				float filet=1.-smoothstep(0.,7.4,abs(rayon-32.51));
+				emission+=vec3(.44,.84,.96)*reflet*(.041+.105*marbre);
+				emission+=teinte*vec3(.75,.92,1.)*(.46*halo+.14*filet);
+				rug=min(rug,.28+.16*marbre);
+			}
+			if(couche==9. || couche==23.) emission+=teinte*(.198+.106*marbre);
+			if(couche==25.) emission+=teinte*vec3(.11,.18,.21);
 		}
 	}
 	if(lieu<0 && distance(monde.xz,vec2(160.,3930.))<94.) {

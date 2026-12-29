@@ -58,10 +58,50 @@ def verifier_geometrie(art=ART):
     return nombre, faces, pieces
 
 
+def verifier_labyrinthe(registre, vallee):
+    """Le dernier tour revient sur le même aplomb, douze mètres plus haut."""
+    etages = registre["niveaux"]
+    if registre["format"] != "aincrad.labyrinthe/1" or set(etages) != {str(i) for i in range(1,21)}:
+        raise ValueError("Registre du labyrinthe du 002 incomplet")
+    total = 0.
+    for i in range(1,21):
+        d = etages[str(i)]
+        x,y,z = d["centre"]
+        axe, cotes = d["axe"], d["cotes"]
+        longueur = math.fsum(math.dist(a,b) for a,b in zip(axe,axe[1:]))
+        if (d["numero"] != i or [x,z] != [1320,4270] or not math.isclose(y,(i-1)*4.6)
+                or d["reperes"] != [222] or len(axe) != len(cotes)
+                or len(axe)<4 or cotes[0]!=0 or abs(longueur-d["longueur"])>.00051
+                or axe[0]!=d["bas"] or axe[-1]!=d["haut"]
+                or (i<20 and cotes[-1]!=4.6)):
+            raise ValueError(f"Géométrie des paliers du 002, niveau {i}")
+        total += longueur
+        if i==1:
+            a,b=d["seuil"]
+            u,_,v=vallee["centre"]
+            if ([x+a-u,z+b-v,0]!=vallee["pistes"]["corne"][-1]
+                    or [a,b]!=[-75,-100] or d["bas"]!=[-72.6,-96.8]):
+                raise ValueError("Le vestibule du 002 ne rejoint plus le parvis")
+        elif etages[str(i-1)]["haut"] != d["bas"]:
+            raise ValueError(f"Rupture entre les niveaux {i-1} et {i} du 002")
+    sommet=etages["20"]
+    j=sommet["depart_spirale"]
+    if (j!=6 or len(axe)!=j+289 or axe[j]!=[0,-116] or axe[-1]!=axe[j]
+            or not math.isclose(y+cotes[-1],100.) or sommet["escaliers"] or sommet["volees"]):
+        raise ValueError("Les deux aplombs de la galerie des racines divergent")
+    for k in range(289):
+        t = math.tau*k/288
+        if (abs(cotes[j+k]-.04375*k)>.00001
+                or math.dist(axe[j+k],(116*math.sin(t),-116*math.cos(t)))>.0001):
+            raise ValueError(f"Galerie des racines, cote ou orientation du point {k}")
+    print(f"Labyrinthe 002 · 20 volumes · 19 paliers · {total:.3f} m en plan · 72 seuils de la galerie")
+
+
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
     chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
+    chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
     profil = {
         "schema": "scene-3d/1",
         "glb": [f"art/{nom}.glb" for nom in chemins],
@@ -100,6 +140,7 @@ def verifier_traversee(art=ART):
             or vallee["cotes"][0] != 32 or vallee["axe"][1][0] <= i
             or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
         raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
+    verifier_labyrinthe(plan("labyrinthe"), vallee)
     verifier_abords(art, vallee)
     verifier_pistes(art.parent / "monde/chemins_urbus.bin", vallee)
     print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")

@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les vingt niveaux du labyrinthe du 002
+
+Le 29 décembre, dans le projet à pas fixe, depuis le [parvis et le vestibule](passages.md#du-vestibule-à-la-porte-aux-racines). Une erreur sur le niveau, la tour chargée ou le palier invalide le parcours. La V1 compte 6 981,835 m d’axes. Le guide de marche passe par les paliers, soit 7 153,635 m en plan dans un sens. Le compteur du marcheur inclut les pentes et la tolérance d’arrêt aux points successifs. Le test de ressources relit les 19 correspondances, le raccord au parvis, le tour complet de la galerie et ses 289 cotes, ainsi que les 52 banques de la tour et de la vallée.
+
+| Essai | Constat |
+|---|---|
+| Première marche dans les deux sens | 152 contrôles sur 152. Sur les quarante parcours, 14 286,25 m au compteur, aucun choc, aucune perte de sol, saut de hauteur par pas au plus 3,96 cm. Les deux sens du porche, les 38 transitions et la halte haute font partie de l’essai. |
+| Branches secondaires | 23 contrôles sur 23. Les 1 981 tracés passent 64 491 sondes de sol et de gabarit. Les 22 arrivées dans l’axe d’une volée contournent l’escalier par la rotonde. Ces sondes complètent la marche sur la piste principale. |
+| Révision de la spirale | 35 contrôles sur 35 du niveau 20 seul, dont dix sélections et annonces à cinq hauteurs. La légende retient le départ à +87,40 m, la porte à +100 m. Enregistrer en haut, revenir au 001 et recharger replace le visiteur au seuil haut. Le clavier ne permet pas de franchir la porte du 003. |
+| Deux rendus | 178 contrôles sur 178 en Forward+ et autant sur le moteur mobile du profil Économie. 79 vues chacun. Les pieds portent et la capsule tient à chaque pose. Un premier cadrage masquait le feu derrière le piédroit. Recul dans la salle, décalages de part et d’autre et nouvel examen de la frise. |
+| Voisinage | 45 contrôles de raccord, 70 du parvis et 162 de l’ascension du 001 passent. Les 37 contrôles de stéréo simulée passent aussi. |
+
+Le premier rendu éteignait le relief des colonnes à travers l’arène. Un apport diffus lié au rayon et à la normale garde leur lecture en dehors de la portée des lampes. Le reflet de la verrière suit le regard. Les volumes des deux arbres ont reçu des nervures d’écorce et de petites feuilles en relief. À contrôler encore avec un casque réel et en Ultra sur le PC de référence. Les passages entre étages sont actuellement prévus pour la visite sur écran. Les fichiers d’essai, de diagnostic et de halte restent locaux.
+
 ## La rosace et le parvis
 
 Le [chemin de Taran](passages.md#de-taran-au-parvis-du-labyrinthe) rejoint le fût de la tour du 002. Essais du 29 décembre dans le projet. Les axes et largeurs du jeu concordent avec la V1, y compris les 99,74 m de la branche des roseaux relus dans le sens opposé. Le jeu compte 72 stations, 22 destinations et 24 pistes hors axe d’accueil.

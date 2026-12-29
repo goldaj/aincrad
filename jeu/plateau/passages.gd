@@ -10,6 +10,11 @@ const Galerie=preload("res://plateau/galerie_urbus.gd")
 var galerie:=Galerie.new()
 const MONTEE=301
 const DESCENTE=302
+const PARVIS=303
+const RACINES=304
+const SEUIL_002:=Vector3(2245.,0.,8120.)
+const AXE_002:=Vector3(.6,0.,.8)
+const CENTRE_002:=Vector3(2320.,0.,8220.)
 var niveau:=0
 const Halte=preload("res://plateau/halte.gd")
 var halte:Halte
@@ -25,20 +30,34 @@ func _bas() -> Vector3:
 	var a:Array=plan.axe[0]
 	return Vector3(a[0],0.,a[1])
 
+func tour_002() -> bool:
+	return niveau>0 and entree==Urbus.PARVIS
+
+func _porche(delta:Vector3,exterieur:bool) -> bool:
+	var d:=delta.dot(AXE_002)
+	return absf(delta.y)<.49 and d>=(1. if exterieur else -.01) and d<=7. and absf(delta.dot(Vector3(.8,0.,-.6)))<2.35
+
 func _palier(p:Vector3) -> int:
 	if vallee:
 		var action:=galerie.proche(p-salle.position)
 		if action>=0 or galerie.active(): return action
+		if _porche(p-salle.position-SEUIL_002,true): return PARVIS
 		var q:=p-salle.position-vallee.position(Urbus.FALAISE)
 		return DESCENTE if absf(q.y)<.51 and absf(q.x)<2.05 and absf(q.z)<1.46 else -1
 	var ici:=p-salle.position
+	if tour_002() and niveau==1 and _porche(ici+CENTRE_002-SEUIL_002,false): return DESCENTE
 	if niveau>1 and ici.distance_to(_bas())<1.85: return DESCENTE
 	var d:=ici-_haut()
-	if absf(d.y)<.182 and d.length()<1.77: return MONTEE
+	if absf(d.y)<.182 and d.length()<1.77: return RACINES if tour_002() and niveau==20 else MONTEE
 	return -1
 
 func changer_niveau(sens:int) -> void:
+	var autre:=tour_002()
 	var n:=niveau+sens if not vallee else 20
+	if autre and n==0:
+		vers_urbus(Urbus.PARVIS,true)
+		return
+	if autre and n>20: return
 	if n==21:
 		vers_urbus(Urbus.FALAISE)
 		return
@@ -46,7 +65,7 @@ func changer_niveau(sens:int) -> void:
 	var voile:=fondu
 	if actif(): liberer(true)
 	fondu=voile
-	entrer(42,n,sens<0)
+	entrer(Urbus.PARVIS if autre else 42,n,sens<0)
 
 func _quitter_palier(n:int,retour:bool) -> void:
 	var q:=_haut() if retour else _bas()
@@ -106,7 +125,7 @@ func actif() -> bool:
 
 func titre() -> String:
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if vallee or niveau>1: return plan.nom
+	if vallee or niveau>1 or tour_002(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -125,7 +144,7 @@ func trouver() -> int:
 	var p:Vector3=joueur.position
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
-		if interieur>=0 or niveau>1 or vallee: return interieur
+		if interieur>=0 or niveau>1 or vallee or tour_002(): return interieur
 	var xz:=Vector2(p.x,p.z)
 	for id:int in SEUILS:
 		var a:Array=SEUILS[id]
@@ -152,6 +171,8 @@ func _indication(id:int) -> String:
 		return ""
 	var bouton:="E / B" if joueur.manette>=0 else "E"
 	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
+	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
+	if id==RACINES: return "Porte aux racines    ·    Seuil du plateau 003"
 	if id==MONTEE:
 		# Le regard porte déjà vers le nouvel escalier après une descente.
 		var haut:=_haut()
@@ -162,6 +183,8 @@ func _indication(id:int) -> String:
 		if vallee:
 			if joueur.camera.global_basis.z.z<.05: return ""
 			return bouton+"    Revenir dans la tour    ·    Niveau 20"
+		if tour_002() and niveau==1:
+			return bouton+"    Sortir sur le parvis du 002" if joueur.camera.global_basis.z.dot(AXE_002)>.0 else ""
 		var bas:=_bas()
 		var apres:Array=plan.axe[1]
 		var loin:Array=plan.axe[2]
@@ -182,6 +205,7 @@ func demander() -> void:
 		return
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
+		if bascule==RACINES or (bascule==DESCENTE and tour_002() and niveau==1 and _indication(bascule).is_empty()): bascule=-1
 		if bascule==Galerie.CACHE:
 			galerie.ouvrir()
 			bascule=-1
@@ -200,6 +224,11 @@ func transition(dt:float) -> bool:
 			bascule=-1
 			if vallee and id>=Galerie.MAISON and id<=Galerie.CRETE:
 				galerie.changer(self,id)
+			elif id==PARVIS:
+				var etat:=fondu
+				liberer(true)
+				fondu=etat
+				entrer(Urbus.PARVIS)
 			elif id==MONTEE or id==DESCENTE:
 				changer_niveau(1 if id==MONTEE else -1)
 			elif actif():
@@ -221,6 +250,15 @@ func lieu(p:Vector3) -> String:
 		if q.z< -100.: return "Galerie du nord"
 		if q.z< -95.: return "Les vingt marches"
 		return "Maison du nord"
+	if tour_002() and niveau==20:
+		var cote:=p.y-salle.position.y
+		var local:=p-salle.position
+		if cote>12.31 and local.distance_to(_haut())<9.5: return "Porte aux racines"
+		if Vector2(local.x,local.z).distance_to(Vector2(0.,-116.))<9.5 and cote<1.6:
+			return "Départ de la montée"
+		if Vector2(local.x,local.z).length()>111. and cote>.16:
+			var quart:=clampi(roundi(cote/3.15),0,3)
+			return "Galerie des racines" if quart==0 or cote>11.1 else plan.stations[3+quart][0]
 	var ici:=Vector2(p.x-salle.position.x,p.z-salle.position.z)
 	var mini:=9.4
 	var nom:=""
@@ -239,7 +277,8 @@ func _matiere(issue:bool) -> ShaderMaterial:
 	mat.set_shader_parameter("bruit",monde.ambiance.bruit)
 	mat.set_shader_parameter("lieu",["Grotte","Medai","Tour"].find(site))
 	mat.set_shader_parameter("ouverture",issue)
-	mat.set_shader_parameter("salle_du_trone",niveau==20)
+	mat.set_shader_parameter("salle_du_trone",niveau==20 and not tour_002())
+	mat.set_shader_parameter("arene_002",niveau==20 and tour_002())
 	for parametre:String in MAT.PLANS.values():
 		mat.set_shader_parameter(parametre,monde.terre.get_shader_parameter(parametre))
 	return mat
@@ -259,7 +298,7 @@ func _ambiance() -> Environment:
 	e.fog_density=.017 if site=="Grotte" else .0123
 	e.fog_light_color=Color("719096") if site=="Medai" else Color("58748e")
 	e.fog_light_energy=.327
-	if niveau>1:
+	if niveau>1 or tour_002():
 		e.ambient_light_color=Color("abb9d1").lerp(Color(plan.lueur),.17)
 		e.ambient_light_energy=.239
 		e.fog_light_color=Color("505882").lerp(Color(plan.pierre),.322)
@@ -401,7 +440,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 			l.light_energy=t[5]*(1.+.054*sin(f*2.1)+.038*sin(f*3.77))
 
 
-func vers_urbus(id:int) -> void:
+func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	var debut:=Time.get_ticks_usec()
 	var d:Dictionary=monde._json("urbus")
 	var attente_avant:=fondu
@@ -473,7 +512,10 @@ func vers_urbus(id:int) -> void:
 	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
 	if id==Urbus.MESA: inclinaison=-.191
 	if id==Urbus.LISIERE: inclinaison=.021
-	joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
+	if depuis_tour_002:
+		joueur.placer(salle.position+SEUIL_002+AXE_002*4.+Vector3.UP*.061,atan2(.6,.8),-.044,true)
+	else:
+		joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
 	regler()
 	suivre(joueur.camera.global_position,Vector3.ZERO,true)
 	jeu.interface.hud.guide=null
@@ -489,14 +531,23 @@ func vers_urbus(id:int) -> void:
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
-	var a:Array=SEUILS[id]
+	var autre:=id==Urbus.PARVIS
+	var a:Array=SEUILS[42 if autre else id]
 	var nom:String=a[0]
 	var cle:=nom.to_lower()
 	var d:Dictionary
 	dossier="res://art/passages/"
 	_charger("motifs",true)
-	if n>1:
-		if registre.is_empty(): registre=monde._json("ascension")
+	if autre:
+		if registre.get("format","")!="aincrad.labyrinthe/1": registre=monde._json("labyrinthe")
+		if registre.get("format","")=="aincrad.labyrinthe/1":
+			d=registre.niveaux.get(str(n),{})
+		cle="lab%02d"%n
+		dossier="res://art/ascension/"
+		_charger("parures",true)
+		dossier="res://art/labyrinthe/"
+	elif n>1:
+		if registre.get("format","")!="aincrad.ascension/1": registre=monde._json("ascension")
 		if registre.get("format","")=="aincrad.ascension/1":
 			d=registre.niveaux.get(str(n),{})
 		cle="tour%02d"%n
@@ -506,9 +557,10 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		var index:Dictionary=monde._json("passages")
 		if index.get("format","")=="aincrad.passages/1": d=index.lieux[nom]
 	_charger(cle,true)
-	if not banques.has_all([cle,"motifs"]) or (n>1 and not banques.has("parures")) or d.is_empty():
+	if not banques.has_all([cle,"motifs"]) or ((n>1 or autre) and not banques.has("parures")) or d.is_empty():
 		liberer()
-		joueur.repartir(42 if n>1 else id)
+		if autre: vers_urbus(Urbus.PARVIS)
+		else: joueur.repartir(42 if n>1 else id)
 		jeu.interface.hud.avis("Passage indisponible    ·    Vérifie les fichiers de la promenade")
 		return
 	entree=id
@@ -518,7 +570,7 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	salle=Node3D.new()
 	salle.name=site
 	salle.position=Vector3(plan.centre[0],plan.centre[1],plan.centre[2])
-	if niveau>0: salle.position.y+=position_seuil(id,false).y
+	if niveau>0 and not autre: salle.position.y+=position_seuil(id,false).y
 	add_child(salle)
 	surface=_matiere(false)
 	jour=_matiere(true)
@@ -535,8 +587,8 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
-	if n>1: monde.plateau.suspendre()
-	if n>1 or retour:
+	if n>1 or autre: monde.plateau.suspendre()
+	if n>1 or retour or autre:
 		_quitter_palier(n,retour)
 	else:
 		var q:=position_seuil(id,true)
@@ -547,10 +599,10 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	suivre(joueur.camera.global_position)
 	jeu.interface.hud.guide=null
 	jeu.son.passage(site,plan)
-	if n==1 and not retour:
+	if n==1 and not retour and not autre:
 		jeu.interface.hud.lieu(plan.nom)
 		jeu.interface.hud.avis("Tab   Mini-carte    ·    M   Plan    ·    L   Lanterne    ·    E   Sortir au seuil",4.6)
-	jeu.journal.ecrire("entree_passage",{"site":site,"niveau":niveau,"repere":id,"retour":retour})
+	jeu.journal.ecrire("entree_passage",{"site":site,"niveau":niveau,"repere":id,"retour":retour,"plateau":2 if autre else 1})
 
 func sortir(id:int) -> void:
 	var d:Array=SEUILS[id]
