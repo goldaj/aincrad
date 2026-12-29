@@ -592,6 +592,36 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant.** Branche de décor avancée sur la base documentaire `6d6960e` sans changement de jeu provenant d’une autre équipe. Les 255 images consultées au premier point d’étape étendu comprennent 54 vues du 001. Les 108 liens correspondants des fiches de source et d’étage désignent les bonnes images. Le [contrôle de fonds](../../outils/audit/references.py) repère les ajouts pour les prochaines lectures. Reprise de la [prairie et des hauteurs](../plateau/terrain.md#la-corniche-au-couchant) et du [bois de la tour](../plateau/flore.md#prairie-et-bois-de-la-tour). Contrôles de proximité sur PC, en tâche de fond.
 
+**Utilisateur.** Montrer une scène emblématique déjà terminée pour juger la qualité obtenue et poursuivre la réalisation des autres lieux.
+
+**Assistant.** Première vue de la corniche au couchant, avec le bassin et le bois vus depuis le sol. Les captures viennent du jeu en Équilibré.
+
+**Utilisateur.** À chaque présentation, montrer la référence et le travail côte à côte.
+
+**Assistant.** Les quatre exemples fournis sont placés en regard des captures. Les prochaines comparaisons afficheront à gauche l’image source privée et à droite le jeu, à échelle d’affichage égale, avec le point de vue et les écarts visibles. Les images du corpus restent dans leur stockage privé.
+
+**Utilisateur.** La première comparaison ne satisfait pas la demande. Les motifs existent mais les lieux restent difficiles à reconnaître. Les agencements et les angles empêchent de retrouver les plans. La qualité est insuffisante. Poursuivre les travaux.
+
+**Assistant.** Réouverture de la corniche, de la cascade, de la prairie et du bois. Les contrôles techniques du premier essai conservent leur portée limitée aux appuis et à la circulation.
+
+**Utilisateur.** Retrouver réellement chaque scène et en faire un point d’intérêt. Rechercher une finition spectaculaire pour toutes les références retenues et tous les lieux emblématiques des étages successifs.
+
+**Assistant.** Extension des [critères de direction](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) aux cent étages. Les données de cadrage des points d’intérêt du 001 seront disponibles pour le lot cartographique distinct.
+
+**Assistant.** La grande verticale de la prairie au couchant est difficile à concilier avec l’emplacement retenu pour la tour. Proposer au propriétaire de retrouver cette silhouette avec un soutien du décor.
+
+**Utilisateur.** Ajouter ce pilier de décor et retrouver la silhouette du plan.
+
+**Utilisateur.** Des piliers pourraient aussi se trouver sur tout le pourtour de chaque étage et parfois à l’intérieur. Inscrire leur répartition en priorité mineure.
+
+**Assistant.** [Reprise du soutien de l’ouest et étude des autres implantations](../atelier/feuille-de-route-001.md#piliers-de-soutènement--backlog-mineur-du-29-décembre-2026). La localisation et la fonction des autres supports restent à vérifier.
+
+**Utilisateur.** Pendant son absence, décider en autonomie et garder des ressources pour les agents qui travaillent en parallèle. Le plaisir de découvrir le résultat reste décisif.
+
+**Assistant.** Poursuite des comparaisons deux à deux et du contrôle des approches sur le 001, en arrière-plan.
+
+**Assistant, reprise à 10 h 45 UTC.** Lecture du plan commun dans la branche `decors/001-lieux-emblematiques`. Le lot est limité aux décors du 001, à leurs repères et à la comparaison privée. La synchronisation demandera de conserver ensemble les consignes, le journal, la fiche des passages et le guide des outils. Le moteur commun, la carte jouable et la livraison publique restent chez l’intégrateur. Les appuis et les reliefs du 002 restent à leur branche.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

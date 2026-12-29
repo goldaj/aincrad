@@ -103,6 +103,13 @@ Pour une reprise, consulter les [façades et objets](bati.md#de-la-galerie-aux-r
 
 **À appliquer dès les travaux sur un point d’intérêt et lors du [relevé important](../atelier/feuille-de-route-001.md#lieux-emblématiques-et-points-dintérêt).** Ce contrôle ne modifie pas rétroactivement la validation PC. Pour chaque lieu concerné, joindre le résultat à sa fiche.
 
+**Exigence du 29 décembre, valable pour tous les étages.** Le propriétaire doit pouvoir retrouver le plan lui-même dans sa promenade et être saisi par sa qualité. Un même motif, une bonne performance ou une appréciation technique favorable ne suffisent à aucune validation visuelle.
+
+- [ ] Pour chaque image retenue, placer la caméra dans le monde avec les réglages accessibles au joueur. Noter la hauteur des yeux, l’orientation, le rapport de cadre, le champ vertical, la lumière et le trajet d’accès. Distinguer une marche au sol, une arrivée sur un îlot, une vue en vol et un point encore à réaliser.
+- [ ] Montrer chaque fois **la référence à gauche et le jeu à droite**, à la même taille, avec les marges nécessaires pour préserver leurs proportions. Une [comparaison locale](../../outils/plateau/rapprocher.py) lit les deux images en place. Conserver tous les écarts visibles. Aucun décor plaqué sur la caméra.
+- [ ] Contrôler les alignements des repères mais aussi leurs contours, les vides, l’étagement des silhouettes et la part du ciel. Comparer la palette par plan, la direction de la lumière et la densité de la végétation ou du bâti. Traverser la scène et la regarder à revers. Reprendre le lot dès qu’une différence importante empêche de refaire l’image ou affaiblit l’impression d’ensemble.
+- [ ] Associer chaque lieu à un point d’intérêt et lui rattacher ses différents cadrages. S’il dépend d’un autre chantier, transmettre les données de retour en jeu et garder le contrôle cartographique ouvert jusqu’à intégration.
+
 - [ ] Au début de chaque intervention, identifier les points d’intérêt affectés, y compris les abords et les vues depuis la rue. Inclure leur traitement et leur contrôle cartographique dans le même lot. Préciser ce qui est connu uniquement par le texte ou proposé par le projet. Ne pas attribuer une image à un lieu si son identification reste incertaine.
 
 - [ ] Rechercher pour chaque lieu les **planches de l’animé et/ou les illustrations du light novel**. Relever les caractéristiques reconnaissables de chaque image disponible et consultée, son contexte, son édition ou son minutage. Une illustration du roman seule ou un plan de l’animé seul suffit. Comparer les deux quand ils existent. Garder les images de travail en privé.

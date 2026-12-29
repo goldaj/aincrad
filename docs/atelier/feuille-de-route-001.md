@@ -27,7 +27,7 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 | **Finitions 0.6.1** | [Galeries et salle du niveau 20](../plateau/passages.md#de-la-tour-à-urbus), sortie du colimaçon, soutènements de la falaise, végétation, portes de la mesa et [rues d’Urbus](../plateau/passages.md#dans-les-rues-durbus). Préserver les deux rangées de colonnes, l’éclairage des étals, les perrons sur la pente et les neuf repères. Relire la [revue sur PC](../plateau/essais.md#version-windows-061) et les limites des comparaisons de cadence. |
 | **Prochaine étape** | Poursuivre les extérieurs du [plateau 002](../../etages/002.md) depuis les sorties d’Urbus, par secteurs raccordés à la [carte 002 V1](../cartes/002-v1/README.md). Distinguer les pâturages, les mesas et le défilé. Préserver la vue sur la lueur depuis la prairie et l’aplomb au retour. Vérifier les trajets en marche, en vol et au retour au sol. Le passage sous la Cité du 001 reste une étude. |
 | **À préserver** | La validation personnelle des extérieurs porte sur la promenade PC 0.3.4 avec les 18 réserves. La direction a revu les corrections dans la 0.3.5. Les [réserves matérielles](../plateau/revue.md#essais-qui-demandent-un-autre-matériel) et la pointe isolée de la porte nord-ouest restent documentées. |
-| **Backlog · priorité importante** | [Lieux emblématiques et points d’intérêt](#lieux-emblématiques-et-points-dintérêt) à traiter dès qu’une intervention les touche. Le relevé général des planches de l’animé et/ou des illustrations du light novel reste différé. |
+| **Backlog · priorité importante** | [Lieux emblématiques et points d’intérêt](#lieux-emblématiques-et-points-dintérêt) à traiter dès qu’une intervention les touche. La reprise du 001 est engagée depuis le 29 décembre. La même exigence de fidélité et de finition s’applique aux 99 étages suivants. |
 
 Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé, son témoin, les réserves et la prochaine action. Garder les anciennes décisions dans le journal. Les phases et les critères de passage ci-dessous conservent le plan adopté le 27 décembre.
 
@@ -103,12 +103,12 @@ Les dix priorités portent sur la **finition**. Préparer plus tôt les accès s
 
 ## Lieux emblématiques et points d’intérêt
 
-**Backlog · priorité importante · relevé général différé, reprise locale dès les prochains travaux.** Décision du 28 décembre 2026, applicable à chaque étage. Un promeneur qui connaît une planche ou une vue de l’animé doit pouvoir reconnaître le lieu, retrouver le point de vue à pied et en explorer les abords. La [revue de direction](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) en donne les critères. Ce lot reste distinct des 18 finitions de la promenade.
+**Priorité importante · en cours au 001 à partir du 29 décembre 2026.** Décision du 28 décembre 2026, applicable à chaque étage. Un promeneur qui connaît une planche ou une vue de l’animé doit pouvoir reconnaître le lieu, retrouver le point de vue à pied et en explorer les abords. La [revue de direction](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) en donne les critères. Ce lot reste distinct des 18 finitions de la promenade.
 
 **À chaque intervention sur un point d’intérêt ou ses abords**, traiter dans le même lot la fidélité aux références disponibles, le point de vue accessible et le repère sur la carte. Vérifier le retour depuis le chemin. Si une planche manque, réaliser les éléments étayés et consigner précisément ce qui reste à comparer. Éviter les doublons en réutilisant les repères existants.
 
 - [ ] Recenser les lieux emblématiques dans les fiches existantes. Retenir les **planches de l’animé et/ou les illustrations du light novel** lorsqu’elles existent. Un seul support suffit. Lorsque les deux existent, examiner chacun et consigner les écarts. Indiquer l’épisode et le minutage ou le tome, l’édition et la planche. Séparer ce qui se voit des choix pour le hors-champ. Conserver la priorité géographique des romans de la série principale et du japonais.
-- [ ] Reprendre les silhouettes, proportions, perspectives, matériaux et ambiances caractéristiques dans le décor 3D. Confronter la vue accessible au joueur aux références, puis parcourir les abords.
+- [ ] Reprendre les silhouettes, proportions, perspectives, matériaux et ambiances caractéristiques dans le décor 3D. Confronter la vue accessible au joueur aux références, puis parcourir les abords. Refaire chaque composition depuis une pose accessible. Le propriétaire demande une finition spectaculaire pour toutes les vues retenues des cent étages. À chaque présentation, juxtaposer la référence à gauche et le jeu à droite.
 - [ ] Signaler chaque lieu retenu par un **point d’intérêt sur la carte**, rattaché à son identifiant existant. Donner un nom, une indication pour retrouver la vue et sa provenance. Vérifier la lisibilité et l’accès depuis le chemin. La carte et la mini-carte doivent rester utilisables en promenade.
 
 <a id="finitions-visuelles-en-attente"></a>
@@ -116,6 +116,12 @@ Les dix priorités portent sur la **finition**. Préparer plus tôt les accès s
 ### Sous le palais de Fer Noir · priorité importante
 
 - [ ] **Lot différé par le propriétaire le 29 décembre 2026**, jusqu’à la salle blanche incluse. Reprendre [les vues du passage et de la salle](../plateau/passages.md#sous-le-palais-de-fer-noir) lors de la création de ce souterrain du 001. Préserver la distinction entre la cour, la galerie du palais et le donjon. Réserver l’accès, la remontée et le repère à cette future intervention. Pour l’instant, travailler la cour et les volumes en surface.
+
+### Piliers de soutènement · backlog mineur du 29 décembre 2026
+
+- [ ] Pour chaque étage repris, examiner les vues du pourtour et de l’intérieur. Le propriétaire envisage une succession de piliers en périphérie et quelques supports à l’intérieur. Vérifier la répartition sur les plans disponibles, puis adapter portée, diamètre, assise et rythme aux silhouettes réellement observées. Le nombre, les emplacements et l’uniformité entre étages restent à établir. Respecter les approches du bord et de la tour. Garder les huit bras du socle en attente.
+- Le pilier visible à gauche dans [l’épisode 1 à 05 min 59 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ01-0359000-prairie-cascade.jpg) relève de la reprise actuelle de la corniche du 001. L’image fournie montre une forme verticale lointaine. Son rôle de soutènement est une interprétation retenue par le propriétaire, sans entrée et sans second donjon.
+- Deux observations sur un autre étage aident à préparer le relevé. À Coral, les appuis émergent derrière les montagnes [au début de l’épisode 13](https://github.com/goldaj/aincrad-visual-references/blob/f84f57670d763228df532e37b13130865d284036/etages/022/anime/AJ13-0000000-coral-lac-monts-appuis.jpg) et derrière la clôture [à 10 min 00 s](https://github.com/goldaj/aincrad-visual-references/blob/f84f57670d763228df532e37b13130865d284036/etages/022/anime/AJ13-0600000-coral-place-appuis-lointains.jpg). Images fournies, examinées directement. La seconde vue est inclinée. Toutes deux concernent le 022. Elles ne fixent ni le nombre ni l’écartement des appuis du 001.
 
 ### Plateformes en hauteur · backlog mineur du 29 décembre 2026
 
