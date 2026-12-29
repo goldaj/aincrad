@@ -721,7 +721,7 @@ La formulation des deux fichiers fournis favorise la lecture d’un même ensemb
 **Trois supports** · [72ᵉ](../etages/072.md)
 
 La nouvelle en anglais situe un village central, la forêt au-delà, un secteur humide sur un parcours et une vue lointaine de la tour depuis le café d’Ozmalt. L’index japonais concorde. Le sommaire de l’éditeur identifie le récit.<br>
-[The Much-Talked-About Esteemed Sub-leader · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+[The Much-Talked-About Esteemed Sub-leader · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index SAOP · 72](https://w.atwiki.jp/saop/pages/939.html)
 
 L’éditeur du jeu place explicitement Citadeland sur une île isolée. SCRAP situe aussi une expérience au 72ᵉ, mais son lieu d’exposition ne donne pas une carte du plateau.<br>
 [Bandai · 1772](https://sao-game.jp/news/detail.php?id=1772) · [SCRAP](https://prtimes.com/main/html/rd/p/000000872.000013162.html)
@@ -2073,8 +2073,8 @@ Distinguer ville, ruines et tour. Les deux valeurs de 20 m ne concernent pas le 
 SAO 2 décrit la traversée du 55ᵉ depuis son village enneigé et un sommet avec cristaux. L’animé confirme le 55ᵉ et qualifie la montagne d’occidentale.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
-Cold Hand, Warm Heart en anglais place une longue montée vers de la neige et de la glace au bord du 58ᵉ. L’index japonais y rattache également la montagne.<br>
-[Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+Le témoin traduit MEAN4, relevé antérieurement, place une longue montée vers de la neige et de la glace au bord du 58ᵉ. Le lien KADOKAWA est le sommaire de l'édition japonaise et ne donne ni passage anglais ni numéro d'étage. L’index japonais de lecteur y rattache également la montagne. La notice numérique 2021 signale des ajouts et corrections mineurs par rapport au tirage d'août 2019 ; le passage littéraire japonais n'est pas encore contrôlé.<br>
+[Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Notice édition numérique 2021 (JP)](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
 
 **Incidence sur la carte**
 
@@ -2091,7 +2091,7 @@ Le manga japonais Re:Aincrad Cold Hand, Warm Heart, écran 6 publié le 27 déce
 **Erreur possible de l’index secondaire** · [50ᵉ](../etages/050.md) · [55ᵉ](../etages/055.md)
 
 Le sommaire des lecteurs de Remix note 55層 pour le chapitre 5 et cite アルゲード軒. Le sommaire commercial japonais confirme le titre de la nouvelle, sans numéro d’étage.<br>
-[MER · index par chapitre](https://w.atwiki.jp/saop/pages/929.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+[MER · index par chapitre](https://w.atwiki.jp/saop/pages/929.html)
 
 Algade Showdown en traduction anglaise désigne explicitement le bas d’Algade au 50ᵉ. Le tome 1 place Algade au 50ᵉ, l’animé confirme アルゲード à ce numéro. SAO 1 en japonais attribue le 55ᵉ à Granzam.<br>
 [Algade Showdown · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 1 · fascicule 32 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/032)
@@ -2919,7 +2919,7 @@ La similitude des formes ne donne ni autre nom de Pani ni chemin jusqu’au bast
 **Éléments de deux versions** · [58ᵉ](../etages/058.md)
 
 Le passage traduit de Cold Hand, Warm Heart mène à un sommet enneigé à une extrémité de l’étage, par une longue route.<br>
-[Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+[Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Notice édition numérique 2021 (JP)](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/)
 
 Dans le jeu, le bandeau décrit un lac en forme de cœur et la note du joueur signale un panneau à proximité.<br>
 [IF · 58ᵉ, lac en cœur](https://saoif.nayu.fun/news/4687) · [Notice IF anglaise reprise · 58](https://saoif.nayu.fun/news/4687) · [やかん · IF, 58ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12954311666.html)
@@ -3876,7 +3876,7 @@ L’animé montre un porche et des pans rocheux percés de fenêtres. La vue de 
 [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 Un inventaire japonais déclare que l’épisode 5 ne montre pas le village. Le cartouche et les pitons de 00:03 contredisent cette absence d’image. Le guide de YaoiFan4Eva ajoute une enceinte de pieux et une porte à l’ouest vers le labyrinthe.<br>
-[Wiki de spectateurs · plateaux](https://w.atwiki.jp/swordart-online/pages/28.html) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html) · [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+[Wiki de spectateurs · plateaux](https://w.atwiki.jp/swordart-online/pages/28.html) · [Guide de YaoiFan4Eva](https://www.deviantart.com/yaoifan4eva/art/Sword-Art-Online-Floor-Guide-650653897) · [Index SAOP · 56](https://w.atwiki.jp/saop/pages/370.html)
 
 **Incidence sur la carte**
 
@@ -4448,8 +4448,8 @@ Le cap de la prairie peut être commun. Il ne prouve pas l’emplacement absolu 
 
 **Déplacement entre témoins** · [55ᵉ](../etages/055.md) · [58ᵉ](../etages/058.md)
 
-Ex3 situe le village du nord et le massif de l’ouest au 58ᵉ. Au retour, le champ de neige porte à nouveau ce numéro. Une autre histoire, Cold Hand, Warm Heart, évoque une montagne enneigée du 58ᵉ dans sa traduction anglaise.<br>
-[Web · Ex3 · ココロの温度 · 01–02](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Ex3 · ココロの温度 · 03–04](https://reekilynn.github.io/ultdonline/sao-web/) · [Cold Hand, Warm Heart · EN](https://store.kadokawa.co.jp/shop/g/g301908000277/)
+Ex3 situe le village du nord et le massif de l’ouest au 58ᵉ. Au retour, le champ de neige porte à nouveau ce numéro. Une autre histoire, Cold Hand, Warm Heart, évoque une montagne enneigée du 58ᵉ dans le témoin traduit MEAN4 antérieurement relevé ; le sommaire officiel ci-dessous confirme seulement le titre et non cette localisation.<br>
+[Web · Ex3 · ココロの温度 · 01–02](https://reekilynn.github.io/ultdonline/sao-web/) · [Web · Ex3 · ココロの温度 · 03–04](https://reekilynn.github.io/ultdonline/sao-web/) · [Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Notice édition numérique 2021 (JP)](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/)
 
 Dans le tome 2 publié, le fascicule 79 place le village au 55ᵉ. Le récit traduit et le cartouche japonais de l’épisode 7 situent ici la montée vers l’ouest. ZN2C donne le nord pour le village. Le fascicule 80 précise la vue depuis la place.<br>
 [SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · village et neige](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
