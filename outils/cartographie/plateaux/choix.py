@@ -1,0 +1,355 @@
+"""Éditions 2D de l’atlas. Compiler les choix éditoriaux avant de dessiner."""
+import argparse
+import base64
+import csv
+import gzip
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+from pathlib import Path
+from functools import lru_cache
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parents[2]
+CARTES = RACINE / "docs" / "cartes"
+WEB = "https://github.com/goldaj/aincrad"
+REGISTRE = WEB + "/tree/main/docs/cartes/"
+ORIGINES = {"œuvre": "Œuvre officielle", "fans": "Proposition de fans", "projet": "Extrapolation"}
+CERCLES = "arbre tronc tour roche moulin fontaine dome puits tente vasque kiosque statue pilier".split()
+
+
+def lire(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def ecrire(path, texte):
+    path.write_text(texte.rstrip() + "\n", encoding="utf-8", newline="\n")
+
+
+def json_court(obj):
+    return json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def json_long(path, obj):
+    ecrire(path, json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=2))
+
+
+@lru_cache(None)
+def table(nom):
+    with (RACINE / "donnees" / (nom + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, strict=True))
+
+
+def sauver(path, lignes):
+    with path.open("w", encoding="utf-8", newline="") as f:
+        doc = csv.DictWriter(f, fieldnames=lignes[0], lineterminator="\n")
+        doc.writeheader()
+        doc.writerows(lignes)
+
+
+def editions():
+    return [int(p.parent.name[:3]) for p in sorted(CARTES.glob("???-v1/composition.txt"))]
+
+
+def dossier(n):
+    return CARTES / f"{n:03}-v1"
+
+
+def lectures(n, rep):
+    # Un rang L est propre à son édition. Une ligne nouvelle ne déplace aucune ancienne.
+    ordre = rep / "ordre-lectures.txt"
+    memoire = lire(ordre).splitlines() if ordre.exists() else []
+    groupes = {}
+    rangs = ["Description ou localisation", "Scène recoupée avec le roman", "Indice conditionnel"]
+    for ligne in sorted((r for r in table("priorite_jp") if r["usage"] in rangs),
+                        key=lambda r: rangs.index(r["usage"])):
+        if ligne["etage"] != f"{n:03}":
+            continue
+        cle = hashlib.sha256((ligne["repere"] + "|" + ligne["sources"]).encode()).hexdigest()[:20]
+        if cle in groupes:
+            raise ValueError(f"{n} · repère répété {ligne['repere']}")
+        groupes[cle] = ligne
+    absents = set(memoire) - groupes.keys()
+    if absents or len(set(memoire)) != len(memoire):
+        raise ValueError(f"{n} · consulter les renvois L avant de changer {absents}")
+    memoire.extend(k for k in groupes if k not in memoire)
+    ecrire(ordre, "\n".join(memoire))
+    return {f"L{i:03}": groupes[k] for i, k in enumerate(memoire, 1)}
+
+
+def appuis(n, rep):
+    cle = f"{n:03}"
+    ls = lectures(n, rep)
+    sauver(rep / "donnees/lectures.csv", [dict(id=k, **r) for k, r in ls.items()])
+    refs = {k: dict(type=r["niveau_de_verification"], support=("Indice conditionnel · " if r["usage"] == "Indice conditionnel" else "") + r["support"], texte=r["constat"],
+                    passage=r["repere"], sources=r["sources"]) for k, r in ls.items()}
+    if n == 58:
+        for r in refs.values():
+            r["support"] = "Attribution historique écartée · " + r["support"]
+    for c in table("cotes"):
+        if c["etage_ou_portee"] in (cle, "Château"):
+            refs[c["id"]] = dict(type=c["origine"], support=c["statut"],
+                                 texte=c["lieu"] + " · " + c["dimension"] + " · " + c["lecture"],
+                                 passage=c["passage"], sources=c["sources"])
+    for f in table("propositions_fans"):
+        if f["etage"] == cle and f["usage_propose"] in ("Raccord", "Détail", "Ambiance", "Implantation", "Libre"):
+            refs[f["id"]] = dict(type=f["auteur_ou_collectif"], support=f["support"],
+                                 texte=f["proposition"], passage=f["secteur"], sources=f["sources_fans"])
+    return refs
+
+
+def lecture_ids(cles):
+    if cles == "-":
+        return []
+    return [f"L{int(k):03}" if k.isdecimal() else k for k in cles.split(",")]
+
+
+def compiler(n):
+    rep = dossier(n)
+    out = rep / "donnees"
+    out.mkdir(exist_ok=True)
+    ref = appuis(n, rep)
+    officiel = next(x for x in table("etages") if int(x["etage"]) == n)
+    geo = next(x for x in table("superficies") if int(x["etage"]) == n)
+    rayon = round(float(geo["diametre_equivalent_m"]) / 20) * 10
+    ident = f"{n:03}"
+    a = dict(etage=n, edition=rep.name, registre=REGISTRE + rep.name + "/donnees",
+             rayon=rayon, aireSource=float(geo["minimum_km2"]), K=int(officiel["connaissance_pct"]),
+             E=int(officiel["confiance_pct"]), synthese=officiel["synthese"],
+             noms={x["lieu"]: x["japonais"] for x in table("lieux") if x["etage"] == ident and x["japonais"]},
+             sites=[], haltes=[], voies=[], parcours=[], paliers=[], rampes=[], massifs=[], zones=[], lacs=[], rivieres=[], formes=[])
+    points = {}
+    noms_lies = {}
+    vues = rep / "ambiances.txt"
+    a["vues"] = lire(vues).splitlines()[0].split() if vues.exists() else []
+    def xy(s):
+        if s in points:
+            return points[s]
+        u, v = map(float, s.split(","))
+        return [u, v]
+    for num, ligne in enumerate(lire(rep / "composition.txt").splitlines(), 1):
+        if not ligne.strip() or ligne.lstrip().startswith("#"):
+            continue
+        cmd, *notes = [t.strip() for t in ligne.split("|")]
+        op, *t = cmd.split()
+        try:
+            if op in ("titre", "accroche", "choix", "reserve"):
+                a[op], = notes
+            elif op == "v":
+                cle, = t
+                titre, description = notes
+                a["haltes"].append(dict(id=cle, titre=titre, texte=description))
+            elif op == "n":
+                nom, = notes
+                if nom in noms_lies:
+                    raise ValueError(f"{nom} · nom déjà lié")
+                noms_lies[nom], = t
+            elif op == "sol":
+                biome, niveau, force, bois, toits = t
+                a["sol"] = dict(biome=biome, niveau=float(niveau), force=float(force),
+                                bois=int(bois), toits=toits)
+            elif op == "p":
+                id_, x, y, dessin, r, rang, taux, sources = t
+                if id_ in points or not re.fullmatch(r"[a-z0-9-]+", id_):
+                    raise ValueError("Identifiant répété ou mal formé")
+                x, y, r = map(float, (x, y, r))
+                if math.hypot(x, y) > rayon or r <= 0:
+                    raise ValueError("Repère hors disque ou rayon invalide")
+                points[id_] = [x, y]
+                nom, parti = notes
+                pos, aspect = map(int, taux.split("/"))
+                if not 0 <= min(pos, aspect) <= max(pos, aspect) <= 100:
+                    raise ValueError("Confiance hors limites")
+                # Une lecture peut inspirer un motif sans en établir l'existence.
+                extrapole = sources.startswith("~")
+                ids = lecture_ids(sources.removeprefix("~"))
+                for k in ids:
+                    if k not in ref:
+                        raise ValueError("Renvoi à contrôler " + k)
+                certain = n != 58 and any(k.startswith("L") and not ref[k]["support"].startswith("Indice conditionnel") for k in ids)
+                if n != 58 and not any(k.startswith("L") for k in ids):
+                    certain = any(k.startswith("C") and ref[k]["support"] not in ("Variante", "À vérifier") for k in ids)
+                orig = "œuvre" if certain and not extrapole else ("fans" if any(k[0] == "F" for k in ids) else "projet")
+                a["sites"].append(dict(id=id_, titre=nom, x=x, y=y, dessin=dessin, rayon=r,
+                                       rang=int(rang), position=pos, aspect=aspect,
+                                       origine=orig, interpretation=parti,
+                                       lectures=[k for k in ids if k.startswith("L")],
+                                       cotes=[k for k in ids if k.startswith("C")],
+                                       fans=[k for k in ids if k.startswith("F")]))
+            elif op == "r":
+                mode, largeur, *noeuds = t
+                titre, = notes
+                def ancre(noeud):
+                    if "@" not in noeud:
+                        return xy(noeud)
+                    identifiant, position = noeud.split("@")
+                    if identifiant not in points:
+                        raise ValueError("Étape inconnue " + identifiant)
+                    return xy(position)
+                a["voies"].append(dict(mode=mode, largeur=float(largeur), titre=titre,
+                                       points=[ancre(p) for p in noeuds],
+                                       etapes=[p.split("@")[0] for p in noeuds if p.split("@")[0] in points]))
+            elif op == "t":
+                titre, = notes
+                a["parcours"].append(dict(mode="combiné", titre=titre, troncons=list(map(int, t))))
+            elif op == "e":
+                a["rivieres"].append([float(t[0]), [xy(p) for p in t[1:]]])
+            elif op == "h":
+                point, cible, plat, raccord = t
+                a["paliers"].append([*xy(point), float(cible), float(plat), float(raccord)])
+            elif op == "i":
+                troncon, portee, *z = t
+                v = a["voies"][int(troncon)-1]
+                if not 1 <= int(troncon) <= len(a["voies"]) or float(portee) < 20 or len(z) != len(v["points"]):
+                    raise ValueError(f"{n} · vérifier la rampe {troncon}")
+                a["rampes"].append(dict(troncon=int(troncon), portee=float(portee), z=list(map(float, z))))
+            elif op == "m":
+                mode, largeur, haut, *noeuds = t
+                a["massifs"].append([mode, float(largeur), float(haut), [xy(p) for p in noeuds]])
+            elif op in ("z", "l"):
+                mode, x, y, rx, ry, angle = t
+                a["zones" if op == "z" else "lacs"].append([mode, *map(float, (x, y, rx, ry, angle))])
+            elif op == "f":
+                mode, largeur, *points_ = t
+                a["formes"].append([mode, float(largeur), [xy(p) for p in points_]])
+            else:
+                raise ValueError(f"Instruction inconnue {op}")
+        except (ValueError, KeyError) as err:
+            raise ValueError(f"Étage {n} · ligne {num} · {ligne[:90]} · {err}") from err
+    a["graphies"] = {}
+    par_titre = {q["titre"]: q["id"] for q in a["sites"]}
+    for v in table("lieux"):
+        if v["etage"] != ident:
+            continue
+        nom = v["lieu"]
+        cle = noms_lies.pop(nom, par_titre.get(nom))
+        if cle not in points or cle in a["graphies"]:
+            raise ValueError(f"{ident} · rattacher la graphie de {nom} à un lieu")
+        a["graphies"][cle] = dict(nom=nom, japonais=v["japonais"], statut=v["appui_graphie"],
+                                    variantes=v["autres_formes"], sousTitre=v["sous_titres_en"],
+                                    limite=v["situation_et_limite"], sources=v["sources"], ecarts=v["ecarts"])
+    if noms_lies:
+        raise ValueError(f"{ident} · lieu absent du registre {noms_lies}")
+    if len(a["haltes"]) != 4 or len(set(a["vues"])) != 4 or len(a["vues"]) != 4 or \
+            {v["id"] for v in a["haltes"]} != set(a["vues"]):
+        raise ValueError(f"{n} · quatre haltes distinctes attendues pour la peinture")
+    for cle in a["vues"]:
+        if cle not in points:
+            raise ValueError(f"{n} · vue inconnue {cle}")
+    for cle in ("titre", "accroche", "choix", "reserve", "sol"):
+        if not a.get(cle):
+            raise ValueError(cle)
+    utilises = {k for p in a["sites"] for k in p["lectures"] + p["cotes"] + p["fans"]}
+    a["refs"] = {k: v for k, v in ref.items() if k in utilises}
+    codes = {s for r in a["refs"].values() for s in r["sources"].split()}
+    codes.update(s for v in a["graphies"].values() for s in v["sources"].split())
+    a["sources"] = {r["id"]: [r["famille"], r["consultation"], r["langue"], r["lien_ou_concordance"]]
+                    for r in table("sources") if r["id"] in codes}
+    if codes - a["sources"].keys():
+        raise ValueError(f"Codes de source absents · {codes - a['sources'].keys()}")
+    def texte(p, cle):
+        return " ".join(ref[k]["texte"] for k in p[cle])
+    sauver(out / "reperes.csv", [dict(id=p["id"], nom=p["titre"], motif=p["dessin"],
+            appui_principal=ORIGINES[p["origine"]], x_est_m=p["x"], y_sud_m=p["y"],
+            rayon_indicatif_m=p["rayon"], confiance_implantation_pct=p["position"],
+            confiance_detail_pct=p["aspect"], statut_coordonnees="interprétation",
+            oeuvres=texte(p, "lectures"), lecteurs=texte(p, "fans"), interpretation=p["interpretation"],
+            lectures=" ".join(p["lectures"]), cotes=" ".join(p["cotes"]), propositions=" ".join(p["fans"]))
+            for p in a["sites"]])
+    if n == 58:
+        a["horsSerie"] = "Étude de l’ancienne traduction MEAN4. Le japonais réédité et le manga situent la montée au 55ᵉ. Voir D107."
+    a["disques"] = CERCLES
+    def seuil(k):
+        x, y = points[k]
+        return dict(id=k, aplomb_m=[x, y], passage_dans_la_dalle_m=None)
+    raccords = dict(statut="Aplombs de conception. Les altitudes de deux plateaux ont des zéros distincts.",
+                    entree=dict(**seuil("seuil"), depuis_etage=n-1))
+    if n in (7, 8):
+        # Rotation de repère sans déplacer le puits, ni changer l'échelle.
+        raccords["entree"]["depuis_plan_precedent"] = [[0.6, 0.8], [-0.8, 0.6]]
+    if n < 100:
+        raccords["sortie"] = dict(**seuil("tour"), vers_etage=n+1)
+    if n in (57, 58, 59):
+        if n != 57:
+            raccords["entree"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
+        if n != 59:
+            raccords["sortie"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
+    json_long(rep / "atelier.json", dict(format="aincrad.plateau/1", edition=rep.name, etage=n,
+              disques=CERCLES, registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
+              mosaique=dict(colonnes=1, colonnes_details=1), raccords=raccords))
+    return a
+
+
+def dessiner(n, rapide=False):
+    a = compiler(n)
+    out = dossier(n) / "donnees"
+    subprocess.run(["node", str(ICI / "dessiner.cjs"), str(out), "texte" if rapide else "disque"],
+                   input=json_court(a).encode(), check=True)
+    # La grille commune du 001 renvoie par défaut à sa propre fabrication.
+    fichier = out / "hauteurs.js"
+    corps = lire(fichier).split("window.MNT=", 1)[1]
+    ecrire(fichier, "// Terrain interprété. Encodage dans outils/cartographie/grille.cjs.\nwindow.MNT=" + corps)
+    traces = json.loads(lire(out / "traces.json"))
+    a.update({k: traces[k] for k in ("villes", "voies", "ponts", "rues")})
+    for v in a["parcours"]:
+        it = []
+        noms = []
+        for i in v["troncons"]:
+            etape = a["voies"][i - 1]
+            if it and it[-1] != etape["trace"][0]:
+                raise ValueError(f"{n} · jonction du tronçon {i} à revoir")
+            it.extend(etape["trace"][1 if it else 0:])
+            for k in etape["etapes"]:
+                if not noms or noms[-1] != k:
+                    noms.append(k)
+        v.update(trace=it, etapes=noms)
+    a["voies"] = a.pop("parcours") + a["voies"]
+    with (out / "implantations.csv").open(encoding="utf-8") as f:
+        a["objets"] = [[r[0], *map(float, r[1:6])] for r in list(csv.reader(f))[1:]]
+    charge = base64.b64encode(gzip.compress(json_court(a).encode(), mtime=0)).decode()
+    ecrire(out / "atlas.js", f'window.EDITION="{charge}";')
+    ambiances = base64.b64encode((dossier(n) / "ambiances.webp").read_bytes()).decode()
+    ecrire(out / "ambiances.js", f'window.AMBIANCES="data:image/webp;base64,{ambiances}";')
+    return a
+
+
+def sommaire():
+    pinceaux = lire(ICI.parent / "pinceaux.cjs").replace("module.exports = function", "const Pinceaux = function")
+    ecrire(CARTES / "lecteur/pinceaux.js", pinceaux)
+    ciel = base64.b64encode((CARTES / "002-v1/vues/ciel.webp").read_bytes()).decode()
+    entrees = []
+    for n in editions():
+        out = dossier(n) / "donnees"
+        if not (out / "atlas.js").exists():
+            continue
+        obj = ouvrir(n)
+        entrees.append(dict(n=n, horsSerie=bool(obj.get("horsSerie")), titre=obj["titre"], nom=obj["edition"], rayon=obj["rayon"],
+                             noms=[[p["id"], p["titre"]] for p in obj["sites"]],
+                             alias={cle: " ".join(dict.fromkeys(t[k] for k in ("nom", "japonais", "variantes", "sousTitre") if t[k]))
+                                    for cle, t in obj["graphies"].items()},
+                             cotes={k: v["texte"] for k, v in obj["refs"].items() if k.startswith("C")}))
+    ecrire(CARTES / "plateaux.js", "window.PLATEAUX=" + json_court(entrees) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
+
+
+def ouvrir(n):
+    data = lire(dossier(n) / "donnees/atlas.js").split('"')[1]
+    return json.loads(gzip.decompress(base64.b64decode(data)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("etages", type=int, nargs="*")
+    parser.add_argument("--texte", action="store_true", help="Conserver le terrain et le semis")
+    parser.add_argument("--lire", action="store_true", help="Vérifier le catalogue avant le dessin")
+    args = parser.parse_args()
+    for etage in args.etages or editions():
+        print(f"Plateau {etage:03}", flush=True)
+        if args.lire:
+            compiler(etage)
+        else:
+            dessiner(etage, args.texte)
+    if not args.lire:
+        sommaire()

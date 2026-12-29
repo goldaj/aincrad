@@ -1,0 +1,143 @@
+"use strict";
+/* Comparer les trois lectures des hauteurs, puis fournir au lecteur indépendant
+   des relevés produits avec les fonctions qui tournent dans le navigateur. */
+const path=require("node:path"),fs=require("node:fs"),z=require("node:zlib");
+const assert=require("node:assert/strict");
+const Geo=require("../../../docs/cartes/lecteur/geometrie.js");
+const rep=path.resolve(__dirname,"../../../docs/cartes");
+const brut=p=>fs.readFileSync(p);
+const texte=p=>brut(p).toString("utf8");
+const charge=(p,nom)=>{
+  const src=texte(p).split("window."+nom+"=")[1].trim();
+  return JSON.parse(src.slice(0,-1));
+};
+function lire(n){
+  const k=String(n).padStart(3,"0"),dossier=path.join(rep,k+"-v1","donnees");
+  const fichier=f=>path.join(dossier,f);
+  const a=JSON.parse(z.gunzipSync(Buffer.from(charge(fichier("atlas.js"),"EDITION"),"base64")));
+  const grille=charge(fichier("hauteurs.js"),"MNT");
+  const raw=Geo.decoder(grille),h=Geo.relief(grille,raw);
+  const b=z.gunzipSync(brut(fichier("hauteurs.r16.gz")));
+  assert.equal(Buffer.compare(b,Buffer.from(raw.buffer)),0,"Relief R16 différent de la lecture compacte");
+  const t=brut(fichier("hauteurs.png"));
+  assert.equal(t.readUInt32BE(16),grille.n);assert.equal(t.readUInt32BE(20),grille.n);
+  assert.equal(t.readUInt16BE(24),4096,"PNG gris 16 bits");
+  let parts=[];
+  for(let i=8;i<t.length;){
+    const l=t.readUInt32BE(i);
+    const v=t.subarray(i+4,i+8+l);
+    assert.equal(z.crc32(v),t.readUInt32BE(i+l+8));
+    if(t.toString("ascii",i+4,i+8)==="IDAT")parts.push(t.subarray(i+8,i+8+l));
+    i+=l+12;
+  }
+  const pixels=z.inflateSync(Buffer.concat(parts)),N=grille.n;
+  assert.equal(pixels.length,N*(N*2+1));
+  assert.equal(grille.rayon,a.rayon);assert.equal(N,1+a.rayon/5);assert.equal(grille.zero,6400);
+  let min=65535,max=0,sols=0;
+  for(let j=0;j<N;j++){
+    assert.equal(pixels[j*(2*N+1)],0,"Filtre du PNG");
+    for(let i=0;i<N;i++){
+      const l=i+j*N,u=raw[l],dedans=(i*10-a.rayon)**2+(j*10-a.rayon)**2<=a.rayon*a.rayon;
+      if(u!==pixels.readUInt16BE(2*l+1+j)||dedans!==!!u)throw Error(k+" sol différent "+i+","+j);
+      if(u){sols++;min=Math.min(min,u);max=Math.max(max,u);}
+    }
+  }
+  assert.equal((min-6400)/100,grille.minimum);assert.equal((max-6400)/100,grille.maximum);
+  assert.equal(z.gunzipSync(Buffer.from(charge(fichier("semis.js"),"SEMIS"),"base64")).length,raw.length);
+  const source=brut(path.join(dossier,"../ambiances.webp"));
+  const vues=Buffer.from(charge(fichier("ambiances.js"),"AMBIANCES").split(",")[1],"base64");
+  assert.equal(Buffer.compare(source,vues),0,"Feuille de peintures hors ligne");
+  assert.deepEqual(a.haltes.map(v=>v.id).sort(),[...a.vues].sort(),"Étapes du voyage illustré");
+  const image=Buffer.from(charge(fichier("paysage.js"),"PAYSAGE").split(",")[1],"base64");
+  assert.equal(image.toString("ascii",8,12),"WEBP");assert.equal(image.readUInt32LE(4)+8,image.length);
+  return {a,h,sols,grille};
+}
+function relations({a,h,grille,sols}){
+  assert.deepEqual(require("./axes.cjs").conflits(a,.5),[],"Une voie de surface traverse une emprise bâtie");
+  const p=id=>a.sites.find(v=>v.id===id);
+  const dist=(i,j)=>Math.hypot(p(i).x-p(j).x,p(i).y-p(j).y);
+  function pointDeVue(depart,arrivee){
+    const dp=p(depart),ar=p(arrivee),z=h(dp.x,dp.y)+1.6;
+    assert.equal(dp.y,ar.y);
+    // Ligne de vue topographique vers le haut du fût, sans végétation ni constructions.
+    const delta=ar.x-dp.x;
+    for(let i=10;i<Math.abs(delta)-ar.rayon;i+=10){
+      const f=i/Math.abs(delta),x=dp.x+delta*f;
+      assert.ok(h(x,dp.y)<z+(95-z)*f,"Ligne de crête sur la visée depuis "+depart);
+    }
+  }
+  for(const v of a.voies.filter(v=>["canal","barque","nage"].includes(v.mode))){
+    // À un mètre au plus, chercher une remontée du terrain loin de chaque quai.
+    const ds=v.trace.slice(1).map(([x,y],i)=>Math.hypot(x-v.trace[i][0],y-v.trace[i][1]));
+    const longueur=ds.reduce((s,d)=>s+d,0);
+    let s=0;
+    for(const [i,t] of ds.entries()){
+      const [x,y]=v.trace[i],[u,w]=v.trace[i+1],b=Math.ceil(t);
+      for(let j=0;j<b;j++){
+        const f=(j+.5)/b,abscisse=s+t*f;
+        const z=h(x+f*(u-x),y+f*(w-y));
+        if(z==null||z>2.5&&Math.min(abscisse,longueur-abscisse)>12)
+          throw Error(v.titre+" · hauteur à contrôler à "+Math.round(abscisse)+" m");
+      }
+      s+=t;
+    }
+  }
+  switch(a.etage){
+    case 3:
+      assert.deepEqual(["tronc-n","tronc-se","tronc-so"].map(k=>p(k).rayon),[15,15,15]);
+      assert.equal(p("camp-sud").rayon,25);
+      assert.equal(a.objets.filter(([k,x,y])=>k==="tente"&&Math.hypot(x-p("camp-sud").x,y-p("camp-sud").y)<25).length,19);
+      break;
+    case 46:assert.equal(dist("coude","sortie"),30);break;
+    case 47:
+      assert.equal(dist("floria","portail"),0);
+      assert.ok(p("foret").y<p("floria").y&&p("floria").y<p("souvenirs").y);break;
+    case 48:
+      assert.equal(p("roue").x,p("atelier").x);
+      assert.ok(p("roue").y>p("atelier").y);
+      assert.deepEqual(a.sites.filter(q=>q.dessin==="roue"&&q.y<0).map(q=>q.id),["roues","aval"]);break;
+    case 50:{
+      const axes=new Set();
+      for(const v of a.voies.filter(v=>v.mode==="rue"))v.trace.forEach(([x,y],i)=>{
+        if(x||y)return;
+        for(const t of [v.trace[i-1],v.trace[i+1]])if(t)axes.add([Math.sign(t[0]),Math.sign(t[1])].join());
+      });
+      assert.deepEqual([...axes].sort(),["-1,0","0,-1","0,1","1,0"]);break;
+    }
+    case 55:{
+      const t=a.voies.find(v=>v.mode!=="combiné"&&v.etapes.includes("lacets")).trace;
+      const marche=t.slice(1).reduce((s,[x,y],i)=>s+Math.hypot(x-t[i][0],y-t[i][1]),0);
+      let penteForte=0;
+      for(let i=1;i<t.length;i++){
+        const [x,y]=t[i-1],[u,v]=t[i],d=Math.hypot(u-x,v-y);
+        if(Math.abs(h(u,v)-h(x,y))>.22*d)penteForte+=d;
+      }
+      assert.ok(penteForte<80,"Contrôler le raccord des lacets de la montagne à la pente");
+      assert.ok(Math.abs(marche-5000)<2);assert.ok(p("tour").x<p("porte").x);
+      assert.ok(h(p("montagne").x,p("montagne").y)>=93);assert.ok(p("puits").rayon>=5);
+      pointDeVue("porte","tour");break;
+    }
+    case 57:assert.ok(dist("place","fontaine")>150);break;
+    case 58:assert.ok(a.horsSerie&&a.sites.every(q=>q.origine!=="œuvre"));break;
+    case 61:{
+      let eau=0;
+      for(let y=-grille.rayon;y<=grille.rayon;y+=10)
+        for(let x=-grille.rayon;x<=grille.rayon;x+=10)if(h(x,y)===1)eau++;
+      assert.ok(eau/sols>.8);break;
+    }
+    case 72:assert.ok(p("tour").x>p("terrasse").x);pointDeVue("terrasse","tour");break;
+    case 74:assert.equal(h(310,-120)-h(310,-110),3);break;
+    case 75:assert.ok(dist("colisee","dome")>1000&&dist("dome","tour")<p("tour").rayon);break;
+    case 100:assert.ok(!p("tour")&&!p("sortie"));break;
+  }
+}
+if(require.main===module){
+  const res=lire(+process.argv[2]),{a,h}=res;
+  relations(res);
+  const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
+  process.stdout.write(JSON.stringify({
+    sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
+    zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
+  }));
+}
+module.exports={lire,relations};
