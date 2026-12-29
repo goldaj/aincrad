@@ -9,7 +9,7 @@ Je retiens l’implantation de piémont proposée par Catsy pour les abords de T
 
 Maintenir deux étages de baies quadrillées sur une chaussée en courbe et l’arbre planté juste dehors. Garder la lumière froide du quai séparée des reflets ambrés du bassin. La maison dont la clé passe par l’auberge reste sans emplacement. Vérifier les deux bouches de la mine, le dégagement de la porte et la visibilité du ruisseau depuis le sentier.
 
-**Limite documentaire.** Vérifier la continuité entre le bassin, le canal et le bar de l’auberge. Ne pas orienter la ville d’après un seul angle de vue.
+**Limite documentaire.** Vérifier la continuité entre le bassin, le canal et le bar de l’auberge. [Aperçu Re:Aincrad 3, chapitre 15](https://viewer-trial.bookwalker.jp/03/21/viewer.html?cid=b76292de-6c4c-4aa4-a01f-cf169f448211&cty=1) p. 5–11 : cheminement de dalles, maçonnerie et grille verticale dans la galerie. P. 12–13 : chambre à poutres, fenêtre à carreaux et lit sculpté ; ni adresse ni raccord entre ces lieux démontré. Taft reste une attribution indirecte (D42, L009). Ne pas orienter la ville d’après un seul angle de vue.
 
 **Dossiers à comparer** · [D39](../../../divergences.md#d39) · [D42](../../../divergences.md#d42) · [D143](../../../divergences.md#d143) · [D152](../../../divergences.md#d152) · [D198](../../../divergences.md#d198) · [D205](../../../divergences.md#d205) · [D297](../../../divergences.md#d297)
 

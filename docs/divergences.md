@@ -960,6 +960,8 @@ Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’
 Dans l’épisode 3, 07:55–09:44, un franchissement en maçonnerie, une galerie d’eau bordée d’un passage bas et des parois en losanges apparaissent. La sortie en demi-cercle n’est pas donnée par ces cadrages.<br>
 [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03)
 
+L'aperçu officiel [Re:Aincrad 3, chapitre 15](https://viewer-trial.bookwalker.jp/03/21/viewer.html?cid=b76292de-6c4c-4aa4-a01f-cf169f448211&cty=1), p. 5–11, montre le passage dallé au bord du canal couvert, sa paroi en losanges et une grille au fond d'un cadrage. La grille ne démontre ni une fermeture complète du conduit ni un raccord au bassin ; le manga ne donne pas de cartouche de ville.
+
 **Incidence sur la carte**
 
 Retenir la possibilité de deux vues du même système. Ne pas transformer le bassin devant Taft, la galerie et la rue en un seul plan assuré.
