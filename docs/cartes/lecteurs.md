@@ -337,6 +337,8 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 **Usage proposé** — Comparer une variante d'ambiances arides ponctuées d'espaces protégés par le relief ; ne retenir ni les noms ni le placement des sites comme canon.<br>
 **Limite** — Le [plan du serveur](https://saominecraft.com/map) est annoncé indisponible (FMCSTUDIOMAP). Le projet distinct de Minecraft officiel peut partager des matériaux/cartes avec d'autres créations, indépendance de FMCDELAY2 non établie. La version effective n'a pas été parcourue ; pas de licence de réutilisation établie, aucun fichier copié. Aucun raccord ou modification du modèle 002-v1.
 
+**Pistes de vérification (29 décembre)** — Le [résultat indexé pour les quêtes principales](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main) distingue la falaise, la prairie au sud d’une montagne, Kaelor, le bassin entouré de stèles et le défilé vers une entrée sous une tête de bovidé. Le [résultat indexé pour le bestiaire](https://saominecraft.wiki.gg/wiki/Bestiary) associe des créatures à des zones arides, au nid Ember, à une oasis et aux donjons. Les deux pages sont restées inaccessibles à l’ouverture ; texte complet, carte, images et distances non vérifiés. Ces indices appartiennent au même serveur que l’annonce FMCSTUDIO23, ne constituent pas une nouvelle proposition indépendante et n’autorisent pas à tracer les liaisons. Ne pas confondre l’ordre d’une quête, le transfert via menu et un trajet continu.
+
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md).
 
 [Retour aux étages](#accès-par-étage)
