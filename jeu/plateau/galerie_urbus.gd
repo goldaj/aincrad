@@ -89,7 +89,8 @@ func entrer(p:Node) -> void:
 	nuit.fog_density=.009
 	p.joueur.camera.environment=nuit
 	p.joueur.mobile.environment=nuit
-	_lampe(Vector3(-48.,5.42,-91.8),"ffe0a6",7.,3.4)
+	_lampe(Vector3(-48.,5.42,-91.8),"ffe0a6",7.,2.74)
+	_lampe(Vector3(-54.797,4.911,-92.31),"97c7e5",5.66,2.93)
 	marque=_lampe(Vector3(-50.,3.87,-94.16),"87dcff",2.,.84)
 	_lampe(Vector3(-50.,2.501,-98.6),"e9ac65",5.5,1.58)
 	var axe:Array=p.plan.galerie.axe
@@ -99,7 +100,7 @@ func entrer(p:Node) -> void:
 		var u:=Vector3(a[0],.814,a[2])
 		var v:=Vector3(b[0],.814,b[2])
 		_lampe(u,"88b9d1",4.1,.781)
-		_lampe((u+v)*.5,"ffd093",6.53,1.94)
+		_lampe((u+v)*.5,"ffbf75" if k%2 else "efdaa7",6.53,1.51+.486*cos(k*.925))
 	for k in range(7):
 		_lampe(Vector3(-50.,.85+6.53*k,-139.),"91c6dc" if k else "ffcb81",5.2,2.1)
 	_lampe(Vector3(-50.,40.97,-139.),"ffffe6",5.,4.8)

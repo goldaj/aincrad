@@ -10,6 +10,12 @@ Le trajet complet de la rue du nord au disque, le retour par l’échelle et la 
 
 L’album comprend 18 vues pour 55 contrôles. Un défaut d’automatisation accédait à l’ancien bouton des passages après l’ouverture directe du plan par **M**. Le contrôle utilise maintenant le même plan que le visiteur. Une dernière reprise du [plan de la nef](passages/urbus_plan_nef.png) a déplacé l’annotation de la fenêtre qui sortait du cadre. La série dédiée à la nef passe 16 contrôles pour cinq images.
 
+### Export Windows des passages du 002
+
+Au commit `1b096b9`, contrôles sur le même binaire. Galerie 36/36, nef en rendu léger 16/16, toits 22/22, rues d’Urbus 27/27, abords 169/169, ascension 162/162, raccords 45/45, stéréo simulée 37/37. Les 14 fichiers de l’archive locale ont été vérifiés. Taille 799 892 936 octets, SHA-256 `3ef26553d2c8977e8c727208366153bf60faae7143135cb7f5f086a9d2cb9ecb`.
+
+Le lot de finition suivant ajoute le dressoir et les pièces de bois, les deux regards décalés à la fenêtre et un essai d’éclairage à la lanterne dans la salle souterraine. Le trajet passe 37 contrôles et les 22 vues passent 60 contrôles dans le projet. L’appui reste continu en passant devant les jarres, dans la descente et au retour. Le plan de la nef place le nom de la fenêtre au-dessus du tracé. Les 15 contrôles de chargement passent. Les trois temps de réouverture du projet vont de 2,94 à 5,28 s sur le poste partagé, dont 0,46 à 2,35 s pour les mêmes contacts à l’ouest. Cette variabilité et la différence entre le projet et l’export ne permettent pas de mesurer ici le seul coût des petits ouvrages. Reprendre les contacts de la vallée avant de charger le village de Marome.
+
 ## Coût des pâtures après le pont
 
 Sur le binaire du 29 décembre, trois passages par version en alternant l’ordre sur la GTX 1070. Même contenu, mêmes directions, profil Équilibré à 100 %, 144 images par station. Pour répéter le trajet, ajouter `--savane --pont` à `--abords --cadence --mesure=2`. Le lot précédent est `d7acf8e`. Le suivant regroupe les pailles par carrés de 96 m après le choix de détail dans chaque maille de 32 m. Le [tutoriel Godot sur les MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) signale le compromis entre le regroupement et l’élimination des éléments hors champ. Les tiges proches gardent leur découpage. Les médianes de chaque mesure portent sur les trois passages.

@@ -167,7 +167,7 @@ func _interieur() -> void:
 		var sens:float=[1.,-1.,-1.,1.][j] if galerie else (-1. if j else 1.)
 		var t:=q+Vector2(sens*(58. if galerie else 65.),(-31. if j==1 else 18.) if galerie else (0. if j else 36.))
 		if not galerie and j==1:
-			t=q+Vector2(-55.,-84.)
+			t=q+Vector2(-55.,-118.)
 			sens=1.
 		draw_line(q,t,Color("d9b677"),1.25,true)
 		draw_circle(q,4.8,MENTHE if accent==debut+j else OR,true,-1.,true)

@@ -753,7 +753,18 @@ func _maison(vues:bool) -> void:
 	await _attendre(48)
 	_ok(g.active() and joueur.is_on_floor() and not passages.salle.visible,"maison")
 	if not g.active(): return
-	if vues: await _regard_local("piece_nord",Vector3(-50.,3.,-94.2),-.187)
+	if vues:
+		await _regard_local("piece_nord",Vector3(-50.,3.,-94.2),-.187)
+		await _regard_local("volet_nord",Vector3(-55.,3.,-92.3),-.017)
+	if not await _suivre(base+Vector3(-52.5,3.,-92.5)):
+		_ok(false,"dressoir")
+		return
+	if vues: await _regard_local("dressoir",Vector3(-54.,3.,-94.2),-.26)
+	controle._touche(KEY_L)
+	await _attendre(4)
+	_ok(passages.lanterne.visible and passages.lanterne.is_visible_in_tree(),"lumiere_interieure")
+	controle._touche(KEY_L)
+	await _attendre(4)
 	if not await _suivre(base+Vector3(-50.,3.,-92.)):
 		_ok(false,"maison_axe")
 		return
@@ -859,6 +870,15 @@ func _nef(vues:bool) -> void:
 	await _plan_local("nef",24,vues)
 	if vues:
 		await _regard_local("nef_fenetre",Vector3.ZERO,-.194)
+		for cote in [-1,1]:
+			if not await _suivre(base+Vector3(34.,11.,cote*.92)):
+				_ok(false,"fenetre_"+str(cote))
+				return
+			await _regard_local("nef_cote_"+str(cote),Vector3.ZERO,-.194)
+		if not await _suivre(base+Vector3(34.,11.,0.)):
+			_ok(false,"fenetre_centre")
+			return
+		_regard(Vector3.LEFT,-.194)
 		controle._touche(KEY_F6)
 		await _attendre(12)
 		await controle._photo("abords_nef_fenetre_soir")

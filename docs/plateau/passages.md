@@ -215,6 +215,8 @@ Depuis l’arche, regardez vers l’est. La rosace au-dessus du portail situe le
 |---|---|
 | [![Montants de grès et heurtoir sous le losange](passages/urbus_approche_maison.png)](passages/urbus_approche_maison.png) | [![Le premier nez de marche apparaît derrière la pierre](passages/urbus_cache_ouverte.png)](passages/urbus_cache_ouverte.png) |
 
+**Dans la maison.** Une [croisée condamnée](passages/urbus_piece_nord.png) laisse pénétrer un peu de lumière entre les lames. Sur le [dressoir](passages/urbus_dressoir.png), la vaisselle ébréchée et les deux jarres suggèrent un abandon ancien, sans l’attribuer au texte. Les poteries sont tournées à partir d’un profil du pied au col et au creux intérieur, selon le [tutoriel Blender sur les surfaces de révolution](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/spin.html). Des chevrons usés et des ferrures accompagnent la pierre mobile. Comptez les clous de cuivre sur les renforts de bois dans la galerie, de un à six en approchant du puits.
+
 **La galerie.** Comptez vingt marches jusqu’au premier coude. Suivez les traverses éclairées sur 66 m, puis pressez **E** au pied du puits pour gravir l’échelle. Une deuxième pression inverse le sens. Sur la crête, vous faites face au premier pont. La trappe sous vos pieds ramène dans le puits avec **E**. La halte garde la position, le regard et l’état du panneau à l’intérieur. En marche, la mini-carte passe au dessin de la galerie. **M → 002 · Urbus → Passages** ouvre le [plan du nord](passages/urbus_plan_galerie.png), repères 20 à 23.
 
 | [Au bas des marches, vers l’ouest](passages/urbus_galerie_nord.png) | [Depuis le fond du puits](passages/urbus_puits.png) |
@@ -242,6 +244,8 @@ Le [récit de l’Interlude](../../etages/002.md) place à l’est de la place u
 | [Place depuis la chambre](passages/urbus_nef_fenetre.png) | [Même fenêtre au couchant](passages/urbus_nef_fenetre_soir.png) |
 |---|---|
 | [![Profil de l’arche et ombre sur le dallage](passages/urbus_nef_fenetre.png)](passages/urbus_nef_fenetre.png) | [![Lumières de la place et soleil au-dessus du rempart](passages/urbus_nef_fenetre_soir.png)](passages/urbus_nef_fenetre_soir.png) |
+
+**Vérification en mouvement.** À 92 cm du centre de la fenêtre, [d’un côté](passages/urbus_nef_cote_-1.png) puis [de l’autre](passages/urbus_nef_cote_1.png), le tableau de pierre entre dans le champ et le portail reste visible de profil. Ces deux prises de vue proviennent du projet. Aucune planche consultée ne fixe un angle plus précis.
 
 La rosace occupe désormais le fronton au-dessus de la baie. L’encadrement bleu et or, les arcs et les joints des claveaux s’appuient sur le [tutoriel de construction d’arcs dans Blender](https://cgian.com/blender-arch/). Le verre arrête la capsule. Le [contrôle des visées](essais.md#la-maison-du-nord-et-la-nef) vérifie séparément le dégagement devant et derrière lui. La promenade conserve les signets locaux et le retour à la Cité.
 
