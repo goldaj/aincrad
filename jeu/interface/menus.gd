@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -685,9 +685,10 @@ func _tracer_passage() -> void:
 	ouvrir("plan")
 
 func _zoom_urbus(quartier:bool) -> void:
-	if quartier: carte.quartier()
+	var bourg:bool=carte.accent in PARCOURS_002["Marome"]
+	if quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else "Vue de la ville"
+	vue_urbus.text="Vue vallée" if quartier else ("Marome" if bourg else "Vue de la ville")
 
 func _groupe_002(i:int) -> void:
 	for j in secteurs_002.size():
@@ -712,7 +713,7 @@ func _voir_etape(i:int,t:Array) -> void:
 	if souterrain=="Urbus":
 		_groupe_002(i)
 		var interieur:bool=i in PARCOURS_002["Passages"]
-		_zoom_urbus((i>=2 and i<9) or interieur)
+		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34))
 		if interieur and carte.plan.has("plans_urbus"):
 			carte.ouvrir_plan("galerie" if i<23 else "nef")
 			vue_urbus.text="Vue de la ville"
@@ -771,8 +772,10 @@ func _plan_passage() -> void:
 	lieux_002.clear()
 	if souterrain=="Urbus":
 		for nom:String in PARCOURS_002:
-			var r:=Rect2(644+100*secteurs_002.size(),137,96,33)
+			var r:=Rect2(644+80*secteurs_002.size(),137,77,33)
 			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
+			bouton.add_theme_font_size_override("font_size",13)
+			bouton.size=r.size
 			secteurs_002.append(bouton)
 	else:
 		_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
@@ -807,7 +810,7 @@ func _plan_passage() -> void:
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
-		if groupes: cadre=Rect2(644+(j%2)*202,516+floori(j*.5)*32,193,29)
+		if groupes: cadre=Rect2(644+(j%2)*202,512+floori(j*.5)*25,193,23)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
 		if double_colonne:
 			b.add_theme_font_size_override("font_size",15)
@@ -832,6 +835,7 @@ func _plan_passage() -> void:
 		legende.text="À +40 m, les sept ponts relient le bord de la ville à la dalle centrale au-dessus de l’arche. Les lieux de la liste sont en contrebas."
 	else:
 		_voir_etape(depart,d.stations[depart])
-		if dedans and souterrain=="Urbus" and carte.ici.length()>166.: _zoom_urbus(false)
+		if dedans and souterrain=="Urbus" and carte.ici.length()>166.:
+			_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109.)
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
 	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

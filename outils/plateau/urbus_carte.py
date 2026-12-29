@@ -107,7 +107,7 @@ def fond(plan):
     x, z = pixel(0, 0)
     for r, col in ((152, "#805b43"), (149, "#d1a26f"), (143, "#395b60")):
         dessin.ellipse((x - r, z - r, x + r, z + r), fill=col)
-    for u, v, w, d, angle in plan["batiments"]:
+    for u, v, w, d, angle in plan["batiments"] + plan["marome"]["batiments"]:
         dessin.polygon(
             [
                 pixel(
@@ -133,13 +133,17 @@ def distance_pistes(q):
     À une jonction, l'écart signé d'une seule piste décrirait une couture
     entre deux chemins. Ici chaque segment contribue à l'écart minimum.
     """
-    x0, z0, x1, z1 = 128, -96, 1232, 1088
+    x0, z0, x1, z1 = 128, -96, 2624, 2504
     xs = np.arange(x0, x1, 0.5) + 0.25
     zs = np.arange(z0, z1, 0.5) + 0.25
     resultat = np.full((len(zs), len(xs)), 12., dtype=np.float32)
-    for cle in ("prairie", "marome", "falun", "dorsale"):
-        voie = q.sillons[cle] if cle != "prairie" else q.routes[cle]
-        largeur = q.largeurs.get(cle, 4.76)
+    voies = [(q.routes["prairie"], 4.76)]
+    for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar"):
+        voies.append((q.sillons[cle], q.largeurs[cle]))
+    for rue in q.ruelles:
+        voies.append(([[x, z, 4.] for x,z in rue], 2.1))
+    voies.append(([[2167, 2109, 4.], [2174, 2109.28, 4.]], 2.8))
+    for voie, largeur in voies:
         for (u, v, _), (a, b, _) in zip(voie, voie[1:]):
             i = slice(*xs.searchsorted([min(u, a) - 13, max(u, a) + 13]))
             j = slice(*zs.searchsorted([min(v, b) - 13, max(v, b) + 13]))

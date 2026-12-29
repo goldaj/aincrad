@@ -139,6 +139,9 @@ void fragment() {
 		float sentier=max(smoothstep(151.,194.,-rue.x),
 				smoothstep(161.,237.,rue.y)*(1.-smoothstep(153.,205.,abs(rue.x))));
 		sentier=max(sentier,smoothstep(251.,352.,rue.y)*smoothstep(80.,161.,rue.x));
+		vec2 village=rue-vec2(2121.,2121.);
+		float place=length(village*vec2(.846,1.));
+		ecart=min(ecart,max(0.,place-7.5));
 		float piste=ecart+.791*(ep-.5)+.452*(grain-.5);
 		piste+=sentier*((.63*lande+.37*ep-.5)*1.59+(grain-.5)*.49);
 		float trace=abs(ecart-.983+.239*(ep-.5));
@@ -146,7 +149,8 @@ void fragment() {
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
-		if (rue.y>300. && rue.x> -244.) fin=max(fin,rue.x-(rue.y<475.?fin_falun:bouts.y));
+		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
+		if (rue.y>2180. && rue.x>1720. && rue.x<2120.) fin=max(fin,rue.y-bouts.y);
 		if(sud_ouest) fin=max(fin,rue.y-bouts.z);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la

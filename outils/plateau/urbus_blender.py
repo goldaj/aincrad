@@ -41,7 +41,7 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
@@ -55,6 +55,7 @@ import urbus_nef as nef
 import urbus_patine as patine
 import urbus_levant as levant
 import urbus_boucles as boucles
+import marome_blender as marome
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -133,11 +134,11 @@ class Urbus:
         # Les trois banques se partagent les mêmes lignes à leur jonction.
         # Chaque cellule appartient à une seule pièce, sans bande superposée.
         for nom, colonnes in (
-            ("Prairie", EST[EST >= COUTURE]),
+            ("Prairie", EST[(EST >= COUTURE) & (EST <= LEVANT)]),
             ("Ouest", EST[EST <= COUTURE]),
         ):
             self._nappe(nom, colonnes, 0, int(SUD.searchsorted(LISIERE)))
-        self._nappe("Sud", EST, int(SUD.searchsorted(LISIERE)), len(SUD) - 1)
+        self._nappe("Sud", EST[EST <= LEVANT], int(SUD.searchsorted(LISIERE)), len(SUD) - 1)
         self._limites()
 
     def _nappe(self, nom, colonnes, nord, sud):
@@ -1050,6 +1051,20 @@ class Urbus:
             "quartiers": [o.finir(mat) for o in self.modeles.values()],
         }
         livrer("Urbus", "urbus", lots, (-1000, 3950, 8), 162.0, ("Contacts", "Formes"))
+        # Deuxième scène éditable, avec le même repère. Libérer les
+        # tableaux Python des lots déjà exportés avant la bande suivante.
+        self.lots.clear()
+        mat = preparer()
+        self._nappe("Levant", EST[EST >= LEVANT], 0, len(SUD) - 1)
+        self.appuis = self.lot("AppuisMarome", "Contacts")
+        marome.installer(self)
+        absents = set(self.plan["motifs"]) - set(self.modeles)
+        assert not absents, absents
+        lots = {
+            "levant": [finir(o) for k, o in self.lots.items() if o.faces and k.startswith("Relief_")],
+            "marome": [finir(o) for k, o in self.lots.items() if o.faces and not k.startswith("Relief_")],
+        }
+        livrer("Marome", "urbus", lots, (1121, 1829, 8), 111., ("Contacts",))
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"

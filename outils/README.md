@@ -78,6 +78,8 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --a
 python -B outils/plateau/couture_002.py --racine . --sud
 python -B outils/plateau/contacts_002.py --racine . --verifier
 python -B outils/horunka/controle_isole.py $jeu "$essai\secteurs" -- --abords --secteurs
+python -B outils/horunka/controle_isole.py $jeu "$essai\marome" -- --abords --marome
+python -B outils/horunka/controle_isole.py $jeu "$essai\filon" -- --abords --marome --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\boucles" -- --abords --boucles
 python -B outils/horunka/controle_isole.py $jeu "$essai\jonction" -- --abords --boucles --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\levant" -- --abords --levant

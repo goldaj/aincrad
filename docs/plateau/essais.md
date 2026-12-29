@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## De la jonction au filon
+
+29 décembre, sur le chantier du 002. Les [accès au village](passages.md#de-marome-au-filon) reprennent une seule chaussée jusqu’à la place. Depuis le carrefour d’Urbus, le tracé mesure 2 872,03 m. Le dernier tronçon de 1 588,58 m porte aussi le nom de voie des provisions. Le centre du village est à 2 999,55 m à vol d’oiseau du centre d’Urbus. La rue du bazar ajoute 50,16 m jusqu’à l’approche du seuil. La mine est à 560,28 m par le chemin. Les 125 premiers mètres vers le relais restent ouverts.
+
+Dans le projet, `--abords --marome` réussit les 57 contrôles, dont les parcours aller et retour des rues et les deux sens autour de l’enclume. L’album réussit ses 42 contrôles. Les vues montrent des sols trop verts sous la halle et entre les portes ainsi qu’un front de taille très isolé. Reprendre le détail du sol, les façades et les raccords rocheux avant de continuer. Les tests de secteurs et de chargement passent respectivement 9 et 21 contrôles.
+
+La nouvelle banque orientale recoupe les trois précédentes à X = 1 220 m. Le contrôle des segments et des UV0 relève 328 sommets à l’ouest, 772 au sud et 734 à l’est. Les 3 798 cellules de contact regroupent 404 302 triangles de terrain. Le contour couvre 48 centres de repères sur 129, 24 tracés entiers et 7 partiels, soit 14 330,85 m sur 57 366,74 m de tracés de surface, recouvrements compris. Cette longueur ne mesure pas la finition du décor.
+
 ## Des Boucles de l’est à la jonction
 
 29 décembre, après `0cfb73c`. [Marche et provenance](passages.md#les-boucles-de-lest). La sortie est part au bout de la rue de l’auberge, à 150 m du centre. Le trajet V1 de 1 451,466 m rejoint la piste du sud à 1 095 m à l’est et 950 m au sud de l’arche. Garder la jonction exacte et l’échantillon voisin à 22,5 cm de là. La piste de Marome est ouverte jusqu’à 1 333,622 m du carrefour, celle des terrasses jusqu’à 539,79 m du coude. Le contour inclut 40 centres sur 129 et 10 445,79 m sur les 57 366,74 m de tracés de surface, tronçons communs compris. Ce résultat précède la construction du village.
@@ -15,6 +23,8 @@ Premier essai, 35 contrôles de déplacement et 31 de vues. En revenant de la jo
 Le troisième passage dégage le [devant de la borne](passages/est_sous_laiton.png) en conservant les touffes des côtés. Pour l’éclairage, la [référence Blender 4.5 des maillages](https://docs.blender.org/api/4.5/bpy.types.Mesh.html) guide l’application de normales par sommet. Le gradient tient compte de l’espacement irrégulier et se calcule sur la grille continue avant le découpage. Seul le terrain reçoit ces normales. Les parois et les pierres gardent leurs propres arêtes.
 
 Le [comparateur de terrain](../../outils/plateau/couture_002.py) avec `--temoin` relit les triangles des trois GLB avant et après. Les 864 526 triangles de relief ont gardé exactement leurs sommets XYZ et leurs UV0 dans le même ordre. Les 328 sommets de couture ouest et 812 du sud sont conformes. Les trois banques complètes passent de 245 175 448 à 158 212 088 octets, soit 35,47 % de moins. Le changement de lumière est visible sur la pente des Boucles. Cette mesure de taille ne donne ni gain de cadence ni mesure de la mémoire GPU.
+
+Après la reprise de l’éclairage, les Boucles passent 38 contrôles de marche et 41 d’album pour 30 vues. Les 9 contrôles des secteurs, les 180 des abords et les 162 de l’ascension passent aussi dans le projet.
 
 ## Contacts par secteur du 002
 

@@ -17,7 +17,8 @@ from struct import Struct, unpack_from, error as ErreurBinaire
 
 X, Z = -425.0, 900.0
 NORD, SUD = -750.0, 1500.0
-OUEST, EST = -2350.0, 2200.0
+OUEST, EST = -2350.0, 1220.0
+BAS = 2675.0
 
 
 def exiger(ok, message):
@@ -173,7 +174,7 @@ def comparer_reliefs(dossier, temoin):
         for points, indices, uv in triangles(glb, "Relief"):
             yield points, tuple(uv(i) for i in indices)
 
-    for nom in ("vallee.glb", "ouest.glb", "sud.glb"):
+    for nom in ("vallee.glb", "ouest.glb", "sud.glb", "levant.glb"):
         with (
             (dossier / nom).open("rb") as a,
             (temoin / nom).open("rb") as b,
@@ -193,13 +194,17 @@ def verifier(dossier, sud=False):
     est, ouest = (Rive(0, X, sens, NORD, Z if sud else SUD) for sens in (1, -1))
     # Les deux quarts de tour du nord doivent former un seul éventail au raccord en T.
     nord = [Rive(2, Z, -1, OUEST, EST)] if sud else []
-    relever(dossier / "vallee.glb", "Relief_Prairie", est, *nord)
+    cote = Rive(0, EST, -1, NORD, BAS)
+    relever(dossier / "vallee.glb", "Relief_Prairie", est, *nord, cote)
     relever(dossier / "ouest.glb", "Relief_Ouest", ouest, *nord)
     comparer(est, ouest)
     if sud:
         bas = Rive(2, Z, 1, OUEST, EST)
-        relever(dossier / "sud.glb", "Relief_Sud", bas)
+        relever(dossier / "sud.glb", "Relief_Sud", bas, cote)
         comparer(nord[0], bas)
+        levant = Rive(0, EST, 1, NORD, BAS)
+        relever(dossier / "levant.glb", "Relief_Levant", levant)
+        comparer(cote, levant)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,29 @@ extends "res://rendu/visite_ascension.gd"
 ## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
 ## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
 
+const VUES_MAROME=[
+	["provisions",1514.,1552.,1566.,1628.,.008],
+	["descente_marome",1951.,2023.,2088.,2117.,.055],
+	["arrivee_marome",2052.,2104.,2095.,2120.,.068],
+	["occupation",2088.,2121.,2134.,2121.,.049],
+	["place_marome",2113.,2121.,2131.,2118.,.057],
+	["outils",2135.,2120.85,2135.,2110.,.042],
+	["balance",2132.761,2115.85,2132.61,2112.167,-.027],
+	["halle",2112.,2126.8,2112.,2138.6,.079],
+	["paniers",2118.5,2136.,2114.433,2134.966,-.114],
+	["rue_du_bazar",2141.,2118.,2161.,2109.,.077],
+	["forge",2167.,2109.,2181.47,2111.14,-.022],
+	["foyer",2178.859,2111.034,2181.47,2111.14,-.133,4.81],
+	["enclume",2176.268,2112.758,2176.211,2111.452,-.502,4.81],
+	["retour_forge",2176.345,2109.36,2166.,2109.,.072,4.81],
+	["rue_nord",2109.,2075.,2135.,2055.,.04],
+	["rue_ouest",2085.,2096.,2053.,2097.,.033],
+	["croisee",2121.,2143.,2121.,2162.,-.041],
+	["clairiere_mine",2281.,2216.,2345.,2310.,.028],
+	["front_taille",2476.,2420.,2538.,2412.,.059],
+	["filon",2540.,2420.,2540.,2411.,.169],
+	["veine",2540.,2414.,2540.,2411.,.003],
+]
 const VUES_BOUCLES=[
 	["porte_est",139.,0.,176.,0.,.062],
 	["retour_est",167.,0.,139.,0.,.019],
@@ -208,6 +231,7 @@ func _album_urbus() -> void:
 	if "--pont" in controle.args: vues=VUES_PONT
 	if "--levant" in controle.args: vues=VUES_LEVANT
 	if "--boucles" in controle.args: vues=VUES_BOUCLES
+	if "--marome" in controle.args: vues=VUES_MAROME
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -220,7 +244,7 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0] in ["assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["place_marome","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -245,6 +269,9 @@ func _album_urbus() -> void:
 	if champs: vols=[["herbage",724.,35.,-195.,681.,-163.,-.397],["bouquets",892.,52.,-397.,830.,-233.,-.4]]
 	if "--savane" in controle.args: vols=VOLS_SAVANE
 	if "--pont" in controle.args: vols=VOLS_PONT
+	if "--marome" in controle.args:
+		vols=[["marome",2018.,88.,2171.,2121.,2121.,-.58],["hameau",2098.,39.,2135.,2147.,2111.,-.481],["vallon_minier",2489.,53.,2478.,2534.,2415.,-.47]]
+		await _plan_marome(true)
 	if "--boucles" in controle.args:
 		vols=[["deux_portes",1134.,47.,988.,1095.,950.,-.639],["aiguillage",937.,58.,397.,923.,447.,-.729],["dorsale",623.,43.,256.,586.,230.,-.49]]
 		await _plan_levant(true)
@@ -360,9 +387,14 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==29 and d.pistes.size()==11 and d.contour.size()==77,"reperes")
+	_ok(d.stations.size()==37 and d.pistes.size()==14 and d.contour.size()==123,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if "--marome" in controle.args:
+		_sols()
+		_contacts()
+		await _essai_marome()
+		return
 	if "--boucles" in controle.args:
 		_sols()
 		_contacts()
@@ -389,11 +421,11 @@ func _route() -> void:
 	_sols()
 	_contacts()
 	if not await _marche_haute(): return
-	for id in [203,204,205,206,207,208,209,210,202]:
+	for id in [203,204,205,206,207,208,209,210,211,212,202]:
 		ident="depart_%d"%id
 		controle._touche(KEY_M)
 		var ui:Control=jeu.interface
-		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210]),"acces")
+		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212]),"acces")
 		if not ui.reperes.has(id): return
 		ui._voir_etape(4,d.stations[4])
 		_ok(ui.carte.pas<1.6,"ville")
@@ -431,8 +463,8 @@ func _plan_levant(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has(209) and ui.lieux_002.size()==29,"acces_levant")
-	if ui.reperes.has(209) and ui.lieux_002.size()==29:
+	_ok(ui.reperes.has(209) and ui.lieux_002.size()==37,"acces_levant")
+	if ui.reperes.has(209) and ui.lieux_002.size()==37:
 		ui.lieux_002[22].pressed.emit()
 		for i in [27,28,25,26]:
 			ui.lieux_002[i].pressed.emit()
@@ -452,13 +484,69 @@ func _plan_levant(vues:bool) -> void:
 		controle._touche(KEY_TAB)
 		ui.hide()
 
+func _plan_marome(vues:bool) -> void:
+	var ui:Control=jeu.interface
+	ui.show()
+	controle._touche(KEY_M)
+	_ok(ui.reperes.has_all([211,212]) and ui.lieux_002.size()==37,"acces_marome")
+	if ui.reperes.has(211) and ui.lieux_002.size()==37:
+		ui.lieux_002[33].pressed.emit()
+		await _attendre(6)
+		_ok(ui.carte.pas<1.6 and ui.carte.centre==Vector2(2121.,2121.) and ui.lieux_002[33].visible,"plan_marome")
+		if vues: await controle._photo("abords_plan_marome")
+		ui.lieux_002[36].pressed.emit()
+		await _attendre(6)
+		_ok(ui.carte.pas>1.6 and ui.carte.accent==36,"plan_mine")
+		if vues: await controle._photo("abords_plan_mine")
+		ui.reperes[211].pressed.emit()
+	else: controle._touche(KEY_M)
+	Engine.max_fps=0
+	await _attendre(14)
+	_ok(joueur.is_on_floor() and joueur.position.distance_to(passages.salle.position+passages.vallee.position(211))<.09,"depart_marome")
+	if vues:
+		controle._touche(KEY_TAB)
+		await _attendre(6)
+		await controle._photo("abords_mini_marome")
+		controle._touche(KEY_TAB)
+		ui.hide()
+
+func _essai_marome() -> void:
+	var d:Dictionary=passages.plan
+	var p:Vector3=passages.salle.position
+	var voies:Dictionary=d.pistes
+	_ok(d.marome.batiments.size()==25 and d.marome.rues.size()==3 and voies.marome[-1]==voies.bazar[0] and voies.mine[0]==voies.relais[0] and voies.bazar[0]==voies.mine[0],"reseau_marome")
+	_ok(passages.banques.has_all(["levant","marome"]) and _memoire_001(),"banques_marome")
+	await _plan_marome(false)
+	var forge:Array=[]
+	for point:Array in [[2167.,2109.],[2176.344,2109.372],[2178.817,2109.582],[2178.859,2111.034],[2178.521,2112.502],[2176.268,2112.758],[2172.531,2112.359],[2171.462,2112.316],[2167.,2109.]]:
+		forge.append([point[0],point[1],4.])
+	for entree:Array in [["bazar",voies.bazar],["forge",forge],["forge_retour",forge],["bazar_retour",voies.bazar],
+			["mine",voies.mine],["mine_retour",voies.mine],["relais",voies.relais],["relais_retour",voies.relais]]:
+		if not await _chemin(entree[0],entree[1]): return
+	var axes:Array=d.marome.rues.duplicate(true)
+	axes.append([[2112.,2129.],[2112.,2149.]])
+	axes.append([[2135.,2116.],[2135.,2105.]])
+	for i in axes.size():
+		var ligne:Array=[]
+		for t:Array in axes[i]: ligne.append([t[0],t[1],4.])
+		var q:Array=ligne[0]
+		joueur.placer(p+Vector3(q[0],4.061,q[1]),0.,0.,true)
+		await _attendre(8)
+		if not await _chemin("rue_marome_"+str(i),ligne): return
+		if not await _chemin("rue_marome_"+str(i)+"_retour",ligne): return
+	var piste:Array=voies.marome.slice(257)
+	joueur.placer(p+Vector3(1095.,2.52,950.),-PI*.75,0.,true)
+	await _attendre(9)
+	if not await _chemin("provisions",piste): return
+	if not await _chemin("provisions_retour",piste): return
+
 func _essai_boucles() -> void:
 	var d:Dictionary=passages.plan
 	var p:Vector3=passages.salle.position
 	var rue:Array=[]
 	for t:Array in d.annexes[1]: rue.append([t[0],t[1],3.])
 	var piste:Array=d.pistes.dorsale
-	var suite:Array=d.pistes.marome.slice(257)
+	var suite:Array=d.pistes.marome.slice(257,268)
 	# Le regard porte au-dessus de la prairie. La borne reste dans
 	# l'angle des deux pistes et le front de roche au bord du sentier.
 	var dessus:Vector3=passages.appui(p+Vector3(556.,36.,283.))
@@ -918,8 +1006,8 @@ func _plan_local(nom:String,index:int,vues:bool) -> void:
 	var ui:Control=jeu.interface
 	if vues: ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.souterrain=="Urbus" and ui.lieux_002.size()==29,"passages_002")
-	if ui.souterrain!="Urbus" or ui.lieux_002.size()!=29:
+	_ok(ui.souterrain=="Urbus" and ui.lieux_002.size()==37,"passages_002")
+	if ui.souterrain!="Urbus" or ui.lieux_002.size()!=37:
 		controle._touche(KEY_M)
 		return
 	ui.lieux_002[index].pressed.emit()

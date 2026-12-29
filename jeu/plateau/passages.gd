@@ -406,12 +406,14 @@ func vers_urbus(id:int) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
 	_charger("sud",true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud"]) or d.is_empty():
+	_charger("levant",true)
+	_charger("marome",true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -443,6 +445,9 @@ func vers_urbus(id:int) -> void:
 	var ouest:=Time.get_ticks_usec()
 	_coque(banques.sud)
 	var sud:=Time.get_ticks_usec()
+	_coque(banques.levant)
+	_coque(banques.marome)
+	var marome:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
@@ -461,7 +466,7 @@ func vers_urbus(id:int) -> void:
 	jeu.interface.hud.avis(avis,5.2)
 	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
 		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
-		"sud":(sud-ouest)*.001,"presentation":(Time.get_ticks_usec()-sud)*.001}
+		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"presentation":(Time.get_ticks_usec()-marome)*.001}
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:

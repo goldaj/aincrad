@@ -15,12 +15,59 @@ CENTRE = (-1000, 0, -3950)
 # sommets assure le raccord entre deux banques, à l'écart de la porte.
 COUTURE = -425
 LISIERE = 900
+LEVANT = 1220
 CONTOUR = [
     [-244, -463],
     [1094, -463],
     [1094, 615],
     [1163, 615],
-    [1163, 1004],
+    [1163, 933],
+    [1275, 933],
+    [1275, 1095],
+    [1382, 1095],
+    [1382, 1278],
+    [1524, 1278],
+    [1524, 1405],
+    [1660, 1405],
+    [1660, 1542],
+    [1780, 1542],
+    [1780, 1720],
+    [1952, 1720],
+    [1952, 1885],
+    [2080, 1885],
+    [2080, 1982],
+    [2250, 1982],
+    [2250, 2115],
+    [2355, 2115],
+    [2355, 2225],
+    [2475, 2225],
+    [2475, 2310],
+    [2606, 2310],
+    [2606, 2490],
+    [2383, 2490],
+    [2383, 2422],
+    [2276, 2422],
+    [2276, 2310],
+    [2188, 2310],
+    [2188, 2228],
+    [1924, 2228],
+    [1924, 2105],
+    [1815, 2105],
+    [1815, 2004],
+    [1689, 2004],
+    [1689, 1898],
+    [1547, 1898],
+    [1547, 1756],
+    [1424, 1756],
+    [1424, 1618],
+    [1293, 1618],
+    [1293, 1491],
+    [1196, 1491],
+    [1196, 1314],
+    [1096, 1314],
+    [1096, 1169],
+    [1021, 1169],
+    [1021, 1004],
     [976, 1004],
     [976, 955],
     [859, 955],
@@ -105,7 +152,10 @@ PORTEES = {
     "pont": 114,
     "creux": 321,
     "liaison": 50,
-    "marome": 1334,
+    "marome": 2873,
+    "bazar": 51,
+    "mine": 561,
+    "relais": 125,
     "falun": 540,
     "dorsale": 1452,
 }
@@ -123,8 +173,8 @@ def contient(x, z):
 
 EST = np.array(
     sorted(
-        set(range(-2350, 2201, 25))
-        | set(range(-1800, 1221, 5))
+        set(range(-2350, 2776, 25))
+        | set(range(-1800, 2651, 5))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
         | {
@@ -138,8 +188,8 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 1851, 25))
-        | set(range(-470, 1501, 5))
+        set(range(-750, 2676, 25))
+        | set(range(-470, 2541, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
@@ -181,10 +231,19 @@ class Quartier:
             for rue in lire("traces.json")["rues"]
             if rue["bourg"] == "urbus"
         ]
+        self.ruelles = [
+            [local(*p) for p in rue["points"]]
+            for rue in lire("traces.json")["rues"]
+            if rue["bourg"] == "marome"
+        ]
+        self.marome = []
         with (DOSSIER / "implantations.csv").open(encoding="utf-8") as f:
             self.ouvrages = []
             for t in csv.DictReader(f):
                 x, z = local(float(t["x_est_m"]), float(t["y_sud_m"]))
+                if hypot(x - 2121, z - 2121) < 180:
+                    self.marome.append([t["type"], x, z, float(t["largeur_m"]), float(t["profondeur_m"]),
+                                        radians(float(t["angle_horaire_deg"]))])
                 if hypot(x, z) < 150:
                     self.ouvrages.append(
                         [
@@ -196,6 +255,7 @@ class Quartier:
                             radians(float(t["angle_horaire_deg"])),
                         ]
                     )
+        assert len(self.marome) == 96
         assert len(self.ouvrages) == 162
         self.chemin = self.routes["lacets"] + self.routes["prairie"][1:] + self.routes["entree"][1:]
         assert self.chemin[0] == [917.0, -403.0, 32] and self.chemin[-1] == [0, 0, 3]
@@ -237,6 +297,9 @@ class Quartier:
             self.sillons["marome"][25:],
             self.sillons["falun"],
             self.sillons["dorsale"],
+            self.sillons["bazar"],
+            self.sillons["mine"],
+            self.sillons["relais"],
             self.sillons["pont"],
             self.sillons["creux"],
             self.sillons["liaison"],
@@ -311,6 +374,11 @@ class Quartier:
         # s'arrête avant le chemin, dont le profil reste celui de la V1.
         distance = np.hypot((x - 672.0) * 0.96, (z - 695.0) * 0.91)
         h += (4.39 - h) * rampe((16.0 - distance) / 10.1) * rampe((d - 4.0) / 6.0)
+        # Le plateau d'assise de Marome est à +4 m. La transition
+        # respecte les départs du chemin minier et de la voie des relais.
+        village = np.hypot(x - 2121., z - 2121.)
+        force = rampe((132. - village) / 37.)
+        h += (4. - h) * force * np.maximum(rampe((99. - village) / 12.), rampe((d - 4.) / 8.))
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -497,9 +565,17 @@ class Quartier:
             ["Rose de la piste", 672, 695, "Au sud du coude, chercher le disque de pierre bleue dans les graminées. Douze traits de laiton entourent le cœur clair."],
             ["Boucles de l’est", 586, 230, "En sortant par la porte est, longer la hauteur. La piste croise la prairie, puis le chemin des terrasses."],
             ["Jonction des deux portes", 1095, 950, "En regardant vers Urbus, la branche du nord ramène à la porte est. À gauche, suivre la route de la rose et des pâtures."],
+            ["Route des provisions", 1524, 1560, "Les chemins des portes est et sud se rejoignent avant la descente vers Marome."],
+            ["Place de Marome", 2121, 2121, "Peu de commerces. Au levant, le bazar mène à la forge. Au sud, la halle borde le chemin du vallon."],
+            ["Échoppe d’outils", 2135, 2110, "Le comptoir donne sur le bazar. Le suivre vers l’est pour gagner l’atelier."],
+            ["Halle aux provisions", 2112, 2139, "L’abri de paille longe la voie du sud. Les deux passages restent ouverts."],
+            ["Atelier du métal", 2178, 2111, "Depuis le bout du bazar, passer sous la charpente pour approcher l’enclume et le foyer."],
+            ["Chemin du vallon", 2121, 2154, "Au sortir du village, se diriger vers le sud-est pour atteindre le vallon du métal."],
+            ["Approche du filon", 2345, 2310, "Le chemin minier suit l’inflexion du vallon vers l’est."],
+            ["Filon de Marome", 2540, 2411, "Au bout du chemin, la veine se découvre sur le front de taille au nord."],
         ])
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -512,6 +588,7 @@ class Quartier:
             largeurs=self.largeurs,
             departs=departs,
             plans_urbus=plans_urbus,
+            marome=dict(centre=[2121, 2121], rues=self.ruelles, batiments=[b[1:] for b in self.marome if b[0] != "arbre"]),
             nom="Plateau 002 · Urbus",
             centre=CENTRE,
             axe=[p[:2] for p in self.chemin],

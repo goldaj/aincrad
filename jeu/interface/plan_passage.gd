@@ -51,10 +51,10 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 		emprise=emprise.merge(Rect2(point(a)-s*.5,s))
 	cadrer()
 
-func quartier() -> void:
+func quartier(bourg:=false) -> void:
 	interieur=""
-	centre=Vector2.ZERO
-	pas=354./size.y
+	centre=point(plan.marome.centre) if bourg else Vector2.ZERO
+	pas=(218. if bourg else 354.)/size.y
 	queue_redraw()
 
 func cadrer() -> void:
@@ -211,6 +211,8 @@ func _draw() -> void:
 		var teinte:=Color("365763") if bord else SOL
 		for chemin:Array in plan.annexes:
 			_ligne(chemin,maxf(3.2,plan.secondaire/pas)+marge,teinte)
+		if plan.has("marome") and pas<1.6:
+			for rue:Array in plan.marome.rues: _ligne(rue,maxf(3.2,2.1/pas)+marge,teinte)
 		for cle:String in pistes:
 			_ligne(pistes[cle],maxf(3.2,plan.largeurs[cle]/pas)+marge,teinte)
 		_ligne(plan.axe,maxf(4.,plan.largeur/pas)+marge,teinte)
@@ -230,7 +232,11 @@ func _draw() -> void:
 		for route:Array in plan.annexes:
 			_ligne(route,maxf(1.,2.1/pas),Color("e3cb99"))
 		draw_arc(localiser(Vector2.ZERO),148./pas,0.,TAU,128,Color("c59878"),maxf(2.,4./pas),true)
-		for b:Array in plan.batiments:
+		var emprises:Array=plan.batiments
+		if plan.has("marome") and centre.distance_to(point(plan.marome.centre))<384.:
+			emprises=plan.marome.batiments
+			for rue:Array in plan.marome.rues: _ligne(rue,maxf(1.,2.1/pas),Color("e3cb99"))
+		for b:Array in emprises:
 			var q:=localiser(point(b))
 			if not Rect2(Vector2.ZERO,size).grow(53.).has_point(q): continue
 			draw_set_transform(q,b[4])
@@ -271,6 +277,7 @@ func _draw() -> void:
 		var t:Array=plan.stations[i]
 		var q:=localiser(Vector2(t[1],t[2]))
 		if mini and plan.has("batiments") and pas>1.6 and i>1 and i<9 and i!=4: continue
+		if pas>1.6 and i>30 and i<35 and i!=accent: continue
 		var r:=8. if mini else (15. if i==accent else 11.)
 		if not Rect2(Vector2.ZERO,size).grow(-r).has_point(q): continue
 		if not mini:
@@ -288,6 +295,10 @@ func _draw() -> void:
 				if i==26: cible=q+Vector2(28.,27.)
 				if i==27: cible=q+Vector2(-13.,-29.)
 				if i==28: cible=q+Vector2(-35.,17.)
+				if i==35: cible=q+Vector2(-20.,-22.)
+				if i==36: cible=q+Vector2(7.,-34.)
+			if pas<1.6 and i==32: cible=q+Vector2(-27.,7.)
+			if pas<1.6 and i==31: cible=q+Vector2(19.,-23.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
 				cible+=Vector2(34. if cible.x<size.x*.5 else -34.,0.)
 			if cible!=q:
@@ -307,6 +318,9 @@ func _draw() -> void:
 	if plan.has("batiments") and pas>1.6:
 		var urbus:=localiser(Vector2.ZERO)
 		draw_string(police,urbus+Vector2(-54,-79),"Urbus",HORIZONTAL_ALIGNMENT_CENTER,100,16,OR)
+		if plan.has("marome"):
+			var marome:=localiser(point(plan.marome.centre))
+			draw_string(police,marome+Vector2(-57,-29),"Marome",HORIZONTAL_ALIGNMENT_CENTER,100,15,OR)
 		var falaise:=localiser(point(plan.axe[0]))
 		draw_string(police,falaise-Vector2(80,33),"Falaise  ·  +32 m",HORIZONTAL_ALIGNMENT_CENTER,160,14,OR)
 		if plan.has("contour"):

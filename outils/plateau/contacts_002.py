@@ -14,7 +14,7 @@ INDEX = Struct("<iiIII")
 TRIANGLE = Struct("<9f")
 PAS = 32
 DEBORD = 25
-BANQUES = ("vallee", "ouest", "sud")
+BANQUES = ("vallee", "ouest", "sud", "levant")
 
 
 def lister(racine):

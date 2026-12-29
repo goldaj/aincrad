@@ -148,7 +148,7 @@ def _versant(g):
     r = Random(948245)
     for cle, depart in (("marome", 32), ("falun", 0), ("dorsale", 1)):
         ligne = g.carte.sillons[cle]
-        for i in range(depart, len(ligne) - 1):
+        for i in range(depart, min(len(ligne) - 1, 267) if cle == "marome" else len(ligne) - 1):
             x, z, _ = ligne[i]
             a, b, _ = ligne[i + 1]
             u, _, n = rotation(atan2(b - z, a - x))
