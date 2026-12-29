@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**164 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**165 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 55 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 56 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -67,6 +67,13 @@ Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent de
 [Plan du plateau (36 repères)](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/9/8/4/f/984f6aa36d05b0cb74b939288388c5ec4ff5eeaf.jpeg) : une grande voie sud-nord traverse successivement des zones agricoles, des prairies, des traversées de rivière et des crêtes, avec des boucles alternatives vers un secteur humide à l'ouest et un bois à l'est. Le nord est explicitement en haut ; les unités sont des studs Roblox, pas des mètres du roman. [Plan de Firstlight](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/b/e/c/4/bec49979dfbac7ce8e731ab978fcd6a242195ccd.jpeg) : ville complète circulaire entourée d'eau, rues orthogonales traversées par une couronne diagonale, cour ronde centrale, jardins et axes d'eau au sud, 24 repères. Ce choix n'établit pas le demi-disque de la Cité du Départ. [Planche des franchissements](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/5/6/5/1/56516173171aae24621053a9ad42c07b33b1b58c.jpeg) : ponts en bois à tablier plat, pont à culées maçonnées, ouvrages à arches et canal en limite d'herbe ; variantes de rendu non géolocalisées. Comparer les façons de répartir les franchissements et chemins secondaires, sans importer toponymes, unité, coordonnées ou géométrie. L'auteur pwnxgotchi présente le 23 décembre 2026 un projet amateur encore en conception, et déclare un usage étendu d'IA, y compris pour la modélisation. Les plans sont marqués « proposed » : ce ne sont ni cartes du prototype achevé ni sources du SAO initial. Licence et part individuelle générée par IA non établies, droits non vérifiés, liens seuls.
 
 **Contrôle** — [Aria](../sources/aria.md), [AJ01](../visuel/01.md), [fiche 001](../../etages/001.md). [Publication originale](https://devforum.roblox.com/t/feedback-needed-new-sao-mmorpg-im-working-on-wip/5045134).
+
+### F167 · Disque boisé et lac à îlot
+
+**Variante** · Living in Aincrad · plan de lecteur non daté, auteur individuel non identifié<br>
+[Planche de Living in Aincrad](https://livinginaincrad.weebly.com/uploads/3/1/1/1/31114287/2884584.png?960=) réellement examinée : disque vu en oblique, vaste couvert boisé, collines, lac incurvé autour d'un îlot, petite étendue d'eau dans une zone défrichée et tour cylindrique du labyrinthe. Le secteur de la Cité est encore marqué comme emplacement futur ; Horunka figure près du grand lac sur ce dessin. Ni échelle, ni rose des vents, ni source du relief. Le [texte du guide](https://livinginaincrad.weebly.com/floors-1-10.html) mélange des éléments connus et des lieux de jeu de rôle ; sa description des étages 4 à 8 diverge des œuvres, tandis que les indications du 002 recoupent la formulation d'index de fans déjà recensés. Le [site](https://livinginaincrad.weebly.com/about.html) se présente comme guide pour joueurs entretenu par des lecteurs. Auteur de l'image et droits de republication non établis. Comparer uniquement le contraste entre clairières, bois et relief, sans déplacer Horunka, adopter les toponymes supplémentaires ou le tracé du lac.
+
+**Contrôle** — [Carte de référence 001](001.md), [Aria](../sources/aria.md), [AJ01](../visuel/01.md). [Page Maps](https://livinginaincrad.weebly.com/maps.html).
 
 ### F102 · Îlot et berge dans une ébauche de lecteur
 
