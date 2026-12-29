@@ -11,7 +11,9 @@ import numpy as np
 DOSSIER = Path(__file__).resolve().parents[2] / "docs/cartes/002-v1/donnees"
 CENTRE = (-1000, 0, -3950)
 # Bord intérieur des parois, sens horaire sur le plan (sud en bas).
-# Seules deux encoches prolongent le rectangle de la 0.6.1.
+# Les deux plaines gardent leur repère commun. Une ligne complète de
+# sommets assure le raccord entre deux banques, à l'écart de la porte.
+COUTURE = -425
 CONTOUR = [
     [-244, -463],
     [1094, -463],
@@ -21,14 +23,38 @@ CONTOUR = [
     [-135, 419],
     [-135, 293],
     [-244, 293],
-    [-244, 195],
-    [-389, 195],
-    [-389, -85],
+    [-467, 293],
+    [-467, 368],
+    [-697, 368],
+    [-697, 498],
+    [-964, 498],
+    [-964, 599],
+    [-1168, 599],
+    [-1168, 725],
+    [-1365, 725],
+    [-1365, 883],
+    [-1731, 883],
+    [-1731, 493],
+    [-1477, 493],
+    [-1477, 303],
+    [-1285, 303],
+    [-1285, 166],
+    [-1090, 166],
+    [-1090, 69],
+    [-834, 69],
+    [-834, -85],
     [-244, -85],
 ]
 # Mètres sur la V1. Garder derrière les limites quelques échantillons de sol
 # pour que la piste ne s'interrompe pas sous les yeux du promeneur.
-PORTEES = {"herbes": 250, "croix": 180, "ravin": 80, "marome": 125}
+PORTEES = {
+    "herbes": 1015,
+    "vallon": 700,
+    "desert": 80,
+    "croix": 180,
+    "ravin": 80,
+    "marome": 125,
+}
 
 
 def contient(x, z):
@@ -43,15 +69,23 @@ def contient(x, z):
 
 EST = np.array(
     sorted(
-        set(range(-1400, 2201, 25))
-        | set(range(-440, 1101, 5))
-        | {*range(-63, -51, 2), *range(63, 102, 2), *range(107, 121, 2), -83 + 1000, 933}
+        set(range(-2350, 2201, 25))
+        | set(range(-1800, 1101, 5))
+        | set(range(-1680, -1570, 2))
+        | {
+            *range(-63, -51, 2),
+            *range(63, 102, 2),
+            *range(107, 121, 2),
+            -83 + 1000,
+            933,
+        }
     )
 )
 SUD = np.array(
     sorted(
         set(range(-750, 1501, 25))
-        | set(range(-470, 466, 5))
+        | set(range(-470, 906, 5))
+        | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
     )
 )
@@ -138,7 +172,12 @@ class Quartier:
         cote = np.zeros_like(h)
         # L'ouest utilise le même écart signé que la prairie. Au sud les
         # branches partagent un sommet, on les résout par fragment dans le jeu.
-        for voie in (self.routes["prairie"], self.sillons["herbes"]):
+        for voie in (
+            self.routes["prairie"],
+            self.sillons["herbes"],
+            self.sillons["vallon"],
+            self.sillons["desert"],
+        ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
                 a, b = s - u, r - v
                 # Rechercher les points du voisinage du tracé dans une fenêtre bornée.
@@ -168,6 +207,13 @@ class Quartier:
             self.sud = np.minimum(self.sud, ecart)
             cote_v1 = np.interp(f, np.linspace(0.0, 1.0, len(voie)), voie[:, 2])
             h += (cote_v1 - h) * rampe((12.0 - ecart) / 8.0) * rampe((d - 4.0) / 6.0)
+        # C037 : les cinq mètres sont mesurés entre le fond du vallon et
+        # le replat au nord. Garder une lèvre franche et une rampe libre
+        # sur le côté ouest, sans déplacer l'axe du passage.
+        replat = rampe((12.0 - abs(x + 1640.0)) / 5.0) * rampe(
+            (8.0 - abs(z - 735.0)) / 3.0
+        )
+        h += (8.0 - h) * replat
         r = np.hypot(x, z)
         h += (np.clip((43 - z) / 4.0, 0.0, 3.0) - h) * rampe((175.0 - r) / 21.0)
         # Le long de la pente, les deux portes de l'auberge se rejoignent à la
@@ -224,7 +270,7 @@ class Quartier:
                 "Prairie des tables",
                 518,
                 -80,
-                "Depuis le champ, la lueur au-dessus de la mesa annonce Urbus au sud-ouest.",
+                "Chercher Urbus presque plein ouest. La lueur se détache au-dessus de la mesa.",
             ],
             [
                 "Porte sud",
@@ -270,16 +316,40 @@ class Quartier:
             [
                 "Hautes herbes",
                 *self.pistes["herbes"][44][:2],
-                "Passé la porte ouest, les premiers épis bordent la piste. La savane est encore loin.",
+                "Passé la porte ouest, suivre les premières gerbes vers les grandes herbes et la savane.",
             ],
             [
                 "Carrefour des pâtures",
                 *self.pistes["croix"][-1][:2],
                 "Au sud d’Urbus, la piste se divise près de l’abreuvoir. Seuls les départs sont ouverts.",
             ],
+            [
+                "Les grandes herbes",
+                -585,
+                115,
+                "La piste se faufile entre les épis, avant le grand coude.",
+            ],
+            [
+                "Savane de l’ouest",
+                -1070,
+                380,
+                "Après la plaine, deux masses de grès encadrent la descente dans le vallon.",
+            ],
+            [
+                "Vallon des deux roches",
+                -1640,
+                750,
+                "Au pied du replat, la piste tourne vers les terres nues.",
+            ],
+            [
+                "Replat à cinq mètres",
+                -1640,
+                735,
+                "Depuis la rive nord, regarder le fond du vallon. Remonter par le côté ouest.",
+            ],
         ]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]

@@ -284,8 +284,8 @@ func _coque(banque:Dictionary) -> void:
 		var m:=MeshInstance3D.new()
 		m.mesh=mesh
 		m.material_override=jour if nom.begins_with("Issues") else surface
-		if vallee and nom=="Relief_Prairie": m.material_override=vallee.prairie
-		if vallee and nom in ["Roches","Talus"]: m.material_override=vallee.gres
+		if vallee and nom.begins_with("Relief_"): m.material_override=vallee.prairie
+		if vallee and (nom in ["Roches","Talus"] or nom.begins_with("GresSavane")): m.material_override=vallee.gres
 		if vallee and nom=="EauAbreuvoir":
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/abreuvoir.gdshader")
@@ -372,7 +372,8 @@ func vers_urbus(id:int) -> void:
 	dossier="res://art/urbus/"
 	_charger("vallee",true)
 	_charger("quartiers",true)
-	if not banques.has_all(["vallee","quartiers"]) or d.is_empty():
+	_charger("ouest",true)
+	if not banques.has_all(["vallee","quartiers","ouest"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -391,6 +392,7 @@ func vers_urbus(id:int) -> void:
 	monde.plateau.suspendre()
 	vallee.construire(self)
 	_coque(banques.vallee)
+	_coque(banques.ouest)
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()

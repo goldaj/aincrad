@@ -216,9 +216,10 @@ func _portees_vallee() -> void:
 		var seuil:float=[v.portee,v.herbes,v.detail,v.lianes][t[4]]
 		if distance<seuil and not t[2].visible: juste=false
 		if distance>seuil+7. and t[2].visible: juste=false
-		if t[2].visible==t[3].visible: juste=false
+		# L'extrémité du vallon peut être au-delà des 1 800 m.
+		if t[3].visible!=(distance<=v.portee and not t[2].visible): juste=false
 		if t[2].visible: proches+=1
-		else: loin+=1
+		elif t[3].visible: loin+=1
 	_ok(juste and loin>0 and proches>0,"relais_des_plantations")
 	opt.horizon=Portees.SANS_LIMITE
 	opt.detail=Portees.JUSQU_AU_BOUT

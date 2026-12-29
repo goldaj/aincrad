@@ -608,6 +608,8 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 
 - **Assistant, 29 décembre** — Enregistre sur `decors/002-reliefs` la [comparaison avec la 0.6.2](../plateau/essais.md#mesures-sur-les-exécutables-avant-le-prolongement-à-louest) et l’essai complet après la correction du retour (`6f4c372`). La dépose du toit et la descente depuis la tour sont vérifiées séparément. Prépare la suite de la piste ouest, la scène des deux roches et le contrôle de jointure de deux banques du 002. Les imports, les contrôles de ressources et l’affectation des matériaux dans `passages.gd` concernent le 002. La version publique reste inchangée.
 
+- **Assistant, 29 décembre** — Ouvre la [savane et le vallon](../plateau/passages.md#la-savane-et-le-vallon-des-deux-roches) depuis la porte ouest. Maintient les quatre accès du 002 et ajoute la savane et le vallon dans les [menus](../../jeu/interface/menus.gd). Corrige le texte du cap depuis la Prairie des tables signalé par le chantier documentaire. Éprouve les deux terrains, la lecture de la carte et le replat de cinq mètres. La reprise des détails du vallon est prévue au lot suivant.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

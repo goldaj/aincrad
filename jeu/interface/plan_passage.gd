@@ -194,7 +194,10 @@ func _draw() -> void:
 			if paysage and pas>1.6:
 				if i>1 and i<9: cible=localiser(Vector2.ZERO)+DECALAGES[i-2]
 				if i==9: cible=q+Vector2(-19.,35.)
-				if i==10: cible=q+Vector2(-51.,18.)
+				if i==10: cible=q+Vector2(12.,38.)
+				if i==11: cible=q+Vector2(-14.,-31.)
+				if i==13: cible=q+Vector2(12.,35.)
+				if i==14: cible=q+Vector2(0.,-37.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
 				cible+=Vector2(34. if cible.x<size.x*.5 else -34.,0.)
 			if cible!=q:

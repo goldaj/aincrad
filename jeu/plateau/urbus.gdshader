@@ -9,6 +9,7 @@ uniform vec4 croix;
 uniform vec4 ravin;
 uniform vec4 marome;
 uniform vec4 largeurs;
+uniform vec2 ouest;
 uniform vec3 bouts;
 uniform vec2 source;
 
@@ -107,7 +108,10 @@ void fragment() {
 	} else {
 		Surface gazon=scan(12.,xz*.264,pente*.264,pente_y*.264);
 		float ecart=abs(UV.x);
-		if(rue.x < -140.) ecart*=4.76/largeurs.w;
+		if(rue.x < -140.) {
+			float largeur=mix(largeurs.w,ouest.x,smoothstep(1063.,1077.,-rue.x));
+			ecart*=4.76/mix(largeur,ouest.y,smoothstep(1633.,1647.,-rue.x));
+		}
 		ecart=mix(ecart,12.,smoothstep(5.,9.,UV.y));
 		if (rue.y>143. && rue.x<175.) {
 			float sud=min(orniere(rue,croix,largeurs.x),orniere(rue,ravin,largeurs.y));
@@ -122,7 +126,7 @@ void fragment() {
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
-		if (rue.y>300.) fin=max(fin,max(rue.x-bouts.y,rue.y-bouts.z));
+		if (rue.y>300. && rue.x> -244.) fin=max(fin,max(rue.x-bouts.y,rue.y-bouts.z));
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
 		// source réutilise la poudre. Ailleurs éviter les lectures de sol
@@ -180,9 +184,20 @@ void fragment() {
 			prairie=mix(prairie,prairie*vec3(.471,.554,.674),ruisselet);
 			m.rugosite=mix(m.rugosite,.141,max(ruisselet,frais*.55));
 		}
+		if(rue.x < -389.) {
+			// Les plages de paille se défont devant les bancs de grès,
+			// puis les derniers brins roux cèdent la place au sable.
+			float sec=smoothstep(390.,1090.,-rue.x+76.*(lande-.54));
+			float rives=smoothstep(1110.,1610.,-rue.x+112.*(lande-.5));
+			float ocre=smoothstep(.35,.759,.5*foin+.275*ep+.35*lande);
+			prairie=mix(prairie,prairie*vec3(2.07,1.31,.815)+vec3(.118,.054,.009),sec*(.283+.717*ocre));
+			poudre*=mix(vec3(1.),vec3(1.14,.841,.71),rives);
+			float sable=smoothstep(1582.,1724.,-rue.x+62.*(ep-.5));
+			prairie=mix(prairie,vec3(.63,.38,.185)*(.413+.837*grain+.227*lande),sable*(.722+.267*foin));
+		}
 		teinte=mix(prairie,poudre,chemin);
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
-		float versant=smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y));
+		float versant=max(smoothstep(1049.,1321.,-rue.x),smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y)));
 		if(abs(n.y)<.8){
 			float k=smoothstep(.34,.81,abs(n.y));
 			teinte=mix(vec3(.372,.193,.085)*(.44+.79*ep+.26*grain),teinte,k);

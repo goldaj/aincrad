@@ -38,13 +38,14 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
 import urbus_rues as rues
 import urbus_falaise as falaise
 import urbus_abords as abords
+import urbus_savane as savane
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -69,7 +70,11 @@ def arc(o, p, a, ray, mur, profondeur, ton, n=17, mat=BLOC, depart=0.0, fin=pi):
         ep = mur * (1 + 0.27 * grand)
         o.bloc(
             p + b * (ray + ep * 0.5),
-            (ep, (ray + mur * 0.38) * (fin - depart) / n * 0.995, profondeur + 0.14 * grand),
+            (
+                ep,
+                (ray + mur * 0.38) * (fin - depart) / n * 0.995,
+                profondeur + 0.14 * grand,
+            ),
             melange(ton, 0.92 + 0.16 * sin(71.3 * i)),
             mat,
             (b, d, t),
@@ -116,16 +121,28 @@ class Urbus:
         return v(x, self.carte.mesure(x, z) + h, z)
 
     def terrain(self):
-        o = self.lot("Relief_Prairie", "Prairie")
+        # Le bord des deux banques est une rangée complète de sommets.
+        # Chaque cellule appartient à une seule pièce, sans bande superposée.
+        for nom, colonnes in (
+            ("Prairie", EST[EST >= COUTURE]),
+            ("Ouest", EST[EST <= COUTURE]),
+        ):
+            self._nappe(nom, colonnes)
+        self._limites()
+
+    def _nappe(self, nom, colonnes):
+        o = self.lot("Relief_" + nom, "Prairie")
         q = self.carte
         # Les sommets partagés réduisent le volume de la source. UV porte
         # l'écart signé à la piste et la distance au dernier segment valide.
-        n = len(EST)
+        n = len(colonnes)
+        debut = int(EST.searchsorted(colonnes[0]))
         uv = []
         for j, z in enumerate(SUD):
-            for i, x in enumerate(EST):
-                o.sommets.append((float(x), -float(z), float(q.h[j, i])))
-                uv.append((float(q.u[j, i]), 1.0 - float(q.v[j, i])))
+            for i, x in enumerate(colonnes):
+                k = debut + i
+                o.sommets.append((float(x), -float(z), float(q.h[j, k])))
+                uv.append((float(q.u[j, k]), 1.0 - float(q.v[j, k])))
                 if not i or not j:
                     continue
                 a = j * n + i
@@ -135,6 +152,8 @@ class Urbus:
         o.types = [PLEIN] * len(o.faces)
         o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
         o.uv2 = [(0.0, 1.0)] * len(o.uv)
+
+    def _limites(self):
         # Toujours hors du contour jouable, y compris dans les angles rentrants.
         contour = self.plan["contour"]
         for (x, z), (a, b) in zip(contour, contour[1:] + contour[:1]):
@@ -935,10 +954,23 @@ class Urbus:
         herbage.installer(self)
         ville.installer(self)
         metiers.installer(self)
+        savane.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
+        ouest = {
+            k
+            for k in self.lots
+            if k.startswith(
+                ("Relief_Ouest", "AppuisOuest", "GresSavane", "Echalier_desert")
+            )
+        }
         lots = {
-            "vallee": [o.finir(mat) for o in self.lots.values() if o.faces],
+            "vallee": [
+                o.finir(mat) for k, o in self.lots.items() if o.faces and k not in ouest
+            ],
+            "ouest": [
+                o.finir(mat) for k, o in self.lots.items() if o.faces and k in ouest
+            ],
             "quartiers": [o.finir(mat) for o in self.modeles.values()],
         }
         livrer("Urbus", "urbus", lots, (-1000, 3950, 8), 162.0, ("Contacts", "Formes"))

@@ -6,8 +6,10 @@ const FALAISE=201
 const PLACE=202
 const HERBES=203
 const CARREFOUR=204
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix"}
+const SAVANE=205
+const VALLON=206
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert"}
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
@@ -72,6 +74,7 @@ func construire(p:Node) -> void:
 		cloches.append(son)
 	var l:Dictionary=p.plan.largeurs
 	prairie.set_shader_parameter("largeurs",Vector4(l.croix,l.ravin,l.marome,l.herbes))
+	prairie.set_shader_parameter("ouest",Vector2(l.vallon,l.desert))
 	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
 	feuilles.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	prairie.set_shader_parameter("bruit",p.monde.ambiance.bruit)

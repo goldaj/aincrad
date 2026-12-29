@@ -99,6 +99,33 @@ const VOLS_RELIEF=[
 	["passerelle",117.85,41.,80.99,48.,58.,-.423],
 ]
 
+const VUES_SAVANE=[
+	["couture",-420.,89.37,-478.,98.,.114],
+	["couture_retour",-437.,92.,-355.,70.,.098],
+	["gerbes",-524.,105.,-577.,116.,.105],
+	["epis",-582.,122.,-620.,148.,.081],
+	["grand_virage",-674.,183.,-715.,217.,.043],
+	["savanes",-895.,319.7,-1049.,380.,.061],
+	["ombelles",-1069.,379.5,-1104.,396.,.068],
+	["des_terres",-1272.,487.,-1345.,560.,.068],
+	["deux_roches",-1450.,632.,-1551.,711.,.014],
+	["goulet",-1538.,703.,-1598.,747.,.007],
+	["pied_replat",-1640.,750.,-1640.,735.,.206],
+	["guet",-1640.,739.3,-1640.,750.,-.446],
+	["guet_est",-1644.,739.2,-1595.,749.,-.16],
+	["guet_ouest",-1636.,739.2,-1688.,750.,-.139],
+	["issu",-1666.,750.,-1724.,754.,.04],
+	["borne",-1719.,753.,-1724.,754.,-.128],
+]
+
+const VOLS_SAVANE=[
+	["passage",-405.,27.,103.,-451.,93.,-.446],
+	["gerbes",-530.,42.,168.,-609.,132.,-.38],
+	["savane",-984.,56.,347.,-1117.,412.,-.323],
+	["vallon",-1527.,64.,682.,-1640.,751.,-.365],
+	["surplomb",-1651.,28.,765.,-1640.,736.,-.594],
+]
+
 func _album_urbus() -> void:
 	jeu.interface.hide()
 	var centre:Vector3=passages.salle.position
@@ -107,6 +134,7 @@ func _album_urbus() -> void:
 	var vues:Array=VUES_ARRIVEE if seuil else (VUES_RELIEF if details else VUES_ABORDS+VUES_RELIEF)
 	var champs:bool="--prairie" in controle.args
 	if champs: vues=VUES_PRAIRIE
+	if "--savane" in controle.args: vues=VUES_SAVANE
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -119,13 +147,13 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0] in ["clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
 			controle._touche(KEY_F6)
 			await _attendre(4)
-		if v[0] in ["carrefour","herbes"]:
+		if v[0] in ["carrefour","herbes","goulet"]:
 			jeu.interface.show()
 			jeu.interface.hud.depuis=0.
 			jeu.interface.hud.temps=0.
@@ -142,6 +170,7 @@ func _album_urbus() -> void:
 	var vols:Array=VOLS_RELIEF if details else VOLS_RELIEF+[["prairie",12.,36.,290.,-6.,342.],["ouest",-301.,34.,24.,-365.,84.]]
 	if seuil: vols=VOLS_ARRIVEE
 	if champs: vols=[["herbage",724.,35.,-195.,681.,-163.,-.397],["bouquets",892.,52.,-397.,830.,-233.,-.4]]
+	if "--savane" in controle.args: vols=VOLS_SAVANE
 	for v:Array in vols:
 		controle._touche(KEY_F)
 		joueur.mobile.global_position=centre+Vector3(v[1],v[2],v[3])
@@ -175,9 +204,13 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==11 and d.pistes.size()==4 and d.contour.size()==12,"reperes")
+	_ok(d.stations.size()==15 and d.pistes.size()==6 and d.contour.size()==29,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if "--savane" in controle.args:
+		_sols()
+		await _essai_ouest()
+		return
 	if not await _sommet(): return
 	if not await _volees(): return
 	ident="plan"
@@ -185,11 +218,11 @@ func _route() -> void:
 	_sols()
 	_contacts()
 	if not await _marche_haute(): return
-	for id in [203,204,202]:
+	for id in [203,204,205,206,202]:
 		ident="depart_%d"%id
 		controle._touche(KEY_M)
 		var ui:Control=jeu.interface
-		_ok(ui.reperes.has_all([201,202,203,204]),"acces")
+		_ok(ui.reperes.has_all([201,202,203,204,205,206]),"acces")
 		if not ui.reperes.has(id): return
 		ui._voir_etape(4,d.stations[4])
 		_ok(ui.carte.pas<1.6,"ville")
@@ -205,20 +238,63 @@ func _route() -> void:
 		await _attendre(14)
 		var cible:Vector3=passages.salle.position+passages.vallee.position(id)
 		_ok(passages.vallee!=null and _memoire_001() and joueur.is_on_floor() and joueur.position.distance_to(cible)<.09 and absf(angle_difference(joueur.cap,passages.vallee.direction(id)))<.003,"arrivee")
-		if id!=202:
+		if id in [203,204]:
 			await _survol(id)
 			await _verifier_halte()
 			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage==null,"liberation_carte")
 			_champ(id==203)
 			_ok(passages.vallee.filet.playing==(id==204),"eau_locale")
-	for chemin in [["porte_ouest",ouest],["herbes",d.pistes.herbes],["herbes_retour",d.pistes.herbes],
-		["porte_ouest_retour",ouest],["rue_sud",sud],["croix",d.pistes.croix],
+		if id==206: await _verifier_halte()
+	if not await _chemin("porte_ouest",ouest): return
+	if not await _ouest(d): return
+	for chemin in [["porte_ouest_retour",ouest],["rue_sud",sud],["croix",d.pistes.croix],
 		["ravin",d.pistes.ravin],["ravin_retour",d.pistes.ravin],["marome",d.pistes.marome],
 		["marome_retour",d.pistes.marome],["croix_retour",d.pistes.croix],["rue_sud_retour",sud]]:
 		if not await _chemin(chemin[0],chemin[1]): return
 	_ok(joueur.position.distance_to(passages.salle.position+Vector3.UP*3.)<.132,"arche")
 	_champ(false)
 	_portees_vallee()
+
+func _essai_ouest() -> void:
+	var d:Dictionary=passages.plan
+	var p:Vector3=passages.salle.position
+	ident="savane"
+	_ok(d.pistes.herbes[-1]==d.pistes.vallon[0] and d.pistes.vallon[-1]==d.pistes.desert[0],"raccord_ouest")
+	_ok(passages.banques.has("ouest") and _memoire_001(),"banque_ouest")
+	for x in [-425.25,-425.,-424.75]:
+		var sol:Vector3=passages.appui(p+Vector3(x,11.,90.11))
+		_ok(sol.is_finite() and joueur.accessible(sol) and absf(sol.y-3.97)<.08,"couture_"+str(x))
+	var bas:=p+Vector3(-1640.,3.,750.)
+	var haut:=p+Vector3(-1640.,8.,735.)
+	var a:Vector3=passages.appui(bas+Vector3.UP*2.)
+	var b:Vector3=passages.appui(haut+Vector3.UP*2.)
+	_ok(a.distance_to(bas)<.09 and b.distance_to(haut)<.09 and absf(b.y-a.y-5.)<.003,"cinq_metres")
+	var debut:Array=d.pistes.herbes[0]
+	joueur.placer(p+Vector3(debut[0],debut[2]+.06,debut[1]),PI*.5,0.,true)
+	await _attendre(8)
+	if not await _ouest(d): return
+	controle._touche(KEY_F)
+	await _attendre(4)
+	joueur.mobile.global_position=haut+Vector3.UP*21.
+	await _attendre(4)
+	controle._touche(KEY_G)
+	await _attendre(12)
+	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(haut)<.09,"poser_sur_replat")
+
+func _ouest(d:Dictionary) -> bool:
+	for cle in ["herbes","vallon","desert"]:
+		if not await _chemin(cle,d.pistes[cle]): return false
+	if not await _chemin("desert_retour",d.pistes.desert): return false
+	# La marche rejoint le guet par l'épaulement en retrait du nez de roche.
+	var par_le_flanc:Array=[]
+	for q:Vector2 in [Vector2(-1640,750),Vector2(-1683,750),Vector2(-1683,733),Vector2(-1654,731),Vector2(-1640,735)]:
+		var sol:Vector3=passages.appui(passages.salle.position+Vector3(q.x,13.,q.y))
+		par_le_flanc.append([q.x,q.y,sol.y-.061])
+	if not await _chemin("replat",par_le_flanc): return false
+	if not await _chemin("replat_retour",par_le_flanc): return false
+	for cle in ["vallon","herbes"]:
+		if not await _chemin(cle+"_retour",d.pistes[cle]): return false
+	return true
 
 func _bords() -> void:
 	var v=passages.vallee
@@ -234,7 +310,7 @@ func _bords() -> void:
 		var p:=Vector3(m.x,64.,m.y)
 		var choc:Vector3=passages.deplacement(centre+p-u*18.,u*24.)
 		ok=ok and v.au_bord(p-u*7.) and not v.au_bord(p-u*13.) and choc.distance_to(centre+p-u*.24)<.022
-	_ok(ok,"douze_limites")
+	_ok(ok,"limites_de_la_vallee")
 	for q:Vector3 in [Vector3(-244.,6.,10.),Vector3(0.,6.,293.)]:
 		var dir:=Vector3.LEFT if q.x<0. else Vector3.BACK
 		var fin:Vector3=passages.deplacement(centre+q-dir*4.,dir*8.)

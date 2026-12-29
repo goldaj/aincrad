@@ -399,7 +399,12 @@ def accotements(g):
                 0.18,
             )
     r = Random(51297)
-    for cle, voie in g.carte.sillons.items():
+    # Même suite de tirages pour les abords existants. La suite de la
+    # piste est plantée avec le calendrier sec du vallon.
+    for cle in ("herbes", "croix", "ravin", "marome"):
+        voie = g.carte.sillons[cle]
+        if cle == "herbes":
+            voie = voie[:58]
         debut = 1 if cle in ("ravin", "marome") else 3
         demi = g.carte.largeurs[cle] * 0.5
         for i in range(debut, len(voie) - 1):

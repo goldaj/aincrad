@@ -559,6 +559,6 @@ def installer(g):
         if (q.x + 4.307) ** 2 + (q.z - 326.42) ** 2 < 0.162:
             continue
         dalle(g, o, q, r.uniform(0.36, 0.79), r.uniform(-0.59, 0.671), r)
-    for cle, k in (("herbes", 51), ("marome", 27), ("ravin", 19)):
+    for cle, k in (("desert", 17), ("marome", 27), ("ravin", 19)):
         borne(g, cle, k)
     lisiere.installer(g)

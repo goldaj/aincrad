@@ -2,6 +2,16 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## De la porte ouest au vallon · Phase 6
+
+Le 29 décembre avec le projet Godot. Le [contrôle des GLB](../../outils/plateau/couture_002.py) confirme 353 sommets identiques en XYZ et UV et 352 arêtes continues sur les 2 250 m du raccord. Le [bilan de la V1](../../outils/plateau/couverture_002.py) trouve 32 centres de repères sur 129 dans le contour et 5 327,92 m sur 57 366,74 m de tracés de surface. Ces mesures en plan incluent les chemins qui traversent la zone sans avoir été réalisés.
+
+Sur les trois pistes ouest, 612, 423 et 51 sondes libres. L’écart maximal entre le contact du terrain et la cote de chaque profil reste sous 7 mm. Le parcours indépendant `--abords --savane` passe 31 contrôles, dont la montée de 103 m par le flanc, le retour, le dénivelé du guet et l’atterrissage. La marche générale `--abords` en passe 146, avec six accès, sauvegarde de la halte, sept traversées sur la crête et retour jusqu’à l’arche. Les 29 côtés du contour sont éprouvés en vol.
+
+Les 1 800 m du contrôle des silhouettes ne couvrent plus tous les lots depuis la place. Le premier essai supposait que chaque lot couplé était affiché au moins au loin. Après correction, le contrôle vérifie aussi la disparition des deux représentations hors portée. `--urbus --charge` réussit ses 14 contrôles, avec 2 651 592 comparaisons sans écart. Au seuil, 1 333 groupes prêts dont 1 041 actifs. Le chargement initial inclut encore les deux terrains et leurs contacts. À reprendre avant de multiplier les régions.
+
+Les 28 premières prises de vue de la savane montrent la continuité des gerbes mais aussi une paroi lisse sous le guet et un accotement trop régulier dans le vallon. Reprendre les assises et les variations de sol en phase 7, puis comparer le résultat en marche.
+
 ## Suivi du paysage du 002 · Phase 5
 
 Le 29 décembre, sur la branche `decors/002-reliefs`. Le parcours `--urbus --charge` ouvre la vallée depuis la carte et la libère trois fois. Après chaque réouverture, il simule 200 déplacements du regard de la falaise vers la porte sud. Les temps de suivi comprennent l’actualisation des lots, sans la marche, le rendu ou la synchronisation avec l’écran. Le nombre de lots actifs au seuil compte les représentations dans la portée du joueur avant élimination par la caméra. Aucune option personnelle n’est enregistrée.

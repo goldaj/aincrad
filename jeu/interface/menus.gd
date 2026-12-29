@@ -737,34 +737,45 @@ func _plan_passage() -> void:
 	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
 	detail+=["64 marches","4 volées","Palier à 4,6 m",""][indice]
 	if souterrain=="Urbus":
-		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Vallée d’Urbus    ·    Ville et premières pistes"
+		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Urbus    ·    Savane et vallon"
 	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
 	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
 	var ys:=177.
+	var deux_listes:bool=souterrain=="Urbus" and d.stations.size()>11
+	var lignes:=ceili(d.stations.size()*.5) if deux_listes else int(d.stations.size())
 	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
+	if deux_listes: pas_etape=29
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
 		if souterrain=="Tour" and i==2 and d.get("numero",1)<20: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
-		var b:=_bouton(panneau,"  %d     %s"%[i+1,nom],Rect2(644,ys+i*pas_etape,395,pas_etape-3),
+		var zone:=Rect2(644,ys+i*pas_etape,395,pas_etape-3)
+		if deux_listes:
+			zone=Rect2(644 if i<lignes else 846,ys+(i%lignes)*pas_etape,193,pas_etape-3)
+		var libelle:="%d   %s"%[i+1,nom] if deux_listes else "  %d     %s"%[i+1,nom]
+		var b:=_bouton(panneau,libelle,zone,
 				func():_voir_etape(i,t),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size",15)
+		b.add_theme_font_size_override("font_size",13 if deux_listes else 15)
+		if deux_listes: b.size=zone.size
 		b.mouse_entered.connect(func():_voir_etape(i,t))
 		b.focus_entered.connect(func():_voir_etape(i,t))
-	legende=_label(panneau,"",645,ys+d.stations.size()*pas_etape,391,79,15,CLAIR)
+	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,79,15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if souterrain=="Tour" and d.get("numero",1)<20:
 		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
-	_label(panneau,"Voyager vers un accès extérieur",645,524,391,34,16,OR,gras)
+	_label(panneau,"Voyager vers un accès extérieur",645,481 if deux_listes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
 	for j in acces.size():
 		var id:=int(acces[j])
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
+		if deux_listes: cadre.position.y-=43.
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
-		if double_colonne: b.add_theme_font_size_override("font_size",15)
+		if double_colonne:
+			b.add_theme_font_size_override("font_size",15)
+			if deux_listes: b.size=cadre.size
 		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
 	var depart:=0
