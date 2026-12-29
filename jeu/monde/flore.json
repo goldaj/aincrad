@@ -127,7 +127,7 @@
     "atlas_contact": 1491,
     "atlas_eau_route": 23917,
     "atlas_site": 2923,
-    "bourg_bati": 968,
+    "bourg_bati": 972,
     "bourg_bloc": 71,
     "bourg_contact": 14,
     "bourg_eau_route": 41,
@@ -249,7 +249,7 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51781731,
+  "octets": 51781363,
   "pas": 24,
   "plateau": 1,
   "quantites": {
@@ -263,7 +263,7 @@
     "Bruyere": 51078,
     "Calcaire": 32048,
     "Charme": 9618,
-    "Chene": 27102,
+    "Chene": 27099,
     "Digitale": 30400,
     "Doree": 40305,
     "Epilobe": 1079,
@@ -274,7 +274,7 @@
     "Galet": 12649,
     "Genet": 24627,
     "Granite": 39037,
-    "Hetre": 28546,
+    "Hetre": 28545,
     "Ilot": 2,
     "Iris": 16215,
     "Linaigrette": 912,
@@ -691,9 +691,9 @@
       "Aubepine": 7,
       "Aulne": 11,
       "Bouleau": 12,
-      "Chene": 24,
+      "Chene": 21,
       "Erable": 12,
-      "Hetre": 8,
+      "Hetre": 7,
       "Tilleul": 34
     },
     "parc-00": {
@@ -1001,7 +1001,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153061,
+  "secteurs": 153057,
   "troncs": [
     0.083,
     0.071,

@@ -124,6 +124,8 @@ JARDINS = {
 # Limites des rangées de grès en mètres par rapport à chaque porte d'entrée.
 # Les paliers sont mesurés. Pas d'extension de dallage sur les pentes naturelles.
 SOLS = {
+    "Eglise": [(-30.4, -11.2, 11.2), (-15.797, -11.2, 11.2), (-15.796, -21.659, 22.209), (24.714, -21.659, 22.209)],
+    "Cypres": [(24.713, -20.992, 20.992), (54.235, -19.226, 19.226), (64.813, -4.722, 4.722)],
     "Passants": [(-23.984, -8.97, 8.69), (20.639, -8.97, 8.69)],
     "Traverse": [(-41.268, -16.31, 1.563), (-8.051, -16.31, 1.563)],
     "CourHaute": [(-8.234, -12.005, 13.919), (8.018, -12.005, 13.919)],
@@ -265,8 +267,10 @@ ENSEMBLES = {
     ],
     # L'église, l'oratoire et la serre sont visibles depuis les rues
     # périphériques, bien avant le dôme et les galeries de la place.
+    "rosaces": ["Eglise", "Rosaces"],
+    "cypres": ["Cypres"],
+    "pension": ["Pension"],
     "verrieres": [
-        "Eglise",
         "Oratoire",
         "Basilique",
         "Pavillon",
@@ -662,7 +666,9 @@ def citadins():
         for k in (-1, 1):
             p.appui(k * 29, 44, 22.0, 0, 39.0)
         yield p
-    yield Pose("Eglise", 998, 4020, rayon=39, haut=48).appui(0, -4, 21.8, 52.4, 13).appui(0, 3, 41, 37, 8.5)
+    from eglise_plan import poses as accueil
+
+    yield from accueil(Pose)
     yield Pose("Oratoire", -400, 3179, rayon=33, haut=30).appui(0, 0, 26, 52, 16)
     yield Pose("Auberge", -139, 3506, rayon=31, haut=20).appui(0, 0, 46.6, 20.6, 10.0)
     yield Pose("Occasion", 1095, 3613, pi / 2, rayon=26, haut=16).appui(0, 0, 42.6, 15.6, 8.0)

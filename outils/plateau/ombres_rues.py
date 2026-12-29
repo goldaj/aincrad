@@ -21,6 +21,9 @@ ENSEMBLES = {
     "bazar": (1536, 2560, -16.0, -21.0, 1 / 48, 1 / 52, 0.476, -0.331),
     "ferrures": (1280, 2560, -13.1, -28.0, 1 / 48, 1 / 48, 0.214, -0.421),
     "margelle": (1664, 2880, -18.3, -44.0, 1 / 48, 1 / 48, -0.218, 0.612),
+    "pension": (1152, 3216, 6.897, -16.71, 1 / 78, 1 / 78, 1.124, 0.411),
+    "cypres": (1920, 1664, -50.48, -30.161, 1 / 18, 1 / 17, -0.318, 0.54),
+    "rosaces": (1792, 2816, -29.0, -60.0, 1 / 29, 1 / 32, -0.216, 0.652),
 }
 
 
@@ -65,13 +68,18 @@ def eclairer(zbuf, faces):
         np.maximum.at(zbuf, (z[j], x), cote[j] + derive[j] * (x - lo[j]))
 
 
-def projeter(faces, params):
+def projeter(faces, params, *, sous_plafond=None):
     w, h, x, z, dx, dz, bx, bz = params
     pic = np.full((h, w), -32.0, dtype="f")
     for nom, p, t, _ in faces:
         if not nom.endswith("_0"):
             continue
         X, Y, Z = p.astype("d").T
+        if sous_plafond is not None:
+            avant, haut = sous_plafond
+            # La carte des couverts est éclairée depuis les croisées latérales.
+            # Écarter les plafonds, huisseries et murs à l'aplomb des fenêtres.
+            t = t[(Y[t].max(axis=1) <= haut) & (X[t].max(axis=1) < avant)]
         a = np.array([(X - x - Y * bx) / dx - 0.5, (Z - z - Y * bz) / dz - 0.5, Y]).T
         for i in range(0, len(t), 4096):
             eclairer(pic, a[t[i : i + 4096]])
@@ -81,7 +89,9 @@ def projeter(faces, params):
 def ecrire(nom, jeu, verifier):
     p = ENSEMBLES[nom]
     chemin = jeu / "monde" / f"lumiere-{nom}.bin"
-    a = projeter(surfaces(jeu / "art" / f"bati-{nom}.glb"), p)
+    a = projeter(
+        surfaces(jeu / "art" / f"bati-{nom}.glb"), p, sous_plafond=(20.237, 3.12) if nom == "pension" else None
+    )
     actifs = int((a > -32.0).sum())
     if not actifs or not np.isfinite(a).all() or a.max() > 2048:
         raise ValueError(nom)

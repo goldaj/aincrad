@@ -6,6 +6,9 @@ const ECLAIRAGES:={
 	"bazar": preload("res://plateau/textiles.gdshader"),
 	"ferrures": preload("res://plateau/fer_forge.gdshader"),
 	"margelle": preload("res://plateau/fer_forge.gdshader"),
+	"rosaces": preload("res://plateau/rosaces.gdshader"),
+	"cypres": preload("res://plateau/rosaces.gdshader"),
+	"pension": preload("res://plateau/pension.gdshader"),
 }
 
 var actifs:={}

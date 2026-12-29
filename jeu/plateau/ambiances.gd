@@ -42,6 +42,7 @@ func creer(bruit:Texture2D) -> void:
 	_poser("LueursOuest",preload("res://plateau/contrejour.gdshader"),Vector2(-811.,1760.),659.,94.,.627)
 	_poser("Forum",preload("res://plateau/forum.gdshader"),Vector2(2834.,3008.),460.,218.)
 	_poser("Halle",preload("res://plateau/bazar.gdshader"),Vector2(2875.83,3536.),61.,43.)
+	_poser("Allee",preload("res://plateau/allee.gdshader"),Vector2(3832.,3831.),113.,64.,-1.,-3.)
 	_poser("HauteursDeLaCite",preload("res://plateau/lanternes.gdshader"),Vector2(2834.,5568.),3160.,2390.,-1.,218.)
 	for v in voiles:
 		v.source.set_shader_parameter("bruit",bruit)

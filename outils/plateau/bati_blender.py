@@ -32,6 +32,10 @@ def geometre(nom, collection):
         from bati_halle import construire
 
         construire(m)
+    elif famille(m.code) in ("rosaces", "cypres", "pension"):
+        from bati_eglise import edifice
+
+        edifice(m)
     elif famille(m.code) in ("ferrures", "margelle"):
         from bati_venelles_cite import ouvrages
 

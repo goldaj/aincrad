@@ -337,48 +337,7 @@ def abat_son(m, x, y, z, r, h, bleu=True):
                 m.poutre((x + s * r, y + h, z + k * r), (x, y + h + r * 2.38, z), 0.122, BLEUTE, FER)
 
 
-def eglise(m):
-    # La nef principale et les deux chapelles occupent l'emprise de leurs toits.
-    with m.repere(0, 0, -4, pi / 2):
-        m.bloc((0, 6.645, 0), (52.4, 15.77, 21.8), IVOIRE, BLOC)
-        m.toit(54.0, 23.0, 14.486, 7.156, "ardoise", 0.0, False)
-    for k in (-1, 1):
-        with m.repere(k * 16, 0, 3, pi / 2):
-            m.bloc((0, 3.69, 0), (37, 10.04, 9.99), CALCAIRE, BLOC)
-            m.toit(39.0, 11.0, 8.71, 4.789, "ardoise", 0.0, False)
-        with m.repere(k * 20.994, 0, 3, -pi * k / 2):
-            for j in range(-2, 3):
-                m.baie(j * 6.616, 4.937, 0.0, 1.812, 3.16, arc=True)
-                m.bloc((j * 6.616 + 3.307, 3.546, 0.388), (0.711, 9.16, 0.896), IVOIRE, GRÈS)
-        for x, y, z in [(k * 10.367, 17.2, 22.12), (k * 20.776, 10.734, 21.73)]:
-            m.bloc((x, y * 0.5 - 1.11, z), (1.322, y + 2.42, 1.344), PALE, GRÈS)
-            m.fut((x, y, z), (x, y + 3.33, z), 1.154, 0.1, ASSISE, GRÈS, 5)
-            if m.lisible:
-                m.boule((x, y + 3.411, z), (0.207,) * 3, OR, LAITON, 8, 4)
-        m.rosace(k * 16.0, 6.574, 21.619, 1.566, "68829c")
-        if m.lisible:
-            m.baie(k * 16.0, 2.846, 21.56, 1.689, 2.873, barres=True, arc=True)
-            m.bloc((k * 16.0, 0.145, 21.632), (8.466, 1.161, 0.552), PALE, GRÈS)
-            m.banniere(k * 7.051, 12.827, 22.641, 1.878, 6.253, "537783")
-    # Trois rosaces sur le fronton, un seul clocher derrière le pignon.
-    m.rosace(0, 11.412, 22.413, 2.359, "718db5")
-    m.vantaux(0, 22.43, 5.298, 5.02, NOYER, PALE, ogive=True)
-    for k in (-1, 1):
-        m.colonne(k * 3.923, 22.871, -0.747, 5.66, 0.548, CALCAIRE)
-        m.lanterne(k * 6.41, 3.32, 22.64, 1.638)
-    m.arc(0, 5.28, 23.017, 3.687, 0.562, 0.661, CALCAIRE, GRÈS, 0.811)
-    if m.lisible:
-        m.disque(0, 17.432, 23.034, 1.491, PALE, GRÈS, 16, 0.255)
-        m.disque(0, 17.432, 23.193, 1.117, BLEUTE, FER, 16, 0.178)
-        for i in range(8):
-            a = tau * i / 8
-            m.poutre((0, 17.432, 23.334), (0.951 * cos(a), 17.432 + 0.951 * sin(a), 23.334), 0.141, OR, LAITON)
-    m.poutre((-11.58, 14.441, 23.013), (0, 21.811, 23.013), 0.423, CALCAIRE, GRÈS)
-    m.poutre((11.58, 14.441, 23.013), (0, 21.811, 23.013), 0.423, CALCAIRE, GRÈS)
-    abat_son(m, 0, 16.5, 7.344, 4.112, 13.24)
-    haut = 40.657
-    m.bloc((0, haut, 7.344), (0.26, 3.267, 0.22), FER_NOIR, FER)
-    m.bloc((0, haut + 0.46, 7.344), (1.913, 0.26, 0.24), FER_NOIR, FER)
+# L'église du district est 7 dispose de sa propre banque dans bati_eglise.
 
 
 def basilique(m):
@@ -436,7 +395,6 @@ def monument(m):
         "Palais": palais,
         "Horloge": horloge,
         "Torche": torche,
-        "Eglise": eglise,
         "Basilique": basilique,
         "Oratoire": oratoire,
         "Pavillon": pavillon,

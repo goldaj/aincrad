@@ -689,6 +689,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Sur `decors/001-lieux-emblematiques`, le [passage haut, les grilles et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits) se rejoignent depuis les rues de la Cité. Neuf nouveaux cadrages donnent 30 rapprochements locaux pour 25 images distinctes. Les limites de la comparaison sont notées sur place. La boucle du puits reste dégagée dans les deux sens. Aucun changement de carte, de moteur commun ou de version distribuée.
 
+**Assistant.** L'[allée de l'église et les deux tables](../plateau/bati.md#les-trois-roses-et-les-deux-tables) portent la comparaison à 34 couples pour 28 sources. La porte de côté et le lien à pied entre les salles sont des choix de conception. Entrée et retour contrôlés dans la promenade. La reconstitution des deux pièces ne donne aucun accès au souterrain du palais.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
