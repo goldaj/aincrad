@@ -106,7 +106,7 @@ Pour construire les lieux, les light novels du SAO d’origine priment, puis les
 | [D104 · Maison modeste ou manoir à deux niveaux ?](#d104) | 39, 25 | Échelle et vocabulaire |
 | [D105 · Nolfret au 29ᵉ ou au 39ᵉ ?](#d105) | 29, 39 | Traduction discordante |
 | [D106 · Une seule prison ou plusieurs sites ?](#d106) | 40 | Même thème et lieux distincts |
-| [D107 · La montagne enneigée est-elle celle du 55ᵉ ?](#d107) | 55, 58 | Deux sites de récits distincts |
+| [D107 · La montagne enneigée est-elle celle du 55ᵉ ?](#d107) | 55, 58 | Numéro divergent entre traduction et adaptation |
 | [D108 · Le restaurant d’Algade est-il au 55ᵉ ?](#d108) | 50, 55 | Erreur possible de l’index secondaire |
 | [D110 · Auberge sur la place ou dans la rue nord ?](#d110) | 35, 73 | Précision différente selon le récit |
 | [D111 · Le pied du sommaire situe-t-il l’ouverture du manga ?](#d111) | 1, 55 | Élément éditorial répété |
@@ -2068,7 +2068,7 @@ Distinguer ville, ruines et tour. Les deux valeurs de 20 m ne concernent pas le 
 
 ### La montagne enneigée est-elle celle du 55ᵉ ?
 
-**Deux sites de récits distincts** · [55ᵉ](../etages/055.md) · [58ᵉ](../etages/058.md)
+**Numéro divergent entre traduction et adaptation** · [55ᵉ](../etages/055.md) · [58ᵉ](../etages/058.md)
 
 SAO 2 décrit la traversée du 55ᵉ depuis son village enneigé et un sommet avec cristaux. L’animé confirme le 55ᵉ et qualifie la montagne d’occidentale.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
@@ -2078,7 +2078,9 @@ Cold Hand, Warm Heart en anglais place une longue montée vers de la neige et de
 
 **Incidence sur la carte**
 
-Ne pas déplacer le sommet du 55ᵉ et ne pas recopier sa forêt, son village ni son puits au 58ᵉ. L’original japonais de la nouvelle doit encore être contrôlé.
+Le manga japonais Re:Aincrad Cold Hand, Warm Heart, écran 6 publié le 27 décembre 2026, cite explicitement le 55ᵉ et la neige permanente ; il ne montre pas la montagne. C'est un témoin d'adaptation, pas l'original littéraire japonais. Ne pas déplacer le sommet attesté du 55ᵉ, ni imposer ou supprimer la montagne du 58ᵉ : vérifier le texte littéraire japonais et conserver le choix ouvert. Aucun changement de note ou de tracé.
+
+[Re:Aincrad · Cold Hand, Warm Heart](https://comic-walker.com/detail/KC_000735_S/episodes/KC_0007350005900011_E)
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4454,7 +4456,7 @@ Dans le tome 2 publié, le fascicule 79 place le village au 55ᵉ. Le récit tra
 
 **Incidence sur la carte**
 
-Conserver le hameau, les cristaux et le puits au 55ᵉ pour le projet. Ne garder au 58ᵉ que les traits soutenus par la nouvelle distincte. L’existence d’une montagne au 58ᵉ ne démontre ni l’identité des sites ni la cause du changement. D21.
+Conserver le hameau, les cristaux et le puits au 55ᵉ pour le projet. Ne garder au 58ᵉ que les traits de la nouvelle distincte sous réserve de vérification : le manga japonais récent cite 55 pour la neige permanente (D107). L’existence d’une montagne au 58ᵉ ne démontre ni l’identité des sites ni la cause du changement. D21.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
