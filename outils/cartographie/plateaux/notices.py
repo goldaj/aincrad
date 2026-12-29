@@ -258,6 +258,7 @@ def index(monde, plans):
         f"**{LIEN}** · **{LIVRE}** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)",
         "Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche. "
         "Les rangs en or ouvrent une carte. Tapez un nom, même dans sa graphie japonaise lorsqu’elle est renseignée. "
+        "La recherche comprend les 251 entrées des deux premiers lecteurs. Essayez Horunka, Urbus ou ウルバス. "
         "La colonne de droite donne le contexte du lieu et les limites du dessin. "
         "Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. "
         "Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.",

@@ -463,11 +463,7 @@
     cadrer(centre);
   }
   function etages(){
-    const tous=[
-      {n:1,titre:"La Cité du Départ",nom:"001-v2",v:"V2"},
-      {n:2,titre:"Les terres en table",nom:"002-v1",v:"V1"},
-      ...PLATEAUX
-    ];
+    const tous=[...PREMIERS,...PLATEAUX];
     const groupes=[
       ["Tous",null],["Forêts",[1,3,7,11,20,22,35,39,74]],["Au fil de l’eau",[2,4,6,8,9,22,25,48,61,72,75]],
       ["Cités",[1,2,5,6,7,9,11,25,27,40,47,48,49,50,55,57,61,72,74,75,100]],
@@ -541,20 +537,34 @@
     if(Loupe.active())Loupe.fermer();
     const s=simplifie(requete.value);
     if(!s){depart(false);return;}
-    let lignes=[];
-    for(const a of [...PLATEAUX].sort((a,b)=>(b.n===d.etage)-(a.n===d.etage))){
-      if(s===String(a.n)||s===code(a.n)||simplifie(a.titre).includes(s))lignes.push(ligne("saut:"+a.n,code(a.n)+" · "+a.titre,"Vue entière",pict("map")));
+    const lieux=[],extras=[];
+    // Un numéro complet ou un nom exact doit encore être accessible avec
+    // Entrée, même lorsqu'une cote ou une lecture contient la même suite.
+    for(const a of [...PLATEAUX,...PREMIERS].sort((a,b)=>(b.n===d.etage)-(a.n===d.etage))){
+      const ancien=a.n<3,zip=ancien&&window.ARCHIVE;
+      const prefixe=(ancien?"ancien:":"saut:")+a.n;
+      const numero=s===String(a.n)||s===code(a.n)||s===String(a.n).padStart(2,"0");
+      const sousTitre=zip?"Télécharger le ZIP · "+a.v:ancien?"Lecteur d’origine · "+a.v:"Vue entière";
+      if(numero||simplifie(a.titre).includes(s)){
+        const html=ligne(prefixe,code(a.n)+" · "+a.titre,sousTitre,pict("map"));
+        if(numero)lieux.unshift(html);else lieux.push(html);
+      }
       for(const [id,t] of a.noms){
         const alias=a.alias[id]||"";
-        if([id,t,alias].some(q=>simplifie(q).includes(s)))lignes.push(ligne("saut:"+a.n+":"+id,t,code(a.n)+" · "+a.titre,pict("pin")));
+        if(![id,t,alias].some(q=>simplifie(q).includes(s)))continue;
+        const html=ligne(prefixe+":"+id,t,code(a.n)+" · "+(zip?sousTitre:a.titre),pict("pin"));
+        (simplifie(t)===s||simplifie(id)===s?lieux:extras).push(html);
       }
+      if(ancien)continue;
       for(const q of Planches.rep(a.n)){
-        if(simplifie(q.titre).includes(s))lignes.push(ligne("autreplan:"+a.n+":"+q.id,q.titre,code(a.n)+" · "+q.type,pict("plans")));
+        if(simplifie(q.titre).includes(s))extras.push(ligne("autreplan:"+a.n+":"+q.id,q.titre,code(a.n)+" · "+q.type,pict("plans")));
       }
       if(a.n!==d.etage)for(const [k,libelle] of Object.entries(a.cotes||{})){
-        if(simplifie(k+" "+libelle).includes(s))lignes.push(ligne("autreref:"+a.n+":"+k,code(a.n)+" · "+k,libelle,pict("book")));
+        if(simplifie(k+" "+libelle).includes(s))
+          (simplifie(k)===s?lieux:extras).push(ligne("autreref:"+a.n+":"+k,code(a.n)+" · "+k,libelle,pict("book")));
       }
     }
+    const lignes=lieux.concat(extras);
     for(const [k,q] of Object.entries(d.refs)){
       if(simplifie(k+" "+q.sources+" "+q.texte).includes(s))
         lignes.push(ligne("ref:"+k,k+" · "+q.support,q.texte.slice(0,105),pict("book")));
@@ -562,7 +572,8 @@
     montrer(titre("Recherche")+baie(lignes));
     function baie(tab){
       if(!tab.length)return '<p>Aucun résultat. Essayez un nom plus court ou le numéro d’un étage.</p>';
-      return '<p class="compact">Lieux, noms, plans et cotes de cette édition, plus les lectures du plateau actif.</p>'+tab.slice(0,72).join("");
+      const message=tab.length>72?"72 premiers résultats sur "+tab.length+". Précisez votre recherche.":"Noms de toutes les cartes, plans, cotes et lectures du plateau actif.";
+      return '<p class="compact">'+message+'</p>'+tab.slice(0,72).join("");
     }
   }
   function clicMode(k){
@@ -665,7 +676,7 @@
       autreplan:()=>{mobile();ouvrir(+v,"plan:"+w);},autreref:()=>{mobile();ouvrir(+v,"ref:"+w);},
       ancien:()=>{const n=+v,rep=n===1?"001-v2":"002-v1";
         if(window.ARCHIVE)location.href="https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/"+rep+"/Aincrad-0"+n+".zip";
-        else location.href="lecteur/premiers.html?etage="+n+(d.etage===3&&n===2&&o.selection==="seuil"?"#interieur:tour-20":"");}
+        else location.href="lecteur/premiers.html?etage="+n+(w?"#"+w:d.etage===3&&n===2&&o.selection==="seuil"?"#interieur:tour-20":"");}
     };
     f[k]?.();
   }
@@ -770,6 +781,7 @@
       else if(clef?.startsWith("trajet:"))route(+clef.split(":")[1]);
       else if(clef?.startsWith("ref:")&&d.refs[clef.split(":")[1]])ref(clef.split(":")[1]);
       else if(clef==="etages"){depart();etages();}
+      else if(clef==="recherche"){depart();mobile();requete.focus();}
       else if(clef==="mesure"){o.regle=false;action("regle");}
       else if(clef==="zone")zone();
       else depart();
@@ -784,7 +796,11 @@
   function lien(){
     fermerSerie(false);
     const [num,k]=location.hash.slice(1).split("/");
-    if(!window.ARCHIVE&&[1,2].includes(Number(num))){location.replace("lecteur/premiers.html?etage="+Number(num));return;}
+    if(!window.ARCHIVE&&[1,2].includes(Number(num))){
+      const id=k?.replace(/^lieu:/,"");
+      const cible=PREMIERS.find(a=>a.n===Number(num)).noms.some(([cle])=>cle===id)?"#"+id:"";
+      location.replace("lecteur/premiers.html?etage="+Number(num)+cible);return;
+    }
     ouvrir(Number(num)||PLATEAUX[0].n,k);
   }
   window.addEventListener("hashchange",lien);

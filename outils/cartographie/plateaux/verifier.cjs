@@ -178,6 +178,54 @@ function ruelles({a,h}){
   }
   return bilan;
 }
+// Test de projet en plan. Les portails et les petits repères ne sont pas
+// des toitures. Les édifices flottants du 004 et la plateforme de Harin
+// sont contrôlés à part. La grille de 10 m ne dit rien des pilotis.
+function assises({a,h}){
+  const {min,max,sin,cos,hypot,PI,abs}=Math;
+  const volumes=[],lieux=Object.fromEntries(a.sites.map(p=>[p.id,p]));
+  let surEau=0;
+  for(const [type,x,y,w,b,angle] of a.objets){
+    if(["arbre","portail","statue","puits","fontaine","horloge","borne","pilier"].includes(type))continue;
+    const t=angle*PI/180,c=cos(t),s=sin(t),rond=a.disques.includes(type);
+    const rayon=rond?w/2:hypot(w,b)/2;
+    const profil=rond?Array.from({length:16},(_,i)=>[rayon*cos(i*PI/8),rayon*sin(i*PI/8)]):
+      [[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[i*c*w/2-j*s*b/2,i*s*w/2+j*c*b/2]);
+    const sol=profil.map(([u,v])=>h(x+u,y+v));
+    sol.push(h(x,y));
+    const nom=a.etage+" · "+type+" ("+x+", "+y+")";
+    assert.ok(sol.every(Number.isFinite),nom+" en dehors du terrain");
+    const proche=id=>hypot(x-lieux[id].x,y-lieux[id].y)<=lieux[id].rayon;
+    const humide=(a.etage===4&&(proche("usco")||proche("poisson")||proche("chantier")))||
+      (a.etage===7&&proche("harin"));
+    if(humide)surEau++;
+    assert.equal(min(...sol)<=1.05,humide,nom+" vérifier la rive");
+    const diff=max(...sol)-min(...sol);
+    assert.ok(diff<=max(3,.22*hypot(w,b)),nom+" dénivelé "+diff.toFixed(2)+" m");
+    volumes.push({nom,x,y,w,b,rond,rayon,c,s});
+  }
+  // Tri selon l'extrémité gauche du cercle circonscrit. Pour les
+  // rectangles, tester les projections sur les deux paires de normales.
+  const touche=(p,q)=>{
+    const dx=p.x-q.x,dy=p.y-q.y;
+    if(hypot(dx,dy)>=p.rayon+q.rayon)return false;
+    if(p.rond&&q.rond)return true;
+    if(p.rond||q.rond){
+      if(q.rond)[p,q]=[q,p];
+      return hypot(max(0,abs(dx*q.c+dy*q.s)-q.w/2),max(0,abs(dx*q.s-dy*q.c)-q.b/2))<p.rayon;
+    }
+    const demi=(m,u,v)=>(abs(m.c*u+m.s*v)*m.w+abs(m.s*u-m.c*v)*m.b)/2;
+    return [p,q].every(({c,s})=>[[c,s],[-s,c]].every(([u,v])=>
+      abs(u*dx+v*dy)<demi(p,u,v)+demi(q,u,v)));
+  };
+  volumes.sort((p,q)=>(p.x-p.rayon)-(q.x-q.rayon));
+  for(const [i,p] of volumes.entries())for(let j=i+1;j<volumes.length;j++){
+    const q=volumes[j];
+    if(q.x-q.rayon>=p.x+p.rayon)break;
+    assert.ok(!touche(p,q),p.nom+" superposé à "+q.nom);
+  }
+  return {assises:volumes.length,surEau};
+}
 function reseau(a){
   const r=require("../../../docs/cartes/lecteur/reseau.js").construire(a);
   const pts=Array.from(r.acces.values());
@@ -219,8 +267,8 @@ if(require.main===module){
   relations(res);
   const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify({
-    ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
+    assises:assises(res),ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
     zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
   }));
 }
-module.exports={lire,relations};
+module.exports={lire,relations,assises};

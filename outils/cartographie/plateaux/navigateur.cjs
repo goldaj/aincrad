@@ -10,7 +10,7 @@ const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={cartes:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
+const resultats={cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
 const erreurs=[];
 async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
@@ -303,17 +303,49 @@ async function mesure(browser,mobile=false){
     await p.mouse.move(...point);
     assert.equal(await p.textContent("#ancre b"),"Étage 075");
     await p.mouse.click(...point);await arrivee(75);
-    if(!await p.evaluate(()=>!!window.ARCHIVE)){
-      await cliquer("etages","header ");await cliquer("ancien:1","#contenu ");
-      await p.frameLocator("iframe").locator("#content h1, #content h2").first().waitFor();
-      assert.equal(await p.locator("nav a[aria-current]").textContent(),"001");
-      await p.locator('a[href="?etage=2"]').click();
-      await p.frameLocator("iframe").locator("#content h1, #content h2").first().waitFor();
-      assert.equal(await p.locator("nav a[aria-current]").textContent(),"002");
+    const autonome=await p.evaluate(()=>!!window.ARCHIVE);
+    const premiers=await p.evaluate(()=>window.PREMIERS);
+    assert.deepEqual(premiers.map(a=>a.n),[1,2]);
+    for(const [nom,id] of [["002","2"],["ウルバス","2:urbus"],["ホルンカ","1:horunka"]]){
+      await p.locator("#requete").fill(nom);
+      const ligne=p.locator('#details [data-act="ancien:'+id+'"]');
+      await ligne.waitFor();
+      assert.equal((await ligne.textContent()).includes("Télécharger le ZIP"),autonome);
+    }
+    if(!autonome){
+      const verifierAncien=async n=>{
+        const titre=p.frameLocator("iframe").locator("#content h1").first();
+        await titre.waitFor();
+        assert.equal(await p.locator("nav a[aria-current]").textContent(),chiffres(n));
+        if(rapide)return;
+        // La navigation par une ancre doit aussi fonctionner dans le HTML
+        // autonome des deux lecteurs antérieurs. Aucun clic sur leurs sources.
+        const noms=premiers[n-1].noms;
+        const iframe=p.frames().find(f=>f.parentFrame()===p.mainFrame());
+        const compte=await iframe.evaluate(async noms=>{
+          let total=0;
+          for(const [id,nom] of noms){
+            history.replaceState(null,"","#"+id);dispatchEvent(new HashChangeEvent("hashchange"));
+            const t=document.querySelector("#content h1")?.textContent;
+            if(!t||id!=="plateau"&&t!==nom)throw Error(id+" · titre attendu "+nom+" · lu "+t);
+            if(++total%6===0)await new Promise(r=>requestAnimationFrame(()=>r(true)));
+          }
+          return total;
+        },noms);
+        assert.equal(compte,noms.length);resultats.anciens+=compte;
+      };
+      await cliquer("ancien:1:horunka","#details ");await verifierAncien(1);
+      if(rapide)assert.equal(await p.frameLocator("iframe").locator("#content h1").first().textContent(),"Horunka");
+      await p.locator('a[href="?etage=2"]').click();await verifierAncien(2);
+      await p.locator('a[href$="/recherche"]').click();await arrivee(3);
+      await p.waitForFunction(()=>document.activeElement?.id==="requete");
+      await p.locator("#requete").fill("ウルバス");await p.keyboard.press("Enter");
+      const urbus=p.frameLocator("iframe").locator("#content h1").first();
+      await urbus.waitFor();assert.equal(await urbus.textContent(),"Urbus");
       await p.locator("nav a").first().click();
       await arrivee(3);assert.ok(await p.locator("#dialogue").isVisible());
       await p.keyboard.press("Escape");
-      console.log("Les deux lecteurs historiques et le retour à l’atlas sont accessibles.");
+      console.log("Horunka, Urbus et le retour à l’atlas sont accessibles.");
     }
     console.log("Mouvements, recherche, calques, seuils et téléchargements conformes.");
     for(const item of entrees){

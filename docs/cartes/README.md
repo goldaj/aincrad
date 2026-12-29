@@ -10,12 +10,12 @@ La deuxième édition adopte une géographie unique pour le travail en 3D. La pr
 
 La route du seuil vers la tour relie Urbus au défilé puis à Taran. Les chemins de Marome et du jardin quittent cet axe. L’édition reprend les 9 920 m de diamètre des [superficies de conception](superficies.md#les-100-étages).
 
-<!-- cartes-2d:403d9aad2a9d3aae -->
+<!-- cartes-2d:266ab8953255a492 -->
 ## Choisir un plateau
 
 **[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)
 
-Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche. Les rangs en or ouvrent une carte. Tapez un nom, même dans sa graphie japonaise lorsqu’elle est renseignée. La colonne de droite donne le contexte du lieu et les limites du dessin. Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.
+Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche. Les rangs en or ouvrent une carte. Tapez un nom, même dans sa graphie japonaise lorsqu’elle est renseignée. La recherche comprend les 251 entrées des deux premiers lecteurs. Essayez Horunka, Urbus ou ウルバス. La colonne de droite donne le contexte du lieu et les limites du dessin. Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.
 
 Le **livre** réunit toutes les cartes, depuis la Cité du Départ. Ouvrez le sommaire de la page 2 et choisissez un étage. Les plans détaillés et les coupes suivent la carte. Les noms liés sur le disque et les numéros de page conduisent aux agrandissements. Le pied de page ramène au plan et au sommaire.
 

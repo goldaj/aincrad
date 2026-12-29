@@ -368,6 +368,36 @@ def dessiner(n, rapide=False):
     return a
 
 
+def premiers():
+    # Relier le nom de la fiche au repère déjà choisi dans chaque ancienne
+    # édition. Ces données servent à la recherche, sans réécrire leurs lecteurs.
+    correspondance = {"Champ ouest": "prairie", "Place du portail de la Cité": "place",
+                      "Église du district est 7": "eglise", "Escarpement de Dalhari": "dalhari",
+                      "Village isolé du livret": "rezeru", "Forêt avant la tour": "sylve"}
+    anciens = []
+    for n, (edition, titre, version) in enumerate((
+        ("001-v2", "La Cité du Départ", "V2"), ("002-v1", "Les terres en table", "V1")
+    ), 1):
+        with (CARTES / edition / "donnees/reperes.csv").open(encoding="utf-8-sig", newline="") as f:
+            noms = [[r["id"], r["nom"]] for r in csv.DictReader(f, strict=True)]
+        ids = {k for k, _ in noms}
+        if len(noms) != len(ids) or any(not re.fullmatch(r"[a-z0-9-]+", k) for k in ids):
+            raise ValueError(f"{edition} · identifiant de lieu")
+        titres = {t: k for k, t in noms}
+        alias = {}
+        for r in table("lieux"):
+            if r["etage"] != edition[:3]:
+                continue
+            nom = r["lieu"]
+            cle = titres.get(nom) or correspondance.get(nom)
+            if cle not in ids or cle in alias:
+                raise ValueError(f"{edition} · rattacher {nom} à sa carte")
+            alias[cle] = " ".join(dict.fromkeys(r[k] for k in
+                ("lieu", "japonais", "autres_formes", "sous_titres_en") if r[k]))
+        anciens.append(dict(n=n, titre=titre, nom=edition, v=version, noms=noms, alias=alias))
+    return anciens
+
+
 def sommaire():
     pinceaux = lire(ICI.parent / "pinceaux.cjs").replace("module.exports = function", "const Pinceaux = function")
     ecrire(CARTES / "lecteur/pinceaux.js", pinceaux)
@@ -385,7 +415,7 @@ def sommaire():
                              cotes={k: v["texte"] for k, v in obj["refs"].items() if k.startswith("C")}))
     diametres = [round(float(r["diametre_equivalent_m"])) for r in table("superficies")]
     ecrire(CARTES / "plateaux.js", "window.PLATEAUX=" + json_court(entrees) +
-           ";\nwindow.FORME=" + json_court(diametres) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
+           ";\nwindow.PREMIERS=" + json_court(premiers()) + ";\nwindow.FORME=" + json_court(diametres) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
 
 
 def ouvrir(n):

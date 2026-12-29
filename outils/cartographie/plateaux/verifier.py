@@ -187,6 +187,7 @@ def verifier(n, bilan):
         input=json_court([vars(c) for c in cadres]).encode(), capture_output=True).stdout)
     bilan["paires"] += distances(n, a, b["reseau"])
     bilan.update(b["ruelles"])
+    bilan.update(b["assises"])
     if len(b["zones"]) != len(cadres) or (n < 100 and b["max"] >= 100):
         diagnostic(n, "Cadres ou plage d’altitude de projet à contrôler")
     for zone, c in zip(b["zones"], cadres):

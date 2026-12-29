@@ -14,7 +14,7 @@
     a[aria-current]{background:#2c4b56;color:white}
     svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
     iframe{width:100%;height:100%;border:0;min-height:0}
-    @media(max-width:500px){nav{padding:0 2px;font-size:12px}a{padding:7px 5px}}
+    @media(max-width:500px){nav{padding:0 2px;font-size:12px}a{padding:7px 5px;gap:4px}}
   </style>
 </head>
 <body>
@@ -23,6 +23,7 @@
     <a href="?etage=1">001</a>
     <a href="?etage=2">002</a>
     <a href="../index.html#003/seuil">003 ↗</a>
+    <a href="../index.html#003/recherche" title="Rechercher dans toutes les cartes" aria-label="Rechercher dans toutes les cartes"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></a>
   </nav>
   <iframe title="Lecteur du plateau"></iframe>
   <script>
@@ -30,7 +31,8 @@
     document.title="Aincrad · Plateau 00"+n;
     document.querySelectorAll("nav a")[n].setAttribute("aria-current","page");
     const cadre=document.querySelector("iframe");
-    cadre.src="../"+(n===1?"001-v2":"002-v1")+"/index.html"+(location.hash==="#interieur:tour-20"?location.hash:"");
+    const ancre=/^#(?:[a-z0-9-]+|interieur:tour-20)$/.test(location.hash)?location.hash:"";
+    cadre.src="../"+(n===1?"001-v2":"002-v1")+"/index.html"+ancre;
     cadre.addEventListener("load",()=>cadre.focus());
   </script>
 </body>

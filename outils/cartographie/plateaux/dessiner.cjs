@@ -242,7 +242,9 @@ for(const p of d.sites){
     for(let i=0;i<24;i++) {
       const a=i*tau/24;
       if(abs(sin(a))<.32||abs(cos(a))<.32)continue;
-      ajouter(i%4?"boutique":"arbre",x+cos(a)*r*.85,y+sin(a)*r*.85,i%4?8:6,6,a+PI/2,true);
+      // Les deux étals côté sud laissent le passage aux deux troncs voisins.
+      const distance=r*([2,10].includes(i)?.89:.85);
+      ajouter(i%4?"boutique":"arbre",x+cos(a)*distance,y+sin(a)*distance,i%4?8:6,6,a+PI/2,true);
     }
   }
   if(d.etage===3&&p.id==="camp-sud"){
