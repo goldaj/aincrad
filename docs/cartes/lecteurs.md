@@ -1393,6 +1393,8 @@ Dans cette variante, une petite ville s'ouvre sur un bois au pied d'un relief et
 
 **Contrôle** — [Presse IF 42](https://gamebiz.jp/news/370661) · [Plan IF 42](https://saoif.nayu.fun/map/?lang=ja#floor/42).
 
+**Autre mention, sans proposition de tracé** — Le compendium Craft v17 propose une fonderie engloutie comme donjon secondaire du 42ᵉ, confirmé par le champ de région. La fiche ne donne ni plan, ni ambiance renseignée, ni illustration architecturale. Ne pas l'assimiler à la galerie de Jewelime d'Integral Factor. [Drowned Foundry](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1409-7850-a1c7-6a86a1692d2f).
+
 ## Étage 043
 
 **[Fiche et passages de référence](../../etages/043.md)** · Aucun paysage identifié · connaissance du SAO initial 0 %
@@ -1518,6 +1520,8 @@ L’auteur étend le jardin du portail de Floria à plusieurs îles sur un lac. 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [D214](../divergences.md#d214)
 
 [Retour aux étages](#accès-par-étage)
+
+**Autre mention, sans proposition de tracé** — Le compendium Craft v17 propose un arboretum de cour comme donjon secondaire du 47ᵉ, confirmé par le champ de région. Aucun plan, aucune ambiance renseignée, ni liaison avec la colline, Floria ou les îles du récit de fans. [Court Arboretum](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1408-7120-a586-1d2d1885c012).
 
 ## Étage 048
 
