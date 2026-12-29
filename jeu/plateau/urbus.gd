@@ -14,8 +14,10 @@ const FOSSILES=209
 const BOUCLES=210
 const MAROME=211
 const FILON=212
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine"}
+const FOURCHE=213
+const REMONTEE=214
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir"}
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
@@ -68,7 +70,7 @@ func construire(p:Node) -> void:
 		prairie.set_shader_parameter(["croix","ravin","marome"][i],Vector4(s[0],s[1],s[2],s[3]))
 	var abords:Dictionary=p.plan.abords
 	var barrieres:Array=abords.barrieres
-	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][1],barrieres[2][1]))
+	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][1],barrieres[2][0]))
 	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
 	# Reprendre le son de bassin de la promenade, en source ponctuelle.
 	# La vallée et les galeries gardent leurs propres ambiances.

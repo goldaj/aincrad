@@ -8,6 +8,7 @@ from math import atan2, cos, sin, tau, pi, hypot
 from random import Random
 
 from ensembles_blender import anneau, radial
+from urbus_plan import contient
 from maillage import (
     X,
     Y,
@@ -352,8 +353,10 @@ def clotures(g):
             avant = q
 
 
-def borne(g, cle, indice):
+def borne(g, cle):
     """Petit échalier en bout d'étude. Il reste visible au-delà de la dernière cote de marche."""
+    # Toujours le premier échantillon après le dernier pas testé.
+    indice = len(g.carte.pistes[cle])
     o = g.lot("Echalier_" + cle, "Limites")
     x, z, _ = g.carte.sillons[cle][indice]
     ax, az, _ = g.carte.sillons[cle][indice - 1]
@@ -363,6 +366,8 @@ def borne(g, cle, indice):
     g.plan["abords"]["barrieres"].append([x, z, a, g.carte.largeurs[cle] + 1.12])
     demi = g.carte.largeurs[cle] * 0.5 + 0.56
     for s in (-1, 1):
+        if not contient(x + n.x * demi * s, z + n.z * demi * s):
+            raise ValueError(f"Échalier hors de la zone de marche · {cle} au point {indice}")
         q = p + n * demi * s
         o.fut(q - Y * 0.26, q + Y * 0.341, 0.294, 0.209, "be9e72", GRÈS, 8)
         o.fut(q + Y * 0.23, q + Y * 1.257, 0.138, 0.117, "8b5337", BOIS, 8)
@@ -559,6 +564,6 @@ def installer(g):
         if (q.x + 4.307) ** 2 + (q.z - 326.42) ** 2 < 0.162:
             continue
         dalle(g, o, q, r.uniform(0.36, 0.79), r.uniform(-0.59, 0.671), r)
-    for cle, k in (("desert", 17), ("relais", 26), ("liaison", 12), ("falun", 109)):
-        borne(g, cle, k)
+    for cle in ("desert", "bassin", "ouest-haut", "falun"):
+        borne(g, cle)
     lisiere.installer(g)

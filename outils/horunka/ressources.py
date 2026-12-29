@@ -112,14 +112,24 @@ def verifier_pistes(chemin, vallee):
     if len(pixels) != w * h or min(w, h) <= 0:
         raise ValueError("Dimensions du champ des chemins d’Urbus")
     n = 0
-    for cle in ("marome", "falun", "dorsale", "mine", "bazar", "relais"):
+    for cle in vallee["pistes"]:
         for x, z, _ in vallee["pistes"][cle]:
-            if cle == "marome" and x < x0:
+            if cle in ("vallon", "desert") and x < x0:
                 continue
             i, j = math.floor((x - x0) * 2), math.floor((z - z0) * 2)
             if not (0 <= i < w and 0 <= j < h) or pixels[j * w + i] * 12 / 255 > 0.68:
                 raise ValueError(f"Axe hors de la chaussée {cle} en {x}, {z}")
             n += 1
+    for voie in vallee["marome"]["acces"] + vallee["marome"]["rues"]:
+        for (x,z),(a,b) in zip(voie, voie[1:]):
+            pas = math.ceil(math.hypot(a-x, b-z)*4)
+            if pas <= 0:
+                raise ValueError("Segment de rue vide à Marome")
+            for k in range(pas+1):
+                i, j = math.floor((x-x0+(a-x)*k/pas)*2), math.floor((z-z0+(b-z)*k/pas)*2)
+                if not (0 <= i < w and 0 <= j < h) or pixels[j*w+i] * 12 / 255 > 1.14:
+                    raise ValueError("Sentier de Marome interrompu dans le champ des chemins")
+                n += 1
     print(n, "points du champ des chemins d’Urbus vérifiés.")
 
 
@@ -137,22 +147,30 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 37
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 42
+            or len(vallee["marome"]["acces"]) != 22
             or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
             or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
             or pistes["dorsale"][0][:2] != vallee["annexes"][1][-1]
             or pistes["dorsale"][-1] != [1095, 950, 2.46]
             or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais"}
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "ouest-haut"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]
             or pistes["creux"][-1] != pistes["liaison"][0]
+            or pistes["couloir"][0] != pistes["pont"][0]
+            or pistes["ouest-haut"][0] != pistes["liaison"][0]
+            or pistes["liaison"][-1] != pistes["relais"][-1]
+            or pistes["bassin"][0] != pistes["relais"][-1]
+            or math.dist(pistes["couloir"][-1], pistes["liaison"][219]) > .46
+            or vallee["faille"]["lit"][32] != [-830, 1130, -4]
+            or vallee["faille"]["lit"][-1][:2] != [-390, 1590]
             or any(t[2] != 6 for t in pistes["pont"])
             or pistes["herbes"][-1] != pistes["vallon"][0]
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]

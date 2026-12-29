@@ -10,7 +10,7 @@ import argparse
 import csv
 from itertools import pairwise
 import json
-from math import dist, fsum, isfinite
+from math import atan2, dist, fsum, isfinite, pi, sqrt
 from pathlib import Path
 import sys
 
@@ -65,6 +65,36 @@ def contour(scene):
                 not t or (voisin and max(t) - min(t) < EPS), f"Contour croisé aux côtés {i + 1}, {j + 1}"
             )
     return bords
+
+
+def emprise(bords, rayon):
+    """Aire du contour du jeu à l’intérieur du disque, sans le fond visible.
+
+    Une arête est découpée aux intersections avec le cercle. À l'intérieur,
+    le triangle signé donne sa contribution. À l'extérieur, compter le
+    secteur circulaire correspondant. Le résultat ne mesure pas la pente.
+    """
+    verifier(isfinite(rayon) and rayon > 0, "Rayon de plateau inattendu")
+    contributions = []
+    for (x, y), (a, b) in bords:
+        u, v = a - x, b - y
+        norme = u*u + v*v
+        projection = x*u + y*v
+        delta = projection**2 - norme*(x*x + y*y - rayon**2)
+        parametres = [0., 1.]
+        if delta >= 0:
+            for t in ((-projection - sqrt(delta))/norme, (-projection + sqrt(delta))/norme):
+                if EPS < t < 1.-EPS:
+                    parametres.append(t)
+        for t, w in pairwise(sorted(set(parametres))):
+            i, j = x + t*u, y + t*v
+            k, l = x + w*u, y + w*v
+            croix = i*l - j*k
+            if (i+k)**2 + (j+l)**2 <= 4*rayon**2:
+                contributions.append(croix)
+            else:
+                contributions.append(rayon**2 * atan2(croix, i*k+j*l))
+    return abs(fsum(contributions))*.5
 
 
 def contient(p, bords):
@@ -189,6 +219,10 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
             proches([x0 + x + dx, z0 + z + dz], reperes["borne"], "visée de la rose")
             a, _, b = jeu["rose"]
             proches([x0 + a, z0 + b], reperes["borne"], "pierre de la rose")
+        elif nom == "couloir":
+            fond = jeu["faille"]["lit"]
+            verifier(dist(fond[-13][:2], [x + dx, z + dz]) <= 0.001, "Visée de la remontée")
+            proches([x0 + fond[-1][0], z0 + fond[-1][1]], reperes["remontee"], "sortie de la faille")
         else:
             verifier(
                 any(dist(p[:2], [x + dx, z + dz]) <= 0.001 for p in jeu["pistes"][nom]),
@@ -234,8 +268,15 @@ def bilan(racine, secteurs, detail):
     controler_scene(jeu, voies, reperes, plans, zones[0])
     dedans = {k for k, p in reperes.items() if any(contient(p, zone) for zone in zones)}
     print(f"002 V1 · {len(zones)} contour(s) en plan, bords inclus · qualité et accessibilité non évaluées")
+    rayon = float(lire(dossier / "traces.json")["rayon"])
+    aire = emprise(zones[0], rayon)
+    disque = pi * rayon**2
     print(
-        f"Repères par centre · {len(dedans)} dedans et {len(reperes) - len(dedans)} dehors sur {len(reperes)}"
+        f"Sol · contour du jeu seul · {aire/1e6:.4f} / {disque/1e6:.4f} km² "
+        f"· {100*aire/disque:.2f} % du disque en projection horizontale"
+    )
+    print(
+        f"Repères par centre · {len(dedans)} dedans et {len(reperes) - len(dedans)} dehors sur {len(reperes)} · {100*len(dedans)/len(reperes):.2f} %"
     )
     if detail:
         print("Dans le contour ·", ", ".join(sorted(dedans)))
@@ -269,6 +310,7 @@ def bilan(racine, secteurs, detail):
         vide = sum(m < EPS for m, _ in longueurs)
         print(
             f"{titre} · {sum(m for m, _ in longueurs):.2f} / {sum(t for _, t in longueurs):.2f} m "
+            f"· {100*fsum(m for m, _ in longueurs)/fsum(t for _, t in longueurs):.2f} % "
             f"· {plein} entiers, {len(longueurs) - plein - vide} partiels, {vide} hors contour"
         )
 

@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -701,7 +701,7 @@ func _groupe_002(i:int) -> void:
 		for k in lieux_002.size():
 			var b:=lieux_002[k]
 			b.visible=k in membres
-			if b.visible: b.position.y=180.+membres.find(k)*27.
+			if b.visible: b.position.y=202.+membres.find(k)*24.
 		carte.queue_redraw()
 
 func _ouvrir_groupe_002(nom:String) -> void:
@@ -741,6 +741,16 @@ func _signet(dedans:bool) -> void:
 	retour_halte.disabled=nom.is_empty()
 	retour_halte.tooltip_text="Retrouver la position et le regard enregistrés sur cet ordinateur."
 
+func _ligne_002(b:Button,dimensions:Vector2) -> void:
+	# La surface active ne doit pas recouvrir la ligne suivante.
+	for etat in ["normal","hover","pressed","focus"]:
+		var fond:=b.get_theme_stylebox(etat)
+		fond.content_margin_top=0.
+		fond.content_margin_bottom=0.
+		fond.content_margin_left=6.
+		fond.content_margin_right=6.
+	b.size=dimensions
+
 func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
@@ -772,7 +782,8 @@ func _plan_passage() -> void:
 	lieux_002.clear()
 	if souterrain=="Urbus":
 		for nom:String in PARCOURS_002:
-			var r:=Rect2(644+80*secteurs_002.size(),137,77,33)
+			var idx:=secteurs_002.size()
+			var r:=Rect2(644+(idx%3)*134,134+floori(idx/3.)*32,130,29)
 			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
 			bouton.add_theme_font_size_override("font_size",13)
 			bouton.size=r.size
@@ -783,7 +794,9 @@ func _plan_passage() -> void:
 	var groupes:bool=souterrain=="Urbus"
 	var lignes:=9 if groupes else int(d.stations.size())
 	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
-	if groupes: pas_etape=27
+	if groupes:
+		ys=202.
+		pas_etape=24
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
@@ -795,7 +808,7 @@ func _plan_passage() -> void:
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size",14 if groupes else 15)
 		if groupes:
-			b.size=zone.size
+			_ligne_002(b,zone.size)
 			lieux_002.append(b)
 		b.mouse_entered.connect(func():_voir_etape(i,t))
 		b.focus_entered.connect(func():_voir_etape(i,t))
@@ -810,11 +823,11 @@ func _plan_passage() -> void:
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
-		if groupes: cadre=Rect2(644+(j%2)*202,512+floori(j*.5)*25,193,23)
+		if groupes: cadre=Rect2(644+(j%2)*202,512+floori(j*.5)*22,193,21)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
 		if double_colonne:
-			b.add_theme_font_size_override("font_size",15)
-			if groupes: b.size=cadre.size
+			b.add_theme_font_size_override("font_size",14 if groupes else 15)
+			if groupes: _ligne_002(b,cadre.size)
 		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
 	var depart:=0

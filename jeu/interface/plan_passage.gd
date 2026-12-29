@@ -206,6 +206,8 @@ func _draw() -> void:
 		while t<size[i]:
 			draw_line(u*t,u*t+v*size[1-i],fond,1.)
 			t+=pas_grille/pas
+	if plan.has("faille") and trace:
+		_ligne(plan.faille.lit,maxf(2.4,1.8/pas),Color("7eccc8"))
 	for marge in [3.2,0.]:
 		var bord:bool=marge>0.
 		var teinte:=Color("365763") if bord else SOL
@@ -302,6 +304,9 @@ func _draw() -> void:
 				if i==28: cible=q+Vector2(-35.,17.)
 				if i==35: cible=q+Vector2(-20.,-22.)
 				if i==36: cible=q+Vector2(7.,-34.)
+				if i==37: cible=q+Vector2(-14.,-31.)
+				if i==38: cible=q+Vector2(21.,-27.)
+				if i==41: cible=q+Vector2(5.,-31.)
 			if pas<1.6 and i==32: cible=q+Vector2(-27.,7.)
 			if pas<1.6 and i==31: cible=q+Vector2(19.,-23.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:

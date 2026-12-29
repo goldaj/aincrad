@@ -363,6 +363,7 @@ def _campagne(g):
                 )
                 if (
                     hypot(q.x - 2121, q.z - 2121) < 99.0
+                    or hypot(q.x - 895., q.z - 2516.) < 3.36
                     or g.carte.mesure(q.x, q.z, g.carte.v) < 2.57
                 ):
                     continue

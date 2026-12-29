@@ -2,6 +2,18 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La boucle de la fourche
+
+29 décembre, après `64c38c5`. Les [deux rives](passages.md#la-fourche-et-le-fond-de-la-faille) desservent la fourche à 1 403,66 m du creux et à 2 380,49 m par la route des relais depuis Marome. Le chemin du couloir rejoint celui du creux, à 46 cm du point d’échantillonnage le plus proche. La même chaussée poursuit jusqu’à la fourche. Les deux amorces suivantes mesurent 115 m vers le bassin et 145 m vers l’ouest. Depuis le fond du ravin, un parcours indépendant de 745,25 m au sol en projection horizontale rejoint la rive haute. Pente maximale mesurée sur les tronçons de cette ligne, 10,23 %.
+
+Le premier essai retrouve les largeurs de marche sur les 17 voies de surface. Sur la remontée, aucun choc ni pas perdu dans les deux sens. Trois défauts sont relevés. Deux barrières étaient derrière la limite de marche. Les marges des boutons de la carte laissaient les surfaces de clic se recouvrir. Le générateur utilise maintenant le premier échantillon après le dernier pas de la piste et vérifie que les deux pieds de chaque échalier sont à l’intérieur. La carte répartit ses six groupes sur deux lignes et réduit les marges intérieures.
+
+Le premier passage sur le terrain découpé retrouve les 4 882 appuis dont 1 815 sondes de couture. Au départ, 36 secteurs sur 7 060 sont chargés, soit 2 788 triangles de contact sur 764 654. Le maximum observé en sondage à distance atteint 92 secteurs. La pointe de 243 ms sur un déplacement du test demande une reprise des mesures après les opérations de disque. Le résultat ne préjuge pas du temps d’une image en jeu.
+
+Après correction, la marche de la fourche passe les 58 contrôles, y compris quatre atterrissages. La deuxième mesure sur le terrain donne un 95ᵉ centile à 1,289 ms et une pointe à 53,812 ms. La [vue du départ](passages/fourche_depart_ravin.png) suit la direction du lit. Le cairn a été décalé à 4,62 m du tronc et les derniers bancs rocheux ont été enfoncés dans le versant. La reprise sur cette géométrie donne de nouveau 58 contrôles réussis, 50 pour les 41 vues et 9 pour les secteurs. Sur les mêmes 4 882 sondes, on retrouve tous les appuis avec un écart maximal de 6,27 cm, un 95ᵉ centile de 1,168 ms et une pointe de 31,666 ms. Les variations entre essais ne permettent pas d’attribuer l’écart de durée à une cause précise.
+
+Les trois lignes de jonction aux coordonnées X = −425 m, Z = 900 m et X = 1 220 m partagent respectivement 328, 772 et 748 sommets, positions et UV comprises. Avant le déplacement du cairn, les 21 contrôles du chargement donnent 5 515 808 choix de relais sans erreur. Vérifier de nouveau sur l’exécutable après le rangement du champ des chemins.
+
 ## De la jonction au filon
 
 29 décembre, sur le chantier du 002. Les [accès au village](passages.md#de-marome-au-filon) reprennent une seule chaussée jusqu’à la place. Depuis le carrefour d’Urbus, le tracé mesure 2 872,03 m. Le dernier tronçon de 1 588,58 m porte aussi le nom de voie des provisions. Le centre du village est à 2 999,55 m à vol d’oiseau du centre d’Urbus. La rue du bazar ajoute 50,16 m jusqu’à l’approche du seuil. La mine est à 560,28 m par le chemin. Les 125 premiers mètres vers le relais restent ouverts.

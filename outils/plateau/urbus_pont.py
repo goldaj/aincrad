@@ -8,6 +8,7 @@ from random import Random
 from maillage import X, Y, Z, V, ROC, MOUSSE, PLEIN, melange, rotation
 from urbus_plan import DOSSIER, contient, local, lire
 from urbus_vallon import _joint
+import urbus_fourche
 
 O = V((-830.0, 0.0, 1130.0))
 U = (Z - X) / sqrt(2.0)
@@ -305,7 +306,7 @@ def _racine_rive(o, p, s, a, r):
 
 def _paturages(g):
     r = Random(215374)
-    for cle, debut in (("ravin", 22), ("pont", 0), ("creux", 0), ("liaison", 0)):
+    for cle, debut in (("ravin", 22), ("pont", 0), ("creux", 0), ("liaison", 0), ("couloir", 0), ("bassin", 0), ("ouest-haut", 0)):
         voie = g.carte.pistes[cle]
         for (x, z, _), (a, b, _) in zip(voie[debut:], voie[debut + 1 :]):
             u, _, n = rotation(atan2(b - z, a - x))
@@ -346,7 +347,9 @@ def _paturages(g):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (-1310 < x < 80 and 495 <= z < 1500 and contient(x, z)):
+            if not (-1310 < x < 1019 and 495 <= z < 2599 and contient(x, z)):
+                continue
+            if (z < 1500 and x >= 80) or (abs((z - 1130)-(x+830)-62.2)<110 and 322<(z-1130)+(x+830)<890):
                 continue
             if x < -486 and z < 955:
                 continue
@@ -521,5 +524,6 @@ def installer(g):
         _paturages(g)
         _bosquet(g)
         _alluvions(g)
+        urbus_fourche.installer(g)
     finally:
         g.appuis = principal

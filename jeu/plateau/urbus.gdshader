@@ -120,7 +120,6 @@ void fragment() {
 			largeur=mix(largeur,midi.y,smoothstep(51.,62.,coupe.x));
 			largeur=mix(largeur,midi.z,smoothstep(1375.,1386.,rue.y));
 			ecart*=4.76/largeur;
-			if(abs(coupe.y)<15. && abs(coupe.x)<21. && monde.y<5.92) ecart=14.;
 		} else if(rue.x < -140.) {
 			float largeur=mix(largeurs.w,ouest.x,smoothstep(1063.,1077.,-rue.x));
 			ecart*=4.76/mix(largeur,ouest.y,smoothstep(1633.,1647.,-rue.x));
@@ -136,6 +135,9 @@ void fragment() {
 			float axe=texture(chemins,relatif/emprise.zw).r*12.;
 			ecart=mix(ecart,axe,smoothstep(1.,11.,min(marge_pistes.x,marge_pistes.y)));
 		}
+		// Au droit du pont les deux sols partagent la même vue de dessus.
+		if(abs(coupe.y)<15. && abs(coupe.x)<21. && monde.y<5.92) ecart=14.;
+		coupe.x-=44.*smoothstep(250.,490.,coupe.y);
 		float sentier=max(smoothstep(151.,194.,-rue.x),
 				smoothstep(161.,237.,rue.y)*(1.-smoothstep(153.,205.,abs(rue.x))));
 		sentier=max(sentier,smoothstep(251.,352.,rue.y)*smoothstep(80.,161.,rue.x));
@@ -150,8 +152,8 @@ void fragment() {
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
-		if (rue.y>2180. && rue.x>1720. && rue.x<2120.) fin=max(fin,rue.y-bouts.y);
-		if(sud_ouest) fin=max(fin,rue.y-bouts.z);
+		if (rue.y>1960. && rue.x<36. && rue.x> -96.) fin=max(fin,rue.y-bouts.y);
+		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
 		// source réutilise la poudre. Ailleurs éviter les lectures de sol
@@ -238,7 +240,7 @@ void fragment() {
 			float paille_seche=smoothstep(.287,.746,foin*.522+ep*.246+lande*.311);
 			prairie=mix(prairie,prairie*vec3(1.73,1.08,.706),pres*(.13+.757*paille_seche));
 			float lit_pont=(1.-smoothstep(5.41,6.,monde.y))*(1.-smoothstep(13.,23.,abs(coupe.x)))
-					*(1.-smoothstep(174.,238.,abs(coupe.y)));
+					*(1.-smoothstep(174.,238.,-coupe.y))*(1.-smoothstep(524.,603.,coupe.y));
 			// Talweg à sec. Les sables clairs soulignent le bord d'un bras
 			// sinueux. Les éclats plus sombres s'accumulent au pied des lits.
 			if(lit_pont>.001) {
@@ -261,6 +263,15 @@ void fragment() {
 			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
 		}
 		teinte=mix(prairie,poudre,chemin);
+		// Depuis le haut, suivre les cailloux jusqu’au premier décrochement du lit.
+		if(coupe.y>535. && coupe.y<653. && abs(coupe.x)<55.) {
+			float entree=coupe.x+29.8578644*smoothstep(576.,636.3961,coupe.y);
+			float trace_fond=abs(entree)+1.373*foin+.694*grain+.557*ep;
+			float fond=smoothstep(535.,573.,coupe.y)*(1.-smoothstep(629.,640.,coupe.y));
+			float limon=(1.-smoothstep(2.139,4.039,trace_fond))*fond;
+			vec3 terre_fond=vec3(.503,.338,.202)*(.517+.317*ep+.331*grain+.267*lit);
+			teinte=mix(teinte,terre_fond,limon*.937);
+		}
 		// Calcaire de la place et du puits, puis terre tassée vers les clos.
 		if (place<104.) {
 			float cour=chemin*(1.-smoothstep(68.,96.,place));
