@@ -59,7 +59,7 @@ Les textes et images d’origine restent dans les exemplaires consultés. L’at
 | [AJ08](08.md#décor-de-production-du-bord-deau) | 26 images, 07:01, 07:05–07:49 par pas de 2 s, 07:30 et 07:50 ; 11 images complémentaires 07:56–08:05 et 10:35 | Revue par fenêtres. |
 | [AJ09](09.md) | 7 images 10:39–10:41 et 16:34–16:37 | Revue par fenêtres. |
 | [AJ11](11.md#vue-de-production-sans-le-montage-narratif) | 9 images, 00:35–01:00 à instants ciblés | Revue par fenêtres. |
-| [AJ13](13.md) | 91 instants réguliers 00:00–15:00 (10 s), 13 ciblés distincts, 20 vues privées liées in situ | Suite 15:10–20:00. |
+| [AJ13](13.md) | 121 instants réguliers 00:00–20:00 (10 s), 19 ciblés distincts, 26 vues privées liées in situ | Suite 20:10–fin. |
 
 **514 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09, 88 AJ02, dont frontières répétées, 79 AJ03 dont frontières répétées, 79 AJ04 dont frontières répétées, 93 AJ05 dont deux frontières répétées). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
 
