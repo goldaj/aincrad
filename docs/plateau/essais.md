@@ -2,6 +2,64 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Recette Windows du disque du 002
+
+**29 décembre 2026 · Branche `decors/002-reliefs`.** La version de travail d’Aincrad garde la base 0.6.2. L’export des sources `f05b193` inclut les deux tours jouables, les 48 départs de la vallée et la [vue de la falaise](#la-lueur-au-pied-de-la-falaise). Aucun ajout de la branche parallèle du 001. Les mises à jour de la documentation jusqu’à `25029b3` laissent identiques le jeu, ses sources de volumes et ses outils. Les contrôles et les images brutes restent sur le poste, hors dépôt public.
+
+| Archive locale | Fichiers | Octets | SHA-256 du ZIP |
+|---|---:|---:|---|
+| Avant la trouée | 14 | 1 199 494 386 | `5ea05947184372c338dc542fa2d31f6093a6007de156d90fa25192b927fea360` |
+| Après la trouée | 14 | 1 199 518 988 | `54b25485f132ec08c98220731f0eb621f85abc32269680abb4a3ea0a2d5f095b` |
+
+### Les 27 visites
+
+Le [lanceur](../../outils/plateau/visites_002.py) ouvre des sessions successives sans rendu, avec préférences isolées et sortie sonore factice. La première série a relevé un écart sur 2 424 contrôles, dans la forêt. La [confrontation au maillage](#la-lueur-au-pied-de-la-falaise) a fait corriger l’attente du contrôle de visée. Sur la seconde archive, chacun des 27 rapports porte la mesure attendue de sa visite. Les comptes des journaux et des rapports concordent, les processus se terminent normalement et les empreintes des fichiers `Aincrad.exe` et `Aincrad.pck` avant et après essai correspondent aussi aux octets relus dans le ZIP.
+
+**2 426 contrôles sur 2 426 réussis.** Les 543 mesures de marche qui enregistrent ensemble distance, chocs, perte d’appui, pas vertical et reprises représentent 234,50 km cumulés, avec répétitions, retours et liaison du 001. Aucun choc, perte d’appui ou rattrapage enregistré sur ces séquences. La longueur des 48 tracés de surface du 002 en plan reste 57,37 km. Les deux sens dans la deuxième tour représentent 14,29 km parcourus. Le contrôle distinct de ses 1 981 branches latérales a fait 64 491 sondages, sans défaut.
+
+| Essai | Contrôles | Essai | Contrôles | Essai | Contrôles |
+|---|---:|---|---:|---|---:|
+| Transferts | 30 | Parvis | 75 | Mare | 77 |
+| Secteurs | 10 | Forêt | 72 | Craie | 85 |
+| Balcon | 32 | Cuvette | 69 | Terrasses | 100 |
+| Galerie | 39 | Fourche | 71 | Faluns | 96 |
+| Taran | 185 | Marome | 125 | Oued | 110 |
+| Traversée | 405 | Boucles | 57 | Confins | 110 |
+| Liaison du 001 | 162 | Levant | 60 | Jardin | 107 |
+| Tour du 002 | 161 | Pont | 60 | Réouvertures | 21 |
+| Annexes du 002 | 23 | Savane | 62 | Toits | 22 |
+
+La réouverture de la vallée dans le même processus après libération prend 6,12, 5,38 et 5,32 secondes. Sur un plateau déjà chargé, la médiane des six sélections par la carte est de 129,87 ms, avec un maximum de 522,23 ms pour les hautes herbes. Le contrôle des secteurs retrouve 18 978 sondages dont 6 867 aux joints, écart maximal 6,89 cm et aucune reprise. Les relevés du chargement donnent un 95ᵉ centile à 1,23 ms et un maximum à 28,79 ms. Ces mesures sans affichage ne donnent pas le temps de présentation de la première image.
+
+### Images et fluidité du disque
+
+Hors des 27 essais, les deux albums du balcon de la dernière archive passent chacun 48 contrôles, dont la lueur depuis la prairie. La simulation stéréo Quest passe 37 contrôles du jeu. Les passages et la visite du 002 restent réservés au PC sur écran. Aucun essai au casque ni écoute sur le poste. Les arrêts autrefois inachevés de quelques sessions Mobile ne se sont pas reproduits sur cette archive. Leur cause reste à établir.
+
+Les commandes `--ascension --cadence --mesure=2`, `--abords --cadence --mesure=2` et `--abords --taran --cadence --mesure=2` ont été lancées deux fois sur la livraison finale, avant et après les visites. PC partagé, GTX 1070, Équilibré à 100 %, 1 920 × 1 080, affichage isolé. Les stations du 002 donnent les temps en millisecondes par image. Chaque paire conserve l’ordre des essais.
+
+| Station | Médianes | 95ᵉ centiles |
+|---|---:|---:|
+| Falaise | 11,41 et 11,12 | 12,23 et 12,67 |
+| Marché d’Urbus | 11,73 et 11,59 | 12,57 et 12,74 |
+| Place d’Urbus | 10,06 et 9,99 | 10,91 et 10,50 |
+| Balcon des marches | 10,12 et 10,31 | 11,12 et 11,23 |
+| Sortie sud | 13,42 et 13,69 | 14,52 et 14,89 |
+| Carrefour | 15,37 et 14,91 | 16,60 et 16,34 |
+| Pâture | 13,97 et 13,87 | 15,49 et 14,72 |
+| Coude | 14,18 et 14,00 | 14,88 et 14,99 |
+| Herbes | 11,85 et 11,93 | 13,06 et 12,82 |
+| Balcon des marches au départ de la série Taran | 10,71 et 10,16 | 30,76 et 10,96 |
+| Grands fûts | 20,94 et 20,00 | 32,18 et 21,01 |
+| Lisière | 17,38 et 16,57 | 19,25 et 17,65 |
+| Bois avant la porte | 23,60 et 22,94 | 25,29 et 24,66 |
+| Porte du bois | 13,48 et 13,49 | 14,47 et 14,60 |
+| Place de Taran | 16,26 et 16,38 | 16,75 et 17,67 |
+| Source de Taran | 16,84 et 16,41 | 18,36 et 17,47 |
+| Escalier de Taran | 9,14 et 9,06 | 10,42 et 10,57 |
+| Porte est | 20,15 et 20,05 | 20,98 et 21,94 |
+
+Le bois avant la porte de Taran demeure le plus coûteux en médiane, à près de 21,16 millions de primitives et 1 170 appels. Cela représente environ 42 à 44 images par seconde sur ces courtes séquences. Le premier passage de la série Taran présente aussi deux pointes au balcon et aux grands fûts. Ne pas généraliser à tout le trajet. Le plein détail, Ultra et Max restent à mesurer sur le PC plus puissant retenu par le propriétaire. Ces essais ne mesurent ni le confort en réalité virtuelle ni l’appréciation de la fidélité des vues par le propriétaire.
+
 ## La lueur au pied de la falaise
 
 Le passage japonais du livret *Curable Pain*, [p. 10–11](https://sao-p.net/bddvd/sample/), place l’indice lumineux à l’ouest-sud-ouest depuis le bas. Sur la [vue d’origine](passages/prairie_avant_lueur_basse_4200.png), à 4 200 m de portée, les arbres cachaient la ville. Le jeu filtre 65 arbres du premier semis dans une bande irrégulière entre 54 et 288 m en avant du visiteur. Les mêmes troncs disparaissent des contacts, soit 1 040 triangles de moins. Les autres arbres restent en place. La clairière reçoit 1 029 groupes d’herbes et de fleurs. [Même visée en journée](passages/prairie_lueur_basse_4200.png) et [avec F6](passages/prairie_soir_lueur_4200.png), PC, 29 décembre. La portée du joueur reste prioritaire. À 750 m, la ville est hors portée depuis ce pied.
