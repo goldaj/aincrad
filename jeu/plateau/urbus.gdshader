@@ -3,6 +3,20 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
 uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
 varying vec3 monde;
+// Dans la même base que les échantillons de la carte 002. Un départ et
+// un vecteur par branche pour conserver les trois largeurs au carrefour.
+uniform vec4 croix;
+uniform vec4 ravin;
+uniform vec4 marome;
+uniform vec4 largeurs;
+uniform vec3 bouts;
+uniform vec2 source;
+
+float orniere(vec2 p, vec4 axe, float largeur) {
+	vec2 v=p-axe.xy;
+	float t=clamp(dot(v,axe.zw)/dot(axe.zw,axe.zw),0.,1.);
+	return length(v-t*axe.zw)*4.76/largeur;
+}
 
 void vertex() {
 	monde = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
@@ -17,6 +31,10 @@ void fragment() {
 	float ep=texture(bruit,xz*.066).r;
 	float grain=texture(bruit,xz*.833).r;
 	float lande=texture(bruit,xz*.011).r;
+	vec3 paroi=monde*.201;
+	vec3 dx=dFdx(paroi);
+	vec3 dy=dFdy(paroi);
+	vec3 relief=vec3(0.);
 	Surface m;
 	vec3 teinte;
 	if (rayon<148.3) {
@@ -58,8 +76,8 @@ void fragment() {
 			// Pétales en pierre verte, âme en terre cuite et deux fils de cuivre.
 			float az=cos(7.*angle+1.570796);
 			float ruban=abs(rayon-12.-1.24*az);
-			float croix=abs(rayon-12.+1.24*az);
-			float trait=min(min(ruban,croix),min(abs(rayon-9.83),abs(rayon-14.17)));
+			float entree=abs(rayon-12.+1.24*az);
+			float trait=min(min(ruban,entree),min(abs(rayon-9.83),abs(rayon-14.17)));
 			float cuivre=1.-smoothstep(.022-marge,.047+marge,abs(trait-.173));
 			float vert=1.-smoothstep(.064-marge,.114+marge,trait);
 			float fuseau=1.-smoothstep(.86-marge,1.+marge,abs(rayon-12.)+1.02*(1.-abs(az)));
@@ -75,10 +93,24 @@ void fragment() {
 	} else {
 		Surface gazon=scan(12.,xz*.264,pente*.264,pente_y*.264);
 		Surface terre=scan(11.,xz*.298,pente*.298,pente_y*.298);
-		float piste=abs(UV.x)+.791*(ep-.5)+.452*(grain-.5);
-		float trace=abs(abs(UV.x)-.983+.239*(ep-.5));
-		float chemin=(1.-smoothstep(1.86,2.9,piste))*(1.-smoothstep(5.,9.,UV.y));
+		float ecart=abs(UV.x);
+		if(rue.x < -140.) ecart*=4.76/largeurs.w;
+		ecart=mix(ecart,12.,smoothstep(5.,9.,UV.y));
+		if (rue.y>143. && rue.x<175.) {
+			float sud=min(orniere(rue,croix,largeurs.x),orniere(rue,ravin,largeurs.y));
+			ecart=min(ecart,min(sud,orniere(rue,marome,largeurs.z)));
+		}
+		float sentier=max(smoothstep(151.,194.,-rue.x),
+				smoothstep(161.,237.,rue.y)*(1.-smoothstep(153.,205.,abs(rue.x))));
+		float piste=ecart+.791*(ep-.5)+.452*(grain-.5);
+		piste+=sentier*((.63*lande+.37*ep-.5)*1.59+(grain-.5)*.49);
+		float trace=abs(ecart-.983+.239*(ep-.5));
+		float chemin=1.-smoothstep(1.86,2.9,piste);
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
+		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
+		float fin=bouts.x-rue.x;
+		if (rue.y>300.) fin=max(fin,max(rue.x-bouts.y,rue.y-bouts.z));
+		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		m=transition(gazon,terre,chemin);
 		vec3 prairie=mix(vec3(.109,.225,.043),vec3(.407,.557,.124),smoothstep(.122,.843,.48*lande+.34*ep+.18*grain));
 		prairie*=clamp(.24+3.16*dot(gazon.albedo,vec3(.25,.5,.25)),.3,1.53);
@@ -86,21 +118,63 @@ void fragment() {
 		float sillon=(1.-smoothstep(.061,.218,trace))*(.44+.56*ep);
 		poudre*=.918+.164*grain-.244*sillon;
 		poudre=mix(poudre,prairie,.324*smoothstep(.52,.795,grain)*smoothstep(1.48,2.52,piste));
-		float motte=(1.-smoothstep(.09,.684,abs(UV.x)))*smoothstep(.44,.8,.44*lande+.644*ep);
+		float motte=(1.-smoothstep(.09,.684,ecart))*smoothstep(.44,.8,.44*lande+.644*ep);
 		poudre=mix(poudre,prairie,motte*.531);
 		float prairie_humide=smoothstep(.4,.8,texture(bruit,xz*.034).r);
 		prairie=mix(prairie,prairie*vec3(.68,.91,1.21),prairie_humide*.95);
 		float roche=smoothstep(.596,.74,grain*.727+.338*ep);
 		poudre*=.813+.19*roche+.214*lande;
+		float paille=smoothstep(188.,286.,-rue.x+26.*(ep-.5))*smoothstep(-128.,-53.,rue.y)
+				*(1.-smoothstep(137.,253.,rue.y));
+		prairie=mix(prairie,prairie*vec3(1.62,1.025,.87)+vec3(.039,.004,.003),paille*(.4+.6*lande));
+		poudre*=mix(vec3(1.),vec3(1.08,.91,.73),paille);
+		if(sentier>.0) {
+			float sable=texture(bruit,xz*vec2(.362,.259)+grain*.019).r;
+			float gravier=texture(bruit,xz*3.79).r;
+			float galet=smoothstep(.72,.884,gravier*.72+.28*sable);
+			float bord=smoothstep(.51,.81,sable*.49+grain*.541);
+			poudre*=1.+sentier*((sable-.446)*.411+.53*galet-.148*sillon);
+			float centre_piste=(1.-smoothstep(.31,.82,ecart))*smoothstep(.42,.794,ep);
+			poudre=mix(poudre,prairie,sentier*(.38*centre_piste+.678*bord*smoothstep(1.05,2.38,piste)));
+			prairie*=1.+sentier*.44*(sable-.371);
+			// Terre tassée et humide à l'abord des dalles de la source.
+			float frais=1.-smoothstep(.69,2.69,length((rue-source)*vec2(.841,.67))+.52*grain);
+			prairie=mix(prairie,poudre*vec3(.439,.53,.572),frais);
+		}
 		teinte=mix(prairie,poudre,chemin);
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
+		float versant=smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y));
 		if(abs(n.y)<.8){
 			float k=smoothstep(.34,.81,abs(n.y));
 			teinte=mix(vec3(.372,.193,.085)*(.44+.79*ep+.26*grain),teinte,k);
+		}
+		// Surligner les lits de grès qui ressortent des pentes de la falaise.
+		// La prairie garde son grain dans le plan horizontal, la pierre entre
+		// par les deux autres axes, sans étirement à la naissance de la paroi.
+		float pente_roc=versant*(1.-smoothstep(.59,.929,abs(n.y)+.154*(lande-.5)+.07*(ep-.5)));
+		if(pente_roc>.001) {
+			float est=abs(n.x)/max(.001,abs(n.x)+abs(n.z));
+			est=smoothstep(.15,.85,est);
+			Surface est_ouest=scan(7.,paroi.zy,dx.zy,dy.zy);
+			Surface nord_sud=scan(7.,paroi.xy,dx.xy,dy.xy);
+			Surface gres=transition(nord_sud,est_ouest,est);
+			float joint=monde.y+.133*rue.x+.079*rue.y+ep*.32+grain*.08;
+			float strate=smoothstep(.48,.98,sin(joint*2.137+lande*4.8));
+			float oxyde=smoothstep(.36,.79,.53*lande+.317*ep+.263*grain);
+			vec3 pierre=mix(vec3(.314,.178,.105),vec3(.558,.351,.175),oxyde);
+			pierre*=.56+2.35*dot(gres.albedo,vec3(.25,.55,.2));
+			pierre*=.801+.19*strate+.291*ep+.127*grain;
+			float mousse=smoothstep(.55,.817,.39*ep+.34*grain+.327*lande)*smoothstep(.32,.68,abs(n.y));
+			teinte=mix(teinte,pierre,pente_roc*(1.-.84*mousse));
+			float k=pente_roc*(1.-mousse);
+			m.cavite=mix(m.cavite,gres.cavite,k);
+			m.rugosite=mix(m.rugosite,gres.rugosite,k);
+			relief=mix(vec3(nord_sud.pente,0.),vec3(0.,est_ouest.pente.yx),est)*k;
+			m.pente*=1.-k;
 		}
 	}
 	ALBEDO=teinte;
 	ROUGHNESS=.57+.35*m.rugosite;
 	AO=.42+.58*m.cavite;
-	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(m.pente.x,0.,m.pente.y)*.55);
+	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(vec3(m.pente.x,0.,m.pente.y)+relief)*.55);
 }

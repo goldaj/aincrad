@@ -40,7 +40,10 @@ func _suivre(q:Vector3) -> bool:
 		_regard(dir,-.085)
 		jeu.commande_test=Vector3.FORWARD*minf(1.,d*3.13)
 		await arbre.physics_frame
-		max_pas=maxf(max_pas,absf(joueur.position.y-y))
+		var variation:=absf(joueur.position.y-y)
+		if variation>.109 and variation>max_pas:
+			print(ident," ressaut de ",variation," m à ",joueur.position," vers ",q)
+		max_pas=maxf(max_pas,variation)
 		if not joueur.is_on_floor(): perdus+=1
 		y=joueur.position.y
 	jeu.commande_test=Vector3.ZERO

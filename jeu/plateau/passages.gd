@@ -137,8 +137,9 @@ func trouver() -> int:
 
 func _indication(id:int) -> String:
 	if id<0:
-		if vallee and vallee.au_bord(joueur.position-salle.position):
-			return "Limite de la vallée    ·    M   Carte"
+		if vallee:
+			var vue:Vector3=joueur.mobile.global_position if joueur.libre else joueur.position
+			if vallee.au_bord(vue-salle.position): return "Limite de la vallée    ·    M   Carte"
 		return ""
 	var bouton:="E / B" if joueur.manette>=0 else "E"
 	if id==MONTEE:
@@ -270,6 +271,9 @@ func _coque(banque:Dictionary) -> void:
 	salle.add_child(corps_fixe)
 	for nom:String in banque:
 		var mesh:Mesh=banque[nom]
+		if vallee and nom.begins_with("AppuisVolee"):
+			vallee.poser_volee(corps_fixe,mesh)
+			continue
 		if nom.begins_with("Appuis") or nom.begins_with("Relief"):
 			var forme:=CollisionShape3D.new()
 			var f:=mesh.create_trimesh_shape()
@@ -281,6 +285,12 @@ func _coque(banque:Dictionary) -> void:
 		m.mesh=mesh
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and nom=="Relief_Prairie": m.material_override=vallee.prairie
+		if vallee and nom=="EauAbreuvoir":
+			var eau:=ShaderMaterial.new()
+			eau.shader=preload("res://plateau/abreuvoir.gdshader")
+			eau.set_shader_parameter("bruit",monde.ambiance.bruit)
+			m.material_override=eau
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if nom.begins_with("Vitraux"):
 			verre=ShaderMaterial.new()
 			verre.shader=preload("res://plateau/verre.gdshader")
@@ -385,14 +395,17 @@ func vers_urbus(id:int) -> void:
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
-	var place:=id==Urbus.PLACE
-	joueur.placer(salle.position+vallee.position(id),0. if place else PI,.069 if place else -.17,true)
+	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
+	joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
 	regler()
 	suivre(joueur.camera.global_position,Vector3.ZERO,true)
 	jeu.interface.hud.guide=null
 	jeu.son.passage(site,plan)
 	jeu.interface.hud.lieu(plan.nom)
-	jeu.interface.hud.avis("Les sept passerelles    ·    M   Carte" if place else "Vers Urbus    ·    Descends à gauche    ·    Tab   Mini-carte",5.2)
+	var avis:="Vers Urbus    ·    Descends à gauche    ·    Tab   Mini-carte"
+	if id==Urbus.PLACE: avis="Les sept passerelles    ·    M   Carte"
+	if Urbus.PISTES.has(id): avis=Urbus.POINTS[id]+"    ·    Tab   Mini-carte    ·    M   Carte"
+	jeu.interface.hud.avis(avis,5.2)
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
@@ -481,6 +494,7 @@ func liberer(en_chaine:=false) -> void:
 	joueur.collision_mask=1|2|4
 	joueur.camera.environment=null
 	joueur.mobile.environment=null
+	if vallee and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
 	vallee=null
 	dossier="res://art/passages/"
 	niveau=0

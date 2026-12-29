@@ -1,0 +1,411 @@
+extends "res://rendu/visite_ascension.gd"
+## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
+## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
+
+const VUES_ABORDS=[
+	["sortie_sud",0.,160.,0.,215.,.032],
+	["lisiere_sud",1.,246.,-2.,330.,.049],
+	["carrefour",0.,319.,-1.,329.,-.067],
+	["poteau",.79,324.04,3.8,326.8,.136],
+	["source",-.81,323.79,-5.7,327.5,-.116],
+	["vasque",-3.61,325.78,-5.85,328.,-.338],
+	["bec",-4.96,328.34,-5.86,328.84,-.544],
+	["ombre",-8.1,324.16,-5.44,327.5,-.123],
+	["partage",1.3,333.64,-.8,321.,.116],
+	["sechoir",38.3,340.18,41.57,334.68,-.103],
+	["rateau",43.59,337.99,43.,335.,-.347],
+	["sud_ouest",-30.86,409.,-34.4,420.,-.124],
+	["pature",-9.05,355.1,-19.,385.,-.059],
+	["detour",-17.08,374.24,2.,326.,.087],
+	["est",27.,337.3,75.,351.,-.093],
+	["cloture",74.,351.,11.,333.,.062],
+	["fin_est",127.,365.,144.,369.,-.093],
+	["sortie_ouest",-140.,0.,-180.,0.,.022],
+	["ouest",-175.,0.,-221.,0.,.037],
+	["coude",-230.,3.7,-258.,19.,-.034],
+	["talus",-263.,20.,-274.,18.,.024],
+	["bosquet",-287.,35.,-306.,46.,.015],
+	["champs",-313.,51.,-332.,65.,-.046],
+	["ombelle",-333.,63.,-348.,60.,.081],
+	["herbes",-338.,66.,-366.,77.,-.064],
+	["chaumes",-349.,69.,-365.,65.,-.231],
+	["retour",-364.,77.,-330.,61.,.054],
+	["fin_ouest",-379.6,81.4,-390.,84.,-.042],
+	["ville",-260.,19.,-168.,1.,.207],
+]
+
+# Palier de la porte, retour de la première volée, pied de la pente, couronne.
+# La cote de recherche évite de viser le sol sous les escaliers superposés.
+const VUES_RELIEF=[
+	["lanterne_est",933.94,-404.22,969.,-404.,-.055,25.,24.],
+	["flanc",936.95,-399.71,985.,-397.,-.12,25.,24.],
+	["abrupt",913.69,-402.26,900.,-414.,.57,33.,32.],
+	["balcon",935.16,-396.58,1005.,-361.,-.192,25.,24.],
+	["ouest_falaise",914.16,-387.87,852.,-384.,-.177,17.,16.],
+	["contrebas",958.,-384.,989.,-399.,.177],
+	["porte",.79,173.69,.0,148.,.4],
+]
+const VOLS_RELIEF=[
+	["crete",119.44,41.52,91.72,130.,99.,-.48],
+	["raccord",989.82,16.96,-403.34,960.,-424.,.44],
+	["bord",116.84,42.71,90.01,123.,81.,-.248],
+	["epaule",962.,22.,-348.,998.,-398.,-.144],
+	["passerelle",117.85,41.,80.99,48.,58.,-.423],
+]
+
+func _album_urbus() -> void:
+	jeu.interface.hide()
+	var centre:Vector3=passages.salle.position
+	var details:bool="--details" in controle.args
+	var vues:Array=VUES_RELIEF if details else VUES_ABORDS+VUES_RELIEF
+	for v:Array in vues:
+		var pose:Vector3=passages.appui(centre+Vector3(v[1],v[6] if v.size()>6 else 11.,v[2]))
+		if not pose.is_finite() or (v.size()>7 and absf(pose.y-centre.y-v[7])>.09):
+			_ok(false,"prise_"+v[0])
+			continue
+		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
+		await _attendre(11)
+		await controle._photo("abords_"+v[0])
+		if v[0] in ["carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+			controle._touche(KEY_F6)
+			await _attendre(8)
+			await controle._photo("abords_soir_"+v[0])
+			controle._touche(KEY_F6)
+			await _attendre(4)
+		if v[0] in ["carrefour","herbes"]:
+			jeu.interface.show()
+			jeu.interface.hud.depuis=0.
+			jeu.interface.hud.temps=0.
+			controle._touche(KEY_TAB)
+			await controle._photo("abords_mini_"+v[0])
+			controle._touche(KEY_M)
+			await controle._photo("abords_plan_"+v[0])
+			jeu.interface._zoom_urbus(true)
+			await controle._photo("abords_ville_"+v[0])
+			controle._touche(KEY_M)
+			controle._touche(KEY_TAB)
+			Engine.max_fps=0
+			jeu.interface.hide()
+	var vols:Array=VOLS_RELIEF if details else VOLS_RELIEF+[["prairie",12.,36.,290.,-6.,342.],["ouest",-301.,34.,24.,-365.,84.]]
+	for v:Array in vols:
+		controle._touche(KEY_F)
+		joueur.mobile.global_position=centre+Vector3(v[1],v[2],v[3])
+		joueur.mobile.rotation=Vector3(v[6] if v.size()>6 else -.623,atan2(v[1]-v[4],v[3]-v[5]),0.)
+		await _attendre(9)
+		await controle._photo("abords_vol_"+v[0])
+		if v[0]=="passerelle":
+			jeu.interface.show()
+			controle._touche(KEY_TAB)
+			await _attendre(5)
+			await controle._photo("abords_mini_crete")
+			controle._touche(KEY_M)
+			await controle._photo("abords_plan_crete")
+			controle._touche(KEY_M)
+			controle._touche(KEY_TAB)
+			Engine.max_fps=0
+			jeu.interface.hide()
+		controle._touche(KEY_F)
+	jeu.interface.show()
+
+func _route() -> void:
+	if "--cadence" in controle.args and controle.rendu:
+		await _cadence_abords()
+		return
+	var d:Dictionary=passages.plan
+	var ouest:Array=[]
+	for t:Array in d.annexes[0]: ouest.append([t[0],t[1],3.])
+	var sud:Array=[]
+	for i in range(d.axe.size()-1,-1,-1):
+		var t:Array=d.axe[i]
+		sud.append([t[0],t[1],d.cotes[i]])
+		if t[0]==0. and t[1]==150.: break
+	ident="plan"
+	_ok(d.stations.size()==11 and d.pistes.size()==4 and d.contour.size()==12,"reperes")
+	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
+	_bords()
+	if not await _volees(): return
+	ident="plan"
+	_couronne()
+	_sols()
+	_contacts()
+	if not await _marche_haute(): return
+	for id in [203,204,202]:
+		ident="depart_%d"%id
+		controle._touche(KEY_M)
+		var ui:Control=jeu.interface
+		_ok(ui.reperes.has_all([201,202,203,204]),"acces")
+		if not ui.reperes.has(id): return
+		ui._voir_etape(4,d.stations[4])
+		_ok(ui.carte.pas<1.6,"ville")
+		ui._voir_etape(9,d.stations[9])
+		_ok(ui.carte.pas>1.6 and ui.carte.accent==9 and ui.carte.paysage!=null,"vallee")
+		if id==203:
+			ui._tracer_passage()
+			_ok(not ui.carte.trace,"sans_trace")
+			ui._tracer_passage()
+			_ok(ui.carte.trace,"avec_trace")
+		ui.reperes[id].pressed.emit()
+		Engine.max_fps=0
+		await _attendre(14)
+		var cible:Vector3=passages.salle.position+passages.vallee.position(id)
+		_ok(passages.vallee!=null and _memoire_001() and joueur.is_on_floor() and joueur.position.distance_to(cible)<.09 and absf(angle_difference(joueur.cap,passages.vallee.direction(id)))<.003,"arrivee")
+		if id!=202:
+			await _survol(id)
+			await _verifier_halte()
+			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage==null,"liberation_carte")
+			_champ(id==203)
+			_ok(passages.vallee.filet.playing==(id==204),"eau_locale")
+	for chemin in [["porte_ouest",ouest],["herbes",d.pistes.herbes],["herbes_retour",d.pistes.herbes],
+		["porte_ouest_retour",ouest],["rue_sud",sud],["croix",d.pistes.croix],
+		["ravin",d.pistes.ravin],["ravin_retour",d.pistes.ravin],["marome",d.pistes.marome],
+		["marome_retour",d.pistes.marome],["croix_retour",d.pistes.croix],["rue_sud_retour",sud]]:
+		if not await _chemin(chemin[0],chemin[1]): return
+	_ok(joueur.position.distance_to(passages.salle.position+Vector3.UP*3.)<.132,"arche")
+	_champ(false)
+	_portees_vallee()
+
+func _bords() -> void:
+	var v=passages.vallee
+	var centre:Vector3=passages.salle.position
+	var ok:=true
+	# Dans le sens de chaque normale, la caméra s'arrête sur le même mur
+	# que le contour du plan, 24 cm avant sa face intérieure.
+	for i in v.contour.size():
+		var a:Vector2=v.contour[i-1]
+		var b:Vector2=v.contour[i]
+		var m:=a.lerp(b,.5)
+		var u:=Vector3(b.y-a.y,0.,a.x-b.x).normalized()
+		var p:=Vector3(m.x,64.,m.y)
+		var choc:Vector3=passages.deplacement(centre+p-u*18.,u*24.)
+		ok=ok and v.au_bord(p-u*7.) and not v.au_bord(p-u*13.) and choc.distance_to(centre+p-u*.24)<.022
+	_ok(ok,"douze_limites")
+	for q:Vector3 in [Vector3(-244.,6.,10.),Vector3(0.,6.,293.)]:
+		var dir:=Vector3.LEFT if q.x<0. else Vector3.BACK
+		var fin:Vector3=passages.deplacement(centre+q-dir*4.,dir*8.)
+		_ok(not v.au_bord(q) and fin.distance_to(centre+q+dir*4.)<.001,"ouverture_"+str(int(q.z)))
+
+func _volees() -> bool:
+	# Sondage indépendant du plan incliné importé. Un point par marche,
+	# puis passage de la capsule le long de chaque garde-corps.
+	var d:Dictionary=passages.plan
+	var points:Array[Vector3]=[]
+	var amorces:Array=[]
+	for i in range(1,d.axe.size()):
+		if d.cotes[i-1]<=0.: break
+		if d.cotes[i-1]==d.cotes[i] or (i>1 and d.cotes[i-2]!=d.cotes[i-1]): continue
+		amorces.append(i-1)
+	_ok(amorces.size()==4,"quatre_pentes")
+	if amorces.size()!=4: return false
+	for i:int in amorces:
+		var a:Array=d.axe[i]
+		var sens:float=signf(d.axe[i+1][0]-a[0])
+		for k in 48:
+			var x:float=(k+.5)/3.
+			for rive in [-1,0,1]:
+				points.append(Vector3(a[0]+sens*x,d.cotes[i]-x*.5,a[1]+1.27*rive))
+	_portance("marches",points)
+	for i:int in amorces:
+		var a:Array=d.axe[i]
+		var sens:float=signf(d.axe[i+1][0]-a[0])
+		for rive in [-1,1]:
+			var ligne:Array=[]
+			for x in [.68,4.,8.,12.,15.32]:
+				ligne.append([a[0]+sens*x,a[1]+1.27*rive,d.cotes[i]-x*.5])
+			var p:Array=ligne[0]
+			joueur.placer(passages.salle.position+Vector3(p[0],p[2]+.061,p[1]),-sens*PI*.5,-.17,true)
+			await _attendre(10)
+			var nom:="volee_%d_%s"%[i,"nord" if rive<0 else "sud"]
+			if not await _chemin(nom,ligne): return false
+			if not await _chemin(nom+"_retour",ligne): return false
+	return true
+
+func _portance(nom:String,points:Array[Vector3]) -> void:
+	var decalage:=0.
+	var libres:=0
+	for p:Vector3 in points:
+		var q:Vector3=passages.salle.position+p
+		var sol:Vector3=passages.appui(q+Vector3.UP*1.12)
+		if not sol.is_finite(): continue
+		var d:=absf(sol.y-q.y-.061)
+		decalage=maxf(d,decalage)
+		if d<.064 and joueur.accessible(sol): libres+=1
+	controle.mesures[nom]={"appuis":points.size(),"libres":libres,"ecart_m":decalage}
+	print("Appuis ",nom," ",controle.mesures[nom])
+	_ok(libres==points.size(),nom)
+
+func _couronne() -> void:
+	# La V1 donne les axes des ponts. Contrôler le disque, les deux extrémités
+	# et l'espace de la capsule le long de chaque rive, en plus de l'axe.
+	var origine:=Vector3.UP*40.
+	var points:Array[Vector3]=[]
+	_ok(passages.plan.ponts.size()==7,"sept_axes")
+	for axe:Array in passages.plan.ponts:
+		var u:=Vector3(axe[0],0.,axe[1]).normalized()
+		var v:=u.cross(Vector3.UP)
+		for cote in [-1,0,1]:
+			for i in range(1,149):
+				points.append(origine+u*i+v*(.448*cote))
+			for fin in [4.85,4.95,5.05,145.95,146.15,147.98,148.01]:
+				points.append(origine+u*fin+v*(.448*cote))
+	_portance("ponts",points)
+	points.clear()
+	# Environ un mètre entre les sondes, sur les quatre arcs compris.
+	for i in range(992):
+		var a:=i*TAU/992.
+		for rayon in [146.55,148.,149.45]:
+			points.append(origine+Vector3(cos(a),0.,sin(a))*rayon)
+	_portance("couronne",points)
+
+func _marche_haute() -> bool:
+	# La pose par G est possible depuis le vol. L'échelle du livret
+	# et l'accès souterrain restent à construire.
+	controle._touche(KEY_F)
+	await _attendre(4)
+	joueur.mobile.global_position=passages.salle.position+Vector3.UP*43.
+	await _attendre(4)
+	controle._touche(KEY_G)
+	await _attendre(10)
+	var pose:bool=not joueur.libre and joueur.is_on_floor() and absf(joueur.position.y-40.)<.08
+	_ok(pose,"pose_disque")
+	if not pose: return false
+	controle._touche(KEY_TAB)
+	await _attendre(5)
+	var mini:Control=jeu.interface.mini
+	_ok(mini.galerie.en_haut and mini.site=="Urbus","mini_crete")
+	controle._touche(KEY_M)
+	_ok(jeu.interface.carte.en_haut and jeu.interface.carte.pas<1.6,"plan_crete")
+	controle._touche(KEY_M)
+	controle._touche(KEY_TAB)
+	Engine.max_fps=0
+	for i in passages.plan.ponts.size():
+		var axe:Array=passages.plan.ponts[i]
+		var u:=Vector2(axe[0],axe[1]).normalized()
+		var pont:Array=[]
+		var nom:="passerelle_"+str(i+1)
+		for j in range(0,149,4):
+			pont.append([j*u.x,j*u.y,40.])
+		if not await _chemin(nom,pont): return false
+		if i==0:
+			var tour:Array=[]
+			for j in range(187):
+				var point:=u.rotated(TAU*j/186.)*148.
+				tour.append([point.x,point.y,40.])
+			if not await _chemin("tour_crete",tour): return false
+		if not await _chemin(nom+"_retour",pont): return false
+	return true
+
+func _sols() -> void:
+	var centre:Vector3=passages.salle.position
+	for cle:String in passages.plan.pistes:
+		var voie:Array=passages.plan.pistes[cle]
+		var ecart:=0.
+		var libres:=true
+		var essais:=0
+		for i in voie.size():
+			var a:Array=voie[maxi(0,i-1)]
+			var b:Array=voie[mini(voie.size()-1,i+1)]
+			var n:=Vector3(b[1]-a[1],0.,a[0]-b[0]).normalized()
+			var t:Array=voie[i]
+			for cote in [-1,0,1]:
+				var p:Vector3=centre+Vector3(t[0],t[2],t[1])+n*(cote*(passages.plan.largeurs[cle]*.5-.46))
+				var sol:Vector3=passages.appui(p+Vector3.UP*1.12)
+				if not sol.is_finite() or not joueur.accessible(sol): libres=false
+				ecart=maxf(ecart,absf(sol.y-p.y-.061))
+				essais+=1
+		controle.mesures["sol_"+cle]={"appuis":essais,"ecart_m":ecart,"libres":libres}
+		print("Sol ",cle," ",controle.mesures["sol_"+cle])
+		_ok(libres and ecart<.11,"profil_"+cle)
+
+func _contacts() -> void:
+	var centre:Vector3=passages.salle.position
+	for cle:String in ["poteau","abreuvoir","sechoir"]:
+		var p:Array=passages.plan.abords[cle]
+		var sol:Vector3=passages.appui(centre+Vector3(p[0],10.,p[1]))
+		_ok(sol.is_finite() and sol.y>4.44,"contact_"+cle)
+	for i in passages.plan.abords.barrieres.size():
+		var t:Array=passages.plan.abords.barrieres[i]
+		var p:=Vector3(t[0],4.7,t[1])
+		var u:=Vector3(cos(t[2]),0.,sin(t[2]))
+		var choc:Vector3=passages.deplacement(centre+p-u*3.,u*4.)
+		_ok(passages.vallee.au_bord(p) and choc.distance_to(centre+p-u*.365)<.056,"barriere_"+str(i))
+
+func _survol(id:int) -> void:
+	var origine:Vector3=joueur.position
+	controle._touche(KEY_TAB)
+	await _attendre(5)
+	var mini:Control=jeu.interface.mini
+	for niveau in 3:
+		_ok(mini.site=="Urbus" and not mini.galerie.en_haut and mini.niveau==niveau and mini.galerie.paysage!=null,"mini_"+str(niveau))
+		controle._touche(KEY_V)
+		await _attendre(4)
+	controle._touche(KEY_F)
+	await _attendre(4)
+	_ok(joueur.libre,"camera")
+	var depart:Vector3=joueur.mobile.global_position
+	var barriere:Array=passages.plan.abords.barrieres[0 if id==203 else 1]
+	joueur.mobile.global_position=passages.salle.position+Vector3(barriere[0],14.,barriere[1])
+	_ok(not passages._indication(-1).is_empty(),"limite_vol")
+	joueur.mobile.global_position=depart
+	_ok(passages._indication(-1).is_empty(),"retour_vol")
+	jeu.commande_test=Vector3.UP
+	await _attendre(31)
+	jeu.commande_test=Vector3.FORWARD
+	await _attendre(14)
+	jeu.commande_test=Vector3.ZERO
+	var vol:Vector3=joueur.mobile.global_position
+	_ok(vol.y-origine.y>3. and joueur.position.distance_to(origine)<.021,"vol")
+	await _attendre(3)
+	_ok(mini.ici.distance_to(Vector2(vol.x,vol.z))<.035,"mini_vol")
+	controle._touche(KEY_G)
+	await _attendre(15)
+	_ok(mini.ici.distance_to(Vector2(joueur.position.x,joueur.position.z))<.036,"mini_sol")
+	controle._touche(KEY_TAB)
+	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(origine)>.55 and joueur.position.distance_to(origine)<4.,"pose_"+str(id))
+
+func _champ(pres:bool) -> void:
+	var actifs:=0
+	var ok:=true
+	for t:Array in passages.vallee.couvert:
+		if t[5].is_empty(): continue
+		var proche:MultiMeshInstance3D=t[2]
+		if proche.visible: actifs+=1
+		if proche.visible!=(proche.multimesh!=null) or (proche.visible and t[3].visible): ok=false
+	_ok(ok and pres==(actifs>0),"parcelles")
+
+func _chemin(nom:String,ligne:Array) -> bool:
+	ident=nom
+	var origine:float=joueur.distance
+	var chocs:int=joueur.nbr_collisions
+	max_pas=0.
+	perdus=0
+	rattrapages=0
+	var ecart:=0.
+	var retour:=nom.ends_with("_retour")
+	for i in ligne.size():
+		var t:Array=ligne[-1-i if retour else i]
+		var q:Vector3=passages.salle.position+Vector3(t[0],t[2],t[1])
+		if not await _suivre(q):
+			_ok(false,"arret_"+str(i))
+			return false
+		ecart=maxf(ecart,absf(joueur.position.y-q.y))
+	var mesure:={"distance":joueur.distance-origine,"ecart":ecart,"chocs":joueur.nbr_collisions-chocs,
+		"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+	controle.mesures[nom]=mesure
+	print(nom," ",mesure)
+	_ok(mesure.chocs==0 and ecart<.109 and max_pas<.11 and perdus<4 and rattrapages==0,"marche")
+	return true
+
+func _cadence_abords() -> void:
+	# Face au talus, décalage latéral le long du garde-corps. La marche
+	# sur les autres stations reste dans le sens de la piste.
+	ident="cadence_balcon"
+	var palier:Vector3=passages.appui(passages.salle.position+Vector3(935.16,25.,-403.42))
+	joueur.placer(palier,-PI*.5,-.129,true)
+	await _chronometrer(Vector3.RIGHT)
+	for pose:Array in [["sortie",0.,237.,0.,280.],["carrefour",0.,319.,-1.,330.],
+			["pature",-9.,353.,-18.,376.],["coude",-230.,3.7,-260.,18.],
+			["herbes",-338.,66.,-366.,77.]]:
+		ident="cadence_"+pose[0]
+		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],11.,pose[2]))
+		joueur.placer(q,atan2(pose[1]-pose[3],pose[2]-pose[4]),-.064,true)
+		await _chronometrer(Vector3.FORWARD)

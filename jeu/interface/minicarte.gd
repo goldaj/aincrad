@@ -87,6 +87,15 @@ func changer() -> void:
 	_echelle()
 	ici=Vector2.INF
 
+func quitter_vallee() -> void:
+	if site!="Urbus": return
+	site=""
+	galerie.effacer()
+	fenetre.hide()
+	fond.show()
+	_echelle()
+	ici=Vector2.INF
+
 func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 	var position_xz:=Vector2(p.x,p.z)
 	var lieu:String=passages.site if passages else ""
@@ -99,16 +108,17 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 			galerie.initialiser(passages.plan,police,true)
 		else:
 			_echelle()
-			galerie.plan={}
+			galerie.effacer()
 		ici=Vector2.INF
 	if not site.is_empty():
-		if ici==position_xz and cap==direction and galerie.trace==afficher_trace: return
+		var haut:=galerie.sur_crete(p)
+		if ici==position_xz and cap==direction and galerie.trace==afficher_trace and galerie.en_haut==haut: return
 		ici=position_xz
 		cap=direction
 		fenetre.size=size
 		galerie.size=size
 		galerie.trace=afficher_trace
-		galerie.suivre(ici,cap,niveau)
+		galerie.suivre(ici,cap,niveau,haut)
 		pas=galerie.pas
 		centre=galerie.centre+Vector2(galerie.plan.centre[0],galerie.plan.centre[2])
 		queue_redraw()
@@ -203,6 +213,7 @@ func _legende() -> void:
 	draw_rect(Rect2(7,y-10,23,20),Color(OR,.18))
 	draw_string(police,Vector2(7,y+5),touche,HORIZONTAL_ALIGNMENT_CENTER,23,13,OR)
 	var libelles:=["Rue","Quartier","Vallée"] if site=="Urbus" else ["Galerie","Détour","Plan entier"]
+	if galerie.en_haut: libelles=["Crête","Sept ponts","Vallée"]
 	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
 	var t:="2 km" if m>=1000. else "%d m"%m

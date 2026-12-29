@@ -2,6 +2,78 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Version Windows 0.6.2
+
+**Critères retenus le 29 décembre avant le premier essai des abords.** Garder les vues de l’arrivée et de la ville, le retour au 001 et les portées manuelles. Limiter l’agrandissement à deux ouvertures de moins de 150 m sur la 0.6.1. Comparer les cotes, contrôler à la capsule les quatre tracés dans les deux sens et les limites, le retour de vol, les changements d’échelle en carte et la halte. Examiner les silhouettes, contacts et répétitions en marche à hauteur d’œil et au soir. Comparer les mêmes stations de la 0.6.1 sur les deux exécutables Windows en Équilibré. Mesurer séparément le coût des nouveaux lieux. Examiner toute dégradation reproductible avant de livrer. Le témoin passe 341 contrôles de secteurs et 41 de raccords sur ce PC.
+
+**[Aincrad pour Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Archive portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Visiter les deux pistes](passages.md#les-premières-pistes-autour-durbus) · [Reconstruire la scène et son plan](passages.md#chargement-et-fabrication-de-la-liaison)
+
+### Marche et appuis du 002
+
+La [visite des abords](../../jeu/rendu/visite_abords.gd) passe **121 contrôles sur 121** dans la distribution Windows et dans l’installation d’essai. Les 43 sections parcourues à la capsule totalisent **5 120,56 m**, retours et répétitions compris. Cette longueur mesure l’essai. L’avancée des limites se borne à **145 m vers l’ouest et 126 m vers le sud**.
+
+| Parcours | Sections | Distance cumulée | Plus grand pas vertical |
+|---|---:|---:|---:|
+| Deux côtés des quatre volées extérieures, montée et descente | 16 | 233,18 m | 42,5 mm |
+| Sept ponts dans les deux sens et tour de la crête | 15 | 3 000,81 m | 3,3 mm |
+| Depuis l’arche, rues et quatre tronçons de piste dans les deux sens | 12 | 1 886,58 m | 18,2 mm |
+
+Aucun choc, aucune perte d’appui et aucun rattrapage de position sur ces sections. Les maxima du tableau sont arrondis par excès au dixième de millimètre. Le relevé du sol de chaque piste sur l’axe et les côtés donne 393 points de contrôle et un écart inférieur à 6,3 mm. Les douze côtés de la limite, le passage de la carte au vol, l’atterrissage, les deux haltes, les quatre départs et le retour à la Cité sont contrôlés séparément. La [vue de la vallée](passages/abords_plan_carrefour.png), la [mini-carte en marche](passages/abords_mini_herbes.png) et le [plan des sept ponts](passages/abords_plan_crete.png) utilisent les coordonnées de la même scène.
+
+- **[Volées de la falaise](passages/abords_balcon.png)** — Au premier essai complet, la capsule a subi un pas vertical de 123,5 mm en début de pente. Le contrôle a échoué au seuil de 110 mm. Chaque volée repose maintenant sur un appui plein dont le dessus suit le plan incliné du modèle. Les 576 sondes aux 192 nez de marche retrouvent la pente à moins de 0,04 mm. Cette mesure géométrique est distincte du mouvement de la capsule.
+- **[Crête d’Urbus](passages/abords_vol_bord.png)** — La première coupe du couronnement au-dessus des portes laissait 102 des 2 976 points sous la cote de +40 m. La reprise du corps de roche conserve les passages en dessous. Les 2 976 appuis de la crête et les 3 255 des ponts ont le dégagement attendu. La marche autour du bord couvre 929,82 m.
+- **[Sorties de ville](passages/abords_carrefour.png)** — Le premier guidage de la capsule butait sur le pied de l’arche. Le tracé d’essai s’écarte des appuis et retrouve la ligne du plan à la porte. L’implantation de la carte 002 V1 reste inchangée.
+
+La [montée et le retour](../../jeu/rendu/visite_ascension.gd) entre le pied de la tour du 001 et l’arche d’Urbus passent **147 contrôles sur 147**. Sur les **18 990,24 m** de cet autre trajet, le plus grand pas vertical vaut 70,1 mm. Aucun choc, perte d’appui ni rattrapage. Les 41 contrôles de raccord et de portée, les 91 des passages, les 114 des intérieurs et les 353 des secteurs avec marche passent également. Les hauteurs et distances proviennent des calculs de la scène, sans valeur de mesure sur les œuvres.
+
+### Rendu, cartes et limites de l’essai
+
+Les albums Windows de la tour, d’Urbus et des abords passent respectivement **54, 53 et 65 contrôles**. Les 60 vues des abords comprennent le [soir dans les herbes](passages/abords_soir_herbes.png), le [pied de falaise](passages/abords_contrebas.png), l’[écoulement dans la vasque](passages/abords_bec.png) et le [séchoir](passages/abords_rateau.png). La [fiche de la visite](passages.md#les-premières-pistes-autour-durbus) situe les sources d’ambiance et les choix propres au projet. Les prises de vue publiées proviennent du jeu.
+
+Les [essais sur bureau séparé](../../outils/README.md#essais-windows-en-arrière-plan) emploient une sortie audio factice. Ils vérifient l’activation du son d’eau et sa libération à distance. Le niveau perçu reste à écouter. La première commande stéréo forçait `--xr-mode off`, ce qui désactivait les shaders nécessaires aux deux vues et a interrompu le test. Le lanceur conserve maintenant les paramètres XR du projet pour la simulation. Les profils Quest 1 et Rift CV1 passent **37 contrôles chacun**, avec deux vues différentes de 784 × 864 et 800 × 864 pixels par œil respectivement. Ces essais portent sur le simulateur de la promenade. L’accès au 002 reste sur écran. Le port du casque, le confort, le suivi physique et les contrôleurs restent à éprouver.
+
+**Fermeture en Économie.** Les contrôles courts standard et Économie passent chacun 204 vérifications. Lors du développement, un premier processus Mobile a persisté après le bilan. Sur l’exécutable final, un album complet et un album de détail ont respectivement terminé leurs 65 et 21 contrôles, puis dépassé les délais de 158 s et 95 s. Le banc a arrêté ces deux processus. Les six relances en Économie sur la même distribution (trois albums complets, deux de détail et le parcours court) se sont fermées normalement. Deux essais d’un export de diagnostic avec traces de fermeture ont aussi atteint la fin des scripts surveillés puis quitté. La cause reste indéterminée. Un [incident de même aspect](../horunka/essais.md) figure déjà au relevé d’Horunka. Surveiller la disparition du processus en plus du bilan.
+
+### Mesures du 29 décembre sur la GTX 1070
+
+Godot 4.8, Windows x64, Forward+ Vulkan, profil Équilibré à 100 %, 1 920 × 1 080, synchronisation verticale désactivée. Les exécutables des deux versions tournent successivement sur le même PC, sur bureau Windows séparé, avec son factice. La machine reste disponible pour les usages du propriétaire. La charge concurrente n’est pas maîtrisée. Les essais de la veille sur le bureau courant restent à part.
+
+Pour chaque exécutable, trois passages de `--ascension --cadence --mesure=2` avec les mêmes poses et directions. Le premier témoin 0.6.1 a précédé les réglages. Les deux autres sont intercalés entre les trois passages de la distribution finale. Après 22 images de préparation, chaque échantillon a atteint les 144 images prévues avant la borne des 5,24 m. Les temps sont exprimés en millisecondes par image, dans l’ordre des essais de chaque version. Une durée plus basse correspond à une image calculée plus vite.
+
+| Section | Médianes 0.6.1 | Médianes 0.6.2 | 95ᵉ centiles 0.6.1 | 95ᵉ centiles 0.6.2 |
+|---|---:|---:|---:|---:|
+| Jardin du niveau 4 | 9,01 / 9,75 / 9,73 | 9,58 / 9,99 / 9,85 | 9,33 / 11,03 / 10,72 | 10,36 / 10,96 / 10,86 |
+| Nef du niveau 20 | 6,78 / 7,15 / 7,21 | 7,27 / 7,48 / 7,22 | 7,11 / 8,05 / 8,54 | 8,25 / 8,67 / 8,49 |
+| Falaise | 9,63 / 10,16 / 10,90 | 10,90 / 11,09 / 11,07 | 10,88 / 11,14 / 11,67 | 11,93 / 12,55 / 12,12 |
+| Marché | 10,66 / 11,66 / 11,71 | 11,57 / 11,67 / 11,76 | 12,28 / 12,60 / 12,63 | 12,48 / 12,74 / 12,90 |
+| Place de l’arche | 9,68 / 10,48 / 10,39 | 10,61 / 10,73 / 10,79 | 11,15 / 11,42 / 11,43 | 11,95 / 11,77 / 11,78 |
+
+La falaise coûte davantage sur les trois passages. La médiane des trois médianes passe de **10,16 à 11,07 ms**. Le premier essai des nouveaux versants en lots larges atteignait 6,88 millions de primitives et 255 appels par image à cette station. Des lots de 16 m pour les retombées, 20 m pour les arbres et 26 m pour les plantes basses, avec séparation verticale des lianes, ramènent la charge à 4,76 millions de primitives pour 474 appels. Le témoin 0.6.1 reste à environ 3,87 millions et 119 appels. Le compromis conserve les plantes et leurs portées. Aux autres stations, les différences de temps varient avec les passages, y compris dans les deux salles inchangées.
+
+Deux passages distincts de `--abords --cadence --mesure=2` sur la 0.6.2, selon le même protocole. Les [positions de départ](../../jeu/rendu/visite_abords.gd) couvrent le palier, les deux sorties et les amorces des pistes.
+
+| Section | Médianes en ms | 95ᵉ centiles en ms | Millions de primitives par image |
+|---|---:|---:|---:|
+| Balcon de la falaise | 9,90 / 9,81 | 10,90 / 10,89 | 5,69 / 5,69 |
+| Sortie sud | 9,44 / 9,71 | 10,17 / 10,65 | 4,89 / 4,89 |
+| Carrefour | 11,06 / 11,20 | 12,12 / 12,31 | 5,80 / 5,80 |
+| Pâture | 10,27 / 10,21 | 11,48 / 11,33 | 5,53 / 5,53 |
+| Coude à l’ouest | 11,60 / 11,55 | 12,70 / 12,76 | 6,62 / 6,62 |
+| Hautes herbes | 9,75 / 9,49 | 10,91 / 10,76 | 5,29 / 5,29 |
+
+Dans les essais préparatoires depuis le projet, réduire localement la taille des groupes de plantation à 36 m pour les arbres et 32 m pour les plantes basses a fait passer le carrefour de 9,90 à 5,80 millions de primitives par image. Un découpage plus fin y augmentait les appels et le temps médian. Ces essais courts excluent les chargements. Ils ne mesurent ni la cadence de toute la traversée ni les performances Ultra ou Max sur le PC plus puissant.
+
+### Fichiers et installation de la 0.6.2
+
+Le contrôle des ressources retrouve 234 maillages dans les 22 banques de la tour et de la vallée. La réexportation du fichier Blender redonne les deux GLB à l’identique. La vérification du fond du plan contrôle ses pixels et la correspondance avec les tracés de la V1. Le contrôle de livraison a aussi rejeté dix modifications volontaires sur des copies en mémoire, dont une altitude de départ erronée et une jonction décalée. Les 24 tests Python de l’atelier passent.
+
+Les deux archives ont été vérifiées localement. Les 14 fichiers installés dans un dossier d’essai incluant espaces et accent ont les mêmes empreintes SHA-256 que ceux de la version portable. La marche des abords a été rejouée avec cette installation. La désinstallation silencieuse a ensuite retiré la copie d’essai. Les raccourcis, le démarrage automatique et les dialogues de l’installateur étaient désactivés. Les exécutables sont diffusés sans signature de code.
+
+| Archive | Octets | SHA-256 |
+|---|---:|---|
+| [Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip) | 759 438 816 | `a04baa856889c314c47060f9b3da170458a6042bfe4d8c93b33acb9519d81dff` |
+| [Aincrad-Portable.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) | 753 503 572 | `294704eec05f3ebe96ff7b58acb40a33bf693a059f585677a2f86e1e15aab298` |
+
 ## Version Windows 0.6.1
 
 **[Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** · [Archive portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip) · [La montée et la vallée en images](passages.md#de-la-tour-à-urbus) · [Refaire les maillages](passages.md#chargement-et-fabrication-de-la-liaison)

@@ -1,6 +1,6 @@
 """Travail du bois, échoppes et mobilier public en bordure des rues d'Urbus."""
 
-from math import sin, cos, pi, tau
+from math import atan2, sin, cos, pi, tau
 from random import Random
 
 from urbus_rues import dessert
@@ -306,12 +306,7 @@ def mobilier(g):
         m = t + u * r.uniform(1.953, 3.54)
         o.boule(m, (0.572, 0.427, 0.528), "b48359", ROC, 7, 4, 0.216)
     # Habiller les arêtes des sept passerelles de pierres d'appareil et de bornes.
-    from urbus_plan import local
-
-    for ligne in [g.carte.cime["spine"]] + g.carte.cime["annexes"][1:]:
-        from math import atan2
-
-        x, z = local(*ligne[0])
+    for x, z in g.plan["ponts"]:
         u, _, n = rotation(atan2(z, x))
         for s in (-1, 1):
             t = Y * 40 + n * 0.783 * s

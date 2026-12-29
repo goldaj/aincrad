@@ -114,7 +114,7 @@ func _portees_vallee() -> void:
 	for t:Array in v.couvert:
 		if not t[3]: continue
 		var distance:=origine.distance_to(origine.clamp(t[0],t[1]))
-		var seuil:float=v.detail if t[4]==v.Portee.ARBRE else v.lianes
+		var seuil:float=[v.portee,v.herbes,v.detail,v.lianes][t[4]]
 		if distance<seuil and not t[2].visible: juste=false
 		if distance>seuil+7. and t[2].visible: juste=false
 		if t[2].visible==t[3].visible: juste=false
@@ -231,30 +231,33 @@ func _cadence() -> void:
 			var station:Array=passages.plan.stations[1]
 			p+=Vector3(station[1],0.,station[2])
 		joueur.placer(passages.salle.position+p+Vector3.UP*.067,0.,.252 if d[1]=="falaise" else .049,true)
-		await controle._images(22)
-		var a:=Time.get_ticks_usec()
-		var dt:=PackedFloat32Array()
-		var appels:=0
-		var triangles:=0
-		var depart:float=joueur.distance
-		var collisions:int=joueur.nbr_collisions
-		jeu.commande_test=d[3]*.472
-		while dt.size()<144 and joueur.distance-depart<5.24:
-			await arbre.process_frame
-			var b:=Time.get_ticks_usec()
-			dt.append((b-a)*.001)
-			a=b
-			appels+=int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
-			triangles+=int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
-		jeu.commande_test=Vector3.ZERO
-		dt.sort()
-		var n:=dt.size()
-		var echantillon:={"images":n,"distance":joueur.distance-depart,"appels":roundi(float(appels)/n),
-			"primitives":roundi(float(triangles)/n),"mediane_ms":dt[n/2],"p95_ms":dt[ceili(.95*n)-1],
-			"qualite":jeu.profil.donnees.qualite,"echelle":jeu.profil.donnees.echelle}
-		controle.mesures[ident]=echantillon
-		print(ident," ",echantillon)
-		_ok(joueur.distance-depart>.5 and joueur.nbr_collisions==collisions and joueur.is_on_floor(),"avance")
+		await _chronometrer(d[3])
+
+func _chronometrer(dir:Vector3) -> void:
+	await controle._images(22)
+	var a:=Time.get_ticks_usec()
+	var dt:=PackedFloat32Array()
+	var appels:=0
+	var triangles:=0
+	var depart:float=joueur.distance
+	var collisions:int=joueur.nbr_collisions
+	jeu.commande_test=dir*.472
+	while dt.size()<144 and joueur.distance-depart<5.24:
+		await arbre.process_frame
+		var b:=Time.get_ticks_usec()
+		dt.append((b-a)*.001)
+		a=b
+		appels+=int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		triangles+=int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	jeu.commande_test=Vector3.ZERO
+	dt.sort()
+	var n:=dt.size()
+	var echantillon:={"images":n,"distance":joueur.distance-depart,"appels":roundi(float(appels)/n),
+		"primitives":roundi(float(triangles)/n),"mediane_ms":dt[n/2],"p95_ms":dt[ceili(.95*n)-1],
+		"qualite":jeu.profil.donnees.qualite,"echelle":jeu.profil.donnees.echelle}
+	controle.mesures[ident]=echantillon
+	print(ident," ",echantillon)
+	_ok(joueur.distance-depart>.5 and joueur.nbr_collisions==collisions and joueur.is_on_floor(),"avance")
 
 func _angle(nom:String,q:Vector3,cible:Vector3,angle:float) -> void:
 	var pose:Vector3=passages.salle.position+q+Vector3.UP*.068

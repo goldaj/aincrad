@@ -8,6 +8,8 @@ Le nom d’un lieu peut désigner une zone jouable, un souvenir, un écran de s�
 
 Dans le [premier SAO](cite-depart.md), le texte localise une ville au sud du 1ᵉʳ plateau, avec plusieurs quartiers et des points de repère comme le palais. Le [texte de présentation de Hollow Realization](https://blog.ja.playstation.com/2016/05/13/20160513-saohr/) parle aussi d’une reconstruction d’Aincrad. Le [producteur dans Dengeki](https://dengekionline.com/elem/000/001/134/1134967/) explique le point essentiel pour la carte. Ainground, dans Sword Art: Origin, constitue une terre continue. Il possède une ville de départ et des prairies, tout en abandonnant la superposition des plateaux.
 
+**Origine de cette adaptation.** Dans l'[entretien officiel βeater’s cafe du 22 novembre 2018, vol. 4 partie 2](https://sao-game.jp/news/detail.php?id=850) (HRGEN18), le producteur Futami distingue le retour envisagé vers SAO de la création de SA:O, qui n'était pas prévue au départ. Lors des discussions avec Kawahara et Miki, l'idée d'un monde antérieur à la superposition des cent plateaux a rencontré la légende de la séparation des terres déjà conçue par Kawahara. Ce témoignage de production recoupe GHRI (2015), du même producteur ; il ne valide pas la carte d'Ainground comme projection plane des cent étages et ne fournit aucun raccord topographique métrique.
+
 La [page 11 du manuel japonais de la PS4](https://sao-hr.channel.or.jp/pdf/saohr_ps4manual.pdf#page=11) montre ce que relie le sélecteur. Le dessin ci-dessous réorganise les cinq traits visibles pour isoler les deux lieux dont le schéma ne montre pas de connexion directe.
 
 ```mermaid

@@ -350,7 +350,7 @@ T1 §2030 et V5 p. 144 donnent 1 000 m au sujet de la vue depuis le chalet. Le c
 
 **Incidence sur la carte**
 
-Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le japonais de la série principale. Les 90 m sont la hauteur d’une apparition temporaire au-dessus de la clairière. Ni la hauteur exacte en chaque lieu, ni l’épaisseur de la dalle, ni le pas vertical des plateaux ne s’en déduisent. La phrase du §2030 de SAO 1 elle-même reste à contrôler en japonais.
+Adopter 100 m comme ordre de grandeur général sous la dalle, cohérent avec le japonais de la série principale. Les 90 m sont la hauteur d’une apparition temporaire au-dessus de la clairière. Ni la hauteur exacte en chaque lieu, ni l’épaisseur de la dalle, ni le pas vertical des plateaux ne s’en déduisent. La phrase du §2030 de SAO 1 elle-même reste à contrôler en japonais. [AJ12 22:00 · appuis et sous-face](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/022/anime/AJ12-1320000-coral-appuis-sous-face.jpg) : deux appuis sur reliefs et ombre d'un support sur la sous-face, ciel latéral visible. L'image appuie la distinction dalle/ciel, mais n'arbitre pas l'échelle.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -2166,7 +2166,7 @@ Conserver la dalle et l’arbre au 19ᵉ seulement. Le front de progression de l
 L’édition papier du supplément de Scherzo porte ズムフト (Zumfut) p. 13, ligne 13, selon le relevé des erreurs d’Aniplex. Ce nom désigne la ville du 3ᵉ.<br>
 [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Curable Pain](https://sao-p.net/bddvd/) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
 
-Le correctif d’Aniplex donne ウルバス (Urbus), la ville du 2ᵉ. Le repère japonais d’Urbus apparaît aussi dans la chronologie de la série.<br>
+Le correctif d’Aniplex donne ウルバス (Urbus), la ville du 2ᵉ. Le repère japonais d’Urbus apparaît aussi dans la chronologie de la série. L'aperçu [Curable Pain JP, p. 4–15](https://sao-p.net/bddvd/sample/) p. 13 affiche Urbus dans la description de la mesa, et Zumfut séparément dans un souvenir du troisième. Ne pas remplacer cette seconde mention légitime.<br>
 [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html)
 
 **Incidence sur la carte**
@@ -3013,7 +3013,7 @@ Un même fond de dialogue n’impose aucune prison à l’un ou l’autre platea
 G1 §1080 et S §1107 donnent une descente étroite à gauche. G1 §1150 et S §1173 décrivent ensuite un escalier large. Après le décompte de 48 marches, l’anglais évoque la capacité entre deux paliers et en signale plusieurs au bas. Le français étend l’image de la première à la dernière marche.<br>
 [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires)
 
-La section 2 de Curable Pain situe en traduction le seuil à plus de 50 m au-dessus du terrain. Le récit présente la descente jusqu’à la prairie sans compter les marches.<br>
+La section 2 de Curable Pain situe le débouché en haut d'une mesa de plus de 50 m, japonais directement contrôlé p. 10 dans [Curable Pain JP, p. 4–15](https://sao-p.net/bddvd/sample/) ; la sous-face du troisième est donnée à 100 m au-dessus du terrain. La descente jusqu'à la prairie ne compte pas les marches. Le raccord des deux versions reste à vérifier.<br>
 [Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/)
 
 **Incidence sur la carte**
@@ -3031,7 +3031,7 @@ Garder 48 comme nombre cité. Si ces seules marches absorbaient plus de 50 m, le
 SAO 1 donne deux fois la sortie nord-ouest en japonais. Le premier village reste anonyme dans ce passage. Le Premier Jour en traduction nomme Horunka et The Next Day distingue plusieurs sorties.<br>
 [SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](sources/dengeki.md#ex35) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/)
 
-Le livret de film Memorable Song en traduction nomme la porte ouest pour le village à travers le bois, l’est pour la montagne et le nord pour la plaine.<br>
+Le livret de film Memorable Song en traduction nomme la porte ouest pour le village à travers le bois, l’est pour la montagne et le nord pour la plaine. [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) p. 6–7 confirme le bois à l'ouest, la traversée de Dalhari par la cavité au nord du bois et Tolbana au nord, mais ne nomme aucune porte de la Cité dans ces pages ; l'arbitrage nord-ouest demeure.<br>
 [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Memorable Song](https://sao-p.net/aria/bddvd/)
 
 **Incidence sur la carte**
@@ -3046,7 +3046,7 @@ Maintenir le nord-ouest de SAO 1. L’abréviation ouest peut correspondre à un
 
 **Notice, traduction et carte de lecteurs** · [1ᵉʳ](../etages/001.md)
 
-La présentation japonaise situe ce village reculé au 1ᵉʳ. Le texte du bonus n’est pas reproduit dans cette notice. La quatrième version de la carte de lecteurs ajoute le site près du rebord sud-ouest.<br>
+La présentation japonaise situe ce village reculé au 1ᵉʳ. L'aperçu [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) (5/5 écrans) s'arrête avant l'arrivée au village ; les sections qui décrivent la pente et les deux places demeurent en traduction. La quatrième version de la carte de lecteurs ajoute le site près du rebord sud-ouest.<br>
 [Memorable Song](https://sao-p.net/aria/bddvd/) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) · [Atwiki 1 · rév. 3](https://img.atwiki.jp/saop/attach/13/81/aincrad01_rev3.png)
 
 La traduction de la section 2 place le village sur une pente au sud-ouest du bois et une petite place dépourvue de garde-corps au bord du plateau. Cette description s’oppose au garde-corps du sud de la Cité dans ce même livret.<br>
@@ -3429,6 +3429,8 @@ SAO 1 évoque des détenus dans le palais. SAO 2 place une zone de prison au pal
 
 SAO 2 décrit séparément le grand labyrinthe sous la ville. Hopeful Chant situe d’autres prisons à Jaileum et hors des murs du 40ᵉ.<br>
 [SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
+
+**Comparaison hors notes (Integral Factor).** La campagne [B6F](https://gamebiz.jp/news/408062) du 25 juin 2025 illustre un niveau souterrain dans une autre continuité, [décor de panneaux géométriques](https://i3.gamebiz.jp/media/fe5268d2-1479-45c6-b6d5-63827a8b2ece.png). Aucun quartier du palais ni niveau du labyrinthe de SAO 2 identifié par cette image. [Qualification](sources/integral-factor.md#labyrinthe-souterrain-b6f--décors-de-la-campagne).
 
 **Incidence sur la carte**
 

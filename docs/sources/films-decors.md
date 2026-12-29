@@ -28,6 +28,8 @@ Sur les [quatre illustrations du studio pour Aria](https://a1p.jp/works/sao-aria
 
 Dans l’[entretien japonais de Kawahara](https://book.asahi.com/article/14487968), la demande d’un scénario pour combler l’intervalle entre le départ de la ville et la fin du 1ᵉʳ est à l’origine du travail ayant lancé *Progressive*. Le premier film modifie la perspective narrative. Le regroupement des images par version préserve les différences. Il évite aussi de considérer les reprises d’un même dessin ou d’une même indication comme autant de preuves indépendantes. [D165](../divergences.md#d165)
 
+**Aria, deuxième visuel promotionnel (27 mars 2021).** [Illustration d'abec, lien direct officiel](https://sao-p.net/news/SYS/CONTENTS/2021032713223524875749/w776), examinée le 29 décembre 2026 : tour terminale brun-rouge, courbes étagées du château visibles derrière les personnages, reste largement masqué. Le [compte rendu Dengeki de l'AnimeJapan](https://dengekionline.com/articles/73694/) rapporte qu'abec a utilisé des données 3D fournies par Bandai Namco Entertainment pour le château d'arrière-plan ; [annonce officielle](https://sao-p.net/news/?id=56961) confirme la date et l'attribution de l'affiche. Cette forme issue d'un transfert entre médias ne constitue pas un témoin géométrique indépendant des jeux. Le fichier 3D exact et le titre de jeu source ne sont pas identifiés ; ne pas étendre cette provenance aux autres affiches ou décors du film, ni extraire des cotes, dénombrer les plateaux ou attribuer une couleur à tout le château.
+
 ## Vérifier les recueils de production
 
 Les nombres de pages dans cette table se rapportent aux ouvrages décrits par leur éditeur. Seules les pièces précisées ont été examinées.

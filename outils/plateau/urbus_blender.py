@@ -38,12 +38,14 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, EST, SUD, DOSSIER, local
+from urbus_plan import Quartier, CENTRE, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
 import urbus_rues as rues
 import urbus_falaise as falaise
+import urbus_abords as abords
+import urbus_relief as relief
 
 
 def v(x, y, z):
@@ -127,9 +129,13 @@ class Urbus:
         o.types = [PLEIN] * len(o.faces)
         o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
         o.uv2 = [(0.0, 1.0)] * len(o.uv)
-        # Parois du bord de l'étude et de la lèvre arrière de la falaise.
-        for x, z, w, d in [(-245, -65, 2, 790), (1095, -65, 2, 790), (425, -464, 1342, 2), (425, 294, 1342, 2)]:
-            self.corps(v(x, 38, z), (w, 156, d))
+        # Toujours hors du contour jouable, y compris dans les angles rentrants.
+        contour = self.plan["contour"]
+        for (x, z), (a, b) in zip(contour, contour[1:] + contour[:1]):
+            u, w = a - x, b - z
+            longueur = hypot(u, w)
+            p = v((x + a) / 2 + w / longueur, 38, (z + b) / 2 - u / longueur)
+            self.corps(p, (abs(u) + 2, 156, abs(w) + 2))
 
     def paroi(self):
         o = self.lot("Roches", "Falaise")
@@ -319,7 +325,10 @@ class Urbus:
                 o.poutre(c, c + b - t, 0.387, "9c7e5d", GRÈS)
                 self.appuis.poutre(deb + Y * 0.49, fin + Y * 0.49, 1.09, "ffffff", PLEIN, 0.16)
             a = t - Z * 2.24
-            self.appuis.face([a, a + Z * 4.48, a + Z * 4.48 + b - t, a + b - t])
+            # Un appui éditable par volée. Dans Godot sa face porte une
+            # seule boîte inclinée, sans diagonale sous la capsule.
+            rampe = self.lot(f"AppuisVolee{j + 1}", "Contacts")
+            rampe.face([a, a + Z * 4.48, a + Z * 4.48 + b - t, a + b - t])
             if j:
                 for k in (-1, 1):
                     a = t - Z * (4 + 6.148 * k)
@@ -399,7 +408,10 @@ class Urbus:
             # Le cintre est libre jusqu'à 8,77 m. Aucune dalle horizontale
             # ne doit couper les claveaux vus depuis la rue.
             o.bloc(p + Y * 10.161, (9.1, 2.194, 5.19), "cb9367", ROC, (u, Y, n))
-            self.corps(p + Y * 23.27, (8.07, 28.94, 4.9), a - pi / 2)
+            # Du sommet du cintre à la crête, y compris au-dessus de la
+            # porte sud, trois mètres plus basse que les autres ouvertures.
+            h = 40 - p.y - 8.8
+            self.corps(p + Y * (8.8 + h * 0.5), (8.07, h, 4.9), a - pi / 2)
             for s in (-1, 1):
                 for k in range(5):
                     a0 = pi * (k + 0.5) / 12
@@ -425,11 +437,13 @@ class Urbus:
         self.appuis.fut(p - Y, p, 5, 5, "ffffff", n=40)
         for h in (39.14, 39.82):
             anneau(o, Y * h, X, Z, 5.0, 0.126, "e6bb65", LAITON, 48)
-        for ligne in [self.carte.cime["spine"]] + self.carte.cime["annexes"][1:]:
-            x, z = local(*ligne[0])
+        self.rayons = []
+        for x, z in self.plan["ponts"]:
             a = atan2(z, x)
             u, _, n = rotation(a)
             q = p + 148 * u
+            self.rayons.append((u, n))
+            relief.jonction(o, q, u, n)
             o.poutre(p + u * 4.85 - Y * 0.205, q - Y * 0.205, 0.41, "caad82", GRÈS, 1.65)
             self.appuis.poutre(p + u * 4.85 - Y * 0.205, q - Y * 0.205, 0.41, "ffffff", PLEIN, 1.65)
             for s in (-1, 1):
@@ -853,7 +867,7 @@ class Urbus:
             for ligne in lignes:
                 x, z, rayon, s = map(float, ligne)
                 x, z = local(x, z)
-                if not (-355 < x < 1240 and -508 < z < 406) or hypot(x, z) < 159:
+                if not (-486 < x < 1240 and -508 < z < 495) or hypot(x, z) < 159:
                     continue
                 if x > 760 and z < -346:
                     continue
@@ -861,11 +875,15 @@ class Urbus:
                     continue
                 if (abs(x) < 7 or abs(z) < 7) and hypot(x, z) < 245:
                     continue
+                if z > 155 and self.carte.mesure(x, z, self.carte.sud) < 6.4:
+                    continue
+                if abords.reserve(x, z, s):
+                    continue
                 angle = s * 0.379
                 p = self.sol(x, z, -0.11)
                 u = max(0.51, rayon * 0.29)
                 self.poser("Bosquet" + str(int(s * 7) % 5), p, angle, (u, 0.54 + u * 0.44 + 0.21 * sin(s), u))
-                if -243 < x < 1095 and -463 < z < 294:
+                if contient(x, z):
                     self.appuis.fut(p - Y * 0.58, p + Y * 2.16, 0.33 * u, 0.24 * u, "ffffff", n=5)
         for i in range(22):
             p = self.carte.routes["prairie"][9 + i * 9]
@@ -1038,15 +1056,8 @@ class Urbus:
                 for s in (-1, 1):
                     q = u * (148 + 3.1 * s) + Y * 39.96
                     t = q + n * r.uniform(-3.0, 3.0)
-                    o.boule(t, (3.94, 0.894, 3.39), "84953f", MOUSSE, 7, 4)
-                    for k in range(4):
-                        p = t + u * s * (2.22 + r.random()) + n * (k - 2)
-                        self.poser(
-                            "Retombee" + str((i // 2 + k) % 3),
-                            p,
-                            a if s == 1 else a + pi,
-                            (1.0, r.uniform(0.413, 1.584), 1.0),
-                        )
+                    longueurs = [r.uniform(0.413, 1.584) for _ in range(4)]
+                    relief.rive(self, o, i, a, s, t, longueurs)
         # La végétation épouse des veines de la paroi, avec des interruptions.
         for i in range(78):
             x = 925 + r.uniform(-98, 98)
@@ -1087,6 +1098,9 @@ class Urbus:
         artisans.mobilier(self)
         rues.prevoir(self)
         rues.installer(self)
+        abords.installer(self)
+        relief.touffes(self)
+        relief.versants(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         lots = {

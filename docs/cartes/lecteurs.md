@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**158 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**161 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 51 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 53 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -243,6 +243,10 @@ Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal
 
 [Retour aux étages](#accès-par-étage)
 
+### F162 · Bassin rocheux et double cascade sous une arche
+
+**Variante · ArgusVRC, Project Aincrad** — [Site du collectif](https://argusvrc.com/ourproject.html) et [compte rendu de Chris Jones, 31 mars 2026](https://lordsofgaming.net/2026/03/project-aincrad-vrchat-the-closest-weve-come-to-living-in-sword-art-online/), texte et trois captures effectivement examinés le 29 décembre. [Vue du bassin](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Waterfall.jpg) : deux chutes étroites alimentent visuellement un bassin au pied d'une masse rocheuse végétalisée ; chemin montant à gauche, arche sombre au-dessus, fine végétation et supports verticaux lointains. [Rive hors ville de nuit](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Outside-Area.jpg) : eau, bord de quai et lampes de chemin, relief boisé sans raccord visible au bassin. [Place de départ de nuit](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Town-of-Beginnings.jpg) : colonne-horloge et fronts à colonnes ; autre scène, pas un plan. Comparer variante d'ambiance et chemin de rive, sans rattacher les trois scènes ni identifier la cascade à celle d'AJ01. Le joueur rapporte un coffre derrière une cascade, sans localisation certaine dans la capture. Version exacte des vues inconnue, aucune visite du monde, droits réservés ou non établis ; liens seulement. **Contrôle :** [AJ01](../visuel/01.md), [Aria](../sources/aria.md), [fiche 001](../../etages/001.md). Hors notes, aucun métrage ou choix arbitré.
+
 ## Étage 002
 
 **[Fiche et passages de référence](../../etages/002.md)** · Les mesas d’Urbus et de Taran · connaissance du SAO initial 80 %
@@ -308,6 +312,18 @@ La surface présente une ville près du milieu entourée de deux rebords rocheux
 **Limite** — Carte de Minecraft publiée par DelayedCode, révision du 30 octobre 2026 ; 2150×2150 pixels pour chacune des deux images. Pas de licence trouvée dans le dépôt, ni convention d’orientation ou identification des lieux par cette image. Pas de preuve qu’un rebord soit un chemin ou que des réseaux disjoints soient réellement inaccessibles entre eux. Urbus et Taran occupent des mesas évidées dans le roman, pas une ville unique centrale à doubles anneaux démontrée. Auteur original des textures et indépendance du serveur non établis.
 
 **Contrôle** — [Dossier de l’étage](../../etages/002.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
+
+### F163 · Redimensionnement de la mesa et des espaces de quête
+
+**À revoir** · Kyoketsu_Shoge / Minecrad · texte de projet<br>
+[Minecrad, billet de Kyoketsu_Shoge](https://www.minecraftforum.net/forums/servers-java-edition/pc-servers/764260-moved-minecrad-the-world-of-sword-art-online) (2 novembre 2013, édité le 27 décembre 2013).
+
+L'équipe annonce qu'elle agrandit la carte du 2ᵉ pour accueillir la ville principale et le labyrinthe tout en conservant l'ancien relief montagneux. L'excavation d'Urbus est déclarée préparée, mais la ville est annoncée à seulement 5 % d'avancement ; Marome et Taran sont prévus à distance, pas démontrés comme construits. La taille relative visée est un choix de jeu (proche du premier plateau, légèrement inférieure).
+
+**Usage proposé** — Comparer la méthode consistant à réserver l'emprise de la mesa, de la tour et des connexions avant le détail des villages. Ne pas adopter la taille ou le tracé du projet.<br>
+**Limite** — Capture de l'ancien relief annoncée dans le billet, [image publiée](https://i.imgur.com/s5NOeIv.png) non rendue lors du contrôle du 29 décembre. Ne pas transformer une intention ou un pourcentage d'avancement en topographie mesurée. Licence CC BY-NC-ND 4.0 déclarée par l'auteur ; aucun média copié ni serveur visité. Aucun raccord au modèle 002-v1.
+
+**Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md) · [Données de construction 002-v1](002-v1/donnees/README.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -422,6 +438,18 @@ Une image de l'arène de niveau montre des voies étroites surélevées au-dessu
 **Limite** — Arène du mod avec chronomètre ; ni orientation, ni relation avec les châteaux du roman, ni cote. Tous droits réservés ; aucun asset repris.
 
 **Contrôle** — [Fiche du roman](../../etages/004.md)
+
+### F161 · Rive de corail, chenaux et village sur pilotis
+
+**Variante** · Irbrowncow, campagne Craft v17 · texte<br>
+[Coral Lakeside Grove](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1716-7e44-bd4d-64d905972b94) · [Coral Lake Field Zone](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1787-724c-be63-e62ebc5919b3) · [Lakeside Haven](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1787-70b8-a6f1-c46b0184c286)
+
+Dans cette campagne, le quatrième étage comprend une rive peu profonde avec bosquet de coraux pétrifiés, une zone d'eau ouverte aux chenaux navigables et un village sur pilotis dans les hauts-fonds occidentaux. Rues de planches, ateliers de batellerie et marchés liés aux quais. Les trois fiches sont explicitement rattachées au 4ᵉ, non au Coral du 22ᵉ.
+
+**Usage proposé** — Comparer une variante de desserte à petite embarcation, séparant quais habités, hauts-fonds et chenaux profonds ; étudier lumière et changement de textures au bord de l'eau.<br>
+**Limite** — La campagne D&D v17 d'Irbrowncow ne constitue pas un témoin indépendant du roman : Rovia et les trajets d'eau attestés conservent leur priorité. Noms et localisation de Lakeside Haven propres à cette variante ; aucune cote, orientation géographique du canon, salinité, population ou liaison à Usco/Yofel établies. Droits des visuels non établis, aucune copie.
+
+**Contrôle** — [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · carte JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Fiche du 4ᵉ](../../etages/004.md) · [D99](../divergences.md#d99) · [D100](../divergences.md#d100)
 
 [Retour aux étages](#accès-par-étage)
 
