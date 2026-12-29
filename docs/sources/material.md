@@ -8,7 +8,7 @@ Le [sommaire japonais de Material Edition Remix](https://store.kadokawa.co.jp/sh
 
 | Remix | Récit ou document | État du contrôle |
 |---|---|---|
-| 1 | コールドハンド・ウォームハート | MEAN4, passages sur Algade et sur le 58ᵉ. |
+| 1 | コールドハンド・ウォームハート | MER2021, récit japonais entier p. 6–18 : Algade au 50ᵉ, sommet enneigé au 55ᵉ, contrairement au témoin anglais MEAN4 (58). [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1). |
 | 2 | 攻略者たち | Deux dessins du même récit signalés par le sommaire. Distinguer les planches de la séquence animée du [56ᵉ](../../etages/056.md). |
 | 3 | 水音、槌音 | MEANW, organisation de deux commerces au 48ᵉ. |
 | 4 | うわさの副団長さま | MEAN17, trois relations spatiales au 72ᵉ. |
@@ -36,9 +36,15 @@ La roue de l’arrière reçoit le courant du canal. L’axe traverse la paroi j
 
 La nouvelle *Algade Showdown* s’ouvre sur le canapé devant le foyer du chalet au 22ᵉ. Le souvenir et le déplacement suivant portent sur le 50ᵉ. Derrière une porte coulissante à rideau, le petit restaurant de la ville basse possède deux tables de quatre et quatre places au comptoir. Il ne faut pas placer cette entrée sur la voie principale en prenant pour repère la terrasse du café mentionné séparément. [D108](../divergences.md#d108) confronte l’adresse du récit à l’index de la réédition.
 
-## 58 · Une information rapportée depuis ailleurs
+### Cold Hand, Warm Heart : auberge d'Algade
 
-À la fin de *Cold Hand, Warm Heart*, la neige conduit à l’évocation d’un haut relief et d’une longue montée à une extrémité du 58ᵉ. Il s’agit d’un souvenir en dehors de l’hiver. Le terme de neige permanente dans un index va au-delà de cette seule observation. La traduction situe explicitement la montagne. Elle ne permet pas de choisir une face du plateau, un biome pour l’ensemble ou une route depuis le lac du jeu. [D107](../divergences.md#d107).
+Le récit japonais réédité confirme le 50ᵉ (p. 6–7 du lecteur). Le déplacement depuis la place vers une ruelle débouche sur une auberge dont l'accueil remet une clé, avec une petite chambre au fond. Lit simple, table, chaise proche, plafond de planches sombres vieillies et fenêtre ont été relevés p. 8–16. L'église n'est qu'une interrogation. [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) · [Fiche 50](../../etages/050.md).
+
+## 55 / 58 · Le sommet à neige permanente : confirmation japonaise
+
+Le 29 décembre 2026, lecture intégrale du premier récit de la réédition numérique (p. 6–18 du lecteur ; p. 18 porte la fin ; extrait limité à 20 pages du volume). P. 16, le numéro japonais est explicitement 55 et le sommet est à une extrémité du plateau. La neige y demeure en été ; p. 17, une longue montée peuplée de monstres et un dragon de glace, boss de terrain, sont évoqués. Aucune orientation ni géométrie métrique. Les deux heures approximatives du déplacement ne sont pas une distance. Le manga KCOMCOLD écran 6 concorde avec ce texte, sans établir l'identité avec le puits aux cristaux de SAO 2.
+
+La traduction anglaise ancienne MEAN4 attribuait le sommet au 58ᵉ : ne pas la présenter comme une attestation japonaise ni transférer le relief au 58ᵉ. Le tirage 2019, annoncé comme légèrement révisé en 2021, et ME04 initial ne sont pas directement comparés ; la cause de la divergence reste indéterminée. La p. 4 indique que Material suit le cadre de la version Web, avec différences possibles d'avec Dengeki. [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) · [D107](../divergences.md#d107) · [55](../../etages/055.md) · [58](../../etages/058.md).
 
 ## 72 · Ne pas raccorder trois indications de force
 
@@ -72,4 +78,4 @@ Le [commentaire des premiers numéros](https://reekilynn.github.io/ultdonline/sa
 | ME25 | くるすたつや mentionne son dessin du grand cèdre sur la carte du **tome** 9. | Le plan du [PDF du tome 9, p. 6](scans.md) se rapporte à l’Underworld. Aucun arbre géant ne peut en être déduit pour le 9ᵉ d’Aincrad. |
 | ME28 | *32 & 33* développe une autre issue des études à l’académie. | Aucun relevé pour les étages 32 et 33 du château. |
 
-Le contrôle des éditions porte sur les notices et les commentaires indiqués, sans lecture des deux versions intégrales des planches de *Remix*. Les indications de chaque récit consulté séparément restent attachées à ce récit.
+Le contrôle des éditions porte sur les notices et les commentaires indiqués et le premier récit japonais de Remix 2021 lu dans son intégralité ; pas de lecture intégrale des planches de *Remix*. Les indications de chaque récit consulté séparément restent attachées à ce récit.

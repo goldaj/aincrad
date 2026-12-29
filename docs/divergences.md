@@ -2073,12 +2073,12 @@ Distinguer ville, ruines et tour. Les deux valeurs de 20 m ne concernent pas le 
 SAO 2 décrit la traversée du 55ᵉ depuis son village enneigé et un sommet avec cristaux. L’animé confirme le 55ᵉ et qualifie la montagne d’occidentale.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07)
 
-Le témoin traduit MEAN4, relevé antérieurement, place une longue montée vers de la neige et de la glace au bord du 58ᵉ. Le lien KADOKAWA est le sommaire de l'édition japonaise et ne donne ni passage anglais ni numéro d'étage. L’index japonais de lecteur y rattache également la montagne. La notice numérique 2021 signale des ajouts et corrections mineurs par rapport au tirage d'août 2019 ; le passage littéraire japonais n'est pas encore contrôlé.<br>
-[Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Notice édition numérique 2021 (JP)](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
+Le témoin traduit MEAN4, relevé antérieurement, place une longue montée vers de la neige et de la glace au bord du 58ᵉ. Le lien KADOKAWA est le sommaire de l'édition japonaise et ne donne ni passage anglais ni numéro d'étage. L’index japonais de lecteur y rattache également la montagne. La notice numérique 2021 signale des ajouts et corrections mineurs par rapport au tirage d'août 2019 ; le passage japonais a maintenant été contrôlé dans la réédition numérique (p. 16–17 du lecteur, récit complet p. 6–18).<br>
+[Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) · [Index comcatet](https://w.atwiki.jp/comcatet/pages/15.html)
 
 **Incidence sur la carte**
 
-Le manga japonais Re:Aincrad Cold Hand, Warm Heart, écran 6 publié le 27 décembre 2026, cite explicitement le 55ᵉ et la neige permanente ; il ne montre pas la montagne. C'est un témoin d'adaptation, pas l'original littéraire japonais. Ne pas déplacer le sommet attesté du 55ᵉ, ni imposer ou supprimer la montagne du 58ᵉ : vérifier le texte littéraire japonais et conserver le choix ouvert. Aucun changement de note ou de tracé.
+Le manga japonais Re:Aincrad Cold Hand, Warm Heart, écran 6 publié le 27 décembre 2026, cite explicitement le 55ᵉ et la neige permanente ; il ne montre pas la montagne. Le récit japonais réédité MER2021 confirme indépendamment du dessin le **55ᵉ**, sommet d'une montagne au bord de l'étage, neige même en été, longue montée avec monstres et boss de terrain dragon de glace. [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) p. 16–17. L'origine de l'écart (ancienne version, traduction ou révision) reste inconnue ; p. 4 situe Material dans le cadre Web, potentiellement différent de Dengeki. Ne pas fusionner le sommet avec le puits de SAO 2 sans preuve. Recommandation documentaire : attribuer le passage japonais au 55ᵉ et ne considérer le relief 58ᵉ que comme variante du témoin traduit. Conserver l'arbitrage du projet ouvert, sans changement de note ou tracé.
 
 [Re:Aincrad · Cold Hand, Warm Heart](https://comic-walker.com/detail/KC_000735_S/episodes/KC_0007350005900011_E)
 
@@ -2918,7 +2918,8 @@ La similitude des formes ne donne ni autre nom de Pani ni chemin jusqu’au bast
 
 **Éléments de deux versions** · [58ᵉ](../etages/058.md)
 
-Le passage traduit de Cold Hand, Warm Heart mène à un sommet enneigé à une extrémité de l’étage, par une longue route.<br>
+Le passage traduit de Cold Hand, Warm Heart mène à un sommet enneigé à une extrémité du 58ᵉ, mais MER2021 p. 16–17 et le manga donnent 55. Le rapprochement avec Whetstone n'est pas justifié.<br>
+[Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) · 
 [Sommaire officiel Remix 2019 (JP)](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [Notice édition numérique 2021 (JP)](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/)
 
 Dans le jeu, le bandeau décrit un lac en forme de cœur et la note du joueur signale un panneau à proximité.<br>
@@ -4456,7 +4457,7 @@ Dans le tome 2 publié, le fascicule 79 place le village au 55ᵉ. Le récit tra
 
 **Incidence sur la carte**
 
-Conserver le hameau, les cristaux et le puits au 55ᵉ pour le projet. Ne garder au 58ᵉ que les traits de la nouvelle distincte sous réserve de vérification : le manga japonais récent cite 55 pour la neige permanente (D107). L’existence d’une montagne au 58ᵉ ne démontre ni l’identité des sites ni la cause du changement. D21.
+Conserver le hameau, les cristaux et le puits au 55ᵉ pour le projet. Ne garder au 58ᵉ que l'attribution divergente du témoin anglais et la variante Web Ex3 ; le japonais réédité de la nouvelle distincte confirme 55 (p. 16–17), comme le manga. [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1). Cela ne démontre ni l'identité des deux sommets ni la cause des écarts. Aucun transfert de cote. D21.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

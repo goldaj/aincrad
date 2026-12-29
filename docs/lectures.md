@@ -87,3 +87,5 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
 
 Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées antérieures. Les paragraphes sans indice spatial ont été lus, mais ne génèrent pas de donnée de carte. L'original japonais n'a pas été relu dans cette passe.
+
+**Récit annexe japonais MER2021 (29 décembre 2026).** [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) : lecture intégrale de Cold Hand, Warm Heart p. 6–18 du lecteur (p. 18 porte la fin), aperçu total 20 pages. Algade 50 p. 6–8 ; montagne enneigée 55 p. 16–17. Ce corpus public distinct n'est pas ajouté au décompte ODT/PDF locaux. [Détails](sources/material.md#55--58--le-sommet-à-neige-permanente--confirmation-japonaise).

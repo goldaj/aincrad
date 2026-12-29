@@ -321,7 +321,7 @@ Le répertoire rassemble **104 repères sur les 38 plateaux documentés**. Une p
 | Repère et nature | Japonais et appui | Autres recherches et piste anglaise | Emplacement et précautions | Sources et écarts |
 |---|---|---|---|---|
 | **Granzam**<br>Ville | グランザム<br>Roman SAO | Grandum · Grandzam · cité d’Acier<br>[Ép. 09 à 21:04](visuel/09.md) · Grandzam<br>[Ép. 10 à 08:12](visuel/10.md) · Grandzam<br>[Ép. 11 à 00:02](visuel/11.md) · Grandzam<br>[Ép. 13 à 12:55](visuel/13.md) · Grandzam | Quartier urbain de métal. Le trajet vers la tour n’est pas coté en entier. | [BJN8](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [BJU32](https://booklive.jp/product/index/title_id/20055902/vol_no/032) · [AJ09](https://www.swordart-online.net/aincrad/story/?id=ep09) · [T1](lectures.md#concordance-des-exemplaires) · [F1](lectures.md#concordance-des-exemplaires) · [D52](divergences.md#d52) · [D258](divergences.md#d258) |
-| **Montagne de l’ouest**<br>Relief | 西の山<br>Animé | Sommet glacé<br>[Ép. 07 à 06:45](visuel/07.md) · West Mountain | La vue de l’animé indique l’ouest. Garder à part la montagne enneigée du 58ᵉ. | [AJ07](https://www.swordart-online.net/aincrad/story/?id=ep07) · [BJU79](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [T2](lectures.md#concordance-des-exemplaires) · [D21](divergences.md#d21) · [D107](divergences.md#d107) · [D288](divergences.md#d288) |
+| **Montagne de l’ouest**<br>Relief | 西の山<br>Animé | Sommet glacé<br>[Ép. 07 à 06:45](visuel/07.md) · West Mountain | La vue de l’animé indique l’ouest. Garder distinct le sommet de Cold Hand confirmé au 55ᵉ dans MER2021, sans identifier les deux reliefs. | [AJ07](https://www.swordart-online.net/aincrad/story/?id=ep07) · [BJU79](https://booklive.jp/product/index/title_id/20055902/vol_no/079) · [T2](lectures.md#concordance-des-exemplaires) · [D21](divergences.md#d21) · [D107](divergences.md#d107) · [D288](divergences.md#d288) |
 | **Devant le labyrinthe**<br>Passage | 迷宮区前<br>Animé | Entrée du labyrinthe<br>[Ép. 10 à 10:20](visuel/10.md) · Dungeon Entrance | La légende vise les abords. La distance parcourue jusque-là n’est pas fournie. | [AJ10](https://www.swordart-online.net/aincrad/story/?id=ep10) · [T1](lectures.md#concordance-des-exemplaires) · [D258](divergences.md#d258) |
 
 ## Étage 056
@@ -348,7 +348,7 @@ Le répertoire rassemble **104 repères sur les 38 plateaux documentés**. Une p
 
 | Repère et nature | Japonais et appui | Autres recherches et piste anglaise | Emplacement et précautions | Sources et écarts |
 |---|---|---|---|---|
-| **Montagne enneigée**<br>Relief | Sans nom retenu | — | Le texte place le sommet à une extrémité du plateau. Aucun cap transmis depuis le 55ᵉ. | [MEAN4](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [mer](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [D107](divergences.md#d107) |
+| **Montagne enneigée**<br>Relief | Sans nom retenu | — | Variante du témoin traduit MEAN4 ; le japonais réédité MER2021 p. 16–17 donne 55. Aucun relief confirmé au 58ᵉ par ce récit. | [Extrait officiel Remix 2021 · JP](https://bookwalker.jp/de14e6e3ab-7e89-4e09-8874-ab112a13a7e8/?sample=1) · [Sommaire 2019](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [D107](divergences.md#d107) |
 
 ## Étage 059
 
