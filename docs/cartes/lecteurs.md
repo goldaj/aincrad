@@ -776,6 +776,8 @@ Le collectif imagine un habitat en maçonnerie blanchie auprès d'un point d'eau
 
 Un bassin turquoise occupe le fond d’un grand creux dont les flancs sont étagés. La page évoque du calcaire, des gouffres et des marches de travertin.
 
+*Complément du 29 décembre.* La revue montre un creux élargi au fond d'eau turquoise, parois découpées en terrasses claires et grises, ligne vert sombre au bord supérieur ; un tracé à marches reste visible en bas à gauche. Le guide mentionne un escalier couvert vers une cavité dans l'anneau extérieur, mais ne situe pas cette entrée dans la dépression de la vignette. Pas de profondeur ni de continuité du réseau établie. [Vignette exacte](https://wiki.aincrad-guide.com/e/10e887c3c37e3297.jpg)
+
 **Usage proposé** — Examiner une coupe où l’eau signale le fond de la doline, avec une promenade le long d’une terrasse haute.<br>
 **Limite** — Le bois ancien et les terrains volcaniques d’Integral Factor n’établissent ni le travertin ni cette dépression.
 
@@ -806,6 +808,8 @@ Le tableau de jeu de rôle place un ensemble souterrain à l'intérieur d'une mo
 
 Le texte distribue fossés et ouvrages défensifs autour d’un château à enceintes successives. Une grande roue domine l’eau dans la vignette.
 
+*Complément du 29 décembre.* La grande structure circulaire à rayons se détache au milieu d'une dépression bleue-verte, avec couronne de murs et volumes terrassés. La couleur et la perspective ne démontrent ni circulation de l'eau ni fonction motrice. Le guide décrit une entrée de galerie par des marches à un affleurement et des seuils qui s'ouvrent conditionnellement à la progression. Ce n'est pas la preuve d'un raccord entre roue et galeries. [Vignette exacte](https://wiki.aincrad-guide.com/e/331ee2759e521214.jpg)
+
 **Usage proposé** — Garder le couple fossé et chaussée de franchissement comme proposition urbaine. Le rôle hydraulique de la roue reste ouvert.<br>
 **Limite** — Aucun texte du premier SAO consulté ne donne ce plan. L’allusion à une forteresse sous une montagne entre les 11ᵉ et 19ᵉ ne fixe pas le 18ᵉ.
 
@@ -822,7 +826,9 @@ Le texte distribue fossés et ouvrages défensifs autour d’un château à ence
 **Détail** · Wiki de joueurs de Sword Art Offline, projet de Team Offline · texte et image<br>
 [Offline · 19](https://wiki.aincrad-guide.com/floor/19)
 
-Le paysage de Ralberg assemble vergers, prés irrigués, haies et un bois en marge. Un bâtiment haut en bois domine les parcelles. Les saisons du labyrinthe changent dans le jeu.
+Le paysage de Ralberg assemble vergers, prés irrigués, haies et un bois en marge. Un volume haut d'apparence boisée domine les parcelles ; sa fonction n'est pas établie. Les saisons du labyrinthe changent dans le jeu.
+
+*Complément du 29 décembre.* La vignette revue montre un grand volume brun à deux appuis verticaux, éclairé, sur une aire herbeuse avec des bandes de terrain et des arbres bas à distance. Qualifier ce volume de bâtiment habitable serait prématuré ; il peut être un monument ou décor. Le guide réserve les cycles saisonniers aux niveaux du labyrinthe et décrit une entrée souterraine par escalier couvert dans l'anneau extérieur. Ne pas transposer ces propriétés à la colline de la Croix. [Vignette exacte](https://wiki.aincrad-guide.com/e/891ca210500f5b5b.jpg)
 
 **Usage proposé** — Examiner les haies comme transition secondaire entre la ville et la montée, sans déterminer la direction de la colline.<br>
 **Limite** — Les arbres nus, la dalle et l’ambiance brumeuse du récit priment sur les changements de saison du projet.
