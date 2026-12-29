@@ -672,6 +672,8 @@ Un grand arbre sert de tour, avec un lac et des clairières dans un peuplement d
 
 Le guide décrit prairies d’altitude et crêtes au-dessus des nuages. Sur la vue, une liaison étroite relie deux falaises dans la lumière basse.
 
+*Complément du 29 décembre.* La vignette montre un tablier sombre rejoignant le rebord d'une masse rocheuse haute, et un deuxième trait fin en arrière-plan ; ce dernier reste trop petit pour identifier un autre pont. Le guide de parcours précise trois arrêts internes (4, 8 et 12) où l'ouverture d'escaliers dépend d'un dispositif lumineux et ajoute un ascenseur desservant ces arrêts après déblocage. Les niveaux sont des étages internes du labyrinthe Minecraft, pas les plateaux du château. Ni l'ascenseur ni les escaliers ne fixent leur géométrie ; leur règle d'accès relève du mod et ne constitue pas un trajet du SAO initial. [Vignette exacte](https://wiki.aincrad-guide.com/e/5412dbfedf17bfd6.jpg)
+
 **Usage proposé** — Étudier un franchissement découvrant le vide entre deux promenades sur les hauteurs.<br>
 **Limite** — La lande et les cavités d’Integral Factor constituent une autre version. La hauteur du tablier et l’épaisseur de la brume sont inconnues.
 
@@ -689,6 +691,8 @@ Le guide décrit prairies d’altitude et crêtes au-dessus des nuages. Sur la v
 [Offline · 14](https://wiki.aincrad-guide.com/floor/14)
 
 Des jardins et des cours en partie ruinés flottent au-dessus du vide. Des mottes rocheuses isolées apparaissent au-dessus d’une couche claire de nuages.
+
+*Complément du 29 décembre.* La vignette présente un replat allongé avec une surface végétalisée et des volumes rocheux isolés au-dessus des nuages. Le guide du labyrinthe signale des transports aériens dont certains deviennent disponibles seulement après progression à un niveau interne ou jusqu'au sommet. Distinguer connexions de jeu conditionnelles et ponts permanents : ni la vue ni le texte ne prouvent un sentier entre les îles. Aucune géométrie canonique. [Vignette exacte](https://wiki.aincrad-guide.com/e/b1e81c91e3e927e2.jpg)
 
 **Usage proposé** — Conserver comme option de paysage fragmenté, à comparer avec les gorges d’Integral Factor.<br>
 **Limite** — Les îlots vus dans le générique ou autour du château ne justifient pas de les accrocher à cet étage. Aucun sentier continu n’est attesté par cette vue.
