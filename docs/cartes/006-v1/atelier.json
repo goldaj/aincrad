@@ -44,7 +44,27 @@
         2720.0
       ],
       "passage_dans_la_dalle_m": null,
-      "vers_etage": 7
+      "vers_etage": 7,
+      "niveau": "tour-10",
+      "z_dans_tour_m": 100
+    }
+  },
+  "series": {
+    "tour": {
+      "titre": "Tour du désert",
+      "diametre": 52.6,
+      "niveaux": [
+        "tour-01",
+        "tour-02",
+        "tour-03",
+        "tour-04",
+        "tour-05",
+        "tour-06",
+        "tour-07",
+        "tour-08",
+        "tour-09",
+        "tour-10"
+      ]
     }
   }
 }

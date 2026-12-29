@@ -216,6 +216,10 @@
     const points=[...new Set(p.points.map(q=>q.lieu))].map(site);
     const refs=[...new Set(points.flatMap(q=>[...q.lectures,...q.cotes,...q.fans]))];
     const suite={
+      "3/racines":[["autreplan:4:ilot","Le palier du 004"],["saut:4:seuil","Voir l’îlot"]],
+      "4/ilot":[["autreplan:3:racines","Vers les portes du 003"],["trajet:0","Suivre le canal"]],
+      "5/cristal":[["saut:6:seuil","Monter au 006"]],
+      "6/pentagone":[["niveaux:10","Niveau 10"],["saut:7:seuil","Monter au 007"]],
       "4/dix":[["niveaux:10","Niveau 10"],["niveaux:18","Niveau 18"],["autreplan:7:froid","Voir l’autre salle au 007"]],
       "4/granit":[["niveaux:20","Niveau 20"],["saut:5:seuil","Monter au 005"]],
       "7/froid":[["autreniveau:4:18","Aller au 004 · niveau 18"],["autreplan:4:dix","Voir l’autre salle"]],

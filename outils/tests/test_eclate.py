@@ -1,5 +1,5 @@
 from copy import deepcopy
-from math import dist
+from math import dist, pi, sin
 import json
 from pathlib import Path
 import re
@@ -62,6 +62,26 @@ class Eclate(unittest.TestCase):
             self.assertEqual(q["stations"][-1]["point"], q["spine"][-1])
             self.assertEqual(q["stairs"][0]["fin"], len(q["spine"]) - 1)
             self.assertTrue(all(u[2] <= v[2] for u, v in zip(q["spine"], q["spine"][1:])))
+
+    def test_tour_du_desert(self):
+        plateau = Plateau(Path(__file__).resolve().parents[2] / "docs" / "cartes" / "006-v1")
+        tour = assembler(plateau, "tour")
+        self.assertEqual((tour["etage"], tour["diametre"], tour["hauteur"]), (6, 52.6, 100))
+        self.assertAlmostEqual(tour["diametre"] * sin(2*pi/5), 50, delta=.04)
+        self.assertAlmostEqual(tour["diametre"] * sin(pi/5), 30.9, delta=.04)
+        plans = tour["niveaux"]
+        self.assertEqual(len(plans), 10)
+        self.assertEqual(set(tour["cotes"]), {"C144", "C277", "C278", "C279", "C280"})
+        self.assertEqual(plans[-1]["chambre"], "etoile")
+        self.assertEqual(plans[-1]["spine"][-1], [3360, 2720, 100])
+        self.assertTrue(all(p["facettes"] == 5 for p in plans))
+        for a, b in zip(plans, plans[1:]):
+            self.assertEqual(a["spine"][-1], b["spine"][0])
+            self.assertGreaterEqual(len(a["annexes"]), 6)
+        for q in plans:
+            e = q["stairs"][0]
+            self.assertLessEqual(q["height"]/e["marches"], .18)
+            self.assertEqual(q["spine"][e["fin"]][2], q["stations"][-1]["point"][2])
 
     def test_refus_rupture(self):
         for changement, motif in (

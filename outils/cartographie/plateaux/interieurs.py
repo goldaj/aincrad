@@ -19,13 +19,23 @@ def pied(a, b, p):
     return math.dist(p, projeter(a, b, min(1., max(0., t))))
 
 
-def rive(trace, centre, rayon):
+def ecart(point, centre, rayon, facettes):
+    """Distance signée au cercle ou au demi-plan le plus contraignant."""
+    a, b = [v-w for v, w in zip(point, centre)]
+    if not facettes:
+        return math.hypot(a, b) - rayon
+    apotheme = rayon * math.cos(math.pi/facettes)
+    directions = ((i+.5)*math.tau/facettes for i in range(facettes))
+    return max(a*math.sin(t)-b*math.cos(t) for t in directions) - apotheme
+
+
+def rive(trace, centre, rayon, facettes):
     """Intersection de la voie d'arrivée et de la façade du fût."""
     for a, b in reversed(list(zip(trace, trace[1:]))):
-        if math.dist(a, centre) >= rayon and math.dist(b, centre) <= rayon:
+        if ecart(a, centre, rayon, facettes) >= 0 and ecart(b, centre, rayon, facettes) <= 0:
             for _ in range(40):
                 c = projeter(a, b, .5)
-                if math.dist(c, centre) > rayon:
+                if ecart(c, centre, rayon, facettes) > 0:
                     a = c
                 else:
                     b = c
@@ -62,7 +72,7 @@ def croise(a, b, c, d):
 def ramifications(n, niveau, trajet, rayon):
     branches = [[tuple(p) for p in t] for t in niveau.get("branches", [])]
     salles = [tuple(p) for p in niveau.get("pieces", [])]
-    if niveau["trame"] == "sommet":
+    if niveau["trame"] in ("sommet", "manuel"):
         return branches, salles
     rng = Random(n * 7129)
     pas = niveau["pas"]
@@ -131,7 +141,12 @@ def compiler(spec, centre, rayon, trace):
     def absolu(a, b):
         return [round(x+a, 5), round(y+b, 5)]
 
-    debut = rive(trace, centre, rayon)
+    facettes = spec.get("facettes", 0)
+    debut = rive(trace, centre, rayon, facettes)
+    courant = spec.get("rayon_escalier", 2.25)
+    cage = round(2*courant + spec["largeur_escalier"] + .4, 3)
+    if cage.is_integer():
+        cage = int(cage)
     resultat = {}
     nombre = len(spec["niveaux"])
     for n, niveau in enumerate(spec["niveaux"], 1):
@@ -142,21 +157,25 @@ def compiler(spec, centre, rayon, trace):
         branches, pieces = ramifications(n, niveau, etapes, rayon)
         if n > 1:
             # La cage débouche au bord nord du disque intérieur de l'escalier.
-            pieces.append((debut[0], debut[1]+2.25, 7, 7, "down"))
+            pieces.append((debut[0], debut[1]+courant, cage, cage, "down"))
         if not sommet:
-            pieces.append((etapes[-1][0], etapes[-1][1]+2.25, 7, 7, "up"))
+            pieces.append((etapes[-1][0], etapes[-1][1]+courant, cage, cage, "up"))
         axe = [[*absolu(*q), h] for q in etapes]
         # Le palier haut porte exactement le premier point du plan suivant.
         u, v = etapes[-1]
-        r, tours, sens = (2.4, 2.5, 1) if sommet else (2.25, 1, -1)
-        marches = 80 if sommet else 28
+        if sommet:
+            r, tours, sens = spec.get("rayon_sommet", 2.4), spec.get("tours_sommet", 2.5), 1
+            marches = spec.get("marches_sommet", 80)
+        else:
+            r, tours, sens = courant, spec.get("tours", 1), -1
+            marches = spec.get("marches", 28)
         for i in range(1, marches+1):
             t = math.tau*tours*i/marches
             axe.append([*absolu(u+r*math.sin(t), v+sens*r*(math.cos(t)-1)), round(h+haut*i/marches, 5)])
         stations = [
-            dict(name="Porte du nord" if n == 1 else f"Depuis le niveau {n-1}", point=axe[0],
+            dict(name=spec.get("porte", "Porte du nord") if n == 1 else f"Depuis le niveau {n-1}", point=axe[0],
                  txt="Départ sur la dalle de ce niveau.", genre="x"),
-            dict(name="Vers le 005" if sommet else f"Vers le niveau {n+1}", point=axe[-1],
+            dict(name=f"Vers le {spec.get('destination', 5):03}" if sommet else f"Vers le niveau {n+1}", point=axe[-1],
                  txt="Dernière marche du colimaçon.", genre="x")]
         cle = f"tour-{n:02}"
         resultat[cle] = dict(
@@ -172,8 +191,34 @@ def compiler(spec, centre, rayon, trace):
             distance=round(sum(math.dist(p[:2], q[:2]) for p, q in zip(axe, axe[1:])), 3),
             stairs=[dict(debut=len(etapes)-1, fin=len(axe)-1, largeur=spec["largeur_escalier"],
                          marches=marches, tours=tours)])
+        if facettes:
+            resultat[cle].update(facettes=facettes, chambre=niveau.get("chambre"))
+            verifier_pan(resultat[cle], centre, rayon, n)
         debut = etapes[-1]
     return resultat
+
+
+def verifier_pan(plan, centre, rayon, n):
+    """Le nu du mur, le chemin et les angles des chambres respectent chaque pan."""
+    empreinte = plan["facettes"]
+    principaux = [p[:2] for p in plan["spine"]]
+    connus = {tuple(p) for p in principaux}
+    if n == 1 and abs(ecart(principaux[0], centre, rayon, empreinte)) > .001:
+        raise ValueError(f"Niveau {n} · porte non située sur le pan")
+    for a, b in plan["annexes"]:
+        if tuple(a) not in connus or tuple(b) in connus:
+            raise ValueError(f"Niveau {n} · branche non raccordée {a} {b}")
+        connus.add(tuple(b))
+    for p in connus:
+        if n == 1 and list(p) == principaux[0]:
+            continue
+        if ecart(p, centre, rayon, empreinte) > -plan["width"]/2:
+            raise ValueError(f"Niveau {n} · galerie hors des pans {p}")
+    for a, b, w, h, genre in plan["pieces"]:
+        for i in (-1, 1):
+            for j in (-1, 1):
+                if ecart([a+i*w/2, b+j*h/2], centre, rayon, empreinte) > 0:
+                    raise ValueError(f"Niveau {n} · {genre} hors des pans en {a} {b}")
 
 
 def lire_specification(rep):

@@ -121,6 +121,25 @@ async function mesure(browser,mobile=false){
     assert.equal(new URL(p.url()).hash,"#004/plan:dix");
     await suivre("004/interieur:tour-20");await aNiveau(20);
     await tour.locator("#renvois button").last().click();await arrivee(5,"seuil");
+    await suivre("006/plan:pentagone");await arrivee(6);
+    await cliquer("niveaux:10");
+    await tour.locator("#niveau").filter({hasText:"Niveau 10"}).waitFor();
+    assert.equal(await tour.locator("#regle button").count(),10);
+    assert.ok((await tour.locator("#plan svg").innerHTML()).includes("#bfdae3"));
+    await tour.locator("#ferme").click();await img();
+    assert.equal(await tour.locator("body").evaluate(b=>b.scrollWidth>b.clientWidth+3),false);
+    assert.equal(await tour.locator("#diametre").textContent(),"≈ 52,6 m");
+    if(!mobile){
+      await tour.locator("#ouvert").click();
+      for(let j=9;j>=1;j--){
+        await tour.locator("#descendre").click();
+        await p.waitForFunction(k=>location.hash==="#006/interieur:tour-0"+k,j);
+        assert.equal(await tour.locator("#plan svg").count(),1);
+      }
+      resultats.niveaux+=10;
+      await tour.locator("#regle button").last().click();
+    }
+    await tour.locator("#renvois button").last().click();await arrivee(7,"seuil");
     await p.locator("#requete").fill("ズムフト");
     await cliquer("saut:3:zumfut");await arrivee(3,"zumfut");
     await cliquer("plan:zumfut","#details ");await img();

@@ -319,7 +319,7 @@ def dessiner(n, rapide=False):
     spec = lire_specification(dossier(n))
     if spec:
         tour = next(p for p in a["sites"] if p["id"] == spec["lieu"])
-        a["interieurs"] = niveaux_tour(spec, [tour["x"], tour["y"]], tour["rayon"], a["voies"][0]["trace"])
+        a["interieurs"] = niveaux_tour(dict(spec, destination=n+1), [tour["x"], tour["y"]], tour["rayon"], a["voies"][0]["trace"])
         dims = {k for q in a["interieurs"].values() for k in q["dims"]}
         a["cotes_interieures"] = {c["id"]: {k: c[k] for k in ("dimension", "lecture", "origine", "statut", "passage")}
                                   for c in table("cotes") if c["id"] in dims}

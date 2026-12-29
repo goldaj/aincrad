@@ -9,7 +9,7 @@ const Planches=(()=>{
         lac="url(#eau)",pierre="url(#strates)",parquet="url(#bois)",vide="none";
   const plans=[];
   const ins=(n,id,titre,type,appui,choix,rep,executer)=>{
-    const points=rep.map(([lieu,x,y,nom])=>({lieu,x,y,nom}));
+    const points=rep.map(([lieu,x,y,nom,appui])=>({lieu,x,y,nom,appui}));
     plans.push({n,id,titre,type,appui,choix,points,executer});
   };
   const rep=n=>plans.filter(p=>p.n===n);
@@ -136,10 +136,10 @@ const Planches=(()=>{
     const base=167;
     txt(880,base-13,"REPÈRES",pale,16,650,"start");
     l(880,base,1191,base,mur,1);
-    p.points.forEach(({lieu,x,y,nom},i)=>{
+    p.points.forEach(({lieu,x,y,nom,appui},i)=>{
       const s=d.sites.find(q=>q.id===lieu);
       if(!s)throw Error(titre+" · repère absent "+lieu);
-      const c=sym[s.origine];tags.push(...s.lectures,...s.cotes,...s.fans);
+      const c=sym[appui||s.origine];tags.push(...s.lectures,...s.cotes,...s.fans);
       const step=Math.min(68,442/p.points.length),v=base+step*(i+.5);
       add('<g data-act="lieu:'+lieu+'" style="cursor:pointer"><title>'+ech(s.titre)+'</title>');
       pin(x+42,y+126,i+1,c);
@@ -211,6 +211,47 @@ const Planches=(()=>{
       tag(652,208,"Mât central");tag(652,354,"Poêle",or);
       cote(541,419,763,419,"≈ 8 m");nord(746,43);
     });
+
+  ins(3,"racines","D’un seuil à l’autre sous les arbres","Élévations et coupe",
+    "L’arrivée du 002 présente un relief de troncs anciens, puis de la mousse, une lumière dorée et un chemin de pierre. À l’autre bout du plateau, un colimaçon s’élève de la salle terminale.",
+    "Une ouverture voûtée et trois vieux troncs sculptés répondent au sous-bois. La hauteur du seuil et les tours de la spirale sont libres. Les deux vues sont indépendantes.",
+    [["seuil",251,311,"Porte du bois"],["seuil",120,428,"Pierres moussues"],["futaie",55,169,"Arbres du bois d’entrée"],["tour",600,444,"Salle de la tour sombre"],["tour",679,242,"Dernier colimaçon"]],()=>{
+      const dorure="#d9ca86";
+      l(417,18,417,536,mur,1,"7 7");
+      txt(208,44,"À la sortie du 002",or,23,560,"middle",true);
+      txt(611,44,"En montant au 004",or,23,560,"middle",true);
+      r(15,76,377,338,pres,mur,1.3,5);
+      for(let x of [19,69,301,341]){
+        tr("M"+x+" 400q22 -161 6 -318h19q-6 166 4 318Z",mur,1,bois);
+      }
+      tr("M19 226L164 77H180L18 287ZM32 395L214 76H250L68 401Z",vide,0,"#fbdc7929");
+      tr("M91 397V229A111 112 0 0 1 314 229V397Z",encre,2.4,pierre);
+      tr("M111 397V229A91 91 0 0 1 293 229V397Z",or,3,parquet);
+      suite(9,j=>groupe(202,229,-80+j*20,()=>l(0,-92,0,-109,encre,1.2)));
+      for(const x of [154,200,246])groupe(x,365,0,()=>{
+        tr("M-21 7Q-5 -19 -9 -91L-25 -135L-6 -121L0 -176L8 -130L24 -148L10 -91Q7 -18 23 6L0 0Z",dorure,2,bois);
+        tr("M-12 3Q4 -55 -2 -82T0 -136M14 6Q-3 -38 5 -72L3 -106",dorure,1.1);
+        e(0,-93,4,8,vide,dorure,1.4);
+      });
+      suite(4,j=>{r(102-j*13,397+j*14,201+26*j,14,sol,encre,1.3);
+        suite(4,i=>o(111-9*j+64*i,408+j*14,5,pres,vert,.8));});
+      for(let x of [50,70,347,328])for(let i=0;i<3;i++)arbre(x+i*7,395-i*21,17);
+      tag(209,508,"002 → 003",vert);
+      r(461,94,313,22,pierre,encre,2);r(461,410,313,25,pierre,encre,2);
+      r(461,116,29,294,sol,mur,1.5);r(743,116,31,294,sol,mur,1.5);
+      r(560,89,108,32,fond,vide,0);
+      tr("M612 89V410",or,7);
+      suite(47,j=>{
+        const a=TAU*j/22,x=612+63*cos(a),y=404-6.65*j;
+        l(612,y,x,y,sin(a)<0?mur:or,4);
+        l(x,y,x,y-17,sin(a)<0?mur:or,1);
+        l(x,y-17,612+63*cos(a+TAU/22),y-23.65,sin(a)<0?mur:or,1.6);
+      });
+      r(501,303,16,107,pierre,mur,1);r(714,303,16,107,pierre,mur,1);
+      tr("M502 302Q520 273 546 277M730 302Q704 270 686 277",mur,3.8);
+      trace("M522 380V165Q521 140 550 136",vert,2.5);
+      fleche(550,136,0,vert);tag(615,508,"003 → 004",vert);
+    });
   ins(4,"rovia","Rovia au croisement des canaux","Plan des quartiers",
     "Les quatre quartiers s’organisent de part et d’autre de la croix d’eau. La place couvre l’intersection. Des quais publics desservent le nord et le sud.",
     "Le quadrillage secondaire, le plan du théâtre et les pontons sont dessinés pour rejoindre les adresses. L’eau sous la place apparaît en tirets.",
@@ -261,6 +302,40 @@ const Planches=(()=>{
       tag(631,516,"Rebords à vérifier",or);
     });
 
+
+  ins(4,"ilot","La porte à la barque et le premier chenal","Pavillon, détail et coupe",
+    "Un feuillu au nord, le pavillon ouvert et la pente au sud se partagent la butte de 30 m. L’eau arrive du sud-ouest. Elle contourne l’îlot et repart au sud-est.",
+    "Le plan approche les deux passes pour comparer les courants. La porte coulisse en deux parties. Je retiens environ 3 m de haut d’après les 10 pieds du texte anglais.",
+    [["seuil",202,297,"Pavillon ouvert"],["arbre",192,145,"Grand feuillu au nord"],["entree",74,406,"Entrée des eaux"],["goulet",364,417,"Passe de sortie"],["seuil",662,144,"Embarcation sculptée"],["seuil",581,446,"Sable blanc"]],()=>{
+      l(436,18,436,545,mur,1,"6 6");
+      o(214,265,185,lac,ciel,2);
+      eauVive("M36 484L98 395",55);eauVive("M324 399Q359 408 372 445T409 483",24);
+      o(214,265,120,jardin,encre,2.4);o(214,265,116,vide,vert,1.3);
+      suite(13,i=>{const a=TAU*(i+.54)/13;o(214+101*cos(a),265+101*sin(a),3,vert,pres,1);});
+      escal(202,304,24,76,15);
+      o(214,265,47,sol,or,1.8);
+      suite(8,i=>o(214+40*cos(TAU*i/8),265+40*sin(TAU*i/8),4.4,pierre,encre,1));
+      l(190,267,238,267,ciel,3);spirale(214,251,16);
+      arbre(214,185,31);arbre(201,184,18);
+      cote(94,57,334,57,"Ø 30 m");nord(387,40);
+      trace("M45 475L86 413Q133 414 181 425T309 406L351 422T400 481",ciel);
+      fleche(85,417,-43,ciel);fleche(290,412,-16,ciel);fleche(399,480,28,ciel);
+      tr("M406 439L379 444",or,1.4);tag(343,512,"≈ 3 m",ciel,16);
+      tag(162,519,"Courant de surface",vert,16);
+      r(507,51,218,206,pierre,encre,2.3);r(520,65,191,191,sol,ciel,2.8);
+      r(528,75,84,171,acier,mur,2);r(618,75,84,171,acier,mur,2);
+      for(let x of [542,687])for(let y of [88,230])o(x,y,4,or,bois,1.4);
+      tr("M553 159Q611 175 678 152L655 182H576Z",ciel,2.1,roc);
+      tr("M615 105V164M608 112L575 151H608ZM623 117L656 147L623 157Z",ciel,2,roc);
+      l(615,84,615,230,ombre,3);l(548,205,485,205,or,2);fleche(485,205,180);l(682,205,742,205,or,2);fleche(742,205);
+      cote(763,65,763,256,"10 pieds");
+      tag(616,291,"En arrivant du 003",or);
+      r(469,353,310,132,lac,ciel,1.2);
+      tr("M467 482Q556 459 620 460Q692 457 700 409L722 328H776V495H467Z",encre,2,pierre);
+      tr("M468 479Q556 456 620 457Q692 454 698 408","#eeeaca",5);
+      cote(512,353,512,469,"≥ 2 m");tag(643,385,"Rive sud",vert,16);
+      txt(629,534,"Le fond vu de la pente",pale,17,540);
+    });
   ins(4,"dix","Deux ouvertures dans la pierre","Tour · niveaux 10 et 18",
     "Le refuge central s’ouvre sur la gauche à mi-galerie. Au 18ᵉ, le relevé place une petite salle à 3 m au plus du passage connu et signale un pilier en saillie.",
     "Le nord est en haut des deux plans. J’ai retenu 2 m entre les pièces du second détail. Le ressaut est agrandi à part. La salle de droite communique avec le 007.",
@@ -886,6 +961,35 @@ const Planches=(()=>{
       trace("M791 289H493",ciel);fleche(493,289,180,ciel);
       cote(470,446,740,446,"≈ 30 m");cote(442,199,442,379,"≈ 20 m");
       tag(601,505,"Murs de plus de 10 m",pale);nord(753,36);
+    });
+
+  ins(40,"vingttrois","Un passage de six mètres","Tour · niveau 23",
+    "Le passage du 23ᵉ niveau est donné pour 6 m de large. Le récit évoque une trentaine de niveaux comme cas courant. Le décompte de cette tour reste ouvert.",
+    "La voie passe entre les deux blocs avant de suivre la galerie est. J’ajoute les escaliers, les embranchements et les joints de la voûte. Le niveau de la salle terminale reste inconnu.",
+    [["tour",305,291,"Galerie de 6 m"],["tour",153,463,"Escalier bas","projet"],["tour",359,128,"Escalier haut","projet"],["tour",583,221,"Voûte proposée","projet"]],()=>{
+      const u=249,v=279;
+      o(u,v,235,ombre,mur,2.4);o(u,v,222,pierre,encre,1);
+      const majeur="M151 438V392H238V335H289V217H192V166H315V127H364";
+      const secondaires="M151 394H99V332H71V235H131V291H184V249M238 393H319V436H358M193 393V334H220V296H181M133 237V145H169M289 290H350V344H403V296H443M349 290V178H394V229H432M191 166V108H244V146M244 107H296M230 216V262M353 345V391H399";
+      for(let [c,w] of [[ombre,28],[encre,24],[acier,21.5]]){
+        tr(secondaires,c,w);tr(majeur,c,w);
+      }
+      for(const [x,y,a,b] of [[117,130,33,40],[50,246,41,38],[101,316,32,28],[149,239,53,24],[221,93,30,26],[300,420,39,35],[324,215,51,25],[381,316,45,34],[121,413,58,40],[331,105,46,46]])r(x,y,a,b,sol,encre,1.3);
+      spirale(151,432,17);spirale(361,128,15);trace(majeur,or,2.5);
+      fleche(275,217,180);fleche(289,271,-90);fleche(240,166);
+      r(275,238,28,66,vide,ciel,1.5,4);
+      l(305,244,495,196,ciel,1.5,"6 7");l(305,301,497,384,ciel,1.5,"6 7");
+      tag(246,541,"Sols proposés · niveau 23",or,16);
+      r(490,76,290,407,fond,mur,1.4,6);
+      tr("M520 389V251A114 114 0 0 1 748 251V389ZM536 389H732V251A98 98 0 0 0 536 251Z",encre,2,pierre);
+      for(let j=0;j<13;j++)groupe(634,251,-90+j*15,()=>l(0,-98,0,-114,mur,1.4));
+      for(let x of [520,732])for(let i=0;i<5;i++)l(x,251+i*28,x+16,251+i*28,mur,1);
+      r(516,389,237,17,pierre,encre,1.7);cote(536,443,732,443,"6 m");
+      tr("M635 157V211M613 219H655L640 243H627Z",or,2,bois);
+      o(634,229,6,or,or,1);
+      l(558,388,558,331,vert,2);l(551,331,565,331,vert,1.6);tag(601,349,"1,75 m",vert,16);
+      txt(634,107,"Coupe libre",ciel,18,560);
+      txt(637,526,"Hauteur sans cote",pale,16);
     });
   ins(46,"defile","Les derniers mètres du défilé","Plan et coupe de la gorge",
     "Plusieurs cavités percent la falaise. Les traductions suggèrent environ 30 m avant l’issue étroite. Au-dehors, le sol est gelé et un arbre borde l’herbe sèche.",

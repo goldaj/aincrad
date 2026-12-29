@@ -29,10 +29,11 @@ async function capture(browser,n,options={}){
       await sharp(file).resize(1800).webp({quality:86}).toFile(path.join(dest,"plan.webp"));
       await sharp(Buffer.from(fs.readFileSync(path.join(dest,"donnees/paysage.js"),"utf8").split(",")[1].split('"')[0],"base64")).resize(180).webp({quality:81}).toFile(path.join(dest,"apercu.webp"));
     }
-    if(n==="4"&&!options.test){
-      await p.evaluate(()=>{location.hash="004/interieur:tour-18";});
+    if(["4","6"].includes(n)&&!options.test){
+      const rang=n==="4"?18:10;
+      await p.evaluate(id=>{location.hash=id;},k+"/interieur:tour-"+rang);
       const t=p.frameLocator("#volume iframe");
-      await t.locator("#niveau").filter({hasText:"Niveau 18"}).waitFor();
+      await t.locator("#niveau").filter({hasText:"Niveau "+rang}).waitFor();
       await t.locator("#regle button").first().waitFor();
       await p.mouse.move(10,10);
       await prendre("tour",true);
@@ -49,6 +50,7 @@ async function capture(browser,n,options={}){
     }
     for(const etape of options.points||[]){
       if(etape==="mobile")await p.setViewportSize({width:390,height:844});
+      else if(etape==="assemble"||etape==="eclate")await p.frameLocator("#volume iframe").locator(etape==="assemble"?"#ferme":"#ouvert").click();
       else await p.evaluate(q=>{location.hash=q;},k+"/"+etape);
       await p.waitForTimeout(360);
       await prendre(k+"-"+etape.replaceAll(":","-"));
