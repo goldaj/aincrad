@@ -2166,7 +2166,7 @@ Conserver la dalle et l’arbre au 19ᵉ seulement. Le front de progression de l
 L’édition papier du supplément de Scherzo porte ズムフト (Zumfut) p. 13, ligne 13, selon le relevé des erreurs d’Aniplex. Ce nom désigne la ville du 3ᵉ.<br>
 [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Curable Pain](https://sao-p.net/bddvd/) · [Index SAOP · 3](https://w.atwiki.jp/saop/pages/277.html)
 
-Le correctif d’Aniplex donne ウルバス (Urbus), la ville du 2ᵉ. Le repère japonais d’Urbus apparaît aussi dans la chronologie de la série.<br>
+Le correctif d’Aniplex donne ウルバス (Urbus), la ville du 2ᵉ. Le repère japonais d’Urbus apparaît aussi dans la chronologie de la série. L'aperçu [Curable Pain JP, p. 4–15](https://sao-p.net/bddvd/sample/) p. 13 affiche Urbus dans la description de la mesa, et Zumfut séparément dans un souvenir du troisième. Ne pas remplacer cette seconde mention légitime.<br>
 [Curable Pain · Aniplex](https://sao-p.net/news/?id=63067) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [Index SAOP · 2](https://w.atwiki.jp/saop/pages/35.html)
 
 **Incidence sur la carte**
@@ -3013,7 +3013,7 @@ Un même fond de dialogue n’impose aucune prison à l’un ou l’autre platea
 G1 §1080 et S §1107 donnent une descente étroite à gauche. G1 §1150 et S §1173 décrivent ensuite un escalier large. Après le décompte de 48 marches, l’anglais évoque la capacité entre deux paliers et en signale plusieurs au bas. Le français étend l’image de la première à la dernière marche.<br>
 [G1 · Aria EN](lectures.md#concordance-des-exemplaires) · [S · Aria FR](lectures.md#concordance-des-exemplaires)
 
-La section 2 de Curable Pain situe en traduction le seuil à plus de 50 m au-dessus du terrain. Le récit présente la descente jusqu’à la prairie sans compter les marches.<br>
+La section 2 de Curable Pain situe le débouché en haut d'une mesa de plus de 50 m, japonais directement contrôlé p. 10 dans [Curable Pain JP, p. 4–15](https://sao-p.net/bddvd/sample/) ; la sous-face du troisième est donnée à 100 m au-dessus du terrain. La descente jusqu'à la prairie ne compte pas les marches. Le raccord des deux versions reste à vérifier.<br>
 [Curable Pain · ZH](https://sao-p.net/bddvd/) · [Curable Pain](https://sao-p.net/bddvd/)
 
 **Incidence sur la carte**
