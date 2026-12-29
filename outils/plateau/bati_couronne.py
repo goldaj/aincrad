@@ -503,13 +503,21 @@ def ajour(m):
     """Arc de liaison. Seule la partie haute franchit le débouché de la rue."""
     compte = int(m.code[-1])
     demi_angle = compte * pi / 100
+    # Monter en douceur entre les deux coursives. L'intrados et les
+    # marches du couronnement restent sur la même verticale.
+    rampe = 1 if "Est" in m.code else -1 if "Ouest" in m.code else 0
+    def hausse(u):
+        if not rampe:
+            return 1.
+        t = 0.5 * (1. + u * rampe)
+        return 1. + 0.618 * t * t * (3. - 2. * t)
     n = m.echelle(12, 8, 5) * compte
     r1, r2 = 203.47, 230.53
 
     def point(u, y, r):
         a = u * demi_angle
         r = r / cos(pi / 100)
-        return (r * sin(a), y, 217.0 - r * cos(a))
+        return (r * sin(a), y * hausse(u), 217.0 - r * cos(a))
 
     def clef(u):
         # Courbe surbaissée. La retombée disparaît dans le retour de la travée voisine.
@@ -554,7 +562,7 @@ def ajour(m):
                 u = (i + 0.5) * 0.2 / compte - 1.0
                 x, y, z = point(u, 26.744, r - k * 0.514)
                 with m.repere(x, y, z, -u * demi_angle):
-                    m.bloc((0, 0, 0), (0.573, 1.253, 0.788), ROSE, GRÈS)
+                    m.bloc((0, 0, 0), (0.573, 1.253 * hausse(u), 0.788), ROSE, GRÈS)
                     if m.pres:
                         m.bloc((0, 0.388, 0), (0.891, 0.237, 0.992), IVOIRE, GRÈS)
             for y, q, rondeur, c in ((0.05, 0.17, 0.227, IVOIRE), (1.307, 0.073, 0.181, OR)):
@@ -569,6 +577,6 @@ def ajour(m):
             m.disque(0, 0, 0, 1.371, BRONZE, LAITON, 16, 0.784)
             if m.lisible:
                 soleil(m, 0, 0, 0.389, 1.244)
-                m.bloc((0, 3.98, -0.546), (1.314, 5.142, 1.76), CHAIR, GRÈS)
-                m.bloc((0, 6.294, -0.546), (1.702, 0.272, 1.867), IVOIRE, GRÈS)
-                m.fut((0, 6.442, -0.546), (0, 8.314, -0.546), 0.467, 0.037, OR, LAITON, 8)
+                m.bloc((0, 3.98 * hausse(0), -0.546), (1.314, 5.142 * hausse(0), 1.76), CHAIR, GRÈS)
+                m.bloc((0, 6.294 * hausse(0), -0.546), (1.702, 0.272, 1.867), IVOIRE, GRÈS)
+                m.fut((0, 6.442 * hausse(0), -0.546), (0, 8.314 * hausse(0), -0.546), 0.467, 0.037, OR, LAITON, 8)

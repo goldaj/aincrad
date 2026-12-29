@@ -256,6 +256,8 @@ ENSEMBLES = {
         "Parvis",
         "Terrasse",
         "Ajour",
+        "AjourEst",
+        "AjourOuest",
         "Memorial",
         "Horloge",
         "Torche",
@@ -276,6 +278,7 @@ ENSEMBLES = {
         "Pavillon",
         "Serre",
     ],
+    "logettes": ["Logette","Saillie"],
     "fontainiers": [
         "TolPignon", "TolBeffroi", "FontaineTilleul", "ToileCarmin",
         "Verger", "LogisTerrasse", "Cantons", "PainChaud", "LogeHaute",
@@ -625,13 +628,23 @@ def citadins():
         traves.append(j)
     # Les arcades se rejoignent en hauteur sans rétrécir les voies.
     # L'échancrure du palais et celle du jardin restent à ciel ouvert.
+    # Le chemin de ronde monte au droit des deux arcs rampants. Le
+    # portique du palais conserve sa hauteur, le front du lac s'élève.
+    def elevation(indice):
+        return 1.618 if indice % 100 >= 92 or indice % 100 < 55 else 1.
+
     for a, b in zip(traves,traves[1:]+[traves[0]+100]):
         interruption = b-a-1
         if not interruption or a in (20, 73):
             continue
         angle = pi*(a+b+1)/100
-        yield Pose("Ajour"+str(interruption),217*cos(angle),3280+217*sin(angle),
-                   angle+pi/2, rayon=16.+interruption*7.31,haut=31.8)
+        rive = "Est" if a == 87 else "Ouest" if a == 54 else ""
+        sy = 1. if rive else elevation(a)
+        if bool(rive) != (elevation(a) != elevation(b)):
+            raise ValueError(f"Vérifier la montée entre les travées {a} et {b}")
+        yield Pose("Ajour"+rive+str(interruption),217*cos(angle),3280+217*sin(angle),
+                   angle+pi/2, echelle=(1.,sy,1.), rayon=16.+interruption*7.31,
+                   haut=32.*max(elevation(a),elevation(b)))
     for j in traves:
         a = tau * (j + 0.5) / 100
         limite = int((j - 1) % 100 not in traves) + 2 * int((j + 1) % 100 not in traves)
@@ -644,7 +657,8 @@ def citadins():
             3280 + 217 * sin(a),
             a + pi / 2,
             rayon=19.0,
-            haut=31.5,
+            haut=31.5*elevation(j),
+            echelle=(1., elevation(j), 1.),
         )
         for k in (-1, 1):
             p.appui(0, 12.1 * k, (4.471 if k < 0 else 4.342) if j in (73, 76) else 2.938, 0, 17)
@@ -1256,6 +1270,38 @@ def rives_baties():
             yield p
 
 
+def logettes():
+    """Petits ateliers d'arrière-cour, sans renuméroter les rives."""
+    with Path(__file__).with_name("logettes.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            sx = float(ligne["largeur"]) / 10.
+            sz = float(ligne["profondeur"]) / 7.
+            sy = float(ligne["haut"])
+            p = Pose(
+                "Logette" + ligne["modele"], float(ligne["x"]), float(ligne["z"]),
+                float(ligne["orientation_rad"]), (sx, sy, sz), COULEURS[int(ligne["ton"])],
+                hypot(sx * 5., sz * 3.5) + 1., 14. * sy, origine=f"L{i:04d}"
+            )
+            p.appui(0, 0, 9.3, 6.3, 8.35, bas=-1.2)
+            yield p
+
+
+def saillies(poses):
+    """Le pivot de chaque auvent est exactement celui de la maison porteuse."""
+    maisons = {p.origine:p for p in poses if p.nom.startswith("Cite")}
+    with Path(__file__).with_name("saillies.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            p = maisons[ligne["maison"]]
+            j = int(ligne["face"])
+            k = int(ligne["portee"])
+            lat = j % 2
+            n = k + lat * 3 + int(p.nom[4:]) % 2 * 6
+            sx, sy, sz = p.echelle
+            u, v = (sz, sx) if lat else (sx, sz)
+            yield Pose("Saillie"+str(n), p.x, p.z, p.angle-j*pi/2, (u,sy,v), p.couleur,
+                       p.rayon+7., 12.*sy, origine=f"S{i:04d}")
+
+
 def plan(completer=True):
     poses = [*maisons(), *enceinte(), *citadins(), *bourgs(), *abords(), *confins()]
     poses.extend(mobilier(tuple(poses)))
@@ -1268,4 +1314,6 @@ def plan(completer=True):
     poses.extend(rive(Pose))
     if completer:
         poses.extend(rives_baties())
+        poses.extend(logettes())
+        poses.extend(list(saillies(poses)))
     return poses

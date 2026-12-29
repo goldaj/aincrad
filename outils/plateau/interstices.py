@@ -14,7 +14,7 @@ from random import Random
 
 import numpy as np
 import shapely as geo
-from bati_plan import plan
+from bati_plan import plan, rives_baties, logettes
 from bati_controle import trajets
 from parcs import plan as parcs
 from terrain import Terrain, local, voies
@@ -32,7 +32,7 @@ def orientation(x, z, l, p, a):
     )
 
 
-def reservations(poses):
+def reservations(poses, ateliers=False):
     """Les voies portent leur demi-largeur et les portiques gardent le ciel libre."""
     for pts, largeur, _ in voies():
         if len(pts) > 1:
@@ -46,7 +46,7 @@ def reservations(poses):
     for a, b, c, d in [
         (-255, 2643, 255, 3093),  # palais, première cour, douves
         (279, 2872, 438, 3100),  # ruelles de la margelle
-        (-175, 3480, -76, 3689),  # venelle de service et auberge
+        (-143, 3528, -91, 3596) if ateliers else (-175, 3480, -76, 3689),  # venelle de service et auberge
         (872, 3904, 1146, 4164),  # îlot de l'église
         (-301, 3855, 301, 4269),  # abords du jardin aux îlots
         (-52, 3511, 52, 3855),  # marché
@@ -57,8 +57,8 @@ def reservations(poses):
     for p in poses:
         if p.z < 1900 or abs(p.x) > 1250:
             continue
-        if p.nom in {"Arche","Bannes","Primeurs"}:
-            yield geo.box(28.18,3722.81,55.624,3766.91)
+        if p.nom in {"Arche", "Bannes", "Primeurs"}:
+            yield geo.box(28.18, 3722.81, 55.624, 3766.91)
             continue
         if p.nom.startswith(("Rue", "Cite")):
             yield orientation(p.x, p.z, 18 * p.echelle[0], 11.6 * p.echelle[2], p.angle)
@@ -163,12 +163,18 @@ def produire(poses):
     return r
 
 
-def catalogue(candidats):
+def catalogue(candidats, atelier=False):
     f = StringIO()
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["x", "z", "largeur", "profondeur", "orientation_rad", "modele", "haut", "ton"])
     for x, z, l, p, a in candidats:
         r = Random(f"rive|{x:.6f}|{z:.6f}")
+        if atelier:
+            w.writerow(
+                [f"{q:.6f}" for q in (x, z, l, p, a)]
+                + [r.randrange(6), round(r.uniform(0.936, 1.112), 4), r.randrange(9)]
+            )
+            continue
         famille = r.choices([0, 1, 2, 3], weights=[38, 13, 28, 21])[0]
         v = famille + 4 * r.randrange(3)
         w.writerow(
@@ -177,17 +183,194 @@ def catalogue(candidats):
     return f.getvalue()
 
 
+def voisins(poses):
+    """La cour suit les murs mitoyens, avec du jour entre les rives."""
+    # Les deux façades de la venelle et leur ciel restent libres. Occuper
+    # la parcelle au sud et les fonds des alignements qui bordent le jardin.
+    for ligne, (z, a, b) in enumerate(
+        [
+            (3526, -179, -70),
+            (3551, -176, -73),
+            (3576, -176, -73),
+            (3601, -179, -73),
+            (3626, -176, -73),
+            (3651, -176, -73),
+            (3676, -176, -73),
+            (3696, -176, -73),
+        ]
+    ):
+        for x in range(a, b, 13):
+            for k in range(3):
+                for i in range(3):
+                    yield x + i * 2.7, z + k * 7.7, 10.43, 7.23, pi * (ligne % 2)
+    for numero, p in enumerate(poses):
+        if not (p.nom.startswith("Cite") and abs(p.x) < 704 and 2667 < p.z < 4883):
+            continue
+        sx, _, sz = p.echelle
+        a, b = 9.0 * sx, 5.8 * sz
+        for instant, (l, d) in enumerate(((13.34, 8.82), (11.182, 7.961), (9.013, 6.78), (7.851, 5.96))):
+            gen = Random(f"cour/{numero}/{instant}")
+            espacement = gen.uniform(1.626, 2.532)
+            l *= gen.uniform(0.913, 1.052)
+            d *= gen.uniform(0.97, 1.057)
+            # Une seconde façade tournée sur le passage qui reste libre.
+            for s in (-1, 1):
+                for i in range(2):
+                    q = gen.uniform(-0.272, 0.272)
+                    u, v = (
+                        (q * a, s * (b + espacement + d * 0.5))
+                        if i == 0
+                        else (s * (a + espacement + d * 0.5), q * b)
+                    )
+                    angle = p.angle + ((pi if s < 0 else 0) if not i else -s * pi / 2)
+                    x, z = p.local(u, v)
+                    yield x, z, l, d, angle
+                    u, v = (
+                        (q * a, s * (b + espacement + l * 0.5))
+                        if i == 0
+                        else (s * (a + espacement + l * 0.5), q * b)
+                    )
+                    x, z = p.local(u, v)
+                    yield x, z, l, d, angle + 0.5 * pi
+
+
+def cours(poses):
+    t = Terrain()
+    candidats = np.round(np.array(list(voisins(poses))), 6)
+    x, z, l, p, _ = candidats.T
+    choisis = (np.hypot(x, z) < 4944.0) & (np.abs(x) < 696.0)
+    candidats = candidats[choisis]
+    # Les grandes unités passent d'abord. La superficie départage les
+    # implantations, et l'ordre du tirage les éventuelles égalités.
+    candidats = candidats[np.argsort(-candidats[:, 2] * candidats[:, 3], kind="stable")]
+    parcelles = volumes(candidats)
+    u, v = local(*candidats[:, :2].T)
+    h = t.altitude(u, v)
+    coin = t.altitude(*local(parcelles[:, :, 0].ravel(), parcelles[:, :, 1].ravel())).reshape(-1, 4)
+    sec = t.surface(u, v)[:, 3] < 0.011
+    ok = (np.max(np.abs(coin - h[:, None]), axis=1) < 0.472) & sec
+    candidats = candidats[ok]
+    formes = geo.polygons(parcelles[ok])
+    contraintes = geo.STRtree(list(reservations(poses, ateliers=True)))
+    hits, _ = contraintes.query(formes, predicate="dwithin", distance=1.557)
+    rejet = np.zeros(len(formes), bool)
+    rejet[hits] = True
+    formes, candidats = formes[~rejet], candidats[~rejet]
+    r, s = geo.STRtree(formes).query(formes, predicate="dwithin", distance=2.061)
+    conflits = [[] for _ in formes]
+    for i, j in zip(r, s):
+        if i < j:
+            conflits[i].append(j)
+    rejet = np.zeros(len(formes), bool)
+    for i in range(len(formes)):
+        if not rejet[i]:
+            rejet[conflits[i]] = True
+    final = candidats[~rejet]
+    retenues = formes[~rejet]
+    r, s = geo.STRtree(retenues).query(retenues, predicate="dwithin", distance=2.06)
+    if np.any(r != s) or contraintes.query(retenues, predicate="dwithin", distance=1.556)[0].size:
+        raise ValueError("Cour occupée ou passage resserré")
+    print(f"{len(final)} ateliers, {(final[:, 2] * final[:, 3]).sum():.0f} m² d'emprise")
+    return final
+
+
+def saillies(poses):
+    # Mesurer le débord en plan, sans étendre les appuis au sol.
+    # Les branches passent avant les consoles. Les saillies ne créent
+    # aucun obstacle et n'interviennent donc pas dans le calcul des semis.
+    from terrain import HORUNKA, MONDE
+    from flore import SOL0
+    from flore_controle import ouvrir
+
+    semis, genres = ouvrir(MONDE.parent)
+    xs, zs = semis[:, 3] + HORUNKA[0], semis[:, 11] + HORUNKA[1]
+    sel = (genres < SOL0) & (np.abs(xs) < 753) & (zs > 2723) & (zs < 4959)
+    arbres = geo.buffer(geo.points(xs[sel], zs[sel]), np.maximum(1.7, semis[sel, 15] * 0.316), quad_segs=5)
+    obstacles = list(reservations(poses, ateliers=True))
+    contraintes = geo.STRtree(obstacles + list(arbres))
+    prop, planche, proprio = [], [], []
+    for i, p in enumerate(poses):
+        if not (p.nom.startswith("Cite") and abs(p.x) < 708 and 2800 < p.z < 4917):
+            continue
+        sx, sy, sz = p.echelle
+        for j in range(4):
+            lat = j % 2
+            a = p.angle - j * pi / 2
+            u, v = (sz, sx) if lat else (sx, sz)
+            w = (10.61 if lat else 16.97) * u
+            z = (8.32 if lat else 5.12) * v
+            for k, brassee in enumerate((5.14, 3.19, 1.97)):
+                d = brassee * v
+                if d > 6.85:
+                    continue
+                x, q = p.x - (z + d * 0.5) * sin(a), p.z + (z + d * 0.5) * cos(a)
+                prop.append((x, q, w, d, a))
+                planche.append((i, j, k, w * d))
+                proprio.append((p.x, p.z))
+    candidats = np.array(prop, dtype=float)
+    a = np.argsort(-np.array(planche)[:, 3], kind="stable")
+    formes = geo.polygons(volumes(candidats[a]))
+    centre = np.array(proprio)[a]
+    r, s = contraintes.query(formes, predicate="dwithin", distance=0.472)
+    lieux = geo.get_coordinates(geo.centroid(contraintes.geometries))
+    autre = (s >= len(obstacles)) | (np.linalg.norm(centre[r] - lieux[s], axis=1) > 0.0001)
+    rejet = np.zeros(len(a), bool)
+    rejet[r[autre]] = True
+    a, formes = a[~rejet], formes[~rejet]
+    r, s = geo.STRtree(formes).query(formes, predicate="dwithin", distance=0.281)
+    conflits = [[] for _ in formes]
+    for i, j in zip(r, s):
+        if i < j:
+            conflits[i].append(j)
+    rejet = np.zeros(len(formes), bool)
+    for i in range(len(formes)):
+        if not rejet[i]:
+            rejet[conflits[i]] = True
+    q = a[~rejet]
+    print(f"{len(q)} auvents, {np.array(planche)[q, 3].sum():.0f} m² d'ombre")
+    # Même emprise pour les trois distances de rendu. Tous les couples
+    # de voisins, y compris les deux ailes d'angle, sont vérifiés après tri.
+    gardes = formes[~rejet]
+    r, s = geo.STRtree(gardes).query(gardes, predicate="dwithin", distance=0.28)
+    if np.any(r != s):
+        raise ValueError("Deux avant-toits se recoupent")
+    f = StringIO()
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["maison", "face", "portee"])
+    for choix in q:
+        i, j, k, _ = planche[choix]
+        w.writerow([poses[i].origine, j, k])
+    return f.getvalue()
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--ecrire", action="store_true", help="Remplacer les seules parcelles complémentaires")
     a = parser.parse_args()
-    texte = catalogue(produire(plan(completer=False)))
+    initial = plan(completer=False)
+    texte = catalogue(produire(initial))
     if a.ecrire:
         CHEMIN.write_text(texte, encoding="utf-8", newline="")
     elif texte != CHEMIN.read_text(encoding="utf-8"):
         raise SystemExit("Revoir les parcelles complémentaires du quartier")
     else:
         print("Implantations reproduites")
+    chemin = CHEMIN.with_name("logettes.csv")
+    ateliers = catalogue(cours(initial + list(rives_baties())), atelier=True)
+    if a.ecrire:
+        chemin.write_text(ateliers, encoding="utf-8", newline="")
+    elif ateliers != chemin.read_text(encoding="utf-8"):
+        raise SystemExit("Revoir les ateliers d'arrière-cour")
+    else:
+        print("Ateliers reproduits")
+    fichier = CHEMIN.with_name("saillies.csv")
+    consoles = saillies(initial + list(rives_baties()) + list(logettes()))
+    if a.ecrire:
+        fichier.write_text(consoles, encoding="utf-8", newline="")
+    elif consoles != fichier.read_text(encoding="utf-8"):
+        raise SystemExit("Vérifier les saillies des hauteurs")
+    else:
+        print("Alignements reproduits")
 
 
 if __name__ == "__main__":

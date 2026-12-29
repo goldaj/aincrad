@@ -32,6 +32,10 @@ def geometre(nom, collection):
         from bati_halle import construire
 
         construire(m)
+    elif famille(m.code) == "logettes":
+        from bati_logettes import atelier
+
+        atelier(m)
     elif famille(m.code) == "fontainiers":
         from bati_tilleul import lieu
 

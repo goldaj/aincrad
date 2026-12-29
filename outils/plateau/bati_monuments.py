@@ -390,6 +390,8 @@ def monument(m):
         "Parvis": arcades,
         "Terrasse": arcades,
         "Ajour": ajour,
+        "AjourEst": ajour,
+        "AjourOuest": ajour,
         "Memorial": memorial,
         "Voute": arcades,
         "Palais": palais,

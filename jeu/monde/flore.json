@@ -82,8 +82,8 @@
     186
   ],
   "compositions": {
-    "Achillee": 748,
-    "Anemone": 638,
+    "Achillee": 714,
+    "Anemone": 611,
     "Aster": 530,
     "Aubepine": 185,
     "Aulne": 151,
@@ -128,7 +128,7 @@
     "atlas_contact": 1483,
     "atlas_eau_route": 23917,
     "atlas_site": 2923,
-    "bourg_bati": 972,
+    "bourg_bati": 1116,
     "bourg_bloc": 71,
     "bourg_contact": 14,
     "bourg_eau_route": 41,
@@ -183,7 +183,7 @@
     "parc-12_voie": 6,
     "parc-13_fleur_voie": 72,
     "parc-13_voie": 3,
-    "parc-banc_fleur_bati": 140,
+    "parc-banc_fleur_bati": 201,
     "parc-colonnes_bati": 5,
     "parc-colonnes_voie": 12,
     "parc-cour_fleur_bati": 6,
@@ -292,17 +292,17 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51747155,
+  "octets": 51733304,
   "pas": 24,
   "plateau": 1,
   "quantites": {
-    "Achillee": 1516,
-    "Anemone": 48100,
+    "Achillee": 1482,
+    "Anemone": 48073,
     "Aster": 31162,
-    "Aubepine": 11122,
+    "Aubepine": 11098,
     "Aulne": 25419,
     "Avoine": 1337,
-    "Bouleau": 63622,
+    "Bouleau": 63605,
     "Bruyere": 51201,
     "Calcaire": 32058,
     "Charme": 9627,
@@ -310,35 +310,35 @@
     "Digitale": 30400,
     "Doree": 40386,
     "Epilobe": 1079,
-    "Erable": 24924,
+    "Erable": 24912,
     "Fougere": 175256,
     "Fragon": 71986,
     "FreneOr": 8640,
     "Galet": 12655,
     "Genet": 24690,
     "Granite": 39037,
-    "Hetre": 28485,
+    "Hetre": 28469,
     "Ilot": 2,
     "Iris": 16215,
     "Linaigrette": 912,
     "Massettes": 8263,
     "Meleze": 37538,
-    "Mirabellier": 150,
+    "Mirabellier": 149,
     "Myrtille": 754,
     "Noisetier": 8541,
     "Orme": 11495,
     "Pavot": 21301,
-    "Peuplier": 7088,
+    "Peuplier": 7075,
     "Pin": 38688,
     "PlateBande": 80,
-    "Poirier": 2816,
+    "Poirier": 2804,
     "Ronce": 86015,
     "RouvreOr": 6816,
     "Sapin": 70726,
     "Saule": 10813,
     "Schiste": 41974,
     "Scolopendre": 623,
-    "Tilleul": 10920,
+    "Tilleul": 10871,
     "Trefle": 41469,
     "Treille": 10,
     "Tremble": 26720,
@@ -389,13 +389,13 @@
       "Sapin": 581
     },
     "cite": {
-      "Aubepine": 930,
-      "Bouleau": 462,
-      "Erable": 473,
-      "Hetre": 431,
-      "Peuplier": 455,
-      "Poirier": 462,
-      "Tilleul": 1402
+      "Aubepine": 906,
+      "Bouleau": 445,
+      "Erable": 461,
+      "Hetre": 415,
+      "Peuplier": 442,
+      "Poirier": 450,
+      "Tilleul": 1353
     },
     "clairiere": {
       "Ronce": 50
@@ -478,7 +478,7 @@
       "Trefle": 242
     },
     "fruitiers": {
-      "Mirabellier": 15
+      "Mirabellier": 14
     },
     "greve-Chataigniers": {
       "Anemone": 17,
@@ -915,8 +915,8 @@
       "Pin": 3
     },
     "parc-banc": {
-      "Achillee": 66,
-      "Anemone": 52,
+      "Achillee": 32,
+      "Anemone": 25,
       "Aster": 1,
       "Epilobe": 15,
       "Fougere": 63,
@@ -1107,7 +1107,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153069,
+  "secteurs": 152947,
   "troncs": [
     0.083,
     0.071,

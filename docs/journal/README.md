@@ -727,6 +727,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Le [parvis du Fer Noir](../plateau/bati.md#relire-le-parvis-depuis-le-dallage-et-depuis-le-ciel) a été repris depuis les deux images pointées par le propriétaire. Le contrôle a ensuite porté sur la stèle, les travées du palais, la galerie et la tour-horloge. Neuf comparaisons locales ont été remplacées. Les écarts encore lisibles sur la vue de biais et les sorties latérales sont consignés dans la fiche.
 
+**Assistant.** Sur le [front méridional de la Cité](../plateau/bati.md#ateliers-coursives-et-retombées-vers-le-lac), la comparaison à deux distances a conduit à resserrer les îlots par des ateliers et des auvents, à relever les arcades côté jardin et à distinguer la lumière au sommet de la vigie. Les retours au sol ont révélé un émail masqué par son support. La coupe impose de préserver la coiffe initiale sous la voûte. Les deux vues en vol sont reprises dans la comparaison locale. Aucune nouvelle surface ou entrée sur le socle.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
