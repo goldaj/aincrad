@@ -362,6 +362,8 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 
 [Retour aux étages](#accès-par-étage)
 
+**Age of Aincrad · contrôle d'exclusion** — [Notice du concept du 2ᵉ, 14 mai 2017](https://www.indiedb.com/games/age-of-aincrad/images/floor-2-concept-art) : le concepteur RobinHoodPT décrit un désert de sable et de pétrole dans un ancien lit fluvial, avec Aesa comme ville principale. L'image d'origine ne s'est pas affichée. [Devlog public du 2 août 2024](https://www.patreon.com/ageofaincrad/posts/patreon-public-109319440) : l'équipe déclare avoir repris le développement en avril 2019, supprimé les anciens contenus et conçu un monde original inspiré de SAO sans adaptation de ses lieux. Les deux vues sous « June - Locations » ont été examinées : Weeping Grove, herbe et fougères au pied de grands bois couchés, silhouettes de reliefs dans le lointain, passage sous une masse sombre et végétation pendante ; le plateau n'est pas indiqué. Les liens médias temporaires ne constituent pas des références durables. Le concept ancien n'est ni un appui sur la géographie actuelle de ce jeu, ni une piste pour localiser Urbus/Marome/Taran ; aucune nouvelle proposition ou cote retenue.
+
 ## Étage 003
 
 **[Fiche et passages de référence](../../etages/003.md)** · Zumfut et le passage occidental · connaissance du SAO initial 75 %
