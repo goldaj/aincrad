@@ -131,12 +131,48 @@ function relations({a,h,grille,sols}){
     case 100:assert.ok(!p("tour")&&!p("sortie"));break;
   }
 }
+function reseau(a){
+  const r=require("../../../docs/cartes/lecteur/reseau.js").construire(a);
+  const pts=Array.from(r.acces.values());
+  const liaisons=[],arcs=new Map();
+  for(const [i,p] of pts.entries()){
+    for(const q of pts.slice(i+1)){
+      const c=r.relier(p.id,q.id);
+      assert.deepEqual(c.trace[0],p.pt);
+      assert.deepEqual(c.trace.at(-1),q.pt);
+      assert.ok(Math.abs(c.longueur-c.portions.reduce((s,t)=>s+t.longueur,0))<1e-6);
+      if(!c.longueur)assert.deepEqual(p.pt,q.pt);
+      let precedent=0;
+      for(const v of c.portions){
+        assert.equal(v.debut,precedent);assert.ok(v.fin>v.debut);
+        const t=a.voies[v.voie].trace;
+        for(let j=v.debut;j<v.fin;j++){
+          // Les deux sens sont admis. Une voie peut passer deux fois au même point.
+          const k=JSON.stringify(c.trace[j])+"|"+JSON.stringify(c.trace[j+1]);
+          const cle=v.voie;
+          if(!arcs.has(cle)){
+            const s=new Set(),noms=t.map(u=>JSON.stringify(u));
+            for(let u=1;u<t.length;u++){
+              s.add(noms[u-1]+"|"+noms[u]);s.add(noms[u]+"|"+noms[u-1]);
+            }
+            arcs.set(cle,s);
+          }
+          if(!arcs.get(cle).has(k))throw Error("Segment étranger à la voie "+cle);
+        }
+        precedent=v.fin;
+      }
+      assert.equal(precedent,c.trace.length-1);
+      liaisons.push(c.longueur);
+    }
+  }
+  return {acces:pts.map(p=>p.pt),liaisons};
+}
 if(require.main===module){
   const res=lire(+process.argv[2]),{a,h}=res;
   relations(res);
   const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify({
-    sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
+    reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
     zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
   }));
 }

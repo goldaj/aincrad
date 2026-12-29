@@ -1,6 +1,7 @@
 """Comparer la lecture compacte du navigateur aux cadres issus du CSV et du R16."""
 import argparse
 import collections
+import heapq
 import json
 import math
 import subprocess
@@ -91,6 +92,44 @@ def liaison(p, n):
         diagnostic(n, f"Seuil {entree['aplomb_m']} différent de la sortie {sortie}")
 
 
+def distances(n, a, controles):
+    """Recalcul indépendant du chemin sur tous les couples du disque."""
+    graphe = collections.defaultdict(list)
+    for v in a["voies"]:
+        if v["mode"] == "combiné":
+            continue
+        for p, q in zip(v["trace"], v["trace"][1:]):
+            p, q = tuple(p), tuple(q)
+            l = math.dist(p, q)
+            graphe[p].append((l, q))
+            graphe[q].append((l, p))
+    acces = [tuple(x) for x in controles["acces"]]
+    if len(acces) != len(a["sites"]):
+        diagnostic(n, "Nombre de départs")
+    mesures = []
+    for i, origine in enumerate(acces):
+        site = a["sites"][i]
+        portes = [q for v in a["voies"] if v["mode"] != "combiné" and site["id"] in v["etapes"] for q in v["points"]]
+        d0 = min(math.dist(xy(site), q) for q in portes or graphe)
+        if abs(d0 - math.dist(xy(site), origine)) > .00001:
+            diagnostic(n, "Point du tracé pour " + site["id"])
+        todo = [(0., origine)]
+        connus = {}
+        while todo:
+            l, u = heapq.heappop(todo)
+            if u in connus:
+                continue
+            connus[u] = l
+            for dl, v in graphe[u]:
+                if v not in connus:
+                    heapq.heappush(todo, (l + dl, v))
+        mesures.extend(connus[q] for q in acces[i+1:])
+    if len(mesures) != len(controles["liaisons"]) or any(
+            abs(l - t) > 1e-5 for l, t in zip(mesures, controles["liaisons"])):
+        diagnostic(n, "Longueur minimale différente entre les lecteurs")
+    return len(mesures)
+
+
 def verifier(n, bilan):
     a = ouvrir(n)
     rep = dossier(n)
@@ -133,6 +172,7 @@ def verifier(n, bilan):
                    p.cadrer(xy=(-4.63, 23.27), cote=500), p.cadrer(xy=(0, -p.rayon), cote=250)])
     b = json.loads(subprocess.run(["node", str(ICI / "verifier.cjs"), str(n)], check=True,
         input=json_court([vars(c) for c in cadres]).encode(), capture_output=True).stdout)
+    bilan["paires"] += distances(n, a, b["reseau"])
     if len(b["zones"]) != len(cadres) or (n < 100 and b["max"] >= 100):
         diagnostic(n, "Cadres ou plage d’altitude de projet à contrôler")
     for zone, c in zip(b["zones"], cadres):

@@ -1,0 +1,701 @@
+"use strict";
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const page=$("#details"),dialogue=$("#dialogue"),requete=$("#requete"),contenu=$("#contenu");
+  const {opts:o,monde:m,fr,longueur,raf,viser}=Carte;
+  const {abs,min,max,hypot,floor,round,ceil}=Math;
+  const {cent,borne}=Geo;
+  const ech=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+  const simplifie=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-’' _]/g,"");
+  const code=n=>String(n).padStart(3,"0");
+  const pict=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+  const titre=(t,s)=>'<div class="sur">'+ech(s||"Aincrad · "+code(d.etage))+'</div><h1>'+ech(t)+'</h1>';
+  const h3=t=>"<h3>"+ech(t)+"</h3>";
+  const btn=(act,texte,icone,cls="",aide="")=>'<button data-act="'+act+'" class="'+cls+'" '+(aide?' title="'+ech(aide)+'" aria-label="'+ech(aide)+'"':"")+'>'+(icone?pict(icone):"")+(texte?"<span>"+ech(texte)+"</span>":"")+"</button>";
+  const actions=(...a)=>'<div class="actions">'+a.join("")+"</div>";
+  const ligne=(id,t,sub="",gauche="",cls="")=>'<button data-act="'+id+'" class="liste '+cls+'">'+gauche+'<span><b>'+ech(t)+'</b>'+(sub?'<small>'+ech(sub)+'</small>':"")+'</span>'+pict("arrow")+'</button>';
+  const typeOrig={"œuvre":"Officiel",fans:"Fans",projet:"Extrapolé"};
+  const nomClasse=v=>v==="œuvre"?"oeuvre":v;
+  const signe=v=>'<i class="symbole '+nomClasse(v)+'"></i>';
+  const ident=p=>'<div class="origine '+nomClasse(p.origine)+'">'+signe(p.origine)+typeOrig[p.origine]+"</div>";
+  const site=id=>d.sites.find(p=>p.id===id);
+  const xyk=(x,y)=>"E "+fr(x,2)+" m · N "+fr(-y,2)+" m";
+  const retour=()=>btn("debut","Vue du plateau","back","retour");
+  const racine="https://github.com/goldaj/aincrad/blob/main/";
+  const modes=[["carte","Carte","map"],["routes","Itinéraires","route"],["relief","Relief","level"],["confiance","Confiance","check"],["plans","Plans","plans"],["sources","Sources","book"]];
+  const outils=[["plus","zoom","Agrandir (+)"],["moins","minus","Réduire (−)"],["centre","aim","Vue entière (0)"],
+    ["regle","ruler","Mesurer (M)"],["zone","plot","Relevé de quartier (B)"],["noms","eye","Afficher les noms (R)"],
+    ["soir","moon","Lumière du soir (L)"],["plein","full","Agrandir la carte (F)"]];
+  let d,decor,version=0,idObjet,tempo,reprise=false;
+  $("#modes").innerHTML=modes.map(([k,t,i])=>btn("mode:"+k,t,i,"",t)).join("");
+  $("#origines").innerHTML=Object.entries(typeOrig).map(([v,t])=>'<button class="'+nomClasse(v)+'" data-act="filtre:'+(v==="projet"?"terrain":v)+'">'+signe(v)+t+'</button>').join("");
+  $("#commandes").innerHTML=[outils.slice(0,3),outils.slice(3)].map(l=>"<div>"+l.map(([k,i,t])=>btn(k,"",i,"",t)).join("")+"</div>").join("");
+  function informer(t){
+    const a=$("#annonce");a.textContent=t;a.hidden=false;
+    clearTimeout(tempo);tempo=setTimeout(()=>a.hidden=true,3200);
+  }
+  function onglets(){
+    for(const b of $$("nav button,#origines button,#commandes button")){
+      const [k,v]=b.dataset.act.split(":");
+      let actif=k==="mode"?o.mode===v:k==="filtre"?o[v]:k==="plein"?document.body.classList.contains("plein"):k==="zone"?o.releve:o[k];
+      if(actif!==undefined)b.setAttribute("aria-pressed",!!actif);
+    }
+    $("#plan").classList.toggle("outil",o.regle||o.releve);
+  }
+  function montrer(html){
+    page.innerHTML=(d?.horsSerie?'<aside class="avertir">'+ech(d.horsSerie)+' '+btn("saut:55:montagne","Voir le 55ᵉ","arrow","retour")+'</aside>':"")+html;page.scrollTop=0;onglets();raf();
+  }
+  function mobile(){
+    document.body.classList.remove("plein");
+    if(matchMedia("(max-width:740px)").matches&&document.body.classList.contains("etendu"))document.body.classList.remove("etendu");
+  }
+  function reinit(mode="carte"){
+    if(Loupe.active())Loupe.fermer();
+    Object.assign(o,{mode,selection:null,halte:null,circuit:null,piquet:null,itineraire:null,mesure:[],profil:null,releve:false,regle:false});
+    idObjet=null;requete.value="";
+    if(mode!=="carte"&&mode!=="sources"&&mode!=="confiance")o.terrain=true;
+    onglets();
+  }
+  function hash(clef=""){
+    const cible="#"+code(d.etage)+(clef?"/"+clef:"");
+    if(location.hash!==cible)history.replaceState(null,"",cible);
+  }
+  function dialogueOuvrir(nom,html){
+    $("#titreDialogue").textContent=nom;contenu.innerHTML=html;
+    if(!dialogue.open)dialogue.showModal();
+    dialogue.scrollTop=0;
+  }
+  function fenetre(i){
+    const p=site(d.vues[i]);
+    return '<img src="'+decor.peinture.src+'" alt="'+ech(p.titre)+' · étude originale" style="'+(i%2?"right":"left")+':-1.6%;'+(i>1?"bottom":"top")+':-1.6%">';
+  }
+  function visuel(i,large=false) {
+    const j=i<0?0:i%4,p=site(d.vues[j]),img=fenetre(j);
+    if(large)return '<div class="illustration">'+img+'</div>';
+    return '<button class="hero" data-act="vue:'+j+'">'+img+'<span>'+ech(p.titre)+' · interprétation</span>'+pict("more")+'</button>';
+  }
+  const positionHalte=id=>d.haltes.findIndex(h=>h.id===id);
+  const postale=i=>btn("postale:"+i,"Carte postale · PNG","images","envoi");
+  function vue(i){
+    const p=site(d.vues[i]),q=positionHalte(p.id);
+    const autre=s=>d.vues.indexOf(d.haltes[(q+4+s)%4].id);
+    dialogueOuvrir(p.titre,visuel(i,true)+'<p class="lead">'+ech(d.haltes[q].texte)+'</p>'+
+      actions(btn("vue:"+autre(-1),"Précédente","back"),btn("vue:"+autre(1),"Suivante","arrow"),btn("voyage:"+q,"Voir la halte","pin","fort"),postale(q))+
+      '<p class="compact">'+(d.horsSerie?ech(d.horsSerie)+" ":"")+'Étude d’ambiance originale. Les dimensions et les adresses suivent la carte. La perspective peinte ne fournit aucune mesure.</p>');
+  }
+  function voyage(i){
+    const h=d.haltes[i];if(!h){depart();return;}
+    const p=site(h.id),j=d.vues.indexOf(p.id);
+    mobile();reinit();o.selection=p.id;o.halte=i;
+    if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+    hash("voyage:"+i);viser(p.x,p.y,min(50,max(3,d.rayon/max(120,p.rayon*1.9))));
+    const prochain=PLATEAUX.find(t=>!t.horsSerie&&t.n>d.etage);
+    const suite=i<3?btn("voyage:"+(i+1),"Halte suivante","arrow","fort"):
+      (prochain&&!d.horsSerie?btn("continuer:"+prochain.n,"Carte suivante · "+code(prochain.n),"arrow","fort"):
+      btn("etages","Autres cartes","volume","fort"));
+    const vignettes=d.haltes.map((a,q)=>'<button data-act="voyage:'+q+'" aria-label="'+ech((q+1)+" · "+a.titre)+'" title="'+ech(a.titre)+'" aria-current="'+(q===i?"step":"false")+'">'+fenetre(d.vues.indexOf(a.id))+'<b>'+(q+1)+'</b></button>').join("");
+    montrer(retour()+titre(h.titre,"Voyage · "+code(d.etage)+"  /  Halte "+(i+1)+" sur 4")+
+      '<div class="etape">'+visuel(j)+'<div class="vignettes">'+vignettes+'</div>'+
+      '<p class="lead">'+ech(h.texte)+'</p></div>'+
+      actions(i?btn("voyage:"+(i-1),"Précédente","back"):btn("debut","Vue entière","map"),suite)+
+      ligne("lieu:"+p.id,p.titre,"Sur le plan · "+typeOrig[p.origine],signe(p.origine))+
+      actions(btn("vue:"+j,"Agrandir la vue","more"),postale(i))+
+      '<p class="compact">Promenade imaginée à partir du plan. Les quatre peintures sont des interprétations des lieux. Les flèches gauche et droite changent de halte.</p>'+liensPlans(p.id));
+  }
+  function nomJP(p){
+    const v=d.graphies?.[p.id];
+    if(!v?.japonais)return "";
+    return v.japonais+({Lecteurs:" · index de lecteurs","Image à confirmer":" · graphie à vérifier"}[v.statut]||"");
+  }
+  function graphie(p){
+    const g=d.graphies?.[p.id];
+    if(!g||d.horsSerie)return "";
+    return '<details><summary>Noms et variantes · '+ech(g.statut)+'</summary>'+
+      '<b>'+ech(g.nom)+'</b>'+(g.japonais?'<p lang="ja">'+ech(g.japonais)+'</p>':"")+
+      (g.variantes?'<p>'+ech(g.variantes)+'</p>':"")+'<p>'+ech(g.limite)+'</p>'+
+      '<div class="tags"><a target="_blank" rel="noopener" href="'+racine+'docs/lieux.md#étage-'+code(d.etage)+'">Registre des noms ↗</a>'+
+      g.ecarts.split(" ").filter(Boolean).map(k=>'<a target="_blank" rel="noopener" href="'+racine+'docs/divergences.md#'+k.toLowerCase()+'">'+ech(k)+'</a>').join("")+'</div>'+
+      g.sources.split(" ").map(source).join("")+'</details>';
+  }
+  function ligneSite(p,n=d.etage){
+    return ligne("saut:"+n+":"+p.id,p.titre,nomJP(p)||typeOrig[p.origine],signe(p.origine));
+  }
+  function agences(){
+    return '<div class="tags"><a target="_blank" rel="noopener" href="'+racine+'etages/'+code(d.etage)+'.md">Fiche d’étage ↗</a><a target="_blank" rel="noopener" href="'+racine+'docs/cartes/'+code(d.etage)+'.md">Archives du plan ↗</a></div>';
+  }
+  function depart(centrer=true){
+    reinit();hash();if(centrer)viser();
+    const abords=d.sites.filter(p=>p.rang===1&&Carte.entree(p));
+    const s='<div class="sous"><span lang="ja">アインクラッド · 第 '+d.etage+' 層</span><span>Ø '+longueur(2*d.rayon)+' · '+fr(Math.PI*(d.rayon/1000)**2,2)+' km²</span></div>';
+    montrer(titre(d.titre,"Plateau "+code(d.etage))+s+visuel(0)+'<p class="lead">'+ech(d.accroche)+'</p>'+
+      (!d.horsSerie&&d.E<=50?'<p class="avertir">Étude exploratoire. Les quelques lieux décrits laissent la majeure partie de ce plateau à l’invention.</p>':"")+
+      actions(btn("voyage:0","Voyage illustré","images","fort"),btn("trajet:0","La traversée","route"),btn("etages","Autre étage","volume"),btn("lieu:seuil","Point d’arrivée","pin"))+
+      liensPlans()+
+      h3("Repères principaux")+abords.map(p=>ligneSite(p)).join("")+
+      h3("Choix de la carte")+'<p>'+ech(d.choix)+'</p><p class="compact">Les positions exactes, le relief et les liaisons sont des propositions du projet.</p>'+agences()+
+      actions(btn("aide","Lire la carte","info"),btn("export","Tirages et données","more")));
+  }
+  function tags(ids){
+    return '<div class="tags">'+ids.map(k=>btn("ref:"+k,k)).join("")+'</div>';
+  }
+  const niveau=(v1,v2)=>'<div class="nombres">'+[["Implantation",v1],["Détail dessiné",v2]].map(([t,q])=>'<div>'+t+'<b>'+q+' %</b><meter min="0" max="100" value="'+q+'"></meter></div>').join("")+'</div>';
+  function fiche(id,focus=true){
+    const p=site(id);if(!p){depart();return;}
+    mobile();reinit();o.selection=id;
+    if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+    hash(modes.some(([m])=>m===id)?"lieu:"+id:id);if(focus)Carte.centrer(p);
+    const i=d.vues.indexOf(id),v=nomJP(p);
+    const ref=p.lectures.concat(p.cotes,p.fans);
+    const parcours=d.voies.map((v,i)=>v.etapes.includes(id)?ligne("trajet:"+i,v.titre,longueur(v.longueur),pict("route")):"").join("");
+    const z=decor.z(p.x,p.y);
+    const suivant=id==="tour"?d.etage+1:id==="seuil"?d.etage-1:0;
+    let passage="";
+    if(suivant===2)passage=ligne("ancien:2","Revenir au 2ᵉ","Palier supérieur de la tour",pict("return"));
+    else if(!d.horsSerie&&PLATEAUX.some(t=>t.n===suivant&&!t.horsSerie)){
+      const autre=id==="tour"?"seuil":"tour";
+      passage=ligne("saut:"+suivant+":"+autre,(autre==="seuil"?"Monter":"Redescendre")+" au "+suivant+"ᵉ","Voir l’autre côté du passage",pict("volume"));
+    }
+    montrer(retour()+ident(p)+"<h1>"+ech(p.titre)+"</h1>"+(v?'<p lang="ja" class="compact">'+ech(v)+"</p>":"")+
+      '<div class="sous"><span>'+xyk(p.x,p.y)+'</span><span>Z '+(z==null?"—":fr(z,1)+' m')+'</span></div>'+
+      (i!==-1?visuel(i):"")+h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+
+      actions(btn("situer","Voir sur le disque","aim"),btn("zone","Relevé à l’échelle","plot"),
+        btn(id==="seuil"?"relier":"relier:seuil:"+id,id==="seuil"?"Préparer la montée":"Venir du seuil","route","large"))+liensPlans(id)+passage+graphie(p)+
+      (ref.length?h3("Appuis du motif")+ref.map((k,j)=>{
+        const r=d.refs[k];
+        return '<details '+(j===0?"open":"")+'><summary>'+k+' · '+ech(r.support)+'</summary><b class="compact">'+ech(r.type)+'</b><p>'+ech(r.texte)+'</p>'+btn("ref:"+k,"Passage et sources","book","lien")+'</details>';
+      }).join(""):"<p>Ce lieu est une création du projet.</p>")+
+      niveau(p.position,p.aspect)+'<p class="compact">Appréciations locales du projet. Les coordonnées précises restent proposées.</p>'+
+      (parcours?h3("Trajets à proximité")+parcours:"")+agences());
+  }
+  function liensPlans(id){
+    const etudes=Planches.rep(d.etage).filter(r=>!id||r.points.some(q=>q.lieu===id));
+    return etudes.length?h3("Plans de détail")+etudes.map(r=>ligne("plan:"+r.id,r.titre,r.type,pict("plans"))).join(""):"";
+  }
+  function tiragePlan(){
+    return actions(btn("dessin:png","Tirage PNG","images","fort"),btn("dessin:svg","Dessin SVG","plot"));
+  }
+  function etude(id){
+    const p=Planches.rep(d.etage).find(q=>q.id===id);
+    if(!p){clicMode("plans");return;}
+    mobile();reinit("plans");hash("plan:"+id);Loupe.ouvrir(d,p,btn,decor.z);
+    const points=[...new Set(p.points.map(q=>q.lieu))].map(site);
+    const refs=[...new Set(points.flatMap(q=>[...q.lectures,...q.cotes,...q.fans]))];
+    montrer(btn("mode:plans","Tous les plans","back","retour")+titre(p.titre,p.type)+
+      '<p class="compact">Choisissez un numéro pour retrouver le lieu sur le disque. La molette, le pincement ou le double clic agrandissent le dessin.</p>'+
+      tiragePlan()+h3(d.horsSerie?"Ancien témoin":"Appuis")+'<p>'+ech(p.appui)+'</p>'+h3("Dessin proposé")+'<p>'+ech(p.choix)+'</p>'+
+      h3("Situation sur le plateau")+points.map(q=>ligneSite(q)).join("")+(refs.length?h3("Lectures et cotes")+tags(refs):"")+agences());
+  }
+  function plans(){
+    let lignes="";
+    for(const [id,t] of [["œuvre","Œuvres officielles"],["fans","Apports de lecteurs"],["projet","Extrapolations"]]){
+      const ps=d.sites.filter(p=>p.origine===id);
+      if(!ps.length)continue;
+      lignes+=h3(t+" · "+ps.length)+ps.map(p=>ligneSite(p)).join("");
+    }
+    montrer(retour()+titre("Plans des lieux")+liensPlans()+h3("Explorer la carte")+actions(btn("zone","Relevé de quartier","plot"),btn("vues","Vues d’ambiance","images"))+
+      '<p class="compact">Choisissez une destination pour rejoindre son plan rapproché. Les repères masqués se réactivent à la sélection.</p>'+lignes);
+  }
+  function source(k){
+    const v=d.sources[k];
+    if(!v)return "";
+    const [nom,consultation,lng,url]=v;
+    const lien=/^https?:\/\/[^\s]+$/.test(url)?url:racine+"docs/lectures.md";
+    return '<div class="registre"><b>'+ech(k+" · "+nom+" · "+lng)+'</b><p>'+ech(consultation)+'</p><a target="_blank" rel="noopener" href="'+ech(lien)+'">'+(url===lien?"Voir la référence":"Concordance des exemplaires")+' ↗</a></div>';
+  }
+  function ref(k){
+    let r=d.refs[k];if(!r)return;
+    reinit("sources");hash("ref:"+k);
+    const usagers=d.sites.filter(p=>[...p.lectures,...p.cotes,...p.fans].includes(k));
+    montrer(btn("mode:sources","Tous les appuis","back","retour")+titre(k+" · "+r.support,r.type)+
+      '<p class="lead">'+ech(r.texte)+'</p><p class="compact">'+ech(r.passage)+'</p>'+
+      r.sources.split(" ").map(source).join("")+h3("Sur le plan")+usagers.map(p=>ligneSite(p)).join("")+agences());
+  }
+  function sources(){
+    montrer(retour()+titre("Sources du dessin")+'<p class="compact">La série principale prime sur Progressive. Chaque passage conserve son niveau de lecture. Les traductions restent provisoires. Les variantes sont archivées dans la fiche d’étage.</p>'+agences()+
+      ["L","C","F"].map((n,i)=>{
+        const cles=Object.keys(d.refs).filter(k=>k[0]===n);
+        return cles.length?h3(["Lectures","Cotes et décomptes","Contributions de fans"][i]+" · "+cles.length)+cles.map(k=>ligne("ref:"+k,k+" · "+d.refs[k].support,d.refs[k].texte.slice(0,111)+(d.refs[k].texte.length>111?"…":""))).join(""):"";
+      }).join(""));
+  }
+  function confiance(){
+    montrer(retour()+titre("Confiance locale")+'<p>La teinte autour de chaque point porte sur le dessin de ce lieu. Le fond sombre est extrapolé.</p>'+
+      actions(btn("qualite:position","Implantation","pin",o.confiance==="position"?"fort":""),btn("qualite:aspect","Détail dessiné","eye",o.confiance==="aspect"?"fort":""))+
+      '<div class="sous"><span>Faible</span><span>20 %</span><span>40 %</span><span>65 %</span><span>Forte</span></div><div style="background:linear-gradient(90deg,#c55174,#ec813e,#ffe290,#29dd9f);height:9px;border-radius:4px;margin-top:6px"></div>'+
+      h3("Dossier documentaire")+'<p><b>K '+d.K+' %</b> de connaissance du premier SAO. <b>E '+d.E+' %</b> de confiance pour prolonger l’ambiance.</p><p class="compact">Ces notes décrivent la documentation du plateau. Les valeurs par repère apprécient une implantation ou un détail. Aucune de ces valeurs ne mesure une part de surface.</p>'+
+      h3("Choix du plateau")+'<p>'+ech(d.choix)+'</p>'+d.sites.filter(Carte.entree).sort((a,b)=>b[o.confiance]-a[o.confiance]).map(p=>ligne("lieu:"+p.id,p.titre,p[o.confiance]+" %",signe(p.origine))).join(""));
+  }
+  function relief(){
+    montrer(retour()+titre("Relief de projet")+'<p class="lead">Du point bas à '+fr(decor.min,1)+' m aux hauteurs à '+fr(decor.max,1)+' m.</p>'+
+      h3("Équidistance des courbes")+actions(...[5,10,20,50].map(k=>btn("pas:"+k,k+" m","level",o.pas===k?"fort":"")))+
+      '<p>La courbe renforcée revient toutes les cinq lignes. Le plan est gradué en mètres. Chaque plateau a un zéro local.</p>'+
+      actions(btn("regle","Tracer une coupe","ruler"),btn("zone","Extraire le sol","plot"))+
+      h3("Réserves pour la suite")+'<p>'+ech(d.reserve)+'</p><p class="compact">Échantillons tous les 10 m. Le sol nu ne décrit ni la profondeur des lacs, ni les tabliers, ni les niveaux intérieurs.</p>');
+  }
+  function choisir(id,focus){
+    if(o.circuit&&o.piquet){
+      const {a,b}=o.circuit;
+      relier(o.piquet==="a"?id:a.id,o.piquet==="b"?id:b.id);
+    }else fiche(id,focus);
+  }
+  function encadrer(c){
+    Carte.ajuster([c.a.xy,...c.trace,c.b.xy]);
+  }
+  function relier(debut="seuil",fin=d.etage===100?"sommet":"tour"){
+    if(!site(debut)||!site(fin)){route();return;}
+    reinit("routes");hash("relier:"+debut+":"+fin);
+    for(const id of [debut,fin]){
+      const p=site(id);
+      if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+    }
+    const reseau=decor.reseau??=Reseau.construire(d);
+    const c=o.circuit=reseau.relier(debut,fin);
+    const choix=[...d.sites].sort((a,b)=>a.titre.localeCompare(b.titre,"fr"));
+    function borne(acces,lettre,nom){
+      const id="borne-"+lettre;
+      const options=choix.map(p=>'<option value="'+p.id+'"'+(acces.id===p.id?" selected":"")+'>'+ech(p.titre)+'</option>').join("");
+      const label=acces.ecart<.005?"Sur le tracé":(acces.etape?"Écart au jalon":"Écart au réseau")+" · "+longueur(acces.ecart);
+      return '<div class="borne"><label for="'+id+'">'+lettre.toUpperCase()+" · "+nom+'</label><select id="'+id+'">'+options+'</select>'+
+        btn("piquet:"+lettre,"","pin","pointer","Choisir "+(lettre==="a"?"le départ":"l’arrivée")+" sur la carte")+
+        '<small>'+label+'</small></div>';
+    }
+    const enMarche=c.portions.length>0;
+    const reserve=c.portions.some(q=>q.mode==="variable")?'<p class="avertir">Dans la forêt de l’Égarement, cette connexion ne représente qu’un état possible des portes.</p>':"";
+    const ecarts=[c.a,c.b].filter(q=>q.ecart>=.005);
+    const isolement=d.etage===22&&[debut,fin].includes("falaises")?'<p class="avertir">L’enceinte du nord-ouest reste isolée. Aucun chemin représenté ne franchit sa falaise.</p>':"";
+    montrer(btn("mode:routes","Tous les itinéraires","back","retour")+titre("Relier deux lieux")+
+      borne(c.a,"a","Départ")+borne(c.b,"b","Arrivée")+
+      actions(btn("relier:"+fin+":"+debut,"Inverser","return"),btn("encadrer","Vue du trajet","route"))+
+      '<div class="total"><span>Sur les voies tracées</span><strong>'+longueur(c.longueur)+'</strong></div>'+
+      isolement+reserve+(ecarts.length?'<p class="compact">Les écarts indiquent la distance en ligne droite du repère à son jalon ou, à défaut, au point du réseau le plus proche. Ils restent hors du trajet. L’accès sur place est à vérifier.</p>':"")+
+      (enMarche?'<div id="coupe"></div>'+actions(btn("suivre","Voir ici","aim","fort"),btn("calculJSON","Tracé · JSON","more")):
+        '<p>Les deux repères partagent le même point sur le réseau. Examinez les abords en gros plan.</p>')+
+      (enMarche?h3("Chemin le plus court sur le plan")+c.portions.map((q,i)=>ligne("segment:"+i,q.titre,longueur(q.longueur)+" · "+q.mode,pict("route"))).join(""):"")+
+      h3("Aux deux extrémités")+[c.a,c.b].map((q,i)=>ligne("acces:"+i,(i?"B · ":"A · ")+site(q.id).titre,xyk(...q.pt),pict("aim"))).join("")+
+      '<p class="compact">Le calcul suit les voies de la carte dans les deux sens et minimise la distance horizontale. Les tunnels, canaux et passages variables suivent le dessin. Le profil indique le sol de surface.</p>');
+    if(enMarche)profil(c.trace);
+    encadrer(c);
+    for(const el of $$(".borne select"))el.onchange=()=>{
+      relier($("#borne-a").value,$("#borne-b").value);
+      $("#"+el.id).focus({preventScroll:true});
+    };
+  }
+  function telechargerCalcul(){
+    const c=o.circuit;if(!c)return;
+    const ancre=({id,pt,xy,ecart,etape})=>({id,repere:xy,sur_voie:pt,etape,ecart_hors_trajet_m:cent(ecart)});
+    sauver("de-"+c.a.id+"-a-"+c.b.id+".json",{edition:d.edition,unite:"m",x:"est",y:"sud",
+      statut:d.horsSerie||"Trajet horizontal proposé entre deux points du réseau. Les écarts aux lieux sont exclus.",
+      depart:ancre(c.a),arrivee:ancre(c.b),longueur_plane_m:cent(c.longueur),
+      portions:c.portions.map(q=>({...q,longueur:cent(q.longueur)})),trace:c.trace});
+  }
+  function route(id){
+    reinit("routes");
+    if(id===undefined){
+      hash("routes");montrer(retour()+titre("Itinéraires")+
+        actions(btn("relier","Relier deux lieux","route","large fort"))+
+        '<p class="compact">Longueurs en projection horizontale. Les raccords et les détours sont proposés. Sélectionnez une ligne pour en parcourir le profil.</p>'+
+        d.voies.map((v,i)=>ligne("trajet:"+i,v.titre,longueur(v.longueur)+" · "+v.mode,pict("route"))).join(""));
+      return;
+    }
+    const v=d.voies[id];
+    if(!v){route();return;}
+    o.itineraire=id;hash("trajet:"+id);Carte.ajuster(v.trace);
+    montrer(btn("mode:routes","Tous les itinéraires","back","retour")+titre(v.titre,"Parcours "+(1+id)+" · "+v.mode)+
+      '<div class="sous"><span>Projection horizontale</span><strong>'+longueur(v.longueur)+'</strong></div>'+
+      '<div id="coupe"></div>'+actions(btn("suivre","Voir ici","aim","fort"),btn("traversee","Vue entière","route"))+
+      h3("Étapes du dessin")+v.etapes.map(k=>ligneSite(site(k))).join("")+
+      '<p class="compact">Le profil suit le terrain de surface. Les escaliers, tabliers, bateaux et galeries ont leur propre niveau. Les repères ne garantissent pas la praticabilité en 3D.</p>');
+    profil(v.trace);
+  }
+  function dist(a,b){return hypot(a[0]-b[0],a[1]-b[1]);}
+  const total=p=>p.reduce((t,v,i)=>i?t+dist(v,p[i-1]):0,0);
+  function profil(pts){
+    const mesures=[];
+    let s=0;
+    for(let i=0;i<pts.length;i++){
+      const n=i?max(1,ceil(dist(pts[i],pts[i-1])/8)):1;
+      for(let j=1;j<=n;j++){
+        const point=i?pts[i].map((x,k)=>Geo.melange(pts[i-1][k],x,j/n)):pts[i];
+        if(mesures.length)s+=dist(point,mesures.at(-1).p);
+        mesures.push({p:point,z:decor.z(...point),s});
+      }
+    }
+    const val=mesures.filter(x=>x.z!=null);
+    if(!val.length||s===0)return;
+    const minZ=min(...val.map(x=>x.z)),maxZ=max(...val.map(x=>x.z));
+    $("#coupe").innerHTML=h3("Profil du sol")+'<canvas id="profil" width="720" height="280" aria-label="Profil du terrain le long du trajet"></canvas><input id="distance" type="range" min="0" max="1000" value="0" aria-label="Distance sur le profil"><div class="sous" id="lecture"></div>';
+    const img=$("#profil"),curseur=$("#distance"),g=img.getContext("2d");
+    const tr=v=>[12+696*v.s/s,236-187*(v.z-minZ)/max(1,maxZ-minZ)];
+    function position(t){
+      const v=val.reduce((a,b)=>abs(a.s-s*t)<abs(b.s-s*t)?a:b);
+      const [x,y]=tr(v);
+      o.profil=v.p;
+      g.clearRect(0,0,720,280);
+      g.font="22px Segoe UI";g.fillStyle="#556d74";g.fillText(fr(maxZ,1)+" m",10,24);g.fillText(fr(minZ,1)+" m",10,271);
+      g.lineWidth=1.5;g.strokeStyle="#b9c9bf";
+      for(let q=0;q<5;q++){g.beginPath();g.moveTo(12,48+47*q);g.lineTo(708,48+47*q);g.stroke();}
+      const couleurs=g.createLinearGradient(0,45,0,239);
+      couleurs.addColorStop(0,"#418d78ca");couleurs.addColorStop(1,"#b7b5683a");
+      Geo.chemin(g,val.map(tr));g.strokeStyle="#185e5a";g.lineWidth=3.5;g.stroke();
+      g.lineTo(708,236);g.lineTo(12,236);g.fillStyle=couleurs;g.fill();
+      g.beginPath();g.moveTo(x,38);g.lineTo(x,237);g.strokeStyle="#9f5823";g.lineWidth=3;g.stroke();
+      g.beginPath();g.arc(x,y,7,0,Math.PI*2);g.fillStyle="#fff";g.fill();g.stroke();
+      $("#lecture").innerHTML="<b>"+longueur(v.s)+"</b><span>Altitude locale "+fr(v.z,1)+" m</span>";
+      curseur.value=round(t*1000);raf();
+    }
+    curseur.oninput=()=>position(curseur.value/1000);
+    img.onpointermove=e=>position(borne((e.offsetX/img.clientWidth*720-12)/696));
+    img.onpointerdown=e=>{img.setPointerCapture(e.pointerId);img.onpointermove(e);};
+    position(0);
+  }
+  function metres(){
+    const n=o.mesure.length;
+    o.profil=null;
+    montrer(retour()+titre("Mesurer une ligne")+
+      '<p>Posez des points sur la carte, dans le disque. Faites glisser la carte pour déplacer la vue.</p>'+
+      '<div class="nombres"><div>Points<b>'+n+'</b></div><div>Distance plane<b>'+longueur(total(o.mesure))+'</b></div></div>'+
+      actions(btn("undo","Retirer le dernier","return"),btn("effacer","Tout effacer","close"))+'<div id="coupe"></div>'+
+      (n>1?actions(btn("mesureJSON","Télécharger le tracé","more","large")):"")+
+      o.mesure.map(([x,y],i)=>ligne("point:"+i,xyk(x,y),"Z "+fr(decor.z(x,y),2)+" m",pict("pin"))).reverse().join(""));
+    if(n>=2)profil(o.mesure);
+  }
+  function lieuReleve(){
+    const x=cent(m.x),y=cent(m.y);
+    if(hypot(x,y)>d.rayon)return null;
+    return Geo.releve(d,x,y,o.cote,decor.z,idObjet);
+  }
+  function majReleve(){
+    if(!$("#releve"))return;
+    if(idObjet){
+      const a=d.objets[Number(idObjet.slice(1))-1];if(a[1]!==cent(m.x)||a[2]!==cent(m.y))idObjet=null;
+    }
+    const z=lieuReleve();
+    $("#releve").innerHTML=z?'<b>'+xyk(z.cadre.x,z.cadre.y)+'</b><p>'+z.objets.length+' emprises · '+z.reperes.length+' repères</p>'+
+      (idObjet?'<p>'+idObjet+" · "+ech(z.objets.find(q=>q.id===idObjet)?.type||"")+"</p>":"")+
+      '<p>'+z.terrain.colonnes+' × '+z.terrain.lignes+' nœuds de terrain</p>':"Ramenez le centre dans le disque.";
+    $('[data-act="zoneJSON"]').disabled=!z;
+  }
+  function cadrer(pt,id){
+    idObjet=id||null;viser(pt[0],pt[1],d.rayon*1.35/o.cote);majReleve();
+  }
+  function zone(){
+    const p=site(o.selection),centre=p?[p.x,p.y]:[m.x,m.y];
+    reinit("zone");o.releve=true;hash("zone");
+    montrer(retour()+titre("Relevé de quartier")+'<p>Choisissez une emprise ou un point de la carte. Le carré reste centré quand vous déplacez la vue.</p><label for="cote">Côté du carré</label><select id="cote">'+[100,250,500].map(v=>'<option value="'+v+'" '+(v===o.cote?"selected":"")+'>'+v+' m</option>').join("")+'</select>'+
+      '<div class="registre" id="releve"></div>'+actions(btn("zoneJSON","Exporter le carré · JSON","more","fort large"))+
+      '<p class="compact">Format aincrad.zone/1. Les emprises sont sélectionnées par leur centre et conservent leurs dimensions complètes. Les houppiers du paysage, la voirie et le mobilier restent à part. Les nœuds hors du disque sont vides.</p>');
+    $("#cote").onchange=e=>{o.cote=+e.target.value;cadrer([m.x,m.y],idObjet);};
+    cadrer(centre);
+  }
+  function etages(){
+    const tous=[
+      {n:1,titre:"La Cité du Départ",nom:"001-v2",v:"V2"},
+      {n:2,titre:"Les terres en table",nom:"002-v1",v:"V1"},
+      ...PLATEAUX
+    ];
+    const groupes=[
+      ["Tous",null],["Forêts",[1,3,7,11,20,22,35,39,74]],["Au fil de l’eau",[2,4,6,8,9,22,25,48,61,72,75]],
+      ["Cités",[1,2,5,6,7,9,11,25,27,40,47,48,49,50,55,57,61,72,74,75,100]],
+      ["Montagnes",[2,3,4,19,27,35,40,46,49,55,56,58]],["Jardins et prairies",[1,2,7,8,9,19,20,28,39,47,57,59,61,72,74,100]]
+    ];
+    const mini=a=>{
+      const {n,titre,nom}=a;
+      const note=n<3?(window.ARCHIVE?"Télécharger le ZIP · ":"Lecteur d’origine · ")+a.v:
+        a.horsSerie?"Ancienne traduction · montée située au 55ᵉ en japonais":"Ø "+longueur(2*a.rayon)+" · "+a.noms.length+" repères";
+      return ligne((n<3?"ancien:":"saut:")+n,code(n)+" · "+titre,note,'<img class="mini" alt="" loading="lazy" src="'+nom+'/apercu.'+(n<3?"jpg":"webp")+'">',n===d.etage?"active":"");
+    };
+    dialogueOuvrir("Changer de plateau",'<div class="selecteur"><div id="tour" aria-hidden="true"><div id="ancre"></div><div id="silhouette"></div><small>Plans en or · hors série en violet<br>Hauteur schématique</small></div>'+
+      '<div class="choix"><div id="familles" aria-label="Paysages">'+groupes.map(([lib],i)=>'<button data-groupe="'+i+'">'+lib+'</button>').join("")+'</div>'+
+      '<p class="compact" id="compte"></p><div id="adresses"></div></div></div>');
+    const liste=$("#adresses"),tour=$("#silhouette"),marge=$("#ancre");
+    const hauteur=n=>422-(n-1)*4;
+    function afficher(groupe){
+      const ids=groupes[groupe][1],present=tous.filter(a=>!ids||ids.includes(a.n));
+      const retenus=present.filter(a=>!a.horsSerie),annexe=present.filter(a=>a.horsSerie);
+      const nbs=retenus.length;
+      $("#compte").textContent=nbs+" cartes"+(annexe.length?" et une étude hors série":"")+". "+
+         (window.ARCHIVE?"Les deux premiers lecteurs ont leurs propres ZIP.":"Les deux premiers plateaux gardent leur lecteur.");
+      liste.innerHTML='<div class="grille">'+retenus.map(mini).join("")+'</div>'+
+        (annexe.length?h3("Hors de la géographie retenue")+annexe.map(mini).join(""):"");
+      for(const b of $$("#familles button"))b.setAttribute("aria-pressed",+b.dataset.groupe===groupe);
+      const actuel=present.find(a=>a.n===d.etage)||present[0];
+      const ellipse=(n,r,c)=>'<ellipse cx="136" cy="'+hauteur(n)+'" rx="'+r+'" ry="'+Math.max(1.6,r*.085).toFixed(2)+'" class="'+c+'"/>';
+      const rayon=n=>FORME[n-1]/100;
+      const disques=FORME.map((diam,j)=>{
+        const n=j+1,r=diam/100,v=present.find(a=>a.n===n);
+        return ellipse(n,r,v?(v.horsSerie?"ecarte":"dessine"):"inconnu");
+      }).reverse().join("");
+      const marques=[1,25,50,75,100].map(n=>'<text x="19" y="'+(hauteur(n)+4)+'">'+code(n)+'</text>').join("");
+      tour.innerHTML='<svg viewBox="0 0 260 454"><path d="M136 8V442" stroke="#f8dfa057" stroke-dasharray="2 5"/>'+marques+disques+
+        '<g id="anneau"></g></svg>';
+      let courant;
+      function situer(a){
+        if(!a||courant===a)return;
+        courant=a;
+        const n=a.n,y=hauteur(n);
+        marge.innerHTML='<b>Étage '+code(n)+'</b><span>'+ech(a.titre)+'</span>';
+        $("#anneau").innerHTML=ellipse(n,rayon(n),"choisi")+'<path d="M32 '+y+'H241" stroke="#ffdfa1" stroke-width="1"/><circle cx="244" cy="'+y+'" r="3" fill="#ffdfa1"/>';
+        for(const b of liste.querySelectorAll("button"))b.classList.toggle("vise",b.dataset.act.endsWith(":"+n));
+      }
+      situer(actuel);
+      for(const b of liste.querySelectorAll("button")){
+        const a=present.find(t=>b.dataset.act.endsWith(":"+t.n));
+        b.onpointerenter=()=>situer(a);
+        b.onfocus=()=>situer(a);
+      }
+      const svg=tour.querySelector("svg");
+      function survol(e){
+        const y=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).y;
+        const n=max(1,min(100,round((422-y)/4)+1));
+        const cible=present.reduce((a,t)=>abs(t.n-n)<abs(a.n-n)?t:a);
+        if(abs(cible.n-n)<=1)return cible;
+        return {n,titre:tous.some(t=>t.n===n)?"Hors du filtre":"Sans plan complet",absent:true};
+      }
+      svg.onpointermove=e=>{
+        const a=survol(e);
+        svg.style.cursor=a.absent?"default":"pointer";
+        situer(a);
+      };
+      svg.onclick=e=>{const a=survol(e);if(!a.absent)action((a.n<3?"ancien:":"saut:")+a.n);};
+      dialogue.scrollTop=0;
+    }
+    for(const b of $$("#familles button"))b.onclick=()=>afficher(+b.dataset.groupe);
+    afficher(0);
+  }
+  function chercher(){
+    if(Loupe.active())Loupe.fermer();
+    const s=simplifie(requete.value);
+    if(!s){depart(false);return;}
+    let lignes=[];
+    for(const a of [...PLATEAUX].sort((a,b)=>(b.n===d.etage)-(a.n===d.etage))){
+      if(s===String(a.n)||s===code(a.n)||simplifie(a.titre).includes(s))lignes.push(ligne("saut:"+a.n,code(a.n)+" · "+a.titre,"Vue entière",pict("map")));
+      for(const [id,t] of a.noms){
+        const alias=a.alias[id]||"";
+        if([id,t,alias].some(q=>simplifie(q).includes(s)))lignes.push(ligne("saut:"+a.n+":"+id,t,code(a.n)+" · "+a.titre,pict("pin")));
+      }
+      for(const q of Planches.rep(a.n)){
+        if(simplifie(q.titre).includes(s))lignes.push(ligne("autreplan:"+a.n+":"+q.id,q.titre,code(a.n)+" · "+q.type,pict("plans")));
+      }
+      if(a.n!==d.etage)for(const [k,libelle] of Object.entries(a.cotes||{})){
+        if(simplifie(k+" "+libelle).includes(s))lignes.push(ligne("autreref:"+a.n+":"+k,code(a.n)+" · "+k,libelle,pict("book")));
+      }
+    }
+    for(const [k,q] of Object.entries(d.refs)){
+      if(simplifie(k+" "+q.sources+" "+q.texte).includes(s))
+        lignes.push(ligne("ref:"+k,k+" · "+q.support,q.texte.slice(0,105),pict("book")));
+    }
+    montrer(titre("Recherche")+baie(lignes));
+    function baie(tab){
+      if(!tab.length)return '<p>Aucun résultat. Essayez un nom plus court ou le numéro d’un étage.</p>';
+      return '<p class="compact">Lieux, noms, plans et cotes de cette édition, plus les lectures du plateau actif.</p>'+tab.slice(0,72).join("");
+    }
+  }
+  function clicMode(k){
+    reinit(k);hash(k==="carte"?"":k);
+    if(k==="carte")depart(false);
+    else ({plans,confiance,relief,sources,routes:route})[k]?.();
+  }
+  function aide(){
+    dialogueOuvrir("Lire les cartes",'<p class="lead">Chaque disque représente une seule implantation du premier Aincrad. Le nord est en haut. L’est se lit vers la droite. Les cotes de projet sont en mètres.</p>'+
+      Object.entries(typeOrig).map(([v,t],i)=>'<h3 class="'+nomClasse(v)+'">'+signe(v)+t+'</h3><p>'+[
+        "Un passage, une planche ou une image officielle confirme le motif. Sa position exacte et sa forme peuvent être proposées.",
+        "La fiche crédite le contributeur et situe le détail repris. Le bouton masque ces repères et leurs motifs propres.",
+        "Les inventions relient les régions décrites. Masquer cette couche retire le paysage, les tracés et les lieux inventés. Le schéma résiduel conserve le cadre d’eau et les positions de projet."][i]+'</p>').join("")+
+      h3("Navigation")+'<p>Molette ou pincement pour zoomer. Glissez pour déplacer la vue. Choisissez un repère ou recherchez-le par son nom. Les liens internes conservent l’étage et le lieu.</p>'+
+      '<p><kbd>0</kbd> vue entière · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>V</kbd> voyage illustré · <kbd>F</kbd> pleine carte · <kbd>R</kbd> noms · <kbd>L</kbd> couchant · <kbd>M</kbd> mesure · <kbd>B</kbd> relevé · <kbd>P</kbd> plans · <kbd>C</kbd> confiance · <kbd>S</kbd> sources · <kbd>/</kbd> recherche · <kbd>Échap</kbd> retour.</p>'+
+      '<p class="compact">Les études de décor sont des illustrations originales de conception. Les liens vers les œuvres et le dépôt demandent une connexion.</p>'+agences());
+  }
+  function exporter(){
+    if(Loupe.active()){
+      dialogueOuvrir(Loupe.active().titre,'<p>Le tirage reprend la planche entière avec ses légendes. Le fichier SVG conserve les traits et le texte du dessin.</p>'+tiragePlan()+
+        '<p class="compact">Pour exporter le plateau, revenez à la carte.</p>'+actions(btn("debut","Retour à la carte","map","large")));
+      return;
+    }
+    dialogueOuvrir("Exporter le plateau "+code(d.etage),'<p>Le tirage reprend les calques visibles. Les coordonnées du relevé restent dans le repère du plateau.</p>'+
+      actions(btn("png:entier","Disque annoté · PNG","images","fort"),btn("png:nu","Disque sans noms · PNG","images"),btn("png:vue","Vue à l’écran · PNG","map"),btn("zone","Relevé de quartier","plot"),btn("donnees","Repères et tracés · JSON","book","large"))+
+      '<p class="compact">Les cartes et les illustrations sont des propositions du projet. Les registres conservent les appuis distincts des ajouts de dessin.</p>');
+  }
+  function sauver(n,v,origine=d){
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(v instanceof Blob?v:new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));
+    a.download="Aincrad-"+code(origine.etage)+(origine.horsSerie?"-hors-serie-":"-")+n;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  function action(act){
+    if(!d)return;
+    const [k,v,w]=act.split(":");
+    if(dialogue.open&&k!=="vue"&&k!=="postale")dialogue.close();
+    if(k==="mode"){mobile();clicMode(v);return;}
+    if(k==="filtre"){
+      o[v]=!o[v];
+      if(o.selection&&!Carte.entree(site(o.selection)))depart(false);
+      if(!o.selection&&o.mode==="carte")depart(false);
+      if(o.mode==="confiance")confiance();
+      if(v==="terrain")informer(o.terrain?"Paysage de projet rétabli":"Schéma de situation · les positions restent proposées");
+      onglets();raf();return;
+    }
+    if(Loupe.active()){
+      if(k==="centre"){Loupe.centrer();return;}
+      if(k==="plus"||k==="moins"){Loupe.zoom(k==="plus"?1.5:1/1.5);return;}
+      if(k==="noms"||k==="soir")return;
+    }
+    const f={
+      plan:()=>etude(v),voyage:()=>voyage(+v),continuer:()=>ouvrir(+v,"voyage:0"),
+      postale:async()=>{
+        const origine=d,p=site(d.haltes[+v].id);
+        try{
+          informer("Préparation de la carte postale…");
+          const img=await Souvenir.imprimer(d,p,decor);
+          sauver("carte-postale-"+p.id+".png",img,origine);
+          informer("Carte postale préparée");
+        }catch(e){informer("Impossible de préparer la carte postale");console.error(e);}
+      },
+      dessin:async()=>{
+        const origine=d,p=Loupe.active();if(!p)return;
+        try{const img=await Loupe.image(v);sauver(p.id+"."+v,img,origine);informer("Plan préparé");}
+        catch(e){informer("Impossible d’enregistrer le plan");console.error(e);}
+      },
+      debut:()=>depart(),etages,aide,fermer:()=>{},lieu:()=>fiche(v),ref:()=>ref(v),vue:()=>vue(+v),
+      vues:()=>vue(0),plus:()=>Carte.zoomer(1.6),moins:()=>Carte.zoomer(1/1.6),
+      centre:()=>viser(),situer:()=>viser(),plein:()=>{document.body.classList.toggle("plein");onglets();},
+      deplier:()=>document.body.classList.toggle("etendu"),
+      zone,zoneJSON:()=>{const z=lieuReleve();if(z)sauver("zone-"+o.cote+"m.json",z);},
+      noms:()=>{o.noms=!o.noms;onglets();raf();},soir:()=>{o.soir=!o.soir;onglets();raf();},
+      relier:()=>{mobile();relier(v,w);},calculJSON:telechargerCalcul,
+      encadrer:()=>encadrer(o.circuit),
+      piquet:()=>{
+        o.piquet=o.piquet===v?null:v;
+        for(const b of $$(".borne button"))b.setAttribute("aria-pressed",b.dataset.act==="piquet:"+o.piquet);
+        if(o.piquet)informer("Choisissez "+(v==="a"?"le départ":"l’arrivée")+" sur la carte");
+      },
+      segment:()=>{
+        const c=o.circuit,q=c.portions[+v];Carte.ajuster(c.trace.slice(q.debut,q.fin+1));
+      },
+      acces:()=>{const q=o.circuit[+v?"b":"a"];viser(...q.pt,32);},
+      trajet:()=>{mobile();route(+v);},suivre:()=>{if(o.profil)viser(...o.profil,max(18,m.k));},
+      traversee:()=>Carte.ajuster(d.voies[o.itineraire].trace),
+      qualite:()=>{o.confiance=v;confiance();},pas:()=>{o.pas=+v;relief();},
+      regle:()=>{if(o.regle){depart(false);return;}mobile();reinit("regle");hash("mesure");o.regle=true;metres();},
+      point:()=>viser(...o.mesure[+v],24),undo:()=>{o.mesure.pop();metres();},effacer:()=>{o.mesure=[];metres();},
+      mesureJSON:()=>sauver("mesure.json",{edition:d.edition,unite:"m",x:"est",y:"sud",points:o.mesure,longueur_plane:cent(total(o.mesure))}),
+      export:exporter,
+      png:async()=>{informer("Préparation du tirage…");const origine=d,img=await Carte.png(v!=="vue",v!=="nu");sauver(v+".png",img,origine);informer("Tirage préparé");},
+      donnees:()=>sauver("plan.json",{...d,unite:"m",x:"est",y:"sud",origine:[0,0]}),
+      saut:()=>{mobile();ouvrir(+v,w?"lieu:"+w:undefined);},
+      autreplan:()=>{mobile();ouvrir(+v,"plan:"+w);},autreref:()=>{mobile();ouvrir(+v,"ref:"+w);},
+      ancien:()=>{const n=+v,rep=n===1?"001-v2":"002-v1";
+        if(window.ARCHIVE)location.href="https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/"+rep+"/Aincrad-0"+n+".zip";
+        else location.href="lecteur/premiers.html?etage="+n+(d.etage===3&&n===2&&o.selection==="seuil"?"#interieur:tour-20":"");}
+    };
+    f[k]?.();
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(b)action(b.dataset.act);
+    if(e.target===dialogue)dialogue.close();
+  });
+  const drag=$("#poignee");let y0,glisse;
+  drag.addEventListener("pointerdown",e=>{drag.setPointerCapture(e.pointerId);y0=e.clientY;glisse=false;});
+  drag.addEventListener("pointerup",e=>{if(abs(e.clientY-y0)>28){document.body.classList.toggle("etendu",e.clientY<y0);glisse=true;}});
+  drag.addEventListener("click",e=>{if(glisse){e.stopPropagation();glisse=false;}});
+  requete.addEventListener("input",chercher);
+  document.addEventListener("keydown",e=>{
+    if(dialogue.open||!d)return;
+    const k=e.key.toLowerCase();
+    if(e.target===requete){
+      if(k==="escape"){e.preventDefault();requete.blur();depart(false);}
+      if(k==="enter")page.querySelector(".liste")?.click();
+      return;
+    }
+    if(e.target.closest("select,input"))return;
+    if((e.ctrlKey||e.metaKey)&&k!=="k")return;
+    if(e.altKey)return;
+    if(k==="/"||k==="k"&&(e.ctrlKey||e.metaKey)){
+      e.preventDefault();mobile();requete.focus();requete.select();return;
+    }
+    if(k==="escape"){
+      if(document.body.classList.contains("plein"))action("plein");
+      else if(Loupe.active())clicMode("plans");
+      else depart();return;
+    }
+    if(o.halte!=null&&(k==="arrowleft"||k==="arrowright")){
+      e.preventDefault();voyage((o.halte+(k==="arrowright"?1:3))%4);return;
+    }
+    if(k.startsWith("arrow")){
+      const a=e.shiftKey?220:70;
+      (Loupe.active()?Loupe.defiler:Carte.bouger)(k==="arrowleft"?-a:k==="arrowright"?a:0,k==="arrowup"?-a:k==="arrowdown"?a:0);
+      e.preventDefault();return;
+    }
+    const cmd={"+":"plus","=":"plus","-":"moins","0":"centre",v:"voyage:0",f:"plein",r:"noms",l:"soir",m:"regle",b:"zone",p:"mode:plans",c:"mode:confiance",s:"mode:sources",e:"etages",i:"mode:routes","?":"aide",backspace:o.regle?"undo":null}[k];
+    if(cmd){e.preventDefault();action(cmd);}
+  });
+  function charger(url,nom){
+    return new Promise((ok,ko)=>{
+      const s=document.createElement("script");s.src=url;
+      s.onload=()=>{const v=window[nom];delete window[nom];s.remove();ok(v);};
+      s.onerror=()=>{s.remove();ko(new Error("Fichier inaccessible · "+url));};document.head.append(s);
+    });
+  }
+  async function decompresser(s){
+    const brut=Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+    const flux=new Blob([brut]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Uint8Array(await new Response(flux).arrayBuffer());
+  }
+  async function ouvrir(n,clef){
+    const ici=++version;
+    try{
+      const meta=PLATEAUX.find(p=>p.n===n)||PLATEAUX[0];
+      if(meta.n!==d?.etage){
+        const wait=$("#attente");wait.hidden=false;wait.textContent="Ouverture du plateau "+code(meta.n)+"…";
+        const base=meta.nom+"/donnees/";
+        const fond=new Image();
+        const [pack,grille,vegetation,paysage,volet]=await Promise.all([
+          charger(base+"atlas.js","EDITION"),charger(base+"hauteurs.js","MNT"),
+          charger(base+"semis.js","SEMIS"),charger(base+"paysage.js","PAYSAGE"),
+          charger(base+"ambiances.js","AMBIANCES")
+        ]);
+        if(ici!==version)return;
+        fond.src=paysage;
+        const peinture=new Image();peinture.src=Souvenir.ouvrir(volet);
+        const [texte,semis]=await Promise.all([decompresser(pack),decompresser(vegetation),fond.decode(),peinture.decode()])
+          .catch(e=>{URL.revokeObjectURL(peinture.src);throw e;});
+        if(ici!==version){URL.revokeObjectURL(peinture.src);return;}
+        if(decor)URL.revokeObjectURL(decor.peinture.src);
+        const raw=Geo.decoder(grille);
+        d=JSON.parse(new TextDecoder().decode(texte));
+        decor={fond,peinture,raw,semis,z:Geo.relief(grille,raw),min:grille.minimum,max:grille.maximum};
+        if(d.etage!==meta.n||raw.length!==semis.length||grille.rayon!==d.rayon)throw Error("Édition incohérente");
+        for(let v of d.voies)v.longueur=cent(total(v.trace));
+        $("#num").textContent=String(d.etage).padStart(2,"0");
+        document.title="Aincrad · "+code(d.etage)+" · "+d.titre;
+        Object.assign(o,{"œuvre":true,fans:true,terrain:true,noms:true});
+        Carte.installer(d,decor,{lieu:choisir,metres,cadrer,majReleve});
+      }
+      $("#attente").hidden=true;
+      if(clef?.startsWith("plan:"))etude(clef.slice(5));
+      else if(clef?.startsWith("lieu:"))fiche(clef.slice(5));
+      else if(modes.some(([k])=>k===clef))clicMode(clef);
+      else if(site(clef))fiche(clef);
+      else if(clef?.startsWith("voyage:"))voyage(+clef.split(":")[1]);
+      else if(clef==="relier"||clef?.startsWith("relier:"))relier(...clef.split(":").slice(1));
+      else if(clef?.startsWith("trajet:"))route(+clef.split(":")[1]);
+      else if(clef?.startsWith("ref:")&&d.refs[clef.split(":")[1]])ref(clef.split(":")[1]);
+      else if(clef==="etages"){depart();etages();}
+      else if(clef==="mesure"){o.regle=false;action("regle");}
+      else if(clef==="zone")zone();
+      else depart();
+      document.body.dataset.etage=code(d.etage);
+    }catch(err){
+      if(ici!==version)return;
+      $("#attente").hidden=false;
+      $("#attente").textContent="La carte n’a pas pu être ouverte. Décompressez l’ensemble du dossier et utilisez un navigateur récent. "+err.message;
+      console.error(err);
+    }
+  }
+  function lien(){
+    const [num,k]=location.hash.slice(1).split("/");
+    if(!window.ARCHIVE&&[1,2].includes(Number(num))){location.replace("lecteur/premiers.html?etage="+Number(num));return;}
+    ouvrir(Number(num)||PLATEAUX[0].n,k);
+  }
+  window.addEventListener("hashchange",lien);
+  lien();
+})();

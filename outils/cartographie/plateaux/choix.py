@@ -331,7 +331,9 @@ def sommaire():
                              alias={cle: " ".join(dict.fromkeys(t[k] for k in ("nom", "japonais", "variantes", "sousTitre") if t[k]))
                                     for cle, t in obj["graphies"].items()},
                              cotes={k: v["texte"] for k, v in obj["refs"].items() if k.startswith("C")}))
-    ecrire(CARTES / "plateaux.js", "window.PLATEAUX=" + json_court(entrees) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
+    diametres = [round(float(r["diametre_equivalent_m"])) for r in table("superficies")]
+    ecrire(CARTES / "plateaux.js", "window.PLATEAUX=" + json_court(entrees) +
+           ";\nwindow.FORME=" + json_court(diametres) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
 
 
 def ouvrir(n):
