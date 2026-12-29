@@ -564,7 +564,7 @@ La place de Stachion est couverte de motifs vifs autour d’un élément central
 **Variante** · sakushun_n · image du mod Minezation : Aincradia<br>
 [Notice et galerie publique](https://www.curseforge.com/minecraft/mc-mods/sao-aincrad-addon)
 
-Une vue de Stachion montre une grande chaussée grise, des terrasses reliées par un large escalier et des plantations carrées.
+Une vue de Stachion montre une grande chaussée grise, des terrasses reliées par un large escalier et des plantations carrées. Le même auteur annonce dix niveaux internes du labyrinthe du 6ᵉ dans la notice [shun-map](https://www.curseforge.com/minecraft/mc-mods/shun-map) (intégration 1.0.4), aucune feuille dans la galerie ; [1.21](https://www.curseforge.com/minecraft/mc-mods/shun-map/files/10384844) ajoute des repères mais n'établit aucun parcours. La [release 0.7.81](https://www.curseforge.com/minecraft/mc-mods/sao-aincrad-addon/files/10384854) annonce sept plateaux, non six comme la description générale ; aucune localisation du 7ᵉ vérifiée. Même projet, pas un témoin indépendant, aucun ajout au tracé.
 
 **Usage proposé** — Étudier une organisation lisible des niveaux de rue, sans reprendre le plan voxel.<br>
 **Limite** — Terrasses et alignements propres au mod, aucune localisation du lac, de la place littéraire ou du niveau du sol. Tous droits réservés ; aucun asset repris.
