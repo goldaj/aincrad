@@ -2,6 +2,27 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Suivi du paysage du 002 · Phase 5
+
+Le 29 décembre, sur la branche `decors/002-reliefs`. Le parcours `--urbus --charge` ouvre la vallée depuis la carte et la libère trois fois. Après chaque réouverture, il simule 200 déplacements du regard de la falaise vers la porte sud. Les temps de suivi comprennent l’actualisation des lots, sans la marche, le rendu ou la synchronisation avec l’écran. Le nombre de lots actifs au seuil compte les représentations dans la portée du joueur avant élimination par la caméra. Aucune option personnelle n’est enregistrée.
+
+| Mesure au seuil puis sur la ligne de sondage | Avant, projet | Après, projet à découpage identique | Après, export avec maisons réparties par 24 m |
+|---|---:|---:|---:|
+| Groupes de positions | 5 061 | 5 061 | 5 101 |
+| MultiMesh préparés | 7 347 | 1 293 | 1 333 |
+| MultiMesh actifs | 1 041 | 1 041 | 1 041 |
+| Médiane des trois temps médians de suivi | 5,37 ms | 1,02 ms | 0,63 ms |
+| Médiane des trois 95ᵉ centiles | 9,10 ms | 1,70 ms | 1,25 ms |
+| Médiane des trois réouvertures synchrones | 2,19 s | 2,20 s | 1,48 s |
+
+Le projet et l’export ne partagent pas le même mode d’exécution. La charge du PC peut varier. À découpage identique, la réouverture n’est pas sensiblement plus rapide. L’économie porte surtout sur la quantité de tampons de positions et le temps de calcul au fil du trajet. La géométrie des modèles reste en mémoire tant que la vallée est active. Ces essais n’établissent pas la capacité à charger tous les arbres du plateau.
+
+Pour chaque boîte de végétation, la distance au prochain seuil donne une borne sur le trajet avant le prochain changement. La marche est arrondie au-dessus et la marge au-dessous, par pas de 4 m. Un saut de 512 m réexamine tout, une modification de profil réinitialise les seuils. Les 7 m de retrait sont conservés. Comparaison lot par lot à la recherche exhaustive sur 97 positions, quatre portées dont « Sans limite », aller, retour, changements de hauteur, petits déplacements et sauts. Aucun écart sur 1 963 668 vérifications à découpage initial et 1 979 188 sur l’export. Le projet contrôle aussi les deux représentations après Max. Aucun débit Max n’en est déduit.
+
+En ville, les lots plus petits permettent aux [masques statiques de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html) déjà placés dans les murs de masquer les maisons qui se trouvent entièrement derrière. Le sol évite de lire la matière de terre quand sa contribution est nulle. Le halo humide près de la source la conserve. Même lumière, mêmes modèles et mêmes réglages de portée.
+
+Le premier enchaînement complet a révélé une erreur du banc d’essai. À la fin de la marche, le contrôle d’atterrissage plaçait le visiteur sur le toit ouest avant de rechercher la porte de la falaise. Trois vérifications ont échoué. L’aller-retour depuis le niveau 20 conserve maintenant la position de fin de marche. La visite indépendante `--urbus` et sa variante `--toits` conservent le test de la lucarne et de la pose sur le toit.
+
 ## Le soir à Urbus · Phase 4
 
 29 décembre, projet sur PC. Dans `--urbus --toits`, 22 contrôles réussis, dont neuf consacrés aux cloches. Les deux sources sont placées à moins d’un centimètre des valeurs de la scène. L’essai utilise des instants imposés, de jour, hors de la ville puis près de la terrasse. Dans un rayon de 132 m, après 1,65 s d’attente au crépuscule, la première cloche sonne. La suivante répond 3,10 s plus tard. Il n’y a pas de reprise en boucle. Le jour réarme les deux lecteurs. La sortie factice permet de vérifier les états de lecture sans écouter ni juger l’équilibre sonore sur des enceintes.

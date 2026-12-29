@@ -604,6 +604,8 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 
 - **Assistant, 29 décembre** — Après les toitures et la colonne de la [phase 3](../plateau/essais.md#urbus--phase-3) (`6654ab7`), reprend l’éclairage de la [terrasse, les clochers et le marché](../plateau/passages.md#dans-les-rues-durbus). Compare les lecteurs du temple aux coordonnées du modèle par un essai silencieux. Lance les mesures de la phase 5 sur une copie de travail de l’exécutable.
 
+- **Assistant, 29 décembre** — Après `31096ea`, réduit le nombre de tampons de végétation au seuil et ajoute un [contrôle d’équivalence des portées](../plateau/essais.md#suivi-du-paysage-du-002--phase-5). Corrige l’enchaînement des essais de la tour et du toit. Le retour à pied est resté distinct de l’atterrissage à Urbus.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

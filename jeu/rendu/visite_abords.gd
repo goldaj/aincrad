@@ -452,7 +452,7 @@ func _champ(pres:bool) -> void:
 	var actifs:=0
 	var ok:=true
 	for t:Array in passages.vallee.couvert:
-		if t[5].is_empty(): continue
+		if not t[6]: continue
 		var proche:MultiMeshInstance3D=t[2]
 		if proche.visible: actifs+=1
 		if proche.visible!=(proche.multimesh!=null) or (proche.visible and t[3].visible): ok=false

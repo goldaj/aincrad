@@ -27,6 +27,7 @@ func verifier(c:Node) -> void:
 		_ok(passages.site=="Urbus" and joueur.is_on_floor() and absf(joueur.position.y-32.)<.08 and cos(joueur.cap)<-.99,"vue_sud")
 		if passages.site=="Urbus":
 			if album: await _album_urbus()
+			elif "--charge" in c.args: await _charge()
 			else: await _route()
 	var noeud:Node3D=passages.salle
 	controle._touche(KEY_R)
@@ -112,6 +113,88 @@ func _parvis_nord() -> void:
 				ecarts+=1
 	_ok(ecarts==0,"chaussee_nord")
 	_ok(passages.lieu(origine+Vector3(0.,3.,-126.))==station[0],"nom_colonne")
+
+func _charge() -> void:
+	# La vallée est déjà passée une fois par le menu. Trois réouvertures
+	# sans le fondu, suivies du même déplacement entre la falaise et Urbus.
+	for tour in 3:
+		var ancien:Node3D=passages.salle
+		passages.liberer()
+		await _attendre(2)
+		_ok(not is_instance_valid(ancien) and passages.banques.is_empty(),"decharge_"+str(tour))
+		var debut:=Time.get_ticks_usec()
+		passages.vers_urbus(201)
+		var attente:=Time.get_ticks_usec()-debut
+		var v=passages.vallee
+		var prets:=0
+		var utiles:=0
+		for t:Array in v.couvert:
+			for m:MultiMeshInstance3D in [t[2],t[3]]:
+				if m and m.multimesh: prets+=1
+				if m and m.visible and m.multimesh: utiles+=1
+		var dt:=PackedFloat32Array()
+		var depart:=Vector3(917.,1.7,-367.)
+		var fin:=Vector3(0.,1.7,149.)
+		for i in 200:
+			var q:=depart.lerp(fin,i/199.)
+			var instant:=Time.get_ticks_usec()
+			v.suivre(q)
+			dt.append(.001*(Time.get_ticks_usec()-instant))
+		dt.sort()
+		v.suivre(joueur.position-passages.salle.position)
+		var echantillon:={"ouverture_ms":.001*attente,"lots":v.couvert.size(),"prets":prets,"visibles":utiles,
+				"suivi_ms":dt[100],"p95_ms":dt[189],"pic_ms":dt[-1]}
+		var cle:="ouverture_002_"+str(tour)
+		print(cle," ",echantillon)
+		controle.mesures[cle]=echantillon
+		_ok(utiles>0 and prets>=utiles and _memoire_001(),cle)
+		await _attendre(4)
+	_portees_vallee()
+	_equivalence()
+
+func _equivalence() -> void:
+	# Référence indépendante : recalculer tous les seuils à chaque pas
+	# et comparer les lots réellement préparés, y compris au demi-tour.
+	var v=passages.vallee
+	var origine:=Vector3(917.,32.,-403.)
+	var derniere:=Vector3.INF
+	var actifs:=PackedByteArray()
+	actifs.resize(v.couvert.size())
+	var erreurs:=0
+	var examens:=0
+	var opt:Dictionary=jeu.profil.donnees.duplicate()
+	for profil in [350.,750.,1800.,float(Portees.SANS_LIMITE)]:
+		opt.horizon=profil
+		opt.detail=120 if profil==750. else Portees.SELON_PROFIL
+		v.regler(passages,opt)
+		derniere=v.vue
+		for i in actifs.size(): actifs[i]=int(v.couvert[i][2].visible)
+		var seuils:=[v.portee,v.herbes,v.detail,v.lianes]
+		for i in 97:
+			var u:=float(48-abs(i-48))/48.
+			var q:=origine.lerp(Vector3(-376.,4.7,81.),u)
+			q+=Vector3(13.*sin(.26*i),42.*sin(.296*i),13.*cos(.28*i))
+			if i==11 or i==68: q=derniere+Vector3(1.,0.,.3)
+			if i==24: q=Vector3(17.,4.,398.)
+			v.suivre(q)
+			if derniere.distance_squared_to(q)>=16.: derniere=q
+			for j in actifs.size():
+				var t:Array=v.couvert[j]
+				var d:=derniere.distance_to(derniere.clamp(t[0],t[1]))
+				var seuil:float=seuils[t[4]]
+				if actifs[j]: seuil+=7.
+				var pres:bool=d<=v.portee and d<=seuil
+				var loin:bool=d<=v.portee and not pres
+				actifs[j]=int(pres)
+				var juste:bool=t[2].visible==pres
+				if not t[5].is_empty(): juste=juste and (t[2].multimesh!=null)==pres
+				if t[3]: juste=juste and t[3].visible==loin and (t[3].multimesh!=null)==loin
+				if not juste: erreurs+=1
+				examens+=1
+	controle.mesures["relais_002"]={"examens":examens,"erreurs":erreurs}
+	print("relais_002 ",controle.mesures["relais_002"])
+	_ok(erreurs==0 and examens>0,"equivalence_relais")
+	passages.regler()
 
 func _portees_vallee() -> void:
 	# Sondage en lecture seule du profil. Vérifier les deux représentations
@@ -526,7 +609,7 @@ func _route() -> void:
 	_parvis_nord()
 	_toitures()
 	_cloches()
-	if "--toits" in controle.args:
+	if "--urbus" in controle.args and "--toits" in controle.args:
 		await _poser_sur_toit()
 		return
 	max_pas=0.
@@ -560,7 +643,9 @@ func _route() -> void:
 	controle.mesures["urbus_marche"]={"distance":distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
 	print("Urbus ",controle.mesures.urbus_marche)
 	_ok(distance>d.longueur*1.98 and joueur.nbr_collisions==chocs and rattrapages==0 and max_pas<.11 and perdus<10,"aller_retour")
-	await _poser_sur_toit()
+	# L'ascension repart à pied du battant. La visite indépendante de
+	# la ville se termine, elle, sur la pente de la toiture ouest.
+	if "--urbus" in controle.args: await _poser_sur_toit()
 
 const VUES_002=[
 	["seuil",915.31,32,-403,942,-403,-.233],

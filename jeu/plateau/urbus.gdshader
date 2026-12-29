@@ -106,7 +106,6 @@ void fragment() {
 		}
 	} else {
 		Surface gazon=scan(12.,xz*.264,pente*.264,pente_y*.264);
-		Surface terre=scan(11.,xz*.298,pente*.298,pente_y*.298);
 		float ecart=abs(UV.x);
 		if(rue.x < -140.) ecart*=4.76/largeurs.w;
 		ecart=mix(ecart,12.,smoothstep(5.,9.,UV.y));
@@ -125,6 +124,12 @@ void fragment() {
 		float fin=bouts.x-rue.x;
 		if (rue.y>300.) fin=max(fin,max(rue.x-bouts.y,rue.y-bouts.z));
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
+		// Hors piste, seul le petit halo de terre mouillée autour de la
+		// source réutilise la poudre. Ailleurs éviter les lectures de sol
+		// dont le poids serait exactement nul, sans changer les dégradés.
+		Surface terre=gazon;
+		if(chemin>0. || length(rue-source)<4.1)
+			terre=scan(11.,xz*.298,pente*.298,pente_y*.298);
 		m=transition(gazon,terre,chemin);
 		vec3 prairie=mix(vec3(.109,.225,.043),vec3(.407,.557,.124),smoothstep(.122,.843,.48*lande+.34*ep+.18*grain));
 		prairie*=clamp(.24+3.16*dot(gazon.albedo,vec3(.25,.5,.25)),.3,1.53);

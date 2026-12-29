@@ -23,6 +23,10 @@ var sonnee:=false
 var attente:=-1
 var reponse:=-1
 var soleil:DirectionalLight3D
+const PAS:=4.
+const TAILLE:=128
+var curseur:=0
+var echeance:Array[Array]=[]
 var couvert:Array[Array]=[]
 var vue:=Vector3.INF
 var portee:=0.
@@ -124,6 +128,9 @@ func construire(p:Node) -> void:
 		var chaume:=nom.begins_with("Chaume")
 		var pres:=nom.begins_with("Herbes") or nom.begins_with("Gres") or chaume
 		var pas:=32. if chaume else (52. if liane or pres else 72.)
+		# Une façade par maison peut occulter la rue suivante. Un lot
+		# trop large emmène aussi les toits cachés derrière le visiteur.
+		if nom.begins_with("Maison") or nom.begins_with("Marche"): pas=24.
 		var feuillage:=arbre or nom.begins_with("Herbes") or liane or chaume
 		for t:Array in p.plan.motifs[nom]:
 			if nom=="Fanal":
@@ -149,22 +156,28 @@ func construire(p:Node) -> void:
 		var enduit:bool=nom.begins_with("Maison") or nom.begins_with("Echoppe") or nom.begins_with("Marche")
 		for c:Vector3i in lots:
 			var mat:Material=p.monde.enduit if enduit else (feuilles if feuillage else p.surface)
-			var plein:=_placer(p.salle,lots[c],b[nom],mat,chaume)
+			var dynamique:=arbre or liane or pres
+			var plein:=_placer(p.salle,lots[c],b[nom],mat,dynamique)
+			var modele:Mesh
 			var loin:MultiMeshInstance3D
 			var type:=Portee.HORIZON
 			if arbre or liane:
 				var distant:=nom.replace("Bosquet","Cime") if arbre else nom.replace("Retombee","Liane")
-				loin=_placer(p.salle,lots[c],b[distant],feuilles)
+				modele=b[distant]
+				loin=_placer(p.salle,lots[c],modele,feuilles,true)
 				type=Portee.ARBRE if arbre else Portee.LIANE
 			elif pres:
 				type=Portee.HERBE
 				if chaume:
-					loin=_placer(p.salle,lots[c],b[nom.replace("Chaume","Paille")],feuilles)
+					modele=b[nom.replace("Chaume","Paille")]
+					loin=_placer(p.salle,lots[c],modele,feuilles,true)
 					loin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			plein.visible=false
 			var limites:=plein.custom_aabb
-			if loin: limites=limites.merge(loin.custom_aabb)
-			couvert.append([limites.position,limites.end,plein,loin,type,[lots[c],b[nom]] if chaume else []])
+			if loin:
+				loin.visible=false
+				limites=limites.merge(loin.custom_aabb)
+			couvert.append([limites.position,limites.end,plein,loin,type,[lots[c],b[nom],modele] if dynamique else [],chaume])
 
 func poser_volee(corps:StaticBody3D,plan_incline:Mesh) -> void:
 	# La rive haute et la rive basse de chaque volée sont parallèles à Z.
@@ -272,28 +285,48 @@ func suivre(q:Vector3) -> void:
 	_clochers(q,Time.get_ticks_msec())
 	if q.distance_squared_to(vue)<16.: return
 	var recalcul:=not vue.is_finite()
-	vue=q
 	var source_proche:=q.distance_squared_to(filet.position)<18.*18.
 	if source_proche!=filet.playing:
 		if source_proche: filet.play()
 		else: filet.stop()
-	# Distance à la boîte réelle du lot, hauteur des falaises comprise. Une marge
-	# au retrait évite l'alternance de deux silhouettes en longeant une lisière.
+	# Quand le regard change de secteur, ne réexaminer un lot que si on
+	# a pu parcourir la distance qui le sépare du prochain changement.
+	# Un grand saut vide le calendrier, mais conserve les 7 m de retrait.
+	var cases:=TAILLE if recalcul else mini(TAILLE,ceili(q.distance_to(vue)/PAS))
+	vue=q
 	var seuils:=[portee,herbes,detail,lianes]
-	for t:Array in couvert:
+	var a_revoir:Array
+	if cases==TAILLE:
+		echeance.clear()
+		for i in TAILLE: echeance.append([])
+		a_revoir=couvert
+	else:
+		for i in cases:
+			curseur=(curseur+1)%TAILLE
+			a_revoir.append_array(echeance[curseur])
+			echeance[curseur].clear()
+	for t:Array in a_revoir:
 		var d:=q.distance_to(q.clamp(t[0],t[1]))
 		var proche:MultiMeshInstance3D=t[2]
 		var loin:MultiMeshInstance3D=t[3]
 		var seuil:float=seuils[t[4]]
-		if proche.visible and not recalcul: seuil+=7.
-		var actif:=d<=portee and d<=seuil
-		# Les brins détaillés des parcelles ne résident que dans la portée
-		# demandée. La géométrie commune reste dans la banque de la vallée.
+		var actif:=d<=portee and d<=seuil+(7. if proche.visible and not recalcul else 0.)
 		var parcelle:Array=t[5]
-		if not parcelle.is_empty() and actif!=proche.visible:
-			proche.multimesh=_exemplaires(parcelle[0],parcelle[1]) if actif else null
-		proche.visible=actif
-		if loin: loin.visible=d<=portee and not proche.visible
+		if actif!=proche.visible:
+			if not parcelle.is_empty():
+				proche.multimesh=_exemplaires(parcelle[0],parcelle[1]) if actif else null
+			proche.visible=actif
+		if loin:
+			var distant:=d<=portee and not actif
+			if distant!=loin.visible:
+				loin.multimesh=_exemplaires(parcelle[0],parcelle[2]) if distant else null
+				loin.visible=distant
+		# La distance à la boîte varie au plus de la longueur parcourue.
+		# Arrondir le trajet vers le haut et la marge vers le bas anticipe
+		# les contrôles sans jamais retarder une bascule de silhouette.
+		var marge:=minf(absf(d-portee),absf(d-seuil-(7. if actif else 0.)))
+		var delai:=clampi(floori((marge-.001)/PAS),1,TAILLE)
+		echeance[(curseur+delai)%TAILLE].append(t)
 
 func position(id:int) -> Vector3:
 	if PISTES.has(id):
