@@ -144,14 +144,15 @@ def distance_pistes(q):
     À une jonction, l'écart signé d'une seule piste décrirait une couture
     entre deux chemins. Ici chaque segment contribue à l'écart minimum.
     """
-    x0, z0, x1, z1 = -1336, -96, 2624, 2640
+    x0, z0, x1, z1 = -1336, -96, 2624, 4576
     xs = np.arange(x0, x1, 0.5) + 0.25
     zs = np.arange(z0, z1, 0.5) + 0.25
     resultat = np.full((len(zs), len(xs)), 12., dtype=np.float32)
-    voies = [(q.routes["prairie"], 4.76)]
+    from relief_cuvette import montee
+    voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "ouest-haut"):
+                "liaison", "couloir", "bassin", "defile", "ouest-haut"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))

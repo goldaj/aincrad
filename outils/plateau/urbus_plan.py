@@ -16,6 +16,7 @@ CENTRE = (-1000, 0, -3950)
 COUTURE = -425
 LISIERE = 900
 LEVANT = 1220
+PIED = 2675
 CONTOUR = [
     [-244, -463],
     [1094, -463],
@@ -59,19 +60,15 @@ CONTOUR = [
     [690, 2600],
     [690, 2520],
     [510, 2520],
-    [510, 2440],
-    [375, 2440],
-    [375, 2330],
-    [253, 2330],
-    [253, 2230],
-    [157, 2230],
-    [157, 2110],
-    [58, 2110],
-    [58, 2016],
-    [-90, 2016],
-    [-90, 1930],
-    [-222, 1930],
-    [-222, 1908],
+    [510, 2960],
+    [965, 2960],
+    [965, 3610],
+    [462, 3610],
+    [462, 4496],
+    [-160, 4496],
+    [-160, 3850],
+    [-326, 3850],
+    [-326, 1908],
     [-688, 1908],
     [-688, 1800],
     [-856, 1800],
@@ -133,7 +130,8 @@ PORTEES = {
     "creux": 321,
     "liaison": 1404,
     "couloir": 929,
-    "bassin": 115,
+    "bassin": 2811,
+    "defile": 200,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -171,8 +169,9 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 2676, 25))
+        set(range(-750, 4576, 25))
         | set(range(-470, 2631, 5))
+        | set(range(2635, 4541, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
@@ -288,6 +287,7 @@ class Quartier:
             self.sillons["liaison"],
             self.sillons["couloir"],
             self.sillons["bassin"],
+            self.sillons["defile"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -376,6 +376,8 @@ class Quartier:
         paroi = rampe((51.-epaule)/27.) * rampe((-1.4-b)/15.)
         bord = rampe((42.-np.hypot((a-42.)*.91,b+12.))/32.) * rampe((d[j,i]-6.)/19.)
         h[j,i] += fond*np.maximum(paroi,bord*.68)
+        import relief_cuvette
+        relief_cuvette.installer(self, EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -407,6 +409,7 @@ class Quartier:
         return float((f + g - 1) * h[j + 1, i + 1] + (1 - g) * h[j, i + 1] + (1 - f) * h[j + 1, i])
 
     def plan(self):
+        from relief_cuvette import montee
         from cours_marome import circulation
         acces = []
         for chemin, _ in circulation(self)[3:]:
@@ -587,8 +590,17 @@ class Quartier:
             ["Fourche des prairies",70,1920,"Le chemin vers Marome part au sud-est. À l’opposé, la piste qui descend au sud-ouest mène au bassin."],
             ["Pierre ronde",895,2516,"À l’extrémité sud de la piste des relais, chercher les pierres claires au bord du chemin."],
         ])
+        stations.extend([
+            ["Prairies centrales",-80,2650,"Au sud de la fourche, suivre la route dans les hautes herbes. Elle décrit deux grands lacets avant la mesa."],
+            ["Dents du couchant",670,3320,"À l’est de la piste, une épaule rocheuse borde la prairie."],
+            ["Pied de la mesa",151.483,4000.761,"En venant des pâtures, quitter la piste à droite pour monter sur la mesa. Poursuivre tout droit pour gagner le fond de la cuvette."],
+            ["Mesa d’observation",66,4179,"Entre les buissons, regarder vers le sud-est. En bas, la prairie se referme à droite contre les falaises."],
+            ["Grande cuvette",160,4220,"Suivre la piste vers le sud. À droite, repérer la trouée dans les buissons sur le rebord de la mesa."],
+            ["Entrée du défilé",160,4320,"Les parois se rapprochent. La pente du premier coude cache la suite du passage."],
+        ])
+        epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -596,7 +608,9 @@ class Quartier:
         # Depuis le haut, regarder dans l'axe du lit au coude de la remontée.
         x, _, z, *_ = departs["couloir"]
         departs["couloir"][3:] = [-429.4966-x, 1578.0248-z]
+        departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
+            montee=epaule,
             contour=CONTOUR,
             ponts=[local(*ligne[0]) for ligne in [self.cime["spine"]] + self.cime["annexes"][1:]],
             pistes=self.pistes,

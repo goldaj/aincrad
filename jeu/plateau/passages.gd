@@ -406,14 +406,16 @@ func vers_urbus(id:int) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud","levant","marome"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
 	_charger("sud",true)
 	_charger("levant",true)
 	_charger("marome",true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome"]) or d.is_empty():
+	_charger("bassin",true)
+	_charger("cuvette",true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -448,12 +450,16 @@ func vers_urbus(id:int) -> void:
 	_coque(banques.levant)
 	_coque(banques.marome)
 	var marome:=Time.get_ticks_usec()
+	_coque(banques.bassin)
+	_coque(banques.cuvette)
+	var cuvette:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
 	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
+	if id==Urbus.MESA: inclinaison=-.191
 	joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
 	regler()
 	suivre(joueur.camera.global_position,Vector3.ZERO,true)
@@ -466,7 +472,7 @@ func vers_urbus(id:int) -> void:
 	jeu.interface.hud.avis(avis,5.2)
 	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
 		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
-		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"presentation":(Time.get_ticks_usec()-marome)*.001}
+		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"presentation":(Time.get_ticks_usec()-cuvette)*.001}
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:

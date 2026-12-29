@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -686,9 +686,15 @@ func _tracer_passage() -> void:
 
 func _zoom_urbus(quartier:bool) -> void:
 	var bourg:bool=carte.accent in PARCOURS_002["Marome"]
-	if quartier: carte.quartier(bourg)
+	var bassin:bool=carte.accent in PARCOURS_002["Cuvette"] and carte.accent>=44
+	if quartier and bassin:
+		carte.interieur=""
+		carte.centre=Vector2(148.,4237.)
+		carte.pas=583./carte.size.y
+		carte.queue_redraw()
+	elif quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else ("Marome" if bourg else "Vue de la ville")
+	vue_urbus.text="Vue vallée" if quartier else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville"))
 
 func _groupe_002(i:int) -> void:
 	for j in secteurs_002.size():
@@ -697,6 +703,7 @@ func _groupe_002(i:int) -> void:
 		var actif:bool=i in membres
 		tab.modulate=Color.WHITE if actif else Color("94adbb")
 		if not actif: continue
+		_acces_002(1 if i>=37 else 0)
 		carte.selection=membres
 		for k in lieux_002.size():
 			var b:=lieux_002[k]
@@ -713,7 +720,7 @@ func _voir_etape(i:int,t:Array) -> void:
 	if souterrain=="Urbus":
 		_groupe_002(i)
 		var interieur:bool=i in PARCOURS_002["Passages"]
-		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34))
+		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34) or (i>=44 and i<=47))
 		if interieur and carte.plan.has("plans_urbus"):
 			carte.ouvrir_plan("galerie" if i<23 else "nef")
 			vue_urbus.text="Vue de la ville"
@@ -751,6 +758,18 @@ func _ligne_002(b:Button,dimensions:Vector2) -> void:
 		fond.content_margin_right=6.
 	b.size=dimensions
 
+const ACCES_PAR_PAGE=12
+var page_acces_002:=0
+var pages_002:Array[Button]=[]
+
+func _acces_002(page:int) -> void:
+	page_acces_002=page
+	for i in pages_002.size():
+		pages_002[i].modulate=Color.WHITE if page==i else Color("94adbb")
+	for i in reperes.size():
+		var bouton:Button=reperes[reperes.keys()[i]]
+		bouton.visible=floori(float(i)/ACCES_PAR_PAGE)==page
+
 func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
@@ -783,10 +802,10 @@ func _plan_passage() -> void:
 	if souterrain=="Urbus":
 		for nom:String in PARCOURS_002:
 			var idx:=secteurs_002.size()
-			var r:=Rect2(644+(idx%3)*134,134+floori(idx/3.)*32,130,29)
+			var r:=Rect2(644+(idx%4)*100,134+floori(idx/4.)*32,96,29)
 			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
 			bouton.add_theme_font_size_override("font_size",13)
-			bouton.size=r.size
+			_ligne_002(bouton,r.size)
 			secteurs_002.append(bouton)
 	else:
 		_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
@@ -818,18 +837,27 @@ func _plan_passage() -> void:
 		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
 	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
+	pages_002.clear()
+	if groupes:
+		for i in ceili(float(acces.size())/ACCES_PAR_PAGE):
+			var cadre_page:=Rect2(1039.-(ceili(float(acces.size())/ACCES_PAR_PAGE)-i)*35.,483.,32.,24.)
+			var onglet_acces:=_bouton(panneau,str(i+1),cadre_page,_acces_002.bind(i),false,true)
+			onglet_acces.tooltip_text="Destinations %d à %d"%[i*ACCES_PAR_PAGE+1,mini(acces.size(),(i+1)*ACCES_PAR_PAGE)]
+			_ligne_002(onglet_acces,cadre_page.size)
+			pages_002.append(onglet_acces)
 	for j in acces.size():
 		var id:=int(acces[j])
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
-		if groupes: cadre=Rect2(644+(j%2)*202,512+floori(j*.5)*22,193,21)
+		if groupes: cadre=Rect2(644+(j%2)*202,513+floori((j%ACCES_PAR_PAGE)*.5)*25,193,23)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
 		if double_colonne:
 			b.add_theme_font_size_override("font_size",14 if groupes else 15)
 			if groupes: _ligne_002(b,cadre.size)
 		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
+	if groupes: _acces_002(0)
 	var depart:=0
 	if dedans:
 		var proche:=INF
@@ -849,6 +877,6 @@ func _plan_passage() -> void:
 	else:
 		_voir_etape(depart,d.stations[depart])
 		if dedans and souterrain=="Urbus" and carte.ici.length()>166.:
-			_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109.)
+			_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109. or (depart>=44 and depart<=47))
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
 	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

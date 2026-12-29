@@ -213,8 +213,26 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
-        verifier(any(p[:2] == [x, z] for p in jeu["pistes"][nom]), f"Départ hors piste · {nom}")
-        if nom == "falun":
+        chemin = jeu["montee"] if nom == "mesa" else jeu["pistes"][nom]
+        verifier(any(p[:2] == [x, z] for p in chemin), f"Départ hors chemin · {nom}")
+        if nom == "mesa":
+            proches([x0 + x, z0 + z], reperes["point-vue"], "mesa d’observation")
+            proches(chemin[-1][:2], [x, z], "bout du sentier de la mesa")
+            proches(chemin[0][:2], jeu["pistes"]["bassin"][499][:2], "pied de la mesa")
+            # Les lacets de cet accès hors piste n’ajoutent rien aux mètres V1.
+            for a, b in pairwise(chemin):
+                u, v = ((x0 + p[0], z0 + p[1]) for p in (a, b))
+                verifier(
+                    fraction(u, v, [enveloppe]) >= 1 - EPS,
+                    "Accès à la mesa hors contour",
+                )
+            aim = [x0 + x + dx, z0 + z + dz]
+            verifier(
+                abs(aim[0] - reperes["cuvette"][0]) < 0.001
+                and reperes["cuvette"][1] <= aim[1] <= reperes["gorge"][1],
+                "Visée de la cuvette",
+            )
+        elif nom == "falun":
             proches([x0 + x, z0 + z], reperes["pature-ne"], "bifurcation des fossiles")
             proches([x0 + x + dx, z0 + z + dz], reperes["borne"], "visée de la rose")
             a, _, b = jeu["rose"]

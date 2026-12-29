@@ -60,7 +60,7 @@ def verifier_geometrie(art=ART):
 
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     profil = {
         "schema": "scene-3d/1",
@@ -145,20 +145,23 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 42
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 48
             or len(vallee["marome"]["acces"]) != 22
             or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
             or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
             or pistes["dorsale"][0][:2] != vallee["annexes"][1][-1]
             or pistes["dorsale"][-1] != [1095, 950, 2.46]
             or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "ouest-haut"}
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "ouest-haut"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]
             or pistes["creux"][-1] != pistes["liaison"][0]
             or pistes["couloir"][0] != pistes["pont"][0]
             or pistes["ouest-haut"][0] != pistes["liaison"][0]
             or pistes["liaison"][-1] != pistes["relais"][-1]
+            or pistes["bassin"][-1] != pistes["defile"][0]
+            or vallee["montee"][0][:2] != pistes["bassin"][499][:2]
+            or vallee["montee"][-1][:2] != [66,4179]
             or pistes["bassin"][0] != pistes["relais"][-1]
             or math.dist(pistes["couloir"][-1], pistes["liaison"][219]) > .46
             or vallee["faille"]["lit"][32] != [-830, 1130, -4]
@@ -168,7 +171,7 @@ def verifier_abords(art, vallee):
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]
@@ -180,7 +183,8 @@ def verifier_abords(art, vallee):
         if len(depart) != 5 or not all(math.isfinite(v) for v in depart):
             raise ValueError("Départ incomplet à Urbus — " + cle)
         position = [depart[0], depart[2]]
-        if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in pistes[cle])
+        ligne = vallee["montee"] if cle == "mesa" else pistes[cle]
+        if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in ligne)
                 or math.hypot(*depart[3:5]) == 0):
             raise ValueError("Départ ou orientation à vérifier à Urbus — " + cle)
     fond = art / "urbus/vallee_plan.png"

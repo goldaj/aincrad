@@ -163,7 +163,7 @@ void fragment() {
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
-		if (rue.y>1960. && rue.x<36. && rue.x> -96.) fin=max(fin,rue.y-bouts.y);
+		if (rue.y>4460. && rue.x<302. && rue.x> 194.) fin=max(fin,rue.y-bouts.y);
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -274,6 +274,27 @@ void fragment() {
 			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
 		}
 		teinte=mix(prairie,poudre,chemin);
+		// La prairie continue dans l’ovale, plus verte en contrebas.
+		if(rue.y>4050. && rue.y<4380.) {
+			float cuvette=length((rue-vec2(160.,4220.))/vec2(25.,100.));
+			float fond=1.-smoothstep(.85,1.3,cuvette+(lande-.5)*.24);
+			float ourlet=1.-smoothstep(.02,.31,abs(cuvette-.96+.22*(ep-.5)));
+			teinte*=mix(vec3(1.),vec3(.51,1.12,.84),fond*(1.-chemin*.92));
+			teinte*=1.+.34*ourlet*(.61+foin)*(1.-chemin);
+			float flanc=smoothstep(1.05,1.62,cuvette)*(1.-smoothstep(2.2,3.8,cuvette));
+			flanc*=smoothstep(3.64,6.,monde.y);
+			teinte*=mix(vec3(1.),vec3(.73,.65,.56),flanc*(.64+.65*lande));
+		}
+		if(rue.y>3970. && rue.y<4190. && rue.x>54. && rue.x<147.) {
+			float pente_mesa=smoothstep(3982.,4041.,rue.y)*(1.-smoothstep(4160.,4180.,rue.y));
+			teinte=mix(teinte,prairie,pente_mesa*chemin*(.43+.263*grain));
+		}
+		if(rue.y>4280. && rue.x<480.) {
+			float coude=smoothstep(4280.,4354.,rue.y)*(1.-smoothstep(4.,9.,monde.y))*(1.-chemin);
+			float talus=smoothstep(3.,10.,ecart+1.45*grain+ep);
+			vec3 gravats=mix(vec3(.242,.146,.081),vec3(.539,.312,.189),.45*grain+.62*lande);
+			teinte=mix(teinte,gravats*(.342+.684*lit+.33*grain),coude*talus*(.53+.47*ep));
+		}
 		// Depuis le haut, suivre les cailloux jusqu’au premier décrochement du lit.
 		if(coupe.y>535. && coupe.y<653. && abs(coupe.x)<55.) {
 			float entree=coupe.x+29.8578644*smoothstep(576.,636.3961,coupe.y);
@@ -333,6 +354,7 @@ void fragment() {
 		}
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
 		float versant=max(smoothstep(1049.,1321.,-rue.x),smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y)));
+		versant=max(versant,smoothstep(3730.,3940.,rue.y));
 		if(abs(n.y)<.8){
 			float k=smoothstep(.34,.81,abs(n.y));
 			teinte=mix(vec3(.372,.193,.085)*(.44+.79*ep+.26*grain),teinte,k);

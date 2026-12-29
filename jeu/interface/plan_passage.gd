@@ -269,6 +269,9 @@ func _draw() -> void:
 		for cle:String in pistes:
 			_ligne(pistes[cle],3.7,Color("524729"))
 			_ligne(pistes[cle],2.,OR)
+	if plan.has("montee") and pas<2.8:
+		_ligne(plan.montee,3.8,Color("28443b"))
+		_ligne(plan.montee,1.9,Color("91e2c5"))
 	if plan.has("abords") and pas<1.6:
 		for b:Array in plan.abords.barrieres:
 			var q:=localiser(point(b))
@@ -307,6 +310,10 @@ func _draw() -> void:
 				if i==37: cible=q+Vector2(-14.,-31.)
 				if i==38: cible=q+Vector2(21.,-27.)
 				if i==41: cible=q+Vector2(5.,-31.)
+				if i==44: cible=q+Vector2(7.,-34.)
+				if i==45: cible=q+Vector2(-36.,-11.)
+				if i==46: cible=q+Vector2(39.,7.)
+				if i==47: cible=q+Vector2(-15.,34.)
 			if pas<1.6 and i==32: cible=q+Vector2(-27.,7.)
 			if pas<1.6 and i==31: cible=q+Vector2(19.,-23.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:

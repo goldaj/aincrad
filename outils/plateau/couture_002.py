@@ -200,7 +200,10 @@ def verifier(dossier, sud=False):
     comparer(est, ouest)
     if sud:
         bas = Rive(2, Z, 1, OUEST, EST)
-        relever(dossier / "sud.glb", "Relief_Sud", bas, cote)
+        ancienne, nouvelle = (Rive(2, BAS, sens, OUEST, EST) for sens in (-1, 1))
+        relever(dossier / "sud.glb", "Relief_Sud", bas, cote, ancienne)
+        relever(dossier / "bassin.glb", "Relief_Bassin", nouvelle)
+        comparer(ancienne, nouvelle)
         comparer(nord[0], bas)
         levant = Rive(0, EST, 1, NORD, BAS)
         relever(dossier / "levant.glb", "Relief_Levant", levant)

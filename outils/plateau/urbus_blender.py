@@ -41,7 +41,7 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, PIED, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
@@ -138,7 +138,7 @@ class Urbus:
             ("Ouest", EST[EST <= COUTURE]),
         ):
             self._nappe(nom, colonnes, 0, int(SUD.searchsorted(LISIERE)))
-        self._nappe("Sud", EST[EST <= LEVANT], int(SUD.searchsorted(LISIERE)), len(SUD) - 1)
+        self._nappe("Sud", EST[EST <= LEVANT], int(SUD.searchsorted(LISIERE)), int(SUD.searchsorted(PIED)))
         self._limites()
 
     def _nappe(self, nom, colonnes, nord, sud):
@@ -1017,7 +1017,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_bassin", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_defile", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1055,7 +1055,7 @@ class Urbus:
         # tableaux Python des lots déjà exportés avant la bande suivante.
         self.lots.clear()
         mat = preparer()
-        self._nappe("Levant", EST[EST >= LEVANT], 0, len(SUD) - 1)
+        self._nappe("Levant", EST[EST >= LEVANT], 0, int(SUD.searchsorted(PIED)))
         self.appuis = self.lot("AppuisMarome", "Contacts")
         marome.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
@@ -1065,6 +1065,18 @@ class Urbus:
             "marome": [finir(o) for k, o in self.lots.items() if o.faces and not k.startswith("Relief_")],
         }
         livrer("Marome", "urbus", lots, (1121, 1829, 8), 111., ("Contacts",))
+        self.lots.clear()
+        mat = preparer()
+        self._nappe("Bassin", EST[EST <= LEVANT], int(SUD.searchsorted(PIED)), len(SUD) - 1)
+        import cuvette_blender
+        cuvette_blender.installer(self)
+        absents = set(self.plan["motifs"]) - set(self.modeles)
+        assert not absents, absents
+        lots = {
+            "bassin": [finir(o) for k, o in self.lots.items() if o.faces and k.startswith("Relief_")],
+            "cuvette": [finir(o) for k, o in self.lots.items() if o.faces and not k.startswith("Relief_")],
+        }
+        livrer("Bassin", "urbus", lots, (-840, -270, 15), 185., ("Contacts",))
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"
