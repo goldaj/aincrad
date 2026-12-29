@@ -4,11 +4,13 @@ Les silhouettes se lisent à quelques centimètres. Les profils reviennent
 sous la lèvre, y compris pour les tasses et les bols déjà remplis.
 """
 
-from math import sin, cos, pi, tau, sqrt
+from math import sin, cos, pi
 from random import Random
 
-from maillage import BOIS, FER, LAITON, ÉMAIL, TERRE, ÉTOFFE, PATE, TOILE, FRUIT
+from maillage import BOIS, FER, LAITON, ÉMAIL, TERRE, ÉTOFFE, PATE, TOILE, FRUIT, melange, rgb
 from profils import tour, cercle
+from garnitures import miche, filet as tranche, verdure, potage
+from service_repas import RAYON, service, place_cuillere
 
 PORCELAINE = "fffcf0"
 FILET = "958a75"
@@ -119,14 +121,14 @@ def verseuse(m):
         (-0.084, 0.124, 0.056),
         (-0.101, 0.157, 0.066),
         (-0.113, 0.196, 0.079),
-        (-0.126, 0.223, 0.098),
-        (-0.137, 0.234, 0.112),
-        (-0.147, 0.238, 0.124),
+        (-0.126, 0.229, 0.098),
+        (-0.137, 0.249, 0.112),
+        (-0.147, 0.257, 0.124),
     ]
     m.courbe(
         bec, [0.03, 0.024, 0.016, 0.013, 0.012, 0.014, 0.017], PORCELAINE, ÉMAIL, n=12, cap=False, lisser=True
     )
-    m.fut((-0.144, 0.237, 0.119), (-0.148, 0.238, 0.125), 0.012, 0.013, "574334", TERRE, 10)
+    m.fut((-0.144, 0.253, 0.119), (-0.148, 0.258, 0.125), 0.012, 0.013, "574334", TERRE, 10)
 
 
 def bougeoir(m):
@@ -148,6 +150,8 @@ def bougeoir(m):
             (0.38, 0.011),
             (0.392, 0.027),
             (0.424, 0.034),
+            (0.432, 0.017),
+            (0.452, 0.013),
         ],
         patine,
         LAITON,
@@ -173,12 +177,39 @@ def bougeoir(m):
                 lisser=True,
             )
         m.moulure(0.111 * s, a, 0, 0.031, 0.061, patine, LAITON, 9)
-        m.couronne(0.111 * s, a + 0.11, 0, 0.018, 0.182, "f4ebcd", PATE, 12)
+        tour(
+            m,
+            (0.111 * s, a, 0),
+            [
+                (0.021, 0.017),
+                (0.054, 0.019),
+                (0.148, 0.017),
+                (0.188, 0.019),
+                (0.201, 0.016),
+                (0.193, 0.011),
+                (0.19, 0.006),
+            ],
+            "dfd9c5",
+            PATE,
+            12,
+            boucher=True,
+        )
+        for j in range(3):
+            ang = 2.4 * j + s
+            m.boule(
+                (0.111 * s + 0.017 * sin(ang), a + 0.177 - 0.011 * j, 0.017 * cos(ang)),
+                (0.004, 0.012 + 0.004 * j, 0.0035),
+                "f3eddc",
+                PATE,
+                7,
+                5,
+            )
+        cercle(m, (0.111 * s, a + 0.016, 0), 0.032, 0.00356, "ae8d54", LAITON, 14, frontal=False, pans=5)
         m.fut((0.111 * s, a + 0.201, 0.0), (0.111 * s + 0.004, a + 0.216, 0.003), 0.003, 0.002, "413220", FER, 5)
 
 
 def the(m):
-    with m.repere(-10.172, 0.787, 4.679, -0.592):
+    with m.repere(-10.172, 0.787, 4.679, -0.779):
         verseuse(m)
     with m.repere(y=0.787):
         for x, z, a, k in [
@@ -193,7 +224,7 @@ def the(m):
 
 def gobelet(m, x, z):
     profil = [
-        (0.002, 0.032),
+        (0.0001, 0.032),
         (0.007, 0.036),
         (0.111, 0.046),
         (0.114, 0.047),
@@ -204,6 +235,7 @@ def gobelet(m, x, z):
     with m.repere(x, 0, z):
         tour(m, (0, 0, 0), [(h * 1.186, r * 1.191) for h, r in profil], "528ece", TOILE, 22, boucher=True)
         m.couronne(0, 0.0996, 0, 0.0481, 0.002, "81c6fa", TOILE, 20)
+        cercle(m, (0, 0.103, 0), 0.0482, 0.0014, "91c8e8", TOILE, 20, frontal=False, pans=4)
         cercle(m, (0, 0.134, 0), 0.0526, 0.0022, FILET, FER, 22, frontal=False, pans=4)
 
 
@@ -216,7 +248,7 @@ def bol(m, x, z, g, salade, grand=False):
             [
                 (a * h, a * r)
                 for h, r in [
-                    (0.001, 0.043),
+                    (0.0001, 0.043),
                     (0.006, 0.053),
                     (0.018, 0.064),
                     (0.056, 0.097),
@@ -232,66 +264,25 @@ def bol(m, x, z, g, salade, grand=False):
             boucher=True,
         )
         if salade:
-            m.couronne(0, 0.049, 0, 0.085, 0.007, "7fa239", FRUIT, 13)
-            n = g.randint(12, 21)
-            az = g.uniform(0, tau)
-            for i in range(n):
-                a = az + tau * 2.618 * i
-                r = 0.064 * sqrt((i + 0.6) / n)
-                t = g.choice(
-                    ("91bd41", "aeda47", "669746", "92b634", "90bc4e", "cae476", "a3442f", "b13934", "e09f49")
-                )
-                m.boule(
-                    (r * cos(a), 0.059 + 0.017 * g.random(), r * sin(a)),
-                    (g.uniform(0.016, 0.022), g.uniform(0.012, 0.019), 0.017),
-                    t,
-                    FRUIT,
-                    7,
-                    4,
-                )
+            m.boule((0, 0.042, 0), (0.079, 0.016, 0.076), "46682d", FRUIT, 13, 6)
+            verdure(m, g)
         else:
             m.couronne(0, 0.055 * a, 0, 0.09 * a, 0.003, g.choice(("f0cf9a", "ebc396", "f6d794")), FRUIT, 21)
-            for i in range(g.randint(3, 8)):
-                m.bloc(
-                    (g.uniform(-0.041, 0.039), 0.057 * a, g.uniform(-0.034, 0.041)),
-                    (0.016, 0.006, 0.014),
-                    g.choice(("bc5d38", "e77b53", "bc9849")),
-                    FRUIT,
-                )
+            potage(m, g, a)
 
 
 def pain(m, x, z, a, g, double=False):
-    with m.repere(x, 0.022 if double else 0.005, z, a):
-        m.boule(
-            (0, 0.042, 0),
-            (0.079 if double else 0.098, 0.057, 0.054 if double else 0.073),
-            g.choice(("e7bd77", "dcb67c", "e5c494")),
-            PATE,
-            15,
-            8,
-        )
-        for k in (-1, 0, 1):
-            m.courbe(
-                [
-                    (k * 0.036 - 0.014, 0.084, -0.037),
-                    (k * 0.036, 0.099 - 0.004 * abs(k), -0.005),
-                    (k * 0.036 + 0.014, 0.087, 0.033),
-                ],
-                0.0047,
-                "ad835e",
-                PATE,
-                n=5,
-                cap=False,
-            )
+    with m.repere(x, 0.021 if double else 0.0, z, a):
+        miche(m, g, double)
 
 
-def entree(m, x, z, k, g):
+def entree(m, duo, cuillere, g):
     """Assiette brune. Le motif bleu revient sur les gobelets."""
-    with m.repere(x, 0, z, g.uniform(-0.121, 0.113)):
+    with m.repere(a=g.uniform(-0.017, 0.017)):
         tour(
             m,
             (0, 0, 0),
-            [(0.002, 0.084), (0.009, 0.113), (0.028, 0.167), (0.033, 0.17), (0.038, 0.166), (0.018, 0.105)],
+            [(0.0001, 0.084), (0.009, 0.113), (0.028, 0.167), (0.033, 0.17), (0.038, 0.166), (0.018, 0.105)],
             DESSOUS,
             TERRE,
             25,
@@ -299,126 +290,112 @@ def entree(m, x, z, k, g):
         )
         m.couronne(0, 0.019, 0, 0.139, 0.003, "794b44", TERRE, 24)
         # Tranche, quartier violet, un bouquet de feuilles.
-        if k % 4 == 0:
-            pain(m, -0.046, -0.042, -0.623, g, True)
-            pain(m, 0.045, 0.044, -0.812, g, True)
+        if duo:
+            pain(m, -0.041, -0.044, -0.826 + g.uniform(-0.091, 0.084), g, True)
+            pain(m, 0.042, 0.047, -0.748 + g.uniform(-0.116, 0.124), g, True)
         else:
-            m.boule(
-                (0.01, 0.036, -0.032),
-                (0.089, 0.021, 0.049),
-                g.choice(("95423f", "b0684d", "b76456")),
-                FRUIT,
-                15,
-                6,
-            )
-            m.boule(
-                (0.012, 0.051, -0.031),
-                (0.077, 0.01, 0.037),
-                g.choice(("d27272", "e58e7a", "c57062")),
-                FRUIT,
-                15,
-                5,
-            )
-            m.courbe(
-                [(-0.082, 0.041, 0.015), (-0.061, 0.042, 0.063), (-0.028, 0.042, 0.074), (0.027, 0.047, 0.068)],
-                [0.008, 0.022, 0.021, 0.009],
-                g.choice(("5c4d83", "795692", "453774")),
-                FRUIT,
-                n=7,
-            )
-            for i in (-1, 0, 1):
-                m.boule(
-                    (-0.045 + i * 0.013, 0.061, 0.071 - i * 0.006), (0.008, 0.003, 0.004), "e0b7cd", FRUIT, 6, 3
-                )
-            for i in range(3):
-                a = i * tau / 3 + g.uniform(-0.42, 0.42)
-                m.boule(
-                    (0.011 + 0.017 * cos(a), 0.065 + 0.002 * i, -0.028 + 0.017 * sin(a)),
-                    (0.027, 0.007, 0.018),
-                    ["569236", "39744c", "578837"][i],
-                    FRUIT,
-                    6,
-                    3,
-                )
-        m.fut((0.196, 0.011, -0.076), (0.194, 0.016, 0.088), 0.005, 0.006, "c0b392", FER, 5)
-        m.boule((0.196, 0.011, -0.091), (0.019, 0.007, 0.029), "a39c90", FER, 7, 3)
+            tranche(m, g)
+        cercle(m, (0, 0.03774, 0), 0.1656, 0.00188, "a57356", TERRE, 28, frontal=False, pans=4)
+        cercle(m, (0, 0.0218, 0), 0.113, 0.00132, "512b26", TERRE, 28, frontal=False, pans=4)
+        if cuillere is not None:
+            m.fut((cuillere, 0.011, -0.076), (cuillere - 0.004, 0.013, 0.087), 0.0042, 0.0053, "c0b392", FER, 6)
+            m.boule((cuillere, 0.009, -0.092), (0.019, 0.007, 0.029), "a39c90", FER, 10, 5)
+            m.boule((cuillere, 0.015, -0.09), (0.014, 0.002, 0.023), "7f7877", FER, 8, 4)
+            m.boule((cuillere - 0.004, 0.013, 0.085), (0.008, 0.003, 0.012), "c8b07c", FER, 6, 3)
 
 
-def chemin(m, x, w, prof):
-    """Petits plis de l'étoffe qui reviennent sur les coins de la table."""
+def chemin(m, x, w, prof, places):
+    """Les plis et les occlusions suivent le service de la table, y compris au retour."""
     g = Random(round(1357 * x))
-    larg = w * 0.438
+    larg = w * 0.467
     marge = prof * 0.5 - 0.041
     teinte = g.choice(("f0de92", "f9e89e", "eae6a1", "fff1b7"))
-    for s in (-1, 1):
-        a, b = -larg, larg
+    couleur = rgb(teinte)
+    if not m.pres:
         m.face(
-            [(x + a, 0.0045, 0.0), (x + b, 0.0045, 0.0), (x + b, 0.0045, s * marge), (x + a, 0.0045, s * marge)][
-                ::-s
+            [
+                (x - larg, 0.0045, marge),
+                (x + larg, 0.0045, marge),
+                (x + larg, 0.0045, -marge),
+                (x - larg, 0.0045, -marge),
             ],
             teinte,
             ÉTOFFE,
         )
-        for h in (-1, 1):
-            u = x + h * larg
-            m.face([(u, 0.0045, 0), (u + h * 0.027, 0.001, s * 0.316), (u, 0.0045, s * marge)], teinte, ÉTOFFE)
-        for j in range(3):
-            u = x + g.uniform(-0.91, 0.73) * larg
-            m.face(
-                [
-                    (u, 0.005, s * (marge - 0.004)),
-                    (u + 0.037, 0.006, s * (marge - 0.021)),
-                    (u + 0.059, 0.005, s * (marge - g.uniform(0.037, 0.139))),
-                ],
-                "dac680",
-                ÉTOFFE,
-            )
-        if not m.pres:
+        return
+    ombres = []
+    for typ, px, pz, _, _ in places:
+        r = RAYON[typ]
+        if abs(px - x) > larg + 1.6 * r:
             continue
-        m.bloc((x, 0.005, s * (marge - 0.014)), (larg * 1.94, 0.002, 0.003), "d6b869", ÉTOFFE)
+        rayon = r * (0.928 if typ != "coupe" else 1.004)
+        ombres.append((px - 0.019 * r, pz + 0.081 * r, rayon))
+
+    def ombre(u, v):
+        f = 1.0
+        for a, b, r in ombres:
+            q = ((a - u) / r) ** 2 + (0.919 * (b - v) / r) ** 2
+            if q < 2.78:
+                k = max(0.0, min(1.0, (q - 0.412) / 1.562))
+                f = min(f, 0.091 + 0.909 * k * k * (3.0 - 2 * k))
+        return f
+
+    # Une douzaine de points sur le diamètre d'un couvert. Les déformations
+    # restent sous le bord des pieds. Aucun disque d'ombre ajouté au plateau.
+    nx = round(2 * larg / 0.031)
+    nz = round(2 * marge / 0.031)
+    plis = g.uniform(1.0, 6.0)
+    grille = []
+    for i in range(nx + 1):
+        col = []
+        for j in range(nz + 1):
+            u, v = 2 * i / nx - 1, 2 * j / nz - 1
+            avance = sin(plis + v * 7.0 + u * 2.0)
+            bord = (1.0 - abs(u)) ** 2
+            multiple = sin(u * 2.7 + v * 3.1 + plis)
+            a = x + larg * u + avance * 0.005
+            b = marge * v + 0.009 * multiple
+            h = 0.00438 + 0.00031 * multiple + 0.00026 * avance
+            pli = sin(9 * u + 3 * v + plis) * sin(11 * v + u * 6.0 + plis)
+            h += max(0.0, abs(v) - 0.847) * 0.022 * pli * pli
+            ombrage = (0.979 + 0.049 * multiple + 0.029 * pli + 0.035 * bord) * ombre(a, b)
+            if i in (0, nx) or j in (0, nz):
+                ombrage *= 0.877
+            col.append(((a, h, b), melange(couleur, ombrage)))
+        grille.append(col)
+    for a, b in zip(grille, grille[1:]):
+        for j in range(nz):
+            face = [a[j], a[j + 1], b[j + 1], b[j]]
+            m.face([p for p, t in face], teinte, ÉTOFFE, tons=[t for p, t in face])
+    for s, j in ((-1, 0), (1, nz)):
+        m.courbe([col[j][0] for col in grille], 0.0012, "dabe73", ÉTOFFE, n=4, cap=False)
 
 
 def tabler(m, largeur, prof, k):
     n = round(largeur / 0.8)
     d = largeur / n
+    places = list(service(k))
     for j in range(n):
-        x = (j + 0.5 - n * 0.5) * d
-        chemin(m, x, d, prof)
-        if not m.pres:
-            continue
-        for s in (-1, 1):
-            g = Random(k * 1714 + j * 19 + s)
-            with m.repere(x, 0.005, s * (prof - 1.103) * 0.441, 0.0 if s == 1 else pi):
-                entree(
-                    m,
-                    g.uniform(-0.014, 0.006),
-                    g.uniform(0.267, 0.312),
-                    (j + 2 * s + (1 if s == 1 else 0)) if k == 0 else (j + 1 if s < 0 else j + 3),
-                    g,
-                )
-                gobelet(m, 0.218 + g.uniform(0.041, 0.064), g.uniform(0.093, 0.154))
-                bol(m, -0.294, 0.172 + g.random() * 0.084, g, (j * 5 + k + s) % 4 != 1)
-                if (j * 7 + k + s) % 4 == 0:
-                    pain(m, 0.312, 0.412, g.uniform(-pi, pi), g)
+        chemin(m, (j + 0.5 - n * 0.5) * d, d, prof, places)
     if not m.pres:
         return
-    # Une soupière et une corbeille dans l'axe du service des grandes tables.
-    if prof > 1.5:
-        g = Random(4648)
-        with m.repere(y=0.005):
-            bol(m, 1.874, -0.012, g, False, True)
-            bol(m, -1.49, 0.008, g, False, True)
-            for x in (-0.98, 0.173, 1.18):
-                with m.repere(x, 0.0, 0.029):
-                    corbeille(m, g)
-        for x in (-0.219, 0.756):
-            with m.repere(x, 0.005, -0.076):
+    for typ, x, z, a, i in places:
+        g = Random(311 * i + 1274 * k + 513)
+        with m.repere(x, 0.00414, z, a):
+            if typ in ("assiette", "duo"):
+                entree(m, typ == "duo", place_cuillere(k, places, i), g)
+            elif typ == "coupe":
+                gobelet(m, 0, 0)
+            elif typ in ("soupe", "salade", "soupiere"):
+                bol(m, 0, 0, g, typ == "salade", typ == "soupiere")
+            elif typ == "panier":
+                corbeille(m, g)
+            elif typ == "pain":
+                pain(m, 0.0, 0.0, g.uniform(-pi, pi), g)
+            elif typ == "clochette":
                 clochette(m)
-    elif k == 1:
-        with m.repere(d, 0.005, 0.0):
-            clochette(m)
-    else:
-        clochette(m)
+            else:
+                raise ValueError(typ)
 
 
 def corbeille(m, g):
@@ -434,17 +411,28 @@ def corbeille(m, g):
     )
     for i in range(4):
         a = i * pi / 2 + 0.427
-        with m.repere(y=0.014 + g.random() * 0.013):
-            pain(m, 0.091 * cos(a), 0.091 * sin(a), a + pi * 0.43, g, True)
-    with m.repere(y=0.096):
+        with m.repere(y=0.004 + g.random() * 0.007):
+            pain(m, 0.084 * cos(a), 0.084 * sin(a), a + pi * 0.43, g, True)
+    with m.repere(y=0.065):
         pain(m, 0.002, -0.004, 1.661, g, True)
 
 
 def clochette(m):
     # Une petite suspension de table à deux montants.
-    m.bloc((0, 0.019, 0.0), (0.14, 0.032, 0.118), "70563d", BOIS)
+    m.bloc((0, 0.006, 0), (0.153, 0.012, 0.124), "56412e", BOIS)
+    m.bloc((0, 0.019, 0.0), (0.14, 0.026, 0.118), "70563d", BOIS)
+    m.bloc((0, 0.029, 0), (0.146, 0.004, 0.119), "92734e", LAITON)
+    m.bloc((0, 0.035, 0), (0.138, 0.009, 0.114), "89634a", BOIS)
+    tour(
+        m,
+        (0, 0.213, 0),
+        [(0, 0.023), (0.004, 0.0235), (0.009, 0.015), (0.023, 0.011), (0.027, 0.005)],
+        "b8924c",
+        LAITON,
+        14,
+    )
     for s in (-1, 1):
         for d in (-1, 1):
-            m.fut((s * 0.062, 0.023, d * 0.049), (0, 0.224, d * 0.021), 0.004, 0.003, "6f5939", FER, 5)
-    m.fut((0, 0.223, -0.027), (0, 0.223, 0.027), 0.004, 0.005, FILET, FER, 6)
-    m.boule((0, 0.198, 0.0), (0.013, 0.029, 0.013), FILET, LAITON, 6, 4)
+            m.fut((s * 0.062, 0.023, d * 0.049), (0, 0.258, d * 0.021), 0.004, 0.003, "6f5939", FER, 5)
+    m.fut((0, 0.257, -0.027), (0, 0.257, 0.027), 0.004, 0.005, FILET, FER, 6)
+    m.boule((0, 0.232, 0.0), (0.007, 0.029, 0.007), FILET, LAITON, 6, 4)

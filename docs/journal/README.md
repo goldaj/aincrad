@@ -735,6 +735,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · nuit du 29 au 30 décembre 2026, heure locale.** Sur la branche du décor 001, nouvelle confrontation de [l’allée et du coude vers le vestibule](../plateau/bati.md#les-trois-roses-et-les-deux-tables) à la façade de l’épisode 12 et à la marche. Les guichets se font face et les arbres s’écartent des portails. Un feuillage gênait la vue malgré le passage du joueur. Deux outils de l’atelier relient désormais des points de l’image à la géométrie et contrôlent les débordements de triangles le long d’un chemin. Les instructions de rendu et les commandes donnent le contrôle à reprendre.
 
+**Assistant · 30 décembre 2026.** Reprise des [deux tables de l’église](../plateau/bati.md#les-services-revus-le-30-décembre-2026). La plongée du réfectoire est resserrée sur les bords des nappes et la paire de supports. L’angle de marche est conservé. Nouvelle fabrication du service, des pains, des garnitures et du bougeoir, avec contrôle du dégagement entre les couverts. Le salon, la plongée et la vue à pied ont été rapprochés des deux plans de l’épisode 12.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

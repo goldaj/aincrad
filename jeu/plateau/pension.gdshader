@@ -12,7 +12,7 @@ float encadrement(vec3 p){
 	float axe=p.x+p.z*.411;
 	float vitrage=pan(axe,5.325,7.976,.247)+pan(axe,9.256,11.86,.332)
 		+pan(axe,13.188,15.762,.291)+pan(axe,17.093,19.667,.35);
-	float entrant=pan(p.y+.753*p.z,1.,4.211,.327);
+	float entrant=pan(p.y+.753*p.z,.762,4.039,.327);
 	float meneau=.84+.16*smoothstep(.011,.142,abs(fract(axe/.876)-.5));
 	return vitrage*entrant*meneau;
 }
@@ -130,16 +130,32 @@ void fragment() {
 		ton*=1.-.116*coin*smoothstep(.15,.43,abs(n.z))*montant;
 		ton*=1.-.23*(1.-smoothstep(.21,.716,visage));
 		ton*=mix(vec3(1.),vec3(.929,1.017,1.19),coin);
+		float galbe=pan(p.z,2.218,2.38,.021)*pan(p.x,-11.342,-9.443,.062);
+		float etroite=smoothstep(.244,.746,poussiere(p.xy*vec2(4.091,.712)));
+		ton*=1.-galbe*.18*etroite;
+		ton*=1.-coin*.26*(1.-table)*(1.-smoothstep(.172,1.043,p.z));
 		float plateau=table*pan(p.y,.718,.797,.006);
 		float eclaire=pow(max(0.,dot(normalize(r+normalize(vec3(.173,.477,-.941))),n)),24.);
 		float bassin=exp(-pow(abs(p.x+10.756-.419*(p.z-4.141)),2.)*5.61);
-		float aura=bassin*smoothstep(3.158,5.317,p.z);
-		vec3 cafe=vec3(.018,.017,.009)+vec3(.242,.237,.129)*aura+.039*eclaire;
+		float aura=bassin*smoothstep(3.948,5.168,p.z);
+		vec2 trait=vec2(p.x-.514*p.z,p.z+.214*p.x);
+		float irise=poussiere(trait*vec2(2.273,.186)+.012*grain);
+		float anneaux=poussiere(trait*vec2(7.418,.261)+.095*irise);
+		float ride=smoothstep(.287,.71,.83*anneaux+.235*irise);
+		float vernis=pow(max(0.,dot(normalize(r+normalize(vec3(.157,.382,-.96))),n)),68.);
+		vec3 cafe=vec3(.019,.018,.012)+vec3(.204,.197,.114)*aura+.024*eclaire+.117*vernis*ride;
 		cafe*=fibres*(.714+.071*feux)*(.09+.91*smoothstep(.673,.947,n.y));
-		if(plateau>.0)cafe*=1.-.818*ombre_du_the(p.xz);
+		if(plateau>.0){
+			cafe*=.537+.481*irise+.323*ride;
+			cafe*=1.-.872*ombre_du_the(p.xz);
+			cafe+=vec3(.018,.014,.008)*smoothstep(.793,.986,n.y)*ride;
+			cafe*=1.-.214*smoothstep(.31,.573,anneaux)*(1.-smoothstep(.746,.891,irise));
+		}
 		ton=mix(ton,cafe,plateau);
 		ton*=1.-.107*coin*pan(p.z,1.615,2.523,.096);
 		ton*=1.-.204*coin*(1.-plateau);
+		ton+=vec3(.0041,.0054,.0026)*coin*pan(p.z,1.572,2.567,.12);
+		ton=mix(ton,ton*vec3(.919,.937,1.124)+vec3(.0112,.0099,.0091),salle);
 	}else if(touche==4.){
 		ton=c*(.427+.303*rayon)*(.773+.257*grain);
 		ton*=mix(vec3(1.),vec3(.131,.159,.178),coin);
@@ -150,11 +166,13 @@ void fragment() {
 		// Faïence claire, filet gris et reflet étroit de la croisée.
 		float f=dot(n,normalize(vec3(-.562,.477,.868)));
 		float eclat=pow(max(.0,dot(n,normalize(r+vec3(-.89,.544,.227)))),28.);
-		ton=c*(.176+.279*smoothstep(-.787,.137,f)+.311*smoothstep(.171,.284,f));
+		ton=c*(.123+.247*smoothstep(-.788,.126,f)+.476*smoothstep(.094,.227,f));
 		ton+=vec3(.249,.266,.281)*eclat;
-		ton*=.479+.521*smoothstep(.048,.258,visage);
+		ton*=.276+.724*smoothstep(.018,.281,visage);
 		ton*=.849+.152*feux;
-		ton*=mix(vec3(1.),vec3(.967,.962,.92),coin);
+		ton*=mix(vec3(1.),vec3(.997,.992,1.032),coin);
+		float ombre=pan(p.y,.807,.916,.039)*(1.-smoothstep(.021,.071,abs(p.x+10.107)))*pan(p.z,4.658,4.77,.028);
+		ton*=1.-.161*ombre;
 	}else if(touche==7.){
 		float petite=step(.49,p.z);
 		vec3 baie=vec3(1.092,1.327,.437)*(.779+.291*grain+.383*smoothstep(1.3,1.92,p.y));
@@ -162,40 +180,39 @@ void fragment() {
 		ton=mix(baie,flamme,petite);
 	}else if(touche==44.){
 		// Raie blanche verticale sur le verre bleu, liquide pâle vu de haut.
-		vec2 reflet=normalize(r.xz+normalize(vec2(-.477,.68)));
-		float voile=pow(max(0.,dot(n.xz,reflet)),31.);
+		vec2 reflet=normalize(r.xz+normalize(vec2(-.21,.87)));
+		float caustique=pow(max(0.,dot(n.xz,reflet)),84.);
+		float voile=caustique+pow(max(0.,dot(n.xz,normalize(r.xz+vec2(.13,.21)))),141.);
 		float arc=smoothstep(.181,.896,visage);
-		float hauteur_eau=smoothstep(.812,.903,p.y);
-		ton=vec3(.004,.033,.122)*(.226+.897*arc);
-		ton+=vec3(.027,.05,.139)*hauteur_eau;
-		ton+=vec3(1.158,1.282,1.439)*voile*arc;
+		float hauteur_eau=smoothstep(.805,.888,p.y);
+		ton=vec3(.019,.065,.158)*(.281+.903*arc);
+		ton+=vec3(.027,.07,.131)*hauteur_eau;
+		ton+=vec3(1.124,1.276,1.429)*voile*arc;
+		ton+=vec3(.066,.113,.163)*pan(p.y,.874,.88,.002);
 		ton+=vec3(.421,.551,.618)*smoothstep(.611,.934,n.y);
-		float levre=smoothstep(.858,.909,p.y);
-		ton=mix(ton,vec3(.289,.281,.224)*(.436+.404*visage),levre*.625);
-		ton+=vec3(.48,.517,.487)*voile*levre;
+		float levre=smoothstep(.875,.886,p.y);
+		ton=mix(ton,vec3(.312,.267,.143)*(.529+.618*visage),levre*.827);
+		ton+=vec3(.362,.413,.427)*voile*levre;
+		ton*=.364+.624*arc;
+		ton*=.372+.635*smoothstep(.779,.816,p.y);
 	}else if(touche==21.){
 		vec2 motif=p.xz+vec2(.131*p.y);
 		float trame=poussiere(motif*vec2(1.317,4.291));
-		float lumiere=.439+.273*feux+.14*ciel;
+		float lumiere=.559+.197*feux+.121*ciel;
 		ton=c*lumiere*mix(.824,1.112,trame);
 		ton+=vec3(.069,.063,.017)*smoothstep(.7,.944,COLOR.r);
 		ton*=1.-.842*coin;
-		ton*=vec3(1.038,1.122,.779);
+		ton*=vec3(1.091,1.166,1.034);
 		ton*=1.-.853*(1.-smoothstep(.424,.816,p.z))*salle;
-		// Ombres douces au pied des assiettes de chaque rangée.
-		if(p.z>.9 && p.y>.762 && p.y<.793 && salle>.0){
-			vec4 metier=p.x>15.982?vec4(18.425,4.231,.86775,.29):p.z>4.?vec4(12.806,5.566,.8684,.29):vec4(12.739,2.513,.81133,.54);
-			float rang=p.z>4. && p.x<15.982?.5:0.;
-			vec2 local=vec2((fract((p.x-metier.x)/metier.z+rang)-.5)*metier.z*sign(p.z-metier.y),abs(p.z-metier.y)-metier.w);
-			ton*=.296+.704*smoothstep(.097,.205,length(local));
-			ton*=.27+.73*smoothstep(.021,.097,length(local-vec2(.263,-.166)));
-			ton*=.28+.72*smoothstep(.042,.12,length(local-vec2(-.294,-.067)));
-		}
+		// Les contacts sont tissés dans le dégradé de chaque nappe par vaisselle.py.
+		float pli=poussiere(motif*vec2(1.164,.588));
+		ton*=.944+.162*pli;
+		ton*=mix(vec3(.701,.624,.489),vec3(1.),smoothstep(.016,.278,c.r));
 	}else if(ferrure>.5 || touche==42.){
-		float point=pow(max(.0,dot(n,normalize(r+vec3(-.462,.831,.431)))),12.);
+		float point=pow(max(.0,dot(n,normalize(r+vec3(-.462,.831,.431)))),16.);
 		ton=c*(.21+.171*incidence_interieure+point);
-		ton*=1.-.552*coin;
-		ton+=vec3(.123,.08,.019)*point;
+		ton*=1.-.617*coin;
+		ton+=vec3(.123,.08,.019)*point*(1.-.807*coin);
 	}else{
 		ton=c*(.557+.248*smoothstep(.189,.462,incidence_interieure)+.142*feux);
 		ton*=.626+.374*smoothstep(.103,.427,visage);
@@ -205,11 +222,30 @@ void fragment() {
 		if(touche==43. && salle>.0){
 			float cuisson=poussiere(p.xz*7.54);
 			float croute=smoothstep(.781,.869,p.y);
-			ton*=.71+.297*croute+.317*cuisson;
-			ton+=vec3(.107,.084,.071)*smoothstep(.679,.941,n.y);
+			float pepite=poussiere((p.xz+vec2(.873,-.234)*p.y)*29.733);
+			float farine=smoothstep(.318,.917,.691*cuisson+.362*pepite);
+			ton*=.439+.254*croute+.333*cuisson+.216*pepite;
+			ton*=vec3(1.,1.096,1.25);
+			ton+=vec3(.108,.105,.093)*smoothstep(.419,.94,n.y)*farine;
+			ton+=vec3(.037,.022,.018)*smoothstep(.173,.71,visage)*croute;
 		}
-		if(touche==43. && coin>.7)ton*=vec3(.653,.699,.641);
-		if(touche==10.)ton*=1.078+.198*smoothstep(.814,.887,p.y);
+		if(touche==43. && coin>.7)ton*=vec3(.638,.688,.793)*(.439+.511*visage);
+		if(touche==10.){
+			ton*=1.084+.126*smoothstep(.814,.887,p.y);
+			ton*=.854+.331*grain;
+			ton+=vec3(.14,.126,.112)*pow(max(0.,dot(n,normalize(r+vec3(-.386,.652,-.649)))),27.);
+			ton*=.568+.428*smoothstep(.176,.738,visage);
+			float persil=step(c.r*1.215,c.g)*step(c.b,c.g);
+			float herbe=smoothstep(.21,.781,dot(n,normalize(vec3(.471,.639,-.618))));
+			ton*=1.-.514*persil*(1.-herbe)*(.346+.642*grain);
+			ton+=vec3(.034,.063,.017)*persil*herbe;
+		}
+		if(touche==24. && salle>.0){
+			ton+=vec3(.047,.031,.023)*(.13+.9*visage)*(.741+.331*grain);
+			ton*=.18+.86*smoothstep(.779,.812,p.y);
+			ton+=vec3(.072,.041,.018)*smoothstep(.296,.793,incidence_interieure);
+			ton*=.624+.372*smoothstep(.022,.318,visage);
+		}
 		ton*=1.-.657*coin;
 	}
 	ton+=vec3(.007,.006,.003)*(.416+.581*base);

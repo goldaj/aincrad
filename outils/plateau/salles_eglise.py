@@ -110,7 +110,8 @@ def division(m, x):
 
 def fenil(m, x):
     """Les grandes vitres couleur de miel sont en retrait dans le mur blanc."""
-    with m.repere(x, 1.048, 0.053):
+    # Aligner l'allège avec le départ de la baie de rue, à 0,819 m.
+    with m.repere(x, 0.819 - SOL, 0.053):
         m.bloc((0, 1.641, 0.052), (2.776, 3.291, 0.18), NOIR, BOIS)
         if not m.lisible:
             return
@@ -146,7 +147,7 @@ def piece(m):
     mur(m, -6.271, -5.736, 0.039, PALI)
     mur(m, -5.355, VESTIBULE[0], 0.035, PALI)
     mur(m, VESTIBULE[1], 2.273, 0.024, PALI)
-    mur(m, 2.678, COTES[1], 0.026, TECK, hauteur=1.019)
+    mur(m, 2.678, COTES[1], 0.026, TECK, hauteur=0.678)
     m.bloc((-10.863, 2.275, 1.036), (9.246, 4.597, 1.51), TEA, BLOC)
     m.bloc((-14.239, 2.327, 5.291), (1.477, 4.792, 8.694), PALI, BLOC)
     with m.repere(-13.474, 0, 5.414, -pi * 0.5):
@@ -281,20 +282,31 @@ def armoire(m):
                     huis(m, 0.868, 0.85, "675848", True)
             m.bloc((s * 0.897, 1.41, 0.331), (0.083, 2.661, 0.133), "564131", BOIS)
             m.bloc((s * 0.041, 1.411, 0.333), (0.069, 2.597, 0.126), "65513a", BOIS)
-            m.bloc((s * 0.076, 1.585, 0.391), (0.056, 0.323, 0.012), NOIR, BOIS)
+            m.bloc((s * 0.038, 1.663, 0.391), (0.056, 0.323, 0.012), NOIR, BOIS)
             for k in (-1, 1):
-                m.disque(s * 0.076, 1.584 + 0.105 * k, 0.412, 0.028, "b29b6d", LAITON, 10, 0.041)
+                m.disque(s * 0.038, 1.663 + 0.091 * k, 0.412, 0.019, "9c8155", LAITON, 10, 0.041)
             m.courbe(
                 [
-                    (s * 0.076, 1.584 + 0.105 * cos(i * pi / 10), 0.422 + 0.033 * sin(i * pi / 10))
+                    (s * 0.038, 1.663 + 0.091 * cos(i * pi / 10), 0.422 + 0.033 * sin(i * pi / 10))
                     for i in range(11)
                 ],
-                0.011,
-                "b09b6d",
+                0.008,
+                "9d865f",
                 LAITON,
                 n=8,
                 lisser=True,
             )
+            if m.pres:
+                for j in range(1, 10):
+                    a = pi * j / 10
+                    m.boule(
+                        (s * 0.038, 1.663 + 0.091 * cos(a), 0.422 + 0.033 * sin(a)),
+                        (0.009, 0.009, 0.009),
+                        "ae9775" if j % 2 else "806647",
+                        LAITON,
+                        7,
+                        4,
+                    )
 
 
 def vaisselier(m, w, haut, *, salon=False):
