@@ -260,6 +260,85 @@ const Planches=(()=>{
       r(516,455,197,17,pierre,encre,1);cote(731,181,731,455,"≈ 15 m");
       tag(631,516,"Rebords à vérifier",or);
     });
+
+  ins(4,"dix","Deux ouvertures dans la pierre","Tour · niveaux 10 et 18",
+    "Le refuge central s’ouvre sur la gauche à mi-galerie. Au 18ᵉ, le relevé place une petite salle à 3 m au plus du passage connu et signale un pilier en saillie.",
+    "Le nord est en haut des deux plans. J’ai retenu 2 m entre les pièces du second détail. Le ressaut est agrandi à part. La salle de droite communique avec le 007.",
+    [["tour",301,354,"Galerie droite"],["tour",222,260,"Ouverture à gauche"],["tour",114,207,"Refuge central"],["tour",545,324,"Pilier saillant"],["tour",649,235,"Petite salle"],["tour",627,174,"Liaison avec le 007"]],()=>{
+      l(393,26,393,539,mur,1,"6 6");
+      txt(197,44,"10  ·  Le refuge",or,25,580,"middle",true);
+      txt(590,44,"18  ·  La salle cachée",or,25,580,"middle",true);
+      r(253,139,52,260,sol,encre,2.4);
+      tr("M253 139l60 -60h75M305 139l53 -52M253 399l61 85h60M305 399l47 65h27",encre,2);
+      r(38,184.5,169,169,sol,encre,2.4);r(203,245,54,48,sol,vide,0);
+      for(const y of [245,293])l(207,y,253,y,encre,2);
+      for(const y of [203,337])for(const x of [51,182])o(x,y,6,roc,or,1.3);
+      r(62,223,12,91,parquet,or,1,3);r(171,224,13,16,parquet,or,1);r(171,298,13,16,parquet,or,1);
+      o(117,268,22,acier,vert,1.6);o(117,268,15,pres,vert,1);
+      trace("M333 477L279 399V139L327 87",or,2.6);fleche(279,172,-90);
+      trace("M279 269H151",vert,3);fleche(149,269,180,vert);
+      cote(349,139,349,399,"≈ 20 m");nord(86,85);
+      tag(123,387,"Au centre du fût",vert,16);tag(197,526,"Sens de montée ↑",or);
+      r(458,74,56,315,sol,encre,2);
+      tr("M458 389v20h56v-20M458 74v-6h56v6",encre,2);
+      r(542,137,140,154,sol,encre,2.4);
+      r(511,193,35,42,sol,vide,0);l(514,193,542,193,encre,2);l(514,235,542,235,encre,2);
+      r(511.9,240,3,14,or,or,1);
+      trace("M486 389V80",or,2.8);fleche(486,80,-90);
+      trace("M486 214H584",mauve,2.6);fleche(584,214,0,mauve);
+      o(612,214,21,acier,mauve,2);o(612,214,15,fond,mauve,1);
+      tr("M612 202l9 12 -9 12 -9 -12Z",mauve,1.7);
+      l(514,247,585,366,or,1.2,"4 4");
+      tag(633,99,"Vers le 007",mauve);
+      r(580,335,168,181,ombre,mur,1,5);
+      tr("M676 348v42h-30v50h30v62h57V348Z",encre,1.2,pierre);
+      r(646,390,30,50,bois,or,2);
+      l(645,449,645,477,ciel,1);l(676,449,676,477,ciel,1);
+      cote(645,474,676,474,"≈ 15 cm");tag(656,369,"Détail",or,16);
+      l(514,124,514,167,ciel,1);l(542,124,542,167,ciel,1);cote(514,144,542,144,"2 m");
+      tag(480,452,"≤ 3 m",ciel);txt(483,491,"au relevé",pale,16);
+      txt(483,514,"des couloirs",pale,16);
+    });
+
+  ins(4,"granit","Au-dessus de la cascade","Tour · niveau 20",
+    "Un hall rond avec clôture précède la chambre aveugle en granit. L’eau passe par la porte et retombe vers le 19ᵉ. En face, une autre spirale rejoint le plateau 005.",
+    "Je retiens 50 m de profondeur et 38 m de large. Les piliers clairs, le dessin de la grille et le niveau de la nappe donnent une lecture possible du passage.",
+    [["tour",242,466,"Montée du 19ᵉ"],["tour",146,398,"Clôture"],["tour",214,318,"Deux battants"],["tour",161,142,"Piliers lumineux"],["tour",555,343,"Écoulement"],["tour",237,86,"Colimaçon vers le 005"]],()=>{
+      l(407,25,407,541,mur,1,"6 6");nord(349,54);
+      r(111,42,198,260,sol,encre,3);o(210,390,88,sol,encre,2.8);
+      r(192,295,36,14,acier,vide,0);l(192,302,228,302,ciel,3);
+      for(let j=0;j<5;j++)for(let x of [136,284]){
+        const v=77+j*47;o(x,v,9,eau,ciel,2);o(x,v,4,encre,ciel,1.2);
+      }
+      tr("M193 302l-12 -14M227 302l12 -14",or,4);
+      spirale(210,75,18);spirale(210,457,17);
+      trace("M210 437V96",or,2);fleche(210,112,-90);
+      tr("M166 424Q210 397 254 424",vert,3);
+      suite(9,j=>o(166+j*11,424-13.5*sin(PI*j/8),2.6,pres,vert,1.5));
+      for(let x of [196,223]){tr("M"+x+" 250q-5 40 0 64t0 59t0 55",ciel,2.1,vide,"8 6");fleche(x,430,90,ciel);}
+      cote(74,42,74,302,"≈ 50 m");
+      tag(210,515,"Hall et chambre · plan",or);
+      tag(605,62,"Deux escaliers · coupe",or);
+      r(441,131,330,21,pierre,encre,2);r(441,275,111,20,pierre,encre,2);r(631,275,140,20,pierre,encre,2);
+      r(441,275,18,168,pierre,encre,1.7);r(445,436,326,15,pierre,mur,1.6);
+      r(444,274,18,25,fond,vide,0);
+      for(let i=0;i<20;i++){
+        const a=i/20*TAU*1.35;
+        l(729+21*cos(a),274-i*6.4,729,274-i*6.4,or,3.8);
+      }
+      l(729,153,729,275,or,3);tr("M703 152h48",fond,23);
+      r(659,198,13,76,roc,ciel,2);o(665.5,199,8,ciel,encre,1.5);
+      r(641,238,58,35,lac,ciel,1);r(524,258,118,16,lac,ciel,1);
+      r(636,153,12,84,pierre,mur,1);
+      tr("M557 259Q582 270 575 310T591 396L617 415V262Z",ciel,1.2,lac);
+      for(let j=0;j<13;j++){
+        r(611-5*j,282+12*j,24,7,bois,or,1.3);
+      }
+      for(let x of [535,541,547])l(x,247,x,274,vert,1.4);
+      for(let i=0;i<3;i++){tr("M"+(561+9*i)+" 277q8 11 5 35t-6 44",ciel,2);fleche(560+9*i,356,90,ciel);}
+      txt(514,200,"Hall",vert,18,590);txt(510,410,"19",encre,18,620);txt(485,254,"20",encre,18,620);
+      tag(721,102,"005",or,16);tag(610,513,"L’eau descend vers le 19ᵉ",ciel,17);
+    });
   ins(5,"souterrain","De Karluin à Mananarena","Coupe dépliée",
     "Trois niveaux de catacombes explorés, une chapelle sous une demeure, puis un tunnel et un puits vertical. Le trajet est donné pour environ trois miles.",
     "La coupe rapproche le puits de l’entrée pour montrer les gradins. Les hauteurs des salles et la pente des galeries restent libres. Le trajet en plan mesure 4,71 km.",
@@ -283,6 +362,44 @@ const Planches=(()=>{
       for(const y of [215,352,442])tag(27,y+3,"N"+(y<300?1:y<400?2:3),or,15);
       tag(603,86,"Mananarena");tag(337,395,"Galerie étroite",ciel);
       tag(315,511,"≈ 3 mi selon le récit",or);tag(654,453,"Mine distincte");
+    });
+
+  ins(5,"cristal","Deux escaliers dans le cristal noir","Tour · coupe et sommet",
+    "Le fût mesure 300 pieds dans la traduction anglaise. La salle de 30 m sur 15 m s’illumine en cercles. Un colimaçon descend du plafond à environ 3 m de l’autre accès.",
+    "La coupe rapproche les deux façades. Le plan réunit deux instants de la traversée. Pour ce dessin, je mesure les 3 m entre les axes des deux escaliers.",
+    [["bas",128,445,"Grande porte"],["haut",245,382,"Porte du chemin de ronde"],["tour",435,291,"Cercles de lumière"],["tour",511,260,"Montée par le sol"],["tour",577,206,"Spirale vers le 006"],["tour",339,488,"Couloir de marbre noir"]],()=>{
+      const nuit="#0a1422",reflet="#c0ebff",bleuF="#436987";
+      l(290,28,290,538,mur,1,"6 6");
+      r(101,63,134,402,nuit,encre,2.5);
+      r(101,129,13,335,pierre,mur,1.3);r(222,129,13,335,pierre,mur,1.3);
+      tr("M101 465v-39h12v39M223 390v-23h12v23",or,2,bois);
+      r(235,390,40,74,pierre,mur,1.5);l(234,390,277,390,or,2.5);
+      tr("M78 466H276",encre,2);l(101,128,235,128,ciel,2);
+      for(let x of [146,168,190])l(x,168,x,353,mur,1.3,"3 10");
+      for(let h of [212,222,286,296])l(136,h,201,h,mur,1);
+      l(168,63,168,128,or,2);
+      suite(14,j=>l(168,68+j*4.4,168+12*cos(j*.72),68+j*4.4,or,2.6));
+      l(122,111,135,111,ciel,2);l(197,111,213,111,ciel,2);
+      cote(51,63,51,465,"300 pi · 91,44 m");cote(102,507,235,507,"≈ 30,48 m");
+      tag(174,35,"006",vert,16);l(235,63,487,63,ciel,1,"5 6");l(235,128,393,128,ciel,1,"5 6");
+      o(528,220,168,nuit,encre,3.3);
+      for(let i=0;i<20;i++)groupe(528,220,i*18,()=>{
+        tr("M0 -34V-65L14 -79V-111L-11 -137V-160",i%2?bleuF:acier,1.4);
+      });
+      for(let v of [60,85,110,115,126,150])o(528,220,v,vide,v===110||v===115?reflet:bleuF,1.3);
+      escal(500.6,202.1,21.3,35.8,9);spirale(544.8,220,14.56);
+      l(511.2,155,511.2,198,ciel,1,"3 4");l(544.8,155,544.8,202,ciel,1,"3 4");cote(511.2,166,544.8,166,"3 m");
+      cote(361,25,695,25,"Ø ≈ 30 m");
+      groupe(738,216,90,()=>tag(0,0,"Hauteur ≈ 15 m",ciel,17));
+      tag(526,357,"À environ 10 m",ciel,16);
+      r(317,423,452,105,nuit,mur,1.6);
+      for(let i=0;i<6;i++)for(let y of [431,501]){
+        const x=356+i*46;r(x,y,21,19,roc,mur,1.2);
+        tr("M"+(x+3)+" "+(y+5)+"h15m-15 4h15m-15 4h15",or,.85);
+      }
+      groupe(667,476,90,()=>escal(-32,-61,64,126,16));
+      trace("M360 476H711",vert,2.6);fleche(711,476,0,vert);
+      txt(542,553,"Depuis la galerie aux inscriptions",encre,16);
     });
   ins(6,"stachion","Le pavement de Stachion","Plan et détail de sol",
     "La place carrée de 50 m est revêtue de dalles de 20 cm. Des joints forts dessinent des groupes de neuf sur neuf. La grille du centre cède la place au portail.",
@@ -325,6 +442,38 @@ const Planches=(()=>{
       tag(657,130,"Galerie nord",or);l(578,135,518,110,or,1);
       tag(150,379,"Escalier ouest",or);l(236,376,289,391,or,1);
       tag(597,492,"Faille sèche",pale);nord();
+    });
+
+  ins(6,"pentagone","Une étoile au-dessus du désert","Tour · niveau 10",
+    "Le récit part d’une hypothèse de hauteur de 100 m. La grande salle gris-bleu est un pentagone régulier. Une étoile se détache au plafond. Les angles restent sombres.",
+    "Pour une diagonale choisie de 50 m, le calcul donne 30,90 m par côté. Le rayon du cercle passant par les sommets vaut 26,29 m. Le décor et les seuils sont proposés.",
+    [["tour",78,189,"Paroi pentagonale"],["tour",330,170,"Étoile du plafond"],["tour",269,329,"Dalles gris-bleu"],["tour",669,185,"Silhouette du fût"],["tour",652,378,"Seuil proposé"]],()=>{
+      const centre=246,base=284,rayon=220;
+      const pts=Array.from({length:5},(_,i)=>[centre+rayon*sin(TAU*i/5),base-rayon*cos(TAU*i/5)]);
+      const poly=(arr,f,c,w)=>tr("M"+arr.map(p=>p.map(dec).join(" ")).join("L")+"Z",c,w,f);
+      const coeur=[centre,base],reduit=(p,k)=>p.map((a,i)=>coeur[i]+(a-coeur[i])*k);
+      o(centre,base,rayon,vide,mur,1);poly(pts,ombre,ciel,3);
+      poly(pts.map(q=>reduit(q,.91)),sol,mur,1.3);
+      poly(pts.map(q=>reduit(q,.60)),acier,mur,1.2);
+      for(const q of pts)l(...reduit(q,.08),...q,"#7394a1",1.3);
+      const etoile=[0,2,4,1,3].map(i=>reduit(pts[i],.78));
+      poly(etoile,vide,ciel,2.1);poly(etoile.map(q=>reduit(q,.78)),vide,ciel,1.4);
+      o(centre,base,14,acier,vert,1.8);o(centre,base,7,vert,vert,1);
+      const y=pts[1][1];
+      l(pts[4][0],y,pts[4][0],42,mur,1,"5 5");l(pts[1][0],y,pts[1][0],42,mur,1,"5 5");
+      cote(pts[4][0],42,pts[1][0],42,"Diagonale ≈ 50 m");
+      cote(pts[3][0],506,pts[2][0],506,"Côté ≈ 30,90 m");
+      l(pts[3][0],pts[3][1],pts[3][0],506,mur,1);l(pts[2][0],pts[2][1],pts[2][0],506,mur,1);
+      tag(246,393,"Plafond",ciel);
+      l(488,22,488,539,mur,1,"4 6");
+      tr("M543 426V78L590 55H698L726 78V426L697 446H590Z",encre,2.4,acier);
+      tr("M543 426V78L590 92V446Z",mur,1.4,ombre);
+      tr("M698 446V92L726 78V426Z",mur,1.4,roc);
+      tr("M543 78L590 92H698L726 78M542 128L590 143H698L726 128",ciel,2.4);
+      suite(7,i=>r(602,164+i*32,83,22,sol,mur,.8));
+      r(623,401,42,45,bois,or,1.5);l(644,401,644,445,or,1);
+      cote(761,78,761,445,"≈ 100 m supposés");
+      tag(637,110,"10",vert,16);tag(647,500,"Élévation",or,17);txt(646,534,"Largeur ≈ ½ hauteur",pale,16,500);
     });
   ins(7,"casino","Le Grand Casino de Volupta","Trois parcours intérieurs",
     "Le hall octogonal distribue trois grandes portes. La cour de service et l’écurie sont au nord. Au niveau 3, salon et vestiaire précèdent les bains sans fenêtre.",
@@ -370,6 +519,41 @@ const Planches=(()=>{
       suite(6,i=>l(590+i*6,166,590+i*6,178,or,1.6));
       escal(617,359,65,84,11);trace("M493 285H649V354M649 285H794M649 285V199");
       tag(648,242,"Noyau");tag(644,501,"Emprise inconnue",pale);
+    });
+
+  ins(7,"froid","La porte froide de la tour de l’ouest","Plan du passage",
+    "Un couloir courbe s’étend sur une cinquantaine de mètres. Après un coude, une porte fondue dans la pierre mène au dispositif de liaison avec le niveau 18 du 004.",
+    "Le rayon du coude et les deux pièces sont dessinés pour la lecture. Le rang de ce niveau du 007 reste inconnu. La montée vers le 008 est ailleurs.",
+    [["tour",143,389,"Salle protégée"],["tour",248,108,"Galerie courbe"],["tour",428,314,"Coude"],["tour",552,258,"Porte dissimulée"],["tour",692,260,"Vers la tour du 004"]],()=>{
+      const bleu="#739eb2";
+      r(41,312,169,139,sol,encre,2.5);
+      for(const x of [65,186])for(const y of [333,430])r(x-7,y-7,14,14,pierre,mur,1.6);
+      r(158,353,17,51,parquet,or,1.8);
+      voie("M68 348V268A180 180 0 0 1 428 268V290H549",36,encre,acier);
+      r(572,198,177,177,sol,encre,2.4);
+      voie("M551 290h48",32,encre,acier);
+      for(let j=0;j<13;j++){
+        groupe(248,268,180+j*15,()=>r(196,-6,9,12,pierre,bleu,1));
+      }
+      trace("M117 368H68V268A180 180 0 0 1 428 268V290H538",or,2.5);
+      fleche(247,88);fleche(513,290);
+      tr("M89 269A159 159 0 0 1 407 269",ciel,1.4,vide,"5 6");
+      tag(248,174,"≈ 50 m le long de l’arc",ciel);
+      tag(244,235,"Air froid et sec",vert,16);nuages(154,260,173,-9,3);
+      r(540,272,18,36,pierre,mur,.8);
+      trace("M560 290H619",mauve,2.3);fleche(620,290,0,mauve);
+      o(664,289,34,acier,mauve,2.5);o(664,289,25,fond,mauve,1.3);
+      tr("M664 269l16 20 -16 20 -16 -20Z",mauve,2);
+      for(let x of [595,725])for(let y of [217,355])o(x,y,6,roc,bleu,1.4);
+      tag(130,496,"Salle d’abri",vert);tag(628,125,"Vers le niveau 18",mauve);
+      tag(629,157,"du 004",mauve,15);l(662,166,662,207,mauve,1.5,"5 5");
+      r(272,372,278,141,sol,encre,2);
+      r(372,402,90,111,sol,"#5a7178",1.3);
+      l(351,513,481,513,encre,2);l(547,316,467,368,mur,1.7,"4 4");
+      for(let i=0;i<5;i++)l(280+i*50,393,322+i*50,393,ombre,1.6);
+      tag(414,540,"Joint presque invisible",or,16);
+      txt(669,452,"Seuil distinct",encre,19,600);txt(670,479,"de la montée",pale,17);
+      txt(670,505,"au plateau 008",pale,17);
     });
   ins(8,"friben","Les descentes de Friben","Sommet, coupe et taverne",
     "Sur le rocher de 50 m, le portail occupe le sud de la place nue. Trois escaliers plongent dans la roche. La petite taverne se trouve au niveau intérieur 12.",

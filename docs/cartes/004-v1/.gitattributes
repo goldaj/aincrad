@@ -8,3 +8,6 @@ donnees/hauteurs.r16.gz binary linguist-generated=true
 donnees/hauteurs.png binary linguist-generated=true
 *.webp binary
 *.jpg binary
+tour.json text eol=lf
+tour.html text eol=lf -diff linguist-generated=true
+donnees/interieurs.json text eol=lf linguist-generated=true

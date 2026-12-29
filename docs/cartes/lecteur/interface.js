@@ -167,9 +167,44 @@
       niveau(p.position,p.aspect)+'<p class="compact">Appréciations locales du projet. Les coordonnées précises restent proposées.</p>'+
       (parcours?h3("Trajets à proximité")+parcours:"")+agences());
   }
+  const volume=$("#volume");
+  let pageDeRetour;
+  function serie(n){
+    const cle="tour-"+String(n).padStart(2,"0");
+    if(!d.interieurs?.[cle])return;
+    if(!volume.open)pageDeRetour=location.hash;
+    const vue=document.createElement("iframe");
+    vue.title="Plans de la tour · "+code(d.etage);
+    vue.name="aincrad/"+cle;
+    vue.src=d.edition+"/tour.html";
+    volume.replaceChildren(vue);
+    hash("interieur:"+cle);
+    if(!volume.open)volume.showModal();
+    vue.focus();
+  }
+  function fermerSerie(retour=true){
+    if(!volume.open)return;
+    if(retour&&pageDeRetour)history.replaceState(null,"",pageDeRetour);
+    volume.close();
+    volume.replaceChildren();
+  }
+  volume.addEventListener("cancel",e=>{e.preventDefault();fermerSerie();});
+  window.addEventListener("message",e=>{
+    if(!volume.open||e.source!==volume.firstElementChild?.contentWindow)return;
+    if(e.data==="aincrad:retour"){fermerSerie();return;}
+    const {plan,commande}=e.data||{};
+    const niveau=d.interieurs?.[plan];
+    if(!niveau)return;
+    if(!commande){hash("interieur:"+plan);return;}
+    if(niveau.renvois.some(([cmd])=>cmd===commande)){
+      fermerSerie();action(commande);
+    }
+  });
   function liensPlans(id){
     const etudes=Planches.rep(d.etage).filter(r=>!id||r.points.some(q=>q.lieu===id));
-    return etudes.length?h3("Plans de détail")+etudes.map(r=>ligne("plan:"+r.id,r.titre,r.type,pict("plans"))).join(""):"";
+    const pile=d.interieurs&&(!id||id==="tour"||id==="port")?
+      ligne("niveaux:1","Tous les niveaux de la tour","Éclaté · "+Object.keys(d.interieurs).length+" plans",pict("volume")):"";
+    return etudes.length||pile?h3("Plans de détail")+pile+etudes.map(r=>ligne("plan:"+r.id,r.titre,r.type,pict("plans"))).join(""):"";
   }
   function tiragePlan(){
     return actions(btn("dessin:png","Tirage PNG","images","fort"),btn("dessin:svg","Dessin SVG","plot"));
@@ -180,9 +215,14 @@
     mobile();reinit("plans");hash("plan:"+id);Loupe.ouvrir(d,p,btn,decor.z);
     const points=[...new Set(p.points.map(q=>q.lieu))].map(site);
     const refs=[...new Set(points.flatMap(q=>[...q.lectures,...q.cotes,...q.fans]))];
+    const suite={
+      "4/dix":[["niveaux:10","Niveau 10"],["niveaux:18","Niveau 18"],["autreplan:7:froid","Voir l’autre salle au 007"]],
+      "4/granit":[["niveaux:20","Niveau 20"],["saut:5:seuil","Monter au 005"]],
+      "7/froid":[["autreniveau:4:18","Aller au 004 · niveau 18"],["autreplan:4:dix","Voir l’autre salle"]],
+    }[d.etage+"/"+id];
     montrer(btn("mode:plans","Tous les plans","back","retour")+titre(p.titre,p.type)+
       '<p class="compact">Choisissez un numéro pour retrouver le lieu sur le disque. La molette, le pincement ou le double clic agrandissent le dessin.</p>'+
-      tiragePlan()+h3(d.horsSerie?"Ancien témoin":"Appuis")+'<p>'+ech(p.appui)+'</p>'+h3("Dessin proposé")+'<p>'+ech(p.choix)+'</p>'+
+      tiragePlan()+(suite?actions(...suite.map(([cle,t])=>btn(cle,t,"volume"))):"")+h3(d.horsSerie?"Ancien témoin":"Appuis")+'<p>'+ech(p.appui)+'</p>'+h3("Dessin proposé")+'<p>'+ech(p.choix)+'</p>'+
       h3("Situation sur le plateau")+points.map(q=>ligneSite(q)).join("")+(refs.length?h3("Lectures et cotes")+tags(refs):"")+agences());
   }
   function plans(){
@@ -540,6 +580,7 @@
       if(k==="noms"||k==="soir")return;
     }
     const f={
+      niveaux:()=>serie(+v),autreniveau:()=>ouvrir(+v,"interieur:tour-"+String(w).padStart(2,"0")),
       plan:()=>etude(v),voyage:()=>voyage(+v),continuer:()=>ouvrir(+v,"voyage:0"),
       postale:async()=>{
         const origine=d,p=site(d.haltes[+v].id);
@@ -599,7 +640,7 @@
   drag.addEventListener("click",e=>{if(glisse){e.stopPropagation();glisse=false;}});
   requete.addEventListener("input",chercher);
   document.addEventListener("keydown",e=>{
-    if(dialogue.open||!d)return;
+    if(dialogue.open||volume.open||!d)return;
     const k=e.key.toLowerCase();
     if(e.target===requete){
       if(k==="escape"){e.preventDefault();requete.blur();depart(false);}
@@ -671,7 +712,10 @@
         Carte.installer(d,decor,{lieu:choisir,metres,cadrer,majReleve});
       }
       $("#attente").hidden=true;
-      if(clef?.startsWith("plan:"))etude(clef.slice(5));
+      if(clef?.startsWith("interieur:")&&d.interieurs?.[clef.slice(10)]){
+        fiche("tour");serie(d.interieurs[clef.slice(10)].level);
+      }
+      else if(clef?.startsWith("plan:"))etude(clef.slice(5));
       else if(clef?.startsWith("lieu:"))fiche(clef.slice(5));
       else if(modes.some(([k])=>k===clef))clicMode(clef);
       else if(site(clef))fiche(clef);
@@ -692,6 +736,7 @@
     }
   }
   function lien(){
+    fermerSerie(false);
     const [num,k]=location.hash.slice(1).split("/");
     if(!window.ARCHIVE&&[1,2].includes(Number(num))){location.replace("lecteur/premiers.html?etage="+Number(num));return;}
     ouvrir(Number(num)||PLATEAUX[0].n,k);

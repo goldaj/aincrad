@@ -29,6 +29,16 @@ async function capture(browser,n,options={}){
       await sharp(file).resize(1800).webp({quality:86}).toFile(path.join(dest,"plan.webp"));
       await sharp(Buffer.from(fs.readFileSync(path.join(dest,"donnees/paysage.js"),"utf8").split(",")[1].split('"')[0],"base64")).resize(180).webp({quality:81}).toFile(path.join(dest,"apercu.webp"));
     }
+    if(n==="4"&&!options.test){
+      await p.evaluate(()=>{location.hash="004/interieur:tour-18";});
+      const t=p.frameLocator("#volume iframe");
+      await t.locator("#niveau").filter({hasText:"Niveau 18"}).waitFor();
+      await t.locator("#regle button").first().waitFor();
+      await p.mouse.move(10,10);
+      await prendre("tour",true);
+      await t.locator("#carte").click();
+      await p.locator("#volume").waitFor({state:"hidden"});
+    }
     if(n==="3"&&!options.test){
       await p.click("header .etage");
       await p.mouse.move(28,85);

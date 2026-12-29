@@ -29,6 +29,8 @@ def sources(integrale):
             yield nom + "/index.html", CARTES / nom / f"Aincrad-0{i}.html"
     for n in editions():
         rep = dossier(n)
+        if (rep / "tour.json").is_file():
+            yield f"{rep.name}/tour.html", rep / "tour.html"
         for f in ("apercu.webp", *("donnees/" + x for x in DESSINS)):
             yield f"{rep.name}/{f}", rep / f
 
@@ -36,7 +38,7 @@ def sources(integrale):
 def lire_octets(f):
     if isinstance(f, bytes):
         return f
-    if f.name in (*LECTEUR, *DESSINS, "index.html", "premiers.html"):
+    if f.name in (*LECTEUR, *DESSINS, "index.html", "premiers.html", "tour.html"):
         return lire(f).encode()
     return f.read_bytes()
 

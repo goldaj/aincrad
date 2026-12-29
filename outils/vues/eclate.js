@@ -39,6 +39,11 @@
   $("interieur").textContent = "Plateau " + indice(A.etage) + "  /  Plan intérieur";
   function lien(q) {
     if (dansAtlas) return;
+    if (q.renvois && /\/cartes\/\d{3}-v\d+\/tour\.html$/i.test(location.pathname)) {
+      $("carte").textContent = "Plan dans l’atlas ↗";
+      $("carte").href = "../index.html#" + String(A.etage).padStart(3, "0") + "/interieur:" + q.key;
+      return;
+    }
     const local = /\/docs\/atelier\/[^/]+\/[^/]+\.html$/i.test(location.pathname);
     $("carte").textContent = local ? "Plan dans l’atlas ↗" : "Registre des plans ↗";
     $("carte").href = local
@@ -97,6 +102,16 @@
         for (let d of [-1, 1])
           ornement += `<circle cx="${x + d * w * 0.32}" cy="${y + (j - 3.5) * h * 0.104}" r="${1.35 * U}" fill="#58757a"/>`;
       ornement += `<path d="M${x - w / 2} ${y + h / 2}h${w}" stroke="#aa6327" stroke-width="${1.65 * U}"/>`;
+    }
+    for (const [x, y, w, h, genre] of q.pieces) {
+      if (genre === "granit") {
+        for (let j = 0; j < 5; j++)
+          for (const s of [-1, 1])
+            ornement += `<circle cx="${x + w * .38 * s}" cy="${y + (j-2) * h * .18}" r="1.15" fill="#85d4e5" stroke="#154665" stroke-width=".6"/>`;
+        ornement += `<path d="M${x-w/2} ${y+h/2}h${w/2-4}m8 0h${w/2-4}" stroke="#476077" stroke-width="1.3"/>`;
+      } else if (genre === "cache") {
+        ornement += `<g transform="translate(${x} ${y})"><circle r="3" fill="#c9bbdc" stroke="#624582"/><path d="M-1.6 0 0-1.6 1.6 0 0 1.6Z" fill="#624582"/></g>`;
+      }
     }
     const cheminement = route
       ? `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${principal}" stroke="#fff1cd" stroke-width="${4.3 * U}"/><path d="${principal}" stroke="#bc5620" stroke-width="${2.1 * U}"/></g>`
@@ -531,6 +546,27 @@
         history.replaceState(null, "", "#" + q.key);
       } catch {
         location.hash = q.key;
+      }
+    }
+    if (q.renvois) {
+      $("interieur").textContent = "Plateau " + indice(A.etage) + " / " + q.name;
+      $("renvois")?.remove();
+      if (dansAtlas) {
+        const envoyer = (commande) => window.parent.postMessage({ plan: q.key, commande }, "*");
+        envoyer();
+        if (q.renvois.length) {
+          const liens = document.createElement("div");
+          liens.className = "liens";
+          liens.id = "renvois";
+          for (const [action, texte] of q.renvois) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = texte + " →";
+            b.onclick = () => envoyer(action);
+            liens.append(b);
+          }
+          $("parcours").after(liens);
+        }
       }
     }
     document.title = "Aincrad · " + A.titre + " · " + label(q);

@@ -44,7 +44,37 @@
         4510.0
       ],
       "passage_dans_la_dalle_m": null,
-      "vers_etage": 5
+      "vers_etage": 5,
+      "niveau": "tour-20",
+      "z_dans_tour_m": 100
+    }
+  },
+  "series": {
+    "tour": {
+      "titre": "Tour du sud",
+      "diametre": 216.0,
+      "niveaux": [
+        "tour-01",
+        "tour-02",
+        "tour-03",
+        "tour-04",
+        "tour-05",
+        "tour-06",
+        "tour-07",
+        "tour-08",
+        "tour-09",
+        "tour-10",
+        "tour-11",
+        "tour-12",
+        "tour-13",
+        "tour-14",
+        "tour-15",
+        "tour-16",
+        "tour-17",
+        "tour-18",
+        "tour-19",
+        "tour-20"
+      ]
     }
   }
 }

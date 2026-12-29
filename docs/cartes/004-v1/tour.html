@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Aincrad · Éclaté des niveaux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e222f">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --fond: #0c202e;
+  --bleu: #142f3e;
+  --or: #efce90;
+  --papier: #faf8f0;
+  --bords: #d7d9ce;
+  --eau: #086863;
+  --sauge: #50666b;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Inter, Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --bande: 76px;
+}
+body {
+  margin: 0;
+  color: var(--bleu);
+  background: var(--fond);
+  font: 15px/1.48 var(--sans);
+}
+button,
+input,
+a {
+  touch-action: manipulation;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  line-height: 1.2;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  filter: brightness(0.91);
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #d39227;
+  outline-offset: 3px;
+}
+a {
+  text-decoration: none;
+}
+button svg {
+  pointer-events: none;
+}
+header {
+  height: var(--bande);
+  display: flex;
+  align-items: center;
+  color: #fff4d9;
+  border-bottom: 1px solid #59707a76;
+  padding: 0 clamp(16px, 2.4vw, 48px);
+  gap: clamp(16px, 2vw, 40px);
+  background: #0d2433;
+}
+.house {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--or);
+  font: normal 23px/1.2 var(--serif);
+  letter-spacing: 0.15em;
+}
+small {
+  display: block;
+  font: 600 10.5px/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+}
+.house small {
+  font-size: 10px;
+  color: #c4d2d2;
+  letter-spacing: 0.18em;
+  margin-top: 3px;
+}
+.entete {
+  border-left: 1px solid #405461;
+  padding-left: clamp(16px, 2vw, 40px);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font: normal clamp(21px, 1.9vw, 33px)/1.1 var(--serif);
+}
+.entete small {
+  color: #bdd8d5;
+}
+.header-link {
+  margin-left: auto;
+  border: 1px solid #698083;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #f8ecd0;
+}
+.header-link:hover,
+.scene button:not(:disabled):hover {
+  background: #274c5b;
+  filter: none;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.33fr) minmax(405px, 1fr);
+  height: calc(100vh - var(--bande));
+  height: calc(100dvh - var(--bande));
+  min-height: 645px;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  color: #e3f1ea;
+  background: radial-gradient(ellipse at 42% 46%, #204756 0%, #122f40 40%, #0a1f2c 82%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, #afdfda0a 1px, transparent 1px), linear-gradient(#afdfda0a 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent);
+}
+.papier {
+  --pad: clamp(22px, 2.55vw, 52px);
+  height: 100%;
+  overflow: auto;
+  background: var(--papier);
+  box-shadow: -10px 0 35px #0e1e2f17;
+}
+.fiche {
+  margin: 0 auto;
+  padding: clamp(20px, 3.3vh, 38px) var(--pad) 18px;
+  max-width: 854px;
+}
+.chapeau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(29px, 2.45vw, 45px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.chapeau small,
+dialog small {
+  margin-bottom: 5px;
+  color: var(--eau);
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.carre {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border: 1px solid var(--bords);
+  font: 22px/1 var(--sans);
+  border-radius: 4px;
+  background: #fffdf6;
+}
+.mesures,
+.meta {
+  display: flex;
+  align-items: center;
+}
+.mesures {
+  margin-top: 16px;
+  border-block: 1px solid var(--bords);
+  padding-block: 10px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mesures b,
+.meta span {
+  font-size: clamp(16px, 1.34vw, 23px);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  display: block;
+  margin-top: 1px;
+  letter-spacing: -0.02em;
+}
+.mesures small {
+  color: var(--sauge);
+  font-size: 10px;
+  letter-spacing: 0.095em;
+}
+.meta {
+  padding: 20px clamp(18px, 2.75vw, 53px) 2px;
+  gap: clamp(16px, 2.35vw, 46px);
+  position: relative;
+}
+.meta span {
+  color: #f3e4c1;
+}
+.meta small {
+  font-size: 10px;
+  color: #b1ccce;
+}
+.modes {
+  margin-left: auto;
+  border: 1px solid #54778380;
+  background: #0e2230;
+  border-radius: 6px;
+  padding: 3px;
+  display: flex;
+}
+.modes button {
+  padding: 9px 13px;
+  color: #c7e1e4;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+.modes button[aria-pressed="true"] {
+  background: var(--or);
+  color: #152f3e;
+}
+.dessin {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.dessin canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.dessin canvas:active {
+  cursor: grabbing;
+}
+.console {
+  margin: 0 clamp(18px, 2.75vw, 53px);
+  padding: 16px 0 18px;
+  border-top: 1px solid #759eab48;
+}
+.curseurs {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+}
+.curseurs label {
+  flex: 1;
+  min-width: 0;
+  color: #f8f6e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+output {
+  float: right;
+  color: var(--or);
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] {
+  appearance: none;
+  display: block;
+  height: 24px;
+  width: 100%;
+  cursor: pointer;
+  margin: 1px 0 0;
+  background: none;
+  accent-color: var(--or);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: #54737d;
+  border-radius: 4px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow: 0 0 0 1px #0b2333;
+  width: 13px;
+  height: 13px;
+  border-radius: 100%;
+  background: #ffde9a;
+  margin-top: -5px;
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: #54737d;
+}
+input[type="range"]::-moz-range-thumb {
+  border: 1px solid #0b2333;
+  border-radius: 100%;
+  background: #ffde9a;
+}
+.console .carre {
+  border: 1px solid #7297a278;
+  color: #f5dcac;
+  background: #0e2837;
+  width: 36px;
+  height: 36px;
+}
+.console p,
+.note {
+  font-size: 12px;
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.console p {
+  color: #adc7cc;
+}
+.note {
+  color: #5d6b69;
+  margin-top: 12px;
+}
+.liens {
+  display: flex;
+  gap: 9px;
+  margin-top: 16px;
+}
+.liens button,
+.liens a {
+  flex: auto;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #c7cbc0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.liens .primaire {
+  background: var(--eau);
+  color: #fffff6;
+  border: 1px solid var(--eau);
+}
+.primaire span {
+  font: 600 12px var(--sans);
+  margin-left: 7px;
+  letter-spacing: 0.03em;
+  color: #d9f4e3;
+}
+dialog {
+  background: var(--papier);
+  color: var(--bleu);
+  border: none;
+  max-height: 85dvh;
+  width: min(560px, 92vw);
+  border-radius: 10px;
+  padding: 26px 32px;
+  box-shadow: 0 12px 50px #0823304d;
+}
+dialog::backdrop {
+  background: #05121eb5;
+}
+dialog form {
+  float: right;
+  margin-left: 12px;
+}
+dialog h2 {
+  font-size: 28px;
+  line-height: 1.18;
+}
+dialog h3 {
+  margin-top: 18px;
+  border-top: 1px solid var(--bords);
+  padding-top: 12px;
+  font-size: 21px;
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 9px 0;
+}
+dialog strong {
+  color: var(--eau);
+}
+dialog a {
+  text-decoration: underline;
+  color: var(--eau);
+}
+@media (max-height: 810px) and (min-width: 861px) {
+  :root {
+    --bande: 65px;
+  }
+  .fiche {
+    padding-top: 15px;
+  }
+  .meta {
+    padding-top: 12px;
+  }
+  .console {
+    padding: 10px 0 12px;
+  }
+  .mesures {
+    margin-top: 12px;
+    padding-block: 6px;
+  }
+  .liens {
+    margin-top: 10px;
+  }
+  .note {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 1090px) {
+  .entete small {
+    display: none;
+  }
+  .meta {
+    gap: 17px;
+  }
+  .modes button {
+    padding: 8px;
+  }
+  .liens button,
+  .liens a {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --bande: 64px;
+  }
+  header {
+    gap: 16px;
+  }
+  .house {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .house svg {
+    width: 38px;
+  }
+  .house small {
+    font-size: 8px;
+  }
+  main {
+    display: block;
+    height: auto;
+    min-height: unset;
+  }
+  .scene {
+    height: clamp(560px, 74dvh, 780px);
+  }
+  .papier {
+    height: auto;
+    overflow: visible;
+  }
+  .fiche {
+    padding: 24px var(--pad);
+  }
+  .meta {
+    gap: 22px;
+    padding-top: 14px;
+  }
+  .console {
+    padding-block: 11px 12px;
+  }
+  .mesures b,
+  .meta span {
+    font-size: 18px;
+  }
+  .entete {
+    font-size: 21px;
+  }
+}
+@media (max-width: 560px) {
+  :root {
+    --bande: 62px;
+  }
+  header {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .house svg {
+    width: 32px;
+  }
+  .house div {
+    display: none;
+  }
+  .entete {
+    display: block;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+  }
+  .entete small {
+    display: block;
+    font-size: 9px;
+    margin-top: 3px;
+  }
+  .header-link {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  .papier {
+    --pad: 17px;
+  }
+  .fiche {
+    padding-top: 17px;
+  }
+  .scene {
+    height: clamp(542px, 67dvh, 670px);
+  }
+  .meta {
+    gap: 13px;
+    padding: 12px 14px 0;
+  }
+  .meta small {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+  .meta span {
+    font-size: 14px;
+  }
+  .modes {
+    padding: 2px;
+  }
+  .modes button {
+    font-size: 11px;
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  .console {
+    margin: 0 14px;
+  }
+  .curseurs {
+    gap: 22px;
+  }
+  .curseurs label {
+    font-size: 12px;
+  }
+  .console p,
+  .note {
+    font-size: 11px;
+  }
+  .mesures {
+    gap: 6px;
+  }
+  .mesures b {
+    font-size: 16px;
+  }
+  .mesures small {
+    font-size: 9px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .liens button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .meta {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .meta small {
+    font-size: 8px;
+  }
+  .modes button {
+    padding: 4px;
+  }
+  .header-link {
+    padding: 6px;
+    font-size: 10px;
+  }
+  .entete {
+    font-size: 16px;
+  }
+  .curseurs {
+    gap: 12px;
+  }
+  .console {
+    margin-inline: 10px;
+  }
+}
+#regle {
+  position: absolute;
+  left: clamp(12px, 2.4vw, 47px);
+  width: 38px;
+  top: 0;
+  bottom: 0;
+}
+#regle button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  transform: translateY(-50%);
+  color: #bfced2;
+  font: 12px var(--mono);
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  line-height: 1;
+  text-align: center;
+  padding: 0;
+}
+#regle button[aria-pressed="true"] {
+  color: #102f3d;
+  background: #f4d296;
+  font-weight: bold;
+}
+#regle button:after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 7px;
+  top: 49%;
+  height: 1px;
+  background: #a8cede65;
+}
+#regle button[aria-pressed="true"]:after {
+  background: var(--or);
+  width: 15px;
+}
+#nomVue {
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1.35;
+  color: #ffe0a6;
+  text-shadow: 0 1px 5px #0e2331;
+}
+#nomVue b {
+  display: block;
+  color: #b8d7d4;
+  font: normal 12px var(--mono);
+}
+#nomVue span {
+  font: normal clamp(17px, 1.35vw, 25px)/1.4 var(--serif);
+}
+.feuille {
+  position: relative;
+  margin: 10px auto 5px;
+}
+#plan {
+  display: block;
+  height: clamp(280px, 44vh, 580px);
+  max-height: calc(min(42.9vw, 854px) - 2 * var(--pad));
+  touch-action: pan-y;
+  overflow: hidden;
+}
+#plan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+#plan[data-zoom="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+#plan[data-zoom="true"]:active {
+  cursor: grabbing;
+}
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+}
+.zoom .carre {
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
+  box-shadow: 0 1px 2px #192a3810;
+}
+.legende {
+  border-top: 1px solid var(--bords);
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: clamp(9px, 1.65vw, 32px);
+  padding-top: 10px;
+}
+.legende span,
+.legende button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legende i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+i.losange {
+  background: #bd561c;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+}
+i.rond {
+  border: 3px solid #0b7269;
+  border-radius: 100%;
+}
+i.repos {
+  background: #5b648c;
+  border: 1px solid #424e79;
+}
+.legende button {
+  margin-left: auto;
+  background: #fcf8ec;
+  border-radius: 4px;
+  border: 1px solid #c8caba;
+  color: #394e52;
+  padding: 6px 10px;
+  font-weight: 600;
+  min-height: 31px;
+}
+.legende button i {
+  border-top: 3px solid #bf5b20;
+  width: 20px;
+  height: 0;
+}
+.legende button[aria-pressed="false"] i {
+  border-top-style: dotted;
+  border-color: #857c70;
+}
+.legende button[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+#parcours {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+#parcours button {
+  padding: 10px 12px;
+  text-align: left;
+  background: #eeeee3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 6px;
+  border-radius: 4px;
+  box-shadow: inset 3px 0 var(--eau);
+}
+#parcours button b {
+  font-weight: 600;
+}
+#parcours button small {
+  font-size: 10px;
+  display: block;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #557176;
+  grid-column: 1;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#parcours button span {
+  grid-row: 1/3;
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  font-size: 18px;
+  color: #577377;
+}
+#parcours button + button {
+  box-shadow: inset 3px 0 #c76b2c;
+}
+@media (min-width: 861px) and (max-height: 810px) {
+  #plan {
+    height: clamp(240px, calc(100vh - 443px), 370px);
+  }
+  .feuille {
+    margin-top: 5px;
+  }
+  .legende {
+    padding-top: 6px;
+  }
+  #parcours {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 860px) {
+  #plan {
+    height: clamp(270px, 90vw, 540px);
+    max-height: none;
+  }
+  .legende {
+    gap: 20px;
+  }
+}
+@media (max-width: 560px) {
+  #regle {
+    width: 31px;
+  }
+  #regle button {
+    font-size: 11px;
+  }
+  #nomVue span {
+    font-size: 15px;
+  }
+  #nomVue b {
+    font-size: 11px;
+  }
+  .legende {
+    font-size: 11px;
+    gap: 13px;
+  }
+  .legende span {
+    gap: 5px;
+  }
+  #chemin {
+    padding: 5px;
+  }
+  #parcours button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  #parcours {
+    gap: 6px;
+  }
+  .zoom .carre {
+    width: 30px;
+    height: 30px;
+  }
+  .zoom {
+    bottom: 0;
+  }
+}</style>
+</head>
+<body>
+  <header>
+    <div class="house" aria-label="Aincrad">
+  <svg viewBox="0 0 52 54" width="48" height="49" fill="none" stroke="currentColor" aria-hidden="true">
+    <g stroke-width="1.4" stroke-linejoin="round"><path d="M26 2L5 38l21 12 21-12Z"/><path d="M8 32l18 9 18-9M12 25l14 7 14-7M17 17l9 5 9-5M4 38l22-9 22 9M12 25l14-6 14 6" opacity=".8"/><path d="M26 1v50" stroke-dasharray="2,3"/><path d="M5 11h7M8.5 7.5v7m33 7h6m-3-3v6" stroke-width="1"/></g>
+  </svg>
+  <div>AINCRAD<small id="edition">ATELIER DU PLATEAU</small></div>
+</div>
+    <div class="entete"><span id="titre"></span><small>Vue éclatée</small></div>
+    <a class="header-link" id="carte" href="#" target="_blank" rel="noopener"></a>
+  </header>
+  <main>
+    <section class="scene" aria-label="Projection des niveaux">
+      <div class="meta">
+        <div><small>Diamètre</small><span id="diametre"></span></div>
+        <div><small>Hauteur</small><span id="hauteur"></span></div>
+        <div><small>Niveaux</small><span id="nombre"></span></div>
+        <div class="modes" role="group" aria-label="Disposition">
+          <button type="button" id="ouvert">Éclaté</button>
+          <button type="button" id="ferme">Assemblé</button>
+        </div>
+      </div>
+      <div class="dessin">
+        <canvas id="pile" aria-label="Axonométrie de la tour. Faites glisser pour tourner. Les boutons à gauche et les flèches du clavier changent le niveau."></canvas>
+        <div id="regle" role="group" aria-label="Sélection par niveau"></div>
+        <div id="nomVue"><span></span><b></b></div>
+      </div>
+      <div class="console">
+        <div class="curseurs">
+          <label for="ecart">Écartement <output id="espace"></output><input type="range" id="ecart" min="0" max="100" step="1" value="90"></label>
+          <label for="angle">Rotation <output id="rotation"></output><input type="range" id="angle" min="0" max="360" step="1" value="35"></label>
+          <button id="retablir" title="Rétablir l’angle et l’écartement" aria-label="Rétablir l’angle et l’écartement" class="carre">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1.8 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <p id="aide">Sélectionnez un disque. Faites glisser la vue pour tourner.</p>
+      </div>
+    </section>
+    <section class="papier" aria-label="Plan du niveau sélectionné">
+      <div class="fiche">
+        <div class="chapeau">
+          <div>
+            <small id="interieur">INTÉRIEUR</small>
+            <h1 id="niveau" aria-live="polite"></h1>
+          </div>
+          <nav aria-label="Changer le niveau">
+            <button type="button" id="descendre" class="carre" aria-label="Niveau inférieur" title="Niveau inférieur (↓)">↓</button>
+            <button type="button" id="monter" class="carre" aria-label="Niveau supérieur" title="Niveau supérieur (↑)">↑</button>
+          </nav>
+        </div>
+        <div class="mesures">
+          <div><small>Altitude du sol</small><b id="sol"></b></div>
+          <div><small>Hauteur*</small><b id="hauteurN"></b></div>
+          <div><small>Chemin en plan</small><b id="distance"></b></div>
+        </div>
+        <div class="feuille">
+          <div id="plan" tabindex="0" aria-label="Plan au nord. Utiliser plus ou moins pour zoomer et faire glisser le plan pour se déplacer."></div>
+          <div class="zoom" role="group" aria-label="Zoom du plan">
+            <button class="carre" id="plus" aria-label="Agrandir">+</button>
+            <button class="carre" id="moins" aria-label="Réduire">−</button>
+            <button class="carre" id="ajuster" aria-label="Recentrer le plan" title="Recentrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="legende">
+          <span><i class="rond"></i>Entrée</span><span><i class="repos"></i>Repos</span><span><i class="losange"></i>Sortie</span>
+          <button type="button" id="chemin" aria-pressed="true"><i></i>Trajet</button>
+        </div>
+        <div id="parcours"></div>
+        <div class="liens">
+          <button class="primaire" type="button" id="exporter">Télécharger le plan <span>SVG ↓</span></button>
+          <button type="button" id="source">Sources et choix</button>
+        </div>
+        <p class="note">* Hauteur de niveau, dalle comprise. Tracé intérieur et cotes verticales détaillées proposés par le projet.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="dossier" aria-labelledby="titreDossier">
+    <form method="dialog"><button class="carre" aria-label="Fermer">×</button></form>
+    <article id="sources"></article>
+  </dialog>
+  <script type="application/json" id="donnees">{"serie":"tour","titre":"Tour du sud","diametre":216.0,"hauteur":100.0,"etage":4,"edition":"004-v1","niveaux":[{"name":"La porte du canyon","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":1,"height":4.6,"h":0.0,"key":"tour-01","prev":"","next":"tour-02","sources":[25,32,33],"dims":["C095"],"appui":"Le court chemin du canyon relie le quai au pied du fût. Nocturne traduit indique vingt niveaux à l’intérieur de cette tour.","dessin":"La chaussée venue du quai touche le fût au nord. Les galeries de départ contournent un bassin carré par l’ouest. La dernière salle regarde vers le levant.","width":5.4,"spine":[[-158.60448,4404.14051,0.0],[-162.0,4430.0,0.0],[-162.0,4460.0,0.0],[-202.0,4460.0,0.0],[-212.0,4475.0,0.0],[-212.0,4531.0,0.0],[-166.0,4531.0,0.0],[-166.0,4565.0,0.0],[-120.0,4565.0,0.0],[-120.0,4528.0,0.0],[-119.49933,4528.05641,0.16429],[-119.02376,4528.22282,0.32857],[-118.59715,4528.49088,0.49286],[-118.24088,4528.84715,0.65714],[-117.97282,4529.27376,0.82143],[-117.80641,4529.74933,0.98571],[-117.75,4530.25,1.15],[-117.80641,4530.75067,1.31429],[-117.97282,4531.22624,1.47857],[-118.24088,4531.65285,1.64286],[-118.59715,4532.00912,1.80714],[-119.02376,4532.27718,1.97143],[-119.49933,4532.44359,2.13571],[-120.0,4532.5,2.3],[-120.50067,4532.44359,2.46429],[-120.97624,4532.27718,2.62857],[-121.40285,4532.00912,2.79286],[-121.75912,4531.65285,2.95714],[-122.02718,4531.22624,3.12143],[-122.19359,4530.75067,3.28571],[-122.25,4530.25,3.45],[-122.19359,4529.74933,3.61429],[-122.02718,4529.27376,3.77857],[-121.75912,4528.84715,3.94286],[-121.40285,4528.49088,4.10714],[-120.97624,4528.22282,4.27143],[-120.50067,4528.05641,4.43571],[-120.0,4528.0,4.6]],"annexes":[[[-120.0,4565.0],[-112.0,4578.0]],[[-166.0,4565.0],[-180.0,4561.0]],[[-180.0,4561.0],[-197.0,4561.0]],[[-197.0,4561.0],[-214.0,4561.0]],[[-214.0,4561.0],[-231.0,4561.0]],[[-112.0,4578.0],[-129.0,4578.0]],[[-129.0,4578.0],[-146.0,4578.0]],[[-214.0,4561.0],[-214.0,4544.0]],[[-214.0,4544.0],[-231.0,4544.0]],[[-231.0,4544.0],[-248.0,4544.0]],[[-248.0,4544.0],[-248.0,4561.0]],[[-162.0,4430.0],[-146.0,4442.0]],[[-146.0,4442.0],[-146.0,4425.0]],[[-146.0,4425.0],[-129.0,4442.0]],[[-129.0,4442.0],[-129.0,4459.0]],[[-214.0,4561.0],[-214.0,4578.0]],[[-214.0,4578.0],[-231.0,4578.0]],[[-231.0,4578.0],[-248.0,4578.0]],[[-231.0,4578.0],[-214.0,4595.0]],[[-202.0,4460.0],[-197.0,4442.0]],[[-197.0,4442.0],[-197.0,4425.0]],[[-146.0,4578.0],[-146.0,4595.0]],[[-146.0,4595.0],[-163.0,4595.0]],[[-163.0,4595.0],[-180.0,4595.0]],[[-180.0,4595.0],[-180.0,4578.0]],[[-180.0,4578.0],[-197.0,4578.0]],[[-197.0,4578.0],[-197.0,4595.0]],[[-248.0,4544.0],[-248.0,4527.0]],[[-248.0,4527.0],[-265.0,4527.0]],[[-265.0,4527.0],[-265.0,4544.0]],[[-265.0,4527.0],[-265.0,4510.0]],[[-214.0,4561.0],[-197.0,4544.0]],[[-197.0,4544.0],[-180.0,4544.0]],[[-265.0,4510.0],[-248.0,4510.0]],[[-248.0,4510.0],[-248.0,4493.0]],[[-146.0,4578.0],[-163.0,4578.0]],[[-248.0,4493.0],[-265.0,4493.0]],[[-231.0,4544.0],[-231.0,4527.0]],[[-248.0,4510.0],[-231.0,4510.0]],[[-231.0,4510.0],[-231.0,4493.0]],[[-231.0,4493.0],[-231.0,4476.0]],[[-197.0,4425.0],[-180.0,4425.0]],[[-129.0,4442.0],[-112.0,4442.0]],[[-112.0,4442.0],[-112.0,4459.0]],[[-129.0,4459.0],[-129.0,4476.0]],[[-212.0,4475.0],[-197.0,4476.0]],[[-197.0,4476.0],[-197.0,4493.0]],[[-197.0,4493.0],[-197.0,4510.0]],[[-197.0,4510.0],[-180.0,4510.0]],[[-180.0,4510.0],[-180.0,4493.0]],[[-180.0,4493.0],[-163.0,4493.0]],[[-129.0,4459.0],[-146.0,4459.0]],[[-146.0,4459.0],[-146.0,4476.0]],[[-146.0,4476.0],[-163.0,4476.0]],[[-163.0,4493.0],[-146.0,4493.0]],[[-162.0,4430.0],[-180.0,4442.0]],[[-146.0,4493.0],[-129.0,4493.0]],[[-162.0,4460.0],[-180.0,4476.0]],[[-129.0,4493.0],[-129.0,4510.0]],[[-129.0,4510.0],[-146.0,4510.0]],[[-146.0,4510.0],[-146.0,4527.0]],[[-146.0,4527.0],[-146.0,4544.0]],[[-180.0,4510.0],[-163.0,4510.0]],[[-112.0,4459.0],[-112.0,4476.0]],[[-112.0,4476.0],[-112.0,4493.0]],[[-112.0,4493.0],[-95.0,4493.0]],[[-95.0,4493.0],[-95.0,4510.0]],[[-95.0,4510.0],[-95.0,4527.0]],[[-95.0,4527.0],[-95.0,4544.0]],[[-95.0,4527.0],[-112.0,4510.0]],[[-95.0,4493.0],[-95.0,4476.0]],[[-197.0,4442.0],[-214.0,4442.0]],[[-214.0,4442.0],[-214.0,4425.0]],[[-212.0,4475.0],[-231.0,4459.0]],[[-231.0,4459.0],[-248.0,4459.0]],[[-248.0,4459.0],[-248.0,4476.0]],[[-248.0,4476.0],[-265.0,4476.0]],[[-248.0,4459.0],[-248.0,4442.0]],[[-248.0,4442.0],[-231.0,4442.0]]],"pieces":[[-214.0,4561.0,9,8,"salle"],[-231.0,4561.0,9,9,"cul"],[-146.0,4578.0,11,9,"salle"],[-231.0,4544.0,8,11,"salle"],[-248.0,4544.0,11,11,"salle"],[-248.0,4561.0,8,11,"cul"],[-129.0,4442.0,9,9,"salle"],[-129.0,4459.0,10,8,"salle"],[-231.0,4578.0,9,9,"salle"],[-248.0,4578.0,10,9,"cul"],[-214.0,4595.0,9,11,"cul"],[-197.0,4442.0,10,11,"salle"],[-197.0,4595.0,8,8,"cul"],[-265.0,4527.0,9,10,"salle"],[-265.0,4544.0,8,9,"cul"],[-265.0,4510.0,11,8,"salle"],[-197.0,4544.0,8,10,"salle"],[-180.0,4544.0,8,9,"cul"],[-248.0,4510.0,10,11,"salle"],[-163.0,4578.0,8,10,"cul"],[-265.0,4493.0,9,8,"cul"],[-231.0,4527.0,10,11,"cul"],[-231.0,4476.0,8,11,"cul"],[-180.0,4425.0,9,11,"cul"],[-112.0,4442.0,8,9,"salle"],[-129.0,4476.0,11,8,"cul"],[-180.0,4510.0,9,11,"salle"],[-163.0,4476.0,10,9,"cul"],[-180.0,4442.0,11,8,"cul"],[-180.0,4476.0,8,8,"cul"],[-146.0,4544.0,9,8,"cul"],[-163.0,4510.0,9,8,"cul"],[-112.0,4476.0,8,8,"salle"],[-95.0,4493.0,10,11,"salle"],[-95.0,4527.0,10,10,"salle"],[-95.0,4544.0,10,10,"cul"],[-112.0,4510.0,10,10,"cul"],[-95.0,4476.0,11,9,"cul"],[-214.0,4425.0,9,11,"cul"],[-248.0,4459.0,9,9,"salle"],[-265.0,4476.0,11,10,"cul"],[-231.0,4442.0,11,10,"cul"],[-120.0,4530.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Porte du nord","point":[-158.60448,4404.14051,0.0],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 2","point":[-120.0,4528.0,4.6],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":347.217,"stairs":[{"debut":9,"fin":37,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les cinq arcs","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":2,"height":4.6,"h":4.6,"key":"tour-02","prev":"tour-01","next":"tour-03","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Un large arc court en sens inverse du courant. Cinq inflexions mènent des galeries périphériques aux chambres du milieu.","width":4.2,"spine":[[-120.0,4528.0,4.6],[-104.0,4510.0,4.6],[-111.0,4480.0,4.6],[-134.0,4453.0,4.6],[-165.0,4440.0,4.6],[-180.0,4467.0,4.6],[-161.0,4488.0,4.6],[-180.0,4510.0,4.6],[-201.0,4530.0,4.6],[-224.0,4514.0,4.6],[-249.0,4524.0,4.6],[-240.0,4553.0,4.6],[-239.49933,4553.05641,4.76429],[-239.02376,4553.22282,4.92857],[-238.59715,4553.49088,5.09286],[-238.24088,4553.84715,5.25714],[-237.97282,4554.27376,5.42143],[-237.80641,4554.74933,5.58571],[-237.75,4555.25,5.75],[-237.80641,4555.75067,5.91429],[-237.97282,4556.22624,6.07857],[-238.24088,4556.65285,6.24286],[-238.59715,4557.00912,6.40714],[-239.02376,4557.27718,6.57143],[-239.49933,4557.44359,6.73571],[-240.0,4557.5,6.9],[-240.50067,4557.44359,7.06429],[-240.97624,4557.27718,7.22857],[-241.40285,4557.00912,7.39286],[-241.75912,4556.65285,7.55714],[-242.02718,4556.22624,7.72143],[-242.19359,4555.75067,7.88571],[-242.25,4555.25,8.05],[-242.19359,4554.74933,8.21429],[-242.02718,4554.27376,8.37857],[-241.75912,4553.84715,8.54286],[-241.40285,4553.49088,8.70714],[-240.97624,4553.22282,8.87143],[-240.50067,4553.05641,9.03571],[-240.0,4553.0,9.2]],"annexes":[[[-249.0,4524.0],[-243.8835,4506.1397]],[[-243.8835,4506.1397],[-240.9164,4490.3738]],[[-104.0,4510.0],[-116.1364,4505.8232]],[[-243.8835,4506.1397],[-259.9688,4507.7663]],[[-259.9688,4507.7663],[-275.8698,4514.9976]],[[-161.0,4488.0],[-152.0716,4494.3793]],[[-152.0716,4494.3793],[-143.7074,4478.5859]],[[-143.7074,4478.5859],[-135.4737,4492.0722]],[[-135.4737,4492.0722],[-132.0651,4507.5012]],[[-132.0651,4507.5012],[-133.851,4523.201]],[[-133.851,4523.201],[-140.6378,4537.4703]],[[-140.6378,4537.4703],[-151.6902,4548.7628]],[[-151.6902,4548.7628],[-161.1268,4535.8419]],[[-161.1268,4535.8419],[-151.2793,4524.111]],[[-240.9164,4490.3738],[-234.1218,4475.8411]],[[-234.1218,4475.8411],[-223.9265,4463.4547]],[[-223.9265,4463.4547],[-210.9711,4453.9929]],[[-259.9688,4507.7663],[-257.8822,4491.7144]],[[-257.8822,4491.7144],[-275.3849,4499.1498]],[[-275.3849,4499.1498],[-272.2981,4483.5979]],[[-272.2981,4483.5979],[-266.6936,4468.7663]],[[-266.6936,4468.7663],[-252.6071,4476.4112]],[[-252.6071,4476.4112],[-244.3594,4462.483]],[[-244.3594,4462.483],[-258.7244,4455.0593]],[[-161.1268,4535.8419],[-170.5634,4522.9209]],[[-223.9265,4463.4547],[-214.3039,4476.4255]],[[-214.3039,4476.4255],[-223.3468,4489.3831]],[[-223.3468,4489.3831],[-211.2631,4503.1723]],[[-180.0,4510.0],[-189.4366,4497.0791]],[[-189.4366,4497.0791],[-204.5092,4489.4257]],[[-204.5092,4489.4257],[-192.1404,4480.3924]],[[-104.0,4510.0],[-84.6151,4520.8502]],[[-84.6151,4520.8502],[-84.1302,4505.0024]],[[-201.0,4530.0],[-210.627,4546.9593]],[[-210.627,4546.9593],[-220.9682,4535.0121]],[[-210.627,4546.9593],[-217.4898,4561.8701]],[[-217.4898,4561.8701],[-236.7148,4566.4219]],[[-236.7148,4566.4219],[-224.1962,4576.6835]],[[-224.1962,4576.6835],[-241.254,4583.9185]],[[-241.254,4583.9185],[-252.5852,4572.8283]],[[-241.254,4583.9185],[-228.252,4592.9924]],[[-228.252,4592.9924],[-213.9338,4599.8025]],[[-217.4898,4561.8701],[-203.4125,4569.5639]],[[-132.0651,4507.5012],[-148.0114,4509.1475]],[[-148.0114,4509.1475],[-164.0918,4508.2881]],[[-275.8698,4514.9976],[-273.7397,4530.7091]],[[-273.7397,4530.7091],[-269.0526,4545.8557]],[[-269.0526,4545.8557],[-261.9364,4560.0243]],[[-234.1218,4475.8411],[-233.4769,4450.5002]],[[-233.4769,4450.5002],[-248.6077,4442.8511]],[[-248.6077,4442.8511],[-236.6197,4432.4744]],[[-236.6197,4432.4744],[-223.0871,4424.2125]],[[-223.0871,4424.2125],[-220.405,4440.9534]],[[-220.405,4440.9534],[-205.6789,4434.2333]],[[-205.6789,4434.2333],[-196.0697,4448.0503]],[[-196.0697,4448.0503],[-189.9016,4430.6151]],[[-189.9016,4430.6151],[-192.8974,4414.8703]],[[-192.8974,4414.8703],[-208.3793,4418.2906]],[[-192.8974,4414.8703],[-177.0637,4414.0449]],[[-177.0637,4414.0449],[-173.7188,4430.247]],[[-173.7188,4430.247],[-161.31,4415.8369]],[[-161.31,4415.8369],[-146.0662,4420.1975]],[[-146.0662,4420.1975],[-131.748,4427.0076]],[[-196.0697,4448.0503],[-201.5436,4467.1062]],[[-131.748,4427.0076],[-118.746,4436.0815]],[[-118.746,4436.0815],[-107.4148,4447.1717]],[[-107.4148,4447.1717],[-98.0636,4459.9757]],[[-98.0636,4459.9757],[-90.9474,4474.1443]],[[-90.9474,4474.1443],[-86.2603,4489.2909]],[[-217.4898,4561.8701],[-196.9669,4554.9013]],[[-196.9669,4554.9013],[-181.4682,4557.9775]],[[-181.4682,4557.9775],[-175.2979,4541.6527]],[[-175.2979,4541.6527],[-165.8103,4555.8547]],[[-165.8103,4555.8547],[-171.8214,4573.4753]],[[-171.8214,4573.4753],[-178.1805,4589.9793]],[[-178.1805,4589.9793],[-162.118,4587.9759]],[[-201.0,4530.0],[-190.5462,4540.2122]],[[-162.118,4587.9759],[-151.6207,4601.7094]],[[-143.7074,4478.5859],[-155.874,4468.5038]],[[-151.6207,4601.7094],[-167.1026,4605.1297]],[[-167.1026,4605.1297],[-182.9363,4605.9551]],[[-182.9363,4605.9551],[-198.69,4604.1631]],[[-198.69,4604.1631],[-194.3174,4588.7084]],[[-194.3174,4588.7084],[-209.8682,4584.2152]],[[-209.8682,4584.2152],[-187.864,4573.515]],[[-151.6207,4601.7094],[-146.7876,4582.7801]],[[-146.7876,4582.7801],[-132.817,4574.6046]],[[-132.817,4574.6046],[-123.3803,4587.5256]],[[-123.3803,4587.5256],[-111.3923,4577.1489]],[[-162.118,4587.9759],[-156.2927,4569.4471]],[[-156.2927,4569.4471],[-142.2536,4561.6837]],[[-142.2536,4561.6837],[-130.5862,4550.6728]],[[-130.5862,4550.6728],[-111.1636,4550.762]],[[-111.1636,4550.762],[-120.778,4563.7843]],[[-120.778,4563.7843],[-101.2756,4564.9407]],[[-101.2756,4564.9407],[-93.3064,4551.2337]],[[-93.3064,4551.2337],[-87.7019,4536.4021]],[[-87.7019,4536.4021],[-104.3673,4536.071]],[[-123.3803,4587.5256],[-136.9129,4595.7875]]],"pieces":[[-243.8835,4506.1397,9,9,"rot"],[-116.1364,4505.8232,9,8,"cul"],[-259.9688,4507.7663,9,9,"rot"],[-143.7074,4478.5859,8,8,"rot"],[-132.0651,4507.5012,9,9,"rot"],[-161.1268,4535.8419,9,9,"rot"],[-151.2793,4524.111,11,11,"cul"],[-234.1218,4475.8411,11,11,"rot"],[-210.9711,4453.9929,9,11,"cul"],[-266.6936,4468.7663,10,11,"salle"],[-258.7244,4455.0593,11,11,"cul"],[-170.5634,4522.9209,8,9,"cul"],[-211.2631,4503.1723,8,10,"cul"],[-192.1404,4480.3924,9,8,"cul"],[-84.1302,4505.0024,9,11,"cul"],[-210.627,4546.9593,9,9,"rot"],[-220.9682,4535.0121,8,10,"cul"],[-217.4898,4561.8701,9,9,"rot"],[-241.254,4583.9185,9,9,"rot"],[-252.5852,4572.8283,9,8,"cul"],[-213.9338,4599.8025,11,11,"cul"],[-164.0918,4508.2881,9,10,"cul"],[-261.9364,4560.0243,10,9,"cul"],[-223.0871,4424.2125,8,10,"salle"],[-196.0697,4448.0503,8,8,"rot"],[-192.8974,4414.8703,9,9,"rot"],[-208.3793,4418.2906,11,10,"cul"],[-173.7188,4430.247,9,8,"salle"],[-201.5436,4467.1062,10,9,"cul"],[-90.9474,4474.1443,8,11,"salle"],[-86.2603,4489.2909,8,10,"cul"],[-181.4682,4557.9775,11,11,"salle"],[-162.118,4587.9759,9,9,"rot"],[-190.5462,4540.2122,9,8,"cul"],[-151.6207,4601.7094,8,8,"rot"],[-155.874,4468.5038,8,8,"cul"],[-182.9363,4605.9551,10,10,"salle"],[-209.8682,4584.2152,11,8,"salle"],[-187.864,4573.515,10,8,"cul"],[-123.3803,4587.5256,8,8,"rot"],[-111.3923,4577.1489,10,9,"cul"],[-111.1636,4550.762,8,8,"salle"],[-93.3064,4551.2337,11,11,"salle"],[-104.3673,4536.071,8,10,"cul"],[-136.9129,4595.7875,8,9,"cul"],[-120.0,4530.25,7,7,"down"],[-240.0,4555.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 1","point":[-120.0,4528.0,4.6],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 3","point":[-240.0,4553.0,9.2],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":340.664,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les écluses","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":3,"height":4.6,"h":9.2,"key":"tour-03","prev":"tour-02","next":"tour-04","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Des sas rectangulaires se suivent en chicane. Le chemin longe le flanc nord d’un canal de service avant une dernière volée à l’est.","width":3.8,"spine":[[-240.0,4553.0,9.2],[-240.0,4575.0,9.2],[-204.0,4575.0,9.2],[-204.0,4540.0,9.2],[-188.0,4540.0,9.2],[-188.0,4495.0,9.2],[-230.0,4495.0,9.2],[-230.0,4450.0,9.2],[-158.0,4450.0,9.2],[-158.0,4477.0,9.2],[-120.0,4477.0,9.2],[-120.0,4458.0,9.2],[-119.49933,4458.05641,9.36429],[-119.02376,4458.22282,9.52857],[-118.59715,4458.49088,9.69286],[-118.24088,4458.84715,9.85714],[-117.97282,4459.27376,10.02143],[-117.80641,4459.74933,10.18571],[-117.75,4460.25,10.35],[-117.80641,4460.75067,10.51429],[-117.97282,4461.22624,10.67857],[-118.24088,4461.65285,10.84286],[-118.59715,4462.00912,11.00714],[-119.02376,4462.27718,11.17143],[-119.49933,4462.44359,11.33571],[-120.0,4462.5,11.5],[-120.50067,4462.44359,11.66429],[-120.97624,4462.27718,11.82857],[-121.40285,4462.00912,11.99286],[-121.75912,4461.65285,12.15714],[-122.02718,4461.22624,12.32143],[-122.19359,4460.75067,12.48571],[-122.25,4460.25,12.65],[-122.19359,4459.74933,12.81429],[-122.02718,4459.27376,12.97857],[-121.75912,4458.84715,13.14286],[-121.40285,4458.49088,13.30714],[-120.97624,4458.22282,13.47143],[-120.50067,4458.05641,13.63571],[-120.0,4458.0,13.8]],"annexes":[[[-204.0,4575.0],[-194.0,4580.0]],[[-194.0,4580.0],[-194.0,4594.0]],[[-194.0,4580.0],[-180.0,4580.0]],[[-188.0,4540.0],[-180.0,4552.0]],[[-180.0,4552.0],[-180.0,4566.0]],[[-180.0,4566.0],[-166.0,4566.0]],[[-188.0,4495.0],[-180.0,4482.0]],[[-180.0,4482.0],[-194.0,4482.0]],[[-194.0,4482.0],[-208.0,4482.0]],[[-208.0,4482.0],[-208.0,4468.0]],[[-180.0,4580.0],[-180.0,4594.0]],[[-120.0,4477.0],[-110.0,4482.0]],[[-110.0,4482.0],[-110.0,4496.0]],[[-188.0,4495.0],[-166.0,4496.0]],[[-166.0,4496.0],[-152.0,4496.0]],[[-152.0,4496.0],[-152.0,4510.0]],[[-110.0,4482.0],[-96.0,4482.0]],[[-230.0,4495.0],[-236.0,4510.0]],[[-194.0,4482.0],[-194.0,4468.0]],[[-194.0,4468.0],[-180.0,4468.0]],[[-180.0,4566.0],[-166.0,4552.0]],[[-166.0,4552.0],[-166.0,4538.0]],[[-166.0,4538.0],[-166.0,4524.0]],[[-166.0,4524.0],[-166.0,4510.0]],[[-204.0,4540.0],[-208.0,4524.0]],[[-208.0,4524.0],[-222.0,4524.0]],[[-222.0,4524.0],[-236.0,4524.0]],[[-222.0,4524.0],[-222.0,4510.0]],[[-222.0,4510.0],[-208.0,4510.0]],[[-236.0,4524.0],[-250.0,4524.0]],[[-250.0,4524.0],[-264.0,4524.0]],[[-264.0,4524.0],[-264.0,4510.0]],[[-264.0,4510.0],[-264.0,4496.0]],[[-194.0,4594.0],[-208.0,4594.0]],[[-208.0,4594.0],[-222.0,4594.0]],[[-264.0,4496.0],[-264.0,4482.0]],[[-264.0,4482.0],[-264.0,4468.0]],[[-180.0,4580.0],[-166.0,4580.0]],[[-208.0,4524.0],[-222.0,4538.0]],[[-222.0,4538.0],[-236.0,4538.0]],[[-236.0,4538.0],[-250.0,4538.0]],[[-250.0,4538.0],[-264.0,4538.0]],[[-166.0,4510.0],[-152.0,4524.0]],[[-152.0,4524.0],[-138.0,4524.0]],[[-152.0,4496.0],[-138.0,4496.0]],[[-138.0,4496.0],[-138.0,4510.0]],[[-180.0,4580.0],[-166.0,4594.0]],[[-166.0,4594.0],[-152.0,4594.0]],[[-152.0,4594.0],[-152.0,4580.0]],[[-152.0,4580.0],[-152.0,4566.0]],[[-152.0,4566.0],[-138.0,4566.0]],[[-166.0,4552.0],[-152.0,4552.0]],[[-152.0,4552.0],[-152.0,4538.0]],[[-152.0,4538.0],[-138.0,4538.0]],[[-138.0,4538.0],[-124.0,4538.0]],[[-124.0,4538.0],[-110.0,4538.0]],[[-110.0,4538.0],[-110.0,4552.0]],[[-152.0,4538.0],[-138.0,4552.0]],[[-138.0,4552.0],[-124.0,4552.0]],[[-110.0,4496.0],[-110.0,4510.0]],[[-110.0,4510.0],[-96.0,4510.0]],[[-96.0,4510.0],[-96.0,4496.0]],[[-96.0,4510.0],[-96.0,4524.0]],[[-96.0,4524.0],[-96.0,4538.0]],[[-96.0,4538.0],[-96.0,4552.0]],[[-230.0,4450.0],[-236.0,4440.0]],[[-236.0,4440.0],[-250.0,4454.0]],[[-250.0,4454.0],[-250.0,4468.0]],[[-250.0,4468.0],[-250.0,4482.0]],[[-250.0,4482.0],[-250.0,4496.0]],[[-250.0,4496.0],[-250.0,4510.0]],[[-110.0,4538.0],[-110.0,4524.0]],[[-110.0,4524.0],[-124.0,4524.0]],[[-124.0,4524.0],[-124.0,4510.0]],[[-124.0,4510.0],[-124.0,4496.0]],[[-152.0,4566.0],[-138.0,4580.0]],[[-138.0,4580.0],[-124.0,4580.0]],[[-152.0,4580.0],[-138.0,4594.0]],[[-96.0,4482.0],[-96.0,4468.0]],[[-124.0,4580.0],[-124.0,4566.0]],[[-124.0,4566.0],[-110.0,4566.0]],[[-236.0,4440.0],[-222.0,4426.0]],[[-222.0,4426.0],[-208.0,4426.0]],[[-208.0,4426.0],[-194.0,4426.0]],[[-194.0,4426.0],[-180.0,4426.0]],[[-180.0,4426.0],[-166.0,4426.0]],[[-166.0,4426.0],[-152.0,4426.0]],[[-152.0,4426.0],[-138.0,4426.0]],[[-138.0,4426.0],[-138.0,4440.0]],[[-138.0,4440.0],[-152.0,4440.0]],[[-152.0,4440.0],[-138.0,4454.0]],[[-250.0,4538.0],[-264.0,4552.0]],[[-138.0,4454.0],[-124.0,4440.0]],[[-222.0,4538.0],[-222.0,4552.0]]],"pieces":[[-194.0,4580.0,9,9,"salle"],[-180.0,4580.0,8,11,"salle"],[-180.0,4566.0,10,8,"salle"],[-166.0,4566.0,9,8,"cul"],[-194.0,4482.0,11,10,"salle"],[-208.0,4468.0,9,9,"cul"],[-110.0,4482.0,10,8,"salle"],[-166.0,4496.0,10,11,"salle"],[-152.0,4496.0,11,9,"salle"],[-236.0,4510.0,8,11,"cul"],[-180.0,4468.0,10,11,"cul"],[-166.0,4552.0,10,8,"salle"],[-208.0,4524.0,8,11,"salle"],[-222.0,4524.0,10,8,"salle"],[-236.0,4524.0,11,10,"salle"],[-208.0,4510.0,9,10,"cul"],[-250.0,4524.0,11,11,"salle"],[-264.0,4510.0,8,10,"salle"],[-222.0,4594.0,11,10,"cul"],[-264.0,4482.0,8,9,"salle"],[-264.0,4468.0,10,10,"cul"],[-222.0,4538.0,10,8,"salle"],[-250.0,4538.0,8,11,"salle"],[-138.0,4524.0,8,9,"cul"],[-138.0,4510.0,11,9,"cul"],[-166.0,4594.0,9,8,"salle"],[-152.0,4566.0,9,11,"salle"],[-138.0,4566.0,8,9,"cul"],[-152.0,4538.0,8,10,"salle"],[-110.0,4538.0,8,10,"salle"],[-110.0,4552.0,10,10,"cul"],[-124.0,4552.0,11,9,"cul"],[-110.0,4510.0,9,8,"salle"],[-96.0,4510.0,10,10,"salle"],[-96.0,4496.0,9,10,"cul"],[-96.0,4524.0,11,8,"salle"],[-96.0,4552.0,9,11,"cul"],[-236.0,4440.0,11,8,"salle"],[-250.0,4468.0,10,11,"salle"],[-250.0,4482.0,8,10,"salle"],[-250.0,4496.0,8,8,"salle"],[-250.0,4510.0,8,11,"cul"],[-124.0,4496.0,10,11,"cul"],[-138.0,4594.0,9,11,"cul"],[-96.0,4468.0,9,10,"cul"],[-110.0,4566.0,11,8,"cul"],[-166.0,4426.0,10,10,"salle"],[-152.0,4440.0,11,11,"salle"],[-264.0,4552.0,11,8,"cul"],[-124.0,4440.0,9,11,"cul"],[-222.0,4552.0,10,11,"cul"],[-240.0,4555.25,7,7,"down"],[-120.0,4460.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 2","point":[-240.0,4553.0,9.2],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 4","point":[-120.0,4458.0,13.8],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":411.108,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Le puits du levant","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":4,"height":4.6,"h":13.8,"key":"tour-04","prev":"tour-03","next":"tour-05","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"La nef orientale a trois branches brisées. Il faut longer son puits, rejoindre la lumière du sud et revenir vers le palier du nord-ouest.","width":5.2,"spine":[[-120.0,4458.0,13.8],[-103.0,4485.0,13.8],[-119.0,4512.0,13.8],[-103.0,4537.0,13.8],[-126.0,4569.0,13.8],[-162.0,4567.0,13.8],[-180.0,4534.0,13.8],[-161.0,4504.0,13.8],[-180.0,4474.0,13.8],[-216.0,4474.0,13.8],[-231.0,4449.0,13.8],[-230.49933,4449.05641,13.96429],[-230.02376,4449.22282,14.12857],[-229.59715,4449.49088,14.29286],[-229.24088,4449.84715,14.45714],[-228.97282,4450.27376,14.62143],[-228.80641,4450.74933,14.78571],[-228.75,4451.25,14.95],[-228.80641,4451.75067,15.11429],[-228.97282,4452.22624,15.27857],[-229.24088,4452.65285,15.44286],[-229.59715,4453.00912,15.60714],[-230.02376,4453.27718,15.77143],[-230.49933,4453.44359,15.93571],[-231.0,4453.5,16.1],[-231.50067,4453.44359,16.26429],[-231.97624,4453.27718,16.42857],[-232.40285,4453.00912,16.59286],[-232.75912,4452.65285,16.75714],[-233.02718,4452.22624,16.92143],[-233.19359,4451.75067,17.08571],[-233.25,4451.25,17.25],[-233.19359,4450.74933,17.41429],[-233.02718,4450.27376,17.57857],[-232.75912,4449.84715,17.74286],[-232.40285,4449.49088,17.90714],[-231.97624,4449.22282,18.07143],[-231.50067,4449.05641,18.23571],[-231.0,4449.0,18.4]],"annexes":[[[-216.0,4474.0],[-208.5,4460.6366]],[[-208.5,4460.6366],[-199.0,4444.1821]],[[-199.0,4444.1821],[-208.5,4427.7276]],[[-208.5,4460.6366],[-189.5,4460.6366]],[[-216.0,4474.0],[-227.5,4493.5455]],[[-227.5,4493.5455],[-208.5,4493.5455]],[[-208.5,4493.5455],[-189.5,4493.5455]],[[-161.0,4504.0],[-151.5,4493.5455]],[[-151.5,4493.5455],[-142.0,4510.0]],[[-189.5,4460.6366],[-170.5,4460.6366]],[[-170.5,4460.6366],[-161.0,4477.091]],[[-199.0,4444.1821],[-189.5,4427.7276]],[[-189.5,4427.7276],[-180.0,4444.1821]],[[-103.0,4537.0],[-94.5,4526.4545]],[[-170.5,4460.6366],[-161.0,4444.1821]],[[-161.0,4444.1821],[-170.5,4427.7276]],[[-170.5,4427.7276],[-151.5,4427.7276]],[[-151.5,4427.7276],[-132.5,4427.7276]],[[-132.5,4427.7276],[-142.0,4444.1821]],[[-142.0,4444.1821],[-123.0,4444.1821]],[[-142.0,4444.1821],[-151.5,4460.6366]],[[-216.0,4474.0],[-237.0,4477.091]],[[-237.0,4477.091],[-256.0,4477.091]],[[-256.0,4477.091],[-246.5,4493.5455]],[[-246.5,4493.5455],[-265.5,4493.5455]],[[-265.5,4493.5455],[-256.0,4510.0]],[[-256.0,4510.0],[-237.0,4510.0]],[[-237.0,4510.0],[-218.0,4510.0]],[[-218.0,4510.0],[-227.5,4526.4545]],[[-227.5,4526.4545],[-208.5,4526.4545]],[[-208.5,4526.4545],[-218.0,4542.909]],[[-218.0,4542.909],[-227.5,4559.3634]],[[-256.0,4477.091],[-246.5,4460.6366]],[[-126.0,4569.0],[-123.0,4542.909]],[[-123.0,4542.909],[-142.0,4542.909]],[[-142.0,4542.909],[-151.5,4526.4545]],[[-151.5,4526.4545],[-132.5,4526.4545]],[[-151.5,4526.4545],[-161.0,4542.909]],[[-126.0,4569.0],[-132.5,4592.2724]],[[-132.5,4592.2724],[-151.5,4592.2724]],[[-151.5,4592.2724],[-170.5,4592.2724]],[[-170.5,4592.2724],[-180.0,4575.8179]],[[-180.0,4575.8179],[-189.5,4559.3634]],[[-189.5,4559.3634],[-208.5,4559.3634]],[[-161.0,4477.091],[-142.0,4477.091]],[[-142.0,4477.091],[-123.0,4477.091]],[[-123.0,4477.091],[-132.5,4493.5455]],[[-208.5,4559.3634],[-218.0,4575.8179]],[[-218.0,4575.8179],[-199.0,4575.8179]],[[-227.5,4559.3634],[-237.0,4542.909]],[[-237.0,4542.909],[-246.5,4559.3634]],[[-94.5,4526.4545],[-85.0,4510.0]],[[-246.5,4559.3634],[-237.0,4575.8179]],[[-237.0,4575.8179],[-227.5,4592.2724]],[[-227.5,4592.2724],[-208.5,4592.2724]],[[-208.5,4592.2724],[-189.5,4592.2724]],[[-161.0,4504.0],[-180.0,4510.0]],[[-180.0,4510.0],[-199.0,4510.0]],[[-227.5,4526.4545],[-246.5,4526.4545]],[[-246.5,4526.4545],[-256.0,4542.909]],[[-256.0,4542.909],[-265.5,4526.4545]],[[-265.5,4526.4545],[-275.0,4510.0]],[[-208.5,4526.4545],[-199.0,4542.909]],[[-199.0,4444.1821],[-218.0,4444.1821]],[[-218.0,4444.1821],[-227.5,4427.7276]]],"pieces":[[-208.5,4460.6366,10,8,"salle"],[-199.0,4444.1821,8,8,"salle"],[-208.5,4427.7276,11,11,"cul"],[-189.5,4460.6366,9,8,"salle"],[-189.5,4493.5455,11,10,"cul"],[-151.5,4493.5455,11,9,"salle"],[-142.0,4510.0,11,11,"cul"],[-170.5,4460.6366,9,8,"salle"],[-180.0,4444.1821,11,8,"cul"],[-94.5,4526.4545,10,11,"salle"],[-142.0,4444.1821,10,10,"salle"],[-123.0,4444.1821,11,10,"cul"],[-151.5,4460.6366,8,9,"cul"],[-256.0,4477.091,8,10,"salle"],[-246.5,4493.5455,8,9,"salle"],[-227.5,4526.4545,10,11,"salle"],[-208.5,4526.4545,8,10,"salle"],[-218.0,4542.909,9,10,"salle"],[-246.5,4460.6366,9,8,"cul"],[-151.5,4526.4545,9,10,"salle"],[-132.5,4526.4545,10,11,"cul"],[-161.0,4542.909,9,9,"cul"],[-189.5,4559.3634,11,11,"salle"],[-132.5,4493.5455,10,8,"cul"],[-199.0,4575.8179,9,9,"cul"],[-246.5,4559.3634,9,10,"salle"],[-85.0,4510.0,11,11,"cul"],[-237.0,4575.8179,11,9,"salle"],[-189.5,4592.2724,10,9,"cul"],[-180.0,4510.0,8,9,"salle"],[-199.0,4510.0,9,8,"cul"],[-275.0,4510.0,8,10,"cul"],[-199.0,4542.909,8,11,"cul"],[-227.5,4427.7276,8,10,"cul"],[-120.0,4460.25,7,7,"down"],[-231.0,4451.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 3","point":[-120.0,4458.0,13.8],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 5","point":[-231.0,4449.0,18.4],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":356.309,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"La galerie des reflets","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":5,"height":4.6,"h":18.4,"key":"tour-05","prev":"tour-04","next":"tour-06","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Une courbe enroulée ramène vers la lumière du milieu. À son extrémité occidentale, deux petits couloirs coudés encadrent le départ de l’escalier.","width":3.6,"spine":[[-231.0,4449.0,18.4],[-201.0,4439.0,18.4],[-165.0,4441.0,18.4],[-140.0,4456.0,18.4],[-126.0,4482.0,18.4],[-130.0,4513.0,18.4],[-155.0,4535.0,18.4],[-180.0,4543.0,18.4],[-206.0,4528.0,18.4],[-213.0,4503.0,18.4],[-239.0,4510.0,18.4],[-259.0,4534.0,18.4],[-258.49933,4534.05641,18.56429],[-258.02376,4534.22282,18.72857],[-257.59715,4534.49088,18.89286],[-257.24088,4534.84715,19.05714],[-256.97282,4535.27376,19.22143],[-256.80641,4535.74933,19.38571],[-256.75,4536.25,19.55],[-256.80641,4536.75067,19.71429],[-256.97282,4537.22624,19.87857],[-257.24088,4537.65285,20.04286],[-257.59715,4538.00912,20.20714],[-258.02376,4538.27718,20.37143],[-258.49933,4538.44359,20.53571],[-259.0,4538.5,20.7],[-259.50067,4538.44359,20.86429],[-259.97624,4538.27718,21.02857],[-260.40285,4538.00912,21.19286],[-260.75912,4537.65285,21.35714],[-261.02718,4537.22624,21.52143],[-261.19359,4536.75067,21.68571],[-261.25,4536.25,21.85],[-261.19359,4535.74933,22.01429],[-261.02718,4535.27376,22.17857],[-260.75912,4534.84715,22.34286],[-260.40285,4534.49088,22.50714],[-259.97624,4534.22282,22.67143],[-259.50067,4534.05641,22.83571],[-259.0,4534.0,23.0]],"annexes":[[[-239.0,4510.0],[-243.4074,4495.6994]],[[-243.4074,4495.6994],[-239.2307,4483.2283]],[[-239.2307,4483.2283],[-226.4777,4486.68]],[[-226.4777,4486.68],[-219.218,4475.8541]],[[-219.218,4475.8541],[-232.6291,4471.8533]],[[-243.4074,4495.6994],[-256.4376,4494.4664]],[[-256.4376,4494.4664],[-257.9518,4507.2595]],[[-201.0,4439.0],[-212.3288,4424.9362]],[[-212.3288,4424.9362],[-199.8939,4421.2012]],[[-199.8939,4421.2012],[-187.054,4419.2738]],[[-226.4777,4486.68],[-213.6261,4490.2444]],[[-232.6291,4471.8533],[-239.8317,4459.9583]],[[-130.0,4513.0],[-130.966,4527.311]],[[-130.0,4513.0],[-115.4712,4517.8124]],[[-115.4712,4517.8124],[-103.5624,4525.5336]],[[-213.6261,4490.2444],[-205.3895,4480.3964]],[[-205.3895,4480.3964],[-190.8174,4486.3572]],[[-140.0,4456.0],[-148.384,4468.7153]],[[-148.384,4468.7153],[-157.5351,4478.1201]],[[-157.5351,4478.1201],[-166.6873,4487.6668]],[[-205.3895,4480.3964],[-200.5657,4494.0924]],[[-200.5657,4494.0924],[-192.5776,4506.7132]],[[-192.5776,4506.7132],[-183.4424,4497.464]],[[-183.4424,4497.464],[-170.8647,4500.7508]],[[-170.8647,4500.7508],[-157.8334,4496.4116]],[[-157.8334,4496.4116],[-142.691,4498.6406]],[[-142.691,4498.6406],[-148.4009,4487.1418]],[[-243.4074,4495.6994],[-252.8383,4482.097]],[[-252.8383,4482.097],[-247.2522,4470.4888]],[[-183.4424,4497.464],[-178.591,4484.0382]],[[-178.591,4484.0382],[-181.853,4471.044]],[[-181.853,4471.044],[-185.2142,4458.2621]],[[-185.2142,4458.2621],[-197.9171,4461.1843]],[[-157.5351,4478.1201],[-159.6443,4462.1497]],[[-159.6443,4462.1497],[-169.1036,4472.5531]],[[-169.1036,4472.5531],[-172.1837,4458.5908]],[[-205.3895,4480.3964],[-194.4016,4473.7565]],[[-130.966,4527.311],[-136.8116,4538.9614]],[[-239.8317,4459.9583],[-253.1857,4455.918]],[[-253.1857,4455.918],[-260.1374,4466.8839]],[[-130.0,4513.0],[-115.2195,4504.663]],[[-253.1857,4455.918],[-244.7441,4446.0531]],[[-194.4016,4473.7565],[-209.4942,4467.1737]],[[-209.4942,4467.1737],[-213.3206,4454.1902]],[[-103.5624,4525.5336],[-102.0482,4512.7405]],[[-102.0482,4512.7405],[-89.2738,4502.946]],[[-89.2738,4502.946],[-91.2012,4490.1061]],[[-91.2012,4490.1061],[-94.9362,4477.6712]],[[-94.9362,4477.6712],[-100.4029,4465.8944]],[[-256.4376,4494.4664],[-269.0385,4491.2077]],[[-219.218,4475.8541],[-223.8729,4462.04]],[[-115.4712,4517.8124],[-118.3647,4530.6421]],[[-118.3647,4530.6421],[-123.7816,4542.6266]],[[-123.7816,4542.6266],[-112.7478,4549.5112]],[[-112.7478,4549.5112],[-99.8626,4553.1161]],[[-99.8626,4553.1161],[-106.8143,4564.082]],[[-106.8143,4564.082],[-120.1683,4560.0417]],[[-120.1683,4560.0417],[-115.2559,4573.9469]],[[-115.2559,4573.9469],[-125.0155,4582.51]],[[-125.0155,4582.51],[-129.2209,4569.2071]],[[-129.2209,4569.2071],[-139.6587,4576.7576]],[[-139.6587,4576.7576],[-151.1968,4582.4871]],[[-260.1374,4466.8839],[-265.4578,4478.7275]],[[-151.1968,4582.4871],[-163.5206,4586.2393]],[[-163.5206,4586.2393],[-160.1061,4598.7988]],[[-257.9518,4507.2595],[-270.7262,4517.054]],[[-270.7262,4517.054],[-270.8066,4504.0705]],[[-160.1061,4598.7988],[-172.946,4600.7262]],[[-172.946,4600.7262],[-185.9295,4600.8066]],[[-136.8116,4538.9614],[-145.3708,4548.792]],[[-145.3708,4548.792],[-141.2042,4562.1525]],[[-141.2042,4562.1525],[-131.5001,4553.2754]],[[-185.9295,4600.8066],[-176.294,4587.9119]],[[-176.294,4587.9119],[-177.9509,4574.9677]],[[-177.9509,4574.9677],[-181.3114,4561.9835]],[[-181.3114,4561.9835],[-191.0707,4574.0503]],[[-191.0707,4574.0503],[-189.1684,4587.4593]],[[-189.1684,4587.4593],[-201.7927,4584.8938]],[[-89.2738,4502.946],[-89.1934,4515.9295]],[[-89.1934,4515.9295],[-90.9615,4528.7923]],[[-90.9615,4528.7923],[-94.5422,4541.2725]],[[-112.7478,4549.5112],[-107.1617,4537.903]],[[-115.2195,4504.663],[-102.6602,4499.8727]],[[-102.6602,4499.8727],[-105.382,4487.2811]],[[-105.382,4487.2811],[-110.1391,4475.3093]],[[-110.1391,4475.3093],[-116.8018,4464.2837]],[[-116.8018,4464.2837],[-125.1884,4454.5051]],[[-125.1884,4454.5051],[-135.0701,4446.2403]],[[-135.0701,4446.2403],[-125.918,4436.8143]],[[-125.918,4436.8143],[-116.0531,4445.2559]],[[-116.0531,4445.2559],[-107.49,4455.0155]],[[-189.1684,4587.4593],[-198.7923,4599.0385]],[[-198.7923,4599.0385],[-211.2725,4595.4578]],[[-211.2725,4595.4578],[-213.8226,4580.2854]],[[-213.8226,4580.2854],[-215.4321,4564.4937]],[[-215.4321,4564.4937],[-203.7373,4570.5106]],[[-203.7373,4570.5106],[-206.1924,4554.9217]],[[-139.6587,4576.7576],[-135.8944,4589.5971]],[[-163.5206,4586.2393],[-164.9149,4573.2253]],[[-164.9149,4573.2253],[-152.4966,4568.8945]],[[-152.4966,4568.8945],[-156.1059,4556.1852]],[[-156.1059,4556.1852],[-168.3424,4560.6764]],[[-135.8944,4589.5971],[-147.6712,4595.0638]],[[-125.918,4436.8143],[-136.8839,4429.8626]],[[-136.8839,4429.8626],[-148.7275,4424.5422]],[[-180.0,4543.0],[-196.9113,4545.1427]],[[-196.9113,4545.1427],[-194.1979,4560.0242]],[[-196.9113,4545.1427],[-216.5411,4546.9966]],[[-140.0,4456.0],[-146.1774,4439.7146]],[[-216.5411,4546.9966],[-224.5938,4536.7469]],[[-224.5938,4536.7469],[-240.2119,4534.4852]],[[-206.1924,4554.9217],[-225.6763,4556.2458]],[[-225.6763,4556.2458],[-234.8116,4565.4949]],[[-234.8116,4565.4949],[-243.9469,4574.7441]],[[-243.9469,4574.7441],[-234.082,4583.1857]],[[-234.082,4583.1857],[-224.9299,4573.7597]],[[-224.9299,4573.7597],[-223.1161,4590.1374]],[[-243.9469,4574.7441],[-252.51,4564.9845]],[[-157.8334,4496.4116],[-154.0577,4508.2694]],[[-154.0577,4508.2694],[-167.4224,4513.2868]],[[-167.4224,4513.2868],[-176.5576,4522.536]],[[-176.5576,4522.536],[-189.1353,4519.2492]],[[-225.6763,4556.2458],[-234.0506,4546.1045]],[[-234.0506,4546.1045],[-249.8609,4544.6907]],[[-249.8609,4544.6907],[-243.1982,4555.7163]],[[-243.1982,4555.7163],[-259.5971,4554.1056]],[[-176.5576,4522.536],[-156.225,4520.5237]],[[-240.2119,4534.4852],[-229.8444,4524.8166]],[[-148.7275,4424.5422],[-161.2077,4420.9615]],[[-161.2077,4420.9615],[-174.0705,4419.1934]],[[-212.3288,4424.9362],[-224.1056,4430.4029]]],"pieces":[[-243.4074,4495.6994,9,10,"salle"],[-226.4777,4486.68,8,8,"salle"],[-219.218,4475.8541,11,9,"salle"],[-212.3288,4424.9362,9,10,"salle"],[-187.054,4419.2738,9,8,"cul"],[-115.4712,4517.8124,11,11,"salle"],[-205.3895,4480.3964,10,9,"salle"],[-190.8174,4486.3572,10,8,"cul"],[-157.5351,4478.1201,11,10,"salle"],[-166.6873,4487.6668,9,9,"cul"],[-183.4424,4497.464,11,10,"salle"],[-157.8334,4496.4116,11,10,"salle"],[-247.2522,4470.4888,9,10,"cul"],[-178.591,4484.0382,9,9,"salle"],[-181.853,4471.044,9,8,"salle"],[-197.9171,4461.1843,9,9,"cul"],[-172.1837,4458.5908,10,9,"cul"],[-136.8116,4538.9614,10,9,"salle"],[-253.1857,4455.918,8,10,"salle"],[-260.1374,4466.8839,11,9,"salle"],[-115.2195,4504.663,11,9,"salle"],[-244.7441,4446.0531,10,8,"cul"],[-209.4942,4467.1737,11,9,"salle"],[-213.3206,4454.1902,8,10,"cul"],[-102.0482,4512.7405,8,11,"salle"],[-89.2738,4502.946,9,10,"salle"],[-91.2012,4490.1061,8,10,"salle"],[-94.9362,4477.6712,11,10,"salle"],[-100.4029,4465.8944,10,9,"cul"],[-269.0385,4491.2077,8,10,"cul"],[-223.8729,4462.04,10,10,"cul"],[-118.3647,4530.6421,11,8,"salle"],[-112.7478,4549.5112,10,9,"salle"],[-139.6587,4576.7576,8,11,"salle"],[-151.1968,4582.4871,8,8,"salle"],[-265.4578,4478.7275,9,10,"cul"],[-163.5206,4586.2393,9,11,"salle"],[-270.8066,4504.0705,8,8,"cul"],[-145.3708,4548.792,8,11,"salle"],[-131.5001,4553.2754,11,9,"cul"],[-181.3114,4561.9835,9,11,"salle"],[-189.1684,4587.4593,8,8,"salle"],[-201.7927,4584.8938,10,8,"cul"],[-94.5422,4541.2725,8,9,"cul"],[-107.1617,4537.903,11,9,"cul"],[-125.1884,4454.5051,8,10,"salle"],[-125.918,4436.8143,8,9,"salle"],[-107.49,4455.0155,10,9,"cul"],[-198.7923,4599.0385,8,10,"salle"],[-135.8944,4589.5971,10,11,"salle"],[-156.1059,4556.1852,10,10,"salle"],[-168.3424,4560.6764,9,8,"cul"],[-147.6712,4595.0638,11,9,"cul"],[-194.1979,4560.0242,10,8,"cul"],[-146.1774,4439.7146,8,11,"cul"],[-225.6763,4556.2458,8,8,"salle"],[-243.9469,4574.7441,11,11,"salle"],[-234.082,4583.1857,10,9,"salle"],[-223.1161,4590.1374,9,11,"cul"],[-252.51,4564.9845,8,10,"cul"],[-176.5576,4522.536,10,10,"salle"],[-189.1353,4519.2492,10,9,"cul"],[-249.8609,4544.6907,9,10,"salle"],[-259.5971,4554.1056,11,10,"cul"],[-229.8444,4524.8166,9,11,"cul"],[-174.0705,4419.1934,8,9,"cul"],[-224.1056,4430.4029,9,8,"cul"],[-231.0,4451.25,7,7,"down"],[-259.0,4536.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 4","point":[-231.0,4449.0,18.4],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 6","point":[-259.0,4534.0,23.0],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":345.423,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les cales sèches","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":6,"height":4.6,"h":23.0,"key":"tour-06","prev":"tour-05","next":"tour-07","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Trois corridors parallèles desservent de larges cales voûtées. La circulation contourne les deux retours des cloisonnements.","width":5.7,"spine":[[-259.0,4534.0,23.0],[-233.0,4534.0,23.0],[-233.0,4475.0,23.0],[-205.0,4475.0,23.0],[-205.0,4558.0,23.0],[-163.0,4558.0,23.0],[-163.0,4461.0,23.0],[-126.0,4461.0,23.0],[-126.0,4544.0,23.0],[-146.0,4544.0,23.0],[-146.0,4582.0,23.0],[-145.49933,4582.05641,23.16429],[-145.02376,4582.22282,23.32857],[-144.59715,4582.49088,23.49286],[-144.24088,4582.84715,23.65714],[-143.97282,4583.27376,23.82143],[-143.80641,4583.74933,23.98571],[-143.75,4584.25,24.15],[-143.80641,4584.75067,24.31429],[-143.97282,4585.22624,24.47857],[-144.24088,4585.65285,24.64286],[-144.59715,4586.00912,24.80714],[-145.02376,4586.27718,24.97143],[-145.49933,4586.44359,25.13571],[-146.0,4586.5,25.3],[-146.50067,4586.44359,25.46429],[-146.97624,4586.27718,25.62857],[-147.40285,4586.00912,25.79286],[-147.75912,4585.65285,25.95714],[-148.02718,4585.22624,26.12143],[-148.19359,4584.75067,26.28571],[-148.25,4584.25,26.45],[-148.19359,4583.74933,26.61429],[-148.02718,4583.27376,26.77857],[-147.75912,4582.84715,26.94286],[-147.40285,4582.49088,27.10714],[-146.97624,4582.22282,27.27143],[-146.50067,4582.05641,27.43571],[-146.0,4582.0,27.6]],"annexes":[[[-163.0,4558.0],[-180.0,4573.0]],[[-180.0,4573.0],[-180.0,4594.0]],[[-180.0,4594.0],[-159.0,4594.0]],[[-159.0,4594.0],[-138.0,4594.0]],[[-138.0,4594.0],[-117.0,4573.0]],[[-117.0,4573.0],[-96.0,4552.0]],[[-96.0,4552.0],[-96.0,4531.0]],[[-163.0,4461.0],[-159.0,4447.0]],[[-180.0,4594.0],[-201.0,4594.0]],[[-201.0,4594.0],[-201.0,4573.0]],[[-201.0,4573.0],[-222.0,4573.0]],[[-205.0,4558.0],[-222.0,4552.0]],[[-222.0,4552.0],[-243.0,4552.0]],[[-243.0,4552.0],[-243.0,4573.0]],[[-243.0,4573.0],[-264.0,4552.0]],[[-243.0,4573.0],[-222.0,4594.0]],[[-159.0,4447.0],[-138.0,4447.0]],[[-205.0,4475.0],[-180.0,4468.0]],[[-180.0,4468.0],[-180.0,4447.0]],[[-180.0,4447.0],[-201.0,4447.0]],[[-201.0,4447.0],[-222.0,4447.0]],[[-96.0,4531.0],[-96.0,4510.0]],[[-96.0,4510.0],[-96.0,4489.0]],[[-96.0,4489.0],[-96.0,4468.0]],[[-96.0,4468.0],[-117.0,4447.0]],[[-117.0,4447.0],[-138.0,4426.0]],[[-138.0,4426.0],[-159.0,4426.0]],[[-159.0,4426.0],[-180.0,4426.0]],[[-180.0,4426.0],[-201.0,4426.0]],[[-201.0,4426.0],[-222.0,4426.0]],[[-222.0,4426.0],[-243.0,4447.0]],[[-243.0,4447.0],[-264.0,4468.0]],[[-264.0,4468.0],[-264.0,4489.0]],[[-264.0,4489.0],[-264.0,4510.0]],[[-163.0,4461.0],[-180.0,4489.0]],[[-180.0,4489.0],[-180.0,4510.0]],[[-180.0,4510.0],[-180.0,4531.0]]],"pieces":[[-180.0,4594.0,9,9,"rot"],[-96.0,4531.0,8,11,"salle"],[-222.0,4573.0,10,8,"cul"],[-243.0,4573.0,8,8,"rot"],[-264.0,4552.0,11,10,"cul"],[-222.0,4594.0,11,10,"cul"],[-138.0,4447.0,9,9,"cul"],[-222.0,4447.0,11,9,"cul"],[-159.0,4426.0,8,9,"salle"],[-222.0,4426.0,8,9,"salle"],[-264.0,4510.0,10,8,"cul"],[-180.0,4489.0,11,11,"salle"],[-180.0,4531.0,11,8,"cul"],[-259.0,4536.25,7,7,"down"],[-146.0,4584.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 5","point":[-259.0,4534.0,23.0],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 7","point":[-146.0,4582.0,27.6],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":527.108,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les bras de corail","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":7,"height":4.6,"h":27.6,"key":"tour-07","prev":"tour-06","next":"tour-08","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Des pièces étroites forment plusieurs fourches autour d’une ligne oblique. Les dalles sont poudrées de rose, la frise de pierre court sous le plafond.","width":3.4,"spine":[[-146.0,4582.0,27.6],[-174.0,4583.0,27.6],[-200.0,4563.0,27.6],[-226.0,4567.0,27.6],[-230.0,4534.0,27.6],[-192.0,4510.0,27.6],[-216.0,4482.0,27.6],[-202.0,4458.0,27.6],[-174.0,4464.0,27.6],[-148.0,4446.0,27.6],[-126.0,4469.0,27.6],[-107.0,4472.0,27.6],[-106.49933,4472.05641,27.76429],[-106.02376,4472.22282,27.92857],[-105.59715,4472.49088,28.09286],[-105.24088,4472.84715,28.25714],[-104.97282,4473.27376,28.42143],[-104.80641,4473.74933,28.58571],[-104.75,4474.25,28.75],[-104.80641,4474.75067,28.91429],[-104.97282,4475.22624,29.07857],[-105.24088,4475.65285,29.24286],[-105.59715,4476.00912,29.40714],[-106.02376,4476.27718,29.57143],[-106.49933,4476.44359,29.73571],[-107.0,4476.5,29.9],[-107.50067,4476.44359,30.06429],[-107.97624,4476.27718,30.22857],[-108.40285,4476.00912,30.39286],[-108.75912,4475.65285,30.55714],[-109.02718,4475.22624,30.72143],[-109.19359,4474.75067,30.88571],[-109.25,4474.25,31.05],[-109.19359,4473.74933,31.21429],[-109.02718,4473.27376,31.37857],[-108.75912,4472.84715,31.54286],[-108.40285,4472.49088,31.70714],[-107.97624,4472.22282,31.87143],[-107.50067,4472.05641,32.03571],[-107.0,4472.0,32.2]],"annexes":[[[-174.0,4464.0],[-187.0,4473.6269]],[[-187.0,4473.6269],[-180.0,4485.7513]],[[-174.0,4583.0],[-173.0,4594.8705]],[[-202.0,4458.0],[-215.0,4449.3782]],[[-215.0,4449.3782],[-208.0,4437.2539]],[[-174.0,4583.0],[-173.0,4570.6218]],[[-173.0,4570.6218],[-159.0,4570.6218]],[[-187.0,4473.6269],[-194.0,4485.7513]],[[-200.0,4563.0],[-201.0,4546.3731]],[[-208.0,4437.2539],[-215.0,4425.1295]],[[-215.0,4425.1295],[-201.0,4425.1295]],[[-201.0,4425.1295],[-194.0,4437.2539]],[[-194.0,4437.2539],[-180.0,4437.2539]],[[-180.0,4437.2539],[-173.0,4425.1295]],[[-173.0,4425.1295],[-166.0,4437.2539]],[[-166.0,4437.2539],[-173.0,4449.3782]],[[-208.0,4437.2539],[-222.0,4437.2539]],[[-222.0,4437.2539],[-229.0,4449.3782]],[[-202.0,4458.0],[-187.0,4449.3782]],[[-229.0,4449.3782],[-243.0,4449.3782]],[[-243.0,4449.3782],[-236.0,4461.5026]],[[-236.0,4461.5026],[-229.0,4473.6269]],[[-216.0,4482.0],[-236.0,4485.7513]],[[-236.0,4485.7513],[-243.0,4497.8756]],[[-243.0,4497.8756],[-236.0,4510.0]],[[-236.0,4510.0],[-229.0,4497.8756]],[[-229.0,4497.8756],[-222.0,4510.0]],[[-201.0,4425.1295],[-187.0,4425.1295]],[[-187.0,4425.1295],[-180.0,4413.0052]],[[-236.0,4510.0],[-243.0,4522.1244]],[[-243.0,4522.1244],[-250.0,4534.2487]],[[-250.0,4534.2487],[-264.0,4534.2487]],[[-264.0,4534.2487],[-257.0,4546.3731]],[[-243.0,4522.1244],[-250.0,4510.0]],[[-250.0,4510.0],[-257.0,4497.8756]],[[-159.0,4570.6218],[-152.0,4558.4974]],[[-257.0,4497.8756],[-264.0,4485.7513]],[[-264.0,4485.7513],[-271.0,4497.8756]],[[-148.0,4446.0],[-152.0,4461.5026]],[[-173.0,4425.1295],[-159.0,4425.1295]],[[-174.0,4464.0],[-159.0,4473.6269]],[[-159.0,4473.6269],[-166.0,4485.7513]],[[-200.0,4563.0],[-180.0,4558.4974]],[[-180.0,4558.4974],[-173.0,4546.3731]],[[-180.0,4485.7513],[-173.0,4497.8756]],[[-173.0,4497.8756],[-159.0,4497.8756]],[[-216.0,4482.0],[-222.0,4461.5026]],[[-200.0,4563.0],[-215.0,4546.3731]],[[-215.0,4546.3731],[-208.0,4534.2487]],[[-243.0,4497.8756],[-250.0,4485.7513]],[[-250.0,4485.7513],[-243.0,4473.6269]],[[-243.0,4473.6269],[-257.0,4473.6269]],[[-257.0,4473.6269],[-250.0,4461.5026]],[[-250.0,4461.5026],[-264.0,4461.5026]],[[-208.0,4534.2487],[-194.0,4534.2487]],[[-194.0,4534.2487],[-187.0,4522.1244]],[[-250.0,4534.2487],[-243.0,4546.3731]],[[-243.0,4546.3731],[-250.0,4558.4974]],[[-250.0,4558.4974],[-264.0,4558.4974]],[[-222.0,4437.2539],[-236.0,4437.2539]],[[-250.0,4558.4974],[-243.0,4570.6218]],[[-243.0,4570.6218],[-236.0,4582.7461]],[[-236.0,4582.7461],[-222.0,4582.7461]],[[-222.0,4582.7461],[-215.0,4594.8705]],[[-215.0,4594.8705],[-201.0,4594.8705]],[[-180.0,4485.7513],[-187.0,4497.8756]],[[-187.0,4497.8756],[-180.0,4510.0]],[[-180.0,4510.0],[-173.0,4522.1244]],[[-194.0,4534.2487],[-187.0,4546.3731]],[[-187.0,4546.3731],[-180.0,4534.2487]],[[-180.0,4534.2487],[-166.0,4534.2487]],[[-166.0,4534.2487],[-159.0,4546.3731]],[[-159.0,4546.3731],[-166.0,4558.4974]],[[-159.0,4546.3731],[-152.0,4534.2487]],[[-264.0,4534.2487],[-271.0,4522.1244]],[[-271.0,4522.1244],[-264.0,4510.0]],[[-159.0,4497.8756],[-152.0,4510.0]],[[-271.0,4522.1244],[-257.0,4522.1244]],[[-152.0,4510.0],[-159.0,4522.1244]],[[-200.0,4563.0],[-208.0,4582.7461]],[[-208.0,4582.7461],[-194.0,4582.7461]],[[-194.0,4582.7461],[-187.0,4594.8705]],[[-187.0,4594.8705],[-180.0,4606.9948]],[[-159.0,4522.1244],[-166.0,4510.0]],[[-159.0,4522.1244],[-145.0,4522.1244]],[[-145.0,4522.1244],[-131.0,4522.1244]],[[-131.0,4522.1244],[-138.0,4510.0]],[[-138.0,4510.0],[-145.0,4497.8756]],[[-145.0,4497.8756],[-138.0,4485.7513]],[[-138.0,4485.7513],[-152.0,4485.7513]],[[-152.0,4485.7513],[-145.0,4473.6269]],[[-148.0,4446.0],[-138.0,4437.2539]],[[-138.0,4437.2539],[-145.0,4425.1295]],[[-138.0,4437.2539],[-124.0,4437.2539]],[[-124.0,4437.2539],[-117.0,4449.3782]],[[-174.0,4583.0],[-159.0,4594.8705]],[[-138.0,4485.7513],[-131.0,4497.8756]],[[-131.0,4497.8756],[-117.0,4497.8756]],[[-117.0,4497.8756],[-103.0,4497.8756]],[[-103.0,4497.8756],[-96.0,4510.0]],[[-96.0,4510.0],[-103.0,4522.1244]],[[-103.0,4522.1244],[-110.0,4534.2487]],[[-110.0,4534.2487],[-96.0,4534.2487]],[[-96.0,4534.2487],[-89.0,4522.1244]],[[-96.0,4510.0],[-89.0,4497.8756]],[[-89.0,4497.8756],[-96.0,4485.7513]],[[-96.0,4485.7513],[-110.0,4485.7513]],[[-110.0,4485.7513],[-124.0,4485.7513]],[[-96.0,4534.2487],[-103.0,4546.3731]],[[-103.0,4546.3731],[-96.0,4558.4974]],[[-96.0,4558.4974],[-110.0,4558.4974]],[[-110.0,4558.4974],[-117.0,4570.6218]],[[-117.0,4570.6218],[-124.0,4582.7461]],[[-124.0,4582.7461],[-131.0,4570.6218]],[[-131.0,4570.6218],[-138.0,4558.4974]],[[-138.0,4558.4974],[-131.0,4546.3731]],[[-131.0,4546.3731],[-117.0,4546.3731]],[[-117.0,4546.3731],[-124.0,4558.4974]],[[-117.0,4546.3731],[-124.0,4534.2487]],[[-124.0,4534.2487],[-117.0,4522.1244]],[[-117.0,4522.1244],[-110.0,4510.0]],[[-110.0,4510.0],[-124.0,4510.0]],[[-124.0,4534.2487],[-138.0,4534.2487]],[[-138.0,4534.2487],[-145.0,4546.3731]]],"pieces":[[-187.0,4473.6269,10,10,"salle"],[-180.0,4485.7513,11,8,"salle"],[-208.0,4437.2539,8,9,"salle"],[-159.0,4570.6218,9,8,"salle"],[-194.0,4485.7513,11,8,"cul"],[-201.0,4425.1295,11,8,"salle"],[-173.0,4425.1295,10,8,"salle"],[-173.0,4449.3782,11,10,"cul"],[-222.0,4437.2539,9,10,"salle"],[-187.0,4449.3782,9,8,"cul"],[-243.0,4449.3782,10,9,"salle"],[-229.0,4473.6269,8,10,"cul"],[-243.0,4497.8756,11,9,"salle"],[-236.0,4510.0,10,11,"salle"],[-222.0,4510.0,10,10,"cul"],[-180.0,4413.0052,10,10,"cul"],[-243.0,4522.1244,8,10,"salle"],[-250.0,4534.2487,8,9,"salle"],[-264.0,4534.2487,11,11,"salle"],[-257.0,4546.3731,8,8,"cul"],[-152.0,4558.4974,10,8,"cul"],[-271.0,4497.8756,8,9,"cul"],[-152.0,4461.5026,11,9,"cul"],[-159.0,4425.1295,10,10,"cul"],[-166.0,4485.7513,10,11,"cul"],[-173.0,4546.3731,9,9,"cul"],[-222.0,4461.5026,11,9,"cul"],[-250.0,4485.7513,10,11,"salle"],[-250.0,4461.5026,9,11,"salle"],[-264.0,4461.5026,11,10,"cul"],[-194.0,4534.2487,10,9,"salle"],[-187.0,4522.1244,10,10,"cul"],[-250.0,4558.4974,11,11,"salle"],[-264.0,4558.4974,10,8,"cul"],[-236.0,4437.2539,10,10,"cul"],[-243.0,4570.6218,9,11,"salle"],[-236.0,4582.7461,9,9,"salle"],[-201.0,4594.8705,8,10,"cul"],[-187.0,4497.8756,11,9,"salle"],[-173.0,4522.1244,9,11,"cul"],[-180.0,4534.2487,9,9,"salle"],[-159.0,4546.3731,11,8,"salle"],[-166.0,4558.4974,11,11,"cul"],[-152.0,4534.2487,11,11,"cul"],[-271.0,4522.1244,8,8,"salle"],[-264.0,4510.0,10,11,"cul"],[-257.0,4522.1244,9,9,"cul"],[-159.0,4522.1244,10,10,"salle"],[-194.0,4582.7461,11,10,"salle"],[-180.0,4606.9948,8,11,"cul"],[-166.0,4510.0,9,10,"cul"],[-131.0,4522.1244,9,11,"salle"],[-145.0,4497.8756,9,11,"salle"],[-138.0,4485.7513,10,11,"salle"],[-152.0,4485.7513,9,11,"salle"],[-145.0,4473.6269,10,8,"cul"],[-138.0,4437.2539,11,11,"salle"],[-145.0,4425.1295,10,10,"cul"],[-117.0,4449.3782,9,10,"cul"],[-159.0,4594.8705,8,10,"cul"],[-103.0,4497.8756,9,8,"salle"],[-96.0,4510.0,11,10,"salle"],[-110.0,4534.2487,8,9,"salle"],[-96.0,4534.2487,9,9,"salle"],[-89.0,4522.1244,8,8,"cul"],[-96.0,4485.7513,11,10,"salle"],[-124.0,4485.7513,11,8,"cul"],[-110.0,4558.4974,9,10,"salle"],[-117.0,4546.3731,9,10,"salle"],[-124.0,4558.4974,9,10,"cul"],[-124.0,4534.2487,11,9,"salle"],[-124.0,4510.0,9,11,"cul"],[-145.0,4546.3731,10,11,"cul"],[-146.0,4584.25,7,7,"down"],[-107.0,4474.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 6","point":[-146.0,4582.0,27.6],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 8","point":[-107.0,4472.0,32.2],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":355.404,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les bassins étagés","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":8,"height":4.6,"h":32.2,"key":"tour-08","prev":"tour-07","next":"tour-09","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les cours se disposent sur deux couronnes. Les filets d’eau suivent les bords intérieurs. Une passerelle basse traverse la cour centrale.","width":5,"spine":[[-107.0,4472.0,32.2],[-145.0,4479.0,32.2],[-163.0,4452.0,32.2],[-200.0,4452.0,32.2],[-231.0,4476.0,32.2],[-243.0,4511.0,32.2],[-236.0,4545.0,32.2],[-207.0,4561.0,32.2],[-180.0,4541.0,32.2],[-180.0,4510.0,32.2],[-151.0,4510.0,32.2],[-134.0,4540.0,32.2],[-116.0,4562.0,32.2],[-115.49933,4562.05641,32.36429],[-115.02376,4562.22282,32.52857],[-114.59715,4562.49088,32.69286],[-114.24088,4562.84715,32.85714],[-113.97282,4563.27376,33.02143],[-113.80641,4563.74933,33.18571],[-113.75,4564.25,33.35],[-113.80641,4564.75067,33.51429],[-113.97282,4565.22624,33.67857],[-114.24088,4565.65285,33.84286],[-114.59715,4566.00912,34.00714],[-115.02376,4566.27718,34.17143],[-115.49933,4566.44359,34.33571],[-116.0,4566.5,34.5],[-116.50067,4566.44359,34.66429],[-116.97624,4566.27718,34.82857],[-117.40285,4566.00912,34.99286],[-117.75912,4565.65285,35.15714],[-118.02718,4565.22624,35.32143],[-118.19359,4564.75067,35.48571],[-118.25,4564.25,35.65],[-118.19359,4563.74933,35.81429],[-118.02718,4563.27376,35.97857],[-117.75912,4562.84715,36.14286],[-117.40285,4562.49088,36.30714],[-116.97624,4562.22282,36.47143],[-116.50067,4562.05641,36.63571],[-116.0,4562.0,36.8]],"annexes":[[[-134.0,4540.0],[-153.9046,4540.3155]],[[-145.0,4479.0],[-121.2973,4497.5906]],[[-207.0,4561.0],[-206.949,4539.5593]],[[-206.949,4539.5593],[-198.1894,4518.3154]],[[-198.1894,4518.3154],[-196.2961,4498.4052]],[[-196.2961,4498.4052],[-212.5921,4486.8105]],[[-212.5921,4486.8105],[-219.6356,4504.613]],[[-200.0,4452.0],[-198.0822,4474.3204]],[[-198.1894,4518.3154],[-217.599,4523.6496]],[[-180.0,4510.0],[-178.1067,4490.0898]],[[-178.1067,4490.0898],[-179.4298,4470.0041]],[[-243.0,4511.0],[-259.4647,4500.7605]],[[-207.0,4561.0],[-213.3432,4582.7202]],[[-163.0,4452.0],[-156.0339,4433.6742]],[[-200.0,4452.0],[-195.7686,4431.5695]],[[-180.0,4541.0],[-172.4806,4569.527]],[[-172.4806,4569.527],[-192.2164,4568.7432]],[[-121.2973,4497.5906],[-102.7143,4489.3378]],[[-102.7143,4489.3378],[-100.0039,4509.2071]],[[-100.0039,4509.2071],[-120.4486,4517.3237]],[[-120.4486,4517.3237],[-102.32,4529.1262]],[[-102.32,4529.1262],[-109.5169,4547.8436]],[[-163.0,4452.0],[-137.8054,4442.0322]],[[-137.8054,4442.0322],[-122.2281,4454.6609]],[[-195.7686,4431.5695],[-214.7781,4437.955]],[[-207.0,4561.0],[-230.3805,4572.1434]],[[-259.4647,4500.7605],[-259.2659,4520.8128]],[[-192.2164,4568.7432],[-194.2109,4588.7277]],[[-194.2109,4588.7277],[-174.1857,4589.7884]],[[-174.1857,4589.7884],[-154.5258,4585.8358]],[[-154.5258,4585.8358],[-136.4665,4577.1181]],[[-163.0,4452.0],[-175.7683,4430.112]],[[-214.7781,4437.955],[-231.6023,4448.8674]],[[-231.6023,4448.8674],[-245.1842,4463.6209]],[[-245.1842,4463.6209],[-254.6703,4481.2887]],[[-136.4665,4577.1181],[-153.5596,4563.8601]],[[-259.2659,4520.8128],[-254.0866,4540.1857]],[[-254.0866,4540.1857],[-244.2521,4557.662]]],"pieces":[[-153.9046,4540.3155,10,8,"cul"],[-198.1894,4518.3154,8,11,"salle"],[-219.6356,4504.613,10,10,"cul"],[-198.0822,4474.3204,10,9,"cul"],[-217.599,4523.6496,8,8,"cul"],[-179.4298,4470.0041,9,11,"cul"],[-213.3432,4582.7202,8,10,"cul"],[-156.0339,4433.6742,11,9,"cul"],[-102.7143,4489.3378,8,10,"salle"],[-120.4486,4517.3237,8,10,"salle"],[-109.5169,4547.8436,10,8,"cul"],[-137.8054,4442.0322,8,9,"salle"],[-122.2281,4454.6609,8,9,"cul"],[-214.7781,4437.955,11,8,"salle"],[-230.3805,4572.1434,11,8,"cul"],[-175.7683,4430.112,11,10,"cul"],[-254.6703,4481.2887,9,9,"cul"],[-153.5596,4563.8601,8,10,"cul"],[-244.2521,4557.662,8,9,"cul"],[-107.0,4474.25,7,7,"down"],[-116.0,4564.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 7","point":[-107.0,4472.0,32.2],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 9","point":[-116.0,4562.0,36.8],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":422.743,"stairs":[{"debut":12,"fin":40,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Le passage des herses","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":9,"height":4.6,"h":36.8,"key":"tour-09","prev":"tour-08","next":"tour-10","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Des ouvertures décalées, commandées par des herses levées, donnent sur une large galerie au sud de l’axe.","width":3.75,"spine":[[-116.0,4562.0,36.8],[-116.0,4522.0,36.8],[-154.0,4522.0,36.8],[-154.0,4484.0,36.8],[-122.0,4484.0,36.8],[-122.0,4456.0,36.8],[-185.0,4456.0,36.8],[-185.0,4486.0,36.8],[-215.0,4486.0,36.8],[-215.0,4540.0,36.8],[-168.0,4540.0,36.8],[-168.0,4573.0,36.8],[-167.49933,4573.05641,36.96429],[-167.02376,4573.22282,37.12857],[-166.59715,4573.49088,37.29286],[-166.24088,4573.84715,37.45714],[-165.97282,4574.27376,37.62143],[-165.80641,4574.74933,37.78571],[-165.75,4575.25,37.95],[-165.80641,4575.75067,38.11429],[-165.97282,4576.22624,38.27857],[-166.24088,4576.65285,38.44286],[-166.59715,4577.00912,38.60714],[-167.02376,4577.27718,38.77143],[-167.49933,4577.44359,38.93571],[-168.0,4577.5,39.1],[-168.50067,4577.44359,39.26429],[-168.97624,4577.27718,39.42857],[-169.40285,4577.00912,39.59286],[-169.75912,4576.65285,39.75714],[-170.02718,4576.22624,39.92143],[-170.19359,4575.75067,40.08571],[-170.25,4575.25,40.25],[-170.19359,4574.74933,40.41429],[-170.02718,4574.27376,40.57857],[-169.75912,4573.84715,40.74286],[-169.40285,4573.49088,40.90714],[-168.97624,4573.22282,41.07143],[-168.50067,4573.05641,41.23571],[-168.0,4573.0,41.4]],"annexes":[[[-168.0,4540.0],[-150.0,4540.0]],[[-150.0,4540.0],[-135.0,4540.0]],[[-135.0,4540.0],[-135.0,4555.0]],[[-135.0,4555.0],[-150.0,4555.0]],[[-215.0,4486.0],[-225.0,4480.0]],[[-135.0,4555.0],[-135.0,4570.0]],[[-135.0,4570.0],[-150.0,4570.0]],[[-150.0,4570.0],[-150.0,4585.0]],[[-150.0,4585.0],[-150.0,4600.0]],[[-150.0,4600.0],[-165.0,4600.0]],[[-150.0,4585.0],[-135.0,4585.0]],[[-135.0,4585.0],[-120.0,4585.0]],[[-120.0,4585.0],[-105.0,4570.0]],[[-105.0,4570.0],[-105.0,4555.0]],[[-185.0,4456.0],[-195.0,4450.0]],[[-195.0,4450.0],[-195.0,4435.0]],[[-195.0,4435.0],[-180.0,4435.0]],[[-185.0,4486.0],[-180.0,4495.0]],[[-180.0,4495.0],[-180.0,4510.0]],[[-180.0,4510.0],[-180.0,4525.0]],[[-180.0,4525.0],[-195.0,4525.0]],[[-195.0,4525.0],[-195.0,4510.0]],[[-180.0,4525.0],[-165.0,4525.0]],[[-116.0,4522.0],[-120.0,4510.0]],[[-225.0,4480.0],[-225.0,4465.0]],[[-225.0,4465.0],[-240.0,4465.0]],[[-240.0,4465.0],[-255.0,4465.0]],[[-225.0,4465.0],[-225.0,4450.0]],[[-225.0,4450.0],[-210.0,4450.0]],[[-210.0,4450.0],[-210.0,4465.0]],[[-210.0,4450.0],[-210.0,4435.0]],[[-210.0,4435.0],[-225.0,4435.0]],[[-225.0,4480.0],[-240.0,4480.0]],[[-240.0,4480.0],[-255.0,4480.0]],[[-120.0,4510.0],[-120.0,4495.0]],[[-120.0,4495.0],[-105.0,4495.0]],[[-105.0,4495.0],[-90.0,4495.0]],[[-90.0,4495.0],[-90.0,4480.0]],[[-165.0,4600.0],[-180.0,4600.0]],[[-255.0,4480.0],[-255.0,4495.0]],[[-255.0,4495.0],[-270.0,4495.0]],[[-270.0,4495.0],[-270.0,4480.0]],[[-120.0,4510.0],[-105.0,4510.0]],[[-240.0,4465.0],[-240.0,4450.0]],[[-240.0,4450.0],[-255.0,4450.0]],[[-255.0,4450.0],[-240.0,4435.0]],[[-255.0,4495.0],[-240.0,4495.0]],[[-240.0,4495.0],[-240.0,4510.0]],[[-240.0,4510.0],[-255.0,4510.0]],[[-180.0,4525.0],[-165.0,4510.0]],[[-165.0,4510.0],[-165.0,4495.0]],[[-165.0,4495.0],[-165.0,4480.0]],[[-255.0,4510.0],[-255.0,4525.0]],[[-255.0,4525.0],[-270.0,4525.0]],[[-270.0,4525.0],[-270.0,4540.0]],[[-270.0,4540.0],[-255.0,4540.0]],[[-255.0,4510.0],[-270.0,4510.0]],[[-168.0,4540.0],[-180.0,4555.0]],[[-180.0,4555.0],[-195.0,4555.0]],[[-122.0,4484.0],[-135.0,4495.0]],[[-135.0,4495.0],[-135.0,4510.0]],[[-195.0,4555.0],[-210.0,4555.0]],[[-210.0,4555.0],[-210.0,4570.0]],[[-210.0,4570.0],[-225.0,4570.0]],[[-210.0,4570.0],[-210.0,4585.0]],[[-210.0,4585.0],[-210.0,4600.0]],[[-210.0,4600.0],[-195.0,4600.0]],[[-195.0,4600.0],[-195.0,4585.0]],[[-195.0,4585.0],[-195.0,4570.0]],[[-195.0,4570.0],[-180.0,4585.0]],[[-210.0,4600.0],[-225.0,4585.0]],[[-116.0,4522.0],[-105.0,4525.0]],[[-105.0,4525.0],[-105.0,4540.0]],[[-105.0,4540.0],[-90.0,4540.0]],[[-90.0,4540.0],[-90.0,4525.0]],[[-90.0,4525.0],[-90.0,4510.0]],[[-180.0,4435.0],[-180.0,4420.0]],[[-180.0,4420.0],[-195.0,4420.0]],[[-180.0,4420.0],[-165.0,4420.0]],[[-165.0,4420.0],[-150.0,4420.0]],[[-150.0,4420.0],[-150.0,4435.0]],[[-150.0,4435.0],[-165.0,4435.0]],[[-150.0,4435.0],[-135.0,4435.0]],[[-135.0,4435.0],[-120.0,4435.0]],[[-120.0,4435.0],[-105.0,4450.0]],[[-105.0,4450.0],[-105.0,4465.0]],[[-105.0,4465.0],[-105.0,4480.0]],[[-195.0,4420.0],[-210.0,4420.0]],[[-225.0,4585.0],[-240.0,4585.0]],[[-240.0,4585.0],[-240.0,4570.0]],[[-240.0,4570.0],[-255.0,4570.0]],[[-255.0,4570.0],[-255.0,4555.0]],[[-255.0,4555.0],[-240.0,4555.0]],[[-240.0,4555.0],[-225.0,4555.0]],[[-225.0,4555.0],[-240.0,4540.0]],[[-240.0,4540.0],[-240.0,4525.0]]],"pieces":[[-135.0,4555.0,8,10,"salle"],[-150.0,4555.0,9,9,"cul"],[-225.0,4480.0,10,11,"salle"],[-150.0,4585.0,9,11,"salle"],[-105.0,4555.0,10,9,"cul"],[-180.0,4495.0,8,9,"salle"],[-180.0,4525.0,10,10,"salle"],[-195.0,4510.0,8,10,"cul"],[-165.0,4525.0,11,8,"cul"],[-120.0,4510.0,9,11,"salle"],[-225.0,4465.0,8,9,"salle"],[-240.0,4465.0,10,8,"salle"],[-255.0,4465.0,9,9,"cul"],[-210.0,4450.0,8,8,"salle"],[-210.0,4465.0,10,9,"cul"],[-225.0,4435.0,9,11,"cul"],[-105.0,4495.0,11,8,"salle"],[-90.0,4480.0,8,8,"cul"],[-180.0,4600.0,10,10,"cul"],[-255.0,4495.0,9,11,"salle"],[-270.0,4480.0,9,10,"cul"],[-105.0,4510.0,10,8,"cul"],[-240.0,4450.0,10,8,"salle"],[-240.0,4435.0,11,8,"cul"],[-240.0,4510.0,10,11,"salle"],[-255.0,4510.0,8,8,"salle"],[-165.0,4510.0,9,10,"salle"],[-165.0,4480.0,8,9,"cul"],[-255.0,4540.0,8,11,"cul"],[-270.0,4510.0,10,8,"cul"],[-135.0,4510.0,9,9,"cul"],[-210.0,4570.0,8,9,"salle"],[-225.0,4570.0,8,11,"cul"],[-210.0,4600.0,11,10,"salle"],[-180.0,4585.0,11,9,"cul"],[-225.0,4585.0,8,8,"salle"],[-105.0,4540.0,9,10,"salle"],[-90.0,4525.0,9,10,"salle"],[-90.0,4510.0,10,10,"cul"],[-180.0,4420.0,8,11,"salle"],[-150.0,4420.0,10,10,"salle"],[-150.0,4435.0,8,9,"salle"],[-165.0,4435.0,10,8,"cul"],[-105.0,4450.0,10,10,"salle"],[-105.0,4480.0,11,8,"cul"],[-210.0,4420.0,9,10,"cul"],[-225.0,4555.0,10,8,"salle"],[-240.0,4525.0,10,10,"cul"],[-116.0,4564.25,7,7,"down"],[-168.0,4575.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 8","point":[-116.0,4562.0,36.8],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 10","point":[-168.0,4573.0,41.4],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":447.108,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Le refuge central","kind":"tower","origin":"tour","renvois":[["plan:dix","Voir le refuge et la galerie de 20 m"]],"plan":"tour","fit":[-180.0,4510.0,35],"level":10,"height":4.6,"h":41.4,"key":"tour-10","prev":"tour-09","next":"tour-11","sources":[33],"dims":["C095","C096"],"appui":"Une galerie droite d’environ 20 m mène à une ouverture sur la gauche vers le milieu. Le niveau 10 abrite un refuge central.","dessin":"En remontant vers le nord, l’ouverture est à gauche à mi-galerie. Le refuge occupe le centre. La largeur de la galerie et la taille de l’abri sont proposées.","width":4,"spine":[[-168.0,4573.0,41.4],[-134.0,4570.0,41.4],[-125.0,4541.0,41.4],[-153.0,4541.0,41.4],[-168.0,4520.0,41.4],[-168.0,4510.0,41.4],[-168.0,4500.0,41.4],[-146.0,4478.0,41.4],[-165.0,4444.0,41.4],[-196.0,4436.0,41.4],[-225.0,4455.0,41.4],[-224.49933,4455.05641,41.56429],[-224.02376,4455.22282,41.72857],[-223.59715,4455.49088,41.89286],[-223.24088,4455.84715,42.05714],[-222.97282,4456.27376,42.22143],[-222.80641,4456.74933,42.38571],[-222.75,4457.25,42.55],[-222.80641,4457.75067,42.71429],[-222.97282,4458.22624,42.87857],[-223.24088,4458.65285,43.04286],[-223.59715,4459.00912,43.20714],[-224.02376,4459.27718,43.37143],[-224.49933,4459.44359,43.53571],[-225.0,4459.5,43.7],[-225.50067,4459.44359,43.86429],[-225.97624,4459.27718,44.02857],[-226.40285,4459.00912,44.19286],[-226.75912,4458.65285,44.35714],[-227.02718,4458.22624,44.52143],[-227.19359,4457.75067,44.68571],[-227.25,4457.25,44.85],[-227.19359,4456.74933,45.01429],[-227.02718,4456.27376,45.17857],[-226.75912,4455.84715,45.34286],[-226.40285,4455.49088,45.50714],[-225.97624,4455.22282,45.67143],[-225.50067,4455.05641,45.83571],[-225.0,4455.0,46.0]],"annexes":[[[-168.0,4510.0],[-180.0,4510.0]],[[-196.0,4436.0],[-181.053,4425.0065]],[[-181.053,4425.0065],[-163.9224,4426.5344]],[[-163.9224,4426.5344],[-147.45,4431.4793]],[[-147.45,4431.4793],[-132.3102,4439.6389]],[[-132.3102,4439.6389],[-147.9815,4450.0099]],[[-132.3102,4439.6389],[-134.0685,4459.8573]],[[-153.0,4541.0],[-171.4549,4542.9087]],[[-146.0,4478.0],[-164.5736,4479.7011]],[[-164.5736,4479.7011],[-180.4212,4476.0026]],[[-134.0,4570.0],[-137.8318,4583.8027]],[[-137.8318,4583.8027],[-153.5513,4590.7804]],[[-153.5513,4590.7804],[-170.3537,4594.4509]],[[-180.4212,4476.0026],[-180.6318,4459.0039]],[[-180.6318,4459.0039],[-197.156,4461.9722]],[[-197.156,4461.9722],[-211.821,4470.145]],[[-171.4549,4542.9087],[-155.1729,4554.549]],[[-155.1729,4554.549],[-170.9831,4560.1966]],[[-170.9831,4560.1966],[-187.7705,4560.4046]],[[-134.0685,4459.8573],[-123.0415,4472.8553]],[[-123.0415,4472.8553],[-108.4278,4464.1479]],[[-108.4278,4464.1479],[-100.6629,4479.4938]],[[-100.6629,4479.4938],[-115.5934,4488.1873]],[[-197.156,4461.9722],[-196.1723,4480.0926]],[[-196.1723,4480.0926],[-208.2186,4491.0339]],[[-208.2186,4491.0339],[-213.8003,4506.3202]],[[-213.8003,4506.3202],[-229.5907,4498.0937]],[[-229.5907,4498.0937],[-247.9135,4506.5713]],[[-115.5934,4488.1873],[-96.1461,4496.0887]],[[-171.4549,4542.9087],[-187.7271,4543.1103]],[[-153.0,4541.0],[-148.0625,4521.6618]],[[-229.5907,4498.0937],[-244.9272,4489.7897]],[[-244.9272,4489.7897],[-264.1728,4498.1705]],[[-264.1728,4498.1705],[-260.0685,4481.4688]],[[-134.0685,4459.8573],[-119.1228,4450.6791]],[[-115.5934,4488.1873],[-112.1923,4504.8898]],[[-112.1923,4504.8898],[-129.1259,4513.5816]],[[-129.1259,4513.5816],[-146.3013,4505.4839]],[[-146.3013,4505.4839],[-130.7195,4496.8687]],[[-260.0685,4481.4688],[-252.6862,4465.9352]],[[-252.6862,4465.9352],[-242.3282,4452.2055]],[[-242.3282,4452.2055],[-229.4184,4440.842]],[[-229.4184,4440.842],[-214.4854,4432.3099]],[[-242.3282,4452.2055],[-237.8613,4474.2779]],[[-237.8613,4474.2779],[-223.0378,4482.6367]],[[-229.5907,4498.0937],[-230.7697,4514.8409]],[[-230.7697,4514.8409],[-246.6326,4523.5685]],[[-170.3537,4594.4509],[-187.551,4594.6639]],[[-187.551,4594.6639],[-204.4392,4591.4109]],[[-204.4392,4591.4109],[-220.3268,4584.8248]],[[-220.3268,4584.8248],[-234.5634,4575.1754]],[[-234.5634,4575.1754],[-219.2848,4565.5041]],[[-219.2848,4565.5041],[-203.7158,4555.1504]],[[-153.0,4541.0],[-133.0453,4529.9063]],[[-247.9135,4506.5713],[-264.8311,4515.3565]],[[-264.8311,4515.3565],[-262.0163,4532.3233]],[[-262.0163,4532.3233],[-255.8438,4548.3761]],[[-255.8438,4548.3761],[-246.5662,4562.8577]],[[-246.5662,4562.8577],[-231.8539,4553.9906]],[[-231.8539,4553.9906],[-217.0911,4545.0036]],[[-217.0911,4545.0036],[-202.2292,4535.7267]],[[-202.2292,4535.7267],[-211.6387,4522.4495]],[[-211.6387,4522.4495],[-226.4471,4531.0635]],[[-203.7158,4555.1504],[-204.2473,4573.5301]],[[-204.2473,4573.5301],[-187.6862,4577.5642]],[[-134.0,4570.0],[-112.1447,4561.1923]],[[-112.1447,4561.1923],[-103.2287,4546.4852]],[[-103.2287,4546.4852],[-97.4558,4530.2844]],[[-97.4558,4530.2844],[-113.0517,4521.9134]],[[-113.0517,4521.9134],[-95.0623,4513.2532]],[[-246.5662,4562.8577],[-241.1648,4539.713]]],"pieces":[[-180.0,4510.0,13,13,"repos"],[-132.3102,4439.6389,9,9,"rot"],[-147.9815,4450.0099,8,9,"cul"],[-134.0685,4459.8573,8,8,"rot"],[-171.4549,4542.9087,8,8,"rot"],[-180.6318,4459.0039,9,9,"salle"],[-197.156,4461.9722,9,9,"rot"],[-211.821,4470.145,10,10,"cul"],[-187.7705,4560.4046,10,11,"cul"],[-100.6629,4479.4938,8,8,"salle"],[-115.5934,4488.1873,8,8,"rot"],[-213.8003,4506.3202,11,8,"salle"],[-229.5907,4498.0937,8,8,"rot"],[-96.1461,4496.0887,9,8,"cul"],[-187.7271,4543.1103,11,8,"cul"],[-148.0625,4521.6618,11,10,"cul"],[-119.1228,4450.6791,10,10,"cul"],[-130.7195,4496.8687,11,11,"cul"],[-242.3282,4452.2055,10,10,"rot"],[-229.4184,4440.842,8,8,"salle"],[-214.4854,4432.3099,9,11,"cul"],[-223.0378,4482.6367,10,10,"cul"],[-246.6326,4523.5685,8,9,"cul"],[-187.551,4594.6639,10,9,"salle"],[-234.5634,4575.1754,10,10,"salle"],[-133.0453,4529.9063,11,8,"cul"],[-262.0163,4532.3233,9,8,"salle"],[-246.5662,4562.8577,8,8,"rot"],[-202.2292,4535.7267,10,9,"salle"],[-226.4471,4531.0635,11,10,"cul"],[-187.6862,4577.5642,8,9,"cul"],[-112.1447,4561.1923,9,8,"salle"],[-113.0517,4521.9134,10,11,"salle"],[-95.0623,4513.2532,11,8,"cul"],[-241.1648,4539.713,10,9,"cul"],[-168.0,4575.25,7,7,"down"],[-225.0,4457.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 9","point":[-168.0,4573.0,41.4],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 11","point":[-225.0,4455.0,46.0],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":289.158,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"La galerie des prismes","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":11,"height":4.6,"h":46.0,"key":"tour-11","prev":"tour-10","next":"tour-12","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"La galerie traverse les salles en prisme dans la moitié sud. À l’ouest du puits, les pierres sont plus épaisses et percent trois voûtes successives.","width":4.4,"spine":[[-225.0,4455.0,46.0],[-253.0,4488.0,46.0],[-234.0,4512.0,46.0],[-252.0,4542.0,46.0],[-222.0,4563.0,46.0],[-194.0,4555.0,46.0],[-172.0,4570.0,46.0],[-138.0,4552.0,46.0],[-152.0,4524.0,46.0],[-134.0,4495.0,46.0],[-105.0,4505.0,46.0],[-104.49933,4505.05641,46.16429],[-104.02376,4505.22282,46.32857],[-103.59715,4505.49088,46.49286],[-103.24088,4505.84715,46.65714],[-102.97282,4506.27376,46.82143],[-102.80641,4506.74933,46.98571],[-102.75,4507.25,47.15],[-102.80641,4507.75067,47.31429],[-102.97282,4508.22624,47.47857],[-103.24088,4508.65285,47.64286],[-103.59715,4509.00912,47.80714],[-104.02376,4509.27718,47.97143],[-104.49933,4509.44359,48.13571],[-105.0,4509.5,48.3],[-105.50067,4509.44359,48.46429],[-105.97624,4509.27718,48.62857],[-106.40285,4509.00912,48.79286],[-106.75912,4508.65285,48.95714],[-107.02718,4508.22624,49.12143],[-107.19359,4507.75067,49.28571],[-107.25,4507.25,49.45],[-107.19359,4506.74933,49.61429],[-107.02718,4506.27376,49.77857],[-106.75912,4505.84715,49.94286],[-106.40285,4505.49088,50.10714],[-105.97624,4505.22282,50.27143],[-105.50067,4505.05641,50.43571],[-105.0,4505.0,50.6]],"annexes":[[[-194.0,4555.0],[-196.0,4537.7128]],[[-196.0,4537.7128],[-188.0,4523.8564]],[[-188.0,4523.8564],[-180.0,4537.7128]],[[-180.0,4537.7128],[-164.0,4537.7128]],[[-172.0,4570.0],[-188.0,4579.282]],[[-164.0,4537.7128],[-172.0,4523.8564]],[[-172.0,4523.8564],[-164.0,4510.0]],[[-134.0,4495.0],[-148.0,4482.2872]],[[-188.0,4523.8564],[-196.0,4510.0]],[[-196.0,4510.0],[-180.0,4510.0]],[[-152.0,4524.0],[-132.0,4537.7128]],[[-132.0,4537.7128],[-124.0,4551.5692]],[[-196.0,4510.0],[-212.0,4510.0]],[[-212.0,4510.0],[-220.0,4523.8564]],[[-196.0,4510.0],[-204.0,4496.1436]],[[-196.0,4537.7128],[-204.0,4523.8564]],[[-204.0,4523.8564],[-212.0,4537.7128]],[[-180.0,4537.7128],[-172.0,4551.5692]],[[-212.0,4537.7128],[-228.0,4537.7128]],[[-252.0,4542.0],[-268.0,4523.8564]],[[-172.0,4570.0],[-156.0,4579.282]],[[-156.0,4579.282],[-140.0,4579.282]],[[-140.0,4579.282],[-132.0,4593.1384]],[[-132.0,4593.1384],[-148.0,4593.1384]],[[-134.0,4495.0],[-132.0,4482.2872]],[[-132.0,4482.2872],[-140.0,4468.4308]],[[-212.0,4510.0],[-220.0,4496.1436]],[[-220.0,4496.1436],[-212.0,4482.2872]],[[-212.0,4482.2872],[-196.0,4482.2872]],[[-148.0,4482.2872],[-164.0,4482.2872]],[[-164.0,4482.2872],[-180.0,4482.2872]],[[-180.0,4482.2872],[-188.0,4468.4308]],[[-188.0,4468.4308],[-180.0,4454.5744]],[[-180.0,4454.5744],[-188.0,4440.718]],[[-180.0,4510.0],[-172.0,4496.1436]],[[-172.0,4496.1436],[-188.0,4496.1436]],[[-172.0,4496.1436],[-156.0,4496.1436]],[[-188.0,4440.718],[-196.0,4454.5744]],[[-196.0,4454.5744],[-204.0,4440.718]],[[-204.0,4440.718],[-212.0,4454.5744]],[[-212.0,4454.5744],[-220.0,4468.4308]],[[-220.0,4468.4308],[-204.0,4468.4308]],[[-204.0,4440.718],[-220.0,4440.718]],[[-220.0,4440.718],[-236.0,4440.718]],[[-236.0,4440.718],[-244.0,4454.5744]],[[-244.0,4454.5744],[-252.0,4468.4308]],[[-236.0,4440.718],[-228.0,4426.8616]],[[-164.0,4482.2872],[-172.0,4468.4308]],[[-180.0,4454.5744],[-172.0,4440.718]],[[-172.0,4440.718],[-156.0,4440.718]],[[-156.0,4440.718],[-140.0,4440.718]],[[-220.0,4468.4308],[-228.0,4482.2872]],[[-156.0,4579.282],[-164.0,4593.1384]],[[-164.0,4593.1384],[-180.0,4593.1384]],[[-268.0,4523.8564],[-276.0,4510.0]],[[-276.0,4510.0],[-268.0,4496.1436]],[[-268.0,4496.1436],[-260.0,4510.0]],[[-132.0,4593.1384],[-124.0,4579.282]],[[-172.0,4468.4308],[-156.0,4468.4308]],[[-138.0,4552.0],[-132.0,4565.4256]],[[-132.0,4565.4256],[-116.0,4565.4256]],[[-116.0,4565.4256],[-108.0,4551.5692]],[[-108.0,4551.5692],[-100.0,4537.7128]],[[-100.0,4537.7128],[-108.0,4523.8564]],[[-108.0,4523.8564],[-92.0,4523.8564]],[[-92.0,4523.8564],[-84.0,4510.0]],[[-84.0,4510.0],[-92.0,4496.1436]],[[-92.0,4496.1436],[-100.0,4482.2872]],[[-100.0,4482.2872],[-108.0,4468.4308]],[[-222.0,4563.0],[-220.0,4551.5692]],[[-108.0,4468.4308],[-116.0,4482.2872]],[[-116.0,4482.2872],[-124.0,4468.4308]],[[-124.0,4468.4308],[-116.0,4454.5744]],[[-116.0,4454.5744],[-124.0,4440.718]],[[-124.0,4440.718],[-132.0,4426.8616]],[[-132.0,4426.8616],[-148.0,4426.8616]],[[-148.0,4426.8616],[-164.0,4426.8616]],[[-124.0,4551.5692],[-116.0,4537.7128]],[[-116.0,4537.7128],[-124.0,4523.8564]],[[-164.0,4426.8616],[-180.0,4426.8616]],[[-180.0,4426.8616],[-196.0,4426.8616]],[[-196.0,4426.8616],[-212.0,4426.8616]],[[-124.0,4440.718],[-132.0,4454.5744]],[[-132.0,4454.5744],[-148.0,4454.5744]],[[-148.0,4454.5744],[-164.0,4454.5744]],[[-222.0,4563.0],[-220.0,4579.282]],[[-220.0,4579.282],[-204.0,4579.282]],[[-204.0,4579.282],[-212.0,4593.1384]],[[-212.0,4593.1384],[-228.0,4593.1384]],[[-228.0,4593.1384],[-236.0,4579.282]],[[-236.0,4579.282],[-244.0,4565.4256]],[[-212.0,4593.1384],[-196.0,4593.1384]]],"pieces":[[-196.0,4537.7128,8,9,"salle"],[-188.0,4523.8564,9,8,"salle"],[-180.0,4537.7128,9,10,"salle"],[-188.0,4579.282,9,8,"cul"],[-164.0,4510.0,10,9,"cul"],[-196.0,4510.0,9,8,"salle"],[-212.0,4510.0,8,10,"salle"],[-220.0,4523.8564,9,8,"cul"],[-204.0,4496.1436,11,8,"cul"],[-172.0,4551.5692,11,9,"cul"],[-228.0,4537.7128,11,9,"cul"],[-156.0,4579.282,11,10,"salle"],[-132.0,4593.1384,11,9,"salle"],[-148.0,4593.1384,8,8,"cul"],[-132.0,4482.2872,8,10,"salle"],[-140.0,4468.4308,10,8,"cul"],[-196.0,4482.2872,11,10,"cul"],[-164.0,4482.2872,11,9,"salle"],[-180.0,4454.5744,9,8,"salle"],[-172.0,4496.1436,9,10,"salle"],[-188.0,4496.1436,11,8,"cul"],[-156.0,4496.1436,8,8,"cul"],[-204.0,4440.718,10,11,"salle"],[-212.0,4454.5744,10,9,"salle"],[-220.0,4468.4308,11,10,"salle"],[-204.0,4468.4308,9,10,"cul"],[-236.0,4440.718,8,11,"salle"],[-252.0,4468.4308,8,10,"cul"],[-228.0,4426.8616,11,8,"cul"],[-140.0,4440.718,10,8,"cul"],[-228.0,4482.2872,10,11,"cul"],[-180.0,4593.1384,11,8,"cul"],[-260.0,4510.0,8,9,"cul"],[-124.0,4579.282,10,9,"cul"],[-156.0,4468.4308,11,11,"cul"],[-220.0,4551.5692,8,11,"cul"],[-124.0,4440.718,9,9,"salle"],[-148.0,4426.8616,9,11,"salle"],[-124.0,4523.8564,10,9,"cul"],[-180.0,4426.8616,10,10,"salle"],[-212.0,4426.8616,8,11,"cul"],[-164.0,4454.5744,8,10,"cul"],[-212.0,4593.1384,8,10,"salle"],[-228.0,4593.1384,9,8,"salle"],[-236.0,4579.282,9,11,"salle"],[-244.0,4565.4256,8,11,"cul"],[-196.0,4593.1384,8,9,"cul"],[-225.0,4457.25,7,7,"down"],[-105.0,4507.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 10","point":[-225.0,4455.0,46.0],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 12","point":[-105.0,4505.0,50.6],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":349.933,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"L’anneau des pluies","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":12,"height":4.6,"h":50.6,"key":"tour-12","prev":"tour-11","next":"tour-13","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les dalles glissantes d’un anneau interrompu bordent un grand vide. La voie coupe au plus court entre les deux galeries de l’ouest.","width":3.5,"spine":[[-105.0,4505.0,50.6],[-114.0,4476.0,50.6],[-138.0,4449.0,50.6],[-174.0,4435.0,50.6],[-213.0,4443.0,50.6],[-226.0,4478.0,50.6],[-211.0,4502.0,50.6],[-223.0,4532.0,50.6],[-214.0,4564.0,50.6],[-180.0,4578.0,50.6],[-147.0,4569.0,50.6],[-138.0,4535.0,50.6],[-137.49933,4535.05641,50.76429],[-137.02376,4535.22282,50.92857],[-136.59715,4535.49088,51.09286],[-136.24088,4535.84715,51.25714],[-135.97282,4536.27376,51.42143],[-135.80641,4536.74933,51.58571],[-135.75,4537.25,51.75],[-135.80641,4537.75067,51.91429],[-135.97282,4538.22624,52.07857],[-136.24088,4538.65285,52.24286],[-136.59715,4539.00912,52.40714],[-137.02376,4539.27718,52.57143],[-137.49933,4539.44359,52.73571],[-138.0,4539.5,52.9],[-138.50067,4539.44359,53.06429],[-138.97624,4539.27718,53.22857],[-139.40285,4539.00912,53.39286],[-139.75912,4538.65285,53.55714],[-140.02718,4538.22624,53.72143],[-140.19359,4537.75067,53.88571],[-140.25,4537.25,54.05],[-140.19359,4536.74933,54.21429],[-140.02718,4536.27376,54.37857],[-139.75912,4535.84715,54.54286],[-139.40285,4535.49088,54.70714],[-138.97624,4535.22282,54.87143],[-138.50067,4535.05641,55.03571],[-138.0,4535.0,55.2]],"annexes":[[[-174.0,4435.0],[-185.4118,4426.1745]],[[-185.4118,4426.1745],[-199.1352,4428.2085]],[[-214.0,4564.0],[-215.137,4586.298]],[[-215.137,4586.298],[-227.216,4579.4741]],[[-211.0,4502.0],[-205.7731,4520.943]],[[-205.7731,4520.943],[-191.2027,4518.3965]],[[-191.2027,4518.3965],[-192.8729,4504.4964]],[[-192.8729,4504.4964],[-181.6702,4496.1]],[[-181.6702,4496.1],[-193.9698,4485.7339]],[[-193.9698,4485.7339],[-181.0926,4482.0213]],[[-181.0926,4482.0213],[-182.7059,4468.0873]],[[-182.7059,4468.0873],[-168.9502,4469.4796]],[[-205.7731,4520.943],[-197.7354,4531.6669]],[[-197.7354,4531.6669],[-209.0036,4540.3775]],[[-209.0036,4540.3775],[-197.5685,4548.149]],[[-213.0,4443.0],[-212.3367,4432.4736]],[[-212.3367,4432.4736],[-224.6561,4438.8534]],[[-224.6561,4438.8534],[-235.7574,4447.1739]],[[-235.7574,4447.1739],[-245.3377,4457.2081]],[[-147.0,4569.0],[-155.4057,4560.3103]],[[-155.4057,4560.3103],[-157.672,4545.5733]],[[-157.672,4545.5733],[-160.6289,4530.2178]],[[-160.6289,4530.2178],[-153.452,4518.8997]],[[-153.452,4518.8997],[-167.1271,4515.5036]],[[-167.1271,4515.5036],[-168.7973,4501.6035]],[[-214.0,4564.0],[-231.4786,4557.4337]],[[-167.1271,4515.5036],[-178.3298,4523.9]],[[-178.3298,4523.9],[-185.6348,4537.4271]],[[-185.6348,4537.4271],[-184.2296,4551.7865]],[[-215.137,4586.298],[-202.0995,4591.0408]],[[-202.0995,4591.0408],[-188.4592,4593.573]],[[-188.4592,4593.573],[-174.5882,4593.8255]],[[-181.0926,4482.0213],[-167.9651,4484.7183]],[[-167.9651,4484.7183],[-157.5947,4493.2071]],[[-157.5947,4493.2071],[-152.357,4505.5429]],[[-152.357,4505.5429],[-138.007,4510.7645]],[[-138.007,4510.7645],[-140.034,4497.0879]],[[-140.034,4497.0879],[-128.2447,4488.6133]],[[-147.0,4569.0],[-135.3439,4581.1466]],[[-174.5882,4593.8255],[-160.8648,4591.7915]],[[-160.8648,4591.7915],[-147.6633,4587.5264]],[[-184.2296,4551.7865],[-182.685,4565.9356]],[[-182.685,4565.9356],[-170.4324,4550.8957]],[[-170.4324,4550.8957],[-172.2434,4536.9042]],[[-168.9502,4469.4796],[-170.3256,4454.842]],[[-170.3256,4454.842],[-156.9123,4458.9808]],[[-147.0,4569.0],[-130.0198,4559.01]],[[-130.0198,4559.01],[-121.1773,4547.9459]],[[-245.3377,4457.2081],[-234.682,4466.2978]],[[-234.682,4466.2978],[-242.3598,4478.1998]],[[-242.3598,4478.1998],[-253.1359,4468.6824]],[[-253.1359,4468.6824],[-258.939,4481.2837]],[[-258.939,4481.2837],[-247.4846,4491.4037]],[[-170.3256,4454.842],[-184.3467,4454.169]],[[-184.3467,4454.169],[-198.0948,4457.004]],[[-198.0948,4457.004],[-196.1683,4471.2368]],[[-196.1683,4471.2368],[-207.8787,4478.587]],[[-247.4846,4491.4037],[-249.8466,4505.3689]],[[-249.8466,4505.3689],[-249.3491,4519.5237]],[[-249.3491,4519.5237],[-263.0923,4522.3156]],[[-263.0923,4522.3156],[-259.9319,4535.8241]],[[-157.5947,4493.2071],[-146.392,4484.8106]],[[-146.392,4484.8106],[-135.1894,4476.4141]],[[-135.1894,4476.4141],[-144.9497,4466.3254]],[[-144.9497,4466.3254],[-156.392,4475.263]],[[-259.9319,4535.8241],[-254.5912,4548.6283]],[[-140.034,4497.0879],[-124.5521,4502.1562]],[[-124.5521,4502.1562],[-124.3434,4516.1919]],[[-124.3434,4516.1919],[-110.9802,4521.6736]],[[-249.3491,4519.5237],[-234.0276,4524.7314]],[[-234.0276,4524.7314],[-246.0124,4533.2887]],[[-246.0124,4533.2887],[-239.9732,4546.1001]],[[-239.9732,4546.1001],[-247.2159,4560.3788]],[[-130.0198,4559.01],[-124.2426,4572.8261]],[[-124.2426,4572.8261],[-114.6623,4562.7919]],[[-114.6623,4562.7919],[-106.8641,4551.3176]],[[-106.8641,4551.3176],[-101.061,4538.7163]],[[-101.061,4538.7163],[-97.411,4525.3317]],[[-258.939,4481.2837],[-262.589,4494.6683]],[[-262.589,4494.6683],[-263.9861,4508.4711]],[[-106.8641,4551.3176],[-114.743,4535.3282]],[[-234.0276,4524.7314],[-235.9938,4510.8325]],[[-138.0,4449.0],[-144.863,4433.702]],[[-144.863,4433.702],[-157.9005,4428.9592]],[[-249.8466,4505.3689],[-234.4417,4496.8813]],[[-114.0,4476.0],[-100.0681,4484.1759]],[[-247.2159,4560.3788],[-238.0071,4570.7551]],[[-138.0,4449.0],[-121.9929,4449.2449]],[[-121.9929,4449.2449],[-112.7841,4459.6212]]],"pieces":[[-199.1352,4428.2085,8,9,"cul"],[-215.137,4586.298,11,10,"salle"],[-227.216,4579.4741,11,11,"cul"],[-205.7731,4520.943,11,11,"salle"],[-181.6702,4496.1,8,10,"salle"],[-181.0926,4482.0213,10,8,"salle"],[-197.5685,4548.149,8,8,"cul"],[-212.3367,4432.4736,8,10,"salle"],[-235.7574,4447.1739,9,9,"salle"],[-167.1271,4515.5036,10,11,"salle"],[-168.7973,4501.6035,8,11,"cul"],[-231.4786,4557.4337,9,9,"cul"],[-178.3298,4523.9,9,8,"salle"],[-184.2296,4551.7865,9,10,"salle"],[-157.5947,4493.2071,11,8,"salle"],[-152.357,4505.5429,11,8,"salle"],[-138.007,4510.7645,11,8,"salle"],[-140.034,4497.0879,11,11,"salle"],[-128.2447,4488.6133,8,8,"cul"],[-135.3439,4581.1466,11,8,"cul"],[-147.6633,4587.5264,8,10,"cul"],[-172.2434,4536.9042,10,10,"cul"],[-170.3256,4454.842,10,8,"salle"],[-156.9123,4458.9808,10,11,"cul"],[-130.0198,4559.01,8,11,"salle"],[-121.1773,4547.9459,8,10,"cul"],[-253.1359,4468.6824,8,9,"salle"],[-258.939,4481.2837,9,11,"salle"],[-207.8787,4478.587,8,9,"cul"],[-249.8466,4505.3689,11,11,"salle"],[-249.3491,4519.5237,10,8,"salle"],[-156.392,4475.263,9,9,"cul"],[-254.5912,4548.6283,11,10,"cul"],[-110.9802,4521.6736,10,11,"cul"],[-234.0276,4524.7314,10,11,"salle"],[-246.0124,4533.2887,9,10,"salle"],[-124.2426,4572.8261,9,10,"salle"],[-106.8641,4551.3176,9,8,"salle"],[-101.061,4538.7163,8,9,"salle"],[-97.411,4525.3317,10,8,"cul"],[-263.9861,4508.4711,8,10,"cul"],[-114.743,4535.3282,10,10,"cul"],[-235.9938,4510.8325,11,8,"cul"],[-144.863,4433.702,10,10,"salle"],[-157.9005,4428.9592,11,10,"cul"],[-234.4417,4496.8813,10,10,"cul"],[-100.0681,4484.1759,10,10,"cul"],[-238.0071,4570.7551,10,11,"cul"],[-112.7841,4459.6212,11,9,"cul"],[-105.0,4507.25,7,7,"down"],[-138.0,4537.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 11","point":[-105.0,4505.0,50.6],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 13","point":[-138.0,4535.0,55.2],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":396.372,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les citernes jumelles","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":13,"height":4.6,"h":55.2,"key":"tour-13","prev":"tour-12","next":"tour-14","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Deux grandes citernes séparent la galerie en trois. On les contourne alternativement par le haut et le bas du dessin.","width":4.8,"spine":[[-138.0,4535.0,55.2],[-122.0,4535.0,55.2],[-122.0,4467.0,55.2],[-167.0,4467.0,55.2],[-167.0,4572.0,55.2],[-205.0,4572.0,55.2],[-205.0,4485.0,55.2],[-244.0,4485.0,55.2],[-244.0,4538.0,55.2],[-225.0,4538.0,55.2],[-225.0,4572.0,55.2],[-224.49933,4572.05641,55.36429],[-224.02376,4572.22282,55.52857],[-223.59715,4572.49088,55.69286],[-223.24088,4572.84715,55.85714],[-222.97282,4573.27376,56.02143],[-222.80641,4573.74933,56.18571],[-222.75,4574.25,56.35],[-222.80641,4574.75067,56.51429],[-222.97282,4575.22624,56.67857],[-223.24088,4575.65285,56.84286],[-223.59715,4576.00912,57.00714],[-224.02376,4576.27718,57.17143],[-224.49933,4576.44359,57.33571],[-225.0,4576.5,57.5],[-225.50067,4576.44359,57.66429],[-225.97624,4576.27718,57.82857],[-226.40285,4576.00912,57.99286],[-226.75912,4575.65285,58.15714],[-227.02718,4575.22624,58.32143],[-227.19359,4574.75067,58.48571],[-227.25,4574.25,58.65],[-227.19359,4573.74933,58.81429],[-227.02718,4573.27376,58.97857],[-226.75912,4572.84715,59.14286],[-226.40285,4572.49088,59.30714],[-225.97624,4572.22282,59.47143],[-225.50067,4572.05641,59.63571],[-225.0,4572.0,59.8]],"annexes":[[[-225.0,4538.0],[-218.0,4510.0]],[[-205.0,4572.0],[-218.0,4586.0]],[[-218.0,4586.0],[-199.0,4586.0]],[[-199.0,4586.0],[-199.0,4605.0]],[[-122.0,4467.0],[-123.0,4453.0]],[[-199.0,4586.0],[-180.0,4586.0]],[[-180.0,4586.0],[-180.0,4605.0]],[[-180.0,4605.0],[-161.0,4605.0]],[[-161.0,4605.0],[-161.0,4586.0]],[[-244.0,4538.0],[-256.0,4548.0]],[[-256.0,4548.0],[-256.0,4567.0]],[[-256.0,4567.0],[-237.0,4586.0]],[[-122.0,4467.0],[-104.0,4453.0]],[[-104.0,4453.0],[-104.0,4472.0]],[[-104.0,4472.0],[-104.0,4491.0]],[[-104.0,4491.0],[-104.0,4510.0]],[[-104.0,4472.0],[-85.0,4491.0]],[[-85.0,4491.0],[-85.0,4510.0]],[[-85.0,4510.0],[-85.0,4529.0]],[[-85.0,4529.0],[-104.0,4529.0]],[[-123.0,4453.0],[-142.0,4453.0]],[[-142.0,4453.0],[-142.0,4434.0]],[[-142.0,4434.0],[-123.0,4434.0]],[[-142.0,4434.0],[-161.0,4434.0]],[[-161.0,4434.0],[-180.0,4434.0]],[[-180.0,4434.0],[-199.0,4434.0]],[[-199.0,4434.0],[-218.0,4434.0]],[[-218.0,4434.0],[-237.0,4434.0]],[[-237.0,4434.0],[-237.0,4453.0]],[[-142.0,4453.0],[-161.0,4453.0]],[[-161.0,4453.0],[-180.0,4453.0]],[[-104.0,4529.0],[-104.0,4548.0]],[[-161.0,4434.0],[-161.0,4415.0]],[[-161.0,4415.0],[-180.0,4415.0]],[[-180.0,4415.0],[-199.0,4415.0]],[[-104.0,4548.0],[-104.0,4567.0]],[[-104.0,4567.0],[-123.0,4567.0]],[[-123.0,4567.0],[-123.0,4548.0]],[[-123.0,4548.0],[-142.0,4548.0]],[[-142.0,4548.0],[-142.0,4567.0]],[[-142.0,4567.0],[-142.0,4586.0]],[[-142.0,4567.0],[-123.0,4586.0]],[[-237.0,4453.0],[-256.0,4453.0]],[[-256.0,4453.0],[-256.0,4472.0]],[[-256.0,4472.0],[-237.0,4472.0]],[[-237.0,4472.0],[-218.0,4472.0]],[[-218.0,4472.0],[-218.0,4453.0]],[[-218.0,4453.0],[-199.0,4453.0]],[[-205.0,4485.0],[-199.0,4472.0]],[[-199.0,4472.0],[-180.0,4472.0]],[[-180.0,4472.0],[-180.0,4491.0]],[[-180.0,4491.0],[-180.0,4510.0]],[[-180.0,4510.0],[-180.0,4529.0]],[[-180.0,4529.0],[-180.0,4548.0]],[[-256.0,4548.0],[-275.0,4529.0]],[[-275.0,4529.0],[-275.0,4510.0]],[[-275.0,4510.0],[-275.0,4491.0]]],"pieces":[[-218.0,4510.0,11,8,"cul"],[-199.0,4586.0,8,9,"salle"],[-199.0,4605.0,10,9,"cul"],[-123.0,4453.0,11,8,"salle"],[-161.0,4586.0,11,11,"cul"],[-256.0,4548.0,9,11,"salle"],[-256.0,4567.0,11,11,"salle"],[-237.0,4586.0,11,11,"cul"],[-104.0,4472.0,9,8,"salle"],[-104.0,4510.0,8,10,"cul"],[-142.0,4453.0,9,10,"salle"],[-142.0,4434.0,10,9,"salle"],[-123.0,4434.0,9,8,"cul"],[-161.0,4434.0,8,8,"salle"],[-161.0,4453.0,8,10,"salle"],[-180.0,4453.0,9,8,"cul"],[-199.0,4415.0,11,9,"cul"],[-142.0,4567.0,9,11,"salle"],[-142.0,4586.0,11,10,"cul"],[-123.0,4586.0,11,10,"cul"],[-256.0,4453.0,11,9,"salle"],[-256.0,4472.0,11,9,"salle"],[-199.0,4453.0,9,10,"cul"],[-180.0,4548.0,8,8,"cul"],[-275.0,4491.0,9,10,"cul"],[-138.0,4537.25,7,7,"down"],[-225.0,4574.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 12","point":[-138.0,4535.0,55.2],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 14","point":[-225.0,4572.0,59.8],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":518.108,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les voûtes de nacre","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":14,"height":4.6,"h":59.8,"key":"tour-14","prev":"tour-13","next":"tour-15","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Quatre travées obliques sont raccordées par une galerie brisée en deux lieux. Des joints clairs donnent l’orientation dans les branches secondaires.","width":4,"spine":[[-225.0,4572.0,59.8],[-253.0,4538.0,59.8],[-226.0,4519.0,59.8],[-191.0,4532.0,59.8],[-164.0,4518.0,59.8],[-138.0,4535.0,59.8],[-109.0,4514.0,59.8],[-125.0,4482.0,59.8],[-161.0,4483.0,59.8],[-180.0,4455.0,59.8],[-203.0,4437.0,59.8],[-202.49933,4437.05641,59.96429],[-202.02376,4437.22282,60.12857],[-201.59715,4437.49088,60.29286],[-201.24088,4437.84715,60.45714],[-200.97282,4438.27376,60.62143],[-200.80641,4438.74933,60.78571],[-200.75,4439.25,60.95],[-200.80641,4439.75067,61.11429],[-200.97282,4440.22624,61.27857],[-201.24088,4440.65285,61.44286],[-201.59715,4441.00912,61.60714],[-202.02376,4441.27718,61.77143],[-202.49933,4441.44359,61.93571],[-203.0,4441.5,62.1],[-203.50067,4441.44359,62.26429],[-203.97624,4441.27718,62.42857],[-204.40285,4441.00912,62.59286],[-204.75912,4440.65285,62.75714],[-205.02718,4440.22624,62.92143],[-205.19359,4439.75067,63.08571],[-205.25,4439.25,63.25],[-205.19359,4438.74933,63.41429],[-205.02718,4438.27376,63.57857],[-204.75912,4437.84715,63.74286],[-204.40285,4437.49088,63.90714],[-203.97624,4437.22282,64.07143],[-203.50067,4437.05641,64.23571],[-203.0,4437.0,64.4]],"annexes":[[[-180.0,4455.0],[-187.5,4471.0289]],[[-187.5,4471.0289],[-195.0,4484.0192]],[[-195.0,4484.0192],[-187.5,4497.0096]],[[-187.5,4497.0096],[-180.0,4484.0192]],[[-180.0,4484.0192],[-172.5,4497.0096]],[[-172.5,4497.0096],[-180.0,4510.0]],[[-180.0,4510.0],[-195.0,4510.0]],[[-226.0,4519.0],[-210.0,4510.0]],[[-210.0,4510.0],[-202.5,4497.0096]],[[-164.0,4518.0],[-150.0,4510.0]],[[-150.0,4510.0],[-142.5,4497.0096]],[[-142.5,4497.0096],[-157.5,4497.0096]],[[-142.5,4497.0096],[-135.0,4510.0]],[[-109.0,4514.0],[-97.5,4522.9904]],[[-97.5,4522.9904],[-105.0,4535.9808]],[[-105.0,4535.9808],[-120.0,4535.9808]],[[-105.0,4535.9808],[-90.0,4535.9808]],[[-90.0,4535.9808],[-97.5,4548.9711]],[[-97.5,4522.9904],[-90.0,4510.0]],[[-138.0,4535.0],[-142.5,4548.9711]],[[-142.5,4548.9711],[-157.5,4548.9711]],[[-195.0,4484.0192],[-210.0,4484.0192]],[[-120.0,4535.9808],[-112.5,4548.9711]],[[-112.5,4548.9711],[-105.0,4561.9615]],[[-164.0,4518.0],[-165.0,4535.9808]],[[-165.0,4535.9808],[-172.5,4548.9711]],[[-172.5,4548.9711],[-180.0,4561.9615]],[[-109.0,4514.0],[-97.5,4497.0096]],[[-97.5,4497.0096],[-105.0,4484.0192]],[[-97.5,4497.0096],[-90.0,4484.0192]],[[-90.0,4484.0192],[-97.5,4471.0289]],[[-172.5,4548.9711],[-187.5,4548.9711]],[[-187.5,4548.9711],[-202.5,4548.9711]],[[-210.0,4510.0],[-217.5,4497.0096]],[[-161.0,4483.0],[-142.5,4471.0289]],[[-142.5,4471.0289],[-150.0,4458.0385]],[[-150.0,4458.0385],[-135.0,4458.0385]],[[-135.0,4458.0385],[-120.0,4458.0385]],[[-120.0,4458.0385],[-105.0,4458.0385]],[[-105.0,4458.0385],[-112.5,4445.0481]],[[-187.5,4548.9711],[-195.0,4561.9615]],[[-253.0,4538.0],[-262.5,4548.9711]],[[-262.5,4548.9711],[-255.0,4561.9615]],[[-142.5,4471.0289],[-127.5,4471.0289]],[[-150.0,4458.0385],[-157.5,4445.0481]],[[-157.5,4445.0481],[-150.0,4432.0577]],[[-127.5,4471.0289],[-112.5,4471.0289]],[[-157.5,4548.9711],[-165.0,4561.9615]],[[-150.0,4458.0385],[-165.0,4458.0385]],[[-165.0,4458.0385],[-172.5,4445.0481]],[[-172.5,4445.0481],[-165.0,4432.0577]],[[-165.0,4432.0577],[-157.5,4419.0673]],[[-157.5,4419.0673],[-172.5,4419.0673]],[[-172.5,4419.0673],[-187.5,4419.0673]],[[-187.5,4419.0673],[-180.0,4432.0577]],[[-187.5,4419.0673],[-202.5,4419.0673]],[[-105.0,4561.9615],[-112.5,4574.9519]],[[-112.5,4574.9519],[-127.5,4574.9519]],[[-127.5,4574.9519],[-135.0,4561.9615]],[[-135.0,4561.9615],[-120.0,4561.9615]],[[-120.0,4561.9615],[-127.5,4548.9711]],[[-157.5,4548.9711],[-150.0,4561.9615]],[[-150.0,4561.9615],[-157.5,4574.9519]],[[-157.5,4574.9519],[-142.5,4574.9519]],[[-142.5,4574.9519],[-135.0,4587.9423]],[[-135.0,4587.9423],[-150.0,4587.9423]],[[-150.0,4587.9423],[-157.5,4600.9327]],[[-157.5,4600.9327],[-165.0,4587.9423]],[[-135.0,4458.0385],[-127.5,4445.0481]],[[-127.5,4445.0481],[-135.0,4432.0577]],[[-150.0,4432.0577],[-142.5,4445.0481]],[[-165.0,4587.9423],[-172.5,4574.9519]],[[-172.5,4574.9519],[-187.5,4574.9519]],[[-226.0,4519.0],[-225.0,4535.9808]],[[-225.0,4535.9808],[-210.0,4535.9808]],[[-210.0,4535.9808],[-217.5,4548.9711]],[[-217.5,4548.9711],[-210.0,4561.9615]],[[-210.0,4561.9615],[-202.5,4574.9519]],[[-202.5,4574.9519],[-210.0,4587.9423]],[[-210.0,4587.9423],[-202.5,4600.9327]],[[-226.0,4519.0],[-240.0,4510.0]],[[-240.0,4510.0],[-255.0,4510.0]],[[-255.0,4510.0],[-262.5,4497.0096]],[[-262.5,4497.0096],[-270.0,4484.0192]],[[-270.0,4484.0192],[-255.0,4484.0192]],[[-180.0,4455.0],[-195.0,4458.0385]],[[-195.0,4484.0192],[-202.5,4471.0289]],[[-202.5,4471.0289],[-210.0,4458.0385]],[[-210.0,4458.0385],[-217.5,4471.0289]],[[-217.5,4471.0289],[-232.5,4471.0289]],[[-232.5,4471.0289],[-240.0,4458.0385]],[[-240.0,4458.0385],[-247.5,4445.0481]],[[-157.5,4600.9327],[-172.5,4600.9327]],[[-172.5,4600.9327],[-180.0,4587.9423]],[[-180.0,4587.9423],[-187.5,4600.9327]],[[-187.5,4600.9327],[-195.0,4587.9423]],[[-210.0,4587.9423],[-225.0,4587.9423]],[[-255.0,4510.0],[-270.0,4510.0]],[[-232.5,4471.0289],[-225.0,4484.0192]],[[-247.5,4445.0481],[-232.5,4445.0481]],[[-232.5,4445.0481],[-225.0,4458.0385]],[[-262.5,4548.9711],[-270.0,4535.9808]],[[-270.0,4535.9808],[-262.5,4522.9904]],[[-225.0,4458.0385],[-217.5,4445.0481]],[[-217.5,4445.0481],[-225.0,4432.0577]],[[-225.0,4484.0192],[-232.5,4497.0096]],[[-262.5,4497.0096],[-247.5,4497.0096]],[[-247.5,4497.0096],[-240.0,4484.0192]],[[-240.0,4484.0192],[-247.5,4471.0289]],[[-247.5,4471.0289],[-262.5,4471.0289]],[[-262.5,4471.0289],[-255.0,4458.0385]],[[-255.0,4561.9615],[-247.5,4574.9519]]],"pieces":[[-187.5,4471.0289,8,8,"salle"],[-195.0,4484.0192,9,9,"rot"],[-180.0,4510.0,11,8,"salle"],[-195.0,4510.0,9,10,"cul"],[-210.0,4510.0,10,10,"rot"],[-202.5,4497.0096,8,11,"cul"],[-142.5,4497.0096,10,10,"rot"],[-157.5,4497.0096,8,8,"cul"],[-135.0,4510.0,10,8,"cul"],[-97.5,4522.9904,8,8,"rot"],[-105.0,4535.9808,10,10,"rot"],[-97.5,4548.9711,10,9,"cul"],[-90.0,4510.0,9,9,"cul"],[-157.5,4548.9711,10,10,"rot"],[-210.0,4484.0192,10,9,"cul"],[-172.5,4548.9711,9,9,"rot"],[-180.0,4561.9615,10,11,"cul"],[-97.5,4497.0096,9,9,"rot"],[-105.0,4484.0192,9,9,"cul"],[-97.5,4471.0289,9,8,"cul"],[-187.5,4548.9711,8,8,"rot"],[-202.5,4548.9711,11,8,"cul"],[-217.5,4497.0096,11,8,"cul"],[-142.5,4471.0289,11,11,"rot"],[-150.0,4458.0385,8,8,"rot"],[-135.0,4458.0385,11,11,"rot"],[-112.5,4445.0481,8,10,"cul"],[-195.0,4561.9615,10,11,"cul"],[-262.5,4548.9711,11,11,"rot"],[-150.0,4432.0577,9,9,"salle"],[-112.5,4471.0289,11,8,"cul"],[-165.0,4561.9615,8,11,"cul"],[-165.0,4432.0577,9,9,"salle"],[-157.5,4419.0673,9,10,"salle"],[-187.5,4419.0673,9,9,"rot"],[-180.0,4432.0577,11,10,"cul"],[-202.5,4419.0673,9,8,"cul"],[-127.5,4548.9711,11,9,"cul"],[-157.5,4574.9519,10,8,"salle"],[-142.5,4574.9519,10,8,"salle"],[-157.5,4600.9327,8,8,"rot"],[-135.0,4432.0577,11,9,"cul"],[-142.5,4445.0481,8,10,"cul"],[-187.5,4574.9519,8,10,"cul"],[-210.0,4561.9615,11,8,"salle"],[-202.5,4574.9519,9,10,"salle"],[-210.0,4587.9423,9,9,"rot"],[-202.5,4600.9327,11,8,"cul"],[-255.0,4510.0,8,8,"rot"],[-262.5,4497.0096,10,10,"rot"],[-255.0,4484.0192,8,10,"cul"],[-195.0,4458.0385,10,11,"cul"],[-217.5,4471.0289,8,8,"salle"],[-232.5,4471.0289,8,8,"rot"],[-240.0,4458.0385,10,11,"salle"],[-172.5,4600.9327,9,9,"salle"],[-195.0,4587.9423,8,8,"cul"],[-225.0,4587.9423,9,8,"cul"],[-270.0,4510.0,10,9,"cul"],[-262.5,4522.9904,10,10,"cul"],[-225.0,4432.0577,11,9,"cul"],[-232.5,4497.0096,10,8,"cul"],[-247.5,4471.0289,10,10,"salle"],[-262.5,4471.0289,10,10,"salle"],[-255.0,4458.0385,11,11,"cul"],[-247.5,4574.9519,9,11,"cul"],[-225.0,4574.25,7,7,"down"],[-203.0,4439.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 13","point":[-225.0,4572.0,59.8],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 15","point":[-203.0,4437.0,64.4],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":360.623,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"La cour des anneaux","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":15,"height":4.6,"h":64.4,"key":"tour-15","prev":"tour-14","next":"tour-16","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les premières courbes suivent la paroi extérieure. Un bras plus étroit donne accès au second anneau, puis à l’escalier du sud-est.","width":4.6,"spine":[[-203.0,4437.0,64.4],[-168.0,4429.0,64.4],[-135.0,4440.0,64.4],[-113.0,4467.0,64.4],[-136.0,4490.0,64.4],[-166.0,4480.0,64.4],[-197.0,4485.0,64.4],[-214.0,4506.0,64.4],[-209.0,4538.0,64.4],[-180.0,4554.0,64.4],[-136.0,4566.0,64.4],[-135.49933,4566.05641,64.56429],[-135.02376,4566.22282,64.72857],[-134.59715,4566.49088,64.89286],[-134.24088,4566.84715,65.05714],[-133.97282,4567.27376,65.22143],[-133.80641,4567.74933,65.38571],[-133.75,4568.25,65.55],[-133.80641,4568.75067,65.71429],[-133.97282,4569.22624,65.87857],[-134.24088,4569.65285,66.04286],[-134.59715,4570.00912,66.20714],[-135.02376,4570.27718,66.37143],[-135.49933,4570.44359,66.53571],[-136.0,4570.5,66.7],[-136.50067,4570.44359,66.86429],[-136.97624,4570.27718,67.02857],[-137.40285,4570.00912,67.19286],[-137.75912,4569.65285,67.35714],[-138.02718,4569.22624,67.52143],[-138.19359,4568.75067,67.68571],[-138.25,4568.25,67.85],[-138.19359,4567.74933,68.01429],[-138.02718,4567.27376,68.17857],[-137.75912,4566.84715,68.34286],[-137.40285,4566.49088,68.50714],[-136.97624,4566.22282,68.67143],[-136.50067,4566.05641,68.83571],[-136.0,4566.0,69.0]],"annexes":[[[-180.0,4554.0],[-168.6531,4544.165]],[[-168.0,4429.0],[-188.5004,4420.4023]],[[-113.0,4467.0],[-98.9318,4470.911]],[[-98.9318,4470.911],[-92.7227,4488.0301]],[[-92.7227,4488.0301],[-90.0868,4506.0486]],[[-90.0868,4506.0486],[-108.0059,4510.9239]],[[-108.0059,4510.9239],[-91.1319,4524.2289]],[[-91.1319,4524.2289],[-110.4975,4528.7991]],[[-110.4975,4528.7991],[-117.3562,4545.493]],[[-117.3562,4545.493],[-95.8153,4541.8266]],[[-95.8153,4541.8266],[-103.9452,4558.1214]],[[-103.9452,4558.1214],[-115.1888,4572.446]],[[-108.0059,4510.9239],[-126.2998,4515.6825]],[[-108.0059,4510.9239],[-110.038,4492.9907]],[[-110.038,4492.9907],[-127.3643,4497.9382]],[[-127.3643,4497.9382],[-144.7164,4502.8539]],[[-166.0,4480.0],[-161.3088,4459.338]],[[-136.0,4490.0],[-145.8716,4468.152]],[[-161.3088,4459.338],[-178.7714,4456.014]],[[-178.7714,4456.014],[-196.3672,4458.5402]],[[-196.3672,4458.5402],[-212.1894,4466.6428]],[[-212.1894,4466.6428],[-225.1789,4453.9387]],[[-225.1789,4453.9387],[-237.7014,4466.9355]],[[-237.7014,4466.9355],[-224.5233,4479.4439]],[[-188.5004,4420.4023],[-206.3623,4423.9475]],[[-168.6531,4544.165],[-154.0755,4534.9784]],[[-154.0755,4534.9784],[-167.0378,4522.4892]],[[-167.0378,4522.4892],[-184.3349,4527.4702]],[[-184.3349,4527.4702],[-197.2971,4514.981]],[[-237.7014,4466.9355],[-246.5983,4482.6382]],[[-206.3623,4423.9475],[-223.1449,4431.0157]],[[-223.1449,4431.0157],[-238.1611,4441.3175]],[[-167.0378,4522.4892],[-162.7029,4505.019]],[[-238.1611,4441.3175],[-250.7962,4454.4312]],[[-250.7962,4454.4312],[-260.533,4469.8199]],[[-126.2998,4515.6825],[-131.0546,4532.811]],[[-131.0546,4532.811],[-141.1133,4547.4676]],[[-141.1133,4547.4676],[-145.437,4520.0696]],[[-224.5233,4479.4439],[-232.0325,4495.5562]],[[-232.0325,4495.5562],[-233.9031,4513.2338]],[[-233.9031,4513.2338],[-229.9325,4530.5608]],[[-229.9325,4530.5608],[-247.2785,4535.6438]],[[-247.2785,4535.6438],[-251.5422,4518.1066]],[[-251.5422,4518.1066],[-251.3106,4500.0601]],[[-251.3106,4500.0601],[-269.8517,4504.8348]],[[-269.8517,4504.8348],[-266.9726,4486.8535]],[[-180.0,4554.0],[-190.0976,4563.0475]],[[-190.0976,4563.0475],[-194.3979,4580.5457]],[[-194.3979,4580.5457],[-211.4896,4574.7488]],[[-211.4896,4574.7488],[-216.0496,4592.4647]],[[-216.0496,4592.4647],[-198.7117,4598.0334]],[[-198.7117,4598.0334],[-180.6077,4599.9979]],[[-180.6077,4599.9979],[-176.4015,4581.91]],[[-176.4015,4581.91],[-162.4788,4598.278]],[[-162.4788,4598.278],[-145.0672,4592.944]],[[-145.0672,4592.944],[-129.0858,4584.2142]],[[-145.0672,4592.944],[-158.6313,4578.7559]],[[-216.0496,4592.4647],[-231.9117,4583.5199]],[[-231.9117,4583.5199],[-245.6485,4571.5652]],[[-245.6485,4571.5652],[-226.6026,4564.8835]],[[-226.6026,4564.8835],[-220.5509,4545.6598]],[[-220.5509,4545.6598],[-238.7875,4551.5696]],[[-211.4896,4574.7488],[-206.775,4556.8946]],[[-238.7875,4551.5696],[-256.6977,4557.09]],[[-256.6977,4557.09],[-264.6068,4540.6869]],[[-264.6068,4540.6869],[-269.0521,4523.0275]]],"pieces":[[-108.0059,4510.9239,11,8,"salle"],[-115.1888,4572.446,11,11,"cul"],[-144.7164,4502.8539,8,9,"cul"],[-145.8716,4468.152,11,10,"cul"],[-237.7014,4466.9355,10,11,"salle"],[-224.5233,4479.4439,9,8,"salle"],[-167.0378,4522.4892,9,11,"salle"],[-197.2971,4514.981,8,8,"cul"],[-246.5983,4482.6382,11,8,"cul"],[-238.1611,4441.3175,10,8,"salle"],[-162.7029,4505.019,10,9,"cul"],[-260.533,4469.8199,9,8,"cul"],[-145.437,4520.0696,9,8,"cul"],[-266.9726,4486.8535,8,10,"cul"],[-211.4896,4574.7488,10,9,"salle"],[-216.0496,4592.4647,9,10,"salle"],[-145.0672,4592.944,11,11,"salle"],[-129.0858,4584.2142,11,9,"cul"],[-158.6313,4578.7559,9,9,"cul"],[-206.775,4556.8946,11,8,"cul"],[-269.0521,4523.0275,9,8,"cul"],[-203.0,4439.25,7,7,"down"],[-136.0,4568.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 14","point":[-203.0,4437.0,64.4],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 16","point":[-136.0,4566.0,69.0],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":353.308,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les vannes de pierre","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":16,"height":4.6,"h":69.0,"key":"tour-16","prev":"tour-15","next":"tour-17","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les portes des vannes rythment la traversée. Une coursive traverse le chantier du sud. Les pièces les plus éloignées restent dans l’ombre.","width":3.5,"spine":[[-136.0,4566.0,69.0],[-136.0,4522.0,69.0],[-106.0,4522.0,69.0],[-106.0,4475.0,69.0],[-165.0,4475.0,69.0],[-165.0,4543.0,69.0],[-203.0,4543.0,69.0],[-203.0,4458.0,69.0],[-236.0,4458.0,69.0],[-236.0,4510.0,69.0],[-262.0,4510.0,69.0],[-261.49933,4510.05641,69.16429],[-261.02376,4510.22282,69.32857],[-260.59715,4510.49088,69.49286],[-260.24088,4510.84715,69.65714],[-259.97282,4511.27376,69.82143],[-259.80641,4511.74933,69.98571],[-259.75,4512.25,70.15],[-259.80641,4512.75067,70.31429],[-259.97282,4513.22624,70.47857],[-260.24088,4513.65285,70.64286],[-260.59715,4514.00912,70.80714],[-261.02376,4514.27718,70.97143],[-261.49933,4514.44359,71.13571],[-262.0,4514.5,71.3],[-262.50067,4514.44359,71.46429],[-262.97624,4514.27718,71.62857],[-263.40285,4514.00912,71.79286],[-263.75912,4513.65285,71.95714],[-264.02718,4513.22624,72.12143],[-264.19359,4512.75067,72.28571],[-264.25,4512.25,72.45],[-264.19359,4511.74933,72.61429],[-264.02718,4511.27376,72.77857],[-263.75912,4510.84715,72.94286],[-263.40285,4510.49088,73.10714],[-262.97624,4510.22282,73.27143],[-262.50067,4510.05641,73.43571],[-262.0,4510.0,73.6]],"annexes":[[[-236.0,4458.0],[-250.0,4468.0]],[[-250.0,4468.0],[-250.0,4482.0]],[[-106.0,4522.0],[-96.0,4524.0]],[[-96.0,4524.0],[-96.0,4538.0]],[[-136.0,4522.0],[-138.0,4510.0]],[[-236.0,4458.0],[-250.0,4454.0]],[[-250.0,4454.0],[-264.0,4468.0]],[[-264.0,4468.0],[-264.0,4482.0]],[[-236.0,4510.0],[-236.0,4524.0]],[[-236.0,4524.0],[-222.0,4524.0]],[[-203.0,4543.0],[-208.0,4552.0]],[[-208.0,4552.0],[-222.0,4552.0]],[[-222.0,4552.0],[-236.0,4552.0]],[[-236.0,4552.0],[-250.0,4552.0]],[[-250.0,4552.0],[-264.0,4552.0]],[[-236.0,4552.0],[-236.0,4538.0]],[[-222.0,4552.0],[-222.0,4566.0]],[[-222.0,4566.0],[-208.0,4566.0]],[[-208.0,4566.0],[-194.0,4566.0]],[[-250.0,4454.0],[-236.0,4440.0]],[[-236.0,4440.0],[-222.0,4440.0]],[[-222.0,4440.0],[-208.0,4440.0]],[[-208.0,4440.0],[-194.0,4440.0]],[[-194.0,4440.0],[-194.0,4426.0]],[[-194.0,4426.0],[-208.0,4426.0]],[[-208.0,4426.0],[-222.0,4426.0]],[[-194.0,4440.0],[-180.0,4440.0]],[[-180.0,4440.0],[-180.0,4454.0]],[[-180.0,4454.0],[-166.0,4454.0]],[[-166.0,4454.0],[-152.0,4454.0]],[[-152.0,4454.0],[-138.0,4454.0]],[[-138.0,4454.0],[-124.0,4454.0]],[[-124.0,4454.0],[-124.0,4440.0]],[[-124.0,4440.0],[-138.0,4440.0]],[[-180.0,4440.0],[-180.0,4426.0]],[[-250.0,4552.0],[-250.0,4566.0]],[[-250.0,4566.0],[-236.0,4566.0]],[[-236.0,4566.0],[-236.0,4580.0]],[[-236.0,4580.0],[-222.0,4580.0]],[[-222.0,4580.0],[-222.0,4594.0]],[[-138.0,4454.0],[-152.0,4440.0]],[[-222.0,4552.0],[-222.0,4538.0]],[[-152.0,4440.0],[-166.0,4440.0]],[[-138.0,4510.0],[-138.0,4496.0]],[[-138.0,4496.0],[-152.0,4496.0]],[[-152.0,4496.0],[-152.0,4510.0]],[[-250.0,4482.0],[-250.0,4496.0]],[[-250.0,4496.0],[-264.0,4496.0]],[[-152.0,4510.0],[-152.0,4524.0]],[[-152.0,4524.0],[-152.0,4538.0]],[[-152.0,4538.0],[-152.0,4552.0]],[[-152.0,4552.0],[-152.0,4566.0]],[[-152.0,4566.0],[-166.0,4566.0]],[[-166.0,4566.0],[-180.0,4566.0]],[[-222.0,4524.0],[-222.0,4510.0]],[[-222.0,4510.0],[-222.0,4496.0]],[[-222.0,4496.0],[-222.0,4482.0]],[[-165.0,4475.0],[-180.0,4468.0]],[[-180.0,4468.0],[-180.0,4482.0]],[[-236.0,4524.0],[-250.0,4524.0]],[[-250.0,4524.0],[-264.0,4524.0]],[[-264.0,4524.0],[-264.0,4538.0]],[[-264.0,4538.0],[-250.0,4538.0]],[[-138.0,4440.0],[-138.0,4426.0]],[[-124.0,4440.0],[-110.0,4454.0]],[[-110.0,4454.0],[-96.0,4468.0]],[[-138.0,4426.0],[-152.0,4426.0]],[[-152.0,4426.0],[-166.0,4426.0]],[[-136.0,4522.0],[-124.0,4510.0]],[[-124.0,4510.0],[-124.0,4496.0]],[[-136.0,4522.0],[-124.0,4538.0]],[[-124.0,4538.0],[-124.0,4552.0]],[[-124.0,4552.0],[-110.0,4552.0]],[[-110.0,4552.0],[-96.0,4552.0]],[[-96.0,4552.0],[-110.0,4538.0]],[[-222.0,4594.0],[-208.0,4594.0]],[[-222.0,4566.0],[-208.0,4580.0]],[[-208.0,4580.0],[-194.0,4580.0]],[[-194.0,4580.0],[-194.0,4594.0]],[[-194.0,4594.0],[-180.0,4594.0]],[[-180.0,4594.0],[-180.0,4580.0]],[[-110.0,4552.0],[-110.0,4566.0]],[[-110.0,4566.0],[-124.0,4580.0]],[[-124.0,4580.0],[-138.0,4580.0]],[[-180.0,4580.0],[-166.0,4580.0]],[[-166.0,4580.0],[-152.0,4580.0]],[[-152.0,4580.0],[-152.0,4594.0]],[[-152.0,4594.0],[-138.0,4594.0]],[[-152.0,4594.0],[-166.0,4594.0]],[[-180.0,4482.0],[-180.0,4496.0]],[[-180.0,4496.0],[-180.0,4510.0]],[[-180.0,4510.0],[-180.0,4524.0]]],"pieces":[[-96.0,4538.0,8,9,"cul"],[-250.0,4454.0,10,10,"salle"],[-264.0,4468.0,10,10,"salle"],[-264.0,4482.0,11,10,"cul"],[-236.0,4524.0,9,10,"salle"],[-222.0,4552.0,11,9,"salle"],[-236.0,4552.0,10,11,"salle"],[-250.0,4552.0,10,10,"salle"],[-264.0,4552.0,10,9,"cul"],[-236.0,4538.0,8,8,"cul"],[-222.0,4566.0,11,9,"salle"],[-194.0,4566.0,11,8,"cul"],[-194.0,4440.0,9,11,"salle"],[-222.0,4426.0,11,10,"cul"],[-180.0,4440.0,9,8,"salle"],[-152.0,4454.0,10,8,"salle"],[-138.0,4454.0,11,8,"salle"],[-124.0,4440.0,9,11,"salle"],[-180.0,4426.0,11,8,"cul"],[-222.0,4594.0,10,9,"salle"],[-152.0,4440.0,8,9,"salle"],[-222.0,4538.0,8,9,"cul"],[-166.0,4440.0,9,9,"cul"],[-264.0,4496.0,9,11,"cul"],[-180.0,4566.0,9,9,"cul"],[-222.0,4510.0,8,11,"salle"],[-222.0,4482.0,11,9,"cul"],[-264.0,4524.0,10,11,"salle"],[-250.0,4538.0,10,8,"cul"],[-96.0,4468.0,11,10,"cul"],[-166.0,4426.0,11,9,"cul"],[-124.0,4496.0,8,11,"cul"],[-124.0,4538.0,8,11,"salle"],[-110.0,4552.0,9,8,"salle"],[-110.0,4538.0,10,10,"cul"],[-208.0,4594.0,11,11,"cul"],[-180.0,4594.0,9,9,"salle"],[-124.0,4580.0,8,9,"salle"],[-138.0,4580.0,11,10,"cul"],[-152.0,4594.0,8,8,"salle"],[-138.0,4594.0,10,11,"cul"],[-166.0,4594.0,8,9,"cul"],[-180.0,4524.0,11,9,"cul"],[-136.0,4568.25,7,7,"down"],[-262.0,4512.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 15","point":[-136.0,4566.0,69.0],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 17","point":[-262.0,4510.0,73.6],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":496.108,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Le passage de l’écume","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":17,"height":4.6,"h":73.6,"key":"tour-17","prev":"tour-16","next":"tour-18","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les retours du couloir contournent les puits de vapeur. La marche change deux fois de sens au voisinage des pièces centrales.","width":4.5,"spine":[[-262.0,4510.0,73.6],[-230.0,4485.0,73.6],[-205.0,4499.0,73.6],[-184.0,4455.0,73.6],[-150.0,4455.0,73.6],[-131.0,4486.0,73.6],[-155.0,4510.0,73.6],[-138.0,4546.0,73.6],[-168.0,4568.0,73.6],[-196.0,4554.0,73.6],[-232.0,4552.0,73.6],[-218.0,4584.0,73.6],[-217.49933,4584.05641,73.76429],[-217.02376,4584.22282,73.92857],[-216.59715,4584.49088,74.09286],[-216.24088,4584.84715,74.25714],[-215.97282,4585.27376,74.42143],[-215.80641,4585.74933,74.58571],[-215.75,4586.25,74.75],[-215.80641,4586.75067,74.91429],[-215.97282,4587.22624,75.07857],[-216.24088,4587.65285,75.24286],[-216.59715,4588.00912,75.40714],[-217.02376,4588.27718,75.57143],[-217.49933,4588.44359,75.73571],[-218.0,4588.5,75.9],[-218.50067,4588.44359,76.06429],[-218.97624,4588.27718,76.22857],[-219.40285,4588.00912,76.39286],[-219.75912,4587.65285,76.55714],[-220.02718,4587.22624,76.72143],[-220.19359,4586.75067,76.88571],[-220.25,4586.25,77.05],[-220.19359,4585.74933,77.21429],[-220.02718,4585.27376,77.37857],[-219.75912,4584.84715,77.54286],[-219.40285,4584.49088,77.70714],[-218.97624,4584.22282,77.87143],[-218.50067,4584.05641,78.03571],[-218.0,4584.0,78.2]],"annexes":[[[-232.0,4552.0],[-243.0,4556.7654]],[[-243.0,4556.7654],[-252.0,4541.1769]],[[-155.0,4510.0],[-171.0,4525.5885]],[[-168.0,4568.0],[-171.0,4587.9423]],[[-131.0,4486.0],[-117.0,4494.4115]],[[-117.0,4494.4115],[-99.0,4494.4115]],[[-99.0,4494.4115],[-108.0,4478.8231]],[[-108.0,4478.8231],[-90.0,4478.8231]],[[-117.0,4494.4115],[-126.0,4510.0]],[[-126.0,4510.0],[-108.0,4510.0]],[[-205.0,4499.0],[-198.0,4510.0]],[[-99.0,4494.4115],[-90.0,4510.0]],[[-90.0,4510.0],[-99.0,4525.5885]],[[-138.0,4546.0],[-126.0,4541.1769]],[[-108.0,4510.0],[-117.0,4525.5885]],[[-117.0,4525.5885],[-108.0,4541.1769]],[[-108.0,4541.1769],[-117.0,4556.7654]],[[-117.0,4556.7654],[-108.0,4572.3538]],[[-168.0,4568.0],[-153.0,4587.9423]],[[-153.0,4587.9423],[-135.0,4587.9423]],[[-153.0,4587.9423],[-144.0,4572.3538]],[[-144.0,4572.3538],[-126.0,4572.3538]],[[-153.0,4587.9423],[-162.0,4603.5307]],[[-162.0,4603.5307],[-180.0,4603.5307]],[[-180.0,4603.5307],[-189.0,4587.9423]],[[-189.0,4587.9423],[-198.0,4572.3538]],[[-184.0,4455.0],[-198.0,4447.6462]],[[-198.0,4447.6462],[-207.0,4432.0577]],[[-207.0,4432.0577],[-216.0,4447.6462]],[[-216.0,4447.6462],[-207.0,4463.2346]],[[-207.0,4463.2346],[-216.0,4478.8231]],[[-150.0,4455.0],[-162.0,4478.8231]],[[-162.0,4478.8231],[-180.0,4478.8231]],[[-180.0,4478.8231],[-171.0,4494.4115]],[[-184.0,4455.0],[-171.0,4432.0577]],[[-171.0,4432.0577],[-189.0,4432.0577]],[[-189.0,4432.0577],[-180.0,4416.4693]],[[-198.0,4510.0],[-216.0,4510.0]],[[-216.0,4510.0],[-234.0,4510.0]],[[-234.0,4510.0],[-243.0,4525.5885]],[[-108.0,4478.8231],[-99.0,4463.2346]],[[-99.0,4463.2346],[-108.0,4447.6462]],[[-108.0,4447.6462],[-126.0,4447.6462]],[[-108.0,4572.3538],[-99.0,4556.7654]],[[-99.0,4556.7654],[-90.0,4541.1769]],[[-126.0,4447.6462],[-135.0,4432.0577]],[[-234.0,4510.0],[-225.0,4525.5885]],[[-225.0,4525.5885],[-207.0,4525.5885]],[[-207.0,4525.5885],[-189.0,4525.5885]],[[-189.0,4525.5885],[-180.0,4510.0]],[[-180.0,4510.0],[-189.0,4494.4115]],[[-108.0,4478.8231],[-117.0,4463.2346]],[[-189.0,4525.5885],[-198.0,4541.1769]],[[-198.0,4541.1769],[-180.0,4541.1769]],[[-180.0,4416.4693],[-198.0,4416.4693]],[[-207.0,4463.2346],[-225.0,4463.2346]],[[-225.0,4463.2346],[-243.0,4463.2346]],[[-243.0,4463.2346],[-261.0,4463.2346]],[[-261.0,4463.2346],[-270.0,4478.8231]],[[-270.0,4478.8231],[-252.0,4478.8231]],[[-261.0,4463.2346],[-252.0,4447.6462]],[[-252.0,4447.6462],[-234.0,4447.6462]],[[-234.0,4447.6462],[-225.0,4432.0577]],[[-180.0,4541.1769],[-162.0,4541.1769]],[[-243.0,4525.5885],[-261.0,4525.5885]],[[-261.0,4525.5885],[-270.0,4541.1769]],[[-270.0,4541.1769],[-261.0,4556.7654]],[[-261.0,4556.7654],[-252.0,4572.3538]],[[-135.0,4432.0577],[-153.0,4432.0577]],[[-153.0,4432.0577],[-162.0,4416.4693]],[[-189.0,4587.9423],[-198.0,4603.5307]]],"pieces":[[-252.0,4541.1769,8,8,"cul"],[-171.0,4525.5885,8,11,"cul"],[-171.0,4587.9423,8,9,"cul"],[-117.0,4494.4115,11,9,"salle"],[-99.0,4494.4115,8,10,"salle"],[-108.0,4478.8231,9,11,"salle"],[-90.0,4478.8231,11,9,"cul"],[-126.0,4510.0,8,11,"salle"],[-99.0,4525.5885,8,9,"cul"],[-126.0,4541.1769,11,10,"cul"],[-153.0,4587.9423,10,8,"salle"],[-135.0,4587.9423,8,11,"cul"],[-126.0,4572.3538,10,8,"cul"],[-189.0,4587.9423,8,8,"salle"],[-198.0,4572.3538,10,10,"cul"],[-207.0,4463.2346,11,9,"salle"],[-216.0,4478.8231,11,11,"cul"],[-171.0,4494.4115,8,11,"cul"],[-234.0,4510.0,9,10,"salle"],[-99.0,4463.2346,9,9,"salle"],[-90.0,4541.1769,11,8,"cul"],[-189.0,4525.5885,9,9,"salle"],[-189.0,4494.4115,8,11,"cul"],[-117.0,4463.2346,9,11,"cul"],[-198.0,4541.1769,11,9,"salle"],[-180.0,4541.1769,11,8,"salle"],[-198.0,4416.4693,9,8,"cul"],[-261.0,4463.2346,11,8,"salle"],[-270.0,4478.8231,9,11,"salle"],[-252.0,4478.8231,9,8,"cul"],[-225.0,4432.0577,8,9,"cul"],[-162.0,4541.1769,9,11,"cul"],[-252.0,4572.3538,10,10,"cul"],[-162.0,4416.4693,9,10,"cul"],[-198.0,4603.5307,11,11,"cul"],[-262.0,4512.25,7,7,"down"],[-218.0,4586.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 16","point":[-262.0,4510.0,73.6],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 18","point":[-218.0,4584.0,78.2],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":415.727,"stairs":[{"debut":11,"fin":39,"largeur":2.1,"marches":28,"tours":1}]},{"name":"La salle dérobée","kind":"tower","origin":"tour","renvois":[["plan:dix","Voir l’embranchement"],["autreplan:7:froid","L’autre salle au 007"]],"plan":"tour","fit":[-180.0,4510.0,35],"level":18,"height":4.6,"h":78.2,"key":"tour-18","prev":"tour-17","next":"tour-19","sources":[33,34],"dims":["C095","C097","C098"],"appui":"Une petite salle se tient à 3 m au plus du passage connu le plus proche. Un pilier en saillie dépasse d’environ 15 cm de la paroi. Le 007 décrit la liaison.","dessin":"Je place un court embranchement à l’est du pilier. Le décor de la salle et le côté de la bifurcation sont libres. Les trois mètres concernent la carte des couloirs.","width":4,"spine":[[-218.0,4584.0,78.2],[-218.0,4538.0,78.2],[-180.0,4538.0,78.2],[-180.0,4519.0,78.2],[-180.0,4504.0,78.2],[-180.0,4489.0,78.2],[-214.0,4489.0,78.2],[-214.0,4454.0,78.2],[-135.0,4454.0,78.2],[-135.0,4494.0,78.2],[-104.0,4494.0,78.2],[-103.49933,4494.05641,78.36429],[-103.02376,4494.22282,78.52857],[-102.59715,4494.49088,78.69286],[-102.24088,4494.84715,78.85714],[-101.97282,4495.27376,79.02143],[-101.80641,4495.74933,79.18571],[-101.75,4496.25,79.35],[-101.80641,4496.75067,79.51429],[-101.97282,4497.22624,79.67857],[-102.24088,4497.65285,79.84286],[-102.59715,4498.00912,80.00714],[-103.02376,4498.27718,80.17143],[-103.49933,4498.44359,80.33571],[-104.0,4498.5,80.5],[-104.50067,4498.44359,80.66429],[-104.97624,4498.27718,80.82857],[-105.40285,4498.00912,80.99286],[-105.75912,4497.65285,81.15714],[-106.02718,4497.22624,81.32143],[-106.19359,4496.75067,81.48571],[-106.25,4496.25,81.65],[-106.19359,4495.74933,81.81429],[-106.02718,4495.27376,81.97857],[-105.75912,4494.84715,82.14286],[-105.40285,4494.49088,82.30714],[-104.97624,4494.22282,82.47143],[-104.50067,4494.05641,82.63571],[-104.0,4494.0,82.8]],"annexes":[[[-180.0,4504.0],[-171.0,4504.0]],[[-180.0,4538.0],[-164.0,4542.0]],[[-164.0,4542.0],[-164.0,4526.0]],[[-164.0,4526.0],[-148.0,4526.0]],[[-148.0,4526.0],[-148.0,4542.0]],[[-214.0,4489.0],[-228.0,4494.0]],[[-228.0,4494.0],[-228.0,4478.0]],[[-214.0,4454.0],[-228.0,4462.0]],[[-148.0,4526.0],[-132.0,4526.0]],[[-132.0,4526.0],[-116.0,4526.0]],[[-116.0,4526.0],[-116.0,4510.0]],[[-135.0,4494.0],[-132.0,4510.0]],[[-132.0,4510.0],[-148.0,4510.0]],[[-148.0,4510.0],[-148.0,4494.0]],[[-148.0,4494.0],[-164.0,4494.0]],[[-164.0,4494.0],[-164.0,4478.0]],[[-164.0,4478.0],[-180.0,4478.0]],[[-180.0,4478.0],[-196.0,4478.0]],[[-164.0,4478.0],[-148.0,4478.0]],[[-116.0,4526.0],[-100.0,4526.0]],[[-218.0,4538.0],[-228.0,4526.0]],[[-228.0,4526.0],[-228.0,4510.0]],[[-135.0,4454.0],[-116.0,4462.0]],[[-116.0,4462.0],[-100.0,4462.0]],[[-100.0,4462.0],[-100.0,4478.0]],[[-100.0,4478.0],[-116.0,4478.0]],[[-100.0,4462.0],[-116.0,4446.0]],[[-218.0,4538.0],[-212.0,4526.0]],[[-212.0,4526.0],[-196.0,4526.0]],[[-196.0,4526.0],[-212.0,4510.0]],[[-164.0,4542.0],[-164.0,4558.0]],[[-164.0,4558.0],[-180.0,4558.0]],[[-164.0,4558.0],[-164.0,4574.0]],[[-164.0,4574.0],[-164.0,4590.0]],[[-148.0,4526.0],[-132.0,4542.0]],[[-132.0,4542.0],[-116.0,4542.0]],[[-116.0,4542.0],[-116.0,4558.0]],[[-116.0,4558.0],[-100.0,4558.0]],[[-100.0,4558.0],[-100.0,4542.0]],[[-228.0,4478.0],[-244.0,4478.0]],[[-244.0,4478.0],[-244.0,4462.0]],[[-244.0,4462.0],[-244.0,4446.0]],[[-244.0,4446.0],[-228.0,4446.0]],[[-228.0,4446.0],[-228.0,4430.0]],[[-228.0,4430.0],[-212.0,4430.0]],[[-212.0,4430.0],[-196.0,4430.0]],[[-180.0,4558.0],[-196.0,4558.0]],[[-196.0,4558.0],[-196.0,4574.0]],[[-148.0,4542.0],[-148.0,4558.0]],[[-100.0,4526.0],[-100.0,4510.0]],[[-100.0,4510.0],[-84.0,4510.0]],[[-180.0,4558.0],[-180.0,4574.0]],[[-180.0,4574.0],[-180.0,4590.0]],[[-116.0,4542.0],[-132.0,4558.0]],[[-132.0,4558.0],[-132.0,4574.0]],[[-132.0,4574.0],[-148.0,4574.0]],[[-180.0,4590.0],[-180.0,4606.0]],[[-180.0,4606.0],[-196.0,4590.0]],[[-148.0,4574.0],[-148.0,4590.0]],[[-148.0,4590.0],[-132.0,4590.0]],[[-132.0,4590.0],[-116.0,4574.0]],[[-244.0,4462.0],[-260.0,4462.0]],[[-260.0,4462.0],[-260.0,4478.0]],[[-260.0,4478.0],[-260.0,4494.0]],[[-260.0,4494.0],[-244.0,4494.0]],[[-244.0,4494.0],[-244.0,4510.0]],[[-244.0,4510.0],[-260.0,4510.0]],[[-260.0,4510.0],[-276.0,4510.0]],[[-276.0,4510.0],[-260.0,4526.0]],[[-260.0,4526.0],[-244.0,4526.0]],[[-244.0,4526.0],[-244.0,4542.0]],[[-244.0,4542.0],[-260.0,4542.0]],[[-260.0,4542.0],[-260.0,4558.0]],[[-260.0,4558.0],[-244.0,4558.0]],[[-244.0,4558.0],[-244.0,4574.0]],[[-116.0,4446.0],[-132.0,4430.0]],[[-132.0,4430.0],[-148.0,4430.0]],[[-148.0,4430.0],[-164.0,4430.0]],[[-164.0,4430.0],[-180.0,4430.0]],[[-180.0,4430.0],[-180.0,4414.0]]],"pieces":[[-171.0,4504.0,10,11,"cache"],[-164.0,4542.0,8,8,"rot"],[-148.0,4526.0,9,9,"rot"],[-228.0,4462.0,11,11,"cul"],[-116.0,4526.0,8,8,"rot"],[-116.0,4510.0,9,9,"cul"],[-164.0,4478.0,8,8,"rot"],[-196.0,4478.0,11,10,"cul"],[-148.0,4478.0,8,9,"cul"],[-228.0,4510.0,9,10,"cul"],[-100.0,4462.0,11,11,"rot"],[-116.0,4478.0,10,10,"cul"],[-212.0,4526.0,8,8,"salle"],[-212.0,4510.0,11,10,"cul"],[-164.0,4558.0,8,8,"rot"],[-180.0,4558.0,9,9,"rot"],[-164.0,4590.0,11,11,"cul"],[-116.0,4542.0,8,8,"rot"],[-100.0,4558.0,11,8,"salle"],[-100.0,4542.0,9,11,"cul"],[-244.0,4478.0,11,8,"salle"],[-244.0,4462.0,8,8,"rot"],[-228.0,4430.0,10,10,"salle"],[-196.0,4430.0,10,8,"cul"],[-196.0,4574.0,9,11,"cul"],[-148.0,4558.0,9,11,"cul"],[-84.0,4510.0,11,9,"cul"],[-132.0,4574.0,11,10,"salle"],[-196.0,4590.0,9,10,"cul"],[-116.0,4574.0,10,9,"cul"],[-244.0,4542.0,10,11,"salle"],[-260.0,4558.0,11,9,"salle"],[-244.0,4574.0,10,10,"cul"],[-180.0,4414.0,8,10,"cul"],[-218.0,4586.25,7,7,"down"],[-104.0,4496.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 17","point":[-218.0,4584.0,78.2],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 19","point":[-104.0,4494.0,82.8],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":366.108,"stairs":[{"debut":10,"fin":38,"largeur":2.1,"marches":28,"tours":1}]},{"name":"Les cours de granit","kind":"tower","origin":"tour","renvois":[],"plan":"tour","fit":[-180.0,4510.0,35],"level":19,"height":4.6,"h":82.8,"key":"tour-19","prev":"tour-18","next":"tour-20","sources":[33],"dims":["C095"],"appui":"Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.","dessin":"Les trois coudes du nord se resserrent. Au sud, le dernier palier est dans l’axe du portail que l’on verra juste après la montée.","width":4.8,"spine":[[-104.0,4494.0,82.8],[-114.0,4463.0,82.8],[-141.0,4437.0,82.8],[-180.0,4431.0,82.8],[-210.0,4447.0,82.8],[-195.0,4479.0,82.8],[-218.0,4500.0,82.8],[-242.0,4492.0,82.8],[-259.0,4520.0,82.8],[-238.0,4550.0,82.8],[-204.0,4552.0,82.8],[-180.0,4570.0,82.8],[-180.0,4588.0,82.8],[-179.49933,4588.05641,82.96429],[-179.02376,4588.22282,83.12857],[-178.59715,4588.49088,83.29286],[-178.24088,4588.84715,83.45714],[-177.97282,4589.27376,83.62143],[-177.80641,4589.74933,83.78571],[-177.75,4590.25,83.95],[-177.80641,4590.75067,84.11429],[-177.97282,4591.22624,84.27857],[-178.24088,4591.65285,84.44286],[-178.59715,4592.00912,84.60714],[-179.02376,4592.27718,84.77143],[-179.49933,4592.44359,84.93571],[-180.0,4592.5,85.1],[-180.50067,4592.44359,85.26429],[-180.97624,4592.27718,85.42857],[-181.40285,4592.00912,85.59286],[-181.75912,4591.65285,85.75714],[-182.02718,4591.22624,85.92143],[-182.19359,4590.75067,86.08571],[-182.25,4590.25,86.25],[-182.19359,4589.74933,86.41429],[-182.02718,4589.27376,86.57857],[-181.75912,4588.84715,86.74286],[-181.40285,4588.49088,86.90714],[-180.97624,4588.22282,87.07143],[-180.50067,4588.05641,87.23571],[-180.0,4588.0,87.4]],"annexes":[[[-180.0,4570.0],[-169.2217,4569.024]],[[-210.0,4447.0],[-225.1971,4450.1483]],[[-259.0,4520.0],[-268.7912,4524.7014]],[[-114.0,4463.0],[-100.7933,4467.2647]],[[-114.0,4463.0],[-118.9611,4443.8619]],[[-204.0,4552.0],[-196.758,4534.8831]],[[-196.758,4534.8831],[-206.4022,4524.2451]],[[-206.4022,4524.2451],[-193.2011,4517.1225]],[[-193.2011,4517.1225],[-180.4323,4524.9938]],[[-180.4323,4524.9938],[-183.2747,4539.8207]],[[-180.0,4570.0],[-199.6638,4582.3763]],[[-199.6638,4582.3763],[-213.8305,4576.9365]],[[-213.8305,4576.9365],[-229.3205,4585.2828]],[[-229.3205,4585.2828],[-216.2567,4592.3739]],[[-216.2567,4592.3739],[-202.2039,4597.2181]],[[-206.4022,4524.2451],[-219.6033,4531.3676]],[[-219.6033,4531.3676],[-232.8044,4538.4902]],[[-232.8044,4538.4902],[-238.2307,4524.4632]],[[-238.2307,4524.4632],[-239.9981,4509.5274]],[[-239.9981,4509.5274],[-224.3956,4517.3507]],[[-169.2217,4569.024],[-169.0083,4553.6369]],[[-114.0,4463.0],[-131.1827,4475.1163]],[[-131.1827,4475.1163],[-141.3916,4464.0719]],[[-141.3916,4464.0719],[-155.3398,4472.3586]],[[-155.3398,4472.3586],[-157.774,4489.8504]],[[-268.7912,4524.7014],[-269.9999,4509.8863]],[[-269.9999,4509.8863],[-268.7537,4495.0744]],[[-268.7537,4495.0744],[-265.0866,4480.6696]],[[-265.0866,4480.6696],[-251.2875,4486.6956]],[[-251.2875,4486.6956],[-245.1371,4472.8226]],[[-193.2011,4517.1225],[-192.7689,4502.1288]],[[-192.7689,4502.1288],[-179.5677,4495.0062]],[[-179.5677,4495.0062],[-166.7989,4502.8775]],[[-166.7989,4502.8775],[-167.2311,4517.8712]],[[-167.2311,4517.8712],[-157.3183,4529.6351]],[[-157.3183,4529.6351],[-150.7914,4516.8453]],[[-150.7914,4516.8453],[-135.0,4510.0568]],[[-135.0,4510.0568],[-137.4567,4524.6652]],[[-192.7689,4502.1288],[-209.998,4510.3437]],[[-137.4567,4524.6652],[-144.5236,4537.6844]],[[-144.5236,4537.6844],[-155.4349,4547.7035]],[[-155.4349,4547.7035],[-142.1199,4556.5306]],[[-142.1199,4556.5306],[-128.9797,4564.9721]],[[-128.9797,4564.9721],[-141.0899,4574.1171]],[[-141.0899,4574.1171],[-154.793,4580.6372]],[[-180.4323,4524.9938],[-169.0412,4537.9268]],[[-154.793,4580.6372],[-158.0165,4597.2739]],[[-158.0165,4597.2739],[-143.9515,4592.4652]],[[-169.2217,4569.024],[-154.8817,4564.4892]],[[-143.9515,4592.4652],[-130.8699,4585.4071]],[[-155.4349,4547.7035],[-131.7383,4545.6484]],[[-131.7383,4545.6484],[-124.3891,4532.5262]],[[-124.3891,4532.5262],[-111.4359,4540.3968]],[[-135.0,4510.0568],[-137.4198,4495.4423]],[[-141.3916,4464.0719],[-144.4538,4482.4053]],[[-144.4538,4482.4053],[-124.0412,4488.3526]],[[-124.0412,4488.3526],[-120.4157,4502.9491]],[[-120.4157,4502.9491],[-120.5342,4517.9886]],[[-120.5342,4517.9886],[-106.7206,4525.9728]],[[-179.5677,4495.0062],[-169.6839,4481.8295]],[[-169.6839,4481.8295],[-183.957,4480.2621]],[[-183.957,4480.2621],[-183.6594,4465.149]],[[-183.6594,4465.149],[-183.2956,4450.0906]],[[-180.0,4431.0],[-187.3189,4420.2981]],[[-187.3189,4420.2981],[-172.4546,4420.3169]],[[-172.4546,4420.3169],[-157.7961,4422.7819]],[[-187.3189,4420.2981],[-201.9835,4422.7261]],[[-183.957,4480.2621],[-168.8981,4466.391]],[[-168.8981,4466.391],[-154.0264,4455.9133]],[[-154.0264,4455.9133],[-168.2932,4451.1532]],[[-201.9835,4422.7261],[-216.0485,4427.5348]],[[-216.0485,4427.5348],[-229.1301,4434.5929]],[[-229.1301,4434.5929],[-240.8717,4443.7079]],[[-240.8717,4443.7079],[-250.9528,4454.6312]],[[-242.0,4492.0],[-232.3491,4480.6815]],[[-232.3491,4480.6815],[-223.4132,4468.5839]],[[-223.4132,4468.5839],[-236.32,4460.4716]],[[-236.32,4460.4716],[-259.0985,4467.0648]],[[-157.774,4489.8504],[-150.9559,4502.4873]],[[-223.4132,4468.5839],[-210.4358,4476.854]],[[-229.3205,4585.2828],[-226.6122,4568.7563]],[[-226.6122,4568.7563],[-241.0389,4576.1381]],[[-241.0389,4576.1381],[-251.0924,4565.1894]],[[-251.0924,4565.1894],[-259.2067,4552.7353]],[[-259.2067,4552.7353],[-265.1604,4539.1154]],[[-120.4157,4502.9491],[-105.0053,4510.8948]],[[-105.0053,4510.8948],[-90.0001,4510.1137]],[[-90.0001,4510.1137],[-91.2463,4524.9256]],[[-91.2463,4524.9256],[-94.9134,4539.3304]],[[-94.9134,4539.3304],[-100.9015,4552.9352]],[[-100.9015,4552.9352],[-109.0472,4565.3688]],[[-100.9015,4552.9352],[-118.9583,4553.5765]],[[-118.9583,4553.5765],[-119.1283,4576.2921]],[[-100.7933,4467.2647],[-94.8396,4480.8846]],[[-158.0165,4597.2739],[-172.6811,4599.7019]],[[-172.6811,4599.7019],[-187.5454,4599.6831]]],"pieces":[[-169.2217,4569.024,10,9,"salle"],[-225.1971,4450.1483,10,10,"cul"],[-118.9611,4443.8619,10,8,"cul"],[-206.4022,4524.2451,10,8,"salle"],[-193.2011,4517.1225,10,9,"salle"],[-180.4323,4524.9938,11,10,"salle"],[-183.2747,4539.8207,11,8,"cul"],[-229.3205,4585.2828,8,11,"salle"],[-216.2567,4592.3739,10,11,"salle"],[-202.2039,4597.2181,8,8,"cul"],[-224.3956,4517.3507,10,10,"cul"],[-169.0083,4553.6369,8,11,"cul"],[-141.3916,4464.0719,9,11,"salle"],[-192.7689,4502.1288,8,8,"salle"],[-179.5677,4495.0062,8,8,"salle"],[-135.0,4510.0568,11,8,"salle"],[-209.998,4510.3437,8,9,"cul"],[-155.4349,4547.7035,9,11,"salle"],[-141.0899,4574.1171,11,9,"salle"],[-169.0412,4537.9268,9,10,"cul"],[-158.0165,4597.2739,9,8,"salle"],[-154.8817,4564.4892,10,9,"cul"],[-130.8699,4585.4071,10,11,"cul"],[-124.3891,4532.5262,10,9,"salle"],[-111.4359,4540.3968,8,8,"cul"],[-137.4198,4495.4423,8,8,"cul"],[-120.4157,4502.9491,10,8,"salle"],[-106.7206,4525.9728,8,8,"cul"],[-183.957,4480.2621,10,10,"salle"],[-183.6594,4465.149,9,10,"salle"],[-183.2956,4450.0906,8,11,"cul"],[-187.3189,4420.2981,10,11,"salle"],[-172.4546,4420.3169,9,9,"salle"],[-157.7961,4422.7819,10,11,"cul"],[-154.0264,4455.9133,9,9,"salle"],[-168.2932,4451.1532,10,8,"cul"],[-223.4132,4468.5839,9,10,"salle"],[-259.0985,4467.0648,10,9,"cul"],[-150.9559,4502.4873,8,10,"cul"],[-210.4358,4476.854,11,8,"cul"],[-265.1604,4539.1154,8,11,"cul"],[-100.9015,4552.9352,11,8,"salle"],[-119.1283,4576.2921,9,9,"cul"],[-94.8396,4480.8846,10,9,"cul"],[-187.5454,4599.6831,11,8,"cul"],[-104.0,4496.25,7,7,"down"],[-180.0,4590.25,7,7,"up"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 18","point":[-104.0,4494.0,82.8],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le niveau 20","point":[-180.0,4588.0,87.4],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":400.842,"stairs":[{"debut":12,"fin":40,"largeur":2.1,"marches":28,"tours":1}]},{"name":"La chambre des eaux","kind":"hall","origin":"tour","renvois":[["plan:granit","Salle de granit"],["saut:5:seuil","Continuer au 005"]],"plan":"tour","fit":[-180.0,4510.0,35],"level":20,"height":12.6,"h":87.4,"key":"tour-20","prev":"tour-19","next":"","sources":[25,26,34,36],"dims":["C095","C099","C100"],"appui":"Après le hall circulaire et la clôture, la chambre rectangulaire a une profondeur de l’ordre de 50 m dans le témoin chinois. Le colimaçon à l’opposé mène au cinquième plateau.","dessin":"Le seuil est au sud de la chambre. Les eaux tombent dans la cage du palier 19. Le grand colimaçon tourne à l’autre extrémité et finit dans l’axe du pavillon du 005.","width":6,"spine":[[-180.0,4588.0,87.4],[-180.0,4572.0,87.4],[-180.0,4556.0,87.4],[-180.0,4531.0,87.4],[-180.0,4514.8,87.4],[-179.53178,4514.75388,87.5575],[-179.08156,4514.61731,87.715],[-178.66663,4514.39553,87.8725],[-178.30294,4514.09706,88.03],[-178.00447,4513.73337,88.1875],[-177.78269,4513.31844,88.345],[-177.64612,4512.86822,88.5025],[-177.6,4512.4,88.66],[-177.64612,4511.93178,88.8175],[-177.78269,4511.48156,88.975],[-178.00447,4511.06663,89.1325],[-178.30294,4510.70294,89.29],[-178.66663,4510.40447,89.4475],[-179.08156,4510.18269,89.605],[-179.53178,4510.04612,89.7625],[-180.0,4510.0,89.92],[-180.46822,4510.04612,90.0775],[-180.91844,4510.18269,90.235],[-181.33337,4510.40447,90.3925],[-181.69706,4510.70294,90.55],[-181.99553,4511.06663,90.7075],[-182.21731,4511.48156,90.865],[-182.35388,4511.93178,91.0225],[-182.4,4512.4,91.18],[-182.35388,4512.86822,91.3375],[-182.21731,4513.31844,91.495],[-181.99553,4513.73337,91.6525],[-181.69706,4514.09706,91.81],[-181.33337,4514.39553,91.9675],[-180.91844,4514.61731,92.125],[-180.46822,4514.75388,92.2825],[-180.0,4514.8,92.44],[-179.53178,4514.75388,92.5975],[-179.08156,4514.61731,92.755],[-178.66663,4514.39553,92.9125],[-178.30294,4514.09706,93.07],[-178.00447,4513.73337,93.2275],[-177.78269,4513.31844,93.385],[-177.64612,4512.86822,93.5425],[-177.6,4512.4,93.7],[-177.64612,4511.93178,93.8575],[-177.78269,4511.48156,94.015],[-178.00447,4511.06663,94.1725],[-178.30294,4510.70294,94.33],[-178.66663,4510.40447,94.4875],[-179.08156,4510.18269,94.645],[-179.53178,4510.04612,94.8025],[-180.0,4510.0,94.96],[-180.46822,4510.04612,95.1175],[-180.91844,4510.18269,95.275],[-181.33337,4510.40447,95.4325],[-181.69706,4510.70294,95.59],[-181.99553,4511.06663,95.7475],[-182.21731,4511.48156,95.905],[-182.35388,4511.93178,96.0625],[-182.4,4512.4,96.22],[-182.35388,4512.86822,96.3775],[-182.21731,4513.31844,96.535],[-181.99553,4513.73337,96.6925],[-181.69706,4514.09706,96.85],[-181.33337,4514.39553,97.0075],[-180.91844,4514.61731,97.165],[-180.46822,4514.75388,97.3225],[-180.0,4514.8,97.48],[-179.53178,4514.75388,97.6375],[-179.08156,4514.61731,97.795],[-178.66663,4514.39553,97.9525],[-178.30294,4514.09706,98.11],[-178.00447,4513.73337,98.2675],[-177.78269,4513.31844,98.425],[-177.64612,4512.86822,98.5825],[-177.6,4512.4,98.74],[-177.64612,4511.93178,98.8975],[-177.78269,4511.48156,99.055],[-178.00447,4511.06663,99.2125],[-178.30294,4510.70294,99.37],[-178.66663,4510.40447,99.5275],[-179.08156,4510.18269,99.685],[-179.53178,4510.04612,99.8425],[-180.0,4510.0,100.0]],"annexes":[],"pieces":[[-180.0,4573.0,34,34,"rot"],[-180.0,4531.0,38,50,"granit"],[-180.0,4512.4,7.4,7.4,"spirale"],[-180.0,4590.25,7,7,"down"]],"exits":["tour"],"stations":[{"name":"Depuis le niveau 19","point":[-180.0,4588.0,87.4],"txt":"Départ sur la dalle de ce niveau.","genre":"x"},{"name":"Vers le 005","point":[-180.0,4510.0,100.0],"txt":"Dernière marche du colimaçon.","genre":"x"}],"distance":110.839,"stairs":[{"debut":4,"fin":84,"largeur":2.1,"marches":80,"tours":2.5}]}],"cotes":{"C095":{"dimension":"Niveaux internes","lecture":"20 niveaux","origine":"Progressive traduit","statut":"Provisoire","passage":"Nocturne, descente puis retour"},"C096":{"dimension":"Longueur de la galerie droite","lecture":"≈ 20 m","origine":"Progressive traduit","statut":"Provisoire","passage":"Nocturne, descente vers le refuge"},"C097":{"dimension":"Écart au passage déjà relevé","lecture":"≤ 3 m","origine":"Progressive traduit","statut":"Provisoire","passage":"Nocturne, carte en volume"},"C098":{"dimension":"Saillie du pilier","lecture":"≈ 15 cm","origine":"Progressive traduit","statut":"Provisoire","passage":"Nocturne, retour à la bifurcation cachée"},"C099":{"dimension":"Profondeur de la salle terminale","lecture":"≈ 50 m","origine":"Progressive traduit","statut":"Provisoire","passage":"Barcarolle §8, salle de granit"},"C100":{"dimension":"Profondeur de la salle terminale","lecture":"≥ 50 yd","origine":"Progressive traduit","statut":"Provisoire","passage":"Barcarolle, salle de granit"}},"passages":{"25":"Barcarolle, approche de la tour, observation du joint entre les portes puis montée avant la fin. D218. Ne pas confondre les deux escaliers","32":"Nocturne, choix d’un abri avant la descente, puis arrivée devant les embarcations. Mesure d’itinéraire incertaine. Ne pas déplacer Usco jusqu’au village anonyme du sud","33":"Nocturne, carte en volume et descente. Un retour par la même tour repasse par les niveaux intérieurs 18 à 20. Les 3 m concernent une lacune du relevé de proximité et ne mesurent pas une paroi","34":"Nocturne, retour au dix-huitième puis sortie du vingtième niveau. Barcarolle §8 pour le rectangle. La saillie du pilier diffère des appuis de fenêtre du château de Yofel","26":"Barcarolle §8, observation de la pièce une fois l’eau sortie. Le rectangle décrit la pièce au-delà des battants. D218","36":"Scherzo §10, rappel de la salle précédente. Barcarolle §8. D218 et D280. La direction du courant ne donne pas celle des gonds"},"registre":"https://github.com/goldaj/aincrad/tree/main/docs/cartes/004-v1/donnees"}</script>
+  <script>// Une étude s’ouvre seule, ou comme feuille dans l’atlas au repère demandé.
+const dansAtlas = window.parent !== window && window.name.startsWith("aincrad/");
+const cibleInitiale = () => (dansAtlas ? window.name.slice("aincrad/".length) : location.hash.slice(1));
+if (dansAtlas) {
+  const fermer = () => window.parent.postMessage("aincrad:retour", "*");
+  const retour = document.getElementById("carte");
+  retour.textContent = "← Retour carte";
+  retour.href = "#";
+  retour.removeAttribute("target");
+  retour.addEventListener("click", (e) => {
+    e.preventDefault();
+    fermer();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
+      e.preventDefault();
+      fermer();
+    }
+  });
+}
+// Une seule série de plans. Les déplacements de la vue éclatée ne sont jamais exportés en mètres.
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const A = JSON.parse($("donnees").textContent),
+    niveaux = A.niveaux,
+    n = niveaux.length,
+    [cx, cy] = niveaux[0].fit,
+    R = A.diametre / 2,
+    U = R / 150,
+    TAU = 2 * Math.PI;
+  const { sin, cos, hypot, min, max, round, abs, PI } = Math;
+  const fr = (value, d = 1) => Number(value).toLocaleString("fr-FR", { maximumFractionDigits: d }),
+    metre = (x) => fr(x) + " m",
+    indice = (x) => String(x).padStart(2, "0"),
+    limite = (x, a, b) => min(b, max(a, x)),
+    esc = (s) =>
+      String(s).replace(
+        /[&<>"']/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c],
+      ),
+    chemin = (points) => points.map(([x, y], j) => (j ? "L" : "M") + x + " " + y).join(""),
+    hauteur = (q) => (q.h > 0 ? "+" : "") + metre(q.h);
+  let index = 0,
+    route = true,
+    zoom = 1,
+    dx = 0,
+    dy = 0,
+    angle = 35,
+    separation = 90;
+  const hash = () => niveaux.findIndex((p) => p.key === cibleInitiale());
+  const actif = () => niveaux[index];
+  const label = (q) => "Niveau " + indice(q.level);
+  $("titre").textContent = A.titre;
+  $("edition").textContent = "ATELIER  /  PLATEAU " + indice(A.etage);
+  $("diametre").textContent = "≈ " + metre(A.diametre);
+  $("hauteur").textContent = "≈ " + metre(A.hauteur);
+  $("nombre").textContent = n;
+  $("interieur").textContent = "Plateau " + indice(A.etage) + "  /  Plan intérieur";
+  function lien(q) {
+    if (dansAtlas) return;
+    if (q.renvois && /\/cartes\/\d{3}-v\d+\/tour\.html$/i.test(location.pathname)) {
+      $("carte").textContent = "Plan dans l’atlas ↗";
+      $("carte").href = "../index.html#" + String(A.etage).padStart(3, "0") + "/interieur:" + q.key;
+      return;
+    }
+    const local = /\/docs\/atelier\/[^/]+\/[^/]+\.html$/i.test(location.pathname);
+    $("carte").textContent = local ? "Plan dans l’atlas ↗" : "Registre des plans ↗";
+    $("carte").href = local
+      ? `../../cartes/${encodeURIComponent(A.edition)}/index.html#interieur:${q.key}`
+      : A.registre;
+  }
+  function sources(q) {
+    const cotes = q.dims
+      .map((k) => {
+        const v = A.cotes[k];
+        return `<p><strong>${esc(k)}</strong> · ${esc(v.dimension)} · ${esc(v.lecture)}<br>${esc(v.origine)} · ${esc(v.statut)}<br>${esc(v.passage)}</p>`;
+      })
+      .join("");
+    const textes = q.sources
+      .map((i) => `<p><strong>L${String(i).padStart(3, "0")}</strong> · ${esc(A.passages[i])}</p>`)
+      .join("");
+    $("sources").innerHTML =
+      `<small>${esc(A.titre)} · ${label(q)}</small><h2 id="titreDossier">Sources et choix</h2>
+  <h3>Appuis dans les œuvres</h3><p>${esc(q.appui)}</p><h3>Dessin du projet</h3><p>${esc(q.dessin)}</p>
+  <p>Les hauteurs sont comptées depuis le premier sol de la tour. Seule la vue assemblée conserve les proportions verticales. La rotation de l’éclaté ne change pas le nord du plan.</p>
+  <h3>Dimensions retenues</h3>${cotes}<h3>Passages et plans</h3>${textes}
+  <p><a target="_blank" rel="noopener" href="${esc(A.registre)}">Registre des données de l’édition ${esc(A.edition)} ↗</a></p>`;
+    $("dossier").showModal();
+    $("dossier").scrollTop = 0;
+  }
+
+  // Le dessin vectoriel et la feuille imprimable reprennent les mêmes coordonnées de sol.
+  function plan(q) {
+    const principal = chemin(q.spine),
+      secondaires = q.annexes.map(chemin).join("");
+    const corridors = (couleur, extra) =>
+      `<path d="${secondaires}" stroke="${couleur}" stroke-width="${q.width * 0.94 + extra}"/><path d="${principal}" stroke="${couleur}" stroke-width="${q.width + extra}"/>`;
+    const chambre = ([x, y, w, h, t], base) => {
+      const cercle = ["rot", "up", "down", "spirale"].includes(t);
+      const couleur = base
+        ? "#39515a"
+        : t === "trone"
+          ? "#ecd4a7"
+          : t === "repos"
+            ? "#61658b"
+            : cercle
+              ? "#d1e6de"
+              : "#fbf8ee";
+      const d = base ? 0.94 * U : 0;
+      return cercle
+        ? `<ellipse cx="${x}" cy="${y}" rx="${w / 2 + d}" ry="${h / 2 + d}" fill="${couleur}"/>`
+        : `<rect x="${x - w / 2 - d}" y="${y - h / 2 - d}" width="${w + 2 * d}" height="${h + 2 * d}" rx="${U}" fill="${couleur}"/>`;
+    };
+    const [sx, sy] = q.spine[0],
+      [tx, ty] = q.spine.at(-1),
+      salle = q.pieces.find((v) => v[4] === "trone");
+    let ornement = "";
+    if (salle) {
+      const [x, y, w, h] = salle;
+      for (let j = 0; j < 8; j++)
+        for (let d of [-1, 1])
+          ornement += `<circle cx="${x + d * w * 0.32}" cy="${y + (j - 3.5) * h * 0.104}" r="${1.35 * U}" fill="#58757a"/>`;
+      ornement += `<path d="M${x - w / 2} ${y + h / 2}h${w}" stroke="#aa6327" stroke-width="${1.65 * U}"/>`;
+    }
+    for (const [x, y, w, h, genre] of q.pieces) {
+      if (genre === "granit") {
+        for (let j = 0; j < 5; j++)
+          for (const s of [-1, 1])
+            ornement += `<circle cx="${x + w * .38 * s}" cy="${y + (j-2) * h * .18}" r="1.15" fill="#85d4e5" stroke="#154665" stroke-width=".6"/>`;
+        ornement += `<path d="M${x-w/2} ${y+h/2}h${w/2-4}m8 0h${w/2-4}" stroke="#476077" stroke-width="1.3"/>`;
+      } else if (genre === "cache") {
+        ornement += `<g transform="translate(${x} ${y})"><circle r="3" fill="#c9bbdc" stroke="#624582"/><path d="M-1.6 0 0-1.6 1.6 0 0 1.6Z" fill="#624582"/></g>`;
+      }
+    }
+    const cheminement = route
+      ? `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${principal}" stroke="#fff1cd" stroke-width="${4.3 * U}"/><path d="${principal}" stroke="#bc5620" stroke-width="${2.1 * U}"/></g>`
+      : "";
+    const trait = Array.from(
+      { length: 60 },
+      (_, i) => `<path transform="rotate(${i * 6})" d="M0 -154v${i % 5 === 0 ? -4 : -1.6}"/>`,
+    ).join("");
+    return `<circle r="150" fill="#dbe4dc"/><g stroke="#7ea197" stroke-width=".28" opacity=".8"><path d="M-148 0H148M0 -148V148"/><circle r="100" fill="none" stroke-dasharray="2 2"/><circle r="50" fill="none" stroke-dasharray="2 2"/></g>
+ <circle r="151" fill="none" stroke="#1b414c" stroke-width="1.5"/><g stroke="#557573" stroke-width=".7">${trait}</g>
+ <g transform="scale(${1 / U}) translate(${-cx} ${-cy})">
+ <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+ ${corridors("#39515a", U * 1.85)}${q.pieces.map((v) => chambre(v, true)).join("")}
+ ${corridors("#fbf8ee", 0)}${q.pieces.map((v) => chambre(v, false)).join("")}
+ </g>${ornement}${cheminement}
+ <g transform="translate(${sx} ${sy}) scale(${U})"><circle r="6" fill="#fcfff6" stroke="#0b7269" stroke-width="3"/><circle r="1.8" fill="#0b7269"/></g>
+ <path transform="translate(${tx} ${ty}) scale(${U})" d="M0 -8L8 0 0 8 -8 0Z" fill="#be541f" stroke="#fffae7" stroke-width="1.5"/>
+ </g>`;
+  }
+  const nord = `<g transform="translate(-147 -142)" fill="#284c55"><path d="M-7 11 0-11 7 11 0 6Z" fill="none" stroke="#284c55"/><path d="M0-11V6L-7 11Z"/><text y="-15" text-anchor="middle" font-family="Georgia,serif" font-size="12">N</text></g>`;
+  function barre() {
+    const ref = (50 * U) / zoom,
+      exp = 10 ** Math.floor(Math.log10(ref)),
+      longueur = [5, 2, 1].find((m) => m * exp <= ref) * exp;
+    const w = (longueur * zoom) / U;
+    return `<g transform="translate(-166 157)" fill="#254955"><path d="M0 -5V0H${w}V-5M${w / 2} -4V0" fill="none" stroke="#254955" stroke-width="1.3"/><text x="0" y="-8" font-family="Arial,sans-serif" font-size="10">${fr(longueur, 2)} m</text></g>`;
+  }
+  let fond = "";
+  function cadrer() {
+    const maxPan = 168 * (zoom - 1);
+    dx = limite(dx, -maxPan, maxPan);
+    dy = limite(dy, -maxPan, maxPan);
+    const target = $("plan");
+    target.dataset.zoom = zoom > 1;
+    target.querySelector(".image").setAttribute("transform", `translate(${dx},${dy}) scale(${zoom})`);
+    target.querySelector(".echelle").innerHTML = barre();
+    $("plus").disabled = zoom >= 5;
+    $("moins").disabled = zoom <= 1;
+    $("ajuster").disabled = zoom === 1;
+  }
+  function zoomer(k, x = 0, y = 0) {
+    const z = limite(k, 1, 5);
+    dx = x + ((dx - x) * z) / zoom;
+    dy = y + ((dy - y) * z) / zoom;
+    zoom = z;
+    cadrer();
+  }
+  function carte(q) {
+    fond = plan(q);
+    $("plan").innerHTML =
+      `<svg role="img" aria-label="${label(q)}, nord en haut" viewBox="-175 -175 350 350" xmlns="http://www.w3.org/2000/svg"><g class="image">${fond}</g>${nord}<g class="echelle"></g></svg>`;
+    cadrer();
+  }
+  function enregistrer() {
+    const q = actif();
+    let src = `<svg width="1420" height="1800" viewBox="0 0 426 540" xmlns="http://www.w3.org/2000/svg">
+  <title>${esc(A.titre)} · ${label(q)}</title><rect width="426" height="540" fill="#faf8f0"/>
+  <g font-family="Arial,sans-serif" fill="#173c48"><text x="24" y="24" font-size="9" letter-spacing="1.4">AINCRAD · PLATEAU ${indice(A.etage)} · ${esc(A.edition)}</text>
+  <text x="24" y="48" font-family="Georgia,serif" font-size="17">${esc(A.titre)} · ${label(q)}</text>
+  <text x="24" y="66" font-size="10">Sol ${hauteur(q)} · Hauteur ${metre(q.height)} · Parcours en plan ${metre(q.distance)}</text>
+  <g transform="translate(213 252)">${fond}${nord}${barreExport()}</g>
+  <path d="M24 437H402" stroke="#9eb2ad" stroke-width=".7"/>
+  <text x="24" y="456" font-size="10" fill="#086863">○ Entrée · ${esc(q.stations[0].name)} </text>
+  <text x="224" y="456" font-size="10" fill="#aa441c">◆ Sortie · ${esc(q.stations.at(-1).name)}</text>
+  <text x="24" y="477" font-size="9">■ Repos · Emprise et parcours du projet · Diamètre ≈ ${metre(A.diametre)}</text>
+  <text x="24" y="497" font-size="9">Appuis · ${q.dims.join(" · ")} · ${q.sources.map((x) => "L" + String(x).padStart(3, "0")).join(" · ")}</text>
+  <text x="24" y="517" font-size="8.5">Dessin interprété. Hauteurs depuis la base de la tour. Le nord est en haut.</text></g></svg>`;
+    const lien = document.createElement("a");
+    lien.download = "Aincrad-" + A.edition + "-" + q.key + ".svg";
+    const url = URL.createObjectURL(new Blob([src], { type: "image/svg+xml;charset=utf-8" }));
+    lien.href = url;
+    lien.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function barreExport() {
+    return `<g transform="translate(-166 157)" fill="#254955"><path d="M0 -5V0H50V-5M25 -4V0" fill="none" stroke="#254955"/><text y="-8" font-size="10">${fr(50 * U, 2)} m</text></g>`;
+  }
+
+  // Projeter les plans dans le même repère. La pente apparente est le sinus de l’angle de vue.
+  const canvas = $("pile"),
+    g = canvas.getContext("2d", { alpha: true }),
+    pente = 0.32,
+    cosVue = Math.sqrt(1 - pente ** 2);
+  const boutons = niveaux.map((q, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = indice(q.level);
+    b.setAttribute("aria-label", label(q));
+    b.addEventListener("click", () => choisir(i));
+    $("regle").append(b);
+    return b;
+  });
+  let formes = [],
+    W,
+    H;
+  const textures = new Map();
+  function gravure(q, selection) {
+    const key = q.key + (selection ? "*" : "");
+    if (textures.has(key)) return textures.get(key);
+    const e = document.createElement("canvas");
+    e.width = e.height = selection ? 1280 : 640;
+    const c = e.getContext("2d"),
+      s = e.width / (2 * R);
+    c.translate(e.width / 2, e.width / 2);
+    c.scale(s, s);
+    c.translate(-cx, -cy);
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    const bg = c.createRadialGradient(cx + 45 * U, cy - 66 * U, 0, cx, cy, R * 1.25);
+    bg.addColorStop(0, selection ? "#28616b" : "#1d4b5c");
+    bg.addColorStop(1, selection ? "#0c3341" : "#102c3d");
+    c.fillStyle = bg;
+    c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    for (const r of [0.33, 0.667, 0.954, 0.98]) {
+      c.strokeStyle = selection ? "#80c6bda8" : "#6199a577";
+      c.lineWidth = (r > 0.9 ? 1.5 : 0.6) * U;
+      c.beginPath();
+      c.arc(cx, cy, R * r, 0, TAU);
+      c.stroke();
+    }
+    c.beginPath();
+    for (let j = 0; j < 90; j++) {
+      const r = (j % 5 === 0 ? 0.89 : 0.934) * R,
+        a = (j * TAU) / 90;
+      c.moveTo(cx + cos(a) * r, cy + sin(a) * r);
+      c.lineTo(cx + cos(a) * R * 0.982, cy + sin(a) * R * 0.982);
+    }
+    c.strokeStyle = selection ? "#f7d291" : "#7cadb5";
+    c.lineWidth = 0.85 * U;
+    c.stroke();
+    const base = selection ? "#94c9c4" : "#548895";
+    c.strokeStyle = c.fillStyle = base;
+    c.lineWidth = q.width * 0.86;
+    c.stroke(new Path2D(q.annexes.map(chemin).join("") + chemin(q.spine)));
+    for (const [x, y, w, h, t] of q.pieces) {
+      c.fillStyle = t === "trone" ? "#c59753" : base;
+      if (["rot", "up", "down", "spirale"].includes(t)) {
+        c.beginPath();
+        c.ellipse(x, y, w / 2, h / 2, 0, 0, TAU);
+        c.fill();
+      } else c.fillRect(x - w / 2, y - h / 2, w, h);
+    }
+    if (selection && route) {
+      c.lineWidth = q.width * 1.6;
+      c.strokeStyle = "#392d21";
+      c.stroke(new Path2D(chemin(q.spine)));
+      c.lineWidth = q.width * 0.89;
+      c.strokeStyle = "#ffd78d";
+      c.stroke(new Path2D(chemin(q.spine)));
+    }
+    if (selection)
+      for (const [x, y] of [q.spine[0], q.spine.at(-1)]) {
+        c.fillStyle = "#ffe19f";
+        c.strokeStyle = "#6a4120";
+        c.lineWidth = 1.6 * U;
+        c.beginPath();
+        c.arc(x, y, 7.2 * U, 0, TAU);
+        c.fill();
+        c.stroke();
+      }
+    textures.set(key, e);
+    if (textures.size > n + 3) {
+      for (const k of textures.keys())
+        if (k.endsWith("*") && k !== key) {
+          textures.delete(k);
+          break;
+        }
+    }
+    return e;
+  }
+  function trait(pts, col, width = 1, pointille = []) {
+    g.beginPath();
+    pts.forEach(([x, y], j) => (j ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.lineWidth = width;
+    g.strokeStyle = col;
+    g.setLineDash(pointille);
+    g.stroke();
+    g.setLineDash([]);
+  }
+  function cercle(x, y, r, color, contour = "transparent", l = 1) {
+    g.beginPath();
+    g.arc(x, y, r, 0, TAU);
+    g.fillStyle = color;
+    g.fill();
+    g.strokeStyle = contour;
+    g.lineWidth = l;
+    g.stroke();
+  }
+  function disque(info, selection = false) {
+    const { x, y, r, d, i } = info,
+      ry = r * pente,
+      q = niveaux[i];
+    const gradient = g.createLinearGradient(x - r, 0, x + r, 0);
+    const colors = selection
+      ? ["#6d512e", "#bb8642", "#ffe2a6", "#b78547", "#5f4526"]
+      : ["#0c242f", "#315c68", "#367380", "#1b4456", "#0e2431"];
+    colors.forEach((v, j) => gradient.addColorStop(j / (colors.length - 1), v));
+    // Face apparente de la tranche, puis gravure des couloirs sur la dalle supérieure.
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, PI);
+    g.lineTo(x - r, y + d);
+    g.ellipse(x, y + d, r, ry, 0, PI, 0, true);
+    g.closePath();
+    g.fillStyle = gradient;
+    g.fill();
+    g.strokeStyle = selection ? "#f5d399" : "#638e96";
+    g.lineWidth = 0.7;
+    g.stroke();
+    g.save();
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    g.clip();
+    g.translate(x, y);
+    g.scale(1, pente);
+    g.rotate((angle * PI) / 180);
+    g.drawImage(gravure(q, selection), -r, -r, r * 2, r * 2);
+    g.restore();
+    g.beginPath();
+    g.ellipse(x, y, r, ry, 0, 0, TAU);
+    g.strokeStyle = selection ? "#ffdb8d" : "#83bdbe";
+    g.lineWidth = selection ? 2 : 1.05;
+    g.stroke();
+    g.beginPath();
+    g.ellipse(x, y + d * 0.63, r, ry, 0, 0.03, PI - 0.03);
+    g.lineWidth = 0.7;
+    g.strokeStyle = selection ? "#6a441ec0" : "#071b29a8";
+    g.stroke();
+  }
+  function projeter({ x, y, r }, [u, v]) {
+    const t = (angle * PI) / 180,
+      a = ((u - cx) * r) / R,
+      b = ((v - cy) * r) / R;
+    return [x + a * cos(t) - b * sin(t), y + pente * (a * sin(t) + b * cos(t))];
+  }
+  function rosace(x, y, rayon) {
+    g.save();
+    g.translate(x, y);
+    g.rotate((angle * PI) / 180);
+    g.lineWidth = 1;
+    g.strokeStyle = "#81b3be95";
+    g.beginPath();
+    g.arc(0, 0, rayon, 0, TAU);
+    g.stroke();
+    trait(
+      [
+        [-rayon - 4, 0],
+        [rayon + 4, 0],
+      ],
+      "#92b9c9ae",
+    );
+    g.beginPath();
+    g.moveTo(0, -rayon - 4);
+    g.lineTo(rayon * 0.25, rayon * 0.53);
+    g.lineTo(0, rayon * 0.24);
+    g.lineTo(-rayon * 0.25, rayon * 0.53);
+    g.closePath();
+    g.fillStyle = "#edcf92";
+    g.fill();
+    g.restore();
+    g.font = "600 11px Georgia, serif";
+    g.fillStyle = "#f1d49a";
+    g.textBaseline = "middle";
+    g.textAlign = "center";
+    const a = (angle * PI) / 180;
+    g.fillText("N", x + sin(a) * (rayon + 14), y - cos(a) * (rayon + 14));
+  }
+  function dessiner() {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = min(window.devicePixelRatio || 1, 2);
+    W = w;
+    H = h;
+    if (canvas.width !== round(w * dpr) || canvas.height !== round(h * dpr)) {
+      canvas.width = round(w * dpr);
+      canvas.height = round(h * dpr);
+    }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const e = separation / 100,
+      ed = 1 - (1 - e) ** 2.4,
+      petit = w < 480;
+    const rayonMax = min(w * 0.38, h * 0.61),
+      rayonMin = min(w * (petit ? 0.177 : 0.188), h * 0.27),
+      r = rayonMax * (1 - ed) + rayonMin * ed,
+      x = w * (0.535 - ed * (petit ? 0.131 : 0.146)),
+      ry = r * pente,
+      s = (r / R) * cosVue,
+      hauteurPhysique = A.hauteur * s;
+    const amplitude = max(0, h - 2 * ry - 48 - hauteurPhysique),
+      supplement = (amplitude * e) / max(1, n - 1),
+      total = hauteurPhysique + (n - 1) * supplement,
+      base = h / 2 + total / 2,
+      depart = niveaux[0].h;
+    const avance = min(1, e * 3.1),
+      saut = (w * (petit ? 0.787 : 0.79) - x) * avance;
+    // Les numéros restent lisibles même quand la tour est assemblée.
+    const regle = $("regle"),
+      borne = regle.offsetLeft + regle.offsetWidth,
+      step = (h - 24) / n;
+    formes = niveaux.map((q, i) => {
+      let py = base - s * (q.h - depart) - i * supplement;
+      const by = h - 12 - step * (i + 0.5),
+        b = boutons[i];
+      b.style.top = by + "px";
+      b.style.height = min(30, step - 0.6) + "px";
+      b.setAttribute("aria-pressed", i === index);
+      // En position assemblée la tranche garde sa hauteur projetée intégrale.
+      const d = (1 - e) * q.height * s + e * min(q.height * s + 5.2, 12);
+      return { x, y: py - d, r, d, i, by };
+    });
+    const choisi = formes[index],
+      focus = { ...choisi, x: x + saut };
+    const haut = formes[n - 1].y,
+      bas = formes[0].y + formes[0].d;
+    const droite = w - 18;
+    for (const f of formes) {
+      const actif = f.i === index;
+      if (e > 0.34 || actif) {
+        const lead = borne + min((x - r - borne) * 0.33, 17);
+        trait(
+          [
+            [borne + 6, f.by],
+            [lead, f.by],
+            [x - r - 9, f.y + f.d / 2],
+            [x - r, f.y + f.d / 2],
+          ],
+          actif ? "#ffd291" : "#72a5b250",
+          actif ? 1.45 : 0.7,
+        );
+      }
+    }
+    // Génératrices et repère de la tranche tirée hors du fût.
+    for (const a of [-1, 0, 1])
+      trait(
+        [
+          [x + a * r, haut - ry * 0.25],
+          [x + a * r, bas + ry * 0.3],
+        ],
+        "#86b5bf9e",
+        1,
+        [2, 6],
+      );
+    if (avance > 0.2) {
+      g.beginPath();
+      g.ellipse(x, choisi.y, r, ry, 0, 0, TAU);
+      g.setLineDash([6, 3]);
+      g.strokeStyle = "#f5cd91";
+      g.fillStyle = "#edc97c18";
+      g.lineWidth = 1.3;
+      g.fill();
+      g.stroke();
+      g.setLineDash([]);
+      for (const k of [-0.88, 0.88])
+        trait(
+          [
+            [x, choisi.y + ry * k],
+            [focus.x, focus.y + ry * k],
+          ],
+          "#d8b381a6",
+          1,
+          [5, 4],
+        );
+    }
+    for (const f of formes) {
+      if (f.i !== index || avance < 0.2) disque(f, f.i === index);
+    }
+    if (avance >= 0.2) {
+      // Lignes des axes d'escalier vers les vrais points d'entrée et de sortie.
+      for (const i of [index - 1, index + 1]) {
+        if (i < 0 || i >= n) continue;
+        const haut = i > index,
+          station = haut ? actif().spine.at(-1) : actif().spine[0];
+        const cible = projeter(formes[i], station);
+        const axe = projeter(choisi, station);
+        trait([cible, axe, projeter(focus, station)], haut ? "#ffca73" : "#77e4d4", 1.3, [5, 3]);
+        cercle(...cible, 3.8, haut ? "#ffcb70" : "#73e8cd", "#0f2a35", 1.2);
+      }
+      g.save();
+      g.shadowColor = "#051a26";
+      g.shadowBlur = 14;
+      g.shadowOffsetY = 6;
+      disque(focus, true);
+      g.restore();
+      formes[index] = focus;
+    } else {
+      g.beginPath();
+      g.ellipse(x, choisi.y + choisi.d * 0.55, r, ry, 0, 0, PI);
+      g.strokeStyle = "#ffda91";
+      g.lineWidth = max(3, choisi.d * 0.86);
+      g.stroke();
+    }
+    const nom = $("nomVue"),
+      dessus = focus.y > h * 0.55;
+    const lx = limite(avance > 0.5 ? focus.x : w * 0.535, 80, w - (petit ? 51 : 76));
+    const ly = limite(dessus ? focus.y - ry - (petit ? 52 : 63) : focus.y + ry + focus.d + 14, 6, h - 46);
+    nom.style.left = lx + "px";
+    nom.style.top = (avance > 0.8 ? ly : limite(haut - ry - 60, 4, h - 45)) + "px";
+    nom.firstElementChild.textContent = label(actif());
+    nom.lastElementChild.textContent = "z " + hauteur(actif());
+    const hautLibre = index < n * 0.5;
+    rosace(droite - (petit ? 22 : 34), hautLibre ? (petit ? 40 : 56) : h - (petit ? 38 : 56), petit ? 13 : 18);
+  }
+
+  let attente = false;
+  function raf() {
+    if (!attente) {
+      attente = true;
+      requestAnimationFrame(() => {
+        attente = false;
+        dessiner();
+      });
+    }
+  }
+  function variation() {
+    $("espace").value = separation + " %";
+    $("rotation").value = angle + "°";
+    $("ecart").value = separation;
+    $("angle").value = angle;
+    $("ferme").setAttribute("aria-pressed", separation === 0);
+    $("ouvert").setAttribute("aria-pressed", separation !== 0);
+    $("aide").textContent = separation
+      ? "Sélectionnez un disque. Faites glisser la vue pour tourner."
+      : "Volumes assemblés à l’échelle. Changez de niveau avec les numéros.";
+    raf();
+  }
+  function choisir(i, ecrire = true) {
+    index = limite(i, 0, n - 1);
+    const q = actif();
+    if (!dansAtlas && ecrire && location.hash !== "#" + q.key) {
+      try {
+        history.replaceState(null, "", "#" + q.key);
+      } catch {
+        location.hash = q.key;
+      }
+    }
+    if (q.renvois) {
+      $("interieur").textContent = "Plateau " + indice(A.etage) + " / " + q.name;
+      $("renvois")?.remove();
+      if (dansAtlas) {
+        const envoyer = (commande) => window.parent.postMessage({ plan: q.key, commande }, "*");
+        envoyer();
+        if (q.renvois.length) {
+          const liens = document.createElement("div");
+          liens.className = "liens";
+          liens.id = "renvois";
+          for (const [action, texte] of q.renvois) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = texte + " →";
+            b.onclick = () => envoyer(action);
+            liens.append(b);
+          }
+          $("parcours").after(liens);
+        }
+      }
+    }
+    document.title = "Aincrad · " + A.titre + " · " + label(q);
+    $("niveau").textContent = label(q);
+    $("sol").textContent = hauteur(q);
+    $("hauteurN").textContent = metre(q.height);
+    $("distance").textContent = metre(q.distance);
+    $("descendre").disabled = index === 0;
+    $("monter").disabled = index === n - 1;
+    $("parcours").innerHTML = [q.stations[0], q.stations.at(-1)]
+      .map((s, i) => {
+        const [x, y, z] = s.point;
+        return `<button type="button" title="Cadrer sur le plan"><b>${esc(s.name)}</b><small>x ${fr(x)} · y ${fr(y)} · z ${fr(z)}</small><span aria-hidden="true">⌖</span></button>`;
+      })
+      .join("");
+    [...$("parcours").children].forEach((b, j) => {
+      const [u, v] = j ? q.spine.at(-1) : q.spine[0];
+      b.onclick = () => {
+        zoom = 2.7;
+        dx = (-(u - cx) * zoom) / U;
+        dy = (-(v - cy) * zoom) / U;
+        cadrer();
+      };
+    });
+    zoom = 1;
+    dx = dy = 0;
+    carte(q);
+    lien(q);
+    variation();
+  }
+  $("angle").oninput = () => {
+    angle = Number($("angle").value);
+    variation();
+  };
+  $("ecart").oninput = () => {
+    separation = Number($("ecart").value);
+    variation();
+  };
+  $("ouvert").onclick = () => {
+    separation = 90;
+    variation();
+  };
+  $("ferme").onclick = () => {
+    separation = 0;
+    variation();
+  };
+  $("retablir").onclick = () => {
+    separation = 90;
+    angle = 35;
+    variation();
+    zoomer(1);
+  };
+  $("monter").onclick = () => choisir(index + 1);
+  $("descendre").onclick = () => choisir(index - 1);
+  $("plus").onclick = () => zoomer(zoom * 1.5);
+  $("moins").onclick = () => zoomer(zoom / 1.5);
+  $("ajuster").onclick = () => zoomer(1);
+  $("chemin").onclick = () => {
+    route = !route;
+    $("chemin").setAttribute("aria-pressed", route);
+    for (const key of textures.keys()) if (key.endsWith("*")) textures.delete(key);
+    carte(actif());
+    raf();
+  };
+  $("source").onclick = () => sources(actif());
+  $("exporter").onclick = enregistrer;
+  $("dossier").onclick = (e) => {
+    if (e.target !== $("dossier")) return;
+    const r = e.target.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom)
+      e.target.close();
+  };
+  function glisser(el, move, tap, ok = () => true) {
+    let start;
+    el.addEventListener("pointerdown", (e) => {
+      if (start || e.button !== 0 || !ok()) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angle, dx, dy, moved: false };
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (start?.id !== e.pointerId) return;
+      const u = e.clientX - start.x,
+        v = e.clientY - start.y;
+      if (!start.moved && hypot(u, v) < 4) return;
+      start.moved = true;
+      move(start, u, v);
+    });
+    el.addEventListener("pointerup", (e) => {
+      if (start?.id !== e.pointerId) return;
+      const r = el.getBoundingClientRect();
+      if (!start.moved && tap) tap(e.clientX - r.left, e.clientY - r.top);
+      start = null;
+    });
+    el.addEventListener("lostpointercapture", (e) => {
+      if (start?.id === e.pointerId) start = null;
+    });
+  }
+  glisser(
+    canvas,
+    (s, x) => {
+      angle = ((round(s.a + (x * 300) / W) % 360) + 360) % 360;
+      variation();
+    },
+    (x, y) => {
+      if (separation < 8) return;
+      const candidats = formes.filter((f) => hypot((x - f.x) / f.r, (y - f.y) / (f.r * pente)) <= 1.06);
+      const cible = candidats.find((f) => f.i === index) || candidats.at(-1);
+      if (cible) choisir(cible.i);
+    },
+  );
+  const taille = () => min($("plan").clientWidth, $("plan").clientHeight) / 350;
+  glisser(
+    $("plan"),
+    (s, x, y) => {
+      dx = s.dx + x / taille();
+      dy = s.dy + y / taille();
+      cadrer();
+    },
+    null,
+    () => zoom > 1,
+  );
+  $("plan").addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey || !e.deltaY) return;
+      if ((zoom === 1 && e.deltaY > 0) || (zoom === 5 && e.deltaY < 0)) return;
+      e.preventDefault();
+      const b = $("plan").getBoundingClientRect();
+      zoomer(
+        zoom * (e.deltaY > 0 ? 0.8 : 1.25),
+        (e.clientX - b.left - b.width / 2) / taille(),
+        (e.clientY - b.top - b.height / 2) / taille(),
+      );
+    },
+    { passive: false },
+  );
+  window.addEventListener("keydown", (e) => {
+    if (
+      e.defaultPrevented ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      $("dossier").open ||
+      e.target.tagName === "INPUT"
+    )
+      return;
+    const actions = {
+      ArrowUp: () => choisir(index + 1),
+      ArrowDown: () => choisir(index - 1),
+      Home: () => choisir(0),
+      End: () => choisir(n - 1),
+      "+": () => zoomer(zoom * 1.5),
+      "-": () => zoomer(zoom / 1.5),
+      0: () => zoomer(1),
+    };
+    if (Object.hasOwn(actions, e.key)) {
+      e.preventDefault();
+      actions[e.key]();
+    }
+  });
+  window.addEventListener("hashchange", () => choisir(max(0, hash()), false));
+  new ResizeObserver(raf).observe(canvas);
+  choisir(max(0, hash()), false);
+})();</script>
+</body>
+</html>

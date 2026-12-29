@@ -10,7 +10,7 @@ const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={cartes:0,liens:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0};
+const resultats={cartes:0,liens:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
 const erreurs=[];
 async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
@@ -71,8 +71,56 @@ async function mesure(browser,mobile=false){
     await p.locator('#familles button[data-groupe="2"]').click();
     assert.equal(await p.locator('#adresses [data-act="saut:3"]').count(),0);
     assert.equal(await p.locator('#adresses [data-act="saut:4"]').count(),1);
-    assert.equal(await p.evaluate(()=>{const q=document.querySelector("dialog");return q.scrollWidth>q.clientWidth+3;}),false);
+    assert.equal(await p.evaluate(()=>{const q=document.querySelector("#dialogue");return q.scrollWidth>q.clientWidth+3;}),false);
     await cliquer("saut:4","#contenu ");await arrivee(4);await tailles();
+    // Le même éclaté s’ouvre depuis la carte, une adresse de niveau et un détail de la tour voisine.
+    await cliquer("niveaux:1","#details ");
+    const tour=p.frameLocator("#volume iframe");
+    const aNiveau=async n=>{
+      const cle="tour-"+String(n).padStart(2,"0");
+      await tour.locator("#niveau").filter({hasText:"Niveau "+cle.slice(-2)}).waitFor();
+      await p.waitForFunction(k=>location.hash==="#004/interieur:"+k,cle);
+      assert.equal(await tour.locator("#plan svg").count(),1);
+      assert.equal(await tour.locator("#regle button").count(),20);
+      assert.equal(await tour.locator("body").evaluate(b=>b.scrollWidth>b.clientWidth+3),false);
+    };
+    await aNiveau(1);
+    await tour.locator("#ferme").click();assert.equal(await tour.locator("#ferme").getAttribute("aria-pressed"),"true");
+    await tour.locator("#ouvert").click();
+    if(!mobile){
+      for(let j=2;j<=20;j++){
+        await tour.locator("#monter").click();
+        await aNiveau(j);
+      }
+      resultats.niveaux+=20;
+      assert.ok(await tour.locator("#monter").isDisabled());
+      const sauvegarde=p.waitForEvent("download");
+      await tour.locator("#exporter").click();
+      const svg=await sauvegarde;
+      assert.equal(svg.suggestedFilename(),"Aincrad-004-v1-tour-20.svg");
+      const dessin=fs.readFileSync(await svg.path(),"utf8");
+      assert.ok(dessin.includes("C099")&&dessin.includes("C100")&&dessin.includes("Vers le 005")&&!/NaN|undefined/.test(dessin));
+      await svg.delete();resultats.fichiers++;
+      await tour.locator("#descendre").click();await aNiveau(19);
+    }
+    await tour.locator("#carte").click();
+    await p.locator("#volume").waitFor({state:"hidden"});
+    assert.equal(new URL(p.url()).hash,"#004");
+    await suivre("004/interieur:tour-18");await aNiveau(18);
+    await tour.locator("#source").click();
+    assert.match(await tour.locator("#sources").innerText(),/C098/);
+    await tour.locator("#dossier button").click();
+    await tour.locator("#renvois button").last().click();await arrivee(7);
+    await p.locator("#feuille svg").waitFor();
+    assert.equal(new URL(p.url()).hash,"#007/plan:froid");
+    await cliquer("autreniveau:4:18");await aNiveau(18);
+    await tour.locator("#renvois button").first().click();await p.locator("#feuille svg").waitFor();
+    assert.equal(new URL(p.url()).hash,"#004/plan:dix");
+    await cliquer("niveaux:10");await aNiveau(10);
+    await p.keyboard.press("Escape");await p.locator("#volume").waitFor({state:"hidden"});
+    assert.equal(new URL(p.url()).hash,"#004/plan:dix");
+    await suivre("004/interieur:tour-20");await aNiveau(20);
+    await tour.locator("#renvois button").last().click();await arrivee(5,"seuil");
     await p.locator("#requete").fill("ズムフト");
     await cliquer("saut:3:zumfut");await arrivee(3,"zumfut");
     await cliquer("plan:zumfut","#details ");await img();
@@ -212,7 +260,7 @@ async function mesure(browser,mobile=false){
       await p.frameLocator("iframe").locator("#content h1, #content h2").first().waitFor();
       assert.equal(await p.locator("nav a[aria-current]").textContent(),"002");
       await p.locator("nav a").first().click();
-      await arrivee(3);assert.ok(await p.locator("dialog").isVisible());
+      await arrivee(3);assert.ok(await p.locator("#dialogue").isVisible());
       await p.keyboard.press("Escape");
       console.log("Les deux lecteurs historiques et le retour à l’atlas sont accessibles.");
     }

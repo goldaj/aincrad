@@ -1,0 +1,264 @@
+{
+  "titre": "Tour du sud",
+  "lieu": "tour",
+  "hauteur": 100,
+  "hauteur_courante": 4.6,
+  "largeur_escalier": 2.1,
+  "appui": "Nocturne, en traduction chinoise, décrit une tour de vingt niveaux. Les galeries et les salles de ce niveau sont entièrement proposées.",
+  "niveaux": [
+    {
+      "nom": "La porte du canyon",
+      "trame": "damier",
+      "pas": 17,
+      "largeur": 5.4,
+      "voie": [[18, -80], [18, -50], [-22, -50], [-32, -35], [-32, 21], [14, 21], [14, 55], [60, 55], [60, 18]],
+      "dessin": "La chaussée venue du quai touche le fût au nord. Les galeries de départ contournent un bassin carré par l’ouest. La dernière salle regarde vers le levant.",
+      "lectures": [
+        25,
+        32,
+        33
+      ],
+      "cotes": [
+        "C095"
+      ],
+      "appui": "Le court chemin du canyon relie le quai au pied du fût. Nocturne traduit indique vingt niveaux à l’intérieur de cette tour."
+    },
+    {
+      "nom": "Les cinq arcs",
+      "trame": "roue",
+      "pas": 16,
+      "largeur": 4.2,
+      "voie": [[76, 0], [69, -30], [46, -57], [15, -70], [0, -43], [19, -22], [0, 0], [-21, 20], [-44, 4], [-69, 14], [-60, 43]],
+      "dessin": "Un large arc court en sens inverse du courant. Cinq inflexions mènent des galeries périphériques aux chambres du milieu."
+    },
+    {
+      "nom": "Les écluses",
+      "trame": "damier",
+      "pas": 14,
+      "largeur": 3.8,
+      "voie": [[-60, 65], [-24, 65], [-24, 30], [-8, 30], [-8, -15], [-50, -15], [-50, -60], [22, -60], [22, -33], [60, -33], [60, -52]],
+      "dessin": "Des sas rectangulaires se suivent en chicane. Le chemin longe le flanc nord d’un canal de service avant une dernière volée à l’est."
+    },
+    {
+      "nom": "Le puits du levant",
+      "trame": "hexagones",
+      "pas": 19,
+      "largeur": 5.2,
+      "voie": [[77, -25], [61, 2], [77, 27], [54, 59], [18, 57], [0, 24], [19, -6], [0, -36], [-36, -36], [-51, -61]],
+      "dessin": "La nef orientale a trois branches brisées. Il faut longer son puits, rejoindre la lumière du sud et revenir vers le palier du nord-ouest."
+    },
+    {
+      "nom": "La galerie des reflets",
+      "trame": "roue",
+      "pas": 13,
+      "largeur": 3.6,
+      "voie": [[-21, -71], [15, -69], [40, -54], [54, -28], [50, 3], [25, 25], [0, 33], [-26, 18], [-33, -7], [-59, 0], [-79, 24]],
+      "dessin": "Une courbe enroulée ramène vers la lumière du milieu. À son extrémité occidentale, deux petits couloirs coudés encadrent le départ de l’escalier."
+    },
+    {
+      "nom": "Les cales sèches",
+      "trame": "damier",
+      "pas": 21,
+      "largeur": 5.7,
+      "voie": [[-53, 24], [-53, -35], [-25, -35], [-25, 48], [17, 48], [17, -49], [54, -49], [54, 34], [34, 34], [34, 72]],
+      "dessin": "Trois corridors parallèles desservent de larges cales voûtées. La circulation contourne les deux retours des cloisonnements."
+    },
+    {
+      "nom": "Les bras de corail",
+      "trame": "hexagones",
+      "pas": 14,
+      "largeur": 3.4,
+      "voie": [[6, 73], [-20, 53], [-46, 57], [-50, 24], [-12, 0], [-36, -28], [-22, -52], [6, -46], [32, -64], [54, -41], [73, -38]],
+      "dessin": "Des pièces étroites forment plusieurs fourches autour d’une ligne oblique. Les dalles sont poudrées de rose, la frise de pierre court sous le plafond."
+    },
+    {
+      "nom": "Les bassins étagés",
+      "trame": "roue",
+      "pas": 20,
+      "largeur": 5,
+      "voie": [[35, -31], [17, -58], [-20, -58], [-51, -34], [-63, 1], [-56, 35], [-27, 51], [0, 31], [0, 0], [29, 0], [46, 30], [64, 52]],
+      "dessin": "Les cours se disposent sur deux couronnes. Les filets d’eau suivent les bords intérieurs. Une passerelle basse traverse la cour centrale."
+    },
+    {
+      "nom": "Le passage des herses",
+      "trame": "damier",
+      "pas": 15,
+      "largeur": 3.75,
+      "voie": [[64, 12], [26, 12], [26, -26], [58, -26], [58, -54], [-5, -54], [-5, -24], [-35, -24], [-35, 30], [12, 30], [12, 63]],
+      "dessin": "Des ouvertures décalées, commandées par des herses levées, donnent sur une large galerie au sud de l’axe."
+    },
+    {
+      "nom": "Le refuge central",
+      "renvois": [["plan:dix", "Voir le refuge et la galerie de 20 m"]],
+      "trame": "roue",
+      "pas": 17,
+      "largeur": 4,
+      "voie": [[46, 60], [55, 31], [27, 31], [12, 10], [12, 0], [12, -10], [34, -32], [15, -66], [-16, -74], [-45, -55]],
+      "dessin": "En remontant vers le nord, l’ouverture est à gauche à mi-galerie. Le refuge occupe le centre. La largeur de la galerie et la taille de l’abri sont proposées.",
+      "lectures": [
+        33
+      ],
+      "cotes": [
+        "C095",
+        "C096"
+      ],
+      "appui": "Une galerie droite d’environ 20 m mène à une ouverture sur la gauche vers le milieu. Le niveau 10 abrite un refuge central.",
+      "branches": [
+        [
+          [12, 0],
+          [0, 0]
+        ]
+      ],
+      "pieces": [
+        [
+          0,
+          0,
+          13,
+          13,
+          "repos"
+        ]
+      ],
+      "reserve": 23
+    },
+    {
+      "nom": "La galerie des prismes",
+      "trame": "hexagones",
+      "pas": 16,
+      "largeur": 4.4,
+      "voie": [[-73, -22], [-54, 2], [-72, 32], [-42, 53], [-14, 45], [8, 60], [42, 42], [28, 14], [46, -15], [75, -5]],
+      "dessin": "La galerie traverse les salles en prisme dans la moitié sud. À l’ouest du puits, les pierres sont plus épaisses et percent trois voûtes successives."
+    },
+    {
+      "nom": "L’anneau des pluies",
+      "trame": "roue",
+      "pas": 14,
+      "largeur": 3.5,
+      "voie": [[66, -34], [42, -61], [6, -75], [-33, -67], [-46, -32], [-31, -8], [-43, 22], [-34, 54], [0, 68], [33, 59], [42, 25]],
+      "dessin": "Les dalles glissantes d’un anneau interrompu bordent un grand vide. La voie coupe au plus court entre les deux galeries de l’ouest."
+    },
+    {
+      "nom": "Les citernes jumelles",
+      "trame": "damier",
+      "pas": 19,
+      "largeur": 4.8,
+      "voie": [[58, 25], [58, -43], [13, -43], [13, 62], [-25, 62], [-25, -25], [-64, -25], [-64, 28], [-45, 28], [-45, 62]],
+      "dessin": "Deux grandes citernes séparent la galerie en trois. On les contourne alternativement par le haut et le bas du dessin."
+    },
+    {
+      "nom": "Les voûtes de nacre",
+      "trame": "hexagones",
+      "pas": 15,
+      "largeur": 4,
+      "voie": [[-73, 28], [-46, 9], [-11, 22], [16, 8], [42, 25], [71, 4], [55, -28], [19, -27], [0, -55], [-23, -73]],
+      "dessin": "Quatre travées obliques sont raccordées par une galerie brisée en deux lieux. Des joints clairs donnent l’orientation dans les branches secondaires."
+    },
+    {
+      "nom": "La cour des anneaux",
+      "trame": "roue",
+      "pas": 18,
+      "largeur": 4.6,
+      "voie": [[12, -81], [45, -70], [67, -43], [44, -20], [14, -30], [-17, -25], [-34, -4], [-29, 28], [0, 44], [44, 56]],
+      "dessin": "Les premières courbes suivent la paroi extérieure. Un bras plus étroit donne accès au second anneau, puis à l’escalier du sud-est."
+    },
+    {
+      "nom": "Les vannes de pierre",
+      "trame": "damier",
+      "pas": 14,
+      "largeur": 3.5,
+      "voie": [[44, 12], [74, 12], [74, -35], [15, -35], [15, 33], [-23, 33], [-23, -52], [-56, -52], [-56, 0], [-82, 0]],
+      "dessin": "Les portes des vannes rythment la traversée. Une coursive traverse le chantier du sud. Les pièces les plus éloignées restent dans l’ombre."
+    },
+    {
+      "nom": "Le passage de l’écume",
+      "trame": "hexagones",
+      "pas": 18,
+      "largeur": 4.5,
+      "voie": [[-50, -25], [-25, -11], [-4, -55], [30, -55], [49, -24], [25, 0], [42, 36], [12, 58], [-16, 44], [-52, 42], [-38, 74]],
+      "dessin": "Les retours du couloir contournent les puits de vapeur. La marche change deux fois de sens au voisinage des pièces centrales."
+    },
+    {
+      "nom": "La salle dérobée",
+      "renvois": [["plan:dix", "Voir l’embranchement"], ["autreplan:7:froid", "L’autre salle au 007"]],
+      "trame": "damier",
+      "pas": 16,
+      "largeur": 4,
+      "voie": [[-38, 28], [0, 28], [0, 9], [0, -6], [0, -21], [-34, -21], [-34, -56], [45, -56], [45, -16], [76, -16]],
+      "dessin": "Je place un court embranchement à l’est du pilier. Le décor de la salle et le côté de la bifurcation sont libres. Les trois mètres concernent la carte des couloirs.",
+      "lectures": [33, 34],
+      "cotes": [
+        "C095",
+        "C097",
+        "C098"
+      ],
+      "appui": "Une petite salle se tient à 3 m au plus du passage connu le plus proche. Un pilier en saillie dépasse d’environ 15 cm de la paroi. Le 007 décrit la liaison.",
+      "branches": [
+        [
+          [0, -6],
+          [9, -6]
+        ]
+      ],
+      "pieces": [
+        [
+          9,
+          -6,
+          10,
+          11,
+          "cache"
+        ]
+      ],
+      "reserve": 22
+    },
+    {
+      "nom": "Les cours de granit",
+      "trame": "roue",
+      "pas": 15,
+      "largeur": 4.8,
+      "voie": [[66, -47], [39, -73], [0, -79], [-30, -63], [-15, -31], [-38, -10], [-62, -18], [-79, 10], [-58, 40], [-24, 42], [0, 60], [0, 78]],
+      "dessin": "Les trois coudes du nord se resserrent. Au sud, le dernier palier est dans l’axe du portail que l’on verra juste après la montée."
+    },
+    {
+      "nom": "La chambre des eaux",
+      "renvois": [["plan:granit", "Salle de granit"], ["saut:5:seuil", "Continuer au 005"]],
+      "trame": "sommet",
+      "pas": 0,
+      "largeur": 6,
+      "voie": [[0, 62], [0, 46], [0, 21], [0, 4.8]],
+      "dessin": "Le seuil est au sud de la chambre. Les eaux tombent dans la cage du palier 19. Le grand colimaçon tourne à l’autre extrémité et finit dans l’axe du pavillon du 005.",
+      "lectures": [
+        25,
+        26,
+        34,
+        36
+      ],
+      "cotes": [
+        "C095",
+        "C099",
+        "C100"
+      ],
+      "appui": "Après le hall circulaire et la clôture, la chambre rectangulaire a une profondeur de l’ordre de 50 m dans le témoin chinois. Le colimaçon à l’opposé mène au cinquième plateau.",
+      "pieces": [
+        [
+          0,
+          63,
+          34,
+          34,
+          "rot"
+        ],
+        [
+          0,
+          21,
+          38,
+          50,
+          "granit"
+        ],
+        [
+          0,
+          2.4,
+          7.4,
+          7.4,
+          "spirale"
+        ]
+      ]
+    }
+  ]
+}

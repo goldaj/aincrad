@@ -12,6 +12,8 @@ import subprocess
 from pathlib import Path
 from functools import lru_cache
 
+from interieurs import compiler as niveaux_tour, lire_specification
+
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[2]
 CARTES = RACINE / "docs" / "cartes"
@@ -277,9 +279,16 @@ def compiler(n):
             raccords["entree"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
         if n != 59:
             raccords["sortie"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
-    json_long(rep / "atelier.json", dict(format="aincrad.plateau/1", edition=rep.name, etage=n,
-              disques=CERCLES, registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
-              mosaique=dict(colonnes=1, colonnes_details=1), raccords=raccords))
+    atelier = dict(format="aincrad.plateau/1", edition=rep.name, etage=n,
+                   disques=CERCLES, registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
+                   mosaique=dict(colonnes=1, colonnes_details=1), raccords=raccords)
+    spec = lire_specification(rep)
+    if spec:
+        tour = next(p for p in a["sites"] if p["id"] == spec["lieu"])
+        serie = [f"tour-{j:02}" for j in range(1, len(spec["niveaux"])+1)]
+        atelier["series"] = dict(tour=dict(titre=spec["titre"], diametre=2*tour["rayon"], niveaux=serie))
+        raccords["sortie"].update(niveau=serie[-1], z_dans_tour_m=spec["hauteur"])
+    json_long(rep / "atelier.json", atelier)
     return a
 
 
@@ -307,6 +316,17 @@ def dessiner(n, rapide=False):
                     noms.append(k)
         v.update(trace=it, etapes=noms)
     a["voies"] = a.pop("parcours") + a["voies"]
+    spec = lire_specification(dossier(n))
+    if spec:
+        tour = next(p for p in a["sites"] if p["id"] == spec["lieu"])
+        a["interieurs"] = niveaux_tour(spec, [tour["x"], tour["y"]], tour["rayon"], a["voies"][0]["trace"])
+        dims = {k for q in a["interieurs"].values() for k in q["dims"]}
+        a["cotes_interieures"] = {c["id"]: {k: c[k] for k in ("dimension", "lecture", "origine", "statut", "passage")}
+                                  for c in table("cotes") if c["id"] in dims}
+        json_long(out / "interieurs.json", dict(
+            repere="Mètres du dessin. X vers l’est, Y vers le sud, Z depuis le premier sol de la tour. "
+                   "L’aplomb de la sortie est commun aux deux disques. Leurs altitudes locales diffèrent.",
+            interiors=a["interieurs"]))
     with (out / "implantations.csv").open(encoding="utf-8") as f:
         a["objets"] = [[r[0], *map(float, r[1:6])] for r in list(csv.reader(f))[1:]]
     charge = base64.b64encode(gzip.compress(json_court(a).encode(), mtime=0)).decode()
