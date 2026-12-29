@@ -117,3 +117,7 @@ flowchart LR
 La grille intérieure est faite de bois à section carrée d’environ un pouce, avec des intervalles horizontaux et verticaux de six pouces. Le texte chinois donne environ 3 et 15 cm. L’entraxe exact n’est pas établi. Le septième niveau de la fenêtre et le deuxième sous-sol sont internes à ce même arbre.
 
 Les traductions ajoutent des mesures à vérifier en japonais et des circulations locales. L’emprise générale des chemins et la coupe de l’arbre restent incomplètes. Les notes demeurent à **85 % de connaissance** et **90 % de confiance**.
+
+### Contrôle de disponibilité de l'aperçu du tome 7
+
+29 décembre 2026 : le [lecteur officiel BookWalker](https://bookwalker.jp/de39e2589c-767d-4ca3-b24a-ad612d85ce9b/?sample=1) annonce 60 positions. Les positions 1 puis 2 sont restées blanches malgré la navigation normale ; aucun texte ni illustration n'a pu être lu. Les [passages BJP7](https://booklive.jp/product/index/title_id/382778/vol_no/007) déjà consultés restent la référence de cette passe. La [notice japonaise KADOKAWA](https://www.kadokawa.co.jp/product/322011000002/) confirme la bibliographie et annonce les lieux narratifs, pas une carte ni un passage lu en plus. Ne pas répéter cette ouverture à l'identique ; ne pas compter les positions comme pages consultées. Aucun achat ni copie.
