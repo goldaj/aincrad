@@ -51,6 +51,10 @@ def _couvert(g, brume=False):
                 continue
             if not contient(x, z):
                 continue
+            # Un seul arbre dans la clairière. Écarter aussi les arbres des
+            # volumes visitables sous la table et de leurs deux bouches.
+            if -843.<x< -262. and z>8004.:
+                continue
             if x <= -204.:
                 if x < -3700. or (abs(x+3382.)<41. and abs(z-4798.)<77.):
                     continue

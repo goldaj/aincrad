@@ -91,7 +91,17 @@ CONTOUR = [
     [148, 7330],
     [148, 6880],
     [-204,6880],
-    [-204,7018],
+    [-204,8490],
+    [-925,8490],
+    [-925,8270],
+    [-1330,8270],
+    [-1330,7970],
+    [-1780,7970],
+    [-1780,7750],
+    [-2110,7750],
+    [-2110,7430],
+    [-2660,7430],
+    [-2660,7018],
     [-2735,7018],
     [-2735,6870],
     [-2960,6870],
@@ -158,7 +168,9 @@ PORTEES = {
     "oued": 3621,
     "balcon": 2619,
     "ocre": 2650,
-    "mont": 200,
+    "mont": 1940,
+    "eau": 464,
+    "jardin": 80,
     "marome": 2873,
     "bazar": 51,
     "mine": 561,
@@ -371,6 +383,7 @@ class Quartier:
             self.sillons["balcon"],
             self.sillons["ocre"],
             self.sillons["mont"],
+            self.sillons["jardin"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
                 a, b = s - u, r - v
@@ -497,6 +510,8 @@ class Quartier:
         import col_002
         arche_ouest.relief(EST, SUD, h, d)
         col_002.relief(EST, SUD, h, d)
+        import karst_002
+        karst_002.relief(EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -649,7 +664,7 @@ class Quartier:
         # Dans l'axe du puits, deux hauteurs se partagent le même point de plan.
         plans = lire("interieurs.json")["interiors"]
         plans_urbus = {}
-        for nom in ("galerie", "nef", "chambre"):
+        for nom in ("galerie", "nef", "chambre", "grotte"):
             fiche = plans[nom]
             plans_urbus[nom] = {
                 "ligne": [list(local(x, z)) for x, z, _ in fiche["spine"]],
@@ -812,6 +827,22 @@ class Quartier:
             ["Col des clochettes",-2120,6940,"Le kiosque au toit de cuivre marque la jonction de la piste des ocres et du balcon."],
             ["Vers la rampe",-1932.52,7009.635,"La piste du jardin s’élève doucement vers les tables du midi."],
         ])
+        import karst_002
+        import maisonnette_jardin
+        sentes_jardin=karst_002.chemins() | maisonnette_jardin.chemins()
+        galerie=plans_urbus["grotte"]
+        galerie["branches"]=[sentes_jardin["poche"+str(i)] for i in range(5)]
+        galerie["jalons"]=[]
+        stations.append(["Rampe du midi",-940,7710,"Depuis le col, suivre le sentier qui grimpe sur la mesa. La pente se calme devant le courant."])
+        for t in plans["grotte"]["stations"]:
+            u,v,y=t["point"]
+            x,z=local(u,v)
+            stations.append([t["name"],x,z,t["txt"]])
+            galerie["jalons"].append([x,z,y,t["name"]])
+        stations.extend([
+            ["L’arbre et la source",-404,8348,"À gauche du sentier, l’eau claire longe l’arbre isolé. Plus loin, la porte de la cabane s’ouvre vers l’ouest."],
+            ["L’abri de la mesa",-373,8364,"Passer devant le potager ou entrer dans la cabane. Le rocher est à l’extérieur du côté sud."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
@@ -866,12 +897,17 @@ class Quartier:
                            ("falaises",(-2667.,5855.)),("clochettes",(-2136.,6949.))):
             x,z,_=confins[nom][0]
             departs[nom]=[x, round(self.mesure(x,z)+.055,4), z, u-x,v-z]
+        for nom,i in (("rampe",296),("grotte",385)):
+            x,z,_=self.pistes["mont"][i]
+            u,v,_=self.pistes["mont"][i+3]
+            departs[nom]=[x, round(self.mesure(x,z)+.055,4), z, u-x,v-z]
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
             falun=approches,
             oued=oued,
             confins=confins,
+            jardin=sentes_jardin,
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
             sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),

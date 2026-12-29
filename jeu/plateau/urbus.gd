@@ -48,8 +48,10 @@ const ARC=243
 const REBORD=244
 const CHUTES=245
 const COL=246
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord",CASCADE:"Filets d’argent",SPIRE:"Spire orientale",SOURCES:"Sentier des sources",SAILLIE:"Grand balcon",LEVRE:"Lèvre de l’est",VERGER:"Verger du levant",SPIRALE:"Banc de fossiles",REFUGE:"Sente du refuge",CLOCHER:"Toit des clochettes",CORNICHE:"Corniche claire",PIGEONNIER:"Pigeonnier",CARRIERE:"Carrière de grès",AIGUILLES:"Aiguilles de grès",CITERNE:"Citerne des sables",PUITS:"Puits de pierre",AQUEDUC:"Aqueduc de l’oued",SELLE:"Selle des tables",OCRES:"Trois ocres",ARC:"Arche du couchant",REBORD:"Vers le bord",CHUTES:"Chutes sèches",COL:"Col des clochettes"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume",CASCADE:"cascade",SPIRE:"flanc",SOURCES:"sources",SAILLIE:"saillie",LEVRE:"levre",VERGER:"rouge",SPIRALE:"fossiles",REFUGE:"refuge",CLOCHER:"clocher",CORNICHE:"corniche",PIGEONNIER:"pigeonnier",CARRIERE:"carriere",AIGUILLES:"aiguilles",CITERNE:"citerne",PUITS:"puits",AQUEDUC:"aqueduc",SELLE:"selle",OCRES:"vasques",ARC:"arc",REBORD:"rebord",CHUTES:"falaises",COL:"clochettes"}
+const RAMPE=247
+const GROTTE=248
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord",CASCADE:"Filets d’argent",SPIRE:"Spire orientale",SOURCES:"Sentier des sources",SAILLIE:"Grand balcon",LEVRE:"Lèvre de l’est",VERGER:"Verger du levant",SPIRALE:"Banc de fossiles",REFUGE:"Sente du refuge",CLOCHER:"Toit des clochettes",CORNICHE:"Corniche claire",PIGEONNIER:"Pigeonnier",CARRIERE:"Carrière de grès",AIGUILLES:"Aiguilles de grès",CITERNE:"Citerne des sables",PUITS:"Puits de pierre",AQUEDUC:"Aqueduc de l’oued",SELLE:"Selle des tables",OCRES:"Trois ocres",ARC:"Arche du couchant",REBORD:"Vers le bord",CHUTES:"Chutes sèches",COL:"Col des clochettes",RAMPE:"Rampe du midi",GROTTE:"Grotte du courant"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume",CASCADE:"cascade",SPIRE:"flanc",SOURCES:"sources",SAILLIE:"saillie",LEVRE:"levre",VERGER:"rouge",SPIRALE:"fossiles",REFUGE:"refuge",CLOCHER:"clocher",CORNICHE:"corniche",PIGEONNIER:"pigeonnier",CARRIERE:"carriere",AIGUILLES:"aiguilles",CITERNE:"citerne",PUITS:"puits",AQUEDUC:"aqueduc",SELLE:"selle",OCRES:"vasques",ARC:"arc",REBORD:"rebord",CHUTES:"falaises",COL:"clochettes",RAMPE:"rampe",GROTTE:"grotte"}
 var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
@@ -100,7 +102,7 @@ func construire(p:Node) -> void:
 	prairie.shader=Sol
 	roseaux=p.surface.duplicate()
 	# Partager le bruit des nuages. Le mode choisit surface, chute ou écume.
-	for nom:String in ["GoursEau","FiletsArgent","EcumeArgent"]:
+	for nom:String in ["GoursEau","FiletsArgent","EcumeArgent","CourantMesa"]:
 		var nappe:=ShaderMaterial.new()
 		nappe.shader=preload("res://plateau/craie_002.gdshader")
 		nappe.set_shader_parameter("bruit",p.monde.ambiance.bruit)
@@ -116,8 +118,6 @@ func construire(p:Node) -> void:
 		var s:Array=p.plan.rayons[i]
 		prairie.set_shader_parameter(["croix","ravin","marome"][i],Vector4(s[0],s[1],s[2],s[3]))
 	var abords:Dictionary=p.plan.abords
-	var barrieres:Array=abords.barrieres
-	prairie.set_shader_parameter("bouts",Vector2(barrieres[0][0],barrieres[0][1]))
 	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
 	# Reprendre le son de bassin de la promenade, en source ponctuelle.
 	# La vallée et les galeries gardent leurs propres ambiances.

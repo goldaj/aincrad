@@ -1116,6 +1116,7 @@ class Urbus:
             jalon.write_text(json.dumps([self.plan,list(self.modeles)],ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         self._terrasses()
         self._oued()
+        self._jardin()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         self._registre(sortie)
 
@@ -1190,6 +1191,19 @@ class Urbus:
                 for k in ("Dunes","Sables","Talweg")}
         lots["oued"]=[finir(o) for nom,o in self.lots.items() if o.faces and not nom.startswith("Relief_")]
         livrer("Oued","urbus",lots,(-3770,-840,10),158.,("Contacts",))
+
+    def _jardin(self):
+        import voute_002
+        import jardin_002
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        self.appuis = self.lot("AppuisJardin","Contacts")
+        voute_002.voute(self)
+        voute_002.decor(self)
+        jardin_002.installer(self)
+        lots = {"jardin":[finir(o) for o in self.lots.values() if o.faces]}
+        livrer("Jardin","urbus",lots,(-1400,-4410,48),183.,("Contacts",))
 
     def _brume(self):
         import foret_blender
@@ -1268,7 +1282,7 @@ if __name__ == "__main__":
         else:
             avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
             formes = list(avant["motifs"])
-        for k in ("contour","pistes","fonds","verger","sources","falun","oued","confins","craie","plans_urbus"):
+        for k in ("contour","pistes","fonds","verger","sources","falun","oued","confins","jardin","craie","plans_urbus"):
             if avant[k] != atelier.plan[k]:
                 raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
         atelier.modeles = {k:None for k in formes}
@@ -1276,6 +1290,7 @@ if __name__ == "__main__":
         atelier.plan = avant
         atelier._terrasses()
         atelier._oued()
+        atelier._jardin()
         atelier._registre(racine)
     elif "--craie-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])

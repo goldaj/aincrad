@@ -29,6 +29,10 @@ func titre() -> String:
 	if d.is_empty(): return ""
 	if d.niveau==0 and d.get("galerie",false)==true: return "Galerie du nord"
 	if d.niveau==0:
+		if d.x< -260. and d.z>7260.:
+			if d.z<8068.: return "Rampe du midi"
+			if d.x> -450. and d.z>8325.: return "Jardin de la mesa"
+			return "Grotte du courant"
 		if d.x< -690. and d.z>4860.:
 			if d.x< -3500.: return "Tranche du disque"
 			if d.x< -2500.: return "Chutes sèches" if d.z>5470. else "Balcon de l’oued"

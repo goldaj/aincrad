@@ -214,6 +214,15 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
+        if nom in ("rampe","grotte"):
+            i=296 if nom=="rampe" else 385
+            proches(jeu["pistes"]["mont"][i][:2],[x,z],"montée au sud")
+            proches(jeu["pistes"]["mont"][i+3][:2],[x+dx,z+dz],"visée du courant")
+            if nom=="grotte":
+                proches([x+x0+dx,z+z0+dz],reperes["grotte"],"entrée du courant")
+                proches(jeu["pistes"]["mont"][-1],jeu["pistes"]["eau"][0],"seuil de la grotte")
+                proches(jeu["pistes"]["eau"][-1],jeu["pistes"]["jardin"][0],"issue vers la source")
+            continue
         if nom in jeu["oued"]:
             chemin=jeu["oued"][nom]
             proches(chemin[0][:2],[x,z],"desserte du couchant")

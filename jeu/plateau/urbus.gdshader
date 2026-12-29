@@ -16,7 +16,6 @@ uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
 uniform sampler2D adresses : filter_nearest, repeat_disable;
 uniform float pas_tuile;
-uniform vec2 bouts;
 uniform vec2 source;
 
 float orniere(vec2 p, vec4 axe, float largeur) {
@@ -161,10 +160,6 @@ void fragment() {
 		float trace=abs(ecart-.983+.239*(ep-.5));
 		float chemin=1.-smoothstep(1.86,2.9,piste);
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
-		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
-		float fin=-100.;
-		if (distance(rue,bouts)<52.) fin=dot(rue-bouts,vec2(.9374,.3482));
-		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
 		// source réutilise la poudre. Ailleurs éviter les lectures de sol
 		// dont le poids serait exactement nul, sans changer les dégradés.
@@ -343,6 +338,12 @@ void fragment() {
 				prairie=mix(prairie,poudre*vec3(.87,.774,.72),battu*(.68+.21*lande));
 			}
 		}
+		if (rue.x< -425. && rue.x> -846. && rue.y>8056. && rue.y<8362.) {
+			float cave=smoothstep(8064.,8085.,rue.y)*(1.-smoothstep(-15.,2.,dot(rue-vec2(-450.,8330.),vec2(.729,.684))));
+			vec3 schiste=mix(vec3(.124,.161,.169),vec3(.497,.381,.269),smoothstep(.24,.763,.78*ep+.22*lande));
+			prairie=mix(prairie,schiste*(.32+.54*grain+.51*lande),cave);
+			poudre=mix(poudre,schiste*vec3(.532,.745,.751),cave);
+		}
 		teinte=mix(prairie,poudre,chemin);
 		// La prairie continue dans l’ovale, plus verte en contrebas.
 		if(rue.y>4050. && rue.y<4380.) {
@@ -469,7 +470,7 @@ void fragment() {
 				teinte=mix(teinte,berge*(1.-.39*trempe),vase);
 				m.rugosite=mix(m.rugosite,.254,trempe);
 			}
-			float pave=smoothstep(7169.,7177.,rue.y)*max(chemin,rond)*(1.-embranchement);
+			float pave=smoothstep(7169.,7177.,rue.y)*max(chemin,rond)*(1.-embranchement)*smoothstep(250.,414.,rue.x);
 			if(pave>.0) {
 				vec2 taille=vec2(.89,.46);
 				vec2 uv=vec2(dot(rue,vec2(.783,-.622)),dot(rue,vec2(.622,.783)));
@@ -555,6 +556,30 @@ void fragment() {
 				float lampe=length(auvent)-21.21;
 				float lueur=1.-smoothstep(.0,7.63,abs(lampe));
 				teinte+=vec3(.152,.065,.016)*lueur*soir_taran*(humidite+.18);
+			}
+		}
+		if(rue.y>7730. && rue.x< -247. && rue.x> -1060.) {
+			// Le chemin de la mesa est en terre, puis en schiste sous la voûte.
+			float pres=1.-smoothstep(2.07,3.54,piste+1.62*(foin-.52));
+			vec3 gravier=mix(vec3(.244,.12,.054),vec3(.601,.367,.184),.51*lit+.56*grain);
+			vec3 herbe=mix(vec3(.056,.118,.016),vec3(.367,.449,.047),.43*lande+.51*ep+.12*grain);
+			vec3 talus=mix(herbe,gravier,pres*(.64+.29*lit))*(.36+.73*foin+.41*grain);
+			float val=length((rue-vec2(-400.,8360.))/vec2(84.,77.));
+			float prairie_claire=1.-smoothstep(.72,1.08,val+.068*(lit-.5));
+			float avance=smoothstep(7770.,8036.,rue.y)*(1.-smoothstep(18.,43.,abs(rue.x+745.)));
+			teinte=mix(teinte,talus,max(prairie_claire,avance*.82));
+			float sombre=smoothstep(8058.,8079.,rue.y)*(1.-smoothstep(-10.,4.,dot(rue-vec2(-450.,8330.),vec2(.729,.684))));
+			sombre*=smoothstep(-812.,-776.,rue.x)*(1.-smoothstep(-455.,-417.,rue.x));
+			if(sombre>0.) {
+				Surface ardoise=scan(7.,paroi.xz*1.83,dx.xz*1.83,dy.xz*1.83);
+				float eau=1.-smoothstep(.57,2.1,ecart+.78*(lit-.5)+.447*(foin-.5));
+				float det=dot(ardoise.albedo,vec3(.212,.714,.074));
+				float lichen=smoothstep(.57,.84,.49*grain+.39*lande+.24*foin)*(1.-eau);
+				vec3 fond=mix(vec3(.21,.149,.106),vec3(.048,.236,.234),eau);
+				fond=mix(fond,vec3(.081,.189,.033),lichen);
+				teinte=mix(teinte,fond*(.197+3.36*det)*(.52+.641*lit+.186*grain),sombre);
+				humidite=max(humidite,sombre*(.23+.72*eau)*(.71+.273*lit));
+				m.pente=mix(m.pente,ardoise.pente,sombre);
 			}
 		}
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;

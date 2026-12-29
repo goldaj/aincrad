@@ -157,6 +157,15 @@ def fond(plan, q=None):
         dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
         dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
     dessin.line([pixel(x,z) for x,z,_ in plan["sources"]["voie"]],fill="#f7cf8e",width=3)
+    u,v=pixel(-426.,8355.)
+    dessin.ellipse((u-9,v-6,u+9,v+6),fill="#78cebd",outline="#d5ac6d")
+    a,b=pixel(-404.,8348.)
+    dessin.ellipse((a-9,b-9,a+9,b+9),fill="#709854",outline="#b1d083")
+    a,b=pixel(-373.,8364.)
+    dessin.rectangle((a-5,b-4,a+5,b+4),fill="#ac854c",outline="#f7cf8e")
+    for x,z in ((-740,8070),(-450,8330)):
+        a,b=pixel(x,z)
+        dessin.ellipse((a-5,b-4,a+5,b+4),fill="#14293b",outline="#f7cf8e")
     import aqueduc_002
     for voie in plan["confins"].values():
         dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
@@ -232,13 +241,17 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "desert", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut","oued","balcon","ocre","mont"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut","oued","balcon","ocre","mont","eau","jardin"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     from sente_sources import trace
     voies.append((trace(),2.32))
     import gres_ouest, citerne_ouest, aqueduc_002
     voies.extend((v,2.1) for v in (gres_ouest.chemins()|citerne_ouest.chemins()).values())
     voies.append((aqueduc_002.chemin(q),2.58))
+    import karst_002
+    for cle,voie in karst_002.chemins().items():
+        if cle.startswith("poche"):
+            voies.append((voie,3.8))
     import col_002
     import arche_ouest
     voies.extend((v,2.1) for v in (arche_ouest.chemins()|col_002.chemins()).values())

@@ -4,7 +4,7 @@
 
 ## Point de reprise
 
-**Phase 7 · le col des Clochettes.** La [traverse et les deux routes du col](../plateau/passages.md#de-la-selle-au-col-des-clochettes) ferment la boucle entre le défilé et l’aqueduc. Conserver les [27 étapes dans les deux sens et les vues du kiosque](../plateau/essais.md#les-confins-du-couchant). Continuer la montée sur la mesa du midi, traverser la grotte jusqu’au jardin à pied, puis achever le terrain entre les chemins et le bord du disque. Reprendre ensuite les contrôles de reconnaissance, de vol et de restitution des secteurs au retour.
+**Phase 7 · courant et jardin.** Les [neuf salles et cinq embranchements sous la mesa](../plateau/passages.md#le-courant-et-le-jardin) rejoignent le jardin à pied depuis le col. Conserver la [marche dans les deux sens et les deux échelles du plan](../plateau/essais.md#la-traversée-du-jardin) et les [contrôles des confins](../plateau/essais.md#les-confins-du-couchant). Les 48 tronçons de surface entrent tous dans le contour. Raccorder le Balcon des tables et le pourtour du disque, puis reprendre les contrôles de reconnaissance, de vol et de restitution des secteurs au retour.
 
 **Labyrinthe du 002.** Du [parvis](../plateau/passages.md#de-taran-au-parvis-du-labyrinthe), avancer de quatre mètres et appuyer sur E. Les [vingt niveaux et la porte aux racines](../plateau/passages.md#du-vestibule-à-la-porte-aux-racines) sont ouverts à la marche dans les deux sens. Les [essais du labyrinthe](../plateau/essais.md#les-vingt-niveaux-du-labyrinthe-du-002) suivent les 19 paliers et la reprise à +100 m. Conserver la halte hors de l’arène, les branches latérales et l’unique tour de spirale. Le projet s’arrête à l’aplomb de la sortie vers le 003. Conserver les [contrôles du seuil](../plateau/essais.md#la-rosace-et-le-parvis), de l’éclairage, de la charge des arbres et de [Taran](../plateau/essais.md#la-place-et-la-chambre-de-taran).
 
@@ -39,6 +39,7 @@ Utiliser `python -B outils/plateau/couverture_002.py --racine .`. Le contour pri
 | [Boucle des faluns](../plateau/essais.md#la-boucle-des-faluns) | 38,9218 / 77,2882 km² · 50,36 % | 105 / 129 · 81,40 % | 42 306,05 / 57 366,74 m · 73,75 % |
 | [Oued](../plateau/essais.md#les-pistes-de-loued) | 50,0849 / 77,2882 km² · 64,80 % | 112 / 129 · 86,82 % | 48 944,32 / 57 366,74 m · 85,32 % |
 | [Confins](../plateau/essais.md#les-confins-du-couchant) | 57,7274 / 77,2882 km² · 74,69 % | 118 / 129 · 91,47 % | 55 571,28 / 57 366,74 m · 96,87 % |
+| [Jardin](../plateau/essais.md#la-traversée-du-jardin) | 60,1841 / 77,2882 km² · 77,87 % | 128 / 129 · 99,22 % | 57 366,74 / 57 366,74 m · 100 % |
 
 Ces trois relevés ne disent rien de la qualité des vues ou du temps restant. Lors de la boucle de la fourche, le 29 décembre, l’évaluation de l’effort accompli était d’environ un quart, en tenant compte des lieux denses déjà travaillés, de la promenade hors piste à compléter, du travail sur Taran et des vingt niveaux de tour encore à faire.
 

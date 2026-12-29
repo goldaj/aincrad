@@ -49,6 +49,15 @@ void fragment() {
 		float lisere=1.-smoothstep(.015,.23,min(UV.x,1.-UV.x));
 		mousse=smoothstep(.535,.888,.51*ruban+.56*reflet+.23*lisere);
 		eau=mix(vec3(.026,.201,.259),vec3(.372,.781,.74),ruban);
+	} else if (mode_eau==3) {
+		// L'axe V longe le courant du seuil haut vers le jardin.
+		float talus=abs(2.*UV.x-1.);
+		float s=UV.y-.53*TIME;
+		vec2 ruban=vec2(UV.x*.38,s*.18);
+		float reflets=texture(bruit,ruban+vec2(0.,.17*talus)).r;
+		float remous=texture(bruit,vec2(.857*UV.x,s*.441-.042*TIME)+.19*reflets).r;
+		eau=mix(vec3(.012,.087,.126),vec3(.148,.59,.56),.27*talus+.41*reflets+.22*remous);
+		mousse=smoothstep(.57,.788,.49*reflets+.37*remous+.185*smoothstep(.72,.993,talus));
 	} else {
 		mousse=.58+.31*texture(bruit,site.xy*.6-vec2(.13,.74)*TIME).r;
 		eau=vec3(.23,.61,.58);

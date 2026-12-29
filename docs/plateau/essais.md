@@ -2,6 +2,18 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La traversée du jardin
+
+Le 29 décembre, sur la branche du plateau 002, les [deux accès et les six jalons du courant](passages.md#le-courant-et-le-jardin) s’ajoutent au parcours du col. Il reste 48 destinations de voyage sur quatre pages. Le jardin n’est pas une destination de voyage direct. La galerie a son propre plan. Sa ligne et les neuf salles proviennent des données intérieures V1. La mini-carte passe du chemin de surface au réseau quand la position entre dans une salle ou un couloir à la bonne hauteur.
+
+Le premier album montrait une rangée de pavés de Taran sous la voûte et une façade trop droite devant le sentier. Les 75 contrôles de cet album passaient pourtant, de même que les 105 de la marche. L’examen de la [planche de conception](../cartes/002-v1/vues/jardin.webp) a conduit à réserver le pavage à la chaussée de l’est, ouvrir les parois sur les deux bouches, élargir le dos de la mesa et ajouter des frondes, des roches et des herbes au pied des contreforts. Le dénivelé suit les cotes V1. La glissade du texte n’est pas un déplacement imposé au joueur.
+
+Après retouche, `--abords --jardin` réussit **107 contrôles**. Les 27 étapes totalisent **7 194,85 m** en comptant les retours, sans collision, perte d’appui ni reprise de position. Plus grand pas vertical de 1,73 cm. Les trois profils de la rampe, du courant et de la clairière restent libres au centre et des deux côtés. Leurs 1 167, 324 et 51 sondes donnent un écart maximal respectif de 1,08 cm, 5,03 cm et 0,71 cm. Le test va jusqu’à l’intérieur de la cabane et revient au col. Les 79 contrôles de l’album standard portent sur 47 captures, dont le [plan sous la mesa](passages/jardin_direct_erosion.png), le retour à la vallée et les trois échelles en marche.
+
+L’[atelier](../../outils/plateau/urbus_blender.py) et le [contrôle des ressources](../../outils/horunka/ressources.py) relisent les 64 banques de la traversée, les 16 856 points du champ des chemins et 196 980 centres d’arbres distincts. Les 60 081 secteurs contiennent 10 600 875 triangles et 181 836 troncs reconstruits. Les trois parties du sol pèsent ensemble 85 888 267 octets. Le fond de carte de 9 418 × 8 953 pixels, les secteurs et les coutures ont été vérifiés après la seconde passe.
+
+Le rendu léger réussit aussi les 79 contrôles sur 47 captures. Les 10 contrôles de secteurs passent sur le projet et sur l’exécutable. Sur le projet, 18 497 sondes dont 6 807 aux coutures donnent un écart maximal de 6,89 cm. Le temps par interrogation atteint 2,143 ms au 95ᵉ centile et 52,791 ms au maximum sur la machine partagée. Ces durées ne mesurent pas la cadence des images.
+
 ## Les confins du couchant
 
 La [boucle du col](passages.md#de-la-selle-au-col-des-clochettes) du 29 décembre relie le défilé et l’aqueduc. Dans le projet isolé, `--abords --confins` parcourt 27 étapes en 15 639,71 m, avec retours sur les sentes et les deux axes principaux. Le premier passage a réussi 109 contrôles, aucune collision, aucune perte d’appui ni reprise de position. Les deux albums de 29 vues ont chacun réussi 44 contrôles. L’examen au sol a révélé le manque de relief derrière les sources et des pieds de roche trop nus. Une seconde passe ajoute les ressauts du cirque et répartit les herbes par petites touffes. La [vue à l’entrée du cirque](passages/confins_ocres.png) et celle de [l’arche](passages/confins_arche_face.png) montrent cette seconde passe.

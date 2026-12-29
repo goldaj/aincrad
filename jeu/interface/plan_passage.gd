@@ -112,7 +112,10 @@ func _ponts() -> void:
 
 func ouvrir_plan(nom:String) -> void:
 	interieur=nom
-	if nom=="chambre":
+	if nom=="grotte":
+		centre=Vector2(-595.,8200.)
+		pas=389./size.y
+	elif nom=="chambre":
 		centre=Vector2(1171.,7911.)
 		pas=26./size.y
 	elif nom=="galerie":
@@ -123,8 +126,62 @@ func ouvrir_plan(nom:String) -> void:
 		pas=25./size.y
 	queue_redraw()
 
+func dans_grotte(p:Vector3) -> bool:
+	if p.z<8069. or p.z>8355. or p.x< -805. or p.x> -432. or p.y<47. or p.y>65.: return false
+	if not plan.get("plans_urbus",{}).has("grotte"): return false
+	var fiche:Dictionary=plan.plans_urbus.grotte
+	var pos:=Vector2(p.x,p.z)
+	if (pos-Vector2(-450.,8330.)).dot(Vector2(.729,.684))>1.: return false
+	for a:Array in fiche.salles:
+		if ((pos-point(a))/Vector2(a[2],a[3])).length_squared()<=.26: return true
+	for voie:Array in [fiche.ligne]+fiche.branches:
+		var r2:=10.89 if voie==fiche.ligne else 5.53
+		for i in range(1,voie.size()):
+			var q:=Geometry2D.get_closest_point_to_segment(pos,point(voie[i-1]),point(voie[i]))
+			if q.distance_squared_to(pos)<r2: return true
+	return false
+
+func _courant(fiche:Dictionary) -> void:
+	for bord in [true,false]:
+		var ton:=Color("d9b677") if bord else Color("34575d")
+		var marge:=1.6 if bord else 0.
+		for voie:Array in [fiche.ligne]+fiche.branches:
+			var r:float=(3.2 if voie==fiche.ligne else 2.26)/pas+marge
+			_ligne(voie,2.*r,ton)
+			for p:Array in voie: draw_circle(localiser(point(p)),r,ton,true,-1.,true)
+		for a:Array in fiche.salles:
+			var ellipse:=PackedVector2Array()
+			for i in 36:
+				ellipse.append(localiser(point(a)+Vector2.from_angle(i*TAU/36.)*(.5*Vector2(a[2],a[3])+Vector2.ONE*marge*pas)))
+			draw_colored_polygon(ellipse,ton)
+	_ligne(fiche.ligne,maxf(1.7,1.52/pas),Color("6acabf"))
+	if trace:
+		_ligne(fiche.ligne,1.5,OR)
+		for voie:Array in fiche.branches: _ligne(voie,1.2,OR)
+	if mini: return
+	draw_string(police,Vector2(21,30),"Sous le jardin    ·    Le courant",HORIZONTAL_ALIGNMENT_LEFT,430,19,OR)
+	draw_string(police,Vector2(size.x-46,30),"N ↑",HORIZONTAL_ALIGNMENT_LEFT,41,15,MENTHE)
+	for i in fiche.jalons.size():
+		var a:Array=fiche.jalons[i]
+		var q:=localiser(point(a))
+		var sens:float=[1.,-1.,1.,-1.,1.,-1.][i]
+		var t:=q+Vector2(sens*39.,[-9.,23.,-34.,25.,-44.,27.][i])
+		var teinte:=MENTHE if accent==121+i else OR
+		draw_line(q,t,teinte,1.3,true)
+		draw_circle(q,4.,teinte,true,-1.,true)
+		draw_circle(t,4.,teinte,true,-1.,true)
+		var decalage:=Vector2(9.,5.) if sens>0. else Vector2(-170.,5.)
+		draw_string(police,t+decalage,a[3],HORIZONTAL_ALIGNMENT_LEFT if sens>0. else HORIZONTAL_ALIGNMENT_RIGHT,161,14,teinte)
+	var bas:=Vector2(23.,size.y-24.)
+	draw_line(bas,bas+Vector2.RIGHT*50./pas,OR,2.)
+	draw_string(police,bas+Vector2(0.,-7.),"50 m",HORIZONTAL_ALIGNMENT_LEFT,80,14,OR)
+	_visiteur()
+
 func _interieur() -> void:
 	var fiche:Dictionary=plan.plans_urbus[interieur]
+	if interieur=="grotte":
+		_courant(fiche)
+		return
 	var galerie:=interieur=="galerie"
 	var voie:Array=fiche.ligne.slice(0,-1) if galerie else fiche.ligne
 	var largeur:float=fiche.largeur/pas
@@ -255,6 +312,7 @@ func _draw() -> void:
 		if plan.has("marome") and pas<1.6:
 			for rue:Array in plan.marome.rues: _ligne(rue,maxf(3.2,2.1/pas)+marge,teinte)
 		for cle:String in pistes:
+			if cle=="eau": continue
 			_ligne(pistes[cle],maxf(3.2,plan.largeurs[cle]/pas)+marge,teinte)
 		_ligne(plan.axe,maxf(4.,plan.largeur/pas)+marge,teinte)
 		if paysage and pas>1.6: continue
@@ -331,6 +389,7 @@ func _draw() -> void:
 		_ligne(plan.axe,3.8,Color("524729"))
 		_ligne(plan.axe,2.,OR)
 		for cle:String in pistes:
+			if cle=="eau": continue
 			_ligne(pistes[cle],3.7,Color("524729"))
 			_ligne(pistes[cle],2.,OR)
 	if plan.has("montee") and pas<2.8:
