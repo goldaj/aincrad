@@ -14,7 +14,7 @@ Le [japonais de SAO 2](https://booklive.jp/product/index/title_id/20055902/vol_n
 | Petit sanctuaire de la clé | À l’est du château dans le domaine de スルーヴァ, au 8ᵉ | Légende **秘鍵の祠**, [carte japonaise de Progressive 10](https://booklive.jp/product/index/title_id/382778/vol_no/010). | Le sanctuaire nommé avec **祠** ne doit pas recevoir par défaut la porte et la fonction du **聖堂**. La forme de la grotte d’accès reste ouverte, [D101](../divergences.md#d101). |
 | Inscription dans le jeu *Echoes* | Point de lecture K173, au 2ᵉ dans le jeu | La [transcription japonaise](https://eoa.saogamefans.com/ja/entries/worldview-2024) parle de clés, de six portes et de la pierre du 聖堂. | L’inscription ne prouve pas qu’il y a six entrées sur ce site. Voir les [emplacements de lecture](echoes-reperes.md) et [D250](../divergences.md#d250). |
 
-La géographie doit rester utilisable même sans déroulement du récit. On peut dessiner l’accès du palais et placer le petit sanctuaire du 8ᵉ sur le schéma de son domaine. Pour l’installation centrale décrite en traduction, seule une mention de sous-sol est justifiée à ce stade. Ne pas creuser un axe supplémentaire depuis la grotte d’Horunka ni dupliquer le palais de Fer Noir au milieu du disque.
+La géographie doit rester utilisable même sans déroulement du récit. On peut dessiner l’accès du palais et placer le petit sanctuaire du 8ᵉ sur le schéma de son domaine. Pour l’installation centrale décrite en traduction, seule une mention de sous-sol est justifiée à ce stade. Ne pas creuser un axe supplémentaire depuis la grotte d’Horunka ni dupliquer le palais de Fer Noir au milieu du disque. La relecture T2 §2250–2253 confirme un transfert temporaire vers l'intérieur du donjon, sans seuil permanent supplémentaire ; les restrictions de messagerie n'attestent aucune paroi. §2299 confirme que le sous-sol est celui du centre-ville, pas du centre du plateau. [Contrôle §2201–2300](sao-1-2.md#relecture-du-témoin-t2--22012300).
 
 ## Ce que contient l’aperçu officiel du film
 
@@ -37,6 +37,8 @@ Le [site japonais d’Ordinal Scale](https://sao-movie.net/sp/theater/novelty.ht
 La traduction chinoise évoque plus d’une centaine de disques, le témoin anglais une centaine et la transcription japonaise du jeu des anneaux dont le nombre atteint cent. Le premier SAO possède **100 plateaux au total**, d’après le passage japonais sur les 99 au-dessus du premier et le sommet. [D66](../divergences.md#d66) et [D249](../divergences.md#d249).
 
 ## Comment les équipes adaptent le paysage
+
+Le [producteur Futami, entretien publié le 22 novembre 2018](https://sao-game.jp/news/detail.php?id=850) (HRGEN18, question sur Hollow Realization) rapporte que l'idée de revenir avant la superposition des cent étages a été confrontée à une légende de séparation des terres qui existait déjà chez Kawahara, durant la conception avec l'auteur et son éditeur. Cette déclaration du même producteur que GHRI (2015) éclaire la genèse de SA:Origin ; elle n'est pas une lecture du récit de fondation ni une preuve que les terrains du jeu restituent les emprises originelles de chaque disque. [Dossier des jeux dérivés](jeux-derives.md).
 
 Dengeki Online a interrogé les producteurs des jeux avec l’auteur et son éditeur. Les trois volets ont été repris en japonais après identification d’une traduction de lecteurs.
 

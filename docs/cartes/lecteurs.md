@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**161 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**162 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 53 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 54 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -324,6 +324,18 @@ L'équipe annonce qu'elle agrandit la carte du 2ᵉ pour accueillir la ville pri
 **Limite** — Capture de l'ancien relief annoncée dans le billet, [image publiée](https://i.imgur.com/s5NOeIv.png) non rendue lors du contrôle du 29 décembre. Ne pas transformer une intention ou un pourcentage d'avancement en topographie mesurée. Licence CC BY-NC-ND 4.0 déclarée par l'auteur ; aucun média copié ni serveur visité. Aucun raccord au modèle 002-v1.
 
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md) · [Données de construction 002-v1](002-v1/donnees/README.md).
+
+### F164 · Secteurs arides et oasis du serveur Triggers
+
+**Variante** · Relax_call / Triggers Studio · annonce et image<br>
+[Ouverture des plateaux 2 et 3, 9 novembre 2026](https://saominecraft.com/us/news/paliers-2-et-3-ouverts) (FMCSTUDIO23).
+
+Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secrète et un sanctuaire de Khesun ; la ruche, l'antre d'Astérius et la nécropole sont explicitement distingués comme donjons. La [vue de couverture](https://api.saominecraft.com/uploads/news/news-1794210000000-cover-p23.webp), examinée le 29 décembre, montre des reliefs en tables, falaises orange étagées et végétation arborée disséminée, mais n'identifie individuellement aucun de ces lieux et ne précise pas si le cadre est le 2ᵉ ou le 3ᵉ.
+
+**Usage proposé** — Comparer une variante d'ambiances arides ponctuées d'espaces protégés par le relief ; ne retenir ni les noms ni le placement des sites comme canon.<br>
+**Limite** — Le [plan du serveur](https://saominecraft.com/map) est annoncé indisponible (FMCSTUDIOMAP). Le projet distinct de Minecraft officiel peut partager des matériaux/cartes avec d'autres créations, indépendance de FMCDELAY2 non établie. La version effective n'a pas été parcourue ; pas de licence de réutilisation établie, aucun fichier copié. Aucun raccord ou modification du modèle 002-v1.
+
+**Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md).
 
 [Retour aux étages](#accès-par-étage)
 
