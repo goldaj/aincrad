@@ -1,0 +1,136 @@
+# Dessiner et parcourir les plateaux
+
+[Cartes et téléchargements](../../../docs/cartes/README.md#choisir-un-plateau) · [Contrôles de cette édition](controles.md) · [Atelier à l’échelle](../../README.md) · [Méthode documentaire](../../../docs/methode.md)
+
+Pour une première visite, ouvrez [le lecteur](../../../docs/cartes/index.html#003/etages) depuis une copie du dépôt. Le navigateur lit les fichiers locaux. Dans le ZIP, gardez les sous-dossiers à côté de `index.html`. Un clic sur le numéro de l’étage ouvre le château. Le trait or donne accès à un plan retenu. Le violet mène à l’étude hors série de l’ancien 058.
+
+## Essayer les cartes
+
+- **Voir une autre échelle.** Zoomez sur les trois troncs de [Zumfut](../../../docs/cartes/index.html#003/zumfut). Dans les plans, ouvrez la place et suivez le numéro d’un arbre. Le repère retrouve le tronc correspondant. Les coupes, élévations et vues éclatées renseignent l’implantation en hauteur.
+- **Suivre une route.** Sur le [004](../../../docs/cartes/index.html#004/trajet:0), faites glisser le curseur du profil. La courbe donne le relief sur le tracé. Sur les ponts ou sous une dalle, le sol du modèle peut être très différent de la surface parcourue. À la tour du sud, le niveau 18 mène à la porte froide du 007. Le colimaçon du niveau 20 mène au 005.
+- **Trouver un passage.** Sur le [022](../../../docs/cartes/index.html#022/relier:coral:chalet), remplacez le chalet par un autre repère. La longueur en ligne droite entre le repère et la voie la plus proche reste affichée séparément. Le château des falaises est isolé. Le point d’approche ne valide aucun passage jusqu’à lui.
+- **Comparer des appuis.** Sur le [055](../../../docs/cartes/index.html#055/granzam), distinguez le motif décrit dans l’œuvre, le choix du quartier et l’aspect retenu. Depuis un repère, ouvrez un appui puis un autre lieu concerné. Sur une carte, le calque **Confiance** sépare la position de l’aspect. Les pourcentages locaux sont des appréciations du projet. Les valeurs K et E appartiennent à la fiche documentaire de l’étage.
+- **Emporter une vue.** La touche **V** lance les quatre haltes du disque. Parcourez les vues avec les flèches. Vous pouvez télécharger une carte postale de 2 160 × 1 440 px indiquant l’emplacement. Le passage au prochain dessin saute les étages sans carte et le hors série. Il ne matérialise aucun escalier entre deux plateaux éloignés.
+
+| Commande | Effet |
+|---|---|
+| Molette, pincement, touches + et − | Changer d’échelle autour du point visé |
+| Glisser, flèches | Déplacer le plan |
+| 0, F, R, L | Recentrer, agrandir le cadre, basculer les noms, voir le couchant |
+| /, S, C | Rechercher, consulter les appuis, lire la confiance |
+| M, B | Mesurer sur le plan, prendre un carré métrique |
+| P, V, Échap | Plans, voyage illustré, retour |
+
+Le tirage du disque entier peut conserver les noms ou les enlever. Un plan de lieu s’enregistre en PNG ou en SVG. Une mesure, un itinéraire et un quartier ont leurs propres exports JSON. L’ensemble du dessin et des textes est disponible avec **Exporter**. Le lecteur importe uniquement les données du plateau choisi. La recherche commune emploie les noms, les variantes renseignées, les titres des plans et les cotes. La partie commune du lecteur s’arrête à l’entrée des éditions 001 V2 et 002 V1, qui gardent leurs propres commandes.
+
+## De la source au dessin
+
+Les [fiches des cent étages](../../../README.md#les-cent-étages), le [registre des lectures](../../../docs/lectures.md), les [écarts](../../../docs/divergences.md), les [cotes](../../../docs/cartes/cotes.md) et les [propositions de lecteurs](../../../docs/cartes/lecteurs.md) restent les lieux de l’enquête. Le seuil éditorial et les cas limites sont expliqués [avec les cartes](../../../docs/cartes/README.md#pourquoi-ces-étages). L’aire du disque et la complétude du dessin ne font monter aucun score de connaissance.
+
+Chaque dossier `NNN-v1` contient son choix de géographie. On y retrouve les documents consultés, les vérifications manquantes, l’apport des lecteurs et l’invention propre à chaque repère. La [table du 004](../../../docs/cartes/004-v1/donnees/README.md) donne un exemple. Les sources du premier SAO priment sur les versions dérivées. La série principale prime sur Progressive. Une traduction est provisoire. Dans le hors série, même les points inspirés du récit ancien relèvent du projet. Pour la géographie retenue, voir [le 055](../../../docs/cartes/055-v1/README.md) et [D107](../../../docs/divergences.md#d107).
+
+1. `choix.py` donne un numéro L local aux lectures spatiales du [tableau de priorité](../../../donnees/priorite_jp.csv). `ordre-lectures.txt` fige l’ordre de leur couple passage et sources. Un retrait ou un remplacement demande de réconcilier ses renvois. Les C et les F gardent leur numéro dans le corpus. Une piste conditionnelle seule ne suffit pas à classer un lieu dans les œuvres.
+2. [La composition](../../../docs/cartes/003-v1/composition.txt) donne les lieux, les relations, les formes et les limites à respecter. Une seule implantation subsiste par édition. Les longueurs et les surfaces sont des valeurs de projet. Le dessin ne constitue jamais une nouvelle source.
+3. [Le terrain](terrain.cjs) applique les consignes particulières des bassins, des lignes d’eau, des crêtes et des sols aux variations de faible amplitude. [La mise en place](dessiner.cjs) organise les voies, franchissements, îlots et emprises. Les réservations de passage, les percées visuelles et certains implants sont explicites, notamment dans les campements. Les formes propres à chaque lieu viennent du [dessin du lecteur](../../../docs/cartes/lecteur/peinture.js) et des [planches](../../../docs/cartes/lecteur/plans.js).
+4. Les peintures sont des études originales réalisées avec ImageGen. La première ligne de `ambiances.txt` donne les quatre identifiants dans l’ordre gauche, droite, puis rangée du bas. La suite conserve la consigne de création. Les haltes peuvent se visiter dans un autre ordre. Les octets de la mosaïque retenue font foi pour reproduire le lecteur. Une nouvelle génération varierait. Les fenêtres, le feuillage, l’heure et la perspective peinte ne donnent aucune mesure.
+5. Le lecteur propose les images d’origine par les seuls liens déjà présents dans les fiches. L’épisode et le minutage ou le tome et la page restent visibles sur le lieu. Le dépôt privé conserve ces exemplaires. Aucun chargement de ces images au démarrage ou à l’ouverture de la fiche. Seul un clic explicite quitte le lecteur. La référence peut demander une authentification.
+
+## Travailler en mètres
+
+Le centre du plateau est l’origine. X augmente vers l’est, Y vers le sud. Le rayon est la moitié du [diamètre équivalent de conception](../../../donnees/superficies.csv) arrondie aux 10 m les plus proches. La grille de relief garde un nœud au centre. Un échantillon de valeur nulle est hors sol. Ailleurs, l’altitude locale vaut `(valeur − 6400) / 100` mètres. La surface du disque est complète. La grille ne décrit ni le dessous de la dalle, ni les étages d’un bâtiment, ni la garde libre sous un pont.
+
+Les [raccords du 003](../../../docs/cartes/003-v1/atelier.json) prolongent le 002 en (1 320, 4 154) m. Un raccord compare les aplombs, jamais les zéros verticaux de deux dalles. Lorsque le nord du dessin change, la matrice de l’arrivée transforme le point du plan précédent. Le lecteur ne propose de franchissement direct que pour les voisins retenus ou la porte documentée. Le 058 n’en fait pas partie.
+
+### Écrire une composition
+
+Une ligne commençant par # est un commentaire. Les arguments sont séparés par des espaces et les textes par une barre verticale. Les positions acceptent un identifiant déjà déclaré ou `x,y`. Les décimales du fichier utilisent le point. Une ligne de repère de la première forêt se lit ainsi.
+
+```text
+p seuil 1320 4154 seuil 12 1 88/60 7,17,21,22|La porte aux racines|…
+```
+
+| Instruction | Usage |
+|---|---|
+| `titre`, `accroche`, `choix`, `reserve` | Présenter le paysage, la direction du voyage, les choix et les contraintes de la reprise à l’échelle. |
+| `p` | Identifiant stable, X, Y, motif, rayon indicatif, rang d’affichage, appréciations position/aspect, appuis, puis nom et description. |
+| `7,17,C061,F012` | Exemple de syntaxe des appuis. Les entiers désignent les L de cette édition. Voir le relevé pour chaque attribution. `-` signifie qu’il n’y a pas d’appui, `~` signale un motif inventé malgré un renvoi de contexte. |
+| `n` | Associer la graphie du [registre des lieux](../../../donnees/lieux.csv) à un titre différent sur le plan. |
+| `j` | Donner le repère et les clés d’images déjà légendées dans la fiche d’étage. Une seule ligne par lieu, aucune image incorporée. |
+| `v` | Donner l’identifiant peint, le titre et le texte d’une halte. Quatre lieux distincts par plateau. |
+| `sol`, `z`, `l` | Fixer la palette, la hauteur, le relief, le boisement et les couvertures. Les zones de milieu et d’eau précisent un type, un centre, deux demi-axes et un angle. |
+| `e`, `m`, `f` | Tracer un cours d’eau par sa largeur et ses points, un massif par son type, sa largeur, son amplitude et son axe, ou une forme par son type, sa largeur et ses points. |
+| `h`, `i` | Créer un palier par son altitude cible, son rayon plat et son raccord. Pour une rampe, indiquer le numéro de voie, la portée latérale et une altitude par point de passage. |
+| `r` | Mode, largeur, jalons, titre. La notation `lieu@x,y` conserve le repère à sa place et décale le passage, par exemple devant une façade. |
+| `t` | Construire un parcours à partir des numéros des voies dans l’ordre du fichier, à partir de 1. Les extrémités doivent être communes. |
+
+Le [calcul de chemin](../../../docs/cartes/lecteur/reseau.js) utilise les sommets communs, dans les deux sens, et la longueur horizontale. Les circuits déjà composés ne sont pas ajoutés une seconde fois. Un simple croisement dessiné ne suffit pas pour changer de voie. Le tracé retient en priorité un jalon de la voie liée au repère. À défaut, il cherche le sommet du réseau le plus proche. La distance d’approche est donnée à part. Pour une voie variable, la carte représente un état possible. Les contrôles portent sur ce réseau, sans simulation de déplacement ni de durée.
+
+Le [plan de la tour du 004](../../../docs/cartes/004-v1/tour.json) et le [pentagone du 006](../../../docs/cartes/006-v1/tour.json) emploient leurs cotes locales. [La préparation des intérieurs](interieurs.py) vérifie la continuité d’un palier au suivant. Les plans du 004 réservent les bifurcations du niveau 10, du niveau 18 et la sortie du niveau 20. Le dixième niveau du 006 est retenu comme dernier niveau dans le dessin. Les autres tours n’héritent d’aucun de ces nombres. Ainsi la galerie documentée au niveau 23 du 040 reste un extrait.
+
+## Reproduire une édition
+
+Ouvrir PowerShell à la racine du dépôt. La fabrication des cartes et les contrôles croisés utilisent Python 3.11 et Node 24. Les bibliothèques de dessin et Playwright Core sont fixées par [le verrou npm](package-lock.json). Prévoir un Chromium compatible dans le cache Playwright ou renseigner `AINCRAD_CHROME` avec le chemin de son exécutable. Les commandes de tracé et de navigation fonctionnent ensuite sans réseau. Les brouillons et les décompressions restent hors du dépôt.
+
+```powershell
+$atelier = 'outils/cartographie/plateaux'
+$env:AINCRAD_CACHE = Join-Path $env:TEMP 'aincrad-cartes'
+New-Item -ItemType Directory -Force -Path $env:AINCRAD_CACHE
+npm ci --prefix $atelier
+python -B "$atelier/choix.py" 4 6
+python -B outils/aincrad.py --carte docs/cartes/004-v1 eclate --serie tour --sortie docs/cartes/004-v1/tour.html
+python -B outils/aincrad.py --carte docs/cartes/006-v1 eclate --serie tour --sortie docs/cartes/006-v1/tour.html
+node "$atelier/apercu.cjs" 4 6
+python -B "$atelier/notices.py"
+python -B "$atelier/verifier.py" 4 6
+```
+
+- Sans numéro, `choix.py` reprend tous les dossiers possédant une composition. `--lire` recalcule les lectures, repères et métadonnées d’atelier, sans dessin. `--texte` réemploie le fond et les implantations après une correction de texte. Après un changement des emprises, du relief ou des chemins, refaire le dessin complet du plateau concerné.
+- `apercu.cjs` produit le plan entier, la vignette et la vue du lecteur. Le 003 produit aussi la vue du sélecteur. On peut examiner un point avec `node "$atelier/apercu.cjs" 22/chalet/plan:chalet`. Pour rafraîchir tous les aperçus, passer la liste des étages compilés en terminant par le 003.
+- `notices.py` actualise les guides d’édition, le registre du dessin et les paragraphes de carte des fiches existantes. Il vérifie une empreinte avant de remplacer un passage. En cas d’écart, reprendre les ajouts utiles dans les sources, réconcilier le texte et régénérer le bloc concerné. Les autres paragraphes restent indépendants.
+- Le lecteur se lance avec `docs/cartes/index.html`. Le relevé suivant lit séparément les CSV et le relief du dépôt.
+
+```powershell
+python -B outils/aincrad.py --carte docs/cartes/004-v1 extraire --lieu rovia --cote 250 --sortie "$env:AINCRAD_CACHE/rovia.json"
+python -B "$atelier/notices.py" --verifier
+python -B "$atelier/verifier.py"
+python -B -m unittest discover -s outils/tests -p "test_eclate.py"
+node "$atelier/navigateur.cjs"
+```
+
+### Livrer une copie hors connexion
+
+```powershell
+$essai = Join-Path $env:AINCRAD_CACHE 'extrait'
+python -B "$atelier/autonome.py" --extraire $essai
+$env:AINCRAD_LECTEUR = $essai
+node "$atelier/navigateur.cjs" --rapide
+Remove-Item Env:AINCRAD_LECTEUR
+```
+
+[Le conditionnement](autonome.py) garde une liste explicite de fichiers, fixe l’ordre et la date des entrées, vérifie les CRC et relit chaque contenu face au fichier source. `--verifier` contrôle une archive existante. Le ZIP public contient les 32 nouveaux dessins, hors série compris. Réunir les anciennes et les nouvelles cartes dans une seule archive dépasserait la limite de taille d’un fichier ordinaire du dépôt. Le menu propose leurs téléchargements distincts. Pour une copie locale les réunissant tous, utiliser le même dossier de livraison pour `--integrale` et `--extraire`. Le sélecteur y ouvre les deux lecteurs embarqués.
+
+### Tirer le livre
+
+Le livre reprend les fonds du navigateur et les fichiers `ensemble.webp` des deux premiers lecteurs. Les noms, placés en points typographiques, évitent leurs voisins. Quand il manque de la place, seuls les premiers rangs apparaissent. La ligne cuivrée et sa courbe décrivent un trajet choisi sur chaque disque. Le 001 suit le chemin d’Horunka jusqu’à Tolbana. Les 54 dessins et les 30 niveaux des nouvelles tours restent vectoriels. Dans les deux dessins de la porte cachée, le cartouche, la porte, sa légende et le pied de page sont cliquables.
+
+[Tirages](tirages.cjs) emploie le Chromium du lecteur. [Montage et relecture](livre.py) utilisent ReportLab 4.4.10, pypdf 6.21.4 et pypdfium2 5.13.0. Les polices Windows Georgia et Segoe UI de la machine servent au document. `--polices` accepte un dossier contenant ces fontes.
+
+```powershell
+$presse = Join-Path $env:AINCRAD_CACHE 'impression'
+$lecture = Join-Path $env:AINCRAD_CACHE 'lecture'
+node "$atelier/tirages.cjs" $presse
+python -B "$atelier/livre.py" $presse "$presse/Aincrad.pdf"
+node "$atelier/tirages.cjs" $presse --lecture $lecture
+python -B "$atelier/livre.py" $lecture docs/cartes/Aincrad.pdf
+python -B "$atelier/livre.py" $lecture docs/cartes/Aincrad.pdf --verifier
+```
+
+Le fond de presse fait 2 816 px de côté, celui de lecture 1 900 px. La mise en page, les renvois et les dessins vectoriels sont communs. Les deux éditions utilisent les mêmes registres et les mêmes choix. Pour une impression à taille native, choisir le format A3 paysage. La barre d’échelle reste utilisable après une réduction proportionnelle.
+
+## Lectures techniques appliquées
+
+- [Red Blob Games · Terrain from noise](https://www.redblobgames.com/maps/terrain-from-noise/) a guidé le mélange de fréquences sur les versants. La position des passes, bassins et seuils vient de chaque composition.
+- Le [tutoriel Canvas de MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) a servi pour préparer de petits motifs réutilisables hors écran et limiter le dessin au champ visible.
+- Les exemples SVG de MDN sur [les coordonnées](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Positions) et [les motifs](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Patterns) ont servi à conserver une même fenêtre de dessin et des textures en unités fixes lors de l’agrandissement et de l’export.
+- [Jamis Buck · Growing Tree](https://weblog.jamisbuck.org/2011/1/27/maze-generation-growing-tree-algorithm.html) a inspiré la croissance des embranchements dans la tour du canyon. Les galeries imposées et les points d’arrivée gardent leurs propres contraintes.
+- Les [fonctions de navigation de ReportLab](https://docs.reportlab.com/reportlab/userguide/ch4_pdffeatures/) ont guidé la pose des signets et des liens internes. La [documentation pypdf](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html) explique le partage de ressources entre pages importées. Chaque dessin imprimé conserve son repère dans un objet Form.

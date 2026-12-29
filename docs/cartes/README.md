@@ -10,6 +10,70 @@ La deuxième édition adopte une géographie unique pour le travail en 3D. La pr
 
 La route du seuil vers la tour relie Urbus au défilé puis à Taran. Les chemins de Marome et du jardin quittent cet axe. L’édition reprend les 9 920 m de diamètre des [superficies de conception](superficies.md#les-100-étages).
 
+<!-- cartes-2d:fbaa24d477d2ebe5 -->
+## Choisir un plateau
+
+**[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)
+
+Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche. Les rangs en or ouvrent une carte. Tapez un nom, même dans sa graphie japonaise lorsqu’elle est renseignée. La colonne de droite donne le contexte du lieu et les limites du dessin. Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.
+
+Le **livre** réunit toutes les cartes, depuis la Cité du Départ. Ouvrez le sommaire de la page 2 et choisissez un étage. Les plans détaillés et les coupes suivent la carte. Les noms liés sur le disque et les numéros de page conduisent aux agrandissements. Le pied de page ramène au plan et au sommaire.
+
+[![Sélecteur du château, du premier plateau au palais](lecteur/etages.jpg)](lecteur/etages.jpg)
+
+Pour une première visite, essayez les canaux du [004](004-v1/README.md), puis ouvrez le dix-huitième niveau de sa tour. La porte cachée conduit à un plan du [007](007-v1/README.md). Pour une promenade plus courte, rejoignez le chalet du [022](022-v1/README.md) depuis Coral, ou longez le front d’eau du [061](061-v1/README.md). La touche **V** démarre le voyage illustré.
+
+Les **31 nouveaux plateaux retenus** représentent environ **1 322 km²** de dessin et **701 repères**. Chaque carte va jusqu’au bord de la dalle. Le titre ouvre l’édition avec les itinéraires et les choix de placement. La vignette ouvre le plan légendé. Les distances sont celles du tracé proposé.
+
+| Plateau | Disque complet | Diamètre | Surface | Repères | Parcours principal |
+|---|---|---:|---:|---:|---:|
+| [003 · La forêt des trois troncs](003-v1/README.md) | [![Plan du 003](003-v1/apercu.webp)](003-v1/plan.webp) | 9 840 m | 76,05 km² | 41 | 12,14 km |
+| [004 · Les défilés de Rovia](004-v1/README.md) | [![Plan du 004](004-v1/apercu.webp)](004-v1/plan.webp) | 9 700 m | 73,90 km² | 35 | 18,28 km |
+| [005 · Le pays des ruines](005-v1/README.md) | [![Plan du 005](005-v1/apercu.webp)](005-v1/plan.webp) | 9 680 m | 73,59 km² | 27 | 11,25 km |
+| [006 · Les cinq rives de Talpha](006-v1/README.md) | [![Plan du 006](006-v1/apercu.webp)](006-v1/plan.webp) | 9 600 m | 72,38 km² | 37 | 20,26 km |
+| [007 · Les deux routes du vent](007-v1/README.md) | [![Plan du 007](007-v1/apercu.webp)](007-v1/plan.webp) | 9 520 m | 71,18 km² | 36 | 13,61 km |
+| [008 · Le lac annulaire](008-v1/README.md) | [![Plan du 008](008-v1/apercu.webp)](008-v1/plan.webp) | 9 440 m | 69,99 km² | 30 | 11,56 km |
+| [009 · La ville au-dessus du lac](009-v1/README.md) · étude | [![Plan du 009](009-v1/apercu.webp)](009-v1/plan.webp) | 9 360 m | 68,81 km² | 22 | 10,19 km |
+| [011 · Les lumières de Taft](011-v1/README.md) | [![Plan du 011](011-v1/apercu.webp)](011-v1/plan.webp) | 9 200 m | 66,48 km² | 23 | 9,33 km |
+| [019 · La colline de la Croix](019-v1/README.md) | [![Plan du 019](019-v1/apercu.webp)](019-v1/plan.webp) | 8 560 m | 57,55 km² | 19 | 8,28 km |
+| [020 · La forêt ensoleillée](020-v1/README.md) | [![Plan du 020](020-v1/apercu.webp)](020-v1/plan.webp) | 8 480 m | 56,48 km² | 19 | 9,47 km |
+| [022 · Le chemin de la maison en rondins](022-v1/README.md) | [![Plan du 022](022-v1/apercu.webp)](022-v1/plan.webp) | 8 320 m | 54,37 km² | 30 | 7,61 km |
+| [025 · Les chaussées de Giltstein](025-v1/README.md) | [![Plan du 025](025-v1/apercu.webp)](025-v1/plan.webp) | 8 080 m | 51,28 km² | 21 | 13,81 km |
+| [027 · Les villes dans la montagne](027-v1/README.md) | [![Plan du 027](027-v1/apercu.webp)](027-v1/plan.webp) | 7 920 m | 49,27 km² | 18 | 8,63 km |
+| [028 · Les lumières de la plaine aux Loups](028-v1/README.md) | [![Plan du 028](028-v1/apercu.webp)](028-v1/plan.webp) | 7 840 m | 48,27 km² | 17 | 7,97 km |
+| [035 · Mishe et la forêt de l’Égarement](035-v1/README.md) | [![Plan du 035](035-v1/apercu.webp)](035-v1/plan.webp) | 7 280 m | 41,62 km² | 19 | 8,92 km |
+| [039 · La source de Nolfret](039-v1/README.md) | [![Plan du 039](039-v1/apercu.webp)](039-v1/plan.webp) | 6 960 m | 38,05 km² | 18 | 7,44 km |
+| [040 · Les deux prisons de Jaileum](040-v1/README.md) | [![Plan du 040](040-v1/apercu.webp)](040-v1/plan.webp) | 6 880 m | 37,18 km² | 18 | 9,49 km |
+| [046 · La vallée des Fourmis](046-v1/README.md) | [![Plan du 046](046-v1/apercu.webp)](046-v1/plan.webp) | 6 400 m | 32,17 km² | 17 | 6,75 km |
+| [047 · Le jardin des Fleurs](047-v1/README.md) | [![Plan du 047](047-v1/apercu.webp)](047-v1/plan.webp) | 6 320 m | 31,37 km² | 19 | 6,03 km |
+| [048 · Les roues de Lindarth](048-v1/README.md) | [![Plan du 048](048-v1/apercu.webp)](048-v1/plan.webp) | 6 240 m | 30,58 km² | 21 | 5,99 km |
+| [049 · Le marché de Myugen](049-v1/README.md) | [![Plan du 049](049-v1/apercu.webp)](049-v1/plan.webp) | 6 160 m | 29,80 km² | 18 | 6,50 km |
+| [050 · Les quatre axes d’Algade](050-v1/README.md) | [![Plan du 050](050-v1/apercu.webp)](050-v1/plan.webp) | 6 080 m | 29,03 km² | 20 | 5,62 km |
+| [055 · La ville d’Acier et le sommet glacé](055-v1/README.md) | [![Plan du 055](055-v1/apercu.webp)](055-v1/plan.webp) | 5 680 m | 25,34 km² | 22 | 7,97 km |
+| [056 · Les pitons de Pani](056-v1/README.md) | [![Plan du 056](056-v1/apercu.webp)](056-v1/plan.webp) | 5 600 m | 24,63 km² | 18 | 6,94 km |
+| [057 · La place et les jardins de Marten](057-v1/README.md) | [![Plan du 057](057-v1/apercu.webp)](057-v1/plan.webp) | 5 520 m | 23,93 km² | 22 | 5,51 km |
+| [059 · Le talus et les moulins de Danac](059-v1/README.md) | [![Plan du 059](059-v1/apercu.webp)](059-v1/plan.webp) | 5 360 m | 22,56 km² | 17 | 6,74 km |
+| [061 · Selmburg sur le grand lac](061-v1/README.md) | [![Plan du 061](061-v1/apercu.webp)](061-v1/plan.webp) | 5 200 m | 21,24 km² | 21 | 5,32 km |
+| [072 · D’Ozmalt aux terres humides](072-v1/README.md) | [![Plan du 072](072-v1/apercu.webp)](072-v1/plan.webp) | 4 320 m | 14,66 km² | 16 | 5,19 km |
+| [074 · Le chemin de la prairie bleue](074-v1/README.md) | [![Plan du 074](074-v1/apercu.webp)](074-v1/plan.webp) | 4 160 m | 13,59 km² | 22 | 4,33 km |
+| [075 · Collinia, le colisée et le dôme](075-v1/README.md) | [![Plan du 075](075-v1/apercu.webp)](075-v1/plan.webp) | 4 080 m | 13,07 km² | 19 | 3,52 km |
+| [100 · Le palais rouge](100-v1/README.md) | [![Plan du 100](100-v1/apercu.webp)](100-v1/plan.webp) | 2 080 m | 3,40 km² | 19 | 0,94 km |
+
+### Pourquoi ces étages
+
+Pour cette édition, j’ai retenu un potentiel d’extrapolation E d’au moins 50 % et une géographie du premier SAO qui permet d’articuler plusieurs lieux, un parcours, un bassin ou l’enveloppe du plateau. La [connaissance documentaire K et la confiance E](../methode.md) ne mesurent pas la surface couverte par le dessin. Le [009](009-v1/README.md) est le cas limite. Le lac près de la capitale organise le bassin, le reste du plateau est très largement proposé.
+
+Les [010](010.md) et [036](036.md) ont des repères locaux isolés. Le vieux château des [065](065.md) et [066](066.md) n’a pas de répartition sûre entre les deux dalles. Les autres rangs ne fournissent pas, dans l’[état du corpus](../bilan.md), de géographie attribuable suffisante. Les jeux, la bêta, les autres mondes et les plans de lecteurs restent dans leurs dossiers propres.
+
+### Hors série
+
+**[058 · L’ancienne route dans la neige](058-v1/README.md)** · [Plan entier](058-v1/plan.webp) · [Écart D107](../divergences.md#d107). L’ancien témoin anglais MEAN4 a servi à dessiner une étude complète que le lecteur signale en violet. Le japonais réédité et le manga placent la montée au [055](055-v1/README.md). La suite des itinéraires ne passe donc pas par cette étude.
+
+Les nouvelles éditions, hors série compris, proposent **54 planches** de lieux, plans et coupes, **30 plans intérieurs** de tours et **128 haltes** illustrées. Les emprises et le relief se relisent dans l’[atelier](../../outils/README.md). Ces cartes ne modifient pas la promenade sur PC.
+
+## Les schémas documentaires
+<!-- fin-cartes-2d -->
+
 Les schémas sont des lectures des relations entre les lieux, sans échelle et sans coordonnées inventées. Les flèches indiquent un sens de lecture ou un trajet raconté, sans imposer de sens unique. La page de chaque étage indique les contraintes directement utilisables et les parties à laisser ouvertes. Les schémas des étages 10, 36, 65 et 66 comparent des sources, avec des groupes séparés quand aucun trajet n’est établi. Les schémas des étages 76, 98 et 99 sont entièrement réservés aux jeux vidéo.
 
 **Plans orientés** · [4ᵉ, défilés](004.md) · [7ᵉ, routes](007.md) · [8ᵉ, ponts](008.md). Les [positions relevées](positions.md) utilisent les planches japonaises comme repère, sans les confondre avec des distances au sol.
