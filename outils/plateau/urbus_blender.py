@@ -1158,9 +1158,10 @@ if __name__ == "__main__":
     if "--mare-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])
         atelier._mare(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
+        produire_contacts(racine)
     elif "--taran-seul" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])
         atelier._taran(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
-        produire_contacts(racine, verifier=True)
+        produire_contacts(racine)
     else:
         atelier.generer()

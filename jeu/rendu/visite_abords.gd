@@ -559,7 +559,25 @@ func _essai_secteurs() -> void:
 			precedent=cible
 		var encore:Vector3=passages.appui(centre+pied+Vector3.UP)
 		if encore.is_finite() and absf(encore.y-centre.y-pied.y)<.13: retour+=1
+	# Trois fûts de la rive nord tombent exactement sur un joint de 32 m.
+	# La première visée porte à distance, la deuxième après déplacement
+	# et la troisième après déchargement, dans les deux sens.
+	var chocs:=PackedFloat32Array()
+	var stables:=true
+	for arbre:Vector3 in [Vector3(3456.,8.1125,6873.7002),Vector3(3328.,6.9724,6889.7998),Vector3(3680.,8.5768,6871.2998)]:
+		var cible:=arbre+Vector3.UP*1.35
+		for sens:Vector3 in [Vector3.RIGHT,Vector3.LEFT]:
+			var reference:=-1.
+			for vue:Vector3 in [pied,cible,pied]:
+				s.suivre(vue,pied)
+				var fin:Vector3=passages.deplacement(centre+cible-sens*1.75,sens*3.5)
+				var distance:float=(centre+cible-fin).dot(sens)
+				if reference<0.: reference=distance
+				if absf(distance-reference)>.003 or distance<.38 or distance>.8: stables=false
+				chocs.append(distance)
 	s.suivre(pied,pied)
+	print("chocs_foret ",chocs)
+	_ok(stables,"troncs_sur_joint")
 	temps.sort()
 	var bilan:Dictionary=s.bilan()
 	bilan.merge({"appuis":trajets,"coutures":coutures,"manques":manques,

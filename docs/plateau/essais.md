@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les troncs sur la limite des secteurs
+
+Le 29 décembre, sur le périmètre de la mare, le format SU03 reprend les 1 304 810 triangles de terrain et 1 302 107 faces de contact du décor. [Principe et exceptions](passages.md#contacts-du-terrain-du-002). Vérification des **2 606 917 triangles** par relecture des GLB et décompression des 12 895 blocs. Le fichier passe de 10 942 295 à 20 938 496 octets. À la porte de la falaise, 15 803 faces de cette famille sont actives dans 37 blocs, dont un permanent.
+
+Sur le projet, trois entrées successives par version avec `--urbus --charge`. Le délai de préparation interne médian passe de **9,685 s à 3,216 s**. Les trois valeurs avant sont 12,579 s, 9,685 s et 9,008 s. Après, 3,216 s, 3,166 s et 3,608 s. Le temps de création des coques du défilé et de la forêt descend sous 2 ms. La lecture des banques et le travail reporté au déplacement sont comptés séparément. 24 199 lots recensés, 1 355 préparés et 1 062 visibles au départ à chaque ouverture. Les deux séries donnent 21 contrôles réussis et 9 389 212 décisions de relais vérifiées par série.
+
+Avec `--abords --secteurs`, trois troncs à X = 3 456, 3 328 et 3 680 m traversent une limite. Deux sens, avant déplacement, sur place, puis après libération. Les 18 valeurs sont identiques avant et après à la précision du moteur. L’arrêt se fait à 593,0, 441,9 et 614,3 mm des axes, marge du joueur incluse. Les deux essais passent 10 contrôles chacun. Aucun défaut aux 8 470 appuis, dont 3 123 près des joints. En revanche le 95ᵉ centile du suivi des secteurs passe de 1,62 à 3,32 ms sur ces essais, avec des maxima de 518 et 227 ms qui incluent des sauts de caméra. La machine était partagée. Ces durées isolées ne donnent ni la cadence en promenade, ni une garantie de temps d’ouverture sur un autre matériel.
+
 ## La mare et le ponton
 
 Le 29 décembre, dans le projet, test de la [boucle des berges](passages.md#des-grands-roseaux-à-la-mare-des-racines) sur le contour à 166 sommets. La piste des grands roseaux mesure 1 900,071 m sur la V1. Le chemin de brume commence à son extrémité et se parcourt sur 269,702 m jusqu’au dernier pas avant l’échalier. Le tracé par les deux sentes et le platelage est une promenade supplémentaire. Le plan du jeu propose 80 stations et 24 destinations.

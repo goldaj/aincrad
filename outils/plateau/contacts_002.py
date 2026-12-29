@@ -1,10 +1,11 @@
 """Regrouper les triangles de contact du 002 en secteurs indépendants de la vue."""
 
 import argparse
+import json
 from collections import defaultdict
 import mmap
 from pathlib import Path
-from struct import Struct
+from struct import Struct, unpack_from
 import zlib
 
 from couture_002 import exiger, triangles
@@ -14,35 +15,61 @@ INDEX = Struct("<iiIII")
 TRIANGLE = Struct("<9f")
 PAS = 32
 DEBORD = 25
-BANQUES = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee")
+# Inclure explicitement les coques ordinaires. Les volées adaptées à la
+# marche et la galerie escamotable gardent leur propre cycle d’activation.
+RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee")
+APPUIS = {
+    "vallee": ("Appuis", "AppuisNef"),
+    **{nom: ("Appuis" + nom.capitalize(),) for nom in
+       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare")},
+}
+# Coordonnée réservée hors du disque. Les rares grandes parois et le
+# périmètre restent actifs sans imposer leur largeur à tous les secteurs.
+FIXE = (0x7FFFFFFF, 0x7FFFFFFF)
 
 
 def lister(racine):
     lots = defaultdict(bytearray)
-    for banque in BANQUES:
-        chemin = racine / "jeu/art/urbus" / (banque + ".glb")
+    dossier = racine / "jeu/art/urbus"
+    fichiers = {f.stem for f in dossier.glob("*.glb")}
+    exiger((set(RELIEFS) | set(APPUIS)) <= fichiers, "Banque du 002 absente")
+    for banque in sorted(fichiers):
+        chemin = dossier / (banque + ".glb")
         with (
             chemin.open("rb") as f,
             mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as glb,
         ):
-            for (a, b, c), _, _ in triangles(glb, "Relief", sans_fond=True):
-                x = min(a[0], b[0], c[0])
-                z = min(a[2], b[2], c[2])
-                exiger(
-                    max(a[0], b[0], c[0]) - x <= DEBORD
-                    and max(a[2], b[2], c[2]) - z <= DEBORD,
-                    "Étendue du triangle de contact supérieure à la marge de lecture",
-                )
-                # Godot inverse l'ordre lors de l'import glTF. Aucune
-                # interpolation des hauteurs, aucun doublon entre secteurs.
-                lots[int(x // PAS), int(z // PAS)].extend(TRIANGLE.pack(*a, *c, *b))
+            n = unpack_from("<I", glb, 12)[0]
+            doc = json.loads(glb[20:20+n])
+            coques = {o["name"] for o in doc["nodes"] if "mesh" in o
+                      and o.get("name", "").startswith("Appuis")
+                      and not o["name"].startswith(("AppuisVolee", "AppuisGalerie"))}
+            attendues = set(APPUIS.get(banque, ()))
+            exiger(coques == attendues, f"Contacts à déclarer dans {banque} : {coques ^ attendues}")
+            terrain = any(o.get("name", "").startswith("Relief_") for o in doc["nodes"])
+            exiger(terrain == (banque in RELIEFS), f"Déclaration du terrain de {banque}")
+            noms = (("Relief",) if banque in RELIEFS else ()) + APPUIS.get(banque, ())
+            for nom in noms:
+                compte = 0
+                for (a, b, c), _, _ in triangles(glb, nom, sans_fond=True):
+                    x = min(a[0], b[0], c[0])
+                    z = min(a[2], b[2], c[2])
+                    grand = (max(a[0], b[0], c[0]) - x > DEBORD
+                             or max(a[2], b[2], c[2]) - z > DEBORD)
+                    exiger(not grand or nom != "Relief", "Triangle de terrain hors marge")
+                    cle = FIXE if grand else (int(x // PAS), int(z // PAS))
+                    # Même ordre que Godot à l’import glTF. Une seule
+                    # copie de chaque face, sans coupe ni interpolation.
+                    lots[cle].extend(TRIANGLE.pack(*a, *c, *b))
+                    compte += 1
+                exiger(compte > 0, f"Contacts absents de {banque} : {nom}")
     return lots
 
 
 def produire(racine, verifier=False):
     lots = lister(racine)
     chemin = racine / "jeu/monde/sol_urbus.bin"
-    entete = ENTETE.pack(b"SU02", PAS, DEBORD, len(lots))
+    entete = ENTETE.pack(b"SU03", PAS, DEBORD, len(lots))
     if verifier:
         # Deux versions de zlib peuvent produire des octets différents.
         contenu = chemin.read_bytes()

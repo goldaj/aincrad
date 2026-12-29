@@ -1,6 +1,8 @@
 extends RefCounted
 ## Chaque cellule contient les triangles complets dont le coin minimal
 ## tombe dans ses 32 m. La lecture prend en compte le débord de ces faces.
+# Les rares triangles dépassant la marge constituent un lot permanent.
+const FIXE=Vector2i(0x7fffffff,0x7fffffff)
 const RAYON=64.
 const RETRAIT=116.
 const MARGE=8.
@@ -23,7 +25,7 @@ var pic_us:=0
 
 func ouvrir(noeud:Node3D,masque:int) -> bool:
 	fichier=FileAccess.open("res://monde/sol_urbus.bin",FileAccess.READ)
-	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU02": return false
+	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU03": return false
 	pas=fichier.get_32()
 	debord=fichier.get_32()
 	var n:=fichier.get_32()
@@ -41,6 +43,7 @@ func ouvrir(noeud:Node3D,masque:int) -> bool:
 	if debut!=fichier.get_length(): return false
 	salle=noeud
 	couche=masque
+	if index.has(FIXE): _charger(FIXE)
 	return true
 
 func _charger(cle:Vector2i) -> void:
@@ -98,6 +101,7 @@ func suivre(oeil:Vector3,appui:Vector3) -> void:
 	_autour(a,a,RAYON)
 	if a!=b: _autour(b,b,RAYON)
 	for cle:Vector2i in actifs.keys():
+		if cle==FIXE: continue
 		var bas:=Vector2(cle)*pas
 		var haut:=bas+Vector2.ONE*(pas+debord)
 		if a.distance_squared_to(a.clamp(bas,haut))<RETRAIT*RETRAIT or b.distance_squared_to(b.clamp(bas,haut))<RETRAIT*RETRAIT: continue

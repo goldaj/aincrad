@@ -344,6 +344,9 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
+		# Les contacts ordinaires ont été lus directement dans les GLB.
+		# La galerie et les volées conservent leurs traitements ci-dessus.
+		if vallee and sol_urbus and nom.begins_with("Appuis"): continue
 		var terrain:=nom.begins_with("Relief") and not (vallee and (nom.ends_with("_Fond") or (sol_urbus and nom.begins_with("Relief_"))))
 		if nom.begins_with("Appuis") or terrain or (vallee and nom in ["Roches","Porte"]):
 			var forme:=CollisionShape3D.new()
