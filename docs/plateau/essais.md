@@ -10,6 +10,12 @@ Dans le projet, `--abords --secteurs` fait parcourir les dix pistes au regard to
 
 Trois réouvertures de la vallée, avant puis après, donnent 2,916 / 2,890 / 3,574 s puis 2,939 / 2,544 / 2,706 s. La médiane de la partie assemblage des trois banques de surface passe de 1,895 à 1,209 s. Les autres travaux de la machine, les caches et les lectures rendent les temps globaux variables. Seule la réduction du nombre de triangles physiques en mémoire est établie sur tous les passages. Le relais de végétation conserve 3 275 496 décisions conformes au témoin. La galerie passe ses 37 contrôles et la promenade de la rose ses 38 contrôles avec le nouveau sol. Après correction d’une erreur de typage dans le contrôle des joints, la traversée générale passe ses 175 contrôles.
 
+### Export Windows de la rose
+
+Le ZIP local du 29 décembre correspond à `0cfb73c` et à la branche du plateau 002 avant les Boucles de l’est. Les quatorze fichiers ont été relus et comparés à l’export testé. Taille 802 578 013 octets, SHA-256 `6c051c10c31944fe17e10045e16a0213c2bd610bbce804f805374331ac462b75`. Le jeu se lance par `Aincrad.exe`.
+
+Sur ce binaire, 9 contrôles des secteurs, 38 du coude et de la rose, 37 des passages d’Urbus, 21 du chargement, 37 en stéréo simulée, 175 des abords et 162 de l’ascension passent sans écart. Trois réouvertures prennent 1,871 / 1,917 / 1,931 s. Sur les trois parcours accélérés du sol, les 95ᵉ centiles des mises à jour des contacts valent 0,935 / 1,262 / 1,740 ms. Pics de 156,599 / 13,887 / 27,485 ms. Le premier pic appelle un suivi en jeu. Sa cause reste inconnue. Les trois parcours retrouvent les mêmes 36 secteurs au seuil et ne perdent aucun des 1 451 appuis. Le casque réel et les grands profils restent à éprouver.
+
 ## La bifurcation des fossiles
 
 29 décembre, chantier 002. [Accès et vues du jeu](passages.md#la-bifurcation-des-fossiles). La piste commune des fermes utilise les premiers 775,72 m de `marome`. La limite de promenade passe de l’échantillon 25 au 165, à 824,149 m du carrefour. Le départ de `falun` ajoute 44,983 m vers le nord-est. La [carte](../cartes/002-v1/donnees/reperes.csv) place le centre de 39 repères sur 129 dans le contour. 8 604,86 m sur 57 366,74 m de tracés de surface y passent, y compris les portions communes à plusieurs itinéraires. La marche se mesure séparément. Les deux interfaces du terrain conservent 328 et 792 sommets de position et de texture identiques.
