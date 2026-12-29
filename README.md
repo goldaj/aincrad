@@ -224,7 +224,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [086](etages/086.md) | Aucun | Le guide de Hollow Fragment relie une vallée à des fortifications et à un ancien champ de bataille. Une fiction de lecteur propose une instance nocturne à sanctuaire. | 0 % | 20 % | [Fans](docs/cartes/lecteurs.md#étage-086) |
 | [087](etages/087.md) | Aucun | Hollow Fragment traverse graviers, forêt et galeries. Integral Factor situe une localité thermale ; Craft propose une fonderie fantastique hors canon. | 0 % | 20 % | [Écarts](etages/087.md#points-à-arbitrer) · [Fans](docs/cartes/lecteurs.md#étage-087) |
 | [088](etages/088.md) | Aucun | Une zone humide sombre, une rive fleurie et des ruines centrales apparaissent dans Hollow Fragment. | 0 % | 20 % | [F139](docs/cartes/lecteurs.md#étage-088) |
-| [089](etages/089.md) | Aucun | Hollow Fragment décrit deux sources, deux tours et un passage aérien. Integral Factor montre des constructions colorées puis un secteur en feu. | 0 % | 20 % | [Écarts](etages/089.md#points-à-arbitrer) |
+| [089](etages/089.md) | Aucun | Hollow Fragment décrit deux sources, deux tours et un passage aérien. Integral Factor montre des constructions colorées puis un secteur en feu. Forteresse aux couloirs mouvants dans une campagne de lecteurs, distincte des sources et tours de HF/IM. | 0 % | 20 % | [Écarts](etages/089.md#points-à-arbitrer) · [Lecteurs](docs/cartes/lecteurs.md#étage-089) |
 | [090](etages/090.md) | Aucun | Le livre évoque une difficulté future. Des collines et des terres flottantes sont décrites par le guide de Hollow Fragment. | 0 % | 20 % | [Écarts](etages/090.md#points-à-arbitrer) |
 
 [Sommaire](#les-cent-étages)
@@ -233,7 +233,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 
 | Étage | Repère retenu | Synthèse | Connu | Confiance | Détail |
 |---:|---|---|---:|---:|---|
-| [091](etages/091.md) | Aucun | La vallée mène à une flèche dans Hollow Fragment. Les vues d’Integral Factor montrent un jardin clos, une fontaine et une façade arrondie sur double escalier. | 0 % | 20 % | [Écarts](etages/091.md#points-à-arbitrer) |
+| [091](etages/091.md) | Aucun | La vallée mène à une flèche dans Hollow Fragment. Les vues d’Integral Factor montrent un jardin clos, une fontaine et une façade arrondie sur double escalier. Bastion noir dans une campagne alternative, sans raccord à la flèche ou au jardin des jeux. | 0 % | 20 % | [Écarts](etages/091.md#points-à-arbitrer) · [Lecteurs](docs/cartes/lecteurs.md#étage-091) |
 | [092](etages/092.md) | Aucun | Dans Hollow Fragment, un chemin en spirale rejoint un espace à plusieurs niveaux. Integral Factor situe le départ à Antiquum Castle. | 0 % | 20 % | [Écarts](etages/092.md#points-à-arbitrer) |
 | [093](etages/093.md) | Aucun | Hollow Fragment signale une prairie, une plaine fracturée et une tour à plusieurs niveaux. | 0 % | 20 % | — |
 | [094](etages/094.md) | Aucun | Une chute et deux branches de forêt dans Hollow Fragment. Un laboratoire à bande rouge dans un bois sombre dans Integral Factor. | 0 % | 20 % | [Écarts](etages/094.md#points-à-arbitrer) |
