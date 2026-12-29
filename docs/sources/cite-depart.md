@@ -66,7 +66,7 @@ Le [fascicule 107 en japonais](https://booklive.jp/product/index/title_id/200559
 
 Les trois traductions de SAO 2 permettent d’affiner la fin du parcours. Le virage à droite précède une zone éclairée de face. Un peu avant le seuil, une voie latérale traverse le trajet. Le chinois traditionnel indique un angle droit. Au §2400, la version T2 parle d’une provenance à gauche après avoir placé l’angle mort à droite. F2 p. 254 et ZN2F décrivent une entrée dans la voie gauche pour une dizaine de mètres. Cet écart concerne le sens du déplacement. La salle éclairée reste devant le visiteur. [D271](../divergences.md#d271).
 
-La forme carrée du local, la baie unique et le cube central concordent dans T2 §2465, F2 p. 262 et ZN2F. L’[épisode 12](../visuel/12.md) permet de retrouver la courbure des supports, le motif des voûtes et la lumière de la salle sans imposer de dimensions à partir de la perspective.
+La forme carrée du local, la baie unique et le cube central concordent dans T2 §2465, F2 p. 262 et ZN2F. La relecture intégrale de T2 §2401–2500 confirme le repli opposé à la branche gauche, mais ne résout pas la provenance dans D271 ; le contact accidentel avec le plafond et la hauteur d'un personnage ne mesurent pas la voûte. [Contrôle](sao-1-2.md#relecture-du-témoin-t2--24012500). L’[épisode 12](../visuel/12.md) permet de retrouver la courbure des supports, le motif des voûtes et la lumière de la salle sans imposer de dimensions à partir de la perspective.
 
 ## Quand la recherche en japonais mêle le roman et ses réécritures
 
