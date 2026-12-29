@@ -150,3 +150,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **29 décembre, 84ᵉ et 88ᵉ :** [F138](../cartes/lecteurs.md#étage-084) et [F139](../cartes/lecteurs.md#étage-088), deux passages japonais ciblés lus, même auteur ; FSOONA79 étendue aux deux étages, FSOONA84B ajoutée ; 1 883 sources / 1 699 URL, 137 propositions sur 84 étages dont 48 à K=0. Pas de preuve canonique ni carte, cote ou visuel ajouté.
 
 **29 décembre, 85ᵉ :** [F140](../cartes/lecteurs.md#étage-085), passage japonais ciblé de クジュラ・レイ sur auberge thermale à Yukinohana. 1 884 sources / 1 700 URL, 138 propositions sur 85 étages dont 49 à K=0. Dimensions revendiquées uniquement par la fiction ; aucune preuve canonique, image ou cote validée.
+
+**29 décembre, 86ᵉ :** [F141](../cartes/lecteurs.md#étage-086), passage japonais de ソーナ directement consulté : clairière nocturne, grotte et sanctuaire, instance distincte du plateau général. 1 885 sources / 1 701 URL, 139 propositions sur 86 étages dont 50 à K=0. Aucun score, plan, cote ou visuel ajouté.
