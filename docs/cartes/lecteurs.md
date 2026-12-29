@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**151 propositions ou vérifications sur 98 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**153 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,14 +10,14 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 24 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 45 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 47 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
-[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [77ᵉ](#étage-077) · [78ᵉ](#étage-078) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [84ᵉ](#étage-084) · [85ᵉ](#étage-085) · [86ᵉ](#étage-086) · [87ᵉ](#étage-087) · [88ᵉ](#étage-088) · [89ᵉ](#étage-089) · [90ᵉ](#étage-090) · [91ᵉ](#étage-091) · [92ᵉ](#étage-092) · [93ᵉ](#étage-093) · [94ᵉ](#étage-094) · [95ᵉ](#étage-095) · [96ᵉ](#étage-096) · [97ᵉ](#étage-097) · [98ᵉ](#étage-098) · [99ᵉ](#étage-099) · [100ᵉ](#étage-100)
+[1ᵉʳ](#étage-001) · [2ᵉ](#étage-002) · [3ᵉ](#étage-003) · [4ᵉ](#étage-004) · [5ᵉ](#étage-005) · [6ᵉ](#étage-006) · [7ᵉ](#étage-007) · [8ᵉ](#étage-008) · [9ᵉ](#étage-009) · [10ᵉ](#étage-010) · [11ᵉ](#étage-011) · [12ᵉ](#étage-012) · [13ᵉ](#étage-013) · [14ᵉ](#étage-014) · [15ᵉ](#étage-015) · [16ᵉ](#étage-016) · [17ᵉ](#étage-017) · [18ᵉ](#étage-018) · [19ᵉ](#étage-019) · [20ᵉ](#étage-020) · [21ᵉ](#étage-021) · [22ᵉ](#étage-022) · [23ᵉ](#étage-023) · [24ᵉ](#étage-024) · [25ᵉ](#étage-025) · [26ᵉ](#étage-026) · [27ᵉ](#étage-027) · [28ᵉ](#étage-028) · [29ᵉ](#étage-029) · [30ᵉ](#étage-030) · [31ᵉ](#étage-031) · [32ᵉ](#étage-032) · [33ᵉ](#étage-033) · [34ᵉ](#étage-034) · [35ᵉ](#étage-035) · [36ᵉ](#étage-036) · [37ᵉ](#étage-037) · [38ᵉ](#étage-038) · [39ᵉ](#étage-039) · [40ᵉ](#étage-040) · [41ᵉ](#étage-041) · [42ᵉ](#étage-042) · [43ᵉ](#étage-043) · [44ᵉ](#étage-044) · [45ᵉ](#étage-045) · [46ᵉ](#étage-046) · [47ᵉ](#étage-047) · [48ᵉ](#étage-048) · [49ᵉ](#étage-049) · [50ᵉ](#étage-050) · [51ᵉ](#étage-051) · [52ᵉ](#étage-052) · [53ᵉ](#étage-053) · [54ᵉ](#étage-054) · [55ᵉ](#étage-055) · [56ᵉ](#étage-056) · [57ᵉ](#étage-057) · [58ᵉ](#étage-058) · [59ᵉ](#étage-059) · [60ᵉ](#étage-060) · [61ᵉ](#étage-061) · [62ᵉ](#étage-062) · [63ᵉ](#étage-063) · [64ᵉ](#étage-064) · [65ᵉ](#étage-065) · [66ᵉ](#étage-066) · [67ᵉ](#étage-067) · [68ᵉ](#étage-068) · [69ᵉ](#étage-069) · [70ᵉ](#étage-070) · [71ᵉ](#étage-071) · [72ᵉ](#étage-072) · [73ᵉ](#étage-073) · [74ᵉ](#étage-074) · [75ᵉ](#étage-075) · [76ᵉ](#étage-076) · [77ᵉ](#étage-077) · [78ᵉ](#étage-078) · [79ᵉ](#étage-079) · [80ᵉ](#étage-080) · [81ᵉ](#étage-081) · [82ᵉ](#étage-082) · [83ᵉ](#étage-083) · [84ᵉ](#étage-084) · [85ᵉ](#étage-085) · [86ᵉ](#étage-086) · [87ᵉ](#étage-087) · [88ᵉ](#étage-088) · [89ᵉ](#étage-089) · [90ᵉ](#étage-090) · [91ᵉ](#étage-091) · [92ᵉ](#étage-092) · [93ᵉ](#étage-093) · [94ᵉ](#étage-094) · [95ᵉ](#étage-095) · [96ᵉ](#étage-096) · [97ᵉ](#étage-097) · [98ᵉ](#étage-098) · [99ᵉ](#étage-099) · [100ᵉ](#étage-100)
 
 ## Quelle confiance accorder au dessin ?
 
@@ -1243,6 +1243,24 @@ Le guide évoque des bois et des cours d’eau près d’un tissu serré de peti
 
 [Retour aux étages](#accès-par-étage)
 
+## Étage 040
+
+**[Fiche et passages de référence](../../etages/040.md)** · connaissance 60 %
+
+### F154 · Forteresse à degrés et avant-postes désertiques
+
+**Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
+[Guanandzeal Dunes](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1701-7f38-8b11-486c44ed91df)
+
+Le lecteur place dans un désert clair un palais à degrés au centre, décrit comme labyrinthe aux salles réfléchissantes. Des barricades et postes de reconnaissance jalonnent l’approche. La fiche évoque à la fois une silhouette à sept degrés et dix-sept niveaux du palais : lecture interne incertaine.
+
+**Usage proposé** — Étudier un repère monumental visible depuis une friche et des postes provisoires, sans l’importer dans Jaileum.<br>
+**Limite** — Campagne D&D de lecteur, monde alternatif. Hopeful Chant distingue ville-prison, ruines occidentales et tour, dont le 23ᵉ niveau interne est nommé ; le ziggurat et ses niveaux ne les remplacent pas. Ne pas convertir sept/dix-sept en cote ni déduire une orientation. Aucun plan ni image ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
+
+**Contrôle** — [Hopeful Chant](https://sao-movie.net/sp/theater/novelty.html) · [IF](https://www.4gamer.net/games/396/G039655/20201118078/).
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 041
 
 **[Fiche et passages de référence](../../etages/041.md)** · Aucun site vérifiable · connaissance du SAO initial 0 %
@@ -1868,6 +1886,24 @@ Une pente d’entrée très raide mène vers une caverne où le silence succède
 **Limite** — L’auteur décrit une descente à la corde. Le lieu ne doit pas être assimilé d’office à l’accès à la tour principale.
 
 **Contrôle** — [Index SAOP · 71](https://w.atwiki.jp/saop/pages/1361.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
+
+[Retour aux étages](#accès-par-étage)
+
+## Étage 072
+
+**[Fiche et passages de référence](../../etages/072.md)** · connaissance 50 %
+
+### F155 · Marais de mangrove, îlots mobiles et village sur pilotis
+
+**Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
+[Jade Fen](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16fd-7824-9ce8-13fa3fed5617)
+
+Le lecteur imagine un marais salé aux eaux vertes, racines de mangrove, îlots de tourbe instables et brume humide. Un village sur pilotis nommé Jaden est proposé. Une fiche séparée de la campagne nomme un donjon latéral ferroviaire au 72ᵉ, sans géométrie ni atmosphère publique. [Jade Fen Sunken Rail Hub](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-140b-762c-af16-72583055e94b).
+
+**Usage proposé** — Examiner le contraste entre sol ferme et franchissement en milieu humide, sans fixer salinité, village ni voie ferrée.<br>
+**Limite** — Campagne D&D de lecteur, monde alternatif. Material Edition cite Ozmalt et Agarla, une forêt et des terres humides, sans mangrove, salinité, pilotis ou village Jaden attestés. IF Citadeland est une autre version ; le titre ferroviaire et son attribution au boss dans le compendium ne constituent pas une preuve canonique. Aucun plan ni image ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
+
+**Contrôle** — [Material Edition Remix](https://store.kadokawa.co.jp/shop/g/g301908000277/) · [IF](https://sao-game.jp/news/detail.php?id=1772).
 
 [Retour aux étages](#accès-par-étage)
 
