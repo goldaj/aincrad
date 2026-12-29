@@ -58,23 +58,7 @@ def plafond(m, demi):
                     OR,
                     LAITON,
                 )
-    for s in (-1, 1):
-        for h, r, e, c in (
-            (6.92, 1.14, 0.18, ASSISE),
-            (7.27, 1.28, 0.362, IVOIRE),
-            (7.524, 1.35, 0.116, BRONZE),
-        ):
-            m.moulure(0, h, 12.1 * s, r, e, c, GRÈS if c != BRONZE else LAITON, 14)
-        if m.pres:
-            for j in range(12):
-                a = tau * j / 12
-                m.poutre(
-                    (1.195 * cos(a), 0.92, 12.1 * s + 1.195 * sin(a)),
-                    (1.088 * cos(a), 6.82, 12.1 * s + 1.088 * sin(a)),
-                    0.116,
-                    IVOIRE,
-                    GRÈS,
-                )
+
 
 
 def vitrail_ouest(m):

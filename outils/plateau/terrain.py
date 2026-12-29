@@ -247,20 +247,47 @@ def collines_ouest(u, v):
     # les sols porteurs du bassin et des grandes aiguilles restent identiques.
     croupes = np.zeros(np.broadcast_shapes(u.shape, v.shape), dtype="f4")
     for x, z, w, d, h, a in (
-        (-1261, 1426, 201, 111, 32.6, -.43), (-1345, 1594, 137, 161, 17.83, .4),
-        (-1049, 1522, 124, 156, 23.8, .36), (-984, 1681, 102, 80, 14.06, -.26),
+        (-1261, 1426, 201, 111, 29.6, -.43), (-1345, 1594, 137, 161, 17.83, .4),
+        (-1049, 1522, 124, 156, 17.3, .36), (-984, 1681, 102, 80, 14.06, -.26),
         (-1245, 1862, 179, 147, 30.71, .21), (-1007, 1954, 121, 92, 14.55, .81),
-        (-848, 1426, 186, 128, 19.25, .48), (-701, 1553, 111, 118, 11.48, -.6),
+        (-848, 1426, 186, 128, 18.54, .48), (-701, 1553, 111, 118, 11.48, -.6),
         (-633, 1343, 97, 166, 14.4, .608), (-457, 1378, 118, 103, 11.95, .19),
         (-509, 1711, 141, 72, 6.83, -.08), (-365, 1675, 101, 57, 5.94, .36),
         (-284, 1545, 76, 64, 4.77, .35), (-449, 1912, 131, 95, 6.42, -.14),
         (-274, 1916, 74, 81, 4.89, -.73),
+        # Les trois plans de la trouée de lumière. L'échine la plus proche
+        # coupe la lisière des collines, le pli nord reste à l'arrière.
+        (-1222, 1196, 265, 150, 43.1, -.56), (-1012, 1185, 147, 106, 20.86, .174),
+        (-1432, 1285, 163, 205, 41.16, -.71), (-1475, 1529, 128, 192, 34.18, -.56),
+        # Les sommets de l'arrière-plan s'étagent en profondeur. Laisser
+        # entièrement libre le vallon où les deux flèches traversent les prés.
+        (-1331, 1376, 148, 127, 14.24, -.813), (-1080, 1294, 176, 88, 14.82, -.52),
+        (-1146, 1337, 86, 108, 13.42, -.092), (-1011, 1282, 109, 71, 16.25, .038),
+        (-903, 1258, 151, 129, 23.79, -.054), (-812, 1275, 195, 169, 43.34, .29),
+        (-782, 1278, 114, 125, 16.894, .313), (-713, 1280, 97, 121, 13.43, .29),
+        (-1333, 1606, 139, 162, 12.62, .189), (-1129, 1496, 134, 83, 11.87, .291),
+        (-1196, 1658, 94, 95, 14.17, .624), (-1108, 1696, 73, 89, 11.78, .553),
+        (-1157, 1640, 142, 106, 10.281, -.523), (-1006, 1572, 115, 64, 8.44, .134),
+        (-1242, 1844, 175, 75, 12.98, .704), (-1301, 1820, 106, 143, 9.612, .472),
+        (-1215, 1586, 135, 80, 19.1, -.88), (-1152, 1771, 142, 65, 24.44, -.018),
+        (-1026, 1799, 82, 59, 9.56, .96), (-1030, 1594, 151, 59, 8.19, -.46),
+        (-961, 1427, 136, 88, 17.12, -.531), (-755, 1439, 112, 90, 14.56, .342),
+        (-718, 1600, 91, 52, 9.63, -.381), (-787, 1545, 119, 71, 10.384, .357),
     ):
         dx, dz = u - x, v - z
         p = dx*math.cos(a)+dz*math.sin(a)
         q = dz*math.cos(a)-dx*math.sin(a)+.045*d*np.sin(p*(3./w))
         bosse = np.maximum(0., 1.-(p/w)**2-(q/d)**2)
         croupes += h*bosse*bosse
+    # Un vallon sépare le pied de la Luciole de l'échine nord. La rive du
+    # bassin est modelée ensuite à partir du même contour que la nappe.
+    # Le retour du coteau reste sous le lit incliné du soubassement.
+    emprise = np.hypot(u+1302., v-1677.9)
+    croupes *= .689+.311*lisse((emprise-49.)/51.)
+    gorges = np.hypot((u+1001.)/88.,(v-1699.)/69.)
+    croupes *= .117+.883*lisse((gorges-.396)/.539)
+    # Les crêtes les plus au nord rejoignent le relief commun sans marche.
+    croupes *= lisse((v-1104.)/124.)
     # Conserver la berge du bassin et les cinq bouquets minéraux.
     from escales import AIGUILLES, BASSIN
     for x, z, r in [(*BASSIN[:2], 62.), *AIGUILLES]:

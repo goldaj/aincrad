@@ -14,39 +14,76 @@ from terrain import local
 # Centre X, Z, sol, deux demi-axes, descente, déport de la pointe,
 # variété de couverture, essences, nombre de ligneux, nom d'ambiance.
 HAUTEURS = {
-    "Corniche": (-3497.0, 2052.5, 70.33, 25.3, 23.4, 37.8, 14.0, 3, (1, 5, 12, 15), 7, "Corniche des aiguilles"),
-    "Miroirs": (-3671.0, 2069.0, 50.1, 63.0, 45.5, 31.0, 14.0, 4, (11, 12, 1, 18), 48, "Prés des miroirs"),
-    "Luciole": (-3985.0, 1922.0, 55.8, 30.6, 26.0, 38.0, -17.0, 5, (15, 19, 19, 13), 13, "Îlot des lucioles"),
-    "Fanal": (-4028.0, 1802.0, 67.1, 31.0, 31.0, 46.0, -24.0, 5, (8, 9, 10), 17, "La flèche du fanal"),
-    "Croissant": (-3572.0, 1931.0, 79.0, 27.0, 25.3, 36.0, 13.0, 4, (8, 9, 18, 19), 11, "Croissant du soir"),
+    "Corniche": (
+        -3532.7055,
+        2159.5284,
+        70.33,
+        25.3,
+        23.4,
+        37.8,
+        14.0,
+        3,
+        (1, 5, 12, 15),
+        7,
+        "Corniche des aiguilles",
+    ),
+    "Miroirs": (
+        -3698.0,
+        2107.0,
+        36.87,
+        67.0,
+        44.0,
+        23.89,
+        14.0,
+        6,
+        (8, 8, 10, 12, 18, 19),
+        92,
+        "Prés des miroirs",
+    ),
+    "Luciole": (
+        -3827.65,
+        1924.09,
+        35.76,
+        36.1,
+        21.76,
+        23.31,
+        -27.13,
+        7,
+        (15, 19, 19, 13),
+        0,
+        "Îlot des lucioles",
+    ),
+    "Fanal": (-3784.62, 1889.85, 44.1, 31.0, 16.0, 31.763, -24.4, 7, (8, 9, 10), 0, "La flèche du fanal"),
+    "Braise": (-3810.3, 2140.33, 31.44, 17.92, 12.747, 14.526, -4.23, 7, (5, 18, 19), 0, "Vasque de la braise"),
+    "Croissant": (-3533.0, 2050.0, 75.61, 61.0, 23.0, 38.0, 28.83, 4, (8, 9, 18, 19), 36, "Croissant du soir"),
     "Aloes": (-3362.0, 1433.0, 71.7, 53.0, 56.0, 48.0, -20.0, 5, (5, 7, 13, 16, 19), 52, "Bois des alisiers"),
     "Embrun": (-3400.0, 1783.0, 62.2, 40.0, 43.0, 40.0, 27.0, 5, (0, 1, 2, 14, 18), 39, "Îlot des embruns"),
 }
 # Positions locales des astres. La dernière valeur vaut un pour les croissants.
 ASTRES = {
-    "Sources": (0.0, 8.58, 83.8, 4.86, 0.753, 0),
-    "Croissant": (-8.4, 6.33, 10.71, 3.65, 1.08, 1),
-    "Miroirs": (-25.0, 6.82, 24.1, 2.77, -0.126, 0),
-    "Luciole": (9.8, 6.5, -9.6, 4.85, 0.187, 1),
-    "Fanal": (16.4, 4.86, 8.2, 3.47, 0.394, 0),
-    "Verger": (46.0, 7.53, 7.1, 3.75, 0.084, 1),
+    "Sources": (0.0, 8.675, 83.8, 3.106, 0.753, 0),
+    "Croissant": (-45.129, 6.39, -4.875, 2.878, 1.433, 1),
+    "Braise": (0.0, 3.38, 0.0, 1.822, 0.942, 0),
+    "Luciole": (0.392, 3.74, 0.204, 2.763, 1.281, 1),
+    "Fanal": (0.06, 3.49, 0.106, 1.67, 1.589, 0),
+    "Verger": (-24.0, 5.72, 45.0, 3.52, 1.295, 1),
 }
 
 # L'axe de la vue depuis la corniche reste dégagé entre les deux bouquets.
 # Pointes calcaires (X, Z, rayon du pied, hauteur).
 CORNES = (
-    (-23.09, -5.556, 0.158, 0.97),
-    (-22.832, -4.93, 0.094, 0.609),
-    (-23.69, -5.27, 0.101, 0.956),
-    (-23.53, -6.037, 0.126, 1.161),
-    (-22.576, -8.827, 0.111, 0.612),
-    (-22.111, -9.244, 0.113, 0.945),
-    (-21.604, -9.341, 0.124, 0.776),
-    (-21.768, -10.567, 0.149, 1.244),
-    (-21.24, -11.206, 0.119, 0.928),
-    (-19.733, -11.04, 0.201, 1.476),
-    (-15.879, -10.72, 0.252, 1.61),
-    (-14.53, -13.8, 0.21, 1.37),
+    (-22.309, -10.313, 0.109, 0.695),
+    (-20.946, -10.115, 0.145, 0.903),
+    (-20.923, -10.268, 0.061, 0.355),
+    (-20.793, -10.234, 0.042, 0.244),
+    (-19.523, -10.254, 0.088, 0.833),
+    (-19.717, -13.618, 0.081, 0.553),
+    (-19.673, -13.885, 0.121, 0.645),
+    (-19.574, -14.062, 0.056, 0.233),
+    (-18.619, -12.444, 0.089, 0.925),
+    (-18.542, -12.65, 0.061, 0.522),
+    (-18.634, -15.301, 0.107, 0.871),
+    (-18.204, -13.974, 0.104, 0.972),
     (-12.42, 3.29, 0.341, 2.47),
     (-12.9, 4.39, 0.212, 1.18),
     (6.76, -4.59, 0.383, 2.227),
@@ -61,11 +98,11 @@ def peupler(sites):
         fleurs = []
 
         def libre(u, v):
-            if nom == "Corniche" and u < 1.6 and -13.1 < v < 1.2:
+            if nom == "Corniche" and u < -5.8 and v < -4.7:
                 return False
-            if nom == "Croissant" and (u < 6.57 or v > 3.74):
+            if nom == "Croissant" and (u < -26.16 or v > 11.727):
                 return False
-            if nom == "Miroirs" and (v > 11.8 or (u < 5.4 and v > -31.0)):
+            if nom == "Miroirs" and (abs(u) < 8.7 or v > 13.8 or (u < -29.4 and v > -9.0)):
                 return False
             if nature in (4, 5) and min(abs(u), abs(v)) < 2.37:
                 return False
@@ -81,10 +118,10 @@ def peupler(sites):
             u, v = hasard.uniform(-w, w), hasard.uniform(-d, d)
             if not libre(u, v) or not 0.26 < hypot(u / w, v / d) < 0.871:
                 continue
-            if nature == 4 and hypot(u / w, v / d) < 0.696:
+            if nature in (4, 6) and hypot(u / w, v / d) < 0.696:
                 continue
             espece = ARBRES[hasard.choice(palette)]
-            r = hasard.uniform(1.079, 3.281)
+            r = hasard.uniform(1.14, 2.411) if nature == 6 else hasard.uniform(1.079, 3.281)
             e = min(hasard.uniform(0.82, 1.29) * r, (89.0 - y) / espece.hauteur)
             if any(hypot(u - a[1], v - a[2]) < 0.827 * (a[3] + r) for a in arbres):
                 continue
@@ -97,6 +134,46 @@ def peupler(sites):
                 ]
             )
 
+        # Deux presqu'îles boisées sur le pourtour du miroir. Leurs
+        # groupes étroits suivent les vraies échancrures de la berge.
+        if nom in ("Miroirs", "Croissant"):
+            bandes = (
+                [
+                    (-23.0, -9.0, 5.0, 4.0, 17),
+                    (-17.0, -30.0, 6.0, 2.0, 17),
+                    (27.0, -2.0, 8.0, 3.0, 27),
+                    (39.0, -11.0, 8.0, 4.0, 43),
+                    (43.0, -24.0, 3.0, 4.0, 23),
+                ]
+                if nom == "Miroirs"
+                else [(-24.0, 10.0, 4.0, 2.0, 19), (-14.0, 3.0, 4.0, 5.0, 22)]
+            )
+            for xc, zc, rx, rz, n in bandes:
+                for _ in range(n):
+                    u = hasard.gauss(xc, rx * 0.734)
+                    v = hasard.gauss(zc, rz * 0.831)
+                    r = hasard.uniform(0.765, 1.71)
+                    if hypot(u / w, v / d) > 0.931 or nom == "Croissant" and u < -27.0:
+                        continue
+                    if any(hypot(u - a[1], v - a[2]) < 0.619 * (a[3] + r) for a in arbres):
+                        continue
+                    espece = ARBRES[hasard.choice([18, 18, 18, 8, 8, 10, 19, 19])]
+                    e = r * hasard.uniform(0.986, 1.623)
+                    arbres.append(
+                        [
+                            espece.nom,
+                            *arrondir(
+                                u,
+                                v,
+                                r,
+                                e,
+                                hasard.uniform(-pi, pi),
+                                e * espece.hauteur,
+                                max(r * espece.tronc, 0.086),
+                            ),
+                        ]
+                    )
+
         def bouquet(u, v, espece, taille):
             for _ in range(hasard.randint(7, 15)):
                 a, c = u + hasard.gauss(0, 0.75), v + hasard.gauss(0, 0.61)
@@ -104,9 +181,9 @@ def peupler(sites):
                     continue
                 if any(hypot(q[1] - a, q[2] - c) < 0.239 for q in fleurs):
                     continue
-                if nature == 4 and hypot(a / w, c / d) < 0.729:
+                if nature in (4, 6, 7) and hypot(a / w, c / d) < 0.729:
                     continue
-                if nom == "Corniche" and a < -10 and abs(c + 6.5 - (a + 18) * 0.333) < 0.516:
+                if nom == "Corniche" and a < -10 and -13.6 < c < -7.7:
                     continue
                 e = taille * hasard.uniform(0.584, 1.193)
                 fleurs.append(
@@ -118,7 +195,7 @@ def peupler(sites):
 
         for _ in range(24):
             a = hasard.uniform(-pi, pi)
-            r = hasard.uniform(0.735 if nature == 4 else 0.246, 0.918)
+            r = hasard.uniform(0.735 if nature in (4, 6, 7) else 0.246, 0.918)
             espece = hasard.choice(
                 ("Iris", "Anemone", "Trefle")
                 if nature == 4

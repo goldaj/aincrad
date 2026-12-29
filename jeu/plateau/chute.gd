@@ -6,6 +6,7 @@ var gerbes: Array[MultiMeshInstance3D] = []
 var ambiance: Node3D
 var largeur := 0.
 var avance := 0.
+var derive := 0.
 var duree := 0.
 var vitesse := 0.
 var hauteur := 0.
@@ -27,6 +28,8 @@ func _matiere(effet: int) -> ShaderMaterial:
 		mat.set_shader_parameter("effet",effet)
 	# Le courant du bassin cède le premier plan aux gouttes et à l'embrun.
 	mat.render_priority=1 if effet==0 else 3 if effet==3 else 2
+	if site==0: mat.render_priority+=3
+	if effet==8: mat.render_priority=6
 	matieres.append(mat)
 	return mat
 
@@ -53,7 +56,9 @@ func _nappe(m: ShaderMaterial, couche: int) -> void:
 		for i in range(n+1):
 			var u:=float(i)/n
 			var x:=(u-.5)*largeur*(1.-.136*t+.143*t*t)
-			if arc: x*=1.+1.173*smoothstep(.012,.148,t)+.353*t
+			if arc:
+				# Élargissement progressif de l'éventail et dérive due au vent.
+				x=x*(1.+.037*t)+derive*t*t
 			if couche==1: x=x*.863-.107*largeur
 			if couche==2: x=x*.779+.144*largeur
 			var profondeur:float=[0.,.179,-.147][couche]+t*[0.,.713,-.827][couche]
@@ -75,9 +80,9 @@ func _plan(p: Vector3, dimensions: Vector2, effet: int) -> void:
 	var surface:=QuadMesh.new()
 	surface.size=dimensions
 	obj.mesh=surface
-	if effet!=3: obj.rotation.x=-PI*.5
+	if effet!=3 and effet!=8: obj.rotation.x=-PI*.5
 	obj.position=p
-	_monter(obj,_matiere(effet),48. if effet==3 else 2.)
+	_monter(obj,_matiere(effet),98. if effet==8 else (48. if effet==3 else 2.))
 
 func _embruns(p: Vector3, effet: int) -> void:
 	var mousse:=effet==1
@@ -105,7 +110,8 @@ func _canal(centre: Vector3) -> void:
 	# D'abord radiale, elle rejoint la conduite rectiligne sous les lanternes.
 	var profil:=[[6.998,.419,.0],[7.328,.425,.17],[7.493,.396,.24],[7.615,.324,.37],
 		[7.715,.221,.61],[7.794,.199,1.],[7.977,.21,.537],[8.216,.189,.15],
-		[8.732,.189,.028],[10.507,.189,.0],[57.197,.189,.0]]
+		[8.732,.189,.028],[10.507,.189,.0],[39.24,.189,.0],[43.,.189,.0],[48.,.189,.0],
+		[52.,.189,.0],[56.98,.181,.0],[57.15,.18,.0]]
 	var grille:=SurfaceTool.new()
 	grille.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const N:=32
@@ -113,7 +119,7 @@ func _canal(centre: Vector3) -> void:
 		var a:Array=profil[j]
 		for i in N+1:
 			var u:=float(i)/N
-			var x:=(u-.5)*4.79
+			var x:=(u-.5)*lerpf(4.79,largeur,smoothstep(39.24,56.98,float(a[0])))
 			var z:=sqrt(a[0]*a[0]-x*x) if j<8 else float(a[0])
 			grille.set_uv(Vector2(u,(z-6.375)/50.83))
 			grille.set_uv2(Vector2(a[2],.0))
@@ -146,6 +152,7 @@ func construire(d: Dictionary, ciel: Node3D, id: String) -> void:
 	ambiance=ciel
 	arc=d.arc
 	largeur=d.largeur
+	derive=float(d.get("derive",0.))
 	vitesse=d.vitesse
 	hauteur=d.y-d.bas
 	duree=sqrt(2.*hauteur/9.81)
@@ -155,13 +162,14 @@ func construire(d: Dictionary, ciel: Node3D, id: String) -> void:
 	rotation.y=-d.a
 	var m:=_matiere(-1)
 	for couche in 3: _nappe(m,couche)
-	var pied:=Vector3(.0,-hauteur+.082,avance)
-	_plan(pied,Vector2(39.,27.) if arc else Vector2(largeur+14.,14.1),0)
+	var pied:=Vector3(derive,-hauteur+.082,avance)
+	_plan(pied,Vector2(79.,62.) if arc else Vector2(largeur+14.,14.1),0)
 	_embruns(pied,1)
 	_embruns(pied,2)
 	if arc:
-		_plan(pied+Vector3.UP*.012,Vector2(64.,39.),7)
-		_plan(pied,Vector2(68.,42.),3)
+		_plan(pied+Vector3.UP*.012,Vector2(156.,51.),7)
+		_plan(pied,Vector2(84.7,45.92),3)
+		_plan(pied,Vector2(148.,47.),8)
 		# Le canal part de la vasque sur la terrasse et rejoint le déversoir.
 		_vasque()
 

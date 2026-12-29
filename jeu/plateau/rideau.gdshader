@@ -62,17 +62,21 @@ void fragment() {
 		// Les filets d'eau restent différenciés au contre-jour. Les bords
 		// se divisent en gouttes vers le bas de la nappe.
 		float clair=smoothstep(.04,.91,.65*strie+.46*ruban+.29*filament-.18);
-		float peigne=.5+.5*cos(u*86.+2.67*ruban+.369*sin(4.1*temps+42.*u));
-		float or_fin=pow(peigne,5.)*clair*(1.-vapeur);
-		vec3 feu=mix(vec3(.377,.171,.089),vec3(1.392,.937,.378),.42*clair+.527*peigne);
-		feu+=vec3(.959,.746,.271)*or_fin;
-		azur=mix(azur,feu,soir*.854*(1.-.6*vapeur));
-		transparence*=.478+.354*peigne+.312*vapeur;
-		transparence+=.103*vapeur*bord;
+		float peigne=.5+.5*cos(u*71.84+1.768*ruban+.234*sin(4.1*temps+42.*u));
+		float or_fin=pow(peigne,3.4)*clair*(1.-vapeur);
+		vec3 feu=mix(vec3(.264,.17,.095),vec3(.839,.568,.277),.496*clair+.399*peigne);
+		feu+=vec3(.897,.685,.34)*or_fin;
+		feu+=vec3(1.293,.846,.131)*(1.-smoothstep(.0,.44,t));
+		float lumiere=smoothstep(.72,.993,t);
+		feu=mix(feu,vec3(.336,.289,.246),lumiere*.62);
+		azur=mix(azur,feu,soir*.941*(1.-.337*vapeur));
+		transparence*=.224+.16*peigne-.137*vapeur;
+		transparence=mix(transparence,bord*(.148+.09*peigne-.152*vapeur),.521*soir);
+		transparence+=.018*vapeur*bord;
 	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float lointain=smoothstep(.628,.99,air.a);
 	ALBEDO=mix(azur,air.rgb,air.a);
-	ALPHA=clamp(transparence*(.39+.61*filet)*(1.-lointain),.0,.918);
+	ALPHA=clamp(transparence*(site==0?.637+.363*filet:.39+.61*filet)*(1.-lointain),.0,.918);
 }

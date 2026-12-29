@@ -229,26 +229,10 @@ def pile_du_hall(m, s):
 
 
 def couronnement(m):
-    """Un même dessin relie les arcs des deux flèches, les consoles et le disque supérieur."""
+    """Traverses des bannières et reprises des trois consoles latérales."""
     if not m.lisible:
         return
-    # Un lit épais relie vraiment le fronton aux deux consoles.
-    m.bloc((0, 23.713, 134.417), (54.484, 0.591, 2.492), LAME, FER)
-    anneau(m, (0, 28.46, 135.565), 4.193, 0.359, 0.358, FONTE, FER, 24)
-    anneau(m, (0, 28.46, 135.898), 3.201, 0.134, 0.227, FONTE, FER, 24)
-    m.disque(0, 28.46, 136.021, 0.778, LAME, FER, 10, 0.309)
-    if m.pres:
-        cabochon(m, (0, 28.46, 136.162), 0.381, BRONZE)
-        for i in range(16):
-            a = tau * (i + 0.5) / 16
-            cabochon(m, (4.009 * cos(a), 28.46 + 4.009 * sin(a), 135.741), 0.111, POLI, FER)
     for s in (-1, 1):
-        m.poutre((s * 6.811, 24.091, 134.929), (s * 6.811, 32.243, 134.929), 0.41, FONTE, FER)
-        m.poutre((s * 4.241, 26.917, 134.862), (s * 11.881, 29.425, 134.862), 0.191, LAME, FER)
-        for i in range(5):
-            x = s * (8.764 + i * 2.91)
-            h = 7.21 - i * 1.325
-            m.bloc((x, 24.187 + h * 0.5, 134.857), (0.277, h, 0.25), LAME, FER)
         # La bride traverse le vide entre la traverse de chaque bannière et l'avant-corps.
         m.bloc((s * 28.0, 22.87, 132.021), (4.807, 0.449, 1.522), FONTE, FER)
         m.bloc((s * 28.0, 22.873, 132.745), (0.469, 0.367, 0.788), LAME, FER)
@@ -290,8 +274,15 @@ def console_basse(m, largeur, sortie, haut=4.131):
 
 def naissance_du_tambour(m):
     """Le tambour est porté à la rencontre des deux blocs du grand hall."""
-    m.fut((0, 2.612, 84), (0, 3.862, 84), 36.381, 43.7, FONTE, FER, 32)
-    m.couronne(0, 17.705, 84, 43.7, 27.71, LAME, FER, 32)
+    # Dégager l'axe du passage sous la coupole. Les contreforts de la
+    # couronne centrale prennent sur les côtés, au-delà de |x| = 36 m.
+    for s in (-1, 1):
+        for i in range(-4, 5):
+            a = i * 0.111
+            with m.repere(s * 39.12 * cos(a), 0, 84 + 39.12 * sin(a), a * s):
+                m.bloc((0, 14.957, 0), (8.97, 22.409, 4.76), LAME, FER)
+                m.bloc((0, 4.104, 0), (9.283, 0.892, 4.812), FONTE, FER)
+    m.couronne(0, 27.679, 84, 43.7, 7.763, LAME, FER, 32)
     for s in (-1, 1):
         for i in range(3):
             x = 36.5 * s
@@ -464,12 +455,17 @@ def retours_du_hall(m):
                 travee(m, (2, 1, 0, 1, 1, 0, 2)[abs(j)], 14.45 - 2.453)
 
 
-def parement_du_hall(m):
-    """Sur la face sud, le pied du décor au droit des battants reste en deçà de Z = 137,44 m."""
+def porte_du_fond(m):
+    """Ferrures au nu de la double porte dans son ancien repère."""
     for s in (-1, 1):
         battant(m, s)
         montant(m, s)
-        pile_du_hall(m, s)
     voussure(m)
+
+
+def parement_du_hall(m):
+    """Les deux piles et le pavoisement restent au nu de l'ancienne façade sud."""
+    for s in (-1, 1):
+        pile_du_hall(m, s)
     couronnement(m)
     retours_du_hall(m)

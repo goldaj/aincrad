@@ -4,10 +4,14 @@ from math import cos, sin, tau, pi
 
 from maillage import ARDOISE, BOIS, BLOC, CHAUX, GRÈS, FER, LAITON, FEU, ÉMAIL, TUILE
 from bati_formes import CALCAIRE, IVOIRE, ASSISE, FER_NOIR, OR, BRONZE, CHENE, NOYER, ACAJOU
+from bati_beffroi import horloge
+from bati_soutien import soutien
+from bati_couronne import arcades
 from bati_verrieres import oratoire, serre
 from bati_nef import travee
 from bati_pavoisement import pavoiser
-from bati_ferrures import parement_du_hall, console_basse, naissance_du_tambour
+from bati_ferrures import parement_du_hall, console_basse, naissance_du_tambour, porte_du_fond
+from bati_palais import cour_du_palais
 from bati_pavillon import pavillon
 from bati_transept import chevet, croisillon, pile, retours, tambour_clocher
 
@@ -19,95 +23,7 @@ TURQUOISE = "3596a8"
 VITRAIL = "638fb2"
 
 
-def arcades(m):
-    """Les extrémités ouvertes sur les rues reçoivent leurs propres retombées.
 
-    Le bord d'une travée suit le rayon et rencontre la suivante de la rive
-    intérieure à la rive extérieure. Chaque niveau conserve les deux files d'arcs.
-    """
-    from math import tan
-
-    from bati_galerie import plafond, soleil
-
-    limite = int(m.code[-1])
-
-    def demi(z):
-        return (217 - z) * tan(pi / 100)
-
-    plafond(m, demi)
-
-    for k in (-1, 1):
-        z = 13.744 * k
-        w = demi(z)
-        r = demi(0)
-        m.face(
-            [(-w, 14.315, z), (w, 14.315, z), (r, 18.384, 0), (-r, 18.384, 0)],
-            "ffdbb9",
-            TUILE,
-            [(0, 5), (w * 0.704, 5), (r * 0.704, 0), (0, 0)],
-        )
-        # Sous-face, frise et double bandeau.
-        m.face([(-w, 12.042, z), (w, 12.042, z), (r, 12.042, 0), (-r, 12.042, 0)], CALCAIRE, BLOC)
-        m.bloc((0, 13.153, k * 13.146), (w * 2 + 0.079, 2.38, 1.219), CALCAIRE, BLOC)
-        m.bloc((0, 13.814, k * 13.797), (w * 2 + 0.09, 0.392, 0.492), IVOIRE, GRÈS)
-        m.bloc((0, 12.439, k * 13.778), (w * 2 + 0.046, 0.261, 0.232), BRONZE, LAITON)
-        if m.lisible:
-            m.bloc((0, 14.32, z), (w * 2 + 0.036, 0.237, 0.374), NOYER, BOIS)
-            for i in range(-4, 5):
-                m.bloc((i * w * 0.209, 13.282, z), (0.47, 0.467, 0.176), "bb6a39", GRÈS)
-        m.colonne(0, k * 12.1, -0.38, 12.0, 1.198)
-        for s in (-1, 1):
-            fin = limite & (1 if s < 0 else 2)
-            if fin:
-                m.colonne(s * 5.246, k * 12.1, -0.38, 12.0, 1.016)
-            # Une demi-arche rejoint la clé de sa voisine. À l'extrémité,
-            # l'arche complète retombe sur une dernière colonne, sous le pignon.
-            n = m.echelle(12, 7, 4) * (2 if fin else 1)
-            for j in range(n):
-                a = (pi if fin else pi * 0.5) * j / n
-                b = (pi if fin else pi * 0.5) * (j + 1) / n
-                c = CALCAIRE if j % 2 else "ead9b9"
-
-                def courbe(t, v):
-                    v += k * 12.1
-                    rayon = 2.622 if fin else demi(v) + 0.012
-                    return (
-                        s * (rayon - (rayon - 1.071) * cos(t)),
-                        7.931 + (2.276 if fin else 4.141) * sin(t),
-                        v,
-                    )
-
-                for u in (-1.145, 1.145):
-                    p, q = courbe(a, u), courbe(b, u)
-                    m.face([p, q, (q[0], 12.31, q[2]), (p[0], 12.31, p[2])], c, GRÈS)
-                m.face([courbe(a, 1.145), courbe(b, 1.145), courbe(b, -1.145), courbe(a, -1.145)], ASSISE, GRÈS)
-            if fin:
-                m.bloc((s * 5.247, 10.031, k * 12.1), (2.261, 4.871, 2.346), CALCAIRE, GRÈS)
-                m.face(
-                    [(w * s, 14.315, z), (r * s, 18.384, 0), (r * s, 12.014, 0), (w * s, 12.014, z)],
-                    CALCAIRE,
-                    CHAUX,
-                )
-                m.poutre((w * s, 14.315, z), (r * s, 18.384, 0), 0.384, CHENE)
-        with m.repere(0, 0, k * 12.1, 0 if k == 1 else pi):
-            m.lanterne(0, 3.93, 1.198, 1.93)
-            if m.lisible:
-                m.disque(0, 10.746, 1.273, 0.816, BRONZE, LAITON, 14, 0.218)
-                m.disque(0, 10.746, 1.414, 0.587, "337c7d", ÉMAIL, 14, 0.142)
-    for s in (-1, 1):
-        if not limite & (1 if s < 0 else 2):
-            continue
-        with m.repere(s * 5.246, 0, 0, -s * pi / 2):
-            m.arc(0, 6.077, 0, 10.981, 0.985, 1.863, CALCAIRE, GRÈS, 0.526, m.echelle(28, 16, 10))
-            if m.lisible:
-                m.disque(0, 14.481, 1.626, 1.783, BRONZE, LAITON, 20, 0.36)
-                m.disque(0, 14.481, 1.83, 1.36, "b44932", ÉMAIL, 24, 0.26)
-                soleil(m, 0, 14.481, 2.013, 1.254)
-                for k in (-1, 1):
-                    m.banniere(k * 9.462, 13.864, 1.883, 1.794, 6.334, "387980")
-    if m.code.startswith("Voute"):
-        m.couronne(0, 17.832, 0, 5.984, 4.14, CALCAIRE, BLOC, 10)
-        m.fleche(0, 19.94, 0, 6.418, 7.757, "rouge", 10)
 
 
 def aiguille(m, x, y, z, r, h):
@@ -179,7 +95,8 @@ def croisement(x, z, r, a, largeur):
 
 def tambour(m, x, z, r, h, nb):
     """Lancettes jumelles, contreforts et consoles suivant la courbure du tambour."""
-    m.couronne(x, 4.212, z, r * 1.013, 1.053, ACIER, FER, 28)
+    if x:
+        m.couronne(x, 4.212, z, r * 1.013, 1.053, ACIER, FER, 28)
     m.couronne(x, h - 0.63, z, r * 1.045, 1.644, BLEUTE, FER, 32)
     m.couronne(x, h - 2.119, z, r * 1.013, 0.65, BRONZE, LAITON, 28)
     if m.lisible and z > 30 and x:
@@ -304,7 +221,7 @@ def palais(m):
         with m.repere(118 * s, 0, -15, pi / 2):
             m.bloc((0, 12.0, 0), (207.0, 28.224, 67.0), ACIER, FER)
             m.toit(207.0, 67.0, 26.0, 10.0, (FER, "303c4d", ACIER), 20.0, False)
-        for x, z, r, h in ((106, -76, 45, 28), (124, 62, 47, 25), (88, 93, 22, 18)):
+        for x, z, r, h in ((106, -76, 45, 11), (124, 62, 47, 9.5), (88, 93, 22, 8.5)):
             m.couronne(s * x, 12.4, z, r * 0.981, 30.2, FER_NOIR, FER, 24)
             if z < 0:
                 m.moulure(s * x, 1.05, z, r + 0.089, 2.573, ACIER, FER, 24)
@@ -313,32 +230,14 @@ def palais(m):
         # Bâti plaqué au bord interne des douves et relié aux ailes du plan.
         m.couronne(145 * s, 17.0, 90, 17.041, 37.398, FER_NOIR, FER, m.echelle(32, 24, 16))
         tambour(m, 145 * s, 90, 17.245, 33.4, 8)
-        aiguille(m, 145 * s, 31.0, 90.0, 15.791, 60.9)
-        aiguille(m, 141 * s, 22.0, -97.0, 11.127, 37.0)
-    # Dôme arrière, lanterne, avant-corps et hall tournés vers le sud.
-    m.couronne(0, 25.224, 0, 93.98, 17.358, FER_NOIR, FER, 48)
-    m.dome(0, 33.0, 0, 94.0, 44.2, "344559", FER, m.echelle(64, 48, 32))
-    m.couronne(0, 77.7, 0, 8.48, 4.98, ACIER, FER, 16)
-    m.dome(0, 80.0, 0, 9.0, 5.77, BLEUTE, FER, 16, False)
+        aiguille(m, 145 * s, 31.0, 90.0, 15.791, 18.17)
+        aiguille(m, 141 * s, 22.0, -97.0, 11.127, 23.0)
+    # La calotte arrière reste sous la ligne de la coupole centrale.
+    m.couronne(0, 25.224, -12, 72.99, 17.358, FER_NOIR, FER, 48)
+    m.dome(0, 33.0, -12, 73.0, 14.27, "344559", FER, m.echelle(48, 36, 24), False)
     naissance_du_tambour(m)
     tambour(m, 0, 84, 43.72, 30.23, 20)
-    m.dome(0, 31.39, 84.0, 44.0, 20.447, FER_NOIR, FER, 32)
-    m.bloc((0, 11.0, 106.0), (73.0, 26.0, 51.0), "344257", FER)
-    m.bloc((0, 24.247, 130.9), (76.0, 2.057, 4.84), ACIER, FER)
-    with m.repere(z=125.41):
-        m.toit(77.39, 17.316, 25.257, 7.23, (FER, "384b65", ACIER), 5.41, False)
-    # Fronton du hall sur les deux contreforts qui encadrent la porte.
-    for s in (-1, 1):
-        triangle = [(0, 23.91, 134.79), (s * 26.73, 23.91, 134.79), (0, 36.16, 134.79)]
-        m.face(triangle if s == 1 else triangle[::-1], NOIR, FER)
-        m.poutre((s * 27.53, 23.91, 134.94), (0, 36.61, 134.94), 1.517, BLEUTE, FER)
-        m.poutre((s * 25.71, 23.38, 135.17), (0, 35.42, 135.17), 0.434, BRONZE, LAITON)
-        aiguille(m, s * 30.52, 24.859, 130.23, 4.518, 24.344)
-    m.disque(0, 28.46, 135.285, 4.186, BLEUTE, FER, 18, 0.531)
-    m.disque(0, 28.46, 135.641, 3.372, "277b93", FEU, 18, 0.359)
-    for i in range(8):
-        a = tau * i / 8
-        m.poutre((0, 28.46, 135.87), (3.452 * cos(a), 28.46 + 3.452 * sin(a), 135.87), 0.339, NOIR, FER)
+    cour_du_palais(m)
     for s in (-1, 1):
         for k in range(5):
             x = s * (39.826 + k * 19.761)
@@ -377,129 +276,27 @@ def palais(m):
                 console_basse(m, 1.203, 1.182)
             m.bloc((x, 10.655, 131.83), (1.2, 13.364, 1.69), NOIR, FER)
             m.bloc((x, 12.0, 132.8), (0.2, 5.7, 0.28), TURQUOISE, FEU)
-    m.bloc((0, 10.497, 133.028), (27.849, 22.588, 5.144), NOIR, FER)
-    m.bloc((0, 11.488, 135.74), (21.639, 23.55, 0.719), ACIER, FER)
-    m.arc(0, 12.26, 135.53, 10.317, 1.519, 1.753, BLEUTE, FER, 1.0, 27)
-    for s in (-1, 1):
-        m.bloc((s * 5.2, 6.226, 136.209), (10.242, 13.684, 0.894), NOIR, FER)
-        m.bloc((s * 10.678, 6.181, 136.103), (1.913, 14.029, 1.619), BLEUTE, FER)
-        m.bloc((s * 10.678, 6.437, 137.041), (0.277, 9.725, 0.451), "5ed0e9", FEU)
-        m.disque(s * 1.402, 3.991, 137.072, 0.517, OR, LAITON, 14, 0.316)
-        m.disque(s * 1.402, 3.991, 137.258, 0.251, "3bb1bc", FEU, 14, 0.169)
-    m.disque(0, 16.921, 136.617, 3.95, NOIR, FER, 28, 0.419)
-    for i in range(12):
-        a = tau * i / 12
-        m.poutre((0, 16.921, 136.936), (sin(a) * 3.613, 16.921 + cos(a) * 3.613, 136.936), 0.245, BLEUTE, FER)
-    m.disque(0, 16.921, 137.19, 1.197, TURQUOISE, FEU, 24, 0.274)
     parement_du_hall(m)
+    # Les battants d'origine ferment à présent le fond de la galerie.
+    with m.repere(z=-42.5):
+        m.bloc((0, 10.497, 133.028), (27.849, 22.588, 5.144), NOIR, FER)
+        m.bloc((0, 11.488, 135.74), (21.639, 23.55, 0.719), ACIER, FER)
+        m.arc(0, 12.26, 135.53, 10.317, 1.519, 1.753, BLEUTE, FER, 1.0, 27)
+        for s in (-1, 1):
+            m.bloc((s * 5.2, 6.226, 136.209), (10.242, 13.684, 0.894), NOIR, FER)
+            m.bloc((s * 10.678, 6.181, 136.103), (1.913, 14.029, 1.619), BLEUTE, FER)
+            m.bloc((s * 10.678, 6.437, 137.041), (0.277, 9.725, 0.451), "5ed0e9", FEU)
+            m.disque(s * 1.402, 3.991, 137.072, 0.517, OR, LAITON, 14, 0.316)
+            m.disque(s * 1.402, 3.991, 137.258, 0.251, "3bb1bc", FEU, 14, 0.169)
+        m.disque(0, 16.921, 136.617, 3.95, NOIR, FER, 28, 0.419)
+        for i in range(12):
+            a = tau * i / 12
+            m.poutre((0, 16.921, 136.936), (sin(a) * 3.613, 16.921 + cos(a) * 3.613, 136.936), 0.245, BLEUTE, FER)
+        m.disque(0, 16.921, 137.19, 1.197, TURQUOISE, FEU, 24, 0.274)
+        porte_du_fond(m)
 
 
-def horloge(m):
-    """Cadran à quatre faces et seuil bleu au pied du beffroi, sans destination de jeu."""
-    m.bloc((0, 4.4, 0), (21.3, 11.23, 21.3), CALCAIRE, BLOC)
-    m.bloc((0, 26.0, 0), (17.96, 32.62, 17.96), IVOIRE, CHAUX)
-    m.bloc((0, 46.6, 0), (22.869, 11.41, 22.869), NOYER, BOIS)
-    m.couronne(0, 54.49, 0, 11.612, 5.024, CALCAIRE, GRÈS, 12)
-    m.fleche(0, 56.544, 0, 13.383, 18.251, "rouge", 12)
-    m.fut((0, 74.1, 0), (0, 81.16, 0), 0.384, 0.078, OR, LAITON, 10)
-    m.boule((0, 80.34, 0), (0.893,) * 3, OR, LAITON, 12, 8)
-    m.couronne(0, 53.42, 0, 12.639, 0.843, ACAJOU, BOIS, 12)
-    m.couronne(0, 56.67, 0, 13.512, 0.781, NOYER, BOIS, 12)
-    for i in range(12):
-        a = tau * (i + 0.5) / 12
-        with m.repere(a=a):
-            m.bloc((0, 55.072, 11.298), (3.126, 2.447, 0.391), ACAJOU, BOIS)
-            for s in (-1, 1):
-                m.bloc((s * 0.773, 55.147, 11.521), (0.979, 2.069, 0.287), FER_NOIR, FER)
-                m.bloc((s * 2.613, 54.978, 11.46), (0.392, 2.786, 0.412), CALCAIRE, GRÈS)
-    for y, largeur, h in (
-        (10.0, 23.45, 1.24),
-        (12.436, 19.22, 0.714),
-        (26.79, 19.17, 0.774),
-        (39.69, 23.018, 1.081),
-        (41.0, 24.12, 0.812),
-        (52.17, 24.34, 1.516),
-    ):
-        m.bloc((0, y, 0), (largeur, h, largeur), CALCAIRE, GRÈS)
-    for k in range(4):
-        with m.repere(a=k * pi / 2):
-            for s in (-1, 1):
-                m.bloc((s * 7.777, 0.712, 10.765), (7.231, 2.146, 1.327), CALCAIRE, GRÈS)
-                m.bloc((s * 7.777, 1.862, 10.788), (7.319, 0.239, 1.445), IVOIRE, GRÈS)
-                m.bloc((s * 10.51, 46.657, 11.464), (1.074, 10.472, 0.692), CHENE, BOIS)
-                m.bloc((s * 7.814, 46.464, 11.446), (3.774, 8.514, 0.428), "662e28", BOIS)
-                for i in (-1, 0, 1):
-                    m.bloc((s * 7.814 + i * 0.865, 46.464, 11.764), (0.502, 7.654, 0.43), NOYER, BOIS)
-                m.bloc((s * 5.178, 25.687, 9.041), (0.721, 25.417, 0.726), CALCAIRE, GRÈS)
-                m.bloc((s * 2.373, 25.562, 9.206), (0.563, 25.718, 0.575), ASSISE, GRÈS)
-                m.bloc((s * 5.261, 38.267, 9.414), (3.66, 1.034, 1.445), ACAJOU, BOIS)
-                m.banniere(s * 5.291, 37.892, 9.927, 3.546, 9.781, "a92f2a")
-                m.banniere(s * 5.291, 25.174, 9.927, 3.546, 10.352, "155573")
-                m.poutre((s * 8.224, 35.244, 8.982), (s * 8.224, 40.242, 11.659), 0.692, CHENE, BOIS)
-                m.bloc((s * 9.944, 5.691, 10.875), (0.847, 8.118, 0.84), IVOIRE, GRÈS)
-                if m.lisible:
-                    m.disque(s * 7.824, 46.464, 11.938, 1.363, BRONZE, LAITON, 18, 0.339)
-                    m.disque(s * 7.824, 46.464, 12.173, 0.931, "296771", ÉMAIL, 16, 0.21)
-                    m.banniere(s * 6.068, 9.567, 11.112, 1.623, 5.037, "286370")
-                    for j in range(5):
-                        m.bloc((s * 7.815, 42.748 + j * 1.871, 11.793), (3.429, 0.178, 0.349), CHENE, BOIS)
-            m.disque(0, 46.464, 11.542, 5.473, OR, LAITON, m.echelle(56, 24, 16), 0.52)
-            m.disque(0, 46.464, 11.838, 4.91, "f9edce", GRÈS, 40, 0.143)
-            m.poutre((0, 46.464, 11.984), (0, 50.285, 11.984), 0.231, FER_NOIR, FER)
-            m.poutre((0, 46.464, 12.0), (3.21, 47.233, 12.0), 0.281, FER_NOIR, FER)
-            m.disque(0, 46.464, 12.193, 0.423, BRONZE, LAITON, 12, 0.147)
-            # Finis les quatre champs par une baie lumineuse en plein cintre.
-            m.bloc((0, 2.922, 10.759), (7.996, 7.35, 0.476), FER_NOIR, FER)
-            m.disque(0, 5.79, 10.84, 3.791, "2274ad", FEU, 24, 0.493)
-            m.bloc((0, 3.019, 11.074), (7.571, 5.852, 0.101), "268ec0", FEU)
-            if not m.lisible:
-                continue
-            for i in range(60):
-                if i % 5 == 0:
-                    continue
-                a = tau * i / 60
-                m.poutre(
-                    (sin(a) * 4.342, 46.464 + cos(a) * 4.342, 11.973),
-                    (sin(a) * 4.655, 46.464 + cos(a) * 4.655, 11.973),
-                    0.093,
-                    BRONZE,
-                    LAITON,
-                )
-            for i in range(12):
-                a = tau * i / 12
-                m.poutre(
-                    (sin(a) * 3.947, 46.464 + cos(a) * 3.947, 11.997),
-                    (sin(a) * 4.643, 46.464 + cos(a) * 4.643, 11.997),
-                    0.219,
-                    FER_NOIR,
-                    FER,
-                )
-            for s in (-1, 1):
-                m.colonne(s * 4.248, 11.489, -0.539, 5.68, 0.632, IVOIRE)
-                m.bloc((s * 3.661, 2.899, 11.368), (0.182, 6.428, 0.157), "78dbdc", FEU)
-                m.bloc((s * 7.881, 25.105, 9.043), (0.839, 27.34, 0.919), ASSISE, GRÈS)
-                m.bloc((s * 7.965, 23.877, 9.613), (0.336, 21.514, 0.173), OR, LAITON)
-                m.lanterne(s * 7.766, 3.709, 11.89, 1.817)
-                m.bloc((s * 7.748, 9.24, 10.579), (3.429, 0.374, 1.814), IVOIRE, GRÈS)
-                m.colonne(s * 7.794, 11.072, -0.783, 9.022, 0.903, ASSISE)
-            m.arc(0, 5.621, 11.473, 3.691, 0.892, 0.984, IVOIRE, GRÈS)
-            m.arc(0, 5.621, 11.983, 3.681, 0.317, 0.131, OR, LAITON)
-            for j, y in enumerate((16.04, 22.047, 29.894, 35.226)):
-                m.baie(0, y, 9.041, 2.941, 3.206, barres=True, arc=False)
-                m.arc(0, y + 1.663, 9.271, 1.511, 0.323, 0.551, CALCAIRE, GRÈS, 0.795, 11)
-                m.bloc((0, y - 1.727, 9.131), (3.672, 0.327, 0.676), CALCAIRE, GRÈS)
-                m.bloc((0, y, 9.27), (0.23, 3.286, 0.26), ACAJOU, BOIS)
-                m.bloc((0, y + 0.474, 9.27), (3.0, 0.229, 0.26), ACAJOU, BOIS)
-            if m.pres:
-                for j in range(3):
-                    m.arc(0, 5.453, 11.285, 2.101 + 0.57 * j, 0.113, 0.139, "8be6ef", FEU, 1.162)
-                    for s in (-1, 1):
-                        m.bloc((s * (2.101 + 0.57 * j), 2.939, 11.285), (0.113, 5.014, 0.139), "8be6ef", FEU)
-    # La mousse lumineuse est un seuil visuel, sans chape en travers des rayons.
-    for i in range(24):
-        a = tau * i / 24
-        with m.repere(sin(a) * 12.744, 0.035, cos(a) * 12.744, -a):
-            m.bloc((0, 0, 0), (3.376, 0.057, 0.118), "27c4e3", FEU)
+
 
 
 def abat_son(m, x, y, z, r, h, bleu=True):
@@ -628,6 +425,7 @@ def basilique(m):
 
 def monument(m):
     fonction = {
+        "Soutien": soutien,
         "Arcade": arcades,
         "Voute": arcades,
         "Palais": palais,

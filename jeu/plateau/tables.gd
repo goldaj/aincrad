@@ -4,6 +4,7 @@ extends "res://plateau/pelouses.gd"
 const Chute = preload("res://plateau/chute.gd")
 const NIVEAUX = ["Pres","Moyen","Loin"]
 var plates: Array[Dictionary] = []
+var appui_min := INF
 var astres: Array[ShaderMaterial] = []
 var cours: Dictionary = {}
 var effets: Dictionary = {}
@@ -48,6 +49,7 @@ func initialiser(lieu: Node3D) -> void:
 			d.graminees={}
 			repartir(d,d.arbres)
 			plates.append(d)
+			appui_min=minf(appui_min,float(d.y)-.593)
 		liste.append(d)
 	var plans:=PackedVector4Array()
 	var hauteurs:=Vector3.ZERO
@@ -73,7 +75,7 @@ func repartir(d: Dictionary, arbres: Array) -> void:
 		d.poses[a[0]].append([Transform3D(axes,pos),Color(1.,1.,1.,a[6])])
 
 func terrasse(p: Vector3) -> Dictionary:
-	if p.y<49.: return {}
+	if p.y<appui_min: return {}
 	var ici:=Vector2(p.x,p.z)
 	for d in plates:
 		if p.y<d.y-.593: continue
@@ -209,6 +211,7 @@ func regler(o: Dictionary) -> void:
 			astre.shader=preload("res://plateau/astres.gdshader")
 			astre.set_shader_parameter("halo",(i%2)==1)
 			astre.set_shader_parameter("croissant",i>=2)
+			astre.render_priority=8 if (i%2)==1 else 7
 			astres.append(astre)
 	for m in astres:
 		m.set_shader_parameter("soleil",monde.ambiance.soleil.global_basis.z)

@@ -5,12 +5,22 @@ float allees_jardin(vec2 lieu,vec2 dimensions,int id) {
 	// Prairie de l'ouest. Une trace courbe dans l'herbe et deux cuvettes
 	// d'eau peu profonde remplacent les grandes allées des jardins.
 	if (id==3) {
-		float axe=-6.5+(lieu.x+18.)*.333+.45*sin((lieu.x+18.)*.81);
-		float sentier=abs(lieu.y-axe)-.37-.135*cos(lieu.x*.41);
+		float x=lieu.x+19.8;
+		float axe=-10.54+.211*x+.225*sin((x+.21)*2.955);
+		float sentier=abs(lieu.y-axe)-.172-.051*cos(lieu.x*5.012);
 		return min(sentier,(.995-rho)*dimensions.y);
 	}
+	if (id==6) {
+		float anse=.712+.106*sin(lieu.x*.117)+.049*cos(lieu.y*.178+.551*sin(lieu.x*.223));
+		float nappe = (rho-anse)*dimensions.y;
+		nappe = max(nappe,6.17-length((lieu-vec2(-23.,-9.))*vec2(.793,1.08)));
+		nappe = max(nappe,9.24-length((lieu-vec2(27.,-2.))*vec2(.48,1.34)));
+		nappe = max(nappe,10.26-length((lieu-vec2(39.,-11.))*vec2(.51,1.14)));
+		return min(nappe,(.978-rho)*dimensions.y);
+	}
+	if (id==7) return (rho-.938)*dimensions.y;
 	if (id==4) {
-		float anse=.476+.09*sin(lieu.x*.197)+.08*cos(lieu.y*.089+.551*sin(lieu.x*.275));
+		float anse=.791+.09*sin(lieu.x*.197)+.08*cos(lieu.y*.089+.551*sin(lieu.x*.275));
 		return min(rho-anse,.992-rho)*dimensions.y;
 	}
 	if (id==5) return (.992-rho)*dimensions.y;

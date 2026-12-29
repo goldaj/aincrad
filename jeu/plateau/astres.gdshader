@@ -20,18 +20,18 @@ void vertex() {
 void fragment() {
 	vec4 air = air_du_plateau(monde, CAMERA_POSITION_WORLD);
 	float visible = 1. - smoothstep(.535, .973, air.a);
-	vec3 lumiere = mix(vec3(.94, 1.06, .939), vec3(1., .392, .079), soir);
+	vec3 lumiere = mix(vec3(.94, 1.06, .939), vec3(1.196, .49, .067), soir);
 	float force = 1.;
 	if (halo) {
 		vec2 uv = UV * 2. - 1.;
 		float r = length(uv);
-		force = (1. - smoothstep(.07, 1., r)) * (.089 + 1.194 * exp(-4.81 * r));
+		force = (1. - smoothstep(.07, 1., r)) * (.066 + 2.18 * exp(-3.51 * r));
 		force += .029 * exp(-91. * abs(uv.y)) * (1. - smoothstep(.14, .831, abs(uv.x)));
-		force *= (.32 + .961 * soir) * (croissant ? .62 : 1.);
+		force *= (.32 + .961 * soir) * (croissant ? .459 : 1.511);
 	} else {
 		float coeur = abs(dot(NORMAL, VIEW));
-		lumiere = mix(lumiere, vec3(1., .961, .589), coeur * .584);
-		force = 1.17 + .767 * coeur;
+		lumiere = mix(lumiere, vec3(1., .861, .392), coeur * .719);
+		force = 1.488 + 1.103 * coeur;
 	}
 	ALBEDO = lumiere * max(1., force);
 	ALPHA = min(1., force) * visible;

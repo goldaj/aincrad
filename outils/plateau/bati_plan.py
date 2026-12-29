@@ -284,6 +284,7 @@ ENSEMBLES = {
     "medai": ["Med", "Boutique", "Venelle", "Claie", "Pilastre"],
     "rezeru": ["Reze", "SeuilBois", "MuretSec", "Tombereau", "Treuil", "Etabli", "Buches"],
     "confins": [
+        "Soutien",
         "Cabane",
         "Aqueduc",
         "Vestige",
@@ -531,16 +532,23 @@ def enceinte():
 def citadins():
     """Rythme de la place, venelles, marché et monuments du plan."""
     palais = (
-        Pose("Palais", 0, 2887, rayon=215, haut=95)
+        Pose("Palais", 0, 2887, rayon=215, haut=89)
         .appui(0, -14, 304, 210, 26)
         .appui(0, 45.5, 326, 89, 23)
-        .appui(0, 106, 73, 51, 24)
-        .appui(0, 133.6, 27.8, 7.2, 22)
+        .appui(0, 92.435, 29.956, 5.082, 24)
+        .appui(0, 144.131, 6.38, 4.12, 1.53)
     )
     for s in (-1, 1):
         for x, z, r in [(106, -76, 45), (124, 62, 47), (88, 93, 22), (145, 90, 17.245)]:
             palais.appui(s * x, z, 2 * r, 0, 26)
         palais.appui(s * 21.651, 132, 7.891, 8.014, 23)
+        # La galerie est ouverte jusqu'à la double porte. La balustrade
+        # marque la limite des deux files de colonnes.
+        palais.appui(s * 25.636, 106, 21.73, 51, 24)
+        palais.appui(s * 11.077, 112.24, 7.571, 34.93, 1.352)
+        palais.appui(s * 13.285, 132.914, 9.602, 6.731, 23)
+        palais.appui(s * 9.336, 136.113, 2.123, 0, 13)
+        palais.appui(s * 42.07, 127.9, 12.62, 0, 29)
     yield palais
     yield Pose("Horloge", 0, 3280, rayon=20, haut=82).appui(0, 0, 21.3, 21.3, 42.0)
     # Les grandes voies interrompent les travées du portique en hémicycle.
@@ -1103,4 +1111,8 @@ def maisons():
 def plan():
     poses = [*maisons(), *enceinte(), *citadins(), *bourgs(), *abords(), *confins()]
     poses.extend(mobilier(tuple(poses)))
+    # Soutien du panorama ouest. Ajouter après le tirage des rues pour préserver les
+    # variantes de mobilier dans les bourgs. Socle plein pris dans le versant.
+    poses.append(Pose("Soutien", -4136., 1895.9, rayon=44.6, haut=89.2)
+                 .appui(0, 0, 76.7, 0, 88.8, bas=-10.4))
     return poses

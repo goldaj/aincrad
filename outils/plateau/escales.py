@@ -13,6 +13,8 @@ TABLES = {
 }
 AIGUILLES = [(-3490,1977,35),(-3387,2028,19),(-3335,2037,12),(-3638,1942,15),(-3255,2082,9)]
 BASSIN = (-3682.,1912.35,39.,23.4,1.63,.19,-.22)
+# Les deux plans se recouvrent. La crique historique conserve son accès sud.
+ANSE_SOURCES = (-3694.,1908.,89.,21.4,BASSIN[4],.24,-.51)
 
 # Indice du cours, numéro du segment, part de l'abscisse, part du dénivelé
 # franchi par la cascade, largeur de son rideau central.

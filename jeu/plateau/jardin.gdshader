@@ -88,6 +88,8 @@ vec3 mosaique(vec3 sol,vec2 lieu,int id,float pixel,float usure) {
 	return mix(sol,resultat,.942*(1.-smoothstep(.083,.46,pixel)));
 }
 
+#include "res://plateau/reflets_fleches.gdshaderinc"
+
 void fragment() {
 	vec2 polaire=p/rayons;
 	float rho=length(polaire);
@@ -140,7 +142,7 @@ void fragment() {
 			EMISSION=fond*mix(.059,.186,soir);
 		}
 		// Mare très peu profonde, végétation rase et rive sableuse.
-		if (jardin==4) {
+		if (jardin==4 || jardin==6 || jardin==7) {
 			float fraisage=distance_voie+.513*(nuage-.5);
 			float eau=1.-smoothstep(-.17,.22,fraisage);
 			float ride=texture(bruit,st*vec2(.183,.79)+vec2(.029,.121)*TIME).r;
@@ -160,9 +162,53 @@ void fragment() {
 	vec3 grain=revetement.albedo;
 	ALBEDO=fond*mix(vec3(1.),.589+1.79*grain,.49+.41*large);
 	ROUGHNESS=mix(.935,.617,pave);
-	if (jardin==4) ROUGHNESS=mix(.872,.183,pave);
+	if (jardin==4 || jardin==6 || jardin==7) ROUGHNESS=mix(.872,.183,pave);
 	SPECULAR=.139+.182*pave;
 	AO=.549+.451*revetement.cavite;
 	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(revetement.pente.x,0.,-revetement.pente.y)*(.24+.63*large));
+	// Eau affleurante des terrasses de l'ouest. Normales de la petite
+	// houle et reflet de l'astre au-dessus de la lèvre, dans le monde.
+	if (jardin==0 || jardin==4 || jardin==6 || jardin==7) {
+		float anse=1.-smoothstep(-.19,.67,distance_voie+.413*(nuage-.5));
+		if (jardin==0) {
+			float bord=p.y-(33.+1.47*sin(p.x*.101)+2.17*cos(p.x*.171))+2.67*(tache-.5);
+			anse=smoothstep(-1.27,1.05,bord)*(1.-smoothstep(.974,.991,rho));
+			anse*=smoothstep(2.222,3.54,abs(p.x)-5.233*smoothstep(66.,83.74,p.y));
+			anse*=smoothstep(1.09,2.1,length((p-vec2(14.78,68.04))*vec2(.277,1.)));
+			anse*=1.-smoothstep(.66,.95,pave)*(1.-smoothstep(30.,54.,d));
+		}
+		vec3 vers=normalize(CAMERA_POSITION_WORLD-monde);
+		vec2 uv=vec2(dot(p,vec2(.85,-.527)),dot(p,vec2(.527,.85)));
+		float h1=texture(bruit,uv*vec2(.168,1.063)+TIME*vec2(-.017,.041)).r;
+		float h2=texture(bruit,uv*vec2(.233,.41)+TIME*vec2(.039,.071)).r;
+		float vague=.57*h1+.43*h2;
+		vec3 n=normalize(vec3(.263*(h1-.5),1.,.232*(h2-.5)));
+		vec3 r=reflect(-vers,n);
+		float lame=pow(max(0.,dot(r,soleil)),34.);
+		float onde=texture(bruit,uv*vec2(.047,.132)+vec2(.083,.107)*TIME).r;
+		float grain_fin=texture(bruit,uv*vec2(.298,.876)+vec2(.035,.015)*TIME).r;
+		float strie=smoothstep(.38,.763,vague+.164*(onde-.49)+.218*(grain_fin-.48));
+		float source=exp(-abs(p.x-(83.8-p.y)*-.433)*.186);
+		if(jardin==6) source=exp(-abs(p.x+11.+.35*p.y)*.055);
+		if(jardin==7) source=exp(-abs(p.x)*.231);
+		if(jardin==4) source=exp(-abs(p.x+44.13+.2*p.y)*.181);
+		float etincelle=.084+.051*nuage+.217*h2+2.89*strie*strie+lame*.34;
+		vec3 lagon=mix(vec3(.071,.317,.348),vec3(.249,.082,.026),soir);
+		vec3 cuivre=mix(vec3(.997,1.133,1.057),vec3(2.525,.912,.117),soir);
+		vec3 chant=lagon*(.285+.786*vague)+cuivre*((.037+.493*source)*etincelle+.056*source);
+		if (jardin==7) chant*=.353;
+		if (jardin==0 && anse>.011) {
+			vec3 axe=reflect(-vers,normalize(vec3(.037*(vague-.48),1.,.026*(h2-.52))));
+			vec2 ecart=p+.237*vec2(h1-.5,grain_fin-.5);
+			float ombre=ombre_des_fleches(ecart,axe);
+			chant=mix(chant,vec3(.113,.065,.036)*(.471+strie),ombre*.917);
+			chant+=vec3(.933,.413,.085)*source*soir*smoothstep(.31,.625,onde+grain_fin*.07);
+		}
+		ALBEDO=mix(ALBEDO,lagon*.376,anse);
+		ROUGHNESS=mix(ROUGHNESS,.491,anse);
+		SPECULAR=mix(SPECULAR,.012,anse);
+		NORMAL=mix(NORMAL,mat3(VIEW_MATRIX)*n,anse);
+		EMISSION=mix(EMISSION,chant,anse);
+	}
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 }

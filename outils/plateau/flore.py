@@ -416,6 +416,13 @@ class Semis:
                 angle += 75. * tau / 360.
             large = r * (.839 + .286 * ((cle >> 11) % 256) / 255.)
             hauteur = r * (.817 + .34 * ((cle >> 17) % 256) / 255.)
+            if pays in ("lisiere-sillage", "lisiere-aiguilles", "lisiere-arriere-berge"):
+                if genre in (8, 10, 18):
+                    # Ports élancés du contre-jour. Le diamètre physique suit le fût.
+                    r *= .613 if pays == "lisiere-aiguilles" else .737
+                    large *= .617 if pays == "lisiere-aiguilles" else .751
+                    hauteur *= 1.24 if pays == "lisiere-aiguilles" else 1.128
+                hauteur = min(hauteur, (88.5 - h) / mod.hauteur)
             if pays == "sylve":
                 hauteur *= 1.142
             if parc or pays in ("cite", "fruitiers", "medai", "parc", "voute"):

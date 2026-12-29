@@ -61,7 +61,8 @@ void vertex() {
 		// Les pousses sont courtes à la limite du gazon tondu, puis
 		// plus hautes derrière les bordures et sous les rangs de fruitiers.
 		if (plat) poussant*=mix(.315,.774,smoothstep(.44,2.77,voie))*(variete==2?1.103:.933);
-		if (variete>=3) poussant*=1.675;
+		if (variete>=3) poussant*=variete==3 ? .643 : 1.675;
+		if (variete==0 && pied.y>plan_jardin.y+33.) poussant=0.;
 		float hauteur=h*poussant*densite;
 		float passage=1.-smoothstep(.084,.627,distance(marcheur.xz,pied));
 		passage*=1.-smoothstep(.049,1.31,abs(base-marcheur.y));

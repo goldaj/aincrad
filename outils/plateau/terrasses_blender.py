@@ -67,6 +67,12 @@ def jardin(o,sol,nom,d,fin):
         a=cercle(i-1)
         b0=cercle(i)
         eau=nom=="Sources" and abs((a.x+b0.x)*.5)<2.57 and a.z>0
+        if nom=="Sources" and a.z>16:
+            # La nappe affleure ici. Les montants ne doivent ni la découper
+            # ni barrer le débouché du déversoir.
+            if min(abs(a.x),abs(b0.x))>7.23:
+                o.poutre(a+Y*.099,b0+Y*.099,.249,OR,LAITON,.267)
+            continue
         # Le déversoir possède une claire-voie au-dessus du fil d'eau.
         o.poutre(a+Y*.223,b0+Y*.223,.574,VERT if eau else CREME,GRÈS,.49 if not eau else .08)
         o.poutre(a+Y*1.214,b0+Y*1.214,.157,PIERRE,GRÈS,.333)
@@ -200,12 +206,12 @@ def tonnelle(o,r,fin):
 
 def beffrois_de_rive(o,r,fin):
     """Le petit édicule à trois flèches se détache à droite du déversoir."""
-    centre=V((31.78,0.,71.97))
+    centre=V((14.78,0.,68.042))
     u=V((.963,0.,-.269)).normalized()
     v=u.cross(Y)
     # Quatre corps inégaux dont le dernier est vu de biais derrière le beffroi.
-    axes=[(0.,0.,23.06,2.184,"48667b"),(-5.71,.59,14.18,1.368,VERT),
-          (5.77,.27,17.35,1.584,"4f8d84"),(-2.,-3.03,18.61,1.22,"aa603f")]
+    axes=[(0.,0.,12.7,1.288,"48667b"),(-4.29,.87,8.48,.971,VERT),
+          (4.17,.77,9.41,1.016,"4f8d84"),(-1.6,-2.62,10.87,.95,"aa603f")]
     for x,z,h,b,teinte in axes:
         pied=centre+u*x+v*z
         clocheton(o,r,pied,h,b,fin,teinte)
@@ -257,19 +263,19 @@ def source(o,r,fin):
             o.fut(q+Y*5.87,q+Y*6.06,.51,.51,VERT,CUIVRE,10)
         o.poutre(q+Y*7.57,centre+radial(a+tau/n)*9.16+Y*7.57,.62,PIERRE,GRÈS)
     intrados(o,centre,fin)
-    cotes=[(7.86,10.43,VERT),(8.44,10.98,OR),(8.84,10.22,VERT),(11.3,8.71,VERT),
-           (13.73,5.63,"609784"),(14.86,1.34,"62947d"),(15.7,.44,OR)]
+    cotes=[(7.86,10.43,VERT),(8.44,10.98,OR),(8.84,10.22,VERT),(9.72,7.245,VERT),
+           (10.435,4.307,"609784"),(10.996,1.24,"62947d"),(11.32,.391,OR)]
     for (y,r0,co),(z,r1,_) in zip(cotes,cotes[1:]):
         o.fut(centre+Y*y,centre+Y*z,r0,r1,co,CUIVRE if co!=OR else LAITON,36 if fin else 18,nuance=.06)
     for i in range(24 if fin else 12):
         v=radial(i*tau/(24 if fin else 12))
         o.courbe([centre+Y*h+v*b for h,b,_ in cotes],.082,OR,LAITON,6)
-    o.fut(centre+Y*15.61,centre+Y*20.52,.38,.034,OR,LAITON,8)
-    o.boule(centre+Y*17.82,(.86,.86,.86),IVOIRE,LAMPE,12,8)
+    o.fut(centre+Y*11.196,centre+Y*13.566,.296,.034,OR,LAITON,8)
+    o.boule(centre+Y*12.263,(.364,.364,.364),IVOIRE,LAMPE,12,8)
     for i in (-1,1):
         for j in (-1,1):
             q=X*(15.8*i)+Z*(13.6*j-4.25)
-            clocheton(o,r,q,14.4 if j==-1 else 10.36,1.79,fin,VERT if j==-1 else AZUR)
+            clocheton(o,r,q,9.435 if j==-1 else 7.212,1.27,fin,VERT if j==-1 else AZUR)
     # Vasque et canal. Le courant de surface est un autre objet animé.
     cuve=Z*26.76
     for p0,p1,a,b,c,ma in [(-.09,.19,7.34,7.34,PIERRE,GRÈS),(.18,.37,7.49,7.46,CREME,GRÈS)]:
@@ -286,7 +292,7 @@ def source(o,r,fin):
             if j%3==0:
                 o.fut(p+Y*.633,p+Y*.728,.172,.07,OR,LAITON,7)
     for k in (-1,1):
-        for j in range(15):
+        for j in range(10):
             q=X*(k*2.7)+Z*(34.9+j*3.35)
             o.bloc(q+Y*.191,(.496,.43,3.319),PIERRE if j%3 else CREME,GRÈS)
             if fin:
@@ -294,7 +300,14 @@ def source(o,r,fin):
                 if j%4==0:
                     o.fut(q+Y*.45,q+Y*1.23,.142,.118,OR,LAITON,8)
                     o.boule(q+Y*1.28,(.21,.233,.21),IVOIRE,LAMPE,8,4)
-        o.bloc(X*k*2.415+Z*58.56+Y*.07,(.176,.19,50.75),VERT,CUIVRE)
+        o.bloc(X*k*2.415+Z*49.536+Y*.07,(.176,.19,32.95),VERT,CUIVRE)
+        def berge(a):
+            f=a*a*(3.-2*a)
+            return X*k*(2.528+5.233*f)+Z*(66.+17.74*a)
+        for t in range(12):
+            p,q=berge(t/12.),berge((t+1)/12.)
+            o.poutre(p+Y*.21,q+Y*.21,.331,PIERRE,GRÈS)
+            o.poutre(p+Y*.392,q+Y*.392,.105,OR,LAITON,.244)
     for j in range(4):
         a=tau*j/4+pi/4
         p=cuve+radial(a)*3.54
