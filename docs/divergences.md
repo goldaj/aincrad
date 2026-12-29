@@ -2152,7 +2152,7 @@ Employer la légende de chaque scène. La ligne répétée sur les sommaires ne 
 Le texte de présentation met en avant une progression au 63ᵉ sans fournir de carte du lieu.<br>
 [Re:Aincrad JP 5](https://bookwalker.jp/de10dd5150-3270-4707-b9be-fa077de83fed/)
 
-Le début du chapitre 30 indique 第十九層 et 十字の丘 sur la vue des hauteurs. Le tome 8 et l’épisode 6 confirment ce site.<br>
+Le début du chapitre 30 indique 第十九層 et 十字の丘 sur la vue des hauteurs. Le tome 8 et l’épisode 6 confirment ce site. [Aperçu BookWalker](https://viewer-trial.bookwalker.jp/03/21/viewer.html?cid=10dd5150-3270-4707-b9be-fa077de83fed&cty=1) relu intégralement p. 3–16 : la scène de la colline se distingue du retour de montage vers un banc et des plans rétrospectifs urbains, sans nouveau cartouche. La transition ne situe pas ces lieux au 19ᵉ ni au 63ᵉ.<br>
 [Re:Aincrad 5 JP](https://booklive.jp/product/index/title_id/20044319/vol_no/005) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 **Incidence sur la carte**
