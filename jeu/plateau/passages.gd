@@ -274,7 +274,7 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
-		if nom.begins_with("Appuis") or nom.begins_with("Relief"):
+		if nom.begins_with("Appuis") or nom.begins_with("Relief") or (vallee and nom in ["Roches","Porte"]):
 			var forme:=CollisionShape3D.new()
 			var f:=mesh.create_trimesh_shape()
 			f.backface_collision=true
@@ -285,6 +285,7 @@ func _coque(banque:Dictionary) -> void:
 		m.mesh=mesh
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and nom=="Relief_Prairie": m.material_override=vallee.prairie
+		if vallee and nom in ["Roches","Talus"]: m.material_override=vallee.gres
 		if vallee and nom=="EauAbreuvoir":
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/abreuvoir.gdshader")

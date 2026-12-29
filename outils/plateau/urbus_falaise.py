@@ -224,9 +224,3 @@ def corniche(g):
             # Voir également l'ouverture en revenant depuis la ville.
             placer(n * 145.53 + u * s * 4.97 + Y * (y + 9.593 + s), a + pi * 0.5, i + int(s), 0.919)
         placer(n * 150.433 + Y * (y + 10.438), a - pi / 2, i, 0.932)
-    for j in range(18):
-        x = 891 + 4.074 * j
-        if abs(x - 915) < 6:
-            continue
-        p = X * x - Z * (407.918 + 0.0033 * (x - 925) ** 2) + Y * (7.891 + 3.247 * (j % 5) + sin(j * 1.29))
-        placer(p, 0, j, 1.166)

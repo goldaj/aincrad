@@ -593,6 +593,12 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 - **Utilisateur, 9 h 57** — Adopte la [feuille de route en sept phases](../atelier/feuille-de-route-002.md). Commencer par l’arrivée et les falaises, continuer jusqu’à la réalisation complète du 002, reprendre automatiquement selon les disponibilités. Maintenir le jeu en arrière-plan. Rechercher une qualité exceptionnelle sur chaque lieu emblématique illustré, reconnaissable depuis le bon point de vue.
 - **Assistant** — Relit les consignes du fil du premier étage, dont la comparaison côte à côte, le cadrage à pied et la revue de toutes les références pertinentes. Distingue la vue réelle plein sud du premier tournant vers l’est. La reprise quotidienne est locale à la machine du propriétaire.
 - **Assistant** — La branche `decors/002-reliefs` porte les volumes, outils et contrôles du deuxième étage. Selon le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents), intégrer successivement les modifications partagées avec le premier chantier. Elles concernent les collisions du 002 dans `jeu/plateau/passages.gd`, le journal, les consignes, les fiches de promenade et la compétence de rendu. Imports, exports, captures et mesures sont séparés. Le chantier 002 ne réserve aucun numéro commun de version à ce stade.
+- **Assistant, 10 h 13 UTC** — Montre côte à côte la 0.6.2 et une première sculpture dans le jeu. Ce comparatif mesure une évolution du projet.
+- **Utilisateur, 10 h 15 UTC** — Confie les décisions de réalisation en son absence et demande de ménager les ressources des autres agents. Souhaite avant tout prendre plaisir à la découverte.
+- **Utilisateur, 10 h 17 UTC** — Demande un rappel des grandes lignes.
+- **Assistant, 10 h 17 UTC** — Récapitule les sept phases, les points de vue à hauteur des yeux, les essais, les contraintes d’arrière-plan et les reprises jusqu’au dernier secteur.
+- **Utilisateur, 10 h 17 UTC** — Confirme l’ensemble et demande de poursuivre.
+- **Assistant, 10 h 17 UTC** — Conserve les comparatifs et les points de reprise au fil du travail.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 

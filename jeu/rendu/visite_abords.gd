@@ -36,6 +36,35 @@ const VUES_ABORDS=[
 
 # Palier de la porte, retour de la première volée, pied de la pente, couronne.
 # La cote de recherche évite de viser le sol sous les escaliers superposés.
+# Cap réel à la sortie, puis la gauche, le motif du battant et les deux
+# pas de côté. Même objectif et même sol que le visiteur. La silhouette
+# du portail entier se lit depuis les volées et depuis la prairie.
+const VUES_ARRIVEE=[
+	["crete",915.,-417.,930.,-328.,-.21,78.,64.],
+	["dos_porte",934.82,-403.,914.8,-403.,.364,25.,24.],
+	["rose_haute",935.28,-400.41,935.18,-397.,-.774,25.,24.],
+	["rose_centre",915.06,-392.41,914.82,-389.,-.821,17.,16.],
+	["rose_basse",935.16,-384.41,935.18,-381.,-.782,9.,8.],
+	["premier_pas",915.31,-403.,915.31,-360.,-.17,33.,32.],
+	["vers_escalier",915.31,-403.,942.,-403.,-.233,33.,32.],
+	["relief_taureau",915.07,-401.55,915.07,-405.39,.31,33.,32.],
+	["gauche_taureau",913.45,-401.73,915.07,-405.39,.297,33.,32.],
+	["droite_taureau",917.,-401.53,915.,-406.,.253,33.,32.],
+	["marteau",915.12,-403.54,915.07,-405.39,.344,33.,32.],
+	["descente",918.4,-402.76,934.,-402.1,-.389,33.,31.3],
+	["socle",920.55,-401.86,917.76,-405.32,.427,32.,30.225],
+	["lacet",935.,-398.,908.,-365.,-.32,25.,24.],
+	["retour_porte",915.12,-386.45,915.07,-405.39,.702,17.,16.],
+	["horizon",917.,-368.,0.,0.,-.015],
+	["pied_falaise",910.,-353.,925.,-403.,.42],
+	["aplomb",925.,-365.46,922.,-391.,.561],
+	["ouest_falaise",914.16,-387.87,852.,-384.,-.177,17.,16.],
+	["surplomb",935.16,-396.58,1005.,-361.,-.192,25.,24.],
+]
+const VOLS_ARRIVEE=[
+	["front",918.,46.,-343.,921.,-415.,-.27],
+	["dessus",947.,81.,-455.,921.,-405.,-.63],
+]
 const VUES_RELIEF=[
 	["lanterne_est",933.94,-404.22,969.,-404.,-.055,25.,24.],
 	["flanc",936.95,-399.71,985.,-397.,-.12,25.,24.],
@@ -57,7 +86,12 @@ func _album_urbus() -> void:
 	jeu.interface.hide()
 	var centre:Vector3=passages.salle.position
 	var details:bool="--details" in controle.args
-	var vues:Array=VUES_RELIEF if details else VUES_ABORDS+VUES_RELIEF
+	var seuil:bool="--arrivee" in controle.args
+	var vues:Array=VUES_ARRIVEE if seuil else (VUES_RELIEF if details else VUES_ABORDS+VUES_RELIEF)
+	if seuil:
+		var ici:Vector3=joueur.position-centre
+		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
+		await controle._photo("abords_sans_tourner")
 	for v:Array in vues:
 		var pose:Vector3=passages.appui(centre+Vector3(v[1],v[6] if v.size()>6 else 11.,v[2]))
 		if not pose.is_finite() or (v.size()>7 and absf(pose.y-centre.y-v[7])>.09):
@@ -66,7 +100,7 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0] in ["carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -87,6 +121,7 @@ func _album_urbus() -> void:
 			Engine.max_fps=0
 			jeu.interface.hide()
 	var vols:Array=VOLS_RELIEF if details else VOLS_RELIEF+[["prairie",12.,36.,290.,-6.,342.],["ouest",-301.,34.,24.,-365.,84.]]
+	if seuil: vols=VOLS_ARRIVEE
 	for v:Array in vols:
 		controle._touche(KEY_F)
 		joueur.mobile.global_position=centre+Vector3(v[1],v[2],v[3])
@@ -123,6 +158,7 @@ func _route() -> void:
 	_ok(d.stations.size()==11 and d.pistes.size()==4 and d.contour.size()==12,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if not await _sommet(): return
 	if not await _volees(): return
 	ident="plan"
 	_couronne()
@@ -183,6 +219,36 @@ func _bords() -> void:
 		var dir:=Vector3.LEFT if q.x<0. else Vector3.BACK
 		var fin:Vector3=passages.deplacement(centre+q-dir*4.,dir*8.)
 		_ok(not v.au_bord(q) and fin.distance_to(centre+q+dir*4.)<.001,"ouverture_"+str(int(q.z)))
+
+func _sommet() -> bool:
+	# Sondages hors du talus V1. La crête doit porter la capsule sans
+	# prolonger son appui dans le vide au-dessus de la corniche.
+	var centre:Vector3=passages.salle.position
+	var traces:Dictionary={}
+	for p:Vector3 in [Vector3(915.,78.,-417.),Vector3(925.,78.,-412.)]:
+		var station:="crete_"+str(int(p.x))
+		var sol:Vector3=passages.appui(centre+p)
+		var valide:bool=sol.is_finite() and absf(sol.y-centre.y-.061-64.)<.12
+		if sol.is_finite(): traces[station]=sol.y-centre.y-.061
+		_ok(valide,station)
+		if not valide: continue
+		controle._touche(KEY_F)
+		await _attendre(4)
+		joueur.mobile.global_position=centre+p
+		await _attendre(4)
+		controle._touche(KEY_G)
+		await _attendre(10)
+		var pose:bool=not joueur.libre and joueur.is_on_floor() and absf(joueur.position.y-sol.y)<.09
+		_ok(pose,"pose_"+station)
+		if not pose: return false
+	var ciel:Vector3=passages.appui(centre+Vector3(915.,78.,-406.4))
+	var toit:Vector3=passages.appui(centre+Vector3(915.,46.,-406.4))
+	_ok(not ciel.is_finite(),"vide_devant_crete")
+	if toit.is_finite(): traces["corniche"]=toit.y-centre.y-.061
+	_ok(toit.is_finite() and absf(toit.y-centre.y-.061-40.1205)<.05,"corniche_porte")
+	controle.mesures["sommet"]=traces
+	print("Appuis sommet ",traces)
+	return true
 
 func _volees() -> bool:
 	# Sondage indépendant du plan incliné importé. Un point par marche,

@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Seuil du 002 · Phase 1
+
+29 décembre 2026 · Branche `decors/002-reliefs`. Godot 4.8, projet importé sur Windows. Essais sur bureau séparé, sortie audio factice. La [vue réelle d’arrivée](passages/seuil_sans_tourner.png) et les [cadrages de retour](passages.md#la-falaise-et-la-prairie-du-plateau-002) viennent du profil Équilibré à 1 440 × 810. La comparaison conserve une première série avec les volumes de la 0.6.2, puis les nouvelles prises après réimport.
+
+| Essai | Constat |
+|---|---|
+| `--abords --album --arrivee` | 34 contrôles réussis, 28 prises. Comparaison du premier pas, des trois roses, de la tête de face et de biais, des vues depuis le pied et des deux côtés de la crête. Les deux tables latérales ont été aplanies après examen de leurs pointes. |
+| `--abords` | 127 contrôles réussis. 576 appuis libres sur 192 marches, écart maximal 0,036 mm sous le profil théorique. Montée et descente de chaque rive, plans, limites et haltes. |
+| `--ascension` | 147 contrôles réussis, montée et retour par les vingt niveaux, visite de la vallée et retour au premier plateau. |
+| Retour de vol par G | Les points locaux (915, −417) et (925, −412) portent le joueur à +63,948 et +63,959 m. À (915, −406,4), aucun plancher haut dans le vide. L’appui de la corniche est à +40,1205 m. |
+| Ressources | Plan recalculé puis vérifié. 22 banques pour la tour et la vallée, 234 maillages. Contrôle de 91 fichiers par empreinte. |
+
+Les contrôles en vol et à pied ne mesurent pas la cadence. Attendre la phase 5 pour comparer les exécutables sur les mêmes trajets. Le casque réel, Ultra et Max restent à éprouver sur les matériels retenus.
+
 ## Version Windows 0.6.2
 
 **Critères retenus le 29 décembre avant le premier essai des abords.** Garder les vues de l’arrivée et de la ville, le retour au 001 et les portées manuelles. Limiter l’agrandissement à deux ouvertures de moins de 150 m sur la 0.6.1. Comparer les cotes, contrôler à la capsule les quatre tracés dans les deux sens et les limites, le retour de vol, les changements d’échelle en carte et la halte. Examiner les silhouettes, contacts et répétitions en marche à hauteur d’œil et au soir. Comparer les mêmes stations de la 0.6.1 sur les deux exécutables Windows en Équilibré. Mesurer séparément le coût des nouveaux lieux. Examiner toute dégradation reproductible avant de livrer. Le témoin passe 341 contrôles de secteurs et 41 de raccords sur ce PC.

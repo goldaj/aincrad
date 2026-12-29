@@ -46,6 +46,9 @@ import urbus_rues as rues
 import urbus_falaise as falaise
 import urbus_abords as abords
 import urbus_relief as relief
+import urbus_paroi as paroi
+import urbus_taureau as taureau
+import urbus_lacets as lacets
 
 
 def v(x, y, z):
@@ -138,48 +141,12 @@ class Urbus:
             self.corps(p, (abs(u) + 2, 156, abs(w) + 2))
 
     def paroi(self):
-        o = self.lot("Roches", "Falaise")
-        r = self.r
-        for i in range(41):
-            x = 925 + (i - 20) * 7.8
-            f = abs(i - 20)
-            h = 63.8 if f < 7 else 63.8 - (f - 7) * 2.1
-            z = -412 - 0.21 * f * f + r.uniform(-1.6, 1.3)
-            if f < 3:
-                z = -412.3
-            a = r.uniform(-0.15, 0.15)
-            q = v(x, 0, z)
-            o.bloc(q - Y * 5 - Z * 15 + Y * h * 0.5, (11, h + 7, 30), "947358", ROC)
-            for k, (b, c) in enumerate(
-                zip((-3, 0.16, 0.28, 0.59, 0.63, 0.94), (0.16, 0.28, 0.59, 0.63, 0.94, 1))
-            ):
-                b = b * h if b > 0 else b
-                g = q + Y * (b - 0.48)
-                y = q + Y * (c * h + 0.35)
-                col = r.choice(["957654", "b78d66", "a17c61", "aa815b", "c19c75"])
-                o.fut(
-                    g - Z * 4,
-                    y - Z * 4,
-                    r.uniform(7.7, 9.3),
-                    r.uniform(6.7, 8.4),
-                    col,
-                    ROC,
-                    9,
-                    nuance=0.17,
-                    angle=a,
-                )
-                if k == 5 or (k in (2, 4) and r.random() < 0.54):
-                    o.fut(y - Z * 4 - Y * 0.87, y - Z * 4 + Y * 0.29, 8.49, 7.77, "839144", MOUSSE, 10, angle=a)
-            if f > 3:
-                for _ in range(3):
-                    p = q + X * r.uniform(-4, 4) + Z * r.uniform(4.5, 12)
-                    s = r.uniform(1, 4.2)
-                    o.boule(p, (s, s * 1.77, s * 1.32), "8e785b", ROC, 8, 4, nuance=0.18)
-        self.corps(v(925, 28, -412), (136, 79, 11))
+        paroi.sculpter(self, self.lot("Roches", "Falaise"))
         # Tablier de départ, porte au taureau et pilastres jumelés.
         p = v(917, 32, -403)
-        self.porche(p)
+        taureau.installer(self, p)
         self.escalier(p)
+        o = self.lot("Strates", "Couronne")
         for i in range(38):
             a = self.r.uniform(-1.15, 1.15)
             d = self.r.uniform(32, 94)
@@ -191,109 +158,6 @@ class Urbus:
             s = self.r.uniform(0.44, 2.1)
             o.boule(p, (1.28 * s, s, 0.87 * s), "9f896e", ROC, 7, 4, 0.21)
             self.appuis.fut(p - Y, p + Y * s * 0.71, 0.81 * s, 0.51 * s, "ffffff", n=6)
-
-    def porche(self, p):
-        o = self.lot("Porte", "Falaise")
-        pied = p - X * 1.93 - Z * 2.39
-        self.corps(pied + Y * 4.0 - Z * 0.79, (9, 9, 1.55))
-        o.bloc(pied - Z * 2 + Y * 3.47, (10.6, 8.7, 3.8), "7f6f5c", BLOC)
-        o.bloc(pied + Y * 2.52, (4.8, 5.04, 0.36), "372e2d", FER)
-        for j in range(16):
-            u = pied + X * ((j - 7.5) * 0.276) + Z * 0.19
-            o.bloc(u + Y * 2.41, (0.269, 4.82, 0.16), "6b4230", BOIS)
-        for s in (-1, 1):
-            t = pied + s * X * 3.17
-            o.bloc(t + Y * 2.65, (1.23, 5.73, 1.28), "89775b", BLOC)
-            for k in range(5):
-                o.bloc(t + Y * (k * 1.16 + 0.44) + Z * 0.37, (1.48, 0.29, 0.88), "b7a582", GRÈS)
-            for dx in (-0.24, 0.24):
-                o.fut(t + X * dx + Z * 0.82, t + X * dx + Z * 0.82 + Y * 5.47, 0.129, 0.114, "b38750", CUIVRE)
-            for h in (0.18, 1.27, 3.63, 4.63):
-                o.bloc(pied + X * s * 1.11 + Y * h + Z * 0.32, (2.21, 0.19, 0.09), "98623c", CUIVRE)
-                for k in range(5):
-                    o.boule(
-                        pied + X * s * (0.21 + k * 0.45) + Y * h + Z * 0.383,
-                        (0.048, 0.047, 0.029),
-                        "ecc57d",
-                        LAITON,
-                        5,
-                        3,
-                    )
-            o.bloc(pied + X * s * 0.04 + Y * 2.45 + Z * 0.36, (0.064, 4.9, 0.05), "bc9350", LAITON)
-        arc(o, pied + Y * 4.86, X, 2.3, 0.75, 1.21, "bea887")
-        # Bas-relief en métal martelé, cornes effilées et anneau de bronze.
-        a = pied + Y * 3.05 + Z * 0.45
-        o.boule(a, (0.83, 0.87, 0.39), "80512d", CUIVRE, 14, 7)
-        o.boule(a - Y * 0.65, (0.54, 0.79, 0.43), "a6703e", CUIVRE, 12, 6)
-        o.boule(a - Y * 1.12 + Z * 0.14, (0.577, 0.34, 0.39), "69442e", CUIVRE, 12, 6)
-        for s in (-1, 1):
-            o.courbe(
-                [
-                    a + s * X * x + Y * y + Z * z
-                    for x, y, z in [
-                        (0.42, 0.33, 0),
-                        (0.93, 0.53, 0.08),
-                        (1.44, 0.58, 0.21),
-                        (1.78, 0.93, 0.28),
-                        (1.84, 1.43, 0.34),
-                    ]
-                ],
-                [0.259, 0.237, 0.189, 0.126, 0.018],
-                "eace95",
-                LAITON,
-                n=10,
-                lisser=True,
-            )
-            o.boule(a + X * 0.41 * s - Y * 0.164 + Z * 0.363, (0.13, 0.061, 0.079), "ffd576", LAMPE)
-            o.boule(a + X * 0.24 * s - Y * 1.075 + Z * 0.489, (0.094, 0.071, 0.044), "362517", FER)
-        anneau(o, a - Y * 1.41 + Z * 0.56, X, Y, 0.251, 0.041, "ffca68", LAITON, 24)
-        o.bloc(pied + Y * 7.68, (9.1, 0.56, 2.33), "d3c3a0", GRÈS)
-        for s in (-1, 1):
-            o.courbe(
-                [
-                    a + X * s * x + Y * y + Z * z
-                    for x, y, z in [
-                        (0.072, 0.01, 0.435),
-                        (0.399, 0.165, 0.391),
-                        (0.653, 0.223, 0.261),
-                        (0.88, 0.126, 0.22),
-                    ]
-                ],
-                [0.094, 0.156, 0.144, 0.041],
-                "c58543",
-                LAITON,
-                n=8,
-            )
-            o.boule(a + X * s * 0.423 - Y * 0.157 + Z * 0.414, (0.047, 0.062, 0.032), "392820", FER, 6, 3)
-            o.courbe(
-                [a + X * s * 0.578 + Y * 0.09, a + X * s * 1.193 + Y * 0.095, a + X * s * 1.479 - Y * 0.194],
-                [0.13, 0.224, 0.034],
-                "845530",
-                CUIVRE,
-                n=7,
-            )
-            o.courbe(
-                [
-                    a + X * s * 0.58 - Y * 0.391 + Z * 0.299,
-                    a + X * s * 0.434 - Y * 0.594 + Z * 0.344,
-                    a + X * s * 0.393 - Y * 0.924 + Z * 0.361,
-                ],
-                0.039,
-                "dba355",
-                LAITON,
-                6,
-            )
-            for k in range(3):
-                o.boule(
-                    a + X * s * (0.284 + k * 0.087) + Y * 0.44 + Z * 0.31,
-                    (0.057, 0.078, 0.073),
-                    "f1c276",
-                    LAITON,
-                    7,
-                    3,
-                )
-        anneau(o, a + Z * 0.293 + Y * 0.314, X, Y, 0.193, 0.038, "d4a554", LAITON, 18)
-        self.plan["lumieres"].append([pied.x, 34.8, -403.64, "ffd498", 7.4, 1.49, 0.0])
 
     def escalier(self, p):
         o = self.lot("Lacets", "Falaise")
@@ -307,7 +171,8 @@ class Urbus:
             falaise.piles(self, o, t, q, j)
             o.bloc(q - Y * 0.41, (4.36, 0.82, d), "ae9580", BLOC)
             self.corps(q - Y * 0.44, (4.36, 0.88, d))
-            self.garde(o, q - u * 2.08 - Z * (d * 0.5 - 0.12), q - u * 2.08 + Z * (d * 0.5 - 0.12))
+            retrait = d * 0.5 - 0.12 if j else 1.251
+            self.garde(o, q - u * 2.08 - Z * retrait, q - u * 2.08 + Z * (d * 0.5 - 0.12))
             for k in range(48):
                 a = t + u * ((k + 0.5) / 3) - Y * ((k + 0.5) / 6)
                 o.bloc(a - Y * 0.244, (0.337, 0.611, 4.48), self.r.choice(["cfb894", "c1aa89", "b9a489"]), GRÈS)
@@ -318,7 +183,8 @@ class Urbus:
                 a = t + Z * 2.127 * signe
                 # L'axe du palier passe par le dernier nez. Laisser la largeur
                 # d'un coude du côté où le visiteur quitte la volée.
-                deb = a + (b - t) * (0.084 if signe < 0 and j else 0.0)
+                # Au premier palier le retour s'arrête sur le dé du pilastre.
+                deb = a + (b - t) * ((0.084 if j else 0.128) if signe < 0 else 0.0)
                 fin = a + (b - t) * (0.916 if signe > 0 else 1.0)
                 self.garde(o, deb, fin)
                 c = t - Y * 0.73 + Z * signe * 2.05
@@ -348,6 +214,7 @@ class Urbus:
             t = p + Z * j * 8 - Y * (j + 1) * 8 + X * (16 if s == 1 else 0)
             for k in (-1, 1):
                 self.corps(t + X * s * 2.13 + Z * (4 + k * 6.148) + Y * 0.48, (4.24, 1.09, 0.11))
+        lacets.orner(self, o, p)
 
     def garde(self, o, a, b):
         n = max(1, round((b - a).length / 2.2))
@@ -357,7 +224,7 @@ class Urbus:
             o.bloc(p + Y * 0.124, (0.271, 0.241, 0.271), "94816c", GRÈS)
             o.fut(p + Y * 0.879, p + Y * 0.968, 0.159, 0.128, "cb9145", LAITON, 8)
             if i in (0, n):
-                o.boule(p + Y * 1.142, (0.14, 0.176, 0.14), "f4cb77", LAITON, 8, 4)
+                o.boule(p + Y * 1.142, (0.14, 0.176, 0.14), "f4cb77", LAITON, 16, 8)
         for h in (0.57, 1.04):
             o.poutre(a + Y * h, b + Y * h, 0.094 if h < 0.6 else 0.14, "885233", BOIS)
 
@@ -1058,26 +925,7 @@ class Urbus:
                     t = q + n * r.uniform(-3.0, 3.0)
                     longueurs = [r.uniform(0.413, 1.584) for _ in range(4)]
                     relief.rive(self, o, i, a, s, t, longueurs)
-        # La végétation épouse des veines de la paroi, avec des interruptions.
-        for i in range(78):
-            x = 925 + r.uniform(-98, 98)
-            if abs(x - 915) < 7.4:
-                continue
-            a = abs((x - 925) / 7.8)
-            z = -412 - 0.21 * a * a + 6 + r.uniform(-0.271, 1.09)
-            for h in [17.71, 37.62, 60.9]:
-                if r.random() > 0.69 or h > 63 - max(0, a - 7) * 2.1:
-                    continue
-                q = v(x, h + r.uniform(-0.64, 0.28), z)
-                o.boule(q, (4.88, 0.69, 2.33), "aa8560", ROC, 7, 4, 0.219)
-                o.boule(q + Y * 0.56, (4.59, 0.48, 2.299), "7d8637", MOUSSE, 7, 4)
-                for j in range(4):
-                    self.poser(
-                        "Retombee" + str((i + j) % 3),
-                        q + Z * 2.183 + X * (j - 2) * 1.293 + Y * 0.641,
-                        pi / 2,
-                        (1.0, r.uniform(0.75, 1.841), 1.0),
-                    )
+        paroi.placer_lianes(self)
         for i in range(3):
             flore.rideau(self, i)
 

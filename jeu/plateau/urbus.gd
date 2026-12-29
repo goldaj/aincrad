@@ -11,6 +11,7 @@ const PISTES={HERBES:"herbes",CARREFOUR:"croix"}
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
+var gres:=ShaderMaterial.new()
 var feuilles:=ShaderMaterial.new()
 var plafond:=ShaderMaterial.new()
 var lueur:=ShaderMaterial.new()
@@ -27,6 +28,8 @@ enum Portee { HORIZON, HERBE, ARBRE, LIANE }
 
 func construire(p:Node) -> void:
 	prairie.shader=Sol
+	gres.shader=preload("res://plateau/gres_urbus.gdshader")
+	gres.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	departs=p.plan.departs
 	for a:Array in p.plan.contour: contour.append(Vector2(a[0],a[1]))
 	for i in 3:
@@ -52,6 +55,7 @@ func construire(p:Node) -> void:
 	prairie.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	for cle:String in p.MAT.PLANS.values():
 		prairie.set_shader_parameter(cle,p.monde.terre.get_shader_parameter(cle))
+		gres.set_shader_parameter(cle,p.monde.terre.get_shader_parameter(cle))
 		feuilles.set_shader_parameter(cle,p.monde.terre.get_shader_parameter(cle))
 	var voute:=MeshInstance3D.new()
 	var nappe:=PlaneMesh.new()
@@ -190,6 +194,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.shadow_bias=src.shadow_bias
 	soleil.shadow_normal_bias=src.shadow_normal_bias
 	prairie.set_shader_parameter("qualite",Portees.niveau(opt))
+	gres.set_shader_parameter("qualite",Portees.niveau(opt))
 	feuilles.set_shader_parameter("qualite",Portees.niveau(opt))
 	feuilles.set_shader_parameter("vent",opt.vent)
 	feuilles.set_shader_parameter("soir",opt.soir)

@@ -117,6 +117,18 @@ Sur le [dernier palier](passages/tour_sortie.png), les deux vantaux réunissent 
 
 **Pour voir la sortie directement**, choisissez **M → Passages → 002 · Urbus → Porte de la falaise**. En regardant vers la vallée, descendez à gauche. Pour rentrer dans la tour, tournez-vous vers la tête de taureau et appuyez sur **E**. La descente extérieure et le colimaçon intérieur sont deux escaliers distincts.
 
+**Chantier du 002, phase 1** · Les prises suivantes viennent du projet Godot sur PC, au profil Équilibré. [Le premier regard](passages/seuil_sans_tourner.png) est celui de l’arrivée, sans tourner la caméra. Face au sud, deux coupes fleuries encadrent la prairie. Des dentelles en cuivre reprennent le soleil du palier intérieur. Les trois roses incrustées dans les paliers portent huit, six puis quatre grands rayons à mesure que l’on descend.
+
+| En faisant demi-tour | En revenant de la prairie |
+|---|---|
+| [![Le taureau au-dessus de l’anneau et du bois chevillé](passages/seuil_relief_taureau.png)](passages/seuil_relief_taureau.png) | [![Les quatre volées devant le front de grès et les retombées de feuillage](passages/seuil_pied_falaise.png)](passages/seuil_pied_falaise.png) |
+
+Pour retrouver la première image, se placer à deux pas de la rambarde, X 915,07 et Z −401,55 dans le repère d’Urbus, puis regarder au nord en levant les yeux de 18°. Pour la seconde, revenir au point 910, −353 et regarder vers 925, −403 en levant les yeux de 24°. La [tête bovine du prologue de *Barcarolle*](../sources/progressive-3.md) vient du rappel en anglais, encore à vérifier en japonais. Le modelé des paupières, les cornes striées, l’anneau, les pierres émaillées et les ferrures sont des choix de sculpture du projet.
+
+Le [panorama promotionnel d’*Aria*](https://cinema.u-cs.jp/wp-content/uploads/2021/11/SAOP_yuke_visual.jpg), [situé au deuxième plateau par l’équipe du film](https://cinema.u-cs.jp/event/sao-p_sa2/), sert à lire les replats verts au-dessus des pans ocres et la succession des plans dans la brume. La [fiche du 002](../../etages/002.md) consigne l’examen du 28 décembre. Aucun axe du seuil ni gros plan de cette porte n’a été identifié dans les images consultées. L’emplacement des deux petits éperons orientaux et les arbres de la [crête accessible en vol](passages/seuil_vol_dessus.png) sont proposés ici. Le grand fût aperçu sur le panorama reste à localiser.
+
+**État antérieur, avant cette reprise**
+
 | La porte vue depuis le balcon | Les lacets vus de la prairie |
 |---|---|
 | [![Porte en bois à tête de taureau et anneau](passages/urbus_taureau.png)](passages/urbus_taureau.png) | [![Quatre volées de pierre au pied des strates de la falaise](passages/urbus_falaise.png)](passages/urbus_falaise.png) |
@@ -262,6 +274,8 @@ python -B outils/horunka/ressources.py
 ```
 
 En 0.6.1, la réouverture d’[Ascension.blend](../../sources/plateau/Ascension.blend) et d’[Urbus.blend](../../sources/plateau/Urbus.blend) dans Blender 4.5.17 a reproduit à l’octet près les 20 [fichiers de la tour](../../jeu/art/ascension) et les deux [fichiers de la vallée](../../jeu/art/urbus). Le [contrôle de livraison](../../outils/horunka/ressources.py) confrontait alors 193 maillages aux registres [ascension.json](../../jeu/monde/ascension.json) et [urbus.json](../../jeu/monde/urbus.json). Le niveau 1 et les motifs communs restent fournis par la source des passages.
+
+**Reprise du seuil 002.** Dans la [source Blender](../../sources/plateau/Urbus.blend), les lots `Porte`, `Lacets` et `Roches` isolent les travaux du seuil. Les [profils sculptés](../../outils/plateau/urbus_taureau.py) reprennent le principe des anneaux successifs du [tutoriel sur les sections](https://sinestesia.co/blog/tutorials/python-tubes-cilinders/). Les [agrafes et rosaces](../../outils/plateau/urbus_lacets.py) gardent des arêtes à pans courts d’après la [leçon sur le biseau](https://docs.blender.org/manual/en/4.5/modeling/meshes/editing/vertex/bevel_vertices.html). La [falaise](../../outils/plateau/urbus_paroi.py) réunit les assises dans une coupe continue. Les plants reposent sur les triangles supérieurs, avec des rayons d’exclusion inspirés de [l’échantillonnage de Poisson](https://scipython.com/blog/poisson-disc-sampling-in-python/). Le [matériau du grès](../../jeu/plateau/gres_urbus.gdshader) projette les mêmes textures sur trois plans pour conserver la veine sur les retours verticaux. Le jeu prend ses contacts dans les maillages de la porte et de la paroi. Les marches gardent quatre rampes continues.
 
 ### Reproduire les passages
 
