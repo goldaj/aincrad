@@ -1042,7 +1042,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_brume", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_flanc", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1102,6 +1102,8 @@ class Urbus:
         livrer("Foret", "urbus", lots, (-540, -3220, 15), 185., ("Contacts",))
         self._taran()
         self._mare()
+        self._brume()
+        self._craie()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"
@@ -1110,6 +1112,31 @@ class Urbus:
             json.dumps(self.plan, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
         )
 
+
+    def _brume(self):
+        import foret_blender
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        self._nappe("Brume", EST[EST >= LEVANT], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
+        self._nappe("Delta", EST[EST >= 3850], int(SUD.searchsorted(6800)), int(SUD.searchsorted(LIMITE_BOIS)))
+        foret_blender.brume(self)
+        absents = set(self.plan["motifs"]) - set(self.modeles)
+        assert not absents, absents
+        livrer("Brume", "urbus", {"brume": [finir(o) for o in self.lots.values() if o.faces]},
+               (2900, -2350, 15), 180., ("Contacts",))
+
+    def _craie(self, ancien=None):
+        import craie_blender
+        self.lots.clear()
+        mat = preparer()
+        craie_blender.installer(self)
+        if ancien is not None:
+            for cle in ("cimes_spire","contour","pistes","fonds","plans_urbus"):
+                if self.plan[cle] != ancien[cle]:
+                    raise RuntimeError(f"Reconstruction intégrale nécessaire · {cle}")
+        objets = [o.finir(mat) for o in self.lots.values() if o.faces]
+        livrer("Craie", "urbus", {"craie":objets}, (2889, -2160, 8), 85., ("Contacts",))
 
     def _mare(self, ancien=None):
         import mare_blender
@@ -1129,7 +1156,7 @@ class Urbus:
         mat = preparer()
         finir = self._finition(mat)
         self._nappe("Chaussee", EST[EST <= LEVANT], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
-        self._nappe("Orient", EST[EST >= LEVANT], int(SUD.searchsorted(6800)), len(SUD)-1)
+        self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 3850)], int(SUD.searchsorted(6800)), len(SUD)-1)
         self.appuis = self.lot("AppuisTaran", "Contacts")
         import taran_blender
         taran_blender.installer(self)
@@ -1155,7 +1182,19 @@ class Urbus:
 
 if __name__ == "__main__":
     atelier = Urbus()
-    if "--mare-seule" in sys.argv:
+    if "--craie-seule" in sys.argv:
+        racine = Path(sys.argv[sys.argv.index("--") + 1])
+        registre = racine/"jeu/monde/urbus.json"
+        avant = json.loads(registre.read_text(encoding="utf-8"))
+        atelier._craie(avant)
+        produire_contacts(racine)
+        # Seule la hauteur d'eau peut varier sans modifier la carte.
+        for a,b in zip(avant["craie"],atelier.plan["craie"],strict=True):
+            if a["bord"] != b["bord"] or a["centre"] != b["centre"]:
+                raise RuntimeError("Reconstruction intégrale nécessaire · rives")
+            a["eau"] = b["eau"]
+        registre.write_text(json.dumps(avant,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
+    elif "--mare-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])
         atelier._mare(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
         produire_contacts(racine)

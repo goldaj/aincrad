@@ -28,7 +28,12 @@ def _trouee(x, z, r):
     )
 
 
-def _couvert(g):
+def brume(g):
+    g.appuis = g.lot("AppuisBrume", "Contacts")
+    _sous_bois(g, _couvert(g, brume=True))
+
+
+def _couvert(g, brume=False):
     # La V1 donne des centres et une emprise. Le relief de la lèvre,
     # les seuils et les chemins laissent localement tomber les semis.
     cases = {}
@@ -40,7 +45,14 @@ def _couvert(g):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 8410.0 and -204.0 < x < 3760.0 and contient(x, z)):
+            if not (4540.0 < z < 8410.0 and -204.0 < x < 4650.0):
+                continue
+            if (x >= 3280. and (z < 6870. or x >= 3760.)) != brume:
+                continue
+            if not contient(x, z):
+                continue
+            if brume and (hypot(x-4081.,z-5508.)<70. or hypot(x-3886.,z-6091.)<90.
+                          or hypot(x-4450.,z-5090.)<55.):
                 continue
             if x>3260. and hypot(x-3470.,z-7050.) < 152.:
                 continue

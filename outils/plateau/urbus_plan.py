@@ -96,7 +96,37 @@ CONTOUR = [
     [2750, 7260],
     [3280, 7260],
     [3280, 6870],
-    [3760, 6870],
+    [3560, 6870],
+    [3560, 6680],
+    [3690, 6680],
+    [3690, 6410],
+    [3740, 6410],
+    [3740, 5930],
+    [3900, 5930],
+    [3900, 5680],
+    [3965, 5680],
+    [3965, 5340],
+    [4110, 5340],
+    [4110, 5200],
+    [4270, 5200],
+    [4270, 4950],
+    [4563, 4950],
+    [4563, 5220],
+    [4400, 5220],
+    [4400, 5380],
+    [4280, 5380],
+    [4280, 5500],
+    [4210, 5500],
+    [4210, 5880],
+    [4140, 5880],
+    [4140, 6035],
+    [4035, 6035],
+    [4035, 6200],
+    [3980, 6200],
+    [3980, 6680],
+    [3900, 6680],
+    [3900, 7000],
+    [3760, 7000],
     [3760, 7290],
     [3530, 7290],
     [3530, 7400],
@@ -207,7 +237,8 @@ PORTEES = {
     "t-est": 61,
     "corne": 1128,
     "bambou": 1901,
-    "brume": 270,
+    "brume": 2328,
+    "flanc": 115,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -231,7 +262,7 @@ def contient(x, z):
 EST = np.array(
     sorted(
         set(range(-2350, 2776, 25))
-        | set(range(-1800, 3851, 5))
+        | set(range(-1800, 4651, 5))
         | set(range(3475,3506,1)) | set(range(3554,3581,1))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
@@ -300,7 +331,7 @@ class Quartier:
             donnees = troncons[cle]
             self.largeurs[cle] = donnees["largeur_m"]
             abscisses = [p[0] for p in donnees["points"]]
-            if cle in ("bambou", "brume"):
+            if cle in ("bambou", "brume", "flanc"):
                 # La V1 atteint la forêt depuis le nord-est. Partir de la rosace.
                 self.routes[cle].reverse()
                 abscisses = [abscisses[-1] - d for d in reversed(abscisses)]
@@ -400,6 +431,7 @@ class Quartier:
             self.sillons["corne"],
             self.sillons["bambou"],
             self.sillons["brume"],
+            self.sillons["flanc"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -502,6 +534,8 @@ class Quartier:
         h *= rampe((tour-135.)/10.)
         import mare_plan
         mare_plan.relief(self, EST, SUD, h, d)
+        import craie_plan
+        craie_plan.relief(EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -758,12 +792,22 @@ class Quartier:
             ["Platelage courbe",3550,7081,"Deux bois alternent sur la courbe de la rive. Les bornes dessinent le retour au sec."],
             ["Rive nord",3567,7022,"À la sortie des planches, repartir vers l’est pour rejoindre le chemin de brume."],
             ["Chemin de brume",3620,7120,"La piste de la rosace s’infléchit vers le nord. Une sente rejoint le bord de l’eau."],
-            ["Échalier du levant",3741,6879,"La promenade s’arrête avant les gours. La sente repart au sud-ouest vers les arbres."],
+            ["Lisière humide",3741,6879,"La pente conduit au nord vers le ressaut des Filets d’argent. Revenir au sud-ouest pour retrouver la mare."],
+        ])
+        stations.extend([
+            ["Sous les fougères",3888,6382,"La piste file au nord, dans le creux qui sépare la forêt de la falaise claire."],
+            ["Filets d’argent",3889,6110,"La cascade tombe en plusieurs ressauts, à gauche du chemin quand on marche vers la spire."],
+            ["Haut des filets",3886,6068,"Depuis le haut, suivre les coulées sur les seuils de pierre tendre."],
+            ["Gours de craie",4081,5508,"Sept vasques peu profondes bordent le chemin. La sente passe à sec entre la quatrième et la cinquième."],
+            ["Arche de la brume",4428,5114,"Le chemin de la mare passe entre les deux premiers groupes de la spire."],
+            ["Spire orientale",4450,5090,"Se placer à la fourche et regarder au nord-ouest. L’aiguille la plus haute marque la fin du bois humide."],
+            ["Surplomb du flanc",4467,5084,"Laisser l’arche dans le dos. Le chemin tourne vers les roches de droite."],
+            ["Échalier du flanc",4552,5037,"Le prochain tronçon se dirige vers les terrasses du verger."],
         ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4)):
-            piste=self.pistes["bambou" if cle=="roseaux" else cle]
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4)):
+            piste=self.pistes[{"roseaux":"bambou","cascade":"brume"}.get(cle,cle)]
             x, z, _ = piste[i]
             a, b, _ = piste[j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -776,13 +820,17 @@ class Quartier:
         departs["bambou"][3:] = [105.,60.]
         departs["roseaux"][3:] = [2950.-departs["roseaux"][0],7353.-departs["roseaux"][2]]
         departs["brume"] = [3567., 1.355, 7022., -16., 40.]
+        departs["cascade"][3:] = [3886.-departs["cascade"][0],6084.-departs["cascade"][2]]
+        departs["flanc"][3:] = [-19.17,-17.57]
         import mare_plan
+        import craie_plan
         from taran_carte import reseau
         taran = reseau()
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
             mare=mare_plan.plan(self),
+            craie=craie_plan.bassins(),
             montee=epaule,
             taran=json.loads(json.dumps(taran)),
             contour=CONTOUR,

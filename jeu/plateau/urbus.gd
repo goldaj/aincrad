@@ -26,13 +26,16 @@ const ROSACE=221
 const PARVIS=222
 const ROSEAUX=223
 const PONTON=224
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume"}
+const CASCADE=225
+const SPIRE=226
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour",ROSEAUX:"Grands roseaux",PONTON:"Ponton nord",CASCADE:"Filets d’argent",SPIRE:"Spire orientale"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne",ROSEAUX:"roseaux",PONTON:"brume",CASCADE:"cascade",SPIRE:"flanc"}
 var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
 var mare:=ShaderMaterial.new()
+var gours:Dictionary[String,ShaderMaterial]={}
 var roseaux:ShaderMaterial
 var gres:=ShaderMaterial.new()
 var feuilles:=ShaderMaterial.new()
@@ -40,6 +43,7 @@ var plafond:=ShaderMaterial.new()
 var lueur:=ShaderMaterial.new()
 var fanaux:Array[OmniLight3D]=[]
 var filet:=AudioStreamPlayer3D.new()
+var ressauts:Array[AudioStreamPlayer3D]=[]
 var cloches:Array[AudioStreamPlayer3D]=[]
 var crepuscule:=false
 var sonnee:=false
@@ -75,6 +79,13 @@ var champs:Array[Champ]=[]
 func construire(p:Node) -> void:
 	prairie.shader=Sol
 	roseaux=p.surface.duplicate()
+	# Partager le bruit des nuages. Le mode choisit surface, chute ou écume.
+	for nom:String in ["GoursEau","FiletsArgent","EcumeArgent"]:
+		var nappe:=ShaderMaterial.new()
+		nappe.shader=preload("res://plateau/craie_002.gdshader")
+		nappe.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+		nappe.set_shader_parameter("mode_eau",gours.size())
+		gours[nom]=nappe
 	mare.shader=preload("res://plateau/mare_002.gdshader")
 	mare.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	gres.shader=preload("res://plateau/gres_urbus.gdshader")
@@ -99,6 +110,20 @@ func construire(p:Node) -> void:
 	filet.volume_db=-9.
 	filet.panning_strength=.72
 	p.salle.add_child(filet)
+	# Le ruissellement des dalles est plus bas et plus diffus en amont.
+	# Distinguer sa direction de celle de l'écume au pied des chutes.
+	for i in 2:
+		var chute:=AudioStreamPlayer3D.new()
+		chute.stream=filet.stream
+		chute.position=Vector3(3886.,5.09,6109.) if not i else Vector3(3885.,9.2,6094.4)
+		chute.max_distance=38. if not i else 54.
+		chute.unit_size=5.1 if not i else 8.6
+		chute.volume_db=-6.4 if not i else -7.9
+		chute.max_db=-5.4
+		chute.panning_strength=.72
+		chute.pitch_scale=1.09 if not i else .76
+		p.salle.add_child(chute)
+		ressauts.append(chute)
 	# L009 évoque des cloches lentes au crépuscule. La source est placée
 	# dans la bouche de chaque cloche dessinée sur la façade occidentale.
 	for t:Array in p.plan.cloches:
@@ -311,6 +336,9 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.shadow_normal_bias=src.shadow_normal_bias
 	prairie.set_shader_parameter("qualite",Portees.niveau(opt))
 	gres.set_shader_parameter("qualite",Portees.niveau(opt))
+	for nappe:ShaderMaterial in gours.values():
+		nappe.set_shader_parameter("soir",opt.soir)
+		nappe.set_shader_parameter("vent",opt.vent)
 	mare.set_shader_parameter("soir",opt.soir)
 	mare.set_shader_parameter("vent",opt.vent)
 	roseaux.set_shader_parameter("vent_roseaux",opt.vent)
@@ -397,6 +425,11 @@ func suivre(q:Vector3) -> void:
 		var boite:=tour.get_aabb()
 		tour.visible=q.distance_squared_to(q.clamp(boite.position,boite.end))<=portee*portee
 	var recalcul:=not vue.is_finite()
+	for chute in ressauts:
+		var actif:=q.distance_squared_to(chute.position)<pow(chute.max_distance+2.,2.)
+		if actif!=chute.playing:
+			if actif: chute.play()
+			else: chute.stop()
 	var source_proche:=q.distance_squared_to(filet.position)<18.*18.
 	if source_proche!=filet.playing:
 		if source_proche: filet.play()

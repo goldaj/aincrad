@@ -92,6 +92,9 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\parvis_mobile" -- --abor
 python -B outils/horunka/controle_isole.py $jeu "$essai\ponton" -- --abords --mare
 python -B outils/horunka/controle_isole.py $jeu "$essai\roseaux" -- --abords --mare --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\roseaux_mobile" -- --abords --mare --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\craie" -- --abords --craie
+python -B outils/horunka/controle_isole.py $jeu "$essai\filets" -- --abords --craie --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\filets_mobile" -- --abords --craie --album --leger
 python -B outils/plateau/urbus_carte.py --chemins --verifier
 python -B outils/horunka/controle_isole.py $jeu "$essai\labyrinthe" --delai 1200 -- --ascension --labyrinthe
 python -B outils/horunka/controle_isole.py $jeu "$essai\branches" -- --ascension --labyrinthe --annexes

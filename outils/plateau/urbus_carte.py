@@ -145,6 +145,16 @@ def fond(plan):
             ],
             fill="#827663",
         )
+    # Même découpe au bord de la piste que sur les huit nappes d'eau.
+    for bassin in plan["craie"]:
+        dessin.polygon([pixel(*p) for p in bassin["bord"]],fill="#489f9d",outline="#d5ecd5")
+    for x in (3882.,3886.,3891.):
+        dessin.line([pixel(x+2.,6068.),pixel(x-1.,6085.),pixel(x+3.,6109.)],fill="#b5f3ed",width=2)
+    for x,h,z in sorted(plan["cimes_spire"],key=lambda s:s[1]):
+        u,v = pixel(x,z)
+        r = 2+h*.14
+        dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
+        dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
     from mare_plan import rive
     for echelle,ton in ((1.075,"#c6b577"),(1.013,"#a3d8b7"),(1.,"#639c99"),(.876,"#45818d"),(.61,"#35697e")):
         dessin.polygon([pixel(*rive(tau*i/128,echelle)) for i in range(128)],fill=ton)
@@ -183,7 +193,7 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "ouest-haut"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "ouest-haut"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))

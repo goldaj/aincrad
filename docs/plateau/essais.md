@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La piste de brume et la spire
+
+Le [chemin entre les vasques](passages.md#de-la-mare-à-la-spire-par-les-filets-dargent) porte la surface accessible à **12,4654 km² sur 77,2882** en projection horizontale. Le contour inclut 92 des 129 centres, soit 71,32 %. Il contient 32 071,33 m sur 57 366,74 m de pistes de surface, soit 55,91 %. Sur ces tracés, 36 sont entiers, 6 partiels et 6 extérieurs. L’aire, les abscisses et les centres mesurent trois couvertures différentes. La piste de brume compte 467 stations d’échantillonnage et le début du flanc 24. Les mêmes coordonnées se lisent depuis la mare dans le sens inverse de la V1.
+
+Le premier export de la bande a révélé un import de module manquant. Après correction, le premier essai visuel donnait cinq échecs de zoom. La vue d’ensemble persistait au-delà du dernier repère de la mare. En marche le passage central était praticable, mais le profil droit au point 216 rencontrait le débord de la première dalle de la cascade. Le pied du ressaut a été rétréci et décalé, les bords plantés et la matière de l’eau reprise. La cote du bassin a été relevée de 4,706 à 4,984 m après comparaison à la hauteur du terrain. Le défilement des filets suit le temps croissant mesuré dans les UV exportés.
+
+Après ces corrections, l’album du projet passe **38 contrôles et 26 vues**. Le parcours à pied passe **80 contrôles**. Les cinq trajets totalisent 4 884,55 m, sans choc, reprise ou appui perdu. Les 1 401 sondes du profil de brume sont libres, avec un écart maximal de 12,1 mm. Les huit vasques ont un fond portant. Neuf sondes sur chacune des huit cimes précèdent un atterrissage par G sur la plus haute, à +31,16 m. Douze lignes de jonction sont continues en XYZ et UV0. La vérification des ressources couvre 55 banques, 712 maillages, 58 248 centres d’arbres distincts dans les plantations, 11 559 positions du champ des chemins et 2 825 165 triangles dans 13 650 blocs. Les petits aulnes fixes de la berge appartiennent aux maillages. Le contrôle de proximité sonore vient après cette série. L’écoute au casque reste ouverte.
+
 ## Les troncs sur la limite des secteurs
 
 Le 29 décembre, sur le périmètre de la mare, le format SU03 reprend les 1 304 810 triangles de terrain et 1 302 107 faces de contact du décor. [Principe et exceptions](passages.md#contacts-du-terrain-du-002). Vérification des **2 606 917 triangles** par relecture des GLB et décompression des 12 895 blocs. Le fichier passe de 10 942 295 à 20 938 496 octets. À la porte de la falaise, 15 803 faces de cette famille sont actives dans 37 blocs, dont un permanent.

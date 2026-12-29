@@ -99,7 +99,7 @@ def verifier_labyrinthe(registre, vallee):
 
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
     profil = {
@@ -186,14 +186,14 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 80
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 88
             or len(vallee["marome"]["acces"]) != 22
             or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
             or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
             or pistes["dorsale"][0][:2] != vallee["annexes"][1][-1]
             or pistes["dorsale"][-1] != [1095, 950, 2.46]
             or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "ouest-haut"}
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "ouest-haut"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]
             or pistes["creux"][-1] != pistes["liaison"][0]
@@ -206,6 +206,9 @@ def verifier_abords(art, vallee):
             or any(pistes[a][-1] != pistes[b][0] for a,b in (("paves","taran"),("taran","t-est"),("t-est","corne")))
             or pistes["corne"][-1] != [2245,8120,0] or pistes["bambou"][0] != [2140,8060,4.39]
             or pistes["bambou"][-1] != pistes["brume"][0] or len(pistes["bambou"])!=382
+            or len(pistes["brume"])!=467 or pistes["flanc"][0]!=pistes["brume"][-1]
+            or len(vallee["craie"])!=8 or len(vallee["cimes_spire"])!=8
+            or any(len(b["bord"])!=72 for b in vallee["craie"])
             or len(vallee["mare"]["ponton"])!=170 or len(vallee["mare"]["lampes"])!=3
             or vallee["mare"]["sentes"]["nord"][-1]!=vallee["mare"]["ponton"][0]
             or vallee["mare"]["sentes"]["sud"][-1]!=vallee["mare"]["ponton"][-1]
@@ -223,7 +226,7 @@ def verifier_abords(art, vallee):
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa", "traverse", "paves", "taran", "t-est", "corne", "bambou", "roseaux", "brume"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa", "traverse", "paves", "taran", "t-est", "corne", "bambou", "roseaux", "brume", "cascade", "flanc"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]
@@ -237,6 +240,8 @@ def verifier_abords(art, vallee):
         position = [depart[0], depart[2]]
         if cle=="roseaux":
             ligne=[pistes["bambou"][233]]
+        elif cle=="cascade":
+            ligne=[pistes["brume"][214]]
         elif cle=="brume":
             ligne=[[*vallee["mare"]["ponton"][0],1.30]]
         else:

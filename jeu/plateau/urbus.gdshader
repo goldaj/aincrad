@@ -226,6 +226,24 @@ void fragment() {
 			prairie=mix(prairie,prairie*vec3(.471,.554,.674),ruisselet);
 			m.rugosite=mix(m.rugosite,.141,max(ruisselet,frais*.55));
 		}
+		if (rue.x>3780. && rue.y>4960. && rue.y<6230.) {
+			// Le dépôt de craie déborde du bord des gours en plaques
+			// irrégulières. L'eau assombrit les couronnes d'herbe.
+			vec2 cuve=rue-vec2(4081.,5508.);
+			cuve=vec2(cuve.x-.51*cuve.y,cuve.y*.32);
+			vec2 chute=(rue-vec2(3886.,6095.))*vec2(.73,.463);
+			float eau=min(length(cuve),length(chute)*.74);
+			float rive=eau+5.4*(foin-.52)+4.28*(grain-.49);
+			float depot=1.-smoothstep(6.,14.,rive);
+			float mousse=1.-smoothstep(12.,22.,rive);
+			prairie=mix(prairie,prairie*vec3(.446,.673,.864),mousse);
+			prairie=mix(prairie,vec3(.45,.352,.207)*(.27+.77*ep+.52*grain),depot*(.28+.648*lit));
+			poudre*=1.-depot*(.148+.3*foin);
+			// Sous les pitons, un éventail de sable roux se mêle au gazon.
+			float graviers=length((rue-vec2(4450.,5090.))*vec2(1.,.863))+11.*(grain-.5)+23.*(ep-.5);
+			float roux=1.-smoothstep(22.,58.,graviers);
+			prairie=mix(prairie,vec3(.421,.194,.079)*(.24+.81*lit+.39*foin),roux*(.43+.47*grain));
+		}
 		if(rue.x < -389. && !sud_ouest) {
 			// Les plages de paille se défont devant les bancs de grès,
 			// puis les derniers brins roux cèdent la place au sable.
