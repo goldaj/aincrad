@@ -38,7 +38,7 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, COUTURE, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
@@ -46,6 +46,7 @@ import urbus_rues as rues
 import urbus_falaise as falaise
 import urbus_abords as abords
 import urbus_savane as savane
+import urbus_pont as pont
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -121,23 +122,24 @@ class Urbus:
         return v(x, self.carte.mesure(x, z) + h, z)
 
     def terrain(self):
-        # Le bord des deux banques est une rangée complète de sommets.
+        # Les trois banques se partagent les mêmes lignes à leur jonction.
         # Chaque cellule appartient à une seule pièce, sans bande superposée.
         for nom, colonnes in (
             ("Prairie", EST[EST >= COUTURE]),
             ("Ouest", EST[EST <= COUTURE]),
         ):
-            self._nappe(nom, colonnes)
+            self._nappe(nom, colonnes, 0, int(SUD.searchsorted(LISIERE)))
+        self._nappe("Sud", EST, int(SUD.searchsorted(LISIERE)), len(SUD) - 1)
         self._limites()
 
-    def _nappe(self, nom, colonnes):
+    def _nappe(self, nom, colonnes, nord, sud):
         # Conserver tous les triangles de la vue. Seul le contact dans
         # l'enceinte et dans une bande d'appui hors des murs est utile.
         q = self.carte
         debut = int(EST.searchsorted(colonnes[0]))
         bord = self.plan["contour"]
         visites = {}
-        for j in range(len(SUD) - 1):
+        for j in range(nord, sud):
             z, fin = float(SUD[j]), float(SUD[j + 1])
             intervalles = sorted(
                 a
@@ -174,7 +176,7 @@ class Urbus:
                     o.uv.extend(uv[k] for k in face)
         assert sum(len(o.faces) for o, _, _ in visites.values()) == 2 * (
             len(colonnes) - 1
-        ) * (len(SUD) - 1)
+        ) * (sud - nord)
         for o, _, _ in visites.values():
             o.types = [PLEIN] * len(o.faces)
             o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
@@ -982,6 +984,7 @@ class Urbus:
         ville.installer(self)
         metiers.installer(self)
         savane.installer(self)
+        pont.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         ouest = {
@@ -991,9 +994,13 @@ class Urbus:
                 ("Relief_Ouest", "AppuisOuest", "GresSavane", "Echalier_desert")
             )
         }
+        sud = {k for k in self.lots if k.startswith(
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_liaison", "TablierSud")
+        )}
         lots = {
+            "sud": [o.finir(mat) for k, o in self.lots.items() if o.faces and k in sud],
             "vallee": [
-                o.finir(mat) for k, o in self.lots.items() if o.faces and k not in ouest
+                o.finir(mat) for k, o in self.lots.items() if o.faces and k not in ouest and k not in sud
             ],
             "ouest": [
                 o.finir(mat) for k, o in self.lots.items() if o.faces and k in ouest

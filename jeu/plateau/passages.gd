@@ -286,8 +286,8 @@ func _coque(banque:Dictionary) -> void:
 		var m:=MeshInstance3D.new()
 		m.mesh=mesh
 		m.material_override=jour if nom.begins_with("Issues") else surface
-		if vallee and nom.begins_with("Relief_"): m.material_override=vallee.prairie
-		if vallee and (nom in ["Roches","Talus"] or nom.begins_with("GresSavane")): m.material_override=vallee.gres
+		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
+		if vallee and (nom in ["Roches","Talus"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom=="EauAbreuvoir":
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/abreuvoir.gdshader")
@@ -374,11 +374,12 @@ func vers_urbus(id:int) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
-	if not banques.has_all(["vallee","quartiers","ouest"]) or d.is_empty():
+	_charger("sud",true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -402,6 +403,8 @@ func vers_urbus(id:int) -> void:
 	var ville:=Time.get_ticks_usec()
 	_coque(banques.ouest)
 	var ouest:=Time.get_ticks_usec()
+	_coque(banques.sud)
+	var sud:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
@@ -420,7 +423,7 @@ func vers_urbus(id:int) -> void:
 	jeu.interface.hud.avis(avis,5.2)
 	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
 		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
-		"presentation":(Time.get_ticks_usec()-ouest)*.001}
+		"sud":(sud-ouest)*.001,"presentation":(Time.get_ticks_usec()-sud)*.001}
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
@@ -549,6 +552,20 @@ func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 func appui(q:Vector3) -> Vector3:
 	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*30.,COUCHE)
 	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
+	# Certains rayons sur la diagonale exacte de deux triangles manquent
+	# les deux faces. Interpoler seulement entre deux contacts voisins
+	# du même corps, de hauteur compatible et de pente praticable.
+	if vallee and choc.is_empty():
+		var rive:Dictionary={}
+		for dx in [-.002,.002]:
+			rayon.from=q+Vector3.RIGHT*dx
+			rayon.to=rayon.from-Vector3.UP*30.
+			var voisin:=get_world_3d().direct_space_state.intersect_ray(rayon)
+			if voisin.is_empty() or voisin.normal.y<.75: return Vector3.INF
+			if not rive.is_empty():
+				if voisin.rid!=rive.rid or absf(voisin.position.y-rive.position.y)>.0036: return Vector3.INF
+				return Vector3(q.x,(voisin.position.y+rive.position.y)*.5+.061,q.z)
+			rive=voisin
 	if choc.is_empty() or choc.normal.y<.75: return Vector3.INF
 	return choc.position+Vector3.UP*.061
 

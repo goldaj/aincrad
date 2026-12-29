@@ -14,13 +14,44 @@ CENTRE = (-1000, 0, -3950)
 # Les deux plaines gardent leur repère commun. Une ligne complète de
 # sommets assure le raccord entre deux banques, à l'écart de la porte.
 COUTURE = -425
+LISIERE = 900
 CONTOUR = [
     [-244, -463],
     [1094, -463],
     [1094, 293],
     [135, 293],
     [135, 419],
-    [-135, 419],
+    [55, 419],
+    [55, 624],
+    [-144, 624],
+    [-144, 797],
+    [-296, 797],
+    [-296, 918],
+    [-480, 918],
+    [-480, 1055],
+    [-638, 1055],
+    [-638, 1258],
+    [-818, 1258],
+    [-818, 1398],
+    [-967, 1398],
+    [-967, 1446],
+    [-1260, 1446],
+    [-1260, 1280],
+    [-1073, 1280],
+    [-1073, 1100],
+    [-979, 1100],
+    [-979, 968],
+    [-826, 968],
+    [-826, 874],
+    [-682, 874],
+    [-682, 780],
+    [-547, 780],
+    [-547, 642],
+    [-435, 642],
+    [-435, 477],
+    [-264, 477],
+    [-264, 388],
+    [-135, 388],
     [-135, 293],
     [-244, 293],
     [-467, 293],
@@ -52,7 +83,10 @@ PORTEES = {
     "vallon": 700,
     "desert": 80,
     "croix": 180,
-    "ravin": 80,
+    "ravin": 1129,
+    "pont": 114,
+    "creux": 321,
+    "liaison": 50,
     "marome": 125,
 }
 
@@ -72,6 +106,7 @@ EST = np.array(
         set(range(-2350, 2201, 25))
         | set(range(-1800, 1101, 5))
         | set(range(-1680, -1570, 2))
+        | set(range(-875, -784, 1))
         | {
             *range(-63, -51, 2),
             *range(63, 102, 2),
@@ -83,8 +118,9 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 1501, 25))
-        | set(range(-470, 906, 5))
+        set(range(-750, 1851, 25))
+        | set(range(-470, 1501, 5))
+        | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
     )
@@ -177,6 +213,10 @@ class Quartier:
             self.sillons["herbes"],
             self.sillons["vallon"],
             self.sillons["desert"],
+            self.sillons["ravin"][16:],
+            self.sillons["pont"],
+            self.sillons["creux"],
+            self.sillons["liaison"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
                 a, b = s - u, r - v
@@ -194,7 +234,7 @@ class Quartier:
         self.rayons = []
         self.sud = np.full_like(h, 1.0e6)
         for cle in ("croix", "ravin", "marome"):
-            voie = np.asarray(self.sillons[cle])
+            voie = np.asarray(self.sillons[cle][:24] if cle == "ravin" else self.sillons[cle])
             u, v = voie[0, :2]
             a, b = voie[-1, :2] - voie[0, :2]
             longueur = hypot(a, b)
@@ -207,6 +247,9 @@ class Quartier:
             self.sud = np.minimum(self.sud, ecart)
             cote_v1 = np.interp(f, np.linspace(0.0, 1.0, len(voie)), voie[:, 2])
             h += (cote_v1 - h) * rampe((12.0 - ecart) / 8.0) * rampe((d - 4.0) / 6.0)
+        # Coupe du pont naturel. Le profil de la marche à +6 m reste sur
+        # la pierre. La seconde surface porte le sol du ravin à -4 m.
+        self._faille(x, z, h)
         # C037 : les cinq mètres sont mesurés entre le fond du vallon et
         # le replat au nord. Garder une lèvre franche et une rampe libre
         # sur le côté ouest, sans déplacer l'axe du passage.
@@ -237,6 +280,15 @@ class Quartier:
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
         self.u[(d > 12) & (self.u < 0)] = -13
         self.v = np.clip(d, 0, 14)
+
+    def _faille(self, x, z, haut):
+        u = ((z-1130) - (x+830)) * 0.7071067811865476
+        v = ((z-1130) + (x+830)) * 0.7071067811865476
+        bord = np.abs(u) + rampe((np.abs(v)-6.5)/14.) * (
+            1.28*np.cos(.156*v) + .61*np.sin(.41*v+.12*u))
+        influence = rampe((230.-np.abs(v))/65.) * rampe((38.-np.abs(u))/12.)
+        roche = -4. + 10.*rampe((bord-9.85)/7.6)
+        haut += (roche-haut)*influence
 
     def mesure(self, x, z, source=None):
         # Même diagonale que dans le maillage qui porte la capsule du visiteur.
@@ -321,7 +373,7 @@ class Quartier:
             [
                 "Carrefour des pâtures",
                 *self.pistes["croix"][-1][:2],
-                "Au sud d’Urbus, la piste se divise près de l’abreuvoir. Seuls les départs sont ouverts.",
+                "Après l’abreuvoir, prendre à droite pour la faille et le pont naturel.",
             ],
             [
                 "Les grandes herbes",
@@ -347,9 +399,13 @@ class Quartier:
                 735,
                 "Depuis la rive nord, regarder le fond du vallon. Remonter par le côté ouest.",
             ],
+            ["Pâtures du sud-ouest", -395, 790, "Les deux rives de la faille sont couvertes d’herbes sèches."],
+            ["Ravin", -790, 1090, "Le sentier franchit la roche. Le lit du ravin est dix mètres plus bas."],
+            ["Pont naturel", -830, 1130, "Depuis le lit, regarder les bancs de pierre se rejoindre au-dessus du passage."],
+            ["Creux aux arbustes", -1110, 1380, "Au-delà du pont, la terre descend entre les arbres bas."],
         ]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]

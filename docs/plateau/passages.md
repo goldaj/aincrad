@@ -233,7 +233,7 @@ La prochaine passe porte sur les détails à l’intérieur de ce contour. Garde
 
 ### La savane et le vallon des deux roches
 
-**Chantier du 002, 29 décembre.** Depuis la porte ouest, suivre la route au milieu des grandes herbes. Elle rejoint la savane après 1 014 m puis redescend sur 700 m entre les roches. Au fond, le chemin tourne vers les terres nues. Les 80 premiers mètres de cette troisième piste sont ouverts. Sur la carte des passages, les boutons **Savane de l’ouest** et **Vallon des deux roches** donnent accès à la fin de chaque grand tronçon. Le plan du 002 comporte désormais quinze étapes et six accès.
+**Chantier du 002, 29 décembre.** Depuis la porte ouest, suivre la route au milieu des grandes herbes. Elle rejoint la savane après 1 014 m puis redescend sur 700 m entre les roches. Au fond, le chemin tourne vers les terres nues. Les 80 premiers mètres de cette troisième piste sont ouverts. Sur la carte des passages, les boutons **Savane de l’ouest** et **Vallon des deux roches** donnent accès à la fin de chaque grand tronçon. Cette première extension portait le plan du 002 à quinze étapes et six accès.
 
 | [Les hautes gerbes, premier virage](passages/savane_gerbes.png) | [Les grands arbres de la savane](passages/savane_ombelles.png) |
 |---|---|
@@ -248,6 +248,16 @@ Le replat est au nord du coude. Pour l’atteindre à pied, suivre la piste vers
 | [![Joints de grès et petites touffes dans les ressauts](passages/savane_pied_replat.png)](passages/savane_pied_replat.png) | [![Au pied du guet, la piste reste visible derrière la lèvre](passages/savane_guet.png)](passages/savane_guet.png) |
 
 Pour retrouver ce regard en jeu, se placer environ neuf mètres au sud du repère 15, juste avant le décrochement. Viser le milieu du sentier puis faire un pas de côté et regarder [vers Urbus, à l’est](passages/savane_guet_est.png). L’examen depuis la hauteur des yeux laisse ouverte la vue plus basse du texte.
+
+### Le pont naturel et le creux aux arbustes
+
+Depuis la sortie sud d’Urbus, à la fourche, prendre à droite entre les touffes de chaume. La piste ondule sur 1 128 m dans les pâtures. Arrivé au bord, regarder à gauche puis longer la faille de quelques pas pour voir le jour sous le pont. Passer sur le dos de pierre et suivre la descente sur 321 m jusqu’au creux. Le départ **Pont naturel** mène sur la rive nord-est. **Creux aux arbustes** rejoint l’autre bout du sentier. Les [dix-neuf étapes et huit départs](passages/pont_plan_pont.png) sont répartis sur le plan entre Urbus, Savane et Pâtures.
+
+La [description anglaise dans Rondo](../../etages/002.md) place un creux bordé d’arbres bas après le franchissement. Le fond et le tablier sont séparés de 10 m d’après le témoin chinois, sous réserve du japonais. Les 30 pieds anglais laissent la dimension incertaine ([D276](../divergences.md)). La [V1](../cartes/002-v1/donnees/traces.json) fixe l’axe à −45°, 43 m sur 12 pour le rocher et 113,14 m pour la piste de rive à rive. L’arche irrégulière, le grès et les racines sont nos choix. Aucune planche consultée ne fixe ce cadrage. L’arche du jeu Echoes reste distincte.
+
+À la verticale du centre local (−830, 1 130), le lit est à −4 m, la traversée à +6 m. Pour descendre, décoller avec **F** du côté libre, se placer au-dessus du fond et atterrir avec **G**. La marche passe sous la voûte dans les deux sens. La remontée lointaine vers le sud reste à raccorder. La petite dépression à la sortie du pont et la grande cuvette du sud sont deux lieux différents.
+
+La construction suit le [tutoriel Blender sur les raccords entre boucles](https://docs.blender.org/manual/en/4.2/modeling/meshes/editing/edge/bridge_edge_loops.html). Les sections fermées de l’intrados et du dos du pont sont raccordées dans le même ordre, avec un relief propre à chaque appui. Les rives, les contacts de la voûte et la nappe du fond restent éditables dans la source Blender.
 
 ## Reconnaissance et raccords
 

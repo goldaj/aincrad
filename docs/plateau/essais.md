@@ -2,6 +2,12 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Des pâtures au creux · Phase 6
+
+Le 29 décembre, la poursuite de la piste au sud raccorde le pont et le creux. La [carte du jeu](passages/pont_plan_pont.png) regroupe les départs par région. La vérification géométrique des GLB retient 328 sommets et 327 segments à X = −425 sur 1 650 m puis 792 sommets et 791 segments à Z = 900 sur 4 550 m, en position et en UV, jonction triple comprise. Le contour contient 37 centres parmi les 129 de la V1 et 7 214,45 m de tracés de surface sur 57 366,74 m. Cela mesure une emprise, pas la qualité de chaque lieu.
+
+Le premier sondage a manqué quatre contacts sur la diagonale de triangles à plat. En cas d’échec dans la vallée, le rayon est repris 2 mm de chaque côté. Il faut deux faces praticables du même corps à moins de 3,6 mm d’écart vertical. Le pont retrouve ses 78 appuis sur 26 profils. L’essai du pont passe 34 contrôles dont 96 m à pied sous le tablier dans chaque sens et deux atterrissages à la même verticale. Parcours des abords 169/169 et chargement 14/14 dans le projet. Album 31/31 et 26 vues après déplacement d’une caméra initialement sur la pente. À la sortie, le bosquet de la V1 paraît trop lointain pour border le creux.
+
 ## Finition du vallon · Phase 7
 
 Le 29 décembre, le premier essai après le relief a trouvé un contrefort en travers de la voie au point 120. Le générateur réserve désormais la distance à la piste, la demi-longueur d’un segment et la largeur du passage avant de construire chaque avancée. Les 423 points testés dans le vallon redeviennent libres. Le parcours dédié passe 34 contrôles. Il atteint à pied la lèvre sud du guet, sonde le regard vers le fond et revient par la rampe ouest. Depuis le point local (−1 640, 9,647, 744,101), le rayon atteint (−1 640, 3,2, 750) sans obstacle. [Positions et rendus](passages.md#la-savane-et-le-vallon-des-deux-roches).
@@ -9,6 +15,33 @@ Le 29 décembre, le premier essai après le relief a trouvé un contrefort en tr
 Le relief lointain est visible au-delà de l’enceinte de la visite. La construction des contacts s’arrête désormais à une bande de sécurité de 16 m autour du contour, cellules tangentes comprises. Les trois scènes sont demandées ensemble. Les 506 176 triangles du terrain ont été comparés dans les GLB avant et après découpage, indépendamment de leur ordre. Mêmes positions, même orientation et mêmes coordonnées UV, dont 266 112 triangles du côté d’Urbus et 240 064 à l’ouest. Parmi eux, 186 508 conservent une surface de contact. L’épreuve de jointure contrôle toujours les 352 segments.
 
 Dans le projet sans écran, deux séries dédiées de trois réouvertures donnent 3,42 / 3,56 / 3,48 s avant puis 2,24 / 2,07 / 2,40 s après. Le poids principal reste la construction des contacts. Les deux changements sont mesurés ensemble. Un premier passage avec d’autres travaux simultanés allait de 6,27 à 10,96 s avant le découpage. Ces résultats ne garantissent pas le temps de transition sur une machine occupée. Après découpage, les 2 591 840 comparaisons du relais des lots sont conformes. L’album du secteur donne 33 contrôles et 28 prises de vue. La traversée générale du projet compte 149 contrôles réussis.
+
+### Export Windows avec le vallon
+
+Essais sur le binaire du chantier `a53d2f7` avant la branche du pont. Sous Windows, 162 contrôles d’ascension, 45 de raccord, 149 des abords, 34 du vallon, 14 de chargement et 37 de stéréo simulée réussis. Médiane des trois réouvertures à 1,95 s. L’écoute, le casque physique et les essais sur un PC plus puissant restent ouverts.
+
+Trois passages de chaque export dans un ordre alterné, mêmes conditions de vue que [la comparaison précédente](#mesures-sur-les-exécutables-avant-le-prolongement-à-louest). La GTX 1070 travaille sur une machine partagée. Les deux valeurs sont les médianes de la durée médiane et du 95ᵉ centile, en millisecondes par image.
+
+| Poste | Avant la savane | Avec la savane |
+|---|---:|---:|
+| Jardin du 001 | 9,58 / 10,20 | 9,35 / 18,87 |
+| Nef du 001 | 7,45 / 8,55 | 7,25 / 8,65 |
+| Falaise | 11,29 / 12,00 | 12,29 / 13,73 |
+| Marché | 12,81 / 13,43 | 13,96 / 15,68 |
+| Place | 11,57 / 11,79 | 13,75 / 21,14 |
+| Balcon | 9,35 / 9,79 | 9,41 / 19,70 |
+| Sortie | 9,35 / 9,82 | 10,39 / 13,69 |
+| Carrefour | 11,01 / 11,31 | 12,52 / 16,26 |
+| Pâture | 10,23 / 10,54 | 11,66 / 14,84 |
+| Coude | 11,78 / 12,11 | 13,99 / 15,49 |
+| Herbes | 9,80 / 10,22 | 12,04 / 12,34 |
+| Raccord | — | 11,37 / 11,80 |
+| Grandes herbes | — | 10,47 / 10,68 |
+| Savane | — | 10,74 / 11,02 |
+| Goulet | — | 8,67 / 9,08 |
+| Vallon | — | 8,24 / 8,59 |
+
+Le témoin du jardin, où la géométrie n’a pas changé, signale une forte variabilité. Les mesures ne suffisent pas à attribuer les pics au seul agrandissement. La hausse des appels à l’ouest de la ville est réelle. Au troisième passage, la sortie à hauteur des herbes passe de 435 à 874 appels dans la même direction. Reprendre le découpage et la mise en visibilité sans raccourcir les portées.
 
 ## De la porte ouest au vallon · Phase 6
 

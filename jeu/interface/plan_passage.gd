@@ -13,6 +13,7 @@ var cap:=0.
 var mini:=false
 var trace:=true
 var accent:=-1
+var selection:Array=[]
 var emprise:Rect2
 var paysage:Texture2D
 var en_haut:=false
@@ -182,6 +183,7 @@ func _draw() -> void:
 	var crete:=en_haut and pas<1.6
 	if crete: _ponts()
 	for i in plan.stations.size():
+		if not mini and not selection.is_empty() and not i in selection: continue
 		if crete and (mini or accent<0): break
 		if crete and i!=accent: continue
 		var t:Array=plan.stations[i]
@@ -198,6 +200,8 @@ func _draw() -> void:
 				if i==11: cible=q+Vector2(-14.,-31.)
 				if i==13: cible=q+Vector2(12.,35.)
 				if i==14: cible=q+Vector2(0.,-37.)
+				if i==16: cible=q+Vector2(-28.,-27.)
+				if i==17: cible=q+Vector2(36.,19.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
 				cible+=Vector2(34. if cible.x<size.x*.5 else -34.,0.)
 			if cible!=q:

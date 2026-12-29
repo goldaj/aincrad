@@ -1,4 +1,4 @@
-"""Contrôler le raccord des sols de la vallée et de l’ouest après export Blender.
+"""Contrôler les raccords de terrain après export Blender, avec le sud si son GLB existe.
 
 Les GLB du projet portent directement les positions locales X, Y, Z.
 Comparer les arêtes réellement indexées, même si plusieurs sommets GLB
@@ -14,8 +14,9 @@ from pathlib import Path
 from struct import Struct, unpack_from, error as ErreurBinaire
 
 
-X = -425.0
+X, Z = -425.0, 900.0
 NORD, SUD = -750.0, 1500.0
+OUEST, EST = -2350.0, 2200.0
 
 
 def exiger(ok, message):
@@ -23,7 +24,7 @@ def exiger(ok, message):
         raise ValueError(message)
 
 
-def triangles(glb):
+def triangles(glb, prefixe):
     """Lire les seuls accesseurs du relief dans le GLB mappé en lecture seule."""
     magic, version, taille, n, nature = unpack_from("<4sIII4s", glb)
     exiger((magic, version, taille, nature) == (b"glTF", 2, len(glb), b"JSON"), "En-tête GLB")
@@ -59,7 +60,8 @@ def triangles(glb):
         if "mesh" not in noeud:
             continue
         mesh = doc["meshes"][noeud["mesh"]]
-        if not noeud.get("name", mesh.get("name", "")).startswith("Relief_"):
+        nom = noeud.get("name", mesh.get("name", ""))
+        if nom != prefixe and not nom.startswith(prefixe + "_"):
             continue
         exiger(
             i in racines and not {"translation", "rotation", "scale", "matrix"}.intersection(noeud),
@@ -77,73 +79,107 @@ def triangles(glb):
                 yield (pos(ids[0]), pos(ids[1]), pos(ids[2])), ids, uv
 
 
-def bord(faces, sens):
-    """sens = +1 pour la vallée, −1 pour l’ouest. Angles mesurés vers l’intérieur."""
-    sommets, segments, angles = {}, [], defaultdict(list)
-    for points, ids, uv in faces:
-        distance = min(sens * (p[0] - X) for p in points)
-        if distance > 0:
-            continue
-        exiger(distance == 0, f"Débordement sur l’autre secteur · {points}")
+class Rive:
+    """Un côté d’une ligne X ou Z constante, éventuellement alimenté par plusieurs banques."""
+
+    def __init__(self, axe, cote, sens, debut, fin):
+        self.axe, self.cote, self.sens = axe, cote, sens
+        self.debut, self.fin = debut, fin
+        self.nom = f"{'XYZ'[axe]} = {cote} m"
+        self.sommets, self.segments, self.angles = {}, [], defaultdict(list)
+
+    def ajouter(self, points, ids, uv):
         a, b, c = points
+        axe, autre, sens, cote = self.axe, 2 - self.axe, self.sens, self.cote
+        distance = min(sens * (a[axe] - cote), sens * (b[axe] - cote), sens * (c[axe] - cote))
+        if distance > 0:
+            return
+        exiger(distance == 0, f"Débordement sur l’autre secteur · {self.nom} · {points}")
         exiger(
             (b[2] - a[2]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[2] - a[2]),
             f"Face inversée ou plate · {points}",
         )
         coupe = []
-        for i, (x, h, z) in enumerate(points):
-            if x != X:
+        for i, p in enumerate(points):
+            if p[axe] != cote:
                 continue
-            valeur = (x, h, z, *uv(ids[i]))
-            exiger(all(map(isfinite, valeur)) and NORD <= z <= SUD, "Sommet de bord invalide")
-            exiger(sommets.setdefault(z, valeur) == valeur, f"Hauteur ou UV0 divergent à Z = {z}")
-            coupe.append(z)
-            angles[z].append(
-                sorted(atan2(points[k][2] - z, sens * (points[k][0] - X)) for k in (i - 1, (i + 1) % 3))
+            t = p[autre]
+            valeur = (*p, *uv(ids[i]))
+            exiger(
+                all(map(isfinite, valeur)) and self.debut <= t <= self.fin, f"Sommet de bord invalide · {p}"
+            )
+            exiger(self.sommets.setdefault(t, valeur) == valeur, f"Hauteur ou UV0 divergent à {p}")
+            coupe.append(t)
+            self.angles[t].append(
+                sorted(
+                    atan2(points[k][autre] - t, sens * (points[k][axe] - cote)) for k in (i - 1, (i + 1) % 3)
+                )
             )
         if len(coupe) == 2:
-            segments.append(sorted(coupe))
-    precedent = NORD
-    for a, b in sorted(segments):
-        exiger(a == precedent, f"Trou ou recouvrement entre Z = {precedent} et {a}")
-        precedent = b
-    exiger(
-        precedent == SUD and len(sommets) == len(segments) + 1, f"Bord incomplet · dernier Z = {precedent}"
-    )
-    # Une face peut manquer ou se superposer en ne touchant la coupe que par un coin.
-    for z, parts in angles.items():
-        precedent = 0 if z == NORD else -pi / 2
-        for a, b in sorted(parts):
-            exiger(a == precedent, f"Trou ou recouvrement autour du sommet Z = {z}")
+            self.segments.append(sorted(coupe))
+
+    def controler(self):
+        precedent = self.debut
+        for a, b in sorted(self.segments):
+            exiger(a == precedent, f"{self.nom} · trou ou recouvrement entre {precedent} et {a}")
             precedent = b
-        exiger(precedent == (0 if z == SUD else pi / 2), f"Éventail incomplet à Z = {z}")
-    return sommets
+        exiger(
+            precedent == self.fin and len(self.sommets) == len(self.segments) + 1,
+            f"{self.nom} · bord incomplet, dernier sommet à {precedent}",
+        )
+        # Détecter aussi les trous ne touchant la coupe que par un coin de triangle.
+        for t, parts in self.angles.items():
+            precedent = 0 if t == self.debut else -pi / 2
+            for a, b in sorted(parts):
+                exiger(a == precedent, f"{self.nom} · trou ou recouvrement autour du sommet {t}")
+                precedent = b
+            exiger(
+                precedent == (0 if t == self.fin else pi / 2),
+                f"{self.nom} · éventail incomplet au sommet {t}",
+            )
 
 
-def verifier(dossier):
-    bords = []
-    for nom, sens in (("vallee", 1), ("ouest", -1)):
-        with (
-            (dossier / (nom + ".glb")).open("rb") as f,
-            mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as glb,
-        ):
-            try:
-                bords.append(bord(triangles(glb), sens))
-            except ValueError as exc:
-                raise ValueError(f"{nom}.glb · {exc}") from exc
-    a, b = bords
-    for z in sorted(a.keys() | b.keys()):
-        if a.get(z) != b.get(z):
-            raise ValueError(f"Écart à Z = {z} · vallée {a.get(z)} · ouest {b.get(z)}")
-    print(
-        f"X = {X} m · {len(a)} sommets XYZ et UV0 identiques · {len(a) - 1} segments continus sur {SUD - NORD} m"
-    )
+def relever(fichier, prefixe, *rives):
+    """Parcourir chaque fichier une seule fois, même au raccord de trois secteurs."""
+    with fichier.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as glb:
+        try:
+            for face in triangles(glb, prefixe):
+                for rive in rives:
+                    rive.ajouter(*face)
+        except (ValueError, KeyError, IndexError, ErreurBinaire) as exc:
+            raise ValueError(f"{fichier.name} · {exc}") from exc
+
+
+def comparer(a, b):
+    a.controler()
+    b.controler()
+    for t in sorted(a.sommets.keys() | b.sommets.keys()):
+        if a.sommets.get(t) != b.sommets.get(t):
+            raise ValueError(f"{a.nom} · écart à {t} · {a.sommets.get(t)} / {b.sommets.get(t)}")
+    n = len(a.sommets)
+    print(f"{a.nom} · {n} sommets XYZ et UV0 identiques · {n - 1} segments continus sur {a.fin - a.debut} m")
+
+
+def verifier(dossier, sud=False):
+    sud = sud or (dossier / "sud.glb").exists()
+    est, ouest = (Rive(0, X, sens, NORD, Z if sud else SUD) for sens in (1, -1))
+    # Les deux quarts de tour du nord doivent former un seul éventail au raccord en T.
+    nord = [Rive(2, Z, -1, OUEST, EST)] if sud else []
+    relever(dossier / "vallee.glb", "Relief_Prairie", est, *nord)
+    relever(dossier / "ouest.glb", "Relief_Ouest", ouest, *nord)
+    comparer(est, ouest)
+    if sud:
+        bas = Rive(2, Z, 1, OUEST, EST)
+        relever(dossier / "sud.glb", "Relief_Sud", bas)
+        comparer(nord[0], bas)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--racine", type=Path, default=Path(__file__).resolve().parents[2])
+    cli.add_argument("--sud", action="store_true", help="Exiger la présence du troisième GLB.")
+    args = cli.parse_args()
     try:
-        verifier(cli.parse_args().racine / "jeu/art/urbus")
-    except (ValueError, KeyError, IndexError, OSError, ErreurBinaire) as exc:
+        verifier(args.racine / "jeu/art/urbus", args.sud)
+    except (ValueError, OSError) as exc:
         cli.error(str(exc))

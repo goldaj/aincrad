@@ -8,8 +8,10 @@ const HERBES=203
 const CARREFOUR=204
 const SAVANE=205
 const VALLON=206
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert"}
+const PONT=207
+const CREUX=208
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison"}
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
@@ -75,6 +77,7 @@ func construire(p:Node) -> void:
 	var l:Dictionary=p.plan.largeurs
 	prairie.set_shader_parameter("largeurs",Vector4(l.croix,l.ravin,l.marome,l.herbes))
 	prairie.set_shader_parameter("ouest",Vector2(l.vallon,l.desert))
+	prairie.set_shader_parameter("midi",Vector3(l.pont,l.creux,l.liaison))
 	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
 	feuilles.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	prairie.set_shader_parameter("bruit",p.monde.ambiance.bruit)

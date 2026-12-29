@@ -47,6 +47,11 @@ var souterrain:=""
 var montrer_trace:=true
 var bouton_passages:Button
 var vue_urbus:Button
+# Les indices stables sont ceux du plan et gardent le même numéro sur
+# la carte, dans la liste et dans la légende de la vue de région.
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18]}
+var lieux_002:Array[Button]=[]
+var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
 var retour_halte:Button
 var pistes: Array[RefCounted]=[]
@@ -684,9 +689,28 @@ func _zoom_urbus(quartier:bool) -> void:
 	else: carte.cadrer()
 	vue_urbus.text="Vue vallée" if quartier else "Vue de la ville"
 
+func _groupe_002(i:int) -> void:
+	for j in secteurs_002.size():
+		var tab:=secteurs_002[j]
+		var membres:Array=PARCOURS_002[tab.text]
+		var actif:bool=i in membres
+		tab.modulate=Color.WHITE if actif else Color("94adbb")
+		if not actif: continue
+		carte.selection=membres
+		for k in lieux_002.size():
+			var b:=lieux_002[k]
+			b.visible=k in membres
+			if b.visible: b.position.y=180.+membres.find(k)*27.
+		carte.queue_redraw()
+
+func _ouvrir_groupe_002(nom:String) -> void:
+	var i:int=PARCOURS_002[nom][0]
+	_voir_etape(i,carte.plan.stations[i])
+
 func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
 	if souterrain=="Urbus":
+		_groupe_002(i)
 		_zoom_urbus(i>=2 and i<9)
 
 	carte.queue_redraw()
@@ -739,43 +763,51 @@ func _plan_passage() -> void:
 	if souterrain=="Urbus":
 		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Urbus    ·    Savane et vallon"
 	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
-	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
+	secteurs_002.clear()
+	lieux_002.clear()
+	if souterrain=="Urbus":
+		for nom:String in PARCOURS_002:
+			var r:=Rect2(644+134*secteurs_002.size(),137,127,33)
+			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
+			secteurs_002.append(bouton)
+	else:
+		_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
 	var ys:=177.
-	var deux_listes:bool=souterrain=="Urbus" and d.stations.size()>11
-	var lignes:=ceili(d.stations.size()*.5) if deux_listes else int(d.stations.size())
+	var groupes:bool=souterrain=="Urbus"
+	var lignes:=9 if groupes else int(d.stations.size())
 	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
-	if deux_listes: pas_etape=29
+	if groupes: pas_etape=27
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
 		if souterrain=="Tour" and i==2 and d.get("numero",1)<20: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
 		var zone:=Rect2(644,ys+i*pas_etape,395,pas_etape-3)
-		if deux_listes:
-			zone=Rect2(644 if i<lignes else 846,ys+(i%lignes)*pas_etape,193,pas_etape-3)
-		var libelle:="%d   %s"%[i+1,nom] if deux_listes else "  %d     %s"%[i+1,nom]
+		var libelle:="  %d     %s"%[i+1,nom]
 		var b:=_bouton(panneau,libelle,zone,
 				func():_voir_etape(i,t),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size",13 if deux_listes else 15)
-		if deux_listes: b.size=zone.size
+		b.add_theme_font_size_override("font_size",14 if groupes else 15)
+		if groupes:
+			b.size=zone.size
+			lieux_002.append(b)
 		b.mouse_entered.connect(func():_voir_etape(i,t))
 		b.focus_entered.connect(func():_voir_etape(i,t))
-	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,79,15,CLAIR)
+	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,61 if groupes else 79,14 if groupes else 15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if souterrain=="Tour" and d.get("numero",1)<20:
 		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
-	_label(panneau,"Voyager vers un accès extérieur",645,481 if deux_listes else 524,391,34,16,OR,gras)
+	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
 	for j in acces.size():
 		var id:=int(acces[j])
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
-		if deux_listes: cadre.position.y-=43.
+		if groupes: cadre=Rect2(644+(j%2)*202,516+floori(j*.5)*36,193,32)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
 		if double_colonne:
 			b.add_theme_font_size_override("font_size",15)
-			if deux_listes: b.size=cadre.size
+			if groupes: b.size=cadre.size
 		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
 	var depart:=0
@@ -788,6 +820,7 @@ func _plan_passage() -> void:
 				proche=distance
 				depart=i
 	if carte.en_haut:
+		_groupe_002(4)
 		_zoom_urbus(true)
 		legende.text="À +40 m, les sept ponts relient le bord de la ville à la dalle centrale au-dessus de l’arche. Les lieux de la liste sont en contrebas."
 	else:

@@ -57,7 +57,7 @@ def verifier_geometrie(art=ART):
 
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     profil = {
         "schema": "scene-3d/1",
@@ -104,13 +104,17 @@ def verifier_traversee(art=ART):
 def verifier_abords(art, vallee):
     """Contrôle léger lors de la livraison, sans dépendance de dessin."""
     pistes = vallee["pistes"]
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 15
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert"}
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 19
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison"}
+            or pistes["ravin"][-1] != pistes["pont"][0]
+            or pistes["pont"][-1] != pistes["creux"][0]
+            or pistes["creux"][-1] != pistes["liaison"][0]
+            or any(t[2] != 6 for t in pistes["pont"])
             or pistes["herbes"][-1] != pistes["vallon"][0]
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]
