@@ -11,9 +11,9 @@ float portee_des_lampes(vec2 f) {
 			vec2 ecart=f-151.61*vec2(sin(az),cos(az));
 			for(int k=0;k<2;k++){
 				vec2 q=vec2(dot(ecart,vec2(-.991,-.133)),dot(ecart,vec2(-.133,.991)));
-				float flou=.411+.019*abs(q.x);
+				float flou=.406+.021*abs(q.x);
 				float reel=1.-smoothstep(2.021,2.469+flou,abs(q.y));
-				rideau=max(rideau,reel*fenetre(q.x,-79.,.04,7.23));
+				rideau=max(rideau,reel*fenetre(q.x,-114.,.04,12.76));
 				ecart.x=f.x+sin(az)*151.61;
 			}
 		}
@@ -46,16 +46,18 @@ vec3 braise(vec3 teinte, vec3 base, vec3 p, vec3 n, float r, float d) {
 	float lumiere=exp(-length((p.xz-vec2(2869.75,2863.713))*vec2(.121,.173)));
 	float foyer=.251+.832*lit+.441*patine;
 	foyer*=1.-.618*creux;
-	foyer*=.373+.941*lumiere;
+	foyer*=.421+.853*lumiere;
 	foyer*=1.-.509*marche;
-	vec3 pierre=vec3(.125,.012,.024)*foyer*mix(.67,1.173,voile)+vec3(.014,.004,.011);
+	vec3 pierre=vec3(.133,.011,.029)*foyer*mix(.67,1.173,voile)+vec3(.014,.004,.011);
 	pierre*=.672+.654*pow(max(.011,grain(p.xz*.109)),.67);
 	vec3 retrait=vec3(.028,.002,.009)*(cuivre*.64+.819);
 	vec3 mur=vec3(.019,.003,.013)+min(.869,valeur)*vec3(.234,.023,.047);
 	float brillant=pow(max(0.,dot(n,normalize(vec3(.337,.238,.832)))),3.16);
 	vec3 bronze=mur*(.613+1.83*brillant)*(.515+.511*cuivre+.416*patine);
-	bronze+=vec3(.119,.01,.022)*(.397+.776*brillant);
-	bronze+=vec3(.484,.088,.132)*brillant*smoothstep(.08,.38,n.y);
+	bronze+=vec3(.084,.009,.018)*(.379+.676*brillant);
+	float arceau=pow(max(0.,dot(n,normalize(vec3(.384,.139,.896)))),5.893);
+	bronze*=.44+.389*arceau+.214*patine;
+	bronze+=vec3(.417,.073,.114)*brillant*smoothstep(.08,.38,n.y);
 	float pied=length(f-vec2(32.053,-202.378));
 	float pilier=1.-smoothstep(1.619,1.836,pied);
 	float tailloir=smoothstep(.49,.74,n.y)*(1.-smoothstep(.487,.634,p.y));
@@ -85,7 +87,11 @@ vec3 cuivres(vec3 teinte, vec3 base, vec3 p, vec3 n, float a, float d) {
 	float terebinthe=grain(p.xz*.124+clairs*.12);
 	float oxyde=.464+.731*clairs+.365*terebinthe;
 	float taches=exp(-abs(terebinthe-.562)*16.86);
-	float dallage=.884+.192*grain(p.xz*.039)+.334*(bris-.5);
+	float assise=floor(a/.971);
+	float angle=floor(uv.x*(assise+.5)*.527+mod(assise,2.)*.5);
+	float carre=grain(vec2(angle,assise)*.106);
+	float dallage=.763+.297*grain(p.xz*.043)+.296*(bris-.5)+.163*carre;
+	dallage*=1.-.161*(1.-smoothstep(.056,.118,abs(fract(a/.971)-.5)));
 	float trait=1.-smoothstep(.3,1.12,abs(mod(a+.12,14.)-7.));
 	float tour=1.-smoothstep(.26,1.14,abs(cos(uv.x*42.)*a*.028));
 	vec3 mosa=vec3(.524,.247,.131)*dallage*(1.-.078*trait-.061*tour)*oxyde;
@@ -98,16 +104,17 @@ vec3 cuivres(vec3 teinte, vec3 base, vec3 p, vec3 n, float a, float d) {
 	suite+=vec3(.016,.003,.008)*pavage*(1.-pan)*smoothstep(15.,58.,f.y);
 	if (pavage>.01) suite*=1.-pavage*.691*portee_des_lampes(f);
 	suite*=1.-pavage*.367*exp(-abs(f.x+.187*f.y-10.715)*.035)*smoothstep(.01,51.,f.y);
-	suite*=1.-.816*bandeau;
+	suite*=1.-.712*bandeau;
 	suite*=1.-.419*pavage*fenetre(a,148.52,209.,9.)*(1.-pan);
 	suite*=1.-.241*pavage*fenetre(a,156.,196.,7.14)*pan;
 	// Les lampes captent le même jour rasant sur le fût et sur leurs bagues.
 	float lanterne=fenetre(a,147.2,156.1,2.1)*smoothstep(.338,.942,p.y)*smoothstep(68.,84.,f.y);
 	float bronze=smoothstep(-.479,.724,dot(n,normalize(vec3(-.479,.551,-.629))));
 	float eclat=pow(max(0.,dot(n,normalize(vec3(-.637,.154,-.751)))),6.);
-	vec3 veille=vec3(.084,.042,.032)+min(base,vec3(1.))*vec3(.782,.461,.236)*bronze;
-	veille+=vec3(.247,.163,.113)*eclat;
-	suite=mix(suite,veille*(.37+.66*pan),lanterne*.783);
+	vec3 veille=vec3(.056,.026,.016)+min(base,vec3(1.))*vec3(.616,.341,.18)*bronze;
+	veille+=vec3(.203,.127,.073)*eclat;
+	veille*=1.-.692*exp(-abs(p.y-2.084)*1.48)-.496*exp(-abs(p.y-1.153)*3.76);
+	suite=mix(suite,veille*(.31+.636*pan),lanterne*.907);
 	// Les bas-reliefs au pied du portail prennent la couleur des
 	// dalles émaillées par réflexion. Le seuil lui-même demeure bleu.
 	float eteint=1.-smoothstep(.12,.247,base.b-base.r);
@@ -133,13 +140,21 @@ vec3 cuivres(vec3 teinte, vec3 base, vec3 p, vec3 n, float a, float d) {
 	vec3 calotte=vec3(f.x,(p.y-73.127)*1.4112,f.y);
 	float rg=length(calotte);
 	vec3 cf=normalize(calotte);
-	float demi=pow(max(0.,dot(cf,normalize(vec3(-.365,.919,-.446)))),18.);
-	vec3 flamme=vec3(.036,.011,.007)+vec3(.358,.134,.056)*smoothstep(-.047,.836,-cf.x);
+	float demi=pow(max(0.,dot(cf,normalize(vec3(-.317,.764,-.541)))),20.);
+	vec3 flamme=vec3(.072,.027,.014)+vec3(.316,.116,.052)*smoothstep(-.34,.864,-cf.x);
 	float pli=pow(abs(cos(atan(f.x,f.y+.001)*10.)),82.);
 	flamme*=.914+.171*(1.-pli)+.135*cos(atan(f.x,f.y+.001)*20.);
-	flamme+=demi*vec3(1.47,.924,.381);
+	flamme+=demi*vec3(1.19,.783,.473);
 	campanile=mix(campanile,flamme,fenetre(rg,5.982,6.918,.281)*smoothstep(71.78,72.359,p.y)*.923);
-	campanile+=vec3(.208,.098,.039)*eclaire*smoothstep(71.3,77.13,p.y);
+	campanile+=vec3(.142,.075,.033)*eclaire*smoothstep(71.3,77.13,p.y);
+	float lanternon=smoothstep(66.45,67.26,p.y)*(1.-smoothstep(71.24,72.23,p.y));
+	campanile*=1.-.527*lanternon;
+	campanile*=1.-.264*fenetre(p.y,55.971,58.616,.24);
+	campanile+=vec3(.28,.231,.169)*cadran*smoothstep(.072,.631,base.r);
+	campanile*=1.-.491*exp(-abs(p.y-57.973)*3.232);
+	float tige=smoothstep(22.,44.,p.y)*(1.-smoothstep(56.,58.,p.y));
+	campanile=mix(campanile,campanile*vec3(.761,.702,.653)+vec3(.083,.038,.007),tige);
+	campanile*=1.-.388*lanternon;
 	suite=mix(suite,campanile,horloge);
 	vec3 final_soleil=mix(teinte,suite,soir*(1.-smoothstep(220.,273.,a)));
 	return braise(final_soleil,base,p,n,a,d);
@@ -179,6 +194,25 @@ vec3 pierre_arrivee(vec3 teinte, vec3 p, vec3 n, float d) {
 	vec3 ivoire=mix(vec3(.168,.156,.095),vec3(1.13,1.08,.88),smoothstep(-.312,.387,-n.x+n.y*.67));
 	dalle=mix(dalle,ivoire*frotte,.816*pinacle*smoothstep(.839,1.442,p.y));
 	dalle+=vec3(.274,.218,.204)*tige*smoothstep(3.125,4.271,p.y)*(.241+.715*versant);
+	// Deux faces se lisent de biais au débouché du palier.
+	float patine=fenetre(p.y,4.418,12.737,.17)*tige;
+	float rehaut=1.-smoothstep(.14,.431,abs(tablier.x));
+	float soir_face=smoothstep(-.362,.748,dot(n,vec3(.5572,.053,.83038)));
+	vec3 eclat=mix(vec3(.382,.233,.206),vec3(1.03,.957,.784),soir_face);
+	dalle*=mix(vec3(1.),eclat,patine*.787);
+	dalle+=vec3(.163,.132,.086)*patine*rehaut*soir_face;
+	// Seuil calcaire et ombres des pinacles, dans les axes de la stèle.
+	float palier=fenetre(p.y,.62,.856,.082)*smoothstep(.611,.933,n.y);
+	float sole=1.-smoothstep(2.94,3.126,abs(tablier.x));
+	float patine_sol=.846+.172*grain(.730*tablier)+.164*grain(.201*tablier);
+	float plan=palier*sole;
+	dalle=mix(dalle,dalle*vec3(.83,.914,.614)*patine_sol+vec3(.019,.046,.023),.823*plan);
+	vec2 relatif=tablier-vec2(sign(tablier.x)*2.504,sign(tablier.y)*2.656);
+	float projection=clamp(dot(relatif,vec2(.123,-.696)),.0,1.0);
+	float ombre=length(relatif-projection*vec2(.238,-1.371));
+	dalle*=1.-.486*(1.-smoothstep(.155,.312,ombre))*plan;
+	float haut_pierre=1.-smoothstep(.342,.591,n.y);
+	dalle*=1.-.384*pinacle*haut_pierre;
 	float emmarchement=fenetre(tablier.y,3.09,4.521,.099)*(1.-smoothstep(.751,.865,p.y));
 	dalle*=1.-emmarchement*(.216+.267*(1.-max(0.,n.y)));
 	dalle+=vec3(.058,.096,.073)*smoothstep(.828,.99,n.y)*(1.-smoothstep(2.84,3.1,tablier.y));

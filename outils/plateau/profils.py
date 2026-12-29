@@ -160,3 +160,27 @@ def proportionner(m, debut, echelles, pivot=(0.0, 0.0, 0.0)):
     for i, directions in m.normales.items():
         if i >= debut:
             m.normales[i] = [tuple(V((x / sx, y / sz, z / sy)).normalized()) for x, y, z in directions]
+
+
+def relever_linteau(m, pied, hauteur, couronne, levee):
+    """Répartir la levée d'un linteau entre deux assises fixes.
+
+    Le raccord a une tangente commune aux trois niveaux. La dérivée du
+    polynôme 3t² − 2t³ est comprise entre 0 et 1,5. Le contrôle initial
+    interdit donc le retournement des normales, même dans une corniche.
+    """
+    if not pied < hauteur < couronne or 1.5 * abs(levee) >= min(hauteur - pied, couronne - hauteur):
+        raise ValueError("Levée incompatible avec les assises")
+
+    def courbe(z):
+        span = hauteur - (pied if z <= hauteur else couronne)
+        t = 1.0 + (z - hauteur) / span
+        if t <= 0.0:
+            return z, 1.0
+        return z + levee * t * t * (3 - 2 * t), 1.0 + levee * 6 * t * (1 - t) / span
+
+    for i, directions in m.normales.items():
+        for j, (x, y, z) in enumerate(directions):
+            _, pente = courbe(m.sommets[i + j][2])
+            directions[j] = tuple(V((x, y, z / pente)).normalized())
+    m.sommets[:] = [(x, y, courbe(z)[0]) for x, y, z in m.sommets]

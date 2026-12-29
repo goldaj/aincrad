@@ -725,6 +725,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** La seconde lecture des lieux du 001 commence par les [Sources](../plateau/terrain.md#deuxième-lecture-des-sources). Les deux berges restent accessibles après éclaircissage des prés. Les cinq comparaisons locales ont été remplacées après contrôle en Équilibré. La capture de la cascade envoyée au téléphone conserve la version d’étape antérieure.
 
+**Assistant.** Le [parvis du Fer Noir](../plateau/bati.md#relire-le-parvis-depuis-le-dallage-et-depuis-le-ciel) a été repris depuis les deux images pointées par le propriétaire. Le contrôle a ensuite porté sur la stèle, les travées du palais, la galerie et la tour-horloge. Neuf comparaisons locales ont été remplacées. Les écarts encore lisibles sur la vue de biais et les sorties latérales sont consignés dans la fiche.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

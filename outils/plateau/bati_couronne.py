@@ -5,7 +5,7 @@ from math import cos, sin, tan, pi, tau
 from maillage import GRÈS, LAITON, BLOC, ÉMAIL, FER
 from bati_formes import ASSISE, IVOIRE, BRONZE, OR, FER_NOIR
 from bati_galerie import plafond, soleil
-from profils import tour, cercle, cintre, voussure, proportionner
+from profils import tour, cercle, cintre, voussure, proportionner, relever_linteau
 
 ROSE = "ffe1d2"
 CHAIR = "e9b9a2"
@@ -43,11 +43,13 @@ def pilier(m, x, z, f=1.0, lampe=False):
     centre = x, 0, z
     n = m.echelle(36, 24, 12) if m.code.startswith("Terrasse") else m.echelle(20, 12, 8)
 
+    # Le tore supérieur se détache du bas des meurtrières. Réserver
+    # au marcheur exactement la même semelle et le même rayon au sol.
     def profil(couples, teinte, mat):
         tour(m, centre, [(y, f * r) for y, r in couples], teinte, mat, n, nuance=0.025)
 
     if not m.lisible:
-        profil([(-1.3, 1.215), (2.03, 1.22), (9.83, 0.68), (11.15, 1.16), (12.48, 1.38)], OCHRE, LAITON)
+        profil([(-1.3, 1.215), (2.94, 1.22), (9.83, 0.63), (11.15, 1.16), (12.48, 1.38)], OCHRE, LAITON)
         return
     profil(
         [
@@ -60,18 +62,25 @@ def pilier(m, x, z, f=1.0, lampe=False):
             (1.56, 1.214),
             (1.734, 1.253),
             (1.896, 1.234),
-            (2.07, 1.21),
+            (2.054, 1.165),
+            (2.147, 1.098),
+            (2.301, 1.066),
+            (2.491, 1.079),
+            (2.564, 1.153),
+            (2.714, 1.272),
+            (2.881, 1.304),
+            (2.937, 1.299),
         ],
         BRONZE,
         LAITON,
     )
     profil(
         [
-            (2.038, 1.21),
-            (2.2, 1.139),
-            (5.4, 0.969),
-            (8.2, 0.771),
-            (9.41, 0.63),
+            (2.937, 1.299),
+            (3.194, 1.217),
+            (5.4, 0.979),
+            (8.2, 0.683),
+            (9.41, 0.579),
             (9.83, 0.646),
             (10.31, 0.707),
             (10.67, 0.931),
@@ -87,7 +96,10 @@ def pilier(m, x, z, f=1.0, lampe=False):
         (1.216, 1.212, 0.032),
         (1.387, 1.062, 0.083),
         (1.711, 1.18, 0.067),
-        (2.049, 1.223, 0.071),
+        (2.086, 1.133, 0.09),
+        (2.342, 1.047, 0.112),
+        (2.553, 1.131, 0.08),
+        (2.94, 1.263, 0.09),
         (9.492, 0.681, 0.069),
         (10.7, 1.0, 0.102),
         (11.167, 1.113, 0.092),
@@ -119,66 +131,76 @@ def pilier(m, x, z, f=1.0, lampe=False):
 
 
 def pied_du_parvis(m, z):
-    """Socle cylindrique haut, deux tores et bulbe juste au-dessus du regard."""
-    n = m.echelle(40, 26, 14)
+    """Deux panses repoussées et trois joncs, jusqu'au sommier du portique."""
+    n = m.echelle(52, 30, 14)
     centre = (0, 0, z)
-    tons = ("8c714a", "bda36c", "cfad74")
+    tons = ("947848", "b89e68", "cfad74")
     q = 1.023 if z < 5 else 1.0
 
     def profil(couples, c):
-        tour(m, centre, [(y, r * q) for y, r in couples], c, LAITON, n, nuance=0.009)
+        tour(m, centre, [(y, r * q) for y, r in couples], c, LAITON, n, nuance=0.018)
 
+    # La semelle garde le rayon de l'appui jusqu'au-dessus de la tête.
     profil(
         [
             (-1.35, 2.171),
-            (2.262, 2.171),
-            (2.398, 2.132),
-            (2.493, 2.021),
-            (2.611, 1.889),
-            (2.74, 1.83),
-            (2.863, 1.925),
-            (2.972, 2.071),
-            (3.173, 2.26),
-            (3.39, 2.372),
-            (3.645, 2.498),
-            (3.861, 2.479),
-            (4.034, 2.369),
-            (4.179, 2.236),
-            (4.39, 2.178),
-            (4.786, 2.177),
-            (5.022, 2.264),
-            (5.317, 2.342),
-            (5.564, 2.442),
-            (5.77, 2.508),
+            (0.246, 2.171),
+            (0.321, 2.166),
+            (2.513, 2.166),
+            (2.634, 2.153),
+            (2.711, 2.108),
+            (2.799, 1.918),
+            (2.872, 1.823),
+            (2.97, 1.82),
+            (3.042, 1.883),
+            (3.154, 2.065),
+            (3.329, 2.251),
+            (3.512, 2.366),
+            (3.718, 2.418),
+            (3.941, 2.449),
+            (4.132, 2.437),
+            (4.239, 2.394),
+            (4.345, 2.266),
+            (4.416, 2.196),
+            (5.437, 2.191),
+            (5.586, 2.262),
+            (5.736, 2.477),
+            (5.942, 2.619),
+            (6.138, 2.687),
+            (6.351, 2.723),
+            (6.642, 2.697),
         ],
         tons[0],
     )
     profil(
         [
-            (5.768, 2.508),
-            (6.073, 2.497),
-            (6.417, 2.206),
-            (7.63, 1.512),
-            (9.312, 1.044),
-            (9.803, 0.952),
-            (10.237, 1.023),
-            (10.496, 1.212),
-            (10.782, 1.573),
-            (11.057, 1.932),
-            (11.143, 2.283),
-            (11.31, 2.285),
-            (11.514, 2.591),
-            (11.911, 2.632),
+            (6.642, 2.697),
+            (6.769, 2.587),
+            (6.856, 2.569),
+            (7.029, 2.681),
+            (7.272, 2.722),
+            (7.783, 2.707),
+            (9.312, 2.545),
+            (10.182, 2.472),
+            (10.356, 2.431),
+            (10.602, 2.263),
+            (10.697, 2.214),
+            (11.103, 2.223),
+            (11.214, 2.359),
+            (11.435, 2.403),
+            (11.612, 2.624),
+            (11.91, 2.643),
         ],
         tons[1],
     )
     for y, r, e, c in (
-        (4.128, 2.238, 0.155, tons[1]),
-        (4.504, 2.174, 0.143, tons[1]),
-        (4.87, 2.204, 0.123, tons[1]),
-        (5.89, 2.512, 0.11, tons[0]),
-        (10.384, 1.183, 0.136, tons[0]),
-        (11.25, 2.287, 0.149, tons[2]),
+        (2.895, 1.804, 0.051, tons[1]),
+        (4.512, 2.199, 0.139, tons[1]),
+        (4.878, 2.202, 0.157, tons[1]),
+        (5.264, 2.191, 0.133, tons[1]),
+        (6.819, 2.578, 0.052, tons[0]),
+        (10.795, 2.241, 0.098, tons[0]),
+        (11.218, 2.348, 0.138, tons[2]),
     ):
         if m.lisible:
             cercle(m, (0, y, z), q * r, e, c, LAITON, n, frontal=False, pans=m.echelle(8, 6, 4))
@@ -229,10 +251,10 @@ def profil_clef(m):
     """Demi-baie outrepassée. Le col bas ne suit pas le rayon du grand arc."""
     n = m.echelle(15, 9, 6)
     return (
-        [(1.881, 12.069), (1.881, 13.66)]
+        [(1.673, 12.069), (1.673, 13.76)]
         + [
-            (4.158 * cos(a), 17.135 + 3.236 * sin(a))
-            for a in (-1.071 + (pi / 2 + 1.071) * i / n for i in range(n))
+            (4.29 * cos(a), 17.135 + 3.236 * sin(a))
+            for a in (-1.155 + (pi / 2 + 1.155) * i / n for i in range(n))
         ]
         + [(0, 20.371)]
     )
@@ -474,6 +496,7 @@ def arcades(m):
     # Rehausser uniquement l'arcade, en gardant les raccords au sol et
     # l'angle des claveaux voisins. Dans le maillage Blender Z est vertical.
     proportionner(m, 0, (1.0, 1.132, 1.0))
+    relever_linteau(m, 3.61, 13.68, 26.48, 1.418)
 
 
 def ajour(m):

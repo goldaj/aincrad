@@ -134,14 +134,14 @@ def calotte(m):
             (62.469, 0.8),
             (64.057, 0.304),
             (64.770, 0.857),
-            (65.841, 0.371),
+            (65.841, 0.463),
             (69.720, 0.029),
         ],
         "a88859",
         LAITON,
         m.echelle(24, 14, 8),
     )
-    m.fut((-1.775, 72.74, z), (1.775, 72.74, z), 0.143, 0.143, ETAIN, FER, 8)
+    m.fut((-1.775, 72.74, z), (1.775, 72.74, z), 0.188, 0.188, ETAIN, FER, 8)
     auvent(m)
     for s in (-1, 1):
         # Deux tours portées par les flancs du porche. Les pointes restent

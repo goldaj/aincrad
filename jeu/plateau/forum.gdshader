@@ -7,7 +7,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 vec3 verriere(vec3 oeil, vec3 r, vec3 dessous) {
 	float h=r.y;
 	float nuages=moutons(oeil,r);
-	float haut=smoothstep(.116,.519,h+.241*(nuages-.51)+.021);
+	float haut=smoothstep(.116,.488,h+.223*(nuages-.51)+.028);
 	float eclair=1.-smoothstep(.231,.813,h);
 	float traits=smoothstep(.371,.814,nuages);
 	float rides=moutons(oeil+vec3(91.,11.,-31.),normalize(r*vec3(1.,.616,1.)));
@@ -21,16 +21,41 @@ vec3 verriere(vec3 oeil, vec3 r, vec3 dessous) {
 	matin+=vec3(.076,.097,.083)*traits+vec3(.33,.352,.354)*haut*(marbrure-.51)+nervures*haut;
 	matin+=vec3(.024,.087,.08)*(1.-smoothstep(.217,.718,h));
 	matin*=1.-.533*smoothstep(.28,.769,h)*(1.-.77*nuages);
-	matin=mix(matin,dessous*vec3(.62,1.12,1.24),.024+.101*haut);
-	float feu=clamp(.185+.34*r.x-.298*h+.091*(nuages-.5),0.,1.);
-	float ambre=clamp(1.069+(.446*r.x-.902*h)+.089*(nuages-.5)+.059*(rides-.45),.03,1.);
-	vec3 orage=mix(vec3(.063,.066,.059),vec3(.439,.141,.04),smoothstep(.211,.676,ambre));
+	matin=mix(matin,dessous*vec3(.62,1.12,1.24),.023+.065*haut);
+	float coulures=grain(vec2(.113*r.x+.021*rides,.774*h+.044*nuages));
+	matin+=vec3(.042,.106,.091)*(1.-smoothstep(.162,.525,h));
+	matin*=.985-.138*smoothstep(.275,.527,h)+(.426*coulures-.196)*haut;
+	vec2 etendue=vec2(r.x*.129,r.y*.804)+.03*nuages;
+	float panaches=.729*grain(etendue)+.271*grain(2.13*etendue+.023*nuages);
+	float gloire=smoothstep(.393,.736,panaches+.032*fissures);
+	vec3 canopee=mix(vec3(.101,.282,.543),vec3(.495,.762,.888),gloire);
+	canopee+=vec3(.08,.121,.113)*(marbrure-.519)+.106*fissures*panaches;
+	matin=mix(matin,canopee,.696*smoothstep(.32,.709,h));
+	float transparence=smoothstep(.331,.53,h);
+	matin=mix(matin,vec3(.386,.732,.888)+.193*(gloire-.29),.327*transparence);
+	matin*=1.-.199*exp(-abs(h-.561)*8.22)*smoothstep(.441,.882,panaches);
+	vec2 pente=r.xy*vec2(.237,1.083)+vec2(.022*rides,.013*nuages);
+	float nuage_haut=grain(pente);
+	float plumes=smoothstep(.372,.71,nuage_haut+.177*(grain(1.9*pente)-.57));
+	float aurore=1.-smoothstep(.471,.504,h);
+	matin*=1.-.191*aurore*smoothstep(.314,.486,h);
+	matin+=vec3(.078,.132,.065)*plumes*(1.-smoothstep(.366,.745,h));
+	matin*=1.-vec3(.183,.138,.049)*smoothstep(.681,.77,h)*plumes;
+	float feu=clamp(.25+.45*r.x-.371*h+.076*(nuages-.5),0.,1.);
+	float ambre=clamp(1.094+(.443*r.x-.963*h)+.097*(nuages-.5)+.082*(rides-.45),.03,1.);
+	float front=smoothstep(.518,.869,h-.304*r.x+.059*(nuages-.5));
+	ambre=mix(ambre,ambre*.761+.123,.341*front);
+	vec3 orage=mix(vec3(.061,.055,.057),vec3(.423,.113,.046),smoothstep(.208,.653,ambre));
 	vec3 cuivre=mix(orage,vec3(1.175,.273,.012),smoothstep(.396,.807,ambre));
-	cuivre+=vec3(.297,.589,.041)*smoothstep(.083,.384,feu);
+	cuivre+=vec3(.29,.489,.048)*smoothstep(.083,.384,feu);
 	cuivre+=vec3(.047,.046,.023)*smoothstep(.676,.902,nuages)+nervures*vec3(.867,.535,.264);
-	cuivre*=.876+.216*rides;
+	cuivre*=.82+.259*rides;
+	cuivre+=vec3(.109,.13,.076)*(1.-front)*smoothstep(.123,.826,ambre)*(.76+.18*rides);
 	cuivre*=mix(vec3(1.),vec3(.92,.951,.59),smoothstep(.376,.789,ambre));
 	cuivre+=vec3(.799,.731,.323)*max(0.,fissures-.4)*.123;
+	vec3 graphite=vec3(.046,.044,.036)+vec3(.174,.132,.093)*(.476*plumes+.396*nuages);
+	cuivre=mix(cuivre,graphite,.767*front*front);
+	cuivre+=vec3(.073,.057,.032)*plumes*(1.-smoothstep(.1,.323,ambre));
 	return mix(matin,cuivre,soir);
 }
 
@@ -50,15 +75,18 @@ vec3 eclat(vec3 oeil,vec3 r,float d) {
 	float star=pow(abs(cos(3.*angle+.183)),67.)*.183+pow(abs(sin(angle-.034)),63.)*.184;
 	star+=pow(abs(sin(29.*angle+.74)),5.)*.053+pow(abs(sin(12.*angle+.24)),6.)*.07;
 	float arc=exp(-rayon*.082);
-	float v=arc*(.238+star*(.873+.92*soir))+exp(-rayon*.19)*.446+exp(-rayon*rayon*.015)*.781;
+	float v=arc*(.263+star*(1.053+.781*soir))+exp(-rayon*.19)*.397+exp(-rayon*rayon*.037)*.932;
 	vec3 ton=mix(vec3(1.09,1.13,1.04),vec3(2.151,1.119,.135),soir);
 	vec3 second=vec3(2834.31,46.13,2807.82)-oeil;
 	float point=length(second);
 	float reflet=length(r*point-second);
 	float vu=smoothstep(point-5.3,point-2.6,d)*smoothstep(2815.,2862.,oeil.z);
-	float etincelle=exp(-reflet*.164)*.348+exp(-reflet*reflet*.032)*.337;
+	float etincelle=exp(-reflet*.164)*.491+exp(-reflet*reflet*.022)*.523;
+	float rayon_fin=pow(abs(cos(13.*angle-.197)),73.)*.362;
+	float soleil_couche=exp(-rayon*.151)*rayon_fin*soir;
+	v+=soleil_couche;
 	float masque=smoothstep(27.,71.,point)*(1.-smoothstep(28.,67.,oeil.y));
-	float aveuglant=exp(-rayon*.273)*1.346+exp(-rayon*rayon*.33)*3.096+arc*star*2.35;
+	float aveuglant=exp(-rayon*.273)*1.04+exp(-rayon*rayon*.33)*3.096+arc*star*1.93;
 	return ton*((v*(1.-.512*soir)+soir*aveuglant)*visible*smoothstep(.986,1.,k)+etincelle*vu*masque*(1.-.993*soir));
 }
 
@@ -104,15 +132,16 @@ vec2 pavage(vec2 uv,vec2 coord,float portee) {
 	vec2 id=floor(uv);
 	float lot=grain(id*.019+vec2(.38,.09));
 	float nuance=grain(id*.087);
+	float tache=fract(52.982*fract(dot(id,vec2(.16543,.351921))));
 	// Lissage du bord, y compris au joint de deux rangs décalés.
 	vec2 pixel=max(vec2(.0001),vec2(portee*.0022,abs(fwidth(uv.y))));
 	vec2 bord=abs(fract(uv)-.5);
-	vec2 bordure=vec2(.481,.458)+.015*(nuance-.514);
+	vec2 bordure=vec2(.485,.467)+.022*(nuance-.514)+.016*(g-.476);
 	vec2 joint=smoothstep(bordure-pixel*.49,bordure+pixel*.6,bord);
 	vec2 rive=smoothstep(bordure-pixel*.49-.038,bordure-pixel*.13,bord);
 	float raie=max(joint.x,joint.y)*(1.-smoothstep(.082,.56,pixel.y));
 	float biseau=max(rive.x,rive.y)*(1.-smoothstep(.084,.27,pixel.y));
-	float lit=(.314+1.079*lot+.341*nuance+.174*(h-.61));
+	float lit=(.246+1.092*lot+.528*nuance+.173*(h-.61)+.452*(tache-.521));
 	lit+=biseau*(fract(uv.y)-.45)*.209;
 	return vec2(lit,raie);
 }
@@ -125,17 +154,17 @@ vec3 dalle(vec3 base, vec3 p, float d, float x) {
 	// Une longueur constante pour chaque assise. Tour complet en un
 	// nombre entier de blocs pour que l'ultime joint retrouve le premier.
 	float angle=atan(axe.x+.0001,-axe.y+.0001);
-	float rang=rayon_pave/.549;
-	float nb=floor((floor(rang)+.5)*2.808+.5);
+	float rang=rayon_pave/.398;
+	float nb=floor((floor(rang)+.5)*2.561+.5);
 	vec2 arc=vec2(angle*nb*.15915494,rang);
 	vec2 uv=vec2(centre.x/1.055,-r/.466);
 	vec2 champ=pavage(uv,p.xz,d);
 	vec2 arcades=pavage(arc,p.xz,d);
 	vec2 details=mix(champ,arcades,bloc);
-	float raie=details.y*(1.-.618*smoothstep(6.11,18.45,d));
-	float nuage=grain(p.xz*.179);
+	float raie=details.y*(.933-.561*smoothstep(5.41,12.41,d));
+	float nuage=grain(p.xz*.092);
 	float gris=dot(base,vec3(.281,.607,.112));
-	float surface=details.x*(.769+.423*nuage)*(.741+.45*clamp(gris,0.,.925));
+	float surface=details.x*(.887+.205*nuage)*(.741+.45*clamp(gris,0.,.925));
 	float gorge=1.-smoothstep(14.,21.,x);
 	float jour=1.-smoothstep(2788.,2818.,p.z);
 	float auvent=smoothstep(199.68,206.,r)*(1.-gorge*smoothstep(2749.,2784.,p.z));
@@ -145,7 +174,7 @@ vec3 dalle(vec3 base, vec3 p, float d, float x) {
 	float seuil=fenetre(p.z,2801.,2871.,12.)*gorge;
 	float allee=fenetre(p.z,2811.,2904.,12.)*(1.-smoothstep(5.,19.,x));
 	float teinte=smoothstep(2.4,18.,d)+.057*(nuage-.5);
-	vec3 pierre=mix(vec3(.412,.542,.433),vec3(.616,.786,.547),teinte);
+	vec3 pierre=mix(vec3(.424,.568,.467),vec3(.616,.786,.547),teinte);
 	vec3 ivoire=pierre*surface*(1.-.647*raie)*(.86+.26*allee+.37*seuil);
 	ivoire*=1.-.31*bordure*(.6+.4*chanfrein);
 	ivoire=mix(ivoire,base*.447+vec3(.153,.212,.126)*(1.-.71*raie),.139);
@@ -157,7 +186,15 @@ vec3 dalle(vec3 base, vec3 p, float d, float x) {
 	float bords=fenetre(p.z,2872.,2890.,9.)*smoothstep(.561,3.531,x)*(1.-smoothstep(4.671,8.92,d));
 	ivoire*=.931+.069*smoothstep(.72,2.4,x);
 	ivoire*=1.+.127*seuil;
-	ivoire*=1.-.857*bords;
+	vec3 ardoise=vec3(.122,.113,.139)*(.426+.787*nuage)*surface;
+	ivoire=mix(ivoire,ardoise,.967*bords);
+	ivoire*=1.-.16*bords;
+	ivoire*=1.-smoothstep(.82,3.98,x)*bloc*(1.-smoothstep(4.66,9.73,d))*.213;
+	float poussiere=grain(p.xz*.052);
+	float ovale=smoothstep(38.,146.,r)*(1.-smoothstep(168.,196.,r));
+	ivoire*=1.+ovale*(.186*(grain(centre*.018)-.5)+.067*(poussiere-.5));
+	ivoire*=1.+.117*bloc*(1.-bords)-.061*allee;
+	ivoire*=1.-.32*exp(-abs(p.z-2827.394)*2.12)*(1.-smoothstep(5.62,7.32,x));
 	ivoire*=1.+.128*fenetre(p.z,2853.,2881.,8.)*gorge*smoothstep(4.,12.,d);
 	vec3 cuivre=base*vec3(1.747,.986,.886)*(.849+.31*surface);
 	cuivre+=vec3(.14,.044,.017)*(.79-.76*auvent);
@@ -174,7 +211,7 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	float lune=fenetre(p.y,41.2,68.79,.54)*(1.-smoothstep(29.62,30.23,rayon))*(1.-smoothstep(2801.16,2804.61,p.z));
 	float haut=smoothstep(30.,64.1,p.y);
 	float relief=grain(p.xy*.052+p.z*.019);
-	float ronce=grain((p.xy+.7*p.zy)*.208);
+	float ronce=grain((p.xy+.7*p.zy)*.141);
 	float eclaire=clamp(dot(n,normalize(vec3(-.338,.693,.487))),0.,1.);
 	float fresque=smoothstep(12.,57.,d);
 	float verre=fenetre(p.z,2804.38,2805.59,.131)*fenetre(p.y,31.,45.,1.02);
@@ -185,6 +222,8 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	mur=mix(mur,base*vec3(.343,.324,.213)+vec3(.013,.018,.012),verre*.8);
 	vec3 pierre=base*vec3(.731,.714,.719)*(.888+.159*relief);
 	pierre+=vec3(.083,.091,.096);
+	float ecusson=length(vec2(x-7.933,p.y-26.141));
+	pierre*=1.-.229*(1.-smoothstep(.72,.958,ecusson))*(1.-smoothstep(.08,.973,n.y));
 	mur=mix(mur,pierre,blanc);
 	mur=mix(mur,base*vec3(.486,.56,.58)+vec3(.038,.041,.045),fut*(1.-blanc));
 	float dedans=fenetre(p.z,2762.24,2803.87,1.62)*(1.-smoothstep(14.39,15.59,x));
@@ -193,9 +232,9 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	float angle=abs(dot(-r,devers));
 	float fresnel=pow(1.-clamp(angle,.0,1.),3.);
 	float reflexion=pow(max(0.,dot(devers,normalize(vec3(.106,.691,.708)))),13.221);
-	vec3 fer=vec3(.078,.106,.092)+vec3(.117,.157,.126)*haut*haut;
+	vec3 fer=vec3(.089,.139,.114)+vec3(.137,.186,.157)*haut*haut;
 	fer*=.248+.481*exp(-abs(p.x-2834.)*.077)+.156*relief;
-	fer+=vec3(.572,.628,.593)*reflexion+vec3(.141,.219,.182)*fresnel;
+	fer+=vec3(.638,.712,.664)*reflexion+vec3(.141,.219,.182)*fresnel;
 	fer=mix(fer,mix(vec3(.021,.017,.027),vec3(.282,.119,.084),haut)+vec3(.612,.231,.067)*reflexion,soir);
 	mur=mix(mur,fer*(.681+.235*soir)+base*vec3(.016,.012,.008),lune);
 	float calotte=length(vec2(x,p.z-2803.98));
@@ -209,7 +248,10 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	float petite=joues*fenetre(p.y,20.63,29.52,.47);
 	float socle=joues*(1.-smoothstep(20.35,21.21,p.y));
 	vec3 profond=vec3(.033,.046,.048)+min(vec3(.078,.094,.084),mur*.615)*(.7+.34*relief);
-	mur=mix(mur,profond,socle*.913);
+	float plombure=smoothstep(.71,.991,abs(sin((p.y+.26)*1.291)));
+	profond+=vec3(.016,.023,.021)*(.741+.347*relief);
+	profond*=1.-.236*plombure*fenetre(p.y,6.,11.,.4);
+	mur=mix(mur,profond,socle*.921);
 	float haute=joues_hautes*fenetre(p.y,35.04,45.21,.47);
 	float nervure=.4+.234*grain(p.xy*.118);
 	vec3 cuivre=vec3(.051,.057,.044)*(.71+nervure)+vec3(.071,.077,.055)*pow(eclaire,4.);
@@ -226,7 +268,13 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	mur=mix(mur,ombre_portail+min(mur*.137,vec3(.019)),renfoncement*fenetre(p.y,.62,27.23,1.)*fresque*.93);
 	float epine=smoothstep(29.,44.,p.y)*max(1.-smoothstep(3.,4.87,abs(x-44.72)),1.-smoothstep(2.64,4.,abs(x-38.6)));
 	vec3 plomb=min(base*vec3(.296,.302,.327),vec3(.334,.417,.33));
-	mur=mix(mur,plomb+vec3(.042,.051,.056)+eclaire*vec3(.119,.137,.144),epine);
+	plomb*=.883+.286*eclaire;
+	vec3 sommet=plomb+vec3(.027,.033,.031)+eclaire*vec3(.151,.169,.181);
+	sommet*=1.-.364*exp(-abs(p.y-60.841)*1.1)-.351*exp(-abs(p.y-74.941)*.93);
+	sommet*=vec3(.654,.711,.742)+vec3(.217,.251,.221)*abs(n.z);
+	mur=mix(mur,sommet,epine);
+	float croix=fenetre(p.z,2772.86,2775.13,.297)*(1.-smoothstep(1.69,2.4,x))*smoothstep(68.51,70.13,p.y);
+	mur=mix(mur,vec3(.076,.056,.031)+.063*base,croix);
 	float feuillage=smoothstep(.002,.047,base.g-base.r)*smoothstep(.003,.052,base.g-base.b);
 	float jardin=fenetre(p.z,2820.,2831.34,.87)*(1.-smoothstep(5.89,6.91,x));
 	float ifs=fenetre(p.z,2812.98,2842.81,.19)*fenetre(x,12.73,23.49,1.13);
@@ -244,26 +292,44 @@ vec3 palais(vec3 base, vec3 p, vec3 r, float d, vec3 n, float x) {
 	plante*= .641+.419*ronce+.307*eau;
 	float pousse=smoothstep(.15,.691,ronce*.372+eau*.429+retiens*.291);
 	float trouee=grain(p.xy*.064+p.zy*.021);
-	plante*=.309+.393*pousse+.727*trouee;
-	plante+=vec3(.027,.053,.024)*jardin;
+	plante*=.232+.439*pousse+.701*trouee;
+	float jets=grain(p.xy*.391+p.zy*vec2(.127,.049));
+	float jeunes=smoothstep(.491,.837,jets*.756+eau*.337+.166*(lierre-.47));
+	plante*=.414+.358*cime+.241*jeunes;
+	vec2 key=vec2(p.x-2834.,p.y*.87)+.27*(eau-.521);
+	float trou=length(key-vec2(.256,6.073));
+	float grappe=smoothstep(.388,.635,grain(p.xy*.089+p.z*.038));
+	plante*=mix(vec3(1.),vec3(.692,.893,1.019)*(.531+.721*grappe),jardin*(1.-smoothstep(.0,4.264,trou)));
+	plante+=vec3(.103,.13,.033)*jardin*jeunes*smoothstep(5.68,13.43,p.y);
+	plante+=vec3(.104,.169,.028)*jeunes*(.273+.83*cime);
+	plante+=vec3(.015,.033,.019)*jardin;
 	plante+=vec3(.091,.126,.024)*pousse*clair;
 	plante*=.971+.121*smoothstep(.0,.47,n.y);
 	vec3 abri=vec3(.004,.012,.006)+.369*min(vec3(.117,.254,.057),plante);
 	abri*=.64+.193*montee+.286*retiens+.36*lierre;
 	float jet=pow(smoothstep(.332,.868,lierre)*smoothstep(.436,.72,retiens),1.379);
 	abri+=vec3(.068,.174,.017)*jet*(.51+.63*eau);
+	abri+=vec3(.092,.162,.024)*jeunes*smoothstep(.33,.86,lierre);
+	// La tête de chaque if prend le jour, le cœur reste presque bleu.
+	float feston=abs(fract((x-.27*sin(1.644*p.y+.517*sin(p.y)))*.529)-.5);
+	float clairiere=1.-smoothstep(.041,.183,feston);
+	abri*=.681+.279*smoothstep(.21,.76,eau);
+	abri+=vec3(.082,.211,.024)*clairiere*(.294+.906*grappe)*(.352+montee);
 	plante=mix(abri,plante,jardin);
 	plante*=.81+.19*jardin;
 	float port=smoothstep(3.018,3.264,p.y);
 	float coins=fenetre(x,5.384,6.108,.031);
-	vec3 rebord=base*vec3(1.94,1.852,1.677)+vec3(.46,.416,.268);
+	vec3 rebord=base*vec3(1.94,1.852,1.677)+vec3(.509,.543,.303);
 	rebord=mix(rebord,base*vec3(.627,.33,.13),coins*.91);
 	mur=mix(mur,rebord,jardin*(1.-port));
 	mur=mix(mur,plante,clamp(jardin*port+ifs*smoothstep(.113,.827,feuillage),0.,1.));
 	float joint_gazon=fenetre(p.z,2808.5,2843.37,.17)*fenetre(x,12.798,22.86,.163)*(1.-smoothstep(.649,.772,p.y));
 	mur=mix(mur,vec3(.131,.232,.053)*(.38+.83*retiens+.17*eau),joint_gazon*.867);
 	mur+=fresque*vec3(.017,.029,.034)*(1.-smoothstep(2.7,22.17,p.y))*(1.-.83*jardin);
-	mur*=mix(vec3(1.),vec3(.472,.371,.317),soir*(1.-lune));
+	mur*=mix(vec3(1.),vec3(.472,.346,.286),soir*(1.-lune));
+	float coucher=soir*smoothstep(51.,89.,d)*(1.-smoothstep(30.,48.,p.y));
+	mur*=1.-coucher*(.827*blanc+.614*jardin);
+	mur+=vec3(.034,.012,.009)*coucher*(1.-blanc)*(1.-jardin);
 	return mur;
 }
 
@@ -275,8 +341,8 @@ float assises(vec3 p,float force,float r) {
 	vec2 l=abs(fract(uv)-.5);
 	float bord=max(smoothstep(.471,.499,l.x),smoothstep(.449,.499,l.y));
 	float id=grain(floor(uv)*.061);
-	float age=grain(p.xy*.077+vec2(.031*p.z));
-	return 1.+force*((id-.499)*.341+(age-.521)*.313-.247*bord);
+	float age=grain(p.xy*.042+vec2(.031*p.z));
+	return 1.+force*((id-.499)*.506+(age-.521)*.375-.326*bord);
 }
 
 
@@ -308,7 +374,7 @@ vec3 fonderie(vec3 p,vec3 n,vec3 base,float r,float d,float q) {
 	teinte=mix(teinte,ombres,smoothstep(208.213,212.631,r)*.878);
 	float bord=pow(1.-clamp(profil.y,0.,1.),2.1);
 	float flamme=pow(max(0.,dot(profil,vec2(.293,.956))),9.13);
-	float modele=smoothstep(.011,.872,p.y)*(1.-smoothstep(10.,12.1,p.y));
+	float modele=smoothstep(.011,.872,p.y)*(1.-smoothstep(12.,14.1,p.y));
 	float redent=1.-smoothstep(.08,.188,abs(n.y));
 	teinte+=vec3(.063,.053,.043)*flamme*modele;
 	teinte*=mix(1.,.778+.064*redent-.264*bord,modele);
@@ -316,16 +382,38 @@ vec3 fonderie(vec3 p,vec3 n,vec3 base,float r,float d,float q) {
 	teinte+=vec3(.01,.013,.007)*modele;
 	teinte+=vec3(.146,.121,.047)*reflet*smoothstep(39.,92.,d);
 	teinte=mix(teinte,teinte*1.173+vec3(.096,.104,.057)*venant,smoothstep(38.,124.,d));
+	// Éclat satiné des deux premières fontes. La gorge porte l’ombre
+	// de la panse et les joncs reflètent la pierre claire du parvis.
+	float large=fenetre(abs(p.x-2834.),16.331,23.914,.13)*modele;
+	float rainure=exp(-abs(p.y-3.536)*5.317)+.785*exp(-abs(p.y-8.524)*8.372);
+	float patine=grain(vec2(sin(a)*28.43,p.y*.061)+.117);
+	float nacre=pow(max(0.,dot(profil,vec2(.184,.983))),12.7);
+	float bombement=.292+.708*smoothstep(-.71,.295,n.y);
+	float penombre=.671+.393*(1.-abs(n.y));
+	float satin=pow(max(0.,dot(profil,vec2(.124,.992))),34.7);
+	float eclisse=pow(max(0.,dot(profil,vec2(-.508,.861))),14.1);
+	vec3 mat=vec3(.047,.046,.023)+vec3(.186,.197,.109)*reflet+vec3(.139,.139,.108)*nacre;
+	mat+=vec3(.457,.47,.334)*satin+vec3(.094,.088,.062)*eclisse;
+	mat*=bombement*penombre*(.941+.294*patine);
+	mat*=1.-.622*rainure;
+	mat+=vec3(.043,.047,.029)*pow(max(0.,eclat),5.2);
+	teinte=mix(teinte,mat,large*(.891-.617*smoothstep(22.,66.,d)));
+	teinte*=1.-large*(.439*rainure+.164*max(0.,-n.y));
+	teinte*=.583+.417*smoothstep(.29,.874,p.y);
+	float prolonge=modele*(1.-large)*(1.-smoothstep(206.,209.,r));
+	float anneaux=exp(-abs(p.y-2.861)*3.764)+.463*exp(-abs(p.y-1.812)*9.63);
+	teinte+=vec3(.118,.111,.063)*nacre*prolonge;
+	teinte*=1.-prolonge*clamp(.664*anneaux+.486*bord,.0,.81);
 	return teinte;
 }
 
 vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	float x=abs(p.x-2834.);
 	float ombre=smoothstep(204.68,207.51,r);
-	float voute=fenetre(p.y,13.858,24.39,.114);
-	float sous=1.-smoothstep(13.641,13.898,p.y);
+	float voute=fenetre(p.y,15.238,24.61,.114);
+	float sous=1.-smoothstep(15.06,15.301,p.y);
 	float fond=smoothstep(224.6,227.57,r);
-	float hauteur=smoothstep(3.15,12.88,p.y);
+	float hauteur=smoothstep(3.39,14.61,p.y);
 	float a=abs(n.y);
 	float face_nord=smoothstep(.04,.81,n.z*.76-n.x*.47);
 	vec3 chair=base*vec3(1.326,1.082,.917);
@@ -333,10 +421,10 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	float alt=smoothstep(16.862,21.737,p.y);
 	float id=assises(p,1.,r);
 	vec3 vert=mix(vec3(.179,.208,.116),vec3(.026,.053,.034),alt);
-	vec3 fond_cour=vec3(.243,.277,.174)*(.338+.846*(1.-hauteur))*id;
+	vec3 fond_cour=vec3(.298,.336,.226)*(.42+.757*(1.-hauteur))*id;
 	fond_cour+=base*vec3(.239,.313,.228)*(.221+.704*(1.-hauteur));
 	// Marquer les meurtrières au fond sans éclair artificiel.
-	float meurtriere=fenetre(p.y,6.426,8.231,.084);
+	float meurtriere=fenetre(p.y,6.741,8.795,.084);
 	float trav=abs((fract(atan(p.x-2834.+.00001,3062.-p.z+.00001)*15.915494)-.5)*14.4);
 	meurtriere*=1.-smoothstep(.312,.46,abs(trav-1.335));
 	fond_cour*=1.-.919*meurtriere*(1.-smoothstep(.189,.458,ocre));
@@ -344,7 +432,7 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	fond_cour*=.882+.188*haute_cour;
 	float retour=fenetre(r,206.99,211.576,.13)*fenetre(x,19.86,23.431,.246);
 	float joue=fenetre(r,205.986,211.68,.289)*fenetre(x,17.063,22.944,.281);
-	fond_cour=mix(fond_cour,vec3(.296,.31,.217)*id,joue*.63);
+	fond_cour=mix(fond_cour,vec3(.291,.317,.203)*id,joue*.63);
 	fond=max(fond,retour*(1.-smoothstep(.08,.47,n.z)));
 	float brille=smoothstep(-.53,1.,n.x*.423+n.z*.873);
 	float frotte=pow(max(0.,dot(n,normalize(vec3(-.381,.273,.884)))),5.);
@@ -375,9 +463,9 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	douelle*=.67+.34*ombre;
 	chair=mix(chair,douelle,gorge*voute);
 	chair=mix(chair,douelle*.721,voute*smoothstep(203.1,204.18,r)*smoothstep(.58,.93,a));
-	float seuil=smoothstep(13.89,14.26,p.y)*(1.-smoothstep(14.43,14.69,p.y));
+	float seuil=smoothstep(15.303,15.666,p.y)*(1.-smoothstep(15.846,16.076,p.y));
 	chair*=1.-.431*seuil;
-	float col_ouvert=smoothstep(4.511,5.166,trav)*fenetre(p.y,12.631,14.282,.552);
+	float col_ouvert=smoothstep(4.511,5.166,trav)*fenetre(p.y,14.063,15.717,.552);
 	chair=mix(chair,vert*.618,col_ouvert*smoothstep(204.561,206.72,r));
 	float corniche=fenetre(p.y,24.998,26.743,.176);
 	chair+=vec3(.312,.267,.218)*corniche*(1.-ombre);
@@ -386,20 +474,39 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	chair*=1.-.247*smoothstep(25.24,28.714,p.y)*smoothstep(206.19,213.72,r);
 	chair+=vec3(.064,.046,.023)*(1.-ombre)*smoothstep(26.,29.,p.y);
 	// Les bandes de taille et les épingles reprennent les joints des travées.
-	float epine=(1.-smoothstep(.565,.88,trav))*fenetre(p.y,13.47,29.52,.61);
-	float jour=fenetre(p.y,23.587,24.803,.132)*(1.-ombre);
+	float epine=(1.-smoothstep(.565,.88,trav))*fenetre(p.y,14.911,29.52,.61);
+	float jour=fenetre(p.y,23.769,24.929,.132)*(1.-ombre);
 	float encadrement=(1.-smoothstep(.084,.153,abs(trav-.683)))*voute;
-	float rail=(1.-smoothstep(.184,.316,abs(p.y-23.051)))*(1.-ombre);
+	float rail=(1.-smoothstep(.184,.316,abs(p.y-23.373)))*(1.-ombre);
 	vec3 rose=vec3(.873,.622,.459)*(.741+.234*face_nord+.222*id);
 	chair*=mix(1.,.693+.339*id,voute*(1.-ombre));
 	chair=mix(chair,rose,epine*(1.-ombre)*.61);
 	chair*=1.-.414*encadrement;
 	chair*=1.-.289*rail;
 	chair*=1.-.416*jour*smoothstep(.156,.35,trav);
-	chair*=1.-.356*fond*smoothstep(3.76,8.48,p.y)*sous;
-	chair*=1.-.107*fond;
+	chair*=1.-.259*fond*smoothstep(4.1,10.48,p.y)*sous;
+	chair*=1.-.057*fond;
 	chair*=1.-.256*pied*fenetre(p.y,1.822,3.073,.28)*sous;
-	chair*=1.-.291*pied*fenetre(p.y,10.9,12.76,.49);
+	chair*=1.-.291*pied*fenetre(p.y,11.93,14.18,.49);
+	// La rangée contre le mur reçoit le jour réfléchi par l’allée.
+	// La variation de l’appareil doit rester perceptible à travers les deux files.
+	float seconde=fenetre(r,211.311,217.472,.369)*sous*fenetre(x,24.45,79.48,1.56);
+	vec3 indirect=vec3(.108,.139,.082)*(.739+.26*id+.358*brille)*(1.23-.63*hauteur);
+	chair=mix(chair,indirect,.33*seconde);
+	float tige=fenetre(r,202.49,207.217,.481)*sous*fenetre(x,25.,95.,1.);
+	chair+=vec3(.084,.066,.032)*tige*(1.-hauteur*.641)*brille;
+	// L'ombre du bandeau descend sur la maçonnerie et les deux
+	// bagues sont dans la lumière réfléchie depuis les dalles.
+	float raccord=fenetre(r,202.533,230.224,.28)*sous;
+	float contact=1.-smoothstep(.364,1.498,p.y);
+	float architrave=smoothstep(11.52,14.279,p.y);
+	chair*=1.-raccord*(.535*contact+.527*architrave);
+	chair*=1.-fond*.223*smoothstep(3.296,10.392,p.y)*sous;
+	chair*=1.-.439*exp(-abs(p.y-3.57)*4.57)*tige;
+	float liseret=exp(-abs(p.y-3.876)*7.);
+	chair+=vec3(.226,.196,.152)*liseret*tige;
+	chair*=1.-.337*(1.-smoothstep(.012,.417,trav))*tige*smoothstep(4.18,13.07,p.y);
+	chair=mix(chair,chair*vec3(1.05,1.02,1.012),voute*(1.-ombre));
 	chair*=1.-.282*(1.-smoothstep(3.,11.,x))*sous;
 	vec3 maitre=mix(base,chair,.612)*vec3(1.039,.898,.825)*(.762+.319*face_nord);
 	maitre*=1.-.412*ombre;
@@ -418,6 +525,19 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	maitre*=1.-.378*jour;
 	maitre*=1.-.322*rail;
 	maitre+=vec3(.162,.099,.071)*epine*(1.-ombre)*soleil_cote;
+	float faite=smoothstep(27.93,29.06,p.y);
+	chair*=mix(vec3(1.),vec3(.458,.389,.297),faite*epine);
+	float couronnement=smoothstep(23.37,26.047,p.y)*(1.-smoothstep(28.,28.38,p.y));
+	chair+=vec3(.19,.178,.134)*couronnement*(1.-ombre)*(1.-epine);
+	chair*=1.-.632*exp(-abs(p.y-15.121)*3.053);
+	// Les ajours du parapet restent sombres sur les deux files de travées.
+	float ajours=fenetre(p.y,26.653,28.632,.193)*smoothstep(204.653,206.17,r);
+	chair*=1.-.68*ajours;
+	chair*=1.-.341*(1.-smoothstep(.15,.303,abs(p.y-26.534)))*(1.-ombre);
+	maitre*=1.-.841*ajours;
+	maitre+=vec3(.184,.117,.061)*(1.-soleil_cote)*(1.-smoothstep(2843.,2897.,p.x))*brille;
+	maitre*=1.-.317*architrave;
+	maitre*=1.-.622*faite*epine;
 	return mix(chair,maitre,soir);
 }
 
@@ -435,7 +555,7 @@ void fragment() {
 	air*=smoothstep(-1.,1.,oeil.y)*(1.-smoothstep(154.,218.,oeil.y));
 	float loin=smoothstep(24.,166.,d);
 	vec3 base=textureLod(scene,SCREEN_UV,0.).rgb;
-	base=mix(base,textureLod(scene,SCREEN_UV,1.318).rgb,.164+.231*loin);
+	base=mix(base,textureLod(scene,SCREEN_UV,1.318).rgb,.154+.253*loin);
 	base=mix(base,textureLod(scene,SCREEN_UV,2.52).rgb,.114*loin);
 	float ciel=derriere(d)*smoothstep(-.122,.048,r.y);
 	float galerie=fenetre(a,201.91,231.7,1.02)*(1.-smoothstep(31.46,33.2,p.y));

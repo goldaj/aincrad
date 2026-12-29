@@ -31,14 +31,14 @@ def ogive_du_palais(m):
 
         return [(r, pied)] + [point(i) for i in range(n + 1)]
 
-    cintre(m, profil(7.424, 7.045, 19.5), 20.26, 30.72, z, 133.87, PERLE, GRÈS, voute="3e514d")
+    cintre(m, profil(7.357, 7.756, 19.5), 20.26, 30.72, z, 133.87, PERLE, GRÈS, voute="3e514d")
     # Retombée à l'arrière. Le deuxième cintre s'éteint au contact de la voûte de la galerie.
-    cintre(m, profil(7.338, 6.737, 19.29), 20.37, 30.77, 133.87, 129.528, "586a64", FER, voute="233430")
+    cintre(m, profil(7.268, 7.452, 19.29), 20.37, 30.77, 133.87, 129.528, "586a64", FER, voute="233430")
     for r, h, ep, c, mat in (
-        (7.4, 7.04, 0.118, ETAIN, FER),
-        (7.513, 7.177, 0.084, "f0f3db", GRÈS),
-        (7.722, 7.39, 0.083, "a4ab9d", GRÈS),
-        (7.865, 7.572, 0.045, "e5ecc9", GRÈS),
+        (7.333, 7.751, 0.118, ETAIN, FER),
+        (7.446, 7.888, 0.084, "f0f3db", GRÈS),
+        (7.655, 8.101, 0.083, "a4ab9d", GRÈS),
+        (7.798, 8.283, 0.045, "e5ecc9", GRÈS),
     ):
         if m.lisible or ep > 0.1:
             voussure(m, profil(r, h, 19.687), z + 0.03, ep, c, mat, n=m.echelle(7, 5, 4))
@@ -100,12 +100,12 @@ def ogive_du_palais(m):
                 m.disque(a, 16.895, 139.229, 0.136, "65756a", FER, 8, 0.068)
         # L'écu bas-relief est volontairement presque du ton de la pierre.
         y = 25.946
-        m.disque(x, y, z + 0.022, 0.792, "a7b3ad", GRÈS, 18, 0.095)
-        anneau(m, (x, y, z + 0.076), 0.807, 0.067, 0.056, "dce0d4", GRÈS)
+        m.disque(x, y, z + 0.022, 0.889, "778674", GRÈS, 18, 0.095)
+        anneau(m, (x, y, z + 0.076), 0.927, 0.091, 0.081, "dce0d4", GRÈS)
         if m.lisible:
             for i in range(7):
-                palmette(m, (x, y, z + 0.162), 0.715, 0.281, 0.077, i * tau / 7, PERLE, GRÈS)
-            cabochon(m, (x, y, z + 0.23), 0.159, "dfdfc6", FER)
+                palmette(m, (x, y, z + 0.162), 0.799, 0.285, 0.093, i * tau / 7, PERLE, GRÈS)
+            cabochon(m, (x, y, z + 0.23), 0.201, "d2debf", FER)
     for h, e, l, d, c in (
         (30.315, 0.166, 20.546, 6.413, "e0ebdf"),
         (30.612, 0.354, 20.51, 6.357, "9da9a0"),
