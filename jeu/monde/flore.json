@@ -127,7 +127,7 @@
     "atlas_contact": 1491,
     "atlas_eau_route": 23917,
     "atlas_site": 2923,
-    "bourg_bati": 963,
+    "bourg_bati": 968,
     "bourg_bloc": 71,
     "bourg_contact": 14,
     "bourg_eau_route": 41,
@@ -249,14 +249,14 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51782101,
+  "octets": 51781731,
   "pas": 24,
   "plateau": 1,
   "quantites": {
     "Achillee": 1462,
     "Anemone": 47978,
     "Aster": 30928,
-    "Aubepine": 11147,
+    "Aubepine": 11145,
     "Aulne": 25409,
     "Avoine": 1286,
     "Bouleau": 63775,
@@ -267,7 +267,7 @@
     "Digitale": 30400,
     "Doree": 40305,
     "Epilobe": 1079,
-    "Erable": 25040,
+    "Erable": 25039,
     "Fougere": 175477,
     "Fragon": 72027,
     "FreneOr": 8640,
@@ -295,7 +295,7 @@
     "Saule": 10814,
     "Schiste": 41969,
     "Scolopendre": 570,
-    "Tilleul": 10950,
+    "Tilleul": 10948,
     "Trefle": 41193,
     "Treille": 10,
     "Tremble": 26748,
@@ -346,13 +346,13 @@
       "Sapin": 581
     },
     "cite": {
-      "Aubepine": 932,
+      "Aubepine": 930,
       "Bouleau": 462,
-      "Erable": 474,
+      "Erable": 473,
       "Hetre": 431,
       "Peuplier": 455,
       "Poirier": 462,
-      "Tilleul": 1404
+      "Tilleul": 1402
     },
     "clairiere": {
       "Ronce": 50
@@ -1001,7 +1001,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153064,
+  "secteurs": 153061,
   "troncs": [
     0.083,
     0.071,

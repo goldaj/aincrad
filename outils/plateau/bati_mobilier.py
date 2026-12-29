@@ -153,7 +153,7 @@ def voussoir(m, profil, a, b, ton, mat=GRÈS, fermer=True):
         m.face([g[i], d[i], d[j], g[j]], ton, mat)
 
 
-def miroir(m):
+def miroir(m, rayon=4.867):
     """La variation de teinte et de pente reste minime sur cette surface sans jet."""
     n = m.echelle(63, 36, 24)
     nb = m.echelle(19, 7, 3)
@@ -173,7 +173,7 @@ def miroir(m):
 
     precedent = None
     for k in range(1, nb + 1):
-        couronne = [sommet(k * 4.867 / nb, i) for i in range(n)]
+        couronne = [sommet(k * rayon / nb, i) for i in range(n)]
         for i in range(n):
             j = (i + 1) % n
             p = [couronne[i], couronne[j]]
@@ -265,3 +265,34 @@ def puits(m):
             with m.repere(a=-(a + pi / div)):
                 m.couronne(0, h, 5.046, 0.077, 0.013, BRONZE, LAITON, 8)
                 m.couronne(0, h + 0.008, 5.046, 0.046, 0.017, PATINE, ÉMAIL, 8)
+
+
+def puits_clair(m):
+    """Les deux assises nues de la cour. La version à cabochons reste à Medai."""
+    from random import Random
+
+    g = Random(63251)
+    n = m.echelle(58, 39, 29)
+    m.couronne(0, 0.202, 0, 5.364, 0.674, "4c5844", GRÈS, m.echelle(96, 64, 40))
+    miroir(m, 5.223)
+    for k in range(2):
+        for i in range(n):
+            h = 0.347 + 0.359 * k + g.uniform(-0.002, 0.005)
+            b = -0.076 if k == 0 else 0.358
+            r = 5.434 + g.uniform(-0.004, 0.003)
+            ton = g.choice(("969d7d", "959d79", "949f78", "8f966f", "9ea57f"))
+            angle = tau * (i + 0.48 * k) / n
+            delta = tau / n
+            profil = [
+                (5.139, b),
+                (r - 0.018, b),
+                (r, b + 0.014),
+                (r, h - 0.016),
+                (r - 0.015, h),
+                (5.135, h),
+                (5.116, h - 0.017),
+                (5.116, b + 0.037),
+            ]
+            if not m.lisible:
+                profil = [(5.117, b), (r, b), (r, h), (5.117, h)]
+            voussoir(m, profil, angle + 0.0012, angle + delta - 0.0011, ton, GRÈS, fermer=m.lisible)

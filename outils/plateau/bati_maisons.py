@@ -637,6 +637,10 @@ def decor(m):
         siege(m)
     elif m.code == "Puits":
         puits(m)
+    elif m.code == "PuitsClair":
+        from bati_mobilier import puits_clair
+
+        puits_clair(m)
     elif m.code == "Clos":
         m.bloc((0, 1.47, 0), (20, 4.14, 0.757), CALCAIRE, BLOC)
         m.bloc((0, 3.575, 0), (20, 0.198, 0.988), ASSISE, GRÈS)

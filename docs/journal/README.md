@@ -648,6 +648,12 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant.** Maintien du travail en arrière-plan, des sauvegardes par petits lots sur la branche du 001 et de la réserve demandée.
 
+**Utilisateur, 29 décembre, vers 14 h 23 UTC.** Annule la réserve de 3 % précédemment demandée pour terminer le chantier. Souhaite une reprise à 2 h en cas d'épuisement du quota.
+
+**Assistant.** Poursuite de la séance en autonomie, avec sauvegardes par lots. Aucune relance automatique programmée.
+
+**Assistant.** Sur `decors/001-lieux-emblematiques`, le [passage haut, les grilles et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits) se rejoignent depuis les rues de la Cité. Neuf nouveaux cadrages donnent 30 rapprochements locaux pour 25 images distinctes. Les limites de la comparaison sont notées sur place. La boucle du puits reste dégagée dans les deux sens. Aucun changement de carte, de moteur commun ou de version distribuée.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

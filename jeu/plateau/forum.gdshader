@@ -421,6 +421,8 @@ vec3 galerie_rose(vec3 base,vec3 p,float d,vec3 n,float r) {
 	return mix(chair,maitre,soir);
 }
 
+#include "res://plateau/venelles.gdshaderinc"
+
 void fragment() {
 	vec3 oeil=INV_VIEW_MATRIX[3].xyz;
 	float d;
@@ -468,6 +470,14 @@ void fragment() {
 	float points=fenetre(p.z,2801.25,2815.17,2.)*smoothstep(46.,60.,p.y)*(1.-smoothstep(2.527,3.44,abs(x-44.719)));
 	ton+=points*(vec3(.022,.03,.021)+vec3(.158,.191,.164)*smoothstep(.19,.92,n.x))*(1.-soir);
 	ton+=eclat(oeil,r,d);
+	float est_rue=step(3000.,oeil.x);
+	vec2 localite=oeil.xz-mix(vec2(2717.,3344.),vec2(3179.,2792.),est_rue);
+	float etroit=(1.-smoothstep(18.,31.,abs(localite.x)))*(1.-smoothstep(32.,43.,abs(localite.y)));
+	etroit*=smoothstep(-.8,.26,oeil.y)*(1.-smoothstep(10.,21.,oeil.y));
+	if(etroit>.0) {
+		ton=mix(ton,cour_et_rue(base,oeil,r,p,d,ciel,est_rue,SCREEN_UV),etroit);
+		air=max(air,etroit);
+	}
 	ALBEDO=ton;
 	ALPHA=air;
 }

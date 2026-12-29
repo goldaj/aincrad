@@ -19,6 +19,8 @@ RACINE = Path(__file__).resolve().parents[2]
 # de l'ombre par mètre vertical en sens inverse du rayon qui vise le ciel.
 ENSEMBLES = {
     "bazar": (1536, 2560, -16.0, -21.0, 1 / 48, 1 / 52, 0.476, -0.331),
+    "ferrures": (1280, 2560, -13.1, -28.0, 1 / 48, 1 / 48, 0.214, -0.421),
+    "margelle": (1664, 2880, -18.3, -44.0, 1 / 48, 1 / 48, -0.218, 0.612),
 }
 
 

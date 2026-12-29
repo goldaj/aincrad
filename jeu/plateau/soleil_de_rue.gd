@@ -4,6 +4,8 @@ extends RefCounted
 
 const ECLAIRAGES:={
 	"bazar": preload("res://plateau/textiles.gdshader"),
+	"ferrures": preload("res://plateau/fer_forge.gdshader"),
+	"margelle": preload("res://plateau/fer_forge.gdshader"),
 }
 
 var actifs:={}

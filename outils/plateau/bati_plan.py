@@ -124,6 +124,9 @@ JARDINS = {
 # Limites des rangées de grès en mètres par rapport à chaque porte d'entrée.
 # Les paliers sont mesurés. Pas d'extension de dallage sur les pentes naturelles.
 SOLS = {
+    "Passants": [(-23.984, -8.97, 8.69), (20.639, -8.97, 8.69)],
+    "Traverse": [(-41.268, -16.31, 1.563), (-8.051, -16.31, 1.563)],
+    "CourHaute": [(-8.234, -12.005, 13.919), (8.018, -12.005, 13.919)],
     "Arche": [(-18.751, -12.723, 12.42), (22.94, -12.723, 12.42)],
     "Court0": [
         (-17, -9, -8),
@@ -214,7 +217,7 @@ RANGS_CULEES = {
 ENSEMBLES = {
     # Un banc à Tolbana ne doit pas charger les maisons de la Cité, ni
     # un fanal de la porte ouest l'ensemble des voûtes du palais.
-    "commun": ["Fanal", "Dais", "Banc", "Puits"],
+    "commun": ["Fanal", "Dais", "Banc", "Puits", "PuitsClair"],
     "tour": ["Tour", "Seuil"],
     "ville": [
         "Cite",
@@ -230,6 +233,8 @@ ENSEMBLES = {
         "Clos",
     ],
     "bazar": ["Arche", "Primeurs", "Bannes"],
+    "ferrures": ["Passants", "Grilles"],
+    "margelle": ["CourHaute", "Traverse", "Frondaison"],
     "enceinte": [
         "Porte",
         "Courtine",
@@ -662,7 +667,10 @@ def citadins():
     yield Pose("Auberge", -139, 3506, rayon=31, haut=20).appui(0, 0, 46.6, 20.6, 10.0)
     yield Pose("Occasion", 1095, 3613, pi / 2, rayon=26, haut=16).appui(0, 0, 42.6, 15.6, 8.0)
     yield Pose("Armes", -202, 3621, rayon=21, haut=15).appui(0, 0, 29.6, 14.6, 7.0)
-    yield Pose("Puits", 345, 3021, rayon=7, haut=3).appui(0, 0, 10.6, 0, 1.3)
+    from venelles_plan import lieux
+
+    yield from lieux(Pose)
+    yield Pose("PuitsClair", 345, 3021, rayon=7, haut=3).appui(0, 0, 10.814, 0, 0.716)
     # L'anse (810, 2290), ses deux passerelles et son bassin sont
     # portés ensemble par le lot des ouvrages. Pas de second puits ici.
     # Quatre murets avec une brèche libre dans le côté est.
