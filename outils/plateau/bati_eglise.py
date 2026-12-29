@@ -172,24 +172,73 @@ def pignon(m, petit=False):
                 m.poutre((0.676 * s, 48.671, 0.109), (1.177 * s, 48.197, 0.109), 0.094, CENDRE, LAITON)
 
 
-def chene(m, reg):
+def chene(m, reg, guichet):
     """Vantaux à panneaux embrevés et menuiserie rayonnante au tympan."""
     r, depart, h = reg
     a = demi_porte(m, r, depart, h, 0.0)
     fond(m, a, 0.031, SOMBRE, BOIS)
     for s in (-1, 1):
         m.bloc((s * r * 0.491, depart * 0.5, 0.087), (r * 0.969, depart, 0.082), BOIS_BLOND, BOIS)
+        if r < 2.1:
+            if m.lisible:
+                for j in range(4):
+                    m.bloc(
+                        (s * r * (0.153 + 0.229 * j), depart * 0.499, 0.128),
+                        (r * 0.22, depart * 0.984, 0.045),
+                        ("87715a", "967f66", "8f755b", "9c886f")[j],
+                        BOIS,
+                    )
+                if s == guichet:
+                    a = s * r * 0.448
+                    m.bloc((a, depart * 0.829, 0.161), (0.867, 0.594, 0.083), SOMBRE, BOIS)
+                    for e in (-1, 1):
+                        m.bloc((a, depart * 0.829 + e * 0.297, 0.194), (0.941, 0.061, 0.12), BOIS_BLOND, BOIS)
+                        m.bloc((a + e * 0.419, depart * 0.829, 0.193), (0.074, 0.538, 0.119), "b39a69", BOIS)
+                    for x in (-0.139, 0.0, 0.139):
+                        m.bloc((a + x * 1.41, depart * 0.829, 0.211), (0.034, 0.576, 0.041), "675639", FER)
+                m.bloc((s * r * 0.044, depart * 0.5, 0.164), (0.114, depart, 0.061), JOINT, BOIS)
+                for y in (0.276, 2.176, depart - 0.227):
+                    m.bloc((s * r * 0.491, y, 0.152), (r * 0.835, 0.132, 0.034), "735739", BOIS)
+                    if m.pres:
+                        for l in range(3):
+                            m.disque(s * r * (0.119 + 0.364 * l), y, 0.174, 0.027, SOMBRE, FER, 7, 0.015)
+                for j in range(3):
+                    m.poutre(
+                        (s * 0.062, depart + 0.054, 0.122),
+                        (s * r * (0.321 + 0.234 * j), depart + h * (0.651 - j * 0.215), 0.122),
+                        0.084,
+                        "775333",
+                        BOIS,
+                    )
+                m.bloc((s * r * 0.078, 1.814, 0.173), (0.08, 0.347, 0.054), "876a41", FER)
+            continue
         for i in range(3):
-            y = (0.207, 0.62, 0.882)[i] * depart
-            d = (0.262, 0.178, 0.085)[i] * depart
-            w = r * 0.694
-            m.bloc((s * r * 0.491, y, 0.133), (w, d, 0.041), "63482f", BOIS)
+            y = (0.132, 0.577, 0.841)[i] * depart
+            d = (0.139, 0.166, 0.136)[i] * depart
+            w = r * 0.673
+            m.bloc((s * r * 0.491, y, 0.133), (w, d, 0.041), "422e23", BOIS)
             if not m.lisible:
                 continue
             for k in (-1, 1):
-                m.bloc((s * r * 0.491 + k * w * 0.5, y, 0.163), (0.051, d, 0.087), "c19a62", BOIS)
-                m.bloc((s * r * 0.491, y + k * d * 0.5, 0.161), (w + 0.044, 0.055, 0.091), CENDRE, BOIS)
-            m.bloc((s * r * 0.491, y, 0.172), (w * 0.856, d * 0.898, 0.041), "997548", BOIS)
+                m.bloc((s * r * 0.491 + k * w * 0.5, y, 0.163), (0.076, d, 0.087), "9d8269", BOIS)
+                m.bloc((s * r * 0.491, y + k * d * 0.5, 0.161), (w + 0.059, 0.075, 0.091), CENDRE, BOIS)
+            m.bloc((s * r * 0.491, y, 0.172), (w * 0.738, d * 0.694, 0.041), "b69978", BOIS)
+            if m.pres:
+                # Feuillures opposées et têtes des chevilles des panneaux.
+                for k in (-1, 1):
+                    m.bloc((s * r * 0.491 + k * 0.343 * w, y, 0.193), (0.034, d * 0.591, 0.024), "927148", BOIS)
+                    m.bloc((s * r * 0.491, y + k * 0.309 * d, 0.192), (w * 0.691, 0.042, 0.024), "927148", BOIS)
+                    for a in (-1, 1):
+                        m.disque(
+                            s * r * 0.491 + k * w * 0.491,
+                            y + a * 0.466 * d,
+                            0.214,
+                            0.027,
+                            "775536",
+                            LAITON,
+                            7,
+                            0.009,
+                        )
         if not m.lisible:
             continue
         m.bloc((s * r * 0.045, depart * 0.5, 0.193), (0.087, depart, 0.089), JOINT, BOIS)
@@ -205,13 +254,24 @@ def chene(m, reg):
             )
     m.bloc((0, depart - 0.044, 0.156), (r * 2.013, 0.185, 0.196), JOINT, BOIS)
     if m.pres:
+        for i in range(-4, 5):
+            f = i / 5
+            m.fut(
+                (r * f, depart + 0.071, 0.091),
+                (r * f, depart + h * (1.0 - abs(f)) * 0.928, 0.092),
+                0.038,
+                0.017,
+                "674631",
+                BOIS,
+                7,
+            )
         m.bloc((0, depart - 0.197, 0.112), (r * 2.067, 0.048, 0.253), SOMBRE, FER)
 
 
 def porte(m, x, y, z, k, principale=False):
     with m.repere(x, y, z):
         r, d, h = k * 2.678, k * 6.266, k * 5.774
-        chene(m, (r, d, h))
+        chene(m, (r, d, h), -1 if x > 0 else 1)
         dernier = demi_porte(m, r, d, h)
         q = 0.237
         for j, (ep, dep, ton) in enumerate(

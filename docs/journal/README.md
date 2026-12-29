@@ -733,6 +733,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Sur le [passage haut et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits), recalage de la grille, des baies et de la vue du frêne du 001. Les fenêtres du soir et les huit regards de jour ont été revus par paires. Le repositionnement de la vue à pied a conduit à rejouer le circuit de la loggia dans les deux sens. Les branches ont été raccourcies après avoir repéré une pénétration du mur est dans les deux modèles proches.
 
+**Assistant · nuit du 29 au 30 décembre 2026, heure locale.** Sur la branche du décor 001, nouvelle confrontation de [l’allée et du coude vers le vestibule](../plateau/bati.md#les-trois-roses-et-les-deux-tables) à la façade de l’épisode 12 et à la marche. Les guichets se font face et les arbres s’écartent des portails. Un feuillage gênait la vue malgré le passage du joueur. Deux outils de l’atelier relient désormais des points de l’image à la géométrie et contrôlent les débordements de triangles le long d’un chemin. Les instructions de rendu et les commandes donnent le contrôle à reprendre.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

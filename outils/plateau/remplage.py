@@ -139,8 +139,8 @@ def rose(m, x, y, z, rayon, divisions, *, petite=False):
             m.fut(
                 point(a, 0.136, 0.075),
                 point(a, 0.57, 0.075),
-                0.0123 * r,
-                0.0096 * r,
+                0.0129 * r,
+                0.0131 * r,
                 BLANC,
                 GRÈS,
                 m.echelle(7, 5, 4),
@@ -157,7 +157,7 @@ def rose(m, x, y, z, rayon, divisions, *, petite=False):
             m.courbe(pts, r * 0.0107, BLANC, GRÈS, n=m.echelle(5, 4, 4), cap=False, lisser=True)
             a += d * 0.5
             m.disque(*point(a, 0.767, 0.06), 0.083 * r, teinte, ÉMAIL, m.echelle(18, 9, 6), 0.007 * r)
-            cercle(m, point(a, 0.768, 0.071), r * 0.087, r * 0.0096, PALE, GRÈS, m.echelle(19, 9, 6), pans=4)
+            cercle(m, point(a, 0.768, 0.071), r * 0.087, r * 0.0105, PALE, GRÈS, m.echelle(19, 9, 6), pans=4)
             if m.pres:
                 # Quatre lobes autour d'un petit œil, sur un contour commun.
                 lobes = []
@@ -170,6 +170,8 @@ def rose(m, x, y, z, rayon, divisions, *, petite=False):
                 for k in (0, 1):
                     q = 0.738 + 0.064 * k
                     cercle(m, point(a - d * 0.5, q, 0.069), 0.021 * r, 0.0061 * r, PALE, GRÈS, 8, pans=4)
+                # Petit chapiteau dans l'évasement du rayon.
+                m.disque(*point(a - d * 0.5, 0.549, 0.093), 0.0318 * r, BLANC, GRÈS, 8, r * 0.014)
                 m.fut(
                     point(a - d * 0.5, 0.541, 0.075),
                     point(a - d * 0.5, 0.567, 0.075),

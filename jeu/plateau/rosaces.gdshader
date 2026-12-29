@@ -53,7 +53,7 @@ vec3 feuilles(vec3 p, vec3 n,vec3 t, float s,float h){
 	ton*=1.-.34*(1.-touffe)*(1.-smoothstep(.243,.821,feuille));
 	ton*=1.-.23*couronne;
 	ton+=vec3(.004,.01,.004)*smoothstep(14.,21.,a);
-	ton*=mix(vec3(1.),vec3(.637,.936,.976),couronne);
+	ton*=mix(vec3(1.),vec3(.537,.879,.986),couronne);
 	ton+=vec3(.031,.067,.017)*touffe*tranche;
 	ton+=vec3(.062,.127,.013)*couronne*tranche*(.401+bord);
 	return ton;
@@ -86,8 +86,8 @@ void fragment() {
 		float paquet=poussiere(peau*.232+vec2(.028,.071)*tache);
 		float brins=poussiere(vec2(p.z-.391*p.x,p.y-.216*p.z)*2.399);
 		float feuilles_fines=.391*tache+.348*paquet+.261*brins;
-		float ajour=.33+.087*abs(n.y)+.066*(1.-abs(dot(n,r)));
-		ajour+=.067*smoothstep(7.,10.4,p.y);
+		float ajour=.396+.041*abs(n.y)+.066*(1.-abs(dot(n,r)));
+		ajour+=.053*smoothstep(7.,10.4,p.y);
 		if(touche==0. && feuilles_fines<ajour)discard;
 		ton=feuilles(p,n,COLOR.rgb,s,h);
 		float elance=pan(x,10.664,16.494,.09)*pan(p.z,50.482,52.364,.216);
@@ -96,8 +96,8 @@ void fragment() {
 		float lumineuse=smoothstep(.552,.728,.41*tache+.29*brins+.21*paquet+.122*dot(n,a)+.242*s);
 		float clairiere=smoothstep(2.478,10.728,p.y);
 		ton*=mix(vec3(1.),vec3(.224,.348,.377),(1.-massif)*step(7.,x)*(.35+.56*(1.-lumineuse)));
-		ton*=.579+.838*smoothstep(.254,.791,paquet+.1*(brins-.418));
-		ton+=vec3(.539,.572,.106)*lumineuse*lumineuse*(.103+.896*clairiere)*(.219+.819*paquet);
+		ton*=.614+.705*smoothstep(.254,.791,paquet+.1*(brins-.418));
+		ton+=vec3(.391,.486,.109)*lumineuse*lumineuse*(.103+.896*clairiere)*(.219+.819*paquet);
 		ton+=vec3(.079,.172,.037)*smoothstep(.433,.777,brins)*clairiere;
 		ton+=vec3(.015,.039,.005)*(1.-lumineuse);
 		ton+=vec3(.018,.012,.007)*elance;
@@ -110,10 +110,28 @@ void fragment() {
 		ton*=.816+.372*brins;
 		float haut=smoothstep(3.887,9.832,p.y);
 		float vernis=smoothstep(.417,.676,.231*tache+.415*paquet+.321*brins+.296*max(0.,n.y)+.076*jour);
-		ton+=vec3(.164,.276,.016)*vernis*vernis*haut*max(.184,.962-n.x*.319)*(.279+.659*s);
+		ton+=vec3(.126,.226,.018)*vernis*vernis*haut*max(.184,.962-n.x*.319)*(.279+.659*s);
 		ton+=vec3(.096,.076,.013)*s*smoothstep(.433,.787,paquet)*haut;
 		ton+=vec3(.056,.076,.021)*haie;
 		ton*=mix(vec3(1.),vec3(.92,.916,.973),haut);
+		float gerbe=pan(p.z,36.47,62.551,.231)*smoothstep(8.191,11.132,x)*(1.-elance);
+		float trouee=smoothstep(.376,.731,.356*brins+.242*tache+.391*paquet+.149*n.y);
+		float flanc=smoothstep(-.096,.719,dot(n,normalize(vec3(-.72,.526,.419))));
+		ton*=1.-.493*gerbe*(1.-trouee);
+		ton+=vec3(.302,.459,.093)*trouee*flanc*gerbe*smoothstep(3.721,10.251,p.y);
+		ton*=mix(vec3(1.),vec3(.471,.674,.563)*(.631+.717*flanc),elance);
+		ton+=vec3(.268,.379,.113)*trouee*flanc*flanc*elance;
+		float caresse=pow(max(0.,dot(n,normalize(vec3(-.731,.171,.524)))),1.91);
+		vec3 frond=vec3(.029,.049,.012)*(.431+paquet+.872*trouee);
+		frond+=vec3(.237,.366,.054)*caresse*(.524+.711*trouee);
+		frond+=vec3(.194,.278,.043)*pow(trouee,2.4)*(.119+.641*caresse);
+		ton=mix(ton,frond,elance*.779);
+		ton*=1.-.374*elance*(1.-smoothstep(.172,.883,p.y));
+		ton+=vec3(.111,.162,.076)*smoothstep(.271,.691,brins)*elance*flanc;
+		ton*=mix(vec3(1.),vec3(.657,.729,.967),elance);
+		float verger=(1.-elance)*smoothstep(12.,17.,x)*pan(p.z,12.,58.,4.);
+		ton*=1.-.26*verger*(1.-.834*trouee);
+		ton*=1.-.18*verger*(1.-smoothstep(5.,15.,p.y));
 	}else if(touche==29. || touche==47.){
 		vec2 uv=p.xz*vec2(.117,.139);
 		float b=poussiere(uv+.036*grain);
@@ -187,6 +205,39 @@ void fragment() {
 		ton*=1.-.39*decor*(1.-smoothstep(.011,.026,COLOR.g-.093))*step(11.,x);
 		ton+=vec3(.014,.013,.003)*pan(x,.0,2.733,.41)*cote*pan(p.y,8.118,11.132,.432);
 		ton*=.944+.144*jour;
+		if(touche==2.) {
+			float nef=pan(x,.0,2.669,.04)*pan(p.z,22.335,22.639,.026);
+			float bas_cote=pan(x,13.43,16.584,.04)*pan(p.z,21.572,21.834,.022);
+			float fond_porte=poussiere(vec2(p.x*1.776+.027*grain,p.y*.124));
+			ton*=1.-.32*max(nef,bas_cote)*smoothstep(6.414,8.929,p.y);
+			ton*=mix(vec3(1.),vec3(.73,.841,.946)*(.851+.413*fond_porte),max(nef,bas_cote));
+			ton*=1.-.441*nef*(1.-smoothstep(22.509,22.543,p.z));
+			ton+=vec3(.091,.076,.056)*nef*pan(p.z,22.538,22.542,.0007)*(.341+.677*grain);
+		}
+		float feuillure=pan(x,.0,2.674,.023)*pan(p.z,22.341,22.632,.023);
+		if(touche==2.){
+			float veinure=poussiere(vec2(.172*p.x,1.355*p.y)+grain*.021);
+			float retour=clamp(dot(n,normalize(vec3(.419,.593,.719))),0.,1.);
+			float placage=smoothstep(.531,.792,veinure)*grain;
+			float fond_haut=smoothstep(6.54,8.48,p.y);
+			ton+=vec3(.111,.074,.032)*feuillure*(.284+.674*retour)*(.741+.397*jour+.271*placage);
+			ton*=1.-.638*feuillure*fond_haut*smoothstep(8.168,13.218,p.y);
+			ton*=1.-.496*feuillure*pan(p.z,22.488,22.508,.003);
+			ton+=vec3(.03,.024,.021)*feuillure*(1.-fond_haut)*pan(p.z,22.537,22.541,.001);
+			ton*=1.-.462*feuillure*pan(p.y,6.572,7.144,.074);
+		}
+		float vantaux=pan(x,13.418,16.58,.037)*pan(p.z,21.547,21.841,.018);
+		float guichet=pan(x,13.859,14.716,.029)*pan(p.y,3.168,3.759,.021);
+		ton*=1.-.861*guichet*vantaux;
+		float passejour=exp(-pow(abs((p.y-2.731)*.993),2.));
+		ton*=1.-vantaux*(.274+.247*smoothstep(3.,4.,p.y));
+		ton+=vec3(.109,.092,.049)*vantaux*pan(p.y,.426,4.093,.052)*(1.-guichet)*(.258+.164*grain+.916*passejour);
+		ton*=1.-.461*vantaux*pan(p.z,21.749,21.765,.002);
+		ton*=1.-.351*vantaux*pan(p.z,21.743,21.753,.002)*pan(p.y,2.489,2.63,.023);
+		float noeud=length(vec2(p.x,p.y-25.374));
+		ton*=1.-.431*pan(noeud,6.169,7.125,.318)*pan(p.z,22.28,23.088,.057);
+		if(touche==25.) ton*=mix(vec3(1.),vec3(.472,.528,.603),cote*rose);
+		ton+=vec3(.411,.415,.369)*pan(noeud,.0,.686,.181)*pan(p.z,22.291,23.233,.073);
 		ton+=vec3(.027,.026,.008)*smoothstep(12.,37.,p.y);
 	}
 	ton=mix(ton,ton*vec3(1.2,.612,.379)+vec3(.016,.01,.021),soir);

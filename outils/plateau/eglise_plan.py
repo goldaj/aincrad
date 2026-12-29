@@ -63,7 +63,7 @@ FOURRES = [
         (25.881, 44.383, 3.427, 3.601),
         (23.227, 28.621, 3.945, 2.893),
     )
-]
+] + [(-20.442, 29.223, 4.087, 1.687), (19.519, 29.467, 4.764, 1.924)]
 
 
 def chaises():
@@ -130,7 +130,7 @@ def poses(Pose):
         interieur(x, 9.356, 2.858, 0.532, 0.968)
     interieur(19.494, 8.432, 2.49, 0.829, 2.411)
     yield p
-    p = Pose("Cypres", *ORIGINE, rayon=68.0, haut=29.2)
+    p = Pose("Cypres", *ORIGINE, rayon=68.0, haut=33.15)
     for x, z, w, d, h in MEULIERES:
         p.appui(x, z, w, d, h)
     for x, z, h, r in ARBRES:

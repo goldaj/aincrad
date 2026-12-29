@@ -14,11 +14,79 @@ from remplage import PALE
 from eglise_plan import ARBRES, CYPRES, BORDURES, MEULIERES, FOURRES
 
 
+def rameaux_proches(m, i, h, r, tronc, rayon, gamme):
+    """La grande branche de droite cadre l'allée, trois bosquets montrent les toits."""
+    from ramees import ramure
+
+    if i == 9:
+        # Deux fourches tournées vers la lumière au-dessus du parvis.
+        cimes = [
+            (4, -6.329, 13.731, -0.817, 1.566),
+            (3, -5.174, 13.696, -0.831, 1.652),
+            (3, -4.915, 15.438, 1.071, 1.729),
+            (3, -3.826, 17.146, 0.181, 1.813),
+            (3, -3.431, 12.493, -0.966, 1.227),
+            (4, -2.701, 11.239, 0.428, 1.487),
+            (3, -0.588, 13.073, 1.371, 1.456),
+            (4, 0.281, 17.654, -0.169, 1.948),
+            (3, 1.286, 15.077, 2.354, 1.567),
+            (3, 3.257, 13.821, 0.718, 1.497),
+            (3, 3.422, 13.674, -1.541, 1.964),
+            (3, 1.35, 15.722, -3.191, 1.739),
+            (4, -2.116, 15.195, -1.881, 1.65),
+            (4, 0.81, 16.341, -0.921, 1.336),
+            (3, -2.698, 12.987, -1.84, 1.971),
+            (3, -3.231, 14.126, 1.167, 1.786),
+            (3, -0.634, 14.223, 2.127, 1.962),
+            (3, -2.859, 16.371, 2.571, 1.748),
+            (3, -1.677, 11.918, -1.636, 1.476),
+            (3, 0.167, 12.738, 2.368, 1.621),
+            (3, -3.511, 11.863, 1.967, 1.669),
+            (3, -4.715, 12.585, -0.487, 1.109),
+            (3, -4.671, 14.386, 1.103, 1.211),
+        ]
+    else:
+        g = Random(328003 + i)
+        cimes = []
+        for j in range(15):
+            a = 2.399963 * j + i * 0.964 + g.uniform(-0.292, 0.294)
+            t = (j + 0.21) / 15.0
+            d = r * (0.731 - 0.499 * max(0.0, t - 0.65) * 2.763)
+            ampleur = g.uniform(0.247, 0.414) * r
+            y = h * (0.384 + t * 0.574) + g.uniform(-0.461, 0.328)
+            if i == 10:
+                y += 0.521
+                ampleur *= 0.986
+            if i == 11:
+                y *= 1.119
+                if cos(a) > 0.0 and t < 0.479:
+                    d *= 0.742
+            cimes.append((2 if j < 6 else 3 if j < 12 else 4, d * cos(a), y, d * sin(a), ampleur))
+        if i == 10:
+            cimes.extend(
+                [
+                    (3, 1.921, 14.278, 0.532, 2.291),
+                    (3, 3.621, 10.332, 0.315, 1.547),
+                    (3, 1.712, 11.276, 1.227, 1.943),
+                    (4, 1.386, 14.933, -0.384, 1.476),
+                    (3, 0.394, 12.638, -2.177, 1.951),
+                ]
+            )
+        elif i == 12:
+            cimes.extend([(2, -2.322, 10.79, 0.337, 1.787), (3, -1.062, 11.264, 1.12, 1.662)])
+    ramure(m, tronc, cimes, rayon, gamme, 18513 + i * 11, densite=13 if i == 9 else 10)
+
+
 def ombrelles(m, i, h, r):
     g = Random(i + 774)
     rayon = h * 0.026
     a = g.uniform(-0.347, 0.347)
     b = g.uniform(-0.491, 0.491)
+    if i in (14, 15):
+        # Au contact du mur, le tronc se penche vers le jardin.
+        a = -1.26 if i == 14 else 1.16
+        b = -0.261
+        r *= 0.481 if i == 14 else 0.55
     tronc = [
         (0, -0.343, 0),
         (0, 0.291, 0),
@@ -40,6 +108,33 @@ def ombrelles(m, i, h, r):
             t = g.uniform(1.11, 1.9)
             x, z = cos(v) * t * rayon, sin(v) * t * rayon
             m.fut((0, 0.617, 0), (x, -0.159, z), rayon * 0.679, rayon * 0.155, "493e2c", TRONC, 7)
+    if i in (2, 6):
+        # Côté allée, les branches poussent au-dessus du taillis. Laisser
+        # libre le passage qui contourne le porche vers le vestibule.
+        from ramees import ramure
+
+        s = 1 if i == 2 else -1
+        q = 0.882 if i == 2 else 1.0
+        ramure(
+            m,
+            tronc,
+            [
+                (2, 2.31 * s, 4.568, -1.05, 1.537),
+                (2, 3.532 * s, 5.079, -0.515, 1.191),
+                (2, 5.226 * s * q, 5.768, 0.274, 1.367),
+                (3, 5.522 * s * q, 7.231, 0.919, 1.251),
+                (3, 4.041 * s, 7.623 * q, -0.884, 1.658),
+                (3, 1.972 * s, 8.272 * q, -0.33, 1.479),
+            ],
+            rayon,
+            ("538133", "487132", "426f31", "739633"),
+            7190 + i * 659,
+            densite=8,
+        )
+    if i in (9, 10, 11, 12, 13):
+        gamme = ("78a639", "599038", "8cb941", "5b9435", "6e8d36", "568c39", "789743")
+        rameaux_proches(m, i, h, r, tronc, rayon, gamme)
+        return
     if not m.lisible:
         m.boule((a, h * 0.716, b), (r, h * 0.301, r * 0.891), "47703b", LIMBE, 8, 6)
         return
@@ -61,20 +156,20 @@ def ombrelles(m, i, h, r):
         )
         rr = r * (0.526 if t < 0.75 else 0.465)
         ton = melange(g.choice(clairs), 0.778 + 0.439 * t)
-        m.boule(p, (rr, rr * 0.763, rr * 0.894), melange(ton, 0.667), PLEIN, 7, 5)
+        m.boule(p, (rr * 0.751, rr * 0.603, rr * 0.737), melange(ton, 0.667), PLEIN, 7, 5)
         for k in range((4 if i < 9 else 5) if m.pres else 2):
             u = tau * k / 5 + j * 3.59
             w = p + V((0.629 * rr * cos(u), rr * g.uniform(-0.32, 0.497), 0.624 * rr * sin(u)))
             col = melange(ton, g.uniform(0.779, 1.139))
-            m.boule(w, (rr * 0.457, rr * 0.343, 0.428 * rr), col, PLEIN, m.echelle(5, 5, 4), m.echelle(4, 3, 3))
+            m.boule(w, (rr * 0.392, rr * 0.298, 0.369 * rr), col, PLEIN, m.echelle(5, 5, 4), m.echelle(4, 3, 3))
             if not m.pres:
                 continue
             f = Random(82681 + i * 73 + j * 41 + k)
-            for _ in range(88 if i in (9, 10, 11, 12) else 38):
+            for _ in range(52 if i in (0, 1, 2, 6, 8, 14, 15) else 39):
                 a0 = f.uniform(0, tau)
                 y = f.uniform(-0.956, 0.968)
                 co = sqrt(1.0 - y * y)
-                o = w + V((0.5 * rr * co * cos(a0), 0.43 * rr * y, 0.498 * rr * co * sin(a0)))
+                o = w + V((0.409 * rr * co * cos(a0), 0.344 * rr * y, 0.403 * rr * co * sin(a0)))
                 feuille(
                     m,
                     o,
@@ -87,22 +182,24 @@ def ombrelles(m, i, h, r):
 
 def cypres(m, i, h):
     g = Random(513 + i)
-    m.fut((0, -0.289, 0), (0.03, h * 0.893, 0.046), 0.091, 0.027, "51442d", TRONC, 7)
+    # La pousse s'incline vers le jour, à l'écart de la nef.
+    pente = (-1 if i < 3 else 1) * (0.065, 0.085, 0.091)[i % 3]
+    m.fut((0, -0.289, 0), (pente * h * 0.893, h * 0.893, 0.046), 0.091, 0.027, "51442d", TRONC, 7)
     n = m.echelle(18, 11, 7)
     ton = g.choice(("4f7432", "4f722d", "577437", "4e7826"))
 
     def forme(t):
         return (
             h
-            * (0.033 + 0.061 * sqrt(max(0.001, 1.0 - ((t - 0.411) / 0.61) ** 2)))
-            * (1.0 - max(0.0, t - 0.35) ** 1.541 * 1.728)
+            * (0.066 + 0.073 * sqrt(max(0.001, 1.0 - ((t - 0.36) / 0.613) ** 2)))
+            * (1.0 - max(0.0, t - 0.419) ** 1.957 * 2.771)
         )
 
     profil = [(0.096, 0.059)] + [(h * (0.044 + 0.933 * k / n), max(0.01, forme(k / n))) for k in range(1, n + 1)]
     for (a, r), (b, q) in zip(profil, profil[1:]):
         m.fut(
-            (0.011 * a, a, 0),
-            (0.011 * b, b, 0),
+            (pente * a, a, 0),
+            (pente * b, b, 0),
             r,
             q,
             melange(ton, 0.635 + 0.083 * a),
@@ -113,13 +210,13 @@ def cypres(m, i, h):
         )
     if not m.lisible:
         return
-    for j in range(m.echelle(137, 53, 0)):
+    for j in range(m.echelle(224, 67, 0)):
         v = 2.388 * j
         t = g.uniform(0.068, 0.956)
         r = forme(t)
         x, z = r * 0.72 * cos(v), r * 0.754 * sin(v)
         k = r * g.uniform(0.259, 0.469)
-        p = V((x, h * t, z))
+        p = V((x + pente * h * t, h * t, z))
         couleur = melange(ton, g.uniform(0.833, 1.197))
         m.boule(p, (k, k * 1.646, k), couleur, LIMBE, 5, 3)
         if m.pres:
@@ -254,11 +351,31 @@ def maison(m, w, d, h, ouest):
                     m.bloc((x, y, 0.043), (1.336, 1.84, 0.132), "50483b", ÉMAIL)
                     m.bloc((x, y - 0.976, 0.094), (1.659, 0.152, 0.376), PALE, GRÈS)
     if ouest:
-        x = -w * 0.117
-        m.bloc((x, h + 5.579, -3.15), (5.663, 12.027, 6.037), ton, CHAUX)
+        x = -w * 0.363
+        m.bloc((x, h + 6.996, -1.754), (5.985, 14.947, 6.037), ton, CHAUX)
         for k in (-1, 1):
-            m.bloc((x + k * 1.41, h + 8.851, -0.102), (0.623, 1.957, 0.079), "423931", ÉMAIL)
-        m.fut((x, h + 11.583, -3.15), (x, h + 14.898, -3.15), 4.648, 0.046, "ab6749", TUILE, 4, angle=pi / 4)
+            m.bloc((x + k * 1.41, h + 11.831, 1.298), (0.623, 1.957, 0.079), "423931", ÉMAIL)
+        m.fut((x, h + 14.471, -1.754), (x, h + 18.013, -1.754), 4.648, 0.046, "ab6749", TUILE, 4, angle=pi / 4)
+    # Les pignons qui émergent de la feuillée sont visibles aussi depuis la rue arrière.
+    if ouest:
+        with m.repere(-4.416, h + 7.13, 4.814, a=pi * 0.5):
+            m.bloc((0, -2.62, 0), (7.22, 5.296, 7.537), ton, CHAUX)
+            m.toit(7.672, 8.112, 0.022, 2.426, "rouge", 0.0, False)
+            for x in (-1.818, 1.518):
+                m.bloc((3.661, -1.417, x), (0.161, 2.046, 1.415), "50382a", ÉMAIL)
+        m.bloc((4.386, h + 4.36, 3.118), (7.242, 10.163, 7.636), "cbb59b", CHAUX)
+        with m.repere(4.386, h + 9.437, 3.118):
+            m.toit(7.86, 8.532, 0.0, 2.07, "rouge", 0.0, False)
+            for x in (-2.43, 0.0, 2.43):
+                m.bloc((x, -1.411, 3.841), (0.88, 1.641, 0.13), "5a493e", ÉMAIL)
+    else:
+        m.bloc((1.46, h + 3.327, 1.585), (13.38, 8.48, 12.619), "cebaa4", CHAUX)
+        with m.repere(1.46, h + 7.561, 1.585):
+            m.toit(13.917, 13.726, 0.0, 3.422, "rouge", 0.0, False)
+            for x in (-4.037, 0.123, 4.228):
+                m.bloc((x, 2.16, -1.12), (0.587, 2.831, 0.76), "cead92", CHAUX)
+                m.bloc((x, 3.607, -1.12), (0.801, 0.156, 0.916), PALE, GRÈS)
+                m.bloc((x, -1.353, 6.335), (1.376, 1.62, 0.11), "5b4b3b", ÉMAIL)
     for k in (-1, 0, 1):
         m.bloc((0.268 * w * k, h + d * 0.236, 0.133 * d), (1.074, d * 0.221, 0.921), "baa684", BLOC)
 
@@ -276,11 +393,21 @@ def arbres(m):
     for i, (x, z, h, r) in enumerate(FOURRES):
         with m.repere(x, -0.00127 * z, z):
             g = Random(2381 + i)
+            # Tailler la haie de l'aile orientale à l'aplomb de son pied.
+            # Une masse + sa branche peuvent occuper 1,23 rayon. Le houppier
+            # ne doit pas recouvrir le chemin (z = 25,757 puis x = 23,224).
+            if x > 0 and z < 29.0:
+                r *= 0.531
             for k in range(m.echelle(24, 12, 4)):
                 t = k / 24
                 a = k * 2.3961
                 c = V((0.716 * r * (1.0 - t) * cos(a), h * (0.21 + 0.484 * t), 0.652 * r * (1.0 - t) * sin(a)))
                 teinte = g.choice(("3c6229", "50792e", "5c831e", "375e24"))
+                if i >= len(FOURRES) - 2 and m.lisible and k % 3 == 2:
+                    from ramees import gerbe
+
+                    gerbe(m, V((0.105, 0.161, 0.078)), c, r * 0.568, teinte, 5011 + i * 128 + k, 9)
+                    continue
                 m.boule(
                     c, (r * 0.518, h * 0.38, r * 0.564), teinte, PLEIN, m.echelle(7, 5, 4), m.echelle(5, 4, 3)
                 )
