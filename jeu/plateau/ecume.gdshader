@@ -52,7 +52,7 @@ void vertex() {
 		vec3 centre=MODEL_MATRIX[3].xyz;
 		vec3 axe=MAIN_CAM_INV_VIEW_MATRIX[3].xyz-centre;
 		vec3 droite=normalize(vec3(axe.z+.00001,.0,-axe.x));
-		monde=centre+droite*(VERTEX.x-15.387)+vec3(.0,VERTEX.y+25.37,.0);
+		monde=centre+droite*(VERTEX.x-15.387)+vec3(.0,VERTEX.y+27.78,.0);
 		VERTEX=(inverse(MODEL_MATRIX)*vec4(monde,1.)).xyz;
 	}
 }
@@ -76,20 +76,20 @@ void fragment() {
 		}
 	} else if (effet==1) {
 		float vie=smoothstep(.0,.239,age)*(1.-smoothstep(.38,.998,age));
-		opacite=(site==0 ? .211 : site==1 ? .321 : .374)*vie*(1.-smoothstep(.031,.467,d+.243*(n-.5)));
+		opacite=(site==0 ? .094 : site==1 ? .321 : .374)*vie*(1.-smoothstep(.031,.467,d+.243*(n-.5)));
 	} else if (effet==2) {
 		opacite=.75*(1.-age*age)*(1.-smoothstep(.147,.492,d));
 	} else if (effet==3) {
-		vec2 q=(UV-vec2(.54,1.08))*vec2(2.,1.02);
+		vec2 q=(UV-vec2(.54,1.08))*vec2(1.946,1.049);
 		float r=length(q);
-		float k=(r-.671)*6.95;
+		float k=(r-.666)*7.236;
 		vec3 spectre=vec3(smoothstep(.363,.731,k),1.-smoothstep(.057,.438,abs(k-.527)),1.-smoothstep(.261,.5,k));
-		teinte=mix(vec3(.114,.112,.138),vec3(.127,.071,.036),soir)+1.311*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.203);
-		opacite=.398*(1.-smoothstep(.04,.54,abs(k-.5)))*smoothstep(-.15,.647,-q.x+.417)
-				*(1.-smoothstep(.797,1.,UV.y))*(.797+.32*n);
+		teinte=mix(vec3(.114,.112,.138),vec3(.32,.204,.039),soir)+1.233*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.176);
+		opacite=.393*(1.-smoothstep(.126,.506,abs(k-.5)))*smoothstep(-.259,.648,-q.x+.542)
+				*(1.-smoothstep(.841,1.,UV.y))*(.797+.32*n);
 		opacite*=.113+.887*smoothstep(.031,.358,q.y+.957);
 		float irise=(1.-smoothstep(.14,1.091,abs(k-.5)))*smoothstep(-.43,.626,-q.x+.566);
-		opacite+=.098*irise*(1.-smoothstep(.662,.995,UV.y));
+		opacite+=.058*irise*(1.-smoothstep(.662,.995,UV.y));
 	} else if (effet==8) {
 		// La brume de choc diffuse le jour sur les deux berges. Les
 		// petits remous sont fixes dans le monde, le grand panache respire.
@@ -103,7 +103,7 @@ void fragment() {
 		teinte*=.699+.21*sens+.28*grain+.546*bouillonnement;
 		float arc=exp(-length(vec2((p.x+.244)*21.74,(p.y-.081)*12.75)));
 		teinte+=vec3(1.862,1.079,.243)*arc*soir;
-		opacite=(voile*.176+bouillonnement*.061+.416*arc)*(.846+.256*grain)*lointain;
+		opacite=(voile*.094+bouillonnement*.037+.287*arc)*(.846+.256*grain)*lointain;
 		float y = monde.y-MODEL_MATRIX[3].y;
 		opacite*=smoothstep(.27,8.75,y)*(1.-smoothstep(8.67,20.216,y));
 	} else if (effet==7) {
@@ -167,6 +167,6 @@ void fragment() {
 		opacite=.917;
 	}
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
-	ALBEDO=mix(teinte,air.rgb,air.a);
+	ALBEDO=mix(teinte,air.rgb,air.a*(effet==3?.207:1.));
 	ALPHA=clamp(opacite*(1.-smoothstep(.619,.991,air.a)),.0,1.);
 }

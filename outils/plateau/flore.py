@@ -352,6 +352,7 @@ class Semis:
         return perso[3]
 
     def arbres(self, couronnes, origine_, angle_fixe=None):
+        from flore_prairie import eclaircir
         parc = origine_.startswith("parc-")
         urbain = parc or origine_ in ("bourg", "voute")
         combe = origine_ == "vallon"
@@ -387,6 +388,12 @@ class Semis:
                 h = self.sol.altitude(*local(x, z))
                 dalle = float(densite_parvis(self.parvis, x, z))
             r = min(r, 10.15)
+            if -1524 < a < -664 and 1054 < b < 1944 and not parc and angle_fixe is None and origine_ != 'rive-iris':
+                part = eclaircir(a, b, cle)
+                if part == 0.:
+                    self.refus[origine_ + "_clairieres_sources"] += 1
+                    continue
+                r *= part
             tronc = mod.tronc * r
             if self.exclusions.sur_voie(x, z, tronc + .38):
                 self.refus[origine_ + "_voie"] += 1

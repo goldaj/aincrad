@@ -120,105 +120,94 @@ def ossature(o, sol, d, fin):
 
 def aiguille(o, x, z, r, h, indice, fin):
     """Bancs de calcaire interrompus par une veine ocre et de petites cavités."""
-    n = 27 if fin else 10
-    cols = (
-        "be8d6a",
-        "ded1bc",
-        "e3d3b1",
-        "f4e3bf",
-        "e4c69f",
-        "e4cfad",
-        "dfc7a2",
-        "f6e5c2",
-        "c88b69",
-        "dfac79",
-        "f6d79d",
-        "ffe9bf",
-        "decaa8",
-        "f1e4c4",
-        "fee7bf",
-    )
-    profil = [
-        (-0.103, 1.12),
-        (0.018, 1.0),
-        (0.116, 0.91),
-        (0.142, 1.0),
-        (0.194, 0.867),
-        (0.236, 0.686),
-        (0.263, 0.751),
-        (0.297, 0.809),
-        (0.337, 0.671),
-        (0.49, 0.605),
-        (0.545, 0.641),
-        (0.613, 0.456),
-        (0.782, 0.329),
-        (0.89, 0.289),
-        (0.995, 0.185),
+    n = 29 if fin else 13
+    # Les dépôts successifs épousent la pente. La paroi est continue et
+    # les strates changent de hauteur et d'épaisseur en tournant autour.
+    phases = [
+        (-0.077, 1.095, "ab8264"),
+        (0.016, 1.14, "b28a68"),
+        (0.069, 0.946, "ddae88"),
+        (0.098, 0.927, "f4dfbb"),
+        (0.121, 0.952, "f7e1c4"),
+        (0.133, 0.897, "b29669"),
+        (0.187, 0.846, "e3b585"),
+        (0.225, 0.747, "e8bc83"),
+        (0.247, 0.76, "b06e52"),
+        (0.289, 0.764, "c58461"),
+        (0.312, 0.786, "ebc6a9"),
+        (0.331, 0.686, "b98869"),
+        (0.413, 0.641, "d6a177"),
+        (0.45, 0.647, "a96551"),
+        (0.479, 0.614, "be7755"),
+        (0.493, 0.626, "f0d7b2"),
+        (0.504, 0.586, "da9a73"),
+        (0.531, 0.557, "d7ad88"),
+        (0.567, 0.576, "ba7954"),
+        (0.592, 0.53, "edd5af"),
+        (0.687, 0.464, "e9d8bd"),
+        (0.739, 0.397, "f6ebd9"),
+        (0.751, 0.41, "b97857"),
+        (0.794, 0.368, "eac398"),
+        (0.863, 0.322, "f8dfaf"),
+        (0.892, 0.312, "e3c59d"),
+        (0.963, 0.255, "f8dcb9"),
+        (0.989, 0.179, "fae7c7"),
+        (1.0, 0.092, "fff4d0"),
     ]
     if not fin:
-        profil = [profil[i] for i in (0, 3, 5, 8, 12, 14)]
+        phases = [phases[i] for i in (0, 1, 5, 9, 12, 16, 19, 21, 24, 26, 28)]
     p = []
-    for j, (f, b) in enumerate(profil):
+    t = indice * 0.832
+    for j, (f, b, c) in enumerate(phases):
         ligne = []
         for i in range(n):
             a = tau * i / n
-            t = indice * 0.432
-            rc = (
-                b
-                * r
-                * (
-                    1.0
-                    + 0.133 * sin(a * 3 + t + f * 8.104)
-                    + 0.163 * sin(a * 7 + j * 1.103)
-                    + 0.161 * cos(indice + f * 29.0)
-                    + 0.036 * sin(a * 13 + t - j * 2.7)
-                )
+            q = 0.068 * sin(a * 3 + t + f * 3.4) + 0.046 * sin(a * 7 + t * 0.734 + f * 1.72)
+            q += 0.052 * cos(t + f * 19.07) + 0.021 * sin(a * 13 + t - f * 23.4)
+            rc = r * b * (1.0 + q)
+            y = h * (
+                f
+                + (0.006 + 0.008 * b) * sin(2 * a + t + f * 2.7)
+                + 0.0032 * cos(5 * a + 0.823 * t)
+                + 0.0023 * cos(8 * a + f)
             )
-            y = h * (f + min(0.019, b * 0.053) * sin(a * 2 + indice + f * 3.1) + 0.003 * cos(a * 4 + t))
             ligne.append(
                 V(
                     (
-                        x + rc * cos(a) + r * 0.33 * f * f * cos(indice),
+                        x + rc * cos(a) + r * 0.253 * f * f * cos(indice),
                         y,
-                        z + rc * sin(a) + r * 0.338 * f * f * sin(t),
+                        z + rc * sin(a) + r * 0.287 * f * f * sin(t),
                     )
                 )
             )
         if j:
             for i in range(n):
-                ton = cols[j] if fin else "ecd6aa"
-                if fin and cos(2 * pi * i / n) < -0.31:
-                    ton = melange(ton, 1.26)
-                if fin and j in (3, 5, 6, 8) and sin(2.0 * pi * i / n * 3 + indice + 0.3 * j) > 0.71:
-                    ton = "b28368"
+                a = tau * i / n
+                # Croûtes d'oxyde irrégulières qui disparaissent en partie sous la calcite.
+                oxyde = sin(a * 4 + t + f * 5.736) + 0.421 * cos(7 * a + indice + f * 17.0)
+                ton = "bd7a58" if oxyde > 1.031 and 0.1 < f < 0.872 else c
                 o.face(
                     [p[i - 1], ligne[i - 1], ligne[i], p[i]],
-                    melange(ton, 0.937 + 0.266 * cos(i * 64.12 + j)),
+                    melange(ton, 0.944 + 0.067 * cos(i * 23.11 + j * 5.146)),
                     GRÈS,
                 )
-        if fin and j in (3, 5, 6, 8, 10, 11, 12, 13):
-            # Croûtes de travertin en surplomb. Elles s'interrompent sous
-            # la mousse et rompent le contour régulier des petites cheminées.
-            centre = V((x + r * 0.33 * f * f * cos(indice), h * f, z + r * 0.338 * f * f * sin(t)))
-            ep = 0.0054 + 0.041 * r * (1.0 - f)
-            croute = []
-            for k, pt in enumerate(ligne):
-                a = tau * k / n
-                bossage = 0.132 + 0.193 * sin(a * 3 + indice + 0.3 * j) + 0.097 * sin(13 * a + 0.77 * j)
-                croute.append(
-                    pt
-                    + (pt - centre) * max(0.029, bossage)
-                    + Y * (ep * (0.137 + 0.298 * sin(a * 5.0 + 0.86 * j)))
-                )
-            for k in range(n):
-                if sin(k * 0.51 + indice + 0.53 * j) < -0.469:
+        # Quelques lèvres en surplomb. Elles s'amincissent sur le flanc lessivé.
+        if fin and j in (3, 8, 11, 14, 17, 20, 23, 26):
+            for i, fin_arc in enumerate(ligne):
+                debut = ligne[i - 1]
+                a = (i - 0.5) * tau / n
+                etendue = max(0.0, 0.54 * sin(3 * a + indice + f * 7.481) + 0.23 * sin(13 * a + 0.3 * j) + 0.42)
+                if etendue < 0.18:
                     continue
-                couleur = ("bd886a", "eccea0", "fff0ce", "b7815e", "ebbb79")[(indice + j + k // 7) % 5]
-                a, b0 = ligne[k - 1], ligne[k]
-                u, v = croute[k - 1], croute[k]
-                o.face([a - Y * ep, u - Y * ep * 0.668, v - Y * ep * 0.633, b0 - Y * ep], "904635", GRÈS)
-                o.face([u - Y * ep * 0.668, u, v, v - Y * ep * 0.633], couleur, GRÈS)
-                o.face([u, a + Y * ep * 0.31, b0 + Y * ep * 0.31, v], melange(couleur, 1.14), GRÈS)
+                longueur = etendue * b * r * 0.169
+                centre = (debut + fin_arc) * 0.5
+                d = centre + V((longueur * cos(a), 0.0026 + etendue * 0.002, longueur * sin(a)))
+                a0 = debut - Y * (h * 0.012)
+                a1 = fin_arc - Y * (h * 0.012)
+                o.face([debut, fin_arc, d], "efcfad", GRÈS)
+                o.face([a0, debut, d], "c9996b", GRÈS)
+                o.face([fin_arc, a1, d], "ddac78", GRÈS)
+                o.face([a1, a0, d], "9f6748", GRÈS)
         p = ligne
     o.face(p[::-1], "f7e7c7", GRÈS)
     if fin:

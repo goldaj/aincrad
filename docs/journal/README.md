@@ -723,6 +723,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Cinq cadrages du [niveau 20 de la tour du 001](../plateau/passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) rejoignent les comparaisons. Les trois vues à hauteur d’œil et les deux plongées utilisent la même géométrie. Le passage de l’obscurité à la couleur est une interprétation réversible du récit pour la promenade. Sur les 55 références du 001, 41 sont désormais rapprochées du jeu dans 47 paires. Restent à part les quatre plans de carte, le dessin du socle à bras et les neuf plans du souterrain différé. Cette couverture ne vaut pas validation visuelle du propriétaire.
 
+**Assistant.** La seconde lecture des lieux du 001 commence par les [Sources](../plateau/terrain.md#deuxième-lecture-des-sources). Les deux berges restent accessibles après éclaircissage des prés. Les cinq comparaisons locales ont été remplacées après contrôle en Équilibré. La capture de la cascade envoyée au téléphone conserve la version d’étape antérieure.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

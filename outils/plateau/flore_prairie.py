@@ -14,6 +14,69 @@ AULNAIE = (11, 12, 12, 13, 18, 18, 15)
 OUVERT = (13, 15, 19, 5, 1, 16)
 
 
+def eclaircir(x, z, cle):
+    """Ouvertures obliques sur l'anse. Un boisement reste un groupe vu depuis le sentier."""
+
+    def relief(t, a, b):
+        f = max(0.0, min(1.0, (t - a) / (b - a)))
+        return 1.0 - f * f * (3.0 - 2.0 * f)
+
+    def fuseau(u, v, a, b, derive=0.0):
+        return relief(hypot((x - u) / a, (z - v - (x - u) * derive) / b), 0.61, 1.0)
+
+    # La canopée est continue sur la rive est. Deux trouées sinueuses
+    # au-dessus de la rive ouest font apparaître les reflets entre les pieds.
+    u = x + 880.0
+    pli = z - 1658.2 + u * 0.671 + 4.5 * sin(0.087 * u) + 1.52 * cos(0.178 * u)
+    rive = relief(abs(pli), 11.6, 25.6) * relief(abs(u + 9.0), 45.0, 78.0)
+    aval = fuseau(-920.0, 1696.5, 50.0, 26.0, -0.46)
+    arc = fuseau(-870.0, 1651.0, 39.0, 23.0, -0.51)
+    anse = fuseau(-819.0, 1624.0, 41.0, 29.0, -0.54)
+    col = fuseau(-1004.0, 1605.0, 94.0, 37.0, -0.42)
+    pre = fuseau(-1096.0, 1717.0, 114.0, 69.0, 0.05)
+    crete = fuseau(-1169.0, 1761.0, 132.0, 55.0, -0.37)
+    bas = fuseau(-962.0, 1813.0, 104.0, 33.0, -0.32)
+    lointain = max(fuseau(-1236.0, 1377.0, 282.0, 167.0, 0.183), fuseau(-876.0, 1298.0, 199.0, 149.0, -0.436))
+    # Les limites entre taillis, grands pins et sol nu varient de façon
+    # continue. Garder des arbres isolés en amont et des houppiers entiers en rive.
+    jour = max(
+        0.744 * rive,
+        0.803 * aval,
+        0.578 * arc,
+        0.397 * anse,
+        0.64 * col,
+        0.69 * pre,
+        0.788 * crete,
+        0.31 * bas,
+        0.457 * lointain,
+    )
+    if jour <= 0.0:
+        return 1.0
+    groupe = (
+        0.5
+        + 0.237 * sin(0.302 * u - 0.151 * z)
+        + 0.174 * cos(0.139 * x + 0.235 * z)
+        + 0.089 * sin(0.701 * x + 0.387 * z)
+    )
+    choix = ((cle >> 9) % 397) / 397.0
+    exposition = jour * (0.78 + 0.421 * groupe)
+    if choix < exposition:
+        return 0.0
+    age = ((cle >> 16) % 283) / 283.0
+    reduction = max(
+        0.559 * rive,
+        0.565 * aval,
+        0.51 * arc,
+        0.433 * anse,
+        0.321 * col,
+        0.38 * pre,
+        0.36 * crete,
+        0.363 * bas,
+        0.34 * lointain,
+    )
+    return 1.0 - min(0.646, reduction * (0.681 + 0.471 * age + 0.169 * groupe))
+
+
 def peupler(semis):
     pointes = []
     for nom, (x, z, y, w, d, h, b, *_) in {**TABLES, **HAUTEURS}.items():

@@ -15,9 +15,9 @@ float ombre_des_fleches(vec2 surface_eau,vec3 r) {
 	vec2 d=vec2(14.78,68.042)-surface_eau;
 	vec2 u=vec2(.963,-.269);
 	vec2 v=vec2(.269,.963);
-	float t=beffroi(d,r,1.29,12.7);
-	t=max(t,beffroi(d-4.29*u+.87*v,r,.971,8.48));
-	t=max(t,beffroi(d+4.17*u+.77*v,r,1.016,9.41));
-	t=max(t,beffroi(d-1.6*u-2.62*v,r,.95,10.87));
+	float t=beffroi(d,r,1.459,13.41);
+	t=max(t,beffroi(d-4.29*u+.87*v,r,.996,8.48));
+	t=max(t,beffroi(d+4.17*u+.77*v,r,1.051,9.41));
+	t=max(t,beffroi(d-1.6*u-2.62*v,r,.983,11.02));
 	return t;
 }

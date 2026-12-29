@@ -56,9 +56,11 @@ def jardin(o,sol,nom,d,fin):
             # Deux rubans encadrent des écailles de pierre biseautées.
             q=rive[i]
             p=rive[j]
-            o.poutre(p-Y*.29,q-Y*.29,.224,OR,LAITON)
-            o.poutre(p-Y*1.67,q-Y*1.67,.24,VERT,CUIVRE)
-            o.poutre(p-Y*1.341,q-Y*1.341,.14,CREME,GRÈS)
+            # La rive des Sources est un fil de métal sur une lèvre mince.
+            seuil = .311 if nom=="Sources" else 1.
+            o.poutre(p-Y*.29*seuil,q-Y*.29*seuil,.124 if nom=="Sources" else .224,OR,LAITON)
+            o.poutre(p-Y*1.67*seuil,q-Y*1.67*seuil,.136 if nom=="Sources" else .24,VERT,CUIVRE)
+            o.poutre(p-Y*1.341*seuil,q-Y*1.341*seuil,.076 if nom=="Sources" else .14,CREME,GRÈS)
     n=144 if w>70 else 96
     def cercle(i):
         a=tau*i/n
@@ -71,7 +73,7 @@ def jardin(o,sol,nom,d,fin):
             # La nappe affleure ici. Les montants ne doivent ni la découper
             # ni barrer le débouché du déversoir.
             if min(abs(a.x),abs(b0.x))>7.23:
-                o.poutre(a+Y*.099,b0+Y*.099,.249,OR,LAITON,.267)
+                o.poutre(a+Y*.043,b0+Y*.043,.125,OR,LAITON,.117)
             continue
         # Le déversoir possède une claire-voie au-dessus du fil d'eau.
         o.poutre(a+Y*.223,b0+Y*.223,.574,VERT if eau else CREME,GRÈS,.49 if not eau else .08)
@@ -210,8 +212,8 @@ def beffrois_de_rive(o,r,fin):
     u=V((.963,0.,-.269)).normalized()
     v=u.cross(Y)
     # Quatre corps inégaux dont le dernier est vu de biais derrière le beffroi.
-    axes=[(0.,0.,12.7,1.288,"48667b"),(-4.29,.87,8.48,.971,VERT),
-          (4.17,.77,9.41,1.016,"4f8d84"),(-1.6,-2.62,10.87,.95,"aa603f")]
+    axes=[(0.,0.,13.41,1.459,"48667b"),(-4.29,.87,8.48,.996,VERT),
+          (4.17,.77,9.41,1.051,"4f8d84"),(-1.6,-2.62,11.02,.983,"aa603f")]
     for x,z,h,b,teinte in axes:
         pied=centre+u*x+v*z
         clocheton(o,r,pied,h,b,fin,teinte)
@@ -224,6 +226,18 @@ def beffrois_de_rive(o,r,fin):
                 o.fut(p+Y*.42,p+Y*.487,b*.231,b*.208,OR,LAITON,7)
                 o.fut(pied+w*b*.804+Y*h*.249,pied+w*b*.92+Y*h*.285,
                       b*.217,b*.053,CREME,BLOC,8)
+    # Les tourelles en encorbellement prennent appui au-dessus de la galerie.
+    # Leurs lanternons de cuivre prennent le dernier rai du soleil.
+    for i,(dx,dz,retombe,h,l) in enumerate((
+        (-1.71,.133,6.42,4.32,.527),(.921,-1.575,5.83,6.36,.639),(1.524,.739,4.19,4.412,.582),
+        (-3.18,-.857,3.719,5.236,.559),(3.451,-.366,4.16,3.176,.471)
+    )):
+        q=centre+u*dx+v*dz+Y*retombe
+        a=min(axes, key=lambda a:(a[0]-dx)**2+(a[1]-dz)**2)
+        pied=centre+u*a[0]+v*a[1]+Y*(retombe-1.727)
+        o.fut(pied,q,l*.5,l*1.021,PIERRE,GRÈS,8)
+        o.fut(q-Y*.13,q+Y*.18,l*1.21,l*1.144,OR,LAITON,10)
+        clocheton(o,r,q,h,l,fin,VERT if i%2 else AZUR)
     for x,z,h,b,teinte in axes[1:3]:
         # Arcs de décharge, une ouverture libre au-dessous et une logette
         # de cuivre à croisillons au-dessus. Même passage à toute distance.

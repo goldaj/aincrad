@@ -64,19 +64,19 @@ void fragment() {
 		float clair=smoothstep(.04,.91,.65*strie+.46*ruban+.29*filament-.18);
 		float peigne=.5+.5*cos(u*71.84+1.768*ruban+.234*sin(4.1*temps+42.*u));
 		float or_fin=pow(peigne,3.4)*clair*(1.-vapeur);
-		vec3 feu=mix(vec3(.264,.17,.095),vec3(.839,.568,.277),.496*clair+.399*peigne);
-		feu+=vec3(.897,.685,.34)*or_fin;
-		feu+=vec3(1.293,.846,.131)*(1.-smoothstep(.0,.44,t));
+		vec3 feu=mix(vec3(.264,.17,.095),vec3(.761,.539,.282),.496*clair+.399*peigne);
+		feu+=vec3(.684,.497,.267)*or_fin;
+		feu+=vec3(1.461,.906,.131)*(1.-smoothstep(.0,.44,t));
 		float lumiere=smoothstep(.72,.993,t);
 		feu=mix(feu,vec3(.336,.289,.246),lumiere*.62);
 		azur=mix(azur,feu,soir*.941*(1.-.337*vapeur));
 		transparence*=.224+.16*peigne-.137*vapeur;
-		transparence=mix(transparence,bord*(.148+.09*peigne-.152*vapeur),.521*soir);
-		transparence+=.018*vapeur*bord;
+		transparence=mix(transparence,bord*(.127+.071*peigne-.129*vapeur),.521*soir);
+		transparence+=.017*vapeur*bord;
 	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float lointain=smoothstep(.628,.99,air.a);
-	ALBEDO=mix(azur,air.rgb,air.a);
+	ALBEDO=mix(azur,air.rgb,air.a*(site==0?1.-soir*.376:1.));
 	ALPHA=clamp(transparence*(site==0?.637+.363*filet:.39+.61*filet)*(1.-lointain),.0,.918);
 }
