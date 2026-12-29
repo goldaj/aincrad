@@ -4,8 +4,10 @@ import collections
 import heapq
 import json
 import math
+import re
 import subprocess
 import sys
+from urllib.parse import unquote
 from choix import CARTES, ICI, RACINE, ORIGINES, dossier, editions, json_court, lire, ouvrir, table
 
 sys.path.insert(0, str(RACINE / "outils"))
@@ -148,7 +150,17 @@ def verifier(n, bilan):
         diagnostic(n, "Le diamètre ne correspond pas au tableau des superficies")
     if p.rayon != a["rayon"] or len(a["sites"]) != len(p.sites):
         diagnostic(n, "Nombre de lieux ou rayon différent")
+    fiche = lire(RACINE / f"etages/{n:03}.md")
+    motif = (r"https://github\.com/goldaj/aincrad-visual-references/blob/"
+             r"[a-f0-9]{40}/etages/" + f"{n:03}" + r"/(?:light-novel|anime)/[\w.-]+\.jpg")
     for site in a["sites"]:
+        for legende, url in site.get("images", []):
+            if (not re.fullmatch(motif, unquote(url, errors='strict')) or f"]({url})" not in fiche or
+                    not re.match(r"(AJ\d{2} \d\d:\d\d|F\d+ p\. \d+) · .+", legende)):
+                diagnostic(n, "Consulter la référence de " + site["id"] + " · " + legende)
+            bilan["images"] += 1
+        if site.get("images"):
+            bilan["lieux_illustres"] += 1
         ids = site["lectures"] + site["cotes"] + site["fans"]
         if not set(ids) <= a["refs"].keys():
             diagnostic(n, "Renvoi manquant pour " + site["id"])

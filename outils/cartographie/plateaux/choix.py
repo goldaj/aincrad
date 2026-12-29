@@ -109,11 +109,35 @@ def lecture_ids(cles):
     return [f"L{int(k):03}" if k.isdecimal() else k for k in cles.split(",")]
 
 
+def visuels(n):
+    """Réutiliser exclusivement les liens directs déjà documentés dans la fiche."""
+    fiche = lire(RACINE / f"etages/{n:03}.md")
+    motifs = (r"\[([^\]]+)\]\((https://github.com/goldaj/aincrad-visual-references/blob/"
+              r"[0-9a-f]{40}/etages/" + f"{n:03}" +
+              r"/(?:anime|light-novel)/((?:AJ\d\d|F\d+)-(?:\d{7}|p\d{3}))-[^()\s]+\.jpg)\)")
+    choix = {}
+    for legende, url, cle in re.findall(motifs, fiche):
+        oeuvre, instant = cle.split("-")
+        if oeuvre.startswith("AJ"):
+            minutes, secondes = divmod(int(instant)//1000, 60)
+            mention = f"{oeuvre} {minutes:02}:{secondes:02}"
+        else:
+            mention = f"{oeuvre} p. {int(instant[1:])}"
+        legende = re.sub(r"^(?:(?:AJ\d\d|F\d+) )?(?:\d+:\d+|p\. \d+)\s*[·—-]\s*", "", legende)
+        legende = legende.removeprefix(cle).lstrip(" ·—-").replace(" (privé)", "")
+        legende = legende.replace(" ; ", " · ").replace(" : ", " · ")
+        if cle in choix and choix[cle][1] != url:
+            raise ValueError(f"{n} · plusieurs images pour {cle}")
+        choix[cle] = [mention + " · " + legende, url]
+    return choix
+
+
 def compiler(n):
     rep = dossier(n)
     out = rep / "donnees"
     out.mkdir(exist_ok=True)
     ref = appuis(n, rep)
+    images = visuels(n)
     officiel = next(x for x in table("etages") if int(x["etage"]) == n)
     geo = next(x for x in table("superficies") if int(x["etage"]) == n)
     rayon = round(float(geo["diametre_equivalent_m"]) / 20) * 10
@@ -181,6 +205,14 @@ def compiler(n):
                                        lectures=[k for k in ids if k.startswith("L")],
                                        cotes=[k for k in ids if k.startswith("C")],
                                        fans=[k for k in ids if k.startswith("F")]))
+            elif op == "j":
+                lieu, *cles = t
+                if lieu not in points or not cles or len(set(cles)) != len(cles):
+                    raise ValueError("Affectation des visuels à revoir")
+                site = next(p for p in a["sites"] if p["id"] == lieu)
+                if "images" in site:
+                    raise ValueError(f"{lieu} · grouper les liens d’un lieu")
+                site["images"] = [images[k] for k in cles]
             elif op == "r":
                 mode, largeur, *noeuds = t
                 titre, = notes

@@ -10,7 +10,7 @@ const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={cartes:0,liens:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
+const resultats={cartes:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,haltes:0,niveaux:0};
 const erreurs=[];
 async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
@@ -292,8 +292,9 @@ async function mesure(browser,mobile=false){
         const el=document.querySelector(".hero img");if(!el)return false;
         await el.decode();return el.naturalWidth>600;
       }),"Illustration manquante "+k);
-      const bilan=await p.evaluate(async({k,rapide,item})=>{
-        const compteur={liens:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,haltes:0};
+      const images=Object.fromEntries(lire(n).a.sites.map(s=>[s.id,s.images||[]]));
+      const bilan=await p.evaluate(async({k,rapide,item,images})=>{
+        const compteur={liens:0,extraits:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,haltes:0};
         const naviguer=async cle=>{
           history.replaceState(null,"","#"+k+"/"+cle);dispatchEvent(new HashChangeEvent("hashchange"));
           await new Promise(t=>requestAnimationFrame(()=>t(1)));
@@ -305,6 +306,11 @@ async function mesure(browser,mobile=false){
           if(Carte.opts.selection!==key||document.querySelector("#details h1")?.textContent!==t)throw Error(k+" · repère "+key);
           const image=document.querySelector(".hero img");if(image)await image.decode();
           if(!Carte.cibles().some(q=>q.id===key))throw Error(k+" · repère hors écran "+key);
+          const liens=[...document.querySelectorAll("#details .extraits a")];
+          if(liens.length!==images[key].length||liens.some((a,i)=>a.href!==images[key][i][1]
+            ||!a.textContent.startsWith(images[key][i][0])||!a.relList.contains("noreferrer")))
+            throw Error(k+" · renvoi vers un exemplaire privé "+key);
+          compteur.extraits+=liens.length;
           compteur.liens++;
         }
         const haltes=new Set();
@@ -369,7 +375,7 @@ async function mesure(browser,mobile=false){
           compteur.lectures++;
         }
         return compteur;
-      },{k,rapide,item});
+      },{k,rapide,item,images});
       resultats.cartes++;
       for(const [cle,nombre] of Object.entries(bilan))resultats[cle]+=nombre;
       if(erreurs.length)throw Error(erreurs.join("\n").slice(0,400));

@@ -66,3 +66,11 @@ v grand|Les deux roues d’amont|Dans le quartier nord, deux roues jumelles batt
 v pont|L’ombre de l’arche|Le soleil est déjà au ras des remparts. Un filet de lumière orange s’allonge sous le pont.
 v forge|La roue qui ne s’arrête pas|À travers les grandes baies, la boutique paraît calme. Derrière le mur, la roue continue de tourner.
 v atelier|De l’eau au feu|Le cercle près de la fenêtre est celui de la meule. Plus loin, les soufflets tirent leur mouvement d’une roue de l’autre côté du mur.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j forge AJ07-0000000 AJ07-0210000 AJ07-0300000 AJ07-1110000
+j atelier AJ07-0010000 AJ07-0070000 AJ07-0938000 AJ07-0950000
+j roue AJ07-1020000
+j lindarth AJ07-1170000 AJ07-1190000
+j pont AJ07-1240000
+j mur AJ07-1270000

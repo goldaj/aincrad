@@ -139,6 +139,12 @@
     return '<div class="tags">'+ids.map(k=>btn("ref:"+k,k)).join("")+'</div>';
   }
   const niveau=(v1,v2)=>'<div class="nombres">'+[["Implantation",v1],["Détail dessiné",v2]].map(([t,q])=>'<div>'+t+'<b>'+q+' %</b><meter min="0" max="100" value="'+q+'"></meter></div>').join("")+'</div>';
+  function extraits(p){
+    if(!p.images?.length)return "";
+    return '<div class="extraits"><b>Aspect · exemplaires privés</b>'+
+      p.images.map(([t,lien])=>'<a target="_blank" rel="noopener noreferrer" href="'+ech(lien)+'">'+ech(t)+' ↗</a>').join("")+
+      '<span>Ces images éclairent le décor. Les coordonnées restent proposées.</span></div>';
+  }
   function fiche(id,focus=true){
     const p=site(id);if(!p){depart();return;}
     mobile();reinit();o.selection=id;
@@ -157,7 +163,7 @@
     }
     montrer(retour()+ident(p)+"<h1>"+ech(p.titre)+"</h1>"+(v?'<p lang="ja" class="compact">'+ech(v)+"</p>":"")+
       '<div class="sous"><span>'+xyk(p.x,p.y)+'</span><span>Z '+(z==null?"—":fr(z,1)+' m')+'</span></div>'+
-      (i!==-1?visuel(i):"")+h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+
+      (i!==-1?visuel(i):"")+h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+extraits(p)+
       actions(btn("situer","Voir sur le disque","aim"),btn("zone","Relevé à l’échelle","plot"),
         btn(id==="seuil"?"relier":"relier:seuil:"+id,id==="seuil"?"Préparer la montée":"Venir du seuil","route","large"))+liensPlans(id)+passage+graphie(p)+
       (ref.length?h3("Appuis du motif")+ref.map((k,j)=>{

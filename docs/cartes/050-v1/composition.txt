@@ -60,3 +60,10 @@ v algade|Quatre chemins pour se perdre|Depuis la place circulaire, quatre grande
 v rue|La rue après la tombée du jour|Levez les yeux entre les enseignes. Les fils et les lanternes laissent tout juste passer un peu de ciel bleu.
 v boutique|Derrière la balance|Une petite balance occupe le comptoir. Des étagères jusqu’aux marches de l’escalier, chaque coin de l’échoppe sert au rangement.
 v venelle|Une autre lumière|À deux détours du marché, les grandes enseignes ont disparu. Une bande de jour glisse le long des tonneaux et du mur enduit.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j algade AJ05-0753000
+j rue AJ08-0222000 AJ08-0410000
+j venelle AJ10-0335000
+j boutique AJ08-0340000 AJ08-0240000 AJ05-0770000 F1-p003 AJ05-0800000
+j chambre AJ10-0387000 AJ10-0395000
