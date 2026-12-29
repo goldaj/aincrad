@@ -2,6 +2,17 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Exports de Taran puis du labyrinthe
+
+Deux exports locaux du 29 décembre depuis `decors/002-reliefs`. Décompresser dans des répertoires distincts, lancer `Aincrad.exe` et conserver les options à part dans `Options`. Les deux paquets s’appellent `Aincrad.zip`. Les journaux détaillés sont locaux. Les mesures sur ces exécutables restent séparées de celles dans le projet.
+
+| Contenu | Taille et empreinte SHA-256 du ZIP | Contrôles dans l’exécutable correspondant |
+|---|---|---|
+| Taran et parvis, contenu du jeu de `459a1f2` | 904 544 800 octets · `7e69dd45cdc2171ecd07e8ed851cf4b907ac90e6480692261811f414dec7e390` | 1 414 sur 1 414 dans 19 séances et 208 captures. Les portes de Taran, le porche, les abords en marche, les contacts de secteurs, les pistes, la galerie, les toits, la charge de la végétation, la stéréo simulée et la tour du 001 sont inclus. Cet export s’arrête au porche. |
+| Labyrinthe et racines, contenu de `8b65e48` | 923 942 621 octets · `e3fe20a4269d360c29beffd26eb7380ee4595a1bd4474deb9c6abc8b2929c5f6` | 590 sur 590 en huit séances et 29 captures. Le sommet seul passe 35 contrôles, les branches 23, l’album du sommet sur le moteur mobile 57, l’aller-retour complet 161, les raccords du 001 45, le parvis 70, la stéréo simulée 37 et l’ascension du 001 162. |
+
+Chaque archive contient quatorze fichiers contrôlés. Les 27 processus de visite se sont terminés avec le code 0, sans erreur signalée. Le cumul indique le nombre de contrôles exécutés, plusieurs portent sur les mêmes gestes. La dernière version permet de traverser le vestibule depuis le parvis et de revenir à la Cité après une halte haute. Ni la VR physique ni le profil Ultra sur le PC plus puissant ne sont validés ici.
+
 ## Les vingt niveaux du labyrinthe du 002
 
 Le 29 décembre, dans le projet à pas fixe, depuis le [parvis et le vestibule](passages.md#du-vestibule-à-la-porte-aux-racines). Une erreur sur le niveau, la tour chargée ou le palier invalide le parcours. La V1 compte 6 981,835 m d’axes. Le guide de marche passe par les paliers, soit 7 153,635 m en plan dans un sens. Le compteur du marcheur inclut les pentes et la tolérance d’arrêt aux points successifs. Le test de ressources relit les 19 correspondances, le raccord au parvis, le tour complet de la galerie et ses 289 cotes, ainsi que les 52 banques de la tour et de la vallée.
