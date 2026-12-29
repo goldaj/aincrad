@@ -440,6 +440,8 @@ Un canyon sec relie des agglomérations. Le projet place des habitations en dôm
 
 Une eau claire, des paliers de rive sous de grands arbres et des vestiges noyés composent une forêt tropicale.
 
+*Complément du 29 décembre.* La vignette revue montre une surface turquoise allongée entre deux rives étagées, arbres serrés et bande claire transversale au fond. Le texte du mod mentionne une salle du temple qui se remplit d'eau et une autre salle de refuge ainsi qu'un escalier couvert périphérique vers une cavité. Rien ne rattache ces pièces au bassin visible ni ne prouve que les paliers sont des quais. Le drainage est une mécanique du mod, pas un cours d'eau permanent. [Vignette exacte](https://wiki.aincrad-guide.com/e/034fb97fcef7f697.jpg)
+
 **Usage proposé** — Comparer les paliers d’un bassin isolé avec les maçonneries des ruines.<br>
 **Limite** — Le caractère tropical, la tour au nord-ouest et le temple enfoui ne remplacent pas la ville du sud et la tour du nord-est.
 
@@ -484,6 +486,8 @@ L’équipe propose des constructions en bois et des tentes au voisinage d’un 
 
 La place de Stachion est couverte de motifs vifs autour d’un élément central. La notice associe au lac de Talpha des terrasses, des gorges, des falaises et des carrières au nord et au sud de la ville.
 
+*Complément du 29 décembre.* La vignette vue en hauteur montre un carré de motifs à découpes orthogonales, un volume central à degrés concentriques et des rues qui longent la place jusqu'aux façades à toits rouges. Le cercle central ne prouve pas une fonction de portail. Le guide nomme le lac, les hauteurs à ruines, les falaises et des mines au nord et au sud ; il décrit une cavité au-delà des carrières avec colonnes basaltiques, sans distance mesurée ni direction depuis la place. Les coordonnées du mod ne résolvent pas la divergence sur la tour du roman. [Vignette exacte](https://wiki.aincrad-guide.com/e/52bad519ab5fb8c3.jpg)
+
 **Usage proposé** — Examiner la distance à laquelle les contrastes restent lisibles sur le dallage. Les paliers d’herbes pourraient adoucir les bords des terrasses.<br>
 **Limite** — Les couleurs ne fixent ni le pas de la grille ni l’emplacement du portail. Le guide place la tour à l’est. La notice de terrain traduite la place plutôt au sud-est.
 
@@ -527,6 +531,8 @@ Nimbus se trouve dans une montagne, sous un plafond de cristaux lumineux verts. 
 [Offline · 7](https://wiki.aincrad-guide.com/floor/7)
 
 Une traversée sombre entre des rives lumineuses accompagne des descriptions de mousse, de cristaux, de rivières et d’une voûte noyée.
+
+*Complément du 29 décembre.* La vignette montre une bande claire en gradins au premier plan, des masses sombres et une zone turquoise à droite. Le plafond de la cavité n'est pas visible et ni profondeur ni pont ne sont établis. Le guide dit que la cartographie locale s'effectue à pied, faute de tours de repérage, et signale un escalier couvert périphérique vers un souterrain. Ne pas confondre ces tours de repérage absentes avec la tour de labyrinthe dont le mod indique une position. [Vignette exacte](https://wiki.aincrad-guide.com/e/33c7c6a8de09fbe7.jpg)
 
 **Usage proposé** — Réserver ce mélange de reflets et de mousse à l’étude d’une éventuelle cavité.<br>
 **Limite** — Le plateau de Lexio possède des routes de montagne et un rivage fréquenté. Le souterrain du projet ne décrit pas l’ensemble de la surface.
