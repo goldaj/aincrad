@@ -37,7 +37,16 @@ def exclusions(poses):
                 sortie.append([p.nom, p.x + (xmin + xmax) * 0.5, p.z + (a + b) * 0.5, xmax - xmin, b - a, 0.0])
         elif p.nom == "Verger":
             # Réserver le retour de la plate-bande aux buis et aux fétuques.
-            sortie.append([p.nom, 198.735, -3056.375, 15.92, 1.613, .006])
+            from gazon_tilleul import LARGEUR, LISIERE, PETIT
+            from math import atan2, hypot
+
+            # Le petit parterre des Lueurs garde son seul semis.
+            xs, zs = zip(*PETIT)
+            sortie.append([p.nom, .5*(min(xs)+max(xs)), .5*(min(zs)+max(zs)),
+                           max(xs)-min(xs)+.21, max(zs)-min(zs)+.21, 0.0])
+            for (x, z), (u, v) in zip(LISIERE, LISIERE[1:]):
+                sortie.append([p.nom, (x + u)*.5, (z + v + LARGEUR)*.5,
+                               hypot(u - x, v - z) + .42, LARGEUR + .454, atan2(v - z, u - x)])
         elif p.nom == "Rose":
             sortie.append([p.nom, p.x, p.z, 10.96, 0, 0.0])
         elif p.nom.startswith(("Med", "Tol")):

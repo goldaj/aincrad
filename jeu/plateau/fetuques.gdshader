@@ -27,6 +27,10 @@ void vertex() {
 	herbe.xz*=1.+souple*(.68+h*.711);
 	herbe.y*=1.-souple*.216*smoothstep(.71,.99,h);
 	herbe.y*=fauche;
+	if(INSTANCE_CUSTOM.z>2.5) {
+		// Gazon court du bassin, y compris au pied de la haie de briques.
+		herbe.y*=.713+.203*graine;
+	}
 	vec3 p=(MODEL_MATRIX*vec4(herbe,1.)).xyz;
 	float onde=sin(TIME*1.7+base.x*1.176+base.z*.733+sin(base.z*2.7+.51*base.x)+.33*graine);
 	vec2 biais=oscillation(base,.121,vent,TIME);
@@ -64,12 +68,20 @@ void vertex() {
 		float abri=smoothstep(3.76,5.115,length(lieu))*(.217+.783*jour);
 		float l=clamp(vert*.733+.059*onde+.211*touffe,.0,1.);
 		couleur=mix(vec3(.087,.243,.023),vec3(.581,.886,.127),l);
-		couleur*=vec3(.796,1.04,.975)*(.558+.475*touffe+.15*ajour)*abri;
+		couleur*=vec3(.726,1.083,.839)*(.558+.475*touffe+.15*ajour)*abri;
 		couleur+=vec3(.069,.17,.041)*ajour*(1.-jour);
 		couleur+=vec3(.024,.043,.039)*(1.-abri);
-		vec3 nuit=mix(vec3(.096,.103,.015),vec3(.659,.752,.19),l*l);
+		vec3 nuit=mix(vec3(.083,.097,.012),vec3(.363,.534,.134),l*l);
 		nuit*=.734+.236*smoothstep(-.4,.51,touffe);
-		nuit*=.146+.706*(1.-smoothstep(1.58,7.429,rayon));
+		nuit*=.123+.472*(1.-smoothstep(1.58,7.429,rayon));
+		// La lisière reçoit la lumière rasante du porche. Les pieds des
+		// trois groupes se lisent encore quand on s'approche à contre-jour.
+		float haie=min(length(lieu-vec2(1.61,9.801))-.493,
+			min(length(lieu-vec2(.098,9.848))-.302,length(lieu-vec2(-.679,9.62))-.169));
+		nuit*=.489+.511*smoothstep(-.037,.237,haie);
+		nuit*=1.+3.233*smoothstep(13.919,15.177,lieu.y);
+		nuit*=.546+.763*tache+.222*h;
+		nuit+=vec3(.043,.071,.016)*(.237+.522*h+.468*tache)*jour;
 		couleur=mix(couleur,nuit,soir);
 	} else if (foret) {
 		float eclaircie=.57+.227*sin(base.x*1.773-base.z*.831)+.216*cos(base.z*2.997+.58*base.x);

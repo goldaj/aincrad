@@ -1107,14 +1107,11 @@ def lac_iris(semis):
 
 
 def fontaine_tolbana(semis):
-    # L061, sites.cjs. Les deux mottes restent les supports des fleurs.
-    # L'herbe les réunit au-dessus du passage praticable de 4,80 m.
-    # Le banc se trouve sur le bord oriental de la place.
+    # Les plates-bandes de Verger portent désormais les fleurs et l'herbe.
+    # Les deux anciens Ilot dépassaient du dallage devant la petite tente.
+    from gazon_tilleul import lits
     pays = "fontaine-tolbana"
-    for x, largeur in [(191.74, 6.68), (205.88, 12.)]:
-        z = -3072.75
-        semis.placer(SOL0 + SOL.index("Ilot"), x, semis.sol.altitude(*local(x,z)), z,
-                     0., largeur * .1, 1., 1., pays)
+    parterre = []
 
     rng = random.Random(303781)
     def plante(x, z, genre, taille):
@@ -1127,8 +1124,7 @@ def fontaine_tolbana(semis):
         # Le bord du banc ancien reste dégagé pour longer le bassin.
         if (abs(x - 202.7) < 2.71 and abs(z + 3066.) < 1.09) or (x > 209.25 and z > -3066.1):
             return
-        h = semis.sol.altitude(*local(x, z)) + .059
-        semis.placer(SOL0 + genre, x, h, z, rng.random()*tau, taille, taille, taille, pays)
+        parterre.append((x, z, SOL0 + genre, rng.random()*tau, taille))
 
     # Les quatre groupes du dessin V2 mêlent feuillage, hampes et fleurs.
     for i, (x, z) in enumerate([(191., -3068.), (193.58, -3069.),
@@ -1149,6 +1145,12 @@ def fontaine_tolbana(semis):
         plante(193.2 + r*cos(a), -3074.65 + r*sin(a), rng.choice((15, 15, 10, 13)), rng.uniform(.52, 1.))
     for k in range(260):
         plante(rng.uniform(188.85, 211.4), rng.uniform(-3080., -3065.3), 15, rng.uniform(.173, .41))
+
+    # Garder les mêmes tirages et appliquer le contour commun après le semis.
+    xs, zs = np.array(parterre).T[:2]
+    for (x, z, genre, a, taille), haut in zip(parterre, lits(xs, zs)):
+        if haut > 0.:
+            semis.placer(genre, x, 13.4 + haut, z, a, taille, taille, taille, pays)
 
 
 def greves(semis):

@@ -112,7 +112,12 @@ def ouvrir(jeu, historique=False):
         adresse += taille
     exige(adresse == len(data) and curseur == effectif, "Fin du semis incohérente")
     compte = np.bincount(genres, minlength=types)
-    exige(dict(zip(noms, compte.tolist())) == info["quantites"], "Inventaire des espèces incomplet")
+    # L'ancienne demi-pelouse garde son identifiant sur les maquettes
+    # antérieures. Le nouvel îlot est fourni par la banque fontainiers.
+    releve = dict(zip(noms, compte.tolist()))
+    if releve.get("Ilot") == 0:
+        del releve["Ilot"]
+    exige(releve == info["quantites"], "Inventaire des espèces incomplet")
     exige(arbres == compte[:SOL0].sum() and rocs == compte[SOL0:SOL0+len(RAYONS)].sum(),
           "Inventaire des obstacles incomplet")
     regions = sum((Counter(r) for r in info["regions"].values()), Counter())
@@ -340,15 +345,16 @@ def verifier_appuis(jeu, lignes, genres, obstacles):
     ecart[parterre] -= .061
     ilot = (((x > 188.85) & (x < 194.72)) | ((x > 200.28) & (x < 211.43))) & (z > -3080.25) & (z < -3065.16)
     plantes = ilot & np.isin(genres, [SOL0+k for k in (6, 9, 10, 11, 12, 13, 14, 15, 16)])
-    ecart[plantes] -= .059
+    from gazon_tilleul import lits as appuis_gazon
     lits = genres == NOMS.index("Ilot")
-    exige(lits.sum() == 2, "Pelouses de la fontaine absentes")
-    porte = x[lits] > 196.
-    ouest, est = np.argsort(x[lits])
-    debut = x[lits] - 5.*sx[lits]
-    fin = x[lits] + 5.*sx[lits]
-    exige(porte.sum() == 1 and debut[est]-fin[ouest] > 4.79, "Axe de la place rétréci")
-    exige(fin[est] < 212., "Pelouse dans le dégagement du pont")
+    exige(not lits.any(), "Anciennes mottes sur le pavage de la place")
+    dessus = appuis_gazon(x[plantes], z[plantes])
+    exige((dessus > 0.).all(), "Pelouse absente sous les fleurs du bassin")
+    ecart[plantes] -= dessus
+    ouest, est = x[plantes & (x < 196.)], x[plantes & (x >= 196.)]
+    exige(len(ouest) > 0 and len(est) > 0 and est.min()-ouest.max() > 4.79,
+          "Axe entre les massifs de la place rétréci")
+    exige(est.max() < 212., "Bouquet dans le dégagement du pont")
     exige((np.hypot(x[plantes]-204., z[plantes]+3073.) > 4.659).all(), "Plant dans la fontaine")
     exige(((abs(x[plantes]-202.7) > 2.709) | (abs(z[plantes]+3066.) > 1.089)).all(),
           "Plant à travers le banc")
@@ -357,10 +363,10 @@ def verifier_appuis(jeu, lignes, genres, obstacles):
         exige(ici.sum() > 19 and len(np.unique(genres[plantes][ici])) >= 4, "Massif incomplet")
     exige((np.hypot(x-193.2, z+3074.65) < .02)[genres == NOMS.index("Tilleul")].any(),
           "Tilleul de la fontaine absent")
-    exige(plantes.sum() + 2 == sum(meta["regions"]["fontaine-tolbana"].values()),
+    exige(plantes.sum() == sum(meta["regions"]["fontaine-tolbana"].values()),
           "Bouquets de Tolbana hors du gazon")
     margelle = (np.hypot(x-193.2,z+3074.65)<.02) & (genres==NOMS.index("Tilleul"))
-    verifier_parcs(jeu,lignes,genres,x,z,margelle|lits|plantes,meta)
+    verifier_parcs(jeu,lignes,genres,x,z,margelle|plantes,meta)
     exige(abs(ecart).max() < .002, f"Écart d'appui supérieur à 2 mm {abs(ecart).max()}")
     # Appliquer également aux pieds du rendu les corrections des plates-bandes.
     rendu = abs(rendu + ecart)

@@ -737,6 +737,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** Reprise des [deux tables de l’église](../plateau/bati.md#les-services-revus-le-30-décembre-2026). La plongée du réfectoire est resserrée sur les bords des nappes et la paire de supports. L’angle de marche est conservé. Nouvelle fabrication du service, des pains, des garnitures et du bougeoir, avec contrôle du dégagement entre les couverts. Le salon, la plongée et la vue à pied ont été rapprochés des deux plans de l’épisode 12.
 
+**Assistant · 30 décembre 2026.** Reprise de la [place de Tolbana](../plateau/bati.md#sous-le-tilleul-et-au-bord-du-massif--30-décembre-2026) et de ses deux détails. Même jardin depuis le bassin, le porche, la plongée sur la place et la vue haute du jardin au couchant. Les deux anciennes mottes ont cédé la place aux contours maillés, avec contrôle du support des plantes. Le retour par le chemin du col reste libre. Le lot conserve la vue de marche en complément de la plongée. Les 298 images disponibles à cette relecture ont été parcourues. L’ajout depuis la précédente relecture concerne un autre plateau et le corpus du 001 reste de 55 images.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

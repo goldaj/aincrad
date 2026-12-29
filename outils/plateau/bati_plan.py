@@ -935,15 +935,23 @@ def bourgs():
     yield Pose("LogeHaute", 200, -3125, rayon=17, haut=18)
     yield Pose("Cantons", 190, -3125, rayon=13, haut=18).appui(0, 0, 13.8, 8.6, 11)
     yield Pose("Cantons", 177.9, -3117.35, -.115, (.717, .896, .762), rayon=10, haut=16).appui(0, 0, 13.8, 8.6, 11)
-    yield Pose("Verger", 204, -3073, rayon=41, haut=17)
+    from gazon_tilleul import BORD_DROIT, BUIS, CAISSE
+
+    jardin = Pose("Verger", 204, -3073, rayon=41, haut=17)
+    jardin.appui(BORD_DROIT[0]-204, BORD_DROIT[1]+3073, 1.224, .743, .979)
+    jardin.appui(CAISSE[0]-204, CAISSE[1]+3073, .638, .619, .614, .227)
+    for x, z, h, r in BUIS:
+        if h >= 1.0:
+            jardin.appui(x-204, z+3073, r*1.52, 0, h*.884)
+    yield jardin
     yield Pose("FontaineTilleul", 204, -3073, rayon=5.0, haut=6.9).appui(0, 0, 8.35, 0, 1.2)
     yield Pose("Fontaine", 149, -3102, 0.0, (0.63,) * 3, rayon=3.0, haut=4.0).appui(0, 0, 8.35, 0, 1.2)
     yield Pose("Banc", 214.22, -3062.3, pi / 2, rayon=3.0, haut=1.4).appui(0, 0, 4, 0.65, 1.1)
     for k, (x, z, a) in enumerate(
-        [(194.826, -3058.145, .198), (210.94, -3064.02, .613), (211.4, -3059.88, -.212)]
+        [(193.836, -3058.511, .221), (210.94, -3064.02, .613), (211.4, -3059.88, -.212)]
     ):
         if k == 0:
-            yield Pose("ToileCarmin", x, z, a, (1.216, 1., 1.), rayon=2.8, haut=1.36).appui(0, 0, 4.12, 1.18, 1.045)
+            yield Pose("ToileCarmin", x, z, a, (1.749, 1., 1.), rayon=3.79, haut=1.36).appui(0, 0, 4.12, 1.18, 1.045)
             continue
         p = Pose("Table" + str(k), x, z, a, rayon=3.2, haut=3.75)
         p.appui(0, 0, (3.023, 1.526, 2.454)[k], (1.278, 0, 1.339)[k], 1.017)
@@ -1086,7 +1094,7 @@ def abords():
         (211.4, -3088.4, 211.4, -3094.5, 1),
         (179.3, -3095.2, 187.8, -3092.9, 1),
         (187.8, -3092.9, 191.54, -3088.6, 0),
-        (175.4, -3071.8, 181.6, -3069.84, 0),
+        # Devant la boutique des Lueurs, le parterre reste ouvert sur la rue.
         (181.6, -3069.84, 181.59, -3061.6, 1),
         (215.25, -3075, 215.57, -3065.9, 0),
         (215.57, -3065.9, 216.76, -3055.9, 1),

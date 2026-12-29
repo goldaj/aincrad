@@ -47,6 +47,24 @@ float petites_feuilles(vec2 q){
 	return mix(r,.5,smoothstep(.37,1.47,densite));
 }
 
+// Même champ de feuilles dans les trois directions. En passant sous un
+// bouquet, les nervures ne s'étirent plus le long du plan de projection.
+float bouquet(vec3 q){
+	float densite=max(fwidth(q.x),max(fwidth(q.y),fwidth(q.z)));
+	vec3 g=floor(q);
+	vec3 f=fract(q);
+	f=f*f*(3.-2.*f);
+	vec2 pas=vec2(21.,47.);
+	vec2 a=g.xy+g.z*pas;
+	vec2 b=a+pas;
+	float bas=mix(mix(tison(a),tison(a+vec2(1.,0.)),f.x),
+	              mix(tison(a+vec2(0.,1.)),tison(a+vec2(1.)),f.x),f.y);
+	float haut=mix(mix(tison(b),tison(b+vec2(1.,0.)),f.x),
+	               mix(tison(b+vec2(0.,1.)),tison(b+vec2(1.)),f.x),f.y);
+	float t=mix(bas,haut,f.z);
+	return clamp(.5+(t-.5)*1.143*(1.-smoothstep(.41,1.51,densite)),.0,1.);
+}
+
 void fragment(){
 	vec3 oeil=CAMERA_POSITION_WORLD;
 	vec3 monde=(INV_VIEW_MATRIX*vec4(VERTEX,1.)).xyz;
@@ -66,7 +84,7 @@ void fragment(){
 		float trous=petites_feuilles(p.xz*9.137);
 		float sable=petites_feuilles(p.xz*31.29);
 		c*=.636+.327*patine+.132*trous+.114*sable;
-		c*=.818+.287*petites_feuilles(p.xz*.617);
+		c*=.794+.379*petites_feuilles(p.xz*.617);
 		c*=1.-.281*smoothstep(.69,.901,.46*trous+.364*patine+.174*sable);
 	}
 	vec3 ton;
@@ -76,11 +94,11 @@ void fragment(){
 	float reflets=amas(vec3(p.x*.735,p.y+.031*TIME,p.z*.692));
 	if(touche==10.){
 		float cime=smoothstep(3.1,7.28,p.y);
-		vec2 uv=(p.xy+vec2(-.493,.483)*p.z)*mix(2.84,.798,cime);
-		float e=petites_feuilles(uv*5.64);
-		float l=petites_feuilles(uv*12.98);
-		float m=petites_feuilles(uv*22.38);
-		float k=petites_feuilles(uv*1.87);
+		vec3 uv=(p+vec3(-.311*p.y+.302*p.z,.33*p.z-.118*p.x,.295*p.x+.17*p.y))*mix(2.596,.866,step(3.84,p.y));
+		float e=bouquet(uv*5.64);
+		float l=bouquet(uv.zxy*13.187);
+		float m=bouquet(uv.yzx*23.37);
+		float k=bouquet(uv*1.89);
 		float contre=smoothstep(-.774,.718,n.x*.74+n.y);
 		float t=.115*k+.24*e+.361*l+.284*m;
 		float nervure=smoothstep(.423,.788,.375*e+.279*l+.326*m);
@@ -90,27 +108,41 @@ void fragment(){
 		vec3 fond=mix(vec3(.018,.056,.014),vec3(.026,.046,.039),cime);
 		ton=mix(fond,c*(.32+.31*eclat+.37*soleil_cime+.154*v),.98*t+.091);
 		ton*=.469+.76*t+.312*e;
+		ton*=.877+.189*smoothstep(.153,.813,n.y+.29);
 		ton+=vec3(.131,.199,.037)*nervure*(.48+.38*eclat+.24*v);
 		ton+=vec3(.023,.026,.067)*cime*(.76-.391*soleil_cime);
-		ton+=vec3(.352,.437,.223)*ouverture*(.357*e+.941*eclat+.287*nervure);
-		ton*=.577+.411*smoothstep(.04,.44,p.y);
+		ton+=vec3(.298,.368,.191)*ouverture*(.357*e+.941*eclat+.287*nervure);
+		ton*=.586+.421*smoothstep(.04,.44,p.y);
 		float bas=1.-cime;
-		ton*=mix(vec3(1.),vec3(.641,.902,1.08),bas);
+		ton*=mix(vec3(1.),vec3(.822,.871,.944),bas);
 		ton+=vec3(.037,.062,.047)*smoothstep(.481,.716,t)*bas;
 		ton*=1.-.663*cime*(1.-smoothstep(-14.53,-6.47,p.x+.172*p.z+k));
 		ton*=.46+.763*smoothstep(.249,.693,t);
 		ton+=vec3(.129,.197,.082)*smoothstep(.506,.797,l*.55+e*.45)*smoothstep(.4,.99,contre);
+	} else if(touche==5.){
+		// Suber et lichen des fourches. La base virant au vert accompagne
+		// le tronc du semis, jusque dans la première division des tiges.
+		float jonction=1.-smoothstep(2.7,4.78,p.y);
+		float nervure=bouquet(vec3(p.x*21.183,p.y*1.27,p.z*19.973));
+		float aubier=bouquet(vec3(p.x*7.31,p.y*.82,p.z*6.79));
+		float veine=smoothstep(.19,.769,.657*nervure+.343*aubier);
+		float soleil_bois=clamp(.17+.538*max(.0,h)+.442*max(.0,n.z),.0,1.);
+		vec3 bois=mix(vec3(.104,.079,.043),vec3(.066,.098,.021),.77*jonction);
+		ton=bois*(.681+.491*veine+.267*aubier)*(.589+.63*soleil_bois)*(.616+.382*v);
+		ton+=vec3(.047,.048,.009)*smoothstep(.661,.861,nervure)*soleil_bois;
+		ton=mix(ton,c*(.243+.497*v),.159);
 	} else if(touche==43.){
 		float fond=amas(vec3(p.x*.548,p.z*.548,p.y*.719));
 		float clair=smoothstep(.116,.889,fond);
 		float tache=smoothstep(.47,.714,reflets);
 		float o=1.-smoothstep(1.06,5.996,tronc);
-		float j=.314+.688*s;
+		float soleil_filtre=mix(s,.134+.259*clair,1.-smoothstep(3.916,6.486,tronc));
+		float j=.314+.688*soleil_filtre;
 		c*=.849+.371*grain;
 		ton=c*vec3(.711,1.088,.734)*(.633+.44*clair)*j;
 		ton*=1.-.621*o-.618*(1.-smoothstep(4.07,5.04,pied));
-		ton+=vec3(.058,.096,.023)*tache*(.52+.58*j);
-		ton+=vec3(.007,.036,.027)*(1.-s);
+		ton+=vec3(.039,.074,.021)*tache*(.52+.58*j);
+		ton+=vec3(.007,.036,.027)*(1.-soleil_filtre);
 		ton*=1.-.383*(1.-smoothstep(.088,.136,p.y))*(1.-terrain+.47);
 		ton*=.959+.12*sin(2.1*p.x+.749*grain);
 	} else {
@@ -138,7 +170,7 @@ void fragment(){
 		if(touche==4.)ton*=mix(vec3(1.),vec3(.742,.819,.688),couloir);
 		if(touche==2.)ton*=mix(vec3(1.),vec3(1.881,2.65,1.973),couloir);
 		if(touche==3.)ton*=1.-.179*couloir*petites_feuilles(p.zy*3.14);
-		if(touche==2.)ton*=.767+.39*grain;
+		if(touche==2.)ton*=.714+.461*grain;
 		if(touche==3. || touche==20.){
 			ton+=(1.-.914*couloir)*vec3(.052,.057,.032)*mur*smoothstep(.291,.82,grain);
 			ton*=1.-.371*rehaut;
@@ -148,10 +180,18 @@ void fragment(){
 		}
 		if(touche==25.){
 			ton*=vec3(.796,1.034,1.107);
+			// Le ciel se reflète dans les carreaux hauts et l'arcade sur le bas.
+			float carreaux=step(.49,p.y)*(1.-couloir);
+			float reflet=petites_feuilles(vec2(p.x+p.z,p.y*.728)*1.287);
+			ton*=1.-.386*carreaux;
+			ton+=vec3(.052,.097,.097)*carreaux*smoothstep(.16,.71,reflet);
+			ton+=vec3(.092,.091,.088)*carreaux*pow(max(.0,1.-abs(n.y)),6.)*
+				smoothstep(.462,.951,sin(2.84*p.y+.693*p.x+.948*p.z));
 			ton+=vec3(.032,.067,.072)*(1.-.549*couloir)*smoothstep(.147,.794,reflets);
 		}
 		if(touche==9.)ton+=vec3(.192,.136,.075)*pow(max(0.,dot(n,a)),5.);
-		if(touche==21.)ton*=vec3(1.27,.867,.894);
+		if(touche==21.)ton*=vec3(1.184,.699,.751);
+		if(touche==1.)ton*=vec3(.816,.743,.894)*(.831+.322*grain);
 		if(p.y<.2){
 			ton*=vec3(.739,.699,.504);
 			ton*=1.-.533*(1.-s);
@@ -165,25 +205,41 @@ void fragment(){
 		float l=petites_feuilles(p.zy*18.73);
 		vec3 doux=ton*vec3(1.034,.857,.795);
 		if(touche==3.)doux=ton*vec3(1.81,1.182,1.176)+vec3(.004,.003,.006);
-		if(touche==4.)doux=ton*vec3(1.374,1.372,1.296);
-		if(touche==20.)doux=ton*vec3(1.354,1.34,1.196);
+		if(touche==4.)doux=ton*vec3(1.052,.912,.817);
+		if(touche==20.)doux=ton*vec3(1.029,.993,.796);
 		if(touche==25.)doux=ton*vec3(1.17,.82,.706)+vec3(.061,.053,.055)*(.51+.84*smoothstep(2.159,2.074+.666,p.y));
 		if(touche==9.)doux+=vec3(.024,.022,.005);
 		if(touche==3.)doux=vec3(dot(doux,vec3(.198,.667,.135)))*vec3(1.068,1.066,.987);
 		if(touche==25.)doux+=vec3(.013,.029,.053)*(1.-smoothstep(2.079,2.271,p.y));
-		if(touche==9.)doux*=vec3(.491,.577,.583);
+		if(touche==9.)doux*=vec3(.707,.749,.641);
 		if(touche==2.)doux+=vec3(.003,.002,.001)*smoothstep(.639,.911,l);
-		doux*=.811+.163*e+.178*l;
+		doux*=.856+.073*e+.115*l;
+		if(touche==20. && p.z>-29.89) doux*=vec3(.697,.631,.641);
 		doux*=1.-.277*smoothstep(.67,.907,e*.74+l*.26);
 		float travers=dot(p.xz-vec2(6.,-29.),vec2(-.149438,.988771));
-		float dormant=pan(travers,-1.167,-.379,.016)*pan(p.y,1.776,2.658,.02);
-		if (touche==20.)doux=mix(doux,vec3(.047,.051,.041)*(.867+.21*l),dormant);
+		float dormant=pan(travers,-1.045,-.362,.01)*pan(p.y,1.721,2.388,.014);
+		if (touche==20.)doux=mix(doux,vec3(.028,.026,.023)*(.867+.21*l),dormant);
 		if (touche==2.)doux*=1.-.171*dormant;
 		if (touche==2. && travers>.362){
 			float nervure=petites_feuilles(vec2(travers*33.,p.y*.87));
-			doux=mix(doux,doux*vec3(1.26,1.09,1.)*(.54+.69*nervure),.69);
+			doux=mix(doux,doux*vec3(1.26,1.09,1.)*(.536+.69*nervure),.93);
 		}
-		doux+=vec3(.229,.161,.043)*(1.-smoothstep(1.356,1.369,p.y+(travers+2.441)*2.41));
+		// Retour de la pile, petits éclats d'enduit et reflet de
+		// la ferrure du vantail. Axe commun avec le perron de pierre.
+		if(touche==3. || touche==4.){
+			float joue=pan(travers,-1.672,-1.632,.016);
+			doux*=1.-.38*joue;
+			doux*=1.-.219*smoothstep(.739,.908,petites_feuilles(p.zy*39.13))*e;
+		}
+		if(touche==2. && travers>.362){
+			doux*=vec3(.655,.591,.657);
+			doux*=1.-.269*smoothstep(.67,.845,petites_feuilles(vec2(travers*111.,p.y*.696)));
+		}
+		if(touche==9. && travers>.363){
+			doux*=vec3(.574,.636,.769);
+			doux+=vec3(.041,.045,.039)*pow(max(0.,dot(n,normalize(vec3(-.716,.226,.668)))),5.);
+		}
+		doux+=vec3(.195,.152,.051)*(1.-smoothstep(1.356,1.369,p.y+(travers+2.441)*2.41))*(.513+.429*e+.231*l)*(.5+2.364*ton.g);
 		ton=mix(ton,doux,renfoncement);
 	}
 	if(pied<4.279 && p.y>.16){
@@ -201,8 +257,29 @@ void fragment(){
 	vec3 soir_loc=ton*vec3(.026,.019,.016)+vec3(.004,.003,.006);
 	soir_loc+=ton*vec3(.226,.132,.068)*torche;
 	soir_loc+=ton*vec3(.724,.684,.533)*bassin;
-	if(touche==43.)soir_loc=ton*vec3(.332,.173,.108)*(.111+.754*torche);
-	if(touche==10.)soir_loc=ton*vec3(.504,.493,.365)*(.364+.671*torche);
+	if(touche==43.)soir_loc=ton*vec3(.386,.267,.119)*(.117+.761*torche);
+	if(touche==10.){
+		float clair=smoothstep(.064,.217,ton.g);
+		soir_loc=ton*vec3(.328,.384,.296)*(.36+.706*torche)*(.832+.603*clair)+vec3(.015,.017,.013);
+	}
+	if(touche==20. && p.y<.24){
+		// Chaînes de brique, couvre-joints en grès et lit de mortier.
+		// Laisser intacts les interstices, même sous la lanterne.
+		float brique_lisiere=step(13.692,p.z)*smoothstep(.078,.106,p.y);
+		float chant=pan(p.y,.1,.152,.013)*(1.-brique_lisiere);
+		float clou=smoothstep(.039,.054,p.y);
+		float rayon=length((p.xz-vec2(.138,11.882))*vec2(.597,.279));
+		float lampe=1.-smoothstep(.221,2.411,rayon);
+		vec3 pave=c*(.31+.718*clou)*vec3(.119,.096,.053)*(.253+.778*lampe);
+		pave*=.842+.337*petites_feuilles(p.xz*4.391);
+		pave*=mix(vec3(1.),vec3(2.21,2.33,1.697),chant);
+		// Réserver un reflet doré aux petits carreaux du retour.
+		float ocre=pan(p.y,.071,.089,.009)*pan(p.z,6.263,11.027,.073)*pan(p.x,1.51,8.243,.083);
+		pave+=c*vec3(.076,.098,.029)*ocre;
+		pave*=.617+.383*smoothstep(-.361,.297,n.y);
+		pave=mix(pave,c*vec3(.226,.311,.322)*(.61+.633*lampe),brique_lisiere);
+		soir_loc=mix(soir_loc,pave,pan(p.z,5.1,18.,2.11)*pan(p.x,-5.7,6.,2.61));
+	}
 	ton=mix(ton,soir_loc,soir);
 	ALBEDO=distance_rue(ton,monde,oeil);
 }
