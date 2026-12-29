@@ -10,6 +10,14 @@ Dans le projet, `--abords --marome` réussit les 57 contrôles, dont les parcour
 
 La nouvelle banque orientale recoupe les trois précédentes à X = 1 220 m. Le contrôle des segments et des UV0 relève 328 sommets à l’ouest, 772 au sud et 734 à l’est. Les 3 798 cellules de contact regroupent 404 302 triangles de terrain. Le contour couvre 48 centres de repères sur 129, 24 tracés entiers et 7 partiels, soit 14 330,85 m sur 57 366,74 m de tracés de surface, recouvrements compris. Cette longueur ne mesure pas la finition du décor.
 
+### Finition de la place et du filon
+
+Le [calcul des accès](../../outils/plateau/cours_marome.py) part des rues et évite murs et troncs sur une grille de 50 cm. Le tracé se simplifie seulement si le segment laisse les obstacles à distance. Le [générateur des jardins](../../outils/plateau/marome_jardins.py) s’écarte de ces voies lors de la pose des murets. Le dessin des sentiers, le matériau du sol et le contrôle de marche utilisent les mêmes points. De la rue au pied des seuils, les 22 branches mesurent au total 343,05 m. Elles ne s’ajoutent pas aux longueurs de référence de la V1.
+
+Premier essai de cette passe, 44 allers ou retours réussis aux portes, deux défauts ailleurs. Au faîtage du puits, le contact tombait sur l’extrémité d’un pan de toiture dont la normale verticale valait 0,52. Le faîtage a reçu son propre appui. Sur les derniers mètres vers la veine, le test intervertissait altitude et profondeur. La lecture de la position a été corrigée dans le test. Les deux albums de 42 vues, en Équilibré et Économie, avaient chacun passé 51 contrôles. Les étais d’abord engloutis dans la roche ont été avancés et reliés à la coupe par des traverses. Une charrette permet de lire la taille des déblais.
+
+Après correction, les 109 contrôles de marche et de repérage passent dans le projet, dont les 44 trajets aux maisons, le tour du puits dans les deux sens, ses trois contacts de toiture et l’aller-retour depuis le terminus de la mine jusqu’à 3 m de la veine. Les 44 vues finales totalisent 53 contrôles réussis. Les 1 458 sondes des sentiers et les 1 191 sondes des rues tombent dans la texture du chemin. Les trois coutures et les 3 798 secteurs de contact sont conformes. Les ressources de la tour et de la vallée totalisent 393 maillages dans 26 banques.
+
 ## Des Boucles de l’est à la jonction
 
 29 décembre, après `0cfb73c`. [Marche et provenance](passages.md#les-boucles-de-lest). La sortie est part au bout de la rue de l’auberge, à 150 m du centre. Le trajet V1 de 1 451,466 m rejoint la piste du sud à 1 095 m à l’est et 950 m au sud de l’arche. Garder la jonction exacte et l’échantillon voisin à 22,5 cm de là. La piste de Marome est ouverte jusqu’à 1 333,622 m du carrefour, celle des terrasses jusqu’à 539,79 m du coude. Le contour inclut 40 centres sur 129 et 10 445,79 m sur les 57 366,74 m de tracés de surface, tronçons communs compris. Ce résultat précède la construction du village.

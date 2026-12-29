@@ -379,6 +379,17 @@ class Quartier:
         village = np.hypot(x - 2121., z - 2121.)
         force = rampe((132. - village) / 37.)
         h += (4. - h) * force * np.maximum(rampe((99. - village) / 12.), rampe((d - 4.) / 8.))
+        # Le filon affleure dans l'épaulement au nord du chemin. Deux
+        # buttes en retrait ferment la vue depuis le front ouest.
+        j = slice(*SUD.searchsorted([2310., 2445.]))
+        i = slice(*EST.searchsorted([2430., 2635.]))
+        a, b = x[j,i]-2540., z[j,i]-2411.
+        epaule = np.hypot((a-2.7*np.sin(.22*b))*.63, b+29.+np.cos(.2*a))
+        blocs = 2.4*np.sin(.14*a+.063*b)+1.4*np.cos(.24*b-.17*a)
+        fond = 14. + blocs + 8.3*rampe((29.-np.hypot(a+22., b+44.))/17.)
+        paroi = rampe((51.-epaule)/27.) * rampe((-1.4-b)/15.)
+        bord = rampe((42.-np.hypot((a-42.)*.91,b+12.))/32.) * rampe((d[j,i]-6.)/19.)
+        h[j,i] += fond*np.maximum(paroi,bord*.68)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -405,6 +416,12 @@ class Quartier:
         return float((f + g - 1) * h[j + 1, i + 1] + (1 - g) * h[j, i + 1] + (1 - f) * h[j + 1, i])
 
     def plan(self):
+        from cours_marome import circulation
+        acces = []
+        for chemin, _ in circulation(self)[3:]:
+            # Départ dans la rue, arrivée au pied du seuil.
+            chemin[0] += .72 * (chemin[1]-chemin[0])
+            acces.append(chemin[::-1].round(4).tolist())
         chemins = [
             [p[:2] for p in self.routes[k]] for k in ("ouest", "est", "eglise", "nord", "sucre", "cour")
         ]
@@ -588,7 +605,7 @@ class Quartier:
             largeurs=self.largeurs,
             departs=departs,
             plans_urbus=plans_urbus,
-            marome=dict(centre=[2121, 2121], rues=self.ruelles, batiments=[b[1:] for b in self.marome if b[0] != "arbre"]),
+            marome=dict(centre=[2121, 2121], rues=self.ruelles, acces=acces, batiments=[b[1:] for b in self.marome if b[0] != "arbre"]),
             nom="Plateau 002 · Urbus",
             centre=CENTRE,
             axe=[p[:2] for p in self.chemin],

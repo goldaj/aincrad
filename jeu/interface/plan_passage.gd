@@ -235,6 +235,11 @@ func _draw() -> void:
 		var emprises:Array=plan.batiments
 		if plan.has("marome") and centre.distance_to(point(plan.marome.centre))<384.:
 			emprises=plan.marome.batiments
+			for sentier:Array in plan.marome.acces: _ligne(sentier,maxf(1.,1.16/pas),Color("b19c71"))
+			var puits:=localiser(Vector2(2127.5,2127.65))
+			draw_circle(puits,2.77/pas,Color("d8b576"))
+			draw_circle(puits,1.93/pas,Color("37858b"))
+			draw_circle(puits,.81/pas,Color("b2ebce"))
 			for rue:Array in plan.marome.rues: _ligne(rue,maxf(1.,2.1/pas),Color("e3cb99"))
 		for b:Array in emprises:
 			var q:=localiser(point(b))

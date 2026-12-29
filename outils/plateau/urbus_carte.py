@@ -142,7 +142,10 @@ def distance_pistes(q):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))
-    voies.append(([[2167, 2109, 4.], [2174, 2109.28, 4.]], 2.8))
+    from cours_marome import circulation, sols
+    sols(q,xs,zs,resultat)
+    for acces, largeur in circulation(q):
+        voies.append(([[x, z, 4.] for x,z in acces], largeur))
     for voie, largeur in voies:
         for (u, v, _), (a, b, _) in zip(voie, voie[1:]):
             i = slice(*xs.searchsorted([min(u, a) - 13, max(u, a) + 13]))

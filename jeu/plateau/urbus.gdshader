@@ -261,6 +261,54 @@ void fragment() {
 			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
 		}
 		teinte=mix(prairie,poudre,chemin);
+		// Calcaire de la place et du puits, puis terre tassée vers les clos.
+		if (place<104.) {
+			float cour=chemin*(1.-smoothstep(68.,96.,place));
+			vec3 terre_cour=vec3(.497,.315,.16)*(.56+.52*grain+.223*foin+.14*ep);
+			teinte=mix(teinte,terre_cour,cour*(.26+.54*lit));
+			float sol_halle=max(abs(village.x+9.)-4.,abs(village.y-18.)-7.);
+			float devant=max(abs(village.x-14.)-6.,abs(village.y+11.)-4.);
+			vec2 seau=village-vec2(6.5,6.65);
+			float cercle=length(seau);
+			float etal=1.-smoothstep(.85,2.52,min(sol_halle,devant)+.61*(ep+grain-1.));
+			float coeur=1.-smoothstep(6.6,10.8,place+ep+grain-1.);
+			float place_puits=1.-smoothstep(3.83,4.27,cercle+.32*(ep+grain-1.));
+			float pavage=max(etal,max(coeur,place_puits));
+			if(pavage>.0) {
+				bool rond=cercle<3.682;
+				float rang=floor(cercle/.46);
+				float compte=7.+floor(rang*1.94)*2.;
+				float angle=atan(seau.y,seau.x+.00001);
+				vec2 taille=rond?vec2(6.283185*(rang+.5)*.46/compte,.46):vec2(.765,.48);
+				vec2 joint=rond?vec2(angle*compte/6.283185+.5*mod(rang,2.),cercle/.46):village/taille;
+				if(!rond) joint.x+=floor(joint.y)*.5;
+				vec2 b=(.5-abs(fract(joint)-.5))*taille;
+				float l=min(b.x,b.y);
+				float loin=max(length(pente),length(pente_y));
+				float net=1.-smoothstep(.042,.181,loin);
+				float marge=loin*.48;
+				float creux=net*(1.-smoothstep(.004-marge,.019+marge,l));
+				float bloc=fract(sin(dot(floor(joint),vec2(7.23,1.653)))*642.861);
+				vec3 gres=mix(vec3(.414,.289,.199),vec3(.689,.518,.318),ep*.46+net*bloc*.37+.104);
+				if(rond && rang==7.) gres*=vec3(.45,.741,.935);
+				gres*=(.446+.821*grain+.246*lit)*(1.-.604*creux);
+				gres*=1.-.36*place_puits*(1.-smoothstep(1.7,3.8,cercle+grain+ep-1.));
+				teinte=mix(teinte,gres,pavage);
+				vec2 sens=b.x<b.y?vec2(1.,0.):vec2(0.,1.);
+				sens*=sign(fract(joint)-.5);
+				if(rond) sens=mat2(vec2(-sin(angle),cos(angle)),vec2(cos(angle),sin(angle)))*sens;
+				m.pente+=sens*(1.-smoothstep(.005,.039,l))*.48*net*pavage;
+			}
+		}
+		// Au pied du filon les éclats de roche freinent la repousse.
+		if (rue.x>2460. && rue.y>2310.) {
+			vec2 abri=rue-vec2(2540.,2411.);
+			float front=length(vec2(abri.x*.162,(abri.y-1.5)*.912));
+			float argile=1.-smoothstep(5.2,12.6,front+4.1*(foin-.52)+2.7*(ep+grain-1.));
+			vec3 deblais=mix(vec3(.281,.183,.118),vec3(.571,.394,.238),.58*ep+.362*grain);
+			deblais=mix(deblais,vec3(.192,.213,.184),roche*.733);
+			teinte=mix(teinte,deblais*(.52+.43*lit+.56*grain),argile);
+		}
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
 		float versant=max(smoothstep(1049.,1321.,-rue.x),smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y)));
 		if(abs(n.y)<.8){

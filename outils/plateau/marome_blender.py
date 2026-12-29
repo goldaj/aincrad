@@ -25,6 +25,7 @@ from maillage import (
 from urbus_plan import DOSSIER, local, contient
 import forge_marome
 import marome_halle
+import marome_jardins
 
 
 def _maison(g, i, t):
@@ -173,8 +174,11 @@ def _maison(g, i, t):
                         poutre,
                         BOIS,
                     )
+                marome_jardins.porte(o, m, t, b, i)
             elif (j + k + i) % 5:
                 fenetre(m + Y * 1.834, t, b, facade and largeur / nb > 2.51)
+                if (facade and (i + k) % 3 != 0) or (i + j * 3 + k) % 7 == 0:
+                    marome_jardins.fenetre(o, m + Y * 1.834, t, b, i * 100 + j * 10 + k)
             else:
                 o.poutre(
                     bord + Y * 0.933,
@@ -426,6 +430,7 @@ def _mine(g):
         avant = []
         a = 0.31 * cos(i * 0.235)
         u, _, n = rotation(a)
+        precedent = -3.0
         for k, (y, c, ton) in enumerate(
             [
                 (-2.51, 0.236, "6b4a39"),
@@ -445,7 +450,10 @@ def _mine(g):
                 (h + 1.0, -1.6, "c39d64"),
             ]
         ):
-            y = y if k < 11 else max(3.0 + (k - 10) * 0.36, y)
+            if k >= 11:
+                y = max(precedent + 0.32, y)
+            assert y > precedent
+            precedent = y
             ligne = []
             for j, (du, dv) in enumerate(
                 [
@@ -497,14 +505,105 @@ def _mine(g):
             )
     # Trois étais indiquent le front de taille encore ouvert sur le ciel.
     for x in [2535.92, 2543.62, 2550.51]:
-        p = g.sol(x, 2413.2)
-        fin = p + Y * 3.93 - Z * 1.73
+        p = g.sol(x, 2414.19)
+        fin = p + Y * 3.93 - Z * 2.12
         o.poutre(p - Y * 0.35, fin, 0.231, "704632", BOIS)
         g.appuis.poutre(p - Y * 0.35, fin, 0.224, "ffffff")
         for t in [0.076, 0.183, 0.856]:
             q = p.lerp(fin, t)
             o.fut(q, q + (fin - p) * 0.023, 0.197, 0.191, "45464a", FER, 8)
         o.poutre(fin - X * 1.976, fin + X * 1.962, 0.256, "734332", BOIS)
+        for s in (-1, 1):
+            q = fin + X * s * 1.368
+            o.poutre(q, q - Z * 2.822, 0.234, "69442c", BOIS)
+            o.poutre(p.lerp(fin, 0.758), q, 0.145, "916443", BOIS)
+            o.fut(q + Z * 0.13, q + Z * 0.187, 0.067, 0.067, "535350", FER, 8)
+    _charrette(g, o, r)
+
+
+def _charrette(g, o, r):
+    a = 0.286
+    u, _, n = rotation(a)
+    p = g.sol(2530.71, 2414.71)
+    axe = (u, Y, n)
+    for s in (-1, 1):
+        m = p + n * s * 0.864
+        m = g.sol(m.x, m.z) + Y * 0.578
+        anneau(o, m, u, Y, 0.553, 0.063, "613c29", BOIS, 24)
+        anneau(o, m, u, Y, 0.608, 0.023, "47454a", FER, 24)
+        o.fut(m - n * 0.17, m + n * 0.17, 0.114, 0.117, "a06032", BOIS, 10)
+        o.fut(m + n * s * 0.163, m + n * s * 0.196, 0.081, 0.081, "9a814a", LAITON, 10)
+        for i in range(10):
+            t = tau * i / 10
+            o.poutre(m, m + 0.547 * (u * cos(t) + Y * sin(t)), 0.051, "aa7043", BOIS)
+        o.poutre(
+            p + u * 1.33 + n * s * 0.559 + Y * 0.733,
+            p - u * 3.164 + n * s * 0.554 + Y * 0.206,
+            0.125,
+            "805533",
+            BOIS,
+        )
+        o.poutre(
+            p - u * 1.66 + n * s * 0.552 - Y * 0.076,
+            p - u * 1.69 + n * s * 0.552 + Y * 0.414,
+            0.122,
+            "573c30",
+            BOIS,
+        )
+    o.fut(
+        p + Y * 0.567 - n * 0.91,
+        p + Y * 0.567 + n * 0.91,
+        0.091,
+        0.091,
+        "45322b",
+        BOIS,
+        9,
+    )
+    o.bloc(p + Y * 0.714, (2.386, 0.163, 1.323), "755034", BOIS, axe)
+    for s in [-1, 1]:
+        for k in range(3):
+            m = p + Y * (0.891 + 0.201 * k)
+            o.bloc(
+                m + u * s * 1.149,
+                (0.078, 0.189, 1.342),
+                r.choice(["97623b", "845236", "9d6239"]),
+                BOIS,
+                axe,
+            )
+            o.bloc(
+                m + n * s * 0.674,
+                (2.411, 0.189, 0.078),
+                r.choice(["6d472d", "845236", "a17249"]),
+                BOIS,
+                axe,
+            )
+        for j in [-1, 1]:
+            m = p + n * s * 0.746 + u * j * 1.041
+            o.bloc(m + Y * 1.038, (0.084, 0.782, 0.067), "414045", FER, axe)
+            for k in range(3):
+                q = m + Y * (0.891 + 0.201 * k) + n * s * 0.033
+                o.fut(q, q + n * s * 0.024, 0.026, 0.027, "b4a07e", LAITON, 6)
+    for k in range(130):
+        e = r.uniform(0.064, 0.207)
+        b = r.uniform(-0.951, 0.951)
+        c = r.uniform(-0.469, 0.469)
+        q = (
+            p
+            + u * b
+            + n * c
+            + Y * (1.404 - 0.159 * b * b - 0.63 * c * c + r.uniform(-0.127, 0.074))
+        )
+        o.boule(
+            q,
+            (e, e * 0.773, e * 0.946),
+            r.choice(["475354", "695543", "746350", "6b8387", "94734b"]),
+            ROC,
+            6,
+            3,
+            0.214,
+        )
+    g.corps(p + Y * 0.69, (2.421, 1.568, 1.884), a)
+    g.corps(p + Y * 0.237 - u * 2.152, (1.937, 0.583, 1.193), a)
 
 
 def installer(g):
@@ -521,5 +620,6 @@ def installer(g):
         g.appuis.fut(p - Y * 0.39, p + Y * 2.1, e * 0.296, e * 0.242, "ffffff", n=7)
     forge_marome.installer(g)
     marome_halle.installer(g)
+    marome_jardins.installer(g, maisons)
     _campagne(g)
     _mine(g)

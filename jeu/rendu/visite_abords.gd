@@ -8,6 +8,8 @@ const VUES_MAROME=[
 	["arrivee_marome",2052.,2104.,2095.,2120.,.068],
 	["occupation",2088.,2121.,2134.,2121.,.049],
 	["place_marome",2113.,2121.,2131.,2118.,.057],
+	["puits",2122.01,2124.45,2127.5,2127.65,.052],
+	["seau",2128.16,2130.431,2128.3,2128.6,-.199],
 	["outils",2135.,2120.85,2135.,2110.,.042],
 	["balance",2132.761,2115.85,2132.61,2112.167,-.027],
 	["halle",2112.,2126.8,2112.,2138.6,.079],
@@ -19,10 +21,16 @@ const VUES_MAROME=[
 	["retour_forge",2176.345,2109.36,2166.,2109.,.072,4.81],
 	["rue_nord",2109.,2075.,2135.,2055.,.04],
 	["rue_ouest",2085.,2096.,2053.,2097.,.033],
+	["porte_vermeil",2120.,2104.,2123.,2100.8,.021],
+	["jardin_sud",2129.,2162.,2123.,2169.,-.147],
+	["porte_est",2167.,2134.,2176.,2124.,-.037],
+	["clos",2141.,2084.,2134.,2080.,-.083],
 	["croisee",2121.,2143.,2121.,2162.,-.041],
 	["clairiere_mine",2281.,2216.,2345.,2310.,.028],
 	["front_taille",2476.,2420.,2538.,2412.,.059],
 	["filon",2540.,2420.,2540.,2411.,.169],
+	["eboulis",2553.,2422.,2541.,2410.,.019],
+	["charrette",2534.3,2418.6,2530.6,2414.5,-.116],
 	["veine",2540.,2414.,2540.,2411.,.003],
 ]
 const VUES_BOUCLES=[
@@ -244,7 +252,7 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0] in ["place_marome","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -526,6 +534,11 @@ func _essai_marome() -> void:
 	var axes:Array=d.marome.rues.duplicate(true)
 	axes.append([[2112.,2129.],[2112.,2149.]])
 	axes.append([[2135.,2116.],[2135.,2105.]])
+	var tour_puits:Array=[]
+	for i in 25:
+		var az:=TAU*i/24.
+		tour_puits.append([2127.5+cos(az)*3.25,2127.65+sin(az)*3.25])
+	axes.append(tour_puits)
 	for i in axes.size():
 		var ligne:Array=[]
 		for t:Array in axes[i]: ligne.append([t[0],t[1],4.])
@@ -534,6 +547,31 @@ func _essai_marome() -> void:
 		await _attendre(8)
 		if not await _chemin("rue_marome_"+str(i),ligne): return
 		if not await _chemin("rue_marome_"+str(i)+"_retour",ligne): return
+	_ok(d.marome.acces.size()==22,"chemins_portes")
+	for i in d.marome.acces.size():
+		var entree:Array=[]
+		for t:Array in d.marome.acces[i]: entree.append([t[0],t[1],4.])
+		var q:Array=entree[0]
+		joueur.placer(p+Vector3(q[0],4.051,q[1]),0.,0.,true)
+		await _attendre(8)
+		if not await _chemin("porte_"+str(i),entree): return
+		if not await _chemin("porte_"+str(i)+"_retour",entree): return
+	ident="puits"
+	for cote in [-1,0,1]:
+		var toit_puits:Vector3=passages.appui(p+Vector3(2127.5+.613*cote,13.,2127.65+.79*cote))
+		_ok(toit_puits.is_finite() and absf(toit_puits.y-p.y-(7.878 if cote==0 else 7.215))<.09,"toit_"+str(cote))
+	var fin:Array=voies.mine[-1]
+	joueur.placer(p+Vector3(fin[0],fin[2]+.061,fin[1]),0.,0.,true)
+	await _attendre(8)
+	var approche:Array=[fin]
+	for j in 6:
+		var sol:Vector3=passages.appui(p+Vector3(2540.,9.,2419.-j))
+		if not sol.is_finite():
+			_ok(false,"sol_filon")
+			return
+		approche.append([2540.,2419.-j,sol.y-p.y-.061])
+	if not await _chemin("filon",approche): return
+	if not await _chemin("filon_retour",approche): return
 	var piste:Array=voies.marome.slice(257)
 	joueur.placer(p+Vector3(1095.,2.52,950.),-PI*.75,0.,true)
 	await _attendre(9)
