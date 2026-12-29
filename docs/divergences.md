@@ -2638,7 +2638,7 @@ Un seul bâtiment à deux niveaux dans le district est 7 du premier plateau. Auc
 Au fascicule 80, un toit se détache par sa hauteur de l’autre côté de la place centrale.<br>
 [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079)
 
-T2 §856 dit qu’une maison est particulièrement grande près de la place. F2 p. 98 indique une grande maison de l’autre côté de la place, sans préciser que sa toiture se distingue.<br>
+T2 §856 dit qu’une maison est particulièrement grande près de la place. F2 p. 98, relue visuellement le 29 décembre, indique une grande maison de l’autre côté de la place, sans préciser que sa toiture se distingue. [Contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-97104).<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
