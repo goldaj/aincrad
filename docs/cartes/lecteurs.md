@@ -2,18 +2,18 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**165 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**169 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 56 | Autre parti pris, à tenir séparé du plan des romans. |
+| Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 58 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
-| Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+| Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
@@ -527,6 +527,18 @@ Une eau claire, des paliers de rive sous de grands arbres et des vestiges noyés
 
 **Contrôle** — [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [D81](../divergences.md#d81) · [D199](../divergences.md#d199)
 
+### F168 · Îlots de parcours aérien
+
+**Écarter** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 5ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_57db25f0-e7c5-47c2-a08c-49d65d04d340.png)
+
+Vue oblique d'îlots suspendus à volumes de roche, arbres et petits éléments de franchissement disjoints ; une cascade descend sous un îlot. Parois beige du monde de jeu en arrière-plan.
+
+**Usage proposé** — Ne pas reporter la fragmentation du disque ; motif facultatif de jeu distinct seulement.<br>
+**Limite** — V5 aérien incompatible avec le terrain de Karluin, les ruines, mines et catacombes attestées. Le texte de la carte annonce un parcours de sauts ; aucune géométrie canonique. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/005.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ### F105 · Place marchande et arcades
@@ -619,6 +631,18 @@ Une traversée sombre entre des rives lumineuses accompagne des descriptions de 
 
 **Contrôle** — [Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [D94](../divergences.md#d94)
 
+### F169 · Sous-bois fleuri avec abri
+
+**Détail** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 7ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_9df4ce58-ae37-4d1c-a0af-4909ae1bcda5.jpeg)
+
+Troncs sombres et canopée rose dense, prairie fleurie et petite structure centrale à toit plat soutenu par un poteau, éclairage ponctuel.
+
+**Usage proposé** — Comparer une ambiance de halte sous une canopée fleurie, sans transfert du climat ou des plantations.<br>
+**Limite** — Le texte du projet décrit des cerisiers ; le roman ne place pas cette clairière, cet arbre ni cet abri et distingue deux routes, forêt et plage. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/007.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 008
@@ -671,6 +695,18 @@ Un passage sombre traverse une grande surface orangée. La notice mentionne une 
 
 **Contrôle** — [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [D89](../divergences.md#d89)
 
+### F170 · Îlots sableux séparés par l'eau
+
+**Variante** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 9ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_ac1f5e16-8bb2-48ce-b975-6a07f09ddd97.png)
+
+Étendue d'eau bleue avec plusieurs îlots sableux bas, arbres épars et édicule à étages rouges et clairs sur l'îlot central ; aucune rive continentale visible.
+
+**Usage proposé** — Comparer les seuils de débarquement et la silhouette distante d'îlots, en variante aquatique.<br>
+**Limite** — La traversée à la nage est une règle de cette carte. Le passage japonais situe un lac navigable près de la capitale, pas un archipel de mer. Aucun nord, cote ou raccord à la capitale. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/009.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 010
@@ -690,6 +726,18 @@ La page associe neige, sapins, un lac gelé et une source chaude au nord de Fros
 **Limite** — Le témoignage du roman sur un étal ne renseigne ni le climat ni le profil de la ville. La bêta et le nom du bourg de ce jeu restent séparés.
 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](../lectures.md#concordance-des-exemplaires) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+### F171 · Salle d'arène sombre et sol clair
+
+**Variante** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 10ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_b5b38311-2b4d-4fbc-8621-545eeb21b295.jpeg)
+
+Salle polygonale d'aspect fermé, mur de pierre sombre percé de grandes baies noires séparées par supports, sol clair à carré central, plafond non lisible.
+
+**Usage proposé** — Comparer le contraste entre sol clair et enceinte sombre pour une salle de défi autonome.<br>
+**Limite** — Le 10e est le terminus propre à cette carte de dix niveaux. Le narrateur de la bêta ne rencontre pas le boss du 10e ; aucune identité avec le château des Mille Serpents, aucun plan d'accès. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/010.md).
 
 [Retour aux étages](#accès-par-étage)
 
