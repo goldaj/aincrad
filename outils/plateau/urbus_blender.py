@@ -135,10 +135,10 @@ class Urbus:
         # Chaque cellule appartient à une seule pièce, sans bande superposée.
         for nom, colonnes in (
             ("Prairie", EST[(EST >= COUTURE) & (EST <= LEVANT)]),
-            ("Ouest", EST[EST <= COUTURE]),
+            ("Ouest", EST[(EST>=-1800) & (EST <= COUTURE)]),
         ):
             self._nappe(nom, colonnes, 0, int(SUD.searchsorted(LISIERE)))
-        self._nappe("Sud", EST[EST <= LEVANT], int(SUD.searchsorted(LISIERE)), int(SUD.searchsorted(PIED)))
+        self._nappe("Sud", EST[(EST>=-1800) & (EST <= LEVANT)], int(SUD.searchsorted(LISIERE)), int(SUD.searchsorted(PIED)))
         self._limites()
 
     def _nappe(self, nom, colonnes, nord, sud):
@@ -1081,7 +1081,7 @@ class Urbus:
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
-        self._nappe("Bassin", EST[EST <= LEVANT], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
+        self._nappe("Bassin", EST[(EST>=-1800) & (EST <= LEVANT)], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
         import cuvette_blender
         cuvette_blender.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
@@ -1094,7 +1094,7 @@ class Urbus:
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
-        self._nappe("Defile", EST[EST <= LEVANT], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(LIMITE_BOIS)))
+        self._nappe("Defile", EST[(EST>=-1800) & (EST <= LEVANT)], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(LIMITE_BOIS)))
         foret_blender.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
@@ -1115,6 +1115,7 @@ class Urbus:
             jalon = Path(sys.argv[sys.argv.index("--jalon-terrasses")+1])
             jalon.write_text(json.dumps([self.plan,list(self.modeles)],ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         self._terrasses()
+        self._oued()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         self._registre(sortie)
 
@@ -1164,6 +1165,27 @@ class Urbus:
         }
         livrer("Terrasses", "urbus", lots, (3540, -113, 15), 180., ("Contacts",))
 
+    def _oued(self):
+        import gres_ouest, citerne_ouest, aqueduc_002
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        x = EST[EST<=-1800]
+        self._nappe("Dunes", x, 0, int(SUD.searchsorted(PIED)))
+        self._nappe("Sables", x, int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
+        self._nappe("Talweg", x, int(SUD.searchsorted(GORGE)), len(SUD)-1)
+        self.appuis = self.lot("AppuisOued","Contacts")
+        gres_ouest.installer(self)
+        citerne_ouest.installer(self)
+        aqueduc_002.installer(self)
+        aqueduc_002.affleurements(self)
+        gres_ouest.bords(self)
+        self.plan["tables_ouest"]=[list(t) for t in gres_ouest.sommets(self)]
+        lots = {k.lower():[finir(o) for nom,o in self.lots.items() if o.faces and nom.startswith("Relief_"+k)]
+                for k in ("Dunes","Sables","Talweg")}
+        lots["oued"]=[finir(o) for nom,o in self.lots.items() if o.faces and not nom.startswith("Relief_")]
+        livrer("Oued","urbus",lots,(-3770,-840,10),158.,("Contacts",))
+
     def _brume(self):
         import foret_blender
         self.lots.clear()
@@ -1206,7 +1228,7 @@ class Urbus:
         self.lots.clear()
         mat = preparer()
         finir = self._finition(mat)
-        self._nappe("Chaussee", EST[EST <= LEVANT], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
+        self._nappe("Chaussee", EST[(EST>=-1800) & (EST <= LEVANT)], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
         self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 3850)], int(SUD.searchsorted(6800)), len(SUD)-1)
         self.appuis = self.lot("AppuisTaran", "Contacts")
         import taran_blender
@@ -1241,13 +1263,14 @@ if __name__ == "__main__":
         else:
             avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
             formes = list(avant["motifs"])
-        for k in ("contour","pistes","fonds","verger","sources","falun","craie","plans_urbus"):
+        for k in ("contour","pistes","fonds","verger","sources","falun","oued","craie","plans_urbus"):
             if avant[k] != atelier.plan[k]:
                 raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
         atelier.modeles = {k:None for k in formes}
         avant["motifs"] = defaultdict(list,{k:avant["motifs"][k][:n] for k,n in avant["avant_terrasses"].items()})
         atelier.plan = avant
         atelier._terrasses()
+        atelier._oued()
         atelier._registre(racine)
     elif "--craie-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])

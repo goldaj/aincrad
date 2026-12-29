@@ -214,6 +214,19 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
+        if nom in jeu["oued"]:
+            chemin=jeu["oued"][nom]
+            proches(chemin[0][:2],[x,z],"desserte du couchant")
+            axe,indice={"aiguilles":("desert",167),"citerne":("desert",277),"puits":("oued",132),
+                        "aqueduc":("oued",725)}[nom]
+            proches(jeu["pistes"][axe][indice],chemin[0],"raccord à "+nom)
+            if nom=="citerne":
+                proches([x+dx,z+dz],[-2621.,1581.],"margelle")
+                proches([x0+x,z0+z],reperes[nom],"carrefour des pistes du désert")
+            if nom=="aqueduc":
+                proches([x+dx,z+dz],[-3382.,4798.],"pile médiane")
+                proches([x0+x,z0+z],reperes["oued"],"piste de l’oued")
+            continue
         if nom in jeu["falun"]:
             chemin=jeu["falun"][nom]
             proches(chemin[0][:2],[x,z],"accès des faluns")

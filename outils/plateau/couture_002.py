@@ -17,7 +17,7 @@ from struct import Struct, unpack_from, error as ErreurBinaire
 
 X, Z = -425.0, 900.0
 NORD, SUD = -750.0, 1500.0
-OUEST, EST = -2350.0, 1220.0
+OUEST, EST = -1800.0, 1220.0
 BAS = 2675.0
 
 
@@ -202,6 +202,24 @@ def verifier(dossier, sud=False):
     relever(dossier / "ouest.glb", "Relief_Ouest", ouest, *nord)
     comparer(est, ouest)
     if sud:
+        # Au couchant la même couture continue du nord au sud. Deux
+        # jonctions en T se terminent dans les triangles des dunes.
+        for fichier, objet, visavis, terrain, debut, fin in (
+            ("ouest","Ouest","dunes","Dunes",NORD,Z),
+            ("sud","Sud","dunes","Dunes",Z,BAS),
+            ("bassin","Bassin","sables","Sables",BAS,4575.),
+            ("defile","Defile","talweg","Talweg",4575.,7350.),
+            ("chaussee","Chaussee","talweg","Talweg",7350.,8500.),
+        ):
+            a,b=(Rive(0,OUEST,sens,debut,fin) for sens in (1,-1))
+            relever(dossier/(fichier+".glb"),"Relief_"+objet,a)
+            relever(dossier/(visavis+".glb"),"Relief_"+terrain,b)
+            comparer(a,b)
+        for haut, bas, z in (("Dunes","Sables",BAS),("Sables","Talweg",4575.)):
+            a,b=(Rive(2,z,sens,-3960.,OUEST) for sens in (-1,1))
+            relever(dossier/(haut.lower()+".glb"),"Relief_"+haut,a)
+            relever(dossier/(bas.lower()+".glb"),"Relief_"+bas,b)
+            comparer(a,b)
         bas = Rive(2, Z, 1, OUEST, EST)
         ancienne, nouvelle = (Rive(2, BAS, sens, OUEST, EST) for sens in (-1, 1))
         relever(dossier / "sud.glb", "Relief_Sud", bas, cote, ancienne)

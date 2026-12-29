@@ -97,48 +97,23 @@ CONTOUR = [
     [92, 5100],
     [92, 4770],
     [-160, 4770],
-    [-160, 3850],
-    [-326, 3850],
-    [-326, 1908],
-    [-688, 1908],
-    [-688, 1800],
-    [-856, 1800],
-    [-856, 1710],
-    [-1020, 1710],
-    [-1020, 1630],
-    [-1165, 1630],
-    [-1165, 1446],
-    [-1260, 1446],
-    [-1260, 1280],
-    [-1073, 1280],
-    [-1073, 1100],
-    [-979, 1100],
-    [-979, 968],
-    [-826, 968],
-    [-826, 874],
-    [-682, 874],
-    [-682, 780],
-    [-547, 780],
-    [-547, 642],
-    [-435, 642],
-    [-435, 477],
-    [-264, 477],
-    [-264, 388],
-    [-135, 388],
-    [-135, 293],
-    [-244, 293],
-    [-467, 293],
-    [-467, 368],
-    [-697, 368],
-    [-697, 498],
-    [-964, 498],
-    [-964, 599],
-    [-1168, 599],
-    [-1168, 725],
-    [-1365, 725],
-    [-1365, 883],
-    [-1731, 883],
-    [-1731, 493],
+    [-160,4580],
+    [-3010,4580],
+    [-3010,5011],
+    [-3650,5011],
+    [-3650,2980],
+    [-3440,2980],
+    [-3440,2440],
+    [-3120,2440],
+    [-3120,1820],
+    [-2890,1820],
+    [-2890,1300],
+    [-2610,1300],
+    [-2610,950],
+    [-2310,950],
+    [-2310,730],
+    [-2000,730],
+    [-2000,493],
     [-1477, 493],
     [-1477, 303],
     [-1285, 303],
@@ -154,7 +129,7 @@ CONTOUR = [
 PORTEES = {
     "herbes": 1015,
     "vallon": 700,
-    "desert": 80,
+    "desert": 1381,
     "croix": 180,
     "ravin": 1129,
     "pont": 114,
@@ -173,7 +148,9 @@ PORTEES = {
     "flanc": 4115,
     "rouge": 2030,
     "vergers": 1292,
-    "ouest-haut": 145,
+    "ouest-haut": 1673,
+    "oued": 3621,
+    "balcon": 200,
     "marome": 2873,
     "bazar": 51,
     "mine": 561,
@@ -209,7 +186,7 @@ def contient(x, z):
 EST = np.array(
     sorted(
         set(range(-2350, 2776, 25))
-        | set(range(-1800, 5701, 5))
+        | set(range(-3960, 5701, 5))
         | set(range(3475,3506,1)) | set(range(3554,3581,1))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
@@ -382,6 +359,8 @@ class Quartier:
             self.sillons["rouge"],
             self.sillons["vergers"],
             self.sillons["ouest-haut"],
+            self.sillons["oued"],
+            self.sillons["balcon"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
                 a, b = s - u, r - v
@@ -499,11 +478,23 @@ class Quartier:
         import refuge_002
         acces_falun.relief(EST, SUD, h, d)
         refuge_002.relief(EST, SUD, h, d)
+        import aqueduc_002, gres_ouest, citerne_ouest
+        gres_ouest.relief(EST, SUD, h, d)
+        citerne_ouest.relief(EST, SUD, h, d)
+        aqueduc_002.rides(EST, SUD, h, d)
+        aqueduc_002.relief(EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
         self.u[(d > 12) & (self.u < 0)] = -13
         self.v = np.clip(d, 0, 14)
+
+    def verifier_approches(self, voies):
+        """Contrôler la cote de chaque extrémité et les raccords avant le maillage."""
+        for cle, ligne in voies.items():
+            pire = max((abs(self.mesure(x,z)-y),x,z) for x,z,y in ligne)
+            if pire[0] > .09:
+                raise ValueError(f"Sente {cle} en ({pire[1]}, {pire[2]}) décalée de {pire[0]:.4f} m")
 
     def _faille(self, x, z, haut):
         u = ((z-1130) - (x+830)) * 0.7071067811865476
@@ -787,6 +778,16 @@ class Quartier:
             ["Pigeonnier",3781,1625,"La porte donne sur le nord. En sortant, suivre les cinq arbres vers le verger."],
             ["Carrière des grès rouges",3205,2151,"Le banc de taille s’ouvre au sud. La piste continue jusqu’au filon de Marome."],
         ])
+        stations.extend([
+            ["Terres nues",-2050,1040,"Quitter le vallon vers le sud-ouest. L’herbe cède aux bandes de sable rouge."],
+            ["Aiguilles de grès",-2340,1140,"Le chemin serpente entre les pointes. Lever les yeux au nord pour repérer les gradins."],
+            ["Citerne",-2610,1590,"Juste à l’ouest du carrefour, longer la cuve ronde jusqu’au banc. La voie haute ramène au creux."],
+            ["Sentier des corniches",-1920,1820,"Sur la voie haute, le rebord de grès fait face à la prairie."],
+            ["Puits des dalles rouges",-2737,2175,"L’eau se recueille dans le petit puits au bord du chemin de l’oued."],
+            ["Terrasses sèches",-3110,2780,"Observer les bancs ocre sous leurs trois ressauts au sud-ouest du chemin."],
+            ["Lit de l’oued",-3350,4810,"La piste du balcon part au sud-est. En face, gagner la seconde arche centrale de l’aqueduc."],
+            ["Aqueduc",-3382,4798,"Deux brèches encadrent la section du milieu. Passer sous la voûte pour voir le revers des sept piles."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
@@ -824,10 +825,19 @@ class Quartier:
                             ("pigeonnier",(3781.,1625.)),("carriere",(3205.,2151.))):
             x,z,_ = approches[nom][0]
             departs[nom] = [x, round(self.mesure(x, z)+.055, 4), z, u-x, v-z]
+        import citerne_ouest, gres_ouest, aqueduc_002
+        oued=citerne_ouest.chemins() | gres_ouest.chemins()
+        oued["aqueduc"]=aqueduc_002.chemin(self)
+        self.verifier_approches(oued)
+        for nom, (u,v) in (("aiguilles",(-2365.,1137.)),("citerne",(-2621.,1581.)),
+                           ("puits",(-2737.,2175.)),("aqueduc",(-3382.,4798.))):
+            x,z,_=oued[nom][0]
+            departs[nom]=[x, round(self.mesure(x,z)+.055,4), z, u-x,v-z]
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
             falun=approches,
+            oued=oued,
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
             sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),

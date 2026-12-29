@@ -98,7 +98,7 @@ def fond(plan, q=None):
     terrain = terrain.filter(ImageFilter.GaussianBlur(0.62))
     dessin = ImageDraw.Draw(terrain)
     # Donner un repère de circulation à courte portée, notamment dans les
-    # allées entre les clôtures. Les trois traverses marquent la fin des pistes.
+    # allées entre les clôtures. Les traverses marquent la fin des pistes.
     lieux = plan["abords"]
     for a, b, _ in lieux["clotures"]:
         dessin.line([pixel(*a), pixel(*b)], fill="#be985f", width=1)
@@ -157,6 +157,17 @@ def fond(plan, q=None):
         dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
         dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
     dessin.line([pixel(x,z) for x,z,_ in plan["sources"]["voie"]],fill="#f7cf8e",width=3)
+    import aqueduc_002
+    for voie in plan["oued"].values():
+        dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
+    for x,z,r in ((-2621.,1581.,5.8),(-2737.,2175.,1.4)):
+        a,b=pixel(x,z)
+        dessin.ellipse((a-r,b-r,a+r,b+r),fill="#579da6",outline="#e8c99a")
+    for v in aqueduc_002.PILES:
+        dessin.polygon([pixel(*aqueduc_002.xz(i,v+j)) for i,j in [(-3,-4),(3,-4),(3,4),(-3,4)]],
+                       fill="#ca855c",outline="#803f36")
+    for v in aqueduc_002.ARCHES:
+        dessin.line([pixel(*aqueduc_002.xz(0,v+i)) for i in (-6,6)],fill="#874d42",width=3)
     for voie in plan["falun"].values():
         dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
     for x,z,d,c in ((3130,808,6,"#4d9884"),(3781,1625,5,"#a04338"),(2041,228,9,"#f1deb6")):
@@ -205,7 +216,7 @@ def distance_pistes(q):
     """
     # Les sentes et le fondu de la chaussée peuvent dépasser le dernier
     # échantillon de marche. Garder une tuile de 32 m après la limite.
-    x0, z0 = -1336, -96
+    x0, z0 = -3968, -96
     x1, z1 = ((max(p[k] for p in CONTOUR)//32+2)*32 for k in (0,1))
     xs = np.arange(x0, x1, 0.5) + 0.25
     zs = np.arange(z0, z1, 0.5) + 0.25
@@ -213,11 +224,14 @@ def distance_pistes(q):
     from relief_cuvette import montee
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
-                "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut"):
+                "herbes", "vallon", "desert", "croix", "ravin", "pont", "creux",
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut","oued","balcon"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     from sente_sources import trace
     voies.append((trace(),2.32))
+    import gres_ouest, citerne_ouest, aqueduc_002
+    voies.extend((v,2.1) for v in (gres_ouest.chemins()|citerne_ouest.chemins()).values())
+    voies.append((aqueduc_002.chemin(q),2.58))
     import acces_falun, refuge_002
     voies.append((refuge_002.trace(), 2.26))
     voies.extend((t, 2.12) for t in acces_falun.chemins().values())

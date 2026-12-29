@@ -17,11 +17,11 @@ PAS = 32
 DEBORD = 25
 # Inclure explicitement les coques ordinaires. Les volées adaptées à la
 # marche et la galerie escamotable gardent leur propre cycle d’activation.
-RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume", "falun", "centre", "flanc")
+RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "brume", "falun", "centre", "flanc", "dunes", "sables", "talweg")
 APPUIS = {
     "vallee": ("Appuis", "AppuisNef"),
     **{nom: ("Appuis" + nom.capitalize(),) for nom in
-       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "craie", "terrasses")},
+       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "craie", "terrasses", "oued")},
 }
 # Coordonnée réservée hors du disque. Les rares grandes parois et le
 # périmètre restent actifs sans imposer leur largeur à tous les secteurs.

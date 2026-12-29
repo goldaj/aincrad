@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les pistes de l’oued
+
+Le 29 décembre, sur `decors/002-reliefs`, la [route des terres nues](passages.md#les-terres-nues-et-le-lit-de-loued) ouvre sept sentes, quatre destinations et huit stations. Le premier essai en projet, `--abords --oued`, réussit ses 108 contrôles, dont les atterrissages sur les deux tables, avec 27 trajets cumulant 13 500,40 m, aucun choc, aucune perte d’appui ni reprise. Les 4 143 sondes des pistes du désert, de la voie haute, de l’oued et du début du balcon restent à moins de 6,44 cm de la cote. Les deux albums de 29 vues ont chacun passé 44 contrôles.
+
+**Retouches après essai.** Le contrôle des fichiers a détecté un défaut visuel dès le deuxième point de la piste du désert. Le champ de distance s’étend désormais jusqu’à X −3 968 m. Une exception héritée de l’emprise précédente avait laissé cette piste hors du dessin. Après réintégration de l’axe et suppression de l’exception de contrôle, le vérificateur de ressources accepte les 15 056 points testés. Les fonds de la carte se répartissent sur neuf tuiles. La première vue depuis la citerne laissait un horizon presque rectiligne. Les nouvelles ondulations des sables et les berges de l’aqueduc donnent une profondeur au lit. La seconde génération conserve les jonctions de terrain et les 50 151 secteurs. Elle porte 8 292 025 triangles de contact sur 67 309 736 octets.
+
+Le premier essai de secteurs a relevé un pic de 479,78 ms pendant la fabrication du décor suivant. Le 95ᵉ centile était à 2,68 ms. Refaire le trajet avec la machine disponible pour la mesure avant de conclure sur ce pic.
+
+**Corniches.** Après l’ajout des rides du sable, les deux marches de la sente des corniches et les deux mesures des secteurs ont échoué malgré le passage libre. La dernière cote avait dérivé de 34,8 cm. L’export intermédiaire n’est pas retenu. Le modelage exclut désormais aussi les corniches et le seuil du vallon. `Quartier.verifier_approches` vérifie les sept approches avant l’export des volumes. Le plus grand écart à ces points est revenu à 0,93 mm. La correction maintient 50 151 secteurs et 8 292 025 triangles, répartis sur 67 309 656 octets.
+
+Les dix contrôles de secteurs repassent après correction. Sur 15 163 appuis dont 5 577 sondes aux coutures, l’écart maximal est de 6,89 cm, sans perte ni rattrapage. Au départ, 37 secteurs et 15 291 triangles sont actifs. Le suivi atteint 2,17 ms au 95ᵉ centile et un pic de 58,51 ms pendant l’essai sur le projet. Les essais de marche sur la sente seule retrouvent 3,17 mm à l’aller, 4,90 mm au retour.
+
+La dernière génération repasse les **108 contrôles** des 27 trajets, 13 500,40 m, aucun choc, aucune perte d’appui ni reprise, pas vertical maximal de 1,42 cm. `ressources.py` accepte 143 813 centres d’arbres distincts, 63 banques et 1 009 maillages. Le contrôle de terrain et des cartes vérifie les sept nouvelles jonctions et les neuf tuiles.
+
 ## La boucle des faluns
 
 Sur `decors/002-reliefs` le 29 décembre, la [boucle](passages.md#du-banc-des-fossiles-à-la-carrière) couvre les 711 points des faluns, 407 de la piste rouge et 260 des vergers. Sur la première génération, les 38 contrôles de profils passent. Les trois axes donnent 4 134 sondes et un écart maximal au tracé de 3,47 cm. La charge de la végétation passe les 21 contrôles, dont 15 903 344 examens du relais des plantations. Le premier album de 28 vues a motivé une seconde passe sur les reliefs derrière les gradins, le sol des tailleurs et le mobilier du refuge. Après cette passe, un arbre a été retiré du front de taille.

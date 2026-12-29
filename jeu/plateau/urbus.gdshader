@@ -16,7 +16,7 @@ uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
 uniform sampler2D adresses : filter_nearest, repeat_disable;
 uniform float pas_tuile;
-uniform vec3 bouts;
+uniform vec2 bouts;
 uniform vec2 source;
 
 float orniere(vec2 p, vec4 axe, float largeur) {
@@ -162,9 +162,9 @@ void fragment() {
 		float chemin=1.-smoothstep(1.86,2.9,piste);
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
-		float fin=bouts.x-rue.x;
-		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
-		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
+		float fin=-100.;
+		if (rue.y>4880. && rue.y<4988. && abs(rue.x-bouts.x)<64.) fin=bouts.x-rue.x;
+		if (rue.x< -3200. && rue.y>4950.) fin=rue.y-bouts.y;
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
 		// source réutilise la poudre. Ailleurs éviter les lectures de sol
@@ -297,6 +297,25 @@ void fragment() {
 			float eclats=smoothstep(.71,.836,grain*.72+ep*.28);
 			vec3 gres=mix(vec3(.595,.271,.131),vec3(.87,.615,.313),eclats);
 			prairie=mix(prairie,gres*(.323+.3*ep+.45*grain+.3*lande),copeaux*(.86+.12*grain));
+		}
+		if (rue.x< -1560.) {
+			float terre_seche=1.-smoothstep(-2010.,-1630.,rue.x+81.*(lande-.5)+32.*(grain-.5));
+			float strate=.45+.21*sin(.41*rue.x+.113*rue.y+5.*ep)+.34*grain;
+			vec3 gres_sec=mix(vec3(.579,.227,.098),vec3(.764,.493,.218),smoothstep(.06,.9,strate));
+			vec3 beige=mix(gres_sec,vec3(.861,.728,.44),smoothstep(.481,.798,lande*.52+grain*.48));
+			float sable=1.-smoothstep(41.,73.,abs(dot(rue-vec2(-3382.,4798.),vec2(-.31456,.94924)))+16.*(ep-.5));
+			vec2 ecoulement=rue-vec2(-3382.,4798.);
+			float le_long=dot(ecoulement,vec2(.94924,.31456));
+			float sillon=dot(ecoulement,vec2(-.31456,.94924))-.3-2.6*sin(.082*le_long)+1.2*(ep-.5);
+			float chenaux=1.-smoothstep(.77,2.4,abs(abs(sillon)-(.61+1.12*lande)));
+			float cailloux=smoothstep(.563,.724,grain*.61+ep*.39);
+			float sec=1.-smoothstep(8.,13.,abs(sillon)+2.*lande);
+			float sable_fin=1.-smoothstep(10.,17.,min(distance(rue,vec2(-2621.,1581.)),distance(rue,vec2(-2737.,2175.)))+3.*(ep-.5));
+			beige=mix(beige,vec3(.891,.679,.38),sable*.62);
+			beige=mix(beige,vec3(.58,.305,.154)+cailloux*vec3(.34,.354,.21),(.28*sec+.6*chenaux)*sable);
+			beige=mix(beige,vec3(.407,.387,.157),sable_fin*(.07+.517*smoothstep(.52,.77,ep*.43+lande*.57)));
+			prairie=mix(prairie,beige*(.409+.429*grain+.372*ep+.29*lande),terre_seche);
+			poudre=mix(poudre,beige*vec3(.714,.572,.545),terre_seche*.71);
 		}
 		if (rue.x>4190. && rue.x<4700.) {
 			if (rue.y>3960. && rue.y<4190.) {
