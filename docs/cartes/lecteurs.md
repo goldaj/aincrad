@@ -2494,7 +2494,7 @@ Le château est décrit comme un volume vertical depuis la gorge du 95, avec rem
 **Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
 [Storm Vestibule](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16f2-71f8-8511-3ab741efc8a5)
 
-La campagne décrit un plateau sombre aux dalles de roche, piliers marqués par la foudre et gorges couvertes de végétation basse. Les abris prennent place sous des arches ; une ville partiellement enfouie occupe un bassin plus calme.
+La campagne décrit un plateau sombre aux dalles de roche, piliers marqués par la foudre et gorges couvertes de végétation basse. Les abris prennent place sous des arches ; une ville partiellement enfouie occupe un bassin plus calme. Le sous-lieu Gale Alley ajoute un profond passage vertical, des galeries superposées, des rampes entre les parois et des ouvertures sur les nuages ; le vent, les gravillons et les éclairs sont des éléments d'ambiance de cette campagne, pas une météo canonique. [Gale Alley](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1715-7914-a876-ebe81f56cc62).
 
 **Usage proposé** — Étudier le contraste de l'exposition au vent et des zones abritées, sans imposer de météo permanente.<br>
 **Limite** — Campagne D&D de lecteur, monde alternatif. L'orage et les abris n'établissent ni le volume funéraire ni les niveaux du dédale de HF. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
@@ -2530,7 +2530,7 @@ La campagne propose des replats tranchants en verre volcanique noir, un air froi
 **Variante** · Irbrowncow · campagne *Aincrad* sur Craft, version v17 ; texte de la fiche de lieu<br>
 [Granite Palace](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-16f2-7450-97a1-e4d076d263e4)
 
-Une ville-forteresse de granit gris est proposée, avec murs massifs, galeries métalliques, salles cérémonielles très longues, torches et voûtes qui disparaissent dans l'ombre. Casernes et forges y sont situées.
+Une ville-forteresse de granit gris est proposée, avec murs massifs, galeries métalliques, salles cérémonielles très longues, torches et voûtes qui disparaissent dans l'ombre. Casernes et forges y sont situées. L'antichambre ajoute un parcours cérémoniel axial, des galeries étagées et deux rangées de statues de granit. La salle est décrite plus haute que large, avec une grande porte gravée au fond et des rais froids ; aucune hauteur ou distribution de pièces mesurée. [Granite Palace Antechamber](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1729-7978-8dc4-c3cac3fd5870).
 
 **Usage proposé** — Examiner les changements d'échelle intérieure et une enceinte sobre en pierre, sans en déduire une longueur ni un tracé.<br>
 **Limite** — Campagne D&D de lecteur, monde alternatif. Ni le matériau ni la dimension des salles ne sont établis dans le premier SAO ; les îles et cascades d'IF sont une autre proposition. Aucun plan, cote ou orientation ; texte public lu le 29 décembre 2026, droits propres à la campagne non établis.
