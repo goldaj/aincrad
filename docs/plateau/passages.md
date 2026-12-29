@@ -159,6 +159,20 @@ Les piles et les arcs des [lacets](../../outils/plateau/urbus_falaise.py) porten
 
 ### Dans les rues d’Urbus
 
+**Reprise du 29 décembre, phase 3.** Regardez la couleur au sommet du [porche sud](passages/cite002_porche_sud.png). Les deux faces d’une porte portent le même émail. On retrouve le rouge au sud, l’ocre à l’ouest, le bleu au nord et le vert à l’est. Ces quatre signes aident à se repérer depuis les rues. Le regard dans l’axe du marché à dix mètres du seuil suit L018. Le projet réserve l’ouverture centrale de cinq mètres entre les piédroits selon L013, en attendant le passage japonais.
+
+| La place apparaît au sommet des marches | Derrière les toits, la porte nord |
+|---|---|
+| [![Montée vers l’arche. Le temple dépasse des arbres sur la droite](passages/cite002_degres.png)](passages/cite002_degres.png) | [![Fût brisé à droite de la chaussée nord avec ses débris dans le dégagement](passages/cite002_colonne.png)](passages/cite002_colonne.png) |
+
+Pour retrouver le premier axe, se placer à X 0 et Z 49, puis lever le regard de 7° vers le nord. Dans la seconde vue, prise à (−2,29, −116,6), la colonne se dresse à 12,53 m du visiteur. Le [repère V1](../cartes/002-v1/donnees/reperes.csv) place le centre en (6, −126). Le fût simplifié et la seconde colonne de l’ancienne promenade ont fait place à un seul ensemble au bon emplacement. La variante *Curable Pain* traduite, L032, donne la large colonne dégradée près de la porte. Les tambours, les onze débris et la cassure oblique sont des choix du projet. Les arêtes des blocs s’inspirent du [tutoriel de maçonnerie de Grant Abbitt, B3D101](https://www.b3d101.org/en/2.8/Learn/Blender2.8/well.html).
+
+Au centre, les [clochers à l’est de l’arche](passages/cite002_vitrail_haut.png) et les [tuiles sous la passerelle orientale](passages/cite002_haut_est.png) se répondent par les filets de cuivre. Les deux clochers, le vitrail et les sept marques au départ des ponts sont dessinés pour la promenade. Garder la perspective vers l’ouest depuis la future pièce haute. Les [appuis de toiture](../../outils/plateau/urbus_couronne.py) reprennent les pans des modèles avec leur échelle et leur orientation réelles. Des arêtes restent trop raides pour se poser, notamment au droit des lucarnes. Aucun saut obligatoire entre maisons n’a été déduit de L014.
+
+Sur le [comptoir de la venelle](passages/cite002_comptoir.png), des baguettes en laiton bordent les plateaux. Sur la rue principale, les [paniers et les plateaux de balance](../../outils/plateau/urbus_metiers.py) sont fixés aux étals. L’animé fourni guide la lecture des premiers plans. [AJ11, 17:20, rue sous auvents](https://github.com/goldaj/aincrad-visual-references/blob/03a66dcd0de332e6b7744849c833fe79e6511a2e/etages/001/anime/AJ11-1040000-rue-marches-auvents.jpg) et [AJ11, 17:40, récipients devant les baies](https://github.com/goldaj/aincrad-visual-references/blob/03a66dcd0de332e6b7744849c833fe79e6511a2e/etages/001/anime/AJ11-1060000-marche-vases-etal.jpg) viennent du 001. L’[enseigne d’auberge d’AJ05, 11:20](https://github.com/goldaj/aincrad-visual-references/blob/70179f8629fd34a4d37451990bbed78fa496df5a/etages/057/anime/AJ05-0680000-marten-enseigne-auberge.jpg) concerne le 057. Ces liens privés éclairent l’échelle du mobilier et la lisibilité de l’enseigne en biais. Les implantations d’Urbus suivent la V1.
+
+**Prises antérieures de la ville**
+
 | En venant de la porte sud | La venelle de la pâtisserie |
 |---|---|
 | [![Auvents colorés et étals de la rue du marché](passages/urbus_marche.png)](passages/urbus_marche.png) | [![Petits gâteaux exposés à la fenêtre sous un auvent](passages/urbus_venelle.png)](passages/urbus_venelle.png) |

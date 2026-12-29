@@ -211,6 +211,8 @@ class Quartier:
         for i, signe in ((0, -1), (2, 1)):
             assert chemins[i][0] == [0, 0] and chemins[i][1] == [signe * 5, 0]
             chemins[i][1:1] = [[signe * 1.4, 1.85], [signe * 4.12, 1.85]]
+        with (DOSSIER / "reperes.csv").open(encoding="utf-8-sig", newline="") as entree:
+            colonne = next(p for p in csv.DictReader(entree) if p["id"] == "colonne")
         stations = [
             [
                 "Porte de la falaise",
@@ -256,8 +258,7 @@ class Quartier:
             ],
             [
                 "Colonne du nord",
-                -9,
-                -129,
+                *local(float(colonne["x_est_m"]), float(colonne["y_sud_m"])),
                 "Une large colonne abîmée marque le dégagement avant la porte nord.",
             ],
             [

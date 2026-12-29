@@ -97,6 +97,22 @@ func _assises_colonnes() -> void:
 		if not valide: print(nom," pieds des colonnes ",assises)
 		_ok(valide,"assises_"+nom)
 
+func _parvis_nord() -> void:
+	var origine:Vector3=passages.salle.position
+	var station:Array=passages.plan.stations[7]
+	_ok(Vector2(station[1],station[2]).is_equal_approx(Vector2(6.,-126.)),"repere_colonne")
+	var haut:Vector3=passages.appui(origine+Vector3(station[1],12.,station[2]))
+	_ok(haut.is_finite() and absf(haut.y-origine.y-9.67)<.3,"appui_colonne")
+	var ecarts:=0
+	# Axe et bords de la chaussée V1 de cinq mètres, et ligne de l’ancien socle ouest.
+	for x in [-2.5,0.,2.5,-8.66]:
+		for z in range(-138,-114):
+			var pied:Vector3=passages.appui(origine+Vector3(x,12.,z))
+			if not pied.is_finite() or absf(pied.y-origine.y-3.)>.14 or not joueur.accessible(pied):
+				ecarts+=1
+	_ok(ecarts==0,"chaussee_nord")
+	_ok(passages.lieu(origine+Vector3(0.,3.,-126.))==station[0],"nom_colonne")
+
 func _portees_vallee() -> void:
 	# Sondage en lecture seule du profil. Vérifier les deux représentations
 	# dans la même image de physique, sans enregistrer le réglage temporaire.
@@ -177,6 +193,7 @@ func _raccords() -> void:
 		await _attendre(12)
 		_ok(passages.vallee!=null and _memoire_001(),"vallee")
 		if i==0:
+			_parvis_nord()
 			_portees_vallee()
 			_regard(Vector3.LEFT,.126)
 			await _verifier_halte()
@@ -406,7 +423,73 @@ func _essai_tour() -> void:
 			else:
 				_ok(joueur.position.distance_to(position)<.151 and joueur.is_on_floor(),"aplomb")
 
+func _toitures() -> void:
+	# Sondages à mi-pente depuis le ciel. La pente de certaines maisons
+	# interdit la pose par G, tester la géométrie indépendamment de ce choix.
+	var total:=0
+	var ecarts:=0
+	var pire:=0.
+	var poses:=0
+	var centre:Vector3=passages.salle.position
+	var espace:=passages.get_world_3d().direct_space_state
+	for nom:String in passages.plan.motifs:
+		if not nom.begins_with("Maison") and not nom.begins_with("Echoppe"): continue
+		var i:=int(nom.right(1))
+		var h:=6.15+.21*(i%4)
+		var toit:=2.64+.32*(i%3)
+		var pente:=(toit+.365)/5.57
+		for t:Array in passages.plan.motifs[nom]:
+			var u:=Vector3(cos(t[3]),0.,sin(t[3]))
+			for s in [-1,1]:
+				total+=1
+				var p:Vector3=centre+Vector3(t[0],t[1],t[2])+u*(s*1.41*t[4])
+				var niveau:float=p.y+t[5]*(h+toit+.152-1.41*pente+.1205*sqrt(1.+pente*pente))
+				var rayon:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*18.,p,passages.COUCHE)
+				var trouve:=espace.intersect_ray(rayon)
+				if trouve.is_empty():
+					ecarts+=1
+					continue
+				var erreur:=absf(trouve.position.y-niveau)
+				pire=maxf(pire,erreur)
+				if erreur>.06: ecarts+=1
+				if trouve.normal.y>=.75: poses+=1
+	controle.mesures["toits"]={"rampants":total,"ecart_m":pire,"ecarts":ecarts,"pente_admise":poses}
+	print("Toitures ",controle.mesures["toits"])
+	_ok(total>220 and ecarts==0,"rampants")
+	var libres:=0
+	for x in [-2.49,2.49]:
+		var depart:=centre+Vector3(x,4.27,1.3)
+		var rayon:=PhysicsRayQueryParameters3D.create(depart,depart-Vector3.BACK*2.6,passages.COUCHE)
+		if espace.intersect_ray(rayon).is_empty(): libres+=1
+	_ok(libres==2,"arche_cinq_metres")
+
+func _poser_sur_toit() -> void:
+	var pose:Array=passages.plan.motifs.Maison3[0]
+	var u:=Vector3(cos(pose[3]),0.,sin(pose[3]))
+	var q:Vector3=passages.salle.position+Vector3(pose[0],pose[1]+18.,pose[2])+u*(1.41*pose[4])
+	# Le rayon central touche le rampant, mais la capsule y chevauche
+	# la lucarne. En aval du même faîtage, le second essai reste dégagé.
+	var lucarne:Vector3=passages.appui(q)
+	_ok(lucarne.is_finite() and not joueur.accessible(lucarne),"reserve_lucarne")
+	q+=u.cross(Vector3.UP)*(2.18*pose[6])
+	var sol:Vector3=passages.appui(q)
+	var cible_libre:bool=sol.is_finite() and joueur.accessible(sol)
+	controle._touche(KEY_F)
+	await _attendre(4)
+	joueur.mobile.global_position=q
+	await _attendre(3)
+	controle._touche(KEY_G)
+	await _attendre(15)
+	print("Toit ouest ",{"appui":sol,"libre":cible_libre,"vol":joueur.libre,"sol":joueur.is_on_floor(),"pied":joueur.position})
+	_ok(sol.is_finite() and not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(sol)<.141,"pose_toiture_ouest")
+	if joueur.libre: controle._touche(KEY_F)
+
 func _route() -> void:
+	_parvis_nord()
+	_toitures()
+	if "--toits" in controle.args:
+		await _poser_sur_toit()
+		return
 	max_pas=0.
 	perdus=0
 	rattrapages=0
@@ -438,6 +521,7 @@ func _route() -> void:
 	controle.mesures["urbus_marche"]={"distance":distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
 	print("Urbus ",controle.mesures.urbus_marche)
 	_ok(distance>d.longueur*1.98 and joueur.nbr_collisions==chocs and rattrapages==0 and max_pas<.11 and perdus<10,"aller_retour")
+	await _poser_sur_toit()
 
 const VUES_002=[
 	["seuil",915.31,32,-403,942,-403,-.233],
@@ -470,7 +554,8 @@ const VUES_002=[
 	["patisserie",-52.,3,-46.,-58.,-46.,.116],
 	["comptoir",-55.33,3,-47.6,-58.,-46.,-.073],
 	["charrette",-1.26,0,71.9,-6.66,66.94,-.056],
-	["colonne",-.37,3,-119.6,-8.66,-129.,.156],
+	["colonne",-2.29,3,-116.6,6.,-126.,.156],
+	["colonne_retour",-.4,3,-136.8,6.,-126.,.156],
 	["quartier",-29.71,3,-6.,-38.,-20.,.189],
 	["auberge",65.,3,17.,70.,35.,.122],
 	["terrasse",67.7,2.,26.74,70.1,30.5,.126],
@@ -478,6 +563,14 @@ const VUES_002=[
 	["pomme",-5.49,0.,89.51,-8.,88.36,-.188],
 	["gateau",-56.23,3.,-46.91,-57.45,-46.68,-.316],
 	["arcades",0.,3.,-17.41,4.,19.,.157],
+	["haut_pont",-.14,40.,.15,-41.,-127.,-.27],
+	["haut_est",22.91,40.,-34.165,30.,0.,-.521],
+	["porche_sud",0.,0.,163.,0.,148.,.288],
+	["contre_allee",0.,0.,140.,0.,32.,.025],
+	["vitrail_haut",21.,3.,-4.,35.,-6.,.703],
+	["nord",0.,3.,-105.,0.,-145.,.123],
+	["seuil_ouest",-154.,3.,.91,-142.,.2,.36],
+	["seuil_est",136.,3.,-.98,150.,0.,.31],
 	["toits",-11.53,40,-32,-53,-141,-.38],
 ]
 

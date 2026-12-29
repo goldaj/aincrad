@@ -11,6 +11,7 @@ from maillage import (
     Z,
     rotation,
     melange,
+    PLEIN,
     BOIS,
     GRÈS,
     LAITON,
@@ -251,6 +252,127 @@ def charrette(o):
         o.fut(a - Z * 0.309 + Y * 0.658, a - Z * 0.309 + Y * 0.873, 0.056, 0.118, "b78f52", ÉTOFFE, 6)
 
 
+def colonne_nord(g, o):
+    """L032 situe un fût dégradé au nord. Le profil de rupture est propre à Urbus."""
+    _, x, z, _ = g.plan["stations"][7]
+    t = g.sol(x, z)
+    debut = len(o.sommets)
+    n = 14
+    axes = [radial(pi / 2 + i * tau / n) for i in range(n)]
+
+    def bande(lot, bas, haut, ton, mat=GRÈS):
+        for i in range(n):
+            j = (i + 1) % n
+            lot.face([bas[i], haut[i], haut[j], bas[j]], ton, mat)
+
+    def rang(h, rayon):
+        return [t + Y * h + u * rayon for u in axes]
+
+    # Un seul profil fermé. Un filet éclairé sur l'arête et un lit sombre
+    # au fond des joints se lisent depuis les deux bouts de la rue.
+    bas = rang(-0.679, 2.104)
+    o.face(bas, "946246", GRÈS)
+    for h, rayon, ton in [
+        (0.386, 2.111, "ad7c55"),
+        (0.441, 2.064, "dbac77"),
+        (0.441, 1.940, "b78d64"),
+        (0.623, 1.918, "9e6d50"),
+        (0.687, 1.872, "d2a67a"),
+        (0.687, 1.728, "b68460"),
+        (1.214, 1.543, "b5865c"),
+        (1.214, 1.722, "835737"),
+        (1.333, 1.748, "c89262"),
+        (1.381, 1.703, "e3be87"),
+        (1.381, 1.551, "c49968"),
+    ]:
+        haut = rang(h, rayon)
+        bande(o, bas, haut, ton)
+        bas = haut
+
+    # Les nervures sont taillées dans chaque tambour. Certaines ont sauté
+    # au bord de la cassure, d'autres s'interrompent à mi-hauteur.
+    for k, (h, r, fin, s, ton) in enumerate(
+        [
+            (1.381, 1.551, 2.956, 1.502, "c7a981"),
+            (2.956, 1.502, 4.287, 1.461, "bfa07a"),
+            (4.287, 1.461, 5.711, 1.416, "c6ab86"),
+        ]
+    ):
+        for y, rayon, teinte in [
+            (h + 0.063, r, "dbbc90"),
+            (fin - 0.076, s, ton),
+            (fin - 0.024, s - 0.047, "d8b68d"),
+            (fin, s - 0.047, "916952"),
+        ]:
+            haut = rang(y, rayon)
+            bande(o, bas, haut, teinte)
+            bas = haut
+        for i, u in enumerate(axes):
+            if i in (0, 7, 9, 12) or (k == 2 and i in (3, 5)):
+                continue
+            v = u.cross(Y) * 0.098
+            a = t + u * (r - 0.031) + Y * (h + 0.121)
+            b = t + u * (s - 0.033) + Y * (fin - (0.531 if (i, k) in ((2, 1), (6, 2)) else 0.144))
+            p = a + u * 0.117 + Y * 0.057
+            q = b + u * 0.096 - Y * 0.081
+            o.face([a - v, b - v, q, p], "d5b68f", GRÈS)
+            o.face([p, q, b + v, a + v], "b79670", GRÈS)
+            o.face([a - v, p, a + v], "8a6245", GRÈS)
+            o.face([b - v, b + v, q], "e4c59c", GRÈS)
+
+    # L'éclat manque côté rue. La lèvre haute et le cœur visible depuis
+    # les ponts suivent deux lignes de fracture légèrement décalées.
+    cotes = (6.92, 6.62, 6.508, 6.118, 6.26, 6.47, 6.43, 6.88, 6.91, 7.18, 7.502, 7.383, 7.11, 7.18)
+    entailles = (0.03, 0.19, 0.08, 0.31, 0.16, 0.06, 0.13, 0.06, 0.08, 0.13, 0.07, 0.14, 0.07, 0.09)
+    bord = [t + u * 1.417 + Y * (h - d) for u, h, d in zip(axes, cotes, entailles)]
+    crete = [t + u * (1.417 - d) + Y * h for u, h, d in zip(axes, cotes, entailles)]
+    bande(o, bas, bord, "b99b77")
+    bande(o, bord, crete, "e3c18d", ROC)
+    # L'appui simplifie le parement, mais reproduit la cassure en vol.
+    pied = rang(-0.46, 1.952)
+    g.appuis.face(pied, "ffffff")
+    bague = rang(1.381, 1.68)
+    bande(g.appuis, pied, bague, "ffffff", PLEIN)
+    bande(g.appuis, bague, bord, "ffffff", PLEIN)
+    bande(g.appuis, bord, crete, "ffffff", PLEIN)
+    coeur = t + Y * 6.674 + X * 0.23 + Z * 0.188
+    for i in range(n):
+        face = [crete[i], coeur, crete[(i + 1) % n]]
+        o.face(face, "cda676" if i in (1, 2, 5, 6, 9, 12) else "b18b67", ROC)
+        g.appuis.face(face, "ffffff")
+    assert min(p[0] for p in o.sommets[debut:]) > 3.90, "Socle sur le caniveau nord"
+
+    # Trois amas, avec deux blocs aux arêtes blondes et des éclats plus bas.
+    # Les débris affleurent au sol à l'est du caniveau, hors de la chaussée.
+    debut = len(o.sommets)
+    for j, (dx, dz, a, r, h) in enumerate(
+        [
+            (-1.18, -2.54, 0.38, 0.54, 0.30),
+            (-0.66, -3.08, 0.75, 0.24, 0.14),
+            (0.03, -2.57, 0.19, 0.38, 0.23),
+            (0.55, -2.85, 1.74, 0.14, 0.11),
+            (2.48, -0.75, 1.37, 0.56, 0.35),
+            (3.09, -1.32, 0.63, 0.29, 0.18),
+            (3.28, 0.08, 1.72, 0.18, 0.10),
+            (0.44, 2.57, 0.83, 0.39, 0.25),
+            (0.97, 3.16, 1.81, 0.16, 0.10),
+            (-1.01, 2.82, 2.67, 0.49, 0.29),
+            (-1.16, 3.35, 1.33, 0.24, 0.13),
+        ]
+    ):
+        m = g.sol(x + dx, z + dz)
+        u, _, v = rotation(a)
+        coin = [u * i + v * k for i, k in [(-0.78, -0.55), (0.43, -0.65), (1, 0.16), (0.65, 0.61), (-0.94, 0.42)]]
+        pied = [m + d * r - Y * 0.058 for d in coin]
+        bord = [m + d * (0.87 * r) + Y * h * (0.75 + 0.17 * d.dot(u)) for d in coin]
+        haut = [m + d * (0.71 * r) + Y * h * (0.91 + 0.17 * d.dot(u)) for d in coin]
+        for i in range(5):
+            o.face([pied[i - 1], bord[i - 1], bord[i], pied[i]], "a87956", ROC)
+            o.face([bord[i - 1], haut[i - 1], haut[i], bord[i]], "dfb887" if j in (0, 4) else "be9063", GRÈS)
+        o.face(haut[::-1], "ceaa7d" if j % 3 else "b98e64", ROC)
+    assert min(p[0] for p in o.sommets[debut:]) > 4.10, "Débris sur le caniveau nord"
+
+
 def mobilier(g):
     r = Random(2359)
     charrette(g.modele("Charrette"))
@@ -279,32 +401,7 @@ def mobilier(g):
             v = (t + u) * 0.5
             w = v - Y * r.uniform(0.321, 0.523) + Z * r.uniform(0.055, 0.182)
             o.face([v - X * 0.173, w, v + X * 0.173], ["235c68", "e2a04b", "b34131", "fff0bf"][k % 4], ÉTOFFE)
-    # La large colonne usée est un repère de la place au nord (L032).
-    t = g.sol(-8.66, -129)
-    for h, k, r0, r1 in [
-        (-0.679, 0.441, 2.104, 2.111),
-        (0.438, 0.687, 1.94, 1.918),
-        (0.664, 1.265, 1.728, 1.513),
-        (1.214, 1.381, 1.722, 1.748),
-        (1.376, 5.711, 1.551, 1.416),
-    ]:
-        o.fut(t + Y * h, t + Y * k, r0, r1, "b5865c" if k < 1.38 else "beaa88", GRÈS, 14, nuance=0.111)
-    for j in range(14):
-        a, b = radial(j * tau / 14), radial((j + 1) * tau / 14)
-        p = t + Y * 5.704
-        k = 1.106 + 0.692 * cos(j * tau / 14)
-        l = 1.106 + 0.692 * cos((j + 1) * tau / 14)
-        d = p + a * 1.417 + Y * k
-        e = p + b * 1.417 + Y * l
-        o.face([p + a * 1.417, d, e, p + b * 1.417], "b79671", GRÈS)
-        o.face([d, p + Y * 1.106, e], "b99c6b", ROC)
-        if j % 4:
-            o.fut(t + a * 1.526 + Y * 1.531, d - Y * 0.066, 0.104, 0.088, "d7b688", GRÈS, 6)
-    g.appuis.fut(t - Y * 0.46, t + Y * 6.568, 1.952, 1.456, "ffffff", n=14)
-    for j in range(11):
-        u = radial(j * 2.39)
-        m = t + u * r.uniform(1.953, 3.54)
-        o.boule(m, (0.572, 0.427, 0.528), "b48359", ROC, 7, 4, 0.216)
+    colonne_nord(g, o)
     # Habiller les arêtes des sept passerelles de pierres d'appareil et de bornes.
     for x, z in g.plan["ponts"]:
         u, _, n = rotation(atan2(z, x))

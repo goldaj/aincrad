@@ -600,6 +600,7 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 - **Utilisateur, 10 h 17 UTC** — Confirme l’ensemble et demande de poursuivre.
 - **Assistant, 10 h 17 UTC** — Conserve les comparatifs et les points de reprise au fil du travail.
 - **Assistant, 29 décembre** — [Seuil et falaises](../plateau/essais.md#seuil-du-002--phase-1) sauvegardés dans `0b2a8da`, puis rapprochement des vérifications japonaises du livret dans `54beb1d`. [Prairie](../plateau/essais.md#prairie-du-002--phase-2) reprise sans déplacer les arbres de la vallée. Le fond de plan reprend désormais les coupes du front réel. Le relevé du nord d’Urbus montre deux colonnes de substitution au lieu du repère unique à conserver pour la phase 3.
+- **Assistant, 29 décembre** — Sauvegarde les plantations et le fond de plan dans `7c74ef1`. Reprend les [quartiers d’Urbus](../plateau/passages.md#dans-les-rues-durbus) et teste séparément les sondes de toits et l’atterrissage réel. Le jeu conserve une seule colonne au nord, en lisant les coordonnées du repère de la carte.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 

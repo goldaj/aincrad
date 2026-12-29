@@ -2,6 +2,15 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Urbus · Phase 3
+
+[Les nouvelles vues du marché, du parvis et de la crête](passages.md#dans-les-rues-durbus) sont prises sur le projet Windows dans le même environnement que les deux phases précédentes. `--urbus --album` donne 57 images et 62 contrôles réussis. Le cadrage à dix mètres du seuil sud est distinct de la vue du bas des marches. L’ancien modèle à l’ouest de la route nord disparaît. Contrôle du nom du lieu depuis la voie, du sommet de la colonne et de 96 appuis sur le dégagement.
+
+- `--urbus --toits` réussit ses 13 contrôles. Sur les 123 bâtiments d’habitation et de commerce, les 246 sondes de toiture s’écartent au plus de 0,21 mm de leur hauteur calculée. Sur 182 points, la normale autorise une tentative de pose. Une lucarne a fait échouer la première tentative de dépose réelle par G. Le contrôle conserve maintenant ce refus et vérifie aussi la pose au-delà de la lucarne, sur le même versant. La réserve ne garantit pas la marche sur chaque arête.
+- `--urbus` réussit les 18 contrôles. Sur 2 792,02 m entre le balcon, l’arche et le retour, le plus grand pas vertical est de 7,01 cm. Aucun choc, perte d’appui ou rattrapage.
+- `--ascension --raccords` réussit les 45 contrôles. Inclut les haltes, les accès et le relais entre le plateau 001 et la vallée. Le contrôle de portée maximale vérifie l’activation des lots, sans mesure de cadence à cette portée.
+- `--abords` réussit les 127 contrôles, dont les sept ponts et la boucle de crête. 247 maillages de la tour et de la vallée et 91 fichiers par empreinte. Les captures n’évaluent ni le son ni la tenue de la cadence pendant un trajet complet.
+
 ## Prairie du 002 · Phase 2
 
 Sur le même chantier Windows, les [deux vues de la clairière](passages.md#la-falaise-et-la-prairie-du-plateau-002) montrent la transition entre les fruitiers et le découvert. `--abords --album --prairie` et le même essai avec `--leger` ont donné chacun 19 vues et 24 contrôles réussis. Vérification visuelle de la fourche des troncs, du dessous des feuillages, du bas-côté et des masses depuis le ciel. Les couronnes de la première tentative formaient des pointes. Les petits bouquets ont maintenant deux rangs de feuilles plus courtes.

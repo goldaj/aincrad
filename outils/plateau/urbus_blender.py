@@ -48,6 +48,8 @@ import urbus_abords as abords
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
+import urbus_couronne as ville
+import urbus_metiers as metiers
 import urbus_taureau as taureau
 import urbus_lacets as lacets
 
@@ -338,16 +340,16 @@ class Urbus:
         parvis.arche(o, p)
         for s in (-1, 1):
             t = p + 3.015 * X * s
-            self.corps(t + Y * 1.71, (1.04, 3.42, 1.66))
+            self.corps(t + Y * 1.71, (1.03, 3.42, 1.66))
             for j in range(6):
                 o.bloc(
                     t + Y * (j + 0.5) * 3.4 / 6,
-                    (1.036, 0.55, 1.65),
+                    (1.03, 0.55, 1.65),
                     self.r.choice(["dfcbae", "e4d6be", "baae94"]),
                     GRÈS,
                 )
             for h in (0.22, 2.98, 3.28):
-                o.bloc(t + Y * h, (1.27, 0.232, 1.87), "b09065", GRÈS)
+                o.bloc(t + X * (s * .12) + Y * h, (1.27, 0.232, 1.87), "b09065", GRÈS)
             for side in (-1, 1):
                 q = t + Z * 0.85 * side
                 o.fut(q + Y * 0.42, q + Y * 2.828, 0.104, 0.104, "6ccdfb", LAMPE, 9)
@@ -387,22 +389,6 @@ class Urbus:
             self.appuis.poutre(a - Y * 0.15, b - Y * 0.15, 0.78, "ffffff", PLEIN, 0.76)
             for q in (a, b):
                 self.poser("Fanal", q - Y * 0.43, 0, 1.33)
-        t = v(6, 3, -126)
-        for j in range(9):
-            o.fut(
-                t + Y * j * 0.674,
-                t + Y * (j + 0.96) * 0.674,
-                1.5 - 0.065 * j,
-                1.49 - 0.065 * j,
-                "c6ac8b",
-                BLOC,
-                n=12,
-                nuance=0.17,
-            )
-        self.appuis.fut(t - Y, t + Y * 6, 1.5, 1.06, "ffffff")
-        for i in range(7):
-            a = i * 1.37
-            o.boule(t + Y * 6 + radial(a) * 0.59, (0.58, 0.74 * sin(a) + 0.98, 0.54), "b39778", ROC, 6, 4, 0.26)
 
     def eclairage(self):
         o = self.modele("Fanal")
@@ -541,6 +527,7 @@ class Urbus:
                     o.courbe(
                         [q, q + Y * 0.096 + Z * 0.047, q + Y * 0.183 + Z * 0.015], 0.019, "f5e1ba", ÉMAIL, n=4
                     )
+        ville.couverture(o, i, h, toit, tuile)
         rues.ferrures(o, i)
         # Les feuilles des jardinières restent solidaires de la façade. La
         # variante par défaut du matériau les dépose au sol du premier plateau.
@@ -697,7 +684,7 @@ class Urbus:
                         angle = p + n * s * d * 0.505 + u * k * w * 0.504
                         prise = self.carte.mesure(angle.x, angle.z) - p.y + 3.095 * sy
                         assert prise > 0.051, (nom, angle, prise)
-                self.corps(p + Y * (3.0 - 1.2 * sy), (w + 0.18, 9.8 * sy, d + 0.16), a)
+                # Les murs et les pans des toits sont posés ensemble par ville.combles.
 
     def prairie(self):
         import csv
@@ -946,6 +933,8 @@ class Urbus:
         relief.touffes(self)
         relief.versants(self)
         herbage.installer(self)
+        ville.installer(self)
+        metiers.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         lots = {
