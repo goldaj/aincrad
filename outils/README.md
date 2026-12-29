@@ -36,13 +36,37 @@ Le [contrôle des références](audit/references.py) travaille en lecture seule 
 
 ```powershell
 python -B outils/audit/references.py $fonds --etage 001 --depuis 9d893c7
-python -B outils/plateau/cadrage.py approche_cascade --point -848 61.9 1685.78 --point -848 1.63 1694.61
-python -B outils/plateau/cadrage.py approche_cascade --plan .67 .414 61.9
+python -B outils/plateau/cadrage.py corniche_55 --fov 55 --point -848 61.9 1685.78 --point -842.685 1.63 1689.07
+python -B outils/plateau/cadrage.py corniche_55 --fov 55 --plan .6703 .4007 61.9
 ```
 
 - **Fonds.** Contrôler l’intégrité de tous les secteurs et vérifier les liens directs du secteur demandé dans ses fiches d’étage et de source. Les changements depuis une révision concernent tout le fonds pour retrouver aussi les déplacements de fichier. Un écart produit une erreur. Relire les vues et vérifier les légendes sur place. L’existence d’un lien ne certifie pas l’association à l’étage. Le contrôle n’écrit ni image ni galerie.
 - **Caméra.** Le [calcul](plateau/cadrage.py) lit une ligne des [positions absolues](plateau/cotes.json) ou d’une série donnée par `--serie`. Les six valeurs en mètres décrivent l’œil puis sa cible. Conserver le Y absolu pour le banc Godot avec `--altitudes=absolues`. Caler le champ vertical avec `--fov` et le rapport largeur sur hauteur avec `--format`. Valeurs initiales de 68° et 16/9. Une cible verticale ou un plan parallèle au rayon est indéterminé.
 - **Lecture.** Avec `--point`, le coin haut gauche vaut (0, 0), le bas droit (1, 1). Des valeurs hors cadre restent utiles. La projection ne tient pas compte des obstacles. Avec `--plan`, les deux premières coordonnées repèrent une position dans l’image, la dernière fixe l’altitude choisie. Plusieurs plans peuvent expliquer la même silhouette. Comparer les cotes au sol et depuis le contrechamp. Renseigner la fiche du lieu et le [contrôle de reconnaissance](../docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
+
+### Confronter les deux images sur le poste de travail
+
+Le [lecteur local](plateau/rapprocher.py) rapproche chaque fichier du fonds de la capture originale en jeu, à proportion constante. Les deux cadres partagent un zoom et le point visé par la souris. Les flèches horizontales changent de paire. Les fichiers restent à leur emplacement. La page obtenue contient des chemins locaux vers les originaux et reste privée, comme le fichier de séance et les captures de contrôle.
+
+Créer hors des dépôts un fichier UTF-8 `seance.json` et un dossier `Vues` qui contient les captures. Un paquet de comparaison minimal s’écrit ainsi.
+
+```json
+[
+  {
+    "source": "AJ01-0359000",
+    "capture": "Vues/Corniche-55.png",
+    "titre": "La corniche des aiguilles",
+    "vue": "Équilibré · 55° · couchant · à pied",
+    "note": "La rive et le bois sont plus proches de l’eau. La mesure part du sentier de la corniche."
+  }
+]
+```
+
+```powershell
+python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Comparaison.html"
+```
+
+Le lecteur vérifie l’empreinte du fichier source dans le catalogue et refuse une capture prise dans le répertoire des références. Les chemins relatifs des captures partent de la séance. Consigner le champ vertical, la lumière, le profil et le mode de déplacement. Vérifier également l’approche et le contrechamp. Une comparaison directe reste nécessaire après les contrôles géométriques.
 
 ## Retoucher un secteur
 
