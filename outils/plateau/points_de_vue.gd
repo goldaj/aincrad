@@ -52,22 +52,49 @@ func marches_stele() -> void:
 		var ecart:=attendu.distance_to(joueur.position)
 		noter(joueur.is_on_floor() and ecart<.157,"lecture" if sens<0. else "redescente",ecart)
 
+func seuil_galerie() -> void:
+	# La marche de 15 cm est juste devant la première pile à l'est.
+	# La ligne d'essai traverse son travertin à 3,55 m de l'axe du fût.
+	var axe:=Vector3(sin(PI*.05),0.,-cos(PI*.05))
+	var pivot:=Vector3(2834.,0.,3062.)+3.55*Vector3(cos(PI*.05),0.,sin(PI*.05))
+	var pied:=pivot+axe*200.61
+	pied.y=village.altitude(pied)
+	joueur.placer(pied,-PI*.05,0.)
+	for i in 12:
+		await physics_frame
+		joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+	for sens:float in [1.,-1.]:
+		var attendu:=pivot+axe*(205.18 if sens>0. else 200.61)
+		attendu.y=village.altitude(attendu)
+		if sens>0.: attendu.y+=.16
+		for i in 130:
+			await physics_frame
+			joueur.avancer(axe*sens,3.8,dt)
+			if (attendu-joueur.position).dot(axe)*sens<=.045: break
+		for i in 19:
+			await physics_frame
+			joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+		var ecart:=attendu.distance_to(joueur.position)
+		noter(joueur.is_on_floor() and ecart<.12,"ressaut" if sens>0. else "sortie du portique",ecart)
+
 func examiner() -> void:
 	var serie:String=get_script().resource_path.get_base_dir().path_join("cotes.json")
 	var noms:=PackedStringArray()
 	var jardins:=false
 	var stele:=false
+	var galerie:=false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--serie="): serie=a.trim_prefix("--serie=")
 		elif a.begins_with("--vues="): noms=a.trim_prefix("--vues=").split(",",false)
 		elif a=="--jardins": jardins=true
 		elif a=="--stele": stele=true
+		elif a=="--galerie": galerie=true
 		else:
 			push_error("Option inconnue "+a)
 			quit(2)
 			return
 	var poses:Variant=JSON.parse_string(FileAccess.get_file_as_string(serie))
-	if not poses is Dictionary or (noms.is_empty() and not jardins and not stele):
+	if not poses is Dictionary or (noms.is_empty() and not jardins and not stele and not galerie):
 		push_error("Indiquer --vues=a,b ou --jardins et une série de poses absolues lisible.")
 		quit(2)
 		return
@@ -94,6 +121,7 @@ func examiner() -> void:
 		var ecart:=cible.distance_to(joueur.position)
 		noter(joueur.is_on_floor() and ecart<.15 and joueur.accessible(joueur.position,false),id,ecart)
 	if stele: await marches_stele()
+	if galerie: await seuil_galerie()
 	if jardins:
 		for d in village.plateau.tables.plates:
 			if not d.has("pres"): continue

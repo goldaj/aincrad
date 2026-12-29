@@ -2,7 +2,7 @@
 
 from math import cos, sin, tan, pi, tau
 
-from maillage import GRÈS, LAITON, BLOC, ÉMAIL, FEU, FER
+from maillage import GRÈS, LAITON, BLOC, ÉMAIL, FER
 from bati_formes import ASSISE, IVOIRE, BRONZE, OR, FER_NOIR
 from bati_galerie import plafond, soleil
 from profils import tour, cercle, cintre, voussure, proportionner
@@ -41,7 +41,7 @@ def dalle(m, bas, haut, a, b, teinte, mat, limite):
 def pilier(m, x, z, f=1.0, lampe=False):
     """Pied renflé et fût de bronze creux en haut, étiré sous les abaques."""
     centre = x, 0, z
-    n = m.echelle(20, 12, 8)
+    n = m.echelle(36, 24, 12) if m.code.startswith("Terrasse") else m.echelle(20, 12, 8)
 
     def profil(couples, teinte, mat):
         tour(m, centre, [(y, f * r) for y, r in couples], teinte, mat, n, nuance=0.025)
@@ -51,17 +51,16 @@ def pilier(m, x, z, f=1.0, lampe=False):
         return
     profil(
         [
-            (-1.33, 1.214),
-            (0.38, 1.214),
-            (0.51, 1.125),
-            (0.61, 1.123),
-            (0.79, 1.209),
-            (0.92, 1.23),
-            (1.14, 1.18),
-            (1.39, 1.01),
-            (1.66, 1.01),
-            (1.75, 1.205),
-            (2.04, 1.21),
+            (-1.33, 1.215),
+            (1.184, 1.215),
+            (1.248, 1.197),
+            (1.32, 1.113),
+            (1.362, 1.086),
+            (1.474, 1.123),
+            (1.56, 1.214),
+            (1.734, 1.253),
+            (1.896, 1.234),
+            (2.07, 1.21),
         ],
         BRONZE,
         LAITON,
@@ -85,7 +84,7 @@ def pilier(m, x, z, f=1.0, lampe=False):
     m.bloc((x, 11.876, z), (f * 3.012, 0.476, f * 3.017), ASSISE, GRÈS)
     m.bloc((x, 11.556, z), (f * 2.849, 0.169, f * 2.87), OR, LAITON)
     for y, r, t in (
-        (0.557, 1.176, 0.062),
+        (1.216, 1.212, 0.032),
         (1.387, 1.062, 0.083),
         (1.711, 1.18, 0.067),
         (2.049, 1.223, 0.071),
@@ -119,16 +118,123 @@ def pilier(m, x, z, f=1.0, lampe=False):
             m.lanterne(0, 3.567, 1.236, 1.20)
 
 
+def pied_du_parvis(m, z):
+    """Socle cylindrique haut, deux tores et bulbe juste au-dessus du regard."""
+    n = m.echelle(40, 26, 14)
+    centre = (0, 0, z)
+    tons = ("8c714a", "bda36c", "cfad74")
+    q = 1.023 if z < 5 else 1.0
+
+    def profil(couples, c):
+        tour(m, centre, [(y, r * q) for y, r in couples], c, LAITON, n, nuance=0.009)
+
+    profil(
+        [
+            (-1.35, 2.171),
+            (2.262, 2.171),
+            (2.398, 2.132),
+            (2.493, 2.021),
+            (2.611, 1.889),
+            (2.74, 1.83),
+            (2.863, 1.925),
+            (2.972, 2.071),
+            (3.173, 2.26),
+            (3.39, 2.372),
+            (3.645, 2.498),
+            (3.861, 2.479),
+            (4.034, 2.369),
+            (4.179, 2.236),
+            (4.39, 2.178),
+            (4.786, 2.177),
+            (5.022, 2.264),
+            (5.317, 2.342),
+            (5.564, 2.442),
+            (5.77, 2.508),
+        ],
+        tons[0],
+    )
+    profil(
+        [
+            (5.768, 2.508),
+            (6.073, 2.497),
+            (6.417, 2.206),
+            (7.63, 1.512),
+            (9.312, 1.044),
+            (9.803, 0.952),
+            (10.237, 1.023),
+            (10.496, 1.212),
+            (10.782, 1.573),
+            (11.057, 1.932),
+            (11.143, 2.283),
+            (11.31, 2.285),
+            (11.514, 2.591),
+            (11.911, 2.632),
+        ],
+        tons[1],
+    )
+    for y, r, e, c in (
+        (4.128, 2.238, 0.155, tons[1]),
+        (4.504, 2.174, 0.143, tons[1]),
+        (4.87, 2.204, 0.123, tons[1]),
+        (5.89, 2.512, 0.11, tons[0]),
+        (10.384, 1.183, 0.136, tons[0]),
+        (11.25, 2.287, 0.149, tons[2]),
+    ):
+        if m.lisible:
+            cercle(m, (0, y, z), q * r, e, c, LAITON, n, frontal=False, pans=m.echelle(8, 6, 4))
+    m.bloc((0, 11.86, z), (5.372, 0.524, 5.308), ASSISE, GRÈS)
+    m.bloc((0, 11.537, z), (5.278, 0.147, 5.247), OCHRE, LAITON)
+
+
+def joue(m, cote):
+    """La paire de piles est reliée par un retour de maçonnerie à appareil décalé."""
+    with m.repere(x=-cote * 0.398):
+        pied_du_parvis(m, 2.908)
+    # Le pied et le mur disparaissent sous les bagues du fût.
+    x = -cote * 1.122
+    m.bloc((x, 5.271, 6.712), (1.528, 13.668, 11.221), "ccc8b7", BLOC)
+    for y, h, ep, c in (
+        (0.381, 0.866, 1.692, ASSISE),
+        (1.043, 0.283, 1.732, "e6d3bc"),
+        (8.933, 0.314, 1.667, "dbc7af"),
+        (10.67, 0.886, 1.991, IVOIRE),
+    ):
+        m.bloc((x, y, 6.712), (ep, h, 11.334), c, GRÈS)
+
+
+def claustra(m, cote, k):
+    """Fentes sombres en retrait sous un chaperon clair et une grille à pointes."""
+    z = k * 13.187
+    w = demi(z)
+    # Panneaux de fond, sans brèche de ciel à hauteur de la corniche.
+    for s in (-1, 1):
+        if s == cote:
+            continue
+        m.bloc((s * w / 2, 24.052, z - k * 0.602), (w + 0.047, 1.379, 0.319), "302420", FER)
+        for i in range(7):
+            x = s * (i + 0.54) * w / 7
+            m.bloc((x, 24.024, z), (0.271, 1.243, 0.976), "eacbb3", GRÈS)
+            if m.lisible:
+                m.bloc((x, 24.476, z), (0.407, 0.213, 1.078), IVOIRE, GRÈS)
+                if i % 2 == 1 or m.pres:
+                    m.fut((x, 25.094, z), (x, 26.341, z), 0.052, 0.042, BRONZE, LAITON, 5)
+                    m.fut((x, 26.215, z), (x, 26.718, z), 0.113, 0.011, OR, LAITON, 6)
+        if m.lisible:
+            m.bloc((s * w / 2, 26.036, z), (w, 0.066, 0.059), BRONZE, LAITON)
+        if m.pres:
+            m.bloc((s * w / 2, 25.766, z), (w, 0.052, 0.061), OR, LAITON)
+
+
 def profil_clef(m):
     """Demi-baie outrepassée. Le col bas ne suit pas le rayon du grand arc."""
     n = m.echelle(15, 9, 6)
     return (
-        [(2.141, 12.58), (2.141, 14.115)]
+        [(1.881, 12.069), (1.881, 13.66)]
         + [
-            (4.248 * cos(a), 17.212 + 3.546 * sin(a))
-            for a in (-0.999 + (pi / 2 + 0.999) * i / n for i in range(n))
+            (4.158 * cos(a), 17.135 + 3.236 * sin(a))
+            for a in (-1.071 + (pi / 2 + 1.071) * i / n for i in range(n))
         ]
-        + [(0, 20.758)]
+        + [(0, 20.371)]
     )
 
 
@@ -149,7 +255,19 @@ def demi_clef(m, s, k, fin):
                 if m.pres:
                     soleil(m, 0, 17.52, 1.57, 1.212)
         return
+    # Le col reste ouvert jusqu'au soffite. Le retour des deux consoles
+    # porte le bandeau en retrait et dessine le seuil de la baie.
     arc = profil_clef(m)
+
+    def terminal(z):
+        return s * (demi(z) - arc[0][0])
+
+    sol = arc[0][1]
+    points = [(0, sol, dos), (terminal(dos), sol, dos), (terminal(face), sol, face), (0, sol, face)]
+    m.face(points if s * k > 0 else points[::-1], CRYPTES, GRÈS)
+    if m.lisible:
+        largeur = abs(terminal(face))
+        m.bloc((s * largeur * 0.5, 12.129, 12.293 * k), (largeur, 0.244, 2.553), CHAIR, GRÈS)
     for i, ((r, y), (u, t)) in enumerate(zip(arc, arc[1:])):
 
         def p(a, h, z):
@@ -162,7 +280,7 @@ def demi_clef(m, s, k, fin):
             m.face(q, ROSE, GRÈS, [(x / 3.4, -h / 2.05) for x, h, _ in q])
         q = [p(r, y, face), p(r, y, dos), p(u, t, dos), p(u, t, face)]
         m.face(q if k * s > 0 else q[::-1], CRYPTES if i % 2 else "ac8b74", GRÈS)
-    for y, t in ((12.078, 12.58), (20.758, 21.51)):
+    for y, t in ((20.371, 21.51),):
         q = [(0, y, face), (s * W, y, face), (s * W, t, face), (0, t, face)]
         m.face(q if k * s > 0 else q[::-1], ROSE, GRÈS)
         q = [(0, y, dos), (s * demi(dos), y, dos), (s * demi(dos), t, dos), (0, t, dos)]
@@ -175,7 +293,7 @@ def demi_clef(m, s, k, fin):
             for i, ((r, y), (u, t)) in enumerate(zip(arc[1:], arc[2:])):
 
                 def bord(r, y, d):
-                    return s * (W - r * (1 + d)), 17.212 + (y - 17.212) * (1 + d), face + 0.031 * k
+                    return s * (W - r * (1 + d)), 17.135 + (y - 17.135) * (1 + d), face + 0.031 * k
 
                 q = [bord(r, y, 0.023), bord(r, y, 0.131), bord(u, t, 0.131), bord(u, t, 0.023)]
                 m.face(q if k * s < 0 else q[::-1], IVOIRE if i % 3 else "edccb1", GRÈS)
@@ -183,10 +301,10 @@ def demi_clef(m, s, k, fin):
 
 def epingle(m, x, z, haut):
     """Les fleurons ponctuent la crête et signalent les retours du portique."""
-    y = 24.572
+    y = 25.117
     n = m.echelle(12, 8, 5)
-    m.bloc((x, 23.01, z), (1.296, 4.333, 1.52), CHAIR, GRÈS)
-    m.bloc((x, 25.228, z), (1.477, 0.293, 1.785), IVOIRE, GRÈS)
+    m.bloc((x, 23.37, z), (1.361, 5.041, 1.591), CHAIR, GRÈS)
+    m.bloc((x, 25.778, z), (1.477, 0.293, 1.785), IVOIRE, GRÈS)
     tour(
         m,
         (x, y, z),
@@ -196,12 +314,12 @@ def epingle(m, x, z, haut):
         n,
     )
     if m.lisible:
-        m.couronne(x, 25.043, z, 0.888, 0.14, OR, LAITON, n)
-        m.fut((x, 26.13, z), (x, 26.388, z), 0.303, 0.2, PATINE, ÉMAIL, n)
+        m.couronne(x, 25.596, z, 0.888, 0.14, OR, LAITON, n)
+        m.fut((x, 26.682, z), (x, 26.939, z), 0.303, 0.2, PATINE, ÉMAIL, n)
         if m.pres:
             for a in (0, pi / 2, pi, 3 * pi / 2):
                 m.fut(
-                    (x, 25.612, z), (x + 0.732 * cos(a), 26.197, z + 0.732 * sin(a)), 0.154, 0.071, OR, LAITON, 6
+                    (x, 26.164, z), (x + 0.732 * cos(a), 26.749, z + 0.732 * sin(a)), 0.154, 0.071, OR, LAITON, 6
                 )
 
 
@@ -211,12 +329,29 @@ def arcades(m):
     parvis = m.code.startswith("Parvis")
     cote = (-1 if limite == 1 else 1) if parvis else 0
     plafond(m, demi, cote)
-    dalle(m, 12.035, 12.589, -13.688, 13.688, ASSISE, GRÈS, limite)
-    dalle(m, 12.51, 12.699, -13.791, 13.791, OCHRE, LAITON, limite)
+    if parvis:
+        joue(m, cote)
+    elif m.code.startswith("Terrasse"):
+        pilier(m, 0, 2.908, 1.184)
+        # Ressaut de pierre du portique. Le nez s'inscrit dans le cercle
+        # de la place et le revers se raccorde au mur de retrait.
+        dalle(m, -0.69, 0.1196, -11.974, 14.197, "998e80", BLOC, limite)
+        dalle(m, 0.065, 0.1324, -11.928, 14.24, "b4a893", GRÈS, limite)
+        # La file du fond est plus sombre que la file battue de soleil.
+        m.couronne(0, 6.392, 2.908, 0.99, 5.668, "695236", LAITON, m.echelle(20, 14, 9))
+    dalle(m, 12.035, 12.589, -10.86, 10.86, ASSISE, GRÈS, limite)
+    dalle(m, 12.51, 12.699, -10.819, 10.819, OCHRE, LAITON, limite)
     dalle(m, 21.332, 21.843, -13.622, 13.622, CHAIR, GRÈS, limite)
     dalle(m, 21.79, 22.621, -13.42, 13.42, "dfcdb0", BLOC, limite)
     for k in (-1, 1):
-        pilier(m, 0, 12.1 * k, (1.916 if k < 0 else 1.67) if parvis else 1.153, lampe=not parvis)
+        if parvis:
+            if k > 0:
+                pied_du_parvis(m, 12.1)
+            else:
+                # L'ultime appui se fond dans l'if de la rive.
+                m.couronne(0, 5.107, -12.1, 2.183, 14.01, "4c543f", BLOC, 16)
+        else:
+            pilier(m, 0, 12.1 * k, 1.193, lampe=False)
         for s in (-1, 1):
             fin = limite & (1 if s < 0 else 2)
             if fin:
@@ -224,28 +359,20 @@ def arcades(m):
                     pilier(m, s * 5.246, 12.1 * k, 0.847)
             demi_clef(m, s, k, fin)
         z = 13.368 * k
-        epingle(m, 0, z, 3.30 if voute else 2.67)
+        epingle(m, 0, z, 3.14 if voute else 2.696)
         m.bloc((0, 16.936, z), (1.32, 9.267, 1.045), CHAIR, GRÈS)
         m.bloc((0, 16.94, 13.837 * k), (0.719, 9.025, 0.194), ROSE, GRÈS)
         for y, h, d, c, mat in (
-            (12.253, 0.436, 1.734, CHAIR, GRÈS),
             (21.555, 0.376, 1.789, IVOIRE, GRÈS),
-            (22.445, 1.523, 1.399, "ffebd4", GRÈS),
-            (23.234, 0.217, 1.65, OCHRE, LAITON),
-            (24.409, 0.424, 1.468, CHAIR, GRÈS),
-            (24.672, 0.149, 1.603, IVOIRE, GRÈS),
+            (22.665, 1.786, 1.399, "ffebd4", GRÈS),
+            (23.513, 0.217, 1.65, OCHRE, LAITON),
+            (24.85, 0.463, 1.468, CHAIR, GRÈS),
+            (25.153, 0.171, 1.603, IVOIRE, GRÈS),
         ):
             a = 13.008 * k
             dalle(m, y - h / 2, y + h / 2, a - d / 2, a + d / 2, c, mat, limite)
-        # Garde-corps à jours étroits. Un seul retrait depuis la place.
+        claustra(m, cote, k)
         if m.lisible:
-            for i in range(-5, 6):
-                if not i or i * cote > 0:
-                    continue
-                x = demi(z) * i / 5.5
-                m.bloc((x, 23.785, 13.04 * k), (0.516, 1.015, 0.668), ROSE, GRÈS)
-                if m.pres:
-                    m.bloc((x, 24.086, 13.04 * k), (0.737, 0.224, 0.945), IVOIRE, GRÈS)
             for s in (-1, 1):
                 m.bloc((0.592 * s, 16.957, 13.91 * k), (0.078, 8.084, 0.078), OR, LAITON)
                 for j in range(3):
@@ -254,13 +381,6 @@ def arcades(m):
             with m.repere(0, 0, 13.932 * k, 0 if k > 0 else pi):
                 m.disque(0, 14.134, 0.05, 0.472, BRONZE, LAITON, 10, 0.174)
                 m.disque(0, 14.134, 0.156, 0.346, PATINE if voute else "963930", ÉMAIL, 10, 0.116)
-        else:
-            m.bloc(
-                (-cote * (demi(z) - 0.92) / 2, 23.79, 13.03 * k),
-                (demi(z) + 0.92 if parvis else demi(z) * 2, 0.952, 0.969),
-                "b48a73",
-                GRÈS,
-            )
     # Retour plein au droit des rues, avec une véritable arche au niveau du sol.
     for s in (-1, 1):
         if not limite & (1 if s < 0 else 2):
@@ -299,7 +419,7 @@ def arcades(m):
         if m.lisible:
             for s in (-1, 1):
                 if s != cote:
-                    m.bloc((s * 3.068, 1.734, -11.441), (0.489, 0.423, 0.204), "6a6053", GRÈS)
+                    m.bloc((s * 1.361, 1.734, -11.441), (0.489, 0.423, 0.204), "6a6053", GRÈS)
                     m.bloc((s * 3.068, 1.741, -11.324), (0.247, 0.204, 0.128), FER_NOIR, FER)
     # Les demi-arcs du passage arrière prennent réellement sur les pieds.
     # Leur bord extérieur respecte la même coupe radiale que le parement.
@@ -333,12 +453,15 @@ def arcades(m):
             for k in (-1, 1):
                 if s == cote:
                     continue
-                with m.repere(s * 3.186, 0, -12.137 + k * 0.632, 0 if k > 0 else pi):
+                with m.repere(s * 1.335, 0, -12.137 + k * 0.632, 0 if k > 0 else pi):
                     m.bloc((0, 6.265, 0.046), (0.859, 1.949, 0.177), IVOIRE, GRÈS)
-                    m.bloc((0, 6.271, 0.155), (0.54, 1.447, 0.086), FER_NOIR, FER)
+                    m.bloc((0, 6.271, 0.155), (0.67, 1.547, 0.086), FER_NOIR, FER)
                     if m.pres:
-                        m.bloc((0, 6.265, 0.215), (0.133, 1.19, 0.067), "ffba57", FEU)
+                        m.bloc((0, 6.265, 0.215), (0.063, 1.21, 0.033), "665541", FER)
                     m.bloc((0, 5.277, 0.046), (1.096, 0.211, 0.427), ASSISE, GRÈS)
+    # La profondeur des clefs est de quatre mètres côté place. L'appareil
+    # court aussi sur le côté masqué, quand on longe la corniche en vol.
+    dalle(m, 12.647, 21.394, 8.704, 9.437, "a69e83", BLOC, limite)
     # Fond d'ombre en retrait au niveau de la galerie.
     dalle(m, 12.688, 21.409, -10.423, -9.873, "938c7b", BLOC, limite)
     if m.lisible:

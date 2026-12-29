@@ -4,7 +4,7 @@ from math import cos, sin, tau, pi
 
 from maillage import ARDOISE, BOIS, BLOC, GRÈS, FER, LAITON, FEU, ÉMAIL
 from bati_formes import CALCAIRE, IVOIRE, ASSISE, FER_NOIR, OR, BRONZE, NOYER
-from bati_beffroi import horloge
+from bati_beffroi import horloge, torche
 from bati_soutien import soutien
 from bati_couronne import arcades, ajour
 from bati_memorial import memorial
@@ -435,6 +435,7 @@ def monument(m):
         "Voute": arcades,
         "Palais": palais,
         "Horloge": horloge,
+        "Torche": torche,
         "Eglise": eglise,
         "Basilique": basilique,
         "Oratoire": oratoire,

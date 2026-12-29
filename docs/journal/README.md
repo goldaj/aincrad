@@ -632,6 +632,8 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant.** Réexamen des lieux déjà montrés. Inscription de la [contre-vérification visuelle](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) avant chaque remise. La conformité technique et la reconnaissance artistique ont deux conclusions distinctes.
 
+**Assistant, 29 décembre, vers 12 h 51 UTC.** Envoi de la plongée sur l’horloge et du contrechamp de la stèle côte à côte avec leurs références. [Relecture de la place](../plateau/bati.md#place-et-galerie--nouvelle-lecture-après-le-retour-du-propriétaire) en perspective de promenade et avec un objectif à décentrement dans l’outil de visite. Les profils de bronze, les coupes d’arcades, les coupoles et le buis ont été repris. Contrôles de marche sur les paliers, le ressaut, les abords et les points de vue. Des écarts de perspective et de lumière demeurent. La nouvelle [vue du bassin et de la place dans l’épisode 14 à 14 min 50 s](https://github.com/goldaj/aincrad-visual-references/blob/b38e90c77f993fae5f0ab62bba7cd6f18d47e0d5/etages/001/anime/AJ14-0890000-cite-bassin-et-place-vue-fin.jpg) est ajoutée au chantier de l’axe sud.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

@@ -116,7 +116,7 @@ def aiguille(m, a, longueur, z, k):
     ]
     m.face([p(x, y) for x, y in reversed(corps)], OMBRE, FER)
     if m.lisible:
-        m.poutre(p(0, -0.55, 0.018), p(0, longueur * 0.77, 0.018), 0.05 * k, OR_PALE, LAITON)
+        m.poutre(p(0, -0.55, 0.018), p(0, longueur * 0.77, 0.018), 0.028 * k, BRUN, LAITON)
         cercle(m, p(0, -0.87), 0.324, 0.092, OMBRE, FER, 16, pans=5)
         m.disque(*p(0, longueur * 0.76, 0.019), 0.102 * k, OR_PALE, LAITON, 8, 0.032)
 
@@ -169,8 +169,8 @@ def cadran(m):
                     if m.pres:
                         m.disque(5.83 * sin(a), 5.83 * cos(a), 0.883, 0.115, OR_PALE, LAITON, 10, 0.098)
         # Heure fixe choisie pour la maquette. Pas d'horloge de jeu.
-        aiguille(m, pi, 4.16, 0.71, 1.0)
-        aiguille(m, pi * 5.5 / 6, 3.13, 0.822, 1.29)
+        aiguille(m, pi, 4.16, 0.71, 1.493)
+        aiguille(m, pi * 5.5 / 6, 3.13, 0.822, 1.782)
         m.disque(0, 0, 0.847, 0.483, BRUN, LAITON, 20, 0.255)
         m.disque(0, 0, 1.006, 0.311, OR_PALE, LAITON, 20, 0.173)
         m.disque(0, 0, 1.141, 0.163, BLEU, ÉMAIL, 16, 0.129)
@@ -302,7 +302,7 @@ def horloge(m):
         (40.806, 20.667, 0.254, BRUN, LAITON),
     ]:
         m.taille_douce((0, y, 0), (w, h, w), c, mat, coupe=w * 0.109 if y < 39 else 0.256)
-    m.taille_douce((0, 26.06, 0), (10.08, 25.79, 10.08), TERRE, GRÈS, coupe=1.347)
+    m.taille_douce((0, 27.196, 0), (10.08, 23.524, 10.08), TERRE, GRÈS, coupe=1.347)
     m.taille_douce((0, 46.19, 0), (20.02, 10.611, 20.02), CALCITE, GRÈS, coupe=0.417)
     m.taille_douce((0, 51.58, 0), (20.837, 0.524, 20.837), BRUN, LAITON, coupe=0.431)
     for k in range(4):
@@ -327,27 +327,158 @@ def horloge(m):
             cadran(m)
     carillon(m)
 
-    # La vue plongeante découvre la cloche et la face du cadran au-delà
-    # de la coupole. Conserver le perron et ne pas ovaliser le cadran.
+    # Les quatre cadrans gardent le même rapport diamètre / hauteur à
+    # toutes les distances. Le fût se resserre jusqu'aux consoles de bronze.
     def mesures(y):
+        k, pied = 0.304, 0.497
+        corniche = 62.65 - (46.464 - 38.568) * k
         if y <= 12.023:
             return 1.0, y, 1.0
         if y < 15.392:
-            return 1.0 - 0.293 * (y - 12.023) / 3.369, y, 1.0
+            t = (y - 12.023) / 3.369
+            return 1.0 + (pied - 1.0) * t, 12.023 + t * 5.037, 5.037 / 3.369
         if y <= 38.568:
-            return 0.707, y, 1.0
+            f = (corniche - 17.06) / (38.568 - 15.392)
+            t = (y - 15.392) / (38.568 - 15.392)
+            return pied + (k - pied) * t, 17.06 + (y - 15.392) * f, f
         if y <= 53.24:
-            return 0.707, 38.568 + (y - 38.568) * 0.707, 0.707
-        reprise = 38.568 + (53.24 - 38.568) * 0.707
+            return k, corniche + (y - 38.568) * k, k
+        reprise = corniche + (53.24 - 38.568) * k
         if y < 58.55:
-            f = (61.93 - reprise) / (58.55 - 53.24)
-            return 0.707, reprise + (y - 53.24) * f, f
+            f = (67.334 - reprise) / (58.55 - 53.24)
+            return k, reprise + (y - 53.24) * f, f
         if y < 72.55:
-            return 0.707, 61.93 + (y - 58.55) * 0.702, 0.702
-        return 0.707, 61.93 + 14.0 * 0.702 + (y - 72.55) * 1.253, 1.253
+            return k, 67.334 + (y - 58.55) * k, k
+        return k, 67.334 + 14.0 * k + (y - 72.55) * 0.234, 0.234
 
     for i, (x, y, z) in enumerate(m.sommets):
         k, altitude, hausse = mesures(z)
         m.sommets[i] = (x * k, y * k, altitude)
         if i in m.normales and (k != 1.0 or hausse != 1.0):
             m.normales[i] = [tuple(V((a / k, b / k, c / hausse)).normalized()) for a, b, c in m.normales[i]]
+
+
+def torche(m):
+    """Fût lisse et coupe en feuille de bronze, entre les prairies de fleurs et la galerie."""
+    n = m.echelle(40, 24, 14)
+    tour(
+        m,
+        (0, 0, 0),
+        [
+            (-0.842, 2.211),
+            (0.11, 2.214),
+            (0.267, 2.281),
+            (1.261, 2.279),
+            (1.439, 2.117),
+            (1.567, 1.869),
+            (1.742, 1.886),
+            (1.91, 2.125),
+            (2.318, 2.154),
+            (2.632, 2.009),
+            (2.961, 1.889),
+            (3.811, 1.863),
+            (4.113, 2.021),
+            (4.472, 2.099),
+            (4.681, 2.062),
+            (8.31, 1.826),
+            (13.616, 1.534),
+            (18.963, 1.203),
+            (23.624, 0.888),
+            (24.12, 0.931),
+            (24.74, 1.218),
+            (25.229, 1.472),
+            (25.46, 1.794),
+            (25.7, 1.753),
+        ],
+        "bd9458",
+        LAITON,
+        n,
+        nuance=0.036,
+    )
+    for y, r, t, c in (
+        (1.142, 2.271, 0.054, OR_PALE),
+        (1.586, 1.884, 0.091, BRUN),
+        (2.791, 1.912, 0.213, OR_PALE),
+        (3.247, 1.873, 0.164, BRONZE),
+        (3.716, 1.881, 0.167, OR_PALE),
+        (4.513, 2.094, 0.147, BRONZE),
+        (23.527, 0.912, 0.092, BRUN),
+        (24.471, 1.128, 0.128, OR_PALE),
+        (25.37, 1.724, 0.134, BRUN),
+    ):
+        if m.lisible:
+            cercle(m, (0, y, 0), r, t, c, LAITON, n, frontal=False, pans=m.echelle(8, 6, 4))
+    # Les languettes sur la coupe prolongent les cannelures. Le verre
+    # laiteux est fermé également par-dessous, visible depuis le banc.
+    tour(
+        m,
+        (0, 0, 0),
+        [
+            (25.661, 1.746),
+            (25.917, 2.251),
+            (26.063, 2.882),
+            (26.379, 3.012),
+            (26.816, 2.823),
+            (27.142, 2.377),
+            (27.293, 0.812),
+        ],
+        BRONZE,
+        LAITON,
+        n,
+        boucher=True,
+    )
+    m.boule((0, 28.207, 0), (2.271, 2.816, 2.271), "ffe4b2", FEU, n, m.echelle(14, 10, 7))
+    tour(
+        m,
+        (0, 0, 0),
+        [
+            (30.067, 1.526),
+            (30.334, 1.379),
+            (30.876, 0.674),
+            (31.592, 0.387),
+            (31.773, 0.571),
+            (32.147, 0.389),
+            (33.976, 0.021),
+        ],
+        OR,
+        LAITON,
+        n,
+    )
+    for j in range(10):
+        a = tau * j / 10
+        with m.repere(a=a):
+            m.courbe(
+                [
+                    (0, 26.239, 2.971),
+                    (0, 26.764, 2.893),
+                    (0, 27.57, 2.463),
+                    (0, 28.721, 2.263),
+                    (0, 29.52, 2.118),
+                    (0, 30.29, 1.431),
+                    (0, 30.748, 0.669),
+                ],
+                [0.219, 0.186, 0.157, 0.129, 0.071, 0.077, 0.113],
+                "8b6348",
+                LAITON,
+                m.echelle(7, 5, 4),
+                lisser=True,
+            )
+            if m.lisible:
+                m.fut((0, 26.357, 2.873), (0, 28.116, 3.493), 0.164, 0.012, OR_PALE, LAITON, 6)
+                m.courbe(
+                    [
+                        (0, 4.542, 2.085),
+                        (0, 8.314, 1.832),
+                        (0, 13.61, 1.539),
+                        (0, 18.963, 1.212),
+                        (0, 23.33, 0.912),
+                    ],
+                    [0.057, 0.052, 0.044, 0.036, 0.027],
+                    BRUN,
+                    LAITON,
+                    5,
+                )
+                m.disque(0, 0.881, 2.29, 0.221, PATINE, ÉMAIL, 12, 0.092)
+                if m.pres:
+                    cercle(m, (0, 0.881, 2.326), 0.227, 0.034, OR_PALE, n=14, pans=5)
+                    m.disque(0, 0.881, 2.372, 0.081, OR_PALE, LAITON, 8, 0.029)

@@ -249,6 +249,7 @@ ENSEMBLES = {
         "Ajour",
         "Memorial",
         "Horloge",
+        "Torche",
         "Arcade",
         "Voute",
         "Rosace",
@@ -541,27 +542,37 @@ def citadins():
         .appui(0, -14, 304, 210, 26)
         .appui(0, 45.5, 326, 89, 23)
         .appui(0, 92.435, 29.956, 5.082, 24)
-        .appui(0, 144.131, 9.828, 4.902, 2.231)
+        .appui(0, 156.82, 12.06, 5.194, 3.54)
     )
     for s in (-1, 1):
         for x, z, r in [(106, -76, 45), (124, 62, 47), (88, 93, 22), (145, 90, 17.245)]:
             palais.appui(s * x, z, 2 * r, 0, 26)
-        palais.appui(s * 21.651, 132, 7.891, 8.014, 23)
+        palais.appui(s * 19.162, 134.478, 16.68, 0, 20)
         # La galerie est ouverte jusqu'à la double porte. La balustrade
         # marque la limite des deux files de colonnes.
         palais.appui(s * 25.636, 106, 21.73, 51, 24)
         palais.appui(s * 11.077, 112.24, 7.571, 34.93, 1.352)
-        palais.appui(s * 13.285, 132.914, 9.602, 6.731, 23)
-        palais.appui(s * 9.336, 136.113, 2.123, 0, 13)
-        palais.appui(s * 47.04, 137.76, 12.62, 0, 29)
+        palais.appui(s * 13.135, 134.275, 11.31, 9.47, 19.65)
+        palais.appui(s * 7.933, 139.366, 1.434, 0, 19.55)
+        palais.appui(s * 44.719, 141.54, 12.62, 0, 29)
+        for x,z,w in ((19.284,145.78,4.59),(19.32,152.26,4.136),
+                      (19.488,161.412,3.376),(19.112,166.137,4.966)):
+            palais.appui(s*x,z,w,0,20)
     yield palais
-    yield Pose("Horloge", 0, 3280, rayon=20, haut=82).appui(0, 0, 21.3, 21.3, 42.0)
+    yield Pose("Horloge", 0, 3280, rayon=20, haut=74).appui(0, 0, 21.3, 21.3, 42.0)
+    # La file méridionale longe le bord extérieur des plates-bandes.
+    for s in (-1, 1):
+        for deg in (17.04, 35.681, 54.79):
+            a=s*radians(deg)
+            yield Pose("Torche", 151.61*sin(a), 3280+151.61*cos(a), pi-a,
+                       echelle=(1.376,1.568,1.376), rayon=5.03, haut=53.72).appui(
+                0,0,4.552,0,29)
     # Le socle gravé est en retrait de la seconde ligne de plantations.
     memorial = Pose("Memorial", 22.24, 3163.86, -.591, rayon=7.1, haut=14.75)
     memorial.appui(0, -1.767, 3.461, 3.004, 12.89)
     for s in (-1, 1):
-        memorial.appui(s * 2.504, 2.656, .73, .71, 2.684)
-        memorial.appui(s * 2.504, -2.656, .73, .71, 2.684)
+        memorial.appui(s * 2.504, 2.656, .50, .49, 2.536)
+        memorial.appui(s * 2.504, -2.656, .50, .49, 2.536)
     yield memorial
     # Les grandes voies interrompent les travées du portique en hémicycle.
     axes = [
@@ -613,7 +624,7 @@ def citadins():
             haut=31.5,
         )
         for k in (-1, 1):
-            p.appui(0, 12.1 * k, (4.72 if k < 0 else 4.12) if j in (73, 76) else 2.86, 0, 17)
+            p.appui(0, 12.1 * k, (4.471 if k < 0 else 4.342) if j in (73, 76) else 2.938, 0, 17)
             if j in (73, 76):
                 continue
             for s in (-1, 1):
@@ -621,8 +632,11 @@ def citadins():
                     p.appui(5.246 * s, 12.1 * k, 2.079, 0, 17)
         if nom == "Terrasse":
             p.appui(0, -12.141, 14.394, 1.275, 12)
+            p.appui(0, 2.908, 2.927, 0, 13.42)
         if nom == "Parvis":
             p.appui(-3.13 if j == 73 else 3.13, -12.141, 8.115, 1.275, 12)
+            p.appui((-.398 if j == 73 else .398), 2.908, 4.471, 0, 12)
+            p.appui(-1.122 if j == 73 else 1.122, 6.712, 1.528, 11.221, 12)
         yield p
     for j in range(12):
         for k in range(4):

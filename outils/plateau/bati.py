@@ -8,7 +8,7 @@ from argparse import ArgumentParser
 from collections import defaultdict, Counter
 import gzip
 import json
-from math import cos, sin, floor, pi
+from math import cos, sin, floor, pi, tan
 from pathlib import Path
 import struct
 import sys
@@ -173,6 +173,17 @@ def socle_grave(p, h):
     return volume
 
 
+def seuil_galerie(p, h):
+    """Plan continu au-dessus de la pierre du portique, biseau vers l'anneau."""
+    volume = []
+    for z, y in ((14.519, -.049), (14.181, .1499), (-11.921, .1499), (-11.921, -.487), (14.519, -.487)):
+        largeur = (217. - z) * tan(pi / 100)
+        for u in (-largeur, largeur):
+            x, v = p.local(u, z)
+            volume.append([x + OFF[0], h + y, v + OFF[1]])
+    return volume
+
+
 def sons_de_la_terrasse(poses, altitudes):
     """Référencer les émetteurs et leur axe avant la division en secteurs."""
     sources = {"fontaines": [], "moulins": []}
@@ -232,14 +243,15 @@ def produire(dossier, poses, grille_v2=False):
             tampons.extend(brut)
         obstacles = bytearray()
         for p, h in contenu:
-            if p.nom in ("Gradins", "Tol4", "Memorial"):
+            if p.nom in ("Gradins", "Tol4", "Memorial") or p.nom.startswith("Terrasse"):
                 cle = len(secteurs)
                 tr, pentes = escaliers.get(cle, (b"", []))
                 if p.nom == "Gradins":
                     tri, volumes = marches(p, h)
                     escaliers[cle] = tr + tri, pentes + volumes
                     continue
-                escaliers[cle] = tr, pentes + [socle_grave(p, h) if p.nom == "Memorial" else perron(p, h)]
+                forme = {"Memorial": socle_grave, "Tol4": perron}.get(p.nom, seuil_galerie)
+                escaliers[cle] = tr, pentes + [forme(p, h)]
             for a, b, w, d, t, haut, bas in p.obstacles:
                 obstacles += struct.pack(
                     "<7f", a + OFF[0], h + (haut + bas) / 2, b + OFF[1], w, haut - bas, d, t

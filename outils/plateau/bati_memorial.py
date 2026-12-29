@@ -4,7 +4,7 @@ from math import pi
 
 from maillage import GRÈS, LAITON, PLEIN, melange
 from bati_relief import chanfrein
-from profils import rinceau, tour, cercle
+from profils import rinceau, tour, cercle, proportionner
 
 IVOIRE = "f1ead3"
 OCRE = "c3aa91"
@@ -43,7 +43,9 @@ def base(m):
             m.bloc((s * 2.891, 0.657, -0.051), (0.027, 0.018, 5.991), FILET, LAITON)
         for k in (-1, 1):
             with m.repere(s * 2.504, 0.662, k * 2.656):
+                debut = len(m.sommets)
                 pinacle(m)
+                proportionner(m, debut, (0.672, 0.858, 0.672), pivot=(s * 2.504, 0.662, k * 2.656))
     if m.lisible:
         for i in range(7):
             x = (i - 3) * 0.463
@@ -63,11 +65,11 @@ def pinacle(m):
     def coins(r, y):
         return [(s * r, y, k * r) for s, k in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
 
-    a, b, c = coins(0.196, 0.749), coins(0.314, 1.019), coins(0.131, 2.014)
+    a, b, c = coins(0.175, 0.749), coins(0.278, 0.927), coins(0.166, 2.014)
     for i in range(4):
         j = (i + 1) % 4
         m.face([a[i], a[j], b[j], b[i]], OCRE, GRÈS)
-        m.face([b[i], b[j], c[j], c[i]], melange(IVOIRE, (0.72, 0.86, 1.0, 0.92)[i]), PLEIN)
+        m.face([b[i], b[j], c[j], c[i]], melange(IVOIRE, (0.875, 0.984, 1.0, 0.932)[i]), PLEIN)
         m.face([c[i], c[j], (0, 2.184, 0)], IVOIRE, GRÈS)
         if m.pres:
             m.poutre(b[i], c[i], 0.012, FILET, LAITON)
@@ -79,9 +81,11 @@ def console(m, s):
         return
 
     def arabesque(trait, w=0.031):
-        for h, rayon, ton in [(0.657, w, OMBRE), (0.676, w * 0.72, CHAMP)]:
-            v = [(s * (2.289 + u * 0.881), h, z * 1.224 + 0.277) for u, z in trait]
-            rinceau(m, v, rayon, ton, GRÈS, pas=7 if m.pres else 4)
+        debut = len(m.sommets)
+        for h, rayon, ton, dx in [(0.662, w * 2.24, "776953", 0), (0.706, w * 1.76, FILET, -0.024)]:
+            v = [(s * (2.307 + u * 0.946 + dx), h, z * 1.224 + 0.277) for u, z in trait]
+            rinceau(m, v, rayon, ton, GRÈS, n=7, pas=10 if m.pres else 5)
+        proportionner(m, debut, (1.0, 0.47, 1.0), pivot=(0.0, 0.661, 0.0))
 
     arabesque(
         [

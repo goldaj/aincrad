@@ -3,10 +3,10 @@
 from math import sin, cos, tau, pi, sqrt
 from random import Random
 
-from maillage import V, Y, Z, TRONC, PLEIN, BOIS, FER, LAITON, GRÈS, melange
-from bati_formes import IVOIRE, BRONZE, OR, FER_NOIR
+from maillage import V, Y, Z, TRONC, PLEIN, BOIS, LAITON, GRÈS, melange
+from bati_formes import IVOIRE, BRONZE, OR
 from bati_jardinieres import feuille
-from bati_relief import chanfrein, cabochon, palmette
+from bati_relief import chanfrein
 
 
 def couronne_verte(m, centre, rayons, teinte, graine, densite=42):
@@ -106,79 +106,208 @@ def courtine(m, x, y, z, largeur, hauteur, graine):
             couronne_verte(m, origine, (0.73, 0.65, 0.636), teinte, graine + "tete" + str(j), 14)
 
 
-def arbre_du_parvis(m):
-    """Deux fourches se rejoignent dans une couronne arrondie sur le bac axial."""
-    r = Random("Parvis/fer/001")
-    chanfrein(m, (0, 0.516, 0), (6.12, 1.647, 3.951), "b6a384", GRÈS, 0, 0.177)
-    chanfrein(m, (0, 0.135, 0), (6.377, 0.342, 4.104), "d3c09d", GRÈS, 0, 0.071)
-    chanfrein(m, (0, 1.295, 0), (6.28, 0.232, 4.09), IVOIRE, GRÈS, 0, 0.066)
-    m.bloc((0, 1.408, 0), (5.72, 0.079, 3.46), "48382a", PLEIN)
-    if m.lisible:
-        for i in range(4):
-            w = 6.12 if i % 2 == 0 else 3.951
-            d = (3.951 if i % 2 == 0 else 6.12) / 2
-            with m.repere(a=i * pi / 2):
-                m.bloc((0, 0.738, d), (w - 0.587, 0.696, 0.071), "cdb899", GRÈS)
-                for k in (-1, 1):
-                    m.bloc((0, 0.736 + k * 0.377, d + 0.024), (w - 0.427, 0.061, 0.092), BRONZE, LAITON)
-                    m.bloc((k * (w / 2 - 0.241), 0.737, d + 0.04), (0.131, 0.858, 0.094), BRONZE, LAITON)
-                if m.pres:
-                    for j in range(-2, 3):
-                        x = j * (w - 0.938) / 5
-                        m.disque(x, 0.737, d + 0.043, 0.209, FER_NOIR, FER, 12, 0.052)
-                        for k in range(5):
-                            palmette(m, (x, 0.737, d + 0.069), 0.187, 0.076, 0.031, tau * k / 5, OR, LAITON)
-                        cabochon(m, (x, 0.737, d + 0.096), 0.067, OR)
-        for s in (-1, 1):
-            for k in (-1, 1):
-                m.bloc((s * 2.967, 0.795, k * 1.871), (0.348, 2.184, 0.345), "bd8952", BOIS)
-                m.bloc((s * 2.967, 1.908, k * 1.871), (0.422, 0.113, 0.433), OR, LAITON)
-    pied = V((-0.238, 1.366, -0.11))
-    fourche = V((0.141, 4.53, 0.182))
-    m.courbe(
-        [
-            pied,
-            pied + 0.931 * Y,
-            V((0.089, 3.036, 0.14)),
-            fourche,
-            V((-0.24, 5.201, -0.16)),
-            V((-0.03, 6, 0.037)),
-        ],
-        [0.431, 0.274, 0.243, 0.218, 0.153, 0.092],
-        "775135",
-        TRONC,
-        m.echelle(12, 8, 6),
-        lisser=True,
-    )
-    for j in range(11):
-        a = j * 2.39996
-        u = V((cos(a), 0, sin(a)))
-        rayon = r.uniform(1.377, 1.918)
-        p = fourche + u * (1.752 if j < 7 else 1.192)
-        p.y = r.uniform(4.72, 5.828) if j < 7 else r.uniform(7.135, 8.19)
-        m.courbe(
-            [fourche - 0.947 * Y, fourche + 0.689 * u - 0.239 * Y, p], [0.145, 0.123, 0.064], "825d34", TRONC, 6
-        )
-        c = (
-            r.choice(("73a33c", "5e942f", "729e38", "87ae39"))
-            if j < 7
-            else r.choice(("94bc38", "a3c53c", "92b841"))
-        )
-        couronne_verte(m, p, (rayon, 1.147 * rayon, 0.97 * rayon), c, "bosquet" + str(j), 72)
-        if m.lisible:
-            m.courbe(
-                [pied + Y * 0.582, pied + u * 0.631 + Y * 0.16, pied + u * 1.212 + 0.024 * Y],
-                [0.122, 0.086, 0.038],
-                "675034",
-                TRONC,
-                5,
+def ramures(m, centre, rayons, c, graine, nombre):
+    """Un noyau sombre, une surface de rameaux serrés et des pointes en clair-obscur."""
+    r = Random(graine)
+    rx, ry, rz = rayons
+    p = V(centre)
+    couronne_verte(m, p, (0.91 * rx, 0.93 * ry, 0.91 * rz), melange(c, 0.71), graine, 0)
+    # Les mêmes petites pousses se retrouvent d'une portée à l'autre.
+    for j in range(m.echelle(nombre, nombre // 2, nombre // 5)):
+        a = 2.39996 * j + r.uniform(-0.42, 0.42)
+        k = r.uniform(-0.957, 0.971)
+        s = sqrt(1 - k * k)
+        axe = V((s * cos(a), k, s * sin(a)))
+        bord = p + V((axe.x * rx, k * ry, axe.z * rz)) * r.uniform(0.82, 1.021)
+        ton = melange(c, r.uniform(0.812, 1.175) * (1.032 + 0.22 * k))
+        v = r.uniform(0.55, 1.052) * min(rx, ry, rz) * 0.293
+        couronne_verte(m, bord, (v, 1.119 * v, 0.927 * v), ton, graine + "/rameau" + str(j), m.echelle(5, 3, 0))
+        if not m.pres:
+            continue
+        rng = Random(graine + "/lisière" + str(j))
+        for _ in range(6):
+            aa = a + rng.uniform(-1.28, 1.28)
+            u = V((cos(aa), rng.uniform(-0.532, 0.994) + k, sin(aa))).normalized()
+            pied = bord + u * v * 0.917
+            lat = Y.cross(u)
+            d = v * rng.uniform(0.22, 0.543)
+            feuille(m, pied, pied + d * u, u + Y, d * 0.417, melange(ton, 1.293))
+            feuille(
+                m, pied, pied + d * (u * 0.864 + lat * 0.665 + Y * 0.178), u + Y, d * 0.37, melange(ton, 1.086)
             )
-            if j < 8:
+
+
+def arbre_du_parvis(m):
+    """Buis arrondi en cépée, jusqu'au rebord du grand bac clair."""
+    chanfrein(m, (0, 1.023, 0), (11.152, 3.012, 4.804), "d5c795", GRÈS, 0, 0.159)
+    chanfrein(m, (0, 0.184, 0), (11.434, 0.442, 4.968), "ede4c4", GRÈS, 0, 0.057)
+    chanfrein(m, (0, 2.52, 0), (11.574, 0.471, 5.078), IVOIRE, GRÈS, 0, 0.083)
+    m.bloc((0, 2.744, 0), (10.923, 0.106, 4.333), "423326", PLEIN)
+    for i in range(4):
+        w, d = (11.152, 4.804) if i % 2 == 0 else (4.804, 11.152)
+        with m.repere(a=i * pi / 2):
+            m.bloc((0, 1.314, d / 2), (w - 0.94, 1.711, 0.093), "e4d7b2", GRÈS)
+            m.bloc((0, 2.238, d / 2 + 0.011), (w - 0.331, 0.136, 0.227), BRONZE, LAITON)
+            m.bloc((0, 2.739, d / 2 + 0.113), (w - 0.331, 0.101, 0.179), "b78442", LAITON)
+            if m.lisible:
+                for k in (-1, 1):
+                    m.bloc(
+                        (k * (w * 0.5 - 0.572), 1.25, d * 0.5 + 0.036), (0.074, 1.863, 0.114), "ad8e5e", LAITON
+                    )
+                    m.bloc((0, 1.344 + k * 0.782, d * 0.5 + 0.053), (w - 1.026, 0.061, 0.084), "debe8c", GRÈS)
+    for x in (-5.703, 5.703):
+        for z in (-2.392, 2.392):
+            chanfrein(m, (x, 1.328, z), (0.613, 4.137, 0.642), "a4703e", BOIS, 0, 0.047)
+            chanfrein(
+                m, (x, 1.632, z + (0.299 if z > 0 else -0.299)), (0.346, 3.326, 0.083), IVOIRE, GRÈS, 0, 0.021
+            )
+            for y, e, k in ((0.189, 0.447, 0.72), (2.788, 0.124, 0.709), (3.342, 0.278, 0.792)):
+                m.bloc((x, y, z), (k, e, k), BRONZE, LAITON)
+            if m.lisible:
+                m.couronne(x, 3.519, z, 0.249, 0.116, OR, LAITON, 10)
+    r = Random("Cité/buis")
+    for j in range(5):
+        x = j * 2.087 - 4.174
+        m.fut((x * 0.738, 2.66, -0.239), (x, 6.11, 0.358), 0.212, 0.09, "5f4229", TRONC, 7)
+        couronne_verte(m, (x, 3.702, 0.08), (1.386, 1.636, 2.41), "294a1b", "Buis/sol" + str(j), 27)
+    for j, (x, y, z, a, h, b, c, n) in enumerate(
+        (
+            (-0.06, 7.028, -0.22, 4.987, 4.454, 3.795, "3c6322", 29),
+            (-3.095, 5.818, 0.39, 2.214, 2.976, 2.814, "375724", 21),
+            (2.976, 5.694, 0.029, 2.216, 3.042, 2.921, "305623", 24),
+            (-0.736, 5.358, 2.141, 2.973, 2.219, 1.46, "395d22", 19),
+            (2.291, 8.676, 0.937, 2.479, 2.687, 2.212, "507927", 26),
+            (-2.632, 8.976, 0.093, 2.537, 2.653, 2.931, "5d852e", 31),
+            (-0.459, 10.556, -0.735, 3.467, 2.841, 2.9, "74a238", 34),
+            (-1.682, 10.308, 1.881, 1.99, 1.823, 1.368, "739839", 18),
+            (0.166, 8.022, 2.716, 1.717, 1.21, 1.307, "517420", 14),
+            (2.819, 5.258, 2.241, 1.571, 1.394, 1.102, "43652a", 17),
+            (1.775, 10.873, 0.928, 1.882, 1.907, 1.461, "6e9633", 15),
+        )
+    ):
+        ramures(m, (x, y, z), (a, h, b), c, "Buis/parvis/" + str(j), n)
+    if m.lisible:
+        for i in range(m.echelle(148, 39, 0)):
+            x = r.uniform(-5.3, 5.3)
+            z = r.choice((-1, 1)) * r.uniform(1.7, 2.286)
+            u = V((x, 2.755, z))
+            feuille(
+                m,
+                u,
+                u + V((r.uniform(-0.41, 0.481), r.uniform(0.27, 0.681), z * 0.224)),
+                Y,
+                0.146,
+                r.choice(("527031", "324e24", "647f38")),
+            )
+
+
+def ifs_du_palais(m, s):
+    """Deux écrans continus. Les cimes se chevauchent au lieu de retomber à intervalles fixes."""
+    from math import atan2
+
+    r = Random("Cité/ifs" + str(s))
+    # Longue rive engazonnée le long du passage, entre les piles et le pavillon.
+    m.bloc((s * 17.834, -0.101, 156.842), (10.068, 0.524, 34.981), "637e37", PLEIN)
+    for x, z, h, l, f, c in (
+        (19.284, 145.78, 28.622, 2.706, 2.68, "23472a"),
+        (19.32, 152.26, 26.452, 2.227, 2.514, "355827"),
+        (19.488, 161.412, 25.677, 2.268, 2.51, "235232"),
+        (19.112, 166.137, 27.013, 2.744, 3.115, "2a4e21"),
+    ):
+        x *= s
+        t = "Cité/if/" + str(x)
+        m.fut((x, -0.531, z), (x, h - 0.168, z), 0.379, 0.063, "635037", TRONC, 8)
+        couronne_verte(m, (x, h * 0.412, z), (l, h * 0.515, f), c, t, 0)
+        for j in range(9):
+            b = h * (0.12 + j * 0.101)
+            e = (1 - (j / 10) ** 2.71) * r.uniform(0.933, 1.192)
+            u = x + s * r.uniform(-0.622, 0.434)
+            v = z + r.uniform(-0.229, 0.521)
+            ton = melange(c, r.uniform(0.917, 1.378))
+            couronne_verte(m, (u, b, v), (e * l, 2.927 * e + 0.532, e * f), ton, t + "/étage" + str(j), 13)
+            for k in range(m.echelle(5, 3, 1)):
+                a = k * 2.3999 + j * 0.721
+                xx = u + cos(a) * l * e * 0.838
+                zz = v + sin(a) * f * e * 0.838
                 couronne_verte(
                     m,
-                    (2.21 * cos(a), 1.551, 1.155 * sin(a)),
-                    (0.622, 0.397, 0.482),
-                    "53722d",
-                    "buis" + str(j),
-                    23,
+                    (xx, b + 0.833, zz),
+                    (0.477 * e + 0.31, 1.353 * e + 0.819, 0.744 * e + 0.17),
+                    melange(ton, 1.028 + max(0, sin(a)) * 0.491),
+                    t + f"/{j}/{k}",
+                    12,
                 )
+        # Glycines sur les bords exposés, avec des brins courts et des arcs libres.
+        if m.lisible:
+            for j in range(11):
+                a = j * 2.39996 + atan2(1, -s)
+                b = r.uniform(0.247, 0.981) * h
+                y = b - r.uniform(1.27, 5.412)
+                y = max(y, 0.633)
+                debut = V((x + l * 0.867 * cos(a), b, z + f * 0.947 * sin(a)))
+                fin = V((x + l * 1.014 * cos(a) + r.uniform(-0.753, 0.568), y, z + f * 1.107 * sin(a)))
+
+                def bout(p):
+                    return debut.lerp(fin, p) + V((0.378 * cos(p * 5.87 + a), 0, 0.193 * sin(p * 9.39)))
+
+                m.courbe(
+                    [bout(i / 7) for i in range(8)],
+                    [0.073 - 0.064 * i / 7 for i in range(8)],
+                    "354a27",
+                    PLEIN,
+                    4,
+                )
+                for k in range(m.echelle(23, 9, 0)):
+                    p = r.random()
+                    q = bout(p)
+                    u = V((r.uniform(-0.413, 0.414), r.uniform(-0.561, 0.193), r.uniform(-0.313, 0.552)))
+                    feuille(m, q, q + u, Z + Y, 0.163, r.choice(("557c2f", "81a344", "4c7a2e", "698931")))
+    for j in range(15):
+        x = s * r.uniform(14.677, 19.71)
+        z = r.uniform(141.513, 170.815)
+        couronne_verte(
+            m,
+            (x, 0.628, z),
+            (1.109, 1.002, 1.613),
+            r.choice(("48722c", "406a2e", "507e34")),
+            "if/lisière" + str(s * j),
+            17,
+        )
+
+    # Retombées depuis les dernières cimes, tressées et plus brillantes
+    # sur la face qui reçoit le ciel de l'hémicycle.
+    if not m.lisible:
+        return
+    for j in range(13):
+        gen = Random(f"ifs/{s}/{j}")
+        debut = gen.uniform(13.7, 25.9)
+        fin = gen.uniform(1.7, debut * 0.66)
+        phase = gen.uniform(0, tau)
+        x = gen.uniform(16.782, 20.138)
+
+        def pointe(k):
+            y = debut + (fin - debut) * k
+            a = phase + 0.56 * y
+            return V(
+                (
+                    s * (x + 0.284 * sin(a) + 0.933 * (1 - k) ** 4),
+                    y,
+                    169.242 + 0.613 * cos(a) + 0.374 * sin(y) + 0.174 * sin(y * 3.0) - 1.947 * (1 - k) ** 7,
+                )
+            )
+
+        m.courbe(
+            [pointe(i / 22) for i in range(23)],
+            [0.085 - 0.079 * i / 22 for i in range(23)],
+            "53702c",
+            PLEIN,
+            4,
+            lisser=True,
+        )
+        for i in range(m.echelle(67, 36, 0)):
+            p = pointe(gen.random())
+            u = V((gen.uniform(-0.476, 0.49), gen.uniform(-0.641, 0.113), gen.uniform(0.107, 0.658)))
+            vert = gen.choice(("468430", "5e962a", "96bb4c", "75b34b", "48832c", "397629"))
+            feuille(m, p, p + u, Z + Y, gen.uniform(0.152, 0.246), vert)
+            if m.pres:
+                feuille(m, p, p + u * 0.85 - Y * 0.189 + V((0.294, 0, 0.1)), Z + Y, 0.147, melange(vert, 0.92))

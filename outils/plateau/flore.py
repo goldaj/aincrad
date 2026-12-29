@@ -912,6 +912,13 @@ def parterres(semis):
                    for r in (134., 138., 141., 144., 148.)):
                 continue
             x, z = 141. * u, 3280 + 141. * v
+            # Évasement vers le palais. Le cadre bas de la cour se prolonge
+            # en pavé sans entamer les massifs de la ceinture extérieure.
+            # Cinq tirages par plante, même en dehors de la partie fleurie.
+            if v < -.93 and abs(x) < 33.25:
+                for _ in range(35 * 5):
+                    rng.random()
+                continue
             h = semis.sol.altitude(*local(x, z))
             semis.placer(SOL0 + SOL.index("PlateBande"), x, h, z, angle, 1., 1., 1., "parterres")
             semis.arcs_fleuris.append(16*arc+j)
