@@ -1339,6 +1339,8 @@ Au début du tome 3, la lumière passe dans la cime d’un cyprès. Le lac est a
 L’épisode 15 montre à 00:10 une branche chargée de fruits rouges devant la maison. Les conifères occupent un autre plan. L’épisode 11 situe le balcon devant les conifères et le lac.<br>
 [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
+[Vue AJ15 du fruitier](https://github.com/goldaj/aincrad-visual-references/blob/384d7bde86016ee0502d886d3768639905efd2da/etages/022/anime/AJ15-0011000-reve-chalet-fruitier.jpg), au 00:11 du rêve : branches chargées de fruits rouges, chalet et conifères derrière. Le fruitier et l'animal visibles ne prouvent pas leur implantation physique au 22ᵉ.
+
 **Incidence sur la carte**
 
 Conserver la relation du chalet aux bois. Isoler l’arbre fruitier comme indice du rêve. Le rouge qui envahit la scène illustre sa transformation et ne donne pas une saison des arbres.
@@ -4349,7 +4351,7 @@ Distinguer les deux seuils et leurs vues. La terrasse du séjour pourrait corres
 Le dos de la montre attribuée au 22ᵉ montre un bandeau de carreaux sans grand intervalle sur le côté droit de l’entrée. La lecture d’un étage habité sous le toit reste impossible.<br>
 [Montre · vue du dos](https://natalie.mu/comic/gallery/news/608765/2511974) · [Gravure · référence officielle](https://www.swordart-online.net/sp/goods/?item_id=9956)
 
-Les deux fenêtres visibles à 00:39 de l’épisode 11 sont nettement séparées par une portion de mur. Même disposition et jardinières à 00:42 du rêve de l’épisode 15.<br>
+Les deux fenêtres visibles à 00:39 de l’épisode 11 sont nettement séparées par une portion de mur. Même disposition et jardinières à 00:42 du rêve de l’épisode 15 : [AJ15 00:42 · façade, terrasse et croisillons](https://github.com/goldaj/aincrad-visual-references/blob/384d7bde86016ee0502d886d3768639905efd2da/etages/022/anime/AJ15-0042000-reve-chalet-terrasse-croisillons.jpg). L'image montre le garde-corps en X, le dessous sur appuis et les marches coupées à gauche ; source onirique, pas nouvelle cote.<br>
 [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
 
 **Incidence sur la carte**
