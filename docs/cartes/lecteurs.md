@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**159 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**160 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -242,6 +242,10 @@ Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal
 **Contrôle** — [Fiche du 1ᵉʳ](../../etages/001.md) · [Aria](../sources/aria.md) · [T1](../lectures.md#concordance-des-exemplaires). 
 
 [Retour aux étages](#accès-par-étage)
+
+### F162 · Bassin rocheux et double cascade sous une arche
+
+**Variante · ArgusVRC, Project Aincrad** — [Site du collectif](https://argusvrc.com/ourproject.html) et [compte rendu de Chris Jones, 31 mars 2026](https://lordsofgaming.net/2026/03/project-aincrad-vrchat-the-closest-weve-come-to-living-in-sword-art-online/), texte et trois captures effectivement examinés le 29 décembre. [Vue du bassin](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Waterfall.jpg) : deux chutes étroites alimentent visuellement un bassin au pied d'une masse rocheuse végétalisée ; chemin montant à gauche, arche sombre au-dessus, fine végétation et supports verticaux lointains. [Rive hors ville de nuit](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Outside-Area.jpg) : eau, bord de quai et lampes de chemin, relief boisé sans raccord visible au bassin. [Place de départ de nuit](https://log-wp-media.s3.amazonaws.com/wp-content/uploads/2026/03/Project-Aincrad-Town-of-Beginnings.jpg) : colonne-horloge et fronts à colonnes ; autre scène, pas un plan. Comparer variante d'ambiance et chemin de rive, sans rattacher les trois scènes ni identifier la cascade à celle d'AJ01. Le joueur rapporte un coffre derrière une cascade, sans localisation certaine dans la capture. Version exacte des vues inconnue, aucune visite du monde, droits réservés ou non établis ; liens seulement. **Contrôle :** [AJ01](../visuel/01.md), [Aria](../sources/aria.md), [fiche 001](../../etages/001.md). Hors notes, aucun métrage ou choix arbitré.
 
 ## Étage 002
 
