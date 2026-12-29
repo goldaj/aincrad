@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**156 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**157 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 49 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 50 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -226,6 +226,18 @@ Le premier rendu montre un espace largement dallé, des arcades répétées cour
 **Limite** — Projet Minecraft de sven14smeets et un ami, 30 % annoncé, dernière modification 13 septembre 2026 ; cinq premières vues et texte effectivement vus le 29 décembre. La légende individuelle ne localise pas ces espaces. L'horloge de Gourmet Seekers est en haut d'un grand escalier, tandis que le rendu Minecraft présente un socle seul ; ne pas assimiler ce décor à la place du palais. Pas d'échelle, licence de réutilisation ni jonction établie, aucun fichier de carte ou image copié.
 
 **Contrôle** — [SAO 1 JP, 3.1](../sources/dengeki.md#ex31) · [3.2](../sources/dengeki.md#ex32) · [AJ01](../visuel/01.md) · [Fiche du 1ᵉʳ](../../etages/001.md).
+
+### F159 · Distribution de réseaux souterrains distincts
+
+**Variante** · DelayedCode (diffuseur) · carte Minecraft<br>
+[Feuille souterraine — 1ᵉʳ étage](https://github.com/DelayedCode/SAO-MC-Interactive-Map/blob/13eb450dd567da906c8d9fbf319ed835bb973376/Aincrad/Map/floor1underground.webp)
+
+Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal associe salles rondes, couloirs rectilignes et annexes de teinte cyan, rouge et violette. En haut à gauche, des chambres irrégulières sont reliées par des passages étroits ; une large masse bleue les borde par endroits. À droite, deux longs tracés sinueux apparaissent sans raccord graphique au groupe central ; plusieurs autres groupes sont isolés dans l'image.
+
+**Usage proposé** — Comparer la lisibilité d'un souterrain à réseau régulier et de cavités ramifiées, et conserver les cartes incomplètes comme telles.<br>
+**Limite** — Carte Minecraft diffusée par DelayedCode, révision du 30 octobre 2026 ; image complète et deux agrandissements examinés le 29 décembre. La légende, les niveaux verticaux, l'échelle et les noms manquent. Noir ne signifie pas roche pleine ni absence de liaison ; bleu ne prouve pas eau. Ne pas identifier ces ensembles à la prison, la grotte d'Horunka ou au labyrinthe du roman. Licence graphique et créateur original non établis ; pas de copie.
+
+**Contrôle** — [Fiche du 1ᵉʳ](../../etages/001.md) · [Aria](../sources/aria.md) · [T1](../lectures.md#concordance-des-exemplaires). 
 
 [Retour aux étages](#accès-par-étage)
 

@@ -184,3 +184,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **29 décembre, Minecraft :** [F157/F158](../cartes/lecteurs.md#étage-002), FMCDELAY2/3. Quatre feuilles (surface et sous-sol 2/3) diffusées par DelayedCode, révision datée 30 octobre 2026, visionnées ; licence non trouvée et identité du créateur graphique non établie. **1 911 sources / 1 727 URL, 156 propositions sur 100 étages**. Aucun fichier copié, plan, score ni cote canonique.
 
 **29 décembre, manga en couleurs :** [KCOMVERT003](mangas.md#la-forêt-les-canaux-et-les-ruines-dans-progressive), début de l’aperçu officiel jusqu'à 21 715 px. Sol rocheux, reliefs bruns, interfaces et souvenirs réels séparés ; aucun nom ni cote ou plan. 1 912 sources / 1 728 URL. Aucun fichier copié, 156 propositions inchangées.
+
+**29 décembre, Minecraft sous-sol 1 :** [F159](../cartes/lecteurs.md#étage-001), FMCDELAY1. Une feuille de 5000×5000 px (vue générale et deux agrandissements), ensemble central orthogonal à salles et groupes de cavités disjoints ; aucun nom ni preuve de raccord. **1 913 sources / 1 729 URL ; 157 propositions sur 100 étages**. Aucun fichier copié, plan ou score modifié.
