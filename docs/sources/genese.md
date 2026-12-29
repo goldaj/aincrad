@@ -38,6 +38,8 @@ La traduction chinoise évoque plus d’une centaine de disques, le témoin angl
 
 ## Comment les équipes adaptent le paysage
 
+Le [producteur Futami, entretien publié le 22 novembre 2018](https://sao-game.jp/news/detail.php?id=850) (HRGEN18, question sur Hollow Realization) rapporte que l'idée de revenir avant la superposition des cent étages a été confrontée à une légende de séparation des terres qui existait déjà chez Kawahara, durant la conception avec l'auteur et son éditeur. Cette déclaration du même producteur que GHRI (2015) éclaire la genèse de SA:Origin ; elle n'est pas une lecture du récit de fondation ni une preuve que les terrains du jeu restituent les emprises originelles de chaque disque. [Dossier des jeux dérivés](jeux-derives.md).
+
 Dengeki Online a interrogé les producteurs des jeux avec l’auteur et son éditeur. Les trois volets ont été repris en japonais après identification d’une traduction de lecteurs.
 
 - Dans le [premier volet](https://dengekionline.com/articles/153210/), 二見鷹介 distingue les cartes originales du jeu du partage de documents avec l’animation. Il donne un exemple précis de modèle du 92ᵉ de *Infinity Moment* repris au 91ᵉ dans le film. On ne peut pas déplacer les tracés de la version PSP d’un cran pour cette raison. [D252](../divergences.md#d252).
