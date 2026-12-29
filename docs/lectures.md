@@ -82,7 +82,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 | T1 | §1–2902 intégralement relus (2 902/2 902) ; §1951–2000 repris en entier le 29 décembre | Terminé pour ce témoin, pas pour l'édition japonaise ; T2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | T2 | §1–2972 intégralement relus (2 972/2 972) | Terminé pour cet exemplaire ; F2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | F1 | Pages du lecteur 1–322 (322/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215, 270 et 289 (215, 270 et 289 exclues des références de décor) | Terminé pour cet exemplaire, pas pour l'édition japonaise ; crédits p. 321 | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
-| F2 | Pages du lecteur 1–8 et 329–330 visuellement examinées (10/330 distinctes, dont 8 séquentielles) | Suite p. 9–16 ; p. 329–330 déjà vues, ne pas recompter | [Début et crédits](sources/sao-1-2.md#début-de-la-relecture-séquentielle-du-pdf-f2--pages-18-et-crédits) |
+| F2 | Pages du lecteur 1–16 et 329–330 visuellement examinées (18/330 distinctes, dont 16 séquentielles) | Suite p. 17–24 ; p. 329–330 déjà vues, ne pas recompter | [Début et crédits](sources/sao-1-2.md#début-de-la-relecture-séquentielle-du-pdf-f2--pages-18-et-crédits), [p. 9–16](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-916) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
