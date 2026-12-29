@@ -712,6 +712,8 @@ Des jardins et des cours en partie ruinés flottent au-dessus du vide. Des motte
 
 La page propose une lande sombre, un bois suspendu et des sépultures. La vue de nuit montre un volume haut et ajouré, avec de rares points chauds au sol.
 
+*Complément du 29 décembre.* La revue de la vignette permet de distinguer un socle à ressauts et de hautes ouvertures verticales sous un couronnement sombre ; des lumières ponctuelles bordent une surface pavée. L'obscurité est celle du cadrage, pas la preuve d'une nuit perpétuelle. Le guide de parcours cite une salle à dalles numérotées correspondant à une règle du mod, sans plan de cette salle ni lien établi au socle extérieur. [Vignette exacte](https://wiki.aincrad-guide.com/e/bce52dd64513e05e.jpg)
+
 **Usage proposé** — Comparer la silhouette verticale au ciel nocturne et le guidage du chemin par des lumières espacées.<br>
 **Limite** — Aucun repère du premier SAO ne localise cette lande. La mention d’une forteresse dans la dizaine ne fixe pas le 15ᵉ.
 
@@ -741,6 +743,8 @@ Ce jeu de rôle de lecteurs imagine un marché près de vestiges, dans un enviro
 [Offline · 16](https://wiki.aincrad-guide.com/floor/16)
 
 Une ville portuaire dessert vingt îles selon le wiki. Une tour se détache au-dessus d’un long front de quais sur supports verticaux.
+
+*Complément du 29 décembre.* La vignette revue distingue un quai en avant sur appuis rapprochés, une tour à plusieurs ressauts au centre et des prolongements de quai vers la droite. Des bâtiments bas se détachent à l'arrière. Le soleil bas et ses reflets ne fixent pas l'orientation. Le texte donne des noms d'îles mais pas leur voisinage ni leurs liaisons ; la position de tour dans les coordonnées Minecraft ne résout pas la localisation du labyrinthe. [Vignette exacte](https://wiki.aincrad-guide.com/e/e8cc299dabd02202.jpg)
 
 **Usage proposé** — Garder l’idée d’une ligne de quais et de traversées successives entre îles. Le nombre d’îles reste libre dans toute étude ultérieure.<br>
 **Limite** — Les vapeurs et les zones géothermiques du jeu Integral Factor ne complètent pas ce plan. Le wiki donne une position de tour tout en précisant que le labyrinthe est mal connu.
