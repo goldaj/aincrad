@@ -3430,6 +3430,8 @@ SAO 1 évoque des détenus dans le palais. SAO 2 place une zone de prison au pal
 SAO 2 décrit séparément le grand labyrinthe sous la ville. Hopeful Chant situe d’autres prisons à Jaileum et hors des murs du 40ᵉ.<br>
 [SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
 
+**Comparaison hors notes (Integral Factor).** La campagne [B6F](https://gamebiz.jp/news/408062) du 25 juin 2025 illustre un niveau souterrain dans une autre continuité, [décor de panneaux géométriques](https://i3.gamebiz.jp/media/fe5268d2-1479-45c6-b6d5-63827a8b2ece.png). Aucun quartier du palais ni niveau du labyrinthe de SAO 2 identifié par cette image. [Qualification](sources/integral-factor.md#labyrinthe-souterrain-b6f--décors-de-la-campagne).
+
 **Incidence sur la carte**
 
 Conserver la prison comme secteur du palais, sans raccord aux galeries. Les dimensions et les cours du 40ᵉ ne s’appliquent à aucune des deux installations du 1ᵉʳ.
