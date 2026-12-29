@@ -36,6 +36,17 @@ Les contrôles ont été repris après l’ajout des vues privées par lien et l
 | Composition des 54 planches | Les 2 098 textes sont vérifiés dans la police du lecteur puis dans Arial. Contrôle du cadre des textes, des distances entre les pastilles, de la marge des cartouches et des recouvrements entre légendes et numéros. |
 | Vues d’origine | Les 195 liens de 94 lieux de 19 étages, soit 193 images distinctes, existent aux révisions indiquées dans les fiches. Le contrôle a lu le type des objets du dépôt privé local aux chemins attendus. Le navigateur a vérifié la cible et la légende de chaque lien hors ligne. L’accès depuis un compte donné n’est pas évalué. |
 
+### Livraison et reprise
+
+Le lot de dessin `fcb9b51` de `cartes/003-100` a été confronté à `main` au commit `4cbccc8` puis réuni dans `7d3b835`. Les sources de cette édition sont arrêtées à cet état. Les deux parents de la fusion finale indiquent la cible effective et le lot comprenant l’archive. Les [dépendances et la fabrication](README.md#reproduire-une-édition) concernent la reproduction. Le lecteur décompressé demande uniquement un navigateur.
+
+Les fichiers partagés sont les guides du dépôt et des cartes, le journal, les fiches des étages concernés, leurs schémas et la vue éclatée de l’atelier (`outils/atelier/eclate.py`, `outils/vues/eclate.js`, `outils/tests/test_eclate.py`). Les 26 tests de l’atelier et le contrôle de 4 307 liens locaux dans 133 documents passent sur la version réunie. Les deux premières éditions et la promenade 3D conservent leurs fichiers de dessin.
+
+| Archive | Contrôle du contenu extrait |
+|---|---|
+| Intégrale locale, 188 593 846 octets | 214 fichiers relus à l’octet près. Parcours intégral hors connexion reproduit avec les résultats du tableau, y compris les 251 entrées des deux premiers lecteurs. |
+| [Nouvelles cartes](../../../docs/cartes/Aincrad-Cartes.zip), 99 613 707 octets | 211 fichiers vérifiés. Les 210 communs et le corps du sommaire correspondent à l’intégrale. Le drapeau du ZIP oriente vers les anciennes éditions séparées. Ouverture des 32 cartes et de leurs illustrations hors ligne, recherche par numéro et par les noms japonais d’Horunka et d’Urbus. |
+
 ### Défauts rencontrés et corrections
 
 - Au premier essai hors connexion, l’export du canevas échouait après le chargement direct de certaines images locales. Le ciel et les fonds passent maintenant par les données locales du lecteur. Les trois PNG de carte obtenus par les commandes du lecteur font 4 096 px de large et ont des contenus distincts.
