@@ -455,6 +455,15 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur, 14 h 47** — Autorise de petits arrondis en fonction des besoins.
 - **Assistant, 14 h 48 et suite** — Distingue les [arrondis de tracé](../cartes/superficies.md#arrondis-pour-les-plans) du calcul reproductible. Intègre le [relevé du socle](../chateau.md#les-huit-bras-du-socle) et rappelle le report aux agents dans les [instructions](../../AGENTS.md) et la [reprise du premier plateau](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). Les cartes, le jeu et les scores documentaires restent inchangés.
 
+### Coordination Git des chantiers
+
+29 décembre 2026, heures UTC de la séance consacrée aux branches. Les interventions sont résumées dans leur ordre propre. Les travaux en parallèle peuvent avoir avancé depuis ce contrôle. Le relevé local conserve les échanges disponibles expurgés.
+
+- **Utilisateur, 10 h 02** — Demande de vérifier la gestion des différentes branches d’Aincrad.
+- **Assistant, 10 h 05** — Constate l’intégration des abords d’Urbus, la divergence du chantier 001 et le travail des cartes en tête détachée. Signale la jonction à faire dans les passages entre les deux sujets documentaires. Recommande des copies séparées, une sauvegarde par chantier et une vérification finale avant nettoyage.
+- **Utilisateur, 10 h 06** — Demande un plan commun incontournable sur chaque branche afin de coordonner les agents et de préparer la fusion.
+- **Assistant, 10 h 06 et suite** — Place le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents) en tête des consignes. Distingue la publication de la règle des validations de chaque chantier. Les décors 001, les reliefs 002 et les cartes conservent leurs travaux en cours. La copie des cartes est rattachée à `cartes/003-100` sur son commit de départ.
+
 ### Suivi du premier plateau · 28 décembre 2026
 
 - **Utilisateur** — Demande le pourcentage d’avancement et souhaite que le développement continue en parallèle.
