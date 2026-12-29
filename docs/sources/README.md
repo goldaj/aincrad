@@ -182,3 +182,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **29 décembre, Echoes :** EOMNINJA1/2, deux aperçus cartographiques publics réellement examinés, avec catégories distinctes (indications de limites, entrées de donjon, objets, etc.). [Dossier Echoes](echoes.md#ce-qui-a-été-consulté). 1 909 sources / 1 725 URL, 154 propositions inchangées. Aucun score, plan, cote ou média copié.
 
 **29 décembre, Minecraft :** [F157/F158](../cartes/lecteurs.md#étage-002), FMCDELAY2/3. Quatre feuilles (surface et sous-sol 2/3) diffusées par DelayedCode, révision datée 30 octobre 2026, visionnées ; licence non trouvée et identité du créateur graphique non établie. **1 911 sources / 1 727 URL, 156 propositions sur 100 étages**. Aucun fichier copié, plan, score ni cote canonique.
+
+**29 décembre, manga en couleurs :** [KCOMVERT003](mangas.md#la-forêt-les-canaux-et-les-ruines-dans-progressive), début de l’aperçu officiel jusqu'à 21 715 px. Sol rocheux, reliefs bruns, interfaces et souvenirs réels séparés ; aucun nom ni cote ou plan. 1 912 sources / 1 728 URL. Aucun fichier copié, 156 propositions inchangées.
