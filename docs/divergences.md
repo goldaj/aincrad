@@ -3031,7 +3031,7 @@ Garder 48 comme nombre cité. Si ces seules marches absorbaient plus de 50 m, le
 SAO 1 donne deux fois la sortie nord-ouest en japonais. Le premier village reste anonyme dans ce passage. Le Premier Jour en traduction nomme Horunka et The Next Day distingue plusieurs sorties.<br>
 [SAO 1 · fascicule 11 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/011) · [SAO 1 JP · 3.5](sources/dengeki.md#ex35) · [SAO 8 EN · premier jour](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [その次の日 · The Next Day](https://sao-p.net/aria/novelty/)
 
-Le livret de film Memorable Song en traduction nomme la porte ouest pour le village à travers le bois, l’est pour la montagne et le nord pour la plaine.<br>
+Le livret de film Memorable Song en traduction nomme la porte ouest pour le village à travers le bois, l’est pour la montagne et le nord pour la plaine. [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) p. 6–7 confirme le bois à l'ouest, la traversée de Dalhari par la cavité au nord du bois et Tolbana au nord, mais ne nomme aucune porte de la Cité dans ces pages ; l'arbitrage nord-ouest demeure.<br>
 [Memorable Song · ZH](https://sao-p.net/aria/bddvd/) · [Memorable Song](https://sao-p.net/aria/bddvd/)
 
 **Incidence sur la carte**
@@ -3046,7 +3046,7 @@ Maintenir le nord-ouest de SAO 1. L’abréviation ouest peut correspondre à un
 
 **Notice, traduction et carte de lecteurs** · [1ᵉʳ](../etages/001.md)
 
-La présentation japonaise situe ce village reculé au 1ᵉʳ. Le texte du bonus n’est pas reproduit dans cette notice. La quatrième version de la carte de lecteurs ajoute le site près du rebord sud-ouest.<br>
+La présentation japonaise situe ce village reculé au 1ᵉʳ. L'aperçu [Memorable Song JP, p. 2–10](https://sao-p.net/aria/bddvd/sample/) (5/5 écrans) s'arrête avant l'arrivée au village ; les sections qui décrivent la pente et les deux places demeurent en traduction. La quatrième version de la carte de lecteurs ajoute le site près du rebord sud-ouest.<br>
 [Memorable Song](https://sao-p.net/aria/bddvd/) · [Atwiki 1 · rév. 4](https://img.atwiki.jp/saop/attach/13/141/aincrad01_rev4.png) · [Atwiki 1 · rév. 3](https://img.atwiki.jp/saop/attach/13/81/aincrad01_rev3.png)
 
 La traduction de la section 2 place le village sur une pente au sud-ouest du bois et une petite place dépourvue de garde-corps au bord du plateau. Cette description s’oppose au garde-corps du sud de la Cité dans ce même livret.<br>
