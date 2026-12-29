@@ -155,3 +155,7 @@ Les [récits Web en traduction](sources/version-web.md) proposent pour la ville 
 ### Trois emprises de 10 km
 
 Une mesure de la base, un cercle de lumière dans une légende et un secteur de Tokyo dans la projection d’*Ordinal Scale* ont le même ordre de grandeur. Leur centre ne se transpose pas d’un document à l’autre. Voir [le passage du livret, les souterrains et les trois diamètres](sources/genese.md).
+
+### Maquette de lecteur à échelle déclarée
+
+[Maquette du premier étage, mars 2020](https://www.reddit.com/r/swordartonline/comments/fbp0se/oc_wip_1127000_aincrad_floor_1/) : l'auteur décrit la réservation de la tour labyrinthique, des colonnes périphériques provisoires et envisage de rendre amovible l'ensemble des étages supérieurs. Échelle 1:127 000 déclarée, sans contrôle de la photo ni des dimensions ; variante de fabrication, certainement pas une cote de la structure. Aucun point de géographie nouveau.
