@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18],"Passages":[19,20,21,22,23,24]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -711,7 +711,10 @@ func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
 	if souterrain=="Urbus":
 		_groupe_002(i)
-		_zoom_urbus(i>=2 and i<9)
+		_zoom_urbus((i>=2 and i<9) or i>=19)
+		if i>=19 and carte.plan.has("plans_urbus"):
+			carte.ouvrir_plan("galerie" if i<23 else "nef")
+			vue_urbus.text="Vue de la ville"
 
 	carte.queue_redraw()
 	legende.text=t[3]
@@ -755,7 +758,7 @@ func _plan_passage() -> void:
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
 	if souterrain=="Urbus":
-		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.pas>1.6),false,true)
+		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(not carte.interieur.is_empty() or carte.pas>1.6),false,true)
 	if dedans:
 		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2,carte.sur_crete(position_carte))
 	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
@@ -767,7 +770,7 @@ func _plan_passage() -> void:
 	lieux_002.clear()
 	if souterrain=="Urbus":
 		for nom:String in PARCOURS_002:
-			var r:=Rect2(644+134*secteurs_002.size(),137,127,33)
+			var r:=Rect2(644+100*secteurs_002.size(),137,96,33)
 			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
 			secteurs_002.append(bouton)
 	else:
@@ -819,7 +822,10 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
-	if carte.en_haut:
+	if dedans and souterrain=="Urbus" and d.has("plans_urbus") and passages.galerie.active():
+		var i:=19 if carte.ici.y> -94. else (20 if carte.ici.y> -101. else (21 if carte.ici.y> -137. else 22))
+		_voir_etape(i,d.stations[i])
+	elif carte.en_haut:
 		_groupe_002(4)
 		_zoom_urbus(true)
 		legende.text="À +40 m, les sept ponts relient le bord de la ville à la dalle centrale au-dessus de l’arche. Les lieux de la liste sont en contrebas."

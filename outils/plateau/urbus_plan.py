@@ -404,6 +404,58 @@ class Quartier:
             ["Pont naturel", -830, 1130, "Depuis le lit, regarder les bancs de pierre se rejoindre au-dessus du passage."],
             ["Creux aux arbustes", -1110, 1380, "Au-delà du pont, la terre descend entre les arbres bas."],
         ]
+        # Les plans de marche regardent dans le même sens que la carte V1.
+        # Dans l'axe du puits, deux hauteurs se partagent le même point de plan.
+        plans = lire("interieurs.json")["interiors"]
+        plans_urbus = {}
+        for nom in ("galerie", "nef"):
+            fiche = plans[nom]
+            plans_urbus[nom] = {
+                "ligne": [list(local(x, z)) for x, z, _ in fiche["spine"]],
+                "salles": [[*local(x, z), dx, dz] for x, z, dx, dz, _ in fiche["pieces"]],
+                "escaliers": fiche["stairs"],
+                "largeur": fiche["width"],
+            }
+        stations.extend(
+            [
+                [
+                    "Maison du nord",
+                    -44,
+                    -92,
+                    "Depuis la rue du nord, prendre à gauche. Le sceau à sept côtés est sur le battant est de la maison.",
+                ],
+                [
+                    "Mur mobile",
+                    -50,
+                    -95,
+                    "Approcher et appuyer sur E. Le passage est bas. Marcher dans l’axe des vingt marches.",
+                ],
+                [
+                    "Coude de pierre",
+                    -55,
+                    -125,
+                    "Six coudes conduisent au puits. Suivre les traverses éclairées à un mètre sous le niveau de la plaine.",
+                ],
+                [
+                    "Puits de la crête",
+                    -50,
+                    -139,
+                    "E pour gravir les 41 m de l’échelle. Une seconde pression inverse le sens. Sur la crête, chercher la trappe à sept côtés.",
+                ],
+                [
+                    "Nef et escalier",
+                    37,
+                    5,
+                    "Entrer à l’est de l’arche. La première volée suit le mur sud, le palier oriental mène à la seconde.",
+                ],
+                [
+                    "Fenêtre sur l’arche",
+                    34,
+                    0,
+                    "De la chambre haute, se tourner vers l’ouest. Regarder la place en contrebas à travers la baie.",
+                ],
+            ]
+        )
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4)):
             x, z, _ = self.pistes[cle][i]
@@ -416,6 +468,7 @@ class Quartier:
             rayons=self.rayons,
             largeurs=self.largeurs,
             departs=departs,
+            plans_urbus=plans_urbus,
             nom="Plateau 002 · Urbus",
             centre=CENTRE,
             axe=[p[:2] for p in self.chemin],

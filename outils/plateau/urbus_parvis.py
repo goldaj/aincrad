@@ -69,7 +69,7 @@ def rosace(o, p, r=1.0):
 def sanctuaire(g, o, p):
     baies(g)
     q = p - X * 9.71
-    rosace(o, q + Y * 9.04)
+    rosace(o, q + Y * 12.721, .521)
     # Tympan sous l'arc du portail et main courante des deux vantaux.
     t = q - X * 0.486 + Y * 4.515
     for j in range(14):
@@ -135,8 +135,8 @@ def sanctuaire(g, o, p):
             b = u.lerp(v, (j + 0.36) / 8)
             o.bloc(b - Y * 0.29, (0.473, 0.451, 0.306), "f1c992", GRÈS)
     o.fut(p - X * 10.231 + Y * 15.46, p + X * 10.231 + Y * 15.46, 0.236, 0.237, "9e683d", CUIVRE, 10)
-    for j in range(3):
-        t = q - X * 0.021 + Y * (12.23 + 0.659 * (j == 1)) + Z * ((j - 1) * 1.249)
+    for j in (-1, 1):
+        t = q - X * 0.021 + Y * 12.013 + Z * (j * 1.819)
         o.fut(t + X * 0.41, t - X * 0.115, 0.487, 0.455, "4a7d84", ÉMAIL, 8)
         anneau(o, t - X * 0.13, Y, Z, 0.461, 0.058, "f9d384", LAITON, 12)
         o.fut(t - X * 0.13, t - X * 0.2, 0.184, 0.107, "9ee5df", GRAVURE, 7)

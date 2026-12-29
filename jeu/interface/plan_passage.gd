@@ -17,12 +17,14 @@ var selection:Array=[]
 var emprise:Rect2
 var paysage:Texture2D
 var en_haut:=false
+var interieur:=""
 # Pointes des traits de rappel. Le point d'intérêt conserve sa position réelle.
 const DECALAGES=[Vector2(-16,66),Vector2(-31,32),Vector2(0,0),Vector2(36,-8),
 	Vector2(-42,-18),Vector2(-8,-57),Vector2(53,26)]
 
 
 func effacer() -> void:
+	interieur=""
 	plan={}
 	en_haut=false
 	paysage=null
@@ -33,6 +35,7 @@ func point(a:Array) -> Vector2:
 
 func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	plan=d
+	interieur=""
 	en_haut=false
 	paysage=load("res://art/urbus/vallee_plan.png") if d.has("contour") else null
 	clip_contents=true
@@ -49,11 +52,13 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	cadrer()
 
 func quartier() -> void:
+	interieur=""
 	centre=Vector2.ZERO
 	pas=354./size.y
 	queue_redraw()
 
 func cadrer() -> void:
+	interieur=""
 	var marge:=36. if not mini else 17.
 	pas=maxf(emprise.size.x/(size.x-marge*2.),emprise.size.y/(size.y-marge*2.))
 	centre=emprise.get_center()
@@ -102,9 +107,86 @@ func _ponts() -> void:
 		draw_circle(b,maxf(3.,1.8/pas),ENCRE,true,-1.,true)
 		draw_circle(b,maxf(1.7,1./pas),MENTHE,true,-1.,true)
 
+
+func ouvrir_plan(nom:String) -> void:
+	interieur=nom
+	if nom=="galerie":
+		centre=Vector2(-51.5,-114.)
+		pas=64./size.y
+	else:
+		centre=Vector2(41.5,.0)
+		pas=25./size.y
+	queue_redraw()
+
+func _interieur() -> void:
+	var fiche:Dictionary=plan.plans_urbus[interieur]
+	var galerie:=interieur=="galerie"
+	var voie:Array=fiche.ligne.slice(0,-1) if galerie else fiche.ligne
+	var largeur:float=fiche.largeur/pas
+	var grille:=5./pas
+	for i in 2:
+		var u:=Vector2.RIGHT if i==0 else Vector2.DOWN
+		var t:=fposmod(size[i]*.5-centre[i]/pas,grille)
+		while t<size[i]:
+			draw_line(u*t,u*t+Vector2(u.y,u.x)*size[1-i],Color("1b3943"),1.)
+			t+=grille
+	for bord in [true,false]:
+		var ton:=Color("d9b677") if bord else Color("447170")
+		var marge:=3. if bord else 0.
+		_ligne(voie,largeur+2.*marge,ton)
+		for a:Array in voie:
+			var q:=localiser(point(a))
+			draw_circle(q,largeur*.5+marge,ton,true,-1.,true)
+		for a:Array in fiche.salles:
+			var q:=localiser(point(a))
+			var s:=Vector2(a[2],a[3])/pas
+			draw_rect(Rect2(q-s*.5,s).grow(marge),ton)
+	for e:Array in fiche.escaliers:
+		var a:=localiser(point(voie[e[0]]))
+		var b:=localiser(point(voie[e[1]]))
+		var n:Vector2=(b-a).normalized().orthogonal()*largeur*.42
+		for i in int(e[2]):
+			var q:=a.lerp(b,(i+.5)/e[2])
+			draw_line(q-n,q+n,ENCRE,1.,true)
+	if trace: _ligne(voie,2.,OR)
+	if galerie:
+		var q:=localiser(point(voie[-1]))
+		draw_circle(q,1.21/pas,ENCRE,true,-1.,true)
+		for h in range(-2,3):
+			var t:=q+Vector2.UP*h*.31/pas
+			draw_line(t-Vector2.RIGHT*.49/pas,t+Vector2.RIGHT*.49/pas,OR,1.5,true)
+	if mini: return
+	var titre:="Maison du nord    ·    Galerie" if galerie else "Temple    ·    Chambre haute"
+	draw_string(police,Vector2(21,30),titre,HORIZONTAL_ALIGNMENT_LEFT,430,19,OR)
+	draw_string(police,Vector2(size.x-46,30),"N ↑",HORIZONTAL_ALIGNMENT_LEFT,41,15,MENTHE)
+	var noms:Array=["Maison du nord","Mur mobile","Galerie   −1 m","Échelle   +41 m"] if galerie else ["Escalier sud","Fenêtre   +11 m"]
+	var debut:=19 if galerie else 23
+	for j in noms.size():
+		var a:Array=plan.stations[debut+j]
+		var q:=localiser(Vector2(a[1],a[2]))
+		var sens:float=[1.,-1.,-1.,1.][j] if galerie else (-1. if j else 1.)
+		var t:=q+Vector2(sens*(58. if galerie else 65.),(-31. if j==1 else 18.) if galerie else (0. if j else 36.))
+		if not galerie and j==1:
+			t=q+Vector2(-55.,-84.)
+			sens=1.
+		draw_line(q,t,Color("d9b677"),1.25,true)
+		draw_circle(q,4.8,MENTHE if accent==debut+j else OR,true,-1.,true)
+		draw_circle(t,13.,MENTHE if accent==debut+j else OR,true,-1.,true)
+		draw_string(police,t+Vector2(-14.,5.),str(debut+j+1),HORIZONTAL_ALIGNMENT_CENTER,28,13,ENCRE)
+		var decalage:=Vector2(19.,5.) if sens>0. else Vector2(-177.,5.)
+		draw_string(police,t+decalage,noms[j],HORIZONTAL_ALIGNMENT_LEFT if sens>0. else HORIZONTAL_ALIGNMENT_RIGHT,158,14,Color("e7efe4"))
+	var bas:=Vector2(23.,size.y-24.)
+	var m:=5 if galerie else 2
+	draw_line(bas,bas+Vector2.RIGHT*m/pas,OR,2.)
+	draw_string(police,bas-Vector2(0,8),"%d m"%m,HORIZONTAL_ALIGNMENT_LEFT,85,13,OR)
+	_visiteur()
+
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+	if not interieur.is_empty():
+		_interieur()
+		return
 	var pistes:Dictionary=plan.get("pistes",{})
 	if plan.has("contour"):
 		var limites:=PackedVector2Array()
@@ -230,6 +312,9 @@ func _draw() -> void:
 	var longueur:=200. if plan.has("batiments") and pas>1.6 else 50.
 	draw_line(bas,bas+Vector2.RIGHT*longueur/pas,OR,2.)
 	draw_string(police,bas-Vector2(0,8),"%d m"%int(longueur),HORIZONTAL_ALIGNMENT_LEFT,85,13,OR)
+	_visiteur()
+
+func _visiteur() -> void:
 	if ici.is_finite() and Rect2(Vector2.ZERO,size).has_point(localiser(ici)):
 		draw_set_transform(localiser(ici),-cap)
 		draw_circle(Vector2.ZERO,13.,Color(ENCRE,.78),true,-1.,true)

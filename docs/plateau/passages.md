@@ -201,11 +201,49 @@ Depuis l’arche, regardez vers l’est. La rosace au-dessus du portail situe le
 |---|---|
 | [![Deux flèches de cuivre et une rosace polychrome au-dessus du porche](passages/urbus_temple.png)](passages/urbus_temple.png) | [![Meneaux des hautes baies et clefs de l’arc du portail](passages/urbus_vitrail.png)](passages/urbus_vitrail.png) |
 
-**Pour rejoindre la crête**, passez en vol avec **F** et montez au-dessus de l’arche. Visez le disque puis appuyez sur **G**. Le [plan haut](passages/abords_plan_crete.png) fait ressortir les sept ponts sur les toits. Au bout de l’un d’eux, suivez le [chemin de crête](passages/abords_vol_bord.png). Ces captures Windows 0.6.2 montrent le raccord des ponts de 1,65 m avec la couronne de 4 m. Ces largeurs et les sept angles sont des choix de la V1, dans les limites du livret traduit (L033 à L035). L’échelle et la galerie de la maison du nord restent sur la carte 2D.
+**Pour rejoindre la crête par les airs**, passez en vol avec **F** et montez au-dessus de l’arche. Visez le disque puis appuyez sur **G**. Le [plan haut](passages/abords_plan_crete.png) fait ressortir les sept ponts sur les toits. Au bout de l’un d’eux, suivez le [chemin de crête](passages/abords_vol_bord.png). Ces captures Windows 0.6.2 montrent le raccord des ponts de 1,65 m avec la couronne de 4 m. Ces largeurs et les sept angles sont des choix de la V1, dans les limites du livret traduit (L033 à L035). Le parcours à pied par la maison du nord complète désormais cette approche sur la branche du 002.
 
 **En 0.6.2, onze points d’intérêt** figurent sur le plan de la vallée et de la ville. La porte au taureau et la prairie précèdent la porte sud, le marché, l’arche, le temple, la pâtisserie, la colonne du nord et l’auberge. Les deux derniers repères ouvrent les pistes à l’ouest et au sud. Survolez les noms dans **M**, alternez entre **Vue vallée** et **Vue de la ville**, ou rendez-vous directement à **Arche d’Urbus**. Sur l’itinéraire retour, **Tab** et **V** gardent la mini-carte à portée de main. Les [contrôles PC](essais.md#version-windows-062) couvrent le retour à la tour et à la Cité.
 
-**À conserver pour la suite.** Garder les ouvertures de la mesa, les perspectives de la rue sud, la pièce haute du bâtiment oriental à prévoir avec vue sur la place et les raccords du plateau autour de cette première vallée. Les quartiers au-delà de la zone construite, les autres villes et les intérieurs du 002 restent à réaliser. Pour toute nouvelle planche du roman ou de l’animé, reprendre la comparaison depuis les points d’intérêt correspondants. Aucune image protégée n’entre dans les ressources du jeu.
+**À conserver pour la suite.** Garder les ouvertures de la mesa, les perspectives de la rue sud, le dégagement de la fenêtre haute du bâtiment oriental sur la place et les raccords du plateau autour de cette première vallée. Les quartiers au-delà de la zone construite, les autres villes et les intérieurs hors d’Urbus restent à réaliser. Pour toute nouvelle planche du roman ou de l’animé, reprendre la comparaison depuis les points d’intérêt correspondants. Aucune image protégée n’entre dans les ressources du jeu.
+
+### De la maison du nord à la crête
+
+**En partant de la place.** Longez la rue vers le nord. Au bout de 62 m, tournez à gauche, remontez la venelle et prenez de nouveau à gauche. Sur le battant de la dernière maison, cherchez le losange bleu au-dessus du heurtoir. **E** ouvre la maison. Le même emblème signale une pierre au ras du sol. Approchez, pressez **E** puis passez dans l’axe en regardant vers les marches. Le personnage se baisse automatiquement. **L** allume la lanterne.
+
+| [Maison du nord, depuis la venelle](passages/urbus_approche_maison.png) | [La cache après déplacement du panneau](passages/urbus_cache_ouverte.png) |
+|---|---|
+| [![Montants de grès et heurtoir sous le losange](passages/urbus_approche_maison.png)](passages/urbus_approche_maison.png) | [![Le premier nez de marche apparaît derrière la pierre](passages/urbus_cache_ouverte.png)](passages/urbus_cache_ouverte.png) |
+
+**La galerie.** Comptez vingt marches jusqu’au premier coude. Suivez les traverses éclairées sur 66 m, puis pressez **E** au pied du puits pour gravir l’échelle. Une deuxième pression inverse le sens. Sur la crête, vous faites face au premier pont. La trappe sous vos pieds ramène dans le puits avec **E**. La halte garde la position, le regard et l’état du panneau à l’intérieur. En marche, la mini-carte passe au dessin de la galerie. **M → 002 · Urbus → Passages** ouvre le [plan du nord](passages/urbus_plan_galerie.png), repères 20 à 23.
+
+| [Au bas des marches, vers l’ouest](passages/urbus_galerie_nord.png) | [Depuis le fond du puits](passages/urbus_puits.png) |
+|---|---|
+| [![Traverses et lits de pierre du premier couloir](passages/urbus_galerie_nord.png)](passages/urbus_galerie_nord.png) | [![Échelle de bois, ferrures et lumière du jour](passages/urbus_puits.png)](passages/urbus_puits.png) |
+
+**Au débouché du puits.** Depuis (−50, 40, −139) dans le repère d’Urbus, viser le disque au sud-sud-est. Les deux vues du jeu ont la même position. Le premier pont rejoint le disque au-dessus de l’arche. Les toits en contrebas servent de repères au retour.
+
+| [Première passerelle en plein jour](passages/urbus_haut_du_puits.png) | [Même vue en appuyant sur F6](passages/urbus_haut_du_puits_soir.png) |
+|---|---|
+| [![Première passerelle et lueur de la place](passages/urbus_haut_du_puits.png)](passages/urbus_haut_du_puits.png) | [![Les premières lanternes et les toits au couchant](passages/urbus_haut_du_puits_soir.png)](passages/urbus_haut_du_puits_soir.png) |
+
+**Sources et limites.** Le livret [Curable Pain](https://sao-p.net/bddvd/) en traduction place une maison abandonnée au nord. Il décrit le mur mobile, l’ouverture de 80 cm sur 1 m, les vingt marches, la galerie et l’échelle de bois. L’estimation de la montée autour de 50 m reste en [C057 et D171](../cartes/002-v1/donnees/README.md). Le [plan V1](../cartes/002-v1/donnees/interieurs.json) place les deux extrémités de l’échelle à la même abscisse, de −1 m à +40 m. Les 41 m de montée et les six coudes suivent ce choix. Le décor de la pièce, les sept côtés du motif, la trappe et les éclairages sont propres au projet. Aucune planche consultée n’établit leur dessin. Le [tutoriel Blender sur les répétitions à pas constant](https://docs.blender.org/manual/id/4.5/modeling/modifiers/generate/array.html) a servi pour les vingt girons de 30 cm et les 128 barreaux. Les contacts suivent une rampe qui se termine sur le dernier giron avant le virage.
+
+### La pièce haute du temple
+
+À l’est de l’arche, traversez les deux vantaux ouverts. La première volée suit le mur sud. Sur le palier oriental, traversez la nef puis remontez vers l’ouest. Chaque volée compte 23 marches. La [carte de la nef](passages/urbus_plan_nef.png) et les repères 24 et 25 montrent le trajet et la fenêtre.
+
+| [Entre les vantaux, regard vers l’est](passages/urbus_nef_entree.png) | [Première montée, mur sud](passages/urbus_nef_escalier.png) |
+|---|---|
+| [![Voûte bleue, tribune et suspensions](passages/urbus_nef_entree.png)](passages/urbus_nef_entree.png) | [![Main courante et palier oriental](passages/urbus_nef_escalier.png)](passages/urbus_nef_escalier.png) |
+
+Le [récit de l’Interlude](../../etages/002.md) place à l’est de la place une salle haute avec fenêtre. Depuis (34, 11, 0), à 1,67 m au-dessus du sol, regardez plein ouest, inclinaison de −11,1°. L’arche se présente de profil. Au centre, la lueur bleue et le cercle au sol indiquent l’axe du portail. Les deux volées, le nombre de marches, le palier et les hauteurs sont des choix de la V1. La scène de la fenêtre de Taran, en L004, relève d’un autre lieu.
+
+| [Place depuis la chambre](passages/urbus_nef_fenetre.png) | [Même fenêtre au couchant](passages/urbus_nef_fenetre_soir.png) |
+|---|---|
+| [![Profil de l’arche et ombre sur le dallage](passages/urbus_nef_fenetre.png)](passages/urbus_nef_fenetre.png) | [![Lumières de la place et soleil au-dessus du rempart](passages/urbus_nef_fenetre_soir.png)](passages/urbus_nef_fenetre_soir.png) |
+
+La rosace occupe désormais le fronton au-dessus de la baie. L’encadrement bleu et or, les arcs et les joints des claveaux s’appuient sur le [tutoriel de construction d’arcs dans Blender](https://cgian.com/blender-arch/). Le verre arrête la capsule. Le [contrôle des visées](essais.md#la-maison-du-nord-et-la-nef) vérifie séparément le dégagement devant et derrière lui. La promenade conserve les signets locaux et le retour à la Cité.
 
 ### Les premières pistes autour d’Urbus
 

@@ -112,13 +112,23 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		ici=Vector2.INF
 	if not site.is_empty():
 		var haut:=galerie.sur_crete(p)
-		if ici==position_xz and cap==direction and galerie.trace==afficher_trace and galerie.en_haut==haut: return
+		var vue_locale:=""
+		if site=="Urbus" and galerie.plan.has("plans_urbus"):
+			var locale:Vector3=p-passages.salle.position
+			if passages.galerie.active(): vue_locale="galerie"
+			elif locale.x>33.45 and locale.x<52.49 and absf(locale.z)<6.99 and locale.y<14.25: vue_locale="nef"
+		if ici==position_xz and cap==direction and galerie.trace==afficher_trace and galerie.en_haut==haut and galerie.interieur==vue_locale: return
 		ici=position_xz
 		cap=direction
 		fenetre.size=size
 		galerie.size=size
 		galerie.trace=afficher_trace
 		galerie.suivre(ici,cap,niveau,haut)
+		galerie.interieur=vue_locale
+		if not vue_locale.is_empty():
+			galerie.pas=(29. if vue_locale=="galerie" else 19.)/size.x
+			galerie.centre=galerie.ici
+			galerie.queue_redraw()
 		pas=galerie.pas
 		centre=galerie.centre+Vector2(galerie.plan.centre[0],galerie.plan.centre[2])
 		queue_redraw()

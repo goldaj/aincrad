@@ -104,7 +104,18 @@ def verifier_traversee(art=ART):
 def verifier_abords(art, vallee):
     """Contrôle léger lors de la livraison, sans dépendance de dessin."""
     pistes = vallee["pistes"]
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 19
+    nord = vallee["galerie"]["axe"]
+    plans = vallee["plans_urbus"]
+    if (len(nord) != 12 or nord[0] != [-44, 3, -92] or nord[2] != [-50, 3, -95]
+            or nord[3] != [-50, -1, -101] or nord[-2:] != [[-50, -1, -139], [-50, 40, -139]]
+            or vallee["ponts"][0] != [-50, -139]
+            or plans["galerie"]["ligne"] != [[x, z] for x, _, z in nord]
+            or plans["galerie"]["escaliers"] != [[2, 3, 20]]
+            or plans["nef"]["escaliers"] != [[2, 3, 23], [4, 5, 23]]
+            or plans["nef"]["ligne"][-1] != [34, 0]
+            or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
+        raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 25
             or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]

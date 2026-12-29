@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La maison du nord et la nef
+
+Le 29 décembre, essais sur le projet après l’ouverture des [deux passages d’Urbus](passages.md#de-la-maison-du-nord-à-la-crête). À la première descente, le retour de la paroi de l’escalier coupait le premier coude. Après recoupe, six pas de simulation restaient sans appui au changement de direction. La tangence de la capsule sur la pente faisait perdre quelques centimètres à la sortie latérale. La rampe s’arrête à présent sur les derniers 24,4 cm de marche, avant le virage. Sur le trajet final, 73,14 m à l’aller, 73,10 au retour, aucun choc, aucune perte d’appui et aucun rattrapage. Écart vertical mesuré aux points de contrôle inférieur à 3 mm.
+
+Le trajet complet de la rue du nord au disque, le retour par l’échelle et la visite de la nef passent 36 contrôles, y compris le demi-tour à la montée et la reprise d’une halte enregistrée au fond. Les deux sols restent aux mêmes coordonnées qu’en V1, avec les contacts de la surface suspendus dans la galerie. La nef est directement reliée à la place. Quatre rayons depuis les yeux traversent l’ouverture jusqu’au voisinage de l’arche. Le premier essai s’arrêtait au contact du verre. Le second contrôle la position du vitrage, les limites de l’ouverture puis le reste du segment. Aucune collision dans les deux volées, 51,63 m au retour.
+
+L’album comprend 18 vues pour 55 contrôles. Un défaut d’automatisation accédait à l’ancien bouton des passages après l’ouverture directe du plan par **M**. Le contrôle utilise maintenant le même plan que le visiteur. Une dernière reprise du [plan de la nef](passages/urbus_plan_nef.png) a déplacé l’annotation de la fenêtre qui sortait du cadre. La série dédiée à la nef passe 16 contrôles pour cinq images.
+
 ## Coût des pâtures après le pont
 
 Sur le binaire du 29 décembre, trois passages par version en alternant l’ordre sur la GTX 1070. Même contenu, mêmes directions, profil Équilibré à 100 %, 144 images par station. Pour répéter le trajet, ajouter `--savane --pont` à `--abords --cadence --mesure=2`. Le lot précédent est `d7acf8e`. Le suivant regroupe les pailles par carrés de 96 m après le choix de détail dans chaque maille de 32 m. Le [tutoriel Godot sur les MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) signale le compromis entre le regroupement et l’élimination des éléments hors champ. Les tiges proches gardent leur découpage. Les médianes de chaque mesure portent sur les trois passages.
@@ -18,6 +26,10 @@ Sur le binaire du 29 décembre, trois passages par version en alternant l’ordr
 | Bosquet | 343 → 344 | 15,90 → 15,76 | 19,58 → 16,34 |
 
 La charge varie même là où le nombre d’appels ne change pas. Le PC est partagé, avec notamment des exports pendant certains essais. L’amélioration des temps ne peut pas être attribuée au seul regroupement. Le bosquet atteint encore 15,38 millions de primitives. Sur 214 groupes et quatre profils, les contrôles portent sur 3 092 360 décisions de visibilité. La première tentative de lecture des matrices sans rendu a retourné des identités. Dans ce mode on vérifie les effectifs, les modèles et les seuils. Le passage graphique relit aussi les axes et positions de 291 376 exemplaires sélectionnés au cours de la visite, retours et grands sauts compris. Les deux tests sont complémentaires.
+
+### Export Windows des pâtures
+
+Exécutable du chantier `decors/002-reliefs` au code de `5c82353`, après les corrections d’instrumentation. Les quinze contrôles de chargement passent aussi bien en mode sans rendu que sur le bureau graphique séparé. Les 291 376 transformations sont lues dans le second passage. Contrôles sur ce binaire, sans écart relevé au pont (35), aux abords (169), sur la liaison par les vingt niveaux (162), aux raccords (45), à l’ouest (37) et en stéréo simulée (37). L’archive locale de 798 596 098 octets contient 14 fichiers vérifiés. SHA-256 `c2ea1ef5c9041d9b98da6f50573cc861d00281ba14732c39d9e11e78945758c8`. Elle précède l’ouverture de la maison du nord. Validation sur casque réel et sur le PC de référence Ultra en attente.
 
 ## Finition du creux et de la faille · Phase 7
 

@@ -77,6 +77,9 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
 python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --album --arrivee
 python -B outils/plateau/couture_002.py --racine . --sud
 python -B outils/horunka/controle_isole.py $jeu "$essai\pont" -- --abords --pont
+python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" -- --abords --galerie
+python -B outils/horunka/controle_isole.py $jeu "$essai\maison" -- --abords --galerie --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\nef" -- --abords --nef --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\faille" -- --abords --album --pont
 python -B outils/horunka/controle_isole.py $jeu "$essai\savane" -- --abords --savane
 python -B outils/horunka/controle_isole.py $jeu "$essai\vallon" -- --abords --album --savane

@@ -23,10 +23,11 @@ func lire() -> Dictionary:
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
+	if d.niveau==0 and d.get("galerie",false)==true: return "Galerie du nord"
 	return "Urbus" if d.niveau==0 else "Tour %02d"%int(d.niveau)
 
 func disponible(p:Node) -> bool:
-	return (p.niveau>0 or p.vallee!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0
+	return (p.niveau>0 or p.vallee!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
 
 func retenir(p:Node) -> Error:
 	if not disponible(p): return ERR_UNAVAILABLE
@@ -34,6 +35,9 @@ func retenir(p:Node) -> Error:
 	var d:={"format":"aincrad.halte/1","lieu":"001.tour" if p.niveau>0 else "002.urbus",
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
+	if p.galerie.active():
+		d["galerie"]=true
+		d["ouverte"]=p.galerie.ouverte
 	var f:=FileAccess.open(chemin+".tmp",FileAccess.WRITE)
 	if not f: return FileAccess.get_open_error()
 	if not f.store_string(JSON.stringify(d)): return ERR_FILE_CANT_WRITE
@@ -57,11 +61,19 @@ func reprendre(p:Node) -> void:
 	if not p.actif(): return
 	var salle:Node3D=p.salle
 	var q:=salle.position+Vector3(d.x,d.y,d.z)
+	if n==0 and d.get("galerie",false)==true:
+		p.galerie.entrer(p)
+		if d.get("ouverte",false)==true: p.galerie.ouvrir(true)
+		p.galerie.baisser(p.joueur,q-salle.position)
+		p.joueur.placer(q,d.cap,d.tangage,true)
 	# Attendre la publication des collisions avant de valider le sol exact.
 	await p.get_tree().physics_frame
 	if not is_instance_valid(salle) or p.salle!=salle: return
 	var sol:Vector3=p.appui(q+Vector3.UP*.43)
 	if not sol.is_finite() or absf(q.y-sol.y)>.19 or not p.joueur.accessible(sol):
+		if p.galerie.active():
+			p.galerie.fermer(p)
+			p.joueur.placer(salle.position+p.galerie.PORTE+Vector3.UP*.059,PI*.5,-.05,true)
 		p.jeu.interface.hud.avis("Appui modifié    ·    Reprise au seuil",4.)
 		return
 	p.joueur.placer(sol,d.cap,d.tangage,true)

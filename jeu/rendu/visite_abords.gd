@@ -155,6 +155,14 @@ const VOLS_SAVANE=[
 ]
 
 func _album_urbus() -> void:
+	if "--nef" in controle.args:
+		jeu.interface.hide()
+		await _nef(true)
+		jeu.interface.show()
+		return
+	if "--galerie" in controle.args:
+		await _maison(true)
+		return
 	jeu.interface.hide()
 	var centre:Vector3=passages.salle.position
 	var details:bool="--details" in controle.args
@@ -222,6 +230,12 @@ func _album_urbus() -> void:
 	jeu.interface.show()
 
 func _route() -> void:
+	if "--nef" in controle.args:
+		await _nef(false)
+		return
+	if "--galerie" in controle.args:
+		await _maison(false)
+		return
 	if "--cadence" in controle.args and controle.rendu:
 		await _cadence_abords()
 		return
@@ -234,7 +248,7 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==19 and d.pistes.size()==9 and d.contour.size()==59,"reperes")
+	_ok(d.stations.size()==25 and d.pistes.size()==9 and d.contour.size()==59,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
 	if "--pont" in controle.args:
@@ -692,3 +706,161 @@ func _cadence_abords() -> void:
 		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],11.,pose[2]))
 		joueur.placer(q,atan2(pose[1]-pose[3],pose[2]-pose[4]),-.064,true)
 		await _chronometrer(Vector3.FORWARD)
+
+func _regard_local(nom:String,q:Vector3,tangage:float) -> void:
+	var v:Vector3=q+passages.salle.position-joueur.position
+	_regard(v,tangage)
+	await _attendre(9)
+	await controle._photo("abords_"+nom)
+
+func _plan_local(nom:String,index:int,vues:bool) -> void:
+	var ui:Control=jeu.interface
+	if vues: ui.show()
+	controle._touche(KEY_M)
+	_ok(ui.souterrain=="Urbus" and ui.lieux_002.size()==25,"passages_002")
+	if ui.souterrain!="Urbus" or ui.lieux_002.size()!=25:
+		controle._touche(KEY_M)
+		return
+	ui.lieux_002[index].pressed.emit()
+	await _attendre(8)
+	_ok(ui.carte.interieur==nom and ui.carte.accent==index and ui.lieux_002[index].visible and ui.carte.selection.size()==6,"plan_"+nom)
+	if vues: await controle._photo("abords_plan_"+nom)
+	controle._touche(KEY_M)
+	Engine.max_fps=0
+	if vues: ui.hide()
+	await _attendre(8)
+
+func _maison(vues:bool) -> void:
+	var base:Vector3=passages.salle.position
+	var g=passages.galerie
+	var d:Dictionary=passages.plan.galerie
+	ident="maison_nord"
+	if vues: jeu.interface.hide()
+	var seuil:Vector3=passages.appui(base+Vector3(-44.,5.,-92.))
+	_ok(seuil.is_finite(),"seuil")
+	if not seuil.is_finite(): return
+	var cour:Array=[[0.,-13.,3.]]
+	for a:Array in passages.plan.annexes[5]: cour.append([a[0],a[1],3.])
+	joueur.placer(base+Vector3(0.,3.051,-13.),0.,-.05,true)
+	await _attendre(14)
+	if not await _chemin("rue_du_nord",cour.slice(0,-1)): return
+	if vues: await _regard_local("approche_maison",Vector3(-46.,3.,-92.),.116)
+	if not await _chemin("seuil_nord",[cour[-1]]): return
+	await _attendre(18)
+	if vues: await _regard_local("porte_nord",Vector3(-46.,3.,-92.),-.084)
+	_ok(passages.trouver()==g.MAISON,"porte")
+	controle._touche(KEY_E)
+	await _attendre(48)
+	_ok(g.active() and joueur.is_on_floor() and not passages.salle.visible,"maison")
+	if not g.active(): return
+	if vues: await _regard_local("piece_nord",Vector3(-50.,3.,-94.2),-.187)
+	if not await _suivre(base+Vector3(-50.,3.,-92.)):
+		_ok(false,"maison_axe")
+		return
+	if not await _suivre(base+Vector3(-50.,3.,-93.54)):
+		_ok(false,"vers_cache")
+		return
+	if vues: await _regard_local("cache",Vector3(-50.,3.,-95.),-.402)
+	_ok(passages.trouver()==g.CACHE and not g.ouverte and g.fermeture.collision_layer!=0,"cache")
+	controle._touche(KEY_E)
+	await _attendre(82)
+	_ok(g.ouverture==1. and g.fermeture.collision_layer==0,"ouverture")
+	if vues: await _regard_local("cache_ouverte",Vector3(-50.,3.,-95.),-.42)
+	var bas:Array=[[-50.,-93.54,3.],[-50.,-94.81,3.]]
+	for k in range(2,d.axe.size()-1):
+		var a:Array=d.axe[k]
+		bas.append([a[0],a[2],a[1]])
+	if vues:
+		if not await _chemin("passage_bas",bas.slice(0,3)): return
+		await _regard_local("degres_nord",Vector3(-50.,0.,-101.),-.577)
+		_ok(joueur.capsules.height<.94 and joueur.camera.v_offset<-.7,"hauteur")
+		if not await _chemin("descente",bas.slice(3,4)): return
+		await _regard_local("galerie_nord",Vector3(-60.,-1.,-101.),-.067)
+		if not await _chemin("recoins",bas.slice(4,8)): return
+		await _regard_local("coude_nord",Vector3(-46.,-1.,-125.),-.023)
+		if not await _chemin("au_puits",bas.slice(8)): return
+	else:
+		if not await _chemin("vers_echelle",bas): return
+	ident="puits"
+	_ok(passages.trouver()==g.ECHELLE and joueur.is_on_floor() and absf(joueur.capsules.height-joueur.HAUTEUR)<.001,"bas")
+	await _plan_local("galerie",22,vues)
+	if vues: await _regard_local("puits",Vector3(-50.,1.,-140.),1.202)
+	controle._touche(KEY_E)
+	await _attendre(325)
+	_ok(g.sens==1 and g.progres>11. and g.progres<24.,"ascension")
+	if vues: await controle._photo("abords_echelle")
+	controle._touche(KEY_E)
+	await _attendre(43)
+	_ok(g.sens==-1,"inversion")
+	controle._touche(KEY_E)
+	await _attendre(861)
+	_ok(not g.active() and passages.salle.visible and joueur.is_on_floor() and joueur.position.distance_to(base+g.HAUT)<.155,"crete")
+	if g.active(): return
+	if vues:
+		await _regard_local("haut_du_puits",Vector3.ZERO,-.279)
+		controle._touche(KEY_F6)
+		await _attendre(10)
+		await controle._photo("abords_haut_du_puits_soir")
+		controle._touche(KEY_F6)
+	var haut:Array=[[-50.,-139.,40.],[0.,0.,40.]]
+	if not await _chemin("pont_nord",haut): return
+	if not await _chemin("pont_nord_retour",haut): return
+	_ok(passages.trouver()==g.TRAPPE,"trappe")
+	controle._touche(KEY_E)
+	await _attendre(1190)
+	_ok(g.active() and g.sens==0 and joueur.is_on_floor() and joueur.position.distance_to(base+g.PALIER)<.138,"descente")
+	if not g.active(): return
+	if not vues:
+		await _verifier_halte()
+		g=passages.galerie
+		if not g.active():
+			_ok(false,"halte_galerie")
+			return
+	if not await _chemin("vers_echelle_retour",bas): return
+	if not await _suivre(base+Vector3(-50.,3.,-92.)):
+		_ok(false,"sortie_maison")
+		return
+	if not await _suivre(base+Vector3(-47.5,3.,-92.)):
+		_ok(false,"entree_rue")
+		return
+	_ok(passages.trouver()==g.RUE,"rue")
+	controle._touche(KEY_E)
+	await _attendre(50)
+	_ok(not g.active() and passages.salle.visible and joueur.is_on_floor() and joueur.position.distance_to(base+g.PORTE)<.156 and joueur.camera.v_offset==0.,"retour")
+	if not await _chemin("rue_du_nord_retour",cour): return
+	await _nef(vues)
+	if vues: jeu.interface.show()
+
+func _nef(vues:bool) -> void:
+	ident="nef"
+	var base:Vector3=passages.salle.position
+	var axe:Array=[[30.,0.,3.],[37.,0.,3.],[37.,5.,3.],[49.,5.,7.],
+			[49.,-4.,7.],[38.,-4.,11.],[38.,0.,11.],[34.,0.,11.]]
+	joueur.placer(base+Vector3(30.,3.053,0.),-PI*.5,0.,true)
+	await _attendre(16)
+	if vues: await _regard_local("nef_entree",Vector3(46.,0.,0.),.266)
+	if not await _chemin("nef_aller",axe.slice(0,3)): return
+	if vues: await _regard_local("nef_escalier",Vector3(49.,7.,5.),.247)
+	if not await _chemin("nef_haute",axe.slice(3)): return
+	var espace:=passages.get_world_3d().direct_space_state
+	var yeux:Vector3=joueur.position+Vector3.UP*joueur.YEUX
+	var libres:=0
+	for cible in [Vector3(0.,6.,0.),Vector3(0.,4.,0.),Vector3(0.,7.,-1.6),Vector3(0.,7.,1.6)]:
+		var rayon:=PhysicsRayQueryParameters3D.create(yeux,yeux.lerp(base+cible,.879),passages.COUCHE)
+		var choc:=espace.intersect_ray(rayon)
+		if not choc.is_empty() and absf(choc.position.x-base.x-33.616)<.016 and absf(choc.position.z-base.z)<1.32 and choc.position.y>11.76 and choc.position.y<13.55:
+			# Le verre de sécurité a un contact à x = 33,616. Vérifier
+			# le cône jusqu'au vitrage puis au-delà, sur la même droite.
+			rayon.from=yeux.lerp(base+cible,(yeux.x-base.x-33.48)/(yeux.x-base.x))
+			choc=espace.intersect_ray(rayon)
+		if choc.is_empty(): libres+=1
+		else: print("Vue interceptée ",cible," à ",choc.position-base)
+	_ok(libres==4,"regard_fenetre")
+	await _plan_local("nef",24,vues)
+	if vues:
+		await _regard_local("nef_fenetre",Vector3.ZERO,-.194)
+		controle._touche(KEY_F6)
+		await _attendre(12)
+		await controle._photo("abords_nef_fenetre_soir")
+		controle._touche(KEY_F6)
+	await _chemin("nef_retour",axe)

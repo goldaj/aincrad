@@ -4,6 +4,8 @@ extends "res://plateau/ensembles.gd"
 const COUCHE := 32
 const Urbus=preload("res://plateau/urbus.gd")
 var vallee:Urbus
+const Galerie=preload("res://plateau/galerie_urbus.gd")
+var galerie:=Galerie.new()
 const MONTEE=301
 const DESCENTE=302
 var niveau:=0
@@ -23,6 +25,8 @@ func _bas() -> Vector3:
 
 func _palier(p:Vector3) -> int:
 	if vallee:
+		var action:=galerie.proche(p-salle.position)
+		if action>=0 or galerie.active(): return action
 		var q:=p-salle.position-vallee.position(Urbus.FALAISE)
 		return DESCENTE if absf(q.y)<.51 and absf(q.x)<2.05 and absf(q.z)<1.46 else -1
 	var ici:=p-salle.position
@@ -99,6 +103,7 @@ func actif() -> bool:
 	return not site.is_empty()
 
 func titre() -> String:
+	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
 	if vallee or niveau>1: return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
@@ -138,11 +143,13 @@ func trouver() -> int:
 
 func _indication(id:int) -> String:
 	if id<0:
+		if galerie.active(): return ""
 		if vallee:
 			var vue:Vector3=joueur.mobile.global_position if joueur.libre else joueur.position
 			if vallee.au_bord(vue-salle.position): return "Limite de la vallée    ·    M   Carte"
 		return ""
 	var bouton:="E / B" if joueur.manette>=0 else "E"
+	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
 	if id==MONTEE:
 		# Le regard porte déjà vers le nouvel escalier après une descente.
 		var haut:=_haut()
@@ -166,18 +173,32 @@ func _indication(id:int) -> String:
 	return bouton+"    "+(("Sortir    ·    "+SEUILS[id][3]) if actif() else ("Entrer    ·    "+SEUILS[id][2]))
 
 func demander() -> void:
+	if galerie.sens:
+		galerie.sens=-galerie.sens
+		joueur.tangage=-joueur.tangage
+		joueur.camera.rotation.x=joueur.tangage
+		return
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
+		if bascule==Galerie.CACHE:
+			galerie.ouvrir()
+			bascule=-1
+		elif bascule==Galerie.ECHELLE:
+			galerie.grimper(self,1)
+			bascule=-1
 		if bascule>=0: joueur.velocity=Vector3.ZERO
 
 func transition(dt:float) -> bool:
 	var hud:Control=jeu.interface.hud
+	if galerie.active() and fondu<=0. and bascule<0 and galerie.avancer(self,dt): return true
 	if bascule>=0:
 		fondu=minf(1.,fondu+dt*5.2)
 		if fondu>=1.:
 			var id:=bascule
 			bascule=-1
-			if id==MONTEE or id==DESCENTE:
+			if vallee and id>=Galerie.MAISON and id<=Galerie.CRETE:
+				galerie.changer(self,id)
+			elif id==MONTEE or id==DESCENTE:
 				changer_niveau(1 if id==MONTEE else -1)
 			elif actif():
 				sortir(id)
@@ -192,6 +213,12 @@ func transition(dt:float) -> bool:
 
 func lieu(p:Vector3) -> String:
 	if not actif(): return ""
+	if galerie.active():
+		var q:=p-salle.position
+		if q.z< -137. and q.x< -48.: return "Puits de la crête"
+		if q.z< -100.: return "Galerie du nord"
+		if q.z< -95.: return "Les vingt marches"
+		return "Maison du nord"
 	var ici:=Vector2(p.x-salle.position.x,p.z-salle.position.z)
 	var mini:=9.4
 	var nom:=""
@@ -272,6 +299,7 @@ func _coque(banque:Dictionary) -> void:
 	salle.add_child(corps_fixe)
 	for nom:String in banque:
 		var mesh:Mesh=banque[nom]
+		if vallee and (nom.begins_with("Galerie") or nom.begins_with("AppuisGalerie")): continue
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
@@ -341,6 +369,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if not actif(): return
 	var q:=oeil-salle.position
 	lanterne.position=q+Vector3.DOWN*.16
+	if galerie.active(): return
 	if vallee: vallee.suivre(q)
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
@@ -503,6 +532,7 @@ func sortir(id:int) -> void:
 	jeu.journal.ecrire("sortie_passage",{"repere":id})
 
 func liberer(en_chaine:=false) -> void:
+	galerie.fermer(self)
 	bascule=-1
 	fondu=.0
 	jeu.interface.hud.voile=.0

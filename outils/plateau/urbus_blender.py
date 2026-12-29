@@ -47,6 +47,8 @@ import urbus_falaise as falaise
 import urbus_abords as abords
 import urbus_savane as savane
 import urbus_pont as pont
+import urbus_galerie as galerie
+import urbus_nef as nef
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -648,11 +650,22 @@ class Urbus:
 
     def temple(self, p):
         o = self.lot("Sanctuaire", "Place")
-        o.bloc(p + Y * 5.6, (19, 11.38, 14), "f2d5a5", CHAUX)
-        self.corps(p + Y * 5.65, (19, 11.44, 14))
-        self.masque(p + Y * 5.61, (18.57, 10.994, 13.701))
-        for h in (0.62, 4.99, 10.99):
-            o.bloc(p + Y * h, (19.71, 0.56, 14.61), "c69d6a", GRÈS)
+        # Portail et fenêtre occidentale conservent leur dégagement jusque
+        # dans les moulures. L'intérieur et ses appuis sont dans urbus_nef.
+        assert (p - v(43, 3, 0)).length < .01
+        for s in (-1, 1):
+            o.bloc(p + Z * 6.94 * s + Y * 5.6, (19, 11.38, .12), "f2d5a5", CHAUX)
+            for h in (.62, 4.99, 10.99):
+                o.bloc(p + Z * 7.087 * s + Y * h, (19.71, .56, .433), "c69d6a", GRÈS)
+            for bas, haut, demi in [(-.09,4.5,2.1),(4.5,8.76,0.),(8.76,10.55,1.32),(10.55,11.29,0.)]:
+                o.bloc(p-X*9.44+Z*s*(7+demi)*.5+Y*(bas+haut)*.5,
+                       (.12,haut-bas,7-demi),"f2d5a5",CHAUX)
+            o.bloc(p-X*9.618+Y*.62+Z*s*4.55,(.472,.56,4.9),"c69d6a",GRÈS)
+        o.bloc(p+X*9.44+Y*5.6,(.12,11.38,14),"f2d5a5",CHAUX)
+        for h in (.62, 4.99, 10.99):
+            o.bloc(p+X*9.618+Y*h,(.472,.56,14.61),"c69d6a",GRÈS)
+        for h in (4.99,10.99):
+            o.bloc(p-X*9.618+Y*h,(.472,.56,14.61),"c69d6a",GRÈS)
         for s in (-1, 1):
             o.poutre(p + Y * 15.32, p + Z * s * 7.77 + Y * 11.37, 0.46, "486478", ARDOISE, 20.36)
             o.face(
@@ -673,7 +686,13 @@ class Urbus:
                 t = p + Z * s * 7.133 + X * (j - 2) * 3.38
                 arc(o, t + Y * 8.89, X, 0.943, 0.253, 0.57, "d9b06d", n=9)
         q = p - X * 9.71
-        o.bloc(q + Y * 2.666, (0.58, 5.6, 4.28), "724738", BOIS)
+        for s in (-1, 1):
+            # Vantaux ouverts contre les joues de l'entrée.
+            t = q - X * 1.098 + Z * s * 2.208
+            o.bloc(t + Y * 2.22, (2.173, 4.41, .16), "724738", BOIS)
+            self.corps(t + Y * 2.22, (2.173, 4.41, .155))
+            for h in (.35, 1.78, 4.09):
+                o.bloc(t + Y*h, (2.189, .119, .197), "c6974a", LAITON)
         arc(o, q + Y * 4.517, Z, 2.147, 0.62, 1.28, "f8dc9c")
         for s in (-1, 1):
             t = q + Z * 2.41 * s
@@ -887,30 +906,21 @@ class Urbus:
         p = v(33, 3, 0)
         o = self.lot("Menuiseries", "Place")
         for s in (-1, 1):
-            t = p + s * Z * 1.02
+            # Les lames suivent maintenant les vantaux ouverts de la nef.
+            t = v(32.192, 3., s*2.208)
             for i in range(6):
-                o.bloc(
-                    t - X * 0.071 + Z * (i - 2.5) * 0.331 + Y * 2.69,
-                    (0.123, 5.417, 0.315),
-                    "76503b" if i % 3 else "673c28",
-                    BOIS,
-                )
-            for h in (0.33, 1.671, 3.579, 4.472):
-                o.bloc(t - X * 0.161 + Y * h, (0.11, 0.19, 2.079), "624536", FER)
+                q = t + X * (i-2.5)*.352 - Z*s*.081
+                o.bloc(q+Y*2.195,(.343,4.369,.028),"76503b" if i%3 else "673c28",BOIS)
+            for h in (.35,1.78,4.09):
+                o.bloc(t - Z*s*.103 + Y*h,(2.149,.124,.046),"624536",FER)
                 for k in range(6):
-                    o.boule(
-                        t - X * 0.231 + Y * h + Z * (k - 2.5) * 0.324,
-                        (0.053, 0.046, 0.048),
-                        "d4ad63",
-                        LAITON,
-                        6,
-                        3,
-                    )
-            for z in (0.063, 1.947):
-                o.bloc(p + Z * z * s - X * 0.157 + Y * 2.681, (0.126, 5.48, 0.133), "b18041", LAITON)
-            t = p - X * 0.293 + Z * 0.348 * s + Y * 1.641
-            anneau(o, t, Z, Y, 0.212, 0.04, "e4bd7a", LAITON, 18)
-            o.boule(t + Y * 0.215, (0.156, 0.116, 0.122), "d3a454", LAITON)
+                    o.boule(t-Z*s*.133+Y*h+X*(k-2.5)*.343,
+                            (.051,.047,.046),"d4ad63",LAITON,6,3)
+            for x in (-1.015,1.015):
+                o.bloc(t+X*x-Z*s*.101+Y*2.203,(.128,4.39,.102),"b18041",LAITON)
+            t = t - Z*s*.172 - X*.64 + Y*1.41
+            anneau(o,t,X,Y,.187,.041,"e4bd7a",LAITON,18)
+            o.boule(t+Y*.187,(.151,.116,.122),"d3a454",LAITON)
             t = p - X * 1.663 + Z * s * 4.186
             self.poser("Parterre", t, 0, 0.786)
             self.appuis.fut(t - Y * 0.157, t + Y * 0.538, 1.281, 1.236, "ffffff", n=12)
@@ -985,6 +995,8 @@ class Urbus:
         metiers.installer(self)
         savane.installer(self)
         pont.installer(self)
+        galerie.installer(self)
+        nef.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         ouest = {
