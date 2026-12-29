@@ -178,3 +178,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **29 décembre, manga en couleurs :** [KCOMVERT002](mangas.md#la-forêt-les-canaux-et-les-ruines-dans-progressive) : début du deuxième chapitre, scènes réelles/oniriques exclues ; hébergement et rue datés du 19 novembre 2022, premier étage probable, lieu non nommé. 1 906 sources / 1 722 URL, aucun score ou plan nouveau.
 
 **29 décembre, Minecraft :** [FMCENDER](../cartes/lecteurs.md#contrôles-de-provenance-de-trois-cartes-minecraft-28-décembre), galerie du même créateur que FMCLEF (Lerfing), neuf images sans localisation vérifiée. 1 907 sources / 1 723 URL, 154 propositions inchangées. Aucun score, plan ni fichier copié.
+
+**29 décembre, Echoes :** EOMNINJA1/2, deux aperçus cartographiques publics réellement examinés, avec catégories distinctes (indications de limites, entrées de donjon, objets, etc.). [Dossier Echoes](echoes.md#ce-qui-a-été-consulté). 1 909 sources / 1 725 URL, 154 propositions inchangées. Aucun score, plan, cote ou média copié.
