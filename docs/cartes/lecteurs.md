@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**157 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**158 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 50 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 51 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1574,6 +1574,18 @@ Le guide distingue la taille de la Cité du Départ et une population plus nombr
 **Limite** — La superficie relative est étayée. La densité ressentie et le nombre total de résidents sont des mesures différentes.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [D207](../divergences.md#d207)
+
+### F160 · Galeries alvéolaires et donjon latéral
+
+**Variante** · Irbrowncow · Craft v17 · texte<br>
+[Algade Insect Tunnels](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1713-766c-b347-4238c23f110b) · [Algade Quarry Gut](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-140b-7e84-bfa9-a0d6871972c9)
+
+La campagne D&D imagine sous les remparts d'une cité-ruche un réseau de galeries en alvéoles, parois d'aspect papyracé, carrefours éclairés et voiles de toile vers la profondeur. Une zone plus profonde est nommée ; un autre donjon latéral est associé à une carrière mais sans géométrie publique.
+
+**Usage proposé** — Comparer comme variante une circulation souterraine à galeries distinctes, transitions de matière et lumière ponctuelle, sans importer la cité-ruche ni les noms propres.<br>
+**Limite** — Le premier SAO atteste Algade, ses axes, venelles et commerces ; aucune ruche ni liaison vers un donjon sous les remparts n'est établie. La carrière n'est qu'une mention nominale : aucun tracé, accès, cote ou orientation. Les deux fiches appartiennent à la même campagne v17 et ne constituent pas deux témoins indépendants ; texte public lu le 29 décembre, droits propres à la campagne non établis, aucun visuel copié.
+
+**Contrôle** — [Fiche 50](../../etages/050.md) · [Material](../sources/material.md#50--du-grand-axe-aux-ruelles) · [T1/F1](../lectures.md#concordance-des-exemplaires).
 
 [Retour aux étages](#accès-par-étage)
 
