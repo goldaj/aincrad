@@ -1,7 +1,7 @@
 titre|Collinia, le colisée et le dôme
 accroche|À Collinia, le portail débouche face au colisée ouvert sur le ciel. De larges canaux séparent les îlots de pierre claire. Au-delà des terrasses, la tour noire renferme une autre salle de largeur comparable, sous un dôme fermé.
 choix|Les grands blocs blancs, les temples, les canaux et le colisée devant le portail viennent du texte japonais. Je choisis deux volumes séparés. L’arène est en ville. Le dôme est tout en haut du labyrinthe. La route de surface qui les relie est inventée. Le transfert ponctuel jusqu’à la galerie ne constitue pas un chemin permanent.
-reserve|Distinguer ciel ouvert, piste ocre, couloirs grillés et accès opposés du colisée de la porte sombre, des deux files de colonnes et du dôme de la tour. Conserver les gradins uniquement dans le colisée. L’escalier axial intérieur ne fournit ni destination certaine ni hauteur des constructions.
+reserve|Distinguer ciel ouvert, piste ocre, couloirs grillés et accès opposés du colisée de la porte sombre, des deux files de colonnes et du dôme de la tour. Conserver les gradins uniquement dans le colisée. Sous le dôme, ménager des vues sur les petites surfaces à différentes hauteurs autour du pied évasé. Le motif de voûte ne prouve aucune ouverture. L’escalier et sa double porte ne fournissent ni destination certaine ni hauteur des constructions.
 sol craie 19 29 24 terre
 p seuil -1680 -180 seuil 11 1 11/16 -|Porte du plateau clair|Les dernières marches venant du 74ᵉ donnent sur un tronçon de voie blanche. Le premier canal se devine derrière deux portiques.
 p collinia -410 0 quais 528 1 62/81 1,5,9,10|Collinia|Des îlots rectangulaires occupent un peu plus d’un kilomètre de côté. Les gros blocs équarris et les façades à colonnes se reflètent dans les canaux.
@@ -20,8 +20,8 @@ p eaux -1030 1250 eau 347 2 7/12 -|Bassin des nefs|Une nappe calme reflète les 
 p ruine 892 858 colonnes 75 2 7/13 -|Dernier portique blanc|Derrière les colonnes claires, les terrasses de tuf se raréfient. La pierre lisse et sombre prend le relais au pied de la tour.
 p tour 1640 60 tour 105 1 54/73 2,3,6,7,8|Tour d’obsidienne|La pierre polie aux reflets profonds et translucides se charge d’humidité. Les circulations atteignent tout en haut une salle fermée, distincte du colisée.
 p colonnes 1595 94 vue 26 2 66/77 4,8,13,14|Tour · Double file de piliers|Un large dégagement avant la salle permet l’arrivée ponctuelle par transfert. Le couloir entre deux rangées de gros supports conduit à une porte à losanges.
-p dome 1640 38 vue 67 1 72/77 2,3,6,7,13|Tour · Dôme terminal|La largeur utile est comparable à celle de la piste du colisée. La grande hauteur, le sol gris et les bandes bleu sombre et brunes entourent un espace fermé. Le point est projeté sur la tour.
-p volee 1698 38 vue 12 3 49/61 13|Tour · Escalier axial|Les marches du fond se détachent devant la paroi courbe. Leur destination reste ouverte.
+p dome 1640 38 vue 67 1 72/77 2,3,6,7,13|Tour · Dôme terminal|La largeur se compare à celle de la piste du colisée. L’animé montre un sol gris porté, des surfaces à plusieurs hauteurs et un motif pâle au sommet. Les bandes effilées de la voûte guident la coupe. Le rouge intense appartient à une scène particulière. Le point est projeté sur la tour.
+p volee 1698 38 vue 12 3 49/61 13|Tour · Escalier axial|Une volée droite monte du sol central à une double porte dans la paroi. Je laisse les côtés dégagés comme à l’image. Le nombre de marches, le niveau et la destination ne sont pas établis.
 t 1 2 3|Des blocs blancs à l’obsidienne
 r dalles 8 seuil -1250,-120 -938,0|Des premières marches au quai
 r rue 10 -938,0 -805,0 -674,0 portail -146,0 118,0|La grande voie du portail
@@ -74,4 +74,5 @@ j colisee AJ10-0180000
 j piste AJ10-0205000
 j portail AJ13-0995000 AJ13-1020000 AJ13-1055000
 j colonnes AJ13-1075000 AJ13-1080000
-j dome AJ13-1150000
+j dome AJ13-1150000 AJ14-0155000 AJ14-0230000 AJ14-0260000 AJ13-1225000
+j volee AJ14-0240000

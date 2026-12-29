@@ -18,7 +18,7 @@ p porche -1590 -180 porte 17 2 70/79 8,10,12,13,20|Le portique dans la roche|Des
 p tour -1680 -180 tour 83 1 85/78 2,4,8,10,12,13,20|Tour du labyrinthe|La masse cylindrique monte à la dalle. Le calcaire roux du dessin garde la teinte chaude commune aux lectures. En haut, une autre pierre diffuse une lueur froide.
 p repos -1655 -171 vue 15 3 53/68 6,15,17,25|Tour · Salle de repos|Dans la tour, un couloir ouvre sur une grande salle où deux murs se font face. Le point représente la superposition des niveaux, sans cote verticale ni numéro interne.
 p voies -1695 -155 vue 27 3 28/67 20,21,22,23,25|Tour · Voies suspendues|Les rubans blancs de l’animé se croisent entre des appuis aux stries colorées. J’en conserve l’ambiance dans les circulations, sans reconstruire le tracé de la carte cyan.
-p galerie -1656 -207 vue 12 3 55/72 10,16,23|Tour · Galerie supérieure|De minces nappes d’eau recouvrent le sol sous les deux files de piliers. Les pierres bleutées conduisent aux battants de fer.
+p galerie -1656 -207 vue 12 3 55/72 10,16,23|Tour · Galerie supérieure|De minces nappes d’eau recouvrent le sol sous les deux files de piliers. Les pierres bleutées conduisent aux battants de fer. L’ogive de l’animé donne l’aspect du seuil. La salle derrière la porte garde le rectangle du roman traduit malgré les joints circulaires de l’adaptation.
 p salle -1707 -194 vue 31 2 58/69 3,7,10,16,17,28|Tour · Salle bleue|Au dernier niveau, une salle rectangulaire sépare la grande porte du centre. Le dégagement vers le 75ᵉ commence dans un coin. La position du point reste une adresse dans la tour.
 p mare 370 -1220 eau 257 2 6/11 -|Mare aux rayons|Une clairière au nord capte les derniers rais du jour. Le couvert descend jusqu’à la surface.
 p abri -735 -1190 tentes 45 2 7/12 -|Bivouac des fougères|Des toiles sombres suivent un demi-cercle au pied des grands arbres. Une ouverture donne sur le chemin du retour.
@@ -66,6 +66,6 @@ j obelisques AJ08-0840000
 j porche AJ08-1198000
 j tour AJ08-0825000 AJ08-1200000 AJ08-0080000
 j repos AJ09-0162000 AJ09-0170000
-j voies AJ09-0330000 AJ09-0460000 AJ09-0550000 AJ09-0580000
-j galerie AJ08-1250000 AJ09-0000000 AJ08-1270000
+j voies AJ09-0330000 AJ09-0460000 AJ09-0550000 AJ09-0580000 AJ08-1242000 AJ09-0510000
+j galerie AJ08-1250000 AJ09-0000000 AJ08-1270000 AJ09-0634000 AJ09-0639000
 j salle AJ08-1310000 AJ09-0641000 AJ09-0970000 AJ09-1111000 AJ09-0996000

@@ -116,6 +116,12 @@ async function mesure(browser,mobile=false){
     await cliquer("autreniveau:4:18");await aNiveau(18);
     await tour.locator("#renvois button").first().click();await p.locator("#feuille svg").waitFor();
     assert.equal(new URL(p.url()).hash,"#004/plan:dix");
+    await p.locator('#feuille [data-act="autreplan:7:froid"] text').first()[mobile?"tap":"click"]();
+    await arrivee(7);assert.equal(new URL(p.url()).hash,"#007/plan:froid");
+    const inverse=p.locator('#feuille [data-act="autreplan:4:dix"]');
+    if(mobile)await inverse.locator("text").first().tap();
+    else{await inverse.focus();await p.keyboard.press("Enter");}
+    await arrivee(4);assert.equal(new URL(p.url()).hash,"#004/plan:dix");
     await cliquer("niveaux:10");await aNiveau(10);
     await p.keyboard.press("Escape");await p.locator("#volume").waitFor({state:"hidden"});
     assert.equal(new URL(p.url()).hash,"#004/plan:dix");
@@ -332,7 +338,7 @@ async function mesure(browser,mobile=false){
         for(let plan of plans){
           await naviguer("plan:"+plan.id);
           const dessin=document.querySelector("#feuille svg");
-          if(!dessin||Loupe.active()?.id!==plan.id||dessin.querySelectorAll("[data-act]").length!==plan.points.length)
+          if(!dessin||Loupe.active()?.id!==plan.id||dessin.querySelectorAll('[data-act^="lieu:"]').length!==plan.points.length)
             throw Error(k+" · dessin absent "+plan.id);
           if(/NaN|undefined|Infinity/.test(dessin.outerHTML))throw Error(k+" · géométrie invalide "+plan.id);
           for(const el of dessin.querySelectorAll("text")){
@@ -343,8 +349,8 @@ async function mesure(browser,mobile=false){
                 throw Error([k,plan.id,"texte hors cadre",el.textContent,q.x,q.y].join(" · "));
             }
           }
-          for(const [j,g] of [...dessin.querySelectorAll("[data-act]")].entries()){
-            if(g.dataset.act!=="lieu:"+plan.points[j].lieu||!item.noms.some(([id])=>id===plan.points[j].lieu))
+          for(const [j,g] of [...dessin.querySelectorAll('[data-act^="lieu:"]')].entries()){
+            if(g.tabIndex!==0||g.getAttribute("role")!=="link"||!g.getAttribute("aria-label")||g.dataset.act!=="lieu:"+plan.points[j].lieu||!item.noms.some(([id])=>id===plan.points[j].lieu))
               throw Error(k+" · attache "+plan.id);
             compteur.numeros++;
           }

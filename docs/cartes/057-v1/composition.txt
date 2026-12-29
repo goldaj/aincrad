@@ -8,7 +8,7 @@ p marten 410 80 quartier 552 1 59/77 1,3,4,8,11,12|Marten|Les toits de tuiles se
 p place 410 80 portail 8 1 76/72 1,3,4,5|Place circulaire du portail|La rue arrive de l’ouest après le tournant. On entend les heures de la ville à travers la brume. Un petit café borde l’espace du portail.
 p eglise 410 20 eglise 15 2 85/71 5|Maison à la fenêtre ornée|L’édifice de pierre au nord de la place évoque une église. Une fenêtre ornée domine la porte au centre de l’étage, où l’escalier dessert quatre pièces.
 p cafe 375 109 boutique 8 2 76/54 1,5,7|Café du portail|Quelques tables proches du transfert donnent sur la place. Le soleil bas atteint les sièges après avoir éclairé les étages.
-p restaurant 311 44 boutique 13 2 60/72 2,4,8|Restaurant sous les arcades|Une enseigne en saillie marque la salle. Au fond, une table est loin de l’entrée, près de la lumière des hautes baies.
+p restaurant 311 44 boutique 13 2 60/72 2,4,8|Restaurant sous les arcades|Une enseigne en saillie marque la salle. Au fond, une table est loin de l’entrée, près de la lumière des hautes baies. Je retiens les petits carreaux et l’arc du plan de repas pour le décor. Le raccord de l’animé ne fixe pas cette adresse.
 p tournant 318 80 vue 31 2 64/51 4|Le tournant de l’est|Un îlot sépare l’axe du restaurant et le parvis de la place. Le virage découvre la façade de pierre.
 p fontaine 594 264 fontaine 9 1 32/82 9|Jardin à la grande fontaine|Des chemins pâles partent de la vasque à étages. Six pelouses découpent un rectangle devant la façade à deux tours. Ce jardin est placé à part de la place du roman.
 p tours 594 187 palais 30 2 55/67 9|Façade aux deux tours|La coupole s’élève derrière la fontaine. La distance et l’orientation sont choisies pour lire le groupe depuis l’allée.
@@ -65,9 +65,9 @@ v fontaine|Une table sous les arcades|À la tombée de la nuit, les lanternes é
 v ruelle|La porte de la brume|Deux lignes humides sur le chemin, une grille et un peu de lierre. Après le bruit de la ville, le bois semble tout près.
 
 # Appuis visuels de la fiche de lieu, sans fichier incorporé.
-j restaurant AJ05-0440000 AJ05-0370000
+j restaurant AJ05-0440000 AJ05-0370000 AJ05-1010000 AJ05-1030000 AJ05-1120000
 j place AJ05-0460000
-j fontaine AJ05-0700000 AJ05-0890000
+j fontaine AJ05-0700000 AJ05-0890000 AJ05-0710000
 j auberge AJ05-0680000 AJ05-1210000 AJ05-1240000 AJ05-1270000
 j ruelle AJ05-1150000
 j toit AJ06-0020000 AJ06-0030000

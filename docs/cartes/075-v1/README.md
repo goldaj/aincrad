@@ -1,4 +1,4 @@
-<!-- édition-2d:5fa445c1bc52c6aa -->
+<!-- édition-2d:39f54ffc2de19f2a -->
 # Aincrad · Plateau 075 · Collinia, le colisée et le dôme
 
 [Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/075.md) · [Schéma documentaire](../075.md) · [Registre du dessin](donnees/README.md)
@@ -43,9 +43,9 @@ Le colisée se dresse devant le portail de transfert. La piste ocre et les gradi
 
 **[Au sommet de la tour d’obsidienne](../index.html#075/plan:dome)** · Plan et coupe du dôme
 
-Les deux rangées de piliers mènent à une porte sombre. La largeur du dôme se compare à celle de la piste en ville. Un escalier axial apparaît au fond.
+Le roman compare la largeur de la salle à celle de la piste en ville. L’animé montre un sol porté, des supports évasés, des marches et un motif au sommet.
 
-*Parti du dessin.* Le plan est libre de gradins. Le diamètre reprend le grand axe de la piste, la hauteur du dôme reste inconnue. La coupe s’arrête aux marches visibles.
+*Parti du dessin.* Je dessine cinq petites dalles sans liaison visible. Leur nombre, leurs hauteurs et le profil du pied restent libres. La porte haute ne situe pas le 076.
 
 Les numéros du dessin ouvrent les repères sur le plateau. Le lecteur propose un tirage en PNG et un dessin vectoriel SVG.
 
@@ -55,6 +55,6 @@ Les grands blocs blancs, les temples, les canaux et le colisée devant le portai
 
 Le dessin rassemble **19 repères**. Les motifs principaux se répartissent entre les œuvres officielles (12), les contributions de lecteurs (1) et les inventions du projet (6). Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.
 
-Distinguer ciel ouvert, piste ocre, couloirs grillés et accès opposés du colisée de la porte sombre, des deux files de colonnes et du dôme de la tour. Conserver les gradins uniquement dans le colisée. L’escalier axial intérieur ne fournit ni destination certaine ni hauteur des constructions.
+Distinguer ciel ouvert, piste ocre, couloirs grillés et accès opposés du colisée de la porte sombre, des deux files de colonnes et du dôme de la tour. Conserver les gradins uniquement dans le colisée. Sous le dôme, ménager des vues sur les petites surfaces à différentes hauteurs autour du pied évasé. Le motif de voûte ne prouve aucune ouverture. L’escalier et sa double porte ne fournissent ni destination certaine ni hauteur des constructions.
 
 [Repères, cotes et apports retenus](donnees/README.md) · [Composition du plateau](composition.txt) · [Méthode et contrôles](../../../outils/cartographie/plateaux/README.md)

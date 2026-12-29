@@ -27,7 +27,7 @@ const Loupe=(()=>{
   }
   function ouvrir(d,p,btn,z){
     fermer();active=p;texte=Planches.svg(d,p,z);
-    cadre.innerHTML=texte;dessin=cadre.firstElementChild;
+    cadre.innerHTML=texte;dessin=cadre.firstElementChild;dessin.setAttribute("role","group");
     document.querySelector("#loupes").innerHTML=[
       ["mode:plans","Plans","back","Tous les plans"],["moins","","minus","Réduire"],["centre","","aim","Plan entier"],
       ["plus","","zoom","Agrandir"],["plein","","full","Plein écran de lecture"],["export","Exporter","more","Exporter ce plan"],

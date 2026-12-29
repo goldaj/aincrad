@@ -194,7 +194,10 @@ dialog .barre{position:sticky;top:0;display:flex;align-items:center;padding:15px
 #feuille{position:relative;overflow:hidden;touch-action:none;cursor:grab}
 #feuille:active{cursor:grabbing}
 #feuille svg{display:block;position:absolute;top:0;left:0;transform-origin:top left;fill:none;stroke:none;stroke-width:1;user-select:none;max-width:none;max-height:none}
-#feuille g[data-act]:hover text{fill:white}
+#feuille g[data-act]:focus-visible{outline:none}
+#feuille g[data-act]:is(:focus-visible,:hover) text{fill:white}
+#feuille g[data-act]:is(:focus-visible,:hover) rect{stroke:white;stroke-width:2}
+#feuille g[data-act]:focus-visible :is(circle,ellipse){stroke:white;stroke-width:3}
 #feuille g[data-act]:hover circle,#feuille g[data-act]:hover ellipse{stroke:white}
 #feuille g[data-act]:hover ellipse{fill:#4c6b81}
 @media(max-width:500px),(max-height:520px){#loupes{gap:4px;padding-block:2px 6px}#loupes span{display:none}#loupes button{padding:4px}}

@@ -163,9 +163,10 @@
     }
     montrer(retour()+ident(p)+"<h1>"+ech(p.titre)+"</h1>"+(v?'<p lang="ja" class="compact">'+ech(v)+"</p>":"")+
       '<div class="sous"><span>'+xyk(p.x,p.y)+'</span><span>Z '+(z==null?"—":fr(z,1)+' m')+'</span></div>'+
-      (i!==-1?visuel(i):"")+h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+extraits(p)+
+      (i!==-1?visuel(i):"")+
       actions(btn("situer","Voir sur le disque","aim"),btn("zone","Relevé à l’échelle","plot"),
-        btn(id==="seuil"?"relier":"relier:seuil:"+id,id==="seuil"?"Préparer la montée":"Venir du seuil","route","large"))+liensPlans(id)+passage+graphie(p)+
+        btn(id==="seuil"?"relier":"relier:seuil:"+id,id==="seuil"?"Préparer la montée":"Venir du seuil","route","large"))+liensPlans(id)+passage+
+      h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+extraits(p)+graphie(p)+
       (ref.length?h3("Appuis du motif")+ref.map((k,j)=>{
         const r=d.refs[k];
         return '<details '+(j===0?"open":"")+'><summary>'+k+' · '+ech(r.support)+'</summary><b class="compact">'+ech(r.type)+'</b><p>'+ech(r.texte)+'</p>'+btn("ref:"+k,"Passage et sources","book","lien")+'</details>';
@@ -231,7 +232,7 @@
       "7/froid":[["autreniveau:4:18","Aller au 004 · niveau 18"],["autreplan:4:dix","Voir l’autre salle"]],
     }[d.etage+"/"+id];
     montrer(btn("mode:plans","Tous les plans","back","retour")+titre(p.titre,p.type)+
-      '<p class="compact">Choisissez un numéro pour retrouver le lieu sur le disque. La molette, le pincement ou le double clic agrandissent le dessin.</p>'+
+      '<p class="compact">Choisissez un numéro pour retrouver le lieu sur le disque. '+(suite&&id!=="pentagone"?"Le cartouche de l’autre étage ouvre le passage. ":"")+'La molette, le pincement ou le double clic agrandissent le dessin.</p>'+
       tiragePlan()+(suite?actions(...suite.map(([cle,t])=>btn(cle,t,"volume"))):"")+h3(d.horsSerie?"Ancien témoin":"Appuis")+'<p>'+ech(p.appui)+'</p>'+h3("Dessin proposé")+'<p>'+ech(p.choix)+'</p>'+
       h3("Situation sur le plateau")+points.map(q=>ligneSite(q)).join("")+(refs.length?h3("Lectures et cotes")+tags(refs):"")+agences());
   }
@@ -660,6 +661,10 @@
     if(e.target.closest("select,input"))return;
     if((e.ctrlKey||e.metaKey)&&k!=="k")return;
     if(e.altKey)return;
+    const repere=e.target.closest("#feuille g[data-act]");
+    if(repere&&(k==="enter"||k===" ")){
+      e.preventDefault();if(!e.repeat)action(repere.dataset.act);return;
+    }
     if(k==="/"||k==="k"&&(e.ctrlKey||e.metaKey)){
       e.preventDefault();mobile();requete.focus();requete.select();return;
     }

@@ -29,6 +29,10 @@ const Planches=(()=>{
   function txt(x,y,t,col=encre,taille=18,poids=500,align="middle",serif=false){
     add('<text x="'+dec(x)+'" y="'+dec(y)+'" font-size="'+taille+'" font-weight="'+poids+'" fill="'+col+'" text-anchor="'+align+'" stroke="none"'+(serif?' font-family="Georgia, serif"':"")+'>'+ech(t)+'</text>');
   }
+  function passage(cmd,t,fn){
+    add('<g data-act="'+cmd+'" tabindex="0" role="link" aria-label="'+ech(t)+'" style="cursor:pointer"><title>'+ech(t)+'</title>');
+    fn();add('</g>');
+  }
   function tag(x,y,t,c=encre,taille=17){
     const w=Array.from(t).length*taille*.54+18;
     r(x-w/2,y-taille+1,w,taille+8,fond,c,.68,4);txt(x,y,t,c,taille,560);
@@ -141,10 +145,10 @@ const Planches=(()=>{
       if(!s)throw Error(titre+" · repère absent "+lieu);
       const c=sym[appui||s.origine];tags.push(...s.lectures,...s.cotes,...s.fans);
       const step=Math.min(68,442/p.points.length),v=base+step*(i+.5);
-      add('<g data-act="lieu:'+lieu+'" style="cursor:pointer"><title>'+ech(s.titre)+'</title>');
-      pin(x+42,y+126,i+1,c);
-      pin(898,v,i+1,c);txt(927,v+6,nom,encre,nom.length>24?16:18,560,"start");
-      add('</g>');
+      passage("lieu:"+lieu,(i+1)+" · "+nom+" · "+s.titre,()=>{
+        pin(x+42,y+126,i+1,c);
+        pin(898,v,i+1,c);txt(927,v+6,nom,encre,nom.length>24?16:18,560,"start");
+      });
     });
     l(880,629,1191,629,mur,1);
     for(let [i,t,c] of [[0,"Motif des œuvres",vert],[1,"Apport de lecteurs",mauve],[2,"Extrapolation",or]]){
@@ -250,7 +254,7 @@ const Planches=(()=>{
       r(501,303,16,107,pierre,mur,1);r(714,303,16,107,pierre,mur,1);
       tr("M502 302Q520 273 546 277M730 302Q704 270 686 277",mur,3.8);
       trace("M522 380V165Q521 140 550 136",vert,2.5);
-      fleche(550,136,0,vert);tag(615,508,"003 → 004",vert);
+      fleche(550,136,0,vert);passage("autreplan:4:ilot","Monter sur l’îlot du 004",()=>tag(615,508,"003 → 004",vert));
     });
   ins(4,"rovia","Rovia au croisement des canaux","Plan des quartiers",
     "Les quatre quartiers s’organisent de part et d’autre de la croix d’eau. La place couvre l’intersection. Des quais publics desservent le nord et le sud.",
@@ -329,7 +333,7 @@ const Planches=(()=>{
       tr("M615 105V164M608 112L575 151H608ZM623 117L656 147L623 157Z",ciel,2,roc);
       l(615,84,615,230,ombre,3);l(548,205,485,205,or,2);fleche(485,205,180);l(682,205,742,205,or,2);fleche(742,205);
       cote(763,65,763,256,"10 pieds");
-      tag(616,291,"En arrivant du 003",or);
+      passage("autreplan:3:racines","Revenir aux deux portes du 003",()=>tag(616,291,"En arrivant du 003",or));
       r(469,353,310,132,lac,ciel,1.2);
       tr("M467 482Q556 459 620 460Q692 457 700 409L722 328H776V495H467Z",encre,2,pierre);
       tr("M468 479Q556 456 620 457Q692 454 698 408","#eeeaca",5);
@@ -361,10 +365,12 @@ const Planches=(()=>{
       r(511.9,240,3,14,or,or,1);
       trace("M486 389V80",or,2.8);fleche(486,80,-90);
       trace("M486 214H584",mauve,2.6);fleche(584,214,0,mauve);
-      o(612,214,21,acier,mauve,2);o(612,214,15,fond,mauve,1);
-      tr("M612 202l9 12 -9 12 -9 -12Z",mauve,1.7);
+      passage("autreplan:7:froid","Franchir le passage vers la tour du 007",()=>{
+        o(612,214,21,acier,mauve,2);o(612,214,15,fond,mauve,1);
+        tr("M612 202l9 12 -9 12 -9 -12Z",mauve,1.7);
+        tag(633,99,"Vers le 007",mauve);
+      });
       l(514,247,585,366,or,1.2,"4 4");
-      tag(633,99,"Vers le 007",mauve);
       r(580,335,168,181,ombre,mur,1,5);
       tr("M676 348v42h-30v50h30v62h57V348Z",encre,1.2,pierre);
       r(646,390,30,50,bois,or,2);
@@ -412,7 +418,7 @@ const Planches=(()=>{
       for(let x of [535,541,547])l(x,247,x,274,vert,1.4);
       for(let i=0;i<3;i++){tr("M"+(561+9*i)+" 277q8 11 5 35t-6 44",ciel,2);fleche(560+9*i,356,90,ciel);}
       txt(514,200,"Hall",vert,18,590);txt(510,410,"19",encre,18,620);txt(485,254,"20",encre,18,620);
-      tag(721,102,"005",or,16);tag(610,513,"L’eau descend vers le 19ᵉ",ciel,17);
+      passage("saut:5:seuil","Monter au 005",()=>tag(721,102,"005",or,16));tag(610,513,"L’eau descend vers le 19ᵉ",ciel,17);
     });
   ins(5,"souterrain","De Karluin à Mananarena","Coupe dépliée",
     "Trois niveaux de catacombes explorés, une chapelle sous une demeure, puis un tunnel et un puits vertical. Le trajet est donné pour environ trois miles.",
@@ -456,7 +462,7 @@ const Planches=(()=>{
       suite(14,j=>l(168,68+j*4.4,168+12*cos(j*.72),68+j*4.4,or,2.6));
       l(122,111,135,111,ciel,2);l(197,111,213,111,ciel,2);
       cote(51,63,51,465,"300 pi · 91,44 m");cote(102,507,235,507,"≈ 30,48 m");
-      tag(174,35,"006",vert,16);l(235,63,487,63,ciel,1,"5 6");l(235,128,393,128,ciel,1,"5 6");
+      passage("saut:6:seuil","Monter au 006",()=>tag(174,35,"006",vert,16));l(235,63,487,63,ciel,1,"5 6");l(235,128,393,128,ciel,1,"5 6");
       o(528,220,168,nuit,encre,3.3);
       for(let i=0;i<20;i++)groupe(528,220,i*18,()=>{
         tr("M0 -34V-65L14 -79V-111L-11 -137V-160",i%2?bleuF:acier,1.4);
@@ -617,11 +623,13 @@ const Planches=(()=>{
       tag(244,235,"Air froid et sec",vert,16);nuages(154,260,173,-9,3);
       r(540,272,18,36,pierre,mur,.8);
       trace("M560 290H619",mauve,2.3);fleche(620,290,0,mauve);
-      o(664,289,34,acier,mauve,2.5);o(664,289,25,fond,mauve,1.3);
-      tr("M664 269l16 20 -16 20 -16 -20Z",mauve,2);
+      passage("autreplan:4:dix","Franchir le passage vers le niveau 18 de la tour du 004",()=>{
+        o(664,289,34,acier,mauve,2.5);o(664,289,25,fond,mauve,1.3);
+        tr("M664 269l16 20 -16 20 -16 -20Z",mauve,2);
+        tag(628,125,"Vers le niveau 18",mauve);tag(629,157,"du 004",mauve,15);
+      });
       for(let x of [595,725])for(let y of [217,355])o(x,y,6,roc,bleu,1.4);
-      tag(130,496,"Salle d’abri",vert);tag(628,125,"Vers le niveau 18",mauve);
-      tag(629,157,"du 004",mauve,15);l(662,166,662,207,mauve,1.5,"5 5");
+      tag(130,496,"Salle d’abri",vert);l(662,166,662,207,mauve,1.5,"5 5");
       r(272,372,278,141,sol,encre,2);
       r(372,402,90,111,sol,"#5a7178",1.3);
       l(351,513,481,513,encre,2);l(547,316,467,368,mur,1.7,"4 4");
@@ -1393,22 +1401,41 @@ const Planches=(()=>{
       tag(132,489,"Accès opposés",or);nord(598,30);
     });
   ins(75,"dome","Au sommet de la tour d’obsidienne","Plan et coupe du dôme",
-    "Les deux rangées de piliers mènent à une porte sombre. La largeur du dôme se compare à celle de la piste en ville. Un escalier axial apparaît au fond.",
-    "Le plan est libre de gradins. Le diamètre reprend le grand axe de la piste, la hauteur du dôme reste inconnue. La coupe s’arrête aux marches visibles.",
-    [["colonnes",114,182,"Grande galerie"],["dome",329,180,"Double porte"],["dome",465,174,"Sol du dôme"],["volee",590,174,"Escalier axial"],["tour",527,428,"Paroi à bandes"]],()=>{
-      r(0,97,360,166,ombre,mur,2);o(463,179,149,roc,encre,4);o(463,179,139,vide,or,2);
+    "Le roman compare la largeur de la salle à celle de la piste en ville. L’animé montre un sol porté, des supports évasés, des marches et un motif au sommet.",
+    "Je dessine cinq petites dalles sans liaison visible. Leur nombre, leurs hauteurs et le profil du pied restent libres. La porte haute ne situe pas le 076.",
+    [["colonnes",115,180,"Grande galerie"],["dome",329,180,"Double porte"],["dome",465,174,"Plateforme centrale"],["volee",588,177,"Escalier axial"],["tour",585,400,"Paroi à bandes"],["dome",537,80,"Petite dalle"],["dome",427,386,"Motif de voûte"]],()=>{
+      r(0,97,360,166,ombre,mur,2);o(463,179,149,ombre,encre,4);o(463,179,142,vide,mur,1.2);
       for(let x of [37,98,159,220,281])for(let y of [126,234]){
         o(x,y,19,acier,mur,2.5);o(x,y,13,ombre,encre,1);o(x+24,y,5,or,or,1.3);
       }
+      r(318,157,63,42,sol,encre,1.6);
+      o(463,179,99,roc,encre,2.2);o(463,179,95,vide,mur,1);
+      for(const [x,y,a] of [[387,83,17],[459,54,12],[537,80,16],[408,287,17],[537,276,15]]){
+        o(x,y,a,acier,ciel,2);o(x,y,a-5,vide,mur,1);
+      }
       for(let y of [157,198])porte(321,y,41,90);
-      groupe(564,206,-90,()=>escal(0,0,54,49,10));
+      groupe(560,199,-90,()=>escal(0,0,40,47,10));
       trace("M0 180H552",or);fleche(551,180);
-      tag(690,182,"En plan",ciel);l(25,346,777,346,mur,1,"7 6");
-      tr("M268 520Q288 361 466 365T658 520Z",encre,3,acier);
-      for(let j=0;j<4;j++)tr("M"+(281+j*14)+" "+(483-j*26)+"q"+(184-j*14)+" -18 "+(368-j*28)+" 0",j%2?mur:bois,12);
-      l(197,521,714,521,encre,4);
-      tr("M561 519h12v-8h12v-8h12v-8h12v-8h12v-8h12",or,3);
-      tag(135,425,"En coupe",ciel);tag(441,490,"Hauteur inconnue",pale);
+      tag(690,182,"En plan",ciel);l(25,345,777,345,mur,1,"7 6");
+      tr("M227 521Q253 358 465 362Q677 358 702 521",encre,3,acier);
+      for(const signe of [-1,1]){
+        for(let i=0;i<3;i++){
+          const x=465+signe*(86+i*59),dx=signe*(14+i*18);
+          tr("M"+x+" 518Q"+(x-dx)+" 414 "+(465+signe*(24+i*24))+" "+(367+i*2)+"Q"+x+" 415 "+(x+signe*20)+" 518Z",bois,1,"#67494c");
+        }
+      }
+      e(465,368,21,5,pale,ciel,1.2);
+      tr("M335 471Q399 483 407 546H523Q531 483 595 471Z",mur,2,roc);
+      for(let j=0;j<6;j++)l(374+j*7,488+j*10,556-j*7,488+j*10,mur,.8);
+      r(335,463,260,8,acier,encre,1.5);
+      l(235,463,335,463,or,2);
+      tr("M595 463h11v-7h11v-7h11v-7h11v-7h11v-7h11",or,3);
+      tr("M644 428V407q8 -11 17 0V428Z",mur,1.4,ombre);l(652,405,652,428,mur,1);
+      for(const [x,y] of [[291,425],[317,505],[633,500]]){
+        tr("M"+(x-22)+" "+y+"q18 5 19 43h6q1 -38 19 -43Z",mur,1.4,roc);
+        e(x,y,22,4,ciel,encre,1);
+      }
+      tag(109,412,"En coupe",ciel);tag(110,486,"Hauteurs libres",pale);
     });
   ins(100,"sommet","Le palais et la dernière couronne","Plan et élévation",
     "Le palais rouge domine des volumes en retrait. Des pointes secondaires émergent près des pignons. La vue plongeante montre une couronne verte et une coupure sombre.",
