@@ -15,7 +15,7 @@ from flore import ARBRES, SOL0, NOMS
 # Demi-longueur, demi-profondeur, bas et haut, en mètres du modèle de bâti.
 HAUTEURS = {
     "Belvedere": (5.41, 4.16, 5.25, 9.98),
-    "Pavillon": (24.6, 11.1, 6.51, 13.55),
+    "Pavillon": (24.6, 11.1, 6.51, 32.55),
     "Serre": (18., 9., 5.46, 14.),
     "Aqueduc": (10.03, 2.38, 5.22, 14.4),
     "Vestige": (10.03, 2.38, 5.22, 14.4),

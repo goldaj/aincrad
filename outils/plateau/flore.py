@@ -431,6 +431,12 @@ class Semis:
                 # Des cépées basses et larges dégagent la lecture des moulins.
                 hauteur *= .861
                 large *= 1.084
+            if pays == "parc-colonnes":
+                # Ports fastigiés du jardin. L'appui physique suit le pied réel.
+                r *= .337
+                large *= .386
+                # Rester sous les quarante mètres codés par la carte des ombres.
+                hauteur = min(hauteur * 1.53, (38.46 + .79*sin(cle)) / mod.hauteur)
             if angle_fixe is not None:
                 # Silhouette dessinée à l'échelle du sujet et des roches d'appui.
                 angle, hauteur, large = angle_fixe, r, r
@@ -1024,6 +1030,10 @@ def lac_iris(semis):
         u, v = (rx + d) * cos(a), (rz + d) * sin(a)
         return cx + u*cos(biais) - v*sin(biais), cz + u*sin(biais) + v*cos(biais)
 
+    # La lèvre des Sources a déplacé l'écume sur les deux anciens saules.
+    # Les reprendre sur la langue de terre, au nord-ouest du bassin.
+    semis.arbres(np.asarray([(cx - 38., cz - 17., 3.34, 11),
+                            (cx - 29., cz - 25., 2.43, 11)]), "rive-iris")
     # Deux petits bosquets asymétriques sur la rive opposée, un aulne isolé.
     # Le centre et le côté gauche restent bas pour laisser paraître l'arc.
     semis.arbres(np.asarray([
@@ -1162,7 +1172,8 @@ def construire(sortie, plan):
         obstacles = bati.exclusions(bati.plan())["obstacles"]
     s = Semis(Terrain(), Emprises(obstacles))
     traiter_lots(s, compositions(), "compose")
-    traiter_lots(s, arbres_bourg(), "bourg")
+    from flore_bassin import jardin
+    traiter_lots(s, jardin(s, arbres_bourg()), "bourg")
     print("Sujets de composition et arbres des lieux habités", s.quantite.total(), flush=True)
     traiter_lots(s, np.loadtxt(CARTE / "foret.csv.gz", delimiter=",", skiprows=1), "atlas")
     rives(s)

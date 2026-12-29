@@ -235,6 +235,7 @@ ENSEMBLES = {
         "Bastion",
         "Rampe",
         "Vestibule",
+        "Vigie", "Retrait", "FaussePorte", "Talus", "Eperon", "Echauguette",
         "Arche",
         "Exedre",
         "Balise",
@@ -559,7 +560,7 @@ def citadins():
                       (19.488,161.412,3.376),(19.112,166.137,4.966)):
             palais.appui(s*x,z,w,0,20)
     yield palais
-    yield Pose("Horloge", 0, 3280, rayon=20, haut=74).appui(0, 0, 21.3, 21.3, 42.0)
+    yield Pose("Horloge", 0, 3280, rayon=20, haut=84).appui(0, 0, 21.3, 21.3, 42.0)
     # La file méridionale longe le bord extérieur des plates-bandes.
     for s in (-1, 1):
         for deg in (17.04, 35.681, 54.79):
@@ -599,12 +600,15 @@ def citadins():
         a = tau * (j + 0.5) / 100
         if any(cos(a - u) > cos(0.116 if i in (1, 4, 10, 14, 15) else 0.078) for i, u in enumerate(axes)):
             continue
+        # Quatre travées libres de plus devant les alignements du marché.
+        if 21 <= j <= 28:
+            continue
         traves.append(j)
     # Les arcades se rejoignent en hauteur sans rétrécir les voies.
-    # L'échancrure du palais entre 73 et 76 reste à ciel ouvert.
+    # L'échancrure du palais et celle du jardin restent à ciel ouvert.
     for a, b in zip(traves,traves[1:]+[traves[0]+100]):
         interruption = b-a-1
-        if not interruption or a==73:
+        if not interruption or a in (20, 73):
             continue
         angle = pi*(a+b+1)/100
         yield Pose("Ajour"+str(interruption),217*cos(angle),3280+217*sin(angle),
@@ -701,7 +705,7 @@ def citadins():
         for s in (-1, 1):
             p.appui(s * demi, 0, 2 * r * 0.925, 0, 23)
         yield p
-    p = Pose("Pavillon", -140, 4061, rayon=29, haut=15)
+    p = Pose("Pavillon", -140, 4061, rayon=29, haut=34)
     for j in range(-2, 3):
         for s in (-1, 1):
             p.appui(j * 8, s * 8, 1.05, 0, 8.5)
@@ -1152,11 +1156,32 @@ def maisons():
     yield from poses
 
 
-def plan():
+def rives_baties():
+    """Ajouts du panorama 3D, séparés des rangs E de la V2."""
+    with Path(__file__).with_name("rives_baties.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            sx = float(ligne["largeur"]) / 18.
+            sz = float(ligne["profondeur"]) / 11.6
+            sy = float(ligne["haut"])
+            p = Pose(
+                "Cite" + ligne["modele"], float(ligne["x"]), float(ligne["z"]),
+                float(ligne["orientation_rad"]), (sx, sy, sz), COULEURS[int(ligne["ton"])],
+                hypot(sx * 9., sz * 5.8) + 1., 16. * sy, origine=f"R{i:04d}"
+            )
+            p.appui(0, 0, 16.64, 10.24, 5.85, bas=-1.2)
+            yield p
+
+
+def plan(completer=True):
     poses = [*maisons(), *enceinte(), *citadins(), *bourgs(), *abords(), *confins()]
     poses.extend(mobilier(tuple(poses)))
     # Soutien du panorama ouest. Ajouter après le tirage des rues pour préserver les
     # variantes de mobilier dans les bourgs. Socle plein pris dans le versant.
     poses.append(Pose("Soutien", -4136., 1895.9, rayon=44.6, haut=89.2)
                  .appui(0, 0, 76.7, 0, 88.8, bas=-10.4))
+    from front_sud import rive
+
+    poses.extend(rive(Pose))
+    if completer:
+        poses.extend(rives_baties())
     return poses

@@ -330,7 +330,7 @@ def horloge(m):
     # Les quatre cadrans gardent le même rapport diamètre / hauteur à
     # toutes les distances. Le fût se resserre jusqu'aux consoles de bronze.
     def mesures(y):
-        k, pied = 0.304, 0.497
+        k, pied = 0.604, 0.803
         corniche = 62.65 - (46.464 - 38.568) * k
         if y <= 12.023:
             return 1.0, y, 1.0
@@ -345,11 +345,11 @@ def horloge(m):
             return k, corniche + (y - 38.568) * k, k
         reprise = corniche + (53.24 - 38.568) * k
         if y < 58.55:
-            f = (67.334 - reprise) / (58.55 - 53.24)
+            f = (71.956 - reprise) / (58.55 - 53.24)
             return k, reprise + (y - 53.24) * f, f
         if y < 72.55:
-            return k, 67.334 + (y - 58.55) * k, k
-        return k, 67.334 + 14.0 * k + (y - 72.55) * 0.234, 0.234
+            return k, 71.956 + (y - 58.55) * 0.428, 0.428
+        return k, 71.956 + 14.0 * 0.428 + (y - 72.55) * 0.411, 0.411
 
     for i, (x, y, z) in enumerate(m.sommets):
         k, altitude, hausse = mesures(z)

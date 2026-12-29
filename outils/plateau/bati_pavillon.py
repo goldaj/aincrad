@@ -307,9 +307,7 @@ def fleuron(m):
     if not m.pres:
         return
     for k in (-1, 0, 1):
-        palmette(
-            m, (0, 5.638, 0.437), 0.53 if not k else 0.356, 0.164, 0.072, 0.708 * k, OR if not k else VERT
-        )
+        palmette(m, (0, 5.638, 0.437), 0.53 if not k else 0.356, 0.164, 0.072, 0.708 * k, OR if not k else VERT)
     cabochon(m, (0, 5.564, 0.437), 0.062, OR)
 
 
@@ -437,18 +435,129 @@ def lanterne(m, x, z, y, e):
         m.boule((0, -0.522 * e, 0), (0.085 * e, 0.123 * e, 0.085 * e), OR, LAITON, 8, 4)
 
 
+def fenetres_hautes(m, n, pas, bord):
+    # Le vitrage occupe la profondeur de l'entrecolonnement. Les traverses
+    # de l'imposte et les soubassements restent lisibles depuis la rive.
+    for i in range(n):
+        x = (i - (n - 1) * 0.5) * pas
+        with m.repere(x, 0.0, bord):
+            largeur = pas - 0.977
+            if not m.lisible:
+                m.panneau((0, 18.901, 0.097), (largeur, 0, 0), (0, 10.99, 0), "6f9696", ÉMAIL)
+            else:
+                m.bloc((0, 18.911, 0.091), (largeur + 0.074, 11.947, 0.285), NOYER, BOIS)
+                for k in (-1, 0, 1):
+                    for y, h, ton in [(17.634, 8.243, "427886"), (23.361, 2.629, "7fb7b6")]:
+                        m.panneau(
+                            (k * largeur / 3, y, 0.262), (largeur / 3 - 0.205, 0, 0), (0, h, 0), ton, ÉMAIL
+                        )
+                for k in (-1, 1):
+                    m.bloc((k * (largeur * 0.5 + 0.116), 18.855, 0.223), (0.265, 12.432, 0.61), CALCAIRE, GRÈS)
+                    if m.pres:
+                        m.bloc((k * largeur / 6, 18.916, 0.282), (0.108, 11.82, 0.149), ACAJOU, BOIS)
+                        m.bloc((k * largeur * 0.5, 18.923, 0.28), (0.101, 11.82, 0.072), BRONZE, LAITON)
+                for y, h, l in [(13.025, 0.419, 0.733), (12.611, 0.417, 0.661), (24.976, 0.618, 0.956)]:
+                    m.bloc((0, y, 0.341), (pas - 0.327, h, l), IVOIRE if y > 13.0 else CALCAIRE, GRÈS)
+                if m.pres:
+                    for y in (16.15, 19.637, 21.884):
+                        m.bloc((0, y, 0.314), (largeur, 0.188, 0.189), ACAJOU, BOIS)
+                    for k in (-1, 0, 1):
+                        m.disque(k * largeur / 3, 23.36, 0.346, 0.229, OR, LAITON, 10, 0.126)
+                        for s in (-1, 1):
+                            m.poutre(
+                                (k * largeur / 3 - s * 0.082, 23.36, 0.297),
+                                (k * largeur / 3 - s * (largeur / 6 - 0.104), 24.637, 0.297),
+                                0.103,
+                                BRONZE,
+                                LAITON,
+                            )
+                            m.poutre(
+                                (k * largeur / 3 - s * 0.082, 23.36, 0.297),
+                                (k * largeur / 3 - s * (largeur / 6 - 0.104), 22.12, 0.297),
+                                0.103,
+                                BRONZE,
+                                LAITON,
+                            )
+    for i in range(n + 1):
+        x = (i - n * 0.5) * pas
+        m.bloc((x, 18.567, bord + 0.148), (0.457, 15.486, 0.737), IVOIRE, GRÈS)
+        if m.lisible:
+            m.bloc((x, 25.392, bord + 0.365), (0.764, 1.016, 0.86), CALCAIRE, GRÈS)
+            m.bloc((x, 25.914, bord + 0.43), (0.951, 0.224, 1.002), IVOIRE, GRÈS)
+            m.bloc((x, 11.759, bord + 0.288), (0.812, 1.433, 0.754), CALCAIRE, GRÈS)
+
+
+def loge(m):
+    """Le bandeau de tuile sépare les fenêtres hautes de la galerie basse."""
+    m.bloc((0, 9.366, 0), (42.16, 4.231, 17.432), "acaa98", GRÈS)
+    m.bloc((0, 18.36, 0), (41.97, 15.986, 17.11), "cbccb9", GRÈS)
+    for y, h, large, prof, ton, mat in [
+        (7.41, 0.419, 42.84, 18.888, NOYER, BOIS),
+        (10.012, 0.447, 44.667, 19.818, ACAJOU, BOIS),
+        (10.385, 0.261, 44.85, 20.111, CEDRE, TUILES),
+        (11.64, 0.211, 42.531, 17.972, IVOIRE, GRÈS),
+        (26.134, 0.551, 43.014, 18.314, CHENE, BOIS),
+    ]:
+        m.bloc((0, y, 0), (large, h, prof), ton, mat)
+    for a in range(4):
+        with m.repere(a=a * pi * 0.5):
+            n, demi, bord = (6, 20.23, 8.555) if a % 2 == 0 else (3, 7.777, 20.985)
+            fenetres_hautes(m, n, demi * 2 / n, bord)
+            for i in range(n):
+                x = (2 * i - n + 1) * demi / n
+                m.panneau((x, 8.739, bord + 0.201), (demi * 2 / n - 0.47, 0, 0), (0, 2.176, 0), "49605e", ÉMAIL)
+                if m.lisible:
+                    for k in (-1, 0, 1):
+                        m.bloc(
+                            (x + k * demi / (n * 1.63), 8.772, bord + 0.268), (0.125, 2.228, 0.233), IVOIRE, GRÈS
+                        )
+            l, p, dx, dp = (22.4, 10.041, 21.183, 8.947) if a % 2 == 0 else (10.041, 22.4, 8.947, 21.183)
+            m.face(
+                [(-l, 10.526, p), (l, 10.526, p), (dx, 11.64, dp), (-dx, 11.64, dp)],
+                POTS,
+                TUILES,
+                [(0, 1), (l * 0.786, 1), (dx * 0.786, 0), (0, 0)],
+            )
+            if m.lisible and a % 2 == 0:
+                for i in range(-2, 3):
+                    with m.repere(i * 6.828, 26.238, 8.816):
+                        m.bloc((0.0, 1.414, 0.0), (2.365, 2.96, 2.629), CALCAIRE, GRÈS)
+                        m.toit(2.777, 3.54, 2.82, 1.157, "pots", 0.0, tuiles=False)
+                        m.baie(0, 1.59, 1.334, 1.392, 2.24, arc=True)
+            if m.pres:
+                for i in range(-int(demi), int(demi) + 1):
+                    m.bloc((i, 9.77, bord + 0.706), (0.182, 0.493, 1.066), CHENE, BOIS)
+
+
 def pavillon(m):
-    couverture(m)
+    loge(m)
+    with m.repere(y=18.94):
+        couverture(m)
+        for x in FILES:
+            ferme(m, x)
+        if m.lisible:
+            for s in (-1, 1):
+                demi_ferme(m, s)
     for s in (-1, 1):
         m.bloc((0, 6.905, s * 8), (44.88, 0.644, 0.714), ACAJOU, BOIS)
         for x in FILES:
             porteur(m, x, s)
         if m.lisible:
-            demi_ferme(m, s)
             m.bloc((0, 6.630, s * 8), (44.927, 0.102, 0.815), CHENE, BOIS)
             for k in (-1, 1):
                 lanterne(m, k * 12, s * 8, 5.022, 0.984)
     for x in FILES:
-        ferme(m, x)
+        m.bloc((x, 7.177, 0), (0.569, 0.412, 17.783), CHENE, BOIS)
     if m.lisible:
+        m.bloc((0, 7.161, 0), (41.862, 0.147, 17.429), MIEL, BOIS)
+        for j in range(-3, 4):
+            if j:
+                m.bloc((0, 7.015, j * 2.174), (41.124, 0.225, 0.264), NOYER, BOIS)
+        if m.pres:
+            for x in range(-20, 21):
+                m.bloc((x, 7.019, 0), (0.04, 0.175, 16.891), CHENE, BOIS)
+            for x in range(-3, 4):
+                if x:
+                    for z in range(-2, 3):
+                        m.disque(x * 5.42, 6.821, z * 2.397, 0.192, OR, LAITON, 8, 0.112)
         lanterne(m, 0, 0, 4.612, 1.549)

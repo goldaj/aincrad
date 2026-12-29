@@ -246,6 +246,10 @@ def fortification(m):
         portail(m)
     elif m.code in ("Courtine", "Encoche", "Bastion"):
         courtine(m)
+    elif m.code in ("Vigie", "Retrait", "FaussePorte", "Talus0", "Talus1", "Eperon", "Echauguette"):
+        from bati_vigie import construire
+
+        construire(m)
     elif m.code in ("Arche", "Vestibule"):
         arche(m)
     elif m.code == "Rampe":
