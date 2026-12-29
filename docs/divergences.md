@@ -1359,7 +1359,7 @@ T1 §2422–2449 décrit la galerie, la porte et la salle de la tour d’origine
 
 **Incidence sur la carte**
 
-Limiter le rapprochement à la forme générale en dôme. Conserver les lianes et le semis d’ouvertures dans la variante d’un autre jeu.
+Limiter le rapprochement à la forme générale en dôme. Conserver les lianes et le semis d’ouvertures dans la variante d’un autre jeu. [AJ14 04:20 · motif apical de la voûte](https://github.com/goldaj/aincrad-visual-references/blob/d04601e5a926967be9d0e6f2dee8ecc7c06c0ea6/etages/075/anime/AJ14-0260000-dome-voute-motif-apical.jpg), vue locale vérifiée le 29 décembre : bandes sombres effilées et motif pâle, sans feuille ou liane identifiable. D64 maintenue, cette vue n'établit ni végétation, ni ouverture ou source lumineuse physique.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
