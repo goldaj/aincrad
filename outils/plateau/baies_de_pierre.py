@@ -134,7 +134,11 @@ def baie(m, x, y, w, h, forme="ogive", genre="losange", ton=ENDUIT, profondeur=0
             if m.pres:
                 voussure(m, faces, 0.039, 0.013, "3a4039", FER, n=5)
                 if forme == "ogive" and genre == "losange":
-                    m.bloc((0.0, h - 0.021, 0.088), (w + 0.034, 0.027, 0.169), "948e74", GRÈS)
+                    if plein:
+                        m.bloc((0.0, h - 0.021, 0.088), (w + 0.034, 0.027, 0.169), "948e74", GRÈS)
+                    else:
+                        # Le fer remonte jusqu'au jour arrondi sous le larmier.
+                        m.bloc((0.0, h - 0.009, 0.047), (w + 0.025, 0.024, 0.038), "857960", GRÈS)
             barreaudage(
                 m,
                 w,

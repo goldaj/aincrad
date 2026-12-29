@@ -731,6 +731,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Sur les deux plans du marché du 001, reprise des comptoirs, de la banne de lin, du store bleu, des jarres et de leurs ombres. Le passage entre les boutiques est contrôlé à pied et en sens inverse. La [fiche du marché](../plateau/bati.md#la-rue-aux-auvents-et-le-comptoir-sous-la-toile-bleue) distingue les accessoires lus à l’image des détails proposés. Le plan commun reste à son responsable.
 
+**Assistant.** Sur le [passage haut et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits), recalage de la grille, des baies et de la vue du frêne du 001. Les fenêtres du soir et les huit regards de jour ont été revus par paires. Le repositionnement de la vue à pied a conduit à rejouer le circuit de la loggia dans les deux sens. Les branches ont été raccourcies après avoir repéré une pénétration du mur est dans les deux modèles proches.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

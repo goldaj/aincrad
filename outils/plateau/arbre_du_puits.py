@@ -11,10 +11,10 @@ from bati_mobilier import voussoir
 def jardiniere(m):
     g = Random(13944)
     n = m.echelle(19, 15, 12)
-    m.fut((0.0, -0.084, 0.0), (0.0, 0.128, 0.0), 1.183, 1.173, "776843", TERRE, 34)
+    m.fut((0.0, -0.084, 0.0), (0.0, 0.086, 0.0), 1.183, 1.173, "776843", TERRE, 34)
     for i in range(n):
         a, b = tau * i / n, tau * (i + 1) / n
-        h = 0.178 + g.uniform(-0.003, 0.003)
+        h = 0.107 + g.uniform(-0.003, 0.003)
         profil = [
             (1.026, -0.058),
             (1.322, -0.058),
@@ -22,7 +22,7 @@ def jardiniere(m):
             (1.299, h),
             (1.113, h),
             (1.083, h - 0.024),
-            (1.083, 0.095),
+            (1.083, 0.048),
         ]
         voussoir(m, profil, a + 0.002, b - 0.003, melange("c8c4a0", g.uniform(0.902, 1.061)), GRÈS, m.lisible)
     if not m.pres:
@@ -31,7 +31,7 @@ def jardiniere(m):
         a = g.random() * tau
         r = g.uniform(0.571, 1.031)
         m.boule(
-            (r * cos(a), 0.128, r * sin(a)),
+            (r * cos(a), 0.087, r * sin(a)),
             (0.052, 0.026, 0.037),
             g.choice(("696143", "8a894e", "8a754f")),
             TERRE,
@@ -59,14 +59,14 @@ def bouquet(m, p, r, g, col, j):
         m.boule(p, (r * 0.69, r * 0.389, r * 0.748), melange(col, 0.482), LIMBE, 7, 5)
     if not m.lisible:
         return
-    n = m.echelle(157, 21, 0)
+    n = m.echelle(177, 24, 0)
     for i in range(n):
         a = tau * (0.618033988 * i) + j * 0.919 + g.random() * 0.15
         h = g.uniform(-0.94, 1.0)
         L = sqrt(1.0 - h * h)
-        v = V((cos(a) * L, h * 0.68, sin(a) * L))
+        v = V((cos(a) * L, h * 0.489, sin(a) * L))
         q = p + v * r * g.uniform(0.225, 1.118)
-        k = g.uniform(0.094, 0.171) * (1.0 if m.pres else 1.95)
+        k = g.uniform(0.086, 0.157) * (1.0 if m.pres else 1.95)
         ombre = g.uniform(0.686, 1.179) + h * 0.19
         ton = melange(col, ombre)
         for t in (0.0, -1.17, 1.137):
@@ -91,8 +91,8 @@ def ramure(m):
         (-0.136, 3.407, -0.153),
         (0.021, 4.432, -0.093),
         (0.164, 5.51, 0.158),
-        (0.331, 6.771, 0.014),
-        (0.198, 7.381, 0.152),
+        (0.331, 6.514, 0.014),
+        (0.278, 7.324, 0.092),
     ]
     tailles = [0.576, 0.496, 0.384, 0.354, 0.342, 0.325, 0.282, 0.243, 0.169, 0.088, 0.034]
     m.courbe(tronc, tailles, "806c43", TRONC, n=m.echelle(24, 13, 9), lisser=True)
@@ -149,8 +149,15 @@ def ramure(m):
     for j in range(16):
         g = Random(2133 + j)
         a = j * 2.399 + 0.38
-        y = 2.26 + min(4.44, j * 0.301)
-        d = 2.038 - 0.562 * max(0.0, (y - 5.01) * 0.632) + g.uniform(-0.41, 0.349)
+        y = 2.346 + min(3.92, j * 0.261)
+        d = 2.186 - 0.917 * max(0.0, (y - 4.296) * 0.72) + g.uniform(-0.41, 0.349)
+        # Les rameaux avancés s'étalent sous les fenêtres tout en
+        # laissant la cime et les pointes des merlons se détacher.
+        d *= (1.143 if cos(a) < -0.56 else 1.0) * (1.0 - 0.295 * max(0.0, sin(a)) * (j / 15))
+        if j in (0, 3, 5):
+            d *= 1.229
+        if cos(a) > 0.0:
+            d = min(d, 1.978 / cos(a))
         depart = min(range(5, 10), key=lambda k: abs(tronc[k][1] - y))
         x, _, z = tronc[depart]
         origine = V((x, y, z))
@@ -164,7 +171,9 @@ def ramure(m):
         for i in range(4):
             q = ligne[-3 + i // 2]
             t = a + (-1 if i % 2 else 1) * g.uniform(0.622, 1.429)
-            v = V((cos(t), g.uniform(0.084, 0.79), sin(t))) * g.uniform(0.749, 1.164)
+            v = V((cos(t), g.uniform(0.062, 0.518), sin(t))) * g.uniform(0.749, 1.164)
+            v.x = min(v.x, 1.838 - q.x)
+            v.z = max(v.z, -1.997 - q.z)
             if m.lisible:
                 m.courbe(
                     [q, q + v * 0.545 + V((0.02, 0.134, -0.076)), q + v],
@@ -176,11 +185,11 @@ def ramure(m):
                 )
             amas.append((q + v, g.uniform(0.587, 0.877)))
         amas.append((ligne[-1], g.uniform(0.721, 0.864)))
-    amas.append((V((0.211, 7.773, 0.05)), 0.873))
+    amas.append((V((0.359, 7.491, 0.041)), 0.756))
     for j, (p, r) in enumerate(amas):
         g = Random(2377 + j * 7)
         # La végétation reste en deçà de la paroi.
-        p.x = min(p.x, 2.09)
-        p.z = max(p.z, -2.131)
+        p.x = min(p.x, 1.838)
+        p.z = max(p.z, -1.997)
         col = g.choice(("91ad40", "759a3f", "678c36", "a1b435", "88a544", "95b64e", "81a943"))
-        bouquet(m, p, r, g, melange(col, 0.744 + 0.201 * (p.y - 3.0) / 5.0), j)
+        bouquet(m, p, r, g, melange(col, 0.652 + 0.265 * (p.y - 3.0) / 5.0), j)

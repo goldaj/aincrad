@@ -132,11 +132,11 @@ def rangee(m, entree, suite, passage=False):
                         ton,
                         profondeur=0.071 if passage else 0.113,
                         plein=not passage,
-                        fer=0.0058 if passage else None,
+                        fer=0.0058 if passage else 0.0062 if i == 3 else None,
                     )
 
             if not passage and i == 3:
-                triplet([7.807, 8.675, 9.522], 1.192, 0.474, 1.258, "ogive", "losange")
+                triplet([7.965, 8.796, 9.665], 1.226, 0.406, 1.174, "ogive", "losange")
                 triplet([6.183], 0.211, 0.862, 1.776, "ogive", "losange")
                 for q in (8.228, 9.102):
                     baie(m, (q - a) * s, 2.889, 0.177, 0.239, "lobe", "", ton)
@@ -145,24 +145,24 @@ def rangee(m, entree, suite, passage=False):
                     with m.repere(z=0.225):
                         assises(m, 0.211, h, ton, g, haut=0.38)
             elif not passage and i == 2:
-                triplet([0.021, -1.547, -3.025], 1.591, 0.919, 1.441, "ogive", "losange")
+                triplet([0.167, -1.389, -2.94], 1.581, 0.842, 1.454, "ogive", "losange")
                 m.bloc(((2.213 - a) * s, h * 0.5, 0.063), (0.333, h, 0.158), melange(ton, 0.871), GRÈS)
             elif passage and i in (1, 2):
-                triplet([-26.542, -25.587] if i == 1 else [-24.541], 2.451, 0.539, 1.653, "ogive", "losange")
-                triplet([-26.202, -27.063] if i == 1 else [-25.006], 4.243, 0.17, 0.247, "lobe", "")
+                triplet([-26.499, -25.536] if i == 1 else [-24.452], 2.208, 0.544, 1.536, "ogive", "losange")
+                triplet([-26.106] if i == 1 else [-24.915], 4.112, 0.207, 0.257, "lobe", "")
                 if i == 2:
                     triplet([-19.35, -19.944, -20.56], 2.178, 0.353, 1.396, "carré", "simple")
                 else:
                     triplet([-28.327, -29.493, -30.659], 2.213, 0.429, 1.618, "carré", "simple")
                 for y, e, v in ((4.907, 0.14, 0.204), (5.031, 0.057, 0.243)):
                     m.bloc((0, y, 0.049), (L, e, v), ton, GRÈS)
-                for q in [-25.688, -26.926] if i == 1 else [-24.526, -23.233]:
-                    baie(m, (q - a) * s, 6.257, 0.362, 0.471, "carré", "", ton, profondeur=0.041)
+                for q in [-25.46, -26.682] if i == 1 else [-24.526, -23.233]:
+                    baie(m, (q - a) * s, 6.113, 0.347, 0.413, "carré", "", ton, profondeur=0.041)
                 if i == 1:
                     # Mur en léger retrait après les trois baies grillagées.
-                    m.bloc(((-27.739 - a) * s, 4.212, 0.033), (0.139, 8.483, 0.163), "9a9279", GRÈS)
-                    for q in (-28.966, -30.114, -31.276):
-                        baie(m, (q - a) * s, 5.752, 0.636, 1.143, "lobe", "", ton)
+                    m.bloc(((-27.535 - a) * s, 4.212, 0.033), (0.139, 8.483, 0.163), "9a9279", GRÈS)
+                    for q in (-29.245, -30.621, -31.864):
+                        baie(m, (q - a) * s, 5.36, 0.624, 1.129, "lobe", "", ton)
             elif passage and i in (5, 6):
                 triplet([-26.19] if i == 5 else [-24.907, -23.66], 2.49, 0.549, 1.771, "ogive", "simple")
                 if i == 6:
@@ -285,7 +285,7 @@ def cour(m):
             with m.repere(ox, 0.0, d):
                 assises(m, w, h, ton, g, largeur=0.453, haut=0.271)
                 with m.repere(z=-0.124):
-                    creneaux(m, w, h - 0.092, ton, pointe=True, pas=0.783, grandeur=1.04)
+                    creneaux(m, w, h - 0.092, ton, pointe=True, pas=0.812, grandeur=1.288)
                 if m.lisible:
                     for y in (1.17, 4.323, 7.212, 8.527):
                         m.bloc((0, y, 0.031), (w + 0.087, 0.116, 0.173), ton, GRÈS)
@@ -307,8 +307,8 @@ def cour(m):
                     h + 0.012,
                     ton,
                     pointe=avec,
-                    pas=0.744 if avec else 0.623,
-                    grandeur=1.181 if avec else 0.682,
+                    pas=0.88 if i == 9 else 0.801 if avec else 0.629 if i != 6 else 0.547,
+                    grandeur=1.474 if avec else 0.933 if i == 2 else 0.728,
                 )
             if not m.lisible:
                 continue
@@ -334,7 +334,7 @@ def cour(m):
                 with m.repere(-L * 0.398, 0.0, -0.773):
                     m.bloc((0.0, h + 0.42, 0.0), (L * 0.204, 0.895, 0.478), "aa9f86", GRÈS)
                     creneaux(m, L * 0.198, h + 0.896, "c7bf9c", pas=0.538, grandeur=0.566)
-                for a in (-1.872, -0.021, 1.842):
+                for a in (-1.561, 0.019, 1.573):
                     baie(m, a, 3.844, 0.402, 0.94, "carré", "petite", ton)
             else:
                 for j in range(1 if L < 2 else 4):
