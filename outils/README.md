@@ -83,6 +83,8 @@ Le choix du bureau suit [`lpDesktop` dans les paramètres de lancement Windows](
 
 Le journal `sortie.log` donne le dossier du `resultat.json` et des prises de vue. Contrôler aussi `erreurs.log` et le code de sortie. Au terme du délai (600 secondes par défaut), seul le processus créé pour cet essai est arrêté. Le lanceur renvoie alors 124. Un bilan réussi suivi d’un dépassement de délai reste un incident de fermeture.
 
+Pour préparer les prochains secteurs de la [feuille de route 002](../docs/atelier/feuille-de-route-002.md), lancer `python -B outils/plateau/couverture_002.py --racine .`. Le [contrôle](plateau/couverture_002.py) confronte les axes du jeu à la carte, puis mesure la partie de chaque itinéraire comprise dans le contour. `--detail` explique les coupes, `--secteur fichier.json` ajoute un contour local à la projection. Une inclusion en plan ne suffit pas à valider un lieu.
+
 Pour retoucher les [abords d’Urbus](../docs/plateau/passages.md#chargement-et-fabrication-de-la-liaison), employer le [générateur de la scène](plateau/urbus_blender.py). Puis `python -B outils/plateau/urbus_carte.py` produit le fond du plan à partir des reliefs et poses de la scène. Avec `--verifier`, il confronte aussi les tracés, axes des ponts et repères du jeu aux données de l’édition 002 V1.
 
 ## Assembler une vue éclatée
