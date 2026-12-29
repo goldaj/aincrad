@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**158 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**159 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 51 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 52 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -422,6 +422,18 @@ Une image de l'arène de niveau montre des voies étroites surélevées au-dessu
 **Limite** — Arène du mod avec chronomètre ; ni orientation, ni relation avec les châteaux du roman, ni cote. Tous droits réservés ; aucun asset repris.
 
 **Contrôle** — [Fiche du roman](../../etages/004.md)
+
+### F161 · Rive de corail, chenaux et village sur pilotis
+
+**Variante** · Irbrowncow, campagne Craft v17 · texte<br>
+[Coral Lakeside Grove](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1716-7e44-bd4d-64d905972b94) · [Coral Lake Field Zone](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1787-724c-be63-e62ebc5919b3) · [Lakeside Haven](https://www.craftrpgs.com/discover/projects/aincrad?view=compendium&type=location&entry=01a265cc-1787-70b8-a6f1-c46b0184c286)
+
+Dans cette campagne, le quatrième étage comprend une rive peu profonde avec bosquet de coraux pétrifiés, une zone d'eau ouverte aux chenaux navigables et un village sur pilotis dans les hauts-fonds occidentaux. Rues de planches, ateliers de batellerie et marchés liés aux quais. Les trois fiches sont explicitement rattachées au 4ᵉ, non au Coral du 22ᵉ.
+
+**Usage proposé** — Comparer une variante de desserte à petite embarcation, séparant quais habités, hauts-fonds et chenaux profonds ; étudier lumière et changement de textures au bord de l'eau.<br>
+**Limite** — La campagne D&D v17 d'Irbrowncow ne constitue pas un témoin indépendant du roman : Rovia et les trajets d'eau attestés conservent leur priorité. Noms et localisation de Lakeside Haven propres à cette variante ; aucune cote, orientation géographique du canon, salinité, population ou liaison à Usco/Yofel établies. Droits des visuels non établis, aucune copie.
+
+**Contrôle** — [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Progressive 9 · carte JP](https://booklive.jp/product/index/title_id/382778/vol_no/009) · [Fiche du 4ᵉ](../../etages/004.md) · [D99](../divergences.md#d99) · [D100](../divergences.md#d100)
 
 [Retour aux étages](#accès-par-étage)
 
