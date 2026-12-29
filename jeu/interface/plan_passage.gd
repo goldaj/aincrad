@@ -284,6 +284,8 @@ func _draw() -> void:
 				if i==14: cible=q+Vector2(0.,-37.)
 				if i==16: cible=q+Vector2(-28.,-27.)
 				if i==17: cible=q+Vector2(36.,19.)
+				if i==25: cible=q+Vector2(28.,-28.)
+				if i==26: cible=q+Vector2(28.,27.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
 				cible+=Vector2(34. if cible.x<size.x*.5 else -34.,0.)
 			if cible!=q:

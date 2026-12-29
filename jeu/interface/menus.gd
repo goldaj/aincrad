@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18],"Passages":[19,20,21,22,23,24]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26],"Passages":[19,20,21,22,23,24]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -711,8 +711,9 @@ func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
 	if souterrain=="Urbus":
 		_groupe_002(i)
-		_zoom_urbus((i>=2 and i<9) or i>=19)
-		if i>=19 and carte.plan.has("plans_urbus"):
+		var interieur:bool=i in PARCOURS_002["Passages"]
+		_zoom_urbus((i>=2 and i<9) or interieur)
+		if interieur and carte.plan.has("plans_urbus"):
 			carte.ouvrir_plan("galerie" if i<23 else "nef")
 			vue_urbus.text="Vue de la ville"
 
@@ -806,7 +807,7 @@ func _plan_passage() -> void:
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
-		if groupes: cadre=Rect2(644+(j%2)*202,516+floori(j*.5)*36,193,32)
+		if groupes: cadre=Rect2(644+(j%2)*202,516+floori(j*.5)*32,193,29)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
 		if double_colonne:
 			b.add_theme_font_size_override("font_size",15)

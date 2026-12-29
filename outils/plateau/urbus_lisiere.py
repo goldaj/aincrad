@@ -407,6 +407,8 @@ def accotements(g):
             voie = voie[:58]
         if cle == "ravin":
             voie = voie[:24]
+        if cle == "marome":
+            voie = voie[:33]
         debut = 1 if cle in ("ravin", "marome") else 3
         demi = g.carte.largeurs[cle] * 0.5
         for i in range(debut, len(voie) - 1):

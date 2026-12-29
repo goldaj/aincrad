@@ -184,10 +184,16 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
 
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
         verifier(any(p[:2] == [x, z] for p in jeu["pistes"][nom]), f"Départ hors piste · {nom}")
-        verifier(
-            any(dist(p[:2], [x + dx, z + dz]) <= 0.001 for p in jeu["pistes"][nom]),
-            f"Direction hors piste · {nom}",
-        )
+        if nom == "falun":
+            proches([x0 + x, z0 + z], reperes["pature-ne"], "bifurcation des fossiles")
+            proches([x0 + x + dx, z0 + z + dz], reperes["borne"], "visée de la rose")
+            a, _, b = jeu["rose"]
+            proches([x0 + a, z0 + b], reperes["borne"], "pierre de la rose")
+        else:
+            verifier(
+                any(dist(p[:2], [x + dx, z + dz]) <= 0.001 for p in jeu["pistes"][nom]),
+                f"Direction hors piste · {nom}",
+            )
         verifier((dx or dz) and isfinite(h), f"Départ ou visée invalide · {nom}")
 
     for i, nom in enumerate(("ouest", "est", "eglise", "nord", "sucre", "cour")):

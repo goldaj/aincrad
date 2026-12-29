@@ -19,8 +19,26 @@ CONTOUR = [
     [-244, -463],
     [1094, -463],
     [1094, 293],
-    [135, 293],
-    [135, 419],
+    [278, 293],
+    [278, 353],
+    [383, 353],
+    [383, 419],
+    [462, 419],
+    [462, 500],
+    [550, 500],
+    [550, 565],
+    [718, 565],
+    [718, 748],
+    [542, 748],
+    [542, 698],
+    [436, 698],
+    [436, 639],
+    [364, 639],
+    [364, 557],
+    [284, 557],
+    [284, 484],
+    [136, 484],
+    [136, 419],
     [55, 419],
     [55, 624],
     [-144, 624],
@@ -87,7 +105,8 @@ PORTEES = {
     "pont": 114,
     "creux": 321,
     "liaison": 50,
-    "marome": 125,
+    "marome": 825,
+    "falun": 45,
 }
 
 
@@ -214,6 +233,8 @@ class Quartier:
             self.sillons["vallon"],
             self.sillons["desert"],
             self.sillons["ravin"][16:],
+            self.sillons["marome"][25:],
+            self.sillons["falun"],
             self.sillons["pont"],
             self.sillons["creux"],
             self.sillons["liaison"],
@@ -234,7 +255,7 @@ class Quartier:
         self.rayons = []
         self.sud = np.full_like(h, 1.0e6)
         for cle in ("croix", "ravin", "marome"):
-            voie = np.asarray(self.sillons[cle][:24] if cle == "ravin" else self.sillons[cle])
+            voie = np.asarray(self.sillons[cle][:24] if cle == "ravin" else (self.sillons[cle][:33] if cle == "marome" else self.sillons[cle]))
             u, v = voie[0, :2]
             a, b = voie[-1, :2] - voie[0, :2]
             longueur = hypot(a, b)
@@ -275,6 +296,10 @@ class Quartier:
             h += (np.clip((43 - az) / 4.0, 0.0, 3.0) - h) * appui
         # Le chemin et la rue partagent exactement le seuil sud.
         h *= 1 - rampe((24.0 - abs(x)) / 10.0) * rampe((41.0 - abs(z - 150)) / 17.0)
+        # Relever la borne dans l'axe du promeneur. Le replat du disque
+        # s'arrête avant le chemin, dont le profil reste celui de la V1.
+        distance = np.hypot((x - 672.0) * 0.96, (z - 695.0) * 0.91)
+        h += (4.39 - h) * rampe((16.0 - distance) / 10.1) * rampe((d - 4.0) / 6.0)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -456,11 +481,16 @@ class Quartier:
                 ],
             ]
         )
+        stations.extend([
+            ["Bifurcation des fossiles", 673, 670, "La piste de Marome s’infléchit vers le sud-est. Une branche part vers le nord-est, dans la direction des terrasses."],
+            ["Rose de la piste", 672, 695, "Au sud du coude, chercher le disque de pierre bleue dans les graminées. Douze traits de laiton entourent le cœur clair."],
+        ])
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
+        departs["falun"][3:] = [-1., 25.]
         return dict(
             contour=CONTOUR,
             ponts=[local(*ligne[0]) for ligne in [self.cime["spine"]] + self.cime["annexes"][1:]],

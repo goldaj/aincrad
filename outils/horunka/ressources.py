@@ -115,8 +115,9 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 25
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison"}
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 27
+            or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]
             or pistes["creux"][-1] != pistes["liaison"][0]
@@ -125,7 +126,7 @@ def verifier_abords(art, vallee):
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]

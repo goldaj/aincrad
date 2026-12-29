@@ -11,6 +11,7 @@ uniform vec4 marome;
 uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
+uniform float largeur_falun;
 uniform vec3 bouts;
 uniform vec2 source;
 
@@ -118,6 +119,9 @@ void fragment() {
 			largeur=mix(largeur,midi.z,smoothstep(1375.,1386.,rue.y));
 			ecart*=4.76/largeur;
 			if(abs(coupe.y)<15. && abs(coupe.x)<21. && monde.y<5.92) ecart=14.;
+		} else if(rue.x>81. && rue.y>293.) {
+			float detour=smoothstep(669.,675.,rue.x)*(1.-smoothstep(666.,671.,rue.y));
+			ecart*=4.76/mix(largeurs.z,largeur_falun,detour);
 		} else if(rue.x < -140.) {
 			float largeur=mix(largeurs.w,ouest.x,smoothstep(1063.,1077.,-rue.x));
 			ecart*=4.76/mix(largeur,ouest.y,smoothstep(1633.,1647.,-rue.x));
@@ -129,6 +133,7 @@ void fragment() {
 		}
 		float sentier=max(smoothstep(151.,194.,-rue.x),
 				smoothstep(161.,237.,rue.y)*(1.-smoothstep(153.,205.,abs(rue.x))));
+		sentier=max(sentier,smoothstep(251.,352.,rue.y)*smoothstep(80.,161.,rue.x));
 		float piste=ecart+.791*(ep-.5)+.452*(grain-.5);
 		piste+=sentier*((.63*lande+.37*ep-.5)*1.59+(grain-.5)*.49);
 		float trace=abs(ecart-.983+.239*(ep-.5));

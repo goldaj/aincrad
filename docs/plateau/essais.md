@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La bifurcation des fossiles
+
+29 décembre, chantier 002. [Accès et vues du jeu](passages.md#la-bifurcation-des-fossiles). La piste commune des fermes utilise les premiers 775,72 m de `marome`. La limite de promenade passe de l’échantillon 25 au 165, à 824,149 m du carrefour. Le départ de `falun` ajoute 44,983 m vers le nord-est. La [carte](../cartes/002-v1/donnees/reperes.csv) place le centre de 39 repères sur 129 dans le contour. 8 604,86 m sur 57 366,74 m de tracés de surface y passent, y compris les portions communes à plusieurs itinéraires. La marche se mesure séparément. Les deux interfaces du terrain conservent 328 et 792 sommets de position et de texture identiques.
+
+Première version, 37 contrôles de déplacement et 24 de rendu. La pierre se perd dans les herbes depuis le départ. [Rotation autour d’un axe dans Blender](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/spin.html) pour répartir les douze pointes et [édition proportionnelle](https://docs.blender.org/manual/en/latest/editors/3dview/controls/proportional_editing.html) pour relever le terrain à 4,39 m sur la butte avec une transition douce qui préserve les hauteurs routières. Le chemin de pierres permet de la repérer de loin. À hauteur d’œil depuis la bifurcation, on découvre le motif seulement en montant. Les 15 vues de la seconde passe incluent la mini-carte, le plan, la marche, le vol et le soir. Le repère 27 ouvre le plan des pâtures après le passage par la carte de la maison.
+
+La traversée générale donne 175 contrôles sans écart. L’essai ciblé révèle ensuite un arrêt sur le rebord du disque. Élargissement de la base du contact jusqu’aux pierres périphériques et ajout du franchissement dans huit directions. Le nouvel essai ciblé passe ses 38 contrôles, y compris les quatre marches de la bifurcation sans choc, la montée et la dépose en vol. Les 498 sondes sur la piste de Marome et 30 sur le départ de `falun` restent respectivement à 2,11 cm et 0,95 cm au plus des cotes attendues.
+
 ## La maison du nord et la nef
 
 Le 29 décembre, essais sur le projet après l’ouverture des [deux passages d’Urbus](passages.md#de-la-maison-du-nord-à-la-crête). À la première descente, le retour de la paroi de l’escalier coupait le premier coude. Après recoupe, six pas de simulation restaient sans appui au changement de direction. La tangence de la capsule sur la pente faisait perdre quelques centimètres à la sortie latérale. La rampe s’arrête à présent sur les derniers 24,4 cm de marche, avant le virage. Sur le trajet final, 73,14 m à l’aller, 73,10 au retour, aucun choc, aucune perte d’appui et aucun rattrapage. Écart vertical mesuré aux points de contrôle inférieur à 3 mm.

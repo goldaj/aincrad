@@ -50,6 +50,7 @@ import urbus_pont as pont
 import urbus_galerie as galerie
 import urbus_nef as nef
 import urbus_patine as patine
+import urbus_levant as levant
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -998,6 +999,7 @@ class Urbus:
         pont.installer(self)
         galerie.installer(self)
         patine.patiner(self)
+        levant.installer(self)
         nef.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
