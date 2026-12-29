@@ -1,0 +1,101 @@
+titre|Les chaussées de Giltstein
+accroche|À peine la porte franchie, la route se replie sur elle-même. La première localité semble toute proche. Plusieurs ravins, des fosses et les bras du marécage imposent pourtant un long détour.
+choix|La difficulté de circuler entre les localités commande le tracé. Je place Giltstein sur une butte sèche au sud-ouest. Au-delà des premières barres de roche, des passages étroits traversent les marais. Les fosses se resserrent à l’approche de la tour. Seuls le principe du dédale, les pièges et la grande ville avec son auberge sont documentés.
+reserve|Faire perdre de vue la sortie de Giltstein entre les parois. Maintenir les traversées sèches étroites. Séparer chaque dépression du bord de dalle. Préserver la succession des fosses sur le chemin du labyrinthe et la silhouette urbaine de la métropole. La forme exacte des fondations et le contenu du marais sont des extrapolations.
+sol marais 15 26 15 cuivre
+p seuil -1650 3240 seuil 11 1 11/16 -|Perron de la chaussée|La montée aboutit dans un petit espace pavé en retrait des rochers d’ocre.
+p giltstein -1840 1940 citadelle 616 1 37/49 1,2|Giltstein|Les terrasses de plusieurs quartiers se referment sur le centre de la métropole. Le premier itinéraire en sort vers l’est.
+p auberge -1470 1828 auberge 16 2 28/33 2|L’auberge de Giltstein|J’installe l’hébergement du récit près de la sortie du dédale. La terrasse est à l’abri du vent derrière une aile de briques.
+p porte -1225 1940 porte 24 2 22/22 ~1|Porte du marécage|Après les derniers remparts, le chemin disparaît derrière un premier éperon rocheux.
+p place -1600 1830 fontaine 12 3 6/11 -|Place des auvents|Une fontaine carrée ferme la ligne des auvents au-delà du portail de l’auberge.
+p palais -2060 1610 palais 124 2 8/14 -|Les Halles hautes|Trois larges cours accueillent les étals de la ville à l’abri du brouillard humide.
+p dedale -610 1170 gorge 94 1 45/54 1|Le dédale des gorges|Les passages changent brusquement de direction. La localité suivante reste cachée derrière les pitons de la barre centrale.
+p bourg 655 1850 enclos 134 1 38/23 1|Bourg du second seuil|Le relief sépare cette agglomération de la ville principale. Le nom de travail et la taille de l’enceinte viennent du dessin.
+p marais 940 15 marais 420 1 41/56 1|Les marais toxiques|Les passages d’eau se multiplient entre les derniers replats. Des rigoles se prolongent sous les racines qui avancent sur la vase.
+p fosses 1630 -1660 puits-noir 64 1 44/49 1|Les fosses|Je figure plusieurs puits à sec dans la chaussée de l’approche finale. Le chemin en longe les bords instables.
+p resserrement 1490 -1010 balcon 27 2 15/24 F053|Le goulet de brume|Une interruption de la chaussée laisse place à des madriers. Je reprends ici la difficulté des franchissements proposée par YaoiFan4Eva.
+p tour 2450 -2780 tour 70 1 31/25 1|Tour des chaussées|L’ultime replat porte le cylindre. Le tracé atteint sa porte entre deux grandes dépressions.
+p contrebas -2920 380 hameau 115 2 7/12 -|Maisons des bourbiers|Les greniers sont regroupés sur une langue de pierre. Une haie d’épineux dessine un croissant du côté du marais.
+p saules -2450 -1850 marais 353 2 6/13 -|Marais des saules courts|Les troncs ont les pieds dans des cuvettes de tourbe. La levée conduit vers une tour de guet ruinée.
+p guet -1270 -2830 ruine 101 2 7/13 -|Guet du fer jaune|Seule demeure la base de trois grands piliers. Les déblais de la courtine bloquent le chemin du nord.
+p charbon -720 -830 forge 18 2 7/13 -|Fonderie basse|Les grands évents sont abrités sous le revers d’un talus. La rivière des boues coule à l’écart.
+p fosse2 1700 -2250 puits-noir 75 2 7/15 -|La fosse claire|Une bande de soufre durci tranche sur la roche foncée. Le chemin passe juste à l’ouest.
+p fosse3 2120 -2520 puits-noir 43 2 7/15 -|L’œil rond|La route décrit un crochet le long de la lèvre nord. Un muret signale le danger.
+p bout 3140 460 hameau 148 2 7/11 -|Hameau du pont rompu|Les vieux supports d’un pont dépassent de l’eau près des maisons. L’ancien tablier manque.
+p terrasse 2020 2630 balcon 50 2 6/11 -|Belvédère des écailles|Une série de petits replats dégage le regard vers l’arrière de la métropole.
+p tuiles -170 3120 ruine 92 2 5/10 -|Fours des tuiliers|Les arches de trois fours se découpent sur une carrière d’argile rouge.
+t 1 2 3|Le grand détour
+r dalles 8 seuil -1990,2720 -1840,2540 giltstein porte|À travers Giltstein
+r chemin 4 porte -1040,1650 -1190,1350 -935,870 dedale -330,975 -345,620 148,450 300,810 36,1250 360,1370 bourg|De la ville à la deuxième enceinte
+r sentier 3 bourg 1050,1530 743,1140 1110,793 960,504 1170,90 784,-287 1270,-420 1160,-790 resserrement 1730,-1310 1510,-1640 1820,-1950 1530,-2200 1900,-2420 2170,-2660 tour|Au bord des fosses
+r rue 5 giltstein -1650,1940 place -1470,1847 -1390,1847 -1390,1940 porte|Le parvis des auberges
+r dalles 6 giltstein -2280,1940 -2420,1430 -2220,870 contrebas|La levée de l’ouest
+r sentier 3 contrebas -3020,-330 -3140,-930 -3010,-1610 -2720,-2180 -2200,-2270 -2010,-2450 guet|Les saules courts
+r sentier 4 -935,870 -1060,380 -820,270 -1000,-170 -825,-555 charbon@-720,-812|Détour des forges
+r chemin 4 bourg 1170,2290 terrasse 2340,1810 2790,1410 2840,875 bout|Chemin du pont rompu
+r sentier 3 -1990,2720 -1140,2800 -960,3260 tuiles 870,3050 terrasse|Le rebord d’argile
+l marais 524 45 390 275 -17
+l marais 1510 596 183 383 25
+l marais 1412 -154 214 172 -17
+l marais 860 -680 188 208 32
+l marais 1820 -840 220 189 -15
+l marais 1260 -1480 215 322 23
+l marais 2090 -1650 250 534 22
+l marais 900 -2200 307 630 22
+l marais 2770 -1840 232 452 13
+l marais 2940 -365 437 501 3
+l marais 2170 1210 376 296 27
+l marais -2460 -1450 310 512 15
+l marais -2070 -700 725 448 -5
+l marais -450 -2550 362 523 33
+l marais -3500 -372 273 515 -24
+l marais -1680 550 325 297 17
+l marais -200 2280 375 246 0
+l marais 650 2480 160 193 39
+e 43 -3520,-430 -3150,0 -2740,-110 -2300,-510
+e 61 -1830,-1370 -2090,-1670 -2450,-1440 -2630,-670 -2100,-493
+e 40 1580,-450 1910,-940 1860,-1500 2260,-1680 2290,-2110
+e 53 3020,-810 2650,-1590 2600,-2110 3080,-2430
+l marais -600 -1870 160 273 -16
+l marais -80 -2110 166 248 -70
+l marais 110 -1260 216 397 33
+l marais 260 -555 199 214 -14
+l marais 3300 1200 220 301 52
+l marais -2950 1480 360 310 66
+l marais -3460 840 188 295 -44
+m table 878 83 giltstein
+m crete 253 132 -1270,1840 -1440,1070 -890,600 -540,780
+m crete 128 137 -896,2150 -780,1430 -490,1410 -485,1080
+m crete 188 142 -396,1520 -60,1710 360,1690
+m crete 181 121 34,681 -85,920 -230,1320
+m crete 190 135 635,1470 277,1090 618,867
+m pic 464 140 -2130,390 -1550,-1810 -730,-1400
+m table 470 79 guet
+m crete 415 132 1240,3160 1830,1930 2340,1530 2560,-130
+m table 649 78 -510,3490 -3010,2580
+m crete 371 143 1360,-3150 2060,-2820 2950,-2060
+m cratere 130 40 fosses
+m cratere 148 36 fosse2
+m cratere 90 44 fosse3
+m talus 57 -13 fosses
+m talus 66 -16 fosse2
+m talus 39 -10 fosse3
+z cuivre -1750 2090 1550 1500 7
+z canyon -491 1050 1340 845 -21
+z jonc -2270 -1040 1230 2010 5
+z cendre -310 -2720 1170 1350 16
+z roc 1820 2240 1020 1310 35
+z basalte 2220 -2480 759 888 26
+f mur 5 -850,1510 -590,1460 -460,1530
+f rempart 5 -2450,1890 -2330,1560 -2130,1410 -1720,1350 -1410,1590
+f passerelle 4 1360,-926 resserrement 1610,-1130
+f arcade 6 2990,452 2880,380
+f arcade 6 2640,281 2510,233
+h giltstein 26 598 216
+h bourg 12 149 137
+h tour 15 70 152
+
+v giltstein|Les terrasses de Giltstein|J’ai réparti les toits de la métropole sur plusieurs terrasses. Depuis les remparts, on voit déjà les premières nappes d’eau entre les herbes.
+v auberge|À l’abri du vent|Une maison de bois se serre contre le mur de brique. De sa porte, on distingue encore la fontaine au bout de la rue.
+v dedale|Les dents de la gorge|Au-dessus du marais, les passages tournent sur des crêtes étroites. Le prochain bourg est invisible jusqu’au dernier virage.
+v tour|La chaussée dans le brouillard|Une ligne de bornes de pierre sort un instant du brouillard. Suivez-la jusqu’au seuil sombre de la tour.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aincrad · Premiers plateaux</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr;font:13px "Segoe UI",sans-serif;background:#102636}
+    nav{display:flex;align-items:center;padding:0 12px;color:#ffe5ac;gap:4px;border-bottom:1px solid #eeeac73a}
+    a{color:inherit;text-decoration:none;padding:7px 10px 8px;display:inline-flex;align-items:center;gap:8px}
+    a:hover,a:focus-visible{background:#345561}
+    a:first-child{margin-right:auto}
+    a[aria-current]{background:#2c4b56;color:white}
+    svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+    iframe{width:100%;height:100%;border:0;min-height:0}
+    @media(max-width:500px){nav{padding:0 2px;font-size:12px}a{padding:7px 5px;gap:4px}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Étages d’Aincrad">
+    <a href="../index.html#003/etages"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Tous les étages</a>
+    <a href="?etage=1">001</a>
+    <a href="?etage=2">002</a>
+    <a href="../index.html#003/seuil">003 ↗</a>
+    <a href="../index.html#003/recherche" title="Rechercher dans toutes les cartes" aria-label="Rechercher dans toutes les cartes"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></a>
+  </nav>
+  <iframe title="Lecteur du plateau"></iframe>
+  <script>
+    const n=new URLSearchParams(location.search).get("etage")==="2"?2:1;
+    document.title="Aincrad · Plateau 00"+n;
+    document.querySelectorAll("nav a")[n].setAttribute("aria-current","page");
+    const cadre=document.querySelector("iframe");
+    const ancre=/^#(?:[a-z0-9-]+|interieur:tour-20)$/.test(location.hash)?location.hash:"";
+    cadre.src="../"+(n===1?"001-v2":"002-v1")+"/index.html"+ancre;
+    cadre.addEventListener("load",()=>cadre.focus());
+  </script>
+</body>
+</html>

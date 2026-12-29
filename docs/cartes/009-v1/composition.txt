@@ -1,0 +1,74 @@
+titre|La ville au-dessus du lac
+accroche|Des vergers descendent d’une ville haute jusqu’aux pontons. Traversez le lac à la rame ou longez les deux rives. Au-dessus des faîtes bleus, les bains royaux ouvrent sur le plateau entier.
+choix|Le texte japonais place le lac près de la capitale. Le palais reste en hauteur, en retrait du rivage. La barque urbaine des traductions prend son départ dans un faubourg du même ensemble. Les vergers, les boucles entre les collines et la position de la tour prolongent ce noyau très local. Le paysage est particulièrement conjectural hors de la ville et du lac.
+reserve|Distinguer le plan de l’eau, le débarcadère, les rues de la capitale et la salle de bains haute. Garder la silhouette du palais au-dessus des toits voisins, sans attribuer une cote à sa fenêtre. Vérifier la vue à travers les portiques, puis la pente des rampes et l’accostage de la barque.
+sol verger 20 24 31 bleue
+p seuil 0 -4140 seuil 12 1 32/18 -|Le perron des brumes|Un escalier ouvre sur une rangée de poiriers au pied de la tour du huitième. La jonction vient du dessin inférieur.
+p capitale -1100 -830 citadelle 508 1 49/33 1,4,5|Capitale royale|Je place la ville sur un éperon qui domine le lac. Des rangées de pignons coiffés d’ardoise conduisent au quartier des terrasses.
+p palais -1240 -1100 palais 144 1 44/43 2,4,5|Château royal|La plus haute cour est prise dans le rempart nord-ouest. La façade de pierre claire domine la ville sans toucher le bord de l’eau.
+p bains -1144 -1040 thermes 15 2 50/62 2,5|Bains panoramiques|Un salon à arcades au dernier étage dégage la vue vers le lac. La hauteur précise et la direction des baies sont des choix ouverts.
+p lac 785 260 eau 720 1 56/51 1,3|Lac de la capitale|La grande nappe d’eau est navigable en petite barque. Sa longueur, son orientation et les anses de la rive orientale relèvent du dessin.
+p quai -318 -271 jetee 16 2 39/36 1,3|Ponton des promenades|Un quai de bois prolonge le faubourg vers l’eau. La courte traversée dessert le jardin de l’île.
+p faubourg -514 -310 port 156 2 20/22 -|Les Basses-Arcades|Des entrepôts presque au niveau de l’eau étagent leurs balcons le long de la rampe royale.
+p halles -1300 -765 marche-couvert 40 3 10/14 -|Halles des parfums|Deux bandes couvertes reçoivent les fruits des coteaux. L’axe de la porte reste libre.
+p oratoire 834 240 temple 36 2 8/14 -|Oratoire de l’île|Des marches courtes descendent d’un petit temple pavé de céramique bleue. L’accostage se fait à l’ouest.
+p ilot 692 207 jetee 12 3 8/11 -|Ponton de l’île|La pointe est abritée du courant de l’affluent. Un second perron regarde la rive des roseaux.
+p verger -2130 665 vignes 160 1 10/19 -|Les Clos blancs|Des fermes à auvents abritent les pressoirs au bas d’un amphithéâtre de poiriers.
+p grotte -2920 -1520 grotte 55 2 7/13 -|Grotte des arcades|Sous le dernier rocher de craie, une ouverture débouche derrière un rideau d’eau claire.
+p vent -3480 1840 moulin 23 2 7/13 -|Moulin du promontoire|Les pales visibles depuis les vergers survolent une vieille route de pierres sèches.
+p terrasse -1950 3030 jardin 105 2 8/14 -|Terrasses de l’iris|Des vasques se déversent le long de plusieurs degrés. Le chemin continue à flanc vers les pins du midi.
+p col 168 -2760 hameau 142 2 9/13 -|Village des claires-voies|De longs abris en bois ajouré permettent de faire sécher les fruits de la vallée. Un col garde la vue sur les toits du palais.
+p chute 2210 -2290 chute 42 2 7/14 -|La cascade de satin|L’affluent tombe d’un seuil de roche pâle dans une gorge étroite qui s’élargit vers le lac.
+p pont 1840 -1180 pont 26 2 7/13 -|Le pont des carrières|Deux arches de marbre blanc franchissent le courant qui alimente le lac.
+p calanque 3230 -190 port 189 1 7/12 -|Les Maisons roses|Les toits d’ardoise font face à une anse de roche rose. La voie de l’est longe la corniche.
+p roseaux 2120 1620 roseaux 288 2 7/14 -|Les filets de la roselière|Un sentier de pieux rejoint quelques filets suspendus sur le bord d’un étang.
+p source -470 1730 source 51 2 7/12 -|Source des nymphéas|Le bassin en forme de coquille est à mi-chemin entre les prés et l’orée des pins.
+p cour 950 3050 enclos 131 2 6/11 -|Cour des lavandières|Un lavoir sous les arbres donne sur les marches de la haute route. La dernière auberge occupe le mur du sud.
+p tour 1920 3770 tour 52 1 10/15 -|Tour des vergers|Une avenue bordée de cyprès gagne un plateau de pierre en surplomb. La tour est un placement de projet.
+r chemin 8 seuil -190,-3520 col -530,-2190 -860,-1680 -1040,-1400 -930,-1100 capitale -1210,-210 -882,440 -1110,1120 source 120,2370 cour 1510,3260 tour|Le chemin de la haute ville
+r rue 6 capitale -1140,-922 -1240,-938 palais|La montée du château
+r chemin 6 capitale -882,-647 -713,-388 faubourg quai|La rampe du lac
+r barque 3 quai 149,-152 458,76 ilot|La promenade en barque
+r sentier 3 ilot 745,254 oratoire@792,240|L’allée du temple
+r dalles 5 capitale halles -2160,-940 grotte -3030,-485 -2810,120 verger -1110,1120|Les routes des pressoirs
+r sentier 4 verger -2980,1180 vent@-3515,1840 -2640,2270 terrasse -1030,2700 120,2370|Les paliers d’iris
+r chemin 6 col 920,-1990 1500,-1370 pont 2500,-947 3040,-610 calanque 3040,962 roseaux 1920,2360 cour|Le tour de la rive orientale
+r sentier 4 1500,-1370 1530,-2020 2140,-2270|Les corniches de satin
+r sentier 3 -1040,-1400 45,-1670 997,-1430 1500,-1370|Par le nord du lac
+e 29 2970,-3070 2440,-2770 chute 2130,-1840 pont 1780,-685 1470,-186
+l couronne 1190 171 1570 1120 18
+l lac 2209 148 778 530 -11
+l ile-nette 850 237 165 146 12
+l lac 2470 1650 275 163 -20
+m table 795 111 -1260,-975 -1040,-947
+m talus 325 53 palais
+m colline 950 75 -1940,90 -2830,1210 vent
+m crete 710 173 -3680,-1670 -2510,-1900 -1750,-3010
+m table 767 93 1640,-3000 2530,-2320
+m crete 529 104 3370,-1310 3780,780 3100,2650
+m colline 906 67 -1480,3190 -550,2670
+m table 703 69 tour
+z foret -2940 -2330 1740 1510 16
+z craie -2770 -1570 830 330 -33
+z fleurs -580 -2960 1830 1380 22
+z roc 2820 -2010 1630 860 27
+z jonc 2250 1700 762 393 -51
+z pins 630 3680 2360 1080 -14
+z jardin -1820 2870 1010 732 8
+z foret 3620 125 690 1240 -28
+f arcade 5 -1550,-700 -1320,-798 -1150,-730
+f parterre 2 -1400,-1070 -1460,-1070 -1460,-940 -1400,-940
+f haie 3 -2470,770 -2330,940 -1950,920
+f haie 3 -2470,820 -2330,990 -1950,970
+f haie 3 -2470,870 -2330,1040 -1950,1020
+f ponton 4 -347,-266 -223,-271
+f ponton 4 644,198 702,210
+h palais 59 162 310
+h faubourg 6 156 130
+h tour 19 94 160
+n capitale|Capitale et lac navigable
+
+v capitale|Les vergers en balcon|Une barque sur le lac et une ville toute proche ont inspiré ce versant. J’ai laissé les vergers descendre jusqu’aux premières maisons.
+v lac|À quelques coups de rame|À la tombée du jour, les dernières fenêtres de la capitale dessinent un mince ruban sur l’eau.
+v palais|La promenade des arcades|Dans ce château imaginé au-dessus de la ville, le reflet des roses adoucit la pierre claire de la galerie.
+v bains|L’horizon depuis le bain|Les arcades font autant de fenêtres sur le plateau. L’eau du bassin et le bleu du lac se confondent presque à cette hauteur.

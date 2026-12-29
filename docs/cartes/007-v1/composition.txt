@@ -1,0 +1,110 @@
+titre|Les deux routes du vent
+accroche|Quittez Lexio sous la chaleur de l’été. Au nord, les lacets de la montagne rejoignent Tripla. Au sud, la prairie descend vers les terrasses de Volupta. Entre les deux, quatre trouées mènent à l’arbre de Harin.
+choix|La planche japonaise place la tour à l’ouest. Je tourne le repère du plan précédent pour maintenir l’arrivée au nord de Lexio et je cale la marche vers Volupta sur l’ordre de grandeur de 5 km. Les deux routes contournent la forêt. Un troisième pont sur la rivière dessert le palais. La forme de la côte et la fermeture du lac au sud sont proposées.
+reserve|Laisser le portail de Lexio sous la lumière diffuse du plafond. L’escalier fleuri de Volupta commande une vue qui s’efface à la porte basse. Superposer les étages du casino sans confondre cour, écurie et bains. Distinguer quatre couloirs sur piliers, la porte sud de Harin et son sous-sol. Garder la salle froide et la liaison cachée avec le 004 indépendantes de la montée au 008.
+sol pres 18 42 17 tuile
+p seuil 4192 -1056 seuil 12 1 83/42 1,29|Escalier de Lexio|Les marches au nord du quartier principal rejoignent le bord chaud et clair du plateau.
+p lexio 3860 180 rond 292 1 89/77 1,2,3,4,18,29|Lexio|Les venelles partent en éventail autour de la place ronde sous un plafond de lumière. L’enduit clair alterne avec des pans de bois brun.
+p enseigne 3740 316 auberge 10 3 48/61 4|L’enseigne ronde|Le passage tourne deux fois en descendant au sud-ouest de la place. Une façade d’auberge occupe le coude.
+p nord 1860 -3050 pic 302 1 78/47 30,34|Route du vent contraire|Les lacets traversent l’épaule de la montagne. Un col étroit sépare la vallée orientale du bassin de Tripla.
+p torrent 330 -3090 pont 22 2 82/36 30,32|Pont du haut torrent|Deux culées prennent appui sur la roche en aval des sources nord.
+p tripla -2330 -2640 bourg 178 1 86/66 17,30,34|Tripla|Le village hors de l’enceinte protégée domine un petit étang. Le clocher reste le point haut de cette rive.
+p eglise -2360 -2690 eglise 16 3 55/68 17|Église de Tripla|Le toit surchauffé ouvre une vue au sud sur la place, la boutique et la plaine.
+p boutique -2304 -2590 boutique 10 3 47/42 17|Boutique de la place|Sa façade regarde vers le clocher au-delà du terre-plein.
+p etang -1760 -2930 mare 195 2 73/48 30|Étang des hauteurs|Une poche d’eau claire s’arrête au pied de la dernière pente avant le village.
+p sud 3650 630 val 127 2 80/54 31|Route du vent arrière|Le chemin sort de Lexio par le sud et plonge dans les herbes. Les prairies de Verdia se prolongent devant le front de mer.
+p verdia 2810 1720 val 450 1 85/55 31,34|Prairie de Verdia|La route du vent arrière traverse de hautes herbes blondes. Un pli du terrain masque encore le rivage.
+p volupta 565 3480 quartier 306 1 87/79 12,13,18,20,31,C162,C163,C164,C165,C192|Volupta|Les portes blanches de la grande rue encadrent la place de la fontaine. Trois rues en escalier descendent vers l’eau salée.
+p fontaine 565 3480 fontaine 8 3 75/49 12|Fontaine des terrasses|Le grand escalier nord-sud croise l’avenue du rivage à cet endroit.
+p marches 565 3610 escalier 18 3 76/70 12,13,20,C162,C163,C164,C165|Les marches fleuries|Le plan retient 10 m de large pour environ 3 m de profondeur par palier. Des terrasses fleuries accompagnent la descente.
+p basse 565 3770 porte 12 3 72/54 12|Porte basse|En bas de la rue, le front blanc en masque la plage qui était visible depuis les hauteurs.
+p casino 800 3600 palais 77 2 61/75 5,6,7,8,9,10,14,35,C156,C157,C158,C159,C160|Grand Casino|Le hall octogonal distribue les salles derrière trois portes. L’hôtel et les bains sans fenêtre sont au troisième niveau sur quatre.
+p cour 800 3500 dalle 15 3 69/70 7,8|Cour de service|Une grille coupe la venelle entre l’enceinte et le mur du casino. Le portail aux voitures et les deux portes de côté sont au sud.
+p ecurie 800 3477 ecurie 15 3 67/65 8|Écurie du nord|Le long bâtiment en bois ferme la cour. La galerie après la porte au dragon rouge reste sous le bâtiment.
+p plage 325 3950 plage 165 2 81/67 12,31|Plage de Volupta|Une langue de sable pâle suit les incurvations du plan d’eau jusqu’à la rivière.
+p mer 770 4280 eau 270 2 61/58 12,31|Eau salée|La côte regarde l’ouverture du plateau. Les bords de ce bassin sont une interprétation du trait de la planche.
+p aval -1050 3490 pont 29 2 81/46 31,32|Pont du couchant|Ce franchissement à l’ouest des dernières maisons donne accès au bassin de Pramio.
+p pramio -2270 2700 arcades 210 1 83/45 31,34|Pramio|Un bourg à arcades domine un second plan d’eau. Les derniers champs jaunes cèdent aux premières collines de l’ouest.
+p lac -2520 3320 eau 291 2 79/46 31|Lac de Pramio|La rive nord est plus abrupte, la rive basse reçoit un petit débarcadère.
+p bois 50 920 bois 360 2 86/67 15,21,22,23,24,33,C166,C167,C170,C179|Forêt des pierres mouvantes|Sous les frondaisons, des pierres émergent de l’eau. Les espaces entre leurs sommets sont irréguliers. Le sol humide n’est pas uniformément profond.
+p harin -145 5 tronc 25 1 86/71 15,16,25,26,27,28,33,C180,C181,C182,C184,C188,C189,C191|Palais de Harin|Les quatre trouées se rejoignent sur une plateforme. Le tronc de 50 m est creux. Une ouverture sur le flanc sud donne accès à son intérieur.
+p piliers -145 137 pilier 2 3 72/58 21,22,24,25,C168,C169,C171,C174,C175,C176|Les derniers piliers|Les appuis se serrent sur la centaine de mètres précédant le tronc. La galerie humide de 30 m de large est éclairée par des champignons.
+p median 430 2430 pont 21 2 79/42 32,33|Pont de la forêt|Le troisième tablier conduit à l’entrée sud de la forêt, loin des deux franchissements des routes du vent.
+p plaine -2150 140 val 420 2 83/48 33|Plaine aux ossements|Un manteau d’herbes sèches s’étire entre le mur vert de la forêt et les pitons de la vallée.
+p os -2850 100 ossements 153 1 85/53 33|Os du dragon|Une longue arête ramifiée et blanchie apparaît au centre de la plaine. Sa taille sert ici de repère à distance.
+p aiguilles -3890 125 gorge 81 2 84/47 33|Vallée du chas de l’aiguille|La route se faufile entre les derniers pitons au débouché des deux boucles.
+p tour -4440 120 tour 52 1 92/59 2,11,19,29,33,C161|Tour de l’ouest|Le cylindre domine l’issue du défilé. Derrière le couloir froid, la salle cachée et le dispositif vers la tour du quatrième ont un accès distinct.
+p salines 2180 3250 bassin 67 2 6/11 -|Salines des éventails|Des murets bas retiennent plusieurs nappes d’eau qui miroitent au bord du bassin.
+p source 520 -4040 source 49 2 13/19 -|Les Trois Sources|De petites vasques de schiste se rejoignent avant une gorge froide.
+p pentes 2950 -2110 hameau 105 2 7/14 -|Les combles rouges|Quelques maisons d’alpage occupent une combe sous les lacets.
+p col -880 -3840 dolmen 49 2 5/10 -|La table du vent|Trois blocs couchés au-dessus du sentier signalent un balcon vers le sud.
+p belvedere -3370 2010 moulin 20 2 7/14 -|Moulin de la crête|Une terrasse rase reçoit le vent avant qu’il ne descende vers la côte ouest.
+t 1 2 3 4|Le circuit du sud
+t 1 5 4|Le circuit du nord
+r dalles 8 seuil 4050,-770 3890,-316 lexio|Des marches au portail
+r chemin 8 lexio 3740,180 sud 3240,1040 verdia 2490,2260 1970,2820 1470,3170 960,3470 800,3454 volupta|La route du vent arrière
+r chemin 7 volupta -115,3480 aval -1680,3150 pramio -2920,2390 belvedere@-3399,2010 -3170,890 -3460,150|La rive du couchant
+r dalles 6 -3460,150 aiguilles -4200,80 tour|À travers les aiguilles
+r chemin 7 lexio 3640,-120 3450,-850 3200,-1390 pentes 2310,-2300 2460,-2680 1950,-2640 nord 1140,-3180 torrent -220,-3045 -980,-2520 -1440,-2540 tripla -3020,-2270 -3360,-1650 -3210,-870 -3460,150|La route du vent contraire
+r sentier 4 1140,-3180 970,-3610 570,-4010|La source du torrent
+r sentier 3 -980,-2520 -1180,-3180 col|Balcon du nord
+r rue 4 lexio 3750,258 3780,300 enseigne@3754,316|La ruelle en coude
+r rue 10 565,3210 volupta marches basse 565,3890|L’avenue des fleurs
+r rue 4 960,3470 960,3500 cour 800,3520 casino|La cour du casino
+r sentier 4 1970,2820 2330,2960 salines|Les tables des salines
+r dalles 5 volupta 565,3050 median 81,1890|Le pont de Harin
+r variable 30 81,1890 50,1850 bois -145,490 piliers harin|Les pierres du sud
+r variable 30 harin -640,110 -1270,53 -1630,90 -1660,90|La galerie ouest
+r variable 30 harin 310,-80 950,-80 1430,-130|La galerie est
+r variable 30 harin -38,-585 -78,-1050 -30,-1460|La galerie nord
+r sentier 4 -3460,150 os plaine -1660,90|Les côtes blanches
+e 51 source 320,-3610 torrent 845,-2510 1750,-1910 1990,-750 1840,260 1660,1050 1300,1740 median -250,2630 -810,2910 aval -700,3970 -590,4440
+l lac -1760 -2930 310 198 30
+l lac -2520 3320 478 297 -16
+l couronne 555 4635 2240 731 -6
+l lac -145 5 110 112 0
+e 29 50,1850 bois -145,490 piliers harin
+e 29 harin -640,110 -1270,53 -1630,90
+e 29 harin 310,-80 950,-80 1430,-130
+e 29 harin -38,-585 -78,-1050 -30,-1460
+m crete 540 215 -2200,-3840 -1540,-3800 -490,-3100 440,-3730 1840,-3640 2510,-2840 3480,-2550
+m crete 596 165 2960,-1410 2120,-2010 1180,-2220 240,-2270
+m pic 520 156 -3980,-860 -4160,-280 -3840,-120 -3600,-650
+m pic 520 199 -3690,440 -4030,870 -3990,1600
+m talus 651 46 530,3060
+m colline 560 60 -2390,2490
+m colline 1070 52 -2390,-1560
+m colline 747 91 2660,2830 3430,2450
+z pins 1650 -2370 1940 1260 -8
+z roc -630 -3580 2830 1150 7
+z roc -4060 210 573 2040 9
+z cote 374 3830 2170 720 -4
+z fleurs 2650 1850 900 1420 -26
+z foret -73 73 1630 1750 23
+z brume -195 7 980 1100 0
+z craie -2770 220 1070 756 -11
+z verger -2400 2110 630 1030 50
+f mur 3 712,3512 867,3512 867,3482 845,3482
+f gradin 4 420,3450 420,3700
+f gradin 4 698,3420 698,3700
+f parterre 1 546,3530 555,3530 555,3696 546,3696
+f parterre 1 575,3530 584,3530 584,3696 575,3696
+f socle 2 2050,3230 2300,3190 2330,3260 2100,3320
+h lexio 18 307 153
+h volupta 17 48 285
+h basse 4 24 67
+h 565,3713 9 36 26
+h 565,3210 31 63 213
+h casino 12 77 65
+h harin 2 61 74
+h tour 11 80 165
+n nord|Route du nord
+n sud|Route du sud
+n bois|Forêt centrale
+n aiguilles|Vallée avant la tour
+n tour|Tour du labyrinthe
+
+v tripla|Au détour de la côte|La route du nord traverse le roc. À Tripla, elle s’adoucit le temps d’un étang, d’un muret et d’un clocher.
+v volupta|Les marches de la mer|Le bleu apparaît entre les façades dès le haut de la rue. Au bas des marches, la porte de Volupta le masquera de nouveau.
+v harin|Sous les racines du palais|De loin, les passerelles ressemblent à de fines branches. C’est au pied du tronc qu’on mesure la taille du palais de Harin.
+v os|Une ombre après l’autre|Dans la plaine, les côtes courbes portent leur ombre sur l’herbe. La dernière indique presque le chemin des pitons.

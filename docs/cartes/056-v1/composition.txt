@@ -1,0 +1,74 @@
+titre|Les pitons de Pani
+accroche|Un porche d’ombre s’ouvre au ras de la pelouse, entre les aiguilles de Pani. De l’autre côté du plateau, un chemin de brique rouge gravit une colline jusqu’aux pinacles blancs du bastion.
+choix|Les plans de l’animé décrivent Pani. La traduction situe un bastion sur la colline d’une ville sans établir son identité avec Pani. Je les dessine en deux groupes reliés par une route de crêtes. Le dessin vu de biais sur une table de roche ne fournit ni l’échelle ni le tracé du plateau.
+reserve|Distinguer les ouvertures carrées du grand porche accessible de plain-pied. Maintenir les rayons de lumière dans la salle creusée. Au sud-est, le bastion doit dominer les lacets de brique et la ville basse. Un bain de marbre de 10 m est une indication rapportée, sans emplacement assuré.
+sol craie 17 29 22 terre
+p seuil -2470 410 seuil 10 1 11/16 -|Porte du calcaire|Entre deux murs à demi effondrés, le seuil fait face à un groupe d’aiguilles claires.
+p pani -1430 -280 val 217 1 52/75 3|Pani|Les pitons serrés remplacent ici des rangées de maisons. De petites ouvertures presque carrées ponctuent leur flanc au-dessus du pré.
+p porche -1410 -338 grotte 12 2 82/75 3|Porche de la pelouse|Le grand porche irrégulier donne de plain-pied sur l’herbe. La façade se prolonge bien au-dessus des ouvertures carrées.
+p salle -1410 -392 dalle 18 2 67/65 3,4,5|Salle des faisceaux|La table de pierre reçoit la lumière d’en haut. Le dessin étalé n’est utilisé que comme indice d’aménagement intérieur.
+p gorge -1290 -534 gorge 24 2 65/66 3|Le jour entre les pitons|De hauts éperons délimitent une gorge beaucoup plus sombre que la pelouse. Une terrasse creusée dans le rocher occupe le premier élargissement.
+p pre -1310 -168 val 113 2 76/76 3|Pelouse du porche|Le terrain dégagé rend lisible la différence d’échelle entre l’entrée et les petites fenêtres.
+p briques 845 742 terrasse 268 1 42/47 1|Ville au chemin de brique|Le quartier bas s’étale au pied de la montée. J’en fais un bourg distinct de Pani et je lui donne des façades chaudes pour accompagner la chaussée rouge.
+p pied 1070 608 porte 10 2 66/58 1|Début de la côte|La route de brique part du haut du bourg. Les façades s’interrompent assez tôt pour ménager la vue sur les pinacles.
+p coude 1302 229 vue 53 2 60/59 1|Virage des pinacles|Sur la route escarpée, le chemin oblique au pied du dernier mur de soutènement. Le nombre de lacets est proposé.
+p bastion 1590 253 bastion 93 1 72/66 1|Bastion de la hauteur|De grands volumes de pierre et des pinacles blancs occupent le replat supérieur. La ville basse s’étend vers le sud-ouest.
+p bain 1613 226 bassin 5 3 12/24 6,C247|Bain de marbre envisagé|L’indication est rapportée par ouï-dire. Le grand côté de 10 m aide à réserver une place dans une aile de la forteresse.
+p lacs -380 -1500 eau 231 2 7/12 -|Bassin des falaises|Les bords du lac s’adossent à une série de marches blanches. L’eau reste très claire contre la pierre.
+p pont 18 18 pont 16 2 6/13 -|Pont des crêtes|Le tablier relie les collines des deux rives au-dessus d’une entaille dans le calcaire.
+p echos -1040 1190 ruine 67 2 6/11 -|Les galeries des échos|Les salles ouvertes d’un ancien chantier longent la pente. La dernière arcade ouvre sur un cirque de prés.
+p craie 147 -2100 roc 165 2 7/12 -|Corniche des martinets|Une vire sèche relie les petites cavités qui percent le bord de la corniche.
+p ferme 75 2130 ferme 20 2 6/11 -|Ferme du large pré|Un patio central s’abrite du vent entre la grange et une longue bergerie de pierre claire.
+p fontaine 1600 -1220 hameau 132 2 7/11 -|Maisons de la vasque|Autour d’un grand puits, des toitures à longs pans protègent d’étroites cours.
+p tour 2090 -1180 tour 53 1 10/14 -|Tour des aiguilles|Les escaliers de pierre dure disparaissent derrière le dernier rang de conques. Un palier donne sur les maisons de la vasque.
+t 1 2 3|Des aiguilles à la tour
+r chemin 6 seuil -2150,313 -1780,-26 pani pre -767,-70 -308,166 pont|Entre le pré et le pont
+r dalles 6 pont 298,385 459,630 briques pied|Du pont à la côte
+r chemin 6 pied 1272,688 1595,725 1960,408 2110,-399 tour|Le revers de la hauteur
+r sentier 3 pani porche|Du pré à la pénombre
+r souterrain 4 porche salle|Sous le piton
+r sentier 3 pani -1329,-340 gorge -1050,-731 -930,-1310 -739,-1910 craie 780,-2000 fontaine tour|Le balcon des falaises
+r dalles 5 pied 1270,557 1177,421 1460,401 coude 1484,246 bastion|La montée de brique
+r sentier 4 1484,246 1170,-326 1275,-815 fontaine|La descente des vasques
+r chemin 4 -1780,-26 -1590,780 echos -643,1830 103,2164 1130,1900 1553,1340 1595,725|Les galeries du sud
+r sentier 3 echos -586,599 -308,166|Le chemin des carriers
+l lac -380 -1500 319 418 -32
+e 29 -380,-1500 -307,-971 52,-708 pont -70,660 329,1440 267,1970 620,2910
+m pic 136 114 -1420,-397
+m pic 125 113 -1580,-450
+m pic 126 116 -1260,-403
+m pic 158 109 -1350,-620
+m pic 109 98 -1115,-558
+m pic 188 108 -1810,-554 -1660,-794
+m crete 330 78 -2090,-1070 -1680,-1220 -1420,-1670
+m table 613 77 1610,208
+m pic 490 82 -1430,959 -1180,1470
+m crete 381 58 196,-2240 1020,-1550
+m colline 560 56 666,1398 1210,1710
+z pres -1470 -102 747 273 11
+z foret -697 650 631 415 -45
+z pins 760 -1060 631 930 18
+z roc -1325 1180 747 640 0
+z verger 736 1090 640 746 -21
+z fleurs -480 2080 920 420 23
+f mur 3 1180,434 1467,415 1500,394
+f mur 3 1291,214 1477,232
+f mur 3 1506,176 1531,141 1670,151 1708,214 1708,342 1559,371
+h pre 13 106 88
+h pani 13 21 65
+h porche 13 11 25
+h briques 16 242 128
+h pied 21 35 93
+h coude 60 17 93
+h bastion 79 113 195
+h tour 29 71 107
+i 7 68 21 27 37 50 60 77 79
+
+v pani|La porte dans l’aiguille|Le pré vient toucher le porche. Les petites fenêtres sombres, au-dessus de l’ouverture, donnent l’échelle de Pani.
+v gorge|Un morceau de ciel|Entre les pitons de pierre claire, les ombres se rejoignent. Levez les yeux pour distinguer chaque pointe dans l’ouverture bleue.
+v briques|La montée rouge|Ailleurs sur le plateau, la chaussée de brique s’incurve en haut de la rue. Les pinacles blancs dépassent déjà des toits.
+v bastion|Par-dessus les créneaux|J’ai ouvert la vue depuis le bastion jusqu’aux champs. La route de brique se replie plusieurs fois sur elle-même avant les premières maisons.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j pani AJ05-0070000 AJ05-0002000
+j salle AJ05-0014000

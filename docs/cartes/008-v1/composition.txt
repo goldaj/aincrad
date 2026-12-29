@@ -1,0 +1,91 @@
+titre|Le lac annulaire
+accroche|Un anneau d’eau enserre six kilomètres de forêt entretenue. À Friben, on arrive au pied d’une ville creusée dans un rocher. Au-delà du pont sud, une avenue mène entre deux étangs jusqu’au château bleu.
+choix|La planche japonaise fournit la couronne, les deux ponts, le sanctuaire et la direction du château. J’oriente le seuil à l’ouest et légèrement au nord de Friben. Le trajet vers la tour contourne l’enceinte royale à l’est. La partie nord de ce trajet est une hypothèse. Il n’y a que deux franchissements du lac.
+reserve|Creuser la ville dans les 50 m de roche. Trois descentes partent de la place nue. Distinguer les niveaux intérieurs et ménager la vue sur le pré et son soubassement. Réserver les deux postes du lac et la petite passerelle de l’enceinte. Garder la hauteur des arbres près de la dalle comme contrainte locale. Une galerie dans un tronc reste un détail de fans.
+sol pres 16 24 20 bleue
+p seuil -2568 3624 seuil 11 1 87/44 9,18,22|Arrivée du septième|L’issue de l’escalier est décalée vers l’ouest et un peu au nord par rapport au rocher. Elle conserve l’aplomb de la tour dans le repère tourné.
+p friben -1920 3900 rocher 15 1 92/84 1,2,4,8,10,13,14,15,16,17,18,23,C193,C197,C198|Friben|La ville s’enfonce dans la roche. Le portail occupe une plateforme nue de 20 m de diamètre au sommet du rocher de 50 m. Les trois descentes s’ouvrent au nord, à l’est et à l’ouest.
+p taverne -1926 3907 taverne 3 3 43/75 8,10,16,17|Taverne de Friben|Le point projette la salle du niveau intérieur 12 sous la terrasse. Plaque en forme de gland, porte brune et mobilier coupé dans le tronc.
+p pre -1670 4110 val 230 2 69/67 4,5|Le pré de Friben|Le terrain découvert permet de suivre le chemin du regard depuis le sommet du rocher.
+p masure -1480 4230 fondation 1.44 3 43/75 5,6,C194|La petite parcelle|Un soubassement de moins de 3 m de côté et trois poteaux subsistent sur le bord du pré.
+p bosquet -1320 4160 bosquet 127 3 55/48 5|Bois de la prairie|Ce petit peuplement offre du bois d’œuvre à proximité de la parcelle.
+p exterieur -3760 1770 val 281 2 89/48 7,18|Domaine extérieur|La couronne relie les rochers de Friben à la tour du nord. Les deux itinéraires de lisière permettent de longer le grand anneau sans pénétrer dans le domaine intérieur.
+p ouest -4020 828 ruine 15 2 62/44 7,C195|Les anciens seuils|De discrets aplats dans l’herbe de la couronne ouest signalent l’emplacement de maisons disparues.
+p anneau -3280 -220 eau 185 1 94/75 11,18,19,C196|Lac annulaire|Des rochers ponctuent le ruban d’eau. Les deux passages surveillés empruntent des ponts fixes. La nage ne constitue pas un troisième chemin.
+p pont-sud 0 3310 pont 35 1 91/62 18,19,20,22|Pont sud|La traversée rectiligne rejoint une chaussée bordée de grands arbres. Les guérites sont dessinées du côté de l’île.
+p controle 0 2900 porte 15 3 75/49 19|Contrôle du midi|Deux piles couvertes laissent libre l’axe d’entrée de la capitale.
+p interieur -1750 695 bois 392 2 94/63 11,12,18,20,C196|Domaine intérieur|Le sol est entretenu jusque dans les sous-bois. Le disque de forêt de 6 km accueille la capitale et ses jardins.
+p suruva 0 1700 ville 452 1 86/55 11,20,22|Suruva|L’axe du sud traverse les îlots de la capitale avant de se dégager entre les deux eaux. Le nom français est une transcription de travail de スルーヴァ.
+p mail 0 806 jardin 37 2 79/53 20|Le mail des deux étangs|Entre les deux rives, les arbres restent à l’écart de l’allée pour dégager la vue sur les toits bleus.
+p ponant -414 771 eau 170 3 82/50 20|Étang du couchant|La rive incurvée dégage un petit terre-plein au nord de la ville.
+p levant 415 760 eau 170 3 82/50 20|Étang du levant|Un bassin plus allongé accompagne le chemin oriental du sanctuaire.
+p barbacane 0 130 porte 19 2 65/42 20|Porte royale|L’axe du lac aboutit au sud de l’enceinte circulaire. Le détour ouvert à l’est permet de contourner la cour.
+p chateau 0 -320 chateau 175 1 87/75 20,21,22|Château royal|Les flèches bleues et les murs clairs se détachent à l’intérieur d’une enceinte circulaire. La porte sud conserve la vue entre les étangs.
+p bassin -282 -304 eau 63 3 82/65 21|Eau turquoise de la cour|Cette petite eau à l’ouest du château est distincte des deux étangs du mail. Une ligne de pierre franchit sa largeur.
+p sanctuaire 1470 -475 temple 28 1 82/42 20|Sanctuaire de la clé|Le sanctuaire s’ouvre sur un replat à l’est du château. Le sentier poursuit sa montée entre deux grands arbres.
+p branches -1350 -1780 tronc 34 2 25/50 3|Les hautes branches|Ce peuplement est choisi pour accueillir les branches les plus hautes. Le souvenir de l’ancien SAO ne localise aucun arbre particulier.
+p pont-nord 0 -3310 pont 34 1 90/54 18,19,22|Pont nord|Le second passage franchit l’anneau en direction du labyrinthe. Il est séparé du pont sud par le domaine entier.
+p garde 0 -2900 porte 13 3 65/40 19|Porte des gardes|Le contrôle se fait sur une avancée rocheuse du côté intérieur.
+p tour 0 -4140 tour 52 1 89/40 18,22|Labyrinthe au nord|Le cylindre est placé sur la bande extérieure, au-delà d’un glacis de roche blanche.
+p suspendu 3690 1230 tronc 18 2 15/30 F018|Le palier suspendu|Une alvéole dans un tronc reprend un motif proposé par Dlayeth. Ce hameau de rive est éloigné du rocher de Friben.
+p planches 3910 -260 balcon 19 2 13/29 F028|Sentier des planches|Une passerelle étroite de bois suit la côte extérieure entre les troncs, selon une suggestion de Sword Art Offline.
+p chenes -2700 -2930 hameau 103 2 8/14 -|Les Trois Chênes|Des toitures couleur d’ardoise et des rondins forment un abri sur le chemin forestier au nord-ouest.
+p serres 2080 260 jardin 138 2 6/11 -|Serres de l’est|Des jardins rayonnent autour d’une fontaine alimentée par les hauteurs du sanctuaire.
+p relais 2470 -3200 tentes 53 2 8/12 -|Relais des géodes|Un camp temporaire au pied des premiers affleurements reçoit les derniers rayons du couchant.
+p dalle -2470 930 dolmen 73 2 5/10 -|Les pierres drapées|Un chemin de mousse conduit à trois blocs couverts de lierre. Le plus haut domine les rives du lac.
+t 1 2 3 4|Du rocher à la tour
+r chemin 6 seuil -2390,3840 friben -1480,4000 -850,3870 0,3780|Sous les marches de Friben
+r dalles 10 0,3780 pont-sud controle 0,2340 suruva 0,1060 mail 0,304 barbacane|L’avenue du royaume
+r chemin 6 barbacane 110,209 520,68 730,-388 1010,-881 578,-1560 296,-2050 0,-2550 garde|Le détour de l’enceinte
+r dalles 8 garde pont-nord 0,-3820 tour|Le pont du labyrinthe
+r rue 9 barbacane 0,-132 chateau|L’entrée royale
+r sentier 4 730,-388 980,-378 sanctuaire@1470,-503 1920,-285 serres 1720,1050 960,1530 suruva|Les jardins de la clé
+r sentier 4 suruva -910,1250 interieur dalle|Le replat des dolmens
+r sentier 3 296,-2050 -584,-2060 branches@-1390,-1806 -1810,-1120 -2020,-94 interieur|Les hautes ramures
+r sentier 3 friben pre masure bosquet|Le pré des maisons
+r sentier 4 seuil -3220,3010 exterieur ouest -4180,52 -3640,-1680 chenes -1550,-3750 0,-3820|La couronne occidentale
+r sentier 4 0,3780 1230,3740 2360,3290 3030,2430 suspendu@3716,1230 3860,670 planches 3680,-1840 relais 1290,-3940 0,-3820|La couronne orientale
+l couronne 0 0 3620 3620 0
+l ile-ronde 0 0 3000 3000 0
+l lac -414 771 246 259 -12
+l lac 415 760 241 309 11
+l bassin -282 -304 77 103 -8
+l ile-nette 3490 140 39 64 15
+l ile-nette 3120 802 30 47 -26
+l ile-nette 1420 2980 51 84 78
+l ile-nette -2260 2350 38 57 -13
+l ile-nette -3140 -1150 59 42 13
+l ile-nette -1120 -3090 57 42 -35
+l ile-nette 2060 -2510 45 63 -55
+m talus 25 50 friben
+m colline 780 51 -3750,-1070 -3110,-2770
+m colline 542 49 3320,2130 2670,3180
+m colline 870 61 -1400,-1680 -1720,-480
+m colline 730 58 1350,-1190 sanctuaire
+m talus 611 33 chateau
+m table 750 72 -860,-4350 60,-3950 1450,-3980
+m crete 458 97 2960,-3320 3760,-1710
+z foret 0 0 3370 3340 0
+z jardin 0 900 1450 2060 -5
+z pins -3360 -1890 1920 990 53
+z foret 3620 515 1050 2120 -18
+z foret 2400 3310 1450 865 -26
+z foret -1300 4170 179 221 28
+z craie 220 -4320 1700 608 0
+z fleurs -1810 4000 330 242 8
+f passerelle 4 -381,-310 -181,-310
+f passerelle 3 3886,55 planches 3900,-530
+f voie 7 0,127 0,-145
+f haie 4 -28,1010 -28,510 -28,220
+f haie 4 28,1010 28,510 28,220
+h friben 7 125 80
+h friben 57 15 8
+h pre 7 197 84
+h chateau 24 190 185
+h tour 13 85 155
+n suruva|Capitale du domaine intérieur
+
+v friben|Une ville sous les pas|Tout en haut de Friben, pas un étal. Les bruits de la ville remontent par les trois escaliers taillés dans la roche.
+v pont-sud|Le trait le plus droit du lac|Au bout de la chaussée, les arbres semblent se rejoindre. Entre les deux rives, le pont garde la même direction.
+v chateau|L’allée des reflets|Sur la route du château, le ciel bleu se lit deux fois dans les étangs qui bordent le chemin.
+v sanctuaire|Le signe dans la mousse|Deux troncs encadrent une ouverture presque noire. Un motif doré se détache encore de la pierre humide.

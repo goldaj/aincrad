@@ -954,7 +954,7 @@ Distinguer appareillage et matériau. Un rendu lumineux ne suffit pas à identif
 
 **Cadrages à rapprocher** · [11ᵉ](../etages/011.md)
 
-Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’un conduit à l’écart de la rue principale.<br>
+Le tome 2 décrit la vision de la ville à travers la bouche en demi-cercle d’un conduit à l’écart de la rue principale. [Relecture §2753–2754 et §2772](sources/sao-1-2.md#relecture-du-témoin-t2--27012800) : sol de pierre et humidité évoquée ; la lumière des bâtiments visible depuis l'ouverture ne permet ni une distance, ni de déduire un écoulement permanent.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 Dans l’épisode 3, 07:55–09:44, un franchissement en maçonnerie, une galerie d’eau bordée d’un passage bas et des parois en losanges apparaissent. La sortie en demi-cercle n’est pas donnée par ces cadrages.<br>
@@ -1338,6 +1338,8 @@ Au début du tome 3, la lumière passe dans la cime d’un cyprès. Le lac est a
 
 L’épisode 15 montre à 00:10 une branche chargée de fruits rouges devant la maison. Les conifères occupent un autre plan. L’épisode 11 situe le balcon devant les conifères et le lac.<br>
 [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+
+[Vue AJ15 du fruitier](https://github.com/goldaj/aincrad-visual-references/blob/384d7bde86016ee0502d886d3768639905efd2da/etages/022/anime/AJ15-0011000-reve-chalet-fruitier.jpg), au 00:11 du rêve : branches chargées de fruits rouges, chalet et conifères derrière. Le fruitier et l'animal visibles ne prouvent pas leur implantation physique au 22ᵉ.
 
 **Incidence sur la carte**
 
@@ -3175,7 +3177,7 @@ Le théâtre est un bon point de comparaison visuelle. Un même théâtre ne suf
 Sur la vue générale du guide japonais, la zone 26 est à droite de la zone 6. Les secteurs nord et est du désert bordent l’approche de Marome. Le parcours de sortie vers la route de l’arbre de pierre se développe au-dessus de la ville sur ces plans.<br>
 [Echoes · Le guide complet](https://dengekionline.com/article/202609/89447) · [Echoes · Kamigame · désert](https://kamigame.jp/sao-eoa/page/430529418163688078.html) · [Echoes · Kamigame · Marome](https://kamigame.jp/sao-eoa/page/430537051411082676.html) · [Echoes · Gamecap · itinéraires](https://gamecap.jp/eoasao/quest.html)
 
-Le guide anglais The Games Wiki évoque une arrivée par les sables de l’ouest depuis la ville principale. Une indication d’itinéraire ne donne pas nécessairement l’azimut à vol d’oiseau. Le [répertoire mis à jour](https://thegameswiki.com/echoes-of-aincrad/map/floor-2?m=eastern-trochhi-grasslands-region,central-wilderness-region,western-primordial-sands-region,western-badlands-region,grasslands-of-the-sacred-cow-region,sacred-mountain-of-lulue-region) et le [guide Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/marome-village) répètent le trajet par les sables occidentaux, mais le répertoire précise que les repères sont groupés par zones et ne donnent pas de coordonnées ; même site secondaire assisté par IA, non confirmation indépendante.<br>
+Le guide anglais The Games Wiki évoque une arrivée par les sables de l’ouest depuis la ville principale. Une indication d’itinéraire ne donne pas nécessairement l’azimut à vol d’oiseau. Le [répertoire mis à jour](https://thegameswiki.com/echoes-of-aincrad/map/floor-2?m=eastern-trochhi-grasslands-region,central-wilderness-region,western-primordial-sands-region,western-badlands-region,grasslands-of-the-sacred-cow-region,sacred-mountain-of-lulue-region) et le [guide Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/marome-village) répètent le trajet par les sables occidentaux, mais le répertoire précise que les repères sont groupés par zones et ne donnent pas de coordonnées ; même site secondaire assisté par IA, non confirmation indépendante. [Itemaps](https://itemaps.com/maps/echoes-of-aincrad/floor-2) répète la description des sables occidentaux dans son résumé, mais les coordonnées de repères ne sont pas calibrées et les centres des villes n'ont pas été vérifiés. [Guide des lieux](https://aincradguide.com/locations/) fondé sur la démo 23442858, pas un plan métrique. Aucun nouvel arbitrage.<br>
 [Echoes · Urbus et Marome](https://thegameswiki.com/echoes-of-aincrad/wiki/floor-2-urbus) · [Progressive 1 EN · Rondo](https://yenpress.com/titles/9780316259361-sword-art-online-progressive-1-light-novel) · [Progressive 1 · Rondo, autre traduction](https://bookwalker.jp/de3c94fe1c-592c-4801-b079-59ec05f68b1f/)
 
 **Incidence sur la carte**
@@ -3430,7 +3432,9 @@ SAO 1 évoque des détenus dans le palais. SAO 2 place une zone de prison au pal
 SAO 2 décrit séparément le grand labyrinthe sous la ville. Hopeful Chant situe d’autres prisons à Jaileum et hors des murs du 40ᵉ.<br>
 [SAO 2 · fascicule 106 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/106) · [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12) · [Hopeful Chant · EN](https://sao-movie.net/sp/theater/novelty.html)
 
-**Comparaison hors notes (Integral Factor).** La campagne [B6F](https://gamebiz.jp/news/408062) du 25 juin 2025 illustre un niveau souterrain dans une autre continuité, [décor de panneaux géométriques](https://i3.gamebiz.jp/media/fe5268d2-1479-45c6-b6d5-63827a8b2ece.png). Aucun quartier du palais ni niveau du labyrinthe de SAO 2 identifié par cette image. [Qualification](sources/integral-factor.md#labyrinthe-souterrain-b6f--décors-de-la-campagne).
+**Comparaison hors notes (Integral Factor).** La campagne [B6F](https://gamebiz.jp/news/408062) du 25 juin 2025 illustre un niveau souterrain dans une autre continuité, [décor de panneaux géométriques](https://i3.gamebiz.jp/media/fe5268d2-1479-45c6-b6d5-63827a8b2ece.png). Aucun quartier du palais ni niveau du labyrinthe de SAO 2 identifié par cette image. [Qualification](sources/integral-factor.md#labyrinthe-souterrain-b6f--décors-de-la-campagne). Le [fond B7F](https://cimg.kgl-systems.io/camion/files/dengeki/56423/a2de40e0d504f583cda7465979f958a98.jpg?x=1280) reprend les mêmes formes générales dans une autre campagne ; aucune preuve de raccord physique B6F/B7F ni de profondeur sous le palais littéraire, même si le jeu exige le 100ᵉ pour l'accès. [Contrôle B7F](sources/integral-factor.md#labyrinthe-souterrain-b7f--réemploi-dun-langage-de-décor). Le [même fond dans B8F](https://cimg.kgl-systems.io/camion/files/dengeki/72760/a2de40e0d504f583cda7465979f958a98.jpg), avec d'autres personnages, et [l'annonce de B9F](https://dengekionline.com/article/202609/89558) ne fournissent toujours aucune localisation sous le palais littéraire. Le [montage B4F de 2024](https://i3.gamebiz.jp/media/9c4e7577-d03d-4d9b-90e9-f8b958825e9a.png) montre que ces motifs préexistaient aux campagnes B6F–B8F. En B5F aucune image du piège évoqué n'a été vérifiée.
+
+La [reprise de l'annonce initiale](https://mochiyuki39.com/saoif-chika-meikyu-news/) et son [image du NPC dans le palais](https://saoif-com.akamaized.net/web/shop_login/ja/img/other/20230322cm2.png), puis les reprises [B2F](https://mochiyuki39.com/saoif-chika-b1-addnews/) et [B3F](https://mochiyuki39.com/saoif-chika-3-news/) indiquent en jeu des transferts par NPC/menu, non la continuité physique des cellules et galeries. La [carte de B1F annotée](https://mochiyuki39.com/wp-content/uploads/2023/03/17C03310-8D95-429E-B2B8-0EE8A1629991-800x801.jpeg) publiée par Mochiyuki illustre une topologie interne en grille, non la profondeur ou le raccord au roman ; [B3F décor d'événement](https://i3.gamebiz.jp/media/0792888c-d71c-47ea-a33c-a890b8fcbc69.jpg) montre un seuil monumental sans plan. [Dossier des campagnes](sources/integral-factor.md#labyrinthe-b1f-à-b3f--accès-par-interface-et-topologie-interne). Aucune incidence sur le plan des prisons.
 
 **Incidence sur la carte**
 
@@ -3758,7 +3762,7 @@ Le passage en chinois traditionnel du tome 2 donne une longueur totale voisine d
 
 **Incidence sur la carte**
 
-Conserver un trajet d’environ 30 m. Le considérer comme une longueur totale est une lecture possible à contrôler. L’ancienne exclusion catégorique de cette lecture était trop forte. Ne pas contraindre la profondeur des grottes ni l’étendue des falaises.
+Conserver un trajet d’environ 30 m. Le considérer comme une longueur totale est une lecture possible à contrôler. L’ancienne exclusion catégorique de cette lecture était trop forte. Ne pas contraindre la profondeur des grottes ni l’étendue des falaises. La relecture T2 §2614–2617 confirme ce terme et l'attente de groupes à la sortie, mais pas le début du parcours ni une aire d'attente construite. [Contrôle de lecture](sources/sao-1-2.md#relecture-du-témoin-t2--26012700).
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -4347,7 +4351,7 @@ Distinguer les deux seuils et leurs vues. La terrasse du séjour pourrait corres
 Le dos de la montre attribuée au 22ᵉ montre un bandeau de carreaux sans grand intervalle sur le côté droit de l’entrée. La lecture d’un étage habité sous le toit reste impossible.<br>
 [Montre · vue du dos](https://natalie.mu/comic/gallery/news/608765/2511974) · [Gravure · référence officielle](https://www.swordart-online.net/sp/goods/?item_id=9956)
 
-Les deux fenêtres visibles à 00:39 de l’épisode 11 sont nettement séparées par une portion de mur. Même disposition et jardinières à 00:42 du rêve de l’épisode 15.<br>
+Les deux fenêtres visibles à 00:39 de l’épisode 11 sont nettement séparées par une portion de mur. Même disposition et jardinières à 00:42 du rêve de l’épisode 15 : [AJ15 00:42 · façade, terrasse et croisillons](https://github.com/goldaj/aincrad-visual-references/blob/384d7bde86016ee0502d886d3768639905efd2da/etages/022/anime/AJ15-0042000-reve-chalet-terrasse-croisillons.jpg). L'image montre le garde-corps en X, le dessous sur appuis et les marches coupées à gauche ; source onirique, pas nouvelle cote.<br>
 [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11) · [S1 · 15, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep15)
 
 **Incidence sur la carte**
@@ -5486,7 +5490,7 @@ Le souvenir de The Day After nomme le 11ᵉ pour l’auberge. La vue de Taft ne 
 
 **Incidence sur la carte**
 
-Rattacher au 11ᵉ le souvenir de l’auberge et de son arbre. Garder la salle du bar sous réserve. Aucune parcelle pour la nouvelle maison, aucun précipice directement derrière l’hôtel, aucune déduction sur la distance de Taft au bord.
+Rattacher au 11ᵉ le souvenir de l’auberge et de son arbre. Garder la salle du bar sous réserve. Ne pas l'identifier à la taverne évoquée en T2 §2714 au retour d'un labyrinthe. Aucune parcelle pour la nouvelle maison, aucun précipice directement derrière l’hôtel, aucune déduction sur la distance de Taft au bord.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

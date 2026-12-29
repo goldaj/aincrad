@@ -1,5 +1,7 @@
 """Assembler une série verticale de plans et la diffuser sans serveur."""
 
+import base64
+import gzip
 import json
 import math
 import re
@@ -58,7 +60,8 @@ def valider(niveaux, diametre):
                 and math.hypot(abs(x - cx) + w / 2, abs(y - cy) + h / 2) <= diametre / 2 + 0.001
             ):
                 raise ValueError(f"Salle hors gabarit ou invalide · {k}")
-        if any(not p["h"] <= z <= p["h"] + p["height"] for x, y, z in p["spine"]):
+        # Tolérance de calcul uniquement (ex. 9,2 + 4,6 s’arrondit sous 13,8).
+        if any(not p["h"] - 1e-9 <= z <= p["h"] + p["height"] + 1e-9 for x, y, z in p["spine"]):
             raise ValueError(f"Hauteur de passage incohérente · {k}")
         if p["prev"] != (niveaux[i - 1]["key"] if i else "") or p["next"] != (
             niveaux[i + 1]["key"] if i + 1 < len(niveaux) else ""
@@ -85,10 +88,25 @@ def assembler(p: Plateau, serie: str):
     # Le catalogue compilé porte la sélection d'appuis de l'édition.
     # Il est lu comme du JSON strict, sans exécuter de JavaScript.
     raw = (p.donnees / "atlas.js").read_text(encoding="utf-8-sig")
-    atlas = json.loads(raw.split("window.ATLAS=", 1)[-1].strip().removesuffix(";"))
+    if raw.startswith("window.EDITION="):
+        charge = json.loads(raw.removeprefix("window.EDITION=").strip().removesuffix(";"))
+        carte = json.loads(gzip.decompress(base64.b64decode(charge, validate=True)))
+        if carte["edition"] != p.cfg["edition"]:
+            raise ValueError("Édition du catalogue différente du plateau")
+        # Mêmes identifiants L que dans les fiches du disque. Le catalogue
+        # compact ne reprend que les lectures utilisées par des repères.
+        dernier = max((i for q in niveaux for i in q["sources"]), default=0)
+        lectures = [None] * dernier
+        for i in range(dernier):
+            t = carte["refs"].get(f"L{i+1:03}")
+            if t:
+                lectures[i] = {"repere": t["passage"]}
+        atlas = dict(interieurs=carte["interieurs"], cotes=carte["cotes_interieures"], lectures=lectures)
+    else:
+        atlas = json.loads(raw.split("window.ATLAS=", 1)[-1].strip().removesuffix(";"))
     for q in niveaux:
         if atlas["interieurs"].get(q["key"]) != q:
-            raise ValueError(f"Plan périmé dans le lecteur · {q['key']}. Relancer catalogue.py.")
+            raise ValueError(f"Plan périmé dans le lecteur · {q['key']}. Recompiler le catalogue de cette édition.")
     cotes = {}
     passages = {}
     for q in niveaux:

@@ -1,0 +1,19 @@
+{
+  "name": "aincrad-cartes-2d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fabrication des plateaux du premier Aincrad",
+  "scripts": {
+    "dessiner": "python -B choix.py",
+    "test": "python -B verifier.py",
+    "navigation": "node navigateur.cjs",
+    "autonome": "python -B autonome.py"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

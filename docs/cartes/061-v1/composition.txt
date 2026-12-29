@@ -1,0 +1,70 @@
+titre|Selmburg sur le grand lac
+accroche|La ville de granite blanc occupe une île au centre du lac. À la tombée du jour, les lampes s’allument par paires sur la rue du nord. Dans le quartier de l’est, une porte verte surplombe les toits.
+choix|Le lac du roman japonais couvre presque tout le plateau. L’île au centre vient du passage poursuivi en traduction. Je sépare le vieux château de la tour en retenant l’idée de lecteur d’un second îlot à l’écart du premier. Deux traversées en barque donnent accès aux quais. La rive proche du seuil et les caps des barques sont proposés.
+reserve|Distinguer le granite blanc des arbres, préserver le nord de l’avenue et l’est du quartier résidentiel. Conserver la porte en hauteur, le palier à rampe croisée et la vue du séjour sur les toits. L’illustration de façade laisse le nombre total de niveaux ouvert. La tour et la ville doivent pouvoir se lire séparément sur le lac.
+sol jardin 17 20 53 bleue
+p seuil -880 2350 seuil 11 1 11/15 -|Seuil de la rive|Les dernières marches débouchent sur un sol dallé. Les arcades à gauche ménagent une première vue vers l’île.
+p lac -940 -700 eau 542 1 90/83 1,4,8,11,14|Le grand lac|La nappe d’eau s’étend sous presque tout le disque. Au couchant, les reflets de la dalle rousse percent le bleu et le violet. La profondeur reste inconnue.
+p rive -812 2395 vue 108 2 41/74 11,14|Dallage des arcades|Un rythme de baies et de colonnes encadre la vue depuis la rive opposée à la ville. Le point d’observation est placé au sud pour le dessin.
+p jetee -845 2339 jetee 11 2 7/14 -|Embarcadère des arcades|Le quai bas reçoit une barque pour l’île. Je laisse le large libre de toute chaussée surélevée.
+p ile -319 364 ile 207 2 72/71 1,8,11|Île du château|Une pente continue mêle le blanc du granite et le vert des jardins jusqu’au vieux château. La pinède des quais se reflète dans l’eau du sud.
+p selmburg 0 0 quartier 414 1 80/82 1,2,4,8,11|Selmburg|Les rues de la petite ville suivent des terrasses sur le relief central. À l’ouest, le marché prend le soleil du soir. Les arbres s’insèrent dans les cours et entre les murs blancs.
+p sud -190 649 jetee 14 2 7/14 -|Quai des jardins|Les maisons s’espacent sur le chemin d’embarquement. Des pins marquent l’extrémité de la jetée.
+p chateau 0 109 chateau 84 1 81/77 1,4,11|Vieux château aux flèches|Des tours à flèche fine couronnent l’île. Le perron domine l’espace du portail. La tour du labyrinthe est ailleurs.
+p place 0 0 portail 9 2 83/76 4|Place du château|L’ouverture de transfert fait face aux premières paires de lampes de la rue principale. Le château s’élève au revers de la place.
+p avenue 0 -214 val 115 1 89/81 4,12|Rue des réverbères|La grande rue file plein nord. Les étages alignés et les lampes par paires rythment la remontée visuelle vers la ville haute lorsqu’on se retourne.
+p marche -216 13 marche-couvert 42 2 48/59 1,4|Marché de granite|Les auvents s’interrompent entre les étals pour laisser passer la lumière. Une petite rue descend du parvis à la cour basse.
+p est 232 -46 val 126 2 78/59 6,12,15|Quartier de l’est|Les petites cours s’ouvrent entre des façades superposées à flanc de pente. On y arrive à pied par une rue latérale du château.
+p entree 260 -75 escalier 5 1 72/81 6,9,12,15,C250|Entrée à la porte verte|Les marches extérieures mènent à un palier éclairé par une lanterne. La rampe à croisillons est tournée vers la rue. Les registres visibles ne fixent pas la hauteur totale du bâtiment.
+p sejour 260 -90 maison 12 2 71/81 3,6,12,13|Séjour au-dessus des toits|Le séjour sert aussi aux repas. Je tourne la baie cintrée vers le bas de la ville à l’est. La cheminée claire et les étoffes vert mousse cadrent le premier plan.
+p cuisine 253 -91 dalle 2 3 81/76 3,6,12|Cuisine et four à bois|Depuis l’espace des repas on entre dans une cuisine ample, avec le grand four et une rangée d’ustensiles. Je réserve le mur latéral aux rangements.
+p chambre 263 -94 dalle 2 3 48/71 6,10,13|Chambre aux rideaux|La baie donne sur les toits. La petite salle d’eau est placée du côté de la circulation. Le rang du logement reste à arbitrer.
+p nord 0 -697 jetee 15 2 7/13 -|Quai des lumières|Une longue volée de marches relie le bout des maisons au débarcadère. Depuis le lac, les réverbères forment deux lignes de points.
+p crique 1470 340 eau 346 2 6/11 -|Les eaux violettes|Le clapot s’atténue dans l’ombre de l’île. Les derniers reflets du quartier haut se prolongent sur l’eau.
+p ilot 1710 -1410 ile 249 1 18/22 F065|Îlot de la tour|Une seconde île permet de détacher la tour du profil de Selmburg. Sa petite taille, son cap et sa roche sont des choix du projet.
+p amarre 1510 -1302 jetee 12 2 7/12 -|Quai du rocher|Quelques pierres claires balisent le chemin au-dessus des anneaux d’amarrage.
+p tour 1750 -1470 tour 59 1 9/17 -|Tour du lac|Le cylindre occupe le seul replat de l’îlot. Il se distingue des nombreuses flèches fines du château de la ville.
+t 1 2 3 4 5 6|Les deux traversées du lac
+r dalles 5 seuil -859,2361 jetee|L’escalier des arcades
+r barque 6 jetee -614,1640 -294,1020 sud|La traversée de Selmburg
+r dalles 6 sud -173,410 -131,223 -122,83 -91,0 place|La montée du château
+r rue 9 place avenue 0,-414 0,-561 nord|Les deux rangées de lampes
+r barque 6 nord 330,-1020 947,-1110 amarre|La barque de la tour
+r chemin 4 amarre 1610,-1340 1670,-1451 tour|L’escalier de l’îlot
+r rue 5 place 138,0 184,-46 est 260,-46 entree|Les marches du quartier oriental
+r rue 6 -91,0 -167,0 -216,13 -319,12 -319,118 -271,226 -131,223|La rue du marché
+r sentier 4 0,-414 300,-430 488,-203 476,177 333,398 139,443 -173,410|Le chemin des jardins
+r barque 5 sud -216,807 440,884 crique 1546,-442 1320,-1145 amarre|Le tour par les eaux violettes
+r sentier 4 seuil -1284,2180 -1648,1919 -1961,1599 -2212,1229 -2394,820 -2501,385 -2529,-62 -2479,-506 -2351,-935 -2149,-1335 -1880,-1693 -1553,-1998 -1176,-2240 -763,-2412 -326,-2509 121,-2527 565,-2466 990,-2328 1385,-2117 1736,-1840 2034,-1505 2267,-1123 2429,-706 2516,-267 2524,180 2452,622 2304,1045 2084,1434 1799,1779 1457,2068 1070,2293 649,2445 208,2521 -240,2519 rive seuil|La couronne extérieure
+l rond 0 0 2480 2480 0
+l ile-ronde 0 0 621 712 2
+l ile-ronde 1710 -1410 238 218 -36
+m pic 674 112 0,100
+m colline 271 32 1700,-1410
+z pins -240 497 380 205 14
+z foret 423 132 131 315 0
+z roc 1710 -1410 240 230 0
+z cote -812 2298 619 363 0
+f arcade 4 -893,2385 -810,2413 -745,2435
+f dalle 1 -876,2356 -803,2377 -813,2408 -888,2383
+f mur 1 251,-79 256,-79 256,-71
+f mur 1 264,-71 264,-79 269,-79
+h chateau 63 84 228
+h place 57 29 94
+h avenue 37 15 134
+h entree 44 31 195
+h tour 21 66 138
+
+v selmburg|Aux premières lanternes|Sur l’eau calme, les lumières de Selmburg s’allongent. Les grands piliers du plateau voisin disparaissent dans le rouge des nuages.
+v avenue|La rue qui monte|Les réverbères s’allument le long des façades. Au-dessus du dernier toit, la ville haute brille encore comme en plein jour.
+v entree|La porte verte|Un escalier clair, un garde-corps en fer et les ombres des fleurs sur la pierre. Au bout des marches, une lampe veille sur le palier.
+v sejour|Les deux sources de lumière|Le jour entre par la grande fenêtre. Du fond de la pièce, le feu de cheminée donne un second reflet ambré au parquet.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j lac AJ08-0420000 AJ08-0427000
+j selmburg AJ10-1127000
+j avenue AJ08-0790000 AJ08-0810000
+j est AJ10-1280000
+j entree AJ08-0800000
+j sejour AJ08-0630000 AJ10-1130000 AJ08-0500000 AJ08-0482000
+j cuisine AJ08-0570000 AJ08-0600000

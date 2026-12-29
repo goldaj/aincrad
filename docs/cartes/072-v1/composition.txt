@@ -1,0 +1,67 @@
+titre|D’Ozmalt aux terres humides
+accroche|À la dernière terrasse d’Ozmalt, on distingue à peine le labyrinthe sur l’autre bord du plateau. Les chemins se séparent avant Agarla. L’un traverse la forêt au-delà du village central. L’autre conduit au dernier village à travers les terres humides.
+choix|La vue depuis le café, la position centrale d’Agarla et la traversée annoncée des terres humides sont trois indications distinctes dans l’extrait anglais. J’aligne le café et la tour sur une trouée vers l’est, au nord d’Agarla. Le quartier central, la forêt et le gué du sud sont accessibles par des routes différentes. Les caps sont libres.
+reserve|Dégager une vue lointaine à hauteur des tables en périphérie d’Ozmalt. Maintenir Agarla au centre et des arbres serrés derrière le bourg. Garder le dernier village séparé et sa dernière approche humide. Le relief des fonds, la profondeur des eaux et la liaison praticable restent des extrapolations.
+sol marais 11 22 43 bleue
+p seuil -1590 502 seuil 11 1 11/16 -|Porte de la levée|La butte sèche reçoit les dernières marches au-dessus des petits bras d’eau. Le chemin rejoint la ville par l’arrière.
+p ozmalt -1460 -535 bourg 246 1 58/52 1|Ozmalt|Le bourg principal possède un portail de transfert. Les hautes façades sont regroupées au couchant, pour dégager les vues de l’autre côté du bourg.
+p portail -1460 -535 portail 8 2 72/45 1|Portail de la ville|Les dalles conduisent à la rue orientée vers la terrasse. La forme de la baie et son entourage de pierre claire sont proposés.
+p terrasse -1214 -535 boutique 8 1 76/60 1|Terrasse du café|Les tables et les chaises sont en plein air à la périphérie. Un muret très bas laisse la tour à peine perceptible dans la brume du lointain.
+p trouee 110 -535 vue 150 2 12/24 -|Trouée des herbes|Une succession de prés humides et de lignes d’eau plus basses que la terrasse dégage la vue. La route de la tour passe plus au nord.
+p agarla 0 0 hameau 152 1 85/49 2|Agarla|Les chemins se rejoignent au centre du disque. Au-delà des dernières maisons, un passage resserré mène au couvert dense.
+p foret 693 35 bois 394 1 67/60 2|Forêt derrière Agarla|La masse des frondaisons se rapproche de la lisière du village. Le dessin réserve une clairière au milieu de la traversée.
+p terres -152 1016 marais 351 1 59/56 2|Les terres humides|La progression vers le dernier village passe entre les mares et les roseaux. La chaussée surélevée, ses ponceaux et la position au sud sont imaginés.
+p dernier 1020 1310 hameau 128 1 55/40 2|Le dernier village|Le village se trouve sur la première hauteur sèche après le passage humide. Il est distinct d’Agarla. Aucun nom supplémentaire ne lui est attribué.
+p chaussee -666 850 pont 16 2 7/13 -|Pont des joncs|Le tablier court repose sur deux massifs de pierre. L’herbe humide revient juste après le seuil de bois.
+p grenier 173 890 grenier 12 2 7/13 -|Grenier de la levée|Les claies sont posées en hauteur sur le côté du passage. Les eaux de pluie s’écoulent entre deux piles basses.
+p lisiere 1115 404 val 114 2 7/13 -|Clairière à la mousse|Les arbres s’écartent à l’est pour laisser paraître des plages de mousses rousses. Un sentier grimpe sur la bosse voisine.
+p butte -742 -1420 hameau 110 2 7/12 -|Hameau de la butte|Les maisons s’adossent au rocher. Les petits toits reprennent le bleu des ateliers d’Ozmalt.
+p roseaux 274 -1460 eau 199 2 7/13 -|Les mares hautes|Trois bassins irréguliers remplissent les creux entre les replats. Un anneau de végétation sépare l’eau des dalles.
+p belvedere 1090 -1190 tentes 42 2 6/11 -|Halte des berges sèches|Des bâches protègent le dernier bivouac sur les berges. Le chemin s’engage dans le rocher de la tour.
+p tour 1640 -535 tour 51 1 66/41 1|Tour à peine visible|Le fût est aligné sur la percée du café, vers l’est pour ce dessin. Il se confond avec le fond clair du ciel lorsque la brume monte.
+t 1 2 3|Le grand contournement du nord
+r chemin 6 seuil -1660,232 -1570,-90 ozmalt|La levée de la ville
+r chemin 5 ozmalt -1260,-1020 butte -375,-1210 30,-922 506,-961 belvedere|Les rives du nord
+r chemin 5 belvedere 1323,-1040 1550,-799 tour|Le sentier de la tour
+r dalles 5 ozmalt -1320,-527 -1214,-515 -1100,-405 -679,-188 agarla|La route d’Agarla
+r sentier 3 agarla 351,-54 foret 932,266 lisiere 1503,257 1590,-241 tour|La traversée de la forêt
+r chemin 5 -1570,-90 -1210,373 -910,622 chaussee -321,949 terres 170,926 521,884 854,1190 dernier|Le passage des terres humides
+r sentier 3 agarla -202,281 -634,338 -910,622|Les bords du fossé
+r sentier 4 -375,-1210 -759,-862 -679,-188|La prairie haute
+e 25 -1248,-1730 -1135,-810 -928,-109 -832,447 chaussee -470,1270 31,1780 192,2380
+e 21 232,-1482 -100,-1070 -201,-540 74,-302 677,-334 1305,-20 1390,669 1960,1480
+e 18 209,479 49,684 280,949 351,1360 681,1950
+l marais -415 654 239 138 -9
+l marais -136 1397 259 191 16
+l lac 156 1100 172 114 33
+l marais 570 628 242 191 -19
+l marais -1190 1100 211 255 -17
+l marais 234 -1512 211 258 32
+l lac 717 -1510 126 197 -13
+l lac 24 -1751 100 131 15
+m colline 554 69 -1424,-604 -1190,-1050
+m colline 486 58 -720,-1540 210,-1840
+m colline 362 47 1420,-927 1680,-548
+m colline 477 51 830,1394 1460,941
+m talus 71 8 -1030,550 -321,949 terres 170,926 521,884 854,1190
+z pres -1240 -609 689 745 14
+z jonc -118 927 1700 581 10
+z verger 70 106 510 373 0
+z foret 811 117 711 572 22
+z pres 147 -537 1100 169 0
+z bleu 431 -1280 735 552 11
+z roc 1467 -913 390 677 -42
+z fleurs 1090 1380 527 332 -18
+f mur 1 -1201,-551 -1201,-523
+f dalle 0.6 -1208,-548 -1202,-548 -1202,-523 -1208,-523
+h ozmalt 38 246 307
+h butte 36 82 106
+h grenier 10 26 72
+h agarla 17 158 126
+h dernier 19 124 102
+h tour 28 81 110
+
+v ozmalt|Les toits d’Ozmalt|Un carré de ciel entre quatre pans d’ardoise. Sous la haute porte, la plaine forme un long ruban vert.
+v terrasse|Deux tables sous l’auvent|Depuis une chaise au bord du muret, on peut suivre la route entre les champs. Plus loin, elle se confond avec la ligne des collines.
+v agarla|À la lisière d’Agarla|Les chaumes sont si bas qu’on voit par-dessus les maisons depuis le sentier. À l’arrière, les arbres couvrent tout le versant.
+v terres|Les pas sur les planches|La passerelle coupe le marais à hauteur de roseaux. Après l’averse, les nuages glissent dans le reflet des lattes mouillées.

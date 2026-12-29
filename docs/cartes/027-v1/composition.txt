@@ -1,0 +1,70 @@
+titre|Les villes dans la montagne
+accroche|Des lampes ambrées signalent les ouvertures de Rombal. Derrière les façades, les rues continuent dans la roche. Les passages sous les crêtes relient les carrières et les quartiers de la vallée à la tour.
+choix|Les localités sont montrées en coupe dans leurs massifs. Le nom Rombal suit un souvenir traduit. Les mines et le réseau de galeries prolongent le caractère minéral de cet étage. La chambre au coffre est projetée dans le fût sans lui assigner un niveau. Le décor de cristaux et la nuit permanente de l’autre monde restent écartés.
+reserve|Distinguer l’auberge, la maison en vente et le souvenir de la clé sans attribuer cette dernière maison au 027. Dégager l’ouverture des rampes en façade. Préserver le grès irrégulier, la trame des dalles, le passage du cyan au rouge, le vantail qui pivote et le panneau qui se soulève. Le second mécanisme ne fixe pas le débouché.
+sol roc 29 56 1 cuivre
+p seuil 2770 2200 seuil 11 1 11/15 -|Le palier du grès|Les dernières marches débouchent entre deux faces taillées de la montagne orientale.
+p montagnes 880 610 pic 416 1 53/61 2|Montagnes excavées|Les crêtes se répètent sur tout le disque. Les voies de desserte épousent les couches de roche au lieu de gravir tous les sommets.
+p rampe 1830 1810 grotte 47 2 17/26 -|La rampe rouge|Une galerie en biais pénètre dans le grand front de taille. Le plan coupe la roche au niveau de la rue.
+p rombal 1430 1570 souterraine 310 1 37/56 2|Rombal|Les échoppes et les ateliers s’inscrivent dans les bandes d’un même banc de roche. Les contours des bâtiments représentent des pièces excavées.
+p auberge 1510 1592 auberge 12 2 25/37 ~1,2|Auberge de la corniche|J’ouvre une auberge dans la galerie de l’est pour le dessin de Rombal. Le séjour du souvenir est situé au 11ᵉ. Seule la tour de l’expédition est rattachée ici au 27ᵉ.
+p maison 1220 1630 maison 8 3 20/30 ~1,2|Logis de la cour|Cette maison inventée s’ouvre sur une cour de roche nue. Le passage sur la petite maison à vendre ne situe pas cette dernière au 27ᵉ.
+p sortie 1070 1310 grotte 29 2 9/13 -|La poterne des rails|La galerie occidentale se resserre avant de gagner l’air libre sur une voie de chargement.
+p faille -410 990 gorge 138 2 9/13 -|Faille des trois ponts|La voie du bas et les deux galeries abandonnées s’accrochent à la strate ferrugineuse.
+p carriere -1500 890 mine 178 1 24/39 ~2|Les tailles à ciel ouvert|J’installe la grande carrière au pied d’un banc de grès. L’ampleur des terrassements interprète la richesse minérale évoquée en traduction.
+p charbon -2820 1620 souterraine 152 2 8/14 -|Les fours de l’ouest|Une petite agglomération abrite des fours de réduction dans les alvéoles d’une falaise.
+p front -2050 -80 mine 87 2 7/14 -|Le front de taille bleu|Les galeries de la communauté de l’ouest débouchent au-dessus du défilé. Des barres de schiste font saillie dans la poussière.
+p mine 870 -1440 mine 120 2 12/24 ~2|Donjon du versant|La seconde entrée de donjon est creusée dans la roche. Le trajet d’accès et la forme des chambres sont laissés à l’interprétation du projet.
+p filon 2450 -780 roc 217 2 6/11 -|Le filon jaune|Des éclats de soufre colorent le col oriental. Le tracé se retourne entre deux croupes de basalte.
+p corniche 85 -2600 souterraine 165 2 7/13 -|La Haute-Nef|Trois rampes rassemblent les salles creusées en retrait d’une grande façade de grès blond.
+p bassins -890 2940 bassin 67 2 7/12 -|Bassins de décantation|Les eaux de la carrière s’accumulent dans des vasques artificielles au pied de la pente.
+p porte -2240 -1960 porte 16 2 6/13 -|Le linteau noir|Un seuil de pierre guide l’approche du dernier fût. La lumière devient plus froide dès l’entrée.
+p tour -2360 -2310 tour 70 1 43/62 1,3,4,5,6,7|Tour du labyrinthe|Au-dessus du seuil, les couloirs tournent à angle droit. Des panneaux cyan prennent le relais des lampes de la montagne.
+p salle -2370 -2335 salle-cyan 15 2 28/79 3,4,5,6|Salle au coffre|La lumière change temporairement au rouge sur la même trame de pierre. La porte pivotante décorée et le panneau levant sont distincts.
+t 1 2 3 4 5|Traversée des excavations
+r chemin 7 seuil 2350,1930 rampe|Le seuil du grès
+r souterrain 6 rampe 1660,1680 1420,1680 rombal 1280,1470 sortie|Le passage de Rombal
+r chemin 5 sortie 720,1350 250,1170 faille -1110,730 carriere|La rampe des carrières
+r souterrain 5 carriere -1910,540 -1810,240 front|Le boyau des wagonnets
+r dalles 6 front -1960,-630 -1620,-1260 -2060,-1710 porte tour|Les dernières strates
+r souterrain 4 carriere -2230,960 -2480,1370 charbon|Les fours de la montagne
+r sentier 4 250,1170 120,2060 -710,2470 bassins|La conduite des sables
+r chemin 4 2350,1930 3040,1090 3100,340 filon 1690,-1360 mine|La route des minéraux
+r souterrain 5 mine 528,-1770 590,-2050 corniche|Passage du rebord
+r dalles 5 corniche -520,-2470 -1180,-2130 -1620,-1260|La corniche de grès
+m crete 571 190 -3490,1120 -2870,1900 -1600,2730 300,3340 1950,2930 3100,1590
+m table 691 122 2100,1840 1430,1520 730,1310
+m crete 404 174 -2900,780 -1900,1410 -370,2030 260,1820
+m crete 583 208 -3130,170 -1660,322 -760,120 780,770 2440,10 3720,1370
+m pic 698 278 -2780,-970 -1750,-410 190,-245 1210,440
+m crete 360 188 -2420,-1380 -830,-850 1120,-730 3300,-1420
+m table 640 148 -1570,-2330 320,-2760 1970,-2370
+m crete 403 207 -1950,-3190 -540,-3290 1710,-2920 2310,-2660
+m cratere 322 124 carriere
+m cratere 227 91 front
+m cratere 288 74 mine
+m talus 176 -23 carriere
+m talus 123 -18 mine
+z cuivre 2110 1660 1590 1210 -21
+z aride -1980 1740 1630 1290 39
+z basalte -1660 -990 1410 1270 22
+z sable 1470 -2390 1470 911 19
+z cendre -1080 3110 1170 586 44
+l bassin -1150 3040 129 65 21
+l bassin -916 3120 83 63 21
+f arcade 6 -660,911 -254,1043
+f arcade 4 -610,835 -302,930
+f arcade 4 -630,968 -342,1094
+f gradin 4 -1640,746 -1590,700 -1370,690 -1300,810
+f gradin 4 -1683,717 -1640,669 -1330,660 -1250,791
+h tour 16 82 140
+n tour|Labyrinthe du 27ᵉ
+
+v montagnes|Des sillons dans la pierre|Les sentiers suivent les couches de roche. De loin, on distingue à peine les entrées des galeries parmi les entailles de la montagne.
+v rombal|La ville dans la paroi|Les escaliers rejoignent de longues galeries ouvertes sur le vide. À Rombal, les portes s’enfoncent dans le massif.
+v auberge|Un abri sur la corniche|J’ai imaginé une halte entre deux rampes de la montagne. Une petite terrasse prend la lumière du matin au-dessus de la faille.
+v salle|La chambre aux dalles bleues|Le coffre est seul dans la lumière froide. À l’alerte, les mêmes lignes de pierre se découpent en rouge.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j tour AJ03-0689000
+j salle AJ03-0710000 AJ03-0725000 AJ03-0720000

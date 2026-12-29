@@ -22,6 +22,16 @@ Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ,
 
 La promenade solo est indépendante des lecteurs de l’atlas. Les [versions précédentes](https://github.com/goldaj/aincrad/releases) conservent notamment les extérieurs de la 0.3.5 et le [témoin d’Horunka 0.2.0](docs/horunka/README.md).
 
+## Explorer les étages en 2D
+
+**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
+
+Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **31 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+
+[![Les canaux de Rovia, les passes et le château sur le disque du quatrième étage](docs/cartes/004-v1/lecteur.jpg)](docs/cartes/004-v1/README.md)
+
+Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche, tapez un nom de lieu ou appuyez sur **V** pour visiter quatre paysages. Essayez la [maison en rondins du 022](docs/cartes/022-v1/README.md), les [canaux de Lindarth](docs/cartes/048-v1/README.md) ou la [traversée du lac jusqu’à Selmburg](docs/cartes/061-v1/README.md). Le livre réunit tous les plateaux dessinés. Le ZIP des nouvelles cartes propose les téléchargements des deux premiers lecteurs ci-dessous.
+
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 
 Explorez les 122 repères, les 16 parcours et les 23 plans intérieurs sur une seule implantation. Les couleurs distinguent l’origine des motifs et les inventions du projet. Les [données de terrain](docs/cartes/001-v2/donnees/README.md) et les [32 études de décor](docs/cartes/001-v2/vues/README.md) accompagnent la carte. La [première édition](docs/cartes/001-v1/README.md) reste archivée.
