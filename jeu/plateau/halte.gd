@@ -17,14 +17,25 @@ func lire() -> Dictionary:
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
 	if (d.niveau==0 and d.get("lieu")!="002.urbus") or (d.niveau>0 and d.get("lieu")!="001.tour"): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
-	if absf(d.y)>150. or maxf(absf(d.x),absf(d.z))>(2400. if d.niveau==0 else 240.): return {}
+	if absf(d.y)>150.: return {}
+	if d.niveau==0:
+		# Origine de la vallée à Urbus. Les haltes suivent le disque de la V1.
+		if Vector2(d.x-1000.,d.z-3950.).length()>4960.: return {}
+	elif maxf(absf(d.x),absf(d.z))>240.: return {}
 	return d
 
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.niveau==0 and d.get("galerie",false)==true: return "Galerie du nord"
-	return "Urbus" if d.niveau==0 else "Tour %02d"%int(d.niveau)
+	if d.niveau==0:
+		if d.z>7700. and d.x>1300.: return "Route de la tour"
+		if d.z>7700.: return "Taran"
+		if d.z>5200.: return "Forêt"
+		if d.z>3800.: return "Cuvette"
+		if d.x>1800.: return "Marome"
+		return "Urbus"
+	return "Tour %02d"%int(d.niveau)
 
 func disponible(p:Node) -> bool:
 	return (p.niveau>0 or p.vallee!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.

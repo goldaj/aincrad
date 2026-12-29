@@ -205,7 +205,7 @@ def verifier(dossier, sud=False):
         cuvette, foret = (Rive(2, 4575., sens, OUEST, EST) for sens in (-1, 1))
         relever(dossier / "bassin.glb", "Relief_Bassin", nouvelle, cuvette)
         lisiere, bois = (Rive(2, 7350., sens, OUEST, EST) for sens in (-1, 1))
-        ville, orient = (Rive(0, EST, sens, 7350., 8125.) for sens in (-1, 1))
+        ville, orient = (Rive(0, EST, sens, 7350., 8500.) for sens in (-1, 1))
         relever(dossier / "defile.glb", "Relief_Defile", foret, lisiere)
         relever(dossier / "chaussee.glb", "Relief_Chaussee", bois, ville)
         relever(dossier / "chaussee.glb", "Relief_Orient", orient)

@@ -273,6 +273,17 @@ func _draw() -> void:
 		for route:Array in plan.annexes:
 			_ligne(route,maxf(1.,2.1/pas),Color("e3cb99"))
 		draw_arc(localiser(Vector2.ZERO),148./pas,0.,TAU,128,Color("c59878"),maxf(2.,4./pas),true)
+		if plan.has("lampes_bois") and centre.distance_to(Vector2(2140.,8060.))<1080.:
+			var rosace:=localiser(Vector2(2140.,8060.))
+			for j in 22:
+				var u:=Vector2.DOWN.rotated(j*TAU/22.)
+				draw_line(rosace+u*2./pas,rosace+u*13./pas,Color("eed09d" if j%2==0 else "bc8546"),1.3/pas,true)
+			for z in [8045.,8075.]:
+				var cote:=Vector2(4.5,4.5)/pas
+				draw_rect(Rect2(localiser(Vector2(2142.75,z))-cote*.5,cote),Color("665532"))
+			for t:Array in plan.lampes_bois:
+				draw_circle(localiser(Vector2(t[0],t[2])),maxf(1.7,1.56/pas),OR)
+			_ligne([[2245.,8120.],[2251.,8128.]],maxf(1.,4.7/pas),Color("c5ab81"))
 		var emprises:Array=plan.batiments
 		if plan.has("marome") and centre.distance_to(point(plan.marome.centre))<384.:
 			emprises=plan.marome.batiments

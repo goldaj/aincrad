@@ -81,8 +81,20 @@ CONTOUR = [
     [1055, 7496],
     [1236, 7496],
     [1236, 7710],
-    [1303, 7710],
-    [1303, 8015],
+    [1470, 7710],
+    [1470, 7780],
+    [1735, 7780],
+    [1735, 7850],
+    [2030, 7850],
+    [2030, 7968],
+    [2510, 7968],
+    [2510, 8410],
+    [2105, 8410],
+    [2105, 8210],
+    [1680, 8210],
+    [1680, 8050],
+    [1470, 8050],
+    [1470, 8015],
     [1015, 8015],
     [1015, 7740],
     [914, 7740],
@@ -170,7 +182,8 @@ PORTEES = {
     "paves": 1017,
     "taran": 128,
     "t-est": 61,
-    "corne": 40,
+    "corne": 1128,
+    "bambou": 100,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -208,9 +221,9 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 8126, 25))
+        set(range(-750, 8501, 25))
         | set(range(-470, 2631, 5))
-        | set(range(2635, 8101, 5))
+        | set(range(2635, 8501, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
@@ -256,6 +269,10 @@ class Quartier:
             donnees = troncons[cle]
             self.largeurs[cle] = donnees["largeur_m"]
             abscisses = [p[0] for p in donnees["points"]]
+            if cle == "bambou":
+                # La V1 atteint la forêt depuis le nord-est. Partir de la rosace.
+                self.routes[cle].reverse()
+                abscisses = [abscisses[-1] - d for d in reversed(abscisses)]
             self.pistes[cle] = self.routes[cle][: sum(d <= fin for d in abscisses)]
             self.sillons[cle] = self.routes[cle][: sum(d <= fin + 36 for d in abscisses)]
             assert 0 <= fin - abscisses[len(self.pistes[cle]) - 1] < 5
@@ -346,6 +363,7 @@ class Quartier:
             self.sillons["taran"],
             self.sillons["t-est"],
             self.sillons["corne"],
+            self.sillons["bambou"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -442,6 +460,10 @@ class Quartier:
         rayon = np.hypot(x[j,i]-1160., z[j,i]-7880.)
         bord = np.maximum(rampe((97.-rayon)/4.), rampe((d[j,i]-4.)/6.))
         h[j,i] += (3.-h[j,i])*rampe((137.-rayon)/32.)*bord
+        # Le fût porte à la cote du dernier tronçon. Une couronne de
+        # raccord conserve la pente d'approche sur les 20 derniers mètres.
+        tour = np.hypot(x-2320., z-8220.)
+        h *= rampe((tour-135.)/10.)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -681,11 +703,18 @@ class Quartier:
             ["Atelier sur tapis",1182,7866,"Au nord-ouest, un atelier démontable tient sur le tapis. La fenêtre haute s’ouvre au sud-ouest."],
             ["Réverbères",1209,7895,"À la tombée du jour, les feux dessinent un anneau autour de l’atelier."],
             ["Chambre haute",1171,7903,"Par le passage au sud-ouest, monter l’escalier contre la maison. De la fenêtre, regarder vers le nord, un peu à droite."],
-            ["Porte de la tour",1255,7880,"La porte orientale traverse la mesa. La piste s’arrête encore près du village."],
+            ["Porte de la tour",1255,7880,"La porte orientale traverse la mesa. La piste de pierre rejoint le bois des lampes."],
+            ["Bois des lampes",1501,7950,"Sous les hautes branches, longer les lampes. La route dessine deux coudes avant la clairière."],
+            ["Coude des piliers",1820,8090,"Au coude, suivre le sous-bois vers le nord-est, puis redescendre vers la rosace."],
+            ["Rosace de la forêt",2140,8060,"Entre les deux piliers, la branche du nord-est gagne les grands roseaux. Continuer en face vers les cornes."],
+            ["Grands roseaux",2192,7975,"La piste du nord-est s’arrête à l’échalier. Revenir entre les piliers pour retrouver la tour."],
+            ["Parvis du labyrinthe",2245,8120,"Sur la dernière pente, regarder en hauteur puis suivre les nervures du porche jusqu'au seuil."],
+            ["Cornes de la façade",2348,8110,"Le relief couronne le portail. Pour l’embrasser du regard, reculer jusqu’à la rosace ou longer le front en vol."],
+            ["Tour du labyrinthe",2320,8220,"Le cylindre mesure 250 m de diamètre. Son accès est au nord-ouest, dans l’axe du parvis."],
         ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -695,6 +724,7 @@ class Quartier:
         departs["couloir"][3:] = [-429.4966-x, 1578.0248-z]
         departs["paves"][3:] = [1860.,1050.]
         departs["t-est"][3:] = [-12.,-14.]
+        departs["bambou"][3:] = [105.,60.]
         from taran_carte import reseau
         taran = reseau()
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]

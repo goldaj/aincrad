@@ -396,26 +396,30 @@ def _campagne(g):
         for t in it:
             x, z, d, s = map(float, t)
             x, z = local(x, z)
-            if z <= 1004 or x < 1019 or not contient(x, z):
+            if not (1004 < z <= 4540 and x >= 1019 and contient(x, z)):
                 continue
-            if (
-                hypot(x - 2121, z - 2121) < 119
-                or g.carte.mesure(x, z, g.carte.v) < 6.13
-            ):
+            if hypot(x - 2121, z - 2121) < 119:
                 continue
             if x > 2300 and abs(z - 2395) < 93:
                 continue
-            if (s * 5.61) % 1 > 0.43 + 0.241 * sin(0.069 * x + 0.028 * z):
-                continue
-            p = g.sol(x, z, -0.11)
-            e = min(1.37, max(0.66, d * 0.267))
-            g.poser(
-                "Bosquet" + str(int(s * 29) % 5),
-                p,
-                s * 0.179,
-                (e, e * (0.788 + 0.15 * sin(s)), e),
-            )
-            g.appuis.fut(p - Y * 0.4, p + Y * 2.7, 0.299 * e, 0.248 * e, "ffffff", n=7)
+            if taillis(s, x, z) and g.carte.mesure(x, z, g.carte.v) >= 6.13:
+                feuillu(g, x, z, d, s)
+
+
+def taillis(s, x, z):
+    return (s * 5.61) % 1 <= 0.43 + 0.241 * sin(0.069 * x + 0.028 * z)
+
+
+def feuillu(g, x, z, d, s):
+    p = g.sol(x, z, -0.11)
+    e = min(1.37, max(0.66, d * 0.267))
+    g.poser(
+        "Bosquet" + str(int(s * 29) % 5),
+        p,
+        s * 0.179,
+        (e, e * (0.788 + 0.15 * sin(s)), e),
+    )
+    g.appuis.fut(p - Y * 0.4, p + Y * 2.7, 0.299 * e, 0.248 * e, "ffffff", n=7)
 
 
 def _mine(g):

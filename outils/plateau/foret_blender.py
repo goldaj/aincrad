@@ -11,7 +11,9 @@ from random import Random
 from maillage import ROC, TRONC, LIMBE, X, Y, Z, V, melange
 from urbus_flore import feuille
 from urbus_plan import DOSSIER, local, contient
-import silhouette_tour_002
+import entree_tour_002
+import parvis_002
+import marome_blender
 
 
 def _trouee(x, z, r):
@@ -31,16 +33,33 @@ def _couvert(g):
     # les seuils et les chemins laissent localement tomber les semis.
     cases = {}
     pris = []
+    taillis = {}
     with gzip.open(DOSSIER / "foret.csv.gz", "rt", encoding="utf-8") as f:
         lignes = csv.reader(f)
         next(lignes)
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 8015.0 and -204.0 < x < 1303.0 and contient(x, z)):
+            if not (4540.0 < z < 8410.0 and -204.0 < x < 2510.0 and contient(x, z)):
+                continue
+            if x > 1400 and z > 7870 and parvis_002.reserve(x, z):
+                continue
+            if (hypot(x - 2320, z - 8220) < 140. + rayon
+                    or hypot(x - 2140, z - 8060) < 24. + rayon):
                 continue
             if hypot(x - 1160.0, z - 7880.0) < 108.0:
                 continue
+            # Maintenir la percée sur le masque entre les deux cornes.
+            if 2140. < x < 2245. and 8022. < z < 8125.:
+                axe = (x - 2140.) * .86824 + (z - 8060.) * .49614
+                ecart = abs((z - 8060.) * .86824 - (x - 2140.) * .49614)
+                if 0. < axe < 122. and ecart < max(11. + rayon, 41. - .372 * axe):
+                    continue
+            # Le semis de Marome et le grand couvert utilisent le même CSV.
+            # Un centre ne porte qu’un seul tronc. Garder les feuillus isolés.
+            if (x >= 1019 and marome_blender.taillis(s, x, z)
+                    and g.carte.mesure(x, z, g.carte.v) >= 6.13):
+                taillis[x, z] = (rayon, s)
             if (s * 0.137 + sin(0.034 * x + 0.123 * z)) % 1 > min(
                 0.895,
                 0.10
@@ -73,6 +92,7 @@ def _couvert(g):
             ):
                 continue
             cases.setdefault((m, n), []).append((x, z, e))
+            taillis.pop((x, z), None)
             h = e * (
                 1.15
                 + 0.595 * min(1.0, max(0.0, z - 5920.0) * 0.0013)
@@ -93,6 +113,8 @@ def _couvert(g):
             )
             if 6200.0 < z < 7748.0 and pres < 13.9:
                 pris.append((p, s, e, h))
+    for (x, z), (rayon, s) in taillis.items():
+        marome_blender.feuillu(g, x, z, rayon, s)
     return pris
 
 
@@ -286,7 +308,8 @@ def installer(g):
     troncs = _couvert(g)
     _sous_bois(g, troncs)
     _rideau(g)
-    silhouette_tour_002.installer(g)
+    parvis_002.installer(g)
+    entree_tour_002.installer(g)
 
 
 def modeles(g):

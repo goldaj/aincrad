@@ -123,6 +123,17 @@ def fond(plan):
         dessin.ellipse((x-r,z-r,x+r,z+r),fill=col)
     for a,b in (([1160,7784],[1160,7797]),([1244,7880],[1256,7880])):
         dessin.line([pixel(*a),pixel(*b)],fill="#48372d",width=9)
+    # Le fût couvre ses plans intérieurs. Le parvis se lit au nord-ouest.
+    for u,v,anneaux in ((2320,8220,((125,"#42363a"),(119,"#bf9c70"),(115,"#625552"),
+                                     (102,"#826c5f"),(99,"#504747"))),
+                         (2140,8060,((17,"#544244"),(15,"#cea766"),(12,"#8d684e")))):
+        x,z = pixel(u,v)
+        for r,col in anneaux:
+            dessin.ellipse((x-r,z-r,x+r,z+r),fill=col)
+    dessin.line([pixel(2235,8109),pixel(2251,8128)],fill="#30292c",width=7)
+    for u,_,v in plan["lampes_bois"]:
+        x,z = pixel(u,v)
+        dessin.ellipse((x-2,z-2,x+2,z+2),fill="#ffcc78")
     taran = [t[1:] for t in plan["taran"]["batiments"]]
     for u, v, w, d, angle in plan["batiments"] + plan["marome"]["batiments"] + taran:
         dessin.polygon(
@@ -150,7 +161,7 @@ def distance_pistes(q):
     À une jonction, l'écart signé d'une seule piste décrirait une couture
     entre deux chemins. Ici chaque segment contribue à l'écart minimum.
     """
-    x0, z0, x1, z1 = -1336, -96, 2624, 8032
+    x0, z0, x1, z1 = -1336, -96, 2624, 8448
     xs = np.arange(x0, x1, 0.5) + 0.25
     zs = np.arange(z0, z1, 0.5) + 0.25
     resultat = np.full((len(zs), len(xs)), 12., dtype=np.float32)
@@ -158,7 +169,7 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "ouest-haut"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "ouest-haut"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     for rue in q.ruelles:
         voies.append(([[x, z, 4.] for x,z in rue], 2.1))

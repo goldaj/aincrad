@@ -22,8 +22,10 @@ const TRAVERSE=217
 const LISIERE=218
 const PORTE_BOIS=219
 const TARAN=220
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est"}
+const ROSACE=221
+const PARVIS=222
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes",PORTE_BOIS:"Porte du bois",TARAN:"Place de Taran",ROSACE:"Rosace de la forêt",PARVIS:"Parvis de la tour"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves",PORTE_BOIS:"taran",TARAN:"t-est",ROSACE:"bambou",PARVIS:"corne"}
 var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
@@ -78,7 +80,8 @@ func construire(p:Node) -> void:
 	var abords:Dictionary=p.plan.abords
 	var barrieres:Array=abords.barrieres
 	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][0],barrieres[2][0]))
-	prairie.set_shader_parameter("fin_tour",float(barrieres[4][0]))
+	var fin:Array=barrieres[4]
+	prairie.set_shader_parameter("fin_roseaux",Vector4(fin[0],fin[1],cos(fin[2]),sin(fin[2])))
 	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
 	# Reprendre le son de bassin de la promenade, en source ponctuelle.
 	# La vallée et les galeries gardent leurs propres ambiances.
@@ -144,7 +147,7 @@ func construire(p:Node) -> void:
 	plafond.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	plafond.set_shader_parameter("centre_plateau",Vector2.ZERO)
 	plafond.set_shader_parameter("rayon_plafond",4920.)
-	plafond.set_shader_parameter("axe_tour",Vector2(1.e5,1.e5))
+	plafond.set_shader_parameter("axe_tour",Vector2(p.salle.position.x+2320.,p.salle.position.z+8220.))
 	voute.material_override=plafond
 	p.salle.add_child(voute)
 	var repere:=MeshInstance3D.new()
@@ -172,6 +175,10 @@ func construire(p:Node) -> void:
 			mur.position=Vector3(t[0],t[1],t[2])
 			mur.rotation.y=-t[3]
 			p.salle.add_child(mur)
+	for t:Array in p.plan.lampes_bois:
+		var lampe:OmniLight3D=p._foyer("ffc781",6.5,0.)
+		lampe.position=Vector3(t[0],t[1],t[2])
+		fanaux.append(lampe)
 	var b:Dictionary=p.banques.quartiers
 	for nom:String in p.plan.motifs:
 		var lots:={}
@@ -312,7 +319,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	lueur.set_shader_parameter("portee",portee)
 	lueur.set_shader_parameter("soir",opt.soir)
 	for lanterne in fanaux:
-		lanterne.light_energy=(4.34 if lanterne.position.z>7700. else 2.381)*opt.soir
+		lanterne.light_energy=(2.1 if lanterne.position.x>1400. and lanterne.position.z>7700. else (4.34 if lanterne.position.z>7700. else 2.381))*opt.soir
 		lanterne.distance_fade_enabled=true
 		lanterne.distance_fade_begin=42.
 		lanterne.distance_fade_length=16.

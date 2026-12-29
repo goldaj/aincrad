@@ -208,7 +208,8 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
     for nom, piste in jeu["pistes"].items():
         ligne = lignes[nom]
         verifier(jeu["largeurs"][nom] == ligne["largeur_m"], f"Largeur · {nom}")
-        controler(nom, piste, [p[1:] for p in ligne["points"][: len(piste)]])
+        points = ligne["points"][::-1] if nom == "bambou" else ligne["points"]
+        controler(nom, piste, [p[1:] for p in points[: len(piste)]])
     for nom in ("ravin", "marome"):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
@@ -235,6 +236,9 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         elif nom == "paves":
             proches([x0 + x, z0 + z], reperes["lisiere"], "éclaircie des cornes")
             proches([x0 + x + dx, z0 + z + dz], reperes["tour"], "visée de la tour du 002")
+        elif nom == "bambou":
+            proches([x0 + x, z0 + z], reperes["rotonde"], "rosace de la forêt")
+            proches([x0 + x + dx, z0 + z + dz], reperes["seuil-tour"], "visée du parvis")
         elif nom == "t-est":
             proches([x0 + x, z0 + z], reperes["place-t"], "place de Taran")
             proches([x0 + x + dx, z0 + z + dz], reperes["tapis"], "atelier sur tapis")
@@ -306,13 +310,18 @@ def bilan(racine, secteurs, detail):
         print("Dans le contour ·", ", ".join(sorted(dedans)))
         print("Hors contour ·", ", ".join(sorted(reperes.keys() - dedans)))
     print("Raccords V1 · arrivée, circuits, passages et paliers du 002 jusqu’à l’aplomb du 003 conformes")
+    def parcouru(nom, piste):
+        points = voies["troncons"][nom]["points"]
+        if nom == "bambou":
+            return points[-1][0] - points[-len(piste)][0]
+        return points[len(piste) - 1][0]
     print("Axes du jeu · accueil, pistes, six rues et sept départs de pont conformes au plan")
     print(
         "Accès relevés sur les abscisses V1 ·",
         " · ".join(
             ["accueil %.3f m" % voies["circuits"]["accueil"]["longueur_m"]]
             + [
-                f"{nom} {voies['troncons'][nom]['points'][len(piste) - 1][0]:.3f} m"
+                f"{nom} {parcouru(nom, piste):.3f} m"
                 for nom, piste in jeu["pistes"].items()
             ]
         ),

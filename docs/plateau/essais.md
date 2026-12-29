@@ -2,6 +2,29 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La rosace et le parvis
+
+Le [chemin de Taran](passages.md#de-taran-au-parvis-du-labyrinthe) rejoint le fût de la tour du 002. Essais du 29 décembre dans le projet. Les axes et largeurs du jeu concordent avec la V1, y compris les 99,74 m de la branche des roseaux relus dans le sens opposé. Le jeu compte 72 stations, 22 destinations et 24 pistes hors axe d’accueil.
+
+- Sept coutures de terrain concordent sur les positions et les premières coordonnées de texture, y compris les 231 points du joint oriental de 1 150 m. Les 10 707 points de contrôle de la chaussée passent. Le sol compte 1 220 338 triangles porteurs indexés dans 12 201 secteurs. Les 7 805 appuis et 2 874 sondes de couture du premier assemblage passent. Les contacts du terrain sont identiques après reprise des arbres.
+- `--abords --parvis` passe 70 contrôles. Promenade dans les deux sens jusqu’à 8 m sous la voûte, aller et retour à l’échalier, trois déposes depuis le vol et deux haltes, sur la rosace et sous le porche. La lecture des positions extérieures valide le disque de 4 960 m autour de (1 000, 3 950) dans le repère d’Urbus, puis le jeu sonde le sol réel après chargement. L’ancienne limite à 2 400 m par axe rejetait les nouveaux secteurs.
+- Trois visées depuis la rosace atteignent les deux extrémités des cornes et le chanfrein. Le premier contrôle du mufle demandait à tort que le rayon traverse le relief vers le cœur du cylindre. La cible réelle est sur le parement, à 40,50 m de hauteur. L’album en rendu Forward+ donne 39 vues, 49 contrôles, sortie normale. Le dallage suit maintenant la galerie, la sous-face du 003 reprend son appui au-dessus du fût et le point de vue s’ouvre entre les arbres.
+- Les sélections de la campagne de Marome et de la forêt du sud avaient 3 501 centres en commun. Le grand couvert a priorité sur le feuillu bas au même point. Les dégagements de la tour, de la trouée et du décor de la route écartent aussi 80 centres. Sur les 40 498 centres restants, quatre ont changé d’essence ou de taille par espacement des arbres voisins. `outils/horunka/ressources.py` refuse maintenant la superposition de deux troncs.
+
+Deux passages courts avant et deux après dans le projet Windows, GTX 1070 en Équilibré à 100 %, mêmes neuf poses en mouvement, `--abords --taran --cadence --mesure=2`. Mesures en millisecondes par image. Au bois, le premier relevé passe de 28,21 à 20,84 millions de primitives et de 611 à 598 appels. La charge reste élevée. La médiane de la lisière monte légèrement et le balcon varie entre passages. La seconde passe comprend également le dallage et la sous-face de la tour. Des travaux en arrière-plan ont pu peser sur ces chronos. Ne pas attribuer tout le gain à un seul changement, ni le généraliser au casque et aux profils hauts.
+
+| Station | Médianes avant | Médianes après | 95ᵉ centiles avant | 95ᵉ centiles après |
+|---|---:|---:|---:|---:|
+| Balcon | 9,83 et 9,85 | 9,79 et 11,16 | 10,82 et 10,91 | 10,96 et 12,20 |
+| Grands fûts | 17,88 et 18,39 | 17,60 et 17,64 | 18,56 et 19,36 | 18,75 et 18,74 |
+| Lisière | 14,64 et 14,75 | 14,85 et 14,90 | 15,60 et 15,76 | 16,14 et 16,00 |
+| Bois avant la porte | 24,08 et 23,69 | 19,99 et 19,87 | 25,64 et 25,41 | 20,94 et 20,96 |
+| Porte du bois | 10,69 et 10,79 | 9,96 et 9,61 | 11,70 et 11,73 | 10,71 et 10,45 |
+| Place | 15,61 et 15,52 | 13,18 et 13,23 | 16,62 et 16,54 | 14,35 et 14,31 |
+| Source | 15,08 et 15,42 | 13,67 et 13,51 | 16,61 et 16,29 | 14,45 et 14,50 |
+| Escalier | 8,59 et 9,16 | 8,26 et 8,25 | 10,03 et 10,18 | 9,55 et 9,29 |
+| Porte est | 21,63 et 20,97 | 16,81 et 16,86 | 23,10 et 22,66 | 17,89 et 18,09 |
+
 ## La place et la chambre de Taran
 
 Essais du 29 décembre dans le projet. La [chambre de Taran](passages.md#taran-de-la-porte-du-bois-au-tapis) se rejoint à pied depuis la place. Au premier essai, la capsule butait contre le plancher à Z 7 909,88 m. La rampe finissait derrière le nez du palier. Le dernier des quarante girons rejoint maintenant le plancher à sa hauteur.

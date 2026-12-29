@@ -1042,7 +1042,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_corne", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_bambou", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1115,7 +1115,7 @@ class Urbus:
         mat = preparer()
         finir = self._finition(mat)
         self._nappe("Chaussee", EST[EST <= LEVANT], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
-        self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 1450)], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
+        self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 2650)], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
         self.appuis = self.lot("AppuisTaran", "Contacts")
         import taran_blender
         taran_blender.installer(self)

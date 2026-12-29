@@ -118,7 +118,7 @@ void fragment() {
 	pierre+=pres*(.236*clef+rive)*vec3(.154,.136,.122);
 	pierre+=lit*mix(vec3(.145,.141,.196),vec3(.587,.216,.13),soir);
 	float collerette=1.-smoothstep(.2,1.3,abs(support-158.));
-	float plots=1.-smoothstep(.125,.24,abs(fract(atan(monde.z+4501.,monde.x-2751.)*72./TAU+.5)-.5));
+	float plots=1.-smoothstep(.125,.24,abs(fract(atan(monde.z-axe_tour.y,monde.x-axe_tour.x)*72./TAU+.5)-.5));
 	pierre=mix(pierre,vec3(.081,.096,.178)*(1.+plots*.395),tour*.887);
 	pierre+=collerette*vec3(.425,.301,.148);
 	float survol=sous_voute(CAMERA_POSITION_WORLD);

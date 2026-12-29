@@ -12,7 +12,7 @@ uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
 uniform float fin_falun;
-uniform float fin_tour;
+uniform vec4 fin_roseaux;
 uniform float soir_taran;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
@@ -167,7 +167,7 @@ void fragment() {
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
 		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
-		if (rue.y>7700.) fin=max(fin,rue.x-fin_tour);
+		if (distance(rue,fin_roseaux.xy)<48.) fin=max(fin,dot(rue-fin_roseaux.xy,fin_roseaux.zw));
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -427,6 +427,47 @@ void fragment() {
 				}
 				gres*=mix(1.,.457+.3*lit+.339*foin+.188*grain,bourg);
 				teinte=mix(teinte,mix(vec3(.082,.069,.061),gres,pierre),pave);
+			}
+			// Les bandes de laiton suivent le couloir sous le portail,
+			// y compris après le dernier échantillon de la route extérieure.
+			if (distance(rue,vec2(2245.,8120.))<32.) {
+				vec2 delta=rue-vec2(2245.,8120.);
+				vec2 seuil=vec2(dot(delta,vec2(.8,-.6)),dot(delta,vec2(.6,.8)));
+				float flanc=abs(seuil.x);
+				float dalle=length(vec2(seuil.x,max(0.,-seuil.y)));
+				float tablier=1.-smoothstep(9.78,10.03,dalle+.08*grain);
+				vec2 taille=vec2(.92,.678);
+				vec2 grille=seuil/taille;
+				grille.x+=mod(floor(grille.y),2.)*.5;
+				vec2 joint=(.5-abs(fract(grille)-.5))*taille;
+				float bloc=smoothstep(.008,.028,min(joint.x,joint.y)+.015*(grain-.5));
+				float nuage=.76+.295*ep+.18*lit+.165*sin(dot(floor(grille),vec2(9.57,6.1)));
+				vec3 pierre=mix(vec3(.109,.13,.166),vec3(.269,.312,.362),bloc*nuage);
+				float cerne=min(abs(dalle-9.16),abs(dalle-9.56));
+				float filet=min(abs(flanc-1.85),abs(flanc-2.06));
+				cerne=min(cerne,filet+max(-seuil.y-6.12,0.));
+				vec3 laiton=vec3(.653,.398,.15)*(.72+.335*lit+.08*grain);
+				pierre=mix(pierre,laiton,1.-smoothstep(.028,.06,cerne));
+				pierre*=mix(1.,.693,smoothstep(-1.,4.,seuil.y));
+				teinte=mix(teinte,pierre,tablier);
+			}
+			// Rosace V1, trois rayons concentriques et vingt-deux pointes.
+			vec2 croisee=rue-vec2(2140.,8060.);
+			float r=length(croisee);
+			if(r<17.5) {
+				float a=atan(croisee.x,croisee.y+.00001)*3.501409;
+				float k=floor(a+.5);
+				vec2 motif=vec2(abs(sin((a-k)*.2855993)),cos((a-k)*.2855993))*r;
+				float bord=min((motif.y-1.7)*.21233,(13.-motif.y)*.3875)-motif.x;
+				vec3 pierre=vec3(.107,.078,.084);
+				if(r<15.5) pierre=vec3(.659,.453,.235);
+				if(r<12.) pierre=vec3(.144,.112,.09);
+				vec3 branche=mix(vec3(.794,.657,.394),vec3(.388,.217,.092),mod(k,2.));
+				pierre=mix(pierre,branche,smoothstep(.01,.08,bord));
+				float ligne=min(min(abs(r-12.),abs(r-15.5)),abs(r-1.68));
+				float sable=(.52+.36*ep+.27*lit+.27*grain);
+				pierre*=sable*(.34+.66*smoothstep(.022,.082,ligne));
+				teinte=mix(teinte,pierre,1.-smoothstep(16.92,17.1,r+.21*(grain-.5)));
 			}
 			if(bourg>0.) {
 				teinte*=vec3(1.)-vec3(.391,.247,.186)*humidite;

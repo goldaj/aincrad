@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -689,7 +689,14 @@ func _zoom_urbus(quartier:bool) -> void:
 	var bassin:bool=carte.accent in PARCOURS_002["Cuvette"] and carte.accent>=44
 	var foret:bool=carte.accent in PARCOURS_002["Forêt"]
 	var taran:bool=carte.accent in PARCOURS_002["Taran"]
-	if quartier and taran:
+	var parvis:bool=carte.accent in PARCOURS_002["Parvis"]
+	if quartier and parvis:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(2241.,8160.) if carte.accent>=67 else Vector2(t[1],t[2])
+		carte.pas=484./carte.size.y
+		carte.queue_redraw()
+	elif quartier and taran:
 		carte.interieur=""
 		carte.centre=Vector2(1160.,7880.)
 		carte.pas=223./carte.size.y
@@ -707,7 +714,7 @@ func _zoom_urbus(quartier:bool) -> void:
 		carte.queue_redraw()
 	elif quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville"))))
+	vue_urbus.text="Vue vallée" if quartier else ("Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
 
 func _groupe_002(i:int) -> void:
 	for j in secteurs_002.size():
@@ -733,7 +740,7 @@ func _voir_etape(i:int,t:Array) -> void:
 	if souterrain=="Urbus":
 		_groupe_002(i)
 		var interieur:bool=i in PARCOURS_002["Passages"]
-		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34) or (i>=44 and i<=64))
+		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34) or (i>=44 and i<=71))
 		if i==63:
 			carte.ouvrir_plan("chambre")
 			vue_urbus.text="Vue de Taran"
