@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**162 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**163 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -13,7 +13,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Variante | 54 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
-| Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+| Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
@@ -56,6 +56,7 @@ Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent de
 
 - [Alyaaa](https://www.curseforge.com/minecraft/worlds/sao-map-floor-1) (FMCALYA, dernière version indiquée juillet 2025) distingue explicitement des localités conçues pour sa carte. La [galerie](https://www.curseforge.com/minecraft/worlds/sao-map-floor-1/gallery) ne fournit pas d'image examinable ; licence tous droits réservés. Aucun lien métrique aux romans ou localisation d'un village retenus.
 - [Lerfing](https://www.planetminecraft.com/project/sword-art-online-map-project-aincrad-100-floors/) (FMCLEF) affiche 100 % mais le texte et les annonces V2 ne détaillent pas les cent plateaux. Les ajouts décrits concernent notamment des villages et milieux neigeux/désertiques sans localisation individuelle. Ne pas convertir l'annonce en preuve que les plateaux inconnus possèdent une carte consultée. La [page d'accueil d'Enderblock Studios](https://enderblockstudios.com/) identifie Lerfing comme propriétaire : sa [galerie Project: Aincrad](https://enderblockstudios.com/sub-pages/sword-art-online-map.html) (FMCENDER) n'est donc pas un projet indépendant. Neuf images examinées le 29 décembre, sans légende individuelle : [place annulaire](https://enderblockstudios.com/images/minecraft-sword-art-online-1.png) avec enceinte, arcades, monument axial et château à quatre grandes tours (évoque la ville initiale, attribution non attestée) ; [place et bâtiments à tours](https://enderblockstudios.com/images/minecraft-sword-art-online-2.png) entre toits rouges et façade claire ; [façades crénelées](https://enderblockstudios.com/images/minecraft-sword-art-online-10.png) et ouvertures rectangulaires ; [pont du hameau forestier](https://enderblockstudios.com/images/minecraft-sword-art-online-4.png) au-dessus d'un plan d'eau et [autre vue du hameau](https://enderblockstudios.com/images/minecraft-sword-art-online-5.png) avec végétation aquatique colorée ; [cascade de paroi rocheuse](https://enderblockstudios.com/images/minecraft-sword-art-online-6.png) ; [monts neigeux](https://enderblockstudios.com/images/minecraft-sword-art-online-8.png) ; [citadelle sur promontoire](https://enderblockstudios.com/images/minecraft-sword-art-online-9.png) ; [masses suspendues](https://enderblockstudios.com/images/minecraft-sword-art-online-3.png) au-dessus d'un paysage ouvert. Aucun étage individuel vérifié pour ces vues, ni plan, modèle téléchargeable, dimensions ou licence de réutilisation. La masse flottante à deux niveaux ne constitue pas un relevé de l'enveloppe canonique. Les similitudes avec d'autres jeux ne sont pas une preuve de lieu. Aucun fichier copié, aucune nouvelle option d'étage numérotée.
+- [Lerfing, précision du créateur](https://www.reddit.com/r/swordartonline/comments/1aopw2a/im_creating_all_100_floors_of_aincrad_in/) (FMCLEF24) : un commentaire suggère que la grande forêt de la galerie est son 3ᵉ et non le 22ᵉ. Aucun fichier précis identifié ; ne pas requalifier tous les visuels de FMCENDER. Le [billet fanfiction de 2022](https://www.reddit.com/r/swordartonline/comments/xjw7u3/aincrad_in_minecraft_update_information/) (FMCFIC22), le [billet FoxicalOW](https://www.reddit.com/r/swordartonline/comments/1auundn/i_built_floor_1_of_aincrad_11_in_minecraft/) (FMCFOX24) et la [maquette physique](https://www.reddit.com/r/swordartonline/comments/fbp0se/oc_wip_1127000_aincrad_floor_1/) (FMAQ20) sont qualifiés directement dans [001](../../etages/001.md), sans nouvelle option de plan.
 - [AsuraZoma95](https://www.planetminecraft.com/project/aincrad-sao-rpg-server/) (FMCASURA, journal du 26 juin 2015) annonce les cent étages mais la notice ne propose explicitement que le premier à la consultation téléchargeable, et désigne le rendu en vue d'ensemble comme une ébauche. Trois images effectivement examinées, dont l'îlot et Tolbana. Les modifications de la place, des routes et maisons sont déclarées propres au jeu ; ne pas déduire une carte canonique.
 
 ## Étage 001
@@ -340,6 +341,17 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 **Pistes de vérification (29 décembre)** — Le [résultat indexé pour les quêtes principales](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main) distingue la falaise, la prairie au sud d’une montagne, Kaelor, le bassin entouré de stèles et le défilé vers une entrée sous une tête de bovidé. Le [résultat indexé pour le bestiaire](https://saominecraft.wiki.gg/wiki/Bestiary) associe des créatures à des zones arides, au nid Ember, à une oasis et aux donjons. Les deux pages sont restées inaccessibles à l’ouverture ; texte complet, carte, images et distances non vérifiés. Ces indices appartiennent au même serveur que l’annonce FMCSTUDIO23, ne constituent pas une nouvelle proposition indépendante et n’autorisent pas à tracer les liaisons. Ne pas confondre l’ordre d’une quête, le transfert via menu et un trajet continu.
 
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Fiche 002](../../etages/002.md).
+
+### F165 · Arbre au nord et source thermale à l'ouest
+
+**Écarter** · ShinyDiamond & Rose Quartz, *Sword Art Online: Sanctuary* ; texte du jeu de rôle de 2013, édition affichée 2018.
+
+[Notice de campagne, rubrique Aincrad](https://www.pokecommunity.com/threads/%C2%ABsword-art-online-sanctuary%C2%BB-ooc-su-t.301338/) : un arbre et un premier donjon sont placés à 5 km au nord d'Urbus, un second donjon et des bains à 2 km à l'ouest de Marome. Les valeurs d'Urbus et de Marome déjà connues y coexistent avec ces choix.
+
+**Usage proposé** — Ne pas importer les positions dans le 002-v1 ; conserver comme exemple de contamination entre récit et adaptation de lecteur.<br>
+**Limite** — Aucun plan ni image vu, texte de campagne, pas de preuve que les éléments correspondent à la clairière méridionale ou à la source du roman.
+
+**Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Dossier Progressive](../sources/progressive-1-2.md) · [Fiche 002](../../etages/002.md).
 
 [Retour aux étages](#accès-par-étage)
 
