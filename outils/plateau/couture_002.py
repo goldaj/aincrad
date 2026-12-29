@@ -16,7 +16,7 @@ from struct import Struct, unpack_from, error as ErreurBinaire
 
 
 X, Z = -425.0, 900.0
-NORD, SUD = -750.0, 1500.0
+NORD, SUD = -1010.0, 1500.0
 OUEST, EST = -1800.0, 1220.0
 BAS = 2675.0
 
@@ -26,7 +26,7 @@ def exiger(ok, message):
         raise ValueError(message)
 
 
-def triangles(glb, prefixe, *, sans_fond=False):
+def triangles(glb, prefixe, *, sans_fond=False, blocs=False):
     """Lire les seuls accesseurs du relief dans le GLB mappé en lecture seule."""
     magic, version, taille, n, nature = unpack_from("<4sIII4s", glb)
     exiger((magic, version, taille, nature) == (b"glTF", 2, len(glb), b"JSON"), "En-tête GLB")
@@ -55,6 +55,11 @@ def triangles(glb, prefixe, *, sans_fond=False):
                 raise ValueError(f"Indice {j} invalide dans l’accesseur {i}")
             return fmt.unpack_from(glb, base + j * pas)
 
+        if blocs:
+            import numpy as np
+            t = {5121:"u1", 5123:"<u2", 5125:"<u4", 5126:"<f4"}[a["componentType"]]
+            return np.ndarray((a["count"],fmt.size//np.dtype(t).itemsize),dtype=t,
+                              buffer=glb,offset=base,strides=(pas,np.dtype(t).itemsize))
         return lire
 
     racines = doc["scenes"][doc.get("scene", 0)]["nodes"]
@@ -78,6 +83,9 @@ def triangles(glb, prefixe, *, sans_fond=False):
             indice = lecteur(p["indices"], "SCALAR")
             count = doc["accessors"][p["indices"]]["count"]
             exiger(count % 3 == 0, "Triangle incomplet")
+            if blocs:
+                yield pos[indice.reshape(-1,3)].astype("float64")
+                continue
             for j in range(0, count, 3):
                 ids = indice(j)[0], indice(j + 1)[0], indice(j + 2)[0]
                 yield (pos(ids[0]), pos(ids[1]), pos(ids[2])), ids, uv
@@ -87,6 +95,28 @@ class Rive:
     """Un côté d’une ligne X ou Z constante, éventuellement alimenté par plusieurs banques."""
 
     def __init__(self, axe, cote, sens, debut, fin):
+        # Intersection des cordes du joint avec la droite de couture.
+        # Les extrémités usinées se comparent à la précision du GLB.
+        from tranche_002 import CENTRE, JOINT, PAS, COTES
+        from math import cos, sin
+        def sommet(i):
+            return (CENTRE[0]+JOINT*cos(i*PAS),CENTRE[1]+JOINT*sin(i*PAS))
+        coupe=[]
+        k=axe//2
+        a=sommet(COTES-1)
+        for i in range(COTES):
+            b=sommet(i)
+            if min(a[k],b[k])<=cote<max(a[k],b[k]):
+                f=(cote-a[k])/(b[k]-a[k])
+                t=a[1-k]+f*(b[1-k]-a[1-k])
+                simple=Struct("<f")
+                coupe.append(simple.unpack(simple.pack(t))[0])
+            a=b
+        exiger(len(coupe)==2, f"Coupe du disque impossible à {cote}")
+        self.extremites=set(coupe)
+        debut=max(debut,min(coupe))
+        fin=min(fin,max(coupe))
+        exiger(debut<fin,f"Pas de couture dans le disque à {cote}")
         self.axe, self.cote, self.sens = axe, cote, sens
         self.debut, self.fin = debut, fin
         self.nom = f"{'XYZ'[axe]} = {cote} m"
@@ -136,12 +166,14 @@ class Rive:
         )
         # Détecter aussi les trous ne touchant la coupe que par un coin de triangle.
         for t, parts in self.angles.items():
-            precedent = 0 if t == self.debut else -pi / 2
+            # Au contact de la tranche, la dernière arête oblique
+            # change les angles extrêmes, pas la continuité de l'éventail.
+            precedent = min(parts)[0] if t in self.extremites else (0 if t == self.debut else -pi / 2)
             for a, b in sorted(parts):
                 exiger(a == precedent, f"{self.nom} · trou ou recouvrement autour du sommet {t}")
                 precedent = b
             exiger(
-                precedent == (0 if t == self.fin else pi / 2),
+                precedent == (max(parts)[1] if t in self.extremites else (0 if t == self.fin else pi / 2)),
                 f"{self.nom} · éventail incomplet au sommet {t}",
             )
 
@@ -209,7 +241,7 @@ def verifier(dossier, sud=False):
             ("sud","Sud","dunes","Dunes",Z,BAS),
             ("bassin","Bassin","sables","Sables",BAS,4575.),
             ("defile","Defile","talweg","Talweg",4575.,7350.),
-            ("chaussee","Chaussee","talweg","Talweg",7350.,8500.),
+            ("chaussee","Chaussee","talweg","Talweg",7350.,8910.),
         ):
             a,b=(Rive(0,OUEST,sens,debut,fin) for sens in (1,-1))
             relever(dossier/(fichier+".glb"),"Relief_"+objet,a)
@@ -226,31 +258,33 @@ def verifier(dossier, sud=False):
         cuvette, foret = (Rive(2, 4575., sens, OUEST, EST) for sens in (-1, 1))
         relever(dossier / "bassin.glb", "Relief_Bassin", nouvelle, cuvette)
         lisiere, bois = (Rive(2, 7350., sens, OUEST, EST) for sens in (-1, 1))
-        ville, orient = (Rive(0, EST, sens, 7350., 8500.) for sens in (-1, 1))
+        ville, orient = (Rive(0, EST, sens, 7350., 8910.) for sens in (-1, 1))
         lac, rives = (Rive(0, EST, sens, 6800., 7350.) for sens in (-1, 1))
         gorge, brume = (Rive(0, EST, sens, 4575., 6800.) for sens in (-1, 1))
         haute, basse = (Rive(2, 6800., sens, EST, 3850.) for sens in (-1, 1))
         amont, aval = (Rive(2, 6800., sens, 3850., 4650.) for sens in (-1, 1))
-        ile, delta = (Rive(0, 3850., sens, 6800., 7350.) for sens in (-1, 1))
+        ile, delta = (Rive(0, 3850., sens, 6800., 8910.) for sens in (-1, 1))
         relever(dossier / "defile.glb", "Relief_Defile", foret, lisiere, lac, gorge)
         bord_est,dessous=(Rive(2,4575.,sens,EST,4650.) for sens in (-1,1))
         balcon,entree=(Rive(0,4650.,sens,4575.,6800.) for sens in (-1,1))
+        marche,retour=(Rive(0,4650.,sens,6800.,8910.) for sens in (-1,1))
         entre,sortie=(Rive(0,2775.,sens,BAS,4575.) for sens in (-1,1))
         haut,table=(Rive(2,BAS,sens,EST,2775.) for sens in (-1,1))
-        vergers,fermes=(Rive(2,BAS,sens,2775.,5700.) for sens in (-1,1))
+        vergers,fermes=(Rive(2,BAS,sens,2775.,5960.) for sens in (-1,1))
         falun,rouge=(Rive(0,2775.,sens,NORD,BAS) for sens in (-1,1))
         champs,sources=(Rive(0,EST,sens,BAS,4575.) for sens in (-1,1))
-        fond,promontoire=(Rive(2,4575.,sens,4650.,5700.) for sens in (-1,1))
+        fond,promontoire=(Rive(2,4575.,sens,4650.,5960.) for sens in (-1,1))
         relever(dossier / "bassin.glb","Relief_Bassin",champs)
         relever(dossier / "levant.glb","Relief_Levant",haut,falun)
         relever(dossier / "falun.glb","Relief_Rouge",rouge,vergers)
         relever(dossier / "centre.glb","Relief_Centre",table,sources,entre,bord_est)
         relever(dossier / "flanc.glb","Relief_Flanc",fermes,sortie,bord_est,fond)
-        relever(dossier / "flanc.glb","Relief_Saillie",entree,promontoire)
+        relever(dossier / "flanc.glb","Relief_Saillie",entree,promontoire,retour)
         relever(dossier / "brume.glb", "Relief_Brume", brume, haute, amont, dessous, balcon)
         for paire in ((bord_est,dessous),(balcon,entree),(entre,sortie),(haut,table),(vergers,fermes),(falun,rouge),(champs,sources),(fond,promontoire)):
             comparer(*paire)
-        relever(dossier / "brume.glb", "Relief_Delta", aval, delta)
+        relever(dossier / "brume.glb", "Relief_Delta", aval, delta, marche)
+        comparer(marche,retour)
         relever(dossier / "chaussee.glb", "Relief_Chaussee", bois, ville)
         relever(dossier / "chaussee.glb", "Relief_Orient", orient, rives, basse, ile)
         comparer(gorge, brume)
@@ -268,15 +302,68 @@ def verifier(dossier, sud=False):
         comparer(cote, levant)
 
 
+def verifier_disque(dossier):
+    """Relire les faces exportées, y compris les chutes de maille du pourtour."""
+    import numpy as np
+    from math import sin
+    from disque_002 import APOTHEME, CENTRE, COTES, JOINT, PAS
+
+    aire, nombre, bords = 0., 0, {}
+    maximum = 0.
+    for fichier in sorted(dossier.glob("*.glb")):
+        with fichier.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as glb:
+            for t in triangles(glb, "Relief", blocs=True):
+                a, b, c = t[:, 0], t[:, 1], t[:, 2]
+                u, v = b-a, c-a
+                double = u[:, 2]*v[:, 0]-u[:, 0]*v[:, 2]
+                exiger(np.isfinite(t).all() and (double > 0).all(), f"Face nulle ou inversée · {fichier.name}")
+                nombre += len(t)
+                aire += float(double.sum()) * .5
+                dx, dz = t[:,:,0]-CENTRE[0], t[:,:,2]-CENTRE[1]
+                proche = dx*dx + dz*dz >= (APOTHEME-.001)**2
+                if not proche.any():
+                    continue
+                x, z = dx[proche], dz[proche]
+                centre = (np.floor(np.arctan2(z,x)/PAS)+.5)*PAS
+                d = x*np.cos(centre)+z*np.sin(centre)-APOTHEME
+                exiger(d.max()<.0007, f"Terrain au-delà du joint · {fichier.name}")
+                proche[proche] = abs(d)<.0007
+                for i, j in zip(*np.nonzero(proche & np.roll(proche, -1, axis=1))):
+                    p, q = tuple(t[i,j]), tuple(t[i,(j+1)%3])
+                    if (q,p) in bords:
+                        del bords[q,p]
+                    else:
+                        exiger((p,q) not in bords, "Arête dupliquée")
+                        bords[p,q] = True
+            for t in triangles(glb, "Tranche", blocs=True):
+                maximum = max(maximum, float(np.hypot(t[:,:,0]-CENTRE[0],t[:,:,2]-CENTRE[1]).max()))
+    cible = .5*COTES*JOINT**2*sin(PAS)
+    exiger(abs(aire-cible)<1., f"Surface du maillage · {aire} au lieu de {cible}")
+    exiger(JOINT < maximum <= 4960., f"Portée de la tranche · {maximum}")
+    exiger(len(bords)>COTES, "Contour incomplet")
+    suivant = dict(bords.keys())
+    exiger(len(suivant)==len(bords), "Embranchement au bord")
+    debut = q = next(iter(suivant))
+    for _ in range(len(bords)):
+        exiger(q in suivant, "Coupure du pourtour")
+        q = suivant.pop(q)
+    exiger(q==debut, "Boucle ouverte")
+    print(f"Disque · {nombre} faces, {aire:.3f} m², {len(bords)} arêtes en une boucle, rayon extérieur {maximum:.4f} m")
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--racine", type=Path, default=Path(__file__).resolve().parents[2])
     cli.add_argument("--sud", action="store_true", help="Exiger la présence du troisième GLB.")
     cli.add_argument("--temoin", type=Path, help="Dossier témoin des GLB à comparer sur toute la surface.")
+    cli.add_argument("--disque", action="store_true", help="Vérifier la surface et le pourtour du 002 complet.")
     args = cli.parse_args()
     try:
         dossier = args.racine / "jeu/art/urbus"
-        verifier(dossier, args.sud)
+        if args.disque:
+            verifier_disque(dossier)
+        if args.sud or not args.disque:
+            verifier(dossier, args.sud)
         if args.temoin:
             comparer_reliefs(dossier, args.temoin)
     except (ValueError, OSError) as exc:

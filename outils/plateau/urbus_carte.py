@@ -46,8 +46,8 @@ def fond(plan, q=None):
     for cle, valeur in attendu.items():
         if cle not in {"lumieres", "motifs"} and plan.get(cle) != valeur:
             raise ValueError(f"Rebâtir les volumes d’Urbus avant le fond du plan ({cle})")
-    x0, z0 = np.min(CONTOUR, axis=0)
-    x1, z1 = np.max(CONTOUR, axis=0)
+    x0, z0 = np.floor(np.min(CONTOUR, axis=0)).astype(int)
+    x1, z1 = np.ceil(np.max(CONTOUR, axis=0)).astype(int)
     # Une ligne de rappel de chaque côté conserve le gradient central.
     # Les bords externes gardent la différence unilatérale de numpy.gradient.
     terrain = Image.new("RGB", (x1 - x0, z1 - z0))
@@ -290,7 +290,7 @@ def distance_pistes(q):
 def dessiner(jeu, args, q):
     plan = json.loads((jeu / "monde/urbus.json").read_text(encoding="utf-8"))
     image = fond(plan, q)
-    x0,z0 = np.min(CONTOUR,axis=0)
+    x0,z0 = np.floor(np.min(CONTOUR,axis=0)).astype(int)
     for nom,x,z,w,h,g,n,d,s in plan["fonds"]:
         cible = jeu / "art/urbus" / (nom+".png")
         a,b = int(x-x0),int(z-z0)

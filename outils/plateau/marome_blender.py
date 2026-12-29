@@ -420,7 +420,31 @@ def taillis_est(g):
             x,z=local(x,z)
             est = x>=2775 and (z<=4540 or x>=4650)
             bois = (x>=1240 and z<495) or (x>=1164 and 495<=z<1005)
-            if not ((est or bois) and contient(x,z) and taillis(s,x,z)):
+            # Au-delà des semis déjà traités par les villages, les
+            # prairies, la savane, le pont et la cuvette. Les régions
+            # se partagent les mêmes centres de la V1 sans doublon.
+            nord = (z<=-508. and x<1240.) or (z<=-148. and x<=-486.)
+            ouest = (x<=-1840. and z<=4540.) or (x<=-1310. and 955.<=z<=4540.)
+            centre = ((x<=-320. and 2599.<=z<=4540.) or
+                      (959.<=x<1019. and 2599.<=z<=4540.) or
+                      (-320.<x<959. and 4492.<=z<=4540.) or
+                      (80.<=x<1019. and 1005.<=z<1500.))
+            if not ((est or bois or nord or ouest or centre) and contient(x,z) and taillis(s,x,z)):
+                continue
+            if (nord or ouest or centre):
+                if (x< -1790. and ((s*1.467)%1. >.312 or
+                    hypot(x+2340.,z-1140.)<68. or hypot(x+1923.,z-1805.)<34. or
+                    hypot(x+2610.,z-1590.)<44. or hypot(x+2737.,z-2175.)<29.)):
+                    continue
+                if x< -1790. and abs(x+3100.)<133. and abs(z-2790.)<151.:
+                    continue
+                if 638.<x<1108. and -641.<z< -280.:
+                    continue
+                if g.carte.mesure(x,z,g.carte.v)<8.6:
+                    continue
+                y=g.carte.mesure(x,z)
+                if max(abs(g.carte.mesure(x+u,z+v)-y) for u,v in ((-1.6,0),(1.6,0),(0,1.6),(0,-1.6)))<.917:
+                    feuillu(g,x,z,d,s)
                 continue
             if (hypot(x-2699,z-718)<22. or hypot(x-3130,z-808)<17. or
                     hypot(x-3781,z-1625)<12. or hypot(x-3793,z-1638)<14. or

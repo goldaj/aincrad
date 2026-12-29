@@ -1,6 +1,6 @@
 """Le seuil du deuxième plateau et Urbus, édition 002-v1. Hauteurs propres à ce plateau."""
 
-from bisect import bisect_right
+from disque_002 import CONTOUR, contient as contient
 from pathlib import Path
 import csv
 import gzip
@@ -20,126 +20,6 @@ LEVANT = 1220
 PIED = 2675
 GORGE = 4575
 LIMITE_BOIS = 7350
-CONTOUR = [
-    [-244, -463],
-    [1094, -463],
-    [1094,-80],
-    [2760,-80],
-    [2760,500],
-    [3640,500],
-    [3640,1030],
-    [4160,1030],
-    [4160,1500],
-    [4600,1500],
-    [4600,1920],
-    [4920,1920],
-    [4920,2390],
-    [5350,2390],
-    [5350,2830],
-    [5680,2830],
-    [5680,4330],
-    [5450,4330],
-    [5450,4550],
-    [5040,4550],
-    [5040,5070],
-    [4670,5070],
-    [4670,5220],
-    [4400, 5220],
-    [4400, 5380],
-    [4280, 5380],
-    [4280, 5500],
-    [4210, 5500],
-    [4210, 5880],
-    [4140, 5880],
-    [4140, 6035],
-    [4035, 6035],
-    [4035, 6200],
-    [3980, 6200],
-    [3980, 6680],
-    [3900, 6680],
-    [3900, 7000],
-    [3760, 7000],
-    [3760, 7290],
-    [3530, 7290],
-    [3530, 7400],
-    [3340, 7400],
-    [3340, 7480],
-    [2990, 7480],
-    [2990, 7520],
-    [2890, 7520],
-    [2890, 7610],
-    [2760, 7610],
-    [2760, 7720],
-    [2680, 7720],
-    [2680, 7968],
-    [2510, 7968],
-    [2510, 8410],
-    [2105, 8410],
-    [2105, 8210],
-    [1680, 8210],
-    [1680, 8050],
-    [1470, 8050],
-    [1470, 8015],
-    [1015, 8015],
-    [1015, 7740],
-    [914, 7740],
-    [914, 7605],
-    [700, 7605],
-    [700, 7530],
-    [394, 7530],
-    [394, 7330],
-    [148, 7330],
-    [148, 6880],
-    [-204,6880],
-    [-204,8490],
-    [-925,8490],
-    [-925,8270],
-    [-1330,8270],
-    [-1330,7970],
-    [-1780,7970],
-    [-1780,7750],
-    [-2110,7750],
-    [-2110,7430],
-    [-2660,7430],
-    [-2660,7018],
-    [-2735,7018],
-    [-2735,6870],
-    [-2960,6870],
-    [-2960,6580],
-    [-3140,6580],
-    [-3140,6180],
-    [-3410,6180],
-    [-3410,5750],
-    [-3580,5750],
-    [-3580,5490],
-    [-3690,5490],
-    [-3690,5410],
-    [-3738,5410],
-    [-3738,5260],
-    [-3650,5260],
-    [-3650,2980],
-    [-3440,2980],
-    [-3440,2440],
-    [-3120,2440],
-    [-3120,1820],
-    [-2890,1820],
-    [-2890,1300],
-    [-2610,1300],
-    [-2610,950],
-    [-2310,950],
-    [-2310,730],
-    [-2000,730],
-    [-2000,493],
-    [-1477, 493],
-    [-1477, 303],
-    [-1285, 303],
-    [-1285, 166],
-    [-1090, 166],
-    [-1090, 69],
-    [-834, 69],
-    [-834, -85],
-    [-244, -85],
-]
 # Mètres sur la V1. Garder derrière les limites quelques échantillons de sol
 # pour que la piste ne s'interrompe pas sous les yeux du promeneur.
 PORTEES = {
@@ -180,33 +60,10 @@ PORTEES = {
 }
 
 
-def bandes(contour):
-    # Le bord est orthogonal. Pour une cote z donnée, compter les
-    # verticales strictement à droite en conservant la convention [bas, haut[.
-    niveaux = sorted({z for _, z in contour})
-    tranches = [()]
-    for z in niveaux:
-        tranches.append(tuple(sorted(
-            x for (x, a), (_, b) in zip(contour, contour[1:] + contour[:1])
-            if min(a, b) <= z < max(a, b)
-        )))
-        if len(tranches[-1]) % 2:
-            raise ValueError(f"Contour ouvert en Z = {z}")
-    return niveaux, tranches
-
-
-NIVEAUX, TRANCHES = bandes(CONTOUR)
-
-
-def contient(x, z):
-    bords = TRANCHES[bisect_right(NIVEAUX, z)]
-    return bool(bisect_right(bords, x) % 2)
-
-
 EST = np.array(
     sorted(
         set(range(-2350, 2776, 25))
-        | set(range(-3960, 5701, 5))
+        | set(range(-3960, 5961, 5))
         | set(range(3475,3506,1)) | set(range(3554,3581,1))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
@@ -221,7 +78,7 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 8501, 25))
+        set(range(-1010, 8911, 5))
         | set(range(-470, 2631, 5))
         | set(range(2635, 8501, 5))
         | set(range(1085, 1176))
@@ -234,8 +91,8 @@ SUD = np.array(
 
 def fonds():
     """Découper le fond à 1 m par pixel, avec un pixel de rappel pour le filtrage."""
-    x0,z0 = np.min(CONTOUR,axis=0).tolist()
-    x1,z1 = np.max(CONTOUR,axis=0).tolist()
+    x0,z0 = np.floor(np.min(CONTOUR,axis=0)).astype(int).tolist()
+    x1,z1 = np.ceil(np.max(CONTOUR,axis=0)).astype(int).tolist()
     pas = 4094
     tuiles = []
     for j,z in enumerate(range(z0,z1,pas)):
@@ -261,11 +118,6 @@ def rampe(v):
 
 class Quartier:
     def __init__(self):
-        # Le découpage par intervalles et les murs d’appui partagent
-        # les mêmes segments horizontaux et verticaux non dégénérés.
-        for a,b in zip(CONTOUR[-1:]+CONTOUR,CONTOUR):
-            if (a[0]==b[0]) == (a[1]==b[1]):
-                raise ValueError(f"Vérifier le décrochement du bord du 002 entre {a} et {b}")
         troncons = lire("itineraires.json")["troncons"]
         self.routes = {k: [[*local(x, z), h] for _, x, z, h in v["points"]] for k, v in troncons.items()}
         self.pistes = {}
@@ -334,7 +186,7 @@ class Quartier:
         # Interpolation bilinéaire de la grille, jamais de hauteur du 001.
         a = (x + CENTRE[0] + 4960.0) * 0.1
         b = (z + CENTRE[2] + 4960.0) * 0.1
-        i, j = np.floor(a).astype(int), np.floor(b).astype(int)
+        i, j = np.clip(np.floor(a).astype(int),0,991), np.clip(np.floor(b).astype(int),0,991)
         h = sum(
             np.maximum(-3.0, (relief[j + v, i + u] - 6400.0) * 0.01)
             * (1 - abs(a - i - u))
@@ -512,6 +364,8 @@ class Quartier:
         col_002.relief(EST, SUD, h, d)
         import karst_002
         karst_002.relief(EST, SUD, h, d)
+        import belvedere_002
+        belvedere_002.relief(EST,SUD,h,d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -843,6 +697,14 @@ class Quartier:
             ["L’arbre et la source",-404,8348,"À gauche du sentier, l’eau claire longe l’arbre isolé. Plus loin, la porte de la cabane s’ouvre vers l’ouest."],
             ["L’abri de la mesa",-373,8364,"Passer devant le potager ou entrer dans la cabane. Le rocher est à l’extérieur du côté sud."],
         ])
+        import belvedere_002
+        balcon = belvedere_002.profil(self.mesure)
+        self.verifier_approches({"belvedere":balcon})
+        stations.extend([
+            ["Sous le balcon",770.39,-180.179,"Depuis le pied des lacets, longer la route de la prairie. La trouée à droite permet de remonter vers le nord."],
+            ["Les lacets de profil",735,-385,"À mi-pente, regarder vers l’est. La volée supérieure se détache sous la tête de taureau."],
+            ["Balcon des tables",705,-550,"Le passage entre les bancs de grès cadre la prairie et la route qui rejoint Urbus. Les marches restent sous la corniche."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
@@ -908,6 +770,7 @@ class Quartier:
             oued=oued,
             confins=confins,
             jardin=sentes_jardin,
+            belvedere=balcon,
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
             sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),

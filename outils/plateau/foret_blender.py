@@ -45,7 +45,7 @@ def _couvert(g, brume=False):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 8410.0 and -3750.0 < x < 4650.0):
+            if not (4540.0 < z and x < 4650.0):
                 continue
             if (x >= 3280. and (z < 6870. or x >= 3760.)) != brume:
                 continue
@@ -53,10 +53,10 @@ def _couvert(g, brume=False):
                 continue
             # Un seul arbre dans la clairière. Écarter aussi les arbres des
             # volumes visitables sous la table et de leurs deux bouches.
-            if -843.<x< -262. and z>8004.:
+            if -843.<x< -262. and 8004.<z<8454.:
                 continue
             if x <= -204.:
-                if x < -3700. or (abs(x+3382.)<41. and abs(z-4798.)<77.):
+                if (x< -3630. and abs(z-5395.)<65.) or (abs(x+3382.)<41. and abs(z-4798.)<77.):
                     continue
                 if hypot(x+2136.,z-6949.)<23. or hypot(x+1375.,z-5474.)<26.:
                     continue

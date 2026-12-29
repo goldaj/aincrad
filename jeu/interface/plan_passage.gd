@@ -386,6 +386,9 @@ func _draw() -> void:
 			var q:Vector2=localiser(p+u*a[4]*(j/7.-.5))
 			draw_line(q-v,q+v,ENCRE,1.,true)
 	if trace and not (en_haut and pas<1.6):
+		if plan.has("belvedere"):
+			_ligne(plan.belvedere,3.4,ENCRE)
+			_ligne(plan.belvedere,1.56,MENTHE)
 		_ligne(plan.axe,3.8,Color("524729"))
 		_ligne(plan.axe,2.,OR)
 		for cle:String in pistes:

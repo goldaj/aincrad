@@ -516,7 +516,12 @@ func direction(id:int) -> float:
 
 func au_bord(q:Vector3) -> bool:
 	var point:=Vector2(q.x,q.z)
-	for i in contour.size():
-		var pied:=Geometry2D.get_closest_point_to_segment(point,contour[i-1],contour[i])
+	# Disque régulier. L'angle désigne directement la corde voisine.
+	var rayon:=point-Vector2(1000.,3950.)
+	var r2:=rayon.length_squared()
+	if r2<4929.*4929. or r2>4950.*4950.: return false
+	var i:=floori(fposmod(rayon.angle(),TAU)*contour.size()/TAU)%contour.size()
+	for k in range(i-1,i+2):
+		var pied:=Geometry2D.get_closest_point_to_segment(point,contour[k%contour.size()],contour[(k+1)%contour.size()])
 		if point.distance_squared_to(pied)<100.: return true
 	return false

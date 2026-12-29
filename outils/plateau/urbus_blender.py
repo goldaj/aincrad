@@ -142,63 +142,67 @@ class Urbus:
         self._limites()
 
     def _nappe(self, nom, colonnes, nord, sud):
-        # Conserver tous les triangles de la vue. Seul le contact dans
-        # l'enceinte et dans une bande d'appui hors des murs est utile.
+        from disque_002 import cellules, decouper
+
         q = self.carte
         debut = int(EST.searchsorted(colonnes[0]))
-        bord = self.plan["contour"]
         visites = {}
         for j in range(nord, sud):
             z, fin = float(SUD[j]), float(SUD[j + 1])
-            intervalles = sorted(
-                a
-                for (a, b), (_, d) in zip(bord, bord[1:] + bord[:1])
-                if min(b, d) <= (z + fin) * 0.5 < max(b, d)
-            )
-            assert len(intervalles) % 2 == 0
-            plages = list(zip(intervalles[::2], intervalles[1::2]))
-            # Les faces touchant la bordure ou les angles rentrants sont
-            # aussi portantes, même si leur milieu est hors du contour.
-            for (a, b), (c, d) in zip(bord, bord[1:] + bord[:1]):
-                if min(b, d) - 16 <= fin and max(b, d) + 16 >= z:
-                    plages.append((min(a, c) - 16, max(a, c) + 16))
-            for i in range(len(colonnes) - 1):
-                x, bout = float(colonnes[i]), float(colonnes[i + 1])
-                appui = any(a <= bout and b >= x for a, b in plages)
-                cle = f"{nom}_{i // 96}_{j // 88}" if appui else nom + "_Fond"
+            selection, bord = cellules(colonnes, z, fin)
+            for i in selection.tolist():
+                cle = f"{nom}_{i // 96}_{j // 88}"
                 if cle not in visites:
                     visites[cle] = (self.lot("Relief_" + cle, "Prairie"), {}, [])
                 o, indices, uv = visites[cle]
+                coins = ((j, i), (j + 1, i), (j, i + 1), (j + 1, i + 1))
+                if bord[i]:
+                    # Le plan du triangle régulier détermine aussi le bord.
+                    # Interpoler les UV avec les mêmes poids que le relief.
+                    a, b, c, d = [
+                        (float(colonnes[u]), float(SUD[v]), float(q.h[v, debut+u]),
+                         float(q.u[v, debut+u]), 1.0-float(q.v[v, debut+u]))
+                        for v, u in coins
+                    ]
+                    for tri in ((a,b,c),(d,c,b)):
+                        for morceau in decouper(tri):
+                            face=[]
+                            for x, t, y, s, r in morceau:
+                                if (x,t,y) not in indices:
+                                    indices[x,t,y]=len(o.sommets)
+                                    o.sommets.append((x,-t,y))
+                                    uv.append((s,r))
+                                face.append(indices[x,t,y])
+                            o.faces.append(tuple(face))
+                            o.uv.extend(uv[k] for k in face)
+                    continue
                 sommets = []
-                for v, u in ((j, i), (j + 1, i), (j, i + 1), (j + 1, i + 1)):
+                for v, u in coins:
                     if (v, u) not in indices:
                         k = debut + u
                         indices[v, u] = len(o.sommets)
-                        o.sommets.append(
-                            (float(colonnes[u]), -float(SUD[v]), float(q.h[v, k]))
-                        )
+                        o.sommets.append((float(colonnes[u]), -float(SUD[v]), float(q.h[v, k])))
                         uv.append((float(q.u[v, k]), 1.0 - float(q.v[v, k])))
                     sommets.append(indices[v, u])
                 a, b, c, d = sommets
                 for face in [(a, b, c), (d, c, b)]:
                     o.faces.append(face)
                     o.uv.extend(uv[k] for k in face)
-        assert sum(len(o.faces) for o, _, _ in visites.values()) == 2 * (
-            len(colonnes) - 1
-        ) * (sud - nord)
         for o, _, _ in visites.values():
             o.types = [PLEIN] * len(o.faces)
             o.col = [(1.0, 1.0, 1.0, 1.0)] * len(o.uv)
             o.uv2 = [(0.0, 1.0)] * len(o.uv)
 
     def _limites(self):
-        # Toujours hors du contour jouable, y compris dans les angles rentrants.
+        # Une bande tangente par corde. Le léger recouvrement porte sur
+        # la longueur seule. Les angles n'empiètent pas sur la promenade.
+        from math import atan2
         contour = self.plan["contour"]
         for (x, z), (a, b) in zip(contour, contour[1:] + contour[:1]):
             u, w = a - x, b - z
             longueur = hypot(u, w)
-            p = v((x + a) / 2 + w / longueur, 38, (z + b) / 2 - u / longueur)
-            self.corps(p, (abs(u) + 2, 156, abs(w) + 2))
+            p = v((x + a) / 2 + w / longueur, 58., (z + b) / 2 - u / longueur)
+            self.corps(p, (longueur+.24, 196., 2.), atan2(w,u))
 
     def paroi(self):
         paroi.sculpter(self, self.lot("Roches", "Falaise"))
@@ -1117,6 +1121,7 @@ class Urbus:
         self._terrasses()
         self._oued()
         self._jardin()
+        self._bord()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         self._registre(sortie)
 
@@ -1144,7 +1149,7 @@ class Urbus:
         finir = self._finition(mat)
         self._nappe("Centre", EST[(EST >= LEVANT) & (EST <= 2775)], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
         self._nappe("Flanc", EST[EST >= 2775], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
-        self._nappe("Saillie", EST[EST >= 4650], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
+        self._nappe("Saillie", EST[EST >= 4650], int(SUD.searchsorted(GORGE)), len(SUD)-1)
         self.appuis = self.lot("AppuisTerrasses","Contacts")
         verger_002.installer(self)
         travertin_002.installer(self)
@@ -1192,6 +1197,18 @@ class Urbus:
         lots["oued"]=[finir(o) for nom,o in self.lots.items() if o.faces and not nom.startswith("Relief_")]
         livrer("Oued","urbus",lots,(-3770,-840,10),158.,("Contacts",))
 
+    def _bord(self):
+        import tranche_002
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        tranche_002.installer(self)
+        self.appuis=self.lot("AppuisTranche","Contacts")
+        import belvedere_002
+        belvedere_002.installer(self)
+        lots = {"tranche":[finir(o) for o in self.lots.values() if o.faces]}
+        livrer("Tranche","urbus",lots,(0.,0.,48.),5075.,("Contacts",))
+
     def _jardin(self):
         import voute_002
         import jardin_002
@@ -1211,7 +1228,7 @@ class Urbus:
         mat = preparer()
         finir = self._finition(mat)
         self._nappe("Brume", EST[(EST >= LEVANT) & (EST <= 4650)], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(6800)))
-        self._nappe("Delta", EST[(EST >= 3850) & (EST <= 4650)], int(SUD.searchsorted(6800)), int(SUD.searchsorted(LIMITE_BOIS)))
+        self._nappe("Delta", EST[(EST >= 3850) & (EST <= 4650)], int(SUD.searchsorted(6800)), len(SUD)-1)
         foret_blender.brume(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
@@ -1282,7 +1299,7 @@ if __name__ == "__main__":
         else:
             avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
             formes = list(avant["motifs"])
-        for k in ("contour","pistes","fonds","verger","sources","falun","oued","confins","jardin","craie","plans_urbus"):
+        for k in ("contour","pistes","fonds","verger","sources","falun","oued","confins","jardin","belvedere","craie","plans_urbus"):
             if avant[k] != atelier.plan[k]:
                 raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
         atelier.modeles = {k:None for k in formes}
@@ -1291,6 +1308,7 @@ if __name__ == "__main__":
         atelier._terrasses()
         atelier._oued()
         atelier._jardin()
+        atelier._bord()
         atelier._registre(racine)
     elif "--craie-seule" in sys.argv:
         racine = Path(sys.argv[sys.argv.index("--") + 1])

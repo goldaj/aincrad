@@ -21,7 +21,7 @@ RELIEFS = ("vallee", "ouest", "sud", "levant", "bassin", "defile", "chaussee", "
 APPUIS = {
     "vallee": ("Appuis", "AppuisNef"),
     **{nom: ("Appuis" + nom.capitalize(),) for nom in
-       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "craie", "terrasses", "oued", "jardin")},
+       ("ouest", "sud", "marome", "cuvette", "foret", "taran", "mare", "craie", "terrasses", "oued", "jardin", "tranche")},
 }
 # Coordonnée réservée hors du disque. Les rares grandes parois et le
 # périmètre restent actifs sans imposer leur largeur à tous les secteurs.

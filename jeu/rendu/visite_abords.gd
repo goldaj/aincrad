@@ -2,6 +2,21 @@ extends "res://rendu/visite_ascension.gd"
 ## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
 ## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
 
+const VUES_BALCON=[
+	["sous_balcon",770.39,-180.179,740.,-298.,.067,4.23],
+	["combe_basse",760.,-301.,925.,-386.,.067,3.8,2.235],
+	["ravine_fleurie",749.,-332.,925.,-386.,.071,9.,7.898],
+	["entre_bancs",734.,-355.,925.,-386.,-.033,20.,18.84],
+	["profil_lacets",735.,-385.,925.,-393.,-.046,30.23],
+	["rebord_prairie",705.,-550.,653.553,-157.304,-.119,49.94],
+	["parvis_prairie",705.,-550.,698.,-530.,-.217,49.94],
+	["frise_ouest",-3717.50,5395.53,-3732.80,5400.22,-.057,2.1],
+	["basalte",915.31,-403.,915.31,-368.,-.17,33.31,32.],
+	["lueur_basse",917.,-368.,0.,0.,-.015],
+	["lacets_midi",935.,-398.,908.,-365.,-.32,25.,24.],
+	["haute_porte",913.45,-401.73,915.07,-405.39,.297,33.,32.],
+	["taureau_metal",915.12,-403.54,915.07,-405.39,.344,33.4,32.],
+]
 const VUES_JARDIN=[
 	["rampe",-937.449,7702.894,-899.,7750.,.11,22.64],
 	["devant_grotte",-740.,8055.,-740.,8070.,.057,58.63],
@@ -505,6 +520,7 @@ func _album_urbus() -> void:
 	if "--oued" in controle.args: vues=VUES_OUED
 	if "--confins" in controle.args: vues=VUES_CONFINS
 	if "--jardin" in controle.args: vues=VUES_JARDIN
+	if "--balcon" in controle.args: vues=VUES_BALCON
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -517,15 +533,15 @@ func _album_urbus() -> void:
 		joueur.placer(pose,atan2(v[1]-v[3],v[2]-v[4]),v[5],true)
 		await _attendre(11)
 		await controle._photo("abords_"+v[0])
-		if v[0]=="cornes":
+		if v[0] in ["cornes","lueur_basse","lacets_midi","profil_lacets","rebord_prairie","basalte"]:
 			var ancienne:int=jeu.profil.donnees.horizon
 			jeu._modifier("horizon",4200)
 			await _attendre(17)
-			_ok(passages.vallee.portee==4200 and joueur.camera.far>2400.,"portee_cornes")
-			await controle._photo("abords_cornes_4200")
+			_ok(passages.vallee.portee==4200 and joueur.camera.far>2400.,"portee_"+v[0])
+			await controle._photo("abords_"+v[0]+"_4200")
 			jeu._modifier("horizon",ancienne)
 			await _attendre(9)
-		if v[0] in ["devant_grotte","erosion","jour_grotte","issue","solitaire","table_abri","vers_abri","col","ocres","arche","chutes","tranche","pied_gres","puits","ruines_oued","citerne","terrasses_seches","spirale","refuge","reserve_refuge","pierre_brute","bourdon","pigeonnier","carriere","travertin","arbres_jaunes","levre","entree_balcon","parvis_pressoir","presse","sechoir_est","fruitiers_est","filets","ecume","gours","arche_brume","pitons","trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["ravine_fleurie","entre_bancs","lueur_basse","lacets_midi","haute_porte","frise_ouest","profil_lacets","rebord_prairie","devant_grotte","erosion","jour_grotte","issue","solitaire","table_abri","vers_abri","col","ocres","arche","chutes","tranche","pied_gres","puits","ruines_oued","citerne","terrasses_seches","spirale","refuge","reserve_refuge","pierre_brute","bourdon","pigeonnier","carriere","travertin","arbres_jaunes","levre","entree_balcon","parvis_pressoir","presse","sechoir_est","fruitiers_est","filets","ecume","gours","arche_brume","pitons","trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
@@ -611,6 +627,9 @@ func _album_urbus() -> void:
 	if "--jardin" in controle.args:
 		vols=[["enclos",-348.,124.,8444.,-403.,8357.,-.621],["mesa_jardin",-394.,181.,8358.,-409.,8351.,-1.42],["haut_courant",-706.,106.,8010.,-740.,8070.,-.536]]
 		await _plan_jardin(true)
+	if "--balcon" in controle.args:
+		vols=[["console",-3802.73,22.,5080.53,-3818.31,5084.20,-.92],["frise",-3708.,38.,5396.,-3735.,5401.,-.875],["nord",1000.,139.,-875.,1000.,-998.,-.549],["levres",5870.,91.,3860.,5942.,3950.,-.48],["sud",951.,92.,8850.,1000.,8893.,-.671],["tables",695.,84.,-478.,790.,-386.,-.412]]
+		await _plan_balcon(true)
 	if "--marome" in controle.args:
 		vols=[["marome",2018.,88.,2171.,2121.,2121.,-.58],["hameau",2098.,39.,2135.,2147.,2111.,-.481],["vallon_minier",2489.,53.,2478.,2534.,2415.,-.47]]
 		await _plan_marome(true)
@@ -661,6 +680,7 @@ func _essai_secteurs() -> void:
 	var lointains:=0
 	var retour:=0
 	var parcours:Dictionary=passages.plan.pistes.duplicate()
+	parcours["belvedere"]=passages.plan.belvedere
 	parcours["lit"]=passages.plan.faille.lit
 	parcours["mesa"]=passages.plan.montee
 	parcours["sources"]=passages.plan.sources.voie
@@ -737,7 +757,47 @@ func _essai_secteurs() -> void:
 	_ok(pics<s.nombre*.5 and s.triangles<s.nombre*.1,"liberation")
 	await _attendre(4)
 
+func _essai_transferts() -> void:
+	# La touche M passe par la même interface que pendant la promenade.
+	# Chronométrer à part l'activation du repère et les images qui suivent.
+	var temps:=PackedInt64Array()
+	var attente:=PackedInt64Array()
+	var ui:Control=jeu.interface
+	var meme:=0
+	var liste:=[202,221,238,248,203,201]
+	var cle:int=passages.salle.get_instance_id()
+	var cumul:=0
+	for id:int in liste:
+		ident="voyage_%d"%id
+		controle._touche(KEY_M)
+		_ok(ui.reperes.has(id),"bouton")
+		if not ui.reperes.has(id): return
+		var debut:=Time.get_ticks_usec()
+		ui.reperes[id].pressed.emit()
+		temps.append(Time.get_ticks_usec()-debut)
+		Engine.max_fps=0
+		await _attendre(14)
+		attente.append(Time.get_ticks_usec()-debut)
+		var pointe:Vector3=passages.salle.position+passages.vallee.position(id)
+		var q:Vector3=joueur.position
+		_ok(joueur.is_on_floor() and q.distance_to(pointe)<.09 and absf(angle_difference(joueur.cap,passages.vallee.direction(id)))<.003,"position")
+		_ok(passages.entree==id and not passages.galerie.active() and not passages.lanterne.visible and _memoire_001(),"etat")
+		var s=passages.sol_urbus
+		_ok(s!=null and s.actifs.size()<180,"appuis")
+		if s: cumul=maxi(cumul,s.actifs.size())
+		if passages.salle.get_instance_id()==cle: meme+=1
+		print("Voyage 002 ",id," ",temps[-1]," + ",attente[-1]-temps[-1]," us")
+	temps.sort()
+	attente.sort()
+	var bilan:={"n":liste.size(),"identiques":meme,"actifs":cumul,"mediane_ms":(temps[2]+temps[3])*.0005,
+		"attente_mediane_ms":(attente[2]+attente[3])*.0005,"max_ms":temps[-1]*.001}
+	print("Transferts 002 ",bilan)
+	controle.mesures["transferts"]=bilan
+
 func _route() -> void:
+	if "--transferts" in controle.args:
+		await _essai_transferts()
+		return
 	if "--secteurs" in controle.args:
 		await _essai_secteurs()
 		return
@@ -759,9 +819,12 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==129 and d.pistes.size()==34 and d.contour.size()==118,"reperes")
+	_ok(d.stations.size()==132 and d.pistes.size()==34 and d.contour.size()==1520,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if "--balcon" in controle.args:
+		await _essai_balcon()
+		return
 	if "--mare" in controle.args:
 		_sols()
 		if "--profils" in controle.args: return
@@ -927,6 +990,73 @@ func _plan_levant(vues:bool) -> void:
 		await controle._photo("abords_mini_levant")
 		controle._touche(KEY_TAB)
 		ui.hide()
+
+func _plan_balcon(vues:bool) -> void:
+	var ui:Control=jeu.interface
+	ui.show()
+	controle._touche(KEY_M)
+	for i in range(129,132):
+		ui.lieux_002[i].pressed.emit()
+		await _attendre(4)
+		_ok(ui.carte.pas<1.2 and ui.carte.accent==i and ui.lieux_002[i].visible,"balcon_%d"%i)
+		if vues and i==131: await controle._photo("abords_plan_balcon")
+	controle._touche(KEY_M)
+	Engine.max_fps=0
+	if vues: ui.hide()
+	await _attendre(5)
+
+func _essai_balcon() -> void:
+	var d:Dictionary=passages.plan
+	var b:Array=d.belvedere
+	ident="balcon"
+	await _plan_balcon(false)
+	var aller:Array=[]
+	for i in d.axe.size():
+		var a:Array=d.axe[i]
+		aller.append([a[0],a[1],d.cotes[i]])
+		if aller[-1]==b[0]: break
+	var epaule:=b.find([735.,-385.,28.912])
+	_ok(aller[-1]==b[0] and epaule>0 and b.size()>400,"embranchement")
+	if aller[-1]!=b[0] or epaule<1: return
+	if not await _chemin("lacets_balcon",aller): return
+	if not await _chemin("epaule_balcon",b.slice(0,epaule+1)): return
+	await _verifier_halte()
+	if not await _chemin("belvedere",b.slice(epaule)): return
+	await _verifier_halte()
+	if not await _chemin("belvedere_retour",b): return
+	if not await _chemin("lacets_balcon_retour",aller): return
+	var sol:=0
+	var vide:=0
+	var base:Vector3=passages.salle.position
+	var v=passages.vallee
+	for i in v.contour.size():
+		var a:Vector2=v.contour[i]
+		var b1:Vector2=v.contour[i-1]
+		var p:=a.lerp(b1,.5)
+		var u:=Vector3(a.y-b1.y,0.,b1.x-a.x).normalized()
+		var haut:=base+Vector3(p.x,95.,p.y)
+		for k in [-7.,-1.,5.]:
+			var q:Vector3=haut+u*k
+			var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*115.,passages.COUCHE)
+			var rencontre:Dictionary=passages.sonder(rayon)
+			if k<0. and not rencontre.is_empty(): sol+=1
+			if k>0. and rencontre.is_empty(): vide+=1
+	_ok(sol==2*v.contour.size() and vide==v.contour.size(),"tranche")
+	print("Tranche du disque ",sol," appuis et ",vide," vides")
+	# Vol puis G depuis des points distants. La première visée restitue
+	# le sol sous les pieds, y compris au-delà des secteurs déjà chargés.
+	for point:Vector3 in [Vector3(-3717.50,1.23,5395.53),Vector3(5810.,1.72,4575.),Vector3(4650.,5.41,7220.),Vector3(735.,28.93,-385.),Vector3(705.,48.61,-550.)]:
+		var attendu:Vector3=passages.appui(base+point+Vector3.UP*2.)
+		if not attendu.is_finite():
+			_ok(false,"pose_"+str(point.x))
+			continue
+		controle._touche(KEY_F)
+		await _attendre(5)
+		joueur.mobile.global_position=attendu+Vector3.UP*9.
+		await _attendre(7)
+		controle._touche(KEY_G)
+		await _attendre(19)
+		_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.11,"survol_"+str(point.x))
 
 func _plan_jardin(vues:bool) -> void:
 	var ui:Control=jeu.interface
@@ -2111,7 +2241,7 @@ func _bords() -> void:
 		var b:Vector2=v.contour[i]
 		var m:=a.lerp(b,.5)
 		var u:=Vector3(b.y-a.y,0.,a.x-b.x).normalized()
-		var p:=Vector3(m.x,64.,m.y)
+		var p:=Vector3(m.x,93.,m.y)
 		var choc:Vector3=passages.deplacement(centre+p-u*18.,u*24.)
 		if not (v.au_bord(p-u*7.) and not v.au_bord(p-u*13.) and choc.distance_to(centre+p-u*.24)<.022):
 			print("Contour ",i," à ",p," attendu ",p-u*.24," contact ",choc-centre," marge ",v.au_bord(p-u*7.)," / ",v.au_bord(p-u*13.))

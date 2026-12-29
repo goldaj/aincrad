@@ -367,85 +367,6 @@ def _roches(g, o, nom, voie):
         _pierre(o, g.appuis, base, sommet, lits, palette[-1])
 
 
-def _tranche(g):
-    """Tronçon visible de la double rive, depuis le repère à 26,8 m du vide."""
-    from maillage import FER, LAITON, V, Y, rotation, melange
-
-    o = g.lot("NervuresDuCouchant", "Confins")
-    centre = V((1000.0, 0.0, 3950.0))
-    # Les six traits de largeur 20, 17, 13, 8, 5 et 3 sont centrés à R−9.
-    # Arrêter le rebord extérieur avant R. Aucun palier au-delà du disque.
-    profil = (
-        (4941.0, -8.0, "344654"),
-        (4959.88, -8.0, "243746"),
-        (4959.88, -0.16, "344654"),
-        (4959.5, 0.13, "45637a"),
-        (4957.5, 0.17, "a1a99e"),
-        (4955.0, 0.21, "426176"),
-        (4953.5, 0.23, "9f9784"),
-        (4952.5, 0.34, "ffdea4"),
-        (4951.95, 0.29, "4f5b62"),
-        (4950.05, 0.29, "394857"),
-        (4949.5, 0.34, "4f5b62"),
-        (4948.5, 0.23, "ffdea4"),
-        (4947.0, 0.21, "9f9784"),
-        (4944.5, 0.17, "426176"),
-        (4942.5, 0.13, "a1a99e"),
-        (4941.32, 0.42, "344654"),
-        (4941.0, 0.38, "a0b3b0"),
-    )
-
-    def face(a, b, c, ton):
-        o.face([a, b, c], ton, LAITON if ton == "ffdea4" else FER)
-        g.appuis.face([a, b, c])
-
-    precedent = None
-    for j in range(73):
-        a = (170.5 + j / 18.0) * tau / 380.0
-        u, _, _ = rotation(a)
-        ligne = [centre + u * r + Y * h for r, h, _ in profil]
-        p = centre + u * 4951.0 - Y * 6.0
-        for i, (_, _, ton) in enumerate(profil):
-            if j:
-                teinte = melange(ton, 0.91) if j % 3 == 2 and ton != "ffdea4" else ton
-                face(precedent[i - 1], precedent[i], ligne[i], teinte)
-                face(precedent[i - 1], ligne[i], ligne[i - 1], teinte)
-            if j == 0:
-                face(p, ligne[i], ligne[i - 1], "344654")
-            if j == 72:
-                face(p, ligne[i - 1], ligne[i], "344654")
-        precedent = ligne
-        if j % 3 == 1:
-            # Têtes des rivets, à cheval sur le listel tourné vers la terre.
-            for sens in (-1.0, 1.0):
-                q = centre + u * 4941.045 + rotation(a)[2] * (sens * 0.58) + Y * 0.155
-                o.fut(q, q - u * 0.097, 0.112, 0.095, "b1864b", LAITON, 8)
-                o.fut(q - u * 0.097, q - u * 0.12, 0.057, 0.045, "344654", FER, 6)
-
-    # Les consoles fortes, espacées de onze secteurs, sont hors de ce champ.
-    for j in range(171, 175):
-        a = j * tau / 380.0 + sin(j * 0.37) * 0.0004
-        u, _, w = axes = rotation(a)
-        for i in (-1, 0, 1):
-            p = centre + u * 4951.0 + w * (27.0 * i + 0.7)
-            o.taille_douce(
-                p + Y * 0.274, (14.0, 0.39, 1.4), "253d4d", FER, axes, 0, 0.068
-            )
-            o.taille_douce(
-                p + u * 2.5 + Y * 0.49,
-                (7.0, 0.074, 0.5),
-                "e1c383",
-                LAITON,
-                axes,
-                0,
-                0.028,
-            )
-            for x in (-6.25, -5.15, -3.76, 6.38):
-                q = p + u * x + Y * 0.455
-                o.fut(q, q + Y * 0.092, 0.136, 0.112, "c59755", LAITON, 8)
-                o.fut(q + Y * 0.092, q + Y * 0.118, 0.068, 0.064, "5b6365", FER, 6)
-
-
 def installer(g):
     from gres_ouest import _depot, _lame, _touffe
 
@@ -518,4 +439,3 @@ def installer(g):
             _depot(g, o, voie, p, r)
             _touffe(o, g.sol(p[0] + 0.6, p[1] + 1.6), r)
     _arche(g)
-    _tranche(g)

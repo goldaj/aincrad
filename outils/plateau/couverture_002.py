@@ -10,7 +10,7 @@ import argparse
 import csv
 from itertools import pairwise
 import json
-from math import atan2, dist, fsum, isfinite, pi, sqrt
+from math import atan2, dist, fsum, hypot, isfinite, pi, sqrt
 from pathlib import Path
 import sys
 
@@ -50,6 +50,12 @@ def coupes(a, b, c, d):
     return []
 
 
+class Enveloppe(list):
+    """Le disque centré en zéro et inscrit dans une zone validée est convexe."""
+
+    rayon_sur=0.
+
+
 def contour(scene):
     x, _, z = scene["centre"]
     points = [(x + a, z + b) for a, b in scene["contour"]]
@@ -64,7 +70,13 @@ def contour(scene):
             verifier(
                 not t or (voisin and max(t) - min(t) < EPS), f"Contour croisé aux côtés {i + 1}, {j + 1}"
             )
-    return bords
+    zone=Enveloppe(bords)
+    # Si le centre est dedans, aucune arête ne coupe le disque ouvert
+    # de rayon égal à la distance minimale à une droite de bord.
+    # Cela suffit même pour un ancien contour non convexe du chantier.
+    if contient((0.,0.),zone):
+        zone.rayon_sur=min(abs(determinant(a,b))/dist(a,b) for a,b in zone)-EPS
+    return zone
 
 
 def emprise(bords, rayon):
@@ -113,6 +125,8 @@ def contient(p, bords):
 
 def fraction(a, b, zones):
     """Découper à toutes les intersections, pour les creux et les secteurs superposés."""
+    if any(max(a[0]**2+a[1]**2,b[0]**2+b[1]**2)<max(0.,getattr(z,"rayon_sur",0.))**2 for z in zones):
+        return 1.
     if a == b:
         return float(any(contient(a, zone) for zone in zones))
     bornes = {0.0, 1.0}
@@ -213,6 +227,18 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
     for nom in ("ravin", "marome"):
         proches(jeu["pistes"][nom][0], jeu["pistes"]["croix"][-1], "carrefour")
 
+    from belvedere_002 import PASSAGE
+    jalons = [list(p) for p in PASSAGE]
+    axe = jeu.get("belvedere", [])
+    verifier(len(jalons)==35 and [p for p in axe[1:] if p in jalons]==jalons, "Les 36 jalons du balcon sont nécessaires")
+    verifier(all(hypot(b[0]-a[0],b[1]-a[1])<=1.00002 for a,b in pairwise(axe)), "Profil du balcon trop espacé")
+    sentier=jeu["belvedere"]
+    x,z,h=sentier[0]
+    proches([x+x0,z+z0,h+h0],lignes["prairie"]["points"][51][1:],"départ du balcon")
+    x,z,h=sentier[-1]
+    proches([x+x0,z+z0],reperes["belvedere"],"balcon des tables")
+    for a,b in pairwise(sentier):
+        verifier(fraction((a[0]+x0,a[1]+z0),(b[0]+x0,b[1]+z0),[enveloppe])>=1-EPS,"Balcon hors du disque")
     for nom, (x, h, z, dx, dz) in jeu["departs"].items():
         if nom in ("rampe","grotte"):
             i=296 if nom=="rampe" else 385
@@ -245,7 +271,8 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
             proches(jeu["pistes"][axe][indice],chemin[0],"raccord de "+nom)
             if nom in ("clochettes","selle"):
                 proches([x+x0,z+z0],reperes["col" if nom=="clochettes" else nom],"jonction de "+nom)
-            if nom=="vasques":proches([x+x0+dx,z+z0+dz],reperes["ocres"],"vasques des ocres")
+            if nom=="vasques":
+                proches([x+x0+dx,z+z0+dz],reperes["ocres"],"vasques des ocres")
             if nom in ("rebord","falaises","arc"):
                 point=chemin[4 if nom=="arc" else -1]
                 proches([x0+point[0],z0+point[1]],reperes[nom],"halte des confins "+nom)

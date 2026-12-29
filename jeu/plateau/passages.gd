@@ -360,7 +360,7 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
-		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
+		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBelvedere","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
 		if vallee and nom in ["EauTravertin","FilsTravertin","EauCiterne","EauPuits","EauOcres","SourceMesa"]:
 			m.material_override=vallee.gours["FiletsArgent" if nom=="FilsTravertin" else "GoursEau"]
@@ -460,7 +460,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
@@ -476,8 +476,8 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_charger("mare",true)
 	_charger("brume",true)
 	_charger("craie",true)
-	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin"]: _charger(cle,true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin"]) or d.is_empty():
+	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _charger(cle,true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -523,7 +523,7 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	_coque(banques.mare)
 	_coque(banques.brume)
 	_coque(banques.craie)
-	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin"]: _coque(banques[cle])
+	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _coque(banques[cle])
 	_coque(banques.taran)
 	var taran:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)

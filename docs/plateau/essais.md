@@ -2,6 +2,28 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Le disque et le balcon
+
+### Ce que couvrent les mesures
+
+Le 29 décembre, le [contrôle de la V1](../../outils/plateau/couverture_002.py) retrouve les **129 centres**, les **48 tracés** et leurs **57 366,74 m**. La surface projetée au garde-corps est de 76,6442 km² sur 77,2882. Ce calcul ne retire ni les bâtiments ni les pentes abruptes. La [table de progression](../atelier/feuille-de-route-002.md#mesures-de-couverture) mesure chaque grandeur séparément.
+
+- Le contour comporte 1 520 cordes à 4 939,3 m du centre aux sommets. Le joint de la partie visible est à 4 942,5 m. Le [contrôle après export](../../outils/plateau/couture_002.py) relit avec `--disque` les 7 370 160 triangles indexés du terrain. Aire horizontale de 76 743 568,907 m², à moins de 0,01 m² du polygone. Les 16 386 arêtes extérieures forment une seule boucle. Aucune face nulle ou inversée. Rayon maximal de la tranche de 4 959,8805 m. `--sud` conserve le contrôle des coordonnées et de la texture entre banques.
+- La banque de la tranche pèse 57 002 852 octets pour 79 maillages. Le pourtour en représente 76, le belvédère en a deux visibles et un d’appui. Le fond au mètre de 9 880 × 9 880 pixels reste réparti en neuf tuiles. L’index du sol occupe trois parties et 119 033 939 octets pour 75 549 secteurs, 14 847 371 triangles et 310 697 troncs reconstruits.
+- La première marche complète passait, mais l’interpolation entre les 36 jalons s’écartait de 17,11 cm au maximum du sol près des joints. Aux ordonnées locales −416 et −480 m, les versants changent de pente entre deux jalons. Le [profil du sentier](../../outils/plateau/belvedere_002.py) reprend le sol tous les mètres au plus en conservant les 36 jalons. La reprise sur **421 points** donne 10 contrôles sur 10 avec `--abords --secteurs`. Sur les 18 978 sondes dont 6 867 aux joints, aucune perte ni reprise. Écart maximal de 6,89 cm sur l’ensemble des parcours. Pic de 100 secteurs et 102 862 triangles. Le suivi atteint 2,173 ms au 95ᵉ centile et un maximum de 349,936 ms. Sur le premier essai mené en parallèle avec d’autres chargements, le maximum atteignait 4 772,722 ms. Le profil de marche et les temps de chargement se contrôlent séparément.
+
+### À pied et en vol
+
+Le [chemin depuis le palier](passages.md#du-balcon-des-tables-au-pourtour) et le retour donnent **31 contrôles sur 31**. Sur les cinq étapes, 1 509,84 m parcourus, pas vertical maximal de 7,01 cm, aucune collision, perte d’appui ou correction. Les contrôles passent aussi par la Cité et la reprise aux deux haltes. Au milieu des 1 520 côtés, les deux visées intérieures par côté trouvent toutes le terrain. Aucune des 1 520 visées extérieures ne trouve d’appui. Les cinq déposes par G couvrent le couchant, les coutures à l’est et au sud-est ainsi que les deux pentes du nord.
+
+Le [contrôle des ressources](../../outils/horunka/ressources.py) retrouve 65 banques, 325 841 centres d’arbres distincts et les 16 856 points du champ des chemins. Le premier contrôle après densification comptait encore les 36 jalons dans le profil interpolé. Il attend désormais les 421 points, l’épaule à l’indice 230 et le sommet du sentier. La [couverture](../../outils/plateau/couverture_002.py) contrôle séparément le départ, les 35 autres jalons dans l’ordre et la distance maximale entre les points intermédiaires.
+
+Les albums standard et léger produisent chacun 33 images et réussissent leurs 46 contrôles. Les deux portées sont comparées au même endroit et la valeur initiale est rétablie. Le mode léger sur PC reste distinct d’un essai en casque.
+
+### Export précédent du col au jardin
+
+Le paquet Windows testé avant la fermeture du disque contient 14 fichiers. Le contrôle de livraison indique 1 161 636 622 octets, empreinte SHA-256 `57a0367c5a2f666173f206ce84aa4fa2eedad3ac901986500870478276fccd80`. Les sept essais isolés cumulent **939 contrôles réussis**. Secteurs 10, raccord du col 45, jardin 107, galerie 37, traversée des abords 405, Taran 173 et ascension depuis le 001 162. Les essais suivants doivent reprendre la mesure sur l’étage complet.
+
 ## La traversée du jardin
 
 Le 29 décembre, sur la branche du plateau 002, les [deux accès et les six jalons du courant](passages.md#le-courant-et-le-jardin) s’ajoutent au parcours du col. Il reste 48 destinations de voyage sur quatre pages. Le jardin n’est pas une destination de voyage direct. La galerie a son propre plan. Sa ligne et les neuf salles proviennent des données intérieures V1. La mini-carte passe du chemin de surface au réseau quand la position entre dans une salle ou un couloir à la bonne hauteur.

@@ -99,7 +99,7 @@ def verifier_labyrinthe(registre, vallee):
 
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin", "urbus/tranche"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
     profil = {
@@ -188,7 +188,7 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 129
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 132
             or len(vallee["marome"]["acces"]) != 22
             or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
             or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
@@ -213,6 +213,8 @@ def verifier_abords(art, vallee):
             or pistes["rouge"][-1]!=pistes["mine"][-1] or pistes["vergers"][-1]!=pistes["falun"][-1]
             or [len(pistes[k]) for k in ("desert","ouest-haut","oued","balcon")] != [278,336,726,525]
             or [len(pistes[k]) for k in ("traverse","ocre","mont")]!=[332,531,389]
+            or len(vallee["belvedere"])!=421 or vallee["belvedere"][230]!=[735,-385,28.912]
+            or vallee["belvedere"][-1]!=[705,-550,48.61]
             or len(pistes["eau"])!=108 or len(pistes["jardin"])!=17
             or pistes["mont"][-1]!=pistes["eau"][0] or pistes["eau"][-1]!=pistes["jardin"][0]
             or len(plans["grotte"]["salles"])!=9 or len(plans["grotte"]["branches"])!=5
@@ -290,6 +292,10 @@ def verifier_abords(art, vallee):
             centres[u, v] = nom
     print(len(centres), "centres d’arbres distincts sur le 002.")
     x, z = zip(*vallee["contour"])
+    if len(x)!=1520 or any(abs(math.hypot(u-1000,v-3950)-4939.3)>1.e-5 for u,v in zip(x,z)):
+        raise ValueError("Le garde-fou du 002 doit suivre la tranche")
+    x=(math.floor(min(x)),math.ceil(max(x)))
+    z=(math.floor(min(z)),math.ceil(max(z)))
     attendus = []
     pas = 4094
     for j,b in enumerate(range(min(z), max(z), pas)):
