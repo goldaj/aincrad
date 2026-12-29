@@ -1,7 +1,7 @@
 """Ourlets de prairie et sous-bois clairs du 002. Unités du plan local.
 
-Les taches de floraison et les plantes de pied sont du décor. Les centres des
-arbres relevés, les cotes, le tracé et le profil de marche restent inchangés.
+Les taches de floraison et les plantes de pied sont du décor. La trouée vers la
+lueur filtre le semis de la V1 sans déplacer les arbres ni modifier le terrain.
 """
 
 from math import cos, sin, tau, hypot
@@ -162,7 +162,10 @@ def _lisiere(g):
             for _ in range(15):
                 f = r.random()
                 d = r.uniform(2.42, 11.67) if _ % 3 else r.uniform(2.16, 4.73)
-                u, v = x + dx * f - s * dz * d / longueur, z + dz * f + s * dx * d / longueur
+                u, v = (
+                    x + dx * f - s * dz * d / longueur,
+                    z + dz * f + s * dx * d / longueur,
+                )
                 if hypot(u, v) < 158 or g.carte.mesure(u, v, g.carte.v) < 2.06:
                     continue
                 feu = (
@@ -182,6 +185,55 @@ def _lisiere(g):
                 )
 
 
+def trouee(x, z):
+    """Fenêtre depuis le pied des marches vers la lueur d’Urbus, L030."""
+    if not (627.0 < x < 878.0 and -372.0 < z < -214.0):
+        return False
+    # Distance le long de la visée depuis (917,-368) et écart latéral.
+    d = hypot(917.0, 368.0)
+    r = d - (x * 917.0 - z * 368.0) / d
+    cote = (x * 368.0 + z * 917.0) / d
+    if not 54.0 < r < 288.0:
+        return False
+    # L'entrée de la clairière est large. Ses bords irréguliers se
+    # rejoignent derrière les derniers houppiers qui masquaient le ciel.
+    marge = 11.84 + 2.26 * sin(0.086 * r) + 1.85 * cos(0.134 * r)
+    marge *= min(1.0, (288.0 - r) / 49.0)
+    return abs(cote - 1.6 * sin(0.041 * r)) < marge
+
+
+def clairiere(g):
+    # Garder le sous-bois généré sur les mêmes graines avant d'écarter le
+    # bois haut. Seuls les semis de la première vallée peuvent être dans
+    # cette bande. Les appuis ont été écartés avec la même fonction.
+    for i in range(5):
+        lot = g.plan["motifs"]["Bosquet" + str(i)]
+        lot[:] = [p for p in lot if not trouee(p[0], p[2])]
+    r = Random(170131)
+    d = hypot(917.0, 368.0)
+    for j in range(92):
+        l = r.uniform(12.0, 143.0)
+        a = r.uniform(-9.0, 13.0) + 4.8 * sin(l * 0.127)
+        x = 917.0 + (-917.0 * l + 368.0 * a) / d
+        z = -368.0 + (368.0 * l + 917.0 * a) / d
+        f = r.choice(("Herbes6", "HerbesFolles", "Herbes1", "Herbes2", "HerbesFolles"))
+        for k in range(r.randint(7, 16)):
+            u, v = r.gauss(x, 1.66), r.gauss(z, 1.197)
+            if (
+                v < -364.0
+                or g.carte.mesure(u, v, g.carte.v) < 3.15
+                or hypot(u - 917.0, v + 368.0) < 7.0
+            ):
+                continue
+            h = r.uniform(0.58, 1.097)
+            g.poser(
+                f if k % 4 else "HerbesFolles",
+                g.sol(u, v),
+                r.uniform(0.0, tau),
+                (1.19 * h, h, h),
+            )
+
+
 def installer(g):
     r = Random(170132)
     o = g.modele("HerbesFougeres")
@@ -198,6 +250,7 @@ def installer(g):
     _touffe(g.modele("HerbesFolles"), r)
     _sous_bois(g)
     _lisiere(g)
+    clairiere(g)
 
 
 def bouquet(g, p, dir_, indice, angle, e):

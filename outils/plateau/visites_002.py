@@ -35,6 +35,37 @@ VISITES = {
     "charge": "--urbus --charge",
     "toits": "--urbus --toits",
 }
+# Une mesure propre à chaque trajet. Le code de sortie et le nombre de
+# contrôles ne permettent pas seuls de détecter un argument ignoré.
+TEMOINS = {
+    "transferts": "voyage_201_conservation",
+    "secteurs": "secteurs_joints",
+    "balcon": "balcon_trouee_vers_urbus",
+    "galerie": "maison_vers_nef_retour_marche",
+    "taran": "taran_acces_taran",
+    "traverse": "depart_248_reprise",
+    "origine": "tour_20_aller_battant",
+    "tour": "lab_20_aller_borne_003",
+    "annexes": "branches_002_20_libres",
+    "parvis": "parvis_acces_parvis",
+    "foret": "foret_premier_contact_tour",
+    "cuvette": "cuvette_acces_cuvette",
+    "fourche": "fourche_acces_fourche",
+    "marome": "forge_retour_marche",
+    "boucles": "boucles_retour_marche",
+    "levant": "falun_retour_pose_rose",
+    "pont": "patures_raccord_pont",
+    "savane": "savane_raccord_ouest",
+    "mare": "mare_acces_mare",
+    "craie": "craie_acces_craie",
+    "terrasses": "terrasses_verger",
+    "faluns": "faluns_acces_faluns",
+    "oued": "oued_acces_oued",
+    "confins": "confins_acces_confins",
+    "jardin": "jardin_acces_jardin",
+    "charge": "urbus_contacts_debut_2",
+    "toits": "urbus_pose_toiture_ouest",
+}
 DELAIS = {
     "traverse": 2400,
     "origine": 1800,
@@ -56,7 +87,25 @@ def etat(programme):
     return {f.name: empreinte(f) for f in (programme, programme.with_suffix(".pck"))}
 
 
-def resultat(rep, code):
+def rapport_de_visite(rep, temoin, n):
+    fichiers = list(rep.rglob("resultat.json"))
+    if len(fichiers) != 1:
+        return False
+    try:
+        detail = json.loads(fichiers[0].read_bytes())
+    except (OSError, ValueError):
+        return False
+    return (
+        isinstance(detail, dict)
+        and detail.get("total") == n
+        and detail.get("echecs") == []
+        and detail.get("rendu") is False
+        and isinstance(detail.get("mesures"), dict)
+        and detail["mesures"].get(temoin) is True
+    )
+
+
+def resultat(rep, code, nom):
     def lire(nom):
         p = rep / nom
         return (
@@ -69,16 +118,27 @@ def resultat(rep, code):
     alertes = re.findall(
         r"^(?:ECHEC\b|(?:SCRIPT |SHADER )?ERROR:)", sortie + "\n" + erreurs, re.M
     )
+    temoin = TEMOINS[nom]
+    conforme = rapport_de_visite(rep, temoin, n)
     return {
+        "temoin": temoin,
+        "rapport_conforme": conforme,
         "code": code,
         "controles": n,
         "ecarts": ecarts,
         "alertes": len(alertes),
-        "ok": code == 0 and n > 0 and ecarts == 0 and not alertes,
+        "ok": code == 0 and n > 0 and ecarts == 0 and not alertes and conforme,
     }
 
 
 def ecrire(rep, bilan):
+    visites = bilan["visites"]
+    bilan["reussies"] = sum(v["ok"] for v in visites.values())
+    bilan["ok"] = (
+        bilan["complet"]
+        and list(visites) == bilan["prevus"]
+        and bilan["reussies"] == len(bilan["prevus"]) > 0
+    )
     provisoire = rep / "bilan.tmp"
     provisoire.write_text(
         json.dumps(bilan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -101,7 +161,7 @@ def verifier(programme, rep, noms):
         print(f"Ouverture de {nom}", flush=True)
         args = VISITES[nom].split()
         code = lancer(programme, dossier, args, DELAIS.get(nom, 1200), None, False)
-        r = resultat(dossier, code)
+        r = resultat(dossier, code, nom)
         r.update(secondes=round(time.monotonic() - debut, 2), arguments=args)
         bilan["visites"][nom] = r
         ecrire(rep, bilan)
@@ -110,6 +170,7 @@ def verifier(programme, rep, noms):
             r["controles"],
             "contrôles",
             "OK" if r["ok"] else "à revoir",
+            "" if r["rapport_conforme"] else "rapport à vérifier",
             flush=True,
         )
 
@@ -120,10 +181,10 @@ def verifier(programme, rep, noms):
     if not bilan["complet"]:
         print("Le programme ou le paquet a changé pendant les essais.", file=sys.stderr)
     print(
-        f"{len(noms)} visites, {total} contrôles, {len(echecs)} visites à revoir.",
+        f"{bilan['reussies']}/{len(noms)} visites réussies, {total} contrôles exécutés.",
         *echecs,
     )
-    return int(bool(echecs) or not bilan["complet"])
+    return int(not bilan["ok"])
 
 
 def main():

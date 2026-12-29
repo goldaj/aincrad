@@ -2,6 +2,18 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La lueur au pied de la falaise
+
+Le passage japonais du livret *Curable Pain*, [p. 10–11](https://sao-p.net/bddvd/sample/), place l’indice lumineux à l’ouest-sud-ouest depuis le bas. Sur la [vue d’origine](passages/prairie_avant_lueur_basse_4200.png), à 4 200 m de portée, les arbres cachaient la ville. Le jeu filtre 65 arbres du premier semis dans une bande irrégulière entre 54 et 288 m en avant du visiteur. Les mêmes troncs disparaissent des contacts, soit 1 040 triangles de moins. Les autres arbres restent en place. La clairière reçoit 1 029 groupes d’herbes et de fleurs. [Même visée en journée](passages/prairie_lueur_basse_4200.png) et [avec F6](passages/prairie_soir_lueur_4200.png), PC, 29 décembre. La portée du joueur reste prioritaire. À 750 m, la ville est hors portée depuis ce pied.
+
+Le [tutoriel Godot sur les rayons](https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html) explique le choix du masque et les coordonnées globales de `PhysicsRayQueryParameters3D`. Dans le jeu, passer par `passages.sonder` pour faire venir aussi les contacts des secteurs distants. Neuf rayons traversent l’ouverture depuis X 917, Z −368 et les côtés à ±80 cm, vers trois hauteurs au-dessus de la place, 55, 65 et 74 m. L’arche basse reste derrière la paroi.
+
+**Le feuillage à l’image.** Avec `--abords --balcon --album`, comparer deux vues successives à 1 440 × 810 en changeant uniquement la portée de la lueur entre elles. Le champ vertical est de 68°, l’œil à 1,67 m. Entre les hauteurs projetées de 52 et 78 m, compter les colonnes ayant au moins trois pixels où l’écart dépasse 0,027 de bleu et 0,016 de vert. Deux colonnes et un maximum supérieur à 0,055 de bleu sont requis. Une fois la trouée ouverte, le trait occupait quatre colonnes sur les sept échantillonnées, maximum 0,067. Le cœur du voile s’élargit progressivement entre 360 et 935 m, dans la même géométrie. Le nouveau rendu donne sept colonnes dans les deux profils, pic de 0,114 en Forward+ et 0,071 en Mobile. Les deux albums du projet passent chacun 48 contrôles. Cette différence mesure la présence du repère au centre de l’image. Elle ne juge pas la fidélité artistique.
+
+**Du bois à la tour.** L’ancien contrôle de la forêt attendait une vue libre jusqu’au centre de la tour, depuis la lisière. L’enveloppe installée après la première silhouette arrête désormais le rayon. En recoupant les triangles visibles de `Tour002_Lointaine` dans `foret.glb`, le premier contact attendu est à (2 207,52, 54,78, 8 156,50) m. La physique trouve (2 207,518, 54,784, 8 156,502), à moins de 5 mm. Les visées doivent rester dégagées jusque 55 cm avant cette surface et les deux pointes, avec le premier contact du relief à moins de 2 cm de la mesure. La caméra s’arrête à 24 cm de la pierre en vol.
+
+**Disque et raccords.** Le contrôle des ressources relève 325 776 centres d’arbres, 310 697 troncs produits en secteurs depuis les motifs et 14 846 331 triangles de contact répartis sur 75 549 secteurs dans 119 026 079 octets. L’essai des secteurs passe 10 contrôles sur 10, 18 978 sondages dont 6 867 aux joints, écart maximal 6,89 cm et aucune reprise. L’essai du balcon passe 32 contrôles, l’album du seuil 34. La relecture des 7 370 160 triangles de sol confirme le joint unique et les mesures du [disque](#le-disque-et-le-balcon).
+
 ## De la maison nord à la porte aux racines
 
 ### Voyages sur le même plateau

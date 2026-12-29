@@ -541,6 +541,7 @@ func _album_urbus() -> void:
 			await _attendre(17)
 			_ok(passages.vallee.portee==4200 and joueur.camera.far>2400.,"portee_"+v[0])
 			await controle._photo("abords_"+v[0]+"_4200")
+			if v[0]=="lueur_basse": await _eclat_lueur()
 			jeu._modifier("horizon",ancienne)
 			await _attendre(9)
 		if v[0] in ["ravine_fleurie","entre_bancs","lueur_basse","lacets_midi","haute_porte","frise_ouest","profil_lacets","rebord_prairie","devant_grotte","erosion","jour_grotte","issue","solitaire","table_abri","vers_abri","col","ocres","arche","chutes","tranche","pied_gres","puits","ruines_oued","citerne","terrasses_seches","spirale","refuge","reserve_refuge","pierre_brute","bourdon","pigeonnier","carriere","travertin","arbres_jaunes","levre","entree_balcon","parvis_pressoir","presse","sechoir_est","fruitiers_est","filets","ecume","gours","arche_brume","pitons","trouee","lames","sortie_nord","pont_courbe","mare","nord_vers_lac","vers_ponton","feux","cinq_feux","bois_lampes","coude_piliers","rosace","front","parvis","porche","depuis_seuil","bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
@@ -1008,10 +1009,59 @@ func _plan_balcon(vues:bool) -> void:
 	if vues: ui.hide()
 	await _attendre(5)
 
+func _ligne_lueur() -> void:
+	# La chambre et l’arche sont au sol. Le repère doit émerger au-dessus
+	# du bord d’Urbus, dans le cône du bas des quatre volées.
+	var base:Vector3=passages.salle.position
+	var franchis:=0
+	for x in [-.8,0.,.8]:
+		var depart:=base+Vector3(917.+x,joueur.YEUX+.021,-368.)
+		for y in [55.,65.,74.]:
+			var rayon:=PhysicsRayQueryParameters3D.create(depart,base+Vector3(0.,y,0.),passages.COUCHE)
+			var choc:Dictionary=passages.sonder(rayon)
+			if choc.is_empty(): franchis+=1
+			else: print("Écran vers Urbus ",x," ",y," à ",choc.position-base)
+	_ok(franchis==9,"trouee_vers_urbus")
+
+func _eclat_lueur() -> void:
+	# Vérifier aussi les cimes sans collision et la brume sur l’image rendue.
+	# La portée du monde reste identique entre les deux lectures. Masquer
+	# uniquement la nappe de lumière et la restaurer avant la vue du soir.
+	var mat:ShaderMaterial=passages.vallee.lueur
+	var avant:Image=jeu.get_viewport().get_texture().get_image()
+	var base:Vector3=passages.salle.position
+	var a:Vector2=joueur.camera.unproject_position(base+Vector3.UP*78.)
+	var b:Vector2=joueur.camera.unproject_position(base+Vector3.UP*52.)
+	var initiale:float=mat.get_shader_parameter("portee")
+	mat.set_shader_parameter("portee",1.)
+	await _attendre(6)
+	await RenderingServer.frame_post_draw
+	var apres:Image=jeu.get_viewport().get_texture().get_image()
+	mat.set_shader_parameter("portee",initiale)
+	var colonnes:=0
+	var pic:=0.
+	var x:=roundi((a.x+b.x)*.5)
+	for u in range(maxi(x-3,0),mini(x+4,avant.get_width())):
+		var net:=0
+		for v in range(maxi(0,ceili(a.y)),mini(avant.get_height(),floori(b.y)+1)):
+			var delta:=avant.get_pixel(u,v)-apres.get_pixel(u,v)
+			pic=maxf(pic,delta.b)
+			if delta.b>.027 and delta.g>.016: net+=1
+		if net>=3: colonnes+=1
+	print("Lueur OSO ",colonnes," colonnes, pic bleu ",pic," à ",a," ",b," vue ",joueur.camera.global_position-base," champ ",joueur.camera.fov," cap ",joueur.cap)
+	_ok(colonnes>=2 and pic>.055,"lueur_visible")
+	await _attendre(7)
+	controle._touche(KEY_F6)
+	await _attendre(15)
+	await controle._photo("abords_soir_lueur_4200")
+	controle._touche(KEY_F6)
+	await _attendre(12)
+
 func _essai_balcon() -> void:
 	var d:Dictionary=passages.plan
 	var b:Array=d.belvedere
 	ident="balcon"
+	_ligne_lueur()
 	await _plan_balcon(false)
 	var aller:Array=[]
 	for i in d.axe.size():
@@ -1804,20 +1854,23 @@ func _essai_foret() -> void:
 	jeu._modifier("horizon",ancienne)
 	await _attendre(5)
 	for point:Vector3 in [Vector3(2303.4,98.3,8061.2),Vector3(2172.2,98.3,8159.6),Vector3(2320.,58.,8220.)]:
-		# La barrière de fin de chantier arrête la caméra, mais ne masque pas la vue.
-		# Sonder jusqu’à sa face intérieure puis allonger le test avec le terrain.
-		var a:=Vector2(460.,7170.)
-		var b:=Vector2(point.x,point.z)
-		var limite:=a.distance_to(b)
-		var contour:PackedVector2Array=passages.vallee.contour
-		for i in contour.size():
-			var coupe=Geometry2D.segment_intersects_segment(a,b,contour[i-1],contour[i])
-			if coupe!=null: limite=minf(limite,a.distance_to(coupe))
-		var but:=oeil.lerp(p+point,(limite-.55)/a.distance_to(b))
-		print("Portée vérifiée en direction de ",point.x," : ",limite-.55)
-		var fin:Vector3=passages.deplacement(oeil,but-oeil)
-		if fin.distance_to(but)>.005: print("Trouée obstruée à ",fin-p)
-		_ok(limite>155. and fin.distance_to(but)<.005,"trouee_"+str(point.x))
+		# Les deux premiers repères sont les pointes des cornes. Le dernier
+		# vise le centre du cylindre, derrière le relief en saillie. Comparer
+		# le premier contact au point mesuré sur Tour002_Lointaine du GLB.
+		var axe:Vector3=p+point-oeil
+		var attendu:=point if point.x!=2320. else Vector3(2207.52,54.78,8156.50)
+		var but:=p+attendu
+		var avant:=but-axe.normalized()*.55
+		var fin:Vector3=passages.deplacement(oeil,avant-oeil)
+		var libre:=fin.distance_to(avant)<.005
+		print("Portée libre vers ",point.x," depuis la lisière ",oeil.distance_to(fin))
+		if not libre: print("Trouée obstruée à ",fin-p)
+		_ok(libre,"trouee_"+str(point.x))
+		if point.x==2320.:
+			var rayon:=PhysicsRayQueryParameters3D.create(oeil,p+point,passages.COUCHE)
+			var choc:Dictionary=passages.sonder(rayon)
+			if not choc.is_empty(): print("Contact du relief depuis la lisière ",choc.position-p)
+			_ok(not choc.is_empty() and but.distance_to(choc.position)<.02,"premier_contact_tour")
 	if not await _chemin("paves",t.paves): return
 	if not await _chemin("paves_retour",t.paves): return
 	if not await _chemin("vers_coude_retour",t.defile.slice(154)): return

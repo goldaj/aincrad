@@ -816,7 +816,7 @@ class Urbus:
                 p = self.sol(x, z, -0.11)
                 u = max(0.51, rayon * 0.29)
                 self.poser("Bosquet" + str(int(s * 7) % 5), p, angle, (u, 0.54 + u * 0.44 + 0.21 * sin(s), u))
-                if contient(x, z):
+                if contient(x, z) and not herbage.trouee(round(p.x,4),round(p.z,4)):
                     self.appuis.fut(p - Y * 0.58, p + Y * 2.16, 0.33 * u, 0.24 * u, "ffffff", n=5)
         for i in range(22):
             p = self.carte.routes["prairie"][9 + i * 9]
