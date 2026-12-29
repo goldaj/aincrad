@@ -39,6 +39,20 @@ var herbes:=0.
 var lianes:=0.
 enum Portee { HORIZON, HERBE, ARBRE, LIANE }
 
+# La maille de 32 m décide toujours de chaque passage de l'herbe au
+# chaume distant. Seules les pailles déjà sélectionnées sont regroupées.
+class Champ:
+	var dessin:MultiMeshInstance3D
+	var modele:Mesh
+	var parcelles:Array[Array]=[]
+	func poses_actives() -> Array:
+		var poses:Array=[]
+		for parcelle:Array in parcelles:
+			if parcelle[2]: poses.append_array(parcelle[1])
+		return poses
+
+var champs:Array[Champ]=[]
+
 func construire(p:Node) -> void:
 	prairie.shader=Sol
 	gres.shader=preload("res://plateau/gres_urbus.gdshader")
@@ -129,6 +143,7 @@ func construire(p:Node) -> void:
 	var b:Dictionary=p.banques.quartiers
 	for nom:String in p.plan.motifs:
 		var lots:={}
+		var chaumes:={}
 		var arbre:=nom.begins_with("Bosquet")
 		var liane:=nom.begins_with("Retombee")
 		var chaume:=nom.begins_with("Chaume")
@@ -166,6 +181,8 @@ func construire(p:Node) -> void:
 			var plein:=_placer(p.salle,lots[c],b[nom],mat,dynamique)
 			var modele:Mesh
 			var loin:MultiMeshInstance3D
+			var parcelle:Array=[]
+			var limites:=plein.custom_aabb
 			var type:=Portee.HORIZON
 			if arbre or liane:
 				var distant:=nom.replace("Bosquet","Cime") if arbre else nom.replace("Retombee","Liane")
@@ -176,14 +193,26 @@ func construire(p:Node) -> void:
 				type=Portee.HERBE
 				if chaume:
 					modele=b[nom.replace("Chaume","Paille")]
-					loin=_placer(p.salle,lots[c],modele,feuilles,true)
-					loin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					var zone:=Vector2i(floori(c.x/3.),floori(c.z/3.))
+					var boite:=_limites(lots[c],modele)
+					limites=limites.merge(boite)
+					if not chaumes.has(zone):
+						chaumes[zone]=champs.size()
+						var neuf:=Champ.new()
+						neuf.dessin=_placer(p.salle,lots[c],modele,feuilles,true)
+						neuf.dessin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+						neuf.dessin.visible=false
+						neuf.modele=modele
+						champs.append(neuf)
+					var champ:=champs[chaumes[zone]]
+					champ.dessin.custom_aabb=champ.dessin.custom_aabb.merge(boite)
+					parcelle=[chaumes[zone],lots[c],false]
+					champ.parcelles.append(parcelle)
 			plein.visible=false
-			var limites:=plein.custom_aabb
 			if loin:
 				loin.visible=false
 				limites=limites.merge(loin.custom_aabb)
-			couvert.append([limites.position,limites.end,plein,loin,type,[lots[c],b[nom],modele] if dynamique else [],chaume])
+			couvert.append([limites.position,limites.end,plein,loin,type,[lots[c],b[nom],modele] if dynamique else [],chaume,parcelle])
 
 func poser_volee(corps:StaticBody3D,plan_incline:Mesh) -> void:
 	# La rive haute et la rive basse de chaque volée sont parallèles à Z.
@@ -209,13 +238,16 @@ func _exemplaires(poses:Array,mesh:Mesh) -> MultiMesh:
 	for i in poses.size(): mm.set_instance_transform(i,poses[i])
 	return mm
 
-func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material,differe:=false) -> MultiMeshInstance3D:
+func _limites(poses:Array,mesh:Mesh) -> AABB:
 	var gabarit:=mesh.get_aabb()
 	var limites:AABB=poses[0]*gabarit
 	for pose:Transform3D in poses: limites=limites.merge(pose*gabarit)
+	return limites.grow(.20)
+
+func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material,differe:=false) -> MultiMeshInstance3D:
 	var m:=MultiMeshInstance3D.new()
 	if not differe: m.multimesh=_exemplaires(poses,mesh)
-	m.custom_aabb=limites.grow(.20)
+	m.custom_aabb=_limites(poses,mesh)
 	m.material_override=mat
 	m.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	parent.add_child(m)
@@ -311,6 +343,7 @@ func suivre(q:Vector3) -> void:
 			curseur=(curseur+1)%TAILLE
 			a_revoir.append_array(echeance[curseur])
 			echeance[curseur].clear()
+	var modifies:={}
 	for t:Array in a_revoir:
 		var d:=q.distance_to(q.clamp(t[0],t[1]))
 		var proche:MultiMeshInstance3D=t[2]
@@ -327,12 +360,23 @@ func suivre(q:Vector3) -> void:
 			if distant!=loin.visible:
 				loin.multimesh=_exemplaires(parcelle[0],parcelle[2]) if distant else null
 				loin.visible=distant
+		elif t[6]:
+			var paille:Array=t[7]
+			var visible:=d<=portee and not actif
+			if visible!=paille[2]:
+				paille[2]=visible
+				modifies[paille[0]]=true
 		# La distance à la boîte varie au plus de la longueur parcourue.
 		# Arrondir le trajet vers le haut et la marge vers le bas anticipe
 		# les contrôles sans jamais retarder une bascule de silhouette.
 		var marge:=minf(absf(d-portee),absf(d-seuil-(7. if actif else 0.)))
 		var delai:=clampi(floori((marge-.001)/PAS),1,TAILLE)
 		echeance[(curseur+delai)%TAILLE].append(t)
+	for id:int in modifies:
+		var champ:=champs[id]
+		var poses:=champ.poses_actives()
+		champ.dessin.multimesh=_exemplaires(poses,champ.modele) if not poses.is_empty() else null
+		champ.dessin.visible=not poses.is_empty()
 
 func position(id:int) -> Vector3:
 	if PISTES.has(id):

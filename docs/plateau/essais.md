@@ -2,6 +2,23 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Coût des pâtures après le pont
+
+Sur le binaire du 29 décembre, trois passages par version en alternant l’ordre sur la GTX 1070. Même contenu, mêmes directions, profil Équilibré à 100 %, 144 images par station. Pour répéter le trajet, ajouter `--savane --pont` à `--abords --cadence --mesure=2`. Le lot précédent est `d7acf8e`. Le suivant regroupe les pailles par carrés de 96 m après le choix de détail dans chaque maille de 32 m. Le [tutoriel Godot sur les MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) signale le compromis entre le regroupement et l’élimination des éléments hors champ. Les tiges proches gardent leur découpage. Les médianes de chaque mesure portent sur les trois passages.
+
+| Station | Appels avant → après | Millisecondes par image avant → après | 95ᵉ centile avant → après |
+|---|---:|---:|---:|
+| Carrefour | 799 → 675 | 12,93 → 12,59 | 14,53 → 13,70 |
+| Coude ouest | 1 170 → 1 011 | 14,68 → 14,06 | 17,72 → 15,20 |
+| Grandes herbes | 897 → 744 | 12,44 → 12,15 | 15,15 → 13,42 |
+| Savane | 552 → 442 | 11,28 → 10,65 | 14,05 → 11,63 |
+| Prés sud | 532 → 406 | 11,76 → 10,74 | 14,62 → 11,68 |
+| Pont | 349 → 349 | 9,98 → 9,42 | 13,02 → 10,90 |
+| Sous la voûte | 306 → 292 | 10,57 → 9,98 | 13,45 → 10,75 |
+| Bosquet | 343 → 344 | 15,90 → 15,76 | 19,58 → 16,34 |
+
+La charge varie même là où le nombre d’appels ne change pas. Le PC est partagé, avec notamment des exports pendant certains essais. L’amélioration des temps ne peut pas être attribuée au seul regroupement. Le bosquet atteint encore 15,38 millions de primitives. Sur 214 groupes et quatre profils, les contrôles portent sur 3 092 360 décisions de visibilité. La première tentative de lecture des matrices sans rendu a retourné des identités. Dans ce mode on vérifie les effectifs, les modèles et les seuils. Le passage graphique relit aussi les axes et positions de 291 376 exemplaires sélectionnés au cours de la visite, retours et grands sauts compris. Les deux tests sont complémentaires.
+
 ## Finition du creux et de la faille · Phase 7
 
 Le 29 décembre, l’essai sur le projet retrouve 109 arbres supplémentaires dans les quatre quadrants à moins de 57 m du coude. Le premier tronc est à 8,84 m. Piste de descente parcourue dans les deux sens sans choc ni reprise, écart vertical maximal de 6,3 cm. Les deux poses et les deux trajets dans la faille passent. Total 35/35 pour la promenade du pont. Album 34/34 pour 29 vues de jour, du soir, en vol ou sur plan. [Points de vue et limites des sources](passages.md#le-pont-naturel-et-le-creux-aux-arbustes).

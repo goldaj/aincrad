@@ -644,7 +644,7 @@ func _champ(pres:bool) -> void:
 		if not t[6]: continue
 		var proche:MultiMeshInstance3D=t[2]
 		if proche.visible: actifs+=1
-		if proche.visible!=(proche.multimesh!=null) or (proche.visible and t[3].visible): ok=false
+		if proche.visible!=(proche.multimesh!=null) or (proche.visible and t[7][2]): ok=false
 	_ok(ok and pres==(actifs>0),"parcelles")
 
 func _chemin(nom:String,ligne:Array) -> bool:

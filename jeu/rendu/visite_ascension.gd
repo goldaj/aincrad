@@ -132,6 +132,9 @@ func _charge() -> void:
 			for m:MultiMeshInstance3D in [t[2],t[3]]:
 				if m and m.multimesh: prets+=1
 				if m and m.visible and m.multimesh: utiles+=1
+		for champ in v.champs:
+			if champ.dessin.multimesh: prets+=1
+			if champ.dessin.visible and champ.dessin.multimesh: utiles+=1
 		var dt:=PackedFloat32Array()
 		var depart:=Vector3(917.,1.7,-367.)
 		var fin:=Vector3(0.,1.7,149.)
@@ -153,6 +156,24 @@ func _charge() -> void:
 	_portees_vallee()
 	_equivalence()
 
+func _pailles(v:RefCounted,lire_poses:bool) -> int:
+	# La liste de référence suit l'ordre d'insertion des petites parcelles.
+	# Lire les transformations rendues, y compris les groupes en lisière.
+	var essais:=0
+	for champ in v.champs:
+		var image:MultiMesh=champ.dessin.multimesh
+		var n:=0
+		for morceau:Array in champ.parcelles:
+			if not morceau[2]: continue
+			for pose:Transform3D in morceau[1]:
+				if not image or n>=image.instance_count: return -1
+				if lire_poses and not pose.is_equal_approx(image.get_instance_transform(n)): return -1
+				n+=1
+		if (n>0)!=champ.dessin.visible: return -1
+		if image and (n!=image.instance_count or image.mesh!=champ.modele): return -1
+		essais+=n
+	return essais
+
 func _equivalence() -> void:
 	# Référence indépendante : recalculer tous les seuils à chaque pas
 	# et comparer les lots réellement préparés, y compris au demi-tour.
@@ -163,6 +184,10 @@ func _equivalence() -> void:
 	actifs.resize(v.couvert.size())
 	var erreurs:=0
 	var examens:=0
+	var brins:=0
+	# Le serveur factice renvoie une identité à la lecture des poses.
+	# Contrôler alors les effectifs et le modèle. Le rendu relit chaque axe.
+	var lire_poses:=DisplayServer.get_name()!="headless"
 	var opt:Dictionary=jeu.profil.donnees.duplicate()
 	for profil in [350.,750.,1800.,float(Portees.SANS_LIMITE)]:
 		opt.horizon=profil
@@ -177,6 +202,8 @@ func _equivalence() -> void:
 			q+=Vector3(13.*sin(.26*i),42.*sin(.296*i),13.*cos(.28*i))
 			if i==11 or i==68: q=derniere+Vector3(1.,0.,.3)
 			if i==24: q=Vector3(17.,4.,398.)
+			if i==39: q=Vector3(-830.,-2.,1130.)
+			if i==81: q=Vector3(-1210.,11.,427.)
 			v.suivre(q)
 			if derniere.distance_squared_to(q)>=16.: derniere=q
 			for j in actifs.size():
@@ -190,9 +217,15 @@ func _equivalence() -> void:
 				var juste:bool=t[2].visible==pres
 				if not t[5].is_empty(): juste=juste and (t[2].multimesh!=null)==pres
 				if t[3]: juste=juste and t[3].visible==loin and (t[3].multimesh!=null)==loin
+				if t[6]: juste=juste and t[7][2]==loin
 				if not juste: erreurs+=1
 				examens+=1
-	controle.mesures["relais_002"]={"examens":examens,"erreurs":erreurs}
+			if i in [0,11,24,39,40,47,68,81,96]:
+				var nb:=_pailles(v,lire_poses)
+				if nb<0: erreurs+=1
+				else: brins+=nb
+	_ok(brins>0,"transformations_paille" if lire_poses else "effectifs_paille")
+	controle.mesures["relais_002"]={"examens":examens,"erreurs":erreurs,"pailles":brins,"poses_lues":lire_poses,"champs":v.champs.size()}
 	print("relais_002 ",controle.mesures["relais_002"])
 	_ok(erreurs==0 and examens>0,"equivalence_relais")
 	passages.regler()
@@ -212,15 +245,16 @@ func _portees_vallee() -> void:
 	v.regler(passages,opt)
 	v.suivre(origine)
 	for t:Array in v.couvert:
-		if not t[3]: continue
+		if not t[3] and not t[6]: continue
+		var distant:bool=t[7][2] if t[6] else t[3].visible
 		var distance:=origine.distance_to(origine.clamp(t[0],t[1]))
 		var seuil:float=[v.portee,v.herbes,v.detail,v.lianes][t[4]]
 		if distance<seuil and not t[2].visible: juste=false
 		if distance>seuil+7. and t[2].visible: juste=false
 		# L'extrémité du vallon peut être au-delà des 1 800 m.
-		if t[3].visible!=(distance<=v.portee and not t[2].visible): juste=false
+		if distant!=(distance<=v.portee and not t[2].visible): juste=false
 		if t[2].visible: proches+=1
-		elif t[3].visible: loin+=1
+		elif distant: loin+=1
 	_ok(juste and loin>0 and proches>0,"relais_des_plantations")
 	opt.horizon=Portees.SANS_LIMITE
 	opt.detail=Portees.JUSQU_AU_BOUT
@@ -228,7 +262,7 @@ func _portees_vallee() -> void:
 	v.regler(passages,opt)
 	var plein:=true
 	for t:Array in v.couvert:
-		if not t[2].visible or (t[3] and t[3].visible): plein=false
+		if not t[2].visible or (t[3] and t[3].visible) or (t[6] and t[7][2]): plein=false
 	_ok(plein,"portee_max")
 	passages.regler()
 
