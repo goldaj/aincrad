@@ -41,6 +41,8 @@ Les deux familles de mangas ont des découpages différents. La numérotation de
 
 Le [dossier du 6ᵉ](progressive-5.md) et celui de [Galey](progressive-6.md) confrontent les pages japonaises de *Canon* aux romans et aux chiffres tracés sur le terrain.
 
+**[Canon, ch. 001, aperçu officiel](https://comic-walker.com/detail/KC_002830_S/episodes/KC_0028300000100012_E) (cw6)** — Écrans 1–8 sur 27 effectivement consultés le 29 décembre 2026 (huit écrans, jusqu’aux pages imprimées 14–15). 1 : silhouette stylisée globale ; 2 : récapitulation sans nouveau lieu ; 3 : forge et dallage du 2ᵉ ; 4 : forêt du 3ᵉ ; 5 : voies d'eau et comparaison de la ville du 4ᵉ à Venise ; 6 : souvenir de piège dans les ruines du 5ᵉ. 7–8 : le texte indique le retour au 3ᵉ et non l'arrivée au 6ᵉ ; atelier à planches verticales et supports d'armes, aire dégagée. Les deux pièces du montage ne constituent pas une carte continue. Pas de reproduction d'image ni de mesure ; suite écran 9.
+
 ## Mondes et apparences à distinguer
 
 - [Kiss and Fly 2](https://booklive.jp/product/index/title_id/722666/vol_no/002) ouvre le chapitre 4 sur le territoire des sylphes dans ALO. La tour, les garde-corps du pont et le disque obscurci par la masse volante décrivent une vue depuis cet autre monde. [Kiss and Fly 3](https://booklive.jp/product/index/title_id/722666/vol_no/003) ouvre sur *Sisters’ Prayer*. Aucun numéro de plateau initial vérifié dans ces pages.
