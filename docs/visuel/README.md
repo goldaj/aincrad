@@ -26,7 +26,7 @@ L’animé fourni est la référence d’ambiance souhaitée. La géographie de 
 ### Après le premier château
 
 - [15 · Le toit du chalet à travers le souvenir](15.md). Échantillonnage local 0–23:40 achevé ; hors rêve d'ouverture, cadre réel et transition vers ALfheim exclus.
-- [15 à 25 · Tableau de contrôle des lieux et des exclusions](fairy-dance.md).
+- [15 à 25 · Tableau de contrôle des lieux et des exclusions](fairy-dance.md), dont [AJ16 · nouvelle relecture](fairy-dance.md#aj16--relecture-locale-du-29-décembre-2026).
 - [22 · Le dôme de l’Arbre-Monde rappelle la salle du 75ᵉ](22.md).
 - [23 · Le montage de souvenirs entre 03:13 et 03:36](23.md).
 - [25 · La silhouette du nouveau château](25.md).
@@ -60,7 +60,10 @@ Les textes et images d’origine restent dans les exemplaires consultés. L’at
 | [AJ09](09.md) | 7 images 10:39–10:41 et 16:34–16:37 | Revue par fenêtres. |
 | [AJ11](11.md#vue-de-production-sans-le-montage-narratif) | 9 images, 00:35–01:00 à instants ciblés | Revue par fenêtres. |
 | [AJ13](13.md) | 121 instants réguliers 00:00–20:00 (10 s), 19 ciblés distincts, 26 vues privées liées in situ | Suite 20:10–fin. |
+| [AJ16](fairy-dance.md#aj16--relecture-locale-du-29-décembre-2026) | 61 instants 00:00–10:00 (10 s), aucun décor SAO initial retenu | Suite 10:10–20:00. |
 
-**514 examens d'images dans la nouvelle passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09, 88 AJ02, dont frontières répétées, 79 AJ03 dont frontières répétées, 79 AJ04 dont frontières répétées, 93 AJ05 dont deux frontières répétées). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
+**514 examens d'images dans le premier bilan intermédiaire de cette passe** en plus de l'ancien travail documenté (117 AJ01 dont une répétition de frontière, 40 contre-lectures précédentes, 18 nouvelles AJ08/AJ09, 88 AJ02, dont frontières répétées, 79 AJ03 dont frontières répétées, 79 AJ04 dont frontières répétées, 93 AJ05 dont deux frontières répétées). Ces nombres ne sont ni un décompte de décors distincts ni un visionnage continu. Aucune sélection de soundtrack, aucun fichier vidéo/image republié.
 
 Les images de référence examinées sont liées directement aux constats dans les fiches d’épisodes, d’étages et les dossiers de source concernés : pas de registre documentaire parallèle. Les captures muettes et illustrations issues des exemplaires de Jason restent stockées dans le dépôt privé [aincrad-visual-references](https://github.com/goldaj/aincrad-visual-references), sans octets dans le dépôt public ni assets du jeu. Les sources web dont les droits de copie ne sont pas établis restent des liens directs. Les travaux de reprise des anciennes fiches ne constituent pas de nouveaux décors ni de nouveaux scores.
+
+Dernier total agrégé au 29 décembre : **2 327 examens locaux hors reprise du stock (2 072 réguliers + 255 ciblés)**, dont les 61 d'AJ16. Les 297 fichiers privés restent inchangés. Le journal et les dossiers d'épisode détaillent les autres fenêtres intermédiaires.
