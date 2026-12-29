@@ -5536,7 +5536,7 @@ Conserver le nom du cartouche et signaler l’erreur de l’index. Ce nom identi
 
 **Taille de caractère et transcriptions japonaises** · [49ᵉ](../etages/049.md)
 
-Le cartouche de l’épisode 3 à 13:25–13:26 donne le 49ᵉ. En gros plan, le caractère après ジ est plus large que le petit ュ et sa taille paraît plus proche de エ. L’index W49 écrit ミュージエン.<br>
+Le cartouche de l’épisode 3 à 13:25–13:26 donne le 49ᵉ. En gros plan, le caractère après ジ est plus large que le petit ュ et sa taille paraît plus proche de エ. L’index W49 écrit ミュージエン. L'[index AION20memo](https://w.atwiki.jp/aion20memo/pages/1432.html) porte la même graphie et une date affichée de dernière modification au 18 mars 2013. Sa filiation avec les autres index n'étant pas établie, il n'ajoute pas une preuve indépendante. Conserver les deux transcriptions et le contrôle de l'image.<br>
 [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Index SAOP · 49](https://w.atwiki.jp/saop/pages/360.html)
 
 L’index des spectateurs et la table de Baka-Tsuki donnent ミュージェン avec un petit ェ. La piste anglaise écrit Myugen. Les extraits consultés de SAO 2 n’arbitrent pas cette graphie.<br>

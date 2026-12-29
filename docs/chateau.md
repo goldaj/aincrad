@@ -10,9 +10,9 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 **Pour dimensionner les plans**, consulter les [100 superficies retenues](cartes/superficies.md) et les [huit bras du premier socle](#les-huit-bras-du-socle). Les trois modèles permettent un choix de conception là où les textes ne déterminent pas la série complète des diamètres.
 
-La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290). **Vue(s) de référence (privé) :** [F1-p007 — Illustration liminaire du château et des dalles, perspective non métrique](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/chateau/light-novel/F1-p007-silhouette-chateau.jpg).
+La [vue d’ensemble et le croquis d’abec](sources/abec.md) montrent un étranglement entre deux volumes. L’illustrateur évoque les réactions à cet écart avec le profil conique. On peut retenir un cône tronqué pour l’enveloppe générale, sans déduire une pente uniforme ni assigner un étage à la partie resserrée. Voir [D290](divergences.md#d290). **Vue(s) de référence (privé) :** [F1-p007 — Illustration liminaire du château et des dalles, perspective non métrique](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/chateau/light-novel/F1-p007-silhouette-chateau.jpg). **F2 p. 7**, examiné le 29 décembre 2026, reprend exactement cette même planche avec sa légende anglaise ; elle est donc référencée au même fichier privé sans duplication et ne constitue pas un second témoin indépendant ([crédits de F2](sources/sao-1-2.md#début-de-la-relecture-séquentielle-du-pdf-f2--pages-18-et-crédits)).
 
-Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux.
+Le nombre est fixé par le chapitre 3 japonais de SAO 1. Au-dessus du plateau de départ, 99 autres mènent au 100ᵉ. Dans le PDF anglais, le prologue p. 9 semble en ajouter 100 à la base, alors que les pages 22 et 44 donnent 100 au total. La formulation française varie aussi entre 99 et 100. Le [dossier D66](divergences.md#d66) distingue le rang du sommet du nombre de passages entre plateaux. Le prologue de F2 p. 9, relu le 29 décembre 2026, répète l'ambiguïté anglaise malgré la légende de la planche p.7 donnant cent au total. Il ne justifie pas un 101ᵉ plateau ([F2](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-916)).
 
 | Élément | Information utilisable | Portée et repère |
 |---|---|---|
@@ -155,3 +155,7 @@ Les [récits Web en traduction](sources/version-web.md) proposent pour la ville 
 ### Trois emprises de 10 km
 
 Une mesure de la base, un cercle de lumière dans une légende et un secteur de Tokyo dans la projection d’*Ordinal Scale* ont le même ordre de grandeur. Leur centre ne se transpose pas d’un document à l’autre. Voir [le passage du livret, les souterrains et les trois diamètres](sources/genese.md).
+
+### Maquette de lecteur à échelle déclarée
+
+[Maquette du premier étage, mars 2020](https://www.reddit.com/r/swordartonline/comments/fbp0se/oc_wip_1127000_aincrad_floor_1/) : l'auteur décrit la réservation de la tour labyrinthique, des colonnes périphériques provisoires et envisage de rendre amovible l'ensemble des étages supérieurs. Échelle 1:127 000 déclarée, sans contrôle de la photo ni des dimensions ; variante de fabrication, certainement pas une cote de la structure. Aucun point de géographie nouveau.
