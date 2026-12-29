@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**154 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**156 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 47 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 49 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 20 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 3 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -281,6 +281,18 @@ Une annonce au 2ᵉ concernerait une culture en eau.
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
 
+### F157 · Ville encerclée et réseaux souterrains distincts
+
+**Variante** · DelayedCode (diffuseur) · cartes de jeu Minecraft<br>
+[Surface 2](https://github.com/DelayedCode/SAO-MC-Interactive-Map/blob/13eb450dd567da906c8d9fbf319ed835bb973376/Aincrad/Map/floor2.webp) · [Sous-sol 2](https://github.com/DelayedCode/SAO-MC-Interactive-Map/blob/13eb450dd567da906c8d9fbf319ed835bb973376/Aincrad/Map/floor2underground.webp)
+
+La surface présente une ville près du milieu entourée de deux rebords rocheux presque concentriques, deux grandes masses d’eau, reliefs orange et une grande enceinte ronde en bas du dessin. La feuille souterraine montre plusieurs réseaux disjoints, certains ramifiés, d’autres à salles rondes ou orthogonales.
+
+**Usage proposé** — Comparer la séparation visuelle des réseaux souterrains et les changements de niveau d’un relief. Garder la disposition de cette carte à part.<br>
+**Limite** — Carte de Minecraft publiée par DelayedCode, révision du 30 octobre 2026 ; 2150×2150 pixels pour chacune des deux images. Pas de licence trouvée dans le dépôt, ni convention d’orientation ou identification des lieux par cette image. Pas de preuve qu’un rebord soit un chemin ou que des réseaux disjoints soient réellement inaccessibles entre eux. Urbus et Taran occupent des mesas évidées dans le roman, pas une ville unique centrale à doubles anneaux démontrée. Auteur original des textures et indépendance du serveur non établis.
+
+**Contrôle** — [Dossier de l’étage](../../etages/002.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 003
@@ -322,6 +334,18 @@ Deux lignes indiqueraient le 3ᵉ dans le tableau des fermes.
 **Limite** — Deux offres peuvent concerner un même terrain. Aucune localisation par rapport à Zumfut ne se déduit des noms dans la colonne voisine.
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [Weekly Argo · épisode 3](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D205](../divergences.md#d205)
+
+### F158 · Forêt, eau traversante et grottes à boucles
+
+**Variante** · DelayedCode (diffuseur) · cartes de jeu Minecraft<br>
+[Surface 3](https://github.com/DelayedCode/SAO-MC-Interactive-Map/blob/13eb450dd567da906c8d9fbf319ed835bb973376/Aincrad/Map/floor3.webp) · [Sous-sol 3](https://github.com/DelayedCode/SAO-MC-Interactive-Map/blob/13eb450dd567da906c8d9fbf319ed835bb973376/Aincrad/Map/floor3underground.webp)
+
+La carte de surface montre une masse boisée dominante ; le lac à gauche se prolonge par une bande d’eau vers le centre-droit, avec des constructions au voisinage des rives. Une zone haute présente de nombreuses boucles. La feuille souterraine montre un grand réseau sinueux et plusieurs groupes de salles non reliés graphiquement.
+
+**Usage proposé** — Étudier un contraste entre clairières, eau et chemins boisés, et entre réseau sinueux et groupes de salles, sans copier leur tracé.<br>
+**Limite** — Carte Minecraft diffusée par DelayedCode, révision du 30 octobre 2026 ; 1700×1700 pixels par feuille. Aucun nom visible de Zumfut, Dessell ni du passage occidental, orientation/échelle narrative non établies ; l’apparent raccord graphique du lac ne prouve pas une traversée. Licence et auteur originel des images non établis, possible même projet que d’autres cartes Minecraft. Ne pas transformer le réseau dessiné en topologie du roman.
+
+**Contrôle** — [Dossier de l’étage](../../etages/003.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
 
 [Retour aux étages](#accès-par-étage)
 
