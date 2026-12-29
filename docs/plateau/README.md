@@ -2,21 +2,23 @@
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Aincrad 0.6.1 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.1) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip.sha256)
+**[Aincrad 0.6.2 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.2) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip.sha256)
 
 La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md) et la [vallée d’Urbus au deuxième plateau](passages.md#de-la-tour-à-urbus). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
-**Visite courte de la 0.6.1** · Ouvrez **M → Passages → 002 · Urbus**. Depuis la porte de la falaise, descendez les [lacets](passages.md#la-falaise-et-la-prairie-du-plateau-002). Pour commencer directement en ville, choisissez l’arche. Allez du [temple jusqu’à la terrasse de l’auberge](passages.md#dans-les-rues-durbus). **F6** fait passer du jour au crépuscule.
+**Visite courte de la 0.6.2** · Ouvrez **M → Passages → 002 · Urbus**. À la porte de la falaise, tournez à gauche et descendez jusqu’à la [première lanterne](passages/abords_balcon.png). En bas, suivez le chemin de terre jusqu’au marché. Les deux boutons inférieurs du [plan de la vallée](passages/abords_plan_carrefour.png) mènent directement aux [Hautes herbes et au Carrefour des pâtures](passages.md#les-premières-pistes-autour-durbus). **F6** fait passer au crépuscule.
+
+**Au-dessus de la ville**, prenez de la hauteur avec **F** puis **Espace**. Le [plan haut](passages/abords_plan_crete.png) et la mini-carte indiquent les sept passerelles. Visez le disque au centre puis appuyez sur **G**. La couronne se parcourt désormais à pied au-dessus des quatre portes.
 
 [![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
 
 ## Première sortie
 
-1. Téléchargez **[Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
+1. Téléchargez **[Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
 2. Choisissez **Installer et jouer**. L’installation se fait dans votre session Windows, dans `%LOCALAPPDATA%\Programs\Aincrad`. Le jeu se lance sur écran. Vous pourrez le rouvrir depuis Démarrer. L’installateur laisse intact un raccourci de bureau déjà nommé Aincrad.
 3. Appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
 
-**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions contiennent le même jeu. Les commandes de mesure, de rendu léger et de casque sont regroupées dans le dossier `Options`.
+**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions contiennent le même jeu. Les commandes de mesure, de rendu léger et de casque sont regroupées dans le dossier `Options`.
 
 Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais.md#version-windows-061) sont disponibles avec les deux ZIP. La désinstallation depuis les applications Windows conserve les préférences et les captures.
 
@@ -127,7 +129,7 @@ Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibr
 
 **Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Options\Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Options\Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
-La version 0.6.1 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`. La halte facultative utilise `halte_aincrad.json` dans ce même profil.
+La version 0.6.2 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`. La halte facultative utilise `halte_aincrad.json` dans ce même profil.
 
 ## Ce qui vient des œuvres
 

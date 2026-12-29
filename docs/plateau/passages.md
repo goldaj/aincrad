@@ -1,6 +1,6 @@
-# Passages et ascension de la tour · 0.6.1
+# Passages et ascension de la tour · 0.6.2
 
-**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.1/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.1) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
+**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.2) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
 À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour rejoint le [plateau 002 et Urbus](#de-la-tour-à-urbus) par ses vingt niveaux. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
@@ -69,7 +69,7 @@ La porte sud conduit au **premier niveau d’une seule tour du plateau 001**. Re
 
 ## De la tour à Urbus
 
-La promenade de la **0.6.1** relie les deux cartes sur PC. Depuis la Cité, ouvrez **M → Passages → Tour du labyrinthe → Entrée du niveau 1**. Comptez environ **25 minutes de marche** ou **16 minutes de course** dans le sens de la montée pour les 9,49 km du trajet principal jusqu’à la place d’Urbus, hors pauses, détours et franchissements. On peut rentrer par le même chemin.
+La promenade de la **0.6.2** relie les deux cartes sur PC. Depuis la Cité, ouvrez **M → Passages → Tour du labyrinthe → Entrée du niveau 1**. Comptez environ **25 minutes de marche** ou **16 minutes de course** dans le sens de la montée pour les 9,49 km du trajet principal jusqu’à la place d’Urbus, hors pauses, détours et franchissements. On peut rentrer par le même chemin.
 
 **Reprendre en cours de route.** Arrêtez-vous à pied dans la tour ou dans la vallée. Dans **M**, cliquez sur **Enregistrer ma position**. La nouvelle halte remplace la précédente. Le niveau, la position et la direction du regard sont mémorisés dans le [profil local](../../jeu/plateau/halte.gd). Utilisez **Reprendre ma halte** à l’accueil ou **Reprendre** sur le plan de la tour ou d’Urbus. En cas de changement du sol, le jeu privilégie l’accès sûr. Le départ par **Entrée** reste la place de la Cité.
 
@@ -127,6 +127,8 @@ L’[itinéraire 002 V1](../cartes/002-v1/README.md) conserve l’aplomb au poin
 
 Le passage japonais de *Scherzo* consulté en [L002](../cartes/002-v1/donnees/lectures.csv) retient les prairies. Depuis le bas de la descente, la lueur au-dessus de la mesa vers l’ouest-sud-ouest reprend un indice du livret **L030**, dans sa version traduite. La teinte des herbes, les groupes d’arbres, les fleurs et l’érosion de la roche sont proposés pour cette vallée. Le chemin entre le seuil et l’arche représente **1 396 m en plan**, lacets et traversée de la ville compris. Le kilomètre approximatif du récit concerne l’approche d’Urbus.
 
+Au premier tournant, regardez [la pente derrière la lanterne](passages/abords_balcon.png), puis revenez vers le versant depuis [les arbres au pied de la falaise](passages/abords_contrebas.png). Sur ces deux prises Windows 0.6.2, les bancs de grès, les lianes et les arbres bas raccordent la paroi à la prairie sans barrer la vue vers le sud. Ce relief de proximité complète l’[étude de seuil de la carte 002](../cartes/002-v1/vues/seuil.webp), une image de conception du projet.
+
 Les piles et les arcs des [lacets](../../outils/plateau/urbus_falaise.py) portent chaque volée. Au dernier tournant, regardez entre les garde-corps. La lumière se détache au-delà du chemin et les arbres bas du verger apparaissent à l’approche d’Urbus. Les [plantations](../../outils/plateau/urbus_flore.py) combinent cinq ports d’arbre, des touffes fleuries, des épis, des arbustes au pied des grès et trois types de lianes. Ces choix de végétation et la structure des soutènements sont des interprétations. La bande de marche et la visibilité du repère lointain sont à préserver lors de l’extension de la vallée.
 
 | Depuis le pied des lacets | À la lisière d’Urbus |
@@ -161,9 +163,35 @@ Depuis l’arche, regardez vers l’est. La rosace au-dessus du portail situe le
 |---|---|
 | [![Deux flèches de cuivre et une rosace polychrome au-dessus du porche](passages/urbus_temple.png)](passages/urbus_temple.png) | [![Meneaux des hautes baies et clefs de l’arc du portail](passages/urbus_vitrail.png)](passages/urbus_vitrail.png) |
 
-**Neuf points d’intérêt** figurent sur le plan de la vallée et de la ville. La porte au taureau et la prairie précèdent la porte sud, le marché, l’arche, le temple, la pâtisserie, la colonne du nord et l’auberge. Survolez les noms dans **M**, alternez entre **Vue vallée** et **Vue de la ville**, ou rendez-vous directement à **Arche d’Urbus**. Sur l’itinéraire retour, **Tab** et **V** gardent la mini-carte à portée de main. Les [contrôles PC](essais.md#version-windows-061) couvrent le retour à la tour et à la Cité.
+**Pour rejoindre la crête**, passez en vol avec **F** et montez au-dessus de l’arche. Visez le disque puis appuyez sur **G**. Le [plan haut](passages/abords_plan_crete.png) fait ressortir les sept ponts sur les toits. Au bout de l’un d’eux, suivez le [chemin de crête](passages/abords_vol_bord.png). Ces captures Windows 0.6.2 montrent le raccord des ponts de 1,65 m avec la couronne de 4 m. Ces largeurs et les sept angles sont des choix de la V1, dans les limites du livret traduit (L033 à L035). L’échelle et la galerie de la maison du nord restent sur la carte 2D.
+
+**Onze points d’intérêt** figurent sur le plan de la vallée et de la ville. La porte au taureau et la prairie précèdent la porte sud, le marché, l’arche, le temple, la pâtisserie, la colonne du nord et l’auberge. Les deux derniers repères ouvrent les pistes à l’ouest et au sud. Survolez les noms dans **M**, alternez entre **Vue vallée** et **Vue de la ville**, ou rendez-vous directement à **Arche d’Urbus**. Sur l’itinéraire retour, **Tab** et **V** gardent la mini-carte à portée de main. Les [contrôles PC](essais.md#version-windows-062) couvrent le retour à la tour et à la Cité.
 
 **À conserver pour la suite.** Garder les ouvertures de la mesa, les perspectives de la rue sud, la pièce haute du bâtiment oriental à prévoir avec vue sur la place et les raccords du plateau autour de cette première vallée. Les quartiers au-delà de la zone construite, les autres villes et les intérieurs du 002 restent à réaliser. Pour toute nouvelle planche du roman ou de l’animé, reprendre la comparaison depuis les points d’intérêt correspondants. Aucune image protégée n’entre dans les ressources du jeu.
+
+### Les premières pistes autour d’Urbus
+
+**Sur PC, en 0.6.2.** Dans **M → Passages → 002 · Urbus**, les boutons du bas mènent aux deux nouvelles haltes. On peut aussi y aller à pied depuis l’arche. Sur le [plan de la vallée](passages/abords_plan_carrefour.png), le trait bleu-vert suit les limites de la visite. **Tab** ouvre la mini-carte, **V** en change l’échelle. Une [traverse de bois aux chapiteaux bleus](passages/abords_fin_ouest.png) ferme chacune des trois pistes à son extrémité. Ces vues et celles ci-dessous viennent de l’exécutable Windows 0.6.2, en Équilibré.
+
+| En quittant l’arche par l’ouest | En repartant vers le sud |
+| --- | --- |
+| [![Piste entre les herbes hautes au soleil couchant](passages/abords_soir_herbes.png)](passages/abords_soir_herbes.png) | [![Le carrefour entre le poteau et l’abreuvoir sous l’arbre](passages/abords_carrefour.png)](passages/abords_carrefour.png) |
+| **10 · Hautes herbes.** Traversez la porte ouest. La terre s’éclaircit après le coude. Les premiers épis, les fleurs mauves et les grès accompagnent les [derniers mètres praticables](passages/abords_mini_herbes.png). Au retour, [la lumière de l’arche dépasse la crête](passages/abords_soir_ville.png). | **11 · Carrefour des pâtures.** Traversez le marché et continuez droit sur 180 m après la porte sud. Les [trois bras du poteau](passages/abords_poteau.png) indiquent le retour à Urbus, le départ vers le ravin à droite et la direction de Marome à gauche. Seules les amorces sont ouvertes. |
+
+Approchez du [bec de cuivre de l’abreuvoir](passages/abords_bec.png). Les rides naissent au point de chute du filet d’eau. Le son de bassin existant suit la source et s’éteint à distance. Sur la piste de gauche, les [bottes serrées sur le séchoir](passages/abords_sechoir.png) se détachent devant la mesa. Le [râteau posé contre le montant](passages/abords_rateau.png) se voit de l’autre côté. L’abreuvoir, les clôtures, le fanal et les outils sont des inventions du projet. Ils restent sans interaction.
+
+**Ce que retient le dessin.** Le [relevé des passages](../cartes/002-v1/donnees/lectures.csv) distingue le souvenir des prairies dans *Scherzo* en japonais (L002), la sortie ouest de *Progressive* dans la traduction de l’interlude (L007) et le trajet des pâtures dans les traductions de *Rondo* (L011, L019). Le japonais de ces derniers passages reste à contrôler. Le rapprochement des roches et des herbes dans *Gourmet Seekers* (L024) et la plaine occidentale du livret du film en traduction (L031) sont des compléments. Pour l’ouest, la [V1](../cartes/002-v1/README.md) mentionne aussi le contraste coloré proposé par Dlayeth dans *Living in Aincrad* (L052). La fourche, les positions exactes et l’amorce dorée avant la savane sont des choix de conception. Les œuvres ne situent aucun de ces accessoires.
+
+**Comparer la lumière et le relief.** Le [plan de prairie de l’animé de 2012, épisode 1 à 03:19](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/etages/001/anime/AJ01-0199000-prairie-ouest.jpg) provient de l’exemplaire fourni, conservé en privé. Il montre le 001. Sa prairie vive et la perte de contraste au loin servent à juger l’ambiance. Pour les tables et les talus, le [panorama promotionnel du 002 dans *Aria*](https://cinema.u-cs.jp/wp-content/uploads/2021/11/SAOP_yuke_visual.jpg) est décrit dans la [fiche d’étage](../../etages/002.md) d’après l’examen du 28 décembre. Aucun angle ni écartement ne peut s’en déduire. Aucune planche consultée ne fixe le dessin précis du carrefour, du séchoir ou des grès à la sortie de la ville.
+
+**Limites sur le plan.** L’origine locale est l’arche. Le rectangle précédent allait de −244 à +1 094 m en X, de −463 à +293 m en Z. Deux ouvertures le prolongent, pour une augmentation de **74 620 m²** de l’enveloppe en plan, soit **7,38 %**. Cette mesure comprend les obstacles et les parois. Les distances des pistes incluent la partie déjà dans le rectangle.
+
+| Secteur | Limites ajoutées en mètres locaux, Z vers le sud | Axe repris du [plan 002 V1](../cartes/002-v1/donnees/itineraires.json) |
+| --- | --- | --- |
+| Ouest | X de −389 à −244, Z de −85 à +195 | 249,8 m depuis la porte. La halte 10 reste en amont du repère cartographique `herbes`. |
+| Sud | X de −135 à +135, Z de +293 à +419 | Le repère 11 est à (0, 330), puis 79,9 m vers le sud-ouest et 124,9 m vers le sud-est. |
+
+La prochaine passe porte sur les détails à l’intérieur de ce contour. Garder la visibilité des débouchés et la place pour les raccords ultérieurs. Le pont naturel, le grand vallon, Marome, la savane et le reste du disque demeurent hors de cette promenade.
 
 ## Reconnaissance et raccords
 
@@ -211,11 +239,19 @@ Pour la [tour](../../outils/plateau/ascension_blender.py) et la [vallée](../../
 
 Pour la 0.6.1, le principe des [retraits à épaisseur régulière de Blender](https://docs.blender.org/manual/id/4.5/modeling/meshes/editing/face/inset_faces.html) a servi au dessin des filets et des panneaux. Le générateur construit ces formes dans le maillage. Dans Godot, les [portées et la marge de changement de représentation](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont guidé le relais des couronnes et des lianes. La [gestion du couvert](../../jeu/plateau/urbus.gd) mesure la distance à chaque boîte en trois dimensions et conserve 7 m de marge au retrait. Les réglages manuels et Max restent prioritaires. Le [masquage des volumes cachés](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html) emploie des boîtes en retrait des façades et de la mesa lorsque le moteur active ce calcul. Les quatre ouvertures et les toits restent dégagés.
 
+Pour la 0.6.2, les [anneaux de sommets en Python dans Blender](https://sinestesia.co/blog/tutorials/python-tubes-cilinders/) ont servi au profil de la [vasque, du bec et du seau](../../outils/plateau/urbus_abords.py). Les [formes de collision de Godot](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) ont guidé le choix d’un appui simple sous chaque volée extérieure. La longueur, la normale et la largeur de sa face haute suivent le rectangle `AppuisVolee` correspondant dans Blender. Les quatre appuis distincts portent le total de la tour et de la vallée à 234 maillages dans 22 banques GLB. Les [ressauts du versant](../../outils/plateau/urbus_relief.py) reprennent au contraire les faces irrégulières de la roche. Le [principe de la projection sur trois axes](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#triplanar-mapping) se retrouve dans le [matériau de la vallée](../../jeu/plateau/urbus.gdshader). L’herbe se projette horizontalement et la pierre selon les deux axes verticaux, en fonction de la pente.
+
+Les [épis et arbres de la lisière](../../outils/plateau/urbus_lisiere.py) reprennent le principe de [l’animation par sommet](https://docs.godotengine.org/en/stable/tutorials/performance/vertex_animation/animating_thousands_of_fish.html). Le vent bouge les pointes des épis. Leurs pieds restent en place. Chaque parcelle de chaume de 32 m crée ses instances détaillées à l’approche et les libère à l’éloignement. La silhouette lointaine conserve les mêmes positions. Le seuil des herbes dépend du profil et de la portée manuelle. Les groupes de la falaise tiennent compte de la hauteur des plantes suspendues. Voir la [comparaison sur le trajet](essais.md#version-windows-062).
+
+Le [fond du plan](../../outils/plateau/urbus_carte.py) et la [mini-carte](../../jeu/interface/plan_passage.gd) utilisent le même contour que les contacts. Le fond est à 1 m par pixel. Les bâtiments, les clôtures et les plantations proviennent des poses de la scène. Les routes et la position restent vectorielles. Les sept ponts s’affichent à partir de +38,5 m dans un rayon de 172 m autour de l’arche. Après une modification des cotes ou de l’implantation, reconstruire le fond après les volumes. Le mode `--verifier` compare le plan avec la V1 puis recalcule les pixels sans réécrire la texture.
+
 Depuis la racine, dans l’[environnement de fabrication](fabrication.md), reconstruire seulement la scène concernée. Les deux premières commandes réécrivent les sources et les registres de placement. Pour garder une retouche de maillage dans Blender sans changer de pivot ni de cote, choisir le réexport seul.
 
 ```powershell
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ascension_blender.py -- .
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/urbus_blender.py -- .
+python -B outils/plateau/urbus_carte.py
+python -B outils/plateau/urbus_carte.py --verifier
 
 # Pour un simple réexport depuis les sources éditables
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Ascension.blend .
@@ -225,7 +261,7 @@ godot --headless --path jeu --import --xr-mode off
 python -B outils/horunka/ressources.py
 ```
 
-La réouverture d’[Ascension.blend](../../sources/plateau/Ascension.blend) et d’[Urbus.blend](../../sources/plateau/Urbus.blend) dans Blender 4.5.17 a reproduit à l’octet près les 20 [fichiers de la tour](../../jeu/art/ascension) et les deux [fichiers de la vallée](../../jeu/art/urbus). Le [contrôle de livraison](../../outils/horunka/ressources.py) confronte les 193 maillages aux registres [ascension.json](../../jeu/monde/ascension.json) et [urbus.json](../../jeu/monde/urbus.json). Le niveau 1 et les motifs communs restent fournis par la source des passages.
+En 0.6.1, la réouverture d’[Ascension.blend](../../sources/plateau/Ascension.blend) et d’[Urbus.blend](../../sources/plateau/Urbus.blend) dans Blender 4.5.17 a reproduit à l’octet près les 20 [fichiers de la tour](../../jeu/art/ascension) et les deux [fichiers de la vallée](../../jeu/art/urbus). Le [contrôle de livraison](../../outils/horunka/ressources.py) confrontait alors 193 maillages aux registres [ascension.json](../../jeu/monde/ascension.json) et [urbus.json](../../jeu/monde/urbus.json). Le niveau 1 et les motifs communs restent fournis par la source des passages.
 
 ### Reproduire les passages
 
@@ -252,7 +288,7 @@ La [source éditable](../../sources/plateau/Passages.blend) contient 91 objets. 
 
 ## Revue de direction sur PC
 
-Pour la tour complète et l’arrivée à Urbus, voir la [revue de direction 0.6.1](essais.md#version-windows-061). Le bilan ci-dessous conserve le périmètre des versions 0.5.
+Pour la tour complète et l’arrivée à Urbus, voir les [essais de la 0.6.2](essais.md#version-windows-062) et la [revue de la 0.6.1](essais.md#version-windows-061). Le bilan ci-dessous conserve le périmètre des versions 0.5.
 
 La [0.5.0](https://github.com/goldaj/aincrad/releases/tag/v0.5.0-passages) avait reçu un avis technique favorable. Le joueur a ensuite jugé sa finition en dessous du niveau d’Horunka. La direction retient la **0.5.1** pour diffusion le 28 décembre 2026 après comparaison de 27 cadrages des deux versions en Équilibré, le soir à 55°, puis revue des vues à hauteur d’œil de la distribution installée. Les cadrages personnels restent locaux.
 

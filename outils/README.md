@@ -66,6 +66,25 @@ La seconde commande exécute le lecteur de l’édition locale, sur une copie de
 
 La troisième commande exerce les exports sans profil sur les trois tailles des 122 repères et sur 48 portions du pourtour. Elle vérifie les limites, le sens des faces et la présence de chaque emprise, puis sérialise chaque scène en mémoire. Les 414 essais ont produit 1 439 061 triangles et 22 917 occurrences d’emprises, recouvrements compris. Ce contrôle ne juge ni l’architecture ni la fidélité aux œuvres.
 
+## Essais Windows en arrière-plan
+
+[Le lanceur de contrôle](horunka/controle_isole.py) utilise Python 3.11 avec `pywin32` et un dossier neuf par essai, hors du jeu et du dépôt. Le premier argument est `Aincrad.exe`, ou l’éditeur Godot sans le suffixe console si on passe aussi `--projet jeu`. Le lanceur ajoute `--controle`. Pour suivre le chargement et l’arrêt dans `sortie.log`, placer `--verbeux` avant `--` ([options du moteur](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)). Il laisse le clavier, la souris, le volume, les fenêtres et les préférences du joueur sur leur bureau habituel.
+
+```powershell
+$jeu = "D:\Codex\outputs\Aincrad\0.6.2\Aincrad\Aincrad.exe"
+$essai = Join-Path "D:\Codex\tmp" ("urbus-" + [guid]::NewGuid())
+python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
+python -B outils/horunka/controle_isole.py $jeu "$essai\relief" -- --abords --album --details
+python -B outils/horunka/controle_isole.py $jeu "$essai\liaison" --delai 1200 -- --ascension
+python -B outils/horunka/controle_isole.py $jeu "$essai\stereo" -- --stereo --profil=quest
+```
+
+Le choix du bureau suit [`lpDesktop` dans les paramètres de lancement Windows](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow). Le bureau d’essai reste invisible. Si sa création échoue, l’essai s’arrête. Le mode sans écran suffit à la marche. Les albums, le contrôle `--court`, la stéréo simulée et les mesures de rendu utilisent le GPU, même hors du bureau courant. Pour `--stereo`, le lanceur conserve `--xr-mode default` et les shaders à deux vues. Le projet garde l’initialisation automatique d’OpenXR désactivée. Les profils `cv1` et `quest` utilisent chacun la résolution de l’[essai de référence](../docs/horunka/essais.md). Le son reste sur la sortie factice. Les images des albums sont espacées, les chronométrages se font sans ce délai. Lancer les rendus un par un et relever toute charge concurrente.
+
+Le journal `sortie.log` donne le dossier du `resultat.json` et des prises de vue. Contrôler aussi `erreurs.log` et le code de sortie. Au terme du délai (600 secondes par défaut), seul le processus créé pour cet essai est arrêté. Le lanceur renvoie alors 124. Un bilan réussi suivi d’un dépassement de délai reste un incident de fermeture.
+
+Pour retoucher les [abords d’Urbus](../docs/plateau/passages.md#chargement-et-fabrication-de-la-liaison), employer le [générateur de la scène](plateau/urbus_blender.py). Puis `python -B outils/plateau/urbus_carte.py` produit le fond du plan à partir des reliefs et poses de la scène. Avec `--verifier`, il confronte aussi les tracés, axes des ponts et repères du jeu aux données de l’édition 002 V1.
+
 ## Assembler une vue éclatée
 
 ```powershell

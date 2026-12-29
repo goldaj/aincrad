@@ -4,12 +4,18 @@ const Portees=preload("res://rendu/portees.gd")
 const Sol=preload("res://plateau/urbus.gdshader")
 const FALAISE=201
 const PLACE=202
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus"}
+const HERBES=203
+const CARREFOUR=204
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix"}
+var contour:=PackedVector2Array()
+var departs:Dictionary
 var prairie:=ShaderMaterial.new()
 var feuilles:=ShaderMaterial.new()
 var plafond:=ShaderMaterial.new()
 var lueur:=ShaderMaterial.new()
 var fanaux:Array[OmniLight3D]=[]
+var filet:=AudioStreamPlayer3D.new()
 var soleil:DirectionalLight3D
 var couvert:Array[Array]=[]
 var vue:=Vector3.INF
@@ -21,6 +27,26 @@ enum Portee { HORIZON, HERBE, ARBRE, LIANE }
 
 func construire(p:Node) -> void:
 	prairie.shader=Sol
+	departs=p.plan.departs
+	for a:Array in p.plan.contour: contour.append(Vector2(a[0],a[1]))
+	for i in 3:
+		var s:Array=p.plan.rayons[i]
+		prairie.set_shader_parameter(["croix","ravin","marome"][i],Vector4(s[0],s[1],s[2],s[3]))
+	var abords:Dictionary=p.plan.abords
+	var barrieres:Array=abords.barrieres
+	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][0],barrieres[2][1]))
+	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
+	# Reprendre le son de bassin de la promenade, en source ponctuelle.
+	# La vallée et les galeries gardent leurs propres ambiances.
+	filet.stream=p.jeu.son.fontaine.stream
+	filet.position=Vector3(abords.abreuvoir[0],p.plan.pistes.croix[-1][2]+.67,abords.abreuvoir[1])
+	filet.max_distance=13.
+	filet.unit_size=1.6
+	filet.volume_db=-9.
+	filet.panning_strength=.72
+	p.salle.add_child(filet)
+	var l:Dictionary=p.plan.largeurs
+	prairie.set_shader_parameter("largeurs",Vector4(l.croix,l.ravin,l.marome,l.herbes))
 	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
 	feuilles.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	prairie.set_shader_parameter("bruit",p.monde.ambiance.bruit)
@@ -73,21 +99,35 @@ func construire(p:Node) -> void:
 		var lots:={}
 		var arbre:=nom.begins_with("Bosquet")
 		var liane:=nom.begins_with("Retombee")
-		var pres:=nom.begins_with("Herbes") or nom.begins_with("Gres")
-		var pas:=52. if liane or pres else 72.
-		var feuillage:=arbre or nom.begins_with("Herbes") or liane
+		var chaume:=nom.begins_with("Chaume")
+		var pres:=nom.begins_with("Herbes") or nom.begins_with("Gres") or chaume
+		var pas:=32. if chaume else (52. if liane or pres else 72.)
+		var feuillage:=arbre or nom.begins_with("Herbes") or liane or chaume
 		for t:Array in p.plan.motifs[nom]:
 			if nom=="Fanal":
 				var lanterne:OmniLight3D=p._foyer("ffa459",6.646,0.)
 				lanterne.position=Vector3(t[0],t[1]+2.943*t[5],t[2])
 				fanaux.append(lanterne)
-			var cellule:=Vector2i(floori(t[0]/pas),floori(t[2]/pas))
+			# Petits lots sur les versants, où les paquets de lianes se
+			# superposent dans trois étages de roche. L'indice 0 reste
+			# réservé à la grille courante de la vallée. Les portées et
+			# le nombre de plants de chaque espèce ne changent pas.
+			var pas_local:=pas
+			var strate:=0
+			if (arbre or liane or pres) and t[0]>765. and t[2]<-309.:
+				pas_local=16. if liane else (20. if arbre else 26.)
+				strate=1+floori(maxf(0.,t[1])/27.) if liane else 1
+			elif (arbre or pres) and ((t[0]<-138. and absf(t[2]-56.)<212.) or (t[2]>159. and absf(t[0])<246.)):
+				pas_local=36. if arbre else 32.
+				strate=1
+			var cellule:=Vector3i(floori(t[0]/pas_local),strate,floori(t[2]/pas_local))
 			if not lots.has(cellule): lots[cellule]=[]
 			var axes:=Basis(Vector3.UP,-t[3])*Basis.from_scale(Vector3(t[4],t[5],t[6]))
 			lots[cellule].append(Transform3D(axes,Vector3(t[0],t[1],t[2])))
 		var enduit:bool=nom.begins_with("Maison") or nom.begins_with("Echoppe") or nom.begins_with("Marche")
-		for c:Vector2i in lots:
-			var plein:=_placer(p.salle,lots[c],b[nom],p.monde.enduit if enduit else (feuilles if feuillage else p.surface))
+		for c:Vector3i in lots:
+			var mat:Material=p.monde.enduit if enduit else (feuilles if feuillage else p.surface)
+			var plein:=_placer(p.salle,lots[c],b[nom],mat,chaume)
 			var loin:MultiMeshInstance3D
 			var type:=Portee.HORIZON
 			if arbre or liane:
@@ -96,24 +136,44 @@ func construire(p:Node) -> void:
 				type=Portee.ARBRE if arbre else Portee.LIANE
 			elif pres:
 				type=Portee.HERBE
+				if chaume:
+					loin=_placer(p.salle,lots[c],b[nom.replace("Chaume","Paille")],feuilles)
+					loin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			plein.visible=false
 			var limites:=plein.custom_aabb
 			if loin: limites=limites.merge(loin.custom_aabb)
-			couvert.append([limites.position,limites.end,plein,loin,type])
+			couvert.append([limites.position,limites.end,plein,loin,type,[lots[c],b[nom]] if chaume else []])
 
-func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material) -> MultiMeshInstance3D:
+func poser_volee(corps:StaticBody3D,plan_incline:Mesh) -> void:
+	# La rive haute et la rive basse de chaque volée sont parallèles à Z.
+	# La boîte pleine se trouve entièrement sous le rectangle de Blender.
+	# Sa face haute assure un appui continu sur toute la pente.
+	var cadre:=plan_incline.get_aabb()
+	var coin:=plan_incline.get_faces()[0]-cadre.get_center()
+	var pente:=Vector3(cadre.size.x,signf(coin.x*coin.y)*cadre.size.y,0.)
+	var u:=pente.normalized()
+	var n:=Vector3.BACK.cross(u)
+	var support:=BoxShape3D.new()
+	support.size=Vector3(pente.length(),.14,cadre.size.z)
+	var volume:=CollisionShape3D.new()
+	volume.shape=support
+	volume.transform=Transform3D(Basis(u,n,Vector3.BACK),cadre.get_center()-n*.07)
+	corps.add_child(volume)
+
+func _exemplaires(poses:Array,mesh:Mesh) -> MultiMesh:
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=mesh
 	mm.instance_count=poses.size()
+	for i in poses.size(): mm.set_instance_transform(i,poses[i])
+	return mm
+
+func _placer(parent:Node3D,poses:Array,mesh:Mesh,mat:Material,differe:=false) -> MultiMeshInstance3D:
 	var gabarit:=mesh.get_aabb()
 	var limites:AABB=poses[0]*gabarit
-	for i in poses.size():
-		var pose:Transform3D=poses[i]
-		mm.set_instance_transform(i,pose)
-		limites=limites.merge(pose*gabarit)
+	for pose:Transform3D in poses: limites=limites.merge(pose*gabarit)
 	var m:=MultiMeshInstance3D.new()
-	m.multimesh=mm
+	if not differe: m.multimesh=_exemplaires(poses,mesh)
 	m.custom_aabb=limites.grow(.20)
 	m.material_override=mat
 	m.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
@@ -163,6 +223,10 @@ func suivre(q:Vector3) -> void:
 	if q.distance_squared_to(vue)<16.: return
 	var recalcul:=not vue.is_finite()
 	vue=q
+	var source_proche:=q.distance_squared_to(filet.position)<18.*18.
+	if source_proche!=filet.playing:
+		if source_proche: filet.play()
+		else: filet.stop()
 	# Distance à la boîte réelle du lot, hauteur des falaises comprise. Une marge
 	# au retrait évite l'alternance de deux silhouettes en longeant une lisière.
 	var seuils:=[portee,herbes,detail,lianes]
@@ -172,11 +236,30 @@ func suivre(q:Vector3) -> void:
 		var loin:MultiMeshInstance3D=t[3]
 		var seuil:float=seuils[t[4]]
 		if proche.visible and not recalcul: seuil+=7.
-		proche.visible=d<=portee and d<=seuil
+		var actif:=d<=portee and d<=seuil
+		# Les brins détaillés des parcelles ne résident que dans la portée
+		# demandée. La géométrie commune reste dans la banque de la vallée.
+		var parcelle:Array=t[5]
+		if not parcelle.is_empty() and actif!=proche.visible:
+			proche.multimesh=_exemplaires(parcelle[0],parcelle[1]) if actif else null
+		proche.visible=actif
 		if loin: loin.visible=d<=portee and not proche.visible
 
 func position(id:int) -> Vector3:
+	if PISTES.has(id):
+		var a:Array=departs[PISTES[id]]
+		return Vector3(a[0],a[1],a[2])
 	return Vector3(0.,3.055,14.) if id==PLACE else Vector3(915.31,32.061,-403.)
 
+func direction(id:int) -> float:
+	if PISTES.has(id):
+		var a:Array=departs[PISTES[id]]
+		return atan2(-a[3],-a[4])
+	return 0. if id==PLACE else PI
+
 func au_bord(q:Vector3) -> bool:
-	return q.x< -234. or q.x>1084. or q.z< -454. or q.z>284.
+	var point:=Vector2(q.x,q.z)
+	for i in contour.size():
+		var pied:=Geometry2D.get_closest_point_to_segment(point,contour[i-1],contour[i])
+		if point.distance_squared_to(pied)<100.: return true
+	return false

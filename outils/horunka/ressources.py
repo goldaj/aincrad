@@ -97,7 +97,39 @@ def verifier_traversee(art=ART):
             or vallee["cotes"][0] != 32 or vallee["axe"][1][0] <= i
             or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
         raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
+    verifier_abords(art, vallee)
     print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")
+
+
+def verifier_abords(art, vallee):
+    """Contrôle léger lors de la livraison, sans dépendance de dessin."""
+    pistes = vallee["pistes"]
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 11
+            or set(pistes) != {"herbes", "croix", "marome", "ravin"}
+            or set(pistes) != set(vallee["largeurs"])
+            or set(vallee["departs"]) != {"croix", "herbes"}
+            or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
+            or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
+            or pistes["croix"][0][:2] != [0, 150]
+            or pistes["croix"][-1] != pistes["marome"][0]
+            or pistes["croix"][-1] != pistes["ravin"][0]):
+        raise ValueError("Urbus, vérifier les deux portes, la fourche et les sept ponts")
+    for cle, depart in vallee["departs"].items():
+        # Les points du plan sont en x, z, hauteur. Le départ est en x, hauteur, z.
+        if len(depart) != 5 or not all(math.isfinite(v) for v in depart):
+            raise ValueError("Départ incomplet à Urbus — " + cle)
+        position = [depart[0], depart[2]]
+        if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in pistes[cle])
+                or math.hypot(*depart[3:5]) == 0):
+            raise ValueError("Départ ou orientation à vérifier à Urbus — " + cle)
+    fond = art / "urbus/vallee_plan.png"
+    x, z = zip(*vallee["contour"])
+    with fond.open("rb") as f:
+        entete = f.read(24)
+    if (entete[:8] != b"\x89PNG\r\n\x1a\n" or len(entete) != 24
+            or struct.unpack_from(">II", entete, 16) != (max(x) - min(x), max(z) - min(z))
+            or not fond.with_suffix(".png.import").is_file()):
+        raise ValueError("Dimensions ou import du plan d’Urbus à vérifier")
 
 
 def verifier_couvert(monde=ART.parent / "monde"):

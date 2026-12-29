@@ -192,6 +192,7 @@ func carte_en_jeu(echelle: bool, manette: bool) -> void:
 func cacher() -> void:
 	fond.hide()
 	corps.hide()
+	if carte and carte.has_method("effacer") and souterrain=="Urbus": carte.effacer()
 	hud.actif = true
 	if mini: mini.visible=mini.ouverte
 	hud.queue_redraw()
@@ -686,7 +687,7 @@ func _zoom_urbus(quartier:bool) -> void:
 func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
 	if souterrain=="Urbus":
-		_zoom_urbus(i>=2)
+		_zoom_urbus(i>=2 and i<9)
 
 	carte.queue_redraw()
 	legende.text=t[3]
@@ -732,14 +733,15 @@ func _plan_passage() -> void:
 	if souterrain=="Urbus":
 		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.pas>1.6),false,true)
 	if dedans:
-		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2)
+		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2,carte.sur_crete(position_carte))
 	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
 	detail+=["64 marches","4 volées","Palier à 4,6 m",""][indice]
-	if souterrain=="Urbus": detail="%.0f m    ·    Falaise, prairie et ville"%d.longueur
+	if souterrain=="Urbus":
+		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Vallée d’Urbus    ·    Ville et premières pistes"
 	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
 	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
 	var ys:=177.
-	var pas_etape:=30 if d.stations.size()>7 else 34
+	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
@@ -759,8 +761,11 @@ func _plan_passage() -> void:
 	for j in acces.size():
 		var id:=int(acces[j])
 		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
-		var b:=_bouton(panneau,"  "+titre_acces,Rect2(644,562+j*47,395,41),func():point.emit(id),false,true)
-		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		var double_colonne:=acces.size()>2
+		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
+		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
+		if double_colonne: b.add_theme_font_size_override("font_size",15)
+		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
 	var depart:=0
 	if dedans:
@@ -771,7 +776,11 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
-	_voir_etape(depart,d.stations[depart])
-	if dedans and souterrain=="Urbus" and carte.ici.length()>166.: _zoom_urbus(false)
+	if carte.en_haut:
+		_zoom_urbus(true)
+		legende.text="À +40 m, les sept ponts relient le bord de la ville à la dalle centrale au-dessus de l’arche. Les lieux de la liste sont en contrebas."
+	else:
+		_voir_etape(depart,d.stations[depart])
+		if dedans and souterrain=="Urbus" and carte.ici.length()>166.: _zoom_urbus(false)
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
 	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

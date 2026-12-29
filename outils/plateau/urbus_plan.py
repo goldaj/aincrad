@@ -10,17 +10,49 @@ import numpy as np
 
 DOSSIER = Path(__file__).resolve().parents[2] / "docs/cartes/002-v1/donnees"
 CENTRE = (-1000, 0, -3950)
-# L'échantillonnage suit le sol des lacets et les deux nez du grand escalier.
+# Bord intérieur des parois, sens horaire sur le plan (sud en bas).
+# Seules deux encoches prolongent le rectangle de la 0.6.1.
+CONTOUR = [
+    [-244, -463],
+    [1094, -463],
+    [1094, 293],
+    [135, 293],
+    [135, 419],
+    [-135, 419],
+    [-135, 293],
+    [-244, 293],
+    [-244, 195],
+    [-389, 195],
+    [-389, -85],
+    [-244, -85],
+]
+# Mètres sur la V1. Garder derrière les limites quelques échantillons de sol
+# pour que la piste ne s'interrompe pas sous les yeux du promeneur.
+PORTEES = {"herbes": 250, "croix": 180, "ravin": 80, "marome": 125}
+
+
+def contient(x, z):
+    return (
+        sum(
+            (b <= z < d or d <= z < b) and x < a for (a, b), (_, d) in zip(CONTOUR, CONTOUR[1:] + CONTOUR[:1])
+        )
+        % 2
+        == 1
+    )
+
+
 EST = np.array(
     sorted(
         set(range(-1400, 2201, 25))
-        | set(range(-250, 1101, 5))
+        | set(range(-440, 1101, 5))
         | {*range(-63, -51, 2), *range(63, 102, 2), *range(107, 121, 2), -83 + 1000, 933}
     )
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 1501, 25)) | set(range(-470, 301, 5)) | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
+        set(range(-750, 1501, 25))
+        | set(range(-470, 466, 5))
+        | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
     )
 )
 
@@ -42,9 +74,22 @@ class Quartier:
     def __init__(self):
         troncons = lire("itineraires.json")["troncons"]
         self.routes = {k: [[*local(x, z), h] for _, x, z, h in v["points"]] for k, v in troncons.items()}
+        self.pistes = {}
+        self.sillons = {}
+        self.largeurs = {}
+        for cle, fin in PORTEES.items():
+            donnees = troncons[cle]
+            self.largeurs[cle] = donnees["largeur_m"]
+            abscisses = [p[0] for p in donnees["points"]]
+            self.pistes[cle] = self.routes[cle][: sum(d <= fin for d in abscisses)]
+            self.sillons[cle] = self.routes[cle][: sum(d <= fin + 36 for d in abscisses)]
+            assert 0 <= fin - abscisses[len(self.pistes[cle]) - 1] < 5
+            assert all(contient(x, z) for x, z, _ in self.pistes[cle])
         self.cime = lire("interieurs.json")["interiors"]["couronne"]
         self.rues = [
-            [local(*p) for p in rue["points"]] for rue in lire("traces.json")["rues"] if rue["bourg"] == "urbus"
+            [local(*p) for p in rue["points"]]
+            for rue in lire("traces.json")["rues"]
+            if rue["bourg"] == "urbus"
         ]
         with (DOSSIER / "implantations.csv").open(encoding="utf-8") as f:
             self.ouvrages = []
@@ -91,19 +136,38 @@ class Quartier:
         d = np.full_like(h, 1.0e6)
         chemin = np.zeros_like(h)
         cote = np.zeros_like(h)
-        voie = self.routes["prairie"]
-        for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
-            a, b = s - u, r - v
-            # Rechercher les points du voisinage du tracé dans une fenêtre bornée.
-            k = (slice(*SUD.searchsorted([v - 48, v + 48])), slice(*EST.searchsorted([u - 48, u + 48])))
-            dx, dz = x[k] - u, z[k] - v
-            f = np.clip((dx * a + dz * b) / (a * a + b * b), 0.0, 1.0)
-            ecart = np.hypot(dx - f * a, dz - f * b)
-            ok = ecart < d[k]
-            d[k][ok] = ecart[ok]
-            chemin[k][ok] = (t + f * (w - t))[ok]
-            cote[k][ok] = np.where(a * dz - b * dx < 0, -1.0, 1.0)[ok]
+        # L'ouest utilise le même écart signé que la prairie. Au sud les
+        # branches partagent un sommet, on les résout par fragment dans le jeu.
+        for voie in (self.routes["prairie"], self.sillons["herbes"]):
+            for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
+                a, b = s - u, r - v
+                # Rechercher les points du voisinage du tracé dans une fenêtre bornée.
+                k = (slice(*SUD.searchsorted([v - 48, v + 48])), slice(*EST.searchsorted([u - 48, u + 48])))
+                dx, dz = x[k] - u, z[k] - v
+                f = np.clip((dx * a + dz * b) / (a * a + b * b), 0.0, 1.0)
+                ecart = np.hypot(dx - f * a, dz - f * b)
+                ok = ecart < d[k]
+                d[k][ok] = ecart[ok]
+                chemin[k][ok] = (t + f * (w - t))[ok]
+                cote[k][ok] = np.where(a * dz - b * dx < 0, -1.0, 1.0)[ok]
         h += (chemin - h) * rampe((18.0 - d) / 12.0)
+        # Préserver la cote du chemin principal au départ commun sous la porte.
+        self.rayons = []
+        self.sud = np.full_like(h, 1.0e6)
+        for cle in ("croix", "ravin", "marome"):
+            voie = np.asarray(self.sillons[cle])
+            u, v = voie[0, :2]
+            a, b = voie[-1, :2] - voie[0, :2]
+            longueur = hypot(a, b)
+            # Ces trois tronçons de la V1 sont rectilignes à l'arrondi du mm.
+            ecarts = (voie[:, 0] - u) * b - (voie[:, 1] - v) * a
+            assert np.max(np.abs(ecarts)) / longueur < 0.003
+            self.rayons.append([u, v, a, b])
+            f = np.clip(((x - u) * a + (z - v) * b) / longueur**2, 0.0, 1.0)
+            ecart = np.hypot(x - u - f * a, z - v - f * b)
+            self.sud = np.minimum(self.sud, ecart)
+            cote_v1 = np.interp(f, np.linspace(0.0, 1.0, len(voie)), voie[:, 2])
+            h += (cote_v1 - h) * rampe((12.0 - ecart) / 8.0) * rampe((d - 4.0) / 6.0)
         r = np.hypot(x, z)
         h += (np.clip((43 - z) / 4.0, 0.0, 3.0) - h) * rampe((175.0 - r) / 21.0)
         # Le long de la pente, les deux portes de l'auberge se rejoignent à la
@@ -139,7 +203,14 @@ class Quartier:
         return float((f + g - 1) * h[j + 1, i + 1] + (1 - g) * h[j, i + 1] + (1 - f) * h[j + 1, i])
 
     def plan(self):
-        chemins = [[p[:2] for p in self.routes[k]] for k in ("ouest", "est", "eglise", "nord", "sucre", "cour")]
+        chemins = [
+            [p[:2] for p in self.routes[k]] for k in ("ouest", "est", "eglise", "nord", "sucre", "cour")
+        ]
+        # Le trait axial de la V1 passe au milieu des deux piédroits.
+        # Le guide de marche les contourne côté marché dès la sortie de l'arche.
+        for i, signe in ((0, -1), (2, 1)):
+            assert chemins[i][0] == [0, 0] and chemins[i][1] == [signe * 5, 0]
+            chemins[i][1:1] = [[signe * 1.4, 1.85], [signe * 4.12, 1.85]]
         stations = [
             [
                 "Porte de la falaise",
@@ -183,15 +254,41 @@ class Quartier:
                 -46,
                 "Depuis la rue ouest, suivre la venelle jusqu’à la part de gâteau suspendue.",
             ],
-            ["Colonne du nord", -9, -129, "Une large colonne abîmée marque le dégagement avant la porte nord."],
+            [
+                "Colonne du nord",
+                -9,
+                -129,
+                "Une large colonne abîmée marque le dégagement avant la porte nord.",
+            ],
             [
                 "Auberge de l’est",
                 70,
                 35,
                 "Depuis le parvis du temple, chercher le pignon bleu au sud-est et les lanternes sous l’auvent.",
             ],
+            [
+                "Hautes herbes",
+                *self.pistes["herbes"][44][:2],
+                "Passé la porte ouest, les premiers épis bordent la piste. La savane est encore loin.",
+            ],
+            [
+                "Carrefour des pâtures",
+                *self.pistes["croix"][-1][:2],
+                "Au sud d’Urbus, la piste se divise près de l’abreuvoir. Seuls les départs sont ouverts.",
+            ],
         ]
+        departs = {}
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1)):
+            x, z, _ = self.pistes[cle][i]
+            a, b, _ = self.pistes[cle][j]
+            departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
         return dict(
+            contour=CONTOUR,
+            ponts=[local(*ligne[0]) for ligne in [self.cime["spine"]] + self.cime["annexes"][1:]],
+            pistes=self.pistes,
+            rayons=self.rayons,
+            largeurs=self.largeurs,
+            departs=departs,
             nom="Plateau 002 · Urbus",
             centre=CENTRE,
             axe=[p[:2] for p in self.chemin],

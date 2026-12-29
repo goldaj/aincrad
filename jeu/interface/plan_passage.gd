@@ -14,12 +14,26 @@ var mini:=false
 var trace:=true
 var accent:=-1
 var emprise:Rect2
+var paysage:Texture2D
+var en_haut:=false
+# Pointes des traits de rappel. Le point d'intérêt conserve sa position réelle.
+const DECALAGES=[Vector2(-16,66),Vector2(-31,32),Vector2(0,0),Vector2(36,-8),
+	Vector2(-42,-18),Vector2(-8,-57),Vector2(53,26)]
+
+
+func effacer() -> void:
+	plan={}
+	en_haut=false
+	paysage=null
+	queue_redraw()
 
 func point(a:Array) -> Vector2:
 	return Vector2(a[0],a[1])
 
 func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	plan=d
+	en_haut=false
+	paysage=load("res://art/urbus/vallee_plan.png") if d.has("contour") else null
 	clip_contents=true
 	police=texte
 	mini=petit
@@ -27,6 +41,7 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	emprise=Rect2(point(plan.axe[0]),Vector2.ZERO)
 	for ligne:Array in [plan.axe]+plan.annexes:
 		for q:Array in ligne: emprise=emprise.expand(point(q))
+	for q:Array in plan.get("contour",[]): emprise=emprise.expand(point(q))
 	for a:Array in plan.pieces:
 		var s:=Vector2(a[2],a[3])
 		emprise=emprise.merge(Rect2(point(a)-s*.5,s))
@@ -46,7 +61,12 @@ func cadrer() -> void:
 func localiser(q:Vector2) -> Vector2:
 	return (q-centre)/pas+size*.5
 
-func suivre(p:Vector2,direction:float,niveau:int) -> void:
+func sur_crete(p:Vector3) -> bool:
+	if not plan.has("ponts") or p.y-plan.centre[1]<38.5: return false
+	return Vector2(p.x-plan.centre[0],p.z-plan.centre[2]).length()<172.
+
+func suivre(p:Vector2,direction:float,niveau:int,haut:=false) -> void:
+	en_haut=haut
 	ici=p-Vector2(plan.centre[0],plan.centre[2])
 	cap=direction
 	if niveau==2:
@@ -64,11 +84,38 @@ func _ligne(chemin:Array,rayon:float,c:Color) -> void:
 		if not zone.intersects(Rect2(pts[0],pts[1]-pts[0]).abs().grow(1.)): return
 	draw_polyline(pts,c,rayon,true)
 
+func _ponts() -> void:
+	# La silhouette des toitures reste lisible sous les sept voies hautes.
+	var q:=localiser(Vector2.ZERO)
+	draw_rect(Rect2(Vector2.ZERO,size),Color(ENCRE,.66))
+	for marge in [3.8,0.]:
+		var bord:bool=marge>0.
+		var couleur:=ENCRE if bord else (OR if trace else SOL)
+		draw_arc(q,148./pas,0.,TAU,224,couleur,4./pas+marge,true)
+		for a:Array in plan.ponts:
+			var u:=point(a).normalized()
+			draw_line(q,q+u*(148./pas),couleur,maxf(2.4,1.65/pas)+marge,true)
+		draw_circle(q,5./pas+marge*.54,couleur,true,-1.,true)
+	for a:Array in plan.ponts:
+		var b:=q+point(a).normalized()*(148./pas)
+		draw_circle(b,maxf(3.,1.8/pas),ENCRE,true,-1.,true)
+		draw_circle(b,maxf(1.7,1./pas),MENTHE,true,-1.,true)
+
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
-	var fond:=Color("183944")
-	var pas_grille:=25. if pas>.48 else 10.
+	var pistes:Dictionary=plan.get("pistes",{})
+	if plan.has("contour"):
+		var limites:=PackedVector2Array()
+		for q:Array in plan.contour: limites.append(localiser(point(q)))
+		if paysage:
+			draw_texture_rect(paysage,Rect2(localiser(emprise.position),emprise.size/pas),false)
+		else:
+			draw_colored_polygon(limites,Color("15363b"))
+		limites.append(limites[0])
+		draw_polyline(limites,Color("62928f"),1.7,true)
+	var fond:=Color("48717450") if not pistes.is_empty() else Color("183944")
+	var pas_grille:=50. if paysage and pas>1.6 else (25. if pas>.48 else 10.)
 	for i in 2:
 		var u:=Vector2.RIGHT if i==0 else Vector2.DOWN
 		var v:=Vector2.DOWN if i==0 else Vector2.RIGHT
@@ -81,7 +128,10 @@ func _draw() -> void:
 		var teinte:=Color("365763") if bord else SOL
 		for chemin:Array in plan.annexes:
 			_ligne(chemin,maxf(3.2,plan.secondaire/pas)+marge,teinte)
+		for cle:String in pistes:
+			_ligne(pistes[cle],maxf(3.2,plan.largeurs[cle]/pas)+marge,teinte)
 		_ligne(plan.axe,maxf(4.,plan.largeur/pas)+marge,teinte)
+		if paysage and pas>1.6: continue
 		for salle:Array in plan.pieces:
 			var q:=localiser(point(salle))
 			var s:Vector2=Vector2(salle[2],salle[3])/pas+Vector2.ONE*marge
@@ -117,24 +167,40 @@ func _draw() -> void:
 		for j in 8:
 			var q:Vector2=localiser(p+u*a[4]*(j/7.-.5))
 			draw_line(q-v,q+v,ENCRE,1.,true)
-	if trace:
+	if trace and not (en_haut and pas<1.6):
 		_ligne(plan.axe,3.8,Color("524729"))
 		_ligne(plan.axe,2.,OR)
+		for cle:String in pistes:
+			_ligne(pistes[cle],3.7,Color("524729"))
+			_ligne(pistes[cle],2.,OR)
+	if plan.has("abords") and pas<1.6:
+		for b:Array in plan.abords.barrieres:
+			var q:=localiser(point(b))
+			var v:Vector2=Vector2.from_angle(b[2]+PI*.5)*b[3]*.5/pas
+			draw_line(q-v,q+v,ENCRE,4.,true)
+			draw_line(q-v,q+v,OR,1.9,true)
+	var crete:=en_haut and pas<1.6
+	if crete: _ponts()
 	for i in plan.stations.size():
+		if crete and (mini or accent<0): break
+		if crete and i!=accent: continue
 		var t:Array=plan.stations[i]
 		var q:=localiser(Vector2(t[1],t[2]))
-		if mini and plan.has("batiments") and pas>1.6 and i>1 and i!=4: continue
+		if mini and plan.has("batiments") and pas>1.6 and i>1 and i<9 and i!=4: continue
 		var r:=8. if mini else (15. if i==accent else 11.)
 		if not Rect2(Vector2.ZERO,size).grow(-r).has_point(q): continue
-		if not mini and plan.has("batiments") and pas>1.6 and i>1:
-			var decal:Vector2=[Vector2(0,51),Vector2(-12,33),Vector2(1,2),Vector2(36,2),Vector2(-34,-23),Vector2(-2,-56),Vector2(55,29)][i-2]
-			var cible:=localiser(Vector2.ZERO)+decal
-			draw_line(q,cible,OR,1.3,true)
-			q=cible
-		if not mini and ici.is_finite() and q.distance_to(localiser(ici))<26.:
-			var etiquette:=q+Vector2(29. if q.x<size.x*.5 else -29.,0)
-			draw_line(q,etiquette,OR,1.6,true)
-			q=etiquette
+		if not mini:
+			var cible:=q
+			if paysage and pas>1.6:
+				if i>1 and i<9: cible=localiser(Vector2.ZERO)+DECALAGES[i-2]
+				if i==9: cible=q+Vector2(-19.,35.)
+				if i==10: cible=q+Vector2(-51.,18.)
+			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
+				cible+=Vector2(34. if cible.x<size.x*.5 else -34.,0.)
+			if cible!=q:
+				draw_line(q,cible,Color("c5e0d1"),1.25,true)
+				draw_circle(q,2.4,Color("c5e0d1"),true,-1.,true)
+				q=cible
 		var porte:bool=i==0 or (i==plan.stations.size()-1 and plan.reperes.size()>1)
 		var encre:=OR if porte else Color("dfede4")
 		if porte: draw_circle(q,r+3.4,OR,false,1.3,true)
@@ -146,7 +212,13 @@ func _draw() -> void:
 	draw_line(Vector2(23,36),Vector2(23,57),OR,1.65,true)
 	draw_colored_polygon([Vector2(23,31),Vector2(19,40),Vector2(27,40)],OR)
 	if plan.has("batiments") and pas>1.6:
-		draw_string(police,localiser(Vector2.ZERO)+Vector2(83,14),"Urbus",HORIZONTAL_ALIGNMENT_LEFT,93,15,OR)
+		var urbus:=localiser(Vector2.ZERO)
+		draw_string(police,urbus+Vector2(-54,-79),"Urbus",HORIZONTAL_ALIGNMENT_CENTER,100,16,OR)
+		var falaise:=localiser(point(plan.axe[0]))
+		draw_string(police,falaise-Vector2(80,33),"Falaise  ·  +32 m",HORIZONTAL_ALIGNMENT_CENTER,160,14,OR)
+		if plan.has("contour"):
+			draw_line(Vector2(size.x-191,size.y-28),Vector2(size.x-158,size.y-28),Color("62928f"),2.,true)
+			draw_string(police,Vector2(size.x-150,size.y-23),"Limite de la visite",HORIZONTAL_ALIGNMENT_LEFT,148,14,Color("a7d2ca"))
 	var bas:=Vector2(23,size.y-28.)
 	var longueur:=200. if plan.has("batiments") and pas>1.6 else 50.
 	draw_line(bas,bas+Vector2.RIGHT*longueur/pas,OR,2.)

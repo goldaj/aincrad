@@ -1,0 +1,138 @@
+"""Fond du plan de marche du 002. Un pixel par mètre dans le repère local.
+
+Recalculer après urbus_blender.py. La fenêtre, les plantations et l'axe du
+premier escalier viennent de la scène. Tracé, légende et repères restent
+vectoriels dans Godot et suivent le joueur aux différentes échelles.
+"""
+
+import argparse
+import json
+from pathlib import Path
+from math import cos, sin, tau
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from urbus_plan import CONTOUR, EST, SUD, Quartier, contient
+
+
+def fond(plan):
+    q = Quartier()
+    # Les poses et les lampes viennent de Blender. Les données géographiques
+    # doivent encore coïncider avec la V1 au moment du contrôle du fond.
+    attendu = q.plan()
+    attendu["centre"] = list(attendu["centre"])
+    for cle, valeur in attendu.items():
+        if cle not in {"lumieres", "motifs"} and plan.get(cle) != valeur:
+            raise ValueError(f"Rebâtir les volumes d’Urbus avant le fond du plan ({cle})")
+    x0, z0 = np.min(CONTOUR, axis=0)
+    x1, z1 = np.max(CONTOUR, axis=0)
+    x, z = np.arange(x0, x1) + 0.5, np.arange(z0, z1)[:, None] + 0.5
+    i, j = EST.searchsorted(x) - 1, SUD.searchsorted(z) - 1
+    a, b = (x - EST[i]) / (EST[i + 1] - EST[i]), (z - SUD[j]) / (SUD[j + 1] - SUD[j])
+    # Même diagonale que le terrain et son contact dans la scène.
+    h = np.where(
+        a + b < 1,
+        (1 - a - b) * q.h[j, i] + a * q.h[j, i + 1] + b * q.h[j + 1, i],
+        (a + b - 1) * q.h[j + 1, i + 1] + (1 - a) * q.h[j + 1, i] + (1 - b) * q.h[j, i + 1],
+    )
+    dz, dx = np.gradient(h)
+    ombre = np.clip((dx + dz) * 0.55, -0.59, 0.48)
+    altitude = np.clip((h + 3.0) * 0.124, 0, 1.3)
+    relief = 1.0 + ombre + 0.23 * altitude
+    encre = np.asarray([27, 60, 62]) * relief[:, :, None]
+    encre += np.array([4.0, 4.0, 0.5]) * np.cos(h[:, :, None] * 1.57)
+    terrain = Image.fromarray(encre.clip(0, 255).astype("uint8"))
+
+    def pixel(x, z):
+        return round(x - x0), round(z - z0)
+
+    botanique = Image.new("RGBA", terrain.size)
+    crayon = ImageDraw.Draw(botanique)
+    for nom, lot in plan["motifs"].items():
+        arbre = nom.startswith("Bosquet")
+        if not (arbre or nom.startswith("Chaume")):
+            continue
+        for u, _, v, angle, e, _, _ in lot:
+            if not contient(u, v) or u * u + v * v < 150**2:
+                continue
+            r = (6.3 if "Ombelle" in nom else 3.9) * e if arbre else 2.6 * e
+            x, z = pixel(u, v)
+            crayon.ellipse(
+                (x - r + 1, z - r + 2, x + r + 1, z + r + 2),
+                (9, 35, 39, 171) if arbre else (137, 113, 51, 121),
+            )
+            crayon.ellipse((x - r, z - r, x + r, z + r), (50, 99, 83, 204) if arbre else (187, 158, 78, 172))
+    terrain.paste(botanique, mask=botanique.getchannel("A"))
+    terrain = terrain.filter(ImageFilter.GaussianBlur(0.62))
+    dessin = ImageDraw.Draw(terrain)
+    # Profil simplifié des 41 pans de la falaise (Urbus.paroi). La route
+    # de l'escalier reste le tracé interactif, dessiné par le lecteur.
+    x, z = plan["axe"][0]
+    for i in range(-20, 21):
+        u, v = x + 8 + i * 7.8, z - 9 - 0.21 * i * i
+        points = [
+            pixel(u + a, v + b) for a, b in [(-6, -34), (5, -34), (6, -3), (3, 3 + i % 2), (-3, 4), (-5, 1)]
+        ]
+        dessin.polygon(points, fill=["#72533c", "#835f45", "#795937"][i % 3])
+        dessin.line(points[2:], fill="#b68e64", width=3)
+    # Donner un repère de circulation à courte portée, notamment dans les
+    # allées entre les clôtures. Les trois traverses marquent la fin des pistes.
+    lieux = plan["abords"]
+    for a, b, _ in lieux["clotures"]:
+        dessin.line([pixel(*a), pixel(*b)], fill="#be985f", width=1)
+    for u, v, r in lieux["gres"]:
+        dessin.polygon(
+            [pixel(u + r * 0.55 * cos(i * tau / 7), v + r * 0.392 * sin(i * tau / 7)) for i in range(7)],
+            fill="#94664c",
+            outline="#d0915b",
+        )
+    for cle, teinte, w, h in [
+        ("abreuvoir", "#7adbd7", 1, 2),
+        ("poteau", "#f1ce7c", 1, 1),
+        ("sechoir", "#dbb658", 2, 1),
+    ]:
+        u, v = pixel(*lieux[cle])
+        dessin.rectangle((u - w, v - h, u + w, v + h), fill=teinte)
+    # La couronne d'Urbus se distingue du relief naturel de la vallée.
+    x, z = pixel(0, 0)
+    for r, col in ((152, "#805b43"), (149, "#d1a26f"), (143, "#395b60")):
+        dessin.ellipse((x - r, z - r, x + r, z + r), fill=col)
+    for u, v, w, d, angle in plan["batiments"]:
+        dessin.polygon(
+            [
+                pixel(
+                    u + i * w * cos(angle) - j * d * sin(angle), v + j * d * cos(angle) + i * w * sin(angle)
+                )
+                for i, j in [(-0.5, -0.5), (-0.5, 0.5), (0.5, 0.5), (0.5, -0.5)]
+            ],
+            fill="#827663",
+        )
+    # Les sept axes complets se superposent en vectoriel à hauteur de pont.
+    for u, v in plan["ponts"]:
+        dessin.line([pixel(0, 0), pixel(u * 0.25, v * 0.25)], fill="#89947f", width=2)
+
+    masque = Image.new("L", terrain.size, 0)
+    ImageDraw.Draw(masque).polygon([pixel(*p) for p in CONTOUR], fill=255)
+    terrain.putalpha(masque)
+    return terrain
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier", action="store_true")
+    args = parser.parse_args()
+    jeu = Path(__file__).resolve().parents[2] / "jeu"
+    cible = jeu / "art/urbus/vallee_plan.png"
+    image = fond(json.loads((jeu / "monde/urbus.json").read_text(encoding="utf-8")))
+    if args.verifier:
+        with Image.open(cible) as source:
+            if source.size != image.size or source.tobytes() != image.tobytes():
+                raise SystemExit("Fond des abords à régénérer")
+    else:
+        image.save(cible, compress_level=9)
+    print("Plan d’Urbus", image.size)
+
+
+if __name__ == "__main__":
+    main()
