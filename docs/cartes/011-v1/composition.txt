@@ -1,0 +1,76 @@
+titre|Les lumières de Taft
+accroche|À la tombée du jour, les fenêtres de Taft se reflètent sur les pavés du bassin. Une rivière à trois bras longe le piémont. Les mines traversent la montagne vers le pays des marais.
+choix|Je retiens l’implantation de piémont proposée par Catsy pour les abords de Taft. La crête de Weilan sépare deux versants. La rivière en Y reste en dehors de la ville. Le passage au canal est placé en retrait de la rue comme hypothèse distincte du bassin. L’affectation des intérieurs à cette rue reste incertaine.
+reserve|Maintenir deux étages de baies quadrillées sur une chaussée en courbe et l’arbre planté juste dehors. Garder la lumière froide du quai séparée des reflets ambrés du bassin. La maison dont la clé passe par l’auberge reste sans emplacement. Vérifier les deux bouches de la mine, le dégagement de la porte et la visibilité du ruisseau depuis le sentier.
+sol pres 26 39 21 cuivre
+p seuil 3540 2050 seuil 11 1 11/16 -|Escalier des hauteurs|Les marches du dixième rejoignent un chemin de berger au bord de la forêt.
+p taft 2150 2190 rond 326 1 39/78 2,F007|Taft|Une courbe pavée suit le bassin. Les toits de tuile prolongent les deux niveaux de baies quadrillées. Le placement au sud-est est inspiré de Catsy.
+p bassin 2150 2190 eau 24 3 65/75 2|Bassin de la rue courbe|Le couronnement de pierre suit le reflet des lanternes. La forme complète du bassin sur le plan est extrapolée.
+p portail 2187 2190 portail 6 3 10/14 -|Les deux colonnes|La place du portail s’élargit sur le côté oriental du bassin.
+p auberge 2090 2095 auberge 14 2 41/62 1,3,5,6,8|Auberge de Taft|La façade donne sur une ruelle. L’arbre extérieur est le repère du souvenir. Le comptoir et la chambre à l’étage sont des rapprochements à vérifier.
+p arbre 2107 2104 arbre 6 3 58/42 1|L’arbre de l’auberge|Je place le tronc à côté du perron pour que les branches apparaissent dans la fenêtre. La variété est libre.
+p quai 2260 2358 pont 11 2 25/50 4,6,7,9|Le quai bleu|J’attribue au quartier ce passage sous un pont bas. Les plans du canal ne répètent pas le cartouche de Taft. Aucun conduit ne le relie au bassin.
+p lisiere 1830 2210 porte 13 2 21/34 F007,F031|Porte du piémont|La porte de Taft s’ouvre sur le bras de rivière proposé par Catsy. Les degrés devant la poterne reprennent une idée de Sword Art Offline.
+p bois 2690 1660 bois 482 2 26/37 F007|Taftwood|Le peuplement de la carte de Catsy devient ici une futaie de feuillus. La rivière reste bien distincte de l’eau urbaine.
+p fourche 1080 2040 eau 38 1 23/32 F007|Les trois bras|Le tracé en Y relie les collines et un plan d’eau au midi. Le sens de l’écoulement reste un choix local.
+p haut 1800 535 hameau 132 2 20/28 F007|Highcroft|Les maisons de la proposition de Catsy occupent une corniche de pâtures au-dessus d’un affluent.
+p migrants -1030 3150 port 147 2 21/28 F007|Migrant Village|La rive méridionale porte un hameau imaginé par Catsy. L’embarcadère est à l’écart du passage des mines.
+p seuil-mine 460 338 forge 22 2 8/14 -|Atelier du col|Le long bâtiment couvert reçoit les wagonnets à l’entrée de la galerie.
+p weilan -1600 1620 pic 302 1 19/39 F008|Crête de Weilan|D’après la carte de Catsy, la montagne coupe le plateau en deux. Les passages vers la tour rejoignent les mines.
+p mines 346 210 mine 45 1 21/36 F008|Mines de Weilan|Le grand linteau de pierre rouge marque le début de la traversée. La pente du terrain en coupe ne donne pas celle du souterrain.
+p sortie -490 -470 grotte 42 2 15/24 F008|Bouche du versant nord|Le projet fait ressortir les rails au-dessus des tourbières. Le raccord des deux bouches est une interprétation.
+p marais 1170 -2380 marais 420 1 24/31 F008|Tourbières hautes|La trace humide de la carte de Catsy se déploie entre le lac du nord et le glacis du fort.
+p fort 1570 -3360 fort 131 2 21/29 F008|Fort du lac|Le fort proposé par Catsy est placé en balcon sur le deuxième bassin. Une chaussée suit le pied du talus.
+p ile -960 -2570 eau 590 2 18/26 F008|Lac des deux pentes|L’anse du nord est délimitée par une moraine. Les étangs des tourbières restent en contrebas.
+p lavoir 3710 -220 hameau 108 2 7/12 -|Hameau des vannes|Les canaux de bois contournent les prairies de l’est pour longer les granges du vallon.
+p carriere -3250 420 ruine 121 2 6/11 -|Carrière des linteaux|Des blocs abandonnés signalent la dernière rampe de la carrière rouge.
+p cour -2120 -1430 enclos 183 2 8/13 -|La longue cour|Un enclos à deux portails permet d’abriter le dernier relais avant la tour.
+p tour -3390 -2210 tour 52 1 13/16 -|Tour du second versant|La sortie nord-ouest est un choix de projet. Le fût sombre domine la clairière des pins.
+t 1 2 3|Des lumières aux mines
+r chemin 6 seuil 3060,1960 2750,2200 2440,2190 portail 2176,2164 2150,2152 2120,2162 2110,2190 lisiere 1440,1990 760,1490 680,970 seuil-mine@427,350 mines|La rue du bassin et le sentier des mines
+r souterrain 5 mines 240,90 40,115 -222,-151 -244,-390 sortie|La grande galerie
+r chemin 7 sortie -930,-1190 -1430,-1270 cour -2690,-1710 -3020,-2030 tour|Vers la tour
+r rue 4 2120,2162 2120,2116 2089,2116|La ruelle de l’arbre
+r sentier 4 2440,2190 2330,2260 quai 2160,2420 1990,2370 lisiere|Le retour du quai
+r sentier 4 1440,1990 1770,1300 haut 2380,260 3130,-370 lavoir 3540,840 bois 2440,2190|Les pâturages de la lisière
+r chemin 5 760,1490 550,2060 -50,2630 migrants -1750,2700 -1900,2220|Le hameau du lac
+r sentier 4 sortie 270,-930 720,-1420 1210,-1530 1520,-1860 1720,-2750 fort|La levée des tourbières
+r chemin 4 fort 650,-3350 -180,-3650 -1900,-3390 -2370,-2480 cour|Le chemin de la moraine
+r sentier 3 -1430,-1270 -1950,-805 -2510,-260 carriere|Les derniers linteaux
+l rond 2150 2190 23 23 0
+e 29 2010,-410 1440,460 1180,980 1440,1410 fourche 695,2980 880,3940 1220,4480
+e 25 fourche 380,2020 -50,2210 -885,2460
+l lac -980 2430 604 452 -26
+l lac -960 -2570 973 625 6
+l lac 840 -2230 291 198 47
+l lac 1190 -2750 215 138 -21
+l lac 1150 -1850 184 127 36
+l lac 2020 -2640 176 132 87
+m crete 457 332 -3450,3370 -2440,2520 weilan -700,540 0,-130 690,-911 1780,-1630 2480,-2200 3400,-3120
+m pic 600 394 -2230,2200 1610,-1530
+m crete 660 118 3930,-1720 3280,-510 4210,270
+m colline 780 79 haut 2540,976 2900,1630
+m table 610 91 fort
+m crete 715 143 -2960,-920 -3950,-130 -3760,1380
+m talus 440 69 tour
+z foret 3040 1710 1080 1770 13
+z pins -3160 -1210 1070 1410 -35
+z marais 910 -2330 1380 864 -11
+z cuivre 342 -135 1450 628 -39
+z automne -1890 2950 1430 740 31
+z roc -3380 830 930 1400 -25
+z verger 720 1120 740 550 12
+f canal 9 2170,2395 quai 2300,2337 2340,2270
+f passerelle 4 2250,2342 2271,2375
+f gradin 5 1840,2180 1840,2235
+f gradin 5 1850,2180 1850,2235
+f cloture 2 1610,326 1850,284 2070,376 2070,542
+h taft 5 328 190
+h mines 19 49 90
+h sortie 18 55 95
+h tour 10 71 152
+
+v taft|Le reflet de Taft|La rue tourne avec la rive du bassin. Au premier coude, les lampes des fenêtres se dédoublent sur les pavés et sur l’eau.
+v auberge|L’arbre du perron|À la lumière du soir, la couronne rousse forme un second toit au-dessus de l’entrée de l’auberge.
+v lisiere|De l’autre côté du portail|Passé les deux battants, le chemin de terre suit les saules. Ce vallon prolonge librement les abords de Taft.
+v mines|La galerie du soir|Une lanterne se reflète dans les flaques. J’ai installé cette entrée de mine à l’endroit où le chemin rejoint la roche rouge.

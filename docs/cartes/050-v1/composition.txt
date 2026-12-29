@@ -1,0 +1,62 @@
+titre|Les quatre axes d’Algade
+accroche|Depuis le portail d’Algade, quatre chaussées se perdent dans un réseau d’échoppes, de toiles rouges et de câbles. Suivez la voie de l’ouest jusqu’au magasin ou descendez vers les petites tables de la ville basse.
+choix|La place circulaire et ses quatre départs structurent le disque. Les voies se divisent en ruelles dans une ville plus petite que la Cité du Départ. Je place les logements à l’écart de l’échoppe de l’ouest. Les ateliers périphériques, les jardins de ravitaillement et le bassin de la plaine basse prolongent librement le commerce.
+reserve|Laisser le centre de la place visible depuis les quatre axes. Le portail métallique est dessiné pour une hauteur voisine de 5 m, avec une cote divergente à vérifier. Conserver les toiles et fils au-dessus du passage, l’escalier intérieur de l’échoppe et la venelle plus calme. Les douze places du petit restaurant doivent rester accessibles.
+sol automne 20 34 22 cuivre
+p seuil -2590 -490 seuil 12 1 11/16 -|Porte des caravanes|Les auvents de l’ouest se détachent derrière de longues écuries basses. La chaussée reste large jusqu’au premier coude.
+p algade 0 0 quartier 736 1 52/74 4,6,8,13,14|Algade|La vaste ville marchande tient dans un cercle d’un peu moins d’un kilomètre et demi de diamètre. Des étals encadrent les quatre grandes voies. Les impasses au revers des boutiques sont beaucoup plus calmes.
+p portail 0 0 portail 9 2 89/75 4,8,C236|Portail de métal|Une armature sombre cerne le passage immobile au milieu du disque de pierre. La cote française de 5 m est retenue pour le dessin.
+p rue -168 0 val 88 1 76/81 4,5,13,14|Rue des enseignes|L’axe de l’ouest longe des façades hautes et serrées. Des fils s’enchevêtrent entre les panneaux lumineux. Auvents rouges et lanternes rythment la descente.
+p boutique -315 -12 boutique 6 1 72/72 3,5,7,12,C241|Échoppe de l’ouest|Le stock encombre une petite surface de vente autour du comptoir. Un couchage sommaire est installé à ce niveau. L’escalier intérieur mène au séjour.
+p haut -315 -14 dalle 2 3 82/61 3,7,12,C241|Pièce au-dessus du stock|La volée d’escalier s’achève près de la table et du fauteuil à bascule. Je tourne les baies vers les toiles du marché. Le couchage de l’échoppe reste en bas.
+p forge -103 25 forge 10 2 40/45 5|Marteaux de la place|Des coups sont audibles depuis l’arrivée. Je dessine une cour d’atelier près du début de la rue sans prétendre en connaître la distance.
+p venelle 254 163 vue 30 1 42/72 1,9,10,15|Venelle des tonneaux|Les tuyaux passent devant un enduit usé. Au débouché du coude, plusieurs planches abritent des tonneaux au pied de la porte éclairée.
+p chambre 268 154 maison 6 2 34/71 1,7,9,16,17|Logement de la ruelle|Un lit simple longe le mur. La fenêtre en retrait éclaire la table et les placards. La rumeur du quartier reste audible la nuit.
+p cantine -233 487 boutique 6 2 45/65 11,C238,C239,C240|Les douze places|Dans la ville basse une entrée coulissante sous un rideau débouche sur deux tables de quatre places et un comptoir de quatre sièges.
+p venelles -394 264 val 155 2 51/63 4,6,13|Les passages marchands|La faible profondeur des îlots ménage des passages en travers des devantures. Les enseignes se repèrent depuis l’axe principal.
+p halles 0 -828 marche-couvert 98 2 8/14 -|Halles des étoffes|Des bandes de toile écrue signalent les échoppes du dehors. La route du nord les traverse à ciel ouvert.
+p granges -1620 -1310 hameau 155 2 7/12 -|Granges de l’ouest|Le gabarit d’une charrette donne sa largeur à la rue entre les bâtiments de stockage.
+p pont 1040 0 pont 22 2 8/12 -|Le pont des charrettes|Un pont large à parapets de pierre reçoit une voie dans chaque sens. Les boutiques s’arrêtent sur la rive de la ville.
+p tuiles 1570 -1150 bourg 208 1 7/12 -|Bourg des tuiliers|Les fours s’appuient à la colline couleur de rouille. Des traînées d’argile sillonnent les cours de séchage.
+p verger -1050 1460 vignes 124 2 7/12 -|Clos des pêchers|Des arbres de petite taille entourent la cour des paniers. Le sentier de livraison débouche au sud de la ville.
+p basse 621 2013 eau 390 2 7/14 -|Bassin de la ville basse|Les chemins de halage longent une berge plantée d’arbres, à distance des dernières terrasses.
+p moulin 1662 1080 moulin 20 2 8/13 -|Moulin des sacs rouges|La première aile est visible bien avant le porche. Les entrepôts s’échelonnent en descendant vers la rive.
+p gite 59 -2060 auberge 21 2 7/13 -|L’étape des halles|L’entrée tourne le dos au vent des cols. Les terrasses donnent au sud sur les halles en contrebas.
+p tour 2490 960 tour 55 1 11/15 -|Tour des quatre vents|Des chemins montent depuis les tuileries et la ville basse. Aux portes de la tour, une dernière placette s’ouvre sur la plaine marchande.
+t 1 2 3|Le grand axe d’Algade
+r dalles 8 seuil -1890,-375 -1460,-87 -950,0 -736,0|La route des caravanes
+r rue 12 -736,0 -415,0 -315,0 rue portail 254,0 506,0 736,0 pont|Les deux voies des marchands
+r dalles 8 pont 1480,0 1990,260 2250,668 tour|La chaussée orientale
+r rue 11 portail 0,-368 0,-736|La voie du nord
+r rue 11 portail 0,230 0,460 0,736|La voie du sud
+r chemin 6 0,-736 -140,-838 0,-1270 22,-1809 17,-2064 586,-2460 1410,-1840 tuiles 1480,0|Le marché aux terres cuites
+r chemin 5 -1890,-375 granges -946,-2010 17,-2064|La route des granges
+r sentier 3 254,0 254,66 218,78 218,148 250,148 venelle 254,186 301,202 301,230 506,230 506,0|Les ruelles derrière les étals
+r rue 4 0,460 -184,460 -184,488 -224,488|La ruelle du rideau
+r rue 4 -415,0 -415,185 -394,185 venelles -230,264 -230,230 0,230|Les détours des boutiques
+r chemin 5 0,736 -276,975 -492,1470 verger -1980,980 -1890,-375|Le retour du marché
+r chemin 5 -492,1470 -250,2280 290,2650 1200,2430 1700,1810 1690,1095 1990,260|Le tour du bassin
+r chemin 4 1690,1095 2070,1230 tour|La sente des sacs rouges
+e 32 900,-3120 780,-2130 1070,-1340 880,-730 pont 923,524 1107,1090 910,1620 basse 608,2670 637,3180
+l lac 621 2013 476 366 -16
+m colline 845 67 -1430,-1470 -2250,-710
+m pic 572 88 50,-2470 1490,-1710 1930,-920
+m crete 483 69 2310,-340 2220,391 2370,1250
+m colline 613 54 -1270,1250 -1350,2040
+z cuivre 1860 -920 953 1070 18
+z pres -1160 -921 703 1290 43
+z verger -1060 1310 937 875 0
+z cote 340 1870 892 1010 -21
+z foret 1520 1320 499 796 36
+z lande -81 -2250 896 725 14
+h algade 17 692 180
+h cantine 12 92 128
+h tour 40 71 112
+f champ 2 -1230,1700 -781,1456 -702,1530 -1160,1800
+f champ 2 -1120,1820 -670,1571 -618,1640 -1066,1900
+f haie 3 -1245,1690 -1060,1950 -574,1670
+
+v algade|Quatre chemins pour se perdre|Depuis la place circulaire, quatre grandes avenues fendent les toits d’Algade. En suivant la première à l’ouest, on rejoint les échoppes.
+v rue|La rue après la tombée du jour|Levez les yeux entre les enseignes. Les fils et les lanternes laissent tout juste passer un peu de ciel bleu.
+v boutique|Derrière la balance|Une petite balance occupe le comptoir. Des étagères jusqu’aux marches de l’escalier, chaque coin de l’échoppe sert au rangement.
+v venelle|Une autre lumière|À deux détours du marché, les grandes enseignes ont disparu. Une bande de jour glisse le long des tonneaux et du mur enduit.

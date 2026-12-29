@@ -1,0 +1,59 @@
+titre|Le chemin de la prairie bleue
+accroche|Des obélisques de Kamdet au seuil de la tour, la lumière passe du jaune de la brume aux ombres des vieux arbres. À la sortie du bois, le chemin file tout droit vers l’ouest à travers les fleurs bleu ciel.
+choix|Les deux trajets décrits permettent de retourner la marche. Je garde l’ouest des traductions anglaise et chinoise, la pierre rousse en bas et la galerie bleue plus haut. La tour conserve la salle de plan rectangulaire du roman traduit. Les rubans suspendus donnent une ambiance des circulations de l’animé. Leur tracé reste inconnu.
+reserve|Vérifier le talus de 3 m entre le bord du chemin et le poste d’observation, sans attribuer cette cote au buisson. Distinguer une demi-heure de traversée en forêt de la montée intérieure interrompue. Préserver la salle de repos entre deux murs, la double file de piliers et la sortie dans un angle avant l’escalier du 75ᵉ.
+sol foret 18 29 69 terre
+p seuil 1680 501 seuil 11 1 11/16 -|Porte du bois clair|Des pavés de grès pâle conduisent à la rue orientale. L’arrivée depuis le 73ᵉ est placée à l’écart du portail urbain.
+p kamdet 1270 -116 parvis 252 1 57/76 1,5,9,19|Kamdet|J’installe la ville sur la bordure est afin d’allonger la traversée du bois. La brume de la place est éclairée en jaune le matin.
+p portail 1270 -116 portail 9 2 76/67 1,5,9,19|Portail de l’esplanade|Le portail s’ouvre sur un espace clair. Le transfert depuis Algade ne trace aucune route entre les deux villes.
+p jumeaux 1362 -117 porte 12 2 61/76 19|L’arc aux deux tours|Deux tours carrées se répondent de part et d’autre de l’arc. Des toits de tuiles en retrait dégagent la perspective sur la place.
+p obelisques 1220 -116 vue 26 2 62/71 19|Allée des obélisques|Des monolithes de pierre pâle encadrent la sortie de l’esplanade. Leur rythme indique l’entrée de la chaussée de l’ouest.
+p sousbois 720 -334 bois 209 1 70/77 8,9,11,18|Le bois des vieux arbres|La brume prend la lumière rasante du soir. La piste ondule dans le couvert pour prolonger la marche entre la prairie et Kamdet.
+p talus 310 -120 bosquet 8 1 72/76 11,14,18,C254,C255|Talus du guetteur|Sur le bord nord du chemin, la hauteur du replat dépasse d’environ 3 m celle de la piste. Un arbuste à taille humaine suffit pour s’y abriter.
+p piste 310 -110 val 11 3 73/63 11,14,C255|Retour sur le chemin|Le sentier est ici à 26 m au-dessus du zéro de projet. Le bord du talus est à 29 m. Cette différence est locale.
+p troncs -48 104 bois 177 2 19/39 F066|Les troncs à lichens|Des taches vert gris détachent les premiers troncs de l’ombre du sous-bois. Elles suivent une suggestion de lecteur.
+p lisiere -735 -180 val 137 2 78/69 8,9,12,13|Sortie des arbres|Les dernières branches cadrent l’ouverture de la prairie. La courbe cesse ici et la route change de caractère.
+p prairie -1156 -180 val 351 1 81/77 8,12,13|Prairie des fleurs bleues|Le chemin droit traverse de petites fleurs bleu ciel vers l’ouest. Je garde l’horizon dégagé jusqu’au fût rouge brun.
+p porche -1590 -180 porte 17 2 70/79 8,10,12,13,20|Le portique dans la roche|Des colonnes appareillées marquent la transition entre la roche fracturée du pied et la tour. Des plaques de vert subsistent sur les ressauts.
+p tour -1680 -180 tour 83 1 85/78 2,4,8,10,12,13,20|Tour du labyrinthe|La masse cylindrique monte à la dalle. Le calcaire roux du dessin garde la teinte chaude commune aux lectures. En haut, une autre pierre diffuse une lueur froide.
+p repos -1655 -171 vue 15 3 53/68 6,15,17,25|Tour · Salle de repos|Dans la tour, un couloir ouvre sur une grande salle où deux murs se font face. Le point représente la superposition des niveaux, sans cote verticale ni numéro interne.
+p voies -1695 -155 vue 27 3 28/67 20,21,22,23,25|Tour · Voies suspendues|Les rubans blancs de l’animé se croisent entre des appuis aux stries colorées. J’en conserve l’ambiance dans les circulations, sans reconstruire le tracé de la carte cyan.
+p galerie -1656 -207 vue 12 3 55/72 10,16,23|Tour · Galerie supérieure|De minces nappes d’eau recouvrent le sol sous les deux files de piliers. Les pierres bleutées conduisent aux battants de fer.
+p salle -1707 -194 vue 31 2 58/69 3,7,10,16,17,28|Tour · Salle bleue|Au dernier niveau, une salle rectangulaire sépare la grande porte du centre. Le dégagement vers le 75ᵉ commence dans un coin. La position du point reste une adresse dans la tour.
+p mare 370 -1220 eau 257 2 6/11 -|Mare aux rayons|Une clairière au nord capte les derniers rais du jour. Le couvert descend jusqu’à la surface.
+p abri -735 -1190 tentes 45 2 7/12 -|Bivouac des fougères|Des toiles sombres suivent un demi-cercle au pied des grands arbres. Une ouverture donne sur le chemin du retour.
+p ferme 518 1180 hameau 130 2 7/14 -|Les toits de la brume|Des champs clairs entourent les granges. Un chemin de terre retourne à la ville par les flancs du bois.
+p vieux -1274 899 arbre 17 2 7/14 -|Le chêne fendu|Le premier tronc se penche au-dessus de la piste. L’autre garde un axe vertical jusqu’au premier couvert.
+p col -328 1510 pic 235 2 7/12 -|Crête des trouées|Des couloirs d’air clair découpent le brouillard entre deux lignes de roche sombre.
+t 1 2 3|De Kamdet à la tour
+r dalles 7 seuil 1410,273 1270,141 portail obelisques 1010,-116|La place de Kamdet
+r chemin 4 1010,-116 864,-183 sousbois 503,-331 400,-126 piste 230,-98 80,124 -212,174 -320,-92 -567,-224 lisiere|Le passage sous les arbres
+r rue 6 lisiere prairie porche tour|Tout droit vers l’ouest
+r sentier 3 1010,-116 808,-704 924,-1220 430,-1640 -232,-1440 abri -985,-710 lisiere|Le pourtour de la mare
+r chemin 4 1270,141 1161,858 ferme 14,1483 col -976,1278 -1258,928 -1060,335 prairie|Les prés au-delà du bois
+r sentier 3 80,124 312,486 30,936 ferme|Le chemin des granges
+r sentier 3 abri -1378,-1010 -1650,-503 porche|Le revers du labyrinthe
+l lac 370 -1220 294 239 22
+m crete 458 64 1050,-1430 220,-1740 -456,-1660
+m pic 434 85 -1340,-1103 -1790,-638 -1740,-206
+m colline 551 59 577,870 -85,640
+m crete 418 80 -1360,964 col 529,1630
+z brume 840 -417 906 547 -10
+z pins -437 -1066 632 752 10
+z pres 511 1211 763 484 13
+z fleurs -1200 -165 647 675 -5
+z bleu -1190 -190 470 414 0
+z cuivre -1750 -193 162 421 0
+z verger 1240 -110 370 381 -4
+f dalle 1 1208,-137 1378,-137 1378,-96 1208,-96
+h kamdet 18 237 130
+h 310,-110 26 4 9
+h 310,-120 29 3 7
+h prairie 12 250 140
+h tour 26 90 164
+n tour|Labyrinthe du 74ᵉ
+
+v kamdet|À travers la brume de Kamdet|Les obélisques bordent la chaussée. Au-delà des deux tours carrées, la route s’efface dans la lumière du matin.
+v talus|Au creux des racines|Vu de haut, le chemin disparaît sous les branches. À hauteur du talus, on distingue encore le coude qu’il dessine dans la mousse.
+v prairie|Le chemin des fleurs bleues|La ligne de dalles mène jusqu’au pied de la tour rouge. La prairie vient mourir au bord du seuil, dans l’ombre des colonnes.
+v voies|Un trait de lumière dans le vide|Derrière les colonnes sombres, la voie suspendue décrit une boucle d’un blanc éclatant. L’œil la retrouve tout en haut, à travers les piliers.

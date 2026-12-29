@@ -1,0 +1,66 @@
+titre|Le jardin des Fleurs
+accroche|À Floria, les allées entre les massifs de brique conduisent sous la cloche du portail. Au sud, le pont fleuri et deux files de peupliers annoncent la montée de la colline des Souvenirs. Au nord, les fleurs poussent plus haut que les arbres.
+choix|南 dans le roman japonais place la colline au sud. La lecture en chinois traditionnel permet d’y tourner l’arche. La forêt de fleurs géantes reste une excursion distincte au nord. Je prolonge le relief ondulé sur le reste du disque et j’utilise l’eau pour séparer les jardins des prairies.
+reserve|Conserver la cloche, les deux axes de brique, les fleurs blanches suspendues et les arbres denses des deux côtés de la route. Garder les vues sur le pont et sur la stèle éclairée au terme de la montée. Les bandes fleuries doivent suivre la pente. Leur ordre et les longueurs sont des choix de dessin.
+sol fleurs 18 23 25 tuile
+p seuil 2740 720 seuil 10 1 11/18 -|Seuil des volubilis|Un porche ajouré projette un quadrillage d’ombre sur les premières plates-bandes en terrasse.
+p floria 0 -305 jardins 324 1 54/76 3,5,8,10|Floria|Les axes de brique rouge traversent le bourg. Les façades et les terrasses disparaissent derrière les fleurs. Les baies évasées dans l’enceinte laissent voir les collines.
+p portail 0 -305 portail 7 2 81/83 3,5,8,10|Portail à la cloche|Deux colonnettes blanches portent la cloche au sommet des volutes pâles. Le portail commande les deux grandes allées.
+p fontaine 0 -243 fontaine 6 2 61/82 8,10|Fontaine aux massifs|Des parterres orange et bleus répondent à la pierre claire de la vasque. Les allées laissent passer les promeneurs de part et d’autre.
+p arche 0 17 arche 13 1 74/76 4,6|Arche aux fleurs blanches|De fines pièces d’acier argenté disparaissent sous les lianes. La porte s’ouvre au sud en direction de la colline. Le sens vient de la confrontation des textes.
+p avenue -65 703 val 160 2 64/76 2,4,9,11|Allée des peupliers|Les troncs forment deux files denses, puis s’écartent à l’approche du pont. Les collines restent visibles entre les cimes.
+p pont 50 1310 pont 18 1 76/80 2,4,9,11|Pont fleuri|Un tablier de pierre dallé se resserre entre deux garde-corps légèrement courbes. Le lit du ruisseau est élargi ici pour laisser les rives fleuries lisibles à l’échelle de l’allée.
+p bandes 128 1770 val 230 2 67/77 4,9|Les rubans de fleurs|Les dernières ombres verticales laissent place à des bandes de fleurs sinueuses. Elles montent autour de la colline.
+p souvenirs 0 2230 clairiere-ronde 47 1 89/76 1,4,9|Colline des Souvenirs|Au sommet de la colline du sud, une clairière circulaire concentre la lumière sur la pierre et les fleurs.
+p pierre 0 2230 borne 2 3 81/71 1,4,9|Pierre de la clairière|La tête est encochée. Les lignes claires du petit monument se détachent des fleurs. Le rayon du cercle tout autour reste à interpréter.
+p foret 236 -2080 bois 767 1 65/38 3,6|Forêt des fleurs géantes|Les hauts calices assombrissent le sentier au nord du bourg. Leur taille et leur nombre sont imaginés à partir de la mention dans les traductions.
+p lisiere -134 -1540 bois 194 2 20/30 F058|Lisière des hampes|Le sentier du nord coupe une lisière bien distincte de la colline. La séparation des deux promenades reprend la suggestion de lecture.
+p bassin -1840 277 eau 312 2 7/14 -|Les étangs à pétales|Deux petits étangs occupent les creux du jardin occidental. Les eaux de pluie en redessinent les franges.
+p pavillon -1830 -360 kiosque 11 2 8/14 -|Pavillon du parfum|Sous la toiture polygonale pendent des guirlandes d’herbes mises à sécher. Des haies basses séparent les parcelles.
+p rosier -2047 1410 bourg 138 2 7/12 -|Bourg des rosiers|Des treilles joignent les pignons au-dessus des ruelles. Un marché aux boutures donne sur les prairies.
+p verger 1370 -1280 verger 215 2 8/16 -|Vergers en éventail|Quatre sillons divergents distribuent l’eau aux petites parcelles au pied de la crête.
+p serres 1910 142 hameau 145 2 7/12 -|Les Serres du jour|De longues charpentes basses entre les maisons piègent le soleil du matin.
+p iris 1650 1890 val 267 2 8/14 -|Prés des iris|Les prés sont mouchetés de bleu le long d’une boucle du ruisseau. Ils passent au jaune sur les talus.
+p tour -2520 -1160 tour 54 1 9/13 -|Tour des graines|Au bout de la route ouest, une spirale de lierre grimpe sur la pierre blanche.
+t 1 2|La grande traversée de Floria
+r dalles 8 seuil 2360,290 serres 1150,-302 462,-305 portail|Les terrasses du matin
+r dalles 7 portail -332,-305 -960,-275 -1824,-340 -2230,-610 tour|Les jardins d’occident
+r rue 6 portail 10,-260 10,-231 0,-210 arche|L’allée de la fontaine
+r dalles 6 arche -53,312 avenue 13,1005 50,1220 pont 50,1390 bandes 163,1970 56,2074 souvenirs|La montée des Souvenirs
+r sentier 4 portail 0,-686 -150,-1168 lisiere foret 80,-2670 -778,-2500 -1490,-1730 tour|Le sentier des fleurs géantes
+r chemin 4 serres 1630,-527 verger 1045,-2010 foret|Le haut des vergers
+r chemin 5 serres 2190,794 2240,1350 iris 1110,2220 412,2090 163,1970|La sente bleue
+r sentier 4 souvenirs -720,2370 -1410,1980 rosier -2400,653 -2290,80 -1824,-340|La ronde des rosiers
+r chemin 4 rosier -1420,868 -892,612 -53,312|L’orée des étangs
+e 20 -3040,1160 -2090,1030 -1200,1170 -496,1110 50,1310 560,1260 1280,1500 1840,1460 2410,1110 3260,1330
+l lac -1840 277 260 360 -39
+l lac -1340 134 165 210 7
+m colline 905 110 0,2230
+m colline 670 64 -1150,2010 -2430,1010
+m colline 576 62 1900,1580 1380,720 2390,-350
+m colline 713 59 -2030,-1600 -340,-2300 730,-1880 2040,-1450
+z brume -560 811 352 613 -22
+z jardin 2 -324 755 498 20
+z foret 30 -2020 1250 683 8
+z verger 1709 -882 796 1146 28
+z bleu 1660 1920 642 470 -31
+z jardin -1824 125 772 1140 -20
+z fleurs -2143 1440 536 750 -13
+f parterre 1 -42,-290 -14,-290 -14,-255 -42,-255
+f parterre 1 42,-290 14,-290 14,-255 42,-255
+f parterre 1 -42,-230 -14,-230 -14,-194 -42,-194
+f parterre 1 42,-230 14,-230 14,-194 42,-194
+f haie 3 -2020,-249 -1700,-218 -1490,-310
+f haie 3 -2060,-220 -1700,-189 -1530,-258
+f haie 4 1360,-1270 1710,-1260
+f haie 4 1360,-1270 1660,-1110
+f haie 4 1360,-1270 1560,-990
+f haie 4 1360,-1270 1420,-934
+h floria 15 330 157
+h souvenirs 76 48 200
+h tour 38 62 170
+
+v floria|Sous la cloche de Floria|À travers les deux colonnes du portail, le bronze s’inscrit dans le bleu du ciel. Des fleurs orange et bleues bordent la place.
+v fontaine|La brique et les fleurs|Le rouge de l’allée conduit tout droit à la vasque. La courbe de l’enceinte se lit entre les arbres minces.
+v pont|La rivière aux deux murets|Entre les peupliers, les dalles prennent un peu de hauteur. Du milieu du pont, on distingue enfin la pente de l’autre rive.
+v souvenirs|Jusqu’au dernier ruban|Sur la colline du sud, les couleurs des parterres changent à chaque ondulation du terrain. La clairière est juste au sommet.

@@ -1,0 +1,112 @@
+titre|Les défilés de Rovia
+accroche|Quittez le pavillon par la passe sud-est. Entre les parois, l’eau claire mène à Rovia, puis le cours s’enroule autour du plateau avant d’atteindre la tour du sud.
+choix|Les neuf repères de la planche japonaise guident la composition. Le texte impose deux ouvertures à l’îlot. La jetée de Yofel s’ouvre au sud pour garder l’accostage décrit au retour et le petit appendice dessiné. Le défilé de la tour et le conduit sous la montagne restent deux passages distincts.
+reserve|Distinguer le plan des canaux de la coupe des fonds. Laisser 3 m au goulet de sortie, les quatre quais du portail, l’atelier plus bas que la rue et deux accès sur l’île de Yofel entre le ponton et les ailes du château. Préserver la vue depuis les bains sur la plage ouest. La grille de surface ne simule ni chute, ni courant, ni tirant d’eau.
+sol craie 35 64 42 terre
+p seuil -1080 -4140 ilot 15 1 88/85 5,6,8,37,41,43,C072,C073,C074,C281|Îlot de l’escalier|Une butte de 30 m porte le pavillon ouvert. La double porte de pierre au motif de barque domine le départ vers le sud.
+p arbre -1080 -4150 arbre 4 4 85/54 5,8|Grand feuillu|Un seul arbre au nord ombrage le pavillon. Les pierres basses sont couvertes de lichens.
+p entree -1130 -4090 eau 10 3 82/59 6,8|Défilé entrant|L’eau arrive du sud-ouest sous la brume des falaises. Le chenal est distinct de la sortie.
+p goulet -1030 -4080 eau 9 2 82/74 6,7,C075|Passe de trois mètres|Le dernier coude masque le débouché du défilé sur le courant principal.
+p canal-n -830 -3680 eau 32 2 72/56 7,38,C076|La rivière de l’est|Au débouché de la faille, l’eau tourne vers l’est. La voie de dessin s’élargit pour recevoir les gondoles.
+p quai-n 1040 -3240 jetee 15 2 78/68 9,22,C079,C080|Quai nord|Le quai s’étire sur une trentaine de mètres. Au sud commence l’axe des boutiques blanches.
+p rovia 1040 -2920 quais 308 1 84/81 2,3,9,10,12,20,22,35,38,41,42,45,C080|Rovia|Les canaux délimitent quatre quartiers dans une enceinte carrée. La place recouvre la croix d’eau. Les quais collectifs sont au nord et au sud.
+p logis 813 -3140 quartier-vue 56 3 78/40 10|Îlot des logis|Les cours les plus calmes occupent le quart nord-ouest, derrière un premier front de maisons.
+p theatre 1267 -3152 arene 50 3 78/48 10|Théâtre et parc|Dans le quart nord-est, des degrés de pierre descendent vers une scène à ciel ouvert.
+p marche 1267 -2698 marche-couvert 43 3 79/51 10,35|Marché de jour|Les toiles tendues dominent la rive sud-est. On garde le passage libre jusqu’au débarcadère privé.
+p auberge 812 -2698 auberge 13 3 78/48 10|Auberges du couchant|Les façades des auberges suivent les canaux du quartier sud-ouest.
+p chantier 963 -2683 forge 13 3 40/65 11,44,C081|Chantier naval|Le vestibule de la vieille maison dissimule la mise à l’eau en contrebas. Les palans restent en retrait du petit chenal.
+p porte 1040 -2600 porte 13 2 76/66 14,21|Porte d’eau sud|La passe collective débouche sur les rapides. Deux môles bas laissent passer la lumière.
+p ours 2230 -1760 bois 470 1 79/54 13,21,38,C082|Forêt des Ours|Des racines couvrent la corniche. La branche de l’ouest permet de rejoindre la ville.
+p ouest -3390 -1820 hameau 142 1 70/26 38|Village de l’ouest|Le village se tient au creux du premier grand virage. Des terrasses de pierre maintiennent les maisons au sec.
+p virage -3160 -1460 eau 95 2 67/43 38,41|Grand méandre|La boucle tourne vers le levant au pied de la falaise et rejoint le lac par deux resserrements.
+p caldeira 0 -170 eau 150 1 86/76 14,38,41,C077,C083|Lac de caldeira|Le bassin bleu franc de 300 m occupe la gorge juste au nord du centre. Le regard bute sur les parois verticales.
+p embranchement -1180 1220 eau 40 2 69/38 39,41|Goulet du croissant|Le bras occidental se resserre au point de rencontre du courant principal.
+p usco -2030 1610 radeaux 60 1 80/77 15,16,32,39,41,C084,C094|Usco|Douze cabanes sur radeaux et un restaurant central occupent le creux du croissant. Les planches de liaison forment un anneau souple.
+p conduit -520 450 grotte 27 2 43/32 2,39,41|Conduit souterrain|Le départ est sous la berge. La galerie rejoint le bassin de la forteresse en passant sous la bande de montagnes.
+p fort -2900 2970 fort 114 1 73/42 19,39,41|Forteresse du sud-ouest|Une terrasse rocheuse tient la place forte au-dessus du lac occidental.
+p fourche -740 2360 eau 48 2 68/48 16,19|Fourche du sud|La branche orientale file vers les brumes. En face, la tour grise se découvre en remontant le regard.
+p basalte 920 2040 gorge 59 2 55/67 16|Défilé de basalte|Strates noires et parois serrées bordent l’itinéraire vers le lac oriental.
+p brume 2190 2440 brume 130 2 55/58 16,31,C092,C093|Front de brume|Une seconde nappe blanche s’étend devant l’île. Sa ligne est proposée à l’intérieur du bassin.
+p plage 1900 2730 plage 94 3 71/67 30,C089,C090|Plage ouest|Les hauts-fonds frôlent le bois. Un cordon clair d’environ 200 m suit la rive du nord au sud.
+p yofel 2610 2690 chateau 127 1 83/76 4,17,18,19,23,24,28,29,30,40,C085|Château de Yofel|La cour en U s’ouvre vers le débarcadère. Quatre tours d’angle encadrent les ailes d’ardoise. Le côté ouest reçoit la salle à manger et les bains regardent la grève.
+p jetee 2610 2920 jetee 38 3 72/65 17,28,40|Jetée de la lanterne|Les derniers mètres se font depuis le sud après un détour par l’ouest de l’île. La terrasse est en blocs de granit.
+p village -850 4160 hameau 102 2 61/29 19,39|Dernier village|Ce groupe de toits se tient à l’ouest du chenal terminal. Le chemin longe le bord des falaises.
+p port -240 4310 jetee 24 2 61/55 25,32|Quai du canyon|Une entaille de la paroi abrite le quai maçonné au bas de l’escalier.
+p tour -180 4510 tour 108 1 83/65 19,25,26,32,33,34,36,C095,C099|Tour du sud|Un court chemin remonte du débarcadère. Au sommet, le vestibule circulaire précède la chambre rectangulaire et son colimaçon.
+p source -2760 -3220 chute 40 2 6/10 -|Rideau des fougères|La rivière d’entrée prend naissance au pied de trois gradins tombant vers une vasque verte.
+p ermitage -3870 70 temple 26 2 6/10 -|Oratoire des pluies|Un petit toit de cuivre protège le bassin de collecte à la rupture de pente.
+p poisson 3510 -1120 radeaux 46 2 5/9 -|Viviers des collines|Des passerelles de service ceinturent les claies flottantes sur un lac étroit.
+p phare 3790 790 phare 24 2 8/14 -|Fanal de pierre|Des marches en colimaçon s’enroulent autour d’une colonne qui marque le dernier tournant avant le lac.
+p pins -3830 1750 bois 190 2 4/8 -|Pins de la corniche|Les arbres s’accrochent au bord d’une table éventrée par les galeries.
+t 1 2 5 6 7 13|De l’îlot à la tour
+r barque 3 seuil -1065,-4120|L’embarquement au bord du pavillon
+r canal 3 -1065,-4120 goulet -975,-3990 -1020,-3860 canal-n|Le défilé de sortie
+r canal 28 source -2170,-3270 -1640,-3780 -1340,-3970 entree -1100,-4130|Vers le pavillon
+r barque 3 -1100,-4130 -1097,-4118 -1083,-4112 -1065,-4120|Contour de l’îlot
+r canal 36 canal-n -170,-3610 620,-3760 1020,-3530 quai-n|L’approche de Rovia
+r canal 18 quai-n rovia porte|Le canal des boutiques
+r canal 52 porte 1050,-2170 240,-1910 -960,-2190 -2560,-2400 virage -2220,-770 -730,-970 10,-690 caldeira -120,160 conduit -880,820 embranchement -1030,1700 fourche -440,3320 -580,3850 port|Les rapides et le grand coude
+r canal 21 embranchement -1590,1240 -1750,1460 usco|Au village des radeaux
+r canal 43 fourche -190,2480 160,2190 basalte 1470,1890 1750,2100 brume|La voie des brumes
+r barque 4 brume 2260,2710 2310,2970 2490,3100 jetee|L’accostage par le sud
+r dalles 6 jetee 2610,2830 yofel|La terrasse de granit
+r souterrain 8 conduit -1410,1090 -2100,2140 -2530,2670 fort|Sous les parois du couchant
+r chemin 5 port -160,4380 tour|Depuis le débarcadère
+r sentier 3 -580,3850 village|Le village dans la faille
+r sentier 4 1348,-2920 1730,-2630 1640,-2120 ours|La sortie vers le bois
+r sentier 4 virage ouest -3830,-1050 ermitage@-3904,70 -4010,980 pins|La corniche occidentale
+r canal 31 1470,1890 2140,1120 2960,850 3180,110 3040,-640 poisson|Le chenal des viviers
+r sentier 3 2960,850 3470,620 phare@3762,790|Montée au fanal
+r canal 18 732,-2920 rovia 1348,-2920|Les deux quais privés
+l bassin -1080 -4140 42 39 0
+l ile-nette -1080 -4140 15 15 0
+l lac -2760 -3220 135 145 22
+l rond 0 -170 150 150 0
+l lac -2120 1620 460 570 15
+l ile -1730 1740 208 253 16
+l lac -2720 2800 565 411 25
+l ile-nette -2900 2970 219 153 20
+l lac 2610 2670 741 676 -4
+l ile-nette 2610 2690 193 161 0
+l lac 3510 -1120 285 680 -43
+e 10 886,-3224 886,-2616
+e 10 1194,-3224 1194,-2616
+e 10 736,-3074 1344,-3074
+e 10 736,-2766 1344,-2766
+f canal 10 886,-3224 886,-2616
+f canal 10 1194,-3224 1194,-2616
+f canal 10 736,-3074 1344,-3074
+f canal 10 736,-2766 1344,-2766
+f ponton 7 2610,2820 2610,2955
+m table 610 79 -3900,-2190 -2760,-2980 -1560,-3930
+m table 520 126 -420,-4140 1160,-4130 2250,-3570
+m crete 690 176 -3070,-2770 -1550,-2950 -90,-2490
+m table 610 102 1870,-2400 2820,-2030 3200,-1500
+m crete 480 108 -3720,-1070 -3070,-340 -980,-210 -290,-360
+m table 1040 135 580,-660 1590,-540 2760,-40
+m crete 590 212 -4380,640 -2970,730 -2640,1730 -1720,2590 -1300,3770
+m crete 481 163 -20,790 660,1220 1380,1060
+m table 630 140 1280,2600 890,3160 560,4130
+m crete 440 183 3540,1910 4160,470 4340,-1300
+z foret 2210 -1770 910 824 10
+z pins -3610 1300 660 1700 17
+z brume -3060 2700 680 980 -45
+z cote 3000 1000 1180 890 45
+z basalte 790 2200 1170 420 -22
+z roc -300 -4020 1403 540 12
+z jardin 2720 2710 335 240 0
+h seuil 38 282 230
+h seuil 3 19 24
+h rovia 3 411 221
+h ours 47 263 290
+h caldeira 40 270 228
+h yofel 10 126 80
+h 3510,2680 57 220 225
+h tour 8 113 172
+n seuil|Escalier venant du 3ᵉ
+n tour|Tour du labyrinthe
+
+v seuil|Un arbre au milieu du courant|Sous le pavillon, on entend l’eau de tous les côtés. Il faut contourner l’arbre pour distinguer la sortie entre les falaises.
+v rovia|Le canal des boutiques|La lumière a déjà gagné les façades blanches. Sous le pont, il reste un reflet turquoise et quelques anneaux de fer au ras de l’eau.
+v usco|À hauteur de gondole|Les planches des terrasses affleurent juste au-dessus du lac. Les toits d’Usco flottent au pied des cascades.
+v yofel|La dernière lanterne|En prenant le large vers le sud de l’île, la jetée apparaît enfin. Une lampe bleue s’allume devant les pierres de Yofel.

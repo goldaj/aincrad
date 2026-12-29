@@ -1,0 +1,68 @@
+titre|Collinia, le colisée et le dôme
+accroche|À Collinia, le portail débouche face au colisée ouvert sur le ciel. De larges canaux séparent les îlots de pierre claire. Au-delà des terrasses, la tour noire renferme une autre salle de largeur comparable, sous un dôme fermé.
+choix|Les grands blocs blancs, les temples, les canaux et le colisée devant le portail viennent du texte japonais. Je choisis deux volumes séparés. L’arène est en ville. Le dôme est tout en haut du labyrinthe. La route de surface qui les relie est inventée. Le transfert ponctuel jusqu’à la galerie ne constitue pas un chemin permanent.
+reserve|Distinguer ciel ouvert, piste ocre, couloirs grillés et accès opposés du colisée de la porte sombre, des deux files de colonnes et du dôme de la tour. Conserver les gradins uniquement dans le colisée. L’escalier axial intérieur ne fournit ni destination certaine ni hauteur des constructions.
+sol craie 19 29 24 terre
+p seuil -1680 -180 seuil 11 1 11/16 -|Porte du plateau clair|Les dernières marches venant du 74ᵉ donnent sur un tronçon de voie blanche. Le premier canal se devine derrière deux portiques.
+p collinia -410 0 quais 528 1 62/81 1,5,9,10|Collinia|Des îlots rectangulaires occupent un peu plus d’un kilomètre de côté. Les gros blocs équarris et les façades à colonnes se reflètent dans les canaux.
+p portail -410 0 portail 11 1 85/82 1,4,12,14|Place du portail de Collinia|Une arche sculptée avec deux percements latéraux fait face au colisée. Des colonnades dégagent la vue depuis les dalles de la place.
+p colisee -410 -164 colisee 124 1 91/84 1,5,10,11,15|Colisée en plein air|La piste ocre reçoit le soleil entre les gradins continus. Deux accès se font face à mi-longueur de l’arène. Sa taille est proposée à partir de la comparaison avec le dôme.
+p piste -410 -164 vue 54 3 81/74 5,11,15|Piste de l’arène|Le centre reste libre pour le marquage lumineux. Les degrés inférieurs se relèvent derrière un soubassement sombre.
+p galerie -520 -164 vue 23 2 65/76 10,11,15|Galerie de service|Un couloir voûté couleur de miel passe sous les gradins. Des grilles et des appliques jalonnent l’approche du rectangle lumineux de la sortie.
+p canaux -114 124 eau 103 1 62/72 1,5|Les grands canaux|Deux voies d’eau parallèles croisent les bassins transversaux. La largeur et les caps sont proposés de façon à faire exister quatre grands quais.
+p temples -177 179 temple 26 2 50/65 1,5,9|Façades de temples|Des frontons s’avancent sur des colonnades. Les hautes marches laissent voir les gros blocs blancs. La fonction des édifices reste ouverte.
+p rives -648 241 vue 124 2 26/39 F067|Le rythme des rives|J’alterne des façades et des quais libres le long des canaux sur la suggestion d’un lecteur. Le parvis du portail demeure dégagé.
+p cour -228 -411 parvis-libre 38 2 44/61 10,12|Cour des toits de tuiles|Les arcades encadrent une cour entre deux îlots rectangulaires. La colonnade du fond conserve une vue vers les gradins.
+p oliviers 509 -840 bois 253 2 6/11 -|Les terrasses d’argent|Des murets coupent la pente chaude. Sur les terrasses basses, les oliviers reprennent la teinte grise des blocs de la ville.
+p carrieres -1070 -1100 mine 48 2 6/11 -|Carrières des marches|Les lignes de coupe et les rebuts blancs prolongent le contraste de la ville. L’origine réelle de ses blocs reste inconnue.
+p port -392 1083 port 160 2 7/12 -|Havre des quatre quais|Au bout des canaux, les entrepôts s’échelonnent en alcôves sous la colline du sud. Une chaussée atteint les berges du bassin.
+p eaux -1030 1250 eau 347 2 7/12 -|Bassin des nefs|Une nappe calme reflète les voûtes du port. La navigation s’arrête aux marches de pierre de la rive occidentale.
+p ruine 892 858 colonnes 75 2 7/13 -|Dernier portique blanc|Derrière les colonnes claires, les terrasses de tuf se raréfient. La pierre lisse et sombre prend le relais au pied de la tour.
+p tour 1640 60 tour 105 1 54/73 2,3,6,7,8|Tour d’obsidienne|La pierre polie aux reflets profonds et translucides se charge d’humidité. Les circulations atteignent tout en haut une salle fermée, distincte du colisée.
+p colonnes 1595 94 vue 26 2 66/77 4,8,13,14|Tour · Double file de piliers|Un large dégagement avant la salle permet l’arrivée ponctuelle par transfert. Le couloir entre deux rangées de gros supports conduit à une porte à losanges.
+p dome 1640 38 vue 67 1 72/77 2,3,6,7,13|Tour · Dôme terminal|La largeur utile est comparable à celle de la piste du colisée. La grande hauteur, le sol gris et les bandes bleu sombre et brunes entourent un espace fermé. Le point est projeté sur la tour.
+p volee 1698 38 vue 12 3 49/61 13|Tour · Escalier axial|Les marches du fond se détachent devant la paroi courbe. Leur destination reste ouverte.
+t 1 2 3|Des blocs blancs à l’obsidienne
+r dalles 8 seuil -1250,-120 -938,0|Des premières marches au quai
+r rue 10 -938,0 -805,0 -674,0 portail -146,0 118,0|La grande voie du portail
+r dalles 8 118,0 558,83 927,-142 1330,-184 tour|Le chemin des pierres sombres
+r rue 7 portail -410,-57 -410,-86|Les marches du colisée
+r rue 6 -674,0 -674,-164 -551,-164 galerie|La descente aux grilles
+r rue 5 -146,0 -146,134 -146,227|Les façades des quais
+r rue 5 -146,0 -146,-396 -228,-396 cour|La cour du nord
+r chemin 5 -938,0 -1230,-681 -1110,-1031 -360,-1440 260,-1230 oliviers 1220,-972 1450,-391 1330,-184|Le chemin des terrasses
+r dalles 6 portail -410,398 -410,640 port 250,1180 ruine 1240,549 tour|La chaussée du port
+r sentier 3 118,0 410,381 686,561 ruine|L’ancienne voie des bains
+e 46 -1640,-1050 -981,-674 -707,-530 -707,-297 -707,0 -707,297 -707,537 -890,981 -1030,1250
+e 46 360,-1670 -54,-922 -113,-530 -113,-297 -113,0 -113,297 -113,507 -92,880 -386,1280 -1030,1250
+e 40 -1360,-506 -938,-297 -707,-297 -410,-297 -113,-297 118,-297 596,-428 1400,-561 2110,-460
+e 40 -1720,620 -1320,413 -938,297 -707,297 -410,297 -113,297 118,297 641,192 1030,310 1560,727 2140,886
+l lac -1030 1250 339 294 -37
+m crete 337 84 -1450,-817 -894,-1380 -89,-1420
+m colline 503 54 269,-1060 1170,-892
+m pic 465 84 1620,-90
+m table 365 53 739,780
+m colline 414 47 -117,1020 448,1530
+z roc -1140 -1120 562 730 -43
+z verger 640 -816 618 497 -23
+z cote 24 1054 604 544 -34
+z basalte 1550 150 787 994 19
+z lande 847 920 331 396 0
+f arcade 3 -469,-51 -469,-15
+f arcade 3 -351,-51 -351,-15
+f arcade 3 -662,128 -662,264
+f arcade 3 -169,108 -169,151
+f arcade 3 -169,207 -169,253
+f dalle 1 -264,-445 -190,-445 -190,-377 -264,-377
+f arcade 3 -264,-434 -264,-378 -198,-378 -198,-434
+f mur 2 270,-935 410,-818 689,-717
+f mur 2 261,-859 392,-750 650,-651
+h collinia 6 540 192
+h colisee 9 120 31
+h port 4 131 156
+h tour 31 112 121
+
+v portail|Sur les pavés de Collinia|Le soleil dessine chaque relief de l’arc. À gauche, la courbe des gradins entraîne le regard tout autour de la place.
+v canaux|La ville à fleur d’eau|Les façades blanches se prolongent dans le bleu du canal. Depuis le pont, on aperçoit les autres arches en enfilade.
+v colisee|Première ouverture sur l’arène|Les voûtes font résonner les pas. À la dernière grille, le sable et les gradins surgissent en pleine lumière.
+v dome|Sous le dôme noir|Bien loin du colisée, un second cercle se referme. La lueur des torches découpe les marches au fond de la salle et se prolonge sur le sol poli.

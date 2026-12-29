@@ -1,0 +1,68 @@
+titre|La vallée des Fourmis
+accroche|Un filet de ciel suit la falaise trouée de grottes. À la sortie, le givre prend la lumière et l’herbe ocre réapparaît sous l’arbre. Le chemin tourne vers les toits bas du col.
+choix|Les seuls appuis solides sont la vallée, les ouvertures de la falaise et la succession du passage et de l’arbre. J’entaille le front sud d’une longue crête pour en faire un raccourci entre le seuil et le bourg. Les deux routes extérieures donnent l’échelle de ce passage très court.
+reserve|Distinguer le couloir obscur des grottes latérales. Réserver 30 m de course dans le resserrement, sans attribuer cette longueur à toute la vallée. Garder la vue dégagée sur l’arbre et les herbes brunes. Le ciel de la nuit et la saison ne fixent pas un hiver permanent.
+sol givre 23 43 23 fer
+p seuil -2700 -740 seuil 11 1 9/13 -|Porte du vent du nord|Les premières dalles sont posées de biais pour rejoindre la sente qui descend des éboulis.
+p vallee -490 -70 val 210 1 28/62 1,2,3,4|Vallée des Fourmis|La sente longe le pied de la falaise. Entre les ombres, la torche est la seule touche de couleur chaude. J’ouvre une seconde approche en amont.
+p grottes -411 -23 grotte 12 2 43/62 4|Bouches de la falaise|Plusieurs trous à différentes hauteurs s’ouvrent dans un même banc rocheux. Les signes dessinés donnent une idée de l’espacement.
+p cavite -372 68 grotte 8 3 21/32 F041|Anfractuosités basses|L’alternance de roche et de vides noirs renforce la profondeur du front. Cette très petite bouche est décalée de l’axe du passage.
+p renfoncement -443 89 grotte 6 3 12/24 -|La faille basse|La pierre suinte au pied de la paroi ouest. On distingue à peine le soupirail dans l’ombre.
+p coude -405 113 borne 1 2 42/53 2,6,C229|Coude avant le jour|Depuis le coude, on distingue le bord pâle du sol gelé. Je place ici le départ des trente derniers mètres.
+p sortie -405 143 gorge 4 1 60/65 2,6,C229,C230|Issue du défilé|Le sol s’éclaire brusquement entre deux ressauts. Le tracé retient une trentaine de mètres entre le coude et l’issue d’après les traductions.
+p arbre -387 168 arbre-nu 8 1 66/71 5|L’arbre du dehors|Un tronc assez fort offre un appui sur le sol gelé. L’herbe brune et sèche s’accroche entre les racines. Les branches dénudées relèvent du dessin.
+p replat -176 619 val 260 2 9/17 -|Herbages gelés|Le replat s’élargit entre les deux pentes de schiste. L’ombre de la crête s’arrête au milieu de l’herbe.
+p bourg 636 1237 bourg 195 1 7/15 -|Bourg des lauzes|Des toits de schiste font face au dernier coude de la route. Le long mur des granges abrite une venelle du vent du nord.
+p glace 1810 -730 eau 420 2 7/12 -|Combe du miroir|La glace bleue occupe le creux d’une ancienne combe. Les pistes s’arrêtent sur la rive.
+p corniche 2270 228 vue 170 2 6/11 -|Corniche des traîneaux|Une double ornière s’enfonce dans la lande. La vue s’ouvre sur la combe avant le dernier contrefort.
+p carrieres -1750 -1900 mine 30 1 8/14 -|Les carrières hautes|Trois décrochements clairs dans la falaise indiquent où l’on débite la lauze. Un plan incliné descend vers les tentes.
+p bivouac 240 -2440 camp 45 2 6/13 -|Camp du dos blanc|Deux files de tentes rases suivent les replis du rocher, au-dessus d’une cuvette de neige.
+p ravine -2250 804 val 210 2 6/12 -|Ravine des plaques|Des plaques de glace se chevauchent sur la pente loin du défilé principal. Un long détour permet de le contourner.
+p refuge -1120 2300 auberge 18 2 7/11 -|Le relais des talus|Le toit descend presque à terre du côté du vent. La façade opposée ouvre ses volets sur le pli doré de la lande.
+p tour 2740 720 tour 56 1 8/17 -|Tour de la corniche|L’entrée au ras de la pente prolonge le chemin dans une galerie de dalles sombres.
+t 1 2 3|Le défilé et la corniche
+r chemin 4 seuil -1960,-610 -1420,-802 -840,-460 -666,-180 vallee -424,20 -405,83 coude|Les ombres de la vallée
+r sentier 2.8 coude sortie|Les trente derniers mètres
+r chemin 5 sortie -403,164 -340,317 replat 270,840 bourg 1340,1120 1860,565 2380,640 tour|De l’arbre aux toits de schiste
+r sentier 3 seuil -2540,-1530 -1800,-1876 -1280,-2220 -680,-2090 bivouac 1040,-2190 2160,-1750 2570,-1060 corniche tour|Le tour de la combe
+r sentier 3 seuil -2570,210 ravine -2060,1680 -1100,2329 -460,2320 460,1840 bourg|La piste des talus
+r sentier 3 bivouac 180,-1540 -570,-1280 -840,-460|La descente du dos blanc
+r chemin 4 ravine -1350,986 -632,711 replat|Le chemin de l’herbe brune
+l lac 1810 -730 419 679 19
+m crete 428 117 -3060,130 -1560,-140 -1120,160 -682,117 -478,130
+m crete 524 141 -327,130 330,-67 1190,-72 1710,160
+m crete 239 122 -1170,-1260 -1030,-760 -480,-610 -330,-150 -350,54
+m crete 380 78 90,-2960 410,-1860 1530,-1740 2550,-1310
+m colline 562 49 -2570,1120 -1170,1520 480,2470
+m pic 441 89 -2370,-1780 -1640,-2110
+m talus 48 90 -463,-24 -438,84 -426,154
+m talus 41 94 -377,-54 -374,50 -384,152
+m talus 20 -23 -470,-62 -425,19 -405,84 -405,165
+m colline 378 -17 -710,-332 -470,-124
+z cendre -695 -86 954 426 -4
+z basalte -414 30 143 122 -14
+z roc -134 670 624 538 25
+z givre -392 210 219 80 17
+z lande -1430 1740 1406 550 17
+z neige 110 -2220 1680 590 7
+z glace 1800 -680 960 1340 16
+z roc 766 1273 750 421 -24
+z pins 1290 2068 682 808 -20
+f mur 2 -422,76 -408,110 -408,142 -418,160
+f mur 2 -391,82 -402,110 -402,142 -391,152
+h vallee 14 48 118
+h -427,16 15 11 22
+h -405,74 16 11 29
+h -405,113 17 4 13
+h -405,123 17 5 10
+h -405,133 17 5 10
+h -405,143 17 5 12
+h arbre 17 32 46
+h bourg 19 183 155
+h tour 34 71 124
+i 3 75 17 17 31 24 22 19 19 20 17 34
+
+v vallee|La dernière torche|Une flamme orange fait ressortir les bouches des grottes. Plus haut, un mince filet de jour découpe les deux bords de la vallée.
+v sortie|Trente mètres de jour|Au fond du défilé, la lumière dessine une entaille verticale. Le chemin sort du froid de la roche pour retrouver celui du sol gelé.
+v arbre|L’arbre du dehors|Un arbre nu s’accroche au bord du passage. À ses pieds, les herbes sèches ont gardé un peu de couleur sous le givre.
+v bourg|Les fumées du vallon|J’ai imaginé les premiers toits de lauze derrière le ressaut. Les cheminées se reconnaissent de loin aux minces traits de fumée.

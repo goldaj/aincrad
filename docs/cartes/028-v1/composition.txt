@@ -1,0 +1,59 @@
+titre|Les lumières de la plaine aux Loups
+accroche|Suivez la trace pâle entre les pierres couchées. Les lumières de la rive apparaissent au bout de la pente. Au-delà du lac, de grandes tables végétales se détachent sur le fond bleu de la nuit.
+choix|J’oriente la vue de l’animé vers le sud-est. La pente, les murs bas, le chemin, les lumières et les plateformes du fond sont disposés dans cette profondeur. Le lac, le bourg qui porte les lumières et le prolongement de l’aqueduc développent une seule interprétation du plan nocturne.
+reserve|Préserver le cône de vue depuis le pan de mur dressé jusqu’aux plateformes. Sous la lumière froide, distinguer les pierres affleurantes, les assises à nu et les blocs debout. Dissocier la rive lumineuse du chemin de premier plan. La hauteur et la fonction des tables restent inconnues.
+sol pres 23 38 14 fer
+p seuil -2360 -2310 seuil 11 1 11/16 -|Escalier du nord-ouest|Dans l’axe de la tour précédente, la levée de pierre conduit au dos de la plaine.
+p plaine -1430 -990 val 212 1 37/79 1,2,3|Plaine aux Loups|Un grand pan de mur sur la droite du sentier découpe la vue sur la pente bleue. L’herbe rase s’interrompt devant les pierres de fondation.
+p vestiges -1390 -830 ruine 47 2 65/81 1,2,3|Les assises brisées|Des blocs de tailles et de hauteurs différentes forment deux alignements interrompus de part et d’autre du chemin.
+p gravier -985 -636 borne 4 2 21/32 F044|La trace minérale|J’emploie le gravier pâle suggéré par YaoiFan4Eva sur la portion la plus éclairée de la descente.
+p lumieres -421 -218 port 206 1 47/40 1|Lumières de la rive|Des lampes se succèdent le long de l’eau. Les maisons et le petit port sont mon interprétation de cette bande lumineuse.
+p lac 600 480 eau 528 1 41/48 1|L’eau de la plaine|La nappe bleutée devient un lac intérieur entre la pente des ruines et les tables de l’est.
+p tables 1750 1700 pic 381 1 53/50 1|Les tables lointaines|J’interprète les formes effilées de l’horizon comme des tables de roche couronnées d’herbes et d’arbres bas.
+p jetee -266 -80 jetee 18 2 7/12 -|Quai des lanternes|Sur la terrasse au-dessus du quai, les lanternes se reflètent dans l’eau à la nuit tombée.
+p arches 990 1660 ruine 87 2 6/11 -|Aqueduc du lac|Une ligne de piles interrompues relie les premiers escarpements à une rigole au bord du lac.
+p ouest -2740 310 hameau 141 2 7/13 -|Hameau de l’ardoise|Une ferme et plusieurs ateliers se serrent entre le talus gris et les champs maigres.
+p socle -1810 1970 dolmen 62 2 6/12 -|Les pierres pâles|Un fragment de dalle surplombe la rive d’un petit bois. La trace sèche se dirige vers l’ouest.
+p pente 480 -2040 moulin 20 2 7/13 -|Le moulin penché|Au-dessus d’un champ d’avoine, le moulin s’appuie sur une base d’anciennes piles de pierre.
+p source 1830 -2100 source 51 2 7/12 -|Les résurgences|Trois vasques claires se déversent le long d’une pente de roche dure. Le ruisseau rejoint la rive est.
+p bourg 2940 -840 bourg 157 2 6/11 -|Le clos des soirs|Le bourg s’abrite derrière un amphithéâtre de pierres. Une grande auberge embrasse la route du sud.
+p bois -376 2700 bois 336 2 7/13 -|Bois de l’envers|Des pins presque noirs s’accrochent sous les derniers promontoires de la table sud.
+p table-nord 2890 949 pic 233 2 15/24 -|La table des hêtres|La face orientale offre une rampe qui grimpe sur le plateau boisé.
+p tour 1440 3250 tour 54 1 12/16 -|Tour de la rive opposée|Le dernier fût est caché depuis les ruines par les tables méridionales. Une boucle sous leurs débords conduit à la porte.
+r chemin 6 seuil -2250,-1800 -1780,-1460 plaine -1210,-767 gravier -659,-278 lumieres -574,564 -430,1240 335,1650 arches 1188,2040 892,2540 tour|La trace pâle et la route des tables
+r sentier 3 -1210,-767 -1405,-904 vestiges|Le sentier des pierres
+r dalles 5 lumieres -333,-149 jetee|Aux lanternes du lac
+r chemin 5 -2250,-1800 -3010,-1080 ouest -2460,1260 socle -1100,2490 bois 892,2540|Le tour des vieilles pierres
+r sentier 4 -1780,-1460 -677,-2490 pente@480,-2012 1280,-1920 1770,-2070|Entre les moulins et les vasques
+r dalles 5 lumieres -220,-365 390,-629 1060,-934 1720,-712 2430,-518 bourg|La route des lampes
+r sentier 3 bourg 3360,-138 3180,640 table-nord 2460,1390 2170,2220 1640,2530 1188,2040|Par l’envers des plateaux
+l couronne 610 480 1050 737 26
+e 27 source 1750,-1510 2130,-826 1870,-260 1480,348 780,490
+m colline 1220 83 -1690,-1490 -2330,-930
+m colline 826 58 -230,-2580
+m table 504 149 tables
+m table 374 116 table-nord
+m table 310 94 330,2390
+m table 287 120 2070,770
+m table 517 111 2470,-1880
+m crete 454 104 -3270,480 -2600,1650 -1640,3050
+z bleu -1640 -1130 1300 1090 18
+z lande -2200 -2180 1160 770 34
+z craie -600 -2440 1980 750 11
+z pins -1050 2510 1340 750 8
+z foret 2350 1930 1210 539 -31
+z verger 2800 -840 559 653 55
+z roc -2800 650 812 1160 -28
+f mur 4 -1460,-984 -1460,-942 -1412,-916 -1406,-880
+f mur 3 -1330,-980 -1260,-967 -1234,-900
+f mur 2 -1370,-833 -1430,-810 -1420,-774
+f arcade 7 725,1730 arches 1220,1560
+f arcade 7 1300,1500 1530,1440
+h plaine 52 166 321
+h lumieres 6 172 134
+h tour 14 55 108
+
+v vestiges|Entre deux murs écroulés|Par endroits il ne reste qu’un rang de pierres. À côté du chemin, des fleurs bleues poussent jusque dans les joints.
+v plaine|Les lumières d’en bas|Dans une brèche du mur, le chemin pâle descend vers l’eau. Les lumières de la rive apparaissent avant les maisons.
+v lumieres|Une fenêtre après l’autre|J’ai rapproché les lampes jusqu’à imaginer un quai. Leurs reflets dorés se brisent au moindre mouvement de l’eau.
+v tables|Sous les tables de pierre|Au jour, les formes de l’horizon changent d’échelle. J’y ai posé des arbres bas, très haut au-dessus des arches brisées.

@@ -1,0 +1,109 @@
+titre|Les cinq rives de Talpha
+accroche|Tournez dans le sens inverse des aiguilles d’une montre. Après Stachion viennent le grès de Galey, les marais, les cavernes du sud puis les dunes. Au centre, les crêtes découpent un lac en étoile.
+choix|La largeur proche du kilomètre s’applique au lac. Pour la dalle, le projet retient 9,60 km malgré les 10 km du texte japonais. Les galeries imposent le grand détour. La traversée exceptionnelle de Talpha ne crée aucun pont. La tour du désert reste au sud-est, avec un nord local distinct du nord de la planche suivante.
+reserve|Préserver le damier de 50 m, les deux accès souterrains de la résidence, le passage sous le pont habité de Suribus, l’aile ouest et l’évent de Galey. La surface au-dessus de Goskai est la couverture de la caverne. Protéger les paliers, le regard vers les cinq avancées et le niveau 10 de la tour pentagonale lors du passage en volume.
+sol aride 19 41 13 terre
+p seuil 3150 -3500 seuil 11 1 43/36 33|Arrivée du cinquième|Le pavillon donne sur les arbres du premier secteur. L’aplomb rejoint le centre du fût étroit du plateau inférieur.
+p stachion 2200 -2420 damier 338 1 80/82 1,4,11,19,20,28,41,C114,C115,C116|Stachion|Le damier de la ville entoure la place carrée de 50 m. Les îlots montent au nord. Des joints plus épais séparent les grilles de pierre.
+p auberge 2420 -2438 auberge 12 3 68/71 2,5,C118,C119,C120|Auberge de la 201|Une façade à l’est s’ouvre sur le vestibule. La chambre d’angle est au fond de la galerie du deuxième niveau.
+p blanche 2240 -2510 hotel 20 3 62/44 28|Auberge blanche|Un peu en retrait de l’axe, le bâtiment prend le jour sur les fenêtres du sud.
+p residence 2200 -2675 chateau 67 2 65/52 19,36,C276|Résidence haute|Sous l’angle de la cour arrière, un socle mobile dessert la salle du fond. Le second accès part du deuxième sous-sol.
+p marches 2200 -2220 escalier 13 3 66/51 19,C129|Les paliers du sud|Le bâti de petits blocs se resserre autour des marches de la ville basse.
+p lisiere 3390 -1440 tentes 42 2 18/26 F016|Les abris de la lisière|Le projet de Dlayeth inspire des abris démontables sur le sentier. La lisière reste libre de construction permanente.
+p pilier 560 -4440 pilier 64 2 65/47 21|Grand pilier du nord|Le pied du grand fût cache la naissance du courant. Il se distingue de la tour du désert.
+p cascade 536 -4330 chute 32 3 63/46 21|La cascade|Une nappe claire se brise sur deux tables avant de rejoindre les berges de Suribus.
+p suribus 735 -2720 port 216 1 68/64 21,22,23,C130|Suribus|Les rues accompagnent la rivière sur ses deux rives. Le centre est à environ 1,5 km à vol d’oiseau de Stachion.
+p pont 707 -2760 pont 12.5 3 48/68 22,C131,C132|Le pont habité|Au-dessus du tablier de 25 m sur 6, des arches portent une habitation en enfilade. Le petit escalier se niche au pied du pilier.
+p rive 805 -2880 auberge 14 3 56/53 23,C133|Auberge des balcons|Quatre niveaux en rive gauche. Les terrasses donnent au couchant sur l’eau et sur les arches du pont.
+p galerie1 -390 -3300 grotte 26 2 38/37 7,24,39,40|Galerie de la lande|Les dernières racines s’accrochent à la bouche orientale. La galerie évite la marche sur la crête.
+p aralo -1460 -2670 hameau 108 2 45/25 3|Aralo|Le bourg de la deuxième région s’étend entre deux buttes, à distance du château.
+p galey -2570 -3680 anneau 104 1 73/73 16,17,18,24,25,26,29,30,31,32,34,35,C134,C147,C149,C151|Château de Galey|Une cour circulaire domine la faille au sud. L’arc des trois ailes laisse entrer la lumière jusqu’aux racines du grand arbre.
+p arbre -2570 -3680 arbre 10 3 77/68 16,25,32,C148,C149|L’arbre de la source|Une source de 30 m entoure le tronc. La distance d’environ 80 m à la muraille laisse une cour pour circuler.
+p porte -2570 -3578 porte 11 3 68/58 15,24,31,C155|Porte monolithe|La passerelle est en contrebas du toit. Un escalier à son extrémité occidentale dessert la cour.
+p passage -2570 -3500 pont 33 2 71/51 24|Pont de Galey|L’arche en grès franchit la gorge sèche. Deux parapets encadrent la vue sur la porte.
+p event -2500 -3780 escalier 9 3 52/51 30,35,C153|L’évent du nord|Des marches taillées dans la masse débouchent au grand air. La corniche s’arrête au-dessus de la paroi.
+p cactus -1880 -1570 val 290 2 57/76 7,12,15,42,C122,C123,C124|Collines aux cactus|Le chemin serpente entre des gradins roux. Les dernières touffes grasses annoncent le sable blanc.
+p greve -350 -320 plage 46 2 77/77 7,8,9,13,C125,C126,C128|Grève blanche|Les deux parois se rapprochent. Depuis le sable, les saillies de roche se détachent devant la rive voilée.
+p talpha 0 0 eau 500 1 94/83 8,9,13,14,40,C113,C127|Lac de Talpha|Cinq crêtes mordent sur l’eau. Le fond passe de l’émeraude au cobalt. Aucun itinéraire terrestre ordinaire ne coupe le lac.
+p galerie2 -3550 -1250 grotte 19 2 37/36 7,10,39|Galerie du bord|Le débouché humide reste caché à la vue depuis la plage du deuxième secteur.
+p marais -3050 430 marais 550 1 74/56 10,39|Marais de l’ouest|Une étroite piste surélevée contourne les poches d’eau. Les roseaux dissimulent les fossés.
+p galerie3 -2220 2830 grotte 22 2 40/37 10,39|Seuil des cavernes|Les joncs laissent place à une rampe taillée. Le chemin entre dans l’ombre sous la quatrième région.
+p caverne -440 2720 grotte 70 2 45/44 3,10|La grande caverne|Les ouvertures entre les dalles laissent passer quelques rais du jour. Le trajet continue sous la voûte.
+p goskai 35 3230 souterraine 253 1 65/34 3,10,39|Goskai|Les quartiers du plus grand bourg de la quatrième région sont figurés en coupe sous la pierre.
+p entree 35 664 grotte 27 2 60/48 3,14|Porte au-dessus de la grève|Une volée en lacets rejoint une ouverture à mi-paroi. La plage du sud reste au pied de la falaise.
+p galerie4 2080 2630 grotte 30 2 46/36 39,40|Sortie des sables|Un coude écarte les dépôts de sable de la gueule de la galerie. La lumière revient avant le désert.
+p relais 3240 1720 hameau 80 2 38/23 11|Village du désert|Un étal couvert ouvre sur la place. Je retiens ce village pour situer la piste de Murutsuki. L’identification et la graphie de l’index attendent confirmation.
+p oasis 3211 1702 bassin 10 3 17/21 ~C143,C146|Source du désert|Je propose un bassin d’une vingtaine de mètres au bord de la place, à part de la source de Galey. Le diamètre reste en débat dans D86. L’identification de Murutsuki est une piste de lecture.
+p sable 3100 1210 val 360 2 71/37 39,40|Désert oriental|Entre deux langues minérales, des bourrelets de sable roux se tournent vers le sud.
+p tour 3360 2720 tour 26.3 1 74/65 37,38,39,40,C144,C277,C279,C280|Tour du désert|Le dixième niveau reçoit un pentagone régulier. La diagonale de 50 m guide le tracé du fût. Le couchant renforce les arêtes grises.
+p gypse 3970 440 ruine 80 2 7/12 -|Arches de gypse|Le vent a vidé une suite de voûtes pâles. Le chemin franchit les dunes en longeant leur socle.
+p roseaux -4180 1170 balcon 25 2 7/10 -|Passerelle des hérons|Sous la plateforme, les joncs disparaissent dans une eau noire. Un escalier de pieux remonte à la chaussée.
+p lanterne 1210 3740 source 49 2 5/10 -|Vasques de la lanterne|Les reflets d’un puits de jour glissent sur des vasques successives au pied des parois.
+p strates -3710 -2210 dolmen 62 2 4/9 -|Les strates sonores|Des dalles creuses posées en travers d’une tranchée sèche résonnent au vent.
+t 1 2 3 4 5 6 7|Le tour des cinq secteurs
+r chemin 7 seuil 2830,-3330 2650,-2840 2200,-2830 2040,-2640 2040,-2420 stachion 2200,-2270 1580,-2270 1090,-2630 suribus 741,-2760 pont 647,-2760 220,-2950 -160,-3230|De Stachion à la barrière nord
+r souterrain 5 -160,-3230 galerie1 -580,-3320|La galerie du nord
+r chemin 6 -580,-3320 -930,-3190 aralo -2030,-2210 -2920,-2130 -3470,-1510|La traversée de la lande
+r souterrain 4 -3470,-1510 galerie2 -3610,-1040|Sous la crête d’ouest
+r chemin 5 -3610,-1040 -3290,-540 marais -2800,1060 -3090,1940 -2420,2570|La levée des marais
+r souterrain 5 -2420,2570 galerie3 -1450,2920 caverne goskai 1050,2930 galerie4 2210,2510|Les cavernes du sud
+r chemin 6 2210,2510 2450,2080 2940,2410 tour|Le chemin de la tour
+r rue 6 stachion residence|La rue de la résidence
+r rue 6 marches stachion 2442,-2420 2442,-2438 auberge@2436,-2438|Les deux paliers
+r chemin 4 2650,-2840 3040,-2180 lisiere|À la lisière
+r dalles 5 741,-2760 rive@783,-2880 812,-3350 601,-3750 582,-4330 pilier|La remontée du courant
+r dalles 6 aralo -2010,-3120 -2570,-3230 passage porte galey|Le détour de Galey
+r sentier 3 galey -2460,-3740 event|L’évent de la crête
+r sentier 4 -2030,-2210 cactus -1260,-1030 -710,-840 greve|Vers l’eau d’émeraude
+r sentier 4 -2920,-2130 strates|La faille sonore
+r sentier 3 marais -3580,730 roseaux|Les derniers pilotis
+r souterrain 5 entree -160,1180 -110,1820 caverne|De la plage à Goskai
+r souterrain 4 1050,2930 lanterne|La galerie des reflets
+r sentier 4 2450,2080 relais sable 3520,580 gypse|Les arches de gypse
+l etoile 0 0 570 570 0
+e 24 cascade 510,-3620 685,-3150 pont 693,-2520 472,-2190 540,-1750 250,-1230 290,-815 0,-365 talpha
+l lac -3570 -265 354 287 -36
+l lac -2560 380 295 182 54
+l lac -3650 1280 450 177 -36
+l lac -2470 1690 300 151 -43
+l lac -1770 460 180 195 16
+l lac -3830 360 268 215 28
+l lac -3100 1420 120 148 18
+m crete 118 288 -60,-370 -293,-1760 galerie1 -503,-4770
+m crete 125 248 -407,-94 -1640,-633 galerie2 -4770,-1460
+m crete 122 273 -320,320 -1230,1670 galerie3 -2900,3900
+m crete 123 265 220,316 1080,1520 galerie4 2940,3950
+m crete 132 291 407,-245 1870,-680 3400,-870 4730,-1330
+m table 804 102 -2580,-3740 -1670,-3970
+m cratere 168 39 galey
+m talus 368 37 residence
+m table 780 62 -3380,-1990 -2360,-1630
+m table 596 81 1100,3390 370,4010
+m table 660 98 -820,1680 66,940 1040,2180
+m dune 414 46 2850,1210 3700,1870
+m dune 526 50 2310,590 3730,870
+z jonc -3820 490 880 1540 25
+z pins 1460 -3880 752 587 38
+z craie -352 -340 120 48 -46
+z sable -353 -340 75 29 -46
+f arcade 6 694,-2760 720,-2760
+f voie 7 2210,-2420 2260,-2420
+f passerelle 6 681,-2660 717,-2660
+f passerelle 6 701,-2830 742,-2830
+f mur 5 1865,-2750 2535,-2750 2535,-2090 1865,-2090 1865,-2750
+h stachion 15 192 219
+h residence 24 99 114
+h marches 9 46 72
+h galey 38 76 41
+h passage 32 29 81
+h event 48 18 42
+h suribus 3.2 212 150
+h tour 13 52 127
+n aralo|Bourg de la deuxième région
+n relais|Murutsuki
+i 13 43 38 41 48
+
+v stachion|La ville en damier|Les blocs de pierre s’emboîtent dans les façades. Sur la place, suivez les joints les plus épais pour retrouver les groupes de neuf dalles.
+v galey|L’arche de grès|Le pont paraît presque mince entre les deux parois de la gorge. Au-delà de la porte, la cour ronde cache un arbre et sa source.
+v talpha|L’eau change de couleur|Près du sable clair, le lac de Talpha est vert. Quelques brasses plus loin, le bleu devient aussi sombre que les sapins.
+v goskai|Le jour sous la montagne|Une déchirure de la voûte éclaire l’eau. Les autres maisons de Goskai se reconnaissent au fil des lumières orangées.

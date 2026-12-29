@@ -1,0 +1,93 @@
+titre|La forêt des trois troncs
+accroche|Suivez les rais d’or jusqu’à Zumfut, puis remontez vers l’ouest. Il n’y a qu’une brèche dans la chaîne. Au-delà s’ouvre la vallée de Dessell.
+choix|La boucle de la rivière, ses deux ponts et les trois bases suivent la planche traduite de Progressive 2. La sortie nord et le détour en forêt retrouvent le même col occidental. Je place Dessell derrière une croupe et le lac du nord sur une terrasse distincte du lac du village. Le dessin ne fixe aucun sens de courant.
+reserve|Garder l’axe des trois arbres autour du portail et la montée dans le tronc sud-est. Dégager l’ouverture de 5 m du camp sud, sa cour de 50 m et l’accès à la tente des bains. Réserver la lumière verticale sur les sources du défilé. Vérifier la chute et l’altitude des deux culées avant de simuler le courant.
+sol foret 26 48 78 terre
+p seuil 1320 4154 seuil 12 1 88/60 7,17,21,22|La porte aux racines|L’escalier du 2ᵉ débouche ici. Le seuil reprend le dernier aplomb de la tour aux deux cornes. La couronne de mousses commence dès les premières marches.
+p futaie 940 3600 bois 150 2 65/64 2,7,26,27,C061,C062|Bois d’arrivée|Le sous-bois reste sombre autour de petites trouées d’or. Les troncs sont espacés pour qu’on puisse encore apercevoir la porte.
+p escalier 810 1853 escalier 4 4 38/55 10,13|Volée de l’atelier|Les marches de la place s’orientent vers la galerie du tronc sud-est.
+p fourche 720 2970 borne 6 3 55/25 22|Les deux chemins|La voie droite remonte vers la place. Le chemin du couchant contourne les arbres pour rejoindre le pont occidental.
+p pont-sud 780 2230 pont 17 2 68/34 22|Pont du sud|Une travée de bois franchit le bras inférieur de la boucle. Elle cadre l’arbre le plus au nord de la place.
+p zumfut 780 1840 place 78 1 74/78 8,9,10,13,16,22,C063,C064,C065,C066,C071|Zumfut|Le portail s’inscrit dans le vide entre trois fûts de 30 m. Le sol de bois prend une teinte plus claire au pied des entrées.
+p tronc-n 780 1796 tronc 15 4 60/62 8,9,C064|Tronc septentrional|L’arbre du fond reçoit deux passerelles en partie haute. Les appartements éclairés donnent sur la place.
+p tronc-se 821 1866 tronc 15 3 78/75 8,10,13,C064|Baobab de l’atelier|Le colimaçon dessert une galerie au troisième niveau intérieur. Un oculus signale la porte de l’atelier. L’escalier et les pièces restent sous la couronne.
+p tronc-so 739 1866 tronc 15 4 58/60 8,10,C064|Baobab des échoppes|Les étals prolongent la courbe du fût à son pied. Les nervures du bois se lisent encore sur le seuil.
+p porte-s 780 1965 porte 8 3 35/21 14,22|Porte sud|La descente vers le pont reçoit un auvent bas. Le dessin raccorde la sortie en forêt au bas du seuil.
+p porte-n 780 1720 porte 10 3 48/26 19|Porte nord|Le trajet annoncé vers Dessell rejoint ici la route au nord du bois.
+p ardoise 773 1914 boutique 5 4 14/26 ~10|Les étals du sud|Le dessin prolonge au-dehors les petits commerces rangés dans les arbres.
+p pont-ouest 350 1840 pont 18 2 68/30 22|Pont de Zumfut|Le tablier occidental vise l’unique entrée du camp de la rivière.
+p bois-brume 1540 2800 bois 305 3 35/61 1,2|Forêt de brume|Je concentre la nappe de brume au sud de la grande forêt, devant les bannières du camp. Le nom vient d’un index de lecteurs. Les secteurs changeants de l’autre forêt se trouvent au 35ᵉ.
+p brume 2060 2920 gorge 8 3 37/72 1,6,C058|Faille des bannières|Une fente d’environ 5 m entre les roches marque la dissipation de la brume. La cour qui suit reste à l’écart de la route.
+p camp-sud 2096 2920 camp 25 2 56/80 1,3,5,6,23,C059,C060|Camp de la brume|Une aire ronde entre les parois. Les petites tentes laissent au fond une toile plus large, près du mât et du foyer.
+p bains 2107 2908 tente 4 4 35/72 3,5,C060|Bains sous toile|La tente des repas reste assez proche pour rejoindre le bain sans rejoindre le centre du camp.
+p rotonde 3200 1900 tronc 19 2 38/50 12,23|L’arbre bleu|L’enceinte de mousse garde un seul débouché. L’éclat au creux du nœud distingue cet arbre de ceux de la ville.
+p ouest -4020 1750 tronc 16 2 40/25 23|L’arbre du couchant|Un arbre solitaire, à l’opposé de la clairière orientale. Le projet réserve le nœud bleu au côté est.
+p grotte -1320 2940 grotte 24 2 48/64 18,24|Grotte des mousses|Le porche est à l’ouest de la piste. La lueur se répartit par taches sur les premières dalles.
+p camp-rive -890 1710 camp 49 2 67/65 11,23,C067|Camp de la rivière|Une palissade courbe se referme sur l’escarpement. Une seule ouverture au sud dessert le carrefour.
+p pont-lac -1920 1650 pont 23 2 67/35 22,24|Pont occidental|Le chemin se resserre entre les racines avant de franchir la rivière vers la rive habitée.
+p rives -2580 1160 hameau 115 1 76/41 14,22,24|Village du lac|Le village se tasse à l’est de l’eau, sous la chute. Les greniers ont des toits de chaume.
+p chute -3080 545 chute 22 3 58/35 22|Le voile blanc|La dernière marche est assez haute pour détacher les embruns sur le fond des sapins.
+p lac -3220 1110 eau 330 2 69/38 14,22,24|Lac occidental|La rive méridionale se referme sous les branches. Un chenal repart vers le pont.
+p bifurcation -2250 790 borne 7 3 65/27 24|Fourche du lac|Le sentier inférieur ramène à la porte nord. L’autre s’engage entre les parois sèches.
+p base -380 580 fort 43 2 57/37 23|Base de la crête|La lisière s’interrompt avant la pente. La clôture épouse la forme du promontoire.
+p gorge -2180 100 gorge 30 1 75/54 14,15|Passe occidentale|Les parois se rapprochent avant le jour de la cuvette. C’est le seul franchissement de la chaîne entre les deux moitiés du plateau.
+p sources -2040 -170 source 50 2 60/75 15,C068,C069|Cuvette des sources|Un disque d’herbe d’environ 100 m de large reçoit les rais de soleil. La gorge se referme sur les vingt derniers mètres.
+p nord 1230 -2650 eau 500 1 45/25 4|Lac du nord|Ce miroir ouvert et sa longue anse sont un parti de dessin. Les gradins du nord descendent jusqu’aux galets.
+p dessell -1420 -3020 bourg 173 1 45/28 19|Dessell|Dernier bourg avant le labyrinthe. Les lauzes des maisons prolongent la couleur grise des pentes du nord.
+p coteau -1150 -3590 pic 105 3 39/32 19|La croupe douce|La pente cache le pied du cylindre sans en couvrir le sommet.
+p tour -1080 -4140 tour 108 1 41/50 19,21|Tour sombre|La spirale terminale rencontre l’îlot du quatrième plateau. Un parvis clair découpe le pied de la tour.
+p cave 2990 -1480 grotte 27 2 13/45 20|Le dédale bas|L’entrée latérale garde une réserve pour deux sous-sols. La salle éclairée et sa fenêtre sont souterraines.
+p toiles 2560 -2560 tentes 48 2 18/28 F013|Camp des lisières|Le contraste entre grandes et petites toiles vient de Living in Aincrad. Le chemin et l’emplacement au-dessus du lac sont inventés.
+p colliers -3140 -2250 ruine 70 2 6/9 -|Les pierres à collier|Trois cercles disjoints de bornes moussues jalonnent une ancienne pépinière de conifères.
+p belvedere 3990 -620 balcon 36 2 5/9 -|Belvédère du sureau|Une plateforme de bois mord sur la canopée. Les tuiles de Dessell se découvrent en tournant vers le nord-ouest.
+p sous-bois -1970 3690 source 48 2 6/10 -|Vasques des geais|Trois rigoles remplissent des auges de schiste. Le sentier de la grotte longe leurs déversoirs.
+p pierre 2250 3700 ruine 50 3 8/12 -|Borne du lierre|Le lierre souligne le retour d’une vieille chaussée. Deux degrés disparaissent dans le tapis des feuilles.
+p jetee 1020 -2190 jetee 24 3 6/9 -|Ponton des cygnes|La passerelle se termine au pied du versant des sapins, sur un éperon de bois au ras de l’eau.
+p port 645 -2110 moulin 23 3 6/12 -|Moulin de la presqu’île|Sur le coude protégé du lac, un hangar à pales garde les barques retournées.
+r chemin 7 seuil 1280,3950 futaie 975,3370 fourche 780,2590 pont-sud porte-s 785,1914 zumfut 803,1805 801,1770 porte-n 845,990 -85,940 -1050,930 bifurcation -2370,490 gorge -2090,0 sources -2240,-380 -2200,-810 -1760,-1210 -1920,-1750 -1480,-2320 dessell coteau tour|La traversée de la forêt
+r sentier 4 fourche 85,3160 -900,2770 -1250,2300 -1830,1770 pont-lac -2150,1400 rives bifurcation|Le détour du lac
+r chemin 5 zumfut pont-ouest -315,1940 -890,1850 -1540,1950 -1830,1770|La berge du camp
+r sentier 3 camp-rive -890,1850|La palissade
+r sentier 3 fourche bois-brume brume camp-sud|Les bannières dans la brume
+r sentier 3 brume 2620,2350 rotonde@3182,1916|Le chemin du nœud bleu
+r sentier 3 -900,2770 grotte -1780,3280 sous-bois|Les mousses et les vasques
+r sentier 3 rives -2550,760 -2660,570 -2720,320 -2830,105 -3090,30 -3440,135 -3970,935 ouest@-4020,1730|Les racines du couchant
+r sentier 3 -85,940 base|Clairière de la crête
+r sentier 4 -1760,-1210 -360,-1670 port@645,-2077 970,-1870 2270,-1950 toiles|L’anse des granges
+r sentier 3 970,-1870 jetee|Descente au ponton
+r sentier 3 2270,-1950 cave 3260,-980 belvedere|L’orée suspendue
+r sentier 3 -1920,-1750 -2680,-2330 colliers|Les couronnes de pierre
+r sentier 3 futaie 1610,3460 pierre|Raccourci du lierre
+m crete 580 226 -5040,-130 -3540,50 -2770,-180 -2350,-120
+m crete 670 238 -1860,-250 -1250,70 -320,-50 990,120 2020,-180 3660,130 4980,40
+m table 610 85 -4100,-2020 -3330,-2900 -2250,-3480
+m pic 760 145 1160,-4240 3080,-3100 3840,-1530
+m colline 490 36 -1950,-3670 coteau -30,-3210
+m table 235 74 1860,2610 2350,2890 2180,3290
+m crete 430 89 -3950,2360 -2630,2720 -2380,3130
+m table 410 108 3170,2770 3550,1660 4160,1130
+l lac -3260 1110 490 680 -17
+l lac 1220 -2660 692 467 -28
+e 32 -3040,300 -2990,435 chute lac -2900,1630 -2470,1570 -2240,1670 pont-lac -1510,1470 -1170,1550 -930,1470 -643,1540 -425,1370 26,1450 220,1390 350,1550 pont-ouest 400,2060 660,2160 pont-sud 1060,2170 1320,2040 1260,1770 1380,1510
+e 16 3870,830 3650,1040 3410,990 3180,1250 2870,1340 2560,1160 2180,1405 1950,1420 1700,1260 1380,1510 1260,1420 1100,1510 980,1450
+e 22 nord 435,-2690 172,-2530 72,-2640 -230,-2620 -360,-2720
+z pins -1900 -2530 2580 1430 16
+z pres 1280 -2830 1800 1180 -18
+z pins 3460 -780 1370 1040 0
+z fleurs -2030 -176 84 80 0
+z pres -2980 1810 410 360 -12
+z brume 860 2800 2390 1090 18
+l lac 972 1442 53 73 -12
+l lac -3040 300 92 116 25
+l lac 3870 830 140 94 0
+l lac -375 -2740 122 90 60
+
+h zumfut 12 118 130
+h camp-sud 16 32 78
+h tour 14 114 230
+n bois-brume|Forêt de brume
+
+v zumfut|Au pied des trois géants|Sur les lattes de la place, les taches de soleil se déplacent plus vite que les nuages. Levez les yeux jusqu’aux fenêtres ouvertes dans l’écorce.
+v camp-sud|La brume derrière soi|Entre deux murs de roche, le passage ne laisse voir que deux bannières. Un pas de plus, et toutes les toiles pourpres apparaissent à la fois.
+v rives|Le bruit du lac|Le village se reflète dans l’eau à droite du pont. En face, la chute coupe les sapins d’un trait blanc.
+v dessell|La tour au-delà des toits|Dans cette rue de Dessell, les jardins cachent encore la route. La tour, elle, dépasse déjà de la dernière crête.

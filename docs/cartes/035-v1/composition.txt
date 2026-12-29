@@ -1,0 +1,56 @@
+titre|Mishe et la forêt de l’Égarement
+accroche|Suivez les toits rouges jusqu’à la place de Mishe. En allant vers le nord, une auberge à la girouette précède les derniers champs. Au-delà des arbres serrés, les passages d’une clairière à l’autre changent en une minute.
+choix|J’ai réservé au nord le bois à compartiments. Les pointillés donnent un exemple de traversée, avec ses limites invisibles, et le contournement par les cultures garde un trajet fixe. Le sapin courbé reste un repère distinct. La place allongée, les murs blancs et les tuiles rouges associent le texte au décor numéroté de l’animé.
+reserve|En marchant depuis la place vers le nord, voir la Girouette à droite et la boutique d’outils accolée. Préserver le restaurant à l’entrée, les deux chambres voisines et la lumière du matin. En forêt, garder la différence entre une distance visible de 50 m et la taille d’une case. Conserver la neige comme état d’hiver.
+sol pres 17 37 19 tuile
+p seuil 850 3120 seuil 11 1 11/16 -|Le perron des granges|La première descente longe les champs de céréales en contrebas de l’escalier.
+p mishe 230 1080 bastide 242 1 52/82 1,2,8,11,14,15|Mishe|Une place allongée et pavée rassemble les façades blanches à colombages et les toits rouges de la localité agricole.
+p porte 230 838 porte 14 2 53/58 2,14|Porte du nord|La rue du portail quitte l’enceinte vers la forêt. Des lucarnes éclairées forment un dernier cadre à la voûte.
+p girouette 250 970 auberge 13 1 75/82 2,3,4,5,8,9,11,15,16|Auberge de la Girouette|Le restaurant et l’accueil donnent sur la grande rue. La galerie du haut dessert deux chambres contiguës, sur le côté de la lumière du matin.
+p tables 238 970 banc 2 3 55/52 15,F056|Les grandes tables|Deux longues tables à bancs s’alignent près du mur. Un groupe de quatre places reprend la suggestion de YaoiFan4Eva sans imposer une capacité à toute la salle.
+p outils 253 948 boutique 8 3 69/51 2|La boutique d’outils|Son pignon s’appuie contre le côté nord de la grande auberge. Un atelier donne sur le chemin du retour.
+p foret 150 -1230 bois 550 1 77/79 6,7,10,12,13,17,C219|Forêt de l’Égarement|Les arbres serrés masquent le découpage en secteurs. La lumière chaude s’efface au profit de profondeurs violettes et de lueurs sous les troncs.
+p lisiere 220 -238 vue 6 2 45/51 6,7,10|Le premier passage|Le seuil est un intervalle entre les arbres. Au-delà, les connexions changent après une minute. La carte ne prédit pas la prochaine issue.
+p case 50 -1030 borne 2 2 42/56 7,10,C219|Limite du compartiment|Une cinquantaine de mètres séparent ici le point de regard du passage. Les rectangles au sol sont un schéma de lecture de la forêt.
+p sapin -650 -1730 arbre 19 1 43/71 8,10,12|Grand sapin courbé|La branche basse plie au-dessus d’une petite trouée. Les traces dans la neige relèvent de l’épisode hivernal.
+p lueurs 650 -1630 bosquet 115 2 35/61 13,17|Les lueurs de la nuit|De petites formes lumineuses restent au pied des fûts et dans les profondeurs du bois.
+p grange 1570 2070 ferme 23 2 8/14 -|Grange des récoltes|Les séchoirs donnent directement sur les parcelles. Une petite route contourne les meules.
+p verger -910 2390 vignes 129 2 7/12 -|Hameau des pommiers|Des poutres de pressoir sous abri et de petits jardins nourrissent le marché du bourg.
+p moulin -1540 920 moulin 25 2 6/11 -|Moulin blanc|Une levée de terre ocre rejoint le sommet d’un tertre dégarni. Le blanc du crépi reprend celui du village.
+p plaines -2610 580 champ 101 2 7/14 -|Les blés du couchant|Les bandes de blé alternent avec des champs de lin. Le chemin tourne avant la descente dans les prés.
+p bois-sud -2110 -1190 tentes 44 2 6/13 -|Abri des forestiers|Les toiles font face à une allée de grosses souches en bordure des compartiments.
+p prairie 2310 370 val 331 2 7/12 -|Pré aux lucioles|L’herbe est tondue seulement le long du passage. Le reste du pré reste haut jusque sous les branches.
+p carriere 2680 -1530 ruine 68 2 6/11 -|La carrière rouge|D’anciens fours à briques regardent vers le raccourci de la ville. Le passage contourne les rectangles par l’est.
+p tour 1080 -3040 tour 53 1 10/14 -|Tour de la lisière|Le chemin de la ceinture des cultures rejoint une porte de pierre à la limite du taillis.
+r chemin 7 seuil 940,2440 630,1800 230,1500 mishe 980,1080 1720,840 prairie 2830,-452 carriere 2110,-2110 1510,-2670 tour|Le chemin fixe des cultures
+r dalles 8 mishe 230,970 porte 230,290 lisiere|La grande rue vers le bois
+r variable 4 lisiere 250,-430 250,-830 50,-830 case -250,-1030 -250,-1530 -650,-1530 sapin -950,-1730 -950,-2030|Une traversée possible du bois
+r variable 4 case 650,-1030 lueurs 1050,-1630 1050,-2030|La branche des lueurs
+r sentier 4 940,2440 grange@1542,2046 1980,1600 1720,840|Les chemins de la moisson
+r chemin 4 230,1500 -680,1790 verger -1980,1850 moulin@-1565,894 -890,648 -430,1090 mishe|La boucle des pressoirs
+r sentier 4 moulin@-1565,894 plaines -2920,-160 bois-sud -1740,-2180 -1010,-2660 135,-2850 tour|La ceinture des forestiers
+r chemin 4 230,290 -962,340 -1780,62 bois-sud|Le talus des bûcherons
+e 16 -3360,-1210 -2610,-668 -2310,-484 -1640,431 -870,180 20,340 1200,351 2250,985 2720,1680
+m colline 760 52 -1690,1150 -2280,2150
+m colline 661 38 -1910,-1540 -1190,-2530 710,-2780
+m table 631 65 2890,-1030 1920,-2220
+m colline 708 47 1310,2570 2140,1660
+z foret 0 -1410 2120 1320 0
+z pins -820 -1760 893 742 12
+z brume 1060 -1100 770 815 35
+z verger -1170 1920 1420 1020 -4
+z fleurs 2510 50 833 1100 31
+z cuivre 2870 -1620 757 406 -23
+f champ 2 1040,1680 1420,1420 1570,1610 1220,1890
+f champ 2 1280,1930 1610,1670 1660,1740 1340,1990
+f champ 2 -2240,410 -1930,490 -1990,871 -2320,800
+f champ 2 -2670,941 -2340,890 -2220,1340 -2680,1420
+f champ 2 -2120,910 -2010,914 -1870,1350 -2070,1360
+f cloture 2 1220,2110 1540,2380 1820,2070
+h mishe 16 252 144
+h tour 14 79 136
+
+v mishe|La place après la pluie|Le ciel du soir se reflète entre deux rangées de pignons. La porte du nord se trouve dans l’axe de la place.
+v girouette|Le coq de la grande rue|Remontez la rue vers le nord. À droite, sous l’enseigne de la Girouette, les deux longues tables prennent la dernière lumière.
+v foret|Les lueurs du sous-bois|En une minute, les passages peuvent changer. Le regard cherche des repères parmi les petites lueurs au pied des troncs.
+v sapin|La branche en arceau|La branche basse dessine une fenêtre dans la forêt. Je la montre ici avant la neige, dans la lumière qui traverse la trouée.
