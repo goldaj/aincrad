@@ -1171,6 +1171,10 @@ def construire(sortie, plan):
     s.installer_plantes(list(flore_col.accotements()), flore_col.COL)
     from flore_bordures import abords_locaux
     abords_locaux(s)
+    from flore_prairie import peupler as planter_ouest
+    planter_ouest(s)
+    from flore_trouee import peupler as planter_trouee
+    planter_trouee(s)
     s.ecrire(sortie)
 
 

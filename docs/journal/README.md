@@ -581,6 +581,8 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant.** Inscription du [lot différé](../atelier/feuille-de-route-001.md#sous-le-palais-de-fer-noir--priorité-importante) et des [indices visuels à reprendre](../plateau/passages.md#sous-le-palais-de-fer-noir). La salle blanche et le bloc veiné restent avec le souterrain. La cour du palais reste au programme.
 
+**Assistant.** Branche de décor avancée sur la base documentaire `6d6960e` sans changement de jeu provenant d’une autre équipe. Les 255 images consultées au premier point d’étape étendu comprennent 54 vues du 001. Les 108 liens correspondants des fiches de source et d’étage désignent les bonnes images. Le [contrôle de fonds](../../outils/audit/references.py) repère les ajouts pour les prochaines lectures. Reprise de la [prairie et des hauteurs](../plateau/terrain.md#la-corniche-au-couchant) et du [bois de la tour](../plateau/flore.md#prairie-et-bois-de-la-tour). Contrôles de proximité sur PC, en tâche de fond.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

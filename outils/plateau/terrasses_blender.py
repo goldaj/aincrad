@@ -12,6 +12,7 @@ from mathutils import Vector as V
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from ensembles_blender import preparer, livrer, ROOT, radial, anneau
 from armatures_blender import armature
+from landes_blender import prairie, astre
 from pavillons_blender import opale, lancettes, intrados, treille, pendants, gradins_orbite
 from dalhari_blender import strate
 from ressauts_blender import ressaut
@@ -83,6 +84,9 @@ def jardin(o,sol,nom,d,fin):
     # ouverts sont visibles suivant le côté de l'observateur.
     angles={"Sources":[.36,pi*.475,2.77],"Astronome":[1.98,5.6],"Verger":[.6,3.8]}
     for i,a in enumerate(angles[nom]):
+        if nom=="Sources" and i==1:
+            # Le déversoir est surmonté par l’astre libre de la prairie.
+            continue
         p=V((w*cos(a),-2.1,t*sin(a)))
         u=radial(a+pi*.5)
         v=radial(a)
@@ -194,7 +198,50 @@ def tonnelle(o,r,fin):
         clocheton(o,r,X*k*14.43,9.3,1.36,fin,"b9774e")
 
 
+def beffrois_de_rive(o,r,fin):
+    """Le petit édicule à trois flèches se détache à droite du déversoir."""
+    centre=V((31.78,0.,71.97))
+    u=V((.963,0.,-.269)).normalized()
+    v=u.cross(Y)
+    # Quatre corps inégaux dont le dernier est vu de biais derrière le beffroi.
+    axes=[(0.,0.,23.06,2.184,"48667b"),(-5.71,.59,14.18,1.368,VERT),
+          (5.77,.27,17.35,1.584,"4f8d84"),(-2.,-3.03,18.61,1.22,"aa603f")]
+    for x,z,h,b,teinte in axes:
+        pied=centre+u*x+v*z
+        clocheton(o,r,pied,h,b,fin,teinte)
+        # Contreforts du soubassement et bouchardage sous la corniche.
+        for i in range(6):
+            w=radial(tau*i/6.)
+            p=pied+w*b*.95
+            o.fut(p,pied+w*b*.82+Y*h*.304,b*.173,b*.092,PIERRE,GRÈS,6)
+            if fin:
+                o.fut(p+Y*.42,p+Y*.487,b*.231,b*.208,OR,LAITON,7)
+                o.fut(pied+w*b*.804+Y*h*.249,pied+w*b*.92+Y*h*.285,
+                      b*.217,b*.053,CREME,BLOC,8)
+    for x,z,h,b,teinte in axes[1:3]:
+        # Arcs de décharge, une ouverture libre au-dessous et une logette
+        # de cuivre à croisillons au-dessus. Même passage à toute distance.
+        def point(t,y,d=0.):
+            return centre+(u*x+v*z)*t+Y*y+v*d
+        ligne=[point(.5-.5*cos(k*pi/16.),2.79+2.34*sin(k*pi/16.)) for k in range(17)]
+        o.courbe(ligne,.47,CREME,GRÈS,n=8)
+        o.poutre(point(.04,5.24),point(.91,5.24),1.416,PIERRE,GRÈS,.49)
+        o.poutre(point(.04,6.99),point(.91,6.99),1.47,VERT,CUIVRE,.27)
+        if fin:
+            for j in (-1,1):
+                o.courbe([p+v*.419*j for p in ligne],.116,OR,LAITON,n=6)
+                for k in range(4,10):
+                    f=k/12.
+                    o.fut(point(f,5.31,j*.568),point(f,6.947,j*.568),.083,.058,IVOIRE,GRÈS,8)
+                    o.fut(point(f,5.43,j*.568),point(f,6.38,j*.568),.113,.081,OR,LAITON,8)
+                    if k>4:
+                        for a in (-1,1):
+                            o.poutre(point(f,6.18+a*.477,j*.551),point(f-1/12.,6.18-a*.477,j*.551),.045,VERT,CUIVRE)
+            o.boule(point(.543,4.27),(.183,.279,.183),IVOIRE,LAMPE,10,6)
+            o.fut(point(.543,4.35),point(.543,4.86),.046,.048,OR,LAITON,7)
+
 def source(o,r,fin):
+    beffrois_de_rive(o,r,fin)
     # Le kiosque ajouré laisse voir la pente de la prairie entre les colonnes.
     n=12
     centre=-Z*4.25
@@ -300,12 +347,19 @@ def produire():
         x,z=d["centre"]
         centre=V((x,d["y"],z))
         table=d["genre"]=="table"
+        if "astre" in d:
+            lumiere=Lot("Astre_"+nom,centre,groupe="Astres")
+            astre(lumiere,d)
+            lots["silhouettes"].append(lumiere.finir(mats))
         for fin in (True,False):
             groupe="Silhouettes" if not fin else "Jardins" if table else "Rocs"
             o=Lot(nom if fin else "Loin_"+nom,centre,groupe=groupe)
             if table:
                 sol=Lot("Sol_"+nom,centre,groupe="Terrasses")
-                jardin(o,sol,nom,d,fin)
+                if "pres" in d:
+                    prairie(o,sol,nom,d,fin)
+                else:
+                    jardin(o,sol,nom,d,fin)
                 if sol.faces:
                     lots["silhouettes"].append(sol.finir(mats))
             elif d["genre"]=="chute":

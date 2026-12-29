@@ -241,6 +241,33 @@ def versant(x, z):
     return 9.3 * lisse((1.-crete)/.91) + 2.71 * lisse(1.-epaule)
 
 
+def collines_ouest(u, v):
+    """Croupes herbeuses du 001 en coordonnées du joueur. Appui compact C1."""
+    # Chaque épaule mourant horizontalement, les secteurs hors du tracé et
+    # les sols porteurs du bassin et des grandes aiguilles restent identiques.
+    croupes = np.zeros(np.broadcast_shapes(u.shape, v.shape), dtype="f4")
+    for x, z, w, d, h, a in (
+        (-1261, 1426, 201, 111, 32.6, -.43), (-1345, 1594, 137, 161, 17.83, .4),
+        (-1049, 1522, 124, 156, 23.8, .36), (-984, 1681, 102, 80, 14.06, -.26),
+        (-1245, 1862, 179, 147, 30.71, .21), (-1007, 1954, 121, 92, 14.55, .81),
+        (-848, 1426, 186, 128, 19.25, .48), (-701, 1553, 111, 118, 11.48, -.6),
+        (-633, 1343, 97, 166, 14.4, .608), (-457, 1378, 118, 103, 11.95, .19),
+        (-509, 1711, 141, 72, 6.83, -.08), (-365, 1675, 101, 57, 5.94, .36),
+        (-284, 1545, 76, 64, 4.77, .35), (-449, 1912, 131, 95, 6.42, -.14),
+        (-274, 1916, 74, 81, 4.89, -.73),
+    ):
+        dx, dz = u - x, v - z
+        p = dx*math.cos(a)+dz*math.sin(a)
+        q = dz*math.cos(a)-dx*math.sin(a)+.045*d*np.sin(p*(3./w))
+        bosse = np.maximum(0., 1.-(p/w)**2-(q/d)**2)
+        croupes += h*bosse*bosse
+    # Conserver la berge du bassin et les cinq bouquets minéraux.
+    from escales import AIGUILLES, BASSIN
+    for x, z, r in [(*BASSIN[:2], 62.), *AIGUILLES]:
+        x, z = local(x, z)
+        croupes *= lisse((np.hypot(u-x, v-z)-r-8.)/35.)
+    return croupes
+
 def relief(masque):
     base = atlas()
     raccord = talus(masque)
@@ -270,6 +297,8 @@ def relief(masque):
                 .53 * np.cos(x * .067 + z * .038))
         bois_ouest = np.exp(-((x + 2790) / 480) ** 2 - ((z - 755) / 673) ** 2)
         h += bord * libre * (.165 * rythme + (.45 + .85 * bois_ouest) * onde) * (1 - .93 * route)
+        if v.max() > 1100 and v.min() < 2280:
+            h += collines_ouest(u, v)
         if v.max() > -1830 and v.min() < -1757:
             h = epaulement(u, v, h)
         if z.max() > 2270 and z.min() < 2600:
@@ -307,6 +336,28 @@ def save_bin(path, a):
     path.write_bytes(zlib.compress(memoryview(np.ascontiguousarray(a)), 6))
 
 
+def sente_ouest(masque):
+    """Trace de terre dans l'herbe du 001. Elle n'aplanit pas les coteaux."""
+    # Du chemin entre Cité et vallon à la dernière haie. Les deux lectures du
+    # terrain (pied et couvert) partagent cette usure. Les routes restent fixes.
+    axe = [(-203,1807.6),(-201.3,1789),(-199.6,1766),(-193,1747),
+           (-189,1722),(-192,1699),(-201,1684),(-216,1675),
+           (-229,1671),(-254,1666),(-273,1660),(-284,1654),
+           (-300,1642),(-327,1629),(-348,1621),(-373,1617),(-385,1613)]
+    def pixel(x, z):
+        return math.floor((x - ORIGINE[0]) / PAS), math.floor((z - ORIGINE[1]) / PAS)
+    for k, ((a, b), (c, d)) in enumerate(zip(axe, axe[1:])):
+        i, j = pixel(min(a,c)-5, min(b,d)-5)
+        l, m = pixel(max(a,c)+5, max(b,d)+5)
+        x = (np.arange(i, l)+.5)*PAS + ORIGINE[0] - a
+        z = (np.arange(j, m)[:,None]+.5)*PAS + ORIGINE[1] - b
+        dx, dz = c-a, d-b
+        t = np.clip((x*dx+z*dz)/(dx*dx+dz*dz), 0., 1.)
+        dist = np.hypot(x-dx*t, z-dz*t)
+        r = 1.8 + .33*np.sin(.32*x+.178*z+k)
+        passage = lisse((r+.98-dist)/1.96)*lisse((len(axe)-1-k-t)/2.5)
+        masque[j:m,i:l,0] = np.maximum(masque[j:m,i:l,0], np.rint(247*passage))
+
 def construire():
     print("Voirie et ombres du plateau", flush=True)
     masque = np.zeros((N, N, 4), "u1")
@@ -318,6 +369,7 @@ def construire():
     from eaux import creuser
     eau, plein_lac = creuser(h, masque)
     entailler(h)
+    sente_ouest(masque)
     print("Compression des grilles", flush=True)
     save_bin(MONDE / "plateau_sol.bin", h)
     save_bin(MONDE / "plateau_sol_rgba.bin", masque)

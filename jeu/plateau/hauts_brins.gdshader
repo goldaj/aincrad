@@ -61,6 +61,7 @@ void vertex() {
 		// Les pousses sont courtes à la limite du gazon tondu, puis
 		// plus hautes derrière les bordures et sous les rangs de fruitiers.
 		if (plat) poussant*=mix(.315,.774,smoothstep(.44,2.77,voie))*(variete==2?1.103:.933);
+		if (variete>=3) poussant*=1.675;
 		float hauteur=h*poussant*densite;
 		float passage=1.-smoothstep(.084,.627,distance(marcheur.xz,pied));
 		passage*=1.-smoothstep(.049,1.31,abs(base-marcheur.y));
@@ -76,12 +77,14 @@ void vertex() {
 		vec3 gamme=mix(vec3(.519,.747,.831),vec3(1.087,1.07,.671),energie);
 		gamme*=frais?vec3(.813,.967,1.376):vec3(1.126,1.027,.743);
 		teinte=COLOR.rgb*gamme*(.534+.701*avance)*(.753+.393*germe);
+		if (variete>=3) teinte*=mix(vec3(1.19,1.47,.881),vec3(1.964,1.386,.781),soir);
 		if (famille==3 && round(UV2.x)==47.) {
 			vec3 petale=frais ? (au_sud?vec3(.771,.485,.891):vec3(.531,.799,.976)) :
 				(au_sud?vec3(1.21,.647,.109):vec3(1.032,1.025,.742));
 			if (plat) {
 				if (variete==0) petale=mix(vec3(.813,.649,1.27),vec3(.931,1.16,.94),step(.44,germe));
 				else if (variete==1) petale=vec3(.581,.743,1.274);
+				else if (variete>=3) petale=mix(vec3(.864,.757,1.449),vec3(1.562,1.279,.636),step(.386,germe));
 				else petale=mix(vec3(1.193,.759,.191),vec3(1.182,.329,.21),step(.63,germe));
 			}
 			teinte=COLOR.rgb*petale*(.948+.256*germe);

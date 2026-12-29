@@ -13,6 +13,7 @@ from eaux import COURS, m
 from escales import TABLES, AIGUILLES, BASSIN, SAUTS, profil
 from dalhari import Parcours, arrondir, pivoter
 from flore_especes import ARBRES
+from prairie_ouest import peupler
 
 GRAINE = 61023
 
@@ -167,16 +168,20 @@ def construire(sortie=MONDE):
                 pieces.append([r.getrandbits(30),*arrondir(u,v,semelle,w,bas-semelle+r.uniform(.08,1.15),a)])
                 exclusions.append(arrondir(*local(x+u,z+v),w*1.21,w*1.16,a))
         sites[nom]=dict(centre=arrondir(*local(x,z)),y=0.,rayon=42.,pieces=pieces,genre="chute")
+    peupler(sites)
     for p in sites.values():
         u,v=p["centre"]
         assert hypot(u-2834,v+218)<5000-p["rayon"]
         if p["genre"]=="table":
-            sol=t.altitude(u+p["b"],v)
-            assert sol+7 < p["y"]-p["h"] and p["y"]+25 < 95
+            # La pointe des deux familles se décale aussi dans le sens Z.
+            facteur=.26 if "pres" in p else .226
+            sol=t.altitude(u+p["b"],v-facteur*p["b"])
+            assert sol+7 < p["y"]-p["h"]-(0. if "pres" in p else .46)
+            assert p["y"] + max(14.,max((a[6] for a in p['arbres']),default=0.)) < 95
     contenu=dict(format="aincrad.tables/1",graine=GRAINE,sites=sites,chutes=chutes,exclusions=exclusions)
     (sortie/"tables.json").write_text(json.dumps(contenu,ensure_ascii=False,separators=(",",":"))+"\n",
                                       encoding="utf-8",newline="\n")
-    print(len(sites),"sites dont",len(TABLES),"tables,",len(chutes),"chutes,",len(exclusions),"affleurements")
+    print(len(sites),"sites dont",sum(p["genre"]=="table" for p in sites.values()),"tables,",len(chutes),"chutes,",len(exclusions),"affleurements")
 
 
 if __name__=="__main__":

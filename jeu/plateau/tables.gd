@@ -4,6 +4,7 @@ extends "res://plateau/pelouses.gd"
 const Chute = preload("res://plateau/chute.gd")
 const NIVEAUX = ["Pres","Moyen","Loin"]
 var plates: Array[Dictionary] = []
+var astres: Array[ShaderMaterial] = []
 var cours: Dictionary = {}
 var effets: Dictionary = {}
 var materiaux: Array[ShaderMaterial] = []
@@ -41,7 +42,7 @@ func initialiser(lieu: Node3D) -> void:
 			for p in Matieres.PLANS.values():
 				sol.set_shader_parameter(p,monde.terre.get_shader_parameter(p))
 			sol.set_shader_parameter("rayons",Vector2(d.w,d.d))
-			sol.set_shader_parameter("jardin",["Sources","Astronome","Verger"].find(id))
+			sol.set_shader_parameter("jardin",d.get("pres",["Sources","Astronome","Verger"].find(id)))
 			d.sol=sol
 			d.touffes={}
 			d.graminees={}
@@ -50,8 +51,11 @@ func initialiser(lieu: Node3D) -> void:
 		liste.append(d)
 	var plans:=PackedVector4Array()
 	var hauteurs:=Vector3.ZERO
-	for i in plates.size():
-		var jardin:=plates[i]
+	# Les trois ombres portées sur le sol du plateau restent celles des jardins
+	# historiques. Les prairies utilisent seulement les ombres géométriques.
+	for id in ["Sources","Astronome","Verger"]:
+		var jardin:Dictionary=guide.sites[id]
+		var i:=plans.size()
 		plans.append(Vector4(jardin.centre.x,jardin.centre.y,jardin.w,jardin.d))
 		hauteurs[i]=jardin.y
 	monde.terre.set_shader_parameter("plans_jardins",plans)
@@ -84,6 +88,7 @@ func palier(p: Vector3) -> float:
 func nom(p: Vector3) -> String:
 	var d:=terrasse(p)
 	if d.is_empty() or p.y>d.y+20.: return ""
+	if d.has("titre"): return str(d.titre)
 	match str(d.id):
 		"Sources": return "Jardin des Sources"
 		"Astronome": return "Sphère de cuivre"
@@ -94,6 +99,7 @@ func matiere(p: Vector3) -> String:
 	# Les rayons pavés et le tour des terrasses suivent jardin.gdshader.
 	var d:=terrasse(p)
 	if d.is_empty(): return ""
+	if d.has("pres"): return "herbe"
 	var loc:Vector2=(Vector2(p.x,p.z)-d.centre)
 	var rho:float=(loc/Vector2(d.w,d.d)).length()
 	if minf(absf(loc.x),absf(loc.y))<1.42 or absf(absf(loc.x*d.d/d.w)-absf(loc.y))<1.725: return "pierre"
@@ -130,6 +136,22 @@ func _habiller(d: Dictionary, obj: MeshInstance3D) -> void:
 	sol.material_override=d.sol
 	obj.add_child(sol)
 	planter(d,obj)
+	if d.has("astre"):
+		var a:Array=d.astre
+		for k in 2:
+			var luminaire:=MeshInstance3D.new()
+			luminaire.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			luminaire.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+			if k==0:
+				luminaire.mesh=banques.silhouettes["Astre_"+str(d.id)]
+			else:
+				var halo:=QuadMesh.new()
+				halo.size=Vector2.ONE*float(a[3])*7.49
+				luminaire.mesh=halo
+				luminaire.position=Vector3(a[0],a[1],a[2])
+				luminaire.extra_cull_margin=halo.size.x*.53
+			luminaire.material_override=astres[k+2*int(a[5])]
+			obj.add_child(luminaire)
 	dernier=Vector3.INF
 
 func planter(d: Dictionary, obj: MeshInstance3D) -> void:
@@ -181,6 +203,17 @@ func _plat(m:ShaderMaterial,d:Dictionary) -> void:
 func regler(o: Dictionary) -> void:
 	super.regler(o)
 	options=o
+	if astres.is_empty():
+		for i in 4:
+			var astre:=ShaderMaterial.new()
+			astre.shader=preload("res://plateau/astres.gdshader")
+			astre.set_shader_parameter("halo",(i%2)==1)
+			astre.set_shader_parameter("croissant",i>=2)
+			astres.append(astre)
+	for m in astres:
+		m.set_shader_parameter("soleil",monde.ambiance.soleil.global_basis.z)
+		m.set_shader_parameter("soir",o.soir)
+		m.set_shader_parameter("limite",horizon)
 	qualite_eau=4 if Portees.detail(o)>0 else Portees.niveau(o)
 	for effet:Node3D in effets.values(): effet.regler(o,qualite_eau)
 	_retirer_tapis(plates)

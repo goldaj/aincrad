@@ -23,9 +23,11 @@ void vertex() {
 		float vie=mix(2.4,.934,k)*mix(1.,.839,e);
 		float a=6.283185*INSTANCE_CUSTOM.z;
 		float r=t*(.96+3.33*INSTANCE_CUSTOM.w);
+		if (site==0 && effet==1) r*=2.05;
 		vec3 q=vec3(r*cos(a)+vent*t*t*1.16,.0,r*sin(a));
 		q.y=mix((.71+3.7*e)*t,4.905*vie*vie*t*(1.-t),k);
 		float taille=mix(1.1+t*2.77,.061+.087*e,k);
+		if (site==0 && effet==1) taille*=2.377;
 		if (site>0) {
 			q.y*=site==1 ? .584 : .727;
 			taille*=k>.5 ? 1. : (site==1 ? .787 : .711);
@@ -42,7 +44,7 @@ void vertex() {
 		vec3 centre=MODEL_MATRIX[3].xyz;
 		vec3 axe=MAIN_CAM_INV_VIEW_MATRIX[3].xyz-centre;
 		vec3 droite=normalize(vec3(axe.z+.00001,.0,-axe.x));
-		monde=centre+droite*(VERTEX.x-4.1)+vec3(.0,VERTEX.y+3.4,.0);
+		monde=centre+droite*(VERTEX.x-10.74)+vec3(.0,VERTEX.y+14.75,.0);
 		VERTEX=(inverse(MODEL_MATRIX)*vec4(monde,1.)).xyz;
 	}
 }
@@ -68,10 +70,22 @@ void fragment() {
 		vec2 q=(UV-vec2(.54,1.08))*vec2(2.,1.02);
 		float r=length(q);
 		float k=(r-.68)*7.8;
-		vec3 spectre=vec3(smoothstep(.21,.81,k),1.-smoothstep(.01,.43,abs(k-.5)),1.-smoothstep(.22,.62,k));
-		teinte=.13+1.19*spectre;
-		opacite=.55*(1.-smoothstep(.04,.54,abs(k-.5)))*smoothstep(-.21,.66,-q.x+.35)
+		vec3 spectre=vec3(smoothstep(.363,.731,k),1.-smoothstep(.057,.438,abs(k-.527)),1.-smoothstep(.261,.5,k));
+		teinte=.041+1.837*spectre;
+		opacite=.84*(1.-smoothstep(.04,.54,abs(k-.5)))*smoothstep(-.21,.59,-q.x+.455)
 				*(1.-smoothstep(.797,1.,UV.y))*(.797+.32*n);
+	} else if (effet==7) {
+		// Réflexions discontinues du contre-jour dans le bassin de la prairie.
+		// La brume de choc reste visible même lorsque le vent est coupé.
+		vec2 vague=monde.xz*vec2(.714,1.91);
+		float etincelle=texture(bruit,vague*.37+vec2(.097,-.17)*temps).r;
+		float bris=texture(bruit,vague*.71+vec2(-.18,.06)*temps).r;
+		float voile=1.-smoothstep(.261,.479,d);
+		float rayons=sin(d*76.-2.4*temps+.98*etincelle);
+		float glisse=smoothstep(.551,.923,.47*etincelle+.541*bris+.036*rayons);
+		float lueur=pow(glisse,3.)*1.163+.056*glisse;
+		teinte=mix(vec3(.976,1.47,1.655),vec3(3.43,1.546,.382),soir);
+		opacite=voile*(1.+soir)*lueur;
 	} else if (effet==5) {
 		vec2 q=p*14.19;
 		float r=length(q);

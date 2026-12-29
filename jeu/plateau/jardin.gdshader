@@ -102,6 +102,7 @@ void fragment() {
 	float seuil=smoothstep(.04,.139,distance_voie)*(1.-smoothstep(.259,.315,distance_voie));
 	float ornement=smoothstep(.334,.38,distance_voie)*(1.-smoothstep(.403,.431,distance_voie));
 	float index=pave>.5?9.:12.;
+	if (jardin>=3) index=12.;
 	if (qualite>1 && large>.0) {
 		vec3 visee=normalize(CAMERA_POSITION_WORLD-monde);
 		st=creuser(index,st,dx,dy,visee.xz,.024*large);
@@ -128,7 +129,30 @@ void fragment() {
 	vec3 couleur_bord=jardin==2?vec3(.25,.099,.063):vec3(.086,.184,.174);
 	fond=mix(fond,couleur_bord,.925*seuil);
 	fond=mix(fond,vec3(.697,.439,.132),ornement);
-	fond=mosaique(fond,p,jardin,pixel,dessin);
+	if (jardin<3)fond=mosaique(fond,p,jardin,pixel,dessin);
+	else {
+		float bordure=1.-smoothstep(.853,1.,rho);
+		fond=mix(pelouse*vec3(1.116,1.467,.849),vec3(.31,.203,.097),pave);
+		fond*=.84+.237*bordure+.117*frais;
+		if (jardin==3) {
+			vec3 paille=mix(vec3(.128,.244,.042),vec3(.39,.313,.062),soir);
+			fond=mix(paille*(.713+.376*dessin+.273*tache+.191*nuage),pierre,pave);
+			EMISSION=fond*mix(.059,.186,soir);
+		}
+		// Mare très peu profonde, végétation rase et rive sableuse.
+		if (jardin==4) {
+			float fraisage=distance_voie+.513*(nuage-.5);
+			float eau=1.-smoothstep(-.17,.22,fraisage);
+			float ride=texture(bruit,st*vec2(.183,.79)+vec2(.029,.121)*TIME).r;
+			float remous=sin(.783*p.x+1.85*p.y+TIME*.924)*.5+.5;
+			vec3 reflet=reflect(normalize(monde-CAMERA_POSITION_WORLD),normalize(vec3(.091*(nuage-.5),1.,.165*(ride-.5))));
+			float mirage=pow(max(.0,dot(soleil,reflet)),57.);
+			vec3 glints=mix(vec3(.086,.355,.344),vec3(.651,.261,.075),soir);
+			glints+=vec3(.59,.686,.486)*(ride*.316+remous*.104+.46*mirage);
+			fond=mix(fond,mix(vec3(.539,.438,.255),glints,eau),1.-smoothstep(.0,.68,fraisage));
+			EMISSION=glints*(.056+.56*mirage)*eau;
+		}
+	}
 	// Cordons de pierre aux terrasses et bord incliné du canal.
 	float talus=1.-smoothstep(.012,.036,abs(rho-.974));
 	float gorge=jardin==0 ? (1.-smoothstep(.0,.86,abs(abs(p.x)-2.68)))*smoothstep(32.,34.,p.y) : 0.;
@@ -136,6 +160,7 @@ void fragment() {
 	vec3 grain=revetement.albedo;
 	ALBEDO=fond*mix(vec3(1.),.589+1.79*grain,.49+.41*large);
 	ROUGHNESS=mix(.935,.617,pave);
+	if (jardin==4) ROUGHNESS=mix(.872,.183,pave);
 	SPECULAR=.139+.182*pave;
 	AO=.549+.451*revetement.cavite;
 	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(revetement.pente.x,0.,-revetement.pente.y)*(.24+.63*large));

@@ -130,6 +130,10 @@ void vertex() {
 			gamme+=biome.x*vec3(.356,.079,-.198)+biome.y*vec3(-.174,-.154,.349);
 			gamme+=biome.z*vec3(-.11,-.053,.066)+biome.w*vec3(-.11,-.08,.214);
 			gamme+=tons_flore(pres,pre)*(.37+.634*prairie);
+			vec2 sous_bois=(pied-vec2(2854.,-3918.))/vec2(98.,212.);
+			float ronce=1.-smoothstep(.057,.989,dot(sous_bois,sous_bois));
+			gamme*=mix(vec3(1.),mix(vec3(.43,.841,1.414),vec3(.614,1.387,1.537),trouee),ronce);
+			eclat+=.085*ronce*trouee*avance;
 			gamme*=mix(vec3(1.),mix(vec3(.559,.853,1.237),vec3(.959,1.063,.814),trouee),max(taillis,.78*clairiere));
 			if (famille==0) gamme*=mix(vec3(1.),vec3(.817,.937,.984),sous_couvert);
 			if (famille==1 && round(UV2.x)==10.) gamme*=1.-.482*sous_couvert;

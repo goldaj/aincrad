@@ -58,6 +58,18 @@ void fragment() {
 		}
 		azur=mix(azur,vec3(.907,1.069,1.17),(.217+.439*tension)*liseret);
 	}
+	if (site==0) {
+		// Les filets d'eau restent différenciés au contre-jour. Les bords
+		// se divisent en gouttes vers le bas de la nappe.
+		float clair=smoothstep(.04,.91,.65*strie+.46*ruban+.29*filament-.18);
+		float peigne=.5+.5*cos(u*86.+2.67*ruban+.369*sin(4.1*temps+42.*u));
+		float or_fin=pow(peigne,5.)*clair*(1.-vapeur);
+		vec3 feu=mix(vec3(.377,.171,.089),vec3(1.392,.937,.378),.42*clair+.527*peigne);
+		feu+=vec3(.959,.746,.271)*or_fin;
+		azur=mix(azur,feu,soir*.854*(1.-.6*vapeur));
+		transparence*=.478+.354*peigne+.312*vapeur;
+		transparence+=.103*vapeur*bord;
+	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float lointain=smoothstep(.628,.99,air.a);

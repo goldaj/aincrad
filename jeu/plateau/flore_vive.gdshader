@@ -166,6 +166,17 @@ void fragment() {
 		n=normalize(n+relief_scan*(.487+.431*relief)*(1.-proche_releve));
 		ton=base*(.71+.347*smoothstep(-.05,.47,hauteur+.211*(grain-.5)));
 		ton=mix(ton,loin,proche_releve);
+		if (fut && !suspendu) {
+			// Mousses du bois de la tour. Garder les aspérités et le lichen
+			// doré dans les rais de jour, assombrir le revers des troncs.
+			vec2 lieu=(monde.xz-vec2(2854.,-3918.))/vec2(98.,212.);
+			float bois=1.-smoothstep(.057,.989,dot(lieu,lieu));
+			float pli=smoothstep(.319,.886,grain+.113*n.y+.092*hasard);
+			float ombre=clamp(.467+.53*dot(n,soleil),.0,1.);
+			vec3 ecorce=mix(vec3(.372,.692,1.137),vec3(.773,1.03,.921),pli*ombre);
+			ton*=mix(vec3(1.),ecorce,bois);
+			ton+=vec3(.016,.052,.025)*bois*mousse*pli;
+		}
 		cavite=mix(cavite,1.,proche_releve);
 		rugosite=mix(rugosite,.96,proche_releve);
 	} else if (espece>=46.) {

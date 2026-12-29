@@ -53,6 +53,7 @@ func _nappe(m: ShaderMaterial, couche: int) -> void:
 		for i in range(n+1):
 			var u:=float(i)/n
 			var x:=(u-.5)*largeur*(1.-.136*t+.143*t*t)
+			if arc: x*=1.+1.173*smoothstep(.012,.148,t)+.353*t
 			if couche==1: x=x*.863-.107*largeur
 			if couche==2: x=x*.779+.144*largeur
 			var profondeur:float=[0.,.179,-.147][couche]+t*[0.,.713,-.827][couche]
@@ -76,7 +77,7 @@ func _plan(p: Vector3, dimensions: Vector2, effet: int) -> void:
 	obj.mesh=surface
 	if effet!=3: obj.rotation.x=-PI*.5
 	obj.position=p
-	_monter(obj,_matiere(effet),18. if effet==3 else 2.)
+	_monter(obj,_matiere(effet),48. if effet==3 else 2.)
 
 func _embruns(p: Vector3, effet: int) -> void:
 	var mousse:=effet==1
@@ -155,11 +156,12 @@ func construire(d: Dictionary, ciel: Node3D, id: String) -> void:
 	var m:=_matiere(-1)
 	for couche in 3: _nappe(m,couche)
 	var pied:=Vector3(.0,-hauteur+.082,avance)
-	_plan(pied,Vector2(largeur+14.,14.1),0)
+	_plan(pied,Vector2(39.,27.) if arc else Vector2(largeur+14.,14.1),0)
 	_embruns(pied,1)
 	_embruns(pied,2)
 	if arc:
-		_plan(pied,Vector2(32.,17.),3)
+		_plan(pied+Vector3.UP*.012,Vector2(64.,39.),7)
+		_plan(pied,Vector2(68.,42.),3)
 		# Le canal part de la vasque sur la terrasse et rejoint le déversoir.
 		_vasque()
 
