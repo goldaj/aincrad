@@ -1320,3 +1320,5 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 - **29 décembre 2026 · Assistant, 002** — Après `95b06e6`, le terrain du 002 garde ses triangles de contact par secteurs autour des pieds et du regard. [Technique](../plateau/passages.md#contacts-du-terrain-du-002) et [premiers résultats](../plateau/essais.md#contacts-par-secteur-du-002). Les objets du 001 et les autres passages gardent leur fonctionnement.
 
 - **29 décembre 2026 · Assistant, 002** — [Export local de la rose](../plateau/essais.md#export-windows-de-la-rose) sur `0cfb73c`, avec les finitions de la galerie et le sol par secteurs. Deux reprises du test des raccords après un pic de temps sur le premier passage. La route de la porte est, en chantier, reste hors de cet export.
+
+- **29 décembre 2026 · Assistant, 002** — Détour par la porte est, franchissement des deux pistes et [jonction vers Marome](../plateau/passages.md#les-boucles-de-lest). Les deux itinéraires d’Urbus communiquent. La borne et les teintes des cabochons sont des ajouts de la promenade. [Contrôles avant le village](../plateau/essais.md#des-boucles-de-lest-à-la-jonction).

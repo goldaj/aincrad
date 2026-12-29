@@ -7,6 +7,8 @@ from random import Random
 import json
 import sys
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contacts_002 import produire as produire_contacts
 from ensembles_blender import preparer, livrer, ROOT, anneau, radial
@@ -52,6 +54,7 @@ import urbus_galerie as galerie
 import urbus_nef as nef
 import urbus_patine as patine
 import urbus_levant as levant
+import urbus_boucles as boucles
 import urbus_relief as relief
 import urbus_paroi as paroi
 import urbus_prairie as herbage
@@ -1001,6 +1004,7 @@ class Urbus:
         galerie.installer(self)
         patine.patiner(self)
         levant.installer(self)
+        boucles.installer(self)
         nef.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
@@ -1014,13 +1018,34 @@ class Urbus:
         sud = {k for k in self.lots if k.startswith(
             ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_liaison", "TablierSud")
         )}
+        # Calculer les normales une fois sur la grille continue. Deux lots
+        # voisins, y compris au raccord des trois bandes, partagent ainsi
+        # la pente du même point. Les arêtes des volumes sculptés restent vives.
+        pente_z, pente_x = np.gradient(self.carte.h, SUD, EST)
+        normales = np.stack((-pente_x, pente_z, np.ones_like(pente_z)), axis=-1)
+        normales /= np.linalg.norm(normales, axis=-1, keepdims=True)
+
+        def finir(o):
+            objet = o.finir(mat)
+            if o.nom.startswith("Relief_"):
+                mesh = objet.data
+                v = np.asarray(o.sommets, dtype=np.float64)
+                i = EST.searchsorted(v[:, 0])
+                j = SUD.searchsorted(-v[:, 1])
+                n = np.asarray(normales[j, i], dtype=np.float32)
+                mesh.polygons.foreach_set("use_smooth", np.ones(len(mesh.polygons), dtype=bool))
+                mesh.update()
+                mesh.normals_split_custom_set_from_vertices(n.tolist())
+                mesh.update()
+            return objet
+
         lots = {
-            "sud": [o.finir(mat) for k, o in self.lots.items() if o.faces and k in sud],
+            "sud": [finir(o) for k, o in self.lots.items() if o.faces and k in sud],
             "vallee": [
-                o.finir(mat) for k, o in self.lots.items() if o.faces and k not in ouest and k not in sud
+                finir(o) for k, o in self.lots.items() if o.faces and k not in ouest and k not in sud
             ],
             "ouest": [
-                o.finir(mat) for k, o in self.lots.items() if o.faces and k in ouest
+                finir(o) for k, o in self.lots.items() if o.faces and k in ouest
             ],
             "quartiers": [o.finir(mat) for o in self.modeles.values()],
         }

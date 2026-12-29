@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26],"Passages":[19,20,21,22,23,24]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button

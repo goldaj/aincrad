@@ -11,7 +11,9 @@ uniform vec4 marome;
 uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
-uniform float largeur_falun;
+uniform float fin_falun;
+uniform vec4 emprise;
+uniform sampler2D chemins : filter_linear, repeat_disable;
 uniform vec3 bouts;
 uniform vec2 source;
 
@@ -119,9 +121,6 @@ void fragment() {
 			largeur=mix(largeur,midi.z,smoothstep(1375.,1386.,rue.y));
 			ecart*=4.76/largeur;
 			if(abs(coupe.y)<15. && abs(coupe.x)<21. && monde.y<5.92) ecart=14.;
-		} else if(rue.x>81. && rue.y>293.) {
-			float detour=smoothstep(669.,675.,rue.x)*(1.-smoothstep(666.,671.,rue.y));
-			ecart*=4.76/mix(largeurs.z,largeur_falun,detour);
 		} else if(rue.x < -140.) {
 			float largeur=mix(largeurs.w,ouest.x,smoothstep(1063.,1077.,-rue.x));
 			ecart*=4.76/mix(largeur,ouest.y,smoothstep(1633.,1647.,-rue.x));
@@ -130,6 +129,12 @@ void fragment() {
 		if (rue.y>143. && rue.x<175.) {
 			float sud=min(orniere(rue,croix,largeurs.x),orniere(rue,ravin,largeurs.y));
 			ecart=min(ecart,min(sud,orniere(rue,marome,largeurs.z)));
+		}
+		vec2 relatif=rue-emprise.xy;
+		vec2 marge_pistes=min(relatif,emprise.zw-relatif);
+		if (min(marge_pistes.x,marge_pistes.y)>0.) {
+			float axe=texture(chemins,relatif/emprise.zw).r*12.;
+			ecart=mix(ecart,axe,smoothstep(1.,11.,min(marge_pistes.x,marge_pistes.y)));
 		}
 		float sentier=max(smoothstep(151.,194.,-rue.x),
 				smoothstep(161.,237.,rue.y)*(1.-smoothstep(153.,205.,abs(rue.x))));
@@ -141,7 +146,7 @@ void fragment() {
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
-		if (rue.y>300. && rue.x> -244.) fin=max(fin,rue.x-bouts.y);
+		if (rue.y>300. && rue.x> -244.) fin=max(fin,rue.x-(rue.y<475.?fin_falun:bouts.y));
 		if(sud_ouest) fin=max(fin,rue.y-bouts.z);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la

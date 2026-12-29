@@ -146,7 +146,7 @@ def _approche(g):
 
 def _versant(g):
     r = Random(948245)
-    for cle, depart in (("marome", 32), ("falun", 0)):
+    for cle, depart in (("marome", 32), ("falun", 0), ("dorsale", 1)):
         ligne = g.carte.sillons[cle]
         for i in range(depart, len(ligne) - 1):
             x, z, _ = ligne[i]
@@ -188,7 +188,7 @@ def _versant(g):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (81 < x < 780 and 495 <= z < 780 and contient(x, z)):
+            if not (81 < x < 1164 and 495 <= z < 1005 and contient(x, z)):
                 continue
             if g.carte.mesure(x, z, g.carte.v) < 6.31 or hypot(x - 672, z - 695) < 19.0:
                 continue

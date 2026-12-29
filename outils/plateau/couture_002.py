@@ -8,6 +8,7 @@ partagent une position (normales de facettes ou discontinuités de texture).
 import argparse
 from collections import defaultdict
 import json
+from itertools import zip_longest
 from math import atan2, isfinite, pi
 import mmap
 from pathlib import Path
@@ -162,6 +163,31 @@ def comparer(a, b):
     print(f"{a.nom} · {n} sommets XYZ et UV0 identiques · {n - 1} segments continus sur {a.fin - a.debut} m")
 
 
+def comparer_reliefs(dossier, temoin):
+    """Comparer toutes les positions et coordonnées de texture, au-delà des raccords.
+
+    Les indices GLB peuvent changer si deux faces partagent désormais un sommet.
+    L'ordre des triangles et de leurs trois coins reste le contrat de cet essai.
+    """
+    def faces(glb):
+        for points, indices, uv in triangles(glb, "Relief"):
+            yield points, tuple(uv(i) for i in indices)
+
+    for nom in ("vallee.glb", "ouest.glb", "sud.glb"):
+        with (
+            (dossier / nom).open("rb") as a,
+            (temoin / nom).open("rb") as b,
+            mmap.mmap(a.fileno(), 0, access=mmap.ACCESS_READ) as courant,
+            mmap.mmap(b.fileno(), 0, access=mmap.ACCESS_READ) as origine,
+        ):
+            n = 0
+            for n, (avant, apres) in enumerate(zip_longest(faces(origine), faces(courant)), 1):
+                if avant != apres:
+                    raise ValueError(f"{nom} · position ou UV0 à contrôler au triangle {n}")
+            exiger(n > 0, f"{nom} · aucun triangle de relief")
+            print(f"{nom} · {n} triangles XYZ et UV0 identiques · {len(origine)} → {len(courant)} octets")
+
+
 def verifier(dossier, sud=False):
     sud = sud or (dossier / "sud.glb").exists()
     est, ouest = (Rive(0, X, sens, NORD, Z if sud else SUD) for sens in (1, -1))
@@ -180,8 +206,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--racine", type=Path, default=Path(__file__).resolve().parents[2])
     cli.add_argument("--sud", action="store_true", help="Exiger la présence du troisième GLB.")
+    cli.add_argument("--temoin", type=Path, help="Dossier témoin des GLB à comparer sur toute la surface.")
     args = cli.parse_args()
     try:
-        verifier(args.racine / "jeu/art/urbus", args.sud)
+        dossier = args.racine / "jeu/art/urbus"
+        verifier(dossier, args.sud)
+        if args.temoin:
+            comparer_reliefs(dossier, args.temoin)
     except (ValueError, OSError) as exc:
         cli.error(str(exc))

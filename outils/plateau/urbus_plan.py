@@ -18,18 +18,18 @@ LISIERE = 900
 CONTOUR = [
     [-244, -463],
     [1094, -463],
-    [1094, 293],
-    [278, 293],
-    [278, 353],
-    [383, 353],
-    [383, 419],
-    [462, 419],
-    [462, 500],
-    [550, 500],
-    [550, 565],
-    [718, 565],
-    [718, 748],
-    [542, 748],
+    [1094, 615],
+    [1163, 615],
+    [1163, 1004],
+    [976, 1004],
+    [976, 955],
+    [859, 955],
+    [859, 902],
+    [762, 902],
+    [762, 837],
+    [682, 837],
+    [682, 764],
+    [542, 764],
     [542, 698],
     [436, 698],
     [436, 639],
@@ -105,8 +105,9 @@ PORTEES = {
     "pont": 114,
     "creux": 321,
     "liaison": 50,
-    "marome": 825,
-    "falun": 45,
+    "marome": 1334,
+    "falun": 540,
+    "dorsale": 1452,
 }
 
 
@@ -123,7 +124,7 @@ def contient(x, z):
 EST = np.array(
     sorted(
         set(range(-2350, 2201, 25))
-        | set(range(-1800, 1101, 5))
+        | set(range(-1800, 1221, 5))
         | set(range(-1680, -1570, 2))
         | set(range(-875, -784, 1))
         | {
@@ -235,6 +236,7 @@ class Quartier:
             self.sillons["ravin"][16:],
             self.sillons["marome"][25:],
             self.sillons["falun"],
+            self.sillons["dorsale"],
             self.sillons["pont"],
             self.sillons["creux"],
             self.sillons["liaison"],
@@ -296,6 +298,15 @@ class Quartier:
             h += (np.clip((43 - az) / 4.0, 0.0, 3.0) - h) * appui
         # Le chemin et la rue partagent exactement le seuil sud.
         h *= 1 - rampe((24.0 - abs(x)) / 10.0) * rampe((41.0 - abs(z - 150)) / 17.0)
+        # La voie de l'est laisse la hauteur à sa droite. Aux abords de
+        # la piste, la rampe s'arrête pour respecter la cote de chaque pas.
+        dx, dz = x - 556., z - 283.
+        a = (dx * .89 + dz * .456)
+        b = (dz * .89 - dx * .456)
+        hauteur = np.hypot((a + 5.7 * np.sin(.12 * b)) * .644, b)
+        hauteur += 2.44 * np.cos(.14 * a + .061 * b) + 1.56 * np.sin(.244 * b)
+        sommet = 19.8 + np.cos(.096 * a) + .823 * np.sin(.071 * b)
+        h += (sommet-h) * rampe((71. - hauteur) / 39.) * rampe((d - 5.7) / 13.)
         # Relever la borne dans l'axe du promeneur. Le replat du disque
         # s'arrête avant le chemin, dont le profil reste celui de la V1.
         distance = np.hypot((x - 672.0) * 0.96, (z - 695.0) * 0.91)
@@ -484,9 +495,11 @@ class Quartier:
         stations.extend([
             ["Bifurcation des fossiles", 673, 670, "La piste de Marome s’infléchit vers le sud-est. Une branche part vers le nord-est, dans la direction des terrasses."],
             ["Rose de la piste", 672, 695, "Au sud du coude, chercher le disque de pierre bleue dans les graminées. Douze traits de laiton entourent le cœur clair."],
+            ["Boucles de l’est", 586, 230, "En sortant par la porte est, longer la hauteur. La piste croise la prairie, puis le chemin des terrasses."],
+            ["Jonction des deux portes", 1095, 950, "En regardant vers Urbus, la branche du nord ramène à la porte est. À gauche, suivre la route de la rose et des pâtures."],
         ])
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]

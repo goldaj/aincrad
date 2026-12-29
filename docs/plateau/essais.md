@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Des Boucles de l’est à la jonction
+
+29 décembre, après `0cfb73c`. [Marche et provenance](passages.md#les-boucles-de-lest). La sortie est part au bout de la rue de l’auberge, à 150 m du centre. Le trajet V1 de 1 451,466 m rejoint la piste du sud à 1 095 m à l’est et 950 m au sud de l’arche. Garder la jonction exacte et l’échantillon voisin à 22,5 cm de là. La piste de Marome est ouverte jusqu’à 1 333,622 m du carrefour, celle des terrasses jusqu’à 539,79 m du coude. Le contour inclut 40 centres sur 129 et 10 445,79 m sur les 57 366,74 m de tracés de surface, tronçons communs compris. Ce résultat précède la construction du village.
+
+Le [guide Godot d’import des images](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html) décrit les effets de la compression avec perte sur les textures de données. Le [générateur du plan](../../outils/plateau/urbus_carte.py) livre ici la distance à la piste la plus proche en R8 à deux échantillons par mètre, compression sans perte. On ramène chaque distance à la largeur du matériau avant de prendre le minimum. Le champ conserve les deux axes aux croisements, y compris le raccourci de la porte est à travers la prairie. La vérification contrôle 642 points sur les trois pistes. Un seul terrain continu porte la marche.
+
+Premier essai, 35 contrôles de déplacement et 31 de vues. En revenant de la jonction, les deux chaussées se distinguent du ciel mais le regard trouve peu de repères. Reprise de la hauteur des Boucles, des pierres de la piste des fossiles et de la borne bicolore. La [leçon B3D101 sur les assises](https://www.b3d101.org/en/2.8/Learn/Blender2.8/well.html) a servi pour alterner plusieurs longueurs de pierre et décaler les joints le long des deux murets. Le second essai passe 38 contrôles de la sortie est, 41 de la rose et 9 des secteurs, avec 2 247 appuis dont 849 contrôles sur les joints ou juste à côté. Une série de 30 vues du jeu donne 41 contrôles sans écart. Reste à dégager les fleurs devant les émaux et à adoucir les facettes de la hauteur.
+
+### Éclairage des pentes et partage des sommets
+
+Le troisième passage dégage le [devant de la borne](passages/est_sous_laiton.png) en conservant les touffes des côtés. Pour l’éclairage, la [référence Blender 4.5 des maillages](https://docs.blender.org/api/4.5/bpy.types.Mesh.html) guide l’application de normales par sommet. Le gradient tient compte de l’espacement irrégulier et se calcule sur la grille continue avant le découpage. Seul le terrain reçoit ces normales. Les parois et les pierres gardent leurs propres arêtes.
+
+Le [comparateur de terrain](../../outils/plateau/couture_002.py) avec `--temoin` relit les triangles des trois GLB avant et après. Les 864 526 triangles de relief ont gardé exactement leurs sommets XYZ et leurs UV0 dans le même ordre. Les 328 sommets de couture ouest et 812 du sud sont conformes. Les trois banques complètes passent de 245 175 448 à 158 212 088 octets, soit 35,47 % de moins. Le changement de lumière est visible sur la pente des Boucles. Cette mesure de taille ne donne ni gain de cadence ni mesure de la mémoire GPU.
+
 ## Contacts par secteur du 002
 
 Le 29 décembre, après `95b06e6`, la [construction du sol](passages.md#contacts-du-terrain-du-002) donne 2 699 cellules non vides et 303 770 triangles, tous vérifiés contre les trois GLB. La lecture de 2 453 782 octets de fichier complet est évitée en jeu grâce à l’index. Au seuil, 36 cellules portant 2 788 triangles remplacent les 303 770 triangles du terrain chargés précédemment. Les maillages visibles restent en mémoire.

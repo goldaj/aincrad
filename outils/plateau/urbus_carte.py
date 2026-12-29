@@ -7,6 +7,8 @@ vectoriels dans Godot et suivent le joueur aux différentes échelles.
 
 import argparse
 import json
+import zlib
+from struct import pack
 from pathlib import Path
 from math import cos, sin, tau
 
@@ -125,6 +127,33 @@ def fond(plan):
     return terrain
 
 
+def distance_pistes(q):
+    """Distances en demi-mètres aux axes, ramenées à la largeur du matériau.
+
+    À une jonction, l'écart signé d'une seule piste décrirait une couture
+    entre deux chemins. Ici chaque segment contribue à l'écart minimum.
+    """
+    x0, z0, x1, z1 = 128, -96, 1232, 1088
+    xs = np.arange(x0, x1, 0.5) + 0.25
+    zs = np.arange(z0, z1, 0.5) + 0.25
+    resultat = np.full((len(zs), len(xs)), 12., dtype=np.float32)
+    for cle in ("prairie", "marome", "falun", "dorsale"):
+        voie = q.sillons[cle] if cle != "prairie" else q.routes[cle]
+        largeur = q.largeurs.get(cle, 4.76)
+        for (u, v, _), (a, b, _) in zip(voie, voie[1:]):
+            i = slice(*xs.searchsorted([min(u, a) - 13, max(u, a) + 13]))
+            j = slice(*zs.searchsorted([min(v, b) - 13, max(v, b) + 13]))
+            if i.start == i.stop or j.start == j.stop:
+                continue
+            x, z = xs[i] - u, zs[j, None] - v
+            dx, dz = a - u, b - v
+            t = np.clip((dx * x + dz * z) / (dx * dx + dz * dz), 0., 1.)
+            distance = np.hypot(x - dx * t, z - dz * t) * (4.76 / largeur)
+            np.minimum(resultat[j, i], distance, out=resultat[j, i])
+    brut = np.rint(resultat * (255. / 12.)).astype("u1")
+    return pack("<iiII", x0, z0, len(xs), len(zs)) + zlib.compress(brut.tobytes())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verifier", action="store_true")
@@ -138,7 +167,15 @@ def main():
                 raise SystemExit("Fond des abords à régénérer")
     else:
         image.save(cible, compress_level=9)
-    print("Plan d’Urbus", image.size)
+    champ = jeu / "monde/chemins_urbus.bin"
+    donnees = distance_pistes(Quartier())
+    if args.verifier:
+        lu = champ.read_bytes()
+        if lu[:16] != donnees[:16] or zlib.decompress(lu[16:]) != zlib.decompress(donnees[16:]):
+            raise SystemExit("Champ de distance des pistes à régénérer")
+    else:
+        champ.write_bytes(donnees)
+    print("Plan d’Urbus", image.size, "chemins", len(donnees), "octets")
 
 
 if __name__ == "__main__":

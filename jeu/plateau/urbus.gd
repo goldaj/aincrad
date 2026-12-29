@@ -11,8 +11,9 @@ const VALLON=206
 const PONT=207
 const CREUX=208
 const FOSSILES=209
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun"}
+const BOUCLES=210
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale"}
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
@@ -92,7 +93,13 @@ func construire(p:Node) -> void:
 	var l:Dictionary=p.plan.largeurs
 	prairie.set_shader_parameter("largeurs",Vector4(l.croix,l.ravin,l.marome,l.herbes))
 	prairie.set_shader_parameter("ouest",Vector2(l.vallon,l.desert))
-	prairie.set_shader_parameter("largeur_falun",l.falun)
+	prairie.set_shader_parameter("fin_falun",float(barrieres[3][0]))
+	var lignes:=FileAccess.get_file_as_bytes("res://monde/chemins_urbus.bin")
+	var taille:=Vector2i(lignes.decode_u32(8),lignes.decode_u32(12))
+	var carte:=Image.create_from_data(taille.x,taille.y,false,Image.FORMAT_R8,
+			lignes.slice(16).decompress(taille.x*taille.y,FileAccess.COMPRESSION_DEFLATE))
+	prairie.set_shader_parameter("chemins",ImageTexture.create_from_image(carte))
+	prairie.set_shader_parameter("emprise",Vector4(lignes.decode_s32(0),lignes.decode_s32(4),taille.x*.5,taille.y*.5))
 	prairie.set_shader_parameter("midi",Vector3(l.pont,l.creux,l.liaison))
 	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
 	feuilles.set_shader_parameter("bruit",p.monde.ambiance.bruit)

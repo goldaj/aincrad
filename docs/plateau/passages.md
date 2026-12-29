@@ -315,9 +315,15 @@ Depuis le [sentier de liaison](passages/pont_sentier_sud.png), se retourner vers
 
 ### La bifurcation des fossiles
 
-Depuis le carrefour des pâtures, suivez la piste qui part à gauche en sortant d’Urbus. Après les fruitiers, la prairie s’ouvre. À environ 776 m du carrefour, la piste de Marome oblique au sud-est et un chemin plus étroit remonte au nord-est. Ces deux sorties s’arrêtent pour l’instant à un échalier. Le menu **M → Passages → 002 → Piste des fossiles** revient au coude en regardant vers le sud.
+Depuis le carrefour des pâtures, suivez la piste qui part à gauche en sortant d’Urbus. Après les fruitiers, la prairie s’ouvre. À environ 776 m du carrefour, la piste de Marome oblique au sud-est et un chemin plus étroit remonte au nord-est. Le premier chemin rejoint désormais la voie venue de la porte est. Le second la croise avant sa limite actuelle, marquée par un échalier. Le menu **M → Passages → 002 → Piste des fossiles** revient au coude en regardant vers le sud.
 
 Au repère 26, cherchez la [borne depuis le chemin](passages/levant_vers_rose.png). Au-delà des herbes, des pierres affleurent dans la pente. Au [coucher du soleil](passages/levant_soir_rose.png), les reflets chauds des pointes suivent le regard. Au repère 27, les [douze traits de la rose](passages/levant_douze_traits.png) entourent un cabochon. Les quatre pointes les plus longues donnent les directions cardinales. Ce sont des vues de notre promenade sur PC, le 29 décembre. Le disque et sa position viennent des [choix de la V1](../cartes/002-v1/donnees/reperes.csv), lignes `pature-ne` et `borne`. Les couleurs des roches, les éclats de laiton, les fleurs et la butte sont des choix de modélisation. Aucune vue de l’animé ou du roman consultée ne situe ici un carrefour ou une rose. Les [textes sur Marome](../../etages/002.md) renseignent la situation du village.
+
+### Les Boucles de l’est
+
+Revenez vers Urbus par la [porte orientale](passages/est_retour_est.png) ou rejoignez son seuil depuis **M → Passages → 002 → Porte est**. En s’éloignant de la ville, le chemin traverse la prairie d’arrivée, contourne une hauteur et rencontre la [piste des fossiles](passages/est_vol_aiguillage.png). Restez sur la piste principale jusqu’à la jonction des deux portes. Depuis son dernier coude, retournez-vous. Sur la [borne au couchant](passages/est_soir_deux_portes.png), les [deux médaillons](passages/est_sous_laiton.png) se lisent de près. L’émail ocre à gauche désigne les pâtures et la rose. À droite, le bleu accompagne le retour à la porte est. Captures de notre promenade PC du 29 décembre. Le chemin de Marome s’arrête encore après la jonction.
+
+Le [détour par l’est](../../etages/002.md) est évoqué dans le récit traduit associé au film, L032. La [page 14 de l’aperçu japonais](https://sao-p.net/bddvd/sample/) appuie les 3 km vers le sud-est. La courbure, les croisements et la position de la jonction appartiennent à la [carte du projet](../cartes/002-v1/donnees/reperes.csv). Le grès étagé, la hauteur du replat, les murets et la borne bicolore sont des créations pour la promenade. Aucune image consultée n’identifie une vue de ce carrefour dans le premier SAO.
 
 ## Reconnaissance et raccords
 
