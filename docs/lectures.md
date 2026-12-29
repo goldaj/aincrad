@@ -81,7 +81,7 @@ Les 13 fichiers fournis sont de nouveau accessibles : 8 ODT et 5 PDF. Lecture te
 |---|---|---|---|
 | T1 | §1–2902 intégralement relus (2 902/2 902) ; §1951–2000 repris en entier le 29 décembre | Terminé pour ce témoin, pas pour l'édition japonaise ; T2 ensuite | [Indices spatiaux et limites](sources/sao-1-2.md) |
 | T2 | §1–2700 relus en séquence (2 700/2 972) | §2701–2800, puis suite | [Indices spatiaux et limites](sources/sao-1-2.md) |
-| F1 | Pages du lecteur 1–296 (296/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215, 270 et 289 (215, 270 et 289 exclues des références de décor) | p. 297–304 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
+| F1 | Pages du lecteur 1–304 (304/322), visuellement lues, dont planches 1–7, 36, 49, 81, 107, 114, 126, 175, 215, 270 et 289 (215, 270 et 289 exclues des références de décor) | p. 305–312 puis suivantes | [Contrôle des traductions et planches](sources/sao-1-2.md#contrôle-des-planches-liminaires-de-f1--pages-19) |
 | S | §1–1188 (1 188/1 188), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G1 | §1–1164 (1 164/1 164), intégralement relu | Terminé | [Aria](sources/aria.md) |
 | G2 | §1–169 (169/169), intégralement relu | Terminé | [Interlude](sources/progressive-1-2.md#interlude-g2--contrôle-intégral-du-témoin-anglais) |
@@ -103,3 +103,7 @@ Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées ant
 **Gourmet Seekers manga japonais, KCOMGOUR001D (29 décembre 2026).** [Chapitre 1④](https://comic-walker.com/detail/KC_005902_S/episodes/KC_0059020000200041_E?episodeType=first) : 7/7 écrans, six narratifs et un commercial. Premier chapitre public ①–④ couvert (31 écrans, 27 récit/titre, quatre commerciaux). [Relevé](sources/mangas.md#gourmet-seekers--chapitre-1-kcomgour001d). Aucun accroissement des compteurs locaux.
 
 **Gourmet Seekers, [bonus commémoratif du 17 octobre 2024](https://comic-walker.com/detail/KC_005902_S/episodes/KC_0059020000300011_E?episodeType=first).** Trois écrans consultés (une illustration, deux commerciaux) ; aucun lieu localisé. Fin du contenu gratuit affiché dans cette série KadoComi au 29 décembre. Pas de nouvelle entrée topographique ni augmentation des compteurs locaux.
+
+**Re:Aincrad manga japonais KCOMRE002 (29 décembre 2026).** [Re:Aincrad, chapitre 2, lecteur officiel](https://comic-walker.com/detail/KC_000735_S/episodes/KC_0007350000200012_E?episodeType=comics) : 25/25 écrans lus dont 24 narratifs (1 et 24 mixtes) et un écran final de continuation. Cartouche Horunka, puits, façades et enseignes, forêt ouest, puis cartouche Cité du Départ. [Mangas](sources/mangas.md#série-principale-et-récits-annexes). Pas de hausse des compteurs ODT/PDF ni de lecture du volume entier.
+
+**Re:Aincrad manga japonais KCOMRE003 (29 décembre 2026).** [Re:Aincrad, chapitre 3](https://comic-walker.com/detail/KC_000735_S/episodes/KC_0007350000300012_E?episodeType=comics) : 12/12 écrans (11 récit dont deux mixtes, un final) du lecteur temporairement offert. Accès extérieur au labyrinthe du premier, couloir, escalier, arcades et annonce de Tolbana. Les chapitres 2 et 3 temporaires sont couverts (37 écrans au total, 35 récit dont quatre mixtes, deux fins). Aucun accroissement ODT/PDF, aucune lecture des chapitres payants.

@@ -1,5 +1,7 @@
 # Atelier d’Aincrad
 
+Pour les **cartes 2D des plateaux documentés**, voir [le lecteur et les tirages](../docs/cartes/README.md#choisir-un-plateau), [la fabrication des cartes et du livre](cartographie/plateaux/README.md) et [les contrôles](cartographie/plateaux/controles.md). Les dossiers `003-v1` et suivants emploient le même relevé de quartier que les deux premiers plateaux. Le 004 et le 006 ont aussi leurs séries de plans de tour.
+
 Pour reconstruire les placements Blender, vérifier les ressources, produire des mesures comparables ou préparer le ZIP, configurer la [version 3D d’Agent Toolkit](../PROJECT_TOOLKIT.md#scènes-3d). Le jeu et les contrôles de l’exécutable sont autonomes.
 
 Pour la **promenade du premier plateau**, le [guide de fabrication](../docs/plateau/fabrication.md) donne les commandes de [contrôle](plateau/controle.py), l’ordre de régénération et l’export des scènes Blender. Les [essais du plateau](../docs/plateau/essais.md) distinguent marche, survol, relevés, vérifications à pas fixe et mesures de fluidité. Le [bilan de couverture](../docs/plateau/fabrication.md#vérifier-les-accès-sans-oublier-les-raccords) prépare les lots de marche, de relevé et de vol et signale les parcours manquants. Le test `--controle --boulevards` mesure le mouvement du corps sur les [dix tabliers larges](../docs/plateau/essais.md#revoir-les-tabliers-des-boulevards) à chaque pas de physique. Voir aussi les outils du [bâti](../docs/plateau/bati.md#reproduction) et du [couvert végétal](../docs/plateau/flore.md#reproduire-et-vérifier).

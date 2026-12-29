@@ -1,0 +1,65 @@
+titre|Le talus et les moulins de Danac
+accroche|Un pas depuis les dalles de la place et l’on est déjà dans l’herbe, sous le grand arbre de Danac. À l’ouest, une clôture accompagne le chemin vers les toits rouges. Les ailes des moulins se découpent sur les collines.
+choix|La pente enherbée appartient à la ville principale. Je réserve le côté ouest de sa place au talus et à l’arbre. Le dessin prolonge vers le couchant les maisons éparses et la ligne des moulins, puis ouvre de longs prés entre les reliefs. Les deux appuis du lointain sont des positions de composition.
+reserve|Laisser une courte transition entre le portail et l’ombre tachetée de l’arbre. Garder la pente, les fleurs blanches et le mur bas. Le long de la clôture, conserver des fenêtres de vue sur les toits et les moulins. La lumière dorée du soir ne fixe ni la saison ni le nombre total de piliers.
+sol pres 16 26 15 tuile
+p seuil 1640 1820 seuil 11 1 10/14 -|Les marches du pré|Depuis le seuil, les collines s’abaissent vers la ville. Deux terrasses d’herbe précèdent la route claire.
+p danac 541 56 bourg 243 1 49/68 1,3,4|Danac|Le bourg occupe un replat entre deux longues pentes. Les murs clairs et les toits rouges deviennent moins serrés en direction des moulins.
+p place 541 56 portail 8 1 76/56 1,2,3|Place du transfert|Les dalles pâles s’arrêtent au pied de la petite hauteur. Une marche presque sans détour suffit pour quitter la pierre.
+p talus 495 50 val 32 2 82/71 1,2,3|Talus dans le quartier sûr|Le pré se soulève au bord de la place. Sa hauteur reste assez faible pour apercevoir les toitures depuis le chemin.
+p arbre 482 46 arbre 16 1 82/84 1,3,5|L’arbre de la sieste|Une ample ramure filtre le soleil sur une herbe courte ponctuée de fleurs blanches. Le tronc est assez loin du muret pour dégager une zone d’ombre.
+p muret 459 31 vue 24 2 68/71 3,5|Le mur bas|Une ligne de pierre sèche souligne la pente. La clôture de la descente commence plus loin.
+p cloture 327 122 vue 108 1 65/71 3|Le chemin de la clôture|Deux traverses de bois suivent la pente au-dessus de la piste. Les maisons ivoire se détachent dans la lumière du soir.
+p maisons 82 204 maison 11 2 37/45 F047|Maisons détachées|Entre la sortie et les moulins je laisse une coupure d’herbe avant le dernier groupe de maisons.
+p moulins -589 268 moulin 15 1 55/67 3,5|Les moulins à vent|Une première paire de moulins prend le vent sur la crête d’en face. La silhouette des ailes doit rester isolée au-dessus des pâtures.
+p moulin -1040 579 moulin 14 2 43/62 3|Le moulin en retrait|Des ailes pâles accrochent encore la lumière du soir alors que l’ombre est déjà au pied de la tour. La distance entre les deux reste libre.
+p pilier -1910 -1070 pilier 29 2 36/61 3|Appui du nord-ouest|Je réserve un premier appui mince dans la profondeur du paysage, décalé des moulins.
+p second -1990 1270 pilier 29 2 36/61 3|Appui du sud-ouest|Le second se perd dans une brume dorée à la limite du champ. La vue ne permet pas de dénombrer les autres.
+p bois 804 -1230 bois 429 2 9/16 -|Bois du premier vent|Les chênes espacés se prolongent sur la pente des prés. Les troncs sont plus serrés au passage du ruisseau.
+p bergerie 1980 -419 ferme 20 2 7/12 -|Bergerie du matin|La façade au soleil ferme un enclos de claies. Une ancienne piste permet de suivre le bord du plateau.
+p meules -730 1640 hameau 122 2 7/12 -|Hameau des meules|Après le battage, les gerbes montent presque à la hauteur des maisons. Un chemin large descend vers les moulins.
+p coteau -760 -1470 val 281 2 7/12 -|Coteau des blés|Un versant d’herbe haute se colore de jaune en fin de journée. Les épis ont colonisé le bord des sentes.
+p tour -1780 -1640 tour 51 1 9/14 -|Tour du levant des blés|La porte regarde l’est. Au pied du cylindre, les herbes laissent place à une ligne de dalles de pierre blanche.
+t 1 2 3|Les collines après Danac
+r chemin 6 seuil 1200,1520 925,871 750,406 danac|La prairie du sud
+r dalles 5 danac 511,82 447,93 cloture 126,222 -174,335|La descente aux toits rouges
+r chemin 5 -174,335 -562,305 -902,32 -1330,-184 -1210,-886 coteau -1320,-1550 tour|Le chemin des moulins
+r chemin 4 1200,1520 344,2020 meules -1140,1030 -1020,606 -562,305|La ronde des moissons
+r sentier 3 750,406 1720,308 1950,-381 1760,-1020 bois 190,-1990 -610,-2120 coteau|L’orée des prés
+r chemin 5 danac 425,-480 680,-740 bois|La sortie des pâturages
+r sentier 3 meules -1408,1510 -1960,873 -1330,-184|Le chemin des appuis
+e 16 2270,-1760 1140,-803 268,-1050 -208,-611 -769,-434 -1450,-535 -2230,174 -2710,790
+m colline 744 61 -700,179 -1130,530
+m colline 634 57 1842,259 1770,961 724,2147
+m colline 594 58 -882,-1490 -1580,-1780
+m colline 554 51 -1710,1270 -770,1570
+m colline 617 62 764,-1560 1560,-1420
+z foret 909 -1180 656 590 -19
+z verger -1170 -1466 750 761 -14
+z fleurs 418 243 845 511 17
+z pins -1460 -196 378 416 17
+z cote 660 1850 1146 516 -16
+z automne -980 1640 595 448 -30
+f mur 1.6 438,75 447,46 459,31 486,23 515,28
+f cloture 1.3 437,103 382,112 328,132 268,152 193,201 151,217
+f cloture 1.3 422,91 369,102 325,114 251,144 173,183
+f cloture 1.4 1890,-580 2090,-510 2040,-412
+f champ 2 -426,-1640 -166,-1500 -226,-1390 -517,-1520
+h danac 23 201 138
+h 497,51 26 18 26
+h moulins 43 21 199
+h moulin 39 21 177
+h tour 34 61 113
+
+v place|Un arc ouvert sur la campagne|À peine la place traversée, les murs s’arrêtent. Un grand arbre étend son ombre jusque sur le pavé de la porte.
+v arbre|Cinq minutes à l’ombre|Dans les branches basses, la lumière clignote. En s’allongeant ici dans l’herbe, on voit encore le haut du portail.
+v cloture|Entre les deux clôtures|Le sentier descend vers les toits. Au loin, les ailes des moulins passent une à une devant les dernières collines éclairées.
+v moulins|Le dernier tour|Une lame de soleil rase les blés. Tout au bout du champ, les silhouettes des moulins se découpent sur une mer de nuages.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j cloture AJ05-0360000
+j pilier AJ05-0190000
+j muret AJ05-0210000
+j arbre AJ05-0250000
+j moulins AJ05-0290000
+j talus AJ05-0195000

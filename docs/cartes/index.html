@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102636">
+  <meta name="color-scheme" content="light">
+  <title>Aincrad · Cartes des plateaux</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112736'/%3E%3Cpath fill='%23f4ce85' d='M16 1l5 8H11zm-9 10h18l-3 3H10zm-4 5h26l-4 4H7zm6 6h14l-7 9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lecteur/atlas.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-rose" viewBox="0 0 46 54">
+          <g stroke="currentColor" fill="none" stroke-width="1.25">
+            <path d="M23 1v9M23 44v9M2 27h6M38 27h6" />
+            <path d="M10 13a19 19 0 0 0 7 32M36 13a19 19 0 0 1-7 32" stroke-opacity=".7" />
+            <path d="m23 6 6 12H17zm-9 15h18l-2 4H16zm-4 7h26l-3 4H13zm3 7h20l-5 4H18zm6 7h8l-4 6z" />
+            <path d="M20 15h6l-3-7ZM14 30h18m-14-7h10" fill="currentColor" />
+          </g>
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="5" cy="17" r="3" />
+          <circle cx="19" cy="6" r="3" />
+          <path d="M8 17h9a3 3 0 1 0 0-6H8a2.5 2.5 0 0 1 0-5h8" />
+        </symbol>
+        <symbol id="i-level" viewBox="0 0 24 24">
+          <path d="M2 19 9 6l4 7 3-5 6 11zm4.5-8 2.5 2 2-2m-1 8 3-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m7.8 12 3 3 5.7-6M12 3V1m0 22v-2M3 12H1m22 0h-2" />
+        </symbol>
+        <symbol id="i-volume" viewBox="0 0 24 24">
+          <path d="M12 2 2 7.5 12 13l10-5.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5" />
+        </symbol>
+        <symbol id="i-plans" viewBox="0 0 24 24">
+          <path d="M3 3h18v18H3zM3 13h8v8m5-9h5m-10 1h2M11 3v5" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 6C8 3 6 3 2 3v15c4 0 7 0 10 3 3-3 6-3 10-3V3c-4 0-6 0-10 3zm0 0v15" />
+        </symbol>
+        <symbol id="i-find" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="i-plot" viewBox="0 0 24 24">
+          <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 17 8 7l10 2-2 10Z M7 12l10 2" />
+        </symbol>
+        <symbol id="i-aim" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+        </symbol>
+        <symbol id="i-lire" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="3.7"/></symbol>
+        <symbol id="i-precedent" viewBox="0 0 24 24"><path d="M18 5L8 12 18 19Z" fill="currentColor"/><path d="M5 5V19" stroke-width="2.4"/></symbol>
+        <symbol id="i-suivant" viewBox="0 0 24 24"><path d="M6 5L16 12 6 19Z" fill="currentColor"/><path d="M19 5V19" stroke-width="2.4"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3.3" />
+        </symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24">
+          <path d="M2 16 16 2l6 6L8 22Zm3-3 3 3m0-6 2 2m1-5 3 3m0-6 2 2" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" /></symbol>
+        <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 15V4h11m5 7v9H8M10 14 21 3h-5m5 0v6" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19.5 10c0 5.6-7.5 12-7.5 12S4.5 15.6 4.5 10a7.5 7.5 0 1 1 15 0Z" />
+          <circle cx="12" cy="10" r="2.6" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 17v-6m0-3v-.8" />
+        </symbol>
+        <symbol id="i-images" viewBox="0 0 24 24">
+          <path d="M2 4h20v16H2zm1 14 6-7 5 6 3-4 5 5" />
+          <circle cx="15" cy="9" r="1.6" />
+        </symbol>
+        <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2" /></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z" />
+          <path d="M17 3v7m-3.5-3.5h7" />
+        </symbol>
+      </defs>
+    </svg>
+  <header>
+    <button class="marque" data-act="debut" aria-label="Retour au plateau">
+      <svg><use href="#i-rose"/></svg><span>AINCRAD<small>Atlas du château</small></span>
+    </button>
+    <button class="etage" data-act="etages" title="Changer d’étage" aria-label="Changer d’étage"><b id="num">03</b><svg><use href="#i-arrow"/></svg></button>
+    <nav id="modes" aria-label="Outils de lecture"></nav>
+    <button data-act="export" id="tirage" aria-label="Exporter la carte"><svg><use href="#i-more"/></svg><span>Exporter</span></button>
+    <button data-act="aide" title="Aide" aria-label="Aide"><svg><use href="#i-info"/></svg></button>
+  </header>
+  <main>
+    <section id="carte" aria-label="Carte interactive">
+      <canvas id="plan" tabindex="0" aria-label="Plan du plateau. Utilisez les flèches pour vous déplacer, plus et moins pour le zoom."></canvas>
+      <section id="planche" hidden aria-label="Plan de détail">
+        <div id="feuille" tabindex="0" aria-label="Agrandir avec la molette, déplacer avec les flèches"></div>
+        <div id="loupes" aria-label="Commandes du plan"></div>
+      </section>
+      <div id="suivi" role="group" aria-label="Lecture de l’itinéraire" hidden></div>
+      <div id="origines" aria-label="Origine des repères"></div>
+      <div id="commandes" aria-label="Navigation"></div>
+      <div class="rose" aria-hidden="true">
+        <svg viewBox="0 0 62 84">
+          <text x="31" y="13" fill="#fff5ce" text-anchor="middle" font-family="Georgia" font-size="15" font-weight="bold" stroke="none">N</text>
+          <circle cx="31" cy="49" r="22.5" stroke="#fff4cc" fill="#122d42d9"/>
+          <path d="M4 49H58M31 19V79M15 33L47 65M47 33L15 65" stroke="#f8efd897"/>
+          <path d="M31 21L36 45L57 49L36 53L31 77L26 53L5 49L26 45Z" fill="#fcf5dd" stroke="#f6ce7a"/>
+          <path d="M31 49V21L36 45L31 49H57L36 53ZM31 49V77L26 53L31 49H5L26 45Z" fill="#bc843f" stroke="none"/>
+          <circle cx="31" cy="49" r="3" fill="#152b3c" stroke="#f6d692"/>
+        </svg>
+      </div>
+      <div id="annonce" role="status" hidden></div>
+      <div id="coord"><span id="echelle"></span><span id="position"></span><span id="zoom"></span></div>
+      <div id="attente" role="status">Ouverture du plateau…</div>
+    </section>
+    <aside id="fiche" aria-label="Détails du plateau">
+      <button id="poignee" data-act="deplier" aria-label="Déplier ou réduire la fiche"><i></i></button>
+      <div id="chercher">
+        <svg><use href="#i-find"/></svg>
+        <input type="search" id="requete" placeholder="Rechercher un lieu ou une cote…" autocomplete="off" aria-label="Rechercher un lieu ou une cote">
+        <kbd>/</kbd>
+      </div>
+      <article id="details" tabindex="-1"></article>
+    </aside>
+  </main>
+  <dialog id="dialogue" aria-labelledby="titreDialogue">
+    <div class="barre"><h2 id="titreDialogue"></h2><button data-act="fermer" aria-label="Fermer"><svg><use href="#i-close"/></svg></button></div>
+    <div id="contenu"></div>
+  </dialog>
+  <dialog id="volume" aria-label="Plans des niveaux intérieurs"></dialog>
+  <script src="plateaux.js"></script>
+  <script src="lecteur/geometrie.js"></script>
+  <script src="lecteur/bocage.js"></script>
+  <script src="lecteur/pinceaux.js"></script>
+  <script src="lecteur/bourgs.js"></script>
+  <script src="lecteur/peinture.js"></script>
+  <script src="lecteur/reseau.js"></script>
+  <script src="lecteur/carte.js"></script>
+  <script src="lecteur/plans.js"></script>
+  <script src="lecteur/loupe.js"></script>
+  <script src="lecteur/souvenir.js"></script>
+  <script src="lecteur/suivi.js"></script>
+  <script src="lecteur/interface.js"></script>
+</body>
+</html>

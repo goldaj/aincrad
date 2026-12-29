@@ -1,0 +1,109 @@
+titre|Le chemin de la maison en rondins
+accroche|À Coral, deux chemins se séparent. L’un remonte le grand lac vers la tour. L’autre contourne la moitié d’un lac d’un kilomètre de large, puis disparaît aux racines d’un grand conifère. Le chalet est au bout de la montée.
+choix|Je place Coral au sud du grand lac central, dans le quart sud-ouest du plateau. Les indications du premier roman et la marche depuis Coral décrivent ainsi deux relations distinctes. Je dessine le chalet près du bord, face au sud d’après deux traductions. Le lac de pêche reste distinct. L’enceinte exceptionnelle du nord-ouest ne reçoit aucune voie ordinaire.
+reserve|Garder la clôture basse de Coral, le porche en bois, les deux fenêtres à jardinières et le dégagement de la chambre vers les lacs. Réserver séjour, cuisine, cellier, chambre et bain de 2 m sur 4. Le dessin adopte l’état habituel au sol. La vision à 90 m, les briques jaunes et le château isolé relèvent d’un épisode distinct. Laisser le ponton sans garde-corps et la clôture en retrait.
+sol pins 13 27 60 chaume
+p seuil 1530 3290 seuil 11 1 11/16 -|Escalier des prairies|Un sentier de bois rejoint les clôtures du village depuis le pied du talus sud.
+p coral -480 1430 hameau 145 1 70/77 1,7,8,12,16,32,33,39,42,C202,C203,C213|Coral|Le village se trouve au sud du grand lac central, légèrement à l’ouest de l’axe du plateau. Des maisons de bois entourent la place de pierre et son portail de rondins polis.
+p banc -463 1426 banc 1.5 3 62/60 12,33|Banc du portail|Le haut de la place reste libre pour la vue vers le plafond. La petite terrasse voisine s’aligne sur son bord.
+p cafe -505 1442 boutique 6 3 54/62 33|Café de plein air|Dans un angle apaisé de la place, trois tables ouvrent sur le chemin du lac.
+p central 20 -65 eau 740 1 79/69 1,16,22,42|Grand lac central|Le lac occupe le centre du plateau. La tour et Coral se font face de part et d’autre. La taille de ce bassin vient du dessin.
+p tour 50 -1480 tour 67 1 77/47 1,16|Labyrinthe de la rive nord|La tour se dresse derrière la rive septentrionale. L’itinéraire direct depuis le village suit la lisière orientale du grand lac.
+p lac -1510 2030 eau 500 1 85/78 1,8,41,C199,C200|Lac du sentier|Le plan retient un diamètre de 1 km et un chemin sur un demi-tour. Le point d’entrée sur la rive nord-est est choisi pour terminer au sud-ouest.
+p passerelle -2027 2030 jetee 11 2 47/73 8,18,41,51|Passerelle courbe|Le chemin de planches épouse la rive occidentale. Les pilotis courts et la chute dans l’axe du regard viennent de l’animé. L’identification du lac reste proposée.
+p cascade -1260 1600 chute 27 2 28/53 41|Chute entre les arbres|Le rideau clair est placé au nord-est de la passerelle, dans une trouée. La pente ombragée se poursuit vers le bois.
+p racines -1876 2396 arbre 10 2 76/66 8|Racines du grand conifère|Après la demi-rive, le sentier montant se détache au pied du sugi. Un tronc plus près de la clairière sert de deuxième repère.
+p bois -1100 1434 bois 94 2 59/69 5,18,41,C204|Bois du nord-est|À environ 2 km en ligne droite du chalet, la colline tourne vers une futaie de conifères géants. Le ruisseau passe sous la végétation basse.
+p clairiere -2380 2970 clairiere-ronde 47 2 79/76 1,2,6,9,51,52,C201|Clairière de gazon|La pelouse circulaire reçoit la maison à son niveau ordinaire. Les 90 m appartiennent au moment où elle quitte le sol.
+p sugi -2380 2923 arbre 11 3 76/69 9|Sugi du nord|Le conifère borde le haut de la clairière. Il reste derrière le chalet lorsque le regard se tourne vers la cour.
+p chalet -2380 2970 chalet 6 1 76/90 1,2,6,10,11,15,17,19,20,23,26,27,28,29,30,31,34,35,36,45,46,47,50,53,C205,C209,C210,C211,C214|Maison en rondins|Le chalet de bois clair regarde vers les eaux du bord. Le séjour a son foyer à l’ouest et la cuisine son cellier au nord. Le plan de travail distingue trois pièces principales et les annexes.
+p chambre -2376 2972 chambre 2 3 66/71 15,17,20,23,25,27,40,47,49|Chambre sur le lac|Depuis la baie sud et le balcon, l’œil passe des sapins à une étroite bande de ciel. Le mobilier reste un choix d’état de la chambre.
+p porche -2382 2975 escalier 2.2 3 59/79 6,10,26,46,50|Porche de bois|Les quelques marches sous pignon rejoignent la terrasse. Deux jardinières sont à droite des marches.
+p barriere -2382 2994 porte 1.4 3 55/67 6,44,51|Barrière du jardin|La clôture courte s’ouvre sur le chemin de dalles. Les arbres s’écartent vers le sud.
+p noyer -1860 3230 arbre 13 2 58/61 37|Clairière du noyer|La couronne jaune est visible depuis le toit au sud-est. Le dernier tronçon se fait hors sentier.
+p miroir -2320 3250 eau 129 2 17/21 -|Miroir du rebord|Cette eau basse est ajoutée au sud de la maison pour garder, dans une même vue, les lacs et la lumière extérieure.
+p pilier -2820 2950 pilier 29 2 35/61 21,42,45|Pilier de la couronne|Un fût clair visible entre les conifères rejoint la dalle supérieure. L’implantation et son diamètre sont libres.
+p peche 1506 2030 jetee 8 1 52/82 13,14,24,43,48|Ponton de pêche|Le tablier de planches sans barrière s’avance dans une eau assez vite profonde. Je le place au bord d’un troisième lac, hors de Coral.
+p talus 1320 2125 val 76 2 57/62 24,43,48|Talus de la berge|La trace oblique monte au-delà du gazon. Je traite la hauteur comme un relief en retrait, sans déduire un barrage du mot digue.
+p pecherie 2190 1840 eau 397 2 37/60 13,24,43,48|Lac de la prairie|Deux barques sont au large. Le nord du bassin s’allonge vers une paroi grise et ses promontoires boisés.
+p falaises -2040 -2120 pic 511 1 74/47 3,4|Enceinte du nord-ouest|L’anneau de falaises ferme un site exceptionnel. Il n’existe pas de raccord pédestre au réseau de surface.
+p chateau -2190 -2290 chateau 103 2 56/58 3,4|Château des falaises|L’édifice domine le chemin de briques jaunes. Les balcons étroits, la grande porte et la salle de lumière appartiennent à cette séquence particulière.
+p briques -1790 -1840 borne 12 3 42/50 3,4|Briques jaunes|Le trait s’arrête à l’intérieur des falaises. Aucun second chalet permanent n’est posé sur ce site.
+p mousse -2870 1070 source 49 2 7/12 -|Sources de la mousse|Les filets d’eau se partagent entre un bosquet d’aulnes et les rochers au pied du talus ouest.
+p sorbiers 2490 -410 bois 397 2 8/14 -|Les sorbiers de l’est|Les baies rouges de la lisière servent de repère à l’entrée du sentier. La profondeur du bois augmente après la première crête.
+p grand-nord 640 -3200 eau 393 2 8/13 -|Lac des hautes herbes|Une langue de mélèzes entre deux bassins dissimule les rives du nord.
+p abri 2100 -2270 chalet 12 2 7/13 -|Abri des charpentiers|Une loge de planches abrite des bancs à scier sur une avancée au milieu des épicéas.
+r chemin 6 seuil 984,3140 180,2740 -195,2000 coral|Les prairies de Coral
+r chemin 6 coral 354,1270 998,773 1240,260 1210,-703 773,-1110 501,-1400 tour|De Coral à la rive nord
+r chemin 4 coral -500,1459 -605,1524 -867,1620 -1144,1664|Le chemin du sud-ouest
+r dalles 3 -1144,1664 -1312,1552 -1510,1513 -1708,1552 -1876,1664 -1988,1832 passerelle -1988,2228 racines|La demi-rive à pied
+r sentier 2 racines -2070,2580 -2160,2740 -2340,2840 -2363,2922 -2348,2958 -2349,2994 -2362,3003 -2382,3002 barriere porche@-2382,2977|Des racines à la maison
+r sentier 2 -2340,2840 -2180,2410 passerelle|Le départ par le bois
+r sentier 3 -1312,1552 -1230,1400 bois -949,1240 coral|Les conifères géants
+r sentier 2 -2160,2740 -2050,2960 -1970,3080|Vers la clairière jaune
+r sentier 4 -195,2000 650,2090 talus peche|Descente au bord du lac
+r sentier 3 -949,1240 -1590,800 -2440,345 mousse -2810,590 -3000,-34 -3500,-980|Le tour des sources
+r sentier 4 1240,260 1890,130 sorbiers 3060,-1370 abri@2118,-2281 1690,-2840 1250,-2620 815,-2190 tour|Les eaux du nord
+r sentier 3 1890,130 2130,755 3110,1030 3130,1860 2530,2590 1600,2810 984,3140|Le tour de la prairie
+t 1 2|Des prairies au labyrinthe
+t 3 4 5|Du portail de Coral au chalet
+l couronne 20 -65 1070 1170 4
+l rond -1510 2030 500 500 0
+l couronne 2190 1840 708 503 -16
+l lac -2300 3240 172 112 4
+l lac -1770 3520 290 129 -19
+l lac -3350 470 264 322 31
+l lac -1100 -2010 344 253 12
+l lac 640 -3200 671 418 -8
+l lac -87 -2600 324 221 28
+l lac 3220 -325 330 447 41
+l lac 1550 -1630 328 310 0
+e 13 -1640,905 -1320,1160 -1260,1420 cascade -1270,1680
+m colline 700 33 -2410,2920 -2970,2420 -3180,1370
+m colline 501 38 -1130,1150
+m colline 311 23 1050,1870 talus
+m colline 882 58 1520,-2380 2470,-2010 2580,-700
+m table 504 60 2670,1010 2360,840
+m cratere 917 118 falaises
+m crete 339 88 -2440,-2850 -2740,-2340 -2650,-1860 -2120,-1400 -1590,-1580 -1350,-2100 -1650,-2720 -2440,-2850
+m colline 537 24 -860,-3100 180,-3670
+z pres -340 1710 724 654 0
+z fleurs -2360 2950 143 135 0
+z automne -1850 3220 135 149 0
+z pres 1350 2260 790 1080 -14
+z roc -2110 -2130 969 1090 -31
+z foret 2630 -140 1150 1580 9
+z fleurs 1440 3640 1050 501 -32
+z jonc 480 -3200 890 610 14
+f cloture 1.5 -2384,2994 -2400,2994 -2400,2956 -2358,2956 -2358,2994 -2380,2994
+f voie 1.3 barriere porche
+f cloture 1.7 -620,1455 -605,1360 -550,1305 -450,1291 -348,1350 -337,1443 -392,1550 -516,1568 -585,1517
+f ponton 3 1480,2030 1530,2030
+f cloture 1 1460,2004 1440,2038 1440,2061
+f voie 6 briques -1970,-1930 -1960,-2040 -2180,-2050 chateau
+h coral 5 152 98
+h chalet 28 51 142
+h abri 37 26 97
+h racines 3 16 26
+h tour 8 86 166
+h chateau 10 96 190
+n banc|Place du portail de Coral
+n pecherie|Lac aux abords de Coral
+i 5 62 3 17 20 24 28 28 28 28 28 28 28
+
+v coral|Le premier banc du lac|Deux hauts poteaux et une traverse de bois encadrent l’arrivée. Sur la place de Coral, le lac apparaît entre les maisons.
+v passerelle|Une rive à fleur d’eau|La passerelle contourne la roche sur des pieux courts. Par moments, la cascade disparaît derrière les branches.
+v chalet|Une maison sous les sapins|Les dalles du jardin s’arrêtent au pied de trois marches. À droite du porche, les fleurs des jardinières attrapent le soleil.
+v peche|Les deux barques|La clôture reste sur la berge. Au bout des planches, plus rien ne sépare le regard des deux barques et du lac.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j coral AJ12-1278000 AJ13-0575000 AJ13-0580000 AJ13-0762000
+j pilier AJ12-1320000 AJ13-0600000
+j chalet AJ11-0050000 AJ11-0840000 AJ11-0910000 AJ11-0038000 AJ13-0260000 AJ13-0230000
+j chambre AJ11-0060000 AJ11-0617000 AJ13-0540000 AJ11-0210000 AJ13-0270000
+j passerelle AJ11-0375000
+j cascade AJ11-0370000
+j bois AJ11-0410000
+j peche AJ13-0050000 AJ13-0364000 AJ13-0421000
+j pecherie AJ13-0005000 AJ13-0352000
+j talus AJ13-0455000

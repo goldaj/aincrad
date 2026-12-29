@@ -1,0 +1,61 @@
+titre|Le marché de Myugen
+accroche|L’horloge se détache au-dessus de la place du portail. Au bout de la grand-rue, les chalets encadrent un arbre chargé de guirlandes dorées. Des rubans de lumière froide se croisent au-dessus des étals.
+choix|J’ai séparé la place du portail et le marché d’hiver par une courte rue pour conserver la vue sur l’horloge et la silhouette dominante de l’arbre. Leur écart est inconnu. La neige, les chalets temporaires et les lumières composent une vue de fête. J’ai prolongé les pentes au-delà du bourg par une pinède et un bassin gelé.
+reserve|Laisser le centre libre autour du grand arbre et le banc dans son axe, avec un bac bas entre les deux. Garder les deux rangées de fenêtres et la vue de l’horloge depuis l’arrivée. Réserver un accès à la chambre depuis l’hôtel. Les arcades et la géométrie des rues voisines restent révisables.
+sol neige 22 22 39 neige
+p seuil 2220 1710 seuil 11 1 11/16 -|Porte du bois blanc|La piste quitte le couvert en longeant un mur de soutènement. Du porche, on aperçoit le bleu de l’étang.
+p myugen 155 -135 marche 413 1 46/69 2,3|Myugen|La grand-rue est orientée est-ouest. Elle débouche sur la place de l’horloge, puis sur le marché illuminé.
+p place 155 -135 portail 8 2 72/54 2|Place du portail|La première vue tombe sur le cadran. L’hôtel est desservi par une ruelle qui part de cette place.
+p horloge 176 -170 horloge 7 1 72/55 2|Horloge de la place|Une base étroite dégage la vue sur l’heure depuis le portail. La tour est une interprétation du support.
+p hotel 275 -189 hotel 16 2 54/51 1,2|Hôtel de la grand-rue|Le vestibule mène à un escalier. La chambre de long séjour est assez profonde pour installer un coffre près du lit. Sa position exacte reste libre.
+p marche -32 -135 marche-couvert 48 1 46/78 3,4|Marché d’hiver|Des chalets en bois se tournent vers la grande ramure éclairée. Des chaînes bleu vert passent entre les façades hautes et laissent les allées dégagées.
+p arbre -32 -135 arbre 10 2 84/80 3,4|Arbre aux guirlandes d’or|Je garde des passages tout autour du pied et un vide dans les alignements de chalets. Le faîte se lit sur les fenêtres du fond.
+p banc -32 -113 banc 1.65 2 82/77 4|Banc du marché|Le dossier est au sud. Un bac bas sépare l’assise du pied de l’arbre et laisse le regard passer.
+p galeries -28 -198 vue 40 2 29/38 F045|Galeries de la place|Une série d’arcades au niveau de la rue soutient les deux rangs de baies. Le rythme des piliers est choisi pour cadrer le grand arbre.
+p fleche -116 -209 eglise 16 2 48/62 3|Toit à flèche|La flèche d’un grand toit incliné dépasse les façades. Sa fonction est incertaine. Le plan ne lui attribue pas l’horloge.
+p etang 1350 950 eau 512 2 6/11 -|Étang des lanternes|Les feux du rivage se réfléchissent dans une bande d’eau au bord de la glace.
+p jetees 915 724 jetee 15 2 6/12 -|Pontons des teinturiers|De petites avancées permettent de laver les toiles sous le couvert des pins.
+p clairiere 1820 -1110 clairiere 158 2 7/12 -|La clairière étoilée|La forêt s’ouvre sur un tapis de neige. La nuit, la lumière des trois chemins découpe une étoile.
+p maison -1050 -1670 chalet 14 2 7/14 -|Maison des chandelles|Une charpente basse abrite un séchoir en retrait de la sente du col.
+p col -68 -2240 pic 235 1 8/12 -|Le col des sapins|Les sapins plient vers le sud au passage du vent entre deux corniches.
+p relais -1720 1000 hameau 152 2 7/11 -|Hameau du soir|Au crépuscule les maisons se confondent avec l’ombre de la pinède. Une rangée de lanternes marque le chemin.
+p piste -510 2020 val 300 2 7/12 -|Pré des traîneaux|La piste décrit deux courbes pour éviter les affleurements sombres. Les talus se rapprochent vers la forêt.
+p tour -2590 -490 tour 51 1 9/13 -|Tour du carillon|Le chemin de la ville se resserre contre la tour, au pied de la crête d’hiver.
+t 1 2 3|De l’étang au carillon
+r chemin 6 seuil 2340,1040 2040,370 1400,65 920,-54 575,-135|L’étang de l’est
+r rue 9 575,-135 280,-135 place 55,-135 20,-135 -4,-119 -16,-107 -48,-107 -73,-121 -100,-135 -260,-135|La grand-rue et les chalets
+r chemin 6 -260,-135 -930,-199 -1470,107 -2090,26 tour|Vers la tour du carillon
+r rue 4 280,-135 276,-173|Ruelle de l’hôtel
+r chemin 5 place 175,-642 -105,-1090 -800,-1310 -1030,-1650 -680,-2090 col 730,-2040 1570,-1800 clairiere 2040,370|Le grand circuit du col
+r sentier 3 -1030,-1650 -1650,-1520 -2210,-995 tour|Le sentier des chandelles
+r chemin 5 seuil 1660,2280 300,2280 piste -1210,1700 relais -1470,107|La piste du soir
+r sentier 3 piste -780,1320 -471,790 188,280 place|Le pré des lanternes
+r chemin 4 188,280 677,418 jetees|La rue des teinturiers
+r sentier 3 575,-135 890,-640 1500,-890 clairiere|Le bois de l’est
+l lac 1410 1020 526 427 17
+m crete 506 82 -2380,-850 -1350,-1980 -830,-2160 -460,-2460
+m pic 504 99 312,-2370 810,-2030 1660,-1800
+m colline 562 61 -1600,561 -1950,1540
+m crete 465 64 -1140,2340 80,1830 382,1410
+m colline 460 53 1980,-830 2480,110
+z glace 1430 970 847 717 35
+z pins 1460 -920 870 1020 -42
+z pins -1370 1280 858 524 20
+z glacier -50 -2040 2200 724 1
+z givre -1500 -527 783 530 46
+z lande -930 590 771 430 13
+f arcade 3 -92,-198 30,-198
+f parterre 0.6 -35,-117 -29,-117 -29,-115 -35,-115
+h myugen 14 370 178
+h relais 22 135 113
+h col 54 28 115
+h tour 35 64 132
+
+v horloge|Les heures de la neige|En arrivant au portail, le cadran éclairé de l’horloge est le premier repère au-dessus des toits.
+v marche|Les guirlandes de Myugen|Des festons pâles relient les chalets autour du marché. Au centre, les lumières dorées dessinent le grand arbre de la cime aux branches basses.
+v banc|Une place face au sapin|Entre le banc et le grand arbre, les plantes du bac disparaissent sous la neige. On voit encore les lumières se refléter sur les pavés.
+v hotel|La chambre de la grand-rue|Dans cette chambre inventée autour de la fenêtre, les branches du sapin apparaissent juste au-dessus du coffre.
+
+# Appuis visuels de la fiche de lieu, sans fichier incorporé.
+j marche AJ03-0805000
+j banc AJ03-0825000

@@ -1,0 +1,70 @@
+{
+  "format": "aincrad.plateau/1",
+  "edition": "006-v1",
+  "etage": 6,
+  "disques": [
+    "arbre",
+    "tronc",
+    "tour",
+    "roche",
+    "moulin",
+    "fontaine",
+    "dome",
+    "puits",
+    "tente",
+    "vasque",
+    "kiosque",
+    "statue",
+    "pilier"
+  ],
+  "registre": "https://github.com/goldaj/aincrad/tree/main/docs/cartes/006-v1/donnees",
+  "relief": {
+    "pas": 10,
+    "zero_cm": 6400
+  },
+  "mosaique": {
+    "colonnes": 1,
+    "colonnes_details": 1
+  },
+  "raccords": {
+    "statut": "Aplombs de conception. Les altitudes de deux plateaux ont des zéros distincts.",
+    "entree": {
+      "id": "seuil",
+      "aplomb_m": [
+        3150.0,
+        -3500.0
+      ],
+      "passage_dans_la_dalle_m": null,
+      "depuis_etage": 5
+    },
+    "sortie": {
+      "id": "tour",
+      "aplomb_m": [
+        3360.0,
+        2720.0
+      ],
+      "passage_dans_la_dalle_m": null,
+      "vers_etage": 7,
+      "niveau": "tour-10",
+      "z_dans_tour_m": 100
+    }
+  },
+  "series": {
+    "tour": {
+      "titre": "Tour du désert",
+      "diametre": 52.6,
+      "niveaux": [
+        "tour-01",
+        "tour-02",
+        "tour-03",
+        "tour-04",
+        "tour-05",
+        "tour-06",
+        "tour-07",
+        "tour-08",
+        "tour-09",
+        "tour-10"
+      ]
+    }
+  }
+}
