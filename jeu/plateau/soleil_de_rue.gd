@@ -4,6 +4,7 @@ extends RefCounted
 
 const ECLAIRAGES:={
 	"fontainiers": preload("res://plateau/tilleul.gdshader"),
+	"theatre": preload("res://plateau/hemicycle.gdshader"),
 	"bazar": preload("res://plateau/textiles.gdshader"),
 	"ferrures": preload("res://plateau/fer_forge.gdshader"),
 	"margelle": preload("res://plateau/fer_forge.gdshader"),

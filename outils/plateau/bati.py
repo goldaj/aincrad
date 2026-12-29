@@ -153,6 +153,53 @@ def marches(p, h):
                 sommets.append([x + OFF[0], h + hauteur, z + OFF[1]])
         for u, v, w, q in ((4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)):
             faces.extend(sommets[t] for t in (u, v, w, u, w, q))
+
+    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, LINTEAU, LOGE, PORTE, tribune_laterale
+
+    # Le retour est porté par la voûte. Conserver le vide traversable
+    # au-dessous et la rive au-dessus du dernier couloir radial.
+    for ri, re, bas, haut, a, b in tribune_laterale():
+        pts = []
+        for y in (bas, haut):
+            for r, t in ((ri, a), (re, a), (re, b), (ri, b)):
+                x, z = p.local(r * sin(t), -r * cos(t))
+                pts.append([x + OFF[0], h + y, z + OFF[1]])
+        for i, j, k, l in ((0, 1, 2, 3), (4, 7, 6, 5), (0, 3, 7, 4), (1, 5, 6, 2), (0, 4, 5, 1), (3, 2, 6, 7)):
+            faces.extend(pts[q] for q in (i, j, k, i, k, l))
+
+    def nappe(a, b, y, z, v, t):
+        def sommet(x, u, profondeur):
+            c, d = p.local(x, profondeur)
+            return [c + OFF[0], h + u, d + OFF[1]]
+
+        points = [sommet(a, y, z), sommet(a, v, t), sommet(b, v, t), sommet(b, y, z)]
+        faces.extend(points[i] for i in (0, 1, 2, 0, 2, 3))
+
+    # Le dessus de l'estrade et le dessous du linteau sont à des cotes
+    # distinctes. Les deux volées prennent le même appui que les gradins.
+    nappe(LOGE - PORTE, LOGE + PORTE, 2.226, 5.27, 2.226, -0.869)
+    nappe(-1.105, 1.291, LINTEAU, 5.265, LINTEAU, 3.775)
+    nappe(-3.31, 5.702, 3.294, 8.94, 3.294, 5.18)
+    nappe(-1.105, 1.291, 8.36, 3.775, 8.36, 5.265)
+    for z, t in ACCÈS:
+        if t < z:
+            nappe(-PASSAGE, PASSAGE, SCENE, t, 0.0, z)
+        else:
+            nappe(-PASSAGE, PASSAGE, 0.0, z, SCENE, t)
+    nappe(-PASSAGE, PASSAGE, SCENE, ACCÈS[0][1], SCENE, ACCÈS[1][1])
+    for s in (-1, 1):
+        a, b = sorted((s * PASSAGE, s * LIMITE))
+        nappe(a, b, SCENE, RIVE, SCENE, 4.69)
+        nappe(a, b, -0.13, RIVE, SCENE, RIVE)
+        nappe(a, b, SCENE, 4.69, -0.13, 4.69)
+        # Fermer le nez latéral et les joues de l'escalier.
+        for x, z, t in ((s * LIMITE, RIVE, 4.69), (s * PASSAGE, RIVE, ACCÈS[0][1])):
+            flanc = []
+            for u, v in ((z, -0.13), (z, SCENE), (t, SCENE), (t, -0.13)):
+                c, d = p.local(x, u)
+                flanc.append([c + OFF[0], h + v, d + OFF[1]])
+            faces.extend(flanc[i] for i in (0, 1, 2, 0, 2, 3))
+
     return np.asarray(faces, "<f4").tobytes(), pentes
 
 

@@ -192,90 +192,15 @@ def fontaine(m):
 
 
 def hemicycle(m):
-    from bati_plan import degres
+    from bati_theatre import hemicycle as construire
 
-    for ri, re, h, a, b, i, j, voie in degres():
-        base = -0.72 if j == 0 else 0.03 * (j - 1)
-        couleur = CALCAIRE if voie else ("d6c6b3" if j % 3 != 0 else "cca48c")
-        ton = melange(couleur, 0.957 + 0.078 * sin(78.44 * i + 18.19 * j))
-        voussoir(m, ri, re, base, h, a, b, ton, BLOC if not voie else GRÈS)
-        if m.lisible:
-            # La face d'appui ne dépasse la marche réelle que de deux centimètres.
-            voussoir(
-                m,
-                ri - 0.034,
-                re,
-                h - (0.064 if voie else 0.113),
-                h + 0.018,
-                a,
-                b,
-                melange(IVOIRE, 0.927 + 0.052 * cos(i * 71.0)),
-                GRÈS,
-            )
-        if m.pres and not voie:
-            with m.repere(a=a):
-                # De minces joints de pierre suivent les limites des blocs.
-                m.poutre((0, h + 0.016, -ri), (0, h + 0.016, -re), 0.02, ASSISE, GRÈS)
-            if j in (0, 3, 6):
-                with m.repere(a=(a + b) * 0.5):
-                    m.disque(0, h - 0.245, -ri + 0.055, 0.087, BRONZE, LAITON, 10, 0.052)
-    n = m.echelle(52, 36, 26)
-    for i in range(n):
-        a, b = i * pi / n - pi * 0.5, (i + 1) * pi / n - pi * 0.5
-        voussoir(m, 21.14, 21.633, -0.81, 5.32, a, b, PIERRE, BLOC)
-        voussoir(m, 21.064, 21.748, 5.316, 5.56, a, b, IVOIRE)
-    if m.lisible:
-        for i in range(13):
-            with m.repere(a=i * pi / 12 - pi * 0.5):
-                m.bloc((0, 2.38, -21.481), (0.78, 6.09, 0.92), CALCAIRE, GRÈS)
-                m.bloc((0, 5.69, -21.481), (0.932, 0.182, 1.067), PIERRE, GRÈS)
+    construire(m)
 
 
 def scene(m):
-    # Le parvis libre suit le nu du sol et laisse la circulation traverser l'orchestre.
-    m.couronne(0, -0.061, 0, 9.151, 0.168, CALCAIRE, GRÈS, 60)
-    m.bloc((0, -0.091, 6.917), (32.061, 0.224, 6.452), PIERRE, GRÈS)
-    if m.lisible:
-        for i in range(48):
-            a, b = tau * i / 48, tau * (i + 1) / 48
-            voussoir(m, 7.912, 8.802, 0.015, 0.037, a, b, SCHISTE if i % 2 else PIERRE)
-            voussoir(m, 7.892, 8.019, 0.025, 0.048, a, b, BRONZE, LAITON)
-            voussoir(m, 4.629, 4.747, 0.021, 0.037, a, b, SCHISTE)
-            if i % 3 == 0:
-                # Pavement à seize pointes en calcaire, grès rose et laiton.
-                for s in (-1, 1):
-                    m.face(
-                        [
-                            (r * sin(a + c), 0.034, -r * cos(a + c))
-                            for r, c in ((0.179, 0), (2.42, 0.192 * s), (4.629 if i % 6 == 0 else 3.72, 0))
-                        ],
-                        "bc8762" if s < 0 else "ae7459",
-                        GRÈS,
-                    )
-        m.couronne(0, 0.041, 0, 0.574, 0.024, BRONZE, LAITON, 16)
-        m.couronne(0, 0.058, 0, 0.427, 0.022, "578991", ÉMAIL, 16)
-        for k in (-1, 1):
-            m.bloc((k * 12.138, 0.027, 3.913), (7.817, 0.043, 0.262), ASSISE, GRÈS)
-    m.bloc((0, 3.291, 12), (16.0, 7.498, 5.4), PIERRE, BLOC)
-    m.bloc((0, 5.22, 11.87), (16.181, 0.415, 5.428), CALCAIRE, GRÈS)
-    with m.repere(0, 0, 12):
-        m.toit(17.885, 7.62, 7.0, 2.879, "rouge", 2.69)
-    for x in (-15, -10, -6, 6, 10, 15):
-        m.colonne(x, 5, -0.33, 8.48, 0.643, IVOIRE)
-    for signe in (-1, 1):
-        m.bloc((signe * 10.54, 8.577, 5), (11.442, 0.662, 2.046), PIERRE, GRÈS)
-        m.bloc((signe * 10.54, 8.956, 5), (11.727, 0.171, 2.294), CALCAIRE, GRÈS)
-        if m.lisible:
-            m.bloc((signe * 10.54, 8.706, 5), (11.591, 0.092, 2.091), OR, LAITON)
-            with m.repere(a=pi):
-                m.banniere(signe * 12.579, 8.527, -3.873, 2.084, 4.212, "b14437")
-    with m.repere(0, 0, 9.3, pi):
-        m.vantaux(0, 0, 3.781, 3.934, CHENE, IVOIRE, ogive=True)
-        for s in (-1, 1):
-            m.baie(s * 5.221, 3.279, 0, 1.257, 2.81, barres=True, arc=True)
-            m.lanterne(s * 2.881, 3.523, 0.025, 1.776)
-            if m.lisible:
-                m.bloc((s * 7.891, 2.699, 0.073), (0.469, 6.42, 0.451), IVOIRE, GRÈS)
+    from bati_theatre import scene as construire
+
+    construire(m)
 
 
 def entree_bourg(m):

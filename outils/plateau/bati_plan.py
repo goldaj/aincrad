@@ -280,12 +280,13 @@ ENSEMBLES = {
         "TolPignon", "TolBeffroi", "FontaineTilleul", "ToileCarmin",
         "Verger", "LogisTerrasse", "Cantons", "PainChaud", "LogeHaute",
     ],
+    "theatre": ["Gradins", "Scene"],
     "vallee": [
         "Tol",
         "Eolienne",
         "Ailes",
-        "Gradins",
-        "Scene",
+
+
         "Fontaine",
         "Table",
         "Grange",
@@ -848,6 +849,31 @@ def mobilier(poses):
                     reserver(x + s * d, z, 7)
 
 
+# Scène de Tolbana. Axes locaux vers les coulisses (+Z) et la cour (+X).
+SCENE = 0.747
+RIVE = -0.594
+PASSAGE = 1.03
+ACCÈS = ((RIVE - 0.73, 0.661), (6.724, 4.694))
+LIMITE = 9.63
+LINTEAU = 2.92
+LOGE = 10.731
+PORTE = 0.708
+
+
+def tribune_laterale():
+    """Terrasse sur la voûte, puis seize marches accolées au piédroit."""
+    for j in range(13):
+        ri = 9.248 + j * 0.721
+        re = ri + 0.721
+        h = 3.385 + 0.161 * j
+        for k in range(5):
+            a = 1.493 + k * 0.044
+            yield ri, re, 2.71, h, a, a + 0.044
+    for j in range(16):
+        ri = 11.726 + j * 0.442
+        yield ri, ri + 0.442, -0.18, 0.673 + 0.217 * j, 1.344, 1.497
+
+
 def degres():
     """Anneaux de pierre des gradins, en commun entre Blender et les collisions.
 
@@ -855,9 +881,19 @@ def degres():
     16 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
     """
     a = -pi / 2
+    # Les vomitoires, l’axe d’entrée et les décrochements entre les sièges
+    # donnent les cinq axes. Les deux demi-couronnes sont asymétriques.
+    axes = [-80.412, -49.723, 8.147, 49.48, 69.41]
+    bornes = [t * pi / 180 - 0.08 for t in axes] + [pi * 0.429]
+    galerie = 0
     for i in range(29):
         voie = i % 6 == 2
-        b = a + (0.16 if voie else (pi - 0.8) / 24)
+        if voie:
+            b = a + 0.16
+            galerie += 1
+        else:
+            restant = (galerie * 6 + 2 if galerie < 5 else 29) - i
+            b = a + (bornes[galerie] - a) / restant
         n = 27 if voie else 9
         for j in range(n):
             ri = 8.94 + 12.18 * j / n
@@ -902,15 +938,26 @@ def bourgs():
         yield p
     # Enveloppe pour les végétaux et contrôles de passage extérieurs. Le jeu
     # emploie la géométrie des degrés, et non ce raccourci de plan.
-    p = Pose("Gradins", 152, -3129, -0.08, rayon=23, haut=9)
+    p = Pose("Gradins", 152, -3129, -0.08, rayon=23, haut=11)
     for j in range(20):
         a = (j + 0.5) * pi / 20 - pi * 0.5
         p.appui(15 * sin(a), -15 * cos(a), 2.55, 12.3, 4.4, a)
     yield p
     p = Pose("Scene", 152, -3129, -0.08, rayon=24, haut=14)
-    p.appui(0, 12, 16, 5.4, 7)
-    for x in (-15, -10, -6, 6, 10, 15):
-        p.appui(x, 5, 1.65, 0, 9)
+    # La route d'arrivée passe au travers du mur puis descend devant la scène.
+    for a, b in ((-9.16, -1.105), (1.291, 6.93)):
+        p.appui((a + b) / 2, 4.52, b - a, 1.49, 8.36)
+    # Le linteau au-dessus de la baie et la scène surélevée sont portés
+    # par les triangles de marches(), avec les girons de l'hémicycle.
+    for x in (-3.945, 3.038):
+        p.appui(x, 3.85, 3.264, 0, 7.61)
+    for a, b, z, h in ((-15.78, -8.077, 0.095, 5.5), (6.861, LOGE-PORTE, .725, 6.3), (LOGE+PORTE, 14.11, .725, 6.3)):
+        p.appui((a + b) / 2, (5.27 + z) / 2, b - a, 5.27 - z, h)
+    for s in (-1, 1):
+        p.appui(LOGE + s * (1.616+PORTE)/2, -.077, 1.616-PORTE, 1.59, 3.426)
+    p.appui(1.195, 8.944, 9.018, .741, 3.56)
+    p.appui(16.34, .94, 4.472, 4.652, 3.2)
+    p.appui(-7.71, 2.01, .82, 3.891, 6.03, -.391)
     yield p
     ferme = Pose("Ferme", 429, -3117, rayon=18, haut=16).appui(0, 0, 24.6, 13.6, 7.5)
     for i in (-1, 1):

@@ -709,6 +709,18 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Sur le 001, les trois plans du [jardin et du porche de Tolbana](../plateau/bati.md#le-jardin-et-le-porche-de-tolbana) portent la série à 40 rapprochements pour 34 images distinctes. Les fichiers de comparaison restent locaux. Deux prises à hauteur d’œil et une vue d’ensemble en vol ont été vérifiées en Ultra. Les plans du passage et du couchant complètent la place sans attribuer au dessin une certitude géographique supplémentaire.
 
+**Utilisateur, vers 19 h 02 UTC.** Demande de refaire les captures en Équilibré. Relève le coût inutile de l’interprétation donnée à sa demande d’Ultra.
+
+**Assistant.** Revient à Équilibré pour les prises du 001 et réserve le profil supérieur à une demande ponctuelle. L’exigence de fidélité du décor reste la même.
+
+**Utilisateur, vers 19 h 06 à 19 h 11 UTC.** Souhaite recevoir les trois comparatifs dans le fil et pouvoir les télécharger depuis un téléphone. La présentation par chemins locaux ne lui permettait pas de récupérer les fichiers.
+
+**Assistant.** Trois paires en Équilibré, référence à gauche et jeu à droite, sont à disposition du propriétaire sur une branche de transfert de son dépôt privé. Les trois JPG du ZIP distant ont été vérifiés après téléchargement. Ils n’entrent ni dans les sources du jeu ni dans ses exports. Les références de travail restent celles des fiches et le contrôle du manifeste reste indépendant.
+
+**Utilisateur, vers 19 h 19 UTC.** Demande de poursuivre le travail.
+
+**Assistant.** Le [théâtre de Tolbana](../plateau/bati.md#sous-les-volutes-du-théâtre-de-tolbana) porte la série à 42 comparaisons pour 36 images distinctes. Les deux plans de l’épisode 2 partagent un angle de visite. La dépose au sol se fait dans l’orchestre et le cadrage d’ensemble en vol. L’escalier médian et la seconde traversée sous la tribune sont des choix de promenade.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
