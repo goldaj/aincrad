@@ -90,17 +90,23 @@ CONTOUR = [
     [394, 7330],
     [148, 7330],
     [148, 6880],
-    [-204, 6880],
-    [-204, 5480],
-    [-58, 5480],
-    [-58, 5100],
-    [92, 5100],
-    [92, 4770],
-    [-160, 4770],
-    [-160,4580],
-    [-3010,4580],
-    [-3010,5011],
-    [-3650,5011],
+    [-204,6880],
+    [-204,7018],
+    [-2735,7018],
+    [-2735,6870],
+    [-2960,6870],
+    [-2960,6580],
+    [-3140,6580],
+    [-3140,6180],
+    [-3410,6180],
+    [-3410,5750],
+    [-3580,5750],
+    [-3580,5490],
+    [-3690,5490],
+    [-3690,5410],
+    [-3738,5410],
+    [-3738,5260],
+    [-3650,5260],
     [-3650,2980],
     [-3440,2980],
     [-3440,2440],
@@ -138,7 +144,7 @@ PORTEES = {
     "couloir": 929,
     "bassin": 2811,
     "defile": 3330,
-    "traverse": 300,
+    "traverse": 1652,
     "paves": 1017,
     "taran": 128,
     "t-est": 61,
@@ -150,7 +156,9 @@ PORTEES = {
     "vergers": 1292,
     "ouest-haut": 1673,
     "oued": 3621,
-    "balcon": 200,
+    "balcon": 2619,
+    "ocre": 2650,
+    "mont": 200,
     "marome": 2873,
     "bazar": 51,
     "mine": 561,
@@ -361,6 +369,8 @@ class Quartier:
             self.sillons["ouest-haut"],
             self.sillons["oued"],
             self.sillons["balcon"],
+            self.sillons["ocre"],
+            self.sillons["mont"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
                 a, b = s - u, r - v
@@ -483,6 +493,10 @@ class Quartier:
         citerne_ouest.relief(EST, SUD, h, d)
         aqueduc_002.rides(EST, SUD, h, d)
         aqueduc_002.relief(EST, SUD, h, d)
+        import arche_ouest
+        import col_002
+        arche_ouest.relief(EST, SUD, h, d)
+        col_002.relief(EST, SUD, h, d)
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -788,6 +802,16 @@ class Quartier:
             ["Lit de l’oued",-3350,4810,"La piste du balcon part au sud-est. En face, gagner la seconde arche centrale de l’aqueduc."],
             ["Aqueduc",-3382,4798,"Deux brèches encadrent la section du milieu. Passer sous la voûte pour voir le revers des sept piles."],
         ])
+        stations.extend([
+            ["Selle des deux tables",-1160,4890,"Vers l’ouest, laisser la piste qui descend vers les trois sources. Les tables se détachent au nord."],
+            ["Source des trois ocres",-1375,5474,"Trois petites vasques d’eau claire se suivent entre les bourrelets rouges et dorés."],
+            ["Arche du couchant",-1480,6230,"Suivre la sente qui perce le banc de grès sur le côté de la piste."],
+            ["Bancs de l’ocre",-1730,6750,"Au nord du col, rejoindre les gradins du grès et regarder vers l’arche."],
+            ["La tranche du disque",-3722,5378,"Depuis le premier coude du balcon, gagner à l’ouest le point de vue sur les nervures de métal."],
+            ["Chutes sèches",-2680,5860,"Le promontoire descend par gradins vers le bord du plateau."],
+            ["Col des clochettes",-2120,6940,"Le kiosque au toit de cuivre marque la jonction de la piste des ocres et du balcon."],
+            ["Vers la rampe",-1932.52,7009.635,"La piste du jardin s’élève doucement vers les tables du midi."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
         for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4), ("corne",-9,-1), ("bambou",0,4), ("roseaux",233,234), ("brume",0,4), ("cascade",214,218), ("flanc",0,4), ("sources",177,182), ("saillie",354,356), ("levre",622,624), ("rouge",0,4)):
@@ -833,11 +857,21 @@ class Quartier:
                            ("puits",(-2737.,2175.)),("aqueduc",(-3382.,4798.))):
             x,z,_=oued[nom][0]
             departs[nom]=[x, round(self.mesure(x,z)+.055,4), z, u-x,v-z]
+        import arche_ouest
+        import col_002
+        confins=arche_ouest.chemins() | col_002.chemins()
+        self.verifier_approches(confins)
+        for nom, (u,v) in (("selle",(-1174.,4854.)),("vasques",(-1375.,5474.)),
+                           ("arc",(-1482.,6226.)),("rebord",(-3295.,5162.)),
+                           ("falaises",(-2667.,5855.)),("clochettes",(-2136.,6949.))):
+            x,z,_=confins[nom][0]
+            departs[nom]=[x, round(self.mesure(x,z)+.055,4), z, u-x,v-z]
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             fonds=fonds(),
             falun=approches,
             oued=oued,
+            confins=confins,
             mare=mare_plan.plan(self),
             craie=craie_plan.bassins(),
             sources=dict(voie=sente,eaux=travertin_002.vasques(),arbres=sente_sources.arbres()),

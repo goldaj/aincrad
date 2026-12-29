@@ -227,6 +227,23 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
                 proches([x+dx,z+dz],[-3382.,4798.],"pile médiane")
                 proches([x0+x,z0+z],reperes["oued"],"piste de l’oued")
             continue
+        if nom in jeu["confins"]:
+            chemin=jeu["confins"][nom]
+            axe,indice={"selle":("traverse",331),"arc":("ocre",330),
+                    "rebord":("balcon",67),"falaises":("balcon",262),
+                    "vasques":("ocre",117),"clochettes":("balcon",524)}[nom]
+            proches(chemin[0][:2],[x,z],"accès des confins")
+            proches(jeu["pistes"][axe][indice],chemin[0],"raccord de "+nom)
+            if nom in ("clochettes","selle"):
+                proches([x+x0,z+z0],reperes["col" if nom=="clochettes" else nom],"jonction de "+nom)
+            if nom=="vasques":proches([x+x0+dx,z+z0+dz],reperes["ocres"],"vasques des ocres")
+            if nom in ("rebord","falaises","arc"):
+                point=chemin[4 if nom=="arc" else -1]
+                proches([x0+point[0],z0+point[1]],reperes[nom],"halte des confins "+nom)
+            for a,b in pairwise(chemin):
+                u,v=((x0+p[0],z0+p[1]) for p in (a,b))
+                verifier(fraction(u,v,[enveloppe])>=1-EPS,"Approche des confins · "+nom)
+            continue
         if nom in jeu["falun"]:
             chemin=jeu["falun"][nom]
             proches(chemin[0][:2],[x,z],"accès des faluns")

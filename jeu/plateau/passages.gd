@@ -362,7 +362,7 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
 		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
-		if vallee and nom in ["EauTravertin","FilsTravertin","EauCiterne","EauPuits"]:
+		if vallee and nom in ["EauTravertin","FilsTravertin","EauCiterne","EauPuits","EauOcres"]:
 			m.material_override=vallee.gours["FiletsArgent" if nom=="FilsTravertin" else "GoursEau"]
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if vallee and vallee.gours.has(nom):
@@ -547,6 +547,12 @@ func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	if id==Urbus.CITERNE: inclinaison=-.066
 	if id==Urbus.PUITS: inclinaison=-.078
 	if id==Urbus.AQUEDUC: inclinaison=.117
+	if id==Urbus.SELLE: inclinaison=.254
+	if id==Urbus.OCRES: inclinaison=-.031
+	if id==Urbus.ARC: inclinaison=.34
+	if id==Urbus.REBORD: inclinaison=-.04
+	if id==Urbus.CHUTES: inclinaison=.204
+	if id==Urbus.COL: inclinaison=.098
 	if depuis_tour_002:
 		joueur.placer(salle.position+SEUIL_002+AXE_002*4.+Vector3.UP*.061,atan2(.6,.8),-.044,true)
 	else:

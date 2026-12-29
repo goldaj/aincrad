@@ -151,13 +151,20 @@ def fond(plan, q=None):
         dessin.polygon([pixel(*p) for p in bassin["bord"]],fill="#489f9d",outline="#d5ecd5")
     for x in (3882.,3886.,3891.):
         dessin.line([pixel(x+2.,6068.),pixel(x-1.,6085.),pixel(x+3.,6109.)],fill="#b5f3ed",width=2)
-    for x,h,z in sorted(plan["cimes_spire"]+plan["balcons"],key=lambda s:s[1]):
+    for x,h,z in sorted(plan["cimes_spire"]+plan["balcons"]+plan["tables_ouest"]+plan["tables_col"],key=lambda s:s[1]):
         u,v = pixel(x,z)
         r = 2+h*.14
         dessin.ellipse((u-r,v-r,u+r,v+r),fill="#885e49",outline="#c58f64")
         dessin.ellipse((u-r*.67,v-r*.84,u+r*.31,v+r*.37),fill="#e1ba86")
     dessin.line([pixel(x,z) for x,z,_ in plan["sources"]["voie"]],fill="#f7cf8e",width=3)
     import aqueduc_002
+    for voie in plan["confins"].values():
+        dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
+    a,b=pixel(-2136.,6949.)
+    dessin.ellipse((a-7,b-7,a+7,b+7),fill="#436275",outline="#d7bb88")
+    for j in range(3):
+        a,b=pixel(-1381.+j*6.,5462.+j*12.)
+        dessin.ellipse((a-5,b-4,a+5,b+4),fill="#559a96",outline="#ed924c")
     for voie in plan["oued"].values():
         dessin.line([pixel(x,z) for x,z,_ in voie],fill="#f7cf8e",width=2)
     for x,z,r in ((-2621.,1581.,5.8),(-2737.,2175.,1.4)):
@@ -225,13 +232,16 @@ def distance_pistes(q):
     voies = [(q.routes["prairie"], 4.76), (montee(q)[:-4], 1.86)]
     for cle in ("marome", "falun", "dorsale", "mine", "relais", "bazar",
                 "herbes", "vallon", "desert", "croix", "ravin", "pont", "creux",
-                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut","oued","balcon"):
+                "liaison", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut","oued","balcon","ocre","mont"):
         voies.append((q.sillons[cle], q.largeurs[cle]))
     from sente_sources import trace
     voies.append((trace(),2.32))
     import gres_ouest, citerne_ouest, aqueduc_002
     voies.extend((v,2.1) for v in (gres_ouest.chemins()|citerne_ouest.chemins()).values())
     voies.append((aqueduc_002.chemin(q),2.58))
+    import col_002
+    import arche_ouest
+    voies.extend((v,2.1) for v in (arche_ouest.chemins()|col_002.chemins()).values())
     import acces_falun, refuge_002
     voies.append((refuge_002.trace(), 2.26))
     voies.extend((t, 2.12) for t in acces_falun.chemins().values())

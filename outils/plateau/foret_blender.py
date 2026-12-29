@@ -35,6 +35,7 @@ def brume(g):
 def _couvert(g, brume=False):
     # La V1 donne des centres et une emprise. Le relief de la lèvre,
     # les seuils et les chemins laissent localement tomber les semis.
+    import arche_ouest
     cases = {}
     pris = []
     taillis = {}
@@ -44,12 +45,19 @@ def _couvert(g, brume=False):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 8410.0 and -204.0 < x < 4650.0):
+            if not (4540.0 < z < 8410.0 and -3750.0 < x < 4650.0):
                 continue
             if (x >= 3280. and (z < 6870. or x >= 3760.)) != brume:
                 continue
             if not contient(x, z):
                 continue
+            if x <= -204.:
+                if x < -3700. or (abs(x+3382.)<41. and abs(z-4798.)<77.):
+                    continue
+                if hypot(x+2136.,z-6949.)<23. or hypot(x+1375.,z-5474.)<26.:
+                    continue
+                if x < -900. and arche_ouest.sur_roche(x,z):
+                    continue
             if brume and (hypot(x-4081.,z-5508.)<70. or hypot(x-3886.,z-6091.)<90.
                           or hypot(x-4450.,z-5090.)<55.):
                 continue

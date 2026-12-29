@@ -95,6 +95,9 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\roseaux_mobile" -- --abo
 python -B outils/horunka/controle_isole.py $jeu "$essai\oued" -- --abords --oued
 python -B outils/horunka/controle_isole.py $jeu "$essai\oued_album" -- --abords --oued --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\oued_mobile" -- --abords --oued --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins" -- --abords --confins
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins_album" -- --abords --confins --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins_mobile" -- --abords --confins --album --leger
 python -B outils/horunka/controle_isole.py $jeu "$essai\faluns" -- --abords --faluns
 python -B outils/horunka/controle_isole.py $jeu "$essai\faluns_album" -- --abords --faluns --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\faluns_mobile" -- --abords --faluns --album --leger

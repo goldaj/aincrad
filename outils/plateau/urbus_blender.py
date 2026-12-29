@@ -1180,6 +1180,11 @@ class Urbus:
         aqueduc_002.installer(self)
         aqueduc_002.affleurements(self)
         gres_ouest.bords(self)
+        import col_002
+        import arche_ouest
+        col_002.installer(self)
+        arche_ouest.installer(self)
+        self.plan["tables_col"]=[list(t) for t in arche_ouest.sommets(self)]
         self.plan["tables_ouest"]=[list(t) for t in gres_ouest.sommets(self)]
         lots = {k.lower():[finir(o) for nom,o in self.lots.items() if o.faces and nom.startswith("Relief_"+k)]
                 for k in ("Dunes","Sables","Talweg")}
@@ -1263,7 +1268,7 @@ if __name__ == "__main__":
         else:
             avant = json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8"))
             formes = list(avant["motifs"])
-        for k in ("contour","pistes","fonds","verger","sources","falun","oued","craie","plans_urbus"):
+        for k in ("contour","pistes","fonds","verger","sources","falun","oued","confins","craie","plans_urbus"):
             if avant[k] != atelier.plan[k]:
                 raise RuntimeError(f"Reconstruction intégrale nécessaire · {k}")
         atelier.modeles = {k:None for k in formes}

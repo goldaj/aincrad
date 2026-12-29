@@ -49,7 +49,7 @@ var bouton_passages:Button
 var vue_urbus:Button
 # Les indices stables sont ceux du plan et gardent le même numéro sur
 # la carte, dans la liste et dans la légende de la vue de région.
-const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71],"Mare":[72,73,74,75,76,77,78,79],"Craie":[80,81,82,83,84,85,86,87],"Levant":[88,89,90,91,92,93,94,95,96],"Faluns":[97,98,99,100,101,102,103],"Oued":[104,105,106,107,108,109,110,111]}
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71],"Mare":[72,73,74,75,76,77,78,79],"Craie":[80,81,82,83,84,85,86,87],"Levant":[88,89,90,91,92,93,94,95,96],"Faluns":[97,98,99,100,101,102,103],"Oued":[104,105,106,107,108,109,110,111],"Confins":[112,113,114,115,116,117,118,119]}
 var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
@@ -695,7 +695,14 @@ func _zoom_urbus(quartier:bool) -> void:
 	var levant:bool=carte.accent in PARCOURS_002["Levant"]
 	var faluns:bool=carte.accent in PARCOURS_002["Faluns"]
 	var oued:bool=carte.accent in PARCOURS_002["Oued"]
-	if quartier and oued:
+	var confins:bool=carte.accent in PARCOURS_002["Confins"]
+	if quartier and confins:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(t[1],t[2])
+		carte.pas=(214. if carte.accent in [112,114,115,116,117] else 124.)/carte.size.y
+		carte.queue_redraw()
+	elif quartier and oued:
 		carte.interieur=""
 		var t:Array=carte.plan.stations[carte.accent]
 		carte.centre=Vector2(-3382.,4798.) if carte.accent>=110 else Vector2(t[1],t[2])
@@ -748,7 +755,7 @@ func _zoom_urbus(quartier:bool) -> void:
 		carte.queue_redraw()
 	elif quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else ("Oued" if oued else "Faluns" if faluns else "Levant" if levant else "Craie" if craie else "Mare" if mare else "Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
+	vue_urbus.text="Vue vallée" if quartier else ("Confins" if confins else "Oued" if oued else "Faluns" if faluns else "Levant" if levant else "Craie" if craie else "Mare" if mare else "Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
 
 func _groupe_002(i:int) -> void:
 	for j in secteurs_002.size():
@@ -762,7 +769,7 @@ func _groupe_002(i:int) -> void:
 		for k in lieux_002.size():
 			var b:=lieux_002[k]
 			b.visible=k in membres
-			if b.visible: b.position.y=202.+membres.find(k)*24.
+			if b.visible: b.position.y=221.+membres.find(k)*22.
 		carte.queue_redraw()
 
 func _ouvrir_groupe_002(nom:String) -> void:
@@ -872,8 +879,8 @@ func _plan_passage() -> void:
 	var lignes:=9 if groupes else int(d.stations.size())
 	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
 	if groupes:
-		ys=202.
-		pas_etape=24
+		ys=221.
+		pas_etape=22
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]

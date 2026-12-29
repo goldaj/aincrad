@@ -163,8 +163,7 @@ void fragment() {
 		chemin=max(chemin,1.-smoothstep(3.,5.,length((rue-vec2(917.,-375.))*vec2(1.,.34))));
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=-100.;
-		if (rue.y>4880. && rue.y<4988. && abs(rue.x-bouts.x)<64.) fin=bouts.x-rue.x;
-		if (rue.x< -3200. && rue.y>4950.) fin=rue.y-bouts.y;
+		if (distance(rue,bouts)<52.) fin=dot(rue-bouts,vec2(.9374,.3482));
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
 		// source réutilise la poudre. Ailleurs éviter les lectures de sol
@@ -297,6 +296,12 @@ void fragment() {
 			float eclats=smoothstep(.71,.836,grain*.72+ep*.28);
 			vec3 gres=mix(vec3(.595,.271,.131),vec3(.87,.615,.313),eclats);
 			prairie=mix(prairie,gres*(.323+.3*ep+.45*grain+.3*lande),copeaux*(.86+.12*grain));
+		}
+		if (rue.x< -1020. && rue.y>4780.) {
+			float rouille=1.-smoothstep(27.,52.,length(rue-vec2(-1375.,5474.))+6.*(ep+lande-1.));
+			prairie=mix(prairie,vec3(.69,.247,.089)*(.247+.35*ep+.51*grain+.39*lande),rouille*(.63+.32*grain));
+			float kiosque=1.-smoothstep(9.,19.,length(rue-vec2(-2136.,6949.))+2.*(ep+lande-1.));
+			prairie=mix(prairie,poudre*vec3(.91,.859,.66),kiosque*.76);
 		}
 		if (rue.x< -1560.) {
 			float terre_seche=1.-smoothstep(-2010.,-1630.,rue.x+81.*(lande-.5)+32.*(grain-.5));

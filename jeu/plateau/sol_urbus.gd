@@ -6,10 +6,10 @@ const FIXE=Vector2i(0x7fffffff,0x7fffffff)
 const RAYON=64.
 const RETRAIT=116.
 const MARGE=8.
-var fichier:FileAccess
+var fichiers:Array[FileAccess]=[]
 var pas:=0
 var debord:=0
-var index:Dictionary[Vector2i,Vector3i]={}
+var index:Dictionary[Vector2i,Vector4i]={}
 var actifs:Dictionary[Vector2i,StaticBody3D]={}
 var corps:Dictionary[RID,bool]={}
 var salle:Node3D
@@ -24,23 +24,32 @@ var duree_us:=0
 var pic_us:=0
 
 func ouvrir(noeud:Node3D,masque:int) -> bool:
-	fichier=FileAccess.open("res://monde/sol_urbus.bin",FileAccess.READ)
-	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU04": return false
+	var fichier:=FileAccess.open("res://monde/sol_urbus.bin",FileAccess.READ)
+	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU05": return false
+	fichiers.append(fichier)
 	pas=fichier.get_32()
 	debord=fichier.get_32()
 	var n:=fichier.get_32()
 	if pas<1 or debord<1 or n<=0 or 16+20*n>fichier.get_length(): return false
 	var donnees:=fichier.get_buffer(20*n)
 	var debut:=16+20*n
+	var base:=0
 	for i in n:
 		var j:=i*20
 		var cle:=Vector2i(donnees.decode_s32(j),donnees.decode_s32(j+4))
 		var lot:=Vector3i(donnees.decode_u32(j+8),donnees.decode_u32(j+12),donnees.decode_u32(j+16))
 		if index.has(cle) or lot.x!=debut or lot.y<=0 or lot.z<=0 or lot.z%36!=0: return false
-		index[cle]=lot
+		# Chaque partie s’arrête à la fin d’un secteur compressé.
+		if debut-base==fichier.get_length():
+			base=debut
+			fichier=FileAccess.open("res://monde/sol_urbus_%02d.bin"%fichiers.size(),FileAccess.READ)
+			if not fichier: return false
+			fichiers.append(fichier)
+		if debut-base+lot.y>fichier.get_length(): return false
+		index[cle]=Vector4i(lot.x-base,lot.y,lot.z,fichiers.size()-1)
 		debut+=lot.y
 		nombre+=lot.z/36
-	if debut!=fichier.get_length(): return false
+	if debut-base!=fichier.get_length(): return false
 	salle=noeud
 	couche=masque
 	if index.has(FIXE): _charger(FIXE)
@@ -69,6 +78,7 @@ static func troncs_de_secours(parent:Node3D,masque:int,plan:Dictionary) -> void:
 func _charger(cle:Vector2i) -> void:
 	var t:=Time.get_ticks_usec()
 	var lot:=index[cle]
+	var fichier:=fichiers[lot.w]
 	fichier.seek(lot.x)
 	var donnees:=fichier.get_buffer(lot.y).decompress(lot.z,FileAccess.COMPRESSION_DEFLATE)
 	var corps_sol:=_corps(salle,couche,donnees.to_vector3_array())
