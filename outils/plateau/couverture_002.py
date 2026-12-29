@@ -235,6 +235,9 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
         elif nom == "paves":
             proches([x0 + x, z0 + z], reperes["lisiere"], "éclaircie des cornes")
             proches([x0 + x + dx, z0 + z + dz], reperes["tour"], "visée de la tour du 002")
+        elif nom == "t-est":
+            proches([x0 + x, z0 + z], reperes["place-t"], "place de Taran")
+            proches([x0 + x + dx, z0 + z + dz], reperes["tapis"], "atelier sur tapis")
         elif nom == "falun":
             proches([x0 + x, z0 + z], reperes["pature-ne"], "bifurcation des fossiles")
             proches([x0 + x + dx, z0 + z + dz], reperes["borne"], "visée de la rose")

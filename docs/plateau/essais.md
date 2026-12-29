@@ -2,6 +2,29 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La place et la chambre de Taran
+
+Essais du 29 décembre dans le projet. La [chambre de Taran](passages.md#taran-de-la-porte-du-bois-au-tapis) se rejoint à pied depuis la place. Au premier essai, la capsule butait contre le plancher à Z 7 909,88 m. La rampe finissait derrière le nez du palier. Le dernier des quarante girons rejoint maintenant le plancher à sa hauteur.
+
+- `--abords --taran` passe 167 contrôles après correction et après la seconde passe de détail. Les 46 approches de porte se parcourent à l’aller et au retour. Quatre visées depuis la chambre couvrent la table, la place, le tapis et ses outils. Les murs de la mesa portent au nord, à l’est et à l’ouest. Les portes des maisons restent closes.
+- `--abords --taran --album` puis le même contrôle avec `--leger` produisent chacun 51 vues et passent 70 contrôles. Les trois échelles de la mini-carte, le plan de la chambre, la jonction des tuiles et les vues du soir sont compris. Les deux programmes se ferment normalement. Le plan de la vallée est maintenant réparti entre six textures.
+- Les secteurs passent neuf contrôles, dont 7 419 sondes et 2 727 vérifications de joints. À l’arrivée, 36 secteurs sur 11 674 et 2 788 triangles de terrain sur 1 180 434 sont actifs. Les 21 contrôles de charge couvrent 8 583 336 décisions de relais. La forêt passe 65 vérifications et la galerie 37, dont les deux boutons dont le test était devenu caduc après l’ajout de stations. La stéréoscopie simulée passe 37 contrôles. Le casque réel et les profils hauts restent à éprouver.
+- La traversée générale `--abords` passe 233 contrôles. Cette série ne comprenait pas encore de reprise de halte à Taran. La limite historique de lecture de 2 400 m autour d’Urbus est insuffisante pour les nouvelles destinations. Reprendre ce point avec le parvis.
+
+Sur la GTX 1070 en Équilibré à 100 %, deux parcours courts de neuf poses en mouvement avec `--abords --taran --cadence --mesure=2` donnent les valeurs suivantes en millisecondes par image. Le bois avant la porte est la première priorité d’optimisation. Les valeurs sont des mesures locales dans le projet, sans garantie de cadence sur l’ensemble de la promenade.
+
+| Station | Médianes | 95ᵉ centiles | Primitives du premier passage (millions) |
+|---|---:|---:|---:|
+| Balcon | 9,92 et 9,76 | 10,78 et 10,55 | 4,33 |
+| Grands fûts | 17,27 et 17,43 | 18,39 et 18,50 | 16,54 |
+| Lisière | 14,45 et 14,78 | 15,62 et 15,76 | 13,78 |
+| Bois avant la porte | 22,39 et 22,35 | 24,01 et 24,34 | 26,36 |
+| Porte du bois | 10,34 et 10,18 | 11,32 et 10,64 | 8,52 |
+| Place | 12,50 et 12,62 | 13,45 et 13,68 | 8,21 |
+| Source | 14,89 et 15,34 | 15,87 et 16,74 | 12,95 |
+| Escalier | 8,69 et 8,58 | 9,86 et 9,60 | 4,63 |
+| Porte est | 12,17 et 12,34 | 12,70 et 13,42 | 11,91 |
+
 ## Export de la forêt et du défilé
 
 Le 29 décembre, l’exécutable Windows issu de `00b8f72` va de la [cuvette](passages.md#de-la-prairie-à-la-cuvette) à [l’éclaircie des cornes](passages.md#du-coude-de-pierre-à-la-forêt). Cette construction locale suit le dernier paquet de la fourche. Elle précède le chantier de Taran. Les 14 fichiers d’`Aincrad.zip` ont été contrôlés, 880 466 641 octets, SHA-256 `98edf2630140142ee3d99b073074f9b5e7526a6a3f37237f6c896c1ceb0bea85`. Pas de nouvelle publication générale.

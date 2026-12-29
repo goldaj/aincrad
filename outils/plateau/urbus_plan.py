@@ -18,6 +18,7 @@ LISIERE = 900
 LEVANT = 1220
 PIED = 2675
 GORGE = 4575
+LIMITE_BOIS = 7350
 CONTOUR = [
     [-244, -463],
     [1094, -463],
@@ -73,8 +74,24 @@ CONTOUR = [
     [524, 6100],
     [524, 6540],
     [712, 6540],
-    [712, 7250],
-    [148, 7250],
+    [712, 7308],
+    [862, 7308],
+    [862, 7360],
+    [1055, 7360],
+    [1055, 7496],
+    [1236, 7496],
+    [1236, 7710],
+    [1303, 7710],
+    [1303, 8015],
+    [1015, 8015],
+    [1015, 7740],
+    [914, 7740],
+    [914, 7605],
+    [700, 7605],
+    [700, 7530],
+    [394, 7530],
+    [394, 7330],
+    [148, 7330],
     [148, 6880],
     [-204, 6880],
     [-204, 5480],
@@ -150,7 +167,10 @@ PORTEES = {
     "bassin": 2811,
     "defile": 3330,
     "traverse": 300,
-    "paves": 95,
+    "paves": 1017,
+    "taran": 128,
+    "t-est": 61,
+    "corne": 40,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -188,14 +208,28 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 7351, 25))
+        set(range(-750, 8126, 25))
         | set(range(-470, 2631, 5))
-        | set(range(2635, 7301, 5))
+        | set(range(2635, 8101, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
     )
 )
+
+
+def fonds():
+    """Découper le fond à 1 m par pixel, avec un pixel de rappel pour le filtrage."""
+    x0,z0 = np.min(CONTOUR,axis=0).tolist()
+    x1,z1 = np.max(CONTOUR,axis=0).tolist()
+    pas = 4094
+    tuiles = []
+    for j,z in enumerate(range(z0,z1,pas)):
+        for i,x in enumerate(range(x0,x1,pas)):
+            a,b = min(x+pas,x1),min(z+pas,z1)
+            nom = f"vallee_plan_{i}_{j}" if i or j else "vallee_plan"
+            tuiles.append([nom, x,z, a-x,b-z, int(x>x0),int(z>z0),int(a<x1),int(b<z1)])
+    return tuiles
 
 
 def lire(f):
@@ -309,6 +343,9 @@ class Quartier:
             self.sillons["defile"],
             self.sillons["traverse"],
             self.sillons["paves"],
+            self.sillons["taran"],
+            self.sillons["t-est"],
+            self.sillons["corne"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -399,6 +436,12 @@ class Quartier:
         h[j,i] += fond*np.maximum(paroi,bord*.68)
         import relief_cuvette
         relief_cuvette.installer(self, EST, SUD, h, d)
+        # La paroi ronde et les 47 constructions portent sur le même sol.
+        j = slice(*SUD.searchsorted([7725., 8035.]))
+        i = slice(*EST.searchsorted([1005., 1315.]))
+        rayon = np.hypot(x[j,i]-1160., z[j,i]-7880.)
+        bord = np.maximum(rampe((97.-rayon)/4.), rampe((d[j,i]-4.)/6.))
+        h[j,i] += (3.-h[j,i])*rampe((137.-rayon)/32.)*bord
         self.h = h
         self.d = d
         self.u = np.clip(d * np.where(cote == 0, 1, cote), -13, 13)
@@ -544,7 +587,7 @@ class Quartier:
         # Dans l'axe du puits, deux hauteurs se partagent le même point de plan.
         plans = lire("interieurs.json")["interiors"]
         plans_urbus = {}
-        for nom in ("galerie", "nef"):
+        for nom in ("galerie", "nef", "chambre"):
             fiche = plans[nom]
             plans_urbus[nom] = {
                 "ligne": [list(local(x, z)) for x, z, _ in fiche["spine"]],
@@ -628,9 +671,21 @@ class Quartier:
             ["Forêt du sud",360,6995,"Le sentier s’efface sous les frondaisons. Au sud-est, la lumière passe entre les troncs."],
             ["Éclaircie des cornes",460,7170,"Regarder dans la trouée à l’est-sud-est. La tour est à environ 2,1 km. À portée suffisante, ses deux cornes émergent de la brume."],
         ])
+        stations.extend([
+            ["Chaussée forestière",567,7380,"La pierre prend la relève de la terre au sortir de la forêt. Les deux ouvertures de Taran mènent à la place."],
+            ["Porte du bois",1160,7785,"Suivre la chaussée sous la voûte, puis la rue centrale. La source et la taverne sont à droite, la place à gauche."],
+            ["Taverne de la source",1146,7843,"Au débouché de la venelle, la façade sud de la taverne donne sur la source."],
+            ["Eau vive",1132,7856,"Depuis l’eau, rejoindre la rue principale puis tourner vers le sud. La rue de la place s’ouvre à l’est."],
+            ["Place orientale",1194,7880,"Lever les yeux vers les loges au nord, puis chercher les reflets des lampes sur le tapis au nord-ouest."],
+            ["Loges",1194,7847,"Au bord de la place, les pièces hautes occupent plusieurs étages sous la crête."],
+            ["Atelier sur tapis",1182,7866,"Au nord-ouest, un atelier démontable tient sur le tapis. La fenêtre haute s’ouvre au sud-ouest."],
+            ["Réverbères",1209,7895,"À la tombée du jour, les feux dessinent un anneau autour de l’atelier."],
+            ["Chambre haute",1171,7903,"Par le passage au sud-ouest, monter l’escalier contre la maison. De la fenêtre, regarder vers le nord, un peu à droite."],
+            ["Porte de la tour",1255,7880,"La porte orientale traverse la mesa. La piste s’arrête encore près du village."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5), ("taran",0,5), ("t-est",0,4)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -639,9 +694,14 @@ class Quartier:
         x, _, z, *_ = departs["couloir"]
         departs["couloir"][3:] = [-429.4966-x, 1578.0248-z]
         departs["paves"][3:] = [1860.,1050.]
+        departs["t-est"][3:] = [-12.,-14.]
+        from taran_carte import reseau
+        taran = reseau()
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
+            fonds=fonds(),
             montee=epaule,
+            taran=json.loads(json.dumps(taran)),
             contour=CONTOUR,
             ponts=[local(*ligne[0]) for ligne in [self.cime["spine"]] + self.cime["annexes"][1:]],
             pistes=self.pistes,

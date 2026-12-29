@@ -60,7 +60,7 @@ def verifier_geometrie(art=ART):
 
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     profil = {
         "schema": "scene-3d/1",
@@ -118,15 +118,15 @@ def verifier_pistes(chemin, vallee):
             if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > 0.68:
                 raise ValueError(f"Axe hors de la chaussée {cle} en {x}, {z}")
             n += 1
-    for voie in vallee["marome"]["acces"] + vallee["marome"]["rues"]:
+    for voie in vallee["marome"]["acces"] + vallee["marome"]["rues"] + vallee["taran"]["rues"]:
         for (x,z),(a,b) in zip(voie, voie[1:]):
             pas = math.ceil(math.hypot(a-x, b-z)*4)
             if pas <= 0:
-                raise ValueError("Segment de rue vide à Marome")
+                raise ValueError("Segment de rue vide")
             for k in range(pas+1):
                 i, j = math.floor((x-x0+(a-x)*k/pas)*2), math.floor((z-z0+(b-z)*k/pas)*2)
                 if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > 1.14:
-                    raise ValueError("Sentier de Marome interrompu dans le champ des chemins")
+                    raise ValueError("Sentier interrompu dans le champ des chemins")
                 n += 1
     print(n, "points du champ des chemins d’Urbus vérifiés.")
 
@@ -145,14 +145,14 @@ def verifier_abords(art, vallee):
             or plans["nef"]["ligne"][-1] != [34, 0]
             or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
         raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 55
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 65
             or len(vallee["marome"]["acces"]) != 22
             or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
             or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
             or pistes["dorsale"][0][:2] != vallee["annexes"][1][-1]
             or pistes["dorsale"][-1] != [1095, 950, 2.46]
             or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
-            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "traverse", "paves", "ouest-haut"}
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "ouest-haut"}
             or pistes["ravin"][-1] != pistes["pont"][0]
             or pistes["pont"][-1] != pistes["creux"][0]
             or pistes["creux"][-1] != pistes["liaison"][0]
@@ -162,6 +162,9 @@ def verifier_abords(art, vallee):
             or pistes["bassin"][-1] != pistes["defile"][0]
             or vallee["montee"][0][:2] != pistes["bassin"][499][:2]
             or vallee["montee"][-1][:2] != [66,4179]
+            or any(pistes[a][-1] != pistes[b][0] for a,b in (("paves","taran"),("taran","t-est"),("t-est","corne")))
+            or len(vallee["taran"]["portes"]) != 46 or len(vallee["taran"]["lanternes"]) != 10
+            or vallee["taran"]["lieux"]["chambre"][-1] != [1167,7922.75]
             or pistes["defile"][-1] != pistes["paves"][0]
             or math.dist(pistes["traverse"][0],pistes["defile"][154]) > .005
             or pistes["bassin"][0] != pistes["relais"][-1]
@@ -173,7 +176,7 @@ def verifier_abords(art, vallee):
             or pistes["vallon"][-1] != pistes["desert"][0]
             or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa", "traverse", "paves"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa", "traverse", "paves", "taran", "t-est"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]
@@ -189,14 +192,24 @@ def verifier_abords(art, vallee):
         if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in ligne)
                 or math.hypot(*depart[3:5]) == 0):
             raise ValueError("Départ ou orientation à vérifier à Urbus — " + cle)
-    fond = art / "urbus/vallee_plan.png"
     x, z = zip(*vallee["contour"])
-    with fond.open("rb") as f:
-        entete = f.read(24)
-    if (entete[:8] != b"\x89PNG\r\n\x1a\n" or len(entete) != 24
-            or struct.unpack_from(">II", entete, 16) != (max(x) - min(x), max(z) - min(z))
-            or not fond.with_suffix(".png.import").is_file()):
-        raise ValueError("Dimensions ou import du plan d’Urbus à vérifier")
+    attendus = []
+    pas = 4094
+    for j,b in enumerate(range(min(z), max(z), pas)):
+        for i,a in enumerate(range(min(x), max(x), pas)):
+            nom = f"vallee_plan_{i}_{j}" if i or j else "vallee_plan"
+            w, h = min(max(x)-a,pas), min(max(z)-b,pas)
+            u,v,r,s = int(i>0),int(j>0),int(a+w<max(x)),int(b+h<max(z))
+            attendus.append([nom,a,b,w,h,u,v,r,s])
+            fond = art / "urbus" / (nom+".png")
+            with fond.open("rb") as f:
+                entete = f.read(24)
+            if (entete[:8] != b"\x89PNG\r\n\x1a\n" or len(entete) != 24
+                    or struct.unpack_from(">II", entete, 16) != (w+u+r,h+v+s)
+                    or not fond.with_suffix(".png.import").is_file()):
+                raise ValueError(f"Taille ou import du fond à vérifier · {nom}")
+    if attendus != vallee["fonds"]:
+        raise ValueError("Découpage du fond incomplet")
 
 
 def verifier_couvert(monde=ART.parent / "monde"):

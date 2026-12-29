@@ -77,6 +77,23 @@ void fragment() {
 		teinte*=.19+.23*regard;
 		rug=.217;
 		brillant=.327;
+	} else if (couche==6. && lieu<0 && distance(monde.xz,vec2(160.,3930.))<94.) {
+		// Verres de Taran. Le numéro de baie est constant sur une face,
+		// y compris lorsqu’elle partage le mur avec une autre boutique.
+		float variante=fract(round(UV2.y*16.)*.0625);
+		float ouverte=1.-step(4.95,UV2.y);
+		float cadre=1.-smoothstep(.0,.11,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+		float interieur=clamp(.19+.32*marbre+.55*UV.y,0.,1.);
+		float incidence=clamp(1.-abs(dot(NORMAL,VIEW)),0.,1.);
+		vec3 azur=mix(vec3(.019,.046,.048),vec3(.096,.174,.198),interieur);
+		vec3 verre=mix(azur,teinte*.52,.31)+vec3(.23,.29,.315)*incidence*incidence;
+		float lumiere=smoothstep(.15,.83,soir)*ouverte*step(.114,variante);
+		float voile=.76+.216*interieur+.22*variation-.317*cadre;
+		vec3 chaud=mix(vec3(.942,.257,.031),vec3(1.,.576,.174),.37*interieur+variante);
+		teinte=mix(verre,chaud*.43,lumiere);
+		emission=voile*lumiere*chaud*(.81+1.6*variante);
+		brillant=.74;
+		rug=.187+.14*grain;
 	} else if (couche==6.) {
 		// Lit de galets vu au travers des rides. Le miroir s'éclaircit vers
 		// la rive en suivant la forme de la poche, sans carrelage de vagues.
@@ -288,6 +305,18 @@ void fragment() {
 			if (couche==9.) emission+=teinte*.214;
 			if (couche==25.) emission+=teinte*.146;
 			rug=min(rug,.354+.113*grain);
+		}
+	}
+	if(lieu<0 && distance(monde.xz,vec2(160.,3930.))<94.) {
+		if(couche==7.) emission*=.358+2.42*soir;
+		// Éclat des réverbères sur les outils et griffures du métal poli.
+		if(couche==42. && distance(monde.xz,vec2(182.,3916.))<4.) {
+			vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
+			vec3 feu=normalize(vec3(188.153,6.86,3909.608)-monde);
+			float reflet=pow(clamp(dot(r,feu),0.,1.),13.);
+			emission+=vec3(.923,.478,.189)*soir*(.086+.28*max(dot(n,feu),0.)+1.635*reflet);
+			rug=.156+.148*grain;
+			metal=.676;
 		}
 	}
 	vec3 perturbe=axe*relief.x+up*relief.y;

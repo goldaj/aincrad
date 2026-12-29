@@ -22,7 +22,7 @@ def _trouee(x, z, r):
         return True
     t = (u * 1860.0 + v * 1050.0) / 2135.9
     return (
-        0 < t < 260.0 and abs(u * 1050.0 - v * 1860.0) / 2135.9 < 5.36 + 0.082 * t + r
+        0 < t < 685.0 and abs(u * 1050.0 - v * 1860.0) / 2135.9 < 5.36 + 0.080 * t + r
     )
 
 
@@ -37,7 +37,9 @@ def _couvert(g):
         for ligne in lignes:
             x, z, rayon, s = map(float, ligne)
             x, z = local(x, z)
-            if not (4540.0 < z < 7250.0 and -204.0 < x < 712.0 and contient(x, z)):
+            if not (4540.0 < z < 8015.0 and -204.0 < x < 1303.0 and contient(x, z)):
+                continue
+            if hypot(x - 1160.0, z - 7880.0) < 108.0:
                 continue
             if (s * 0.137 + sin(0.034 * x + 0.123 * z)) % 1 > min(
                 0.895,
@@ -89,7 +91,7 @@ def _couvert(g):
             g.appuis.fut(
                 p - Y * 0.62, p + Y * 2.33 * h, 0.358 * e, 0.243 * e, "ffffff", n=6
             )
-            if 6200.0 < z < 7180.0 and pres < 13.9:
+            if 6200.0 < z < 7748.0 and pres < 13.9:
                 pris.append((p, s, e, h))
     return pris
 

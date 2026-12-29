@@ -86,6 +86,10 @@ python -B outils/plateau/contacts_002.py --racine . --verifier
 python -B outils/horunka/controle_isole.py $jeu "$essai\secteurs" -- --abords --secteurs
 python -B outils/horunka/controle_isole.py $jeu "$essai\cuvette" -- --abords --cuvette
 python -B outils/horunka/controle_isole.py $jeu "$essai\mesa" -- --abords --cuvette --album
+python -B outils/plateau/taran_carte.py
+python -B outils/horunka/controle_isole.py $jeu "$essai\taran" -- --abords --taran
+python -B outils/horunka/controle_isole.py $jeu "$essai\chambre" -- --abords --taran --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\taran_mobile" -- --abords --taran --album --leger
 python -B outils/horunka/controle_isole.py $jeu "$essai\sentier" -- --abords --foret
 python -B outils/horunka/controle_isole.py $jeu "$essai\foret" -- --abords --foret --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\foret_mobile" -- --abords --foret --album --leger

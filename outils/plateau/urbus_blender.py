@@ -41,7 +41,7 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, PIED, GORGE, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, PIED, GORGE, LIMITE_BOIS, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
@@ -977,6 +977,29 @@ class Urbus:
         for i in range(3):
             flore.rideau(self, i)
 
+    def _finition(self,mat):
+        if not hasattr(self, "_normales"):
+            pente_z, pente_x = np.gradient(self.carte.h, SUD, EST)
+            self._normales = np.stack((-pente_x, pente_z, np.ones_like(pente_z)), axis=-1)
+            self._normales /= np.linalg.norm(self._normales, axis=-1, keepdims=True)
+        normales = self._normales
+
+        def finir(o):
+            objet = o.finir(mat)
+            if o.nom.startswith("Relief_"):
+                mesh = objet.data
+                v = np.asarray(o.sommets, dtype=np.float64)
+                i = EST.searchsorted(v[:, 0])
+                j = SUD.searchsorted(-v[:, 1])
+                n = np.asarray(normales[j, i], dtype=np.float32)
+                mesh.polygons.foreach_set("use_smooth", np.ones(len(mesh.polygons), dtype=bool))
+                mesh.update()
+                mesh.normals_split_custom_set_from_vertices(n.tolist())
+                mesh.update()
+            return objet
+
+        return finir
+
     def generer(self):
         mat = preparer()
         self.terrain()
@@ -1019,28 +1042,12 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_paves", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_corne", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
         # la pente du même point. Les arêtes des volumes sculptés restent vives.
-        pente_z, pente_x = np.gradient(self.carte.h, SUD, EST)
-        normales = np.stack((-pente_x, pente_z, np.ones_like(pente_z)), axis=-1)
-        normales /= np.linalg.norm(normales, axis=-1, keepdims=True)
-
-        def finir(o):
-            objet = o.finir(mat)
-            if o.nom.startswith("Relief_"):
-                mesh = objet.data
-                v = np.asarray(o.sommets, dtype=np.float64)
-                i = EST.searchsorted(v[:, 0])
-                j = SUD.searchsorted(-v[:, 1])
-                n = np.asarray(normales[j, i], dtype=np.float32)
-                mesh.polygons.foreach_set("use_smooth", np.ones(len(mesh.polygons), dtype=bool))
-                mesh.update()
-                mesh.normals_split_custom_set_from_vertices(n.tolist())
-                mesh.update()
-            return objet
+        finir = self._finition(mat)
 
         lots = {
             "sud": [finir(o) for k, o in self.lots.items() if o.faces and k in sud],
@@ -1057,6 +1064,7 @@ class Urbus:
         # tableaux Python des lots déjà exportés avant la bande suivante.
         self.lots.clear()
         mat = preparer()
+        finir = self._finition(mat)
         self._nappe("Levant", EST[EST >= LEVANT], 0, int(SUD.searchsorted(PIED)))
         self.appuis = self.lot("AppuisMarome", "Contacts")
         marome.installer(self)
@@ -1069,6 +1077,7 @@ class Urbus:
         livrer("Marome", "urbus", lots, (1121, 1829, 8), 111., ("Contacts",))
         self.lots.clear()
         mat = preparer()
+        finir = self._finition(mat)
         self._nappe("Bassin", EST[EST <= LEVANT], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
         import cuvette_blender
         cuvette_blender.installer(self)
@@ -1081,7 +1090,8 @@ class Urbus:
         livrer("Bassin", "urbus", lots, (-840, -270, 15), 185., ("Contacts",))
         self.lots.clear()
         mat = preparer()
-        self._nappe("Defile", EST[EST <= LEVANT], int(SUD.searchsorted(GORGE)), len(SUD) - 1)
+        finir = self._finition(mat)
+        self._nappe("Defile", EST[EST <= LEVANT], int(SUD.searchsorted(GORGE)), int(SUD.searchsorted(LIMITE_BOIS)))
         foret_blender.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
@@ -1090,6 +1100,7 @@ class Urbus:
             "foret": [finir(o) for k,o in self.lots.items() if o.faces and not k.startswith("Relief_")],
         }
         livrer("Foret", "urbus", lots, (-540, -3220, 15), 185., ("Contacts",))
+        self._taran()
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"
@@ -1099,5 +1110,40 @@ class Urbus:
         )
 
 
+    def _taran(self, ancien=None):
+        self.lots.clear()
+        mat = preparer()
+        finir = self._finition(mat)
+        self._nappe("Chaussee", EST[EST <= LEVANT], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
+        self._nappe("Orient", EST[(EST >= LEVANT) & (EST <= 1450)], int(SUD.searchsorted(LIMITE_BOIS)), len(SUD)-1)
+        self.appuis = self.lot("AppuisTaran", "Contacts")
+        import taran_blender
+        taran_blender.installer(self)
+        if ancien is None:
+            absents = set(self.plan["motifs"]) - set(self.modeles)
+            assert not absents, absents
+        else:
+            for cle in ("taran","contour","pistes","fonds","plans_urbus"):
+                if self.plan[cle]!=ancien[cle]:
+                    raise RuntimeError(f"Reconstruction intégrale nécessaire · {cle}")
+            for cle, valeurs in self.plan["motifs"].items():
+                if valeurs != ancien["motifs"][cle][-len(valeurs):]:
+                    raise RuntimeError(f"Les poses de {cle} ont changé. Refaire le plateau.")
+            masques=self.plan["masques"]
+            if not masques or masques!=ancien["masques"][-len(masques):]:
+                raise RuntimeError("Les masques ont changé. Refaire le plateau.")
+        lots = {
+            "chaussee": [finir(o) for k,o in self.lots.items() if o.faces and k.startswith("Relief_")],
+            "taran": [finir(o) for k,o in self.lots.items() if o.faces and not k.startswith("Relief_")],
+        }
+        livrer("Taran", "urbus", lots, (160, -3930, 15), 115., ("Contacts",))
+
+
 if __name__ == "__main__":
-    Urbus().generer()
+    atelier = Urbus()
+    if "--taran-seul" in sys.argv:
+        racine = Path(sys.argv[sys.argv.index("--") + 1])
+        atelier._taran(json.loads((racine/"jeu/monde/urbus.json").read_text(encoding="utf-8")))
+        produire_contacts(racine, verifier=True)
+    else:
+        atelier.generer()

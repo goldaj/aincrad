@@ -2,6 +2,37 @@ extends "res://rendu/visite_ascension.gd"
 ## Le parcours hérite de l'arrivée à la falaise, du retour à la Cité et du
 ## nettoyage de la halte de test. Les prises de vue sont des poses séparées.
 
+const VUES_TARAN=[
+	["sortie_bois",523.075,7247.144,555.755,7340.954,.004],
+	["dalles",555.755,7340.954,631.617,7397.869,-.057],
+	["haut_paves",916.451,7487.458,982.749,7560.876,.037],
+	["taran",1148.043,7667.665,1160.,7785.,.077],
+	["bois_taran",1160.,7761.,1160.,7792.,.19],
+	["voute_taran",1160.,7786.,1160.,7809.,.115,7.,3.],
+	["rue_taran",1160.,7805.,1160.,7878.,.14,7.,3.],
+	["venelle",1160.,7855.,1132.,7856.,.063,6.,3.],
+	["taverne",1142.,7855.,1146.,7843.,.231,6.,3.],
+	["eau_vive",1136.8,7856.,1130.,7856.,-.179,6.,3.],
+	["vers_place",1160.,7880.,1194.,7880.,.144,6.,3.],
+	["place_taran",1194.,7880.,1182.,7866.,.125,6.,3.],
+	["loge",1194.,7871.,1194.,7847.,.322,6.,3.],
+	["rosace_taran",1201.,7890.,1194.,7880.,-.23,6.,3.],
+	["salon_bas",1194.,7880.,1171.,7903.,.179,6.,3.],
+	["tapis",1187.,7869.,1182.,7866.,-.18,6.,3.],
+	["marteaux",1182.,7868.52,1180.72,7865.82,-.337,6.,3.],
+	["billot",1183.21,7867.47,1182.21,7865.81,-.333,6.,3.],
+	["lanterne",1207.,7893.,1209.,7895.,.39,7.,3.],
+	["degres_taran",1167.,7922.75,1167.,7909.,.38,6.,3.],
+	["palier_taran",1167.,7909.,1171.,7903.,-.069,11.,9.4],
+	["chambre",1169.,7908.,1171.,7903.,-.093,11.,9.4],
+	["sieges",1173.85,7908.,1171.,7903.,-.21,11.,9.4],
+	["fenetre",1171.,7903.,1182.,7866.,-.175,11.,9.4],
+	["table_taran",1171.,7903.,1172.5,7906.6,-.21,11.,9.4],
+	["vers_tour",1226.,7880.,1255.,7880.,.127,7.,3.],
+	["portail_est",1278.,7880.,1255.,7880.,.215,7.,3.],
+	["mur_ouest",1070.,7880.,1194.,7880.,-.269,39.],
+]
+
 const VUES_FORET=[
 	["tables",233.473,4611.866,292.,4679.,.082],
 	["courbe",394.486,4767.331,411.,4850.,.068],
@@ -314,6 +345,7 @@ func _album_urbus() -> void:
 	if "--fourche" in controle.args: vues=VUES_FOURCHE
 	if "--cuvette" in controle.args: vues=VUES_CUVETTE
 	if "--foret" in controle.args: vues=VUES_FORET
+	if "--taran" in controle.args: vues=VUES_TARAN
 	if seuil:
 		var ici:Vector3=joueur.position-centre
 		_ok(ici.distance_to(Vector3(915.31,32.,-403.))<.09 and cos(joueur.cap)<-.999 and absf(joueur.tangage+.17)<.005,"arrivee_reelle")
@@ -334,12 +366,36 @@ func _album_urbus() -> void:
 			await controle._photo("abords_cornes_4200")
 			jeu._modifier("horizon",ancienne)
 			await _attendre(9)
-		if v[0] in ["courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
+		if v[0] in ["bois_taran","taverne","eau_vive","place_taran","salon_bas","tapis","marteaux","lanterne","chambre","fenetre","courbe","pierre_coude","lianes","rideau","sous_bois","foret","cornes","pavement","dents","observatoire","goulot","passe","lacets","herbes_ovale","pature","haut_ravin","mesa","tamaris","meules","cairn","pierre_ronde","fourche","place_marome","puits","charrette","porte_vermeil","outils","halle","forge","foyer","filon","assises","deux_portes","boucles","jonction","retour_est","rose","coude_levant","deux_pres","pont","faille","creux","gerbes","ombelles","deux_roches","guet","clairiere","fruitiers","prairie_lointaine","premier_pas","relief_taureau","retour_porte","pied_falaise","horizon","carrefour","source","poteau","herbes","chaumes","ville","sechoir","flanc","porte"]:
 			controle._touche(KEY_F6)
 			await _attendre(8)
 			await controle._photo("abords_soir_"+v[0])
 			controle._touche(KEY_F6)
 			await _attendre(4)
+		if v[0] in ["taran","fenetre","place_taran"]:
+			jeu.interface.show()
+			jeu.interface.hud.depuis=0.
+			jeu.interface.hud.temps=0.
+			controle._touche(KEY_TAB)
+			await _attendre(7)
+			var mini:Control=jeu.interface.mini
+			_ok(mini.galerie.interieur==("chambre" if v[0]=="fenetre" else ""),"mini_taran_"+v[0])
+			await controle._photo("abords_mini_"+v[0])
+			if v[0]=="fenetre":
+				for i in [1,2,0]:
+					controle._touche(KEY_V)
+					await _attendre(8)
+					_ok(mini.niveau==i and mini.galerie.interieur=="chambre" and mini.pas>0.,"echelle_chambre_"+str(i))
+					if i==2: await controle._photo("abords_mini_chambre")
+			controle._touche(KEY_M)
+			await _attendre(7)
+			var carte:Control=jeu.interface.carte
+			_ok(carte.interieur==("chambre" if v[0]=="fenetre" else "") and (v[0]=="taran" or carte.pas<1.),"carte_taran_"+v[0])
+			await controle._photo("abords_direct_"+v[0])
+			controle._touche(KEY_M)
+			controle._touche(KEY_TAB)
+			Engine.max_fps=0
+			jeu.interface.hide()
 		if v[0] in ["carrefour","herbes","goulet","pont"]:
 			jeu.interface.show()
 			jeu.interface.hud.depuis=0.
@@ -368,6 +424,9 @@ func _album_urbus() -> void:
 	if "--foret" in controle.args:
 		vols=[["sec",415.,73.,4944.,379.,4980.,-.968],["lande",121.,82.,5725.,123.,5653.,-.546],["lianes",80.,59.,6414.,40.,6400.,-.81],["bois",420.,67.,7077.,366.,6993.,-.514],["trouee",405.,38.,7155.,460.,7170.,-.471]]
 		await _plan_foret(true)
+	if "--taran" in controle.args:
+		vols=[["taran",1060.,74.,7825.,1160.,7880.,-.507],["place_taran",1223.,38.,7907.,1194.,7880.,-.68],["porte_bois",1170.,45.,7753.,1160.,7801.,-.643]]
+		await _plan_taran(true)
 	if "--marome" in controle.args:
 		vols=[["marome",2018.,88.,2171.,2121.,2121.,-.58],["hameau",2098.,39.,2135.,2147.,2111.,-.481],["vallon_minier",2489.,53.,2478.,2534.,2415.,-.47]]
 		await _plan_marome(true)
@@ -489,9 +548,15 @@ func _route() -> void:
 		sud.append([t[0],t[1],d.cotes[i]])
 		if t[0]==0. and t[1]==150.: break
 	ident="plan"
-	_ok(d.stations.size()==55 and d.pistes.size()==20 and d.contour.size()==115,"reperes")
+	_ok(d.stations.size()==65 and d.pistes.size()==23 and d.contour.size()==131,"reperes")
 	_ok(ouest[-1]==d.pistes.herbes[0] and sud[-1]==d.pistes.croix[0] and d.pistes.ravin[0]==d.pistes.croix[-1] and d.pistes.marome[0]==d.pistes.croix[-1],"raccords")
 	_bords()
+	if "--taran" in controle.args:
+		_sols()
+		if "--profils" in controle.args: return
+		_contacts()
+		await _essai_taran()
+		return
 	if "--foret" in controle.args:
 		_sols()
 		if "--profils" in controle.args: return
@@ -541,16 +606,16 @@ func _route() -> void:
 	_sols()
 	_contacts()
 	if not await _marche_haute(): return
-	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,202]:
+	for id in [203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,202]:
 		ident="depart_%d"%id
 		controle._touche(KEY_M)
 		var ui:Control=jeu.interface
-		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218]),"acces")
+		_ok(ui.reperes.has_all([201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220]),"acces")
 		if not ui.reperes.has(id): return
 		ui._voir_etape(4,d.stations[4])
 		_ok(ui.carte.pas<1.6,"ville")
 		ui._voir_etape(9,d.stations[9])
-		_ok(ui.carte.pas>1.6 and ui.carte.accent==9 and ui.carte.paysage!=null,"vallee")
+		_ok(ui.carte.pas>1.6 and ui.carte.accent==9 and ui.carte.paysage.size()==6,"vallee")
 		if id==203:
 			ui._tracer_passage()
 			_ok(not ui.carte.trace,"sans_trace")
@@ -564,7 +629,7 @@ func _route() -> void:
 		if id in [203,204]:
 			await _survol(id)
 			await _verifier_halte()
-			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage==null,"liberation_carte")
+			_ok(ui.mini.galerie.plan.is_empty() and ui.mini.galerie.paysage.is_empty(),"liberation_carte")
 			_champ(id==203)
 			_ok(passages.vallee.filet.playing==(id==204),"eau_locale")
 		if id in [206,207]: await _verifier_halte()
@@ -583,8 +648,8 @@ func _plan_levant(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has(209) and ui.lieux_002.size()==55,"acces_levant")
-	if ui.reperes.has(209) and ui.lieux_002.size()==55:
+	_ok(ui.reperes.has(209) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_levant")
+	if ui.reperes.has(209) and ui.lieux_002.size()==passages.plan.stations.size():
 		ui.lieux_002[22].pressed.emit()
 		for i in [27,28,25,26]:
 			ui.lieux_002[i].pressed.emit()
@@ -604,12 +669,91 @@ func _plan_levant(vues:bool) -> void:
 		controle._touche(KEY_TAB)
 		ui.hide()
 
+func _plan_taran(vues:bool) -> void:
+	var ui:Control=jeu.interface
+	ui.show()
+	controle._touche(KEY_M)
+	_ok(ui.reperes.has_all([219,220]) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_taran")
+	if ui.reperes.has(220) and ui.lieux_002.size()==passages.plan.stations.size():
+		ui.lieux_002[59].pressed.emit()
+		await _attendre(5)
+		_ok(ui.carte.pas<.65 and ui.carte.accent==59 and ui.reperes[219].visible and ui.carte.paysage.size()==6,"plan_taran")
+		if vues: await controle._photo("abords_plan_taran")
+		ui.lieux_002[63].pressed.emit()
+		await _attendre(5)
+		_ok(ui.carte.interieur=="chambre" and ui.carte.accent==63,"chambre_haute")
+		if vues: await controle._photo("abords_plan_chambre")
+		ui.vue_urbus.pressed.emit()
+		_ok(ui.carte.interieur.is_empty() and ui.carte.pas<.65,"retour_ville")
+		ui.reperes[219].pressed.emit()
+	else: controle._touche(KEY_M)
+	Engine.max_fps=0
+	await _attendre(17)
+	var p:Vector3=passages.salle.position
+	_ok(joueur.is_on_floor() and joueur.position.distance_to(p+passages.vallee.position(219))<.09,"depart_bois")
+	if vues:
+		ui.hide()
+		await _attendre(9)
+		await controle._photo("abords_depart_bois")
+
+func _tar(nom:String,points:Array) -> bool:
+	var a:Array=[]
+	for q:Array in points: a.append([q[0],q[1],3.])
+	if not await _chemin("taran_"+nom,a): return false
+	return await _chemin("taran_"+nom+"_retour",a)
+
+func _essai_taran() -> void:
+	var d:Dictionary=passages.plan
+	var p:Vector3=passages.salle.position
+	var t:Dictionary=d.pistes
+	ident="taran"
+	_ok(passages.banques.has_all(["taran","chaussee"]) and _memoire_001(),"banques")
+	_ok(t.paves[-1]==t.taran[0] and t.taran[-1]==t["t-est"][0] and t["t-est"][-1]==t.corne[0],"raccords")
+	await _plan_taran(false)
+	if not await _chemin("dans_taran",t.taran): return
+	if not await _chemin("sortie_taran",t["t-est"]+t.corne.slice(1)): return
+	if not await _chemin("sortie_taran_retour",t["t-est"]+t.corne.slice(1)): return
+	var chambre:Array=[]
+	for q:Array in d.taran.lieux.chambre: chambre.append([q[0],q[1],3.])
+	chambre.append_array([[1167.,7921.,3.],[1167.,7909.,9.4]])
+	for q:Array in d.plans_urbus.chambre.ligne: chambre.append([q[0],q[1],9.4])
+	if not await _chemin("chambre_taran",chambre): return
+	var yeux:Vector3=joueur.position+Vector3.UP*joueur.YEUX
+	var libres:=0
+	for cible:Vector3 in [Vector3(1182.,3.052,7866.),Vector3(1180.63,3.994,7865.812),Vector3(1182.338,4.012,7865.73),Vector3(1194.,3.15,7880.)]:
+		var rayon:=PhysicsRayQueryParameters3D.create(yeux,yeux.lerp(p+cible,.981),passages.COUCHE)
+		var choc:=passages.get_world_3d().direct_space_state.intersect_ray(rayon)
+		if choc.is_empty(): libres+=1
+		else: print("Vue de Taran masquée ",cible," à ",choc.position-p)
+	_ok(libres==4,"regard_tapis")
+	if not await _chemin("chambre_taran_retour",chambre): return
+	for lieu:String in d.taran.lieux:
+		if lieu=="chambre": continue
+		if not await _tar(lieu,d.taran.lieux[lieu]): return
+	for t0:Array in [[1160.,7790.],[1250.,7880.],[1070.,7880.]]:
+		controle._touche(KEY_F)
+		await _attendre(6)
+		joueur.mobile.global_position=p+Vector3(t0[0],42.,t0[1])
+		await _attendre(6)
+		controle._touche(KEY_G)
+		await _attendre(14)
+		var ici:Vector3=joueur.position-p
+		_ok(not joueur.libre and joueur.is_on_floor() and ici.y>26. and ici.y<33. and Vector2(ici.x-t0[0],ici.z-t0[1]).length()<.116,"couronne_"+str(t0[0]))
+	joueur.placer(p+Vector3(1194.,3.055,7880.),0.,0.,true)
+	await _attendre(9)
+	if not await _chemin("dans_taran_retour",t.taran): return
+	joueur.placer(p+Vector3(1194.,3.055,7880.),0.,0.,true)
+	await _attendre(9)
+	_ok(d.taran.portes.size()==46,"seuils")
+	for porte:Dictionary in d.taran.portes:
+		if not await _tar("porte_"+str(int(porte.index)),porte.trajet): return
+
 func _plan_foret(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has_all([217,218]) and ui.lieux_002.size()==55,"acces_foret")
-	if ui.reperes.has(218) and ui.lieux_002.size()==55:
+	_ok(ui.reperes.has_all([217,218]) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_foret")
+	if ui.reperes.has(218) and ui.lieux_002.size()==passages.plan.stations.size():
 		ui.lieux_002[50].pressed.emit()
 		await _attendre(5)
 		_ok(ui.carte.pas<1.6 and ui.carte.accent==50 and ui.reperes[217].visible,"plan_coude")
@@ -685,8 +829,8 @@ func _plan_cuvette(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has_all([215,216]) and ui.lieux_002.size()==55,"acces_cuvette")
-	if ui.reperes.has(215) and ui.lieux_002.size()==55:
+	_ok(ui.reperes.has_all([215,216]) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_cuvette")
+	if ui.reperes.has(215) and ui.lieux_002.size()==passages.plan.stations.size():
 		ui.lieux_002[43].pressed.emit()
 		await _attendre(6)
 		_ok(ui.carte.pas>1.6 and ui.carte.accent==43 and ui.lieux_002[47].visible,"plan_pres")
@@ -756,8 +900,8 @@ func _plan_fourche(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has_all([213,214]) and ui.lieux_002.size()==55,"acces_fourche")
-	if ui.reperes.has(214) and ui.lieux_002.size()==55:
+	_ok(ui.reperes.has_all([213,214]) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_fourche")
+	if ui.reperes.has(214) and ui.lieux_002.size()==passages.plan.stations.size():
 		ui.lieux_002[38].pressed.emit()
 		await _attendre(6)
 		_ok(ui.carte.pas>1.6 and ui.carte.accent==38 and ui.lieux_002[40].visible,"plan_ravin")
@@ -833,8 +977,8 @@ func _plan_marome(vues:bool) -> void:
 	var ui:Control=jeu.interface
 	ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.reperes.has_all([211,212]) and ui.lieux_002.size()==55,"acces_marome")
-	if ui.reperes.has(211) and ui.lieux_002.size()==55:
+	_ok(ui.reperes.has_all([211,212]) and ui.lieux_002.size()==passages.plan.stations.size(),"acces_marome")
+	if ui.reperes.has(211) and ui.lieux_002.size()==passages.plan.stations.size():
 		ui.lieux_002[33].pressed.emit()
 		await _attendre(6)
 		_ok(ui.carte.pas<1.6 and ui.carte.centre==Vector2(2121.,2121.) and ui.lieux_002[33].visible,"plan_marome")
@@ -1291,7 +1435,7 @@ func _survol(id:int) -> void:
 	await _attendre(5)
 	var mini:Control=jeu.interface.mini
 	for niveau in 3:
-		_ok(mini.site=="Urbus" and not mini.galerie.en_haut and mini.niveau==niveau and mini.galerie.paysage!=null,"mini_"+str(niveau))
+		_ok(mini.site=="Urbus" and not mini.galerie.en_haut and mini.niveau==niveau and mini.galerie.paysage.size()==6,"mini_"+str(niveau))
 		controle._touche(KEY_V)
 		await _attendre(4)
 	controle._touche(KEY_F)
@@ -1368,9 +1512,14 @@ func _cadence_abords() -> void:
 	if "--pont" in controle.args:
 		prises.append_array([["pres",-380.2,759.9,-419.,810.],["pont",-805.,1105.,-843.,1147.],
 			["sous_pont",-852.6274,1107.3726,-830.,1130.],["bosquet",-1086.,1364.,-1110.,1380.]])
+	if "--taran" in controle.args:
+		prises=[["grands_futs",366.451,6993.79,407.,7082.],["lisiere",460.,7170.,485.563,7200.604],
+			["bois",1148.043,7667.665,1160.,7785.],["porte_bois",1160.,7783.,1160.,7810.],
+			["place_taran",1179.,7880.,1194.,7880.],["source_taran",1151.,7855.,1138.,7855.],
+			["marche_taran",1167.,7920.86,1167.,7909.],["est_taran",1239.,7880.,1255.,7880.]]
 	for pose:Array in prises:
 		ident="cadence_"+pose[0]
-		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],11.,pose[2]))
+		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],6. if pose[0] in ["porte_bois","est_taran","marche_taran"] else 11.,pose[2]))
 		joueur.placer(q,atan2(pose[1]-pose[3],pose[2]-pose[4]),-.064,true)
 		await _chronometrer(Vector3.FORWARD)
 
@@ -1384,8 +1533,8 @@ func _plan_local(nom:String,index:int,vues:bool) -> void:
 	var ui:Control=jeu.interface
 	if vues: ui.show()
 	controle._touche(KEY_M)
-	_ok(ui.souterrain=="Urbus" and ui.lieux_002.size()==55,"passages_002")
-	if ui.souterrain!="Urbus" or ui.lieux_002.size()!=42:
+	_ok(ui.souterrain=="Urbus" and ui.lieux_002.size()==passages.plan.stations.size(),"passages_002")
+	if ui.souterrain!="Urbus" or ui.lieux_002.size()!=passages.plan.stations.size():
 		controle._touche(KEY_M)
 		return
 	ui.lieux_002[index].pressed.emit()

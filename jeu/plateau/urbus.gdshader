@@ -12,7 +12,8 @@ uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
 uniform float fin_falun;
-uniform float fin_paves;
+uniform float fin_tour;
+uniform float soir_taran;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
 uniform sampler2D adresses : filter_nearest, repeat_disable;
@@ -31,6 +32,7 @@ void vertex() {
 }
 
 void fragment() {
+	float humidite=0.;
 	vec2 xz=monde.xz;
 	vec2 rue=xz+vec2(1000.,3950.);
 	float rayon=length(rue);
@@ -165,7 +167,7 @@ void fragment() {
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
 		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
-		if (rue.y>7190.) fin=max(fin,rue.y-fin_paves);
+		if (rue.y>7700.) fin=max(fin,rue.x-fin_tour);
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -365,16 +367,72 @@ void fragment() {
 			litiere=mix(litiere,vec3(.374,.193,.054),feuille*.71);
 			teinte=mix(teinte,litiere,bois*(1.-.73*chemin));
 			// La chaussée part de l’éclaircie, raccordée à la terre battue.
-			float pave=smoothstep(7169.,7177.,rue.y)*chemin;
+			float taran=length(rue-vec2(1160.,7880.));
+			float bourg=1.-smoothstep(85.,90.,taran);
+			vec2 auvent=rue-vec2(1194.,7880.);
+			float cour=length(auvent);
+			float rond=1.-smoothstep(23.86,24.21,cour);
+			vec3 gravier=mix(vec3(.244,.158,.099),vec3(.474,.369,.247),.27*ep+.39*lit+.35*grain);
+			if(bourg>0.) {
+				// Au pied des maisons, les bandes de sable, petits galets,
+				// repousses et dalles disjointes ont des échelles différentes.
+				float touffe=smoothstep(.485,.812,.48*foin+.627*ep+.165*(lit-.5));
+				touffe*=smoothstep(2.84,5.87,ecart)*(1.-rond);
+				float bord=smoothstep(69.,86.,taran);
+				float oxydes=.284+grain*.347+foin*.181+lit*.228;
+				gravier*=oxydes*(.686+.394*lande);
+				gravier=mix(gravier,vec3(.117,.139,.048)*(.58+1.16*lit),max(touffe,bord*.832)*(1.-chemin));
+				float ruisseau=length(rue-vec2(1132.,7856.));
+				humidite=(1.-smoothstep(3.256,12.9,ruisseau))*(.62+smoothstep(.68,.872,lit*.68+ep*.36+grain*.239)*.38);
+				float place_humide=.543*smoothstep(.73,.982,.78*foin+.291*lit+.192*grain);
+				humidite=max(humidite,place_humide*rond);
+			}
+			teinte=mix(teinte,gravier,bourg);
+			float pave=smoothstep(7169.,7177.,rue.y)*max(chemin,rond);
 			if(pave>.0) {
 				vec2 taille=vec2(.89,.46);
 				vec2 uv=vec2(dot(rue,vec2(.783,-.622)),dot(rue,vec2(.622,.783)));
+				if(rue.y>7710.) uv=rue;
+				// Les assises concentriques suivent la place, à joints décalés.
+				if(rond>0. && cour>.82){
+					float rang=floor(cour/.484);
+					float nb=floor(TAU*(rang+.5)*.484/.825);
+					uv=vec2(atan(auvent.y,auvent.x)*nb/TAU,cour/.484)*taille;
+				}
 				uv/=taille;
 				uv.x+=.52*mod(floor(uv.y),2.);
 				vec2 joint=(.5-abs(fract(uv)-.5))*taille;
 				float pierre=smoothstep(.006,.044,min(joint.x,joint.y)+.018*(grain-.5));
 				float usure=.78+.282*grain+.191*sin(13.13*floor(uv.x)+14.98*floor(uv.y));
-				teinte=mix(teinte,mix(vec3(.082,.069,.061),vec3(.326,.268,.221)*usure,pierre),pave);
+				vec3 gres=mix(vec3(.326,.268,.221),vec3(.492,.35,.207),bourg)*usure;
+				if (rond>0.) {
+					// Sur le sol de la place, dix pétales de turquoise suivent
+					// les dix lanternes. La rosace reprend la table de la chambre.
+					if(cour<10.15) {
+						float a=atan(auvent.y,auvent.x+.00001);
+						float pointe=cos(10.*a);
+						float etoile=cour-(5.162+2.606*pointe);
+						float filet=1.-smoothstep(.046,.124,abs(etoile));
+						float fleur=1.-smoothstep(-.08,.06,etoile);
+						float coeur=1.-smoothstep(1.795,1.928,cour);
+						vec3 email=mix(vec3(.051,.165,.161),vec3(.132,.322,.283),.46+.47*cos(20.*a));
+						gres=mix(gres,email*usure,fleur);
+						gres=mix(gres,vec3(.772,.545,.246)*usure,max(filet,coeur));
+						float rosace=1.-smoothstep(.11,.18,abs(cour-1.42+.537*abs(sin(a*5.))));
+						gres=mix(gres,vec3(.105,.156,.148)*usure,rosace);
+					}
+					float anneau=abs(mod(cour+.242,4.84)-.242);
+					gres=mix(gres,vec3(.136,.225,.21)*usure,1.-smoothstep(.41,.46,anneau));
+					gres=mix(gres,vec3(.69,.492,.264)*usure,1.-smoothstep(.021,.051,abs(anneau-.378)));
+				}
+				gres*=mix(1.,.457+.3*lit+.339*foin+.188*grain,bourg);
+				teinte=mix(teinte,mix(vec3(.082,.069,.061),gres,pierre),pave);
+			}
+			if(bourg>0.) {
+				teinte*=vec3(1.)-vec3(.391,.247,.186)*humidite;
+				float lampe=length(auvent)-21.21;
+				float lueur=1.-smoothstep(.0,7.63,abs(lampe));
+				teinte+=vec3(.152,.065,.016)*lueur*soir_taran*(humidite+.18);
 			}
 		}
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
@@ -410,7 +468,7 @@ void fragment() {
 		}
 	}
 	ALBEDO=teinte;
-	ROUGHNESS=.57+.35*m.rugosite;
+	ROUGHNESS=mix(.57+.35*m.rugosite,.14,humidite);
 	AO=.42+.58*m.cavite;
 	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(vec3(m.pente.x,0.,m.pente.y)+relief)*.55);
 }
