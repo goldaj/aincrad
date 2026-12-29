@@ -602,6 +602,8 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 - **Assistant, 29 décembre** — [Seuil et falaises](../plateau/essais.md#seuil-du-002--phase-1) sauvegardés dans `0b2a8da`, puis rapprochement des vérifications japonaises du livret dans `54beb1d`. [Prairie](../plateau/essais.md#prairie-du-002--phase-2) reprise sans déplacer les arbres de la vallée. Le fond de plan reprend désormais les coupes du front réel. Le relevé du nord d’Urbus montre deux colonnes de substitution au lieu du repère unique à conserver pour la phase 3.
 - **Assistant, 29 décembre** — Sauvegarde les plantations et le fond de plan dans `7c74ef1`. Reprend les [quartiers d’Urbus](../plateau/passages.md#dans-les-rues-durbus) et teste séparément les sondes de toits et l’atterrissage réel. Le jeu conserve une seule colonne au nord, en lisant les coordonnées du repère de la carte.
 
+- **Assistant, 29 décembre** — Après les toitures et la colonne de la [phase 3](../plateau/essais.md#urbus--phase-3) (`6654ab7`), reprend l’éclairage de la [terrasse, les clochers et le marché](../plateau/passages.md#dans-les-rues-durbus). Compare les lecteurs du temple aux coordonnées du modèle par un essai silencieux. Lance les mesures de la phase 5 sur une copie de travail de l’exécutable.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

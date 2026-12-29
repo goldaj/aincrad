@@ -87,6 +87,20 @@ void fragment() {
 			teinte=mix(teinte,pierre,max(vert,disque));
 			teinte=mix(teinte,vec3(.672,.326,.079)*(.514+.636*grain),cuivre*.904*net);
 		} else {
+			// Les roues affleurent dans les joints. La patine s'interrompt
+			// au bas du grand escalier et au pavage circulaire de la place.
+			float marche=smoothstep(42.,46.,rue.y)*(1.-smoothstep(133.,148.,rue.y));
+			float sillons=abs(abs(rue.x+.104*(ep-.5))-.932-.46*(lande-.5));
+			float roues=1.-smoothstep(.049,.179+marge,sillons);
+			float damier=1.-smoothstep(.05,.085+marge,abs(abs(rue.x)-3.479));
+			float jambage=1.-smoothstep(.012,.026+marge,abs(abs(rue.x)-3.301));
+			float usure=smoothstep(.19,.62,grain*.54+lande*.57);
+			teinte*=1.-marche*roues*(.144+.168*usure);
+			teinte=mix(teinte,teinte*vec3(.243,.692,.741),damier*marche*.95);
+			teinte=mix(teinte,teinte*vec3(.936,.587,.242),jambage*marche);
+			float eau=smoothstep(.43,.731,.6*ep+.458*grain)*bordure;
+			teinte*=1.-.516*eau;
+			m.rugosite=mix(m.rugosite,.04,eau);
 			float herbe=smoothstep(.613,.81,.39*ep+.38*lande+.33*grain)*smoothstep(4.,9.,min(abs(rue.x),abs(rue.y)));
 			teinte=mix(teinte,vec3(.201,.285,.081),herbe*.76);
 		}
@@ -154,6 +168,12 @@ void fragment() {
 			// Terre tassée et humide à l'abord des dalles de la source.
 			float frais=1.-smoothstep(.69,2.69,length((rue-source)*vec2(.841,.67))+.52*grain);
 			prairie=mix(prairie,poudre*vec3(.439,.53,.572),frais);
+			vec2 rigole=rue-source;
+			float rigole_d=abs(rigole.x-.36*rigole.y+.243*(sable-.4));
+			float ruisselet=(1.-smoothstep(.06,.31,rigole_d))*smoothstep(.31,1.21,rigole.y)
+					*(1.-smoothstep(2.4,4.52,rigole.y));
+			prairie=mix(prairie,prairie*vec3(.471,.554,.674),ruisselet);
+			m.rugosite=mix(m.rugosite,.141,max(ruisselet,frais*.55));
 		}
 		teinte=mix(prairie,poudre,chemin);
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;

@@ -17,6 +17,11 @@ var plafond:=ShaderMaterial.new()
 var lueur:=ShaderMaterial.new()
 var fanaux:Array[OmniLight3D]=[]
 var filet:=AudioStreamPlayer3D.new()
+var cloches:Array[AudioStreamPlayer3D]=[]
+var crepuscule:=false
+var sonnee:=false
+var attente:=-1
+var reponse:=-1
 var soleil:DirectionalLight3D
 var couvert:Array[Array]=[]
 var vue:=Vector3.INF
@@ -48,6 +53,19 @@ func construire(p:Node) -> void:
 	filet.volume_db=-9.
 	filet.panning_strength=.72
 	p.salle.add_child(filet)
+	# L009 évoque des cloches lentes au crépuscule. La source est placée
+	# dans la bouche de chaque cloche dessinée sur la façade occidentale.
+	for t:Array in p.plan.cloches:
+		var son:=AudioStreamPlayer3D.new()
+		son.stream=p.jeu.son.cloche.stream
+		son.position=Vector3(t[0],t[1],t[2])
+		son.unit_size=28.
+		son.max_distance=143.
+		son.volume_db=-8.1 if cloches.is_empty() else -9.4
+		son.max_db=-5.7
+		son.panning_strength=.72
+		p.salle.add_child(son)
+		cloches.append(son)
 	var l:Dictionary=p.plan.largeurs
 	prairie.set_shader_parameter("largeurs",Vector4(l.croix,l.ravin,l.marome,l.herbes))
 	feuilles.shader=preload("res://plateau/feuillage_urbus.gdshader")
@@ -198,6 +216,12 @@ func regler(p:Node,opt:Dictionary) -> void:
 	feuilles.set_shader_parameter("qualite",Portees.niveau(opt))
 	feuilles.set_shader_parameter("vent",opt.vent)
 	feuilles.set_shader_parameter("soir",opt.soir)
+	crepuscule=opt.soir>.42
+	if not crepuscule:
+		attente=-1
+		reponse=-1
+		sonnee=false
+		for son in cloches: son.stop()
 	portee=opt.horizon
 	plafond.set_shader_parameter("limite",portee)
 	lueur.set_shader_parameter("portee",portee)
@@ -224,7 +248,28 @@ func regler(p:Node,opt:Dictionary) -> void:
 	vue=Vector3.INF
 	suivre(p.joueur.position-p.salle.position)
 
+func _clochers(q:Vector3,maintenant:int) -> void:
+	# La caméra peut rester immobile pendant la réponse du deuxième clocher.
+	# Déclencher une fois par soir, même si on retourne à l'auberge.
+	if not crepuscule or (sonnee and reponse<0): return
+	if q.distance_squared_to(cloches[0].position)>132.*132.:
+		attente=-1
+		reponse=-1
+		return
+	if reponse>=0:
+		if maintenant>=reponse:
+			cloches[1].play()
+			reponse=-1
+		return
+	if attente<0:
+		attente=maintenant+1650
+	elif maintenant>=attente:
+		cloches[0].play()
+		sonnee=true
+		reponse=maintenant+3100
+
 func suivre(q:Vector3) -> void:
+	_clochers(q,Time.get_ticks_msec())
 	if q.distance_squared_to(vue)<16.: return
 	var recalcul:=not vue.is_finite()
 	vue=q

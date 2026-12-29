@@ -463,6 +463,44 @@ func _toitures() -> void:
 		if espace.intersect_ray(rayon).is_empty(): libres+=1
 	_ok(libres==2,"arche_cinq_metres")
 
+func _cloches() -> void:
+	var v=passages.vallee
+	var audio:bool=v.cloches.size()==2
+	if audio:
+		for i in 2:
+			var source:AudioStreamPlayer3D=v.cloches[i]
+			var t:Array=passages.plan.cloches[i]
+			audio=audio and source.stream!=null and source.stream==jeu.son.cloche.stream
+			audio=audio and source.get_parent()==passages.salle and source.position.distance_to(Vector3(t[0],t[1],t[2]))<.01
+	_ok(audio,"sources_cloches")
+	if not audio: return
+	var opt:Dictionary=jeu.profil.donnees.duplicate()
+	opt.soir=0.
+	v.regler(passages,opt)
+	var proche:=Vector3(67.7,3.67,26.74)
+	v._clochers(proche,1000)
+	_ok(v.attente<0 and not v.sonnee,"jour_calme")
+	opt.soir=1.
+	v.regler(passages,opt)
+	v._clochers(Vector3(917.,32.,-403.),3000)
+	_ok(v.attente<0 and not v.sonnee,"hors_ville")
+	v._clochers(proche,8000)
+	v._clochers(proche,9649)
+	_ok(not v.sonnee and v.attente>0,"avant_sonnerie")
+	v._clochers(proche,9650)
+	_ok(v.sonnee and v.cloches[0].playing and not v.cloches[1].playing,"premier_clocher")
+	v._clochers(proche,12749)
+	_ok(not v.cloches[1].playing and v.reponse>=0,"delai_cloches")
+	v._clochers(proche,12750)
+	_ok(v.reponse<0 and v.cloches[1].playing,"second_clocher")
+	for source in v.cloches: source.stop()
+	v._clochers(proche,42000)
+	_ok(v.sonnee and not v.cloches[0].playing and not v.cloches[1].playing,"une_seule_fois")
+	opt.soir=0.
+	v.regler(passages,opt)
+	_ok(not v.sonnee and v.reponse<0 and v.attente<0,"retour_jour")
+	passages.regler()
+
 func _poser_sur_toit() -> void:
 	var pose:Array=passages.plan.motifs.Maison3[0]
 	var u:=Vector3(cos(pose[3]),0.,sin(pose[3]))
@@ -487,6 +525,7 @@ func _poser_sur_toit() -> void:
 func _route() -> void:
 	_parvis_nord()
 	_toitures()
+	_cloches()
 	if "--toits" in controle.args:
 		await _poser_sur_toit()
 		return

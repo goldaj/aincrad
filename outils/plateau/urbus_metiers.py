@@ -145,7 +145,7 @@ def _comptoir(g):
 
 
 def _patisserie(o):
-    # Le ruban borde le comptoir sous les gâteaux. Quatre petites bornes
+    # Le ruban borde le comptoir sous les gâteaux. Cinq petites bornes
     # marquent l'emplacement des plateaux quand la boutique est repliée.
     t = X * 6.092
     for j in range(-2, 3):
@@ -222,11 +222,17 @@ def _auberge(o):
             4,
         )
         o.fut(p + Z * 0.031, p + Z * 0.063, 0.038, 0.023, OR, LAITON, 7)
-    for i in range(-2, 3):
-        q = X * (i * 0.238) + Y * 1.493 + Z * 4.248
-        for j in (-1, 1):
-            v = X * 0.085 + Y * (j * 0.137)
-            o.poutre(q - X * 0.083, q + v, 0.027, OR, LAITON, 0.033)
+    # Deux épis de part et d'autre d'une gerbe au milieu du battant.
+    t = Y * 1.315 + Z * 4.263
+    for s in (-1, 0, 1):
+        a = t + Y * (0.381 if not s else 0.276) + X * s * 0.248
+        o.fut(t, a, 0.014, 0.009, OR, LAITON, 6)
+        for k in range(3):
+            q = t.lerp(a, 0.56 + 0.187 * k)
+            for cote in (-1, 1):
+                b = q + X * cote * 0.069 + Y * 0.078
+                o.fut(q, b, 0.028, 0.001, OR, LAITON, 6)
+    o.fut(t - Z * 0.019, t + Z * 0.032, 0.054, 0.041, "cb8f37", LAITON, 9)
     # Protection de la poignée en forme de coquille.
     anneau(
         o, Z * 4.328 + X * 0.381 + Y * 1.07, X, Y, 0.158, 0.023, "be863c", CUIVRE, 16
@@ -259,7 +265,7 @@ def _voile(o, teinte):
         p = X * 1.069 * s
         o.boule(p, (0.118, 0.128, 0.127), OR, LAITON, 7, 4)
         o.poutre(p, p - Z * 4.18, 0.098, "745539", FER)
-        o.poutre(p, p - Z * 2.838 - Y * 1.774, 0.074, "986d43", CUIVRE)
+        o.poutre(p, p - Z * 4.138 - Y * 1.774, 0.074, "986d43", CUIVRE)
 
 
 def installer(g):

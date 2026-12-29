@@ -438,7 +438,9 @@ def _temple(g):
                 GRÈS,
             )
         o.bloc(q + X * 0.051 - Y * 0.07, (1.158, 0.187, 1.581), "edc282", GRÈS)
-        _cloche(o, q - X * 0.16 + Y * 0.514)
+        bouche = q - X * 0.16 + Y * 0.514
+        _cloche(o, bouche)
+        g.plan.setdefault("cloches", []).append([round(v, 4) for v in bouche])
         # Consoles de corniche de part et d'autre du vitrail et fronton.
         for j in range(5):
             b = p - X * 9.933 + Z * s * (2.321 + 0.667 * j) + Y * 10.768

@@ -4,7 +4,7 @@
 
 ## Point de reprise
 
-**Phase 4 en cours · détails et ambiance.** Reprendre la lumière du soir et les deux cloches de la [ville](../plateau/essais.md#urbus--phase-3), puis le sol du marché et les abords de l’eau. La colonne nord est unique au point de la V1. La [phase 2](../plateau/essais.md#prairie-du-002--phase-2) a conservé les arbres de la vallée. Distinguer ces fruitiers du lieu nommé « verger » plus à l’est.
+**Phase 5 en cours · mesures sur Windows.** Comparer le premier export après la [phase 4](../plateau/essais.md#le-soir-à-urbus--phase-4) et la 0.6.2 sur les mêmes parcours. Vérifier les chargements et le retour, puis ouvrir le chemin des grandes herbes à l’ouest. Garder les [contrôles des toits](../plateau/essais.md#urbus--phase-3). La colonne nord est unique au point de la V1. La [phase 2](../plateau/essais.md#prairie-du-002--phase-2) a conservé les arbres de la vallée. Distinguer ces fruitiers du lieu nommé « verger » plus à l’est.
 
 La [phase 1](../plateau/essais.md#seuil-du-002--phase-1) dispose de [vues du jeu](../plateau/passages.md#la-falaise-et-la-prairie-du-plateau-002). Garder le contrôle de performance sur export, la stéréo et les mesures de chargement pour le bilan de la phase 5. Départ de la [0.6.2](../plateau/essais.md#version-windows-062). Conserver le contour et les onze repères pendant les cinq premières phases. La limite choisie le matin du 29 décembre est provisoire. Le propriétaire a ensuite demandé de poursuivre, région par région, jusqu’à l’intégralité du 002. Un lot fini laisse ici la première action à reprendre, ce qui a été réellement testé et les réserves. Les résultats et les images vont dans les fiches habituelles de leur lieu.
 

@@ -2,6 +2,12 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Le soir à Urbus · Phase 4
+
+29 décembre, projet sur PC. Dans `--urbus --toits`, 22 contrôles réussis, dont neuf consacrés aux cloches. Les deux sources sont placées à moins d’un centimètre des valeurs de la scène. L’essai utilise des instants imposés, de jour, hors de la ville puis près de la terrasse. Dans un rayon de 132 m, après 1,65 s d’attente au crépuscule, la première cloche sonne. La suivante répond 3,10 s plus tard. Il n’y a pas de reprise en boucle. Le jour réarme les deux lecteurs. La sortie factice permet de vérifier les états de lecture sans écouter ni juger l’équilibre sonore sur des enceintes.
+
+`--urbus --album` donne 62 contrôles réussis, 57 vues. `--abords --album` en donne 65 et 60 vues. Vérification visuelle de la [terrasse, de la façade du temple, des degrés et du marché](passages.md#dans-les-rues-durbus), de la source et de ses abords à deux heures du jour. La provenance du décor et les limites de comparaison sont indiquées à côté des vues.
+
 ## Urbus · Phase 3
 
 [Les nouvelles vues du marché, du parvis et de la crête](passages.md#dans-les-rues-durbus) sont prises sur le projet Windows dans le même environnement que les deux phases précédentes. `--urbus --album` donne 57 images et 62 contrôles réussis. Le cadrage à dix mètres du seuil sud est distinct de la vue du bas des marches. L’ancien modèle à l’ouest de la route nord disparaît. Contrôle du nom du lieu depuis la voie, du sommet de la colonne et de 96 appuis sur le dégagement.
