@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**163 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**164 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 54 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 55 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -60,6 +60,13 @@ Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent de
 - [AsuraZoma95](https://www.planetminecraft.com/project/aincrad-sao-rpg-server/) (FMCASURA, journal du 26 juin 2015) annonce les cent étages mais la notice ne propose explicitement que le premier à la consultation téléchargeable, et désigne le rendu en vue d'ensemble comme une ébauche. Trois images effectivement examinées, dont l'îlot et Tolbana. Les modifications de la place, des routes et maisons sont déclarées propres au jeu ; ne pas déduire une carte canonique.
 
 ## Étage 001
+
+### F166 · Réseau de franchissements et chemins secondaires
+
+**Variante** · pwnxgotchi · projet Roblox, planches de conception du 23 décembre 2026<br>
+[Plan du plateau (36 repères)](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/9/8/4/f/984f6aa36d05b0cb74b939288388c5ec4ff5eeaf.jpeg) : une grande voie sud-nord traverse successivement des zones agricoles, des prairies, des traversées de rivière et des crêtes, avec des boucles alternatives vers un secteur humide à l'ouest et un bois à l'est. Le nord est explicitement en haut ; les unités sont des studs Roblox, pas des mètres du roman. [Plan de Firstlight](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/b/e/c/4/bec49979dfbac7ce8e731ab978fcd6a242195ccd.jpeg) : ville complète circulaire entourée d'eau, rues orthogonales traversées par une couronne diagonale, cour ronde centrale, jardins et axes d'eau au sud, 24 repères. Ce choix n'établit pas le demi-disque de la Cité du Départ. [Planche des franchissements](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/5/6/5/1/56516173171aae24621053a9ad42c07b33b1b58c.jpeg) : ponts en bois à tablier plat, pont à culées maçonnées, ouvrages à arches et canal en limite d'herbe ; variantes de rendu non géolocalisées. Comparer les façons de répartir les franchissements et chemins secondaires, sans importer toponymes, unité, coordonnées ou géométrie. L'auteur pwnxgotchi présente le 23 décembre 2026 un projet amateur encore en conception, et déclare un usage étendu d'IA, y compris pour la modélisation. Les plans sont marqués « proposed » : ce ne sont ni cartes du prototype achevé ni sources du SAO initial. Licence et part individuelle générée par IA non établies, droits non vérifiés, liens seuls.
+
+**Contrôle** — [Aria](../sources/aria.md), [AJ01](../visuel/01.md), [fiche 001](../../etages/001.md). [Publication originale](https://devforum.roblox.com/t/feedback-needed-new-sao-mmorpg-im-working-on-wip/5045134).
 
 ### F102 · Îlot et berge dans une ébauche de lecteur
 
@@ -354,6 +361,8 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Dossier Progressive](../sources/progressive-1-2.md) · [Fiche 002](../../etages/002.md).
 
 [Retour aux étages](#accès-par-étage)
+
+**Age of Aincrad · contrôle d'exclusion** — [Notice du concept du 2ᵉ, 14 mai 2017](https://www.indiedb.com/games/age-of-aincrad/images/floor-2-concept-art) : le concepteur RobinHoodPT décrit un désert de sable et de pétrole dans un ancien lit fluvial, avec Aesa comme ville principale. L'image d'origine ne s'est pas affichée. [Devlog public du 2 août 2024](https://www.patreon.com/ageofaincrad/posts/patreon-public-109319440) : l'équipe déclare avoir repris le développement en avril 2019, supprimé les anciens contenus et conçu un monde original inspiré de SAO sans adaptation de ses lieux. Les deux vues sous « June - Locations » ont été examinées : Weeping Grove, herbe et fougères au pied de grands bois couchés, silhouettes de reliefs dans le lointain, passage sous une masse sombre et végétation pendante ; le plateau n'est pas indiqué. Les liens médias temporaires ne constituent pas des références durables. Le concept ancien n'est ni un appui sur la géographie actuelle de ce jeu, ni une piste pour localiser Urbus/Marome/Taran ; aucune nouvelle proposition ou cote retenue.
 
 ## Étage 003
 
