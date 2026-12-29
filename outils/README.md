@@ -76,6 +76,10 @@ $essai = Join-Path "D:\Codex\tmp" ("urbus-" + [guid]::NewGuid())
 python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
 python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --album --arrivee
 python -B outils/plateau/couture_002.py --racine . --sud
+python -B outils/plateau/contacts_002.py --racine . --verifier
+python -B outils/horunka/controle_isole.py $jeu "$essai\secteurs" -- --abords --secteurs
+python -B outils/horunka/controle_isole.py $jeu "$essai\levant" -- --abords --levant
+python -B outils/horunka/controle_isole.py $jeu "$essai\rose" -- --abords --levant --album
 python -B outils/horunka/controle_isole.py $jeu "$essai\pont" -- --abords --pont
 python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" -- --abords --galerie
 python -B outils/horunka/controle_isole.py $jeu "$essai\maison" -- --abords --galerie --album

@@ -1,0 +1,113 @@
+extends RefCounted
+## Chaque cellule contient les triangles complets dont le coin minimal
+## tombe dans ses 32 m. La lecture prend en compte le débord de ces faces.
+const RAYON=64.
+const RETRAIT=116.
+const MARGE=8.
+var fichier:FileAccess
+var pas:=0
+var debord:=0
+var index:Dictionary[Vector2i,Vector3i]={}
+var actifs:Dictionary[Vector2i,StaticBody3D]={}
+var corps:Dictionary[RID,bool]={}
+var salle:Node3D
+var couche:=0
+var vue:=Vector2.INF
+var pied:=Vector2.INF
+var lointain:=false
+var nombre:=0
+var triangles:=0
+var lus:=0
+var duree_us:=0
+var pic_us:=0
+
+func ouvrir(noeud:Node3D,masque:int) -> bool:
+	fichier=FileAccess.open("res://monde/sol_urbus.bin",FileAccess.READ)
+	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="SU02": return false
+	pas=fichier.get_32()
+	debord=fichier.get_32()
+	var n:=fichier.get_32()
+	if pas<1 or debord<1 or n<=0 or 16+20*n>fichier.get_length(): return false
+	var donnees:=fichier.get_buffer(20*n)
+	var debut:=16+20*n
+	for i in n:
+		var j:=i*20
+		var cle:=Vector2i(donnees.decode_s32(j),donnees.decode_s32(j+4))
+		var lot:=Vector3i(donnees.decode_u32(j+8),donnees.decode_u32(j+12),donnees.decode_u32(j+16))
+		if index.has(cle) or lot.x!=debut or lot.y<=0 or lot.z<=0 or lot.z%36!=0: return false
+		index[cle]=lot
+		debut+=lot.y
+		nombre+=lot.z/36
+	if debut!=fichier.get_length(): return false
+	salle=noeud
+	couche=masque
+	return true
+
+func _charger(cle:Vector2i) -> void:
+	var t:=Time.get_ticks_usec()
+	var lot:=index[cle]
+	fichier.seek(lot.x)
+	var donnees:=fichier.get_buffer(lot.y).decompress(lot.z,FileAccess.COMPRESSION_DEFLATE)
+	var forme:=ConcavePolygonShape3D.new()
+	forme.backface_collision=true
+	forme.set_faces(donnees.to_vector3_array())
+	var support:=CollisionShape3D.new()
+	support.shape=forme
+	var corps_sol:=StaticBody3D.new()
+	corps_sol.collision_layer=couche
+	corps_sol.collision_mask=0
+	corps_sol.add_child(support)
+	salle.add_child(corps_sol)
+	actifs[cle]=corps_sol
+	corps[corps_sol.get_rid()]=true
+	triangles+=lot.z/36
+	lus+=1
+	var dt:=Time.get_ticks_usec()-t
+	duree_us+=dt
+	pic_us=maxi(pic_us,dt)
+
+func _autour(a:Vector2,b:Vector2,r:float) -> void:
+	var debut:=Vector2i(((a.min(b)-Vector2.ONE*(debord+r))/pas).floor())
+	var fin:=Vector2i(((a.max(b)+Vector2.ONE*r)/pas).floor())
+	for z in range(debut.y,fin.y+1):
+		for x in range(debut.x,fin.x+1):
+			var cle:=Vector2i(x,z)
+			if not actifs.has(cle) and index.has(cle): _charger(cle)
+
+func _proche(q:Vector2,centre:Vector2) -> bool:
+	return absf(q.x-centre.x)<RAYON-MARGE and absf(q.y-centre.y)<RAYON-MARGE
+
+func sonder(a:Vector3,b:Vector3) -> void:
+	var q:=Vector2(a.x,a.z)
+	var fin:=Vector2(b.x,b.z)
+	if (_proche(q,vue) and _proche(fin,vue)) or (_proche(q,pied) and _proche(fin,pied)): return
+	if q.distance_squared_to(fin)>4096.:
+		var n:=ceili(q.distance_to(fin)/64.)
+		for i in n: _autour(q.lerp(fin,float(i)/n),q.lerp(fin,float(i+1)/n),1.)
+	else:
+		_autour(q,fin,1.)
+	lointain=true
+
+func suivre(oeil:Vector3,appui:Vector3) -> void:
+	var a:=Vector2(oeil.x,oeil.z)
+	var b:=Vector2(appui.x,appui.z)
+	if not lointain and a.distance_squared_to(vue)<MARGE*MARGE and b.distance_squared_to(pied)<MARGE*MARGE: return
+	vue=a
+	pied=b
+	lointain=false
+	_autour(a,a,RAYON)
+	if a!=b: _autour(b,b,RAYON)
+	for cle:Vector2i in actifs.keys():
+		var bas:=Vector2(cle)*pas
+		var haut:=bas+Vector2.ONE*(pas+debord)
+		if a.distance_squared_to(a.clamp(bas,haut))<RETRAIT*RETRAIT or b.distance_squared_to(b.clamp(bas,haut))<RETRAIT*RETRAIT: continue
+		var n:=actifs[cle]
+		triangles-=index[cle].z/36
+		corps.erase(n.get_rid())
+		actifs.erase(cle)
+		salle.remove_child(n)
+		n.queue_free()
+
+func bilan() -> Dictionary:
+	return {"secteurs":actifs.size(),"disponibles":index.size(),"triangles":triangles,"total":nombre,
+		"lus":lus,"cumul_ms":duree_us*.001,"pic_ms":pic_us*.001}

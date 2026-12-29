@@ -1,0 +1,89 @@
+"""Regrouper les triangles de contact du 002 en secteurs indépendants de la vue."""
+
+import argparse
+from collections import defaultdict
+import mmap
+from pathlib import Path
+from struct import Struct
+import zlib
+
+from couture_002 import exiger, triangles
+
+ENTETE = Struct("<4sIII")
+INDEX = Struct("<iiIII")
+TRIANGLE = Struct("<9f")
+PAS = 32
+DEBORD = 25
+BANQUES = ("vallee", "ouest", "sud")
+
+
+def lister(racine):
+    lots = defaultdict(bytearray)
+    for banque in BANQUES:
+        chemin = racine / "jeu/art/urbus" / (banque + ".glb")
+        with (
+            chemin.open("rb") as f,
+            mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as glb,
+        ):
+            for (a, b, c), _, _ in triangles(glb, "Relief", sans_fond=True):
+                x = min(a[0], b[0], c[0])
+                z = min(a[2], b[2], c[2])
+                exiger(
+                    max(a[0], b[0], c[0]) - x <= DEBORD
+                    and max(a[2], b[2], c[2]) - z <= DEBORD,
+                    "Étendue du triangle de contact supérieure à la marge de lecture",
+                )
+                # Godot inverse l'ordre lors de l'import glTF. Aucune
+                # interpolation des hauteurs, aucun doublon entre secteurs.
+                lots[int(x // PAS), int(z // PAS)].extend(TRIANGLE.pack(*a, *c, *b))
+    return lots
+
+
+def produire(racine, verifier=False):
+    lots = lister(racine)
+    chemin = racine / "jeu/monde/sol_urbus.bin"
+    entete = ENTETE.pack(b"SU02", PAS, DEBORD, len(lots))
+    if verifier:
+        # Deux versions de zlib peuvent produire des octets différents.
+        contenu = chemin.read_bytes()
+        exiger(contenu[: len(entete)] == entete, "Signature ou nombre de secteurs")
+    else:
+        contenu = bytearray(entete)
+    debut = len(entete) + len(lots) * INDEX.size
+    corps = bytearray()
+    for i, ((x, z), lot) in enumerate(sorted(lots.items())):
+        if verifier:
+            a, b, base, n, taille = INDEX.unpack_from(
+                contenu, len(entete) + i * INDEX.size
+            )
+            exiger((a, b, base, taille) == (x, z, debut, len(lot)), f"Index {x}, {z}")
+            exiger(
+                zlib.decompress(contenu[base : base + n]) == lot, f"Contacts {x}, {z}"
+            )
+            debut += n
+        else:
+            bloc = zlib.compress(lot, 3)
+            contenu += INDEX.pack(x, z, debut + len(corps), len(bloc), len(lot))
+            corps.extend(bloc)
+    if verifier:
+        exiger(debut == len(contenu), "Fin du dernier secteur")
+    else:
+        contenu.extend(corps)
+        chemin.write_bytes(contenu)
+    print(
+        "Contacts 002",
+        len(lots),
+        "secteurs",
+        sum(map(len, lots.values())) // TRIANGLE.size,
+        "triangles",
+        len(contenu),
+        "octets",
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--racine", type=Path, default=Path(__file__).resolve().parents[2])
+    cli.add_argument("--verifier", action="store_true")
+    args = cli.parse_args()
+    produire(args.racine, args.verifier)

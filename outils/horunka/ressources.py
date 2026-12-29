@@ -12,6 +12,8 @@ import zlib
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier3d.commun import scene_assets  # noqa: E402
+sys.path.insert(0, str(RACINE / "outils/plateau"))
+from contacts_002 import produire as controler_sol_002  # noqa: E402
 
 SOURCES = RACINE / "sources/horunka"
 ART = RACINE / "jeu/art"
@@ -222,6 +224,7 @@ def verifier():
     verifier_geometrie()
     verifier_traversee()
     verifier_couvert()
+    controler_sol_002(RACINE, verifier=True)
     nombre = 0
     notices = ["Ressources de Poly Haven", "CC0 1.0 · https://polyhaven.com/license", ""]
     for lieu, chemins, titre, auteurs, lien in catalogue():

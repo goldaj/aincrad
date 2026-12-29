@@ -244,7 +244,77 @@ func _album_urbus() -> void:
 		controle._touche(KEY_F)
 	jeu.interface.show()
 
+func _essai_secteurs() -> void:
+	# La caméra franchit les secteurs sur les pistes et garde l'appui
+	# du promeneur resté à la falaise. Les rayons lointains précèdent
+	# les sauts de la caméra d'une piste à une autre.
+	ident="secteurs"
+	var s=passages.sol_urbus
+	_ok(s!=null,"lecture")
+	if not s: return
+	var centre:Vector3=passages.salle.position
+	var pied:Vector3=joueur.position-centre
+	var pics:=0
+	var max_secteurs:=0
+	var ecart:=0.
+	var trajets:=0
+	var manques:=0
+	var reprises:=0
+	var temps:=PackedInt64Array()
+	var coutures:=0
+	var lointains:=0
+	var retour:=0
+	for cle:String in passages.plan.pistes:
+		var voie:Array=passages.plan.pistes[cle]
+		var loin:Vector3=centre+Vector3(voie[-1][0],voie[-1][2],voie[-1][1])
+		var q:Vector3=passages.appui(loin+Vector3.UP)
+		if q.is_finite() and absf(q.y-loin.y-.061)<.11: lointains+=1
+		var precedent:Vector3=Vector3.INF
+		for a:Array in voie:
+			var cible:=Vector3(a[0],a[2],a[1])
+			var debut:=Time.get_ticks_usec()
+			s.suivre(cible+Vector3.UP*2.,pied)
+			temps.append(Time.get_ticks_usec()-debut)
+			pics=maxi(pics,s.triangles)
+			max_secteurs=maxi(max_secteurs,s.actifs.size())
+			var sondes:Array[Vector3]=[cible]
+			if precedent.is_finite():
+				for axe in [0,2]:
+					var cote:float=floorf(maxf(precedent[axe],cible[axe])/s.pas)*s.pas
+					if minf(precedent[axe],cible[axe])>=cote: continue
+					var joint:=precedent.lerp(cible,inverse_lerp(precedent[axe],cible[axe],cote))
+					for dx in [-.008,0.,.008]:
+						sondes.append(joint+(Vector3.RIGHT if axe==0 else Vector3.BACK)*dx)
+						coutures+=1
+			for test:Vector3 in sondes:
+				var avant:int=s.lus
+				var sol:Vector3=passages.appui(centre+test+Vector3.UP*1.1)
+				if s.lus!=avant: reprises+=1
+				if not sol.is_finite():
+					if manques<3: print("Joint manqué ",cle," ",test)
+					manques+=1
+				else: ecart=maxf(ecart,absf(sol.y-centre.y-test.y-.061))
+				trajets+=1
+			precedent=cible
+		var encore:Vector3=passages.appui(centre+pied+Vector3.UP)
+		if encore.is_finite() and absf(encore.y-centre.y-pied.y)<.13: retour+=1
+	s.suivre(pied,pied)
+	temps.sort()
+	var bilan:Dictionary=s.bilan()
+	bilan.merge({"appuis":trajets,"coutures":coutures,"manques":manques,
+		"ecart":ecart,"reprises":reprises,"pic_triangles":pics,"max_secteurs":max_secteurs,
+		"p95_ms":temps[floori(.95*(temps.size()-1))]*.001,"max_ms":temps[-1]*.001})
+	controle.mesures["sol_002"]=bilan
+	print("sol_002 ",bilan)
+	_ok(lointains==passages.plan.pistes.size() and retour==lointains,"sondes_lointaines")
+	_ok(trajets>0 and coutures>0 and reprises==0 and manques==0 and ecart<.11,"joints")
+	_ok(pics<s.nombre*.5 and s.triangles<s.nombre*.1,"liberation")
+	await _attendre(4)
+
 func _route() -> void:
+	if "--secteurs" in controle.args:
+		await _essai_secteurs()
+		return
 	if "--nef" in controle.args:
 		await _nef(false)
 		return

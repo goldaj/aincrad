@@ -4,6 +4,8 @@ extends "res://plateau/ensembles.gd"
 const COUCHE := 32
 const Urbus=preload("res://plateau/urbus.gd")
 var vallee:Urbus
+const SolUrbus=preload("res://plateau/sol_urbus.gd")
+var sol_urbus:SolUrbus
 const Galerie=preload("res://plateau/galerie_urbus.gd")
 var galerie:=Galerie.new()
 const MONTEE=301
@@ -303,7 +305,7 @@ func _coque(banque:Dictionary) -> void:
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
-		var terrain:=nom.begins_with("Relief") and not (vallee and nom.ends_with("_Fond"))
+		var terrain:=nom.begins_with("Relief") and not (vallee and (nom.ends_with("_Fond") or (sol_urbus and nom.begins_with("Relief_"))))
 		if nom.begins_with("Appuis") or terrain or (vallee and nom in ["Roches","Porte"]):
 			var forme:=CollisionShape3D.new()
 			var f:=mesh.create_trimesh_shape()
@@ -370,6 +372,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	var q:=oeil-salle.position
 	lanterne.position=q+Vector3.DOWN*.16
 	if galerie.active(): return
+	if sol_urbus: sol_urbus.suivre(q,joueur.position-salle.position)
 	if vallee: vallee.suivre(q)
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
@@ -428,6 +431,12 @@ func vers_urbus(id:int) -> void:
 	monde.plateau.suspendre()
 	vallee.construire(self)
 	var lots:=Time.get_ticks_usec()
+	sol_urbus=SolUrbus.new()
+	if sol_urbus.ouvrir(salle,COUCHE):
+		sol_urbus.suivre(vallee.position(id),vallee.position(id))
+	else:
+		push_warning("Secteurs de collision du 002 absents ou invalides. Utilisation des maillages.")
+		sol_urbus=null
 	_coque(banques.vallee)
 	var ville:=Time.get_ticks_usec()
 	_coque(banques.ouest)
@@ -544,6 +553,7 @@ func liberer(en_chaine:=false) -> void:
 	joueur.mobile.environment=null
 	if vallee and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
 	vallee=null
+	sol_urbus=null
 	dossier="res://art/passages/"
 	niveau=0
 	verre=null
@@ -574,17 +584,19 @@ func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	if ecart.is_zero_approx(): return a
 	# Ne pas traverser par mégarde la voûte ou une galerie voisine en vol libre.
 	var dir:=ecart.normalized()
+	if sol_urbus and not galerie.active(): sol_urbus.sonder(a-salle.position,a+ecart+dir*.24-salle.position)
 	var rayon:=PhysicsRayQueryParameters3D.create(a,a+ecart+dir*.24,COUCHE)
 	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
 	if choc.is_empty(): return a+ecart
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
+	if sol_urbus and not galerie.active(): sol_urbus.sonder(q-salle.position,q-salle.position)
 	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*30.,COUCHE)
 	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
-	# du même corps, de hauteur compatible et de pente praticable.
+	# du même corps ou du même terrain, de hauteur et pente compatibles.
 	if vallee and choc.is_empty():
 		var rive:Dictionary={}
 		for dx in [-.002,.002]:
@@ -593,7 +605,8 @@ func appui(q:Vector3) -> Vector3:
 			var voisin:=get_world_3d().direct_space_state.intersect_ray(rayon)
 			if voisin.is_empty() or voisin.normal.y<.75: return Vector3.INF
 			if not rive.is_empty():
-				if voisin.rid!=rive.rid or absf(voisin.position.y-rive.position.y)>.0036: return Vector3.INF
+				if voisin.rid!=rive.rid and not (sol_urbus and sol_urbus.corps.has(voisin.rid) and sol_urbus.corps.has(rive.rid)): return Vector3.INF
+				if absf(voisin.position.y-rive.position.y)>.0036: return Vector3.INF
 				return Vector3(q.x,(voisin.position.y+rive.position.y)*.5+.061,q.z)
 			rive=voisin
 	if choc.is_empty() or choc.normal.y<.75: return Vector3.INF

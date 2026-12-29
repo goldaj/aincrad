@@ -24,7 +24,7 @@ def exiger(ok, message):
         raise ValueError(message)
 
 
-def triangles(glb, prefixe):
+def triangles(glb, prefixe, *, sans_fond=False):
     """Lire les seuls accesseurs du relief dans le GLB mappé en lecture seule."""
     magic, version, taille, n, nature = unpack_from("<4sIII4s", glb)
     exiger((magic, version, taille, nature) == (b"glTF", 2, len(glb), b"JSON"), "En-tête GLB")
@@ -61,6 +61,8 @@ def triangles(glb, prefixe):
             continue
         mesh = doc["meshes"][noeud["mesh"]]
         nom = noeud.get("name", mesh.get("name", ""))
+        if sans_fond and nom.endswith("_Fond"):
+            continue
         if nom != prefixe and not nom.startswith(prefixe + "_"):
             continue
         exiger(

@@ -8,6 +8,7 @@ import json
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from contacts_002 import produire as produire_contacts
 from ensembles_blender import preparer, livrer, ROOT, anneau, radial
 from maillage import (
     Lot,
@@ -1025,6 +1026,7 @@ class Urbus:
         }
         livrer("Urbus", "urbus", lots, (-1000, 3950, 8), 162.0, ("Contacts", "Formes"))
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
+        produire_contacts(sortie)
         d = sortie / "jeu/monde"
         d.mkdir(parents=True, exist_ok=True)
         (d / "urbus.json").write_text(

@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Contacts par secteur du 002
+
+Le 29 décembre, après `95b06e6`, la [construction du sol](passages.md#contacts-du-terrain-du-002) donne 2 699 cellules non vides et 303 770 triangles, tous vérifiés contre les trois GLB. La lecture de 2 453 782 octets de fichier complet est évitée en jeu grâce à l’index. Au seuil, 36 cellules portant 2 788 triangles remplacent les 303 770 triangles du terrain chargés précédemment. Les maillages visibles restent en mémoire.
+
+Dans le projet, `--abords --secteurs` fait parcourir les dix pistes au regard tout en laissant les pieds à l’arrivée. Les 1 451 sondes comprennent 546 lectures au droit des limites de cellule et à ±8 mm. Aucun appui manqué, aucun chargement de rattrapage lors des sondes proches. Écart maximum de 6,27 cm aux hauteurs du tracé. Le suivi atteint 92 cellules et 31 564 triangles au plus puis retrouve le compte de l’arrivée. Le temps local de mise à jour des contacts au 95ᵉ centile vaut 1,19 ms, le pic 8,76 ms. Ces mesures portent sur le code des secteurs, hors rendu et physique de l’image entière.
+
+Trois réouvertures de la vallée, avant puis après, donnent 2,916 / 2,890 / 3,574 s puis 2,939 / 2,544 / 2,706 s. La médiane de la partie assemblage des trois banques de surface passe de 1,895 à 1,209 s. Les autres travaux de la machine, les caches et les lectures rendent les temps globaux variables. Seule la réduction du nombre de triangles physiques en mémoire est établie sur tous les passages. Le relais de végétation conserve 3 275 496 décisions conformes au témoin. La galerie passe ses 37 contrôles et la promenade de la rose ses 38 contrôles avec le nouveau sol. Après correction d’une erreur de typage dans le contrôle des joints, la traversée générale passe ses 175 contrôles.
+
 ## La bifurcation des fossiles
 
 29 décembre, chantier 002. [Accès et vues du jeu](passages.md#la-bifurcation-des-fossiles). La piste commune des fermes utilise les premiers 775,72 m de `marome`. La limite de promenade passe de l’échantillon 25 au 165, à 824,149 m du carrefour. Le départ de `falun` ajoute 44,983 m vers le nord-est. La [carte](../cartes/002-v1/donnees/reperes.csv) place le centre de 39 repères sur 129 dans le contour. 8 604,86 m sur 57 366,74 m de tracés de surface y passent, y compris les portions communes à plusieurs itinéraires. La marche se mesure séparément. Les deux interfaces du terrain conservent 328 et 792 sommets de position et de texture identiques.

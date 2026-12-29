@@ -121,7 +121,7 @@ func _charge() -> void:
 		var ancien:Node3D=passages.salle
 		passages.liberer()
 		await _attendre(2)
-		_ok(not is_instance_valid(ancien) and passages.banques.is_empty(),"decharge_"+str(tour))
+		_ok(not is_instance_valid(ancien) and passages.banques.is_empty() and passages.sol_urbus==null,"decharge_"+str(tour))
 		var debut:=Time.get_ticks_usec()
 		passages.vers_urbus(201)
 		var attente:=Time.get_ticks_usec()-debut
@@ -148,6 +148,11 @@ func _charge() -> void:
 		var echantillon:={"ouverture_ms":.001*attente,"lots":v.couvert.size(),"prets":prets,"visibles":utiles,
 				"suivi_ms":dt[100],"p95_ms":dt[189],"pic_ms":dt[-1]}
 		echantillon["etapes_ms"]=passages.entree_vallee_ms
+		_ok(passages.sol_urbus!=null,"contacts_charges_"+str(tour))
+		if passages.sol_urbus:
+			var sol:Dictionary=passages.sol_urbus.bilan()
+			echantillon["sol"]=sol
+			_ok(sol.secteurs>0 and sol.triangles<sol.total*.25,"contacts_debut_"+str(tour))
 		var cle:="ouverture_002_"+str(tour)
 		print(cle," ",echantillon)
 		controle.mesures[cle]=echantillon
