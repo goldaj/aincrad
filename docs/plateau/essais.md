@@ -18,6 +18,14 @@ Premier essai de cette passe, 44 allers ou retours réussis aux portes, deux dé
 
 Après correction, les 109 contrôles de marche et de repérage passent dans le projet, dont les 44 trajets aux maisons, le tour du puits dans les deux sens, ses trois contacts de toiture et l’aller-retour depuis le terminus de la mine jusqu’à 3 m de la veine. Les 44 vues finales totalisent 53 contrôles réussis. Les 1 458 sondes des sentiers et les 1 191 sondes des rues tombent dans la texture du chemin. Les trois coutures et les 3 798 secteurs de contact sont conformes. Les ressources de la tour et de la vallée totalisent 393 maillages dans 26 banques.
 
+### Export Windows de Marome
+
+Sur la branche `decors/002-reliefs` au commit `64c38c5`, avant la boucle de la fourche. L’exécutable local passe 109 contrôles à Marome, 9 des secteurs, 22 des toits d’Urbus, 37 de la galerie, 21 de chargement, 40 du pont, 191 des abords et 162 de l’ascension aller et retour. Les 37 contrôles stéréo avec le profil Quest sont une simulation sur écran. Le port du casque, le confort et les performances d’Ultra ou Max sur le PC de référence restent à éprouver.
+
+Lors des trois ouvertures du plateau 002, les durées mesurées sont de 2,095 s, 2,197 s et 3,376 s. Le test sans affichage retrouve 10 751 lots et 4 171 388 décisions de visibilité conformes. Il ne relit pas les transformations sur la carte graphique. Les essais sont réalisés sur une machine partagée et ces durées ne constituent pas une comparaison à charge égale.
+
+Les 44 vues du profil Économie sur l’exécutable passent leurs 53 contrôles. L’archive locale `Aincrad.zip` contient 14 fichiers vérifiés, 822 742 157 octets. SHA-256 `ec766e83eb2c3fb0b4e90a565532ec84e9f3bda4ad569a34e1460a1ae79d5f64`. La [place](passages/marome_place_marome.png), les [jardins en fin de journée](passages/marome_soir_porte_vermeil.png) et la [charrette](passages/marome_charrette.png) sont illustrés avec les vues du projet en Équilibré au même stade.
+
 ## Des Boucles de l’est à la jonction
 
 29 décembre, après `0cfb73c`. [Marche et provenance](passages.md#les-boucles-de-lest). La sortie est part au bout de la rue de l’auberge, à 150 m du centre. Le trajet V1 de 1 451,466 m rejoint la piste du sud à 1 095 m à l’est et 950 m au sud de l’arche. Garder la jonction exacte et l’échantillon voisin à 22,5 cm de là. La piste de Marome est ouverte jusqu’à 1 333,622 m du carrefour, celle des terrasses jusqu’à 539,79 m du coude. Le contour inclut 40 centres sur 129 et 10 445,79 m sur les 57 366,74 m de tracés de surface, tronçons communs compris. Ce résultat précède la construction du village.
