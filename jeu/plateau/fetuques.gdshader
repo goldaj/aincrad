@@ -54,7 +54,24 @@ void vertex() {
 		soir_or=or_du_pre(s,vague,h,lumiere);
 	}
 	couleur=mix(mix(feuille,sec,saison),soir_or,soir);
-	if (foret) {
+	if (INSTANCE_CUSTOM.z>2.5) {
+		vec2 lieu=base.xz-vec2(3038.,-3291.);
+		float arbre=length(lieu+vec2(11.62,1.66));
+		float tache=.47+.164*sin(lieu.x*3.1+lieu.y*2.7)+.18*sin(lieu.x*2.3-lieu.y*1.41)+.081*onde;
+		float ajour=smoothstep(.35,.839,tache);
+		float rayon=length(lieu-vec2(-.71,9.3));
+		float jour=smoothstep(4.5,8.52,arbre+tache+.136*onde)*.93+.07;
+		float abri=smoothstep(3.76,5.115,length(lieu))*(.217+.783*jour);
+		float l=clamp(vert*.733+.059*onde+.211*touffe,.0,1.);
+		couleur=mix(vec3(.087,.243,.023),vec3(.581,.886,.127),l);
+		couleur*=vec3(.796,1.04,.975)*(.558+.475*touffe+.15*ajour)*abri;
+		couleur+=vec3(.069,.17,.041)*ajour*(1.-jour);
+		couleur+=vec3(.024,.043,.039)*(1.-abri);
+		vec3 nuit=mix(vec3(.096,.103,.015),vec3(.659,.752,.19),l*l);
+		nuit*=.734+.236*smoothstep(-.4,.51,touffe);
+		nuit*=.146+.706*(1.-smoothstep(1.58,7.429,rayon));
+		couleur=mix(couleur,nuit,soir);
+	} else if (foret) {
 		float eclaircie=.57+.227*sin(base.x*1.773-base.z*.831)+.216*cos(base.z*2.997+.58*base.x);
 		float t=vert*vert*eclaircie;
 		couleur=mix(vec3(.021,.071,.037),vec3(.547,.851,.092),t)*(.492+.786*touffe);

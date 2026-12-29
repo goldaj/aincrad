@@ -262,6 +262,19 @@ void fragment() {
 	} else {
 		ton*=dominante_flore(hasard)*(.641+.394*smoothstep(.0,.69,croissance));
 	}
+	// Le tronc en partie ombragé conserve ses lichens entre les fourches.
+	if(!sous_bois && distance(monde.xz,vec2(3027.2,-3292.65))<6.12 && monde.y>13.29){
+		if(espece==5.){
+			float verticale=texture(bruit,vec2(monde.x+.41*monde.z,.043*monde.y)*.496).r;
+			float mousse=smoothstep(.35,.823,verticale+.193*sin(.66*monde.y));
+			ton=mix(ton*vec3(.586,.719,.345),vec3(.096,.147,.028),.416*mousse);
+			ton*=.641+.196*verticale;
+		} else if (espece>=46.){
+			ton*=vec3(.566,.572,.634);
+			EMISSION*=.416;
+			BACKLIGHT*=.619;
+		}
+	}
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
 	ALBEDO=ton*cavite*mix(vec3(1.),vec3(1.119,.946,.83),soir);
 	ROUGHNESS=rugosite;

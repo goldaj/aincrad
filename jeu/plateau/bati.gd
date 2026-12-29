@@ -269,10 +269,17 @@ func _process(delta: float) -> void:
 		var p: Array=moulins[rotor]
 		rotor.transform=p[0].rotated_local(Vector3.BACK,phase+p[1])
 
-func _bassin(noeud: Node3D,pose: Transform3D) -> void:
+func _bassin(noeud: Node3D,pose: Transform3D,haute: bool) -> void:
 	# Les maillages restent disponibles quand le secteur d'Horunka a rendu
 	# ses enfants. Chaque vasque de Tolbana garde ses propres gouttes.
-	var eau: Node3D=monde.ambiance.eau.replique(options,monde.ambiance.soleil.global_basis.z)
+	var eau: Node3D
+	var soleil: Vector3=monde.ambiance.soleil.global_basis.z
+	if haute:
+		eau=preload("res://plateau/fontaine_haute.gd").new()
+		eau.initialiser({"eau":[0.,0.],"sol":0.},monde.ambiance.bruit)
+		eau.regler(options,soleil)
+	else:
+		eau=monde.ambiance.eau.replique(options,soleil)
 	eau.transform=pose.scaled_local(Vector3.ONE*1.56)
 	noeud.add_child(eau)
 	fontaines[eau]=true
@@ -326,13 +333,16 @@ func _monter(i: int,niveau: int) -> bool:
 		objet.material_override=rues.obtenir(banques[j],monde,options)
 		_ombre(objet,niveau)
 		noeud.add_child(objet)
+		if nom.begins_with("Verger_"):
+			# Les grosses fourches rejoignent le fût à chaque relais de la couronne.
+			preload("res://plateau/rameaux.gd").tilleul(noeud,monde,objet.material_override,Vector2(3027.2,-3292.65))
 		if nom.begins_with("Eolienne"):
 			for k in n:
 				_meunerie(noeud,Atelier.pose(lignes,k*16),niveau)
 			mobile=true
 		if nom.begins_with("Fontaine") and niveau==0:
 			for k in n:
-				_bassin(noeud,Atelier.pose(lignes,k*16))
+				_bassin(noeud,Atelier.pose(lignes,k*16),nom.begins_with("FontaineTilleul"))
 			mobile=true
 	# L'ancien groupe et son remplaçant ne cohabitent jamais à l'écran.
 	if visibles.has(i):

@@ -1100,8 +1100,9 @@ def lac_iris(semis):
 
 
 def fontaine_tolbana(semis):
-    # L061, sites.cjs. Une échappée de dalles de 4,80 m vers le col passe
-    # entre les deux parties de l'îlot. Le banc et la fontaine reposent dessus.
+    # L061, sites.cjs. Les deux mottes restent les supports des fleurs.
+    # L'herbe les réunit au-dessus du passage praticable de 4,80 m.
+    # Le banc se trouve sur le bord oriental de la place.
     pays = "fontaine-tolbana"
     for x, largeur in [(191.74, 6.68), (205.88, 12.)]:
         z = -3072.75
@@ -1116,7 +1117,8 @@ def fontaine_tolbana(semis):
             return
         if hypot(x - 193.2, z + 3074.65) < 1.69:
             return
-        if abs(x - 202.7) < 2.71 and abs(z + 3066.) < 1.09:
+        # Le bord du banc ancien reste dégagé pour longer le bassin.
+        if (abs(x - 202.7) < 2.71 and abs(z + 3066.) < 1.09) or (x > 209.25 and z > -3066.1):
             return
         h = semis.sol.altitude(*local(x, z)) + .059
         semis.placer(SOL0 + genre, x, h, z, rng.random()*tau, taille, taille, taille, pays)
@@ -1133,7 +1135,7 @@ def fontaine_tolbana(semis):
             else:
                 genre = rng.choice((10, 10, 11, 13) if i % 2 else (12, 12, 10, 15))
                 e = rng.uniform(.68, 1.34)
-            plante(x + r*cos(a), z + r*sin(a), genre, e)
+            plante(x + r*cos(a), z + r*sin(a), genre, e * (.46 if i < 2 else .63))
     for k in range(162):
         a = rng.uniform(-pi, pi)
         r = rng.uniform(1.71, 2.51)

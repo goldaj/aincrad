@@ -35,6 +35,9 @@ def exclusions(poses):
             for (a, x, y), (b, u, v) in zip(limites, limites[1:]):
                 xmin, xmax = min(x, u), max(y, v)
                 sortie.append([p.nom, p.x + (xmin + xmax) * 0.5, p.z + (a + b) * 0.5, xmax - xmin, b - a, 0.0])
+        elif p.nom == "Verger":
+            # Réserver le retour de la plate-bande aux buis et aux fétuques.
+            sortie.append([p.nom, 198.735, -3056.375, 15.92, 1.613, .006])
         elif p.nom == "Rose":
             sortie.append([p.nom, p.x, p.z, 10.96, 0, 0.0])
         elif p.nom.startswith(("Med", "Tol")):
@@ -188,7 +191,7 @@ def sons_de_la_terrasse(poses, altitudes):
     """Référencer les émetteurs et leur axe avant la division en secteurs."""
     sources = {"fontaines": [], "moulins": []}
     for p, h in zip(poses, altitudes):
-        if p.nom == "Fontaine":
+        if p.nom in ("Fontaine", "FontaineTilleul"):
             y = float(h) + 1.56 * 1.16 * p.echelle[1]
             sources["fontaines"].append([p.x+OFF[0], round(y, 4), p.z+OFF[1], p.echelle[0]])
         if p.nom.startswith("Eolienne"):

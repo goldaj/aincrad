@@ -23,6 +23,7 @@ ENSEMBLES = {
     "margelle": (1664, 2880, -18.3, -44.0, 1 / 48, 1 / 48, -0.218, 0.612),
     "pension": (1152, 3216, 6.897, -16.71, 1 / 78, 1 / 78, 1.124, 0.411),
     "cypres": (1920, 1664, -50.48, -30.161, 1 / 18, 1 / 17, -0.318, 0.54),
+    "fontainiers": (2304, 2880, -48.0, -63.0, 1 / 32, 1 / 32, 0.317, -0.119),
     "rosaces": (1792, 2816, -29.0, -60.0, 1 / 29, 1 / 32, -0.216, 0.652),
 }
 
@@ -86,12 +87,31 @@ def projeter(faces, params, *, sous_plafond=None):
     return pic
 
 
+def quartier(faces, nom, centre):
+    """Réunir les pièces posées séparément pour les ombres d'un quartier."""
+    from bati import altitudes
+    from bati_plan import famille, plan
+
+    poses = [p for p in plan() if famille(p.nom) == nom]
+    cotes = altitudes(poses)
+    par_nom = {}
+    for p, h in zip(poses, cotes):
+        par_nom.setdefault(p.nom + "_0", []).append((p, h))
+    for code, sommets, triangles, uv in faces:
+        for p, h in par_nom.get(code, []):
+            a, b = np.cos(p.angle), np.sin(p.angle)
+            x, y, z = (sommets * p.echelle).T
+            points = np.column_stack((x * a - z * b, y, z * a + x * b))
+            yield code, points + (np.array((p.x, h, p.z)) - centre), triangles, uv
+
+
 def ecrire(nom, jeu, verifier):
     p = ENSEMBLES[nom]
     chemin = jeu / "monde" / f"lumiere-{nom}.bin"
-    a = projeter(
-        surfaces(jeu / "art" / f"bati-{nom}.glb"), p, sous_plafond=(20.237, 3.12) if nom == "pension" else None
-    )
+    faces = surfaces(jeu / "art" / f"bati-{nom}.glb")
+    if nom == "fontainiers":
+        faces = quartier(faces, nom, (204, 13.4, -3073))
+    a = projeter(faces, p, sous_plafond=(20.237, 3.12) if nom == "pension" else None)
     actifs = int((a > -32.0).sum())
     if not actifs or not np.isfinite(a).all() or a.max() > 2048:
         raise ValueError(nom)

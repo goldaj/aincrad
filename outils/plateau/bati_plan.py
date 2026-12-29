@@ -276,6 +276,10 @@ ENSEMBLES = {
         "Pavillon",
         "Serre",
     ],
+    "fontainiers": [
+        "TolPignon", "TolBeffroi", "FontaineTilleul", "ToileCarmin",
+        "Verger", "LogisTerrasse", "Cantons", "PainChaud", "LogeHaute",
+    ],
     "vallee": [
         "Tol",
         "Eolienne",
@@ -448,6 +452,10 @@ def _parcelles():
                     p.appui(w * 0.5 - 1.42, h * 0.5 - 1.525, 3.23, 3.19, 7.1)
                 if p.nom in ("Tol9", "Med0"):
                     p.appui(-w * 0.207, h * 0.5 - 0.307, 2.46, 0.92, 1.03)
+                if p.nom == "Tol0" and (x, z) == (171, -3080):
+                    p.nom = "TolPignon"
+                if p.nom == "Tol8" and (x, z) == (212, -3102):
+                    p.nom = "TolBeffroi"
                 if p.nom == "Tol7":
                     p.appui(-w * 0.5 + 0.488, -2.147, 1.616, 2.776, 7.53)
             yield p
@@ -871,12 +879,22 @@ def bourgs():
         p = Pose("Eolienne" + str(i), x, z, a, (r / 6.7,) * 3, rayon=20, haut=35)
         p.appui(0, 0, 12.85, 0, 18)
         yield p
-    yield Pose("Fontaine", 204, -3073, rayon=5.0, haut=5.0).appui(0, 0, 8.35, 0, 1.2)
+    # La rue menant à la tour passe entre ces deux fronts de maisons.
+    yield Pose("PainChaud", 173.15, -3100.026, rayon=7, haut=7.68).appui(0, 0, 8.44, 5.156, 6.22)
+    yield Pose("LogisTerrasse", 190.1, -3101, rayon=12, haut=12).appui(0, 0, 13.86, 7.72, 7.5)
+    yield Pose("LogeHaute", 200, -3125, rayon=17, haut=18)
+    yield Pose("Cantons", 190, -3125, rayon=13, haut=18).appui(0, 0, 13.8, 8.6, 11)
+    yield Pose("Cantons", 177.9, -3117.35, -.115, (.717, .896, .762), rayon=10, haut=16).appui(0, 0, 13.8, 8.6, 11)
+    yield Pose("Verger", 204, -3073, rayon=41, haut=17)
+    yield Pose("FontaineTilleul", 204, -3073, rayon=5.0, haut=6.9).appui(0, 0, 8.35, 0, 1.2)
     yield Pose("Fontaine", 149, -3102, 0.0, (0.63,) * 3, rayon=3.0, haut=4.0).appui(0, 0, 8.35, 0, 1.2)
-    yield Pose("Banc", 202.7, -3066, pi, rayon=3.0, haut=1.4).appui(0, 0, 4, 0.65, 1.1)
+    yield Pose("Banc", 214.22, -3062.3, pi / 2, rayon=3.0, haut=1.4).appui(0, 0, 4, 0.65, 1.1)
     for k, (x, z, a) in enumerate(
-        [(194.22, -3062.27, -0.243), (202.811, -3061.024, 0.278), (210.756, -3061.791, -0.132)]
+        [(194.826, -3058.145, .198), (210.94, -3064.02, .613), (211.4, -3059.88, -.212)]
     ):
+        if k == 0:
+            yield Pose("ToileCarmin", x, z, a, (1.216, 1., 1.), rayon=2.8, haut=1.36).appui(0, 0, 4.12, 1.18, 1.045)
+            continue
         p = Pose("Table" + str(k), x, z, a, rayon=3.2, haut=3.75)
         p.appui(0, 0, (3.023, 1.526, 2.454)[k], (1.278, 0, 1.339)[k], 1.017)
         for u, v, angle in SIEGES[k]:

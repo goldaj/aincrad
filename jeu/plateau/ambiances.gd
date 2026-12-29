@@ -43,6 +43,7 @@ func creer(bruit:Texture2D) -> void:
 	_poser("Forum",preload("res://plateau/forum.gdshader"),Vector2(2834.,3008.),460.,218.)
 	_poser("Halle",preload("res://plateau/bazar.gdshader"),Vector2(2875.83,3536.),61.,43.)
 	_poser("Allee",preload("res://plateau/allee.gdshader"),Vector2(3832.,3831.),113.,64.,-1.,-3.)
+	_poser("Tilleul",preload("res://plateau/tilleul_air.gdshader"),Vector2(3038.,-3291.),68.,35.)
 	_poser("Futaie",preload("res://plateau/penombre.gdshader"),Vector2(2860.,-3919.),73.,22.)
 	_poser("Graminees",preload("res://plateau/pres.gdshader"),Vector2(-164.,1761.),264.,58.,-1.,-9.)
 	_poser("HauteursDeLaCite",preload("res://plateau/lanternes.gdshader"),Vector2(2834.,5568.),3160.,2390.,-1.,218.)

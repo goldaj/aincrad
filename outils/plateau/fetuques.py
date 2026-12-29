@@ -28,6 +28,7 @@ class Pre:
 PRES = (
     Pre(1923, -203.76, 1694.46, 13.43, 174.0, 0.132, 0),
     Pre(7253, -132.79, 1846.633, 22.07, 146.0, 0.359, 1),
+    Pre(8131, 3034.3, -3288.75, 20.86, 93.0, 0.143, 3),
     Pre(1175, 2863.06, -3916.325, 10.77, 132.0, 0.192, 2),
 )
 PAS = 6.0
@@ -52,9 +53,17 @@ def planter(sol, pre):
     libre = 1.0 - lisse((surface.max(axis=1) - 0.047) / 0.33)
     densite = (1.0 - lisse((d - 0.407) / 0.59)) * (1.0 - 0.72 * lisse((d - 0.287) / 0.347))
     garde = r.random(n) < libre * densite
+    if pre.style == 3:
+        # Le gazon de la place est porté par deux dalles de hauteurs différentes.
+        from gazon_tilleul import lits
+
+        dessus = lits(x.astype("f").astype(float) - 2834.0, z.astype("f").astype(float) + 218.0)
+        garde = dessus > 0.0
     x, z, d = x[garde], z[garde], d[garde]
     n = len(x)
     hauteur = sol.altitude(x, z)
+    if pre.style == 3:
+        hauteur = 13.4 + dessus[garde]
     phase = r.random(n)
     v = 1.41 * x + 0.58 * z + 0.42 * np.sin(x * 0.93 - z)
     q = 1.23 * z - 0.166 * x
@@ -80,7 +89,7 @@ def planter(sol, pre):
         varie *= 0.31 + 0.54 * bord + 0.563 * nappe
     e = pre.haut * varie * (1.0 - 0.327 * lisse((d - 0.673) / 0.251))
     w = (0.413 + 0.314 * r.random(n)) * (0.239 if pre.style else 0.158)
-    if pre.style == 2:
+    if pre.style >= 2:
         w *= 0.626
     if not pre.style:
         w *= 0.714 + 0.317 * bord
@@ -145,7 +154,16 @@ def verifier(sol, donnees):
             or not np.all((a[:, 7] >= bas) & (a[:, 7] < haut))
         ):
             raise ValueError(f"Case {x}, {z}")
-        ecart = max(ecart, np.max(abs(sol.altitude(a[:, 3], a[:, 11]) - a[:, 7] - 0.006)))
+        contact = sol.altitude(a[:, 3], a[:, 11])
+        place = a[:, 14] == 3
+        if place.any():
+            from gazon_tilleul import lits
+
+            appui = lits(a[place, 3].astype(float) - 2834.0, a[place, 11].astype(float) + 218.0)
+            if not np.all(appui > 0):
+                raise ValueError(f"Touffe au-delà de la bordure {x}, {z}")
+            contact[place] = 13.4 + appui
+        ecart = max(ecart, np.max(abs(contact - a[:, 7] - 0.006)))
         effectif += nb
     if ecart > 0.001 or position != len(donnees):
         raise ValueError("contact ou fin de fichier")
