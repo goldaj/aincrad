@@ -23,6 +23,28 @@ En ville, les lots plus petits permettent aux [masques statiques de Godot](https
 
 Le premier enchaînement complet a révélé une erreur du banc d’essai. À la fin de la marche, le contrôle d’atterrissage plaçait le visiteur sur le toit ouest avant de rechercher la porte de la falaise. Trois vérifications ont échoué. L’aller-retour depuis le niveau 20 conserve maintenant la position de fin de marche. La visite indépendante `--urbus` et sa variante `--toits` conservent le test de la lucarne et de la pose sur le toit.
 
+### Mesures sur les exécutables avant le prolongement à l’ouest
+
+GTX 1070, Windows, Forward+, profil 2 à 100 %, mêmes réglages et même itinéraire pour les trois exécutables. Dans `--ascension --cadence --mesure=2` et `--abords --cadence --mesure=2`, laisser passer 22 images puis en mesurer 144 en avançant. Ordre alterné entre l’export témoin et ceux du 002. Pour chaque station, les deux nombres sont les médianes des temps médians et des 95ᵉ centiles, en millisecondes par image. Les cinq passages témoins comprennent deux reprises entre les mesures du dernier export. Les deux premières stations sont des témoins dans la tour du 001.
+
+| Station | 0.6.2 · 5 passages | Après la phase 4 · 3 passages | Après la phase 5 · 3 passages |
+|---|---:|---:|---:|
+| Jardin | 9,86 / 10,51 | 9,96 / 11,06 | 9,74 / 10,82 |
+| Nef | 7,36 / 8,41 | 7,51 / 8,58 | 7,42 / 8,42 |
+| Falaise | 11,02 / 12,12 | 11,85 / 13,19 | 11,21 / 12,25 |
+| Marché | 11,73 / 12,66 | 12,64 / 13,59 | 12,11 / 13,31 |
+| Place | 10,82 / 12,07 | 11,13 / 12,06 | 10,80 / 11,82 |
+| Balcon | 9,76 / 11,05 | 10,22 / 11,33 | 9,83 / 10,59 |
+| Sortie | 9,73 / 10,77 | 10,74 / 11,63 | 9,90 / 10,95 |
+| Carrefour | 11,15 / 12,65 | 12,48 / 13,69 | 11,46 / 12,60 |
+| Pâture | 10,73 / 11,71 | 12,18 / 13,17 | 10,52 / 11,68 |
+| Coude | 12,11 / 12,93 | 13,41 / 14,82 | 11,82 / 12,88 |
+| Herbes | 10,23 / 11,29 | 11,05 / 11,95 | 9,63 / 10,33 |
+
+Le marché reste la station la plus coûteuse du dernier export. Le découpage réduit les primitives soumises d’environ 5,82 à 4,95 millions à cette station. Écart résiduel avec la 0.6.2 de +0,38 ms en médiane et +0,65 ms au 95ᵉ centile. La charge de la machine partagée varie et les parcours sont courts. Ils ne mesurent ni les pauses de transition ni le débit de l’ensemble du plateau.
+
+Dernier export local du 002, avant la savane. Les vingt niveaux dans les deux sens et la marche jusqu’à l’arche passent 162 contrôles. Raccords 45/45, abords 127/127, toits 22/22, chargement 14/14, vues de l’arrivée 34/34 avec 28 images. Stéréo simulée Quest 37/37, deux vues. Les essais PC VR en casque et les mesures Ultra et Max sur une machine plus puissante restent ouverts. Le binaire de travail ne change pas la version publique.
+
 ## Le soir à Urbus · Phase 4
 
 29 décembre, projet sur PC. Dans `--urbus --toits`, 22 contrôles réussis, dont neuf consacrés aux cloches. Les deux sources sont placées à moins d’un centimètre des valeurs de la scène. L’essai utilise des instants imposés, de jour, hors de la ville puis près de la terrasse. Dans un rayon de 132 m, après 1,65 s d’attente au crépuscule, la première cloche sonne. La suivante répond 3,10 s plus tard. Il n’y a pas de reprise en boucle. Le jour réarme les deux lecteurs. La sortie factice permet de vérifier les états de lecture sans écouter ni juger l’équilibre sonore sur des enceintes.
