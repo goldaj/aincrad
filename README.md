@@ -220,7 +220,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [082](etages/082.md) | Aucun | Le guide de Hollow Fragment signale des passages rocheux à plusieurs niveaux et une salle cristalline. | 0 % | 20 % | — |
 | [083](etages/083.md) | Aucun | Hollow Fragment évoque des terrains verdoyants et des champignons. Dans Integral Factor, Port Cove présente un navire à quai et une passerelle sous la pluie. | 0 % | 20 % | [Écarts](etages/083.md#points-à-arbitrer) |
 | [084](etages/084.md) | Aucun | Gorges à sec, cavités et grès caractérisent l’itinéraire de Hollow Fragment. | 0 % | 20 % | [F138](docs/cartes/lecteurs.md#étage-084) |
-| [085](etages/085.md) | Aucun | Un lac et des chemins brumeux dans Hollow Fragment, une ville au pied d’un château dans Integral Factor. | 0 % | 20 % | [Écarts](etages/085.md#points-à-arbitrer) |
+| [085](etages/085.md) | Aucun | Un lac et des chemins brumeux dans Hollow Fragment, une ville au pied d’un château dans Integral Factor. | 0 % | 20 % | [Écarts](etages/085.md#points-à-arbitrer) · [F140](docs/cartes/lecteurs.md#étage-085) |
 | [086](etages/086.md) | Aucun | Le guide de Hollow Fragment relie une vallée à des fortifications et à un ancien champ de bataille. | 0 % | 20 % | — |
 | [087](etages/087.md) | Aucun | Hollow Fragment traverse graviers, forêt et galeries. Integral Factor situe une localité thermale à ce numéro. | 0 % | 20 % | [Écarts](etages/087.md#points-à-arbitrer) |
 | [088](etages/088.md) | Aucun | Une zone humide sombre, une rive fleurie et des ruines centrales apparaissent dans Hollow Fragment. | 0 % | 20 % | [F139](docs/cartes/lecteurs.md#étage-088) |

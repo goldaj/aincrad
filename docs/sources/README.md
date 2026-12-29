@@ -148,3 +148,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **29 décembre, 77ᵉ :** [F137](../cartes/lecteurs.md#étage-077), texte japonais directement lu, chaînes de terres suspendues et bois de brume relié par transfert, variante empruntant aux jeux. 1 882 sources / 1 698 URL, 135 propositions sur 82 étages dont 46 à K=0. Pas de preuve canonique, image ni cote. La piste Quotev 78ᵉ ne rend que l'ouverture du chapitre au contrôle direct ; pas de nouvelle proposition à partir de l'index seul.
 
 **29 décembre, 84ᵉ et 88ᵉ :** [F138](../cartes/lecteurs.md#étage-084) et [F139](../cartes/lecteurs.md#étage-088), deux passages japonais ciblés lus, même auteur ; FSOONA79 étendue aux deux étages, FSOONA84B ajoutée ; 1 883 sources / 1 699 URL, 137 propositions sur 84 étages dont 48 à K=0. Pas de preuve canonique ni carte, cote ou visuel ajouté.
+
+**29 décembre, 85ᵉ :** [F140](../cartes/lecteurs.md#étage-085), passage japonais ciblé de クジュラ・レイ sur auberge thermale à Yukinohana. 1 884 sources / 1 700 URL, 138 propositions sur 85 étages dont 49 à K=0. Dimensions revendiquées uniquement par la fiction ; aucune preuve canonique, image ou cote validée.
