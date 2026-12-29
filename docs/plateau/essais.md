@@ -2,6 +2,16 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Texture des chemins de la fourche
+
+29 décembre, sur le périmètre de `3ad3a90`, après intégration de `origin/main` par `1f2ca75`. Le champ de distances des voies passe de 7 920 × 5 472 échantillons R8 à une texture de 1 980 × 1 914 et une table RG8 de 124 × 86. Les données brutes des deux textures demandent ensemble 3 811 048 octets contre 43 338 240, soit 91,2 % de moins. Ce calcul exclut les autres textures, les allocations du pilote, les géométries et le temps de rendu. Le fichier livré passe de 969 939 à 564 076 octets.
+
+Le nouveau lecteur reconstitue exactement l’ancien champ, bords des tuiles compris, avec les mêmes coordonnées d’origine. Dix-huit cas complémentaires couvrent les images uniformes et aléatoires de 1 à 777 pixels de côté, dont des dimensions multiples de 64. Les 5 371 sondes des pistes et accès de Marome passent. Le calcul du plan par bandes de 128 lignes avec rappel d’une ligne voisine reproduit les 4 337 × 3 063 pixels du plan précédent.
+
+Sur les 41 vues à 1 440 × 810 de la fourche avant et après le changement, l’écart moyen absolu des canaux RVB sur une vue a une médiane de 0,016 et un maximum de 0,061 sur 255. Quelques valeurs individuelles diffèrent davantage, jusqu’à 140. Les images comprennent les herbes, l’ombre et la lumière. La comparaison porte sur toute l’image, sans attribuer chaque différence au changement de texture. Aucun joint apparent sur les cadrages relus. La fidélité du champ de distances est contrôlée séparément sur les valeurs avant filtrage.
+
+Avec le nouvel atlas, les deux séries de la fourche comptent chacune 50 contrôles réussis et 41 captures, en Équilibré et en Économie. Les 44 vues de Marome et du filon en Équilibré passent 53 contrôles. Les essais sur les deux moteurs de rendu ont lieu sur la même GTX 1070.
+
 ## La boucle de la fourche
 
 29 décembre, après `64c38c5`. Les [deux rives](passages.md#la-fourche-et-le-fond-de-la-faille) desservent la fourche à 1 403,66 m du creux et à 2 380,49 m par la route des relais depuis Marome. Le chemin du couloir rejoint celui du creux, à 46 cm du point d’échantillonnage le plus proche. La même chaussée poursuit jusqu’à la fourche. Les deux amorces suivantes mesurent 115 m vers le bassin et 145 m vers l’ouest. Depuis le fond du ravin, un parcours indépendant de 745,25 m au sol en projection horizontale rejoint la rive haute. Pente maximale mesurée sur les tronçons de cette ligne, 10,23 %.

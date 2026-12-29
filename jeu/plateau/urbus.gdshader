@@ -14,6 +14,8 @@ uniform vec3 midi;
 uniform float fin_falun;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
+uniform sampler2D adresses : filter_nearest, repeat_disable;
+uniform float pas_tuile;
 uniform vec3 bouts;
 uniform vec2 source;
 
@@ -132,7 +134,16 @@ void fragment() {
 		vec2 relatif=rue-emprise.xy;
 		vec2 marge_pistes=min(relatif,emprise.zw-relatif);
 		if (min(marge_pistes.x,marge_pistes.y)>0.) {
-			float axe=texture(chemins,relatif/emprise.zw).r*12.;
+			// Les bords reprennent les voisins du monde avant le rangement.
+			// Les zones sans piste partagent la première tuile, entièrement blanche.
+			vec2 pixel=relatif*2.;
+			vec2 bloc=floor(pixel/pas_tuile);
+			vec2 origine=floor(texelFetch(adresses,ivec2(bloc),0).rg*255.+.5);
+			float axe=12.;
+			if (origine.x+origine.y>.0) {
+				vec2 local=origine*(pas_tuile+2.)+(pixel-bloc*pas_tuile)+1.;
+				axe=textureLod(chemins,local/vec2(textureSize(chemins,0)),0.).r*12.;
+			}
 			ecart=mix(ecart,axe,smoothstep(1.,11.,min(marge_pistes.x,marge_pistes.y)));
 		}
 		// Au droit du pont les deux sols partagent la même vue de dessus.

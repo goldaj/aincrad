@@ -14,6 +14,7 @@ sys.path.insert(0, str(RACINE / "outils"))
 from atelier3d.commun import scene_assets  # noqa: E402
 sys.path.insert(0, str(RACINE / "outils/plateau"))
 from contacts_002 import produire as controler_sol_002  # noqa: E402
+from pavage_002 import Plan as Pavage  # noqa: E402
 
 SOURCES = RACINE / "sources/horunka"
 ART = RACINE / "jeu/art"
@@ -106,18 +107,15 @@ def verifier_traversee(art=ART):
 
 def verifier_pistes(chemin, vallee):
     """Le champ R8 garde un centre lisible dans les quatre directions des croisements."""
-    donnees = chemin.read_bytes()
-    x0, z0, w, h = struct.unpack_from("<iiII", donnees)
-    pixels = zlib.decompress(donnees[16:])
-    if len(pixels) != w * h or min(w, h) <= 0:
-        raise ValueError("Dimensions du champ des chemins d’Urbus")
+    atlas = Pavage(chemin.read_bytes())
+    x0, z0, w, h = atlas.x, atlas.z, atlas.w, atlas.h
     n = 0
     for cle in vallee["pistes"]:
         for x, z, _ in vallee["pistes"][cle]:
             if cle in ("vallon", "desert") and x < x0:
                 continue
             i, j = math.floor((x - x0) * 2), math.floor((z - z0) * 2)
-            if not (0 <= i < w and 0 <= j < h) or pixels[j * w + i] * 12 / 255 > 0.68:
+            if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > 0.68:
                 raise ValueError(f"Axe hors de la chaussée {cle} en {x}, {z}")
             n += 1
     for voie in vallee["marome"]["acces"] + vallee["marome"]["rues"]:
@@ -127,7 +125,7 @@ def verifier_pistes(chemin, vallee):
                 raise ValueError("Segment de rue vide à Marome")
             for k in range(pas+1):
                 i, j = math.floor((x-x0+(a-x)*k/pas)*2), math.floor((z-z0+(b-z)*k/pas)*2)
-                if not (0 <= i < w and 0 <= j < h) or pixels[j*w+i] * 12 / 255 > 1.14:
+                if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > 1.14:
                     raise ValueError("Sentier de Marome interrompu dans le champ des chemins")
                 n += 1
     print(n, "points du champ des chemins d’Urbus vérifiés.")

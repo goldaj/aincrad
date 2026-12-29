@@ -7,29 +7,18 @@ vectoriels dans Godot et suivent le joueur aux différentes échelles.
 
 import argparse
 import json
-import zlib
-from struct import pack
 from pathlib import Path
 from math import cos, sin, tau
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from pavage_002 import Plan, emballer
 from urbus_plan import CONTOUR, EST, SUD, Quartier, contient
 
 
-def fond(plan):
-    q = Quartier()
-    # Les poses et les lampes viennent de Blender. Les données géographiques
-    # doivent encore coïncider avec la V1 au moment du contrôle du fond.
-    attendu = q.plan()
-    attendu["centre"] = list(attendu["centre"])
-    for cle, valeur in attendu.items():
-        if cle not in {"lumieres", "motifs"} and plan.get(cle) != valeur:
-            raise ValueError(f"Rebâtir les volumes d’Urbus avant le fond du plan ({cle})")
-    x0, z0 = np.min(CONTOUR, axis=0)
-    x1, z1 = np.max(CONTOUR, axis=0)
-    x, z = np.arange(x0, x1) + 0.5, np.arange(z0, z1)[:, None] + 0.5
+def _ombrer(q, x, haut, bas):
+    z = np.arange(haut, bas)[:, None] + 0.5
     i, j = EST.searchsorted(x) - 1, SUD.searchsorted(z) - 1
     a, b = (x - EST[i]) / (EST[i + 1] - EST[i]), (z - SUD[j]) / (SUD[j + 1] - SUD[j])
     # Même diagonale que le terrain et son contact dans la scène.
@@ -44,7 +33,29 @@ def fond(plan):
     relief = 1.0 + ombre + 0.23 * altitude
     encre = np.asarray([27, 60, 62]) * relief[:, :, None]
     encre += np.array([4.0, 4.0, 0.5]) * np.cos(h[:, :, None] * 1.57)
-    terrain = Image.fromarray(encre.clip(0, 255).astype("uint8"))
+    return Image.fromarray(encre.clip(0, 255).astype("uint8"))
+
+
+def fond(plan):
+    q = Quartier()
+    # Les poses et les lampes viennent de Blender. Les données géographiques
+    # doivent encore coïncider avec la V1 au moment du contrôle du fond.
+    attendu = q.plan()
+    attendu["centre"] = list(attendu["centre"])
+    for cle, valeur in attendu.items():
+        if cle not in {"lumieres", "motifs"} and plan.get(cle) != valeur:
+            raise ValueError(f"Rebâtir les volumes d’Urbus avant le fond du plan ({cle})")
+    x0, z0 = np.min(CONTOUR, axis=0)
+    x1, z1 = np.max(CONTOUR, axis=0)
+    # Une ligne de rappel de chaque côté conserve le gradient central.
+    # Les bords externes gardent la différence unilatérale de numpy.gradient.
+    terrain = Image.new("RGB", (x1 - x0, z1 - z0))
+    x = np.arange(x0, x1) + 0.5
+    for debut in range(z0, z1, 128):
+        fin = min(z1, debut + 128)
+        haut, bas = max(z0, debut - 1), min(z1, fin + 1)
+        bande = _ombrer(q, x, haut, bas)
+        terrain.paste(bande.crop((0, debut - haut, len(x), fin - haut)), (0, debut - z0))
 
     def pixel(x, z):
         return round(x - x0), round(z - z0)
@@ -159,8 +170,10 @@ def distance_pistes(q):
             t = np.clip((dx * x + dz * z) / (dx * dx + dz * dz), 0., 1.)
             distance = np.hypot(x - dx * t, z - dz * t) * (4.76 / largeur)
             np.minimum(resultat[j, i], distance, out=resultat[j, i])
-    brut = np.rint(resultat * (255. / 12.)).astype("u1")
-    return pack("<iiII", x0, z0, len(xs), len(zs)) + zlib.compress(brut.tobytes())
+    resultat *= 255. / 12.
+    brut = np.rint(resultat, out=resultat).astype("u1")
+    del resultat
+    return emballer(x0,z0,brut)
 
 
 def main():
@@ -179,8 +192,8 @@ def main():
     champ = jeu / "monde/chemins_urbus.bin"
     donnees = distance_pistes(Quartier())
     if args.verifier:
-        lu = champ.read_bytes()
-        if lu[:16] != donnees[:16] or zlib.decompress(lu[16:]) != zlib.decompress(donnees[16:]):
+        # Accepter les différents niveaux de compression d’un même atlas.
+        if vars(Plan(champ.read_bytes())) != vars(Plan(donnees)):
             raise SystemExit("Champ de distance des pistes à régénérer")
     else:
         champ.write_bytes(donnees)
