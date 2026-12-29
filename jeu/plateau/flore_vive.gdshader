@@ -143,6 +143,13 @@ void fragment() {
 		// et de la mousse du modèle suivant avec le même échantillon de bois.
 		vec3 loin=vec3(.0);
 		if (proche_releve>.0) loin=pied_moyen(base,peau.albedo,hauteur,dore,hasard);
+		if (pierre && abs(monde.z-1702.)<24. && abs(monde.x+204.)<21.) {
+			// Éclats calcaires de la prairie ouest. La mousse reste au collet.
+			float clair=1.-smoothstep(.53,1.,length((monde.xz-vec2(-204.,1702.))/vec2(19.,23.)));
+			float pli=clamp(.05+.13*grain+.72*dot(base,vec3(.3,.56,.14)),.087,.491);
+			base=mix(base,pli*vec3(1.09,.908,.813),clair);
+			mousse*=1.-.946*clair;
+		}
 		if (mousse>.0) {
 			Surface tapis;
 			if (pierre) tapis=strate(8.,monde*1.295,n);

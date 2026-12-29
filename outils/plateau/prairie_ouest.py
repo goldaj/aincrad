@@ -58,6 +58,67 @@ HAUTEURS = {
     "Croissant": (-3533.0, 2050.0, 75.61, 61.0, 23.0, 38.0, 28.83, 4, (8, 9, 18, 19), 36, "Croissant du soir"),
     "Aloes": (-3362.0, 1433.0, 71.7, 53.0, 56.0, 48.0, -20.0, 5, (5, 7, 13, 16, 19), 52, "Bois des alisiers"),
     "Embrun": (-3400.0, 1783.0, 62.2, 40.0, 43.0, 40.0, 27.0, 5, (0, 1, 2, 14, 18), 39, "Îlot des embruns"),
+    # Les quatre profils de l'éclaircie, de l'est vers l'ouest.
+    "Aurore": (
+        -2701.9,
+        2435.0,
+        57.83,
+        65.3,
+        46.6,
+        43.72,
+        22.932,
+        5,
+        (9, 8, 1, 1, 5, 14),
+        86,
+        "Haut pré de l’aurore",
+    ),
+    "Ardoises": (
+        -2961.61,
+        2305.0,
+        44.38,
+        41.29,
+        21.67,
+        22.56,
+        -3.237,
+        5,
+        (8, 9, 10, 8, 1, 13),
+        43,
+        "Jardin des ardoises",
+    ),
+    "Brume": (
+        -3208.71,
+        2529.0,
+        55.74,
+        52.4,
+        32.01,
+        27,
+        -0.11,
+        5,
+        (2, 7, 13, 16, 19),
+        62,
+        "Les îles de la brume",
+    ),
+    "Merisiers": (
+        -3193.69,
+        2149.0,
+        34.93,
+        35.18,
+        28.1,
+        19.71,
+        -2.433,
+        5,
+        (14, 15, 16, 17, 19, 19),
+        105,
+        "Rond des merisiers",
+    ),
+}
+# Le manteau se resserre vers la périphérie. Vue d'en bas, la ligne de
+# cime du verger proche descend avant la lèvre, celle du bois reste haute.
+CIMES = {
+    "Aurore": (13.71, 0.741),
+    "Ardoises": (8.419, 0.566),
+    "Brume": (7.331, 0.698),
+    "Merisiers": (5.967, 0.692),
 }
 # Positions locales des astres. La dernière valeur vaut un pour les croissants.
 ASTRES = {
@@ -118,11 +179,18 @@ def peupler(sites):
             u, v = hasard.uniform(-w, w), hasard.uniform(-d, d)
             if not libre(u, v) or not 0.26 < hypot(u / w, v / d) < 0.871:
                 continue
+            if nom in CIMES and hypot(u / w, v / d) > CIMES[nom][1]:
+                continue
             if nature in (4, 6) and hypot(u / w, v / d) < 0.696:
                 continue
             espece = ARBRES[hasard.choice(palette)]
             r = hasard.uniform(1.14, 2.411) if nature == 6 else hasard.uniform(1.079, 3.281)
             e = min(hasard.uniform(0.82, 1.29) * r, (89.0 - y) / espece.hauteur)
+            if nom in CIMES:
+                haut, levere = CIMES[nom]
+                marge = hypot(u / w, v / d) / levere
+                e = min(e * 1.381, haut * (1.0 - 0.53 * marge**3) / espece.hauteur)
+                r = min(e * 1.267, r)
             if any(hypot(u - a[1], v - a[2]) < 0.827 * (a[3] + r) for a in arbres):
                 continue
             arbres.append(

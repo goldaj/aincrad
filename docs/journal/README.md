@@ -703,6 +703,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant.** Trois vues réalisées dans la scène 3D en Ultra, présentées avec l’image correspondante de l’animé. Une attente fixe laissait des ombres portées sur un sol sans arbres. L’outil de visée vérifie désormais la fin des chargements. Les prises de vue ponctuelles ne renseignent pas la fluidité de la marche.
 
+**Assistant.** Reprise des deux prés de l’ouest. Les [quatre horizons et la traversée](../plateau/terrain.md) et les [lames d’herbe](../plateau/flore.md#luzerne-et-épis-au-couchant) sont visibles depuis le sol. Deux nouveaux couples présentés en Ultra, soit 36 rapprochements pour 30 images distinctes. Les différences de pente, de végétation et de silhouette sont consignées avec les vues. Les 45 sondes de parcours et d’appui ne valent pas validation artistique.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

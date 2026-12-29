@@ -111,6 +111,18 @@ void vertex() {
 			if (famille==4) poussant*=.614+.79*pre.y-.217*taillis;
 			poussant*=1.-taillis*(.137*biome.x+.198*biome.y);
 			float fauche=smoothstep(3.28,4.18,distance(territoire,vec2(25.,-4058.)));
+			// Les fétuques et la luzerne occupent les creux. Les grandes
+			// hampes communes reprennent leur hauteur en bord de champ.
+			vec2 clair=pied-vec2(-203.6,1695.3);
+			if (dot(clair,clair)<625.) {
+				float bassin=length(vec2((clair.x+clair.y*.081)*.317,clair.y*.101));
+				float libre_pre=smoothstep(.417,1.42,bassin+.076*nappe);
+				float fleurs=1.-smoothstep(8.,21.,length(clair));
+				poussant*=mix(1.,mix(.128,.642,libre_pre),fleurs);
+				if (famille==3) poussant*=mix(1.,.107+.71*libre_pre,fleurs);
+			}
+			vec2 epis=pied-vec2(-132.79,1846.633);
+			if(dot(epis,epis)<441.) poussant*=mix(.248,1.,smoothstep(8.7,20.74,length(epis)));
 			float hauteur=h*poussant*densite*(.371+.629*fauche);
 			float pas=1.-smoothstep(.071,.621,distance(marcheur.xz,pied));
 			pas*=1.-smoothstep(.02,1.349,abs(base-marcheur.y));

@@ -326,6 +326,9 @@ def relief(masque):
         h += bord * libre * (.165 * rythme + (.45 + .85 * bois_ouest) * onde) * (1 - .93 * route)
         if v.max() > 1100 and v.min() < 2280:
             h += collines_ouest(u, v)
+        if v.max()>1685 and v.min()<2295:
+            from coteaux_ouest import ondulations
+            h+=ondulations(u,v)
         if v.max() > -1830 and v.min() < -1757:
             h = epaulement(u, v, h)
         if z.max() > 2270 and z.min() < 2600:
@@ -383,6 +386,9 @@ def sente_ouest(masque):
         dist = np.hypot(x-dx*t, z-dz*t)
         r = 1.8 + .33*np.sin(.32*x+.178*z+k)
         passage = lisse((r+.98-dist)/1.96)*lisse((len(axe)-1-k-t)/2.5)
+        # La voie de terre se perd dans le pré avant le premier col.
+        # Son empreinte résiduelle étroite continue à guider le marcheur.
+        passage *= 1. - .916*lisse((z+b-1724.)/33.6)
         masque[j:m,i:l,0] = np.maximum(masque[j:m,i:l,0], np.rint(247*passage))
 
 def construire():
