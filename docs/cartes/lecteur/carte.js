@@ -46,7 +46,7 @@ const Carte=(()=>{
   function ajuster(ligne){
     const x=ligne.map(v=>v[0]),y=ligne.map(v=>v[1]);
     const g=min(...x),h=min(...y),w=max(...x)-g,b=max(...y)-h;
-    const k=min((large-100)/max(1,w),(haut-130)/max(1,b))/projection(large,haut,{k:1,x:0,y:0}).s;
+    const k=min((large-100)/max(1,w),(haut-(opts.circuit?166:130))/max(1,b))/projection(large,haut,{k:1,x:0,y:0}).s;
     viser(g+w/2,h+b/2,borne(k,1,128));
   }
   function entree(p){
@@ -101,6 +101,19 @@ const Carte=(()=>{
       const cotes=[[x+seuil,y-c/2],[x-b-seuil,y-c/2],[x-b/2,y-seuil-c],[x-b/2,y+seuil]];
       if(x>w*.58)[cotes[0],cotes[1]]=[cotes[1],cotes[0]];
       let a=cotes.find(([v,q])=>v>=5&&q>=4&&v+b<=w-5&&q+c<h&&!inter(v,q,b,c));
+      if(!a&&actif&&opts.circuit){
+        for(const dr of [0,1,-1,2,-2,3,-3]){
+          for(const sens of [x>w*.5?-1:1,x>w*.5?1:-1]){
+            const p=borne(x+seuil*sens-(sens<0?b:0),5,max(5,w-b-5));
+            const z=borne(y-c/2+dr*(c*.49+6*u),5,max(5,h-c-5));
+            if(inter(p,z,b,c))continue;
+            a=[p,z];
+            g.strokeStyle="#ffefc4";g.lineWidth=1.5*u;
+            g.beginPath();g.moveTo(x,y);g.lineTo(borne(x,p,p+b),borne(y,z,z+c));g.stroke();break;
+          }
+          if(a)break;
+        }
+      }
       if(!a&&actif&&!opts.circuit)a=[borne(x+seuil,5,max(5,w-5-b)),borne(y+17,5,max(5,h-c-5))];
       if(!a)continue;
       const [v,q]=a;

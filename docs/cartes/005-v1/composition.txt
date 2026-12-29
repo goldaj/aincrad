@@ -18,19 +18,19 @@ p cafe 145 -84 boutique 8 3 21/39 10|Café de la couronne|L’auvent donne sur l
 p shiyaya -700 -2650 hameau 155 1 69/65 4,9,22|Shiyaya|Des maisons basses se groupent autour de la petite hauteur verte. Les ruines restent visibles par les brèches de la haie.
 p bains -768 -2691 thermes 5 3 38/71 4,9,22,C107,C108|Bains de Shiyaya|Le sol poli se creuse du côté de la cuve. Des dalles carrées arrêtent le bord du jardin.
 p mort 1960 -1630 bois 290 2 61/59 12,23|Bois mort|Les troncs blancs bordent une chaussée bleutée qui se dégage avant les dernières terres grises.
-p mur 3600 -3010 mur 48 2 75/65 12,13,C110|Mur à prises|Au contact du rebord oriental, le regard vers le nord rencontre les blocs. Les prises débouchent sur un chemin en retrait.
-p dedale 3210 -3600 labyrinthe 540 1 79/72 12,13,14,25,C109|Grand dédale|Les murs rayonnent sur 540 m vers les terres. Les deux extrémités de l’enceinte butent sur le rebord.
-p bas 2870 -3190 porte 12 2 60/40 14|Grande porte basse|Le portail de pierre s’ouvre au terme du chemin entre les murs.
+p mur 3585.21 -3215.55 mur 16 2 75/65 12,13,C110|Mur à prises|Au contact du rebord oriental, le regard vers le nord rencontre les blocs. Les prises débouchent sur un chemin en retrait.
+p dedale 3201.28 -3590.22 labyrinthe 536.45 1 79/72 12,13,14,25,C109|Grand dédale|Les murs rayonnent sur 536 m vers les terres. Les deux extrémités de l’enceinte butent sur le rebord.
+p bas 3140.86 -3487.81 porte 4.5 2 60/40 14|Grande porte basse|La voie basse louvoie entre les murs et atteint les grands battants au pied du fût, côté sud-ouest.
 p balcon 3360 -3360 balcon 19 3 48/63 13|Belvédère du rempart|À la sortie de l’escalier, le balcon surplombe la terre grise et le bord du plateau.
-p haut 3170 -3480 porte 5 3 42/49 13,14|Petite porte haute|Le chemin de ronde rejoint le fût au-dessus de l’entrée de plain-pied.
-p tour 3150 -3500 tour 15.24 1 78/70 14,17,18,19,20,C111,C112,C269,C270,C273|Tour du nord-est|Les 300 pieds de hauteur et le rapport de un à trois donnent un cylindre étroit de 30,48 m. La salle de 30 m laisse très peu de place aux parois.
+p haut 3162.19 -3490.86 porte 2.6 3 42/49 13,14|Petite porte haute|Le chemin de ronde rejoint le fût au-dessus de l’entrée de plain-pied.
+p tour 3150 -3500 tour 15.24 1 78/70 14,17,18,19,20,C111,C112,C268,C269,C270,C271,C272,C273|Tour du nord-est|Les 300 pieds de hauteur et le rapport de un à trois donnent un cylindre étroit de 30,48 m. La salle de 30 m laisse très peu de place aux parois.
 p arches -3330 -1490 ruine 125 2 5/10 -|Arches des échos|Le double aqueduc effondré s’arrête aux abords d’un étroit talweg. Les pilastres du bas restent accessibles.
 p forum -2680 1405 arene 97 2 7/12 -|Forum des tailleurs|Les premiers gradins sont ensevelis sous les éclats de marbre. Des boutiques abandonnées ouvrent sur une galerie courbe.
 p verriere 3460 820 ruine 118 2 8/12 -|La verrière fendue|Entre les piliers couchés, des éclats turquoise signalent l’emplacement d’une serre.
 p fouilles 2040 2480 tentes 42 2 5/10 -|Les fouilles du midi|Quelques abris sur le bord d’un quadrillage de murs préservent un vide pour les baies voûtées.
 p citerne -1630 -3860 bassin 30 2 6/11 -|Citerne des arcs|Seules deux marches de l’escalier se perdent dans l’eau. Les autres rejoignent un ancien passage de service.
 p four -3950 120 puits-noir 31 2 4/9 -|Les fours brisés|D’anciens évents s’ouvrent entre des poteries de briques noircies. La dernière salle regarde vers l’ouest.
-r dalles 7 seuil 140,4270 510,4180 karluin 640,3190 180,2680 680,1880 460,1220 0,610 mananarena 510,-320 1330,-980 mort 2420,-1990 2600,-2630 bas 2870,-3330 3010,-3340 3040,-3430 tour|De la porte au labyrinthe
+r dalles 7 seuil 140,4270 510,4180 karluin 640,3190 180,2680 680,1880 460,1220 0,610 mananarena 510,-320 1330,-980 mort 2420,-1990 2600,-2630 2789.03,-3127.14 2857.51,-3204.07 2803.67,-3259.78 2761.45,-3318.49 2794.63,-3338.99 2833.66,-3284.7 2866,-3249.53 2919.31,-3303.7 2978.49,-3255.6 3042,-3221.12 3072.51,-3291.82 3007.87,-3329.03 2953.42,-3380.01 2983.16,-3405.23 2945.44,-3462.38 3013.43,-3496.35 3051.02,-3443.52 3097.41,-3407.71 3116.21,-3440.73 3154.18,-3424.8 3162.94,-3455.57 3140,-3464 bas tour|De la porte au labyrinthe
 r rue 5 karluin 560,3730 catacombes|La rue de l’escalier
 r souterrain 3 catacombes chapelle -225,2990 -180,2480 254,2450 470,2000 -190,1620 -370,1230 -30,920 remontee|Sous la ville et la mine
 r sentier 4 remontee -80,230 mananarena|Sortie des profondeurs
@@ -40,7 +40,7 @@ r chemin 5 mananarena -310,-550 -200,-1420 -690,-2040 shiyaya|Vers les bains du 
 r sentier 3 shiyaya -1220,-2990 -1180,-3510 citerne|Le chemin des citernes
 r chemin 5 shiyaya -1850,-2150 -2290,-1610 arches -3580,-620 four -3210,700 forum -1640,1940 180,2680|Le tour des vestiges
 r sentier 4 vieux 1850,3120 fouilles 2980,1820 verriere 3120,-280 2460,-940 mort|La couronne des ateliers
-r dalles 4 2420,-1990 3060,-2470 mur balcon haut tour|Le chemin de ronde
+r dalles 4 2420,-1990 3060,-2470 3450,-2945 3586,-3150 mur 3548,-3218 3460,-3274 balcon 3270,-3390 3238,-3430 haut tour|Le chemin de ronde
 f arcade 7 -3680,-1310 arches -2870,-1720 -2180,-1430
 f mur 4 303,3540 300,3490 415,3490 415,3590 340,3590
 f mur 3 560,3422 585,3422 585,3440

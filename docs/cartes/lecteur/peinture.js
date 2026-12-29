@@ -236,6 +236,29 @@ const Peinture=(()=>{
         g.restore();
       }
     }
+    if(d.etage===5){
+      // La corde à l'arrière du demi-cercle rejoint exactement les deux bords.
+      // Les galeries de la voie basse interrompent les parois, puis le chemin
+      // de ronde passe sur les murs à une autre hauteur.
+      const {x,y,rayon:r}=d.sites.find(p=>p.id==="dedale");
+      if(vue(x,y,r+18)){
+        const a=atan2(y,x)+PI/2,h=alea(hache(x,y,d.etage)),pas=r/14;
+        at(x,y);
+        for(let i=2;i<=14;i++){
+          const q=pas*i,nb=i===14?1:3+floor(i*.56);
+          for(let j=0;j<nb;j++){
+            const u=a+PI*j/nb,b=a+PI*(j+1)/nb,f=i===14?b:b-12/q;
+            disc(1.7,2.4,q,"#534544",i===14?12:8,u,f);
+            disc(0,0,q,"#ead1a2",i===14?8:4,u,f);
+            const e=h(u+.03,f-.03);
+            line(q*cos(e),q*sin(e),(q-pas)*cos(e),(q-pas)*sin(e),"#6d5851",7);
+            line(q*cos(e),q*sin(e),(q-pas)*cos(e),(q-pas)*sin(e),"#dbc796",4);
+            if(i%3===0)disc(q*cos(e),q*sin(e),3.7,"#fbdfb2");
+          }
+        }
+        end();
+      }
+    }
     for(const v of d.voies){
       if(v.mode==="combiné")continue;
       const p=v.trace,w=v.largeur;
@@ -250,6 +273,15 @@ const Peinture=(()=>{
       }
       const chaussée=v.mode==="rue"||v.mode==="dalles", fin=v.mode==="sentier";
       const lw=max(w,(fin?1.18:2.08)*(options.impression||1)/s);
+      if(d.etage===5&&v.etapes.includes("haut")){
+        const mur=d.sites.find(p=>p.id==="mur"),i=p.findIndex(([x,y])=>x===mur.x&&y===mur.y);
+        if(i!==-1){
+          const eleve=p.slice(i);
+          segment(eleve.map(([x,y])=>[x+4.5,y+5.5]),"#3c2938a1",lw*2.7);
+          segment(eleve,"#544857",lw*2.4);segment(eleve,"#f1c697",lw*1.93);
+          if(s>.5){g.setLineDash([.7,2]);segment(eleve,"#5a4347",lw*2.24);g.setLineDash([]);}
+        }
+      }
       segment(p,"#4f3d37a8",lw*1.48);
       segment(p,chaussée?"#bba894":fin?"#c19a61":"#d49c59",lw*1.21);
       const brique=chaussée&&(d.etage===47||d.etage===56&&v.titre.includes("brique"));
@@ -561,27 +593,26 @@ const Peinture=(()=>{
           for(let i=-2;i<=2;i++)for(let j of [-1,1])toit(i*r*.34,j*r*.45,r*.29,r*.3,0,i%2?P.rouge:P.pale);
           break;
         case "mur":
+          if(d.etage===5){
+            at(0,0,.71);
+            for(let i=0;i<3;i++){
+              box(-r,-4+i*2.7,r*2,2.7,"#685758");
+              for(let j=0;j<10;j++){
+                const u=-r+3.1*j+i%2;
+                box(u,-3.9+i*2.7,2.97,2.47,i===0?"#fae3b5":"#ccb687");
+                if(i===2){
+                  const v=u+.5+h(.2,1.3);
+                  disc(v,4.7,.45,"#532f24");disc(v,4.35,.42,"#ffe7bb");
+                }
+              }
+            }
+            end();break;
+          }
           segment([[-r,-.44*r],[0,0],[.62*r,.71*r]],"#594d53",9);
           segment([[-r,-.44*r],[0,0],[.62*r,.71*r]],"#d0bb92",6);
           break;
         case "labyrinthe":
-          if(d.etage===5){
-            const a=atan2(y,x)+PI/2-.022;
-            for(let i=2;i<=14;i++){
-              const q=r*i/14;
-              const nb=i===14?1:3+floor(i*.56);
-              for(let j=0;j<nb;j++){
-                const u=a+PI*j/nb,b=a+PI*(j+1)/nb;
-                const f=i===14?b:b-12/q;
-                disc(1.7,2.4,q,"#534544",i===14?12:8,u,f);
-                disc(0,0,q,"#ead1a2",i===14?8:4,u,f);
-                const e=h(u,f);
-                line(q*cos(e),q*sin(e),(q-38)*cos(e),(q-38)*sin(e),"#6d5851",7);
-                line(q*cos(e),q*sin(e),(q-38)*cos(e),(q-38)*sin(e),"#dbc796",4);
-              }
-            }
-            break;
-          }
+          if(d.etage===5)break;
           for(let i=1;i<=9;i++){
             const a=h(0,T),q=r*i/10;
             disc(0,0,q,"#534544",r*.052,a,a+T-.24);
@@ -619,6 +650,21 @@ const Peinture=(()=>{
             poly(polygone(x,y,r,5),ardoise);
             couronne(x,y,r,5,-PI*.5);
             dome(x,y,r*.47,P.fer,5);
+          }else if(d.etage===5){
+            // Chambre supérieure vue en coupe, à l'intérieur du fût étroit.
+            disc(x+2.8,y+4.8,r+.6,ombre);disc(x,y,r,"#bdb9ac");disc(x,y,15,"#26303b");
+            disc(x,y,14.4,"#121c2c");disc(x,y,13.8,"#7794a1",.18);
+            for(let q of [2.4,6,9.65,10,10.35,12.5])disc(x,y,q,"#72a2b3",q===10?.24:.08);
+            for(let i=0;i<16;i++){
+              at(x,y,i*T/16);
+              line(0,-2.4,0,-13.8,i%2?"#7d92ac":"#9de9ef",.12);
+              if(i%2===0)box(-.48,-12,.96,.96,"#e4faff");end();
+            }
+            step(x-1.5,y-1.6,1.9,3.2,9);
+            disc(x+1.5,y,1.3,"#b6abba");disc(x+1.5,y,.28,pierre);
+            for(let i=0;i<12;i++){
+              at(x+1.5,y,i*T/12);line(0,.3,0,1.3,"#675451",.09);end();
+            }
           }else if(d.etage===74)tour(x,y,r,true);
           else if(d.etage===75){
             disc(x+r*.22,y+r*.24,r,ombre);disc(x,y,r,"#101a2d");

@@ -88,6 +88,16 @@ function relations({a,h,grille,sols}){
       assert.equal(p("camp-sud").rayon,25);
       assert.equal(a.objets.filter(([k,x,y])=>k==="tente"&&Math.hypot(x-p("camp-sud").x,y-p("camp-sud").y)<25).length,19);
       break;
+    case 5:{
+      for(const entree of ["bas","haut"])assert.ok(Math.abs(dist("tour",entree)-p("tour").rayon)<.01,"Porte écartée du fût");
+      const {x,y,rayon:r}=p("dedale");
+      assert.ok(Math.abs(Math.hypot(x,y,r)-a.rayon)<.01,"Corde du mur avant la limite du disque");
+      assert.ok(Math.abs(r-1609.344/3)<.01,"Rayon du dédale");
+      assert.ok(dist("mur","dedale")>=r-1&&dist("mur","dedale")<=r+1);
+      const haute=a.voies.find(v=>v.etapes.includes("haut")&&v.mode!=="combiné");
+      assert.ok(haute.etapes.indexOf("mur")<haute.etapes.indexOf("balcon")&&haute.etapes.indexOf("balcon")<haute.etapes.indexOf("haut"));
+      break;
+    }
     case 46:assert.equal(dist("coude","sortie"),30);break;
     case 47:
       assert.equal(dist("floria","portail"),0);
