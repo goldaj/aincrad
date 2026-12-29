@@ -77,15 +77,50 @@ func seuil_galerie() -> void:
 		var ecart:=attendu.distance_to(joueur.position)
 		noter(joueur.is_on_floor() and ecart<.12,"ressaut" if sens>0. else "sortie du portique",ecart)
 
+func liaison(noms:PackedStringArray,poses:Dictionary) -> void:
+	# La capsule parcourt les segments sans replacer le joueur au virage.
+	# La cote du dernier point tient compte des appuis et des seuils.
+	if noms.size()<2:
+		erreurs+=1
+		push_error("La traversée exige deux poses ou plus.")
+		return
+	var debut:Array=poses[noms[0]]
+	joueur.placer(Vector3(debut[0],debut[1]-Marche.YEUX,debut[2]),0.,0.)
+	for i in 12:
+		await physics_frame
+		joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+	var trajet:=noms.duplicate()
+	for i in range(noms.size()-2,-1,-1): trajet.append(noms[i])
+	for j in range(1,trajet.size()):
+		var p:Array=poses[trajet[j]]
+		var but:=Vector3(p[0],p[1]-Marche.YEUX,p[2])
+		var distance:=joueur.position.distance_to(but)
+		for i in ceili(65.+distance/(dt*3.1)):
+			var cap:=but-joueur.position
+			cap.y=0.
+			if cap.length()<.046: break
+			await physics_frame
+			joueur.avancer(cap.normalized(),minf(4.1,cap.length()*6.9),dt)
+		for i in 11:
+			await physics_frame
+			joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
+		var ecart:=but.distance_to(joueur.position)
+		noter(joueur.is_on_floor() and ecart<.149,"trajet "+trajet[j-1]+" → "+trajet[j],ecart)
+		if ecart>=.149: return
+
 func examiner() -> void:
+	var anomalies:=preload("res://anomalies.gd").new()
+	OS.add_logger(anomalies)
 	var serie:String=get_script().resource_path.get_base_dir().path_join("cotes.json")
 	var noms:=PackedStringArray()
+	var relier:=PackedStringArray()
 	var jardins:=false
 	var stele:=false
 	var galerie:=false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--serie="): serie=a.trim_prefix("--serie=")
 		elif a.begins_with("--vues="): noms=a.trim_prefix("--vues=").split(",",false)
+		elif a.begins_with("--relier="): relier=a.trim_prefix("--relier=").split(",",false)
 		elif a=="--jardins": jardins=true
 		elif a=="--stele": stele=true
 		elif a=="--galerie": galerie=true
@@ -94,11 +129,11 @@ func examiner() -> void:
 			quit(2)
 			return
 	var poses:Variant=JSON.parse_string(FileAccess.get_file_as_string(serie))
-	if not poses is Dictionary or (noms.is_empty() and not jardins and not stele and not galerie):
+	if not poses is Dictionary or (noms.is_empty() and relier.is_empty() and not jardins and not stele and not galerie):
 		push_error("Indiquer --vues=a,b ou --jardins et une série de poses absolues lisible.")
 		quit(2)
 		return
-	for id in noms:
+	for id in noms+relier:
 		if not poses.has(id) or not poses[id] is Array or poses[id].size()!=6:
 			push_error("Pose inconnue ou incomplète "+id)
 			quit(2)
@@ -120,6 +155,7 @@ func examiner() -> void:
 			joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
 		var ecart:=cible.distance_to(joueur.position)
 		noter(joueur.is_on_floor() and ecart<.15 and joueur.accessible(joueur.position,false),id,ecart)
+	if not relier.is_empty(): await liaison(relier,poses)
 	if stele: await marches_stele()
 	if galerie: await seuil_galerie()
 	if jardins:
@@ -143,4 +179,6 @@ func examiner() -> void:
 	village.queue_free()
 	await process_frame
 	await process_frame
-	quit(1 if erreurs else 0)
+	OS.remove_logger(anomalies)
+	var bilan_logs:Dictionary=anomalies.bilan()
+	quit(1 if erreurs or bilan_logs.shaders or bilan_logs.scripts else 0)

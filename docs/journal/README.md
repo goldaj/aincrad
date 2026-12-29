@@ -636,6 +636,18 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 
 **Assistant, 29 décembre, vers 13 h 37 UTC.** Lecture des quatre ajouts à la [révision du corpus](https://github.com/goldaj/aincrad-visual-references/tree/27e5e8fed3cc8a50e8a425556fc047bb6ec290d5). Les vues de la destruction, du sommet et du disque isolé ne changent pas les 55 références du 001. Sur les 293 images présentes, le contrôle du catalogue et la lecture visuelle sont distincts. Reprise de la [promenade sud et des deux plongées](../plateau/bati.md#de-la-promenade-sud-au-palais--deux-plongées-du-29-décembre-2026). Le contrôle supplémentaire porte sur l’avenue, le retour sous l’arc du belvédère et l’îlot ouest. Les réserves de perspective et de densité sont maintenues. La vue rapprochée du marché sera travaillée sur le côté est de l’avenue, dans l’emprise du repère de l’arche. Les anciens étals entraient dans la tour. Aucune modification du plan partagé.
 
+**Utilisateur, 29 décembre, vers 14 h UTC.** Demande une estimation du travail en cours.
+
+**Assistant.** Estimation de 40 % pour cette passe. Sur les 55 vues examinées du 001, neuf concernent le souterrain reporté et cinq le socle ou les cartes. Les 19 couples alors consultables correspondaient à 14 des 41 plans de décor, plusieurs montrant le même lieu sous un autre angle. La part estimée comprend la préparation et les reprises en cours.
+
+**Utilisateur.** Confirme la poursuite du travail.
+
+**Assistant.** La [rue aux auvents et le comptoir](../plateau/bati.md#la-rue-aux-auvents-et-le-comptoir-sous-la-toile-bleue) ont porté la comparaison à 21 couples pour 16 sources distinctes. Les ombres et la lecture à deux angles sont contrôlées dans la même rue. Les ajustements locaux de lumière restent dans les décors du 001. La carte et la livraison communes restent hors du chantier.
+
+**Utilisateur, 29 décembre, vers 14 h 17 UTC.** Confirme son absence et demande la poursuite en autonomie sans sollicitation, y compris après une éventuelle interruption de quota.
+
+**Assistant.** Maintien du travail en arrière-plan, des sauvegardes par petits lots sur la branche du 001 et de la réserve demandée.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

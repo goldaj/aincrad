@@ -28,6 +28,7 @@ var noms := PackedStringArray()
 var banques := PackedStringArray()
 var escaliers := {}
 var palettes := {}
+var rues:=preload("res://plateau/soleil_de_rue.gd").new()
 var chargements := {}
 var retenues := {}
 var visibles := {}
@@ -92,6 +93,7 @@ func initialiser(paysage: Node3D) -> void:
 
 func regler(o: Dictionary) -> void:
 	options=o.duplicate()
+	rues.ajuster(o,monde.ambiance.soleil.global_basis.z)
 	var q:=Portees.niveau(o)
 	horizon=float(o.horizon)
 	pres=minf(horizon,Portees.etendre([32.,43.,56.,86.,118.][q],o))
@@ -195,6 +197,7 @@ func suspendre() -> void:
 	for i:int in contacts.keys(): _rendre_appui(i)
 	restitutions+=palettes.size()
 	palettes.clear()
+	rues.vider()
 	dernier_oeil=Vector3.INF
 	dernier_pied=Vector3.INF
 
@@ -320,7 +323,7 @@ func _monter(i: int,niveau: int) -> bool:
 		var objet:=MultiMeshInstance3D.new()
 		objet.name=nom
 		objet.multimesh=lot
-		objet.material_override=monde.enduit
+		objet.material_override=rues.obtenir(banques[j],monde,options)
 		_ombre(objet,niveau)
 		noeud.add_child(objet)
 		if nom.begins_with("Eolienne"):
@@ -373,6 +376,7 @@ func _cibler(oeil: Vector3,force: bool) -> void:
 	for cle: String in palettes.keys():
 		if not retenues.has(cle):
 			palettes.erase(cle)
+			rues.rendre(cle)
 			restitutions+=1
 	# Trier au déplacement, une seule fois, pour dépiler le plus proche.
 	demande.sort_custom(func(a: Vector3,b: Vector3): return a.x>b.x)

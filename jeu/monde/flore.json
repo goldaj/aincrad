@@ -109,7 +109,7 @@
     "Noisetier": 210,
     "Orme": 103,
     "Pavot": 471,
-    "Peuplier": 836,
+    "Peuplier": 831,
     "Pin": 355,
     "Poirier": 13,
     "Ronce": 50,
@@ -127,7 +127,7 @@
     "atlas_contact": 1491,
     "atlas_eau_route": 23917,
     "atlas_site": 2923,
-    "bourg_bati": 962,
+    "bourg_bati": 963,
     "bourg_bloc": 71,
     "bourg_contact": 14,
     "bourg_eau_route": 41,
@@ -179,6 +179,7 @@
     "parc-13_fleur_voie": 72,
     "parc-13_voie": 3,
     "parc-banc_fleur_bati": 140,
+    "parc-colonnes_bati": 5,
     "parc-colonnes_voie": 12,
     "parc-cour_fleur_bati": 6,
     "parc-cour_fleur_eau": 8,
@@ -248,17 +249,17 @@
     "Troene",
     "Scolopendre"
   ],
-  "octets": 51782446,
+  "octets": 51782101,
   "pas": 24,
   "plateau": 1,
   "quantites": {
     "Achillee": 1462,
     "Anemone": 47978,
     "Aster": 30928,
-    "Aubepine": 11148,
+    "Aubepine": 11147,
     "Aulne": 25409,
     "Avoine": 1286,
-    "Bouleau": 63776,
+    "Bouleau": 63775,
     "Bruyere": 51078,
     "Calcaire": 32048,
     "Charme": 9618,
@@ -273,7 +274,7 @@
     "Galet": 12649,
     "Genet": 24627,
     "Granite": 39037,
-    "Hetre": 28545,
+    "Hetre": 28546,
     "Ilot": 2,
     "Iris": 16215,
     "Linaigrette": 912,
@@ -284,7 +285,7 @@
     "Noisetier": 8481,
     "Orme": 11473,
     "Pavot": 21297,
-    "Peuplier": 7209,
+    "Peuplier": 7204,
     "Pin": 38738,
     "PlateBande": 80,
     "Poirier": 2815,
@@ -345,10 +346,10 @@
       "Sapin": 581
     },
     "cite": {
-      "Aubepine": 933,
-      "Bouleau": 463,
+      "Aubepine": 932,
+      "Bouleau": 462,
       "Erable": 474,
-      "Hetre": 430,
+      "Hetre": 431,
       "Peuplier": 455,
       "Poirier": 462,
       "Tilleul": 1404
@@ -816,7 +817,7 @@
       "Fragon": 29
     },
     "parc-colonnes": {
-      "Peuplier": 171
+      "Peuplier": 166
     },
     "parc-cour": {
       "Aster": 24,
@@ -1000,7 +1001,7 @@
     0.78
   ],
   "schema": "aincrad.flore/1",
-  "secteurs": 153066,
+  "secteurs": 153064,
   "troncs": [
     0.083,
     0.071,

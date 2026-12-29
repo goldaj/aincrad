@@ -124,6 +124,7 @@ JARDINS = {
 # Limites des rangées de grès en mètres par rapport à chaque porte d'entrée.
 # Les paliers sont mesurés. Pas d'extension de dallage sur les pentes naturelles.
 SOLS = {
+    "Arche": [(-18.751, -12.723, 12.42), (22.94, -12.723, 12.42)],
     "Court0": [
         (-17, -9, -8),
         (-15, -11, 6),
@@ -228,6 +229,7 @@ ENSEMBLES = {
         "Echoppe",
         "Clos",
     ],
+    "bazar": ["Arche", "Primeurs", "Bannes"],
     "enceinte": [
         "Porte",
         "Courtine",
@@ -236,7 +238,6 @@ ENSEMBLES = {
         "Rampe",
         "Vestibule",
         "Vigie", "Retrait", "FaussePorte", "Talus", "Eperon", "Echauguette",
-        "Arche",
         "Exedre",
         "Balise",
         "Rose",
@@ -676,6 +677,8 @@ def citadins():
     for signe in (-1, 1):
         for i in range(21):
             z = 3543 + i * 13.5
+            if signe > 0 and 3714.0 < z < 3768.0:
+                continue
             if abs(z - 3579) < 10 or abs(z - 3621) < 12 or abs(z - 3696) < 6:
                 continue
             p = Pose(
@@ -700,11 +703,13 @@ def citadins():
             yield Pose("Blanc", 23 * s, 4381 + j * 27, s * pi / 2, rayon=3, haut=1.6).appui(
                 0, 0, 4.6, 0.79, 0.93
             )
-    for nom, x, z, demi, r in [("Arche", 0, 3742, 34, 10), ("Vestibule", 0, 4350, 49, 19)]:
-        p = Pose(nom, x, z, rayon=demi + r + 3, haut=54)
-        for s in (-1, 1):
-            p.appui(s * demi, 0, 2 * r * 0.925, 0, 23)
-        yield p
+    from halle_plan import passage
+
+    yield from passage(Pose)
+    p = Pose("Vestibule", 0, 4350, rayon=70, haut=28)
+    for s in (-1, 1):
+        p.appui(s * 49, 0, 17.89, 0, 14)
+    yield p
     p = Pose("Pavillon", -140, 4061, rayon=29, haut=34)
     for j in range(-2, 3):
         for s in (-1, 1):

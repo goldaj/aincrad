@@ -57,6 +57,9 @@ def reservations(poses):
     for p in poses:
         if p.z < 1900 or abs(p.x) > 1250:
             continue
+        if p.nom in {"Arche","Bannes","Primeurs"}:
+            yield geo.box(28.18,3722.81,55.624,3766.91)
+            continue
         if p.nom.startswith(("Rue", "Cite")):
             yield orientation(p.x, p.z, 18 * p.echelle[0], 11.6 * p.echelle[2], p.angle)
         elif p.nom.startswith(("Etal", "Fanal", "Ajour", "Eperon", "Vigie", "Talus", "Retrait", "FaussePorte")):
