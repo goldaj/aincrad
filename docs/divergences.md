@@ -4700,7 +4700,9 @@ La galerie WORLD distingue les vues de l’extension de celles des deux premiers
 
 **Incidence sur la carte**
 
-Laisser les deux secteurs dans un dossier commun du jeu. L’ordre des noms et des images ne suffit pas à attribuer un étage et ne confirme pas une correspondance avec les arbres de la légende.
+Le [communiqué européen du 18 décembre 2026](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-expands-the-genesis-maidens-dlc-and-free-update) (EODLCEU) situe une nouvelle zone forestière de l'extension dans la partie centrale du premier plateau, sans nommer laquelle. Cette précision ne donne ni centre géométrique ni lien entre les zones.
+
+Laisser les deux forêts nommées dans le dossier commun du jeu. L’ordre des noms et des images ne suffit pas à les attribuer individuellement et ne confirme pas une correspondance avec les arbres de la légende.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
