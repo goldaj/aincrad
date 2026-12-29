@@ -41,7 +41,7 @@ from maillage import (
     MOUSSE,
     TRONC,
 )
-from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, PIED, EST, SUD, DOSSIER, local, contient
+from urbus_plan import Quartier, CENTRE, COUTURE, LISIERE, LEVANT, PIED, GORGE, EST, SUD, DOSSIER, local, contient
 import urbus_artisans as artisans
 import urbus_flore as flore
 import urbus_parvis as parvis
@@ -1007,6 +1007,8 @@ class Urbus:
         levant.installer(self)
         boucles.installer(self)
         nef.installer(self)
+        import foret_blender
+        foret_blender.modeles(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
         assert not absents, absents
         ouest = {
@@ -1017,7 +1019,7 @@ class Urbus:
             )
         }
         sud = {k for k in self.lots if k.startswith(
-            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_defile", "Echalier_ouest-haut", "TablierSud")
+            ("Relief_Sud", "AppuisSud", "GresSud", "PatureSud", "Echalier_traverse", "Echalier_paves", "Echalier_ouest-haut", "TablierSud")
         )}
         # Calculer les normales une fois sur la grille continue. Deux lots
         # voisins, y compris au raccord des trois bandes, partagent ainsi
@@ -1067,7 +1069,7 @@ class Urbus:
         livrer("Marome", "urbus", lots, (1121, 1829, 8), 111., ("Contacts",))
         self.lots.clear()
         mat = preparer()
-        self._nappe("Bassin", EST[EST <= LEVANT], int(SUD.searchsorted(PIED)), len(SUD) - 1)
+        self._nappe("Bassin", EST[EST <= LEVANT], int(SUD.searchsorted(PIED)), int(SUD.searchsorted(GORGE)))
         import cuvette_blender
         cuvette_blender.installer(self)
         absents = set(self.plan["motifs"]) - set(self.modeles)
@@ -1077,6 +1079,17 @@ class Urbus:
             "cuvette": [finir(o) for k, o in self.lots.items() if o.faces and not k.startswith("Relief_")],
         }
         livrer("Bassin", "urbus", lots, (-840, -270, 15), 185., ("Contacts",))
+        self.lots.clear()
+        mat = preparer()
+        self._nappe("Defile", EST[EST <= LEVANT], int(SUD.searchsorted(GORGE)), len(SUD) - 1)
+        foret_blender.installer(self)
+        absents = set(self.plan["motifs"]) - set(self.modeles)
+        assert not absents, absents
+        lots = {
+            "defile": [finir(o) for k,o in self.lots.items() if o.faces and k.startswith("Relief_")],
+            "foret": [finir(o) for k,o in self.lots.items() if o.faces and not k.startswith("Relief_")],
+        }
+        livrer("Foret", "urbus", lots, (-540, -3220, 15), 185., ("Contacts",))
         sortie = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else ROOT
         produire_contacts(sortie)
         d = sortie / "jeu/monde"

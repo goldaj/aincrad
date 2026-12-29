@@ -17,6 +17,7 @@ COUTURE = -425
 LISIERE = 900
 LEVANT = 1220
 PIED = 2675
+GORGE = 4575
 CONTOUR = [
     [-244, -463],
     [1094, -463],
@@ -64,8 +65,24 @@ CONTOUR = [
     [965, 2960],
     [965, 3610],
     [462, 3610],
-    [462, 4496],
-    [-160, 4496],
+    [462, 4560],
+    [588, 4560],
+    [588, 5120],
+    [463, 5120],
+    [463, 6100],
+    [524, 6100],
+    [524, 6540],
+    [712, 6540],
+    [712, 7250],
+    [148, 7250],
+    [148, 6880],
+    [-204, 6880],
+    [-204, 5480],
+    [-58, 5480],
+    [-58, 5100],
+    [92, 5100],
+    [92, 4770],
+    [-160, 4770],
     [-160, 3850],
     [-326, 3850],
     [-326, 1908],
@@ -131,7 +148,9 @@ PORTEES = {
     "liaison": 1404,
     "couloir": 929,
     "bassin": 2811,
-    "defile": 200,
+    "defile": 3330,
+    "traverse": 300,
+    "paves": 95,
     "ouest-haut": 145,
     "marome": 2873,
     "bazar": 51,
@@ -169,9 +188,9 @@ EST = np.array(
 )
 SUD = np.array(
     sorted(
-        set(range(-750, 4576, 25))
+        set(range(-750, 7351, 25))
         | set(range(-470, 2631, 5))
-        | set(range(2635, 4541, 5))
+        | set(range(2635, 7301, 5))
         | set(range(1085, 1176))
         | set(range(723, 760))
         | {27, 29, 31, 33, 37, 39, 41, 43, 46, -379, -403}
@@ -288,6 +307,8 @@ class Quartier:
             self.sillons["couloir"],
             self.sillons["bassin"],
             self.sillons["defile"],
+            self.sillons["traverse"],
+            self.sillons["paves"],
             self.sillons["ouest-haut"],
         ):
             for (u, v, t), (s, r, w) in zip(voie, voie[1:]):
@@ -598,9 +619,18 @@ class Quartier:
             ["Grande cuvette",160,4220,"Suivre la piste vers le sud. À droite, repérer la trouée dans les buissons sur le rebord de la mesa."],
             ["Entrée du défilé",160,4320,"Les parois se rapprochent. La pente du premier coude cache la suite du passage."],
         ])
+        stations.extend([
+            ["Défilé des tables",223,4616,"La voie s’enfonce vers le sud entre les parois. Les petites corniches changent de rive à chaque lacet."],
+            ["Entre les deux tables",173,4873,"Une trouée dans le relief marque la branche occidentale. Depuis le coude de pierre, prendre le sentier de traverse."],
+            ["Coude de pierre",379,4980,"À droite en venant de la cuvette, un chemin plus mince part vers l’ouest. Garder la grande piste pour rejoindre la forêt."],
+            ["Derniers lacets",110,5650,"Le grès s’interrompt peu à peu. Des arbustes s’installent dans les failles humides."],
+            ["Rideau de lianes",40,6400,"Regarder sous les surplombs, à l’entrée du couvert. La piste suit le pied des tables."],
+            ["Forêt du sud",360,6995,"Le sentier s’efface sous les frondaisons. Au sud-est, la lumière passe entre les troncs."],
+            ["Éclaircie des cornes",460,7170,"Regarder dans la trouée à l’est-sud-est. La tour est à environ 2,1 km. À portée suffisante, ses deux cornes émergent de la brume."],
+        ])
         epaule = [[x, z, round(self.mesure(x,z),5)] for x,z,_ in montee(self)]
         departs = {}
-        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7)):
+        for cle, i, j in (("herbes", 41, 46), ("croix", -3, -1), ("vallon", 0, 5), ("desert", 0, 6), ("pont", 0, 4), ("liaison", 0, 4), ("falun", 0, 6), ("dorsale", 3, 10), ("bazar", 0, 3), ("mine", -7, -1), ("bassin", 0, 5), ("couloir", 130, 123), ("defile", 0, 7), ("traverse",0,6), ("paves",0,5)):
             x, z, _ = self.pistes[cle][i]
             a, b, _ = self.pistes[cle][j]
             departs[cle] = [x, round(self.mesure(x, z) + 0.055, 4), z, a - x, b - z]
@@ -608,6 +638,7 @@ class Quartier:
         # Depuis le haut, regarder dans l'axe du lit au coude de la remontée.
         x, _, z, *_ = departs["couloir"]
         departs["couloir"][3:] = [-429.4966-x, 1578.0248-z]
+        departs["paves"][3:] = [1860.,1050.]
         departs["mesa"] = [66, round(self.mesure(66,4179)+.055, 4), 4179, 94, 62]
         return dict(
             montee=epaule,

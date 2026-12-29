@@ -315,6 +315,7 @@ func _coque(banque:Dictionary) -> void:
 		if nom.begins_with("Appuis"): continue
 		var m:=MeshInstance3D.new()
 		m.mesh=mesh
+		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
 		if vallee and (nom in ["Roches","Talus"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
@@ -406,7 +407,7 @@ func vers_urbus(id:int) -> void:
 	if actif(): liberer()
 	dossier="res://art/urbus/"
 	var lecture:=Time.get_ticks_usec()
-	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette"]: _preparer(cle)
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
 	_charger("ouest",true)
@@ -415,7 +416,9 @@ func vers_urbus(id:int) -> void:
 	_charger("marome",true)
 	_charger("bassin",true)
 	_charger("cuvette",true)
-	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette"]) or d.is_empty():
+	_charger("defile",true)
+	_charger("foret",true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
@@ -453,6 +456,9 @@ func vers_urbus(id:int) -> void:
 	_coque(banques.bassin)
 	_coque(banques.cuvette)
 	var cuvette:=Time.get_ticks_usec()
+	_coque(banques.defile)
+	_coque(banques.foret)
+	var foret:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
@@ -460,6 +466,7 @@ func vers_urbus(id:int) -> void:
 	joueur.collision_mask=COUCHE
 	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
 	if id==Urbus.MESA: inclinaison=-.191
+	if id==Urbus.LISIERE: inclinaison=.021
 	joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
 	regler()
 	suivre(joueur.camera.global_position,Vector3.ZERO,true)
@@ -472,7 +479,7 @@ func vers_urbus(id:int) -> void:
 	jeu.interface.hud.avis(avis,5.2)
 	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
 		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
-		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"presentation":(Time.get_ticks_usec()-cuvette)*.001}
+		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"foret":(foret-cuvette)*.001,"presentation":(Time.get_ticks_usec()-foret)*.001}
 	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
 
 func entrer(id:int,n:=1,retour:=false) -> void:

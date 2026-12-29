@@ -147,12 +147,19 @@ def _dents(g):
 def _gorge(g):
     # Parements continus. Les inflexions suivent les tangentes communes
     # et se perdent à l'intérieur du relief à la crête et sous le talus.
-    points = [V((x, y, z)) for x, z, y in g.carte.sillons["defile"]]
+    points = [V((x, y, z)) for x, z, y in g.carte.sillons["defile"][:324]]
     r = Random(276026)
     for s in (-1, 1):
         precedent = []
         o = g.lot("GresSud_Gorge" + str(s + 1), "Défilé")
         for i, p in enumerate(points):
+            # La traverse part à l’ouest. Couper aussi les retours de crête
+            # en amont et en aval du coude pour ne pas fermer cette voie.
+            if s<0 and 150<=i<=160:
+                precedent=[]
+                continue
+            if i%48==0:
+                o=g.lot(f"GresSud_Gorge_{s+1}_{i//48}","Défilé")
             d = points[min(i + 1, len(points) - 1)] - points[max(0, i - 1)]
             n = (X * d.z - Z * d.x).normalized() * s
             recul = max(0.0, 1.0 - i / 7.0)
@@ -180,6 +187,7 @@ def _gorge(g):
             h = max(2.1, (altitude - p.y) * (0.83 + 0.054 * sin(0.413 * i + s))) * (
                 1.0 - recul
             )
+            h *= min(1.0, max(0.0, (321.-i)/17.0))
             # Les premières strates ont une épaisseur propre, décorrélée
             # de la hauteur totale de la paroi.
             base = min(h, 13.2 + 1.3 * sin(i * 0.36) + 1.85 * cos(0.29 * i + s))

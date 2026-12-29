@@ -50,8 +50,8 @@ def _ruban(x, z, points):
 def installer(q, est, sud, terrain, route):
     # Le volume de travail se limite à l'épaule et au premier coude.
     zone = (
-        slice(*sud.searchsorted([3940, 4555])),
-        slice(*est.searchsorted([-85, 415])),
+        slice(*sud.searchsorted([3940, 5785])),
+        slice(*est.searchsorted([-85, 525])),
     )
     x, z = np.meshgrid(est[zone[1]].astype(float), sud[zone[0]].astype(float))
     h = terrain[zone]
@@ -71,7 +71,7 @@ def installer(q, est, sud, terrain, route):
     h += (fond - h) * pres * lisser((d - 5.0) / 12.0)
     # Au sud, le pied du grès suit les sinuosités du tracé. Le creux reste
     # ouvert au ciel. Les deux côtés montent à des hauteurs différentes.
-    couloir, niveau = _ruban(x, z, q.sillons["defile"])
+    couloir, niveau = _ruban(x, z, q.sillons["defile"][:324])
     fond_gorge = (
         16.15
         + 0.87 * np.sin(0.076 * z + 0.041 * x)
@@ -86,7 +86,14 @@ def installer(q, est, sud, terrain, route):
         + cote * lisser((couloir - fond_gorge) / 7.8)
     )
     resserrement = lisser((z - 4311.0) / 30.0) * lisser((52.0 - couloir) / 28.0)
+    # La seconde saignée s’ouvre sur la traverse à l’ouest. La crête
+    # revient sans marche à la hauteur V1 à l’approche du rideau de lianes.
+    resserrement*=lisser((5748.-z)/139.)
+    secondaire,voie=_ruban(x,z,q.sillons["traverse"])
+    resserrement*=lisser((secondaire-6.5)/9.)
     h += (paroi - h) * resserrement * lisser((d - 4.0) / 5.0)
+    h += (voie - h)*lisser((10.-secondaire)/5.)
+
     # La lèvre ouest est avancée sur la grille de la V1. La reculer
     # localement pour voir le centre et la naissance du défilé à pied.
     r = np.hypot(x - 66.0, z - 4179.0)

@@ -12,6 +12,7 @@ uniform vec4 largeurs;
 uniform vec2 ouest;
 uniform vec3 midi;
 uniform float fin_falun;
+uniform float fin_paves;
 uniform vec4 emprise;
 uniform sampler2D chemins : filter_linear, repeat_disable;
 uniform sampler2D adresses : filter_nearest, repeat_disable;
@@ -163,7 +164,8 @@ void fragment() {
 		// Depuis le vol, la terre redevient herbe derrière chaque échalier.
 		float fin=bouts.x-rue.x;
 		if (rue.y>300. && rue.y<475.) fin=max(fin,rue.x-fin_falun);
-		if (rue.y>4460. && rue.x<302. && rue.x> 194.) fin=max(fin,rue.y-bouts.y);
+		if (rue.y>4880. && rue.y<4988. && rue.x<158.) fin=max(fin,bouts.y-rue.x);
+		if (rue.y>7190.) fin=max(fin,rue.y-fin_paves);
 		if(sud_ouest && rue.y>1270. && rue.y<1460.) fin=max(fin,bouts.z-rue.x);
 		chemin*=1.-smoothstep(1.,18.,fin+5.*(ep+grain-1.));
 		// Hors piste, seul le petit halo de terre mouillée autour de la
@@ -351,6 +353,29 @@ void fragment() {
 			vec3 deblais=mix(vec3(.281,.183,.118),vec3(.571,.394,.238),.58*ep+.362*grain);
 			deblais=mix(deblais,vec3(.192,.213,.184),roche*.733);
 			teinte=mix(teinte,deblais*(.52+.43*lit+.56*grain),argile);
+		}
+		// Depuis le défilé, la prairie cède la place à un sol de litière.
+		if(rue.y>5600.) {
+			float bois=smoothstep(5650.,6450.,rue.y);
+			bois*=smoothstep(27.,72.,length(rue-vec2(460.,7170.))+.3*foin);
+			float repli=smoothstep(.35,.68,.44*foin+.34*lit+.271*grain);
+			vec3 terre_humide=mix(vec3(.09,.073,.042),vec3(.103,.187,.062),repli);
+			vec3 litiere=terre_humide*(.561+.55*ep+.39*lit);
+			float feuille=smoothstep(.775,.871,lit*.68+grain*.27+.19*foin);
+			litiere=mix(litiere,vec3(.374,.193,.054),feuille*.71);
+			teinte=mix(teinte,litiere,bois*(1.-.73*chemin));
+			// La chaussée part de l’éclaircie, raccordée à la terre battue.
+			float pave=smoothstep(7169.,7177.,rue.y)*chemin;
+			if(pave>.0) {
+				vec2 taille=vec2(.89,.46);
+				vec2 uv=vec2(dot(rue,vec2(.783,-.622)),dot(rue,vec2(.622,.783)));
+				uv/=taille;
+				uv.x+=.52*mod(floor(uv.y),2.);
+				vec2 joint=(.5-abs(fract(uv)-.5))*taille;
+				float pierre=smoothstep(.006,.044,min(joint.x,joint.y)+.018*(grain-.5));
+				float usure=.78+.282*grain+.191*sin(13.13*floor(uv.x)+14.98*floor(uv.y));
+				teinte=mix(teinte,mix(vec3(.082,.069,.061),vec3(.326,.268,.221)*usure,pierre),pave);
+			}
 		}
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
 		float versant=max(smoothstep(1049.,1321.,-rue.x),smoothstep(734.,806.,rue.x)*(1.-smoothstep(-339.,-288.,rue.y)));

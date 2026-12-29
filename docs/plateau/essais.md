@@ -2,6 +2,16 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La traverse et la forêt
+
+La [forêt au bout du défilé](passages.md#du-coude-de-pierre-à-la-forêt) est testée depuis les sources du 002, après `25b224d`. Les sols sont joints à Z = 4 575 m sur 772 sommets, positions et UV communs. Les 11 256 secteurs représentent 1 148 250 triangles portants. À l’arrivée, 36 secteurs et 2 788 triangles restent actifs. Sur 7 052 sondes dont 2 595 aux coutures, aucun appui ne manque, écart maximal de 6,27 cm. Temps au 95ᵉ centile de 1,14 ms et maximum de 182,52 ms. Ce pic isolé demande une nouvelle mesure. Lors de trois entrées, 1 354 lots sont prêts sur 21 419, dont 1 062 visibles. Ouvertures de 4,82 à 5,27 s sur ce PC. Les 8 310 572 décisions de distance concordent avec la lecture exhaustive. La taille des banques et le temps de préparation restent à surveiller.
+
+Le premier aller-retour passe sans choc mais deux rayons de 166 m touchent la limite de chantier à Z = 7 250. Cette barrière arrête le vol libre. La mesure reprend chaque direction jusqu’à 55 cm avant la première frontière. Les visées couvrent maintenant 183,25 m, 159,32 m et 162,19 m depuis la lisière. Cette portée doit croître avec le terrain. La vue à 4 200 m se juge aussi sur l’image, feuillages compris. La première série révélait une tour trop lointaine affichée à travers la brume malgré le réglage de portée. Le contrôle vérifie désormais la distance à sa boîte englobante au même titre que les bosquets. Depuis la lisière, elle disparaît à 750 et 1 800 m, apparaît à 4 200 m.
+
+Après reprise, 62 contrôles de marche, visée, carte et pose au sol, 48 sur les 38 vues Forward+, neuf sur les secteurs et 21 sur le chargement sont réussis. L’aller complet du défilé représente 3 329,29 m simulés et moins de 2 cm d’écart vertical. La traverse et les premiers pavés sont pris dans les deux sens. Aucun essai au casque physique.
+
+**Fermeture sur le rendu Mobile.** L’album Économie de la cuvette avait quitté normalement avant la dernière correction de la lèvre. À la reprise, 45 contrôles et 34 vues ont précédé un blocage à la fermeture. Le seul processus de test a été arrêté après observation de ses 31 fils en attente. L’album de la forêt a également donné 48 contrôles sans écart et 38 vues, puis le contrôleur a arrêté le processus au délai de 218 s malgré la clôture du journal. Les deux sorties restent en échec. La cause n’est pas identifiée. Diagnostics locaux conservés hors dépôt. Reprendre sur l’export et vérifier la fin effective du processus.
+
 ## La mesa et le défilé
 
 Sur la branche du 002, à la suite de `fc6a3dc`. La bande sud partage son bord à Z = 2 675 m avec la [cuvette](passages.md#de-la-prairie-à-la-cuvette). Les 772 sommets du raccord ont les mêmes positions et les mêmes UV. Le relief et son décor sont exportés depuis [Bassin](../../sources/plateau/Bassin.blend). L’accès libre sur le versant suit 102 points depuis le 500ᵉ point de la voie du bassin et monte de 2,60 m à 24,94 m. Sa longueur dans le plan est de 201,21 m. Cet accès imaginé ne fait pas augmenter la longueur officielle du tracé de la carte.

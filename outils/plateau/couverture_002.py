@@ -232,6 +232,9 @@ def controler_scene(jeu, voies, reperes, plans, enveloppe):
                 and reperes["cuvette"][1] <= aim[1] <= reperes["gorge"][1],
                 "Visée de la cuvette",
             )
+        elif nom == "paves":
+            proches([x0 + x, z0 + z], reperes["lisiere"], "éclaircie des cornes")
+            proches([x0 + x + dx, z0 + z + dz], reperes["tour"], "visée de la tour du 002")
         elif nom == "falun":
             proches([x0 + x, z0 + z], reperes["pature-ne"], "bifurcation des fossiles")
             proches([x0 + x + dx, z0 + z + dz], reperes["borne"], "visée de la rose")

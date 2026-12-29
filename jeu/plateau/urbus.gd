@@ -18,8 +18,11 @@ const FOURCHE=213
 const REMONTEE=214
 const MESA=215
 const DEFILE=216
-const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé"}
-const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile"}
+const TRAVERSE=217
+const LISIERE=218
+const POINTS={FALAISE:"Porte de la falaise",PLACE:"Arche d’Urbus",HERBES:"Hautes herbes",CARREFOUR:"Carrefour des pâtures",SAVANE:"Savane de l’ouest",VALLON:"Vallon des deux roches",PONT:"Pont naturel",CREUX:"Creux aux arbustes",FOSSILES:"Piste des fossiles",BOUCLES:"Porte est",MAROME:"Place de Marome",FILON:"Filon de Marome",FOURCHE:"Fourche des prairies",REMONTEE:"Haut du ravin",MESA:"Mesa d’observation",DEFILE:"Entrée du défilé",TRAVERSE:"Coude de pierre",LISIERE:"Éclaircie des cornes"}
+const PISTES={HERBES:"herbes",CARREFOUR:"croix",SAVANE:"vallon",VALLON:"desert",PONT:"pont",CREUX:"liaison",FOSSILES:"falun",BOUCLES:"dorsale",MAROME:"bazar",FILON:"mine",FOURCHE:"bassin",REMONTEE:"couloir",MESA:"mesa",DEFILE:"defile",TRAVERSE:"traverse",LISIERE:"paves"}
+var tour:MeshInstance3D
 var contour:=PackedVector2Array()
 var departs:Dictionary
 var prairie:=ShaderMaterial.new()
@@ -72,7 +75,8 @@ func construire(p:Node) -> void:
 		prairie.set_shader_parameter(["croix","ravin","marome"][i],Vector4(s[0],s[1],s[2],s[3]))
 	var abords:Dictionary=p.plan.abords
 	var barrieres:Array=abords.barrieres
-	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][1],barrieres[2][0]))
+	prairie.set_shader_parameter("bouts",Vector3(barrieres[0][0],barrieres[1][0],barrieres[2][0]))
+	prairie.set_shader_parameter("fin_paves",float(barrieres[4][1]))
 	prairie.set_shader_parameter("source",Vector2(abords.abreuvoir[0],abords.abreuvoir[1]))
 	# Reprendre le son de bassin de la promenade, en source ponctuelle.
 	# La vallée et les galeries gardent leurs propres ambiances.
@@ -322,6 +326,9 @@ func regler(p:Node,opt:Dictionary) -> void:
 	ciel.fog_depth_end=source.fog_depth_end
 	ciel.fog_light_color=source.fog_light_color
 	ciel.fog_light_energy=source.fog_light_energy
+	climat=ciel
+	brume_couleur=source.fog_light_color
+	brume_profondeur=source.fog_depth_curve
 	vue=Vector3.INF
 	suivre(p.joueur.position-p.salle.position)
 
@@ -345,9 +352,27 @@ func _clochers(q:Vector3,maintenant:int) -> void:
 		sonnee=true
 		reponse=maintenant+3100
 
+var climat:Environment
+var brume_couleur:Color
+var brume_profondeur:float
+
+func _brume(q:Vector3) -> void:
+	# La vallée garde la portée définie par le joueur. Le couvert
+	# s’éclaircit de part et d’autre de la fenêtre vers la tour.
+	if not climat: return
+	var bord:=Vector2(q.x-460.,q.z-7170.).length()
+	var humide:=smoothstep(5550.,6730.,q.z)*(1.-smoothstep(7180.,7450.,q.z))
+	var sous_bois:=humide*smoothstep(18.,105.,bord)*(1.-smoothstep(13.,52.,q.y))
+	climat.fog_depth_curve=lerpf(brume_profondeur,.41,sous_bois)
+	climat.fog_light_color=brume_couleur.lerp(Color("8eb89a"),humide*(.24+.52*sous_bois))
+
 func suivre(q:Vector3) -> void:
+	_brume(q)
 	_clochers(q,Time.get_ticks_msec())
 	if q.distance_squared_to(vue)<16.: return
+	if tour:
+		var boite:=tour.get_aabb()
+		tour.visible=q.distance_squared_to(q.clamp(boite.position,boite.end))<=portee*portee
 	var recalcul:=not vue.is_finite()
 	var source_proche:=q.distance_squared_to(filet.position)<18.*18.
 	if source_proche!=filet.playing:

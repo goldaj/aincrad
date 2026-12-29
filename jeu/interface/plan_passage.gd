@@ -313,7 +313,12 @@ func _draw() -> void:
 				if i==44: cible=q+Vector2(7.,-34.)
 				if i==45: cible=q+Vector2(-36.,-11.)
 				if i==46: cible=q+Vector2(39.,7.)
-				if i==47: cible=q+Vector2(-15.,34.)
+				if i==47: cible=q+Vector2(-23.,31.)
+				if i==48: cible=q+Vector2(36.,-27.)
+				if i==49: cible=q+Vector2(-26.,-19.)
+				if i==50: cible=q+Vector2(24.,12.)
+				if i==53: cible=q+Vector2(-30.,-13.)
+				if i==54: cible=q+Vector2(33.,2.)
 			if pas<1.6 and i==32: cible=q+Vector2(-27.,7.)
 			if pas<1.6 and i==31: cible=q+Vector2(19.,-23.)
 			if ici.is_finite() and cible.distance_to(localiser(ici))<31.:
