@@ -564,6 +564,8 @@ Une traversée sombre entre des rives lumineuses accompagne des descriptions de 
 
 La forêt inondée est parcourue par une longue passerelle de bois. De grands houppiers et des troncs espacés alternent de part et d’autre de l’axe.
 
+*Complément du 29 décembre.* La vignette reprise montre une passerelle à rambardes basses par endroits, sur appuis verticaux au-dessus d'une surface sombre, avec plusieurs houppiers épars. Le guide mentionne une descente périphérique sous les champs ; les racines qui bloquent certains escaliers sont des conditions de jeu. Aucun raccord de la passerelle à la tour ou au souterrain n'est visible. [Vignette exacte](https://wiki.aincrad-guide.com/e/cf28d2466c93329f.jpg)
+
 **Usage proposé** — Comparer un passage périphérique étroit et les franchissements majeurs sur le plan original.<br>
 **Limite** — Le nombre de ponts de Friben et la forme du lac annulaire ne se déduisent pas d’une vue d’approche. La tour de ce jeu est au nord-est.
 
@@ -582,6 +584,8 @@ La forêt inondée est parcourue par une longue passerelle de bois. De grands ho
 
 Un passage sombre traverse une grande surface orangée. La notice mentionne une ancienne fonderie, de la cendre, des rivières de magma et un bassin thermal à l’est du refuge.
 
+*Complément du 29 décembre.* La vignette reprise montre un long tracé sombre à bord irrégulier entre deux étendues jaunes et orange, jusqu'à une masse brune au loin. La notice place un escalier couvert vers une cavité dans l'anneau extérieur. La matière du passage, l'état liquide de la surface et son raccord au souterrain ne sont pas établis par l'image. [Vignette exacte](https://wiki.aincrad-guide.com/e/99b6b466d8bc70df.jpg)
+
 **Usage proposé** — Garder le décor industriel comme variante autonome et documenter la chaleur de la scène.<br>
 **Limite** — La petite barque du souvenir japonais impose un lac navigable. Aucune équivalence avec la coulée de magma.
 
@@ -599,6 +603,8 @@ Un passage sombre traverse une grande surface orangée. La notice mentionne une 
 [Offline · 10](https://wiki.aincrad-guide.com/floor/10)
 
 La page associe neige, sapins, un lac gelé et une source chaude au nord de Frostveil. La vue montre de hauts toits en pente dans les conifères.
+
+*Complément du 29 décembre.* La vignette reprise montre un ensemble de toits enneigés à pignons serrés au milieu de conifères, une bordure verticale au premier plan et un volume élancé sur le côté. La source chaude au nord de la porte et l'escalier vers la grotte sont textuels, non localisés dans l'image ; aucune taille du bourg mesurable. [Vignette exacte](https://wiki.aincrad-guide.com/e/1e5d49974f24426c.jpg)
 
 **Usage proposé** — Conserver l’idée d’une entrée de ville où l’eau chaude reste visible sous un couvert hivernal.<br>
 **Limite** — Le témoignage du roman sur un étal ne renseigne ni le climat ni le profil de la ville. La bêta et le nom du bourg de ce jeu restent séparés.
@@ -642,6 +648,8 @@ La crête en diagonale porte l’indication d’un relief infranchissable. Le do
 
 À Taft, un large emmarchement occupe une place encadrée de maisons sur deux niveaux ou davantage. La ville fortifiée donne sur des vallées par quatre grandes portes et plusieurs petites. Des carrières se trouvent au sud-ouest et au nord-est. Une grille marque un ancien drain dans les vallées lointaines.
 
+*Complément du 29 décembre.* La vignette reprise montre une place à sol gris et un podium rectangulaire à trois degrés visibles, bordé de maisons à pans contrastés. Le guide distingue petites portes fermées la nuit et quatre grandes portes routières. Ces règles ne démontrent ni le raccord à l'auberge ni la fonction du podium ; ne pas l'identifier au bassin de l'animé. [Vignette exacte](https://wiki.aincrad-guide.com/e/63b729fb6b60e5f0.jpg)
+
 **Usage proposé** — Examiner un élargissement de la rue vers une place à degrés et la sortie par une porte secondaire près des ateliers.<br>
 **Limite** — Le drain du projet dessert cinq niveaux de canaux. Aucun raccord démontré avec la galerie du tome 2 ou le bassin de la rue de l’épisode 3.
 
@@ -659,6 +667,8 @@ La crête en diagonale porte l’indication d’un relief infranchissable. Le do
 [Offline · 12](https://wiki.aincrad-guide.com/floor/12)
 
 Un grand arbre sert de tour, avec un lac et des clairières dans un peuplement d’arbres géants. La vue montre une place presque circulaire bordée de parterres clairs au pied d’un tronc.
+
+*Complément du 29 décembre.* La vignette reprise montre un parterre clair presque circulaire, une couronne de fleurs, des bancs ou petits volumes bas et des racines rayonnantes à la base d'un tronc géant. Le lac annoncé n'est pas identifié. Le guide donne une descente vers une cavité et quinze niveaux internes à la tour, distincts des étages du château ; aucune connexion physique démontrée. [Vignette exacte](https://wiki.aincrad-guide.com/e/64d333e2e49435f7.jpg)
 
 **Usage proposé** — Option d’un dégagement clair au débouché d’une forêt, avec un repère vertical visible de loin.<br>
 **Limite** — Le littoral d’Integral Factor décrit un autre décor. La vision d’une chambre hésitant entre les 11ᵉ et 12ᵉ ne détermine aucun terrain de forêt.
