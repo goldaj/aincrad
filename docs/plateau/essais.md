@@ -2,6 +2,25 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Export de la forêt et du défilé
+
+Le 29 décembre, l’exécutable Windows issu de `00b8f72` va de la [cuvette](passages.md#de-la-prairie-à-la-cuvette) à [l’éclaircie des cornes](passages.md#du-coude-de-pierre-à-la-forêt). Cette construction locale suit le dernier paquet de la fourche. Elle précède le chantier de Taran. Les 14 fichiers d’`Aincrad.zip` ont été contrôlés, 880 466 641 octets, SHA-256 `98edf2630140142ee3d99b073074f9b5e7526a6a3f37237f6c896c1ceb0bea85`. Pas de nouvelle publication générale.
+
+Les 15 programmes d’essai terminent avec le code 0, sans écart dans les 1 000 vérifications exécutées. Certains contrôles de sol et de retour sont communs à plusieurs parcours.
+
+| Exécutable Windows du 002 | Contrôles |
+|---|---:|
+| Défilé et forêt / cuvette / fourche | 62 / 60 / 62 |
+| Marome et filon / pont / maison du nord et nef | 116 / 46 / 35 |
+| Toits / chargement / contacts par secteurs | 22 / 21 / 9 |
+| Abords depuis le 001 / vingt niveaux de la tour du 001 | 222 / 162 |
+| Stéréo simulée Quest | 37 |
+| Économie sur le PC, albums cuvette / forêt / Marome | 45 / 48 / 53 |
+
+Les trois albums Économie ont produit 34, 38 et 44 images. Les deux arrêts tardifs observés depuis les sources ne se sont pas reproduits. Une reprise avec sortie détaillée en Économie depuis les sources a aussi quitté normalement. Le problème de fermeture reste intermittent. Sur l’exécutable, les 7 052 sondes de terrain ont donné 0,68 ms au 95ᵉ centile et un maximum de 14,51 ms lors de cet essai. Même sol, aucun contact manquant. Évaluation visuelle sur la machine disponible, sans validation Ultra de référence ni casque physique.
+
+Réserve identifiée en préparant Taran. Le contrôle détaillé des plans de la galerie et de la nef avait gardé une sortie anticipée à 42 stations dans le programme des essais. Le trajet complet et le nombre actuel de boutons étaient contrôlés. L’ouverture individuelle de ces deux plans est à reprendre sur le lot suivant. Ce défaut de couverture n’affecte pas les commandes du joueur.
+
 ## La traverse et la forêt
 
 La [forêt au bout du défilé](passages.md#du-coude-de-pierre-à-la-forêt) est testée depuis les sources du 002, après `25b224d`. Les sols sont joints à Z = 4 575 m sur 772 sommets, positions et UV communs. Les 11 256 secteurs représentent 1 148 250 triangles portants. À l’arrivée, 36 secteurs et 2 788 triangles restent actifs. Sur 7 052 sondes dont 2 595 aux coutures, aucun appui ne manque, écart maximal de 6,27 cm. Temps au 95ᵉ centile de 1,14 ms et maximum de 182,52 ms. Ce pic isolé demande une nouvelle mesure. Lors de trois entrées, 1 354 lots sont prêts sur 21 419, dont 1 062 visibles. Ouvertures de 4,82 à 5,27 s sur ce PC. Les 8 310 572 décisions de distance concordent avec la lecture exhaustive. La taille des banques et le temps de préparation restent à surveiller.
