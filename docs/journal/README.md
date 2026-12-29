@@ -1403,3 +1403,5 @@ Suite de la séance de la carte 002. Horaires UTC de l’archive locale. Les éc
 - **Assistant, 14 h 17 min 42 s UTC et suite** — Décale la reprise existante à 2 h de Paris, sans double exécution ni garantie de recharge. Les 41 vues, la marche et les sondes du ravin sont vérifiées dans la copie du 002. Poursuivre la finition des chemins puis la cuvette.
 
 - **29 décembre 2026 · Assistant, 002** — Après la boucle du ravin `3ad3a90`, reprise des ajouts de `main` dans `1f2ca75`. Le [rangement des chemins](../plateau/essais.md#texture-des-chemins-de-la-fourche) garde les données du tracé au demi-mètre. Le gain annoncé concerne les deux textures seules. Maintenir le terrain de la cuvette dans une scène éditable séparée et contrôler la vue depuis la mesa au niveau des yeux.
+
+- **29 décembre 2026 · Assistant, 002** — [Export Windows de la boucle du ravin](../plateau/essais.md#export-de-la-fourche-et-du-ravin) vérifié à `fc6a3dc`. Les onze séries comptent 756 contrôles. Le ZIP local précède l’ajout de la cuvette. Aucun essai en casque physique. La carte et les essais du 002 restent sur `decors/002-reliefs`.

@@ -2,6 +2,14 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Export de la fourche et du ravin
+
+Sur Windows, le parcours de la branche `decors/002-reliefs` au commit `fc6a3dc` a été exécuté sur le binaire livré. Les 11 séries totalisent 756 contrôles réussis, avec 58 sur la boucle, 112 à Marome, 9 sur les secteurs, 37 en stéréo simulée, 22 sur les toits, 37 dans la galerie et la nef, 21 sur le chargement, 43 autour du pont, 202 sur les abords, 162 dans la tour et 53 sur les 44 vues de Marome en Économie. Le contrôle automatique des voies signale les écarts de hauteur. L’accessibilité de chaque bord doit être réexaminée dans le lot suivant, car le premier signalement d’un obstacle dans le journal ne changeait pas à lui seul le verdict du profil.
+
+Les 4 882 sondes sur l’exécutable retrouvent les contacts de la boucle, dont 1 815 aux coutures. Écart maximal de 6,27 cm. Sur ces déplacements, le 95ᵉ centile du suivi des secteurs atteint 0,726 ms et la pointe 16,942 ms. La stéréo sur écran ne mesure ni le confort en casque ni la cadence du mode Ultra sur l’autre ordinateur.
+
+Archive Windows locale `Aincrad.zip`, 14 fichiers vérifiés, 836 231 183 octets, SHA-256 `f76946057b3c9ad61055036efc0a4c351120b3416fffaa6f06b195e250824aee`. La limite jouable au sud reste à l’amorce de la voie du bassin. Cet export précède les travaux de la cuvette.
+
 ## Texture des chemins de la fourche
 
 29 décembre, sur le périmètre de `3ad3a90`, après intégration de `origin/main` par `1f2ca75`. Le champ de distances des voies passe de 7 920 × 5 472 échantillons R8 à une texture de 1 980 × 1 914 et une table RG8 de 124 × 86. Les données brutes des deux textures demandent ensemble 3 811 048 octets contre 43 338 240, soit 91,2 % de moins. Ce calcul exclut les autres textures, les allocations du pilote, les géométries et le temps de rendu. Le fichier livré passe de 969 939 à 564 076 octets.
