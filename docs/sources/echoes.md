@@ -98,6 +98,8 @@ La [présentation du contenu additionnel](https://eoa.sao-game.jp/products/dlc.p
 
 Les libellés de la [galerie WORLD](https://eoa.sao-game.jp/world/) distinguent la forêt blanche au sol roux et aux hauts fûts pâles de la forêt noire aux herbes bleues et aux petites surfaces d’eau. Les deux images sont groupées à part. La première n’est donc pas automatiquement une vue du 1ᵉʳ, ni la seconde une vue du 2ᵉ. [D253](../divergences.md#d253).
 
+Le [communiqué européen de Bandai Namco du 18 décembre 2026](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-expands-the-genesis-maidens-dlc-and-free-update) (EODLCEU) précise qu'une nouvelle zone forestière de Genesis Maidens se situe dans la partie centrale du premier plateau, dans le contexte d'une quête originale autour d'un arbre sacré. Cette localisation qualitative ne désigne ni forêt blanche ni forêt noire, ne démontre pas une position au centre géométrique et ne donne aucun raccord ou dimension. Même extension que la présentation japonaise EODLC ; variante du jeu, pas confirmation indépendante du roman. Texte lu, vidéo et images non examinées.
+
 Les inscriptions K020, K039 et K054 évoquent les deux arbres et la séparation de la terre. K173 parle du sanctuaire. Voir [le contrôle des termes et des lieux de lecture](genese.md).
 
 ## Dimensions évoquées en entretien et dimensions de référence
