@@ -87,3 +87,14 @@ Le [dossier de Celest sur Material 1](https://argos-cats.com/posts/material-1---
 La langue de l’interface fournit un autre contrôle. Dans la scène sur la terrasse, une fenêtre permet de matérialiser un objet. Ce seul mot ne documente donc aucune ouverture dans le mur. Le dossier de modifications, sélectif, ne résout pas la question du rayon ou du diamètre du 22ᵉ.
 
 [Voir la sortie depuis Zumfut](../cartes/003.md) · [D181](../divergences.md#d181) · [D182](../divergences.md#d182)
+
+## Contrôle de l’édition japonaise BookWalker · pages 1–19
+
+[SDJPBW · aperçu japonais BookWalker](https://bookwalker.jp/de1e681cd1-a4ff-4b2a-b450-f78ef9e3b547/?sample=1), *Material 1*, Kawahara, abec, édition 2026. **19/52 pages du lecteur effectivement examinées**, couverture et frontispices compris ; pages 20–52 non encore consultées. Ce support est la même édition que l’aperçu BookLive, pas un témoin indépendant.
+
+- Vue 3 : le frontispice coloré donne un garde-corps de bois (montants verticaux, poteau à boule), des feuillages et une étendue d’eau en arrière-plan. Le cartouche ne désigne pas le lieu ; ne pas en déduire une seconde terrasse ni l’azimut d’une rive. Vue 4 : planches à proximité d’un couchage ; cadrage insuffisant pour un plan. Vue 5 : la notice d’Agil le rattache à la ville principale du 50ᵉ, Algade ; les rayonnages contiennent notamment des fioles, mais le montage ne fixe pas leur implantation.
+- Vue 6 : la chronologie éditoriale situe l’emménagement au 22ᵉ le 24 octobre 2024 ; elle rappelle également la rencontre du forgeron Nezha à Urbus (2ᵉ), le 8 décembre 2022. Vue 9 : cartouche narratif du 22ᵉ, octobre 2024. Un tel repère temporel ne fournit pas de géométrie.
+- P. 10–14 : le narrateur se trouve près du bord extérieur du 22ᵉ, avec le toit du chalet devant la lumière du couchant (p. 12) ; la scène de l’interface de mariage ne renseigne ni l’éloignement du rebord ni l’orientation de la façade. P. 15 : trois pièces à personnaliser, table et canapé d’origine au séjour, accessoires de cuisine, **lit double** dans la chambre ; lampes ajoutées après achat, murs et sol en planches et foyer intégré. Le mot japonais désigne un poêle de type pechka ; matériau et dimensions non spécifiés sur la page.
+- P. 16–19 : le thé et la conversation n’ajoutent aucun tracé ; p. 18 précise le bois clair de la chaise et de la table de repas et un contournement de celle-ci suivi de deux pas. Ce déplacement ne mesure pas une largeur de pièce. La mention de Selmburg (p. 19) appartient au souvenir de la veille au 61ᵉ, non au chalet.
+
+Ces contrôles renforcent la traçabilité à la page des observations et des [divergences D102 et D103](../divergences.md#d102), sans résoudre la lecture japonaise manquante de SAO 1. Aucun fichier de l’aperçu n’est republié.

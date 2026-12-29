@@ -1988,8 +1988,8 @@ Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tra
 SAO 1 §2029, F1 p. 225, V5 p. 144, EN1D et le témoin en chinois traditionnel comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087) · [SAO 1 EN · vers la maison](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel)
 
-Sugary Days §1 en japonais indique trois pièces. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
-[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+Sugary Days §1 en japonais indique trois pièces ; SDJPBW p. 15 confirme explicitement ce dénombrement pour l’état du 24 octobre. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [SDJPBW · aperçu japonais BookWalker](https://bookwalker.jp/de1e681cd1-a4ff-4b2a-b450-f78ef9e3b547/?sample=1) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
 **Incidence sur la carte**
 
@@ -2006,8 +2006,8 @@ La distribution de la cuisine reste ouverte. Distinguer une cuisine comprise dan
 Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 94 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/094) · [SAO 2 · fascicule 95 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/095) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
-Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation. Des choix de mobilier sont possibles.<br>
-[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
+Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation (SDJPBW, p. 15 vérifiée directement). Des choix de mobilier sont possibles.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [SDJPBW · aperçu japonais BookWalker](https://bookwalker.jp/de1e681cd1-a4ff-4b2a-b450-f78ef9e3b547/?sample=1)
 
 **Incidence sur la carte**
 
