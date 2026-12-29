@@ -259,6 +259,18 @@ La [description anglaise dans Rondo](../../etages/002.md) place un creux bordé 
 
 La construction suit le [tutoriel Blender sur les raccords entre boucles](https://docs.blender.org/manual/en/4.2/modeling/meshes/editing/edge/bridge_edge_loops.html). Les sections fermées de l’intrados et du dos du pont sont raccordées dans le même ordre, avec un relief propre à chaque appui. Les rives, les contacts de la voûte et la nappe du fond restent éditables dans la source Blender.
 
+| Du fond de la faille vers la voûte | Depuis le bord gauche du tablier |
+|---|---|
+| [![Trouée sous le pont et graviers du fond](passages/pont_en_bas.png)](passages/pont_en_bas.png) | [![Lits du grès et fond de la faille](passages/pont_vide.png)](passages/pont_vide.png) |
+
+Sur la [vue en vol](passages/pont_vol_pont.png), repérer le centre du rocher. Au sol, partir 32 m au nord-ouest de ce centre dans la faille puis regarder vers le sud-est. Depuis le pont, avancer de 3,54 m sur la gauche en venant d’Urbus et regarder en contrebas. Les joints se décalent au fil des rives. Des bancs de gravier et quelques plantes soulignent les écoulements anciens.
+
+| Entrée du creux à une trentaine de mètres du coude | Quatre pas dans le bosquet |
+|---|---|
+| [![Approche de la petite dépression](passages/pont_lisiere.png)](passages/pont_lisiere.png) | [![Les arbres bas au nord-ouest du coude](passages/pont_sous_bois.png)](passages/pont_sous_bois.png) |
+
+Depuis le [sentier de liaison](passages/pont_sentier_sud.png), se retourner vers le coude. La forêt générale de la V1 laissait presque 78 m avant le premier tronc. Pour rendre lisible la bordure décrite par le roman, 109 petits arbres poussent maintenant en bouquets irréguliers. Chênes bas, fruitiers en fleurs, fougères et lupins sont des choix de dessin. La [méthode de distribution de Blender](https://docs.blender.org/manual/id/3.3/modeling/geometry_nodes/point/distribute_points_on_faces.html) a servi pour l’espacement minimal, ici 4,39 m entre pieds des nouveaux arbres. Les trois directions du chemin sont réservées, y compris vers la future citerne.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

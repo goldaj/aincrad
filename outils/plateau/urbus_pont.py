@@ -190,6 +190,16 @@ def _rives(g):
                     ]
                 ):
                     h = -5.4 + (hauteur + 5.4) * k + 0.083 * sin(v + 0.62 * j)
+                    if 1 <= j < 11:
+                        h += (
+                            0.536 * sin(0.139 * v + 0.61 * s)
+                            + 0.322 * sin(0.317 * v + k)
+                            + 0.241 * cos(0.612 * v + 0.46 * k)
+                            + 0.108 * sin(2.88 * v + 0.914 * j)
+                        )
+                        e += 0.451 * cos(0.37 * v + j * 0.22) + 0.152 * sin(
+                            0.77 * v + j
+                        )
                     if j >= 12:
                         h = 6.01 + 0.047 * sin(v * 0.875 + j)
                     if j == 14:
@@ -228,6 +238,24 @@ def _rives(g):
                             melange(ton, 0.85 + 0.237 * r.random()),
                             MOUSSE if j >= 12 else ROC,
                         )
+                    # Lits anciens délités en plaques sous les deux corniches.
+                    erode = Random(1654 + 17 * i + 647 * s + 11791 * cote)
+                    for j in (3, 8, 10):
+                        if erode.random() > 0.369 + 0.234 * cos(v * 0.59 + j):
+                            continue
+                        q = lit[j].lerp(precedent[j], 0.48)
+                        e = erode.uniform(0.52, 1.22)
+                        o.boule(
+                            q,
+                            (0.516 * e, 0.117 * e, 0.571 * e),
+                            erode.choice(("bb7946", "a65c31", "864122", "ae6e3f")),
+                            ROC,
+                            7,
+                            3,
+                            0.28,
+                        )
+                        if j == 3 and erode.random() < 0.54:
+                            _joint(o, q, v, erode, erode.uniform(0.11, 0.386))
                     if r.random() < 0.54:
                         _joint(o, lit[11], v, r, r.uniform(0.153, 0.737))
                     if r.random() < 0.13:
@@ -344,6 +372,137 @@ def _paturages(g):
             )
 
 
+def _bosquet(g):
+    """Le texte place les houppiers contre le petit creux, bien avant la forêt V1."""
+    r = Random(1605273)
+    arbres = []
+    reserve = g.carte.routes["ouest-haut"][:17]
+
+    def distance(x, z):
+        return min(
+            g.carte.mesure(x, z, g.carte.v),
+            min(hypot(x - a, z - b) for a, b, _ in reserve) - 0.61,
+        )
+
+    # Le passage au sud reste dégagé. Les touffes ont des silhouettes et
+    # des âges mélangés, deux couronnes ne partagent jamais le même tronc.
+    for dx, dz, taille in [
+        (-12, -7, 7),
+        (-8, 11, 6),
+        (8, 9, 5),
+        (5, -13, 6),
+        (27, -6, 9),
+        (-24, 17, 6),
+        (-16, -28, 11),
+        (37, -21, 6),
+        (-2, 31, 9),
+        (24, 26, 10),
+        (-39, -6, 11),
+        (8, -39, 8),
+        (45, 14, 9),
+        (-29, 35, 8),
+    ]:
+        for i in range(taille * 8):
+            if taille <= 0:
+                break
+            a = r.random() * tau
+            d = 2.2 + 10.0 * r.random() ** 0.754
+            x, z = -1110 + dx + cos(a) * d, 1380 + dz + sin(a) * d
+            if (
+                hypot(x + 1110, z - 1380) < 8.7
+                or distance(x, z) < 6.31
+                or any(hypot(x - t.x, z - t.z) < 4.39 for t in arbres)
+            ):
+                continue
+            p = g.sol(x, z, -0.064)
+            arbres.append(p)
+            taille -= 1
+            hauteur = r.uniform(0.321, 0.587)
+            largeur = 0.646 + r.random() * 0.411
+            nom = r.choice(
+                ("Bosquet0", "Bosquet1", "Bosquet1", "Bosquet3", "Bosquet4", "Bosquet4")
+            )
+            g.poser(nom, p, a, (largeur, hauteur, largeur * r.uniform(0.848, 1.12)))
+            g.appuis.fut(
+                p - Y * 0.388,
+                p + Y * hauteur * 3.13,
+                0.297 * largeur,
+                0.216 * largeur,
+                "ffffff",
+                n=6,
+            )
+            for k in range(19):
+                angle = tau * r.random()
+                q = p + (X * cos(angle) + Z * sin(angle)) * r.uniform(0.375, 4.52)
+                if distance(q.x, q.z) < 2.78:
+                    continue
+                nom = r.choice(
+                    (
+                        "HerbesFougeres",
+                        "HerbesRonces",
+                        "HerbesFolles",
+                        "HerbesLupin1",
+                        "HerbesLupin0",
+                        "GresEclats1",
+                    )
+                )
+                g.poser(nom, g.sol(q.x, q.z, -0.016), angle, r.uniform(0.483, 1.105))
+    assert 52 < len(arbres) < 121, len(arbres)
+    g.plan["faille"]["arbres_bas"] = len(arbres)
+
+
+def _alluvions(g):
+    """Deux bandes d'éboulis interrompues, des bancs de graviers et des ajoncs."""
+    r = Random(586617)
+    for s in (-1, 1):
+        for i in range(61):
+            v = r.uniform(-151, 151)
+            u = s * r.uniform(2.257, 6.53)
+            for j in range(24):
+                t = v + r.uniform(-4.83, 4.83)
+                q = O + U * (u + r.uniform(-1.01, 1.01) + 0.59 * sin(0.49 * t)) + N * t
+                if abs((q - O).dot(U)) < 1.244:
+                    continue
+                choix = r.random()
+                if choix < 0.24 and abs(u) > 4.12 and abs(t) > 8.0:
+                    nom = "HerbesFolles" if j % 3 else "HerbesRonces"
+                    e = r.uniform(0.247, 0.673)
+                else:
+                    nom = "GresEclats" + str(j % 3)
+                    e = r.uniform(0.123, 0.584)
+                g.poser(
+                    nom, g.sol(q.x, q.z, -0.012), r.random() * tau, (e, e * 0.742, e)
+                )
+        # Au bord supérieur, quelques bouquets tournés vers la fracture.
+        for i in range(74):
+            v = r.uniform(-156, 156)
+            u = s * r.uniform(21.0, 30.0)
+            for j in range(13):
+                q = (
+                    O
+                    + U * (u + r.uniform(-2.01, 2.01))
+                    + N * (v + r.uniform(-3.96, 3.96))
+                )
+                if g.carte.mesure(q.x, q.z, g.carte.v) < 3.41:
+                    continue
+                nom = r.choice(
+                    (
+                        "HerbesFolles",
+                        "Herbes4",
+                        "Herbes2",
+                        "Chaume0",
+                        "Chaume2",
+                        "GresEclats1",
+                    )
+                )
+                g.poser(
+                    nom,
+                    g.sol(q.x, q.z, -0.014),
+                    r.random() * tau,
+                    r.uniform(0.355, 0.977),
+                )
+
+
 def installer(g):
     pont = lire("traces.json")["ponts"][0]
     assert pont == [-1830, -2820, 43, 12, -45]
@@ -360,5 +519,7 @@ def installer(g):
         _voute(g)
         _rives(g)
         _paturages(g)
+        _bosquet(g)
+        _alluvions(g)
     finally:
         g.appuis = principal

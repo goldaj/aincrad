@@ -2,6 +2,10 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Finition du creux et de la faille · Phase 7
+
+Le 29 décembre, l’essai sur le projet retrouve 109 arbres supplémentaires dans les quatre quadrants à moins de 57 m du coude. Le premier tronc est à 8,84 m. Piste de descente parcourue dans les deux sens sans choc ni reprise, écart vertical maximal de 6,3 cm. Les deux poses et les deux trajets dans la faille passent. Total 35/35 pour la promenade du pont. Album 34/34 pour 29 vues de jour, du soir, en vol ou sur plan. [Points de vue et limites des sources](passages.md#le-pont-naturel-et-le-creux-aux-arbustes).
+
 ## Des pâtures au creux · Phase 6
 
 Le 29 décembre, la poursuite de la piste au sud raccorde le pont et le creux. La [carte du jeu](passages/pont_plan_pont.png) regroupe les départs par région. La vérification géométrique des GLB retient 328 sommets et 327 segments à X = −425 sur 1 650 m puis 792 sommets et 791 segments à Z = 900 sur 4 550 m, en position et en UV, jonction triple comprise. Le contour contient 37 centres parmi les 129 de la V1 et 7 214,45 m de tracés de surface sur 57 366,74 m. Cela mesure une emprise, pas la qualité de chaque lieu.

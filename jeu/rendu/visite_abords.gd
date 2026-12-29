@@ -113,6 +113,9 @@ const VUES_PONT=[
 	["faille",-810.201,1149.799,-830.,1130.,.111,.2,-4.],
 	["rive_est",-826.,1163.,-831.,1130.,-.28],
 	["creux",-1041.,1332.,-1107.,1377.,-.085],
+	["lisiere",-1086.,1364.,-1110.,1380.,-.032],
+	["sous_bois",-1114.,1376.,-1134.,1355.,.04],
+	["sentier_sud",-1107.,1392.,-1110.,1380.,.015],
 	["bosquet_bas",-1110.,1380.,-1066.,1350.,.113],
 ]
 
@@ -293,6 +296,19 @@ func _essai_pont() -> void:
 	var p:Vector3=passages.salle.position
 	ident="patures"
 	_ok(d.pistes.ravin[-1]==d.pistes.pont[0] and d.pistes.pont[-1]==d.pistes.creux[0] and d.pistes.creux[-1]==d.pistes.liaison[0],"raccord_pont")
+	var centre_bois:=Vector2(-1110.,1380.)
+	var groupes:Dictionary={}
+	var proches:=0
+	var min_d:=INF
+	for espece:String in d.motifs:
+		if not espece.begins_with("Bosquet"): continue
+		for pose:Array in d.motifs[espece]:
+			var ecart:=Vector2(pose[0],pose[2])-centre_bois
+			min_d=minf(min_d,ecart.length())
+			if ecart.length()>=57.: continue
+			proches+=1
+			groupes[Vector2i(signi(int(ecart.x*100.)),signi(int(ecart.y*100.)))]=true
+	_ok(proches==d.faille.arbres_bas and groupes.size()==4 and min_d>8.6 and min_d<14.,"lisiere_du_creux")
 	_ok(passages.banques.has("sud") and _memoire_001(),"banque_sud")
 	var debut:Array=d.pistes.ravin[0]
 	joueur.placer(p+Vector3(debut[0],debut[2]+.06,debut[1]),PI*.5,0.,true)
@@ -668,6 +684,9 @@ func _cadence_abords() -> void:
 		prises.append_array([["jointure",-422.,89.7,-449.,94.],["epis",-582.,122.,-604.,134.],
 			["savane",-1069.,379.5,-1104.,396.],["goulet",-1538.,703.,-1598.,747.],
 			["vallon",-1640.,750.,-1678.,750.]])
+	if "--pont" in controle.args:
+		prises.append_array([["pres",-380.2,759.9,-419.,810.],["pont",-805.,1105.,-843.,1147.],
+			["sous_pont",-852.6274,1107.3726,-830.,1130.],["bosquet",-1086.,1364.,-1110.,1380.]])
 	for pose:Array in prises:
 		ident="cadence_"+pose[0]
 		var q:Vector3=passages.appui(passages.salle.position+Vector3(pose[1],11.,pose[2]))

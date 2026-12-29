@@ -225,8 +225,26 @@ void fragment() {
 			prairie=mix(prairie,prairie*vec3(1.73,1.08,.706),pres*(.13+.757*paille_seche));
 			float lit_pont=(1.-smoothstep(5.41,6.,monde.y))*(1.-smoothstep(13.,23.,abs(coupe.x)))
 					*(1.-smoothstep(174.,238.,abs(coupe.y)));
-			vec3 gravier=vec3(.367,.207,.142)*(.44+.824*grain+.479*lande);
-			prairie=mix(prairie,gravier,lit_pont);
+			// Talweg à sec. Les sables clairs soulignent le bord d'un bras
+			// sinueux. Les éclats plus sombres s'accumulent au pied des lits.
+			if(lit_pont>.001) {
+				float fil=coupe.x+1.452*sin(.136*coupe.y)+.761*cos(.279*coupe.y)+.64*(ep-.43);
+				float ruisseau=abs(fil)+.647*foin+.429*grain;
+				float argile=1.-smoothstep(.88,2.52,ruisseau);
+				float lisere=1.-smoothstep(.071,.621,abs(ruisseau-2.27));
+				float flanc=smoothstep(3.,9.,abs(coupe.x)+1.597*ep);
+				float alluvions=texture(bruit,coupe*vec2(.638,.176)+.113*grain).r;
+				float galets=texture(bruit,coupe*vec2(4.29,3.54)+.213*alluvions).r;
+				float gris=smoothstep(.454,.816,galets*.636+.481*alluvions);
+				vec3 gres=mix(vec3(.496,.31,.173),vec3(.286,.157,.088),flanc);
+				vec3 gravier=mix(gres,vec3(.187,.107,.081),.85*argile);
+				gravier=mix(gravier,vec3(.676,.442,.271),.471*lisere);
+				gravier*=.246+.371*grain+.413*lande+.512*alluvions+.421*gris;
+				prairie=mix(prairie,gravier,lit_pont);
+				m.rugosite=mix(m.rugosite,.552,lit_pont*argile);
+			}
+			float sous_bois=1.-smoothstep(11.,52.,length(rue-vec2(-1110.,1380.))+9.*(lande-.5));
+			prairie*=mix(vec3(1.),vec3(.438,.769,.756),sous_bois*(.617+.59*ep));
 		}
 		teinte=mix(prairie,poudre,chemin);
 		vec3 n=mat3(INV_VIEW_MATRIX)*NORMAL;
