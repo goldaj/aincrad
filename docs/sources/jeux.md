@@ -302,3 +302,5 @@ Dernière section du [guide Re: Hollow Fragment](https://steamcommunity.com/shar
 **IC4S1 / IC4S3 / IC4S5 · Integral Factor** — [Deux secteurs lacustres et labyrinthe](integral-factor-plans.md#4ᵉ--les-deux-secteurs-lacustres-et-le-labyrinthe), parcours de jeu confirmé, trois plans distincts et salle terminale à portique concentrique. Pas de transposition métrique au Rovia du roman. [Fiche 004](../../etages/004.md).
 
 **IC4S2 / IC4S4 · Integral Factor** — [Forêt de l'Ours et accès par menu](integral-factor-plans.md#4ᵉ--les-deux-secteurs-lacustres-et-le-labyrinthe), deux guides japonais, neuf captures examinées. Nouvelle empreinte intérieure à huit renflements ; clairière boisée, non transposable au plan du roman. [Fiche 004](../../etages/004.md).
+
+**IC5S2 / IC5S5 / IC5S6 · Integral Factor** — [Ruines, accès aux catacombes et labyrinthe](integral-factor-plans.md#5ᵉ--ruines-accès-aux-catacombes-et-labyrinthe), quatre empreintes cartographiques, seuil et salle terminale. Accès par menu et borne, non transposés à la continuité physique. [Fiche 005](../../etages/005.md).
