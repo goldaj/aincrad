@@ -2102,6 +2102,18 @@ Lac dominant, petites îles inhabitées, ville autour de l'escalier d'arrivée.
 **Usage proposé** — Comparer l'arrivée urbaine au contact de l'eau.<br>
 **Limite** — L'île de Selmburg et les cotes du roman restent prioritaires; implantation précise inventée. Aucun asset ni plan copié.
 
+### F208 · Deux îles et des rives en falaise
+
+**Variante** · うずつるぎ · fiction de lecteur japonaise, SAO with Yuuki, chapitre 72<br>
+[Texte direct](https://syosetu.org/novel/267031/72.html)
+
+La fiction situe Selmburg et une montagne sur l'une de deux îles, une seconde ville avec la tour sur l'autre ; la ville principale est fortifiée, les rives décrites sont abruptes, et la traversée est entravée par le scénario. L'eau y est présentée comme salée.
+
+**Usage proposé** — Comparer des vues de rive depuis l'île et des liaisons nautiques à conditions distinctes, sans modifier les traversées du projet.<br>
+**Limite** — Fiction alternative japonaise, chapitre 72 lignes 39–62 et 92–122. Le nombre d'îles reprend en partie F065 mais les rives, fortification et opposition entre les deux villes constituent des spécificités de cette fiction ; aucune profondeur, salinité, dimension, nombre d'îlots, accès bloqué ou orientation n'est transposable au roman. Licence non établie, lien seul.
+
+**Contrôle** — [D24](../divergences.md#d24) · [D210](../divergences.md#d210) · F065/F180, ci-dessus.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 062
