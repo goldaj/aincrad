@@ -172,6 +172,26 @@ Le [guide du 13 mai 2014, révisé le 4 août 2016](https://esegamer.com/11336) 
 
 **Contrôle de provenance :** le corps de l'article réutilise ar6 sous la rubrique de la chambre de la reine. Le cartouche d'ar6 désigne pourtant le banquet ; ar7, placé en tête de l'article, désigne bien la chambre royale. La référence est corrigée selon le cartouche, pas selon la rubrique HTML. Aucun numéro d'étage, métrage, hauteur ou continuité entre cartes n'est attesté ; ce sont des relevés d'interface de la version jeu, pas des plans du château du roman. Aucun fichier image recopié.
 
+### Hollow Area · baie de Gresleef
+
+Le [guide du 10 mai 2014, révisé le 4 août 2016](https://esegamer.com/11299) (HFGREMAP, même auteur que HFJIRMAP/HFAREMAP) décrit un parcours de plage, de souterrains et d'un grand phare. Onze cartes distinctes (570 × 323 px) ont été examinées le 30 décembre 2026 ; les roses des vents donnent une orientation locale sans échelle ni position dans le château.
+
+| Cartouche | Vue de référence | Observation |
+| --- | --- | --- |
+| Plage de Gresleef | [gre1](https://esegamer.com/wp-content/uploads/2014/05/gre1.jpg) | Large zone irrégulière bordée de plusieurs branches étroites. |
+| Passage du serment de sauvetage | [gre2](https://esegamer.com/wp-content/uploads/2014/05/gre2.jpg) | Réseau de galeries sinueuses et boucles au centre. |
+| Écluse des courants profonds | [gre3](https://esegamer.com/wp-content/uploads/2014/05/gre3.jpg) | Plusieurs boucles et une branche allongée vers l'est de l'écran. |
+| Antre du dragon aquatique | [gre4](https://esegamer.com/wp-content/uploads/2014/05/gre4.jpg) | Axe ouest-est, élargissements successifs et deux diverticules. |
+| Grand phare – drainage à la base | [gre5](https://esegamer.com/wp-content/uploads/2014/05/gre5.jpg) | Salles polygonales reliées par des passages orthogonaux. |
+| Fort du roi pirate – niveau 1 | [gre7](https://esegamer.com/wp-content/uploads/2014/05/gre7.jpg) | Deux groupes de salles reliés par une chicane. |
+| Fort du roi pirate – niveau 2 | [gre8](https://esegamer.com/wp-content/uploads/2014/05/gre8.jpg) | Salles centrales, branches latérales et marqueur circulaire d'interface. |
+| Galerie à la recherche de l'or | [gre9](https://esegamer.com/wp-content/uploads/2014/05/gre9.jpg) | Galeries irrégulières entre chambres et embranchements. |
+| Mine abandonnée | [gre10](https://esegamer.com/wp-content/uploads/2014/05/gre10.jpg) | Plusieurs circuits dont des culs-de-sac. |
+| Fort du roi pirate – niveau 3 | [gre11](https://esegamer.com/wp-content/uploads/2014/05/gre11.jpg) | Grande salle centrale, six carrés sombres et petites salles périphériques. |
+| Porte caverneuse de Gresleef | [gre12](https://esegamer.com/wp-content/uploads/2014/05/gre12.jpg) | Galerie irrégulière en boucle et cartouche de la région suivante, Jirigiogia. |
+
+Le guide attribue par erreur gre7 au premier niveau du phare aussi : le cartouche identifie bien le fort du roi pirate, non le phare. Les niveaux 2–6 du phare sont évoqués dans le texte, mais leurs cartes ne sont pas examinées. La baisse d'eau et l'ouverture conditionnelle du passage minier relèvent de la progression du jeu, pas d'un état permanent du relief. Les sous-niveaux ne sont pas les étages numérotés d'Aincrad. Aucun fichier copié, aucune cote ou géométrie modifiée.
+
 ### Hollow Area · extension de juillet 2014 et deux jardins distincts
 
 Dans [l'entretien du producteur du 24 avril](https://dengekionline.com/elem/000/000/842/842950/) (HFPROD14), le jardin de rencontre est annoncé comme une nouvelle zone comparable fonctionnellement à Arc Sophia, pas une annexe du 76ᵉ. Le [communiqué de sortie du 10 juillet](https://www.4gamer.net/games/236/G023617/20140710081/) (HFUPD14) atteste la livraison des secteurs neige/volcan, du jardin et de nouveaux donjons. Il précise aussi que les liens entre secteurs sont désormais affichés sur la carte de missions et permettent de choisir une destination de transfert. L'affichage d'un lien n'est donc pas à lui seul une attestation de route pédestre.
