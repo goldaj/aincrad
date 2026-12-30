@@ -1846,8 +1846,10 @@ La fiction place un grand logement au bord d'un lac hors du bourg protégé. La 
 
 La fiction imagine la ville ジュイン au pied d’un arbre central dont la couronne plonge presque tout le plateau dans la pénombre. Les feuilles, les pétales translucides et des particules lumineuses éclairent le sous-bois.
 
+Contre-lecture de la version Hameln du même texte, chapitres 3, 4 et début 6, publiée en juillet 2014 : un labyrinthe est trouvé à l'ouest, à une distance non chiffrée ; le petit village ウィークラック (romanisation non fixée) est dans la direction opposée. Le transfert de ジュイン à ce village ne montre pas de route ni sa longueur. L'entrée donne sur une ruelle visible en profondeur, et les arrières des maisons près de la sortie forment un espace moins fréquenté que le centre. La pénombre varie avec l'heure ; les végétaux lumineux la compensent dans cette fiction. [Chapitre 3](https://syosetu.org/novel/29878/4.html) · [chapitre 4](https://syosetu.org/novel/29878/5.html) · [chapitre 6](https://syosetu.org/novel/29878/7.html). Même auteur et récit que FUNH3, pas un second témoin indépendant. L'anneau, l'arbre unique et les deux directions restent des choix libres, pas des contraintes du plateau 052-v1 qui a retenu un autre paysage.
+
 **Usage proposé** — Comparer le contraste entre la lumière au sol et l’ombre de la couronne. Si cette piste est choisie, contrôler la place disponible sous la dalle.<br>
-**Limite** — Aucun diamètre ni hauteur confirmés. Cette ville n’est ni Zumfut ni Friben. Le texte de la fiction a été lu par extraits, ses illustrations restent à examiner.
+**Limite** — Aucun diamètre ni hauteur confirmés. Cette ville n’est ni Zumfut ni Friben. Les passages spatiaux des chapitres 3, 4 et 6 ont été contrôlés directement sur Hameln ; les illustrations restent à examiner. Aucun plan, aucune mesure ni réutilisation autorisée des médias.
 
 **Contrôle** — [Index SAOP · 52](https://w.atwiki.jp/saop/pages/426.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
 
