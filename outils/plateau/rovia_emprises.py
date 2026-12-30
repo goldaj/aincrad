@@ -13,6 +13,7 @@ import tempfile
 import numpy as np
 import shapely as sh
 from couture_002 import triangles
+from contours_plan import Contours
 
 RACINE=Path(__file__).resolve().parents[2]
 ART=RACINE/"jeu/art/rovia"
@@ -58,8 +59,7 @@ def reduire(polys,seuil=.42,pas=.04):
     return resultat
 
 
-def projection(nom,cle):
-    lots=list(lire_triangles(cle))
+def projection(nom,cle,lots):
     if not lots: return []
     tri=np.vstack(lots).astype(np.float64)
     normale=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
@@ -122,7 +122,8 @@ def verifier_dessertes(adresses,cles,altitude,marge=.418):
     print(len(adresses),"pieds de portes vérifiés sur les contacts exportés")
 
 
-def produire():
+def produire(cache=None):
+    contours=Contours(cache,__file__)
     doc=json.loads((MONDE/"quartiers_rovia.json").read_text(encoding="utf-8"))
     plan=json.loads((MONDE/"rovia.json").read_text(encoding="utf-8"))
     adresses={i:b for i,b in enumerate(plan["batiments"])
@@ -137,7 +138,7 @@ def produire():
         # lus sur le plan de la ville. Garder les petits quais ajoutés à part.
         for cle,rectangle in sorted(fiche["lots"].items()):
             if cle.startswith("rovia_"): continue
-            dessins=projection(nom,cle)
+            dessins=contours.projeter(nom,cle,list(lire_triangles(cle)),projection)
             if dessins:
                 resultat.append([nom in ("Conduit004","Marees004"),rectangle,dessins])
     for cle,sections in doc["chantiers"]["Conduit004"].get("coupes",{}).items():
@@ -146,16 +147,20 @@ def produire():
         if not figures: raise ValueError(f"Chenal sans largeur · {cle}")
         resultat.insert(0,[True,doc["chantiers"]["Conduit004"]["lots"][cle],
                             [[EAU,p] for p in figures]])
+    if cache:
+        print(f"Contours · {contours.lus} repris · {contours.calcules} recalculés")
     print(len(resultat),"lots sur le plan,",sum(len(f[2]) for f in resultat),"emprises")
     return (json.dumps(resultat,separators=(",",":"))+"\n").encode()
 
 
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument("--verifier",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--verifier",action="store_true")
+    mode.add_argument("--cache",type=Path,help="Reprendre les contours dont les triangles et la méthode sont inchangés")
     args=parser.parse_args()
     cible=MONDE/"emprises_rovia.json"
-    octets=produire()
+    octets=produire(args.cache)
     if args.verifier:
         if octets!=cible.read_bytes(): raise ValueError(f"Régénérer {cible.name}")
     else:

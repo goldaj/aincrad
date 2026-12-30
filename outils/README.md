@@ -244,7 +244,17 @@ python -B outils/plateau/produire_004.py --blender $blender --godot $godot --dep
 python -B outils/plateau/produire_004.py gondoles lieux --blender $blender --godot $godot
 ```
 
-Sans sélection, la première commande [vérifie](plateau/verifier_quartiers.py) les registres, poses, maillages, paliers et secteurs. `lieux` déplace les départs et chemins d’essai indépendamment du terrain. `terrain` rebâtit aussi les rives, le fond de carte et les recettes des volumes. `granit` reconstruit les vingt niveaux de la tour. `--tous` combine ces opérations et **remplace les sources Blender concernées**. Pour conserver une sculpture manuelle, réexporter directement sa source puis contrôler les appuis et les limites de lot.
+Pour itérer sur une scène, on peut réemployer les [contours inchangés](plateau/contours_plan.py). Donner un dossier temporaire **propre à ce chantier**, hors du dépôt.
+
+```powershell
+python -B outils/plateau/produire_004.py gondoles --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/plateau/contours_plan.py
+python -B outils/plateau/rovia_emprises.py --verifier
+```
+
+Le premier passage lit les appuis, calcule puis conserve un fichier par lot. Les suivants relisent les triangles, la méthode de projection et les versions de calcul. Une modification entraîne une nouvelle projection du lot. Les seuils de maisons, les bandes d'eau et l'assemblage du plan sont toujours recalculés. La deuxième commande vérifie la reprise sur un exemple éphémère. La troisième reconstruit **sans cache** et compare chaque octet au plan du jeu. Avant la remise, la lancer même si le contrôle rapide d'assemblage passe. Sur les 121 lots du chantier `f321d8ae`, les 7 197 emprises étaient identiques en calcul complet (65,3 s), en création du cache (47,1 s) et à la reprise (4,8 s). Mesures ponctuelles sur le poste de développement en charge, hors Blender, Godot et tests en jeu.
+
+Sans sélection, `produire_004.py` [vérifie](plateau/verifier_quartiers.py) les registres, poses, maillages, paliers et secteurs. `lieux` déplace les départs et chemins d’essai indépendamment du terrain. `terrain` rebâtit aussi les rives, le fond de carte et les recettes des volumes. `granit` reconstruit les vingt niveaux de la tour. `--tous` combine ces opérations et **remplace les sources Blender concernées**. Pour conserver une sculpture manuelle, réexporter directement sa source puis contrôler les appuis et les limites de lot.
 
 ```powershell
 & $blender --background --factory-startup --threads 2 --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Gondoles.blend .
