@@ -1,7 +1,7 @@
-<!-- édition-2d:bc8582b66716c4c2 -->
+<!-- édition-2d:9ad81207513fcb62 -->
 # Aincrad · Plateau 009 · La ville au-dessus du lac
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/009.md) · [Schéma documentaire](../009.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/009.md) · [Schéma documentaire](../009.md) · [Registre du dessin](donnees/README.md)
 
 > **Étude exploratoire.** Le lien de la capitale avec le lac permet de construire le bassin. Les versants éloignés et le tour du plateau laissent une grande part à l’invention.
 

@@ -1,0 +1,99 @@
+titre|Les cours englouties
+accroche|Trois cours s’enfoncent sous la lande. Tout ce qui dépasse de l’herbe est la pointe d’une tour, le haut d’une fenêtre, le dos d’une voûte. Suivez la lueur des soupiraux pour retrouver le château sous vos pas.
+choix|Le tome 2 rapproche le 065 et le 066 dans le souvenir d’un vieux château labyrinthique et inquiétant. Le tome 5 en anglais évoque des ruines vers le 065. Le français indique une Ancienne Forêt. Je privilégie le château, commun avec le tome 2, en laissant ouverte la vérification japonaise. Son enfoncement en trois cours et la liaison verticale avec les toits du 066 sont inventés.
+reserve|Depuis la lèvre sud-ouest dégager les trois rebords successifs et la pointe des poivrières. Distinguer sol de la lande, fonds ouverts et galeries couvertes. Garder les prises de jour hors de la voie. Prévoir des paliers droits, de l’espace pour le contrepoids et une issue en lumière froide. La hauteur de la dalle et l’épaisseur des murs restent à établir.
+sol tourbe 57 12 11 fer
+p seuil -1710 -1190 seuil 10 1 4/0 -|Le seuil à demi enfoui|Un linteau de basalte enduit de chaux paraît reposer directement sur l’herbe. La pente dégage la porte sur le côté.
+q seuil|Le parcours entre étages suppose une arrivée depuis le 064.|J’en réserve la place au nord-ouest, en dehors du massif du château. L’étage inférieur ne fixe aucun aplomb ici.
+p chateau -1070 310 vue 72 1 8/14 1,2,3|Le vieux château|Du rebord sud-ouest on lit trois cours encaissées dans la tourbe. Des pampres rouges franchissent les corniches, jusqu’aux brumes roses du fond.
+q chateau|Les traductions du tome 2 rattachent un labyrinthe de vieux château aux 65ᵉ et 66ᵉ. Elles ne distribuent aucune salle.|Je donne à la partie basse la masse la plus lourde. L’anglais du tome 5 renforce le choix d’un château abîmé autour du 65ᵉ, sous réserve du japonais.
+p margelle -1110 -320 portique 25 1 4/2 ~1,3|Le portail des trois gouttes|Des lianes rouges couvrent les reins de l’arc. Deux lanternes à huile éclairent cinq marches et trois ajours en forme de larme.
+q margelle|Le tome 2 évoque le labyrinthe, sans en décrire la porte.|J’imagine une entrée praticable sur le flanc du château, à l’écart du passage vers le plateau supérieur.
+p haute -710 -320 cour 221 1 0/0 !|La cour des lanternes|Sur un sol de pierre sèche, une rainure noire joint dix petites niches vides. Les lanternes encastrées sont toutes tournées vers le mur.
+p moyenne -120 -160 cour 202 1 0/0 !|La cour des veines|À mi-profondeur, des filets de calcite découpent les façades. On les retrouve dans le dallage, où ils convergent vers un angle aveugle.
+p basse 450 60 cour 167 1 0/0 !|La cour sans écho|La brume se loge au pied des arcades. Une petite bande de carreaux rouges, visible juste au-dessus, permet de suivre le mur jusqu’à une issue basse.
+p retour -585 -475 val 25 2 0/0 !|La fausse sortie|Une large volée disparaît sous un tympan qui ne mène qu’au dos de la même arcade. Le vrai passage tient dans la largeur de deux épaules.
+p charniere -154 -43 val 18 2 0/0 !|La charnière de pierre|Un pilier s’est ouvert sur toute sa hauteur. Une face porte la marque d’un vieux gond, l’autre ne montre que la roche brute.
+p soupiraux 260 -990 grilles 84 1 0/0 !|Les trois soupiraux|Trois puits grillagés affleurent dans l’herbe détrempée. La lumière monte de très loin en dessous. Une seule tour inclinée en indique le sens.
+p biais 740 -1270 val 55 2 0/0 !|La tour de biais|Un toit pointu sort obliquement du sol, assez bas pour qu’on puisse toucher le rebord d’une lucarne.
+p nervure -580 -1200 val 80 1 2/0 ~2|Les pans de mur|Un mur sans portes, à hauteur des chevilles d’un côté et haut de deux étages de l’autre, sert de repère quand la brume se lève.
+q nervure|Le témoin anglais de Phantom Bullet évoque des ruines aux environs du 65ᵉ. La traduction française situe une Ancienne Forêt au 65ᵉ.|Je prolonge l’état de ruine sur le revers du château. La lande du plan est un choix indépendant des deux traductions.
+p ourlet -860 -1850 hameau 111 1 0/0 !|L’Ourlet|Une bande de maisons basses protège une cour de terre battue. Les toits descendent presque au sol pour ne pas accrocher le brouillard.
+p cisaille 490 -2040 vue 50 2 0/0 !|La cisaille|Deux pans de mur plongent dans la pente à des angles opposés. Dans l’intervalle, l’aube tranche la brume en un mince rayon horizontal.
+p crampons 1530 -1320 val 75 1 0/0 !|Les crampons|Un chapelet d’énormes agrafes rouillées se poursuit dans l’herbe. Elles suturaient les pierres d’une voûte dont il ne reste que l’arête.
+p veille 1980 -360 val 45 2 0/0 !|Le jour muré|Au bout d’une allée bordée de petites bornes, un cadre de fenêtre entoure un carré de tourbe aux bords parfaitement nets.
+p gueule 1330 20 val 60 1 0/0 !|La gueule chaude|Une vapeur claire filtre entre les blocs d’une cheminée ensevelie. En plein hiver même les pierres de l’allée resteraient sèches.
+p revers 910 595 val 74 1 2/3 ~1|Galeries du revers|Trois galeries décalées se rejoignent dans une salle basse. Les pas de l’étage du dessus s’entendent à travers le plafond fendu.
+q revers|Le souvenir du tome 2 qualifie le château de labyrinthe inquiétant.|Je traduis le dédale par plusieurs retours vers une même salle, avec un chemin couvert et une variante à l’air libre. Leur répartition reste inconnue.
+p cage 1180 1120 val 30 1 0/0 !|La cage des poids|Un bloc de pierre noire suspendu à deux chaînes porte trois gouttes pâles. Des volées droites longent les murs jusqu’à un carré de jour.
+p tour 1260 1200 tour 43 1 3/0 -|Le puits de montée|La gaine est carrée. La chaîne la plus proche de l’escalier traverse la dalle dans un fourreau de pierre qui se prolonge entre les toits.
+q tour|Le passage d’un plateau au suivant et le thème commun de château autorisent un rapprochement.|Je réserve le même aplomb pour l’arrivée du 066. Rien n’atteste que les deux labyrinthes soient d’un seul tenant.
+p seuils -195 1100 val 73 1 0/0 !|Les seuils renversés|Une série de petits pignons affleure dans le pré. Leurs lucarnes servent de niches au ras du sol.
+p clos 100 1910 bourg 129 1 0/0 !|Le clos des cierges|Les murs des maisons sont percés de jours minuscules. Leur lumière est si basse qu’elle donne l’impression de traverser l’herbe.
+p herse -1210 1550 val 50 2 0/0 !|La herse couchée|Les dents d’une herse géante découpent le fond du vallon. Le chemin en longe le peigne jusqu’à la dernière pointe, brisée à ras de terre.
+p coudes -1800 750 val 55 1 0/0 !|Les coudes du rempart|Le mur fait deux retours sur lui-même. De chaque côté, une meurtrière cadre la même poivrière sous un angle différent.
+p vignes -2110 -130 val 49 2 0/0 !|Les vignes du mur|Les dernières grappes de feuilles carmin épousent un bloc isolé. De cette distance, il paraît encore relié à la grande porte.
+n chateau|Vieux château
+r chemin 6 seuil -1790,-800 -1580,-450 -1160,-320 margelle|Les feux du portail
+r souterrain 5 margelle -1010,-320 -949,-320 -916,-320|Sous le premier arc
+r rue 6 -916,-320 -830,-320 haute -580,-320 -510,-320|La galerie à ciel ouvert
+r souterrain 4 -510,-320 -436,-320 -436,-160 -305,-160|L’escalier oblique
+r rue 5 -305,-160 moyenne 44,-160|Le trait de calcite
+r souterrain 4 44,-160 192,-160 192,60 300,60|Les deux coudes
+r rue 4 300,60 basse 450,210|Au ras de la brume
+r souterrain 5 450,210 450,395 640,395 640,595 revers 1050,595 1050,910 cage 1260,1120 tour|Le dernier poids
+r chemin 5 margelle -1160,-320 -1260,-95 chateau -790,590 -520,790 seuils 330,1040 795,1190 cage|La crête des cours
+r rue 3 haute -710,-475 retour -580,-320|Le palier qui revient
+r rue 3 moyenne -154,-160 charniere 44,-43 44,-160|La boucle du gond
+r souterrain 4 basse 535,60 535,320 760,320 760,497 revers|Les jours bas
+r chemin 6 seuil -1430,-1470 ourlet -430,-1990 cisaille 1190,-1810 crampons 1900,-910 veille 1870,430 1630,875 cage|La levée de tourbe
+r sentier 3 ourlet -640,-1600 nervure -290,-1100 soupiraux 520,-1070 biais 1070,-1140 crampons|Les lumières du dessous
+r sentier 4 soupiraux 110,-733 650,-598 947,-320 gueule 1540,-295 veille|D’une fumée à l’autre
+r sentier 4 nervure -1050,-1080 -1360,-810 -1160,-320|Les remparts à demi perdus
+r sentier 3 seuil -2120,-760 vignes -2000,352 coudes -1390,570 chateau|Le sentier des feuilles
+r chemin 5 coudes -1670,1260 herse -790,1790 clos 770,1780 1110,1570 1160,1270 cage|Les pointes et les cierges
+r sentier 4 seuils -370,1410 clos|L’enfilade des lucarnes
+r souterrain 4 revers 970,317 1250,317 gueule|La sortie de la cheminée
+t 1 2 3 4 5 6 7 8|La descente des trois cours
+t 1 9|Par le toit des souterrains
+m colline 560 18 -1870,-1090 -1730,770
+m talus 480 24 -1180,1380 -120,1910
+m colline 520 18 1260,-1460 2010,-410
+m talus 640 12 460,-2100 1010,-1740
+z brume -1740 1140 612 308 -37
+z cendre -900 -600 879 446 30
+z basalte 340 30 869 710 -28
+z tourbe 280 -860 723 420 -22
+z roc 1860 -930 659 470 20
+z cendre 1240 1330 410 960 35
+z brume 10 1800 970 312 4
+z lande -1950 -420 490 880 5
+h chateau 67 114 154
+h margelle 61 74 47
+h soupiraux 60 108 66
+h revers 48 94 160
+h cage 51 64 68
+h tour 48 55 45
+h ourlet 63 124 105
+h clos 68 159 85
+# L’aile occidentale et la courtine suivent la descente des trois cours.
+f rempart 18 -1080,-335 -1080,-698 -243,-698 -243,-535 246,-535 246,-295 812,-295 812,434 -48,434 -48,255 -591,255 -591,68 -1080,68 -1080,-305
+f aile 51 -1074,-631 -325,-631 -325,-467 -40,-467
+f aile 48 -401,-604 -401,175
+f aile 46 -925,6 -399,6
+f aile 51 174,-520 174,337 726,337 726,-203 322,-203
+f aile 32 139,-333 139,-146 203,-146
+f aile 34 -264,161 166,161
+f aile 36 -1045,-650 -1045,-410
+f aile 36 -1045,-222 -1045,36
+f aile 34 -762,26 -762,285
+f aile 36 -755,314 -315,314
+f aile 37 435,411 435,505 755,505
+f mur 7 -1820,-218 -1810,350 -1700,530 -1895,645
+f mur 5 -780,-1570 -666,-1340 -595,-1230 -540,-1080
+f mur 7 830,-1790 951,-1720 1040,-1710
+f mur 4 1110,-1370 1130,-1270 1280,-1050
+v chateau|Trois fonds de cour|À la première lueur rose, le château semble se hisser hors du sol. Seules les flèches les plus hautes touchent le ciel. Les arcs du dernier niveau se perdent dans la brume.
+v margelle|Trois gouttes au fronton|Le lierre a presque recouvert la portée de l’arc. Sous les trois petites ouvertures, une lueur frôle les marches du passage couvert.
+v soupiraux|Une lumière sous les pas|La grille la plus proche est encore tiède. Au-delà des deux autres, la pointe d’une tour penche du côté du soir.
+v cage|Le contrepoids|Le bloc remonte dans le noir et dégage l’escalier. Quand on lève la tête, le carré de jour est le premier indice des toits du 66ᵉ.

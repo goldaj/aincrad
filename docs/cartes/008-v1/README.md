@@ -1,7 +1,7 @@
-<!-- édition-2d:29364a67e9c401b6 -->
+<!-- édition-2d:5e2764e72d1d0c3b -->
 # Aincrad · Plateau 008 · Le lac annulaire
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/008.md) · [Schéma documentaire](../008.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/008.md) · [Schéma documentaire](../008.md) · [Registre du dessin](donnees/README.md)
 
 Un anneau d’eau enserre six kilomètres de forêt entretenue. À Friben, on arrive au pied d’une ville creusée dans un rocher. Au-delà du pont sud, une avenue mène entre deux étangs jusqu’au château bleu.
 

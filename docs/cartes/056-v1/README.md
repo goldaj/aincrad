@@ -1,7 +1,7 @@
-<!-- édition-2d:64e83ab163c97002 -->
+<!-- édition-2d:0edc05f1dd6f659a -->
 # Aincrad · Plateau 056 · Les pitons de Pani
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/056.md) · [Schéma documentaire](../056.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/056.md) · [Schéma documentaire](../056.md) · [Registre du dessin](donnees/README.md)
 
 Un porche d’ombre s’ouvre au ras de la pelouse, entre les aiguilles de Pani. De l’autre côté du plateau, un chemin de brique rouge gravit une colline jusqu’aux pinacles blancs du bastion.
 

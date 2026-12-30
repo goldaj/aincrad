@@ -8,7 +8,7 @@ const Ruelles=require("./ruelles.cjs");
 const d=JSON.parse(fs.readFileSync(0,"utf8")),out=process.argv[2];
 const R=d.rayon,N=R/5+1;
 const tau=2*PI;
-const commun=["ville","bourg","hameau","damier","quais","bastide","carre","enclos","arbres","port","citadelle","marche","parvis","terrasse","vignes","arcades","rond","souterraine","anneau","jardins","quartier"];
+const commun=["triangle","ville","bourg","hameau","damier","quais","bastide","carre","enclos","arbres","port","citadelle","marche","parvis","terrasse","vignes","arcades","rond","souterraine","anneau","jardins","quartier"];
 d.villes=d.sites.filter(p=>commun.includes(p.dessin)).map(({id,x,y,rayon:r,dessin:style})=>({id,x,y,r,style}));
 d.voies=d.voies.map(v=>({...v,trace:courbe(v.points,12,v.mode==="rue")}));
 const D=routes=>routes.map(t=>t.trace);
@@ -99,6 +99,8 @@ for(const p of d.sites){
   if(["seuil","porte","arche","portail"].includes(p.dessin)) ajouter("portail",p.x,p.y,p.rayon*1.35,min(3,p.rayon*.4),0,true);
   if(p.dessin==="place"||p.dessin==="ilot"||p.dessin==="rocher") ajouter("portail",p.x,p.y,6,2,0,true);
 }
+// Implanter les ouvrages mesurés avant les lots et découper ensuite les venelles.
+if(d.proposition)require("./ouvrages.cjs")(d,ajouter);
 // Les toitures du palais ont leur propre peinture mais gardent une
 // emprise de travail dans le relevé de quartier et dans le CSV.
 if(d.etage===100){
@@ -147,6 +149,7 @@ function ville(v){
   const rot=carre||rond?0:h(-.45,.45);
   const enclos=["quais","carre","bastide","citadelle","arcades","enclos","anneau"].includes(style);
   Object.assign(v,{carre,rot,seuil,enclos,couvert});
+  if(d.etage===36&&style==="triangle")return require("./ouvrages.cjs").quartier(v,rue,ajouter,h);
   if(!d.sites.some(p=>["portail","fontaine","arche","statue","horloge","arbre","puits-noir","tronc","pilier"].includes(p.dessin)&&hypot(p.x-x,p.y-y)<seuil))
     ajouter(petit?"puits":"portail",x,y,petit?3:6,petit?3:2,rot,true);
   if(d.etage===6&&v.id==="galey")return;
@@ -307,5 +310,5 @@ const traces={unite:"m",x:"est",y:"sud",origine:[0,0],rayon:R,emprise:2*R,detail
   massifs:d.massifs,rivieres:d.rivieres,lacs:d.lacs,zones:d.zones,formes:d.formes};
 sauver("traces.json",JSON.stringify(traces));
 sauver("implantations.csv","type,x_est_m,y_sud_m,largeur_m,profondeur_m,angle_horaire_deg,statut_geometrie\n"+
-  objects.map(a=>a.join(",")+",extrapolation").join("\n"));
+  objects.map(a=>a.join(",")+(d.proposition?",invention":",extrapolation")).join("\n"));
 console.log("Emprises",objects.length,"· ponts",ponts.map(p=>p.longueur),"· végétation",ch.semis.reduce((n,x)=>n+(x>0),0));

@@ -4,6 +4,19 @@
 
 Pour une première visite, ouvrez [le lecteur](../../../docs/cartes/index.html#003/etages) depuis une copie du dépôt. Le navigateur lit les fichiers locaux. Dans le ZIP, gardez les sous-dossiers à côté de `index.html`. Un clic sur le numéro de l’étage ouvre le château. Le trait or donne accès à un plan retenu. Le violet mène à l’étude hors série de l’ancien 058.
 
+## Les quatre cartes libres
+
+Dans **Changer de plateau**, choisissez **Cartes libres**. La sélection du 30 décembre 2026 ajoute les 010, 036, 065 et 066 aux disques du 29 décembre. Chacun possédait un motif situé dans le premier SAO, trop local pour tracer le plateau par recoupement. Le 058 reste une étude à part. Les 62 rangs sans motif géographique retenu restent hors de cette sélection.
+
+Sur les quatre cartes, le bouton **Isoler les indices officiels** ne garde que les repères liés à l’œuvre. Les positions restent celles du projet. Les repères ronds signalent un motif attesté et les losanges une proposition de lecteur. **Extrapolé** signale un prolongement explicable par un indice ou une circulation récurrente. **Inventé** correspond à une création sans témoin. Sur les cartes plus anciennes, le triangle conserve son sens initial, qui regroupe les deux formes d’ajout.
+
+- [010 · La vallée des toiles rouges](../../../docs/cartes/010-v1/README.md) relie les aplombs du 009 et du 011. La rue, l’étal et les séchoirs se lisent à trois échelles. Il n’y a pas de château de la bêta à la sortie.
+- [036 · Les sept bouches de laiton](../../../docs/cartes/036-v1/README.md) reprend la sortie du 035. La place de transfert s’ouvre sur les herbes. Les deux apports de lecteurs restent à l’ouest.
+- [065 · Les cours englouties](../../../docs/cartes/065-v1/README.md) suit une descente sous les murs. Le profil sous les pointillés reste celui du terrain de surface. La [cage des poids](../../../docs/cartes/index.html#065/plan:cage) conduit au [palier du 066](../../../docs/cartes/index.html#066/plan:palier) et réciproquement. Ce passage et la distribution du château sont proposés.
+- [066 · Le revers des voûtes](../../../docs/cartes/066-v1/README.md) réserve l’assise des rues au-dessus des noues. Les deux disques partagent un aplomb, avec des zéros verticaux indépendants.
+
+Les seize peintures ont été créées pour les cartes avec ImageGen. Chaque édition conserve la consigne et l’ordre des quatre cadres dans `ambiances.txt`. Aucune ne reproduit une image d’épisode. Les indications de matière et de lumière ne donnent ni adresse ni mesure dans l’œuvre.
+
 ## Essayer les cartes
 
 - **Voir une autre échelle.** Zoomez sur les trois troncs de [Zumfut](../../../docs/cartes/index.html#003/zumfut). Dans les plans, ouvrez la place et suivez le numéro d’un arbre. Le repère retrouve le tronc correspondant. Les coupes, élévations et vues éclatées renseignent l’implantation en hauteur.
@@ -63,6 +76,8 @@ p seuil 1320 4154 seuil 12 1 88/60 7,17,21,22|La porte aux racines|…
 | `titre`, `accroche`, `choix`, `reserve` | Présenter le paysage, la direction du voyage, les choix et les contraintes de la reprise à l’échelle. |
 | `p` | Identifiant stable, X, Y, motif, rayon indicatif, rang d’affichage, appréciations position/aspect, appuis, puis nom et description. |
 | `7,17,C061,F012` | Exemple de syntaxe des appuis. Les entiers désignent les L de cette édition. Voir le relevé pour chaque attribution. `-` signifie qu’il n’y a pas d’appui, `~` signale un motif inventé malgré un renvoi de contexte. |
+| `!`, `q` | Pour les cartes libres, `!` marque une pure invention, sans renvoi documentaire et à 0/0. Sinon la ligne `q identifiant\|point de départ\|extrapolation` complète le repère. Le dernier champ de `p` contient alors la seule partie inventée. |
+| `ecarter` | Garder une graphie du registre hors du dessin avec son motif d’exclusion. Le château de la bêta au 010 ne qualifie ni la tour ni son entrée. |
 | `n` | Associer la graphie du [registre des lieux](../../../donnees/lieux.csv) à un titre différent sur le plan. |
 | `j` | Donner le repère et les clés d’images déjà légendées dans la fiche d’étage. Une seule ligne par lieu, aucune image incorporée. |
 | `v` | Donner l’identifiant peint, le titre et le texte d’une halte. Quatre lieux distincts par plateau. |
@@ -72,7 +87,7 @@ p seuil 1320 4154 seuil 12 1 88/60 7,17,21,22|La porte aux racines|…
 | `r` | Mode, largeur, jalons, titre. La notation `lieu@x,y` conserve le repère à sa place et décale le passage, par exemple devant une façade. |
 | `t` | Construire un parcours à partir des numéros des voies dans l’ordre du fichier, à partir de 1. Les extrémités doivent être communes. |
 
-Les [tronçons du profil](../../../docs/cartes/lecteur/reseau.js) sont repérés par leurs distances de début et de fin. Les 94 ponts sur l’eau empruntent les mêmes segments que les voies, dans l’un ou l’autre sens. Au sommet, les deux chaussées du fossé sec se découpent sur les axes d’après leurs extrémités. Les passerelles de quartier hors des axes restent des détails. La bande au-dessus de la courbe distingue la marche, le pont, la navigation, le passage souterrain et le passage variable. Cliquez plusieurs fois sur **Pont** pour voir les deux franchissements du [lac du huitième](../../../docs/cartes/index.html#008/trajet:0). Le vert du profil donne le terrain. La hauteur du tablier reste à définir. La flèche et la barque de la lecture animée ont une taille fixe à l’écran.
+Les [tronçons du profil](../../../docs/cartes/lecteur/reseau.js) sont repérés par leurs distances de début et de fin. Les 101 ponts sur l’eau empruntent les mêmes segments que les voies, dans l’un ou l’autre sens. Au sommet, les deux chaussées du fossé sec se découpent sur les axes d’après leurs extrémités. Les passerelles de quartier hors des axes restent des détails. La bande au-dessus de la courbe distingue la marche, le pont, la navigation, le passage souterrain et le passage variable. Cliquez plusieurs fois sur **Pont** pour voir les deux franchissements du [lac du huitième](../../../docs/cartes/index.html#008/trajet:0). Le vert du profil donne le terrain. La hauteur du tablier reste à définir. La flèche et la barque de la lecture animée ont une taille fixe à l’écran.
 
 Le [calcul de chemin](../../../docs/cartes/lecteur/reseau.js) utilise les sommets communs, dans les deux sens, et la longueur horizontale. Les circuits déjà composés ne sont pas ajoutés une seconde fois. Un simple croisement dessiné ne suffit pas pour changer de voie. Le tracé retient en priorité un jalon de la voie liée au repère. À défaut, il cherche le sommet du réseau le plus proche. La distance d’approche est donnée à part. Pour une voie variable, la carte représente un état possible. Les contrôles portent sur ce réseau, sans simulation de déplacement ni de durée.
 
@@ -108,6 +123,21 @@ python -B -m unittest discover -s outils/tests -p "test_eclate.py"
 node "$atelier/navigateur.cjs"
 ```
 
+### Refaire les quatre cartes libres
+
+```powershell
+python -B "$atelier/choix.py" 10 36 65 66
+node "$atelier/apercu.cjs" 10 36 65 66
+node "$atelier/apercu.cjs" --sommaire
+python -B "$atelier/notices.py" --cartes-libres
+python -B "$atelier/notices.py" --cartes-libres --verifier
+python -B "$atelier/verifier.py" 10 36 65 66
+```
+
+[Ouvrages](ouvrages.cjs) place les volumes au sol avant le calcul des ruelles. [Décors](../../../docs/cartes/lecteur/decors.js) dessine les surfaces portées et les matières aux mêmes coordonnées. Les formes `aile` du 065 et `voute` et `arc` du 066 figurent dans `traces.json`. Le nombre d’emprises de `implantations.csv` ne compte pas les surfaces en surplomb. Pour les quatre cartes, `statut_geometrie` qualifie la forme dessinée. Le motif d’origine et ses limites figurent dans `reperes.csv` aux colonnes `point_depart`, `extrapolation`, `invention`. Le relevé de quartier les conserve sous les clés `pointDepart`, `extrapolation`, `invention`. Le champ `interpretation` reste la description d’ensemble.
+
+Le mode `--cartes-libres` de [notices.py](notices.py) synchronise les fiches et les registres de ces quatre disques, le sommaire, les adresses du livre et les lignes de jonction adjacentes sur les 009, 011 et 035. Il conserve les ajouts manuels des autres chantiers. Une divergence de signature d’un ancien registre reste signalée par le contrôle global. Ce mode ciblé ne rejoue pas le dépouillement.
+
 ### Livrer une copie hors connexion
 
 ```powershell
@@ -118,11 +148,13 @@ node "$atelier/navigateur.cjs" --rapide
 Remove-Item Env:AINCRAD_LECTEUR
 ```
 
-[Le conditionnement](autonome.py) garde une liste explicite de fichiers, fixe l’ordre et la date des entrées, vérifie les CRC et relit chaque contenu face au fichier source. `--verifier` contrôle une archive existante. Le ZIP public contient les 32 nouveaux dessins, hors série compris. Réunir les anciennes et les nouvelles cartes dans une seule archive dépasserait la limite de taille d’un fichier ordinaire du dépôt. Le menu propose leurs téléchargements distincts. Pour une copie locale les réunissant tous, utiliser le même dossier de livraison pour `--integrale` et `--extraire`. Le sélecteur y ouvre les deux lecteurs embarqués.
+[Le conditionnement](autonome.py) garde une liste explicite de fichiers, fixe l’ordre et la date des entrées, vérifie les CRC et relit chaque contenu face au fichier source. `--verifier` contrôle une archive existante. Le ZIP public contient les 36 nouveaux dessins, hors série compris. Réunir les anciennes et les nouvelles cartes dans une seule archive dépasserait la limite de taille d’un fichier ordinaire du dépôt. Le menu propose leurs téléchargements distincts. Pour une copie locale les réunissant tous, utiliser le même dossier de livraison pour `--integrale` et `--extraire`. Le sélecteur y ouvre les deux lecteurs embarqués.
+
+Pour la diffusion publique, le sélecteur utilise deux vignettes de 180 px générées par `apercu.cjs --sommaire`. Le relief du ZIP est encodé sans perte. À chaque nœud, on mémorise l’écart à la somme du voisin de gauche et du voisin du haut diminuée du voisin diagonal, avec zéro hors grille. Chaque écart signé est ramené à un entier positif ou nul, puis encodé par groupes de sept bits et compressé en gzip. La lecture reconstitue exactement le R16. Le contrôle `navigateur.cjs` compare le tableau obtenu aux octets du terrain de chaque édition. Les fichiers sources et le ZIP intégral conservent le codage usuel.
 
 ### Tirer le livre
 
-Le livre reprend les fonds du navigateur et les fichiers `ensemble.webp` des deux premiers lecteurs. Les noms, placés en points typographiques, évitent leurs voisins. Quand il manque de la place, seuls les premiers rangs apparaissent. La ligne cuivrée et sa courbe décrivent un trajet choisi sur chaque disque. Le 001 suit le chemin d’Horunka jusqu’à Tolbana. Les 54 dessins et les 30 niveaux des nouvelles tours restent vectoriels. Dans les deux dessins de la porte cachée, le cartouche, la porte, sa légende et le pied de page sont cliquables.
+Le livre reprend les fonds du navigateur et les fichiers `ensemble.webp` des deux premiers lecteurs. Les noms, placés en points typographiques, évitent leurs voisins. Quand il manque de la place, seuls les premiers rangs apparaissent. La ligne cuivrée et sa courbe décrivent un trajet choisi sur chaque disque. Le 001 suit le chemin d’Horunka jusqu’à Tolbana. Les 66 dessins et les 30 niveaux des nouvelles tours restent vectoriels. Dans les deux dessins de la porte cachée, le cartouche, la porte, sa légende et le pied de page sont cliquables. Au 065 et au 066, le cartouche et le pied de page donnent accès à la planche de l’autre côté de la dalle.
 
 [Tirages](tirages.cjs) emploie le Chromium du lecteur. [Montage et relecture](livre.py) utilisent ReportLab 4.4.10, pypdf 6.21.4 et pypdfium2 5.13.0. Les polices Windows Georgia et Segoe UI de la machine servent au document. `--polices` accepte un dossier contenant ces fontes.
 
@@ -144,5 +176,8 @@ Le fond de presse fait 2 816 px de côté, celui de lecture 1 900 px. La mis
 - Le [tutoriel Canvas de MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) a servi pour préparer de petits motifs réutilisables hors écran et limiter le dessin au champ visible.
 - Au 100, les exemples de [détourage](https://developer.mozilla.org/fr/docs/Web/API/Canvas_API/Tutorial/Compositing) et de [courbes de Bézier](https://developer.mozilla.org/fr/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes) de MDN ont servi à limiter les rosettes au cadre des deux parterres et à tracer les haies du levant. Le contexte est restauré après chaque motif.
 - Les exemples SVG de MDN sur [les coordonnées](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Positions) et [les motifs](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Patterns) ont servi à conserver une même fenêtre de dessin et des textures en unités fixes lors de l’agrandissement et de l’export.
+- Le [tutoriel Canvas sur les transformations](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Transformations) sert à isoler la rotation des auvents et des toits. Chaque tracé retrouve le repère général à la sortie du groupe.
+- Les [chemins SVG et leurs arcs](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths) ont guidé le sens des demi-ellipses de pierre dans la coupe des berceaux.
+- Le [relief par bruit de Red Blob Games](https://www.redblobgames.com/maps/terrain-from-noise/) a guidé le calcul des crêtes par valeur absolue. La hauteur et la couleur des épis suivent la même courbe perturbée au 036.
 - [Jamis Buck · Growing Tree](https://weblog.jamisbuck.org/2011/1/27/maze-generation-growing-tree-algorithm.html) a inspiré la croissance des embranchements dans la tour du canyon. Les galeries imposées et les points d’arrivée gardent leurs propres contraintes.
 - Les [fonctions de navigation de ReportLab](https://docs.reportlab.com/reportlab/userguide/ch4_pdffeatures/) ont guidé la pose des signets et des liens internes. La [documentation pypdf](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html) explique le partage de ressources entre pages importées. Chaque dessin imprimé conserve son repère dans un objet Form.

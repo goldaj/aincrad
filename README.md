@@ -24,9 +24,11 @@ La promenade solo est indépendante des lecteurs de l’atlas. Les [versions pr�
 
 ## Explorer les étages en 2D
 
-**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
+**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
 
-Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **31 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **35 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+
+Le filtre **Cartes libres** réunit les quatre étages pour lesquels nous n’avons que quelques indices. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. **Isoler les indices officiels** masque le décor proposé.
 
 [![Les canaux de Rovia, les passes et le château sur le disque du quatrième étage](docs/cartes/004-v1/lecteur.jpg)](docs/cartes/004-v1/README.md)
 
@@ -76,7 +78,7 @@ Le [registre des lectures](docs/lectures.md) situe les passages dans les treize 
 
 **[Télécharger le classeur Excel](https://github.com/goldaj/aincrad/raw/refs/heads/main/outputs/01a2b2e1-bd54-7962-9df2-ac6348115685/Aincrad.xlsx)** — Filtrer les 100 étages par note et les observations par monde, série et niveau de vérification. Dans *Couverture*, filtrer selon le premier texte disponible et retrouver les lieux que l’on peut situer, avec leurs limites. Dans *Lieux*, retrouver un nom japonais, ses variantes et les minutages de l’animé. Dans *Cotes*, comparer les mesures par lieu et par statut. Pour les longueurs, le calcul en mètres conserve à côté la lecture avec son unité et son éventuelle borne. Dans *Lecteurs*, retrouver la source de chaque proposition, la limite à respecter et les références utilisées pour la contrôler. Les onglets *Accès IF* et *Liaisons IF* comparent les [plans de joueurs et les billets sur Integral Factor](docs/sources/integral-factor-plans.md). Dans l’onglet *Divergences*, les colonnes « Choix du projet » et « Motif du choix » restent à votre disposition. Le filtre « Portée du dossier » sépare les décisions géographiques des notes de lecture, marquées « Pour mémoire ». Garder une copie de vos arbitrages avant de remplacer le classeur par une version ultérieure.
 
-**Actualité du classeur** — Au 29 décembre, le fichier Excel reste un instantané de 96 entrées Lecteurs et 1 805 sources. Le [CSV de couverture à jour](donnees/couverture.csv) recense 161 propositions hors révision/rejet sur 98 étages ; [les 191 propositions](donnees/propositions_fans.csv) sont documentées dans les fiches. Aucun arbitrage du classeur n'a été remplacé.
+**Actualité du classeur** — Au 29 décembre, le fichier Excel reste un instantané de 96 entrées Lecteurs et 1 805 sources. Le [CSV de couverture à jour](donnees/couverture.csv) recense 163 propositions hors révision/rejet sur 98 étages ; [les 193 propositions](donnees/propositions_fans.csv) sont documentées dans les fiches. Aucun arbitrage du classeur n'a été remplacé.
 
 **Données ouvertes à la consultation** — [Tableau CSV des 100 étages](donnees/etages.csv) · [Divergences en CSV](donnees/divergences.csv) · [Lieux en CSV](donnees/lieux.csv) · [Cotes en CSV](donnees/cotes.csv) · [Propositions de lecteurs](donnees/propositions_fans.csv) · [Dictionnaire des sources](donnees/sources.csv) · [Journal du projet](docs/journal/README.md)
 
@@ -220,7 +222,7 @@ Le numéro ouvre la fiche détaillée. **Repère retenu** signale ce qui étaye 
 | [077](etages/077.md) | Aucun | Un îlot venteux et un sentier boisé dans Hollow Fragment, un volcan dans Integral Factor. Une fiction de lecteur propose des terres suspendues et un bois brumeux reliés par transfert. | 0 % | 20 % | [Écarts](etages/077.md#points-à-arbitrer) · [Fans](docs/cartes/lecteurs.md#étage-077) |
 | [078](etages/078.md) | Aucun | Hollow Fragment décrit une bifurcation entre grotte sans issue et chemin forestier au pied des pics. Craft propose un terrain brûlé sans arbres, variante de lecteur. | 0 % | 20 % | [Fans](docs/cartes/lecteurs.md#étage-078) |
 | [079](etages/079.md) | Aucun | Hollow Fragment décrit des galeries d’eau et des chutes. Integral Factor propose une ville d’artisans, des installations métalliques et des salles à caillebotis. | 0 % | 20 % | [Écarts](etages/079.md#points-à-arbitrer) |
-| [080](etages/080.md) | Aucun | Le trajet de Hollow Fragment relie un défilé à des bâtiments de détention et de recherche. | 0 % | 20 % | — |
+| [080](etages/080.md) | Aucun | Le trajet de Hollow Fragment relie un défilé à des bâtiments de détention et de recherche. | 0 % | 20 % | [Fans](docs/cartes/lecteurs.md#étage-080) |
 
 [Sommaire](#les-cent-étages)
 

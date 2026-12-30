@@ -3,6 +3,12 @@ const path=require("node:path"),fs=require("node:fs"),{pathToFileURL}=require("n
 const {chromium}=require("playwright-core");
 const sharp=require("sharp");
 const REP=path.resolve(__dirname,"../../../docs/cartes");
+async function anciens(){
+  for(const [k,nom] of [["001","001-v2"],["002","002-v1"]]){
+    await sharp(path.join(REP,nom,"apercu.jpg")).resize(180,180,{fit:"cover"}).webp({quality:84})
+      .toFile(path.join(REP,"lecteur",k+".webp"));
+  }
+}
 async function capture(browser,n,options={}){
   const k=String(n).padStart(3,"0"),dest=path.join(REP,k+"-v1");
   const ctx=await browser.newContext({viewport:{width:1512,height:946},offline:true,locale:"fr-FR",acceptDownloads:true});
@@ -20,8 +26,8 @@ async function capture(browser,n,options={}){
       fs.writeFileSync(path.join(public_?dest:process.env.AINCRAD_CACHE||".",nom+".jpg"),capture);
     };
     await p.locator(".hero img").first().evaluate(img=>img.decode());
-    await prendre("lecteur",!options.test);
-    if(!options.test){
+    if(!options.sommaire)await prendre("lecteur",!options.test);
+    if(!options.test&&!options.sommaire){
       let download=p.waitForEvent("download");
       await p.click("#tirage");
       await p.click('[data-act="png:entier"]');
@@ -66,6 +72,10 @@ async function capture(browser,n,options={}){
 if(require.main===module)(async()=>{
   const browser=await chromium.launch({executablePath:process.env.AINCRAD_CHROME||undefined,headless:true});
   try{
+    if(process.argv.includes("--sommaire")){
+      await anciens();
+      await capture(browser,"3",{sommaire:true});return;
+    }
     for(const arg of process.argv.slice(2)){
       const [n,...points]=arg.split("/");
       await capture(browser,n,{test:points.length>0,points});

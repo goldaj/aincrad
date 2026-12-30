@@ -1,7 +1,7 @@
-<!-- édition-2d:9f2ecfcd2a0fb4dc -->
+<!-- édition-2d:dc8eb8bf43654578 -->
 # Aincrad · Plateau 019 · La colline de la Croix
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/019.md) · [Schéma documentaire](../019.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/019.md) · [Schéma documentaire](../019.md) · [Registre du dessin](donnees/README.md)
 
 Au sortir du bourg, les haies deviennent clairsemées. Au bout d’une vingtaine de minutes de marche, les collines se découvrent par couches, derrière le grand arbre dénudé et la pierre couverte de mousse.
 

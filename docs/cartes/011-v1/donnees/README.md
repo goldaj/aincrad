@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 010** · Escalier des hauteurs · (3 540, 2 050). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 010** · Escalier des hauteurs · (3 540, 2 050). Voir le [raccord voisin](../../010-v1/atelier.json).
 - **Départ vers le 012** · Tour du second versant · (−3 390, −2 210). L’aplomb reste à comparer avec le futur plan voisin.
 
 ## Les repères

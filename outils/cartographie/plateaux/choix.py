@@ -19,7 +19,9 @@ RACINE = ICI.parents[2]
 CARTES = RACINE / "docs" / "cartes"
 WEB = "https://github.com/goldaj/aincrad"
 REGISTRE = WEB + "/tree/main/docs/cartes/"
-ORIGINES = {"œuvre": "Œuvre officielle", "fans": "Proposition de fans", "projet": "Extrapolation"}
+ORIGINES = {"œuvre": "Œuvre officielle", "fans": "Proposition de fans", "projet": "Extrapolation", "invention": "Invention"}
+# Ces quatre cartes publient aussi le raisonnement par lieu, y compris les motifs non localisables.
+PROPOSITIONS = (10, 36, 65, 66)
 CERCLES = "arbre tronc tour roche moulin fontaine dome puits tente vasque kiosque statue pilier".split()
 
 
@@ -66,6 +68,9 @@ def lectures(n, rep):
     memoire = lire(ordre).splitlines() if ordre.exists() else []
     groupes = {}
     rangs = ["Description ou localisation", "Scène recoupée avec le roman", "Indice conditionnel"]
+    if n == 10:
+        # L'annonce d'AJ03 indique une activité, sans montrer la ferme ni son paysage.
+        rangs.append("Contexte sans paysage")
     for ligne in sorted((r for r in table("priorite_jp") if r["usage"] in rangs),
                         key=lambda r: rangs.index(r["usage"])):
         if ligne["etage"] != f"{n:03}":
@@ -88,6 +93,9 @@ def appuis(n, rep):
     sauver(rep / "donnees/lectures.csv", [dict(id=k, **r) for k, r in ls.items()])
     refs = {k: dict(type=r["niveau_de_verification"], support=("Indice conditionnel · " if r["usage"] == "Indice conditionnel" else "") + r["support"], texte=r["constat"],
                     passage=r["repere"], sources=r["sources"]) for k, r in ls.items()}
+    for k, r in ls.items():
+        if r["usage"] == "Contexte sans paysage":
+            refs[k]["support"] = "Contexte sans paysage · " + r["support"]
     if n == 58:
         for r in refs.values():
             r["support"] = "Attribution historique écartée · " + r["support"]
@@ -149,6 +157,9 @@ def compiler(n):
              sites=[], haltes=[], voies=[], parcours=[], paliers=[], rampes=[], massifs=[], zones=[], lacs=[], rivieres=[], formes=[])
     points = {}
     noms_lies = {}
+    ecartes = {}
+    if n in PROPOSITIONS:
+        a["proposition"] = True
     vues = rep / "ambiances.txt"
     a["vues"] = lire(vues).splitlines()[0].split() if vues.exists() else []
     def xy(s):
@@ -173,6 +184,19 @@ def compiler(n):
                 if nom in noms_lies:
                     raise ValueError(f"{nom} · nom déjà lié")
                 noms_lies[nom], = t
+            elif op == "ecarter":
+                nom, motif = notes
+                if not nom or not motif or nom in ecartes:
+                    raise ValueError("Écart de graphie à expliciter")
+                ecartes[nom] = motif
+            elif op == "q":
+                cle, = t
+                appui, prolongement = notes
+                site = next((p for p in a["sites"] if p["id"] == cle), None)
+                if (not site or site["origine"] == "invention" or "pointDepart" in site
+                        or not appui or not prolongement):
+                    raise ValueError("Séparer le point de départ de son prolongement")
+                site.update(pointDepart=appui, extrapolation=prolongement)
             elif op == "sol":
                 biome, niveau, force, bois, toits = t
                 a["sol"] = dict(biome=biome, niveau=float(niveau), force=float(force),
@@ -191,14 +215,16 @@ def compiler(n):
                     raise ValueError("Confiance hors limites")
                 # Une lecture peut inspirer un motif sans en établir l'existence.
                 extrapole = sources.startswith("~")
-                ids = lecture_ids(sources.removeprefix("~"))
+                ids = [] if sources == "!" else lecture_ids(sources.removeprefix("~"))
                 for k in ids:
                     if k not in ref:
                         raise ValueError("Renvoi à contrôler " + k)
-                certain = n != 58 and any(k.startswith("L") and not ref[k]["support"].startswith("Indice conditionnel") for k in ids)
+                certain = n != 58 and any(k.startswith("L") and not ref[k]["support"].startswith(("Indice conditionnel", "Contexte sans paysage")) for k in ids)
                 if n != 58 and not any(k.startswith("L") for k in ids):
                     certain = any(k.startswith("C") and ref[k]["support"] not in ("Variante", "À vérifier") for k in ids)
                 orig = "œuvre" if certain and not extrapole else ("fans" if any(k[0] == "F" for k in ids) else "projet")
+                if sources == "!":
+                    orig = "invention"
                 a["sites"].append(dict(id=id_, titre=nom, x=x, y=y, dessin=dessin, rayon=r,
                                        rang=int(rang), position=pos, aspect=aspect,
                                        origine=orig, interpretation=parti,
@@ -259,14 +285,24 @@ def compiler(n):
         if v["etage"] != ident:
             continue
         nom = v["lieu"]
+        if nom in ecartes:
+            a.setdefault("horsPlan", []).append(dict(nom=nom, japonais=v["japonais"], motif=ecartes.pop(nom)))
+            continue
         cle = noms_lies.pop(nom, par_titre.get(nom))
         if cle not in points or cle in a["graphies"]:
             raise ValueError(f"{ident} · rattacher la graphie de {nom} à un lieu")
         a["graphies"][cle] = dict(nom=nom, japonais=v["japonais"], statut=v["appui_graphie"],
                                     variantes=v["autres_formes"], sousTitre=v["sous_titres_en"],
                                     limite=v["situation_et_limite"], sources=v["sources"], ecarts=v["ecarts"])
-    if noms_lies:
-        raise ValueError(f"{ident} · lieu absent du registre {noms_lies}")
+    if noms_lies or ecartes:
+        raise ValueError(f"{ident} · lieu absent du registre {noms_lies} {ecartes}")
+    if n in PROPOSITIONS:
+        for p in a["sites"]:
+            libre = p["origine"] == "invention"
+            if libre and (p["position"] or p["aspect"]):
+                raise ValueError(f"{ident} · pas de confiance documentaire pour {p['id']}")
+            if libre == bool(p.get("pointDepart")):
+                raise ValueError(f"{ident} · qualifier la part de création de {p['id']}")
     if len(a["haltes"]) != 4 or len(set(a["vues"])) != 4 or len(a["vues"]) != 4 or \
             {v["id"] for v in a["haltes"]} != set(a["vues"]):
         raise ValueError(f"{n} · quatre haltes distinctes attendues pour la peinture")
@@ -276,6 +312,12 @@ def compiler(n):
     for cle in ("titre", "accroche", "choix", "reserve", "sol"):
         if not a.get(cle):
             raise ValueError(cle)
+    if a.get("proposition"):
+        for p in a["sites"]:
+            p["invention"] = p["interpretation"]
+            p.setdefault("pointDepart", "")
+            p.setdefault("extrapolation", "")
+            p["interpretation"] = " ".join(s for s in (p["extrapolation"], p["invention"]) if s)
     utilises = {k for p in a["sites"] for k in p["lectures"] + p["cotes"] + p["fans"]}
     a["refs"] = {k: v for k, v in ref.items() if k in utilises}
     codes = {s for r in a["refs"].values() for s in r["sources"].split()}
@@ -291,11 +333,14 @@ def compiler(n):
             rayon_indicatif_m=p["rayon"], confiance_implantation_pct=p["position"],
             confiance_detail_pct=p["aspect"], statut_coordonnees="interprétation",
             oeuvres=texte(p, "lectures"), lecteurs=texte(p, "fans"), interpretation=p["interpretation"],
-            lectures=" ".join(p["lectures"]), cotes=" ".join(p["cotes"]), propositions=" ".join(p["fans"]))
+            lectures=" ".join(p["lectures"]), cotes=" ".join(p["cotes"]), propositions=" ".join(p["fans"]),
+            **(dict(point_depart=p.get("pointDepart", ""), extrapolation=p.get("extrapolation", ""),
+                    invention=p["invention"]) if n in PROPOSITIONS else {}))
             for p in a["sites"]])
     if n == 58:
         a["horsSerie"] = "Étude de l’ancienne traduction MEAN4. Le japonais réédité et le manga situent la montée au 55ᵉ. Voir D107."
-    a["disques"] = CERCLES + (["fleche"] if n == 100 else [])
+    a["disques"] = CERCLES + {10: ["cuve"], 36: ["tuyau"], 65: ["soupirail", "poivriere"],
+                              66: ["pinacle"], 100: ["fleche"]}.get(n, [])
     def seuil(k):
         x, y = points[k]
         return dict(id=k, aplomb_m=[x, y], passage_dans_la_dalle_m=None)

@@ -14,7 +14,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 CARTE = RACINE / "docs" / "cartes" / "001-v2"
-ORIGINES = {"Œuvre officielle": "œuvre", "Proposition de fans": "fans", "Extrapolation": "projet"}
+ORIGINES = {"Œuvre officielle": "œuvre", "Proposition de fans": "fans", "Extrapolation": "projet", "Invention": "invention"}
 DISQUES = {"arbre", "horloge", "moulin"}
 TAILLES = (100, 250, 500)
 
@@ -149,6 +149,8 @@ class Plateau:
                 cotes=r["cotes"].split(),
                 fans=r["propositions"].split(),
                 interpretation=r["interpretation"],
+                **(dict(pointDepart=r["point_depart"], extrapolation=r["extrapolation"],
+                        invention=r["invention"]) if "invention" in r else {}),
             )
         return sites
 
@@ -203,7 +205,9 @@ class Plateau:
             etage=self.cfg["etage"],
             edition=self.cfg["edition"],
             unite="m",
-            statut="Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées.",
+            statut=("Plan libre. Les positions, emprises et reliefs sont proposés. Les repères distinguent les indices, les extrapolations et les inventions."
+                    if any("invention" in p for p in self.sites.values()) else
+                    "Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées."),
             repere=dict(
                 origine="Centre du plateau",
                 x="est",

@@ -1,16 +1,50 @@
 """Emballer le lecteur hors ligne à partir des éditions compilées."""
 import argparse
+import base64
+import functools
+import gzip
 import hashlib
+import json
+import sys
+from array import array
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from choix import CARTES, dossier, editions, lire
+from choix import CARTES, dossier, editions, json_court, lire
 
 WEB = CARTES / "Aincrad-Cartes.zip"
 ANCIENS = ("001-v2", "002-v1")
 DESSINS = ("atlas.js", "hauteurs.js", "semis.js", "paysage.js", "ambiances.js")
-LECTEUR = ("atlas.css", "bocage.js", "bourgs.js", "carte.js", "geometrie.js", "interface.js", "loupe.js",
+LECTEUR = ("atlas.css", "bocage.js", "bourgs.js", "carte.js", "decors.js", "geometrie.js", "interface.js", "loupe.js",
            "peinture.js", "pinceaux.js", "plans.js", "reseau.js", "souvenir.js", "suivi.js")
+
+
+@functools.lru_cache(maxsize=40)
+def compacter(rep):
+    """Prédiction sur deux axes pour l'archive publique, au centimètre exact."""
+    source = rep / "donnees"
+    mnt = json.loads(lire(source / "hauteurs.js").split("window.MNT=")[1].strip().rstrip(";"))
+    del mnt["valeurs"]
+    n = mnt["n"]
+    z = array("H", gzip.decompress((source / "hauteurs.r16.gz").read_bytes()))
+    if sys.byteorder == "big":
+        z.byteswap()
+    if len(z) != n * n:
+        raise ValueError(f"{rep.name} · grille incomplète")
+    buf = bytearray()
+    for i, v in enumerate(z):
+        x = i % n
+        gauche = z[i - 1] if x else 0
+        haut = z[i - n] if i >= n else 0
+        coin = z[i - n - 1] if x and i >= n else 0
+        delta = v - gauche - haut + coin
+        code = 2 * delta if delta >= 0 else -2 * delta - 1
+        while code > 127:
+            buf.append(128 | (code & 127))
+            code >>= 7
+        buf.append(code)
+    mnt["voisins"] = base64.b64encode(gzip.compress(buf, compresslevel=9, mtime=0)).decode()
+    return ("window.MNT=" + json_court(mnt) + ";\n").encode()
 
 
 def sources(integrale):
@@ -24,7 +58,7 @@ def sources(integrale):
     if integrale:
         yield "lecteur/premiers.html", CARTES / "lecteur/premiers.html"
     for i, nom in enumerate(ANCIENS, 1):
-        yield nom + "/apercu.jpg", CARTES / nom / "apercu.jpg"
+        yield f"lecteur/{i:03}.webp", CARTES / f"lecteur/{i:03}.webp"
         if integrale:
             yield nom + "/index.html", CARTES / nom / f"Aincrad-0{i}.html"
     for n in editions():
@@ -32,7 +66,7 @@ def sources(integrale):
         if (rep / "tour.json").is_file():
             yield f"{rep.name}/tour.html", rep / "tour.html"
         for f in ("apercu.webp", *("donnees/" + x for x in DESSINS)):
-            yield f"{rep.name}/{f}", rep / f
+            yield f"{rep.name}/{f}", compacter(rep) if not integrale and f == "donnees/hauteurs.js" else rep / f
 
 
 def lire_octets(f):

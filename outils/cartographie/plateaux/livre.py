@@ -19,7 +19,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from choix import CARTES, RACINE, ORIGINES, WEB, dossier, editions, lire, ouvrir, table
+from choix import CARTES, RACINE, ORIGINES, PROPOSITIONS, WEB, dossier, editions, lire, ouvrir, table
 
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier.plateau import Plateau
@@ -31,7 +31,7 @@ EAU, OR, SABLE, CUIVRE = "#9ce0d4", "#e7bb72", "#f5f2e7", "#955131"
 ENCRE, VERT, GRIS, FILET = "#163743", "#1a6c66", "#506970", "#b8c5bb"
 MAUVE, ROSE = "#e5b4fb", "#f7b19d"
 VIGNETTES = {1: "La Cité du Départ", 2: "Urbus"}
-COULEURS = {"œuvre": EAU, "fans": MAUVE, "projet": OR}
+COULEURS = {"œuvre": EAU, "fans": MAUVE, "projet": OR, "invention": "#ffa3a7"}
 TITRES = {1: "Les trois routes de Tolbana", 2: "Les terres en table"}
 ACCROCHES = {
     1: "La tour-horloge donne sur les trois routes du nord. À l’ouest, le chemin glisse sous les branches "
@@ -155,7 +155,9 @@ class Livre:
                 debut += nombre
             if n in TOURS:
                 assert debut - 1 == len(self.a[n]["interieurs"])
-        assert len(self.table) == len(self.pages) == 100
+        attendues = 2 + len(self.visites) + len(self.cahier) + sum(map(len, TOURS.values()))
+        assert len(self.table) == len(self.pages) == attendues
+        assert {p["n"] for p in self.cahier} == set(editions())
 
     def feuille(self, cle, titre, rang, **kwargs):
         self.table[cle] = len(self.pages) + 1
@@ -302,14 +304,14 @@ class Livre:
         self.rect(113, 686, 232, 46, OR, None, courbe=2)
         self.txt(229, 715, "Choisir un étage", "B", 15, NUIT, "m")
         self.lien("sommaire", 113, 685, 232, 48)
-        self.txt(229, 780, "Interprétation du premier Aincrad   ·   100 pages", "S", 11.6, "#c8d8d6", "m")
+        self.txt(229, 780, f"Interprétation du premier Aincrad   ·   {len(self.pages)} pages", "S", 11.6, "#c8d8d6", "m")
         x0, larg = 442, W-480
-        for n, t, x, y, w, h in (
-                (100, "Le sommet", x0, 38, larg, 376),
-                (4, "Rovia", x0, 422, (larg-8)/2, 187),
-                (22, "Le chalet", x0+(larg+8)/2, 422, (larg-8)/2, 187),
-                (61, "Selmburg", x0, 617, larg, H-655)):
-            self.vue(n, 0, x, y, w, h, .04 if n == 100 else .55)
+        for n, t, i, x, y, w, h in (
+                (66, "La rose des trois gouttes", 1, x0, 38, larg, 376),
+                (10, "Le grand étendage", 1, x0, 422, (larg-8)/2, 187),
+                (36, "Les sept bouches", 1, x0+(larg+8)/2, 422, (larg-8)/2, 187),
+                (65, "Les cours englouties", 0, x0, 617, larg, H-655)):
+            self.vue(n, i, x, y, w, h, .38 if n == 66 else .55)
             legende = f"{n:03}   /   {t}"
             self.rect(x, y+h-28, pdfmetrics.stringWidth(legende, "D", 11.5)+27, 28, NUIT)
             self.txt(x+12, y+h-10, legende, "D", 11.5, SABLE)
@@ -331,7 +333,7 @@ class Livre:
             if n in [1, 9, 22, 35, 40, 50, 58, 61, 75, 100]:
                 self.txt(144-w, y+3, f"{n:03}", "D", 9.5, col, "d")
         self.txt(155, 652, "Espacement vertical schématique", "S", 10.5, "#acc8c8", "m")
-        self.txt(155, 703, "33 disques retenus", "G", 19, SABLE, "m")
+        self.txt(155, 703, f"{len(self.visites)-1} disques retenus", "G", 19, SABLE, "m")
         self.txt(155, 733, "1 ancienne lecture à part", "G", 16, MAUVE, "m")
         self.txt(155, 791, "A I N C R A D    /    0 2", "D", 11, OR, "m")
         self.lien("couverture", 55, 768, 200, 39)
@@ -339,21 +341,22 @@ class Livre:
         self.txt(W-43, 65, "ATLAS   /   PREMIER SAO", "B", 11.2, VERT, "d")
         self.txt(352, 103, "Chaque ligne ouvre la carte et les pages qui la suivent. Les numéros à droite sont les pages du livre.", "S", 14)
         largeur = (W-352-42-34)/2
+        rangs = math.ceil(len(self.visites)/2)
         for i, n in enumerate(self.visites):
-            x = 352 + (largeur+34)*(i//17)
-            y = 147 + (i % 17)*32.8
-            col = "#833b6f" if n == 58 else CUIVRE if n == 9 else VERT
+            x = 352 + (largeur+34)*(i//rangs)
+            y = 147 + (i % rangs)*558/rangs
+            col = "#833b6f" if n == 58 else CUIVRE if n in (9, *PROPOSITIONS) else VERT
             cle = f"m{n}"
             self.trait(x, y+11, x+largeur, y+11)
             self.txt(x, y, f"{n:03}", "B", 13, col)
-            self.txt(x+42, y, self.a[n]["titre"], "G", 14.3, col if n in [9, 58] else ENCRE, largeur=largeur-90)
+            self.txt(x+42, y, self.a[n]["titre"], "G", 14.3, col if n in (9, 58, *PROPOSITIONS) else ENCRE, largeur=largeur-90)
             self.txt(x+largeur, y, str(self.table[cle]), "D", 12, col, "d")
             self.lien(cle, x, y-18, largeur, 28)
         self.txt(352, 724, "COMMENT LIRE CES CARTES", "B", 11.2, VERT)
         self.paragraphe(352, 734, W-397, 79,
-            "Les signes distinguent le motif d’origine. Les positions précises, les liaisons et les peintures sont des interprétations. "
-            "Les archives gardent les variantes. Le 009 prolonge le bassin de la capitale par hypothèse. "
-            "La montagne attribuée autrefois au 058 appartient au 055 dans le japonais réédité. Le hors série termine le livre.",
+            "Le cuivre signale le 009 exploratoire et quatre cartes libres. Sur les 010, 036, 065 et 066, le carré rose désigne une invention, "
+            "le triangle une extrapolation. Toutes les positions et peintures sont proposées. Le 058 reste hors série. "
+            "Le japonais réédité situe sa montagne au 055.",
             taille=13.4)
         self.lien(WEB+"/tree/main/docs/cartes", 352, 708, 215, 23)
 
@@ -379,10 +382,12 @@ class Livre:
             liens = {(3, "racines"): ("Monter au 004", "m4"), (4, "granit"): ("Monter au 005", "m5"),
                      (5, "cristal"): ("Monter au 006", "m6"), (6, "pentagone"): ("Monter au 007", "m7")}
             passage = liens.get((n, plan["id"]))
-            if (n, plan["id"]) in [(4, "dix"), (7, "froid")]:
-                autre = (7, "froid") if n == 4 else (4, "dix")
+            voisins = {(4, "dix"): (7, "froid"), (7, "froid"): (4, "dix"),
+                       (65, "cage"): (66, "palier"), (66, "palier"): (65, "cage")}
+            if (n, plan["id"]) in voisins:
+                autre = voisins[n, plan["id"]]
                 j = next(j for j, p in enumerate(self.cahier) if (p["n"], p["id"]) == autre)
-                passage = (f"Porte vers le {autre[0]:03}", f"p{j}")
+                passage = (f"Vers le {autre[0]:03}", f"p{j}")
         elif "serie" in feuille:
             if n == 4 and 18 in feuille["serie"]:
                 j = next(j for j, p in enumerate(self.cahier) if (p["n"], p["id"]) == (4, "dix"))
@@ -396,7 +401,7 @@ class Livre:
             if 0 <= indice+i < len(self.pages):
                 self.txt(x, y, t, "D", 11.5, SABLE)
                 self.lien(self.pages[indice+i]["cle"], x-10, H-40, 84, 38)
-        self.txt(W-32, y, f"{indice+1:02}  /  100", "B", 11.8, OR, "d")
+        self.txt(W-32, y, f"{indice+1:02}  /  {len(self.pages)}", "B", 11.8, OR, "d")
 
     def signe(self, x, y, r, origine):
         self.disque(x, y, r+1.5, NUIT, SABLE, .45)
@@ -404,6 +409,8 @@ class Livre:
             self.disque(x, y, r*.76, EAU)
         elif origine == "fans":
             self.losange(x, y, r, MAUVE)
+        elif origine == "invention":
+            self.rect(x-r*.68, y-r*.68, 1.36*r, 1.36*r, COULEURS[origine])
         else:
             self.courbe([(x, y-r), (x+.95*r, y+.72*r), (x-.95*r, y+.72*r)], OR)
 
@@ -432,8 +439,11 @@ class Livre:
         self.txt(x, y-7, "0", "D", 10, ENCRE, "m")
         self.txt(x+m*s, y-7, "1 km" if m == 1000 else f"{m} m", "D", 10, ENCRE, "m")
         self.txt(41, 771, "Échelle du plan", "S", 10.8, GRIS)
-        for i, (k, t) in enumerate([("œuvre", "Motif des œuvres"), ("fans", "Apport de lecteurs"), ("projet", "Extrapolation")]):
-            y = 710+i*22
+        legende = [("œuvre", "Motif des œuvres"), ("fans", "Apport de lecteurs"), ("projet", "Extrapolation")]
+        if n in PROPOSITIONS:
+            legende.append(("invention", "Invention"))
+        for i, (k, t) in enumerate(legende):
+            y = 773 - (len(legende)-i)*(18 if n in PROPOSITIONS else 21)
             self.signe(643, y, 4.65, k)
             self.txt(658, y+4, t, "D", 11.4)
         self.trait(637, 773, 649, 773, CUIVRE, 3.2)
@@ -508,7 +518,8 @@ class Livre:
         self.courbe([(x, y+54), *pts, (x+w, y+54)], "#225463")
         self.courbe(pts, None, OR, 1.25)
         self.trait(x, y+54, x+w, y+54, "#598187", .45)
-        self.txt(x, y+71, "Relief du projet le long du tracé", "S", 10.2, "#c8dbda")
+        legende = "Relief en surface, y compris au-dessus des galeries" if a["etage"] == 65 else "Relief du projet le long du tracé"
+        self.txt(x, y+71, legende, "S", 10.2, "#c8dbda", largeur=w-92)
         self.txt(x+w, y+71, fr(z0, 1)+" à "+fr(z1, 1)+" m", "D", 10.8, SABLE, "d")
 
 
@@ -533,7 +544,7 @@ class Livre:
         col = MAUVE if n == 58 else OR
         titre = a["titre"].removeprefix("Hors série · ")
         drapeau = {9: "ÉTUDE EXPLORATOIRE", 58: "HORS SÉRIE   /   ATTRIBUTION ÉCARTÉE"}.get(n, "VUE DU PLATEAU")
-        self.txt(x, 34, drapeau, "B", 11.3, col)
+        self.txt(x, 34, "CARTE LIBRE" if n in PROPOSITIONS else drapeau, "B", 11.3, col)
         self.txt(x+w, 34, f"{a['compte']} repères", "D", 10.9, "#cee4df", "d")
         self.paragraphe(x, 47, w, 62, titre, "G", 27, SABLE, 1.13, 20)
         self.vue(n, 0, x, 122, w, 173)
@@ -575,10 +586,12 @@ class Livre:
         h = H-42
         w = h*1240/880
         self.ajouter("planches", i, (W-w)/2, 0, w, h)
-        # Les deux cartouches violets et leur porte, en unités du viewBox.
+        # Les cartouches reliant les étages, dans les coordonnées de la planche.
         p = self.cahier[i]
         passages = {(4, "dix"): ((7, "froid"), [(606, 200, 136, 42), (585, 261, 140, 158), (875, 515, 316, 52)]),
-                    (7, "froid"): ((4, "dix"), [(570, 223, 202, 76), (612, 323, 180, 180), (875, 449, 316, 52)])}
+                    (7, "froid"): ((4, "dix"), [(570, 223, 202, 76), (612, 323, 180, 180), (875, 449, 316, 52)]),
+                    (65, "cage"): ((66, "palier"), [(563, 149, 193, 42)]),
+                    (66, "palier"): ((65, "cage"), [(597, 626, 193, 42)])}
         if (p["n"], p["id"]) in passages:
             autre, cadres = passages[p["n"], p["id"]]
             j = next(j for j, q in enumerate(self.cahier) if (q["n"], q["id"]) == autre)
@@ -704,6 +717,8 @@ class Livre:
         pages = {p.indirect_reference.idnum: i for i, p in enumerate(d.pages)}
         liens, adresses, cibles = 0, 0, set()
         portes = {j: [] for j, q in enumerate(self.pages) if "dessin" in q and self.cahier[q["dessin"]]["id"] in {"dix", "froid"}}
+        escalier = {j: [] for j, q in enumerate(self.pages) if "dessin" in q and
+                    (q["n"], self.cahier[q["dessin"]]["id"]) in {(65, "cage"), (66, "palier")}}
         for i, p in enumerate(d.pages):
             attendu = self.pages[i]
             assert abs(float(p.mediabox.width)-W) < .02 and abs(float(p.mediabox.height)-H) < .02
@@ -719,6 +734,8 @@ class Livre:
                     cibles.add(destination)
                     if i in portes and destination in portes and destination != i:
                         portes[i].append(destination)
+                    if i in escalier and destination in escalier and destination != i:
+                        escalier[i].append(destination)
                     liens += 1
                 else:
                     assert action["/A"]["/URI"].startswith(WEB+"/")
@@ -747,6 +764,8 @@ class Livre:
             raise ValueError("Arborescence incomplète")
         if len(portes) != 2 or not all(len(cadres) == 4 for cadres in portes.values()):
             raise ValueError("Renvoi à revoir entre les deux portes")
+        if len(escalier) != 2 or not all(len(cadres) == 2 for cadres in escalier.values()):
+            raise ValueError("Renvoi à revoir entre les deux faces du château")
         if cibles != set(range(len(self.pages))):
             raise ValueError("Page sans lien entrant")
         if self.compteur_liens and (liens != self.compteur_liens or adresses != self.compteur_externes):

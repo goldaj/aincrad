@@ -1,7 +1,7 @@
-<!-- édition-2d:c47fd4e6f25bc5d0 -->
+<!-- édition-2d:57d836844b05ab00 -->
 # Aincrad · Plateau 022 · Le chemin de la maison en rondins
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/022.md) · [Schéma documentaire](../022.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/022.md) · [Schéma documentaire](../022.md) · [Registre du dessin](donnees/README.md)
 
 À Coral, deux chemins se séparent. L’un remonte le grand lac vers la tour. L’autre contourne la moitié d’un lac d’un kilomètre de large, puis disparaît aux racines d’un grand conifère. Le chalet est au bout de la montée.
 

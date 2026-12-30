@@ -488,3 +488,8 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **SAOA14 · SAO Award 2014** — [Portail officiel](https://www.swordart-online.net/SAOA/) ([version anglaise](https://www.swordart-online.net/SAOA/en/), même publication) : la catégorie des décors nomme [Coral 22](../../etages/022.md), [Forêt de l'Égarement 35](../../etages/035.md), [Floria 47](../../etages/047.md), [montagne occidentale 55](../../etages/055.md), [Danac 59](../../etages/059.md) et [l'extérieur du château](../chateau.md), séparément des lieux ALO Arun et Arbre-Monde. Libellés japonais et anglais indexés ; accès direct non rendu, images non examinées. Attribution officielle, aucune nouvelle cote ni sélection d'image. **2 177 sources / 1 993 URL distinctes.**
+
+
+**FHECH60/80** — Deux passages japonais ciblés d'une même fiction alternative (*Aincrad Senki*, へーちょ, assistance IA explicitement signalée) : [F194, entrepôt au 60ᵉ](../cartes/lecteurs.md#étage-060) et [F195, parvis et sanctuaire du 80ᵉ](../cartes/lecteurs.md#étage-080). Aucun plan ni dimension. Les recherches 81–82 n'ont pas fourni de décor directement localisé et suffisamment distinct ; ne pas transférer la plage du 80ᵉ au 82ᵉ. **2 179 sources / 1 995 URL, 193 propositions dont 163 hors rejet/révision sur 98 étages**. Aucun score, cote, image, plan ou choix changé.
+
+**ICMOD40 et ICREC91** — [Contrôle IF](integral-factor-plans.md#40ᵉ--approche-et-profondeur-deux-vues-annotées) : deux nouveaux visuels du 40ᵉ effectivement examinés, un réemploi au 81ᵉ, repère textuel dans le secteur 91-2. Les plans sociaux 61/75 ne sont pas rendus. **2 181 sources / 1 997 URL distinctes.** Aucun plan ou note modifié.
