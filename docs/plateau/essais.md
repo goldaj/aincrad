@@ -51,6 +51,29 @@ Lors des essais sur le premier export, quatre sessions se sont bloquées après 
 
 Le [signalement Godot 126038](https://github.com/godotengine/godot/issues/126038) décrit une attente de fin de processus avec des travaux à basse priorité en file, notamment pendant la compilation des pipelines graphiques. Cette explication est compatible avec les observations locales. Le diagnostic ne démontre pas l’origine des blocages. La correction dans [la sortie du jeu](../../jeu/horunka.gd) place une tâche légère dans la même file après la sortie des scènes. Elle laisse les travailleurs l’atteindre avant de récupérer son résultat. La boucle de consultation est bornée à dix secondes et le résultat est ensuite recueilli avec [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html). Ce traitement ne s’active qu’à la fermeture d’une session avec affichage.
 
+**Export corrigé.** Les trois cas initialement en défaut ont chacun été relancés trois fois avec un profil neuf. Les trois séries en Léger et les trois en rendu standard portent sur la porte aux racines, la place et la hauteur de Dessell. Les trois séries de la tour couvrent dix niveaux, la spirale et la dernière porte. Avec les deux passerelles, ces dix processus ont produit **135 images et 307 contrôles réussis**. Les dix ont quitté normalement, sans erreur remontée par le banc. Les deux parcours courts sur écran (204 contrôles chacun) et les simulations stéréo Rift CV1 et Quest 1 (37 chacune) ont également quitté avec succès. Ces quatorze sorties sans blocage décrivent ce poste et ces parcours. Elles ne garantissent pas la disparition de l’incident sur toutes les configurations.
+
+### Dernier passage sur l’export corrigé
+
+Les six visites de livraison ont réussi **797 contrôles**. Le parcours continu retrouve les 97 752,815 m du tableau et ses 467 contrôles. Les départs, la montée à l’atelier, les passerelles, les embranchements et la tour sombre totalisent les 330 autres. Sur le même paquet, quatre vérifications des transferts, des secteurs, du parvis et des branches du 002 passent 138 contrôles. Le [bilan de la liaison 001 ↔ 002](#fusion-des-promenades-du-001-et-du-002) reste celui de l’export intermédiaire.
+
+**Échantillons sur PC.** Sur GTX 1070 et i5-6600K, le parcours `--zumfut --cadence --mesure=2` passe 12 contrôles en Équilibré à 1 920 × 1 080, échelle interne 100 %. Après 22 images sur place, [le chronomètre](../../jeu/rendu/visite_ascension.gd) retient de 126 à 144 images en avançant sur 3,45 à 5,26 m. Une visite sans écran et le transfert des archives tournaient aussi sur le poste. Les médianes de ces fenêtres sont comprises entre 8,19 ms dans la nef et 14,33 ms sur la place. Le 95ᵉ centile atteint 15,17 ms sur la place et 14,26 ms au pont du sud. Ces séquences excluent l’arrivée, le chargement et la première compilation. Elles ne décrivent ni le pire passage en forêt ni la durée d’un parcours complet.
+
+### Distribution Windows
+
+La [construction](../../outils/horunka/livrer.py) reprend l’exécutable et le paquet testés avec `--existant`. Le jeu se lance à la racine du dossier portable. Le mode Léger, les commandes de mesure et les profils de casque restent dans `Options`. Les préférences du joueur conservent le même emplacement.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| [Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip) | 1 506 202 914 | `b52f54e41b394f0810e56202c151a3214459a4ef45bcca411060d0af4b9220a0` |
+| [Aincrad-Portable.zip](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip) | 1 495 568 430 | `c8a25b5286c7bf0d9818502edfb8b1c4497bc10d18ac02e8b82f4fd9ed43a3b4` |
+| Aincrad.exe | 104 458 752 | `9b79a92c78868088a0d7549ac7c1e8898061f7f6897acaaf543b986df95d1c38` |
+| Aincrad.pck | 1 671 817 932 | `4436af1981f27da48ccdb32c99d9e139d57b55dde602358dbb91271ed2ef81aa` |
+
+L’essai de l’installateur utilise un dossier temporaire avec espace et accent, sur le bureau privé, avec `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /Verification=1`. Les 14 fichiers installés ont les mêmes empreintes que la version portable. La porte aux racines fonctionne dans les deux sens depuis cette copie installée, avec **40 contrôles réussis**. La désinstallation de cette copie a terminé avec le code 0.
+
+Les trajets des plateaux supérieurs restent sur écran. Le son a été désactivé sur le bureau d’essai privé. La promenade en casque physique, l’écoute, les profils Ultra et Max sur un PC plus puissant et l’appréciation des cadrages par le propriétaire restent à part.
+
 ## Recette Windows du disque du 002
 
 **29 décembre 2026 · Branche `decors/002-reliefs`.** La version de travail d’Aincrad garde la base 0.6.2. L’export des sources `f05b193` inclut les deux tours jouables, les 48 départs de la vallée et la [vue de la falaise](#la-lueur-au-pied-de-la-falaise). Aucun ajout de la branche parallèle du 001. Les mises à jour de la documentation jusqu’à `25029b3` laissent identiques le jeu, ses sources de volumes et ses outils. Les contrôles et les images brutes restent sur le poste, hors dépôt public.
