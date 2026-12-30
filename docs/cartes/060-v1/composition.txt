@@ -1,0 +1,41 @@
+titre|Le pays des pluies perdues
+accroche|À l’heure où l’orage est violet sur les deux bords du plateau, la gorge du puits paraît presque bleue. Au-dessus des maisons, chacun des grands parapluies s’ouvre à l’envers.
+choix|La comparaison du tome 2 porte sur une difficulté. Je retiens les terres privées d’eau de 剣槍 pour imaginer la vie au fond d’un réservoir vide. Je laisse de côté l’adresse d’entrepôt de F194 et le refuge de F187. Le ciel de fin d’orage reste un choix de couleur.
+reserve|Relever les paliers du puits indépendamment du souterrain évoqué au 001. Dégager l’axe de collecte au milieu de la place et l’approche par-dessous. Garder un passage couvert pendant la pluie, sans modification de l’itinéraire.
+sol aride 17 17 6 rubis
+climat pluie 03 06:26 8d5437 ebd083 78547d b69aaa 694880 fef2b4|La plaine de nuit de l’épisode 3 donne la profondeur des bleus. Ici un violet plus chaud pousse le dernier trait clair du sable jusqu’au premier plan.
+p seuil -1780 -1640 seuil 10 1 0/0 ~C001,C002|Poterne des cruches|Au seuil du désert un demi-cercle de vases fermés est pris dans le mortier.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 059 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p puits -1003 -739 val 44 1 0/0 F079|Le puits de la dernière eau|Quatre escaliers descendent en quinconce dans un carré de terre ocre. Au fond, une toute petite lame d’eau garde le bleu du ciel.
+q puits|剣槍 décrit dans sa fiction la disparition de l’eau et le besoin de réserves.|Une nappe résiduelle, l’immense puits et la collecte à ciel ouvert sont propres à ce dessin.
+p ville -370 53 parvis 188 1 0/0 !|Pluvial|Une corolle de bronze et de toile se déploie à l’envers au-dessus de la citerne. Le quartier tient en partie sous son ombre.
+p depot 422 449 grenier 9 1 0/0 !|Les réserves de la place|Des jarres aussi hautes que la porte occupent le préau au bout de la rue commerçante.
+p chaine 106 1320 vue 44 1 0/0 !|Les chaînes d’orage|Entre deux mâts la première eau descend d’anneau en anneau. Le métal a pris la couleur du ciel sec.
+p tour -880 2350 tour 41 1 0/0 ~C001,C002|La tour des averses|Les dernières chaînes se terminent près de l’assise du donjon. Le parement devient bleu à la première pluie.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 061. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p eclat -1558 449 roc 44 2 0/0 !|Le fond craquelé|L’ancienne vase s’est fendue en carreaux qui résonnent comme des lames de bois.
+p osier -1663 1241 hameau 94 2 0/0 !|Les Portefaix|Les bretelles des grands paniers sèchent au crochet dans un village bâti sous le vent.
+p bois -818 1558 arbre 9 2 0/0 !|Le bâton vert|Une seule branche porte encore des feuilles. Un abri de nattes maintient l’ombre au pied de la souche.
+p nuage 1373 1082 pic 44 2 0/0 !|L’œil de l’averse|De la petite éminence on distingue le tracé entier du bassin par la couleur des mottes.
+p haut 1954 -26 hameau 113 2 0/0 !|Le Camp des toiles|Une double ligne de loges trapues abrite de grands métiers à toile de tente.
+p roue 660 -1188 moulin 9 2 0/0 !|Le rouet du vent|Une roue à voilettes tord les fibres destinées aux grands collecteurs.
+p pile -422 -2033 kiosque 8 2 0/0 !|L’ombre du compte|Chaque ligne sombre de la pierre marque une année d’abondance aujourd’hui révolue.
+p gorge 634 -132 val 44 2 0/0 !|Le lit des cannes|Le sol sonne creux. Les tuyaux enterrés sous les pavés relient les grands réservoirs.
+r route 8 seuil puits ville depot chaine tour|La première pluie
+r sentier 4 seuil eclat osier bois tour|Les empreintes d’eau
+r sentier 4 seuil pile roue haut nuage chaine|La course de l’orage
+r sentier 4 roue gorge depot|Le chemin de la toile
+r sentier 4 ville eclat|La place basse
+r sentier 4 ville bois|Sous les grands parapluies
+m talus 898 -12 -1082,53 -185,634 554,370
+m crete 502 67 475,-2033 1531,-1162 2033,79 1426,1346
+m talus 264 28 -1954,-739 -1795,554 -1214,1241
+m dune 686 33 -607,-1426 475,-898
+z sable -343 106 1610 1030 27
+z cuivre 818 950 343 1109 -35
+z ardoise 1267 -660 739 554 20
+h puits 4 76 129
+v puits|La couleur au fond|Regardez vers le bas avant d’entamer la descente. Plus la tache bleue grandit, moins il reste de ciel autour de vous.
+v ville|Les dessous de la pluie|Chaque armature se prolonge dans une rue. La toile dirige la première averse au cœur de la place.
+v depot|L’heure des réserves|Posées les unes à côté des autres, les jarres reçoivent le dernier filet de lumière sous l’ombre violette des auvents.
+v chaine|Le tintement d’une goutte|Sous les nuages lourds, le bruit sec de la chaîne cède tout à coup à un chuintement continu.

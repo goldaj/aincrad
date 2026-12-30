@@ -1,0 +1,41 @@
+titre|Les deux anses du cœur
+accroche|Depuis le coteau on distingue les deux lobes d’un cœur. Depuis une barque, on ne voit que des centaines de petites îles vertes dont quelques-unes portent un toit et les autres une fleur.
+choix|J’emprunte au seul Integral Factor l’idée d’un lac en cœur. Je dessine le trait de rive à neuf, sans copier de plan. La montagne de l’ancienne traduction et F064 restent avec l’étude écartée. La version japonaise rééditée et le manga placent cette montée au 055.
+reserve|Préserver l’approche du 057 à l’ouest et la sortie du 059 au sud-est. La boucle des pontons reste accessible à pied depuis la rive. Vérifier la silhouette du cœur au belvédère et l’alignement soleil, fenêtre et cap au hangar.
+sol verger 17 21 41 terre
+climat nenuphars 08 07:01 316b54 b5cf63 5e7685 d9ae84 f6fff3 b84369|Le lac au couchant de l’épisode 8 donne la gamme de roses sur les plis de l’eau. Les feuilles géantes et les vitrages circulaires du hangar sont imaginés pour cet étage.
+ecarter|Montagne enneigée|L’ancienne lecture MEAN4 reste consultable au 058 hors série. La montagne est située au 055 dans la réédition japonaise et le manga.
+p seuil -2260 -500 seuil 10 1 0/0 ~C001,C002|Porte du limbe|Des ronds d’eau martelés dans le cuivre entourent le passage depuis le plateau inférieur.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 057 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p rive -1578 326 kiosque 8 2 0/0 !|L’abri des perches|De grandes perches de noisetier reposent dans les fourches d’une branche encore verte.
+p vue -626 1578 vue 44 1 0/0 !|Le belvédère du cœur|Le bord d’une colline suffit à cacher les deux anses à la fois. Un pas de plus, et le contour entier apparaît.
+p baie 190 1850 plage 44 2 0/0 !|Le bout du cœur|La pointe sud s’effile en un tapis de vase peu profonde, bordé d’une plage de sable doux.
+p fleurs 762 1006 pont 44 1 0/0 !|Le pont des nénuphars|Des solives de bois sombre s’avancent entre de grands disques verts. Les tiges flottent dans l’eau à hauteur du regard.
+p ville 1578 109 quais 179 1 0/0 !|Rondelac|Au pied des maisons sur pilotis les barques se glissent entre les étals d’un marché de pontons. Chaque échoppe a son propre capot.
+p oeil 1496 680 hangar 14 1 0/0 !|L’œil du couchant|Une immense fenêtre ronde donne sur le lac à l’ouest. À l’heure où le soleil la traverse toute la charpente devient pourpre.
+p tour 1640 1820 tour 42 1 0/0 ~C001,C002|La tour des deux baies|Deux fenêtres jumelles ouvrent sur les anses de l’autre versant. L’escalier les fait apparaître l’une après l’autre.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 059. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p force -1387 -1469 hameau 111 2 0/0 !|Les Perchettes|Les premiers toits sont de longs chevalets couverts de rames à l’envers.
+p isthme 27 -870 arbre 9 2 0/0 !|Le noisetier du milieu|Sous les branches basses l’eau miroite des deux côtés du même promontoire.
+p talus 870 -1632 hameau 95 2 0/0 !|Les Hublots|Les fenêtres rondes en saillie s’ouvrent comme des coffrets sur toute la vallée.
+p aile 1958 -843 moulin 9 2 0/0 !|Le batteur de toile|La roue couverte de lin huilé fait sécher les auvents des barques.
+p vent -354 -2122 vue 44 2 0/0 !|La combe du nord|Au fond du vallon la langue de terre qui sépare les anses prend l’allure d’une proue.
+p ficelle -1360 1061 boutique 7 2 0/0 !|La boutique des liens|Des cordes tressées de deux couleurs s’enroulent sur des fuseaux de la largeur d’une épaule.
+r route 8 seuil rive ficelle vue baie fleurs ville oeil tour|La balade des fleurs blanches
+r sentier 4 seuil force vent talus aile ville|Le tour des deux anses
+r sentier 4 vent isthme|Le promontoire entre les eaux
+r sentier 4 fleurs oeil|Les chantiers du lac
+r sentier 4 baie 843,1986 tour|Le bord des vergers
+r sentier 4 rive -1795,-734 force|La rue des chaloupes
+m crete 408 63 -1170,1850 -653,1605 136,2067
+m colline 870 48 -1795,-925 -626,-1850 1034,-1714
+m talus 245 28 -82,-1741 0,-1142 27,-816
+m pic 571 66 1795,-1142 2094,54 1686,1333
+z fleurs 462 1006 843 435 -18
+z pins -1550 -1088 789 490 34
+z pres -843 1523 898 299 -34
+z jonc 1061 408 571 1197 14
+v vue|Le cœur entier|Levez-vous du banc de pierre. L’anse de droite sort derrière le promontoire, de la même couleur que le ciel.
+v ville|Un marché à hauteur de barque|Les auvents ronds ont la largeur d’un canot. Le pain d’un côté, les fleurs de l’autre. On fait les courses sans quitter les rames.
+v fleurs|Une île, une fleur|La pointe du pont touche presque la première feuille. Sous la surface claire le bouquet de racines part à la dérive.
+v oeil|Le cercle du soir|Placez-vous derrière la dernière membrure du hangar. La fenêtre encadre l’endroit où le soleil se glisse entre les deux coteaux.

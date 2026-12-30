@@ -1,0 +1,40 @@
+titre|Le sentier des derniers pas
+accroche|Entre le sorbier et l’auberge court une bordure de pierres polies. De loin en loin il manque un galet. On les retrouve à l’autre bout du plateau, rangés debout sur la tête des bornes.
+choix|Je pars du seul arbre de bordure de 剣槍. Je lui donne la forme d’un sorbier qui lutte contre le vent. La promenade dessine un grand arc de rebord, avec des étapes abritées et un retour par l’intérieur. La neige du récit du 055 reste à l’étage suivant.
+reserve|Ne jamais franchir le rayon du disque. Épaissir les refuges vers l’intérieur de la corniche, laisser visibles les assises du parapet et garder un trajet central pour éviter les passages exposés. Le calendrier des marches n’est pas fixé.
+sol lande 20 18 14 fer
+climat bornes 14 19:09 4d7563 cabf68 72859a e5ebe5 e4a862 42617d|Le couronnement du château de l’épisode 14 détache une pierre presque claire sur le ciel. Je l’utilise comme contraste de bordure vu cette fois depuis le chemin.
+p seuil -1606 -1606 seuil 10 1 0/0 ~C001,C002|Porte du soulier|Sur la tablette d’entrée, de petits cailloux plats conservent la chaleur du jour précédent.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 053 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p sorbier -2362 -1181 arbre 9 1 0/0 F078|Le dernier sorbier|Couché presque à l’horizontale, l’arbre tient ses grappes orange au-delà du parapet. Il n’y a aucun autre arbre en vue.
+q sorbier|Dans 剣槍 le chemin conduit à un arbre près de la limite du plateau.|L’essence, la pente de la branche et le chemin bordé de galets sont inventés. Le tronc reste à l’intérieur du disque.
+p ville -1901 346 bourg 177 1 0/0 !|Bonpas|La chaussée forme un coude autour de la vieille hostellerie. Devant chaque perron sèchent des bottes de marche.
+p balcon -1382 1901 vue 44 1 0/0 !|La corniche rentrée|La roche creusée par le dessous protège une étroite promenade à parapet. Tout au fond, le ciel est déjà bleu nuit.
+p rond 58 2074 roc 44 1 0/0 !|Les porte-galets|Un minuscule galet clair tient sur chaque grande borne. Les ombres des plus hautes se rejoignent au centre.
+p tour 1150 2220 tour 43 1 0/0 ~C001,C002|La tour des semelles|Une chaussée de pierres plates se redresse à l’arrivée sur la pente. La tour blanche s’amincit à mesure qu’on s’en approche.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 055. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p relais -662 -2189 hameau 95 2 0/0 !|L’Abri du premier soir|La porte se cache derrière un épais mur courbe. À l’intérieur le banc en suit la forme exacte.
+p haute 1066 -2189 pic 44 2 0/0 !|Le talon de fer|Sur ce sommet étroit, des clous de bronze remplacent les pierres comme bornes de chemin.
+p borne 2333 -634 pilier 5 2 0/0 !|La borne manquante|Un creux rectangulaire dans le gazon marque l’endroit où la pierre s’est couchée. Le galet continue de tenir dans une fente.
+p loge 2275 922 hameau 107 2 0/0 !|L’Étape bleue|Le soleil n’entre sous les toits qu’au matin. Le soir, un reflet du ciel les éclaire par en dessous.
+p repos -490 374 auberge 11 2 0/0 !|L’Autre Repos|Les fenêtres basses ouvrent sur une cour de cailloux. La corniche disparaît de la vue, même du premier étage.
+p tapis 518 -720 champ 44 2 0/0 !|Les kilomètres doux|Un chemin d’herbes très basses absorbe le bruit des pas, au milieu d’un grand champ de graminées.
+p pile 979 835 kiosque 8 2 0/0 !|Le dépôt des pierres|Des bancs creux abritent les réserves de galets où il fait bon reposer les pieds.
+p creux -1238 -749 val 44 2 0/0 !|Le pli du manteau|Un talus forme une chambre sans toit. On y entend le vent passer au-dessus du sentier.
+r route 8 seuil sorbier -2448,-403 ville -1786,1238 balcon -720,2333 rond tour|Le parcours du couchant
+r sentier 4 sorbier -1555,-1930 relais 115,-2419 haute 1930,-1498 borne 2448,173 loge 1843,1699 tour|L’autre bord du ciel
+r sentier 4 ville repos pile tour|La route de l’intérieur
+r sentier 4 seuil creux repos|Le chemin sans vertige
+r sentier 4 relais tapis pile rond|Le retour des galets
+r sentier 4 borne tapis|L’ombre de la borne
+m talus 230 36 -2362,-1238 -2506,-230 -1958,1066 -1354,1958 -230,2218
+m crete 374 54 374,-2333 1210,-2074 2218,-950
+m colline 778 28 -1584,-864 -662,-576 778,202 1786,1296
+z pres 144 -346 1555 1210 -35
+z craie -1987 778 374 1440 24
+z ardoise 1814 -1469 461 1123 -44
+f rempart 3 -1728,1498 -1411,1901 -749,2362
+v sorbier|Au bout du bras|Des grappes rouges se balancent dans le bleu. Le vieux sorbier regarde si loin par-dessus le mur qu’on le croirait sur le point de s’en aller.
+v ville|La longue pause|La route entre dans l’auberge, suit les bancs et en ressort de l’autre côté du coude. Les bottes attendent près du cuivre chaud.
+v balcon|De la place pour deux|Le parapet s’épaissit devant chaque pilier. Derrière lui, le balcon s’élargit juste assez pour laisser passer deux marcheurs.
+v rond|Le dernier galet|Revenez à la hauteur du sommet d’une borne. Dans le cercle des pierres, on peut aligner la plus petite avec la pointe blanche de la tour.

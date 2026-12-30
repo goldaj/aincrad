@@ -1,0 +1,40 @@
+titre|Les couleurs tombées
+accroche|En suivant la veine la plus sombre d’une colline rayée on arrive à un trou bleu, puis à une rue bleue, puis à une porte bleue. L’une de ces portes est peinte.
+choix|J’adopte la petite halte distincte de la ville dans le récit de mimitab_. Les bandes de couleur me permettent de signaler la direction des carrières sans panneau. La peinture de façade donne au bourg son propre jeu de perspective.
+reserve|Séparer le passage réel du porche peint en rendant visible son ombre propre sur les deux approches obliques. Prévoir un chemin bas pour le retour des carrières, protégé du panier suspendu.
+sol canyon 21 16 8 terre
+climat strates 10 10:23 7d5133 e48654 54455e e3cfaf 272d8b f7ddcd|Le défilé de l’épisode 10 conserve des plans nets malgré la proximité de couleur des deux versants. La paroi froide à contre-jour révèle ici le contour blanc des marches.
+p seuil -2052 2280 seuil 10 1 0/0 ~C001,C002|La porte de terre blanche|Des empreintes de souliers de quatre couleurs restent prises dans la poudre de craie.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 031 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p bande -1316 1015 vue 44 1 0/0 !|Le flanc rayé|Une lamelle d’ocre revient de l’autre côté du vallon à la hauteur exacte de l’œil.
+p halte -602 113 hameau 142 1 0/0 F069|Le Trompe-l’Œil|Une rue peinte en bleu se prolonge sur une façade plate. À trois pas de là, l’ombre sous une seconde arcade est bien réelle.
+q halte|mimitab_ propose une petite ville de passage distincte du bourg principal.|La halte des broyeurs et la peinture en trompe-l’œil servent à ouvrir un second trajet depuis la place.
+p cendre -1128 -1015 moulin 9 2 0/0 !|Les meules jumelles|L’un des broyeurs garde le rouge, l’autre le bleu. Entre eux le chemin a viré au violet.
+p bleu -226 -2030 val 44 1 0/0 !|Le puits d’outremer|Deux étages d’échafaudages plongent sous un pli sombre. Le panier suspendu est bleu jusque sur l’anse.
+p ville 1316 -639 bastide 226 1 0/0 !|Garance|Dans l’enceinte de grès, la colonnade des peintres forme un nuancier de plusieurs centaines de pas.
+p tour 2482 1504 tour 45 1 0/0 ~C001,C002|La porte azur|Un panneau bleu dans une muraille pâle. Les marches en argile cuite sont lustrées au milieu.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 033. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p tache 1993 -1918 pic 44 2 0/0 !|La tache d’encre|Une plaque de schiste bleu nuit occupe tout un flanc du mont.
+p ocre 2068 263 ferme 14 2 0/0 !|Les terrasses fauves|Les potagers couleur de feu brillent comme du métal après l’arrosage.
+p loge 451 1730 auberge 11 2 0/0 !|Le Repos du bleu|Deux escaliers de pierre orangée desservent la chambre qui fait face au puits.
+p sable 865 3008 roc 44 2 0/0 !|Les miettes de couleur|Les grains tombés de la tranche du rocher gardent la forme de petits prismes.
+p plie -2482 -226 hameau 108 2 0/0 !|Le Repli|Les toits ont la teinte de la colline, jusqu’à la bande rose au-dessus des cheminées.
+p blanc -2218 -1955 roc 44 2 0/0 !|Le brise-œil|La pierre renvoie la lumière dans toutes les directions. On atteint le revers du col à l’ombre d’une toile.
+p rouge 376 -113 kiosque 8 2 0/0 !|Le banc de carmin|Une rainure au bord de chaque dalle retient un peu de poussière rouge.
+r route 8 seuil bande halte cendre bleu ville ocre tour|La veine bleue
+r sentier 4 bande plie blanc bleu|Sous les toiles
+r sentier 4 bleu tache ocre|La descente des paniers
+r sentier 4 halte rouge ville|La traverse des peintres
+r sentier 4 seuil loge sable tour|Le retour des méplats
+r sentier 4 rouge loge|Les pas de carmin
+m crete 827 61 -3008,1354 -1730,376 -639,-2143 338,-3121
+m table 714 44 1166,-2557 2030,-1805 2782,-38
+m talus 338 -26 -1015,-1241 -226,-2030 338,-2294
+m colline 1053 24 -489,1842 1880,1391
+z aride -1993 -489 978 2181 26
+z craie 2482 1278 714 1391 9
+z cuivre 602 1692 1692 1015 -14
+v bande|Le filon tranquille|Parfois une mince ligne rouge traverse trois montagnes. On la perd dans le vallon avant de la retrouver dans la poussière de la route.
+v halte|La fausse arcade|Sur le marché, des coupes de pierre contiennent des couleurs pures. Regardez le porche de côté avant de vous y engager.
+v bleu|La couleur en morceaux|Le bleu dans le panier est aussi bleu que le ciel. Dans le fond de la carrière il tire déjà vers le violet.
+v tour|Les mains du soir|En haut des marches le soleil éclaire les deux arêtes blanches. La porte est maintenant à portée de main.

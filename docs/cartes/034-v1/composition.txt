@@ -1,0 +1,41 @@
+titre|Les chemins du verre vert
+accroche|Des ronds de soleil verts courent sur les briques. On peut traverser toute la rue à leur suite jusqu’à l’arche où le verre est encore blanc de chaleur.
+choix|Les briques et les vitraux de カリーシュ me suggèrent une ville de souffleurs. Je remonte de la verrière au sable pur dans une vallée claire et laisse au 035 sa forêt mobile. La rivière refroidit les machines des ateliers du bas.
+reserve|Prévoir un sas entre le hall chaud et les tables de coupe. Conserver une coulisse mate derrière les cives pour montrer leurs caustiques et ménager un point de vue stable face au verre déformant.
+sol pres 16 22 17 terre
+climat verreries 07 19:35 416840 c7d269 886256 fce1b6 63edaa 982f11|Le canal du quartier sud de l’épisode 7 montre des matières chaudes au-dessus d’une eau froidement éclairée. Les vitres et les rives se partagent ici cette touche de vert.
+p seuil -2716 -1079 seuil 10 1 0/0 ~C001,C002|La porte au calcin|Les tessons polis qui couvrent l’arc sonnent très légèrement sous les pas.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 033 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p sable -1435 -2098 vue 44 1 0/0 !|La veine de quartz|Un ruban de sable presque blanc marque le sentier au-dessus de la rivière. En bas se succèdent les coiffes rousses des fours.
+p trie -552 -920 moulin 9 2 0/0 !|La laveuse de sable|L’eau brasse les grains sur un plateau de chêne qui tremble. Une tache blanche s’allonge vers le bief.
+p ville -1178 405 arcades 216 1 0/0 F071|Verrebrun|Des grappes de disques verts pendent entre les fenêtres en saillie. Une ronde de taches claires glisse sur les pavés.
+q ville|Le récit de カリーシュ propose les façades en brique, les vitraux et les ateliers de verrerie.|Les cives mobiles, les vitrines et leur liaison aux carrières de silice dessinent une seule rue de travail.
+p canne -589 1435 forge 8 1 0/0 !|La chambre des souffles|Dans la voûte ouverte aux tournesols, la boule de verre suspendue au bout de la canne est aussi brillante que le soleil.
+p tablier 147 1987 pont 44 2 0/0 !|Le pont des charrettes|Un garde-roue en bois protège les piles contre les charges des verriers.
+p tour 850 3120 tour 45 1 0/0 ~C001,C002|La tour à facettes|Des vitres plantées debout dans leurs caisses font onduler la silhouette de la tour. Tout le donjon tient dans un seul reflet.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 035. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p amas -2429 -331 hameau 125 2 0/0 !|Le Calcin|Une grande cour reçoit les éclats de verre triés par couleur. Un muret garde la rue à l’écart.
+p barque -2061 1766 plage 44 2 0/0 !|Le blanc des saules|Le passage sous les branches se fait sur un lit de fines paillettes blanches.
+p bleu 1104 662 hameau 122 2 0/0 !|Les Fioles|La poterne vernie de bleu s’ouvre sur un escalier couvert de bouteilles à col long.
+p jauge 1435 -994 horloge 6 2 0/0 !|La colonne d’air|L’ombre d’une aiguille de cuivre suit le lent refroidissement de la dernière fournée.
+p creux 515 -2502 bois 44 2 0/0 !|La colline des pins nains|Les racines prennent la forme de boucles entre les bancs de sable.
+p poche 2613 0 hangar 14 2 0/0 !|La grande poche|Une halle de coupe sous le vent abrite des feuilles dressées de la hauteur d’une maison.
+p grange 1950 1950 kiosque 8 2 0/0 !|Le dos du miroir|Depuis le banc de brique, on aperçoit par éclats le fond des caisses de la tour.
+r route 8 seuil sable trie ville canne tablier tour|Le chemin des disques verts
+r sentier 4 seuil amas barque canne|Le détour du verre cassé
+r sentier 4 sable creux jauge bleu tablier|Le chemin du refroidissement
+r sentier 4 jauge poche grange tour|Les grandes feuilles
+r sentier 4 ville bleu|Le pont des fioles
+r sentier 4 amas ville|La rue du calcin
+e 35 37,-3938 110,-2539 184,-1325 110,37 -37,1362 0,2134 258,3054 0,3790
+m dune 1030 45 -2502,-1398 -1730,-2171 37,-2429
+m table 552 37 1362,-736 2282,-515 1987,1472
+m colline 1178 45 -2686,736 -1398,1914 -773,2650
+z sable -1214 -1914 1730 626 -22
+z fleurs -994 1325 957 626 -10
+z pins 810 -2245 1435 957 -6
+z cuivre 1141 1178 552 1766 -22
+v sable|Au-dessus des bouteilles|Les fours ont la forme de ce qui en sort. Cherchez leur ombre ronde dans les plis de la vallée.
+v ville|Des pièces de soleil|Le vent s’en mêle. Les taches de lumière s’échappent d’un mur, traversent la rue et grimpent sur les fenêtres d’en face.
+v canne|L’instant blanc|La canne est posée sur le chevalet. On devine un petit reflet de tournesol dans le verre encore chaud.
+v tour|À travers deux feuilles|Le donjon se plie vers la droite puis vers la gauche. En avançant d’un pas, on le remet d’aplomb.

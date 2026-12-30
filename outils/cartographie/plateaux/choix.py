@@ -162,6 +162,10 @@ def compiler(n):
              E=int(officiel["confiance_pct"]), synthese=officiel["synthese"],
              noms={x["lieu"]: x["japonais"] for x in table("lieux") if x["etage"] == ident and x["japonais"]},
              sites=[], haltes=[], voies=[], parcours=[], paliers=[], rampes=[], massifs=[], zones=[], lacs=[], rivieres=[], formes=[])
+    if n == 58:
+        # La synthèse de l'ancien témoin qualifie la V1 archivée. La V2 est une création.
+        a["synthese"] = ("Le récit japonais réédité et le manga placent la montagne au 55ᵉ. "
+                         "La forme du lac vient d’Integral Factor. Aucun lieu n’est retenu comme établi au 58ᵉ.")
     points = {}
     noms_lies = {}
     ecartes = {}

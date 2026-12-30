@@ -101,6 +101,157 @@ function couleur(d,noise) {
       a.relief=(x,y)=>9*pic(strie(x,y))**2*proche(x+2410,1240);
       a.patine=(x,y,t,g,j,m,e)=>-.65*pic(strie(x,y))**3*proche(x+2510,1255)-.28*lisse(1-e/170)+.36*lisse(.8-t+g);
       break;}
+    case "ailerons":{
+      const aile=(x,y)=>(x-.4*y-343*cos(y/691)+100*sin(x/918))/343;
+      a.relief=(x,y,u)=>14*pic(aile(x,y))**2*lisse(u+.78);
+      a.patine=(x,y,t,g,j)=>.64*pic(aile(x,y))**9*(.61+g) - .58*lisse(.61-t+j*.54)*lisse(.6-g);
+      break;}
+    case "cloches":
+      a.eau=[40,163,129];
+      a.relief=(x,y,u,v,j,h)=>2.7*sin(h*.72);
+      a.patine=(x,y,t,g,j,m,e)=>.45*lisse(1-e/238)-.58*lisse(.46+1.6*j)*lisse(1.6*t-.37);
+      break;
+    case "eventail":{
+      const pli=(x,y)=>.5+.5*cos(30*atan2(y-2280,x+2052)+.55*sin(x/212)+.63*cos(y/345));
+      a.relief=(x,y)=>14*pli(x,y)**4*lisse(1.8-abs(x*.79+y*.54)/1720);
+      a.patine=(x,y,t,g,j,m)=> .62*pli(x,y)**4*(.42+.64*m)*(.62+j*.47)-.72*lisse(.5+t+j-.34)*lisse(1-abs(y+.12*x+320)/1310);
+      break;}
+    case "strates":{
+      const lits=(x,y)=>x*.0032+y*.00152+sin((y-x)/730)+.6*cos(y/403);
+      a.relief=(x,y,u,v)=>12*pic(lits(x,y)+v*.31)**2;
+      a.patine=(x,y,t,g,j)=>{const a=lits(x,y)+.12*g;
+        return (.46+.54*lisse(.8-t+g))*borne(.5+.18*sin(a*3)+.33*cos(a*7))*(1.1*sin(a*2.7)-.56*cos(a*1.6));};
+      break;}
+    case "lave":{
+      const courant=(x,y)=>abs(y-.63*x-407-226*sin(x/507)),corde=(x,y)=>
+        pic((y-1.6*x)/93+1.75*sin((x+y)/163)+.71*sin(y/118));
+      a.relief=(x,y,g)=>12*corde(x,y)**2*lisse(1.42-courant(x,y)/985+.58*g);
+      a.patine=(x,y,t,g,j,m)=>.55*corde(x,y)**4*m-.8*lisse(courant(x,y)/1002-1+g)*(.72+j*.36);
+      break;}
+    case "verreries":
+      a.eau=[100,214,177];
+      a.relief=(x,y,u,v,j)=>7*pic(y/69-x/130+u*2)**3;
+      a.patine=(x,y,t,g,j,m,e)=>-.52*lisse(.59+j*.6)*(1-.68*m)+.57*(.6*g+.4)*lisse(1-e/357);
+      break;
+    case "loess":{
+      const cour=(x,y,j)=>{x+=132*sin(y/682);y-=118*cos(x/742);
+        let l=floor(x/481),i=floor(y/530);
+        if(soleil(l,i)<.78)return 0;
+        return lisse(9*(.3-max(abs(frac(x/481)-.5),abs(frac(y/530)-.5)))+.2*j);};
+      a.relief=(x,y,u)=>-19*cour(x,y,u);
+      a.patine=(x,y,t,g,j)=>.35*cour(x,y,j)-.37*pic((x+y+g*97)/138)**4;
+      break;}
+    case "boulins":{
+      const haie=(x,y,g)=>lisse((.059-min(abs(frac((x+.4*y+116*cos(y/443)+.000073*x*y)/401+.042*g)-.5),
+        abs(frac((y-.4*x+131*sin(x/626)) /369+.035*g)-.5)))*21);
+      a.relief=(x,y,u)=>3*haie(x,y,u);
+      a.patine=(x,y,t,g,j)=>-.55*haie(x,y,j)*lisse(1.3*t+j*.9+.17)+.17*pic((x+y)/47)*cos(y/360);
+      break;}
+    case "ressac":
+      a.relief=(x,y,u,v)=>18*pic((x+y*.3)/88+v*1.25)**4*lisse(.61+u);
+      a.patine=(x,y,t,g,j)=>-.49*lisse(hypot(x,y)/R*5-3.85)+.53*lisse(g*1.5+j*.7-.25);
+      break;
+    case "prisme":{
+      const eclat=(x,y)=>min(pic((y+.93*x)/233),pic((y-.52*x)/109));
+      a.relief=(x,y,u,v)=>33*eclat(x,y)*lisse(u+.44);
+      a.patine=(x,y,t,g,j)=>{const a=eclat(x,y);
+        return (a*.47+.68+.28*(t-.5))*lisse(1.7-abs(y+.7*x-120)/630)*(lisse(.6-(x-y)/923+g*.6)*1.69-.86);};
+      break;}
+    case "serrures":{
+      const cours=(x,y)=>{const u=(x-.26*y+81*sin(y/312))/236,v=(y+.32*x+129*cos(x/548))/225;
+        return max(abs(frac(u+.36*sin(floor(v)))-.5),abs(frac(v)-.5));};
+      a.relief=(x,y)=>5*lisse(10*cours(x,y)-2.5)*lisse(2-hypot(x,y)/1452);
+      a.patine=(x,y,t,g,j)=>(.56*lisse(2.8-9*cours(x,y))-.53*lisse(11*cours(x,y)-4.5)*(g+.69))*lisse(1.75-(hypot(x,y)/1660)+j*.66);
+      break;}
+    case "frondes":{
+      const nervure=(x,y)=>{const a=abs(x*.94+y*.34),b=y-.4*x;
+        return max(proche(a,32),pic((b+a*.8-.000135*a*a)/88)**4)*lisse(3.2-a*.0014-abs(b)*.00061);};
+      a.relief=(x,y)=>7*nervure(x,y);
+      a.patine=(x,y,t,g,j)=>.7*nervure(x,y)-.43*lisse(.69*t+.36*j+g*.53);
+      break;}
+    case "rempart":{
+      const murs=d.formes.filter(([m])=>m==="rempart").flatMap(([,,p])=>p.slice(1).map(([x,y],i)=>{
+        let [u,v]=p[i],a=x-u,b=y-v;
+        return [u,v,a,b,1/(a*a+b*b)];
+      }));
+      const pied=(x,y)=>{
+        let h=90*90;
+        for(const [u,v,a,b,l] of murs){let dx=x-u,dy=y-v,t=borne((a*dx+b*dy)*l);
+          h=min(h,(dx-a*t)**2+(dy-b*t)**2);}
+        return lisse(1-h/8100);
+      };
+      a.relief=(x,y,u,v)=>9*pic((x-y*.45)/61+1.5*u)**3*lisse(1.3+v);
+      a.patine=(x,y,t,g,j,m)=>.61*lisse(1.2-t*1.5+g)-.68*lisse(j*1.7+.17)*(.5+t*.72)-.87*pied(x,y);
+      break;}
+    case "forains":{
+      const coeurs=[["ville",834],["lait",447],["drap",366],["soir",588]].map(([id,r])=>[d.sites.find(p=>p.id===id),r]);
+      a.patine=(x,y,t,g,j)=>{
+        let c=.22*sin(x/156)*sin(y/106+.31*j);
+        for(let [{x:u,y:v},r] of coeurs){let dst=hypot(x-u,y-v)/r;
+          c+=lisse(1.7-dst)*(.69*pic(dst*14+cos(8*atan2(y-v,x-u)))**3-.35);}
+        return c;
+      };
+      break;}
+    case "feuilles":{
+      const feuilles=(x,y)=>{
+        const u=(x-.2*y)/412,v=(y+.2*x)/420,t=floor(u),k=floor(v);
+        const a=frac(u)-.42-.16*soleil(t,k),b=frac(v)-.51;
+        const dst=hypot(a,b),angle=atan2(b,a)+12*soleil(t,k);
+        return (dst-.36+.054*cos(5*angle)+.13*lisse((cos(angle)-.9)*11));};
+      a.relief=(x,y,u)=>5*lisse(2.4-abs(feuilles(x,y))*15)*lisse(1.1+u);
+      a.patine=(x,y,t,g,j)=>.61*lisse(1-feuilles(x,y)*18)*lisse(t+.21+j*.66)-.51*lisse(.8-abs(feuilles(x,y))*15);
+      break;}
+    case "epave":{
+      const quille=(x,y)=>{const u=(x+152)*.72+(y-12)*.694,v=y*.72-x*.694-102;
+        const cote=(.44-.000000135*u*u)*1270;
+        return [v,cote,u];};
+      a.relief=(x,y)=>{let [v,c,u]=quille(x,y);return 13*proche(abs(v)-c,71)+12*lisse(c/133)*proche(v,82);};
+      a.patine=(x,y,t,g,j)=>{let [v,c,u]=quille(x,y);
+        return lisse(.6+(c-abs(v))/86)*(.98*pic(u/68-.31*sin(v/260))**2-.38)+.47*proche(abs(v)-c,66);};
+      break;}
+    case "bornes":{
+      const cairn=(x,y)=>hypot(x,y)/R+.017*sin(7*atan2(y,x))+.026*cos(y/459);
+      a.relief=(x,y,u)=>18*lisse((.96-cairn(x,y))*15)*(.86+.14*u);
+      a.patine=(x,y,t,g,j)=>.51*lisse((cairn(x,y)-.86)*7)-.36*lisse(.63+j+g);
+      break;}
+    case "nenuphars":{
+      // Deux anses dissymétriques et une pointe, sans appui métrique dans le jeu dérivé.
+      a.eau=[26,159,171];
+      a.casier=(x,y,k,eau,ids,route,terre)=>{
+        const u=(x-.048*y)/(.54*R);
+        if(abs(u)>1.3||abs(y)>R*.77)return;
+        const v=(y-.162*R)/(.416*R)+.71*sqrt(abs(u));
+        const grain=noise(x/128,y/127)*.018+noise(x/304+2,y/384)*.038+.024*sin(y/57+u);
+        const dst=(hypot(u,v)-1+grain)*R*.433;
+        eau[k]=min(eau[k],max(dst,14-terre));
+      };
+      a.patine=(x,y,t,g,j,m,e)=>-.43*lisse(.8-e/199)+.54*lisse(.78+j*1.35)*lisse(t+.26*g);
+      break;}
+    case "pluie":{
+      const bas=(x,y)=>max(abs(x+1003),abs(y+739));
+      a.eau=[55,166,224];
+      a.casier=(x,y,k,eau,ids,route,terre)=>{
+        eau[k]=min(eau[k],max(hypot(x+932,y+788)-31,10-route));
+      };
+      a.relief=(x,y,g)=>min(floor(bas(x,y)/90),6)*4-17+6*pic(x/68+y/72+g)**2;
+      a.patine=(x,y,t,g,j)=>-.61*pic(bas(x,y)*.033)**5*lisse(2.2-bas(x,y)/342)
+        +.57*lisse(j*1.4+g+.34);
+      break;}
+    case "tresses":{
+      const brins=(x,y)=>(y*1.14+sin(x/289)*189+43*sin(y/68)+.58*x)/171;
+      a.relief=(x,y,g)=>6*pic(brins(x,y))**3;
+      a.patine=(x,y,t,g,j)=>.76*pic(brins(x,y)+.16*j)**4-.68*pic(brins(x,y)+.4+.2*sin(x/51))**4;
+      break;}
+    case "verglas":
+      a.eau=[69,150,197];
+      a.relief=(x,y,u)=>11*pic(x/83+y/233+u*1.71)**4;
+      a.patine=(x,y,t,g,j,m,e,b)=>.63*lisse(1-e/172)+.51*lisse(j*2.7+.1)-.83*lisse(5*(g-.28))*lisse(.42+b);
+      break;
+    case "luth":{
+      const cote=(x,y,g)=>pic((x-.46*y+g*43)/144);
+      a.relief=(x,y,g)=>15*cote(x,y,g)**3*lisse(2.4-abs(y+x*.46)/720);
+      a.patine=(x,y,t,g,j)=>.38*cote(x,y,j)**8-.65*lisse(sin((x-.45*y)/142)*2.1-.12+g)*lisse(t+.37);
+      break;}
   }
   return a;
 }

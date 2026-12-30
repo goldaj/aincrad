@@ -1,0 +1,42 @@
+titre|Les tours du trèfle
+accroche|Dans la plaine, une centaine de toits bleus promettent autant de tours. Il faut monter sur le mur de la vallée pour distinguer, parmi les pigeonniers, la tête double du donjon.
+choix|Le nom de château dans Integral Factor suggère de jouer sur la silhouette d’une forteresse. Le roman ne contraint pas le paysage. J’écarte les variantes de littoral et de forêt lumineuse, et je transforme les prés en bocage avec un clocher ou un colombier à chaque carrefour.
+reserve|Réserver le bord des murets pour s’asseoir. Protéger la trémie autour du pivot de l’échelle. Revoir la hauteur d’œil en haut du chemin de ronde afin que les deux pointes de la tour se découvrent ensemble.
+sol pres 16 26 23 bleue
+climat boulins 05 03:13 497242 b8cf64 6d8392 f5f3d9 fffff8 143e9c|L’herbe de Danac de l’épisode 5 laisse lire les petites variations de la pente. J’y dessine presque à plat les lignes cassées des murets et les taches de trèfle.
+p seuil 2314 -1032 seuil 10 1 0/0 ~C001,C002|Poterne des messages|Un battant en chêne tout piqué de petits trous s’ouvre sous une voûte de tuiles vernies.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 037 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p pres 1091 -1514 champ 44 1 0/0 !|Le pré des cent tours|Les toits coniques brillent au-dessus des murs blancs. Aucun des fûts criblés de trous n’a exactement la même hauteur.
+p ville -70 -422 marche 196 1 0/0 !|Bourdonne|Les murs des pâtures se rejoignent sur le marché au beurre. L’auberge à deux pignons se charge de faire l’angle.
+p roue -1021 634 dome 16 1 0/0 !|La maison des mille nids|Une échelle fixée sur pivot peut faire tout le tour du colombier. On aperçoit le ciel par un œilleton très haut au-dessus des niches.
+p mur -1514 1373 portail 9 1 0/0 !|Le passage des ramiers|Un toit bleu abrite une seule porte plantée au milieu du chemin de ronde, juste dans l’axe des tours jumelles.
+p tour -2070 2230 tour 45 1 0/0 ~C001,C002|La tour à deux toits|Deux coiffes de faïence bleue couvrent le même tambour de pierre. Une galerie monte à l’air libre entre leurs pointes.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 039. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p pain -1197 -2253 ferme 14 2 0/0 !|La Motte|Des mottes de beurre reposent dans des linges à l’ombre de l’escalier du cellier.
+p halte -2182 -774 hameau 111 2 0/0 !|Les Huit Pies|Des fenêtres carrées se répondent de part et d’autre d’une rue courte qui sent le foin.
+p tourne -2710 598 moulin 9 2 0/0 !|Le virevent|Une girouette de tuile bleu nuit entraîne une tige à l’intérieur de l’atelier.
+p foin 2288 810 hameau 120 2 0/0 !|Les Drèches|Des meules de trèfle séché sont coiffées de petits cônes de paille tressée.
+p muraille 598 1478 vue 44 2 0/0 !|Le haut du grand mur|De cet angle, la haie de petits murs dessine un damier tordu sur tout le flanc de la vallée.
+p source 1091 70 puits 4 2 0/0 !|Le puits du pichet|Au bord de l’auge une dalle de grès porte le cercle poli de mille cruchons.
+p font -70 -2710 roc 44 2 0/0 !|Le colombier fendu|Des niches en plein air marquent l’endroit où s’élevait la seconde moitié d’une tour.
+p herbe -422 2605 bois 44 2 0/0 !|Le bois des plumes|Une foule de graines blanches s’accroche aux buissons comme du duvet.
+r route 8 seuil pres ville roue mur tour|La recherche des pointes jumelles
+r sentier 4 pres font pain halte tourne mur|Le chemin de la laiterie
+r sentier 4 halte ville source foin|Entre deux murs
+r sentier 4 seuil foin muraille herbe tour|Le talus du grand pré
+r sentier 4 muraille roue|Les mille pas
+r sentier 4 pres source|La descente des pichets
+m colline 1126 40 -1971,-1232 -810,-1514 1690,-1795
+m talus 246 28 -2499,1936 -1549,1302 -282,1162 739,1338
+m crete 528 50 3027,-774 2429,669 1056,2288
+m talus 246 -12 -1373,1795 246,1619 1619,2042
+z fleurs 950 -1654 1443 634 -15
+z lande -2042 1267 810 493 29
+z verger 1373 774 1478 739 -20
+f cloture 2 -1338,-1584 -598,-1478 106,-1795 915,-1443
+f cloture 2 704,-176 1478,-387 1654,-739 2288,-563
+f rempart 5 -2534,1830 -1725,1267 -704,1091 176,1197
+v pres|Un toit de trop|Comptez les pointes derrière la haie. Depuis le talus, une nouvelle toiture apparaît à chaque pas.
+v ville|La salle ronde|On longe la dernière clôture, on pousse la porte, et le mur du pré devient celui de l’auberge.
+v roue|Tout un ciel dans un rond|En levant les yeux, on suit l’échelle vers le haut et on perd le compte des niches.
+v mur|Le viseur bleu|Passez sous la porte au milieu du mur. C’est ici seulement que les deux toits de la vraie tour se séparent.
