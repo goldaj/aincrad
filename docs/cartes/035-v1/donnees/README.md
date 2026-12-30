@@ -9,7 +9,7 @@ J’ai réservé au nord le bois à compartiments. Les pointillés donnent un ex
 
 En marchant depuis la place vers le nord, voir la Girouette à droite et la boutique d’outils accolée. Préserver le restaurant à l’entrée, les deux chambres voisines et la lumière du matin. En forêt, garder la différence entre une distance visible de 50 m et la taille d’une case. Conserver la neige comme état d’hiver.
 
-**Limite documentaire.** Vérifier les limites stables de la forêt, la forme des parcelles et le raccord avec la route de Mishe.
+**Limite documentaire.** Vérifier les limites stables de la forêt, la forme des parcelles et le raccord avec la route de Mishe. [F205, fiction ALO](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) propose une variante d'éclairage suspendu aux portes et de ruelles commerçantes, hors choix. La mention successivement du 32ᵉ et du 35ᵉ ne donne aucun raccord. Comparer aux [vues AJ04](../../../visuel/04.md), sans modifier le plan de Mishe.
 
 **Dossiers à comparer** · [D18](../../../divergences.md#d18) · [D110](../../../divergences.md#d110) · [D141](../../../divergences.md#d141) · [D147](../../../divergences.md#d147) · [D206](../../../divergences.md#d206)
 
