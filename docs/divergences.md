@@ -2003,7 +2003,7 @@ La distribution de la cuisine reste ouverte. Distinguer une cuisine comprise dan
 
 **Mobilier dans deux scènes du chalet** · [22ᵉ](../etages/022.md)
 
-Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
+Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. La [relecture de F2 p. 177–184](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-177184) confirme dès p. 177 deux lits voisins dans une même chambre, et p. 182 la possibilité de les voir l'un depuis l'autre. Aucun nombre total de pièces ni emplacement coté n'en découle. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 94 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/094) · [SAO 2 · fascicule 95 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/095) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
 Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation (SDJPBW, p. 15 vérifiée directement). Des choix de mobilier sont possibles.<br>
