@@ -32,7 +32,7 @@ def orientation(x, z, l, p, a):
     )
 
 
-def reservations(poses, ateliers=False):
+def reservations(poses, ateliers=False, abords=False):
     """Les voies portent leur demi-largeur et les portiques gardent le ciel libre."""
     for pts, largeur, _ in voies():
         if len(pts) > 1:
@@ -44,11 +44,11 @@ def reservations(poses, ateliers=False):
         yield geo.Point(x, z).buffer(d + 2.0)
     yield geo.Point(0.0, 3280.0).buffer(237.75)
     for a, b, c, d in [
-        (-255, 2643, 255, 3093),  # palais, première cour, douves
+        (-224, 2643, 224, 3093) if abords else (-255, 2643, 255, 3093),  # palais, première cour, douves
         (279, 2872, 438, 3100),  # ruelles de la margelle
         (-143, 3528, -91, 3596) if ateliers else (-175, 3480, -76, 3689),  # venelle de service et auberge
         (872, 3904, 1146, 4164),  # îlot de l'église
-        (-301, 3855, 301, 4269),  # abords du jardin aux îlots
+        (-249, 3921, 249, 4199) if abords else (-301, 3855, 301, 4269),  # jardin et ses lisières
         (-52, 3511, 52, 3855),  # marché
         (-51, 4269, 51, 4912),
         (-81, 4904, 81, 5000),
@@ -208,6 +208,11 @@ def voisins(poses):
             continue
         sx, _, sz = p.echelle
         a, b = 9.0 * sx, 5.8 * sz
+        # Les parcelles R suivaient 17 261 poses lors du relevé initial.
+        # Leur identité ne dépend pas du nombre de gradins ou de réverbères
+        # ajoutés depuis dans un autre quartier du plateau.
+        if p.origine.startswith("R"):
+            numero = 17_261 + int(p.origine[1:])
         for instant, (l, d) in enumerate(((13.34, 8.82), (11.182, 7.961), (9.013, 6.78), (7.851, 5.96))):
             gen = Random(f"cour/{numero}/{instant}")
             espacement = gen.uniform(1.626, 2.532)
@@ -271,6 +276,83 @@ def cours(poses):
     if np.any(r != s) or contraintes.query(retenues, predicate="dwithin", distance=1.556)[0].size:
         raise ValueError("Cour occupée ou passage resserré")
     print(f"{len(final)} ateliers, {(final[:, 2] * final[:, 3]).sum():.0f} m² d'emprise")
+    return final
+
+
+def retours(poses, ateliers):
+    """Les façades aux abords de l'axe du lac. Laisser les premiers numéros intacts."""
+    contraintes = list(reservations(poses, ateliers=True, abords=True))
+    contraintes.extend(geo.polygons(volumes(ateliers)))
+    index = geo.STRtree(contraintes)
+    t = Terrain()
+
+    # Contour des douves, marges du parc, dévers des rues transverses.
+    # Les candidats viennent par rangs, en gardant un jour différent d'une
+    # rangée à la suivante. Tourner une aile pour rompre les longs alignements.
+    def rangs():
+        for numero, (x0, x1, z0, z1) in enumerate(
+            (
+                (-351, 351, 2788, 3122),
+                (-443, 443, 3122, 3824),
+                (-457, 457, 3824, 4313),
+                (-376, 376, 4313, 4483),
+                (-281, 281, 4483, 4813),
+            )
+        ):
+            g = Random(f"retoit/{numero}")
+            for j, (longueur, largeur, pas) in enumerate(
+                ((15.51, 10.385, 7.61), (12.07, 8.44, 5.79), (8.64, 6.117, 4.971))
+            ):
+                for i, z in enumerate(np.arange(z0, z1, pas)):
+                    for x in np.arange(x0 + (i % 3) * pas * 0.283, x1, pas):
+                        if (abs(x) < 225 and z < 3431) or (abs(x) < 246 and 3902 < z < 4218):
+                            continue
+                        q = g.randrange(4)
+                        angle = q * pi / 2
+                        if abs(x) > 308 and (j == 0 or i % 3 == 2):
+                            angle += 0.157 if x > 0 else -0.132
+                        yield (
+                            x,
+                            z,
+                            longueur * g.uniform(0.936, 1.034),
+                            largeur * g.uniform(0.971, 1.041),
+                            angle,
+                        )
+
+    # Travailler par groupes pour limiter la mémoire des requêtes spatiales.
+    valides = []
+    candidats = np.round(np.array(list(rangs())), 6)
+    for debut in range(0, len(candidats), 4096):
+        lot = candidats[debut : debut + 4096]
+        formes = geo.polygons(volumes(lot))
+        blocages, _ = index.query(formes, predicate="dwithin", distance=1.844)
+        libre = np.ones(len(formes), bool)
+        libre[blocages] = False
+        valides.append(lot[libre])
+    libres = np.concatenate(valides)
+    libres = libres[np.argsort(-libres[:, 2] * libres[:, 3], kind="stable")]
+    coins = volumes(libres)
+    u, v = local(*libres[:, :2].T)
+    h = t.altitude(u, v)
+    v0, v1 = local(coins[:, :, 0].ravel(), coins[:, :, 1].ravel())
+    niveau = t.altitude(v0, v1).reshape(-1, 4)
+    dalles = np.max(abs(niveau - h[:, None]), axis=1) < 0.418
+    sec = (t.surface(u, v)[:, 3] < 0.01) & (t.surface(v0, v1)[:, 3].reshape(-1, 4).max(axis=1) < 0.023)
+    eligibles = libres[sec & dalles]
+    empreintes = geo.polygons(volumes(eligibles))
+    arbre = geo.STRtree(empreintes)
+    pris = np.zeros(len(eligibles), bool)
+    gardes = []
+    for i, forme in enumerate(empreintes):
+        if not pris[i]:
+            gardes.append(i)
+            pris[arbre.query(forme, predicate="dwithin", distance=2.28)] = True
+    ilots = empreintes[gardes]
+    r, s = geo.STRtree(ilots).query(ilots, predicate="dwithin", distance=2.278)
+    if np.any(r != s) or index.query(ilots, predicate="dwithin", distance=1.841)[0].size:
+        raise ValueError("Percée ou réserve obstruée")
+    final = eligibles[gardes]
+    print(f"{len(final)} retours sur cour, {(final[:, 2] * final[:, 3]).sum():.0f} m² d'emprise")
     return final
 
 
@@ -356,7 +438,9 @@ def main():
     else:
         print("Implantations reproduites")
     chemin = CHEMIN.with_name("logettes.csv")
-    ateliers = catalogue(cours(initial + list(rives_baties())), atelier=True)
+    quartiers = initial + list(rives_baties())
+    premiers = cours(quartiers)
+    ateliers = catalogue(np.vstack((premiers, retours(quartiers, premiers))), atelier=True)
     if a.ecrire:
         chemin.write_text(ateliers, encoding="utf-8", newline="")
     elif ateliers != chemin.read_text(encoding="utf-8"):

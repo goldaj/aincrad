@@ -1202,7 +1202,7 @@ def construire(sortie, plan):
         obstacles = bati.exclusions(bati.plan())["obstacles"]
     s = Semis(Terrain(), Emprises(obstacles))
     traiter_lots(s, compositions(), "compose")
-    from flore_bassin import jardin
+    from flore_bassin import jardin, berges
     traiter_lots(s, jardin(s, arbres_bourg()), "bourg")
     print("Sujets de composition et arbres des lieux habités", s.quantite.total(), flush=True)
     traiter_lots(s, np.loadtxt(CARTE / "foret.csv.gz", delimiter=",", skiprows=1), "atlas")
@@ -1236,6 +1236,7 @@ def construire(sortie, plan):
     planter_ouest(s)
     from flore_trouee import peupler as planter_trouee
     planter_trouee(s)
+    berges(s)
     s.ecrire(sortie)
 
 

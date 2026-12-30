@@ -751,6 +751,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** [Retour sur les ferrures et le puits](../plateau/bati.md#ferronnerie-et-puits--30-décembre-2026). La plongée sur les six fers retrouve la diagonale de la tablette. La reprise des étages en surplomb dégage les fenêtres et resserre la vue sur le ciel. La cour retrouve le joint décalé des deux rangs de la margelle et la continuité de la courtine derrière les trois fenêtres. Les neuf comparaisons de la visite ont été relues en Équilibré. Les 33 sondes des deux trajets aboutissent. Les messages intermédiaires de la reprise du palais sont conservés partiellement, sans reconstituer les échanges manquants.
 
+**Assistant · 30 décembre 2026.** [Retour sur les deux vues aériennes du Départ](../plateau/bati.md#du-jardin-aux-toits--30-décembre-2026). Les 1 166 implantations précédentes sont conservées et 522 ateliers s’ajoutent le long de l’axe du jardin. Les trois îlots se différencient au niveau de la rive. L’auvent qui traversait un tilleul est corrigé. Les cinq angles ont été relus dans la visite jouable sur PC. La coupole, les rues et l’horizon conservent les écarts indiqués dans la fiche. Le bord du socle reste inchangé.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

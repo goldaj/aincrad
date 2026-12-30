@@ -48,3 +48,52 @@ def jardin(s, urbains):
             )
     s.arbres(np.asarray(rideau), "parc-pavillon")
     return urbains[garder]
+
+
+def berges(s):
+    """Trois silhouettes distinctes, avec le passage de l'îlot central ouvert d'est en ouest."""
+    from math import cos, hypot, sin, tau
+
+    # Les petits arbres cassent la ligne du rivage à côté des peupliers.
+    # Le couloir de visée depuis la rive sud reste libre sous la galerie.
+    taches = [
+        (-168.55, 4057.7, 3.11, 19),
+        (-165.9, 4052.3, 2.71, 15),
+        (-160.83, 4087.33, 2.54, 15),
+        (-156.4, 4090.5, 2.47, 19),
+        (-121.2, 4084.03, 1.96, 19),
+        (-117.8, 4086.62, 2.01, 15),
+        (-110.85, 4047.54, 2.079, 19),
+        (-113.5, 4043.41, 2.24, 19),
+        (-8.73, 4068.07, 1.642, 19),
+        (7.42, 4072.38, 1.91, 15),
+        (16.821, 4051.53, 1.631, 19),
+        (103.041, 4046.18, 2.871, 19),
+        (108.667, 4045.377, 3.05, 19),
+        (115.367, 4042.12, 1.611, 15),
+        (128.061, 4076.64, 2.697, 19),
+        (134.415, 4074.97, 2.429, 15),
+        (138.14, 4071.85, 2.711, 19),
+    ]
+    s.arbres(np.asarray(taches), "parc-berges")
+    g = Random(485583)
+    cultures = []
+    # Sous-bois humides à l'ouest, fleurs claires et iris au centre,
+    # fragon et taches d'aster sous les petites cépées orientales.
+    for cx, cz, rayon, familles, n in (
+        (-138, 4063, 42, (4, 8, 25, 16, 20, 10), 42),
+        (4, 4058, 24, (8, 22, 4, 8, 10, 15), 24),
+        (119, 4062, 28, (4, 12, 16, 12, 20, 26), 32),
+    ):
+        for k in range(n):
+            angle = tau * (k + g.uniform(-0.2, 0.2)) / n
+            distance = rayon - g.uniform(4.628, 8.44)
+            genre = g.choice(familles)
+            for _ in range(g.randrange(3, 10)):
+                a = angle + g.uniform(-0.06, 0.056)
+                d = distance + g.uniform(-1.265, 1.736)
+                x, z = cx + d * cos(a), cz + d * sin(a)
+                if abs(z - (4058 - 0.034 * x)) < 3.9 or hypot(x - 134.5, z - 4048.1) < 6.63:
+                    continue
+                cultures.append((x, z, g.uniform(0.7, 1.334), genre, tau * g.random()))
+    s.installer_plantes(cultures, "parc-berges")

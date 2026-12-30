@@ -7,6 +7,8 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 
 float valeur(vec3 c) { return dot(c,vec3(.2126,.7152,.0722)); }
 
+#include "res://plateau/hauteurs_cite.gdshaderinc"
+
 // Moellons, efflorescences et humidité sous les rejets des éperons.
 // La rive suit le rayon du disque. Le portail forme une seconde retraite.
 vec3 murs(vec3 p, vec3 n, vec3 c, float x, float rho) {
@@ -50,19 +52,19 @@ vec3 murs(vec3 p, vec3 n, vec3 c, float x, float rho) {
 vec3 perle(vec3 oeil,vec3 r,float d, vec3 point,float diam, float signe) {
 	vec3 v=point-oeil;
 	float l=length(v);
-	vec3 delta=(l*r-v)/(diam*.636);
+	vec3 delta=(l*r-v)/(diam*.71);
 	delta.x-=delta.y*.272;
 	delta.y*=.886;
 	float q=dot(delta,delta);
 	float halo=exp(-q*.041);
-	float axe=exp(-17.*abs(delta.x)-.162*abs(delta.y))*.405;
-	float goutte=exp(-q*.376);
+	float axe=exp(-9.*abs(delta.x)-.47*abs(delta.y))*.249;
+	float goutte=exp(-q*.538);
 	vec3 couleur=mix(vec3(.006,.142,1.),vec3(.044,1.,.063),smoothstep(-.781,.536,delta.y));
 	float vert=exp(-q*.089);
 	float danse=.792+.173*sin(TIME*.646+point.z*.0613);
 	float devant=smoothstep(l-36.,l,d)*smoothstep(.20,.87,-r.z);
-	return ((vec3(.794,.824,1.)+couleur)*axe+pow(goutte,4.)*vec3(1.18,1.51,2.77)
-		+couleur*(.261*vert+1.757*goutte+.062*halo))*danse*devant*signe;
+	return ((vec3(.913,.978,1.)+couleur)*axe+pow(goutte,4.)*vec3(1.18,1.51,2.77)
+		+couleur*(.117*vert+2.231*goutte+.019*halo))*danse*devant*signe;
 }
 
 vec3 irisation(vec3 oeil,vec3 r,float d) {
@@ -73,10 +75,10 @@ vec3 irisation(vec3 oeil,vec3 r,float d) {
 	v+=perle(oeil,r,d,origine+vec3(-183.,34.,3457.),7.93,.89);
 	v+=perle(oeil,r,d,origine+vec3(402.,34.,3145.),13.11,1.);
 	v+=perle(oeil,r,d,origine+vec3(-337.,34.,4081.),10.76,.94);
-	v+=perle(oeil,r,d,origine+vec3(-267.75,34.,3879.),8.23,.816);
+	v+=perle(oeil,r,d,origine+vec3(-276.75,34.,3817.),8.23,.816);
 	v+=perle(oeil,r,d,origine+vec3(29.6,34.,4021.),6.521,.973);
-	v+=perle(oeil,r,d,origine+vec3(-141.,34.,4062.),7.15,.793);
-	v+=perle(oeil,r,d,origine+vec3(-302.,34.,3779.),26.38,.061);
+	v+=perle(oeil,r,d,origine+vec3(-183.,34.,4047.),6.618,.831);
+	v+=perle(oeil,r,d,origine+vec3(-298.,34.,3732.),27.71,.192);
 	v+=perle(oeil,r,d,origine+vec3(-248.,34.,4241.),7.62,.87);
 	return v;
 }
@@ -253,8 +255,8 @@ void fragment() {
 	final+=vec3(.087,.273,.249)*(1.-quartier)*soleil_haut*smoothstep(1638.,2861.,d);
 
 	float ete_actif=smoothstep(862.,1984.,d)*soleil_haut;
-	final+=ete(oeil,r,d,p,x)*ete_actif;
-	if (soleil_haut<.991) final+=irisation(oeil,r,d)*(1.-soleil_haut);
+	vec3 rayons=ete(oeil,r,d,p,x)*ete_actif;
+	final+=rayons*.62;
 	float degrade=1.-smoothstep(.008,.113,-r.y);
 	vec2 azur=r.xz/(1.498+r.y);
 	float coton=grain(azur*.96+vec2(.000087*TIME,.106))*.734+.266*grain(r.xy*5.176);
@@ -361,6 +363,86 @@ void fragment() {
 	final=mix(final,final*1.287-vec3(.071,.098,.043),mur_ville*soleil_haut*.639);
 	float matinal=soleil_haut*max(voie,place);
 	final+=vec3(.103,.187,.047)*matinal*grain(p.xz*.086);
+	float parcelles=maison*fenetre(z,1365.,4916.,117.)*smoothstep(1483.,2172.,d);
+	if(parcelles>.001) {
+		float pas=clamp(PROJECTION_MATRIX[0][0]/max(1.,d),.58/VIEWPORT_SIZE.x,2.44/VIEWPORT_SIZE.x);
+		vec3 corniche=cour_et_chaperon(p,SCREEN_UV,pas,INV_PROJECTION_MATRIX,INV_VIEW_MATRIX);
+		final=aerien_de_la_cite(final,p,n,soleil_haut,parcelles,vert,d,sous,corniche);
+	}
+	if(eau>.0){
+		vec2 rive=vec2(p.x-2834.,z);
+		if(reflet>.0){
+			vec3 nappe=miroir_de_la_loge(final,rive,r);
+			final=mix(final,nappe,reflet);
+		}
+		// Les îlots interrompent le reflet. La passerelle suit les mêmes
+		// deux alignements que le trajet du plateau.
+		float prairie=ile*(1.-smoothstep(.09,.31,p.y));
+		float plante=grain(p.xz*.00273);
+		vec3 pelouse_lac=mix(vec3(.036,.103,.015),vec3(.168,.284,.064),smoothstep(.154,.713,plante));
+		final=mix(final,pelouse_lac,prairie*.867);
+		final*=1.-.331*vert*eau;
+		float verre=fenetre(rive.x,-162.,-118.,1.4)*fenetre(z,4050.,4073.,1.8);
+		if (verre>.0) {
+			float tuile_p=smoothstep(25.46,27.28,p.y);
+			float trumeau=smoothstep(.367,.465,abs(fract((rive.x+140.)/7.)-.5));
+			vec3 vitre=mix(vec3(.103,.203,.194),vec3(.529,.478,.356),trumeau);
+			vec3 parc=mix(vitre,vec3(.286,.079,.031)*(.71+.327*grain(p.xz*.0161)),tuile_p);
+			final=mix(final,parc,verre*smoothstep(7.46,9.113,p.y)*.86);
+		}
+	}
+	float aile=fenetre(z,3896.,4233.,3.331)*(1.-smoothstep(196.,269.,x));
+	float frondaisons=aile*(1.-eau)*(1.-avenue);
+	final=mix(final,vec3(.01,.033,.016)+final*vec3(.213,.282,.113),frondaisons*.796);
+	final+=vec3(.039,.081,.017)*frondaisons*vert*smoothstep(3.,17.,p.y)*(.18+1.13*grain(p.xz*.0024));
+	float allee_sud=avenue*(1.-aile)*(1.-smoothstep(1.476,5.4,p.y));
+	final*=1.-.396*allee_sud*smoothstep(29.,39.,x);
+	float couvert=avenue*(1.-aile)*smoothstep(1.6,4.737,p.y);
+	final=mix(final,vec3(.017,.117,.016)*(.54+.84*grain(p.xz*.0121))+final*.137,couvert*vert);
+	float fenetre_parvis=avenue*(1.-soleil_haut)*(1.-bosquet);
+	final*=1.-.271*fenetre_parvis*smoothstep(32.,43.,x);
+	float axe_pont=4058.+(p.x<2836.?-.03571:.03571)*(p.x-2836.);
+	float marche=fenetre(p.x-2834.,-117.,113.,3.)*fenetre(p.y,-.31,.293,.074)*fenetre(z,axe_pont-1.144,axe_pont+1.144,.642);
+	final=mix(final,vec3(.527,.368,.179),marche*.538);
+	float rempart=crete*fenetre(p.y,.836,63.,1.081)*soleil_haut;
+	final=mix(final,final*vec3(.848,.658,.79)+vec3(.038,.042,.016),rempart*.953);
+	final+=vec3(.146,.079,.048)*smoothstep(61.,72.,p.y)*crete*soleil_haut;
+	float faubourgs=(1.-soleil_haut)*ombre*(1.-smoothstep(.531,.946,y_tour));
+	final=mix(final,vec3(.026,.043,.037)+final*.271,faubourgs*(1.-pilier)*.728);
+	if(crete>.0 && soleil_haut>.001) {
+		final=mix(final,eperons_du_sud(final,p,n,rho,x,z),soleil_haut*crete);
+	}
+	// Fond de place à l'ombre, haut du tambour et rayons sur les douves.
+	float contrejour_palais=palais*soleil_haut;
+	float portes_fer=fenetre(z,2931.,3087.,24.)*(1.-smoothstep(56.,109.,x));
+	float cible_fer=contrejour_palais*portes_fer*fenetre(p.y,.641,112.,1.596);
+	vec3 fut=vec3(.011,.078,.073)+vec3(.146,.201,.154)*clamp(valeur(sous)*2.,.0,1.1);
+	vec3 clartes=vec3(.316,.628,.553)*clair+vec3(.097,.096,.076)*smoothstep(24.,36.,p.y);
+	final=mix(final,fut+clartes,cible_fer*(1.-dome)*.797);
+	final+=vec3(.231,.311,.28)*soleil_haut*dome*pow(cintrage,7.);
+	final*=1.-.181*soir_pierre;
+	final*=1.-.12*(1.-soleil_haut)*ombre*(1.-pilier);
+	float halo_pierre=smoothstep(3421.,4482.,d)*soleil_haut;
+	final+=vec3(.077,.19,.175)*halo_pierre*(1.-garde)*exp(-x*.0086);
+	float ombre_jardin=bosquet*(1.-eau)*(1.-avenue);
+	final=mix(final,final*vec3(.718,.765,.802)+vec3(.007,.008,.01),ombre_jardin*.884);
+	final=mix(final,final*vec3(.966,.956,.86)+vec3(.003,.011,.003),eau*(1.-vert)*.811);
+	// Les aiguilles restent distinctes de la calotte même vues de la porte.
+	float hauteur_fer=fenetre(p.y,28.,92.,2.);
+	float tours=fenetre(abs(x-41.68),-1.,4.399,.711)*fenetre(z,3021.3,3034.8,1.3);
+	final=mix(final,final*vec3(.093,.183,.291)+vec3(.011,.026,.057),tours*hauteur_fer*soleil_haut*.954);
+	final+=soleil_haut*vec3(.607,1.126,1.173)*clair*clair;
+	final+=soleil_haut*vec3(.134,.116,.113)*cloche*pow(cintrage,7.)*dome;
+	float est=soleil_haut*maison*smoothstep(-121.,416.,p.x-2834.)*(1.-smoothstep(3474.,4671.,d));
+	final*=1.-vec3(.153,.162,.209)*est;
+	// Mousse du parterre. Les allées ouest et sud restent visibles
+	// dans la lumière réfléchie par le miroir du pavillon.
+	float humide=aile*vert*(1.-avenue);
+	final+=vec3(.009,.021,.011)*humide*(1.-eau);
+	final+=vec3(.016,.052,.04)*eau*reflet;
+	final*=1.-.184*rayon_fer/(rayon_fer+523.)*soleil_haut*voile_lointain;
+	final+=rayons*.38;
+	if (soleil_haut<.991) final+=irisation(oeil,r,d)*(1.-soleil_haut);
 	final=mix(final,base,smoothstep(.13,.91,soir));
 	ALBEDO=max(vec3(.001),final);
 	ALPHA=zone;
