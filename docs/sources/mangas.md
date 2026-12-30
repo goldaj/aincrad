@@ -198,7 +198,7 @@ Même adaptation que MA1DEPRE mais un passage différent du lecteur allemand. [0
 
 ### Hollow Realization · Ainground dans le manga japonais
 
-**HRMANGA01** — [Chapitre 1, aperçu officiel KadoComi](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) de 緋呂河とも, volume 1 paru le 27 mars 2017, adaptation du jeu supervisée par Bandai Namco ([notice KADOKAWA](https://www.kadokawa.co.jp/product/321612000055/)). Consultation du 30 décembre 2026 ; relevé partiel, lecteur proposant 28 positions et 54 pages. L'ouverture p. 3 et les pages imprimées 20–23 ont été effectivement examinées, ainsi que plusieurs faces intermédiaires ; certaines pages sont restées grises pendant le défilement, donc **ne pas compter le chapitre comme entièrement lu**.
+**HRMANGA01** — [Chapitre 1, aperçu officiel KadoComi](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) de 緋呂河とも, volume 1 paru le 27 mars 2017, adaptation du jeu supervisée par Bandai Namco ([notice KADOKAWA](https://www.kadokawa.co.jp/product/321612000055/)). Consultation du 30 décembre 2026 ; relevé partiel, lecteur proposant 28 positions et 54 pages. L'ouverture p. 3 et les pages imprimées 20–23 ont été effectivement examinées, ainsi que plusieurs faces intermédiaires ; certaines pages sont restées grises pendant le défilement, donc ce premier relevé était incomplet ; les reprises ci-dessous ont depuis contrôlé les pages manquantes de l’aperçu.
 
 - P. 20 : silhouette du château à étages dans le rappel de l'ancien jeu, dont la fin diffère de celle des romans. Il s'agit de la continuité des jeux, pas d'une élévation métrique de SAO.
 - P. 21–22 : le texte et les images distinguent expressément le nouveau monde Sword Art: Origin du château disparu. Ainground est présenté avec une étendue terrestre ouverte, bois épars, relief lointain et des rochers flottants isolés au-dessus du paysage ; ces derniers ne forment pas le disque d'un étage numéroté.
@@ -208,7 +208,7 @@ Voir [les deux Cités du Départ et Ainground](jeux-derives.md#deux-cités-du-d�
 
 #### Suite des planches 24–35 : ville et sortie
 
-Reprise du 30 décembre, six doubles pages consécutives effectivement rendues et lues (positions 12–17 du lecteur, p. 24–35 imprimées). Les pages antérieures partiellement rendues et la suite p. 36 et suivantes restent à vérifier.
+Reprise du 30 décembre, six doubles pages consécutives effectivement rendues et lues (positions 12–17 du lecteur, p. 24–35 imprimées). À cette étape, les pages antérieures et la suite restaient à vérifier ; voir les contrôles ci-dessous.
 
 - P. 24–25 : rue pavée nocturne, lampadaire suspendu, garde-corps et petit pont en arrière-plan, jardinière circulaire au milieu d'un espace pavé. Façade de boutique d'armes à enseigne, intérieur en briques avec étagères, présentoir mural et comptoir. Le personnage trouve le quartier et cette boutique familiers ; l'autre rapporte que les données de la ville auraient été reprises telles quelles de SAO. **C'est une affirmation rapportée dans le manga de la continuité des jeux, non un constat technique sur les fichiers, ni une preuve que la Cité du Départ des romans et SA:Origin ont la même implantation.** L'eau et l'emplacement précis du pont ne sont pas établis sur ces vues.
 - P. 26–27 : vue d'un chemin aménagé bordé de bacs plantés, éclairage des rues ; transition vers la forêt dans un montage, sans raccord topographique démontré.
@@ -219,10 +219,18 @@ Reprise du 30 décembre, six doubles pages consécutives effectivement rendues e
 
 #### Fin de l’aperçu : pages 36–54
 
-Reprise du 30 décembre 2026 : positions 18–27 du lecteur, dix affichages réels jusqu'à la page 54 et l'écran proposant l'achat du volume. Les pages 2–19 n'ont pas toutes été contrôlées dans les reprises précédentes. Fin de l'aperçu atteinte, pas de lecture du volume entier.
+Reprise du 30 décembre 2026 : positions 18–27 du lecteur, dix affichages réels jusqu'à la page 54 et l'écran proposant l'achat du volume. À cette étape, les premières pages n'avaient pas toutes été contrôlées ; voir la reprise finale ci-dessous. Fin de l'aperçu atteinte, pas de lecture du volume entier.
 
 - P. 36–37 : terrain clair avec touffes basses, puis lisière dense et chemin ouvert bordé d'arbres. Un panneau de carte tenu par un personnage marque l'arrivée au point recherché ; le fragment ne donne ni échelle, coordonnées, cap ni géométrie complète. P. 38–45 : même clairière et végétation, dialogues et mouvement sans nouveau lieu nommé. Le retour vers la ville est annoncé, pas déroulé sous forme de trajet cartographiable.
 - P. 46 : vue d'un espace aménagé en terrasses avec chemin/dallage, marches latérales, plantations, lampes sur bornes, grand arc ou structure courbe au-dessus, petit édicule à ouverture ogivale vers l'arrière-plan. Le cadrage ne donne ni nom inscrit, ni échelle, ni identité certaine avec le parc près du lac ou le belvédère du manuel PS4. P. 47–48 : pavement avec lignes courbes ; les diagrammes de personnages expliquent des règles du jeu, pas une carte.
 - P. 49 : silhouette étagée et effilée de l'ancien château dans un rapprochement mental, et non une vue de terrain du monde Ainground. Aucun nombre de couronnes ou de bras établi, aucun plan intérieur. P. 50–54 : scènes d'explication et de souvenir, aperçu d'un sol extérieur irrégulier ; pas de localisation supplémentaire. Le dernier écran publie une page et une proposition d'achat, non un accès au reste du volume.
 
 [Lecteur officiel HRMANGA01](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) · [Comparaison des villes du jeu](jeux-derives.md#deux-cités-du-départ). Cette reprise n'ajoute pas de mesure ni de lieu du château initial. Aucun dessin copié, aucune note modifiée.
+
+#### Début de l’aperçu : pages 4–19 (contrôle final)
+
+Huit doubles pages successives, positions 2–9, effectivement rendues et examinées le 30 décembre. P. 4–5 : illustration d'ouverture d'Ainground, paysage ouvert et reliefs boisés derrière les personnages, sans localisation. P. 6–7 : chemin en sol clair entre arbres, bosquets et relief lointain, combat ; aucun nom du secteur. 
+
+P. 8–9 : la scène porte le cartouche du Palais de Fer Noir (黒鉄宮) **dans le jeu SA:Origin**. Le dessin montre un édifice à dômes, une ouverture ogivale profonde, arcades de maçonnerie à profils resserrés et une cour pavée arborée. Le récit met en scène un retour après défaite, distinct de la mort dans l'ancien SAO : c'est un transfert de jeu, non un trajet physique depuis le champ. P. 10–13 : maçonnerie, pavage et cloche d'annonce ; la cloche n'est pas localisée dans une tour précise. P. 14–15 : rue pavée, façade commerciale à enseigne pendante, deux ouvertures circulaires et lampe de façade. P. 16–19 : intérieur de restauration, table de planches, chaises, boiseries, montants de plafond et deux panneaux de porte à ouverture circulaire ; aucun nom de l'établissement ni dimensions.
+
+L'ensemble des **52 pages imprimées 3–54 de l'aperçu gratuit a désormais été examiné** (27 positions utiles, dernière page et proposition d'achat ; pas de lecture du volume complet ni des pages non offertes). Les variantes de la Cité et du Palais concernent Ainground ; le nom identique n'établit pas l'identité des lieux ni la géométrie des romans. [aperçu officiel HRMANGA01](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>). Aucun dessin copié, aucune note ou cote ajoutée.
