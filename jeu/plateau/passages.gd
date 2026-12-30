@@ -503,7 +503,7 @@ func vers_zumfut(id:int) -> void:
 		rais.shader=preload("res://plateau/rais.gdshader")
 		rais.set_shader_parameter("bruit",monde.ambiance.bruit)
 		dossier="res://art/zumfut/"
-		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord"]
+		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant"]
 		for cle:String in lots: _preparer(cle)
 		for cle:String in lots: _charger(cle,true)
 		if not banques.has_all(lots):

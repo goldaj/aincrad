@@ -30,6 +30,8 @@ func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.lieu=="003.zumfut":
+		if Vector2(d.x-3006.,d.z+1470.).length()<27. and d.y<13.9: return "Dédale bas   ·   "+("SS1" if d.y>7. else "SS2")
+		if Vector2(d.x-1320.,d.z-4154.).length()<24.: return "Porte aux racines"
 		if Vector2(d.x-821.,d.z-1866.).length()<15. and d.y>18.8: return "Galerie de l’atelier"
 		if Vector2(d.x-780.,d.z-1840.).length()<145.: return "Zumfut"
 		return "Forêt du 003"

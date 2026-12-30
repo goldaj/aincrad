@@ -180,6 +180,11 @@ void fragment() {
 			teinte*=.54+2.613*dot(mousse.albedo,vec3(.29,.55,.16));
 			relief=mousse.pente*.57;
 			ao=mousse.cavite*.79+.21;
+			if(lieu==-3 && distance(monde.xz,vec2(-1344.,2935.))<18.) {
+				float lumignon=smoothstep(.33,.86,.54*grain+.537*marbre);
+				emission=vec3(.025,.227,.139)*(.115+lumignon*1.49);
+				teinte*=vec3(.77,.94,1.);
+			}
 		}
 		teinte*=.71+.29*marbre+.24*grain;
 		rug=.72;
@@ -376,6 +381,10 @@ void fragment() {
 			rug=.156+.148*grain;
 			metal=.676;
 		}
+	}
+	if(lieu==-3 && (couche==7. || couche==22.) && distance(monde.xz,vec2(3200.,1900.))<16.) {
+		float coeur=.5+.5*sin(TIME*2.15);
+		emission+=vec3(.039,.482,1.)*(.105+1.79*coeur*coeur);
 	}
 	vec3 perturbe=axe*relief.x+up*relief.y;
 	perturbe-=n*dot(n,perturbe);

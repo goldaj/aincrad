@@ -60,12 +60,16 @@ func proche(p:Vector3) -> int:
 
 func abrite(q:Vector3) -> bool:
 	var a:=Vector2(q.x,q.z)
+	if a.distance_to(Vector2(3006.,-1470.))<27. and q.y<13.9: return true
+	if q.x< -1331. and q.x> -1357. and absf(q.z-2935.)<6. and q.y<23.: return true
 	if q.y<25.5 and (a.distance_to(Vector2(821.,1866.))<13.7 or a.distance_to(Vector2(739.,1866.))<13.7 or a.distance_to(Vector2(780.,1796.))<13.7): return true
 	return q.y<20. and (a.distance_to(Vector2(2107.,2908.))<3.86 or a.distance_to(Vector2(2114.,2920.))<4.37 or a.distance_to(Vector2(2099.,2903.))<2.87)
 
 func lieu(q:Vector3) -> String:
 	if q.distance_to(PORTE)<21.: return "Porte aux racines"
 	var point:=Vector2(q.x,q.z)
+	if point.distance_to(Vector2(3006.,-1470.))<27. and q.y<13.9:
+		return "Dédale bas   ·   Sous-sol 1" if q.y>7. else ("Le réfectoire" if q.x<3015. and q.z< -1462.8 else "Dédale bas   ·   Sous-sol 2")
 	if point.distance_to(Vector2(2099.,2903.))<3.: return "Tente des repas"
 	if point.distance_to(Vector2(2114.,2920.))<4.5: return "Pavillon du fond"
 	if point.distance_to(Vector2(821.,1866.))<15. and q.y>18.8: return "Galerie de l’atelier"
@@ -129,6 +133,13 @@ func construire(p:Node) -> void:
 		[2113.,18.7,2920.,"ffbf6a",6.3,1.46,.0], [2096.,17.1,2926.3,"ffa359",8.,1.94,1.2],
 		[-881.37,18.43,1710.,"ff9754",8.,1.96,2.3], [2568.64,13.3,-2560.,"ff8d4a",8.,2.1,2.5],
 		[-380.,15.88,572.78,"ffad53",7.,1.784,1.5],
+		[3205.,27.,1896.,"5ac8ff",17.1,2.1,1.37],[-4020.,12.5,1754.,"ffca69",14.,1.561,.0],
+		[-1333.,19.63,2938.,"91dcb0",6.4,1.364,.0],[-1342.,19.385,2936.7,"70e7c2",6.7,1.02,.0],
+		[-1351.,19.64,2933.7,"93deff",8.6,1.581,.0],
+		[3006.,15.12,-1480.,"ffb457",7.39,1.69,.0],[3014.,12.41,-1480.,"ffd887",7.3,1.976,.0],
+		[3018.,10.1,-1472.,"ffd797",6.38,1.4,.0],[3018.,7.31,-1461.,"ffc270",7.,1.04,.0],
+		[3005.,7.04,-1460.,"ffbc69",7.,1.18,.0],[2996.,7.17,-1460.,"ffb478",7.,1.26,.0],
+		[3006.,7.39,-1466.,"ffcd71",8.1,2.291,.0],[2998.,7.63,-1472.,"ffda8b",10.39,1.8,.0],
 		[809.,15.,1858.,"ffdc99",8.,1.06,.0], [826.,23.4,1857.,"ffe194",7.,1.734,.0],
 	]
 	for j in 3:
@@ -196,6 +207,17 @@ func _trame(bloc:PackedByteArray,debut:int) -> PackedVector3Array:
 		t[i]=Vector3(bloc.decode_float(k),bloc.decode_float(k+4),bloc.decode_float(k+8))
 	return t
 
+func _indices(sommets:PackedVector3Array) -> PackedInt32Array:
+	# La trémie orientale remplace quatre cellules de 10 m. Le sol, la
+	# collision et le rayon du retour au sol passent par la même ouverture.
+	var trappe:=Rect2(3000.,-1490.,20.,20.)
+	if not trappe.intersects(Rect2(sommets[0].x,sommets[0].z,PAS,PAS)): return indices
+	var selection:=PackedInt32Array()
+	for i in range(0,indices.size(),6):
+		var q:=sommets[indices[i]]
+		if not trappe.has_point(Vector2(q.x,q.z)): selection.append_array(indices.slice(i,i+6))
+	return selection
+
 func _lire(cle:int) -> Dictionary:
 	var fiche:Array=plan.secteurs.get(str(cle),[])
 	if fiche.is_empty(): return {}
@@ -211,7 +233,7 @@ func _lire(cle:int) -> Dictionary:
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX]=_trame(bloc,0)
 	a[Mesh.ARRAY_NORMAL]=_trame(bloc,LECTURE)
-	a[Mesh.ARRAY_INDEX]=indices
+	a[Mesh.ARRAY_INDEX]=_indices(a[Mesh.ARRAY_VERTEX])
 	var sol:=ArrayMesh.new()
 	sol.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
 	var visible:=_volume(n,sol,terre)

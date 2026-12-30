@@ -22,6 +22,7 @@ func verifier(c:Node) -> void:
 		if "--route" in c.args: await _itineraires()
 		elif "--atelier" in c.args: await _escalier()
 		elif "--camp" in c.args: await _camp()
+		elif "--grottes" in c.args: await _grottes()
 		elif album: await _vues_foret()
 		else: await _stations()
 	var ancien:Node3D=passages.salle
@@ -217,6 +218,11 @@ func _promenade(nom:String,id:int,ligne:Array,photos:Dictionary={},revenir:=true
 			var t:Array=photos[j]
 			_regard(Vector3(t[1],0.,t[2])-joueur.position,t[3])
 			await controle._photo(t[0])
+		if nom=="deux_sous_sols" and j==12:
+			_ok(passages.lieu(joueur.position)=="Le réfectoire" and passages.niveau==0,"lieu")
+			await _verifier_halte()
+			_ok(passages.halte.titre().ends_with("SS2") and _memoire_001(),"halte_souterraine")
+			jeu.interface.hud.hide()
 		if i>=0 and ligne[i].size()>2:
 			_ok(absf(joueur.position.y-ligne[i][2])<.17,"altitude_%d"%j)
 	var m:={"distance":joueur.distance-distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
@@ -237,3 +243,18 @@ func _camp() -> void:
 		16:["pavillon",2114.,2920.,-.094]})
 	await _promenade("demi_lune",422,[[-890.,1757.],[-890.,1744.],[-890.,1721.],[-890.,1710.,17.4],[-890.,1680.]],
 		{1:["palissade",-890.,1700.,.069],3:["camp_riviere",-875.,1710.,.0]})
+
+func _grottes() -> void:
+	await _promenade("deux_sous_sols",440,[[2999.,-1480.,14.1],[3007.5,-1480.,11.7],[3017.5,-1480.,9.3],
+		[3017.5,-1477.5],[3017.5,-1470.,6.9],[3017.5,-1460.,4.5],[3012.,-1460.],[3006.,-1460.],
+		[3005.,-1460.],[2996.1,-1460.],[2996.1,-1464.],[2996.1,-1466.],[2996.1,-1470.,4.5],
+		[3003.,-1470.,4.5],[3011.,-1470.,4.5]],
+		{0:["trappe",3014.,-1480.,-.25],2:["palier_bas",3017.5,-1460.,-.219],
+		8:["fenetre",3005.,-1471.,-.006],12:["refectoire",3010.,-1470.,.04]})
+	await _promenade("mousses",420,[[-1328.,2939.],[-1332.,2938.],[-1338.,2937.6],
+		[-1344.,2936.25],[-1348.3,2934.9,18.]],
+		{0:["refuge",-1342.,2936.,.153],3:["mousse",-1353.,2934.,-.047]})
+	await _promenade("noeud",418,[[3186.,1912.],[3192.,1907.],[3199.,1901.,23.7],[3204.,1897.,23.7]],
+		{0:["tronc_creux",3208.,1893.,.166],2:["gemme",3208.,1893.,.125]})
+	await _promenade("couchant",427,[[-4020.,1735.],[-4020.,1743.],[-4020.,1750.,9.3]],
+		{2:["resine",-4020.,1758.,.214]})
