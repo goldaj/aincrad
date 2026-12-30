@@ -185,6 +185,72 @@ ESCALES=[
 ]
 
 
+def profil_aqueduc(d):
+    t=Ligne(d["voies"][6])
+    def q(x,z,h=1.146):
+        a,b=t.travers(265.56,x,z)
+        return a,h,b
+    return q
+
+
+def spirale_eau(q):
+    # La tangente est alignée sur le quai au départ et sur la galerie
+    # à l'arrivée, trois tours et demi plus haut.
+    return [q(18.+4.21*cos(-pi*.5+7*pi*j/154),4.21*sin(-pi*.5+7*pi*j/154),
+              1.146+29.226*j/154) for j in range(155)]
+
+
+def fil_de_leau(d):
+    q=profil_aqueduc(d)
+    d["detours"]["jauges"]=trace([q(18.,-22.,1.),q(18.,-17.449),q(18.,-12.14),q(18.,-6.561),
+                                 *spirale_eau(q),q(12.,4.21,30.372),q(-9.7,4.21,30.372),
+                                 q(-17.981,4.21,30.372),q(-17.981,7.982,30.372)])
+    # Le dernier départ est une terrasse à hauteur de la rigole.
+    for ident,nom,description,pose,cible in [
+        ("aqueduc","Les eaux hautes","Deux rangs d’arches tiennent la conduite. À gauche, le débarcadère donne accès à l’escalier enroulé autour de la pile.",q(-4.614,-61.97,1.),q(-1.,1.,.251)),
+        ("jauges","La rigole haute","Le canal de pierre alimente les jardins au-dessus du fleuve. La galerie longe le courant jusqu’à la terrasse des jauges.",q(9.294,3.911,30.372),q(-18.,2.214,-.068))]:
+        a,h,b=pose
+        x,tangage,z=cible
+        d["stations"].append([nom,a,b,description,ident,"Extrapolation"])
+        d["poses"].append([a,h,b,x,z,tangage])
+
+
+def repere_entaille(d):
+    x,z=d["voies"][12][0]
+    a,b=d["voies"][12][3]
+    l=dist((x,z),(a,b))
+    u,v=(b-z)/l,(a-x)/l
+    def q(m,s,h):
+        return x+m*u+s*v,h,z-m*v+s*u
+    return q
+
+
+def halte(d,ident,nom,description,pose,cible,source="Extrapolation"):
+    a,h,b=pose
+    x,tangage,z=cible
+    d["stations"].append([nom,round(a,4),round(b,4),description,ident,source])
+    d["poses"].append([round(v,5) for v in (a,h,b,x,z,tangage)])
+
+
+def vers_le_granit(d):
+    q=repere_entaille(d)
+    halte(d,"dernier_virage","Le dernier virage",
+          "Passé le coude du chenal, on voit en même temps les anneaux du quai et les étages de la tour.",
+          q(-6.105,-41.338,1.),q(2.714,38.,.237),"Cadrage du projet")
+    halte(d,"front_taille","Front de taille",
+          "La corde du treuil fait le tour de deux poulies. Plus haut, les traverses gagnent le front de taille.",
+          q(4.913,9.852,1.939),q(9.717,15.355,.329))
+    x,z=d["voies"][12][6]
+    a,b=d["voies"][12][5]
+    halte(d,"vigies","Les deux vigies",
+          "Au dernier tournant, les feux du sémaphore jalonnent l’approche du portail de granit.",
+          (.72*x+.28*a,5.196,.72*z+.28*b),(-170.921,.307,4365.762))
+    d["detours"]["front_taille"]=trace([q(0.,17.197,1.939),q(4.893,17.196,1.939),
+                                q(4.819,12.363,1.939),q(9.521,11.741,1.939),
+                                q(14.316,11.226,1.939),q(14.424,18.547,1.939)])
+    d["sondes"]["front_taille"]=2.613
+
+
 def au_village(d):
     # Le chemin de la carte passe par le centre du puits. Dans le jeu
     # les dalles le contournent par le sud en suivant le bord de la margelle.
@@ -300,7 +366,14 @@ def completer(d):
         x,h,z,a,b,p=pose
         d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])
         d["poses"].append([round(v,4) for v in pose])
-    if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
+    fil_de_leau(d)
+    vers_le_granit(d)
+    for k in (0,4):
+        vus=set()
+        for station in d["stations"]:
+            cle=station[k].strip().casefold()
+            if not cle or cle in vus: raise ValueError(f"Nom ou identifiant en double · {station[k]}")
+            vus.add(cle)
 
 
 if __name__=="__main__":

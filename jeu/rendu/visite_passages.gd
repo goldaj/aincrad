@@ -47,7 +47,9 @@ func _suivre(q:Vector3) -> bool:
 		if variation>.109 and variation>max_pas:
 			print(ident," ressaut de ",variation," m à ",joueur.position," vers ",q)
 		max_pas=maxf(max_pas,variation)
-		if not joueur.is_on_floor(): perdus+=1
+		if not joueur.is_on_floor():
+			perdus+=1
+			if perdus<=14: print(ident," appui absent ",joueur.position," vers ",q," vitesse ",joueur.velocity)
 		y=joueur.position.y
 	jeu.commande_test=Vector3.ZERO
 	await _attendre(7)

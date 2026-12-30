@@ -38,7 +38,15 @@ func verifier(c:Node) -> void:
 		elif "--granit" in c.args: await _granit()
 		elif "--trajets" in c.args: await _voies()
 		elif "--echantillons" in c.args: await _echantillons()
-		else: await _poses(ids)
+		else:
+			await _poses(ids)
+			if ids.size()==passages.plan.stations.size() and "--carte" in controle.args:
+				var toutes:=true
+				for i in passages.plan.stations.size():
+					for test in ["appui","regard","plan","plateau","mini","zoom","charge","embarcation","couche"]:
+						if controle.mesures.get("canaux_%d_%s"%[501+i,test])!=true: toutes=false
+				ident="rovia"
+				_ok(toutes,"destinations")
 	jeu.profil.donnees.soir=lumiere
 	var ancien:Node3D=passages.salle
 	controle._touche(KEY_R)
@@ -124,6 +132,19 @@ func _poses(ids:Array) -> void:
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
 			if album: await controle._photo("mini_%d"%id)
 			controle._touche(KEY_TAB)
+			if "--vol" in controle.args:
+				controle._touche(KEY_F)
+				await _attendre(5)
+				var haut:=3.312 if abri else 13.465
+				joueur.mobile.global_position=actuel+Vector3.UP*haut
+				await _attendre(5)
+				_ok(joueur.libre and canaux.galerie.au_sol==abri and canaux.galerie.dedans==abri,"envol")
+				controle._touche(KEY_G)
+				await _attendre(15)
+				var pose:bool=not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(actuel)<.151
+				if not pose: print(ident," · retour du vol ",joueur.position," visé ",actuel," libre ",joueur.libre)
+				_ok(pose and canaux.galerie.au_sol==abri and canaux.pris==(actuel.y<1.09),"vol_pose")
+				if joueur.libre: controle._touche(KEY_F)
 			if id==ids[-1]:
 				await _verifier_halte()
 				_ok(passages.canaux!=null and passages.halte.lire().get("lieu","")=="004.rovia" and passages.canaux.galerie.au_sol==abri,"halte")
@@ -237,6 +258,13 @@ func _voies() -> void:
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 	joueur.fait.disconnect(_obstacle)
+	if liste.size()==chemins.size():
+		var tous:=true
+		for i in chemins.size():
+			for sens in 2:
+				if controle.mesures.get("rive_%02d_%d_parcours"%[i,sens])!=true: tous=false
+		ident="rovia"
+		_ok(tous,"itineraires")
 
 func _echantillons() -> void:
 	# La carte ne suffit pas pour examiner ce qui sépare deux destinations.

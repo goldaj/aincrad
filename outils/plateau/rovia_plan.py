@@ -503,6 +503,9 @@ def jardins(atlas):
         x,z=cos(a)*d,sin(a)*d
         if abs(x-.11*z)<2.78 and z>0: continue
         e=r.uniform(.19,1.17)
+        # Au pied de la pente, le départ est oblique vers l'est. Le galet
+        # et le rayon de la capsule ne doivent pas mordre sur cette ligne.
+        if 1.28<x<11.396 and abs(z-15.+.091*(x-1.61))<.612+.56*e: continue
         yield "Galet",x-1080.,z-4140.,e,e*.61,a,None
     for j in range(104):
         a=r.uniform(0,tau)
@@ -596,6 +599,9 @@ def carte_jeu(a,secteurs,effectifs,appuis):
 def fabriquer(cible):
     rives=Rives()
     a=rives.atlas
+    # Détecter un repère doublé ou un raccord manquant avant la construction
+    # coûteuse des tuiles. Les appuis réels remplacent ces valeurs à la fin.
+    carte_jeu(a,{},Counter(),dict.fromkeys(POSES,1.))
     secteurs={}
     effectifs=Counter()
     appuis={}

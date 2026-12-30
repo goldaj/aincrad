@@ -830,6 +830,32 @@ a servi à séparer les assises au pied des grands pans et à reprendre la
 transition humide sur la pierre. La mise en place et les matériaux sont
 propres au projet.
 
+### Du pont des jauges au quai de granit
+
+Les prises 567 et 568 reprennent la même conduite depuis le fleuve puis
+au niveau de l’eau qui alimente les jardins. Sous une pile, une cale donne
+accès à trois tours et demi de vis. L’aqueduc, les jauges, les motifs et
+les jardins sont des inventions du jeu. Les deux rangs d’arches laissent
+le courant et la voie de navigation libres. Pour vérifier le raccord, suivre
+la voie 43 dans chaque sens, y compris les derniers pas entre le bois et
+la pierre. Dans `Aqueduc004.blend`, les claveaux se partagent un angle
+au lieu de se chevaucher au sommet. Le [tutoriel Spin de Blender](https://docs.blender.org/manual/nb/3.0/modeling/meshes/tools/spin.html)
+a servi à choisir le centre et la répartition des coupes. Le contact de
+l’escalier reprend les bissectrices aux changements de direction.
+
+Le retour vers la tour suit le [quai encaissé du récit](../../etages/004.md)
+et les [lectures L025 et L032](../cartes/004-v1/donnees/lectures.csv).
+Au dernier virage, l’entaille et la maçonnerie annoncent la fin de la
+navigation. Les bouches d’évacuation, les feux de part et d’autre des
+marches, les levées de basalte et le chantier sont extrapolés.
+Dans `Entaille004.blend`, on peut suivre le câble entre les joues de
+la moufle haute et le réa suspendu. L’[exercice sur les poulies fixes et mobiles](https://www.teachengineering.org/activities/cub_simple_lesson05_activity1)
+a servi à distinguer le support du retour de la corde. Le palan reste au
+repos. Revoir les départs 569, 529, 570, 571 et 530 en se retournant à
+chaque arrêt. Pour rejoindre le chantier depuis la montée, traverser sur
+le premier palier. Les voies 44 et 12 contrôlent l’accès au treuil et
+l’arrivée au portail sur le même sol que celui du joueur.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

@@ -244,6 +244,9 @@ def ecrin(g):
         if 62.<angle*180/pi<102.: continue
         p=COEUR+radial(angle)*r.uniform(14.773,15.46)
         s=r.uniform(.427,2.342)
+        # Le dernier bloc à l'est affleurait dans la ligne de mise à l'eau.
+        # Reculer son flanc en gardant le tirage des autres bouquets.
+        if j==6: p-=Z*1.164
         groupe(g,p-Y*(.26*s),angle,(s,s*r.uniform(.521,1.173),s*.629),r,s>1.68 and j%2==0)
     # La direction de la vue depuis le seuil justifie le bosquet suspendu de gauche.
     for deg,w,h,e in [(38,8.277,19.5,9.),(126,7.925,12.,7.),(165,9.55,9.1,6.6),

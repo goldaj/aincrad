@@ -251,6 +251,28 @@ franchir les raccords dans les deux sens.
 
 ## Essais Windows en arrière-plan
 
+Le [lanceur régional](plateau/visites_002.py) peut tester le 004 sur
+l’exécutable Windows. Les témoins de chaque commande vérifient que le
+jeu a bien emprunté le trajet demandé. Une étape incomplète ou la
+substitution d’un résultat d’un autre essai fait échouer la série.
+
+```powershell
+python -B outils/plateau/visites_002.py $jeu "$essai\quatre" --plateau 004
+python -B outils/plateau/visites_002.py $jeu "$essai\tours" --seulement continu_004
+```
+
+- `barque` franchit la porte dans les deux sens. `canaux` exige l’appui,
+  le regard et le plan de **chaque** départ inscrit. `escales` ajoute
+  le vol et le retour au sol, la halte et les changements de couche.
+- `conduits` joue toutes les voies, puis chaque détour, dans les deux sens.
+  Le contrôle suit les nouveaux tracés du jeu sans modifier la série.
+  `refuges` passe dans les deux salles. `granit` monte et redescend les
+  vingt niveaux. `continu_004` enchaîne les quatre tours sans voyage rapide.
+- Garder le terrain, la carte et les ressources fixes pendant un contrôle
+  sur les sources. Les données sont relues à chaque retour d’une tour.
+  Sur un export le lanceur compare les empreintes des fichiers avant et
+  après la série. Il conserve son rapport hors du dépôt.
+
 **Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.
 
 [La série de visites du 002](plateau/visites_002.py) enchaîne 27 essais sur la même livraison Windows, un à la fois, sans rendu ni son. Elle conserve localement les empreintes des fichiers `Aincrad.exe` et `Aincrad.pck`, le bilan de chaque visite et les rapports du jeu. Un essai ne réussit qu’avec un arrêt normal, un bilan unique non vide, aucun écart et aucune erreur détectée. Le vérificateur croise aussi ce bilan avec l’unique `resultat.json` de la session, ses échecs, son nombre de contrôles et une mesure propre au parcours demandé. Si le jeu change, revoir `TEMOINS` dans le même lot. Dans `bilan.json`, `complet` indique la fin de la série avec les mêmes empreintes. Exiger `ok` à la racine pour la réussite de la sélection, puis comparer `prevus` aux 27 visites pour la couverture totale. `reussies` compte les visites réussies. Le total de contrôles exécutés inclut ceux des visites en échec. Lancer `python -B outils/plateau/visites_002.py $jeu "$essai\ensemble"` après avoir défini les deux variables ci-dessous. Ajouter `--seulement transferts galerie balcon` pour cibler ces trois parcours dans un autre dossier neuf. Les albums, les essais de cadence et la simulation stéréo restent séparés.
