@@ -216,3 +216,13 @@ Reprise du 30 décembre, six doubles pages consécutives effectivement rendues e
 - P. 32–35 : fragment de carte d'interface quadrillée, contour de zone et marqueur de destination ; aucune échelle, coordonnées ou orientation lisibles. Dans l'espace ouvert, équipement de transfert figuré par des éléments verticaux ornés autour d'une base centrale, puis terrain d'herbes avec relief distant. Aucune continuité de marche ni étage numéroté à déduire.
 
 [Planches officielles, lecteur p. 24–35](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) · [Comparaison de la ville](jeux-derives.md#deux-cités-du-départ) · [001, variantes hors notes](../../etages/001.md). Aucun dessin copié, aucune cote ou choix changé.
+
+#### Fin de l’aperçu : pages 36–54
+
+Reprise du 30 décembre 2026 : positions 18–27 du lecteur, dix affichages réels jusqu'à la page 54 et l'écran proposant l'achat du volume. Les pages 2–19 n'ont pas toutes été contrôlées dans les reprises précédentes. Fin de l'aperçu atteinte, pas de lecture du volume entier.
+
+- P. 36–37 : terrain clair avec touffes basses, puis lisière dense et chemin ouvert bordé d'arbres. Un panneau de carte tenu par un personnage marque l'arrivée au point recherché ; le fragment ne donne ni échelle, coordonnées, cap ni géométrie complète. P. 38–45 : même clairière et végétation, dialogues et mouvement sans nouveau lieu nommé. Le retour vers la ville est annoncé, pas déroulé sous forme de trajet cartographiable.
+- P. 46 : vue d'un espace aménagé en terrasses avec chemin/dallage, marches latérales, plantations, lampes sur bornes, grand arc ou structure courbe au-dessus, petit édicule à ouverture ogivale vers l'arrière-plan. Le cadrage ne donne ni nom inscrit, ni échelle, ni identité certaine avec le parc près du lac ou le belvédère du manuel PS4. P. 47–48 : pavement avec lignes courbes ; les diagrammes de personnages expliquent des règles du jeu, pas une carte.
+- P. 49 : silhouette étagée et effilée de l'ancien château dans un rapprochement mental, et non une vue de terrain du monde Ainground. Aucun nombre de couronnes ou de bras établi, aucun plan intérieur. P. 50–54 : scènes d'explication et de souvenir, aperçu d'un sol extérieur irrégulier ; pas de localisation supplémentaire. Le dernier écran publie une page et une proposition d'achat, non un accès au reste du volume.
+
+[Lecteur officiel HRMANGA01](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) · [Comparaison des villes du jeu](jeux-derives.md#deux-cités-du-départ). Cette reprise n'ajoute pas de mesure ni de lieu du château initial. Aucun dessin copié, aucune note modifiée.

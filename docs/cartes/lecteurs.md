@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**190 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**191 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 71 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 72 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1912,6 +1912,18 @@ L’entrée consacrée à Pani dit ne pas avoir de vue du village dans l’épis
 **Limite** — Le cartouche 第56層・パニ est lisible à 00:03. Ce plan partiel ne donne pas les limites du village.
 
 **Contrôle** — [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [D208](../divergences.md#d208)
+
+### F193 · Plaine jaunâtre et habitat en monticules
+
+**Variante** · Reis123 · fiction *Shattered*, trois chapitres anglais directement lus<br>
+[235](<https://en.webnovel.com/book/25543079706469105/94375328184589823>) · [236](<https://en.webnovel.com/book/25543079706469105/94539186824076847>) · [237](<https://en.webnovel.com/book/25543079706469105/94814632472012401>)
+
+Les trois chapitres de cette même fiction présentent un paysage découvert au 56ᵉ comme une plaine d'herbe jaune ponctuée de monticules bruns, dont certains accueillent des maisons à silhouette arrondie. Un autre établissement est signalé au sud-est du bourg principal ; le premier récit de trajet l'estime à une heure de marche, puis un groupe accélère et y arrive en un peu moins d'une demi-heure depuis un point non précisément situé. La scène distingue une limite de village et la protection du système ; les maisons offrent un abri matériel mais ne donnent pas la forme du périmètre.
+
+**Usage proposé** — Comparer le contraste entre une étendue ouverte à herbes basses et des reliefs de terre habités dans une variante séparée, sans effacer les pitons de Pani.<br>
+**Limite** — Cette fiction contredit notamment le relief attesté à Pani ; le deuxième village, sa protection, les proportions du plateau et le trajet sont inventés dans ce récit. Pas de raccord avec Pani ou le bastion du roman, ni de conversion de la durée en distance. Trois chapitres du même auteur, non indépendants. Aucun texte ni image reproduit.
+
+**Contrôle** — [Pani, épisode 5](../visuel/05.md) · [D208](../divergences.md#d208) · [D254](../divergences.md#d254).
 
 [Retour aux étages](#accès-par-étage)
 
