@@ -144,13 +144,13 @@ def chaise(o,d,c,p,u,ton=CHATAIGNE,tissu=PETROLE,fer=False):
 
 def gueridon(o,d,c,p,u,r,ton=MOKA,tissu=LAQUE,fer=False,
              chaises=(-X,X),gourmand=True):
-    """Plateau de noyer sur un piètement à quatre volutes."""
+    """Plateau de noyer ou de fonte sur un pied à quatre volutes."""
     v=u.cross(Y)
     q=p+Y*.788
     mat=FER if fer else BOIS
     disque(o,q-Y*.034,Y,.566,.069,ton,mat,28)
     disque(o,q-Y*.011,Y,.579,.014,OR,LAITON,28)
-    disque(o,q,Y,.535,.01,melange(ton,1.496),BOIS,28)
+    disque(o,q,Y,.535,.01,melange(ton,1.496),mat,28)
     anneau(d,q+Y*.007,X,Z,.471,.005,tissu,ÉMAIL,28)
     for l,h,ry in [(.027,.051,.262),(.347,.629,.054),(.627,.083,.108),(.685,.09,.156)]:
         disque(o,p+Y*l,Y,ry,h,ton,mat,12)

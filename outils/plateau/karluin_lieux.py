@@ -15,7 +15,7 @@ POSES = {
     "seuil": (-181.37,58.,4511.3,640.,3730.,-.039),
     "karluin": (640.,19.,3750.,640.,3730.,.131),
     "auvents": (752.,19.,3739.,781.,3740.,.098),
-    "blink": (331.,19.,3800.,300.,3800.,-.069),
+    "blink": (321.69,38.89,3800.,300.,3800.,-.083),
     "parvis": (380.,19.,3552.,356.,3539.,.044),
     "catacombes": (560.,19.,3444.,560.,3423.,.223),
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
@@ -105,6 +105,18 @@ AUTRES = [
      "Près de la galerie de pesage, un pont rejoint la gare haute. Le long des deux câbles, les bennes montent depuis le carreau et repartent vers le puits."),
     ("poulie","La poulie de renvoi",(-36.71,53.4,282.13,-31.626,285.57,.412),
      "Les bennes basculent à la hauteur du réservoir de cuivre. Au-delà des poulies, les poids du grenier attendent la prochaine pesée."),
+    ("degres","La ruelle des lanternes",(439.,21.12,3800.,410.,3800.,.228),
+     "La ligne de marches monte par les échoppes jusqu’à la porte de bois. Deux rues se croisent sous les paliers."),
+    ("enseigne","Les deux lanternes",(353.84,38.163,3800.,347.,3800.,.126),
+     "La porte entre les lanternes s’ouvre sur le restaurant. À droite, l’escalier intérieur dessert la chambre au-dessus de la salle."),
+    ("hotes","La salle du restaurant",(340.62,38.89,3801.216,332.,3803.8,-.028),
+     "Entre l’âtre et les larges arcades de la terrasse, le comptoir suit la salle. La ruelle redescend à l’est vers le marché."),
+    ("aube","La chambre à l’étage",(332.1,43.731,3797.183,325.4,3801.8,-.063),
+     "Au-dessus du restaurant, le dernier palier ouvre sur une grande chambre de voyage. Les nuages glissent par-delà les deux piliers."),
+    ("ciel_rouge","La table du couchant",(315.12,38.89,3802.1,313.296,3802.788,-.279),
+     "Le soleil baisse à gauche des deux piles. Plus loin le ciel se teinte d’indigo et les étoiles apparaissent au-dessus des nuages."),
+    ("lunette","La longue-vue",(324.279,43.731,3796.578,322.613,3794.843,-.083),
+     "Une lunette sur trépied et des anneaux de laiton occupent un coin de la chambre. Les trois baies ouvrent sur le ciel du soir."),
 ]
 
 
@@ -129,6 +141,24 @@ def parcours(d):
     bifurcations(d,ajouter)
     fosse(d,ajouter)
     acces(d,ajouter)
+    ajouter("auberge",39.842,[(351.,3800.),(348.,3800.),(345.,3800.),(339.45,3800.),(331.,3800.),
+                             (324.,3800.),(318.,3800.),(311.,3800.),(305.21,3800.)])
+    ajouter("corniche",39.771,[(319.614,3800.),(319.614,3797.131),(319.589,3795.17),
+                              (316.846,3795.1),(315.016,3796.228),(315.016,3801.836),
+                              (314.463,3801.641),(312.552,3801.147),(309.603,3801.352),
+                              (306.223,3801.346),(305.613,3802.965),(305.613,3797.086)])
+    ajouter("service",39.724,[(328.61,3800.),(328.61,3801.807),(335.56,3801.807),
+                              (335.56,3805.149),(335.56,3806.091),(329.313,3806.091)])
+    ajouter("paradis",39.793,[(345.837,3800.),(345.837,3797.),(345.837,3793.041),
+                            (343.51,3793.041),(331.24,3793.041),(329.57,3793.041),
+                            (329.57,3796.692),(332.1,3797.183)])
+    ajouter("chambre",44.566,[(332.1,3797.183),(329.57,3796.692),(329.57,3800.),
+                              (324.287,3798.313),(322.572,3799.86),(323.747,3801.993),
+                              (323.747,3806.986),(327.26,3807.156),(330.739,3807.016),(330.929,3805.413),
+                              (330.929,3801.056),(334.374,3800.),(338.16,3800.),
+                              (338.135,3801.615),(339.813,3801.514),(339.813,3804.858),
+                              (337.222,3804.849),(336.529,3804.818),(336.529,3801.046),
+                              (339.416,3798.81),(344.214,3798.77),(344.094,3805.61)])
     ajouter("bascule",30.785,[(-43.,273.),(-29.,273.),(-12.,273.),(-7.,273.),
              (10.,273.),(14.3,273.),(14.3,276.),(14.3,284.8),(14.3,287.25),
              (10.,287.25),(-3.,287.25),(-7.3,287.25),(-7.3,271.061),(.38,271.061)])

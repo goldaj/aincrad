@@ -506,6 +506,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 22 h 37 UTC** — À Mananarena les deux lignes de rails affleurants, 25 berlines, 36 portiques, 23 postes de décharge, les bandes de talus et les traces au sol complètent les couronnes. Les nouveaux volumes du lot `voirie` sont des propositions du projet. Conserver les emprises de marche à chaque carrefour.
 
 
+- **Assistant, 23 h 45 UTC** — Ajoute la [ruelle, les deux étages et la terrasse du Blink & Brink](../plateau/passages.md#le-blink--brink), sur la branche du 005. L006 pour la succession des lieux et le contraste du ciel. Sur la V1, l’auberge domine une dépression à l’ouest de la ville. Le jeu y place un banc de nuages sous la terrasse, en conservant le vrai contour du disque. Écart au rebord littéral signalé dans la fiche. [Essais](../plateau/essais.md#les-deux-étages-du-blink--brink) après reprise du virage du foyer, du couvert, du palier et des lignes de vue. Les aménagements intérieurs et les piliers sont des interprétations de l’atelier.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

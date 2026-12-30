@@ -17,6 +17,8 @@ var parent:Node
 var joueur:CharacterBody3D
 var enduit:ShaderMaterial
 var quartz:=ShaderMaterial.new()
+var stratus:=ShaderMaterial.new()
+var nuages:MeshInstance3D
 var feuillage:=ShaderMaterial.new()
 var decor:Dictionary
 var volumes:Dictionary={}
@@ -92,7 +94,12 @@ func abrite(q:Vector3) -> bool:
 	if profondeur_locale(q)>.24: return true
 	if absf(q.x-145.)<8. and q.z>-89.436 and q.z< -74.439 and q.y<25.406: return true
 	if absf(q.x-285.)<10. and absf(q.z-3160.)<8.5 and q.y<37.4: return true
-	if absf(q.x-334.)<9. and absf(q.z-3800.)<8. and q.y<28.: return true
+	if absf(q.z-3800.)<11.34:
+		if q.x>406. and q.x<417. and q.y<26.54: return true
+		if q.x>360.25 and q.x<372.25 and q.y<36.16: return true
+		if absf(q.z-3800.)<8.74:
+			if q.x>321.15 and q.x<346.99 and q.y<48.47: return true
+			if q.x>303.5 and q.x<=321.15 and q.y<38.72: return true
 	return false
 
 func lieu(q:Vector3) -> String:
@@ -114,6 +121,7 @@ func lieu(q:Vector3) -> String:
 	return "Sous les ruines" if abrite(q) else ""
 
 func sol(q:Vector3) -> String:
+	if q.y>43.59 and q.x>321.15 and q.x<346.99 and absf(q.z-3800.)<8.74: return "bois"
 	if Vector2(q.x+700.,q.z+2650.).length()<682.: return "terre"
 	if Vector2(q.x,q.z).length()<255.: return "bois" if q.length()<15. else "terre"
 	return "pierre"
@@ -133,6 +141,7 @@ func preparer(d:Dictionary) -> bool:
 	terre.shader=preload("res://plateau/dalles_karluin.gdshader")
 	eau.shader=preload("res://plateau/onde_karluin.gdshader")
 	quartz.shader=preload("res://plateau/quartz_karluin.gdshader")
+	stratus.shader=preload("res://plateau/stratus_karluin.gdshader")
 	feuillage.shader=preload("res://plateau/ramure_karluin.gdshader")
 	feuillage.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
 	feuillage.set_shader_parameter("ramures",preload("res://art/ramures.png"))
@@ -146,8 +155,16 @@ func construire(p:Node) -> void:
 	joueur=p.joueur
 	capture=DisplayServer.get_name()!="headless"
 	enduit=p.monde.enduit.duplicate(false)
-	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz,stratus]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	if capture:
+		var voile:=QuadMesh.new()
+		voile.size=Vector2(2.,2.)
+		nuages=_volume(salle,voile,stratus)
+		nuages.position=Vector3(316.,40.,3800.)
+		nuages.extra_cull_margin=412.
+		nuages.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stratus.render_priority=14
 	for nom:String in p.MAT.PLANS.values():
 		for mat:ShaderMaterial in [terre,enduit]:
 			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
@@ -209,6 +226,10 @@ func regler(p:Node,opt:Dictionary) -> void:
 		var lumieres:ShaderMaterial=original.sky_material.duplicate()
 		lumieres.set_shader_parameter("soleil",soleil.global_basis.z)
 		lumieres.set_shader_parameter("soir",opt.soir)
+		stratus.set_shader_parameter("bancs",lumieres.get_shader_parameter("bancs"))
+		stratus.set_shader_parameter("soleil",soleil.global_basis.z)
+		stratus.set_shader_parameter("soir",opt.soir)
+		stratus.set_shader_parameter("pas",[12,16,24,36,52][Portees.niveau(opt)])
 		ciel_005.sky_material=lumieres
 		climat.sky=ciel_005
 	soleil.light_color=source.light_color.lerp(Color("ffdfaf"),.233*(1.-opt.soir))
@@ -246,6 +267,8 @@ func regler(p:Node,opt:Dictionary) -> void:
 	_lumiere(joueur.position)
 
 func _lumiere(q:Vector3) -> void:
+	if nuages:
+		nuages.visible=q.y>21. and q.y<139. and q.x>192. and q.x<502. and absf(q.z-3800.)<166.
 	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
 	abri=profondeur_locale(q)
 	plan.sous_voute=profondeur_locale(joueur.position)>.24

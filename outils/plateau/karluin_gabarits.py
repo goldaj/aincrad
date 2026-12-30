@@ -39,25 +39,44 @@ def intersection(t,a,b):
     return ids[garder]
 
 
-def eprouver(cle,azimut,boites,origine=(0.,0.,0.)):
+def transformations(cle):
+    registre=json.loads((RACINE/"jeu/monde/quartiers_karluin.json").read_text(encoding="utf-8"))
+    poses={}
+    for zone in registre["chantiers"].values():
+        for case in zone["instances"].get(cle,{}).values():
+            for nom,series in case.items():
+                for serie in series.values():
+                    if len(serie)%7: raise ValueError(nom)
+                    for j in range(0,len(serie),7):
+                        x,y,z,a,l,h,p=serie[j:j+7]
+                        rot=np.array([[cos(a),0.,sin(a)],[0.,1.,0.],[-sin(a),0.,cos(a)]])
+                        poses.setdefault(nom,[]).append((np.diag([l,h,p])@rot,np.array([x,y,z])))
+    return poses
+
+
+def eprouver(cle,azimut,boites,origine=(0.,0.,0.),repetes=False):
     # x transversal, z dans l'axe du passage. Les coordonnées sont en mètres.
     repere=np.array([[sin(azimut),0.,-cos(azimut)],[0.,1.,0.],[-cos(azimut),0.,-sin(azimut)]])
     vus=0
     erreurs=[]
+    poses=transformations(cle) if repetes else {}
+    if repetes and not poses: raise ValueError(cle+" sans poses")
     with (RACINE/"jeu/art/karluin"/(cle+".glb")).open("rb") as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as glb:
         n=struct.unpack_from("<I",glb,12)[0]
         doc=json.loads(glb[20:20+n])
         for o in doc["nodes"]:
             nom=o["name"]
             if "mesh" not in o or nom.startswith("Appuis"): continue
+            instances=poses[nom] if repetes else [(np.eye(3),np.zeros(3))]
             for bloc in triangles(glb,nom,blocs=True):
-                vus+=len(bloc)
-                t=(bloc-origine)@repere
-                for libelle,a,b in boites:
-                    ids=intersection(t,a,b)
-                    if len(ids):
-                        point=t[ids[0]].round(3).tolist()
-                        erreurs.append((libelle,nom,len(ids),point))
+                for axes,p in instances:
+                    vus+=len(bloc)
+                    t=bloc@(axes@repere)+(p-origine)@repere
+                    for libelle,a,b in boites:
+                        ids=intersection(t,a,b)
+                        if len(ids):
+                            point=t[ids[0]].round(3).tolist()
+                            erreurs.append((libelle,nom,len(ids),point))
     if not vus: raise ValueError("Aucune face de décor pour "+cle)
     print(cle,vus,"triangles en vue,",len(boites),"gabarits")
     if erreurs: raise ValueError(erreurs)
@@ -84,6 +103,25 @@ def verifier():
             ("Sortie de la galerie",(.755,.083,-7.858),(9.114,2.036,-6.822)),
             ("Vers le comptoir",(-.063,.093,1.39),(3.897,2.057,2.797)),
         ],(145.,21.78,-84.))
+    for cle in ("auberge","hotellerie","banquet","couverts","faiences","rebord"):
+        eprouver(cle,pi/2,[
+            ("Allée centrale",(318.62,.096,-1.16),(348.466,2.245,1.08)),
+            ("Façade du bar",(327.73,.096,-2.636),(335.85,2.239,-1.037)),
+            ("Vers le feu",(335.103,.096,-5.951),(335.984,2.153,-1.24)),
+            ("Devant le banc de l'âtre",(336.67,.096,-5.251),(339.928,1.533,-4.674)),
+            ("Service",(328.889,.096,-6.715),(335.957,2.152,-5.655)),
+            ("Départ de l'escalier",(345.489,.098,.61),(346.197,2.156,7.611)),
+        ],(0.,38.89,3800.),cle in ("couverts","faiences"))
+    for cle in ("auberge","hotellerie","chambre"):
+        eprouver(cle,pi/2,[
+            ("Fenêtre",(322.27,.091,-.79),(338.136,2.176,.947)),
+            ("Pied du lit",(323.802,.091,-1.887),(331.817,2.241,-.269)),
+            ("Devant la lunette",(322.781,.091,.315),(328.913,2.101,2.242)),
+            ("Lecture",(336.077,.091,-4.881),(337.004,2.228,.97)),
+            ("Lunette vers le ciel",(320.658,1.588,4.604),(322.198,2.148,5.252)),
+            ("Fauteuil de droite",(339.338,.091,-4.882),(340.207,2.218,.97)),
+            ("Montée",(329.166,.094,2.118),(329.958,2.209,7.358)),
+        ],(0.,43.731,3800.))
 
 
 if __name__=="__main__":

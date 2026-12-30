@@ -23,6 +23,11 @@ SCENES_005 = {
     "cours": "CoursDeLaMine005",
     "porteur": "TransportDuMinerai005",
     "voirie": "RuesDesBerlines005",
+    "ruelle": "RuelleDesLanternes005",
+    "rebord": "TerrasseDesDeuxPiles005",
+    "auberge": "AubergeDeKarluin005",
+    "banquet": "SalleDuBlink005",
+    "chambre": "ChambreDuCouchant005",
 }
 
 

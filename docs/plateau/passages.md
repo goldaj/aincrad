@@ -851,6 +851,17 @@ Le bourg, le puits et le café viennent de la [fiche 005](../../etages/005.md). 
 Les deuxième et quatrième couronnes de Mananarena reçoivent deux files de rails à fleur de pierre. En suivant les courbes on passe entre les wagons, les treilles et les ateliers avant de retrouver les gradins vers le carreau et la pesée. Les portiques à roue de cuivre et les lignes de lanternes servent aussi de repères depuis les hauts quartiers. Ces chemins de fer et leurs marchandises sont des propositions du projet. Les rues suivent la [V1 du 005](../cartes/005-v1/donnees/README.md), les berlines de rue restent à l'arrêt.
 
 
+### Le Blink & Brink
+
+La [traduction de Progressive 4, première visite](../sources/progressive-4.md#karluin-et-le-sous-sol) place la chambre au-dessus de la salle et trois tables de fonte à l’extérieur, entre deux grands appuis incurvés. Le relevé [L006](../../etages/005.md) décrit le couchant et les étoiles à droite. Les angles absolus, la largeur de la terrasse et le dessin des chambres sont des choix de l’atelier. L’aperçu japonais de la suite n’atteint pas ces pages. Aucune planche animée de l’auberge n’a été identifiée dans les extraits fournis.
+
+Depuis la place de Karluin, quitter la grande rue en direction de l’ouest. La ruelle aux lanternes s’élève par 117 marches. Sous les deux arches, les rues de la grille passent à leur niveau d’origine. La porte en bois entre ses deux lumières donne à voir le ciel à travers la salle, entre les tables, les casiers et le comptoir. Les 28 marches de droite débouchent au-dessus du restaurant. La longue-vue, le petit salon, la bibliothèque, le baldaquin et l’enseigne à la lune sont des inventions. La marche, le vol et le retour en hauteur utilisent la même géométrie.
+
+La [carte du 005](../cartes/005-v1/) place le repère à 334 m à l’est et 3 800 m au sud du centre, bien en retrait du disque. Nous conservons cette implantation et l’orientation ouest. La terrasse surplombe un dénivelé local à 38,89 m d’altitude. Un banc de nuages en contrebas et les bases convexes des piles cadrent la vue. La promenade figure ici un rebord local. Le bord extérieur de l’étage reste à sa place. Cette interprétation conserve la circulation de la V1, avec un écart explicite au rebord littéral du roman.
+
+Les piles portent les bannières hautes. Les tables de la terrasse ont leur propre ferronnerie et les lampes de la rue restent distinctes des candélabres de l’intérieur. Au crépuscule le ciel va du rouge au violet puis à l’indigo, le long de la bande éclairée. Les nuages, les dégradés et les étoiles sont procéduraux.
+
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.
