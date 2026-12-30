@@ -127,3 +127,5 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 ### Canalisations, carrefour et salle lumineuse (F2 p. 249–256)
 
 [Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-249256) : canalisations sombres humides, pierre noire, descentes sans nombre de niveaux. 70 % au marqueur et deux heures d'approche avec combats ne mesurent pas la géométrie. Coude droit puis voie transversale, petite salle éclairée au-delà ; p. 253–254 mouvement droite vers gauche, 10 m de déplacement dans la branche gauche, pas écart salle/carrefour. [D271](../divergences.md#d271) reste ouvert pour T2 contre F2/ZH, original japonais non lu à ce passage.
+
+**Contrôle anime AJ12 (30 décembre)** — [16 vues ciblées de l'approche](../visuel/12.md#contrôle-ciblé-du-raccord-palaissouterrain--30-décembre-2026) : succession de cadrages cour, arcade, galerie, escalier droit, travées voûtées ; ellipse entre cour et sous-sol, ni douves ni raccord de l'ouverture droite attestés dans cette fenêtre. Les liens images existants dans les fiches suffisent, aucun nouvel archivage.
