@@ -5,6 +5,7 @@ from random import Random
 
 from maillage import BLOC, TUILE, BOIS, CHAUX, GRÈS, ÉTOFFE, ÉMAIL, LAITON, FRUIT, PATE, TRONC, melange
 from profils import tour, cercle
+from tilleul_place import ramure, pepites
 from lettrage import ligne
 from gazon_tilleul import TAPIS, PETIT, LISIERE, LARGEUR, BUIS, BORD_DROIT, CAISSE
 
@@ -180,7 +181,7 @@ def tablier(m):
         m.bloc((s * 1.912, 0.205, 0), (0.07, 0.135, 1.012), "655133", BOIS)
         m.poutre((s * 1.91, 0.754, 0.441), (s * 1.46, 0.5, 0.456), 0.06, "544833", BOIS)
     m.bloc((0, 0.862, 0), (4.065, 0.108, 1.083), "705134", BOIS)
-    m.bloc((0, 0.925, 0), (4.105, 0.029, 1.148), "bf5555", ÉTOFFE)
+    m.bloc((0, 0.925, 0), (4.105, 0.029, 1.148), "b54647", ÉTOFFE)
     for s in (-1, 1):
         for trans in (True, False):
             with m.repere(a=(pi / 2 if trans else 0) + (pi if s < 0 else 0)):
@@ -188,14 +189,14 @@ def tablier(m):
 
                 def point(t, k):
                     r = 0.027 + 0.031 * cos(t * tau * 5.2) + 0.012 * sin(t * 24)
-                    return (t, 0.939 - (0.217 + 0.033 * cos(t * 6.2)) * k, d + r * k)
+                    return (t, 0.939 - (0.263 + 0.048 * cos(t * 6.2)) * k, d + r * k)
 
                 n = ceil(w * m.echelle(21, 8, 2))
                 for i in range(n):
                     a, b = w * (i / n - 0.5), w * ((i + 1) / n - 0.5)
                     m.face(
                         [point(a, 1), point(b, 1), point(b, 0), point(a, 0)],
-                        melange("a14751", 0.96 + 0.12 * cos(5.2 * 31 * (a + b) / 10)),
+                        melange("952d3a", 0.9 + 0.26 * cos(5.2 * 31 * (a + b) / 10)),
                         ÉTOFFE,
                     )
                     if m.pres:
@@ -214,8 +215,8 @@ def tablier(m):
     for i, (x, angle) in enumerate(
         [(-1.551, -0.027), (-0.831, 0.04), (0.028, -0.083), (0.864, 0.0), (1.485, 0.073)]
     ):
-        with m.repere(x, 0.064, 0.149 if i in (0, 2, 4) else 0.031, angle):
-            ton = ("617442", "5c5634", "534b2f", "31502b", "52622c")[i]
+        with m.repere(x, 0.064, 0.343 if i in (0, 2, 4) else 0.136, angle):
+            ton = ("363f17", "504028", "46411a", "1b3d19", "334319")[i]
             m.bloc((0, 0.091, 0), (0.578, 0.122, 0.703), ton, BOIS)
             for s in (-1, 1):
                 m.bloc((s * 0.277, 0.288, 0), (0.041, 0.524, 0.726), ton, BOIS)
@@ -228,27 +229,123 @@ def tablier(m):
                             m.disque(k * 0.252, y, s * 0.393, 0.014, "a68a58", LAITON, 7, 0.01)
             if i % 2:
                 m.bloc((0, 0.539, 0), (0.55, 0.029, 0.692), melange(ton, 0.881), BOIS)
-    if not m.lisible:
-        return
+    if m.lisible:
+        ecrins(m)
+
+
+def ecrins(m):
+    """Breloques de voyage sur les petits carrés découpés à même le drap."""
     g = Random(620)
-    for i in range(10):
-        x = (i - 4.5) * 0.391
-        for j, z in enumerate([-0.296, 0.127]):
-            m.bloc(
-                (x, 0.949, z), (0.348, 0.019, 0.286), g.choice(["aa5750", "bb6652", "d49677", "ebbc91"]), ÉTOFFE
-            )
-            if not m.pres:
+    for i in range(9):
+        x = (i - 4.0) * 0.438
+        for j, z in enumerate([-0.29, 0.191]):
+            if (i, j) in ((3, 0), (6, 1), (0, 1)):
                 continue
-            for k in (-1, 0, 1):
-                with m.repere(x + k * 0.105, 0.961, z):
-                    teinte = g.choice(("4c9f96", "cd8b52", "956786", "a4393c", "81ac7a", "f4bf52", "bdd3d9"))
-                    if (i + j) % 3:
-                        m.fut((0, 0, 0), (0, 0.02, 0), 0.044, 0.039, "eccb75", LAITON, 8)
-                        m.boule((0, 0.019, 0), (0.035, 0.025, 0.042), teinte, ÉMAIL, 6, 3)
-                    else:
-                        m.poutre((0, 0.01, -0.109), (0, 0.01, 0.093), 0.023, "caa755", LAITON)
-                        m.boule((0, 0.02, 0.055), (0.039, 0.032, 0.039), teinte, FRUIT, 6, 3)
-            m.bloc((x - 0.063, 0.953, z + 0.18), (0.167, 0.021, 0.054), "f9dfa5", ÉTOFFE)
+            with m.repere(
+                x + g.uniform(-0.019, 0.019), 0.946, z + g.uniform(-0.037, 0.041), g.uniform(-0.119, 0.165)
+            ):
+                ton = g.choice(["c27165", "ca8267", "d49677", "ebbc91", "ac5351"])
+                m.taille_douce((0, 0.002, 0), (0.337, 0.016, 0.334), ton, ÉTOFFE, coupe=0.004)
+                for k in (-1, 1):
+                    m.bloc((0, 0.011, k * 0.15), (0.298, 0.006, 0.005), "d5a25a", ÉTOFFE)
+                    m.bloc((k * 0.15, 0.011, 0), (0.003, 0.006, 0.299), "f0c876", ÉTOFFE)
+                genre = (j + i) % 4
+                s = (i * 0.248 + j) % 1.0
+                couleur = ("177261", "ad4c4a", "7060a5", "6a531f", "446841", "308a9d", "9c602e")[int(s * 7)]
+                metal = ("995934", "bb8c51", "cfb166")[(i - j) % 3]
+                if genre == 0:
+                    for k in (-1, 1):
+                        m.fut(
+                            (k * 0.062, 0.031, -0.108), (k * 0.062, 0.031, 0.102), 0.011, 0.008, metal, LAITON, 7
+                        )
+                        m.boule((k * 0.062, 0.039, -0.085), (0.038, 0.037, 0.063), couleur, ÉMAIL, 9, 5)
+                        m.fut(
+                            (k * 0.062, 0.039, -0.055),
+                            (k * 0.062, 0.039, -0.037),
+                            0.026,
+                            0.018,
+                            "eac775",
+                            LAITON,
+                            8,
+                        )
+                elif genre == 1:
+                    # Collier fermé, fermoir et pendant en goutte.
+                    for k in range(m.echelle(19, 11, 7)):
+                        a = tau * k / m.echelle(19, 11, 7)
+                        m.boule(
+                            (0.081 * cos(a), 0.024, 0.11 * sin(a) - 0.014),
+                            (0.0095, 0.014, 0.0162),
+                            couleur if k % 4 else metal,
+                            ÉMAIL,
+                            6,
+                            3,
+                        )
+                    m.boule((0, 0.038, 0.102), (0.035, 0.016, 0.047), metal, LAITON, 8, 4)
+                    m.boule((0, 0.048, 0.105), (0.022, 0.017, 0.032), couleur, ÉMAIL, 8, 4)
+                elif genre == 2:
+                    # Anneaux de tailles différentes et deux cabochons sertis.
+                    for k in [-1, 0, 1]:
+                        with m.repere(k * 0.093, 0.033, 0.014 + 0.066 * sin(k * 2)):
+                            m.fut((0, -0.021, 0), (0, 0.006, 0), 0.043, 0.044, metal, LAITON, 10)
+                            m.boule(
+                                (0, 0.007, 0), (0.036, 0.027, 0.049), couleur if k else "ce9e51", ÉMAIL, 8, 4
+                            )
+                            for a in range(4):
+                                m.boule(
+                                    (cos(a * pi * 0.5) * 0.033, 0.014, 0.044 * sin(a * pi * 0.5)),
+                                    (0.006, 0.011, 0.008),
+                                    "e0bb71",
+                                    LAITON,
+                                    5,
+                                    3,
+                                )
+                else:
+                    # Une paire de broches émaillées, sans deux contours identiques.
+                    for k in (-1, 1):
+                        m.fut(
+                            (k * 0.062, 0.017, -0.057 * k),
+                            (k * 0.062, 0.031, -0.057 * k),
+                            0.052,
+                            0.049,
+                            metal,
+                            LAITON,
+                            10,
+                        )
+                        for a in range(5):
+                            d = tau * a / 5 + k * 0.25
+                            m.boule(
+                                (k * 0.062 + 0.039 * cos(d), 0.033, 0.065 * sin(d) - 0.057 * k),
+                                (0.025, 0.013, 0.043),
+                                couleur,
+                                ÉMAIL,
+                                6,
+                                3,
+                            )
+                        m.boule((k * 0.062, 0.048, -0.057 * k), (0.019, 0.017, 0.029), "edc660", LAITON, 9, 4)
+                if i % 2 != j:
+                    m.bloc((0.06, 0.009, 0.194), (0.143, 0.012, 0.066), "f5d6a1", ÉTOFFE)
+                    if m.pres:
+                        for k in range(6):
+                            m.bloc(
+                                (0.013 + 0.018 * k, 0.016, 0.195),
+                                (0.009, 0.002, 0.023 - 0.008 * cos(11.0 * k)),
+                                "653d2c",
+                                BOIS,
+                            )
+    # Trois écrins ouverts laissent voir une soie verte ou noire.
+    for i, j in ((3, 0), (6, 1), (0, 1)):
+        with m.repere((i - 4.0) * 0.438, 0.946, 0.184 if j else -0.26, 0.021 + 0.085 * i / 8):
+            m.taille_douce((0, 0.034, 0.0), (0.274, 0.078, 0.297), "64362d", BOIS, coupe=0.015)
+            m.taille_douce(
+                (0, 0.075, 0.0), (0.232, 0.017, 0.256), "254542" if i else "272233", ÉTOFFE, coupe=0.008
+            )
+            m.taille_douce((0, 0.113, -0.128), (0.275, 0.18, 0.023), "805336", BOIS, coupe=0.012)
+            m.bloc((0, 0.139, -0.109), (0.229, 0.113, 0.021), "be946e", ÉTOFFE)
+            m.fut((0.0, 0.084, 0.0), (0.0, 0.101, 0.0), 0.082, 0.071, "a5763b", LAITON, 14)
+            m.boule((0.0, 0.1, 0.0), (0.05, 0.037, 0.064), "34aeaf" if i == 3 else "c37a41", ÉMAIL, 10, 5)
+            for s in (-1, 1):
+                m.bloc((s * 0.092, 0.084, -0.116), (0.032, 0.024, 0.042), "f0b857", LAITON)
+            m.bloc((0.0, 0.044, 0.151), (0.039, 0.035, 0.017), "d49952", LAITON)
 
 
 def baie(m, x, y, z, w, h, haut=0.0, vitre="446d71", bois=DORMANT, porte=False, paire=False, bandeau=False):
@@ -376,6 +473,71 @@ def crepi(m, w, d, h, ton, socle=0.987, base=GRIS):
                     )
 
 
+def bois_du_revers(m, x, y, z, cle):
+    """Marque du revers, ferrure de laurier ou éteignoir de cuivre."""
+    with m.repere(x, y, z):
+        m.disque(0, 0, 0.068, 0.376, "724929", BOIS, n=20, h=0.142)
+        m.disque(0, 0, 0.153, 0.338, "293a37" if cle else "563329", ÉMAIL, n=20, h=0.047)
+        if not m.lisible:
+            return
+        for i in range(18):
+            a = tau * i / 18
+            m.boule((0.353 * cos(a), 0.353 * sin(a), 0.151), (0.022, 0.022, 0.021), "ca975a", LAITON, 6, 3)
+        if cle:
+            m.bloc((0, -0.074, 0.211), (0.104, 0.298, 0.078), "efe1ad", ÉTOFFE)
+            m.boule((0, 0.147, 0.216), (0.081, 0.116, 0.061), "e19d47", ÉMAIL, 8, 4)
+            m.boule((0.019, 0.219, 0.205), (0.031, 0.091, 0.022), "f5d276", ÉMAIL, 7, 4)
+            m.poutre((-0.151, -0.194, 0.216), (0.151, -0.194, 0.216), 0.042, "d0954d", LAITON)
+        else:
+            for i in range(9):
+                a = tau * i / 9
+                m.poutre(
+                    (0.148 * cos(a), 0.148 * sin(a), 0.214),
+                    (0.284 * cos(a), 0.284 * sin(a), 0.214),
+                    0.047,
+                    "cb994f",
+                    LAITON,
+                )
+            m.disque(0, 0, 0.191, 0.128, "efc76d", LAITON, n=16, h=0.066)
+        for k in (-1, 1):
+            m.poutre((k * 0.652, 0, 0.084), (k * 0.362, 0, 0.084), 0.066, "835633", BOIS)
+            m.disque(0.649 * k, 0, 0.075, 0.074, "bf9048", LAITON, n=10, h=0.121)
+
+
+def passage_couvert(m, s):
+    """Équerres assemblées, lumières de guet et fils de cuivre des deux façades."""
+    for x in (-5.902, -1.286, 3.737):
+        with m.repere(x, 3.103, 0.051):
+            m.bloc((0, 0.046, 0.026), (0.138, 0.652, 0.067), "664131", BOIS)
+            m.poutre((0, 0.263, 0.077), (0, 0.263, 0.482), 0.063, "584332", BOIS)
+            m.poutre((0, 0.049, 0.063), (0, 0.26, 0.38), 0.044, "574033", BOIS)
+            m.fut((0, 0.27, 0.419), (0, 0.081, 0.419), 0.023, 0.019, "5e452e", LAITON, 8)
+            m.fut((0, 0.072, 0.419), (0, -0.016, 0.419), 0.063, 0.163, "7c4c32", LAITON, 6)
+            m.fut(
+                (0, -0.027, 0.419), (0, -0.335, 0.419), 0.136, 0.119, "efc565" if s > 0 else "ac8053", ÉMAIL, 6
+            )
+            m.fut((0, -0.341, 0.419), (0, -0.396, 0.419), 0.134, 0.064, "72513c", LAITON, 6)
+            if m.lisible:
+                for k in range(6):
+                    a = tau * k / 6
+                    m.fut(
+                        (0.136 * cos(a), -0.021, 0.419 + 0.136 * sin(a)),
+                        (0.121 * cos(a), -0.347, 0.419 + 0.121 * sin(a)),
+                        0.013,
+                        0.011,
+                        "55372c",
+                        LAITON,
+                        5,
+                    )
+                for h in (-0.021, -0.231, -0.337):
+                    m.fut((0, h, 0.419), (0, h + 0.017, 0.419), 0.148, 0.146, "80563c", LAITON, 6)
+    if m.pres:
+        for i in range(7):
+            h = 4.865 + i * 0.277
+            z = (6.838 - h) * 0.658
+            m.bloc((0.0, h, z - 0.086), (12.787, 0.062, 0.105), "503627", BOIS)
+
+
 def maison_gauche(m):
     # La rue aborde la face orientale du logis. Le faîte se termine
     # au-dessus de la baie étroite de la soupente.
@@ -415,7 +577,12 @@ def maison_gauche(m):
                 for i in (-1, 1):
                     baie(m, i, 10.468, 0.0, 0.41, 0.917, vitre="51616a")
     with m.repere(x=2.485, z=-0.747):
-        m.toit(8.112, 9.98, 7.864, 3.42, (TUILE, "6e554b", "5a4138"))
+        m.toit(8.112, 9.98, 7.864, 3.42, (TUILE, "4c3942", "413332"))
+        if m.lisible:
+            for j in range(25):
+                x = -3.965 + 0.332 * j
+                for c in (-1, 1):
+                    m.fut((x, 7.91, c * 4.984), (x, 11.31, 0.0), 0.051, 0.045, "815a53", TUILE, 6)
     for s in (-1, 1):
         with m.repere(x=s * 6.32, z=-0.747 if s == 1 else -0.117, a=-s * pi * 0.5):
             if s == 1:
@@ -435,21 +602,28 @@ def maison_gauche(m):
                             )
             m.bloc((0, 7.922, 0.159), (9.423 if s == 1 else 8.67, 0.117, 0.386), "c9b797", GRÈS)
             for k in (-1, 1):
-                baie(m, 0.194 + k * 1.201, 5.172, 0.015, 1.066, 1.921, 0.513, "404d49")
-                baie(m, 0.29 + k * 2.176, 3.579, 0.015, 0.305, 0.598, vitre="4f5953")
-            baie(m, 0.174, 8.682, 0.257 if s == 1 else 0.019, 0.625, 1.337, 0.291, "233635")
-            baie(m, 0.211, 3.532, 0.018, 0.337, 0.706, vitre="3f4136")
+                baie(m, 0.194 + k * 1.201, 5.63, 0.015, 1.16, 1.62, 0.504, "181313")
+                tablette(m, 0.194 + k * 1.201, 5.63, 0.02, 1.19)
+                baie(m, 0.29 + k * 2.176, 3.579, 0.015, 0.369, 0.638, vitre="302a2b")
+            baie(m, 0.174, 8.682, 0.257 if s == 1 else 0.019, 0.625, 1.337, 0.291, "18191c")
+            baie(m, 0.211, 3.532, 0.018, 0.337, 0.706, vitre="27281e")
             if m.lisible and s == 1:
                 for k in (-1, 1):
                     m.bloc((0.174 + k * 0.391, 9.18, 0.316), (0.124, 1.187, 0.158), "ccba92", GRÈS)
                     for x in (-0.96, 1.369):
-                        m.bloc((x + k * 0.431, 6.014, 0.099), (0.058, 1.54, 0.075), "69573c", BOIS)
-                        if k > 0:
-                            m.bloc((x, 5.189, 0.109), (1.412, 0.124, 0.227), "b1a589", GRÈS)
-            baie(m, 0.18, 0.036, 0.034, 1.996, 2.1, vitre="3b89bb", bois="426775", porte=True, paire=True)
+                        m.bloc((x + k * 0.431, 6.281, 0.099), (0.058, 1.29, 0.075), "69573c", BOIS)
+                mur_vif(m, -3.517, -2.262, 2.95, 7.36, 0.0, "daccaa", 697)
+                mur_vif(m, 2.423, 3.512, 1.182, 5.219, 0.0, "e4dbbd", 413)
+                for k in (-1, 1):
+                    for y in (3.418, 4.83, 6.938):
+                        m.disque(0.208 + 3.095 * k, y, 0.076, 0.064, "6e593e", LAITON, n=8, h=0.052)
+            baie(m, 0.18, 0.036, 0.034, 1.996, 2.1, vitre="387da9", bois="426775", porte=True, paire=True)
             baie(m, -2.208, 0.46, 0.033, 0.516, 1.93, vitre="76ac9e", bois="647663")
-            enseigne(m, 0.19, 2.749, 0.0, 2.337, 0.683, False, "LUEURS")
-            m.bloc((0, 2.824, 0.019), (8.64, 0.042, 0.071), "b39f83", GRÈS)
+            if s == 1:
+                enseigne(m, 0.19, 2.749, 0.0, 2.498, 0.708, False, "LUEURS")
+            else:
+                bois_du_revers(m, 0.19, 2.689, 0.071, True)
+            m.bloc((-0.747 if s == 1 else 0.117, 2.824, 0.019), (8.64, 0.042, 0.071), "b39f83", GRÈS)
     for s in (-1, 1):
         with m.repere(z=s * 4.32, a=0 if s == 1 else pi):
             for k in range(5):
@@ -461,21 +635,32 @@ def maison_gauche(m):
                     0.036,
                     0.889 if k % 2 else 1.236,
                     1.658 if k % 2 else 2.231,
-                    vitre="7a9a94",
+                    vitre="75aa77",
                     bois="495853",
                     porte=k % 2 == 0,
                 )
-                baie(m, x, 3.231, 0.0, 0.892, 1.333, 0.0, "6996af")
+                baie(m, x, 3.231, 0.0, 0.821, 1.269, 0.0, "6996af")
+                tablette(m, x, 3.239, 0.0, 0.857)
             m.bloc((0, 4.899, 0.557), (12.66, 0.136, 1.154), "764c3b", BOIS)
+            gouttiere(m, -6.54, 6.49, 4.693, 1.338)
+            passage_couvert(m, s)
+            for x in (-6.036, -3.702, -1.288, 1.287, 3.68, 6.035):
+                m.poutre((x, 4.111, 0.044), (x, 4.716, 1.187), 0.135, "603929", BOIS)
+                m.poutre((x, 4.059, 0.024), (x, 4.742, 0.024), 0.207, "885934", BOIS)
+                m.poutre((x, 4.719, 1.348), (x, 6.642, 0.015), 0.095, "654637", BOIS)
+            for g in (-6.381, 6.381):
+                m.face([(g, 4.799, 0.0), (g, 4.799, 1.331), (g, 6.768, 0.0)], "74432e", BOIS)
+                m.poutre((g, 4.781, 1.364), (g, 6.831, 0.007), 0.112, "5a3f34", BOIS)
+            mur_vif(m, -6.109, 6.114, 2.433, 3.077, 0.0, "e4d6b7", 61)
             m.face(
                 [(-6.544, 4.761, 1.376), (6.487, 4.761, 1.376), (6.487, 6.817, 0.01), (-6.544, 6.817, 0.01)],
-                "b06955",
+                "9b4436",
                 TUILE,
             )
             if m.lisible:
                 for i in range(39):
                     x = -6.435 + i * 0.338
-                    m.fut((x, 4.804, 1.404), (x, 6.838, 0.014), 0.044, 0.044, "8d4636", TUILE, 6)
+                    m.fut((x, 4.804, 1.404), (x, 6.838, 0.014), 0.044, 0.044, "b97949", TUILE, 6)
     # Les souches se détachent sur le ciel de la place. Coiffe et
     # rangs de brique à lire depuis la rue, même de profil.
     for x, z in [(4.298, -1.837), (-4.18, -0.399)]:
@@ -591,6 +776,9 @@ def maison_droite(m):
     # au travers de sa croisée.
     with m.repere(x=-3.096, a=pi * 0.5):
         m.toit(9.068, 6.929, 6.769, 1.074, (TUILE, "754540", "684539"))
+    # Les ouvertures gardent l'axe des seuils. Les chaînes d'angle suivent la montée.
+    mur_vif(m, 4.713, 6.203, 1.215, 5.864, 4.32, "a0ac8d", 812)
+    mur_vif(m, 0.268, 1.642, 1.274, 3.915, 4.32, "99b79c", 341)
     x = 3.17
     z = 0.976
     w = 6.328
@@ -600,33 +788,55 @@ def maison_droite(m):
         # Croupe carrée légèrement concave, chaque pan reçoit des tiges.
         for k in range(4):
             with m.repere(a=k * pi / 2):
-                r = 3.537
+                r = 3.871
                 f = 9.468
-                h = 4.198
-                m.face([(-r, f, r), (r, f, r), (0, f + h, 0)], "662833", TUILE, [(0, 1.7), (2.4, 1.7), (1.2, 0)])
+                h = 4.701
+                # Le poinçon est décentré, les quatre noues partagent le même sommet.
+                sx = (1.174, 0.0, -1.174, 0.0)[k]
+                sz = (0.0, -1.174, 0.0, 1.174)[k]
+                m.face(
+                    [(-r, f, r), (r, f, r), (sx, f + h, sz)], "522132", TUILE, [(0, 1.7), (2.4, 1.7), (1.2, 0)]
+                )
                 m.poutre((-r, f, r), (r, f, r), 0.109, "503538", BOIS)
                 if m.lisible:
-                    for i in range(-13, 14):
+                    for i in range(-14, 15):
                         m.fut(
-                            (i * 0.259, f - 0.08, r + 0.112),
-                            (0.0, f + h, 0.097),
-                            0.073,
+                            (i * 0.266, f - 0.08, r + 0.112),
+                            (sx, f + h, sz + 0.024),
+                            0.079,
                             0.028,
-                            "a2626b",
+                            "b48187",
                             TUILE,
                             m.echelle(7, 4, 4),
                         )
-                baie(m, 0.0, 6.518, 3.444 if k % 2 == 0 else 3.183, 0.88, 1.53, 0.031, "5f9588")
-        m.fut((0, 13.553, 0), (0, 14.163, 0), 0.078, 0.011, "67645c", LAITON, 8)
+                baie(
+                    m,
+                    -0.319 if k == 0 else 0.0,
+                    6.21,
+                    3.444 if k % 2 == 0 else 3.183,
+                    1.218,
+                    1.97,
+                    0.031,
+                    "5f9588",
+                )
+        m.fut((1.174, 14.01, 0), (1.174, 14.563, 0), 0.078, 0.011, "67645c", LAITON, 8)
     for s in (-1, 1):
         with m.repere(z=s * 4.32, a=0 if s == 1 else pi):
-            baie(m, x * s, 0.041, 0.046, 1.938, 3.18, 0.905, "558786", "476664", True, True)
-            enseigne(m, x * s, 3.802, 0.0, 2.646, 0.621, True, "AUBERGE")
+            baie(m, x * s, 0.041, 0.046, 1.938, 3.18, 0.905, "427678", "476664", True, True)
+            if s == 1:
+                enseigne(m, x, 3.802, 0.0, 2.719, 0.792, True, "AUBERGE")
+            else:
+                bois_du_revers(m, -x, 3.872, 0.037, False)
             for t in (0.53,) if s == 1 else (0.53, -1.647, -4.331):
                 baie(m, t * s, 4.217, 0, 0.871, 1.354, 0.0, "65929a")
             for u in (-4.541, -1.754):
                 baie(m, u * s, 0.352, 0.032, 1.301, 2.012, 0.539, "567975")
-            m.bloc((4.923 * s, 2.651, 0.132), (0.419, 1.427, 0.161), "833448", ÉTOFFE)
+            m.bloc((4.923 * s, 2.651, 0.132), (0.526, 1.657, 0.161), "833448", ÉTOFFE)
+            if s == 1:
+                tablette(m, x - 0.319, 6.21, 0.107, 1.19)
+                m.poutre((5.782, 0.383, 0.18), (5.782, 8.981, 0.18), 0.107, "68634d", LAITON)
+                for y in (1.453, 3.666, 5.797, 8.204):
+                    m.bloc((5.782, y, 0.102), (0.178, 0.063, 0.323), "514436", BOIS)
             if m.lisible:
                 for i in range(4):
                     m.disque(4.923 * s, 2.208 + 0.291 * i, 0.226, 0.069, "d6bba1", ÉMAIL, n=8, h=0.009)
@@ -646,25 +856,158 @@ def maison_droite(m):
             baie(m, u, 4.946, 0.0, 0.972, 1.241, 0.0, "719c91")
 
 
-def ruelle(m, loin):
+def gouttiere(m, x0, x1, y, z, *, console=True):
+    """Le bandeau a une épaisseur, une joue et un canal creux en sous-face."""
+    m.poutre((x0, y, z), (x1, y, z), 0.097, "543528", BOIS, 0.149)
+    if not m.lisible:
+        return
+    m.fut((x0, y - 0.012, z + 0.09), (x1, y - 0.012, z + 0.09), 0.071, 0.071, "735440", LAITON, 9)
+    for k in range(ceil((x1 - x0) * 1.61)):
+        t = (k + 0.5) / ceil((x1 - x0) * 1.61)
+        x = x0 + (x1 - x0) * t
+        m.bloc((x, y + 0.026, z + 0.012), (0.087, 0.132, 0.197), "966442", BOIS)
+        if console:
+            m.poutre((x, y - 0.233, z - 0.298), (x, y - 0.064, z), 0.066, "774933", BOIS, 0.079)
+    if m.pres:
+        for i in range(ceil((x1 - x0) * 3.1)):
+            x = x0 + (i + 0.5) * (x1 - x0) / ceil((x1 - x0) * 3.1)
+            m.bloc((x, y + 0.081, z - 0.17), (0.227, 0.049, 0.46), "a36951", TUILE)
+
+
+def mur_vif(m, x0, x1, y0, y1, z, ton, semence):
+    """Plaques du vieux badigeon et assises plus sombres près de l'angle."""
+    if not m.lisible:
+        return
+    g = Random(semence)
+    for j in range(ceil((y1 - y0) / 0.24)):
+        x = x0
+        y = y0 + 0.239 * j
+        while x < x1 - 0.041:
+            l = min(x1 - x, g.uniform(0.271, 0.679))
+            if g.random() < (0.61 if (x == x0 or x + l > x1 - 0.14) else 0.164):
+                mat = melange(ton, g.uniform(0.849, 1.08))
+                m.taille_douce(
+                    (x + l * 0.5, y + 0.118, z + 0.003), (l - 0.017, 0.208, 0.039), mat, CHAUX, coupe=0.018
+                )
+            x += l
+
+
+def tablette(m, x, y, z, w):
+    m.taille_douce((x, y - 0.062, z + 0.137), (w + 0.316, 0.14, 0.399), "b49c81", GRÈS, coupe=0.032)
+    if m.lisible:
+        m.bloc((x, y - 0.146, z + 0.177), (w + 0.224, 0.059, 0.304), "8d775c", BOIS)
+        for k in (-1, 1):
+            m.poutre(
+                (x + k * w * 0.38, y - 0.363, z + 0.038),
+                (x + k * w * 0.38, y - 0.144, z + 0.297),
+                0.082,
+                "a19275",
+                GRÈS,
+            )
+
+
+def relieur(m):
+    """Grande baie bleue, corniche horizontale et trois croisées vertes. Le cartonnage
+    et les chambres donnent sur deux rues. Passage conservé devant la porte brune."""
+    with m.repere(x=-4.626, z=-0.037):
+        crepi(m, 4.542, 7.618, 7.191, "c6724c", 0.709, "9a876a")
+        m.bloc((0, 7.147, 0), (4.618, 0.198, 7.796), "874737", BLOC)
+        with m.repere(a=pi / 2):
+            m.toit(8.194, 4.755, 7.172, 1.752, (TUILE, "754036", "483331"))
+        for k in (-1, 1):
+            with m.repere(z=3.809 * k, a=pi if k < 0 else 0):
+                baie(m, 0.378, 0.029, 0.041, 1.35, 2.526, 0.11, "78432e", "563627", True, True)
+                baie(m, -1.34, 0.961, 0.036, 0.486, 1.011, 0.092, "392929")
+                for x in (-1.361, 1.266):
+                    baie(m, x, 4.143, 0.031, 0.618, 1.194, 0.047, "38402d")
+                    tablette(m, x, 4.168, 0.017, 0.687)
+                m.bloc((2.145, 3.535, 0.023), (0.227, 7.142, 0.177), "eee1c4", GRÈS)
+                m.bloc((-2.151, 3.548, 0.061), (0.212, 7.114, 0.146), "eee5cd", GRÈS)
+        with m.repere(x=-2.271, a=pi / 2):
+            for x in (-2.464, 0.024, 2.326):
+                baie(m, x, 0.938, 0.047, 0.762, 1.328, 0.167, "325956")
+                baie(m, x, 4.393, 0.027, 0.742, 1.269, 0.018, "4b6955")
+            gouttiere(m, -3.871, 3.882, 7.104, 0.173)
+    x0, x1 = -2.355, 9.534
+    with m.repere(x=(x0 + x1) / 2):
+        w = x1 - x0
+        crepi(m, w, 7.71, 7.591, "e3c18a", 0.814, "958265")
+        m.toit(w + 0.393, 8.432, 7.494, 2.036, (TUILE, "8b4536", "66342b"))
+        m.poutre((-w * 0.5 - 0.251, 9.541, 0), (w * 0.5 + 0.251, 9.541, 0), 0.154, "bc735a", TUILE)
+        if m.lisible:
+            for k in (-1, 1):
+                for i in range(39):
+                    x = -5.954 + i * 0.314
+                    m.fut(
+                        (x, 7.529, k * 4.226),
+                        (x, 9.533, k * 0.011),
+                        0.062,
+                        0.054,
+                        "a05941" if i % 3 else "b66748",
+                        TUILE,
+                        6,
+                    )
+            m.bloc((-3.75, 9.02, -1.638), (0.882, 2.948, 0.746), "bd9c7c", BLOC)
+            m.bloc((-3.75, 10.457, -1.638), (0.972, 0.192, 0.902), "9d7153", BLOC)
+    for k in (-1, 1):
+        with m.repere(z=3.855 * k, a=0 if k > 0 else pi):
+            gouttiere(m, x0 if k > 0 else -x1, x1 if k > 0 else -x0, 7.416, 0.329)
+            # Une évacuation à l'arête du mur, quatre agrafes et un bec contre le socle.
+            bx = 9.249 * k
+            m.fut((bx, 0.377, 0.151), (bx, 7.402, 0.151), 0.067, 0.067, "917555", LAITON, 8)
+            m.fut((bx, 0.388, 0.151), (bx, 0.221, 0.332), 0.072, 0.081, "896344", LAITON, 8)
+            for y in (0.481, 2.571, 5.167, 7.288):
+                m.bloc((bx, y, 0.122), (0.203, 0.072, 0.237), "684e41", BOIS)
+            for i, x in enumerate((2.139, 5.189, 7.978)):
+                baie(m, k * x, 4.55, 0.056, 1.387, 1.744, 0.0, ("4e9858", "5f8e51", "669951")[i], "634b30")
+                tablette(m, k * x, 4.541, 0.029, 1.4)
+                m.bloc((x * k, 6.367, 0.139), (1.71, 0.122, 0.259), "d9b786", GRÈS)
+            if k > 0:
+                baie(m, 0.369, 0.052, 0.022, 2.158, 2.663, 0.164, "5192bd", "425c75", True, True)
+                for x in (2.65, 4.041, 5.552):
+                    baie(m, x, 1.12, 0.071, 0.548, 1.037, 0.018, "607d4c", "5c4936")
+                    tablette(m, x, 1.139, 0.053, 0.541)
+                mur_vif(m, -2.323, -1.001, 1.17, 6.956, 0.0, "dab479", 1988)
+                mur_vif(m, 6.53, 9.345, 1.132, 3.572, 0.0, "d9b68a", 1049)
+                m.bloc((7.243, 2.504, 0.152), (2.587, 0.703, 0.244), "f3e7c4", GRÈS)
+                if m.lisible:
+                    for s in (-1, 1):
+                        m.bloc((7.24 + s * 1.117, 2.529, 0.29), (0.046, 0.606, 0.039), "85432d", BOIS)
+                    for j in range(11):
+                        x = 6.3 + 0.187 * j
+                        m.bloc((x, 2.534, 0.293), (0.117, 0.299 + 0.089 * sin(j * 3), 0.038), "b49162", ÉTOFFE)
+            else:
+                for x in (-6.902, -3.546, -0.166):
+                    baie(m, x, 0.541, 0.041, 1.257, 1.829, 0.067, "486557")
+            if m.lisible:
+                x = -1.98 * k
+                m.poutre((x, 0.963, 0.093), (x, 7.277, 0.093), 0.137, "c69c61", BOIS)
+    with m.repere(x=x1, a=-pi / 2):
+        for x in (-2.329, 0.0, 2.326):
+            baie(m, x, 1.435, 0.059, 0.863, 1.148, 0.331, "656949")
+            baie(m, x, 4.387, 0.053, 0.938, 1.389, 0.03, "536855")
+            tablette(m, x, 4.39, 0.041, 0.934)
+        baie(m, 0.0, 7.831, 0.236, 0.66, 1.091, 0.267, "403327")
+        mur_vif(m, -3.41, 3.42, 3.054, 4.056, 0, "e4bd8e", 1309)
+
+
+def cantons(m):
     # Les différentes pentes de couverture laissent voir les attiques
     # et des pans de pignon en profondeur derrière la place.
-    tons = ("e7e1ca", "df9866", "e2ba80") if not loin else ("f2ebd5", "ddc9ac", "efd8ca")
+    tons = ("f2ebd5", "ddc9ac", "efd8ca")
     for j in range(3):
         w = 4.553
-        d = 8.522 if loin else 7.676
-        h = (11.63, 14.173, 12.019)[j] if loin else (5.827, 6.526, 7.264)[j]
+        d = 8.522
+        h = (12.96, 15.212, 13.716)[j]
         with m.repere(x=(j - 1) * 4.597, z=(j - 1) * 0.063):
             crepi(m, w, d, h, tons[j], 1.017, "989275" if j == 1 else "b09c7f")
-            if j == 2 or loin and not j:
+            if j != 1:
                 with m.repere(a=pi / 2):
                     m.toit(
                         d + 0.403, w + 0.369, h - 0.053, 2.026, (TUILE, "98574b" if j else "71514c", "533b34")
                     )
-            elif j == 1:
-                m.toit(w + 0.205, d + 0.78, h - 0.035, 1.912, (TUILE, "bc6752", "834a38"))
             else:
-                m.bloc((0, h - 0.05, 0), (w + 0.219, 0.178, d + 0.369), "bc6c4a", GRÈS)
+                m.toit(w + 0.205, d + 0.78, h - 0.035, 1.912, (TUILE, "bc6752", "834a38"))
             m.bloc((1.275, h - 0.012, -0.671), (0.661, 3.322, 0.719), "cfb9a2", BLOC)
             for s in (-1, 1):
                 with m.repere(z=s * d * 0.5, a=pi if s < 0 else 0):
@@ -686,7 +1029,7 @@ def ruelle(m, loin):
                     else:
                         for k in (-1, 1):
                             baie(m, k * 1.026, 0.321, 0.032, 1.495, 2.284, 0.661, "3f7666")
-                    for k in range(int(h / 3) - 1 if h > 8 else 1):
+                    for k in range(int(h / 3) - 1):
                         for u in (-0.99, 1.043):
                             baie(
                                 m,
@@ -854,18 +1197,31 @@ def dallage(m):
     x = 182.626
     j = 0
     while x < 213.211:
-        u = min(213.278, x + g.uniform(0.591, 0.813))
+        u = min(213.278, x + g.uniform(0.734, 1.37))
         z = -3081.279
         while z < -3054.421:
-            v = min(-3054.361, z + (g.uniform(1.026, 1.658) if z > -3081.1 or j % 2 else 0.716))
+            v = min(-3054.361, z + (g.uniform(1.364, 2.621) if z > -3081.1 or j % 2 else 0.716))
             if u - x > 0.064 and v - z > 0.065:
                 ton = melange(
-                    g.choice(["dfcbb1", "e5d7b6", "ebdcbf", "d4c6a9", "d5c9b0", "e4d7c0", "cec4b1"]),
-                    g.uniform(0.777, 1.036),
+                    g.choice(
+                        [
+                            "dfcbb1",
+                            "e5d7b6",
+                            "ebdcbf",
+                            "d4c6a9",
+                            "d5c9b0",
+                            "e4d7c0",
+                            "cec4b1",
+                            "dbc6b5",
+                            "c6c2a4",
+                            "e8c1ad",
+                        ]
+                    ),
+                    g.uniform(0.683, 1.067),
                 )
                 h = 0.051 + g.uniform(0.0, 0.005)
                 if z > -3068.6 or x < 187.6 or u > 211.6 or v < -3079.93:
-                    quart(m, g, x, z, u, v, h, ton, nu=g.uniform(0.026, 0.071), retrait=0.011)
+                    quart(m, g, x, z, u, v, h, ton, nu=g.uniform(0.075, 0.161), retrait=0.021)
             z = v
         x = u
         j += 1
@@ -1064,66 +1420,6 @@ def panache(m, g, x, z, h, b, y=0.063):
                 m.face([p, b0, q, b1], col, FRUIT, tons=[melange(col, 0.482), col, melange(col, 1.311), col])
 
 
-def tilleul(m, g):
-    # Le tronc et le premier ordre des branches relèvent toujours du semis.
-    # Autour du bois existant, limiter les rameaux au pourtour de la couronne.
-    with m.repere(193.2, 0, -3074.65):
-        fourches = []
-        for i in range(13):
-            a = tau * (i + 0.083 * sin(i * 1.7)) / 13
-            c, s = cos(a), sin(a)
-            r = 3.951 + 1.403 * abs(c) + 0.93 * sin(7.0 * a)
-            y = 8.783 + 0.638 * sin(3.0 * a + 0.5) + 1.23 * abs(c)
-            # Éclaircie entre la pointe du pignon et le dessous de la ramure.
-            if c < -0.42:
-                y += (-c - 0.42) * 2.12
-                r *= 1.0 - 0.41 * (-c - 0.42)
-            w = 2.184 + 0.428 * sin(i * 4.3)
-            bas = (1.739 * c + 0.895, 4.981 + 0.884 * cos(a * 3.0), 1.739 * s - 0.196)
-            milieu = (0.643 * r * c + 0.468, y - 2.14, 0.643 * r * s - 0.134)
-            bout = (r * c, y - 0.651, r * s)
-            fourches.extend([milieu, bout])
-            m.fut(bas, milieu, 0.151, 0.099, "665337", TRONC, m.echelle(9, 7, 5))
-            m.fut(milieu, bout, 0.105, 0.032, "78674b", TRONC, m.echelle(8, 6, 4))
-            cime(
-                m,
-                g,
-                (r * c, y, r * s),
-                (w, 2.371, w * 0.795),
-                ("547842", "3f662b", "799f4b", "49712e")[i % 4],
-                812,
-            )
-        # Les branches extérieures se divisent en trois bouquets plus
-        # clairs. De petites trouées restent entre les ombelles.
-        for i in range(27):
-            a = tau * (i + 0.38) / 27
-            c, s = cos(a), sin(a)
-            r = 5.394 + 1.193 * abs(c) + 0.817 * sin(5 * a)
-            y = 7.832 + 0.789 * sin(4 * a + 1.0) + 1.228 * abs(c) - 0.864 * max(0.0, c)
-            w = 1.284 + 0.234 * sin(i * 2.3)
-            if c < -0.24:
-                r *= 1.0 - 0.289 * (-c - 0.24)
-                y += 1.601 * (-c - 0.24)
-                w *= 0.817
-            if c > 0.41 and s > 0.14:
-                y += 0.692 * c
-                w *= 1.024
-            bout = (r * c, y, r * s)
-            bas = min(fourches, key=lambda p: sum((v - w) ** 2 for v, w in zip(p, bout)))
-            m.fut(bas, bout, 0.076, 0.026, "61553c", TRONC, m.echelle(8, 5, 4))
-            cime(m, g, bout, (w, 1.027, w * 0.809), ("77ab58", "6c923e", "587a31", "a7bf5e")[i % 4], 244)
-        for i in range(6):
-            a = tau * i / 6
-            cime(
-                m,
-                g,
-                (4.36 * cos(a), 11.383 + sin(i * 4.0) * 0.569, 4.41 * sin(a)),
-                (2.626, 2.029, 2.471),
-                "87a84a",
-                344,
-            )
-
-
 def pelouse(m):
     for i, p in enumerate(TAPIS):
         q = TAPIS[(i + 1) % len(TAPIS)]
@@ -1149,8 +1445,8 @@ def pelouse(m):
         q = PETIT[(i + 1) % len(PETIT)]
         m.face([centre, (p[0], 0.087, p[1]), (q[0], 0.087, q[1])], "afe05b", PATE)
         couronnement(m, PETIT, i, 0.148, 0.113, "daceb2")
-    g = Random(312)
-    tilleul(m, g)
+    ramure(m, cime)
+    pepites(m)
     for i, (x, z, h, r) in enumerate(BUIS):
         # Quelques rameaux bas relient les bouquets sans élargir les troncs.
         ampleur = 1.132 if i in (0, 1, 2, 4, 5, 14, 15) else 1.023
@@ -1295,6 +1591,89 @@ def loge_haute(m):
                         baie(m, u, 10.122, 0, 0.498, 0.894, vitre="63564d")
 
 
+def maison_du_quai(m):
+    """Petit corps de garde du quai. Les volets se rabattent vers l'eau."""
+    with m.repere(6.874, 0.0, 9.301):
+        crepi(m, 3.682, 4.37, 4.668, "d8cfaa", 1.483, "94876c")
+        with m.repere(a=pi / 2):
+            m.toit(4.834, 4.174, 4.612, 2.52, (TUILE, "8b473a", "4a312c"))
+            m.poutre((-2.381, 7.144, 0), (2.381, 7.144, 0), 0.172, "7a4137", TUILE)
+        for k in (-1, 1):
+            with m.repere(z=2.185 * k, a=pi if k < 0 else 0):
+                for i in (-1, 1):
+                    m.poutre((i * 1.912, 4.656, 0.273), (0, 7.086, 0.273), 0.145, "56362b", BOIS)
+                    m.bloc((1.518 * i, 4.346, 0.111), (0.143, 0.723, 0.264), "765041", BOIS)
+                baie(m, 0.133, 4.693, 0.245, 0.713, 1.005, 0.0, "393233")
+                baie(m, -0.271, 2.498, 0.021, 1.081, 1.636, 0.0, "51443b", "7f4e3b")
+                baie(m, -0.246, 0.51, 0.035, 0.969, 1.355, 0.231, "65503b", "543d2e")
+                if m.lisible:
+                    for s in (-1, 1):
+                        m.bloc((-0.271 + s * 0.835, 3.289, 0.102), (0.481, 1.681, 0.098), "84583b", BOIS)
+                        for j in range(7):
+                            m.bloc(
+                                (-0.271 + s * 0.835, 2.677 + 0.204 * j, 0.154),
+                                (0.393, 0.095, 0.061),
+                                "553e31",
+                                BOIS,
+                            )
+                        for y in (2.665, 3.986):
+                            m.bloc((-0.271 + s * 0.771, y, 0.193), (0.492, 0.056, 0.046), "44372c", LAITON)
+                            m.boule(
+                                (-0.271 + s * 0.866, y, 0.223), (0.023, 0.026, 0.023), "c18138", LAITON, 7, 3
+                            )
+                for k2 in range(4):
+                    m.bloc((0.744, 0.544 + 0.251 * k2, 0.049), (0.456, 0.137, 0.106), "8a6743", BOIS)
+            with m.repere(x=1.841 * k, a=-k * pi * 0.5):
+                m.bloc((0, 3.973, 0.0), (4.421, 0.21, 0.21), "795335", BOIS)
+                for u in (-1.766, 0.0, 1.764):
+                    m.poutre((u, 3.826, 0.114), (u, 4.634, 0.258), 0.122, "594736", BOIS)
+                if k == 1:
+                    baie(m, 0.658, 0.023, 0.029, 1.38, 2.365, 0.29, "714f35", "513a2e", True, True)
+                    baie(m, -1.207, 1.391, 0.037, 0.433, 1.09, 0.114, "53453b")
+                else:
+                    baie(m, 0.0, 0.914, 0.033, 0.906, 1.281, 0.343, "5b8084")
+                    # Disque de marée et main mécanique, bien visibles de la rue.
+                    m.disque(0, 3.122, 0.051, 0.618, "5b4332", BOIS, n=20, h=0.107)
+                    m.disque(0, 3.122, 0.137, 0.517, "cab182", ÉMAIL, n=22, h=0.052)
+                    if m.lisible:
+                        for i in range(16):
+                            a = tau * i / 16
+                            m.poutre(
+                                (0.424 * cos(a), 3.122 + 0.424 * sin(a), 0.171),
+                                (0.511 * cos(a), 3.122 + 0.511 * sin(a), 0.171),
+                                0.033,
+                                "533829",
+                                BOIS,
+                            )
+                        m.poutre((-0.07, 3.078, 0.201), (0.35, 3.417, 0.201), 0.053, "583227", BOIS)
+                        m.disque(0, 3.122, 0.229, 0.093, "b37743", LAITON, n=10, h=0.054)
+
+
+def resserre(m):
+    """La dernière arcade cache les pelles et les claies du fournil."""
+    with m.repere(5.41, 0, 1.698):
+        crepi(m, 2.38, 1.921, 5.73, "e7dfd1", 0.854, "a89d8b")
+        m.bloc((0, 5.746, 0), (2.561, 0.266, 2.159), "ba6746", BLOC)
+        m.bloc((0, 5.931, 0), (2.654, 0.104, 2.3), "d99977", TUILE)
+        baie(m, -0.089, 0.365, 1.008, 1.805, 2.198, 0.782, "456b4d", "493a29")
+        baie(m, -0.096, 3.948, 0.967, 0.472, 0.983, vitre="574844")
+        if m.lisible:
+            for j in range(8):
+                m.bloc(
+                    (-0.889 + j * 0.226, 1.101, 1.109),
+                    (0.169, 0.774, 0.071),
+                    ("5d6842", "696340", "64412f")[j % 3],
+                    BOIS,
+                )
+            for h in (0.832, 1.445):
+                m.bloc((-0.099, h, 1.181), (1.786, 0.075, 0.088), "694733", BOIS)
+        with m.repere(x=1.19, a=-pi * 0.5):
+            baie(m, 0.054, 0.03, 0.063, 1.152, 2.232, 0.244, "674230", "503526", True)
+            baie(m, 0.141, 3.936, 0.041, 0.684, 0.832, vitre="566359")
+        with m.repere(z=-0.966, a=pi):
+            baie(m, 0.0, 3.794, 0.044, 0.811, 0.969, vitre="566359")
+
+
 def lieu(m):
     if m.code == "FontaineTilleul":
         fontaine(m)
@@ -1308,11 +1687,15 @@ def lieu(m):
         loge_haute(m)
     elif m.code == "PainChaud":
         boulange(m)
+        resserre(m)
     elif m.code == "TolPignon":
         maison_gauche(m)
     elif m.code == "TolBeffroi":
         maison_droite(m)
-    elif m.code in ("LogisTerrasse", "Cantons"):
-        ruelle(m, m.code == "Cantons")
+        maison_du_quai(m)
+    elif m.code == "LogisTerrasse":
+        relieur(m)
+    elif m.code == "Cantons":
+        cantons(m)
     else:
         raise KeyError(m.nom)

@@ -9,6 +9,16 @@ const MAX_BLOC := 393216
 const TRONCS := 20
 const PIERRES := 4
 
+# Le pied et les ombres restent dans le semis. La place porte le tronc et
+# les feuilles pour les trois distances. Les cimes regroupées ont perdu leur nom.
+const TILLEUL := 14
+const FONTAINE := Vector2(3027.2,-3292.65)
+static func case_de_place(cle:Vector3i,largeur:int) -> bool:
+	return cle.x==floori(FONTAINE.x/largeur) and cle.z==floori(FONTAINE.y/largeur)
+
+static func arbre_de_place(x:float,z:float) -> bool:
+	return absf(x-FONTAINE.x)<.015 and absf(z-FONTAINE.y)<.015
+
 var index := PackedInt32Array()
 var cases := PackedInt32Array()
 var noms := 0

@@ -380,9 +380,6 @@ func _monter(i: int,niveau: int) -> bool:
 		objet.material_override=rues.obtenir(banques[j],monde,options)
 		_ombre(objet,niveau)
 		noeud.add_child(objet)
-		if nom.begins_with("Verger_"):
-			# Les grosses fourches rejoignent le fût à chaque relais de la couronne.
-			preload("res://plateau/rameaux.gd").tilleul(noeud,monde,objet.material_override,Vector2(3027.2,-3292.65))
 		if nom.begins_with("Eolienne"):
 			for k in n:
 				_meunerie(noeud,Atelier.pose(lignes,k*16),niveau,nom)

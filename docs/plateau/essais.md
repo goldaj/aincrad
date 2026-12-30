@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Place du tilleul · 30 décembre 2026
+
+**Question.** Retrouve-t-on à la fois le point de vue du marché, le porche en retrait et les buis éclairés sans déplacer le décor entre les plans ? Comparer les trois [vues privées de l’épisode 2 et les angles](bati.md#le-jardin-et-le-porche-de-tolbana) en Équilibré à 1 280 × 720, avec la référence à gauche. Revenir au sol à 1,67 m. Regarder les dos, les passages entre les maisons, le retour le long du quai et les raccords du marché, puis le même terrain au couchant.
+
+| Contrôle | Constat |
+| --- | --- |
+| Cadrage en 960 × 540 | 21 repères annotés. À géométrie finale identique, la cote antérieure donne une erreur quadratique pondérée par coordonnée de 10,15 px. La nouvelle donne 5,16 px. Les calculs utilisent des arrondis de dessin et des poids de 0,31 à 1,755. Les cinq points du relieur ont un poids nul. Sur ces témoins, trois croisées et le seuil restent à moins de 6 px de leur cible. L’écart du versant est de 22,75 px. Les tolérances de reprise sont propres à ce dessin. |
+| Outil | [Calage](../../outils/plateau/caler_regard.py) avec et sans décentrement, essai sur dix couples de poses synthétiques avec axe bloqué et point aberrant. La médiane des autres résidus baisse avec le seuil robuste dans les dix cas. Dix résultats de l’ancien modèle à sept paramètres sont retrouvés, huit entrées invalides rejetées. Les [points de contrôle](../../outils/plateau/alignements.json) permettent de mesurer le cadrage enregistré sans réajuster l’œil. |
+| Visibilité | Un tronc générique se superposait au modèle. Le pied et les ombres restent dans la plantation, la forme visible est portée par le verger aux trois distances. Les retours depuis le quartier et les vues lointaines à plus de 90 et 300 m montrent les raccords. Dans le contrôle, une matière étrangère ou un pied décalé font échouer chacun des trois niveaux. |
+| Sol et charpentes | 430 909 axes et 25 443 implantations. Le premier contrôle confondait les trois représentations du tronc avec les toits. Après séparation du bois et des feuilles du sujet raccordé, trois raccords vérifiés et aucun contact de charpente sur 540 voisinages et 666 proximités de couronne. La vérification finale du maillage du tilleul conserve les trois ancrages. 154 122 touffes dans 110 cases, écart d’appui maximal de 0,129 mm. Les 24 cases modifiées du semis proche restent autour du tilleul. |
+| Parcours | 36 sondes réussies avec le détour de la fontaine dans les deux sens et retour au départ. Le point de contrôle sous les lanternes était trop près du muret. Recul de 65 cm et vérification de l’appui. Les 202 contrôles communs passent. Les trois registres d’abords des moulins sont à jour, les vues depuis le fournil et le chemin de ronde du carillon passent 128 vérifications. |
+
+L’écart numérique s’applique aux coordonnées relevées dans la référence. Un recouvrement, une couleur, un changement de volume autour d’un repère ou l’effet d’un éclairage restent à juger à l’œil. Les silhouettes humaines du dessin ne font pas partie du décor. Les références et les prises de travail restent hors du dépôt public.
+
 ## Moulins de Tolbana · 30 décembre 2026
 
 **Question.** Peut-on atteindre les machines, voir les trois jeux d’ailes et redescendre sans accroc dans chacune des tours ? La [méthode de reconstruction](../../outils/README.md#ouvrir-une-tour-de-meunier) sépare appuis, géométrie visible et poses des abords. La [planche de la fontaine](bati.md#du-four-au-rouet-des-moulins) ne montre pas les chambres de travail.

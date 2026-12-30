@@ -857,6 +857,10 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 30 décembre 2026.** Sur `decors/001-interieurs`, j’ai ouvert les [trois moulins de Tolbana](../plateau/passages.md#moulins-de-tolbana). Le carillon et la place sont attestés. Le fournil, l’huilerie et la papeterie sont des choix du projet. Les ailes reprennent la phase des bâtiments depuis le mécanisme de rue. J’ai repris la pente de l’huilerie, la hauteur des passerelles du pavillon vues de l’intérieur et l’ancrage des feuilles de dix perrons. Les [contrôles](../plateau/essais.md#moulins-de-tolbana--30-décembre-2026) couvrent notamment les douze volées et les trois galeries. Les fiches, le registre du 001, ses contrôles et les outils de comparaison accompagnent ce lot, sans changement de la distribution Windows. La place du tilleul et ses maisons viennent ensuite.
 
+**Utilisateur · 30 décembre 2026.** Demande de pouvoir reprendre après 2 h si le quota disponible interrompt le travail en cours.
+
+**Assistant · 30 décembre 2026.** Note l’état de reprise dans le dossier du chantier sur D: et précise les limites d’une reprise après une coupure complète. Sur `decors/001-interieurs`, reprise de la [place du tilleul](../plateau/bati.md#le-jardin-et-le-porche-de-tolbana), des maisons de la place, du quai, des jets, de l’étal et de la contre-allée. Comparaison des trois plans de l’épisode 2 fournis. Le [contrôle](../plateau/essais.md#place-du-tilleul--30-décembre-2026) distingue les repères d’ajustement des témoins, et le bois du tilleul de la charpente des maisons. L’accès aux intérieurs de l’auberge et des boutiques suit ce lot.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

@@ -155,6 +155,18 @@ Si seuls les repères et les vues changent, l’option `--reperes` après le che
 
 **Régler une perspective.** Le [calage de caméra](plateau/caler_regard.py) ajuste localement position, lacet, inclinaison, focale et roulis aux points 3D repérés sur une planche fournie. `python outils/plateau/caler_regard.py reperes.json --detail` lit un objet par vue. Les clés `cadre`, `camera`, `bornes` et `points` sont précisées dans l’aide. Une paire de bornes identiques verrouille une valeur. Au moins un relevé de plus que d’inconnues facilite le contrôle. Commencer par les lignes de fuite, puis les angles du seuil, les bases des piles ou les bords d’une table. Garder le résultat métrique dans la recette après examen à gauche du plan d’origine et à droite du rendu en jeu. La moyenne quadratique pondérée en pixels mesure l’accord des repères choisis. Elle ne juge pas les matières et ne démontre ni les dimensions d’origine ni l’accès réel à la vue.
 
+La forme `[x,y,z,lacet,site,champ,roulis,décentrement]` décrit une prise décentrée de rue. Préciser aussi la huitième paire de bornes entre 0 et 1. La forme à sept paramètres reste utilisable pour les prises d’intérieur. Pour chaque point, saisir les trois positions mondiales puis les deux coordonnées du dessin, en pixels depuis le haut gauche. Une seule des deux coordonnées d’image peut rester inconnue. Le sixième nombre facultatif est le poids. Un zéro met de côté un témoin indépendant du réglage. `robustesse` en pixels limite l’influence d’une mesure isolée pendant le calcul. Le bilan conserve les écarts pondérés d’origine.
+
+Trois commandes contrôlent des choses différentes.
+
+```powershell
+python outils/plateau/caler_regard.py outils/plateau/alignements.json --detail --verifier
+python outils/plateau/caler_regard.py outils/plateau/alignements.json --axes outils/plateau --verifier
+python outils/plateau/preparer_regards.py
+```
+
+La première recalcule une position. La deuxième lit le champ, le décentrement et les coordonnées déjà retenues sans les réajuster. Les deux vérifient `tolerance` sur l’erreur quadratique pondérée par coordonnée et `limite_temoins` sur la plus grande distance non pondérée d’un témoin à sa cible. Pour une nouvelle vue, noter dans [le relevé](plateau/alignements.json) la taille originale du cadre, la source, les points et leurs noms dans le même ordre. Actualiser les coordonnées 3D quand la géométrie change. Une nouvelle cible nécessite un nouveau relevé du dessin. La troisième commande vérifie le lien avec les repères de carte. Revoir enfin la scène en jeu aux angles accessibles. Les fichiers d’atelier ne créent aucun mode de jeu supplémentaire.
+
 **Techniques reprises.** Le [maillage indexé de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) éclaire la séparation des normales et des coordonnées de texture. Les [matériaux 3D](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) motivent le choix de surfaces opaques pour les baies et les lettres. La [matière spatiale](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) porte les veines et les reflets en coordonnées locales. L’[environnement](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) adoucit le changement de lumière dans la porte blanche. Les guides du [chargement en arrière-plan](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) et des [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) servent à séparer les porches du volume intérieur et la surface visible de la rampe continue.
 
 ### Reprendre un passage sous une maison

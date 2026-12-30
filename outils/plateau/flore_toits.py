@@ -65,11 +65,31 @@ def verifier_rameaux(jeu, lignes, genres, poses, niveaux):
     return ecarts
 
 
+def verifier_greffe(nom, tri, mat, axe, r):
+    """Un tronc inclus dans la banque du lieu remplace la forme du semis.
+    Exiger du bois à son pied et une couronne. Une traverse de toiture,
+    même prise dedans, reste candidate comme pour tout autre sujet.
+    """
+    if mat is None or mat.shape != tri.shape[:2]:
+        raise ValueError(f"{nom} · table de matières absente")
+    bois = np.all(np.isclose(mat, 5.), axis=1)
+    feuilles = np.all(np.isclose(mat, 10.), axis=1)
+    bas = tri[bois].reshape(-1, 3)
+    proches = bas[(bas[:,1] > .06) & (bas[:,1] < 1.36)]
+    pieds = np.linalg.norm(proches[:,[0,2]]-axe, axis=1)
+    if (not len(pieds) or pieds.min() > r or bas[:,1].max() < 7. or not feuilles.any() or
+            tri[feuilles,:,1].max() < 9.):
+        raise ValueError(f"{nom} · greffe non raccordée au pied du semis")
+    return bois | feuilles
+
+
 def verifier_toits(jeu, lignes, genres):
     """Le rectangle des piliers laisse passer la marche. Le toit reste plein."""
     prototypes = {}
+    matieres = {modele("Verger", j): None for j in range(3)}
+    greffes = Counter()
     for path in (jeu / "art").glob("bati-*.glb"):
-        prototypes.update(lire(path))
+        prototypes.update(lire(path, matieres=matieres))
     poses = plan()
     niveaux = altitudes(poses)
     arbres = np.flatnonzero(genres < SOL0)
@@ -118,6 +138,10 @@ def verifier_toits(jeu, lignes, genres):
                 candidat = ((borne1[:,0] >= (a-rayon0)/sx) & (borne0[:,0] <= (a+rayon0)/sx) &
                             (borne1[:,2] >= (b-rayon0)/sz) & (borne0[:,2] <= (b+rayon0)/sz) &
                             (borne1[:,1] >= bas/sy) & (borne0[:,1] <= haut/sy))
+                if (nom in matieres and NOMS[genres[arbres[i]]] == "Tilleul" and
+                        abs(x[i]-193.2) < .015 and abs(z[i]+3074.65) < .015):
+                    candidat &= ~verifier_greffe(nom, tri, matieres[nom], (a/sx, b/sz), rayon0)
+                    greffes[nom] += 1
                 if not candidat.any():
                     continue
                 faces = tri[candidat] * p.echelle
@@ -130,5 +154,7 @@ def verifier_toits(jeu, lignes, genres):
                 if d <= rayon0:
                     contacts.append((nom, p.nom, float(p.x), float(p.z), int(arbres[i]),
                                      NOMS[genres[arbres[i]]], float(x[i]), float(z[i]), float(d), float(rayon0)))
-    print(f"{len(arbres)} axes, {len(poses)} implantations, {tests} couples de proximité, {len(contacts)} contacts.")
+    if greffes != Counter(matieres.keys()):
+        raise ValueError(f"Greffe du tilleul attendue une fois par niveau de détail, obtenu {greffes}")
+    print(f"{len(greffes)} raccords tronc-semis, {len(arbres)} axes, {len(poses)} implantations, {tests} couples de proximité, {len(contacts)} contacts.")
     return contacts + verifier_rameaux(jeu, lignes, genres, poses, niveaux)
