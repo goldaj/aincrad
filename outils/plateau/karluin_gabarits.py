@@ -5,7 +5,7 @@ les triangles visibles, y compris si aucun sommet ne tombe dans la boîte.
 Les boîtes décrivent des passages intérieurs, dans le sens du regard.
 """
 from pathlib import Path
-from math import sin,cos
+from math import sin,cos,pi
 import json
 import mmap
 import struct
@@ -74,6 +74,16 @@ def verifier():
         ("Palier du treuil",(18.52,-3.39,115.121),(20.13,-1.693,116.417)),
         ("Quai central",(-.912,-8.633,87.512),(.912,-6.947,94.041)),
     ])
+    # Même passage vérifié contre l'architecture puis contre le mobilier.
+    # Dans ce repère la dernière colonne suit le nord, vers la rue.
+    for cle in ("couronne","patisserie"):
+        eprouver(cle,pi/2,[
+            ("Seuil de la boutique",(2.381,.073,3.664),(4.44,2.127,7.369)),
+            ("Porte de la galerie",(-1.102,.074,-6.79),(1.122,2.151,-2.974)),
+            ("Entre les tables",(-.774,.082,-8.591),(.785,2.118,2.947)),
+            ("Sortie de la galerie",(.755,.083,-7.858),(9.114,2.036,-6.822)),
+            ("Vers le comptoir",(-.063,.093,1.39),(3.897,2.057,2.797)),
+        ],(145.,21.78,-84.))
 
 
 if __name__=="__main__":

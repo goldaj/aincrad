@@ -87,6 +87,7 @@ func profondeur_locale(q:Vector3) -> float:
 
 func abrite(q:Vector3) -> bool:
 	if profondeur_locale(q)>.24: return true
+	if absf(q.x-145.)<8. and q.z>-89.436 and q.z< -74.439 and q.y<25.406: return true
 	if absf(q.x-285.)<10. and absf(q.z-3160.)<8.5 and q.y<37.4: return true
 	if absf(q.x-334.)<9. and absf(q.z-3800.)<8. and q.y<28.: return true
 	return false

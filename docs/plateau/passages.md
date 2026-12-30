@@ -811,6 +811,13 @@ Les [contreforts](../../sources/plateau/ContrefortsDeLaMine005.blend) tiennent l
 Au sud, la [grande bascule](../../sources/plateau/GrandeBascule005.blend) est un ajout du projet. Les quatre volées filent le long de la façade, tournent à l’est et reviennent sur la galerie ouverte. À 53,4 m d’altitude, les plateaux de cuivre et les poids d’étalonnage s’abritent sous la charpente. La lisse nord donne sur l’ensemble de la carrière. Le départ **Mananarena** se trouve sur ce balcon. Le parcours à pied commence au repère **La bascule**. Laisser au moins une travée de circulation en bordure des appareils. Leur usage et les pièces derrière les fenêtres restent à définir.
 
 
+### Le café de la couronne
+
+Le [passage de Scherzo à Mananarena](../sources/progressive-4.md) signale un café discret dans le bourg minier. L010 vient de la traduction anglaise. Le [repère de la V1](../cartes/005-v1/donnees/reperes.csv) propose le côté nord-est de la cuvette. Il n’y a pas de planche du mobilier identifiée. L’enseigne en faïence, la [salle traversante](../../sources/plateau/CafeDeLaCouronne005.blend), la marqueterie et la galerie sont des inventions du projet.
+
+Deux arches permettent de passer de la rue au balcon. La différence de niveau se rattrape par des lames posées en pente devant la porte et à la sortie est. Côté foyer, des chenets retiennent les braises derrière les plateaux de pâtisseries. La réserve de thé occupe le mur opposé. Sur la véranda, les tables restent à l’abri des bannes. Entre les rampes et les premiers plans de [vaisselle](../../outils/plateau/karluin_tasses.py), conserver le passage et le dégagement de la porte du fond. Les assises, les couverts, le four et les robinets sont décoratifs. L’arrivée en salle laisse la rue et les maisons du gradin voisin chargées.
+
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

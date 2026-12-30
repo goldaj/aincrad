@@ -17,6 +17,7 @@ SCENES_005 = {
     "corons": "MaisonsDeMananarena005",
     "bascule": "GrandeBascule005",
     "gradins": "ContrefortsDeLaMine005",
+    "cafe": "CafeDeLaCouronne005",
 }
 
 

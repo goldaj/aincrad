@@ -89,6 +89,15 @@ Le relevé des formes d’appui et la relecture personnelle de l’image sont co
 - La conduite d’essai distingue les défauts de franchissement et ceux de la composition. Les cours, la végétation, le café et les liens avec le paysage restent en chantier.
 
 
+### Le café traversant
+
+Le [café de Mananarena](passages.md#le-café-de-la-couronne) tient dans l’emprise de 16 × 10,88 m, prolongée côté fosse par 4,46 m de galerie. Dans le tutoriel Godot sur [l’éclairage et les ombres](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html), les sections sur la portée et l’atténuation des sources ponctuelles ont servi à distinguer le foyer de la lumière diffuse du comptoir. Les gâteaux et les tasses ont leur propre [source éditable](../../outils/plateau/karluin_tasses.py).
+
+- `--karluin --vues=612,655,656 --revers --carte --album` donne 54 contrôles sans écart pour les trois premières vues et leurs contrechamps. Le premier essai à pied enregistrait huit chocs dans chaque sens sur la terrasse, tandis que la boucle de la rue et l’impasse des tables passaient déjà.
+- La [sonde des volumes visibles](../../outils/plateau/karluin_gabarits.py) a localisé la table de droite et repéré ensuite des pétales en relief au-dessus du sol de la salle. Après déplacement du guéridon et pose de la rosace à plat, les cinq gabarits passent sur 107 832 triangles du bâtiment et 93 082 du mobilier. `--karluin --trajets --voies=cafe,veranda` passe les neuf vérifications. Traversée de 45,05 m, retour de 45 m, détour jusqu’aux tables en 7,96 m puis 7,92 m.
+- Quatorze vues de travail de jour puis les mêmes au couchant, 45 contrôles réussis à chaque visite. Reprise des chenets, des braises et des becs au-dessus des tasses entre les deux séries. L’essai du soir utilise le 004 à `39bf83c6`. Les abords du bourg font l’objet d’un autre contrôle.
+
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

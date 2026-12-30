@@ -494,6 +494,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 21 h 42** — Place les [240 maisons de la cuvette](../plateau/passages.md#les-gradins-de-mananarena), l’escalier de pesage et le panorama de la bascule au sud. Après les premiers essais dans les deux sens, prolonge les paliers hauts des quarante-huit escaliers des rues. [Nouvelle marche de contrôle](../plateau/essais.md#les-maisons-de-mananarena-et-la-galerie-de-pesage) sans accroc. Le café, les abords et la suite du plateau restent en fabrication.
 
 
+- **Assistant, 21 h 55** — Ouvre les deux portes et la sortie latérale du [café](../plateau/passages.md#le-café-de-la-couronne). Retient le principe d’un établissement discret dans L010 et la position proposée par la V1. La galerie et le mobilier restent des inventions. Corrige le dégagement des tables et la marqueterie. Rejoue l’essai sur la copie où la branche du 004 est reprise jusqu’à `39bf83c6`.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

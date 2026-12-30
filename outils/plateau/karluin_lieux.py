@@ -22,7 +22,7 @@ POSES = {
     "remontee": (-243.87,32.,360.48,-240.,340.,.179),
     "mananarena": (.38,53.4,271.061,0.,0.,-.213),
     "mine": (0.,9.,33.2,0.,0.,.244),
-    "cafe": (151.,21.6,-79.,145.,-84.,.018),
+    "cafe": (150.86,21.6,-97.16,145.952,-89.1,.138),
     "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.066),
     "bains": (-757.,26.,-2691.,-768.,-2691.,.04),
     "mort": (1960.,33.,-1630.,2110.,-1740.,.031),
@@ -94,6 +94,10 @@ AUTRES = [
      "Sur le rebord de Mananarena, les galeries de pesage accueillent les charges de la carrière. Le grand escalier monte à la terrasse au-dessus du bourg."),
     ("pesons","Le grenier des pesons",(-3.283,53.4,275.243,1.51,279.74,.073),
      "À l’abri des larges débords de cuivre, les poids et la balance de l’atelier sont restés sur le dernier plancher. La vue s’ouvre sur le bourg minier au nord."),
+    ("tartes","Le comptoir du café",(145.73,21.78,-86.377,142.566,-85.35,-.087),
+     "Au revers de la vitrine, les pâtisseries sèchent près de l’âtre. La seconde porte ouvre sur les tables à l’ombre de la galerie."),
+    ("veranda","La galerie du café",(144.438,21.78,-77.177,142.036,-76.02,-.331),
+     "Sous les rayures des bannes, les dernières tables dominent la pente. La sortie à l’est rejoint les maisons du gradin supérieur."),
 ]
 
 
@@ -120,6 +124,10 @@ def parcours(d):
     ajouter("bascule",30.785,[(-43.,273.),(-29.,273.),(-12.,273.),(-7.,273.),
              (10.,273.),(14.3,273.),(14.3,276.),(14.3,284.8),(14.3,287.25),
              (10.,287.25),(-3.,287.25),(-7.3,287.25),(-7.3,271.061),(.38,271.061)])
+    ajouter("cafe",22.342,[(151.24,-99.151),(150.,-92.),(148.4,-91.309),
+            (148.4,-89.51),(148.4,-86.598),(145.524,-86.148),(145.,-84.),
+            (145.,-78.42),(145.,-76.628),(153.,-76.628),(155.,-76.628),(164.04,-76.49)])
+    ajouter("veranda",22.36,[(145.,-76.628),(145.,-77.82),(140.81,-77.82),(140.81,-75.1)])
 
 
 def cadrage(salle,pose):
