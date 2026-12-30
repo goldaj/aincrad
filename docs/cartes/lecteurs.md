@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**175 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**177 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 63 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 65 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 22 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -925,6 +925,26 @@ Ce jeu de rôle de lecteurs imagine un marché près de vestiges, dans un enviro
 **Limite** — Le site marque cette description comme inventée. Ni cité nommée, ni orientation, ni lien avec une forteresse du premier SAO.
 
 **Contrôle** — [Autre source de la fiche](https://w.atwiki.jp/saop/pages/416.html)
+
+### F178 · Cité de production et trois cheminées
+
+**Variante** · Agent 94 · *Merchant Prince of Aincrad*, chapitres 3 et 4, passages indexés en anglais<br>
+[Chapitre 4](https://www.fanfiction.net/s/13800080/4/Merchant-Prince-of-Aincrad) · [Chapitre 3](https://www.fanfiction.net/s/13800080/3/Merchant-Prince-of-Aincrad)
+
+Grande ville de commerce et de production de métal, trois cheminées au centre, rareté de végétation et rivière souterraine dans cette réécriture. La ville occuperait tout l'étage.
+
+**Usage proposé** — Comparer une architecture de production à dominante minérale, sans couvrir nécessairement le disque.<br>
+**Limite** — Fiction libre, pas de preuve canonique, ni carte visible ; ouverture du chapitre 4 non rendue et aucun droit de reprise établi. Les deux chapitres appartiennent au même témoin. Les autres variantes (lande de nuit, marché en milieu aride) restent distinctes.
+
+### F179 · Sol de feu et couverture fongique
+
+**Variante** · Reis123 · *Shattered: A SAO Tale*, chapitres 109 et 111, passages indexés en anglais<br>
+[Chapitre 109](https://icantbelieveitsnotao3.org/works/79705116/chapters/210559836) · [Chapitre 111](https://secure.ao3.org/works/79705116/chapters/210560116)
+
+Arbres et lignes de feu traversant le sol ; une voie permet de rejoindre Firestarter depuis le haut de l'escalier. Une couche de champignons clairs et rouges se découvre sous le terrain. Le récit nomme le 15ᵉ ; la scène ne confirme ni un volcan, ni une configuration permanente.
+
+**Usage proposé** — Comparer le contraste du sol et des voies sûres sans reprendre les événements.<br>
+**Limite** — Fiction explicitement divergente, pas de carte visible, page du chapitre 111 redirigée ; extraits indexés seulement. Les deux chapitres ne sont pas indépendants. Droit de réutilisation non établi.
 
 [Retour aux étages](#accès-par-étage)
 
