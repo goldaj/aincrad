@@ -66,14 +66,14 @@ def _ecorce(o, ligne, u, s, rayons):
             )
 
 
-def _porte(g):
+def porte(g):
     """Deux arbres de bois sombre en relief, leurs branches se rejoignent en ogive."""
     o = g.lot("PorteRacines")
     r = Random(23087)
     centre = V((1.67, 12.60, -116))
     orme, eclat, nuit = "835037", "d8a85c", "15293b"
     h = 5.84
-    # Le dernier seuil mène à la sous-face du 003. Pas d’accès au plateau suivant.
+    # Le dernier seuil mène au bois du 003. Même relief sur la face du sous-bois.
     o.bloc(centre + Y * h * 0.5 + X * 0.29, (0.52, h, 6.4), nuit, BLOC)
     g.contact.face(
         [
@@ -364,4 +364,4 @@ def montee(g):
     clos(a, c)
     clos(b, d)
     o.face([a, b, b - Y * 0.09, a - Y * 0.09], "af9861", LAITON)
-    _porte(g)
+    porte(g)

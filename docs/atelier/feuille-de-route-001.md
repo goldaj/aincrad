@@ -8,6 +8,8 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 
 ## Reprise par le prochain agent
 
+**Aincrad 0.7.0 · Trois plateaux sur PC.** Les deux lots du 001 et du 002 sont intégrés dans [bc25655](https://github.com/goldaj/aincrad/commit/bc256555c91afe4db517529cadfe5fa225dae9fc). Depuis la place, conserver le départ face à la tour-horloge et la touche **R**. La [traversée en continu](../plateau/essais.md#version-windows-070) remonte les trois tours et revient au pied de la première. Rejouer les seuils dans les deux sens après toute modification de `passages.gd`, `halte.gd` ou du déplacement. Vérifier le retour des secteurs et la mini-carte sur chaque plateau.
+
 **À conserver pour plus tard · ne pas modéliser les huit bras du socle.** Leur utilisation future est acquise. Le propriétaire décidera de leur fonction et de leurs accès avant leur réalisation. La reprise du disque, de ses falaises ou de la vue lointaine ne déclenche pas ce chantier. Le [premier plateau](../cartes/superficies.md#les-100-étages) garde ses 10 km de diamètre et ses 78,54 km² projetés. Voir le [relevé des huit extensions](../chateau.md#les-huit-bras-du-socle).
 
 | Étapes du 28 au 30 décembre 2026 | État du travail |

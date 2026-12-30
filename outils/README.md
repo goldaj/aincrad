@@ -152,13 +152,18 @@ Après le terrain, `python -B outils/plateau/urbus_carte.py` produit le plan et 
 
 ## Essais Windows en arrière-plan
 
+**Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.
+
 [La série de visites du 002](plateau/visites_002.py) enchaîne 27 essais sur la même livraison Windows, un à la fois, sans rendu ni son. Elle conserve localement les empreintes des fichiers `Aincrad.exe` et `Aincrad.pck`, le bilan de chaque visite et les rapports du jeu. Un essai ne réussit qu’avec un arrêt normal, un bilan unique non vide, aucun écart et aucune erreur détectée. Le vérificateur croise aussi ce bilan avec l’unique `resultat.json` de la session, ses échecs, son nombre de contrôles et une mesure propre au parcours demandé. Si le jeu change, revoir `TEMOINS` dans le même lot. Dans `bilan.json`, `complet` indique la fin de la série avec les mêmes empreintes. Exiger `ok` à la racine pour la réussite de la sélection, puis comparer `prevus` aux 27 visites pour la couverture totale. `reussies` compte les visites réussies. Le total de contrôles exécutés inclut ceux des visites en échec. Lancer `python -B outils/plateau/visites_002.py $jeu "$essai\ensemble"` après avoir défini les deux variables ci-dessous. Ajouter `--seulement transferts galerie balcon` pour cibler ces trois parcours dans un autre dossier neuf. Les albums, les essais de cadence et la simulation stéréo restent séparés.
 
 [Le lanceur de contrôle](horunka/controle_isole.py) utilise Python 3.11 avec `pywin32` et un dossier neuf par essai, hors du jeu et du dépôt. Le premier argument est `Aincrad.exe`, ou l’éditeur Godot sans le suffixe console si on passe aussi `--projet jeu`. Le lanceur ajoute `--controle`. Pour suivre le chargement et l’arrêt dans `sortie.log`, placer `--verbeux` avant `--` ([options du moteur](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)). Il laisse le clavier, la souris, le volume, les fenêtres et les préférences du joueur sur leur bureau habituel.
 
 ```powershell
-$jeu = "D:\Codex\outputs\Aincrad\002-reliefs\les-deux-plateaux\Aincrad\Aincrad.exe"
+$jeu = "D:\Codex\outputs\Aincrad\0.7.0\Aincrad\Aincrad.exe"
 $essai = Join-Path "D:\Codex\tmp" ("urbus-" + [guid]::NewGuid())
+python -B outils/plateau/visites_002.py $jeu "$essai\continu" --seulement continu
+python -B outils/plateau/visites_002.py $jeu "$essai\zumfut" --plateau 003
+python -B outils/horunka/controle_isole.py $jeu "$essai\images" -- --zumfut --album --vues=401,407,434
 python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
 python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --album --arrivee
 python -B outils/plateau/couture_002.py --racine . --sud

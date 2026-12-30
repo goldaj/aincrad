@@ -38,6 +38,8 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	interieur=""
 	en_haut=false
 	paysage.clear()
+	if d.get("format","")=="aincrad.zumfut/1":
+		paysage.append(load("res://art/zumfut/carte.png"))
 	for bande:Array in d.get("fonds",[]):
 		paysage.append(load("res://art/urbus/"+bande[0]+".png"))
 	clip_contents=true
@@ -70,6 +72,8 @@ func localiser(q:Vector2) -> Vector2:
 	return (q-centre)/pas+size*.5
 
 func sur_crete(p:Vector3) -> bool:
+	if plan.get("format","")=="aincrad.zumfut/1":
+		return p.y>28.9 and Vector2(p.x-780.,p.z-1831.).length()<77.
 	if not plan.has("ponts") or p.y-plan.centre[1]<38.5: return false
 	return Vector2(p.x-plan.centre[0],p.z-plan.centre[2]).length()<172.
 
@@ -272,6 +276,9 @@ func _plan_chambre(voie:Array) -> void:
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+	if plan.get("format","")=="aincrad.zumfut/1":
+		preload("res://interface/carte_zumfut.gd").dessiner(self)
+		return
 	if not interieur.is_empty():
 		_interieur()
 		return
@@ -320,7 +327,7 @@ func _draw() -> void:
 			var q:=localiser(point(salle))
 			var s:Vector2=Vector2(salle[2],salle[3])/pas+Vector2.ONE*marge
 			if not Rect2(Vector2.ZERO,size).grow(s.length()*.5).has_point(q): continue
-			var c:=teinte if bord or salle[4] not in ["repos","nef","up"] else Color("c4d9b2")
+			var c:=teinte if bord or salle[4] not in ["repos","nef","nef_rectangulaire","up"] else Color("c4d9b2")
 			if salle[4] in ["roche","goutte","nef","rot"]:
 				var points:=PackedVector2Array()
 				for j in 20: points.append(q+Vector2.from_angle(j*PI*.1)*s*.5)

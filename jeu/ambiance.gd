@@ -289,7 +289,7 @@ func _ecouter(p: Vector3) -> void:
 
 func passage(nom:String, plan:Dictionary={}) -> void:
 	galerie=nom
-	var dehors:=nom in ["","Urbus"]
+	var dehors:=nom in ["","Urbus","Zumfut"]
 	sources.clear()
 	echantillon=Vector3.INF
 	if nom=="Grotte":
@@ -317,7 +317,7 @@ func suivre(p: Vector3, dt:float, interieur:=false) -> void:
 			_ecouter(p)
 		else:
 			cible=Vector3.INF
-			couvert=0.
+			couvert=clampf(.78+.18*sin(p.z*.023),.0,1.) if galerie=="Zumfut" else .0
 			for source in sources:
 				if source.distance_squared_to(p)<529.: cible=source
 	if not cible.is_finite():

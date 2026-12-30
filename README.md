@@ -2,9 +2,9 @@
 
 **Sword Art Online · étude des paysages, de l’architecture et des ambiances pour la conception 3D sur PC et en réalité virtuelle**
 
-## Jouer au premier plateau sur Windows x64
+## Explorer les trois premiers plateaux sur Windows x64
 
-**[Télécharger et installer Aincrad · 0.6.2 · ZIP Windows · 759 Mo](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.6.2)
+**[Télécharger et installer Aincrad · 0.7.0 · ZIP Windows](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip) · [Notes et sommes SHA-256](https://github.com/goldaj/aincrad/releases/tag/v0.7.0)
 
 Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 
@@ -13,8 +13,9 @@ Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez *
 Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ, face au portail bleu et à la tour-horloge. **R** vous y ramène. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) et **V** en change l’échelle. À pied, la marche passe à **6,25 m/s** et la course avec **Maj** à **10 m/s**.
 
 - **M → Passages** mène aux cinq entrées de la [grotte d’Horunka, des ruines de Medai et de la tour du labyrinthe](docs/plateau/passages.md). Avancez jusqu’au seuil, appuyez sur **E** et utilisez **L** pour la lanterne.
-- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans la tour et la vallée, **M → Enregistrer ma position** garde une halte pour la prochaine visite. **M → Passages → 002 · Urbus** mène aussi directement à la falaise, à la place et aux deux premières pistes du deuxième plateau.
-- **[Visite de la 0.6.2](docs/plateau/essais.md#version-windows-062)** · Faites une halte au [carrefour des pâtures](docs/plateau/passages/abords_carrefour.png), puis choisissez **Hautes herbes**. **F6** fait passer les [grès de la piste ouest](docs/plateau/passages/abords_soir_herbes.png) au soleil couchant. [Retrouver les deux chemins à pied](docs/plateau/passages.md#les-premières-pistes-autour-durbus).
+- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans les tours et sur les plateaux 002 et 003, **M → Enregistrer ma position** garde une halte pour la prochaine visite. **M → Passages → 002 · Urbus** propose 48 départs sur le deuxième plateau, dont le parvis de sa tour.
+- **[De la porte aux racines à Zumfut](docs/plateau/passages.md#la-forêt-des-trois-troncs)**. Au sommet du labyrinthe du 002, franchissez la porte avec **E**. La piste mène aux trois arbres de la ville. Pour redescendre au 002, retournez-vous devant les battants et appuyez sur **E**.
+- **[Visite courte de la 0.7.0](docs/plateau/essais.md#version-windows-070)** · Choisissez **M → Passages → 003 · Zumfut → Zumfut → Volée de l’atelier**. Montez deux tours de colimaçon jusqu’à [l’atelier](docs/plateau/passages/003_atelier.png), puis trois de plus pour franchir les [passerelles](docs/plateau/passages/003_passerelle.png). Redescendez par les échoppes.
 - **M → Maisons** permet de choisir le perron de l’un des [dix bâtiments d’Horunka](docs/horunka/interieurs.md). Approchez de la porte pour l’ouvrir.
 - **M → I → Cité → Place → Basilique** lance l’une des 48 promenades réversibles.
 

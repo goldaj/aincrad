@@ -40,8 +40,8 @@ var suivant: Control
 var carte: Control
 var promenades:=false
 const Seuils=preload("res://plateau/passages.gd")
-const SITES=["Grotte","Medai","Tour","Urbus"]
-const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus"]
+const SITES=["Grotte","Medai","Tour","Urbus","Zumfut"]
+const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut"]
 var passages:Node3D
 var souterrain:=""
 var montrer_trace:=true
@@ -607,7 +607,7 @@ func _plan() -> void:
 		_promenades()
 		return
 	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grotte, ruines, tours des plateaux 001 et 002, vallée d’Urbus"
+	bouton_passages.tooltip_text="Grotte, ruines, tours, vallée d’Urbus et forêt de Zumfut"
 	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
 	marches.tooltip_text="I    Choisir un parcours à pied"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
@@ -822,7 +822,7 @@ func _signet(dedans:bool) -> void:
 	var message:="Enregistrer ma position" if possible else "Enregistrement à pied"
 	enregistrer_halte=_bouton(panneau,message,Rect2(39,611,281,40),_garder_halte,false,true)
 	enregistrer_halte.disabled=not possible
-	enregistrer_halte.tooltip_text="Un seul emplacement, commun à la tour et au plateau 002. Remplace la halte précédente." if possible else "Dans la tour ou à Urbus, ouvre ton plan à pied et à l’arrêt."
+	enregistrer_halte.tooltip_text="Une seule halte commune aux tours et aux plateaux 002 et 003." if possible else "Dans une tour, au 002 ou au 003, ouvre ton plan à pied et à l’arrêt."
 	retour_halte=_bouton(panneau,("Reprendre    ·    "+nom) if not nom.is_empty() else "Aucune halte",Rect2(331,611,289,40),func():action.emit("halte"),false,true)
 	retour_halte.disabled=nom.is_empty()
 	retour_halte.tooltip_text="Retrouver la position et le regard enregistrés sur cet ordinateur."
@@ -851,23 +851,33 @@ func _acces_002(page:int) -> void:
 
 func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
-	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
+	var d:Dictionary
+	if dedans: d=passages.plan
+	elif souterrain in ["Urbus","Zumfut"]: d=du_jeu._json(souterrain.to_lower())
+	else: d=du_jeu._json("passages").lieux[souterrain]
 	var indice:=SITES.find(souterrain)
 	var labyrinthe:bool=passages and passages.tour_002()
+	var sombre:bool=passages and passages.tour_003()
 	_label(panneau,"Passages et plateaux",36,13,469,61,36,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
 	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
 	for j in SITES.size():
-		var tab:=_onglet_plan("002   ·   Labyrinthe" if labyrinthe and j==2 else TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
+		var libelle_onglet:String=TITRES[j]
+		if labyrinthe and j==2: libelle_onglet="002   ·   Labyrinthe"
+		if sombre and j==2: libelle_onglet="003   ·   Tour sombre"
+		var tab:=_onglet_plan(libelle_onglet,Rect2(39+201*j,83,196,40),func():choisir_passage(SITES[j]),j==indice,16)
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
-	var halte:bool=passages!=null and souterrain in ["Tour","Urbus"]
+	var halte:bool=passages!=null and souterrain in ["Tour","Urbus","Zumfut"]
 	carte.size=Vector2(581,458 if halte else 509)
-	if halte: _signet(dedans)
+	if halte and souterrain!="Zumfut": _signet(dedans)
 	carte.trace=montrer_trace
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
+	if souterrain=="Zumfut":
+		preload("res://interface/carte_zumfut.gd").presenter(self,dedans)
+		return
 	if souterrain=="Urbus":
 		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.interieur!="grotte" and (not carte.interieur.is_empty() or carte.pas>1.6)),false,true)
 	if dedans:
@@ -914,7 +924,7 @@ func _plan_passage() -> void:
 	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,61 if groupes else 79,14 if groupes else 15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if souterrain=="Tour" and d.get("numero",1)<20:
-		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
+		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe or sombre else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
 		_label(panneau,indication,645,386,384,109,16,OR)
 	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
@@ -928,7 +938,7 @@ func _plan_passage() -> void:
 			pages_002.append(onglet_acces)
 	for j in acces.size():
 		var id:=int(acces[j])
-		var titre_acces:String=Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3]
+		var titre_acces:String="Parvis de la tour sombre" if id==Seuils.Zumfut.PARVIS else (Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3])
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
 		if groupes: cadre=Rect2(644+(j%2)*202,513+floori((j%ACCES_PAR_PAGE)*.5)*25,193,23)
@@ -948,6 +958,10 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
+	if dedans and sombre and d.has("depart_spirale"):
+		var ici:String=passages.lieu(position_carte)
+		if ici==d.stations[4][0]: depart=4
+		elif ici==d.stations[3][0]: depart=3
 	if dedans and labyrinthe and d.has("depart_spirale") and carte.ici.length()>111.:
 		# La porte haute se projette exactement sur le début de la rampe.
 		depart=clampi(3+roundi((position_carte.y-d.centre[1])/3.15),3,7)

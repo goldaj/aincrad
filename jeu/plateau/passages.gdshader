@@ -156,6 +156,26 @@ void fragment() {
 		teinte*=.72+.29*marbre+.28*grain+.091*(fibres.x+fibres.y);
 		relief=vec2(.071)*fibres;
 		rug=.895;
+	} else if(lieu==-3 && (couche==8. || couche==27.)) {
+		// Paille couchée en longueur et ardoise lisse à joints décalés.
+		bool chaume=couche==27.;
+		vec2 f=UV*vec2(17.,1.6);
+		float fil=texture(bruit,f+marbre*.17).r;
+		float brin=texture(bruit,f*.138+vec2(fil*.036,.05)).r;
+		teinte*=chaume?.536+.653*fil+.43*brin:.769+.338*marbre+.092*grain;
+		relief=chaume?vec2(.418*(fil-.5),.09*(brin-.5)):vec2(marbre-.5,grain-.5)*.29;
+		rug=chaume?.844:.432;
+	} else if(couche==5. && lieu==-3) {
+		// Les plis du tronc se prolongent sur toute sa hauteur.
+		vec2 ruban=pos*vec2(.427,.066)+vec2(.073*marbre,.043*variation);
+		float liege=texture(bruit,ruban).r;
+		float cannelure=texture(bruit,ruban*vec2(4.671,1.441)+liege*.142).r;
+		float fibre=texture(bruit,ruban*vec2(18.14,4.246)).r;
+		float ombre=1.-smoothstep(.187,.373,.56*cannelure+.293*liege+.14*fibre);
+		teinte*=.414+.762*liege+.45*cannelure+.321*fibre-.39*ombre;
+		relief=vec2(.661*(cannelure-.49)+.13*(fibre-.5),.126*(liege-.416));
+		ao=.91-.419*ombre;
+		rug=.738;
 	} else if(couche==2.) {
 		Surface bois=scan(0.,UV,dFdx(UV),dFdy(UV));
 		teinte*=.55+2.2*dot(bois.albedo,vec3(.3,.57,.13));
@@ -169,6 +189,11 @@ void fragment() {
 			teinte*=.54+2.613*dot(mousse.albedo,vec3(.29,.55,.16));
 			relief=mousse.pente*.57;
 			ao=mousse.cavite*.79+.21;
+			if(lieu==-3 && distance(monde.xz,vec2(-1344.,2935.))<18.) {
+				float lumignon=smoothstep(.33,.86,.54*grain+.537*marbre);
+				emission=vec3(.025,.227,.139)*(.115+lumignon*1.49);
+				teinte*=vec3(.77,.94,1.);
+			}
 		}
 		teinte*=.71+.29*marbre+.24*grain;
 		rug=.72;
@@ -365,6 +390,10 @@ void fragment() {
 			rug=.156+.148*grain;
 			metal=.676;
 		}
+	}
+	if(lieu==-3 && (couche==7. || couche==22.) && distance(monde.xz,vec2(3200.,1900.))<16.) {
+		float coeur=.5+.5*sin(TIME*2.15);
+		emission+=vec3(.039,.482,1.)*(.105+1.79*coeur*coeur);
 	}
 	vec3 perturbe=axe*relief.x+up*relief.y;
 	perturbe-=n*dot(n,perturbe);

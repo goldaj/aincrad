@@ -2,6 +2,12 @@
 
 [Visiter le plateau](README.md) · [Feuille de route](../atelier/feuille-de-route-001.md) · [Mesures](essais.md) · [Procédure de fabrication](fabrication.md)
 
+## Des premiers chemins à la porte du 004
+
+Le [parcours de la 0.7.0](essais.md#version-windows-070) relie les trois premiers plateaux à pied sur écran. Les deux tours d’accès débouchent l’une face à la prairie d’Urbus, l’autre face à la piste sous les arbres. À la descente, les battants au taureau et les [deux arbres des racines](passages.md#la-forêt-des-trois-troncs) permettent de reconnaître le sens du retour.
+
+Pour revoir la ville du 003, [entrer dans le tronc de l’atelier](passages/003_escalier.png), garder les échoppes en contrebas à travers les lames du [pont](passages/003_passerelle.png) puis reprendre la place depuis l’autre escalier. La comparaison avec la forêt du 020 dans l’animé se limite à la couleur des fonds et à l’éclairage du sous-bois. Au nord, les [sept feuilles du porche](passages/003_porche.png) signalent l’entrée de la tour. Au sommet, la dernière [spirale](passages/003_spirale.png) débouche sur la [porte à la barque](passages/003_barque.png). Les choix du projet et les références sont indiqués [avec les vues](passages.md#de-la-hauteur-de-dessell-à-la-porte-à-la-barque). La validation artistique par le propriétaire et la marche avec casque restent distinctes des contrôles de déplacement sur écran.
+
 ## Étendue de la promenade
 
 Le sol suit le disque de **10 km de diamètre**, environ **78,5 km² en projection**. La marche n’est plus bornée à un cercle autour du village. Le vol permet de voir le rebord et la sous-face. **F** rend la main au marcheur à son point de départ. **G** le pose sous la caméra si un appui est disponible. La carte propose 82 destinations et 48 promenades dans les deux sens. Chemins guidés et destinations partagent le même décor. La marche libre permet de les quitter.

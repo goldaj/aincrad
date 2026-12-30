@@ -1,12 +1,20 @@
-# Premier plateau · à pied depuis la Cité du Départ
+# Les trois premiers plateaux · à pied depuis la Cité du Départ
 
 [Essais et limites](essais.md) · [Revue des dix priorités](revue.md) · [Réalité virtuelle](immersion.md) · [Réglages et profil Max](../atelier/portees-de-rendu.md) · [Carte V2](../cartes/001-v2/README.md) · [Reproduire la scène](fabrication.md)
 
-**[Aincrad 0.6.2 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.2) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip.sha256)
+**[Aincrad 0.7.0 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.7.0) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip.sha256)
 
-La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md) et la [vallée d’Urbus au deuxième plateau](passages.md#de-la-tour-à-urbus). Le jeu fonctionne en solo. Les passages se visitent sur écran.
+La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md), la [vallée d’Urbus](passages.md#de-la-tour-à-urbus) et la [forêt de Zumfut](passages.md#la-forêt-des-trois-troncs). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
-**Visite courte de la 0.6.2** · Ouvrez **M → Passages → 002 · Urbus**. À la porte de la falaise, tournez à gauche et descendez jusqu’à la [première lanterne](passages/abords_balcon.png). En bas, suivez le chemin de terre jusqu’au marché. Les deux boutons inférieurs du [plan de la vallée](passages/abords_plan_carrefour.png) mènent directement aux [Hautes herbes et au Carrefour des pâtures](passages.md#les-premières-pistes-autour-durbus). **F6** fait passer au crépuscule.
+**Visite courte du 003** · Ouvrez **M → Passages → 003 · Zumfut**. Parmi les 41 départs, choisissez **Zumfut → Volée de l’atelier**. Deux tours de colimaçon mènent dans [l’atelier](passages/003_atelier.png). Trois de plus vous hissent à 21 m au-dessus de la place. Traversez les [deux passerelles](passages/003_passerelle.png) et empruntez le second escalier pour rejoindre les échoppes.
+
+[![Passerelle entre les troncs de Zumfut](passages/003_passerelle.png)](passages.md#de-la-futaie-à-la-galerie-de-zumfut)
+
+**Pour passer du 002 au 003**, partez de **M → Passages → 002 · Urbus → Parvis de la tour**. Montez les vingt niveaux de ce labyrinthe. Au sommet de la spirale, franchissez la **porte aux racines** avec **E** ou **B** à la manette. Vous sortez dans les bois, face au sentier. Pour redescendre, tournez-vous vers les battants et appuyez à nouveau sur **E** ou **B**.
+
+**Pour atteindre la tour du 003**, suivez la route par la passe occidentale et Dessell ou choisissez **Passe et tour → Tour sombre** sur la carte du 003. Les sept feuilles du [porche](passages/003_porche.png) marquent l’entrée. La [porte à la barque](passages/003_barque.png) en haut du vingtième niveau indique la fin de la visite. La descente reste ouverte sur tout le trajet.
+
+**Visite courte du 002** · Ouvrez **M → Passages → 002 · Urbus**. À la porte de la falaise, tournez à gauche et descendez jusqu’à la [première lanterne](passages/abords_balcon.png). En bas, suivez le chemin de terre jusqu’au marché. Parmi les 48 départs du [plan de la vallée](passages/abords_plan_carrefour.png), vous pouvez aussi choisir les [Hautes herbes ou le Carrefour des pâtures](passages.md#les-premières-pistes-autour-durbus). **F6** fait passer au crépuscule.
 
 **Au-dessus de la ville**, prenez de la hauteur avec **F** puis **Espace**. Le [plan haut](passages/abords_plan_crete.png) et la mini-carte indiquent les sept passerelles. Visez le disque au centre puis appuyez sur **G**. La couronne se parcourt désormais à pied au-dessus des quatre portes.
 
@@ -14,11 +22,11 @@ La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d�
 
 ## Première sortie
 
-1. Téléchargez **[Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
+1. Téléchargez **[Aincrad.zip](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip)** puis ouvrez **`Installer-Aincrad.exe`** dans l’archive.
 2. Choisissez **Installer et jouer**. L’installation se fait dans votre session Windows, dans `%LOCALAPPDATA%\Programs\Aincrad`. Le jeu se lance sur écran. Vous pourrez le rouvrir depuis Démarrer. L’installateur laisse intact un raccourci de bureau déjà nommé Aincrad.
 3. Appuyez sur **Entrée**. Vous arrivez sur la **grande place de la Cité du Départ**, face au portail bleu sous la tour de l’horloge. **R** vous ramène ici. Horunka reste accessible par la carte, dans **Ensemble → Horunka**.
 
-**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions contiennent le même jeu. Les commandes de mesure, de rendu léger et de casque sont regroupées dans le dossier `Options`.
+**Version portable.** Extrayez tout le dossier du [ZIP portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip). Ouvrez `Aincrad.exe` en gardant `Aincrad.pck` à côté. Les deux éditions contiennent le même jeu. Les commandes de mesure, de rendu léger et de casque sont regroupées dans le dossier `Options`.
 
 Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais.md#version-windows-061) sont disponibles avec les deux ZIP. La désinstallation depuis les applications Windows conserve les préférences et les captures.
 
@@ -26,7 +34,7 @@ Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais
 
 **Pour monter à Urbus**, choisissez **Tour du labyrinthe**. Suivez les chevrons et appuyez sur **E** à chaque palier. Au niveau 20, contournez le trône par la droite. La porte derrière le siège mène au colimaçon puis au plateau 002. Pour commencer directement au bord de la falaise, choisissez **M → Passages → 002 · Urbus → Porte de la falaise**.
 
-**Faire une pause.** À pied et à l’arrêt, dans la tour ou dans la vallée, choisissez **M → Enregistrer ma position**. Une seule halte est conservée. À la prochaine ouverture, sélectionnez **Reprendre ma halte**. **Entrée** au démarrage et **R** en jeu gardent la grande place comme destination.
+**Faire une pause.** À pied et à l’arrêt, dans une des trois tours, sur le 002 ou le 003, choisissez **M → Enregistrer ma position**. Une seule halte est conservée. À la prochaine ouverture, sélectionnez **Reprendre ma halte**. **Entrée** au démarrage et **R** en jeu gardent la grande place comme destination.
 
 Pour une première balade d’un peu plus d’une minute, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
 
@@ -129,7 +137,7 @@ Pour une grande fenêtre ou un écran 4K, laissez **Auto** activé sur Équilibr
 
 **Max** associe la qualité Ultra, la visibilité **Sans limite** et le plein détail **Jusqu’à l’horizon**. C’est une charge expérimentale pour un PC puissant. Sur ce matériel, `Options\Mesure-Max.cmd` reprend [les quatre marches de comparaison](../atelier/portees-de-rendu.md#lire-les-mesures-avec-les-deux-distances) après les essais en Équilibré et Ultra. Le détail demandé reste borné par la visibilité. Les [règles propres à chaque famille de décors](../atelier/portees-de-rendu.md) précisent les exceptions et le comportement en vol. En cas de difficulté au démarrage, `Options\Leger.cmd` lance le rendu mobile en mode Économie sur écran.
 
-La version 0.6.2 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`. La halte facultative utilise `halte_aincrad.json` dans ce même profil.
+La version 0.7.0 conserve les réglages de la série 0.3. Si vous venez de la 0.2.0, le jeu lit les réglages disponibles et écrit la suite dans `preferences-plateau.cfg`. Les fichiers restent dans `%APPDATA%\Aincrad\Horunka`. Les prises de vue et leur position se retrouvent dans `captures` et `journaux`. La halte facultative utilise `halte_aincrad.json` dans ce même profil.
 
 ## Ce qui vient des œuvres
 

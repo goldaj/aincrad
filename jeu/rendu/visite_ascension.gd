@@ -13,7 +13,7 @@ func verifier(c:Node) -> void:
 	if "--ascension" in c.args:
 		if "--labyrinthe" in c.args:
 			if album: await _album_labyrinthe()
-			elif "--annexes" in c.args: await _essai_branches_002()
+			elif "--annexes" in c.args: await _essai_branches(false)
 			else: await _essai_labyrinthe()
 		elif album: await _album_tour()
 		elif "--raccords" in c.args: await _raccords()
@@ -408,7 +408,7 @@ func _angle(nom:String,q:Vector3,cible:Vector3,angle:float) -> void:
 	var pose:Vector3=passages.salle.position+q+Vector3.UP*.068
 	joueur.placer(pose,atan2(q.x-cible.x,q.z-cible.z),angle,true)
 	await _attendre(8)
-	if nom.begins_with("lab_"):
+	if nom.begins_with("lab_") or nom.begins_with("sombre_"):
 		_ok(joueur.is_on_floor() and joueur.position.distance_to(pose)<.19 and joueur.accessible(joueur.position),"pose_"+nom)
 	await controle._photo("tour_"+nom)
 
@@ -483,18 +483,18 @@ func _album_tour() -> void:
 	controle._touche(KEY_M)
 	Engine.max_fps=0
 
-func _essai_branches_002() -> void:
+func _essai_branches(sombre:bool) -> void:
 	# La rotonde de montée relie les branches par le sol, autour de la volée.
 	# La ligne d'axe de la V1 se termine au centre de l'escalier.
 	jeu._repere(42)
 	Engine.max_fps=0
 	for n in range(1,21):
-		ident="branches_002_%02d"%n
+		ident="branches_%03d_%02d"%[3 if sombre else 2,n]
 		if passages.actif(): passages.liberer(true)
-		passages.entrer(222,n)
+		passages.entrer(435 if sombre else 222,n)
 		await _attendre(11)
 		var d:Dictionary=passages.plan
-		if not passages.tour_002():
+		if passages.plateau()!=(3 if sombre else 2) or passages.niveau!=n:
 			_ok(false,"volume")
 			return
 		var centre:=Vector2.ZERO
@@ -631,12 +631,17 @@ func _essai_labyrinthe() -> void:
 		passages.entrer(222,debut)
 		Engine.max_fps=0
 		await _attendre(15)
+	await _niveaux(debut,false)
+
+func _niveaux(debut:int,sombre:bool) -> void:
+	var prefixe:="sombre" if sombre else "lab"
+	var parvis:int=passages.Zumfut.PARVIS if sombre else passages.Urbus.PARVIS
 	for sens in [1,-1]:
 		var liste:=range(debut,21) if sens==1 else range(20,debut-1,-1)
 		for n:int in liste:
-			ident="lab_%02d_%s"%[n,"aller" if sens>0 else "retour"]
-			var cle:="lab%02d"%n
-			var valide:bool=passages.tour_002() and passages.niveau==n and passages.banques.has_all([cle,"motifs","parures"]) and passages.banques.size()==3 and _memoire_001()
+			ident="%s_%02d_%s"%[prefixe,n,"aller" if sens>0 else "retour"]
+			var cle:="%s%02d"%[prefixe,n]
+			var valide:bool=passages.entree==parvis and passages.niveau==n and passages.banques.has_all([cle,"motifs","parures"]) and passages.banques.size()==3 and _memoire_001()
 			_ok(valide,"niveau")
 			if not valide:
 				print("Banques ",passages.banques.keys()," au ",passages.niveau)
@@ -649,7 +654,7 @@ func _essai_labyrinthe() -> void:
 				_ok(jeu.interface.mini.galerie.plan.nom==d.nom,"mini")
 				controle._touche(KEY_TAB)
 				controle._touche(KEY_M)
-				_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(222),"carte")
+				_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(parvis),"carte")
 				controle._touche(KEY_M)
 				Engine.max_fps=0
 			var depart:float=joueur.distance
@@ -666,7 +671,14 @@ func _essai_labyrinthe() -> void:
 					_ok(false,"arret_%d"%j)
 					return
 				ecart=maxf(ecart,absf(joueur.position.y-q.y))
-				if n==20 and j in [6,78,150,222,294]:
+				if sombre and n==20 and j in [int(d.depart_spirale),int(d.depart_spirale)+48,int(d.depart_spirale)+96,d.axe.size()-1]:
+					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
+					controle._touche(KEY_M)
+					var etape:=4 if j==d.axe.size()-1 else 3
+					_ok(jeu.interface.carte.accent==etape and passages.lieu(joueur.position)==d.stations[etape][0],"orientation_%d"%j)
+					controle._touche(KEY_M)
+					Engine.max_fps=0
+				elif not sombre and n==20 and j in [6,78,150,222,294]:
 					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
 					controle._touche(KEY_M)
 					var attendu:=3+int((j-6)/72.)
@@ -677,11 +689,20 @@ func _essai_labyrinthe() -> void:
 			controle.mesures[ident]=m
 			print(ident," ",m)
 			_ok(m.distance>=d.longueur*.98 and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
+			if sens>0 and n==20 and sombre:
+				_ok(passages.trouver()<0 and "004 fermé" in passages._indication(-1) and absf(joueur.position.y-100.)<.1,"haut")
+				controle._touche(KEY_E)
+				await _attendre(8)
+				_ok(passages.tour_003() and passages.salle==ancien and passages.bascule<0,"porte_fermee")
+				if "--continu" in controle.args: continue
+				await _verifier_halte()
+				_ok(passages.tour_003() and passages.halte.lire().lieu=="003.tour","halte_haute")
+				continue
 			if sens>0 and n==20:
 				_ok(passages.trouver()==passages.RACINES and absf(joueur.position.y-100.)<.1,"haut")
-				controle._touche(KEY_E)
-				await _attendre(22)
-				_ok(passages.niveau==20 and passages.tour_002(),"borne_003")
+				await _franchir_racines()
+				if not passages.tour_002(): return
+				if "--continu" in controle.args: continue
 				await _verifier_halte()
 				_ok(passages.tour_002() and passages.halte.lire().lieu=="002.tour","halte_haute")
 				continue
@@ -694,10 +715,34 @@ func _essai_labyrinthe() -> void:
 			if sens<0 and n==1: controle._pad(JOY_BUTTON_B)
 			else: controle._touche(KEY_E)
 			await _attendre_seuil()
+			if sombre and n==1 and sens<0:
+				_ok(passages.foret!=null and not is_instance_valid(ancien) and not passages.banques.has("sombre01") and _memoire_001(),"retour")
+				_ok(joueur.position.distance_to(Vector3(-1090,14,-4029))<.13 and joueur.is_on_floor() and passages._indication(passages.trouver()).is_empty(),"sortie")
+				return
 			_ok(not is_instance_valid(ancien) and joueur.position.distance_to(ici)<.154 and joueur.is_on_floor(),"aplomb")
 			if n==1 and sens<0:
 				_ok(passages.vallee!=null and passages.site=="Urbus" and not passages.banques.has("lab01") and _memoire_001(),"retour")
 				if not await _suivre(passages.salle.position+Vector3(2245.,0.,8120.)): _ok(false,"sortie")
+
+func _franchir_racines() -> void:
+	var precedent:Node3D=passages.salle
+	var position:Vector3=joueur.position
+	controle._touche(KEY_E)
+	await _attendre_seuil()
+	_ok(passages.foret!=null and passages.niveau==0 and passages.site=="Zumfut" and joueur.is_on_floor(),"borne_003")
+	if not passages.foret: return
+	_ok(not is_instance_valid(precedent) and _memoire_001() and not passages.banques.has("lab20"),"liberation_002")
+	var seuil:Vector3=passages.Zumfut.PORTE
+	_ok(joueur.position.distance_to(seuil+Vector3.FORWARD*2.4)<.18 and cos(joueur.cap)>.91,"depart_003")
+	_ok(passages._indication(passages.trouver()).is_empty(),"face_chemin")
+	if "--continu" in controle.args:
+		if not await _traverser_plateau(3): return
+	precedent=passages.salle
+	_regard(Vector3.BACK,-.08)
+	_ok(passages.trouver()==passages.DESCENTE and not passages._indication(passages.DESCENTE).is_empty(),"invitation_002")
+	controle._pad(JOY_BUTTON_B)
+	await _attendre_seuil()
+	_ok(not is_instance_valid(precedent) and passages.foret==null and passages.niveau==20 and passages.tour_002() and joueur.position.distance_to(position)<.16 and joueur.is_on_floor(),"retour_002")
 
 func _essai_tour() -> void:
 	var debut:=1
@@ -759,6 +804,7 @@ func _essai_tour() -> void:
 				var precedent:=ident
 				ident="urbus"
 				await _route()
+				if not passages.vallee: return
 				ident=precedent
 				_ok(passages.trouver()==passages.DESCENTE,"battant")
 				controle._pad(JOY_BUTTON_B)
@@ -868,6 +914,9 @@ func _poser_sur_toit() -> void:
 	if joueur.libre: controle._touche(KEY_F)
 
 func _route() -> void:
+	if "--continu" in controle.args:
+		await _traverser_plateau(2)
+		return
 	_parvis_nord()
 	_toitures()
 	_cloches()
@@ -989,3 +1038,61 @@ func _album_urbus() -> void:
 			Engine.max_fps=0
 			jeu.interface.hide()
 	jeu.interface.show()
+
+func _traverser_plateau(numero:int) -> bool:
+	# La provenance reste le dernier niveau de la tour précédente. Une fois
+	# entré, aucune nouvelle pose, halte, carte de voyage ni remise à zéro.
+	var ancien_ident:=ident
+	var sombre:=numero==3
+	var foret:Node3D=passages.salle
+	var d:Dictionary=passages.plan
+	var trajet:=PackedVector3Array()
+	for i in d.axe.size():
+		var a:Array=d.axe[i]
+		trajet.append(foret.position+Vector3(a[0],0.,a[1]))
+	if not sombre:
+		# L'arche d'Urbus est au fond de la rue du marché. Revenir à la
+		# porte sud pour prendre la piste des pâtures vers le défilé.
+		var croisee:=trajet.find(foret.position+Vector3(0.,0.,150.))
+		_ok(croisee>=0,"porte_sud")
+		if croisee<0: return false
+		for i in range(trajet.size()-2,croisee-1,-1):
+			trajet.append(trajet[i])
+		for piste in ["croix","ravin","pont","creux","liaison","bassin","defile","paves","taran","t-est","corne"]:
+			var points:Array=d.pistes[piste]
+			var debut:Vector3=foret.position+Vector3(points[0][0],0.,points[0][1])
+			_ok(trajet[-1].distance_to(debut)<.03,"raccord_"+piste)
+			for j in range(1,points.size()):
+				trajet.append(foret.position+Vector3(points[j][0],0.,points[j][1]))
+		trajet.append(foret.position+Vector3(2247.4,0.,8123.2))
+	for sens in 2:
+		ident="continu_%03d_%s"%[numero,"aller" if sens==0 else "retour"]
+		var chocs:int=joueur.nbr_collisions
+		var distance:float=joueur.distance
+		max_pas=0.
+		perdus=0
+		rattrapages=0
+		for i in range(1,trajet.size()):
+			var j:=i if sens==0 else trajet.size()-1-i
+			if not await _suivre(trajet[j]):
+				_ok(false,"interruption_%d"%j)
+				return false
+			if i%500==0: print(ident," ",i," / ",trajet.size())
+		var m:={"distance":joueur.distance-distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+		print(ident," ",m)
+		controle.mesures[ident]=m
+		_ok(m.distance>12000. and m.chocs==0 and max_pas<.112 and perdus<10 and rattrapages==0 and _memoire_001(),"marche")
+		if sens==1: break
+		var porte:int=passages.TOUR_SOMBRE if sombre else passages.PARVIS
+		_ok(passages.trouver()==porte and not passages._indication(porte).is_empty(),"seuil")
+		if passages.trouver()!=porte: return false
+		controle._touche(KEY_E)
+		await _attendre_seuil()
+		_ok(not is_instance_valid(foret) and passages.plateau()==numero and passages.niveau==1 and _memoire_001(),"entree")
+		if passages.niveau!=1: return false
+		await _niveaux(1,sombre)
+		if passages.niveau!=0 or passages.plateau()!=numero:
+			_ok(false,"retour_parvis")
+			return false
+	ident=ancien_ident
+	return true

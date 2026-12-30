@@ -1,4 +1,4 @@
-"""Rejouer les régions du 002 sur le même export Windows, un essai à la fois.
+"""Rejouer les régions du 002 ou du 003 sur le même export Windows, un essai à la fois.
 
 Emploie le bureau privé et les réglages de controle_isole. Journaux, sorties et
 bilan restent dans le dossier d'essai hors du dépôt. Un code de sortie nul sans
@@ -35,6 +35,24 @@ VISITES = {
     "charge": "--urbus --charge",
     "toits": "--urbus --toits",
 }
+VISITES_002 = tuple(VISITES)
+VISITES_003 = {
+    "stations": "--zumfut",
+    "rues": "--zumfut --route --rues",
+    "atelier": "--zumfut --atelier",
+    "passerelles": "--zumfut --ponts",
+    "camp": "--zumfut --camp",
+    "grottes": "--zumfut --grottes",
+    "cretes": "--zumfut --cretes",
+    "anse": "--zumfut --anse",
+    "embranchements": "--zumfut --sombre --annexes",
+    "sombre": "--zumfut --sombre",
+    "voies": "--zumfut --route",
+}
+VISITES.update(VISITES_003)
+# Le parcours sans voyage rapide traverse les trois plateaux. Il se lance
+# à part pour que chaque série conserve sa portée et une durée prévisible.
+VISITES["continu"] = "--ascension --continu"
 # Une mesure propre à chaque trajet. Le code de sortie et le nombre de
 # contrôles ne permettent pas seuls de détecter un argument ignoré.
 TEMOINS = {
@@ -65,6 +83,24 @@ TEMOINS = {
     "jardin": "jardin_acces_jardin",
     "charge": "urbus_contacts_debut_2",
     "toits": "urbus_pose_toiture_ouest",
+    "stations": "bois_441_appui",
+    "rues": "voie_27_1_marche",
+    "atelier": "volée_atelier_retour_place",
+    "passerelles": "passerelles_parcours",
+    "camp": "tentes_sud_parcours",
+    "grottes": "deux_sous_sols_parcours",
+    "cretes": "sources_parcours",
+    "anse": "belvedere_parcours",
+    "embranchements": "branches_003_20_libres",
+    "sombre": "sombre_01_retour_sortie",
+    "voies": "voie_13_1_marche",
+    "continu": [
+        "continu_002_aller_marche", "continu_003_aller_marche",
+        "sombre_20_aller_porte_fermee", "sombre_01_retour_sortie",
+        "continu_003_retour_marche", "lab_20_aller_retour_002",
+        "continu_002_retour_marche", "tour_20_aller_retour_sommet",
+        "tour_01_retour_retour_001",
+    ],
 }
 DELAIS = {
     "traverse": 2400,
@@ -72,6 +108,9 @@ DELAIS = {
     "tour": 1800,
     "annexes": 1500,
     "faluns": 1500,
+    "sombre": 1800,
+    "voies": 3600,
+    "continu": 5400,
 }
 
 
@@ -101,7 +140,10 @@ def rapport_de_visite(rep, temoin, n):
         and detail.get("echecs") == []
         and detail.get("rendu") is False
         and isinstance(detail.get("mesures"), dict)
-        and detail["mesures"].get(temoin) is True
+        and all(
+            detail["mesures"].get(cle) is True
+            for cle in ([temoin] if isinstance(temoin, str) else temoin)
+        )
     )
 
 
@@ -193,8 +235,12 @@ def main():
     cli.add_argument(
         "dossier", type=Path, help="Nouveau dossier de travail hors du dépôt"
     )
-    cli.add_argument(
-        "--seulement", nargs="+", choices=VISITES, help="Par défaut toutes les visites"
+    choix = cli.add_mutually_exclusive_group()
+    choix.add_argument(
+        "--plateau", choices=["002", "003"], default="002", help="Série complète (002 par défaut)"
+    )
+    choix.add_argument(
+        "--seulement", nargs="+", choices=VISITES, help="Trajets nommés ou continu pour les trois plateaux"
     )
     args = cli.parse_args()
     if os.name != "nt":
@@ -202,7 +248,8 @@ def main():
     rep = args.dossier.resolve()
     if rep.is_relative_to(OUTILS.parent) or rep.exists():
         cli.error("Choisir un nouveau dossier de mesures en dehors du dépôt.")
-    noms = list(dict.fromkeys(args.seulement or VISITES))
+    serie = VISITES_003 if args.plateau == "003" else VISITES_002
+    noms = list(dict.fromkeys(args.seulement or serie))
     return verifier(args.programme.resolve(strict=True), rep, noms)
 
 

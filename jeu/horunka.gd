@@ -339,6 +339,11 @@ func _action(nom: String) -> void:
 		"quitter": _fermer()
 
 func _repere(index: int) -> void:
+	if not vr and passages.Zumfut.destination(index):
+		_jouer()
+		passages.vers_zumfut(index)
+		dernier_lieu=""
+		return
 	if not vr and passages.Urbus.POINTS.has(index):
 		_jouer()
 		passages.vers_urbus(index)
@@ -661,7 +666,7 @@ func _etat() -> Dictionary:
 		etat["plateau"]=village.plateau.bilan()
 		if passages.actif():
 			etat["passage"]=passages.site
-			etat["plateau"]=2 if passages.vallee else 1
+			etat["plateau"]=passages.plateau()
 			etat["niveau_tour"]=passages.niveau
 		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:
@@ -688,7 +693,8 @@ func _process(dt: float) -> void:
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
-		son.suivre(position_precedente,dt,not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		var abrite:bool=passages.foret.abrite(position_precedente) if passages.foret else (not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		son.suivre(position_precedente,dt,abrite)
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():
@@ -799,3 +805,14 @@ func _exit_tree() -> void:
 	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
 	if anomalies!=null: OS.remove_logger(anomalies)
+	if DisplayServer.get_name()!="headless":
+		# Godot #126038. Après la sortie des enfants, laisser les travaux
+		# graphiques déjà en file passer avant la fin des fils du moteur.
+		# Attendre que le pool atteigne le repère à priorité basse avant
+		# de le récupérer, sinon le fil principal peut l’exécuter lui-même.
+		var repere:=WorkerThreadPool.add_task(Time.get_ticks_msec,false,"Fin du rendu")
+		if repere>=0:
+			var limite:=Time.get_ticks_msec()+10000
+			while not WorkerThreadPool.is_task_completed(repere) and Time.get_ticks_msec()<limite:
+				OS.delay_msec(1)
+			WorkerThreadPool.wait_for_task_completion(repere)

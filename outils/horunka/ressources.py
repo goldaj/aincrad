@@ -97,11 +97,77 @@ def verifier_labyrinthe(registre, vallee):
     print(f"Labyrinthe 002 · 20 volumes · 19 paliers · {total:.3f} m en plan · 72 seuils de la galerie")
 
 
+def verifier_sombre(registre, foret):
+    """Le dernier escalier du 003 débouche sur une passerelle, au centre du 004."""
+    etages = registre["niveaux"]
+    if registre["format"] != "aincrad.sombre/1" or set(etages) != {str(i) for i in range(1,21)}:
+        raise ValueError("Registre de la tour du 003 incomplet")
+    total = 0.
+    for i in range(1,21):
+        d = etages[str(i)]
+        x,y,z = d["centre"]
+        axe, cotes = d["axe"], d["cotes"]
+        longueur = math.fsum(math.dist(a,b) for a,b in zip(axe,axe[1:]))
+        if (d["numero"] != i or [x,z] != foret["stations"][34][1:3] or not math.isclose(y,(i-1)*4.6)
+                or d["reperes"] != [435] or len(axe) != len(cotes)
+                or len(axe)<4 or cotes[0]!=0 or abs(longueur-d["longueur"])>.00051
+                or axe[0]!=d["bas"] or axe[-1]!=d["haut"]
+                or (i<20 and cotes[-1]!=4.6)):
+            raise ValueError(f"Géométrie des paliers du 003, niveau {i}")
+        total += longueur
+        if i==1:
+            a,b=d["seuil"]
+            if ([x+a,z+b+3.5]!=foret["axe"][-1] or [a,b]!=[-10,107.5]
+                    or d["bas"]!=[-10,106.23] or foret["poses"][34][:3]!=[-1090,14,-4029]):
+                raise ValueError("Le vestibule du 003 ne rejoint plus le parvis")
+        elif etages[str(i-1)]["haut"] != d["bas"]:
+            raise ValueError(f"Rupture entre les niveaux {i-1} et {i} du 003")
+    j=etages["20"]["depart_spirale"]
+    if (len(axe)!=j+99 or axe[j]!=[0,6.69] or axe[-1]!=[0,0]
+            or [x,z]!=[-1080,-4140] or not math.isclose(y+cotes[-1],100.)):
+        raise ValueError("Passerelle vers la porte à la barque")
+    for k in range(97):
+        t = math.tau*k/48
+        if (abs(cotes[j+k]-.13125*k)>.00001
+                or math.dist(axe[j+k],(4.83*(math.cos(t)-1),6.69-4.83*math.sin(t)))>.0001):
+            raise ValueError(f"Spirale du 003, cote ou orientation du point {k}")
+    print(f"Tour du 003 · 20 volumes · 19 paliers · {total:.3f} m en plan · 96 marches de la spirale")
+
+
+def verifier_foret(monde, plan, haut):
+    """Les deux seuils et le chargement partiel de la forêt du 003."""
+    x,y,z = haut["centre"]
+    a,b = haut["haut"]
+    if ([x+a,z+b] != [1320,4154] or abs(y+haut["cotes"][-1]-100.)>.001
+            or plan["stations"][0][1:3]!=[1320,4154] or plan["poses"][0][:3]!=[1320,14,4151.6]
+            or plan["axe"][-1]!=[-1090,-4029] or plan["stations"][34][1:3]!=[-1080,-4140]):
+        raise ValueError("Aplombs du 002 vers le 003 ou arrivée à la tour sombre")
+    if (len(plan["poses"])!=len(plan["stations"]) or len(plan["poses"])!=41
+            or len(plan["departs"])!=1+len(plan["annexes"]) or len(plan["pontons"])!=4):
+        raise ValueError("Registre de la forêt incomplet")
+    nombres = [0]*5
+    with (monde/"zumfut.bin").open("rb") as f:
+        if struct.unpack("<4sIII", f.read(16))!=(b"ZF03",24,10,4920):
+            raise ValueError("En-tête de la forêt du 003")
+        for cle,(debut,n,plein,eau,*semis) in plan["secteurs"].items():
+            if (f.tell()!=debut or not 0<=int(cle)<41**2 or len(semis)!=5 or eau not in (0,1)
+                    or plein!=25*25*24+sum(semis)*48 or len(zlib.decompress(f.read(n)))!=plein):
+                raise ValueError("Secteur de forêt illisible "+cle)
+            nombres = [a+b for a,b in zip(nombres,semis)]
+        if f.read(1) or nombres!=plan["semis"]:
+            raise ValueError("Inventaire du semis du 003")
+    if len(zlib.decompress((monde/"herbes_zumfut.bin").read_bytes()))!=985*985*3:
+        raise ValueError("Appuis de la strate herbacée")
+    print(f"Forêt 003 · {len(plan['secteurs'])} secteurs · {sum(nombres[:3])} arbres · 41 arrivées")
+
+
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
     chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin", "urbus/tranche"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
+    chemins.extend(f"sombre/sombre{i:02}" for i in range(1, 21))
+    chemins.extend("zumfut/"+nom for nom in ("sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant","chaumes","lauzes","dessell","rives","arete","passe","cuvette_verte","voile","galets","moulin","colliers","sureau","basalte"))
     profil = {
         "schema": "scene-3d/1",
         "glb": [f"art/{nom}.glb" for nom in chemins],
@@ -141,6 +207,8 @@ def verifier_traversee(art=ART):
             or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
         raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
     verifier_labyrinthe(plan("labyrinthe"), vallee)
+    verifier_foret(art.parent / "monde", plan("zumfut"), plan("labyrinthe")["niveaux"]["20"])
+    verifier_sombre(plan("sombre"), plan("zumfut"))
     verifier_abords(art, vallee)
     verifier_pistes(art.parent / "monde/chemins_urbus.bin", vallee)
     print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")
