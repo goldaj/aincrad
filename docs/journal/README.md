@@ -471,6 +471,14 @@ Consigne commune reçue après la mise en chantier du 004. Les heures exactes de
 - **Utilisateur** — Après visite, juge les plateaux 002 et 003 très insuffisants à côté du 001 et demande de les laisser en l’état dans ce chantier. Pour le 004 et tous les suivants, donne Horunka comme minimum. Exige davantage pour les points d’intérêt, les beaux paysages, les lieux idylliques et les scènes des œuvres. Demande de remplir les blancs avec des découvertes propres à chaque thème, y compris des localités, des grottes et des donjons. Refuse la répétition des mêmes idées d’un étage à l’autre. Demande d’enregistrer ces règles pour les prochains agents et de contrôler le résultat avant la première remise.
 - **Assistant** — Porte cette décision dans les [consignes communes](../../AGENTS.md#qualité-des-plateaux-du-004-au-100), la [méthode de passage](../atelier/README.md#dune-zone-à-la-suivante), le [contrôle visuel](../plateau/revue.md#visiter-un-plateau-avant-sa-remise) et la compétence de rendu sur `atelier/finition-plateaux`. Le 004 est le premier chantier concerné. Les seules interventions aux étages précédents liées au 004 concernent les raccords et le fonctionnement commun du jeu.
 
+### De Karluin à la tour du nord-est · 30 décembre 2026
+
+Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les heures UTC sont celles de la séance, à la minute près. La chronologie interne du chantier voisin reste dans son journal.
+
+- **Utilisateur, vers 18 h 45** — Demande de construire le cinquième étage en parallèle sur une branche distincte, de contacter le responsable du 004 et de suivre sa méthode.
+- **Assistant** — Ouvre `decors/005-karluin` depuis `origin/main` à `d1b5a837`. Périmètre du 005, ses volumes, ses chemins, ses souterrains, ses deux accès à la tour, ses cartes et ses essais. Les références du dessin viennent du [registre du 005](../cartes/005-v1/donnees/README.md). La forme des lieux et les dispositions non établies relèvent de la création du projet.
+- **Coordination, 18 h 46** — Demande transmise à l’agent du 004. Sa réponse dans `08caed0b` réserve la 0.8.0, les départs 501 à 599 et la priorité sur les fichiers communs au 004. Le 005 prévoit ses propres sources, les départs à partir de 601 et une copie de contrôle du raccord. L’intégration du 004 précède celle du 005 sur `main`. Les adaptations de `passages.gd`, de la carte, des menus, de la halte, de l’ascension et de l’export seront éprouvées ensemble.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
