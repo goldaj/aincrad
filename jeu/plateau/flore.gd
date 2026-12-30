@@ -497,8 +497,18 @@ func _poser(cle: Vector3i,groupes: Dictionary) -> void:
 		else:
 			var nom: String=(HORIZON[type] if secteur.eloignee else SILHOUETTE[type]) if id==CIME else info.noms[type]+"_"+NIVEAU[id]
 			lignes=groupes[type]
+			if (id<CIME and type==Lecture.TILLEUL) or (id==CIME and type==0 and Lecture.case_de_place(cle,mailles[id])):
+				# Tester le pied et jamais la cellule entière. À faible densité les
+				# autres tilleuls peuvent partager le même lot de 192 m.
+				for i in range(0,lignes.size(),16):
+					if not Lecture.arbre_de_place(lignes[i+3],lignes[i+11]):continue
+					var autres:=lignes.slice(0,i)
+					autres.append_array(lignes.slice(i+16))
+					lignes=autres
+					break
+				if lignes.is_empty():continue
 			# Les variantes ont un lot individuel, contrôlé à la fabrication
-			# jusque dans les cellules de 192 m. Garder la cime et les appuis.
+			# jusque dans les cellules de 192 m. Les appuis se lisent séparément.
 			if id<CIME and lignes.size()==16:
 				var pied:=_pied_modele(lignes[3],lignes[11],type)
 				if variantes.has(pied): nom=variantes[pied]+"_"+NIVEAU[id]

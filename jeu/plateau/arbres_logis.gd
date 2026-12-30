@@ -125,6 +125,9 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 	mats.futaie=feuillage
 	var ombres:=PackedVector4Array()
 	var silhouettes:Array[Vector4]=[]
+	var place:=false
+	for cle:String in p.plan.abords.lots.get("bati-fontainiers",{}):
+		if cle.begins_with("Verger_"):place=true
 	var panorama:bool=p.plan.abords.get("panorama",false)
 	for famille:String in arbres:
 		for nom:String in arbres[famille]:
@@ -137,6 +140,7 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 			mm.use_custom_data=true
 			mm.mesh=modeles[nom]
 			mm.instance_count=poses.size()
+			var visibles:=0
 			for i in poses.size():
 				var l:PackedFloat32Array=poses[i]
 				var t:=Transform3D(Vector3(l[0],l[4],l[8]),Vector3(l[1],l[5],l[9]),Vector3(l[2],l[6],l[10]),Vector3(l[3],l[7],l[11]))
@@ -144,12 +148,16 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 				if not p.plan.abords.get("relief",false):
 					t.origin.y=rue.y-.052
 				var geste:=vers_piece*t
-				mm.set_instance_transform(i,geste)
-				mm.set_instance_custom_data(i,Color(l[12],l[13],l[14],l[15]))
+				if not place or not nom.begins_with("Tilleul_") or not Lecture.arbre_de_place(l[3],l[11]):
+					mm.set_instance_transform(visibles,geste)
+					mm.set_instance_custom_data(visibles,Color(l[12],l[13],l[14],l[15]))
+					visibles+=1
 				if panorama:
 					silhouettes.append(Vector4(geste.origin.x,geste.origin.z,l[15],t.basis.x.length()))
 				if geste.origin.length()<92. and ombres.size()<16:
 					ombres.append(Vector4(geste.origin.x,geste.origin.z,l[15],t.basis.x.length()))
+			if not visibles:continue
+			mm.visible_instance_count=visibles
 			var pied:=MultiMeshInstance3D.new()
 			pied.name=nom
 			pied.multimesh=mm

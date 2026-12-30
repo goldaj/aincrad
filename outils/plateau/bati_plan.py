@@ -460,6 +460,9 @@ def _parcelles():
                     p.nom = "TolPignon"
                 if p.nom == "Tol8" and (x, z) == (212, -3102):
                     p.nom = "TolBeffroi"
+                    # Petit corps de garde du quai dans le même repère que l'auberge.
+                    p.appui(6.874, 9.301, 3.682, 4.37, 7.286)
+                    p.rayon = max(p.rayon, 15.2)
                 if p.nom == "Tol7":
                     p.appui(-w * 0.5 + 0.488, -2.147, 1.616, 2.776, 7.53)
             yield p
@@ -960,8 +963,13 @@ def bourgs():
         p.appui(0, 0, 12.85, 0, 18)
         yield p
     # La rue menant à la tour passe entre ces deux fronts de maisons.
-    yield Pose("PainChaud", 173.15, -3100.026, rayon=7, haut=7.68).appui(0, 0, 8.44, 5.156, 6.22)
-    yield Pose("LogisTerrasse", 190.1, -3101, rayon=12, haut=12).appui(0, 0, 13.86, 7.72, 7.5)
+    # Trois vitrines ouvertes sur le fournil et le retour étroit d'une réserve.
+    pain = Pose("PainChaud", 173.15, -3100.026, rayon=8, haut=7.68)
+    pain.appui(0, 0, 8.44, 5.156, 6.22)
+    pain.appui(5.41, 1.698, 2.38, 1.921, 6.06)
+    yield pain
+    # La baie bleue fait face à la place, à plus d'un mètre du cadre ouest de l'auberge.
+    yield Pose("LogisTerrasse", 190.1, -3101, rayon=12, haut=12).appui(1.3185, 0, 16.431, 7.71, 7.6)
     yield Pose("LogeHaute", 200, -3125, rayon=17, haut=18)
     yield Pose("Cantons", 190, -3125, rayon=13, haut=18).appui(0, 0, 13.8, 8.6, 11)
     yield Pose("Cantons", 177.9, -3117.35, -.115, (.717, .896, .762), rayon=10, haut=16).appui(0, 0, 13.8, 8.6, 11)
@@ -1120,12 +1128,12 @@ def abords():
                 yield mur("Quai0" if i != 1 else "Quai3", x, a, x, b)
                 debut = fin
     for x, z, u, v, style in [
-        (211.4, -3088.4, 204.36, -3088.4, 0),
-        (211.4, -3088.4, 211.4, -3094.5, 1),
-        (179.3, -3095.2, 187.8, -3092.9, 1),
-        (187.8, -3092.9, 191.54, -3088.6, 0),
-        # Devant la boutique des Lueurs, le parterre reste ouvert sur la rue.
-        (181.6, -3069.84, 181.59, -3061.6, 1),
+        # Deux retours bas en bord de rue. Faces dégagées aux trois porches.
+        (203.82, -3109.26, 209.56, -3109.26, 1),
+        (209.56, -3109.26, 209.56, -3111.13, 0),
+        (184.21, -3094.24, 187.85, -3094.24, 1),
+        (187.85, -3094.24, 187.86, -3090.19, 0),
+        (173.56, -3072.79, 173.56, -3063.19, 1),
         (215.25, -3075, 215.57, -3065.9, 0),
         (215.57, -3065.9, 216.76, -3055.9, 1),
         (267.91, -3087.35, 276.15, -3088.93, 0),
@@ -1154,14 +1162,14 @@ def abords():
     for x, z, k in [(836.54, -456.8, 1), (855.5, -449.67, -1), (819.5, -457.9, 1), (819.45, -434.86, 1)]:
         yield Pose("Pilastre", x, z, k * pi / 2, rayon=2, haut=5).appui(0, 0, 0.785, 0.785, 2.77)
     for x, z, a in [
-        (209.18, -3090.63, 0.69),
+        (207.379, -3110.768, 0.163),
         (286.04, -3075.1, -0.28),
         (412, -3121.43, 0.22),
         (437.68, -3108.79, -0.08),
         (419.29, -3108.91, 0.15),
     ]:
         yield Pose("Huche", x, z, a, rayon=3, haut=2.4).appui(0, 0, 2.78, 1.631, 1.342)
-    for x, z, a in [(265.37, -3071.89, pi / 2), (188.29, -3089.7, 0.566), (214.28, -3065.97, pi / 2)]:
+    for x, z, a in [(265.37, -3071.89, pi / 2), (186.982, -3091.983, pi / 2), (214.28, -3065.97, pi / 2)]:
         yield Pose("Bac", x, z, a, rayon=3, haut=2).appui(0, 0, 3.63, 0.892, 0.958)
     for i, (x, z) in enumerate(
         [(402.31, -3116.47), (399.7, -3114.69), (418.38, -3088.19), (422.47, -3086.91), (434.39, -3099.89)]

@@ -81,31 +81,6 @@ static func fourche(support:Node3D,monde:Node3D,peau:ShaderMaterial,pied:Vector2
 		_bourgeons(outil,r,(r-q).normalized(),germe+s)
 	_monter(support,monde,peau,pied,h,outil)
 
-static func tilleul(support:Node3D,monde:Node3D,peau:ShaderMaterial,pied:Vector2) -> void:
-	# Jonction entre le tilleul du semis et les treize bouquets du Verger.
-	# Tracé métrique de bati_tilleul.tilleul. Le bas des fourches est
-	# immergé dans le bois et le haut se prolonge à l'intérieur des branches.
-	var outil:=SurfaceTool.new()
-	outil.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 13:
-		var a:=TAU*(i+.083*sin(i*1.7))/13.
-		var dir:=Vector3(cos(a),0.,sin(a))
-		var cote:=Vector3.UP.cross(dir)
-		var noeud:=dir*1.739+Vector3(.895,4.981+.884*cos(a*3.),-.196)
-		var r:=3.951+1.403*absf(dir.x)+.93*sin(7.*a)
-		var y:=8.783+.638*sin(3.*a+.5)+1.23*absf(dir.x)
-		var bout:=dir*(.643*r)+Vector3(.468,y-2.14,-.134)
-		var racine:=Vector3(.219,1.544+.469*sin(a*7.),.016)
-		var axe:=racine.lerp(noeud,.51)+Vector3(.123,.226,-.093)-dir*.31
-		var coude:=axe.lerp(noeud,.51)+cote*.213*sin(3.*a)
-		var pointe:=noeud.lerp(bout,.309)
-		_fibre(outil,[racine,axe,coude,noeud,pointe],[.167,.176,.163,.149,.112],10)
-		var vrille:=coude+dir*.214+cote*.181+Vector3.UP*.481
-		var fin:=vrille+cote*.492+dir*.081+Vector3.UP*.721
-		_fibre(outil,[coude,vrille,fin],[.067,.046,.006],8)
-		_bourgeons(outil,fin,(fin-vrille).normalized(),i+118)
-	_monter(support,monde,peau,pied,13.599,outil)
-
 static func _monter(support:Node3D,monde:Node3D,peau:ShaderMaterial,pied:Vector2,h:float,outil:SurfaceTool) -> void:
 	outil.index()
 	outil.generate_normals()

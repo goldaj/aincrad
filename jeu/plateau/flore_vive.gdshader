@@ -72,19 +72,6 @@ void vertex() {
 				pousse=mix(pousse,.046,1.-smoothstep(.13,1.26,distance(pied.xz,vec2(2865.576,-3916.404))));
 				mouvement.xz+=vec2(.676,-.737)*pousse*max(.0,portee);
 			}
-			if (!sous_bois && h>5. && abs(pied.x-3027.2)<.028 && abs(pied.z+3292.65)<.028) {
-				// Le tilleul du bassin cherche la lumière à droite. Le pied
-				// implanté et les extrémités de la couronne restent en place.
-				float courbe=smoothstep(.689,4.429,hauteur)*(1.-smoothstep(5.247,9.731,hauteur));
-				mouvement.xz+=vec2(.879,-.187)*courbe;
-				// Les feuilles du semis accompagnent le centre des treize
-				// bouquets, en retrait des fourches basses faites en volume.
-				if (!souche && !rejet) {
-					float houppier=smoothstep(2.213,5.531,hauteur);
-					mouvement.xz-=.431*houppier*rel.xz;
-					mouvement.y+=houppier*(1.-smoothstep(6.622,10.821,hauteur))*1.199;
-				}
-			}
 			// Les petites tiges plient dans la même direction que les herbes.
 			if (sous_bois && !greffe) mouvement*=vec3(1.31,1.,1.31);
 			float flexion=espece>=46.?.015*UV.y:.0;
@@ -274,19 +261,6 @@ void fragment() {
 		if (!sous_bois || (ton.r>.481 && ton.g>.154 && ton.b<.157)) EMISSION=ton*.206;
 	} else {
 		ton*=dominante_flore(hasard)*(.641+.394*smoothstep(.0,.69,croissance));
-	}
-	// Le tronc en partie ombragé conserve ses lichens entre les fourches.
-	if(!sous_bois && distance(monde.xz,vec2(3027.2,-3292.65))<6.12 && monde.y>13.29){
-		if(espece==5.){
-			float verticale=texture(bruit,vec2(monde.x+.41*monde.z,.043*monde.y)*.496).r;
-			float mousse=smoothstep(.35,.823,verticale+.193*sin(.66*monde.y));
-			ton=mix(ton*vec3(.586,.719,.345),vec3(.096,.147,.028),.416*mousse);
-			ton*=.641+.196*verticale;
-		} else if (monde.y>16.2 || espece>=46.){
-			ton*=vec3(.492,.511,.612);
-			EMISSION*=.416;
-			BACKLIGHT*=.619;
-		}
 	}
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
 	ALBEDO=ton*cavite*mix(vec3(1.),vec3(1.119,.946,.83),soir);

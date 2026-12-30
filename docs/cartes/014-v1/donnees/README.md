@@ -20,7 +20,7 @@ Le [dossier du 014](../../../../etages/014.md) distingue les mondes, les version
 | Périmètre | Support | Consultation consignée | Sources |
 |---|---|---|---|
 | Integral Factor | Integral Factor | Jeu · documentation propre à cette version | IN14 · IC14 |
-| Integral Factor | Integral Factor | Jeu · carte de joueurs examinée, liens estimés distingués | IFM14 · IFA14 · IN14 · [IC14S1–3](../../../sources/integral-factor-plans.md#14ᵉ--deux-torrents-et-forêt-de-méditation) : cartes réciproques des torrents et instance de forêt, sans cote ni raccord terrestre au dessin. |
+| Integral Factor | Integral Factor | Jeu · carte de joueurs examinée, liens estimés distingués | IFM14 · IFA14 · IN14 · [IC14S1–3](../../../sources/integral-factor-plans.md#14ᵉ--deux-torrents-et-forêt-de-méditation) : cartes réciproques des torrents et instance de forêt ; [IC14S4–5](../../../sources/integral-factor-plans.md#cascade-orientale-et-arène-forestière-chapitres-45) : cascade orientale et arène forestière, sans cote ni raccord terrestre au dessin. |
 | Integral Factor | Integral Factor | Jeu · commentaire de joueur, images de l’album non contrôlées | IFA14 · IN14 · IC14 |
 | Cartographie de lecteurs · Sword Art Offline | Relevé de lecteur | Relevé ou projet de lecteur · hors notes | FOFF14 |
 
