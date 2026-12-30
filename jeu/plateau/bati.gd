@@ -288,16 +288,24 @@ func _ombre(objet: GeometryInstance3D,niveau: int) -> void:
 		or (palettes.has("enceinte") and palettes.enceinte.has(str(objet.name)))
 	objet.lod_bias=128. if niveau==0 or monument else 1.
 
+static func axe_voiles(pose:Transform3D,modele:String) -> Transform3D:
+	# La toiture du fournil adossé au moulin central monte à 5,978 m.
+	# Limiter le rayon des toiles et des vergues, tout en gardant le même moyeu.
+	var base:=pose.translated_local(AXE)
+	if modele.begins_with("Eolienne0_"):
+		base=base.scaled_local(Vector3(.936,.936,1.))
+	return base
+
 func dephasage(x: float) -> float:
 	return fposmod(x*.1769,PI*.5)
 
-func _meunerie(noeud: Node3D,pose: Transform3D,niveau: int) -> void:
+func _meunerie(noeud: Node3D,pose: Transform3D,niveau: int,modele:String) -> void:
 	var rotor:=MeshInstance3D.new()
 	rotor.mesh=palettes.vallee["Ailes_%d"%niveau]
 	rotor.material_override=monde.enduit
 	_ombre(rotor,niveau)
 	var decal:=dephasage(pose.origin.x)
-	var base:=pose.translated_local(AXE)
+	var base:=axe_voiles(pose,modele)
 	rotor.transform=base.rotated_local(Vector3.BACK,phase+decal)
 	moulins[rotor]=[base,decal]
 	noeud.add_child(rotor)
@@ -377,7 +385,7 @@ func _monter(i: int,niveau: int) -> bool:
 			preload("res://plateau/rameaux.gd").tilleul(noeud,monde,objet.material_override,Vector2(3027.2,-3292.65))
 		if nom.begins_with("Eolienne"):
 			for k in n:
-				_meunerie(noeud,Atelier.pose(lignes,k*16),niveau)
+				_meunerie(noeud,Atelier.pose(lignes,k*16),niveau,nom)
 			mobile=true
 		if nom.begins_with("Fontaine") and niveau==0:
 			for k in n:

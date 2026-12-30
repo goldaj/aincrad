@@ -9,7 +9,7 @@ from maillage import BLOC, PLEIN
 from fenetres_logis import ICI, cour
 
 
-def terrain(m, origine, *, bornes, proche, pas=4):
+def terrain(m, origine, *, bornes, proche, pas=4, sol_bourg=False):
     """Coordonnées absolues du jeu. Resserrement aux rives, sans pli entre deux résolutions."""
     ox, oy, oz = origine
     grille = np.frombuffer(zlib.decompress((ICI / "plateau_sol.bin").read_bytes()), "<f4").reshape((4097, 4097))
@@ -33,7 +33,7 @@ def terrain(m, origine, *, bornes, proche, pas=4):
                     return (v[0] * 0.37, v[2] * 0.37)
 
                 def triangle(u, v, w):
-                    m.face([u, v, w], "c2b092", BLOC, [p(u), p(v), p(w)])
+                    m.face([u, v, w], "c2b092", BLOC, [p(u), p(v), p(w)], vent=19.0 if sol_bourg else 0.0)
 
                 triangle(a, c, b)
                 triangle(c, d, b)
@@ -41,13 +41,26 @@ def terrain(m, origine, *, bornes, proche, pas=4):
 
 
 def ponts(abords, prefixe):
-    """Les hauteurs sont incorporées aux tabliers. Ne pas leur ajouter celle de l'îlot."""
+    """Même base que ouvrages.gd. Le tablier est relatif au premier point de son profil."""
     elements = json.loads((ICI / "ouvrages.json").read_text(encoding="utf-8"))["tabliers"]
     for ligne in elements:
         if not ligne["nom"].startswith(prefixe):
             continue
         a = ligne["a"]
-        pose = [cos(a), 0.0, -sin(a), ligne["x"], 0.0, 1.0, 0.0, 0.0, sin(a), 0.0, cos(a), ligne["z"]]
+        pose = [
+            cos(a),
+            0.0,
+            -sin(a),
+            ligne["x"],
+            0.0,
+            1.0,
+            0.0,
+            ligne["profil"][0],
+            sin(a),
+            0.0,
+            cos(a),
+            ligne["z"],
+        ]
         nom = ligne["nom"]
         abords.setdefault("ouvrages/" + ligne["genre"], {})[nom] = [pose]
 

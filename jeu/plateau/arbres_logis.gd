@@ -82,7 +82,7 @@ static func _lire(p:Node3D,rue:Vector3,r:float) -> Dictionary:
 				var distance:=Vector2(x-rue.x,z-rue.z).length()
 				if distance>r:continue
 				var nom:String=variantes.get(Vector3i(roundi(x*100.),genre,roundi(z*100.)),info.noms[genre])
-				nom+=("_Moyen" if distance<97. else "_Loin")
+				nom+=("_Pres" if distance<float(p.plan.abords.get("pres",.0)) else ("_Moyen" if distance<97. else "_Loin"))
 				if not arbres.has(famille): arbres[famille]={}
 				if not arbres[famille].has(nom):arbres[famille][nom]=[]
 				arbres[famille][nom].append(lignes.slice(i,i+16))

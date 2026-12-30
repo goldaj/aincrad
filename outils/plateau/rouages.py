@@ -184,7 +184,7 @@ def aiguilles(d, serie, position, a, r):
             serie + "Aiguille" + str(j),
             (x - sin(a) * decalage, y, z + cos(a) * decalage),
             a,
-            (tours, 0, tau * debut / 60, "z"),
+            (tours, 0, tau * debut / 60, "cadran" if "moulin" in d.plan else "z"),
             aiguille,
             l * r,
             ton,

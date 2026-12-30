@@ -37,6 +37,9 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Enseignes001": "interieurs_001",
           "Infusions001": "interieurs_001",
           "Pavillon001": "interieurs_001",
+          "Carillon001": "interieurs_001",
+          "Huilerie001": "interieurs_001",
+          "Papeterie001": "interieurs_001",
           "LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}
 

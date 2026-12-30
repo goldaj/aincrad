@@ -62,11 +62,20 @@ def dehors(g):
     return (-sin(a), cos(a))
 
 
-def cour(d, g, *, rayon, banques, attendus=(), exceptions=(), ouvrages=(), niveau=0):
+def cour(d, g, *, rayon, banques, attendus=(), exceptions=(), ouvrages=(), niveau=0, proche=0.0):
     """Ouvrages de seuil déjà construits et voisins visibles. Ignorer l'enveloppe opaque de la maison."""
     lots = {}
     vus = set()
-    for nom, banque, t in poses(g[3], g[11], rayon, niveau):
+
+    def variations():
+        if proche:
+            yield from poses(g[3], g[11], proche, 0)
+        for nom, banque, t in poses(g[3], g[11], rayon, niveau):
+            if proche and hypot(t[3] - g[3], t[11] - g[11]) <= proche:
+                continue
+            yield nom, banque, t
+
+    for nom, banque, t in variations():
         if banque not in banques or nom.startswith(tuple(exceptions)):
             continue
         if hypot(t[3] - g[3], t[11] - g[11]) < 0.17:

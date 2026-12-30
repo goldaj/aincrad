@@ -47,6 +47,20 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 
 **Choix du projet.** Le plan `ruines` donne 421 m d’axe, une largeur de référence de 6,40 m, onze salles et huit tracés secondaires. Les colonnes, l’atrium, le canal de 57 × 15 m, les lichens et les lianes donnent des repères aux bifurcations. La première volée descend de 8,50 à 1,30 m sur 42 marches. Après la galerie en pente douce, les trois autres remontent de 4,20 à 8,20 m, puis à 12,20 et 22,40 m en 24, 24 et 60 marches. Préserver les paliers, le débouché du portique et les vues en travers du canal si les ruines changent.
 
+## Moulins de Tolbana
+
+**M → Intérieurs** conduit aux trois seuils. À pied, approcher la porte et appuyer sur **E**. La porte basse du carillon est sur le côté du fournil, à gauche des vitrines quand on les regarde depuis la place. En haut de la seconde volée, passer sous le linteau pour faire le tour du moulin à l’air libre. Revenir au même palier pour gagner la chambre du treuil, puis les combles. La sortie se fait par la porte du bas.
+
+| Repère | x V2 (m) | z V2 (m) | Du travail au pied des ailes |
+| --- | --- | --- | --- |
+| 1021 · Carillon | 168,88 | −3 099,59 | Le four et les claies de pain occupent le retour vitré. Derrière l’arcade, de la farine descend vers le tamis. Au premier, la trémie est suspendue au-dessus de la meule. Plus haut, le treuil soulève les sacs. Tout en haut, deux marteaux font face aux cloches. |
+| 1022 · Huilerie | 261,26 | −3 132,31 | Derrière les jarres, un oranger et un grenadier bordent le mur de pierre. À l’intérieur, deux galets roulent autour du timon dans la cuve. La presse, les jarres, la charge du palan et les volets portent la même couleur de terre rouge. |
+| 1023 · Papeterie | 119,96 | −3 030,57 | Le papier sèche au revers. À l’entrée, les pilons se lèvent l’un après l’autre. À chaque palier, retrouver les feuilles pressées, le séchoir et les paquets. La grue de papier de l’enseigne revient au-dessus du grand arbre de transmission. |
+
+Les [appuis documentaires et choix de dessin](bati.md#du-four-au-rouet-des-moulins) distinguent le moulin attesté des deux autres ateliers. Ni la commande des machines ni la vente ne sont actives. Les marteaux bougent sans bande sonore. Le [contrôle de la montée](essais.md#moulins-de-tolbana--30-décembre-2026) couvre les changements de plan, l’arrêt du vent et les retours à pied.
+
+**À préserver.** Cinq planchers dans chaque tour, quatre volées courbes de vingt-six marches, un garde-corps et une coursive en boucle. Les niveaux de la tour restent des niveaux de pièce du 001. Chaque porte, l’entraînement et les appuis sont propres à la tour. Le prochain lot de la place doit garder le recul du fournil, la ligne de vue entre les ailes et la fontaine ainsi que les trois portes sur le plan. Les charges, le rayon des ailes et les cercles des volées doivent rester séparés de la marche. Ne pas introduire de second mouvement extérieur en revenant dans la rue.
+
 ## Observatoire des eaux
 
 Au bord sud-ouest du [pavillon de l’îlot ouest](bati.md#grille-du-jardin-et-loge-vitrée), se placer devant le petit cadran de la grille. **E** amène au débouché du monte-charge, dans l’axe de la salle. Se retourner et regarder la grille pour redescendre. **M → Intérieurs → Pavillon** rejoint le pied du bâtiment. La course de la cabine est suggérée au fondu. Le joueur peut aussi continuer à marcher sous la galerie ouverte sans emprunter ce passage.

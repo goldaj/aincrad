@@ -18,6 +18,35 @@ var passages_par_lieu:Dictionary={}
 # Objectif libre en espace étroit. Aucune pose imposée et aucun réglage persistant.
 var focale_libre:=false
 
+# La rue et les mécanismes du moulin partagent un angle, y compris au retour.
+# Les autres logis emploient l'horloge du matériau sans créer ce relais.
+class Entrainement extends Node:
+	var bati:Node3D
+	var surface:ShaderMaterial
+	var decalage:=.0
+	var phase:=.0
+	var derniere_phase:float=INF
+	var voisins:Array[Array]=[]
+	func voiles(rotor:MeshInstance3D,pose:Transform3D,x:float,modele:String) -> void:
+		var retard:float=bati.dephasage(x) if bati!=null else fposmod(x*.1769,PI*.5)
+		var base:=preload("res://plateau/bati.gd").axe_voiles(pose,modele)
+		voisins.append([rotor,base,retard])
+		rotor.transform=base.rotated_local(Vector3.BACK,phase+retard)
+	func _process(delta:float) -> void:
+		if bati!=null:
+			# Quand le secteur voisin est suspendu, conserver le même axe
+			# et la même vitesse sans avoir à charger ses autres maillages.
+			if not bati.is_processing() and not bati.is_queued_for_deletion():
+				bati.phase=fposmod(bati.phase+delta*bati.VITESSE_AILES*float(bati.options.vent),TAU)
+			phase=bati.phase
+		else:
+			phase=fposmod(phase+delta*preload("res://plateau/bati.gd").VITESSE_AILES,TAU)
+		if derniere_phase==phase: return
+		derniere_phase=phase
+		for voisin:Array in voisins:
+			voisin[0].transform=voisin[1].rotated_local(Vector3.BACK,phase+voisin[2])
+		surface.set_shader_parameter("phase_ailes",phase+decalage)
+
 func zoom(p:Node3D,e:InputEvent) -> bool:
 	if not numeros.has(p.entree) or not p.joueur.libre: return false
 	if not (e is InputEventMouseButton and e.alt_pressed and e.pressed): return false
@@ -176,6 +205,10 @@ static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 		if d.eclats.has("foyer"):
 			var feu:Array=d.eclats.foyer
 			mat.set_shader_parameter("foyer_rue",Vector3(feu[0],feu[1],feu[2]))
+	if d.has("machine"):
+		var axe:Array=d.machine
+		mat.set_shader_parameter("dimensions_rue",Vector4(axe[0],axe[1],axe[2],axe[3]))
+		if d.has("court") and d.court=="Carillon":mat.set_shader_parameter("foyer_rue",Vector3(.815,1.161,-5.371))
 	if d.ambiance=="fer":
 		mat.set_shader_parameter("inscriptions",load(DOSSIER+"inscriptions.png"))
 	elif d.ambiance=="douve":
@@ -268,6 +301,15 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 		p._coque(banque)
 		return
 	var uniques:Dictionary=banque.duplicate()
+	if p.plan.has("moulin"):
+		var relais:=Entrainement.new()
+		relais.name="Entrainement"
+		relais.surface=p.surface
+		if p.monde!=null:
+			relais.bati=p.monde.plateau.bati
+			relais.decalage=relais.bati.dephasage(p.plan.moulin)
+		p.salle.add_child(relais)
+		relais._process(.0)
 	Fenetres.monter(p,uniques)
 	for nom:String in modeles:
 		if not uniques.has(nom):
@@ -292,7 +334,8 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 			if not pivots.is_empty():
 				var v:Array=pivots[i]
 				objet.set_instance_shader_parameter("pivot_local",Vector4(v[0],v[1],v[2],v[3]))
-				objet.custom_aabb=AABB(-Vector3.ONE*rayon,Vector3.ONE*(2.*rayon))
+				var marge:float=rayon+(v[1] if v[3]==2. else .0)
+				objet.custom_aabb=AABB(-Vector3.ONE*marge,Vector3.ONE*(2.*marge))
 			objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 			objet.transform=Transform3D(Basis(Vector3.UP,-pose[3]),Vector3(pose[0],pose[1],pose[2]))
 			p.salle.add_child(objet)

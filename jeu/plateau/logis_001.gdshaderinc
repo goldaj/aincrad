@@ -202,6 +202,112 @@ void lumiere_auberge(vec3 p,float type,float jour,vec3 n,vec3 vue,float veine,in
 	}
 }
 
+// Les trois vitrines du fournil et les croisées échelonnées des tours.
+// Pour un point intérieur, retrouver le premier cylindre touché en remontant le rayon.
+float meneau_moulin(vec2 u,vec2 limites,float flou){
+	vec2 largeur=vec2(flou);
+	vec2 cadre=1.-smoothstep(limites-largeur,limites+largeur,abs(u));
+	vec2 plomb=smoothstep(vec2(.012),vec2(.032)+largeur,abs(u));
+	return cadre.x*cadre.y*(.192+.808*plomb.x)*(.288+.712*plomb.y);
+}
+
+void lumiere_moulin(vec3 p,float type,float jour,vec3 n,vec3 vue,float veine,inout vec3 c,inout vec3 e,inout float rug){
+	float s=dimensions_rue.z;
+	vec2 q=(p.xz-dimensions_rue.xy)/s;
+	float h=p.y/s;
+	float a=dimensions_rue.w;
+	float r=length(q);
+	bool fournil=foyer_rue.y>0.;
+	float eclat=.0;
+	float frais=.0;
+	float lumiere=.0;
+	vec3 soleil=mix(vec3(1.,.876,.538),vec3(1.,.448,.187),soir);
+	vec3 indirect=vec3(.39,.692,1.);
+	vec3 direction=normalize(vec3(.821,.613,-.372));
+	if(fournil && r>5.488 && h<5.68){
+		float t=max(.0,1.923-p.x);
+		float bord=max(.0,1.-smoothstep(3.445,3.478,abs(p.z+4.267-.31*t)));
+		float u=abs(mod(p.z+4.267-.31*t+1.2595,2.519)-1.2595);
+		float y=h+t*mix(.677,.442,soir);
+		float d=.052+.046*t;
+		float arc=length(vec2(u/.89,max(.0,y-1.825)/.774));
+		eclat=meneau_moulin(vec2(u,y-1.246),vec2(.867,.747),d);
+		eclat=max(eclat,(1.-smoothstep(.84,1.,arc))*smoothstep(1.82,1.93+d,y));
+		eclat=max(eclat,meneau_moulin(vec2(u,y-4.461),vec2(.197,.417),d));
+		eclat*=bord;
+		frais=exp(-.726*t)*bord;
+		vec3 feu=p-foyer_rue;
+		float braise=(.79+.121*sin(TIME*3.114)+.084*cos(TIME*5.641))/(1.+dot(feu,feu)*.819);
+		e+=sqrt(c)*vec3(.32,.132,.029)*braise;
+		lumiere=.163;
+	} else if((h>=3.635&&h<8.352)||h>=11.021){
+		float rayon=h<8.352?5.298:h<15.819?4.407:4.021;
+		vec2 vers=normalize(direction.xz);
+		float axe=dot(q,vers);
+		float longueur=max(.0,sqrt(max(.0,axe*axe+rayon*rayon-dot(q,q)))-axe);
+		vec2 cible=q+vers*longueur;
+		float angle=atan(cible.x+.0001,cible.y)+a;
+		float fenetre=round(angle*1.273239545);
+		float indice=mod(fenetre,8.);
+		bool existe=h<8.352?((mod(indice,2.)==1.||indice==4.)&&(!fournil||(indice!=1.&&indice!=7.))):(h<15.819?(s>.91||indice!=0.):(indice!=0.&&indice!=4.&&(!fournil||indice!=2.)));
+		float y=h+longueur*mix(.669,.428,soir);
+		vec2 uv=vec2(sin(angle-fenetre*.78539816)*rayon,y-(h<8.352?4.983:h<15.819?12.457:18.332));
+		vec2 taille=h<8.352?vec2(.384,.639):h<15.819?vec2(.468,.839):vec2(.368,.687);
+		if(existe) eclat=meneau_moulin(uv,taille,.044+.041*longueur);
+		// Apport diffus limité à la couronne extérieure des planchers.
+		frais=.117+.836*exp(-.937*max(.0,rayon-r));
+		lumiere=.057;
+	} else {
+		frais=.046;
+	}
+	float incidence=max(.0,dot(n,direction));
+	float chaleur=eclat*jour*(.21+.79*incidence);
+	float lisere=pow(1.-clamp(dot(n,vue),.0,1.),3.);
+	float jour_froid=jour*(.13+.87*frais);
+	float rebond=clamp(.19+.462*n.y+.326*veine,.035,1.);
+	c*=.836+lumiere+.621*chaleur;
+	e+=sqrt(c)*(soleil*(.727*chaleur+.031*rebond)+indirect*(.134+.241*lisere)*jour_froid);
+	// Le retrait progressif des cinq plateaux définit les ombres de rive.
+	// Même origine et mêmes hauteurs que tour_meuniere.HORIZON.
+	float bas=h<3.635?.0:(h<8.342?3.643:(h<11.019?8.35:(h<15.813?11.027:15.821)));
+	float haut=h<3.635?3.643:(h<8.342?8.35:(h<11.019?11.027:(h<15.813?15.821:20.247)));
+	float rayon_mur=max(4.02,5.795-h*.107);
+	float bord_mur=smoothstep(rayon_mur-.77,rayon_mur-.13,r);
+	float cote=mix(.0,1.,smoothstep(-2.861,3.98,dot(q,direction.xz)));
+	float corniche=1.-smoothstep(.172,.911,max(.0,haut-h));
+	float plinthe=1.-smoothstep(.031,.855,max(.0,h-bas));
+	float ombre=1.-clamp((.313*plinthe+.426*corniche)*bord_mur,.0,.552);
+	bool dans_tour=r<5.912 && (!fournil||r<5.452||h>5.699);
+	if(dans_tour){
+		float ciel=h<3.635?.0:(h<8.342?.293:(h<11.019?.086:(h<15.813?.493:.361)));
+		// Fraîcheur des ombres du plâtre, chaleur des journées autour des baies.
+		vec3 ombre_portee=mix(vec3(.559,.623,.765),vec3(.773,.761,.682),cote);
+		vec3 reflet=mix(ombre_portee,vec3(1.),clamp(.243+.474*jour_froid+.713*chaleur,.0,1.));
+		c*=mix(vec3(1.),reflet,(type==3.||type==4.)?.99:.481)*ombre;
+		e*=mix(ombre,1.,.165);
+		if(type==3. || type==4.){
+			float t=atan(q.x+.001,q.y)+a;
+			float pan=abs(fract(t*1.273239545+.5)-.5);
+			float jambage=smoothstep(.339,.495,pan);
+			c*=1.-.269*jambage;
+			float hauteur=smoothstep(.39,1.62,h-bas)*(1.-corniche);
+			e+=sqrt(c)*indirect*hauteur*ciel*jour*(.037+.223*cote)*(1.-.881*jambage);
+		}
+	}
+	if(type==43. || (type==10.&&fournil&&distance(p,foyer_rue)<1.)){
+		float croute=texture(bruit,p.xy*9.953+p.z*.651).r;
+		float face=1.-.424*max(.0,-n.y);
+		float grille=1.-smoothstep(.271,.882,length(p-foyer_rue));
+		c*=face*(.552+.741*croute)*mix(vec3(1.),vec3(.429,.241,.179),grille);
+		e*=mix(.739,.247,grille);
+		rug=.742+.112*croute;
+	}
+	if(type==9.||type==23.||type==42.){
+		rug=clamp(rug*.843,.211,.71);
+		e+=vec3(.42,.251,.089)*lisere*(.27+.92*jour_froid);
+	}
+}
+
 void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,float grain,float masse,
 	inout vec3 c,inout vec3 n,inout vec3 e,inout float met,inout float rug){
 	// Les pétales et les fils sous le pixel peuvent extrapoler la couleur d'un sommet.
@@ -259,7 +365,7 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		}
 	}
 	if(type==7.||type==26.){
-		if(lieu==4&&type==26.&&foyer_rue.y>.0){
+		if((lieu==4||lieu==6)&&type==26.&&foyer_rue.y>.0){
 			float pied=1.-smoothstep(.064,.41,p.y-foyer_rue.y);
 			e*=mix(vec3(.439,.237,.157),vec3(.832,.468,.321),pied);
 		}else e*=type==26.?2.261:1.817;
@@ -274,6 +380,7 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		rug=.622;
 	}
 	if(lieu==4) vitrine(type,p,jour,vue,n,grain,veine,c,e,met,rug);
+	if(lieu==6) lumiere_moulin(p,type,jour,n,vue,veine,c,e,rug);
 	if(lieu==5) lumiere_auberge(p,type,jour,n,vue,veine,c,e,rug);
 	if(lieu==3) lumiere_logis(type,p,jour,grain,veine,vue,n,c,e,rug);
 	if(lieu==7||lieu==8) lumiere_dependance(p,type,jour,n,grain,veine,c,e,rug);
