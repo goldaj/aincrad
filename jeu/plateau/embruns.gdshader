@@ -24,5 +24,7 @@ void fragment() {
 	float ecart=VERTEX.z-q.z/q.w;
 	densite*=smoothstep(.0,largeur*.33,ecart)*smoothstep(.0,1.3,-VERTEX.z);
 	ALBEDO=mix(vec3(.676,.861,.969),vec3(.616,.497,.611),soir);
-	ALPHA=densite*(.087+.179*a+.269*b)*(.883-.208*sommet);
+	float drap=1.-smoothstep(8.,23.,length(VERTEX));
+	float voile=1.-.53*drap;
+	ALPHA=densite*(.059+.145*a+.219*b)*(.819-.155*sommet)*voile;
 }

@@ -166,7 +166,7 @@ def place(sortie):
     digue(o,c,1020.,1060.,-2940.,-2900.)
     cristal(g,o,c,CENTRE)
     for k in range(5):
-        d=g.lot("etalages","Echoppe%d"%k,"Marché",True)
+        d=g.lot("etalages","EchoppeRovia%d"%k,"Marché",True)
         boutique(d,X*0.,X,r,k)
         g.ajouter("etalages",d)
     d=g.lot("etalages","Banc004","Marché",True)
@@ -186,7 +186,7 @@ def place(sortie):
             c.fut(a,a+Y*3.223,.166,.146,LIN,PLEIN,8)
             q=p+u*t*7.62-v*4.31
             if (t==1 and j in [0,2]) or (j%2 and t==-1):
-                g.pose("etalages","Echoppe%d"%j,q,angle+pi,1.,241)
+                g.pose("etalages","EchoppeRovia%d"%j,q,angle+pi,1.,241)
                 c.bloc(q+v*.911+Y*1.16,(3.82,2.32,2.11),PLINTHE,PLEIN,(-u,Y,-v))
                 g.eclairer(q-v*.306+Y*2.013,"ffcc83",4.9,1.06,.215)
             else:

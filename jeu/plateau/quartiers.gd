@@ -10,9 +10,8 @@ var portee:=0.
 var detail:=0.
 var famille:Node
 var matiere:Callable
-var fichier:FileAccess
+var reserve:=PackedByteArray()
 var index:Dictionary={}
-var base_flux:=0
 var jardin:Dictionary={}
 var contacts:Dictionary={}
 var faces:Dictionary={}
@@ -22,9 +21,10 @@ func installer(p:Node,documents:Dictionary,choix:Callable) -> Dictionary:
 	famille=p
 	rendu=DisplayServer.get_name()!="headless"
 	matiere=choix
-	var d:={"lots":{},"lumieres":[],"sources":[],"barque":false}
+	var d:={"lots":{},"lumieres":[],"sources":[],"barque":false,"roues":{}}
 	for fiche:Dictionary in documents.chantiers.values():
 		d.lots.merge(fiche.lots)
+		d.roues.merge(fiche.get("roues",{}))
 		d.lumieres.append_array(fiche.lumieres)
 		d.sources.append_array(fiche.sources)
 		if fiche.get("barque",false): d.barque=true
@@ -37,12 +37,19 @@ func installer(p:Node,documents:Dictionary,choix:Callable) -> Dictionary:
 	return d
 
 func annexer(nom:String) -> bool:
-	fichier=FileAccess.open(nom,FileAccess.READ)
+	var fichier:=FileAccess.open(nom,FileAccess.READ)
 	if not fichier or fichier.get_buffer(4).get_string_from_ascii()!="RP01" or fichier.get_32()!=int(MAILLE): return false
 	var taille:=fichier.get_32()
-	var table:Dictionary=JSON.parse_string(fichier.get_buffer(taille).get_string_from_utf8())
-	base_flux=fichier.get_position()
+	if taille<=0 or taille>fichier.get_length()-fichier.get_position(): return false
+	var table:Variant=JSON.parse_string(fichier.get_buffer(taille).get_string_from_utf8())
+	if not table is Dictionary: return false
+	# Un seul accès disque. Le petit flux reste comprimé et appartient
+	# au même tirage que son index, même si l'atelier le régénère.
+	reserve=fichier.get_buffer(fichier.get_length()-fichier.get_position())
 	for nom_case:String in table:
+		var coupe:Array=table[nom_case]
+		if coupe.size()!=3 or coupe[0]<0 or coupe[1]<=0 or coupe[2]<=0: return false
+		if coupe[0]+coupe[1]>reserve.size(): return false
 		var v:=nom_case.split("_")
 		var k:=Vector2i(v[0].to_int(),v[1].to_int())
 		index[k]=table[nom_case]
@@ -54,10 +61,13 @@ func _charger(k:Vector2i) -> void:
 	var lots:Array=cellules[k].duplicate()
 	if index.has(k):
 		var f:Array=index[k]
-		fichier.seek(base_flux+int(f[0]))
-		var paquet:=fichier.get_buffer(int(f[1])).decompress(int(f[2]),FileAccess.COMPRESSION_DEFLATE)
-		var d:Dictionary=JSON.parse_string(paquet.get_string_from_utf8())
-		for banque:String in d: lots.append([banque,d[banque]])
+		var debut:=int(f[0])
+		var paquet:=reserve.slice(debut,debut+int(f[1])).decompress(int(f[2]),FileAccess.COMPRESSION_DEFLATE)
+		var d:Variant=JSON.parse_string(paquet.get_string_from_utf8()) if paquet.size()==int(f[2]) else null
+		if d is Dictionary:
+			for banque:String in d: lots.append([banque,d[banque]])
+		else:
+			push_error("La cellule %s des rives est illisible"%str(k))
 	jardin[k]=lots
 	for ligne:Array in lots:
 		if rendu or ligne[0]=="pierres": famille._preparer(ligne[0])

@@ -7,6 +7,13 @@ from pathlib import Path
 
 
 
+MEULE=[
+    (-773.,1.14,-3680.),(-774.,1.734,-3690.),(-779.,2.071,-3701.),
+    (-779.,2.109,-3713.),(-775.,1.778,-3724.4),(-772.,1.453,-3734.817),
+    (-768.,1.453,-3736.38),(-761.,1.453,-3736.38),(-756.,1.453,-3734.87),
+    (-752.,1.49,-3730.),(-748.71,1.719,-3725.73),(-748.2,1.719,-3718.43),
+    (-750.27,1.719,-3713.29),(-750.27,1.72,-3709.744)]
+
 USCO=(-2030.,1.58,1610.)
 
 
@@ -67,7 +74,7 @@ DETOURS=[
     ("vire","Balcon des embruns","Une corniche monte entre la nappe et la pierre. Le passage redescend jusqu’à la barque, au sud de l’îlot.",
      (*VIRE,-1080.,-4141.,-.343)),
     ("gondoles","Arc des gondoles","Les proues encadrent la grande arche. Derrière elle, le campanile marque l’approche du bassin.",
-     (1040.768,1.,-3026.491,1039.072,-2987.,.164)),
+     (1040.46,1.,-3029.081,1039.518,-2987.,.185)),
     ("palan","Sous le palan","Une barque d’ivoire attend au fond de la cale. Les marches de l’atelier remontent vers les quais.",
      (967.394,1.48,-2691.67,963.316,-2692.817,-.378)),
     ("entree_nord","La ville sur l’eau","Depuis la rivière, le canal passe entre les débarcadères et rejoint la place de transfert.",
@@ -82,18 +89,30 @@ DETOURS=[
      (2514.28,16.716,2691.67,1891.,2775.,-.068)),
     ("citrons","Quai des citrons","Au bout de la rampe, un appontement donne sur le pont fleuri et le campanile. Une voie reste libre entre les deux files de bateaux.",
      (1047.153,1.286,-3017.194,1037.9,-2987.,.139)),
+    ("rideau","Sous la chute","Le platelage rase la paroi et passe entre la roche et la cascade des Aulnes. L’autre rive mène à un reposoir sous les glycines.",
+     (-767.35,1.453,-3736.38,-792.17,-3694.184,.084)),
+    ("noria","Roue des Aulnes","Une roue à godets élève l’eau dans la rigole de pierre. En longeant les pieux à l’est, on atteint les passerelles derrière la chute.",
+     (-813.71,1.,-3681.446,-791.94,-3692.51,.224)),
+    ("pluies","Passerelle des pluies","Au creux du tablier, entre deux pylônes de cuivre, le sentier surplombe la première vasque de l’oratoire.",
+     (-3894.67,15.869,-102.77,-3883.84,2.77,.066)),
+    ("pluvium","Vasque de cuivre","Dans l’oratoire, douze chaînes de pluie conduisent l’eau de la corniche aux bassins. Le cuivre est percé au sommet du toit.",
+     (-3870.469,19.057,75.471,-3870.,70.,.106)),
 ]
 
 
 def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
+    d["poses"][2]=[-1101.,1.,-4129.,-1117.35,-4106.,.163]
+    d["poses"][4]=[-830.,1.,-3680.,-753.,-3678.13,.124]
     d["poses"][5]=[1026.217,3.,-3220.773,1042.29,-3175.113,.069]
     d["poses"][6]=[1040.,3.,-2902.061,1040.,-2920.,.132]
     d["poses"][8]=[1271.183,5.882,-3145.47,1270.3,-3168.4,-.131]
     d["poses"][10]=[811.864,3.,-2669.672,812.,-2698.,.171]
+    d["poses"][15]=[-3160.,1.,-1460.,-3170.06,-1481.37,.102]
     d["poses"][18]=[-2039.,1.58,1605.16,-2035.52,1596.,.081]
     d["poses"][29]=[-158.018,8.054,4401.26,-158.60448,4404.14051,.133]
+    d["poses"][31]=[-3870.,18.62,89.868,-3870.,70.,.188]
     d["poses"][28]=[-236.34,1.14,4313.,-204.,4334.,.108]
     # La V1 pose le petit pont en travers de la cale. Les deux culées
     # sont déportées de huit mètres sur la rive est du chenal.
@@ -133,9 +152,12 @@ def completer(d):
             [2528.,2772.],[2519.,2767.],[2519.,2735.],[2519.,2709.614],
             [2519.,2706.37],[2526.06,2706.37],[2526.06,2690.17],[2514.28,2690.17]]
     d["detours"]["citrons"]=[[1050.19,-3025.29],[1047.693,-3025.29],[1047.692,-3018.48],[1047.153,-3017.194]]
+    d["detours"]["aulnes"]=trace(MEULE)
+    d["detours"]["oratoire"]=[[-3870.,96.],[-3870.,81.9],[-3870.,73.675],[-3871.552,73.001],
+                               [-3872.833,71.754],[-3873.572,70.],[-3881.,70.],[-3904.,70.]]
     # Altitude de départ du rayon vertical, pour distinguer une passerelle
     # de la nappe d'eau en dessous et un escalier d'une voûte au-dessus.
-    d["sondes"]={"14":3.456,"bains":12.413,"citrons":3.528}
+    d["sondes"]={"14":3.456,"bains":12.413,"citrons":3.528,"aulnes":1.604,"oratoire":20.3}
     if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
 
 

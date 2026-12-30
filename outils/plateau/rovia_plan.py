@@ -35,11 +35,11 @@ HAMEAUX = [(-3390,-1820,144,20.5),(-850,4160,104,19.86)]
 # Dans les zones de portage, les cheminements remontent depuis le fil de l'eau.
 PROFILS = {
     12: [(0,1.14),(31,1.14),(100,8.),(300,8.)],
-    13: [(0,1.14),(38,1.14),(141,19.86),(550,19.86)],
+    13: [(0,1.14),(44,1.14),(141,19.86),(550,19.86)],
     14: [(0,3.),(90,3.),(255,24.),(470,32.),(900,60.),(1250,47.),(2000,47.)],
     15: [(0,1.14),(68,1.14),(220,20.5),(710,20.5),(1250,30.),(2200,19.),
          (2600,18.62),(2970,18.62),(3560,43.),(4100,19.),(5000,19.)],
-    17: [(0,1.14),(50,1.14),(290,21.),(463,27.),(722,33.46),(1000,33.46)],
+    17: [(0,1.14),(72,1.14),(290,21.),(463,27.),(722,33.46),(1000,33.46)],
 }
 
 
@@ -48,6 +48,26 @@ def anse(x,z,centre,demi):
     dx=(x-centre[0])/demi[0]
     dz=(z-centre[1])/demi[1]
     return 1.-lisse(.58,1.,np.hypot(dx,dz))
+
+
+def houle_rive(x,z):
+    return np.sin(.046*x+.021*z)*np.cos(.081*z-.036*x)
+
+
+def cretes(x,z,rive,plateau,voie):
+    """Corniches successives, plus ou moins recoupées par d'anciens bras."""
+    n=np.sin(.0067*x+.0081*z+.48*np.cos(.017*z-.019*x))
+    ondulation=np.sin(.0131*x-.0162*z)+.273*np.sin(.028*x+.051*z)
+    lignes=1.-np.minimum(1.,np.abs(n+.275*ondulation))
+    P=np.sin(.037*x+.018*z+ondulation)*np.cos(.026*z-.033*x)
+    lignes=np.clip(.76*lignes+.197*P+.087*houle_rive(x,z),0.,1.)
+    hauteur=plateau+(9.2+20.1*lignes)*lisse(13.,123.,rive)
+    hauteur+=5.84*lignes*lisse(65.,131.,rive)
+    lamelles=hauteur/9.81
+    arrondi=np.floor(lamelles)+lisse(.238,.762,lamelles%1.)
+    hauteur=meler(hauteur,arrondi*9.81,lisse(.23,.89,ondulation)*.84)
+    force=lisse(111.,460.,np.hypot(x+1080,z+4140))*lisse(9.,42.,voie)
+    return meler(plateau,np.minimum(67.5,hauteur),force)
 
 
 def pays(x,z):
@@ -126,7 +146,18 @@ class Rives:
             ["lac",-738,2165,66,103,7],["lac",-396,2987,143,117,-2],
             ["lac",-598,3713,112,138,4],["lac",297,2201,107,48,3],
             ["lac",1819,1516,95,137,29],["lac",2647,942,114,103,-24],
-            ["lac",3086,313,107,104,-43],["lac",3125,-460,103,121,13]])
+            ["lac",3086,313,107,104,-43],["lac",3125,-460,103,121,13],
+            # Deux bras épousent le front de la forêt, devant les crêtes
+            # nord puis est. Le passage par l'ouest reste à sa cote.
+            ["lac",2350,-1943,262,77,-9],["lac",2409,-1627,76,363,9],
+            ["lac",2548,-1181,69,223,-36],["lac",2806,-924,328,95,22],
+            # Hors du grand circuit, les vasques où se déversent les pluies
+            # et la découpe des aiguilles de la corniche.
+            ["lac",-3861,-85,118,100,24],["lac",-3972,80,54,211,12],
+            ["lac",-3724,148,94,58,-26],["lac",-3881,1913,263,104,-24],
+            ["lac",-4066,1787,116,188,-3],["lac",-3618,1972,245,114,-28],
+            ["lac",-759,-3707,47,37,11],["lac",36,-3612,85,69,28],
+            ["lac",-2022,-3469,127,83,-24],["lac",-395,-941,197,67,48]])
 
     def eau(self,q):
         """Écart signé à la rive. Signe négatif dans le chenal."""
@@ -135,7 +166,7 @@ class Rives:
         bord = np.maximum(abs(x-1040)-327.,abs(z+2920)-336.)
         for i in COURS:
             c=self.courbes[i]
-            if c.ecartee(bas,haut,170.): continue
+            if c.ecartee(bas,haut,249.): continue
             d,k=c.distance(q)
             largeur=self.atlas.voies[i]["largeur"]*.5
             if i==2:
@@ -149,10 +180,27 @@ class Rives:
                            lisse(338.,396.,np.maximum(abs(x-1040.),abs(z+2920.))))
                 largeur += reserve*(1.9+1.84*np.cos(x*.023+z*.016)+
                                     3.78*(.5+.5*np.sin(x*.006+z*.018))**3)
+            if i in (2,4,6,7,8,16):
+                # De larges échancrures latérales laissent l'axe du passage
+                # où le place l'atlas. En tournant, un cap cache le suivant.
+                retrait=lisse(123.,361.,np.hypot(x+1080.,z+4140.))
+                retrait*=lisse(371.,456.,np.maximum(abs(x-1040.),abs(z+2920.)))
+                for a,b in [(-580,3850),(-240,4310),(-3160,-1460),(2960,850),
+                            (-2035,1604),(-520,450),(-2760,-3220)]:
+                    retrait*=lisse(64.,155.,np.hypot(x-a,z-b))
+                basses=np.sin(.0121*x+.0087*z+.65*np.cos(.023*z))
+                medium=np.cos(.057*x-.039*z+.73*houle_rive(x,z))
+                fissures=np.sin(.213*x-.129*z)+np.cos(.081*z+.187*x)
+                forme=.5+.284*basses+.161*medium+.068*fissures
+                largeur+=retrait*(.42+.723*lisse(26.,44.,largeur*2.))*(
+                    1.65*medium+1.24*fissures+19.2*np.maximum(.0,forme)**2.4)
             bord=np.minimum(bord,d-largeur)
         for lac in self.lacs:
             genre,cx,cz,a,b,_=lac
-            if np.any(bas>[cx+max(a,b)+180,cz+max(a,b)+180]) or np.any(haut<[cx-max(a,b)-180,cz-max(a,b)-180]):
+            # rayon_lac donne la distance sur le petit axe. Sur le grand
+            # axe la bande d'influence de la même isocote est plus large.
+            enveloppe=max(a,b)*(1.+180./min(a,b))
+            if np.any(bas>[cx+enveloppe,cz+enveloppe]) or np.any(haut<[cx-enveloppe,cz-enveloppe]):
                 continue
             d=rayon_lac(q,lac)
             if genre.startswith("ile"):
@@ -203,12 +251,22 @@ class Rives:
         # Rebord supérieur des canyons. Une succession de strates expose la
         # texture de la falaise, même à hauteur d'embarcation.
         plateau=np.maximum(15.,sommet)+(.74*houle+.23*gres)
+        plateau=cretes(x,z,rive,plateau,voie)
         ligne=34.+7.*np.sin(.014*x+.019*z)+5.42*houle+1.6*gres
+        # Le cours septentrional dessine des vires de plus en plus larges
+        # au débouché du goulet et l'horizon remonte derrière elles.
+        nord=anse(x,z,(-625.,-3647.),(344.,296.))
+        ligne=meler(ligne,21.6+6.6*houle+3.*gres,nord)
         h=meler(plateau,np.maximum(plateau,ligne),1.-lisse(24.,117.,rive))
         h=meler(h,42.+4.7*np.sin(.087*x+.06*z)+2.36*gres,1.-lisse(51.,88.,ilot))
         gorge=1.-lisse(540.,1090.,ilot)
         pied=1.28+1.25*np.sin(.079*x+.21*z)+.44*gres
         taille=meler(11.4+3.46*houle,2.38+.85*gres,gorge)
+        # Les falaises gardent leur ampleur, avec des becs et des pieds
+        # en retrait. La largeur initiale de 3 m est réservée à la barque.
+        eperon=.5+.334*np.sin(.028*x+.031*z)+.244*houle+.135*gres
+        recul=lisse(114.,216.,ilot)*lisse(.07,.82,eperon)
+        taille+=recul*(4.4+16.8*nord+6.1*lisse(580.,1050.,ilot))
         face=(rive-(.3+.67*pied)*(1.-gorge))/taille
         facette=np.clip(face,0.,1.)
         mur=.55*facette+.26*lisse(.03,.38,face)+.19*lisse(.52,.96,face)
@@ -229,6 +287,19 @@ class Rives:
         h+=anse(x,z,(1270.,2030.),(897.,719.))*(11.+4.71*houle)*lisse(.73,7.,rive)
         # Entre les îlots d'Usco, étager la corniche sans creuser de goulet.
         h+=anse(x,z,(-2230.,1610.),(734.,617.))*(12.+5.9*houle)*lisse(.94,9.,rive)
+        # La forêt garde le sommet à 46 m au-dessus des eaux. Les gorges
+        # de l'Ours la flanquent au nord et à l'est.
+        ours=anse(x,z,(2243.,-1718.),(271.,257.))
+        foret=47.+(1.71*houle+.57*gres)*lisse(16.,62.,rive)
+        h=meler(h,meler(1.26,foret,lisse(-.08,7.36+1.08*gres,rive)),ours)
+        # Au sud de Rovia la ligne d'eau passe sous l'ancienne adduction.
+        # Des terrasses calcaires relaient les piles au-dessus de la ville.
+        adduction=anse(x,z,(1030.,-2442.),(515.,266.))
+        terrasse=3.+6.2*lisse(1.8,14.,rive)+10.6*lisse(15.,29.,rive)
+        terrasse+=(16.4+1.11*houle)*lisse(34.,56.,rive)
+        terrasse+=(12.9+2.67*houle)*lisse(62.,89.,rive)
+        terrasse+=(6.5+3.46*houle+3.17*gres)*lisse(96.,148.,rive)
+        h=meler(h,terrasse,adduction*lisse(-.2,.95,rive))
         h=meler(-2.28+.47*gres+.58*houle,h,lisse(-1.32,.68,rive))
         # Dans la passe d'environ 3 m, la cote 1 traverse exactement la paroi.
         h=meler(h,meler(-1.68,np.maximum(1.26,h),lisse(-.55,.09,rive)),gorge)
@@ -248,6 +319,16 @@ class Rives:
         plage=np.hypot((x-1900)*1.6,z-2730)
         sable=1.+.063*(1896.-x)+.069*gres
         h=meler(h,np.maximum(-1.2,sable),1.-lisse(98.,156.,plage))
+        # Près des bains la forêt se termine par une falaise au-delà
+        # d'une langue de sable orientée nord/sud, coudée à ses extrémités.
+        ouest=anse(x,z,(1815.,2730.),(144.,212.))
+        trait=1896.+1.04*np.sin(z*.067)+.308*gres-x
+        clair=1.+.061*trait+.074*gres
+        a_pic=lisse(48.+2.171*houle,57.+2.03*gres,trait)
+        dent=56.+2.72*gres+4.61*houle+3.16*np.sin(.127*x-.05*z)
+        bois=2.27+.66*gres+.38*houle+1.27*lisse(9.,47.,trait)
+        lisiere=meler(clair,bois,lisse(2.4+1.23*houle,7.36+3.19*gres,trait))
+        h=meler(h,meler(lisiere,dent,a_pic),ouest*lisse(-2.2,.2,trait))
         fort=rayon_lac(q,self.lacs[7])
         h=meler(h,meler(-2.,21.36,lisse(.0,42.,-fort)),1.-lisse(8.,18.,fort))
         # Rampe d'abordage du fort. Les premières lattes se prolongent sur
@@ -330,8 +411,6 @@ ACCENTS = [
     ("Tilleul",1297.,-3161.,4.7,4.2,2.3,3.),
     ("Saule",2590.,2745.,4.5,4.2,1.93,10.),
     ("Saule",2642.,2734.,4.6,4.2,2.57,10.),
-    ("Erable",2589.,2676.,3.7,3.3,1.06,10.),
-    ("Tilleul",2626.,2663.,3.6,3.9,.61,10.),
 ]
 
 
@@ -405,9 +484,8 @@ def jardins(atlas):
     for motif,x,z,w,d,a in atlas.bati:
         if motif=="arbre" and z< -2600 and x>0:
             yield r.choice(("Erable","Peuplier","Tilleul")),x,z,w*.32,d*.34,a,3.
-    for s in (-1,1):
-        for j in range(7):
-            yield "Peuplier",2610+s*(17.+1.2*sin(j*1.6)),2652+j*13.,2.9,4.82,r.uniform(0,tau),10.
+    # La cour du château et ses quatre tours ont leurs plantations dédiées.
+    r.uniform(0,tau,14)  # conserver le tirage initial du sous-bois
     # Le pied des grands arbres et les deux bords du sentier de l'île.
     for _ in range(817):
         a=r.uniform(0,tau)
@@ -432,6 +510,22 @@ def jardins(atlas):
         if z>0 and (x< -21 or 17<x<42): continue
         e=r.uniform(.83,2.61)
         yield r.choice(("Aulne","Tilleul","Charme")),x-1080.,z-4140.,e,e*.84,a,None
+
+    # Le bois qui sépare la grève des aplombs. Les débris, les fleurs
+    # et les pins sont enracinés sur les triangles finaux du terrain.
+    rivage=np.random.default_rng(433590)
+    for k in range(2452):
+        z=rivage.uniform(2624.,2839.)
+        d=rivage.uniform(4.37,47.38)
+        x=1896.+1.04*sin(z*.067)-d
+        if k<298 and d>6.36:
+            typ=rivage.choice(("Pin","Charme","Aulne","Hetre","Sapin","Pin"))
+            e=rivage.uniform(1.86,3.618)
+        else:
+            typ=rivage.choice(("Fougere","Aster","Fragon","Genet","Fetuque","Galet","Laiche"))
+            e=rivage.uniform(.49,1.38)
+        if hypot(x-1891.,z-2730.)<2.8: continue
+        yield typ,x,z,e,e*rivage.uniform(.81,1.26),rivage.uniform(0,tau),None
 
     # Les accotements ne sont pas un ruban répété. Le pied sec, le replat
     # exposé et l'orée d'une futaie ont chacun des associations différentes.

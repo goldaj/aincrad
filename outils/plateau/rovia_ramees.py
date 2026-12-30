@@ -11,7 +11,7 @@ FRUITS=["f19942","f7a640","ffbd4e","e68632"]
 FLEURS=["fd6d83","ff8a86","d94773","f5ede7","eea7e6","e897fd","b595f4"]
 GRAPPES=["db5482","f28aa5","f2a94c","fae5d6","a780e4","707edf"]
 HERBES=["557a38","568336","4d8138","639431","6a963c","90b337","95c841"]
-ECORCE=["76604b","735444","634c40","6e5346","6f5f4c"]
+ECORCE=["95734f","92684e","876348","946e55","8c654d"]
 EMAUX=["397772","445287","b95239","e9dcb8","e4aa59"]
 
 
@@ -38,8 +38,8 @@ def buisson(g,k):
                 v=(Y-u*r.uniform(.09,1.)).normalized()
                 pt=sommet+u*r.uniform(.064,.171)+Y*r.uniform(.154,.204)
                 o.courbe([debut,sommet,pt],.011,"477534",TRONC,4)
-                rosace(o,pt,z,v,r.uniform(.082,.136),ton,PETALE,r.randint(4,8),"ffcc58")
-                rosace(o,pt+u*.026+Y*.026,z*.96,(Y-u*1.563).normalized(),.063,
+                corolle(o,pt,z,v,r.uniform(.082,.136),ton,PETALE,r.randint(4,8),"ffcc58")
+                corolle(o,pt+u*.026+Y*.026,z*.96,(Y-u*1.563).normalized(),.063,
                        melange(ton,1.26),PETALE,5,"fff8c6")
     g.ajouter("jardins",o)
 
@@ -88,7 +88,8 @@ def suspension(g,k):
             feuille(o,q,u*l+Y*(.116+.202*abs(x)),u.cross(Y)*l*.351,r.choice(HERBES))
             if i%4==0 and k<6:
                 b=q+u*l*.61+Y*r.uniform(.173,.297)
-                rosace(o,b,X,Y-Z*.316,r.uniform(.073,.131),melange(ton,r.uniform(.718,1.394)),PETALE,5)
+                o.fut(q,b,.009,.007,"618036",TRONC,4)
+                corolle(o,b,X,Y-Z*.316,r.uniform(.073,.131),melange(ton,r.uniform(.718,1.394)),PETALE,5)
         if j%3==0: continue
         depart=p+Z*.276
         phase=r.uniform(.0,tau)
@@ -107,7 +108,8 @@ def suspension(g,k):
                     u=radial(2.4*m+j)
                     debut=a+b*e*.43+u*(.068-.006*m)-Y*m*.055
                     v=Y.cross(u)
-                    rosace(o,debut,v,(Y+b*.676).normalized(),(.097-.009*m)*r.uniform(.817,1.179),
+                    if not m: o.fut(a,a+b*e*.43-Y*.345,.011,.006,"76903f",TRONC,4)
+                    corolle(o,debut,v,(Y+b*.676).normalized(),(.097-.009*m)*r.uniform(.817,1.179),
                            melange(ton,.739+.141*m),PETALE,4,"ffe9cf")
     g.ajouter("suspensions",o)
 
@@ -163,10 +165,19 @@ def bois(g,k):
             t=b+radial(r.uniform(0.,tau))*r.uniform(.551,1.133)+Y*r.uniform(.121,.724)
             o.courbe([q,q.lerp(t,.613)-Y*.244,t],[.067,.047,.021],couleur,TRONC,5)
         if k<2:
-            for j in range(13):
-                a=b+radial(j*2.4)*r.uniform(.104,1.182)-Y*r.uniform(.262,.876)
-                o.fut(a,a+Y*.348,.006,.008,"406435",TRONC,4)
-                o.boule(a,(.087,.093,.087),r.choice(FRUITS),FRUIT,6,4)
+            for j in range(6+i%4):
+                d=radial(j*2.4+i*1.96)
+                v=d.cross(Y)
+                a=b+d*r.uniform(.167,.943)-Y*r.uniform(.198,.593)
+                a0=a+Y*.157
+                fourche=b.lerp(a0,.714)+Y*.037
+                o.courbe([b,fourche,a0,a],[.023,.016,.009,.005],"628236",TRONC,5)
+                for s in (-1.,1.):
+                    feuille(o,a0,v*(s*.154)+d*.069-Y*r.uniform(-.041,.098),d*.055,
+                            r.choice(HERBES[1:]),15.)
+                    feuille(o,fourche,v*(s*.135)+d*.117+Y*.046,d*.051,r.choice(HERBES),15.)
+                e=r.uniform(.066,.099)
+                o.boule(a,(e,e*1.04,e),r.choice(FRUITS),FRUIT,8,5)
     g.ajouter("jardins",o)
 
 

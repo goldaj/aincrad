@@ -15,8 +15,8 @@ def fleurette(o,p,u,r,ton="fffcde",taille=1.):
     for s in (-1,1):
         a=z+Y*s*.042*taille
         feuille(o,a,(v*s*.136+u*.046+Y*.093)*taille,u*.038*taille,"78a541")
-    normal=(Y*.626+u).normalized()
-    rosace(o,t,v,normal.cross(v),r.uniform(.067,.098)*taille,ton,PETALE,r.randint(5,8))
+    normal=(Y*1.045+u).normalized()
+    corolle(o,t,v,normal.cross(v),r.uniform(.05,.079)*taille,ton,PETALE,r.randint(7,11),relief=True)
 
 
 def franges(g):
@@ -141,7 +141,7 @@ def assises(g,o,c):
 
 def branches(g,o,c,p,n,v,r):
     """Vieux bois accroché au bord gauche du passage, entre fleurs et fougères."""
-    a=p-v*2.98+n*2.013
+    a=p-v*2.741+n*2.627
     tronc=[a+v*.76-Y*.7,a,a+Y*1.13-v*.571,a+Y*1.948-v*.339+n*.126,
            a+Y*2.965+n*.411,a+Y*3.72+v*.744+n*.927,a+Y*4.32+v*1.142+n*1.046]
     o.courbe(tronc,[.868,.677,.456,.416,.358,.29,.08],"574132",TRONC,11,lisser=True)
@@ -156,14 +156,24 @@ def branches(g,o,c,p,n,v,r):
         s=r.uniform(1.267,2.056)
         g.pose("frondes","Canop%d"%r.choice([1,2,3,4,5]),fin,i,(s,s*.691,s))
     a=tronc[4]
-    b=p-v*.539+n*4.179+Y*2.648
+    b=p-v*1.874+n*3.33+Y*2.964
     o.courbe([a,(a+b)*.5-Y*.254,b,b+v*.582+Y*.236],[.32,.231,.097,.025],"68523c",TRONC,10,lisser=True)
     for i in range(7):
         a0=a.lerp(b,i/6)-Y*(sin(pi*i/6)*.257)
         for j in range(3):
             e=r.uniform(.27,.61)
             u=radial(r.uniform(0.,tau))
-            feuille(o,a0+u*.08,u*.19-Y*e,u.cross(Y)*e*.227,r.choice(VERDURE))
+            # Fronde récurvée, rachis fixé et paires de folioles inclinées.
+            def axe(t):
+                return a0+u*(.24*t+.064*sin(t*pi))+Y*e*(.173*sin(4.72*t)-1.5*t)
+            o.courbe([axe(i/9.) for i in range(10)],.011,"8dac51",TRONC,4)
+            couleur=r.choice(VERDURE)
+            for k in range(1,11):
+                t=k/11.
+                w=e*(.041+.216*sin(t*pi)**.61)
+                for s in (-1,1):
+                    feuille(o,axe(t+.013*s),u.cross(Y)*(s*w)-Y*e*.146+u*.034,
+                            u*(w*.299),melange(couleur,.71+.53*t),15.)
     for k in range(4):
         t=p-v*(1.576+.379*k)+n*r.uniform(1.405,2.166)
         g.pose("fougeres","Palmure%d"%r.randrange(3),t-Y*.054,k,r.uniform(1.09,1.671),125)
@@ -243,9 +253,9 @@ def balcon(sortie):
     for i in range(59):
         a=r.uniform(-.951,-.041)
         d=n*cos(a)+v*sin(a)
-        q=p+d*r.uniform(2.631,3.126)
-        q.y-=.088
-        fleurette(o,q,radial(r.uniform(.0,tau)),r,r.choice(["fff8ec","efedfc","f7f1cf"]),r.uniform(.694,1.418))
+        q=p+d*r.uniform(2.648,2.964)
+        q.y-=.046
+        fleurette(o,q,radial(r.uniform(.0,tau)),r,r.choice(["fff8ec","efedfc","f7f1cf"]),r.uniform(.756,1.067))
         if i%5==1:
             g.pose("fougeres","Palmure%d"%r.randrange(3),q-Y*.134,r.uniform(.0,tau),r.uniform(.899,1.344),72)
     g.ajouter("balcon",o,c)

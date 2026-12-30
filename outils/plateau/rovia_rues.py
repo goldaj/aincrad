@@ -269,7 +269,7 @@ def marche(g,o,c,p):
         for i in range(n):
             angle=-s*pi*.5
             q=p+X*tx+Z*(z+4.146*i)
-            g.pose("etalages","Echoppe%d"%r.randrange(5),q,angle,1.,271)
+            g.pose("etalages","EchoppeRovia%d"%r.randrange(5),q,angle,1.,271)
             c.bloc(q-X*s*.911+Y*1.153,(2.21,2.306,3.719),CHENE)
             if i%3==0: g.eclairer(q+X*s*.527+Y*2.21,"ffd7a6",5.,1.34,.21)
         if tx in (-7.,6.2,7.,-21.):

@@ -153,9 +153,9 @@ void fragment() {
 	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
 		(2.84*pow(eclat,853.)+.33*pow(eclat,78.));
 	float recif=smoothstep(.247,.646,flot.x+rides.y+.371+.262*volute);
-	float bord=(1.-smoothstep(.03,.32,trajet))*(.083+.157*recif);
-	float fil=1.-smoothstep(.024,.224,abs(.19+.451*flot.x+.37*rides.y+.094*volute-hauteur));
-	couleur+=vec3(.587,.886,.817)*(bord+.519*ecume+fil*(.037+.236*recif+.307*ligne))*jour;
+	float bord=(1.-smoothstep(.018,.21,trajet))*(.041+.138*recif);
+	float fil=(1.-smoothstep(.012,.134,abs(.151+.672*flot.x+.62*rides.y+.126*volute-hauteur)))*smoothstep(.012,.129,trajet);
+	couleur+=vec3(.587,.886,.817)*(bord+.519*ecume+fil*(.024+.178*recif+.256*ligne))*jour;
 	// Un réseau d'éclats discrets conserve les crêtes au ras de l'eau.
 	float biais=dot(axe,normalize(soleil+vec3(.041,.47,.108)));
 	float points=smoothstep(.513,.642,flot.y+rides.x+ligne*.224);

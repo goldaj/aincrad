@@ -1004,6 +1004,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant** · Sur `decors/004-rovia`, fusion de la première livraison du chantier 001 avec les menus libres. La copie du 004 garde les accès de la carte, le jeu de tests et le retour à la Cité. Les écrans, la carte des passages, la traversée des niveaux et le chargement sont les fichiers communs. Les nouvelles portes du 001 restent confiées à leur chantier. Aucun changement de contenu des 002 et 003.
 - **Assistant** · Les vingt niveaux du 004 ont été montés et redescendus depuis le parvis. Les seuils de la jetée et l'accès latéral aux bains ont été repris après essai. Les retouches visuelles, la reconnaissance des lieux et la poursuite vers les secteurs encore nus restent à faire. La distribution 0.7.0 du propriétaire n'a pas été modifiée.
 
+### Rives du 004 · 30 décembre 2026 de 15 h 07 à 15 h 41 UTC
+
+- **Assistant** — Raccorde le palais et les douves du 001 dans `2014ff14`, avec la page Intérieurs et le maintien du plan du 004. Les 145 contrôles de passage du 001, les 40 contrôles de quatre destinations du 004 et les 10 contrôles de la porte entre le 003 et le 004 passent ensemble.
+- **Assistant** — Étoffe les falaises du pavillon, le défilé, la noria, les trois débarcadères et le chemin suspendu de l'oratoire. Dégage les appuis de trois chemins. À la suite d'une interruption en reconstruisant les berges pendant un essai, remplace le fichier en une seule opération et garde le semis comprimé associé au plateau actif. Le retour par le grand méandre passe en barque dans les deux sens. La vérification des ressources repère six noms de maillages déjà employés au 002. Renomme ceux du 004 puis contrôle de nouveau les lots, les contacts, les poses de rive et les paliers. La finition et le bilan de jeu restent ouverts.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

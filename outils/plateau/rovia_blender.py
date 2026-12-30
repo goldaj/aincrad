@@ -122,6 +122,15 @@ def main():
         elif nom=="squares":
             from rovia_squares import squares
             squares(sortie)
+        elif nom=="goulets":
+            from rovia_goulets import goulets
+            goulets(sortie)
+        elif nom=="amarres":
+            from rovia_amarres import amarres
+            amarres(sortie)
+        elif nom=="oratoire":
+            from rovia_oratoire import oratoire
+            oratoire(sortie)
         elif nom=="canopee":
             from rovia_canopee import canopee
             canopee(sortie)

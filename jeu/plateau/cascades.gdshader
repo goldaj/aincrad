@@ -33,7 +33,7 @@ void fragment() {
 		float eclair=smoothstep(.594,.797,filet*.62+.48*tresse);
 		float intensite=smoothstep(.253,.823,.273*a+.376*b+.295*c+.14*filet)+eclair*.36;
 		couleur=mix(vec3(.176,.448,.671),vec3(.873,1.064,1.181),intensite);
-		alpha=(.218+.647*intensite+.215*eclair)*(1.-smoothstep(.424,1.12,abs(angle)+.406*(.5-c)+.294*(.5-b)+.34*(.5-filet)));
+		alpha=(.153+.673*intensite+.207*eclair)*(.65+.35*smoothstep(3.,11.,length(VERTEX)))*(1.-smoothstep(.424,1.12,abs(angle)+.406*(.5-c)+.294*(.5-b)+.34*(.5-filet)));
 	} else {
 		vec2 p=UV*2.-1.;
 		float d=length(p);

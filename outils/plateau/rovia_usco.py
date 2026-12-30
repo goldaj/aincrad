@@ -151,7 +151,7 @@ def huis(o,p,u,r,ton,porte=False,store=True):
 
 def cabane(g,k):
     r=Random(81+k*743)
-    nom="Chaume%d"%k
+    nom="ToitUsco%d"%k
     o=g.lot("roseaux",nom,"Sur les grumes",True)
     p=X*0.
     h=3.437+(.0,.117,.354,.082)[k]
@@ -423,7 +423,7 @@ def ilot_usco(g,o,c,i):
     r=Random(3117+853*i)
     k=[2,0,3,1,0,1,2,3,0,3,2,1][i]
     e=.97+r.random()*.158
-    g.pose("roseaux","Chaume%d"%k,p,a,(1.,e,1.))
+    g.pose("roseaux","ToitUsco%d"%k,p,a,(1.,e,1.))
     c.bloc(p+Y*1.733,(8.54,3.456,6.188),ACAJOU,PLEIN,(u,Y,v))
     g.eclairer(p+Y*(2.482*e)+v*3.57+u*1.337,"ffce89",6.522,1.247,.097)
     radeau(o,p,u,14.116,14.521,r)

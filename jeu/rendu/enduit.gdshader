@@ -358,6 +358,13 @@ void fragment() {
 				base=mix(base,COLOR.rgb*vec3(1.053,1.,.95)*(.658+.426*patine),.284);
 				base*=mix(vec3(1.),vec3(.327,.452,.381),humidite);
 				rugosite=mix(rugosite,.284,humidite);
+			} else if (touche==5.) {
+				// Les houppiers coupent la lumière directe. Sous les branches,
+				// rendre le grain de l'écorce imprégnée de lumière diffuse.
+				vec3 fibre=COLOR.rgb*(.43+.496*patine+.143*t);
+				base=mix(base,fibre,.341);
+				EMISSION=base*vec3(.081,.091,.119)*(1.-.651*soir);
+				AO=mix(creux,1.,.254);
 			} else if (touche==28.) {
 				// Les corniches statiques reçoivent le rebond de l'eau,
 				// y compris sur les pans opposés à la lumière du ciel.
@@ -370,7 +377,8 @@ void fragment() {
 				EMISSION=gres_clair*vec3(.062,.095,.134)*(1.-.633*soir);
 			} else if (touche==20.) {
 				float sec=smoothstep(.859,2.264,monde.y+.476*n-.272);
-				base=mix(base,COLOR.rgb*(.82+.335*patine),.267*sec);
+				base=mix(base,COLOR.rgb*(.82+.335*patine),.29*sec);
+				EMISSION=base*vec3(.047,.063,.071)*sec*(1.-.852*soir);
 			}
 		}
 		base*=.414+creux*.586;
@@ -614,6 +622,10 @@ void fragment() {
 		RIM_TINT=.913;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
+	if (patine_des_canaux && (touche==46. || touche==47.)) {
+		BACKLIGHT=base*vec3(.32,.43,.294);
+		EMISSION+=base*vec3(.094,.133,.079)*(1.-.613*soir);
+	}
 	ALBEDO = base*pied;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	if (patine_des_canaux) FOG.a*=mix(.623,1.,smoothstep(.37,.88,FOG.a));

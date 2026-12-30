@@ -98,6 +98,46 @@ def feuille(o,p,axe,cote,ton,vent=14.,mat=LIMBE):
            vent=vent,tons=[dessous,ton,melange(ton,1.39),ton])
 
 
+def corolle(o,p,u,v,rayon,ton,mat=PETALE,nb=6,bouton="ffbb36",relief=False):
+    """Ligules arrondies. Courbure réelle et disque jaune bombé au premier plan."""
+    axe=u.normalized()
+    n=axe.cross(v).normalized()
+    if n.y<0.: n=-n
+    b=n.cross(axe)
+    R=rayon
+    for i in range(nb):
+        a=tau*(i+.319)/nb+.036*sin(i*3.1)
+        d=axe*cos(a)+b*sin(a)
+        l=b*cos(a)-axe*sin(a)
+        r=R*(.945+.085*cos(i*1.831))
+        w=r*min(.368,1.951/nb)
+        c0=p+d*R*.096
+        h=r*(.219+.117*sin(2.396*i))
+        t=melange(ton,1.+.139*cos(2.17*i))
+        pts=[c0-l*w*.272,p+d*r*.57-l*w+n*h*.68,
+             p+d*r*.876-l*w*.81+n*h,p+d*r*1.01-l*w*.266+n*h*.932,
+             p+d*r*.984+l*w*.452+n*h*1.077,p+d*r*.833+l*w*.93+n*h*1.157,
+             p+d*r*.55+l*w+n*h*.81,c0+l*w*.271]
+        uv=[(.35,.03),(.0,.48),(.121,.831),(.358,1.),(.671,.968),
+            (.921,.817),(1.,.51),(.65,.03)]
+        if relief:
+            centre=p+d*r*.59+n*h*.319
+            for k in range(0,8,2):
+                ix=[k,(k+1)%8,(k+2)%8]
+                o.face([centre]+[pts[m] for m in ix],t,mat,
+                       [(.5,.53)]+[uv[m] for m in ix],vent=15.)
+        else:
+            o.face(pts,t,mat,uv,vent=15.)
+    def epice(k):
+        a=tau*k/10
+        return p+(axe*cos(a)+b*sin(a))*R*.246+n*R*.044
+    for i in range(10):
+        o.face([epice(i),epice(i+1),p+n*R*.21],melange(bouton,.97+.13*sin(i*1.72)),FRUIT)
+        if relief:
+            q=epice(i).lerp(p+n*R*.21,.418)
+            o.fut(q,q+n*R*.063,R*.034,R*.048,"ffdc47",FRUIT,4,cap=False)
+
+
 def rosace(o,p,u,v,rayon,ton,mat=ÉMAIL,nb=6,bouton=OR):
     normal=u.cross(v)
     for k in range(nb):

@@ -31,6 +31,7 @@ var derniere_course:=0
 var inspections:Array[Dictionary]=[]
 var direction_coque:=.0
 var vitesse:=.0
+var roues:Dictionary={}
 var habitations:=0
 
 static func destination(id:int) -> bool:
@@ -274,7 +275,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 	if distance<pepiniere.limite+30.: inspections.append(d)
 
 func _matiere(nom:String) -> ShaderMaterial:
-	if nom=="EauxDesBains": return eau
+	if nom in ["EauxDesBains","EauxOratoire"]: return eau
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux
 	if nom.begins_with("Falaise"): return roche
@@ -298,6 +299,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				salle.remove_child(objet)
 				objet.queue_free()
 				volumes.erase(cle)
+				roues.erase(cle)
 				parent.banques.erase(cle)
 		elif not volumes.has(cle):
 			parent._preparer(cle)
@@ -326,6 +328,16 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			var mat:=_matiere(nom)
 			var m:=_volume(batiments,mesh,mat)
 			if mat in [ecume,chutes,transfert,eau]: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if capture and decor.roues.has(cle):
+			var roue:Array=decor.roues[cle]
+			parent._charger(roue[0],true)
+			if not parent.banques.has(roue[0]): continue
+			var pivot:=Node3D.new()
+			batiments.add_child(pivot)
+			pivot.position=Vector3(roue[2],roue[3],roue[4])
+			pivot.rotation.y=-roue[5]
+			var moyeu:=_volume(pivot,parent.banques[roue[0]][roue[1]],portes)
+			roues[cle]=[moyeu,float(roue[6])]
 	for groupe:Node3D in volumes.values():
 		for m in groupe.get_children():
 			if m is GeometryInstance3D:
@@ -333,6 +345,9 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 
 func _naviguer(pied:Vector3,force:bool) -> void:
 	var t:=Time.get_ticks_msec()
+	for paire:Array in roues.values():
+		var roue:MeshInstance3D=paire[0]
+		roue.rotation.z=fposmod(t*.001*float(paire[1]),TAU)
 	var dt:=minf(.084,(t-derniere_course)*.001)
 	derniere_course=t
 	var en_eau:=pied.y<=EAU+.078 and pied.y>=EAU-.09

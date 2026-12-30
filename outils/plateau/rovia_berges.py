@@ -55,7 +55,7 @@ def choisir(g,n,voisins,rives):
     choix &= (np.hypot((x+2900.)*.69,z-2970.)>162.)
     choix &= (np.hypot(x-1891.,.51*(z-2730.))>76.)
     # Les abords directs des ports et des accès piétons seront composés à la main.
-    for cx,cz,d in [(-240,4310,41.),(-580,3850,25.),(-3160,-1460,30.),(2960,850,26.),
+    for cx,cz,d in [(-240,4310,41.),(-580,3850,54.),(-3160,-1460,30.),(2960,850,78.),
                     (1348,-2920,33.),(-520,450,42.),(-2035,1604,137.),(-2760,-3220,125.)]:
         choix &= np.hypot(x-cx,z-cz)>d
     inondable=np.full(len(g),300.)
@@ -107,10 +107,14 @@ def bouquet(jeu,r,q,y,a,taille,genre,vert=True):
         jeu.placer("frondes","Canop%d"%k,x,y-.086,z,a+r.uniform(-.63,.93),(e,e*.632,e*.934),607)
 
 
-def falaises(jeu,g,n,pas,etroit,hauteurs):
+def falaises(sortie,g,n,pas,etroit,hauteurs,libres):
+    residus=Boites()
     r=Random(3112004)
     for k,(p,v) in enumerate(zip(g,n)):
         x,z=p
+        # Préserver le tirage des autres vallées quand un appui est dégagé.
+        # Les pierres du bord et leurs plantes doivent céder la même place.
+        jeu=residus if libres[k] else sortie
         a=math.atan2(v[1],v[0])-PI*.5
         u=np.array([v[1],-v[0]])
         y=hauteurs[k]
@@ -189,7 +193,13 @@ def fabriquer(sortie):
     g,n,pas,etroit=choisir(g,n,voisins,rives)
     print("Points d'ancrage",len(g),flush=True)
     y=profils(g,n,rives)
-    falaises(jeu,g,n,pas,etroit,y)
+    # Un même élargissement de sécurité pour les culées d'un pont,
+    # les embarcadères et les chemins au bord d'une vasque.
+    chemins=np.vstack([rives.courbes[i].p for i in [12,13,14,15,17]])
+    # La lèvre et son retrait sont distincts. En profondeur, un bloc
+    # de la dernière assise atteint encore le sentier à 22 m de l'eau.
+    libres=cKDTree(chemins).query(g)[0]<24.6
+    falaises(jeu,g,n,pas,etroit,y,libres)
     jeu.ecrire(sortie)
     print(jeu.n,"poses sur",len(jeu.cellules),"cellules",sortie.stat().st_size,"octets")
 
@@ -204,4 +214,4 @@ if __name__=="__main__":
         fabriquer(temp)
         if args.verifier:
             if cible.read_bytes()!=temp.read_bytes(): raise ValueError(f"{cible.name} à régénérer")
-        else: cible.write_bytes(temp.read_bytes())
+        else: temp.replace(cible)
