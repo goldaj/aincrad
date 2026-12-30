@@ -514,6 +514,15 @@ Séance suivante de cartographie, heures UTC de la conversation. Les décisions 
 - **Assistant, 09 h 04 à 09 h 05** — Publie le livre et le lecteur hors connexion dans `7ed5758` puis rapproche cette livraison des mises à jour documentaires de `8f489bf` sur `main`. Les 52 notices du lot concordent. Les 4 767 liens locaux contrôlés sur 149 documents se résolvent. Les ajouts ultérieurs aux sources restent au chantier de dépouillement. Aucune validation visuelle du propriétaire n’est présumée.
 - **Assistant, 09 h 06 à 09 h 14** — Conserve les cinq compléments du relevé SAO Award dans les fiches concernées, sans modifier la sélection ou le dessin. Signale un dépassement de délai pendant la copie d’intégration. La relance à délai inchangé passe les 251 entrées du 001 et du 002 et revient au sélecteur.
 
+### Propositions pour les cent plateaux · 30 décembre 2026
+
+Séance suivante de cartographie. Les heures de la séance sont données en UTC. Les échanges sont résumés, la demande accessible est conservée localement. Pas de reconstitution des discussions indisponibles.
+
+- **Utilisateur, 09 h 38** — Demande des propositions de cartes cohérentes pour tous les étages restants, inspirées des ambiances du corpus et originales à chaque rang. Travaux autonomes et revue d’ensemble à la fin.
+- **Assistant, 09 h 38 à 09 h 47** — Ouvre `cartes/cent-plateaux` depuis `0b6c56f`. Les 37 géographies déjà retenues restent en place. Aux 62 disques sans dessin s’ajoute un plan original du 058. La montée enneigée de l’ancienne traduction reste en archive avec sa provenance. Les ambiances des autres versions sont des pistes, sans gain documentaire. Le chantier prend en charge les compositions, fiches, registres de carte, lecteur, contrôles et publications 2D. Il laisse les dépouillements des autres séances et la promenade 3D à leurs responsables.
+- **Assistant, 09 h 48 à 10 h 17** — Dessine les sept disques 012 à 018, les premières coupes et les 28 vues d’ambiance originales. Différencie la vis d’écluse, la visée entre les aiguilles, les roues suspendues, l’oculus, les vasques, le hêtre creux et les trois porches. Reprend les pistes trop longues sur l’eau aux 012 et 016 et sépare le profil des chemins du 018 des sillons du 015. Les 758 paires de lieux passent le calcul d’itinéraire sur ces sept cartes. L’examen reste cartographique. Aucune construction 3D ni validation du propriétaire.
+- **Assistant, 10 h 17 à 10 h 29** — Ajoute 021, 023, 024 et 026. Les escaliers du 021 restent de part et d’autre de la gorge. Rapproche les lacs et les quais de Virejonc, corrige l’assise nord du bourg et garde deux tabliers. Détache la conque du 026 à l’exception du lacet découvert à marée basse, avec voie permanente à l’est. Ces quatre cartes ajoutent 406 paires de lieux contrôlées. Le lecteur local passe le parcours réduit sur ordinateur et écran tactile simulé après production des vignettes. L’atlas et ses sorties finales restent en cours.
+
 ### Suivi du premier plateau · 28 décembre 2026
 
 - **Utilisateur** — Demande le pourcentage d’avancement et souhaite que le développement continue en parallèle.

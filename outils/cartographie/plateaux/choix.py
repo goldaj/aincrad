@@ -21,7 +21,14 @@ WEB = "https://github.com/goldaj/aincrad"
 REGISTRE = WEB + "/tree/main/docs/cartes/"
 ORIGINES = {"œuvre": "Œuvre officielle", "fans": "Proposition de fans", "projet": "Extrapolation", "invention": "Invention"}
 # Ces quatre cartes publient aussi le raisonnement par lieu, y compris les motifs non localisables.
-PROPOSITIONS = (10, 36, 65, 66)
+INDICES = (10, 36, 65, 66)
+# Liste d’édition fixe. Une découverte ultérieure demande une relecture.
+INVENTES = (
+    12, 13, 14, 15, 16, 17, 18, 21, 23, 24, 26, 29, 30, 31, 32, 33, 34, 37,
+    38, 41, 42, 43, 44, 45, 51, 52, 53, 54, 58, 60, 62, 63, 64, 67, 68, 69,
+    70, 71, 73, *range(76, 100),
+)
+PROPOSITIONS = INDICES + INVENTES
 CERCLES = "arbre tronc tour roche moulin fontaine dome puits tente vasque kiosque statue pilier".split()
 
 
@@ -55,11 +62,11 @@ def sauver(path, lignes):
 
 
 def editions():
-    return [int(p.parent.name[:3]) for p in sorted(CARTES.glob("???-v1/composition.txt"))]
+    return [n for n in range(3, 101) if (dossier(n) / "composition.txt").is_file()]
 
 
 def dossier(n):
-    return CARTES / f"{n:03}-v1"
+    return CARTES / ("058-v2" if n == 58 else f"{n:03}-v1")
 
 
 def lectures(n, rep):
@@ -89,16 +96,16 @@ def lectures(n, rep):
 
 def appuis(n, rep):
     cle = f"{n:03}"
-    ls = lectures(n, rep)
-    sauver(rep / "donnees/lectures.csv", [dict(id=k, **r) for k, r in ls.items()])
+    ls = {} if n in INVENTES else lectures(n, rep)
+    if ls:
+        sauver(rep / "donnees/lectures.csv", [dict(id=k, **r) for k, r in ls.items()])
+    else:
+        ecrire(rep / "donnees/lectures.csv", "id," + lire(RACINE / "donnees/priorite_jp.csv").splitlines()[0])
     refs = {k: dict(type=r["niveau_de_verification"], support=("Indice conditionnel · " if r["usage"] == "Indice conditionnel" else "") + r["support"], texte=r["constat"],
                     passage=r["repere"], sources=r["sources"]) for k, r in ls.items()}
     for k, r in ls.items():
         if r["usage"] == "Contexte sans paysage":
             refs[k]["support"] = "Contexte sans paysage · " + r["support"]
-    if n == 58:
-        for r in refs.values():
-            r["support"] = "Attribution historique écartée · " + r["support"]
     for c in table("cotes"):
         if c["etage_ou_portee"] in (cle, "Château"):
             refs[c["id"]] = dict(type=c["origine"], support=c["statut"],
@@ -175,6 +182,12 @@ def compiler(n):
         try:
             if op in ("titre", "accroche", "choix", "reserve"):
                 a[op], = notes
+            elif op == "climat":
+                famille, episode, instant, *encres = t
+                if n not in INVENTES or len(encres) != 6 or not all(re.fullmatch("[0-9a-f]{6}", s) for s in encres):
+                    raise ValueError("Jeu de couleurs du dessin à vérifier")
+                extrait, = (r for r in table("ambiances") if r["episode"] == episode and r["minutage"] == instant)
+                a["esquisse"] = dict(famille=famille, palette=encres, image=extrait, parti=notes[0])
             elif op == "v":
                 cle, = t
                 titre, description = notes
@@ -337,8 +350,8 @@ def compiler(n):
             **(dict(point_depart=p.get("pointDepart", ""), extrapolation=p.get("extrapolation", ""),
                     invention=p["invention"]) if n in PROPOSITIONS else {}))
             for p in a["sites"]])
-    if n == 58:
-        a["horsSerie"] = "Étude de l’ancienne traduction MEAN4. Le japonais réédité et le manga situent la montée au 55ᵉ. Voir D107."
+    if n in INVENTES and ("esquisse" not in a or any(p["origine"] == "œuvre" for p in a["sites"])):
+        raise ValueError(f"{n} · une proposition ne prouve aucun lieu")
     a["disques"] = CERCLES + {10: ["cuve"], 36: ["tuyau"], 65: ["soupirail", "poivriere"],
                               66: ["pinacle"], 100: ["fleche"]}.get(n, [])
     def seuil(k):
@@ -351,11 +364,6 @@ def compiler(n):
         raccords["entree"]["depuis_plan_precedent"] = [[0.6, 0.8], [-0.8, 0.6]]
     if n < 100:
         raccords["sortie"] = dict(**seuil("tour"), vers_etage=n+1)
-    if n in (57, 58, 59):
-        if n != 57:
-            raccords["entree"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
-        if n != 59:
-            raccords["sortie"]["statut"] = "Hors série 058 · raccord d’étude sans adoption"
     atelier = dict(format="aincrad.plateau/1", edition=rep.name, etage=n,
                    disques=a["disques"], registre=a["registre"], relief=dict(pas=10, zero_cm=6400),
                    mosaique=dict(colonnes=1, colonnes_details=1), raccords=raccords)
@@ -453,14 +461,18 @@ def sommaire():
         if not (out / "atlas.js").exists():
             continue
         obj = ouvrir(n)
-        entrees.append(dict(n=n, horsSerie=bool(obj.get("horsSerie")), titre=obj["titre"], nom=obj["edition"], rayon=obj["rayon"],
+        entrees.append(dict(n=n, creation=bool(obj.get("esquisse")), horsSerie=bool(obj.get("horsSerie")), titre=obj["titre"], nom=obj["edition"], rayon=obj["rayon"],
                              noms=[[p["id"], p["titre"]] for p in obj["sites"]],
                              alias={cle: " ".join(dict.fromkeys(t[k] for k in ("nom", "japonais", "variantes", "sousTitre") if t[k]))
                                     for cle, t in obj["graphies"].items()},
                              cotes={k: v["texte"] for k, v in obj["refs"].items() if k.startswith("C")}))
+    ancien = CARTES / "058-v1/donnees/atlas.js"
+    obj = json.loads(gzip.decompress(base64.b64decode(lire(ancien).split('"')[1])))
+    archive = dict(n=58, horsSerie=True, titre=obj["titre"], nom="058-v1", rayon=obj["rayon"],
+                   noms=[[p["id"], p["titre"]] for p in obj["sites"]], alias={}, cotes={})
     diametres = [round(float(r["diametre_equivalent_m"])) for r in table("superficies")]
     ecrire(CARTES / "plateaux.js", "window.PLATEAUX=" + json_court(entrees) +
-           ";\nwindow.PREMIERS=" + json_court(premiers()) + ";\nwindow.FORME=" + json_court(diametres) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
+           ";\nwindow.ARCHIVE58=" + json_court(archive) + ";\nwindow.PREMIERS=" + json_court(premiers()) + ";\nwindow.FORME=" + json_court(diametres) + ';\nwindow.CIEL="data:image/webp;base64,' + ciel + '";')
 
 
 def ouvrir(n):

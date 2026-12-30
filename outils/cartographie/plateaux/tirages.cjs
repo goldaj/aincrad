@@ -15,7 +15,7 @@ const lecture=process.argv[3]==="--lecture"?process.argv[4]:null;
 const selection=lecture?[]:process.argv.slice(3).map(Number);
 const etiquette=n=>String(n).padStart(3,"0");
 const destination=(f)=>path.join(dossier,f);
-const version=n=>path.join(rep,etiquette(n)+(n===1?"-v2":"-v1"));
+const version=n=>path.join(rep,etiquette(n)+(n===1||n===58?"-v2":"-v1"));
 sharp.concurrency(1);
 const attendre=ms=>new Promise(r=>setTimeout(r,ms));
 async function fond(contexte,n){

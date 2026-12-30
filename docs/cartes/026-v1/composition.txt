@@ -1,0 +1,48 @@
+titre|La spirale des grandes marées
+accroche|Par deux fois la mer se retire assez loin pour découvrir une route sur le sable. Les empreintes qu’on y laisse ne survivent jamais à la traversée de retour.
+choix|Une piste de joueur d’Integral Factor inspire la chaussée intermittente et F108 le contournement du bourg. Je place une île sur un vaste estran à l’ouest. La carte montre la basse mer. Le parcours permanent reste en haut, sur la côte est.
+reserve|Réserver la bande découverte à la visite latérale. Marquer le niveau de la dernière marée sur des bornes visibles depuis les deux rives. Prévoir un abri sec au-dessus du dernier gradin de l’île.
+sol cote 12 16 15 fer
+climat coquille 08 07:01 386a71 e5ca87 655465 f4ead8 fbf7bf ff815a|Les roses et les bleus du lac de l’épisode 8 passent sur les flaques de l’estran. Un contre-jour chaud sépare la pierre mouillée de la pierre sèche.
+p seuil 2450 -2780 seuil 10 1 0/0 ~C001,C002|Poterne des Berniques|De petits cônes de pierre constellent les montants jusqu’à hauteur de hanche.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 025 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p ville 1360 -1400 port 225 1 0/0 F108|Corniche|La falaise derrière le port est creusée par une énorme empreinte d’ammonite. Les pignons serrés s’enroulent sur les degrés.
+q ville|鮑旭 propose une station du bord de mer et une voie qui la contourne.|J’en fais un port à deux étages, avec une rue haute visible depuis les quais et un rocher fossile qui domine les toitures.
+p sable 680 -320 plage 44 2 0/0 !|Le premier pas|La rampe est cannelée pour retenir les semelles. Un anneau de bronze marque la limite de la haute mer.
+p gue -760 -80 plage 44 1 0/0 !|Le lacet de sable|Deux rangées de pierres sombres suivent un bombement du sable. À marée haute il n’en reste que les balises.
+p fossile -2240 240 arche 44 1 0/0 !|La chambre d’écume|Sous la lèvre d’un coquillage de granit, des mares bleues gardent exactement la forme des anciennes loges.
+p phare -2960 40 phare 12 2 0/0 !|Le feu de repli|Un escalier à revers monte jusqu’au refuge. Sa toiture de zinc déborde sur une terrasse sèche.
+p dos -2440 760 vue 44 2 0/0 !|Le dos de la conque|Les nervures dessinent comme une volée de marches au sommet de l’îlot.
+p haut 1840 1200 pont 44 1 0/0 !|La galerie des hautes eaux|Chaque pile garde sa marque sombre. La route suit le viaduc, assez haut pour que passent les embruns.
+p tour 2770 2200 tour 45 1 0/0 ~C001,C002|La tour à six volutes|Les dernières spires du chemin d’accès ont été taillées dans la falaise, au-dessus des rochers d’écume.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 027. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p detour 2920 -720 vue 44 2 0/0 !|Le tour du vent|Dans la brèche on reconnaît chaque toit de Corniche. La crique est cachée derrière le bloc fossile.
+p sel 720 -2880 hameau 125 2 0/0 !|Crépidules|Les toits de la Loge aux filets se recouvrent comme des écailles.
+p bas 1320 2440 hameau 116 2 0/0 !|Le Bout des bottes|Une cour de sabots garde l’odeur des algues séchées au vent.
+p aigu 3280 960 roc 44 2 0/0 !|La griffe|Une pointe très dure fait sonner les galets sous la voûte du ciel.
+p lande 440 3160 bosquet 44 2 0/0 !|Le pré des laisses|Les derniers dépôts d’herbes de mer serpentent dans les ajoncs.
+p marche 1920 160 kiosque 8 2 0/0 !|L’escalier du reflux|Une petite loge abrite le registre des marées, au sommet d’un escalier usé jusqu’à la corde.
+r route 8 seuil ville sable marche haut tour|Les hauts piliers
+r sentier 4 seuil detour aigu tour|Le contournement de Corniche
+r sentier 4 detour ville|Le passage des voiliers
+r sentier 4 seuil sel ville|La sente aux filets
+r variable 5 sable 40,-240 gue -1280,80 fossile|À basse mer seulement
+r sentier 4 fossile phare dos fossile|Le tour de la conque
+r sentier 4 haut bas lande|L’ajonc du sud
+r sentier 4 marche detour|Le balcon des pêcheurs
+l lac -2120 -2000 2640 1760 14
+l lac -2200 2160 2720 1800 -16
+l lac -3120 160 1000 2720 16
+l lac -1040 160 1560 1840 12
+l ile -2440 280 880 680 -18
+m dune 320 8 -1960,200 -1280,80 -760,-80 280,-280 800,-360
+m cratere 680 42 -2560,360 -2480,360
+m crete 600 68 2480,-2840 1800,-1440 2200,360 2760,1680
+m talus 360 25 800,1640 1000,2760
+z sable -520 40 1440 1000 -15
+z craie -2360 280 1040 840 -10
+z lande 2240 1640 880 1960 -24
+v gue|La mer derrière l’épaule|Depuis la rampe de pierre le chemin semble plat. Une fois sur le sable, on sent chaque petite crête des rides d’eau.
+v ville|Au creux du rocher|Depuis la place, suivez des yeux la spirale de la falaise. La dernière loge est une fenêtre.
+v fossile|L’eau dans les loges|Le courant laisse sur la roche des cercles de bulles. L’eau sous l’arche reste d’un bleu profond.
+v haut|Regarder revenir l’eau|En haut du viaduc, le sable disparaît sous la surface lisse. Même au plus fort de la marée la voie reste ouverte.

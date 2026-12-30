@@ -1,0 +1,49 @@
+titre|La chaussée qui chante
+accroche|Un trait de granit sépare deux grandes eaux plates. Quand le jour monte, les becs de roseau prennent le vent un par un et la chaussée se met à chanter.
+choix|J’emprunte l’atmosphère lacustre à deux autres versions. Je laisse à ALO Panareze et ses îlots, et à Integral Factor sa ville. J’écarte les ponts en éventail de F052 et le nom de F088 pour un passage sur une digue courbe. On peut en faire le tour à pied sec.
+reserve|Vérifier la hauteur d’une barque sous les arches et réserver une échelle en bout de chaque ponton. Centrer la ligne de marche sur la pierre et faire varier l’angle des sifflets.
+sol jonc 8 9 23 chaume
+climat nasses 11 06:15 4d7253 bade85 81745c d2c9ad 88ffff 91417f|Le passage sur pieux de l’épisode 11 met la lame d’eau à hauteur du regard. Les reflets courts des poteaux donnent ici la profondeur au premier plan.
+p seuil 2925 1566 seuil 10 1 0/0 ~C001,C002|Porte du chaume|Des nattes boivent l’humidité. Les pointes d’une palissade courent dans l’eau à gauche du perron.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 023 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p nasses 2203 1999 vue 44 1 0/0 !|La queue d’aronde|Des claies en chevron serrent le courant sur une ouverture étroite. On peut voir le sable bouger au fond.
+p ville 367 2366 quais 234 1 0/0 !|Virejonc|La plus large rue de la ville se parcourt à la perche. Les toits découpés très haut sèchent au grand vent.
+p jardin -612 1918 ferme 14 1 0/0 !|Les carrés flottants|Des couches de roseaux tressés supportent des choux et des fleurs de pourpre. Deux cordages les tiennent au ponton.
+p chant -408 163 pont 44 1 0/0 !|La chaussée des anches|Sous la dalle, l’eau passe par des trous ronds. Le vent fait résonner les roseaux au ras du parapet.
+p vanne 41 -1387 vanne 44 2 0/0 !|Le déversoir gris|Les flotteurs de cuivre tapent contre un volet noir au rythme de la vague.
+p tour -1650 3240 tour 45 1 0/0 ~C001,C002|La tour des longs cous|Deux grands pignons effilés se dressent de chaque côté de la porte comme des ailes prêtes à s’ouvrir.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 025. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p tressage 1102 -2570 hameau 130 2 0/0 !|La Corbeille|Au ras des maisons, les joncs fraîchement coupés dessinent des paons qui perdent leurs couleurs au soleil.
+p goulet 2815 -1224 bois 44 2 0/0 !|Les eaux vertes|Les arbres se sont avancés dans le marais. Il reste un chenal à peine plus large qu’une barque.
+p nid 3305 326 phare 12 2 0/0 !|Le fanal penché|Au bout d’une perche, une cloche de cristal amplifie la lumière sur le plat du lac.
+p noix -1754 -2530 moulin 9 2 0/0 !|La batte|Des maillets cassent la tige pour en extraire une fibre pâle et humide.
+p etang -3223 -490 vue 44 2 0/0 !|La vitre basse|Au ras d’une flaque, on peut voir le lac de l’ouest se renverser dans le ciel.
+p rose -2489 1510 hameau 116 2 0/0 !|Le Bouquet|Les jardins sur pilotis sont entourés de perches sur lesquelles sèchent des fleurs violettes.
+p sable 1142 3264 plage 44 2 0/0 !|Les Patins|Le bord du plateau est doux, presque blanc, criblé de bouts de coquilles.
+r route 8 seuil nasses ville jardin chant vanne -653,-2203 noix -2978,-1877 etang rose tour|Le tour des deux eaux
+r sentier 4 seuil nid goulet tressage vanne|La coupe des roseaux
+r sentier 4 ville sable nasses|La grève blanche
+r sentier 4 jardin -1387,2285 tour|La berge courte
+r sentier 4 tressage -449,-3182 noix|Le sentier des maillets
+l lac 1265 -82 938 1754 -14
+l lac -1673 -163 938 1510 -9
+l lac 1591 1102 734 449 4
+l lac 530 1714 694 408 -13
+l lac -1061 1306 367 571 15
+l lac 1673 1591 612 367 -23
+l lac 1183 1795 571 245 11
+l lac 530 163 694 979 6
+l lac -1387 -122 694 898 -12
+e 65 -1469,204 -1142,122 -367,82 653,163
+e 38 -857,1346 -694,1795 -367,1754 367,1836 1142,1754 2122,1877
+l ile-nette 367 2366 408 347 0
+m talus 326 18 245,-2122 -449,82 -571,1877
+m colline 571 29 -3468,-1428 -2162,-2611 -694,-3550
+m dune 1061 15 1061,3019 2122,2489 3101,1469
+z fleurs -2162 1714 857 367 -34
+z marais 1306 -1061 1346 1999 12
+z sable 1550 2978 1346 490 -23
+v nasses|Une flèche sur l’eau|En suivant les deux bords de la nasse, le regard arrive à un trou de la taille d’une main.
+v ville|La rue sans pavés|Les barques couchées contre les maisons ont chacune un petit perron à elles.
+v jardin|Un potager à la dérive|Appuyez-vous sur la rambarde. Le jardin s’en écarte de quelques centimètres, puis revient.
+v chant|Les notes graves|Sur la courbe, le vent passe d’un côté à l’autre de la digue. Les deux séries d’anches se répondent.

@@ -115,8 +115,12 @@ async function mesure(browser,mobile=false){
     assert.equal(await p.locator('#contenu [data-act^="saut:"]').count(),entrees.length);
     assert.equal(await p.locator('#contenu [data-act^="ancien:"]').count(),2);
     assert.equal(await p.locator('#silhouette ellipse:not(.choisi)').count(),100);
-    assert.equal(await p.locator('#silhouette .dessine').count(),entrees.length+1);
-    assert.equal(await p.locator('#silhouette .ecarte').count(),1);
+    const horsSerie=entrees.filter(a=>a.horsSerie).length;
+    assert.equal(await p.locator('#silhouette .dessine').count(),entrees.length+2-horsSerie);
+    assert.equal(await p.locator('#silhouette .ecarte').count(),horsSerie);
+    await p.getByRole("button",{name:"Créations",exact:true}).click();
+    assert.deepEqual(await p.locator('#adresses [data-act^="saut:"]').evaluateAll(bs=>bs.map(b=>b.dataset.act)),
+                     entrees.filter(a=>a.creation).map(a=>"saut:"+a.n));
     await p.locator('#familles button[data-groupe="2"]').click();
     assert.equal(await p.locator('#adresses [data-act="saut:3"]').count(),0);
     assert.equal(await p.locator('#adresses [data-act="saut:4"]').count(),1);
@@ -457,7 +461,8 @@ async function mesure(browser,mobile=false){
              ||!document.querySelector('#details [data-act="postale:'+i+'"]')||!Carte.cibles().some(q=>q.id===lieu))
             throw Error(k+" · halte "+i);
           await hero.decode();haltes.add(lieu);
-          if(document.querySelector('[data-act="continuer:58"]')||(item.horsSerie&&document.querySelector('[data-act^="continuer:"]')))
+          if((document.querySelector('[data-act="continuer:58"]')&&!PLATEAUX.some(p=>p.n===58&&p.creation))||
+             (item.horsSerie&&document.querySelector('[data-act^="continuer:"]')))
             throw Error(k+" · continuité abusive du 058");
           compteur.haltes++;
         }

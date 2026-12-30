@@ -1,0 +1,43 @@
+titre|La récolte des nuages
+accroche|Entre l’arrivée et la tour il y a moins d’un demi-kilomètre. Depuis le chemin on voit le porche d’en face et toute l’épaisseur de vapeur qu’il va falloir contourner.
+choix|Je reprends la forêt tropicale de 鈴神 (F091). L’annonce d’ALO reste à part. Je place deux portes voisines de part et d’autre d’une entaille. La ville recueille la rosée par gravité. Plus haut dans la forêt humide, la passerelle suit les racines qui percent le surplomb.
+reserve|Soigner le filet d’eau dans les cannes de bambou. Ouvrir trois fenêtres sur l’autre lèvre de la faille pendant le détour. Prévoir un palier avant les premières lianes.
+sol foret 20 24 68 chaume
+climat filets 03 03:41 12443f bce374 37485c b3ac91 b6fcff f56cac|Les rais de soleil filtrés par la forêt de l’épisode 3 deviennent des rais de pluie, avec une ombre froide sous les feuilles et des trouées presque blanches.
+p seuil 1920 3430 seuil 10 1 0/0 ~C001,C002|Porte du déluge|D’ici, on pourrait compter les pierres du porche de la tour voisine. Entre les deux, l’eau grondante dévore le jour.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 020 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p voiles 2352 2016 vue 44 1 0/0 !|Les pêcheurs de nuées|Trois filets de soie tendus sur des mâts noirs se gonflent au passage du brouillard. Une rigole reçoit les gouttes.
+p cannes 1890 504 portail 9 2 0/0 !|Le nœud des conduites|Les cannes se rejoignent dans un tronc creux. Les manchons sont enveloppés de fibre rouge.
+p ville 294 -588 marche 248 1 0/0 !|Ondée|Une vasque à neuf becs donne l’heure de la prochaine averse. Le long avant-toit des halles renvoie la pluie vers le centre.
+p orchidees -1218 714 pont 44 1 0/0 F091|Les corolles hautes|Entre la muraille perlée de gouttes et le vide court un chemin de lianes. Des fleurs blanches grandes comme des draps l’ombragent.
+q orchidees|La forêt tropicale occupe l’essentiel du paysage dans le récit de 鈴神.|Les orchidées, l’altitude du sentier et son système d’attaches sont des inventions.
+p loge -714 1764 hameau 110 2 0/0 !|Les Feuillages|Les abris de fibres s’élèvent sur de petites jambes de pierre, hors de portée des eaux de crue.
+p rideau 714 2142 vue 44 2 0/0 !|Le revers de l’averse|Le courant d’air remonte ici le long de la paroi. Sur le parapet, les gouttes semblent partir vers le ciel.
+p tour 1530 3290 tour 45 1 0/0 ~C001,C002|La tour dans la pluie|Une nappe d’eau tombe devant le porche. Le soleil la fend de sept couleurs.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 022. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p balcon 3276 -672 vue 44 2 0/0 !|L’étagère des mousses|Les hauts réservoirs passent sous la falaise dans une tresse de racines rousses.
+p poste 1344 -2520 hameau 123 2 0/0 !|Les Tisseurs|Des fils lestés de terre cuite descendent des pignons sur toute la hauteur du village.
+p bassin -840 -3066 val 44 2 0/0 !|La gorge sœur|La rivière disparaît au fond d’un puits de fougères. Un anneau de jasmin parfume le parapet.
+p lacets -2646 -1512 bosquet 44 2 0/0 !|Le vallon des lianes|Un lacis de tiges enroulées retient une poche d’ombre au milieu du soleil.
+p ecorce -3150 756 boutique 7 2 0/0 !|La loge du vannier|Des paniers cylindriques et leur fond de toile attendent au sec, les pieds pris dans le lichen.
+p brume -1764 2604 arbre 9 2 0/0 !|L’arbre d’écume|Sa ramure mousseuse est visible depuis les deux rives de la gorge.
+p echo 966 798 vue 44 2 0/0 !|Le puits de la pluie|Le premier coude du détour domine une cavité noire d’où jaillit de l’air frais.
+r route 8 seuil voiles cannes ville orchidees loge rideau tour|La grande cueillette
+r sentier 4 voiles balcon poste bassin lacets ecorce brume loge|L’ourlet des nuages
+r sentier 4 poste ville|Le chemin de la soie
+r sentier 4 lacets orchidees|Vers les corolles
+r sentier 4 cannes echo rideau|Le raccourci de l’écho
+r sentier 4 echo ville|Le trop-plein
+m crete 630 75 3276,-252 2268,1848 1890,3108
+m colline 1344 64 -2898,714 -2394,-1680 -756,-3108 1428,-2268
+m table 840 47 -2688,924 -1302,1554 504,1050
+m talus 252 -59 1302,1386 1596,2604 1722,3234 2016,3780
+e 32 1344,1428 1512,2352 1722,3192 1974,3864
+z brume 1428 2226 546 1848 -12
+z fleurs -1260 672 672 2184 20
+z pres 1386 -2478 924 714 -16
+z pins -2352 -1176 1596 1050 25
+v voiles|Des voiles qui pèsent lourd|Une ligne brillante se forme au bas du tissu. De temps en temps, l’eau dévale d’un seul coup.
+v ville|Le grand parapluie|La pluie frappe les toits. Un instant plus tard, une couronne de jets clairs jaillit autour de la vasque.
+v orchidees|La serre à ciel ouvert|C’est la racine d’une orchidée qui tient le câble du parapet. Une goutte descend lentement vers le vide.
+v tour|De l’autre côté|Sous le porche, retournez-vous. Au travers du rideau de pluie, le seuil de départ vous paraît soudain tout proche.

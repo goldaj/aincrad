@@ -1,0 +1,44 @@
+titre|Les moulins de la gorge
+accroche|Le courant s’entend avant de se voir. Au fond de la gorge, des bras de bois agitent les eaux vertes. En haut sèchent les pages blanches du papier que l’on fabrique au bord du torrent.
+choix|La gorge d’Integral Factor inspire un courant encaissé. Je sépare deux usages de la pente, les roues et les cuves au plus près de l’eau, les claies dans le soleil au-dessus. Les jardins suspendus de F034 ne sont pas repris.
+reserve|Prévoir la descente des chiffons par treuil et l’escalier des ouvriers sur le même versant. Le tablier supérieur libère le regard sur les roues. Les avancées de toit restent hors de l’axe des cordages.
+sol pins 30 24 61 fer
+climat papier 10 10:23 22534e abd469 444865 c1aaa1 91eee5 efdfbb|Le passage de roche de l’épisode 10 fournit le contraste entre le fond bleu de la coupe et la ligne de lumière en haut.
+p seuil -1853 -3209 seuil 10 1 0/0 ~C001,C002|Sortie des grands sapins|Les volets de bois sont doublés de mousse pour arrêter l’air de la gorge.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 013 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p vigie -1075 -2150 vue 44 2 0/0 !|La guette du courant|Un banc incliné permet de voir le premier coude entre les sapins.
+p roues -448 -1210 vue 44 1 0/0 !|Les roues pendues|Des roues à aubes descendent au bout de longues poutres. Sous chacune d’elles l’écume paraît blanche.
+p ville -1523 -224 terrasse 308 1 0/0 !|Ambrive|Les maisons perchées sur des pieds de pierre multiplient les balcons couverts. Les tapis de laine portent la couleur de l’eau.
+p papier -448 358 atelier 44 1 0/0 !|Le moulin des pages|Des piles de maillets se lèvent au-dessus d’une auge. Une galerie de feuilles humides sépare la cuve du canal.
+p pont 179 1075 pont 44 2 0/0 !|Le dos du pont|Un parapet de gros galets ronds se bombe avec le tablier. Une niche pointe exactement vers le moulin.
+p pied -2195 1747 ferme 14 2 0/0 !|La fosse aux chiffons|Les balles de lin entassées sur la pente sentent le savon. Un câble file au-dessus de l’herbe.
+p trou -3315 493 val 44 2 0/0 !|Le cirque des gouttes|Des sources perdent leur eau en pluie fine sur un banc de mousse.
+p nid -2957 -1299 hameau 117 2 0/0 !|Les Quatre Toits|Un passage abrité relie quatre corps de ferme autour du fenil.
+p halte 1299 1971 hameau 116 2 0/0 !|Le Relais des rames|Sous les lucarnes, des paquets de feuilles attendent entre deux planchettes serrées par du cuir.
+p corniche 2509 1299 vue 44 1 0/0 !|La marche sous le ciel|La roche déborde assez pour abriter le sentier. La pointe de la tour apparaît juste en dessous de la strate supérieure.
+p claire 941 -448 val 44 2 0/0 !|La prairie des filigranes|Des fils de cuivre sur de grands tamis brillent au-dessus du trèfle. Les formes dessinent une fontaine.
+p fenetre 1658 -2150 roche 44 2 0/0 !|La fenêtre du vent|Une étroite trouée offre un courant d’air continu dans lequel claquent les cordelettes du séchoir.
+p haut 493 -3270 hameau 122 2 0/0 !|Les Hautes Claies|Les greniers ont des parois ajourées. Une passerelle couverte fait le lien entre le jour et l’ombre.
+p bord 2374 -717 marche 195 2 0/0 !|La vente à la feuille|Chaque table glisse dans un meuble plat et profond. Des feuilles de démonstration sont suspendues au mur.
+p vernis 90 3226 vue 44 2 0/0 !|Les galets d’encre|Le torrent dépose dans une anse de petits galets lisses et noirs.
+p tour 3539 179 tour 45 1 0/0 ~C001,C002|Le donjon des plis|Le portail s’enfonce dans une succession d’arcs de plus en plus étroits. Le dernier est presque invisible de face.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 015. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+r route 8 seuil vigie roues ville papier pont halte corniche tour|Du vacarme au silence
+r sentier 4 seuil nid trou pied ville|Le tour des gouttes
+r sentier 4 vigie haut fenetre bord tour|Le chemin du sec
+r sentier 4 papier claire fenetre|Le vieux gué
+r sentier 4 pont claire bord|Le ruban de cuivre
+r sentier 4 pied vernis halte|Le fond de vallée
+r sentier 4 nid ville|Les perrons
+e 44 -672,-4928 0,-2643 90,-1075 0,314 -627,1702 -269,3136 -896,4928
+m talus 672 123 -2688,-3584 -1613,-1523 -1882,672 -2464,3226
+m pic 1030 149 2374,-3091 1747,-806 2733,1075 1747,3584
+m pente 403 -23 -717,-3584 0,-2330 90,-1075 0,269 -627,1702 -269,3136
+z brume -224 851 538 3136 11
+z craie 1030 -1747 806 1747 12
+z roc 2733 538 762 1926 -23
+z bleu -2778 538 1165 1658 26
+v roues|Au bout du bras|Entre les piles du pont, guettez les trois lignes de mousse qui ressortent de sous les roues.
+v ville|Un balcon de plus|Les avancées dessinent une rue à l’étage. Seuls les semis bleus et verts des tapis semblent traverser le vide.
+v papier|Des pages de soleil|Le jour traverse les feuilles mouillées. La plus fine donne à voir le mouvement de l’eau.
+v corniche|Un plafond de roche|Rasez la paroi. À l’angle, une lueur paraît dans le défilé avant même que la porte entre dans le cadre.

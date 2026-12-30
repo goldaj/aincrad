@@ -10,7 +10,7 @@ async function anciens(){
   }
 }
 async function capture(browser,n,options={}){
-  const k=String(n).padStart(3,"0"),dest=path.join(REP,k+"-v1");
+  const k=String(n).padStart(3,"0"),dest=path.join(REP,k+(+n===58?"-v2":"-v1"));
   const ctx=await browser.newContext({viewport:{width:1512,height:946},offline:true,locale:"fr-FR",acceptDownloads:true});
   const p=await ctx.newPage();
   const erreurs=[];

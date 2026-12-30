@@ -12,7 +12,7 @@ const charge=(p,nom)=>{
   return JSON.parse(src.slice(0,-1));
 };
 function lire(n){
-  const k=String(n).padStart(3,"0"),dossier=path.join(rep,k+"-v1","donnees");
+  const k=String(n).padStart(3,"0"),dossier=path.join(rep,k+(+n===58?"-v2":"-v1"),"donnees");
   const fichier=f=>path.join(dossier,f);
   const a=JSON.parse(z.gunzipSync(Buffer.from(charge(fichier("atlas.js"),"EDITION"),"base64")));
   const grille=charge(fichier("hauteurs.js"),"MNT");
@@ -161,7 +161,7 @@ function relations({a,h,grille,sols}){
       pointDeVue("porte","tour");break;
     }
     case 57:assert.ok(dist("place","fontaine")>150);break;
-    case 58:assert.ok(a.horsSerie&&a.sites.every(q=>q.origine!=="œuvre"));break;
+    case 58:assert.ok(a.esquisse&&!a.horsSerie&&a.sites.every(q=>q.origine!=="œuvre"));break;
     case 61:{
       let eau=0;
       for(let y=-grille.rayon;y<=grille.rayon;y+=10)

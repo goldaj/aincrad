@@ -28,6 +28,16 @@
     ["soir","moon","Lumière du soir (L)"],["plein","full","Agrandir la carte (F)"]];
   let d,decor,version=0,idObjet,tempo,reprise=false;
   $("#modes").innerHTML=modes.map(([k,t,i])=>btn("mode:"+k,t,i,"",t)).join("");
+  // Le 058 v1 se lit isolément. Il ne remplace jamais le 058 v2 dans une montée.
+  const courant58=PLATEAUX.find(p=>p.n===58);
+  const aDeuxEditions=courant58?.creation&&window.ARCHIVE58;
+  window.ANCIEN58=!!(courant58?.horsSerie||aDeuxEditions&&new URLSearchParams(location.search).get("archive")==="058");
+  if(aDeuxEditions&&ANCIEN58)PLATEAUX.splice(PLATEAUX.indexOf(courant58),1,ARCHIVE58);
+  function autreEdition(){
+    if(!aDeuxEditions||d.etage!==58)return "";
+    return '<p class="compact"><a href="'+(ANCIEN58?"?#058":"?archive=058#058")+'">'+
+      (ANCIEN58?"Retour à la création du 058":"Ancienne attribution de la montagne · hors série")+'</a></p>';
+  }
   const cleFiltre=v=>v==="projet"&&!d.proposition?"terrain":v;
   function filtres(){
     const liste=Object.entries(typeOrig).filter(([v])=>d.proposition?d.sites.some(p=>p.origine===v):v!=="invention");
@@ -139,8 +149,8 @@
     reinit();hash();if(centrer)viser();
     const abords=d.sites.filter(p=>(p.rang===1||d.proposition&&p.origine==="œuvre")&&Carte.entree(p));
     const s='<div class="sous"><span lang="ja">アインクラッド · 第 '+d.etage+' 層</span><span>Ø '+longueur(2*d.rayon)+' · '+fr(Math.PI*(d.rayon/1000)**2,2)+' km²</span></div>';
-    montrer(titre(d.titre,"Plateau "+code(d.etage))+s+visuel(0)+'<p class="lead">'+ech(d.accroche)+'</p>'+
-      (d.proposition?'<aside class="avertir">Carte libre · '+ech(d.sites.find(p=>p.origine==="œuvre").pointDepart)+' '+btn("indices",o.terrain?"Isoler les indices officiels":"Rétablir la carte","eye","retour")+'</aside>':!d.horsSerie&&d.E<=50?'<p class="avertir">Étude exploratoire. Les quelques lieux décrits laissent la majeure partie de ce plateau à l’invention.</p>':"")+
+    montrer(titre(d.titre,"Plateau "+code(d.etage))+s+autreEdition()+visuel(0)+'<p class="lead">'+ech(d.accroche)+'</p>'+
+      (d.esquisse?'<aside class="avertir"><b>Création libre</b> · Géographie imaginée. '+btn("mode:sources","Origine de l’ambiance","eye","retour")+'</aside>':d.proposition?'<aside class="avertir">Carte libre · '+ech(d.sites.find(p=>p.origine==="œuvre").pointDepart)+' '+btn("indices",o.terrain?"Isoler les indices officiels":"Rétablir la carte","eye","retour")+'</aside>':!d.horsSerie&&d.E<=50?'<p class="avertir">Étude exploratoire. Les quelques lieux décrits laissent la majeure partie de ce plateau à l’invention.</p>':"")+
       actions(btn("voyage:0","Voyage illustré","images","fort"),btn("trajet:0","La traversée","route"),btn("etages","Autre étage","volume"),btn("lieu:seuil","Point d’arrivée","pin"))+
       liensPlans()+
       h3(d.proposition&&!o.terrain?"Indices · positions proposées":"Repères principaux")+abords.map(p=>ligneSite(p)).join("")+
@@ -278,8 +288,17 @@
       '<p class="lead">'+ech(r.texte)+'</p><p class="compact">'+ech(r.passage)+'</p>'+
       r.sources.split(" ").map(source).join("")+h3("Sur le plan")+usagers.map(p=>ligneSite(p)).join("")+agences());
   }
+  function inspiration(){
+    if(!d.esquisse)return "";
+    const a=d.esquisse.image;
+    return h3("Lumière et matières")+'<p><b>'+ech(a.lieu)+'</b> · Animé de 2012, épisode '+a.episode+' à '+a.minutage+'.</p>'+
+      '<div style="display:flex;gap:3px;height:24px">'+[a.couleur_a,a.couleur_b,a.couleur_c].map(c=>'<div style="flex:1;background:'+c+'"></div>').join("")+'</div>'+
+      '<p class="compact">'+ech(a.indication)+'</p><p>'+ech(d.esquisse.parti)+'</p>'+
+      '<p class="compact">Cette scène appartient à un autre lieu. Elle donne une ambiance, aucune position sur ce disque.</p>'+
+      h3("Choix de conception")+'<p>'+ech(d.choix)+'</p><p>'+ech(d.reserve)+'</p>';
+  }
   function sources(){
-    montrer(retour()+titre("Sources du dessin")+'<p class="compact">La série principale prime sur Progressive. Chaque passage conserve son niveau de lecture. Les traductions restent provisoires. Les variantes sont archivées dans la fiche d’étage.</p>'+agences()+
+    montrer(retour()+titre("Sources du dessin")+inspiration()+'<p class="compact">La série principale prime sur Progressive. Chaque passage conserve son niveau de lecture. Les traductions restent provisoires. Les variantes sont archivées dans la fiche d’étage.</p>'+agences()+
       ["L","C","F"].map((n,i)=>{
         const cles=Object.keys(d.refs).filter(k=>k[0]===n);
         return cles.length?h3(["Lectures","Cotes et décomptes","Contributions de fans"][i]+" · "+cles.length)+cles.map(k=>ligne("ref:"+k,k+" · "+d.refs[k].support,d.refs[k].texte.slice(0,111)+(d.refs[k].texte.length>111?"…":""))).join(""):"";
@@ -537,15 +556,15 @@
   function etages(){
     const tous=[...PREMIERS,...PLATEAUX];
     const groupes=[
-      ["Tous",null],["Forêts",[1,3,7,11,20,22,35,39,74]],["Au fil de l’eau",[2,4,6,8,9,10,22,25,48,61,72,75]],
-      ["Cités",[1,2,5,6,7,9,10,11,25,27,40,47,48,49,50,55,57,61,65,66,72,74,75,100]],
-      ["Montagnes",[2,3,4,19,27,35,40,46,49,55,56,58]],["Jardins et prairies",[1,2,7,8,9,10,19,20,28,36,39,47,57,59,61,72,74,100]],
-      ["Cartes libres",[10,36,65,66]]
-    ];
+      ["Tous",null],["Forêts",[1,3,7,11,14,17,20,21,22,35,39,41,45,63,64,70,71,74]],["Au fil de l’eau",[2,4,6,8,9,10,12,14,16,21,22,24,25,26,30,48,58,61,68,72,75,76]],
+      ["Cités",[1,2,5,6,7,9,10,11,15,18,23,25,27,31,34,37,40,43,47,48,49,50,51,55,57,61,65,66,67,69,72,74,75,76,100]],
+      ["Montagnes",[2,3,4,13,16,19,27,29,35,40,42,46,49,55,56]],["Jardins et prairies",[1,2,7,8,9,10,15,19,20,28,32,36,38,39,44,47,52,57,59,61,62,64,72,74,100]],
+      ["Cartes libres",[10,36,65,66]],["Créations",tous.filter(a=>a.creation).map(a=>a.n)]
+    ].filter(([,ids])=>!ids||tous.some(a=>ids.includes(a.n)));
     const mini=a=>{
       const {n,titre,nom}=a;
       const note=n<3?(window.ARCHIVE?"Télécharger le ZIP · ":"Lecteur d’origine · ")+a.v:
-        a.horsSerie?"Ancienne traduction · montée située au 55ᵉ en japonais":"Ø "+longueur(2*a.rayon)+" · "+a.noms.length+" repères";
+        a.horsSerie?"Ancienne traduction · montée située au 55ᵉ en japonais":(a.creation?"Création · ":"")+"Ø "+longueur(2*a.rayon)+" · "+a.noms.length+" repères";
       return ligne((n<3?"ancien:":"saut:")+n,code(n)+" · "+titre,note,'<img class="mini" alt="" loading="lazy" src="'+(n<3?"lecteur/"+code(n)+".webp":nom+"/apercu.webp")+'">',n===d.etage?"active":"");
     };
     dialogueOuvrir("Changer de plateau",'<div class="selecteur"><div id="tour" aria-hidden="true"><div id="ancre"></div><div id="silhouette"></div><small>Plans en or · hors série en violet<br>Hauteur schématique</small></div>'+
