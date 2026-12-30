@@ -1,6 +1,13 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled;
 
+#include "res://plateau/parvis.gdshaderinc"
+#include "res://plateau/empreintes.gdshaderinc"
+uniform sampler2D regions : repeat_disable,filter_linear_mipmap;
+uniform bool ville=false;
+uniform vec2 entree_rue;
+uniform int bosquets=0;
+uniform vec4 houppiers[16];
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 uniform vec3 origine_piece;
 uniform vec4 emprise;
@@ -11,7 +18,7 @@ uniform int qualite=2;
 uniform float soir=0.;
 varying vec3 p;
 varying vec3 n;
-varying float couche;
+varying flat float couche;
 
 void vertex(){
 	p=mat3(MODEL_MATRIX)*VERTEX+MODEL_MATRIX[3].xyz-origine_piece;
@@ -39,7 +46,38 @@ void fragment(){
 	float grain=texture(bruit,uv*.463).r;
 	vec3 ton=clamp(COLOR.rgb,vec3(0.),vec3(1.));
 	float reflet=.0;
-	if(couche==29.){
+	if(couche==4.&&p.y<.03&&haut>.91){
+		vec2 motif=p.xz*vec2(1.776,2.935);
+		float net=1.-smoothstep(.067,.81,length(fwidth(motif)));
+		motif.x+=mod(floor(motif.y),2.)*.5;
+		motif+=.018*vec2(nuage,pente);
+		vec2 pied=abs(fract(motif)-.5);
+		float joint=smoothstep(.454,.506,max(pied.x,pied.y));
+		float pave=texture(bruit,(floor(motif)+.5)*.032).r;
+		float teinte=.642+.513*grain+.178*nuage;
+		ton*=teinte*mix(1.,(.794+.368*pave)*(1.-.545*joint),net);
+		if(ville){
+			vec2 q=entree_rue+repere*p.x+vec2(-repere.y,repere.x)*p.z;
+			vec2 decalage=vec2(pente,grain)-.5;
+			float empreinte=texture(parvis,adresse_parvis(q+decalage*.131)).r;
+			vec2 voie=texture(regions,(q+vec2(2240.,5280.)+.729*decalage)/10240.).rg;
+			float sol_nu=terre_arriere(q+.451*decalage);
+			empreinte=max(empreinte,.732*max(max(voie.r,voie.g),sol_nu));
+			ton=mix(ton,vec3(.39,.227,.112)*(.592+.768*grain),sol_nu);
+			float herbe=1.-smoothstep(.112,.385,empreinte+.173*(pente-.45));
+			vec3 jardin=mix(vec3(.079,.147,.045),vec3(.382,.503,.163),smoothstep(.26,.819,pente+.295*grain));
+			float trace=1.;
+			for(int i=0;i<bosquets;i++){
+				vec4 t=houppiers[i];
+				vec2 d=p.xz-t.xy;
+				float fosse=length(d)/max(.071,t.w);
+				float cime=length(d-vec2(.219,-.417)*t.z)/max(.099,.873*t.w);
+				trace=min(trace,min(.316+.684*smoothstep(.037,.46,fosse),.529+.381*grain+.471*smoothstep(.493,1.09,cime)));
+				herbe=max(herbe,1.-smoothstep(.457,1.01,fosse));
+			}
+			ton=mix(ton,jardin*(.691+.448*grain),herbe)*trace;
+		}
+	}else if(couche==29.){
 		float brin=texture(bruit,uv*.816).r;
 		float foin=clamp(.19+nuage*.508+pente*1.047-.276,.0,1.);
 		ton=mix(ton*.694,ton*vec3(1.73,1.466,1.118),foin)*(.35+1.23*brin);
@@ -79,7 +117,7 @@ void fragment(){
 		}
 		c*=mix(vec3(.452,.513,.618),vec3(1.),mix(trace,1.,smoothstep(.087,.456,p.y)));
 	}
-	float bleu=1.-exp(-distance_oeil*(.0051+.003*soir));
+	float bleu=1.-exp(-distance_oeil*((ville?.00317:.0051)+.003*soir));
 	vec3 brume=mix(vec3(.263,.176,.175),vec3(.63,.758,.812),jour);
 	ALBEDO=mix(c,brume,bleu*bleu*(1.42-.42*bleu));
 }

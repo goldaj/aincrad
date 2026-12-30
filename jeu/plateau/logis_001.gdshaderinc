@@ -139,6 +139,69 @@ void lumiere_dependance(vec3 p,float type,float jour,vec3 n,float grain,float ve
 	}
 }
 
+// Le second jour vient du lanterneau de l'auberge. La projection suit les surfaces
+// du décor, les barreaux de la verrière et les deux anneaux du lustre à 6,46 m.
+void lumiere_auberge(vec3 p,float type,float jour,vec3 n,vec3 vue,float veine,inout vec3 c,inout vec3 e,inout float rug){
+	vec3 patine=sqrt(max(c,vec3(0.)));
+	vec3 aube=vec3(.547,.724,.803);
+	vec3 miel=mix(vec3(.951,.273,.072),vec3(1.,.839,.566),jour);
+	float ouest=abs(abs(p.x)-22.874);
+	float nord=abs(p.z+20.193);
+	float rue=abs(p.z+.397);
+	float jour_lateral=exp(-ouest*.634)+.694*exp(-nord*.527);
+	float jour_rue=exp(-rue*.537);
+	float lumiere=exp(-.044*dot(p.xz-vec2(0.,-10.335),p.xz-vec2(0.,-10.335)));
+	e+=patine*jour*(vec3(.032,.025,.023)+aube*.183*jour_lateral+.236*miel*jour_rue+aube*.187*lumiere);
+	if(p.y>=4.19&&p.y<10.33&&p.z>=-6.65){
+		float bas=p.y<7.3?4.21:7.32;
+		vec2 sud_baie=vec2(p.x-.384*rue,p.y-bas+.679*rue)-vec2(.0,1.548);
+		float sud_travee=round(sud_baie.x/4.24);
+		sud_baie.x-=4.24*sud_travee;
+		float sud_haut=max(abs(sud_baie.x)-.674,abs(sud_baie.y)-.665);
+		float bordure=.028+.019*rue;
+		float sud_volet=1.-step(.4,abs(sud_travee-(bas<6.?-5.:3.)));
+		float sud_grille=1.-smoothstep(.0,.032+bordure,min(abs(sud_baie.x),abs(sud_baie.y-.151)));
+		if(sud_travee==.0&&bas<6.)sud_grille=0.;
+		float sud_fenetre=(1.-sud_volet)*(1.-smoothstep(-.012,bordure,sud_haut))*(1.-sud_grille*.684);
+		float sud_soleil=clamp(dot(n,normalize(vec3(-.384,.679,1.))),.0,1.);
+		e+=miel*sud_fenetre*(.036+.829*sud_soleil)*patine*jour*jour*(.85+.246*veine);
+	}
+	if(abs(p.x)>7.237||abs(p.z+10.335)>5.346) return;
+	vec2 axe=p.xz-vec2(0.,-10.335);
+	if(type==6.&&p.y>12.63){
+		float halo=exp(-dot(axe+vec2(1.526,.823),axe+vec2(1.526,.823))*.697);
+		e=mix(vec3(.012,.036,.089),vec3(.713,1.267,1.453),jour)*(.781+.324*veine);
+		e+=miel*halo*2.568*jour;
+		return;
+	}
+	vec2 pente=vec2(.165,-.091);
+	vec2 q=axe-(12.858-p.y)*pente;
+	float bord=max(abs(q.x)-2.878,abs(q.y)-2.121);
+	float profil=1.-smoothstep(-.037,.241,bord);
+	vec2 pas=vec2(.699,.689);
+	vec2 ligne=abs(fract(q/pas+.5)-.5)*pas;
+	float net=clamp(.017+.0064*(12.857-p.y),.013,.127);
+	float grille=1.-smoothstep(.007,.063+net,min(ligne.x,ligne.y));
+	vec2 ombre=axe-(6.463-p.y)*pente;
+	float r=length(ombre);
+	float branche=abs(sin(4.*atan(ombre.x+.0001,ombre.y)))*r*.25;
+	float baguette=min(min(abs(r-1.947),abs(r-1.098)),min(branche+.049+max(0.,r-1.91),r*.431));
+	float couronne=(1.-smoothstep(.023,.132,baguette))*(1.-smoothstep(6.17,6.52,p.y));
+	float directe=profil*(1.-.56*grille)*(1.-.58*couronne);
+	float face=clamp(dot(n,normalize(vec3(-pente.x,1.,-pente.y))),.0,1.);
+	float voile=clamp(.267-bord*.135,.0,.341);
+	vec3 rayon=mix(aube,miel,.727)*(.821+.361*veine);
+	e+=patine*rayon*(.1+.9*face)*(directe*1.168+voile)*jour*jour;
+	if(type==20.||type==9.||type==25.){
+		vec3 reflet=reflect(-vue,n);
+		float liseret=pow(clamp(1.-dot(n,vue),.0,1.),3.);
+		float ouverture=smoothstep(.851,.976,reflet.y);
+		float lustre=1.-smoothstep(.086,.435,abs(length(axe+(6.463-p.y)*reflet.xz/max(.01,reflet.y))-1.948));
+		rug=mix(rug,.275,.694);
+		e+=rayon*(liseret*.123+ouverture*.139)*jour+vec3(.169,.117,.053)*lustre*(.718+.665*veine);
+	}
+}
+
 void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,float grain,float masse,
 	inout vec3 c,inout vec3 n,inout vec3 e,inout float met,inout float rug){
 	// Les pétales et les fils sous le pixel peuvent extrapoler la couleur d'un sommet.
@@ -200,6 +263,14 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		return;
 	}
 	if(type==42.||type==9.||type==23.) e*=.635+.434*jour;
+	if(type==46.||type==47.){
+		float bord=pow(1.-clamp(abs(dot(n,vue)),.0,1.),2.);
+		float dorure=clamp(.377+.554*n.y+.269*veine,.031,1.);
+		c*=mix(vec3(.481,.569,.637),vec3(1.216,1.069,.845),dorure);
+		e+=sqrt(c)*vec3(.183,.179,.093)*(.241+.759*jour)*(.431+bord+.326*dorure);
+		rug=.622;
+	}
+	if(lieu==5) lumiere_auberge(p,type,jour,n,vue,veine,c,e,rug);
 	if(lieu==3) lumiere_logis(type,p,jour,grain,veine,vue,n,c,e,rug);
 	if(lieu==7||lieu==8) lumiere_dependance(p,type,jour,n,grain,veine,c,e,rug);
 	if(lieu!=2)return;

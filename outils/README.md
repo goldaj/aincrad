@@ -118,16 +118,20 @@ Pour des [salles reliées à un bâtiment existant](plateau/interieur_eglise.py)
 
 Sur une galerie répétée, `serie` ne construit que la première forme. Réserver un nom par forme, y compris si seul le décor change. Chaque position garde son angle autour de la verticale en radians. Les occurrences partagent le maillage dans Blender et Godot. Laisser les collisions dans le repère du lieu. [Mobilier](plateau/mobilier_interieur.py), [ornements du jardin](plateau/jardins_logis.py) et [matières des logis](../jeu/plateau/logis_001.gdshaderinc) se réutilisent indépendamment. Le banc local accepte `--sans-halo` pour isoler un point lumineux et `--sans-lanterne` pour juger l’éclairage fixe.
 
+Pour les commerces, [Adresse](plateau/quartiers_logis.py) lit la pose de la façade du 001 et ses travées dans le bâti. Confirmer le côté de la rue et les travées occupées par une enseigne. [Installer le meuble et son appui](plateau/hotellerie.py) prend la position de la base, un angle puis les dimensions largeur, hauteur, profondeur. [Les plantes en pot](plateau/plantes_logis.py) et [l’orfèvrerie](plateau/orfevrerie_logis.py) s’utilisent indépendamment de la maison. Pour un bâtiment riche en séries, poser `d.plan["mobilier"] = cle + "_series"` avant de livrer. Une seule source Blender enregistre l’ensemble. Le deuxième GLB contient exclusivement les modèles de séries. Le jeu et le contrôle vérifient que tous sont présents avant de construire la salle et les libèrent ensemble à la sortie.
+
+Depuis une fenêtre, comparer l’extérieur au même cap juste devant la façade. [Les arbres et la voirie](../jeu/plateau/arbres_logis.gd) utilisent les plantations, les matrices et les masques du 001. En jeu, les modèles viennent du plateau déjà chargé. Le contrôle isolé retrouve les mêmes sources. Les [groupes d’instances de Godot](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) servent aux arbres d’une même espèce et d’une même portée. Les meubles restent occultables pièce par pièce. Les [portées des lumières](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) aident à séparer fenêtres, suspensions et foyer. Examiner aussi une vue de jour et une au crépuscule sans lanterne.
+
 Depuis une copie Git propre au chantier, dans PowerShell, indiquer les chemins de Blender et de Godot de l’atelier. L’absence de nom de lieu reconstruit toutes les pièces. Pour une retouche, ne passer que les clés concernées.
 
 ```powershell
-& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie
+& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie auberge
 & $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/seuils_001_blender.py -- .
 & $godot --headless --path jeu --xr-mode off --audio-driver Dummy --import
 $prises = (Resolve-Path outils/plateau/controle_interieurs_001.gd).Path
 $acces = (Resolve-Path outils/plateau/verifier_acces_001.gd).Path
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie --profils=2
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie --cadre=tout
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge --profils=2
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge --cadre=tout
 ```
 
 [Contrôle local](plateau/controle_interieurs_001.gd) et [accès dans le jeu](plateau/verifier_acces_001.gd) partagent les mêmes mesures. Le premier vérifie le contact au sol, le dégagement de la tête et le passage de la capsule du joueur sur chaque volée à intervalles de 14,5 cm au plus. Le second active les boutons de la carte, E, la mini-carte, la lanterne et le vol, puis fait marcher la capsule dans les deux sens et contrôle la libération de la pièce. L’option `--court` du second omet la marche. Examiner aussi la sortie d’erreur. Le code de sortie de l’éditeur seul ne suffit pas pour l’import. Pour les images, appliquer les [règles d’essai en arrière-plan](#essais-windows-en-arrière-plan), choisir un bureau non interactif, retirer `--headless` et ajouter `--sortie=D:/Codex/tmp/…` après `--`. `--vues=bornes,chambre` restreint le premier banc, `--cadre=bornes,chambre` le second. Garder les prises temporaires hors Git.

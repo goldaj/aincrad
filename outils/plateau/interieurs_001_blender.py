@@ -24,6 +24,7 @@ RECETTES = {
     "ferme": ("Ferme001", "interieur_ferme"),
     "grange": ("Grange001", "interieur_ferme"),
     "ecurie": ("Ecurie001", "interieur_ferme"),
+    "auberge": ("Auberge001", "interieur_auberge"),
 }
 
 
@@ -308,10 +309,23 @@ def fabriquer(cle, sortie):
     xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
     zmin = min(z - d / 2 for x, z, l, d, y in p["pieces"])
     zmax = max(z + d / 2 for x, z, l, d, y in p["pieces"])
+    # Une grande maison peut isoler les séries dans un deuxième GLB. Les poses Blender
+    # et les emprises restent dans le même référentiel, et la banque suit la vie de la pièce.
+    banques = {cle: objets}
+    if "mobilier" in p:
+        nom = p["mobilier"]
+        if nom != cle + "_series" or not p.get("series"):
+            raise ValueError(f"Nom ou contenu de la banque de mobilier invalide pour {cle}")
+        banques = {
+            cle: [o for o in objets if o.name not in p["series"]],
+            nom: [o for o in objets if o.name in p["series"]],
+        }
+        if len(banques[nom]) != len(p["series"]):
+            raise ValueError(f"Série manquante pour {cle}")
     livrer(
         scene,
         "interieurs_001",
-        {cle: objets},
+        banques,
         ((xmin + xmax) / 2, -(zmin + zmax) / 2, 3.0),
         max(xmax - xmin, zmax - zmin) * 0.91,
         masques=("Appuis",),

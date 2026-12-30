@@ -124,9 +124,9 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	camera.current=true
 	camera.near=.054
 	camera.far=740.
-	p.dossier=Interieurs.DOSSIER
-	p._charger(cle,true)
-	_verifier(p.banques.has(cle),cle+" · banque")
+	_verifier(Interieurs.charger_lieu(p,cle,d),cle+" · banque")
+	if d.has("mobilier"):
+		_verifier(p.banques.get(cle,{}).has_all(d.series.keys()) and not p.banques.has(d.mobilier),cle+" · séries")
 	if not p.banques.has(cle):
 		p.queue_free()
 		return

@@ -2,6 +2,7 @@ extends RefCounted
 ## Garder la parallaxe de la cour depuis le bâtiment. Les voisins de la rue sont
 ## des occurrences graphiques, les solides du plateau restent sous sa responsabilité.
 
+const Arbres=preload("res://plateau/arbres_logis.gd")
 const FACADE:=preload("res://plateau/vue_depuis_logis.gdshader")
 const EAU:=preload("res://plateau/eau_logis.gdshader")
 const CLE:=&"matieres_logis_001"
@@ -16,7 +17,7 @@ static func _poser(p:Node3D,maillage:Mesh,mat:ShaderMaterial,pose:Transform3D,no
 	objet.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.salle.add_child(objet)
 
-static func _vue(p:Node3D,mat:ShaderMaterial) -> void:
+static func _vue(p:Node3D,mat:ShaderMaterial,mats:Dictionary) -> void:
 	var d:Dictionary=p.plan
 	var cour:Dictionary=d.abords
 	# Une cour dallée peut dépasser du côté intérieur, même si sa pose est exacte.
@@ -37,6 +38,7 @@ static func _vue(p:Node3D,mat:ShaderMaterial) -> void:
 	ombres.resize(8)
 	mat.set_shader_parameter("ombres",ombres)
 	mat.set_shader_parameter("repere",Vector2(base.x.x,base.x.z))
+	if cour.has("arbres"): Arbres.monter(p,mat,rue,vers_piece,cour.arbres,mats)
 	for cle:String in cour.lots:
 		var attendus:Dictionary=cour.lots[cle]
 		var vus:Dictionary={}
@@ -79,7 +81,7 @@ static func monter(p:Node3D,uniques:Dictionary) -> void:
 		_poser(p,uniques[nom],mats[cle],Transform3D.IDENTITY,nom)
 		uniques.erase(nom)
 	if p.plan.has("abords"):
-		if mats.has("vue"): _vue(p,mats.vue)
+		if mats.has("vue"): _vue(p,mats.vue,mats)
 		else: push_error("Perspective absente · "+p.site)
 	if not mats.is_empty():p.salle.set_meta(CLE,mats)
 
@@ -126,4 +128,8 @@ static func regler(p:Node3D,e:Environment,qualite:int,soir:float) -> void:
 		ciel_piece.sky_top_color=Color("568cba").lerp(Color("242545"),soir)
 		ciel_piece.sky_horizon_color=Color("f2e5c4").lerp(Color("e1926e"),soir)
 		ciel_piece.sky_energy_multiplier=1.48-1.071*soir
+		if p.plan.ambiance in ["auberge","boutique"]:
+			ciel_piece.sky_curve=.235
+			ciel_piece.sky_horizon_color=Color("cbe4ea").lerp(Color("f4a66e"),soir)
+			ciel_piece.sky_energy_multiplier=.813-.476*soir
 		ciel_piece.ground_horizon_color=ciel_piece.sky_horizon_color

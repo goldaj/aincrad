@@ -1,6 +1,6 @@
-# Passages et ascension de la tour · 0.6.2
+# Passages, intérieurs et ascension de la tour
 
-**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.2) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
+**[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.7.0) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
 À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour rejoint le [plateau 002 et Urbus](#de-la-tour-à-urbus) par ses vingt niveaux. La tour du 002 débouche à son tour dans la [forêt de Zumfut](#la-forêt-des-trois-troncs) au troisième plateau. Les passages se visitent en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
@@ -46,6 +46,23 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 **Appui narratif.** [L046](../cartes/001-v2/donnees/lectures.csv) place le franchissement oriental dans des ruines au nord de Medai. Le canyon et la grotte occupent deux voies distinctes. La traduction de *Memorable Song* [L098](../cartes/001-v2/donnees/lectures.csv) conserve un motif souterrain oriental dans la version du film *Progressive*. Cette variante reste séparée du premier récit. Aucune de ces indications ne cote le parcours.
 
 **Choix du projet.** Le plan `ruines` donne 421 m d’axe, une largeur de référence de 6,40 m, onze salles et huit tracés secondaires. Les colonnes, l’atrium, le canal de 57 × 15 m, les lichens et les lianes donnent des repères aux bifurcations. La première volée descend de 8,50 à 1,30 m sur 42 marches. Après la galerie en pente douce, les trois autres remontent de 4,20 à 8,20 m, puis à 12,20 et 22,40 m en 24, 24 et 60 marches. Préserver les paliers, le débouché du portique et les vues en travers du canal si les ruines changent.
+
+## Auberge de la Cité du Départ
+
+**Dans les sources après la 0.7.0.** Depuis la grande place, cherchez l’enseigne au croissant de laiton sur le balcon. **M → Intérieurs → Auberge** mène devant la double porte. Appuyez sur **E** pour entrer. Le tapis rouge aboutit à une rose des vents sous la verrière. En regardant le tableau des clés, vous trouverez le feu à gauche, la table d’hôtes à droite et la cuisine derrière les deux paysages. Passez derrière les fauteuils pour rejoindre le premier escalier. La deuxième montée est au bout opposé de la galerie. Pour ressortir, rejoignez le tapis rouge face aux deux tableaux et utilisez **E** ou **B**.
+
+**Origine du lieu.** Les [fascicules 98 et 101 de SAO 2](../../etages/001.md), relevés en japonais pour L014, évoquent un lit et des murs dans une chambre, puis un hébergement à un coin de rue. [D298](../divergences.md#d298) garde l’identité de ces adresses ouverte. La [façade du projet](bati.md) fixe le balcon, le croissant et les trois niveaux au point retenu sur la V2. Aucune planche consultée ne fixe le plan intérieur. Le rapprochement des souvenirs et tout l’aménagement sont des choix du projet.
+
+**Repères à l’intérieur.** Depuis la galerie à 4,21 m, la baie centrale donne sur la venelle et les arbres de la chaussée. La galerie à 7,32 m passe au-dessus du lustre. Les quatre chambres de chaque niveau ont chacune leur entrée. Les patères du comptoir reprennent les points des linteaux. Les deux couleurs distinguent les deux ailes. Dans la chambre des cartes, le rouleau décoratif ne décrit aucun autre plateau.
+
+| Côté | Première galerie | Galerie haute |
+|---|---|---|
+| Ouest, rue | Les malles, lits jumeaux et linge | Les astres, sphère armillaire près des baies d’angle |
+| Ouest, fond | La liseuse, bibliothèque et thé | Le lit à ciel, boiserie et tenture grenat |
+| Est, rue | La chambre d’ambre, broc et ciel de lit safran | L’alcôve, tenture brodée et fauteuils |
+| Est, fond | Les trois lits, bureau commun | La chambre des cartes, rouleau et instruments de cuivre |
+
+**À conserver.** La porte donne au sud, au point (2 695, 3 298,32) du plan de jeu. Le balcon est visible derrière l’appui de fenêtre. La vue reprend les positions du bâti, de la voirie et des plantations. La profondeur du quartier et le relief au-delà du seuil sont simplifiés. Conserver la ligne du registre depuis l’entrée, les deux volées de 2,137 m de large, les passages autour des lits et le service derrière le comptoir. Le registre, les clés et le lit restent des objets de décor. Les [essais sur écran](essais.md#auberge-de-la-cité-du-départ--30-décembre-2026) portent sur l’espace et ses accès.
 
 ## Ferme à l’est de Tolbana
 

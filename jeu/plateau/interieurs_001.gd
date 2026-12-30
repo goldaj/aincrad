@@ -270,15 +270,33 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 			p.salle.add_child(objet)
 	p._coque(uniques)
 
+static func charger_lieu(p:Node3D,cle:String,d:Dictionary) -> bool:
+	p.dossier=DOSSIER
+	var lots:=[cle]
+	if d.has("mobilier"): lots.append(String(d.mobilier))
+	for nom:String in lots: p._preparer(nom)
+	for nom:String in lots: p._charger(nom,true)
+	if not p.banques.has_all(lots):
+		for nom:String in lots:p.banques.erase(nom)
+		return false
+	if d.has("mobilier"):
+		var serie:Dictionary=p.banques[d.mobilier]
+		var attendu:Dictionary=d.series
+		if serie.size()!=attendu.size() or not serie.has_all(attendu.keys()):
+			push_error("Banque de séries incomplète · "+cle)
+			for nom:String in lots:p.banques.erase(nom)
+			return false
+		p.banques[cle].merge(serie)
+		p.banques.erase(d.mobilier)
+	return true
+
 func entrer(p:Node3D,id:int) -> void:
 	if acces[id].has("autre_cote"):
 		rejoindre(p,int(acces[id].autre_cote),true)
 		return
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
-	p.dossier=DOSSIER
-	p._charger(cle,true)
-	if not p.banques.has(cle):
+	if not charger_lieu(p,cle,d):
 		p.dossier="res://art/passages/"
 		p.jeu.interface.hud.avis("Intérieur indisponible    ·    Vérifie les fichiers du jeu")
 		return
