@@ -1,4 +1,4 @@
-<!-- édition-2d:2e65960a829b0cfb -->
+<!-- édition-2d:9e9aa22a3990aff7 -->
 # 039-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/039.md) · [Schéma et variantes](../../039.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 038** · Perron des prés · (−2 070, 2 230). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 038** · Perron des prés · (−2 070, 2 230). Voir le [raccord voisin](../../038-v1/atelier.json).
 - **Départ vers le 040** · Tour au vent · (2 850, −660). Voir le [raccord voisin](../../040-v1/atelier.json).
 
 ## Les repères

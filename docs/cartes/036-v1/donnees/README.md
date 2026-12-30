@@ -1,4 +1,4 @@
-<!-- édition-2d:61a6ec34aea81b87 -->
+<!-- édition-2d:e1cb6ef81f8e7179 -->
 # 036-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/036.md) · [Schéma et variantes](../../036.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -30,7 +30,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 035** · La porte sourde · (1 080, −3 040). Voir le [raccord voisin](../../035-v1/atelier.json).
-- **Départ vers le 037** · La tour à claire-voie · (−2 520, 1 810). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 037** · La tour à claire-voie · (−2 520, 1 810). Voir le [raccord voisin](../../037-v1/atelier.json).
 
 ## Les repères
 

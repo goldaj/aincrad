@@ -7,13 +7,13 @@ import math
 import re
 import subprocess
 
-from choix import CARTES, RACINE, WEB, dossier, ecrire, editions, lire, ouvrir, table
+from autonome import TOMES, tome_du
+from choix import INVENTES, CARTES, RACINE, WEB, dossier, ecrire, editions, lire, ouvrir, table
 
-ZIP = WEB + "/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip"
-LIEN = "[Télécharger les nouvelles cartes](" + ZIP + ")"
-LIVRE = "[Livre des cartes · 116 pages](" + WEB + "/raw/refs/heads/main/docs/cartes/Aincrad.pdf)"
+FICHIERS = WEB + "/raw/refs/heads/main/docs/cartes/"
+LIVRE = "[Livre des cent étages](" + FICHIERS + "Aincrad.pdf)"
 MARQUE = r"<!-- cartes-2d:([a-f0-9]+) -->\n(.*?)\n<!-- fin-cartes-2d -->"
-SEUIL = {9: "Étude exploratoire", 58: "Hors série · attribution écartée"}
+SEUIL = {9: "Étude exploratoire"}
 APPUI = {"œuvre": "Œuvre", "fans": "Lecteurs", "projet": "Projet", "invention": "Invention"}
 
 
@@ -73,7 +73,72 @@ LIBRES = {
 }
 
 
+def telecharger(n):
+    debut, fin, archive = tome_du(n)
+    return f"[Télécharger les cartes {debut:03} à {fin:03}]({FICHIERS}{archive.name})"
+
+
+def schema(n, prefixe, legende):
+    return f"[{legende}]({prefixe}{n:03}.md) · " if (CARTES / f"{n:03}.md").exists() else ""
+
+
+def reference(im):
+    """Tester la seconde exacte du relevé, jamais une autre vue de la séquence."""
+    ep, ts = im["episode"], im["minutage"]
+    instant = sum(int(k)*p for k, p in zip(ts.split(":"), (60000, 1000)))
+    nom = "AJ" + ep + f"-{instant:07}"
+    repere = f"Épisode {int(ep)} · {ts} · {im['lieu']} · "
+    repere += f"étage {int(im['etage']):03}" if im["etage"].isdigit() else im["etage"].lower()
+    fiche = lire(CARTES.parent / "visuel" / (ep + ".md"))
+    images = sorted(set(re.findall(
+        r"\((https://github\.com/goldaj/aincrad-visual-references/blob/[a-f0-9]{40}/[^()]+/"
+        + nom + r"-[^()\s]+\.jpg)\)", fiche)))
+    renvoi = " · ".join(f"[{nom} · image fournie, accès privé]({url})" for url in images)
+    if not renvoi:
+        renvoi = "Pas de lien privé à la seconde exacte dans la fiche de la séquence."
+    mesures = " · ".join(f"{im['zone_'+k]} {im['couleur_'+k]}" for k in "abc")
+    return (f"**[Animé de 2012 · {repere}](../../../visuel/{ep}.md).** "
+            f"{im['indication']} {renvoi}\n\n[Couleurs mesurées à l’écran](../../../visuel/nuancier.md) · {mesures}. "
+            "Ce plan renseigne la lumière d’un autre décor. Il ne montre aucun lieu du disque proposé.")
+
+
+def origines(a):
+    n = a["etage"]
+    i = id3(n)
+    esquisse = a["esquisse"]
+    docs = [r for r in table("priorite_jp") if r["etage"] == i]
+    eclairages = {}
+    for r in docs:
+        champ = (r["perimetre"], r["support"], r["niveau_de_verification"])
+        eclairages.setdefault(champ, {}).update(dict.fromkeys(r["sources"].split()))
+    credits = [r for r in table("propositions_fans") if r["etage"] == i]
+    s = ["## De l’indice au dessin", "**Contexte disponible.** " + a["synthese"],
+         f"Le [dossier du {i}](../../../../etages/{i}.md) distingue les mondes, les versions et les limites de lecture. "
+         "Ce tableau reprend les témoins inventoriés dans le [dépouillement](../../../../donnees/priorite_jp.csv), "
+         "y compris les versions écartées. Aucun de ces relevés n’établit ici le tracé du premier SAO.",
+         "| Périmètre | Support | Consultation consignée | Sources |\n|---|---|---|---|\n" +
+         "\n".join(f"| {md(c)} | {md(sup)} | {md(v)} | {md(' · '.join(ids))} |"
+                   for (c, sup, v), ids in eclairages.items()),
+         f"**[Propositions de lecteurs](../../lecteurs.md#étage-{i}).** " + " · ".join(
+             f"{r['id']} · {r['auteur_ou_collectif']} ({r['secteur']})" for r in credits) +
+         ". Seules les références F portées sur les lignes des repères indiquent un emprunt local.",
+         "### Lumière et couleur", reference(esquisse["image"]),
+         "**Transposition.** " + esquisse["parti"] + " Les six teintes de travail sont " +
+         ", ".join("#" + c.upper() for c in esquisse["palette"]) + ".",
+         "Les [quatre paysages](../ambiances.webp) sont des illustrations originales produites pour ce plan "
+         "avec ImageGen d’OpenAI. Les [intentions de cadrage](../ambiances.txt) sont conservées. "
+         "Pour compter des travées, retrouver un chemin ou mesurer un ouvrage, utiliser le plan et les coupes. "
+         "Les tableaux proposent une ambiance et prennent des libertés avec ces détails. "
+         "L’aspect en volume et la validation du propriétaire restent ouverts."]
+    if n == 58:
+        s.insert(2, "La [montagne du 055](../../055-v1/README.md) et l’[étude antérieure](../../058-v1/README.md) "
+                 "restent documentées dans [D107](../../../divergences.md#d107). L’eau et ses rives relèvent de la V2.")
+    return s
+
+
 def points_de_depart(a):
+    if a.get("esquisse"):
+        return origines(a)
     n = a["etage"]
     lecture, choix, dessin = LIBRES[n]
     s = ["## De l’indice au dessin", "**Ce que donnent les sources.** " + lecture,
@@ -119,12 +184,12 @@ def resume(a):
 def entete(a):
     n = a["etage"]
     i = id3(n)
-    valeur = "Plateau " + i if n != 58 else "Ancien témoin du 058"
+    valeur = "Plateau " + i if not a.get("horsSerie") else "Ancien témoin du 058"
     return [
         f"# Aincrad · {valeur} · {a['titre']}",
-        f"{LIEN} · {LIVRE} · [Choisir un étage](../README.md#choisir-un-plateau) · "
-        f"[Fiche et passages](../../../etages/{i}.md) · [Schéma documentaire](../{i}.md) · "
-        "[Registre du dessin](donnees/README.md)",
+        f"{telecharger(n)} · {LIVRE} · [Choisir un étage](../README.md#choisir-un-plateau) · "
+        f"[Fiche et passages](../../../etages/{i}.md) · "
+        + schema(n, "../", "Schéma documentaire") + "[Registre du dessin](donnees/README.md)",
         a["accroche"],
         f"[![Carte 2D et lecteur du {i}](lecteur.jpg)](plan.webp)",
         f"**[Agrandir le plan entier](plan.webp)** · [Aperçu du lecteur](lecteur.jpg) · "
@@ -139,14 +204,21 @@ def article(a, plans):
     n = a["etage"]
     i = id3(n)
     corps = entete(a)
-    if a.get("proposition"):
+    if a.get("esquisse"):
+        corps.insert(2, "> **Création libre.** " + a["synthese"] +
+                     " La géographie de ce disque est imaginée. [Sources, couleurs et choix de dessin]"
+                     "(donnees/README.md#de-lindice-au-dessin).")
+        if n == 58:
+            corps.insert(3, "[Étude précédente du 058](../058-v1/README.md) · "
+                         "[La montagne au 055](../055-v1/README.md) · [D107](../../divergences.md#d107).")
+    elif a.get("proposition"):
         corps.insert(2, "> **Carte libre.** " + next(s["pointDepart"] for s in a["sites"] if s["origine"] == "œuvre")
                      + " Le reste du disque est largement imaginé. Dans le lecteur, **Isoler les indices officiels** "
                        "retire le décor et les tracés. Les coordonnées restent proposées.")
     if n == 9:
         corps.insert(2, "> **Étude exploratoire.** Le lien de la capitale avec le lac permet de construire le bassin. "
                      "Les versants éloignés et le tour du plateau laissent une grande part à l’invention.")
-    if n == 58:
+    if a.get("horsSerie"):
         corps.insert(2, "> **Attribution écartée.** La [carte du 055](../055-v1/README.md) porte la montagne retenue. "
                      "Cette étude de la version anglaise MEAN4 n’établit aucun raccord. Voir [D107](../../divergences.md#d107).")
     comptes = collections.Counter(s["origine"] for s in a["sites"])
@@ -229,7 +301,7 @@ def registre(a):
     t = [
         f"# {a['edition']} · Registre du dessin",
         f"[Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/{i}.md) · "
-        f"[Schéma et variantes](../../{i}.md) · [Sources](../../../sources/README.md) · "
+        + schema(n, "../../", "Schéma et variantes") + "[Sources](../../../sources/README.md) · "
         "[Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)",
         "## Implantation retenue",
         a["choix"], a["reserve"],
@@ -237,7 +309,7 @@ def registre(a):
     ]
     if a.get("proposition"):
         t.extend(points_de_depart(a))
-    if n == 58:
+    if a.get("horsSerie"):
         t.insert(2, "> **Étude du seul témoin MEAN4.** [D107](../../../divergences.md#d107) "
                  "rattache le sommet de référence au [055](../../055-v1/README.md). "
                  "Les positions de cette étude ne sont pas reprises pour la continuité du château.")
@@ -304,6 +376,11 @@ def registre(a):
           "les F les propositions de lecteurs. Un repère de projet peut renvoyer à un motif documentaire "
           "sans en reprendre le lieu ni l’attribution. Les images citées servent à lire le décor et ne fixent pas les coordonnées. "
           "[Coordonnées et appréciations](reperes.csv)."]
+    if a.get("esquisse"):
+        t[-1] = ("Aucun passage L adopté pour la géographie locale du premier SAO. Le [registre L](lectures.csv) "
+                 "conserve son seul en-tête. Les C désignent des cotes de référence et les F des propositions de lecteurs. "
+                 "Les zéros signalent l’absence d’appui direct pour la position et le détail. "
+                 "[Coordonnées et appréciations](reperes.csv).")
     lignes = ["| Lieu | Motif principal | Position / détail | Choix et contraintes | Appuis |",
               "|---|---|---:|---|---|"]
     for s in a["sites"]:
@@ -350,22 +427,40 @@ def registre(a):
 
 def index(monde, plans):
     gardes = [a for n, a in monde.items() if not a.get("horsSerie")]
+    libres = [a for a in gardes if a.get("esquisse")]
     lignes = ["| Plateau | Disque complet | Diamètre | Surface | Repères | Parcours principal |",
               "|---|---|---:|---:|---:|---:|"]
     for a in gardes:
         i = id3(a["etage"])
         zone = " · étude" if a["etage"] == 9 else " · carte libre" if a.get("proposition") else ""
-        lignes.append(f"| [{i} · {a['titre']}]({i}-v1/README.md){zone} | [![Plan du {i}]({i}-v1/apercu.webp)]({i}-v1/plan.webp) "
+        if a.get("esquisse"):
+            zone = " · création"
+        rep = a["edition"]
+        lignes.append(f"| [{i} · {a['titre']}]({rep}/README.md){zone} | [![Plan du {i}]({rep}/apercu.webp)]({rep}/plan.webp) "
                       f"| {resume(a)} |")
     return "\n\n".join([
         "## Choisir un plateau",
-        f"**{LIEN}** · **{LIVRE}** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)",
-        "Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche. "
+        f"**{LIVRE}** · [Lecteur local](index.html#003/etages) · [Fabrication et vérifications](../../outils/cartographie/plateaux/README.md)",
+        "Les cent disques sont dessinés. Les deux premiers ont leur propre lecteur. "
+        "[001 · Cité du Départ](001-v2/README.md) · [002 · Urbus](002-v1/README.md).",
+        " · ".join(telecharger(a) for a, b, archive in TOMES),
+        "Décompressez le volume voulu et ouvrez **index.html**. Pour réunir les trois volumes, extrayez-les au même endroit "
+        "en acceptant le remplacement des fichiers communs. Ouvrez le sélecteur par le numéro de l’étage, puis cliquez sur "
+        "**J’ai réuni les 3 ZIP**. [Accès direct après réunion](index.html?reunis=1#012/etages). "
+        "Dans une copie du dépôt, ouvrez simplement **index.html**.",
+        "**Pour entrer dans les créations** · "
+        "[012 · les miroirs de sel](012-v1/README.md) · [038 · le pré des cent tours](038-v1/README.md) · "
+        "[058 · les deux anses](058-v2/README.md) · [076 · le bassin aux trois passerelles](076-v1/README.md) · "
+        "[092 · la descente en spirale](092-v1/README.md) · [098 · la porte cachée](098-v1/README.md) · "
+        "[099 · les fils du parvis](099-v1/README.md). "
+        "Dans **Créations**, chaque carte distingue l’inspiration, l’extrapolation et les inventions. "
+        "**Origine de l’ambiance** retrouve la lumière d’un autre décor de l’animé.",
+        "Cliquez sur le numéro en haut à gauche. "
         "Les rangs en or ouvrent une carte. Tapez un nom, même dans sa graphie japonaise lorsqu’elle est renseignée. "
         "La recherche comprend les 251 entrées des deux premiers lecteurs. Essayez Horunka, Urbus ou ウルバス. "
         "La colonne de droite donne le contexte du lieu et les limites du dessin. "
         "Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. "
-        "Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.",
+        "Dans les trois volumes publics, il conduit à leurs téléchargements distincts.",
         "**Quatre cartes libres** · [010 · la garance](010-v1/README.md) · [036 · le laiton](036-v1/README.md) · "
         "[065 · les cours](065-v1/README.md) · [066 · les voûtes](066-v1/README.md). "
         "Dans le sélecteur, choisissez **Cartes libres**. Sur chaque carte, **Isoler les indices officiels** "
@@ -381,7 +476,7 @@ def index(monde, plans):
         "niveau de sa tour. La porte cachée conduit à un plan du [007](007-v1/README.md). "
         "Pour une promenade plus courte, rejoignez le chalet du [022](022-v1/README.md) depuis Coral, "
         "ou longez le front d’eau du [061](061-v1/README.md). La touche **V** démarre le voyage illustré.",
-        f"Les **{len(gardes)} nouveaux plateaux retenus** représentent environ "
+        f"Les **{len(gardes)} cartes du 003 au 100** représentent environ "
         f"**{fr(sum(aire(a) for a in gardes))} km²** de dessin et **{sum(len(a['sites']) for a in gardes)} repères**. "
         "Chaque carte va jusqu’au bord de la dalle. Le titre ouvre l’édition avec les itinéraires et les choix de placement. "
         "La vignette ouvre le plan légendé. Les distances sont celles du tracé proposé.",
@@ -396,15 +491,20 @@ def index(monde, plans):
         "Le [010](010.md) a un étal en ville et le [036](036.md) une place de transfert. "
         "Le vieux château des [065](065.md) et [066](066.md) n’a pas de répartition sûre entre les deux dalles. "
         "Cette extension ajoute 98 repères et 16 haltes sans changer les notes documentaires. "
-        "Avec les deux premiers plateaux, 37 cartes sont retenues. Les 62 autres rangs, hors l’étude du 058, "
-        "ne fournissent pas de motif géographique retenu du premier SAO dans le [corpus de départ](../bilan.md). "
-        "Les jeux, la bêta, les autres mondes et les plans de lecteurs restent dans leurs dossiers propres.",
+        "Avec les deux premiers plateaux, cette étape portait à 37 le nombre de cartes retenues.",
+        f"La demande suivante couvre les **{len(libres)} rangs restants**. "
+        f"Ces créations ajoutent **{sum(len(a['sites']) for a in libres)} repères**, "
+        f"**{sum(len(a['voies']) for a in libres)} tracés**, "
+        f"**{sum(len(a['haltes']) for a in libres)} paysages illustrés** et une planche par étage. "
+        "Pour 62 rangs, le [corpus de départ](../bilan.md) n’établissait aucune implantation exploitable du premier SAO. "
+        "La [V2 du 058](058-v2/README.md) occupe le dernier intervalle. Les jeux, les projets de fans et les autres "
+        "versions nourrissent des motifs explicitement attribués. Les chemins et les dispositions sont des inventions du projet.",
         "### Hors série",
         "**[058 · L’ancienne route dans la neige](058-v1/README.md)** · [Plan entier](058-v1/plan.webp) · "
         "[Écart D107](../divergences.md#d107). L’ancien témoin anglais MEAN4 a servi à dessiner une étude complète "
-        "que le lecteur signale en violet. Le japonais réédité et le manga placent la montée au [055](055-v1/README.md). "
+        "[consultable séparément](index.html?archive=058#058). Le japonais réédité et le manga placent la montée au [055](055-v1/README.md). "
         "La suite des itinéraires ne passe donc pas par cette étude.",
-        f"Les nouvelles éditions, hors série compris, proposent **{sum(len(v) for v in plans.values())} planches** "
+        f"Les éditions du 003 au 100, hors archives, proposent **{sum(len(v) for v in plans.values())} planches** "
         f"de lieux, plans et coupes, **{sum(len(a.get('interieurs', {})) for a in monde.values())} plans intérieurs** "
         f"de tours et **{sum(len(a['haltes']) for a in monde.values())} haltes** illustrées. Les emprises et le relief "
         "se relisent dans l’[atelier](../../outils/README.md). Ces cartes ne modifient pas la promenade sur PC.",
@@ -416,10 +516,16 @@ def rubrique(a, fiche):
     n = a["etage"]
     rep = ("../docs/cartes/" if fiche else "") + a["edition"]
     label = "Carte 2D libre" if a.get("proposition") else SEUIL.get(n, "Carte 2D complète")
-    titre = (a["titre"] if n != 58 else "La route de l’ancien récit")
+    if a.get("esquisse"):
+        label = "Création 2D"
+    titre = a["titre"]
     choix = a["reserve"] if fiche else a["choix"]
     if fiche and a.get("proposition"):
         choix = a["choix"] + " " + choix
+    if a.get("esquisse"):
+        choix = "Géographie imaginée. " + choix
+    if n == 58:
+        choix += f" [Ancienne attribution de la montagne]({rep[:-2]}v1/README.md)."
     return (f"**[{label} · {titre}]({rep}/README.md)** · [Plan entier]({rep}/plan.webp) · "
             f"[Repères et tracés]({rep}/donnees/README.md)\n\n"
             + ("**À préserver dans le dessin.** " if fiche else "**Choix de la carte.** ")+choix)
@@ -467,7 +573,9 @@ def raccorder(path, a, nouveaux):
         cible, = (v for v in registre(a).splitlines() if v.startswith(debut))
         if src == cible:
             continue
-        if not src.endswith("L’aplomb reste à comparer avec le futur plan voisin."):
+        ancienne = n == 58 and a["etage"] in (57, 59) and src.endswith(
+            "Hors série 058 · raccord d’étude sans adoption.")
+        if not ancienne and not src.endswith("L’aplomb reste à comparer avec le futur plan voisin."):
             raise ValueError(f"{path} · relire le raccord vers le {n:03}")
         texte = texte.replace(src, cible, 1)
     if texte != lire(path):
@@ -477,12 +585,29 @@ def raccorder(path, a, nouveaux):
     return texte
 
 
-def preparer(libres=False):
+def archive058():
+    """Conserver les fiches du tracé écarté et diriger ses liens vers le mode archive."""
+    for rep in ("", "donnees/"):
+        path = CARTES / f"058-v1/{rep}README.md"
+        texte = lire(path).split("\n", 1)[1]
+        texte = texte.replace("[Livre des cartes · 116 pages]", "[Livre des cent étages]")
+        texte = texte.replace(f"[Télécharger les nouvelles cartes]({FICHIERS}Aincrad-Cartes.zip)", telecharger(58))
+        texte = texte.replace("index.html#058", "index.html?archive=058#058")
+        if "058-v2/README.md" not in texte:
+            debut = "../../" if rep else "../"
+            texte = texte.replace("> **", f"[Revenir à la création du 058]({debut}058-v2/README.md)\n\n> **", 1)
+        yield path, guide(path, texte)
+
+
+def preparer(libres=False, creations=False):
     monde = {n: ouvrir(n) for n in editions()}
     js = 'const p=require("./docs/cartes/lecteur/plans.js");process.stdout.write(JSON.stringify(Object.fromEntries('
     js += json.dumps(list(monde)) + '.map(n=>[n,p.rep(n)]))));'
     recit = json.loads(subprocess.check_output(["node", "-e", js], cwd=RACINE))
     plans = {n: recit[str(n)] for n in monde}
+    if creations:
+        yield from archive058()
+    inclure = set(INVENTES) if creations else LIBRES.keys() if libres else monde.keys()
     for n, a in monde.items():
         rep = dossier(n)
         if not plans[n]:
@@ -491,8 +616,8 @@ def preparer(libres=False):
         path = rep / "README.md"
         yield path, guide(path, article(a, plans[n]))
         path = rep / "donnees/README.md"
-        if libres and n not in LIBRES:
-            voisins = sorted({n - 1, n + 1} & LIBRES.keys())
+        if n not in inclure:
+            voisins = sorted({n - 1, n + 1} & inclure)
             if voisins:
                 yield path, raccorder(path, a, voisins)
             continue
@@ -500,6 +625,8 @@ def preparer(libres=False):
         path = RACINE / f"etages/{n:03}.md"
         yield path, inserer(path, "**À vérifier pour le plan**", rubrique(a, True))
         path = CARTES / f"{n:03}.md"
+        if not path.exists():
+            continue
         # Conserver les liens et les limites d’origine du schéma des relations.
         ancre = lire(path).split("\n\n")[2].split("\n")[0]
         yield path, inserer(path, ancre, rubrique(a, False))
@@ -511,8 +638,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--verifier", action="store_true", help="Comparer sans écrire")
     cli.add_argument("--cartes-libres", action="store_true", help="Quatre nouveaux plateaux, raccords et sommaire")
+    cli.add_argument("--creations", action="store_true", help="Les 63 propositions, les jonctions et le sommaire")
     args = cli.parse_args()
-    contenus = {p: texte.rstrip()+"\n" for p, texte in preparer(args.cartes_libres)}
+    contenus = {p: texte.rstrip()+"\n" for p, texte in preparer(args.cartes_libres, args.creations)}
     differents = [p for p,v in contenus.items() if not p.exists() or lire(p) != v]
     if args.verifier:
         if differents:

@@ -1,7 +1,7 @@
-<!-- édition-2d:b0ef293140d50736 -->
+<!-- édition-2d:f06e6f691803d9e1 -->
 # Aincrad · Plateau 028 · Les lumières de la plaine aux Loups
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/028.md) · [Schéma documentaire](../028.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/028.md) · [Schéma documentaire](../028.md) · [Registre du dessin](donnees/README.md)
 
 Suivez la trace pâle entre les pierres couchées. Les lumières de la rive apparaissent au bout de la pente. Au-delà du lac, de grandes tables végétales se détachent sur le fond bleu de la nuit.
 

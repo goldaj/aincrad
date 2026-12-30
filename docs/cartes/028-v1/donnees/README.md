@@ -1,4 +1,4 @@
-<!-- édition-2d:673cceff39da66a4 -->
+<!-- édition-2d:826451b00fdb6090 -->
 # 028-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/028.md) · [Schéma et variantes](../../028.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 027** · Escalier du nord-ouest · (−2 360, −2 310). Voir le [raccord voisin](../../027-v1/atelier.json).
-- **Départ vers le 029** · Tour de la rive opposée · (1 440, 3 250). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 029** · Tour de la rive opposée · (1 440, 3 250). Voir le [raccord voisin](../../029-v1/atelier.json).
 
 ## Les repères
 

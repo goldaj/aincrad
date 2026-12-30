@@ -1,7 +1,7 @@
-<!-- édition-2d:af4f6b0769f8d407 -->
+<!-- édition-2d:e01137c590cc9b7a -->
 # Aincrad · Plateau 020 · La forêt ensoleillée
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/020.md) · [Schéma documentaire](../020.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/020.md) · [Schéma documentaire](../020.md) · [Registre du dessin](donnees/README.md)
 
 À l’ombre des maisons, la ruelle se replie sur une enseigne. Un peu plus loin, le chemin de terre ocre s’élargit dans la lumière entre les troncs pâles. La rivière accompagne la lisière vers le sud.
 

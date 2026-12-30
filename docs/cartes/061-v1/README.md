@@ -1,7 +1,7 @@
-<!-- édition-2d:51ca8d697b2aad1c -->
+<!-- édition-2d:3c9862dfbf9f5f56 -->
 # Aincrad · Plateau 061 · Selmburg sur le grand lac
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/061.md) · [Schéma documentaire](../061.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 055 à 100](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-055-100.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/061.md) · [Schéma documentaire](../061.md) · [Registre du dessin](donnees/README.md)
 
 La ville de granite blanc occupe une île au centre du lac. À la tombée du jour, les lampes s’allument par paires sur la rue du nord. Dans le quartier de l’est, une porte verte surplombe les toits.
 

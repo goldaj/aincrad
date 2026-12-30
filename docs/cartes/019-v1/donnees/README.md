@@ -1,4 +1,4 @@
-<!-- édition-2d:e05c3939f878e499 -->
+<!-- édition-2d:275ec942edb033f2 -->
 # 019-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/019.md) · [Schéma et variantes](../../019.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 018** · Le perron du val · (1 820, 3 410). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 018** · Le perron du val · (1 820, 3 410). Voir le [raccord voisin](../../018-v1/atelier.json).
 - **Départ vers le 020** · Tour de la lande · (−1 780, −3 490). Voir le [raccord voisin](../../020-v1/atelier.json).
 
 ## Les repères

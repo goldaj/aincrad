@@ -1,4 +1,4 @@
-<!-- édition-2d:642bbe2b10e4831b -->
+<!-- édition-2d:f397375022bc5202 -->
 # 061-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/061.md) · [Schéma et variantes](../../061.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,8 +19,8 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 060** · Seuil de la rive · (−880, 2 350). L’aplomb reste à comparer avec le futur plan voisin.
-- **Départ vers le 062** · Tour du lac · (1 750, −1 470). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 060** · Seuil de la rive · (−880, 2 350). Voir le [raccord voisin](../../060-v1/atelier.json).
+- **Départ vers le 062** · Tour du lac · (1 750, −1 470). Voir le [raccord voisin](../../062-v1/atelier.json).
 
 ## Les repères
 

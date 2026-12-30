@@ -1,7 +1,7 @@
-<!-- édition-2d:870c782eb49cd1c8 -->
+<!-- édition-2d:d1bacbddeaf70215 -->
 # Aincrad · Plateau 048 · Les roues de Lindarth
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/048.md) · [Schéma documentaire](../048.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/048.md) · [Schéma documentaire](../048.md) · [Registre du dessin](donnees/README.md)
 
 Suivez les canaux depuis les deux roues du grand commerce du nord. Au-delà de la place, un pont d’une seule arche rejoint la rue de la forge. Derrière les vitres, le battement de la roue continue après la fermeture.
 

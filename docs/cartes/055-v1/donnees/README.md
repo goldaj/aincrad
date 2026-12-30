@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 054** · Porte du plateau nu · (1 150, 2 220). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 054** · Porte du plateau nu · (1 150, 2 220). Voir le [raccord voisin](../../054-v1/atelier.json).
 - **Départ vers le 056** · Labyrinthe de calcaire · (−2 470, 410). Voir le [raccord voisin](../../056-v1/atelier.json).
 
 ## Les repères
