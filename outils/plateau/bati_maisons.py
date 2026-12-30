@@ -306,12 +306,11 @@ def maison(m):
         )
         m.bloc((0, (hauteur + linteau) * 0.5, 0), (2 * x, hauteur - linteau, 2 * z), corps, mat)
     else:
-        m.bloc(
-            (0, (hauteur - sous_sol) * 0.5, 0), (x * 2, hauteur + sous_sol, z * 2), corps, mat, dessous=False
-        )
+        m.bloc((0, (hauteur - sous_sol) * 0.5, 0), (x * 2, hauteur + sous_sol, z * 2), corps, mat, dessous=False)
     dalle = m.code.startswith("Cite") and variante % 4 != 1
     if dalle:
         from bati_toits import terrasse
+
         terrasse(m, variante, w, d, hauteur)
     else:
         m.toit(w, d, hauteur, montee, teinte, coupe)
@@ -487,11 +486,13 @@ def maison(m):
                     volet = menuiserie if not lat and base != "Reze" and b >= 1 else None
                     if j == 2 and m.code == "Occasion":
                         from bati_bourgs import volet as battants
-                        teinte_volet = ("597465", "884e35", "4f6362", "83412e")[(i + 2*b) % 4]
+
+                        teinte_volet = ("597465", "884e35", "4f6362", "83412e")[(i + 2 * b) % 4]
                         if (b and i in (0, 3, 5, 6, 8)) or (not b and i in (2, 7)):
-                            with m.repere(z=0 if b else -.106):
-                                battants(m, u, y, baie_l, 1.376 if b else 1.481, teinte_volet,
-                                         i in (2, 3, 8), False)
+                            with m.repere(z=0 if b else -0.106):
+                                battants(
+                                    m, u, y, baie_l, 1.376 if b else 1.481, teinte_volet, i in (2, 3, 8), False
+                                )
                             continue
                     if avant and profil and b == 0:
                         m.bloc(
@@ -573,26 +574,13 @@ def etal(m):
     pavillon_etal(m, ton, style)
     marche(m, ton)
     if m.lisible:
-        for i in range(8 if m.code == "Etal0" else 0):
-            x = (i - 3.5) * 1.045
-            m.bloc((x, 1.21, 1.674), (0.931, 0.235, 0.883), NOYER, BOIS)
-            m.bloc((x, 1.327, 2.096), (0.946, 0.147, 0.079), CHATAIGNE, BOIS)
-            m.bloc((x, 1.338, 1.264), (0.946, 0.247, 0.079), CHATAIGNE, BOIS)
-            ton_fruit = ("cf4732", "f6be5e", "90ae4d", "b53740", "de8f44", "e8d26d", "706597", "abc060")[i]
-            if m.pres:
-                for j in range(14):
-                    u = x + (j % 4 - 1.5) * 0.198 + m.r.uniform(-0.023, 0.023)
-                    v = 1.674 + (j // 4 - 1.46) * 0.19 + m.r.uniform(-0.023, 0.023)
-                    m.boule(
-                        (u, 1.431 + m.r.uniform(-0.032, 0.021), v),
-                        (0.106, 0.111, 0.106),
-                        melange(ton_fruit, m.r.uniform(0.898, 1.083)),
-                        FRUIT,
-                        7,
-                        4,
-                    )
-            else:
-                m.bloc((x, 1.35, 1.67), (0.876, 0.19, 0.696), ton_fruit, FRUIT)
+        if style == 0 and not m.pres:
+            for i, fruit in enumerate(
+                ("cf4732", "f6be5e", "90ae4d", "b53740", "de8f44", "e8d26d", "706597", "abc060")
+            ):
+                x = (i - 3.5) * 0.995
+                m.bloc((x, 1.223, 1.701), (0.931, 0.235, 0.782), CHATAIGNE, BOIS)
+                m.bloc((x, 1.36, 1.702), (0.862, 0.186, 0.703), fruit, FRUIT)
         for i in range(1 if style == 2 else 4):
             m.bloc((0, 1.162 + i * 0.471, -1.652), (8.43, 0.107, 0.949), CHENE, BOIS)
         m.lanterne(-4.128, 2.647, 1.874)

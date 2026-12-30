@@ -323,6 +323,10 @@ def pile(m, large, s, menuiserie):
         m.bloc((2.941, 5.136, -3.853), (1.827, 0.495, 4.842), CRAIE, GRÈS)
     with m.repere(0, 0, 1.6635):
         huis(m, -1.46, menuiserie if s > 0 else CHENE, large)
+        if m.pres:
+            from enseignes import applique as poser_enseigne
+
+            poser_enseigne(m, large)
         grille(m, 1.527, 2.093, 1.686, 2.071, 0.449, menuiserie, 7)
         m.lanterne(-0.048, 3.121, 0, 1.037)
     # Retour sur le puits à l'est, sur la place de l'arbre à l'ouest.
@@ -396,6 +400,17 @@ def haute(m, x, y, w, h, volet_droit, teinte, grillee):
                 applique(m, (s * (w / 2 + 0.079), 0, 0.076), (0.116, h + 0.104, 0.184), CHENE, BOIS)
 
 
+def travees(demi, retour, s, large):
+    """Adresses communes à la façade et à l'intérieur, en regardant depuis la rue."""
+    n = 4 if retour else 7 if large else 6
+    pas = (demi - 0.124) * 2 / n
+    for j in range(n):
+        variante = (j + int(retour) * 2 + (3 if s < 0 else 0)) % 6
+        centre = (j + 0.5 - n / 2) * pas
+        angle = j == n - 1 if retour else (j == 0 or (large and j == 1))
+        yield j, centre, pas, angle, variante, j == (1 if retour else n // 2)
+
+
 def etages(m, demi, retour, s, large, bois, teinte):
     """Le pan de bois raidit l'angle en surplomb. Les retours donnent sur la place."""
     n = 4 if retour else 7 if large else 6
@@ -407,12 +422,9 @@ def etages(m, demi, retour, s, large, bois, teinte):
         structure((0, y, 0.052), (demi * 2 + (-0.238 if retour else 0.092), h, prof), bois, BOIS)
     for j in range(n + 1):
         structure(((j - n / 2) * pas, 8.998, 0.066), (0.196, 5.854, 0.154), bois, BOIS)
-    for j in range(n):
-        variante = (j + int(retour) * 2 + (3 if s < 0 else 0)) % 6
-        centre = (j + 0.5 - n / 2) * pas
+    for j, centre, pas, angle, variante, paire in travees(demi, retour, s, large):
         with m.repere(centre):
             # Les écharpes s'inclinent vers le montant assis sur la pile.
-            angle = j == n - 1 if retour else (j == 0 or (large and j == 1))
             if angle:
                 k = -1 if retour or j == 1 else 1
                 m.poutre(
@@ -435,7 +447,7 @@ def etages(m, demi, retour, s, large, bois, teinte):
                             BOIS,
                         )
                         cabochon(m, (0, 0, 0.092), 0.11, BRONZE, n=8)
-            elif j == (1 if retour else n // 2):
+            elif paire:
                 for i in (-1, 1):
                     haute(m, i * 0.649, 7.672, 0.916, 1.647, 0, teinte, not large)
                 if m.pres:

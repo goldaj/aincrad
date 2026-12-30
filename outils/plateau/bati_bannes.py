@@ -1,7 +1,7 @@
 """Lest et tension des bannes. Les replis suivent les points d'amarrage."""
 
 from math import cos, sin, pi
-from bati_halle import niveau
+
 from halle_plan import ETALS
 from maillage import BOIS, FER, LAITON, ÉTOFFE, melange
 
@@ -20,7 +20,7 @@ STORES = [
     (16.153, 19.505, 1.876, 2.823, 2.026, (LIN, "90bf77", "a5ca8d", LIN, LIN, LIN), 0.119, 0.247),
     (4.036, 7.857, 1.266, 2.952, 2.284, ("e2d6be", "c7a773"), 0.183, 0.041),
     (8.278, 9.248, 1.802, 3.188, 2.521, ("3676ad", BLEU), 0.211, 0.0),
-    (12.407, 14.812, 1.684, 3.992, 2.504, (BLEU,), 0.111, 0.0),
+    (12.397, 14.812, 1.684, 3.994, 2.606, ("1c466d",), 0.094, 0.0),
 ]
 
 
@@ -29,14 +29,18 @@ def corde(m, p, q, r=0.009, ton=CHANVRE):
 
 
 def montant(m, x, z, y, p):
-    couleur = "364039" if x > 0 else "6b4025"
-    m.fut((x, niveau(z), z), (x, y + 0.476, z), 0.033, 0.026, couleur, FER, 10)
+    """Les deux ferrures de la banne bleue portent sur le comptoir derrière les fruits."""
+    couleur = "2f4035"
+    m.fut((x, 0.965, z), (x, y + 0.204, z), 0.035, 0.027, couleur, FER, 12)
     if m.pres:
-        for i, col in ((0.108, couleur), (y - 0.06, "a78648"), (y + 0.049, "a78648"), (y + 0.258, couleur)):
-            m.couronne(x, i, z, 0.041, 0.039, col, LAITON, 10)
-        m.boule((x, y + 0.486, z), (0.031, 0.061, 0.031), couleur, FER, 8)
-    if p:
-        corde(m, p, (x, y + 0.088, z), 0.013)
+        m.bloc((x, 0.994, z), (0.177, 0.043, 0.177), "513d2d", FER)
+        for i, col in ((1.046, couleur), (y - 0.078, couleur), (y + 0.028, "947854"), (y + 0.073, couleur)):
+            m.couronne(x, i, z, 0.042, 0.034, col, LAITON, 12)
+        m.boule((x, y + 0.212, z), (0.033, 0.063, 0.033), couleur, FER, 10)
+        for s in (-0.058, 0.058):
+            for t in (-0.058, 0.058):
+                m.couronne(x + s, 1.015, z + t, 0.011, 0.014, "b59863", LAITON, 6)
+    corde(m, p, (x, y + 0.054, z), 0.010)
 
 
 def store(m, indice):
@@ -50,25 +54,49 @@ def store(m, indice):
         return
 
     def fixation(z):
-        return y + ((0.102 if z == z0 else -0.035) if indice == 6 else 0.0)
+        return y - (0.161 if indice == 6 and z == z1 else 0.0)
 
-    for z in (z0, z1):
-        if indice in (0, 1, 2, 3, 4, 5):
-            corde(m, (signe * (front - 0.035), haut + 0.31, z), (x, y + 0.021, z))
+    def support(v, d=0.0):
+        if indice == 6:
+            # La couture remonte à gauche et le pan droit prend du ventre, les quatre coins restent fixes.
+            return front - 0.03, haut - 0.291 * v + d, 12.856 + 3.99 * v
+        return signe * (front - 0.03), haut + d, z0 + (z1 - z0) * v
+
+    for j, z in enumerate((z0, z1)):
+        if indice != 6:
+            corde(m, support(j, 0.31), (x, y + 0.021, z))
             continue
-        montant(m, x, z, fixation(z), (signe * (front - 0.035), haut + 0.31, z + 1.203))
+        patte = (2.751, 2.969 - 0.244 * j, 12.118 + 3.301 * j)
+        montant(m, patte[0], patte[2], patte[1], support(j, 0.117))
+        if j == 1:
+            for hauteur in (3.882, 4.264):
+                m.bloc((front - 0.019, hauteur, 16.015), (0.128, 0.073, 0.136), "473a36", FER)
+            m.fut((front - 0.051, 3.664, 16.015), (front - 0.051, 4.427, 16.015), 0.034, 0.022, "2f4035", FER, 9)
+        m.fut(
+            (patte[0], patte[1] - 0.084, patte[2]), (x, fixation(z) - 0.016, z), 0.024, 0.018, "413930", FER, 8
+        )
+        m.fut(
+            (patte[0], patte[1] - 0.214, patte[2]),
+            (x + 0.241, fixation(z) + 0.048, z + (0.128 if j else -0.061)),
+            0.014,
+            0.012,
+            "756046",
+            FER,
+            8,
+        )
+        corde(m, (patte[0], patte[1] + 0.163, patte[2]), (x, fixation(z), z))
     m.fut(
         (x, fixation(z0) - 0.017, z0 - 0.041),
         (x, fixation(z1) - 0.017, z1 + 0.041),
         0.007,
         0.007,
-        CHANVRE,
+        "354049" if indice == 6 else CHANVRE,
         BOIS,
         9,
     )
     m.fut(
-        (signe * (front - 0.03), haut - 0.007, z0 - 0.14 + (1.203 if indice == 6 else 0.0)),
-        (signe * (front - 0.03), haut - 0.007, z1 + 0.14 + (1.203 if indice == 6 else 0.0)),
+        support(-0.027, -0.007),
+        support(1.027, -0.007),
         0.036,
         0.036,
         CHANVRE,
@@ -82,19 +110,27 @@ def store(m, indice):
         drap = 4.0 * u * (1.0 - u)
         ride = 0.027 * sin(v * 13.0 + u * 4.97 + indice) + 0.038 * sin(v * 26.0 - u * 3.1)
         pli = 0.033 * sin(v * 51.7 + u * 3.36) * (0.52 + 0.48 * cos(v * pi * 2.0))
-        charge = (1.0 - 0.553 * sin(v * pi)) if indice == 3 and v > 0.71 else 1.0
-        vrille = (0.102 - 0.137 * v) * u if indice == 6 else 0.0
-        ventre = 0.836 * sin(u * pi) * (v**2.5) if indice == 6 else 0.0
+        charge = (1.0 + 0.891 * max(0.0, (v - 0.739) / 0.261) ** 1.541) if indice == 3 else 1.0
+        if indice == 6:
+            fx, fy, fz = support(v)
+            ondule = (
+                0.09 * sin(pi * v) * sin(pi * u) * (sin(10.3 * v + u * 2.7) + 0.63 * cos(18.9 * v - u * 4.8))
+            )
+            return (
+                fx + (x - fx) * u,
+                fy + (y - 0.161 * v - fy) * u - sag * drap + ondule - 0.015 * u * ondulation,
+                fz + (z0 + (z1 - z0) * v - fz) * u + 0.774 * drap * v**3,
+            )
         return (
             signe * (front + (a - front) * u) + (ride * 1.54 + pli) * r,
             y
             + (haut - y) * (1 - u)
             - sag * drap
-            + (drap * ride + pli * 0.481 - (0.041 if indice == 6 else 0.054) * u) * ondulation
-            + vrille
+            + (drap * ride + pli * 0.481 - 0.054 * u) * ondulation
+            + (0.209 * u * v**4 if indice == 3 else 0.0)
             - retombant * r * charge
-            + 0.036 * r * sin(v * pi * 7 + indice),
-            z0 + (z1 - z0) * v + (1.0 - u) * (1.203 if indice == 6 else 0.0) + (0.5 - v) * 0.133 * drap + ventre,
+            + 0.023 * r * sin(v * pi * 7 + indice),
+            z0 + (z1 - z0) * v + (0.5 - v) * 0.133 * drap,
         )
 
     n = len(palette)
@@ -142,7 +178,13 @@ def store(m, indice):
             corde(m, joue(l, 1), joue(u, 1), 0.007, "dcceae")
     for v in (0.0, 1.0):
         for j in range(T):
-            corde(m, voile(j / T, v), voile((j + 1) / T, v), 0.011, LIN)
+            corde(
+                m,
+                voile(j / T, v),
+                voile((j + 1) / T, v),
+                0.009 if indice == 6 else 0.011,
+                BLEU if indice == 6 else LIN,
+            )
 
 
 def poignee(m, l, r, fl, groupes):
@@ -253,8 +295,8 @@ def toiles(m):
         (3.409, 4.34, 8.169),
         0.414,
         [
-            (0.036, 0.242, 0.463, (ANIS, LIN, "62924e", LIN, ANIS, LIN, ANIS, LIN)),
-            (0.753, 0.957, 0.479, ("739845", LIN, "477142", LIN, ANIS, LIN, "578746", LIN)),
+            (0.064, 0.312, 0.423, (ANIS, LIN, "62924e", LIN, ANIS, LIN, ANIS, LIN)),
+            (0.691, 0.893, 0.571, ("739845", LIN, "477142", LIN, ANIS, LIN, "578746", LIN)),
         ],
     )
     poignee(
@@ -263,9 +305,9 @@ def toiles(m):
         (3.71, 2.813, 4.877),
         0.181,
         [
-            (0.021, 0.312, 0.576, (ANIS, LIN, OCRE)),
-            (0.33, 0.446, 0.719, (LIN,)),
-            (0.611, 0.876, 0.291, (BLEU, "43889e")),
+            (0.021, 0.323, 0.334, (ANIS, LIN, OCRE)),
+            (0.336, 0.478, 0.812, (LIN,)),
+            (0.693, 0.927, 0.262, (BLEU, "43889e")),
         ],
     )
     poignee(

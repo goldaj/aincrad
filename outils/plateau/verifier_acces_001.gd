@@ -4,6 +4,23 @@ extends SceneTree
 ## Aucune commande du bureau n'est lue ni émise par le banc.
 const PlansInterieurs:=preload("res://interface/carte_interieurs_001.gd")
 const Itineraires := {
+	"infusions":[[-1.353,-0.918],[-1.361,-2.425],[4.288,-2.425,3.068],[4.284,-0.921,3.068],[-1.368,-0.921,6.136],
+		[-2.771,-2.612,6.136],[-4.186,-4.303,6.136],[-6.124,-1.7,6.136],[-8.924,-1.925,6.136],[-9.262,-5.553,6.136],
+		[-6.299,-5.699,6.136],[-3.245,-5.415,6.136],[-1.764,-5.806,6.136],[-1.106,-7.875,6.136],[-0.682,-10.479,6.136],
+		[-0.562,-13.061,6.136],[-0.457,-10.409,6.136],[2.39,-10.643,6.136],[3.172,-8.752,6.136],[2.683,-5.199,6.136],
+		[-0.226,-4.832,6.136],[-1.889,-9.402,6.136],[-4.72,-9.857,6.136],[-6.358,-13.415,6.136],[-7.985,-13.099,6.136],
+		[-8.094,-9.652,6.136],[-11.384,-10.287,6.136],[-13.184,-10.378,6.136],[-15.934,-10.096,6.136],[-16.211,-6.96,6.136],
+		[-16.07,-4.917,6.136],[-12.72,-4.877,6.136],[-12.423,-2.862,6.136],[-12.584,-5.296,6.136],[-10.965,-5.79,6.136],
+		[-10.931,-8.905,6.136],[-10.806,-13.035,6.136],[-11.712,-14.406,6.136],[-17.364,-14.406,3.068],[-17.368,-12.902,3.068],
+		[-11.719,-12.902,0],[-11.727,-14.409,0],[-13.08,-14.423,0]],
+	"enseignes":[[-1.353,-0.918],[-1.361,-2.425],[4.288,-2.425,3.068],[4.284,-0.921,3.068],[-1.368,-0.921,6.136],
+		[-2.816,-1.321,6.136],[-3.507,-3.55,6.136],[-3.652,-7.133,6.136],[-1.55,-7.537,6.136],[1.628,-7.425,6.136],
+		[2.736,-4.691,6.136],[2.347,-11.547,6.136],[-1.929,-12.172,6.136],[-5.306,-13.002,6.136],[-8.264,-11.98,6.136],
+		[-9.76,-10.008,6.136],[-7.204,-9.543,6.136],[-7.401,-5.62,6.136],[-8.322,-3.841,6.136],[-12.136,-3.114,6.136],
+		[-13.251,-4.12,6.136],[-13.923,-9.803,6.136],[-13.791,-12.677,6.136],[-17.761,-12.378,6.136],[-16.63,-7.779,6.136],
+		[-20.367,-7.218,6.136],[-22.507,-5.019,6.136],[-22.659,-6.652,6.136],[-19.296,-7.728,6.136],[-16.614,-8.56,6.136],
+		[-16.558,-12.813,6.136],[-17.554,-14.253,6.136],[-18.712,-14.406,6.136],[-24.364,-14.406,3.068],[-24.368,-12.902,3.068],
+		[-18.719,-12.902,0],[-18.727,-14.409,0],[-20.08,-14.423,0]],
 	"epices":[[0,-2.613],[0.696,-3.444],[3.541,-3.347],[5.647,-2.614],[6.727,-3.32],
 		[7.114,-5.27],[5.911,-6.359],[5.102,-5.926],[3.406,-5.956],[0.021,-5.989],
 		[-4.763,-5.951],[-5.885,-4.41],[-6.211,-2.464],[-2.253,-2.434],[-2.17,-3.496],
@@ -269,6 +286,7 @@ func autres_portes(d:Dictionary) -> void:
 		controle(j.is_on_floor() and j.accessible(j.position),"recul à "+lien.rue)
 		await capture("exterieur"+str(id))
 		if not await franchir(id,true): return
+		await capture("depuis"+str(id))
 		var point:Vector3=p.interieurs.point_issue(lien)
 		var axe:Vector3=p.interieurs.axe_interieur(lien)
 		var but:Vector3=p.salle.position+point-axe*float(lien.accueil)
@@ -326,8 +344,10 @@ func etudier(cle:String,d:Dictionary) -> void:
 	await capture("rue")
 	if images:
 		j.basculer()
-		j.mobile.global_position+=dehors*8.15+Vector3.UP*.43
-		j.mobile.rotation=Vector3(.1,direction,0.)
+		# En ruelle, le recul de place traverserait la façade opposée.
+		var ruelle:=cle in ["enseignes","infusions"]
+		j.mobile.global_position+=dehors*(3.681 if ruelle else 8.15)+Vector3.UP*(.0 if ruelle else .43)
+		j.mobile.rotation=Vector3(.256 if ruelle else .1,direction,0.)
 		await capture("facade")
 		j.basculer()
 		await attendre()
@@ -372,6 +392,18 @@ func etudier(cle:String,d:Dictionary) -> void:
 		var succes:=await marcher(trajet)
 		if succes:
 			await capture("fond")
+			if cle in ["enseignes","infusions"]:
+				# Tester les deux rues en continu, avec libération et reprise depuis le revers.
+				var retour:Dictionary=d.issues[0]
+				var axe:Vector3=p.interieurs.axe_interieur(retour)
+				face(atan2(-axe.x,-axe.z))
+				if not await franchir(int(retour.id),false): return
+				liberations()
+				var attendu:=Vector2(retour.seuil[0],retour.seuil[1])+Vector2(retour.dehors[0],retour.dehors[1])*float(retour.recul)
+				controle(Vector2(j.position.x,j.position.z).distance_to(attendu)<.185,"revers de l’arcade")
+				face(atan2(retour.dehors[0],retour.dehors[1]))
+				if not await franchir(int(retour.id),true): return
+				controle(p._indication(p.trouver()).is_empty(),"retour vers l’escalier")
 			trajet.pop_back()
 			trajet.reverse()
 			trajet.append([0.,-float(d.get("accueil",2.29))])

@@ -2,6 +2,23 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Marché et maisons sur arcade · 30 décembre 2026
+
+**Question.** Les fixations de l’étal résistent-elles au changement d’angle et les volées cachées dans les piles des passages débouchent-elles dans une pièce réellement traversable ? Base `d3b5461b`, branche `decors/001-interieurs`. Géométrie et essais PC sur les sources du 001.
+
+| Contrôle | Constat |
+|---|---|
+| [Marché](bati.md#les-montants-de-la-banne-bleue-et-les-quatre-étals) | Les poses de `rue_marche` et de `panier` sont retrouvées à 1 mm près. Passage de 28,87 m à pied dans les deux sens, écarts de 44 et 45 mm. Cinq sondes réussies avec le retour. Les emprises restent les mêmes après les dernières reprises d’aspect. |
+| Plans verticaux [de cadrage](../../outils/README.md#cadrer-un-lieu-emblématique) | 41 vérifications, dont 36 retours projection puis intersection, roulis compris. Refus des plans inaccessibles. Le repère de la fixation en (0,362 · 0,154) situe le point (2 877,514 · 2,059 · 3 536,396) sur le plan X choisi. La profondeur reste une décision de construction. |
+| [Banques statiques](../../outils/README.md#reprendre-un-passage-sous-une-maison) | 82 objets identiques sur 95 dans la ville. Seuls changent les deux détails proches des arcades et les onze objets des étals. Neuf objets repris dans le bazar. Une liste d’autorisations vide fait échouer le contrôle sur cette banque. |
+| [Escaliers](../../outils/plateau/tremies.py) | 5 280 sondes Blender sur les 30 volées des 17 intérieurs à marches, dont 888 pour les deux maisons. Témoin négatif local sur la deuxième volée avec l’ancien plafond de rue, puis sur la quatrième avec une cloison de 5 mm. Les deux sont détectés. Aucun obstacle sur les sources corrigées. |
+| [Maison des enseignes et salon de thé](passages.md#deux-maisons-sur-arcade) | 150 vérifications de volume et 357 en jeu sans écart. 4 seuils, 8 volées, 19 stations et 38 vues. La marche à 30 Hz couvre 236,81 m dans l’atelier et 240,45 m au salon, y compris la sortie sur le revers et la rentrée avant de revenir vers le seuil initial. Plans, mini-carte, vol et retour à pied compris. |
+| Examen personnel, Forward+ Équilibré · 1 280 × 720 | Les deux angles du marché, les quatre étals de l’avenue avec leurs dos, les six références du passage haut et du puits, les rues des deux maisons, les paliers, salles et objets. Vérification du salon et des marches le soir sans lanterne portative. |
+
+**Reprises.** L’un des montants passait dans la jarre. Après déplacement, la banne ne débordait plus assez. Des supports déportés la portent maintenant au-delà des deux récipients. La première version des abords manquait de sol depuis les fenêtres. La sous-face ajoutée ensuite franchissait la cage d’escalier, bien que le gabarit physique passât. Le découpage suit maintenant les deux trémies. Dans la rue, réduire le recul de la caméra d’examen évite de traverser le voisin. Aux seuils, l’orientation accompagne le virage.
+
+**Limites.** La lumière du marché, la hauteur du fond de rue, la teinte des jarres et la distribution exacte des fruits diffèrent encore des images. L’ouverture derrière le passage haut et la profondeur de la cour sont des choix de raccord. Les pièces et les objets extrapolés restent à l’appréciation du propriétaire. Aucun essai de casque ni de débit sur ce lot.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

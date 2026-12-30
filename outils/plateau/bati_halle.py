@@ -188,7 +188,7 @@ def maison(m, j, s, f, a, b, h, k):
     ton = ("dfc99e", "edd5ac", "e0c3aa", "e5d7c0", "c8b89e")[k]
     with m.repere(f * s, 0.0, (a + b) * 0.5, pi * 0.5 * s):
         m.bloc((0, h * 0.5 - 0.48, -0.5 * d), (w, h + 0.96, d), melange(ton, 0.37 if m.pres else 1.0), GRÈS)
-        couronnement(m, 0, h, -0.5 * d, w, d, k in (1, 2), ton)
+        couronnement(m, 0, h, -0.5 * d, w, d, k in (1, 2) or j in (9, 11), "bc9686" if j == 4 else ton)
         if not m.lisible:
             return
         m.bloc((0, 0.109, 0.008), (w + 0.045, 0.375, 0.104), melange(ton, 0.73), GRÈS)
@@ -205,10 +205,18 @@ def maison(m, j, s, f, a, b, h, k):
                     appareil(m, d, h, ton, Random(561 + j * 29))
                     pignon(m, d, h, k, ton, True)
         if j == 11:
-            for az in (13.647, 15.007, 16.276):
-                baie(m, az - (a + b) * 0.5, 1.889, 0, 0.628, 0.739, arc=False, tons="ad916d")
+            for az in (13.641, 14.971, 16.257):
+                t = az - (a + b) * 0.5
+                baie(m, t, 1.843, 0, 0.603, 0.711, arc=False, tons="a79674")
+                if m.pres:
+                    m.bloc((t - 0.271, 2.185, 0.076), (0.037, 0.702, 0.064), "6a583f", BOIS)
+                    m.bloc((t, 2.519, 0.076), (0.561, 0.033, 0.066), "81795b", BOIS)
+                    m.bloc((t + 0.294, 2.162, 0.097), (0.038, 0.651, 0.194), "574234", BOIS)
         elif j == 10:
-            baie(m, 9.979 - (a + b) * 0.5, 1.582, 0, 0.943, 1.579, barres=7, tons="d7bc91")
+            baie(m, 9.986 - (a + b) * 0.5, 1.562, 0, 0.916, 1.503, barres=7, tons="d7bc91")
+            if m.pres:
+                # La baie touche un retour en pierre reculé devant l'ancrage de la toile.
+                m.bloc((w * 0.5 - 0.07, 1.79, -0.67), (0.119, 3.588, 1.401), "b89e79", GRÈS)
         elif j == 5:
             for xx in (-0.661, 0.012, 0.693):
                 baie(m, xx, 1.512, 0, 0.388, 0.357, arc=False, tons="c3a17c")
@@ -232,7 +240,7 @@ def beffroi(m):
     n = m.echelle(52, 30, 14)
     x, z = TOUR
     calcaire = "e8d1a7"
-    m.couronne(x, 3.54, z, 1.367, 8.284, calcaire, GRÈS, n)
+    m.couronne(x, 3.229, z, 1.327, 7.644, "c1ac89", GRÈS, n)
     m.moulure(x, 0.321, z, 1.421, 0.549, "b49a7c", GRÈS, n)
     tour(
         m,
@@ -252,46 +260,45 @@ def beffroi(m):
         GRÈS,
         n,
     )
-    m.couronne(x, 7.526, z, 1.341, 0.278, "ae654c", GRÈS, n)
-    m.couronne(x, 7.713, z, 1.475, 0.122, "efd8aa", GRÈS, n)
-    m.couronne(x, 9.533, z, 1.876, 0.105, "673f3a", BOIS, n)
-    m.moulure(x, 9.623, z, 1.902, 0.108, "b46952", GRÈS, n)
-    m.fleche(x, 9.653, z, 1.886, 2.612, "rouge", n)
-    m.fut((x, 12.197, z), (x, 12.465, z), 0.044, 0.009, "eace8b", LAITON, 8)
-    m.boule((x, 12.29, z), (0.076, 0.097, 0.076), IVOIRE, LAITON, 8)
+    m.couronne(x, 7.503, z, 1.331, 0.154, "976a52", GRÈS, n)
+    m.couronne(x, 7.622, z, 1.428, 0.109, "ead8b4", GRÈS, n)
+    m.couronne(x, 9.965, z, 1.848, 0.105, "49343c", BOIS, n)
+    m.moulure(x, 10.056, z, 1.901, 0.116, "886054", GRÈS, n)
+    m.fleche(x, 10.076, z, 1.866, 2.237, "rouge", n)
+    m.fut((x, 12.213, z), (x, 12.497, z), 0.044, 0.009, "eace8b", LAITON, 8)
+    m.boule((x, 12.328, z), (0.076, 0.097, 0.076), IVOIRE, LAITON, 8)
+    # Contraste conservé à distance entre le garde-corps rouge et la galerie à colonnettes.
+    m.couronne(x, 8.796, z, 1.104, 2.336, "302734", BOIS, min(n, 32))
+    m.couronne(x, 7.89, z, 1.263, 0.421, "792e2a", BOIS, n)
     if not m.lisible:
         return
-    m.couronne(x, 8.704, z, 0.872, 1.756, "372f38", BOIS, 18)
-    # La main courante et ses losanges se détachent devant le noyau sombre.
-    for y, r, t in ((7.421, 1.36, 0.033), (7.817, 1.326, 0.039), (8.163, 1.317, 0.034), (8.219, 1.299, 0.022)):
-        m.couronne(x, y, z, r, t, "996449", LAITON, n)
-    for i in range(60):
-        with m.repere(x, 0.0, z, tau * i / 60.0):
+    for y, r, t in ((7.423, 1.356, 0.033), (7.711, 1.351, 0.059), (8.123, 1.314, 0.038), (8.178, 1.346, 0.046)):
+        m.couronne(x, y, z, r, t, "bd8e56", LAITON, n)
+    for i in range(52):
+        with m.repere(x, 0.0, z, tau * i / 52.0):
             for s in (-1, 1):
-                m.poutre((-0.069 * s, 7.838, 1.27), (0.069 * s, 8.149, 1.27), 0.027, "b69059", LAITON, 0.03)
-        if m.pres and i % 2 == 0:
-            with m.repere(x, 0.0, z, tau * i / 60.0):
-                m.bloc((0, 6.926, 1.372), (0.092, 0.166, 0.024), "423730", FER)
-    for i in range(10):
-        a = tau * i / 10
+                m.poutre((-0.084 * s, 7.751, 1.277), (0.084 * s, 8.128, 1.277), 0.026, "b69059", LAITON, 0.03)
+            if m.pres and i % 2 == 0:
+                m.bloc((0, 6.785, 1.325), (0.12, 0.231, 0.028), "433533", FER)
+                m.bloc((0, 6.938, 1.366), (0.184, 0.046, 0.054), "dfcdb4", GRÈS)
+    for i in range(8):
+        a = tau * i / 8 - 0.078
         with m.repere(x, 0, z, a):
-            m.colonne(0, 1.363, 7.725, 9.14, 0.085, calcaire)
-            if m.pres:
-                for s in (-0.128, 0.128):
-                    m.bloc((s, 6.802, 1.369), (0.071, 0.178, 0.028), "433533", FER)
-        with m.repere(x, 0, z, a + pi / 10):
-            m.arc(0, 9.064, 1.301, 0.359, 0.116, 0.182, calcaire, GRÈS, 1.0, m.echelle(10, 6, 4))
+            m.colonne(0, 1.367, 7.65, 9.354, 0.079, calcaire)
+            m.bloc((0, 9.262, 1.365), (0.213, 0.102, 0.241), calcaire, GRÈS)
+        with m.repere(x, 0, z, a + pi / 8):
+            m.arc(0, 9.246, 1.269, 0.444, 0.133, 0.216, calcaire, GRÈS, 1.17, m.echelle(12, 7, 5))
     if m.pres:
         for i in range(32):
             with m.repere(x, 0, z, i * tau / 32):
-                m.poutre((0, 9.324, 1.339), (0, 9.543, 1.904), 0.082, "86533f", BOIS)
+                m.poutre((0, 9.723, 1.294), (0, 9.974, 1.87), 0.065, "86533f", BOIS)
 
 
 def darses(m):
     """La coupole vue en bout de rue dépasse le toit du rempart occidental."""
     for x, z, y, r, h, ton in [
-        (-7.684, -5.173, 8.819, 2.637, 2.624, "535467"),
-        (-5.225, -4.138, 8.652, 1.54, 1.768, "97939a"),
+        (-8.171, -5.173, 9.027, 2.44, 2.656, "4c5267"),
+        (-5.168, -3.491, 9.147, 1.533, 1.404, "bebac1"),
         (-6.536, -6.871, 8.427, 1.755, 1.862, "535062"),
     ]:
         n = m.echelle(64, 32, 16)
@@ -302,10 +309,11 @@ def darses(m):
         tour(m, (x, y + 0.051, z), meridien, ton, FER, n, nuance=0.002, doux=0.97)
         m.fut((x, y + h - 0.067, z), (x, y + h + 0.495, z), 0.048, 0.006, FER_NOIR, FER, 8)
         if m.pres:
-            for i in range(20):
-                with m.repere(x, y - 0.384, z, i * tau / 20):
-                    baie(m, 0, 0, r * 0.95, 0.14, 0.316, tons="a9886c")
-    for x, z, b, r, s in [(-9.721, -5.162, 8.484, 0.486, 3.916), (-3.065, -4.918, 8.676, 0.497, 2.962)]:
+            for i in range(18):
+                with m.repere(x, y - 0.897, z, i * tau / 18):
+                    baie(m, 0, 0, r * 0.951, 0.257, 0.759, tons="a9886c")
+                    m.colonne(0.214, r * 0.953, -0.051, 0.674, 0.046, "cfbda3")
+    for x, z, b, r, s in [(-10.644, -4.947, 8.808, 0.362, 3.925), (-2.851, -4.918, 8.879, 0.378, 2.41)]:
         m.couronne(x, 8.091, z, r, b - 7.518, "9f826f", GRÈS)
         m.moulure(x, b, z, r * 1.193, 0.249, IVOIRE, GRÈS)
         m.fut((x, b + 0.11, z), (x, b + s, z), r * 1.183, 0.008, "525666", FER, m.echelle(18, 12, 8))
