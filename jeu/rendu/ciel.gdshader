@@ -35,12 +35,18 @@ vec4 banc(vec3 d, float hauteur, float tour, float leger) {
 	return vec4(teinte,pigment.a*bord.x*bord.y);
 }
 
+uniform float eclaircie=0.;
 vec3 ciel_haut(vec3 d, bool cube) {
 	float h = max(0.0, d.y);
 	vec3 horizon = mix(vec3(0.611,0.901,0.93),vec3(1.033,0.516,0.198),soir);
 	vec3 azur = mix(vec3(0.065,0.324,0.638),vec3(0.146,0.154,0.337),soir);
 	float angle = max(0.0,dot(d,soleil));
 	vec3 ciel = mix(horizon, azur, smoothstep(0.0,0.81,pow(h,0.68)));
+	if (eclaircie>.0) {
+		vec3 bord=mix(vec3(.526,.818,1.015),vec3(1.067,.425,.189),soir);
+		vec3 bleu=mix(vec3(.029,.232,.761),vec3(.211,.108,.334),soir);
+		ciel=mix(ciel,mix(bord,bleu,smoothstep(.03,.604,pow(h,.622))),eclaircie);
+	}
 	ciel += 0.22*pow(angle,7.0)*vec3(1.0,0.813,0.574);
 	if (!cube && d.y > -0.02) {
 		vec2 plan = d.xz/(max(d.y,0.0)+0.114);

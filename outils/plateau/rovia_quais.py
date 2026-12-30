@@ -15,7 +15,7 @@ def digue(o,c,gauche,droite,haut,bas,h=3.,col=PAVES):
     q=point((gauche+droite)*.5,h,(haut+bas)*.5)
     c.bloc(q-Y*1.824,(w,3.648,l),PLINTHE)
     o.bloc(q-Y*1.869,(w,3.678,l),"b9b6a8",BLOC)
-    paves(o,q,X,w,l,col)
+    paves(o,q,X,w,l,col,1.817)
 
 
 def rebord(o,a,b,r):
@@ -190,6 +190,7 @@ def navire(g,o,c,p,n,modele,angle,r,nom=None):
 
 
 def commerces(g,plan):
+    from rovia_negoces import COMBLES
     r=g.r
     cle="ripe"
     o=g.lot(cle,"GaleriesMarchandes")
@@ -206,7 +207,7 @@ def commerces(g,plan):
         if index not in (129,130,131,132,133,155,156,157,158,179,180,
                          203,224,225,226,228,229,251,252,253,254,255,276,279,280,303,304): continue
         p=point(1040.+s*11.286,3.,z)
-        numero=(index*3+1)%4
+        numero=3 if index in COMBLES else (index*3+1)%4
         profondeur=abs(x-1040.)-11.286-d*.5
         g.pose("loggias","Arcade%d"%numero,p,angle,(1.,1.,profondeur/7.666))
         for k in range(4):

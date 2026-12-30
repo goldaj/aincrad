@@ -125,6 +125,8 @@ func construire(p:Node) -> void:
 	dalle.extra_cull_margin=16.
 	dalle.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	plafond.set_shader_parameter("centre_plateau",Vector2.ZERO)
+	plafond.set_shader_parameter("atmosphere_des_lacs",true)
+	portes.set_shader_parameter("patine_des_canaux",true)
 	plafond.set_shader_parameter("rayon_plafond",4810.)
 	plafond.set_shader_parameter("axe_tour",Vector2(-180.,4510.))
 	soleil=DirectionalLight3D.new()
@@ -155,7 +157,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.global_basis=source.global_basis
 	# Au couchant, le soleil du 004 se lit à droite du logis nord depuis
 	# le ponton. Respecter le curseur du joueur et isoler le ciel du 001.
-	var azimut:=Vector3(-.767,.771,.516).normalized().lerp(Vector3(.421,.118,-.934).normalized(),float(opt.soir)).normalized()
+	var azimut:=Vector3(-.767,.771,.516).normalized().lerp(Vector3(.671,.139,-.934).normalized(),float(opt.soir)).normalized()
 	soleil.look_at(soleil.global_position-azimut)
 	var original:Sky=p.monde.ambiance.environnement.sky
 	if original and original.sky_material is ShaderMaterial:
@@ -163,10 +165,11 @@ func regler(p:Node,opt:Dictionary) -> void:
 		var lumieres:ShaderMaterial=original.sky_material.duplicate()
 		lumieres.set_shader_parameter("soleil",soleil.global_basis.z)
 		lumieres.set_shader_parameter("soir",opt.soir)
+		lumieres.set_shader_parameter("eclaircie",1.)
 		couche_ciel.sky_material=lumieres
 		climat.sky=couche_ciel
 	soleil.light_color=source.light_color.lerp(Color("ffecbc"),.19*(1.-opt.soir))
-	soleil.light_energy=source.light_energy
+	soleil.light_energy=source.light_energy*lerpf(1.056,1.094,opt.soir)
 	soleil.shadow_enabled=source.shadow_enabled
 	soleil.directional_shadow_max_distance=source.directional_shadow_max_distance
 	soleil.shadow_bias=source.shadow_bias
@@ -179,6 +182,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	portes.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
 	portee=opt.horizon
 	terre.set_shader_parameter("limite",portee)
+	eau.set_shader_parameter("distance_vue",portee)
 	roche.set_shader_parameter("limite",portee)
 	rameaux.set_shader_parameter("limite",portee)
 	portes.set_shader_parameter("limite",portee)
@@ -189,12 +193,16 @@ func regler(p:Node,opt:Dictionary) -> void:
 	plafond.set_shader_parameter("limite",portee)
 	plafond.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
 	var ciel:Environment=p.monde.ambiance.environnement
-	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("b1edf1"),.137)
-	climat.ambient_light_energy=ciel.ambient_light_energy
-	climat.fog_light_energy=ciel.fog_light_energy
+	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("c5e1fc"),.234)
+	climat.ambient_light_energy=ciel.ambient_light_energy*.947
+	climat.fog_light_energy=ciel.fog_light_energy*.893
+	climat.adjustment_enabled=true
+	climat.adjustment_saturation=1.148
+	climat.adjustment_contrast=1.051
+	climat.adjustment_brightness=1.023
 	brume=ciel.fog_light_color
 	profondeur=ciel.fog_depth_end
-	courbe=ciel.fog_depth_curve
+	courbe=ciel.fog_depth_curve*1.12
 	heure=opt.soir
 	vue=Vector3.INF
 

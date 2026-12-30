@@ -48,20 +48,26 @@ def quai_usco(d):
 
 def vire(t):
     angle=(114.-59.*t)*pi/180.
-    h=1.145+11.495*max(.0,min(1.,(t-.064)/.837))
+    h=1.145+14.726*max(.0,min(1.,(t-.046)/.843))
     s=max(.0,min(1.,(t-.638)/.36))
-    rayon=30.83-1.42*sin(pi*t)+3.71*s*s*(3.-2.*s)
+    rayon=30.83+2.55*sin(pi*t)+3.71*s*s*(3.-2.*s)
     return (rayon*cos(angle)-1080.,h,rayon*sin(angle)-4140.)
 
 
 # La cible visée et l'appui sont enregistrés séparément. Les indices restent
 # permanents, même si les groupes de la carte changent d'ordre.
-VIRE=vire(1.)
+def au_bord():
+    x,y,z=vire(1.)
+    a=55.*pi/180
+    return (x-1.411*cos(a),y,z-1.411*sin(a))
+
+
+VIRE=au_bord()
 DETOURS=[
     ("vire","Balcon des embruns","Une corniche monte entre la nappe et la pierre. Le passage redescend jusqu’à la barque, au sud de l’îlot.",
-     (*VIRE,-1080.,-4141.,-.218)),
+     (*VIRE,-1080.,-4141.,-.343)),
     ("gondoles","Arc des gondoles","Les proues encadrent la grande arche. Derrière elle, le campanile marque l’approche du bassin.",
-     (1041.1,1.,-3020.45,1039.54,-2987.,.093)),
+     (1040.768,1.,-3026.491,1039.072,-2987.,.164)),
     ("palan","Sous le palan","Une barque d’ivoire attend au fond de la cale. Les marches de l’atelier remontent vers les quais.",
      (967.394,1.48,-2691.67,963.316,-2692.817,-.378)),
     ("entree_nord","La ville sur l’eau","Depuis la rivière, le canal passe entre les débarcadères et rejoint la place de transfert.",
@@ -74,14 +80,18 @@ DETOURS=[
      (2610.,2.511,2846.74,2610.,2682.,.153)),
     ("bains","Bains du couchant","La plage du bord ouest se devine entre les colonnes. Un escalier donne sur ce balcon depuis le jardin.",
      (2514.28,16.716,2691.67,1891.,2775.,-.068)),
+    ("citrons","Quai des citrons","Au bout de la rampe, un appontement donne sur le pont fleuri et le campanile. Une voie reste libre entre les deux files de bateaux.",
+     (1047.153,1.286,-3017.194,1037.9,-2987.,.139)),
 ]
 
 
 def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
+    d["poses"][5]=[1026.217,3.,-3220.773,1042.29,-3175.113,.069]
+    d["poses"][6]=[1040.,3.,-2902.061,1040.,-2920.,.132]
     d["poses"][8]=[1271.183,5.882,-3145.47,1270.3,-3168.4,-.131]
-    d["poses"][10]=[811.,3.,-2677.25,812.,-2698.,.166]
+    d["poses"][10]=[811.864,3.,-2669.672,812.,-2698.,.171]
     d["poses"][18]=[-2039.,1.58,1605.16,-2035.52,1596.,.081]
     d["poses"][29]=[-158.018,8.054,4401.26,-158.60448,4404.14051,.133]
     d["poses"][28]=[-236.34,1.14,4313.,-204.,4334.,.108]
@@ -104,10 +114,14 @@ def completer(d):
         d["voies"][14]=[[1342.,-2912.], [1348.,-2912.], [1357.,-2912.], [1365.,-2912.],
                         *d["voies"][14][4:]]
     # La gondole de l'atelier est tenue à tribord. Accoster à bâbord.
+    # L'angle du quai sud-est se prend depuis le sol pavé. L'axe du
+    # platelage est encore au-dessus du canal à la hauteur du dernier mur.
+    v=d["voies"][14]
+    d["voies"][14]=[[1342.,-2908.427],[1347.793,-2910.49],[1349.47,-2911.797],*v[v.index([1357.,-2912.]):]]
     d["voies"][20]=[[963.,-2766.],[963.,-2722.],[963.,-2707.],[961.81,-2699.],
                     [961.81,-2694.],[961.81,-2688.69],[961.81,-2685.],[961.81,-2683.]]
     d["detours"]={"balcon":[[round(x,4),round(z,4)] for x,y,z in
-                             [vire(j/72.) for j in range(73)]]}
+                             [vire(j/72.) for j in range(73)]+[VIRE]]}
     quai_usco(d)
     d["poses"][25]=[2610.,10.14,2756.3,2610.,2682.,.208]
     d["poses"][26]=[2610.,1.43,2920.,2610.,2687.,.043]
@@ -118,6 +132,10 @@ def completer(d):
     d["detours"]["bains"]=[[2610.,2781.],[2610.,2772.],[2568.39,2772.],
             [2528.,2772.],[2519.,2767.],[2519.,2735.],[2519.,2709.614],
             [2519.,2706.37],[2526.06,2706.37],[2526.06,2690.17],[2514.28,2690.17]]
+    d["detours"]["citrons"]=[[1050.19,-3025.29],[1047.693,-3025.29],[1047.692,-3018.48],[1047.153,-3017.194]]
+    # Altitude de départ du rayon vertical, pour distinguer une passerelle
+    # de la nappe d'eau en dessous et un escalier d'une voûte au-dessus.
+    d["sondes"]={"14":3.456,"bains":12.413,"citrons":3.528}
     if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
 
 

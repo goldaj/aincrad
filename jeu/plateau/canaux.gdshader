@@ -6,6 +6,7 @@ uniform sampler2D opaque : hint_screen_texture, filter_linear_mipmap,repeat_disa
 uniform sampler2D z_opaque : hint_depth_texture,filter_nearest,repeat_disable;
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 uniform float soir;
+uniform float distance_vue=750.;
 uniform float vent=1.;
 uniform int qualite=2;
 uniform vec3 soleil;
@@ -118,13 +119,16 @@ void fragment() {
 	float hauteur=clamp(monde.y-sol.y,.0,15.);
 	vec3 image=textureLod(opaque,st,.097).rgb;
 	vec3 transmission=exp(-vec3(.912,.342,.254)*min(trajet,32.));
-	float lagon=1.-smoothstep(140.,750.,length(p-vec2(-1080.,-4140.)));
+	float distance_ile=length(p-vec2(-1080.,-4140.));
+	float lagon=1.-smoothstep(140.,750.,distance_ile);
 	float lac=smoothstep(940.,2200.,p.y);
 	float claire=1.-smoothstep(.42,6.32,hauteur+.13*trajet);
 	vec3 eau=mix(vec3(.003,.128,.208),vec3(.016,.076,.148),lac);
 	eau=mix(eau,vec3(.013,.391,.388),claire*.71);
 	float rive=1.-smoothstep(.37,2.978,hauteur+.17*rides.y+.28*flot.x);
-	eau=mix(eau,vec3(.078,.653,.526),rive*lagon*.94);
+	float couronne=1.-smoothstep(15.6,22.94,distance_ile+rides.x*1.173+flot.y*1.347);
+	eau=mix(eau,vec3(.012,.311,.319),rive*lagon*.54);
+	eau=mix(eau,vec3(.082,.674,.538),couronne*.76);
 	float volute=sin(hauteur*7.+rides.x+flot.y*3.1-t*.54);
 	vec2 remous=flot*.413+rides*.312;
 	float arriere=1.-smoothstep(.17,1.84,hauteur+volute*.14);
@@ -148,9 +152,18 @@ void fragment() {
 	float eclat=max(.0,dot(axe,soleil));
 	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
 		(2.84*pow(eclat,853.)+.33*pow(eclat,78.));
-	float bord=(1.-smoothstep(.03,.34,trajet))*(.188+.233*flot.x+.091*rides.x);
+	float recif=smoothstep(.247,.646,flot.x+rides.y+.371+.262*volute);
+	float bord=(1.-smoothstep(.03,.32,trajet))*(.083+.157*recif);
 	float fil=1.-smoothstep(.024,.224,abs(.19+.451*flot.x+.37*rides.y+.094*volute-hauteur));
-	couleur+=vec3(.587,.886,.817)*(bord+.519*ecume+fil*(.244+.314*ligne))*jour;
+	couleur+=vec3(.587,.886,.817)*(bord+.519*ecume+fil*(.037+.236*recif+.307*ligne))*jour;
+	// Un réseau d'éclats discrets conserve les crêtes au ras de l'eau.
+	float biais=dot(axe,normalize(soleil+vec3(.041,.47,.108)));
+	float points=smoothstep(.513,.642,flot.y+rides.x+ligne*.224);
+	couleur+=vec3(.762,.953,1.)*points*(.2+.67*max(.0,biais))*(1.-smoothstep(19.,64.,d))*jour;
+	float distance_brumes=1.-exp(-d*.000864);
+	float horizon=smoothstep(.39,.98,d/distance_vue);
+	vec3 loin=mix(vec3(.421,.716,.837),vec3(.961,.489,.291),soir);
+	couleur=mix(couleur,loin,min(.814,distance_brumes*.647+horizon*.651));
 	ALBEDO=couleur;
 	ALPHA=1.;
 }

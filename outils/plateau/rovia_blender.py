@@ -113,6 +113,15 @@ def main():
         elif nom=="parvis":
             from rovia_parvis import parvis
             parvis(sortie)
+        elif nom=="ramees":
+            from rovia_ramees import ramees
+            ramees(sortie)
+        elif nom=="negoces":
+            from rovia_negoces import negoces
+            negoces(sortie)
+        elif nom=="squares":
+            from rovia_squares import squares
+            squares(sortie)
         elif nom=="canopee":
             from rovia_canopee import canopee
             canopee(sortie)

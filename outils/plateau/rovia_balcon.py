@@ -74,9 +74,74 @@ def franges(g):
     g.ajouter("balcon",o)
 
 
+def assises(g,o,c):
+    """Le sentier repose sur des ressauts irréguliers. Vers l'est, ses
+    derniers mètres franchissent la passe sans en raccourcir la voûte."""
+    from rovia_corniches import groupe, rideau
+    r=Random(311842)
+    for k in range(29):
+        f=.073+.0297*k
+        p=point(*vire(f))
+        vers=COEUR-p
+        vers.y=0.
+        vers.normalize()
+        u=vers.cross(Y)
+        a=atan2(vers.z,vers.x)
+        # La voie au pied du balcon longe la cote 28 avant de s'en écarter.
+        # Réserver 1,70 m au-delà de son axe et le passage sous la pierre.
+        h=p.y
+        libre=f>.812
+        cote=8.847 if libre else -.579
+        if h<1.6: continue
+        creux=.726+.318*sin(k*1.467)
+        q=p+vers*creux
+        q.y=cote
+        hauteur=h-cote
+        w=r.uniform(2.16,4.52)
+        if hauteur<.57: continue
+        eclat(o,q,u,vers,w,hauteur-.353,3.376,r,r.choice(CALCAIRE))
+        # Face verticale qu'on ne peut traverser en bateau. Le pied reste
+        # entièrement sous le nez de la roche, y compris au niveau d'eau.
+        if not libre:
+            c.bloc(q+vers*.287+Y*((hauteur-1.11)*.5),(1.198,hauteur-1.11,1.621),"666662",PLEIN,(u,Y,-vers))
+        t=1.48+(.85+.525*sin(k*1.76))*(f>.487)
+        bell=q+vers*t+u*r.uniform(-.524,.438)
+        y=hauteur*r.uniform(.58,.872)
+        eclat(o,bell,u,vers,w*.886,y,1.727,r,r.choice(CALCAIRE))
+        if f>.484 and not libre:
+            pied=q+vers*(t+.95)
+            groupe(g,pied,a+r.uniform(-.529,.278),(w*.771,y*.467,1.671),r,k%3!=0)
+        if k%4!=3:
+            d=bell+Y*(y-.084)
+            eclat(o,d-Y*.293,u,vers,w*.812,.351,1.574,r,r.choice(VERDURE))
+            for j in range(3):
+                pt=d+u*((j-1)*w*.268)+vers*.523
+                g.pose("fougeres","Vire%d"%r.randrange(4),pt,a-pi*.5,(1.257,1.538,.961),180)
+                if (k+j)%4==0:
+                    g.pose("fougeres","Palmure%d"%r.randrange(3),pt,r.uniform(0.,tau),1.547,144)
+            if k%3==2:
+                g.pose("frondes","Canop%d"%r.randrange(5),d+Y*.213,k,(1.79,1.04,1.41),365)
+        if k in (9,10,19):
+            depart=bell+vers*.92
+            depart.y=1.
+            rideau(g,depart,a,max(.954,y-1.6),.844 if k==10 else 1.261,1.119,r,False)
+        if k in (6,11,14,18,23):
+            # Arbustes obliques. Les branches masquent les points de jonction
+            # en contre-plongée sans empiéter sur le sentier.
+            pied=bell+Y*(y-.24)
+            fourche=pied+vers*1.03+Y*.811
+            sommet=fourche+Y*r.uniform(.693,1.271)+u*.524
+            o.courbe([pied,fourche,sommet],[.231,.149,.066],"654330",TRONC,8,lisser=True)
+            for s in (-1,0,1):
+                q=sommet+u*(s*1.231)+vers*.34+Y*(.974-.751*abs(s))
+                o.courbe([fourche,sommet+u*(s*.649),q],[.11,.073,.022],"594538",TRONC,6)
+                e=r.uniform(1.524,2.526)
+                g.pose("frondes","Canop%d"%r.randrange(5),q,r.uniform(.0,tau),(e,e*.707,e*.816),365)
+
+
 def branches(g,o,c,p,n,v,r):
     """Vieux bois accroché au bord gauche du passage, entre fleurs et fougères."""
-    a=p-v*2.67+n*2.05
+    a=p-v*2.98+n*2.013
     tronc=[a+v*.76-Y*.7,a,a+Y*1.13-v*.571,a+Y*1.948-v*.339+n*.126,
            a+Y*2.965+n*.411,a+Y*3.72+v*.744+n*.927,a+Y*4.32+v*1.142+n*1.046]
     o.courbe(tronc,[.868,.677,.456,.416,.358,.29,.08],"574132",TRONC,11,lisser=True)
@@ -91,7 +156,7 @@ def branches(g,o,c,p,n,v,r):
         s=r.uniform(1.267,2.056)
         g.pose("frondes","Canop%d"%r.choice([1,2,3,4,5]),fin,i,(s,s*.691,s))
     a=tronc[4]
-    b=p-v*.19+n*2.749+Y*3.198
+    b=p-v*.539+n*4.179+Y*2.648
     o.courbe([a,(a+b)*.5-Y*.254,b,b+v*.582+Y*.236],[.32,.231,.097,.025],"68523c",TRONC,10,lisser=True)
     for i in range(7):
         a0=a.lerp(b,i/6)-Y*(sin(pi*i/6)*.257)
@@ -100,8 +165,8 @@ def branches(g,o,c,p,n,v,r):
             u=radial(r.uniform(0.,tau))
             feuille(o,a0+u*.08,u*.19-Y*e,u.cross(Y)*e*.227,r.choice(VERDURE))
     for k in range(4):
-        t=p-v*(1.07+.562*k)+n*r.uniform(.9,2.2)
-        g.pose("fougeres","Palmure%d"%r.randrange(3),t-Y*.054,k,r.uniform(1.52,2.563),125)
+        t=p-v*(1.576+.379*k)+n*r.uniform(1.405,2.166)
+        g.pose("fougeres","Palmure%d"%r.randrange(3),t-Y*.054,k,r.uniform(1.09,1.671),125)
         for i in range(14):
             u=radial(r.uniform(0.,tau))
             fleurette(o,t+u*r.uniform(.01,.47),u,r,r.choice(["fff8eb","ffffff","f5e3fc","ffec82"]),r.uniform(.78,1.459))
@@ -173,5 +238,15 @@ def balcon(sortie):
         if u.dot(n)>.6 or u.dot(v)<-.75: continue
         g.pose("fougeres","Palmure%d"%r.randrange(3),a-Y*.076,j,r.uniform(.62,1.24),70)
     branches(g,o,c,p,n,v,r)
+    assises(g,o,c)
+    # Les fleurs n'occupent qu'un arc du bord gauche du belvédère.
+    for i in range(59):
+        a=r.uniform(-.951,-.041)
+        d=n*cos(a)+v*sin(a)
+        q=p+d*r.uniform(2.631,3.126)
+        q.y-=.088
+        fleurette(o,q,radial(r.uniform(.0,tau)),r,r.choice(["fff8ec","efedfc","f7f1cf"]),r.uniform(.694,1.418))
+        if i%5==1:
+            g.pose("fougeres","Palmure%d"%r.randrange(3),q-Y*.134,r.uniform(.0,tau),r.uniform(.899,1.344),72)
     g.ajouter("balcon",o,c)
     g.finir(p,41.)

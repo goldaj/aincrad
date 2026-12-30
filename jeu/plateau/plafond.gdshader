@@ -9,6 +9,7 @@ uniform float limite=750.;
 uniform vec2 axe_tour=vec2(2751.,-4501.);
 uniform float plein_detail=0.;
 uniform bool decouper=false;
+uniform bool atmosphere_des_lacs=false;
 uniform vec2 centre_plateau=vec2(2834.,-218.);
 uniform float rayon_plafond=4933.5;
 varying vec3 monde;
@@ -127,4 +128,11 @@ void fragment() {
 	// Conserver la fente d'horizon et la lumière basse latérale. Une visée
 	// haute aboutit sur la pierre, même en contre-jour.
 	ALPHA=brume_sous_face(rayon,fuite,detail,dir.y,CAMERA_POSITION_WORLD,tour,r,limite);
+	if (atmosphere_des_lacs) {
+		// Depuis l'eau, contre-jour bleu sur le calcaire suspendu. Les
+		// voyageurs sous la tour et au ras de la voûte voient la roche.
+		float bas=(1.-smoothstep(.324,.758,dir.y))*(1.-smoothstep(27.,78.,CAMERA_POSITION_WORLD.y))*(1.-tour);
+		ALBEDO=mix(ALBEDO,ALBEDO*vec3(.397,.818,1.284),bas*.69*(1.-soir));
+		ALPHA*=1.-bas*.841;
+	}
 }

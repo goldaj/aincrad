@@ -110,9 +110,12 @@ def branches(g,o,c):
           (10,[1.19,7.892,-.443],[-.597,8.763,-1.551],[-1.213,10.19,-3.637],[-1.541,11.763,-4.374],[-1.537,12.663,-5.224]),
           (12,[2.376,10.623,1.053],[3.227,11.784,1.266],[3.046,12.337,1.082],[2.901,13.597,1.217],[2.31,14.104,1.579])]
     def bouquet(p0,e):
-        g.pose("frondes","Canop%d"%r.randrange(6),p0,r.uniform(.0,tau),(e,e*.875,e*.932))
+        g.pose("frondes","Canop%d"%r.randrange(6),p0,r.uniform(.0,tau),(e*1.127,e*.813,e*1.045))
     for k,*segments in bras:
-        pts=[tronc[k]]+[p(*v) for v in segments]
+        # Le grand houppier s'étale à l'est sur le bord du lagon. Le fût
+        # et le passage sur la butte gardent leur position et leur hauteur.
+        pts=[tronc[k]]+[p(v[0]*(1.+.267*(i+1)/len(segments)),v[1],v[2]*1.116)
+                        for i,v in enumerate(segments)]
         base=ep[k]*.742
         o.courbe(pts,[base*z for z in (1.,.817,.667,.492,.304,.094)],ecorce,TRONC,12,lisser=True)
         axe=(pts[-1]-pts[-2]).normalized()

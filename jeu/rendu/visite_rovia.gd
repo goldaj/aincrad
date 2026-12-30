@@ -136,11 +136,17 @@ func _voies() -> void:
 			jeu._repere(501)
 		else:
 			var depart:Array=trajet[0]
-			var hauteur:=12.413 if i==26 else 3.34 if i==14 else 2.21
+			var nom:String=str(i) if i<passages.plan.voies.size() else passages.plan.detours.keys()[i-passages.plan.voies.size()]
+			var hauteur:float=passages.plan.sondes.get(nom,2.21)
 			var q:=Vector3(depart[0],hauteur,depart[1])
+			# Faire suivre le personnage avant la sonde, sinon le rendu
+			# recharge sa région de départ entre les deux pas physiques.
+			# La caméra libre conserve ensuite son propre rayon de détection.
+			joueur.placer(q,0.,.0,true)
 			passages.canaux.suivre(q,q,true)
 			await _attendre(3)
 			var sol:Vector3=passages.appui(q)
+			print(ident," · origine ",q," sol ",sol)
 			_ok(sol.is_finite(),"depart")
 			if not sol.is_finite(): continue
 			joueur.placer(sol,0.,.0,true)
