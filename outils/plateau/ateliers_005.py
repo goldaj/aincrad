@@ -12,6 +12,8 @@ SCENES_005 = {
     "caveaux": "DixCaveaux005",
     "lapidaire": "Lapidaire005",
     "tabletiers": "LogisDesTabletiers005",
+    "mine": "Chevalement005",
+    "filons": "LacDesFilons005",
 }
 
 

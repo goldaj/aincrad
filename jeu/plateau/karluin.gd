@@ -14,6 +14,7 @@ var dessous:=preload("res://plateau/vestiges.gd").new()
 var parent:Node
 var joueur:CharacterBody3D
 var enduit:ShaderMaterial
+var quartz:=ShaderMaterial.new()
 var decor:Dictionary
 var volumes:Dictionary={}
 var soleil_normal:=1.
@@ -76,6 +77,8 @@ func profondeur_locale(q:Vector3) -> float:
 	if q.x>=279. and q.x<=291. and q.z>=3151. and q.z<=3205.:
 		return 1.-smoothstep(25.1,32.4,q.y)
 	if q.y>=17.8: return .0
+	if q.y<9. and maxf(absf(q.x),absf(q.z))<160.:
+		return (1.-smoothstep(2.1,8.8,q.y))*lerpf(.72,1.,smoothstep(16.,28.,q.length()))
 	var p:=Vector2(q.x,q.z)
 	for voie:Array in conduits.get(Vector2i((p/32.).floor()),[]):
 		if p.distance_squared_to(Geometry2D.get_closest_point_to_segment(p,voie[0],voie[1]))<voie[2]:
@@ -124,6 +127,8 @@ func preparer(d:Dictionary) -> bool:
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="KR5N": return false
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
 	terre.shader=preload("res://plateau/dalles_karluin.gdshader")
+	eau.shader=preload("res://plateau/onde_karluin.gdshader")
+	quartz.shader=preload("res://plateau/quartz_karluin.gdshader")
 	plafond.shader=preload("res://plateau/plafond.gdshader")
 	return true
 
@@ -134,7 +139,7 @@ func construire(p:Node) -> void:
 	joueur=p.joueur
 	capture=DisplayServer.get_name()!="headless"
 	enduit=p.monde.enduit.duplicate(false)
-	for mat:ShaderMaterial in [terre,enduit,plafond]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	for nom:String in p.MAT.PLANS.values():
 		for mat:ShaderMaterial in [terre,enduit]:
@@ -208,7 +213,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	ombres_locales=source.shadow_enabled and opt.ombres>=2
 	portee=opt.horizon
 	detail=Portees.etendre(86.+19.*Portees.niveau(opt),opt)
-	for mat:ShaderMaterial in [terre,enduit,plafond]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,eau]:
 		mat.set_shader_parameter("soir",opt.soir)
 		mat.set_shader_parameter("soleil",soleil.global_basis.z)
 		mat.set_shader_parameter("vent",opt.vent)
@@ -236,7 +241,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 func _lumiere(q:Vector3) -> void:
 	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
 	abri=profondeur_locale(q)
-	plan.sous_voute=abri>.24
+	plan.sous_voute=profondeur_locale(joueur.position)>.24
 	soleil.light_energy=soleil_normal*(1.-abri)
 	climat.ambient_light_energy=lerpf(ambiante,.31,abri)
 	climat.ambient_light_color=reflet.lerp(Color("688aac"),abri)
@@ -297,7 +302,9 @@ func _bois(_d:Dictionary,_finesse:int) -> void:
 	# les linteaux voisins. Aucune seconde collision dans le sol.
 	pass
 
-func _matiere(_nom:String) -> ShaderMaterial:
+func _matiere(nom:String) -> ShaderMaterial:
+	if nom.begins_with("Nappe"): return eau
+	if nom.begins_with("Mineral"): return quartz
 	return enduit
 
 func _quartiers(oeil:Vector3,pied:Vector3) -> void:
@@ -344,6 +351,8 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			elif capture:
 				var visible:=_volume(bati,mesh,_matiere(nom))
 				visible.name=nom
+				if nom.begins_with("Nappe"):
+					visible.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if capture:
 		for groupe:Node3D in volumes.values():
 			for m in groupe.get_children():

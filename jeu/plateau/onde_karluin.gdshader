@@ -1,0 +1,94 @@
+shader_type spatial;
+render_mode cull_disabled,unshaded,blend_mix,depth_draw_never,shadows_disabled;
+
+// La rive, la profondeur des éboulis et les lampes viennent de cette vue.
+// En l'absence de reflet à l'écran, le ciel ou le toit de roche prend le relais.
+uniform sampler2D opaque : hint_screen_texture,filter_linear_mipmap,repeat_disable;
+uniform sampler2D zbuffer : hint_depth_texture,filter_nearest,repeat_disable;
+uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
+uniform int qualite=2;
+uniform float soir=0.;
+uniform vec3 soleil;
+varying vec3 monde;
+varying float couche;
+
+void vertex() {
+	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+	couche=round(UV2.x);
+}
+
+float fond(vec2 uv,mat4 retour){
+	float profondeur=textureLod(zbuffer,uv,0.).x;
+	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+		vec3 espace=vec3(uv,profondeur)*2.-1.;
+	#else
+		vec3 espace=vec3(uv*2.-1.,profondeur);
+	#endif
+	vec4 q=retour*vec4(espace,1.);
+	return -q.z/max(q.w,.00001);
+}
+
+vec4 image_reflechie(vec3 p,vec3 axe,mat4 projection,mat4 inverse_vue,int n){
+	vec4 r=vec4(0.);
+	float pas=.28;
+	float ancien=0.;
+	for(int j=0;j<20;j++){
+		if(j>=n)break;
+		vec3 q=p+axe*pas;
+		if(q.z>-.08)break;
+		vec4 ecran=projection*vec4(q,1.);
+		vec2 uv=ecran.xy/ecran.w*.5+.5;
+		if(any(lessThan(uv,vec2(.002)))||any(greaterThan(uv,vec2(.998))))break;
+		float delta=-q.z-fond(uv,inverse_vue);
+		if(delta>.0 && ancien<0. && delta<.42+.244*pas){
+			vec2 ecart=min(uv,1.-uv);
+			r.a=smoothstep(.002,.117,min(ecart.x,ecart.y));
+			r.rgb=textureLod(opaque,uv,.64+min(2.4,.062*pas)).rgb;
+			break;
+		}
+		ancien=delta;
+		pas+=.24+.238*pas;
+	}
+	return r;
+}
+
+void fragment(){
+	bool sous_roche=monde.y<.5;
+	vec2 p=monde.xz;
+	float k=texture(bruit,p*.288+TIME*vec2(.023,-.017)).r;
+	float l=texture(bruit,p*vec2(.49,.879)-TIME*vec2(.037,-.06)).r;
+	float m=texture(bruit,p*vec2(1.421,2.067)+TIME*vec2(-.076,.103)).r;
+	vec2 onde=vec2(k+.47*m-.735,l-.317*m-.335);
+	vec3 normale=normalize(vec3(onde.x*.118,1.,onde.y*.139));
+	vec3 n=mat3(VIEW_MATRIX)*normale;
+	vec3 dir=normalize(VERTEX);
+	vec3 rayon=reflect(dir,n);
+	float incidence=clamp(dot(n,-dir),.0,1.);
+	float fresnel=.036+.923*pow(1.-incidence,4.);
+	float distance_fond=max(.0,fond(SCREEN_UV,INV_PROJECTION_MATRIX)+VERTEX.z);
+	float profondeur=distance_fond*max(.18,incidence);
+	vec2 uv=SCREEN_UV+onde*.018*min(.92,distance_fond);
+	if(qualite<1||fond(uv,INV_PROJECTION_MATRIX)<-VERTEX.z+.019)uv=SCREEN_UV;
+	vec3 pierre=textureLod(opaque,uv,.06).rgb;
+	vec3 eau=sous_roche?vec3(.014,.226,.194):vec3(.054,.289,.292);
+	vec3 eclat=sous_roche?vec3(.066,.369,.39):vec3(.427,.741,.795);
+	vec3 nuage=mix(vec3(.29,.49,.672),vec3(.612,.273,.203),soir);
+	vec3 v=mat3(INV_VIEW_MATRIX)*rayon;
+	vec3 repli=sous_roche?mix(vec3(.022,.048,.095),vec3(.066,.182,.194),.27+k*.63):nuage;
+	vec3 image=repli;
+	if(qualite>=2 && -VERTEX.z<81.) {
+		vec4 scene=image_reflechie(VERTEX+n*.043,rayon,PROJECTION_MATRIX,INV_PROJECTION_MATRIX,qualite==2?13:19);
+		image=mix(repli,scene.rgb,scene.a*(1.-smoothstep(44.,81.,-VERTEX.z)));
+	}
+	float frange=1.-smoothstep(.0,.143,profondeur);
+	float ride=1.-smoothstep(.02,.11,abs(k-.37+l*.22-m*.43));
+	vec3 transmission=exp(-vec3(1.32,.527,.61)*min(21.,profondeur));
+	vec3 vasque=mix(eau*.278,eau,exp(-.395*profondeur));
+	vec3 diffuse=vasque*(1.-transmission)+pierre*transmission;
+	diffuse+=eclat*ride*.15*exp(-abs(profondeur-.48))*smoothstep(.0,.2,distance_fond);
+	float vernis=clamp(fresnel+(sous_roche?.298:.138),.0,.944);
+	vec3 couleur=mix(diffuse,image,vernis)+eclat*frange*(.156+.325*ride);
+	if(!sous_roche)couleur+=vec3(1.,.823,.577)*pow(max(.0,dot(soleil,v)),271.)*1.14;
+	ALBEDO=couleur;
+	ALPHA=.986;
+}

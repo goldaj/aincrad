@@ -487,6 +487,10 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 20 h 37** — Réunit les trois niveaux, dix branches inventées et [le puits de remontée](../plateau/passages.md#les-galeries-de-karluin). Le recoupement des cotes C104 et C105 rattache la fente et le boyau au logis au-dessus de la chapelle. Ouvre un second chemin à travers [cette maison](../plateau/passages.md#la-maison-et-la-chapelle). Le réglage de la posture à la reprise complète la marche. Dans la copie locale de raccord seulement, les fichiers de déplacement et de passage sont préparés dans `ea988f10`, après `4004c528`. [Mesures et réserves](../plateau/essais.md#appuis-du-pays-des-ruines).
 
+- **Assistant, 21 h 09** — Élargit la trémie au centre de la carrière, rattache les chemins et les treize rues de Mananarena au [chevalement](../plateau/passages.md#les-deux-puits-de-mananarena). Corrige l’orientation des huit ponts d’après les passages à pied, puis le passage de la carte au sous-sol. Ajoute la mine inondée, la boucle des filons et le balcon du verrier, tous trois inventés. Le puits hors du bourg reste indépendant. Les maisons, le café et les gradins bordant les rues suivent dans un autre lot.
+
+- **Assistant, 21 h 21** — La visite depuis la rive et le balcon révèle une roche posée en travers de l’établi, absente des collisions. Ajoute quatre [contrôles sur les triangles visibles](../../outils/plateau/karluin_gabarits.py), dégage l’atelier et la visée entre les piliers et différencie les postes du verrier.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

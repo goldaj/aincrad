@@ -7,6 +7,7 @@ import json
 from math import dist
 from pathlib import Path
 from karluin_tunnel import bifurcations, relier
+from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -20,8 +21,8 @@ POSES = {
     "vieux": (1260.,49.,3573.,1260.,3520.,.165),
     "remontee": (-243.87,32.,360.48,-240.,340.,.179),
     "mananarena": (0.,30.,270.,0.,0.,-.114),
-    "mine": (0.,9.,24.,0.,0.,.037),
-    "cafe": (151.,13.2,-79.,145.,-84.,.018),
+    "mine": (0.,9.,33.2,0.,0.,.244),
+    "cafe": (151.,21.6,-79.,145.,-84.,.018),
     "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.066),
     "bains": (-757.,26.,-2691.,-768.,-2691.,.04),
     "mort": (1960.,33.,-1630.,2110.,-1740.,.031),
@@ -75,6 +76,20 @@ AUTRES = [
      "Entre les deux dalles, avance de profil vers la bande de lumière. Le dernier boyau se franchit à genoux. L’allée principale de la chapelle arrive de l’autre côté."),
     ("boyau","Le passage bas",(285.,5.,3175.09,285.,3171.,-.029),
      "La dalle basse s’arrête près de la chapelle. Le regard se relève progressivement quand le passage s’élargit."),
+    ("traverse","L’escalier des mineurs",vue(0,9.,20.46,(0.,7.),-.397),
+     "Au sud-est du puits de mine, un escalier de bois passe sous la place. Au second palier, les rails traversent la roche."),
+    ("treuil","Sous les treuils",vue(.27,PALIER,8.52,(-8.,1.),.084),
+     "Le chevalement repose sur des poteaux cerclés de fer. Les câbles des bennes disparaissent dans la cheminée."),
+    ("roulage","La voie de roulage",vue(.12,GALERIE,-12.46,(.0,-29.),.058),
+     "Les rails de la mine restent visibles sous la poussière de pierre. La descente principale passe entre les deux berlines."),
+    ("filons","Le lac des filons",vue(.18,QUAI,-77.76,(1.,-106.),.102),
+     "Au bout de la galerie de roulage, une jetée coupe le lac. Le filon vert se dédouble au-dessus de l’eau. Les deux passerelles en font le tour."),
+    ("geants","Le guet des géants",vue(16.71,-6.76,-109.11,(-2.54,-104.948),.159),
+     "Les aiguilles les plus hautes touchent presque la voûte. Une ancienne vis d’exhaure remonte entre les deux veines."),
+    ("lac","La rive basse",vue(-13.745,-10.51,-104.753,(3.37,-107.38),.193),
+     "L’eau remue à quelques doigts des traverses. Des coulées de cuivre se perdent sous la jetée, en direction du puits de mine."),
+    ("verrier","Le balcon du verrier",vue(.051,-.16,-117.74,(-.09,-106.14),-.251),
+     "Au-dessus de la rive, les anciens essais de verre occupent encore la table de taille. Le petit escalier passe derrière la vis de cuivre."),
 ]
 
 
@@ -97,6 +112,7 @@ def parcours(d):
                             (190,4131.24),(190,4118)])
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
+    fosse(d,ajouter)
 
 
 def cadrage(salle,pose):
@@ -119,7 +135,8 @@ def completer(d):
         if cle in d["caveaux"]: p=cadrage(d["caveaux"][cle],p)
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
-    souterrains={"chapelle","vestibule","jour","devers","boyau",*d["caveaux"]}
+    souterrains={"chapelle","vestibule","jour","devers","boyau","treuil","roulage",
+                 "filons","geants","lac","verrier",*d["caveaux"]}
     d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in souterrains]
     parcours(d)
     assert len(d["stations"])==len({s[4] for s in d["stations"]})==len(d["poses"])<100

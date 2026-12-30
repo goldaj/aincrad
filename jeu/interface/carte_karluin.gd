@@ -7,8 +7,9 @@ const GROUPES={
 	"Karluin":[1,2,3,4,5,7],
 	"Logis":[42,43,44,6],
 	"Galeries":[30,31,32,33,34],
-	"Tunnel":[35,36,37,38,39,40,41,8],
-	"Mine":[9,10,11],
+	"Tunnel":[35,36,37,38,39,40,41],
+	"Bourg":[8,9,10,11],
+	"Mine":[45,46,47,48,49,50,51],
 	"Prés":[12,13,25],
 	"Occident":[21,26,22],
 	"Orient":[24,23,14],
@@ -59,6 +60,11 @@ static func presenter(m:Control,dedans:bool) -> void:
 static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 	var p:Dictionary=c.plan
 	if sous:
+		var lac:Vector2=c.localiser(Vector2(p.bassin[0],p.bassin[1]))
+		c.draw_circle(lac,26.82/c.pas,Color("214d61"))
+		for v in [p.detours.filons,p.lac]:
+			Plan.bandeaux(c,v,maxf(2.22,2.77/c.pas),Color("e6ad68"))
+		Plan.bandeaux(c,p.verrier,maxf(2.18,2.34/c.pas),Color("f7dfb3"))
 		Plan.bandeaux(c,p.detours.tabletiers.slice(2),maxf(2.,2.74/c.pas),Color("b49cca"))
 		for caveau:Array in p.caveaux.values():
 			Plan.bandeaux(c,caveau.slice(0,3),maxf(2.,2.74/c.pas),Color("b49cca"))
