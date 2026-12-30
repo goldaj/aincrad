@@ -13,6 +13,7 @@ sys.path.insert(0, str(ICI))
 
 from ensembles_blender import preparer, livrer
 import cour_ferme
+import rue_artisans
 import rue_commerces
 from lointain_logis import relief
 from bati_formes import Facade
@@ -234,6 +235,14 @@ OUVRAGES = {
     "auberge": rue_commerces.auberge,
     "armurerie": rue_commerces.armurerie,
     "occasion": rue_commerces.occasion,
+    "horloger": rue_artisans.horloger,
+    "boulanger": rue_artisans.boulanger,
+    "drapier": rue_artisans.drapier,
+    "potier": rue_artisans.potier,
+    "libraire": rue_artisans.libraire,
+    "primeur": rue_artisans.primeur,
+    "cuivres": rue_artisans.cuivres,
+    "epices": rue_artisans.epices,
 }
 
 

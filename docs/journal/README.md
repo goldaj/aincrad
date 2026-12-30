@@ -849,6 +849,8 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 30 décembre 2026.** Sur `decors/001-interieurs`, l’[armurerie des petites rues et la brocante du district est 5](../plateau/passages.md#armurerie-des-petites-rues) rejoignent les adresses du 001. Les seuils de la brocante relient la rue au terrain vague. Les usages des galeries et l’horloge sont extrapolés. Ajout du [montage des pièces mobiles](../../outils/README.md#ouvrir-un-intérieur-du-001) dans les outils et le shader du 001. [Contrôles communs et traversée](../plateau/essais.md#armurerie-et-magasin-doccasion--30-décembre-2026). Le nouveau détail du sol de la tour observé dans l’épisode 2 à 11 min 43 complète le relevé pour la suite.
 
+**Assistant · 30 décembre 2026.** Sur `decors/001-interieurs`, les [huit maisons de métier](../plateau/passages.md#les-huit-maisons-de-métier) ouvrent chacune sur une devanture précise du 001. Les pièces et les objets extrapolés prolongent les produits exposés en rue. Les [essais à pied](../plateau/essais.md#les-huit-maisons-de-métier--30-décembre-2026) ont conduit à dégager notamment la galerie du libraire et l’escalier du marchand d’épices. Le générateur conserve la taille des objets malgré les différences de proportions entre les façades. La distribution 0.7.0 ne change pas.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

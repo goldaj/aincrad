@@ -168,6 +168,11 @@ static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 		mat.set_shader_parameter("dimensions_rue",Vector4(g[0],g[1],g[2],g[3]))
 		mat.set_shader_parameter("rythme_rue",Vector4(r[0],r[1],r[2],r[3]))
 		mat.set_shader_parameter("jours_rue",Vector4i(int(u[0]),int(u[1]),int(u[2]),int(u[3])))
+		if d.eclats.has("echelle"):
+			var e:Array=d.eclats.echelle
+			mat.set_shader_parameter("echelle_rue",Vector3(e[0],e[1],e[2]))
+		if u.size()==6:
+			mat.set_shader_parameter("jours_hauts",Vector2i(u[4],u[5]))
 		if d.eclats.has("foyer"):
 			var feu:Array=d.eclats.foyer
 			mat.set_shader_parameter("foyer_rue",Vector3(feu[0],feu[1],feu[2]))

@@ -8,11 +8,24 @@ from charpente_logis import poutres, sol, escalier, garde, PLANCHES
 from orfevrerie_logis import applique
 
 
-def galerie(d, adresse, montee, *, jour=None, teinte=NOYER, lames=PLANCHES, ouvert=False, couvrir=True):
+def galerie(
+    d,
+    adresse,
+    montee,
+    *,
+    jour=None,
+    teinte=NOYER,
+    lames=PLANCHES,
+    ouvert=False,
+    couvrir=True,
+    bas_sol=0.0,
+    face_rue=False,
+):
     """Trémie de l'escalier à l'arrière. Le vide éventuel du magasin arrive devant elle."""
     bord, fond, rue = adresse.emprise
     x0, x1, z, w = montee
-    h = adresse.front.rez
+    h = adresse.front.rez if bas_sol == 0 else bas_sol + adresse.etage
+    suffixe = "" if not bas_sol else "Haut"
     bas, haut = sorted((x0, x1))
     u, v = z - 0.5 * w, z + 0.5 * w
     if not -bord < bas < haut < bord or not fond < u < v < rue:
@@ -28,18 +41,21 @@ def galerie(d, adresse, montee, *, jour=None, teinte=NOYER, lames=PLANCHES, ouve
     for x1a, x2a, n, s in surfaces:
         sol(d, x1a, x2a, n, s, y=h, teintes=lames, module=(2.891, 0.278))
         poutres(d, x1a, x2a, n, s, h - 0.282, fermer=False, portee=1.644, aisseliers=False)
-    escalier(d, x0, x1, z, w, h, ouvert=ouvert, retour=0, couleur=teinte)
+    escalier(d, x0, x1, z, w, h, bas=bas_sol, ouvert=ouvert, retour=0, couleur=teinte)
     if couvrir:
-        poutres(d, -bord, bord, fond, rue, h + 2.958, portee=1.783, aisseliers=False)
+        poutres(d, -bord, bord, fond, rue, h + adresse.etage - 0.152, portee=1.783, aisseliers=False)
+    mur = rue if face_rue else fond
+    signe = -1 if face_rue else 1
     for k in (0.197, 0.712):
         x = x0 + (x1 - x0) * k
-        d.serie("AppliqueEscalier", (x, 2.273 + k * h, fond + 0.131), 0, applique)
-        d.lumiere((x, 2.114 + k * h, fond + 0.896), "ffd193", 4.213, 1.951, 0.71)
+        y = bas_sol + k * (h - bas_sol)
+        d.serie("AppliqueEscalier", (x, 2.273 + y, mur + signe * 0.131), pi if face_rue else 0, applique)
+        d.lumiere((x, 2.114 + y, mur + signe * 0.896), "ffd193", 4.213, 1.951, 0.71)
     sens = 1 if x1 > x0 else -1
-    d.repere("Escalier", x0 - sens * 0.936, z)
-    d.repere("Palier", x1 + sens * 0.966, z, h)
-    d.vue("montee", (x0 - sens * 1.261, 1.67, z), (x1, h + 0.707, z), 62)
-    d.vue("descente", (x1 + sens * 1.311, h + 1.67, z), (x0, 1.097, z), 62)
+    d.repere("Escalier haut" if bas_sol else "Escalier", x0 - sens * 0.936, z, bas_sol)
+    d.repere("Palier haut" if bas_sol else "Palier", x1 + sens * 0.966, z, h)
+    d.vue("montee" + suffixe, (x0 - sens * 1.261, bas_sol + 1.67, z), (x1, h + 0.707, z), 62)
+    d.vue("descente" + suffixe, (x1 + sens * 1.311, h + 1.67, z), (x0, bas_sol + 1.097, z), 62)
 
 
 def pilier(m, h, *, teinte=NOYER, socle="a58a6c", fer=BRONZE):
