@@ -22,6 +22,7 @@ Le [dossier du 013](../../../../etages/013.md) distingue les mondes, les version
 | Integral Factor | Integral Factor | Jeu · documentation propre à cette version | IN13 · IC13 |
 | Integral Factor | Integral Factor | Jeu · carte de joueurs examinée, liens estimés distingués | IFM13 · IFA13 · IN13 |
 | Integral Factor | Integral Factor | Jeu · commentaire de joueur, images de l’album non contrôlées | IFA13 · IN13 · IC13 |
+| Integral Factor | Guide illustré de joueurs | Jeu · deux chapitres et huit captures ciblées examinés ; une seule emprise, pas de tracé canonique | [IC13S1/2](../../../sources/integral-factor-plans.md#13ᵉ--première-lande-et-déplacements-de-quête) · [plan de la lande](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/br10t_OGGd.jpeg) · [décor](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/RytbGZMYRG.jpeg) |
 | Cartographie de lecteurs · Sword Art Offline | Relevé de lecteur | Relevé ou projet de lecteur · hors notes | FOFF13 |
 
 **[Propositions de lecteurs](../../lecteurs.md#étage-013).** F033 · Wiki de joueurs de Sword Art Offline, projet de Team Offline (Un tablier entre deux promontoires). Seules les références F portées sur les lignes des repères indiquent un emprunt local.

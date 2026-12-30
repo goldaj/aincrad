@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**202 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**203 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 84 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 85 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1424,6 +1424,18 @@ Le guide prévoit plusieurs tables de quatre au niveau d’entrée de la Girouet
 **Limite** — La capacité n’est pas donnée dans les paragraphes japonais lus. Le comptoir et la place en retrait le sont.
 
 **Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [D206](../divergences.md#d206)
+
+### F205 · Éclairage des portes et ruelle commerçante
+
+**Variante** · TheJadeDragon37 · *The Withered Tree*, chapitre 1, fiction ALO / Nouvel Aincrad, passage ciblé lu le 30 décembre 2026.<br>
+[Chapitre 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree)
+
+Mishe reprend murs clairs, tuiles rouges, pavés et bois à cases. Le détail ajouté par le lecteur est celui de lanternes à huile suspendues aux supports et au-dessus des portes, de maçonneries de brique, d'un quartier de commerces et d'une ruelle observée depuis les toits.
+
+**Usage proposé** — Comparer la lumière sous les seuils et la lisibilité des petites rues commerçantes, sans refaire le plan existant.<br>
+**Limite** — Nouvelle continuité ALO : le départ aérien annonce le 32ᵉ puis le texte nomme explicitement le 35ᵉ et Mishe. Ce raccord est incohérent et non exploitable. Les cases du bois et les façades reprennent des motifs de SAO 2 ; ce n'est pas une confirmation indépendante. Ni position d'un commerce, ni lien physique au bois, ni éclairage permanent établis. Licence non vérifiée.
+
+**Contrôle** — [SAO 2 JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [AJ04](../visuel/04.md) · [fiche 035](../../etages/035.md).
 
 [Retour aux étages](#accès-par-étage)
 
