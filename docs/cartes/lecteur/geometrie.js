@@ -40,8 +40,28 @@ const Geo = (() => {
     for(let i=1;i<pts.length;i++) ctx.lineTo(...pts[i]);
     if(ferme) ctx.closePath();
   }
-  function decoder(d) {
-    const b=atob(d.valeurs), raw=new Uint16Array(d.n*d.n);
+  function decoder(d,voisins=null) {
+    const raw=new Uint16Array(d.n*d.n);
+    // ZIP de consultation. Résidu signé par rapport au plan local passant
+    // par les trois voisins déjà décodés. Les bords extérieurs valent zéro.
+    if(d.voisins){
+      if(!voisins)throw Error("Résidus d’altitude absents");
+      let i=0;
+      for(let k=0;k<raw.length;k++){
+        let delta=0,shift=0,b;
+        do{
+          if(i>=voisins.length||shift>=21)throw Error("Résidu d’altitude incomplet");
+          b=voisins[i++];delta|=(b&127)<<shift;shift+=7;
+        }while(b&128);
+        const x=k%d.n,g=x?raw[k-1]:0,h=k>=d.n?raw[k-d.n]:0,c=x&&k>=d.n?raw[k-d.n-1]:0;
+        const v=g+h-c+((delta>>>1)^-(delta&1));
+        if(v<0||v>65535)throw Error("Altitude hors plage");
+        raw[k]=v;
+      }
+      if(i!==voisins.length)throw Error("Taille des résidus incohérente");
+      return raw;
+    }
+    const b=atob(d.valeurs);
     let i=0,k=0,h=0;
     function entier(){
       let v=0, u=0, c;
@@ -86,13 +106,13 @@ const Geo = (() => {
     const z_m=Array.from({length:lignes},(_,j)=>Array.from({length:colonnes},(_,i)=>cent(z(x0+i*10,y0+j*10))));
     return {
       format:"aincrad.zone/1",etage:d.etage,edition:d.edition,unite:"m",
-      statut:"Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées.",
+      statut:d.proposition?"Plan libre. Les positions, emprises et reliefs sont proposés. Les repères distinguent les indices, les extrapolations et les inventions.":"Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées.",
       repere:{origine:"Centre du plateau",x:"est",y:"sud",z:"haut",angle:"degrés horaires depuis l’axe x",rayon:d.rayon},
       cadre:{x,y,cote,objet},terrain:{x0,y0,pas:10,colonnes,lignes,ordre:"nord vers sud, ouest vers est",hors_disque:null,z_m},
       objets:d.objets.flatMap(([type,x,y,largeur,profondeur,rotation],i)=>test({x,y})?
         [{id:"E"+String(i+1).padStart(5,"0"),type,x,y,largeur,profondeur,rotation,forme:d.disques.includes(type)?"disque":"rectangle",sol:cent(z(x,y))}]:[]),
-      reperes:d.sites.filter(test).map(({id,titre,x,y,origine,lectures,cotes,fans,interpretation})=>
-        ({id,titre,x,y,origine,lectures,cotes,fans,interpretation})),
+      reperes:d.sites.filter(test).map(({id,titre,x,y,origine,lectures,cotes,fans,interpretation,pointDepart,extrapolation,invention})=>
+        ({id,titre,x,y,origine,lectures,cotes,fans,interpretation,...(d.proposition?{pointDepart,extrapolation,invention}:{})})),
       registre:d.registre,
     };
   }

@@ -1,7 +1,7 @@
-<!-- édition-2d:28300ea6428c9221 -->
+<!-- édition-2d:eff619dbccdfb4e2 -->
 # Aincrad · Plateau 074 · Le chemin de la prairie bleue
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/074.md) · [Schéma documentaire](../074.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/074.md) · [Schéma documentaire](../074.md) · [Registre du dessin](donnees/README.md)
 
 Des obélisques de Kamdet au seuil de la tour, la lumière passe du jaune de la brume aux ombres des vieux arbres. À la sortie du bois, le chemin file tout droit vers l’ouest à travers les fleurs bleu ciel.
 

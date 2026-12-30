@@ -1,7 +1,7 @@
-<!-- édition-2d:2034227a654442ca -->
+<!-- édition-2d:0222a911dbf88629 -->
 # Aincrad · Plateau 055 · La ville d’Acier et le sommet glacé
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/055.md) · [Schéma documentaire](../055.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/055.md) · [Schéma documentaire](../055.md) · [Registre du dessin](donnees/README.md)
 
 Depuis les plaques de fer de Granzam, on distingue très loin à l’ouest le calcaire du labyrinthe. Au nord, la forêt s’ouvre sur un village enneigé et un sommet couvert de cristaux. Les deux itinéraires quittent la ville par des portes différentes.
 

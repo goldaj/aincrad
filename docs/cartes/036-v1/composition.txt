@@ -1,0 +1,85 @@
+titre|Les sept bouches de laiton
+accroche|À la sortie de la forêt, la prairie ondule jusqu’au bord du ciel. Suivez les filets de cuivre dans le pavé de la place. L’un monte vers sept tuyaux démesurés, l’autre disparaît dans le creux d’une vague d’herbes.
+choix|Le rassemblement et la place de transfert sont les seuls points fixes du récit et de la chronologie. Le triangle évite de donner au 036 la place ronde du 039. Deux récits de lecteurs ont inspiré une lisière et un passage serré à l’ouest. Tout le reste, depuis les crêtes souples jusqu’aux grandes bouches de laiton, est un paysage inventé.
+reserve|Laisser une vue sur les trois angles de la place depuis la galerie sud-ouest et sur les sept ouvertures depuis le chemin bas. Prévoir des herbes qui plient par vagues sans cacher le sol du sentier. Distinguer le métal patiné et le calcaire mat au soleil puis à l’heure bleue. Contrôler le seuil, les pentes et la hauteur libre de l’écope.
+sol plume 24 24 9 bleue
+p seuil 1080 -3040 seuil 11 1 11/0 -|La porte sourde|De lourdes lames de feutre doublent l’intrados de la porte. Au premier pas dehors, le ciel s’ouvre sur les herbes pâles.
+q seuil|Une montée assure la liaison entre deux disques successifs.|Je reprends l’aplomb de la tour dessinée au 035 pour déboucher au nord. L’œuvre ne précise pas ce lieu.
+p place 300 -400 triangle 287 1 6/9 1,2|Place du portail|Trois façades à arcades dessinent un triangle. Sur le pavé crème, des filets de cuivre s’écartent vers ses pointes.
+q place|Hopeful Chant mentionne le rassemblement du 36ᵉ. La chronologie japonaise indique la place de transfert.|L’arrivée d’un groupe suggère un parvis dégagé. Je fais converger trois rues devant le portail, à bonne distance du seuil d’entrée.
+p portail 300 -413 portail 6 2 12/9 2|Le portail de transfert|Deux montants obliques en pierre vert-de-gris gardent entre eux une lame de lumière turquoise.
+q portail|La chronologie officielle donne le type de place.|Je laisse un recul pour circuler devant le transfert et un passage pour rejoindre l’arrière sans traverser la lumière. Sa place exacte est proposée.
+p loggia 242 -331 loggia 11 3 0/0 !|La loggia des drisses|Depuis la travée d’angle, on peut suivre du regard le filet de cuivre jusqu’au porche opposé. De fines cordes font coulisser les stores.
+p ville 423 -290 val 87 2 4/0 ~2|Les maisons de la place|Des toits de tuiles bleues à croupes très longues recouvrent des maisons serrées. Leurs lucarnes tournent le dos à la crête.
+q ville|Une place de transfert est attestée. Ni nom de ville ni plan urbain ne sont connus.|J’en fais le noyau d’un petit quartier habité, comme sur d’autres plateaux où un portail distribue plusieurs rues.
+p orgues 1710 -1160 tuyaux 80 1 0/0 !|Les sept bouches|Sept tuyaux de laiton s’élèvent par degrés dans une barre de calcaire. Leurs lèvres coupées en biais brillent toutes au même instant.
+p levre 1570 -980 vue 22 2 0/0 !|Le chemin d’écoute|Un ruban de pierre descend sous la plus longue bouche. À mi-chemin, les sept ouvertures composent une seule pente.
+p herbes -670 830 pennons 95 1 0/0 !|Le déferlement|La graine blanche ne paraît que sur la face éclairée des plis. Au creux du sentier, il suffit d’une éclaircie pour voir la prairie basculer du vert à l’argent.
+p ecope -1650 1970 ecope 51 1 0/0 !|La grande écope|Une galerie de calcaire tourne son ouverture vers le ciel du sud. Six nervures de laiton en suivent la courbe au-dessus d’une corniche sèche.
+p coteau -1640 -1050 val 180 1 2/4 F130|La lisière du revers|Des érables à ramure très basse gardent un repli de la colline vert toute l’année.
+q coteau|hirotani, dans Paradise Lost, imagine des collines, des prés et un passage forestier entre deux lieux habités.|Je ne retiens que le contact entre les trois milieux. Les lieux du récit de fan et leur éventuel lien avec le portail restent hors carte.
+p peigne -2380 -570 bois 110 2 2/4 F131|Le peigne des branches|Deux rangs de charmes ployés en sens contraire ne laissent entre leurs branches qu’un trait de ciel.
+q peigne|Le sentier étroit en bois dense est une proposition de wing// dans Mugen no Senki.|J’en conserve la sensation de resserrement sur une courte traversée. Son emplacement est indépendant des autres récits.
+p echo -2380 -1950 val 55 2 0/0 !|La combe immobile|Les graminées poussent à la verticale dans ce pli protégé. Même les longues graines sèches sont intactes.
+p aubes -460 -2500 bourg 133 1 0/0 !|Les maisons à aubes|Des vantaux de bois léger se relèvent sur les toits. Leur dessous blanc donne au village des reflets changeants.
+p detour -1190 -1930 val 53 2 0/0 !|Le pré des miroirs|Des coupelles de mica polies renvoient le ciel sur les dalles d’une voie creuse.
+p aiguille 340 -1600 val 63 1 0/0 !|La longue aiguille|Une barre très fine de laiton couchée sur une arête de pierre pointe le plus haut des tuyaux. Sa pointe divise le sentier.
+p sourcil 2100 -2310 pic 47 2 0/0 !|Le sourcil blanc|Une frange de calcaire se détache de la prairie. Son revers bleuté guide les pas dans le brouillard.
+p fanons 2840 -340 hameau 115 1 0/0 !|Les volets à fanons|Les maisons s’ouvrent sur une rue qui s’élargit vers l’est. Quand les persiennes sont rabattues, la ruelle paraît bordée de plumes de bois.
+p silence 1530 410 val 48 1 0/0 !|La poche de silence|À hauteur des yeux on voit l’herbe se coucher sur la pente voisine. Ici les graines en suspension retombent presque à la verticale.
+p boucle 2530 1640 val 60 2 0/0 !|L’anse des graminées|Une longue courbe argentée se replie sur elle-même, ménageant une petite enceinte de terre sans pierre et sans toit.
+p plume 1090 2280 bourg 136 1 0/0 !|Les cours de plume|Des pignons de pierre disposés en quinconce arrêtent le vent avant chaque cour. Au sol, le duvet blanc s’accumule contre les seuils.
+p soufflet -60 2990 vue 42 2 0/0 !|Le soufflet du sud|Le bord du plateau se resserre entre deux bosses crémeuses. Le jour, leur ombre est toujours plus bleue que le ciel.
+p aile 430 1290 val 67 2 0/0 !|L’aile de craie|Un éclat de calcaire mince comme une voile se projette horizontalement au-dessus de la vallée. On passe sous sa pointe.
+p clos -2840 490 hameau 101 1 0/0 !|Le clos des paravents|Une succession de cloisons légères, tressées de tiges sèches, tourne autour du dernier jardin à l’ouest.
+p veille -1720 240 vue 54 2 0/0 !|La veille verte|Ici, l’herbe n’a pas encore blanchi. Un filet de sentier couleur de lait traverse la pente en diagonale.
+p tour -2520 1810 tour 47 1 4/0 -|La tour à claire-voie|Au-dessous de la couronne, des ouvertures étroites alternent avec de grandes ouïes en forme de pointe de lance.
+q tour|Le passage terminal est récurrent dans le premier Aincrad.|J’en déduis une sortie vers le 037 et l’éloigne de l’arrivée. Son implantation au sud-ouest est libre.
+n place|Place du portail
+r chemin 7 seuil 1180,-2530 980,-2010 540,-1750 aiguille 300,-1170 300,-807 300,-730|La pente du nord
+r rue 7 300,-730 300,-556 300,-472 282,-420 place 207,-340 62,-246 -180,-106|Les trois pointes
+r chemin 6 -180,-106 -510,270 herbes -1170,1300 -1530,1560 -1602,1900 ecope -1692,2030 -1768,2060 -1990,2130 tour|Le versant d’argent
+r rue 6 place 393,-340 538,-246 780,-106|Les arcades de l’est
+r rue 4 282,-420 286,-413 portail@300,-406 316,-413 312,-434 300,-472|Au revers du portail
+r rue 4 207,-340 loggia@242,-347 275,-347 338,-337 393,-340 ville@430,-316|La terrasse des drisses
+r chemin 5 780,-106 1130,-560 levre orgues 2060,-1360 2220,-1920 sourcil 1670,-2670 1180,-2530|Le tour des sept bouches
+r sentier 4 2060,-1360 2580,-920 fanons 2340,150 silence 1200,194 780,-106|Les plis du levant
+r chemin 5 silence 1240,880 aile -80,1060 herbes|Les deux abris
+r sentier 4 fanons 2910,520 boucle 1810,1740 plume 600,1800 aile|Les prés retournés
+r sentier 4 plume 640,2640 soufflet -780,2650 -1280,2390 -1768,2060|La brèche méridionale
+r chemin 5 1180,-2530 470,-2790 aubes detour -1390,-1590 coteau -890,-680 -570,-250 -180,-106|Par les maisons du revers
+r sentier 3 detour -1790,-2210 echo -2420,-1380 peigne -2630,-130 clos -2000,1110 -1530,1560|Le tour de la lisière
+r sentier 2 peigne -2100,-430 -2040,-690 coteau|Le chemin entre les charmes
+r sentier 4 clos -2220,710 veille -1090,140 -510,270|La traverse des paravents
+t 1 2 3|De la porte sourde à la tour
+t 2 3|Sous les vagues d’herbe
+m colline 679 52 -2010,-1910 -1570,-1110 -2200,-290
+m colline 874 70 1060,-2260 1390,-1740 2110,-1200
+m colline 550 41 2770,0 2210,1010
+m colline 1165 61 1470,2410 670,2370 -520,2680
+m talus 514 38 -1910,2050 -2460,1810
+m crete 333 39 1760,-2530 2290,-2290
+z brume -2240 -960 990 861 41
+z foret -2940 120 630 360 -57
+z pins -1460 -2450 560 430 -2
+z craie 1780 -1370 972 273 -24
+z craie -1700 1810 550 302 -23
+z jardin 170 -360 692 589 17
+z pres 310 3080 1190 623 -21
+z pres 2760 1600 983 640 -57
+h place 39 330 210
+h orgues 67 102 125
+h plume 42 154 94
+h clos 32 116 120
+h fanons 44 117 86
+h aubes 50 151 100
+h ecope 62 87 78
+h tour 57 71 132
+f haie 4 -2070,-636 -2040,-668 -1990,-811
+f haie 3 -2030,-626 -2010,-670 -1960,-790
+f arcade 5 218,-351 242,-351 268,-351
+f arcade 4 325,-351 363,-351 382,-351
+v place|Trois directions|Du haut de la loggia, le dallage se lit d’un coup. Les lignes de cuivre s’ouvrent en éventail autour de la lueur bleue du portail. Seul le motif de la place de transfert vient de la chronologie.
+v orgues|Sept éclats|Sous le soleil, les lèvres de laiton s’allument l’une après l’autre. En descendant le chemin bas on perd chaque fois une bouche derrière l’épaule blanche de la crête.
+v herbes|Juste sous la vague|À hauteur de visage, les plumets argentés déferlent de la droite vers la gauche. Au dernier creux, une seule lucarne bleue dépasse encore de la ligne des herbes.
+v ecope|Le vent à l’heure bleue|Le jour tombe au fond de la galerie. Six nervures tièdes retiennent un peu de lumière sur la pierre, juste assez pour conduire le regard vers l’ouverture.

@@ -1,7 +1,7 @@
-<!-- édition-2d:d4cdc6ec0b7bc187 -->
+<!-- édition-2d:c7e72ae6e9014acb -->
 # Aincrad · Plateau 027 · Les villes dans la montagne
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/027.md) · [Schéma documentaire](../027.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/027.md) · [Schéma documentaire](../027.md) · [Registre du dessin](donnees/README.md)
 
 Des lampes ambrées signalent les ouvertures de Rombal. Derrière les façades, les rues continuent dans la roche. Les passages sous les crêtes relient les carrières et les quartiers de la vallée à la tour.
 

@@ -1,4 +1,4 @@
-<!-- édition-2d:1308f245f1378c92 -->
+<!-- édition-2d:8728588f9b22bded -->
 # 009-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/009.md) · [Schéma et variantes](../../009.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 008** · Le perron des brumes · (0, −4 140). Voir le [raccord voisin](../../008-v1/atelier.json).
-- **Départ vers le 010** · Tour des vergers · (1 920, 3 770). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 010** · Tour des vergers · (1 920, 3 770). Voir le [raccord voisin](../../010-v1/atelier.json).
 
 ## Les repères
 

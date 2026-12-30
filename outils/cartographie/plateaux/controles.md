@@ -1,8 +1,49 @@
-# Contrôles de l’édition des plateaux · 29 décembre 2026
+# Contrôles de l’édition des plateaux
 
 [Atlas](../../../docs/cartes/README.md) · [Méthode](../../../PROJECT_TOOLKIT.md) · [Précédent du 002](../../../docs/cartes/002-v1/fabrication/controles.md)
 
+## Quatre cartes libres du 30 décembre 2026
+
+Le 29 décembre, le seuil de sélection laissait de côté quatre plateaux avec un indice local. La commande du lendemain permet de dessiner le disque entier dès qu’un tel indice subsiste. Les [100 fiches](../../../donnees/etages.csv) et les éditions du lecteur ont été croisées avant le tracé. Les 010 et 036 ont un indice de connaissance K de 5 %, les 065 et 066 de 15 %. Les 62 autres rangs sans décor exploitable restent vides. Les scores du relevé ne changent pas. Le 058 reste une étude séparée.
+
+| Contrôle | Résultat pour les quatre nouveaux disques |
+|---|---|
+| Étendue | 145,15 km² cumulés, d’après les rayons arrondis des dessins. Chaque disque rejoint sa limite. Les 010 et 036 rejoignent les tours du 009 et du 035. La tour du 010 correspond au départ du 011. Le puits du 065 et la sortie du 066 ont les mêmes coordonnées en plan. |
+| Provenance | Sur 98 repères, 6 reprennent un motif de l’œuvre, 2 une idée de lecteur, 15 sont extrapolés et 75 entièrement inventés. Le motif commun du vieux château est compté une fois sur chacun des deux plans. Les 6 repères ne valent donc pas 6 témoignages indépendants. Les positions et les paysages restent proposés. |
+| Extraits | 130 cadres indépendants, 50 898 altitudes et 2 050 emprises. Au 036, le test de l’atelier retrouve les quatre provenances dans les relevés de la place, des maisons, de la lisière et des orgues. Il vérifie qu’un élément inventé ne reçoit ni passage, ni cote documentaire, ni signature de lecteur. |
+| Chemins | 64 voies et 73 itinéraires avec les parcours composés. Les deux calculs retrouvent les mêmes distances pour les 1 152 paires de lieux. 39 837 échantillons des axes, 7 tabliers et 107 rues locales, soit 36,65 km de rues. La coupe sous les galeries représente la surface. La hauteur du plancher reste à étudier en volume. |
+| Lecture | 16 haltes illustrées et 12 dessins de détail. Vérification du filtre **Cartes libres**, du masquage du paysage avec **Isoler les indices officiels**, des quatre types de fiche et des deux sens de la [liaison](../../../docs/cartes/index.html#065/plan:cage). Le lecteur conserve les emplacements du projet quand le paysage est masqué. |
+| Relecture visuelle | Disques, vues du lecteur, illustrations et agrandissements revus avant livraison. Légende de hauteur déplacée au 010. La largeur de la rue est libre. Les toits bleus du 036 et les voûtes du 066 relèvent du dessin. Les 16 vues sont des interprétations inédites. Aucun photogramme de ces décors n’a servi de modèle. |
+
+### Vérifications communes
+
+Les deux cartes initiales et les 35 autres disques retenus donnent 37 plateaux, plus le hors série. Les chiffres ci-dessous concernent le lecteur commun du 003 au 100, hors série compris.
+
+- [Vérification géométrique](verifier.py) sur 36 disques. Les 14 900 440 nœuds de sol et 4 123 812 nœuds hors sol donnent 19 024 252 valeurs de relief. Les 1 100 cadres relus donnent 453 093 altitudes identiques en JavaScript et Python. Les registres recensent 26 111 emprises, dont 23 821 contours vérifiés pour les assises.
+- Le réseau de 393 voies donne 429 itinéraires et 9 478 paires. Les 103 tabliers comprennent 101 franchissements d’eau. Les 3 753 tronçons de rue totalisent 571,74 km. Les accès secondaires sont distingués des tronçons qui participent au calcul des itinéraires.
+- [Navigation](navigateur.cjs) dans Chromium 161.0.8219.4 hors connexion. Les essais complets parcourent les 812 repères, les 429 profils, les 672 renvois, les 144 haltes, les 66 planches, leurs 354 numéros et les 30 niveaux de tour. Le sommaire de l’intégrale retrouve les 251 entrées des deux premiers lecteurs.
+- Pendant la création de la copie d’intégration, un essai du ZIP intégral a dépassé le délai de 45 s au premier affichage d’Horunka. Le même essai, relancé après la copie avec les mêmes fichiers et le même délai, ouvre Horunka et Urbus, parcourt les 251 entrées puis revient au sélecteur. Ce contrôle ne garantit pas de durée de chargement sur une machine occupée.
+- Les 27 tests de l’atelier passent. La [fabrication des notices](notices.py) avec `--cartes-libres --verifier` compare 52 documents sans écart. Le contrôle des liens locaux incluant les anciennes cartes porte sur 149 documents. Les liens externes ne sont pas un nouveau dépouillement.
+- Le contrôle de **tous** les registres reste distinct. Des compléments antérieurs dans les 004, 011, 022, 035, 047, 048, 055, 056 et 075 ont modifié leurs empreintes. Le contrôle global des notices demande une relecture avant de réécrire ces textes. Le mode ciblé protège ces ajouts. Aux 009, 011 et 035 il ne corrige dans les registres que les lignes de jonction. La mise à jour des autres sources reste au chantier documentaire.
+
+### Livraison des quatre cartes
+
+Les commandes figurent dans [la fabrication](README.md#refaire-les-quatre-cartes-libres). Le jeu et les deux premiers lecteurs conservent leurs dessins. Il n’y a pas d’essai de marche ou de reconnaissance en 3D dans cette livraison. L’avis du propriétaire sur les quatre partis artistiques reste à recueillir.
+
+La branche `cartes/derniers-plateaux` part de `8bb13e0`. Les sources des disques sont dans `b7f6de1`, les planches et le conditionnement dans `f769b61`, les notices et l’essai sur les provenances dans `dfbc921`. La remise partage les entrées de l’atlas, les guides d’édition, le lecteur, l’extraction de quartier, les fiches et le journal. Les parents de la fusion finale donnent la cible intégrée et le dernier état livré.
+
+| Sortie | Taille en octets | Contenu et vérification |
+|---|---:|---|
+| [Téléchargement public](../../../docs/cartes/Aincrad-Cartes.zip) | 102 879 152 | 236 fichiers. Les altitudes sont reconstituées au centimètre près et comparées à tous les nœuds du R16. Les lecteurs 001 et 002 se téléchargent séparément. |
+| Intégrale locale | 196 396 230 | 239 fichiers. Les deux premiers lecteurs sont inclus, avec retour au sélecteur. Les entrées des deux archives sont relues à l’octet près. |
+| Livre de lecture | 64 449 824 | Fonds de 1 900 px. Repères, légendes, agrandissements et plans de niveaux vectoriels. |
+| Livre local | 132 328 835 | Fonds de 2 816 px pour l’impression. Mêmes pages et même navigation. |
+
+Le [livre](../../../docs/cartes/Aincrad.pdf) contient la couverture, le sommaire, 38 cartes, 66 agrandissements et 10 pages pour les 30 niveaux. Les quatre suites occupent les pages **40–43**, **63–66**, **97–100** et **101–104**. Les pages 100 et 102 communiquent dans les deux sens. La relecture des deux résolutions contrôle les 116 pages et leurs signets, les 731 liens intérieurs et les 39 destinations d’archives.
+
 ## Question et critères avant comparaison des lecteurs
+
+**État initial du 29 décembre 2026.** Les résultats et les tailles de fichiers qui suivent décrivent la livraison antérieure. Les liens permanents de téléchargement ouvrent l’édition courante.
 
 Une carte complète conserve-t-elle les mêmes accès, les mêmes repères et le même terrain lorsqu’on passe du navigateur au relevé de quartier indépendant, y compris au bord du cercle ? Le témoin du départ est la [sortie de la tour du 002](../../../docs/cartes/002-v1/atelier.json) dans l’état `0f3b26a`. La largeur de travail des disques suit [le calcul des superficies](../../../donnees/superficies.csv) avec arrondi du rayon aux dix mètres pour garder un nœud central. Chaque étage possède son propre zéro.
 

@@ -1,7 +1,7 @@
-<!-- édition-2d:1d3a848a54998aff -->
+<!-- édition-2d:66ce153ac615e05f -->
 # Aincrad · Plateau 007 · Les deux routes du vent
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/007.md) · [Schéma documentaire](../007.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/007.md) · [Schéma documentaire](../007.md) · [Registre du dessin](donnees/README.md)
 
 Quittez Lexio sous la chaleur de l’été. Au nord, les lacets de la montagne rejoignent Tripla. Au sud, la prairie descend vers les terrasses de Volupta. Entre les deux, quatre trouées mènent à l’arbre de Harin.
 

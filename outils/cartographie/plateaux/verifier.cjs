@@ -98,6 +98,39 @@ function relations({a,h,grille,sols}){
       assert.ok(haute.etapes.indexOf("mur")<haute.etapes.indexOf("balcon")&&haute.etapes.indexOf("balcon")<haute.etapes.indexOf("haut"));
       break;
     }
+    case 10:
+      assert.equal(a.objets.filter(([m])=>m==="cuve").length,3);
+      assert.equal(a.objets.filter(([m])=>m==="echoppe").length,1);
+      assert.equal(p("champs").origine,"projet");
+      assert.deepEqual(a.horsPlan.map(q=>q.nom),["Château des Mille Serpents"]);
+      assert.equal(p("tour").lectures.length,0);
+      break;
+    case 36:
+      assert.equal(p("place").dessin,"triangle");
+      assert.equal(a.objets.filter(([m])=>m==="tuyau").length,7);
+      assert.equal(a.objets.filter(([m])=>m==="nervure").length,12);
+      assert.equal(a.objets.some(([m])=>m==="banc"),false);
+      assert.deepEqual(a.sites.flatMap(s=>s.fans),["F130","F131"]);break;
+    case 65:
+      assert.equal(a.objets.filter(([m])=>m==="soupirail").length,3);
+      assert.deepEqual(["haute","moyenne","basse"].map(k=>h(p(k).x,p(k).y)),[48,30,12]);break;
+    case 66:{
+      const domaines=[];
+      for(const [type,span,pts] of a.formes){
+        if(type!=="voute")continue;
+        assert.equal(pts.length,2);
+        const [[x,y],[u,v]]=pts;
+        assert.ok((x===u)!==(y===v),"Chaque nef possède un axe horizontal ou vertical");
+        const rx=x===u?span/2:0,ry=y===v?span/2:0;
+        const A=Math.min(x,u)-rx,B=Math.min(y,v)-ry,C=Math.max(x,u)+rx,D=Math.max(y,v)+ry;
+        for(const X of [A,C])for(const Y of [B,D])assert.ok(Math.hypot(X,Y)<a.rayon,"Angle de voûte hors plateau");
+        for(const [x0,y0,x1,y1] of domaines)assert.ok(x1<=A||x0>=C||y1<=B||y0>=D,"Nefs superposées");
+        domaines.push([A,B,C,D]);
+      }
+      assert.equal(domaines.length,39);
+      assert.equal(p("passerelle").x,p("rose").x);
+      break;
+    }
     case 46:assert.equal(dist("coude","sortie"),30);break;
     case 47:
       assert.equal(dist("floria","portail"),0);

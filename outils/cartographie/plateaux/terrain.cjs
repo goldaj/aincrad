@@ -34,12 +34,21 @@ const milieux={
   basalte:["554d52","ac9273","332c41","ac9083",6],
   jardin:["42855e","c3db75","757367","e3daba",4],
   glace:["66a1b7","cefffe","547791","cbf9ff",8],
+  garance:["867033","efd481","915039","efd6a5",3],
+  plume:["639787","f9ecbb","687278","eee9d9",3],
+  tourbe:["304a43","8b9961","253946","94a69f",6],
+  ardoise:["273356","8199ad","273150","d7d4be",6],
 };
 const palette=Object.values(milieux).map(v=>v.slice(0,4).map(s=>s.match(/../g).map(c=>parseInt(c,16))));
 const liste=Object.keys(milieux);
 const indice=s=>{const k=liste.indexOf(s);if(k<0) throw Error("Milieu inconnu "+s);return k;};
 const familles=Object.values(milieux).map(v=>v[4]);
 
+// Une même phase pour la courbure du terrain et les épis vus depuis le ciel.
+function plis(x,y){
+  return (y-.24*x+129*sin(x/500+y/1100)+92*sin(y/391)
+    +57*sin((x+y)/287)+65*cos(y/371-x/498)+97*cos(x/274-y/769))/49;
+}
 function bruit(sel){
   const t=new Float32Array(512*512),h=alea(sel);
   for(let i=0;i<t.length;i++) t[i]=h(-1,1);
@@ -118,6 +127,9 @@ function champ(d) {
       if(["sources","source","gorge"].includes(p.dessin)) routes[k]=min(routes[k],u-r);
     });
   }
+  if(d.etage===65)for(const [type,w,p] of d.formes){
+    if(["aile","rempart"].includes(type))trait(terres,p,w*.57,45,20,true);
+  }
   for(const [mode,w,H,p] of d.massifs){
     const dist=F(1e6);
     trait(dist,p,0,w*1.6,max(w*.52,110));
@@ -160,6 +172,7 @@ function champ(d) {
     });
   }
   const {niveau,force:ampleur,bois}=d.sol;
+  const cours=d.sites.filter(p=>p.dessin==="cour"&&d.etage===65);
   parcourir(-R,-R,R,R,(x,y,k)=>{
     const dx=noise(x/1280+17,y/1280)*244+noise(x/282,y/282)*44;
     const dy=noise(x/1050,y/1050-81)*222+noise(x/267-991,y/267)*42;
@@ -171,8 +184,25 @@ function champ(d) {
     const distance=eau[k];
     const col=lisse((routes[k]+2)/(crag[k]>.1?88:24));
     let forme=brut-(1-col)*cime[k]*.67;
+    if(d.etage===36){
+      // Crêtes longues et dissymétriques, adoucies à l'approche des rues.
+      const pli=plis(x,y)+.34*grand;
+      const hauteur=1-abs(sin(pli*.5));
+      forme+=(9+19*lisse(.33+grand+moyen))*hauteur*hauteur*lisse((routes[k]+7)/97)*lisse((hypot(x-300,y+400)-280)/160);
+    }
     const rivage=lisse(max(0,distance)/max(42,min(195,forme*1.1+15)));
     z[k]=borne(melange(1,forme,rivage),-50,569);
+    // La grille porte les fonds à ciel ouvert des trois cours.
+    // Les murs et les marches détaillées appartiennent au plan rapproché.
+    if(d.etage===65)for(const p of cours){
+      const bord=max(abs(x-p.x),abs(y-p.y))-p.rayon;
+      if(bord>83)continue;
+      terres[k]=min(terres[k],bord-48);
+      const fond={haute:48,moyenne:30,basse:12}[p.id];
+      const mur=melange(fond,63,lisse((bord+18)/30));
+      z[k]=melange(mur,z[k],lisse((bord-61)/22));
+      crag[k]=max(crag[k],lisse((40-abs(bord))/30));
+    }
     // Une coupure sombre à huit pans autour du terre-plein du palais.
     // Les deux tabliers sont superposés à ce fond de terrain.
     if(d.etage===100){
@@ -189,11 +219,26 @@ function champ(d) {
     const tache=.43*noise(u/290+66,v/310)+.29*fin+.21*finesse+.08*grain+.19*grand-.22*moyen;
     let dens=bois/100;
     if(type[k]!==fond) dens=melange(dens,[0,.82,.71,.22,.11,.44,.03,.04,.27,.25][familles[type[k]]],force[k]);
-    densite[k]=borne((dens+tache-.345)*1.55);
+    densite[k]=d.etage===66?0:borne((dens+tache-.345)*1.55);
     rug[k]=grain;
     frange[k]=famille;
     sec[k]=lisse((min(routes[k],terres[k])-2)/14);
   });
+  if(d.etage===66){
+    // L'extrados est approché par un demi-ovale. Les épaisseurs, l'intrados
+    // et les volumes sous les toits restent indéterminés. La maille des rues
+    // sera redressée après celle des berceaux.
+    for(const [type,w,[[x,y],[u,v]]] of d.formes){
+      if(type!=="voute")continue;
+      const r=w/2,long=hypot(u-x,v-y),c=(u-x)/long,s=(v-y)/long;
+      parcourir(min(x,u)-r,min(y,v)-r,max(x,u)+r,max(y,v)+r,(a,b,k)=>{
+        const arc=abs((a-x)*s-(b-y)*c),avance=(a-x)*c+(b-y)*s;
+        if(arc>r||avance<0||avance>long)return;
+        z[k]=max(z[k],17+43*sqrt(1-(arc/r)**2));
+        terres[k]=-1;
+      });
+    }
+  }
   // Un emplacement par cellule. Le voisinage peut être redessiné sans déplacer le couvert.
   const semis=new Uint8Array(nb),pente=F(),soleil=F();
   for(let j=0;j<N;j++) for(let i=0;i<N;i++){
@@ -206,7 +251,7 @@ function champ(d) {
     for(let a=1;a<min(i,j,30);a+=a<5?1:3)
       ombre=max(ombre,borne((z[k-a*N-a]-z[k])/(a*14)-.51));
     soleil[k]=borne(.77+.24*lum-.32*ombre,.41,1.32);
-    if(x*x+y*y>(R-11)**2||eau[k]<6||terres[k]<8||routes[k]<8) continue;
+    if(x*x+y*y>(R-11)**2||eau[k]<6||terres[k]<8||routes[k]<8||d.etage===66) continue;
     const [a,b,rand]=graine(i,j,d.etage);
     const d0=rand/65536, d1=(hache(i,j,711)>>>16)/65536;
     const taux=(d.etage===27?0:densite[k])*sec[k]*lisse((.86-m)*1.55)*(1-.62*crag[k]);
@@ -284,6 +329,31 @@ function peindre(d,ch,out) {
       // Au sud de Floria les bandes épousent la pente et s'interrompent
       // sur les rochers. Le centre de la clairière reste dégagé.
       let bande=0,teinte;
+      // Les courbes de niveau servent ici de guide aux terrasses, la terre
+      // retournée alterne avec des rangées de feuilles et des murs de craie.
+      if(d.etage===10){
+        const r=hypot((x+2270)/1.44,y+1190);
+        const plaine=lisse((1230-r)/300)*(1-penteForte)*(1-cour)*lisse(shore/50);
+        if(plaine>0){
+          const u=(y-.17*x+1130+sin(x/360)*67+g1*8)/84;
+          const v=u-floor(u),i=floor(u);
+          const j=floor((x+.16*y+1210+sin(i)*43)/162);
+          const actif=hache(i,j,10)%5;
+          teinte=v<.08?[248,219,179]:actif===0?[174,89,55]:actif<3?[171,169,66]:[85,132,52];
+          bande=plaine*(.58+sin(v*PI*17)*.09+grain*.08);
+        }
+      }
+      if(d.etage===36){
+        // Les graines occupent le versant éclairé du pli. Le fin liseré
+        // change de couleur dans les creux sans peindre d'eau sous la prairie.
+        const ang=plis(x,y);
+        const lit=ang+g1*.51+.22*grain+.44*noise(x/194,y/124);
+        const pic=1-abs(sin(.5*(lit+.13)));
+        const duvet=lisse(1.33-abs(sin(lit*1.65))*2.2);
+        const cote=min(1,lisse(pic*1.45-.17)+duvet*.15);
+        teinte=cote>.64?[249,246,217]:cote>.37?[187,213,181]:[63,135,118];
+        bande=lisse((hypot(x-300,y+400)-300)/215)*(.21+.36*pic+.19*duvet)*(1-bois)*(1-cour)*(.88+.25*grain)*(.29+.78*lisse(.55+noise(x/531,y/314)));
+      }
       if(d.etage===47){
         const dist=hypot(x,y-2230),colline=lisse((965-dist)/330)*lisse((dist-32)/52);
         let q=dist/74+noise(x/410,y/320)*2.1+noise(x/130,y/160)*.36+grain*.32;
@@ -344,6 +414,14 @@ function altimetrie(d,ch){
   let pic=1;
   for(let k=0;k<z.length;k++)if(((k%N)*10-R)**2+(floor(k/N)*10-R)**2<=R*R)pic=max(pic,z[k]);
   for(let k=0;k<z.length;k++)z[k]=1+(z[k]-1)*min(1,(haut-1)/max(pic-1,1));
+  if(d.etage===65)for(const p of d.sites.filter(q=>q.dessin==="cour")){
+    // Conserver les cotes choisies pour le bâti malgré l'arrondi du paysage.
+    const bas={haute:48,moyenne:30,basse:12}[p.id];
+    for(let k=0;k<z.length;k++){
+      const bord=max(abs(k%N*10-R-p.x),abs(floor(k/N)*10-R-p.y))-p.rayon;
+      if(bord<=13)z[k]=melange(bas,63,lisse((bord+18)/30));
+    }
+  }
   function palier(x,y,cible,plat,raccord,ville=false){
     const c=plat+raccord;
     const i0=max(0,floor((x-c+R)/10)),i1=min(N-1,ceil((x+c+R)/10));

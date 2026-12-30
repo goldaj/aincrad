@@ -1,7 +1,7 @@
-<!-- édition-2d:4b662f4f55dd54ec -->
+<!-- édition-2d:dc48da071a164262 -->
 # Aincrad · Plateau 100 · Le palais rouge
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/100.md) · [Schéma documentaire](../100.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/100.md) · [Schéma documentaire](../100.md) · [Registre du dessin](donnees/README.md)
 
 Un chemin clair traverse la couronne verte vers la masse rouge du palais. La terrasse centrale se détache derrière une coupure sombre. Au-dessus des arcades, une haute flèche domine une aile basse et deux tours étroites. Ici s’arrête la montée.
 

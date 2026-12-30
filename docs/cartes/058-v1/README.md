@@ -1,7 +1,7 @@
-<!-- édition-2d:0f6cb7dde8e3228b -->
+<!-- édition-2d:fc311aa4caf229c4 -->
 # Aincrad · Ancien témoin du 058 · Hors série · La route de l’ancien récit
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/058.md) · [Schéma documentaire](../058.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/058.md) · [Schéma documentaire](../058.md) · [Registre du dessin](donnees/README.md)
 
 > **Attribution écartée.** La [carte du 055](../055-v1/README.md) porte la montagne retenue. Cette étude de la version anglaise MEAN4 n’établit aucun raccord. Voir [D107](../../divergences.md#d107).
 

@@ -1,7 +1,7 @@
-<!-- édition-2d:a3502a5b6248a292 -->
+<!-- édition-2d:8eef5f6ee036b809 -->
 # Aincrad · Plateau 003 · La forêt des trois troncs
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/003.md) · [Schéma documentaire](../003.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/003.md) · [Schéma documentaire](../003.md) · [Registre du dessin](donnees/README.md)
 
 Suivez les rais d’or jusqu’à Zumfut, puis remontez vers l’ouest. Il n’y a qu’une brèche dans la chaîne. Au-delà s’ouvre la vallée de Dessell.
 

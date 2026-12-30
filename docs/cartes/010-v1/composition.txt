@@ -1,0 +1,95 @@
+titre|La vallée des toiles rouges
+accroche|Un éclat de métal sous un auvent. De l’autre côté de la rue, une tache rouge court jusqu’à la crête. Remontez la piste de la couleur, des cuves fumantes aux racines fraîchement sorties de terre.
+choix|La ville et un étal d’armes tiennent en quelques mots dans le tome 2. L’anglais mentionne les rues commerçantes. J’invente une chaussée large et l’ouvre sur le pont pour que le trafic passe devant l’étal. La mention agricole de l’animé a suggéré des parcelles hors des murs. J’ai inventé la garance, toute la filière de teinture et la vallée en gradins. Le château de la bêta reste hors du plan.
+reserve|Depuis la chaussée, garder le fil de la lame sur le velours et la toile claire à gauche du regard vers le pont. Dégager l’axe entre les séchoirs et les toits. Essayer de près la transparence et les ombres mobiles du tissu, les marches des cultures et le reflet des cuves à la tombée du jour. Raccorder le chemin sec et le quai bas sans dévers brutal.
+sol garance 17 30 18 tuile
+p seuil 1920 3770 seuil 12 1 11/0 -|Porte du neuvième|Une poussière rouge colore le bas des deux battants de chêne.
+q seuil|L’escalier terminal est un principe de circulation du château.|Le débouché reprend l’aplomb choisi pour la tour du 009. Rien ne fixe cette arrivée au sud-est dans l’œuvre.
+p ville -900 630 damier 341 1 7/8 1|Ville principale|Des façades à colombages et des toits de terre cuite s’étagent entre deux portes de craie.
+q ville|Le souvenir du tome 2 situe une vente en ville. La lecture anglaise précise les rues commerçantes.|Je place la ville à l’ouest d’un gué devenu pont et l’organise autour d’une rue traversante assez large pour des marchands de passage.
+p etal -825 623 etal 3 2 9/13 1|L’étal d’armes|Un auvent ivoire, trois fourreaux superposés et une lame sur du velours lie-de-vin. Une broche permet de replier les pieds de la table.
+q etal|Un étal d’armes dans la ville est le seul commerce que décrit le souvenir de la série principale.|Un étal peut se déplacer. Je réserve un renfoncement le long de la chaussée, à portée de vue de la porte, sans lui attribuer de boutique ni de forge.
+p mail -690 630 val 34 3 8/7 ~1|Rue des marchands|Des lés rouges sont tendus de pignon en pignon. Leur ombre traverse le caniveau médian.
+q mail|La traduction anglaise emploie le pluriel pour les rues commerçantes.|Un premier axe entre les portes distribue des rues plus étroites. Son orientation et sa largeur sont libres.
+p champs -2380 -1040 val 180 1 3/0 ~2|Les terres cultivées|Trois terrasses aux murets de pierre blonde, un sentier de terre rouille et un cabanon aux volets jaunes.
+q champs|Le tableau du journal d’AJ03 donne une indication liée à l’agriculture. Il ne montre aucun paysage du dixième.|J’en déduis la possibilité de terres cultivées hors de la ville. Ni la plante, ni la taille, ni le lieu des parcelles ne sont connus.
+p racines -2530 -1120 sillons 30 2 0/0 !|Planches de garance|Sur un mur sec, une corbeille laisse pendre un écheveau de racines rouges. Le sol conserve les empreintes des paniers enlevés.
+p sechoirs -1260 -720 cadres 96 1 0/0 !|Le grand étendage|De hauts cadres de mélèze suivent les courbes du versant. L’ouverture centrale laisse paraître la ville entre deux nappes d’écarlate.
+p cuves -260 230 teinturerie 23 1 0/0 !|L’atelier des trois cuves|Trois cercles de bois noir entourent une aire de brique humide. Une poulie passe au-dessus du bain le plus proche de la rue.
+p pont 540 630 vue 45 2 0/0 !|Pont de la navette|Les refuges ménagés dans les piles alternent d’un côté à l’autre. On y voit les fils teints rincés en aval.
+p foulon 1530 -680 moulin 16 1 0/0 !|Le foulon sec|Des maillets actionnés par les ailes du moulin battent le drap dans une auge profonde. La laine sèche sur le mur du jardin.
+p carriere -3170 930 val 84 1 0/0 !|Les marches de craie|Des blocs blancs encore attachés à la falaise forment des marches géantes. Une rampe plus douce en longe les nez de pierre.
+p cardes -2180 2100 hameau 125 1 0/0 !|Hameau des chardons|Des brassées de tiges sèches sont protégées par de longues avancées de toit. Les têtes hérissées servent à gratter la laine.
+p longue -2900 2890 vue 24 2 0/0 !|La longue fenêtre|Une entaille dans le talus cadre la pointe de chaque séchoir au-dessus des toits, mais cache le reste de la pente.
+p rouet -3840 -80 val 44 2 0/0 !|L’épingle du rouet|Le sentier fait demi-tour au-dessus d’une combe comblée de laine de roche couleur de miel.
+p linge -3240 -2300 hameau 106 2 0/0 !|La blancherie haute|Sur les prés très courts, des toiles écrues sont maintenues au sol par de minuscules pierres rondes.
+p nuancier -1510 -3030 val 64 1 0/0 !|Le jardin des mordants|De petits échantillons pendent sous les tuiles d’un préau. Chaque rangée passe du rose corail à une teinte presque noire.
+p ruban 70 -3920 vue 42 2 0/0 !|Source du Ruban|Sous les genêts, un filet d’eau surgit entre deux plaques de craie superposées. Une rigole l’amène vers le fond de la vallée.
+p lavoir 340 -2160 val 25 1 0/0 !|Le lavoir à claire-voie|Des dalles cannelées penchent vers un bassin de rinçage. La grille de bois qui ferme le bief retient des brins de fil.
+p fils 2160 -2990 bourg 157 1 0/0 !|Le quartier des câbliers|Quatre rues filent sur la pente. On pouvait y tordre d’un seul tenant les longs cordages des étendoirs.
+p eperon 3660 -1630 pic 54 2 0/0 !|L’éperon du fuseau|Une lame de craie sépare les pâtures des terres ocres. Par vent d’ouest les toiles semblent disparaître derrière leur montant.
+p ocre 3120 110 val 80 1 0/0 !|Les fosses d’ocre|Des excavations peu profondes strient le versant. Les marches les plus basses ont la couleur des tuiles de la ville.
+p relais 2140 1640 bourg 195 1 0/0 !|Les Balles rondes|Le bourg a poussé autour de deux cours où l’on charge les rouleaux d’étoffe. Des goulottes de chêne relient les greniers à la chaussée.
+p lin 830 2570 val 100 2 0/0 !|Le peigne de lin|Une haie de dents en bois jaillit des herbes blondes. De près, le soleil en révèle les fibres accrochées.
+p pieds -740 3560 val 70 1 0/0 !|Les pieds dans l’eau|Après le dernier coude, on redescend jusqu’à la berge. Des centaines de pierres plates forment des sièges au ras de la rivière.
+p tour 3540 2050 tour 52 1 6/0 -|La tour à la lisière|Une bande d’enduit vermeil monte le long du mur, s’interrompt à chaque fenêtre et reprend sur le créneau du dessus.
+q tour|La progression ordinaire d’un plateau au suivant suppose un accès terminal.|Je le place à l’écart de la ville, sur la levée de l’est. L’aplomb proposé laisse la place à un débouché sur le 011.
+n etal|Étal en ville
+ecarter|Château des Mille Serpents|La fin de la bêta ne donne ni adresse ni forme à la tour du dixième après le lancement.
+r chemin 8 seuil 1650,3260 lin 70,2280 -400,2110 -900,1600 -900,1020 ville|Les granges du sud
+r chemin 6 ville -900,100 -1030,-290 sechoirs -1750,-960 champs racines -2890,-1620 linge|La montée aux racines
+r rue 5 mail -690,230 -430,230 -332,230 cuves -210,630|L’heure des bains
+r sentier 4 -1030,-290 -510,-270 -380,179 -332,230 cuves|Le raccourci des teinturiers
+r chemin 6 ville -1510,630 -2180,390 carriere -2540,1650 cardes -1380,2060 -900,1600|La route des chardons
+r sentier 3 carriere -3690,540 rouet -3550,-710 racines|La corniche des paniers
+r sentier 4 cardes longue -1990,3170 pieds -480,2880 70,2280|Les sentes de la basse vallée
+r sentier 4 linge -2480,-2960 nuancier -980,-2520 -1080,-1600 sechoirs|Le chemin des échantillons
+r chemin 5 nuancier -740,-3440 ruban 1130,-3540 fils 1710,-2230 lavoir -330,-1500 -1080,-1600|Les cordes et les sources
+r chemin 6 lavoir 1010,-1320 foulon@1497,-648 1960,-310 1730,140 1180,630|Le passage du foulon
+r sentier 4 fils 3030,-2400 eperon 3300,-720 ocre 2630,760 relais|Le sentier des terres colorées
+r chemin 5 ocre 2590,-290 1960,-310|Le talus des tuiliers
+r rue 10 ville etal@-825,630 mail -460,630 -210,630 pont 1180,630|La grand-rue
+r chemin 9 1180,630 1680,970 relais 2760,1800 tour|La levée de l’est
+t 1 13 14|De la porte au fil rouge
+t 2 8|Au-delà des étendages
+e 42 130,-3900 -220,-3390 90,-2880 -180,-2230 280,-1480 640,-1030 420,-450 540,630 320,1410 -90,1900 -290,2680 -990,3610 -1410,4650
+m colline 1540 120 -3270,-2130 -2210,-1520 -1310,-1190
+m talus 725 56 -3370,-430 -3420,1160
+m crete 650 161 -4150,-720 -3960,520 -3240,1640 -3100,2630
+m colline 900 106 -1640,-3910 -990,-3290
+m crete 664 117 1720,-3980 2880,-2930 3750,-1490
+m colline 894 65 2300,-1380 3370,157 3810,1650
+m table 468 39 3330,2020 3660,2150
+m colline 1250 68 670,3890 1390,3800
+m talus 617 36 -2100,2950 -1720,3670
+z craie -3370 720 1430 720 -68
+z foret -2430 2090 920 760 -25
+z verger -2230 -1010 1540 930 14
+z craie -2250 -3420 1600 670 -44
+z pres -340 -2630 980 470 20
+z foret 1830 -2970 1360 930 23
+z craie 3520 -1730 1110 560 -61
+z cuivre 3320 -250 1350 790 -41
+z pres 2030 1660 1500 990 42
+z jonc -470 3170 940 640 -60
+z foret 700 4180 1010 530 2
+z jardin -1970 370 760 340 -4
+h ville 30 452 160
+h cuves 19 42 55
+h sechoirs 54 141 140
+h racines 67 155 150
+h relais 42 213 126
+h fils 68 178 98
+h cardes 47 142 122
+h linge 69 132 131
+h tour 61 74 154
+f haie 3 -2650,-1160 -2540,-1198 -2310,-1185
+f haie 3 -2650,-1220 -2540,-1258 -2310,-1245
+f haie 3 -2650,-1280 -2540,-1318 -2310,-1305
+f parterre 2 -1640,-2980 -1560,-2990 -1480,-3010
+f arcade 4 -1180,649 -940,649
+f arcade 4 -742,649 -580,649
+v etal|Le premier éclat|À l’ombre de l’auvent de toile, le fil d’une lame accroche le jour. Un reflet rouge court sur l’acier quand les tissus de la rue se soulèvent.
+v sechoirs|Les rideaux de la vallée|Un lé se décolle de la rangée et ouvre une fenêtre sur la ville. En remontant la pente, les toits semblent glisser d’un cadre à l’autre.
+v racines|D’où vient le rouge|Là-haut, la terre paraît toute verte. C’est en s’approchant de la corbeille sur le muret qu’on découvre la couleur cachée sous les feuilles.
+v cuves|La dernière levée|La poulie remonte un drap lourd au-dessus de la vapeur. Le jour finit, et la brique mouillée reste encore toute rouge.
