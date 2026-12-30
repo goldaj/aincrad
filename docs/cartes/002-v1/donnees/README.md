@@ -4,6 +4,8 @@
 
 Le centre du disque est le point (0, 0). X augmente vers l’est, Y vers le sud et Z vers le haut. Les coordonnées sont en mètres. Le nord en haut, la position des bourgs sur la dalle et l’altitude zéro au pied de la tour sont des **conventions du projet**. Les coordonnées entre deux plateaux partagent un aplomb. Chaque Z reste local à un plateau.
 
+**Référence comparative manga · 30 décembre 2026.** [Progressive 3, ch. 010.5 et début 011, aperçu officiel Sony p. 8–28](https://ebookstore.sony.jp/title/10111687/id/LT000030205000416870/) : rue pavée, façades maçonnées à baies étroites, auberge avec comptoir, casier et escalier à balustres, chambre à planches et pans apparents. Aucun nom de bâtiment ou position attesté dans ces plans, pas de transposition au tracé d'Urbus déjà en cours. [Analyse de la provenance](../../../sources/mangas.md#progressive-manga-3--ch-0105-et-ouverture-011-aperçu-japonais-sony).
+
 ## Choix géographiques
 
 La carte adopte une géographie unique. Les codes L renvoient à [lectures.csv](lectures.csv), les C à la [table des mesures](../../cotes.md#étage-002) et les F aux [contributions de lecteurs](../../lecteurs.md#étage-002). Les écarts D sont des dossiers de comparaison. Certains signalent seulement une information à préciser.
