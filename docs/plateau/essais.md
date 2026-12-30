@@ -79,6 +79,16 @@ Le trajet souterrain mesure les appuis, les franchissements et la succession des
 Le relevé des formes d’appui et la relecture personnelle de l’image sont complémentaires. La mine inondée reste une proposition de décor du 005. Le village autour de l’ouverture reste à réaliser à ce stade. Aucune validation au casque ou du propriétaire dans cette série.
 
 
+### Les maisons de Mananarena et la galerie de pesage
+
+État après le lot du [village étagé](passages.md#les-gradins-de-mananarena), dans la copie d’essai du raccord au 004. Les visites passent par le contrôle isolé. Les principes retenus des tutoriels Godot sur les [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) et les [MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) servent ici à séparer les deux plans de marche des vingt-cinq nez de marche et à regrouper par voisinage les travées qui se répètent.
+
+- Pour les 240 emprises, contrôle du sol en façade, 51 vérifications de marche et 43 contrôles de prises de vue. Les vues en plongée ont montré un panorama derrière un toit et des talus sans retour de maçonnerie.
+- Après la galerie de pesage, 12 contrôles à pied, puis 27 contrôles au droit des quatre volées et du grenier. Les quatre départs `--karluin --vues=610,653,654,611 --carte --revers --album` ont donné 67 contrôles sans écart. Rapprochement de la lisse pour la vue vers le nord et déplacement en biais pour voir les deux plateaux de la balance. Ces deux retouches ont été relues parmi 15 vues de travail, à l’œil et en vol, 46 contrôles réussis.
+- Première passe des escaliers de rue avec 19 écarts. La lèvre haute de la dernière marche s’arrêtait au-dessus de la fin de la pente. Après prolongement jusqu’au replat, 48 escaliers et 304 soutènements. La [série de marche](../../jeu/rendu/visite_karluin.gd) `--karluin --trajets --rues --voies=3,cuvette,cote_nord,rue_31,rue_32,rue_33,rue_34,rue_35,rue_36,rue_37,rue_38,rue_39,rue_40,rue_41,rue_42,rue_43,bascule,chevalement` donne 57 contrôles sans écart. Dix-huit trajets dans les deux sens, 15 980,80 m cumulés avec recouvrements, zéro choc, perte d’appui ou rattrapage. Plus grand pas vertical de 5,14 cm. La montée jusqu’à la lisse prend 116,79 m à l’aller, 116,74 m au retour.
+- La conduite d’essai distingue les défauts de franchissement et ceux de la composition. Les cours, la végétation, le café et les liens avec le paysage restent en chantier.
+
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

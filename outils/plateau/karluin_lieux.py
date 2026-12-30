@@ -20,7 +20,7 @@ POSES = {
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
     "vieux": (1260.,49.,3573.,1260.,3520.,.165),
     "remontee": (-243.87,32.,360.48,-240.,340.,.179),
-    "mananarena": (0.,30.,270.,0.,0.,-.114),
+    "mananarena": (.38,53.4,271.061,0.,0.,-.213),
     "mine": (0.,9.,33.2,0.,0.,.244),
     "cafe": (151.,21.6,-79.,145.,-84.,.018),
     "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.066),
@@ -90,6 +90,10 @@ AUTRES = [
      "L’eau remue à quelques doigts des traverses. Des coulées de cuivre se perdent sous la jetée, en direction du puits de mine."),
     ("verrier","Le balcon du verrier",vue(.051,-.16,-117.74,(-.09,-106.14),-.251),
      "Au-dessus de la rive, les anciens essais de verre occupent encore la table de taille. Le petit escalier passe derrière la vis de cuivre."),
+    ("bascule","La bascule",(-40.216,30.,273.79,-13.6,275.83,.354),
+     "Sur le rebord de Mananarena, les galeries de pesage accueillent les charges de la carrière. Le grand escalier monte à la terrasse au-dessus du bourg."),
+    ("pesons","Le grenier des pesons",(-3.283,53.4,275.243,1.51,279.74,.073),
+     "À l’abri des larges débords de cuivre, les poids et la balance de l’atelier sont restés sur le dernier plancher. La vue s’ouvre sur le bourg minier au nord."),
 ]
 
 
@@ -113,6 +117,9 @@ def parcours(d):
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
     fosse(d,ajouter)
+    ajouter("bascule",30.785,[(-43.,273.),(-29.,273.),(-12.,273.),(-7.,273.),
+             (10.,273.),(14.3,273.),(14.3,276.),(14.3,284.8),(14.3,287.25),
+             (10.,287.25),(-3.,287.25),(-7.3,287.25),(-7.3,271.061),(.38,271.061)])
 
 
 def cadrage(salle,pose):

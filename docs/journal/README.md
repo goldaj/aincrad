@@ -491,6 +491,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 21 h 21** — La visite depuis la rive et le balcon révèle une roche posée en travers de l’établi, absente des collisions. Ajoute quatre [contrôles sur les triangles visibles](../../outils/plateau/karluin_gabarits.py), dégage l’atelier et la visée entre les piliers et différencie les postes du verrier.
 
+- **Assistant, 21 h 42** — Place les [240 maisons de la cuvette](../plateau/passages.md#les-gradins-de-mananarena), l’escalier de pesage et le panorama de la bascule au sud. Après les premiers essais dans les deux sens, prolonge les paliers hauts des quarante-huit escaliers des rues. [Nouvelle marche de contrôle](../plateau/essais.md#les-maisons-de-mananarena-et-la-galerie-de-pesage) sans accroc. Le café, les abords et la suite du plateau restent en fabrication.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

@@ -8,7 +8,7 @@ const GROUPES={
 	"Logis":[42,43,44,6],
 	"Galeries":[30,31,32,33,34],
 	"Tunnel":[35,36,37,38,39,40,41],
-	"Bourg":[8,9,10,11],
+	"Bourg":[8,52,53,9,10,11],
 	"Mine":[45,46,47,48,49,50,51],
 	"Prés":[12,13,25],
 	"Occident":[21,26,22],
@@ -59,6 +59,8 @@ static func presenter(m:Control,dedans:bool) -> void:
 
 static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 	var p:Dictionary=c.plan
+	if not sous and c.pas<5.:
+		Plan.bandeaux(c,p.detours.bascule,maxf(1.81,2.7/c.pas),Color("efbb77"))
 	if sous:
 		var lac:Vector2=c.localiser(Vector2(p.bassin[0],p.bassin[1]))
 		c.draw_circle(lac,26.82/c.pas,Color("214d61"))

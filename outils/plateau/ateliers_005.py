@@ -14,6 +14,9 @@ SCENES_005 = {
     "tabletiers": "LogisDesTabletiers005",
     "mine": "Chevalement005",
     "filons": "LacDesFilons005",
+    "corons": "MaisonsDeMananarena005",
+    "bascule": "GrandeBascule005",
+    "gradins": "ContrefortsDeLaMine005",
 }
 
 

@@ -802,6 +802,15 @@ Tout le [parcours sous les treuils](../../outils/plateau/karluin_fosse.py) est u
 La [carte en jeu](../../jeu/interface/carte_karluin.gd) et la mini-carte changent de niveau sous le tablier. Sur le fond sombre, le trait le plus clair mène au balcon. La teinte verte de la nappe et les dédoublements des [aiguilles](../../jeu/plateau/quartz_karluin.gdshader) relèvent du dessin de la mine, sans lien avec le cristal noir du dernier niveau de la tour.
 
 
+### Les gradins de Mananarena
+
+Les [240 maisons](../../sources/plateau/MaisonsDeMananarena005.blend) suivent les emprises de la V1. La rue sert de repère aux portes et aux auvents. En montant, on rencontre successivement le bord du puits, les maisons basses puis les ateliers et les logis de hauteur variable. Les cinq anneaux se situent à 9, 13,2, 17,4, 21,6 et 25,8 m. Le rang de crête prend appui à 30 m. Le détail des façades, la couleur des boiseries, les croisillons, les devantures, les tabliers et leurs échantillons de roche sont des choix de dessin. Les appuis et les ferrures suivent la [même transformation](../../outils/plateau/karluin_corons.py), avec des portées de visibilité distinctes. Les maisons ordinaires restent fermées.
+
+Les [contreforts](../../sources/plateau/ContrefortsDeLaMine005.blend) tiennent les terres avec de la pierre et des rondins. Quarante-huit escaliers prennent le relais des rues. Les [autres traversées](../../outils/plateau/karluin_gradins.py) restent en pente là où les axes se rapprochent. Garder les paliers, les sorties des étals et les abords des embranchements libres pour de futures activités. Le dessin des volées suit les ressauts du relief. Le dernier palier dépasse le sommet apparent de la côte pour rejoindre son plan horizontal.
+
+Au sud, la [grande bascule](../../sources/plateau/GrandeBascule005.blend) est un ajout du projet. Les quatre volées filent le long de la façade, tournent à l’est et reviennent sur la galerie ouverte. À 53,4 m d’altitude, les plateaux de cuivre et les poids d’étalonnage s’abritent sous la charpente. La lisse nord donne sur l’ensemble de la carrière. Le départ **Mananarena** se trouve sur ce balcon. Le parcours à pied commence au repère **La bascule**. Laisser au moins une travée de circulation en bordure des appareils. Leur usage et les pièces derrière les fenêtres restent à définir.
+
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.
