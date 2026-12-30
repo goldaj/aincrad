@@ -872,10 +872,18 @@ LIMITE = 9.63
 LINTEAU = 2.92
 LOGE = 10.731
 PORTE = 0.708
+# Des hauteurs indépendantes des divisions d'arc et des allées.
+RANGS = 14
+PAS_GRADIN = 2
+HAUT_COLONNADE = 4.32
+
+
+def hauteur_degre(voie):
+    return HAUT_COLONNADE / (RANGS * (PAS_GRADIN if voie else 1))
 
 
 def tribune_laterale():
-    """Terrasse sur la voûte, puis seize marches accolées au piédroit."""
+    """Terrasse sur la voûte, puis dix assises accolées au piédroit."""
     for j in range(13):
         ri = 9.248 + j * 0.721
         re = ri + 0.721
@@ -883,21 +891,24 @@ def tribune_laterale():
         for k in range(5):
             a = 1.493 + k * 0.044
             yield ri, re, 2.71, h, a, a + 0.044
-    for j in range(16):
-        ri = 11.726 + j * 0.442
-        yield ri, ri + 0.442, -0.18, 0.673 + 0.217 * j, 1.344, 1.497
+    # Même cercle et même hauteur que chaque banc voisin. Le quatrième
+    # rang laisse encore la largeur du passage sous la tribune latérale.
+    for j in range(4, RANGS):
+        ri = 8.94 + 12.18 * j / RANGS
+        re = 8.94 + 12.18 * (j + 1) / RANGS
+        yield ri, re, -0.18, HAUT_COLONNADE * (j + 1) / RANGS, pi * 0.429, 1.493
 
 
 def degres():
     """Anneaux de pierre des gradins, en commun entre Blender et les collisions.
 
-    Les cinq escaliers font chacun 1,43 m au premier giron. Trois marches de
-    16 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
+    Les cinq escaliers font chacun 1,43 m au premier giron. Deux marches de
+    15,43 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
     """
     a = -pi / 2
     # Les vomitoires, l’axe d’entrée et les décrochements entre les sièges
     # donnent les cinq axes. Les deux demi-couronnes sont asymétriques.
-    axes = [-80.412, -49.723, 8.147, 49.48, 69.41]
+    axes = [-80.412, -46.884, 8.147, 50.367, 69.41]
     bornes = [t * pi / 180 - 0.08 for t in axes] + [pi * 0.429]
     galerie = 0
     for i in range(29):
@@ -908,11 +919,11 @@ def degres():
         else:
             restant = (galerie * 6 + 2 if galerie < 5 else 29) - i
             b = a + (bornes[galerie] - a) / restant
-        n = 27 if voie else 9
+        n = RANGS * PAS_GRADIN if voie else RANGS
         for j in range(n):
             ri = 8.94 + 12.18 * j / n
             re = 8.94 + 12.18 * (j + 1) / n
-            h = 4.32 * (j + 1) / n
+            h = HAUT_COLONNADE * (j + 1) / n
             yield ri, re, h, a, b, i, j, voie
         a = b
 

@@ -27,6 +27,7 @@ var ressources: Array
 var noms := PackedStringArray()
 var banques := PackedStringArray()
 var escaliers := {}
+var tribune:Dictionary = {}
 var palettes := {}
 var rues:=preload("res://plateau/soleil_de_rue.gd").new()
 var chargements := {}
@@ -79,6 +80,7 @@ func initialiser(paysage: Node3D) -> void:
 		_signaler("archive incomplète")
 		return
 	catalogue=index
+	tribune=index.get("tribune",{})
 	secteurs=index.secteurs
 	ressources=index.ressources
 	noms=PackedStringArray(index.noms)
@@ -90,6 +92,43 @@ func initialiser(paysage: Node3D) -> void:
 		bornes_min.push_back(Vector3(b[0],b[1],b[2]))
 		bornes_max.push_back(Vector3(b[3],b[4],b[5]))
 	set_process(false)
+
+func palier_theatre(p:Vector3) -> float:
+	# La capsule et l'arrivée en plan lisent le même dessin. La voûte
+	# latérale reste un passage au niveau de la rue.
+	if tribune.is_empty(): return -INF
+	var o:Array=tribune.origine
+	var q:=Vector2(p.x-o[0],p.z-o[2]).rotated(-float(o[3]))
+	var h:=float(o[1])
+	var e:Array=tribune.estrade
+	var a:Array=tribune.acces
+	if absf(q.x)<float(e[0]) and q.y>=float(a[0][0]) and q.y<=float(a[1][0]):
+		var avant:=inverse_lerp(float(a[0][0]),float(a[0][1]),q.y)
+		var arriere:=inverse_lerp(float(a[1][0]),float(a[1][1]),q.y)
+		return h+float(e[3])*clampf(minf(avant,arriere),0.,1.)
+	if absf(q.x)<float(e[1]) and q.y>=float(e[2]) and q.y<=float(a[1][1]):
+		return h+float(e[3])
+	if q.y>0. or q.length_squared()<74.: return -INF
+	var angle:=atan2(q.x,-q.y)
+	for s:Array in tribune.secteurs:
+		var debut:=float(s[0])
+		var fin:=float(s[1])
+		if angle<debut or angle>=fin: continue
+		# La collision va d'une corde à la suivante. Mesurer un arc
+		# circulaire ici décalerait l'appui au milieu des grands secteurs.
+		var r:=q.length()*cos(angle-(debut+fin)*.5)/cos((fin-debut)*.5)
+		var b:Array=tribune.rampe
+		var plafond:=float(b[3])
+		if s[5]:
+			if r<float(b[0]) or r>float(b[2]): return -INF
+			var t:=clampf(inverse_lerp(float(b[0]),float(b[1]),r),0.,1.)
+			return h+lerpf(-.012,plafond,t)
+		if s.size()>6 and r<float(s[6]): return -INF
+		var rang:=1+floori((r-float(s[2]))/float(s[3]))
+		var y:=float(s[4])*rang
+		if rang>0 and y<=plafond+.0001: return h+y
+		return -INF
+	return -INF
 
 func regler(o: Dictionary) -> void:
 	options=o.duplicate()

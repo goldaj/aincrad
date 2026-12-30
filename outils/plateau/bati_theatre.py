@@ -7,7 +7,7 @@ de la ligne des sièges, restent communes à l'export et aux appuis de marche.
 from math import ceil, cos, pi, sin, sqrt, tau
 from random import Random
 
-from bati_plan import ACCÈS, LIMITE, PASSAGE, RIVE, SCENE, LOGE, PORTE, LINTEAU, degres
+from bati_plan import ACCÈS, LIMITE, PASSAGE, RIVE, SCENE, LOGE, PORTE, LINTEAU, degres, hauteur_degre
 from maillage import BLOC, BOIS, GRÈS, ÉMAIL, melange
 from profils import tour
 
@@ -59,7 +59,10 @@ def tailloir(m, k, graine):
     rng = Random(graine)
     b = [0.023 + 0.025 * rng.random() for _ in range(4)]
     if graine % 3 or graine in (10, 12):
-        b[graine % 4] += 0.179
+        b[graine % 4] += 0.172
+    if graine in (10, 11) and k > 0.98:
+        b[0] += 0.149
+        b[2] += 0.106
     trace = [
         (-0.36 + b[0], -0.39),
         (0.36 - b[1], -0.39),
@@ -79,14 +82,14 @@ def tailloir(m, k, graine):
         for p, q, teinte in ((bas, levre, "d3c7a6"), (levre, dessus, CREME)):
             m.face([p[i - 1], q[i - 1], q[i], p[i]], teinte, GRÈS)
     m.face(dessus[::-1], "f5ebc7", GRÈS)
-    if m.pres and graine % 5:
+    if m.pres and (graine % 5 or (k > 0.98 and graine == 10)):
         j = (2 * graine + 1) % 8
         u, v = dessus[j - 1], dessus[j]
         p, q = (t * k for t in (rng.uniform(-0.191, 0.191), rng.uniform(-0.145, 0.145)))
         u0 = (u[0] * 0.482 + v[0] * 0.518, 0.002 * k, u[2] * 0.482 + v[2] * 0.518)
         u1 = (p * 0.577 + u0[0] * 0.423, 0.002 * k, q * 0.344 + u0[2] * 0.656)
         u2 = (p, 0.002 * k, q)
-        m.courbe([u0, u1, u2], [0.005 * k, 0.003 * k, 0.0007 * k], "85734f", GRÈS, 4)
+        m.courbe([u0, u1, u2], [0.011 * k, 0.006 * k, 0.0014 * k], "85734f", GRÈS, 4)
     m.face(bas, GORGES, GRÈS)
 
 
@@ -170,7 +173,7 @@ def assise(m, ri, re, bas, h, a, b, ton, voie, indice):
     def pt(t, r, y):
         return r * sin(t), y, -r * cos(t)
 
-    bord = 0.026 if voie else 0.055
+    bord = 0.017 if voie else 0.035
     tranches = [
         (re, h, ton),
         (ri + bord, h, melange(ton, 1.053)),
@@ -196,8 +199,8 @@ def hemicycle(m):
     from bati_places import voussoir
 
     for ri, re, h, a, b, i, j, voie in degres():
-        base = -0.72 if j == 0 else h - (0.16 if voie else 0.48)
-        c = "d2c68d" if voie else "dacc91"
+        base = -0.72 if j == 0 else h - hauteur_degre(voie)
+        c = "beaf77" if voie else "dacc91"
         assise(m, ri, re, base, h, a, b, melange(c, 0.972 + 0.032 * sin(1.46 * i - 5.73 * j)), voie, i)
     n = m.echelle(104, 52, 32)
     for i in range(n):
@@ -206,15 +209,14 @@ def hemicycle(m):
         voussoir(m, 21.064, 21.748, 5.316, 5.56, a, b, CREME)
     for i in range(-10, 14):
         a = (-18.96 + 7.52 * i) * pi / 180
-        if i == 1:
-            a += 0.016
-        if i == -2:
-            a -= 0.007
+        # Le premier plan est dissymétrique, les quatre colonnes
+        # reprennent les descentes des dalles les plus proches.
+        a += {1: 0.001118, 0: 0.01552, -1: 0.020124, -2: 0.032015}.get(i, 0.0)
         with m.repere(a=a):
             m.bloc((0, 2.38, -21.481), (0.78, 6.09, 0.92), GREGE, BLOC)
             m.bloc((0, 5.496, -21.481), (0.894, 0.154, 1.014), PIERRE, GRÈS)
             with m.repere(z=-21.38):
-                hauteur = {1: 10.714, 0: 10.57, -1: 10.503, -2: 10.389}.get(i, 10.48 + 0.071 * sin(i * 31.7))
+                hauteur = {1: 10.6768, 0: 10.5015, -1: 10.394, -2: 10.6061}.get(i, 10.48 + 0.071 * sin(i * 31.7))
                 ionique(m, 5.57, hauteur, 1.0, i + 11)
 
 
@@ -454,11 +456,11 @@ def aile(m, gauche):
                 m.arc(0, 1.796, -0.85, PORTE, 0.176, 0.17, GORGES, GRÈS, ovale=1.158)
     if gauche:
         # Gradins de rive au-dessus de la baie, à l'extrémité de l'anneau.
-        m.bloc((16.34, 1.258, 0.94), (4.476, 3.41, 4.652), GREGE, BLOC)
+        m.bloc((16.34, 1.258, 1.478), (4.476, 3.41, 3.583), GREGE, BLOC)
         from bati_plan import tribune_laterale
 
         for ri, re, bas, haut, a, b in tribune_laterale():
-            assise(m, ri, re, bas, haut, a, b, "eee2b8" if bas > 0 else "ccbd86", bas < 0, -2)
+            assise(m, ri, re, bas, haut, a, b, "eee2b8" if bas > 0 else "e5d897", False, -2)
 
             def pt(t, r, h):
                 return (r * sin(t), h, -r * cos(t))
@@ -467,7 +469,7 @@ def aile(m, gauche):
                 if bas < 0 or abs(t - 1.493) < 0.001 or abs(t - 1.713) < 0.001:
                     m.face([pt(t, ri, bas), pt(t, re, bas), pt(t, re, haut), pt(t, ri, haut)], "9e925f", BLOC)
             m.face([pt(a, ri, bas), pt(a, re, bas), pt(b, re, bas), pt(b, ri, bas)], "bca886", GRÈS)
-            if re > 18.49:
+            if abs(re - 18.621) < 0.005 or abs(re - 21.12) < 0.005:
                 m.face([pt(a, re, bas), pt(a, re, haut), pt(b, re, haut), pt(b, re, bas)], GREGE, BLOC)
         m.bloc((12.984, 1.146, -0.053), (1.344, 3.662, 1.642), GREGE, BLOC)
     else:
@@ -486,20 +488,56 @@ def aile(m, gauche):
                     m.bloc((0, 0, 0), (0.422, 0.167, 0.355), rng.choice((PIERRE, CREME, GREGE)), BLOC)
             for j in range(14):
                 with m.repere(
-                    -8.302 + rng.uniform(-0.46, 0.17), 1.0 + j * 0.097, 0.192 + rng.uniform(-0.37, 0.344), 0.7
+                    -8.302 + rng.uniform(-0.46, 0.17), 0.959 + j * 0.097, 0.103 + rng.uniform(-0.078, 0.047), 0.7
                 ):
-                    m.bloc((0, 0, 0), (0.211, 0.312, 0.36), rng.choice((PIERRE, "845e4e", "ba8c77")), BLOC)
-    for j in range(4):
-        t = x + s * (1.185 + 1.452 * j)
-        fente(m, t, 3.982 if gauche else 4.885, z - 0.019, 0.311, 0.521)
+                    m.bloc((0, 0, 0), (0.237, 0.322, 0.37), rng.choice((PIERRE, "845e4e", "ba8c77")), BLOC)
+    if not gauche:
+        for j in range(4):
+            t = x + s * (1.185 + 1.452 * j)
+            fente(m, t, 4.885, z - 0.019, 0.311, 0.521)
     with m.repere(x=x, z=z + 1.398, a=pi * 0.5 * s):
         for j in range(3):
             m.bloc((0, 2.0 + j * 0.998, 0), (0.779, 0.523 if j < 2 else 0.932, 0.037), NOIR, ÉMAIL)
     eboulis(m, x + 0.133 * -s, SCENE + 0.027, 0.891 + z, 12)
 
 
+def seuil_calcaire(m):
+    """Retours de l'assise octogonale et tableau du passage de scène."""
+    for s, bord in ((-1, 3.282), (1, 2.468)):
+        # Laisser libre la largeur de la volée. L'assise se perd dans le
+        # premier pan de la loge, derrière le collet des colonnes.
+        largeur = bord - PASSAGE
+        if largeur > 0:
+            with m.repere(s * (PASSAGE + largeur * 0.5), 0, 3.136):
+                m.bloc((0, 0.862, 0), (largeur, 0.231, 1.659), "9caa87", BLOC)
+                m.bloc((0, 1.009, -0.015), (largeur, 0.079, 1.714), "dfd1af", GRÈS)
+                if m.lisible:
+                    for j in range(3):
+                        x = (1 - j) * largeur / 3
+                        m.bloc(
+                            (x, 0.861, -0.837),
+                            (largeur / 3 - 0.01, 0.224, 0.079),
+                            melange("a99f83", 1.0 - 0.027 * j),
+                            GRÈS,
+                        )
+        # Doubler les pierres du piédroit en conservant la baie à plein
+        # passage. Le seuil des deux marches hautes reste dégagé.
+        a = 0.036 + s * 1.052
+        m.bloc((a, 1.847, 3.839), (0.328, 2.238, 0.412), "ccb49c", GRÈS)
+        if m.lisible:
+            for j in range(6):
+                m.bloc(
+                    (a, 0.932 + j * 0.36, 3.642),
+                    (0.34, 0.35, 0.11),
+                    melange(PIERRE, 0.85 + 0.106 * sin(j * 3.661 + s)),
+                    BLOC,
+                )
+            m.bloc((a, 2.952, 3.707), (0.399, 0.088, 0.261), CREME, GRÈS)
+
+
 def scene(m):
     orchestre(m)
+    seuil_calcaire(m)
     estrade(m)
     for x0, x1 in ((-9.16, -1.105), (1.291, 6.93)):
         m.bloc(((x0 + x1) / 2, 3.928, 4.52), (x1 - x0, 8.868, 1.49), PIERRE, BLOC)
@@ -549,5 +587,5 @@ def scene(m):
         aile(m, cote)
     avancée(m, 3.038, 0.252)
     avancée(m, -3.945, 0.0)
-    for x, z in ((-6.46, 3.297), (4.84, 2.888)):
+    for x, z in ((-6.46, 3.297), (4.84, 2.888), (-7.31, 0.43), (6.25, 1.32)):
         eboulis(m, x, 0.774, z, 8)

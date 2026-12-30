@@ -81,8 +81,8 @@ class Cadre:
         return tuple(o + distance * t for o, t in zip(self.oeil, rayon))
 
 
-def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1):
-    """Premières intersections géométriques d'un GLB de l'atelier non tourné.
+def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1, angle=0.0):
+    """Premières intersections géométriques d'un GLB de l'atelier dans le repère du modèle.
 
     Le matériau 0 d'une ramure peut être ajouré par le shader. Demander
     plusieurs couches avant d'attribuer le pixel à une surface donnée.
@@ -93,6 +93,15 @@ def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1):
 
     oeil = np.asarray(cadre.oeil) - np.asarray(origine)
     rayons = np.asarray([cadre.rayon(u, v) for u, v in reperes])
+    if angle:
+        if not isfinite(angle):
+            raise ValueError("Angle de pose non fini")
+        # Convention de Pose.local, du X positif vers Z positif. L'inverse
+        # s'applique à l'œil et aux rayons, les triangles ne bougent pas.
+        c, s = cos(radians(angle)), sin(radians(angle))
+        inverse = np.array(((c, 0, -s), (0, 1, 0), (s, 0, c)))
+        oeil = oeil @ inverse
+        rayons = rayons @ inverse
     resultats = [[] for _ in reperes]
     present = False
     for nom, pts, tri, mat in surfaces(fichier, prefixe):
@@ -140,6 +149,7 @@ def main():
     parser.add_argument("--glb", type=Path, help="Banque du bâti déjà exportée en coordonnées locales")
     parser.add_argument("--origine", type=float, nargs=3, metavar=("X", "Y", "Z"), default=(0.0, 0.0, 0.0))
     parser.add_argument("--modele", default="", help="Nom exact du modèle avec son niveau, par exemple Cypres_0")
+    parser.add_argument("--angle", type=float, default=0.0, help="Rotation de la pose de X vers Z, en degrés")
     parser.add_argument("--impact", nargs=2, type=float, metavar=("U", "V"), action="append", default=[])
     parser.add_argument("--couches", type=int, default=1)
     a = parser.parse_args()
@@ -151,7 +161,7 @@ def main():
         pose = json.loads(a.serie.read_text(encoding="utf-8-sig"))[a.pose]
         cadre = Cadre(pose, a.fov, a.format, decentrement=a.decentrement, roulis=a.roulis)
         if a.impact:
-            resultats = impacts(cadre, a.glb, a.origine, a.impact, a.modele, a.couches)
+            resultats = impacts(cadre, a.glb, a.origine, a.impact, a.modele, a.couches, a.angle)
             for uv, pts in zip(a.impact, resultats):
                 print(f"{uv} · {len(pts)} impact(s) retenu(s)")
                 for d, nom, i, m, (x, y, z) in pts:

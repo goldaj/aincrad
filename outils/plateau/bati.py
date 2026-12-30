@@ -15,7 +15,7 @@ import sys
 
 import numpy as np
 
-from bati_plan import DONNEES, OFF, RACINE, SOLS, HABITAT, degres, famille, modele, plan
+from bati_plan import DONNEES, OFF, RACINE, SOLS, HABITAT, RANGS, HAUT_COLONNADE, hauteur_degre, degres, famille, modele, plan
 
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier3d.commun import scene_assets  # noqa: E402
@@ -117,11 +117,41 @@ def matrice(p, h):
     )
 
 
+PIED_RAMPE, HAUT_RAMPE, BORD_RAMPE = 8.70, 20.87, 21.16
+
+
+def profil_tribune(p, h):
+    """Coordonnées des cordes utilisées par les collisions du théâtre.
+
+    La hauteur d'une marche dépend du rayon projeté sur la bissectrice
+    de son quartier. Entre deux gradins, la collision suit une rampe.
+    """
+    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, tribune_laterale
+
+    quartiers = []
+    for ri, re, y, a, b, _, j, voie in degres():
+        if j:
+            continue
+        quartiers.append([a, b, ri, re - ri, y, voie])
+    for ri, re, bas, _, a, b in tribune_laterale():
+        if bas < 0:
+            quartier = [a, b, 8.94, re - ri, hauteur_degre(False), False, ri]
+            quartiers.append(quartier)
+            break
+    return {
+        "origine": [p.x + OFF[0], float(h), p.z + OFF[1], p.angle],
+        "secteurs": quartiers,
+        "rampe": [PIED_RAMPE, HAUT_RAMPE, BORD_RAMPE, HAUT_COLONNADE],
+        "estrade": [PASSAGE, LIMITE, RIVE, SCENE],
+        "acces": ACCÈS,
+    }
+
+
 def marches(p, h):
     """Triangles des sièges et cinq appuis continus dans le repère du jeu."""
     points = []
     for ri, re, y, a, b, i, j, voie in degres():
-        bas = -0.4 if not j else y - (0.16 if voie else 0.48)
+        bas = -0.4 if not j else y - hauteur_degre(voie)
         for hauteur in (bas, y):
             for r, t in ((ri, a), (re, a), (re, b), (ri, b)):
                 x, z = p.local(r * sin(t), -r * cos(t))
@@ -135,16 +165,19 @@ def marches(p, h):
             if j:
                 continue
             # La capsule suit le plan moyen des nez de marche. Ce biseau évite
-            # une discontinuité de 16 cm de la vue à chaque descente en VR.
+            # une discontinuité de hauteur de marche à chaque descente en VR.
             rampe = []
-            for r, y in ((8.70, -0.012), (20.87, 4.32), (21.16, 4.32), (21.16, -0.6), (8.70, -0.6)):
+            for r, y in (
+                (PIED_RAMPE, -0.012), (HAUT_RAMPE, HAUT_COLONNADE), (BORD_RAMPE, HAUT_COLONNADE),
+                (BORD_RAMPE, -0.6), (PIED_RAMPE, -0.6),
+            ):
                 for t in (_a, _b):
                     x, z = p.local(r * sin(t), -r * cos(t))
                     rampe.append([x + OFF[0], h + y, z + OFF[1]])
             pentes.append(rampe)
             continue
         indices = [(4, 5, 6, 7), (0, 4, 7, 3)]
-        if j == 8:
+        if j == RANGS - 1:
             indices.append((1, 2, 6, 5))
         if i == 0 or i % 6 == 3:
             indices.append((0, 1, 5, 4))
@@ -277,6 +310,7 @@ def produire(dossier, poses, grille_v2=False):
     tampons = bytearray(b"BA01")
     secteurs = []
     escaliers = {}
+    tribune = {}
     ressources = []
     appuis = 0
     for identifiant, contenu in sorted(cellules.items()):
@@ -306,6 +340,7 @@ def produire(dossier, poses, grille_v2=False):
                 cle = len(secteurs)
                 tr, pentes = escaliers.get(cle, (b"", []))
                 if p.nom == "Gradins":
+                    tribune = profil_tribune(p, h)
                     tri, volumes = marches(p, h)
                     escaliers[cle] = tr + tri, pentes + volumes
                     continue
@@ -336,6 +371,7 @@ def produire(dossier, poses, grille_v2=False):
         "obstacles": appuis,
         "octets": len(tampons),
         "escaliers": girons,
+        "tribune": tribune,
         "tolbana": sons_de_la_terrasse(poses, alt),
         "ressources": ressources,
         "familles": dict(sorted(titres.items())),

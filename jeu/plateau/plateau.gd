@@ -228,6 +228,9 @@ func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 	if dalhari and p.x>4946. and p.z< -1792.:
 		var seuil:float=dalhari.palier(p)
 		if seuil<=limite: h=maxf(h,seuil)
+	if absf(p.x-2986.)<22. and absf(p.z+3347.)<22. and bati:
+		var banc:float=bati.palier_theatre(p)
+		if banc<=limite: h=maxf(h,banc)
 	if p.x< -259. and p.z< -1704.:
 		var pierre:=belvedere(p)
 		if pierre<=limite: h=maxf(h,pierre)
