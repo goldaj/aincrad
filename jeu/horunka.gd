@@ -805,3 +805,14 @@ func _exit_tree() -> void:
 	if ecriture.is_started(): _conclure_capture(ecriture.wait_to_finish())
 	journal.fermer()
 	if anomalies!=null: OS.remove_logger(anomalies)
+	if DisplayServer.get_name()!="headless":
+		# Godot #126038. Après la sortie des enfants, laisser les travaux
+		# graphiques déjà en file passer avant la fin des fils du moteur.
+		# Attendre que le pool atteigne le repère à priorité basse avant
+		# de le récupérer, sinon le fil principal peut l’exécuter lui-même.
+		var repere:=WorkerThreadPool.add_task(Time.get_ticks_msec,false,"Fin du rendu")
+		if repere>=0:
+			var limite:=Time.get_ticks_msec()+10000
+			while not WorkerThreadPool.is_task_completed(repere) and Time.get_ticks_msec()<limite:
+				OS.delay_msec(1)
+			WorkerThreadPool.wait_for_task_completion(repere)
