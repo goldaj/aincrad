@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**204 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**205 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -393,6 +393,16 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 
 **F164 · lecture élargie du guide de quêtes indexé (FMCSTUDIOQUEST).** Le [tableau des quêtes](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main), rendu textuel indexé le 30 décembre 2026, détaille pour le 2ᵉ les régions suivantes : Q4/Q20 troupeaux au sud de la montagne/Urbus, vallée des loups au nord de Kaelor, forêt Sugar et vallée des ours ; Q13.2 objet perdu au bord du lac argenté (Marome dans le contexte narratif de Q13, aucun raccord démontré). Q22 porte tissée à l'arrière de la mesa ; Q25 trois stèles et trois statues autour d'un bassin ; Q26 gorge vers Asterius, Q27–28 entrée sous une tête bovine sculptée dans la falaise. Les instructions concernent les déclencheurs du jeu, le donjon est une instance ; ni échelle, ni plan, ni emplacement relatif au Marome du roman. La consultation directe du wiki échoue toujours ; texte indexé seulement, pas d'image ni de visite. Même serveur que F164, pas une source indépendante.
 
+
+### F207 · Clairière en cuvette et auberge sur le portail
+
+**Variante** · Ikell · texte, *Unyielding*, [chapitre 8](https://www.fanfiction.net/s/13858855/8/Unyielding), fiction alternative 2021–2022.<br>
+Dans cette réécriture, Urbus est entourée de reliefs tabulaires; bâtiments clairs et toits d'altitudes proches. Une auberge permet de voir le point d'arrivée par la fenêtre. Un autre lieu extérieur présente une trouée boisée, une pente abrupte et un fond plat.
+
+**Usage proposé** — Comparer la lisibilité de l'arrivée en ville et du passage entre couvert et dépression; ne pas adopter le tracé ni le minutage.<br>
+**Limite** — Fiction alternative, chapitre 8 anglais, lignes 132–159, 200–221, 278–308. Aucun plan, cap, distance mesurée ou identité entre cuvette extérieure et mesa d'Urbus; la vallée de quête est distincte sans rattachement. Licence non établie; aucun média.
+
+**Contrôle** — [fiche 002](../../etages/002.md) · [Curable Pain japonais](https://sao-p.net/bddvd/sample/).
 
 [Retour aux étages](#accès-par-étage)
 
