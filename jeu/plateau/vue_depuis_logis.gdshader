@@ -5,6 +5,8 @@ render_mode unshaded, cull_disabled, fog_disabled;
 #include "res://plateau/empreintes.gdshaderinc"
 uniform sampler2D regions : repeat_disable,filter_linear_mipmap;
 uniform bool ville=false;
+uniform float plancher=0.;
+uniform sampler2D sous_bois : hint_default_black,repeat_disable,filter_linear_mipmap;
 uniform vec2 entree_rue;
 uniform int bosquets=0;
 uniform vec4 houppiers[16];
@@ -75,6 +77,18 @@ void fragment(){
 				trace=min(trace,min(.316+.684*smoothstep(.037,.46,fosse),.529+.381*grain+.471*smoothstep(.493,1.09,cime)));
 				herbe=max(herbe,1.-smoothstep(.457,1.01,fosse));
 			}
+			if(plancher>0.){
+				vec2 local=p.xz+.714*decalage;
+				float ombre=texture(sous_bois,.5+local/512.).r;
+				float touffe=texture(bruit,local*vec2(.049,.035)).r;
+				float pres=texture(bruit,local*vec2(.016,.023)).r;
+				// Masses d'herbe au lieu de points très contrastés au pied des baies.
+				jardin=mix(vec3(.032,.086,.024),vec3(.183,.336,.048),smoothstep(.18,.795,pres*.55+touffe*.421+grain*.141));
+				jardin+=vec3(.052,.057,.024)*smoothstep(.649,.764,touffe*grain*1.71);
+				trace*=1.-.86*ombre;
+				float bord=1.-smoothstep(.05,.313,p.y+plancher+.345-.048*pente);
+				jardin=mix(jardin,vec3(.269,.197,.104)*(.731+.517*grain),bord);
+			}
 			ton=mix(ton,jardin*(.691+.448*grain),herbe)*trace;
 		}
 	}else if(couche==29.){
@@ -99,7 +113,7 @@ void fragment(){
 		ton*=.62+.379*smoothstep(.021,.727,normale.y+.652*grain)+.466*smoothstep(.39,.789,grain);
 	}else if(couche==7.||couche==6.)reflet=couche==7.?1.945:.615;
 	else ton*=.797+.497*grain;
-	float contact=smoothstep(-.08,1.5,p.y);
+	float contact=smoothstep(-.08,1.5,p.y+plancher);
 	vec3 ambiante=mix(vec3(.108,.113,.187),vec3(.601,.721,.847),jour);
 	vec3 direct=mix(vec3(.965,.434,.166),vec3(1.193,1.165,.914),jour);
 	float trouee=smoothstep(.325,.67,nuage+.05*pente);
@@ -117,7 +131,7 @@ void fragment(){
 		}
 		c*=mix(vec3(.452,.513,.618),vec3(1.),mix(trace,1.,smoothstep(.087,.456,p.y)));
 	}
-	float bleu=1.-exp(-distance_oeil*((ville?.00317:.0051)+.003*soir));
+	float bleu=1.-exp(-distance_oeil*((plancher>0.?.00244:(ville?.00317:.0051))+.003*soir));
 	vec3 brume=mix(vec3(.263,.176,.175),vec3(.63,.758,.812),jour);
 	ALBEDO=mix(c,brume,bleu*bleu*(1.42-.42*bleu));
 }

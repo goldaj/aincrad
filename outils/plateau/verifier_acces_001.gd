@@ -4,6 +4,14 @@ extends SceneTree
 ## Aucune commande du bureau n'est lue ni émise par le banc.
 const PlansInterieurs:=preload("res://interface/carte_interieurs_001.gd")
 const Itineraires := {
+	"pavillon":[[0,-3.397,0],[-0.027,-5.636,0],[2.813,-5.578,0],[8.553,-5.329,0],[11.913,-6.273,0],
+		[12.878,-10.841,0],[8.06,-11.556,0],[2.118,-11.586,0],[-0.057,-12.12,0],[0.059,-13.95,0],
+		[3.44,-14.042,0],[3.501,-12.04,0],[13.872,-12.049,0],[19.871,-12.104,0],[24.216,-11.683,0],
+		[33.911,-11.719,0],[34.608,-6.748,0],[29.466,-6.403,0],[25.48,-6.453,0],[22.788,-5.192,0],
+		[19.758,-3.805,0],[15.034,-4.286,0],[13.775,-2.104,0],[15.8,-1.542,0],[20.816,-1.542,0],
+		[22.146,-4.368,0],[25.575,-3.902,0],[33.835,-3.902,3.5705],[33.84,-1.832,3.5705],[24.646,-1.832,7.141],
+		[14.73,-2.175,7.141],[-0.502,-1.896,7.141],[0.043,-3.831,7.141],[-0.007,-13.995,7.141],[28.053,-13.668,7.141],
+		[36.653,-13.916,7.141],[36.497,-5.488,7.141],[37.313,-2.047,7.141]],
 	"infusions":[[-1.353,-0.918],[-1.361,-2.425],[4.288,-2.425,3.068],[4.284,-0.921,3.068],[-1.368,-0.921,6.136],
 		[-2.771,-2.612,6.136],[-4.186,-4.303,6.136],[-6.124,-1.7,6.136],[-8.924,-1.925,6.136],[-9.262,-5.553,6.136],
 		[-6.299,-5.699,6.136],[-3.245,-5.415,6.136],[-1.764,-5.806,6.136],[-1.106,-7.875,6.136],[-0.682,-10.479,6.136],
@@ -181,6 +189,14 @@ func _lancer() -> void:
 	j=jeu.joueur
 	p=jeu.passages
 	m=jeu.interface
+	if images:
+		jeu.profil.provisoire=true
+		jeu.profil.qualite(2)
+		jeu.profil.donnees.soir=clampf(float(args.get("--soir","0")),0.,1.)
+		jeu.profil.appliquer(root,false,true)
+		jeu.village.regler(jeu.profil.donnees)
+		p.regler()
+		print("Profil ",jeu.Preferences.NOMS[jeu.profil.donnees.qualite]," · soir ",jeu.profil.donnees.soir)
 	if not jeu.demarre: jeu._jouer()
 	await attendre()
 	var filtres:String=args.get("--lieu","tout")
@@ -360,6 +376,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 	controle(not jeu.village.visible and not jeu.village.is_processing() and j.collision_mask==p.COUCHE,"isolation du secteur")
 	controle(j.is_on_floor() and j.accessible(j.position),"arrivée")
 	controle(p._indication(p.trouver()).is_empty(),"entrée sans rebond")
+	if args.has("--sans-lanterne") and p.lanterne.visible: p.basculer_lanterne()
 	await capture("arrivee")
 	jeu._menu("plan")
 	await process_frame

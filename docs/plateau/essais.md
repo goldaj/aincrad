@@ -2,6 +2,21 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Observatoire des eaux · 30 décembre 2026
+
+**Question.** L’ouverture du pavillon conserve-t-elle la traversée de l’îlot et la vue du bassin depuis les galeries superposées ? Base `8912fbc9`. Voir les [images consultées et leurs limites](bati.md#grille-du-jardin-et-loge-vitrée), [le plan](passages.md#observatoire-des-eaux) et [les commandes](../../outils/README.md).
+
+| Contrôle | Constat |
+| --- | --- |
+| Sous le pavillon | Trois stations à hauteur des yeux, 42 segments à pied, porche chargé, restitution et retour sur la place. 48 vérifications sans écart. Les 1 367,45 m correspondent aux axes en plan du nouvel essai. Les 21 allers-retours historiques ne suivaient pas ces mêmes lignes. |
+| Salle vitrée | 114 contrôles sans affichage. Onze repères, 26 vues, deux volées, sept familles de pièces mobiles. À hauteur des yeux, la première position du coin lecture empiétait sur un support. Recul corrigé et vérifié. |
+| Jeu sur PC | 163 contrôles sans écart, dont 430,70 m de marche dans l’essai du seuil, du mobilier et du retour par les deux volées. Entrée par la carte, marche, vol libre, zoom, mini-carte, sortie et restitution. Les prises de vue utilisent la caméra de vol aux positions contrôlées. |
+| Panorama | Le premier cadrage sous la verrière déplaçait la base des arbres en hauteur et le premier cadrage à l’est s’arrêtait avant la rive. Après correction, 1 884 exemplaires de rue répartis entre 499 nœuds. Le contrôle sans affichage compte les 1 735 matrices de groupes sans pouvoir les relire. Le rendu sur PC retrouve les 1 884 transformations, sans manque ni pose supplémentaire. Il s’agit du nombre de nœuds, sans estimation du débit d’images. |
+| Image | Équilibré à 1 280 × 720, du seuil à la coursive puis au couchant, sans lanterne portative. L’ancienne arrivée montrait un montant. Le nouveau débouché présente la maquette à gauche et le cadran de trois quarts. La rampe coupait la lecture du centre des roues. Reprendre `face` et `ciel` au plus près de la rambarde, puis s’en écarter. Le soin porté aux feuillages proches, à la rive et à la lumière du soir est vérifié depuis `bassin` et `lac`. |
+| Vue d’ensemble | Relecture des cadrages des épisodes 1 et 14 avec une portée de 5 600 m pour ces prises lointaines. Le profil de départ à 750 m ne couvre pas la distance au panorama. Toit et implantation conservés. Les toits voisins, la largeur perçue de la voie et la végétation restent à examiner lors des raccords du 001. |
+
+Le [profil tourné de Blender](https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/screw.html) a servi pour la continuité des lèvres de la fontaine et le nombre de pans des bagues. Les [groupes d’instances de Godot](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) ont guidé le découpage des voisins par modèle et cellule de 182 m. L’essai réel a été effectué sur Godot 4.8. Le contrôle de pièce isolée ne charge pas le ciel du plateau. Les vues panoramiques se jugent en passant par le seuil dans le jeu. Aucun avis du propriétaire, essai en casque ou résultat Ultra déduit de ces contrôles.
+
 ## Marché et maisons sur arcade · 30 décembre 2026
 
 **Question.** Les fixations de l’étal résistent-elles au changement d’angle et les volées cachées dans les piles des passages débouchent-elles dans une pièce réellement traversable ? Base `d3b5461b`, branche `decors/001-interieurs`. Géométrie et essais PC sur les sources du 001.

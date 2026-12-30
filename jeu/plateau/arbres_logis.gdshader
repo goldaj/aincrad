@@ -4,6 +4,7 @@ render_mode unshaded, cull_disabled, fog_disabled;
 uniform sampler2D frondaison : source_color,filter_linear_mipmap,repeat_disable;
 uniform sampler2D branches : source_color,filter_linear_mipmap,repeat_disable;
 uniform float soir=0.;
+uniform bool panorama=false;
 uniform int qualite=2;
 uniform vec3 origine_piece;
 varying vec3 p;
@@ -48,7 +49,8 @@ void fragment(){
 	}else{
 		ton*=.641+.344*croissance+.088*sin(UV.x*153.);
 	}
-	float air=1.-exp(-distance_oeil*(.0058+.0023*soir));
+	float air=1.-exp(-distance_oeil*(panorama?.00272+.0019*soir:.0058+.0023*soir));
 	ton*=mix(vec3(1.),vec3(.748,.399,.304),soir);
+	if(panorama)ton*=mix(vec3(.823,.955,.861),vec3(.52,.611,.792),soir);
 	ALBEDO=mix(ton,mix(vec3(.486,.664,.782),vec3(.256,.151,.142),soir),air*air*(1.52-.52*air));
 }

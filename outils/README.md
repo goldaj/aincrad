@@ -140,13 +140,13 @@ Les [déplacements](plateau/verifier_acces_001.gd) et les cadrages se donnent da
 Depuis une copie Git propre au chantier, dans PowerShell, indiquer les chemins de Blender et de Godot de l’atelier. L’absence de nom de lieu reconstruit toutes les pièces. Pour une retouche, ne passer que les clés concernées.
 
 ```powershell
-& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie auberge armurerie occasion horloger boulanger drapier potier libraire primeur cuivres epices enseignes infusions
+& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie auberge armurerie occasion horloger boulanger drapier potier libraire primeur cuivres epices enseignes infusions pavillon
 & $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/seuils_001_blender.py -- .
 & $godot --headless --path jeu --xr-mode off --audio-driver Dummy --import
 $prises = (Resolve-Path outils/plateau/controle_interieurs_001.gd).Path
 $acces = (Resolve-Path outils/plateau/verifier_acces_001.gd).Path
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions --profils=2
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions --cadre=tout
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon --profils=2
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon --cadre=tout
 ```
 
 [Contrôle local](plateau/controle_interieurs_001.gd) et [accès dans le jeu](plateau/verifier_acces_001.gd) partagent les mêmes mesures. Le premier vérifie le contact au sol, le dégagement de la tête et le passage de la capsule du joueur sur chaque volée à intervalles de 14,5 cm au plus. Le second active les boutons de la carte, E, la mini-carte, la lanterne et le vol, puis fait marcher la capsule dans les deux sens et contrôle la libération de la pièce. L’option `--court` du second omet la marche. Examiner aussi la sortie d’erreur. Le code de sortie de l’éditeur seul ne suffit pas pour l’import. Pour les images, appliquer les [règles d’essai en arrière-plan](#essais-windows-en-arrière-plan), choisir un bureau non interactif, retirer `--headless` et ajouter `--sortie=D:/Codex/tmp/…` après `--`. `--vues=bornes,chambre` restreint le premier banc, `--cadre=bornes,chambre` le second. Garder les prises temporaires hors Git.
@@ -169,6 +169,17 @@ python -B outils/audit/banques.py jeu/art/bati-ville.glb --depuis d3b5461b --att
 [banques.py](audit/banques.py) relit des GLB statiques plats à couleurs de sommet. Le nom de l’objet fait la correspondance. Les indices, les attributs, la transformation locale et le matériau comptent, l’ordre des objets et les adresses des tampons peuvent changer. Omettre `--attendus` pour inventorier les différences, le passer seul pour exiger l’identité. Actualiser la révision et les noms permis pour chaque lot. Les poses extérieures enregistrées ailleurs, les shaders et l’apparence en jeu nécessitent leurs propres contrôles.
 
 Puis reprendre les deux intérieurs avec `enseignes infusions`, importer et lancer les deux contrôles ci-dessus avec `--lieu=enseignes,infusions`. Dans Blender, [tremies.py](plateau/tremies.py) vérifie avant export la coupe réelle de chaque volée une fois les exemplaires placés. D’après [cet exemple de lancer de rayons dans la scène évaluée](https://blender.stackexchange.com/questions/230420/how-can-i-calculate-the-distance-from-the-3d-cursor-to-a-3d-object/230426), sonder les mailles dans le repère Blender (X, −Z, Y). Le gabarit visuel s’étend de 27 à 190,9 cm au-dessus de la pente, au centre et à 21,8 cm de part et d’autre. Les sondes verticales sont espacées de 13,1 cm au plus, complétées par trois obliques par ligne. Le débattement des éléments mobiles, les abords chargés séparément et la forme de collision du joueur restent à vérifier en jeu.
+
+Pour [le pavillon du lac](../docs/plateau/passages.md#observatoire-des-eaux), régénérer les pièces avec la clé `pavillon`, les seuils puis les imports. Employer le relief décompressé de [la V2](../jeu/monde/plateau_sol.bin) et les [tabliers](../jeu/monde/ouvrages.json) de la même révision. Contrôler aussi les abords en jeu avec la commande suivante.
+
+```powershell
+$poses = (Resolve-Path outils/plateau/points_de_vue.gd).Path
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $poses -- --pavillon --vues=galerie_lac,pavillon_visite,bassin_rive
+```
+
+`--pavillon` parcourt dix-sept axes droits, trois diagonales et l’approche du monte-charge. Chaque trajet se fait dans les deux sens avec la capsule du jeu. L’outil contrôle la présence du porche et sa restitution après retour sur la place. Vérifier la salle séparément avec `--lieu=pavillon`. Pour les deux regards aériens de la ville à plusieurs kilomètres, indiquer la portée en même temps que le profil du rendu.
+
+Avec des abords étendus (`panorama`), le [contrôle des intérieurs](plateau/controle_interieurs_001.gd) décompte les occurrences sans affichage. Pour contrôler chaque transformation des `MultiMesh` et les écarts de position, lancer aussi le contrôle **avec rendu**. Les totaux séparent les matrices qui restent à vérifier. Le ciel de la salle isolée reste procédural. Contrôler le ciel de la rue avec le [jeu complet](plateau/verifier_acces_001.gd), en mode graphique. La prise utilise Équilibré et accepte `--soir=1 --sans-lanterne`. Employer un profil de travail hors des préférences du joueur.
 
 ### Construire autour d’une cour existante
 
