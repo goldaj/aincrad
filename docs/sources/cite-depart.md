@@ -123,3 +123,7 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 ### Approche du palais et niveau des douves (F2 p. 241–248)
 
 [F2 p. 241–248](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-241248) : p. 243, feuillage rouge sombre de début d'hiver, ombres sur les pavés et rues peu fréquentées, pas de durée de lumière ou de fréquentation permanente. P. 244–245, grand donjon sous le centre de la ville, accès par le Palais, ouverture progressive rapportée sans preuve indépendante. P. 247, Monument de Vie dans le hall immédiatement après le portail principal ; espaces plus profonds contrôlés à cette époque. Après contournement arrière, escalier depuis la chaussée vers un niveau proche de l'eau, puis ouverture droite vers égouts. Ne pas imposer une profondeur sous la surface à partir de la seule version anglaise. T2 non indépendant, aucune cote ou modèle 3D modifié.
+
+### Canalisations, carrefour et salle lumineuse (F2 p. 249–256)
+
+[Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-249256) : canalisations sombres humides, pierre noire, descentes sans nombre de niveaux. 70 % au marqueur et deux heures d'approche avec combats ne mesurent pas la géométrie. Coude droit puis voie transversale, petite salle éclairée au-delà ; p. 253–254 mouvement droite vers gauche, 10 m de déplacement dans la branche gauche, pas écart salle/carrefour. [D271](../divergences.md#d271) reste ouvert pour T2 contre F2/ZH, original japonais non lu à ce passage.
