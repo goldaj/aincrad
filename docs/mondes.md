@@ -72,6 +72,8 @@ La [grille de Fairy Dance](visuel/fairy-dance.md) écarte les sites dont les car
 
 La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. Celle de F10 p. 7 représente le secteur de l’Empire du Nord vers Centoria. **Aucune des deux cartes ne fait partie du château.** Voir le [détail par page](sources/scans.md). Il reste possible d’extraire, dans les mêmes volumes, les tours du 55ᵉ ou le diamètre du 1ᵉʳ lorsqu’un retour explicite au premier SAO les identifie.
 
+**Continuités de jeux selon l'auteur.** La [postface officielle japonaise d'Unital King](https://sao-game.jp/special_index.php?html=afterword.html&ms_id=207), datée septembre 2024, classe Infinity Moment et Last Recollection dans la continuité propre aux jeux ; Fractured Daydream s'appuie sur le cadre des romans mais ne continue pas cette ancienne ligne. Les événements croisés et souvenirs ne prouvent pas l'identité des lieux. [Contrôle bilingue et limites](sources/jeux-derives.md#unital-king--la-continuité-des-jeux-explicitée-par-kawahara--30-décembre-2026).
+
 **Fractured Daydream** : [deux biographies officielles et une notice d'extension](sources/jeux-derives.md#fractured-daydream--distinguer-le-passé-alternatif-et-galaxia) distinguent Hollow Area d'une continuité alternative et un champ neigeux avec source thermale dans Galaxia. Ni le numéro d'étage ni une correspondance avec le château original ne sont attestés.
 
 **Deep Explorer** : [manuel et catalogues de l'arcade](sources/jeux-derives.md#deep-explorer--numérotation-des-tours-et-des-récompenses). Les niveaux de Trial Tower et de ses sections EX désignent des quêtes dans Unknown, non des plateaux du château original. Un boss de même espèce ou une récompense ne constitue pas un repère géographique.
