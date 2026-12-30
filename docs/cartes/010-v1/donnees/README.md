@@ -25,6 +25,8 @@ Les quatre [peintures de projet](../ambiances.webp) sont des créations original
 
 **Dossiers à comparer** · [D158](../../../divergences.md#d158) · [D205](../../../divergences.md#d205) · [D226](../../../divergences.md#d226)
 
+**Comparaison IF hors dessin (IC10S1–3).** Le [bourg](https://image01.seesaawiki.jp/y/o/yukiyukiki3939-game-info/a7iySmcMeA.jpeg), le [sanctuaire oriental](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/LtK9BqdS7F.jpeg), la [bambouseraie](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/JOE7tdXupL.jpeg) et le [pont de la gorge](https://image01.seesaawiki.jp/y/o/yukiyukiki3939-game-info/MmgVxJJh97.jpeg) sont des décors de cette adaptation. Le dernier montre un tablier de planches et des cordes ; il n'est pas le pont de la navette ni un des sept ponts du dessin attesté par le roman. [Contrôle détaillé](../../../sources/integral-factor-plans.md#10ᵉ--bourg-sanctuaire-oriental-bambouseraie-et-pont-de-la-gorge). Aucun changement de choix, emplacement ou cote.
+
 ## Emprise et raccords
 
 L’[estimation minimale de conception](../../superficies.md#les-100-étages) vaut 67,63723 km². Le dessin arrondit le rayon à **4 640 m**, soit 67,63723 km². Le centre du disque est en (0, 0). X va vers l’est, Y vers le sud et Z augmente vers le haut. Les coordonnées sont données en mètres. Les altitudes de plateaux différents ont chacune leur zéro.
