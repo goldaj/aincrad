@@ -133,3 +133,7 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 ### Salle profonde, contrôle de F2 p. 257–264
 
 [Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-257264) : p. 262, salle carrée, entrée unique, cube central en pierre noire lisse et brillante. Vérifiée dans le témoin anglais ; T2 même récit. Deux mètres (p. 258) se rapporte au flottement et non à la voûte ; p. 257 contact avec le plafond sans mesure. Les lumières de combat, la planche p. 260 et la description logicielle du système ne décrivent pas de nouvel équipement ou décor permanent. [D60](../divergences.md#d60) reste ouvert pour les proportions du bloc.
+
+### Console du souterrain et cour de l'église (F2 p. 265–272)
+
+[Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-265272) : p. 267 la pierre centrale se distingue du clavier holographique lors de l'activation ; p. 269 dallage de pierre. P. 270, vaste espace devant l'église, pelouse et arbre de jardin, table apportée depuis le réfectoire, repas extérieur ponctuel. Le temps plus doux de cette scène ne fixe pas le climat. Aucun plan, dimension, mobilier fixe, clôture ou raccord à la rivière supplémentaire. T2 même récit ; [D60](../divergences.md#d60) toujours ouvert pour proportions.
