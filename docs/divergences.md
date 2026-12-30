@@ -1355,7 +1355,7 @@ Conserver la relation du chalet aux bois. Isoler l’arbre fruitier comme indice
 
 **Comparaison entre deux mondes** · [75ᵉ](../etages/075.md)
 
-Dans T4 §1107 la forme de la salle de l’Arbre-Monde rappelle le 75ᵉ. Au §1108, le lierre appartient à la salle présentement visitée. L’épisode 22 à 09:10 et 13:00 montre un réseau de ramifications et d’ouvertures lumineuses.<br>
+Dans T4 §1107 la forme de la salle de l’Arbre-Monde rappelle le 75ᵉ. Au §1108, le lierre appartient à la salle présentement visitée. [Relecture T4 §1001–1200](sources/retours.md#relecture-séquentielle-du-témoin-t4--10011200) : §1107 compare le diamètre à celui du 75ᵉ sans ratio numérique ; les surfaces translucides et la porte haute (§1109–1110) relèvent aussi d’ALO. §1172 ne précise pas la géométrie de SAO. L’épisode 22 à 09:10 et 13:00 montre un réseau de ramifications et d’ouvertures lumineuses.<br>
 [T4 · SAO 4 FR](lectures.md#concordance-des-exemplaires) · [S1 · 22, plans minutés](https://www.swordart-online.net/fairy/story/?id=ep22)
 
 T1 §2422–2449 décrit la galerie, la porte et la salle de la tour d’origine. Les épisodes 13 et 14 montrent la paroi sombre, ses larges bandes courbes et des marches.<br>
