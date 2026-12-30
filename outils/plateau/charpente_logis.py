@@ -44,6 +44,19 @@ class Baie:
     def haut(self):
         return self.y + self.h * 0.5
 
+    def poser(self, d, origine, a, ep):
+        d.serie(
+            "Croisee" + self.modele,
+            point(origine, a, self.u, self.y, 0),
+            a,
+            croisee,
+            self.w,
+            self.h,
+            self.type,
+            self.couleur,
+            ep,
+        )
+
 
 def huis(u=0, w=1.641, h=2.387, *, ferme=False, modele="Simple", couleur=NOYER):
     return Baie(u, w, h * 0.5, h, "porte" if ferme else "vide", modele, couleur)
@@ -247,18 +260,20 @@ def mur(
             panneau((u + depart) * 0.5, haut * 0.5, u - depart, haut)
             panneau(f.u, (haut + f.haut) * 0.5, f.w, haut - f.haut)
             panneau(f.u, f.bas * 0.5, f.w, f.bas)
-            if f.type in ("porte", "vide"):
+            if f.type in ("porte", "vide", "seuil"):
                 dessus(depart_bois, u - 0.073)
                 depart_bois = v + 0.073
                 with jo.repere(f.u, 0, 0):
-                    niche(jo, f.w, f.h, f.couleur, ep=ep, double=cloison)
+                    if f.type != "seuil":
+                        niche(jo, f.w, f.h, f.couleur, ep=ep, double=cloison)
                     if f.type == "porte":
                         battant(jo, f.w - 0.043, f.h - 0.023, teinte=f.couleur, soleil=True)
-            else:
-                cle = "Croisee" + f.modele
-                d.serie(cle, point(origine, a, f.u, f.y, 0), a, croisee, f.w, f.h, f.type, f.couleur, ep)
+            if f.type not in ("porte", "vide"):
+                f.poser(d, origine, a, ep)
+            if f.type == "vide":
+                d.passe_libre(point(origine, a, f.u, 0, 0), a, f.w, f.h, ep)
             if f.type != "vide":
-                appui(d, origine, a, (f.u, f.y, 0), (f.w, f.h, ep), plan=f.type == "porte")
+                appui(d, origine, a, (f.u, f.y, 0), (f.w, f.h, ep), plan=f.type in ("porte", "seuil"))
             depart = v
         panneau((largeur * 0.5 + depart) * 0.5, haut * 0.5, largeur * 0.5 - depart, haut)
         dessus(depart_bois, largeur * 0.5)

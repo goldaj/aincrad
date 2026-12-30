@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**204 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**205 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -393,6 +393,16 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 
 **F164 · lecture élargie du guide de quêtes indexé (FMCSTUDIOQUEST).** Le [tableau des quêtes](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main), rendu textuel indexé le 30 décembre 2026, détaille pour le 2ᵉ les régions suivantes : Q4/Q20 troupeaux au sud de la montagne/Urbus, vallée des loups au nord de Kaelor, forêt Sugar et vallée des ours ; Q13.2 objet perdu au bord du lac argenté (Marome dans le contexte narratif de Q13, aucun raccord démontré). Q22 porte tissée à l'arrière de la mesa ; Q25 trois stèles et trois statues autour d'un bassin ; Q26 gorge vers Asterius, Q27–28 entrée sous une tête bovine sculptée dans la falaise. Les instructions concernent les déclencheurs du jeu, le donjon est une instance ; ni échelle, ni plan, ni emplacement relatif au Marome du roman. La consultation directe du wiki échoue toujours ; texte indexé seulement, pas d'image ni de visite. Même serveur que F164, pas une source indépendante.
 
+
+### F207 · Clairière en cuvette et auberge sur le portail
+
+**Variante** · Ikell · texte, *Unyielding*, [chapitre 8](https://www.fanfiction.net/s/13858855/8/Unyielding), fiction alternative 2021–2022.<br>
+Dans cette réécriture, Urbus est entourée de reliefs tabulaires; bâtiments clairs et toits d'altitudes proches. Une auberge permet de voir le point d'arrivée par la fenêtre. Un autre lieu extérieur présente une trouée boisée, une pente abrupte et un fond plat.
+
+**Usage proposé** — Comparer la lisibilité de l'arrivée en ville et du passage entre couvert et dépression; ne pas adopter le tracé ni le minutage.<br>
+**Limite** — Fiction alternative, chapitre 8 anglais, lignes 132–159, 200–221, 278–308. Aucun plan, cap, distance mesurée ou identité entre cuvette extérieure et mesa d'Urbus; la vallée de quête est distincte sans rattachement. Licence non établie; aucun média.
+
+**Contrôle** — [fiche 002](../../etages/002.md) · [Curable Pain japonais](https://sao-p.net/bddvd/sample/).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2092,6 +2102,18 @@ Lac dominant, petites îles inhabitées, ville autour de l'escalier d'arrivée.
 **Usage proposé** — Comparer l'arrivée urbaine au contact de l'eau.<br>
 **Limite** — L'île de Selmburg et les cotes du roman restent prioritaires; implantation précise inventée. Aucun asset ni plan copié.
 
+### F208 · Deux îles et des rives en falaise
+
+**Variante** · うずつるぎ · fiction de lecteur japonaise, SAO with Yuuki, chapitre 72<br>
+[Texte direct](https://syosetu.org/novel/267031/72.html)
+
+La fiction situe Selmburg et une montagne sur l'une de deux îles, une seconde ville avec la tour sur l'autre ; la ville principale est fortifiée, les rives décrites sont abruptes, et la traversée est entravée par le scénario. L'eau y est présentée comme salée.
+
+**Usage proposé** — Comparer des vues de rive depuis l'île et des liaisons nautiques à conditions distinctes, sans modifier les traversées du projet.<br>
+**Limite** — Fiction alternative japonaise, chapitre 72 lignes 39–62 et 92–122. Le nombre d'îles reprend en partie F065 mais les rives, fortification et opposition entre les deux villes constituent des spécificités de cette fiction ; aucune profondeur, salinité, dimension, nombre d'îlots, accès bloqué ou orientation n'est transposable au roman. Licence non établie, lien seul.
+
+**Contrôle** — [D24](../divergences.md#d24) · [D210](../divergences.md#d210) · F065/F180, ci-dessus.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 062
@@ -2477,6 +2499,18 @@ Deux guides emploient le terme grès pour la tour. Le premier oriente aussi le c
 **Limite** — Le texte chinois et le guide de langue chinoise sont très proches. Le compte rendu japonais ne remplace pas l’original japonais du roman. Le PDF fourni donne du calcaire.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](../lectures.md#concordance-des-exemplaires) · [SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [D211](../divergences.md#d211) · [D212](../divergences.md#d212)
+
+### F209 · Bifurcations et canaux latéraux de la galerie
+
+**Variante** · うずつるぎ · *SAO with Yuuki*, passages japonais lus le 31 décembre 2026.<br>
+[Chapitre 92](https://syosetu.org/novel/267031/92.html)
+
+La fiction situe une porte orientée vers la tour à l'est d'une ville non nommée, puis forêt et prairie ; au dernier niveau, cinq branches, changement de pierre vers un bleu foncé poli et canaux sur les deux côtés du couloir.
+
+**Usage proposé** — Comparer la lisibilité des bifurcations et le contraste entre sol humide et canaux latéraux dans une variante du décor intérieur.<br>
+**Limite** — Texte japonais de fiction alternative, chapitre 92 lignes 63–119 et 148–150. La demi-heure et le cap est ne sont pas ceux du passage canonique entre Kamdet et la tour ; ne pas assimiler les canaux latéraux à la nappe d'eau du roman ni réduire la tour à cinq couloirs. Aucun nombre de niveaux, cote, tracé ou matière officielle ajouté. Licence non établie, lien seul.
+
+**Contrôle** — [fiche 074](../../etages/074.md) · [D54](../divergences.md#d54) · [D211](../divergences.md#d211) · [D212](../divergences.md#d212).
 
 [Retour aux étages](#accès-par-étage)
 

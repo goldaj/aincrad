@@ -2,6 +2,18 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les deux rues du tilleul · 30 décembre 2026
+
+**Question.** Peut-on [traverser les trois maisons de Tolbana](passages.md#les-deux-rues-du-tilleul) par leurs portes de rue, retrouver les ouvertures extérieures à l’étage et circuler entre les meubles sans traverser un ornement ?
+
+**Méthode.** Les trois clés sont `beffroi lueurs reliure`. Refaire [le relevé et le contrôle](../../outils/README.md#raccorder-plusieurs-portes-sur-une-même-façade), puis le parcours PC `--jouer --lieu=beffroi,lueurs,reliure --cadre=tout`. L’examen visuel en Équilibré porte sur les façades, le palier haut et bas, les ateliers, la vue vers le tilleul et les fenêtres opposées. Les vues de la place à 00 min 15 et 00 min 30 de l’épisode 2 permettent de juger les dehors. L’agencement intérieur est inventé.
+
+**Constats.** Dans Lueurs, le passage entre la balustrade et la cuve bloquait la marche. Le dos d’un tableau et un rideau de l’auberge entraient dans les portes malgré un trajet praticable. Le sondage du décor posé reproduit les deux empiètements. Après dégagement des passages, 544 rayons franchissent les trois ouvertures de chambre et 476 les deux passages de la reliure. Le même contrôle passe sur les 18 ouvertures de la ferme et de l’auberge de la Cité, soit 4 165 rayons supplémentaires. Pour les trois nouvelles volées, 396 sondes de trémie. Ce maillage de rayons peut manquer une petite saillie.
+
+La première déformation du papier du relieur repliait des mailles. Contrôler les deux triangles de chacune des 11 856 cellules des trois dessins dans le plan de la feuille. Réduire la torsion, puis choisir la diagonale qui maximise la plus petite aire signée. Refuser toute inversion à la fabrication. La cuve et les feuilles en train de sécher gardent les mêmes veines.
+
+**Résultat.** Huit accès dans les deux sens, trois escaliers et 23 stations. Sur 342,45 m de marche cumulée, 418 contrôles réussis, avec retour en rue. Les 354 poses de quartier, dont neuf voilures, sont présentes en rendu. Pas d’écart sur les 555 contrôles des trois moulins avec la vue de vallée commune, ni sur les 202 contrôles courts du jeu et des plans. Les ailes ne sont visibles qu’en partie depuis la fenêtre ouest du relieur. L’angle dépend de l’endroit où l’on se place et du moment de la rotation. La presse masque la vue si l’on reste au milieu de la pièce. Les contrôles portent sur les sources PC, sans mesure de fréquence ni validation en casque.
+
 ## Place du tilleul · 30 décembre 2026
 
 **Question.** Retrouve-t-on à la fois le point de vue du marché, le porche en retrait et les buis éclairés sans déplacer le décor entre les plans ? Comparer les trois [vues privées de l’épisode 2 et les angles](bati.md#le-jardin-et-le-porche-de-tolbana) en Équilibré à 1 280 × 720, avec la référence à gauche. Revenir au sol à 1,67 m. Regarder les dos, les passages entre les maisons, le retour le long du quai et les raccords du marché, puis le même terrain au couchant.

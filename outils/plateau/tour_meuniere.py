@@ -1,13 +1,13 @@
 """Galeries et prise de vue d'une tour de meunier. Sens des baies pris sur bati_places.moulin."""
 
-from math import sin, cos, pi, tau, atan2
+from math import sin, cos, pi, tau
 from maillage import BOIS, BLOC, CHAUX, LAITON
 from mobilier_interieur import CHENE, NOYER, BRONZE, OR, battant
 from profils import cercle
 from colimacon import p, secteur, colimacon
 from charpente_logis import lanterne
-from fenetres_logis import position, repere, cap, dehors, cour
-from fenetres_eau import terrain, ponts
+from fenetres_logis import position, repere, cap, dehors
+from vue_vallee import vue_vallee
 from interieurs_001_blender import Interieur
 
 CENDRE = "d9ceb5"
@@ -70,18 +70,7 @@ class Moulin:
 
     def abords(self):
         d, g = self.d, self.g
-        cour(
-            d,
-            g,
-            rayon=328.0,
-            proche=69.0,
-            banques=("vallee", "fontainiers", "theatre", "commun"),
-            exceptions=("PainChaud",) if not self.k else (),
-            niveau=1,
-        )
-        a = d.plan["abords"]
-        a["voiles"] = {k: v for k, v in a["lots"]["bati-vallee"].items() if k.startswith("Eolienne")}
-        a["voiles"]["Eolienne" + str(self.k) + "_0"] = [list(g[:12])]
+        m = vue_vallee(d, g, self.s, exceptions=("PainChaud",) if not self.k else (), moulin=self.k)
         d.plan["coursive"] = [
             self.x,
             self.z,
@@ -89,34 +78,6 @@ class Moulin:
             pi * 0.5 if self.k else pi * 0.25 - self.a,
             self.ys[2],
         ]
-        a.update(arbres=363.0, relief=True, panorama=True, plancher=0.0, pres=39.0)
-        ponts(a["lots"], "Tolbana")
-        # Projection simplifiée de l'ombre des bâtiments les plus voisins.
-        h = []
-        for banque, dans in a["lots"].items():
-            if banque not in ("bati-vallee", "bati-fontainiers"):
-                continue
-            for nom, poses in dans.items():
-                if not nom.startswith(("Tol", "Eolienne", "PainChaud", "Cantons", "LogisTerrasse")):
-                    continue
-                for t in poses:
-                    h.append(
-                        ((t[3] - g[3]) ** 2 + (t[11] - g[11]) ** 2, [t[3], t[11], 5.091 * t[5], 4.471 * t[5]])
-                    )
-        a["ombres"] = [[g[3], g[11], 5.371 * self.s, 5.634 * self.s]] + [v for _, v in sorted(h)[:7]]
-        # Reconstituer le terrain derrière toutes les croisées dans le repère du seuil.
-        x, z = d.plan["seuil"]
-        cap_rue = atan2(*d.plan["dehors"])
-        m = d.lot("Perspective", "Abords")
-        with m.repere(a=cap_rue):
-            terrain(
-                m,
-                (x, g[7], z),
-                bornes=(x - 715, x + 715, z - 641, z + 713),
-                proche=(min(x - 58, 2992), max(x + 58, 3114), min(z - 58, -3367), max(z + 58, -3246)),
-                pas=9,
-                sol_bourg=True,
-            )
 
         # Le talus oriental dépasse de la dalle de fondation. N'abaisser que
         # ses sommets masqués sous la tour, dans la copie des abords intérieurs.

@@ -200,9 +200,9 @@ func _voisins(p:Node3D,cle:String,d:Dictionary) -> void:
 				if not registre.has(clef): registre[clef]=[]
 				registre[clef].append(pose)
 				total+=1
-	if d.has("moulin"):
+	if cour.has("voiles"):
 		var relais:Node=p.salle.get_node("Entrainement")
-		_verifier(cour.voiles.size()==3,"trois rotors visibles depuis les galeries")
+		_verifier(cour.voiles.size()==3,"trois rotors de la vallée")
 		for nom:String in cour.voiles:
 			for f:Array in cour.voiles[nom]:
 				var tour:=Transform3D(Vector3(f[0],f[4],f[8]),Vector3(f[1],f[5],f[9]),Vector3(f[2],f[6],f[10]),Vector3(f[3],f[7],f[11]))
