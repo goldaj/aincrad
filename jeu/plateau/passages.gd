@@ -4,6 +4,8 @@ extends "res://plateau/ensembles.gd"
 const COUCHE := 32
 const Urbus=preload("res://plateau/urbus.gd")
 var vallee:Urbus
+const Zumfut=preload("res://plateau/zumfut.gd")
+var foret:Zumfut
 const SolUrbus=preload("res://plateau/sol_urbus.gd")
 var sol_urbus:SolUrbus
 const Galerie=preload("res://plateau/galerie_urbus.gd")
@@ -125,7 +127,7 @@ func actif() -> bool:
 
 func titre() -> String:
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if vallee or niveau>1 or tour_002(): return plan.nom
+	if foret or vallee or niveau>1 or tour_002(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -141,6 +143,9 @@ func position_seuil(id:int, interieur:bool) -> Vector3:
 
 func trouver() -> int:
 	if joueur.libre or joueur.mode_vr: return -1
+	if foret:
+		var action:=foret.proche(joueur.position)
+		return DESCENTE if action==Zumfut.SEUIL else -1
 	var p:Vector3=joueur.position
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
@@ -172,7 +177,7 @@ func _indication(id:int) -> String:
 	var bouton:="E / B" if joueur.manette>=0 else "E"
 	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
 	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
-	if id==RACINES: return "Porte aux racines    ·    Seuil du plateau 003"
+	if id==RACINES: return bouton+"    Franchir la porte aux racines    ·    Plateau 003"
 	if id==MONTEE:
 		# Le regard porte déjà vers le nouvel escalier après une descente.
 		var haut:=_haut()
@@ -180,6 +185,9 @@ func _indication(id:int) -> String:
 		if Vector3(haut.x-avant[0],0.,haut.z-avant[1]).dot(-joueur.camera.global_basis.z)<-.14: return ""
 		return bouton+("    Sortir sur le plateau 002    ·    Falaise d’Urbus" if niveau==20 else "    Monter au niveau %d sur 20"%(niveau+1))
 	if id==DESCENTE:
+		if foret:
+			if joueur.camera.global_basis.z.z>-.05: return ""
+			return bouton+"    Redescendre dans la tour du 002    ·    Niveau 20"
 		if vallee:
 			if joueur.camera.global_basis.z.z<.05: return ""
 			return bouton+"    Revenir dans la tour    ·    Niveau 20"
@@ -205,7 +213,7 @@ func demander() -> void:
 		return
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
-		if bascule==RACINES or (bascule==DESCENTE and tour_002() and niveau==1 and _indication(bascule).is_empty()): bascule=-1
+		if bascule==DESCENTE and (foret or (tour_002() and niveau==1)) and _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:
 			galerie.ouvrir()
 			bascule=-1
@@ -229,6 +237,13 @@ func transition(dt:float) -> bool:
 				liberer(true)
 				fondu=etat
 				entrer(Urbus.PARVIS)
+			elif id==RACINES:
+				vers_zumfut(Zumfut.SEUIL)
+			elif foret and id==DESCENTE:
+				var etat:=fondu
+				liberer(true)
+				fondu=etat
+				entrer(Urbus.PARVIS,20,true)
 			elif id==MONTEE or id==DESCENTE:
 				changer_niveau(1 if id==MONTEE else -1)
 			elif actif():
@@ -244,6 +259,7 @@ func transition(dt:float) -> bool:
 
 func lieu(p:Vector3) -> String:
 	if not actif(): return ""
+	if foret: return foret.lieu(p)
 	if galerie.active():
 		var q:=p-salle.position
 		if q.z< -137. and q.x< -48.: return "Puits de la crête"
@@ -314,6 +330,12 @@ func _ambiance() -> Environment:
 func regler() -> void:
 	if not actif(): return
 	var opt:Dictionary=jeu.profil.donnees
+	if foret:
+		rais.set_shader_parameter("soir",opt.soir)
+		surface.set_shader_parameter("soir",opt.soir)
+		surface.set_shader_parameter("qualite",Portees.niveau(opt))
+		foret.regler(self,opt)
+		return
 	if vallee:
 		surface.set_shader_parameter("soir",opt.soir)
 		surface.set_shader_parameter("qualite",Portees.niveau(opt))
@@ -428,6 +450,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if galerie.active(): return
 	if sol_urbus: sol_urbus.suivre(q,joueur.position-salle.position)
 	if vallee: vallee.suivre(q)
+	if foret: foret.suivre(q,joueur.position,force)
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
 		var rayon:=57. if site=="Tour" else 72.
@@ -452,6 +475,58 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 			var f:float=temps*t[6]+i*3.781
 			l.light_energy=t[5]*(1.+.054*sin(f*2.1)+.038*sin(f*3.77))
 
+
+func vers_zumfut(id:int) -> void:
+	if not Zumfut.destination(id): return
+	if not foret:
+		var secteur:=Zumfut.new()
+		if not secteur.preparer(monde._json("zumfut")):
+			jeu.interface.hud.avis("Plan de la forêt indisponible")
+			return
+		var voile:=fondu
+		if actif(): liberer()
+		fondu=voile
+		site="Zumfut"
+		foret=secteur
+		plan=foret.plan
+		salle=Node3D.new()
+		salle.name=site
+		add_child(salle)
+		monde.plateau.suspendre()
+		monde.hide()
+		monde.set_process(false)
+		surface=_matiere(false)
+		rais=ShaderMaterial.new()
+		rais.shader=preload("res://plateau/rais.gdshader")
+		rais.set_shader_parameter("bruit",monde.ambiance.bruit)
+		dossier="res://art/zumfut/"
+		var lots:=["sylve","entree"]
+		for cle:String in lots: _preparer(cle)
+		for cle:String in lots: _charger(cle,true)
+		if not banques.has_all(lots):
+			liberer()
+			joueur.repartir(42)
+			jeu.interface.hud.avis("Décors du 003 indisponibles")
+			return
+		foret.construire(self)
+		for cle:String in lots:
+			if cle!="sylve": _coque(banques[cle])
+		lanterne=_foyer("ffe5b6",6.,.94)
+		joueur.collision_mask=COUCHE
+		regler()
+		jeu.son.passage(site,plan)
+	entree=id
+	lanterne.visible=false
+	proche=Vector3.INF
+	var cible:=Zumfut.position(plan,id)
+	foret.suivre(cible,cible,true)
+	joueur.placer(cible,Zumfut.direction(plan,id),plan.poses[id-Zumfut.SEUIL][5],true)
+	jeu.interface.hud.guide=null
+	jeu.interface.hud.passage=""
+	jeu.interface.hud.lieu(plan.nom)
+	var titre_lieu:String=plan.stations[id-Zumfut.SEUIL][0]
+	jeu.interface.hud.avis(("Vers Zumfut    ·    Suis le chemin de pierre" if id==Zumfut.SEUIL else titre_lieu)+"    ·    M   Carte",4.7)
+	jeu.journal.ecrire("arrivee_003",{"site":site,"repere":id})
 
 func vers_urbus(id:int,depuis_tour_002:=false) -> void:
 	var debut:=Time.get_ticks_usec()
@@ -683,7 +758,8 @@ func liberer(en_chaine:=false) -> void:
 	joueur.collision_mask=1|2|4
 	joueur.camera.environment=null
 	joueur.mobile.environment=null
-	if vallee and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
+	if (vallee or foret) and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
+	foret=null
 	vallee=null
 	sol_urbus=null
 	dossier="res://art/passages/"
@@ -729,12 +805,15 @@ func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
-	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*30.,COUCHE)
+	if foret:
+		if Vector2(q.x,q.z).length()>=4917.9: return Vector3.INF
+		foret.suivre(q,joueur.position)
+	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*(240. if foret else 30.),COUCHE)
 	var choc:=sonder(rayon)
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
 	# du même corps ou du même terrain, de hauteur et pente compatibles.
-	if vallee and choc.is_empty():
+	if (vallee or foret) and choc.is_empty():
 		var rive:Dictionary={}
 		for dx in [-.002,.002]:
 			rayon.from=q+Vector3.RIGHT*dx
@@ -751,7 +830,7 @@ func appui(q:Vector3) -> Vector3:
 
 func basculer_lanterne() -> void:
 	if not actif(): return
-	if vallee:
+	if vallee or foret:
 		lanterne.visible=not lanterne.visible
 		return
 	lampe_allumee=not lampe_allumee
@@ -759,5 +838,9 @@ func basculer_lanterne() -> void:
 	jeu.interface.hud.avis("Lanterne allumée" if lampe_allumee else "Lanterne éteinte",1.3)
 
 func sol(q:Vector3) -> String:
+	if foret:
+		if Vector2(q.x-780.,q.z-1840.).length()<65.: return "bois"
+		if q.z>3890. or q.z< -2890.: return "pierre"
+		return "terre"
 	if vallee and q.distance_to(salle.position)>150. and q.z> -4328.: return "terre"
 	return "terre" if site=="Grotte" and q.z> -1382. else "pierre"

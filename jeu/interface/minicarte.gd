@@ -88,7 +88,7 @@ func changer() -> void:
 	ici=Vector2.INF
 
 func quitter_vallee() -> void:
-	if site!="Urbus": return
+	if site not in ["Urbus","Zumfut"]: return
 	site=""
 	galerie.effacer()
 	fenetre.hide()
@@ -232,12 +232,13 @@ func _legende() -> void:
 	if not galerie.interieur.is_empty():
 		var local:Dictionary={"grotte":"Courant","chambre":"Chambre","galerie":"Galerie","nef":"Nef"}
 		libelles=[local[galerie.interieur],"Abords","Plan entier"]
+	if site=="Zumfut": libelles=["Sentier","Clairière","Plateau"]
 	if galerie.en_haut: libelles=["Crête","Sept ponts","Vallée"]
 	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
 	if not galerie.interieur.is_empty():
 		m=2. if pas*size.x<25. else (5. if pas*size.x<55. else 10.)
-	elif site=="Urbus" and niveau==2: m=1000.
+	elif site in ["Urbus","Zumfut"] and niveau==2: m=1000.
 	var t:=("%d km"%roundi(m*.001)) if m>=1000. else "%d m"%m
 	var fin:=size.x-16.-police.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var debut:=fin-m/pas

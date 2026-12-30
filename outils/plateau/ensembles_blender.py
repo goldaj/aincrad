@@ -17,6 +17,7 @@ from maillage import NOMS, X, Z, LIMBE, melange
 REGISTRE = "Aincrad_ensembles_1"
 SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbus", "Taran": "urbus", "Mare": "urbus", "Brume": "urbus", "Craie": "urbus", "Falun": "urbus", "Terrasses": "urbus", "Oued": "urbus", "Jardin": "urbus", "Tranche": "urbus", "Ascension": "ascension",
           "Labyrinthe002": "labyrinthe",
+          "Sylve": "zumfut", "Zumfut": "zumfut", "Defile": "zumfut", "Dessell": "zumfut",
           "Passages": "passages",
           "LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}

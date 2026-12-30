@@ -97,11 +97,39 @@ def verifier_labyrinthe(registre, vallee):
     print(f"Labyrinthe 002 · 20 volumes · 19 paliers · {total:.3f} m en plan · 72 seuils de la galerie")
 
 
+def verifier_foret(monde, plan, haut):
+    """Les deux seuils et le chargement partiel de la forêt du 003."""
+    x,y,z = haut["centre"]
+    a,b = haut["haut"]
+    if ([x+a,z+b] != [1320,4154] or abs(y+haut["cotes"][-1]-100.)>.001
+            or plan["stations"][0][1:3]!=[1320,4154] or plan["poses"][0][:3]!=[1320,14,4151.6]
+            or plan["axe"][-1]!=[-1090,-4029] or plan["stations"][34][1:3]!=[-1080,-4140]):
+        raise ValueError("Aplombs du 002 vers le 003 ou arrivée à la tour sombre")
+    if (len(plan["poses"])!=len(plan["stations"]) or len(plan["poses"])!=41
+            or len(plan["departs"])!=1+len(plan["annexes"]) or len(plan["pontons"])!=4):
+        raise ValueError("Registre de la forêt incomplet")
+    nombres = [0]*5
+    with (monde/"zumfut.bin").open("rb") as f:
+        if struct.unpack("<4sIII", f.read(16))!=(b"ZF03",24,10,4920):
+            raise ValueError("En-tête de la forêt du 003")
+        for cle,(debut,n,plein,eau,*semis) in plan["secteurs"].items():
+            if (f.tell()!=debut or not 0<=int(cle)<41**2 or len(semis)!=5 or eau not in (0,1)
+                    or plein!=25*25*24+sum(semis)*48 or len(zlib.decompress(f.read(n)))!=plein):
+                raise ValueError("Secteur de forêt illisible "+cle)
+            nombres = [a+b for a,b in zip(nombres,semis)]
+        if f.read(1) or nombres!=plan["semis"]:
+            raise ValueError("Inventaire du semis du 003")
+    if len(zlib.decompress((monde/"herbes_zumfut.bin").read_bytes()))!=985*985*3:
+        raise ValueError("Appuis de la strate herbacée")
+    print(f"Forêt 003 · {len(plan['secteurs'])} secteurs · {sum(nombres[:3])} arbres · 41 arrivées")
+
+
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
     chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin", "urbus/tranche"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
+    chemins.extend("zumfut/"+nom for nom in ("sylve","entree"))
     profil = {
         "schema": "scene-3d/1",
         "glb": [f"art/{nom}.glb" for nom in chemins],
@@ -141,6 +169,7 @@ def verifier_traversee(art=ART):
             or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
         raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
     verifier_labyrinthe(plan("labyrinthe"), vallee)
+    verifier_foret(art.parent / "monde", plan("zumfut"), plan("labyrinthe")["niveaux"]["20"])
     verifier_abords(art, vallee)
     verifier_pistes(art.parent / "monde/chemins_urbus.bin", vallee)
     print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")

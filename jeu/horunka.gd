@@ -339,6 +339,11 @@ func _action(nom: String) -> void:
 		"quitter": _fermer()
 
 func _repere(index: int) -> void:
+	if not vr and passages.Zumfut.destination(index):
+		_jouer()
+		passages.vers_zumfut(index)
+		dernier_lieu=""
+		return
 	if not vr and passages.Urbus.POINTS.has(index):
 		_jouer()
 		passages.vers_urbus(index)
@@ -661,7 +666,7 @@ func _etat() -> Dictionary:
 		etat["plateau"]=village.plateau.bilan()
 		if passages.actif():
 			etat["passage"]=passages.site
-			etat["plateau"]=2 if passages.vallee else 1
+			etat["plateau"]=3 if passages.foret else (2 if passages.vallee or passages.tour_002() else 1)
 			etat["niveau_tour"]=passages.niveau
 		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:
@@ -688,7 +693,7 @@ func _process(dt: float) -> void:
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
-		son.suivre(position_precedente,dt,not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		son.suivre(position_precedente,dt,not passages.vallee and not passages.foret and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():

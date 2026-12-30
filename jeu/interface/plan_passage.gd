@@ -38,6 +38,8 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	interieur=""
 	en_haut=false
 	paysage.clear()
+	if d.get("format","")=="aincrad.zumfut/1":
+		paysage.append(load("res://art/zumfut/carte.png"))
 	for bande:Array in d.get("fonds",[]):
 		paysage.append(load("res://art/urbus/"+bande[0]+".png"))
 	clip_contents=true
@@ -272,6 +274,9 @@ func _plan_chambre(voie:Array) -> void:
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+	if plan.get("format","")=="aincrad.zumfut/1":
+		preload("res://interface/carte_zumfut.gd").dessiner(self)
+		return
 	if not interieur.is_empty():
 		_interieur()
 		return

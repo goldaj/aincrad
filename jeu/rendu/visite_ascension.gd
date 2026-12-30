@@ -679,9 +679,8 @@ func _essai_labyrinthe() -> void:
 			_ok(m.distance>=d.longueur*.98 and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
 			if sens>0 and n==20:
 				_ok(passages.trouver()==passages.RACINES and absf(joueur.position.y-100.)<.1,"haut")
-				controle._touche(KEY_E)
-				await _attendre(22)
-				_ok(passages.niveau==20 and passages.tour_002(),"borne_003")
+				await _franchir_racines()
+				if not passages.tour_002(): return
 				await _verifier_halte()
 				_ok(passages.tour_002() and passages.halte.lire().lieu=="002.tour","halte_haute")
 				continue
@@ -698,6 +697,24 @@ func _essai_labyrinthe() -> void:
 			if n==1 and sens<0:
 				_ok(passages.vallee!=null and passages.site=="Urbus" and not passages.banques.has("lab01") and _memoire_001(),"retour")
 				if not await _suivre(passages.salle.position+Vector3(2245.,0.,8120.)): _ok(false,"sortie")
+
+func _franchir_racines() -> void:
+	var precedent:Node3D=passages.salle
+	var position:Vector3=joueur.position
+	controle._touche(KEY_E)
+	await _attendre_seuil()
+	_ok(passages.foret!=null and passages.niveau==0 and passages.site=="Zumfut" and joueur.is_on_floor(),"borne_003")
+	if not passages.foret: return
+	_ok(not is_instance_valid(precedent) and _memoire_001() and not passages.banques.has("lab20"),"liberation_002")
+	var seuil:Vector3=passages.Zumfut.PORTE
+	_ok(joueur.position.distance_to(seuil+Vector3.FORWARD*2.4)<.18 and cos(joueur.cap)>.91,"depart_003")
+	_ok(passages._indication(passages.trouver()).is_empty(),"face_chemin")
+	precedent=passages.salle
+	_regard(Vector3.BACK,-.08)
+	_ok(passages.trouver()==passages.DESCENTE and not passages._indication(passages.DESCENTE).is_empty(),"invitation_002")
+	controle._pad(JOY_BUTTON_B)
+	await _attendre_seuil()
+	_ok(not is_instance_valid(precedent) and passages.foret==null and passages.niveau==20 and passages.tour_002() and joueur.position.distance_to(position)<.16 and joueur.is_on_floor(),"retour_002")
 
 func _essai_tour() -> void:
 	var debut:=1

@@ -1,0 +1,133 @@
+extends "res://rendu/visite_ascension.gd"
+## Rejoue l'entrée depuis le menu avec les commandes de la promenade.
+func verifier(c:Node) -> void:
+	controle=c
+	jeu=c.jeu
+	joueur=jeu.joueur
+	passages=jeu.passages
+	arbre=jeu.get_tree()
+	joueur.fait.connect(_fait)
+	album="--album" in c.args
+	ident="bois"
+	controle._touche(KEY_M)
+	var ui:Control=jeu.interface
+	ui.bouton_passages.pressed.emit()
+	ui.choisir_passage("Zumfut")
+	_ok(ui.reperes.size()==41 and ui.reperes.has(401) and ui.reperes.has(441),"menu")
+	if ui.reperes.has(401): ui.reperes[401].pressed.emit()
+	Engine.max_fps=0
+	await _attendre(17)
+	_ok(passages.foret!=null and _memoire_001() and joueur.is_on_floor(),"depart")
+	if passages.foret:
+		if "--route" in c.args: await _itineraires()
+		elif album: await _vues_foret()
+		else: await _stations()
+	var ancien:Node3D=passages.salle
+	controle._touche(KEY_R)
+	await _attendre(13)
+	_ok(not passages.actif() and not is_instance_valid(ancien) and not passages.foret and passages.banques.is_empty() and not jeu.village.plateau.en_veille and joueur.collision_mask==7 and joueur.is_on_floor(),"retour_cite")
+	joueur.fait.disconnect(_fait)
+	if FileAccess.file_exists(passages.halte.chemin):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(passages.halte.chemin))
+
+func _stations() -> void:
+	var precedent:Node3D=passages.salle
+	for i in 41:
+		ident="bois_%d"%(401+i)
+		var attendu:Vector3=passages.Zumfut.position(passages.plan,401+i)
+		var avant:=Time.get_ticks_msec()
+		jeu._repere(401+i)
+		await _attendre(15)
+		if joueur.position.distance_to(attendu)>.13 or not joueur.is_on_floor():
+			print(ident," appui ",joueur.position," cible ",attendu)
+		_ok(joueur.position.distance_to(attendu)<.13 and joueur.is_on_floor() and joueur.accessible(joueur.position+Vector3.UP*.06),"appui")
+		_ok(passages.salle==precedent and passages.foret.nb_appuis>0 and passages.foret.actifs.size()<30 and _memoire_001(),"charge")
+		if i in [0,6,15,34,40]:
+			controle._touche(KEY_M)
+			_ok(jeu.interface.carte.plan==passages.plan and jeu.interface.carte.accent==i and jeu.interface.reperes.has(i+401),"plan")
+			jeu.interface.vue_urbus.pressed.emit()
+			_ok(jeu.interface.carte.pas<5.,"zoom")
+			controle._touche(KEY_M)
+			Engine.max_fps=0
+			controle._touche(KEY_TAB)
+			await _attendre(6)
+			_ok(jeu.interface.mini.galerie.plan==passages.plan,"mini")
+			controle._touche(KEY_TAB)
+			controle._touche(KEY_F)
+			await _attendre(6)
+			joueur.mobile.global_position=joueur.position+Vector3.UP*18.
+			controle._touche(KEY_G)
+			await _attendre(12)
+			_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,"vol_pose")
+			if joueur.libre: controle._touche(KEY_F)
+		if i==6 or i==34:
+			await _verifier_halte()
+			_ok(passages.foret!=null and passages.halte.lire().lieu=="003.zumfut","halte")
+			precedent=passages.salle
+		print(ident," ",Time.get_ticks_msec()-avant," ms avec attente")
+
+func _itineraires() -> void:
+	var debut:=0
+	var fin:int=passages.plan.departs.size()
+	if "--rues" in controle.args:
+		debut=14
+	else: fin=14
+	for arg in controle.args:
+		if arg.begins_with("--voie="):
+			debut=clampi(arg.get_slice("=",1).to_int(),0,passages.plan.departs.size()-1)
+			fin=debut+1
+	for i in range(debut,fin):
+		var trajet:Array=passages.plan.axe if i==0 else passages.plan.annexes[i-1]
+		var premier:Array=trajet[0]
+		var sonde:=Vector3(premier[0],passages.plan.departs[i]+1.4,premier[1])
+		passages.foret.suivre(sonde,sonde,true)
+		await _attendre(3)
+		var cible:Vector3=passages.appui(sonde)
+		ident="voie_%02d"%i
+		_ok(cible.is_finite(),"depart")
+		if not cible.is_finite(): continue
+		joueur.placer(cible,.0,-.08,true)
+		await _attendre(9)
+		for sens in 2:
+			ident="voie_%02d_%d"%[i,sens]
+			var initial:float=joueur.distance
+			var chocs:int=joueur.nbr_collisions
+			perdus=0
+			rattrapages=0
+			max_pas=0.
+			var fait:=true
+			var indice:=0
+			for j in range(1,trajet.size()):
+				indice=j if sens==0 else trajet.size()-j-1
+				var t:Array=trajet[indice]
+				if not await _suivre(Vector3(t[0],0.,t[1])):
+					fait=false
+					break
+			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
+			controle.mesures[ident]=m
+			print(ident," ",m)
+			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"marche")
+			if not fait: break
+
+func _vues_foret() -> void:
+	var liste:=[401,402,404,407,409,416,423,424,426,431,433,435,437]
+	for arg in controle.args:
+		if arg.begins_with("--vues="):
+			liste.clear()
+			for code in arg.get_slice("=",1).split(","): liste.append(code.to_int())
+	jeu.interface.hud.hide()
+	for id in liste:
+		jeu._repere(id)
+		jeu.interface.hud.hide()
+		await controle._images(17)
+		await controle._photo("bois_%d"%id)
+		if id==401:
+			_regard(Vector3.BACK,.29)
+			await controle._photo("retour_racines")
+		if id==407:
+			controle._touche(KEY_M)
+			await controle._photo("carte_foret")
+			jeu.interface.vue_urbus.pressed.emit()
+			await controle._photo("plan_zumfut")
+			controle._touche(KEY_M)
+	jeu.interface.hud.show()

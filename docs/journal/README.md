@@ -890,6 +890,7 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **Assistant** — Confirme l’intégration des deux historiques sur `main` à [bc25655](https://github.com/goldaj/aincrad/commit/bc256555c91afe4db517529cadfe5fa225dae9fc), après rapprochement du registre, des deux suites du journal et du matériau commun.
 - **Utilisateur** — Insiste sur la liaison entre les deux étages. Si le test est déjà fait, terminer rapidement la livraison et passer au 003.
 - **Assistant** — Transmet le lancement Windows dédié à la fusion. Le [parcours de raccordement](../plateau/essais.md#fusion-des-promenades-du-001-et-du-002) aboutit dans les deux sens. La version d’essai reste disponible séparément de la suite.
+- **Assistant** — Ouvre la [porte du 003](../plateau/passages.md#la-forêt-des-trois-troncs) dans les deux sens sur PC. Reprend les emprises de la carte V1 pour le disque de 9,84 km, les 41 destinations, le semis et les trois franchissements. Les essais du terrain couvrent les 14 voies aller et retour et la restitution du 001. Rejouer les trajets après la pose des lieux. Le nouveau décor, ses matériaux et la distribution des pièces restent des interprétations.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
