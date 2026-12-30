@@ -342,6 +342,61 @@ func autres_portes(d:Dictionary) -> void:
 		controle(p._indication(p.trouver()).is_empty(),"sortie sans retour immédiat")
 		await capture("apres"+str(id))
 
+# Un trajet de toutes les volées, du rez-de-chaussée au frein de la grande roue.
+# Les angles de la ligne de foulée viennent du même tracé que les solides Blender.
+func parcours_helice(cle:String,d:Dictionary) -> Array:
+	var trajet:Array=[[-.69,-2.36],[-.812,-4.427],[-3.118,-6.167]] if cle=="carillon" else [[.719,-2.493],[2.011,d.axe[-1][1]]]
+	var dernier:Vector2
+	var precedent:Vector2
+	var h:=.0
+	for i in d.volees.size():
+		var v:Array=d.volees[i]
+		var a:=Vector2(v[0],v[2])
+		var b:=Vector2(v[3],v[5])
+		var u:Vector2=a-.704*(b-a).normalized()
+		if i==0 or a.distance_to(dernier)>.025:
+			if i:
+				var p1:=dernier+.662*(dernier-precedent).normalized()
+				trajet.append([p1.x,p1.y,h])
+				if d.has("coursive") and is_equal_approx(h,d.coursive[4]):
+					var q:Array=d.coursive
+					var axe:=[q[0]+q[2]*.631*sin(q[3]),q[1]+q[2]*.631*cos(q[3]),h]
+					trajet.append(axe)
+					for j in 33:
+						var t:float=q[3]+j*(TAU/32.)
+						trajet.append([q[0]+q[2]*sin(t),q[1]+q[2]*cos(t),h])
+					trajet.append(axe)
+					trajet.append([p1.x,p1.y,h])
+			trajet.append([u.x,u.y,v[1]])
+			trajet.append([a.x,a.y,v[1]])
+		trajet.append([b.x,b.y,v[4]])
+		dernier=b
+		precedent=a
+		h=v[4]
+	var haut:=dernier+.676*(dernier-precedent).normalized()
+	trajet.append([haut.x,haut.y,h])
+	var sommet:=Vector3(d.machine[0],h,d.machine[1])
+	trajet.append([sommet.x+1.746,sommet.z-.562,h])
+	trajet.append([sommet.x+1.037,sommet.z-1.424,h])
+	return trajet
+
+func controle_vent(d:Dictionary) -> void:
+	var bati:Node3D=jeu.village.plateau.bati
+	var vent:float=bati.options.vent
+	var relais:Node=p.salle.get_node("Entrainement")
+	controle(relais.voisins.size()==3,"voiles du moulin et de ses deux voisins")
+	var angle:float=bati.phase
+	bati.options.vent=1.
+	await attendre(9)
+	controle(not is_equal_approx(angle,bati.phase),"le vent entraîne les ailes")
+	bati.options.vent=0.
+	angle=bati.phase
+	await attendre(8)
+	var roue:float=p.surface.get_shader_parameter("phase_ailes")
+	controle(is_equal_approx(angle,bati.phase),"arrêt des ailes sans vent")
+	controle(is_equal_approx(roue,angle+bati.dephasage(d.moulin)),"transmission de la phase au rouet")
+	bati.options.vent=vent
+
 func etudier(cle:String,d:Dictionary) -> void:
 	var id:=int(d.id)
 	jeu._menu("plan")
@@ -405,6 +460,9 @@ func etudier(cle:String,d:Dictionary) -> void:
 	p.basculer_lanterne()
 	var depart:Vector3=j.position
 	var trajet:Array=Itineraires.get(cle,[]).duplicate()
+	if d.has("moulin"):
+		await controle_vent(d)
+		trajet=parcours_helice(cle,d)
 	if not args.has("--court") and not trajet.is_empty():
 		var succes:=await marcher(trajet)
 		if succes:

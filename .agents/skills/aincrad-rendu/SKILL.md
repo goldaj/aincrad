@@ -44,6 +44,8 @@ Pour les façades et étals, [projeter les repères sur un plan vertical](../../
 
 Pour une vue de grande portée depuis un étage, comparer l’extérieur et l’intérieur dans le même axe et à la même altitude. Reprendre le niveau d’assise de chaque arbre, les tabliers, la rive derrière l’eau et le ciel. Dans le [contrôle de pièce](../../../outils/plateau/controle_interieurs_001.gd), vérifier les effectifs sans affichage, puis les matrices des groupes avec rendu. Faire un aller-retour sur chaque allée qui croise le seuil. Contrôler aussi le tout premier regard à l’arrivée depuis la carte, le sens de sortie et le soir sans lanterne. [Exemple du pavillon](../../../docs/plateau/essais.md#observatoire-des-eaux--30-décembre-2026).
 
+Si un mécanisme traverse le mur, employer le même axe et la même phase des deux côtés. Vérifier le cercle entier de la pièce mobile à chaque niveau de détail, à l’arrêt, en mouvement et à la restitution. En escalier courbe, tirer les marches, le vide du plancher, la rampe et les segments du plan des mêmes angles. Descendre aussi. Sur un talus, mesurer les assises aux deux extrémités de chaque ouvrage. [Reprendre les contrôles des moulins](../../../outils/README.md#ouvrir-une-tour-de-meunier).
+
 Pour une [pièce ouverte sur un quartier](../../../outils/README.md#construire-autour-dune-cour-existante), reprendre les poses du bâti déjà en place. Vérifier la parallaxe de face et de biais, les bases des meubles, les angles du toit, la découpe des jours et le plan à chaque niveau habité. Rejoindre à pied les points d’observation. Contrôler la capsule entière aux positions de prise de vue, y compris au niveau des genoux.
 
 ## Fabriquer

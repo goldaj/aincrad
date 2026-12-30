@@ -48,7 +48,9 @@ void fragment(){
 	float grain=texture(bruit,uv*.463).r;
 	vec3 ton=clamp(COLOR.rgb,vec3(0.),vec3(1.));
 	float reflet=.0;
-	if(couche==4.&&p.y<.03&&haut>.91){
+	// 19 identifie les pentes et les berges du bourg, y compris au-dessus du seuil.
+	bool colline=couche==4.&&abs(UV2.y-19.)<.1;
+	if(colline||(couche==4.&&p.y<.03&&haut>.91)){
 		vec2 motif=p.xz*vec2(1.776,2.935);
 		float net=1.-smoothstep(.067,.81,length(fwidth(motif)));
 		motif.x+=mod(floor(motif.y),2.)*.5;
@@ -77,7 +79,7 @@ void fragment(){
 				trace=min(trace,min(.316+.684*smoothstep(.037,.46,fosse),.529+.381*grain+.471*smoothstep(.493,1.09,cime)));
 				herbe=max(herbe,1.-smoothstep(.457,1.01,fosse));
 			}
-			if(plancher>0.){
+			if(plancher>0.||colline){
 				vec2 local=p.xz+.714*decalage;
 				float ombre=texture(sous_bois,.5+local/512.).r;
 				float touffe=texture(bruit,local*vec2(.049,.035)).r;
@@ -87,7 +89,18 @@ void fragment(){
 				jardin+=vec3(.052,.057,.024)*smoothstep(.649,.764,touffe*grain*1.71);
 				trace*=1.-.86*ombre;
 				float bord=1.-smoothstep(.05,.313,p.y+plancher+.345-.048*pente);
-				jardin=mix(jardin,vec3(.269,.197,.104)*(.731+.517*grain),bord);
+				if(colline){
+					float hautes=smoothstep(.33,.887,touffe*.81+.29*pres);
+					jardin=mix(jardin,vec3(.16,.29,.051)*(.71+.485*grain),.42);
+					jardin+=vec3(.076,.097,.012)*hautes;
+					float pierraille=1.-smoothstep(.543,.893,haut);
+					jardin=mix(jardin,vec3(.203,.167,.112)*(.471+.835*pente),pierraille);
+					float grand=texture(bruit,q*.057).r;
+					float terre=smoothstep(.178,.564,voie.r+.157*decalage.x);
+					ton=mix(ton*vec3(.78,.718,.634),mix(vec3(.228,.158,.099),vec3(.441,.329,.223),grand),terre);
+					ton*=.674+.251*grain+.325*nuage;
+					trace*=.87+.315*smoothstep(.161,.787,nuage);
+				} else jardin=mix(jardin,vec3(.269,.197,.104)*(.731+.517*grain),bord);
 			}
 			ton=mix(ton,jardin*(.691+.448*grain),herbe)*trace;
 		}
@@ -119,7 +132,7 @@ void fragment(){
 	float trouee=smoothstep(.325,.67,nuage+.05*pente);
 	vec3 reponse=ambiante*(.768+.302*haut)+direct*(.74+.28*trouee)*face;
 	vec3 c=ton*reponse*(.667+.334*contact)+reflet*ton*(1.72-.613*jour);
-	if(p.y<.461 && distance_oeil<67. && portees>0){
+	if((colline||p.y<.461) && distance_oeil<67. && portees>0){
 		vec2 q=repere*p.x+vec2(-repere.y,repere.x)*p.z;
 		float trace=1.;
 		for(int j=0;j<portees;j++){
@@ -129,9 +142,9 @@ void fragment(){
 			vec2 d=abs(ecart-auvent)-ombres[j].zw-abs(auvent);
 			trace=min(trace,smoothstep(-.012,.379+.177*haut,max(d.x,d.y)));
 		}
-		c*=mix(vec3(.452,.513,.618),vec3(1.),mix(trace,1.,smoothstep(.087,.456,p.y)));
+		c*=mix(vec3(.452,.513,.618),vec3(1.),colline?trace:mix(trace,1.,smoothstep(.087,.456,p.y)));
 	}
-	float bleu=1.-exp(-distance_oeil*((plancher>0.?.00244:(ville?.00317:.0051))+.003*soir));
+	float bleu=1.-exp(-distance_oeil*((plancher>0.||colline?.00244:(ville?.00317:.0051))+.003*soir));
 	vec3 brume=mix(vec3(.263,.176,.175),vec3(.63,.758,.812),jour);
 	ALBEDO=mix(c,brume,bleu*bleu*(1.42-.42*bleu));
 }

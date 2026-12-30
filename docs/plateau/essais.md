@@ -2,6 +2,20 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Moulins de Tolbana · 30 décembre 2026
+
+**Question.** Peut-on atteindre les machines, voir les trois jeux d’ailes et redescendre sans accroc dans chacune des tours ? La [méthode de reconstruction](../../outils/README.md#ouvrir-une-tour-de-meunier) sépare appuis, géométrie visible et poses des abords. La [planche de la fontaine](bati.md#du-four-au-rouet-des-moulins) ne montre pas les chambres de travail.
+
+| Contrôle | Constat sur PC |
+| --- | --- |
+| Appuis | Au premier essai, la réserve du carillon empiétait sur le gabarit au pied des marches. Après déplacement, 4 563 sondes de la géométrie des douze volées et 555 contrôles hors affichage sans écart. Vérification des nez de marche et des trémies, du sol, des portes et de la place au-dessus de la tête. |
+| Ailes | Un tour complet des voiles du moulin central coupait la toiture avant réduction du rayon de 6,4 %. Garde minimale obtenue sur l’ensemble des sommets et des trois niveaux de détail, 0,609 m au toit et 0,493 m aux souches. Au revers des ailes, 0,199 m devant le bord externe de la galerie avant application de l’échelle de la tour, soit au moins 0,175 m. L’arbre, les galets et les pilons partagent la phase de la rue. Un arrêt du vent suspend la transmission. |
+| Parcours et carte | 945 contrôles sans écart, sur 557,36 m en marche cumulée. 202,58 m au carillon, 168,95 m à l’huilerie et 185,83 m à la papeterie. Dix-neuf stations, trois entrées, trois tours complets de galerie dans chaque sens, retours par la porte et par la carte. |
+| Équilibré | 433 contrôles dans le jeu avec 102 cadres de pièce, les trois approches, seuils, premières vues et plans. 347 contrôles en pièces isolées au couchant, sans lanterne portative. Les 348 poses de rue sont retrouvées dans 269 nœuds, dont les matrices non lisibles hors affichage. Images à 1 280 × 720, sans affichage sur le bureau. |
+| Abords | Depuis l’huilerie les ailes passent devant la vue du pont, depuis la papeterie les premières maisons cachent la base du tilleul. Reprendre le panorama au prochain changement du quartier. Au pavillon, les trois passerelles des nénuphars suivaient le mauvais niveau du profil. L’abaissement de 0,93 à 0,95 m reprend les cotes des tabliers de rue. Les 54 vérifications de ce retour passent. |
+
+Sur les dix seuils déjà ouverts qui portent du feuillage en pot, le [contrôle des banques](../../outils/README.md#ouvrir-une-tour-de-meunier) relève seulement la correction d’ancrage des feuilles. Une substitution volontairement fausse est refusée. Les 454 vérifications de chargement, de carte et d’accès à ces dix lieux à 960 × 540 passent. Les vérifications portent sur la version de développement et la cohérence des vues, sans mesure de performances ni essai au casque.
+
 ## Observatoire des eaux · 30 décembre 2026
 
 **Question.** L’ouverture du pavillon conserve-t-elle la traversée de l’îlot et la vue du bassin depuis les galeries superposées ? Base `8912fbc9`. Voir les [images consultées et leurs limites](bati.md#grille-du-jardin-et-loge-vitrée), [le plan](passages.md#observatoire-des-eaux) et [les commandes](../../outils/README.md).
