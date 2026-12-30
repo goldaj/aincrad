@@ -482,3 +482,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FSH235–237** — [F193, option du 56ᵉ](../cartes/lecteurs.md#étage-056), trois chapitres directement lus d'une même fiction divergente. Étendue herbeuse, monticules habités et autre localité ; la durée de trajet n'est pas une distance et le raccord aux pitons de Pani n'est pas attesté. **2 173 sources / 1 989 URL distinctes, 191 propositions, 161 hors rejet/révision sur 98 étages.** 81 et 82 demeurent sans option admissible. Aucun score, plan ni image modifié.
 
 **HRMANGA01, suite et fin accessible** — [P. 36–54](mangas.md#fin-de-laperçu--pages-3654) : dix affichages effectivement examinés, espace de terrasses p. 46 et pavage courbe p. 48 du monde Ainground ; château de la continuité des jeux en rappel p. 49. Fin de l'aperçu atteinte, les premières pages non entièrement examinées ; aucun nouveau plan du SAO initial. Total inchangé 2 173 sources / 1 989 URL. Aucun dessin copié.
+
+
+**IC87A–C** — [Localité thermale IF, contrôle des trois étapes](integral-factor-plans.md#87ᵉ--contrôle-de-la-carte-thermale), sept captures d'une même emprise et une fiche de quête effectivement vues. Fiche 087 enrichie, trois nouvelles sources d'un même auteur ; **2 176 sources / 1 992 URL distinctes**. Pas de variation des notes ni de plan.
