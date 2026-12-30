@@ -40,6 +40,9 @@ float derriere(vec2 uv, mat4 inv) {
 }
 
 void fragment(){
+	// La nappe du jardin (0) est éloignée de la loge. Les filets des fenêtres
+	// simulés dans une cuve de proximité ne s'y reflètent pas.
+	bool lac=couche==0.;
 	bool jet=couche==25.;
 	bool bulle=couche==26.;
 	vec3 regard=normalize(CAMERA_POSITION_WORLD-origine_piece-p);
@@ -57,7 +60,7 @@ void fragment(){
 	float fresnel=.058+.886*pow(1.-clamp(dot(n,regard),.0,1.),3.);
 	vec3 r=reflect(-regard,n);
 	float frange=.0;
-	if(!jet && !bulle) {
+	if(!lac && !jet && !bulle) {
 		vec2 verre=r.xz/max(abs(r.y),.154);
 		float baie=1.-smoothstep(.026,.079,abs(sin(verre.x*3.041)));
 		frange=(.384+.616*baie)*(1.-smoothstep(.39,1.24,abs(verre.x+.31)))*smoothstep(.02,.949,r.z);
@@ -82,6 +85,33 @@ void fragment(){
 	}else if(bulle){
 		sortie=vec3(.754,.934,.957)*(.721+.418*fil);
 	}else sortie=mix(sortie,vec3(.746,.878,.914),clamp(mousse,.0,.631));
+	if(lac) {
+		vec2 uv=p.xz*vec2(.124,.368);
+		float nappe=texture(bruit,uv*.207+vec2(.039*TIME,-.046*TIME)).r;
+		float ride=texture(bruit,uv+vec2(reflet*.164,.238*TIME)).r;
+		float jour=1.-soir;
+		float rive_claire=1.-smoothstep(.0,.56,longueur);
+		vec3 teinte_lac=mix(vec3(.008,.127,.189),vec3(.09,.469,.443),nappe);
+		teinte_lac+=vec3(.159,.211,.098)*rive_claire;
+		float eclat=smoothstep(.636,.839,ride*.627+fil*.373);
+		vec3 horizon=mix(vec3(.158,.384,.516),vec3(.527,.779,.813),nappe);
+		vec3 ciel=mix(teinte_lac,horizon,clamp(fresnel*.715+.139*ride,.0,.861));
+		sortie=mix(dessous,ciel,smoothstep(.0,.52,longueur)*.764+.162);
+		sortie+=vec3(.53,.69,.677)*eclat*(.711+.289*nappe);
+		// Depuis le haut, faire respirer la rive au soleil rasant. La lueur se
+		// déplace avec le regard, sans éclairer les becs de la fontaine.
+		float sillage=smoothstep(.932,.998,dot(r,normalize(vec3(-.85,.245,-.41))));
+		float scintillement=smoothstep(.715,.844,fil*.42+.58*ride);
+		vec3 au_sud=normalize(vec3(-.767,.771,.516));
+		sortie+=vec3(.876,.937,1.012)*scintillement*(.33+1.79*pow(max(.0,dot(r,au_sud)),4.));
+		float rasant=clamp(.19+.674*fresnel+.088*nappe,.0,1.);
+		vec3 couchant=mix(vec3(.005,.037,.046),vec3(.183,.082,.08),rasant);
+		couchant=mix(couchant,sortie*vec3(.094,.108,.16),.402);
+		couchant+=vec3(.687,.294,.10)*(.09+eclat*.933)*sillage;
+		couchant+=vec3(.414,.206,.078)*pow(fresnel,2.)*(.172+.327*nappe+.77*eclat);
+		couchant+=vec3(.812,.368,.126)*scintillement*.416;
+		sortie=mix(couchant,sortie,jour);
+	}
 	ALBEDO=vec3(0.);
 	ROUGHNESS=.184;
 	SPECULAR=.499;

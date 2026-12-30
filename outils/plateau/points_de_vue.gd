@@ -108,6 +108,32 @@ func liaison(noms:PackedStringArray,poses:Dictionary) -> void:
 		noter(joueur.is_on_floor() and ecart<.149,"trajet "+trajet[j-1]+" → "+trajet[j],ecart)
 		if ecart>=.149: return
 
+func traversee_pavillon() -> void:
+	# Repère du pavillon sur pilotis, en mètres. Repasser par la même allée au retour.
+	var origine:=Vector3(2694.,0.,3843.)
+	var axes:Array[Array]=[]
+	for z:float in [-11.36,-4.737,-2.953,0.,2.953,4.737,11.36]:
+		axes.append([-22.08,z,22.08,z])
+	for x:float in [-20.662,-14.8,-12.,-4.,-1.224,1.224,4.,12.,14.8,20.662]:
+		axes.append([x,-14.53,x,14.53])
+	for x:float in [-12.,-4.,4.]:
+		axes.append([x,-12.,x+8.,12.])
+	axes.append([-18.213,17.4,-18.213,9.288])
+	var metres:=0.
+	for i in axes.size():
+		var a:=axes[i]
+		var poses:Dictionary={}
+		var noms:=PackedStringArray()
+		for j in [0,2]:
+			var point:=origine+Vector3(a[j],0.,a[j+1])
+			var nom:="pavillon %02d " % (i+1)+("A" if j==0 else "B")
+			noms.append(nom)
+			poses[nom]=[point.x,village.altitude(point)+Marche.YEUX,point.z]
+		await liaison(noms,poses)
+		metres+=2.*Vector2(a[0]-a[2],a[1]-a[3]).length()
+	noter(village.plateau.seuils_001.objets.has("pavillon"),"seuil du pavillon chargé",.0)
+	print("Sous le pavillon · ",axes.size()," allers-retours prévus · ",snappedf(metres,.01)," m en plan")
+
 func examiner() -> void:
 	var anomalies:=preload("res://anomalies.gd").new()
 	OS.add_logger(anomalies)
@@ -117,6 +143,7 @@ func examiner() -> void:
 	var jardins:=false
 	var stele:=false
 	var galerie:=false
+	var pavillon:=false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--serie="): serie=a.trim_prefix("--serie=")
 		elif a.begins_with("--vues="): noms=a.trim_prefix("--vues=").split(",",false)
@@ -124,12 +151,13 @@ func examiner() -> void:
 		elif a=="--jardins": jardins=true
 		elif a=="--stele": stele=true
 		elif a=="--galerie": galerie=true
+		elif a=="--pavillon": pavillon=true
 		else:
 			push_error("Option inconnue "+a)
 			quit(2)
 			return
 	var poses:Variant=JSON.parse_string(FileAccess.get_file_as_string(serie))
-	if not poses is Dictionary or (noms.is_empty() and relier.is_empty() and not jardins and not stele and not galerie):
+	if not poses is Dictionary or (noms.is_empty() and relier.is_empty() and not jardins and not stele and not galerie and not pavillon):
 		push_error("Indiquer --vues=a,b ou --jardins et une série de poses absolues lisible.")
 		quit(2)
 		return
@@ -158,6 +186,7 @@ func examiner() -> void:
 	if not relier.is_empty(): await liaison(relier,poses)
 	if stele: await marches_stele()
 	if galerie: await seuil_galerie()
+	if pavillon: await traversee_pavillon()
 	if jardins:
 		for d in village.plateau.tables.plates:
 			if not d.has("pres"): continue
@@ -173,6 +202,7 @@ func examiner() -> void:
 		await physics_frame
 		joueur.avancer(Vector3.ZERO,Marche.VITESSE,dt)
 	var bilan:Dictionary=village.plateau.tables.bilan()
+	if pavillon: noter(not village.plateau.seuils_001.objets.has("pavillon"),"pavillon restitué",.0)
 	noter(joueur.is_on_floor() and bilan.appuis==0 and bilan.erreurs==0 and bilan.apports==bilan.restitutions and village.plateau.erreurs==0,"retour",.0)
 	print(sondes," sondes · ",erreurs," échecs")
 	joueur.queue_free()

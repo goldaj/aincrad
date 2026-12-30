@@ -37,6 +37,7 @@ RECETTES = {
     "epices": ("Epices001", "interieur_epices"),
     "enseignes": ("Enseignes001", "interieur_enseignes"),
     "infusions": ("Infusions001", "interieur_infusions"),
+    "pavillon": ("Pavillon001", "interieur_pavillon"),
 }
 
 

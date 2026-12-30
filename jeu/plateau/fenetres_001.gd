@@ -17,6 +17,37 @@ static func _poser(p:Node3D,maillage:Mesh,mat:ShaderMaterial,pose:Transform3D,no
 	objet.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.salle.add_child(objet)
 
+static func _poser_quartier(p:Node3D,mesh:Mesh,mat:ShaderMaterial,nom:String,poses:Array,vers_piece:Transform3D,etendu:bool) -> void:
+	# La loge vitrée embrasse plusieurs rues. Un MultiMesh par modèle et cellule
+	# garde le tri de visibilité, sans créer un nœud par maison dans le lointain.
+	var cellules:Dictionary={}
+	for f:Array in poses:
+		var t:=Transform3D(Vector3(f[0],f[4],f[8]),Vector3(f[1],f[5],f[9]),Vector3(f[2],f[6],f[10]),Vector3(f[3],f[7],f[11]))
+		var geste:=vers_piece*t
+		if not etendu or poses.size()<4:
+			_poser(p,mesh,mat,geste,nom)
+			continue
+		var c:=Vector2i(floori(geste.origin.x/182.),floori(geste.origin.z/182.))
+		if not cellules.has(c): cellules[c]=[]
+		cellules[c].append(geste)
+	for c:Vector2i in cellules:
+		var groupe:Array=cellules[c]
+		if groupe.size()==1:
+			_poser(p,mesh,mat,groupe[0],nom)
+			continue
+		var lot:=MultiMesh.new()
+		lot.transform_format=MultiMesh.TRANSFORM_3D
+		lot.mesh=mesh
+		lot.instance_count=groupe.size()
+		for i in groupe.size(): lot.set_instance_transform(i,groupe[i])
+		var objet:=MultiMeshInstance3D.new()
+		objet.multimesh=lot
+		objet.material_override=mat
+		objet.name=nom+"_%d_%d"%[c.x,c.y]
+		objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+		objet.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.salle.add_child(objet)
+
 static func _vue(p:Node3D,mat:ShaderMaterial,mats:Dictionary) -> void:
 	var d:Dictionary=p.plan
 	var cour:Dictionary=d.abords
@@ -27,6 +58,7 @@ static func _vue(p:Node3D,mat:ShaderMaterial,mats:Dictionary) -> void:
 		var taille:=Vector2(sol[2],sol[3])
 		bord=bord.merge(Rect2(Vector2(sol[0],sol[1])-taille*.5,taille))
 	mat.set_shader_parameter("emprise",Vector4(bord.position.x,bord.position.y,bord.end.x,bord.end.y))
+	mat.set_shader_parameter("plancher",float(cour.get("plancher",0.0)))
 	var rue:=Vector3(d.seuil[0],cour.sol,d.seuil[1])
 	var base:=Basis(Vector3.UP,atan2(d.dehors[0],d.dehors[1]))
 	var vers_piece:=Transform3D(base,rue).affine_inverse()
@@ -55,9 +87,7 @@ static func _vue(p:Node3D,mat:ShaderMaterial,mats:Dictionary) -> void:
 				if etat.get_node_property_name(i,k)!=&"mesh": continue
 				var mesh:Mesh=etat.get_node_property_value(i,k)
 				if mesh==null: break
-				for f:Array in attendus[nom]:
-					var t:=Transform3D(Vector3(f[0],f[4],f[8]),Vector3(f[1],f[5],f[9]),Vector3(f[2],f[6],f[10]),Vector3(f[3],f[7],f[11]))
-					_poser(p,mesh,mat,vers_piece*t,nom)
+				_poser_quartier(p,mesh,mat,nom,attendus[nom],vers_piece,cour.get("panorama",false))
 				vus[nom]=true
 				break
 		for nom:String in attendus:
@@ -123,6 +153,11 @@ static func regler(p:Node3D,e:Environment,qualite:int,soir:float) -> void:
 	for mat:ShaderMaterial in mats.values():
 		mat.set_shader_parameter("soir",soir)
 		mat.set_shader_parameter("qualite",qualite)
+	# Ciel de la rue déjà en mémoire. La loge est orientée dans les axes du plateau.
+	# La vérification hors monde conserve son ciel procédural, sans charger le jeu.
+	if p.monde!=null and p.plan.get("abords",{}).get("panorama",false) and Vector2(p.plan.dehors[0],p.plan.dehors[1]).is_equal_approx(Vector2.DOWN):
+		e.sky=p.monde.ambiance.environnement.sky
+		return
 	if e.sky!=null:
 		var ciel_piece:ProceduralSkyMaterial=e.sky.sky_material
 		ciel_piece.sky_top_color=Color("568cba").lerp(Color("242545"),soir)

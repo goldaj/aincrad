@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**203 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**204 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 85 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 86 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2696,6 +2696,14 @@ Le récit alternatif place au 83ᵉ un bois sombre appelé Greenwood. Il est év
 ### F192 · Hameau de falaise, bassin et ruines végétalisées
 
 **Variante · hors notes** — [SilentSlender, Misfits · 133 Memento of Yore](<https://www.quotev.com/story/14386700/Sword-Art-Online-Misfits/145>) : L'ouverture directe situe Yeluna au 83ᵉ et atteste un escalier en lacets sur une falaise et un hameau dans un décor vertical. L'index de la même page poursuit par bassin boisé et ruines à colonnades. **Usage :** Comparer les volumes de falaise et d'eau dans une option de circulation verticale, sans fixer d'implantation. **Limite :** Ouverture directe lue, suite indexée et non rendue par l'accès direct ; aucune carte, cote ou droit de réutilisation. Variante de lecteur, non canon ni localisation du port IF.
+
+### F206 · Lisière de ville ouverte sur la prairie
+
+**Variante · hors notes** — [Fallen Angel Codester, Partners, chapitre 26](https://www.fanfiction.net/s/10984662/26/Partners), lignes 193–195, chapitre anglais directement lu le 30 décembre 2026.<br>
+La fiction situe Ostmont comme capitale du 83e et place un personnage au bord de la ville face à une prairie ouverte. Aucun mur, porte ni chemin n'est décrit.
+
+**Usage proposé** — Comparer une transition lisible de ville à paysage ouvert, sans l'intégrer au port choisi.<br>
+**Limite** — Fiction alternative, chapitre anglais consulté directement ; ni plan, paysage de tout le plateau, cap, distance, implantation de portes ou lien avec IF/HF. Licence inconnue ; aucun média copié.
 
 [Retour aux étages](#accès-par-étage)
 

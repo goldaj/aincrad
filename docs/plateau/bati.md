@@ -448,6 +448,14 @@ Sur copie, les trois modèles ont 22 680, 3 640 et 1 058 triangles. Toutes
 
 Contrôle à 1,67 m sous Godot 4.8, en profil Équilibré à 1 536 × 864 et champ vertical de 68°. La vue depuis (−144,48 m, 4 095,05 m) vers (−142,87 m, 4 061 m), relevée de 0,135 rad, cadre le toit entre les arbres et permet de traverser les deux files en ligne droite. Les 21 allers-retours sur les axes de la galerie, des travées et des arrivées couvrent 1 558,52 m sans heurt ni perte de contact avec le sol. Les vues depuis la passerelle, l’eau et le ciel contrôlent aussi les changements de détail. Les chevrons fins s’effacent au premier changement, les arcs et les cinq suspensions restent visibles jusqu’au suivant.
 
+### Grille du jardin et loge vitrée
+
+Le cadrage de [AJ01 · 02 min 11 s](https://github.com/goldaj/aincrad-visual-references/blob/b9794c8e8f5c353c0bb8c778b719515a60e99b57/etages/001/anime/AJ01-0131000-cite-panorama.jpg) montre l’axe en direction de la place et la coupure du bassin. Dans [AJ14 · 14 min 50 s](https://github.com/goldaj/aincrad-visual-references/blob/b9794c8e8f5c353c0bb8c778b719515a60e99b57/etages/001/anime/AJ14-0890000-cite-bassin-et-place-vue-fin.jpg), le petit toit chaud de gauche, les baies, les trois masses de verdure et les peupliers centraux se lisent séparément. Images fournies, consultées directement. La seconde porte déjà les effets de fin de jeu. Aucun de ces plans ne permet de voir ce qui se trouve dans la salle haute. La forme de la toiture, le calepinage des travées et les coordonnées précises restent ceux du projet.
+
+Au revers de la première pile sud-ouest, un petit monte-charge à grille de laiton donne accès à l’[observatoire des eaux](passages.md#observatoire-des-eaux). Un cadran surmonte la grille. Les câbles et les poulies remontent au-dessus de la cabine. Trois médaillons de tesselles mêlent carpes, joncs et pétales autour du passage central. Les clés des arcs restent visibles entre les suspensions. C’est une invention locale. Le toit et la distance entre les deux files restent intacts.
+
+Pour reprendre ce lieu, confronter `bassin_rive`, `pavillon_visite` et `galerie_lac` aux regards de la V2, puis `bassin` dans la salle. Les supports et les cotes des tabliers proviennent de la rue. Pour les arbres de la rive, la base à respecter est le terrain, même quand les pieds du joueur sont douze mètres au-dessus. [Essais du pavillon](essais.md#observatoire-des-eaux--30-décembre-2026).
+
 ## Deux passages de la grande margelle
 
 Dans [L064](../cartes/001-v2/donnees/lectures.csv#L65), la rue de la Cité passe sous une arche entre des façades à fenêtres grillagées. L’[épisode 11](../visuel/11.md) montre cette rue entre 18 min 25 s et 19 min, puis un dégagement avec margelle et grand arbre à 20 min 30 s. La ruelle de l’[épisode 1](../visuel/01.md) et [L070](../cartes/001-v2/donnees/lectures.csv#L71) fournissent les repères de hauteur, d’ombre et de maçonnerie. Aucun de ces plans ne fixe une adresse.
