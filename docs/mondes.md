@@ -26,6 +26,8 @@ Le même volume contient un projet de pont vers le 100ᵉ du Nouvel Aincrad et u
 
 **Réutilisation du moteur ≠ réutilisation du terrain.** Dans le témoin français T3, §714–715, le narrateur hésite parce qu'il reconnaît ses anciennes données de personnage ; §755–765 explicite la compatibilité technique entre ALO et SAO mais distingue les composants du jeu. La forêt d'arrivée et les directions vers l'Arbre-Monde, les territoires des Sylphes et la tour du Vent restent donc des lieux d'ALO. [Contrôle de lecture](sources/retours.md#relecture-séquentielle-du-témoin-t3--601800).
 
+**Canon animé et géographie.** Le [communiqué Aniplex/Funimation de septembre 2021](https://aniplexusa.com/pdf/PR_092921_SAO-P.pdf#page=1) rattache Aria au canon de la série animée ; cette qualification n'efface pas les divergences avec le roman ni les variations de décor. Voir [portée des annonces d'Aria](sources/aria.md#portée-de-la-continuité-daria-dans-les-annonces-officielles--30-décembre-2026). Un même monde et une version officielle restent deux critères distincts de l'identité topographique.
+
 ### Contrôle d’un passage ou d’un visuel
 
 1. Noter le support, son édition, sa langue, le chapitre ou la vue et la période de l’action. Lire les noms **sur** le document. Vérifier si une carte est un plan, une coupe ou une vue oblique.
