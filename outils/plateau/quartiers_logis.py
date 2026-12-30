@@ -1,7 +1,8 @@
 """Faire coïncider une maison ouverte avec son emplacement et sa devanture, dans les deux sens."""
 
 from dataclasses import dataclass
-from math import pi, hypot
+from functools import cached_property
+from math import pi, hypot, cos
 from maillage import BOIS, GRÈS, LAITON, MOUSSE, BLOC
 from bati_maisons import FRONTS, console
 from bati_rues import dessin, baies_occupees
@@ -24,22 +25,50 @@ class Adresse:
     matiere: str = "boutique"
     recul: float = 3.032
 
-    @property
-    def g(self):
+    @cached_property
+    def pose(self):
         return position(self.code + "_0", self.x, self.z)
 
-    @property
+    @cached_property
+    def echelle(self):
+        """Longueur des colonnes du bâti. On garde le mobilier et la marche à l'échelle humaine."""
+        if not self.code.startswith("Rue"):
+            return 1.0, 1.0, 1.0
+        t = self.pose
+        fx, fy, fz = hypot(t[0], t[8]), t[5], hypot(t[2], t[10])
+        if min(fx, fy, fz) <= 0.0 or abs(t[0] * t[2] + t[8] * t[10]) > 1.0e-5 or t[0] * t[10] - t[8] * t[2] <= 0:
+            raise ValueError(f"{self.nom} · pose oblique ou miroir")
+        return fx, fy, fz
+
+    @cached_property
+    def g(self):
+        """Pose rigide des ouvrages modélisés en mètres, dégagée des trois étirements."""
+        if self.echelle == (1.0, 1.0, 1.0):
+            return self.pose
+        t = list(self.pose)
+        for k, r in enumerate(self.echelle):
+            for j in (0, 4, 8):
+                t[j + k] /= r
+        return tuple(t)
+
+    @cached_property
     def front(self):
-        return dessin(self.code)
+        f = dessin(self.code)
+        return f if self.echelle[1] == 1.0 else f._replace(rez=f.rez * self.echelle[1])
+
+    @property
+    def etage(self):
+        return 3.11 * self.echelle[1]
 
     @property
     def dimensions(self):
         w, d = FRONTS[self.code][1:3] if self.code in FRONTS else HABITAT["Cite"][:2]
-        return w - 1.36, d - 1.36
+        fx, _, fz = self.echelle
+        return (w - 1.36) * fx, (d - 1.36) * fz
 
     @property
     def porte(self):
-        return (
+        return self.echelle[0] * (
             2.636
             if self.code == "Auberge"
             else 2.157
@@ -54,7 +83,7 @@ class Adresse:
 
     def baies(self, j):
         w = self.dimensions[j % 2]
-        n = max(2, round(w / (4.8 if self.code in FRONTS else 3.87)))
+        n = max(2, round(w / self.echelle[2 * (j % 2)] / (4.8 if self.code in FRONTS else 3.87)))
         if j == 0 and n % 2 == 0:
             n += 1
         if j % 2 and self.code not in FRONTS:
@@ -88,7 +117,7 @@ class Adresse:
         return d
 
 
-def vue_rue(d, adresse, *, maisons=("ville",), porche=None, nature=False):
+def vue_rue(d, adresse, *, maisons=("ville",), porche=None, nature=False, voisins=()):
     """Conserver les voisines proches à pied de fenêtre et un second rang plus léger au loin."""
     g = adresse.g
     w, t = adresse.dimensions
@@ -97,6 +126,10 @@ def vue_rue(d, adresse, *, maisons=("ville",), porche=None, nature=False):
         if not porche:
             raise ValueError("Clé du seuil manquante")
         ouvrages = [(porche, g, 0, t * 0.5)]
+        for autre, ad in voisins:
+            if autre == porche or hypot(ad.x - adresse.x, ad.z - adresse.z) > 65.0:
+                continue
+            ouvrages.append((autre, ad.g, 0, ad.dimensions[1] * 0.5))
     # Les boiseries d'une maison sont des instances indépendantes, exclues avec la coque opaque.
     cour(d, g, rayon=65.0, banques=maisons, exceptions=("Saillie", "Logette", "Fanal"), ouvrages=ouvrages)
     abords = d.plan["abords"]
@@ -166,6 +199,22 @@ def vue_rue(d, adresse, *, maisons=("ville",), porche=None, nature=False):
                 m.disque(s * (0.483 + i * 0.324), h + 0.898, 1.848, 0.102, OR, LAITON, 4, 0.063)
     elif adresse.code == "Occasion":
         console(m, -2.5 * pas, adresse.front.rez + 0.324, -0.047, w * 0.273, 1.287, NOYER)
+    elif adresse.front.metier in ("Drap", "Poterie"):
+        fx, fy, fz = adresse.echelle
+        x = (1 if adresse.front.metier == "Drap" else -1) * w * 0.231
+        h = adresse.front.rez
+        console(m, x, h + 0.476 * fy, 0.003, w * 0.387, 1.099 * fz, NOYER)
+        if adresse.front.metier == "Drap":
+            from maillage import ÉTOFFE
+
+            for i, ton in enumerate(("843547", "c57853", "6a455d")):
+                l = (1.217 + 0.153 * cos(i * 2.88)) * fy
+                m.bloc(
+                    (x + (i - 1) * 1.216 * fx, h + 1.467 * fy - l * 0.5, 1.102 * fz),
+                    (1.15 * fx, l, 0.042),
+                    ton,
+                    ÉTOFFE,
+                )
 
 
 def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lambris=0.77):
@@ -173,16 +222,22 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
     front = adresse.front
     bord, fond, rue = adresse.emprise
     largeur, profondeur = adresse.dimensions
+    fx, fy, fz = adresse.echelle
     if niveaux is None:
-        niveaux = [0.0] + [front.rez + 3.11 * i for i in range(front.niveaux - 1)]
+        niveaux = [0.0] + [front.rez + adresse.etage * i for i in range(front.niveaux - 1)]
     if d.plan["ambiance"] == "boutique":
         d.plan["eclats"] = {
             "gabarit": [bord, profondeur, front.rez, 0.0],
             "rythmes": [*adresse.baies(0), *adresse.baies(3)],
             "ouvertures": [0, 0, 0, 0],
         }
+        if adresse.code.startswith("Rue"):
+            d.plan["eclats"]["echelle"] = [fx, fy, fz]
+            if len(niveaux) > 2:
+                d.plan["eclats"]["gabarit"][3] = niveaux[2]
+                d.plan["eclats"]["ouvertures"].extend([0, 0])
     for b, y in enumerate(niveaux):
-        haut = front.rez - 0.281 if b == 0 else 3.11 - 0.261
+        haut = front.rez - 0.281 if b == 0 else adresse.etage - 0.261
         if b == len(niveaux) - 1:
             haut += 0.133
         coloris = (couleur or front.peinture) if b else front.volets
@@ -197,9 +252,9 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
         ):
             n, pas = adresse.baies(j)
             baies = []
-            h = 1.376 if b else 1.481
-            l = min(1.37, pas * 0.426)
-            v = 1.548 if b else 1.937
+            h = (1.376 if b else 1.481) * fy
+            l = min(1.37 * (fx if j % 2 == 0 else fz), pas * 0.426)
+            v = (1.548 if b else 1.937) * fy
             for i in range(n):
                 u = (i + 0.5 - n * 0.5) * pas
                 if not b and i == n // 2 and (j == 0 or j == 2 and adresse.code == "Occasion"):
@@ -207,7 +262,7 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
                         huis(
                             0,
                             adresse.porte if j == 0 else 2.127,
-                            2.669 if j == 0 else 2.553,
+                            2.669 * fy if j == 0 else 2.553,
                             ferme=True,
                             couleur=NOYER if b or adresse.code == "Auberge" else front.peinture,
                         )
@@ -225,10 +280,11 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
                     typ = hublot(b, j, i, n, typ)
                     if typ is None:
                         continue
-                if "eclats" in d.plan and b < 2 and j in (0, 3) and typ != "clos":
+                if "eclats" in d.plan and b < 3 and j in (0, 3) and typ != "clos":
                     if i >= 30:
                         raise ValueError(f"{adresse.nom} · trop de travées pour le masque de lumière")
-                    d.plan["eclats"]["ouvertures"][b + (2 if j == 3 else 0)] |= 1 << i
+                    indice = (4 + int(j == 3)) if b == 2 else b + (2 if j == 3 else 0)
+                    d.plan["eclats"]["ouvertures"][indice] |= 1 << i
                 if typ == "jour" and not b:
                     coloris_jour = "597677"
                 else:

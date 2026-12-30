@@ -30,6 +30,16 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Auberge001": "interieurs_001",
           "Armurerie001": "interieurs_001",
           "Occasion001": "interieurs_001",
+          "Horloger001": "interieurs_001",
+          "Boulanger001": "interieurs_001",
+          "Drapier001": "interieurs_001",
+          "Potier001": "interieurs_001",
+          "Libraire001": "interieurs_001",
+          "Primeur001": "interieurs_001",
+          "Cuivres001": "interieurs_001",
+          "Epices001": "interieurs_001",
+          "Enseignes001": "interieurs_001",
+          "Infusions001": "interieurs_001",
           "LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}
 

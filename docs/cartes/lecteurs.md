@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**201 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**203 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 82 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 85 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -1425,6 +1425,18 @@ Le guide prévoit plusieurs tables de quatre au niveau d’entrée de la Girouet
 
 **Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [D206](../divergences.md#d206)
 
+### F205 · Éclairage des portes et ruelle commerçante
+
+**Variante** · TheJadeDragon37 · *The Withered Tree*, chapitre 1, fiction ALO / Nouvel Aincrad, passage ciblé lu le 30 décembre 2026.<br>
+[Chapitre 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree)
+
+Mishe reprend murs clairs, tuiles rouges, pavés et bois à cases. Le détail ajouté par le lecteur est celui de lanternes à huile suspendues aux supports et au-dessus des portes, de maçonneries de brique, d'un quartier de commerces et d'une ruelle observée depuis les toits.
+
+**Usage proposé** — Comparer la lumière sous les seuils et la lisibilité des petites rues commerçantes, sans refaire le plan existant.<br>
+**Limite** — Nouvelle continuité ALO : le départ aérien annonce le 32ᵉ puis le texte nomme explicitement le 35ᵉ et Mishe. Ce raccord est incohérent et non exploitable. Les cases du bois et les façades reprennent des motifs de SAO 2 ; ce n'est pas une confirmation indépendante. Ni position d'un commerce, ni lien physique au bois, ni éclairage permanent établis. Licence non vérifiée.
+
+**Contrôle** — [SAO 2 JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [AJ04](../visuel/04.md) · [fiche 035](../../etages/035.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 036
@@ -1966,6 +1978,18 @@ Le guide décrit des maisons rapprochées à tuiles rouges, souvent à deux ou t
 **Limite** — Marten est classée dans la rubrique du 59ᵉ, contrairement au roman. Le nombre de niveaux demeure indicatif.
 
 **Contrôle** — [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [D204](../divergences.md#d204)
+
+### F204 · Auberge proche du portail et animation du soir
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · texte<br>
+[Infinite Online, chapitre 28](https://syosetu.org/novel/100615/31.html) · [chapitre 32](https://syosetu.org/novel/100615/35.html)
+
+Le premier passage (ch. 28) distingue la grande rue, les restaurants, commerces et atelier de couture ; le second (ch. 32) décrit les éclairages de rue et de maisons au crépuscule et situe une auberge près du portail. L'auberge n'est pas formellement identifiée au logement de la série principale.
+
+**Usage proposé** — Comparer la lisibilité nocturne d'un parcours vers l'hébergement, en distinguant les commerces des ouvertures éclairées.<br>
+**Limite** — Fiction crossover, extrait ciblé lu le 30 décembre 2026, hors canon. La rue vide dans une scène est circonstancielle ; aucune distance, orientation, adresse de boutique ou continuité entre les passages n'est donnée. Ne pas déduire une implantation. Licence non vérifiée, liens seuls.
+
+**Contrôle** — [Fiche 057](../../etages/057.md) : le café près du portail est attesté séparément ; les arcades et baies de l'animé ne confirment pas cette variante d'auberge.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2643,7 +2667,7 @@ Place dallée devant une porte épaisse, entrée d'un escalier sombre puis salle
 
 ### F126 · Prairie ouverte dans une autre continuité
 
-**Option de lecteur F126, à revoir, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : récit ALO situé au 82ᵉ d'un Aincrad postérieur, prairie ouverte et peu accidentée, herbes hautes et rochers. Examiner une variante de contraste visuel avec les galeries de falaise des jeux PSP/Vita, sans les raccorder. Page directe inaccessible ; début du chapitre indexé et signature contrôlés, licence inconnue. Aucun décor du SAO initial établi.
+**Option de lecteur F126, variante vérifiée, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : le passage anglais directement rendu le 30 décembre 2026 situe une scène sur une petite prairie plane du 82ᵉ, herbes hautes, rochers épars, visibilité dégagée et bord du château d'où les personnages s'envolent vers le monde extérieur. Dans cette fiction, la végétation masque la vue au niveau du sol mais pas depuis les airs. Il s'agit explicitement d'ALO et d'un Aincrad postérieur, pas du premier SAO. Le déplacement aérien ne démontre aucun raccord terrestre, aucune échelle ni emplacement de ville, de portail ou de tour. Licence non vérifiée. Le choix du dessin 082-v1 de ne pas retenir la prairie est conservé.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/82sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/82sou.html).
 

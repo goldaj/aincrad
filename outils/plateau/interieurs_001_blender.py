@@ -27,6 +27,16 @@ RECETTES = {
     "auberge": ("Auberge001", "interieur_auberge"),
     "armurerie": ("Armurerie001", "interieur_armurerie"),
     "occasion": ("Occasion001", "interieur_occasion"),
+    "horloger": ("Horloger001", "interieur_horloger"),
+    "boulanger": ("Boulanger001", "interieur_boulanger"),
+    "drapier": ("Drapier001", "interieur_drapier"),
+    "potier": ("Potier001", "interieur_potier"),
+    "libraire": ("Libraire001", "interieur_libraire"),
+    "primeur": ("Primeur001", "interieur_primeur"),
+    "cuivres": ("Cuivres001", "interieur_cuivres"),
+    "epices": ("Epices001", "interieur_epices"),
+    "enseignes": ("Enseignes001", "interieur_enseignes"),
+    "infusions": ("Infusions001", "interieur_infusions"),
 }
 
 
@@ -336,6 +346,10 @@ def fabriquer(cle, sortie):
 
         calculer_contact(p)
     exemplaires(objets, p)
+    if p["volees"]:
+        from tremies import verifier as degagement
+
+        print(cle, degagement(p["volees"]), "sondes sur les volées visibles", flush=True)
     xmin = min(x - l / 2 for x, z, l, d, y in p["pieces"])
     xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
     zmin = min(z - d / 2 for x, z, l, d, y in p["pieces"])

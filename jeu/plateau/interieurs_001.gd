@@ -168,6 +168,11 @@ static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 		mat.set_shader_parameter("dimensions_rue",Vector4(g[0],g[1],g[2],g[3]))
 		mat.set_shader_parameter("rythme_rue",Vector4(r[0],r[1],r[2],r[3]))
 		mat.set_shader_parameter("jours_rue",Vector4i(int(u[0]),int(u[1]),int(u[2]),int(u[3])))
+		if d.eclats.has("echelle"):
+			var e:Array=d.eclats.echelle
+			mat.set_shader_parameter("echelle_rue",Vector3(e[0],e[1],e[2]))
+		if u.size()==6:
+			mat.set_shader_parameter("jours_hauts",Vector2i(u[4],u[5]))
 		if d.eclats.has("foyer"):
 			var feu:Array=d.eclats.foyer
 			mat.set_shader_parameter("foyer_rue",Vector3(feu[0],feu[1],feu[2]))
@@ -346,7 +351,7 @@ func entrer(p:Node3D,id:int) -> void:
 	var lien:Dictionary=acces[id]
 	var avant:=axe_interieur(lien)
 	var pied:=point_issue(lien)+Vector3.UP*.082-avant*float(lien.get("accueil",2.29))
-	var cap:=atan2(avant.x,avant.z)
+	var cap:=atan2(avant.x,avant.z)+float(lien.get("orientation_accueil",0.))
 	p.joueur.placer(p.salle.position+pied,cap,float(lien.get("regard",.136 if cle=="palais" else -.048)),true)
 	p.suivre(p.joueur.camera.global_position,Vector3.ZERO,true)
 	p.jeu.interface.hud.guide=null
