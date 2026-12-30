@@ -22,7 +22,7 @@ MONDE=RACINE/"jeu/monde"
 MURS={"Yofel":23., "Usco":4.3, "Pavillon":6., "Transfert004":5.6,
       "Chantier004":5.7, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
       "Marees004":10., "Fort004":27., "Vannes004":31., "Village004":30., "Viviers004":4.2}
-BASE,TOIT,PIERRE,EAU,CRISTAL=range(5)
+BASE,TOIT,PIERRE,EAU,CRISTAL,RUE=range(6)
 
 
 def lire_triangles(cle):
@@ -65,6 +65,18 @@ def projection(nom,cle):
     normale=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
     aire=abs(normale[:,1])
     y=tri[:,:,1].mean(axis=1)
+    if cle.startswith("allees_"):
+        # Les rues sont jointives sur plusieurs centaines de mètres.
+        # Découper avant de les indexer pour la mini-carte et les herbiers.
+        forme=sh.union_all(sh.polygons(tri[aire>.00001][:,:,[0,2]]),grid_size=.003)
+        x,z,x1,z1=forme.bounds
+        ix,iz=np.mgrid[int(x//12):int(x1//12)+1,int(z//12):int(z1//12)+1]*12
+        cases=sh.box(ix,iz,ix+12,iz+12).ravel()
+        dessins=[]
+        for morceaux in sh.intersection(cases,forme):
+            for polygone in reduire(list(polygones(morceaux)),.039,.012):
+                dessins.append([RUE,polygone])
+        return dessins
     if nom=="Conduit004":
         # Ni la voûte ni l'eau ne sont des jetées. Conserver les socles qui
         # coupent le plan du canal. Les pointes portent souvent peu de faces.
@@ -85,8 +97,40 @@ def projection(nom,cle):
     return dessins
 
 
+def verifier_dessertes(adresses,cles,altitude,marge=.418):
+    """Réserver au piéton le pied de chaque porte, y compris les fermées.
+
+    Contrôle plan conservateur des contacts à hauteur de hanche et de tête.
+    La marche dans le moteur reste nécessaire pour les seuils et les pentes.
+    """
+    from math import cos,sin
+    obstacles=[]
+    for cle in cles:
+        for t in lire_triangles(cle):
+            ok=(t[:,:,1].min(axis=1)<altitude+1.846)&(t[:,:,1].max(axis=1)>altitude+.247)
+            if ok.any():obstacles.extend(sh.linestrings(t[ok][:,:,[0,2]][:,[0,1,2,0]]))
+    if not obstacles:raise ValueError("Aucun contact à ces adresses")
+    arbre=sh.STRtree(obstacles)
+    echec=[]
+    for i,(_,x,z,w,l,a) in adresses.items():
+        def q(r):
+            return x-(l*.5+r)*sin(a),z+(l*.5+r)*cos(a)
+        voie=sh.LineString([q(.699),q(3.627)])
+        if len(arbre.query(voie,predicate="dwithin",distance=marge)):
+            echec.append(i)
+    if echec:raise ValueError(f"Accès à pied obstrué devant les logis {echec}")
+    print(len(adresses),"pieds de portes vérifiés sur les contacts exportés")
+
+
 def produire():
     doc=json.loads((MONDE/"quartiers_rovia.json").read_text(encoding="utf-8"))
+    plan=json.loads((MONDE/"rovia.json").read_text(encoding="utf-8"))
+    adresses={i:b for i,b in enumerate(plan["batiments"])
+              if 411<=i<=481 and b[0] in ("toit","grenier")}
+    if len(adresses)!=63:raise ValueError("Vérifier les adresses du village de l’ouest")
+    zones=("Village004","Verre004","Souffleurs004")
+    verifier_dessertes(adresses,[cle for k in zones for cle in doc["chantiers"][k]["lots"]
+                                if not cle.startswith("allees_")],20.522)
     resultat=[]
     for nom,fiche in sorted(doc["chantiers"].items()):
         # Les contours des îlots et les façades des îles de Rovia sont déjà

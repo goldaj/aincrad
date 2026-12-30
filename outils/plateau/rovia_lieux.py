@@ -170,7 +170,57 @@ ESCALES=[
      (-2889.868,29.472,3002.411,-2904.661,3014.121,-.204)),
     ("parvis_sylve","Les écailles de cuivre","Sous la flèche verte, la porte du donjon s’ouvre sur trois grandes roues de cuivre.",
      (-2902.83,21.424,2952.269,-2899.07,2996.68,.277)),
+    ("souffle","Rue des verriers","Les bouteilles suspendues aux enseignes signalent les ateliers entre les deux places.",
+     (-3385.3,20.522,-1829.174,-3383.78,-1858.62,.178)),
+    ("ouest_cour","Sous les poiriers","Des dessertes passent derrière les façades et mènent aux greniers de la rue haute.",
+     (-3336.1,20.5,-1795.1,-3299.,-1786.1,.143)),
+    ("souffleur","Four du souffleur","Au bout de la rue des verriers, la lumière du four baigne les cannes, le banc du maître et le marbre à rouler.",
+     (-3385.2538,20.542,-1855.7824,-3382.743,-1860.7827,-.058)),
+    ("maitre_verrier","Atelier du vitrail","Les pièces découpées attendent sur le patron. Deux roses s’alignent près des fenêtres ouvertes sur la place.",
+     (-3413.8982,20.542,-1848.638,-3414.416,-1853.994,-.081)),
+    ("auberge_ouest","À la poire dorée","Le comptoir donne sur le foyer et la salle commune, sous le balcon fleuri du côté sud.",
+     (-3390.44,20.542,-1785.144,-3388.031,-1780.,-.084)),
+    ("kiosque_ouest","Kiosque des larmes","Des guirlandes de verre bleu entourent un abri ouvert sur quatre allées au nord du village.",
+     (-3384.613,20.522,-1917.36,-3387.43,-1931.92,.231)),
 ]
+
+
+def au_village(d):
+    # Le chemin de la carte passe par le centre du puits. Dans le jeu
+    # les dalles le contournent par le sud en suivant le bord de la margelle.
+    voie=d["voies"][15]
+    debut=next(i for i,(x,z) in enumerate(voie) if x==-3384.56 and abs(z+1820.)<5.)
+    fin=voie.index([-3398.87,-1817.25])
+    d["voies"][15]=voie[:debut]+[[-3384.56,-1817.16],[-3387.62,-1816.08],
+        [-3390.,-1815.72],[-3393.12,-1816.07],[-3395.66,-1817.059]]+voie[fin:]
+    d["poses"][14]=[-3394.36,20.522,-1810.38,-3385.1,-1826.7,.117]
+    def q(u,v):
+        return [round(x+cos(a)*u-sin(a)*v,4),round(z+sin(a)*u+cos(a)*v,4)]
+    for k,i in enumerate((419,415,412)):
+        usage,x,z,w,l,a=d["batiments"][i]
+        cle="verrier%d"%k
+        d["detours"][cle]=[q(0.,l*.5+7.),q(0.,l*.5+.91),q(0.,l*.5-.26),q(0.,.0)]
+        d["sondes"][cle]=21.26
+    d["detours"]["puits"]=[[-3394.36,-1810.38],[-3393.22,-1812.],[-3392.75,-1816.11],
+                             [-3390.,-1815.72],[-3386.,-1816.6],[-3383.,-1819.],[-3384.11,-1826.01],
+                             [-3386.46,-1833.79],d["detours"]["verrier0"][0]]
+    d["sondes"]["puits"]=21.26
+    # Rejoindre entre les meubles les autres côtés des trois pièces,
+    # puis le carrefour sous le lanternon du kiosque.
+    for cle,i,points in [
+        ("marbre",419,[(0.,4.8),(.0,1.22),(-1.763,.137),(-5.238,.0),(-5.233,-1.547),
+                       (-5.276,-.197),(-.044,-.277),(1.593,-1.666),(1.32,1.22),
+                       (2.841,1.46),(5.834,.645),(5.734,-1.667),(3.86,-1.66)]),
+        ("verriere",415,[(0.,3.929),(-.761,1.176),(-1.49,-.231),(-2.234,-1.435),(-4.561,-1.457),
+                         (-2.23,-1.448),(-.06,-.909),(.536,1.154),(3.911,1.068),
+                         (5.554,.073),(5.924,-1.287),(6.07,-1.063)]),
+        ("repas",412,[(0.,4.918),(0.,2.34),(-1.118,1.164),(-1.195,-1.606),
+                      (-3.841,-1.821),(-1.481,-1.673),(1.132,-1.691),(2.271,-2.62),
+                      (4.442,-2.629),(2.027,-2.571),(1.293,-1.314),(1.267,2.733)]),
+        ("kiosque",470,[(.0,12.441),(.0,4.951),(.0,3.221),(.0,.0),(-3.384,.0),(-6.878,.0)])]:
+        _,x,z,_,_,a=d["batiments"][i]
+        d["detours"][cle]=[q(u,v) for u,v in points]
+        d["sondes"][cle]=21.26
 
 
 def completer(d):
@@ -245,6 +295,7 @@ def completer(d):
                                   [-2881.633,2989.],[-2881.633,3001.614],[-2881.633,3006.788],
                                   [-2888.414,3006.788],[-2888.414,3000.388],[-2888.414,2993.86]]
     d["sondes"].update(donjon=22.191,balcon_fort=22.19)
+    au_village(d)
     for ident,nom,description,pose in ESCALES:
         x,h,z,a,b,p=pose
         d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])

@@ -37,6 +37,7 @@ func verifier(c:Node) -> void:
 			await _franchir_barque()
 		elif "--granit" in c.args: await _granit()
 		elif "--trajets" in c.args: await _voies()
+		elif "--echantillons" in c.args: await _echantillons()
 		else: await _poses(ids)
 	jeu.profil.donnees.soir=lumiere
 	var ancien:Node3D=passages.salle
@@ -98,6 +99,8 @@ func _poses(ids:Array) -> void:
 		_ok(passages.salle==precedent and passages.plateau()==4 and canaux.galerie.dedans==abri and charge and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
 		_ligne_de_vue()
+		if id in [561,563,564,565]:
+			_ok(canaux.abrite(actuel)==(id!=561) and canaux.sol(actuel)=="pierre","seuil_village")
 		if album:
 			var herbes:RefCounted=canaux.herbiers
 			if abri: _ok(herbes.cache.is_empty() and herbes.racines==0,"repli_herbes")
@@ -128,6 +131,15 @@ func _poses(ids:Array) -> void:
 			jeu.interface.hud.hide()
 			await controle._images(6)
 			await controle._photo(ident)
+			if "--revers" in controle.args:
+				# Même point d'appui, même optique, même hauteur que le joueur.
+				var direction:Vector3=-joueur.camera.global_basis.z
+				var assiette:float=joueur.tangage
+				for sens in [-1,1,2]:
+					_regard(direction.rotated(Vector3.UP,sens*PI*.5),clampf(assiette-.08,-.161,.094))
+					await controle._images(6)
+					await controle._photo({-1:"droite_",1:"gauche_",2:"retour_"}[sens]+str(id))
+				_regard(direction,assiette)
 			if id==501:
 				_regard(Vector3.FORWARD,.127)
 				await controle._photo("battants")
@@ -225,6 +237,58 @@ func _voies() -> void:
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 	joueur.fait.disconnect(_obstacle)
+
+func _echantillons() -> void:
+	# La carte ne suffit pas pour examiner ce qui sépare deux destinations.
+	# Échantillons en abscisse curviligne, à hauteur des yeux. Le trajet
+	# continu reste testé séparément dans les deux sens.
+	for arg in controle.args:
+		if not arg.begins_with("--coupes="): continue
+		var reglages:PackedStringArray=arg.get_slice("=",1).split(",")
+		if reglages.size()<2:
+			_ok(false,"coupes_arguments")
+			return
+		var i:=reglages[0].to_int()
+		var pas:=reglages[1].to_float()
+		if i<0 or i>=passages.plan.voies.size() or pas<1.:
+			_ok(false,"coupes_trajet")
+			return
+		var depuis:=reglages[2].to_float() if reglages.size()>2 else pas*.5
+		var fin:=reglages[3].to_float() if reglages.size()>3 else INF
+		var angle:=deg_to_rad(reglages[4].to_float()) if reglages.size()>4 else .0
+		var sens:float=-1. if "--inverse" in controle.args else 1.
+		var ligne:=Curve2D.new()
+		ligne.bake_interval=1.
+		for pt:Array in passages.plan.voies[i]: ligne.add_point(Vector2(pt[0],pt[1]))
+		var longueur:=ligne.get_baked_length()
+		var fond:bool=passages.plan.modes[i] in ["canal","barque","souterrain"]
+		var d:=depuis
+		var n:=0
+		while d<minf(longueur,fin):
+			ident="coupe_%02d_%05d"%[i,roundi(d)]
+			var p:=ligne.sample_baked(d)
+			var direction:Vector2=(ligne.sample_baked(minf(longueur,d+12.))-ligne.sample_baked(maxf(.0,d-4.))).normalized().rotated(angle)*sens
+			var q:=Vector3(p.x,2.211 if fond else 187.,p.y)
+			joueur.placer(q,0.,.0,true)
+			passages.canaux.galerie.placer(i==11 and d>162. and d<2717.)
+			passages.canaux.suivre(q,q,true)
+			await _attendre(4)
+			var sol:Vector3=passages.appui(q)
+			_ok(sol.is_finite(),"depart")
+			if sol.is_finite():
+				joueur.placer(sol,0.,.0,true)
+				_regard(Vector3(direction.x,.0,direction.y),.074 if fond else .026)
+				await _attendre(14)
+				if album:
+					jeu.interface.hud.hide()
+					await controle._images(5)
+					await controle._photo(ident)
+				print(ident," · ",joueur.position)
+				_ok(joueur.is_on_floor(),"appui")
+				n+=1
+			d+=pas
+		_ok(n>0,"serie")
+	if album: jeu.interface.hud.show()
 
 func _granit() -> void:
 	var liste:=[1,2,3,7,10,11,12,16,18,19,20]

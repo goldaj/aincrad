@@ -11,7 +11,7 @@ const GROUPES={
 	"Amont":[4,30,45],
 	"Rovia":[5,6,7,8,9,10,12,43],
 	"Bateliers":[36,38,11,37],
-	"Ouest":[13,14],
+	"Ouest":[13,14,60,61,62,63,64,65],
 	"Pluies":[31,46,47],
 	"Méandre":[15,34],
 	"Est":[32,33],
@@ -134,7 +134,7 @@ static func _ouvrages(c:Control,zone:Rect2,souterrain:bool) -> void:
 	var eau:=Color("275674")
 	var rives:=Color("8fdae8")
 	var fond:=Color("121f33")
-	var palette:=[PIERRE,BATI,QUAI,eau,Color("667c99")]
+	var palette:=[PIERRE,BATI,QUAI,eau,Color("667c99"),Color("c4ab80")]
 	if souterrain:
 		c.draw_rect(Rect2(Vector2.ZERO,c.size),fond)
 		palette[0]=Color("c69c61")
@@ -149,6 +149,10 @@ static func _ouvrages(c:Control,zone:Rect2,souterrain:bool) -> void:
 			for pts:PackedVector2Array in forme[1]:
 				var trace:=PackedVector2Array()
 				for p in pts: trace.append(c.localiser(p))
+				if forme[0]==5:
+					c.draw_colored_polygon(trace,couleur if contour else Color("476945"))
+					contour=false
+					continue
 				c.draw_colored_polygon(trace,couleur if contour else (eau if souterrain else EAU))
 				trace.append(trace[0])
 				c.draw_polyline(trace,ombre,.83 if c.mini else 1.07,true)

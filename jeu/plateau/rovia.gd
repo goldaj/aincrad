@@ -22,6 +22,7 @@ var galerie:=preload("res://plateau/galerie_rovia.gd").new()
 var nappes:Dictionary={}
 var transfert:=ShaderMaterial.new()
 var rameaux:=ShaderMaterial.new()
+var flacons:=ShaderMaterial.new()
 var vapeur:=ShaderMaterial.new()
 var decor:Dictionary
 var volumes:Dictionary={}
@@ -55,7 +56,16 @@ func proche(p:Vector3) -> int:
 	if absf(p.y-8.)<.56 and absf(p.x-PIED_TOUR.x)<3.2 and absf(p.z-PIED_TOUR.z)<3.82: return PARVIS
 	return -1
 
+func _logis(q:Vector3) -> bool:
+	if q.y>23.92 or q.y<20.35 or absf(q.x+3390.)>36. or absf(q.z+1820.)>48.: return false
+	for i in [412,415,419]:
+		var bat:Array=plan.batiments[i]
+		var ecart:=Vector2(q.x-bat[1],q.z-bat[2]).rotated(-bat[5]).abs()
+		if ecart.x<bat[3]*.5 and ecart.y<bat[4]*.5: return true
+	return false
+
 func abrite(q:Vector3) -> bool:
+	if _logis(q): return true
 	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
 	if absf(q.x+2900.)<14.5 and absf(q.z-3003.6)<14.47 and q.y<35.99: return true
@@ -79,7 +89,8 @@ func lieu(q:Vector3) -> String:
 
 func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
-	if galerie.dedans: return "pierre"
+	if galerie.dedans or _logis(q): return "pierre"
+	if q.y>20.513 and q.y<20.712 and absf(q.x+3390.)<153. and absf(q.z+1820.)<153.: return "pierre"
 	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
 	if absf(q.x+2900.)<5.6 and q.z>2803. and q.z<3019.: return "pierre"
 	if absf(q.x+2900.)<20. and absf(q.z-3003.6)<15.: return "pierre"
@@ -105,6 +116,7 @@ func preparer(d:Dictionary) -> bool:
 	chutes.shader=preload("res://plateau/cascades.gdshader")
 	ecume.shader=chutes.shader
 	ecume.set_shader_parameter("bassin",true)
+	flacons.shader=preload("res://plateau/flacons.gdshader")
 	rameaux.shader=preload("res://plateau/rameaux.gdshader")
 	rameaux.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
 	rameaux.set_shader_parameter("ramures",preload("res://art/ramures.png"))
@@ -126,7 +138,7 @@ func construire(p:Node) -> void:
 	capture=DisplayServer.get_name()!="headless"
 	eau_plane.size=Vector2.ONE*float(plan.taille)
 	plafond.shader=preload("res://plateau/plafond.gdshader")
-	for mat:ShaderMaterial in [terre,eau,portes,plafond,chutes,ecume,roche,vapeur,rameaux,transfert]:
+	for mat:ShaderMaterial in [terre,eau,portes,plafond,chutes,ecume,roche,vapeur,rameaux,transfert,flacons]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	veine.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	for nom:String in p.MAT.PLANS.values():
@@ -196,7 +208,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.directional_shadow_max_distance=source.directional_shadow_max_distance
 	soleil.shadow_bias=source.shadow_bias
 	soleil.shadow_normal_bias=source.shadow_normal_bias
-	for mat:ShaderMaterial in [terre,eau,portes,plafond,chutes,ecume,roche,vapeur,rameaux,transfert]:
+	for mat:ShaderMaterial in [terre,eau,portes,plafond,chutes,ecume,roche,vapeur,rameaux,transfert,flacons]:
 		mat.set_shader_parameter("soir",opt.soir)
 		mat.set_shader_parameter("soleil",soleil.global_basis.z)
 		mat.set_shader_parameter("vent",opt.vent)
@@ -207,6 +219,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	eau.set_shader_parameter("distance_vue",portee)
 	roche.set_shader_parameter("limite",portee)
 	rameaux.set_shader_parameter("limite",portee)
+	flacons.set_shader_parameter("limite",portee)
 	portes.set_shader_parameter("limite",portee)
 	detail=Portees.etendre(74.+19.*Portees.niveau(opt),opt)
 	if capture:
@@ -305,7 +318,8 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxOratoire"] or nom.begins_with("EauxVannes"): return eau
+	if nom in ["EauxDesBains","EauxOratoire","EauxVerriers"] or nom.begins_with("EauxVannes"): return eau
+	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux
 	if nom.begins_with("Falaise"): return roche
@@ -359,7 +373,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			var mat:=_matiere(nom)
 			var m:=_volume(batiments,mesh,mat)
 			if nom.begins_with("CanalVoute"): nappes[cle]=m
-			if mat in [ecume,chutes,transfert,eau]: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if mat in [ecume,chutes,transfert,eau,flacons]: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if capture and decor.roues.has(cle):
 			var roue:Array=decor.roues[cle]
 			parent._charger(roue[0],true)
