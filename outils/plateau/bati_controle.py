@@ -227,10 +227,14 @@ def inspecter(dossier, poses):
             reference = centres
             if fin != debut + taille:
                 raise ValueError(f"Taille de bloc incorrecte dans {cle}")
-    rampes = socles = seuils = 0
+    rampes = socles = seuils = biseaux = 0
     for ident, (debut, taille, nombre, pentes) in index["escaliers"].items():
         for volume in pentes:
-            if volume and volume[0][2] > 0 and volume[1][0] - volume[0][0] > 9:
+            if volume and volume[0][2] > 0 and dist(volume[1], volume[0]) > 25.:
+                if not 0.21 < volume[0][1] - volume[4][1] < .22 or not .72 < dist(volume[4], volume[2]) < .79:
+                    raise ValueError("Pente latérale du portique")
+                biseaux += 1
+            elif volume and volume[0][2] > 0 and volume[1][0] - volume[0][0] > 9:
                 seuils += 1
             elif volume and volume[0][2] > 0:
                 socles += 1
@@ -241,6 +245,8 @@ def inspecter(dossier, poses):
         if debut != fin or taille != nombre * 36 or int(ident) >= len(index["secteurs"]):
             raise ValueError("Lecture des escaliers du 001")
         fin += taille
+    if biseaux != 2:
+        raise ValueError("Nombre de biseaux latéraux du portique")
     if seuils != sum(p.nom.startswith("Terrasse") for p in poses):
         raise ValueError("Nombre de marches devant la galerie")
     if socles != 1:

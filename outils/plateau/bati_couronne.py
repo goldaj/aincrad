@@ -5,6 +5,7 @@ from math import cos, sin, tan, pi, tau
 from maillage import GRÈS, LAITON, BLOC, ÉMAIL, FER
 from bati_formes import ASSISE, IVOIRE, BRONZE, OR, FER_NOIR
 from bati_galerie import plafond, soleil
+from bati_plan import biseau_portique
 from profils import tour, cercle, cintre, voussure, proportionner, relever_linteau
 
 ROSE = "ffe1d2"
@@ -179,17 +180,22 @@ def pied_du_parvis(m, z):
             (6.856, 2.569),
             (7.029, 2.681),
             (7.272, 2.722),
-            (7.783, 2.707),
-            (9.312, 2.545),
-            (10.182, 2.472),
-            (10.356, 2.431),
-            (10.602, 2.263),
-            (10.697, 2.214),
-            (11.103, 2.223),
-            (11.214, 2.359),
-            (11.435, 2.403),
-            (11.612, 2.624),
-            (11.91, 2.643),
+            # Au-dessus des deux panses, le fût se resserre avant
+            # de rejoindre le sommier, comme les piles plus éloignées.
+            (7.783, 2.686),
+            (8.492, 2.652),
+            (9.127, 2.481),
+            (9.732, 1.963),
+            (10.216, 1.568),
+            (10.516, 1.441),
+            (10.642, 1.528),
+            (10.74, 1.63),
+            (10.883, 1.728),
+            (11.103, 1.839),
+            (11.214, 1.943),
+            (11.435, 2.273),
+            (11.612, 2.577),
+            (11.91, 2.62),
         ],
         tons[1],
     )
@@ -199,8 +205,8 @@ def pied_du_parvis(m, z):
         (4.878, 2.202, 0.157, tons[1]),
         (5.264, 2.191, 0.133, tons[1]),
         (6.819, 2.578, 0.052, tons[0]),
-        (10.795, 2.241, 0.098, tons[0]),
-        (11.218, 2.348, 0.138, tons[2]),
+        (10.795, 1.685, 0.098, tons[0]),
+        (11.218, 1.941, 0.138, tons[2]),
     ):
         if m.lisible:
             cercle(m, (0, y, z), q * r, e, c, LAITON, n, frontal=False, pans=m.echelle(8, 6, 4))
@@ -228,19 +234,32 @@ def claustra(m, cote, k):
     """Fentes sombres en retrait sous un chaperon clair et une grille à pointes."""
     z = k * 13.187
     w = demi(z)
+    nord = m.code.startswith(("Parvis", "Terrasse"))
     # Panneaux de fond, sans brèche de ciel à hauteur de la corniche.
     for s in (-1, 1):
         if s == cote:
             continue
         m.bloc((s * w / 2, 24.052, z - k * 0.602), (w + 0.047, 1.379, 0.319), "302420", FER)
-        for i in range(7):
-            x = s * (i + 0.54) * w / 7
-            m.bloc((x, 24.024, z), (0.271, 1.243, 0.976), "eacbb3", GRÈS)
+        n = 8 if nord else 7
+        for i in range(n):
+            x = s * (i + 0.54) * w / n
+            m.bloc((x, 24.024, z), (0.235 if nord else 0.271, 1.243, 0.976), "eacbb3", GRÈS)
             if m.lisible:
                 m.bloc((x, 24.476, z), (0.407, 0.213, 1.078), IVOIRE, GRÈS)
-                if i % 2 == 1 or m.pres:
+                if (i % 2 == 1 or m.pres) and not nord:
                     m.fut((x, 25.094, z), (x, 26.341, z), 0.052, 0.042, BRONZE, LAITON, 5)
                     m.fut((x, 26.215, z), (x, 26.718, z), 0.113, 0.011, OR, LAITON, 6)
+        if nord:
+            # L'animé détache quelques lampes sur des merlons pâles.
+            # La file continue de pointes reste aux portiques du sud.
+            m.bloc((s * w / 2, 25.496, z), (w + .023, .528, .584), "fff0d6", GRÈS)
+            if m.lisible:
+                x = s * w * .406
+                m.fut((x,25.592,z),(x,26.047,z),.181,.117,BRONZE,LAITON,8)
+                tour(m, (x,26.,z), [(0.,.236),(.482,.301),(.662,.469),(.921,.152),(1.386,.025)],
+                     "90744f", LAITON, m.echelle(8,6,5))
+                m.fut((x,26.084,z),(x,26.452,z),.229,.351,"ffefbf",ÉMAIL,8)
+            continue
         if m.lisible:
             m.bloc((s * w / 2, 26.036, z), (w, 0.066, 0.059), BRONZE, LAITON)
         if m.pres:
@@ -345,6 +364,43 @@ def epingle(m, x, z, haut):
                 )
 
 
+def pierre_de_rive(m, signe):
+    """Biseau latéral du seuil. Sa face inclinée sort juste du dallage."""
+    # Les dix sommets sont cotés en mètres assemblés. Comme les autres
+    # assises sous le linteau, ils subiront la dilatation verticale de 1,132.
+    points = [(x, y / 1.132, z) for x, y, z in biseau_portique(signe)]
+    for i, teinte in ((2, "c4baa8"), (4, "877963"), (6, ASSISE)):
+        face = [points[k] for k in (i, i+1, i+3, i+2)]
+        m.face(face if signe > 0 else face[::-1], teinte, GRÈS)
+    for k in (0, 1):
+        face = [points[i+k] for i in (0, 2, 4, 6, 8)]
+        m.face(face if (signe > 0) == (k == 0) else face[::-1], ASSISE, BLOC)
+
+
+def retour_de_rue(m):
+    """Joue en retrait sous le dernier arc est. Laisser le revers franchissable."""
+    x = 5.246
+    # La joue entre dans l’intrados sans affleurer les claveaux. Les deux
+    # baies simulées reprennent la hauteur des ouvertures du mur du fond.
+    m.bloc((x, 5.624, 5.761), (1.451, 12.228, 12.678), "d2c8a9", BLOC)
+    for y,h,ep,c in ((.41,.647,1.606,ASSISE),(.87,.211,1.579,IVOIRE),
+                     (3.861,.262,1.653,"beaf98"),(8.816,.293,1.603,IVOIRE)):
+        m.bloc((x, y, 5.761), (ep, h, 12.726), c, GRÈS)
+    if not m.lisible:
+        return
+    for s in (-1, 1):
+        for z in (4.041, 7.993):
+            m.bloc((x+s*.761, 6.265, z), (.134, 1.949, 1.049), IVOIRE, GRÈS)
+            m.bloc((x+s*.836, 6.271, z), (.052, 1.547, .712), FER_NOIR, FER)
+            m.bloc((x+s*.857, 5.273, z), (.237, .207, 1.216), ASSISE, GRÈS)
+            if m.pres:
+                m.bloc((x+s*.89, 6.232, z), (.064, 1.431, .079), BRONZE, LAITON)
+        if m.pres:
+            for j in range(10):
+                m.bloc((x+s*.754, 1.54+j*.683, -.206), (.112, .338, .287), "e1d7bc", GRÈS)
+    m.bloc((x, 4.86, -.492), (1.562, 9.437, .437), "bdad97", GRÈS)
+
+
 def arcades(m):
     limite = int(m.code[-1])
     voute = m.code.startswith("Voute")
@@ -355,6 +411,10 @@ def arcades(m):
         joue(m, cote)
     elif m.code.startswith("Terrasse"):
         pilier(m, 0, 2.908, 1.184)
+        if limite & 2:
+            retour_de_rue(m)
+        if limite:
+            pierre_de_rive(m, -1 if limite == 1 else 1)
         # Ressaut de pierre du portique. Le nez s'inscrit dans le cercle
         # de la place et le revers se raccorde au mur de retrait.
         dalle(m, -0.69, 0.1196, -11.974, 14.197, "998e80", BLOC, limite)
@@ -381,7 +441,7 @@ def arcades(m):
                     pilier(m, s * 5.246, 12.1 * k, 0.847)
             demi_clef(m, s, k, fin)
         z = 13.368 * k
-        epingle(m, 0, z, 3.14 if voute else 2.696)
+        epingle(m, 0, z, 3.64 if parvis else 3.14 if voute else 2.696)
         m.bloc((0, 16.936, z), (1.32, 9.267, 1.045), CHAIR, GRÈS)
         m.bloc((0, 16.94, 13.837 * k), (0.719, 9.025, 0.194), ROSE, GRÈS)
         for y, h, d, c, mat in (

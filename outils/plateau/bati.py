@@ -15,6 +15,7 @@ import sys
 
 import numpy as np
 
+from bati_plan import biseau_portique
 from bati_plan import DONNEES, OFF, RACINE, SOLS, HABITAT, RANGS, HAUT_COLONNADE, hauteur_degre, degres, famille, modele, plan
 
 sys.path.insert(0, str(RACINE / "outils"))
@@ -345,7 +346,14 @@ def produire(dossier, poses, grille_v2=False):
                     escaliers[cle] = tr + tri, pentes + volumes
                     continue
                 forme = {"Memorial": socle_grave, "Tol4": perron}.get(p.nom, seuil_galerie)
-                escaliers[cle] = tr, pentes + [forme(p, h)]
+                volumes = [forme(p, h)]
+                if p.nom in ("Terrasse1", "Terrasse2"):
+                    rampe = []
+                    for local_x, hauteur, local_z in biseau_portique(-1 if p.nom == "Terrasse1" else 1):
+                        est, sud = p.local(local_x, local_z)
+                        rampe.append([est + OFF[0], h + hauteur, sud + OFF[1]])
+                    volumes.append(rampe)
+                escaliers[cle] = tr, pentes + volumes
             for a, b, w, d, t, haut, bas in p.obstacles:
                 obstacles += struct.pack(
                     "<7f", a + OFF[0], h + (haut + bas) / 2, b + OFF[1], w, haut - bas, d, t

@@ -10,7 +10,7 @@ import csv
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from math import atan2, acos, cos, sin, tau, pi, hypot, radians
+from math import atan2, acos, cos, sin, tau, pi, hypot, radians, tan
 from pathlib import Path
 from random import Random
 
@@ -558,6 +558,22 @@ def enceinte():
     yield Pose("Rose", 0, 4971, rayon=5.71, haut=0.06)
 
 
+def biseau_portique(signe):
+    """Profil commun à la bordure de pierre et au volume parcouru depuis la rue.
+
+    La première arête entre de 11 cm dans le seuil horizontal.
+    Les extrémités suivent les coupes rayonnantes des deux galeries.
+    """
+    for surplus, hauteur in ((-.111, .1499), (0., .1499), (.734, -.069), (.734, -.487), (-.111, -.487)):
+        for z in (-11.921, 14.181):
+            yield signe * ((217. - z) * tan(pi / 100) + surplus), hauteur, z
+
+
+# Demi-écartement des deux appuis côté place devant le dôme de Fer Noir.
+AXE_AIGUILLE = 41.68
+PIED_STELE = 3.54  # axe local des deux pinacles sur la deuxième marche
+
+
 def citadins():
     """Rythme de la place, venelles, marché et monuments du plan."""
     palais = (
@@ -577,7 +593,7 @@ def citadins():
         palais.appui(s * 11.077, 112.24, 7.571, 34.93, 1.352)
         palais.appui(s * 13.135, 134.275, 11.31, 9.47, 19.65)
         palais.appui(s * 7.933, 139.366, 1.434, 0, 19.55)
-        palais.appui(s * 44.719, 141.54, 12.62, 0, 29)
+        palais.appui(s * AXE_AIGUILLE, 141.54, 12.62, 0, 29)
         for x,z,w in ((19.284,145.78,4.59),(19.32,152.26,4.136),
                       (19.488,161.412,3.376),(19.112,166.137,4.966)):
             palais.appui(s*x,z,w,0,20)
@@ -594,7 +610,7 @@ def citadins():
     memorial = Pose("Memorial", 22.24, 3163.86, -.591, rayon=7.1, haut=14.75)
     memorial.appui(0, -1.767, 3.461, 3.004, 12.89)
     for s in (-1, 1):
-        memorial.appui(s * 2.504, 2.656, .50, .49, 2.536)
+        memorial.appui(s * 2.504, PIED_STELE, .508, .51, 2.846)
         memorial.appui(s * 2.504, -2.656, .50, .49, 2.536)
     yield memorial
     # Les grandes voies interrompent les travées du portique en hémicycle.
@@ -648,8 +664,9 @@ def citadins():
     for j in traves:
         a = tau * (j + 0.5) / 100
         limite = int((j - 1) % 100 not in traves) + 2 * int((j + 1) % 100 not in traves)
-        # La paroi de retrait ferme le fond du portique, hors débouchés.
-        nom = ("Parvis" if j in (73, 76) else "Terrasse" if 69 <= j <= 79
+        # La paroi en retrait se termine aux deux voies. À l’est, son
+        # retour laisse l’accès de la galerie derrière le gros pilier.
+        nom = ("Parvis" if j in (73, 76) else "Terrasse" if 67 <= j <= 80
                else "Voute" if j % 8 == 1 else "Arcade")
         p = Pose(
             nom + str(limite),
@@ -670,6 +687,8 @@ def citadins():
         if nom == "Terrasse":
             p.appui(0, -12.141, 14.394, 1.275, 12)
             p.appui(0, 2.908, 2.927, 0, 13.42)
+            if limite & 2:
+                p.appui(5.246, 5.761, 1.606, 12.678, 12.5)
         if nom == "Parvis":
             p.appui(-3.13 if j == 73 else 3.13, -12.141, 8.115, 1.275, 12)
             p.appui((-.398 if j == 73 else .398), 2.908, 4.471, 0, 12)

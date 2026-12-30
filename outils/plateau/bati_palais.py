@@ -8,6 +8,7 @@ from bati_relief import chanfrein, anneau
 from bati_topiaires import arbre_du_parvis, courtine, ifs_du_palais
 from profils import tour, cercle
 from bati_narthex import auvent, ogive_du_palais
+from bati_plan import AXE_AIGUILLE
 
 ETAIN = "8796a2"
 BLEU = "475767"
@@ -146,7 +147,7 @@ def calotte(m):
     for s in (-1, 1):
         # Deux tours portées par les flancs du porche. Les pointes restent
         # sous le creux maximal de la sous-face de pierre (90,4 m).
-        x, z = 44.719 * s, 141.54
+        x, z = AXE_AIGUILLE * s, 141.54
         tour(
             m,
             (x, 0, z),
@@ -187,8 +188,8 @@ def calotte(m):
                     m.disque(0, 4.353, 0.349, 0.463, ETAIN, FER, 10, 0.142)
                     m.disque(0, 4.353, 0.467, 0.314, "233549", ÉMAIL, 10, 0.118)
         courtine(m, x, 25.44, z + 6.283, 4.638, 19.416, "Aiguille/" + str(s))
-        aiguille(m, x, z, 75.11, 89.297, 2.793)
-        aiguille(m, s * 38.6, 122.61, 49.686, 61.68, 1.893)
+        aiguille(m, x, z, 73.41, 88.53, 2.514)
+        aiguille(m, s * 38.6, 122.61, 53.46, 66.53, 1.998)
         m.bloc((s * 47.064, 26.01, 78.029), (24.342, 12.624, 24.047), BLEU, FER)
         m.bloc((s * 47.064, 32.4, 78.029), (24.911, 1.663, 24.311), ANTHRACITE, FER)
         for i in range(6):
@@ -257,8 +258,8 @@ def colonnade(m, s):
         (21.01, 0.471, 0.887, ETAIN),
     ):
         m.bloc((s * 12.911, y, 111.949), (ep, h, 35.491), c, FER)
-    for j in range(4):
-        z = 98.75 + j * 9.18
+    axes = (98.75, 107.93, 117.515, 126.6)
+    for j, z in enumerate(axes):
         p = (s * 9.831, 0, z)
         tour(
             m,
@@ -296,7 +297,7 @@ def colonnade(m, s):
             ):
                 cercle(m, (p[0], y, z), q, ep, c, LAITON if c == BRONZE else FER, n, frontal=False, pans=5)
             if j < 3:
-                with m.repere(12.997 * s, 0, z + 4.59, s * pi / 2):
+                with m.repere(12.997 * s, 0, 0.5 * (z + axes[j + 1]), s * pi / 2):
                     m.bloc((0, 9.524, 0), (5.63, 16.393, 0.335), NUIT, FER)
                     for k in (-1, 1):
                         m.bloc((k * 1.856, 8.678, 0.214), (0.423, 11.029, 0.257), ANTHRACITE, FER)
@@ -305,10 +306,30 @@ def colonnade(m, s):
                     anneau(m, (0, 16.032, 0.539), 0.59, 0.086, 0.056, BLEU, FER)
                     m.disque(0, 16.036, 0.581, 0.411, "162139", ÉMAIL, 16, 0.168)
 
-    # Seconde file dans le recul des piles, aux intervalles du garde-corps.
-    # Les diamètres sont plus petits au revers, à la lisière du mur.
-    for i in range(4):
-        z = 100.647 + 9.125 * i
+    # Reprise de la dernière travée au retour du portail, sur le même sol.
+    # Le fût court se prolonge au-delà du bandeau jusqu'au plafond.
+    tour(
+        m,
+        (s * 9.68, 0, 129.51),
+        [
+            (-0.391, 1.108),
+            (0.636, 1.161),
+            (0.772, 1.198),
+            (1.216, 1.031),
+            (18.19, 0.951),
+            (19.042, 1.267),
+            (20.833, 1.281),
+        ],
+        "495263",
+        FER,
+        n,
+        nuance=0.024,
+    )
+    m.bloc((s * 9.68, 21.85, 129.51), (2.675, 2.339, 2.614), ETAIN, FER)
+
+    # La seconde file reçoit la retombée du bandeau à mi-hauteur.
+    # Deux piles rapprochées flanquent le panneau de ferronnerie.
+    for z in (100.647, 108.58, 111.18, 118.995, 126.168):
         p = (11.91 * s, 0, z)
         tour(
             m,
@@ -318,6 +339,12 @@ def colonnade(m, s):
                 (0.884, 1.024),
                 (1.19, 0.924),
                 (1.448, 0.795),
+                (9.804, 0.772),
+                (10.129, 0.868),
+                (10.297, 1.065),
+                (10.493, 1.114),
+                (10.633, 1.091),
+                (10.721, 0.783),
                 (17.524, 0.766),
                 (18.16, 0.997),
                 (18.521, 1.117),
@@ -330,35 +357,31 @@ def colonnade(m, s):
         )
         for y, h, rr, c in (
             (1.132, 0.085, 1.012, BLEU),
+            (10.528, 0.089, 1.179, ETAIN),
             (18.313, 0.262, 1.062, BLEU),
             (19.067, 0.182, 1.217, ETAIN),
         ):
             m.couronne(p[0], y, z, rr, h, c, FER, n)
     x = 7.513 * s
     for h, w, d, c in (
-        (0.034, 0.414, 0.326, ANTHRACITE),
-        (0.168, 0.389, 0.072, BLEU),
-        (0.887, 0.359, 0.081, ETAIN),
-        (0.985, 0.473, 0.132, NUIT),
-        (1.073, 0.434, 0.057, ETAIN),
+        (-0.121, 0.286, 0.271, ANTHRACITE),
+        (0.036, 0.265, 0.058, BLEU),
+        (0.905, 0.331, 0.074, ETAIN),
+        (1.018, 0.416, 0.169, NUIT),
+        (1.137, 0.389, 0.073, ETAIN),
     ):
         chanfrein(m, (x, h, 112.106), (w, d, 34.934), c, FER, 2, min(0.026, d * 0.21))
     for j in range(9):
         z = 94.956 + j * 4.277
-        chanfrein(m, (x, 0.486, z), (0.522, 1.412, 0.521), BLEU, FER, 1, 0.053)
-        m.bloc((x, 1.161, z), (0.617, 0.169, 0.619), NUIT, FER)
-        if m.lisible:
-            m.bloc((x, 1.253, z), (0.486, 0.066, 0.489), ETAIN, FER)
-            if m.pres:
-                m.disque(x, 0.604, z + 0.25, 0.13, BRONZE, LAITON, 10, 0.09)
+        chanfrein(m, (x, 0.434, z), (0.244, 0.958, 0.224), BLEU, FER, 1, 0.021)
         if not m.lisible or j == 8:
             continue
-        for k in range(1, 7):
-            zz = z + k * 4.277 / 7
-            m.bloc((x, 0.533, zz), (0.156, 0.74, 0.151), ANTHRACITE, FER)
+        for k in range(1, 8):
+            zz = z + k * 4.277 / 8
+            m.bloc((x, 0.443, zz), (0.181, 0.919, 0.178), ANTHRACITE, FER)
             if m.pres:
-                m.bloc((x, 0.289, zz), (0.172, 0.113, 0.164), FER_NOIR, FER)
-                m.bloc((x, 0.756, zz), (0.17, 0.097, 0.155), BLEU, FER)
+                m.bloc((x, 0.086, zz), (0.198, 0.082, 0.193), FER_NOIR, FER)
+                m.bloc((x, 0.859, zz), (0.193, 0.074, 0.186), BLEU, FER)
 
 
 def cour_du_palais(m):
