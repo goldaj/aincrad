@@ -40,6 +40,10 @@ var heure:=0.
 var lectures:=0
 var nb_appuis:=0
 var habitations:=0
+var ailes:MeshInstance3D
+var brise:=1.
+var rotation:=0.
+var horloge:=0
 
 static func destination(id:int) -> bool:
 	return id>=SEUIL and id<=DERNIER
@@ -62,6 +66,7 @@ func proche(p:Vector3) -> int:
 
 func abrite(q:Vector3) -> bool:
 	var a:=Vector2(q.x,q.z)
+	if absf(q.x-629.)<6.9 and absf(q.z+2106.)<6.3 and q.y<16.45: return true
 	if a.distance_to(Vector2(3006.,-1470.))<27. and q.y<13.9: return true
 	if q.x< -1331. and q.x> -1357. and absf(q.z-2935.)<6. and q.y<23.: return true
 	if q.y<25.5 and (a.distance_to(Vector2(821.,1866.))<13.7 or a.distance_to(Vector2(739.,1866.))<13.7 or a.distance_to(Vector2(780.,1796.))<13.7): return true
@@ -75,6 +80,8 @@ func lieu(q:Vector3) -> String:
 	if point.distance_to(Vector2(2099.,2903.))<3.: return "Tente des repas"
 	if point.distance_to(Vector2(2114.,2920.))<4.5: return "Pavillon du fond"
 	if point.distance_to(Vector2(821.,1866.))<15. and q.y>18.8: return "Galerie de l’atelier"
+	if point.distance_to(Vector2(3998.,-626.))<18. and q.y>44.9: return "Belvédère du sureau"
+	if absf(q.x-629.)<6.9 and absf(q.z+2106.)<6.3 and q.y<16.45: return "Hangar aux barques"
 	var nom:=""
 	var distance:=55.
 	for i in plan.stations.size():
@@ -215,6 +222,13 @@ func regler(p:Node,opt:Dictionary) -> void:
 	for mat:ShaderMaterial in [feuillage,eau]: mat.set_shader_parameter("vent",opt.vent)
 	for mat:ShaderMaterial in [terre,feuillage]: mat.set_shader_parameter("qualite",Portees.niveau(opt))
 	portee=opt.horizon
+	# Pas de rocher, de bateau ou de parapet au-delà des secteurs affichés.
+	# La portée de Godot part du centre de la boîte de chaque groupe.
+	for enfant in salle.get_children():
+		if enfant is GeometryInstance3D and enfant.material_override!=plafond:
+			var marge:float=enfant.get_aabb().size.length()*.5
+			enfant.visibility_range_end=Portees.fin_visible(portee+marge)
+	brise=opt.vent
 	detail=Portees.etendre(61.+16.*Portees.niveau(opt),opt)
 	if capture:
 		clairiere.set_shader_parameter("vent",opt.vent)
@@ -429,6 +443,12 @@ func _autour(q:Vector3,rayon:float,cibles:Dictionary) -> void:
 				cibles[cle]=minf(dist,cibles.get(cle,INF))
 
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
+	if ailes:
+		var t:=Time.get_ticks_msec()
+		if horloge:
+			rotation=fposmod(rotation+.000314*brise*minf(125.,t-horloge),TAU)
+			ailes.rotation.z=rotation
+		horloge=t
 	var brume_sud:=smoothstep(2190.,2810.,oeil.z)*(1.-smoothstep(3580.,4140.,oeil.z))
 	var faille:=(1.-smoothstep(.0,4.7,2060.-oeil.x))*(1.-smoothstep(45.,87.,Vector2(oeil.x-2096.,oeil.z-2920.).length()))
 	brume_sud*=1.-faille

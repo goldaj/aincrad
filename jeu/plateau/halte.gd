@@ -34,6 +34,12 @@ func titre() -> String:
 		if Vector2(d.x-1320.,d.z-4154.).length()<24.: return "Porte aux racines"
 		if Vector2(d.x-821.,d.z-1866.).length()<15. and d.y>18.8: return "Galerie de l’atelier"
 		if Vector2(d.x-780.,d.z-1840.).length()<145.: return "Zumfut"
+		if Vector2(d.x-3998.,d.z+626.).length()<18. and d.y>44.9: return "Belvédère du sureau"
+		if absf(d.x-629.)<6.9 and absf(d.z+2106.)<6.3 and d.y<16.45: return "Hangar aux barques"
+		if Vector2(d.x+2040.,d.z+170.).length()<53.: return "Cuvette des sources"
+		if Vector2(d.x+2580.,d.z-1160.).length()<110.: return "Village du lac"
+		if Vector2(d.x+1420.,d.z+3020.).length()<171.: return "Dessell"
+		if Vector2(d.x+1080.,d.z+4140.).length()<139.: return "Tour sombre"
 		return "Forêt du 003"
 	if d.niveau==0 and d.get("galerie",false)==true: return "Galerie du nord"
 	if d.niveau==0:

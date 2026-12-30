@@ -25,6 +25,7 @@ func verifier(c:Node) -> void:
 		elif "--camp" in c.args: await _camp()
 		elif "--grottes" in c.args: await _grottes()
 		elif "--cretes" in c.args: await _cretes()
+		elif "--anse" in c.args: await _anse()
 		elif album: await _vues_foret()
 		else: await _stations()
 	var ancien:Node3D=passages.salle
@@ -220,6 +221,11 @@ func _promenade(nom:String,id:int,ligne:Array,photos:Dictionary={},revenir:=true
 			var t:Array=photos[j]
 			_regard(Vector3(t[1],0.,t[2])-joueur.position,t[3])
 			await controle._photo(t[0])
+		if nom=="belvedere" and j==19:
+			_ok(passages.lieu(joueur.position)=="Belvédère du sureau","plateforme")
+			await _verifier_halte()
+			_ok(passages.halte.titre()=="Belvédère du sureau","halte_belvedere")
+			jeu.interface.hud.hide()
 		if nom=="deux_sous_sols" and j==12:
 			_ok(passages.lieu(joueur.position)=="Le réfectoire" and passages.niveau==0,"lieu")
 			await _verifier_halte()
@@ -273,3 +279,29 @@ func _cretes() -> void:
 		5:["miroir",-2016.,-170.,-.072],7:["roches",-2034.,-204.,.028]})
 	await _promenade("embruns",426,[[-3056.,572.],[-3061.,569.],[-3077.,565.],[-3080.,554.]],
 		{2:["voile_blanc",-3080.,538.,.263],3:["sous_le_voile",-3080.,539.,.491]})
+
+func _anse() -> void:
+	await _promenade("colliers",432,[[-3155.,-2250.],[-3169.,-2250.]],
+		{0:["collier_est",-3142.,-2250.,.042],1:["collier_ouest",-3155.,-2250.,.105]})
+	var angle:float=passages.foret.rotation
+	await _promenade("barques",438,[[645.,-2101.],[645.,-2098.],[629.,-2096.],[629.,-2108.]],
+		{0:["vent",645.,-2103.,.247],2:["barques",629.,-2110.,.08],3:["moulin",645.,-2110.,.391]})
+	_ok(passages.foret.ailes!=null and (passages.foret.brise==0. or passages.foret.rotation!=angle),"ailes")
+	await _promenade("rive_du_lac",425,[[-2744.,1110.],[-2750.,1110.]],
+		{0:["avirons",-2751.,1114.,-.215]})
+	var voie:=[[3990.,-620.,17.2]]
+	for j in 5:
+		var x:=4002. if j%2==0 else 3990.
+		var z:=-620. if j%2==0 else -623.8
+		var m:=5.6*(j+1)+17.2
+		var t:=x+2. if j%2==0 else x-2.
+		voie.append([x,z,m])
+		voie.append([t,z,m])
+		if j<4:
+			voie.append([t,-1243.8-z,m])
+			voie.append([x,-1243.8-z,m])
+	voie.append([4004.,-629.,45.2])
+	voie.append([3992.,-630.2,45.2])
+	await _promenade("belvedere",441,voie,
+		{0:["pilots",4002.,-620.,.418],14:["escalier_sureau",4001.,-620.,.317],
+		19:["sureau",-1420.,-3020.,-.109],20:["cimes",3644.,-1378.,-.151]})
