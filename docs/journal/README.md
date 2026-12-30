@@ -886,6 +886,11 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **Utilisateur** — Précise qu’il demande la fusion des deux branches dans `main`, puis le raccordement propre des plateaux.
 - **Assistant** — Donne la priorité à la fusion du 002 et du 001 pour poursuivre le raccordement sur cette base commune. Conserve dans le registre du 002 le cap déjà corrigé par le chantier et la note documentaire parallèle sur le mobilier d’Urbus.
 
+- **Utilisateur** — Demande d’être prévenu dès la fusion et de disposer d’un exécutable dédié.
+- **Assistant** — Confirme l’intégration des deux historiques sur `main` à [bc25655](https://github.com/goldaj/aincrad/commit/bc256555c91afe4db517529cadfe5fa225dae9fc), après rapprochement du registre, des deux suites du journal et du matériau commun.
+- **Utilisateur** — Insiste sur la liaison entre les deux étages. Si le test est déjà fait, terminer rapidement la livraison et passer au 003.
+- **Assistant** — Transmet le lancement Windows dédié à la fusion. Le [parcours de raccordement](../plateau/essais.md#fusion-des-promenades-du-001-et-du-002) aboutit dans les deux sens. La version d’essai reste disponible séparément de la suite.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

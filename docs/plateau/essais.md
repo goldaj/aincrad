@@ -593,6 +593,12 @@ Les 127 contrôles de la traversée à pied et en vol réussissent sur ce même 
 
 Les contrôles en vol et à pied ne mesurent pas la cadence. Attendre la phase 5 pour comparer les exécutables sur les mêmes trajets. Le casque réel, Ultra et Max restent à éprouver sur les matériels retenus.
 
+## Fusion des promenades du 001 et du 002
+
+Le 30 décembre 2026, [bc25655](https://github.com/goldaj/aincrad/commit/bc256555c91afe4db517529cadfe5fa225dae9fc) réunit les [décors du 001](../atelier/feuille-de-route-001.md#remise-des-décors-du-001-à-lintégration--30-décembre-2026) et [le disque du 002](../atelier/feuille-de-route-002.md). Le numéro interne du témoin reste 0.6.2. L’export dédié a son propre dossier. L’ancienne publication reste intacte.
+
+La version Windows 0.6.2 publiée passe les 341 contrôles de secteurs, les 147 de la montée et les 121 des premiers abords. Sur l’exécutable fusionné, `--controle --ascension` passe **162 contrôles sur 162**. Les déplacements de la capsule totalisent **18 990,25 m** sur les 40 traversées de niveaux et l’aller-retour à l’arche. Au vingtième, la sortie donne sur la falaise à +32 m. Après le retour par le taureau, le visiteur reprend le colimaçon, redescend et retrouve le sol du 001. Le retour direct à la Cité restitue le masque extérieur. Le contrôle sans écran s’achève normalement. Le ZIP portable local reprend les quatorze fichiers contrôlés de cet export. L’essai porte sur la liaison et exclut le casque et la reconnaissance artistique.
+
 ## Version Windows 0.6.2
 
 **Critères retenus le 29 décembre avant le premier essai des abords.** Garder les vues de l’arrivée et de la ville, le retour au 001 et les portées manuelles. Limiter l’agrandissement à deux ouvertures de moins de 150 m sur la 0.6.1. Comparer les cotes, contrôler à la capsule les quatre tracés dans les deux sens et les limites, le retour de vol, les changements d’échelle en carte et la halte. Examiner les silhouettes, contacts et répétitions en marche à hauteur d’œil et au soir. Comparer les mêmes stations de la 0.6.1 sur les deux exécutables Windows en Équilibré. Mesurer séparément le coût des nouveaux lieux. Examiner toute dégradation reproductible avant de livrer. Le témoin passe 341 contrôles de secteurs et 41 de raccords sur ce PC.
