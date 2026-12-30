@@ -311,6 +311,9 @@ func _anse() -> void:
 
 func _tour_sombre() -> void:
 	ident="tour_sombre"
+	if "--annexes" in controle.args:
+		await _essai_branches(true)
+		return
 	if album:
 		await _album_sombre()
 		return

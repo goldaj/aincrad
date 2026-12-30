@@ -367,7 +367,7 @@ def bel_etage(g,p):
 
 
 def galerie(g,p,j,origine,k):
-    o=g.lot("GalerieAtelier%d"%j)
+    o=g.lot(("GalerieAtelier%d" if k==1 else "GalerieEchoppes%d")%j)
     h=j*4.2
     for i in range(72):
         a,b=origine+tau*i/72,origine+tau*(i+1)/72
@@ -430,7 +430,7 @@ def galerie(g,p,j,origine,k):
 def escalier(g,p,direction,k):
     """Cinq tours de 4,20 m. Une issue radiale après le dernier tour."""
     origine=direction+pi*.5
-    o=g.lot("EscalierFibre")
+    o=g.lot("EscalierLevant" if k==1 else "EscalierCouchant")
     n=140
     o.fut(p-Y*.22,p+Y*25.18,1.62,1.45,BOIS_OMBRE,TRONC,18)
     g.contact.fut(p-Y*.22,p+Y*25.18,1.569,1.49,"777777",BLOC,24)
@@ -660,7 +660,7 @@ def baobab(g,p,k):
     arche(g,o,p+v*15.44,v,4.751,4.886,teinte)
     hall(g,k,p,a)
     for issue in issues: arcade(g,o,p,issue,teinte)
-    couronne(g,p,k,[47.,43.,45.][k],1.,["819e3f","588c3b","a2aa38"][k])
+    couronne(g,p,k,[47.,43.,45.][k],1.,["819e3f","588c3b","a2aa38"][k],"CimeZumfut")
 
 
 def passerelle(g,a,b,k):

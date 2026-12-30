@@ -167,8 +167,8 @@ class Niveau003(Etage):
             self.cotes.append(round(12.6*j/MARCHES,6))
         self.axe+= [[0.,3.3],self.haut]
         self.cotes+= [12.6,12.6]
-        self.annexes=[[[-10.,56.],[-20.,56.],[-20.,30.],[0.,30.]],
-                      [[0.,56.],[20.,56.],[20.,30.],[0.,30.]]]
+        # Traverser les collatéraux entre les piles et dégager leurs socles.
+        self.annexes=[[[0.,53.],[cote,53.],[cote,27.5],[0.,27.5]] for cote in (-20.,20.)]
         self.pieces=[[-10,69,15,15,"down"],[0,38.,52.,46.,"nef_rectangulaire"],
                      [0.,1.5,52.,27.,"spirale"]]
         self.stations=[
