@@ -95,6 +95,24 @@ func _voie(p:Node3D,v:Array) -> String:
 		if not etat.intersect_shape(requete,1).is_empty(): return "volume occupé près de "+str(ici)
 	return ""
 
+func _poste(p:Node3D,sol:Vector3) -> String:
+	# La tête peut être libre tandis qu'une banquette traverse les jambes.
+	var capsule:=CapsuleShape3D.new()
+	capsule.radius=Marche.RAYON
+	capsule.height=Marche.HAUTEUR
+	var rayon:=PhysicsRayQueryParameters3D.create(sol+Vector3.UP*.128,sol-Vector3.UP*.128,p.COUCHE)
+	var etat:=p.get_world_3d().direct_space_state
+	var impact:=etat.intersect_ray(rayon)
+	if impact.is_empty():return "sol absent"
+	var verticale:float=impact.normal.y
+	if verticale<.661:return "pente trop forte"
+	var tangence:float=Marche.RAYON*(1./verticale-1.)
+	var requete:=PhysicsShapeQueryParameters3D.new()
+	requete.shape=capsule
+	requete.collision_mask=Passages.COUCHE
+	requete.transform=Transform3D(Basis.IDENTITY,sol+Vector3.UP*(.023+tangence+Marche.HAUTEUR*.5))
+	return "" if etat.intersect_shape(requete,1).is_empty() else "volume occupé"
+
 func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	var p:=Passages.new()
 	var observateur:=Observateur.new()
@@ -119,6 +137,11 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	p.site=cle
 	p.entree=int(d.id)
 	p.surface=Interieurs.matiere(d,bruit)
+	if d.has("contact"):
+		var masque:Texture2D=p.surface.get_shader_parameter("masque_contact")
+		_verifier(masque!=null and masque.get_size()==Vector2(d.contact.taille[0],d.contact.taille[1]*d.contact.sols.size()),cle+" · contacts")
+	if d.has("abords"):
+		_verifier(not d.abords.lots.is_empty(),cle+" · modèles voisins")
 	if images and d.ambiance!="fer":
 		_verifier(Interieurs.Matieres.monter([p.surface])>0,cle+" · matières")
 	Interieurs.assembler(p,p.banques[cle])
@@ -132,6 +155,10 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	for i in d.volees.size():
 		var remarque:=_voie(p,d.volees[i])
 		_verifier(remarque.is_empty(),cle+" · volée "+str(i+1)+" "+remarque)
+	for t:Array in d.stations:
+		var sol:=Vector3(t[1],t[3] if t.size()>3 else .0,t[2])+p.salle.position
+		var remarque:=_poste(p,sol)
+		_verifier(remarque.is_empty(),cle+" · repère "+str(t[0])+" "+remarque)
 	var vues:Dictionary=d.vues
 	if args.has("--serie"):
 		vues=JSON.parse_string(FileAccess.get_file_as_string(args["--serie"]))
@@ -151,6 +178,9 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 		_verifier(contact.is_finite() and (haut or absf(dy-1.67)<.23),cle+" · appui "+id+" · %.2f m"%dy)
 		var rayon:=PhysicsRayQueryParameters3D.create(depart,depart+Vector3.UP*.133,p.COUCHE)
 		_verifier(p.sonder(rayon).is_empty(),cle+" · tête "+id)
+		if not haut:
+			var remarque:=_poste(p,depart-Vector3.UP*1.67)
+			_verifier(remarque.is_empty(),cle+" · cadrage à pied "+id+" "+remarque)
 		if not images: continue
 		observateur.global_position=depart-Vector3.UP*1.67
 		camera.global_position=depart

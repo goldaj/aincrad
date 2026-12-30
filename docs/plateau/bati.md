@@ -10,6 +10,14 @@ Le lot couvre les **extérieurs** hors d’Horunka. Le village d’origine, les 
 
 Le [plan de la grande salle](passages.md#palais-de-fer-noir) prolonge le pont de la galerie. Conserver les volumes de la cour visibles de biais. Le battant, les rosaces et la lumière bleue sous l’arche sont liés au vestibule. Le [second seuil](passages.md#sous-le-palais-de-fer-noir) est une barbacane sur la rive opposée. Des ferrures, le treuil et la grille annoncent l’eau en contrebas. Ce choix du projet évite de placer l’entrée sous le monumental portail de surface. Les [deux porches](../../outils/plateau/seuils_001_blender.py) sont chargés à proximité, indépendamment des intérieurs. Préserver le débattement de chaque côté des portes et la largeur libre devant les commandes du treuil si le décor reçoit plus tard des interactions.
 
+## La cour de la ferme
+
+[Les trois bâtiments ouverts](passages.md#ferme-à-lest-de-tolbana) sont liés au registre du bâti du 001. La maison reste au centre (3 263, −3 335), la grange au nord-ouest (3 242, −3 345), l’écurie au sud-ouest (3 241, −3 304). Les coordonnées sont les mètres du projet, nord vers −Z. Les seuils de jeu sont respectivement (3 263, −3 328,18), (3 241,91, −3 340,73) et (3 235,73, −3 306,08). Décalage de la dernière entrée de 2,0805 m vers le deuxième box, suivant la travée existante.
+
+[La cour](../../outils/plateau/cour_ferme.py) installe le petit mobilier, les fruitiers, les brassées, les roues et les récipients au sol. À l’intérieur, le [repère des fenêtres](../../outils/plateau/fenetres_logis.py) reprend les maillages voisins et leurs poses du registre de surface. L’enveloppe opaque de la maison ouverte est écartée. La galerie et les avant-toits sont restitués du côté visible. Le relief de fond, ses arbres et ses ombres sont une évocation commune aux trois vues. Les bâtiments proches fournissent la parallaxe de référence. Les lointains ne constituent pas une carte ni un second terrain praticable.
+
+Une nouvelle implantation doit donc réévaluer les seuils et les pièces de fenêtre ensemble. Contrôler en particulier le pavage sous le pétrin, le cadrage de l’écurie derrière le chariot, le panier à côté de la grange et la position de l’abreuvoir face au portillon. Préserver la place pour décharger les récoltes sous l’auvent et pour rejoindre le bourg sans traverser l’habitation.
+
 ## Appuis et choix de représentation
 
 La mise en volume s’appuie sur les relevés du dépôt, relus pour ce lot. Les mentions « japonais consulté » ci-dessous décrivent le niveau de consultation enregistré dans l’atlas. Cette modélisation n’ajoute aucune vérification des originaux. Les minutages sont les repères des fiches de l’animé de 2012. Le modèle est une création du projet. Les formes exactes, teintes, travées, ornements, implantations et adaptations aux pentes relèvent de la conception du jeu sauf indication contraire.

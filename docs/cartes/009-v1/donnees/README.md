@@ -46,7 +46,7 @@ Les L désignent les [passages avec leur niveau de consultation](lectures.csv), 
 | [Terrasses de l’iris](../../index.html#009/lieu:terrasse) | Projet | 8 / 14 % | Des vasques se déversent le long de plusieurs degrés. Le chemin continue à flanc vers les pins du midi. | — |
 | [Village des claires-voies](../../index.html#009/lieu:col) | Projet | 9 / 13 % | De longs abris en bois ajouré permettent de faire sécher les fruits de la vallée. Un col garde la vue sur les toits du palais. | — |
 | [La cascade de satin](../../index.html#009/lieu:chute) | Projet | 7 / 14 % | L’affluent tombe d’un seuil de roche pâle dans une gorge étroite qui s’élargit vers le lac. | — |
-| [Le pont des carrières](../../index.html#009/lieu:pont) | Projet | 7 / 13 % | Deux arches de marbre blanc franchissent le courant qui alimente le lac. | — |
+| [Le pont des carrières](../../index.html#009/lieu:pont) | Projet | 7 / 13 % | Deux arches de marbre blanc franchissent le courant qui alimente le lac. Le [pont de quête IF](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/kP4qkCz7oP.jpeg) est distinct : aspect et relation à ce projet non établis; [carte du jeu](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/LUVKWlKNX2.jpeg). | — |
 | [Les Maisons roses](../../index.html#009/lieu:calanque) | Projet | 7 / 12 % | Les toits d’ardoise font face à une anse de roche rose. La voie de l’est longe la corniche. | — |
 | [Les filets de la roselière](../../index.html#009/lieu:roseaux) | Projet | 7 / 14 % | Un sentier de pieux rejoint quelques filets suspendus sur le bord d’un étang. | — |
 | [Source des nymphéas](../../index.html#009/lieu:source) | Projet | 7 / 12 % | Le bassin en forme de coquille est à mi-chemin entre les prés et l’orée des pins. | — |

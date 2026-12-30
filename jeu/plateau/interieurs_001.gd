@@ -4,8 +4,9 @@ extends RefCounted
 
 const DOSSIER := "res://art/interieurs_001/"
 const Matieres:=preload("res://rendu/matieres.gd")
+const Fenetres:=preload("res://plateau/fenetres_001.gd")
 const MATIERE := preload("res://plateau/interieurs_001.gdshader")
-const LIEUX := ["fer","douve","vitrail","ferme","boutique","auberge","moulin"]
+const LIEUX := ["fer","douve","vitrail","ferme","boutique","auberge","moulin","grange","ecurie"]
 var lieux:Dictionary = {}
 var numeros:Dictionary = {}
 var portes:Array[Vector2] = []
@@ -156,6 +157,7 @@ func lieu(d:Dictionary,q:Vector3) -> String:
 static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 	var mat:=ShaderMaterial.new()
 	mat.shader=MATIERE
+	if d.has("contact"): Fenetres.contact(mat,d.contact)
 	mat.set_shader_parameter("bruit",bruit)
 	mat.set_shader_parameter("lieu",LIEUX.find(d.ambiance))
 	if d.has("centre"): mat.set_shader_parameter("origine_piece",Vector3(d.centre[0],d.centre[1],d.centre[2]))
@@ -215,6 +217,13 @@ static func ambiance(d:Dictionary) -> Environment:
 		e.glow_intensity=.568
 		e.glow_hdr_threshold=.951
 		e.glow_hdr_luminance_cap=2.684
+	if d.has("abords"):
+		Fenetres.ciel(e)
+		e.ambient_light_color=Color("dfd0c4")
+		e.ambient_light_energy=.351 if d.ambiance=="ferme" else .238
+		e.glow_hdr_luminance_cap=2.516
+		e.glow_intensity=.486
+		e.fog_density=.0029
 	return e
 
 static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
@@ -232,6 +241,7 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 	e.glow_enabled=qualite>=1
 	e.ssr_enabled=qualite>=3 and p.plan.ambiance in ["fer","douve"]
 	e.ssr_max_steps=72 if qualite<4 else 118
+	Fenetres.regler(p,e,qualite,soir)
 	p.lanterne.shadow_enabled=ombres
 	p.lanterne.shadow_bias=.046
 	p.lanterne.shadow_normal_bias=.53
@@ -239,10 +249,11 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 
 static func assembler(p:Node3D,banque:Dictionary) -> void:
 	var modeles:Dictionary=p.plan.get("series",{})
-	if modeles.is_empty():
+	if modeles.is_empty() and not p.plan.has("abords") and not p.plan.has("eau"):
 		p._coque(banque)
 		return
 	var uniques:Dictionary=banque.duplicate()
+	Fenetres.monter(p,uniques)
 	for nom:String in modeles:
 		if not uniques.has(nom):
 			push_error("Série absente de "+p.site+" · "+nom)

@@ -12,6 +12,8 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 
 from ensembles_blender import preparer, livrer
+import cour_ferme
+from lointain_logis import relief
 from bati_formes import Facade
 from interieurs_001_blender import cercle, profil, cadre, losange, flamme
 from interieur_palais import sceau, OR, DORURE, OMBRE, ANCIEN, FER_BLEU, ARETE, CIEL
@@ -221,7 +223,14 @@ def eglise(m, appuis):
     parvis(m, appuis)
 
 
-OUVRAGES = {"palais": palais, "douves": douves, "eglise": eglise}
+OUVRAGES = {
+    "palais": palais,
+    "douves": douves,
+    "eglise": eglise,
+    "ferme": cour_ferme.ferme,
+    "grange": cour_ferme.grange,
+    "ecurie": cour_ferme.ecurie,
+}
 
 
 def lancer():
@@ -235,13 +244,19 @@ def lancer():
         for objet in objets:
             objet.location.x = 69.0 * i
         modeles[cle] = objets
+    # Les trois fenêtres donnent sur un même relief éditable, sans solides dupliqués.
+    fond = Facade("FondVallee_0", "Lointains")
+    relief(fond)
+    objet = fond.finir(mats)
+    objet.location.y = 312.0
+    modeles["fond_vallee"] = [objet]
     livrer(
         "Seuils001",
         "seuils_001",
         modeles,
         (34.5 * (len(modeles) - 1), 0.0, 5.0),
         31.0 + 39.0 * len(modeles),
-        masques=("Appuis",),
+        masques=("Appuis", "Lointains"),
     )
 
 

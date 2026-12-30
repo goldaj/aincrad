@@ -22,6 +22,8 @@ Le même volume contient un projet de pont vers le 100ᵉ du Nouvel Aincrad et u
 | *Infinity Moment*, *Hollow Fragment*, *Integral Factor*, *Echoes of Aincrad* et autres jeux vidéo | Carte propre au titre, noms de régions, ordre des parcours | Dossiers parallèles. Aucune conversion automatique en terrain de SAO. |
 | ALfheim hors du château, GGO, Underworld, mondes ultérieurs | Éventuel témoignage explicite visant le premier SAO | Les terrains eux-mêmes sont exclus des fiches de lieux et des deux notes. |
 
+**Déplacement : ne pas confondre les règles des deux jeux.** T3 §1177 décrit l'absence de déplacement instantané dans ALO à la période de Fairy Dance ; §1136 donne une limite de vol approximative. Ce n'est pas une règle de l'ancien SAO ni une objection aux portails d'Aincrad. La journée de voyage vers Alne n'a pas valeur de distance. [Lecture §1001–1200](sources/retours.md#relecture-séquentielle-du-témoin-t3--10011200).
+
 **Réutilisation du moteur ≠ réutilisation du terrain.** Dans le témoin français T3, §714–715, le narrateur hésite parce qu'il reconnaît ses anciennes données de personnage ; §755–765 explicite la compatibilité technique entre ALO et SAO mais distingue les composants du jeu. La forêt d'arrivée et les directions vers l'Arbre-Monde, les territoires des Sylphes et la tour du Vent restent donc des lieux d'ALO. [Contrôle de lecture](sources/retours.md#relecture-séquentielle-du-témoin-t3--601800).
 
 ### Contrôle d’un passage ou d’un visuel

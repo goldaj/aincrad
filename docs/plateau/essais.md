@@ -2,6 +2,21 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## La ferme et ses dépendances · 30 décembre 2026
+
+**Décision.** Conserver [les trois bâtiments sur leur cour](passages.md#ferme-à-lest-de-tolbana) et charger chaque maison au seuil. Les volumes, les ouvertures et les accessoires de la ferme ont été examinés dans Godot 4.8 sur PC, profil Équilibré à 1 280 × 720 sur GTX 1070. La vérification s’appuie sur les indications du roman. Le dossier du premier plateau contient 57 images à cette date, sans cadrage de ces intérieurs. Aucune concordance d’image n’est revendiquée.
+
+| Vérification | Résultat et correction |
+|---|---|
+| Cuisine et étage | Le pavage de la cour débordait sous la table à pain. On l’exclut désormais de l’emprise de la maison. La table de tissage bloquait le passage à la réserve. Le décalage met l’ouverture en face de l’allée. Fermeture des jours sous les pans du toit. |
+| Fenêtre et bain | Un fruitier occultait l’écurie. L’arbre a changé de position sur la cour et dans le champ depuis le séjour. Les reflets formaient des traits verticaux sur la brique du bain. La projection suit maintenant la face. Vérification du bec, de la cuve, de l’évacuation et de la vue depuis la partie sèche. Six vues complémentaires au soir, lanterne de main éteinte. |
+| Charpente, sellerie et appuis | Un coffre gênait l’accès à l’escalier du fenil et un entrait coupait le regard à l’étage. Déplacement du coffre et relèvement de l’entrait. Contrôle du cuir, des brides, des outils, des stalles et des ombres des barreaux. |
+| Cadres et plans | 41 cadres, 25 repères et deux volées. Sur les trois bâtiments, le contrôle du seul appui et de la tête laissait passer cinq cadrages trop proches des meubles et un repère dans le foin. Repositionnement puis 160 contrôles sans écart. Au palais, dans la salle blanche et dans l’église, cinq repères sont passés de l’objet à la place du visiteur. Sur une pente, le point de contact de la capsule est tangent au plan incliné. 308 vérifications locales sans écart sur les six lieux. |
+| Jeu | 307 contrôles sans écart et 441,37 m à pied sur la ferme. Les six lieux réunis donnent 639 contrôles sans écart et 1 687,18 m de marche. Entrées depuis le plateau, itinéraires d’essai aller et retour, plan, changement de page, mini-carte, lanterne et libération par la porte et par la carte. |
+| Taille sur disque | Modèles intérieurs de 39,55 Mo pour le logis, 7,35 Mo pour la grange et 10,83 Mo pour l’écurie. Le fond commun des fenêtres pèse 6,28 Mo et est distinct des trois seuils. Ces tailles mesurent les GLB du projet, aucune cadence n’en est déduite. |
+
+**Reprise.** Voir les [commandes et les outils communs](../../outils/README.md#ouvrir-un-intérieur-du-001). La matière des vues au-delà des ouvertures et le ciel filtré restent une approximation du lointain. Les courtes marches n’évaluent ni le casque physique, ni les profils extrêmes, ni un export Windows. Les mesures portent sur les sources postérieures à la 0.7.0.
+
 ## Église du district est 7 · 30 décembre 2026
 
 **Décision.** Conserver le réfectoire et le salon de thé dans leur secteur, ajouter la nef et le logis de l’autre côté du vestibule. Le [parcours et ses sources](passages.md#église-du-district-est-7) distinguent les trois plans fournis des pièces interprétées. Après comparaison des plans à gauche et du jeu à droite, le pignon, les allées entre les tables et le petit service gardent leur composition. Les feuillages de part et d’autre du parvis sont moins denses à moyenne hauteur, les montants des chaises sont plus nets et le bois du salon moins sombre. Aucun occupant n’est représenté.
