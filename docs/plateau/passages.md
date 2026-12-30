@@ -718,6 +718,20 @@ Au niveau 20, les rigoles lumineuses de la [nef des sources](https://github.com/
 
 Pour reproduire le volume, lancer [porche_003.py](../../outils/plateau/porche_003.py) puis [sombre_blender.py](../../outils/plateau/sombre_blender.py) avec la commande Blender de la forêt. Les deux sources éditables sont [Porche003.blend](../../sources/plateau/Porche003.blend) et [TourSombre.blend](../../sources/plateau/TourSombre.blend). Le [tracé des étages](../../outils/plateau/sombre_plan.py) conserve du [tutoriel de Jamis Buck](https://weblog.jamisbuck.org/2015/11/28/upsilon-mazes.html) la pile de cellules et le retour en arrière, ici avec quatre directions et deux paliers réservés. La [construction hélicoïdale de Blender](https://docs.blender.org/manual/en/2.82/modeling/modifiers/generate/screw.html) donne un pas de 6,30 m. Les 96 trapèzes de pente relient les marches sous les pieds. Le contrôle `--controle --zumfut --sombre` entre par la forêt, monte à pied jusqu’à la porte, reprend une halte et revient au parvis.
 
+## Le pays des ruines
+
+**Chantier du 005.** Au sud, deux colonnes brisées laissent voir le quartier bas de Karluin au nord-est. La [carte du 005](../cartes/005-v1/donnees/README.md) fixe le pavillon à (−180, 4 510) et la tour à (3 150, −3 500). Son rayon de 4 840 m vient du choix de conception. Les 10 km du récit restent dans [les observations et les variantes](../../etages/005.md). Le repère du jeu conserve l’est sur X, le sud sur Z et porte l’altitude locale sur Y. La traversée du plafond sépare les deux zéros de hauteur.
+
+Le [texte et la coupe de Scherzo](../sources/progressive-4.md) distinguent le cimetière urbain, le tunnel et la grande enceinte au nord-est. Le [retour à Karluin dans Canon I](../sources/progressive-5.md) laisse au vieux château son propre sous-sol. Le dessin des galeries reste une interprétation. L’ouverture du puits de remontée se trouve au sud-ouest de la mine, hors de la cuvette.
+
+### Au sortir du colimaçon
+
+La [porte et la vue du pavillon](../cartes/005-v1/donnees/lectures.csv) reprennent L002 et L016. La porte sculptée et le pavillon à demi ruiné sont documentés. Les douze supports, le médaillon de bronze, la coupole ouverte et l’altitude de 58 m relèvent du projet. Les points 601 et 628 regardent respectivement la ville et le revers sculpté. Le pas est libre au milieu de l’anneau. Les restes du toit, les fûts et les sources de lumière sont indépendants du sol. Aucune planche du pavillon identifiée dans les échantillons privés du 005. Conserver cette limite en comparant [les autres ambiances du film](../sources/progressive-4.md#comparer-les-images-du-film).
+
+La [scène éditable](../../sources/plateau/Pavillon005.blend) est issue du [pavillon](../../outils/plateau/karluin_pavillon.py) et de la [maçonnerie](../../outils/plateau/karluin_pierre.py). Le [maillage du disque](../../outils/plateau/karluin_plan.py) et le [fond en jeu](../../outils/plateau/karluin_carte.py) lisent les mêmes cotes. La [méthode de regroupement de Godot](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) conduit à réunir les modèles par cellule. Le [réglage de la visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) distingue les silhouettes et les ornements. Les réglages manuels du joueur restent prioritaires.
+
+Les [contrôles du disque](essais.md#appuis-du-pays-des-ruines) précisent les dépendances du chantier.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

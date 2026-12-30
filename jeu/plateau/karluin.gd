@@ -1,0 +1,276 @@
+extends "res://plateau/secteurs_hauts.gd"
+## Les galeries du 005 occupent le même repère que le sol de la ville.
+## Le chemin de ronde et la porte haute n'écrasent pas le dédale inférieur.
+const SEUIL=601
+const PARVIS=618
+const HAUT=620
+const RAYON=4840.
+const PORTE=Vector3(-183.4776,58.,4513.3085)
+const NORD_EST=Vector3(.7245,0.,-.68927)
+const TOUR=Vector3(3150.,17.,-3500.)
+static var DERNIER:int=SEUIL+preload("res://interface/carte_karluin.gd").nombre()-1
+var quartiers:=preload("res://plateau/vestiges.gd").new()
+var parent:Node
+var joueur:CharacterBody3D
+var enduit:ShaderMaterial
+var decor:Dictionary
+var volumes:Dictionary={}
+var soleil_normal:=1.
+var ambiante:=1.
+var abri:=0.
+
+static func destination(id:int) -> bool:
+	return id>=SEUIL and id<=DERNIER
+
+static func position(d:Dictionary,id:int) -> Vector3:
+	var t:Array=d.poses[id-SEUIL]
+	return Vector3(t[0],t[1]+.065,t[2])
+
+static func direction(d:Dictionary,id:int) -> float:
+	var t:Array=d.poses[id-SEUIL]
+	return atan2(t[0]-t[3],t[2]-t[4])
+
+func proche(p:Vector3) -> int:
+	var q:=p-PORTE
+	if absf(q.y)<.49 and absf(q.dot(NORD_EST.cross(Vector3.UP)))<2.29 and q.dot(NORD_EST)>.0 and q.dot(NORD_EST)<3.63:
+		return SEUIL
+	if p.distance_to(position(plan,PARVIS))<2.77: return PARVIS
+	if p.distance_to(position(plan,HAUT))<2.49: return HAUT
+	return -1
+
+func abrite(q:Vector3) -> bool:
+	if q.y<4.: return true
+	if q.y<15.7 and q.z>350.: return true
+	if absf(q.x-334.)<9. and absf(q.z-3800.)<8. and q.y<28.: return true
+	return false
+
+func lieu(q:Vector3) -> String:
+	if q.distance_to(PORTE)<6.: return "Porte de la forteresse"
+	var nom:=""
+	var distance:=83.
+	for i in plan.stations.size():
+		var d:=q.distance_to(position(plan,SEUIL+i))
+		if d<distance and absf(q.y-plan.poses[i][1])<10.:
+			distance=d
+			nom=plan.stations[i][0]
+	if not nom.is_empty(): return nom
+	if maxf(absf(q.x-640.),absf(q.z-3730.))<377.: return "Karluin"
+	if Vector2(q.x,q.z).length()<285.: return "Mananarena"
+	if Vector2(q.x+700.,q.z+2650.).length()<172.: return "Shiyaya"
+	if Vector2(q.x-3201.28,q.z+3590.22).length()<541.: return "Le grand dédale"
+	return "Sous les ruines" if abrite(q) else ""
+
+func sol(q:Vector3) -> String:
+	if Vector2(q.x+700.,q.z+2650.).length()<682.: return "terre"
+	if Vector2(q.x,q.z).length()<255.: return "bois" if q.length()<15. else "terre"
+	return "pierre"
+
+func preparer(d:Dictionary) -> bool:
+	if d.get("format","")!="aincrad.karluin/1": return false
+	if d.poses.size()!=DERNIER-SEUIL+1 or d.stations.size()!=d.poses.size():
+		push_error("005 · carte %d, lieux %d, positions %d"%[DERNIER-SEUIL+1,d.stations.size(),d.poses.size()])
+		return false
+	plan=d
+	plan.sous_roche=plan.sous_roche.map(func(id): return int(id))
+	flux=FileAccess.open("res://monde/karluin.bin",FileAccess.READ)
+	if not flux or flux.get_buffer(4).get_string_from_ascii()!="KR5N": return false
+	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
+	terre.shader=preload("res://plateau/dalles_karluin.gdshader")
+	plafond.shader=preload("res://plateau/plafond.gdshader")
+	return true
+
+func construire(p:Node) -> void:
+	parent=p
+	salle=p.salle
+	couche=p.COUCHE
+	joueur=p.joueur
+	capture=DisplayServer.get_name()!="headless"
+	enduit=p.monde.enduit.duplicate(false)
+	for mat:ShaderMaterial in [terre,enduit,plafond]:
+		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	for nom:String in p.MAT.PLANS.values():
+		for mat:ShaderMaterial in [terre,enduit]:
+			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
+	var grille:=PlaneMesh.new()
+	grille.size=Vector2.ONE*10006.
+	grille.subdivide_depth=255
+	grille.subdivide_width=255
+	var dalle:=_volume(salle,grille,plafond)
+	dalle.position=Vector3.UP*108.44
+	dalle.extra_cull_margin=16.
+	dalle.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	plafond.set_shader_parameter("centre_plateau",Vector2.ZERO)
+	plafond.set_shader_parameter("rayon_plafond",4800.)
+	plafond.set_shader_parameter("axe_tour",Vector2(TOUR.x,TOUR.z))
+	soleil=DirectionalLight3D.new()
+	salle.add_child(soleil)
+	climat=p.monde.ambiance.environnement.duplicate()
+	joueur.camera.environment=climat
+	joueur.mobile.environment=climat
+	var fiches:Dictionary=p.monde._json("quartiers_karluin")
+	decor=quartiers.installer(p,fiches,_matiere)
+	for chantier:Dictionary in fiches.chantiers.values():
+		for banque:String in chantier.get("appuis",[]): quartiers.appuis[banque]=true
+	plan.lumieres=decor.lumieres
+	for a:Array in decor.sources:
+		var son:=AudioStreamPlayer3D.new()
+		son.stream=p.jeu.son.fontaine.stream
+		son.position=Vector3(a[0],a[1],a[2])
+		son.unit_size=a[3]
+		son.volume_db=a[4]
+		son.max_distance=son.unit_size*7.
+		salle.add_child(son)
+		if not p.jeu.test: son.play()
+
+func regler(p:Node,opt:Dictionary) -> void:
+	var source:DirectionalLight3D=p.monde.ambiance.soleil
+	var azimut:=Vector3(-.562,.811,.463).normalized().lerp(Vector3(-.961,.129,.15).normalized(),float(opt.soir)).normalized()
+	soleil.look_at(soleil.global_position-azimut)
+	var ciel:Environment=p.monde.ambiance.environnement
+	var original:Sky=ciel.sky
+	if original and original.sky_material is ShaderMaterial:
+		var ciel_005:Sky=original.duplicate()
+		var lumieres:ShaderMaterial=original.sky_material.duplicate()
+		lumieres.set_shader_parameter("soleil",soleil.global_basis.z)
+		lumieres.set_shader_parameter("soir",opt.soir)
+		ciel_005.sky_material=lumieres
+		climat.sky=ciel_005
+	soleil.light_color=source.light_color.lerp(Color("ffdfaf"),.233*(1.-opt.soir))
+	soleil_normal=source.light_energy*lerpf(1.019,.894,opt.soir)
+	soleil.shadow_enabled=source.shadow_enabled
+	soleil.directional_shadow_max_distance=source.directional_shadow_max_distance
+	soleil.shadow_bias=source.shadow_bias
+	soleil.shadow_normal_bias=source.shadow_normal_bias
+	portee=opt.horizon
+	detail=Portees.etendre(86.+19.*Portees.niveau(opt),opt)
+	for mat:ShaderMaterial in [terre,enduit,plafond]:
+		mat.set_shader_parameter("soir",opt.soir)
+		mat.set_shader_parameter("soleil",soleil.global_basis.z)
+		mat.set_shader_parameter("vent",opt.vent)
+		mat.set_shader_parameter("qualite",Portees.niveau(opt))
+		mat.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
+		mat.set_shader_parameter("limite",portee)
+	quartiers.regler(opt)
+	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("a3b8ed"),.321)
+	ambiante=ciel.ambient_light_energy*.929
+	climat.fog_light_energy=ciel.fog_light_energy*.841
+	climat.adjustment_enabled=true
+	climat.adjustment_saturation=1.114
+	climat.adjustment_contrast=1.042
+	climat.adjustment_brightness=1.012
+	brume=ciel.fog_light_color.lerp(Color("a6b6cb").lerp(Color("8881a7"),opt.soir),.431)
+	profondeur=ciel.fog_depth_end
+	courbe=ciel.fog_depth_curve
+	heure=opt.soir
+	vue=Vector3.INF
+	_lumiere(joueur.position)
+
+func _lumiere(q:Vector3) -> void:
+	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
+	abri=1.-smoothstep(1.,8.,q.y)
+	if q.z>480. and q.x<950.: abri=1.-smoothstep(8.,18.5,q.y)
+	soleil.light_energy=soleil_normal*(1.-abri)
+	climat.ambient_light_energy=lerpf(ambiante,.31,abri)
+	climat.fog_depth_end=lerpf(profondeur,61.,abri)
+	climat.fog_light_color=brume.lerp(Color("d8b381"),mine*.41).lerp(Color("172540"),abri)
+	climat.fog_depth_curve=lerpf(courbe,.87,abri)
+
+func _lire(cle:int) -> Dictionary:
+	var fiche:Array=plan.secteurs.get(str(cle),[])
+	if fiche.is_empty(): return {}
+	flux.seek(int(fiche[0]))
+	var bloc:=flux.get_buffer(int(fiche[1])).decompress(int(fiche[2]),FileAccess.COMPRESSION_DEFLATE)
+	var n:=int(fiche[3])
+	var fin:=20*n+int(fiche[4])*4
+	if bloc.size()!=int(fiche[2]) or bloc.size()!=fin+12*n:
+		push_error("Secteur de Karluin illisible · "+str(cle))
+		return {}
+	var objet:=Node3D.new()
+	objet.name="Dalles_%d"%cle
+	salle.add_child(objet)
+	var a:=[]
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX]=bloc.slice(0,12*n).to_vector3_array()
+	a[Mesh.ARRAY_TEX_UV]=bloc.slice(12*n,20*n).to_vector2_array()
+	a[Mesh.ARRAY_INDEX]=bloc.slice(20*n,fin).to_int32_array()
+	if capture: a[Mesh.ARRAY_NORMAL]=bloc.slice(fin).to_vector3_array()
+	var sol:=ArrayMesh.new()
+	sol.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+	if capture: _volume(objet,sol,terre)
+	var d:={"noeud":objet,"corps":null,"sol":sol,"troncs":{}}
+	actifs[cle]=d
+	lectures+=1
+	return d
+
+func _contacts(d:Dictionary,_a:Vector3,_b:Vector3) -> void:
+	if d.corps: return
+	var corps:=StaticBody3D.new()
+	corps.collision_layer=couche
+	corps.collision_mask=0
+	var relief:=CollisionShape3D.new()
+	relief.shape=d.sol.create_trimesh_shape()
+	corps.add_child(relief)
+	d.noeud.add_child(corps)
+	d.corps=corps
+	nb_appuis+=1
+
+func _bois(_d:Dictionary,_finesse:int) -> void:
+	# La répartition des arbres du bois mort suit les mêmes cellules que
+	# les linteaux voisins. Aucune seconde collision dans le sol.
+	pass
+
+func _matiere(_nom:String) -> ShaderMaterial:
+	return enduit
+
+func _quartiers(oeil:Vector3,pied:Vector3) -> void:
+	var attente:=[]
+	for cle:String in decor.lots:
+		var b:Array=decor.lots[cle]
+		var rect:=Rect2(b[0],b[1],b[2]-b[0],b[3]-b[1])
+		var distance:=INF
+		for point in [Vector2(oeil.x,oeil.z),Vector2(pied.x,pied.z)]:
+			distance=minf(distance,point.distance_to(point.clamp(rect.position,rect.end)))
+		var limite:=portee if capture else 45.
+		if distance>limite+28.:
+			if volumes.has(cle):
+				var objet:Node3D=volumes[cle]
+				salle.remove_child(objet)
+				objet.queue_free()
+				volumes.erase(cle)
+				parent.banques.erase(cle)
+		elif not volumes.has(cle):
+			parent._preparer(cle)
+			attente.append(cle)
+	for cle:String in attente:
+		parent._charger(cle,true)
+		if not parent.banques.has(cle): continue
+		var bati:=Node3D.new()
+		bati.name=cle
+		salle.add_child(bati)
+		volumes[cle]=bati
+		var fixe:=StaticBody3D.new()
+		fixe.collision_layer=couche
+		fixe.collision_mask=0
+		bati.add_child(fixe)
+		for nom:String in parent.banques[cle]:
+			var mesh:Mesh=parent.banques[cle][nom]
+			if nom.begins_with("Appuis"):
+				var forme:=CollisionShape3D.new()
+				var f:=mesh.create_trimesh_shape()
+				f.backface_collision=true
+				forme.shape=f
+				fixe.add_child(forme)
+			elif capture:
+				_volume(bati,mesh,_matiere(nom))
+	if capture:
+		for groupe:Node3D in volumes.values():
+			for m in groupe.get_children():
+				if m is GeometryInstance3D:
+					m.visibility_range_end=Portees.fin_visible(portee+m.get_aabb().size.length()*.5)
+
+func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
+	_lumiere(oeil)
+	if force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.:
+		_quartiers(oeil,pied)
+		quartiers.suivre(oeil,pied)
+		_secteurs(oeil,pied,force)

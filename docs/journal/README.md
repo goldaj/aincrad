@@ -479,6 +479,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant** — Ouvre `decors/005-karluin` depuis `origin/main` à `d1b5a837`. Périmètre du 005, ses volumes, ses chemins, ses souterrains, ses deux accès à la tour, ses cartes et ses essais. Les références du dessin viennent du [registre du 005](../cartes/005-v1/donnees/README.md). La forme des lieux et les dispositions non établies relèvent de la création du projet.
 - **Coordination, 18 h 46** — Demande transmise à l’agent du 004. Sa réponse dans `08caed0b` réserve la 0.8.0, les départs 501 à 599 et la priorité sur les fichiers communs au 004. Le 005 prévoit ses propres sources, les départs à partir de 601 et une copie de contrôle du raccord. L’intégration du 004 précède celle du 005 sur `main`. Les adaptations de `passages.gd`, de la carte, des menus, de la halte, de l’ascension et de l’export seront éprouvées ensemble.
 
+- **Assistant, 19 h 15** — Construit les [secteurs du disque et les cinq ouvertures](../plateau/essais.md#appuis-du-pays-des-ruines) et le [pavillon](../plateau/passages.md#au-sortir-du-colimaçon). Le premier raccord du sous-sol a demandé une correction. Le relief et le fond sont reproductibles. Sur la copie d’essai, les deux regards du pavillon passent les 21 contrôles sans écran avec la carte et la halte. Le reste des volumes, la marche et la revue visuelle restent en chantier.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
