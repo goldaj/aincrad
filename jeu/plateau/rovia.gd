@@ -97,7 +97,7 @@ func preparer(d:Dictionary) -> bool:
 	# départs du jeu emploie les identifiants entiers de la carte.
 	plan.sous_roche=plan.sous_roche.map(func(id): return int(id))
 	flux=FileAccess.open("res://monde/rovia.bin",FileAccess.READ)
-	if not flux or flux.get_buffer(4).get_string_from_ascii()!="RV04": return false
+	if not flux or flux.get_buffer(4).get_string_from_ascii()!="RV4N": return false
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
 	terre.shader=preload("res://plateau/rives_rovia.gdshader")
 	eau.shader=preload("res://plateau/canaux.gdshader")
@@ -236,7 +236,8 @@ func _lire(cle:int) -> Dictionary:
 	var bloc:=flux.get_buffer(int(fiche[1])).decompress(int(fiche[2]),FileAccess.COMPRESSION_DEFLATE)
 	var n:=int(fiche[3])
 	var fin:=20*n+int(fiche[4])*4
-	if bloc.size()!=int(fiche[2]) or bloc.size()<fin:
+	var fin_normales:=bloc.size()-12*n
+	if bloc.size()!=int(fiche[2]) or fin_normales<fin:
 		push_error("Secteur de Rovia illisible · "+str(cle))
 		return {}
 	var objet:=Node3D.new()
@@ -247,6 +248,7 @@ func _lire(cle:int) -> Dictionary:
 	a[Mesh.ARRAY_VERTEX]=bloc.slice(0,12*n).to_vector3_array()
 	a[Mesh.ARRAY_TEX_UV]=bloc.slice(12*n,20*n).to_vector2_array()
 	a[Mesh.ARRAY_INDEX]=bloc.slice(20*n,fin).to_int32_array()
+	if capture: a[Mesh.ARRAY_NORMAL]=bloc.slice(fin_normales).to_vector3_array()
 	var sol:=ArrayMesh.new()
 	sol.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
 	if capture: _volume(objet,sol,terre)
@@ -266,7 +268,7 @@ func _lire(cle:int) -> Dictionary:
 		t.append_array(bloc.slice(fin,suite).to_float32_array())
 		poses[type]=t
 		fin=suite
-	assert(fin==bloc.size())
+	assert(fin==fin_normales)
 	var d:={"noeud":objet,"corps":null,"sol":sol,"nappe":fiche[5],"centre":centre,"poses":poses,"troncs":{},"lots":{}}
 	if capture:
 		d.sommets=a[Mesh.ARRAY_VERTEX]

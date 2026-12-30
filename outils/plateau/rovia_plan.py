@@ -17,6 +17,7 @@ import tempfile
 import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 from rovia_lieux import completer
+from rovia_normales import lisser
 from secteurs_plan import Atlas, Courbe, ROOT, Tuile, lisse, meler, verifier_joint
 
 RAYON = 4850
@@ -619,6 +620,10 @@ def fabriquer(cible):
                 for k in range(0,len(poses),3):
                     effectifs[FLORE[poses[k+1]]]+=poses[k+2]
             if j%5==4: print(j+1,"rangées",f.tell(),"octets",flush=True)
+    sans_normales=cible/"terrain.tmp"
+    (cible/"rovia.bin").replace(sans_normales)
+    lisser(sans_normales,cible/"rovia.bin",secteurs)
+    sans_normales.unlink()
     plan=carte_jeu(a,secteurs,effectifs,appuis)
     (cible/"rovia.json").write_text(json.dumps(plan,separators=(",",":"),ensure_ascii=False)+"\n",
                                     encoding="utf-8",newline="\n")

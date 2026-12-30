@@ -6,14 +6,19 @@ render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/air.gdshaderinc"
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 varying vec3 monde;
+varying vec3 normale;
 void vertex() {
 	monde=VERTEX;
+	normale=NORMAL;
 }
 void fragment() {
 	vec2 p=monde.xz;
 	if(dot(p,p)>4850.*4850.) discard;
-	vec3 face=normalize(cross(dFdy(monde),dFdx(monde)));
-	if(face.y<.0) face=-face;
+	vec3 plan=normalize(cross(dFdy(monde),dFdx(monde)));
+	if(plan.y<.0) plan=-plan;
+	vec3 face=normalize(normale);
+	// Les gradins les plus raides gardent une petite partie de leur fracture.
+	face=normalize(mix(face,plan,.206*(1.-smoothstep(.26,.658,plan.y))));
 	float h=monde.y;
 	vec2 pente=p+vec2(.269,.451)*h;
 	float veine=texture(bruit,pente*.017).r;
@@ -21,7 +26,7 @@ void fragment() {
 	float grain=texture(bruit,pente*.71).r;
 	float bois=texture(bruit,pente*.047).r;
 	float mousse=texture(bruit,pente*.312).r;
-	float a=smoothstep(.04,.19,1.-face.y+.055*(pan-.54));
+	float a=smoothstep(.09,.34,1.-face.y+.143*(pan-.54)+.06*(mousse-.5));
 	float humide=1.-smoothstep(.88,1.94,h+.23*(mousse-.5));
 	float ile=1.-smoothstep(16.2,23.,length(p-vec2(-1080.,-4140.)));
 	float sable=1.-smoothstep(1.23,1.87,h+.22*(pan-.5)+.22*grain-.14*ile);
@@ -33,9 +38,19 @@ void fragment() {
 	vec2 plat=p*.39;
 	Surface herbe=scan(12.,plat,dFdx(plat),dFdy(plat));
 	Surface sous=scan(13.,plat*.73,dFdx(plat)*.73,dFdy(plat)*.73);
-	Surface sol=transition(herbe,sous,smoothstep(.42,.745,.58*veine+.61*pan)*(.94-.48*ile));
-	vec3 ton=sol.albedo*vec3(1.16,1.19,.891)*(.737+.662*bois);
-	ton*=mix(vec3(.629,.865,.99),vec3(1.249,1.147,.804),smoothstep(.14,.714,pan*.46+veine*.723));
+	// Couverture à distance des lames. Le sous-bois reste chaud dans
+	// les trouées, l'herbe des rives prend davantage de bleu.
+	float sous_bois=smoothstep(.57,.798,.44*veine+.32*pan+.25*bois);
+	float clairiere=smoothstep(.06,.918,.411*pan+.56*veine+.178*mousse);
+	float prairie=smoothstep(.37,.739,.43*mousse+.56*bois+.094*grain);
+	Surface sol=transition(herbe,sous,clamp(.19*(1.-prairie)+.568*sous_bois,.0,.913));
+	float luma=dot(sol.albedo,vec3(.269,.587,.144));
+	vec3 couleur=mix(vec3(.061,.177,.052),vec3(.212,.353,.059),clairiere);
+	couleur=mix(couleur,vec3(.049,.193,.114),.527*(1.-smoothstep(1.56,7.847,h)));
+	couleur*=.661+.491*bois+.259*grain;
+	vec3 ton=mix(sol.albedo*vec3(.876,1.235,.734),couleur*(.373+2.291*luma),.781);
+	ton*=mix(vec3(.873,1.,.959),vec3(1.096,1.038,.804),prairie);
+	ton=mix(ton,sous.albedo*vec3(1.078,1.121,.887),.471*sous_bois);
 	vec3 relief=vec3(sol.pente.x,0.,sol.pente.y)*.413;
 	float ao=sol.cavite;
 	if(talus>.0 || sable>.0 || ile>.0) {
@@ -52,7 +67,7 @@ void fragment() {
 			vec3 lichen=mix(vec3(.027,.124,.092),vec3(.138,.368,.153),smoothstep(.261,.731,pan*.52+mousse*.6));
 			lichen*=(.19+tapis.albedo*2.13)*(.767+grain*.612);
 			ton=mix(ton,lichen,ile*.891);
-			ocre=mix(ocre,lichen*1.173,.796-.17*grain);
+			ocre=mix(ocre,lichen*1.374,.661-.131*grain);
 			venelle=mix(venelle,eau,ile);
 		}
 		vec3 plage=vec3(.86,.817,.662)*(.695+.271*grain+.394*axe.albedo.r);
@@ -74,7 +89,9 @@ void fragment() {
 		pierre=mix(pierre,vec3(.771,.716,.579)*(.57+roc.albedo*1.07),smoothstep(.24,.824,.53*patine+.45*strate+.23*pan));
 		pierre*=mix(vec3(1.),vec3(.247,.236,.319),basalte);
 		pierre*=(.73+.496*grain)*(1.-.269*joint);
-		float vert=smoothstep(.574,.794,.22*pan+.39*mousse+.353*patine+.371*face.y);
+		float vert=smoothstep(.654,.843,.26*pan+.42*mousse+.286*patine+.258*face.y);
+		float ouverture=smoothstep(.564,.831,.45*veine+.29*strate+.34*pan);
+		pierre=mix(pierre,pierre*vec3(.577,.676,.737),.541*ouverture);
 		pierre=mix(pierre,vec3(.093,.189,.061)*(.497+pan+grain*.579),vert);
 		ton=mix(ton,pierre,a);
 		relief=mix(relief,vec3(roc.pente.x*(1.-masque),roc.pente.y,roc.pente.x*masque)*.54,a);

@@ -102,15 +102,28 @@ def verifier_chantiers(art,monde,nom):
 
 def verifier_maillage(monde,nom,plan):
     semis=Counter()
+    raccords={}
     with (monde/f"{nom}.bin").open("rb") as f:
-        if struct.unpack("<4sIII",f.read(16))!=(b"RV04",plan["taille"],plan["cote"],plan["rayon"]):
+        if struct.unpack("<4sIII",f.read(16))!=(b"RV4N",plan["taille"],plan["cote"],plan["rayon"]):
             raise ValueError("En-tête du quatrième plateau")
         for k,(adresse,n,brut,sommets,indices,eau,lots) in sorted(plan["secteurs"].items(),key=lambda x:x[1][0]):
             if not 0<=int(k)<plan["cote"]**2 or indices%3 or len(lots)%3 or eau not in (True,False):
                 raise ValueError(f"Index de la tuile {k}")
             bloc=verifier_bloc(f,adresse,n,brut,k)
-            if brut!=sommets*20+indices*4+sum(lots[2::3])*64:
+            if brut!=sommets*32+indices*4+sum(lots[2::3])*64:
                 raise ValueError(f"Décompte des triangles ou du semis de {k}")
+            # La couleur des aplombs dépend de la pente. Vérifier aussi la
+            # continuité de la lumière aux raccords de deux secteurs.
+            points=struct.iter_unpack("<3f",memoryview(bloc)[:sommets*12])
+            normales=struct.iter_unpack("<3f",memoryview(bloc)[-sommets*12:])
+            cote=plan["taille"]
+            for (x,y,z),nrm in zip(points,normales,strict=True):
+                a,b,c=nrm
+                if b<0 or not .9981<=a*a+b*b+c*c<=1.0019:
+                    raise ValueError(f"{k} · normale invalide en {x},{z}")
+                if (x+cote*.5)%cote==0. or (z+cote*.5)%cote==0.:
+                    if raccords.setdefault((x,z),(y,nrm))!=(y,nrm):
+                        raise ValueError(f"{k} · raccord en {x},{z}")
             debut=20*sommets
             if max(struct.unpack_from(f"<{indices}I",bloc,debut))>=sommets:
                 raise ValueError(f"Sommet hors tuile {k}")
