@@ -93,8 +93,8 @@ async function tour(contexte,n){
     for(const n of [1,2,...sommaire.map(p=>p.n)]){
       for(const suffixe of [".jpg","-vues.jpg"]){
         const nom=etiquette(n)+suffixe;
-        await sharp(destination(nom)).resize(suffixe===".jpg"?1900:1360,null,{withoutEnlargement:true})
-          .jpeg({quality:suffixe===".jpg"?83:88}).toFile(path.join(lecture,nom));
+        await sharp(destination(nom)).resize(suffixe===".jpg"?1480:1176,null,{withoutEnlargement:true})
+          .jpeg({quality:suffixe===".jpg"?81:82}).toFile(path.join(lecture,nom));
       }
     }
     console.log("Fonds allégés et planches vectorielles contrôlées à la lecture.");return;
