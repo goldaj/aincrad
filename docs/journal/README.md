@@ -761,6 +761,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** Le lecteur local compare les prises du jeu en Équilibré à 1 600 × 900. Après le nouvel examen des 298 images du fonds, j’ai remplacé les trois doubles captures du téléphone par les mêmes vues du parcours achevé. Leur archive privée contient uniquement la cascade, le marché et l’église. Le téléchargement a été contrôlé. L’accès depuis le téléphone n’a pas été observé.
 
+**Assistant · 30 décembre 2026.** [Transmission à l’intégration](../atelier/feuille-de-route-001.md#remise-des-décors-du-001-à-lintégration--30-décembre-2026). Les nouveautés documentaires de `main` sont reprises dans la seule branche de décors du 001. La section consacrée au souterrain différé a été déplacée sans modification parmi les passages du premier plateau afin de laisser libre la suite des abords du plateau supérieur. Les deux fins de journal restent à rapprocher lors de l’intégration du chantier voisin.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

@@ -47,6 +47,22 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 
 **Choix du projet.** Le plan `ruines` donne 421 m d’axe, une largeur de référence de 6,40 m, onze salles et huit tracés secondaires. Les colonnes, l’atrium, le canal de 57 × 15 m, les lichens et les lianes donnent des repères aux bifurcations. La première volée descend de 8,50 à 1,30 m sur 42 marches. Après la galerie en pente douce, les trois autres remontent de 4,20 à 8,20 m, puis à 12,20 et 22,40 m en 24, 24 et 60 marches. Préserver les paliers, le débouché du portique et les vues en travers du canal si les ruines changent.
 
+## Sous le palais de Fer Noir
+
+**Priorité importante, lot différé en entier par le propriétaire le 29 décembre 2026.** Les [indications du plateau 001](../../etages/001.md) situent l’accès au-dessous du Palais. Ne pas confondre ce nouveau donjon avec la tour de Tolbana, la grotte d’Horunka ou les ruines de Medai. Aucun nouveau seuil de jeu ni repère de voyage n’en découle dans la passe des décors de surface.
+
+Plans de [l’épisode 12 de 2012](https://www.swordart-online.net/aincrad/story/?id=ep12) examinés dans le fonds privé du projet. Les heures de montage donnent l’ordre de lecture. Elles ne mesurent ni distance ni profondeur.
+
+| Vue | Indices à préserver lors de la reprise |
+| --- | --- |
+| [AJ12 · 07 min 40 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0460000-palais-souterrain-escalier.jpg) et [AJ12 · 07 min 45 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0465000-palais-souterrain-voute.jpg) | Grande volée de pierre sous un éclairage bleu, puis arcades sur colonnes et bord irrégulier de roche. Conserver un espace de retournement avant la descente. |
+| [AJ12 · 09 min 29 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0569000-palais-souterrain-plongee.jpg) et [AJ12 · 10 min 13 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0613000-palais-voute-briques.jpg) | Reprendre les bandes latérales du dallage dans la vue en plongée. Contrôler aussi les joints des voûtes de briques depuis le dessous. |
+| [AJ12 · 13 min 30 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0810000-palais-couloir-porte-lumineuse.jpg) et [AJ12 · 13 min 45 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0825000-palais-seuil-pierres-gravees.jpg) | La porte blanche donne un axe au couloir. Deux pierres coniques accidentées, marquées de rouge, détachent le seuil. Le bleu du passage précédent varie dans cette séquence. |
+| [AJ12 · 14 min 00 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0840000-palais-salle-blanche-bloc.jpg) et [AJ12 · 16 min 40 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-1000000-salle-blanche-vue-axiale.jpg) | Volume pratiquement vide, sol clair et réfléchissant, entrée rectiligne qui cadre le pavage sombre. Le bloc est sur l’axe d’arrivée. La vue haute ne montre que trois parois. |
+| [AJ12 · 18 min 15 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-1095000-salle-blanche-bloc-veine.jpg) | Le texte japonais, conservé dans la [fiche 001](../../etages/001.md), décrit un cube noir. Pour le dessin, retenir la table de faible hauteur et de plan rectangulaire montrée à l’écran, ses veines vert-gris et ses deux reflets allongés. La nature du matériau reste à choisir. |
+
+La future promenade devra garder un retour praticable vers la cour. Vérifier depuis le pied des marches la lecture des retombées de voûte, puis dans la salle le contraste de la porte avec ses parois. Les cotes, les jonctions entre ces plans et la distribution des embranchements restent à établir.
+
 ## Tour du labyrinthe
 
 [![Entrée méridionale de la tour, battants bruns et deux feux](passages/tour.png)](passages/tour.png)
@@ -220,22 +236,6 @@ Approchez du [bec de cuivre de l’abreuvoir](passages/abords_bec.png). Les ride
 | Sud | X de −135 à +135, Z de +293 à +419 | Le repère 11 est à (0, 330), puis 79,9 m vers le sud-ouest et 124,9 m vers le sud-est. |
 
 La prochaine passe porte sur les détails à l’intérieur de ce contour. Garder la visibilité des débouchés et la place pour les raccords ultérieurs. Le pont naturel, le grand vallon, Marome, la savane et le reste du disque demeurent hors de cette promenade.
-
-## Sous le palais de Fer Noir
-
-**Priorité importante, lot différé en entier par le propriétaire le 29 décembre 2026.** Les [indications du plateau 001](../../etages/001.md) situent l’accès au-dessous du Palais. Ne pas confondre ce nouveau donjon avec la tour de Tolbana, la grotte d’Horunka ou les ruines de Medai. Aucun nouveau seuil de jeu ni repère de voyage n’en découle dans la passe des décors de surface.
-
-Plans de [l’épisode 12 de 2012](https://www.swordart-online.net/aincrad/story/?id=ep12) examinés dans le fonds privé du projet. Les heures de montage donnent l’ordre de lecture. Elles ne mesurent ni distance ni profondeur.
-
-| Vue | Indices à préserver lors de la reprise |
-| --- | --- |
-| [AJ12 · 07 min 40 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0460000-palais-souterrain-escalier.jpg) et [AJ12 · 07 min 45 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0465000-palais-souterrain-voute.jpg) | Grande volée de pierre sous un éclairage bleu, puis arcades sur colonnes et bord irrégulier de roche. Conserver un espace de retournement avant la descente. |
-| [AJ12 · 09 min 29 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0569000-palais-souterrain-plongee.jpg) et [AJ12 · 10 min 13 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0613000-palais-voute-briques.jpg) | Reprendre les bandes latérales du dallage dans la vue en plongée. Contrôler aussi les joints des voûtes de briques depuis le dessous. |
-| [AJ12 · 13 min 30 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0810000-palais-couloir-porte-lumineuse.jpg) et [AJ12 · 13 min 45 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0825000-palais-seuil-pierres-gravees.jpg) | La porte blanche donne un axe au couloir. Deux pierres coniques accidentées, marquées de rouge, détachent le seuil. Le bleu du passage précédent varie dans cette séquence. |
-| [AJ12 · 14 min 00 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-0840000-palais-salle-blanche-bloc.jpg) et [AJ12 · 16 min 40 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-1000000-salle-blanche-vue-axiale.jpg) | Volume pratiquement vide, sol clair et réfléchissant, entrée rectiligne qui cadre le pavage sombre. Le bloc est sur l’axe d’arrivée. La vue haute ne montre que trois parois. |
-| [AJ12 · 18 min 15 s](https://github.com/goldaj/aincrad-visual-references/blob/efd1c7417863315c60f5f62231e7612e54ebd51b/etages/001/anime/AJ12-1095000-salle-blanche-bloc-veine.jpg) | Le texte japonais, conservé dans la [fiche 001](../../etages/001.md), décrit un cube noir. Pour le dessin, retenir la table de faible hauteur et de plan rectangulaire montrée à l’écran, ses veines vert-gris et ses deux reflets allongés. La nature du matériau reste à choisir. |
-
-La future promenade devra garder un retour praticable vers la cour. Vérifier depuis le pied des marches la lecture des retombées de voûte, puis dans la salle le contraste de la porte avec ses parois. Les cotes, les jonctions entre ces plans et la distribution des embranchements restent à établir.
 
 ## Reconnaissance et raccords
 
