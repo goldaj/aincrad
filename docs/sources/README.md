@@ -539,3 +539,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **ANAURO13/ANAURO960** — Deux [sources institutionnelles pour la comparaison d'Usco](progressive-3.md#usco--comparaison-des-seuils-aquatiques), support flottant distinct de l'ancrage. Aucune preuve d'ancrage à Usco, aucun matériau ni mesure importés. **2 217 sources / 2 033 URL** ; images du Titicaca non examinées.
 
 **MP7JPSONY** — [Progressive manga 7, aperçu officiel Sony](https://ebookstore.sony.jp/title/10111687/id/LT000097398000776597/), 22 pages narratives p. 3–24, fin gratuite contrôlée. Lisière pierreuse et tentes coniques ; pas de raccord entre les scènes ni de camp précisément identifié. [003](../../etages/003.md) · [Mangas](mangas.md#progressive-manga-7--chapitre-037-aperçu-japonais-sony). **2 218 sources / 2 034 URL**, aucune copie ni mesure.
+
+
+**IC6S1/2/3** — [Trois guides du 6ᵉ Integral Factor](integral-factor-plans.md#6ᵉ--les-deux-marais-et-le-donjon-obscur), 18 images distinctes vues (9 cartes/9 menus), 4 empreintes dont une du 005. Accès de quête au marais obscur, retour du second marais confirmé, libellé de borne divergent ; pas de continuité physique ni de cote. [Fiche 006](../../etages/006.md) · [004 : contrôle du cartouche](../../etages/004.md). **2 221 sources / 2 037 URL**, aucune image copiée.
