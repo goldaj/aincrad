@@ -157,6 +157,21 @@ Le [guide de でろりん, 12 mai 2014, révisé 4 août 2016](https://esegamer.
 
 Les cartouches indiquent des sous-lieux de la même Hollow Area, pas des étages 1–3 d'Aincrad. Le Y du centre de collecte ne démontre ni une hauteur ni un dispositif de soutien du château. Aucun de ces tracés ne doit être fusionné avec les plans des 76–100. Aucun téléchargement du jeu ou copie d'image.
 
+### Hollow Area · région étrange d'Arebast
+
+Le [guide du 13 mai 2014, révisé le 4 août 2016](https://esegamer.com/11336) (HFAREMAP, même auteur que HFJIRMAP) décrit la suite de Jirigiogia, dans la région アレバストの異界. Le chemin initial est décrit comme linéaire sans carte publiée ; après les salles funéraires, une sortie permet le retour administratif. La progression vers le secteur de ponte, l'audience puis la chambre royale dépend du scénario, non d'une distance mesurée. **Six plans distincts réellement examinés le 30 décembre 2026 (570 × 323 px)**, chacun portant le nom de la région et une orientation locale.
+
+| Secteur (traduction descriptive du cartouche) | Observation du plan / lien direct |
+|---|---|
+| Cimetière royal | [ar2](https://esegamer.com/wp-content/uploads/2014/05/ar2.jpg) — Distribution orthogonale presque symétrique, deux bras inférieurs et une salle terminale élargie au nord. |
+| Salle du triomphe des serviteurs | [ar3](https://esegamer.com/wp-content/uploads/2014/05/ar3.jpg) — Axe médian nord-sud, paires de pièces latérales, embranchement transversal avec deux issues basses. |
+| Site de ponte | [ar4](https://esegamer.com/wp-content/uploads/2014/05/ar4.jpg) — Couloirs irréguliers, boucle centrale, deux grandes chambres en haut ; issues au nord, à l'est et à l'ouest. |
+| Salle d'audience | [ar5](https://esegamer.com/wp-content/uploads/2014/05/ar5.jpg) — Réseau irrégulier entourant plusieurs vides, branche vers chambre haute et débouché au sud. |
+| Salle du banquet | [ar6](https://esegamer.com/wp-content/uploads/2014/05/ar6.jpg) — Circuit dense, plusieurs boucles, trois pièces élargies et branches terminales ; deux marqueurs jaunes. |
+| Chambre de la reine | [ar7](https://esegamer.com/wp-content/uploads/2014/05/ar7.jpg) — Disposition axiale, quatre vides autour d'un nœud bas, deux ailes transversales et enfilade axiale vers une chambre haute. |
+
+**Contrôle de provenance :** le corps de l'article réutilise ar6 sous la rubrique de la chambre de la reine. Le cartouche d'ar6 désigne pourtant le banquet ; ar7, placé en tête de l'article, désigne bien la chambre royale. La référence est corrigée selon le cartouche, pas selon la rubrique HTML. Aucun numéro d'étage, métrage, hauteur ou continuité entre cartes n'est attesté ; ce sont des relevés d'interface de la version jeu, pas des plans du château du roman. Aucun fichier image recopié.
+
 ### Hollow Area · extension de juillet 2014 et deux jardins distincts
 
 Dans [l'entretien du producteur du 24 avril](https://dengekionline.com/elem/000/000/842/842950/) (HFPROD14), le jardin de rencontre est annoncé comme une nouvelle zone comparable fonctionnellement à Arc Sophia, pas une annexe du 76ᵉ. Le [communiqué de sortie du 10 juillet](https://www.4gamer.net/games/236/G023617/20140710081/) (HFUPD14) atteste la livraison des secteurs neige/volcan, du jardin et de nouveaux donjons. Il précise aussi que les liens entre secteurs sont désormais affichés sur la carte de missions et permettent de choisir une destination de transfert. L'affichage d'un lien n'est donc pas à lui seul une attestation de route pédestre.
