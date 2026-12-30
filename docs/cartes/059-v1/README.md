@@ -1,7 +1,7 @@
-<!-- édition-2d:a96a24682c819414 -->
+<!-- édition-2d:e438dcf6eba16f2f -->
 # Aincrad · Plateau 059 · Le talus et les moulins de Danac
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/059.md) · [Schéma documentaire](../059.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/059.md) · [Schéma documentaire](../059.md) · [Registre du dessin](donnees/README.md)
 
 Un pas depuis les dalles de la place et l’on est déjà dans l’herbe, sous le grand arbre de Danac. À l’ouest, une clôture accompagne le chemin vers les toits rouges. Les ailes des moulins se découpent sur les collines.
 

@@ -24,9 +24,11 @@ La promenade solo est indépendante des lecteurs de l’atlas. Les [versions pr�
 
 ## Explorer les étages en 2D
 
-**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
+**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
 
-Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **31 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **35 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+
+Le filtre **Cartes libres** réunit les quatre étages pour lesquels nous n’avons que quelques indices. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. **Isoler les indices officiels** masque le décor proposé.
 
 [![Les canaux de Rovia, les passes et le château sur le disque du quatrième étage](docs/cartes/004-v1/lecteur.jpg)](docs/cartes/004-v1/README.md)
 

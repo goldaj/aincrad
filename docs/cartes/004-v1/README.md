@@ -1,7 +1,7 @@
-<!-- édition-2d:6c21b6c18fb61119 -->
+<!-- édition-2d:98b2200aa028e11e -->
 # Aincrad · Plateau 004 · Les défilés de Rovia
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/004.md) · [Schéma documentaire](../004.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/004.md) · [Schéma documentaire](../004.md) · [Registre du dessin](donnees/README.md)
 
 Quittez le pavillon par la passe sud-est. Entre les parois, l’eau claire mène à Rovia, puis le cours s’enroule autour du plateau avant d’atteindre la tour du sud.
 

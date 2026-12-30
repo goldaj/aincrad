@@ -1,7 +1,7 @@
-<!-- édition-2d:6cec14a2f94c20da -->
+<!-- édition-2d:c96b57b277e996f9 -->
 # Aincrad · Plateau 072 · D’Ozmalt aux terres humides
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/072.md) · [Schéma documentaire](../072.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/072.md) · [Schéma documentaire](../072.md) · [Registre du dessin](donnees/README.md)
 
 À la dernière terrasse d’Ozmalt, on distingue à peine le labyrinthe sur l’autre bord du plateau. Les chemins se séparent avant Agarla. L’un traverse la forêt au-delà du village central. L’autre conduit au dernier village à travers les terres humides.
 

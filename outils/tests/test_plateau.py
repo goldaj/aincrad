@@ -52,6 +52,23 @@ class Lecture(unittest.TestCase):
         self.assertEqual(fiche["fans"], ["F004"])
         self.assertEqual(fiche["origine"], "œuvre")
 
+    def test_provenance_des_cartes_libres(self):
+        plateau = Plateau(Path(__file__).resolve().parents[2] / "docs" / "cartes" / "036-v1")
+        for nom, origine in (("place", "œuvre"), ("ville", "projet"), ("coteau", "fans"), ("orgues", "invention")):
+            with self.subTest(lieu=nom):
+                zone = plateau.extraire(plateau.cadrer(lieu=nom, cote=100))
+                site = next(s for s in zone["reperes"] if s["id"] == nom)
+                self.assertEqual(site["origine"], origine)
+                self.assertTrue(site["invention"])
+                for cle in ("pointDepart", "extrapolation"):
+                    self.assertEqual(bool(site[cle]), origine != "invention")
+                if origine == "invention":
+                    self.assertFalse(site["lectures"] or site["cotes"] or site["fans"])
+                elif origine == "fans":
+                    self.assertIn("F130", site["fans"])
+                else:
+                    self.assertIn("L002", site["lectures"])
+
     def test_centre_sur_objet(self):
         c = self.p.cadrer(objet="e22379", cote=100)
         self.assertEqual((c.x, c.y, c.objet), (-2835, 205, "E22379"))

@@ -1,7 +1,7 @@
-<!-- édition-2d:c89c7a6ba9e15362 -->
+<!-- édition-2d:9f5d2028a09776da -->
 # Aincrad · Plateau 050 · Les quatre axes d’Algade
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/050.md) · [Schéma documentaire](../050.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/050.md) · [Schéma documentaire](../050.md) · [Registre du dessin](donnees/README.md)
 
 Depuis le portail d’Algade, quatre chaussées se perdent dans un réseau d’échoppes, de toiles rouges et de câbles. Suivez la voie de l’ouest jusqu’au magasin ou descendez vers les petites tables de la ville basse.
 

@@ -11,10 +11,85 @@ from choix import CARTES, RACINE, WEB, dossier, ecrire, editions, lire, ouvrir, 
 
 ZIP = WEB + "/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip"
 LIEN = "[Télécharger les nouvelles cartes](" + ZIP + ")"
-LIVRE = "[Livre des cartes · 100 pages](" + WEB + "/raw/refs/heads/main/docs/cartes/Aincrad.pdf)"
+LIVRE = "[Livre des cartes · 116 pages](" + WEB + "/raw/refs/heads/main/docs/cartes/Aincrad.pdf)"
 MARQUE = r"<!-- cartes-2d:([a-f0-9]+) -->\n(.*?)\n<!-- fin-cartes-2d -->"
 SEUIL = {9: "Étude exploratoire", 58: "Hors série · attribution écartée"}
-APPUI = {"œuvre": "Œuvre", "fans": "Lecteurs", "projet": "Projet"}
+APPUI = {"œuvre": "Œuvre", "fans": "Lecteurs", "projet": "Projet", "invention": "Invention"}
+
+
+# Chaque carte libre nomme ses témoins, les solutions laissées aux archives
+# et le parti qui la distingue des autres plateaux. Aucun recalcul de K ou E.
+LIBRES = {
+    10: (
+        "T2, Douceur du cœur §1240 et F2 p. 135 du PDF, p. 134 imprimée. Le français cite la ville. "
+        "L’anglais précise les rues commerçantes. La phrase japonaise reste à contrôler. "
+        "Le journal de l’épisode 3, 04:15–04:18, première ligne du tableau de gauche, désigne le dixième parmi les lieux de ferme. "
+        "C’est une mention écrite. Le paysage derrière le journal ne localise aucune exploitation.",
+        "J’ai retenu un point de vente démontable. Un négoce d’armes peut tenir sur une seule table. "
+        "Le château des Mille Serpents, 千蛇城, appartient au souvenir de la bêta. "
+        "La glycine et les rives nocturnes d’Integral Factor restent dans le jeu. "
+        "Je laisse aussi aux archives Frostveil de Team Offline (F030), l’arène de Samtiaka (F171) et le terrain érodé de Draulon (F177). "
+        "La couleur du plateau vient du travail des étoffes, distinct des floraisons du 047 et des grands axes commerciaux du 050.",
+        "La table occupe 4,60 × 2,40 m, au nord d’une rue de 10 m. Le chemin des champs monte de Z 30 à Z 67 m "
+        "en passant par les cadres à Z 54 m. Les trois cuves de 3,80 m sont au nord de l’allée de l’atelier. "
+        "La rivière, les sept ponts et la filière du rouge sont inventés.",
+    ),
+    36: (
+        "Hopeful Chant, fin de la partie 4, témoin anglais SSCH. Le déplacement au 36ᵉ suit le premier rassemblement. "
+        "La chronologie officielle japonaise des 15 et 16 octobre précise la place de transfert. "
+        "Le récit japonais complet reste à vérifier. Le passage relatif à un banc et à une place ronde concerne le 039.",
+        "La scène ne donne ni nom à la ville ni forme au parvis. Je garde deux propositions de lecteurs très locales "
+        "au revers ouest, F130 et F131, sans y raccorder leurs villes. La mer de cristal d’Integral Factor reste hors du premier SAO. "
+        "Les nappes argentées sont des graines soulevées dans les prés. Le vent se lit à leur surface et dans les prises d’air, "
+        "sans circuit littoral comme au 007 ni alignement de moulins comme au 059.",
+        "Trois voies desservent les pointes du parvis. Les sept tuyaux vont de 7,60 à 10,24 m de diamètre. "
+        "Dans l’écope, les douze pieds des six nervures sont au sol. Les arcs passent au-dessus du sentier. "
+        "La forme, les dimensions et la matière de ces ouvrages sont inventées.",
+    ),
+    65: (
+        "T2, Rosée matinale §1525, F2 p. 166 et extrait chinois ZN2A. La conversation se passe au 022. "
+        "Le souvenir porte sur deux étages du vieux château, sans plan de salles. "
+        "T5 §1939–1941 cite l’Ancienne Forêt. EN5C évoque des ruines de château autour du 65ᵉ. "
+        "Le japonais reste à vérifier avant de trancher D185. La graphie de l’index ne constitue pas un relevé de l’original.",
+        "Je privilégie le motif commun au tome 2 et au témoin anglais du tome 5. Les bois de la frange sud-ouest sont un choix de paysage. "
+        "Je ne les identifie pas à l’Ancienne Forêt. Locus Ludorum et les villes du jeu restent séparés. "
+        "L’enceinte en creux ne reprend ni les ruines étalées du 005, ni la ville absorbée, le cimetière et l’escalier en spirale de うずつるぎ (F082), ni la ville ruinée de Reis123 (F184).",
+        "Les fonds ouverts sont à Z 48, 30 et 12 m. Les arcades et les ailes appartiennent à l’enceinte dessinée. "
+        "Les pointillés sous la lande décrivent des cheminements couverts. Le profil de la traversée donne la surface au-dessus des galeries. "
+        "Les trois grilles et le treuil sont inventés. Le puits est carré dans le dessin. Son cercle de 43 m de rayon est une réserve d’implantation.",
+    ),
+    66: (
+        "T2, Rosée matinale §1525, F2 p. 166 et ZN2A. Les traductions reprennent le même souvenir qu’au 065. "
+        "Elles ne démontrent ni deux châteaux séparés ni une seule construction traversant la dalle. "
+        "La variante de forêt du tome 5 ne suffit pas à dessiner le 066. La lecture japonaise du passage reste ouverte.",
+        "Je prolonge le château sur les toits. L’alternative de deux labyrinthes indépendants reste ouverte dans D25. "
+        "Je laisse de côté le marché d’Integral Factor, la ville noire de うずつるぎ (F083) et le terrain cristallin de Reis123 (F185). "
+        "Les creux apparaissent sous des ponts maçonnés. Le plateau reste continu et les rues suivent les faîtes d’un seul ensemble.",
+        "Les 39 berceaux se lisent par leurs axes et leur largeur. Les 16 tracés d’arcs marquent des liaisons hautes. "
+        "La grille porte le dos des voûtes et les assises des rues, sans modéliser leurs dessous. "
+        "La loggia, le joint de cuivre, le vitrail orienté au sud et les trois gouttes sont inventés. "
+        "La rose reste en face du pont, à X = −390 m.",
+    ),
+}
+
+
+def points_de_depart(a):
+    n = a["etage"]
+    lecture, choix, dessin = LIBRES[n]
+    s = ["## De l’indice au dessin", "**Ce que donnent les sources.** " + lecture,
+         "**Choix et versions écartées.** " + choix, "**Cotes de conception.** " + dessin]
+    s.append(f"[Versions de lecteurs et crédits](../../lecteurs.md#étage-{n:03}) · "
+             f"[Dossier du plateau](../../../../etages/{n:03}.md)")
+    s.append("Les quatre [peintures de projet](../ambiances.webp) sont des créations originales. "
+             "Aucune image de décor du premier SAO identifiée pour ces lieux dans les appuis de cette édition. "
+             "Les couleurs et les cadrages relèvent de l’interprétation. Validation du propriétaire en attente. "
+             "Une comparaison avec l’animé demandera une vue identifiable du même décor.")
+    if n in (65, 66):
+        s.append("**Une seule liaison proposée.** [Coupe du 065](../../index.html#065/plan:cage) ↔ "
+                 "[Arrivée du 066](../../index.html#066/plan:palier). "
+                 "Les trois gouttes et la chaîne se retrouvent des deux côtés. L’aplomb est commun à X = 1 260, Y = 1 200 m. "
+                 "Le nombre de volées, la hauteur du puits et l’épaisseur de dalle restent libres.")
+    return s
 
 
 def fr(x, p=0):
@@ -64,6 +139,10 @@ def article(a, plans):
     n = a["etage"]
     i = id3(n)
     corps = entete(a)
+    if a.get("proposition"):
+        corps.insert(2, "> **Carte libre.** " + next(s["pointDepart"] for s in a["sites"] if s["origine"] == "œuvre")
+                     + " Le reste du disque est largement imaginé. Dans le lecteur, **Isoler les indices officiels** "
+                       "retire le décor et les tracés. Les coordonnées restent proposées.")
     if n == 9:
         corps.insert(2, "> **Étude exploratoire.** Le lien de la capitale avec le lac permet de construire le bassin. "
                      "Les versants éloignés et le tour du plateau laissent une grande part à l’invention.")
@@ -109,11 +188,18 @@ def article(a, plans):
              "Le choix de terminer la tour à ce niveau et les neuf plans qui le précèdent relèvent de l’extrapolation. "
              "Le plateau du [007](../007-v1/README.md) reprend l’aplomb de la sortie dans son propre repère."),
         ]
+    description = (f"Le dessin rassemble **{len(a['sites'])} repères**. Les motifs principaux se répartissent entre "
+                   f"les œuvres officielles ({comptes['œuvre']}), les contributions de lecteurs ({comptes['fans']}) et les inventions du projet ({comptes['projet']}). "
+                   "Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.")
+    if a.get("proposition"):
+        description = (f"**{len(a['sites'])} repères** · motifs des œuvres ({comptes['œuvre']}), apports de lecteurs "
+                       f"({comptes['fans']}), extrapolations ({comptes['projet']}), inventions ({comptes['invention']}). "
+                       "Les motifs d’un même souvenir ne comptent pas comme autant de preuves indépendantes. "
+                       "Chaque fiche nomme le point de départ, le prolongement proposé et la part inventée. "
+                       "Un carré rose marque une invention sans modèle documentaire. "
+                       "[Lire la justification des choix](donnees/README.md#de-lindice-au-dessin).")
     corps += [
-        "## Du plan au terrain", a["choix"],
-        f"Le dessin rassemble **{len(a['sites'])} repères**. Les motifs principaux se répartissent entre "
-        f"les œuvres officielles ({comptes['œuvre']}), les contributions de lecteurs ({comptes['fans']}) et les inventions du projet ({comptes['projet']}). "
-        "Les positions précises, les courbes des chemins et la surface du terrain sont des hypothèses de dessin.",
+        "## Du plan au terrain", a["choix"], description,
         a["reserve"],
         "[Repères, cotes et apports retenus](donnees/README.md) · [Composition du plateau](composition.txt) · "
         "[Méthode et contrôles](../../../outils/cartographie/plateaux/README.md)",
@@ -149,6 +235,8 @@ def registre(a):
         a["choix"], a["reserve"],
         f"**Limite documentaire.** {source['a_verifier']}",
     ]
+    if a.get("proposition"):
+        t.extend(points_de_depart(a))
     if n == 58:
         t.insert(2, "> **Étude du seul témoin MEAN4.** [D107](../../../divergences.md#d107) "
                  "rattache le sommet de référence au [055](../../055-v1/README.md). "
@@ -226,8 +314,16 @@ def registre(a):
         if s.get("images"):
             contexte = "<br>**Décor · vues privées** · " + " · ".join(
                 f"[{md(legende)}]({url})" for legende,url in s["images"])
-        lignes.append(f"| [{nom}](../../index.html#{i}/lieu:{s['id']}) | {APPUI[s['origine']]} "
-                      f"| {s['position']} / {s['aspect']} % | {md(s['interpretation'])}{contexte} | {liens or '—'} |")
+        decision, origine = md(s["interpretation"]), APPUI[s["origine"]]
+        if a.get("proposition"):
+            decision = "**Invention.** " + md(s["invention"])
+            if s["pointDepart"]:
+                decision = ("**Point de départ.** " + md(s["pointDepart"]) + "<br>**Extrapolation.** "
+                            + md(s["extrapolation"]) + "<br>" + decision)
+            if s["origine"] == "projet":
+                origine = "Extrapolation"
+        lignes.append(f"| [{nom}](../../index.html#{i}/lieu:{s['id']}) | {origine} "
+                      f"| {s['position']} / {s['aspect']} % | {decision}{contexte} | {liens or '—'} |")
     t.append("\n".join(lignes))
     lecteurs = [k for k in a["refs"] if k.startswith("F")]
     if lecteurs:
@@ -258,7 +354,7 @@ def index(monde, plans):
               "|---|---|---:|---:|---:|---:|"]
     for a in gardes:
         i = id3(a["etage"])
-        zone = " · étude" if a["etage"] == 9 else ""
+        zone = " · étude" if a["etage"] == 9 else " · carte libre" if a.get("proposition") else ""
         lignes.append(f"| [{i} · {a['titre']}]({i}-v1/README.md){zone} | [![Plan du {i}]({i}-v1/apercu.webp)]({i}-v1/plan.webp) "
                       f"| {resume(a)} |")
     return "\n\n".join([
@@ -270,6 +366,12 @@ def index(monde, plans):
         "La colonne de droite donne le contexte du lieu et les limites du dessin. "
         "Dans une copie du dépôt, le sélecteur ouvre aussi les lecteurs des 001 et 002. "
         "Dans le ZIP des nouvelles cartes, il conduit à leurs téléchargements distincts.",
+        "**Quatre cartes libres** · [010 · la garance](010-v1/README.md) · [036 · le laiton](036-v1/README.md) · "
+        "[065 · les cours](065-v1/README.md) · [066 · les voûtes](066-v1/README.md). "
+        "Dans le sélecteur, choisissez **Cartes libres**. Sur chaque carte, **Isoler les indices officiels** "
+        "retire le décor inventé. Le rond vert indique un motif de l’œuvre, le losange violet un apport de lecteur, "
+        "le triangle or une extrapolation et le carré rose une invention. Les emplacements restent proposés. "
+        "Essayez la [montée du contrepoids](index.html#065/plan:cage) puis cliquez sur **Vers le 066**.",
         "Le **livre** réunit toutes les cartes, depuis la Cité du Départ. Ouvrez le sommaire de la page 2 "
         "et choisissez un étage. Les plans détaillés et les coupes suivent la carte. Les noms liés sur le disque "
         "et les numéros de page conduisent aux agrandissements. Le pied de page ramène au plan et au sommaire.",
@@ -285,14 +387,17 @@ def index(monde, plans):
         "La vignette ouvre le plan légendé. Les distances sont celles du tracé proposé.",
         "\n".join(lignes),
         "### Pourquoi ces étages",
-        "Pour cette édition, j’ai retenu un potentiel d’extrapolation E d’au moins 50 % et une géographie du premier SAO "
+        "La sélection initiale retenait un potentiel d’extrapolation E d’au moins 50 % et une géographie du premier SAO "
         "qui permet d’articuler plusieurs lieux, un parcours, un bassin ou l’enveloppe du plateau. "
         "La [connaissance documentaire K et la confiance E](../methode.md) ne mesurent pas la surface couverte par le dessin. "
         "Le [009](009-v1/README.md) est le cas limite. Le lac près de la capitale organise le bassin, "
         "le reste du plateau est très largement proposé.",
-        "Les [010](010.md) et [036](036.md) ont des repères locaux isolés. "
+        "Le 30 décembre, la demande a été étendue aux indices locaux encore sans carte. "
+        "Le [010](010.md) a un étal en ville et le [036](036.md) une place de transfert. "
         "Le vieux château des [065](065.md) et [066](066.md) n’a pas de répartition sûre entre les deux dalles. "
-        "Les autres rangs ne fournissent pas, dans l’[état du corpus](../bilan.md), de géographie attribuable suffisante. "
+        "Cette extension ajoute 98 repères et 16 haltes sans changer les notes documentaires. "
+        "Avec les deux premiers plateaux, 37 cartes sont retenues. Les 62 autres rangs, hors l’étude du 058, "
+        "ne fournissent pas de motif géographique retenu du premier SAO dans le [corpus de départ](../bilan.md). "
         "Les jeux, la bêta, les autres mondes et les plans de lecteurs restent dans leurs dossiers propres.",
         "### Hors série",
         "**[058 · L’ancienne route dans la neige](058-v1/README.md)** · [Plan entier](058-v1/plan.webp) · "
@@ -310,9 +415,11 @@ def index(monde, plans):
 def rubrique(a, fiche):
     n = a["etage"]
     rep = ("../docs/cartes/" if fiche else "") + a["edition"]
-    label = SEUIL.get(n, "Carte 2D complète")
+    label = "Carte 2D libre" if a.get("proposition") else SEUIL.get(n, "Carte 2D complète")
     titre = (a["titre"] if n != 58 else "La route de l’ancien récit")
     choix = a["reserve"] if fiche else a["choix"]
+    if fiche and a.get("proposition"):
+        choix = a["choix"] + " " + choix
     return (f"**[{label} · {titre}]({rep}/README.md)** · [Plan entier]({rep}/plan.webp) · "
             f"[Repères et tracés]({rep}/donnees/README.md)\n\n"
             + ("**À préserver dans le dessin.** " if fiche else "**Choix de la carte.** ")+choix)
@@ -346,7 +453,31 @@ def guide(path, texte):
     return f"<!-- édition-2d:{empreinte(contenu)} -->\n{contenu}"
 
 
-def preparer():
+def raccorder(path, a, nouveaux):
+    """Réviser uniquement les lignes de jonction adjacentes aux nouveaux disques.
+
+    Un registre modifié à la main garde sa divergence de signature en attente
+    de relecture par le chantier documentaire. Aucune autre ligne n'est réécrite.
+    """
+    texte = lire(path)
+    for n in nouveaux:
+        sens = "Départ vers" if n > a["etage"] else "Arrivée depuis"
+        debut = f"- **{sens} le {n:03}**"
+        src, = (v for v in texte.splitlines() if v.startswith(debut))
+        cible, = (v for v in registre(a).splitlines() if v.startswith(debut))
+        if src == cible:
+            continue
+        if not src.endswith("L’aplomb reste à comparer avec le futur plan voisin."):
+            raise ValueError(f"{path} · relire le raccord vers le {n:03}")
+        texte = texte.replace(src, cible, 1)
+    if texte != lire(path):
+        anc = lire(path).split("\n", 1)
+        if anc[0] == f"<!-- édition-2d:{empreinte(anc[1].strip())} -->":
+            return guide(path, texte.split("\n", 1)[1])
+    return texte
+
+
+def preparer(libres=False):
     monde = {n: ouvrir(n) for n in editions()}
     js = 'const p=require("./docs/cartes/lecteur/plans.js");process.stdout.write(JSON.stringify(Object.fromEntries('
     js += json.dumps(list(monde)) + '.map(n=>[n,p.rep(n)]))));'
@@ -356,8 +487,16 @@ def preparer():
         rep = dossier(n)
         if not plans[n]:
             raise ValueError(f"Planche de détail manquante · {n}")
-        for path, texte in [(rep/"README.md", article(a, plans[n])), (rep/"donnees/README.md", registre(a))]:
-            yield path, guide(path, texte)
+        # Le lien vers le livre figure dans toutes les notices de lecture.
+        path = rep / "README.md"
+        yield path, guide(path, article(a, plans[n]))
+        path = rep / "donnees/README.md"
+        if libres and n not in LIBRES:
+            voisins = sorted({n - 1, n + 1} & LIBRES.keys())
+            if voisins:
+                yield path, raccorder(path, a, voisins)
+            continue
+        yield path, guide(path, registre(a))
         path = RACINE / f"etages/{n:03}.md"
         yield path, inserer(path, "**À vérifier pour le plan**", rubrique(a, True))
         path = CARTES / f"{n:03}.md"
@@ -371,8 +510,9 @@ def preparer():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--verifier", action="store_true", help="Comparer sans écrire")
+    cli.add_argument("--cartes-libres", action="store_true", help="Quatre nouveaux plateaux, raccords et sommaire")
     args = cli.parse_args()
-    contenus = {p: texte.rstrip()+"\n" for p, texte in preparer()}
+    contenus = {p: texte.rstrip()+"\n" for p, texte in preparer(args.cartes_libres)}
     differents = [p for p,v in contenus.items() if not p.exists() or lire(p) != v]
     if args.verifier:
         if differents:

@@ -1,7 +1,7 @@
-<!-- édition-2d:dc710a0ae2b9840e -->
+<!-- édition-2d:e215d43d816954de -->
 # Aincrad · Plateau 040 · Les deux prisons de Jaileum
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/040.md) · [Schéma documentaire](../040.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/040.md) · [Schéma documentaire](../040.md) · [Registre du dessin](donnees/README.md)
 
 À l’intérieur des quatre murailles de Jaileum, les anciennes cellules abritent des échoppes. Au-delà du café de la porte ouest, les vues se ferment. À travers le dédale des escarpements, la dernière grille donne sur une cour à ciel ouvert.
 

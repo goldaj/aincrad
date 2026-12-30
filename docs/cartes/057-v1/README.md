@@ -1,7 +1,7 @@
-<!-- édition-2d:636e0645d3936890 -->
+<!-- édition-2d:bf1e59a6ca181224 -->
 # Aincrad · Plateau 057 · La place et les jardins de Marten
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 100 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/057.md) · [Schéma documentaire](../057.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/057.md) · [Schéma documentaire](../057.md) · [Registre du dessin](donnees/README.md)
 
 Un pâté de maisons sépare la galerie marchande de la place circulaire. À deux rues de là, l’eau d’une grande fontaine brille au milieu de six parterres. Après la pluie, une nappe de brouillard envahit les arcades et la prairie des vieux arbres.
 
