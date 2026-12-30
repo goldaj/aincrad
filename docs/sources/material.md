@@ -80,4 +80,4 @@ Le [commentaire des premiers numéros](https://reekilynn.github.io/ultdonline/sa
 
 Le contrôle des éditions porte sur les notices et les commentaires indiqués et le premier récit japonais de Remix 2021 lu dans son intégralité ; pas de lecture intégrale des planches de *Remix*. Les indications de chaque récit consulté séparément restent attachées à ce récit.
 
-Le contrôle direct de l'édition 2026 de *Sugary Days* est prolongé dans [le dossier du chalet](sugary-days.md#contrôle-de-lédition-japonaise-bookwalker--pages-119), pages 1–19/52 effectivement examinées chez BookWalker. Même édition que BookLive ; ni corroboration indépendante ni lecture intégrale.
+Le contrôle direct de l'édition 2026 de *Sugary Days* est prolongé dans [le dossier du chalet](sugary-days.md#contrôle-de-lédition-japonaise-bookwalker--pages-119), pages 1–35/52 effectivement examinées chez BookWalker ; [p. 20–35](sugary-days.md#contrôle-de-lédition-japonaise-bookwalker--pages-2035) confirme la distribution du chalet et les deux estimations de baignoire. Même édition que BookLive ; ni corroboration indépendante ni lecture intégrale.
