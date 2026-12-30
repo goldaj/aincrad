@@ -464,6 +464,13 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur, 10 h 06** — Demande un plan commun incontournable sur chaque branche afin de coordonner les agents et de préparer la fusion.
 - **Assistant, 10 h 06 et suite** — Place le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents) en tête des consignes. Distingue la publication de la règle des validations de chaque chantier. Les décors 001, les reliefs 002 et les cartes conservent leurs travaux en cours. La copie des cartes est rattachée à `cartes/003-100` sur son commit de départ.
 
+### Finition de chaque plateau à partir du 004 · 30 décembre 2026
+
+Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
+
+- **Utilisateur** — Après visite, juge les plateaux 002 et 003 très insuffisants à côté du 001 et demande de les laisser en l’état dans ce chantier. Pour le 004 et tous les suivants, donne Horunka comme minimum. Exige davantage pour les points d’intérêt, les beaux paysages, les lieux idylliques et les scènes des œuvres. Demande de remplir les blancs avec des découvertes propres à chaque thème, y compris des localités, des grottes et des donjons. Refuse la répétition des mêmes idées d’un étage à l’autre. Demande d’enregistrer ces règles pour les prochains agents et de contrôler le résultat avant la première remise.
+- **Assistant** — Porte cette décision dans les [consignes communes](../../AGENTS.md#qualité-des-plateaux-du-004-au-100), la [méthode de passage](../atelier/README.md#dune-zone-à-la-suivante), le [contrôle visuel](../plateau/revue.md#visiter-un-plateau-avant-sa-remise) et la compétence de rendu sur `atelier/finition-plateaux`. Le 004 est le premier chantier concerné. Les seules interventions aux étages précédents liées au 004 concernent les raccords et le fonctionnement commun du jeu.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
