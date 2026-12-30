@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**177 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**185 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 65 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 22 | Source partielle, emplacement ou dessin non vérifié. |
+| Variante | 69 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 54 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| À revoir | 23 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -1985,6 +1985,16 @@ Cette version du 60ᵉ ouvre sur des terres desséchées parcourues en voiture �
 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [Index SAOP · 60](https://w.atwiki.jp/saop/pages/377.html)
 
+### F187 · Refuge de Solaris et ciel violet
+
+**À revoir** · SilentSlender · fiction de lecteur<br>
+[Source](https://www.quotev.com/story/14386700/Sword-Art-Online-Misfits/90)
+
+Extrait direct : terrain corrompu, ciel violet et montagnes sombres; index : refuge et accès nord.
+
+**Usage proposé** — Comparer l'option d'un seuil défendu, sans implantation.<br>
+**Limite** — Seule l'ouverture et un extrait indexé sont lisibles, aucune carte; version différente de F079. Aucun asset ni plan copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 061
@@ -2002,6 +2012,16 @@ Les deux pages suggèrent deux îles principales, puis des terres montagneuses p
 **Limite** — Le texte des deux inventaires se recoupe presque mot pour mot. Une seule piste, sans confirmation dans le passage japonais sur l’île de Selmburg.
 
 **Contrôle** — [SAO 1 · fascicule 17 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/017) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 08, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep08) · [D24](../divergences.md#d24) · [D210](../divergences.md#d210)
+
+### F180 · Ville au bord d'un lac parsemé d'îlots
+
+**Variante** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Lac dominant, petites îles inhabitées, ville autour de l'escalier d'arrivée.
+
+**Usage proposé** — Comparer l'arrivée urbaine au contact de l'eau.<br>
+**Limite** — L'île de Selmburg et les cotes du roman restent prioritaires; implantation précise inventée. Aucun asset ni plan copié.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2021,6 +2041,16 @@ Une bourgade au caractère pastoral nommée パストラル abrite une grande de
 
 **Contrôle** — [Index SAOP · 62](https://w.atwiki.jp/saop/pages/381.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
 
+### F181 · Forêt tropicale et chemins sinueux
+
+**Libre** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Jungle aux voies tortueuses, cartographie difficile.
+
+**Usage proposé** — Envisager des chemins changeant souvent de direction.<br>
+**Limite** — Aucun nom de ville ou tracé; distinguer de F080. Aucun asset ni plan copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 063
@@ -2038,6 +2068,16 @@ Fiction croisée de lecteur, chapitre 38 : place du portail avec centralité ouv
 **Limite** — Nom de bourg et vingt niveaux propres à la fiction ; ni surface ni géométrie ni raccord à la forêt de glace IF. Licence non vérifiée, aucun asset.
 
 **Contrôle** — [fiche 63](../../etages/063.md) · [Carte IF](https://saoif.nayu.fun/map/?lang=ja#floor/63).
+
+### F182 · Pluie continue
+
+**Libre** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Plateau soumis à des pluies ininterrompues dans le récit.
+
+**Usage proposé** — Tester une ambiance humide sur une variante libre.<br>
+**Limite** — Pas de mesure climatique; ne pas confondre avec la variante glacée d'IF. Aucun asset ni plan copié.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2057,6 +2097,16 @@ Au chapitre 79, une zone boisée du 64ᵉ est désignée comme lieu d’entraîn
 
 **Contrôle** — [Index SAOP · 64](https://w.atwiki.jp/saop/pages/383.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
 
+### F183 · Terrain ouvert
+
+**Libre** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Plateau ouvert, contraste avec les deux précédents.
+
+**Usage proposé** — Envisager une zone dégagée.<br>
+**Limite** — Ni végétation, ni forme ni dimension établies; distinct de F081. Aucun asset ni plan copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 065
@@ -2075,6 +2125,16 @@ La brume est constante. L’immense château enveloppe à la fois le quartier pr
 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · vieux château](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [T5 · SAO 5 FR](../lectures.md#concordance-des-exemplaires) · [D25](../divergences.md#d25) · [D185](../divergences.md#d185)
 
+### F184 · Grande ville en ruine
+
+**Variante** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Ruines urbaines étendues à tout le plateau.
+
+**Usage proposé** — Étudier une silhouette ruinée et des traversées entre fragments bâtis.<br>
+**Limite** — Ne pas substituer cette ville au vieux château 65–66 des romans. Aucun asset ni plan copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 066
@@ -2092,6 +2152,16 @@ Le récit mène par un escalier en spirale à un décor d’abord semblable au p
 **Limite** — La série principale ne donne ni cette transition ni le nombre de haltes. Ne pas distribuer les salles du vieux château à partir de cette fiction.
 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · vieux château](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [D25](../divergences.md#d25)
+
+### F185 · Terrain cristallin et bourg
+
+**Variante** · Reis123 · fiction de lecteur<br>
+[Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
+
+Sol vitreux, opaque ou transparent, petite ville visible sur terrain dégagé.
+
+**Usage proposé** — Comparer les effets de matière et de visibilité.<br>
+**Limite** — Version divergente du vieux château; aucun matériau, altitude ou distance canonique. Aucun asset ni plan copié.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2158,6 +2228,16 @@ Le lecteur imagine un futur canal commercial, un point de contrôle et un habita
 **Limite** — Le billet présente une extrapolation et renvoie à une conversation avec une IA ; l'image ou la vidéo du jeu n'a pas été vérifiée. Le canal est un projet proposé par le lecteur, pas un cours d'eau attesté. Aucun axe géographique, mesure ou licence de réutilisation confirmé. Ne pas importer le récit politique comme fait du jeu ni du roman.
 
 **Contrôle** — [Presse IF 69](https://dengekionline.com/article/202406/6863) · [Carte de joueurs IF](https://saoif.nayu.fun/map/?lang=ja#floor/69) (ne montrent pas ce projet de canal).
+
+### F186 · Cavernes minérales chaudes
+
+**Variante** · Cyberweasel89 · fiction de lecteur<br>
+[Source](https://www.fanfiction.net/s/12460730/1/Body-Heat)
+
+Lavos Caverns, veines minérales encaissées dans les parois, salle large et tunnel.
+
+**Usage proposé** — Examiner une variante minière de la circulation souterraine.<br>
+**Limite** — Ni la nature volcanique du plateau entier ni un lien à la ville à coupoles d'IF ne sont confirmés. Aucun asset ni plan copié.
 
 [Retour aux étages](#accès-par-étage)
 
