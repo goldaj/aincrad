@@ -13,6 +13,9 @@ Garder l’axe des trois arbres autour du portail et la montée dans le tronc su
 
 **Dossiers à comparer** · [D73](../../../divergences.md#d73) · [D74](../../../divergences.md#d74) · [D75](../../../divergences.md#d75) · [D113](../../../divergences.md#d113) · [D120](../../../divergences.md#d120) · [D181](../../../divergences.md#d181) · [D184](../../../divergences.md#d184) · [D205](../../../divergences.md#d205) · [D221](../../../divergences.md#d221) · [D278](../../../divergences.md#d278) · [D285](../../../divergences.md#d285) · [D286](../../../divergences.md#d286)
 
+
+**Note documentaire, 30 décembre 2026 · MP5JPSONY.** [Aperçu original japonais du manga 5, p. 3–22](https://ebookstore.sony.jp/title/10111687/id/LT000061231000577694/) : p. 3, reliefs tabulaires dominant les cimes, échancrure et forme circulaire non identifiées ; p. 7 situe la scène avant le quartier principal, p. 10–11 racines et blocs, p. 16 espace minéral dégagé dans la forêt. Les silhouettes de créatures-arbres ne sont pas un gabarit d'arbre fixe. Comparaison décorative hors choix nouveaux ; conserver les sites et raccords du projet sans attribuer cette petite forme au portail. [Relevé](../../../sources/mangas.md#progressive-manga-5--chapitre-022-aperçu-japonais-sony).
+
 ## Emprise et raccords
 
 L’[estimation minimale de conception](../../superficies.md#les-100-étages) vaut 76,04665 km². Le dessin arrondit le rayon à **4 920 m**, soit 76,04665 km². Le centre du disque est en (0, 0). X va vers l’est, Y vers le sud et Z augmente vers le haut. Les coordonnées sont données en mètres. Les altitudes de plateaux différents ont chacune leur zéro.

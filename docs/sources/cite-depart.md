@@ -137,3 +137,7 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 ### Console du souterrain et cour de l'église (F2 p. 265–272)
 
 [Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-265272) : p. 267 la pierre centrale se distingue du clavier holographique lors de l'activation ; p. 269 dallage de pierre. P. 270, vaste espace devant l'église, pelouse et arbre de jardin, table apportée depuis le réfectoire, repas extérieur ponctuel. Le temps plus doux de cette scène ne fixe pas le climat. Aucun plan, dimension, mobilier fixe, clôture ou raccord à la rivière supplémentaire. T2 même récit ; [D60](../divergences.md#d60) toujours ouvert pour proportions.
+
+### Fin de la scène du souterrain (F2 p. 273–274)
+
+[Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-273280) : confirmation du dallage, du plafond et de la console noire au centre. Les projections de l'interface et la lueur de la console durant son extinction ne constituent pas un éclairage architectural mesurable. T2 non indépendant, aucune cote ou proportion nouvelle ; D60 ouvert.

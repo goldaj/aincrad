@@ -252,3 +252,14 @@ Aperçu japonais officiel [STAGE.1](https://comic-walker.com/detail/KC_001176_S/
 - P. 14–17 : suite de la même confrontation, plans serrés, sol et végétation basse très partiellement visibles. Les fragments lumineux sont des effets d'action, pas des matériaux ou lumières permanentes. Le terme désignant un espace sauvage apparaît dans le récit fabriqué par un personnage ; ce n'est pas un déplacement supplémentaire ni une preuve de l'emplacement. Aucun nouveau cartouche ou axe. L'écran suivant confirme la limite gratuite ; la suite commerciale n'a pas été consultée.
 
 Corroboration de la lecture antérieure, pas de double comptage du même dessin comme témoin indépendant, aucune cote ou planche copiée. [055](../../etages/055.md) · [056](../../etages/056.md).
+
+## Progressive manga 5 — chapitre 022, aperçu japonais Sony
+
+[MP5JPSONY · 比村奇石, Dengeki Comics NEXT, 9 juillet 2016](https://ebookstore.sony.jp/title/10111687/id/LT000061231000577694/) ; aperçu officiel complet jusqu'au logo de fin, couverture, double page liminaire, sommaire et chapitre 022 p. 3–22 (20 pages narratives ; 13 positions de contenu en incluant les liminaires, puis écran de fin). Le sommaire situe le chapitre suivant à p. 23 ; la suite payante n'a pas été consultée. Le lecteur BookWalker antérieurement inaccessible n'est pas un nouvel échec de ce témoin Sony.
+
+- P. 3 : vue d'ensemble des strates rocheuses et de la forêt, encoche sombre au flanc, segment clair et élément circulaire à gauche. Pas de légende géographique ; ne pas identifier l'ouverture ni la forme circulaire. La même page était déjà indexée par BookLive ; le contrôle est direct ici.
+- P. 4–7 : racines et très gros troncs, zone dense et sol irrégulier jonché de blocs. Les créatures-arbres ne sont pas des arbres du décor ; p. 7 situe explicitement l'action au troisième étage, sans passage par le quartier principal.
+- P. 8–15 : dialogue sur le bain encore recherché (pas établissement visité), p. 10–11 trajet entre racines et pierres, puis rencontre des elfes. L'interface de campagne à p. 13 s'étend jusqu'au 9ᵉ dans le dialogue, mais ne montre aucun parcours physique sur ces étages.
+- P. 16–22 : surface rocheuse claire et arrondie en ouverture parmi les arbres et végétation basse (p. 16), observateurs derrière un tronc ou une racine ; les planches suivantes sont surtout consacrées aux personnages. Pas de plan de camp, pas de rapprochement certain avec Zumfut, le défilé occidental ou une route. Noir et blanc : aucun matériau ou couleur exacts déduits.
+
+[Fiche 003](../../etages/003.md) · [Registre du 003](../cartes/003-v1/donnees/README.md). Même adaptation que MP5 et le témoin japonais déjà répertorié ; aucune copie d'image, aucun achat, aucune cote/score/géométrie ou modification du chantier 3D.
