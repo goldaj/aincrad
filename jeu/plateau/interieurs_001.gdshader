@@ -236,6 +236,24 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 
 #include "res://plateau/logis_001.gdshaderinc"
 
+uniform sampler2D masque_contact : repeat_disable,filter_linear;
+uniform vec4 niveaux_contact;
+uniform vec4 borne_contact;
+uniform int couches_contact=0;
+
+float facteur_contact(vec3 p){
+	float sol=1000.;
+	float i=0.;
+	for(int k=0;k<couches_contact;k++){
+		float h=abs(p.y-niveaux_contact[k]);
+		if(h<sol){sol=h; i=float(k);}
+	}
+	if(sol>.574) return 1.;
+	vec2 st=(p.xz-borne_contact.xy)/borne_contact.zw;
+	st.y=(i+clamp(st.y,.006,.994))/float(couches_contact);
+	return 1.-.739*textureLod(masque_contact,st,0.).r*exp(-5.43*sol);
+}
+
 void fragment() {
 	vec3 v=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
 	vec3 n=normalize(normale);
@@ -451,6 +469,11 @@ void fragment() {
 		e+=vec3(.031,.035,.047)*(.411+.667*veine)*exp(-tombant*1.889);
 	}
 	if(lieu>=2) logis(couche,p,uv,UV,a,v,veine,grain,masse,c,n,e,met,rug);
+	if(couches_contact>0){
+		float assise=facteur_contact(p);
+		c*=assise;
+		e*=assise;
+	}
 	if(porche) e=e*2.71+sqrt(max(c,vec3(0.)))*vec3(.099,.198,.387);
 	SPECULAR=(lieu==1?.159:.5);
 	NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);

@@ -683,7 +683,7 @@ def blanche(d):
     mur_haut = 6.68
     demi = BAIE * 0.5
     dep = ep / 2
-    d.piece(x + r, z, LARGEUR, LARGEUR, "Salle blanche", y=y, etiquette=(x + CENTRE, z))
+    d.piece(x + r, z, LARGEUR, LARGEUR, "Salle blanche", y=y, etiquette=(x + CENTRE - 3.173, z))
     d.bloc((x + CENTRE, y + SOCLE[1] * 0.5, z), (SOCLE[2], SOCLE[1], SOCLE[0]))
     d.bloc((x + r, y + mur_haut + dep, z), (LARGEUR, ep, LARGEUR), plan=False)
     d.bloc((x + LARGEUR + dep, y + mur_haut / 2, z), (ep, mur_haut, LARGEUR))

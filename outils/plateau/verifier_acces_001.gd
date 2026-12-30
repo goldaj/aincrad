@@ -2,7 +2,21 @@ extends SceneTree
 ## Banc PC du premier plateau. Charge le jeu réel avec -- --jouer --lieu=palais,douves.
 ## Les franchissements se font au sol avec la commande E et la carte du jeu.
 ## Aucune commande du bureau n'est lue ni émise par le banc.
+const PlansInterieurs:=preload("res://interface/carte_interieurs_001.gd")
 const Itineraires := {
+	"ecurie":[[0,-5.48],[-4.192,-5.499],[-4.263,-3.289],[-4.162,-6.617],[-2.612,-6.76],
+		[0.01,-6.691],[0.862,-7.276],[0.852,-5.542],[4.161,-5.524],[4.152,-1.848],
+		[4.121,-6.334],[7.451,-6.483],[7.524,-8.178],[8.342,-6.421],[8.303,-1.053]],
+	"grange":[[0.006,-3.288],[3.847,-3.273],[4.777,-5.578],[5.914,-5.596],[4.161,-5.504],
+		[3.83,-3.318],[-4.303,-3.341],[-4.789,-3.792],[-4.975,-3.73],[-5.054,-6.639],[-5.644,-6.644],
+		[-4.721,-6.659],[2.125,-6.653,2.963],[2.047,-3.474,2.963],[4.834,-3.525,2.963],[4.745,-5.808,2.963],
+		[2.132,-5.637,2.963],[1.842,-2.974,2.963]],
+	"ferme":[[0,-4.566],[3.57,-4.566],[3.56,-3.324],[8.6,-3.324],[8.599,-10.217],
+		[3.418,-10.219],[0,-10.22],[0,-5.953],[-9.787,-5.952],[-9.916,-2.811],
+		[-9.934,-11.843],[-0.378,-11.843,3.588],[-0.013,-8.858,3.588],[-6.998,-8.896,3.588],[-0.013,-8.863,3.588],
+		[0,-4.373,3.588],[6.423,-4.363,3.588],[6.42,-11.718,3.588],[6.42,-4.378,3.588],[8.872,-4.298,3.588],
+		[0,-4.321,3.588],[-6.917,-4.354,3.588],[-8.542,-5.361,3.588],[-10.913,-5.371,3.588],[-9.281,-3.318,3.588],
+		[-10.311,-3.223,3.588],[-8.544,-3.401,3.588],[-8.448,-1.123,3.588]],
 	"palais":[[0,-20.56],[0,-16.52],[17.314,-16.52],[17.314,-34.7],[0,-34.7]],
 	"eglise":[[0,-20.8],[8.611,-20.8],[0,-20.8],[0,-39.62],[0,-43.641,.332],
 		[3,-43.069,.332],[3,-47.647,.332],[0,-47.647,.332],[-2.973,-47.647,.332],[-2.973,-42.012,.332],[0,-42.012,.332],
@@ -230,6 +244,15 @@ func etudier(cle:String,d:Dictionary) -> void:
 	m.onglet_carte(1)
 	m.onglet_carte(-1)
 	controle(m.souterrain==cle and m.reperes.has(id),"changement d’onglet")
+	var cles:Array=p.interieurs.cles
+	if cles.size()>4:
+		var depart_page:=floori(cles.find(cle)/4.)
+		PlansInterieurs.page(m,1)
+		var attendu:=posmod(depart_page+1,ceili(cles.size()/4.))
+		controle(m.souterrain==cles[4*attendu],"page suivante")
+		PlansInterieurs.page(m,-1)
+		controle(m.souterrain==cles[4*depart_page],"page précédente")
+		PlansInterieurs.ouvrir(m,cle)
 	jeu._jouer()
 	await photos(cle,d)
 	if not m.mini or not m.mini.ouverte: m.carte_en_jeu(false,false)

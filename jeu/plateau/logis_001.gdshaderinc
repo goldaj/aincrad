@@ -38,6 +38,107 @@ vec3 vermeil(vec3 p,float masse) {
 	return vec3(.577,.724,.869);
 }
 
+
+// Projection des montants des sept fenêtres sud sur les murs, les objets et le sol.
+// Le rang de baies et les appuis viennent de la même façade que le plan de la ferme.
+float baie_sud(vec3 p,float y) {
+	vec2 uv=vec2(p.x+.393*p.z,p.y-y-.671*p.z);
+	float u=abs(uv.x-3.52*round(uv.x/3.52));
+	float v=abs(uv.y);
+	float diffusion=clamp(-p.z*.054,.044,.377);
+	float cadre=(1.-smoothstep(.648-diffusion,.661+diffusion,u))*(1.-smoothstep(.682-diffusion,.723+diffusion,v));
+	float plomb=(.213+.787*smoothstep(.011,.063+diffusion,u))*(.21+.79*smoothstep(.01,.061+diffusion,abs(uv.y-.319)));
+	return cadre*plomb;
+}
+
+void lumiere_logis(float type,vec3 p,float jour,float grain,float veine,vec3 vue,vec3 n,inout vec3 c,inout vec3 e,inout float rug){
+	bool haut=p.y>=3.529;
+	float sol=haut?3.588:.0;
+	float h=max(.0,p.y-sol);
+	float cloison=1.-smoothstep(.036,.612,min(abs(12.014-abs(p.x)),min(abs(p.z+.257),abs(p.z+13.371))));
+	float socle=exp(-h*4.);
+	float encadrement=(1.-smoothstep(.0,.543,max(.0,p.z+1.12)))*cloison;
+	float arrivee=baie_sud(p,haut?5.161:1.913);
+	float incidence=clamp(dot(n,normalize(vec3(-.393,.671,1.))),.0,1.);
+	float sud=exp(-.371*abs(p.z+.316));
+	float nord=exp(-.718*abs(p.z+13.019));
+	float lateral=exp(-.554*abs(abs(p.x)-11.498));
+	vec3 chaleur=mix(vec3(.798,.206,.067),vec3(.923,.626,.295),jour);
+	vec3 ciel=vec3(.317,.439,.586)*(nord+.614*lateral);
+	float arrete=clamp(.839-.541*socle*cloison-.172*encadrement,.17,1.);
+	c*=arrete;
+	vec3 jour_proche=(sud*.318*chaleur+ciel*.317+.028)*(1.-.647*socle*cloison);
+	e+=sqrt(c)*jour_proche*jour;
+	e+=sqrt(c)*chaleur*arrivee*(.096+1.41*incidence)*jour*(.843+.238*veine);
+	if(p.x< -5.21&&haut&&p.z> -3.847){
+		float d=length(p.xz-vec2(-10.64,-2.131));
+		vec2 surface=abs(n.y)>.75?p.xz:(abs(n.z)>abs(n.x)?p.xy:p.zy);
+		vec2 v=surface*.789+.052*sin(surface.yx*6.344+TIME*.774);
+		float a=texture(bruit,v*vec2(.762,1.349)+TIME*vec2(.058,.096)).r;
+		float b=texture(bruit,v*vec2(1.146,.741)-TIME*vec2(-.092,.047)).r;
+		float caustique=pow(max(.0,1.-abs(a-b)*2.437),5.)*exp(-abs(p.y-4.1)*1.739)*exp(-d*.79);
+		e+=vec3(.277,.694,.575)*caustique*(.095+jour*.274);
+		if(type==20.||type==25.) {
+			rug=mix(rug,.201,.61);
+			vec3 r=reflect(-vue,n);
+			float l=pow(1.-clamp(dot(vue,n),0.,1.),3.);
+			e+=vec3(.914,.637,.348)*(l*.217+.19*smoothstep(.451,.816,r.z))*(.319+.681*jour);
+			if(h<.117) c*=.561+.439*smoothstep(.197,1.39,d);
+		}
+	}
+	if(type==27.){
+		float paille=.781+.219*sin((p.y+.048*veine)*371.);
+		c*=paille*(.617+.823*grain);
+		rug=.936;
+	}
+}
+
+// Projeter le jour par les barres des quatre portillons et les cinq jours du fenil.
+// L'ombre se diffuse avec l'écart au bois. Les battants restent lisibles au crépuscule.
+void lumiere_dependance(vec3 p,float type,float jour,vec3 n,float grain,float veine,inout vec3 c,inout vec3 e,inout float rug){
+	float u,h,lumiere_baie;
+	vec3 rayon_jour,teinte;
+	if(lieu==8){
+		rayon_jour=normalize(vec3(-.337,.742,.907));
+		float d=max(.0,-p.z-.491);
+		h=p.y+d*rayon_jour.y/rayon_jour.z;
+		u=mod(p.x+d*rayon_jour.x/rayon_jour.z+2.0805,4.161)-2.0805;
+		float adoucir=.019+.011*d;
+		lumiere_baie=1.-smoothstep(.597,.628+adoucir,abs(h-2.101));
+		lumiere_baie*=1.-smoothstep(1.742,1.788+adoucir,abs(u));
+		float jour_libre=abs(mod(u+.1885,.377)-.1885);
+		lumiere_baie*=mix(1.,smoothstep(.026-adoucir,.039+adoucir,jour_libre),1.-smoothstep(1.476,1.553,abs(u)));
+		teinte=mix(vec3(.982,.301,.097),vec3(.989,.637,.281),jour);
+		e+=sqrt(c)*vec3(.339,.486,.593)*exp(-.618*abs(p.z+.674))*(.15+.323*jour);
+	}else{
+		rayon_jour=normalize(vec3(.249,.817,-.866));
+		float d=max(.0,p.z+7.962);
+		h=p.y-d*rayon_jour.y/rayon_jour.z;
+		u=p.x-d*rayon_jour.x/rayon_jour.z;
+		float a=abs(mod(u+1.273,2.619)-1.3095);
+		lumiere_baie=1.-smoothstep(.397,.572,abs(h-4.169));
+		lumiere_baie*=1.-smoothstep(.389,.585,a);
+		lumiere_baie*=smoothstep(.0,.113,a)*(1.-smoothstep(5.718,5.891,abs(u)));
+		teinte=mix(vec3(.934,.279,.082),vec3(.949,.727,.393),jour);
+		e+=sqrt(c)*vec3(.299,.362,.498)*exp(-.49*d)*(.096+.246*jour);
+	}
+	float incidence=max(dot(n,rayon_jour),.0);
+	e+=sqrt(c)*teinte*(.943+.19*veine)*lumiere_baie*(.142+1.291*incidence)*jour;
+	if(type==27.){
+		float fil=sin(263.*p.y+veine*7.716+2.013*sin(p.x*4.391+p.z*1.615));
+		float tranche=abs(n.y);
+		float trame=texture(bruit,vec2(p.x*.357+p.z*.463,p.y*7.171+veine*.424)).r;
+		c*=mix(.533+.914*trame+.121*fil,.621+.853*grain,tranche);
+		e+=sqrt(c)*vec3(.227,.141,.032)*(.15+.364*trame)*jour;
+		rug=.933;
+	}
+	if(type==43.){
+		float cuir=texture(bruit,p.xy*9.953+p.z*.651).r;
+		c*=.644+.68*cuir;
+		rug=.489+.152*grain;
+	}
+}
+
 void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,float grain,float masse,
 	inout vec3 c,inout vec3 n,inout vec3 e,inout float met,inout float rug){
 	// Les pétales et les fils sous le pixel peuvent extrapoler la couleur d'un sommet.
@@ -89,8 +190,9 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 			e*=tranche*(.731+jour*.55)*(.71+.597*veine);
 			c*=.62;
 		}else{
-			e*=.96+.386*jour;
-			e+=c*(.084+jour*.263);
+			e*=vec3(.751,.96,.859)*(.287+.481*jour)*(.781+.417*veine);
+			e+=c*(.031+jour*.118);
+			c*=.712;
 		}
 	}
 	if(type==7.||type==26.){
@@ -98,6 +200,8 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		return;
 	}
 	if(type==42.||type==9.||type==23.) e*=.635+.434*jour;
+	if(lieu==3) lumiere_logis(type,p,jour,grain,veine,vue,n,c,e,rug);
+	if(lieu==7||lieu==8) lumiere_dependance(p,type,jour,n,grain,veine,c,e,rug);
 	if(lieu!=2)return;
 	float hauteur=1.-smoothstep(.164,2.614,p.y);
 	float recule=length(regard_local-p);

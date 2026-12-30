@@ -34,6 +34,8 @@ Pour les intérieurs du premier plateau, employer [les adresses et la méthode d
 
 Si un lieu a plusieurs entrées, contrôler la bonne paire de portes dans chaque sens, le cap en sortie et la hauteur du plan sur la mini-carte. Avec un étage intérieur, garder libre la trémie au-dessus de chaque marche. Le test du gabarit dans [le contrôle local](../../../outils/plateau/controle_interieurs_001.gd) et le parcours réel se complètent. Examiner aussi une table, une poignée et un pan de mur de très près. Sur une surface tissée ou de petits pétales, comparer avec et sans halo si un point brûlé apparaît. Garder les réglages normaux du jeu pour la comparaison finale.
 
+Pour une [pièce ouverte sur un quartier](../../../outils/README.md#construire-autour-dune-cour-existante), reprendre les poses du bâti déjà en place. Vérifier la parallaxe de face et de biais, les bases des meubles, les angles du toit, la découpe des jours et le plan à chaque niveau habité. Rejoindre à pied les points d’observation. Contrôler la capsule entière aux positions de prise de vue, y compris au niveau des genoux.
+
 ## Fabriquer
 
 - Partir du [profil d’implantation](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json). Dans Godot, une unité vaut un mètre, X pointe vers l’est, Y vers le haut et Z vers le sud. Les cotes des portes, les positions de référence et les hauteurs de plantation doivent s’accorder avec la diagonale du terrain physique.

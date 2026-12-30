@@ -21,6 +21,9 @@ RECETTES = {
     "palais": ("Palais001", "interieur_palais"),
     "douves": ("Douves001", "interieur_douves"),
     "eglise": ("Eglise001", "interieur_eglise"),
+    "ferme": ("Ferme001", "interieur_ferme"),
+    "grange": ("Grange001", "interieur_ferme"),
+    "ecurie": ("Ecurie001", "interieur_ferme"),
 }
 
 
@@ -296,6 +299,10 @@ def fabriquer(cle, sortie):
     objets = [o.finir(mats) for o in piece.lots.values()]
     print(cle, len(objets), "objets", sum(len(o.faces) for o in piece.lots.values()), "faces", flush=True)
     p = piece.plan
+    if "abords" in p:
+        from contact_logis import preparer as calculer_contact
+
+        calculer_contact(p)
     exemplaires(objets, p)
     xmin = min(x - l / 2 for x, z, l, d, y in p["pieces"])
     xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
@@ -314,9 +321,12 @@ def fabriquer(cle, sortie):
 
 def lancer():
     args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument(
+        "--reperes", action="store_true", help="Resynchroniser repères et vues d’un décor inchangé"
+    )
     args.add_argument("sortie", type=Path)
     args.add_argument("cles", nargs="*", metavar="LIEU")
-    a = args.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    a = args.parse_intermixed_args(sys.argv[sys.argv.index("--") + 1 :])
     if set(a.cles) - RECETTES.keys():
         args.error("Choisir parmi " + ", ".join(RECETTES))
     fichier = a.sortie / "jeu/monde/interieurs_001.json"
@@ -328,7 +338,20 @@ def lancer():
     if registre.get("format") != "aincrad.interieurs/1":
         raise ValueError("Format des intérieurs inconnu")
     for cle in a.cles or RECETTES:
-        registre["lieux"][cle] = fabriquer(cle, a.sortie)
+        if a.reperes:
+            p = registre["lieux"][cle]
+            recette = importlib.import_module(RECETTES[cle][1]).construire(cle)
+            recette.verifier()
+            ancien, nouveau = p.copy(), recette.plan.copy()
+            for plan in (ancien, nouveau):
+                for champ in ("stations", "vues", "contact"):
+                    plan.pop(champ, None)
+            if ancien != json.loads(json.dumps(nouveau, allow_nan=False)):
+                raise ValueError(f"{cle} modifié au-delà des repères, régénérer le bâtiment")
+            for champ in ("stations", "vues"):
+                p[champ] = recette.plan[champ]
+        else:
+            registre["lieux"][cle] = fabriquer(cle, a.sortie)
     ids = [p["id"] for p in registre["lieux"].values()]
     ids.extend(i["id"] for p in registre["lieux"].values() for i in p.get("issues", []))
     ids.extend(i["id"] for p in registre["lieux"].values() for i in p.get("traverses", []))

@@ -9,6 +9,7 @@ from math import sin, cos, pi, tau
 from maillage import BOIS, GRÈS, FER, LAITON, ÉMAIL, ÉTOFFE, VITRE, CHAUX, melange
 from interieurs_001_blender import Interieur, losange, pavage
 from mobilier_interieur import (
+    marqueterie,
     battant,
     tenture,
     carpette,
@@ -514,7 +515,7 @@ def nef(d):
 def autel(d):
     m = d.lot("Choeur")
     o = d.lot("Offrandes", "Ornements")
-    d.repere("Autel", 0, ALTAR, 0.332)
+    d.repere("Autel", 0, ALTAR + 1.912, 0.332)
     for j in range(2):
         l = 10.14 - 0.587 * j
         p = 11.102 - 0.633 * j
@@ -714,7 +715,7 @@ def palier(d):
     largeur = bord - a
     d.piece(centre, (NORD + SUD) * 0.5, largeur, SUD - NORD)
     d.repere("Salle d’accueil", centre, -28.856)
-    d.repere("Atelier", centre, -16.441)
+    d.repere("Atelier", -16.272, -17.953)
     d.repere("Vestiaire", centre, -5.483)
     # Trois panneaux laissent la trémie ouverte en regard de la baie médiane.
     panneaux = [
@@ -919,62 +920,6 @@ def rez(d):
         v.taille_douce((0, 0.354, 0), (0.611, 0.098, 0.147), BRUN)
         v.bloc((0, 0.55, 0), (0.13, 0.317, 0.139), CHENE, BOIS)
         v.fut((0, 0.694, 0), (0, 0.965, 0), 0.142, 0.014, LAINES[1], BOIS, 8)
-
-
-def marqueterie(m, l, h, ciel, jour, pays, foret, *, clocher=True):
-    """Petit paysage composé de filets en relief dans un cadre de noyer, face +z."""
-    w = l / 2
-    k = h / 2
-    m.taille_douce((0, 0, 0.014), (l + 0.147, h + 0.142, 0.116), NOYER, BOIS, coupe=0.052)
-    m.bloc((0, 0, 0.076), (l, h, 0.031), ciel, ÉTOFFE)
-    for s in (-1, 1):
-        m.bloc((w * s, 0, 0.113), (0.026, h, 0.044), OR, LAITON)
-        m.bloc((0, k * s, 0.113), (l + 0.027, 0.026, 0.044), OR, LAITON)
-        m.bloc((0, s * (k + 0.043), 0.086), (l + 0.107, 0.021, 0.051), CHENE, BOIS)
-        for t in (-1, 1):
-            m.disque(s * (w + 0.037), t * (k + 0.032), 0.099, 0.028, BRONZE, LAITON, 10, 0.041)
-    m.disque(-0.29 * w, 0.183 * k, 0.102, 0.397 * k, jour, ÉTOFFE, 32, 0.012)
-    for r in (0.429, 0.489):
-        cercle(m, (-0.29 * w, 0.183 * k, 0.116), r * k, 0.005, OR, LAITON, 38)
-    for i in range(3):
-        q = (-0.172 * i + 0.549) * w
-        m.bloc((q, k * (0.709 - i * 0.119), 0.107), (0.381 * w, 0.011, 0.014), jour, ÉTOFFE)
-    for j in range(3):
-        z = 0.121 + j * 0.008
-        top = lambda x: (
-            x,
-            k * (-0.099 - 0.239 * j + 0.114 * sin(5 * x / w + 2 * j) + 0.121 * cos(8 * x / w - j)),
-            z,
-        )
-        for i in range(52):
-            x0 = l * (i / 52 - 0.5)
-            x1 = l * ((i + 1) / 52 - 0.5)
-            m.face([(x0, -k, z), (x1, -k, z), top(x1), top(x0)], (pays, melange(pays, 0.584), foret)[j], ÉTOFFE)
-    for i in range(38):
-        x = w * (0.944 - i * 0.051)
-        b = 0.139 + 0.546 * abs(x / w) ** 3 + 0.17 * (0.58 + 0.42 * cos(i * 4.951))
-        if clocher and 0.087 < x / w < 0.672:
-            b *= 0.37
-        m.face(
-            [(x - 0.047 * w, -k, 0.147), (x + 0.046 * w, -k, 0.147), (x, (-1 + b) * k, 0.147)],
-            melange(foret, 1.3 + 0.37 * sin(i * 3.1)),
-            ÉTOFFE,
-        )
-    if clocher:
-        for i in range(5):
-            x = w * (0.152 + 0.09 * i)
-            y = k * (0.589 if i == 2 else 0.156 - 0.081 * abs(2 - i))
-            m.bloc(
-                (x, (y - 0.531 * k) * 0.5, 0.161), (0.108 * w, y + 0.531 * k, 0.018), melange(foret, 0.82), BOIS
-            )
-            m.face([(x - 0.066 * w, y, 0.181), (x + 0.066 * w, y, 0.181), (x, y + 0.24 * k, 0.181)], OR, LAITON)
-            for s in (-1, 1):
-                m.bloc((x + s * 0.021 * w, y - 0.086 * k, 0.177), (0.012 * w, 0.069 * k, 0.012), jour, ÉTOFFE)
-    else:
-        for s in (-1, 1):
-            m.face(
-                [(s * 0.219 * w, -k, 0.166), (s * 0.095 * w, -k, 0.166), (0, -0.256 * k, 0.166)], jour, ÉTOFFE
-            )
 
 
 def chambres(d):

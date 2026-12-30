@@ -15,6 +15,11 @@ static func onglet(m:Control,sens:int) -> void:
 	var cles:Array=m.passages.interieurs.cles
 	ouvrir(m,cles[posmod(cles.find(m.souterrain)+sens,cles.size())])
 
+static func page(m:Control,sens:int) -> void:
+	var cles:Array=m.passages.interieurs.cles
+	var groupe:=floori(cles.find(m.souterrain)/4.)
+	ouvrir(m,cles[4*posmod(groupe+sens,ceili(cles.size()/4.))])
+
 static func presenter(m:Control) -> void:
 	var cles:Array=m.passages.interieurs.cles
 	var n:=cles.find(m.souterrain)
@@ -27,8 +32,8 @@ static func presenter(m:Control) -> void:
 	var debut:=87 if cles.size()>4 else 39
 	var pas:=minf(303.,(914. if cles.size()>4 else 1006.)/mini(cles.size(),4))
 	if cles.size()>4:
-		m._onglet_plan("‹",Rect2(39,83,41,40),func():onglet(m,-1),false,23)
-		m._onglet_plan("›",Rect2(1002,83,41,40),func():onglet(m,1),false,23)
+		m._onglet_plan("‹",Rect2(39,83,41,40),func():page(m,-1),false,23)
+		m._onglet_plan("›",Rect2(1002,83,41,40),func():page(m,1),false,23)
 	for i in range(premiere,mini(premiere+4,cles.size())):
 		var cle:String=cles[i]
 		var lieu:Dictionary=m.passages.interieurs.lieux[cle]
