@@ -167,3 +167,13 @@ La [notice KADOKAWA](https://www.kadokawa.co.jp/product/322609000350/) confirme 
 - [PDF p. 6 · postface signée Reki Kawahara](https://api.pageplace.de/preview/DT0400.9783842021655_A25163077/preview-9783842021655_A25163077.pdf#page=6) : l'auteur explique avoir laissé une part du système, du décor et de l'atmosphère à l'imagination des lecteurs dans le roman, et exprime son appréciation de la façon dont Nakamura a représenté Aincrad et le récit. Cette appréciation générale ne vaut pas confirmation de chaque cote, couleur ou ajout d'architecture de l'adaptation. Traduction allemande de la postface, original japonais non consulté ; la comparaison de supports reste indispensable.
 
 Aucune copie de planche, aucun point de connaissance, cote ni géométrie modifiés.
+
+## Tome 1 de Nakamura — ouverture japonaise (MA1JPBW)
+
+[Aperçu éditorial gratuit BookWalker](https://bookwalker.jp/de36f81623-92ea-4cbd-89ac-475d9db201ec/?sample=1), 中村貯子 (Tamako Nakamura), original japonais. 19/19 pages du lecteur effectivement parcourues le 30 décembre 2026, en dix positions (1, 3, 5…19 ; couverture et pages liminaires comprises), et non les six chapitres du tome. Le sommaire place Stage 001 à la page imprimée 3. 
+
+- Pages lecteur 1–5 : couverture avec une silhouette partielle rappelant le château, titre intérieur et sommaire ; mention anglaise de la Cité du Départ au premier étage en pied de sommaire, pas un cartouche rattaché à une vue urbaine. Le chapitre commence par un montage de combat.
+- Pages 6–17 : la séquence de combat contre une créature cornue avec des combattants de l'Armée et Kirito/Asuna correspond narrativement à la rencontre du 74ᵉ connue du roman et de l'animé ; aucun numéro d'étage dans les pages examinées. Les quelques portions de sol sont dessinées avec des joints rectangulaires en perspective (lecteur 8, 16). Pas de vue globale de salle ni d'accès, effets de combat et interface ne sont pas des décors.
+- Pages 18–19 : transition explicitement deux ans auparavant, entraînement avec Klein, sanglier, herbe et végétation arborée en bord de cadre ; horizon clair, ligne oblique au ciel sans détail permettant de l'identifier. Le contexte recoupe le premier étage de T1/AJ01, mais l'aperçu ne localise ni la porte, ni le secteur exact, ni la distance à la Cité.
+
+Même adaptation que MA1DEPRE mais un passage différent du lecteur allemand. [074](../../etages/074.md) · [001](../../etages/001.md). Rien à déduire sur 075 par ce nouvel extrait. Aucun plan, aucune cote ou copie de planche.
