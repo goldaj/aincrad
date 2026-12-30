@@ -923,6 +923,8 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Assistant** — Le test des secteurs sur la 0.7.0 signale un départ en contact avec une façade au 001. Décale uniquement la dépose de la [placette au banc](../plateau/bati.md) d’un mètre vers le nord en gardant la cible du regard. Le même essai sur le projet corrigé passe les 341 contrôles. Le premier parcours continu témoin atteint le retour du 002 avant le délai de dix minutes, sans bilan complet.
 
+- **Assistant** — La promenade Windows 0.7.0 termine le trajet continu du 001 au 003 et le retour avec 467 contrôles sans écart, une fois le délai du lanceur allongé. Après extraction de la sélection des secteurs et des appuis, les 41 départs du 003 passent les 115 contrôles sur le projet. Conserve ses décors. Applique au nouveau plateau la [consigne reçue après visite du 002 et du 003](#finition-de-chaque-plateau-à-partir-du-004--30-décembre-2026).
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
