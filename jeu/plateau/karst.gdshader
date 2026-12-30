@@ -48,13 +48,25 @@ void fragment() {
 	vec3 cendre=mix(vec3(.572,.599,.64),vec3(.82,.763,.712),strie);
 	ton*=mix(vec3(.607,.764,.839),vec3(1.17,1.076,.956),depot);
 	ton=mix(ton,cendre,smoothstep(.691,.838,strie)*.146*(1.-basaltique));
+	// Dépôts propres aux vasques, continus entre deux blocs voisins.
+	float roux=1.-smoothstep(171.,768.,length(t-vec2(-3046.,-1611.)));
+	float craie=1.-smoothstep(194.,658.,length(t-vec2(-2277.,-2404.)));
+	float ombre=1.-smoothstep(231.,681.,length(t-vec2(-614.,-903.)));
+	float bleu=1.-smoothstep(171.,323.,length(t-vec2(.0,-170.)));
+	float bande=sin(monde.y*2.174+.687*rouille+1.316*nuage);
+	float trait_noir=smoothstep(.563,.891,bande)*(1.-smoothstep(143.,538.,length(VERTEX)));
+	ton*=mix(vec3(1.),vec3(1.371,.829,.612),roux*(.58+.411*depot));
+	ton*=mix(vec3(1.),vec3(1.341,1.283,1.243),craie);
+	ton*=mix(vec3(1.),vec3(.461,.548,.693),ombre);
+	ton*=mix(vec3(1.),vec3(.63,.863,1.127),bleu);
+	ton*=1.-.271*trait_noir*max(basaltique,roux);
 	ton*=.742+.49*silex;
 	float seuil=.54-.34*max(.0,n.y)-.206*smoothstep(.91,1.,etage);
 	float tapis=smoothstep(seuil,seuil+.27,.37*nuage+.35*rouille+.23*trait+.087*silex);
 	Surface mousse=parement(q*.578,8.);
 	vec3 lichen=mousse.albedo*vec3(1.04,1.69,1.21)*mix(.636,1.379,herbe);
 	ton=mix(ton,lichen,tapis*(1.-basaltique*.69)*.92);
-	ton*=mix(vec3(1.),vec3(.647,.784,.814),mouille);
+	ton*=mix(vec3(1.),vec3(.514,.676,.718),mouille);
 	ton*=creux;
 	ALBEDO=ton;
 	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*relief*.79);

@@ -35,6 +35,11 @@ void fragment() {
 	}
 	float pres=1.-smoothstep(12.,79.,length(VERTEX));
 	float seuil=.225+.129*pres;
+	// Alléger les grandes surfaces vues de profil, dont les pointes
+	// trahissent les cartes de feuillage depuis le pied du tronc.
+	vec3 plan=cross(dFdx(VERTEX),dFdy(VERTEX));
+	float face=abs(dot(plan,VIEW))*inversesqrt(max(1.e-17,dot(plan,plan)));
+	seuil+=pres*.633*(1.-smoothstep(.056,.293,face));
 	if(image.a<seuil) discard;
 	vec3 n=normalize(orientation);
 	vec3 ambiant=normalize(mat3(VIEW_MATRIX)*n+.19*NORMAL*(FRONT_FACING?1.:-1.));

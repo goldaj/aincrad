@@ -828,6 +828,29 @@ La [planche japonaise du quatrième, Progressive 9, relevé L038](../cartes/004-
 
 **Relecture en jeu.** Refaire les prises 515 et 561 à 566 de jour et au couchant, avec `--rovia --album --revers` pour voir les trois autres côtés de chaque départ. Pour les seuils, le tour des meubles et le kiosque, ajouter à la vérification à pied les voies 35 à 42 et le grand sentier 15. Les réserves de passage devant les portes se vérifient indépendamment des déplacements effectifs.
 
+### Les rives entre les escales du 004
+
+Les stations visibles depuis l’eau ne résument pas le voyage. Entre elles, le
+tracé du jeu suit les sondes du relief triangulé. Les deux berges d’un même
+tronçon peuvent avoir des sols et des silhouettes différents. Les aulnes
+penchés, les rideaux de saules et les massifs de joncs interrompent les grandes
+parois. La rive des vergers s’ouvre sur un fond de cultures, le défilé humide
+porte de longs festons et les pointes sombres des lacs de l’est reprennent
+le basalte. L’eau se calme au creux des anses, devient plus bleue dans la
+caldeira et prend une teinte de limon près du débarcadère occidental.
+Ce découpage végétal, les essences et les roches de détail sont des inventions
+du jeu. La géographie de départ est celle des [lectures du 004](../cartes/004-v1/donnees/README.md).
+
+Les sources éditables sont `Ripisylve004.blend` et `Vallons004.blend`.
+`rovia_vallons.py` conserve les intentions par rive et la graine par tronçon.
+Un changement dans un secteur ne doit pas recomposer les deux rives de tout
+le fleuve. Relever les pieds des troncs et les recouvrements des corolles
+sur les deux bords de l’image, en particulier à contre-jour et au virage.
+La [décomposition de la vallée de Zehra Khan](https://80.lv/articles/breakdown-stylized-fantasy-valley-where-elves-live)
+a servi à séparer les assises au pied des grands pans et à reprendre la
+transition humide sur la pierre. La mise en place et les matériaux sont
+propres au projet.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

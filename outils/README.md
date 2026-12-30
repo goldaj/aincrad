@@ -236,6 +236,27 @@ Sans sélection, la première commande [vérifie](plateau/verifier_quartiers.py)
 
 L’ordre des travaux est séquentiel. Les écritures partagent le registre des quartiers. Après construction d’un décor, [les emprises de la carte locale](plateau/rovia_emprises.py) sont recalculées sur les contacts exportés. La recette `emprises` seule suffit après une retouche directe de maillage. Contrôler leur correspondance avec `python -B outils/plateau/rovia_emprises.py --verifier`. Le calcul des dépendances porte sur les imports locaux, y compris les fonctions empruntées à une autre recette. Pour un changement du dessin des voies, de fichiers de données ou de ressources référencées par leur nom dans une chaîne de caractères, choisir les lots à la main. Le fond de carte et les deux semis se comparent aussi en lecture seule avec `--verifier` sur [rovia_plan](plateau/rovia_plan.py), [rovia_berges](plateau/rovia_berges.py) et [rovia_carte](plateau/rovia_carte.py). Contrôler ensuite les trajets voisins dans les deux sens et revoir la matière, les cadrages et les abords en jeu.
 
+### Relire les paysages entre deux destinations
+
+Sur le 004, les coupes d’un même appel partagent le chargement du plateau.
+Indiquer le numéro de voie, l’intervalle en mètres puis, si nécessaire, le
+début, la fin exclue et l’angle du regard en degrés. Le premier départ est
+à mi-intervalle par défaut. `--inverse` retourne le regard. Pour contrôler
+ce que le cadrage d’une destination laisse derrière et sur les côtés,
+utiliser `--revers` avec `--album`. Ranger ces essais hors du dépôt.
+
+```powershell
+python -B outils/horunka/controle_isole.py $jeu "$essai\rives" --delai 7200 -- --rovia --album --echantillons --coupes=6,500 --coupes=4,300,150,1800,35
+python -B outils/horunka/controle_isole.py $jeu "$essai\quais" --delai 7200 -- --rovia --album --carte --revers --vues=536,537,544
+python -B outils/horunka/controle_isole.py $jeu "$essai\contact" --delai 7200 -- --rovia --trajets --voies=0,4,6,12
+```
+
+La caméra se pose sur le contact réellement chargé. Les images servent
+à relever les répétitions, les éléments flottants, les transitions brutales
+et les endroits vides. Les reprises se font dans le relief ou dans les
+sources des volumes. Les tests de parcours restent nécessaires pour
+franchir les raccords dans les deux sens.
+
 ## Essais Windows en arrière-plan
 
 **Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.
