@@ -174,3 +174,5 @@ De l’entrée sur les pavés au marché. Relu dans l’aperçu du volume.
 **Gourmet Seekers 2 · prologue** · [Édition japonaise](https://booklive.jp/product/index/title_id/20070041/vol_no/002) · [Adresse historique redirigée](https://dengekibunko.jp/novecomi/novel/16817330659567597487/16818093090447278606.html)
 
 Savane et ville principale dans la montagne tabulaire. Relu dans l’aperçu du volume.
+
+Contre-lecture le 30 décembre 2026 : le rendu japonais indexé du prologue EXG est désormais accessible dans le moteur, sans rétablissement du site historique. Les étals démontables et chariots de bois sont du mobilier mobile lourd ; la prévalence des ventes ambulantes est limitée à la phase d'arrivée des joueurs. Voir [Alternative](alternative.md#une-place-deux-directions-et-deux-restaurants).

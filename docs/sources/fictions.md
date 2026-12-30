@@ -31,6 +31,12 @@ La [novélisation de Bandai Namco](https://sao-game.jp/special_index.php?ms_id=2
 - Le [chapitre 2, seconde moitié](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_02_02.html), compare l’ambiance de la ville de **Cross Edge** à celle des villes d’Aincrad. Aucun quartier ne s’en déduit.
 - Le [chapitre 4, première moitié](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html), décrit un chalet loin de la ville dans une forêt profonde de ce même jeu. L’odeur du bois lui est commune avec la maison du 22ᵉ. Le texte distingue expressément l’aspect extérieur et le plan intérieur. [D180](../divergences.md#d180) empêche de superposer les maisons.
 
+**Contrôle bilingue de D180 (VS4AEN).** Au même passage du [chapitre japonais](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html), la différence porte séparément sur l'apparence et la disposition des pièces (extérieur et plan). La [traduction anglaise officielle](https://sao-game.jp/special_index.php?html=chapter_04_01.html&ms_id=216) réduit ces deux précisions à une différence générale d'aspect. Elle conserve la forêt profonde, la distance à la ville de Cross Edge et la ressemblance olfactive à l'intérieur. Il n'y a pas de contradiction spatiale, mais une perte de précision dans la traduction. Garder la formulation japonaise ; aucun nouveau dessin du chalet initial.
+
+Le [chapitre 2-2 anglais](https://sao-game.jp/special_index.php?html=chapter_02_02.html&ms_id=216) confirme la comparaison d'ambiance de VS2B, sans quartier précis ; même récit, pas un deuxième témoin spatial.
+
+**Accès documentaire.** [4Gamer, 29 août 2025](https://www.4gamer.net/games/624/G062466/20250829030/) rapporte l'arrêt du service le 30 octobre 2025 et une version hors ligne 3.0.0 à migrer avant le 29 janvier 2026, réservée aux comptes passés par le tutoriel avant la fin. Le scénario a été réécrit pour la publication web officielle, non une extraction de plan ou un enregistrement complet des décors. Le lien historique [annonce éditeur](https://vs.sao-game.jp/news03fnmt/) redirige désormais vers βeater's cafe. Ne pas présumer un nouvel accès au jeu ni télécharger une copie non officielle.
+
 ## Autres pièces contrôlées
 
 Le [registre](../../donnees/sources.csv) donne un lien par témoin. La recherche d’un nom ou d’une scène ne garantit pas l’absence d’autres indices sous une graphie différente.

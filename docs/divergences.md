@@ -1234,7 +1234,7 @@ SAO 1, début du chapitre 13, donne コリニア comme nom sur la carte du 75ᵉ
 
 **Incidence sur la carte**
 
-Une seule ville. Conserver コリニア comme identifiant, Collinia comme transcription de travail et Yurinia comme anomalie de la piste.
+Une seule ville. Conserver コリニア comme identifiant, Collinia comme transcription de travail et Yurinia comme anomalie de la piste. L'[extrait allemand du manga de Nakamura, PDF p. 20](https://api.pageplace.de/preview/DT0400.9783842021655_A25163077/preview-9783842021655_A25163077.pdf#page=20) emploie la graphie Colinia et indique le 75ᵉ le jour du duel ; c'est une autre transcription dans une adaptation, non nouvelle localité.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 
@@ -1988,8 +1988,8 @@ Employer le nom du sanctuaire sur le plan général. Garder la grotte et son tra
 SAO 1 §2029, F1 p. 225, V5 p. 144, EN1D et le témoin en chinois traditionnel comptent deux pièces dans la maison. Les traductions peuvent partager la même origine. Le passage japonais équivalent manque encore.<br>
 [T1 · SAO 1 FR](lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](lectures.md#concordance-des-exemplaires) · [SAO 1 ZH · village et maison](https://www.bookwalker.com.tw/product/5087) · [SAO 1 EN · vers la maison](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel)
 
-Sugary Days §1 en japonais indique trois pièces. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
-[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
+Sugary Days §1 en japonais indique trois pièces ; SDJPBW p. 15 confirme explicitement ce dénombrement pour l’état du 24 octobre. Le récit du matin distingue séjour avec coin repas, cuisine avec cellier et chambre, puis décrit une vaste pièce d’eau à part. SDJPBW p. 34–35 énumère directement ces trois espaces et le lavabo associé à la pièce d'eau ; [relecture](sources/sugary-days.md#contrôle-de-lédition-japonaise-bookwalker--pages-2035). Le décompte du roman principal demeure à vérifier. La série animée montre la chambre et le séjour, sans dévoiler d’un seul tenant les limites des trois espaces.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [SDJPBW · aperçu japonais BookWalker](https://bookwalker.jp/de1e681cd1-a4ff-4b2a-b450-f78ef9e3b547/?sample=1) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
 **Incidence sur la carte**
 
@@ -2003,11 +2003,11 @@ La distribution de la cuisine reste ouverte. Distinguer une cuisine comprise dan
 
 **Mobilier dans deux scènes du chalet** · [22ᵉ](../etages/022.md)
 
-Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
+Dans SAO 2, T2 §1700–1708 et 1718 et F2 p. 181–184 distinguent plusieurs lits. La [relecture de F2 p. 177–184](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-177184) confirme dès p. 177 deux lits voisins dans une même chambre, et p. 182 la possibilité de les voir l'un depuis l'autre. Aucun nombre total de pièces ni emplacement coté n'en découle. L’épisode 11 à 10:17 et 10:46 montre deux couchages parallèles séparés par un passage. Les pages visibles des fascicules 94 et 95 ne donnent pas l’inventaire complet.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 · fascicule 94 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/094) · [SAO 2 · fascicule 95 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/095) · [S1 · 11, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep11)
 
-Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation. Des choix de mobilier sont possibles.<br>
-[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001)
+Le premier inventaire de Sugary Days en japonais donne un lit double dans la chambre à l’installation (SDJPBW, p. 15 vérifiée directement). Des choix de mobilier sont possibles.<br>
+[Material · Sugary Days JP](https://booklive.jp/product/index/title_id/20192883/vol_no/001) · [SDJPBW · aperçu japonais BookWalker](https://bookwalker.jp/de1e681cd1-a4ff-4b2a-b450-f78ef9e3b547/?sample=1)
 
 **Incidence sur la carte**
 
@@ -2638,7 +2638,7 @@ Un seul bâtiment à deux niveaux dans le district est 7 du premier plateau. Auc
 Au fascicule 80, un toit se détache par sa hauteur de l’autre côté de la place centrale.<br>
 [SAO 2 · fascicule 80 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/080) · [SAO 2 · fascicule 79 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/079)
 
-T2 §856 dit qu’une maison est particulièrement grande près de la place. F2 p. 98 indique une grande maison de l’autre côté de la place, sans préciser que sa toiture se distingue.<br>
+T2 §856 dit qu’une maison est particulièrement grande près de la place. F2 p. 98, relue visuellement le 29 décembre, indique une grande maison de l’autre côté de la place, sans préciser que sa toiture se distingue. [Contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-97104).<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires)
 
 **Incidence sur la carte**
@@ -3379,6 +3379,8 @@ Le chalet du 22ᵉ fait l’objet de descriptions propres dans les romans. Les r
 
 La novélisation japonaise de Variant Showdown précise que la maison utilisée dans Cross Edge rappelle le bois du 22ᵉ à l’entrée. Elle distingue explicitement l’enveloppe et la répartition des pièces.<br>
 [SAOVS, chapitre 4 · première moitié](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html)
+
+**Contrôle bilingue de D180 (VS4AEN).** Au même passage du [chapitre japonais](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html), la différence porte séparément sur l'apparence et la disposition des pièces (extérieur et plan). La [traduction anglaise officielle](https://sao-game.jp/special_index.php?html=chapter_04_01.html&ms_id=216) réduit ces deux précisions à une différence générale d'aspect. Elle conserve la forêt profonde, la distance à la ville de Cross Edge et la ressemblance olfactive à l'intérieur. Il n'y a pas de contradiction spatiale, mais une perte de précision dans la traduction. Garder la formulation japonaise ; aucun nouveau dessin du chalet initial.
 
 **Incidence sur la carte**
 
@@ -4700,7 +4702,9 @@ La galerie WORLD distingue les vues de l’extension de celles des deux premiers
 
 **Incidence sur la carte**
 
-Laisser les deux secteurs dans un dossier commun du jeu. L’ordre des noms et des images ne suffit pas à attribuer un étage et ne confirme pas une correspondance avec les arbres de la légende.
+Le [communiqué européen du 18 décembre 2026](https://en.bandainamcoent.eu/sword-art-online/news/echoes-of-aincrad-expands-the-genesis-maidens-dlc-and-free-update) (EODLCEU) situe une nouvelle zone forestière de l'extension dans la partie centrale du premier plateau, sans nommer laquelle. Cette précision ne donne ni centre géométrique ni lien entre les zones.
+
+Laisser les deux forêts nommées dans le dossier commun du jeu. L’ordre des noms et des images ne suffit pas à les attribuer individuellement et ne confirme pas une correspondance avec les arbres de la légende.
 
 [Retour au registre](#divergences-et-choix-à-conserver)
 

@@ -2,18 +2,18 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**164 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**177 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
 | Usage envisagé | Nombre | Lecture |
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
-| Détail | 25 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 55 | Autre parti pris, à tenir séparé du plan des romans. |
+| Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
+| Variante | 65 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
-| Écarter | 4 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
+| À revoir | 22 | Source partielle, emplacement ou dessin non vérifié. |
+| Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
 
@@ -67,6 +67,13 @@ Les textes de lecteurs sur le 21ᵉ, le 29ᵉ, le 30ᵉ et le 45ᵉ proposent de
 [Plan du plateau (36 repères)](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/9/8/4/f/984f6aa36d05b0cb74b939288388c5ec4ff5eeaf.jpeg) : une grande voie sud-nord traverse successivement des zones agricoles, des prairies, des traversées de rivière et des crêtes, avec des boucles alternatives vers un secteur humide à l'ouest et un bois à l'est. Le nord est explicitement en haut ; les unités sont des studs Roblox, pas des mètres du roman. [Plan de Firstlight](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/b/e/c/4/bec49979dfbac7ce8e731ab978fcd6a242195ccd.jpeg) : ville complète circulaire entourée d'eau, rues orthogonales traversées par une couronne diagonale, cour ronde centrale, jardins et axes d'eau au sud, 24 repères. Ce choix n'établit pas le demi-disque de la Cité du Départ. [Planche des franchissements](https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/5/6/5/1/56516173171aae24621053a9ad42c07b33b1b58c.jpeg) : ponts en bois à tablier plat, pont à culées maçonnées, ouvrages à arches et canal en limite d'herbe ; variantes de rendu non géolocalisées. Comparer les façons de répartir les franchissements et chemins secondaires, sans importer toponymes, unité, coordonnées ou géométrie. L'auteur pwnxgotchi présente le 23 décembre 2026 un projet amateur encore en conception, et déclare un usage étendu d'IA, y compris pour la modélisation. Les plans sont marqués « proposed » : ce ne sont ni cartes du prototype achevé ni sources du SAO initial. Licence et part individuelle générée par IA non établies, droits non vérifiés, liens seuls.
 
 **Contrôle** — [Aria](../sources/aria.md), [AJ01](../visuel/01.md), [fiche 001](../../etages/001.md). [Publication originale](https://devforum.roblox.com/t/feedback-needed-new-sao-mmorpg-im-working-on-wip/5045134).
+
+### F167 · Disque boisé et lac à îlot
+
+**Variante** · Living in Aincrad · plan de lecteur non daté, auteur individuel non identifié<br>
+[Planche de Living in Aincrad](https://livinginaincrad.weebly.com/uploads/3/1/1/1/31114287/2884584.png?960=) réellement examinée : disque vu en oblique, vaste couvert boisé, collines, lac incurvé autour d'un îlot, petite étendue d'eau dans une zone défrichée et tour cylindrique du labyrinthe. Le secteur de la Cité est encore marqué comme emplacement futur ; Horunka figure près du grand lac sur ce dessin. Ni échelle, ni rose des vents, ni source du relief. Le [texte du guide](https://livinginaincrad.weebly.com/floors-1-10.html) mélange des éléments connus et des lieux de jeu de rôle ; sa description des étages 4 à 8 diverge des œuvres, tandis que les indications du 002 recoupent la formulation d'index de fans déjà recensés. Le [site](https://livinginaincrad.weebly.com/about.html) se présente comme guide pour joueurs entretenu par des lecteurs. Auteur de l'image et droits de republication non établis. Comparer uniquement le contraste entre clairières, bois et relief, sans déplacer Horunka, adopter les toponymes supplémentaires ou le tracé du lac.
+
+**Contrôle** — [Carte de référence 001](001.md), [Aria](../sources/aria.md), [AJ01](../visuel/01.md). [Page Maps](https://livinginaincrad.weebly.com/maps.html).
 
 ### F102 · Îlot et berge dans une ébauche de lecteur
 
@@ -249,6 +256,24 @@ Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal
 
 **Contrôle** — [Fiche du 1ᵉʳ](../../etages/001.md) · [Aria](../sources/aria.md) · [T1](../lectures.md#concordance-des-exemplaires). 
 
+### F173 · Pont de prairie et tour repère
+
+**Variante** · [Pont, chemin et prairie](https://media.itemlevel.net/wp-content/uploads/2023/08/04115028/World-of-Aincrad-Floor-1-dungeon-1.jpg) : tablier clair avec murets bas, deux bornes de rive, voie en terre au-delà et vaste paysage herbeux ; une tour mince dépasse la cime des arbres. [Approche de la tour et porte](https://media.itemlevel.net/wp-content/uploads/2023/08/04115040/World-of-Aincrad-Floor-1-dungeon-2.jpg) : forêt discontinue, rochers et seuil en arc dans un volume sombre. Le [guide de Margareth du 3 août 2023](https://itemlevel.net/world-of-aincrad-floor-1-floor-2-dungeon-location/) situe la tour après un secteur boisé, sans sentier continu dans le bois. Variante World of Aincrad Roblox, non une carte canonique ni un raccord établi à Tolbana. Les deux montages et le texte du guide ont été examinés le 30 décembre ; direction de marche non géographique, ni largeur, ni échelle, ni position du pont. Droits réservés, liens seuls ; aucun parcours joué.
+
+**Complément textuel de F173 (FWAIL1Q/FWAIL1C)** — Deux guides de la même version Roblox de juillet–août 2023, [Alexis Ongsansoy, 27 juillet](https://itemlevel.net/world-of-aincrad-floor-1-all-quests-waypoints-other-important-locations/) et [Jawad Saeed, 1ᵉʳ août](https://itemlevel.net/world-of-aincrad-floor-1-complete-guide/), décrivent un trajet depuis une place avec horloge, une rue de marché, un pont urbain et une sortie menant par un chemin de terre au bois. Au-delà, le second guide situe des cascades et un grand lac près d'une falaise, un chemin en bord de relief puis un feu avec borne de transfert ; les deux décrivent une entrée du donjon près du relief et un itinéraire intérieur à huit changements de direction. Un autre secteur emploie une île flottante comme repère vers une aire à quatre piliers : détail de la variante seulement. Ne pas fusionner le pont urbain décrit avec le pont de prairie vu précédemment, ni identifier ce lac à la cascade d'AJ01. Textes indexés lus, pages directes non rendues ; aucune de leurs nouvelles images examinée. Même jeu et même site, non preuve indépendante du premier SAO ; pas de nord, distance ou raccord cartographié.
+
+### F176 · Cascade et masses rocheuses dans le paysage
+
+**Variante** · mtr6561 · Core Games, Anime Jam 2022<br>
+[Notice du terrain](https://www.coregames.com/games/8d9b7d/sword-art-online-aincrad-flr-1) · [Capture du panorama](https://manticoreprod-ms.azureedge.net/screenshots/8d9b7d60a1294743bdd064c35f9da606_0_4Uv6V5CLATTft98x6wqaAb_B46A2CCF4D9C1DB21A40EDEBE5718CCC56EF4AC7.jpg)
+
+Au premier plan, herbes hautes et pierres verticales ; plus loin, un plan d'eau, des conifères et la cascade d'un volume haut. L'arrière-plan ocre comprend des masses suspendues et un pilier qui sort du cadrage. La notice déclare des décors communautaires préexistants, notamment pont, roches et cours d'eau.
+
+**Usage proposé** — Comparer le premier plan herbeux et la visibilité d'une cascade depuis le sol.<br>
+**Limite** — Variante personnelle du terrain d'entraînement ; autres modèles crédités, même créateur que FCORE22. Ne pas importer les masses suspendues, le nombre de piliers, la lumière ou le tracé du terrain dans la carte canonique. Aucun lieu nommé, cote, échelle, visite ni copie.
+
+**Contrôle** — [AJ01](../visuel/01.md) · [Aria](../sources/aria.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ### F162 · Bassin rocheux et double cascade sous une arche
@@ -360,6 +385,15 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Dossier Progressive](../sources/progressive-1-2.md) · [Fiche 002](../../etages/002.md).
 
+### F174 · Arche naturelle et franchissement vers une tour
+
+**Variante** · Quatre montages du [guide de Margareth, 3 août 2023](https://itemlevel.net/world-of-aincrad-floor-1-floor-2-dungeon-location/), dans la variante Roblox : [panorama orange et tour lointaine](https://media.itemlevel.net/wp-content/uploads/2023/08/04115140/World-of-Aincrad-Floor-2-dungeon-1.jpg), [arche naturelle et passage entre falaises](https://media.itemlevel.net/wp-content/uploads/2023/08/04115217/World-of-Aincrad-Floor-2-dungeon-3.jpg), [borne lumineuse sur placette rocheuse, pont signalé au loin](https://media.itemlevel.net/wp-content/uploads/2023/08/04115152/World-of-Aincrad-Floor-2-dungeon-2.jpg), [chemin et entrée en arc au pied de la tour](https://media.itemlevel.net/wp-content/uploads/2023/08/04115205/World-of-Aincrad-Floor-2-dungeon-4.jpg). Le texte articule champ, arche, corridor de falaises, point Autumnreach Chasm, pont puis embranchement vers la tour ou Emberglade Gorge. Le [guide des points de transfert](https://itemlevel.net/world-of-aincrad-floor-2-all-quests-waypoints-location/) et le [guide des zones du 2ᵉ](https://itemlevel.net/world-of-aincrad-floor-2-mob-locations-drops-tips/comment-page-1/) sont lisibles seulement dans l'index de recherche ; ils ajoutent Vespid Vale et décrivent un dédale au pied de la tour, sans carte totale ni visuels rendus. Comparer la lisibilité d'un chemin guidé par un repère vertical malgré les écrans de relief. Ces toponymes, le coloris automnal et les tracés appartiennent au jeu arrêté ; aucune preuve d'Urbus, Taran, Marome ni d'un pont du 002-v1. Aucun cap, dimension, visite ou licence de republication.
+
+**Complément de version F164 (FMCSTUDIOFIX).** Les [notes du 13 novembre 2026](https://saominecraft.com/us/news/320-a-400-joueurs-de-plus) du même créateur stipulent que le déblocage des plateaux se fait désormais par les quêtes, et non par le seul achèvement d'un donjon. Les quêtes 36 du 1ᵉʳ et 28 du 2ᵉ sont explicitement associées au déblocage suivant ; un portail à la fin du donjon Kobold ramène au 1ᵉʳ. Le 2ᵉ compte 25 postes d'artisanat et 41 marchands/forgerons dans cette version, répartis sans plan. Les correctifs signalent rebord de falaise, remontée du baobab, stèles et GPS de quête au 2ᵉ ; au 3ᵉ un messager suit un chemin et une arène est instanciée. Aucun de ces passages de jeu ne démontre une liaison continue entre les plateaux du roman. La [vue de couverture de la mise à jour](https://api.saominecraft.com/uploads/news/news-1794606506899-60161450.webp) montre un passage de ville pavé entre façades colorées et lanternes, plantes et relief des corniches ; sans cartouche il n'est pas attribué à Urbus, Taran ni Zumfut. Aucun fichier copié, aucune visite ; variante du même serveur.
+
+**F164 · lecture élargie du guide de quêtes indexé (FMCSTUDIOQUEST).** Le [tableau des quêtes](https://saominecraft.wiki.gg/wiki/Quests/Aincrad/Main), rendu textuel indexé le 30 décembre 2026, détaille pour le 2ᵉ les régions suivantes : Q4/Q20 troupeaux au sud de la montagne/Urbus, vallée des loups au nord de Kaelor, forêt Sugar et vallée des ours ; Q13.2 objet perdu au bord du lac argenté (Marome dans le contexte narratif de Q13, aucun raccord démontré). Q22 porte tissée à l'arrière de la mesa ; Q25 trois stèles et trois statues autour d'un bassin ; Q26 gorge vers Asterius, Q27–28 entrée sous une tête bovine sculptée dans la falaise. Les instructions concernent les déclencheurs du jeu, le donjon est une instance ; ni échelle, ni plan, ni emplacement relatif au Marome du roman. La consultation directe du wiki échoue toujours ; texte indexé seulement, pas d'image ni de visite. Même serveur que F164, pas une source indépendante.
+
+
 [Retour aux étages](#accès-par-étage)
 
 **Age of Aincrad · contrôle d'exclusion** — [Notice du concept du 2ᵉ, 14 mai 2017](https://www.indiedb.com/games/age-of-aincrad/images/floor-2-concept-art) : le concepteur RobinHoodPT décrit un désert de sable et de pétrole dans un ancien lit fluvial, avec Aesa comme ville principale. L'image d'origine ne s'est pas affichée. [Devlog public du 2 août 2024](https://www.patreon.com/ageofaincrad/posts/patreon-public-109319440) : l'équipe déclare avoir repris le développement en avril 2019, supprimé les anciens contenus et conçu un monde original inspiré de SAO sans adaptation de ses lieux. Les deux vues sous « June - Locations » ont été examinées : Weeping Grove, herbe et fougères au pied de grands bois couchés, silhouettes de reliefs dans le lointain, passage sous une masse sombre et végétation pendante ; le plateau n'est pas indiqué. Les liens médias temporaires ne constituent pas des références durables. Le concept ancien n'est ni un appui sur la géographie actuelle de ce jeu, ni une piste pour localiser Urbus/Marome/Taran ; aucune nouvelle proposition ou cote retenue.
@@ -419,6 +453,18 @@ La carte de surface montre une masse boisée dominante ; le lac à gauche se pro
 **Contrôle** — [Dossier de l’étage](../../etages/003.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
 
 [Retour aux étages](#accès-par-étage)
+
+### F172 · Parcours d'un défilé et labyrinthe orthogonal
+
+**Variante** · World of Aincrad (Roblox), guide de Margareth Su, carte de Synatiss · septembre 2023<br>
+[Accès au donjon](https://itemlevel.net/world-of-aincrad-floor-3-dungeon-location/) · [Quatre points de transfert](https://itemlevel.net/world-of-aincrad-floor-3-miniboss-waypoint-location/) · [Carte du labyrinthe](https://itemlevel.net/world-of-aincrad-floor-3-dungeon-maze-solution/)
+
+Le chemin décrit mène parmi des falaises à une rivière, un pont, des ruines et une bifurcation vers une grotte cristalline ou une montée sinueuse vers une tour ; un autre point de transfert est situé au bout d'un chemin longeant un lac et une chute. Dans la [carte du labyrinthe attribuée à Synatiss](https://media.itemlevel.net/wp-content/uploads/2023/09/05204034/World-of-Aincrad-3-dungeon-maze-map-1.png), carrefours élargis et couloirs orthogonaux forment un réseau avec impasses, boucles et une trajectoire annotée du bas gauche au haut droit de la **feuille**, pas du plateau. La [vue du couloir](https://media.itemlevel.net/wp-content/uploads/2023/09/05204047/World-of-Aincrad-3-dungeon-maze-map.jpg) montre supports massifs, arcs successifs, dalles et éclairage bleu. Les deux images ont été réellement vues le 30 décembre ; les images du guidage extérieur n'ont pas été rendues.
+
+**Usage proposé** — Comparer la lisibilité d'une voie principale irrégulière bordée de branches et d'un réseau de labyrinthe séparé, sans reprendre la route ni le plan.<br>
+**Limite** — Variante d'un jeu de fans de 2023, aujourd'hui annoncé arrêté (FWARBLX). Le guide précise que la carte n'est pas exactement fidèle et que le boss n'était pas encore ajouté. Le nord, l'échelle et la connexion de la tour au Zumfut narratif ne sont pas établis. Droits de reproduction non établis, aucune copie ni visite. Les trois articles décrivent le même état du jeu.
+
+**Contrôle** — [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Dossier 003](003.md). Une [notice VRChat différente de Sіnon](https://search.vrcwwt.com/worlds/wrld_ac803ac5-a4dc-46a6-b7ea-de47ad373ffb/) date du 17 août 2023, reconstruction explicitement dérivée d'Integral Factor ; sa vignette n'a pas été rendue. Elle ne confirme pas la carte Roblox.
 
 ## Étage 004
 
@@ -520,6 +566,18 @@ Une eau claire, des paliers de rive sous de grands arbres et des vestiges noyés
 
 **Contrôle** — [Progressive 4 · Scherzo JP](https://booklive.jp/product/index/title_id/382778/vol_no/004) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005) · [Planche traduite · 5](https://x.com/Niono_beater/status/2067920911773094020) · [D81](../divergences.md#d81) · [D199](../divergences.md#d199)
 
+### F168 · Îlots de parcours aérien
+
+**Écarter** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 5ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_57db25f0-e7c5-47c2-a08c-49d65d04d340.png)
+
+Vue oblique d'îlots suspendus à volumes de roche, arbres et petits éléments de franchissement disjoints ; une cascade descend sous un îlot. Parois beige du monde de jeu en arrière-plan.
+
+**Usage proposé** — Ne pas reporter la fragmentation du disque ; motif facultatif de jeu distinct seulement.<br>
+**Limite** — V5 aérien incompatible avec le terrain de Karluin, les ruines, mines et catacombes attestées. Le texte de la carte annonce un parcours de sauts ; aucune géométrie canonique. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/005.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ### F105 · Place marchande et arcades
@@ -612,6 +670,18 @@ Une traversée sombre entre des rives lumineuses accompagne des descriptions de 
 
 **Contrôle** — [Progressive 7 · Rhapsodie I JP](https://booklive.jp/product/index/title_id/382778/vol_no/007) · [Progressive 8 · Rhapsodie II JP](https://booklive.jp/product/index/title_id/382778/vol_no/008) · [Planche traduite · 7](https://twitter.com/sao_wikia/status/1527748843558797313) · [D94](../divergences.md#d94)
 
+### F169 · Sous-bois fleuri avec abri
+
+**Détail** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 7ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_9df4ce58-ae37-4d1c-a0af-4909ae1bcda5.jpeg)
+
+Troncs sombres et canopée rose dense, prairie fleurie et petite structure centrale à toit plat soutenu par un poteau, éclairage ponctuel.
+
+**Usage proposé** — Comparer une ambiance de halte sous une canopée fleurie, sans transfert du climat ou des plantations.<br>
+**Limite** — Le texte du projet décrit des cerisiers ; le roman ne place pas cette clairière, cet arbre ni cet abri et distingue deux routes, forêt et plage. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/007.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 008
@@ -664,6 +734,18 @@ Un passage sombre traverse une grande surface orangée. La notice mentionne une 
 
 **Contrôle** — [Progressive 6 · Canon II JP](https://booklive.jp/product/index/title_id/382778/vol_no/006) · [Progressive 3 EN · Barcarolle](https://yenpress.com/titles/9780316348836-sword-art-online-progressive-3-light-novel) · [D89](../divergences.md#d89)
 
+### F170 · Îlots sableux séparés par l'eau
+
+**Variante** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 9ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_ac1f5e16-8bb2-48ce-b975-6a07f09ddd97.png)
+
+Étendue d'eau bleue avec plusieurs îlots sableux bas, arbres épars et édicule à étages rouges et clairs sur l'îlot central ; aucune rive continentale visible.
+
+**Usage proposé** — Comparer les seuils de débarquement et la silhouette distante d'îlots, en variante aquatique.<br>
+**Limite** — La traversée à la nage est une règle de cette carte. Le passage japonais situe un lac navigable près de la capitale, pas un archipel de mer. Aucun nord, cote ou raccord à la capitale. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/009.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 010
@@ -683,6 +765,30 @@ La page associe neige, sapins, un lac gelé et une source chaude au nord de Fros
 **Limite** — Le témoignage du roman sur un étal ne renseigne ni le climat ni le profil de la ville. La bêta et le nom du bourg de ce jeu restent séparés.
 
 **Contrôle** — [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [G1 · Aria EN](../lectures.md#concordance-des-exemplaires) · [Progressive 5 · Canon I JP](https://booklive.jp/product/index/title_id/382778/vol_no/005)
+
+### F171 · Salle d'arène sombre et sol clair
+
+**Variante** · Samtiaka / Minecraft Bedrock · texte et image<br>
+[Projet V6, 11 août 2025](https://www.curseforge.com/minecraft-bedrock/maps/sword-art-online-mc) · [Vue exacte du 10ᵉ](https://media.forgecdn.net/attachments/description/1287300/description_b5b38311-2b4d-4fbc-8621-545eeb21b295.jpeg)
+
+Salle polygonale d'aspect fermé, mur de pierre sombre percé de grandes baies noires séparées par supports, sol clair à carré central, plafond non lisible.
+
+**Usage proposé** — Comparer le contraste entre sol clair et enceinte sombre pour une salle de défi autonome.<br>
+**Limite** — Le 10e est le terminus propre à cette carte de dix niveaux. Le narrateur de la bêta ne rencontre pas le boss du 10e ; aucune identité avec le château des Mille Serpents, aucun plan d'accès. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
+
+**Contrôle** — [Fiche et passages de référence](../../etages/010.md).
+
+### F177 · Terrain érodé et lande sombre, projet de 2013
+
+**À revoir** · Draulon / Cardinal Games, Age of Aincrad · texte de développement<br>
+[The Terrain Update, 24 novembre 2013](https://www.moddb.com/games/age-of-aincrad/news/the-terrain-update)
+
+Le concepteur décrit un terrain de travail sous Unity avec érosion et reliefs fluviaux, dont une lande en préparation et une ambiance assombrie. La carte carrée est un support de concept pour un plateau circulaire envisagé. Le texte part d'un diamètre supposé de 20 km au premier étage (incompatible avec les 10 km du roman), puis mélange réduction de 50 % et rayon annoncé de 9,25 km. **Ne pas utiliser ces dimensions.**
+
+**Usage proposé** — Examiner seulement le contraste d'une lande érodée avec un terrain plus vert, si le concept devient consultable.<br>
+**Limite** — Prototype ancien indépendant, réorientation ultérieure, quatre liens de plan et vues non rendus le 30 décembre 2026. Aucune forme du relief, pente, orientation ou échelle observée ; aucune licence de réutilisation établie, pas de copie des images ou du moodboard. Hors notes et non admissible avant révision.
+
+**Contrôle** — [010](../../etages/010.md) · [Aria](../sources/aria.md) · [Structure commune](../chateau.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -819,6 +925,26 @@ Ce jeu de rôle de lecteurs imagine un marché près de vestiges, dans un enviro
 **Limite** — Le site marque cette description comme inventée. Ni cité nommée, ni orientation, ni lien avec une forteresse du premier SAO.
 
 **Contrôle** — [Autre source de la fiche](https://w.atwiki.jp/saop/pages/416.html)
+
+### F178 · Cité de production et trois cheminées
+
+**Variante** · Agent 94 · *Merchant Prince of Aincrad*, chapitres 3 et 4, passages indexés en anglais<br>
+[Chapitre 4](https://www.fanfiction.net/s/13800080/4/Merchant-Prince-of-Aincrad) · [Chapitre 3](https://www.fanfiction.net/s/13800080/3/Merchant-Prince-of-Aincrad)
+
+Grande ville de commerce et de production de métal, trois cheminées au centre, rareté de végétation et rivière souterraine dans cette réécriture. La ville occuperait tout l'étage.
+
+**Usage proposé** — Comparer une architecture de production à dominante minérale, sans couvrir nécessairement le disque.<br>
+**Limite** — Fiction libre, pas de preuve canonique, ni carte visible ; ouverture du chapitre 4 non rendue et aucun droit de reprise établi. Les deux chapitres appartiennent au même témoin. Les autres variantes (lande de nuit, marché en milieu aride) restent distinctes.
+
+### F179 · Sol de feu et couverture fongique
+
+**Variante** · Reis123 · *Shattered: A SAO Tale*, chapitres 109 et 111, passages indexés en anglais<br>
+[Chapitre 109](https://icantbelieveitsnotao3.org/works/79705116/chapters/210559836) · [Chapitre 111](https://secure.ao3.org/works/79705116/chapters/210560116)
+
+Arbres et lignes de feu traversant le sol ; une voie permet de rejoindre Firestarter depuis le haut de l'escalier. Une couche de champignons clairs et rouges se découvre sous le terrain. Le récit nomme le 15ᵉ ; la scène ne confirme ni un volcan, ni une configuration permanente.
+
+**Usage proposé** — Comparer le contraste du sol et des voies sûres sans reprendre les événements.<br>
+**Limite** — Fiction explicitement divergente, pas de carte visible, page du chapitre 111 redirigée ; extraits indexés seulement. Les deux chapitres ne sont pas indépendants. Droit de réutilisation non établi.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -1056,6 +1182,18 @@ Le guide étend les pièges et les itinéraires de type labyrinthe à l’ensemb
 **Limite** — Le texte japonais appuie les marais et les pièges. Il ne chiffre pas la proportion de zones accessibles ou sèches.
 
 **Contrôle** — [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+### F175 · Carte de secteurs et halte intermédiaire
+
+**Variante** · Francesco Naletto (Hisukurifu) · GAO, jeu 2D de fans déclaré assisté par IA, 1ᵉʳ décembre 2026<br>
+[Notice du créateur](https://hiisukurifu.itch.io/gao) · [Carte du 25ᵉ Lanternfall](https://img.itch.zone/aW1nLzMzMTIzOTczLnBuZw%3D%3D/original/kw4gH8.png) · [Halte du labyrinthe](https://img.itch.zone/aW1nLzMzMTIzOTY5LnBuZw%3D%3D/original/%2FATF2k.png)
+
+La carte visible distingue Lanternfall, Upper galleries, Stillwater avec bassin, Lower workings, the Breach et un labyrinthe à couloirs orthogonaux, avec une zone sûre signalée. Des passages minces séparent les secteurs irréguliers. La seconde capture montre un foyer circulaire dans un élargissement du corridor ; son étage n'est pas indiqué.
+
+**Usage proposé** — Comparer la lisibilité des seuils et d'une halte à l'intérieur d'un dédale.<br>
+**Limite** — Le créateur annonce neuf plateaux faits à la main et 91 produits par une graine, sans identifier le statut du 25ᵉ. Ni ces noms, ni l'orientation de l'écran, ni le bassin ou les jonctions n'établissent le plan de Giltstein. Jeu non lancé, aucune image ou donnée copiée. Les crédits CC0 d'éléments tiers ne valent pas licence de tous les éléments du jeu.
+
+**Contrôle** — [SAO 22 JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · F053.
 
 [Retour aux étages](#accès-par-étage)
 
