@@ -10,6 +10,8 @@ from pathlib import Path
 import struct
 import zlib
 
+from ateliers_004 import SCENES_004
+
 
 def lire(nom):
     return json.loads(nom.read_text(encoding="utf-8"))
@@ -60,6 +62,8 @@ def verifier_chantiers(art,monde,nom):
     d=lire(monde/f"quartiers_{nom}.json")
     if d["format"]!="aincrad.quartiers/1": raise ValueError("Format des quartiers")
     modeles={a.stem:relever_modeles(a) for a in (art/nom).glob("*.glb")}
+    if nom=="rovia" and set(d["chantiers"])!=set(SCENES_004.values()):
+        raise ValueError(f"Sources de Rovia non raccordées · {sorted(set(d['chantiers'])^set(SCENES_004.values()))}")
     pris=set()
     limites=set()
     poses=0

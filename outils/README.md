@@ -191,6 +191,25 @@ La première commande affiche les versions locales concernées et la taille réc
 - Conserver les sources modifiables qui permettent de refaire le résultat, les outils réutilisés, les licences, la documentation des mesures et les originaux uniques. Garder intactes les captures personnelles et la copie active de chaque autre agent.
 - Pour lire à nouveau une référence utilisée, appeler `image_privee(fonds, identifiant, revision)` dans [references.py](audit/references.py). La fonction lit le catalogue et l’image au même commit, puis contrôle la taille et l’empreinte SHA-256 avant de transmettre les octets. Avec `fonds=None`, indiquer les 40 caractères du commit et utiliser une session GitHub CLI autorisée. Avec une copie Git privée, le fichier peut rester hors de l’arborescence extraite. Pour un lecteur externe, `python -B outils/audit/references.py --lire AJ12-0840000 --revision b758d43a89165a704f05bdb4920448dd1d818f7a` produit le même flux binaire à consommer directement. Garder les références et les comparaisons privées.
 
+## Construire les paysages du 004
+
+[Le registre du 004](plateau/ateliers_004.py) relie chaque recette à une scène éditable. [L’atelier](plateau/produire_004.py) reconnaît les dépendances Python des recettes. Après une modification de pilotis, inspecter la liste proposée puis lancer les travaux dans la copie du chantier. Utiliser Python 3.11 avec NumPy, SciPy, Pillow et Shapely 2.1 ou ultérieur, Blender 4.5 LTS et Godot 4.8. Les temporaires suivent TMP et TEMP sur le volume du projet.
+
+```powershell
+python -B outils/plateau/produire_004.py
+python -B outils/plateau/produire_004.py --simuler --depuis outils/plateau/rovia_pilotis.py
+python -B outils/plateau/produire_004.py --blender $blender --godot $godot --depuis outils/plateau/rovia_pilotis.py
+python -B outils/plateau/produire_004.py gondoles lieux --blender $blender --godot $godot
+```
+
+Sans sélection, la première commande [vérifie](plateau/verifier_quartiers.py) les registres, poses, maillages, paliers et secteurs. `lieux` déplace les départs et chemins d’essai indépendamment du terrain. `terrain` rebâtit aussi les rives, le fond de carte et les recettes des volumes. `granit` reconstruit les vingt niveaux de la tour. `--tous` combine ces opérations et **remplace les sources Blender concernées**. Pour conserver une sculpture manuelle, réexporter directement sa source puis contrôler les appuis et les limites de lot.
+
+```powershell
+& $blender --background --factory-startup --threads 2 --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Gondoles.blend .
+```
+
+L’ordre des travaux est séquentiel. Les écritures partagent le registre des quartiers. Le calcul des dépendances porte sur les imports locaux, y compris les fonctions empruntées à une autre recette. Pour un changement du dessin des voies, de fichiers de données ou de ressources référencées par leur nom dans une chaîne de caractères, choisir les lots à la main. Le fond de carte et les deux semis se comparent aussi en lecture seule avec `--verifier` sur [rovia_plan](plateau/rovia_plan.py), [rovia_berges](plateau/rovia_berges.py) et [rovia_carte](plateau/rovia_carte.py). Contrôler ensuite les trajets voisins dans les deux sens et revoir la matière, les cadrages et les abords en jeu.
+
 ## Essais Windows en arrière-plan
 
 **Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.

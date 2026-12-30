@@ -9,6 +9,8 @@ import bpy
 
 ICI = Path(__file__).resolve().parent
 ROOT = ICI.parents[1]
+sys.path.insert(0,str(ICI))
+from ateliers_004 import SCENES_004
 sys.path.insert(0,str(ICI.parent/"horunka"))
 from source_blender import enregistrer_source
 from blender import materiau
@@ -20,23 +22,7 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Sylve": "zumfut", "Zumfut": "zumfut", "Defile": "zumfut", "Camps003": "zumfut", "Bois003": "zumfut", "Dessell": "zumfut", "Anse": "zumfut", "Porche003": "zumfut",
           "TourSombre": "sombre",
           "TourGranit": "granit",
-          "Pavillon": "rovia", "Gondoles": "rovia", "Corniches": "rovia", "Canopee": "rovia",
-          "Balcon004": "rovia",
-          "Oratoire004": "rovia",
-          "Amarres004": "rovia",
-          "Goulets004": "rovia",
-          "Squares004": "rovia",
-          "Negoces004": "rovia",
-          "Ramees004": "rovia",
-          "Parvis004": "rovia",
-          "Rues004": "rovia",
-          "Usco": "rovia",
-          "Yofel": "rovia",
-          "Chantier004": "rovia",
-          "Transfert004": "rovia",
-          "Quais004": "rovia",
-          "Ponts004": "rovia",
-          "Maisons004": "rovia",
+          **dict.fromkeys(SCENES_004.values(), "rovia"),
           "Passages": "passages", "Seuils001": "seuils_001",
           "Palais001": "interieurs_001", "Douves001": "interieurs_001",
           "Eglise001": "interieurs_001",

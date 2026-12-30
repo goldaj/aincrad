@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from fabrique_blender import *
 
 
-def coque(o,teinte="17314d",pont="aa5636",largeur=.575,longueur=2.42,proue=.91):
+def coque(o,teinte="17314d",pont="aa5636",largeur=.575,longueur=2.42,proue=.91,ivoire=False):
     """Deux ceintures de listons suivent la tonture. L'avant regarde vers -Z."""
     n=26
     def membrure(t,h,flanc):
@@ -42,7 +42,15 @@ def coque(o,teinte="17314d",pont="aa5636",largeur=.575,longueur=2.42,proue=.91):
         w=abs(membrure(v,.84,1).x)
         o.taille_douce(q,(2*w,.1,.326),"b87542",BOIS,k=0,coupe=.019)
         for i in (-1,1): o.poutre(q-X*w+Z*(i*.138)+Y*.046,q+X*w+Z*(i*.138)+Y*.046,.016,OR,LAITON)
-        o.taille_douce(q+Y*.069,(w*1.41,.057,.261),"87383c",ÉTOFFE,k=0,coupe=.024)
+        soie = "f1dec0" if ivoire else "87383c"
+        o.taille_douce(q+Y*.069,(w*1.41,.057,.261),soie,ÉTOFFE,k=0,coupe=.024)
+        for i in (-1,1):
+            # Galon tissé et trois boutons dans le creux de l'assise.
+            b=q+Y*.098+X*(w*.612*i)
+            for x in (-.013,.013):
+                o.poutre(b+X*x-Z*.108,b+X*x+Z*.108,.006,"c18844",ÉTOFFE)
+            for z in (-.071,.0,.071):
+                disque(o,b+Z*z,Y,.01,.004,OR,LAITON,7)
     # Proue inspirée de l'iris d'eau. Une volute en laiton masque la tête
     # de l'étrave, avec deux lames recourbées de part et d'autre du bois.
     p=membrure(1.,.43,0.)
@@ -56,6 +64,24 @@ def coque(o,teinte="17314d",pont="aa5636",largeur=.575,longueur=2.42,proue=.91):
                  [.01,.018,.024,.009],"f4cf77",LAITON,7)
     o.boule(t-Y*.126+Z*.017,(.043,.061,.041),"2c9ea4",ÉMAIL,10,5)
     anneau(o,t-Y*.128+Z*.028,X,Y,.051,.011,OR,LAITON,14,rayon_v=.069)
+    # Deux brins d’iris incrustés dans la pointe. Le fil clair reste visible
+    # assis, même lorsque la partie basse de la coque passe sous le reflet.
+    for s in (-1,1):
+        col="266c72" if ivoire else "30b6b0"
+        axe=[membrure(.374+.558*i/16,.958,s)-X*s*.027+Y*.012 for i in range(17)]
+        o.courbe(axe,.013,OR,LAITON,6)
+        for j in (4,8,12):
+            b=axe[j]
+            avant=(axe[j+1]-axe[j-1]).normalized()
+            delta=point(-s*.055,.032,.008)
+            o.courbe([b-avant*.059,b+delta,b+delta*1.34+avant*.093],
+                     [.006,.024,.004],col,ÉMAIL,7)
+            o.boule(b+Y*.009,(.014,.016,.014),"fce9c0",ÉMAIL,7,4)
+        brin=t+Z*.041-Y*.081
+        o.courbe([t-Y*.189,brin+X*s*.063,brin+X*s*.096+Y*.064,brin+X*s*.085+Y*.113],
+                 [.011,.023,.013,.002],col,ÉMAIL,7)
+        o.courbe([t-Y*.189,brin+X*s*.058+Z*.016,brin+X*s*.086+Y*.079+Z*.009],
+                 [.006,.007,.002],OR,LAITON,5)
     a=membrure(-1.,.36,0.)
     o.poutre(a,a+Y*.398,.092,pont,BOIS)
     o.boule(a+Y*.417,(.064,.092,.064),OR,LAITON,8,4)
@@ -73,7 +99,7 @@ def gondoles(sortie):
                               ("Ardoise","13283b","80463b",.654,3.257,1.31),
                               ("Cinabre","68272a","965039",.589,2.86,1.04)]:
         o=g.lot("gondoles",nom,"Barques",True)
-        coque(o,col,bois,w,l,h)
+        coque(o,col,bois,w,l,h,nom=="Nacre")
         g.ajouter("gondoles",o)
     g.finir((0,0,0),5.,barque=True)
 
@@ -81,66 +107,11 @@ def gondoles(sortie):
 def main():
     args=sys.argv[sys.argv.index("--")+1:]
     sortie=Path(args[0]).resolve()
+    from ateliers_004 import module
+    from importlib import import_module
     for nom in args[1:] or ["gondoles"]:
-        if nom=="gondoles": gondoles(sortie)
-        elif nom=="balcon":
-            from rovia_balcon import balcon
-            balcon(sortie)
-        elif nom=="palais":
-            from rovia_palais import palais
-            palais(sortie)
-        elif nom=="ponts":
-            from rovia_ponts import ponts
-            ponts(sortie)
-        elif nom=="quais":
-            from rovia_quais import quais
-            quais(sortie)
-        elif nom=="place":
-            from rovia_place import place
-            place(sortie)
-        elif nom=="chantier":
-            from rovia_chantier import chantier
-            chantier(sortie)
-        elif nom=="rues":
-            from rovia_rues import rues
-            rues(sortie)
-        elif nom=="usco":
-            from rovia_usco import usco
-            usco(sortie)
-        elif nom=="yofel":
-            from rovia_yofel import yofel
-            yofel(sortie)
-        elif nom=="parvis":
-            from rovia_parvis import parvis
-            parvis(sortie)
-        elif nom=="ramees":
-            from rovia_ramees import ramees
-            ramees(sortie)
-        elif nom=="negoces":
-            from rovia_negoces import negoces
-            negoces(sortie)
-        elif nom=="squares":
-            from rovia_squares import squares
-            squares(sortie)
-        elif nom=="goulets":
-            from rovia_goulets import goulets
-            goulets(sortie)
-        elif nom=="amarres":
-            from rovia_amarres import amarres
-            amarres(sortie)
-        elif nom=="oratoire":
-            from rovia_oratoire import oratoire
-            oratoire(sortie)
-        elif nom=="canopee":
-            from rovia_canopee import canopee
-            canopee(sortie)
-        elif nom=="pavillon":
-            from rovia_pavillon import pavillon
-            pavillon(sortie)
-        elif nom=="corniches":
-            from rovia_corniches import corniches
-            corniches(sortie)
-        else: raise ValueError(f"Chantier de Rovia inconnu · {nom}")
+        fabriquer = gondoles if nom == "gondoles" else getattr(import_module(module(nom)), nom)
+        fabriquer(sortie)
 
 
 if __name__=="__main__":
