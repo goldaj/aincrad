@@ -1044,6 +1044,10 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Assistant, 19 h 59 UTC · 004** — Conserve les évolutions du 001 et les parcours libres. Le lanceur régional vérifie le changement de plateau, les plans, les itinéraires dans les deux sens et les paliers du 004. Les sondes de marche communes signalent le lieu précis des premiers appuis perdus. Elles ont permis de dégager le chenal au pied de la butte, d’adoucir le quai sud et de dégager l’accès du treuil. Relecture depuis le fleuve, sur l’aqueduc, sur le quai, devant la tour et au retour. Vérification du trajet complet sur un export indépendant.
 
+- **Assistant, 20 h 17 UTC · 004** — Confirme le trajet continu du premier au quatrième plateau et le retour sur l’export intermédiaire du quai de granit. Les 640 contrôles passent. Les modifications suivantes à Yofel imposent de reprendre l’essai sur la version livrée.
+
+- **Assistant, 21 h 13 UTC · 004** — Salons sur les arcades, bains ouverts vers la plage et front de brume sur la route du lac. Le lecteur local rapproche l’étude de la carte et la capture sans les confondre avec une référence officielle. Contrôle du couchant, des deux rives, du retour de 198 m à pied et de la sortie du brouillard tous les 20 m en barque. Un galet a été déplacé et les cimes prennent la brume de leur falaise. La priorité basse est maintenue. Suite du château par le perron et le hall.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

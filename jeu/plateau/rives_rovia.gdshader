@@ -3,6 +3,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 // UV.x et UV.y sont des distances signées, en mètres, et restent continues
 // aux changements de résolution. La pierre aussi est projetée en mètres.
 #include "res://rendu/matiere.gdshaderinc"
+#include "res://plateau/brumes_rovia.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 varying vec3 monde;
@@ -103,4 +104,5 @@ void fragment() {
 	ROUGHNESS=mix(.894,.35,humide);
 	AO=.338+.662*ao;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 }

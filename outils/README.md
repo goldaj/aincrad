@@ -79,6 +79,14 @@ python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Com
 
 Le lecteur vérifie l’empreinte du fichier source dans le catalogue et refuse une capture prise dans le répertoire des références. Les chemins relatifs des captures partent de la séance. Consigner le champ vertical, la lumière, le profil et le mode de déplacement. Vérifier également l’approche et le contrechamp. Une comparaison directe reste nécessaire après les contrôles géométriques.
 
+Pour les cartes du projet qui portent quatre études peintes, le même lecteur accepte `--etude`. La gauche correspond au quart choisi de la planche de travail. Cette planche n’est pas une illustration de l’œuvre. Le cadre de droite contient la capture entière au même format 16/9. Aucun recadrage des fichiers sur disque. Le mode privé ci-dessus conserve ses propres vérifications du manifeste.
+
+```powershell
+python -B outils/plateau/rapprocher.py docs/cartes/004-v1/ambiances.webp "$seance\quatre.json" "$seance\Cadrages.html" --etude
+```
+
+La séance est une liste JSON. Chaque entrée donne `titre`, `quart` parmi NO, NE, SO et SE, `repere` entier unique, `image` vers un PNG local, `vue` avec la position et la lumière, `note` sur les correspondances et écarts, `lecture` et `lien` HTTPS pour le dossier de référence. Copier les images à conserver dans le dossier de la séance avant de retirer les essais. La page et ses captures restent hors du dépôt.
+
 ### Retrouver ces angles dans le jeu
 
 [Le parcours du premier plateau](plateau/regards.json) ordonne les vues en sept chapitres. Chaque station nomme sa pose de [surface](plateau/cotes.json) ou du passage, ses images de référence, un repère V2 et la façon de l’approcher. Un même angle peut servir à deux références, comme aux gradins. Le lecteur accepte `--visite outils/plateau/regards.json`. Ajouter alors à chaque paire du fichier de séance le champ `"station": "corniche_55"` avec l’identifiant correspondant. Pour une vue de contrôle prise depuis un autre endroit, comme `"station": "iris_55"`, ajouter aussi `"complement_de": "lame_55"` avec l’identifiant de la vue principale de la même source. Le bouton **Autres angles** rend ces paires supplémentaires visibles.

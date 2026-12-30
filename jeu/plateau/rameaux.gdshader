@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
+#include "res://plateau/brumes_rovia.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 // Les pousses sont plissées et ancrées à leurs branches. Les normales
 // du bouquet maintiennent sa forme en le regardant depuis le dessous.
@@ -57,4 +58,5 @@ void fragment() {
 	EMISSION=feuilles*(.093-.052*soir);
 	ROUGHNESS=.961;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 }

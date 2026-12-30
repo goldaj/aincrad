@@ -4,6 +4,8 @@ render_mode cull_disabled, specular_disabled;
 #include "res://plateau/flore_relief.gdshaderinc"
 #include "res://plateau/flore_pays.gdshaderinc"
 #include "res://plateau/flore_racines.gdshaderinc"
+#include "res://plateau/brumes_rovia.gdshaderinc"
+uniform bool au_bord_des_lacs=false;
 uniform sampler2D feuillage : source_color,filter_linear_mipmap,repeat_disable;
 uniform sampler2D ramures : source_color,filter_linear_mipmap,repeat_disable;
 uniform sampler2DArray pigments : source_color,filter_linear_mipmap,repeat_enable;
@@ -94,4 +96,5 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD=.213;
 	ROUGHNESS=.96;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	if (au_bord_des_lacs) FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 }

@@ -12,6 +12,7 @@ uniform float vent=1.;
 uniform int qualite=2;
 uniform vec3 soleil;
 uniform vec4 sillage;
+#include "res://plateau/brumes_rovia.gdshaderinc"
 varying vec3 monde;
 
 void vertex() {
@@ -186,6 +187,28 @@ void fragment() {
 	vec3 souterrain=vec3(.002,.021,.047)+.293*image+.92*retour
 		+vec3(.037,.278,.303)*(.43*ligne*claire+bord+.93*ecume);
 	couleur=mix(couleur,mix(souterrain,vec3(.015,.083,.121),smoothstep(29.,139.,d)),profondeur);
+	float miroir_des_iles=clamp(lac_blanc(CAMERA_POSITION_WORLD)+.741*eau_du_croissant(CAMERA_POSITION_WORLD),0.,1.);
+	if (miroir_des_iles>.001 && profondeur<.01) {
+		// Un ciel plus clair se reflète dans les rides longues. Dos à
+		// l’astre, l’eau reprend les bleus et les violets de l’autre rive.
+		float couchant=max(.0,dot(normalize(axe.xz+vec2(.0001)),normalize(soleil.xz)));
+		float reflet_rose=pow(couchant,5.);
+		vec3 frange=mix(vec3(.224,.527,.833),vec3(.267,.254,.489),soir);
+		vec3 cuivre=mix(vec3(.741,.889,1.),vec3(1.088,.549,.287),soir);
+		vec3 nacre=mix(frange,cuivre,.164+.541*reflet_rose+.093*rides.y);
+		float des_iles=smoothstep(.17,.61,reflet.a);
+		float transparence=clamp(fresnel*.697+.061,.0,.722)*(1.-.629*des_iles)*miroir_des_iles;
+		couleur=mix(couleur,nacre,transparence);
+		float ruban=pow(couchant,463.)*smoothstep(.06,.91,abs(flot.x+.62*rides.y)+.261);
+		couleur+=vec3(1.,.693,.391)*soir*miroir_des_iles*(1.-.839*des_iles)*ruban*
+			smoothstep(.42,.867,1.-regard)*(.922+2.599*pow(eclat,173.));
+		float retour_horizon=smoothstep(.22,.88,d/distance_vue);
+		vec3 rive=mix(vec3(.596,.821,.993),vec3(.53,.423,.568),soir);
+		vec3 feu=mix(vec3(.651,.84,.931),vec3(.994,.563,.38),soir);
+		couleur=mix(couleur,mix(rive,feu,.52*reflet_rose),retour_horizon*lac*.883);
+		vec4 vapeur=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,vec4(.0));
+		couleur=mix(couleur,vapeur.rgb,vapeur.a);
+	}
 	ALBEDO=couleur;
 	ALPHA=1.;
 }

@@ -317,6 +317,12 @@ class Rives:
         jardin=2.24+7.76*lisse(4.,76.,-r)
         jardin=meler(jardin,10.,1.-lisse(103.,142.,np.maximum(abs(x-2610),abs(z-2690))))
         h=meler(h,meler(-1.45,jardin,lisse(5.,-2.,r)),1.-lisse(10.,20.,r))
+        # Creuser les deux bras d'eau qui passent sous les terrasses.
+        # L'escalier central reste au sec. La base du ponton garde sa cote.
+        lateral=abs(x-2610.)
+        porche=lisse(11.45,17.1,lateral)*(1.-lisse(56.85,66.1,lateral))
+        au_pied=lisse(126.,136.,z-2690.)*(1.-lisse(155.,164.,z-2690.))
+        h=meler(h,-1.47+.173*gres,porche*au_pied)
         plage=np.hypot((x-1900)*1.6,z-2730)
         sable=1.+.063*(1896.-x)+.069*gres
         h=meler(h,np.maximum(-1.2,sable),1.-lisse(98.,156.,plage))
@@ -528,6 +534,10 @@ def jardins(atlas):
         else:
             typ=rivage.choice(("Fougere","Aster","Fragon","Genet","Fetuque","Galet","Laiche"))
             e=rivage.uniform(.49,1.38)
+        # Reculer les plus grosses pierres dans l'herbe avec leur contact.
+        # Le sable offre un passage continu entre les racines et l'eau.
+        if typ=="Galet":
+            x=min(x,1892.25-1.189-.56*e)
         if hypot(x-1891.,z-2730.)<2.8: continue
         yield typ,x,z,e,e*rivage.uniform(.81,1.26),rivage.uniform(0,tau),None
 

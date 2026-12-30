@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://rendu/matiere.gdshaderinc"
+#include "res://plateau/brumes_rovia.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 varying vec3 monde;
@@ -73,4 +74,5 @@ void fragment() {
 	ROUGHNESS=mix(.923,.293,max(mouille,.47*depot));
 	AO=.586+.382*(masque.x*sx.cavite+masque.y*sy.cavite+masque.z*sz.cavite);
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 }

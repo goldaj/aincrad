@@ -127,7 +127,9 @@ figure>div::before{content:'';position:absolute;pointer-events:none;inset:0;z-in
  linear-gradient(to bottom,#7affee,#7affee) 0 var(--ay)/100% 1px no-repeat}
 button[aria-pressed=true]{color:#111720;background:#e3c88a}
 img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center}
-.zoom figure>div{cursor:zoom-out}.zoom img{transform:scale(2.5)}
+.etudes figure>div{height:auto;aspect-ratio:16/9}
+.etude{display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat}
+.zoom figure>div{cursor:zoom-out}.zoom img,.zoom .etude{transform:scale(2.5)}
 figcaption{color:#ecf0f5;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;margin-bottom:.6em}
 small,a,footer{font-weight:400;color:#a6bfce;font-size:.86em}
 a{display:inline-block;padding:.55rem 0;text-underline-offset:.25em}
@@ -149,7 +151,7 @@ function taille(on){
  large=on
  document.body.classList.toggle('zoom',on)
  $('#zoom').textContent=on?'Vue entière':'Agrandir les deux'
- if(!on) for(let img of t[index].querySelectorAll('img'))img.style.transformOrigin='center'
+ if(!on) for(let img of t[index].querySelectorAll('img,.etude'))img.style.transformOrigin='center'
 }
 function placer(evt){
  const r=evt.currentTarget.getBoundingClientRect()
@@ -157,7 +159,7 @@ function placer(evt){
  document.body.classList.add('pointe')
  document.body.style.setProperty('--ax',x+'%')
  document.body.style.setProperty('--ay',y+'%')
- for(let img of t[index].querySelectorAll('img')) img.style.transformOrigin=x+'% '+y+'%'
+ for(let img of t[index].querySelectorAll('img,.etude')) img.style.transformOrigin=x+'% '+y+'%'
 }
 for(let cadre of document.querySelectorAll('figure>div')){
  cadre.onclick=e=>{placer(e);taille(!large)}
@@ -228,12 +230,59 @@ ancre()
 </script></html>"""
 
 
-def produire(base, session, sortie, visite=None):
+def lire_etudes(planche, session):
+    """Quatre compositions d’une carte du projet, indépendantes du catalogue privé."""
+    if not planche.is_file() or planche.suffix.lower() not in (".webp", ".png", ".jpg"):
+        raise ValueError("Indiquer la planche des quatre études en premier argument")
+    quadrants = {"NO": "0% 0%", "NE": "100% 0%", "SO": "0% 100%", "SE": "100% 100%"}
+    a = escape(planche.as_uri())
+    lignes = json.loads(session.read_text(encoding="utf-8-sig"))
+    stations = set()
+    for ligne in lignes:
+        coin = ligne["quart"]
+        repere = ligne["repere"]
+        if coin not in quadrants or type(repere) is not int or repere < 1 or repere in stations:
+            raise ValueError(f"Vérifier le quart et le repère du jeu · {coin} · {repere}")
+        stations.add(repere)
+        image = (session.parent / ligne["image"]).resolve(strict=True)
+        if not image.is_file() or image.suffix.lower() != ".png":
+            raise ValueError(f"Fournir la capture PNG originale · {repere}")
+        b = escape(image.as_uri())
+        titre = escape(ligne["titre"])
+        note = escape(ligne["note"])
+        source = escape(ligne["lecture"])
+        chemin = ligne["lien"]
+        if not chemin.startswith("https://"):
+            raise ValueError(f"Lien de lecture attendu · {repere}")
+        poste = escape(ligne["vue"])
+        yield (
+            titre,
+            f"""
+<article data-station="{repere}" data-complement="non" class="etudes" hidden>
+ <h1>{titre}</h1>
+ <div class="deux">
+ <figure><figcaption>Étude du projet <small>Interprétation peinte</small></figcaption>
+ <div><span class="etude" style="background-image:url('{a}');background-position:{quadrants[coin]}"
+           role="img" aria-label="{titre} sur la planche du projet"></span></div>
+ <a target="_blank" rel="noopener" href="{a}">Voir la planche entière</a></figure>
+ <figure><figcaption>Aincrad <small>{poste}</small></figcaption>
+ <div><img decoding="async" loading="lazy" src="{b}" alt="{titre} dans le jeu"></div>
+ <a target="_blank" rel="noopener" href="{b}">Voir la capture originale</a></figure>
+ </div>
+ <p>{note}</p>
+ <a target="_blank" rel="noopener" href="{escape(chemin)}">{source}</a>
+</article>""",
+        )
+
+
+def produire(base, session, sortie, visite=None, etude=False):
     base = base.resolve(strict=True)
     sortie = sortie.resolve()
     if sortie.suffix.lower() != ".html" or sortie.is_relative_to(base) or sortie.is_relative_to(PROJET):
         raise ValueError("Garder la page locale hors des dépôts")
-    selections = list(lire(base, session, visite))
+    if etude and visite:
+        raise ValueError("Les visites annotées sont liées au catalogue. Choisir la planche ou le catalogue.")
+    selections = list(lire_etudes(base, session) if etude else lire(base, session, visite))
     if not selections:
         raise ValueError("Aucun point de vue")
     choix = "".join(f"<option>{t}</option>" for t, _ in selections)
@@ -251,5 +300,6 @@ if __name__ == "__main__":
     p.add_argument(
         "--visite", type=Path, help="Afficher les numéros de la visite et vérifier chaque association"
     )
+    p.add_argument("--etude", action="store_true", help="Lire les quatre études peintes d’une carte du projet")
     args = p.parse_args()
-    produire(args.fonds, args.seance, args.sortie, args.visite)
+    produire(args.fonds, args.seance, args.sortie, args.visite, args.etude)
