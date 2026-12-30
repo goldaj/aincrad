@@ -33,9 +33,11 @@ void fragment() {
 	float village=1.-smoothstep(76.,107.,length(p-vec2(-2580.,1160.)));
 	float halle=1.-smoothstep(13.,24.,length(p-vec2(2096.,2920.)));
 	float dessus=1.-smoothstep(129.,136.,length(p-vec2(-1080.,-4140.)));
-	float dalle=max(max(max(village,bourg),halle),dessus);
+	float marche=1.-smoothstep(14.,21.,length(p-vec2(-2580.,1160.))+2.7*(mousse-.5));
+	float seuil=1.-smoothstep(25.,33.,length(p-vec2(-1420.,-3020.))+1.9*(veine-.5));
+	float dalle=max(max(max(marche,seuil),halle),dessus);
 	float place=max(ville,dalle);
-	float pierre=max(smoothstep(3290.,3900.,p.y)*foret,bourg);
+	float pierre=max(smoothstep(3290.,3900.,p.y)*foret,max(bourg,village));
 	float piste=max(bord,place);
 	Surface sol=scan(13.,p*.272,dx*.272,dy*.272);
 	Surface argile=scan(11.,p*.245,dx*.245,dy*.245);

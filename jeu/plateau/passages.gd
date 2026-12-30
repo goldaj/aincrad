@@ -503,7 +503,7 @@ func vers_zumfut(id:int) -> void:
 		rais.shader=preload("res://plateau/rais.gdshader")
 		rais.set_shader_parameter("bruit",monde.ambiance.bruit)
 		dossier="res://art/zumfut/"
-		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant"]
+		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant","chaumes","lauzes","dessell","rives"]
 		for cle:String in lots: _preparer(cle)
 		for cle:String in lots: _charger(cle,true)
 		if not banques.has_all(lots):
@@ -513,7 +513,7 @@ func vers_zumfut(id:int) -> void:
 			return
 		foret.construire(self)
 		for cle:String in lots:
-			if cle!="sylve": _coque(banques[cle])
+			if cle not in ["sylve","chaumes","lauzes"]: _coque(banques[cle])
 		lanterne=_foyer("ffe5b6",6.,.94)
 		joueur.collision_mask=COUCHE
 		regler()

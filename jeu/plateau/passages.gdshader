@@ -156,6 +156,15 @@ void fragment() {
 		teinte*=.72+.29*marbre+.28*grain+.091*(fibres.x+fibres.y);
 		relief=vec2(.071)*fibres;
 		rug=.895;
+	} else if(lieu==-3 && (couche==8. || couche==27.)) {
+		// Paille couchée en longueur et ardoise lisse à joints décalés.
+		bool chaume=couche==27.;
+		vec2 f=UV*vec2(17.,1.6);
+		float fil=texture(bruit,f+marbre*.17).r;
+		float brin=texture(bruit,f*.138+vec2(fil*.036,.05)).r;
+		teinte*=chaume?.536+.653*fil+.43*brin:.769+.338*marbre+.092*grain;
+		relief=chaume?vec2(.418*(fil-.5),.09*(brin-.5)):vec2(marbre-.5,grain-.5)*.29;
+		rug=chaume?.844:.432;
 	} else if(couche==5. && lieu==-3) {
 		// Les plis du tronc se prolongent sur toute sa hauteur.
 		vec2 ruban=pos*vec2(.427,.066)+vec2(.073*marbre,.043*variation);

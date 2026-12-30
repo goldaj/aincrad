@@ -18,6 +18,7 @@ func verifier(c:Node) -> void:
 	Engine.max_fps=0
 	await _attendre(17)
 	_ok(passages.foret!=null and _memoire_001() and joueur.is_on_floor(),"depart")
+	_ok(passages.foret!=null and passages.foret.habitations==122,"maisons")
 	if passages.foret:
 		if "--route" in c.args: await _itineraires()
 		elif "--atelier" in c.args: await _escalier()

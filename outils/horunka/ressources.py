@@ -129,7 +129,7 @@ def verifier_traversee(art=ART):
     chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin", "urbus/tranche"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
-    chemins.extend("zumfut/"+nom for nom in ("sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant"))
+    chemins.extend("zumfut/"+nom for nom in ("sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant","chaumes","lauzes","dessell","rives"))
     profil = {
         "schema": "scene-3d/1",
         "glb": [f"art/{nom}.glb" for nom in chemins],

@@ -38,6 +38,7 @@ var courbe:=1.
 var heure:=0.
 var lectures:=0
 var nb_appuis:=0
+var habitations:=0
 
 static func destination(id:int) -> bool:
 	return id>=SEUIL and id<=DERNIER
@@ -128,6 +129,7 @@ func construire(p:Node) -> void:
 	# Dans le bois creusé, les lanternes des galeries éclairent les cernes.
 	plan.lumieres=[
 		[780.,18.,1796.,"ffca7c",15.,2.15,.0], [739.,18.,1866.,"ffc584",15.,2.17,.0],
+		[-1420.,22.1,-3020.,"6fe5ff",12.,1.418,.0], [-2580.,22.4,1160.,"ffd390",9.,.789,.0],
 		[780.,17.,1840.,"7affdb",10.,1.462,.0], [1320.,18.,4151.,"ffdd95",6.5,.57,.0],
 		[2106.3,17.4,2909.1,"ff9144",6.,2.74,2.1], [2099.,18.,2903.,"ffcb81",4.9,1.678,.0],
 		[2113.,18.7,2920.,"ffbf6a",6.3,1.46,.0], [2096.,17.1,2926.3,"ffa359",8.,1.94,1.2],
@@ -146,6 +148,7 @@ func construire(p:Node) -> void:
 		for i in 4:
 			var a:=TAU*i/4.+j*.52
 			plan.lumieres.append([821.+6.*cos(a),15.22+j*4.2,1866.+6.*sin(a),"ffd587",9.36,1.91,.0])
+	_toits(p)
 	# Réutiliser les sons locaux du bassin pour la chute et les sources.
 	for q in [Vector3(-3080.,2.,545.),Vector3(-2031.,30.,-175.),Vector3(-1954.,17.,3701.)]:
 		var son:=AudioStreamPlayer3D.new()
@@ -156,6 +159,37 @@ func construire(p:Node) -> void:
 		son.max_distance=son.unit_size*7.
 		salle.add_child(son)
 		if not p.jeu.test: son.play()
+
+func _toits(p:Node) -> void:
+	# La copie liée de Blender et l'instance du jeu partent de la même ligne.
+	# Séparer les deux villes et limiter la boîte des groupes à un quartier.
+	var quartiers:={}
+	for k in plan.batiments.size():
+		var a:Array=plan.batiments[k]
+		if a[0]!="toit": continue
+		var nord:bool=a[2]<0.
+		var cle:=("Bourg" if nord else "Lac")+str((k*7+3)%(12 if nord else 8))
+		var modele:Mesh=p.banques["lauzes" if nord else "chaumes"][cle]
+		var position:=Vector3(a[1],17.7 if nord else 19.5,a[2])
+		var axe:=Basis(Vector3.UP,-a[5])*Basis.from_scale(Vector3(a[3]/14.,1.,a[4]/11.))
+		var quartier:=Vector2i(floori(a[1]/120.),floori(a[2]/120.))
+		if not quartiers.has(quartier): quartiers[quartier]={}
+		if not quartiers[quartier].has(modele): quartiers[quartier][modele]=[]
+		quartiers[quartier][modele].append(Transform3D(axe,position))
+		habitations+=1
+	for lots:Dictionary in quartiers.values():
+		for modele:Mesh in lots:
+			var poses:Array=lots[modele]
+			var m:=MultiMesh.new()
+			m.transform_format=MultiMesh.TRANSFORM_3D
+			m.mesh=modele
+			m.instance_count=poses.size()
+			for i in poses.size(): m.set_instance_transform(i,poses[i])
+			var partie:=MultiMeshInstance3D.new()
+			partie.multimesh=m
+			partie.material_override=p.surface
+			partie.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+			salle.add_child(partie)
 
 func regler(p:Node,opt:Dictionary) -> void:
 	var source:DirectionalLight3D=p.monde.ambiance.soleil
