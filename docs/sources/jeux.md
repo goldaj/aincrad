@@ -192,6 +192,31 @@ Le [guide du 10 mai 2014, révisé le 4 août 2016](https://esegamer.com/11299) 
 
 Le guide attribue par erreur gre7 au premier niveau du phare aussi : le cartouche identifie bien le fort du roi pirate, non le phare. Les niveaux 2–6 du phare sont évoqués dans le texte, mais leurs cartes ne sont pas examinées. La baisse d'eau et l'ouverture conditionnelle du passage minier relèvent de la progression du jeu, pas d'un état permanent du relief. Les sous-niveaux ne sont pas les étages numérotés d'Aincrad. Aucun fichier copié, aucune cote ou géométrie modifiée.
 
+### Hollow Area · ruines flottantes de Pastera Gate
+
+Le [guide du 9 mai 2014, révisé le 4 août 2016](https://esegamer.com/11278) (HFPASMAP, même auteur que HFGREMAP/HFJIRMAP/HFAREMAP) donne un parcours par une place, un trésor caché, le nid et la tour. Seize cartes distinctes réellement examinées le 30 décembre 2026 (570 × 323 px) ; chaque cartouche identifie un sous-lieu de la région バステアゲートの浮遊遺跡, et la rose donne une orientation locale.
+
+| Cartouche (traduction indicative) | Vue | Observation |
+|---|---|---|
+| Place devant les ruines flottantes | [pas1](https://esegamer.com/wp-content/uploads/2014/05/pas1.jpg) | Secteurs irréguliers entourant un vide, connexions étroites. |
+| Tribune du gardien | [pas2](https://esegamer.com/wp-content/uploads/2014/05/pas2.jpg) | Réseau rayonnant avec nœud central, embranchements est/ouest. |
+| Tunnel | [pas3](https://esegamer.com/wp-content/uploads/2014/05/pas3.jpg) | Boucle irrégulière avec annexe. |
+| Couloir de fuite | [pas4](https://esegamer.com/wp-content/uploads/2014/05/pas4.jpg) | Salles orthogonales, tracés partiellement disjoints. |
+| Trésor caché | [pas5](https://esegamer.com/wp-content/uploads/2014/05/pas5.jpg) | Chambre centrale à marqueurs nombreux, traverses périphériques. |
+| Nid du dragon | [pas6](https://esegamer.com/wp-content/uploads/2014/05/pas6.jpg) | Deux anneaux emboîtés autour d'un accès central. |
+| Trône du dragon | [pas7](https://esegamer.com/wp-content/uploads/2014/05/pas7.jpg) | Salle arrondie reliée à l'ouest, tracé interne concentrique. |
+| Tour des ruines – niveau 1 | [pas8](https://esegamer.com/wp-content/uploads/2014/05/pas8.jpg) | Salle centrale et quatre chambres périphériques. |
+| Tour des ruines – niveau 2 | [pas10](https://esegamer.com/wp-content/uploads/2014/05/pas10.jpg) | Salle centrale et six salles périphériques reliées en couronne. |
+| Tour des ruines – niveau 3 | [pas11](https://esegamer.com/wp-content/uploads/2014/05/pas11.jpg) | Plan en croix à quatre branches. |
+| Tour des ruines – niveau 4 | [pas12](https://esegamer.com/wp-content/uploads/2014/05/pas12.jpg) | Axe nord-sud et quatre salles latérales via chicanes. |
+| Couloir illusoire de la tour | [pas13](https://esegamer.com/wp-content/uploads/2014/05/pas13.jpg) | Groupes disjoints sur le plan, passages conditionnels. |
+| Salle des sceaux | [pas14](https://esegamer.com/wp-content/uploads/2014/05/pas14.jpg) | Salle centrale annulaire, annexes isolées sur l'affichage. |
+| Sommet de la tour | [pas15](https://esegamer.com/wp-content/uploads/2014/05/pas15.jpg) | Petite chambre et courte branche sud. |
+| Paroi extérieure de la tour | [pas16](https://esegamer.com/wp-content/uploads/2014/05/pas16.jpg) | Couronne annulaire et excroissances régulières ; îlots en arrière-plan. |
+| Escalier des géants vers la côte | [pas17](https://esegamer.com/wp-content/uploads/2014/05/pas17.jpg) | Chemin irrégulier entre plateformes, embranchements et vides. |
+
+La carte du niveau 2 est pas10 et pas9 n'est pas présent dans l'article : aucun ajout supposé. Les transferts du couloir illusoire et du sceau sont des règles de progression, pas des passages physiques garantis. La descente vers la côte mène à Gresleef et comporte des franchissements par sauts selon le guide. Ces plans de niveaux internes, parois et ruines flottantes ne sont pas un plan numéroté du château des romans. Aucune échelle ni altitude connue, aucune image copiée.
+
 ### Hollow Area · extension de juillet 2014 et deux jardins distincts
 
 Dans [l'entretien du producteur du 24 avril](https://dengekionline.com/elem/000/000/842/842950/) (HFPROD14), le jardin de rencontre est annoncé comme une nouvelle zone comparable fonctionnellement à Arc Sophia, pas une annexe du 76ᵉ. Le [communiqué de sortie du 10 juillet](https://www.4gamer.net/games/236/G023617/20140710081/) (HFUPD14) atteste la livraison des secteurs neige/volcan, du jardin et de nouveaux donjons. Il précise aussi que les liens entre secteurs sont désormais affichés sur la carte de missions et permettent de choisir une destination de transfert. L'affichage d'un lien n'est donc pas à lui seul une attestation de route pédestre.
