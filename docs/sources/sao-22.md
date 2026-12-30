@@ -36,6 +36,10 @@ Le [22ᵉ](../cartes/022.md) est le lieu de recherche du chalet. La section 1 ja
 
 Au début du récit, le regard se porte vers la dalle supérieure. L’évocation du premier grand palier situe le [25ᵉ](../cartes/025.md) trois étages plus haut. La sortie de la ville principale, la difficulté à rejoindre l’agglomération suivante, les fosses et les marais donnent un milieu fragmenté. Les dimensions du plateau ne sont pas livrées par cet épisode. Le texte ne fait pas du chalet du 22ᵉ un voisin de ces marais.
 
+### Le chalet dans le manga japonais
+
+[BJL1 · aperçu officiel BookLive, p. 3–32](https://booklive.jp/product/index/title_id/722666/vol_no/001), relu le 30 décembre : l'accès libre va jusqu'au début de la scène intérieure, contrairement à [KCOMKISS001](https://comic-walker.com/detail/KC_004907_S/episodes/KC_0049070000100012_E), limité à une portion antérieure de la **même adaptation**. Dès p. 24, le grand sugi sert de repère local sous la maison temporairement élevée ; p. 30–31 montrent toit et seuil, puis p. 32 montre depuis un point haut deux canapés placés de part et d'autre d'une table basse rectangulaire, un fauteuil, le plancher et un vitrage quadrillé. C'est un agencement observé dans cette scène du manga : ne pas transformer la vue en plan coté ni l'attribuer automatiquement aux autres supports. [Fiche 22](../../etages/022.md) · [Registre du dessin](../cartes/022-v1/donnees/README.md).
+
 ### La forteresse sans numéro assuré
 
 Le [texte japonais, section 4](https://booklive.jp/product/index/title_id/382776/vol_no/022), indique 十何層だかに, un étage de la dizaine dont le numéro exact n’est pas remémoré. La forteresse dite souterraine, immense et humide, se trouve **dans le volume d’une montagne**, au-dessus du terrain de base. La discussion invoque la faible épaisseur disponible sous le sol. C’est une contrainte pour les coupes, sans valeur chiffrée. L’[index des lecteurs](https://w.atwiki.jp/saop/pages/452.html) concorde sur l’intervalle. La lecture anglaise est comparée en [D92](../divergences.md#d92). Aucun étage particulier ne reçoit cette citadelle.

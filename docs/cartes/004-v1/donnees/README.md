@@ -122,7 +122,7 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Depuis le débarcadère](../../index.html#004/trajet:13) | chemin | 0,24 km | Quai du canyon → Tour du sud |
 | [Le village dans la faille](../../index.html#004/trajet:14) | sentier | 0,41 km | Dernier village |
 | [La sortie vers le bois](../../index.html#004/trajet:15) | sentier | 1,71 km | Forêt des Ours |
-| [La corniche occidentale](../../index.html#004/trajet:16) | sentier | 4,16 km | Grand méandre → Village de l’ouest → Oratoire des pluies → Pins de la corniche |
+| [La corniche occidentale](../../index.html#004/trajet:16) | sentier | 4,16 km | Grand méandre → Village de l’ouest → Oratoire des pluies → Pins de la corniche  Comparaison hors canon pour cadrages seulement : [passerelle au virage](https://www.bled.si/mma/Vintgar_brosura_100x210_ENG.pdf/2024061213423241/?m=1718192552#page=2), [vue haute](https://www.vintgar.si/wp-content/uploads/2025/04/C64A5134-Edit-2-1920x1280.jpg), [vue basse de la chute](https://www.vintgar.si/wp-content/uploads/2025/04/IMG_7895-1920x1280.jpg). Aucun ajout de trajet ou chute. |
 | [Le chenal des viviers](../../index.html#004/trajet:17) | canal | 4,12 km | Viviers des collines |
 | [Montée au fanal](../../index.html#004/trajet:18) | sentier | 0,90 km | Fanal de pierre |
 | [Les deux quais privés](../../index.html#004/trajet:19) | canal | 0,62 km | Rovia |

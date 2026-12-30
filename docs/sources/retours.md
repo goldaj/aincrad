@@ -57,3 +57,19 @@ La première lecture de T5 §1940 avait apporté une forêt nocturne au 65ᵉ. E
 T2 §1525 et F2 p. 166 associent indépendamment les 65ᵉ et 66ᵉ à un labyrinthe de vieux château. L’[index japonais des labyrinthes](https://w.atwiki.jp/saop/pages/517.html) renvoie au tome 5, Kp238, et les [annotations de Phantom Bullet](https://w.atwiki.jp/swordart-online/pages/66.html) évoquent aussi un château. Ces aides de lecture servent à retrouver le passage du livre. Leur langue ne remplace pas l’original japonais.
 
 Pour la [fiche 65](../../etages/065.md), la végétation passe de deux points sur quatre à zéro dans la grille, soit **25 à 15 %** de connaissance. Seuls demeurent l’indice de bâti et l’ambiance. Faute de couvert établi, la confiance passe de **60 à 45 %**, au niveau de celle du 66ᵉ. La forêt reste dans le dossier comme variante française. [D185](../divergences.md#d185).
+
+## Relecture séquentielle du témoin T3 — §1–200
+
+200 paragraphes non vides du fichier français effectivement relus le 30 décembre 2026, sur 2 724 ; convention du registre. Le prologue §1–66 se déroule dans le monde réel (chambre d'hôpital et conversation familiale). Les métiers ou endroits possibles de Kazuto évoqués au §61 sont des suppositions du personnage, non des lieux vus dans SAO. Le chapitre 1 commence §67.
+
+**022, rêve** : §69–75, fauteuil à bascule en bois sous porche, lumière filtrée par la cime d'un cyprès, lac lointain, pelouse et cuisine. La maison est située au cœur de la forêt dans le rêve. §81–88, disparition et effondrement irréels, puis réveil explicite. Ces détails ne sont pas un nouveau plan du chalet : conserver le rapprochement déjà documenté avec le texte japonais, T1/T2 et AJ15, sans choisir espèce, saison ou géométrie à partir du seul rêve. **§89–200, monde réel** : la chambre à fenêtre au sud (§102), le jardin enneigé et son étang, le pin, le porche de la demeure familiale et le dojo situé à l'est de la chambre de la mère ne décrivent pas Aincrad. Le rappel d'Heathcliff en §198 n'est pas une description de décor.
+
+[Chalet 022](../../etages/022.md) · [Registre de lecture](../lectures.md). 200/2 724 T3 relus séquentiellement, 8 595 paragraphes/titres du corpus ODT en nouvelle passe (8 395 précédents +200). Aucun point de connaissance, mesure ou modèle changé. Suite §201–300 ; les mentions ciblées antérieures restent accessibles mais ne sont pas comptées dans cette passe.
+
+## Relecture séquentielle du témoin T3 — §201–400
+
+200 nouveaux paragraphes non vides effectivement relus le 30 décembre 2026 ; 400/2 724 au total. §201–243 : dojo, salle d'eau, porte arrière, maison familiale puis trajet vers l'hôpital, dans le monde réel. §244 distingue le 75ᵉ du jeu de l'hôpital où le personnage se réveille ; §254 remémore la destruction du château dans une lumière rouge de crépuscule, sans préciser un lieu sur un plateau. §261–278 : parcours par les collines et bâtiment médical, 17ᵉ **étage du bâtiment** (§263), pas du château. Le mobilier, les rideaux et la porte à contrôle d'accès appartiennent donc au monde réel. §279–380 : entretien et retour à la chambre terrestre, fenêtre sud confirmée au §351, éclairée par des lampadaires (§358) ; ce n'est pas la chambre du chalet.
+
+§381–386 : la perception de lumière filtrée par la forêt précède le réveil ; le §386 nomme expressément la maison forestière du 22ᵉ, mais distingue le rêve et la chambre réelle. §392 désigne approximativement les environs du 40ᵉ à propos d'un souvenir de rencontre : aucun emplacement de lit ou d'auberge n'est attesté à ce numéro. Ne pas déplacer les observations du 35ᵉ ni attribuer une localité au 40ᵉ par ce seul rapprochement. §393–400 : souvenirs sans description spatiale supplémentaire.
+
+[Chalet 022](../../etages/022.md) · [Registre](../lectures.md). 8 795 paragraphes/titres dans la passe séquentielle ODT ; aucune nouvelle mesure, source indépendante ou géométrie. Suite §401–500.
