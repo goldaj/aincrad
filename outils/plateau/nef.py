@@ -27,7 +27,7 @@ def transition(a, b, t):
 
 def largeur(z):
     """Le ruban de seuil rejoint le chemin de 5,83 m avant la dernière travée."""
-    return 2.915 + 1.942 * transition(13.13, 18.42, z) * transition(41.8, 31.72, z)
+    return 2.915 + 2.26 * transition(13.31, 16.97, z) * transition(41.8, 31.72, z)
 
 
 def courbe(points, n=8):
@@ -54,7 +54,7 @@ def tresse(o, z, contour, k, s, hauteur, interieur):
         profil = []
         for a in (-1.0, -0.752, 0.752, 1.0):
             r = p + q * (k * l * a)
-            t = z + r.z
+            t = z + r.z + 0.127 * r.x * transition(20.3, 10.11, z)
             profil.append(v(r.x * largeur(t) / 2.915, r.y, t))
         bandes.append(profil)
     for i, b in enumerate(bandes):
@@ -86,25 +86,25 @@ def entrelacs(o):
         (-2.482, 0.757),
         (-2.177, 1.301),
         (-1.234, 1.707),
-        (-0.389, 1.771),
-        (0.522, 1.372),
+        (-0.326, 1.879),
+        (0.431, 1.32),
         (1.102, 0.542),
-        (1.603, -0.343),
-        (2.043, -0.511),
+        (1.493, -0.471),
+        (1.983, -0.674),
         (2.382, -0.311),
         (2.523, 0.047),
-        (2.205, 0.533),
+        (2.264, 0.521),
         (1.612, 0.671),
-        (0.647, 0.211),
+        (0.565, 0.266),
         (-0.422, -0.411),
-        (-1.371, -0.691),
-        (-2.03, -0.567),
+        (-1.368, -0.745),
+        (-2.12, -0.507),
         (-2.467, -0.067),
     ]
     coeur = [
         (-1.831, 0.248),
-        (-1.719, 1.071),
-        (-0.819, 1.978),
+        (-1.527, 1.347),
+        (-0.857, 1.997),
         (0.238, 2.135),
         (0.777, 1.926),
         (1.191, 1.353),
@@ -126,7 +126,7 @@ def entrelacs(o):
                 [2, 2, 1, -1, -2, -2, 2, 1, -1, -2, -2, -2, 2, 2, -1, -2, 2],
                 "914c3c" if s > 0 else "975442",
             )
-            tresse(o, z, coeur, 0.113, s, [-1, -1, 1, 1, 1, 2, -2, -1, 1, 2, 1], "91504b")
+            tresse(o, z, coeur, 0.139, s, [-1, -1, 1, 1, 1, 2, -2, -1, 1, 2, 1], "91504b")
 
 
 def pierre(o, t, y0, y1, r, c, facettes=12):
@@ -160,12 +160,14 @@ def pilier(o, t, h, index):
         nuance=0.029,
     )
     pierre(o, t, mi - 0.072, mi + 0.032, 0.549, "35334f", 10)
-    haut = h - 1.865
-    pierre(o, t, mi + 0.027, haut, 0.588, "9896ae", 8)
-    saillant = h - 1.92
+    # L’olive des colonnes sous la verrière est plus basse et détachée du tailloir.
+    retrait = 0.636 if index in (5, 6, 7) else 0
+    haut = h - 1.865 - retrait
+    pierre(o, t, mi + 0.027, haut, 0.588 if not retrait else 0.526, "9896ae", 8)
+    saillant = h - 1.92 - retrait
     # Les arêtes et le joint de taille sont lisibles sur les huit faces.
     for a in range(8):
-        u = (X * cos((a + 0.5) * pi / 4) + Z * sin((a + 0.5) * pi / 4)) * 0.547
+        u = (X * cos((a + 0.5) * pi / 4) + Z * sin((a + 0.5) * pi / 4)) * (0.547 if not retrait else 0.49)
         o.fut(t + u + Y * (mi + 0.049), t + u + Y * (haut - 0.018), 0.012, 0.014, "b5b2c8", GRÈS, 5)
     tour(
         o,
@@ -189,7 +191,12 @@ def pilier(o, t, h, index):
         nuance=0.014,
         doux=0.537,
     )
-    o.taille_douce(t + Y * (h - 0.929), (1.794, 0.208, 1.842), "9292ac", GRÈS, k=2, coupe=0.023)
+    if retrait:
+        pierre(o, t, saillant + 0.927, h - 1.081, 0.463, "5a576e", 12)
+        o.bloc(t + Y * (h - 1.161), (1.411, 0.204, 1.367), NUIT, ARDOISE)
+        o.bloc(t + Y * (h - 0.938), (1.639, 0.244, 1.659), ACIER, GRÈS)
+    else:
+        o.taille_douce(t + Y * (h - 0.929), (1.794, 0.208, 1.842), "9292ac", GRÈS, k=2, coupe=0.023)
     o.bloc(t + Y * (h - 0.752), (1.389, 0.226, 1.312), NUIT, ARDOISE)
     o.bloc(t + Y * (h - 0.531), (1.203, 0.258, 1.094), ACIER, GRÈS)
     if index < 4:
@@ -233,15 +240,27 @@ def traverse(o, z, entraxe):
     for s in (-1, 1):
         o.bloc(v(7.042 * s, 11.685, z), (5.888, 0.678, 0.737), "777a90", GRÈS)
         o.bloc(v(entraxe * s, 11.047, z), (0.693, 0.684, 1.061), ACIER, GRÈS)
-        if -13 < z < -9:
-            # Deux jambes de force en retour du grand arc. Dressées contre les
-            # vitraux, elles font tourner le bandeau jusqu'aux deux bas-côtés.
-            a = v(9.767 * s, 11.761, z + 0.147)
-            b = v(9.767 * s, 9.018, z + 4.069)
-            o.poutre(a, b, 0.367, "747897", GRÈS, 0.741)
-            o.poutre(a - Y * 0.327, b - Y * 0.331, 0.399, NUIT, GRÈS, 0.188)
-            o.poutre(a + Y * 0.287, b + Y * 0.29, 0.392, MARBRE, GRÈS, 0.062)
-            o.taille_douce(b, (0.437, 0.303, 0.577), ACIER, GRÈS, coupe=0.037, k=2)
+        # Les tirants changent de pente sur trois travées. Ils reposent sur
+        # une console à la retombée du verre, sans empiéter sur le passage.
+        if -33.0 < z < -9.0:
+            debut = v(9.702 * s, 11.662, z + 0.083)
+            if z > -14.0:
+                fin = v(9.727 * s, 9.236, z + 3.646)
+                # Le premier arc monte à la clef oblique devant le tympan.
+                clef = v(7.033 * s, 12.211, z + 6.319)
+                milieu = v(9.234 * s, 10.733, z + 4.696)
+                for a, b in ((fin, milieu), (milieu, clef)):
+                    o.poutre(a, b, 0.667, "85869e", GRÈS, 0.581)
+                    o.poutre(a - X * (0.262 * s), b - X * (0.262 * s), 0.156, "c4c0db", GRÈS, 0.478)
+                o.taille_douce(milieu, (0.681, 0.613, 0.629), MARBRE, GRÈS, coupe=0.082, k=2)
+            elif z > -24.0:
+                fin = v(9.713 * s, 8.396, z + 7.317)
+            else:
+                fin = v(9.72 * s, 8.932, z + 7.937)
+            o.poutre(debut, fin, 0.453, "65617d", GRÈS, 0.9)
+            o.poutre(debut - Y * 0.37, fin - Y * 0.37, 0.516, NUIT, GRÈS, 0.192)
+            o.poutre(debut + Y * 0.373, fin + Y * 0.373, 0.485, MARBRE, GRÈS, 0.094)
+            o.taille_douce(fin, (0.443, 0.724, 0.557), ACIER, GRÈS, coupe=0.054, k=2)
         for j in range(11):
             a, b = (j * pi / 22, (j + 1) * pi / 22)
 
@@ -281,8 +300,8 @@ def colonnade(g, o, ailes):
         g.eclairer(q - Y * 2.393, ["aab6d3", "8d86c4", "88a9d8"][i % 3], 15.7, 1.884)
         for s in (-1, 1):
             # La grande verrière tourne sans rupture dans les retombées.
-            t = v(9.941 * s, 0.0, z)
-            for y, h, mat in ((0.002, 1.17, False), (1.17, 12.153, True)):
+            t = v(9.91 * s, 0.0, z)
+            for y, h, mat in ((0.002, 1.17, False), (1.17, 12.202, True)):
                 u = Z * 5
                 q0 = t + Y * y
                 q1 = t + Y * h
@@ -448,7 +467,7 @@ def porte_haute(g, o):
     o.bloc(p + Y * 5.156 + Z * 0.26, (5.827, 0.452, 0.665), NUIT, BLOC)
     # Sur la rive du palier, les filets bleu-vert reviennent sur le nez de pierre.
     for j in range(-9, 10):
-        t = p + X * (j * 0.511) + Z * 3.017
+        t = p + X * (j * 0.511) + Z * 2.946
         o.taille_douce(
             t + Y * 0.039,
             (0.504, 0.097, 0.356),
@@ -457,9 +476,9 @@ def porte_haute(g, o):
             k=2,
             coupe=0.016,
         )
-        if -2 <= j <= 0:
+        if -3 <= j <= 1:
             for d in (-1, 1):
-                u = t + X * 0.192 * d
-                o.bloc(u + Y * 0.0885, (0.015, 0.003, 0.338), "529397", ÉMAIL)
-                o.bloc(u + Y * 0.041 + Z * 0.179, (0.014, 0.077, 0.006), "5d8d9f", ÉMAIL)
+                u = t + X * 0.145 * d
+                o.bloc(u + Y * 0.0885, (0.019, 0.003, 0.338), "529397", ÉMAIL)
+                o.bloc(u + Y * 0.041 + Z * 0.179, (0.019, 0.077, 0.006), "5d8d9f", ÉMAIL)
     g.eclairer(p - Z * 3.858 + Y * 2.718, "93a5b8", 6.12, 0.962)

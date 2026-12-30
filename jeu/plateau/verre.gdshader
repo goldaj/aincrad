@@ -43,21 +43,48 @@ float capsule(vec2 p,vec2 r,float n){
 	return (1.-a)/max(.001,length(pow(t/max(a,.001),vec2(n-1.))/r));
 }
 
-float plombs(vec2 uv,bool horizontal){
-	float ordinaire=resille(uv);
-	if(horizontal && abs(uv.x)<10.3 && uv.y> -19.5 && uv.y< -1.6){
-		vec2 q=uv+vec2(.151*sin(uv.y*1.773),.211*sin(.415*uv.x+.14*uv.y));
-		float panneau=capsule(q-vec2(-.261,-9.443),vec2(6.362,2.489),4.013);
-		panneau=max(panneau,capsule(q-vec2(-1.348,-3.39),vec2(8.933,3.073),5.113));
-		panneau=max(panneau,capsule(q-vec2(7.041,-8.163),vec2(.718,1.694),3.12));
-		panneau=max(panneau,capsule(q-vec2(9.184,-8.626),vec2(1.165,1.364),2.689));
-		panneau=max(panneau,capsule(q-vec2(-8.339,-8.183),vec2(1.395,1.768),2.176));
-		panneau=max(panneau,capsule(q-vec2(-3.122,-14.217),vec2(4.679,1.968),2.35));
-		panneau=max(panneau,capsule(q-vec2(4.535,-14.992),vec2(2.547,2.513),3.42));
-		float region=smoothstep(-19.42,-16.46,uv.y)*(1.-smoothstep(-3.41,-1.7,uv.y));
-		ordinaire=mix(ordinaire,panneau,region);
+// Le verre forme une seule feuille dépliée sur les trois pans de la nef.
+// Les grands anneaux traversent les angles sans rupture dans le dessin.
+// Les cotes sont en mètres dans l'atelier des verrières du niveau 20.
+float plombs(vec2 uv){
+	float ordinaire=resille(uv*vec2(.73,.67))-.022;
+	if(uv.y< -26. || uv.y> -3.) return ordinaire;
+	vec2 q=uv+vec2(.114*sin(uv.y*1.533+.136*uv.x),.135*cos(.573*uv.x+.156*uv.y));
+	float x=q.x;
+	float y=q.y;
+	float panneau=-5.;
+	if(y> -14.6){
+		// Grande amande et goutte de rubis, puis deux petits soufflets.
+		vec2 clef=vec2(x+.88+.135*(y+9.),y+9.638+.074*x);
+		panneau=capsule(clef,vec2(6.488,2.533),3.84);
+		panneau=max(panneau,capsule(vec2(x+.74,y+3.46+.085*x),vec2(8.344,3.374),5.24));
+		panneau=max(panneau,capsule(vec2(x-6.913+.33*(y+8.53),y+8.57-.158*(x-6.91)),vec2(1.233,1.966),2.6));
+		panneau=max(panneau,capsule(vec2(x-10.86+.265*(y+7.019),y+6.92+.113*(x-10.8)),vec2(2.694,2.252),2.59));
+		panneau=max(panneau,capsule(vec2(x-10.01,y+11.09-.186*(x-9.83)),vec2(3.393,1.301),3.74));
+		panneau=max(panneau,capsule(vec2(x+9.76,y+6.06+.371*(x+9.57)),vec2(2.246,1.34),2.89));
+		panneau=max(panneau,capsule(vec2(x+10.918+.591*(y+10.02),y+9.878+.431*(x+10.26)),vec2(3.058,2.16),2.64));
 	}
-	return ordinaire;
+	if(y< -9.){
+		// Retombées des deux grandes ailes, prises dans la même traverse.
+		panneau=max(panneau,capsule(vec2(x+6.118+.127*(y+16.58),y+16.882-.126*(x+6.)),vec2(5.43,3.078),2.436));
+		panneau=max(panneau,capsule(vec2(x-5.307,y+17.973-.141*(x-5.3)),vec2(6.63,3.089),3.16));
+		panneau=max(panneau,capsule(vec2(x-.71,y+13.11+.073*x),vec2(2.557,1.201),2.373));
+		panneau=max(panneau,capsule(vec2(x-6.23,y+13.156+.106*(x-6.35)),vec2(3.223,1.338),3.577));
+		panneau=max(panneau,capsule(vec2(x+5.25,y+12.88-.04*(x+5.)),vec2(3.959,.799),2.78));
+		if(x< -9.4){
+			panneau=max(panneau,capsule(vec2(x+12.55+.365*(y+13.416),y+13.239-.355*(x+12.55)),vec2(1.484,2.661),2.59));
+			panneau=max(panneau,capsule(vec2(x+15.488+.188*(y+14.1),y+14.428-.478*(x+15.132)),vec2(1.265,2.974),3.15));
+			panneau=max(panneau,capsule(vec2(x+17.212+.338*(y+17.9),y+17.633+.47*(x+17.21)),vec2(1.806,3.92),2.44));
+		}
+		if(x>9.23){
+			panneau=max(panneau,capsule(vec2(x-13.793+.211*(y+13.639),y+13.842+.617*(x-13.7)),vec2(1.514,2.551),2.6));
+			panneau=max(panneau,capsule(vec2(x-16.889+.179*(y+11.644),y+11.693-.64*(x-16.53)),vec2(1.787,2.504),2.16));
+			panneau=max(panneau,capsule(vec2(x-16.198+.196*(y+16.269),y+16.224-.586*(x-16.2)),vec2(.939,2.352),2.767));
+		}
+	}
+	float au_bord=1.-smoothstep(16.79,18.994,abs(x));
+	float region=smoothstep(-25.,-19.71,y)*(1.-smoothstep(-6.067,-3.,y));
+	return mix(ordinaire,clamp(panneau,-.63,.93),au_bord*region);
 }
 
 void fragment(){
@@ -65,55 +92,68 @@ void fragment(){
 	vec3 oeil=CAMERA_POSITION_WORLD-vec3(2751.,87.42,-4501.);
 	vec2 etat=jour_nef(oeil);
 	bool plafond=abs(axe.y)>.75;
-	vec2 uv=plafond?p.xz:vec2(sign(p.x)*(10.+12.148-p.y),p.z);
+	vec2 uv=plafond?p.xz:vec2(sign(p.x)*(9.91+12.148-p.y),p.z);
 	float d=length(VERTEX);
 	float veine=texture(bruit,.086*uv).r;
 	vec2 flot=vec2(cos(.51*uv.y+.753*uv.x),sin(.8*uv.x-.738*uv.y));
 	vec2 eau=vec2(.367,.245)*flot+.271*veine;
-	float plomb=plombs(uv+eau*.367,plafond);
+	float plomb=plombs(uv+eau*.178);
 	float adouci=clamp(.015+fwidth(plomb)*.661,.021,.167);
-	float piece=smoothstep(.012-adouci-.056,.192+adouci,plomb);
+	float piece=smoothstep(-.119-adouci,.267+adouci,plomb);
 	vec2 trait=uv+flot*.827+eau*.342;
 	float feuille=texture(bruit,trait*vec2(.141,.547)).r;
 	float filet=texture(bruit,trait*vec2(.372,2.316)+vec2(.13,.41)*feuille).r;
 	float t=.221+.209*veine+.236*feuille+.122*filet;
 	vec3 verre=palette_nef(uv+eau*2.631,t);
-	if(plafond){
-		vec2 v=uv-vec2(-.15,-9.42);
-		float plume=exp(-dot(v*vec2(.124,.312),v*vec2(.124,.312)));
-		float s=.5+.5*cos(v.y*1.17-.418*v.x+.729*flot.x+t*3.86);
-		float houle=v.y+1.312*sin(.511*v.x-.113*v.y+1.95)+.462*eau.x;
-		float grain=texture(bruit,vec2(.073*v.x,.96*houle)).r;
-		float filon=smoothstep(.621,.821,.508*grain+.286*veine+.251*feuille);
-		float plumeau=.5+.5*cos(houle*1.35+.471*grain);
-		vec3 chair=mix(vec3(.391,.917,1.13),vec3(1.213,.245,.242),s*.25+.75*plumeau);
-		chair+=vec3(.31,.09,.047)*filon;
-		chair*=.754+.404*grain;
-		chair=mix(chair,vec3(.967,1.103,.526),smoothstep(.0,.73,sin(v.y*.927-v.x*.563-.271))*.577);
-		verre=mix(verre,chair,plume*.753);
-	}
-	float travers=smoothstep(-33.,-10.63,p.z);
-	float bande=.042+.136*smoothstep(.292,.632,t);
-	vec3 couleur=mix(verre,vec3(1.369,1.239,.836),bande*(.66+.466*travers));
-	couleur=pow(couleur,vec3(1.71));
-	couleur*=.646+.189*t+.127*filet+.114*feuille;
-	if(!plafond){
-		float nappe=1.-smoothstep(8.42,11.21,p.y);
-		float lueur=smoothstep(.91,4.291,veine*1.1+3.12*smoothstep(-22.,-7.,uv.y));
-		float flanc=smoothstep(-1.,1.,uv.x);
-		vec3 bord=mix(vec3(.937,.013,.314),vec3(.064,.528,.993),flanc);
-		couleur=mix(couleur,bord,.658*lueur*(.821+.27*nappe));
-		couleur+=vec3(.222,.048,.104)*.682*nappe;
-	}else{
-		vec3 opale=mix(vec3(.51,1.21,.38),vec3(.974,.815,1.23),smoothstep(-2.,.0,uv.x));
-		couleur=mix(couleur,opale,.374*smoothstep(-21.,-15.,uv.y)*(1.-smoothstep(-14.6,-11.22,uv.y)));
-	}
-	float eclat=plafond?(.482+.735*travers):(.329+.306*smoothstep(4.,11.3,p.y));
-	vec3 ligne=vec3(.012,.009,.023)+vec3(.048,.026,.041)*veine;
-	ligne+=vec3(.036,.056,.012)*travers*(plafond?1.:.09);
+	// Des fils de verre coloré suivent les volutes du verre soufflé.
+	// Ils restent ancrés à la matière quand on se déplace dans la salle.
+	vec2 v=uv-vec2(-.15,-9.41);
+	vec2 amande=(v-vec2(-3.71,-2.61))*vec2(.237,.329);
+	float courbe=length(amande);
+	float mer=.644*sin(v.x*1.126+v.y*.722+.32*flot.x);
+	float houle=1.387*courbe+.276*mer+.109*v.x+.148*(veine-.5)+.57*sin(v.x*.381+v.y*.43);
+	float peigne=texture(bruit,vec2(.106*v.x,houle*2.849)).r;
+	float grain=texture(bruit,vec2(.091*v.x,houle*.596)).r;
+	float onde=houle+.074*peigne+.151*(grain-.5);
+	float filon=smoothstep(.531,.766,.538*peigne+.353*veine+.291*feuille);
+	float ecole=.5+.5*cos(onde*2.968+.264);
+	vec3 rose=mix(vec3(.337,.927,1.215),vec3(1.233,.193,.196),ecole);
+	rose=mix(rose,vec3(1.224,.558,.089),.791*smoothstep(.63,.98,.5+.5*cos(onde*3.7-1.11)));
+	rose=mix(rose,vec3(.288,.823,.104),.724*smoothstep(.455,.94,cos(onde*2.881+1.311)));
+	rose+=vec3(.416,.176,.059)*filon;
+	rose*=.631+.535*grain;
+	vec3 buee=mix(vec3(.497,1.22,.373),vec3(.39,.823,1.19),smoothstep(-2.,-.3,v.x));
+	float reflet=cos(v.y*1.35+.63*sin(v.x*.777)+grain*.536);
+	rose=mix(rose,buee,.625*smoothstep(.331,.838,reflet)*smoothstep(-6.3,-4.32,v.x));
+	rose=mix(rose,vec3(1.34,.363,.426),.743*(1.-smoothstep(.17,1.33,abs(v.y+1.246-.322*sin(.847*v.x)+.431*(veine-.5))))*smoothstep(-2.,.334,v.x));
+	float plume=1.-smoothstep(.723,1.337,length(v*vec2(.116,.308)));
+	verre=mix(verre,rose,plume*.831);
+	float travers=smoothstep(-36.,-11.63,p.z);
+	float milieu=smoothstep(-23.,-17.35,uv.y)*(1.-smoothstep(-15.27,-12.646,uv.y));
+	vec3 opale=mix(vec3(.105,1.27,.33),vec3(.918,.742,1.21),smoothstep(-2.,.0,uv.x));
+	verre=mix(verre,opale,.459*milieu*(1.-smoothstep(8.,13.1,abs(uv.x))));
+	float lueur=smoothstep(-29.,-13.,uv.y)*(1.-smoothstep(-11.,-6.,uv.y));
+	float second=smoothstep(-39.,-29.,uv.y)*(1.-smoothstep(-20.,-14.4,uv.y));
+	vec3 lait=mix(vec3(1.276,.369,.443),vec3(.336,1.139,.88),.5+.5*cos(.397*uv.x+.827*uv.y+.644*veine));
+	verre=mix(verre,lait,.333*second);
+	float bordure=smoothstep(12.32,16.179,abs(uv.x));
+	verre=mix(verre,vec3(1.249,.14,.348),.494*bordure*(1.-smoothstep(-1.,1.,uv.x)));
+	verre=mix(verre,vec3(.094,.855,.94),.364*bordure*smoothstep(-1.,1.,uv.x)*smoothstep(-12.7,-9.,uv.y));
+	vec3 bord=mix(vec3(1.147,.068,.377),vec3(.096,.687,1.093),smoothstep(-1.,1.,uv.x));
+	verre=mix(verre,bord,.329*lueur*smoothstep(8.82,14.95,abs(uv.x)));
+	float bande=.031+.153*smoothstep(.292,.632,t);
+	vec3 couleur=mix(verre,vec3(1.329,1.151,.817),bande*(.66+.466*travers));
+	couleur=pow(max(couleur,vec3(.0001)),vec3(1.797));
+	couleur*=.561+.189*t+.119*filet+.096*feuille;
+	float eclat=(.839+.63*travers)*(.663+.337*smoothstep(3.14,10.5,p.y));
+	vec3 ligne=vec3(.009,.007,.023)+vec3(.031,.029,.045)*veine;
+	ligne+=vec3(.027,.053,.012)*travers*smoothstep(7.,11.34,p.y);
 	vec3 irise=mix(ligne,couleur*eclat,piece);
-	irise+=.019*couleur*smoothstep(-.28,.01,plomb)*(1.-piece);
-	irise*=1.-.888*smoothstep(15.,51.,d);
+	irise+=.091*couleur*smoothstep(-.491,.025,plomb)*(1.-piece);
+	irise*=1.-.762*smoothstep(16.,61.,d);
+	float chant=1.-smoothstep(.01,.231,abs(abs(uv.x)-9.91));
+	irise+=.091*chant*vec3(.439,.287,.439)*travers;
+	irise+=.047*vec3(.781,.991,.33)*smoothstep(-10.6,-5.7,uv.y)*travers;
 	vec3 endormi=vec3(.103,.102,.177)*(.85+.252*veine);
 	if(!plafond){
 		float joint=abs(fract(.1006*(p.z-38.2)+.5)-.5);
@@ -125,6 +165,6 @@ void fragment(){
 	}
 	vec3 surface=mix(endormi,irise,etat.y*smoothstep(1.158,3.187,p.y));
 	float obscurite=etat.x*(1.-smoothstep(41.8,44.7,p.z));
-	surface=mix(surface,mix(vec3(.024,.022,.028),vec3(.00663,.00625,.00521),smoothstep(14.,42.,d)),obscurite);
+	surface=mix(surface,mix(vec3(.031,.029,.047)*(.759+.25*veine),vec3(.0076,.0065,.0071),smoothstep(20.,51.,d)),obscurite);
 	ALBEDO=surface;
 }
