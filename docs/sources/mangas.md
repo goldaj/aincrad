@@ -189,3 +189,9 @@ Même adaptation que MA1DEPRE mais un passage différent du lecteur allemand. [0
 - Lecteur 12–13 (p.10–11) : table dans la scène de guilde, passage avec parement rectangulaire et soldats de l'Armée, Kobatz nommé. Le rapprochement narratif avec le 74ᵉ (T1/AJ09) est possible mais aucun numéro ne localise ces dessins. Pas de nouvelle cote ni tracé.
 
 [001](../../etages/001.md) · [074](../../etages/074.md). Aucun fichier copié, pas de réutilisation graphique, pas de nouvelle attestation métrique.
+
+### Entretien du dessinateur de la parodie et annexe du jeu Hollow Fragment
+
+[南十字星, entretien officiel 6](https://www.swordart-online.net/special/interview06.html) (PAROINT06, texte indexé lu) confirme que la comédie en quatre cases prend des libertés humoristiques et que ses idées viennent notamment de relectures des romans. Les silhouettes de bâtiments relevées dans PARO1JPBW restent propres à cette adaptation, même en présence d'un lieu nommé dans l'original.
+
+[Kirito no Sen'ya Ichiya Monogatari](https://www.kadokawa.co.jp/product/321611000429/) (HFSENYA, manga de 黒毛和牛, 10 mars 2017, B6, 146 p., ISBN 9784048927239) est présenté par KADOKAWA comme une comédie en quatre cases dans la continuité de Hollow Fragment. Il convient donc de distinguer ses chambres et aventures de l'architecture des romans. Aucune page interne n'a été vue ; [le lecteur gratuit indiqué par l'éditeur](https://bookwalker.jp/de9f4c7ea2-c983-4ce2-912a-7783357c6457/?sample=1) n'a pas rendu son contenu par la recherche. Aucun étage ni plan attesté par cette notice, aucune copie.
