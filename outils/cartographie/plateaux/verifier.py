@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote
-from choix import PROPOSITIONS, CARTES, ICI, RACINE, ORIGINES, dossier, editions, json_court, lire, ouvrir, table
+from choix import INDICES, INVENTES, PROPOSITIONS, CARTES, ICI, RACINE, ORIGINES, dossier, editions, json_court, lire, ouvrir, table
 
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier.plateau import Plateau, lire_json
@@ -46,14 +46,13 @@ def couverture():
         elif int(fiche["connaissance_pct"]):
             candidats.add(n)
             locaux.append(n)
-    if disponibles != candidats:
-        raise ValueError(f"Sélection à relire · candidats sans carte {sorted(candidats - disponibles)}, "
-                         f"cartes sous le seuil de cette édition {sorted(disponibles - candidats)}")
-    if 58 not in candidats or 55 not in candidats:
-        raise ValueError("Réexaminer les deux attributions de la montagne avec D107 et D240")
-    print(f"100 fiches · deux cartes antérieures · {len(candidats)-3} nouvelles retenues · "
-          f"hors série 058 · dont cartes libres sur indices locaux {sorted(locaux)} · "
-          f"{100-len(candidats)} sans décor retenu", flush=True)
+    if disponibles != set(range(1, 101)):
+        raise ValueError(f"Disques manquants {sorted(set(range(1, 101))-disponibles)}")
+    if (disponibles - candidats) | {58} != set(INVENTES) or sorted(locaux) != list(INDICES):
+        raise ValueError("Évolution du corpus depuis les propositions de l’édition. Revoir la sélection.")
+    if not (CARTES/"058-v1/atelier.json").is_file() or dossier(58).name != "058-v2":
+        raise ValueError("Préserver les deux lectures du 058")
+    print(f"100 fiches · 37 cartes antérieures · {len(INVENTES)} créations · archive 058-v1 distincte", flush=True)
 
 
 def reseau(p, a):
@@ -179,18 +178,23 @@ def verifier(n, bilan):
     if (a["K"], a["E"]) != (int(source["connaissance_pct"]), int(source["confiance_pct"])):
         diagnostic(n, "Les notes du lecteur ne correspondent plus à la fiche")
     if bool(a.get("proposition")) != (n in PROPOSITIONS):
-        diagnostic(n, "Périmètre des quatre cartes libres")
-    if n in PROPOSITIONS:
+        diagnostic(n, "Périmètre des cartes avec inventions isolées")
+    if n in INDICES:
         attendus = {10: {"ville", "etal"}, 36: {"place", "portail"}, 65: {"chateau"}, 66: {"chateau"}}
         if {s["id"] for s in a["sites"] if s["origine"] == "œuvre"} != attendus[n]:
             diagnostic(n, "Revoir les motifs officiels de la carte libre")
-    if bool(a.get("horsSerie")) != (n == 58):
-        diagnostic(n, "Classement du hors série, voir D107")
-    if n == 58 and any(s["origine"] == "œuvre" for s in a["sites"]):
-        diagnostic(n, "Attribution de la montagne au 058 non retenue")
+    if bool(a.get("esquisse")) != (n in INVENTES) or a.get("horsSerie"):
+        diagnostic(n, "Sélection des propositions, hors série exclu")
+    if n in INVENTES:
+        ids = {s["id"] for s in a["sites"]}
+        reliés = {s for v in a["voies"] for s in v["etapes"]}
+        if any(s["origine"] == "œuvre" for s in a["sites"]) or a["esquisse"]["image"] not in table("ambiances"):
+            diagnostic(n, "Contrôler la provenance du dessin et de son éclairage")
+        if ids != reliés or len(ids) < 12:
+            diagnostic(n, f"Contrôler les haltes et les accès {ids - reliés}")
     for cle, voisin in (("entree", n-1), ("sortie", n+1)):
-        if 58 in (n, voisin) and "Hors série" not in p.cfg["raccords"][cle].get("statut", ""):
-            diagnostic(n, "Raccord d’étude du 058 sans avertissement")
+        if 58 in (n, voisin) and "Hors série" in p.cfg["raccords"][cle].get("statut", ""):
+            diagnostic(n, "La jonction du 058 doit relier le plan actuel")
     if sorted(v["id"] for v in a["haltes"]) != sorted(a["vues"]):
         diagnostic(n, "Haltes et feuille de peintures")
     if len(set(a["vues"])) != 4 or not set(a["vues"]) <= p.sites.keys():

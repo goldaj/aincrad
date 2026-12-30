@@ -1,0 +1,41 @@
+titre|La mie du volcan
+accroche|La coulée a durci au milieu des blés. En la remontant, on retrouve ses tresses sur les miches qui refroidissent aux fenêtres. Sous le pavé du bourg la pierre est encore chaude.
+choix|Le jeu Integral Factor donne l’idée de façades basses en pays sec. J’abandonne le western et fais courir la dernière coulée depuis un ancien cratère jusqu’à une plaine céréalière. F110 inspire la continuité d’enceinte vers la tour.
+reserve|Éviter le jaune de lave liquide sur le sol de marche. Garder la chaleur visible aux seuls soupiraux des fours. Séparer la livraison de farine des bancs devant les fournils et ménager une porte fraîche à l’arrière.
+sol cendre 19 14 9 terre
+climat lave 10 09:11 3f393d 8d7863 382b3a c39b68 ffcd58 eb8655|La sortie de la ville d’Acier de l’épisode 10 enseigne à éclaircir la poussière de la route devant la masse sombre de l’enceinte. Ici c’est le son de blé qui vole.
+p seuil 2482 1504 seuil 10 1 0/0 ~C001,C002|Porte du blé dur|La dalle porte la forme renversée d’un épi. L’empreinte noire s’est remplie de farine.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 032 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p corde 1339 1562 roc 44 1 0/0 !|La chaussée cordée|Une coulée refroidie a pris la forme de cordes emmêlées. L’herbe se glisse tout juste dans les rainures de la lave.
+p ble 856 521 ferme 14 2 0/0 !|Les terrasses du son|L’ocre vif des chaumes est coupé de bandes noires et or là où la roche a déchiré la terrasse.
+p ville -521 186 damier 216 1 0/0 !|Michebrune|Des traînées de farine serpentent entre les maisons d’argile. Les auvents de bois protègent des fournées de pains tressés.
+p four -1302 -595 forge 8 1 0/0 !|Le four commun|Trois coupoles noires réchauffées par le dessous ont des bouches assez larges pour engloutir une porte.
+p pont -2046 -484 arche 44 2 0/0 F110|Le faubourg du levain|Les façades basses vont en se serrant. La rue se termine entre deux murs de roche semblables à des remparts.
+q pont|神谷 キリン suggère une continuité entre la ville et la hauteur fortifiée.|Je prolonge la couleur sombre des fournils dans le mur de la coulée. Les adresses de la rue et de la tour sont libres.
+p tour -2716 -1079 tour 45 1 0/0 ~C001,C002|La tour des cheminées|Une couronne de cheminées rousses distingue le haut du donjon. Le bas se confond avec la lave.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 034. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p vent -1190 -2455 moulin 9 2 0/0 !|Le blutoir rouge|Les ailes font trembler les tamis de soie qui séparent le fin de la farine du reste de l’enveloppe.
+p chaux 670 -2195 hameau 97 2 0/0 !|Les Moulins couchés|Des toitures très basses reposent sur des caisses à grains étanchées à la chaux.
+p bosse 2344 -781 pic 44 2 0/0 !|La poignée du nord|Un doigt de roche orange perce une plaine de poussière.
+p replat -1897 1414 hameau 123 2 0/0 !|Les Paillasses|Le sol est encore tiède au couchant. Les rares lits de l’auberge sont posés directement sur la pierre.
+p repos 0 2344 vue 44 2 0/0 !|Le bois fossilisé|Sous le ciel clair on reconnaît chaque souche aux petits creux qu’elle a laissés dans la coulée.
+p trou -149 -1042 val 44 2 0/0 !|Le trou d’air|Les cordes de lave entourent une ouverture qui aspire la poussière de blé de toute la pente.
+p feu -2753 409 roc 44 2 0/0 !|La langue froide|La lave a buté contre un mur d’ocre tendre et s’est repliée comme une pâte épaisse.
+r route 8 seuil corde ble ville four pont tour|Le chemin de la pâte
+r sentier 4 seuil bosse chaux vent tour|Les deux meuniers
+r sentier 4 ble chaux|Le chemin du son
+r sentier 4 vent trou ville|La sente de l’aspiration
+r sentier 4 corde repos replat feu tour|Le grand contournement de la coulée
+r sentier 4 replat ville|Le retour du pain
+m cratere 1190 78 -2269,-1079 -2195,-1042
+m talus 484 27 -2083,-372 -558,223 1116,1451 2195,1823
+m table 707 41 484,-2492 1637,-1711 2158,-521
+m dune 967 35 -2455,930 -1562,1972 -186,2641
+z pres 1451 -1004 1339 1079 24
+z aride 632 -2009 1823 707 -13
+z basalte -1228 0 2381 670 28
+z cuivre -1637 1897 893 1153 -21
+v corde|Avant le pain|Des filets d’or courent sur le pavé noir. Il suffit de s’accroupir pour voir les barbes du blé dans la poussière.
+v ville|La trace des paniers|Les deux sentiers blancs du matin s’arrêtent devant le même auvent. Une miche tressée refroidit sur une claie.
+v four|Les trois bouches|Sous la charpente, une pelle de bois s’étire de l’entrée au fond du four. Prenez place sur le banc tiède.
+v tour|Au bout de la croûte|La faille qui paraissait noire tout à l’heure se remplit de lumière. Au bout, chaque conduit porte une coiffe de cuivre.

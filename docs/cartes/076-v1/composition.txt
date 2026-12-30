@@ -1,0 +1,41 @@
+titre|Le livre de mica
+accroche|D’en bas on prend le bord du plateau pour un ruban d’argent. De près, il se feuillette en milliers de couches et chaque maison en a prélevé une pour s’en faire une fenêtre.
+choix|Le plancher évoqué dans le premier tome donne une direction de regard. Je transpose le bassin et trois passerelles du jeu PSP dans une cité nouvelle. Le chemin vers la mine m’inspire le mica. Je n’assemble pas les deux Arc Sophia des jeux PSP et Vita.
+reserve|Faire voir sous la rive depuis un retrait de la corniche, sans bâtir hors du disque. Maintenir les trottoirs des trois passerelles au même niveau et dégager la vue depuis l’arrière du bassin. Relever séparément l’entrée basse de la mine.
+sol ardoise 22 17 20 fer
+climat mica 14 18:05 617785 bdb9a3 515770 d6e9e9 84efdc fbc89e|Les couronnes du château dans l’épisode 14 me servent à distinguer le bord proche des assises inférieures dans la brume. La nacre est une invention pour l’intérieur du plateau.
+p seuil 1640 60 seuil 10 1 0/0 ~C001,C002|Porte du matin gris|Le sol se couvre de petites lames réfléchissantes dès le premier pas sur le nouveau plateau.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 075 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p bassin 920 80 portail 12 1 0/0 !|Les trois traverses|Du socle d’une porte en pierre partent trois passages étroits au-dessus d’une eau sans une ride. Ils s’ouvrent sur trois rues différentes.
+p ville 360 -260 bourg 145 1 0/0 !|Ormebrille|Les vitrages sont faits de petits carrés de pierre transparente. Une toile verte protège les pièces les plus délicates des rayons du soir.
+p mine -340 -680 arche 44 1 0/0 !|La page d’argent|Une faille à grands feuillets irisés s’ouvre entre l’atelier de fendage et le flanc humide de la colline.
+p vue -1100 -1420 vue 44 1 0/0 !|Le balcon des planchers|En se penchant sur la haute tablette de grès on distingue parfois le dessous du plateau et le bord d’une assise plus basse.
+p tour -1460 -380 tour 36 1 0/0 ~C001,C002|La tour à lamelles|Un millefeuille d’ardoise couvre la montée. Les seules pierres épaisses forment les deux piédroits.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 077. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p bord 780 540 hameau 77 2 0/0 F120|Le Faubourg des vitres|Les logements sous auvent se glissent entre la réserve de bois et les établis.
+q bord|ソーナ donne une piste de périphérie urbaine.|J’installe les ateliers de vitrage à l’écart de la circulation des ponts sur une pente au sud du bassin.
+p est 1380 -560 kiosque 8 2 0/0 !|L’abri des mires|Dans une boîte ouverte sur le couchant, les échantillons de mica ont tous l’épaisseur d’une feuille.
+p fente 120 -1400 hangar 14 2 0/0 !|Le fendoir|Un grand établi porte une rainure étroite qui empêche les plaques de glisser pendant la coupe.
+p toit -780 140 hameau 82 2 0/0 !|Les Couvreurs|Les toits sont construits comme les écailles d’un poisson et rejettent la pluie dans des rigoles de grès.
+p pli -340 980 roc 44 2 0/0 !|Le papier de pierre|Le sol craque au passage. De minces feuillets se détachent de la tranche du rocher.
+p nuit -1140 780 bois 44 2 0/0 !|Le toit des ombres|Des frênes couvrent la rive la plus sombre. Entre les branches des milliers de petits éclats brillent comme des lampes.
+p peche 1160 220 plage 44 2 0/0 !|Les cailloux bleus|Une grève de pierre plate accueille les barques légères à l’arrière du bassin.
+p clair 520 1260 vue 44 2 0/0 !|La lame de soleil|Le jour rase la pente et ne rencontre qu’une bande de mica, longue comme une rue.
+r route 8 seuil peche 1040,160 bassin ville mine vue tour|La rue de nacre
+r sentier 4 seuil est fente vue|Le chemin des mires
+r sentier 4 bassin bord clair pli nuit tour|Le bas des fenêtres
+r sentier 4 ville toit tour|Le toit de l’ouest
+r sentier 4 fente mine toit pli|Le passage des couvreurs
+r sentier 4 bord ville|La traverse des étals
+l bassin 920 80 94 94 0
+l ile-nette 920 80 32 32 0
+m talus 300 38 -1460,120 -940,-860 -480,-1280
+m crete 300 71 -900,-620 -380,-580 40,-1060
+m colline 640 41 640,600 140,1120 -740,960
+z craie -1180 -760 340 680 15
+z pins -980 540 620 320 -34
+z pres 380 -440 760 400 -21
+v bassin|Trois rues, trois reflets|Sous les arches le bassin se replie sur lui-même. En tournant le dos à la porte on aperçoit trois manières de gagner la ville.
+v ville|Les fenêtres de pierre|Tournez la tête en longeant la vitrine. Entre les montants apparaissent les lignes tremblées de l’ancienne roche.
+v mine|Entre deux pages|Les plaques sont aussi hautes que l’auvent. Chaque marche les éclaire d’une autre couleur.
+v vue|Le vertige du retour|Attendez que la brume s’écarte. Juste sous le bord du parapet, un plancher apparaît très loin en dessous de la route.

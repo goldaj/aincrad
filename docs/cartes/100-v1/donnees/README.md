@@ -1,4 +1,4 @@
-<!-- édition-2d:4b550fc81e4e8808 -->
+<!-- édition-2d:6eb0ec58d1475b74 -->
 # 100-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/100.md) · [Schéma et variantes](../../100.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -23,7 +23,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 099** · Perron de la dernière dalle · (0, 885). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 099** · Perron de la dernière dalle · (0, 885). Voir le [raccord voisin](../../099-v1/atelier.json).
 
 La montée s’arrête au palais. Aucun départ pour un plateau supérieur.
 

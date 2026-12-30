@@ -1,0 +1,42 @@
+titre|Les chemins de veille
+accroche|Quand le brouillard descend sur le lac, les chemins s’effacent les uns après les autres. Trois verres dans la même lanterne indiquent la berge, le chemin haut et la vieille chaussée qui passe au ras de l’eau.
+choix|Je retiens le lac et les chemins brumeux de Hollow Fragment. Les signaux se lisent par couleur et par hauteur. J’écarte le château d’Integral Factor et l’auberge élevée de F140 pour garder tout le disque à hauteur de brume.
+reserve|Poser des signaux différents au départ de la jetée et à chaque carrefour. Maintenir un bord tactile des deux côtés des chaussées de brique, avec des refuges à chaque lanterne. La voie de rive contourne toutes les petites traversées.
+sol brume 17 11 31 rubis
+climat lampes 06 05:49 294153 739292 394961 aac0ba 832e33 ebb65d|Dans la colline brumeuse de l’épisode 6 on perd progressivement les formes au loin. Les cheminées et les lanternes me servent à retrouver les profondeurs intermédiaires.
+p seuil -504 1126 seuil 10 1 0/0 ~C001,C002|Poterne de l’eau rouge|La route est faite de briques sombres, plates et étroites. Une rangée de chatons de bronze garde la chaleur du jour.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 084 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p jetee -738 508 vue 44 1 0/0 !|Le premier feu|La pointe de la jetée ne porte aucun mât. On attend d’y voir le feu ambré de la berge, par-delà une mince nappe de brouillard.
+p ville -787 -115 arcades 118 1 0/0 !|Les Cheminées basses|Les salles au bas des arcades donnent sur une rue de barques. Le brouillard arrive aux cheminées tandis que le pavé du haut reste sec.
+p verre -344 -640 hangar 14 1 0/0 !|La remise des lentilles|L’ancienne écurie abrite maintenant des lanternes de rechange. Les plus grandes lentilles, celles du feu vert, ont la taille d’une porte ronde.
+p ligne 394 -230 pilier 5 1 0/0 !|La levée blanche|La chaussée fait un coude où la file de lanternes paraît se dédoubler. Une ligne de briques se soulève au bord de l’eau, juste assez pour la sentir du pied.
+p tour 918 -787 tour 33 1 0/0 ~C001,C002|La tour au soleil|Le dernier étage de l’édifice garde un peu de jour alors que tous les feux du lac sont déjà allumés.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 086. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p buis -1099 -558 foret 44 2 0/0 !|Les buis de la hauteur|Les feuilles pointues sur la lisière concentrent les gouttes de brouillard au-dessus des petits abris de pierre.
+p rouge 66 -1148 hameau 57 2 0/0 !|La Terre rouge|La poussière d’argile couvre la place des tuiliers. Au matin elle garde les traces de l’averse nocturne.
+p feu 1082 131 phare 12 2 0/0 !|La lanterne d’ambre|Une grille ouvragée dessine sur le verre une frange de roseaux qui marque le côté de la terre ferme.
+p haut 541 -640 roc 44 2 0/0 !|Le banc des trois couleurs|Un banc double permet de voir au loin la pointe des signaux sans quitter la route haute.
+p pin 656 918 hameau 61 2 0/0 !|La Pinière|Les ramures gardent le givre jusqu’au déjeuner. Des chemins de ronde étroits relient les maisons au terrain sec.
+p plume -82 1181 bois 44 2 0/0 !|Le bois des mèches|Des roseaux fournissent une mèche claire pour maintenir au milieu de l’eau les petits feux blancs.
+r route 8 seuil jetee ville verre -33,-459 98,-180 ligne haut tour|Le chemin des trois feux
+r sentier 4 seuil plume pin feu tour|La berge d’ambre
+r sentier 4 ville buis rouge tour|La crête verte
+r sentier 4 verre rouge|Le four des verres
+r sentier 4 haut 16,-722 verre|La lisière des buis
+r sentier 4 ligne 672,-213 feu|Les signaux blancs
+l lac 49 312 722 508 12
+l lac 33 -197 377 164 5
+l lac 558 131 295 295 11
+l ile 115 -148 131 82 5
+l ile-nette 82 -213 66 49 12
+l ile 443 -197 148 98 0
+m colline 361 38 -1164,-197 -689,-820 459,-886
+m table 312 34 394,1066 968,804 1132,312
+z jonc -197 394 787 492 18
+z pins 361 1033 951 262 -21
+z foret -869 -426 295 836 24
+f ponton 7 -33,-459 98,-180 ligne 672,-213 feu
+v jetee|Le feu en face|L’ambre tient à peine dans la brume. Quand le reflet disparaît sous la jetée il ne reste qu’un seul point chaud pour toute la berge.
+v ville|Juste au-dessus du brouillard|On voit d’abord un alignement de cheminées. Puis les arches se dégagent et le soleil entre dans les premières rues.
+v verre|Le ventre du signal|Sous la coiffe de bronze le verre de la lentille garde la couleur des arbres. La petite flamme suffit à éclairer le fond de la remise.
+v ligne|La brique sur l’eau|En suivant les feux de la rangée basse, on retrouve la levée du centre. Le soleil est encore sur la tour carrée.

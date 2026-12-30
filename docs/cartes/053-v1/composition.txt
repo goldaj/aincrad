@@ -1,0 +1,41 @@
+titre|La quille du ciel
+accroche|Une coque si grande qu’on prend sa quille pour la ligne de crête. En contrebas, les hangars de cordage occupent l’intérieur du vaisseau, du côté où l’on aurait dû voir le ciel.
+choix|Je retiens du vaisseau d’Integral Factor le contraste entre une silhouette aérienne et un vaste intérieur. Je laisse les livres au 045. Ici le navire est retourné sur la terre ferme. La ville vit entre les pièces tombées de ses flancs.
+reserve|Distinguer le plan des membrures et la promenade haute. Le pont de corde a des parapets continus et un escalier de repli. La fenêtre arrière sert d’amer depuis les deux niveaux. Ne pas déduire une mer de la présence du navire.
+sol pres 16 24 12 cuivre
+climat epave 09 10:34 567e61 c7ce72 735449 d8aa74 4b737c ffefc2|Dans l’épisode 9 la porte ogivale concentre l’attention en haut du cadre. La courbure des membrures guide ici les yeux vers les points de lumière sous la quille.
+p seuil 1658 1421 seuil 10 1 0/0 ~C001,C002|Porte du cuivre vert|La poignée a la forme d’un anneau d’amarrage, avec sa vieille patine jusque dans la serrure.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 052 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p proue 905 993 vue 44 1 0/0 !|La proue couchée|Un sentier de gazon pousse sur les bordages inférieurs. La voile n’est plus là, mais son ombre semble encore passer sur la plaine.
+p breche 496 584 portail 9 2 0/0 !|La brèche des cordes|Trois couples rompus forment des poutres à enjamber. Une passerelle basse évite les éclats de bois.
+p nef -58 146 hangar 14 1 0/0 !|La corderie renversée|De longues files de chanvre courent sous la quille. Une lumière très fine traverse les coutures de la coque.
+p cale -584 -292 portail 9 2 0/0 !|Les portes de cale|Un double vantail dans le flanc sert de porte de rue et laisse passer les fûts à l’horizontale.
+p ville -1226 29 quartier 201 1 0/0 !|Ancrage|Des maisons aux tuiles en écailles de cuivre entourent le bras d’une ancre plus haute que leurs clochers.
+p vitre -1139 -788 escalier 44 1 0/0 !|L’œil de poupe|Un escalier en bois rouge rejoint le bord d’une fenêtre ronde d’où l’on peut prendre la mesure de la tour.
+p tour -1606 -1606 tour 43 1 0/0 ~C001,C002|La lanterne de terre|Un verre de signal coiffé de cuivre capte les derniers rayons du couchant en haut de la tour.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 054. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p cabane 467 1869 hameau 105 2 0/0 !|Rive-Sèche|Les premiers abris se nichent sous des morceaux de carène traînés loin de la fracture.
+p vergue -672 1518 roc 44 2 0/0 !|Le mât de pierre|Un mât brisé longe une crête herbeuse à demi rongée par le lichen.
+p balcon -2073 526 vue 44 2 0/0 !|La tête d’ancre|D’ici, l’ancre émerge entre les toits au point précis où les faîtières se rejoignent.
+p piton 1635 -526 pic 44 2 0/0 !|Le taquet|Un petit sommet bleu domine le flanc ouvert. On voit la courbe exacte de la coque en se plaçant derrière la borne.
+p tilleul 263 -1606 bois 44 2 0/0 !|La forêt des poulies|Des palans oubliés ont laissé des gorges dans les branches des tilleuls.
+p pont 29 934 pont 44 2 0/0 !|Le pont à l’envers|Un chemin de corde se suspend au flanc de l’épave. Il suit en hauteur la ligne d’un ancien plat-bord.
+r route 8 seuil proue breche nef cale ville vitre tour|La traversée de la quille
+r sentier 4 seuil cabane vergue balcon ville|La route des ferrailles
+r sentier 4 proue piton tilleul tour|Le sentier des mesures
+r sentier 4 breche pont ville|Le tour des bordages
+r souterrain 5 cale vitre|La galerie de poupe
+r sentier 4 tilleul cale|Le chemin des poulies
+m table 292 50 -1226,-876 -555,-350 292,380 905,993
+m talus 175 -19 -876,-584 -88,117 496,642
+m colline 934 41 1314,905 1577,-292 759,-1781
+m crete 438 53 -1927,-1694 -2161,-175 -1226,1314 -29,1548
+z cuivre -1635 234 759 964 -30
+z lande 1022 788 905 526 42
+z verger 204 -1606 642 496 -16
+f rempart 10 -1226,-847 -847,-263 88,613 905,993 467,292 -467,-613 -1226,-847
+f arcade 9 -1022,-759 -175,0 613,672
+v proue|La colline a des clous|Levez les yeux en suivant la pente de la prairie. Des poutres se dessinent très haut, là où le bois a perdu sa couverture de terre.
+v nef|Dans le ventre|Le trajet paraît infini tant les couples de bois sont semblables. Aux pieds, une corde se tord peu à peu autour de ses voisines.
+v ville|Au pied de l’ancre|Les tuiles ont déjà pris le vert du métal. Depuis la place on ne voit qu’une partie du bras de bronze.
+v vitre|Une fenêtre pour boussole|À mi-hauteur, la lanterne se place exactement au milieu du cercle. Le chemin de la tour est déjà devant vous.

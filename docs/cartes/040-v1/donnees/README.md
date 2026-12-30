@@ -1,4 +1,4 @@
-<!-- édition-2d:19f30ab7739176fe -->
+<!-- édition-2d:b55d43c62d7ade18 -->
 # 040-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/040.md) · [Schéma et variantes](../../040.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 039** · Escalier des courtines · (2 850, −660). Voir le [raccord voisin](../../039-v1/atelier.json).
-- **Départ vers le 041** · Tour du quarantième · (−2 860, 610). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 041** · Tour du quarantième · (−2 860, 610). Voir le [raccord voisin](../../041-v1/atelier.json).
 
 ## Les repères
 

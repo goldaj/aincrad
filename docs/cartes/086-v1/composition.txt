@@ -1,0 +1,39 @@
+titre|La vallée recousue
+accroche|Dans la vallée on suit une ligne de coquelicots. Elle rejoint les murs, prend la couleur de la chaux, et se poursuit entre les pierres jusqu’à la grande fente qui partage le fort en deux.
+choix|La vallée, les fortifications et un ancien champ de bataille viennent de Hollow Fragment. Je choisis un pays en train de réparer ses murs. Les fossés deviennent des vergers et les agrafes de pierre gardent visibles les anciennes cassures. La clairière de F141 suit une autre piste.
+reserve|Passer par une brèche consolidée pour entrer dans le fort. Garder la promenade des fossés continue même sous les anciens ponts. Les agrafes visibles occupent un parement, les efforts sur les murs restent à étudier.
+sol lande 31 14 14 terre
+climat agrafe 05 03:13 5a693a b8b266 62645d dad2b1 c33331 f1e2b9|L’herbe de Danac dans l’épisode 5 laisse lire les petites différences de pente. J’y dessine des lisières rouges discontinues pour faire ressortir les plis de terrain.
+p seuil 918 -787 seuil 10 1 0/0 ~C001,C002|Porte du talus|Autour de l’escalier, des éclats de pierre blanche pris dans le mortier dessinent les premières fleurs.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 085 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p champ 432 -416 statue 44 1 0/0 !|Le champ des écus|Des boucliers de pierre couchés dans les coquelicots marquent l’angle d’une haie disparue. Leurs bosses couvertes de mousse émergent à peine des fleurs.
+p ville -224 -288 bastide 114 1 0/0 !|L’Agrafe|Les maisons blanchies à la chaux suivent le revers de la courtine. Des couvertures sèchent sur les traverses laissées par les créneaux.
+p joint -672 96 portail 9 1 0/0 !|La brèche cousue|Une fissure fend le mur sur toute sa hauteur. Des clés de calcaire en papillon tiennent ses deux lèvres l’une contre l’autre.
+p clos -448 640 bosquet 44 1 0/0 !|Les pommes du fossé|Les couronnes des arbres se touchent au niveau des prés. On remonte entre les troncs à l’ombre de l’ancienne chaussée.
+p tour 288 1072 tour 33 1 0/0 ~C001,C002|Le bastion fleuri|Un bandeau blanc marque la reprise de la tour sur une base plus ancienne en grès vert. Au printemps les pétales s’accumulent au pied de la porte.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 087. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p pierre -688 -768 hameau 50 2 0/0 !|Les Tailleurs de clés|Les portes des échoppes s’ouvrent sur des lits de sable blanc où on vérifie l’assemblage des claveaux.
+p jas 48 -1120 ferme 14 2 0/0 !|Le pré des cendres|Des tas de cendre refroidissent à l’écart des fours à chaux. La terre autour donne de grandes brassées de fleurs pâles.
+p flanc -1104 432 pic 44 2 0/0 !|Le glacis du levant|Un fossé invisible du versant est permet de descendre à couvert en traversant le rempart.
+p echarpe 240 352 moulin 9 2 0/0 !|La meule ébréchée|La meule laissée en travers de la rue a été retaillée pour faire un passage. Les chars la contournent par le pré.
+p verger 784 544 hameau 57 2 0/0 !|Les Jardins du revers|Des petits murs découpent les potagers en triangle. Les branches ombragent aussi bien le verger que le passage.
+p tourbe 1104 -128 puits 4 2 0/0 !|Le puits de chaux|La margelle a pris la forme d’un large évier. Des traces de lait de chaux y dessinent une carte de la vallée.
+r route 8 seuil champ ville joint clos tour|Le sentier des agrafes
+r sentier 4 seuil jas pierre flanc clos|La route des chaufourniers
+r sentier 4 seuil tourbe verger tour|Les potagers des redoutes
+r sentier 4 ville pierre|Le pied du parapet
+r sentier 4 champ echarpe clos|Le chemin sous le pré
+r sentier 4 joint echarpe verger|La traversée du glacis
+m table 320 34 -688,-704 -272,-224 -640,144
+m colline 496 28 992,-704 256,-560 -272,304 -592,1024
+m talus 128 -19 -720,272 -480,672 48,560 352,256
+m crete 240 39 1008,624 192,1072 -128,1232
+z fleurs 336 -320 896 304 -18
+z verger -432 640 464 160 -12
+z pres 480 464 656 336 21
+f rempart 7 -880,-192 -448,-608 48,-448 -64,-80 -368,192 -720,128 -880,-192
+f rempart 7 -48,688 352,464 592,32 896,-128
+v champ|Un bouclier dans l’herbe|Mettez-vous à hauteur de l’écu. Les coquelicots couvrent le bas de la fortification et laissent dépasser sa crénelure.
+v ville|Le côté habité du mur|Derrière les lourds blocs de grès on sèche le linge dans les anciens passages de garde. Les arbres arrivent presque aux toits.
+v joint|Papillons de pierre|Le soleil frappe une seule moitié du mur. À travers la fissure les attaches de pierre claire semblent tenir le jour et l’ombre ensemble.
+v clos|Un verger de poche|Le bord du fossé monte jusqu’aux épaules. La dernière lumière éclaire les fruits du haut et la pointe du bastion.

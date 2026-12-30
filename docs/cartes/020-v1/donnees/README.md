@@ -1,4 +1,4 @@
-<!-- édition-2d:11364625b1f618a2 -->
+<!-- édition-2d:b5fb248ca0fbca02 -->
 # 020-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/020.md) · [Schéma et variantes](../../020.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 019** · Escalier de la futaie · (−1 780, −3 490). Voir le [raccord voisin](../../019-v1/atelier.json).
-- **Départ vers le 021** · Tour du bois clair · (1 920, 3 430). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 021** · Tour du bois clair · (1 920, 3 430). Voir le [raccord voisin](../../021-v1/atelier.json).
 
 ## Les repères
 

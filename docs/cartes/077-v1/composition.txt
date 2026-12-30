@@ -1,0 +1,37 @@
+titre|Les poissons de haute mer
+accroche|Au-dessus des pins, de grands poissons de toile grimpent vers le soleil. En suivant leur ligne jusqu’à la terre on découvre le cabestan, puis un village où ils passent la nuit, repliés contre les portes.
+choix|Le vent et le sentier de Hollow Fragment donnent l’ambiance retenue. Je laisse le volcan à Integral Factor et les terres suspendues au récit F137. Les cerfs-volants captifs mesurent la brise sur un éperon relié au reste du disque.
+reserve|Garder les toiles et leurs amarres au-dessus des passages. Un second accès passe derrière le cabestan. Distinguer le détroit des nuages d’une étendue d’eau et garder le point d’observation en retrait du vide.
+sol pins 18 21 38 bleue
+climat carpes 01 06:00 225567 92b98b 3f6478 eac596 f07d54 84ced4|Dans la prairie au couchant de l’épisode 1 les ombres longues font sentir la pente. J’y ajoute des taches de toile corail qui tournent sur les arbres.
+p seuil -1460 -380 seuil 10 1 0/0 ~C001,C002|Porte des queues de soie|De petites bandes d’étoffe serrées dans les fentes du linteau flottent toutes dans la même direction.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 076 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p pointe -1470 529 vue 44 1 0/0 !|L’éperon du premier vol|Au-delà d’une arcade se dresse une perche de guet. Une grande carpe rouge respire au-dessus du vide à chaque rafale.
+p ville -666 333 bourg 130 1 0/0 !|Ailerouge|Sur les terrasses à balustres sont rangés des cerfs-volants pliés, le nez en haut et les queues serrées dans du chanvre.
+p treuil 20 706 moulin 9 1 0/0 !|Le cabestan des carpes|Une couronne de poignées empêche la ligne de s’enrouler sous le tambour. Du perron on voit tout le banc de toiles.
+p ruban 804 118 foret 44 1 0/0 !|Les pins enrubannés|Des rubans de soie se sont pris dans les houppiers inclinés. Chaque petit bout flambe à sa façon au soleil du soir.
+p tour 1137 -921 tour 36 1 0/0 ~C001,C002|La tour au pennon|Une tête de poisson en cuivre indique la direction du vent dans le dernier pertuis.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 078. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p ailes -882 -706 hameau 69 2 0/0 !|Les Ourlets|Sur la route à l’abri des arbres, les aiguilles affleurent dans de grandes bobines de lin.
+p ancre -39 -1313 roc 44 2 0/0 !|La pierre à nœuds|Des boucles de corde coupées ont marqué le rocher d’entailles polies.
+p bleu 333 -412 boutique 7 2 0/0 !|Le bleu des fonds|Des encres d’algue en bouteilles donnent aux carpes leurs écailles les plus sombres.
+p mousse -764 1215 bosquet 44 2 0/0 !|Le pré des réparations|Des hampes à l’horizontale reposent sur une herbe si épaisse qu’elle forme comme une table.
+p lune 529 1372 hameau 72 2 0/0 !|Les Cordelettes|Une multitude de fils de lin protège les auvents d’un petit relais pour les marcheurs.
+p chute 1254 764 pic 44 2 0/0 !|Le repli|Derrière la pointe les rubans pendent tout droit dans la lumière calme.
+r route 8 seuil pointe ville treuil ruban tour|La course des carpes
+r sentier 4 seuil ailes ancre tour|La ligne à l’abri
+r sentier 4 pointe mousse lune chute ruban|Le grand courant
+r sentier 4 mousse treuil bleu ancre|La rue des réparations
+r sentier 4 ville bleu|Le pas des écailles
+r sentier 4 lune treuil|La drisse du large
+m table 255 55 -1646,353 -1274,568 -1000,470
+m colline 549 37 -608,-1078 176,-412 1058,176
+m talus 176 -26 -1313,764 -431,706 412,1000
+m pic 255 66 1254,902 1411,255 1039,-843
+z brume -1058 902 706 216 -14
+z lande -843 196 568 470 11
+z pres 176 862 608 627 -17
+v pointe|Par-dessus la grève des nuages|La toile claque un instant, puis la carpe se gonfle de la tête aux nageoires. Son ombre glisse du sentier au ciel.
+v ville|Les poissons debout|Des yeux de toile peinte regardent la place à travers les barreaux de la terrasse. Chaque étoffe a gardé un peu de vent.
+v treuil|Le bout de la ligne|Prenez place près du treuil. En remontant la corde des yeux, on suit de carpe en carpe la courbe du rebord.
+v ruban|La mémoire des pins|Entre les branches tordues, les queues de soie plus anciennes sont devenues presque blanches. Le couchant leur rend leur première couleur.

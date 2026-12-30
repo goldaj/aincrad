@@ -25,15 +25,21 @@ Le jeu solo fonctionne indépendamment des lecteurs de l’atlas. Le [journal de
 
 ## Explorer les étages en 2D
 
-**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
+**[Choisir un étage](docs/cartes/README.md#choisir-un-plateau)** · **[Feuilleter le livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
 
-Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **35 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+De la [Cité du Départ](docs/cartes/001-v2/README.md) au [palais rouge](docs/cartes/100-v1/README.md), **les cent disques ont leur carte**. Dans le livre, la page 2 donne accès à chaque étage par son nom. Les pages 4 à 7 permettent de choisir un paysage. Une carte complète peut être presque entièrement inventée. Les dossiers d’étage gardent séparément les témoignages et leurs limites.
 
-Le filtre **Cartes libres** réunit les quatre étages pour lesquels nous n’avons que quelques indices. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. **Isoler les indices officiels** masque le décor proposé.
+**Lecteur hors connexion** · [003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [055 à 100](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-055-100.zip)
 
-[![Les canaux de Rovia, les passes et le château sur le disque du quatrième étage](docs/cartes/004-v1/lecteur.jpg)](docs/cartes/004-v1/README.md)
+Décompressez un volume et ouvrez **index.html**. Pour lire les trois ensemble, extrayez-les au même endroit, acceptez le remplacement des fichiers communs, puis cliquez sur le numéro d’étage et sur **J’ai réuni les 3 ZIP**. Les deux premiers lecteurs restent disponibles ci-dessous. Dans une copie du dépôt, [le sélecteur](docs/cartes/index.html#003/etages) donne accès aux cent cartes.
 
-Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche, tapez un nom de lieu ou appuyez sur **V** pour visiter quatre paysages. Essayez la [maison en rondins du 022](docs/cartes/022-v1/README.md), les [canaux de Lindarth](docs/cartes/048-v1/README.md) ou la [traversée du lac jusqu’à Selmburg](docs/cartes/061-v1/README.md). Le livre réunit tous les plateaux dessinés. Le ZIP des nouvelles cartes propose les téléchargements des deux premiers lecteurs ci-dessous.
+Le filtre **Créations** réunit les 63 propositions qui complètent le château. Entrez sous la [quille d’un navire gigantesque](docs/cartes/053-v1/README.md), longez [deux cours d’eau qui ne se mêlent jamais](docs/cartes/089-v1/README.md) ou descendez [une rue qui fait trois fois le tour du vide](docs/cartes/092-v1/README.md). **V** ouvre quatre haltes peintes par plateau. **Origine de l’ambiance** explique quelle lumière de l’animé a inspiré le décor. Le [lac du 058](docs/cartes/058-v2/README.md) rejoint le parcours. La [montée enneigée de l’ancienne traduction](docs/cartes/058-v1/README.md) reste en archive.
+
+[![Le 092, sa ville en spirale et les quatre raccourcis](docs/cartes/092-v1/lecteur.jpg)](docs/cartes/092-v1/README.md)
+
+Le filtre **Cartes libres** conserve les quatre études construites sur un indice géographique du premier SAO. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. Sur ces quatre plans, **Isoler les indices officiels** masque le décor proposé.
+
+Pour les étages mieux décrits, essayez les [canaux de Rovia](docs/cartes/004-v1/README.md), la [maison en rondins du 022](docs/cartes/022-v1/README.md) ou la [traversée du lac jusqu’à Selmburg](docs/cartes/061-v1/README.md). Les motifs officiels et les apports de lecteurs possèdent chacun leur signe. Les positions précises restent des choix du projet.
 
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 

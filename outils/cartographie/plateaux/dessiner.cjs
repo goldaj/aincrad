@@ -83,8 +83,21 @@ function ajouter(type,x,y,w,h,ang=0,fixe=false){
       }
     }
   }
+  if(d.esquisse&&!fixe&&!["arbre","portail","statue","puits","fontaine","horloge","borne","pilier"].includes(type)){
+    const c=cos(ang),s=sin(ang);
+    const sol=[];
+    for(const [a,b] of [[0,0],[1,1],[1,-1],[-1,1],[-1,-1],[0,-1],[0,1],[1,0],[-1,0]]){
+      const u=x+(a*w*c-b*h*s)/2,v=y+(a*w*s+b*h*c)/2;
+      if(eau(u,v)<11)return;
+      const t=ch.z[index(u,v)];
+      if(!Number.isFinite(t)||t<1.6)return;
+      sol.push(t);
+    }
+    if(max(...sol)-min(...sol)>max(1.7,.135*hypot(w,h)))return;
+  }
   objects.push([type,x,y,w,h,ang*180/PI].map((v,i)=>i?cent(v):v));
   autour(x,y,r,[x,y,r,emprise]);
+  return true;
 }
 const volumes={
   tour:"tour", moulin:"moulin", tronc:"tronc", tente:"tente", moulinet:"moulin",
@@ -95,7 +108,15 @@ const volumes={
 };
 for(const p of d.sites){
   const type=volumes[p.dessin];
-  if(type)ajouter(type,p.x,p.y,2*p.rayon,(d.disques.includes(type)?2:1.36)*p.rayon,0,true);
+  // Le repère d’un édifice s’atteint par le seuil, pas au centre de son toit.
+  if(d.esquisse&&type&&!["tour","arbre","fontaine","statue","horloge","pilier","puits","dome"].includes(type)){
+    let ok=false;
+    for(let i=0;i<60&&!ok;i++){
+      const a=i*2.39996323,r=2.7*p.rayon+5+floor(i/20)*8;
+      ok=ajouter(type,p.x+r*cos(a),p.y+r*sin(a),2*p.rayon,(d.disques.includes(type)?2:1.36)*p.rayon,a+PI/2);
+    }
+    if(!ok)throw Error("Façade sans terrain près de "+p.id);
+  }else if(type)ajouter(type,p.x,p.y,2*p.rayon,(d.disques.includes(type)?2:1.36)*p.rayon,0,true);
   if(["seuil","porte","arche","portail"].includes(p.dessin)) ajouter("portail",p.x,p.y,p.rayon*1.35,min(3,p.rayon*.4),0,true);
   if(p.dessin==="place"||p.dessin==="ilot"||p.dessin==="rocher") ajouter("portail",p.x,p.y,6,2,0,true);
 }

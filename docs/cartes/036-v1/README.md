@@ -1,7 +1,7 @@
-<!-- édition-2d:9b4519836714c155 -->
+<!-- édition-2d:54005eb461fc84ca -->
 # Aincrad · Plateau 036 · Les sept bouches de laiton
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/036.md) · [Schéma documentaire](../036.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/036.md) · [Schéma documentaire](../036.md) · [Registre du dessin](donnees/README.md)
 
 > **Carte libre.** Hopeful Chant mentionne le rassemblement du 36ᵉ. La chronologie japonaise indique la place de transfert. Le reste du disque est largement imaginé. Dans le lecteur, **Isoler les indices officiels** retire le décor et les tracés. Les coordonnées restent proposées.
 

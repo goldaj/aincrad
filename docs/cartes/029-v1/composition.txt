@@ -1,0 +1,42 @@
+titre|L’arsenal des ailes
+accroche|La première chose qu’on distingue au-dessus des pâtures, c’est un grand squelette d’aile qui traverse le ciel. De près, le cuir bleu sent encore la noix.
+choix|Les îles de MotherDema (F092) m’ont donné envie de ménager des vues entre de hauts promontoires. Je les soude au plateau pour qu’on puisse passer de l’un à l’autre à pied. La silhouette d’une aile tendue répond à celle de la colline, sans accès aérien requis.
+reserve|Conserver un mètre de recul pour regarder les ailes depuis la terrasse, protéger le nez des rampes et offrir une descente sous le vent. Les engins restent posés. Les fanions montrent le chemin depuis l’atelier.
+sol pres 16 31 16 bleue
+climat ailerons 05 00:02 305b49 b0d152 6b7480 e6e6d4 28419a f9faf2|Les aiguilles de Pani dans l’épisode 5 font varier l’épaisseur du ciel entre les pointes. Ici les sommets espacés ménagent de grandes poches de lumière et de nuage.
+p seuil 1440 3250 seuil 10 1 0/0 ~C001,C002|Porte du compas|Deux pointes de laiton se rejoignent sur le battant, sur un fond de cuir mat.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 028 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p piste 2561 1707 vue 44 1 0/0 !|Les ailes au repos|Des paires d’ailes légères sèchent sur des chevalets. La piste d’herbe rase s’arrête devant une plaine de nuages.
+p lien 1319 892 pont 44 2 0/0 F092|La passerelle des courants|Par les fentes des planches, on voit le ravin s’enfoncer jusqu’aux premières brumes.
+q lien|MotherDema relie des îles flottantes par des ponts.|Je transpose le sentiment de vide à deux caps reliés aussi par le bas. Le tablier court et la voie de terre sont à moi.
+p ville 78 -233 quartier 249 1 0/0 !|Pennage|De longues galeries de charpente relient les ateliers dans le creux d’une colline. Des contours d’ailes blanchissent le sol.
+p nervure -1319 -504 hangar 14 1 0/0 !|La charpente à l’envers|Du balcon une coque sans fond se dessine. Des lanières bleues tiennent les nervures encore nues.
+p coupe -1862 -1436 hameau 107 2 0/0 !|La Peausserie|Des cadres couverts de peau bleue tournent le dos à la pluie.
+p tour -2561 -2095 tour 45 1 0/0 ~C001,C002|La tour des girouettes|Les flammes des mâts désignent le même col blanc. De l’argent brille au bout des hampes.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 030. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p rond -2794 892 roc 44 2 0/0 !|Le nez blanc|L’herbe cesse d’un coup. On peut suivre dans la falaise chaque strate de craie jusqu’à l’horizon.
+p abri -1164 1824 hameau 117 2 0/0 !|Sous-le-Vent|Des fenêtres de corne arrondies et très basses protègent l’étage où sèchent les toiles.
+p pente -310 2910 vue 44 2 0/0 !|Le bol du sud|Le vent tourne toujours dans le creux. Les touffes d’herbe sont couchées en spirale.
+p vane 2483 -1280 moulin 9 2 0/0 !|Le mesureur|Une hélice en cuir marque les rafales sur une couronne de cuivre au pied du moulin.
+p ligne 737 -2794 bois 44 2 0/0 !|La haie des noyers|Le bois des charpentiers pousse à l’horizontale sous le vent du haut.
+p mat -698 -2095 pic 44 2 0/0 !|La hampe extrême|Un fouet de toile qu’on entend de loin se balance dans l’intervalle entre deux collines.
+p puits 504 1242 puits 4 2 0/0 !|Le fond de l’air|Au bas du chemin, la perspective s’inverse. Les ailes du cap ressemblent à de gros papillons.
+r route 8 seuil piste lien ville nervure coupe tour|La ligne des ailes
+r sentier 4 seuil pente abri rond nervure|Les courants de retour
+r sentier 4 piste vane ligne mat tour|La crête aux noyers
+r sentier 4 piste puits abri|À couvert des ailes
+r sentier 4 puits ville mat|Le pas des tailleurs
+r sentier 4 vane ville|Le tour de l’hélice
+m table 776 69 3220,970 2289,1707 1862,1591
+m talus 233 -21 1707,155 1319,892 660,1280
+m pic 815 73 -3376,776 -2910,-1009 -2406,-2134 -1319,-3026
+m colline 1242 35 -660,737 -1436,1862 -388,3065
+m crete 621 62 310,-2949 1901,-2018 3104,-1164
+z craie -2522 -1591 1513 582 -52
+z lande 466 2367 1862 931 11
+z brume 1280 427 543 1009 10
+z verger 1086 -2134 1474 543 17
+v piste|L’appel de l’air|Les cordes sont encore tendues. À travers la toile une ombre dessine la membrure de l’aile.
+v ville|Un plan grandeur nature|Dans la cour, essayez de marcher sur le tracé blanc sans couper les coins. Le dernier trait rentre presque sous la maison.
+v nervure|La baleine dans la grange|Levez la tête dans l’atelier. L’œil suit une latte après l’autre, jusqu’au ciel au bout de la galerie.
+v tour|Les flammes de cuir|Les pennons montent la pente en lacets. Le plus haut tourne autour de la pointe argentée.

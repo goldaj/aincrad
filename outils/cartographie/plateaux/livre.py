@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import os
 import sys
 import unicodedata
@@ -19,7 +20,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from choix import CARTES, RACINE, ORIGINES, PROPOSITIONS, WEB, dossier, editions, lire, ouvrir, table
+from choix import CARTES, RACINE, INDICES, INVENTES, ORIGINES, PROPOSITIONS, WEB, dossier, editions, lire, ouvrir, table
 
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier.plateau import Plateau
@@ -52,6 +53,22 @@ def polices(dossier_polices):
     for nom, fichier in [("G", "georgia"), ("GB", "georgiab"), ("GI", "georgiai"),
                          ("S", "segoeui"), ("D", "seguisb"), ("B", "segoeuib")]:
         pdfmetrics.registerFont(TTFont(nom, str(dossier_polices / (fichier + ".ttf"))))
+    pdfmetrics.registerFont(TTFont("J", str(dossier_polices / "YuGothM.ttc"), subfontIndex=0))
+
+
+# Garder les signatures des auteurs dans leur graphie et mesurer chaque
+# segment avec sa vraie fonte, y compris au milieu d'une phrase française.
+GRAPHIES = re.compile(r"([\u3000-\u30ff\u3400-\u9fff]+)")
+
+
+def segments(texte, police):
+    for i, t in enumerate(GRAPHIES.split(texte)):
+        if t:
+            yield ("J" if i % 2 else police), t
+
+
+def avance_texte(texte, police, corps):
+    return sum(pdfmetrics.stringWidth(t, f, corps) for f, t in segments(texte, police))
 
 
 def fr(x, p=0):
@@ -59,7 +76,7 @@ def fr(x, p=0):
 
 
 def exterieur(n):
-    return CARTES / f"{n:03}-v{2 if n == 1 else 1}"
+    return dossier(n) if n > 2 else CARTES / f"{n:03}-v{2 if n == 1 else 1}"
 
 
 def donnees(n):
@@ -96,7 +113,7 @@ def lignes(t, font, taille, largeur):
     courant = ""
     for mot in t.split(" "):
         s = (courant + " " + mot).lstrip()
-        if courant and pdfmetrics.stringWidth(s, font, taille) > largeur:
+        if courant and avance_texte(s, font, taille) > largeur:
             resultat.append(courant)
             courant = mot
         else:
@@ -118,7 +135,7 @@ class Livre:
         self.c = Canvas(str(self.fichier), pagesize=(W, H), pageCompression=1, invariant=True, lang="fr")
         self.c.setTitle("Aincrad · Atlas des plateaux")
         self.c.setAuthor("Aincrad · Atelier de cartographie")
-        self.c.setSubject("Reconstitution 2D et coupes de projet du premier Aincrad")
+        self.c.setSubject("Cent disques · Cartes, créations libres et coupes d’Aincrad")
         self.c.setCreator("Aincrad · Édition de travail")
         self.c.showOutline()
         self.montage = []
@@ -132,11 +149,15 @@ class Livre:
         self.noms = {}
         self.cahier = json.loads(lire(self.base / "planches.json"))
         self.paliers = json.loads(lire(self.base / "niveaux.json"))
-        self.visites = [1, 2] + [n for n in editions() if n != 58] + [58]
+        self.visites = [1, 2] + editions()
+        assert self.visites == list(range(1, 101))
         self.a = {n: donnees(n) for n in self.visites}
         self.suivantes = {}
         self.feuille("couverture", "Aincrad", 0)
         self.feuille("sommaire", "Choisir un étage", 0)
+        self.feuille("guide", "Lire le château", 1)
+        for debut in range(1, 101, 25):
+            self.feuille(f"v{debut}", f"Paysages du {debut:03} au {debut+24:03}", 1, vues=debut)
         for n in self.visites:
             self.suivantes[n] = []
             self.feuille(f"m{n}", f"{n:03} · " + self.a[n]["titre"], 0, n=n)
@@ -146,6 +167,9 @@ class Livre:
                 q = f"p{i}"
                 self.suivantes[n].append(q)
                 self.feuille(q, p["titre"], 1, n=n, dessin=i)
+            if n in INVENTES:
+                self.suivantes[n].append(f"h{n}")
+                self.feuille(f"h{n}", "Quatre haltes et origine du dessin", 1, n=n, haltes=True)
             debut = 1
             for nombre in TOURS.get(n, []):
                 fin = debut + nombre - 1
@@ -155,7 +179,7 @@ class Livre:
                 debut += nombre
             if n in TOURS:
                 assert debut - 1 == len(self.a[n]["interieurs"])
-        attendues = 2 + len(self.visites) + len(self.cahier) + sum(map(len, TOURS.values()))
+        attendues = 7 + len(self.visites) + len(self.cahier) + len(INVENTES) + sum(map(len, TOURS.values()))
         assert len(self.table) == len(self.pages) == attendues
         assert {p["n"] for p in self.cahier} == set(editions())
 
@@ -200,21 +224,23 @@ class Livre:
 
     def txt(self, x, y, t, font="S", taille=12, couleur=ENCRE, align="g", largeur=None, minimum=8):
         t = unicodedata.normalize("NFC", t)
-        f = pdfmetrics.getFont(font)
         t = t.replace(" ", " ")
-        longueur_t = pdfmetrics.stringWidth(t, font, taille)
+        longueur_t = avance_texte(t, font, taille)
         if largeur and longueur_t > largeur:
             taille = max(minimum, taille*largeur/longueur_t)
-            longueur_t = pdfmetrics.stringWidth(t, font, taille)
+            longueur_t = avance_texte(t, font, taille)
         x -= {"g": 0, "m": .5, "d": 1}[align] * longueur_t
         if x < -1 or x+longueur_t > W+1 or y-taille < -1 or y > H-2 or (largeur and longueur_t > largeur+1):
             self.texte_hors_page.append((self.c.getPageNumber(), t, x, y, longueur_t, largeur))
-        for ch in set(t):
-            if ord(ch) not in f.face.charWidths:
-                self.sans_glyphe.add((font, ch))
-        self.c.setFont(font, taille)
         self.c.setFillColor(HexColor(couleur))
-        self.c.drawString(x, H-y, t)
+        for nom, morceau in segments(t, font):
+            f = pdfmetrics.getFont(nom)
+            for ch in set(morceau):
+                if ord(ch) not in f.face.charWidths:
+                    self.sans_glyphe.add((nom, ch))
+            self.c.setFont(nom, taille)
+            self.c.drawString(x, H-y, morceau)
+            x += pdfmetrics.stringWidth(morceau, nom, taille)
         return longueur_t
 
     def paragraphe(self, x, y, w, h, t, font="S", taille=14, couleur=ENCRE, avance=1.38, mini=11):
@@ -295,71 +321,177 @@ class Livre:
         for x in (86, 372):
             self.losange(x, 392, 3.4)
         self.txt(229, 398, "A I N C R A D", "GB", 40, SABLE, "m", 258)
-        self.txt(229, 451, "Atlas des plateaux", "GI", 29, OR, "m")
+        self.txt(229, 451, "Les cent plateaux", "GI", 29, OR, "m")
         self.trait(146, 492, 312, 492, "#6a766d")
         self.losange(229, 492, 3)
-        self.txt(229, 544, "Du portail de la Cité", "G", 19, SABLE, "m")
+        self.txt(229, 544, "De la Cité du Départ", "G", 19, SABLE, "m")
         self.txt(229, 574, "aux arcades du palais rouge", "G", 19, SABLE, "m")
-        self.txt(229, 636, "CARTES   /   COUPES   /   PLANS DE TOURS", "D", 10.5, EAU, "m")
+        self.txt(229, 636, "CARTES   /   PAYSAGES   /   COUPES", "D", 10.5, EAU, "m")
         self.rect(113, 686, 232, 46, OR, None, courbe=2)
         self.txt(229, 715, "Choisir un étage", "B", 15, NUIT, "m")
         self.lien("sommaire", 113, 685, 232, 48)
-        self.txt(229, 780, f"Interprétation du premier Aincrad   ·   {len(self.pages)} pages", "S", 11.6, "#c8d8d6", "m")
+        self.txt(229, 780, f"Cartographie de projet   ·   {len(self.pages)} pages", "S", 11.6, "#c8d8d6", "m")
         x0, larg = 442, W-480
         for n, t, i, x, y, w, h in (
-                (66, "La rose des trois gouttes", 1, x0, 38, larg, 376),
-                (10, "Le grand étendage", 1, x0, 422, (larg-8)/2, 187),
-                (36, "Les sept bouches", 1, x0+(larg+8)/2, 422, (larg-8)/2, 187),
-                (65, "Les cours englouties", 0, x0, 617, larg, H-655)):
-            self.vue(n, i, x, y, w, h, .38 if n == 66 else .55)
+                (53, "La quille du ciel", 0, x0, 38, larg, 376),
+                (58, "Les deux anses du cœur", 0, x0, 422, (larg-8)/2, 187),
+                (92, "La rue sans angle", 0, x0+(larg+8)/2, 422, (larg-8)/2, 187),
+                (99, "Le centième fil", 3, x0, 617, larg, H-655)):
+            self.vue(n, i, x, y, w, h, .42 if n == 99 else .5)
             legende = f"{n:03}   /   {t}"
             self.rect(x, y+h-28, pdfmetrics.stringWidth(legende, "D", 11.5)+27, 28, NUIT)
             self.txt(x+12, y+h-10, legende, "D", 11.5, SABLE)
             self.lien(f"m{n}", x, y, w, h)
 
+    def raccourcis(self, cle):
+        self.rect(0, H-46, W, 46, NUIT)
+        self.trait(0, H-46, W, H-46, "#9d8b63", .85)
+        liens = [("couverture", "AINCRAD"), ("sommaire", "Sommaire"), ("guide", "Lire le château")]
+        liens.extend((f"v{n}", f"Vues   {n:03} – {n+24:03}") for n in range(1, 101, 25))
+        pas = (W-92)/len(liens)
+        for i, (k, titre) in enumerate(liens):
+            x = 33 + i*pas
+            self.txt(x, H-18, titre, "B", 12, OR if k == cle or i == 0 else SABLE)
+            if k != cle:
+                self.lien(k, x-6, H-44, pas-6, 40)
+        self.txt(W-36, H-18, str(self.table[cle]), "D", 13, OR, "d")
+
     def sommaire(self):
         self.rect(0, 0, W, H, SABLE)
-        self.rect(0, 0, 310, H, NUIT)
-        self.txt(155, 60, "LA MONTÉE", "B", 13, OR, "m")
-        self.txt(155, 86, "Diamètres du projet", "GI", 16, SABLE, "m")
+        self.txt(36, 54, "Choisir un étage", "G", 35, ENCRE)
+        self.txt(38, 81, "Chaque ligne ouvre la carte. Pour choisir par paysage, utilisez les quatre recueils de vues en bas de page.", "S", 13.8)
+        self.txt(W-33, 50, "A I N C R A D     /     0 0 1    –    1 0 0", "B", 12, VERT, "d")
+        largeur = (W-72-3*27)/4
+        for j in range(4):
+            x = 36 + j*(largeur+27)
+            self.trait(x, 101, x+largeur, 101, CUIVRE, .9)
+            self.txt(x, 122, f"{25*j+1:03}    /    {25*j+25:03}", "B", 12, VERT)
+            self.txt(x+largeur, 122, "PAGE", "D", 10, VERT, "d")
+            self.lien(f"v{25*j+1}", x, 102, largeur, 26)
+        for i, n in enumerate(self.visites):
+            x, y = 36+(largeur+27)*(i//25), 149+(i%25)*24.1
+            col = "#89426e" if n in INVENTES else CUIVRE if n in (9, *INDICES) else VERT
+            cle = f"m{n}"
+            self.trait(x, y+8, x+largeur, y+8, "#c2ccc0", .48)
+            self.txt(x, y, f"{n:03}", "B", 12.2, col)
+            self.txt(x+31, y, self.a[n]["titre"], "G", 12.5, ENCRE, largeur=largeur-59, minimum=8.5)
+            self.txt(x+largeur, y, str(self.table[cle]), "D", 11.6, col, "d")
+            self.lien(cle, x, y-15, largeur, 23)
+        for x, col, t in [(36, VERT, "Disque appuyé sur plusieurs indices"), (360, CUIVRE, "Étude du 009 et quatre cartes sur indice local"),
+                          (742, "#89426e", "Création libre · géographie imaginée")]:
+            self.losange(x+4, 763, 4.5, col)
+            self.txt(x+18, 768, t, "D", 12.4, col)
+        self.raccourcis("sommaire")
+
+    def guide(self):
+        self.rect(0, 0, W, H, SABLE)
+        self.rect(0, 0, 337, H, NUIT)
+        self.txt(168, 61, "LA MONTÉE", "B", 13, OR, "m")
+        self.txt(168, 88, "Diamètres du projet", "GI", 16, SABLE, "m")
         for a in table("superficies"):
             n = int(a["etage"])
-            y = 625 - 4.93*(n-1)
+            y = 673 - 5.38*(n-1)
             w = float(a["diametre_equivalent_m"])*.0113
-            col = MAUVE if n == 58 else OR if n in self.visites else "#486469"
-            self.trait(155-w, y, 155+w, y, col, 2.4 if n in self.visites else 1)
-            if n in self.visites:
-                self.lien(f"m{n}", 155-w, y-2, w*2, 4)
-            if n in [1, 9, 22, 35, 40, 50, 58, 61, 75, 100]:
-                self.txt(144-w, y+3, f"{n:03}", "D", 9.5, col, "d")
-        self.txt(155, 652, "Espacement vertical schématique", "S", 10.5, "#acc8c8", "m")
-        self.txt(155, 703, f"{len(self.visites)-1} disques retenus", "G", 19, SABLE, "m")
-        self.txt(155, 733, "1 ancienne lecture à part", "G", 16, MAUVE, "m")
-        self.txt(155, 791, "A I N C R A D    /    0 2", "D", 11, OR, "m")
-        self.lien("couverture", 55, 768, 200, 39)
-        self.txt(352, 68, "Choisir un étage", "G", 36, ENCRE)
-        self.txt(W-43, 65, "ATLAS   /   PREMIER SAO", "B", 11.2, VERT, "d")
-        self.txt(352, 103, "Chaque ligne ouvre la carte et les pages qui la suivent. Les numéros à droite sont les pages du livre.", "S", 14)
-        largeur = (W-352-42-34)/2
-        rangs = math.ceil(len(self.visites)/2)
-        for i, n in enumerate(self.visites):
-            x = 352 + (largeur+34)*(i//rangs)
-            y = 147 + (i % rangs)*558/rangs
-            col = "#833b6f" if n == 58 else CUIVRE if n in (9, *PROPOSITIONS) else VERT
-            cle = f"m{n}"
-            self.trait(x, y+11, x+largeur, y+11)
-            self.txt(x, y, f"{n:03}", "B", 13, col)
-            self.txt(x+42, y, self.a[n]["titre"], "G", 14.3, col if n in (9, 58, *PROPOSITIONS) else ENCRE, largeur=largeur-90)
-            self.txt(x+largeur, y, str(self.table[cle]), "D", 12, col, "d")
-            self.lien(cle, x, y-18, largeur, 28)
-        self.txt(352, 724, "COMMENT LIRE CES CARTES", "B", 11.2, VERT)
-        self.paragraphe(352, 734, W-397, 79,
-            "Le cuivre signale le 009 exploratoire et quatre cartes libres. Sur les 010, 036, 065 et 066, le carré rose désigne une invention, "
-            "le triangle une extrapolation. Toutes les positions et peintures sont proposées. Le 058 reste hors série. "
-            "Le japonais réédité situe sa montagne au 055.",
-            taille=13.4)
-        self.lien(WEB+"/tree/main/docs/cartes", 352, 708, 215, 23)
+            col = MAUVE if n in INVENTES else OR if n in (9, *INDICES) else EAU
+            self.trait(168-w, y, 168+w, y, col, 2.45)
+            self.lien(f"m{n}", 168-w, y-2.5, w*2, 5)
+            if n in [1, 9, 22, 35, 40, 50, 58, 61, 75, 92, 100]:
+                self.txt(157-w, y+3, f"{n:03}", "D", 10, col, "d")
+        self.txt(168, 709, "Espacement vertical schématique", "S", 11.2, "#acc8c8", "m")
+        self.txt(168, 753, "100 disques   /   3 283 km²", "G", 18, SABLE, "m")
+        x, w = 382, W-427
+        self.txt(x, 62, "Lire le château", "G", 36, ENCRE)
+        self.txt(W-45, 59, "MÉTHODE    /    CARTOGRAPHIE", "B", 11, VERT, "d")
+        self.paragraphe(x, 84, w, 69, "Chaque étage forme un disque. Le nord est en haut. Le trait cuivré suit une traversée possible et son profil mesure la hauteur du terrain sous ce chemin. Deux étages voisins ont chacun leur zéro.", taille=15)
+        self.trait(x, 165, W-45, 165)
+        self.txt(x, 193, "DU MOTIF AU LIEU", "B", 12.4, VERT)
+        for j, (k, titre, note) in enumerate([
+            ("œuvre", "Motif de l’œuvre", "Un lieu ou un élément décrit. Son emplacement exact peut rester proposé."),
+            ("fans", "Apport de lecteurs", "Un détail emprunté à un travail de fans, crédité dans le registre du plan."),
+            ("projet", "Extrapolation", "Un prolongement plausible. Sur une création, le point de départ peut venir d’un jeu."),
+            ("invention", "Invention", "Un lieu imaginé pour sa silhouette, sa traversée ou la découverte qu’il réserve.")]):
+            y = 224 + j*35
+            self.disque(x+11, y-5, 11, BLEU)
+            self.signe(x+11, y-5, 6, k)
+            self.txt(x+34, y, titre, "D", 13.4, ENCRE)
+            self.txt(x+187, y, note, "S", 12.5, ENCRE, largeur=w-187)
+        self.trait(x, 353, W-45, 353)
+        self.txt(x, 383, "DU TEXTE À LA LUMIÈRE", "B", 12.4, VERT)
+        self.paragraphe(x, 395, w, 111,
+            "Les romans du premier SAO guident la géographie et l’animé de 2012 inspire les matières et les couleurs. Sur les 63 créations, les quatre haltes indiquent où s’arrête le témoignage. Les scènes peintes avec ImageGen d’OpenAI proposent des cadrages. Pour les distances, le nombre de ponts et les aplombs, suivez le plan.", taille=14.3)
+        self.txt(x, 519, "TROIS PASSAGES À ESSAYER", "B", 12.4, VERT)
+        largeur = (w-20)/3
+        for i, (n, nom, cible) in enumerate([(4, "La porte du dix-huitième", "t4-16"), (65, "Le contrepoids", "m65"), (98, "La troisième silhouette", "m98")]):
+            u = x+i*(largeur+10)
+            self.vue(n, 0, u, 537, largeur, 127)
+            self.txt(u, 687, f"{n:03}   /   {nom}", "D", 13, ENCRE, largeur=largeur)
+            self.lien(cible, u, 537, largeur, 156)
+        self.txt(x, 728, "La V1 enneigée du 058 reste en archive. La montagne est retenue au 055. Le 058 proposé ici est un lac.", "S", 13, GRIS, largeur=w)
+        self.txt(x, 759, "Voir les registres et les sources sur GitHub", "B", 12.3, CUIVRE)
+        self.lien(WEB+"/tree/main/docs/cartes", x, 742, 287, 28)
+        self.txt(W-45, 759, "Ouvrir l’ancienne étude du 058", "B", 12.3, CUIVRE, "d")
+        self.lien(WEB+"/blob/main/docs/cartes/058-v1/README.md", W-320, 742, 275, 28)
+        self.raccourcis("guide")
 
+    def paysages(self, debut):
+        cle = f"v{debut}"
+        self.rect(0, 0, W, H, NUIT)
+        self.txt(34, 52, self.pages[self.table[cle]-1]["titre"], "G", 30, SABLE)
+        self.txt(W-36, 50, "Chaque paysage ouvre sa carte   /   Illustrations de projet", "GI", 14.4, OR, "d")
+        w = (W-68-4*10)/5
+        for i in range(25):
+            n = debut+i
+            x, y = 34+(i%5)*(w+10), 80+(i//5)*141
+            self.vue(n, 0, x, y, w, 106)
+            self.rect(x, y, 40, 21, NUIT)
+            self.txt(x+6, y+15, f"{n:03}", "B", 12, MAUVE if n in INVENTES else OR if n in (9, *INDICES) else EAU)
+            self.txt(x+1, y+124, self.a[n]["titre"], "G", 12.6, SABLE, largeur=w-2)
+            self.lien(f"m{n}", x, y, w, 131)
+        self.raccourcis(cle)
+
+    def haltes(self, n):
+        a = self.a[n]
+        esquisse, sites = a["esquisse"], {s["id"]: s for s in a["sites"]}
+        im = esquisse["image"]
+        self.rect(0, 0, W, H-42, SABLE)
+        self.rect(810, 0, W-810, H-42, BLEU)
+        self.trait(810, 0, 810, H-42, OR, 1)
+        self.txt(35, 38, f"{n:03}    /    QUATRE HALTES", "B", 12, VERT)
+        self.txt(776, 38, "Peintures de projet", "GI", 13, GRIS, "d")
+        self.txt(35, 82, a["titre"], "G", 29, ENCRE, largeur=739)
+        for i, halte in enumerate(a["haltes"]):
+            s = sites[halte["id"]]
+            x, y = 35+(i%2)*379, 106+(i//2)*345
+            self.vue(n, i, x, y, 360, 201)
+            self.rect(x, y, 37, 26, BLEU)
+            self.txt(x+18, y+18, f"0{i+1}", "B", 12.5, OR, "m")
+            self.txt(x+1, y+228, halte["titre"], "G", 16.7, ENCRE, largeur=358)
+            self.txt(x+1, y+248, s["titre"], "D", 11.6, CUIVRE, largeur=358)
+            self.paragraphe(x+1, y+258, 358, 71, halte["texte"], "S", 12.9, ENCRE, 1.31, 11)
+            self.lien(f"m{n}", x, y, 360, 250)
+        x, w = 839, W-868
+        self.txt(x, 38, "DU TÉMOIN AU DESSIN", "B", 11.6, OR)
+        self.txt(x, 79, "D’où vient l’idée", "G", 22.5, SABLE)
+        y = self.paragraphe(x, 96, w, 101, a["synthese"], "S", 13, SABLE, 1.31, 11.2)
+        y += 25
+        self.trait(x, y, x+w, y, "#587774")
+        self.txt(x, y+31, "Lumière empruntée", "G", 19, SABLE)
+        self.txt(x, y+53, f"Épisode {int(im['episode'])}   /   {im['minutage']}   /   {im['lieu']}", "D", 11.4, EAU, largeur=w)
+        for i, k in enumerate("abc"):
+            u = x+i*(w+4)/3
+            self.rect(u, y+66, (w-8)/3, 21, im["couleur_"+k])
+            self.txt(u, y+103, im["zone_"+k], "S", 10.8, "#dcefea", largeur=(w-8)/3)
+        self.lien(WEB+f"/blob/main/docs/visuel/{im['episode']}.md", x, y+36, w, 72)
+        y = self.paragraphe(x, y+114, w, 132, esquisse["parti"], "S", 13.1, SABLE, 1.31, 11.1)
+        y += 25
+        self.trait(x, y, x+w, y, "#587774")
+        self.txt(x, y+32, "Géographie imaginée", "G", 19, SABLE)
+        self.paragraphe(x, y+46, w, 677-y, a["choix"], "S", 13.5, SABLE, 1.33, 11.2)
+        self.trait(x, 702, x+w, 702, "#587774")
+        self.paragraphe(x, 717, w, 39,
+            "Les images proposent une ambiance. Pour les proportions et les raccords, se reporter au plan.", "S", 11.8, "#c8dcd8")
+        self.txt(x, 779, "Lire les choix de chaque lieu sur GitHub", "B", 11.8, OR)
+        self.lien(WEB+f"/blob/main/docs/cartes/{a['edition']}/donnees/README.md", x, 762, w, 26)
 
     def navigation(self, indice, n, retour=False):
         self.rect(0, H-42, W, 42, NUIT)
@@ -371,13 +503,11 @@ class Livre:
         if retour:
             self.txt(240, y, f"CARTE DU {n:03}", "B", 11.2, EAU)
             self.lien(f"m{n}", 225, H-40, 132, 38)
-        t = "Ancienne attribution · hors série" if n == 58 else "Plateau "+f"{n:03}"
-        self.txt(W/2, y, t, "GI", 13, MAUVE if n == 58 else SABLE, "m")
+        t = ("Création libre" if n in INVENTES else "Plateau") + f"   /   {n:03}"
+        self.txt(W/2, y, t, "GI", 13, SABLE, "m")
         feuille = self.pages[indice]
         passage = None
-        if n == 58:
-            passage = ("Voir le 055 retenu", "m55")
-        elif "dessin" in feuille:
+        if "dessin" in feuille:
             plan = self.cahier[feuille["dessin"]]
             liens = {(3, "racines"): ("Monter au 004", "m4"), (4, "granit"): ("Monter au 005", "m5"),
                      (5, "cristal"): ("Monter au 006", "m6"), (6, "pentagone"): ("Monter au 007", "m7")}
@@ -394,6 +524,8 @@ class Livre:
                 passage = ("La porte cachée", f"p{j}")
             elif sum(TOURS[n]) in feuille["serie"]:
                 passage = (f"Monter au {n+1:03}", f"m{n+1}")
+        if passage is None and n < 100:
+            passage = (f"Monter au {n+1:03}", f"m{n+1}")
         if passage:
             self.txt(875, y, passage[0], "D", 11.6, OR, "d")
             self.lien(passage[1], 746, H-40, 144, 38)
@@ -427,8 +559,8 @@ class Livre:
         self.txt(cx, cy+r+27, "S", "G", 9.2, GRIS, "m")
         for x, t in [(cx-r-23, "O"), (cx+r+23, "E")]:
             self.txt(x, cy+3, t, "G", 9.2, GRIS, "m")
-        self.txt(33, 72, f"{n:03}", "G", 44, "#804876" if n == 58 else ENCRE)
-        self.txt(36, 94, "HORS SÉRIE" if n == 58 else "PLATEAU", "B", 11.4, VERT)
+        self.txt(33, 72, f"{n:03}", "G", 44, ENCRE)
+        self.txt(36, 94, "PLATEAU", "B", 11.4, VERT)
         self.txt(758, 54, "DIAMÈTRE", "B", 10.2, VERT, "d")
         self.txt(758, 78, fr(2*a["rayon"])+" m", "G", 16.4, ENCRE, "d")
         self.txt(758, 98, fr(math.pi*(a["rayon"]/1000)**2, 2)+" km²", "S", 12.6, GRIS, "d")
@@ -442,6 +574,7 @@ class Livre:
         legende = [("œuvre", "Motif des œuvres"), ("fans", "Apport de lecteurs"), ("projet", "Extrapolation")]
         if n in PROPOSITIONS:
             legende.append(("invention", "Invention"))
+            legende = [(k, t) for k, t in legende if any(s["origine"] == k for s in a["sites"])]
         for i, (k, t) in enumerate(legende):
             y = 773 - (len(legende)-i)*(18 if n in PROPOSITIONS else 21)
             self.signe(643, y, 4.65, k)
@@ -474,8 +607,8 @@ class Livre:
             majeur = p["rang"] <= 1
             font = "GB" if majeur else "D"
             taille = 12.3 if majeur else 10.7
-            taille = min(taille, 155/pdfmetrics.stringWidth(t, font, 1))
-            w, h = pdfmetrics.stringWidth(t, font, taille)+10, taille+6.9
+            taille = min(taille, 155/avance_texte(t, font, 1))
+            w, h = avance_texte(t, font, taille)+10, taille+6.9
             def essai():
                 for j in [9, 17, 26, 39, 55]:
                     a1 = [(j, -h/2), (-w-j, -h/2), (-w/2, -h-j), (-w/2, j),
@@ -541,10 +674,14 @@ class Livre:
         self.c.restoreState()
         self.noms_du_plan(a, s, cx, cy)
         x, w = 820, W-848
-        col = MAUVE if n == 58 else OR
+        col = OR
         titre = a["titre"].removeprefix("Hors série · ")
-        drapeau = {9: "ÉTUDE EXPLORATOIRE", 58: "HORS SÉRIE   /   ATTRIBUTION ÉCARTÉE"}.get(n, "VUE DU PLATEAU")
-        self.txt(x, 34, "CARTE LIBRE" if n in PROPOSITIONS else drapeau, "B", 11.3, col)
+        drapeau = "ÉTUDE EXPLORATOIRE" if n == 9 else "VUE DU PLATEAU"
+        if n in INDICES:
+            drapeau = "CARTE LIBRE   /   INDICE LOCAL"
+        elif n in INVENTES:
+            drapeau = "CRÉATION   /   GÉOGRAPHIE IMAGINÉE"
+        self.txt(x, 34, drapeau, "B", 11.3, col)
         self.txt(x+w, 34, f"{a['compte']} repères", "D", 10.9, "#cee4df", "d")
         self.paragraphe(x, 47, w, 62, titre, "G", 27, SABLE, 1.13, 20)
         self.vue(n, 0, x, 122, w, 173)
@@ -557,9 +694,15 @@ class Livre:
         self.profil(a, x, 538, w)
         self.trait(x, 625, x+w, 625, "#5e7779")
         suite = [q for q in self.suivantes[n] if not q.startswith("t")]
-        self.txt(x, 647, "PLANS DE DÉTAIL" if suite else "DANS LE LECTEUR", "B", 10.6, OR)
+        rubrique = "PLAN ET HALTES" if n in INVENTES else "PLANS DE DÉTAIL" if suite else "DANS LE LECTEUR"
+        self.txt(x, 647, rubrique, "B", 10.6, OR)
+        if n in INVENTES:
+            self.lien(f"h{n}", x, 122, w, 243)
         if n in TOURS:
             suite.append(f"t{n}-1")
+        if n == 58:
+            self.txt(x, 733, "V1 archivée   /   La montagne est au 055", "D", 11.8, MAUVE)
+            self.lien(WEB+"/blob/main/docs/cartes/058-v1/README.md", x, 717, w, 22)
         if not suite:
             t = ("Zoomez sur les quartiers de la Cité, ouvrez les passages et entrez dans les vingt niveaux de la tour."
                  if n == 1 else "De la porte au jardin caché, le lecteur sépare le plan des rues d’Urbus et celui de sa couronne.")
@@ -650,9 +793,15 @@ class Livre:
                 self.couverture()
             elif i == 1:
                 self.sommaire()
+            elif i == 2:
+                self.guide()
+            elif "vues" in q:
+                self.paysages(q["vues"])
             else:
                 n = q["n"]
-                if "dessin" in q:
+                if "haltes" in q:
+                    self.haltes(n)
+                elif "dessin" in q:
                     self.plan(q["dessin"])
                 elif "serie" in q:
                     self.tour(n, q["serie"])
@@ -671,7 +820,14 @@ class Livre:
         assert len(ouvrages["planches"].pages) == len(self.cahier)
         assert len(ouvrages["niveaux"].pages) == len(self.paliers)
         src = PdfReader(self.fichier)
-        dest = PdfWriter(clone_from=src)
+        # Le clonage parcourt la chaîne des signets et des renvois sur les
+        # 308 pages. Restaurer la profondeur par défaut après ce seul appel.
+        limite = sys.getrecursionlimit()
+        try:
+            sys.setrecursionlimit(max(limite, 24 * len(self.pages)))
+            dest = PdfWriter(clone_from=src)
+        finally:
+            sys.setrecursionlimit(limite)
         dest.metadata = {k: str(v) for k, v in src.metadata.items() if k not in ("/CreationDate", "/ModDate")}
         # Chaque planche conserve ses ressources et ses coordonnées. Un objet Form
         # évite de reparcourir les milliers de segments de tous les jardins.
@@ -722,6 +878,7 @@ class Livre:
         for i, p in enumerate(d.pages):
             attendu = self.pages[i]
             assert abs(float(p.mediabox.width)-W) < .02 and abs(float(p.mediabox.height)-H) < .02
+            renvois = []
             for annotation in p.get("/Annots", []):
                 action = annotation.get_object()
                 if action.get("/Subtype") != "/Link":
@@ -732,6 +889,7 @@ class Livre:
                     destination = pages[action["/Dest"][0].idnum]
                     assert 0 <= destination < len(d.pages)
                     cibles.add(destination)
+                    renvois.append(self.pages[destination]["cle"])
                     if i in portes and destination in portes and destination != i:
                         portes[i].append(destination)
                     if i in escalier and destination in escalier and destination != i:
@@ -740,12 +898,34 @@ class Livre:
                 else:
                     assert action["/A"]["/URI"].startswith(WEB+"/")
                     adresses += 1
+            # Vérifier la destination de chaque rang, pas seulement la présence de liens.
+            if i in (1, 2) or "vues" in attendu:
+                debut = attendu.get("vues", 1)
+                nb = 25 if "vues" in attendu else 100
+                cartes = [k for k in renvois if k.startswith("m")]
+                attendues = [f"m{n}" for n in range(debut, debut+nb)]
+                if i == 2:
+                    # Trois suggestions de visite en plus de la silhouette.
+                    assert "t4-16" in renvois
+                    attendues.extend(["m65", "m98"])
+                assert cartes == attendues, (i+1, cartes)
+            if attendu["cle"].startswith("m"):
+                n = attendu["n"]
+                assert all(k in renvois for k in self.suivantes[n] if not k.startswith("t"))
+                if n < 100:
+                    assert f"m{n+1}" in renvois, f"Montée interrompue au {n:03}"
+            if "haltes" in attendu:
+                assert renvois.count(f"m{attendu['n']}") == 5
             if "dessin" in attendu or "serie" in attendu:
                 noms = [] if "dessin" in attendu else [self.a[attendu["n"]]["interieurs"][f"tour-{j:02}"]["name"] for j in attendu["serie"]]
                 if "dessin" in attendu:
                     noms = [self.cahier[attendu["dessin"]]["titre"]]
             elif i < 2:
                 noms = ["Choisir un étage"]
+            elif i == 2 or "vues" in attendu:
+                noms = [attendu["titre"]]
+            elif "haltes" in attendu:
+                noms = [self.a[attendu["n"]]["titre"]] + [v["titre"] for v in self.a[attendu["n"]]["haltes"]]
             else:
                 noms = [self.a[attendu["n"]]["titre"].removeprefix("Hors série · ")]
             def plat(t):
@@ -770,7 +950,63 @@ class Livre:
             raise ValueError("Page sans lien entrant")
         if self.compteur_liens and (liens != self.compteur_liens or adresses != self.compteur_externes):
             raise ValueError("Liens perdus pendant l'assemblage")
+        if sortie.resolve().is_relative_to(CARTES.resolve()) and sortie.stat().st_size >= 100 * 1024**2:
+            raise ValueError("Le livre dépasse la limite de taille d’un fichier ordinaire sur GitHub")
         print(f"{len(self.pages)} titres et signets · {liens} liens internes · {adresses} liens d’archives", flush=True)
+
+
+def mosaique(presse, sortie):
+    """Planche de contact locale des disques, dans l’ordre de la montée."""
+    colonnes, lignes = 7, 9
+    assert len(INVENTES) == colonnes*lignes
+    bord, pas, ligne = 32, 192, 210
+    diametre = 164
+    lar, haut = 2*bord+colonnes*pas, 173+lignes*ligne+46
+    c = Canvas(str(sortie), pagesize=(lar, haut), pageCompression=1, invariant=True, lang="fr")
+    c.setTitle("Aincrad · Les 63 créations")
+    c.setAuthor("Aincrad · Atelier de cartographie")
+
+    def texte(x, y, t, f, taille, couleur, align="m", maxi=None):
+        corps = min(taille, maxi/avance_texte(t, f, 1)) if maxi else taille
+        assert corps > 8
+        c.setFont(f, corps)
+        c.setFillColor(HexColor(couleur))
+        {"m": c.drawCentredString, "d": c.drawRightString, "g": c.drawString}[align](x, haut-y, t)
+
+    c.setFillColor(HexColor(SABLE))
+    c.rect(0, 0, lar, haut, fill=True, stroke=False)
+    c.setFillColor(HexColor(NUIT))
+    c.rect(0, haut-136, lar, 136, fill=True, stroke=False)
+    c.setStrokeColor(HexColor(OR))
+    c.setLineWidth(2)
+    c.line(0, haut-136, lar, haut-136)
+    texte(47, 43, "A I N C R A D     /     C A R T O G R A P H I E", "B", 13, OR, "g")
+    texte(43, 102, "Les 63 plateaux imaginés", "G", 46, SABLE, "g")
+    etages = {n: ouvrir(n) for n in INVENTES}
+    lieux = sum(len(a["sites"]) for a in etages.values())
+    parcours = sum(len(a["voies"]) for a in etages.values())
+    texte(lar-45, 59, f"{lieux} LIEUX     /     {parcours} ITINÉRAIRES", "B", 13.8, OR, "d")
+    texte(lar-45, 96, "Une proposition pour chaque disque restant", "GI", 18, SABLE, "d")
+    for j, (n, a) in enumerate(etages.items()):
+        col, rang = j % colonnes, j // colonnes
+        cx = bord+(col+.5)*pas
+        y = 159+rang*ligne
+        yb = haut-y-diametre
+        c.drawImage(str(presse / f"{n:03}.jpg"), cx-diametre/2, yb, diametre, diametre)
+        c.setStrokeColor(HexColor(PIN))
+        c.setLineWidth(.9)
+        c.circle(cx, yb+diametre/2, diametre/2, fill=False, stroke=True)
+        c.setLineWidth(.4)
+        c.setStrokeColor(HexColor("#ad8853"))
+        c.circle(cx, yb+diametre/2, diametre/2+2.6, fill=False, stroke=True)
+        texte(cx, y+diametre+18, f"{n:03}", "B", 11.6, CUIVRE)
+        texte(cx, y+diametre+35, a["titre"], "G", 12.7, ENCRE, maxi=pas-10)
+    c.setStrokeColor(HexColor(FILET))
+    c.line(42, 48, lar-42, 48)
+    texte(43, haut-22, "Nord en haut   /   Les disques sont ramenés au même diamètre pour comparer les paysages.", "S", 12.4, GRIS, "g")
+    texte(lar-43, haut-22, "Géographies de projet    ·    058 V2", "D", 12.4, VERT, "d")
+    c.showPage()
+    c.save()
 
 
 if __name__ == "__main__":
@@ -779,7 +1015,12 @@ if __name__ == "__main__":
     cli.add_argument("sortie", type=Path)
     cli.add_argument("--verifier", action="store_true", help="Relire le PDF sans le régénérer")
     cli.add_argument("--polices", type=Path, default=Path(os.environ.get("WINDIR", "")) / "Fonts")
+    cli.add_argument("--mosaique", action="store_true", help="Planche de contact locale des 63 créations")
     opts = cli.parse_args()
+    if opts.mosaique:
+        polices(opts.polices)
+        mosaique(opts.presse, opts.sortie)
+        raise SystemExit(0)
     livre = Livre(opts.presse)
     if opts.verifier:
         livre.verifier(opts.sortie)

@@ -1,0 +1,44 @@
+titre|Les miroirs de Nacre
+accroche|Au sommet du sentier le ciel se brise en éclats roses et turquoise. Descendez entre les tas de sel jusqu’au port. À la dernière vanne, les deux lames du phare se séparent et découvrent l’escalier.
+choix|Du rivage du soir d’Integral Factor je garde les reflets obliques. Je ferme l’eau dans une lagune alimentée par une veine salée. Les marais découpent la rive occidentale, tandis que le chenal de l’est reste libre pour les voiles. La tour-arbre de Team Offline (F032) reste une autre piste. La chambre du 011 ne passe pas la dalle.
+reserve|Ménager une margelle sèche devant les vannes. Dégager à hauteur d’œil la pesée depuis le tournant du quai. Les onze marches du premier bassin peuvent recevoir un passage latéral, les miroirs ont des reflets séparés.
+sol cote 13 14 12 bleue
+climat sel 08 07:01 396368 d4edda 4e596d e5cab5 b5e2e8 f789a2|Le couchant sur l’eau du 061 fournit les écarts entre les ombres et le ciel. Je les répartis sur des facettes de salinité différente.
+p seuil -3390 -2210 seuil 10 1 0/0 ~C001,C002|Porte du vent blanc|La dernière marche est creusée de deux rigoles qui ramènent l’eau douce vers le coteau.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 011 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p vigie -2326 -1459 vue 44 1 0/0 !|Le premier miroir|Au travers du muret, les faces des bassins se superposent. Le bleu du large apparaît au dernier tournant.
+p ville -1550 -866 port 314 1 0/0 !|Nacre|Des maisons à la chaux montent en éventail. Le bleu des volets devient plus profond de la criée aux maisons du haut.
+p poids -1231 -638 atelier 44 1 0/0 !|Les balances d’indigo|Une balance suspendue occupe chacun des deux hauts pignons. La pierre blanche est creusée par les patins des traîneaux.
+p arbres -1414 -2599 hameau 158 2 0/0 !|Les Cyprès|Le chemin muletier se perd dans une rangée noire. Des abreuvoirs alimentés par les toits longent les façades.
+p portail -2098 -456 portail 9 2 0/0 !|Le porche des saumures|Une large arche à trois ressauts couvre l’aqueduc. Un passage bas conserve la marque rouge des hauteurs d’eau.
+p vannes -1733 775 vanne 44 1 0/0 !|Les vis de chêne|Un platelage frôle la surface rose. Les filets des vis sont blanchis jusque sous la poignée.
+p cone -2508 1596 hangar 14 2 0/0 !|La grange de neige|La coupe du mur laisse voir les couches de sel, fines comme les pages d’un livre.
+p plaque -3374 866 vue 44 2 0/0 !|Les écailles|Un pavage de sel cristallisé crépite sous les bottes à l’approche du bassin le plus sec.
+p oeil -2918 2326 puits 4 2 0/0 !|Le puits de mer|Sous la margelle noire remonte une eau salée, loin du bassin. Une gouttière borde les marches.
+p dune -1003 2508 val 44 2 0/0 !|La longue langue|Le sentier court sur une bande de sable dur entre deux cordons de joncs. La perspective fait croire à une voie noyée.
+p perle 593 2873 bourg 154 2 0/0 !|Le Petit Blanc|Un quartier de tailleurs de pierre se replie dans le coude du cordon. Les dalles blanches descendent par glissière.
+p molle 2098 2234 vue 44 2 0/0 !|La hanche du môle|Le parapet change de côté. La mer intérieure vient battre sous la voûte, le dernier miroir rougit derrière le dos.
+p tour 3374 1550 tour 45 1 0/0 ~C001,C002|La tour à deux lames|Deux grandes plaques de cuivre coiffent la lanterne à pans coupés. La fente entre elles cadre le couchant depuis le perron.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 013. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p rond 3101 -1231 hameau 137 2 0/0 !|Les Chantiers de l’est|Des coques retournées servent d’abri sur les galets. Un vieux ponton se prolonge en ligne de sondes.
+p anse 1231 -2599 vue 44 2 0/0 !|La baie du lait|Un banc de sable affleure derrière une corniche de craie. Le fond laiteux efface les ombres des nuages.
+p bec 182 -3557 phare 12 2 0/0 !|La lampe basse|Un fanal descend par deux cordes dans une niche inaccessible aux embruns. La flamme signale le passage du cap.
+p pente -3010 -46 ferme 14 2 0/0 !|Les Bouteilles|Des chapelets de verre vert, accrochés aux claies d’une citerne, dispersent des taches de lumière sur l’enduit.
+r route 8 seuil vigie ville poids portail vannes dune perle molle tour|Du blanc à l’heure rose
+r sentier 4 seuil arbres bec anse 2098,-2736 2918,-2006 rond tour|Le sentier du cap
+r sentier 4 arbres ville|La traverse des ânes
+r sentier 4 vigie pente plaque cone vannes|Le chemin des croûtes
+r sentier 4 plaque oeil cone|Les marchands de sel
+r sentier 4 oeil -1915,2827 dune|Par la lèvre sud
+r sentier 4 pente portail|Les trois arches
+l lac 912 -182 1915 2098 14
+z craie -2690 -1505 1915 775 33
+z sable -821 2554 1505 502 -4
+z bleu 2326 -2098 1277 912 -29
+m talus 684 46 -3922,-1094 -2599,-2098 -1414,-3329 -410,-3739
+m colline 866 24 2189,-3192 3466,-1870 4150,-365
+m dune 410 10 -1870,3192 -912,3374 1277,3466
+v vigie|Les damiers du sel|Sous le muret la couleur change d’une case à l’autre. En bas du chemin, une voile semble glisser sur le toit de Nacre.
+v poids|Un poids de lumière|Le bord d’un plateau touche presque le tas blanc. De l’autre côté du quai, la voile prend le même éclat.
+v vannes|Le pas de la vis|Approchez des grandes vis. La limite du cristal dessine la hauteur de la dernière mise en eau.
+v tour|Une fente dans le soir|Les lames du phare se referment à mesure qu’on s’écarte de l’axe. Au milieu de la digue, elles contiennent le soleil.

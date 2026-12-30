@@ -1,0 +1,43 @@
+titre|Le métier des falaises
+accroche|Tout au milieu de l’herbe jaune le sol est bleu. Une corde y plonge, suivie d’une deuxième, et la troisième passe sous vos pieds. Les falaises forment un métier à tisser dont le pont est le premier ouvrage.
+choix|La prairie fracturée et la tour à plusieurs étages du guide de Hollow Fragment donnent les masses du paysage. Je peuple la faille de grandes navettes de bois et de ponts en chanvre. La caldeira de F147 reste à sa fiction. L’origine des fractures demeure libre.
+reserve|Respecter la largeur des ponts sur leur longueur, avec deux lisses hautes, des chasse-roues et une trame pleine sous les semelles. La voie de fond passe en dessous des cordes. Un chemin de terre contourne la grande faille par son extrémité nord.
+sol pres 44 12 6 chaume
+climat chaine 11 06:10 ac883f e7c360 414779 7090ba 213d7e 49bcc1|La descente au lac de l’épisode 11 offre plusieurs plans successifs de verdure. Ici les herbes se séparent d’un coup pour laisser voir la couleur du fond.
+p seuil 0 0 seuil 10 1 0/0 ~C001,C002|Porte du fil à plomb|Un fil terminé par une petite pierre bleue tombe juste au centre d’un anneau au ras du sol.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 092 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p faille -172 251 vue 44 1 0/0 !|Le premier bleu|Une coupure étroite dans les hautes herbes laisse voir les pans disjoints de la plaine. De larges cordes courent en diagonale au-dessus des dalles.
+p ville -449 -172 bourg 94 1 0/0 !|La Corderie longue|Les maisons de clayonnage sont prises dans des tresses de lin. À l’angle de la rue un grand manège sous toiture sert à tordre les aussières.
+p pont 396 -119 pont 44 1 0/0 !|La bande de chanvre|Chaque maillon du pont enveloppe la corde suivante. Les fibres épaisses se prolongent dans des trous creusés au travers du gazon.
+p bas 436 422 val 44 1 0/0 !|Le chemin sous le métier|Les cordes découpent l’herbe du ciel en grands losanges. Dans les longueurs de jour les plus brèves la tour ne se voit plus qu’à travers un seul.
+p tour 832 238 tour 30 1 0/0 ~C001,C002|La tour à bobines|La tour est une suite de tambours en léger porte-à-faux. Au pied du plus gros un crochet de bois maintient la dernière aussière.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 094. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p noeud -858 304 hameau 44 2 0/0 !|Les Guipures|Les chutes de corde ont remplacé les haies. Une frange de chanvre clair encadre les passages d’une maison à l’autre.
+p gerbe -277 845 ferme 14 2 0/0 !|Les Gerbes|Les tiges sont debout autour des piquets. Les plus longues bougent comme les herbes du plateau.
+p croix 264 845 roc 44 2 0/0 !|Le front bleu|Le bout de la faille est trop large pour la navette. Un escalier sur la roche nue dessert la voie basse.
+p doux 726 -436 hameau 46 2 0/0 !|Les Prés courts|L’herbe qui pousse sur cette langue de terre donne des fibres courtes. On s’en sert pour lier les paillasses.
+p tete 290 -845 pic 44 2 0/0 !|La tête de la grande faille|La coupure remonte si haut vers le nord qu’il faut s’éloigner jusqu’à ce rocher pour en faire le tour au sec.
+p corde -370 -726 moulin 9 2 0/0 !|La machine au vent|Le bras qui tient les longs fils passe devant les pales sans les toucher. Un couloir abrité reçoit les cordages retordus.
+p rose 132 -119 kiosque 8 2 0/0 !|Le comptoir des fibres|Une petite table couverte de rouleaux de chanvre fragiles se tient à bonne distance du bord.
+r route 8 seuil faille ville rose pont doux tour|Le chemin du tissage
+r sentier 4 ville corde tete doux|Autour de la faille
+r sentier 4 seuil corde|La rue des grandes cordes
+r sentier 4 ville noeud gerbe croix bas tour|La route sous les fils
+r sentier 4 faille gerbe|Le retour du lin
+r sentier 4 rose 211,356 croix|Le raccourci des meules
+m table 264 28 713,528 752,-238 211,-686
+m talus 79 -29 330,-607 396,-119 436,422 290,911
+m talus 66 -19 -950,-383 -620,26 -172,251 13,818
+m colline 396 24 -541,-673 -515,-211 -726,502
+h ville 49 116 127
+h pont 51 24 52
+h bas 10 54 89
+h tour 58 55 113
+z lande -673 211 317 620 23
+z ardoise 422 251 79 475 0
+f passerelle 8 264,-119 396,-119 541,-264
+f passerelle 5 -264,145 -119,330
+v faille|La plaine ouverte|On ne voit d’abord qu’une barre couleur de nuit. Dès que l’herbe s’écarte le bleu s’élargit et les diagonales du métier apparaissent.
+v ville|Les grandes cordes|Du fond de la rue les fortes attaches de chanvre ont l’air de tenir chaque maison à la suivante. Le manège attend sous sa grande coiffe.
+v pont|Trois brins et le vide|Sous les semelles une tresse large comme une route se sépare en trois écheveaux. À l’arrivée ils disparaissent sous le bord du pré.
+v bas|Les losanges du soir|Au fond les ombres se croisent sur les murs indigo. Les balcons de la tour semblent tourner au-dessus de la prairie.

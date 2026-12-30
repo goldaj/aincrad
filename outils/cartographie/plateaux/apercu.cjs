@@ -10,19 +10,19 @@ async function anciens(){
   }
 }
 async function capture(browser,n,options={}){
-  const k=String(n).padStart(3,"0"),dest=path.join(REP,k+"-v1");
+  const k=String(n).padStart(3,"0"),dest=path.join(REP,k+(+n===58?"-v2":"-v1"));
   const ctx=await browser.newContext({viewport:{width:1512,height:946},offline:true,locale:"fr-FR",acceptDownloads:true});
   const p=await ctx.newPage();
   const erreurs=[];
   p.on("pageerror",e=>{console.error(e);erreurs.push(e.message);});
   p.on("console",m=>{if(m.type()==="error")console.error(m.text());});
-  p.setDefaultTimeout(35000);
+  p.setDefaultTimeout(Number(process.env.AINCRAD_DELAI_MS)||35000);
   try{
     await p.goto(pathToFileURL(path.join(REP,"index.html")).href+"#"+k);
     await p.waitForSelector('body[data-etage="'+k+'"]');
     const prendre=async(nom,public_=false)=>{
       await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-      const capture=await p.screenshot({type:"jpeg",quality:92,timeout:20000});
+      const capture=await p.screenshot({type:"jpeg",quality:92,timeout:Number(process.env.AINCRAD_DELAI_MS)||20000});
       fs.writeFileSync(path.join(public_?dest:process.env.AINCRAD_CACHE||".",nom+".jpg"),capture);
     };
     await p.locator(".hero img").first().evaluate(img=>img.decode());

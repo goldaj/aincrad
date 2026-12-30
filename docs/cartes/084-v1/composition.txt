@@ -1,0 +1,39 @@
+titre|Le fleuve des graines
+accroche|Le fleuve a quitté son lit. À sa place descend une rivière de duvet. Entre les grès, on peut entrer dans la coque d’une graine et regarder le ciel par où la plante s’est échappée.
+choix|Le grès, les gorges sèches et les cavités sont repris du guide de Hollow Fragment. Les fruits géants et la lente migration des graines donnent une direction au courant disparu. Je laisse le quartier thermal de F138 à sa propre version.
+reserve|Entrer par la fente de la graine en gardant la sortie basse visible. Détacher de la paroi les coques servant de toitures. Le défilé bas est une voie à pied. Protéger les appuis du chemin haut des éboulis et préserver la vue depuis le méandre.
+sol canyon 25 12 6 chaume
+climat graine 05 00:02 a6452f e59947 8a3d31 f8cf8e e65b31 fbf7da|Les aiguilles de Pani dans l’épisode 5 m’aident à espacer les hautes plantes de façon à lire les distances. Ici les grès gardent une teinte de brique, même à l’ombre.
+p seuil 1118 -533 seuil 10 1 0/0 ~C001,C002|Porte du coton sec|Un tampon de fibres blanches coincé dans la porte se soulève au passage de l’air chaud.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 083 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p lit 605 -168 val 44 1 0/0 !|La rivière sans eau|Une écume d’un blanc éclatant flotte sur le sol. En s’agenouillant, on distingue des milliers de petits parachutes d’argent.
+p ville 67 -470 rond 123 1 0/0 !|Les Fruits clos|De grandes capsules ouvertes en étoile servent de toiture aux maisons d’argile. Dans les passages couverts, des petites tables blanches recueillent les graines.
+p graine -454 67 arche 44 1 0/0 !|La graine du passage|La coque coincée entre les deux rives s’est fendue aux deux bouts. De larges nervures font un plancher sous les parois ajourées.
+p cime -605 638 pic 44 1 0/0 !|Le promontoire des aigrettes|Un plant a pris racine dans le dernier coude des gorges. Il dépasse depuis longtemps les hautes cheminées de grès.
+p tour -504 1126 tour 33 1 0/0 ~C001,C002|La tour au fruit mûr|Sous les assises de la tour un duvet bleu pâle s’accumule derrière les créneaux. Chaque fin de journée, les courants ascendants en vident une partie.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 085. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p terre 487 -1058 hameau 59 2 0/0 !|La place des terres|Sous un tamis de fibres en éventail on fait sécher les bols et les perles d’argile.
+p olives -319 -1025 moulin 9 2 0/0 !|La presse aux graines|Un long levier en bois d’olivier s’appuie sur la voûte du pressoir. L’huile tiède éclaire le fond d’un bassin de terre cuite.
+p ombre -1092 -353 val 44 2 0/0 !|Le lit fossile|Des traces de crue subsistent dans la roche tout en haut de la paroi. Des cocons sèchent à l’entrée des fissures.
+p nid -1210 370 hameau 52 2 0/0 !|La Fente rousse|Les portes sont décorées de capsules séchées qui s’entrechoquent à chaque courant d’air.
+p vent 269 706 ferme 14 2 0/0 !|Le champ des racines|La terre est soulevée par une énorme racine. Tout le jardin se met à l’ombre sous elle à midi.
+p cote 1109 386 roc 44 2 0/0 !|Le pot renversé|La surface du rocher est striée de cercles. Un liseré de couleur vernissée sur la lèvre rappelle les auges du village.
+r route 8 seuil lit ville graine cime tour|Le fil des graines
+r sentier 4 seuil terre olives ombre nid tour|Les traces de crue
+r sentier 4 seuil cote vent tour|Le chemin de la grande racine
+r sentier 4 ville olives|Le pressoir par le haut
+r sentier 4 lit vent cime|La sente des capsules
+r sentier 4 nid graine|La ruelle du vent
+m table 319 63 974,-739 235,-1008 -689,-840 -924,0
+m table 286 61 1243,202 538,302 101,67 -50,874
+m crete 252 68 -1243,336 -924,655 -739,1243
+m talus 151 -19 1075,-521 554,-151 50,-487 -487,84 -638,706 -470,1260
+h tour 15 71 112
+h ville 29 109 122
+z craie -17 -722 571 202 23
+z aride 470 974 437 403 11
+z verger -1058 -235 235 487 28
+v lit|Une eau sans poids|Parfois le fleuve se met à remonter. Les graines quittent terre au fond du canyon et passent sans effort par-dessus les falaises.
+v ville|Vivre sous les fruits|La cour mélange l’odeur poussiéreuse des graines et celle de l’argile humide. Chaque branche d’une coque donne de l’ombre à une table.
+v graine|L’été dans une graine|Sous la croûte de la capsule le soleil glisse par des trous ronds. Le vent qui passe dans les fentes y tient le duvet en suspension.
+v cime|Le début de la rivière|Tout le canyon s’ouvre sur le dernier fruit. À la première brise son bouquet blanc oscille au-dessus des pitons.

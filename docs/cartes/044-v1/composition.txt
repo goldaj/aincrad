@@ -1,0 +1,40 @@
+titre|L’herbier en voûtes
+accroche|Le jardin du dessus se visite sur le dessin d’une fougère. Celui du dessous se visite à l’envers, les yeux dans les racines qui percent les voûtes.
+choix|Je retiens des espaces verts et des volumes couverts d’Integral Factor le principe d’une transition au frais. Le relevé de joueur suggère une arrivée au nord et une sortie au sud. Mon escalier arrive à l’est, puis le jardin proprement dit commence au nord. Le plan du jardin et la disposition de la galerie sous les pots sont des inventions.
+reserve|Garder les deux étages du jardin dans la même emprise. Reprendre le niveau de la voie supérieure aux paliers et relever à part les 7 m proposés pour la galerie. Offrir un appui sec entre les rigoles, sans condamner le retour extérieur.
+sol jardin 21 24 33 cuivre
+climat frondes 04 11:07 345c2a 94be4f 738375 e7d6a2 ffa823 225842|Le modelé des parterres de l’épisode 4 guide le rapport de hauteur entre le bord des massifs et le pied des colonnes. Les fleurs orange reprennent la lumière dans les trouées.
+p seuil 2457 66 seuil 10 1 0/0 ~C001,C002|Porte du cotylédon|Les deux moitiés d’une feuille de bronze se rejoignent sur la ligne de fermeture.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 043 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p fronde 1279 -1443 vue 44 1 0/0 !|Le jardin des nervures|Vue d’en haut la haie dessine les divisions d’une grande fougère. Les fleurs de souci font de petits soleils entre ses doigts.
+p ville 262 -1115 jardins 233 1 0/0 !|Acanthe|La feuille sculptée dans le chapiteau et celle qui pousse à la base de la colonne sont presque impossibles à distinguer depuis l’escalier.
+p entree 33 -361 portail 9 2 0/0 !|La grille des pousses|Le long d’une grille de cuivre noirci, une rampe se dérobe sous les plates-bandes.
+p pots -459 328 val 44 1 0/0 !|La galerie des racines|Le fond de chaque pot perce la voûte. De petites racines plongent dans les rigoles de pierre.
+p fin -754 1115 escalier 44 2 0/0 !|La crosse du sud|Une volée en spirale rejoint le dessus du jardin dans une poche de lumière jaune.
+p tour -295 2493 tour 45 1 0/0 ~C001,C002|Le cloître des frondes|Les deux contreforts du dernier porche de pierre rouge imitent le déroulement d’une très jeune feuille.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 045. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p haut -1115 0 kiosque 8 2 0/0 !|La feuille de dessus|Sur le parapet sec on s’agenouille pour voir l’eau d’arrosage passer de pot en pot.
+p cour -1542 -1279 hameau 105 2 0/0 !|Les Treilles|Un petit hameau de jardiniers conserve les feuilles séchées à plat dans les greniers.
+p mur -2493 98 arche 44 2 0/0 !|La haie minérale|Les briques de l’ancienne bordure se soulèvent sous les racines du talus.
+p angle -1870 1542 roc 44 2 0/0 !|La pierre aux spores|Les marques de taille composent de petits points en lignes brisées sous une dalle en surplomb.
+p banc 1214 1443 hameau 101 2 0/0 !|Le Repos des boutures|De minces brumisateurs alimentés par le haut des serres gardent les feuilles humides.
+p vent 2296 230 moulin 9 2 0/0 !|La pompe verte|Des ailes de toile verte tirent l’eau d’une citerne creusée sous la colline.
+p grain -328 -2362 hangar 14 2 0/0 !|La chambre des graines|Des graines par milliers bruissent derrière une cloison de toile au moindre souffle.
+r route 8 seuil fronde ville entree haut fin tour|La grande nervure
+r souterrain 6 entree pots fin|Le chemin sous les fleurs
+r sentier 4 ville grain cour mur angle fin|La bordure des jardins
+r sentier 4 cour haut|Les serres d’essai
+r sentier 4 fronde vent banc tour|Le chemin des citernes
+r sentier 4 banc fin|Les jeunes plants
+m table 853 49 197,-886 -394,131 -754,1115
+m colline 984 39 1443,-1476 2329,262 1443,1574
+m talus 558 51 -2099,-1050 -2296,558 -1476,1870
+z verger -1378 -1410 1115 787 6
+z fleurs 754 -623 656 1738 24
+z craie -1935 1115 459 951 22
+z marais 1509 1181 689 328 -32
+f arcade 6 -230,-295 -459,328 -689,951
+v fronde|La feuille entière|Suivez la nervure jusqu’au sommet du parterre. Chaque chemin secondaire aboutit à sa propre petite demi-lune.
+v ville|La plante et le chapiteau|Au pied des colonnes, l’ombre de la feuille vivante se pose sur la pierre sculptée.
+v pots|Les pots au plafond|Les racines les plus fines se mettent à briller avant chaque goutte d’eau. Le sol, lui, reste sec entre les rigoles.
+v tour|La dernière crosse|À la lisière des galeries, les tiges de pierre s’écartent et la porte rouge se découvre enfin.

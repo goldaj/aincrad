@@ -1,7 +1,9 @@
-<!-- édition-2d:fc311aa4caf229c4 -->
+<!-- édition-2d:24072f7e3deb99fb -->
 # Aincrad · Ancien témoin du 058 · Hors série · La route de l’ancien récit
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/058.md) · [Schéma documentaire](../058.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 055 à 100](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-055-100.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/058.md) · [Schéma documentaire](../058.md) · [Registre du dessin](donnees/README.md)
+
+[Revenir à la création du 058](../058-v2/README.md)
 
 > **Attribution écartée.** La [carte du 055](../055-v1/README.md) porte la montagne retenue. Cette étude de la version anglaise MEAN4 n’établit aucun raccord. Voir [D107](../../divergences.md#d107).
 
@@ -9,7 +11,7 @@ Cette étude donne corps à un ancien témoin anglais qui situait au 58ᵉ une m
 
 [![Carte 2D et lecteur du 058](lecteur.jpg)](plan.webp)
 
-**[Agrandir le plan entier](plan.webp)** · [Aperçu du lecteur](lecteur.jpg) · [Ouverture locale](../index.html#058)
+**[Agrandir le plan entier](plan.webp)** · [Aperçu du lecteur](lecteur.jpg) · [Ouverture locale](../index.html?archive=058#058)
 
 Décompressez l’archive, ouvrez **index.html** et choisissez **058** en haut de la carte. Dans une copie du dépôt, les liens locaux ouvrent directement le lecteur. Sur GitHub, le navigateur de fichiers affiche le code de la page.
 
@@ -19,17 +21,17 @@ Décompressez l’archive, ouvrez **index.html** et choisissez **058** en haut d
 |---:|---:|---:|---:|
 | 5 440 m | 23,24 km² | 13 | 11,65 km |
 
-Sur la carte, ouvrez **[« La traversée de l’étude »](../index.html#058/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
+Sur la carte, ouvrez **[« La traversée de l’étude »](../index.html?archive=058#058/trajet:0)** dans **Itinéraires**. Lancez **Parcourir** pour suivre le tracé à l’écran. Les flèches du bandeau passent d’un jalon à l’autre. Le curseur du profil affiche le relief à la distance choisie. Vous pouvez aussi relier deux repères. Un écart au départ ou à l’arrivée indique la distance au réseau, en ligne droite.
 
 ## Quatre haltes
 
-**[Bourg du soleil bas](../index.html#058/voyage:0) · Au revers d’une traduction.** Cette vallée hors série part d’un ancien numéro d’étage. On lui a donné des toits de tuile et une route en balcon que l’on peut suivre du regard jusqu’à la neige.
+**[Bourg du soleil bas](../index.html?archive=058#058/voyage:0) · Au revers d’une traduction.** Cette vallée hors série part d’un ancien numéro d’étage. On lui a donné des toits de tuile et une route en balcon que l’on peut suivre du regard jusqu’à la neige.
 
-**[Les lacets de la lisière](../index.html#058/voyage:1) · La fontaine du virage.** Le muret s’abaisse à la hauteur du bassin. Une trouée dans le feuillage donne juste le temps de voir le chemin qui tourne en contrebas.
+**[Les lacets de la lisière](../index.html?archive=058#058/voyage:1) · La fontaine du virage.** Le muret s’abaisse à la hauteur du bassin. Une trouée dans le feuillage donne juste le temps de voir le chemin qui tourne en contrebas.
 
-**[Derniers arbres](../index.html#058/voyage:2) · Encore un peu d’herbe.** Au bout de la prairie se dressent les derniers sapins. D’ici, les prés du départ tiennent dans un pli du relief.
+**[Derniers arbres](../index.html?archive=058#058/voyage:2) · Encore un peu d’herbe.** Au bout de la prairie se dressent les derniers sapins. D’ici, les prés du départ tiennent dans un pli du relief.
 
-**[Neige en bordure](../index.html#058/voyage:3) · Le soleil sur la glace.** La lumière rebondit de dalle en dalle. Un petit parapet en pierre suit la limite de la neige jusqu’au bord du plateau.
+**[Neige en bordure](../index.html?archive=058#058/voyage:3) · Le soleil sur la glace.** La lumière rebondit de dalle en dalle. Un petit parapet en pierre suit la limite de la neige jusqu’au bord du plateau.
 
 [![Quatre interprétations peintes pour la carte](ambiances.webp)](ambiances.webp)
 
@@ -37,7 +39,7 @@ Ces quatre études de paysage sont des créations du projet. Dans **Voyage illus
 
 ## Plans et coupes
 
-**[Une montée hors de la carte retenue](../index.html#058/plan:hypothese)** · Étude écartée · D107
+**[Une montée hors de la carte retenue](../index.html?archive=058#058/plan:hypothese)** · Étude écartée · D107
 
 Une ancienne traduction situe ici la montée enneigée. La réédition japonaise et le manga rattachent la montagne au 55ᵉ. Aucun lieu de ce dessin ne fait référence.
 

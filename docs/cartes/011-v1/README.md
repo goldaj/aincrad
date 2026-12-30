@@ -1,7 +1,7 @@
-<!-- édition-2d:fc9913a37d7fd495 -->
+<!-- édition-2d:f18c0154ff5343b0 -->
 # Aincrad · Plateau 011 · Les lumières de Taft
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/011.md) · [Schéma documentaire](../011.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/011.md) · [Schéma documentaire](../011.md) · [Registre du dessin](donnees/README.md)
 
 À la tombée du jour, les fenêtres de Taft se reflètent sur les pavés du bassin. Une rivière à trois bras longe le piémont. Les mines traversent la montagne vers le pays des marais.
 

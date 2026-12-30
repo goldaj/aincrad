@@ -101,8 +101,9 @@ const Peinture=(()=>{
       if(w>30||s<.19)continue;
       let t=Geo.courbe(p,6);
       if(!t.some(q=>vue(...q,56)))continue;
-      segment(t,"#b6ead5",w*1.1);segment(t,"#4cbbba",w);segment(t,"#2796aa",w*.77);
-      segment(t,"#237f9e",w*.54);
+      const ambre=d.etage===89&&p[0][0]<0;
+      segment(t,ambre?"#fbe399":"#b6ead5",w*1.1);segment(t,ambre?"#e5ac50":"#4cbbba",w);
+      segment(t,ambre?"#cc862c":"#2796aa",w*.77);segment(t,ambre?"#bb7223":"#237f9e",w*.54);
     }
     for(let {x,y,r,carre,style,seuil,enclos,rot} of d.villes){
       if(!vue(x,y,r*1.5))continue;
@@ -698,6 +699,19 @@ const Peinture=(()=>{
             for(let j=0;j<10;j++)poly([[x,y],c[j],c[(j+1)%10]],j%2?"#834158":"#b0647b");
             disc(x,y,.4,clair);
           }else dome(x,y,r,col,9);break;
+        case "colombier":
+          ellipse(x+r*.51,y+1.23*r,r*1.25,1.51*r,"#1b243b73",-.39);
+          disc(x,y,r,clair);disc(x,y,r*.91,"#bdb79f");
+          dome(x,y-r*.36,r*.93,["#87cfeb",seed%2?"#316ea6":"#204e7c","#173458"],11);
+          disc(x,y-r*.36,1.2,"#f1bc58");
+          if(s*r>=4)for(let j=-1;j<2;j++)disc(x+j*r*.29,y+.71*r,r*.069,"#1c344f");
+          break;
+        case "pied-dore":
+          box(x-w/2,y-b/2,w,b,"#632b43");
+          box(x-w/2+.9,y-b/2+.9,w-1.8,b-1.8,"#f2dfb6");
+          box(x-w/2+1.5,y-b/2+1.5,w*.29,b-3,"#d69d42");
+          box(x+w/2-3,y-b/2+.8,2.1,b-1.6,"#fff4cf");
+          break;
         case "portail":
           at(x,y,a);
           for(let j of [-1,1]){stone(j*r-1,-b/2,2,b);disc(j*r,0,1.3,clair);}

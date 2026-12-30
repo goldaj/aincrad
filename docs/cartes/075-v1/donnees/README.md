@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 074** · Porte du plateau clair · (−1 680, −180). Voir le [raccord voisin](../../074-v1/atelier.json).
-- **Départ vers le 076** · Tour d’obsidienne · (1 640, 60). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 076** · Tour d’obsidienne · (1 640, 60). Voir le [raccord voisin](../../076-v1/atelier.json).
 
 ## Les repères
 
