@@ -135,6 +135,62 @@ func _pivots(p:Node3D,cle:String,d:Dictionary) -> void:
 	_verifier(vus==attendus,cle+" · mécanismes montés "+str(vus)+"/"+str(attendus))
 
 
+func _voisins(p:Node3D,cle:String,d:Dictionary) -> void:
+	# La répartition visuelle ne doit ni écraser les derniers exemplaires,
+	# ni modifier l'altitude ou le cap d'une maison à la limite des cellules.
+	var cour:Dictionary=d.abords
+	var materiaux:Dictionary=p.salle.get_meta(Interieurs.Fenetres.CLE,{})
+	if not materiaux.has("vue"):
+		_verifier(false,cle+" · matière de la vue")
+		return
+	var origine:=Vector3(d.seuil[0],cour.sol,d.seuil[1])
+	var base:=Basis(Vector3.UP,atan2(d.dehors[0],d.dehors[1]))
+	var vers_piece:=Transform3D(base,origine).affine_inverse()
+	var registre:Dictionary={}
+	var total:=0
+	for banque:Dictionary in cour.lots.values():
+		for poses:Array in banque.values():
+			for f:Array in poses:
+				var t:=Transform3D(Vector3(f[0],f[4],f[8]),Vector3(f[1],f[5],f[9]),Vector3(f[2],f[6],f[10]),Vector3(f[3],f[7],f[11]))
+				var pose:=vers_piece*t
+				var clef:=Vector3i((pose.origin*.1).round())
+				if not registre.has(clef): registre[clef]=[]
+				registre[clef].append(pose)
+				total+=1
+	var objets:=0
+	var absents:=total
+	var inattendus:=0
+	var sans_matrice:=0
+	for objet in p.salle.get_children():
+		if not objet is GeometryInstance3D or objet.material_override!=materiaux.vue:continue
+		if objet is MeshInstance3D and String(objet.name).begins_with("Perspective"): continue
+		var poses:Array[Transform3D]=[]
+		objets+=1
+		if objet is MeshInstance3D:
+			poses.append(objet.transform)
+		elif objet is MultiMeshInstance3D:
+			# Le moteur factice de --headless compte les instances, mais ne
+			# restitue pas leurs matrices. Leur concordance exige un rendu.
+			if not images:
+				sans_matrice+=objet.multimesh.instance_count
+				continue
+			for i in objet.multimesh.instance_count:
+				poses.append(objet.transform*objet.multimesh.get_instance_transform(i))
+		for t:Transform3D in poses:
+			var clef:=Vector3i((t.origin*.1).round())
+			var groupe:Array=registre.get(clef,[])
+			var trouve:=false
+			for i in groupe.size():
+				if not t.is_equal_approx(groupe[i]): continue
+				trouve=true
+				groupe.remove_at(i)
+				absents-=1
+				break
+			if not trouve:inattendus+=1
+	absents-=sans_matrice
+	_verifier(not absents and not inattendus,"%s · parcelles manquantes %d ou inattendues %d"%[cle,absents,inattendus])
+	print(cle," · ",total," poses de rue, ",objets," nœuds, ",absents," manques, ",inattendus," écarts, ",sans_matrice," matrices à vérifier en rendu")
+
 func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	var p:=Passages.new()
 	var observateur:=Observateur.new()
@@ -174,6 +230,7 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	if args.has("--sans-halo"): camera.environment.glow_enabled=false
 	await physics_frame
 	await physics_frame
+	if d.get("abords",{}).get("panorama",false): _voisins(p,cle,d)
 	if d.has("pivots"): _pivots(p,cle,d)
 	for i in d.volees.size():
 		var remarque:=_voie(p,d.volees[i])

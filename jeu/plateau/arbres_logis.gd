@@ -88,6 +88,29 @@ static func _lire(p:Node3D,rue:Vector3,r:float) -> Dictionary:
 				arbres[famille][nom].append(lignes.slice(i,i+16))
 	return arbres
 
+static func _canopée(mat:ShaderMaterial,points:Array[Vector4]) -> void:
+	# Ombres douces des arbres de rive, sur le relief réel. Une seule texture
+	# de 256 Kio avant les niveaux de détail, indépendante de la caméra.
+	const TAILLE:=512
+	var raster:=PackedByteArray()
+	raster.resize(TAILLE*TAILLE)
+	for p in points:
+		var r:=clampf(maxf(.88*p.w,.24*p.z),.9,11.)
+		var centre:=Vector2(p.x,p.y)+Vector2(256.0,256.0)
+		if maxf(absf(p.x),absf(p.y))>244.:continue
+		for k in 2:
+			var c:=centre+Vector2(.287,-.326)*p.z*k
+			var rayon:=r*(1.131 if k else .774)
+			for j in range(maxi(0,floori(c.y-rayon)),mini(TAILLE,ceili(c.y+rayon))):
+				for i in range(maxi(0,floori(c.x-rayon)),mini(TAILLE,ceili(c.x+rayon))):
+					var d:=c.distance_squared_to(Vector2(i+.5,j+.5))/(rayon*rayon)
+					var v:=roundi((156. if k else 217.)*(1.-smoothstep(.0,1.,d)))
+					var id:=i+j*TAILLE
+					if v>raster[id]: raster[id]=v
+	var img:=Image.create_from_data(TAILLE,TAILLE,false,Image.FORMAT_R8,raster)
+	img.generate_mipmaps()
+	mat.set_shader_parameter("sous_bois",ImageTexture.create_from_image(img))
+
 static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3D,portee:float,mats:Dictionary) -> void:
 	sol(p,mat,rue)
 	var arbres:=_lire(p,rue,portee)
@@ -95,11 +118,14 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 	var modeles:Dictionary=p.monde.plateau.flore.modeles if p.monde!=null else _modeles_sans_plateau(arbres)
 	var feuillage:=ShaderMaterial.new()
 	feuillage.shader=FEUILLES
+	feuillage.set_shader_parameter("panorama",p.plan.abords.get("panorama",false))
 	feuillage.set_shader_parameter("frondaison",preload("res://art/feuillage.png"))
 	feuillage.set_shader_parameter("branches",preload("res://art/ramures.png"))
 	feuillage.set_shader_parameter("origine_piece",p.salle.position)
 	mats.futaie=feuillage
 	var ombres:=PackedVector4Array()
+	var silhouettes:Array[Vector4]=[]
+	var panorama:bool=p.plan.abords.get("panorama",false)
 	for famille:String in arbres:
 		for nom:String in arbres[famille]:
 			if not modeles.has(nom):
@@ -114,11 +140,14 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 			for i in poses.size():
 				var l:PackedFloat32Array=poses[i]
 				var t:=Transform3D(Vector3(l[0],l[4],l[8]),Vector3(l[1],l[5],l[9]),Vector3(l[2],l[6],l[10]),Vector3(l[3],l[7],l[11]))
-				# Le terrain vu depuis la fenêtre reprend la rue sur le plan tangent au seuil.
-				t.origin.y=rue.y-.052
+				# Sur un relief, reprendre l'altitude réelle du semis, y compris depuis un étage.
+				if not p.plan.abords.get("relief",false):
+					t.origin.y=rue.y-.052
 				var geste:=vers_piece*t
 				mm.set_instance_transform(i,geste)
 				mm.set_instance_custom_data(i,Color(l[12],l[13],l[14],l[15]))
+				if panorama:
+					silhouettes.append(Vector4(geste.origin.x,geste.origin.z,l[15],t.basis.x.length()))
 				if geste.origin.length()<92. and ombres.size()<16:
 					ombres.append(Vector4(geste.origin.x,geste.origin.z,l[15],t.basis.x.length()))
 			var pied:=MultiMeshInstance3D.new()
@@ -127,6 +156,7 @@ static func monter(p:Node3D,mat:ShaderMaterial,rue:Vector3,vers_piece:Transform3
 			pied.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			pied.material_override=feuillage
 			p.salle.add_child(pied)
+	if panorama: _canopée(mat,silhouettes)
 	mat.set_shader_parameter("bosquets",ombres.size())
 	ombres.resize(16)
 	mat.set_shader_parameter("houppiers",ombres)
