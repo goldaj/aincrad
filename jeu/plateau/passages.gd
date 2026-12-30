@@ -291,7 +291,7 @@ func _matiere(issue:bool) -> ShaderMaterial:
 	var mat:=ShaderMaterial.new()
 	mat.shader=SURFACE
 	mat.set_shader_parameter("bruit",monde.ambiance.bruit)
-	mat.set_shader_parameter("lieu",["Grotte","Medai","Tour"].find(site))
+	mat.set_shader_parameter("lieu",-3 if site=="Zumfut" else ["Grotte","Medai","Tour"].find(site))
 	mat.set_shader_parameter("ouverture",issue)
 	mat.set_shader_parameter("salle_du_trone",niveau==20 and not tour_002())
 	mat.set_shader_parameter("arene_002",niveau==20 and tour_002())
@@ -500,7 +500,7 @@ func vers_zumfut(id:int) -> void:
 		rais.shader=preload("res://plateau/rais.gdshader")
 		rais.set_shader_parameter("bruit",monde.ambiance.bruit)
 		dossier="res://art/zumfut/"
-		var lots:=["sylve","entree"]
+		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes"]
 		for cle:String in lots: _preparer(cle)
 		for cle:String in lots: _charger(cle,true)
 		if not banques.has_all(lots):

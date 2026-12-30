@@ -20,6 +20,7 @@ func verifier(c:Node) -> void:
 	_ok(passages.foret!=null and _memoire_001() and joueur.is_on_floor(),"depart")
 	if passages.foret:
 		if "--route" in c.args: await _itineraires()
+		elif "--atelier" in c.args: await _escalier()
 		elif album: await _vues_foret()
 		else: await _stations()
 	var ancien:Node3D=passages.salle
@@ -130,4 +131,61 @@ func _vues_foret() -> void:
 			jeu.interface.vue_urbus.pressed.emit()
 			await controle._photo("plan_zumfut")
 			controle._touche(KEY_M)
+	jeu.interface.hud.show()
+
+func _escalier() -> void:
+	ident="volée_atelier"
+	jeu._repere(410)
+	await _attendre(13)
+	var centre:=Vector3(821.,12.,1866.)
+	var v:=Vector3(-41.,0.,-26.).normalized()
+	var u:=v.cross(Vector3.UP)
+	var initial:Vector3=joueur.position
+	var trajet:Array[Vector3]=[initial,centre+v*8.,centre+v*5.31+u*2.841]
+	for j in 57:
+		var a:=TAU*j/28.
+		trajet.append(centre+2.86*(u*cos(a)-v*sin(a))+Vector3.UP*j*.15)
+	trajet.append(centre+u*6.53+Vector3.UP*8.4)
+	trajet.append(centre+u*9.51+Vector3.UP*8.4)
+	jeu.interface.hud.hide()
+	if album: await controle._photo("escalier_seuil")
+	for sens in 2:
+		var chocs:int=joueur.nbr_collisions
+		var distance:float=joueur.distance
+		max_pas=0.
+		perdus=0
+		rattrapages=0
+		for j in range(1,trajet.size()):
+			var i:=j if sens==0 else trajet.size()-1-j
+			var arrive:=await _suivre(trajet[i])
+			if not arrive or not joueur.is_on_floor() or absf(joueur.position.y-trajet[i].y)>.16:
+				_ok(false,"marche_%d_%d"%[sens,i])
+				print(ident," interruption ",joueur.position," cible ",trajet[i])
+				return
+			if album and not sens and i in [1,11,31,53]:
+				_regard(trajet[i+4]-joueur.position,.05)
+				await controle._photo("escalier_%02d"%i)
+		var m:={"distance":joueur.distance-distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+		print(ident," ",m)
+		controle.mesures[ident+str(sens)]=m
+		_ok(m.chocs==0 and max_pas<.111 and rattrapages==0 and perdus==0,"montee" if sens==0 else "descente")
+		if sens==0:
+			_regard(u,.08)
+			_ok(passages.lieu(joueur.position)=="Galerie de l’atelier" and passages.niveau==0,"galerie")
+			if album:
+				await controle._photo("enseigne")
+				_regard(-u,-.28)
+				await controle._photo("escalier_haut")
+			await _verifier_halte()
+			_ok(passages.halte.titre()=="Galerie de l’atelier","titre")
+			jeu.interface.hud.hide()
+			# Faire tout le tour de la galerie avant de redescendre.
+			for i in range(1,37):
+				var t:=TAU*i/36.
+				var q:=centre+9.51*(u*cos(t)-v*sin(t))
+				if not await _suivre(q) or absf(joueur.position.y-20.4)>.117:
+					_ok(false,"coursive_%d"%i)
+					return
+			_ok(joueur.is_on_floor(),"cercle_complet")
+	_ok(joueur.position.distance_to(initial)<.16 and _memoire_001(),"retour_place")
 	jeu.interface.hud.show()

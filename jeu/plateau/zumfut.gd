@@ -114,6 +114,16 @@ func construire(p:Node) -> void:
 	climat=p.monde.ambiance.environnement.duplicate()
 	p.joueur.camera.environment=climat
 	p.joueur.mobile.environment=climat
+	# Dans le bois creusé, les lanternes des galeries éclairent les cernes.
+	plan.lumieres=[
+		[780.,18.,1796.,"ffca7c",15.,2.15,.0], [739.,18.,1866.,"ffc584",15.,2.17,.0],
+		[780.,17.,1840.,"7affdb",10.,1.462,.0], [1320.,18.,4151.,"ffdd95",6.5,.57,.0],
+		[809.,15.,1858.,"ffdc99",8.,1.06,.0], [826.,23.4,1857.,"ffe194",7.,1.734,.0],
+	]
+	for j in 3:
+		for i in 4:
+			var a:=TAU*i/4.+j*.52
+			plan.lumieres.append([821.+6.*cos(a),15.22+j*4.2,1866.+6.*sin(a),"ffd587",9.36,1.91,.0])
 	# Réutiliser les sons locaux du bassin pour la chute et les sources.
 	for q in [Vector3(-3080.,2.,545.),Vector3(-2031.,30.,-175.),Vector3(-1954.,17.,3701.)]:
 		var son:=AudioStreamPlayer3D.new()

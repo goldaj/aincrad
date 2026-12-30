@@ -156,6 +156,17 @@ void fragment() {
 		teinte*=.72+.29*marbre+.28*grain+.091*(fibres.x+fibres.y);
 		relief=vec2(.071)*fibres;
 		rug=.895;
+	} else if(couche==5. && lieu==-3) {
+		// Les plis du tronc se prolongent sur toute sa hauteur.
+		vec2 ruban=pos*vec2(.427,.066)+vec2(.073*marbre,.043*variation);
+		float liege=texture(bruit,ruban).r;
+		float cannelure=texture(bruit,ruban*vec2(4.671,1.441)+liege*.142).r;
+		float fibre=texture(bruit,ruban*vec2(18.14,4.246)).r;
+		float ombre=1.-smoothstep(.187,.373,.56*cannelure+.293*liege+.14*fibre);
+		teinte*=.414+.762*liege+.45*cannelure+.321*fibre-.39*ombre;
+		relief=vec2(.661*(cannelure-.49)+.13*(fibre-.5),.126*(liege-.416));
+		ao=.91-.419*ombre;
+		rug=.738;
 	} else if(couche==2.) {
 		Surface bois=scan(0.,UV,dFdx(UV),dFdy(UV));
 		teinte*=.55+2.2*dot(bois.albedo,vec3(.3,.57,.13));

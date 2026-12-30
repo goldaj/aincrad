@@ -29,7 +29,10 @@ func lire() -> Dictionary:
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
-	if d.lieu=="003.zumfut": return "Forêt du 003"
+	if d.lieu=="003.zumfut":
+		if Vector2(d.x-821.,d.z-1866.).length()<15. and d.y>18.8: return "Galerie de l’atelier"
+		if Vector2(d.x-780.,d.z-1840.).length()<145.: return "Zumfut"
+		return "Forêt du 003"
 	if d.niveau==0 and d.get("galerie",false)==true: return "Galerie du nord"
 	if d.niveau==0:
 		if d.x< -260. and d.z>7260.:
