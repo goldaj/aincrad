@@ -1967,3 +1967,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Annexes** — [SAOA14, liste officielle de décors](https://www.swordart-online.net/SAOA/), texte indexé japonais/anglais recoupé, images non rendues. Cinq fiches (022, 035, 047, 055, 059) et l'enveloppe du château enrichies ; ancienne attribution officielle du massif ouest au 55ᵉ, aucune conclusion littéraire 55/58 ni échelle. **2 177 sources / 1 993 URL**, vues privées et scores inchangés. Aucun plan, choix ni modèle modifié.
+
+
+- **30 décembre 2026 · Anime** — [AJ25, fin 20:10–23:39](../visuel/fairy-dance.md#aj25--relecture-locale-du-30-décembre-2026), 22 instants muets distincts sur deux planches, total AJ25 143. Deux vues comparatives archivées, silhouette lunaire et château doré dans ALfheim, attachées directement à l'épisode et à [l'enveloppe](../chateau.md#réapparition-du-nouvel-aincrad-dans-alfheim-aj25). Aucune cote ni nombre de bras déduit, aucun nouveau lieu du premier SAO. **3 707 examens locaux hors stock (3 441 réguliers/fin de fenêtre +266 ciblés), 300 images privées (296 anime +4 illustrations)**, 2 177 sources / 1 993 URL inchangées. Relecture d'AJ25 achevée, sans exhaustivité image par image. Aucun score, plan, tracé ni choix modifié.
