@@ -2500,6 +2500,18 @@ Deux guides emploient le terme grès pour la tour. Le premier oriente aussi le c
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [V5 · SAO 1 FR · PDF V5](../lectures.md#concordance-des-exemplaires) · [SAO 1 EN · chemin et pierres](https://yenpress.com/titles/9780316371247-sword-art-online-1-aincrad-light-novel) · [SAO 1 ZH · traversée de la prairie](https://www.bookwalker.com.tw/product/5087) · [D211](../divergences.md#d211) · [D212](../divergences.md#d212)
 
+### F209 · Bifurcations et canaux latéraux de la galerie
+
+**Variante** · うずつるぎ · *SAO with Yuuki*, passages japonais lus le 31 décembre 2026.<br>
+[Chapitre 92](https://syosetu.org/novel/267031/92.html)
+
+La fiction situe une porte orientée vers la tour à l'est d'une ville non nommée, puis forêt et prairie ; au dernier niveau, cinq branches, changement de pierre vers un bleu foncé poli et canaux sur les deux côtés du couloir.
+
+**Usage proposé** — Comparer la lisibilité des bifurcations et le contraste entre sol humide et canaux latéraux dans une variante du décor intérieur.<br>
+**Limite** — Texte japonais de fiction alternative, chapitre 92 lignes 63–119 et 148–150. La demi-heure et le cap est ne sont pas ceux du passage canonique entre Kamdet et la tour ; ne pas assimiler les canaux latéraux à la nappe d'eau du roman ni réduire la tour à cinq couloirs. Aucun nombre de niveaux, cote, tracé ou matière officielle ajouté. Licence non établie, lien seul.
+
+**Contrôle** — [fiche 074](../../etages/074.md) · [D54](../divergences.md#d54) · [D211](../divergences.md#d211) · [D212](../divergences.md#d212).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 075
