@@ -263,3 +263,14 @@ Corroboration de la lecture antérieure, pas de double comptage du même dessin 
 - P. 16–22 : surface rocheuse claire et arrondie en ouverture parmi les arbres et végétation basse (p. 16), observateurs derrière un tronc ou une racine ; les planches suivantes sont surtout consacrées aux personnages. Pas de plan de camp, pas de rapprochement certain avec Zumfut, le défilé occidental ou une route. Noir et blanc : aucun matériau ou couleur exacts déduits.
 
 [Fiche 003](../../etages/003.md) · [Registre du 003](../cartes/003-v1/donnees/README.md). Même adaptation que MP5 et le témoin japonais déjà répertorié ; aucune copie d'image, aucun achat, aucune cote/score/géométrie ou modification du chantier 3D.
+
+## Progressive manga 6 — chapitre 030, aperçu japonais Sony
+
+[MP6JPSONY · 比村奇石, Dengeki Comics NEXT, 9 juin 2017](https://ebookstore.sony.jp/title/10111687/id/LT000078591000666144/), lecture de la couverture, double page liminaire et sommaire, puis p. 3–19 (17 pages narratives effectivement vues, neuf positions narratives dont p. 3 avec sommaire). Écran suivant au logo BookWalker, puis message de fin de l'échantillon ; le sommaire annonce le chapitre 031 p. 21, donc ni p. 20 ni suite commerciale ne sont affirmées lues. Le témoin MP6 BookWalker était auparavant une notice et BookLive un repère de p. 3–4 ; il s'agit toujours du même manga.
+
+- P. 3–7 : troncs très hauts, racines enchevêtrées, blocs, bois couché, couvert sombre ; la direction de recherche du repaire des araignées est relative à leur arrivée, pas un cap. La p. 7 parle de la forêt et des elfes sans plan.
+- P. 8–9 : la dissimulation du camp et la perte ancienne de magie sont évoquées ; silhouette schématique du château conique sur une base rocheuse détachée de la terre p. 9. Illustration d'un récit du monde, pas une vue mesurable de la face inférieure ni preuve d'une chronologie technique.
+- P. 10–13 : trajet au milieu de racines et obstacles ligneux, ouverture sombre à sommet presque horizontal sur un escarpement clair strié. Éclairage d'une torche à la main. Le texte p. 12 place le donjon dans le domaine public, distinct des instances, point d'une quête reçue dans le quartier principal. La progression au troisième plateau est mentionnée. Aucun cartouche de grotte ou coordonnées.
+- P. 14–19 : renfoncement sombre arrondi où l'on se tient à l'écart de la galerie, paroi irrégulière striée, torches portées ; le nombre de salles, splits, profondeur et continuité complète sont indéterminés. Les échanges sur les chevaliers et la capitale ne localisent aucun palais. Aucune planche copiée, aucun achat.
+
+[003](../../etages/003.md) · [Registre du 003](../cartes/003-v1/donnees/README.md) · [Genèse](genese.md). Aucun score, cote ou décision géométrique modifié.

@@ -103,6 +103,16 @@ Les onze prises de contrôle ont été refaites après assemblage. Les [mesures]
 
 Pour une reprise, consulter les [façades et objets](bati.md#de-la-galerie-aux-remises--035), les [contacts du terrain](terrain.md#contacts-au-sol-et-en-vol--035), les [plantations](flore.md#lisières-grèves-et-prairies--035) et la [fabrication](fabrication.md#reprises-de-la-promenade-035). Les crêtes lointaines conservent des facettes et la rive opposée se lit surtout par ses pierres à cette distance. Les corrections restent localisées. Le passage aux premiers intérieurs d’Horunka est autorisé.
 
+## Visiter un plateau avant sa remise
+
+À partir du 004, appliquer la [décision commune](../../AGENTS.md#qualité-des-plateaux-du-004-au-100) dès le premier lieu construit. Conserver les constats et les vues dans les fiches habituelles.
+
+1. Partir des [témoins d’Horunka](../atelier/feuille-de-route-001.md#horunka-comme-référence-de-qualité) et les retrouver à hauteur d’œil dans la version testée. À profil, résolution et lumière comparables, observer le sol proche, les raccords des murs, le relief des toitures, les reflets, les plantes, les détails d’usage et la profondeur jusqu’à l’horizon.
+2. Traverser un lieu ordinaire et ses abords à pied, puis prendre une voie secondaire et revenir par un autre côté si le terrain le permet. Faire aussi le trajet entre deux points éloignés. Chercher les temps morts, alignements mécaniques, façades aveugles, seuils inaccessibles, répétitions et sauts de détail. Reprendre tout passage qui reste en dessous d’Horunka.
+3. Dans les blancs du plan, vérifier ce qu’on aperçoit depuis l’itinéraire principal, ce qui donne envie de bifurquer et ce qu’on découvre en arrivant. Comparer les inventions à celles des autres étages. Documenter les emprunts aux sources, les inventions et leurs accès.
+4. Pour chaque endroit qui vaut le détour, viser au-dessus de ce minimum. Revoir la silhouette de loin, l’approche, la vue recherchée, le contrechamp et le détail à portée de main. Tourner, marcher, s’arrêter et repartir. Quand une image existe, appliquer aussi le [contrôle de reconnaissance](#contrôle-de-reconnaissance-des-lieux-emblématiques). Conserver le cadrage de jeu accessible et ses conditions.
+5. Contrôler à nouveau les défauts constatés dans l’exécutable livré. Distinguer la visite artistique, les mesures techniques et le jugement du propriétaire. Une réussite du chargement ou du parcours laisse ouverte la question de la qualité visuelle.
+
 ## Contrôle de reconnaissance des lieux emblématiques
 
 **Application du 28 décembre 2026.** La [revue des cinq accès en 0.5.0](passages.md#reconnaissance-et-raccords) traite les vues de la tour dans AJ02, la chambre d’Horunka décrite en traduction et le tracé proposé à Medai. Elle consigne les positions, les différences de portée des sources et les [résultats du contrôle en jeu](passages.md#revue-de-direction-sur-pc).
