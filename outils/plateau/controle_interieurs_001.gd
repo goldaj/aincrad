@@ -16,6 +16,7 @@ var erreurs:=0
 var n:=0
 var args:Dictionary={}
 var profil:=2
+var plusieurs_lieux:=false
 var images:=false
 var sortie:=""
 var options:=Options.new(true)
@@ -46,6 +47,7 @@ func _lancer() -> void:
 	var catalogue:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://monde/interieurs_001.json"))
 	var lieu:String=args.get("--lieu","tout")
 	var lieux:Array=catalogue.lieux.keys() if lieu=="tout" else Array(lieu.split(","))
+	plusieurs_lieux=lieux.size()>1
 	print("Profil ",Options.nom_qualite(options.donnees,true)," · ",root.size," · ",options.dimensions(root.size))
 	var bruit:=_bruit()
 	for cle:String in lieux:
@@ -113,6 +115,45 @@ func _poste(p:Node3D,sol:Vector3) -> String:
 	requete.transform=Transform3D(Basis.IDENTITY,sol+Vector3.UP*(.023+tangence+Marche.HAUTEUR*.5))
 	return "" if etat.intersect_shape(requete,1).is_empty() else "volume occupé"
 
+func _garde(d:Dictionary) -> void:
+	# Borne sur le tour entier, y compris les arêtes entre les sommets.
+	# La norme radiale est convexe. Sa valeur maximale est atteinte sur un sommet.
+	var source:PackedScene=load("res://art/bati-vallee.glb")
+	var etat:=source.get_state()
+	var nb:=0
+	var a:float=d.machine[3]
+	var normale:=Vector2(-sin(a),cos(a))
+	var cheminees:=INF
+	for z in [-1.217,-1.827]:
+		var cheminee:=Vector2(.659,z)-Vector2(d.machine[0],d.machine[1])
+		cheminees=minf(cheminees,normale.dot(cheminee)-absf(normale.x)*.245-absf(normale.y)*.231-7.2)
+	for i in etat.get_node_count():
+		var nom:=String(etat.get_node_name(i))
+		if not nom.begins_with("Ailes_"):continue
+		for k in etat.get_node_property_count(i):
+			if etat.get_node_property_name(i,k)!=&"mesh":continue
+			var mesh:Mesh=etat.get_node_property_value(i,k)
+			var base:=preload("res://plateau/bati.gd").axe_voiles(Transform3D.IDENTITY,"Eolienne0_0")
+			var rayon:=.0
+			var epaisseur:=.0
+			var retrait:=INF
+			for surface in mesh.get_surface_count():
+				for p:Vector3 in mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+					var u:=base.basis*p
+					rayon=maxf(rayon,Vector2(u.x,u.y).length())
+					epaisseur=maxf(epaisseur,u.z)
+					retrait=minf(retrait,u.z)
+			# Le rayon de la plate-forme extérieure inclut les montants de la galerie.
+			# La mise à l'échelle de chaque tour est identique sur le rayon et l'axe Z.
+			var libre:=base.origin.z+retrait-6.58
+			_verifier(libre>.15,nom+" · le revers des voiles reste devant la galerie")
+			var garde:=base.origin.y-rayon-5.978
+			_verifier(rayon>11. and garde>.25,nom+" · passage au-dessus du fournil")
+			_verifier(cheminees-epaisseur>.25,nom+" · distance aux deux souches")
+			print(nom," · garde toiture ",snappedf(garde,.001)," m, souches ",snappedf(cheminees-epaisseur,.001)," m, galerie ",snappedf(libre,.001)," m avant échelle")
+			nb+=1
+	_verifier(nb==3,"trois résolutions des ailes")
+
 func _pivots(p:Node3D,cle:String,d:Dictionary) -> void:
 	var attendus:=0
 	var vus:=0
@@ -122,7 +163,9 @@ func _pivots(p:Node3D,cle:String,d:Dictionary) -> void:
 		attendus+=poses.size()
 		_verifier(not poses.is_empty() and poses.size()==valeurs.size(),cle+" · nombre de pivots "+nom)
 		for v:Array in valeurs:
-			_verifier(v.size()==4 and v[0]!=0. and v[0]==int(v[0]) and v[1]>=0. and v[1]<=TAU and v[3] in [0.,1.],cle+" · cadence "+nom)
+			_verifier(v.size()==4 and v[0]!=0. and v[0]==int(v[0]) and v[1]>=0. and v[1]<=TAU and v[3] in [0.,1.,2.,3.,4.] and (v[3]<2. or d.has("moulin")),cle+" · cadence "+nom)
+			if v[3]==3.:
+				_verifier(is_equal_approx(v[0]*v[1],roundf(v[0]*v[1])),cle+" · roulement continu de "+nom)
 	if not images: return
 	for objet:Node in p.salle.get_children():
 		if not objet is MeshInstance3D or objet.material_override!=p.surface: continue
@@ -156,6 +199,19 @@ func _voisins(p:Node3D,cle:String,d:Dictionary) -> void:
 				var clef:=Vector3i((pose.origin*.1).round())
 				if not registre.has(clef): registre[clef]=[]
 				registre[clef].append(pose)
+				total+=1
+	if cour.has("voiles"):
+		var relais:Node=p.salle.get_node("Entrainement")
+		_verifier(cour.voiles.size()==3,"trois rotors de la vallée")
+		for nom:String in cour.voiles:
+			for f:Array in cour.voiles[nom]:
+				var tour:=Transform3D(Vector3(f[0],f[4],f[8]),Vector3(f[1],f[5],f[9]),Vector3(f[2],f[6],f[10]),Vector3(f[3],f[7],f[11]))
+				var pivot:Transform3D=(vers_piece*tour).translated_local(Vector3(.0,18.55,7.2))
+				if nom.begins_with("Eolienne0_"): pivot=pivot.scaled_local(Vector3(.936,.936,1.))
+				var voile:=pivot.rotated_local(Vector3.BACK,relais.phase+fposmod(f[3]*.1769,PI*.5))
+				var repere:=Vector3i((voile.origin*.1).round())
+				if not registre.has(repere):registre[repere]=[]
+				registre[repere].append(voile)
 				total+=1
 	var objets:=0
 	var absents:=total
@@ -231,6 +287,7 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	await physics_frame
 	await physics_frame
 	if d.get("abords",{}).get("panorama",false): _voisins(p,cle,d)
+	if cle=="carillon":_garde(d)
 	if d.has("pivots"): _pivots(p,cle,d)
 	for i in d.volees.size():
 		var remarque:=_voie(p,d.volees[i])
@@ -274,7 +331,8 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 			await process_frame
 		await RenderingServer.frame_post_draw
 		var img:=root.get_texture().get_image()
-		var fichier:=sortie.path_join(str(profil)+"-"+id+".png")
+		var prefixe:=cle+"-" if plusieurs_lieux else ""
+		var fichier:=sortie.path_join(str(profil)+"-"+prefixe+id+".png")
 		_verifier(img.save_png(fichier)==OK,cle+" · écriture "+id)
 		print("Vue ",cle," · ",id," · ",img.get_size()," · ",snappedf(dy,.001)," m")
 	p.queue_free()

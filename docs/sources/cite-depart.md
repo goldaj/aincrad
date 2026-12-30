@@ -141,3 +141,5 @@ L'[annonce officielle du 27 avril 2018](https://sao-game.jp/news/detail.php?id=6
 ### Fin de la scène du souterrain (F2 p. 273–274)
 
 [Lecture F2](sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-273280) : confirmation du dallage, du plafond et de la console noire au centre. Les projections de l'interface et la lueur de la console durant son extinction ne constituent pas un éclairage architectural mesurable. T2 non indépendant, aucune cote ou proportion nouvelle ; D60 ouvert.
+
+**Contre-lecture S1JPSONY, 30 décembre.** Le [chapitre 2 japonais dans l'aperçu officiel Sony](https://ebookstore.sony.jp/title/10237006/id/LT000060776000574716/) confirme l'arrivée dans les voies pavées et le détour par un réseau de rues secondaires vers une armurerie économique. Pas d'adresse précise. Le panorama corrobore la pointe sud et le terrain occidental, conformément à EX2, non la pointe nord des deux traductions. [Contrôle de la portion lue](sao-1-2.md#contre-lecture-du-chapitre-2-japonais-dans-laperçu-sony--30-décembre-2026).

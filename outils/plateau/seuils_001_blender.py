@@ -13,6 +13,7 @@ sys.path.insert(0, str(ICI))
 
 from ensembles_blender import preparer, livrer
 import cour_ferme
+import perrons_moulins
 import rive_pavillon
 import rue_artisans
 import rue_commerces
@@ -21,7 +22,7 @@ from bati_formes import Facade
 from interieurs_001_blender import cercle, profil, cadre, losange, flamme
 from interieur_palais import sceau, OR, DORURE, OMBRE, ANCIEN, FER_BLEU, ARETE, CIEL
 from appareil_interieur import grille
-from maillage import X, Y, LAITON, FER, GRÈS, BOIS, ÉMAIL, BLOC, LAMPE, melange
+from maillage import X, Y, LAITON, LIMBE, FER, GRÈS, BOIS, ÉMAIL, BLOC, LAMPE, melange
 
 
 def palais(m, appuis):
@@ -245,6 +246,9 @@ OUVRAGES = {
     "cuivres": rue_artisans.cuivres,
     "epices": rue_artisans.epices,
     "pavillon": rive_pavillon.pavillon,
+    "carillon": perrons_moulins.carillon,
+    "huilerie": perrons_moulins.huilerie,
+    "papeterie": perrons_moulins.papeterie,
 }
 
 
@@ -255,6 +259,9 @@ def lancer():
         m = Facade("Rue_" + cle + "_0", "Ouvrages")
         a = Facade("Appuis_" + cle + "_0", "Appuis")
         batir(m, a)
+        # 46 sans ancrage est réservé aux feuilles tombées sur le relief du plateau.
+        # Les feuilles des bacs et des pots doivent rester solidaires de leur tige.
+        m.uv2 = [(t, -13.0 if t == LIMBE and v > -11.5 else v) for t, v in m.uv2]
         objets = [m.finir(mats), a.finir(mats)]
         for objet in objets:
             objet.location.x = 69.0 * i

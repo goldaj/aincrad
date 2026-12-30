@@ -95,19 +95,33 @@ vec3 marbre(vec3 point,vec3 n,vec3 r) {
 // Pièces rigides indépendantes. La période des tours entiers coïncide avec la reprise de TIME.
 // x = tours par heure, y = amplitude du balancier, z = phase, w = axe de la pièce.
 instance uniform vec4 pivot_local = vec4(.0);
+// Dans une meunerie, x exprime les tours du mobile par tour des ailes.
+uniform float phase_ailes=-1.;
 
 void vertex() {
 	if(pivot_local.x!=.0) {
-		float angle=pivot_local.x*(TIME/3600.)*TAU+pivot_local.z;
-		if(pivot_local.y>.0)angle=pivot_local.y*sin(angle);
-		float ca=cos(angle),sa=sin(angle);
-		mat2 rotation=mat2(vec2(ca,sa),vec2(-sa,ca));
-		if(pivot_local.w>.5) {
-			VERTEX.zx=rotation*VERTEX.zx;
-			NORMAL.zx=rotation*NORMAL.zx;
+		float angle=pivot_local.x*(phase_ailes>=0.&&pivot_local.w!=4.?phase_ailes:(TIME/3600.)*TAU)+pivot_local.z;
+		if(pivot_local.w==2.) {
+			float levee=.5+.5*sin(angle);
+			VERTEX.y+=pivot_local.y*levee*levee;
 		} else {
-			VERTEX.xy=rotation*VERTEX.xy;
-			NORMAL.xy=rotation*NORMAL.xy;
+			if(pivot_local.w==3.) {
+				// Deux pierres opposées. La vitesse tangentielle du bas annule celle du bras.
+				float spin=-sign(VERTEX.x)*pivot_local.y*angle;
+				float cs=cos(spin),sn=sin(spin);
+				mat2 roulement=mat2(vec2(cs,sn),vec2(-sn,cs));
+				VERTEX.yz=roulement*VERTEX.yz;
+				NORMAL.yz=roulement*NORMAL.yz;
+			} else if(pivot_local.y>.0)angle=pivot_local.y*sin(angle);
+			float ca=cos(angle),sa=sin(angle);
+			mat2 rotation=mat2(vec2(ca,sa),vec2(-sa,ca));
+			if(pivot_local.w==1.||pivot_local.w==3.) {
+				VERTEX.zx=rotation*VERTEX.zx;
+				NORMAL.zx=rotation*NORMAL.zx;
+			} else {
+				VERTEX.xy=rotation*VERTEX.xy;
+				NORMAL.xy=rotation*NORMAL.xy;
+			}
 		}
 	}
 	regard_local=(inverse(MODEL_MATRIX)*vec4(CAMERA_POSITION_WORLD,1.)).xyz;
@@ -123,7 +137,7 @@ void vertex() {
 		VERTEX.y+=sin(TIME*.817+ici.x+ici.z)*.156;
 		VERTEX.x+=sin(TIME*.572+ici.z)*.073;
 	}
-	if(lieu==4&&couche==26.&&foyer_rue.y>.0){
+	if((lieu==4||lieu==6)&&couche==26.&&foyer_rue.y>.0){
 		vec3 t=ici-foyer_rue;
 		float germe=fract(sin(dot(floor(ici.xz*7.),vec2(44.,81.)))*137.139);
 		float phase=9.291*t.z+13.743*t.x;
@@ -271,6 +285,7 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 
 uniform sampler2D masque_contact : repeat_disable,filter_linear;
 uniform vec4 niveaux_contact;
+uniform vec4 niveaux_contact_hauts;
 uniform vec4 borne_contact;
 uniform int couches_contact=0;
 
@@ -278,7 +293,7 @@ float facteur_contact(vec3 p){
 	float sol=1000.;
 	float i=0.;
 	for(int k=0;k<couches_contact;k++){
-		float h=abs(p.y-niveaux_contact[k]);
+		float h=abs(p.y-(k<4?niveaux_contact[k%4]:niveaux_contact_hauts[k%4]));
 		if(h<sol){sol=h; i=float(k);}
 	}
 	if(sol>.574) return 1.;
