@@ -545,3 +545,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **ANAVINTGAR24 / ANASUM25** — [Guide Vintgar, double page illustrée](https://www.bled.si/mma/Vintgar_brosura_100x210_ENG.pdf/2024061213423241/?m=1718192552#page=2) et [notice Šum](https://www.vintgar.si/en/point/point-8-sum-fall/), trois vues effectivement examinées : virage de passerelle, perspective haute et basse de cascade. Comparaison non canon pour les sentiers proposés, aucun nouveau chemin ou passage navigable. [004](../../etages/004.md) · [Dossier Progressive 3](progressive-3.md). **2 223 sources / 2 039 URL**, aucune copie ni mesure.
+
+
+**MP1JPSONY / MP2JPSONY** — [Aperçus officiels japonais Sony 1 et 2](mangas.md#progressive-manga-1-et-2--aperçus-japonais-sony), tome 1 écrans lisibles surtout monde réel, total non affirmé ; tome 2 p. 3–30 (28 pages, chapitre 006 complet), salle terminale du 001. **2 225 sources / 2 041 URL** ; aucune copie, mesure ni palette inférée.

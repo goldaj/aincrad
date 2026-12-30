@@ -36,6 +36,9 @@ Le [script de fabrication](../fabrication/relief.cjs) produit les deux grilles e
 
 ## Galeries et tour
 
+**Référence de décor, version manga** — [Progressive 2 JP, chapitre 006, p. 5–30 (Sony)](https://ebookstore.sony.jp/title/10111687/id/LT000024314000386747/) : supports à bases et têtes élargies, lignes horizontales, maçonnerie à grands joints courbes et sol clair ; [lecture détaillée](../../../sources/mangas.md#progressive-manga-1-et-2--aperçus-japonais-sony). Pas de plan, cote ou couleur déduite, et pas de modification des niveaux du dessin.
+
+
 Les [23 plans en coordonnées locales](interieurs.json) contiennent la grotte d’Horunka, les ruines de Medai, le passage sous la Cité et les vingt niveaux **du même fût**, à l’intérieur du premier plateau. Le colimaçon termine la montée à la dalle du deuxième. Le système métrique est le même qu’à l’extérieur.
 
 | Champ | Lecture |
