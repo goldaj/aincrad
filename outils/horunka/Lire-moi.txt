@@ -3,21 +3,19 @@ Aincrad
 De la Cité du Départ à la forêt de Zumfut · Windows x64
 Version 0.7.0
 
-Avec l’installateur, choisissez « Installer et jouer ». Pour les prochaines
-visites, recherchez Aincrad dans le menu Démarrer. Le programme peut être
-désinstallé depuis les applications de Windows. Vos réglages et captures
-restent dans votre profil Windows.
+Avec l’installateur, choisissez « Installer et jouer ». Vous pourrez ensuite
+relancer Aincrad depuis le menu Démarrer. La désinstallation depuis les
+applications de Windows conserve vos réglages et captures dans votre profil.
 
 Avec le ZIP portable, extrayez tout le dossier et ouvrez Aincrad.exe.
 Gardez le fichier Aincrad.pck dans le même dossier que l’exécutable.
-Appuyez sur Entrée pour commencer la visite. La première ouverture peut
+Appuyez sur Entrée pour jouer. La première ouverture peut
 prendre quelques secondes pendant la préparation des ressources graphiques.
 
-Pour suivre votre position sans interrompre la visite, appuyez sur Tab.
+Pour afficher ou masquer la mini-carte, appuyez sur Tab.
 Vous arrivez sur la grande place de la Cité du Départ. Face à vous,
 le portail bleu brille sous la tour de l’horloge. Les lampadaires bordent
-la place. Pour rejoindre la basilique, appuyez sur M, puis I, ouvrez Cité
-et choisissez Place → Basilique. Démarrez avec « Partir du point A ».
+la place. M ouvre la carte des destinations.
 Pour revoir le village d’Horunka, ouvrez la carte puis Ensemble → Horunka.
 
 Les passages du premier plateau sur PC
@@ -43,7 +41,7 @@ Les passages du premier plateau sur PC
        l’escalier de pierre. L’arche se trouve au milieu de la place.
        Pour revenir, retrouvez la porte au taureau et appuyez sur E.
 
-  Pour une visite courte, utilisez M → Passages → 002 · Urbus.
+  Pour rejoindre la vallée, utilisez M → Passages → 002 · Urbus.
   Choisissez la porte de la falaise pour la descente ou l’arche pour
   la place. À l’est, suivez le côté du temple pour trouver l’auberge
   à l’enseigne en forme de tasse. F6 allume les fanaux du soir.
@@ -53,7 +51,7 @@ Les passages du premier plateau sur PC
   002 · Urbus → Balcon. Le sentier des tables s’écarte à droite de la route.
   La ligne du plan aide à trouver la trouée entre les arbres.
 
-  La carte de la vallée propose 48 départs. Voici quatre promenades.
+  La carte de la vallée propose 48 départs. Voici quatre exemples.
 
     Arche d’Urbus. Remontez la rue nord et prenez la cour à gauche.
     Dans la maison abandonnée, cherchez le passage de la galerie.
@@ -82,7 +80,7 @@ Les passages du premier plateau sur PC
        Suivez le chemin vers les trois grands arbres. Pour revenir au 002,
        retournez-vous devant la porte aux racines et appuyez sur E.
 
-  Pour une visite courte, utilisez M → Passages → 003 · Zumfut.
+  Pour rejoindre la forêt, utilisez M → Passages → 003 · Zumfut.
   La carte propose 41 départs répartis en six groupes.
 
     Zumfut → Volée de l’atelier. Montez deux tours de colimaçon dans
@@ -104,7 +102,7 @@ Les passages du premier plateau sur PC
   votre position. V passe du couloir à la zone proche, puis au plan entier.
   Les plans et les aménagements intérieurs sont des interprétations.
   À la manette, B franchit les seuils et la croix vers le haut commande
-  la lanterne. La visite des passages est disponible sur écran.
+  la lanterne. Les passages sont accessibles sur écran.
 
 Les dix portes d’Horunka
   Ouvrez la carte avec M et choisissez Maisons. Vous pouvez aussi passer
@@ -124,13 +122,13 @@ Les dix portes d’Horunka
   Pour sortir, revenez vers la porte d’entrée. Elle s’ouvre dans les deux sens.
   R ramène à la Cité. Les objets font partie du décor.
 
-Quelques promenades à l’extérieur
+Repères à l’extérieur
   M → Quartiers → Arcades. Passez sous la galerie et regardez le plafond.
   M → Ouest → Chemin du lac. Suivez les iris et les roseaux vers la cabane.
   M → Cascades → Chute des lacs. Remontez la grève jusqu’aux bancs de tuf.
   M → Haltes → Cadran des herbes. Faites le tour du cadran à pied.
 
-La visite comprend les trois premiers plateaux et les vingt niveaux de
+Aincrad comprend les trois premiers plateaux et les vingt niveaux de
 chacune des trois tours. Les dix bâtiments d’Horunka et plusieurs intérieurs
 des plateaux 002 et 003 sont ouverts. Les autres façades restent closes.
 L’environnement est vide de personnages et de quêtes.
@@ -159,12 +157,11 @@ Mini-carte
     Le nord est en haut. La flèche indique votre position et votre regard.
     Avec Tab, la carte reste à l’écran quand vous marchez ou survolez le sol.
     V passe des alentours à la région, puis au plateau entier. Les points dorés
-    repèrent les destinations. La ligne turquoise suit votre promenade.
+    repèrent les destinations.
     À la manette, utilisez X et appuyez sur le stick droit pour l’échelle.
 
 Sur la carte de voyage
-    I                         alterner les destinations et les promenades
-    Tab, Maj + Tab            changer de région ou de groupe de promenades
+    Tab, Maj + Tab            changer de région
     Molette, glisser          zoomer et déplacer la carte régionale
     Clic droit                retrouver le cadrage de la région
     Clic sur un numéro        rejoindre le lieu, aussi sur le plan d’Horunka
@@ -181,22 +178,7 @@ de la tour. Pour rejoindre la prairie en contrebas, passez en vol avec F,
 contournez le bord de l’îlot, descendez sous son niveau puis visez un
 espace dégagé et appuyez sur G. F seul vous ramène au point de départ du vol.
 
-Pour suivre un chemin, ouvrez la carte (M) puis Promenades (I). Choisissez
-un des 48 tracés. « Inverser le sens » échange A et B. « Partir du point A »
-vous amène au départ. Suivez la flèche ou partez librement hors du chemin.
-La distance indique ce qu’il reste à marcher, puis l’écart au tracé quand
-vous vous éloignez. M permet de reprendre ou d’arrêter le suivi sur place.
-En vol, la flèche s’efface jusqu’au retour au sol. Avec une manette, ouvrez
-la carte avec Back, puis X pour basculer entre les deux listes. Utilisez
-les boutons d’épaule pour changer d’onglet et A pour sélectionner et partir.
-
-Paysages réunit huit chemins de moins de trois minutes. Essayez Corniche
-vers Aiguilles pour voir la plaine depuis Dalhari ou Joncs vers Brumes
-pour traverser les deux mares de Rata. Depuis le Belvédère, le chemin
-vers la Chute des lacs longe la grève.
-
-Pour une longue marche depuis la Cité, choisissez Traversées puis Horunka
-vers Grande place et inversez le sens. Le chemin sort par la porte nord-ouest,
+À pied, le chemin de la Cité à Horunka sort par la porte nord-ouest,
 franchit le pont des châtaigniers et remonte les bois jusqu’au village.
 
 Pour voir le couchant, choisissez Ouest puis Pré du couchant et appuyez
@@ -232,7 +214,7 @@ ou journaux. Le fichier aincrad_*.jsonl associe l’image aux coordonnées,
 à la direction du regard et aux mesures de performance. Le fichier moteur.log
 contient les messages du moteur. Ces données restent sur ce PC.
 
-Mesurer la promenade sur deux PC
+Comparer les performances sur deux PC
     Options\Mesure-Equilibre.cmd    parcours de référence pour les deux PC
     Options\Mesure-Ultra.cmd        essai exigeant sur un PC haut de gamme
     Options\Mesure-Max.cmd          tout le plateau au détail maximal
@@ -240,14 +222,14 @@ Mesurer la promenade sur deux PC
 Ces trois raccourcis partent d’Horunka pour retrouver les mêmes trajets
 de mesure sans limite d’images par seconde en fenêtre 1920 × 1080. Laissez le jeu au premier
 plan sans redimensionner. Échap interrompt l’essai. À la fin, le rapport
-promenade.txt s’ouvre. Il reste avec resultat.json dans le sous-dossier
+mesures.txt s’ouvre. Il reste avec resultat.json dans le sous-dossier
 controle de la session, sans changement des préférences du jeu.
 Pour comparer deux cartes graphiques, lancez d’abord Équilibré sur les deux.
 Les mesures en Ultra sont à comparer entre machines à profil Ultra identique.
 Réservez la mesure Max au PC prévu pour les hautes qualités après l’essai
 en Ultra. Le chargement initial peut être long et la mémoire nécessaire
 très importante. Le rapport distingue la visibilité et le plein détail.
-Ces trois mesures laissent les réglages de la visite libres.
+Ces essais préservent vos réglages.
 
 PC VR expérimental
     Démarrez votre logiciel OpenXR, vérifiez la détection du casque, puis
@@ -256,15 +238,13 @@ PC VR expérimental
     Cette distribution ne contient pas d’application Android autonome.
     Gâchette pour viser et se téléporter au relâchement, stick droit pour
     pivoter par crans, X pour les réglages, Y pour recentrer et B pour
-    changer de mode de locomotion. A rappelle le cap pendant une promenade.
+    changer de mode de locomotion. A rappelle les commandes.
     Dans le menu, choisissez Destinations avec le stick droit. Gauche et
     droite changent de région, haut et bas sélectionnent un départ. A pour
-    voyager, B pour revenir. Dans Promenades, A ouvre la fiche du trajet.
-    Gauche ou droite inverse le sens, A confirme le départ. Sélectionnez
-    Arrêter le suivi sous le huitième trajet pour continuer librement.
+    voyager, B pour revenir.
     Sur la ligne Qualité, Y rappelle les valeurs du profil en aperçu.
     X ferme le menu et applique les réglages. B les abandonne.
-    En cas d’indisponibilité du casque, la visite sur écran reste accessible.
+    Si le casque est indisponible, vous pouvez jouer sur écran.
     Le suivi physique, les contrôleurs et le confort demandent un essai réel.
 
 Projet indépendant de fans, non officiel. Les emplacements et ornements

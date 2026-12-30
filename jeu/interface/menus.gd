@@ -11,7 +11,6 @@ const Fond = preload("res://interface/ecrin.gd")
 const Hud = preload("res://interface/hud.gd")
 const MiniCarte = preload("res://interface/minicarte.gd")
 const Carte = preload("res://interface/carte.gd")
-const Guide = preload("res://plateau/guide.gd")
 const Voyages = preload("res://interface/voyages.gd")
 const BLANC = Color("fff7de")
 const OR = Color("f5cd80")
@@ -38,7 +37,6 @@ var pref: RefCounted
 var du_jeu: Node3D
 var suivant: Control
 var carte: Control
-var promenades:=false
 const Seuils=preload("res://plateau/passages.gd")
 const SITES=["Grotte","Medai","Tour","Urbus","Zumfut"]
 const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut"]
@@ -54,16 +52,7 @@ var lieux_002:Array[Button]=[]
 var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
 var retour_halte:Button
-var pistes: Array[RefCounted]=[]
-var famille:=1
-var choix:=0
-var retour:=false
-var selection_trace: RefCounted
 var legende: Label
-var note_trace: Label
-var regard: Label
-var recadrer: Label
-var lancer: Button
 var region:=0
 var reperes: Dictionary={}
 var origine_plan: Label
@@ -235,8 +224,6 @@ func _accueil() -> void:
 	panneau = Control.new()
 	panneau.size = Vector2(434,810)
 	corps.add_child(panneau)
-	_label(panneau,"P R O M E N A D E",90,75,349,32,19,OR,gras)
-	_label(panneau,"DE LA CITÉ DU DÉPART À URBUS",91,107,349,25,13,CLAIR,gras)
 	_label(panneau,"Aincrad",0,133,511,119,104,BLANC,titre)
 	var descriptions := [
 		["Reprendre" if pause else "Partir de la Cité", "jouer", "Entrée"],
@@ -495,49 +482,11 @@ func _accentuer(id: int) -> void:
 		elif Marche.PORTES.has(id):
 			origine_plan.text=provenance+" · Intérieur imaginé\n"+Marche.PORTES[id][1]
 
-func basculer_plan() -> void:
-	souterrain=""
-	promenades=not promenades
-	ouvrir("plan")
-
 func onglet_carte(sens: int) -> void:
 	if not souterrain.is_empty():
 		choisir_passage(SITES[posmod(SITES.find(souterrain)+sens,SITES.size())])
-	elif promenades:
-		serie(posmod(famille+sens,Guide.GROUPES.size()))
 	else:
 		region_plan(region+sens)
-
-func serie(groupe: int) -> void:
-	famille=groupe
-	choix=0
-	ouvrir("plan")
-
-func inverser() -> void:
-	retour=not retour
-	ouvrir("plan")
-
-func _confirmer_piste(i: int) -> void:
-	choisir_piste(i)
-	lancer.grab_focus()
-
-func choisir_piste(i: int) -> void:
-	choix=i
-	selection_trace=pistes[choix]
-	carte.montrer(selection_trace)
-	var halte:String=selection_trace.a_voir(options.horizon)
-	recadrer.visible=not halte.is_empty()
-	regard.text=halte if not halte.is_empty() else "Distance sur le tracé    ·    Clic droit pour le recadrer"
-	for j in pistes.size():
-		var b:Button=reperes[j]
-		var normal:=j==choix
-		b.add_theme_stylebox_override("normal",_style(Color("30514f") if normal else Color(SOURD,.84),5,MENTHE if normal else Color(CLAIR,.15),2 if normal else 1))
-		b.add_theme_color_override("font_color",MENTHE if normal else BLANC)
-		b.add_theme_color_override("font_focus_color",MENTHE if normal else BLANC)
-	legende.text="A   "+selection_trace.depart+"      →      B   "+selection_trace.but
-	var actif:bool=hud.guide!=null and hud.guide.groupe==famille and hud.guide.indice==choix and hud.guide.inverse==retour
-	lancer.text="Reprendre la promenade" if actif else "Partir du point A"
-	note_trace.text="Depuis ta position actuelle" if actif else "Place le marcheur au départ"
 
 func _onglet_plan(nom: String, rect: Rect2, fn: Callable, actif: bool, px: int) -> Button:
 	var tab:=_bouton(panneau,nom,rect,fn,actif,true)
@@ -548,68 +497,13 @@ func _onglet_plan(nom: String, rect: Rect2, fn: Callable, actif: bool, px: int) 
 		style.content_margin_right=6
 	return tab
 
-func _promenades() -> void:
-	pistes.clear()
-	_label(panneau,"Promenades à pied",36,13,425,61,44,BLANC,titre)
-	if hud.guide:
-		_bouton(panneau,"Arrêter le suivi",Rect2(392,28,152,42),func():action.emit("arreter"),false,true)
-	_bouton(panneau,"Destinations",Rect2(557,28,140,42),basculer_plan,false,true)
-	_bouton(panneau,"Ma position",Rect2(708,28,144,42),func():carte.recentrer(),false,true)
-	# Laisser le même blanc autour de « Cité » et de « Découvertes »,
-	# même si le fichier de police ou le nombre de familles change.
-	var utilisable:=656.-7.*(Guide.GROUPES.size()-1)
-	var largeurs:=PackedFloat32Array()
-	for nom: String in Guide.GROUPES:
-		var largeur:=ceilf(gras.get_string_size(nom,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x)
-		utilisable-=largeur
-		largeurs.append(largeur)
-	var gauche:=39.
-	for j in Guide.GROUPES.size():
-		var droite:=gauche+largeurs[j]+utilisable/Guide.GROUPES.size()
-		var rect:=Rect2(roundf(gauche),83,roundf(droite)-roundf(gauche),39)
-		var tab:=_onglet_plan(Guide.GROUPES[j],rect,func():serie(j),j==famille,16)
-		tab.tooltip_text="Tab pour parcourir les familles de promenades"
-		gauche=droite+7.
-	_bouton(panneau,"Inverser le sens",Rect2(715,83,324,39),inverser,retour,true)
-	carte=Voyages.new()
-	carte.position=Vector2(39,142)
-	carte.size=Vector2(656,512)
-	panneau.add_child(carte)
-	carte.initialiser(du_jeu,position_carte,angle_carte,texte,gras,0)
-	legende=_label(panneau,"",39,657,651,35,17,OR,gras)
-	regard=_label(panneau,"",39,687,651,25,15,CLAIR)
-	for j in Guide.CHOIX[famille].size():
-		var chemin:=Guide.new()
-		chemin.preparer(du_jeu.plateau.reseau,famille,j,retour)
-		pistes.append(chemin)
-		var nom:=chemin.depart+"  →  "+chemin.but
-		var b:=_bouton(panneau,nom,Rect2(715,142+j*51,324,44),_confirmer_piste.bind(j),false,true)
-		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size",15)
-		b.tooltip_text="Tracé du projet    ·    "+Guide.mesure(chemin.longueur)+"\nSélectionner pour voir le départ A et l’arrivée B."
-		var d:=_label(b,Guide.mesure(chemin.longueur),234,0,81,44,14,CLAIR,texte,HORIZONTAL_ALIGNMENT_RIGHT)
-		b.mouse_entered.connect(func(): d.add_theme_color_override("font_color",ENCRE))
-		b.mouse_exited.connect(func(): d.add_theme_color_override("font_color",CLAIR))
-		reperes[j]=b
-		if j==choix: commande=b
-	_label(panneau,"Tracés et décors du projet",715,551,324,24,15,CLAIR)
-	recadrer=_label(panneau,"Clic droit sur le plan pour le recadrer",715,573,324,21,14,CLAIR)
-	lancer=_bouton(panneau,"Partir du point A",Rect2(715,602,324,52),func():action.emit("suivre"),true)
-	note_trace=_label(panneau,"",715,662,324,34,15,CLAIR,texte,HORIZONTAL_ALIGNMENT_CENTER)
-	choisir_piste(choix)
-
 func _plan() -> void:
 	reperes.clear()
 	if not souterrain.is_empty():
 		_plan_passage()
 		return
-	if promenades:
-		_promenades()
-		return
-	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
+	bouton_passages=_bouton(panneau,"Passages",Rect2(557,28,140,42),func():choisir_passage("Grotte"),false,true)
 	bouton_passages.tooltip_text="Grotte, ruines, tours, vallée d’Urbus et forêt de Zumfut"
-	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
-	marches.tooltip_text="I    Choisir un parcours à pied"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
 	var pas:=1006./Marche.REGIONS.size()
 	for i in Marche.REGIONS.size():
@@ -648,12 +542,12 @@ func _plan() -> void:
 				b.tooltip_text+="\nE   Entrer au seuil · "+Seuils.SEUILS[id][2]
 			else:
 				b.tooltip_text+="\nPorte automatique · "+Marche.PORTES[id][1]
-			var signal_visite:=ColorRect.new()
-			signal_visite.color=OR
-			signal_visite.mouse_filter=Control.MOUSE_FILTER_IGNORE
-			signal_visite.position=Vector2(2,7)
-			signal_visite.size=Vector2(3,rect.size.y-14)
-			b.add_child(signal_visite)
+			var signal_acces:=ColorRect.new()
+			signal_acces.color=OR
+			signal_acces.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			signal_acces.position=Vector2(2,7)
+			signal_acces.size=Vector2(3,rect.size.y-14)
+			b.add_child(signal_acces)
 		if appui[0]!="":
 			b.tooltip_text+="\nAtlas V2 · "+appui[2]
 			if appui[3]!="": b.tooltip_text+="\nLectures · "+appui[3]
@@ -668,14 +562,13 @@ func _plan() -> void:
 		if i==0: commande=b
 	origine_plan=_label(panneau,"",715,587,325,57,15,OR,gras)
 	origine_plan.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_label(panneau,"Double cercle   ·   Bâtiment visitable" if local else "Distances à vol d’oiseau",715,633,322,35,14,OR if local else CLAIR)
+	_label(panneau,"Double cercle   ·   Accès intérieur" if local else "Distances à vol d’oiseau",715,633,322,35,14,OR if local else CLAIR)
 	var aide:="Tab    Régions      •      M    Fermer le plan" if local else "Molette    Zoomer      •      Glisser    Déplacer      •      Clic droit    Vue d’ensemble"
 	_label(panneau,aide,39,666,670,34,15,CLAIR)
 	_label(panneau,"Positions et décors interprétés",715,666,328,34,14,CLAIR)
 	_accentuer(ids[0])
 
 func choisir_passage(id:String) -> void:
-	promenades=false
 	souterrain=id
 	ouvrir("plan")
 

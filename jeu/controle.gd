@@ -153,7 +153,7 @@ func _pad(bouton: JoyButton) -> void:
 	jeu._input(e)
 	jeu.commande_forcee=false
 
-func _promenades() -> void:
+func _traces_atelier() -> void:
 	var ui:Control=jeu.interface
 	var reseau:Dictionary=jeu.village.plateau.reseau
 	var Guide=preload("res://plateau/guide.gd")
@@ -178,84 +178,38 @@ func _promenades() -> void:
 				total+=1
 				if bon: valides+=1
 				else: print("GUIDE ",chemin.depart," ",chemin.but)
-	_ok(valides==total and total==16*Guide.GROUPES.size(),"promenades_dans_les_deux_sens")
+	_ok(valides==total and total==16*Guide.GROUPES.size(),"traces_dans_les_deux_sens")
 	_touche(KEY_M)
+	var panneau:Control=ui.panneau
 	_touche(KEY_I)
-	_ok(ui.promenades and ui.pistes.size()==8 and ui.selection_trace.depart=="Horunka","choix_promenades")
-	await _photo("itineraires")
-	_touche(KEY_TAB)
-	_ok(ui.famille==2 and ui.selection_trace.longueur>13100.,"traversee_plateau")
-	await _photo("traversee")
-	ui.inverser()
-	_ok(ui.selection_trace.but=="Horunka" and ui.selection_trace.depart=="Tour","sens_inverse")
-	ui.inverser()
-	ui.serie(3)
-	_ok(ui.pistes.size()==8 and ui.selection_trace.depart=="Anse nord","detours_en_ville")
-	await _photo("detours")
-	ui.serie(4)
-	_ok(ui.pistes.size()==8 and ui.selection_trace.depart=="District est 6","promenades_de_la_cite")
-	await _photo("rues")
-	_touche(KEY_TAB)
-	_ok(ui.famille==5 and ui.pistes.size()==8 and ui.selection_trace.depart=="Corniche","promenades_paysages")
-	_ok(absf(ui.selection_trace.longueur-256.13)<.1,"sente_des_aiguilles")
-	await _photo("paysages")
-	var bornes_valides:=true
-	var onglets:=0
-	var borne:=32.
-	for enfant in ui.panneau.get_children():
-		if enfant is Button and enfant.text in Guide.GROUPES:
-			var rect:Rect2=enfant.get_rect()
-			if rect.position.x<borne+6. or rect.end.x>695.: bornes_valides=false
-			onglets+=1
-			borne=rect.end.x
-	_ok(bornes_valides and onglets==Guide.GROUPES.size(),"titres_des_promenades")
-	var lisible:=true
-	for i in ui.pistes.size():
-		ui.choisir_piste(i)
-		var b:Button=ui.reperes[i]
-		var titre:float=ui.gras.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
-		var texte:float=ui.texte.get_string_size(ui.regard.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
-		if titre+15.>234. or texte>651. or ui.regard.text.is_empty(): lisible=false
-	_ok(lisible,"legendes_des_paysages")
-	ui.choisir_piste(5)
-	var sorbier:RefCounted=ui.selection_trace
-	_ok(sorbier.a_voir(750.).contains("moulin") and sorbier.a_voir(480.).contains("sorbier")
-		and ui.regard.text==sorbier.a_voir(ui.options.horizon),"portee_de_la_vue_du_col")
-	_ok(ui.pistes[2].a_voir(750.).contains("lac") and ui.pistes[2].a_voir(450.).contains("herbes"),
-		"portee_de_la_vue_du_pre")
-	await _photo("sorbier")
-	ui.serie(1)
-	ui.reperes[0].pressed.emit()
-	_ok(ui.lancer.has_focus(),"depart_accessible_manette")
-	ui.lancer.pressed.emit()
+	_pad(JOY_BUTTON_X)
+	var carte_seule:bool=jeu.attente and ui.page=="plan" and ui.panneau==panneau and ui.souterrain.is_empty()
+	for enfant in panneau.get_children():
+		if enfant is Button and (enfant.text.contains("Promenade") or enfant.text.contains("Visite")):
+			carte_seule=false
+	_ok(carte_seule and ui.hud.guide==null,"carte_sans_guidage")
+	_touche(KEY_M)
+	var piste:RefCounted=Guide.new()
+	piste.preparer(reseau,1,0,false)
+	jeu._suivre_controle(piste)
 	await _images(9)
-	_ok(not jeu.attente and ui.hud.guide!=null and jeu.joueur.is_on_floor(),"depart_promenade")
+	_ok(not jeu.attente and ui.hud.guide!=null and jeu.joueur.is_on_floor(),"depart_trace")
 	var regard:float=jeu.joueur.cap
-	_ok(absf(wrapf(regard-ui.hud.guide.direction,-PI,PI))<.055,"orientation_promenade")
+	_ok(absf(wrapf(regard-ui.hud.guide.direction,-PI,PI))<.055,"orientation_trace")
 	var origine:Vector3=jeu.joueur.position
 	jeu.commande_test=Vector3.FORWARD
 	for k in Engine.physics_ticks_per_second: await get_tree().physics_frame
 	jeu.commande_test=Vector3.ZERO
 	await _images(9)
-	_ok(ui.hud.guide.avance>2. and jeu.joueur.position.distance_to(origine)>2.,"avance_promenade")
-	await _photo("guide")
+	_ok(ui.hud.guide.avance>2. and jeu.joueur.position.distance_to(origine)>2.,"avance_trace")
 	_touche(KEY_TAB)
 	await _images(2)
 	_ok(ui.mini.ouverte and ui.mini.fond.voies.sentier==ui.hud.guide,"trace_sur_mini")
-	await _photo("mini_guide")
-	_touche(KEY_M)
-	_ok(not ui.mini.is_visible_in_tree() and ui.mini.ouverte,"carte_sans_superposition")
-	var place:Vector3=jeu.joueur.position
-	_ok(ui.promenades and ui.lancer.text.begins_with("Reprendre"),"carte_en_marche")
-	await _photo("plan_en_marche")
-	ui.lancer.pressed.emit()
-	_ok(not jeu.attente and place.distance_to(jeu.joueur.position)<.01,"reprise_sans_deplacement")
-	_touche(KEY_M)
-	jeu._action("arreter")
+	ui.hud.guide=null
 	await _images(2)
 	_ok(ui.mini.is_visible_in_tree() and not ui.mini.fond.voies.sentier,"mini_sans_trace")
 	_touche(KEY_TAB)
-	_ok(not jeu.attente and ui.hud.guide==null and place.distance_to(jeu.joueur.position)<.01,"liberte_apres_suivi")
+	_ok(not jeu.attente and ui.hud.guide==null,"fin_du_controle_des_traces")
 	jeu._repere(0)
 	await _images(9)
 
@@ -490,7 +444,7 @@ func _menus() -> void:
 	_touche(KEY_M)
 	_ok(ui.region==0 and ui.carte.ici.distance_to(Vector2(-844.1,1648.))<.1,"position_depuis_terrasse")
 	_touche(KEY_ESCAPE)
-	if "--plans" in args: await _promenades()
+	if "--plans" in args: await _traces_atelier()
 	jeu._repere(0)
 	await _images(10)
 	_ok(not jeu.attente and jeu.joueur.camera.current,"entree_marche")
@@ -1213,14 +1167,14 @@ func _fin(avec_mesure:=false) -> void:
 	_ok(erreurs.shaders==0 and erreurs.scripts==0,"compilation_sans_erreur")
 	# Achever les contrôles avant de dénombrer les échecs du rapport PC.
 	var texte:=_rapport_pc() if avec_mesure else ""
-	if avec_mesure and not _enregistrer("promenade.txt",texte):
+	if avec_mesure and not _enregistrer("mesures.txt",texte):
 		_ok(false,"ecriture_rapport")
 	var rapport := {"total":numero,"echecs":echecs,"mesures":mesures,"rendu":rendu}
 	if not _enregistrer("resultat.json",JSON.stringify(rapport,"\t")):
 		_ok(false,"ecriture_resultat")
 		rapport.total=numero
 	elif avec_mesure and "--ouvrir-rapport" in args and "ecriture_rapport" not in echecs:
-		OS.shell_open(ProjectSettings.globalize_path(dossier+"promenade.txt"))
+		OS.shell_open(ProjectSettings.globalize_path(dossier+"mesures.txt"))
 	jeu.journal.ecrire("rapport",rapport,true)
 	print("BILAN ",numero," contrôles, ",echecs.size()," écarts.")
 	jeu._fermer(0 if echecs.is_empty() else 9)

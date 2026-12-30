@@ -248,7 +248,7 @@ La sous-face reste un décor du premier. [La grille mobile](../../jeu/plateau/da
 
 ### Lire les mesures avec les deux distances
 
-La [mesure sur écran](../../jeu/controle.gd) indique séparément la visibilité et le plein détail dans `promenade.txt`. Avec Max, le texte reprend **Sans limite** et **Jusqu’à l’horizon**. L’objet `portees` du résultat JSON contient aussi les valeurs brutes, les drapeaux et la distance effective. Un ancien tirage du rapport indiquait la valeur de garde de 32 768 m et omettait la portée de plein détail. Dans les données numériques, regarder `sans_limite` avant d’interpréter les mètres.
+La [mesure sur écran](../../jeu/controle.gd) indique séparément la visibilité et le plein détail dans `mesures.txt`. Avec Max, le texte reprend **Sans limite** et **Jusqu’à l’horizon**. L’objet `portees` du résultat JSON contient aussi les valeurs brutes, les drapeaux et la distance effective. Un ancien tirage du rapport indiquait la valeur de garde de 32 768 m et omettait la portée de plein détail. Dans les données numériques, regarder `sans_limite` avant d’interpréter les mètres.
 
 Sur le poste destiné aux hautes qualités, comparer d’abord Équilibré et Ultra en suivant les [consignes du témoin](../horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution). Pour mesurer le profil Max sur les quatre mêmes trajets, lancer `Options\Mesure-Max.cmd` dans le dossier décompressé de la version 0.3.4. Max demande la totalité du plateau au meilleur niveau de détail. Prévoir une charge de démarrage et de mémoire très élevée. Le mode de mesure laisse les réglages enregistrés intacts. Dans PowerShell, la commande équivalente est la suivante.
 

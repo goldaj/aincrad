@@ -807,6 +807,10 @@ Séance suivante de cartographie, heures UTC de la conversation. Les décisions 
 
 **Assistant · 30 décembre 2026.** Les 341 images de contrôle antérieures des trois plateaux concordent avec les fichiers de la version 0.7.0 sur GitHub. Les 530 liens correspondants désignent maintenant cette révision. L’atelier sait lire une seule référence privée et vérifier son empreinte en mémoire. La simulation du rangement Windows conserve la dernière distribution, refuse une version trop ancienne, une archive altérée ou un fichier inattendu. Le jeu reste en exploration libre.
 
+**Utilisateur · 30 décembre 2026.** Le gain obtenu suffit. Finir les lots de nettoyage déjà en cours et reprendre le travail sur les décors.
+
+**Assistant.** Fin des nouveaux lots de nettoyage. La carte et la mini-carte restent indépendantes du banc de contrôle. Les commandes PC et la continuité des tracés d’essai donnent 202 vérifications sans écart, sur le projet en mode sans fenêtre.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

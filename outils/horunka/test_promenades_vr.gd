@@ -522,11 +522,13 @@ func _anse() -> void:
 	_a()
 	_ok(xr.destinations and xr.texte.text.contains("Ensemble"),"Ouverture des destinations sur l’ensemble")
 	_stick(Vector2.LEFT)
+	_ok(xr.region==Marche.MAISONS and xr.texte.text.contains("Maisons"),"Accès aux dix perrons depuis l’ensemble")
+	_stick(Vector2.LEFT)
 	var nom:="Bassin de l’anse"
 	var repere: int=Marche.REGIONS[xr.region][1][xr.ligne]
 	var choix: Array=Marche.POINTS[repere]
 	_ok(xr.texte.text.contains("Haltes") and xr.texte.text.contains("›    "+nom+"    ‹") and choix[0]==nom,
-		"Un cran à gauche choisit le bassin de l’anse")
+		"Le deuxième cran à gauche choisit le bassin de l’anse")
 	await _photo("haltes")
 	_a()
 	_pas()
@@ -678,8 +680,19 @@ func _verifier() -> void:
 		album="user://controle/promenades_%s_%d/"%[p.profil,Time.get_ticks_msec()]
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(album))
 		print("ALBUM ",ProjectSettings.globalize_path(album))
+	_x()
+	for i in 4: _stick(HAUT)
+	_ok(xr.choix==10 and not xr.texte.text.contains("Tracés de contrôle"),"Menu sans parcours imposé")
+	_stick(BAS)
+	_ok(xr.choix==12 and not xr.promenades,"Recentrer puis Cité du Départ")
+	_x()
+	xr.banc_itineraires=true
 	await _catalogue()
 	await _anse()
+	if "--menus" not in args: await _deplacements(args)
+	await _bilan()
+
+func _deplacements(args: PackedStringArray) -> void:
 	await _depart(traversees,0,true,true)
 	await _commandes()
 	await _pause_et_retour()
@@ -728,6 +741,8 @@ func _verifier() -> void:
 						await _depart(groupe,ligne,retour)
 						await _marche()
 						if xr.guide: _arreter()
+
+func _bilan() -> void:
 	await _attendre(18)
 	XRServer.remove_tracker(gauche)
 	XRServer.remove_tracker(droite)

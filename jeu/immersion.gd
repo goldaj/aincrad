@@ -13,7 +13,8 @@ const Marche = preload("res://marche.gd")
 const Guide = preload("res://plateau/guide.gd")
 const ANGLES = Prefs.ANGLES
 const CHOIX = ["Reprendre", "Déplacement", "Rotation", "Main de visée", "Téléportation", "Qualité",
-	"Visibilité", "Plein détail", "Échelle", "Diagnostic", "Recentrer", "Promenades", "Cité du Départ", "Destinations", "Quitter"]
+	"Visibilité", "Plein détail", "Échelle", "Diagnostic", "Recentrer", "Tracés de contrôle", "Cité du Départ", "Destinations", "Quitter"]
+const TRACES_ATELIER := 11
 const VERT = Color("7affce")
 const ROUGE = Color("ff896b")
 const BANDEAU = Vector2(.876,.133)
@@ -39,6 +40,7 @@ var en_menu := false
 var simulation := false
 var choix := 0
 var destinations := false
+var banc_itineraires := false  # Activé uniquement depuis l’outil de contrôle XR.
 var promenades := false
 var famille := 1
 var parcours := 0
@@ -450,6 +452,7 @@ func _texte_menu() -> void:
 		"Visible" if options.infos else "Masqué","",("Vers "+guide.but) if guide else "","","",""]
 	var lignes := PackedStringArray(["P R E M I E R    P L A T E A U",""])
 	for i in CHOIX.size():
+		if i==TRACES_ATELIER and not banc_itineraires: continue
 		var s: String = CHOIX[i]
 		if not valeurs[i].is_empty():
 			s += "    ·    "+valeurs[i]
@@ -531,7 +534,7 @@ func _action(nom: String, main: XRController3D) -> void:
 		if guide:
 			duree_cap=0. if duree_cap>0. else 6.
 		else:
-			informer("Gâchette    téléporter       B    marche\nX    menu et promenades       Y    recentrer",6.)
+			informer("Gâchette    téléporter       B    marche\nX    menu       Y    recentrer",6.)
 
 func _modifier(signe: int, valider := false) -> void:
 	if promenades:
@@ -566,8 +569,8 @@ func _modifier(signe: int, valider := false) -> void:
 			if valider:
 				doit_centrer = true
 				menu(false,false)
-		11:
-			if valider:
+		TRACES_ATELIER:
+			if valider and banc_itineraires:
 				promenades=true
 				axe_actif=false
 				if guide:
@@ -602,6 +605,8 @@ func _naviguer(v: Vector2,dt := 0.) -> void:
 			_choisir_lieu(v)
 		elif abs(v.y)>abs(v.x):
 			choix = posmod(choix-int(signf(v.y)),CHOIX.size())
+			if choix==TRACES_ATELIER and not banc_itineraires:
+				choix = posmod(choix-int(signf(v.y)),CHOIX.size())
 			_texte_menu()
 		else:
 			_modifier(int(signf(v.x)))
@@ -740,7 +745,7 @@ func physique(dt: float) -> void:
 	if not initialise and casque.position.y > .31:
 		initialise = true
 		centrer()
-		informer("Gâchette    téléporter       B    marche\nX    menu et promenades       Y    recentrer",7.5)
+		informer("Gâchette    téléporter       B    marche\nX    menu       Y    recentrer",7.5)
 	if not initialise:
 		return
 	if voyage>=0 or prochaine:

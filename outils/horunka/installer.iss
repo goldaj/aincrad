@@ -37,8 +37,8 @@ Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 [Messages]
 ButtonInstall=&Installer et jouer
 ReadyLabel1=Aincrad {#VersionJeu} sera installé dans votre session Windows. Vous pourrez le rouvrir depuis le menu Démarrer.
-ReadyLabel2b=Choisissez « Installer et jouer » pour lancer la visite de la Cité du Départ.
-ReadyLabel2a=Choisissez « Installer et jouer » pour lancer la visite de la Cité du Départ.
+ReadyLabel2b=Choisissez « Installer et jouer » pour démarrer Aincrad.
+ReadyLabel2a=Choisissez « Installer et jouer » pour démarrer Aincrad.
 
 [Files]
 #include ListeFichiers

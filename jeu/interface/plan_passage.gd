@@ -485,7 +485,7 @@ func _draw() -> void:
 		draw_string(police,falaise-Vector2(80,33),"Falaise  ·  +32 m",HORIZONTAL_ALIGNMENT_CENTER,160,14,OR)
 		if plan.has("contour"):
 			draw_line(Vector2(size.x-191,size.y-28),Vector2(size.x-158,size.y-28),Color("62928f"),2.,true)
-			draw_string(police,Vector2(size.x-150,size.y-23),"Limite de la visite",HORIZONTAL_ALIGNMENT_LEFT,148,14,Color("a7d2ca"))
+			draw_string(police,Vector2(size.x-150,size.y-23),"Limite de la zone",HORIZONTAL_ALIGNMENT_LEFT,148,14,Color("a7d2ca"))
 	var bas:=Vector2(23,size.y-28.)
 	var longueur:=200. if plan.has("batiments") and pas>1.6 else 50.
 	draw_line(bas,bas+Vector2.RIGHT*longueur/pas,OR,2.)
