@@ -83,3 +83,5 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Le tour de la prairie](../../index.html#022/trajet:13) | sentier | 5,17 km | — |
 
 Les [tracés](traces.json) et les **73** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+
+**Contre-lecture F2 p. 161–168 (30 décembre).** L016/L018 vérifiés dans la traduction anglaise. Le dépassement du diamètre de 8 km n'est qu'une possibilité ; cap de promenade NNE et destination NE à environ 2 km distincts. Depuis le jardin un lac devient visible avec la hausse du point de vue, puis un lac apparaît sur le chemin après environ dix minutes ; aucun des deux n'est explicitement le lac central. Éclairage ambiant décrit indépendamment de la visibilité directe du soleil. [Source](../../../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-161168). Aucune cote ni implantation modifiée.
