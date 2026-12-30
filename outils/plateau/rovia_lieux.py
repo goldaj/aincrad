@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from math import cos, sin, pi
+from math import cos, sin, pi, dist
 from pathlib import Path
 
 
@@ -63,25 +63,38 @@ DETOURS=[
     ("gondoles","Arc des gondoles","Les proues encadrent la grande arche. Derrière elle, le campanile marque l’approche du bassin.",
      (1041.1,1.,-3020.45,1039.54,-2987.,.093)),
     ("palan","Sous le palan","Une barque d’ivoire attend au fond de la cale. Les marches de l’atelier remontent vers les quais.",
-     (966.96,1.48,-2688.468,963.24,-2693.2,-.309)),
+     (967.394,1.48,-2691.67,963.316,-2692.817,-.378)),
     ("entree_nord","La ville sur l’eau","Depuis la rivière, le canal passe entre les débarcadères et rejoint la place de transfert.",
      (1040.,1.,-3243.,1040.73,-3185.,.124)),
     ("joncs","L’anse des roseaux","Contre le jour, les amarres et les toits de chaume découpent les chutes du croissant.",
-     (*flotter(9,4.924,5.968),-1993.,1606.,.088)),
+     (*flotter(9,6.669,5.121),-1989.,1596.,.044)),
     ("cuisine","La table d’Usco","Au centre de l’anneau, la salle du restaurant reste ouverte sur les quatre pontons.",
-     (-2030.34,1.58,1617.884,-2026.74,1607.1,-.042)),
+     (-2030.36,1.58,1617.325,-2027.7,1608.758,-.064)),
     ("terrasse","Blocs de granit","Passé le ponton, les volées du jardin montent vers les verrières et la porte du château.",
      (2610.,2.511,2846.74,2610.,2682.,.153)),
     ("bains","Bains du couchant","La plage du bord ouest se devine entre les colonnes. Un escalier donne sur ce balcon depuis le jardin.",
-     (2514.28,16.716,2690.17,1891.,2730.,-.06)),
+     (2514.28,16.716,2691.67,1891.,2775.,-.068)),
 ]
 
 
 def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
+    d["poses"][8]=[1271.183,5.882,-3145.47,1270.3,-3168.4,-.131]
     d["poses"][10]=[811.,3.,-2677.25,812.,-2698.,.166]
-    d["poses"][18]=[-2035.,1.58,1603.34,-2061.,1595.,.043]
+    d["poses"][18]=[-2039.,1.58,1605.16,-2035.52,1596.,.081]
+    d["poses"][29]=[-158.018,8.054,4401.26,-158.60448,4404.14051,.133]
+    d["poses"][28]=[-236.34,1.14,4313.,-204.,4334.,.108]
+    # La V1 pose le petit pont en travers de la cale. Les deux culées
+    # sont déportées de huit mètres sur la rive est du chenal.
+    def pont_cale(ligne):
+        if ligne==[[963,-2775.8],[963,-2756.2]]: return [[971.,-2775.8],[971.,-2756.2]]
+        return ligne
+    for cle in ["passerelles","annexes"]:
+        d[cle]=[pont_cale(ligne) for ligne in d[cle]]
+    d["voies"][12]=[*d["voies"][12][:10],[-159.04,4386.],[-157.69,4394.53],[-158.018,4401.26]]
+    d["axe"]=sum((d["voies"][k][:-1] for k in (0,1,4,5,6)),[])+d["voies"][12]
+    d["longueur"]=round(sum(dist(a,b) for a,b in zip(d["axe"],d["axe"][1:])),2)
     for ident,nom,description,pose in DETOURS:
         x,h,z,a,b,p=pose
         d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])
@@ -96,10 +109,12 @@ def completer(d):
     d["detours"]={"balcon":[[round(x,4),round(z,4)] for x,y,z in
                              [vire(j/72.) for j in range(73)]]}
     quai_usco(d)
-    d["poses"][25]=[2610.,10.14,2744.,2610.,2676.,.187]
-    d["poses"][26]=[2610.,1.43,2920.,2610.,2687.,.071]
+    d["poses"][25]=[2610.,10.14,2756.3,2610.,2682.,.208]
+    d["poses"][26]=[2610.,1.43,2920.,2610.,2687.,.043]
     # Le haubanage laisse une rampe de 3,60 m avant le ponton.
-    d["voies"][9]=d["voies"][9][:-2]+[[2609.149,2925.159],[2610.,2920.]]
+    v=d["voies"][9]
+    d["voies"][9]=v[:v.index([2598.86,2940.23])+1]+[[2604.86,2938.1],[2606.93,2931.86],
+                     [2609.149,2925.159],[2610.,2922.67],[2610.,2920.]]
     d["detours"]["bains"]=[[2610.,2781.],[2610.,2772.],[2568.39,2772.],
             [2528.,2772.],[2519.,2767.],[2519.,2735.],[2519.,2709.614],
             [2519.,2706.37],[2526.06,2706.37],[2526.06,2690.17],[2514.28,2690.17]]

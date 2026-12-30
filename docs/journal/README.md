@@ -987,6 +987,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Utilisateur, 13 h 38 UTC** — Autorise la reprise des rendus et des mesures du 004, laisse le choix de l'ordre des travaux.
 - **Assistant** — Reprend les essais en priorité basse sur le bureau isolé. Le premier lot du 001 est arrivé sur la branche principale. Il faut préserver les menus d'exploration libre à l'intégration.
 
+### Tour du 004 · 30 décembre 2026 à 14 h 41 UTC
+
+- **Assistant** · Sur `decors/004-rovia`, fusion de la première livraison du chantier 001 avec les menus libres. La copie du 004 garde les accès de la carte, le jeu de tests et le retour à la Cité. Les écrans, la carte des passages, la traversée des niveaux et le chargement sont les fichiers communs. Les nouvelles portes du 001 restent confiées à leur chantier. Aucun changement de contenu des 002 et 003.
+- **Assistant** · Les vingt niveaux du 004 ont été montés et redescendus depuis le parvis. Les seuils de la jetée et l'accès latéral aux bains ont été repris après essai. Les retouches visuelles, la reconnaissance des lieux et la poursuite vers les secteurs encore nus restent à faire. La distribution 0.7.0 du propriétaire n'a pas été modifiée.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

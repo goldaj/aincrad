@@ -3,10 +3,10 @@ extends "res://plateau/secteurs_hauts.gd"
 ## Un même point de carte sert au voyage, au contrôle de pose et à la halte.
 const SEUIL=501
 const PARVIS=530
-const DERNIER=541
+static var DERNIER:int=SEUIL+preload("res://interface/carte_rovia.gd").nombre()-1
 const RAYON=4850.
 const PORTE=Vector3(-1080.,3.54,-4140.97)
-const PIED_TOUR=Vector3(-180.,8.,4400.)
+const PIED_TOUR=Vector3(-158.60448,8.,4404.14051)
 const EAU=1.
 const PEPINIERE=preload("res://plateau/pepinieres.gd")
 var pepiniere:=PEPINIERE.new()
@@ -76,7 +76,10 @@ func sol(q:Vector3) -> String:
 	return "pierre" if q.distance_to(PIED_TOUR)<108. else "terre"
 
 func preparer(d:Dictionary) -> bool:
-	if d.get("format","")!="aincrad.rovia/1" or d.poses.size()!=DERNIER-SEUIL+1: return false
+	if d.get("format","")!="aincrad.rovia/1": return false
+	if d.poses.size()!=DERNIER-SEUIL+1 or d.stations.size()!=d.poses.size():
+		push_error("004 · Carte %d, lieux %d, positions %d"%[DERNIER-SEUIL+1,d.stations.size(),d.poses.size()])
+		return false
 	plan=d
 	flux=FileAccess.open("res://monde/rovia.bin",FileAccess.READ)
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="RV04": return false

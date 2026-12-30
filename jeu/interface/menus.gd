@@ -856,6 +856,11 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
+	if dedans and granit and d.has("spirale"):
+		var hauteur:float=position_carte.y-d.centre[1]
+		if hauteur>d.cotes[-1]-.283: depart=d.stations.size()-1
+		elif carte.ici.distance_to(Vector2(d.spirale.centre[0],d.spirale.centre[1]))<5.73:
+			depart=d.stations.size()-2
 	if dedans and sombre and d.has("depart_spirale"):
 		var ici:String=passages.lieu(position_carte)
 		if ici==d.stations[4][0]: depart=4

@@ -27,6 +27,7 @@ def pose(g,modele,p,u=X,e=1.,limite=0):
 
 def bleue(o,p,u,e=1.):
     """Lanterne en verre soufflé, arêtes de fonte et médaillons facettés."""
+    debut=len(o.uv2)
     v=u.cross(Y)
     for h,h1,a,b,col,m in [(-.661,-.499,.031,.199,FER_DORE,LAITON),
                             (-.498,-.376,.209,.378,FER_NOIR,FER),
@@ -47,6 +48,8 @@ def bleue(o,p,u,e=1.):
         for k in (-1,1):
             o.courbe([c-t*.147*e,c+Y*.262*e*k,c+t*.147*e],.021*e,FER_DORE,LAITON,5)
     anneau(o,p+Y*.817*e,u,Y,.111*e,.023*e,FER_NOIR,FER,13)
+    for i in range(debut,len(o.uv2)):
+        if o.uv2[i][0]==LAMPE: o.uv2[i]=(LAMPE,-13.)
 
 
 def lampion(g,o,c,p,u,e=1.,azur=False):
@@ -76,16 +79,21 @@ def terrasse(o,c,p,w,d,profondeur,col=GRANIT,dalle=MARCHE):
     o.bloc(p-Y*profondeur*.5,(w,profondeur-.022,d),col,BLOC)
     o.bloc(p-Y*.169,(w+.276,.302,d+.212),ECAILLE,GRÈS)
     paves(o,p,X,w+.298,d+.239,dalle,.663)
-    c.bloc(p-Y*profondeur*.5,(w+.285,profondeur,d+.224),MARCHE)
+    # La face d'appui déborde la maçonnerie. Reculer la contremarche
+    # cachée pour que la capsule monte sans buter sur le bord du palier.
+    c.bloc(p-Y*profondeur*.5,(w-1.1,profondeur,d-1.742),MARCHE)
+    pale(c,p,X,-Z,w+.274,d-.911,MARCHE)
 
 
-def escalier(o,c,a,b,w,n,u=X,lisse=True):
+def escalier(o,c,a,b,w,n,u=X,lisse=True,bas=True,haut=True):
     """Première et dernière marche à la hauteur des deux trottoirs."""
     v=(b-a)
     v.y=.0
     delta=v.length
     v.normalize()
+    if bas: ruban(c,a-v*.882,a,u,w,MARCHE,PLEIN)
     ruban(c,a,b,u,w,MARCHE,PLEIN)
+    if haut: ruban(c,b,b+v*.94,u,w,MARCHE,PLEIN)
     axes=(u,Y,v)
     for i in range(n):
         q=a.lerp(b,(i+.5)/n)
@@ -117,7 +125,7 @@ def ponton(g):
     passerelle(o,c,a+Z*2.941,a-Z*66.901,7.5,r,.031,True,4.611,True,True,
                ["815947","97634d","a56f50","9b6047"],.304,2.184)
     # Le dernier retour de la barque remonte au centre du ponton.
-    passerelle(o,c,point(2606.93,1.136,2931.86),a+Z*2.67,3.6,r,piquets=False)
+    passerelle(o,c,point(2606.93,1.136,2931.86),a+Z*2.67,3.6,r,bordure=False,piquets=False)
     for s in (-1.,1.):
         for j in range(16):
             p=a+X*s*3.747+Z*2.924-Z*(69.818*j/15.)
@@ -133,7 +141,7 @@ def ponton(g):
             pieu(o,p,.274,.211,ACAJOU,2.17)
         if s==1:
             cable(o,a+X*3.62-Z*9.86+Y*.884,a+X*3.78-Z*18.537+Y*.834,.856,.057,CORDAGE,24)
-    lampion(g,o,c,a-X*3.443-Z*4.962,X,1.18,True)
+    lampion(g,o,c,a-X*3.443-Z*4.318,X,.922,True)
     # La lanterne à émail bleu et son reflet servent d'amer.
     palier=point(2610.,2.511,2845.68)
     escalier(o,c,a-Z*66.734,palier+Z*3.68,7.53,7)
@@ -141,8 +149,8 @@ def ponton(g):
     bas=palier-Z*3.681
     b=point(2610.,3.711,2830.)
     f=point(2610.,10.143,2804.84)
-    escalier(o,c,bas,b,15.92,9)
-    escalier(o,c,b,f,15.92,43)
+    escalier(o,c,bas,b,15.92,9,haut=False)
+    escalier(o,c,b,f,15.92,43,bas=False)
     terrasse(o,c,point(2610.,REZ,2796.155),44.,17.776,2.111)
     for s in (-1.,1.):
         lampion(g,o,c,palier+X*s*10.686+Z*1.752,-X*s,1.22)
@@ -521,6 +529,10 @@ def jardin(g):
     t=Relief(g.cible)
     # Quatre paliers, trois volées. Les grilles ne coupent pas la vue centrale.
     terrasse(o,c,p+Z*81.187,18.066,58.448,.419)
+    for s in (-1,1):
+        bord=p+X*(s*9.033)+Z*81.187
+        for lot in (c,o):
+            ruban(lot,bord-X*s*.15,bord+X*s*.84-Y*.156,Z,58.076,NACRE,GRÈS)
     escalier(o,c,p+Z*52.666,point(2610.,12.826,2731.24),16.763,17)
     terrasse(o,c,point(2610.,12.826,2729.631),22.,3.533,3.012)
     escalier(o,c,point(2610.,12.826,2728.018),point(2610.,15.583,2718.436),16.59,17)

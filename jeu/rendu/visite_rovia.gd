@@ -34,6 +34,7 @@ func verifier(c:Node) -> void:
 			passages.entrer(passages.Zumfut.PARVIS,20,true)
 			await _attendre(16)
 			await _franchir_barque()
+		elif "--granit" in c.args: await _granit()
 		elif "--trajets" in c.args: await _voies()
 		else: await _poses(ids)
 	jeu.profil.donnees.soir=lumiere
@@ -58,6 +59,7 @@ func _poses(ids:Array) -> void:
 		_ok(joueur.is_on_floor() and attendu.distance_to(actuel)<.108 and joueur.accessible(actuel+Vector3.UP*.069),"appui")
 		_ok(passages.salle==precedent and passages.plateau()==4 and passages.canaux.nb_appuis>0 and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
+		_ligne_de_vue()
 		print(ident," ",actuel," attendu ",attendu," secteurs ",passages.canaux.actifs.size()," appuis ",passages.canaux.nb_appuis," lots ",passages.canaux.volumes.size())
 		if "--carte" in controle.args:
 			controle._touche(KEY_M)
@@ -68,14 +70,18 @@ func _poses(ids:Array) -> void:
 			ui.vue_urbus.pressed.emit()
 			_ok(ui.carte.pas>5.,"plateau")
 			controle._touche(KEY_M)
+			if album: ui.hud.show()
 			controle._touche(KEY_TAB)
-			await _attendre(5)
-			_ok(ui.mini.galerie.plan==passages.plan,"mini")
+			# La miniature se recentre dans _process, indépendamment du
+			# nombre de pas physiques absorbés pendant la première image.
+			await arbre.process_frame
+			await arbre.process_frame
+			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
 			if album: await controle._photo("mini_%d"%id)
 			controle._touche(KEY_TAB)
 			if id==ids[-1]:
 				await _verifier_halte()
-				_ok(passages.canaux!=null and passages.halte.lire().lieu=="004.rovia","halte")
+				_ok(passages.canaux!=null and passages.halte.lire().get("lieu","")=="004.rovia","halte")
 		if album:
 			jeu.interface.hud.hide()
 			await controle._images(6)
@@ -88,6 +94,24 @@ func _poses(ids:Array) -> void:
 				await _survoler("chutes",Vector3(-1085.38,3.47,-4129.1),Vector3(-1114.,11.1,-4138.))
 				if joueur.libre: controle._touche(KEY_F)
 	if album: jeu.interface.hud.show()
+
+func _ligne_de_vue() -> void:
+	# La capsule peut tenir sous un muret ou un toit. Examiner aussi un
+	# faisceau depuis les deux yeux, une fois la physique stabilisée.
+	var oeil:Vector3=joueur.camera.global_position
+	var espace:=joueur.get_world_3d().direct_space_state
+	var base:Basis=joueur.camera.global_basis
+	var libres:=0
+	var premier:=INF
+	for i in [0,-1,1]:
+		for j in [0,-1,1]:
+			var v:Vector3=(base.x*i*.142+base.y*j*.105-base.z).normalized()
+			var req:=PhysicsRayQueryParameters3D.create(oeil,oeil+v*2.15,passages.COUCHE,[joueur.get_rid()])
+			var ecran:=espace.intersect_ray(req)
+			if ecran.is_empty(): libres+=1
+			elif i==0 and j==0: premier=oeil.distance_to(ecran.position)
+	if libres<6 or premier<1.46: print(ident," · premier plan à ",premier," m, ",libres," rayons libres")
+	_ok(libres>=6 and premier>=1.46,"regard")
 
 func _survoler(nom:String,q:Vector3,cible:Vector3) -> void:
 	if not joueur.libre: controle._touche(KEY_F)
@@ -141,3 +165,76 @@ func _voies() -> void:
 			print(ident," ",m)
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
+
+func _granit() -> void:
+	var liste:=[1,2,3,7,10,11,12,16,18,19,20]
+	for arg in controle.args:
+		if arg.begins_with("--niveaux="):
+			liste.clear()
+			for code in arg.get_slice("=",1).split(","): liste.append(code.to_int())
+	if album or "--salles" in controle.args:
+		for n:int in liste:
+			passages.liberer()
+			passages.entrer(passages.Rovia.PARVIS,n)
+			Engine.max_fps=0
+			await _attendre(15)
+			ident="granit_%02d"%n
+			_ok(passages.tour_004() and passages.niveau==n and joueur.is_on_floor(),"depart")
+			if not passages.tour_004(): return
+			var d:Dictionary=passages.plan
+			if album:
+				jeu.interface.hud.hide()
+				await controle._photo("granit_%02d_porte"%n)
+				controle._touche(KEY_M)
+				await controle._photo("granit_%02d_plan"%n)
+				controle._touche(KEY_M)
+				Engine.max_fps=0
+				jeu.interface.hud.hide()
+				var j:=int(d.spirale.debut)
+				var haut:=int(d.axe.size()-1)
+				await _angle(ident+"_haut",_pied_granit(d,haut),_pied_granit(d,haut-4),-.231)
+				await _angle(ident+"_bas",_pied_granit(d,0),_pied_granit(d,1),.061)
+				if n<20:
+					await _angle(ident+"_montee",_pied_granit(d,j-1),_pied_granit(d,j+3),.181)
+				if n not in [10,18,20]:
+					var k:=floori(j*.311)
+					await _angle(ident+"_chemin",_pied_granit(d,k),_pied_granit(d,k+1),-.073)
+			if n in [10,18]:
+				var axe:=Vector3(12.,0.,.0) if n==10 else Vector3(.0,0.,-6.)
+				var centre:=Vector3.ZERO if n==10 else Vector3(9.,0.,-6.)
+				var approche:=axe+Vector3.BACK*5.61
+				joueur.placer(passages.salle.position+approche+Vector3.UP*.063,0.,-.032,true)
+				await _attendre(8)
+				if album: await controle._photo(ident+"_approche")
+				var avant:int=joueur.nbr_collisions
+				for p:Vector3 in [axe,centre,axe,approche]:
+					_ok(await _suivre(passages.salle.position+p),"salle")
+					if album and p==centre:
+						_regard(Vector3(-.413,0.,-.827) if n==10 else Vector3.RIGHT,.063)
+						await _attendre(9)
+						await controle._photo(ident+"_dedans")
+				print(ident," · aller et retour dans la salle ",joueur.nbr_collisions-avant," chocs à ",joueur.position)
+				_ok(joueur.nbr_collisions==avant and joueur.is_on_floor(),"revenir")
+				if n==18: _ok(is_instance_valid(passages.mur_cache) and passages.mur_cache.position.y<.03,"fermeture")
+			if n==20 and album:
+				for vue:Array in [["grille",72.,47.,.124],["battants",57.,32.,.121],["nef",42.,17.,.098],
+								  ["colonne",24.,8.,.238],["retour",12.,46.,.131],["spirale",13.,2.,.356]]:
+					await _angle(ident+"_"+vue[0],Vector3(0.,0.,vue[1]),Vector3(7.5 if vue[0]=="colonne" else .0,.0,vue[2]),vue[3])
+			if album: jeu.interface.hud.show()
+		return
+	var debut:int=liste[0]
+	if debut>1 or "--depuis-tour" in controle.args:
+		passages.liberer()
+		passages.entrer(passages.Rovia.PARVIS,debut)
+		await _attendre(14)
+	else:
+		jeu._repere(passages.Rovia.PARVIS)
+		await _attendre(16)
+		_ok(passages.trouver()==passages.TOUR_GRANIT and not passages._indication(passages.TOUR_GRANIT).is_empty(),"parvis")
+		controle._touche(KEY_E)
+		await _attendre_seuil()
+	_ok(passages.tour_004() and passages.niveau==debut and _memoire_001(),"tour")
+	if passages.tour_004(): await _niveaux(debut,false,true)
+
+func _pied_granit(d:Dictionary,i:int) -> Vector3:
+	return Vector3(d.axe[i][0],d.cotes[i],d.axe[i][1])

@@ -116,9 +116,9 @@ func _quitter_palier(n:int,retour:bool) -> void:
 	jeu.interface.hud.lieu(plan.nom)
 	var aide:="Suis les chevrons    ·    M   Plan de la tour"
 	if retour:
-		if n==20: aide="Prends le colimaçon à droite    ·    M   Plan"
+		if n==20: aide="Descends le colimaçon    ·    M   Plan" if tour_004() else "Prends le colimaçon à droite    ·    M   Plan"
 		elif n>1: aide="Vers le niveau %d    ·    Tab   Mini-carte"%(n-1)
-		else: aide="Retour à la porte sud    ·    M   Plan"
+		else: aide="Retour au quai du canyon    ·    M   Plan" if tour_004() else "Retour à la porte sud    ·    M   Plan"
 	jeu.interface.hud.avis(aide,3.7)
 const SEUILS := {
 	17:["Grotte",0,"Grotte d’Horunka", "Bouche sud",Vector2(-441,-1360),Vector2.DOWN],
@@ -140,6 +140,7 @@ var rais:ShaderMaterial
 var lampe_allumee:=true
 var lanterne:OmniLight3D
 var lumieres:Dictionary={}
+var mur_cache:AnimatableBody3D
 var proche:=Vector3.INF
 
 var bascule:=-1
@@ -327,6 +328,14 @@ func lieu(p:Vector3) -> String:
 		var q:=p-salle.position
 		if q.y>12.41 and q.distance_to(_haut())<6.56: return "La porte à la barque"
 		if Vector2(q.x+4.83,q.z-6.69).length()<7.08: return "La spirale"
+	if tour_004() and niveau==20:
+		var q:=p-salle.position
+		if q.y>12.29: return "Porte du 005"
+		if q.z<8.51: return plan.stations[3][0]
+		if q.z<44.8: return "La chambre des eaux"
+		if q.z<48.8: return "Les grands battants"
+		if q.z<74.1: return "La rotonde"
+		return "Descente au niveau 19"
 	if tour_002() and niveau==20:
 		var cote:=p.y-salle.position.y
 		var local:=p-salle.position
@@ -441,10 +450,32 @@ func _coque(banque:Dictionary) -> void:
 			forme.shape=f
 			corps_fixe.add_child(forme)
 		if nom.begins_with("Appuis"): continue
+		if tour_004() and nom.begins_with("PierreLevante"):
+			mur_cache=AnimatableBody3D.new()
+			mur_cache.collision_layer=COUCHE
+			mur_cache.collision_mask=0
+			salle.add_child(mur_cache)
+			var dormant:=CollisionShape3D.new()
+			var volume:=BoxShape3D.new()
+			volume.size=Vector3(.229,2.97,2.789)
+			dormant.shape=volume
+			dormant.position=Vector3(2.078,1.48,-6.)
+			mur_cache.add_child(dormant)
+			var dalle:=MeshInstance3D.new()
+			dalle.mesh=mesh
+			dalle.material_override=surface
+			mur_cache.add_child(dalle)
+			continue
 		var m:=MeshInstance3D.new()
 		m.mesh=mesh
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
+		if tour_004() and nom.begins_with("Deversoir"):
+			var eau:=ShaderMaterial.new()
+			eau.shader=preload("res://plateau/deversoir.gdshader")
+			eau.set_shader_parameter("bruit",monde.ambiance.bruit)
+			m.material_override=eau
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if foret and (nom.begins_with("Chute003") or nom.begins_with("Ecume003")):
 			m.material_override=foret.chutes[1 if nom.begins_with("Ecume003") else 0]
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -497,7 +528,8 @@ func _motifs() -> void:
 		for poses:Array in lots.values():
 			var mm:=MultiMesh.new()
 			mm.transform_format=MultiMesh.TRANSFORM_3D
-			mm.mesh=banques.motifs[nom] if banques.motifs.has(nom) else banques.parures[nom]
+			if tour_004(): mm.mesh=banques.granit_parures[nom]
+			else: mm.mesh=banques.motifs[nom] if banques.motifs.has(nom) else banques.parures[nom]
 			mm.instance_count=poses.size()
 			for i in poses.size(): mm.set_instance_transform(i,poses[i])
 			var m:=MultiMeshInstance3D.new()
@@ -525,6 +557,14 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if vallee: vallee.suivre(q)
 	if foret: foret.suivre(q,joueur.position,force)
 	if canaux: canaux.suivre(q,joueur.position,force)
+	if is_instance_valid(mur_cache):
+		# La branche est dans le prolongement de la salle cachée. Traverser
+		# la galerie ou voler au-dessus du seuil ne suffit pas à la révéler.
+		var pied:Vector3=joueur.position-salle.position
+		var face:=pied.x>.128 and pied.x<4.786 and absf(pied.z+6.)<1.646
+		var ouverture:=1. if face else .0
+		if face and absf(pied.x-2.)<.82: mur_cache.position.y=3.159
+		else: mur_cache.position.y=move_toward(mur_cache.position.y,ouverture*3.159,12.6*get_physics_process_delta_time())
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
 		var rayon:=57. if site=="Tour" else 72.
@@ -782,7 +822,7 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	var cle:=nom.to_lower()
 	var d:Dictionary
 	dossier="res://art/passages/"
-	_charger("motifs",true)
+	if not granit: _charger("motifs",true)
 	if autre:
 		var nom_plan:="granit" if granit else ("sombre" if sombre else "labyrinthe")
 		var format_plan:="aincrad."+nom_plan+"/1"
@@ -790,9 +830,11 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		if registre.get("format","")==format_plan:
 			d=registre.niveaux.get(str(n),{})
 		cle=("granit%02d" if granit else ("sombre%02d" if sombre else "lab%02d"))%n
-		dossier="res://art/ascension/"
-		_charger("parures",true)
+		if not granit:
+			dossier="res://art/ascension/"
+			_charger("parures",true)
 		dossier="res://art/"+nom_plan+"/"
+		if granit: _charger("granit_parures",true)
 	elif n>1:
 		if registre.get("format","")!="aincrad.ascension/1": registre=monde._json("ascension")
 		if registre.get("format","")=="aincrad.ascension/1":
@@ -804,7 +846,8 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		var index:Dictionary=monde._json("passages")
 		if index.get("format","")=="aincrad.passages/1": d=index.lieux[nom]
 	_charger(cle,true)
-	if not banques.has_all([cle,"motifs"]) or ((n>1 or autre) and not banques.has("parures")) or d.is_empty():
+	var equipe:=banques.has("granit_parures") if granit else banques.has("motifs") and (not (n>1 or autre) or banques.has("parures"))
+	if not banques.has(cle) or not equipe or d.is_empty():
 		liberer()
 		if granit: vers_rovia(Rovia.PARVIS)
 		elif sombre: vers_zumfut(Zumfut.PARVIS)
@@ -890,6 +933,7 @@ func liberer(en_chaine:=false) -> void:
 		salle.queue_free()
 	salle=null
 	lumieres.clear()
+	mur_cache=null
 	surface=null
 	jour=null
 	rais=null
@@ -897,7 +941,7 @@ func liberer(en_chaine:=false) -> void:
 	plan={}
 	if en_chaine and site=="Tour":
 		for k:String in banques.keys():
-			if k not in ["motifs","parures"]: banques.erase(k)
+			if k not in ["motifs","parures","granit_parures"]: banques.erase(k)
 	else: banques.clear()
 	site=""
 	entree=-1

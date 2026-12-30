@@ -30,6 +30,17 @@ const NOTES={
 	29:"Devant les portes du parvis, appuie sur E pour entrer dans la tour. Au pied du premier escalier, la même commande ramène au canyon."
 }
 
+static func nombre() -> int:
+	# La répartition des onglets donne la limite, même lors d'un ajout.
+	var ids:=[]
+	for groupe:Array in GROUPES.values(): ids.append_array(groupe)
+	ids.sort()
+	for i in ids.size():
+		if ids[i]!=i:
+			push_error("004 · point absent ou répété dans les onglets au rang %d"%i)
+			return 0
+	return ids.size()
+
 static func indexer(p:Dictionary) -> void:
 	if p.has("segments"): return
 	p.segments=[]

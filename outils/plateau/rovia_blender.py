@@ -110,6 +110,9 @@ def main():
         elif nom=="yofel":
             from rovia_yofel import yofel
             yofel(sortie)
+        elif nom=="parvis":
+            from rovia_parvis import parvis
+            parvis(sortie)
         elif nom=="canopee":
             from rovia_canopee import canopee
             canopee(sortie)

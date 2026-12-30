@@ -78,6 +78,50 @@ def trianguler(forme):
     return [normaliser(list(t.exterior.coords)[:3]) for t in triangles if t.area>1.e-7]
 
 
+def emplacements(sol,principal,annexes,rond,centre,n):
+    """Prendre appui sur deux murs réels. Dégager les croisements."""
+    if n==20: return [],[]
+    arche=[]
+    interieur=[]
+    chemin=union_all([LineString(points).buffer(.81) for points in [principal,*annexes]])
+    for indice,ligne in enumerate([principal,*annexes]):
+        for a,b in pairwise(ligne):
+            longueur=dist(a,b)
+            compte=int((longueur-1.6)/(7.65 if not indice else 13.))
+            if not compte: continue
+            u,v=(b[0]-a[0])/longueur,(b[1]-a[1])/longueur
+            angle=atan2(u,-v)
+            for i in range(compte):
+                t=(i+.5)/compte
+                x,z=a[0]+u*longueur*t,a[1]+v*longueur*t
+                point=Point(x,z)
+                if dist(centre,(x,z))<8.39 or (n in (10,18) and abs(x)<15. and abs(z)<11.): continue
+                if any(dist((x,z),(f[0],f[1]))<5.68 for f in arche):continue
+                lignes=sol.intersection(LineString([(x-v*r,z+u*r) for r in (-8.,8.)]))
+                for l in shapely.get_parts(lignes):
+                    if l.geom_type!="LineString" or point.distance(l)>.003: continue
+                    if not (3.3<=l.length<=6.48):continue
+                    p,q=Point(l.coords[0]),Point(l.coords[-1])
+                    if any(chemin.distance(t)<.366 or sol.boundary.distance(t)>.018 for t in (p,q)): continue
+                    if abs(p.distance(point)-q.distance(point))>.531: continue
+                    arche.append([round(x,4),round(z,4),round(angle,6),round(l.length,5)])
+    for x,z,w,h,style in rond:
+        if style in ("up","down","repos","cache","granit","spirale"): continue
+        if dist((x,z),centre)<9.: continue
+        if n in (10,18) and abs(x)<15. and abs(z)<11.: continue
+        if any(dist((x,z),p[:2])<4.96 for p in interieur):continue
+        point=Point(x,z)
+        if any(dist((x,z),p[:2])<2.1 for p in arche): continue
+        places=[]
+        for i in range(8):
+            a=i*tau/8
+            px,pz=x+.309*w*cos(a),z+.309*h*sin(a)
+            if sol.contains(Point(px,pz).buffer(1.05)) and chemin.distance(Point(px,pz))>1.17:
+                places.append([round(px,4),round(pz,4),round(a,5)])
+        interieur.append([x,z,min(w,h),style,places])
+    return arche,interieur
+
+
 def parcours(n,b):
     e=b["stairs"][0]
     esc=gabarit(b)
@@ -155,7 +199,9 @@ def parcours(n,b):
            longueur=round(longueur,3),volees=[],escaliers=[],lueur=lueur,pierre=pierre,
            bas=axe[0],haut=axe[-1],lumieres=[],motifs={},bassins=[],
            spirale=dict(centre=centre,rayon=rayon,debut=j,largeur=e["largeur"],marches=e["marches"]))
+    arcs,salles=emplacements(sol,principal,annexes,pieces,centre,n)
     return dict(plan=d,metal=metal,source=b["key"],limites=limites,sol=trianguler(sol),
+                arcs=arcs,salles=salles,
                 plafond=trianguler(plafond) if n!=20 else [],titre=b["name"])
 
 

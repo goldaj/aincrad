@@ -353,14 +353,15 @@ def cuisines(g,o,c,p):
     # Poteaux sur les rives du plan de seize mètres sur dix. Les tables
     # laissent une travée complète dans les deux directions.
     for s in (-1.,1.):
-        for i in range(5):
-            q=p+X*(i-2)*3.91+Z*s*4.876
+        # Le passage des deux pontons reste sous une ferme, entre les poteaux.
+        for i,x in enumerate((-7.82,-3.91,-1.759,1.759,3.91,7.82)):
+            q=p+X*x+Z*s*4.876
             pieu(o,q,4.472,.178,ACAJOU,.541)
             c.fut(q,q+Y*4.472,.217,.217,ACAJOU,PLEIN,8)
             for k in (-1.,1.):
                 o.poutre(q+Y*2.684,q+X*1.356*k+Y*4.218,.116,FONCE,TRONC)
             o.poutre(q+Y*2.87,q-Z*1.319*s+Y*4.171,.157,ACAJOU,TRONC)
-            o.poutre(q+Y*4.125,p+X*(i-2)*3.91+Y*4.125,.224,ACAJOU,TRONC)
+            o.poutre(q+Y*4.125,p+X*x+Y*4.125,.224,ACAJOU,TRONC)
             if i%2==1:
                 b=q-Z*s*1.109+Y*3.018
                 o.fut(b,b+Y*1.137,.023,.023,FER_NOIR,FER,6)

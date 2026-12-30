@@ -28,7 +28,10 @@ func _suivre(q:Vector3) -> bool:
 	var minimum:=INF
 	var fige:=0
 	var y:=joueur.position.y
-	for i in 2700:
+	# Deux longues lignes d'eau dépassent le rayon des anciennes étapes.
+	# La détection d'un arrêt sur obstacle reste active à chaque pas.
+	var distance:=Vector2(q.x-joueur.position.x,q.z-joueur.position.z).length()
+	for i in maxi(2700,ceili(20.*distance)):
 		var dir:Vector3=(q-joueur.position)*Vector3(1.,0.,1.)
 		var d:=dir.length()
 		if d<.052: break

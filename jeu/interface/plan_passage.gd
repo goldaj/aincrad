@@ -386,6 +386,21 @@ func _draw() -> void:
 			draw_rect(Rect2(-boite*.5,boite),Color("835544"))
 			draw_rect(Rect2(-boite*.5,boite),Color("eac496"),false,1.,true)
 		draw_set_transform(Vector2.ZERO)
+	if plan.has("spirale"):
+		var s:Dictionary=plan.spirale
+		var pivot:=localiser(point(s.centre))
+		var r:float=s.rayon/pas
+		var marge:float=s.largeur*.5/pas
+		draw_circle(pivot,r+marge,Color("d4c095"))
+		draw_circle(pivot,maxf(.7,r-marge),ENCRE)
+		for j in 28:
+			var u:=Vector2.from_angle(j*TAU/28.)
+			draw_line(pivot+u*(r-marge),pivot+u*(r+marge),Color("765535"),.7,true)
+		if int(plan.numero)==20:
+			for i in 7:
+				for x in [-10.72,10.72]:
+					draw_circle(localiser(Vector2(x,1.644+i*6.616)),maxf(1.7,1.13/pas),Color("4e8eb9"))
+			_ligne([[0.,45.],[0.,78.]],maxf(1.2,2.4/pas),Color("82ccc7"))
 	for a:Array in plan.volees:
 		for j in 8:
 			var q:=localiser(Vector2(a[0],lerpf(a[1],a[2],j/7.)))
