@@ -198,8 +198,9 @@ def creuser(h, masque):
                 f = t
             nappe(s, distance, haut + (bas-haut)*f)
 
-    from escales import BASSIN, denivele
+    from escales import ANSE_SOURCES, BASSIN, denivele
     lac(*BASSIN)
+    lac(*ANSE_SOURCES)
     for cote, ellipses in LACS:
         for i, j, a, b in ellipses:
             lac(m(i), m(j), a * 10450 / 900, b * 10450 / 900, cote)

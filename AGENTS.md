@@ -47,7 +47,11 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 
 - Après le dépouillement des originaux, exploiter les cartes de fans pour compléter les lacunes. Créditer la carte et son auteur quand il est identifiable. Confronter les propositions aux sources originales, maintenir la priorité japonaise et expliciter les désaccords. Distinguer la couverture des sources de celle des propositions.
 
-- L’animé de 2012 fourni sert de référence pour le langage visuel et les ambiances. Relever les minutages et le contexte des plans. Distinguer ce que montre l’image de toute extrapolation et de tout autre monde. La priorité au document japonais et la présentation des écarts restent applicables.
+- **Design visuel · décision du 29 décembre 2026.** Les images de l’animé priment sur toute autre source pour l’apparence des lieux, même si le texte japonais les décrit autrement. Examiner silhouette, proportions visibles, matières, couleurs, composition et ambiance. Indiquer l’épisode, le minutage et le contexte, conserver à côté le texte divergent et identifier le hors-champ inventé. Pour la géographie et l’identification du monde, conserver l’ordre de référence ci-dessous. Une image ne donne pas à elle seule une échelle, une adresse ou une orientation.
+
+**Les lieux emblématiques des 100 étages** doivent retrouver la composition des scènes retenues et recevoir le meilleur niveau de finition du jeu. Rendre chaque cadrage reproductible depuis un point d’intérêt accessible en jeu. Présenter systématiquement au propriétaire la référence à gauche et la capture à droite, au même format. Vérifier la lumière, l’atmosphère et la qualité des volumes jusque dans leurs détails, y compris en mouvement. Une idée générale ou quelques objets communs laissent le lieu en travaux. Suivre la [revue de direction](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
+
+**Relecture de l’existant et des futures constructions.** Faire soi-même la contre-vérification visuelle avant la remise. Revoir aussi les lieux déjà présentés et les abords affectés. Chercher ce qui trahit encore le décor aux différents angles. Signaler les écarts persistants et distinguer l’avis de direction du retour du propriétaire. Ne pas attendre que celui-ci repère les défauts.
 
 - Distinguer les plateaux du château et les niveaux d’un bâtiment. Lire le numéro à l’image en japonais puis comparer la traduction de chaque édition. Aucune conversion automatique entre les deux numérotations.
 
@@ -60,7 +64,7 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 1. Vérifier le monde. Le premier SAO fait référence. Donner la priorité absolue aux light novels de la série principale qui décrivent ce monde, dans leur texte japonais.
 2. Examiner les autres light novels situés dans le même Aincrad, dont Progressive, puis les cartes et illustrations d’édition, les compléments de l’auteur et les autres supports officiels. Une légende ou une adaptation ne supplante pas un passage du roman.
 3. Pour chaque œuvre, l’original japonais prime toujours sur ses traductions. Une traduction est un témoin provisoire. Ne pas présenter une divergence entre traductions comme une contradiction des originaux.
-4. Employer l’animé de 2012 pour les détails visuels compatibles, le style et les ambiances. Les jeux et les mondes différents gardent leur provenance.
+4. Pour le design, appliquer la priorité visuelle de l’animé actée le 29 décembre 2026, notamment pour la série de 2012 fournie. Les jeux et les mondes différents gardent leur provenance.
 5. Quand les sources officielles laissent une lacune, comparer les relevés et cartes de fans, les citer et préciser ce qu’ils apportent sans renverser les priorités. Réserver l’extrapolation au reliquat final. La confiance évaluée en amont ne vaut pas adoption d’une hypothèse.
 
 Conserver même pour simple référence les versions écartées et les documents non retenus, avec contexte et niveau de consultation. La priorité règle l’usage des données sur le plan, jamais leur conservation documentaire.

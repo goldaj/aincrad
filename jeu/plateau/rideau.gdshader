@@ -58,9 +58,46 @@ void fragment() {
 		}
 		azur=mix(azur,vec3(.907,1.069,1.17),(.217+.439*tension)*liseret);
 	}
+	if (site==0) {
+		// Les filets d'eau restent différenciés au contre-jour. Les bords
+		// se divisent en gouttes vers le bas de la nappe.
+		float clair=smoothstep(.04,.91,.65*strie+.46*ruban+.29*filament-.18);
+		float peigne=.5+.5*cos(u*71.84+1.768*ruban+.234*sin(4.1*temps+42.*u));
+		float or_fin=pow(peigne,3.4)*clair*(1.-vapeur);
+		vec3 feu=mix(vec3(.264,.17,.095),vec3(.761,.539,.282),.496*clair+.399*peigne);
+		feu+=vec3(.684,.497,.267)*or_fin;
+		feu+=vec3(1.461,.906,.131)*(1.-smoothstep(.0,.44,t));
+		float lumiere=smoothstep(.72,.993,t);
+		feu=mix(feu,vec3(.154,.127,.106),lumiere*.824);
+		azur=mix(azur,feu,soir*.976*(1.-.048*vapeur));
+		transparence*=.221+.147*peigne-.112*vapeur;
+		transparence=mix(transparence,bord*(.119+.066*peigne-.042*vapeur),.521*soir);
+		transparence+=.017*vapeur*bord;
+		// Devant la mousse claire, les filets prennent la couleur du roc
+		// d'en face. La surface capte à nouveau le jour au premier contact.
+		float humide=smoothstep(.672,.873,t)*(1.-smoothstep(.966,.998,t));
+		float brin=pow(peigne,1.81);
+		float contact=smoothstep(.927,.999,t+.017*(ruban-.46));
+		vec3 roche=vec3(.028,.026,.023)*(.74+.54*clair+.346*brin);
+		vec3 choc=vec3(.904,.788,.651)*(.87+.417*filet);
+		azur=mix(azur,mix(roche,choc,contact),soir*humide*.857);
+		transparence=mix(transparence,bord*(.364+.134*brin+.131*contact),soir*humide);
+		transparence+=bord*.136*contact*(.47+.461*filament)*soir;
+		// Fin mouillée de la nappe. Loin du bord, on voit surtout la
+		// pulvérisation du jet qui s'étale dans la largeur de la baie.
+		float ecrasement=smoothstep(.953,.994,t+.023*(strie-.431)+.017*(filet-.43));
+		transparence*=1.-.792*ecrasement*soir;
+		float iris=exp(-.136*abs(monde.y-34.7))*smoothstep(.142,.96,soir);
+		azur+=vec3(.529,.354,.016)*iris*(.497+.837*peigne);
+		// Vue d'en dessous, la lumière traverse les filets supérieurs.
+		// Une lame observée en plongée réfléchit le versant boisé.
+		float montee=smoothstep(.02,.309,normalize(monde-CAMERA_POSITION_WORLD).y);
+		vec3 cuivre=mix(vec3(.856,.808,.763),vec3(1.562,1.336,1.392),montee);
+		azur*=mix(vec3(1.),cuivre,soir*(1.-smoothstep(.7,.87,t)));
+	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float lointain=smoothstep(.628,.99,air.a);
-	ALBEDO=mix(azur,air.rgb,air.a);
-	ALPHA=clamp(transparence*(.39+.61*filet)*(1.-lointain),.0,.918);
+	ALBEDO=mix(azur,air.rgb,air.a*(site==0?1.-soir*.376:1.));
+	ALPHA=clamp(transparence*(site==0?.637+.363*filet:.39+.61*filet)*(1.-lointain),.0,.918);
 }

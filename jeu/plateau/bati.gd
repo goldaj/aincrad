@@ -27,7 +27,9 @@ var ressources: Array
 var noms := PackedStringArray()
 var banques := PackedStringArray()
 var escaliers := {}
+var tribune:Dictionary = {}
 var palettes := {}
+var rues:=preload("res://plateau/soleil_de_rue.gd").new()
 var chargements := {}
 var retenues := {}
 var visibles := {}
@@ -78,6 +80,7 @@ func initialiser(paysage: Node3D) -> void:
 		_signaler("archive incomplète")
 		return
 	catalogue=index
+	tribune=index.get("tribune",{})
 	secteurs=index.secteurs
 	ressources=index.ressources
 	noms=PackedStringArray(index.noms)
@@ -90,8 +93,46 @@ func initialiser(paysage: Node3D) -> void:
 		bornes_max.push_back(Vector3(b[3],b[4],b[5]))
 	set_process(false)
 
+func palier_theatre(p:Vector3) -> float:
+	# La capsule et l'arrivée en plan lisent le même dessin. La voûte
+	# latérale reste un passage au niveau de la rue.
+	if tribune.is_empty(): return -INF
+	var o:Array=tribune.origine
+	var q:=Vector2(p.x-o[0],p.z-o[2]).rotated(-float(o[3]))
+	var h:=float(o[1])
+	var e:Array=tribune.estrade
+	var a:Array=tribune.acces
+	if absf(q.x)<float(e[0]) and q.y>=float(a[0][0]) and q.y<=float(a[1][0]):
+		var avant:=inverse_lerp(float(a[0][0]),float(a[0][1]),q.y)
+		var arriere:=inverse_lerp(float(a[1][0]),float(a[1][1]),q.y)
+		return h+float(e[3])*clampf(minf(avant,arriere),0.,1.)
+	if absf(q.x)<float(e[1]) and q.y>=float(e[2]) and q.y<=float(a[1][1]):
+		return h+float(e[3])
+	if q.y>0. or q.length_squared()<74.: return -INF
+	var angle:=atan2(q.x,-q.y)
+	for s:Array in tribune.secteurs:
+		var debut:=float(s[0])
+		var fin:=float(s[1])
+		if angle<debut or angle>=fin: continue
+		# La collision va d'une corde à la suivante. Mesurer un arc
+		# circulaire ici décalerait l'appui au milieu des grands secteurs.
+		var r:=q.length()*cos(angle-(debut+fin)*.5)/cos((fin-debut)*.5)
+		var b:Array=tribune.rampe
+		var plafond:=float(b[3])
+		if s[5]:
+			if r<float(b[0]) or r>float(b[2]): return -INF
+			var t:=clampf(inverse_lerp(float(b[0]),float(b[1]),r),0.,1.)
+			return h+lerpf(-.012,plafond,t)
+		if s.size()>6 and r<float(s[6]): return -INF
+		var rang:=1+floori((r-float(s[2]))/float(s[3]))
+		var y:=float(s[4])*rang
+		if rang>0 and y<=plafond+.0001: return h+y
+		return -INF
+	return -INF
+
 func regler(o: Dictionary) -> void:
 	options=o.duplicate()
+	rues.ajuster(o,monde.ambiance.soleil.global_basis.z)
 	var q:=Portees.niveau(o)
 	horizon=float(o.horizon)
 	pres=minf(horizon,Portees.etendre([32.,43.,56.,86.,118.][q],o))
@@ -195,6 +236,7 @@ func suspendre() -> void:
 	for i:int in contacts.keys(): _rendre_appui(i)
 	restitutions+=palettes.size()
 	palettes.clear()
+	rues.vider()
 	dernier_oeil=Vector3.INF
 	dernier_pied=Vector3.INF
 
@@ -241,7 +283,9 @@ func _ombre(objet: GeometryInstance3D,niveau: int) -> void:
 	# Les travées d'arc et les coupoles ont déjà leur silhouette dédiée.
 	# Une seconde réduction automatique peut y creuser un trou à distance.
 	var monument: bool=(palettes.has("monuments") and palettes.monuments.has(str(objet.name))) \
-		or (palettes.has("verrieres") and palettes.verrieres.has(str(objet.name)))
+		or (palettes.has("palais") and palettes.palais.has(str(objet.name))) \
+		or (palettes.has("verrieres") and palettes.verrieres.has(str(objet.name))) \
+		or (palettes.has("enceinte") and palettes.enceinte.has(str(objet.name)))
 	objet.lod_bias=128. if niveau==0 or monument else 1.
 
 func dephasage(x: float) -> float:
@@ -264,10 +308,17 @@ func _process(delta: float) -> void:
 		var p: Array=moulins[rotor]
 		rotor.transform=p[0].rotated_local(Vector3.BACK,phase+p[1])
 
-func _bassin(noeud: Node3D,pose: Transform3D) -> void:
+func _bassin(noeud: Node3D,pose: Transform3D,haute: bool) -> void:
 	# Les maillages restent disponibles quand le secteur d'Horunka a rendu
 	# ses enfants. Chaque vasque de Tolbana garde ses propres gouttes.
-	var eau: Node3D=monde.ambiance.eau.replique(options,monde.ambiance.soleil.global_basis.z)
+	var eau: Node3D
+	var soleil: Vector3=monde.ambiance.soleil.global_basis.z
+	if haute:
+		eau=preload("res://plateau/fontaine_haute.gd").new()
+		eau.initialiser({"eau":[0.,0.],"sol":0.},monde.ambiance.bruit)
+		eau.regler(options,soleil)
+	else:
+		eau=monde.ambiance.eau.replique(options,soleil)
 	eau.transform=pose.scaled_local(Vector3.ONE*1.56)
 	noeud.add_child(eau)
 	fontaines[eau]=true
@@ -318,16 +369,19 @@ func _monter(i: int,niveau: int) -> bool:
 		var objet:=MultiMeshInstance3D.new()
 		objet.name=nom
 		objet.multimesh=lot
-		objet.material_override=monde.enduit
+		objet.material_override=rues.obtenir(banques[j],monde,options)
 		_ombre(objet,niveau)
 		noeud.add_child(objet)
+		if nom.begins_with("Verger_"):
+			# Les grosses fourches rejoignent le fût à chaque relais de la couronne.
+			preload("res://plateau/rameaux.gd").tilleul(noeud,monde,objet.material_override,Vector2(3027.2,-3292.65))
 		if nom.begins_with("Eolienne"):
 			for k in n:
 				_meunerie(noeud,Atelier.pose(lignes,k*16),niveau)
 			mobile=true
 		if nom.begins_with("Fontaine") and niveau==0:
 			for k in n:
-				_bassin(noeud,Atelier.pose(lignes,k*16))
+				_bassin(noeud,Atelier.pose(lignes,k*16),nom.begins_with("FontaineTilleul"))
 			mobile=true
 	# L'ancien groupe et son remplaçant ne cohabitent jamais à l'écran.
 	if visibles.has(i):
@@ -371,6 +425,7 @@ func _cibler(oeil: Vector3,force: bool) -> void:
 	for cle: String in palettes.keys():
 		if not retenues.has(cle):
 			palettes.erase(cle)
+			rues.rendre(cle)
 			restitutions+=1
 	# Trier au déplacement, une seule fois, pour dépiler le plus proche.
 	demande.sort_custom(func(a: Vector3,b: Vector3): return a.x>b.x)

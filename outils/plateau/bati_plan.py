@@ -10,7 +10,7 @@ import csv
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from math import atan2, acos, cos, sin, tau, pi, hypot, radians
+from math import atan2, acos, cos, sin, tau, pi, hypot, radians, tan
 from pathlib import Path
 from random import Random
 
@@ -124,6 +124,12 @@ JARDINS = {
 # Limites des rangées de grès en mètres par rapport à chaque porte d'entrée.
 # Les paliers sont mesurés. Pas d'extension de dallage sur les pentes naturelles.
 SOLS = {
+    "Eglise": [(-30.4, -11.2, 11.2), (-15.797, -11.2, 11.2), (-15.796, -21.659, 22.209), (24.714, -21.659, 22.209)],
+    "Cypres": [(24.713, -20.992, 20.992), (54.235, -19.226, 19.226), (64.813, -4.722, 4.722)],
+    "Passants": [(-23.984, -8.97, 8.69), (20.639, -8.97, 8.69)],
+    "Traverse": [(-41.268, -16.31, 1.563), (-8.051, -16.31, 1.563)],
+    "CourHaute": [(-8.234, -12.005, 13.919), (8.018, -12.005, 13.919)],
+    "Arche": [(-18.751, -12.723, 12.42), (22.94, -12.723, 12.42)],
     "Court0": [
         (-17, -9, -8),
         (-15, -11, 6),
@@ -213,7 +219,7 @@ RANGS_CULEES = {
 ENSEMBLES = {
     # Un banc à Tolbana ne doit pas charger les maisons de la Cité, ni
     # un fanal de la porte ouest l'ensemble des voûtes du palais.
-    "commun": ["Fanal", "Dais", "Banc", "Puits"],
+    "commun": ["Fanal", "Dais", "Banc", "Puits", "PuitsClair"],
     "tour": ["Tour", "Seuil"],
     "ville": [
         "Cite",
@@ -228,6 +234,9 @@ ENSEMBLES = {
         "Echoppe",
         "Clos",
     ],
+    "bazar": ["Arche", "Primeurs", "Bannes"],
+    "ferrures": ["Passants", "Grilles"],
+    "margelle": ["CourHaute", "Traverse", "Frondaison"],
     "enceinte": [
         "Porte",
         "Courtine",
@@ -235,15 +244,23 @@ ENSEMBLES = {
         "Bastion",
         "Rampe",
         "Vestibule",
-        "Arche",
+        "Vigie", "Retrait", "FaussePorte", "Talus", "Eperon", "Echauguette",
         "Exedre",
         "Balise",
         "Rose",
         "Lanterneau",
     ],
+    # La masse du palais est chargée sur son propre rayon de présence.
+    "palais": ["Palais"],
     "monuments": [
-        "Palais",
+        "Parvis",
+        "Terrasse",
+        "Ajour",
+        "AjourEst",
+        "AjourOuest",
+        "Memorial",
         "Horloge",
+        "Torche",
         "Arcade",
         "Voute",
         "Rosace",
@@ -252,19 +269,27 @@ ENSEMBLES = {
     ],
     # L'église, l'oratoire et la serre sont visibles depuis les rues
     # périphériques, bien avant le dôme et les galeries de la place.
+    "rosaces": ["Eglise", "Rosaces"],
+    "cypres": ["Cypres"],
+    "pension": ["Pension"],
     "verrieres": [
-        "Eglise",
         "Oratoire",
         "Basilique",
         "Pavillon",
         "Serre",
     ],
+    "logettes": ["Logette","Saillie"],
+    "fontainiers": [
+        "TolPignon", "TolBeffroi", "FontaineTilleul", "ToileCarmin",
+        "Verger", "LogisTerrasse", "Cantons", "PainChaud", "LogeHaute",
+    ],
+    "theatre": ["Gradins", "Scene"],
     "vallee": [
         "Tol",
         "Eolienne",
         "Ailes",
-        "Gradins",
-        "Scene",
+
+
         "Fontaine",
         "Table",
         "Grange",
@@ -284,6 +309,7 @@ ENSEMBLES = {
     "medai": ["Med", "Boutique", "Venelle", "Claie", "Pilastre"],
     "rezeru": ["Reze", "SeuilBois", "MuretSec", "Tombereau", "Treuil", "Etabli", "Buches"],
     "confins": [
+        "Soutien",
         "Cabane",
         "Aqueduc",
         "Vestige",
@@ -430,6 +456,10 @@ def _parcelles():
                     p.appui(w * 0.5 - 1.42, h * 0.5 - 1.525, 3.23, 3.19, 7.1)
                 if p.nom in ("Tol9", "Med0"):
                     p.appui(-w * 0.207, h * 0.5 - 0.307, 2.46, 0.92, 1.03)
+                if p.nom == "Tol0" and (x, z) == (171, -3080):
+                    p.nom = "TolPignon"
+                if p.nom == "Tol8" and (x, z) == (212, -3102):
+                    p.nom = "TolBeffroi"
                 if p.nom == "Tol7":
                     p.appui(-w * 0.5 + 0.488, -2.147, 1.616, 2.776, 7.53)
             yield p
@@ -528,21 +558,61 @@ def enceinte():
     yield Pose("Rose", 0, 4971, rayon=5.71, haut=0.06)
 
 
+def biseau_portique(signe):
+    """Profil commun à la bordure de pierre et au volume parcouru depuis la rue.
+
+    La première arête entre de 11 cm dans le seuil horizontal.
+    Les extrémités suivent les coupes rayonnantes des deux galeries.
+    """
+    for surplus, hauteur in ((-.111, .1499), (0., .1499), (.734, -.069), (.734, -.487), (-.111, -.487)):
+        for z in (-11.921, 14.181):
+            yield signe * ((217. - z) * tan(pi / 100) + surplus), hauteur, z
+
+
+# Demi-écartement des deux appuis côté place devant le dôme de Fer Noir.
+AXE_AIGUILLE = 41.68
+PIED_STELE = 3.54  # axe local des deux pinacles sur la deuxième marche
+
+
 def citadins():
     """Rythme de la place, venelles, marché et monuments du plan."""
     palais = (
-        Pose("Palais", 0, 2887, rayon=215, haut=95)
+        Pose("Palais", 0, 2887, rayon=215, haut=89.55)
         .appui(0, -14, 304, 210, 26)
         .appui(0, 45.5, 326, 89, 23)
-        .appui(0, 106, 73, 51, 24)
-        .appui(0, 133.6, 27.8, 7.2, 22)
+        .appui(0, 92.435, 29.956, 5.082, 24)
+        .appui(0, 156.82, 12.06, 5.194, 3.54)
     )
     for s in (-1, 1):
         for x, z, r in [(106, -76, 45), (124, 62, 47), (88, 93, 22), (145, 90, 17.245)]:
             palais.appui(s * x, z, 2 * r, 0, 26)
-        palais.appui(s * 21.651, 132, 7.891, 8.014, 23)
+        palais.appui(s * 19.162, 134.478, 16.68, 0, 20)
+        # La galerie est ouverte jusqu'à la double porte. La balustrade
+        # marque la limite des deux files de colonnes.
+        palais.appui(s * 25.636, 106, 21.73, 51, 24)
+        palais.appui(s * 11.077, 112.24, 7.571, 34.93, 1.352)
+        palais.appui(s * 13.135, 134.275, 11.31, 9.47, 19.65)
+        palais.appui(s * 7.933, 139.366, 1.434, 0, 19.55)
+        palais.appui(s * AXE_AIGUILLE, 141.54, 12.62, 0, 29)
+        for x,z,w in ((19.284,145.78,4.59),(19.32,152.26,4.136),
+                      (19.488,161.412,3.376),(19.112,166.137,4.966)):
+            palais.appui(s*x,z,w,0,20)
     yield palais
-    yield Pose("Horloge", 0, 3280, rayon=20, haut=82).appui(0, 0, 21.3, 21.3, 42.0)
+    yield Pose("Horloge", 0, 3280, rayon=20, haut=84).appui(0, 0, 21.3, 21.3, 42.0)
+    # La file méridionale longe le bord extérieur des plates-bandes.
+    for s in (-1, 1):
+        for deg in (17.04, 35.681, 54.79):
+            a=s*radians(deg)
+            yield Pose("Torche", 151.61*sin(a), 3280+151.61*cos(a), pi-a,
+                       echelle=(1.376,1.568,1.376), rayon=5.03, haut=53.72).appui(
+                0,0,4.552,0,29)
+    # Le socle gravé est en retrait de la seconde ligne de plantations.
+    memorial = Pose("Memorial", 22.24, 3163.86, -.591, rayon=7.1, haut=14.75)
+    memorial.appui(0, -1.767, 3.461, 3.004, 12.89)
+    for s in (-1, 1):
+        memorial.appui(s * 2.504, PIED_STELE, .508, .51, 2.846)
+        memorial.appui(s * 2.504, -2.656, .50, .49, 2.536)
+    yield memorial
     # Les grandes voies interrompent les travées du portique en hémicycle.
     axes = [
         atan2(4200 - CR * cos(radians(a)) - 3280, CR * sin(radians(a)))
@@ -568,23 +638,61 @@ def citadins():
         a = tau * (j + 0.5) / 100
         if any(cos(a - u) > cos(0.116 if i in (1, 4, 10, 14, 15) else 0.078) for i, u in enumerate(axes)):
             continue
+        # Quatre travées libres de plus devant les alignements du marché.
+        if 21 <= j <= 28:
+            continue
         traves.append(j)
+    # Les arcades se rejoignent en hauteur sans rétrécir les voies.
+    # L'échancrure du palais et celle du jardin restent à ciel ouvert.
+    # Le chemin de ronde monte au droit des deux arcs rampants. Le
+    # portique du palais conserve sa hauteur, le front du lac s'élève.
+    def elevation(indice):
+        return 1.618 if indice % 100 >= 92 or indice % 100 < 55 else 1.
+
+    for a, b in zip(traves,traves[1:]+[traves[0]+100]):
+        interruption = b-a-1
+        if not interruption or a in (20, 73):
+            continue
+        angle = pi*(a+b+1)/100
+        rive = "Est" if a == 87 else "Ouest" if a == 54 else ""
+        sy = 1. if rive else elevation(a)
+        if bool(rive) != (elevation(a) != elevation(b)):
+            raise ValueError(f"Vérifier la montée entre les travées {a} et {b}")
+        yield Pose("Ajour"+rive+str(interruption),217*cos(angle),3280+217*sin(angle),
+                   angle+pi/2, echelle=(1.,sy,1.), rayon=16.+interruption*7.31,
+                   haut=32.*max(elevation(a),elevation(b)))
     for j in traves:
         a = tau * (j + 0.5) / 100
         limite = int((j - 1) % 100 not in traves) + 2 * int((j + 1) % 100 not in traves)
+        # La paroi en retrait se termine aux deux voies. À l’est, son
+        # retour laisse l’accès de la galerie derrière le gros pilier.
+        nom = ("Parvis" if j in (73, 76) else "Terrasse" if 67 <= j <= 80
+               else "Voute" if j % 8 == 1 else "Arcade")
         p = Pose(
-            ("Voute" if j % 8 == 1 else "Arcade") + str(limite),
+            nom + str(limite),
             217 * cos(a),
             3280 + 217 * sin(a),
             a + pi / 2,
             rayon=19.0,
-            haut=28.0,
+            haut=31.5*elevation(j),
+            echelle=(1., elevation(j), 1.),
         )
         for k in (-1, 1):
-            p.appui(0, 12.1 * k, 2.45, 0, 17)
+            p.appui(0, 12.1 * k, (4.471 if k < 0 else 4.342) if j in (73, 76) else 2.938, 0, 17)
+            if j in (73, 76):
+                continue
             for s in (-1, 1):
                 if limite & (1 if s < 0 else 2):
                     p.appui(5.246 * s, 12.1 * k, 2.079, 0, 17)
+        if nom == "Terrasse":
+            p.appui(0, -12.141, 14.394, 1.275, 12)
+            p.appui(0, 2.908, 2.927, 0, 13.42)
+            if limite & 2:
+                p.appui(5.246, 5.761, 1.606, 12.678, 12.5)
+        if nom == "Parvis":
+            p.appui(-3.13 if j == 73 else 3.13, -12.141, 8.115, 1.275, 12)
+            p.appui((-.398 if j == 73 else .398), 2.908, 4.471, 0, 12)
+            p.appui(-1.122 if j == 73 else 1.122, 6.712, 1.528, 11.221, 12)
         yield p
     for j in range(12):
         for k in range(4):
@@ -600,12 +708,17 @@ def citadins():
         for k in (-1, 1):
             p.appui(k * 29, 44, 22.0, 0, 39.0)
         yield p
-    yield Pose("Eglise", 998, 4020, rayon=39, haut=48).appui(0, -4, 21.8, 52.4, 13).appui(0, 3, 41, 37, 8.5)
+    from eglise_plan import poses as accueil
+
+    yield from accueil(Pose)
     yield Pose("Oratoire", -400, 3179, rayon=33, haut=30).appui(0, 0, 26, 52, 16)
     yield Pose("Auberge", -139, 3506, rayon=31, haut=20).appui(0, 0, 46.6, 20.6, 10.0)
     yield Pose("Occasion", 1095, 3613, pi / 2, rayon=26, haut=16).appui(0, 0, 42.6, 15.6, 8.0)
     yield Pose("Armes", -202, 3621, rayon=21, haut=15).appui(0, 0, 29.6, 14.6, 7.0)
-    yield Pose("Puits", 345, 3021, rayon=7, haut=3).appui(0, 0, 10.6, 0, 1.3)
+    from venelles_plan import lieux
+
+    yield from lieux(Pose)
+    yield Pose("PuitsClair", 345, 3021, rayon=7, haut=3).appui(0, 0, 10.814, 0, 0.716)
     # L'anse (810, 2290), ses deux passerelles et son bassin sont
     # portés ensemble par le lot des ouvrages. Pas de second puits ici.
     # Quatre murets avec une brèche libre dans le côté est.
@@ -620,6 +733,8 @@ def citadins():
     for signe in (-1, 1):
         for i in range(21):
             z = 3543 + i * 13.5
+            if signe > 0 and 3714.0 < z < 3768.0:
+                continue
             if abs(z - 3579) < 10 or abs(z - 3621) < 12 or abs(z - 3696) < 6:
                 continue
             p = Pose(
@@ -644,12 +759,14 @@ def citadins():
             yield Pose("Blanc", 23 * s, 4381 + j * 27, s * pi / 2, rayon=3, haut=1.6).appui(
                 0, 0, 4.6, 0.79, 0.93
             )
-    for nom, x, z, demi, r in [("Arche", 0, 3742, 34, 10), ("Vestibule", 0, 4350, 49, 19)]:
-        p = Pose(nom, x, z, rayon=demi + r + 3, haut=54)
-        for s in (-1, 1):
-            p.appui(s * demi, 0, 2 * r * 0.925, 0, 23)
-        yield p
-    p = Pose("Pavillon", -140, 4061, rayon=29, haut=15)
+    from halle_plan import passage
+
+    yield from passage(Pose)
+    p = Pose("Vestibule", 0, 4350, rayon=70, haut=28)
+    for s in (-1, 1):
+        p.appui(s * 49, 0, 17.89, 0, 14)
+    yield p
+    p = Pose("Pavillon", -140, 4061, rayon=29, haut=34)
     for j in range(-2, 3):
         for s in (-1, 1):
             p.appui(j * 8, s * 8, 1.05, 0, 8.5)
@@ -765,21 +882,67 @@ def mobilier(poses):
                     reserver(x + s * d, z, 7)
 
 
+# Scène de Tolbana. Axes locaux vers les coulisses (+Z) et la cour (+X).
+SCENE = 0.747
+RIVE = -0.594
+PASSAGE = 1.03
+ACCÈS = ((RIVE - 0.73, 0.661), (6.724, 4.694))
+LIMITE = 9.63
+LINTEAU = 2.92
+LOGE = 10.731
+PORTE = 0.708
+# Des hauteurs indépendantes des divisions d'arc et des allées.
+RANGS = 14
+PAS_GRADIN = 2
+HAUT_COLONNADE = 4.32
+
+
+def hauteur_degre(voie):
+    return HAUT_COLONNADE / (RANGS * (PAS_GRADIN if voie else 1))
+
+
+def tribune_laterale():
+    """Terrasse sur la voûte, puis dix assises accolées au piédroit."""
+    for j in range(13):
+        ri = 9.248 + j * 0.721
+        re = ri + 0.721
+        h = 3.385 + 0.161 * j
+        for k in range(5):
+            a = 1.493 + k * 0.044
+            yield ri, re, 2.71, h, a, a + 0.044
+    # Même cercle et même hauteur que chaque banc voisin. Le quatrième
+    # rang laisse encore la largeur du passage sous la tribune latérale.
+    for j in range(4, RANGS):
+        ri = 8.94 + 12.18 * j / RANGS
+        re = 8.94 + 12.18 * (j + 1) / RANGS
+        yield ri, re, -0.18, HAUT_COLONNADE * (j + 1) / RANGS, pi * 0.429, 1.493
+
+
 def degres():
     """Anneaux de pierre des gradins, en commun entre Blender et les collisions.
 
-    Les cinq escaliers font chacun 1,43 m au premier giron. Trois marches de
-    16 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
+    Les cinq escaliers font chacun 1,43 m au premier giron. Deux marches de
+    15,43 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
     """
     a = -pi / 2
+    # Les vomitoires, l’axe d’entrée et les décrochements entre les sièges
+    # donnent les cinq axes. Les deux demi-couronnes sont asymétriques.
+    axes = [-80.412, -46.884, 8.147, 50.367, 69.41]
+    bornes = [t * pi / 180 - 0.08 for t in axes] + [pi * 0.429]
+    galerie = 0
     for i in range(29):
         voie = i % 6 == 2
-        b = a + (0.16 if voie else (pi - 0.8) / 24)
-        n = 27 if voie else 9
+        if voie:
+            b = a + 0.16
+            galerie += 1
+        else:
+            restant = (galerie * 6 + 2 if galerie < 5 else 29) - i
+            b = a + (bornes[galerie] - a) / restant
+        n = RANGS * PAS_GRADIN if voie else RANGS
         for j in range(n):
             ri = 8.94 + 12.18 * j / n
             re = 8.94 + 12.18 * (j + 1) / n
-            h = 4.32 * (j + 1) / n
+            h = HAUT_COLONNADE * (j + 1) / n
             yield ri, re, h, a, b, i, j, voie
         a = b
 
@@ -796,12 +959,30 @@ def bourgs():
         p = Pose("Eolienne" + str(i), x, z, a, (r / 6.7,) * 3, rayon=20, haut=35)
         p.appui(0, 0, 12.85, 0, 18)
         yield p
-    yield Pose("Fontaine", 204, -3073, rayon=5.0, haut=5.0).appui(0, 0, 8.35, 0, 1.2)
+    # La rue menant à la tour passe entre ces deux fronts de maisons.
+    yield Pose("PainChaud", 173.15, -3100.026, rayon=7, haut=7.68).appui(0, 0, 8.44, 5.156, 6.22)
+    yield Pose("LogisTerrasse", 190.1, -3101, rayon=12, haut=12).appui(0, 0, 13.86, 7.72, 7.5)
+    yield Pose("LogeHaute", 200, -3125, rayon=17, haut=18)
+    yield Pose("Cantons", 190, -3125, rayon=13, haut=18).appui(0, 0, 13.8, 8.6, 11)
+    yield Pose("Cantons", 177.9, -3117.35, -.115, (.717, .896, .762), rayon=10, haut=16).appui(0, 0, 13.8, 8.6, 11)
+    from gazon_tilleul import BORD_DROIT, BUIS, CAISSE
+
+    jardin = Pose("Verger", 204, -3073, rayon=41, haut=17)
+    jardin.appui(BORD_DROIT[0]-204, BORD_DROIT[1]+3073, 1.224, .743, .979)
+    jardin.appui(CAISSE[0]-204, CAISSE[1]+3073, .638, .619, .614, .227)
+    for x, z, h, r in BUIS:
+        if h >= 1.0:
+            jardin.appui(x-204, z+3073, r*1.52, 0, h*.884)
+    yield jardin
+    yield Pose("FontaineTilleul", 204, -3073, rayon=5.0, haut=6.9).appui(0, 0, 8.35, 0, 1.2)
     yield Pose("Fontaine", 149, -3102, 0.0, (0.63,) * 3, rayon=3.0, haut=4.0).appui(0, 0, 8.35, 0, 1.2)
-    yield Pose("Banc", 202.7, -3066, pi, rayon=3.0, haut=1.4).appui(0, 0, 4, 0.65, 1.1)
+    yield Pose("Banc", 214.22, -3062.3, pi / 2, rayon=3.0, haut=1.4).appui(0, 0, 4, 0.65, 1.1)
     for k, (x, z, a) in enumerate(
-        [(194.22, -3062.27, -0.243), (202.811, -3061.024, 0.278), (210.756, -3061.791, -0.132)]
+        [(193.836, -3058.511, .221), (210.94, -3064.02, .613), (211.4, -3059.88, -.212)]
     ):
+        if k == 0:
+            yield Pose("ToileCarmin", x, z, a, (1.749, 1., 1.), rayon=3.79, haut=1.36).appui(0, 0, 4.12, 1.18, 1.045)
+            continue
         p = Pose("Table" + str(k), x, z, a, rayon=3.2, haut=3.75)
         p.appui(0, 0, (3.023, 1.526, 2.454)[k], (1.278, 0, 1.339)[k], 1.017)
         for u, v, angle in SIEGES[k]:
@@ -809,15 +990,26 @@ def bourgs():
         yield p
     # Enveloppe pour les végétaux et contrôles de passage extérieurs. Le jeu
     # emploie la géométrie des degrés, et non ce raccourci de plan.
-    p = Pose("Gradins", 152, -3129, -0.08, rayon=23, haut=9)
+    p = Pose("Gradins", 152, -3129, -0.08, rayon=23, haut=11)
     for j in range(20):
         a = (j + 0.5) * pi / 20 - pi * 0.5
         p.appui(15 * sin(a), -15 * cos(a), 2.55, 12.3, 4.4, a)
     yield p
     p = Pose("Scene", 152, -3129, -0.08, rayon=24, haut=14)
-    p.appui(0, 12, 16, 5.4, 7)
-    for x in (-15, -10, -6, 6, 10, 15):
-        p.appui(x, 5, 1.65, 0, 9)
+    # La route d'arrivée passe au travers du mur puis descend devant la scène.
+    for a, b in ((-9.16, -1.105), (1.291, 6.93)):
+        p.appui((a + b) / 2, 4.52, b - a, 1.49, 8.36)
+    # Le linteau au-dessus de la baie et la scène surélevée sont portés
+    # par les triangles de marches(), avec les girons de l'hémicycle.
+    for x in (-3.945, 3.038):
+        p.appui(x, 3.85, 3.264, 0, 7.61)
+    for a, b, z, h in ((-15.78, -8.077, 0.095, 5.5), (6.861, LOGE-PORTE, .725, 6.3), (LOGE+PORTE, 14.11, .725, 6.3)):
+        p.appui((a + b) / 2, (5.27 + z) / 2, b - a, 5.27 - z, h)
+    for s in (-1, 1):
+        p.appui(LOGE + s * (1.616+PORTE)/2, -.077, 1.616-PORTE, 1.59, 3.426)
+    p.appui(1.195, 8.944, 9.018, .741, 3.56)
+    p.appui(16.34, .94, 4.472, 4.652, 3.2)
+    p.appui(-7.71, 2.01, .82, 3.891, 6.03, -.391)
     yield p
     ferme = Pose("Ferme", 429, -3117, rayon=18, haut=16).appui(0, 0, 24.6, 13.6, 7.5)
     for i in (-1, 1):
@@ -932,7 +1124,7 @@ def abords():
         (211.4, -3088.4, 211.4, -3094.5, 1),
         (179.3, -3095.2, 187.8, -3092.9, 1),
         (187.8, -3092.9, 191.54, -3088.6, 0),
-        (175.4, -3071.8, 181.6, -3069.84, 0),
+        # Devant la boutique des Lueurs, le parterre reste ouvert sur la rue.
         (181.6, -3069.84, 181.59, -3061.6, 1),
         (215.25, -3075, 215.57, -3065.9, 0),
         (215.57, -3065.9, 216.76, -3055.9, 1),
@@ -1100,7 +1292,66 @@ def maisons():
     yield from poses
 
 
-def plan():
+def rives_baties():
+    """Ajouts du panorama 3D, séparés des rangs E de la V2."""
+    with Path(__file__).with_name("rives_baties.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            sx = float(ligne["largeur"]) / 18.
+            sz = float(ligne["profondeur"]) / 11.6
+            sy = float(ligne["haut"])
+            p = Pose(
+                "Cite" + ligne["modele"], float(ligne["x"]), float(ligne["z"]),
+                float(ligne["orientation_rad"]), (sx, sy, sz), COULEURS[int(ligne["ton"])],
+                hypot(sx * 9., sz * 5.8) + 1., 16. * sy, origine=f"R{i:04d}"
+            )
+            p.appui(0, 0, 16.64, 10.24, 5.85, bas=-1.2)
+            yield p
+
+
+def logettes():
+    """Petits ateliers d'arrière-cour, sans renuméroter les rives."""
+    with Path(__file__).with_name("logettes.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            sx = float(ligne["largeur"]) / 10.
+            sz = float(ligne["profondeur"]) / 7.
+            sy = float(ligne["haut"])
+            p = Pose(
+                "Logette" + ligne["modele"], float(ligne["x"]), float(ligne["z"]),
+                float(ligne["orientation_rad"]), (sx, sy, sz), COULEURS[int(ligne["ton"])],
+                hypot(sx * 5., sz * 3.5) + 1., 14. * sy, origine=f"L{i:04d}"
+            )
+            p.appui(0, 0, 9.3, 6.3, 8.35, bas=-1.2)
+            yield p
+
+
+def saillies(poses):
+    """Le pivot de chaque auvent est exactement celui de la maison porteuse."""
+    maisons = {p.origine:p for p in poses if p.nom.startswith("Cite")}
+    with Path(__file__).with_name("saillies.csv").open(encoding="utf-8") as f:
+        for i, ligne in enumerate(csv.DictReader(f)):
+            p = maisons[ligne["maison"]]
+            j = int(ligne["face"])
+            k = int(ligne["portee"])
+            lat = j % 2
+            n = k + lat * 3 + int(p.nom[4:]) % 2 * 6
+            sx, sy, sz = p.echelle
+            u, v = (sz, sx) if lat else (sx, sz)
+            yield Pose("Saillie"+str(n), p.x, p.z, p.angle-j*pi/2, (u,sy,v), p.couleur,
+                       p.rayon+7., 12.*sy, origine=f"S{i:04d}")
+
+
+def plan(completer=True):
     poses = [*maisons(), *enceinte(), *citadins(), *bourgs(), *abords(), *confins()]
     poses.extend(mobilier(tuple(poses)))
+    # Soutien du panorama ouest. Ajouter après le tirage des rues pour préserver les
+    # variantes de mobilier dans les bourgs. Socle plein pris dans le versant.
+    poses.append(Pose("Soutien", -4136., 1895.9, rayon=44.6, haut=89.2)
+                 .appui(0, 0, 76.7, 0, 88.8, bas=-10.4))
+    from front_sud import rive
+
+    poses.extend(rive(Pose))
+    if completer:
+        poses.extend(rives_baties())
+        poses.extend(logettes())
+        poses.extend(list(saillies(poses)))
     return poses

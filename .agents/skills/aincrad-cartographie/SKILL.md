@@ -10,8 +10,10 @@ Travailler depuis la racine du dépôt. Lire [les règles](../../../AGENTS.md) e
 ## Établir ce qui change
 
 1. Identifier le monde et le plateau sur le document original. Distinguer une salle au niveau 20 d’une tour du plateau 20. Ne jamais corriger globalement une numérotation française. Pour une nouvelle source, retrouver le passage lu ou le plan observé, son édition et ses limites.
-2. Appliquer la priorité de SAO 1 et de la série principale, japonais en premier dans chaque œuvre. Garder la proportion de la Cité du Départ retenue dans [la décision de référence](../../../docs/sources/cite-depart.md) tant que le même passage original ne la corrige pas. Employer l’animé de 2012 pour les aspects visuels compatibles. Identifier les ajouts de fans puis les extrapolations.
+2. Appliquer la priorité de SAO 1 et de la série principale, japonais en premier dans chaque œuvre. Garder la proportion de la Cité du Départ retenue dans [la décision de référence](../../../docs/sources/cite-depart.md) tant que le même passage original ne la corrige pas. Pour l’apparence, suivre d’abord les images de l’animé, même si le texte japonais diffère. Garder la version écrite visible avec sa provenance. Cette règle de dessin ne déplace ni le lieu ni son emprise. Identifier les ajouts de fans puis les extrapolations.
 3. Enregistrer les variantes dans les dossiers documentaires. Garder une seule implantation dans le lecteur. Qualifier séparément l’existence du motif, ses mesures, sa position et ses matériaux. Une belle vue de projet ne constitue pas un nouveau témoignage.
+
+Pour vérifier un ensemble d’images, [contrôler le fonds privé](../../../outils/README.md#cadrer-un-lieu-emblématique) et ses ajouts. Examiner aussi les plans dont le lieu demeure incertain. Documenter l’association au bon monde avant tout report sur la carte. Associer le lien direct au constat dans la fiche d’étage et la fiche source, sans créer de seconde galerie.
 
 ## Retoucher dans la bonne couche
 

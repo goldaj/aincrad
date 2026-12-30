@@ -309,11 +309,16 @@ def maison(m):
         m.bloc(
             (0, (hauteur - sous_sol) * 0.5, 0), (x * 2, hauteur + sous_sol, z * 2), corps, mat, dessous=False
         )
-    m.toit(w, d, hauteur, montee, teinte, coupe)
+    dalle = m.code.startswith("Cite") and variante % 4 != 1
+    if dalle:
+        from bati_toits import terrasse
+        terrasse(m, variante, w, d, hauteur)
+    else:
+        m.toit(w, d, hauteur, montee, teinte, coupe)
     if profil:
         couverture(m, profil, x, z, hauteur, chene)
     # Les souches et les lucarnes modifient la ligne de faîte à toute distance.
-    if not ferme:
+    if not ferme and not dalle:
         cheminee = (0.24 if variante % 2 else -0.234) * w
         m.bloc(
             (cheminee, hauteur + montee * 0.873, -d * 0.109),
@@ -388,7 +393,7 @@ def maison(m):
                         melange(CALCAIRE, 1.0 + 0.117 * sin(i * 9.71)),
                         GRÈS,
                     )
-    if coupe == 0:
+    if coupe == 0 and not dalle:
         for signe in (-1, 1):
             with m.repere(signe * (w * 0.5 + 0.018), 0, 0, -signe * pi / 2):
                 pignon(m, d, hauteur, montee, fond, chene, menuiserie)
@@ -632,6 +637,10 @@ def decor(m):
         siege(m)
     elif m.code == "Puits":
         puits(m)
+    elif m.code == "PuitsClair":
+        from bati_mobilier import puits_clair
+
+        puits_clair(m)
     elif m.code == "Clos":
         m.bloc((0, 1.47, 0), (20, 4.14, 0.757), CALCAIRE, BLOC)
         m.bloc((0, 3.575, 0), (20, 0.198, 0.988), ASSISE, GRÈS)

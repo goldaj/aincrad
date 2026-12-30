@@ -7,6 +7,8 @@ description: "Préparer les volumes d’Aincrad depuis l’atlas métrique, asse
 
 Lire [les consignes du projet](../../../AGENTS.md) et [le journal](../../../docs/journal/README.md). Travailler depuis la racine du dépôt, sur les entrées de l’édition demandée. Utiliser [l’atelier](../../../outils/README.md) et le [dictionnaire des données](../../../docs/cartes/001-v2/donnees/README.md). Identifier la version, les sources et les créations de projet avant de dessiner.
 
+Sur un lieu emblématique, distinguer la cote connue du volume estimé sur une vue. L’animé prime pour la forme visible. Le [calcul de cadrage](../../../outils/README.md#cadrer-un-lieu-emblématique) ne donne une position qu’après choix d’une profondeur ou d’un plan. Vérifier la silhouette depuis une deuxième direction et l’appui du promeneur, en conservant la provenance des deux hypothèses.
+
 ## Assembler une série
 
 1. Lire `atelier.json` et `donnees/interieurs.json` dans la carte choisie. Prendre le même axe de projection pour chaque coupe. Vérifier l’ordre des niveaux, les liaisons, les altitudes et les débouchés de la première et de la dernière salle.

@@ -13,6 +13,7 @@ from eaux import COURS, m
 from escales import TABLES, AIGUILLES, BASSIN, SAUTS, profil
 from dalhari import Parcours, arrondir, pivoter
 from flore_especes import ARBRES
+from prairie_ouest import peupler
 
 GRAINE = 61023
 
@@ -35,7 +36,7 @@ def bosquets(nom,w,d):
             continue
         if min(abs(x),abs(z))<5.4 or abs(abs(x*d/w)-abs(z))<4.2:
             continue
-        if nom=="Sources" and abs(x)<14 and z>10:
+        if nom=="Sources" and (abs(x)<26 and z>10 or z>18.73 or x<57.):
             continue
         if nom=="Verger" and (abs(x)<17. and abs(z)<21.):
             continue
@@ -47,7 +48,7 @@ def bosquets(nom,w,d):
         if nom=="Sources" and z>11 and abs(x)<23.:
             genre=rng.choice([11,12,13])
         especes=ARBRES[genre]
-        r = rng.uniform(1.47,3.8) if nom!="Verger" else rng.uniform(1.56,2.77)
+        r = rng.uniform(1.25,2.77 if nom=="Sources" else 3.8) if nom!="Verger" else rng.uniform(1.56,2.77)
         h = min(r*rng.uniform(.814,1.21),13.3/especes.hauteur)
         if any(hypot(x-u,z-v)<(r+q)*.801+.62 for _,u,v,q,*_ in retenus):
             continue
@@ -75,7 +76,7 @@ def fleurs(nom,w,d,arbres):
             return
         if nom=="Verger" and abs(x)<15.95 and abs(z)<12.63:
             return
-        if nom=="Sources" and (abs(x)<6.71 and z>14 or hypot(x,z-26.76)<8.61 or
+        if nom=="Sources" and (z>32. or abs(x)<6.71 and z>14 or hypot(x,z-26.76)<8.61 or
                                hypot(abs(x)-15.8,abs(z+4.25)-13.6)<2.78 or hypot(x,z+4.25)<13.3):
             return
         if any((x-a[1])**2+(z-a[2])**2 < (a[7]+.57)**2 for a in arbres):
@@ -122,7 +123,11 @@ def construire(sortie=MONDE):
         chutes[nom] = dict(origine=arrondir(*local(x,z)), y=round(y,4), bas=round(bas,4),
                             a=round(angle,6), largeur=largeur, vitesse=vitesse, arc=arc,
                             contact=arrondir(*local(x-sin(angle)*portee,z+cos(angle)*portee)))
-    chute("Sources",x,z+d-.22,y+.18,BASSIN[4],0,4.84,2.52,True)
+    # La lèvre s'élargit en aval. Le déversoir garde l'axe du canal.
+    # Une composante transversale emporte les filets vers l'est.
+    chute("Sources",x,z+d-.22,y+.18,BASSIN[4],0,15.24,.93739,True)
+    chutes["Sources"]["derive"]=5.315
+    chutes["Sources"]["contact"][0]=round(chutes["Sources"]["contact"][0]+5.315,4)
     # Les cinq groupes vus dans la prairie sont près du sol, à part des jardins.
     for i,(x,z,w) in enumerate(AIGUILLES):
         r = random.Random(GRAINE+17*i)
@@ -167,16 +172,20 @@ def construire(sortie=MONDE):
                 pieces.append([r.getrandbits(30),*arrondir(u,v,semelle,w,bas-semelle+r.uniform(.08,1.15),a)])
                 exclusions.append(arrondir(*local(x+u,z+v),w*1.21,w*1.16,a))
         sites[nom]=dict(centre=arrondir(*local(x,z)),y=0.,rayon=42.,pieces=pieces,genre="chute")
+    peupler(sites)
     for p in sites.values():
         u,v=p["centre"]
         assert hypot(u-2834,v+218)<5000-p["rayon"]
         if p["genre"]=="table":
-            sol=t.altitude(u+p["b"],v)
-            assert sol+7 < p["y"]-p["h"] and p["y"]+25 < 95
+            # La pointe des deux familles se décale aussi dans le sens Z.
+            facteur=.26 if "pres" in p else .226
+            sol=t.altitude(u+p["b"],v-facteur*p["b"])
+            assert sol+7 < p["y"]-p["h"]-(0. if "pres" in p else .46), (p["centre"],sol,p["y"]-p["h"])
+            assert p["y"] + max(14.,max((a[6] for a in p['arbres']),default=0.)) < 95
     contenu=dict(format="aincrad.tables/1",graine=GRAINE,sites=sites,chutes=chutes,exclusions=exclusions)
     (sortie/"tables.json").write_text(json.dumps(contenu,ensure_ascii=False,separators=(",",":"))+"\n",
                                       encoding="utf-8",newline="\n")
-    print(len(sites),"sites dont",len(TABLES),"tables,",len(chutes),"chutes,",len(exclusions),"affleurements")
+    print(len(sites),"sites dont",sum(p["genre"]=="table" for p in sites.values()),"tables,",len(chutes),"chutes,",len(exclusions),"affleurements")
 
 
 if __name__=="__main__":

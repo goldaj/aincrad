@@ -26,18 +26,24 @@ def soleil(m, x, y, z, r):
             m.disque(*p(a, 0.817, 0.059), 0.055 * r, IVOIRE, ÉMAIL, 8, 0.048 * r)
 
 
-def plafond(m, demi):
+def plafond(m, demi, cote=0):
     """Caissons trapézoïdaux. Les baguettes suivent les rives du secteur."""
     if not m.lisible:
         return
     for z in (-10.5, -5.25, 0, 5.25, 10.5):
-        m.bloc((0, 11.864, z), (2 * demi(z) - 0.024, 0.396, 0.413), ASSISE, GRÈS)
-        m.bloc((0, 11.683, z), (2 * demi(z) - 0.057, 0.082, 0.226), BRONZE, LAITON)
+        cx = -cote * (demi(z) - 0.91) / 2
+        largeur = demi(z) + 0.91 if cote else 2 * demi(z)
+        m.bloc((cx, 11.864, z), (largeur - 0.024, 0.396, 0.413), ASSISE, GRÈS)
+        m.bloc((cx, 11.683, z), (largeur - 0.057, 0.082, 0.226), BRONZE, LAITON)
     for x in (-0.975, 0, 0.975):
+        if cote * x > 0:
+            continue
         m.poutre((x * demi(-10.68), 11.816, -10.68), (x * demi(10.68), 11.816, 10.68), 0.274, IVOIRE, GRÈS)
     for j in range(4):
         z = (j - 1.5) * 5.25
         for s in (-1, 1):
+            if s == cote:
+                continue
             x = s * demi(z) * 0.486
             w = demi(z) * 0.834
             m.bloc((x, 11.977, z), (w, 0.14, 4.489), "b89673", GRÈS)
@@ -58,23 +64,6 @@ def plafond(m, demi):
                     OR,
                     LAITON,
                 )
-    for s in (-1, 1):
-        for h, r, e, c in (
-            (6.92, 1.14, 0.18, ASSISE),
-            (7.27, 1.28, 0.362, IVOIRE),
-            (7.524, 1.35, 0.116, BRONZE),
-        ):
-            m.moulure(0, h, 12.1 * s, r, e, c, GRÈS if c != BRONZE else LAITON, 14)
-        if m.pres:
-            for j in range(12):
-                a = tau * j / 12
-                m.poutre(
-                    (1.195 * cos(a), 0.92, 12.1 * s + 1.195 * sin(a)),
-                    (1.088 * cos(a), 6.82, 12.1 * s + 1.088 * sin(a)),
-                    0.116,
-                    IVOIRE,
-                    GRÈS,
-                )
 
 
 def vitrail_ouest(m):
@@ -92,9 +81,7 @@ def vitrail_ouest(m):
                 a = (i + j) % 3
                 ton = ("efaa53", "6abbb3", "b55b55")[a]
                 for k in range(4):
-                    pts = [
-                        (u + 0.47 * cos(t * tau / 4), y + 0.51 * sin(t * tau / 4), 0.119) for t in (k, k + 1)
-                    ]
+                    pts = [(u + 0.47 * cos(t * tau / 4), y + 0.51 * sin(t * tau / 4), 0.119) for t in (k, k + 1)]
                     m.face([(u, y, 0.194), *pts], melange(ton, 1 - 0.078 * k), ÉMAIL)
                     m.poutre(*pts, 0.047, FER_NOIR, FER)
                 m.disque(u, y, 0.207, 0.158, "ffe3a2", FEU, 10, 0.065)

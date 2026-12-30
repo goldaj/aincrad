@@ -78,6 +78,8 @@ class Parcelle:
 	var eloignee := false
 
 var monde: Node3D
+var trouees:=preload("res://plateau/trouees.gd").new()
+var fetuques:=preload("res://plateau/fetuques.gd").new()
 var libre: Texture2D
 var octets_futaie := 0
 var info: Dictionary
@@ -346,6 +348,8 @@ func regler(o: Dictionary) -> void:
 		_vider()
 		_limites(o)
 		_regler_ombres_futaie()
+	trouees.regler(monde.ambiance.soleil.global_basis.z,o)
+	fetuques.regler(o,niveaux[PRES].y,monde.ambiance.soleil.global_basis.z)
 	budget_us=720 if get_viewport().use_xr else 1050
 	for id: int in matieres:
 		var mat: ShaderMaterial=matieres[id]
@@ -824,6 +828,8 @@ func _disque_cimes(vue: Vector3) -> bool:
 func suivre(oeil: Vector3,pied: Vector3,force: bool=false) -> void:
 	if erreurs or niveaux.is_empty(): return
 	var debut:=Time.get_ticks_usec()
+	trouees.suivre(self,monde,oeil,force)
+	fetuques.suivre(self,oeil,pied,force)
 	_collisions(pied)
 	for bande in [HERBE,PRES]:
 		for i in MOTTE.size():

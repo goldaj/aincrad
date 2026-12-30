@@ -9,7 +9,6 @@ from maillage import (
     Y,
     Z,
     rotation,
-    melange,
     GRÈS,
     FER,
     BOIS,
@@ -37,13 +36,12 @@ def v(x, y, z):
 
 
 def battants(g, o, z, large, hauteur, base):
-    grand = large > 2
     origine = v(0, base, z)
     q = origine + Y * hauteur
     rayon = large * 0.5
     # Portes posées ouvertes. Les battants laissent l'axe entièrement libre.
     for s in (-1, 1):
-        a = (-1.953 if grand else -0.94) * s
+        a = -1.953 * s
         u, _, n = rotation(a)
         u *= s
         pied = origine + X * rayon * s
@@ -73,61 +71,25 @@ def battants(g, o, z, large, hauteur, base):
             r = t + Y * hauteur * k / 4
             o.fut(r, r + Y * 0.119, 0.365, 0.36, OR, LAITON, 12)
         g.contact.bloc(centre, (rayon, hauteur, 0.28), "ffffff", PLEIN, angle)
-        if grand:
-            t = origine + X * s * 2.174 + Z * 1.418
-            o.fut(t, t + Y * 1.285, 0.463, 0.218, NUIT, FER, 10)
-            o.fut(t + Y * 1.104, t + Y * 1.617, 0.187, 0.589, OR, CUIVRE, 12)
-            anneau(o, t + Y * 1.533, X, Z, 0.547, 0.085, OR, LAITON, 16)
-            for i in range(11):
-                m = t + Y * 1.57 + radial(i * 2.39) * 0.258
-                o.courbe(
-                    [m, m + Y * 0.522, m + Y * g.r.uniform(0.73, 1.34) + Z * 0.13],
-                    [0.141, 0.163, 0.012],
-                    "ff8127" if i % 2 else "ffd66b",
-                    FEU,
-                    n=7,
-                )
-            g.contact.fut(t - Y * 0.09, t + Y * 1.96, 0.417, 0.499, "ffffff", n=8)
-            g.eclairer(t + Y * 2.458, "ff9b40", 9.68, 6.24, 2.1)
+        t = origine + X * s * 2.174 + Z * 1.418
+        o.fut(t, t + Y * 1.285, 0.463, 0.218, NUIT, FER, 10)
+        o.fut(t + Y * 1.104, t + Y * 1.617, 0.187, 0.589, OR, CUIVRE, 12)
+        anneau(o, t + Y * 1.533, X, Z, 0.547, 0.085, OR, LAITON, 16)
+        for i in range(11):
+            m = t + Y * 1.57 + radial(i * 2.39) * 0.258
+            o.courbe(
+                [m, m + Y * 0.522, m + Y * g.r.uniform(0.73, 1.34) + Z * 0.13],
+                [0.141, 0.163, 0.012],
+                "ff8127" if i % 2 else "ffd66b",
+                FEU,
+                n=7,
+            )
+        g.contact.fut(t - Y * 0.09, t + Y * 1.96, 0.417, 0.499, "ffffff", n=8)
+        g.eclairer(t + Y * 2.458, "ff9b40", 9.68, 6.24, 2.1)
     o.bloc(q + Y * 0.183, (large + 1.66, 0.541, 1.03), ACIER, GRÈS)
     o.bloc(q + Y * 0.517, (large + 1.88, 0.166, 1.23), OR, LAITON)
-    if grand:
-        g.decor.bloc(q + Y * 3.1, (19.94, 5.86, 0.391), NUIT, BLOC)
-        portail(o, origine)
-    else:
-        # Deux jambages hauts masquent les côtés du couloir. Les battants
-        # s'ouvrent en arrière du nu de maçonnerie, vers la cage d'escalier.
-        for s in (-1, 1):
-            t = origine + X * 1.956 * s + Z * 0.291
-            o.bloc(t + Y * 2.35, (1.844, 4.71, 0.518), "474d70", GRÈS)
-            g.contact.bloc(t + Y * 2.35, (1.831, 4.71, 0.518), "ffffff")
-            for dx in (1.36, 2.52):
-                a = origine + X * dx * s + Z * 0.602
-                o.fut(a, a + Y * 6.574, 0.188, 0.161, ACIER, GRÈS, 10)
-                for h in (0.287, 4.016, 6.239):
-                    o.fut(a + Y * h, a + Y * (h + 0.16), 0.241, 0.258, ARGENT, GRÈS, 10)
-            a = t + Z * 0.348
-            o.bloc(a + Y * 3.227, (0.612, 6.455, 0.161), NUIT, ARDOISE)
-            for k in range(10):
-                b = a + Y * (0.078 + k * 0.633) + Z * 0.115
-                for d in (-1, 1):
-                    o.poutre(b, b + X * d * 0.192 + Y * 0.311, 0.061, ARGENT, LAITON)
-                    o.poutre(b + X * d * 0.192 + Y * 0.311, b + Y * 0.611, 0.061, ARGENT, LAITON)
-        o.bloc(q + Y * 0.409 + Z * 0.346, (5.522, 0.476, 0.791), ACIER, GRÈS)
-        o.bloc(q + Y * 1.331 + Z * 0.142, (4.113, 1.446, 0.318), NUIT, ARDOISE)
-        for k in range(3):
-            anneau(
-                o, q + Y * 1.398 + Z * 0.342, X, Y, 0.781 - 0.231 * k, 0.044, OR if k == 1 else ACIER, LAITON, 22
-            )
-        for s in (-1, 1):
-            a = origine + X * s * 3.644 + Z * 0.191
-            o.fut(a, a + Y * 9.878, 0.318, 0.268, ACIER, GRÈS, 12)
-            g.poser("Lanterne", a + Y * 2.444 + Z * 0.312, 0.0, 0.974)
-            g.eclairer(a + Y * 3.05 + Z * 1.682, "99bdef", 7.88, 2.563)
-        for k in range(3):
-            a = origine - Z * (1.894 + k * 2.05)
-            g.poser("Liernes", a, 0, (1.11, 1.06, 1.0))
-        g.eclairer(origine - Z * 3.858 + Y * 2.718, "f8c492", 7.12, 2.28)
+    g.decor.bloc(q + Y * 3.1, (19.94, 5.86, 0.391), NUIT, BLOC)
+    portail(o, origine)
     for i in range(9):
         x = (i - 4) * (large + 0.48) * 0.103
         o.boule(q + Y * 0.168 + X * x + Z * 0.557, (0.062, 0.121, 0.076), "e8ce93", LAITON, 6, 3)
@@ -189,174 +151,7 @@ def portail(o, p):
             anneau(o, q + Y * h, X, Z, r, 0.042, "be844b", CUIVRE, 16)
 
 
-def ruban(o, points, epaisseur, ton, bord):
-    """Sertir une bande d'émail à plat, avec deux filets sur les rives."""
-    n = len(points)
-    profils = []
-    for j, p in enumerate(points):
-        u = Y.cross(points[(j + 1) % n] - points[j - 1]).normalized()
-        profils.append([p + u * e * epaisseur for e in (-1.0, -0.76, 0.76, 1.0)])
-    for i, b in enumerate(profils):
-        a = profils[i - 1]
-        for j in range(3):
-            o.face([a[j], b[j], b[j + 1], a[j + 1]], ton if j == 1 else bord, ÉMAIL if j == 1 else LAITON)
 
-
-def entrelacs(o):
-    # Chaque nœud se referme. Aux passages croisés, la branche du dessus
-    # garde un filet de métal continu. Hauteur maximale de l'insert 21 mm.
-    for j in range(11):
-        q = v(0, 0.014, 39.12 - j * 6.92)
-        for s in (-1, 1):
-            pts = []
-            for k in range(120):
-                t = tau * k / 120
-                x = s * (0.847 + 1.452 * sin(2 * t) + 0.243 * cos(t))
-                z = 2.851 * cos(t) + 0.112 * sin(3 * t)
-                pts.append(q + X * x + Z * z + Y * (0.0028 * sin(t) + s * 0.0017))
-            ruban(o, pts, 0.173, "a15348" if s == 1 else "88483f", "f6dfb6")
-        for s in (-1, 1):
-            # Deux anses rabattues. Les bandes traversent les boucles
-            # précédentes mais s'effacent devant la pierre de taille.
-            pts = []
-            for k in range(64):
-                t = tau * k / 64
-                x = 2.225 * cos(t)
-                z = s * (1.316 + 0.799 * sin(t) + 0.367 * cos(2 * t))
-                pts.append(q + X * x + Z * z + Y * (0.0038 * cos(2 * t) - 0.0006))
-            ruban(o, pts, 0.107, "626579", "ddd9c8")
-        for s in (-1, 1):
-            b = q + Z * s * 3.14
-            o.face([b + Z * 0.255, b + X * 0.191, b - Z * 0.255, b - X * 0.191], "e3c289", LAITON)
-            o.face(
-                [
-                    b + Y * 0.002 + Z * 0.174,
-                    b + Y * 0.002 + X * 0.103,
-                    b + Y * 0.002 - Z * 0.174,
-                    b + Y * 0.002 - X * 0.103,
-                ],
-                "68474b",
-                ÉMAIL,
-            )
-        o.fut(q + Y * 0.004, q + Y * 0.007, 0.281, 0.281, "f6d79d", LAITON, 16)
-        o.fut(q + Y * 0.007, q + Y * 0.009, 0.207, 0.19, "537887", ÉMAIL, 12)
-        for s in (-1, 1):
-            a = q + X * s * 2.713
-            for d in (-1, 1):
-                c = a + Z * 3.486 * d
-                b = a + Z * 0.784 * d - X * 0.128 * s
-                o.face([a + X * 0.032, c + X * 0.032, c - X * 0.032, a - X * 0.032], "ddc3a2", LAITON)
-                o.face([b + Z * 0.412, b + X * 0.132, b - Z * 0.412, b - X * 0.132], "b6926a", LAITON)
-
-
-def colonnade(g, o, ailes):
-    # Base carrée, trois tronçons de fût et pierre de couronnement. Entre les
-    # deux files, la bande de marqueterie reste libre sur les cent mètres.
-    for i in range(10):
-        z = 38.2 - i * 9.94
-        assise = 1.8 if z <= -42 else 0
-        for s in (-1, 1):
-            t = v(6.71 * s, assise, z)
-            h = 11.94 - assise
-            g.contact.bloc(t + Y * (h * 0.5), (1.45, h, 1.45), "ffffff")
-            for y, d, w, c, mat in (
-                (0.119, 0.272, 1.97, "484869", ARDOISE),
-                (0.311, 0.146, 1.77, ARGENT, GRÈS),
-                (0.483, 0.238, 1.511, ACIER, GRÈS),
-                (h - 0.202, 0.41, 1.948, NUIT, GRÈS),
-                (h - 0.716, 0.713, 1.603, ARGENT, GRÈS),
-            ):
-                o.bloc(t + Y * y, (w, d, w), c, mat)
-            for k, (a, b, co, r0, r1) in enumerate(
-                (
-                    (0.527, 1.39, NUIT, 0.766, 0.602),
-                    (1.39, h * 0.51, ACIER, 0.566, 0.488),
-                    (h * 0.51, h - 0.97, "a6abc8", 0.492, 0.531),
-                )
-            ):
-                o.fut(t + Y * a, t + Y * b, r0, r1, co, GRÈS, n=16, nuance=0.165)
-                for j in range(8):
-                    u = radial(j * pi / 4)
-                    o.fut(t + Y * a + u * r0, t + Y * b + u * r1, 0.038, 0.024, melange(co, 1.23), GRÈS, 6)
-            for y, ray, col in [
-                (0.666, 0.793, OR),
-                (1.331, 0.687, ACIER),
-                (h * 0.51, 0.557, OR),
-                (h * 0.51 + 0.127, 0.557, NUIT),
-                (h - 1.144, 0.74, ARGENT),
-                (h - 0.902, 0.76, OR),
-            ]:
-                o.fut(t + Y * y, t + Y * (y + 0.123), ray, ray * 1.01, col, LAITON if col == OR else GRÈS, n=16)
-            a = t + Y * (h - 1.29)
-            for dx in (-1, 1):
-                o.poutre(a, a + Y * 1.091 + X * dx * 2.13, 0.442, "686782", ARDOISE, 0.523)
-            if i < 9:
-                q = v(9.934 * s, 0.0, z - 4.97)
-                u = Z * 4.86
-                base = 5.59 if i == 8 else 4.82
-                # Soubassement opaque en pierre à joints fins. La couleur des verrières
-                # s'arrête aux impostes, au-dessus du regard et des chapiteaux bas.
-                for h, ep, w, teinte in (
-                    (base, 0.194, 0.437, ACIER),
-                    (base - 0.17, 0.073, 0.345, OR),
-                    (0.58, 0.51, 0.243, NUIT),
-                ):
-                    o.bloc(q + Y * h, (w, ep, 9.94), teinte, LAITON if teinte == OR else GRÈS)
-                for k in range(3):
-                    a = q + Z * ((k - 1) * 3.11) - X * s * 0.105 + Y * (1.8 if i == 8 else 0.164)
-                    hauteur = base - a.y - 0.42
-                    o.bloc(a + Y * (hauteur * 0.526), (0.196, hauteur, 2.994), "434662", ARDOISE)
-                    for signe in (-1, 1):
-                        b = a + Z * 1.392 * signe - X * 0.111 * s
-                        o.bloc(b + Y * (hauteur * 0.474), (0.103, hauteur * 0.937, 0.149), ACIER, GRÈS)
-                        o.poutre(
-                            b + Y * (hauteur * 0.728),
-                            a + Y * (hauteur * 0.982) - X * s * 0.111,
-                            0.164,
-                            ACIER,
-                            GRÈS,
-                        )
-                    o.fut(
-                        a + Y * hauteur * 0.625 - X * 0.12 * s,
-                        a + Y * hauteur * 0.625 - X * 0.168 * s,
-                        0.526,
-                        0.49,
-                        "575f85",
-                        GRÈS,
-                        8,
-                    )
-                    anneau(o, a + Y * hauteur * 0.625 - X * 0.171 * s, Y, Z, 0.422, 0.033, ACIER, LAITON, 12)
-                ailes.face(
-                    [q - u + Y * base, q + u + Y * base, q + u + Y * 11.83, q - u + Y * 11.83],
-                    "bdd6f0",
-                    uv=[(0, 0), (1, 0), (1, 1), (0, 1)],
-                )
-                for dx in (-1, 1):
-                    o.bloc(q + Z * dx * 4.91 + Y * 5.81, (0.293, 11.86, 0.336), NUIT, ARDOISE)
-                    b = q + Z * dx * 4.655 + Y * 7.9 - X * s * 0.13
-                    o.poutre(b, b - Z * dx * 3.08 + Y * 3.31, 0.298, "535477", GRÈS)
-            if i % 2 == 0:
-                g.eclairer(t - X * s * 1.236 + Y * 4.17, "7799e6" if (i + s) % 3 else "cd8cfa", 12.1, 3.8)
-        o.bloc(v(0, 11.695, z), (19.95, 0.669, 0.738), NUIT, ARDOISE)
-        o.bloc(v(0, 11.347, z), (19.88, 0.104, 0.129), OR, LAITON)
-    for i in range(10):
-        z = 38.0 - i * 10.0
-        q = v(0, 12.148, z)
-        ailes.face(
-            [q - 10 * X - 5 * Z, q + 10 * X - 5 * Z, q + 10 * X + 5 * Z, q - 10 * X + 5 * Z],
-            "d8ccff",
-            uv=[(0, 0), (2, 0), (2, 1), (0, 1)],
-        )
-        g.eclairer(q - Y * 2.393, ["95b2ff", "ae88dd", "86c6ea"][i % 3], 15.7, 3.14)
-    for s in (-1, 1):
-        o.bloc(v(6.7 * s, 11.92, -7), (0.476, 0.517, 100), NUIT, ARDOISE)
-        for k in (-1, 1):
-            t = v(s * 2.868 + k * 0.045, 0.008, 3.0)
-            o.bloc(t, (0.042, 0.005, 79.8), OR if k == 1 else "6578a0", LAITON)
-    o.bloc(v(0, 0.002, 3.0), (5.831, 0.007, 79.87), "3e4659", ÉMAIL)
-    entrelacs(o)
-    for j in range(1, 11, 2):
-        g.eclairer(v(0, 2.452, 39.12 - j * 6.92), "ada4de", 9.56, 1.42)
 
 
 def ciselure(o, t):
@@ -461,17 +256,9 @@ def fut_helicoidal(o, axe):
 
 
 def estrade(g, o):
-    a = v(0, 0, -37)
-    b = v(0, 1.8, -42)
-    aile = X * 5.5
-    g.contact.face([a - aile, a + aile, b + aile, b - aile])
-    for i in range(10):
-        q = a.lerp(b, (i + 0.5) * 0.1)
-        o.bloc(v(0, (q.y + 0.074) / 2, q.z), (11.0, q.y + 0.074, 0.505), "8794ac", GRÈS)
-        o.bloc(q + Y * 0.046 + Z * 0.231, (11.0, 0.068, 0.064), ARGENT, GRÈS)
-    for s in (-1, 1):
-        g.contact.face([a + aile * s, b + aile * s, b + aile * s - Y * 1.91])
-        o.poutre(a + aile * s, b + aile * s, 0.179, OR, LAITON)
+    from nef import eventails
+
+    eventails(g, o)
     # Le couloir de service est sur le même palier que le trône.
     for q, taille in [
         (v(0, 0.897, -49.5), (19.985, 1.806, 15.0)),
@@ -774,10 +561,12 @@ def spirale(g, o):
 
 
 def grande_salle(g):
+    from nef import colonnade, porte_haute
+
     o = g.lot("Sanctuaire")
     vitrail = g.lot("Vitraux")
     battants(g, o, 43.0, 5.42, 6.51, 0.0)
     colonnade(g, o, vitrail)
     estrade(g, o)
-    battants(g, o, -57.0, 2.0, 3.91, 1.8)
+    porte_haute(g, o)
     spirale(g, o)

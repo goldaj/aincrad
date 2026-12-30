@@ -216,9 +216,10 @@ func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 		# La chaussée sur remblai est pleine. Même G sous la margelle ne
 		# doit pas trouver un autre sol entre la maçonnerie et le fond.
 		h=maxf(h,berge.palier(p))
-	if tables and p.y>=49.:
+	if tables and p.y>=tables.appui_min:
 		var palier:float=tables.palier(p)
 		if palier<=limite: h=maxf(h,palier)
+	if hauts and p.y>=49.:
 		var pente:float=hauts.palier(p)
 		if pente<=limite: h=maxf(h,pente)
 	if ouvrages:
@@ -227,6 +228,9 @@ func altitude(p: Vector3, sous_les_pieds:=false) -> float:
 	if dalhari and p.x>4946. and p.z< -1792.:
 		var seuil:float=dalhari.palier(p)
 		if seuil<=limite: h=maxf(h,seuil)
+	if absf(p.x-2986.)<22. and absf(p.z+3347.)<22. and bati:
+		var banc:float=bati.palier_theatre(p)
+		if banc<=limite: h=maxf(h,banc)
 	if p.x< -259. and p.z< -1704.:
 		var pierre:=belvedere(p)
 		if pierre<=limite: h=maxf(h,pierre)

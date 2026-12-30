@@ -10,6 +10,7 @@ uniform bool arene_002=false;
 uniform float vent_roseaux=0.;
 varying vec3 monde;
 varying flat float couche;
+#include "res://plateau/nef.gdshaderinc"
 
 void vertex() {
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
@@ -42,6 +43,8 @@ vec3 joints(vec2 uv, bool appareil) {
 }
 
 void fragment() {
+	// En l'absence de brume locale, conserver le brouillard de la scène.
+	FOG=vec4(0.);
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	vec3 teinte=COLOR.rgb;
 	vec3 emission=vec3(0.);
@@ -295,23 +298,32 @@ void fragment() {
 			}
 		}
 	}
-	// Reflet diffus de la verrière au niveau 20, limité aux dalles de
-	// la nef et aux rubans incrustés. Les autres salles gardent leur patine.
-	if(salle_du_trone && n.y>.78 && (couche==4. || couche==25. || couche==9.)) {
-		vec2 local=monde.xz-vec2(2751.,-4501.);
-		if (abs(local.x)<10. && local.y> -42. && local.y<43. && monde.y<88.) {
-			vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
-			vec2 projection=local+12.1*r.xz/max(.38,r.y);
-			float nuance=texture(bruit,projection*.068+relief*.16).r;
-			float panneau=smoothstep(.04,.16,abs(fract((projection.y-38.2)/9.94+.5)-.5));
-			float teinte_froide=.5+.5*sin(.409*projection.x+nuance*5.);
-			vec3 couleur=mix(vec3(.582,.259,.414),vec3(.136,.391,.832),teinte_froide);
-			float luisant=.017+.086*pow(1.-clamp(dot(VIEW,NORMAL),0.,1.),2.);
-			emission+=couleur*(.684+.511*panneau)*luisant*(.56+.981*marbre);
-			if (couche==4.) teinte*=vec3(1.05,1.017,1.062);
-			if (couche==9.) emission+=teinte*.214;
-			if (couche==25.) emission+=teinte*.146;
-			rug=min(rug,.354+.113*grain);
+	if(salle_du_trone && !ouverture) {
+		vec3 p=monde-vec3(2751.,87.42,-4501.);
+		vec3 e=CAMERA_POSITION_WORLD-vec3(2751.,87.42,-4501.);
+		// Le mobilier, ses pierres serties et le cuivre du dossier gardent leurs propres matériaux.
+		float meuble=(1.-smoothstep(2.42,2.77,abs(p.x)))*smoothstep(-51.116,-50.537,p.z)*(1.-smoothstep(-46.06,-45.46,p.z))*smoothstep(1.812,1.862,p.y);
+		float hall=(1.-smoothstep(9.92,10.43,abs(p.x)))*(1.-smoothstep(42.77,43.32,p.z))*smoothstep(-57.719,-57.,p.z);
+		meuble*=1.-max(jour_nef(e).x,smoothstep(21.,52.,d));
+		hall*=1.-meuble;
+		if(hall>0.){
+			vec3 peint=nef_matiere(p,n,e,couche,COLOR.rgb);
+			emission=mix(emission,peint,hall);
+			teinte=mix(teinte,peint*.226,hall);
+			metal*=1.-hall;
+			brillant*=1.-.94*hall;
+			rug=mix(rug,.78,hall);
+			float extinction=jour_nef(e).x*smoothstep(26.,58.,length(e-p));
+			FOG=vec4(vec3(.00688,.00774,.00652),extinction*hall);
+		}
+		// Pénombre de la galerie au-delà des vantaux. Elle se dissipe au franchissement.
+		if(e.z> -59.02 && e.z< -26.91 && p.z< -56.661 && abs(e.x)<10.) {
+			float fondu=smoothstep(-59.,-56.77,e.z)*(1.-smoothstep(-41.,-26.91,e.z))*(1.-smoothstep(-57.33,-56.661,p.z));
+			emission=mix(emission,brume_du_seuil(p,e),fondu);
+			teinte*=1.-fondu;
+			metal*=1.-fondu;
+			brillant*=1.-fondu;
+			FOG=vec4(brume_du_seuil(p,e),fondu);
 		}
 	}
 	// Jour diffus de l'oculus et de la corniche, avec le reflet large de l'anneau

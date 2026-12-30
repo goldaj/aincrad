@@ -28,7 +28,27 @@ from maillage import NOMS  # noqa: E402
 
 def geometre(nom, collection):
     m = Facade(nom, collection)
-    if not decor(m) and not fortification(m) and not objet_cour(m) and not objet_ville(m):
+    if m.code in ("Arche", "Primeurs", "Bannes"):
+        from bati_halle import construire
+
+        construire(m)
+    elif famille(m.code) == "logettes":
+        from bati_logettes import atelier
+
+        atelier(m)
+    elif famille(m.code) == "fontainiers":
+        from bati_tilleul import lieu
+
+        lieu(m)
+    elif famille(m.code) in ("rosaces", "cypres", "pension"):
+        from bati_eglise import edifice
+
+        edifice(m)
+    elif famille(m.code) in ("ferrures", "margelle"):
+        from bati_venelles_cite import ouvrages
+
+        ouvrages(m)
+    elif not decor(m) and not fortification(m) and not objet_cour(m) and not objet_ville(m):
         from bati_monuments import monument
 
         if not monument(m):

@@ -597,6 +597,172 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 - **Utilisateur** — Demande de poursuivre l’amélioration de la qualité aux endroits qui en ont encore besoin.
 - **Assistant** — Reprend les galeries de la tour, rectifie les socles et les contacts de neuf colonnes au niveau 20, puis travaille la sortie du colimaçon, les quatre volées extérieures, la végétation et les rues d’Urbus. Conserve les parcours et les deux plateaux séparés. Revoit sa première comparaison de cadence en reprenant les deux exécutables Windows dans le même profil. La [revue de direction 0.6.1](../plateau/essais.md#version-windows-061) couvre l’aller-retour, les raccords, les rendus et l’installation. La validation personnelle du joueur reste distincte.
 
+### Décors emblématiques du premier plateau · 29 décembre 2026
+
+**Utilisateur.** Reprendre les lieux reconnaissables du 001 d’après les images disponibles et soigner particulièrement leur finition. Interpréter le hors-champ, appliquer GOLD-R&D et réutiliser les méthodes aux étages suivants. Réserver une branche, une copie de travail et un export distincts aux décors du 001. Urbus, la carte du jeu, les essais communs et la livraison 0.6.2 sont traités à part. Coordonner toute évolution du moteur partagé ou de la publication.
+
+**Assistant.** Départ sur `0f3b26a` dans la branche `decors/001-lieux-emblematiques`. Premier examen des plans AJ01, AJ02, AJ11 et AJ12 classés au 001. Les éléments extrapolés restent identifiables dans les fiches du lieu.
+
+**Utilisateur.** Garder le jeu en tâche de fond pendant les vidéos.
+
+**Assistant.** Import et fabrication sans interface. Réserver les prises de vue à un rendu isolé, sans son ni prise de focus. Décaler tout chronométrage partagé. L’échange local conserve les messages accessibles. L’heure de rédaction de chaque message et les échanges des autres copies de travail ne sont pas établis ici.
+
+**Utilisateur.** Quatre images précisent le niveau demandé pour le sous-bois, la prairie occidentale et la cascade des plateformes au soir. La limite autour d’Horunka ne vaut pas pour tout l’étage. Prévoir davantage de silhouettes en hauteur, en priorité mineure, et en ajouter dès maintenant là où le décor emblématique le demande.
+
+**Assistant.** Inscription de la [répartition générale](../atelier/feuille-de-route-001.md#plateformes-en-hauteur--backlog-mineur-du-29-décembre-2026) et priorité aux vues fournies.
+
+**Utilisateur.** Pour le design, les images de l’animé priment sur toute autre source, même une description contraire dans le texte original.
+
+**Assistant.** La [règle visuelle](../../AGENTS.md) remplace l’ancienne restriction aux détails compatibles. La géographie suit toujours le classement des sources du premier SAO. Les deux versions restent lisibles en cas d’écart.
+
+**Utilisateur.** Parcourir toutes les références disponibles pour identifier les lieux emblématiques, au-delà des quatre exemples fournis. En cas de doute, poser la question sans bloquer les autres travaux.
+
+**Assistant.** Examen étendu au château, aux images des autres étages, aux planches de roman et aux plans encore sans attribution. Rattacher un motif au 001 exige toujours de vérifier son contexte.
+
+**Assistant.** À l’arrivée de deux vues supplémentaires du 001, demander si la nouvelle descente sous le palais fait partie de la passe.
+
+**Utilisateur.** Garder ce nouveau souterrain en priorité importante pour plus tard.
+
+**Assistant.** Inscription du [lot différé](../atelier/feuille-de-route-001.md#sous-le-palais-de-fer-noir--priorité-importante) et des [indices visuels à reprendre](../plateau/passages.md#sous-le-palais-de-fer-noir). La salle blanche et le bloc veiné restent avec le souterrain. La cour du palais reste au programme.
+
+**Assistant.** Branche de décor avancée sur la base documentaire `6d6960e` sans changement de jeu provenant d’une autre équipe. Les 255 images consultées au premier point d’étape étendu comprennent 54 vues du 001. Les 108 liens correspondants des fiches de source et d’étage désignent les bonnes images. Le [contrôle de fonds](../../outils/audit/references.py) repère les ajouts pour les prochaines lectures. Reprise de la [prairie et des hauteurs](../plateau/terrain.md#la-corniche-au-couchant) et du [bois de la tour](../plateau/flore.md#prairie-et-bois-de-la-tour). Contrôles de proximité sur PC, en tâche de fond.
+
+**Utilisateur.** Montrer une scène emblématique déjà terminée pour juger la qualité obtenue et poursuivre la réalisation des autres lieux.
+
+**Assistant.** Première vue de la corniche au couchant, avec le bassin et le bois vus depuis le sol. Les captures viennent du jeu en Équilibré.
+
+**Utilisateur.** À chaque présentation, montrer la référence et le travail côte à côte.
+
+**Assistant.** Les quatre exemples fournis sont placés en regard des captures. Les prochaines comparaisons afficheront à gauche l’image source privée et à droite le jeu, à échelle d’affichage égale, avec le point de vue et les écarts visibles. Les images du corpus restent dans leur stockage privé.
+
+**Utilisateur.** La première comparaison ne satisfait pas la demande. Les motifs existent mais les lieux restent difficiles à reconnaître. Les agencements et les angles empêchent de retrouver les plans. La qualité est insuffisante. Poursuivre les travaux.
+
+**Assistant.** Réouverture de la corniche, de la cascade, de la prairie et du bois. Les contrôles techniques du premier essai conservent leur portée limitée aux appuis et à la circulation.
+
+**Utilisateur.** Retrouver réellement chaque scène et en faire un point d’intérêt. Rechercher une finition spectaculaire pour toutes les références retenues et tous les lieux emblématiques des étages successifs.
+
+**Assistant.** Extension des [critères de direction](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) aux cent étages. Les données de cadrage des points d’intérêt du 001 seront disponibles pour le lot cartographique distinct.
+
+**Assistant.** La grande verticale de la prairie au couchant est difficile à concilier avec l’emplacement retenu pour la tour. Proposer au propriétaire de retrouver cette silhouette avec un soutien du décor.
+
+**Utilisateur.** Ajouter ce pilier de décor et retrouver la silhouette du plan.
+
+**Utilisateur.** Des piliers pourraient aussi se trouver sur tout le pourtour de chaque étage et parfois à l’intérieur. Inscrire leur répartition en priorité mineure.
+
+**Assistant.** [Reprise du soutien de l’ouest et étude des autres implantations](../atelier/feuille-de-route-001.md#piliers-de-soutènement--backlog-mineur-du-29-décembre-2026). La localisation et la fonction des autres supports restent à vérifier.
+
+**Utilisateur.** Pendant son absence, décider en autonomie et garder des ressources pour les agents qui travaillent en parallèle. Le plaisir de découvrir le résultat reste décisif.
+
+**Assistant.** Poursuite des comparaisons deux à deux et du contrôle des approches sur le 001, en arrière-plan.
+
+**Assistant, reprise à 10 h 45 UTC.** Lecture du plan commun dans la branche `decors/001-lieux-emblematiques`. Le lot est limité aux décors du 001, à leurs repères et à la comparaison privée. La synchronisation demandera de conserver ensemble les consignes, le journal, la fiche des passages et le guide des outils. Le moteur commun, la carte jouable et la livraison publique restent chez l’intégrateur. Les appuis et les reliefs du 002 restent à leur branche.
+
+**Assistant, 29 décembre, vers 11 h 38 UTC.** Envoi de deux comparaisons de la Cité et extension de la consultation privée aux 281 images du moment. Douze ajouts sans nouveau repère sur le 001.
+
+**Utilisateur.** Après examen des deux paires, signale que des différences importantes demeurent entre les images de l’animé et la place dans le jeu.
+
+**Assistant.** Réouverture conjointe de l’allée et de la place du palais. Revoir la silhouette au-dessus de la porte, les marches, la profondeur des embrasures, la taille et la matière des colonnes, l’éclairage du buis, le tombé des plantes et les dalles. Conserver les angles témoins de cet envoi pour documenter les écarts et les corrections.
+
+**Utilisateur, 29 décembre, vers 11 h 54 UTC.** Les différences auraient dû être repérées sans son intervention. Demande de refaire la revue de l’existant et d’appliquer la même exigence à toutes les constructions futures.
+
+**Assistant.** Réexamen des lieux déjà montrés. Inscription de la [contre-vérification visuelle](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) avant chaque remise. La conformité technique et la reconnaissance artistique ont deux conclusions distinctes.
+
+**Assistant, 29 décembre, vers 12 h 51 UTC.** Envoi de la plongée sur l’horloge et du contrechamp de la stèle côte à côte avec leurs références. [Relecture de la place](../plateau/bati.md#place-et-galerie--nouvelle-lecture-après-le-retour-du-propriétaire) en perspective de promenade et avec un objectif à décentrement dans l’outil de visite. Les profils de bronze, les coupes d’arcades, les coupoles et le buis ont été repris. Contrôles de marche sur les paliers, le ressaut, les abords et les points de vue. Des écarts de perspective et de lumière demeurent. La nouvelle [vue du bassin et de la place dans l’épisode 14 à 14 min 50 s](https://github.com/goldaj/aincrad-visual-references/blob/b38e90c77f993fae5f0ab62bba7cd6f18d47e0d5/etages/001/anime/AJ14-0890000-cite-bassin-et-place-vue-fin.jpg) est ajoutée au chantier de l’axe sud.
+
+**Assistant, 29 décembre, vers 13 h 37 UTC.** Lecture des quatre ajouts à la [révision du corpus](https://github.com/goldaj/aincrad-visual-references/tree/27e5e8fed3cc8a50e8a425556fc047bb6ec290d5). Les vues de la destruction, du sommet et du disque isolé ne changent pas les 55 références du 001. Sur les 293 images présentes, le contrôle du catalogue et la lecture visuelle sont distincts. Reprise de la [promenade sud et des deux plongées](../plateau/bati.md#de-la-promenade-sud-au-palais--deux-plongées-du-29-décembre-2026). Le contrôle supplémentaire porte sur l’avenue, le retour sous l’arc du belvédère et l’îlot ouest. Les réserves de perspective et de densité sont maintenues. La vue rapprochée du marché sera travaillée sur le côté est de l’avenue, dans l’emprise du repère de l’arche. Les anciens étals entraient dans la tour. Aucune modification du plan partagé.
+
+**Utilisateur, 29 décembre, vers 14 h UTC.** Demande une estimation du travail en cours.
+
+**Assistant.** Estimation de 40 % pour cette passe. Sur les 55 vues examinées du 001, neuf concernent le souterrain reporté et cinq le socle ou les cartes. Les 19 couples alors consultables correspondaient à 14 des 41 plans de décor, plusieurs montrant le même lieu sous un autre angle. La part estimée comprend la préparation et les reprises en cours.
+
+**Utilisateur.** Confirme la poursuite du travail.
+
+**Assistant.** La [rue aux auvents et le comptoir](../plateau/bati.md#la-rue-aux-auvents-et-le-comptoir-sous-la-toile-bleue) ont porté la comparaison à 21 couples pour 16 sources distinctes. Les ombres et la lecture à deux angles sont contrôlées dans la même rue. Les ajustements locaux de lumière restent dans les décors du 001. La carte et la livraison communes restent hors du chantier.
+
+**Utilisateur, 29 décembre, vers 14 h 17 UTC.** Confirme son absence et demande la poursuite en autonomie sans sollicitation, y compris après une éventuelle interruption de quota.
+
+**Assistant.** Maintien du travail en arrière-plan, des sauvegardes par petits lots sur la branche du 001 et de la réserve demandée.
+
+**Utilisateur, 29 décembre, vers 14 h 23 UTC.** Annule la réserve de 3 % précédemment demandée pour terminer le chantier. Souhaite une reprise à 2 h en cas d'épuisement du quota.
+
+**Assistant.** Poursuite de la séance en autonomie, avec sauvegardes par lots. Aucune relance automatique programmée.
+
+**Assistant.** Sur `decors/001-lieux-emblematiques`, le [passage haut, les grilles et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits) se rejoignent depuis les rues de la Cité. Neuf nouveaux cadrages donnent 30 rapprochements locaux pour 25 images distinctes. Les limites de la comparaison sont notées sur place. La boucle du puits reste dégagée dans les deux sens. Aucun changement de carte, de moteur commun ou de version distribuée.
+
+**Assistant.** L'[allée de l'église et les deux tables](../plateau/bati.md#les-trois-roses-et-les-deux-tables) portent la comparaison à 34 couples pour 28 sources. La porte de côté et le lien à pied entre les salles sont des choix de conception. Entrée et retour contrôlés dans la promenade. La reconstitution des deux pièces ne donne aucun accès au souterrain du palais.
+
+**Utilisateur, 29 décembre, vers 16 h 43 UTC.** Réaffirme le périmètre exclusif du plateau 001. Un autre agent traite le suivant.
+
+**Assistant.** Urbus appartient au 002. L’atelier des lieux emblématiques reste limité au premier plateau dans sa branche et son export propres. La carte et l’intégration commune gardent leurs responsables.
+
+**Utilisateur, vers 16 h 45 puis 16 h 46 UTC.** Souhaite juger trois vues en cours pendant les travaux. Demande à les voir ici sur son téléphone, chacune en regard du plan de l’animé.
+
+**Assistant.** Retient le déversoir au couchant, les auvents et l’allée de l’église. Envoie les trois couples à la conversation, référence à gauche et jeu à droite. Reprend dans la passe les arbres de la vallée et du parvis ainsi que la découpe des ombres du marché. Les images de travail restent hors du dépôt public.
+
+**Utilisateur, vers 16 h 48 UTC.** Souhaite les trois mêmes captures en Élevé ou en Ultra et s’interroge sur la capacité du PC.
+
+**Assistant.** Trois vues réalisées dans la scène 3D en Ultra, présentées avec l’image correspondante de l’animé. Une attente fixe laissait des ombres portées sur un sol sans arbres. L’outil de visée vérifie désormais la fin des chargements. Les prises de vue ponctuelles ne renseignent pas la fluidité de la marche.
+
+**Assistant.** Reprise des deux prés de l’ouest. Les [quatre horizons et la traversée](../plateau/terrain.md) et les [lames d’herbe](../plateau/flore.md#luzerne-et-épis-au-couchant) sont visibles depuis le sol. Deux nouveaux couples présentés en Ultra, soit 36 rapprochements pour 30 images distinctes. Les différences de pente, de végétation et de silhouette sont consignées avec les vues. Les 45 sondes de parcours et d’appui ne valent pas validation artistique.
+
+**Assistant.** La [trouée du bois de la tour](../plateau/flore.md#les-quatre-fourches-du-bois-de-la-tour) porte la série à 37 comparaisons pour 31 plans distincts. La vue à hauteur des yeux est présentée en Ultra. Les quatre attaches de branches et les 29,42 m d’approche et de traversée ont été vérifiés. Les correspondances de silhouettes et les écarts de végétation restent à apprécier séparément.
+
+**Assistant.** Sur le 001, les trois plans du [jardin et du porche de Tolbana](../plateau/bati.md#le-jardin-et-le-porche-de-tolbana) portent la série à 40 rapprochements pour 34 images distinctes. Les fichiers de comparaison restent locaux. Deux prises à hauteur d’œil et une vue d’ensemble en vol ont été vérifiées en Ultra. Les plans du passage et du couchant complètent la place sans attribuer au dessin une certitude géographique supplémentaire.
+
+**Utilisateur, vers 19 h 02 UTC.** Demande de refaire les captures en Équilibré. Relève le coût inutile de l’interprétation donnée à sa demande d’Ultra.
+
+**Assistant.** Revient à Équilibré pour les prises du 001 et réserve le profil supérieur à une demande ponctuelle. L’exigence de fidélité du décor reste la même.
+
+**Utilisateur, vers 19 h 06 à 19 h 11 UTC.** Souhaite recevoir les trois comparatifs dans le fil et pouvoir les télécharger depuis un téléphone. La présentation par chemins locaux ne lui permettait pas de récupérer les fichiers.
+
+**Assistant.** Trois paires en Équilibré, référence à gauche et jeu à droite, sont à disposition du propriétaire sur une branche de transfert de son dépôt privé. Les trois JPG du ZIP distant ont été vérifiés après téléchargement. Ils n’entrent ni dans les sources du jeu ni dans ses exports. Les références de travail restent celles des fiches et le contrôle du manifeste reste indépendant.
+
+**Utilisateur, vers 19 h 19 UTC.** Demande de poursuivre le travail.
+
+**Assistant.** Le [théâtre de Tolbana](../plateau/bati.md#sous-les-volutes-du-théâtre-de-tolbana) porte la série à 42 comparaisons pour 36 images distinctes. Les deux plans de l’épisode 2 partagent un angle de visite. La dépose au sol se fait dans l’orchestre et le cadrage d’ensemble en vol. L’escalier médian et la seconde traversée sous la tribune sont des choix de promenade.
+
+**Assistant.** Cinq cadrages du [niveau 20 de la tour du 001](../plateau/passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) rejoignent les comparaisons. Les trois vues à hauteur d’œil et les deux plongées utilisent la même géométrie. Le passage de l’obscurité à la couleur est une interprétation réversible du récit pour la promenade. Sur les 55 références du 001, 41 sont désormais rapprochées du jeu dans 47 paires. Restent à part les quatre plans de carte, le dessin du socle à bras et les neuf plans du souterrain différé. Cette couverture ne vaut pas validation visuelle du propriétaire.
+
+**Assistant.** La seconde lecture des lieux du 001 commence par les [Sources](../plateau/terrain.md#deuxième-lecture-des-sources). Les deux berges restent accessibles après éclaircissage des prés. Les cinq comparaisons locales ont été remplacées après contrôle en Équilibré. La capture de la cascade envoyée au téléphone conserve la version d’étape antérieure.
+
+**Assistant.** Le [parvis du Fer Noir](../plateau/bati.md#relire-le-parvis-depuis-le-dallage-et-depuis-le-ciel) a été repris depuis les deux images pointées par le propriétaire. Le contrôle a ensuite porté sur la stèle, les travées du palais, la galerie et la tour-horloge. Neuf comparaisons locales ont été remplacées. Les écarts encore lisibles sur la vue de biais et les sorties latérales sont consignés dans la fiche.
+
+**Assistant.** Sur le [front méridional de la Cité](../plateau/bati.md#ateliers-coursives-et-retombées-vers-le-lac), la comparaison à deux distances a conduit à resserrer les îlots par des ateliers et des auvents, à relever les arcades côté jardin et à distinguer la lumière au sommet de la vigie. Les retours au sol ont révélé un émail masqué par son support. La coupe impose de préserver la coiffe initiale sous la voûte. Les deux vues en vol sont reprises dans la comparaison locale. Aucune nouvelle surface ou entrée sur le socle.
+
+**Assistant.** Sur les deux plans du marché du 001, reprise des comptoirs, de la banne de lin, du store bleu, des jarres et de leurs ombres. Le passage entre les boutiques est contrôlé à pied et en sens inverse. La [fiche du marché](../plateau/bati.md#la-rue-aux-auvents-et-le-comptoir-sous-la-toile-bleue) distingue les accessoires lus à l’image des détails proposés. Le plan commun reste à son responsable.
+
+**Assistant.** Sur le [passage haut et la cour](../plateau/bati.md#la-grille-le-passage-haut-et-la-cour-du-puits), recalage de la grille, des baies et de la vue du frêne du 001. Les fenêtres du soir et les huit regards de jour ont été revus par paires. Le repositionnement de la vue à pied a conduit à rejouer le circuit de la loggia dans les deux sens. Les branches ont été raccourcies après avoir repéré une pénétration du mur est dans les deux modèles proches.
+
+**Assistant · nuit du 29 au 30 décembre 2026, heure locale.** Sur la branche du décor 001, nouvelle confrontation de [l’allée et du coude vers le vestibule](../plateau/bati.md#les-trois-roses-et-les-deux-tables) à la façade de l’épisode 12 et à la marche. Les guichets se font face et les arbres s’écartent des portails. Un feuillage gênait la vue malgré le passage du joueur. Deux outils de l’atelier relient désormais des points de l’image à la géométrie et contrôlent les débordements de triangles le long d’un chemin. Les instructions de rendu et les commandes donnent le contrôle à reprendre.
+
+**Assistant · 30 décembre 2026.** Reprise des [deux tables de l’église](../plateau/bati.md#les-services-revus-le-30-décembre-2026). La plongée du réfectoire est resserrée sur les bords des nappes et la paire de supports. L’angle de marche est conservé. Nouvelle fabrication du service, des pains, des garnitures et du bougeoir, avec contrôle du dégagement entre les couverts. Le salon, la plongée et la vue à pied ont été rapprochés des deux plans de l’épisode 12.
+
+**Assistant · 30 décembre 2026.** Reprise de la [place de Tolbana](../plateau/bati.md#sous-le-tilleul-et-au-bord-du-massif--30-décembre-2026) et de ses deux détails. Même jardin depuis le bassin, le porche, la plongée sur la place et la vue haute du jardin au couchant. Les deux anciennes mottes ont cédé la place aux contours maillés, avec contrôle du support des plantes. Le retour par le chemin du col reste libre. Le lot conserve la vue de marche en complément de la plongée. Les 298 images disponibles à cette relecture ont été parcourues. L’ajout depuis la précédente relecture concerne un autre plateau et le corpus du 001 reste de 55 images.
+
+**Assistant · 30 décembre 2026 · La prairie occidentale et la trouée.** Les quatre îles de la prairie suivent des courbes différentes entre la lèvre et la pointe. Les deux hauteurs extrêmes, les dessus et leurs appuis restent au même endroit. Reprise des semis, des reflets, des bandes d’ombre sur les hêtres et de l’herbe rase près de la piste. Les 28 contrôles ciblés des regards, des îles et du retour passent. Les trois rapprochements de la [prairie](../plateau/terrain.md) et du [bois](../plateau/flore.md) ont rejoint la sélection en Équilibré à 1 600 × 900. Le contrôle visuel conserve des écarts sur la densité des massifs, l’inclinaison de la tranche et l’éclat des intervalles forestiers.
+
+**Assistant · 30 décembre 2026 · Dernier rang du théâtre de Tolbana.** Deux plans de l’épisode 2 ont été revus devant la même travée. Quatorze assises en profondeur, raccord au-dessus de la voûte, quatre chapiteaux au premier plan et nouvelle visée. L’outil de projection accepte une banque tournée. Le trajet à pied passait malgré un écart de 4,36 m en arrivée directe. Le profil de dépose du 001 reprend maintenant les données du [théâtre](../plateau/bati.md#voir-les-quatre-chapiteaux-et-rejoindre-le-dernier-rang--30-décembre-2026). Les 59 contrôles locaux passent. Le projet partagé, la carte, le déplacement général du personnage et les autres plateaux restent hors du lot de visite.
+
+**Assistant · 30 décembre 2026.** Reprise des [cinq vues de la nef](../plateau/passages.md#du-vestibule-au-revers-du-trône--30-décembre-2026). La visite a révélé une paire de colonnes trop sombre et un raccord visible entre verrière et retombées. Les tirants, les plombs, les entrelacs en relief, les filets du seuil et les deux visées les plus obliques ont été repris. Contrôle depuis le joueur en Équilibré et 78 appuis sur le niveau 20 de la tour du 001. Les dix-neuf autres banques et le plan de la tour restent identiques.
+
+**Assistant · 30 décembre 2026.** [Retour sur les Sources](../plateau/terrain.md#dernier-raccord-au-couchant--30-décembre-2026). Les cinq regards ont été repris avec les déplacements et la lumière de la visite. La berge des Miroirs se lit dans le couchant. Les deux médaillons passent au nord et la coupe de l’aqueduc s’effile sous la vasque. Le croissant rentre dans la visée de la chute. L’impact se projette encore un peu bas. Les 28 appuis, dont le retour et les passages au-dessus et sous les jardins, sont conformes. Correction de la vitesse horizontale dans la fiche à partir des cotes effectivement utilisées.
+
+**Assistant · 30 décembre 2026.** [Reprise du portique et de la stèle](../plateau/bati.md#les-deux-retours-et-la-stèle--30-décembre-2026). Les neuf vues de la visite ont été relues. La seconde file de la galerie se détache et la balustrade reste continue. Le déplacement des deux bornes rend le cartouche lisible depuis la place. Une marche latérale bloquait le joueur malgré le contrôle de l’itinéraire vu de haut. Les deux bordures sont maintenant biseautées et les 34 sondes passent. La différence de hauteur apparente du dôme depuis la stèle et les écarts de matière restent dans la fiche.
+
+**Assistant · 30 décembre 2026.** [Retour sur les ferrures et le puits](../plateau/bati.md#ferronnerie-et-puits--30-décembre-2026). La plongée sur les six fers retrouve la diagonale de la tablette. La reprise des étages en surplomb dégage les fenêtres et resserre la vue sur le ciel. La cour retrouve le joint décalé des deux rangs de la margelle et la continuité de la courtine derrière les trois fenêtres. Les neuf comparaisons de la visite ont été relues en Équilibré. Les 33 sondes des deux trajets aboutissent. Les messages intermédiaires de la reprise du palais sont conservés partiellement, sans reconstituer les échanges manquants.
+
+**Assistant · 30 décembre 2026.** [Retour sur les deux vues aériennes du Départ](../plateau/bati.md#du-jardin-aux-toits--30-décembre-2026). Les 1 166 implantations précédentes sont conservées et 522 ateliers s’ajoutent le long de l’axe du jardin. Les trois îlots se différencient au niveau de la rive. L’auvent qui traversait un tilleul est corrigé. Les cinq angles ont été relus dans la visite jouable sur PC. La coupole, les rues et l’horizon conservent les écarts indiqués dans la fiche. Le bord du socle reste inchangé.
+
+**Assistant · 30 décembre 2026.** [Retour sur la place de Tolbana](../plateau/bati.md#de-la-toile-carmin-à-la-vasque--30-décembre-2026). J’ai repris la perspective de la place, les fenêtres, les pignons et la coupe de la bordure. Le voile de jour masquait les remous dans la vasque. Le reflet nocturne des herbes traversait les branches basses. Les deux défauts ont été corrigés. Les cinq angles ont été relus depuis la promenade. Le buis isolé reste en retrait pour laisser le chemin du col libre.
+
+**Assistant · 30 décembre 2026.** [Retour sur les trois angles de l’ouest](../plateau/terrain.md#les-trois-angles-du-vallon--30-décembre-2026). Une petite coupe à gauche de la corniche porte le croissant qui se perdait au loin. La promenade passe dessus et dessous. J’ai repris la visée des trois plans en suivant le pilier, le soleil et la trajectoire de l’eau, puis relu les deux approches à pied. Les cimes, la place du Fanal et les beffrois diffèrent encore du dessin. La répartition générale des jardins et piliers reste au rang mineur.
+
+**Assistant · 30 décembre 2026.** [Remise de la visite PC du 001](../plateau/revue.md#visite-des-lieux-emblématiques-du-001) sur `decors/001-lieux-emblematiques`. Les 47 stations, dont 31 à pied, montrent les 41 plans retenus et proposent sept angles complémentaires. La visite utilise les commandes et les appuis du jeu dans une copie distincte. Les contrôles techniques du parcours et du lancement Windows sont passés. La direction retient ce lot pour essai et conserve les réserves de ressemblance dans la revue. Le propriétaire n’a pas encore donné son avis sur cette passe. Les 21 identifiants de carte et leurs points d’approche sont prêts pour l’agent d’intégration. La carte, le plateau supérieur et la diffusion commune restent sous sa responsabilité.
+
+**Assistant · 30 décembre 2026.** Le lecteur local compare les prises du jeu en Équilibré à 1 600 × 900. Après le nouvel examen des 298 images du fonds, j’ai remplacé les trois doubles captures du téléphone par les mêmes vues du parcours achevé. Leur archive privée contient uniquement la cascade, le marché et l’église. Le téléchargement a été contrôlé. L’accès depuis le téléphone n’a pas été observé.
+
+**Assistant · 30 décembre 2026.** [Transmission à l’intégration](../atelier/feuille-de-route-001.md#remise-des-décors-du-001-à-lintégration--30-décembre-2026). Les nouveautés documentaires de `main` sont reprises dans la seule branche de décors du 001. La section consacrée au souterrain différé a été déplacée sans modification parmi les passages du premier plateau afin de laisser libre la suite des abords du plateau supérieur. Les deux fins de journal restent à rapprocher lors de l’intégration du chantier voisin.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

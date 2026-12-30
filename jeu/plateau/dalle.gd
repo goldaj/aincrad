@@ -31,6 +31,7 @@ const PROFIL:=[
 var monde: Node3D
 var ciel:=MeshInstance3D.new()
 var plafond:=ShaderMaterial.new()
+var lumieres:=preload("res://plateau/ambiances.gd").new()
 var rebord:=ShaderMaterial.new()
 var bandeau:=ShaderMaterial.new()
 var corniche: ArrayMesh
@@ -68,6 +69,8 @@ func initialiser(lieu: Node3D) -> void:
 	ciel.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 	ciel.extra_cull_margin=16.
 	add_child(ciel)
+	add_child(lumieres)
+	lumieres.creer(monde.ambiance.bruit)
 	armature=_profil()
 	corniche=_corniche()
 	bandeau.shader=preload("res://plateau/corniche.gdshader")
@@ -195,6 +198,7 @@ func regler(o: Dictionary) -> void:
 	rebord.set_shader_parameter("qualite",Portees.niveau(o))
 	bandeau.set_shader_parameter("limite",horizon)
 	bandeau.set_shader_parameter("plein_detail",Portees.portee_shader(detail))
+	lumieres.regler(o,monde.ambiance.soleil.global_basis.z)
 	for m in [plafond,rebord,bandeau]:
 		m.set_shader_parameter("soir",o.soir)
 		m.set_shader_parameter("soleil",monde.ambiance.soleil.global_basis.z)
@@ -241,6 +245,7 @@ func _sous_face(p: Vector2) -> void:
 
 func suivre(oeil: Vector3, _pied: Vector3, force:=false) -> void:
 	ciel.visible=oeil.y<104.
+	lumieres.suivre(oeil)
 	if not force and regard.distance_squared_to(oeil)<484.: return
 	regard=oeil
 	var p:=Vector2(oeil.x-CENTRE.x,oeil.z-CENTRE.z)

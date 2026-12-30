@@ -241,6 +241,60 @@ def versant(x, z):
     return 9.3 * lisse((1.-crete)/.91) + 2.71 * lisse(1.-epaule)
 
 
+def collines_ouest(u, v):
+    """Croupes herbeuses du 001 en coordonnées du joueur. Appui compact C1."""
+    # Chaque épaule mourant horizontalement, les secteurs hors du tracé et
+    # les sols porteurs du bassin et des grandes aiguilles restent identiques.
+    croupes = np.zeros(np.broadcast_shapes(u.shape, v.shape), dtype="f4")
+    for x, z, w, d, h, a in (
+        (-1261, 1426, 201, 111, 29.6, -.43), (-1345, 1594, 137, 161, 17.83, .4),
+        (-1049, 1522, 124, 156, 17.3, .36), (-984, 1681, 102, 80, 14.06, -.26),
+        (-1245, 1862, 179, 147, 30.71, .21), (-1007, 1954, 121, 92, 14.55, .81),
+        (-848, 1426, 186, 128, 18.54, .48), (-701, 1553, 111, 118, 11.48, -.6),
+        (-633, 1343, 97, 166, 14.4, .608), (-457, 1378, 118, 103, 11.95, .19),
+        (-509, 1711, 141, 72, 6.83, -.08), (-365, 1675, 101, 57, 5.94, .36),
+        (-284, 1545, 76, 64, 4.77, .35), (-449, 1912, 131, 95, 6.42, -.14),
+        (-274, 1916, 74, 81, 4.89, -.73),
+        # Les trois plans de la trouée de lumière. L'échine la plus proche
+        # coupe la lisière des collines, le pli nord reste à l'arrière.
+        (-1222, 1196, 265, 150, 43.1, -.56), (-1012, 1185, 147, 106, 20.86, .174),
+        (-1432, 1285, 163, 205, 41.16, -.71), (-1475, 1529, 128, 192, 34.18, -.56),
+        # Les sommets de l'arrière-plan s'étagent en profondeur. Laisser
+        # entièrement libre le vallon où les deux flèches traversent les prés.
+        (-1331, 1376, 148, 127, 14.24, -.813), (-1080, 1294, 176, 88, 14.82, -.52),
+        (-1146, 1337, 86, 108, 13.42, -.092), (-1011, 1282, 109, 71, 16.25, .038),
+        (-903, 1258, 151, 129, 23.79, -.054), (-812, 1275, 195, 169, 43.34, .29),
+        (-782, 1278, 114, 125, 16.894, .313), (-713, 1280, 97, 121, 13.43, .29),
+        (-1333, 1606, 139, 162, 12.62, .189), (-1129, 1496, 134, 83, 11.87, .291),
+        (-1196, 1658, 94, 95, 14.17, .624), (-1108, 1696, 73, 89, 11.78, .553),
+        (-1157, 1640, 142, 106, 10.281, -.523), (-1006, 1572, 115, 64, 8.44, .134),
+        (-1242, 1844, 175, 75, 12.98, .704), (-1301, 1820, 106, 143, 9.612, .472),
+        (-1215, 1586, 135, 80, 19.1, -.88), (-1152, 1771, 142, 65, 24.44, -.018),
+        (-1026, 1799, 82, 59, 9.56, .96), (-1030, 1594, 151, 59, 8.19, -.46),
+        (-961, 1427, 136, 88, 17.12, -.531), (-755, 1439, 112, 90, 14.56, .342),
+        (-718, 1600, 91, 52, 9.63, -.381), (-787, 1545, 119, 71, 10.384, .357),
+    ):
+        dx, dz = u - x, v - z
+        p = dx*math.cos(a)+dz*math.sin(a)
+        q = dz*math.cos(a)-dx*math.sin(a)+.045*d*np.sin(p*(3./w))
+        bosse = np.maximum(0., 1.-(p/w)**2-(q/d)**2)
+        croupes += h*bosse*bosse
+    # Un vallon sépare le pied de la Luciole de l'échine nord. La rive du
+    # bassin est modelée ensuite à partir du même contour que la nappe.
+    # Le retour du coteau reste sous le lit incliné du soubassement.
+    emprise = np.hypot(u+1302., v-1677.9)
+    croupes *= .689+.311*lisse((emprise-49.)/51.)
+    gorges = np.hypot((u+1001.)/88.,(v-1699.)/69.)
+    croupes *= .117+.883*lisse((gorges-.396)/.539)
+    # Les crêtes les plus au nord rejoignent le relief commun sans marche.
+    croupes *= lisse((v-1104.)/124.)
+    # Conserver la berge du bassin et les cinq bouquets minéraux.
+    from escales import AIGUILLES, BASSIN
+    for x, z, r in [(*BASSIN[:2], 62.), *AIGUILLES]:
+        x, z = local(x, z)
+        croupes *= lisse((np.hypot(u-x, v-z)-r-8.)/35.)
+    return croupes
+
 def relief(masque):
     base = atlas()
     raccord = talus(masque)
@@ -270,6 +324,11 @@ def relief(masque):
                 .53 * np.cos(x * .067 + z * .038))
         bois_ouest = np.exp(-((x + 2790) / 480) ** 2 - ((z - 755) / 673) ** 2)
         h += bord * libre * (.165 * rythme + (.45 + .85 * bois_ouest) * onde) * (1 - .93 * route)
+        if v.max() > 1100 and v.min() < 2280:
+            h += collines_ouest(u, v)
+        if v.max()>1685 and v.min()<2295:
+            from coteaux_ouest import ondulations
+            h+=ondulations(u,v)
         if v.max() > -1830 and v.min() < -1757:
             h = epaulement(u, v, h)
         if z.max() > 2270 and z.min() < 2600:
@@ -307,6 +366,31 @@ def save_bin(path, a):
     path.write_bytes(zlib.compress(memoryview(np.ascontiguousarray(a)), 6))
 
 
+def sente_ouest(masque):
+    """Trace de terre dans l'herbe du 001. Elle n'aplanit pas les coteaux."""
+    # Du chemin entre Cité et vallon à la dernière haie. Les deux lectures du
+    # terrain (pied et couvert) partagent cette usure. Les routes restent fixes.
+    axe = [(-203,1807.6),(-201.3,1789),(-199.6,1766),(-193,1747),
+           (-189,1722),(-192,1699),(-201,1684),(-216,1675),
+           (-229,1671),(-254,1666),(-273,1660),(-284,1654),
+           (-300,1642),(-327,1629),(-348,1621),(-373,1617),(-385,1613)]
+    def pixel(x, z):
+        return math.floor((x - ORIGINE[0]) / PAS), math.floor((z - ORIGINE[1]) / PAS)
+    for k, ((a, b), (c, d)) in enumerate(zip(axe, axe[1:])):
+        i, j = pixel(min(a,c)-5, min(b,d)-5)
+        l, m = pixel(max(a,c)+5, max(b,d)+5)
+        x = (np.arange(i, l)+.5)*PAS + ORIGINE[0] - a
+        z = (np.arange(j, m)[:,None]+.5)*PAS + ORIGINE[1] - b
+        dx, dz = c-a, d-b
+        t = np.clip((x*dx+z*dz)/(dx*dx+dz*dz), 0., 1.)
+        dist = np.hypot(x-dx*t, z-dz*t)
+        r = 1.8 + .33*np.sin(.32*x+.178*z+k)
+        passage = lisse((r+.98-dist)/1.96)*lisse((len(axe)-1-k-t)/2.5)
+        # La voie de terre se perd dans le pré avant le premier col.
+        # Son empreinte résiduelle étroite continue à guider le marcheur.
+        passage *= 1. - .916*lisse((z+b-1724.)/33.6)
+        masque[j:m,i:l,0] = np.maximum(masque[j:m,i:l,0], np.rint(247*passage))
+
 def construire():
     print("Voirie et ombres du plateau", flush=True)
     masque = np.zeros((N, N, 4), "u1")
@@ -318,6 +402,7 @@ def construire():
     from eaux import creuser
     eau, plein_lac = creuser(h, masque)
     entailler(h)
+    sente_ouest(masque)
     print("Compression des grilles", flush=True)
     save_bin(MONDE / "plateau_sol.bin", h)
     save_bin(MONDE / "plateau_sol_rgba.bin", masque)

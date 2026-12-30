@@ -64,6 +64,15 @@ vec3 teinte_petales(vec2 pied, float germe, vec4 pres, vec4 biome) {
 // Le premier roman relève des herbes rougies à l’ouest. Garder les
 // revers au vert et relever la part ambrée des pointes dans le couchant.
 vec3 couchant_prairie(vec2 lieu, vec3 herbe, float heure, float eclaire) {
+	// La prairie occidentale s'éclaircit vers la petite ligne de crête.
+	// L'effet est attaché au champ et s'éteint au couchant.
+	vec2 champ=(lieu-vec2(-244.,1662.))/vec2(361.,248.);
+	float jardin=(1.-smoothstep(.279,1.,dot(champ,champ)))*(1.-smoothstep(.09,.85,heure));
+	if (jardin>.0) {
+		float e=smoothstep(.094,.92,eclaire);
+		vec3 frais=mix(vec3(.69,1.26,1.08),vec3(.923,1.687,1.465),e);
+		herbe*=mix(vec3(1.),frais,jardin*smoothstep(.02,.356,eclaire));
+	}
 	if (heure<.03) return herbe;
 	vec2 d=(lieu-vec2(-290.,1777.))/vec2(998.,914.);
 	float p=(1.-smoothstep(.38,1.14,dot(d,d)))*smoothstep(.246,1.,heure);
@@ -85,6 +94,8 @@ vec3 nuances_flore(vec3 couleur, vec2 pos, vec4 densites_flore, vec3 pre, vec4 m
 	accord += vec3(-.223, -.158, .366) * milieu.y;
 	accord += vec3(-.278, -.16, .014) * milieu.z * (.34 + .66 * bosquet);
 	accord += vec3(-.114, -.082, .205) * milieu.w;
+	vec2 trouee=(pos-vec2(2854.,-3918.))/vec2(98.,212.);
+	accord*=mix(vec3(1.),vec3(.514,.981,1.342),1.-smoothstep(.057,.989,dot(trouee,trouee)));
 	vec3 vegetal=couleur * mix(vec3(1.), accord, gazon);
 	float valeur=dot(couleur,vec3(.39,.526,.084));
 	vec3 lande=mix(vec3(.836,.737,.573),vec3(.978,.772,.581),pre.x)*(.046+.89*valeur);

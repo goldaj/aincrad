@@ -32,6 +32,84 @@ python -B outils/aincrad.py --carte $carte extraire --lieu urbus --cote 250 --so
 
 Le [descripteur 002-v1](../docs/cartes/002-v1/atelier.json) précise les types d’emprises circulaires, la hauteur locale des raccords et le diamètre du fût. Les [pinceaux, motifs, grilles et générateur de galeries](cartographie/) sont indépendants des noms de lieux. Le [guide de fabrication](../docs/cartes/002-v1/fabrication/README.md) indique ce qui reste propre à chaque édition.
 
+## Cadrer un lieu emblématique
+
+Le [contrôle des références](audit/references.py) travaille en lecture seule sur le fonds privé local. Avec Python 3.10 ou plus récent et Git, fixer `$fonds` à sa racine. Remplacer la révision par celle de la dernière lecture complète ou omettre `--depuis` pour le premier passage.
+
+```powershell
+python -B outils/audit/references.py $fonds --etage 001 --depuis b3e671e
+python -B outils/plateau/cadrage.py corniche_55 --fov 55 --decentrement .91 --point -848 61.9 1685.78 --point -842.685 1.63 1689.07
+python -B outils/plateau/cadrage.py corniche_55 --fov 55 --decentrement .91 --plan .66941953 .40035592 61.9
+python -B outils/plateau/cadrage.py rosaces --fov 51.6308 --glb jeu/art/bati-cypres.glb --modele Cypres_0 --origine 3832 -.89 3802 --couches 2 --impact .2525 .766 --impact .749 .763
+python -B outils/plateau/passage_libre.py jeu/art/bati-cypres.glb Cypres_ --etape 0 25.757 --etape 23.224 25.757 --etape 23.224 -1.376 --hauteur .16 2.30 --marge .71
+```
+
+- **Fonds.** Contrôler l’intégrité de tous les secteurs et vérifier les liens directs du secteur demandé dans ses fiches d’étage et de source. Les changements depuis une révision concernent tout le fonds pour retrouver aussi les déplacements de fichier. Un écart produit une erreur. Relire les vues et vérifier les légendes sur place. L’existence d’un lien ne certifie pas l’association à l’étage. Le contrôle n’écrit ni image ni galerie.
+- **Caméra.** Le [calcul](plateau/cadrage.py) lit une ligne des [positions absolues](plateau/cotes.json) ou d’une série donnée par `--serie`. Les six valeurs en mètres décrivent l’œil puis sa cible. Conserver le Y absolu pour le banc Godot avec `--altitudes=absolues`. Caler le champ vertical avec `--fov` et le rapport largeur sur hauteur avec `--format`. Valeurs initiales de 68° et 16/9. Une cible verticale ou un plan parallèle au rayon est indéterminé. Pour une vue d’architecture, reprendre `--decentrement` (fraction signée de l’inclinaison, 0 pour la perspective ordinaire et 1 pour redresser les verticales) et `--roulis` (degrés) dans les réglages de la pose.
+- **Lecture.** Avec `--point`, le coin haut gauche vaut (0, 0), le bas droit (1, 1). Des valeurs hors cadre restent utiles. La projection ne tient pas compte des obstacles. Avec `--plan`, les deux premières coordonnées repèrent une position dans l’image, la dernière fixe l’altitude choisie. Plusieurs plans peuvent expliquer la même silhouette. Comparer les cotes au sol et depuis le contrechamp. Renseigner la fiche du lieu et le [contrôle de reconnaissance](../docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
+- **Précision.** Sur la corniche, arrondir les coordonnées à quatre décimales décale l’intersection au sol de 34 cm, car le rayon est presque horizontal. Le calcul affiche huit décimales pour que les deux commandes ci-dessus retrouvent la même position au millimètre affiché. Cette précision numérique ne donne aucune cote supplémentaire sur l’œuvre.
+- **Prise fixe.** [viser.gd](plateau/viser.gd) lit une série de huit ou neuf nombres par clé. Donner les six coordonnées, le champ vertical, le décentrement puis, au besoin, le roulis en degrés. `--controle-seul` vérifie les axes sans produire d’image. Pour la surface, la [même attente de chargement](plateau/attente_visite.gd) précède les prises fixes et celles de la visite jouable. Cette attente concerne les prises de contrôle uniquement.
+- **Retrouver une surface.** `--impact U V` indique sur le maillage désigné les triangles traversés par le rayon, leur matière UV2.x, leur profondeur et la position locale. Donner `--origine X Y Z` pour un lot translaté et `--angle` pour sa rotation en degrés autour de Y, de X vers Z. Conserver l’échelle de la banque. Limiter le nombre de couches par rayon avec `--couches`. Les feuillages ajourés peuvent laisser voir les couches suivantes. Les autres modèles, le masque du matériau, le terrain et les effets optiques restent à contrôler sur la capture. L’option utilise NumPy. Le [cas des portes de l’église](../docs/plateau/bati.md#les-trois-roses-et-les-deux-tables) illustre la lecture avant et après correction.
+- **Contrôler la vue en marchant.** [passage_libre.py](plateau/passage_libre.py) teste les triangles du groupe indiqué aux trois distances dans les coordonnées locales du GLB. Fournir dans l’ordre les `--etape X Z` du trajet, la `--marge` de chaque côté et les deux cotes Y de la fenêtre libre. Chaque tronçon déborde de la marge à ses extrémités. Diviser les parcours en pente en portions de hauteur homogène. Sur une banque de végétation, les feuilles ajourées comptent comme des surfaces pleines. Le code de sortie vaut 1 s’il y a intersection. Le contrôle par l’avatar reste nécessaire pour le sol, les appuis et les autres objets.
+
+### Confronter les deux images sur le poste de travail
+
+Le [lecteur local](plateau/rapprocher.py) rapproche chaque fichier du fonds de la capture originale en jeu, à proportion constante. Les deux cadres partagent un zoom et le point visé par la souris. **Grille commune** affiche dix subdivisions de chaque côté et un réticule synchronisé. Vérifier les marges si les proportions des deux images diffèrent. Comparer les alignements, revoir les silhouettes à taille normale et finir sur les détails agrandis. Les flèches horizontales changent de paire. Les fichiers restent à leur emplacement. La page obtenue contient des chemins locaux vers les originaux et reste privée, comme le fichier de séance et les captures de contrôle.
+
+Créer hors des dépôts un fichier UTF-8 `seance.json` et un dossier `Vues` qui contient les captures. Un paquet de comparaison minimal s’écrit ainsi.
+
+```json
+[
+  {
+    "source": "AJ01-0359000",
+    "capture": "Vues/Corniche-55.png",
+    "titre": "La corniche des aiguilles",
+    "vue": "Équilibré · 55° · couchant · à pied",
+    "note": "La rive et le bois sont plus proches de l’eau. La mesure part du sentier de la corniche."
+  }
+]
+```
+
+```powershell
+python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Comparaison.html"
+```
+
+Le lecteur vérifie l’empreinte du fichier source dans le catalogue et refuse une capture prise dans le répertoire des références. Les chemins relatifs des captures partent de la séance. Consigner le champ vertical, la lumière, le profil et le mode de déplacement. Vérifier également l’approche et le contrechamp. Une comparaison directe reste nécessaire après les contrôles géométriques.
+
+### Retrouver ces angles dans le jeu
+
+[Le parcours du premier plateau](plateau/regards.json) ordonne les vues en sept chapitres. Chaque station nomme sa pose de [surface](plateau/cotes.json) ou du passage, ses images de référence, un repère V2 et la façon de l’approcher. Un même angle peut servir à deux références, comme aux gradins. Le lecteur accepte `--visite outils/plateau/regards.json`. Ajouter alors à chaque paire du fichier de séance le champ `"station": "corniche_55"` avec l’identifiant correspondant. Pour une vue de contrôle prise depuis un autre endroit, comme `"station": "iris_55"`, ajouter aussi `"complement_de": "lame_55"` avec l’identifiant de la vue principale de la même source. Le bouton **Autres angles** rend ces paires supplémentaires visibles.
+
+[Préparer la visite](plateau/preparer_regards.py) sans argument vérifie les poses et leur rattachement. Avec un répertoire neuf hors du dépôt, l’outil copie le projet sans ses caches, ajoute le [script de visite](plateau/visiter.gd) et compile les axes. L’option `--points` écrit séparément une fiche de raccord à la carte. Pour les survols, le repère au sol reste l’accès à pied. Lire la [revue du 001](../docs/plateau/revue.md#visite-des-lieux-emblématiques-du-001) pour les limites de ces rapprochements.
+
+Exemple PowerShell avec Godot 4.8, dans une session de test aux préférences isolées. Affecter à `$godot` l’exécutable console, à `$seance` un répertoire de travail privé hors dépôt et à `$fonds` la racine du fonds existant. Partir de la racine du projet. Les dossiers de la copie et de l’export et le fichier de raccord doivent être libres.
+
+```powershell
+$copie = Join-Path $seance 'Atelier'
+$jeu = Join-Path $copie 'jeu'
+$windows = Join-Path $seance 'Windows'
+$controle = (Resolve-Path outils/plateau/controle_regards.gd).Path
+python -B outils/plateau/preparer_regards.py $copie --points "$seance\Points-001.json"
+& $godot --headless --path $jeu --audio-driver Dummy --xr-mode off --import
+& $godot --headless --path $jeu --audio-driver Dummy --xr-mode off --fixed-fps 60 --script $controle -- --jouer --regards
+New-Item -ItemType Directory -Path $windows
+& $godot --headless --path $jeu --export-release Windows "$windows\Aincrad.exe"
+& ./outils/plateau/raccourcis_regards.ps1 -ProjetVisite $copie -Windows $windows
+python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Comparaison.html" --visite outils/plateau/regards.json
+```
+
+Vérifier le succès de chaque étape. Le [contrôle](plateau/controle_regards.gd) vérifie la visée, les appuis, les numéros de salle et la restitution des commandes et préférences. Pour les prises, employer un afficheur graphique isolé, sans `--headless`, au format 16/9. Ajouter après le séparateur `--` les arguments `--circuit=rue_marche,rosaces,lame_55`, `--stabilisation=33` et `"--photos=$seance\Prises"`. Chaque PNG est préfixé par le profil effectivement lu. Les [raccourcis Windows](plateau/raccourcis_regards.ps1) visent l’emplacement local de l’exécutable et se créent après l’export. Un lancement direct avec `-- --jouer --regards --regard=rosaces` mène aux cyprès. Le démarrage ordinaire reste sur la place. Conserver la visite, les images de contrôle et la page de comparaison à part de toute livraison publique.
+
+### Contrôler une matière
+
+[Nuances](plateau/nuances.py) lit directement les originaux avec NumPy et Pillow. Repérer un rectangle dans les deux cadres en se servant de la grille du lecteur. Sur une grille commune de 960 × 540, donner les coins supérieur gauche et inférieur droit. Ajouter un deuxième rectangle à la suite du premier si la zone homologue a bougé dans le jeu. Pour une autre proportion, préciser `--cadre largeur hauteur`. Ignorer les marges du lecteur et les éléments étrangers au décor.
+
+```powershell
+python -B outils/plateau/nuances.py $reference $capture --zone bronze 69 185 158 246 --zone feuillage 451 138 509 196
+```
+
+Lire d’abord la référence puis le jeu. Chaque groupe donne les trois médianes RVB et l’écart type de la somme pondérée des canaux sRGB sur 255. Un métal trop uniforme ou une baie trop sombre se voient vite. Contrôler aussi les pixels les plus clairs, le dessin des reflets, la profondeur des embrasures et l’allure en mouvement. Une différence de cadrage peut faire entrer un bout de ciel ou de mur dans la mesure. Aucun score de reconnaissance ne découle de ces chiffres.
+
 ## Retoucher un secteur
 
 `tuiles` affiche une commande sans l’exécuter. L’exemple renvoie `52 d808 d809 d848 d849`. Les numéros commençant par d désignent les tuiles fines existantes. La marge en mètres doit couvrir les ombres, couronnes et effets de bord du dessin. Pour un déplacement, inclure l’ancien emplacement et le nouveau. Les retouches qui changent tout le paysage demandent une reconstruction complète. Suivre la [notice de fabrication](../docs/cartes/001-v2/fabrication/README.md) pour les sources éditables, les autres tirages et les tests.

@@ -104,10 +104,10 @@ def parterre(m):
 
 
 def antichambre(m):
-    """Seuil du palais à filets de cuivre, cour pavée et entrée en tapis sombre."""
-    teintes = ("a7aaa4", "b7b7aa", "c1c1b5", "ada9a0")
-    pas = 1.621
-    nb = 28 if m.lisible else 2
+    """Seuil du palais à filets de cuivre, cour pavée et dalles claires en quinconce."""
+    teintes = ("d9d9c9", "e1e1ce", "eadecb", "e8e4d7")
+    pas = 1.552
+    nb = m.echelle(67, 45, 6)
     # Lit de mortier sous les joints. Le terrain varie de moins de 8 mm
     # autour du plan incliné du seuil et les dalles sont à 37 mm.
     gravure(m, [(-26.92, -22.14), (26.92, -22.14), (26.92, 22.86), (-26.92, 22.86)], "414c50", 0.021)
@@ -116,25 +116,24 @@ def antichambre(m):
         z1 = z + 45.0 / nb - 0.023
         for x0, x1, ton in [
             (-26.92, -19.67, "9babac"),
-            (-19.634, -17.671, "5a6874"),
+            (-19.634, -17.671, "9d9986"),
             (-17.648, -6.14, teintes[(i + 2) % 4]),
             (-6.105, -5.631, "d0a259"),
-            (-5.61, 5.61, "435c69"),
+            (-5.61, 5.61, teintes[i % 4]),
             (5.631, 6.105, "d0a259"),
             (6.14, 17.648, teintes[(i + 1) % 4]),
-            (17.671, 19.634, "5a6874"),
+            (17.671, 19.634, "9d9986"),
             (19.67, 26.92, "9babac"),
         ]:
             n = max(1, round((x1 - x0) / pas)) if m.lisible else 1
-            for j in range(n):
-                u = x0 + (x1 - x0) * j / n
-                v = x0 + (x1 - x0) * (j + 1) / n - 0.017
+            d = 0.5 if i % 2 and n >= 2 else 0
+            for j in range(n + int(d > 0)):
+                u = x0 + (x1 - x0) * max(j - d, 0) / n
+                v = x0 + (x1 - x0) * min(j + 1 - d, n) / n - 0.017
                 gravure(
                     m, [(u, z), (v, z), (v, z1), (u, z1)], melange(ton, 0.918 + 0.107 * cos(i * 372 + j * 4.63))
                 )
-        if i % 4 == 1:
-            for k in (-1, 1):
-                gravure(m, [(0, z), (k * 4.51, z + 2.35), (k * 4.51, z + 3.01), (0, z + 0.62)], "d5c7a6", 0.05)
+
 
 
 def lanterne_de_rue(m, x, y, z, k, ton, verre, nb):

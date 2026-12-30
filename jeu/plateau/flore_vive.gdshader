@@ -40,6 +40,13 @@ void vertex() {
 		VERTEX=vec3(0.);
 	} else {
 		if (ferme && (rive==43. || rive==44.)) VERTEX.z+=rive==43.?.337:-.337;
+		if (sous_bois && !pierre && !jardin && !greffe && abs(pied.x-2860.)<8. && abs(pied.z+3920.)<8.) {
+			// Végétation basse dans la combe qui ouvre sur la piste ocre.
+			vec2 ecart=pied.xz-vec2(2860.26,-3919.93);
+			vec2 forme=vec2(dot(ecart,vec2(.676,-.737)),dot(ecart,vec2(-.737,-.676))*.543);
+			float bas=1.-smoothstep(.753,2.184,length(forme));
+			VERTEX.y*=1.-bas*.716;
+		}
 		vec3 rel=mat3(MODEL_MATRIX)*VERTEX;
 		if (jardin || (sous_bois && !greffe && (espece==5. || espece==29.))) {
 			VERTEX.y+=(pied_flore(pied.xz+rel.xz)-pied.y)/e;
@@ -55,6 +62,29 @@ void vertex() {
 				dore=ornee;
 			}
 			vec3 mouvement=courbure_flore(pied+rel,hauteur,h,hasard);
+			if (!sous_bois && !pierre && h>18. && abs(pied.x-2855.)<23. && abs(pied.z+3927.)<27.) {
+				// Les hêtres cherchent le jour au-dessus de la strate basse.
+				// Pied fixe. La cime rejoint le centre du houppier enregistré.
+				float portee=min(4.23,hauteur)*(1.-smoothstep(4.,14.,hauteur));
+				float pousse=.023+.082*sin(.182*pied.z+2.983*pied.x);
+				float avant=1.-smoothstep(.13,2.1,distance(pied.xz,vec2(2864.032,-3914.16)));
+				pousse=mix(pousse,.054,avant);
+				pousse=mix(pousse,.046,1.-smoothstep(.13,1.26,distance(pied.xz,vec2(2865.576,-3916.404))));
+				mouvement.xz+=vec2(.676,-.737)*pousse*max(.0,portee);
+			}
+			if (!sous_bois && h>5. && abs(pied.x-3027.2)<.028 && abs(pied.z+3292.65)<.028) {
+				// Le tilleul du bassin cherche la lumière à droite. Le pied
+				// implanté et les extrémités de la couronne restent en place.
+				float courbe=smoothstep(.689,4.429,hauteur)*(1.-smoothstep(5.247,9.731,hauteur));
+				mouvement.xz+=vec2(.879,-.187)*courbe;
+				// Les feuilles du semis accompagnent le centre des treize
+				// bouquets, en retrait des fourches basses faites en volume.
+				if (!souche && !rejet) {
+					float houppier=smoothstep(2.213,5.531,hauteur);
+					mouvement.xz-=.431*houppier*rel.xz;
+					mouvement.y+=houppier*(1.-smoothstep(6.622,10.821,hauteur))*1.199;
+				}
+			}
 			// Les petites tiges plient dans la même direction que les herbes.
 			if (sous_bois && !greffe) mouvement*=vec3(1.31,1.,1.31);
 			float flexion=espece>=46.?.015*UV.y:.0;
@@ -143,6 +173,13 @@ void fragment() {
 		// et de la mousse du modèle suivant avec le même échantillon de bois.
 		vec3 loin=vec3(.0);
 		if (proche_releve>.0) loin=pied_moyen(base,peau.albedo,hauteur,dore,hasard);
+		if (pierre && abs(monde.z-1702.)<24. && abs(monde.x+204.)<21.) {
+			// Éclats calcaires de la prairie ouest. La mousse reste au collet.
+			float clair=1.-smoothstep(.53,1.,length((monde.xz-vec2(-204.,1702.))/vec2(19.,23.)));
+			float pli=clamp(.05+.13*grain+.72*dot(base,vec3(.3,.56,.14)),.087,.491);
+			base=mix(base,pli*vec3(1.09,.908,.813),clair);
+			mousse*=1.-.946*clair;
+		}
 		if (mousse>.0) {
 			Surface tapis;
 			if (pierre) tapis=strate(8.,monde*1.295,n);
@@ -166,6 +203,41 @@ void fragment() {
 		n=normalize(n+relief_scan*(.487+.431*relief)*(1.-proche_releve));
 		ton=base*(.71+.347*smoothstep(-.05,.47,hauteur+.211*(grain-.5)));
 		ton=mix(ton,loin,proche_releve);
+		if (fut && !suspendu) {
+			// Mousses du bois de la tour. Garder les aspérités et le lichen
+			// doré dans les rais de jour, assombrir le revers des troncs.
+			vec2 lieu=(monde.xz-vec2(2854.,-3918.))/vec2(98.,212.);
+			float bois=1.-smoothstep(.057,.989,dot(lieu,lieu));
+			float pli=smoothstep(.319,.886,grain+.113*n.y+.092*hasard);
+			float ombre=clamp(.467+.53*dot(n,soleil),.0,1.);
+			vec3 ecorce=mix(vec3(.372,.692,1.137),vec3(.773,1.03,.921),pli*ombre);
+			ton*=mix(vec3(1.),ecorce,bois);
+			ton+=vec3(.016,.052,.025)*bois*mousse*pli;
+			if (bois>.0 && hauteur<10.) {
+				float epais=(1.-smoothstep(10.,31.,length(monde.xz-vec2(2863.,-3918.))))*(1.-smoothstep(6.,10.,hauteur));
+				vec2 s=vec2(dot(monde.xz,vec2(.719,-.963)),monde.y);
+				vec2 pentes=vec2(.91*s.x+.044*s.y,.11*s.y);
+				float fente=texture(bruit,pentes*1.76+vec2(.089*grain,.013)).r;
+				float ruban=texture(bruit,pentes*.733-vec2(.047*grain,.107)).r;
+				float arrache=smoothstep(.441,.767,.47*fente+.383*ruban+.26*grain);
+				float lierre=smoothstep(.48,.723,.44*ruban+.37*grain+.181*fente);
+				float tache=.51+.33*texture(bruit,monde.xy*.56).r+.21*texture(bruit,monde.zy*.72).r;
+				float ombrelle=smoothstep(.14,.886,.44+.513*dot(n,normalize(vec3(-.81,.16,.35))));
+				vec3 ecorce_mousse=mix(vec3(.021,.036,.027),vec3(.197,.267,.092),arrache);
+				ecorce_mousse=mix(ecorce_mousse,vec3(.236,.462,.056)*tache,lierre*.86);
+				ecorce_mousse*=.39+ombrelle*1.062;
+				ton=mix(ton,ecorce_mousse,epais*.913);
+				// Plages d'écorce mouillée et de mousse vive en poinçons.
+				vec2 sillage=monde.xz-vec2(2864.12,-3914.27);
+				vec2 z=vec2(dot(sillage,vec2(.676,-.737)),monde.y-6.);
+				float fuite=z.y+.574*z.x;
+				float brin=texture(bruit,vec2(z.x*1.912+.049*sin(z.y*6.8),z.y*.202)).r;
+				float jour=smoothstep(.367,.829,.22*sin(fuite*14.77)+.71*texture(bruit,vec2(.434*z.x,fuite*1.296)).r+.355*brin);
+				float pluie=smoothstep(.22,.818,brin*1.062+.15*grain);
+				ton+=vec3(.039,.081,.013)*epais*pluie;
+				ton*=1.+epais*(2.416*jour*pluie-.184);
+			}
+		}
 		cavite=mix(cavite,1.,proche_releve);
 		rugosite=mix(rugosite,.96,proche_releve);
 	} else if (espece>=46.) {
@@ -202,6 +274,19 @@ void fragment() {
 		if (!sous_bois || (ton.r>.481 && ton.g>.154 && ton.b<.157)) EMISSION=ton*.206;
 	} else {
 		ton*=dominante_flore(hasard)*(.641+.394*smoothstep(.0,.69,croissance));
+	}
+	// Le tronc en partie ombragé conserve ses lichens entre les fourches.
+	if(!sous_bois && distance(monde.xz,vec2(3027.2,-3292.65))<6.12 && monde.y>13.29){
+		if(espece==5.){
+			float verticale=texture(bruit,vec2(monde.x+.41*monde.z,.043*monde.y)*.496).r;
+			float mousse=smoothstep(.35,.823,verticale+.193*sin(.66*monde.y));
+			ton=mix(ton*vec3(.586,.719,.345),vec3(.096,.147,.028),.416*mousse);
+			ton*=.641+.196*verticale;
+		} else if (monde.y>16.2 || espece>=46.){
+			ton*=vec3(.492,.511,.612);
+			EMISSION*=.416;
+			BACKLIGHT*=.619;
+		}
 	}
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
 	ALBEDO=ton*cavite*mix(vec3(1.),vec3(1.119,.946,.83),soir);

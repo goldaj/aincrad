@@ -207,25 +207,62 @@ def portail(m):
     passage(m, ton)
 
 
-def arche(m):
-    jardin = m.code == "Vestibule"
-    demi, r = (49.0, 19.0) if jardin else (34.0, 10.0)
-    largeur = 84.0 if jardin else 53.0
-    hauteur = 18.0 if jardin else 15.0
-    profondeur = 16.0 if jardin else 9.0
-    ouverture = 28.0 if jardin else 22.0
-    m.voute(largeur, 7.1, ouverture, hauteur - 9.224, hauteur, profondeur - 0.38, IVOIRE)
-    m.toit(largeur + 0.84, profondeur + 0.4, hauteur, 4.34, "pale", 1.3, False)
+def seuil_du_jardin(m):
+    """Les tours du seuil restent plus basses que la vigie et découvrent l'avenue."""
+    from profils import tour
+
     for s in (-1, 1):
-        b = 1 if jardin else 0.925
-        m.couronne(s * demi, hauteur * 0.577, 0, r * 0.925, hauteur * 1.467, IVOIRE, BLOC)
-        m.moulure(s * demi, hauteur * 1.266, 0, r * 0.982, 1.337, ASSISE)
-        m.fleche(s * demi, hauteur * 1.312, 0, r, hauteur * 1.161 * b)
-        if m.lisible:
-            for k in (-1, 1):
-                with m.repere(s * demi, 0, k * r * 0.922, 0 if k == 1 else pi):
-                    m.banniere(0, hauteur, 0.743, 2.977, 7.244, "4d8194" if jardin else "9c4433")
-                    m.lanterne(0, 3.63, 0.37, 1.657)
+        with m.repere(s * 49.0, 0, 0):
+            ton = "d1bf9f"
+            tour(
+                m,
+                (0, 0, 0),
+                [
+                    (-2.31, 8.94),
+                    (0.105, 8.94),
+                    (0.712, 8.89),
+                    (0.894, 8.6),
+                    (2.65, 8.578),
+                    (2.737, 8.307),
+                    (2.89, 8.173),
+                    (3.16, 8.223),
+                    (3.349, 8.127),
+                    (11.46, 7.838),
+                    (11.63, 8.11),
+                    (11.941, 8.19),
+                    (12.433, 8.183),
+                    (12.51, 8.379),
+                    (12.994, 8.547),
+                    (13.177, 8.6),
+                ],
+                ton,
+                BLOC,
+                m.echelle(80, 48, 20),
+                nuance=0.074,
+            )
+            for y, r, h, c in [
+                (0.968, 8.776, 0.282, ASSISE),
+                (2.612, 8.774, 0.237, IVOIRE),
+                (3.174, 8.37, 0.237, CALCAIRE),
+                (11.779, 8.38, 0.447, ASSISE),
+                (12.87, 8.719, 0.291, CALCAIRE),
+                (13.427, 8.757, 0.442, IVOIRE),
+            ]:
+                m.moulure(0, y, 0, r, h, c)
+            m.fleche(0, 13.7, 0, 8.83, 11.146)
+            if m.lisible:
+                for i in range(16):
+                    with m.repere(a=tau * i / 16):
+                        if i % 4 == 0:
+                            m.banniere(0, 11.53, 8.365, 1.937, 5.096, "437778")
+                            m.lanterne(0, 3.719, 8.063, 1.372)
+                        else:
+                            meurtriere(m, 0, 8.528, 8.016, 0.87, 2.447)
+                        if m.pres:
+                            for q in (-0.64, 0.64):
+                                m.bloc((q, 11.244, 7.957), (0.371, 0.892, 0.718), ASSISE, GRÈS)
+                                m.bloc((q, 11.506, 8.091), (0.48, 0.301, 0.832), IVOIRE, GRÈS)
+    # La couronne reste libre au-dessus de l’avenue.
 
 
 def rampe(m):
@@ -246,8 +283,12 @@ def fortification(m):
         portail(m)
     elif m.code in ("Courtine", "Encoche", "Bastion"):
         courtine(m)
-    elif m.code in ("Arche", "Vestibule"):
-        arche(m)
+    elif m.code in ("Vigie", "Retrait", "FaussePorte", "Talus0", "Talus1", "Eperon", "Echauguette"):
+        from bati_vigie import construire
+
+        construire(m)
+    elif m.code == "Vestibule":
+        seuil_du_jardin(m)
     elif m.code == "Rampe":
         rampe(m)
     elif m.code in ("Exedre0", "Exedre1", "Balise", "Lanterneau", "Rose"):

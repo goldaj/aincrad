@@ -79,6 +79,8 @@ void vertex() {
 		densite*=smoothstep(-.171,.33,.183+.43*pre.x+.261*energie-.2*place.b+.047*nappe);
 		if (famille==3) {
 			float poches=(1.-place.b)+taillis*smoothstep(.643,.947,pre.z+.208*nappe)*.674;
+			// Les houppes des sous-bois prennent le pas sur les fleurs de pré.
+			poches*=smoothstep(6.7,14.4,length(pied-vec2(2864.67,-3915.81)));
 			densite*=smoothstep(.48,.83,.8*pre.z+.45*energie)*poches;
 		}
 		if (famille==4) {
@@ -111,6 +113,18 @@ void vertex() {
 			if (famille==4) poussant*=.614+.79*pre.y-.217*taillis;
 			poussant*=1.-taillis*(.137*biome.x+.198*biome.y);
 			float fauche=smoothstep(3.28,4.18,distance(territoire,vec2(25.,-4058.)));
+			// Les fétuques et la luzerne occupent les creux. Les grandes
+			// hampes communes reprennent leur hauteur en bord de champ.
+			vec2 clair=pied-vec2(-203.6,1695.3);
+			if (dot(clair,clair)<625.) {
+				float bassin=length(vec2((clair.x+clair.y*.081)*.317,clair.y*.101));
+				float libre_pre=smoothstep(.417,1.42,bassin+.076*nappe);
+				float fleurs=1.-smoothstep(8.,21.,length(clair));
+				poussant*=mix(1.,mix(.128,.642,libre_pre),fleurs);
+				if (famille==3) poussant*=mix(1.,.107+.71*libre_pre,fleurs);
+			}
+			vec2 epis=pied-vec2(-132.79,1846.633);
+			if(dot(epis,epis)<441.) poussant*=mix(.248,1.,smoothstep(8.7,20.74,length(epis)));
 			float hauteur=h*poussant*densite*(.371+.629*fauche);
 			float pas=1.-smoothstep(.071,.621,distance(marcheur.xz,pied));
 			pas*=1.-smoothstep(.02,1.349,abs(base-marcheur.y));
@@ -130,6 +144,10 @@ void vertex() {
 			gamme+=biome.x*vec3(.356,.079,-.198)+biome.y*vec3(-.174,-.154,.349);
 			gamme+=biome.z*vec3(-.11,-.053,.066)+biome.w*vec3(-.11,-.08,.214);
 			gamme+=tons_flore(pres,pre)*(.37+.634*prairie);
+			vec2 sous_bois=(pied-vec2(2854.,-3918.))/vec2(98.,212.);
+			float ronce=1.-smoothstep(.057,.989,dot(sous_bois,sous_bois));
+			gamme*=mix(vec3(1.),mix(vec3(.43,.841,1.414),vec3(.614,1.387,1.537),trouee),ronce);
+			eclat+=.085*ronce*trouee*avance;
 			gamme*=mix(vec3(1.),mix(vec3(.559,.853,1.237),vec3(.959,1.063,.814),trouee),max(taillis,.78*clairiere));
 			if (famille==0) gamme*=mix(vec3(1.),vec3(.817,.937,.984),sous_couvert);
 			if (famille==1 && round(UV2.x)==10.) gamme*=1.-.482*sous_couvert;

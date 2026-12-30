@@ -12,6 +12,7 @@ from mathutils import Vector as V
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from ensembles_blender import preparer, livrer, ROOT, radial, anneau
 from armatures_blender import armature
+from landes_blender import prairie, astre
 from pavillons_blender import opale, lancettes, intrados, treille, pendants, gradins_orbite
 from dalhari_blender import strate
 from ressauts_blender import ressaut
@@ -55,9 +56,11 @@ def jardin(o,sol,nom,d,fin):
             # Deux rubans encadrent des écailles de pierre biseautées.
             q=rive[i]
             p=rive[j]
-            o.poutre(p-Y*.29,q-Y*.29,.224,OR,LAITON)
-            o.poutre(p-Y*1.67,q-Y*1.67,.24,VERT,CUIVRE)
-            o.poutre(p-Y*1.341,q-Y*1.341,.14,CREME,GRÈS)
+            # La rive des Sources est un fil de métal sur une lèvre mince.
+            seuil = .311 if nom=="Sources" else 1.
+            o.poutre(p-Y*.29*seuil,q-Y*.29*seuil,.124 if nom=="Sources" else .224,OR,LAITON)
+            o.poutre(p-Y*1.67*seuil,q-Y*1.67*seuil,.136 if nom=="Sources" else .24,VERT,CUIVRE)
+            o.poutre(p-Y*1.341*seuil,q-Y*1.341*seuil,.076 if nom=="Sources" else .14,CREME,GRÈS)
     n=144 if w>70 else 96
     def cercle(i):
         a=tau*i/n
@@ -66,6 +69,12 @@ def jardin(o,sol,nom,d,fin):
         a=cercle(i-1)
         b0=cercle(i)
         eau=nom=="Sources" and abs((a.x+b0.x)*.5)<2.57 and a.z>0
+        if nom=="Sources" and a.z>16:
+            # La nappe affleure ici. Les montants ne doivent ni la découper
+            # ni barrer le débouché du déversoir.
+            if min(abs(a.x),abs(b0.x))>7.23:
+                o.poutre(a+Y*.043,b0+Y*.043,.125,OR,LAITON,.117)
+            continue
         # Le déversoir possède une claire-voie au-dessus du fil d'eau.
         o.poutre(a+Y*.223,b0+Y*.223,.574,VERT if eau else CREME,GRÈS,.49 if not eau else .08)
         o.poutre(a+Y*1.214,b0+Y*1.214,.157,PIERRE,GRÈS,.333)
@@ -81,8 +90,12 @@ def jardin(o,sol,nom,d,fin):
                 o.boule(a+Y*1.742,(.207,.257,.207),"fff1b7",LAMPE,9,5)
     # Les disques sont des ornements en volume. Un ou deux croissants
     # ouverts sont visibles suivant le côté de l'observateur.
-    angles={"Sources":[.36,pi*.475,2.77],"Astronome":[1.98,5.6],"Verger":[.6,3.8]}
+    # Aux Sources, les deux pendants se replient sous le parapet nord.
+    angles={"Sources":[-.67,pi*.475,pi+.67],"Astronome":[1.98,5.6],"Verger":[.6,3.8]}
     for i,a in enumerate(angles[nom]):
+        if nom=="Sources" and i==1:
+            # Le déversoir est surmonté par l’astre libre de la prairie.
+            continue
         p=V((w*cos(a),-2.1,t*sin(a)))
         u=radial(a+pi*.5)
         v=radial(a)
@@ -91,7 +104,7 @@ def jardin(o,sol,nom,d,fin):
         # Deux consoles relient le médaillon au bandeau, de chaque côté
         # du déversoir. Les attaches ne dépassent jamais la margelle.
         for s in (-1,1):
-            attache=p+u*s*(R*.42)-v*.518+Y*.902
+            attache=p+u*s*(R*.42)-v*.518+Y*(1.598 if nom=="Sources" else .902)
             cible=centre-v*.129+u*s*(R*.42)
             o.courbe([attache,attache+v*1.163-Y*.224,cible-v*.176,cible+v*.15],
                      [.339,.316,.25,.367],"7a8476",CUIVRE,6)
@@ -194,7 +207,62 @@ def tonnelle(o,r,fin):
         clocheton(o,r,X*k*14.43,9.3,1.36,fin,"b9774e")
 
 
+def beffrois_de_rive(o,r,fin):
+    """Le petit édicule à trois flèches se détache à droite du déversoir."""
+    centre=V((14.78,0.,68.042))
+    u=V((.963,0.,-.269)).normalized()
+    v=u.cross(Y)
+    # Quatre corps inégaux dont le dernier est vu de biais derrière le beffroi.
+    axes=[(0.,0.,13.41,1.459,"48667b"),(-4.29,.87,8.48,.996,VERT),
+          (4.17,.77,9.41,1.051,"4f8d84"),(-1.6,-2.62,11.02,.983,"aa603f")]
+    for x,z,h,b,teinte in axes:
+        pied=centre+u*x+v*z
+        clocheton(o,r,pied,h,b,fin,teinte)
+        # Contreforts du soubassement et bouchardage sous la corniche.
+        for i in range(6):
+            w=radial(tau*i/6.)
+            p=pied+w*b*.95
+            o.fut(p,pied+w*b*.82+Y*h*.304,b*.173,b*.092,PIERRE,GRÈS,6)
+            if fin:
+                o.fut(p+Y*.42,p+Y*.487,b*.231,b*.208,OR,LAITON,7)
+                o.fut(pied+w*b*.804+Y*h*.249,pied+w*b*.92+Y*h*.285,
+                      b*.217,b*.053,CREME,BLOC,8)
+    # Les tourelles en encorbellement prennent appui au-dessus de la galerie.
+    # Leurs lanternons de cuivre prennent le dernier rai du soleil.
+    for i,(dx,dz,retombe,h,l) in enumerate((
+        (-1.71,.133,6.42,4.32,.527),(.921,-1.575,5.83,6.36,.639),(1.524,.739,4.19,4.412,.582),
+        (-3.18,-.857,3.719,5.236,.559),(3.451,-.366,4.16,3.176,.471)
+    )):
+        q=centre+u*dx+v*dz+Y*retombe
+        a=min(axes, key=lambda a:(a[0]-dx)**2+(a[1]-dz)**2)
+        pied=centre+u*a[0]+v*a[1]+Y*(retombe-1.727)
+        o.fut(pied,q,l*.5,l*1.021,PIERRE,GRÈS,8)
+        o.fut(q-Y*.13,q+Y*.18,l*1.21,l*1.144,OR,LAITON,10)
+        clocheton(o,r,q,h,l,fin,VERT if i%2 else AZUR)
+    for x,z,h,b,teinte in axes[1:3]:
+        # Arcs de décharge, une ouverture libre au-dessous et une logette
+        # de cuivre à croisillons au-dessus. Même passage à toute distance.
+        def point(t,y,d=0.):
+            return centre+(u*x+v*z)*t+Y*y+v*d
+        ligne=[point(.5-.5*cos(k*pi/16.),2.79+2.34*sin(k*pi/16.)) for k in range(17)]
+        o.courbe(ligne,.47,CREME,GRÈS,n=8)
+        o.poutre(point(.04,5.24),point(.91,5.24),1.416,PIERRE,GRÈS,.49)
+        o.poutre(point(.04,6.99),point(.91,6.99),1.47,VERT,CUIVRE,.27)
+        if fin:
+            for j in (-1,1):
+                o.courbe([p+v*.419*j for p in ligne],.116,OR,LAITON,n=6)
+                for k in range(4,10):
+                    f=k/12.
+                    o.fut(point(f,5.31,j*.568),point(f,6.947,j*.568),.083,.058,IVOIRE,GRÈS,8)
+                    o.fut(point(f,5.43,j*.568),point(f,6.38,j*.568),.113,.081,OR,LAITON,8)
+                    if k>4:
+                        for a in (-1,1):
+                            o.poutre(point(f,6.18+a*.477,j*.551),point(f-1/12.,6.18-a*.477,j*.551),.045,VERT,CUIVRE)
+            o.boule(point(.543,4.27),(.183,.279,.183),IVOIRE,LAMPE,10,6)
+            o.fut(point(.543,4.35),point(.543,4.86),.046,.048,OR,LAITON,7)
+
 def source(o,r,fin):
+    beffrois_de_rive(o,r,fin)
     # Le kiosque ajouré laisse voir la pente de la prairie entre les colonnes.
     n=12
     centre=-Z*4.25
@@ -210,19 +278,19 @@ def source(o,r,fin):
             o.fut(q+Y*5.87,q+Y*6.06,.51,.51,VERT,CUIVRE,10)
         o.poutre(q+Y*7.57,centre+radial(a+tau/n)*9.16+Y*7.57,.62,PIERRE,GRÈS)
     intrados(o,centre,fin)
-    cotes=[(7.86,10.43,VERT),(8.44,10.98,OR),(8.84,10.22,VERT),(11.3,8.71,VERT),
-           (13.73,5.63,"609784"),(14.86,1.34,"62947d"),(15.7,.44,OR)]
+    cotes=[(7.86,10.43,VERT),(8.44,10.98,OR),(8.84,10.22,VERT),(9.72,7.245,VERT),
+           (10.435,4.307,"609784"),(10.996,1.24,"62947d"),(11.32,.391,OR)]
     for (y,r0,co),(z,r1,_) in zip(cotes,cotes[1:]):
         o.fut(centre+Y*y,centre+Y*z,r0,r1,co,CUIVRE if co!=OR else LAITON,36 if fin else 18,nuance=.06)
     for i in range(24 if fin else 12):
         v=radial(i*tau/(24 if fin else 12))
         o.courbe([centre+Y*h+v*b for h,b,_ in cotes],.082,OR,LAITON,6)
-    o.fut(centre+Y*15.61,centre+Y*20.52,.38,.034,OR,LAITON,8)
-    o.boule(centre+Y*17.82,(.86,.86,.86),IVOIRE,LAMPE,12,8)
+    o.fut(centre+Y*11.196,centre+Y*13.566,.296,.034,OR,LAITON,8)
+    o.boule(centre+Y*12.263,(.364,.364,.364),IVOIRE,LAMPE,12,8)
     for i in (-1,1):
         for j in (-1,1):
             q=X*(15.8*i)+Z*(13.6*j-4.25)
-            clocheton(o,r,q,14.4 if j==-1 else 10.36,1.79,fin,VERT if j==-1 else AZUR)
+            clocheton(o,r,q,9.435 if j==-1 else 7.212,1.27,fin,VERT if j==-1 else AZUR)
     # Vasque et canal. Le courant de surface est un autre objet animé.
     cuve=Z*26.76
     for p0,p1,a,b,c,ma in [(-.09,.19,7.34,7.34,PIERRE,GRÈS),(.18,.37,7.49,7.46,CREME,GRÈS)]:
@@ -239,7 +307,7 @@ def source(o,r,fin):
             if j%3==0:
                 o.fut(p+Y*.633,p+Y*.728,.172,.07,OR,LAITON,7)
     for k in (-1,1):
-        for j in range(15):
+        for j in range(10):
             q=X*(k*2.7)+Z*(34.9+j*3.35)
             o.bloc(q+Y*.191,(.496,.43,3.319),PIERRE if j%3 else CREME,GRÈS)
             if fin:
@@ -247,7 +315,14 @@ def source(o,r,fin):
                 if j%4==0:
                     o.fut(q+Y*.45,q+Y*1.23,.142,.118,OR,LAITON,8)
                     o.boule(q+Y*1.28,(.21,.233,.21),IVOIRE,LAMPE,8,4)
-        o.bloc(X*k*2.415+Z*58.56+Y*.07,(.176,.19,50.75),VERT,CUIVRE)
+        o.bloc(X*k*2.415+Z*49.536+Y*.07,(.176,.19,32.95),VERT,CUIVRE)
+        def berge(a):
+            f=a*a*(3.-2*a)
+            return X*k*(2.528+5.233*f)+Z*(66.+17.74*a)
+        for t in range(12):
+            p,q=berge(t/12.),berge((t+1)/12.)
+            o.poutre(p+Y*.21,q+Y*.21,.331,PIERRE,GRÈS)
+            o.poutre(p+Y*.392,q+Y*.392,.105,OR,LAITON,.244)
     for j in range(4):
         a=tau*j/4+pi/4
         p=cuve+radial(a)*3.54
@@ -300,12 +375,19 @@ def produire():
         x,z=d["centre"]
         centre=V((x,d["y"],z))
         table=d["genre"]=="table"
+        if "astre" in d:
+            lumiere=Lot("Astre_"+nom,centre,groupe="Astres")
+            astre(lumiere,d)
+            lots["silhouettes"].append(lumiere.finir(mats))
         for fin in (True,False):
             groupe="Silhouettes" if not fin else "Jardins" if table else "Rocs"
             o=Lot(nom if fin else "Loin_"+nom,centre,groupe=groupe)
             if table:
                 sol=Lot("Sol_"+nom,centre,groupe="Terrasses")
-                jardin(o,sol,nom,d,fin)
+                if "pres" in d:
+                    prairie(o,sol,nom,d,fin)
+                else:
+                    jardin(o,sol,nom,d,fin)
                 if sol.faces:
                     lots["silhouettes"].append(sol.finir(mats))
             elif d["genre"]=="chute":

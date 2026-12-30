@@ -1,0 +1,88 @@
+{
+  "format": "aincrad.regards/1",
+  "etage": "001",
+  "groupes": [
+    {
+      "titre": "Le palais de Fer Noir",
+      "vues": [
+        {"id": "place_architecture", "repere": "place", "source": "AJ01-0128000", "titre": "La place et les clefs de pierre", "mode": "vol", "soir": 0, "champ": 57.04, "decentrement": 1, "entree": "cour_architecture"},
+        {"id": "cour_architecture", "repere": "palais", "source": "AJ12-0410000", "titre": "Cour du Fer Noir", "mode": "marche", "soir": 0, "champ": 58.74, "decentrement": 1},
+        {"id": "allee_architecture", "repere": "arcades", "source": "AJ01-0111000", "titre": "L’allée du buis", "mode": "marche", "soir": 0, "champ": 54.812, "decentrement": 0.44},
+        {"id": "galerie_architecture", "repere": "hall", "source": "AJ12-0415000", "titre": "La galerie de fer", "mode": "marche", "soir": 0, "champ": 55, "decentrement": 1},
+        {"id": "stele_alt", "repere": "place", "source": "AJ11-1010000", "titre": "La stèle d’arrivée", "mode": "marche", "soir": 0, "champ": 52.928878, "decentrement": 1.03},
+        {"id": "gravure_architecture", "repere": "place", "source": "AJ11-1009000", "titre": "Le palier gravé", "mode": "vol", "soir": 0, "champ": 8, "decentrement": 0.829389, "entree": "stele_alt"},
+        {"id": "carreaux_rouges", "repere": "horloge", "source": "AJ01-0795000", "titre": "Le ressaut vermeil", "mode": "vol", "soir": 0.85, "champ": 54.91, "entree": "pied_du_portail"},
+        {"id": "horloge_architecture", "repere": "horloge", "source": "AJ01-0675000", "titre": "Les ombres du beffroi", "mode": "vol", "soir": 1, "champ": 37.523899, "decentrement": 0.907669, "entree": "cour_architecture"},
+        {"id": "soir_architecture", "repere": "place", "source": "AJ01-1065000", "titre": "Le dernier rayon", "mode": "marche", "soir": 1, "champ": 62.02, "decentrement": 1}
+      ]
+    },
+    {
+      "titre": "Les rues du Départ",
+      "vues": [
+        {"id": "rue_marche", "repere": "etals", "source": "AJ11-1040000", "titre": "La rue aux auvents", "mode": "marche", "soir": 0, "champ": 56, "decentrement": 1},
+        {"id": "panier", "repere": "etals", "source": "AJ11-1060000", "titre": "Le comptoir sous la toile bleue", "mode": "marche", "soir": 0, "champ": 48.275, "decentrement": 1},
+        {"id": "veille_grille", "repere": "ruelle", "source": "AJ01-0173000", "titre": "Au-dessus de la venelle", "mode": "vol", "soir": 0, "champ": 25.927337, "decentrement": 0.105882, "entree": "face_venelle"},
+        {"id": "face_venelle", "repere": "ruelle", "source": "AJ01-0188000", "titre": "Les fers à losanges et à ovales", "mode": "marche", "soir": 0, "champ": 43.37, "decentrement": 0},
+        {"id": "fenetre_cuivre", "repere": "ruelle", "source": "AJ01-1230000", "titre": "Le soir derrière la grille", "mode": "marche", "soir": 1, "champ": 33.28, "decentrement": 1},
+        {"id": "arche_haute", "repere": "margelle", "source": "AJ11-1110000", "titre": "Sous l’arche haute", "mode": "vol", "soir": 0, "champ": 37.261, "decentrement": 0.414, "entree": "creneaux"},
+        {"id": "creneaux", "repere": "margelle", "source": "AJ11-1140000", "titre": "Les petits jours au-dessus des croisées", "mode": "marche", "soir": 0, "champ": 35.731, "decentrement": -0.01},
+        {"id": "axe_pierre", "repere": "margelle", "source": "AJ11-1250000", "titre": "Le passage aux lancettes", "mode": "marche", "soir": 0, "champ": 40.311, "decentrement": 0.805},
+        {"id": "margelle", "repere": "margelle", "source": "AJ11-1230000", "titre": "La cour du puits", "mode": "marche", "soir": 0, "champ": 30.243, "decentrement": 0.804},
+        {"id": "cime_cour", "repere": "margelle", "source": "AJ11-1265000", "titre": "La ramure et les flèches", "mode": "marche", "soir": 0, "champ": 38.312, "decentrement": 0.067},
+        {"id": "petites_baies", "repere": "margelle", "source": "AJ11-1275000", "titre": "Trois baies sous les créneaux", "mode": "marche", "soir": 0, "champ": 58.023581, "decentrement": 0.875253}
+      ]
+    },
+    {
+      "titre": "L’église et le réfectoire",
+      "vues": [
+        {"id": "rosaces", "repere": "allee", "source": "AJ12-0003000", "titre": "L’allée des six cyprès", "mode": "marche", "soir": 0, "champ": 51.6308, "decentrement": 0},
+        {"id": "nappeHaut", "repere": "nef", "source": "AJ12-0065000", "titre": "Le réfectoire", "mode": "vol", "soir": 0, "champ": 21.174673, "decentrement": 0, "entree": "nappe"},
+        {"id": "nappe", "repere": "nef", "source": "AJ12-0065000", "titre": "Entre les tables du réfectoire", "mode": "marche", "soir": 0, "champ": 35.631, "decentrement": 0.247},
+        {"id": "the", "repere": "nef", "source": "AJ12-0280000", "titre": "Le service à thé", "mode": "marche", "soir": 0, "champ": 31.94, "decentrement": 0}
+      ]
+    },
+    {
+      "titre": "L’avenue du lac",
+      "vues": [
+        {"id": "bassin_rive", "repere": "bassin", "source": "AJ14-0890000", "titre": "La loge vitrée depuis la rive", "mode": "marche", "soir": 0, "champ": 25, "decentrement": 0.871},
+        {"id": "galerie_lac", "repere": "pavillon", "source": "AJ14-0890000", "titre": "Sous le toit de l’îlot ouest", "mode": "marche", "soir": 0, "champ": 55, "decentrement": 0.341},
+        {"id": "porte_matin", "repere": "promenade", "source": "AJ01-0131000", "titre": "Les bancs de la dernière promenade", "mode": "marche", "soir": 0, "champ": 78, "decentrement": 0.964},
+        {"id": "toits6450", "repere": "cite", "source": "AJ01-0131000", "titre": "Au-dessus de la promenade sud", "mode": "vol", "soir": 0, "horizon": 7420, "champ": 16.7, "decentrement": 1, "entree": "porte_matin"},
+        {"id": "jardin7", "repere": "bassin", "source": "AJ14-0890000", "titre": "Le bassin aux trois îlots", "mode": "vol", "soir": 0, "horizon": 7420, "champ": 6.898, "decentrement": 0.604, "entree": "bassin_rive"}
+      ]
+    },
+    {
+      "titre": "Les champs de l’ouest",
+      "vues": [
+        {"id": "luzerne", "repere": "prairie", "source": "AJ01-0199000", "titre": "La sente des quatre îles", "mode": "marche", "soir": 0, "champ": 51.58, "decentrement": 0.68},
+        {"id": "roussi", "repere": "prairie", "source": "AJ01-1275000", "titre": "Le champ d’or", "mode": "marche", "soir": 1, "champ": 55.91, "decentrement": 0.762},
+        {"id": "corniche_55", "repere": "table", "source": "AJ01-0359000", "titre": "Le balcon des aiguilles", "mode": "marche", "soir": 1, "champ": 55, "decentrement": 0.91},
+        {"id": "lame_55", "repere": "table", "source": "AJ01-0340000", "titre": "Le jardin des Sources", "mode": "vol", "soir": 1, "champ": 58.741465, "decentrement": 0.46, "entree": "aulnes_55"},
+        {"id": "contrechamp_55", "repere": "table", "source": "AJ01-0406000", "titre": "Sous le déversoir", "mode": "vol", "soir": 1, "champ": 58, "decentrement": 0.99085, "roulis": 4.35, "entree": "iris_55"},
+        {"id": "aulnes_55", "repere": "table", "source": "AJ01-0340000", "titre": "Les aulnes du bassin", "mode": "marche", "soir": 1, "champ": 55},
+        {"id": "iris_55", "repere": "table", "source": "AJ01-0340000", "titre": "L’arc d’iris", "mode": "marche", "soir": 1, "champ": 55}
+      ]
+    },
+    {
+      "titre": "Tolbana et la forêt",
+      "vues": [
+        {"id": "ombrage", "repere": "fontaine", "source": "AJ02-0015000", "titre": "La place du tilleul à Tolbana", "mode": "vol", "soir": 0, "champ": 38.241, "decentrement": 0.804, "entree": "buis_soir"},
+        {"id": "huis_brun", "repere": "tolbana", "source": "AJ02-0030000", "titre": "Le porche à quatre carreaux", "mode": "marche", "soir": 0, "champ": 49.48, "decentrement": 1},
+        {"id": "buis_soir", "repere": "fontaine", "source": "AJ02-0490000", "titre": "Le retour des buis à la nuit tombée", "mode": "marche", "soir": 1, "champ": 32.27, "decentrement": 0},
+        {"id": "haut_buis", "repere": "fontaine", "source": "AJ02-0490000", "titre": "La contre-allée dans le soir", "mode": "vol", "soir": 1, "entree": "buis_soir", "champ": 16.7861, "decentrement": 0},
+        {"id": "tribune", "repere": "theatre", "source": "AJ02-0137000", "titre": "Les colonnes du théâtre de Tolbana", "mode": "vol", "soir": 0, "entree": "parterre", "champ": 28.5895714, "decentrement": 0, "autre_source": "AJ02-0200000"},
+        {"id": "lierre", "repere": "sylve", "source": "AJ02-0621000", "titre": "La trouée des grands hêtres", "mode": "marche", "soir": 0, "champ": 40.94, "decentrement": 0.97}
+      ]
+    },
+    {
+      "titre": "La tour · niveau 20",
+      "vues": [
+        {"id": "salle_endormie", "repere": "salle-tour", "source": "AJ02-0675000", "titre": "Le seuil de la salle sombre", "mode": "marche", "soir": 0, "champ": 21.0162, "decentrement": 0, "roulis": 0, "passage": 42, "niveau": 20, "lanterne": false},
+        {"id": "nef_irisee", "repere": "salle-tour", "source": "AJ02-0830000", "titre": "La lumière sur la verrière", "mode": "marche", "soir": 0, "champ": 51.57, "decentrement": 0, "roulis": 0, "passage": 42, "niveau": 20, "lanterne": false},
+        {"id": "sol_entrelacs", "repere": "salle-tour", "source": "AJ02-1075000", "titre": "Les entrelacs vus du haut", "mode": "vol", "soir": 0, "champ": 41.054, "decentrement": -1.647, "roulis": 5.977, "passage": 42, "niveau": 20, "lanterne": false, "entree": "salle_endormie"},
+        {"id": "degres_lunes", "repere": "salle-tour", "source": "AJ02-1260000", "titre": "La volée de gauche", "mode": "vol", "soir": 0, "champ": 16.343, "decentrement": 0, "roulis": 2.9985, "passage": 42, "niveau": 20, "lanterne": false, "entree": "issue_jour"},
+        {"id": "issue_jour", "repere": "salle-tour", "source": "AJ02-1320000", "titre": "La porte derrière le trône", "mode": "marche", "soir": 0, "champ": 56.57199, "decentrement": 1.7, "roulis": 8.24082, "passage": 42, "niveau": 20, "lanterne": false}
+      ]
+    }
+  ]
+}

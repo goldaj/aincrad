@@ -297,6 +297,8 @@ class Semis:
         self.refus = Counter()
         self.fixes = Counter()
         self.variantes = []
+        self.perches = {}
+        self.fourches = []
         self.arcs_fleuris = []
         self.appliquer_bord()
 
@@ -350,6 +352,7 @@ class Semis:
         return perso[3]
 
     def arbres(self, couronnes, origine_, angle_fixe=None):
+        from flore_prairie import eclaircir
         parc = origine_.startswith("parc-")
         urbain = parc or origine_ in ("bourg", "voute")
         combe = origine_ == "vallon"
@@ -385,6 +388,12 @@ class Semis:
                 h = self.sol.altitude(*local(x, z))
                 dalle = float(densite_parvis(self.parvis, x, z))
             r = min(r, 10.15)
+            if -1524 < a < -664 and 1054 < b < 1944 and not parc and angle_fixe is None and origine_ != 'rive-iris':
+                part = eclaircir(a, b, cle)
+                if part == 0.:
+                    self.refus[origine_ + "_clairieres_sources"] += 1
+                    continue
+                r *= part
             tronc = mod.tronc * r
             if self.exclusions.sur_voie(x, z, tronc + .38):
                 self.refus[origine_ + "_voie"] += 1
@@ -416,6 +425,17 @@ class Semis:
                 angle += 75. * tau / 360.
             large = r * (.839 + .286 * ((cle >> 11) % 256) / 255.)
             hauteur = r * (.817 + .34 * ((cle >> 17) % 256) / 255.)
+            if pays in ("lisiere-sillage", "lisiere-aiguilles", "lisiere-arriere-berge"):
+                if genre in (8, 10, 18):
+                    # Ports élancés du contre-jour. Le diamètre physique suit le fût.
+                    r *= .613 if pays == "lisiere-aiguilles" else .737
+                    large *= .617 if pays == "lisiere-aiguilles" else .751
+                    hauteur *= 1.24 if pays == "lisiere-aiguilles" else 1.128
+                hauteur = min(hauteur, (88.5 - h) / mod.hauteur)
+            if pays == "lisiere-perches":
+                # Sous la futaie, la branche la plus basse s'élève au-dessus
+                # du sentier. Les troncs restent à leur diamètre d'origine.
+                hauteur = (18.71 + 2.67 * min(r, 4.) + 5.12 * ((cle >> 5) % 97)/96.) / mod.hauteur
             if pays == "sylve":
                 hauteur *= 1.142
             if parc or pays in ("cite", "fruitiers", "medai", "parc", "voute"):
@@ -424,6 +444,12 @@ class Semis:
                 # Des cépées basses et larges dégagent la lecture des moulins.
                 hauteur *= .861
                 large *= 1.084
+            if pays == "parc-colonnes":
+                # Ports fastigiés du jardin. L'appui physique suit le pied réel.
+                r *= .337
+                large *= .386
+                # Rester sous les quarante mètres codés par la carte des ombres.
+                hauteur = min(hauteur * 1.53, (38.46 + .79*sin(cle)) / mod.hauteur)
             if angle_fixe is not None:
                 # Silhouette dessinée à l'échelle du sujet et des roches d'appui.
                 angle, hauteur, large = angle_fixe, r, r
@@ -433,6 +459,8 @@ class Semis:
                 seuils.append((x,z,r,genre,angle,hauteur,large,pays))
                 continue
             taille = self.placer(genre, x, h, z, angle, r, hauteur, large, pays)
+            if pays == "lisiere-perches" and taille is not None:
+                self.perches[tuple(round(q, 3) for q in local(x, z))] = taille
             retenus.append((x, z, r, genre, taille) if pays == "voute" else (x, z, r, genre))
         # Déplacer les pieds en conflit avec le nouveau seuil de façade après
         # avoir réservé tous les autres, sans leur faire perdre le moindre sujet.
@@ -510,6 +538,16 @@ class Semis:
                 continue
             if fixe:
                 self.fixes[SOL[genre]] += 1
+            if not roche and pays in ("lisiere-revers","lisiere-rejets","lisiere-frondes"):
+                # À l'abri des grands hêtres, les rosettes descendent au ras
+                # des racines. Conserver la ligne haute sur la bordure ouest.
+                a, b = local(x, z)
+                dist = hypot(a-2867.12,b+3913.)
+                if dist < 12.36:
+                    taille = min(1., (dist/11.38)**1.712)
+                    r *= .517 + .417*taille
+                    if 5.8 < dist < 11.59 and abs((a-2867.)*.677-(b+3913.)*.736) < 1.31:
+                        r *= .687
             if pays == "filon-hauts" and genre == 0 and abs(x-1158.46) < .01 and abs(z+887.25) < .01:
                 # Un seul éclat de la route des hauteurs présentait ses deux
                 # fentes sur le même axe que les grandes dalles à l'arrière.
@@ -550,6 +588,7 @@ class Semis:
             "gazon": {"cote": gazon.shape[0], "format": "R8"},
             "troncs": [s.tronc for s in ARBRES], "rochers": RAYONS, "hauteurs_rochers": HAUTEURS,
             "variantes": self.variantes,
+            "fourches": self.fourches,
             "arcs_fleuris": self.arcs_fleuris,
             "quantites": self.quantite, "regions": self.regions, "compositions": self.fixes,
             "exclusions": self.refus,
@@ -588,7 +627,13 @@ def compositions():
 def arbres_bourg():
     with (CARTE / "implantations.csv").open("r", encoding="utf-8-sig", newline="") as f:
         # Le sujet du terrain vague est posé par cour_est, au bord du trottoir.
-        return np.array([(float(r["x_est_m"]), float(r["y_sud_m"]), float(r["largeur_m"]) * .5, 283)
+        # Deux arbres reportés sur les flancs du même mail. Respecter la
+        # percée entre horloge et dôme, ainsi que l'axe du buis dans son bac.
+        flancs = {(-28.03, 3113.34): (-85.4, 3134.1), (26.42, 3113.08): (83.6, 3132.6)}
+        def pied(r):
+            p = float(r["x_est_m"]), float(r["y_sud_m"])
+            return flancs.get(p, p)
+        return np.array([(*pied(r), float(r["largeur_m"]) * .5, 283)
                          for r in csv.DictReader(f) if r["type"] == "arbre"
                          and (float(r["x_est_m"]), float(r["y_sud_m"])) != (1145., 3601.)], dtype=float)
 
@@ -899,6 +944,13 @@ def parterres(semis):
                    for r in (134., 138., 141., 144., 148.)):
                 continue
             x, z = 141. * u, 3280 + 141. * v
+            # Évasement vers le palais. Le cadre bas de la cour se prolonge
+            # en pavé sans entamer les massifs de la ceinture extérieure.
+            # Cinq tirages par plante, même en dehors de la partie fleurie.
+            if v < -.93 and abs(x) < 33.25:
+                for _ in range(35 * 5):
+                    rng.random()
+                continue
             h = semis.sol.altitude(*local(x, z))
             semis.placer(SOL0 + SOL.index("PlateBande"), x, h, z, angle, 1., 1., 1., "parterres")
             semis.arcs_fleuris.append(16*arc+j)
@@ -1004,6 +1056,10 @@ def lac_iris(semis):
         u, v = (rx + d) * cos(a), (rz + d) * sin(a)
         return cx + u*cos(biais) - v*sin(biais), cz + u*sin(biais) + v*cos(biais)
 
+    # La lèvre des Sources a déplacé l'écume sur les deux anciens saules.
+    # Les reprendre sur la langue de terre, au nord-ouest du bassin.
+    semis.arbres(np.asarray([(cx - 38., cz - 17., 3.34, 11),
+                            (cx - 29., cz - 25., 2.43, 11)]), "rive-iris")
     # Deux petits bosquets asymétriques sur la rive opposée, un aulne isolé.
     # Le centre et le côté gauche restent bas pour laisser paraître l'arc.
     semis.arbres(np.asarray([
@@ -1051,13 +1107,11 @@ def lac_iris(semis):
 
 
 def fontaine_tolbana(semis):
-    # L061, sites.cjs. Une échappée de dalles de 4,80 m vers le col passe
-    # entre les deux parties de l'îlot. Le banc et la fontaine reposent dessus.
+    # Les plates-bandes de Verger portent désormais les fleurs et l'herbe.
+    # Les deux anciens Ilot dépassaient du dallage devant la petite tente.
+    from gazon_tilleul import lits
     pays = "fontaine-tolbana"
-    for x, largeur in [(191.74, 6.68), (205.88, 12.)]:
-        z = -3072.75
-        semis.placer(SOL0 + SOL.index("Ilot"), x, semis.sol.altitude(*local(x,z)), z,
-                     0., largeur * .1, 1., 1., pays)
+    parterre = []
 
     rng = random.Random(303781)
     def plante(x, z, genre, taille):
@@ -1067,10 +1121,10 @@ def fontaine_tolbana(semis):
             return
         if hypot(x - 193.2, z + 3074.65) < 1.69:
             return
-        if abs(x - 202.7) < 2.71 and abs(z + 3066.) < 1.09:
+        # Le bord du banc ancien reste dégagé pour longer le bassin.
+        if (abs(x - 202.7) < 2.71 and abs(z + 3066.) < 1.09) or (x > 209.25 and z > -3066.1):
             return
-        h = semis.sol.altitude(*local(x, z)) + .059
-        semis.placer(SOL0 + genre, x, h, z, rng.random()*tau, taille, taille, taille, pays)
+        parterre.append((x, z, SOL0 + genre, rng.random()*tau, taille))
 
     # Les quatre groupes du dessin V2 mêlent feuillage, hampes et fleurs.
     for i, (x, z) in enumerate([(191., -3068.), (193.58, -3069.),
@@ -1084,13 +1138,19 @@ def fontaine_tolbana(semis):
             else:
                 genre = rng.choice((10, 10, 11, 13) if i % 2 else (12, 12, 10, 15))
                 e = rng.uniform(.68, 1.34)
-            plante(x + r*cos(a), z + r*sin(a), genre, e)
+            plante(x + r*cos(a), z + r*sin(a), genre, e * (.46 if i < 2 else .63))
     for k in range(162):
         a = rng.uniform(-pi, pi)
         r = rng.uniform(1.71, 2.51)
         plante(193.2 + r*cos(a), -3074.65 + r*sin(a), rng.choice((15, 15, 10, 13)), rng.uniform(.52, 1.))
     for k in range(260):
         plante(rng.uniform(188.85, 211.4), rng.uniform(-3080., -3065.3), 15, rng.uniform(.173, .41))
+
+    # Garder les mêmes tirages et appliquer le contour commun après le semis.
+    xs, zs = np.array(parterre).T[:2]
+    for (x, z, genre, a, taille), haut in zip(parterre, lits(xs, zs)):
+        if haut > 0.:
+            semis.placer(genre, x, 13.4 + haut, z, a, taille, taille, taille, pays)
 
 
 def greves(semis):
@@ -1142,7 +1202,8 @@ def construire(sortie, plan):
         obstacles = bati.exclusions(bati.plan())["obstacles"]
     s = Semis(Terrain(), Emprises(obstacles))
     traiter_lots(s, compositions(), "compose")
-    traiter_lots(s, arbres_bourg(), "bourg")
+    from flore_bassin import jardin, berges
+    traiter_lots(s, jardin(s, arbres_bourg()), "bourg")
     print("Sujets de composition et arbres des lieux habités", s.quantite.total(), flush=True)
     traiter_lots(s, np.loadtxt(CARTE / "foret.csv.gz", delimiter=",", skiprows=1), "atlas")
     rives(s)
@@ -1171,6 +1232,11 @@ def construire(sortie, plan):
     s.installer_plantes(list(flore_col.accotements()), flore_col.COL)
     from flore_bordures import abords_locaux
     abords_locaux(s)
+    from flore_prairie import peupler as planter_ouest
+    planter_ouest(s)
+    from flore_trouee import peupler as planter_trouee
+    planter_trouee(s)
+    berges(s)
     s.ecrire(sortie)
 
 

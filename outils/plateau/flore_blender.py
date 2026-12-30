@@ -1083,6 +1083,10 @@ def bouquet_sol(m, nom, detail):
     if nom in ("Achillee", "Avoine", "Linaigrette", "Epilobe"):
         panicule(m, nom, detail)
         return
+    if nom in ("Myrtille", "Troene", "Scolopendre"):
+        from rejets_blender import rejet
+        rejet(m, nom, pres)
+        return
     if nom == "Treille":
         treille(m, detail)
         return

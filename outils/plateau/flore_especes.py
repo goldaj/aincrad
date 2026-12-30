@@ -70,6 +70,7 @@ SOL = [
     "Ronce", "Massettes", "Iris", "Genet", "Anemone", "Pavot",
     "Aster", "Doree", "Bruyere", "Trefle", "Fragon", "Tronc", "PlateBande", "Ilot",
     "Achillee", "Avoine", "Linaigrette", "Epilobe", "Treille",
+    "Myrtille", "Troene", "Scolopendre",
 ]
 RAYONS = [.68, .68, .76, .78]
 HAUTEURS = [.88, 1.09, .61, .94]
