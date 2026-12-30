@@ -98,6 +98,10 @@ func _poses(ids:Array) -> void:
 		_ok(passages.salle==precedent and passages.plateau()==4 and canaux.galerie.dedans==abri and charge and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
 		_ligne_de_vue()
+		if album:
+			var herbes:RefCounted=canaux.herbiers
+			if abri: _ok(herbes.cache.is_empty() and herbes.racines==0,"repli_herbes")
+			print(ident," · ",herbes.racines," groupes proches, ",herbes.cache.size()," mailles au sol")
 		print(ident," ",actuel," attendu ",attendu," secteurs ",passages.canaux.actifs.size()," appuis ",passages.canaux.nb_appuis," lots ",passages.canaux.volumes.size())
 		if "--carte" in controle.args:
 			controle._touche(KEY_M)
@@ -160,7 +164,11 @@ func _survoler(nom:String,q:Vector3,cible:Vector3) -> void:
 	await controle._images(9)
 	await controle._photo(nom)
 
+func _obstacle(action:String,etape:Dictionary) -> void:
+	if action=="obstacle": print(ident," · obstacle ",etape)
+
 func _voies() -> void:
+	joueur.fait.connect(_obstacle)
 	var chemins:Array=passages.plan.voies+passages.plan.detours.values()
 	var liste:=range(chemins.size())
 	for arg in controle.args:
@@ -216,6 +224,7 @@ func _voies() -> void:
 			print(ident," ",m)
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
+	joueur.fait.disconnect(_obstacle)
 
 func _granit() -> void:
 	var liste:=[1,2,3,7,10,11,12,16,18,19,20]

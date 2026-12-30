@@ -164,6 +164,12 @@ ESCALES=[
      (-2941.,21.424,2931.69,-2898.,2922.,.161)),
     ("guet_sylve","Au-dessus de la herse","Entre les tours, suis la ligne des lanternes jusqu’à la rive opposée.",
      (-2901.243,32.706,2911.93,-2901.,2784.,-.246)),
+    ("donjon","Donjon des trois vannes","Les dents de cuivre de trois rouets battent l’eau derrière la balustrade.",
+     (-2900.29,22.64,2997.71,-2899.83,3013.831,.17)),
+    ("vannes","Le balcon des vannes","L’escalier ouvert à l’est du donjon rejoint la galerie des relevés de crue.",
+     (-2889.868,29.472,3002.411,-2904.661,3014.121,-.204)),
+    ("parvis_sylve","Les écailles de cuivre","Sous la flèche verte, la porte du donjon s’ouvre sur trois grandes roues de cuivre.",
+     (-2902.83,21.424,2952.269,-2899.07,2996.68,.277)),
 ]
 
 
@@ -232,6 +238,13 @@ def completer(d):
                            [-2931.944,2924.01],[-2920.,2924.01],[-2905.76,2924.01],[-2905.76,2915.91],
                            [-2901.243,2913.693],[-2901.243,2911.93]]
     d["sondes"].update(portes=22.11,guet=22.11)
+    d["detours"]["donjon"]=[[-2900.,2978.],[-2900.,2984.],[-2900.,2990.],[-2900.,2999.],
+                              [-2900.,3003.6],[-2900.,3008.61],[-2900.,3003.6],[-2909.6,3003.6],
+                              [-2909.6,3008.31]]
+    d["detours"]["balcon_fort"]=[[-2900.,2977.319],[-2881.633,2977.319],[-2881.633,2979.79],
+                                  [-2881.633,2989.],[-2881.633,3001.614],[-2881.633,3006.788],
+                                  [-2888.414,3006.788],[-2888.414,3000.388],[-2888.414,2993.86]]
+    d["sondes"].update(donjon=22.191,balcon_fort=22.19)
     for ident,nom,description,pose in ESCALES:
         x,h,z,a,b,p=pose
         d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])

@@ -10,6 +10,7 @@ const PIED_TOUR=Vector3(-158.60448,8.,4404.14051)
 const EAU=1.
 const PEPINIERE=preload("res://plateau/pepinieres.gd")
 var pepiniere:=PEPINIERE.new()
+var herbiers:=preload("res://plateau/herbiers.gd").new()
 var joueur:CharacterBody3D
 var eau_plane:=PlaneMesh.new()
 var portes:=ShaderMaterial.new()
@@ -57,6 +58,7 @@ func proche(p:Vector3) -> int:
 func abrite(q:Vector3) -> bool:
 	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
+	if absf(q.x+2900.)<14.5 and absf(q.z-3003.6)<14.47 and q.y<35.99: return true
 	if absf(q.x-963.)<13. and absf(q.z+2683.)<8.9 and q.y<7.: return true
 	return false
 
@@ -78,6 +80,9 @@ func lieu(q:Vector3) -> String:
 func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
 	if galerie.dedans: return "pierre"
+	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
+	if absf(q.x+2900.)<5.6 and q.z>2803. and q.z<3019.: return "pierre"
+	if absf(q.x+2900.)<20. and absf(q.z-3003.6)<15.: return "pierre"
 	if q.y<1.78 or q.distance_to(PORTE)<4.2: return "bois"
 	if absf(q.x-1040.)<340. and absf(q.z+2920.)<351.: return "pierre"
 	return "pierre" if q.distance_to(PIED_TOUR)<108. else "terre"
@@ -128,6 +133,9 @@ func construire(p:Node) -> void:
 		for mat:ShaderMaterial in [terre,portes,roche,veine]:
 			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
 	pepiniere.charger(p.monde.plateau.flore,plan)
+	if capture:
+		preload("res://interface/carte_rovia.gd").indexer(plan)
+		herbiers.preparer(plan)
 	var grille:=PlaneMesh.new()
 	grille.size=Vector2.ONE*10006.
 	grille.subdivide_depth=255
@@ -203,6 +211,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	detail=Portees.etendre(74.+19.*Portees.niveau(opt),opt)
 	if capture:
 		pepiniere.regler(opt,soleil.global_basis.z)
+		herbiers.regler(opt,soleil.global_basis.z)
 		quartiers.regler(opt)
 	plafond.set_shader_parameter("limite",portee)
 	plafond.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
@@ -259,6 +268,10 @@ func _lire(cle:int) -> Dictionary:
 		fin=suite
 	assert(fin==bloc.size())
 	var d:={"noeud":objet,"corps":null,"sol":sol,"nappe":fiche[5],"centre":centre,"poses":poses,"troncs":{},"lots":{}}
+	if capture:
+		d.sommets=a[Mesh.ARRAY_VERTEX]
+		d.distances=a[Mesh.ARRAY_TEX_UV]
+		d.indices=a[Mesh.ARRAY_INDEX]
 	actifs[cle]=d
 	lectures+=1
 	return d
@@ -290,7 +303,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxOratoire"]: return eau
+	if nom in ["EauxDesBains","EauxOratoire"] or nom.begins_with("EauxVannes"): return eau
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux
 	if nom.begins_with("Falaise"): return roche
@@ -413,6 +426,7 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 					d.noeud.queue_free()
 				actifs.clear()
 				quartiers.replier()
+				if capture: herbiers.suspendre()
 			vue=oeil
 			marche=pied
 		else:
@@ -422,3 +436,4 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	elif capture and oeil.distance_squared_to(derniere_vue)>.96:
 		for d in inspections: pepiniere.suivre(d,oeil)
 		derniere_vue=oeil
+	if capture and not galerie.dedans: herbiers.suivre(actifs,oeil,pied,force or bascule)

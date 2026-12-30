@@ -147,7 +147,40 @@ def sources(g,t,r):
             p.y=t.hauteur(p.x,p.z)
             touffe(g,p,r,r.uniform(1.06,2.205),fleuri=k%3==0)
             if k%2==1: couleur(g,p,k,r,r.uniform(.894,1.61))
+    # Les souches et îlots de pied de falaise reprennent l'altitude réelle
+    # du bord. Le cap central demeure ouvert sur les quatre volées.
+    r0=Random(47107)
+    for s in (-1,1):
+        for k in range(31):
+            x=-2900.+s*r0.uniform(19.,172.)
+            if abs(x+2900.-(39. if s==1 else -68.))<13.: continue
+            rebord=t.rive(x,2707.,0.,1.,333.,1.)
+            if rebord is None: continue
+            q=point(x,1.,rebord[1])
+            a=r0.uniform(-.581,.302)+.18*s
+            u=radial(a-pi*.5)
+            h=r0.uniform(2.44,12.631)
+            t0=q+u*r0.uniform(4.62,13.269)+Y*h
+            if t0.z<2799.: continue
+            banquette(g,t0,u,h*.81+5.,h+3.,h+3.,r0,k%3==0)
+            if k%4==0:
+                pousse(g,o,t0-u*2.446,u,r0,r0.uniform(1.134,3.711),c)
+            for j in range(2):
+                e=r0.uniform(1.932,5.12)
+                a1=t0+u*r0.uniform(1.28,7.017)+X*r0.uniform(-1.881,1.838)
+                a1.y=1.+e*r0.uniform(.146,.494)
+                if a1.z<2796.: continue
+                banquette(g,a1,u,e*1.16,e,e,r0,k%3==1)
+    for s in (-1,1):
+        for i in range(8):
+            x=-2900.+s*(6.61+r0.uniform(.0,3.37))
+            z=2834.3+i*6.178
+            q=point(x,t.hauteur(x,z),z)
+            couleur(g,q,-pi*.5*s,r0,r0.uniform(1.61,2.104))
+            g.pose("frondes","Canop%d"%r0.randrange(7),q,i,(1.636,1.236,2.966))
+            if i%3==1: pousse(g,o,q,-Z,r0,1.61,c)
     g.ajouter(cle,o,c)
+
 
 def enceinte(g,r):
     cle="enceinte_de_sylve"

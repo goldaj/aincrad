@@ -21,7 +21,7 @@ MONDE=RACINE/"jeu/monde"
 # L'altitude ici est une convention de lecture, pas une cote de l'œuvre.
 MURS={"Yofel":23., "Usco":4.3, "Pavillon":6., "Transfert004":5.6,
       "Chantier004":5.7, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
-      "Marees004":10., "Fort004":27., "Village004":30., "Viviers004":4.2}
+      "Marees004":10., "Fort004":27., "Vannes004":31., "Village004":30., "Viviers004":4.2}
 BASE,TOIT,PIERRE,EAU,CRISTAL=range(5)
 
 
