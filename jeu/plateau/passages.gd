@@ -993,6 +993,7 @@ func sortir(id:int) -> void:
 func liberer(en_chaine:=false) -> void:
 	interieurs.restituer(joueur)
 	galerie.fermer(self)
+	if ruines: joueur.posture(Vector3.ZERO)
 	bascule=-1
 	fondu=.0
 	jeu.interface.hud.voile=.0
