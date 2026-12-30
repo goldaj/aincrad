@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**169 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**170 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 58 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 59 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -426,6 +426,18 @@ La carte de surface montre une masse boisée dominante ; le lac à gauche se pro
 **Contrôle** — [Dossier de l’étage](../../etages/003.md) · [Dépôt du diffuseur](https://github.com/DelayedCode/SAO-MC-Interactive-Map)
 
 [Retour aux étages](#accès-par-étage)
+
+### F172 · Parcours d'un défilé et labyrinthe orthogonal
+
+**Variante** · World of Aincrad (Roblox), guide de Margareth Su, carte de Synatiss · septembre 2023<br>
+[Accès au donjon](https://itemlevel.net/world-of-aincrad-floor-3-dungeon-location/) · [Quatre points de transfert](https://itemlevel.net/world-of-aincrad-floor-3-miniboss-waypoint-location/) · [Carte du labyrinthe](https://itemlevel.net/world-of-aincrad-floor-3-dungeon-maze-solution/)
+
+Le chemin décrit mène parmi des falaises à une rivière, un pont, des ruines et une bifurcation vers une grotte cristalline ou une montée sinueuse vers une tour ; un autre point de transfert est situé au bout d'un chemin longeant un lac et une chute. Dans la [carte du labyrinthe attribuée à Synatiss](https://media.itemlevel.net/wp-content/uploads/2023/09/05204034/World-of-Aincrad-3-dungeon-maze-map-1.png), carrefours élargis et couloirs orthogonaux forment un réseau avec impasses, boucles et une trajectoire annotée du bas gauche au haut droit de la **feuille**, pas du plateau. La [vue du couloir](https://media.itemlevel.net/wp-content/uploads/2023/09/05204047/World-of-Aincrad-3-dungeon-maze-map.jpg) montre supports massifs, arcs successifs, dalles et éclairage bleu. Les deux images ont été réellement vues le 30 décembre ; les images du guidage extérieur n'ont pas été rendues.
+
+**Usage proposé** — Comparer la lisibilité d'une voie principale irrégulière bordée de branches et d'un réseau de labyrinthe séparé, sans reprendre la route ni le plan.<br>
+**Limite** — Variante d'un jeu de fans de 2023, aujourd'hui annoncé arrêté (FWARBLX). Le guide précise que la carte n'est pas exactement fidèle et que le boss n'était pas encore ajouté. Le nord, l'échelle et la connexion de la tour au Zumfut narratif ne sont pas établis. Droits de reproduction non établis, aucune copie ni visite. Les trois articles décrivent le même état du jeu.
+
+**Contrôle** — [Progressive 2 · Concerto JP](https://booklive.jp/product/index/title_id/382778/vol_no/002) · [Dossier 003](003.md). Une [notice VRChat différente de Sіnon](https://search.vrcwwt.com/worlds/wrld_ac803ac5-a4dc-46a6-b7ea-de47ad373ffb/) date du 17 août 2023, reconstruction explicitement dérivée d'Integral Factor ; sa vignette n'a pas été rendue. Elle ne confirme pas la carte Roblox.
 
 ## Étage 004
 
