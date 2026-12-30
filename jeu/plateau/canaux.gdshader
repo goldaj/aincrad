@@ -101,6 +101,16 @@ void fragment() {
 	float s=smoothstep(.04,4.,sillage.w)*smoothstep(-2.,-.3,vel.y)*(1.-smoothstep(2.,11.,vel.y));
 	float ecume=s*(1.-smoothstep(.0,.31+.34*rides.x,abs(vague)));
 	float vent_fort=.67+.33*vent;
+	// Les vents diminuent dans les anses. Aux grandes chutes les remous
+	// reprennent avant que la barque ne touche le rideau d'eau.
+	float caldeira=1.-smoothstep(127.,273.,length(p-vec2(.0,-170.)));
+	float miroir=1.-smoothstep(191.,693.,length((p-vec2(-1521.,-2316.))*vec2(.847,1.08)));
+	float sources=1.-smoothstep(144.,393.,length(p-vec2(-2705.,-3194.)));
+	float ardoise=1.-smoothstep(273.,922.,length((p-vec2(1230.,2088.))*vec2(.78,1.)));
+	float soie=1.-smoothstep(245.,837.,length(p-vec2(2593.,2687.)));
+	float limon=1.-smoothstep(179.,759.,length((p-vec2(-3104.,-1548.))*vec2(1.09,.767)));
+	float roule=1.-smoothstep(119.,402.,length(p-vec2(-2386.,-2421.)));
+	vent_fort*=1.-.49*miroir-.38*soie-.146*ardoise+.28*roule;
 	vec2 pente=(flot*.126+rides*.119)*vent_fort*mix(1.,.34,smoothstep(14.,156.,d));
 	pente+=s*.047*(1.-smoothstep(.0,1.3,abs(vague)))*sin(11.*vague-.77*t)*sign(vel.x)*vec2(cap.y,-cap.x);
 	vec3 n=normalize(vec3(pente.x,1.,pente.y));
@@ -125,6 +135,12 @@ void fragment() {
 	float lac=smoothstep(940.,2200.,p.y);
 	float claire=1.-smoothstep(.42,6.32,hauteur+.13*trajet);
 	vec3 eau=mix(vec3(.003,.128,.208),vec3(.016,.076,.148),lac);
+	eau=mix(eau,vec3(.005,.059,.342),caldeira);
+	eau=mix(eau,vec3(.008,.223,.171),miroir);
+	eau=mix(eau,vec3(.027,.227,.236),limon);
+	eau=mix(eau,vec3(.008,.287,.317),sources);
+	eau=mix(eau,vec3(.011,.043,.075),ardoise);
+	eau=mix(eau,vec3(.015,.102,.164),soie);
 	eau=mix(eau,vec3(.013,.391,.388),claire*.71);
 	float rive=1.-smoothstep(.37,2.978,hauteur+.17*rides.y+.28*flot.x);
 	float couronne=1.-smoothstep(15.6,22.94,distance_ile+rides.x*1.173+flot.y*1.347);
@@ -150,6 +166,7 @@ void fragment() {
 	vec3 reflet_loin=mix(eau,ciel,.274+.34*max(axe.y,.0));
 	reflet_loin=mix(reflet_loin,vec3(.006,.057,.091),profondeur);
 	vec3 retour=mix(reflet_loin,reflet.rgb,reflet.a);
+	retour*=mix(vec3(1.),vec3(.593,.754,1.118),caldeira);
 	couleur=mix(couleur,retour,clamp(.136+.754*fresnel+.172*reflet.a,.09,.976));
 	float eclat=max(.0,dot(axe,soleil))*(1.-profondeur);
 	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
