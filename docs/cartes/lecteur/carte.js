@@ -6,12 +6,12 @@ const Carte=(()=>{
   const canvas=document.getElementById("plan"),cadre=document.getElementById("carte");
   const echelle=document.getElementById("echelle"),zoom=document.getElementById("zoom"),position=document.getElementById("position");
   const monde={x:0,y:0,k:1}, T=PI*2;
-  const couleurs={"œuvre":"#76e7c7",fans:"#e0b5ff",projet:"#ffd17c"};
+  const couleurs={"œuvre":"#76e7c7",fans:"#e0b5ff",projet:"#ffd17c",invention:"#ffa3a7"};
   const fr=(v,n=0)=>(Object.is(v,-0)?0:v).toLocaleString("fr-FR",{maximumFractionDigits:n});
   const longueur=v=>v<1000?fr(v,1)+" m":fr(v/1000,2)+" km";
   const ciel=new Image();
   ciel.src=window.CIEL;
-  const opts={terrain:true,fans:true,"œuvre":true,noms:true,soir:false,mode:"carte",pas:20,confiance:"position",
+  const opts={projet:true,invention:true,terrain:true,fans:true,"œuvre":true,noms:true,soir:false,mode:"carte",pas:20,confiance:"position",
     selection:null,itineraire:null,mesure:[],regle:false,releve:false,cote:250,profil:null};
   let d,decor,attente=0,large=0,haut=0,actions={},cibles=[],dernier=null;
   function projection(w,h,m=monde,libre=false){
@@ -50,10 +50,11 @@ const Carte=(()=>{
     viser(g+w/2,h+b/2,borne(k,1,128));
   }
   function entree(p){
-    return opts[p.origine==="projet"?"terrain":p.origine];
+    return opts[p.origine==="projet"&&!d.proposition?"terrain":p.origine];
   }
   function ecusson(g,origine,x,y,r){
     g.beginPath();
+    if(origine==="invention")g.rect(x-r,y-r,2*r,2*r);
     if(origine==="œuvre")g.arc(x,y,r,0,T);
     if(origine==="fans"){g.moveTo(x,y-r*1.22);g.lineTo(x+r*1.22,y);g.lineTo(x,y+r*1.22);g.lineTo(x-r*1.22,y);g.closePath();}
     if(origine==="projet"){g.moveTo(x,y-r*1.27);g.lineTo(x+r*1.2,y+r*.95);g.lineTo(x-r*1.2,y+r*.95);g.closePath();}

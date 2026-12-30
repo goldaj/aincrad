@@ -39,7 +39,7 @@ main{min-height:0;display:grid;grid-template-columns:1fr var(--largeur)}
 #origines button{font-size:12px;color:#fcf9eb;gap:7px;min-height:30px;font-weight:600;white-space:nowrap}
 #origines button[aria-pressed=false]{opacity:.52;text-decoration:line-through}
 .symbole{width:10px;height:10px;display:inline-block;background:var(--teinte);flex-shrink:0}
-.oeuvre{--teinte:#68ddbd;--sombre:#07695e}.fans{--teinte:#d8a9ff;--sombre:#753594}.projet{--teinte:#ffc96f;--sombre:#94510d}
+.invention{--teinte:#ffa3a7;--sombre:#a13b50}.oeuvre{--teinte:#68ddbd;--sombre:#07695e}.fans{--teinte:#d8a9ff;--sombre:#753594}.projet{--teinte:#ffc96f;--sombre:#94510d}
 .oeuvre .symbole,.symbole.oeuvre{border-radius:50%}
 .fans .symbole,.symbole.fans{transform:rotate(45deg);width:9px;height:9px}
 .projet .symbole,.symbole.projet{clip-path:polygon(50% 0,100% 100%,0 100%);width:12px;height:11px}
@@ -166,6 +166,7 @@ dialog .barre{position:sticky;top:0;display:flex;align-items:center;padding:15px
   #commandes button{height:28px;width:28px}
   #commandes button svg{height:16px;width:16px}
   #origines button{min-height:25px;padding:5px 6px}
+  #origines:has(.invention) button{padding:4px;gap:4px}
   #annonce{bottom:38px;max-width:75%;pointer-events:none}
   #coord{padding-bottom:13px}
 }

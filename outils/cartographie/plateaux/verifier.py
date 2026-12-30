@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote
-from choix import CARTES, ICI, RACINE, ORIGINES, dossier, editions, json_court, lire, ouvrir, table
+from choix import PROPOSITIONS, CARTES, ICI, RACINE, ORIGINES, dossier, editions, json_court, lire, ouvrir, table
 
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier.plateau import Plateau, lire_json
@@ -44,6 +44,7 @@ def couverture():
         if int(fiche["confiance_pct"]) >= 50:
             candidats.add(n)
         elif int(fiche["connaissance_pct"]):
+            candidats.add(n)
             locaux.append(n)
     if disponibles != candidats:
         raise ValueError(f"Sélection à relire · candidats sans carte {sorted(candidats - disponibles)}, "
@@ -51,8 +52,8 @@ def couverture():
     if 58 not in candidats or 55 not in candidats:
         raise ValueError("Réexaminer les deux attributions de la montagne avec D107 et D240")
     print(f"100 fiches · deux cartes antérieures · {len(candidats)-3} nouvelles retenues · "
-          f"hors série 058 · repères isolés {sorted(locaux)} · "
-          f"{100-len(candidats)-len(locaux)} sans décor retenu", flush=True)
+          f"hors série 058 · dont cartes libres sur indices locaux {sorted(locaux)} · "
+          f"{100-len(candidats)} sans décor retenu", flush=True)
 
 
 def reseau(p, a):
@@ -177,6 +178,12 @@ def verifier(n, bilan):
     source = next(x for x in table("etages") if int(x["etage"]) == n)
     if (a["K"], a["E"]) != (int(source["connaissance_pct"]), int(source["confiance_pct"])):
         diagnostic(n, "Les notes du lecteur ne correspondent plus à la fiche")
+    if bool(a.get("proposition")) != (n in PROPOSITIONS):
+        diagnostic(n, "Périmètre des quatre cartes libres")
+    if n in PROPOSITIONS:
+        attendus = {10: {"ville", "etal"}, 36: {"place", "portail"}, 65: {"chateau"}, 66: {"chateau"}}
+        if {s["id"] for s in a["sites"] if s["origine"] == "œuvre"} != attendus[n]:
+            diagnostic(n, "Revoir les motifs officiels de la carte libre")
     if bool(a.get("horsSerie")) != (n == 58):
         diagnostic(n, "Classement du hors série, voir D107")
     if n == 58 and any(s["origine"] == "œuvre" for s in a["sites"]):
@@ -210,8 +217,14 @@ def verifier(n, bilan):
         ids = site["lectures"] + site["cotes"] + site["fans"]
         if not set(ids) <= a["refs"].keys():
             diagnostic(n, "Renvoi manquant pour " + site["id"])
-        if not ids and site["origine"] != "projet":
+        if not ids and site["origine"] not in {"projet", "invention"}:
             diagnostic(n, "Attribution sans référence " + site["id"])
+        if n in PROPOSITIONS:
+            creation = site["origine"] == "invention"
+            if not site.get("invention") or any(bool(site.get(k)) == creation for k in ("pointDepart", "extrapolation")):
+                diagnostic(n, f"Part de création mal qualifiée pour {site['id']}")
+            if creation and (ids or site["position"] or site["aspect"]):
+                diagnostic(n, f"Appui documentaire affecté à une invention pour {site['id']}")
         if not site["interpretation"] or site["origine"] not in ORIGINES:
             diagnostic(n, "Interprétation manquante")
     for k, appui in a["refs"].items():

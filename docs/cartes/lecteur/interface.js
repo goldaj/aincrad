@@ -14,7 +14,7 @@
   const btn=(act,texte,icone,cls="",aide="")=>'<button data-act="'+act+'" class="'+cls+'" '+(aide?' title="'+ech(aide)+'" aria-label="'+ech(aide)+'"':"")+'>'+(icone?pict(icone):"")+(texte?"<span>"+ech(texte)+"</span>":"")+"</button>";
   const actions=(...a)=>'<div class="actions">'+a.join("")+"</div>";
   const ligne=(id,t,sub="",gauche="",cls="")=>'<button data-act="'+id+'" class="liste '+cls+'">'+gauche+'<span><b>'+ech(t)+'</b>'+(sub?'<small>'+ech(sub)+'</small>':"")+'</span>'+pict("arrow")+'</button>';
-  const typeOrig={"œuvre":"Officiel",fans:"Fans",projet:"Extrapolé"};
+  const typeOrig={"œuvre":"Officiel",fans:"Fans",projet:"Extrapolé",invention:"Inventé"};
   const nomClasse=v=>v==="œuvre"?"oeuvre":v;
   const signe=v=>'<i class="symbole '+nomClasse(v)+'"></i>';
   const ident=p=>'<div class="origine '+nomClasse(p.origine)+'">'+signe(p.origine)+typeOrig[p.origine]+"</div>";
@@ -28,7 +28,15 @@
     ["soir","moon","Lumière du soir (L)"],["plein","full","Agrandir la carte (F)"]];
   let d,decor,version=0,idObjet,tempo,reprise=false;
   $("#modes").innerHTML=modes.map(([k,t,i])=>btn("mode:"+k,t,i,"",t)).join("");
-  $("#origines").innerHTML=Object.entries(typeOrig).map(([v,t])=>'<button class="'+nomClasse(v)+'" data-act="filtre:'+(v==="projet"?"terrain":v)+'">'+signe(v)+t+'</button>').join("");
+  const cleFiltre=v=>v==="projet"&&!d.proposition?"terrain":v;
+  function filtres(){
+    const liste=Object.entries(typeOrig).filter(([v])=>d.proposition?d.sites.some(p=>p.origine===v):v!=="invention");
+    $("#origines").innerHTML=liste.map(([v,t])=>'<button class="'+nomClasse(v)+'" data-act="filtre:'+cleFiltre(v)+'" title="Afficher ou masquer les repères · '+t+'">'+signe(v)+t+'</button>').join("");
+  }
+  function rendreVisible(p){
+    if(!Carte.entree(p))o[cleFiltre(p.origine)]=true;
+    if(d.proposition&&(o.projet||o.invention))o.terrain=true;
+  }
   $("#commandes").innerHTML=[outils.slice(0,3),outils.slice(3)].map(l=>"<div>"+l.map(([k,i,t])=>btn(k,"",i,"",t)).join("")+"</div>").join("");
   function informer(t){
     const a=$("#annonce");a.textContent=t;a.hidden=false;
@@ -55,6 +63,7 @@
     if(Loupe.active())Loupe.fermer();
     Object.assign(o,{mode,selection:null,halte:null,circuit:null,piquet:null,itineraire:null,mesure:[],profil:null,milieu:null,cap:0,releve:false,regle:false});
     idObjet=null;requete.value="";
+    if(d?.proposition)o.terrain=o.invention||o.projet;
     if(mode!=="carte"&&mode!=="sources"&&mode!=="confiance")o.terrain=true;
     onglets();
   }
@@ -90,7 +99,7 @@
     const h=d.haltes[i];if(!h){depart();return;}
     const p=site(h.id),j=d.vues.indexOf(p.id);
     mobile();reinit();o.selection=p.id;o.halte=i;
-    if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+    rendreVisible(p);
     hash("voyage:"+i);viser(p.x,p.y,min(50,max(3,d.rayon/max(120,p.rayon*1.9))));
     const prochain=PLATEAUX.find(t=>!t.horsSerie&&t.n>d.etage);
     const suite=i<3?btn("voyage:"+(i+1),"Halte suivante","arrow","fort"):
@@ -128,13 +137,13 @@
   }
   function depart(centrer=true){
     reinit();hash();if(centrer)viser();
-    const abords=d.sites.filter(p=>p.rang===1&&Carte.entree(p));
+    const abords=d.sites.filter(p=>(p.rang===1||d.proposition&&p.origine==="œuvre")&&Carte.entree(p));
     const s='<div class="sous"><span lang="ja">アインクラッド · 第 '+d.etage+' 層</span><span>Ø '+longueur(2*d.rayon)+' · '+fr(Math.PI*(d.rayon/1000)**2,2)+' km²</span></div>';
     montrer(titre(d.titre,"Plateau "+code(d.etage))+s+visuel(0)+'<p class="lead">'+ech(d.accroche)+'</p>'+
-      (!d.horsSerie&&d.E<=50?'<p class="avertir">Étude exploratoire. Les quelques lieux décrits laissent la majeure partie de ce plateau à l’invention.</p>':"")+
+      (d.proposition?'<aside class="avertir">Carte libre · '+ech(d.sites.find(p=>p.origine==="œuvre").pointDepart)+' '+btn("indices",o.terrain?"Isoler les indices officiels":"Rétablir la carte","eye","retour")+'</aside>':!d.horsSerie&&d.E<=50?'<p class="avertir">Étude exploratoire. Les quelques lieux décrits laissent la majeure partie de ce plateau à l’invention.</p>':"")+
       actions(btn("voyage:0","Voyage illustré","images","fort"),btn("trajet:0","La traversée","route"),btn("etages","Autre étage","volume"),btn("lieu:seuil","Point d’arrivée","pin"))+
       liensPlans()+
-      h3("Repères principaux")+abords.map(p=>ligneSite(p)).join("")+
+      h3(d.proposition&&!o.terrain?"Indices · positions proposées":"Repères principaux")+abords.map(p=>ligneSite(p)).join("")+
       h3("Choix de la carte")+'<p>'+ech(d.choix)+'</p><p class="compact">Les positions exactes, le relief et les liaisons sont des propositions du projet.</p>'+agences()+
       actions(btn("aide","Lire la carte","info"),btn("export","Tirages et données","more")));
   }
@@ -151,7 +160,7 @@
   function fiche(id,focus=true){
     const p=site(id);if(!p){depart();return;}
     mobile();reinit();o.selection=id;
-    if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+    rendreVisible(p);
     hash(modes.some(([m])=>m===id)?"lieu:"+id:id);if(focus)Carte.centrer(p);
     const i=d.vues.indexOf(id),v=nomJP(p);
     const ref=p.lectures.concat(p.cotes,p.fans);
@@ -169,11 +178,12 @@
       (i!==-1?visuel(i):"")+
       actions(btn("situer","Voir sur le disque","aim"),btn("zone","Relevé à l’échelle","plot"),
         btn(id==="seuil"?"relier":"relier:seuil:"+id,id==="seuil"?"Préparer la montée":"Venir du seuil","route","large"))+liensPlans(id)+passage+
-      h3("Parti de dessin")+'<p class="lead">'+ech(p.interpretation)+'</p>'+extraits(p)+graphie(p)+
+      (p.pointDepart?h3("Point de départ")+'<p>'+ech(p.pointDepart)+'</p>'+h3("Extrapolation")+'<p>'+ech(p.extrapolation)+'</p>':"")+
+      h3(d.proposition?"Invention":"Parti de dessin")+'<p class="lead">'+ech(p.invention||p.interpretation)+'</p>'+extraits(p)+graphie(p)+
       (ref.length?h3("Appuis du motif")+ref.map((k,j)=>{
         const r=d.refs[k];
         return '<details '+(j===0?"open":"")+'><summary>'+k+' · '+ech(r.support)+'</summary><b class="compact">'+ech(r.type)+'</b><p>'+ech(r.texte)+'</p>'+btn("ref:"+k,"Passage et sources","book","lien")+'</details>';
-      }).join(""):"<p>Ce lieu est une création du projet.</p>")+
+      }).join(""):d.proposition?"":"<p>Ce lieu est une création du projet.</p>")+
       niveau(p.position,p.aspect)+'<p class="compact">Appréciations locales du projet. Les coordonnées précises restent proposées.</p>'+
       (parcours?h3("Trajets à proximité")+parcours:"")+agences());
   }
@@ -243,7 +253,7 @@
   }
   function plans(){
     let lignes="";
-    for(const [id,t] of [["œuvre","Œuvres officielles"],["fans","Apports de lecteurs"],["projet","Extrapolations"]]){
+    for(const [id,t] of [["œuvre","Œuvres officielles"],["fans","Apports de lecteurs"],["projet","Extrapolations"],["invention","Inventions"]]){
       const ps=d.sites.filter(p=>p.origine===id);
       if(!ps.length)continue;
       lignes+=h3(t+" · "+ps.length)+ps.map(p=>ligneSite(p)).join("");
@@ -301,7 +311,7 @@
     reinit("routes");hash("relier:"+debut+":"+fin);
     for(const id of [debut,fin]){
       const p=site(id);
-      if(!Carte.entree(p))o[p.origine==="projet"?"terrain":p.origine]=true;
+      rendreVisible(p);
     }
     const reseau=decor.reseau??=Reseau.construire(d);
     const c=o.circuit=reseau.relier(debut,fin);
@@ -525,9 +535,10 @@
   function etages(){
     const tous=[...PREMIERS,...PLATEAUX];
     const groupes=[
-      ["Tous",null],["Forêts",[1,3,7,11,20,22,35,39,74]],["Au fil de l’eau",[2,4,6,8,9,22,25,48,61,72,75]],
-      ["Cités",[1,2,5,6,7,9,11,25,27,40,47,48,49,50,55,57,61,72,74,75,100]],
-      ["Montagnes",[2,3,4,19,27,35,40,46,49,55,56,58]],["Jardins et prairies",[1,2,7,8,9,19,20,28,39,47,57,59,61,72,74,100]]
+      ["Tous",null],["Forêts",[1,3,7,11,20,22,35,39,74]],["Au fil de l’eau",[2,4,6,8,9,10,22,25,48,61,72,75]],
+      ["Cités",[1,2,5,6,7,9,10,11,25,27,40,47,48,49,50,55,57,61,65,66,72,74,75,100]],
+      ["Montagnes",[2,3,4,19,27,35,40,46,49,55,56,58]],["Jardins et prairies",[1,2,7,8,9,10,19,20,28,36,39,47,57,59,61,72,74,100]],
+      ["Cartes libres",[10,36,65,66]]
     ];
     const mini=a=>{
       const {n,titre,nom}=a;
@@ -643,10 +654,11 @@
   }
   function aide(){
     dialogueOuvrir("Lire les cartes",'<p class="lead">Chaque disque représente une seule implantation du premier Aincrad. Le nord est en haut. L’est se lit vers la droite. Les cotes de projet sont en mètres.</p>'+
-      Object.entries(typeOrig).map(([v,t],i)=>'<h3 class="'+nomClasse(v)+'">'+signe(v)+t+'</h3><p>'+[
+      Object.entries(typeOrig).filter(([v])=>d.proposition||v!=="invention").map(([v,t],i)=>'<h3 class="'+nomClasse(v)+'">'+signe(v)+t+'</h3><p>'+[
         "Un passage, une planche ou une image officielle confirme le motif. Sa position exacte et sa forme peuvent être proposées.",
         "La fiche crédite le contributeur et situe le détail repris. Le bouton masque ces repères et leurs motifs propres.",
-        "Les inventions relient les régions décrites. Masquer cette couche retire le paysage, les tracés et les lieux inventés. Le schéma résiduel conserve le cadre d’eau et les positions de projet."][i]+'</p>').join("")+
+        d.proposition?"Une hypothèse prolonge un indice. Chaque fiche explique le passage du texte au dessin.":"Les inventions relient les régions décrites. Masquer cette couche retire le paysage, les tracés et les lieux inventés. Le schéma résiduel conserve le cadre d’eau et les positions de projet.",
+        "Un carré rose marque une invention sans modèle documentaire. Les boutons filtrent les repères. Masquez Extrapolé et Inventé pour retirer aussi le paysage et les routes. Les positions des indices restent des choix de dessin."][i]+'</p>').join("")+
       h3("Navigation")+'<p>Molette ou pincement pour zoomer. Glissez pour déplacer la vue. Choisissez un repère ou recherchez-le par son nom. Les liens internes conservent l’étage et le lieu.</p>'+
       '<p><b>Parcourir</b> suit la ligne d’un itinéraire. Changez l’allure ou passez au jalon suivant sur la carte. Faites glisser le curseur du profil pour choisir une distance. La vitesse de lecture ne donne aucun temps de marche.</p>'+
       '<p><kbd>0</kbd> vue entière · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>V</kbd> voyage illustré · <kbd>F</kbd> pleine carte · <kbd>R</kbd> noms · <kbd>L</kbd> couchant · <kbd>M</kbd> mesure · <kbd>B</kbd> relevé · <kbd>P</kbd> plans · <kbd>C</kbd> confiance · <kbd>S</kbd> sources · <kbd>/</kbd> recherche · <kbd>Échap</kbd> retour.</p>'+
@@ -676,8 +688,19 @@
     else if(!["soir","noms","plein"].includes(k))Suivi.pause();
     if(dialogue.open&&k!=="vue"&&k!=="postale")dialogue.close();
     if(k==="mode"){mobile();clicMode(v);return;}
+    if(k==="indices"){
+      const tout=!o.terrain;
+      Object.assign(o,{"œuvre":true,fans:tout,projet:tout,invention:tout,terrain:tout,noms:true});
+      depart();
+      if(!tout){
+        const points=d.sites.filter(p=>p.origine==="œuvre").map(p=>[p.x,p.y]);
+        if(points.length>1)Carte.ajuster(points);
+      }
+      informer(tout?"Carte complète":"Motifs officiels · positions proposées");return;
+    }
     if(k==="filtre"){
       o[v]=!o[v];
+      if(d.proposition&&["carte","sources","confiance"].includes(o.mode))o.terrain=o.projet||o.invention;
       if(o.selection&&!Carte.entree(site(o.selection)))depart(false);
       if(!o.selection&&o.mode==="carte")depart(false);
       if(o.mode==="confiance")confiance();
@@ -825,7 +848,8 @@
         for(let v of d.voies)v.longueur=cent(total(v.trace));
         $("#num").textContent=String(d.etage).padStart(2,"0");
         document.title="Aincrad · "+code(d.etage)+" · "+d.titre;
-        Object.assign(o,{"œuvre":true,fans:true,terrain:true,noms:true});
+        Object.assign(o,{"œuvre":true,fans:true,terrain:true,noms:true,projet:true,invention:true});
+        filtres();
         Carte.installer(d,decor,{lieu:choisir,metres,cadrer,majReleve});
       }
       $("#attente").hidden=true;

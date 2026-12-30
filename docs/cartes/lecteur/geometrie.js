@@ -86,13 +86,13 @@ const Geo = (() => {
     const z_m=Array.from({length:lignes},(_,j)=>Array.from({length:colonnes},(_,i)=>cent(z(x0+i*10,y0+j*10))));
     return {
       format:"aincrad.zone/1",etage:d.etage,edition:d.edition,unite:"m",
-      statut:"Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées.",
+      statut:d.proposition?"Plan libre. Les positions, emprises et reliefs sont proposés. Les repères distinguent les indices, les extrapolations et les inventions.":"Proposition de dessin. Les coordonnées, les dimensions des objets et la surface du terrain sont extrapolées.",
       repere:{origine:"Centre du plateau",x:"est",y:"sud",z:"haut",angle:"degrés horaires depuis l’axe x",rayon:d.rayon},
       cadre:{x,y,cote,objet},terrain:{x0,y0,pas:10,colonnes,lignes,ordre:"nord vers sud, ouest vers est",hors_disque:null,z_m},
       objets:d.objets.flatMap(([type,x,y,largeur,profondeur,rotation],i)=>test({x,y})?
         [{id:"E"+String(i+1).padStart(5,"0"),type,x,y,largeur,profondeur,rotation,forme:d.disques.includes(type)?"disque":"rectangle",sol:cent(z(x,y))}]:[]),
-      reperes:d.sites.filter(test).map(({id,titre,x,y,origine,lectures,cotes,fans,interpretation})=>
-        ({id,titre,x,y,origine,lectures,cotes,fans,interpretation})),
+      reperes:d.sites.filter(test).map(({id,titre,x,y,origine,lectures,cotes,fans,interpretation,pointDepart,extrapolation,invention})=>
+        ({id,titre,x,y,origine,lectures,cotes,fans,interpretation,...(d.proposition?{pointDepart,extrapolation,invention}:{})})),
       registre:d.registre,
     };
   }

@@ -9,7 +9,7 @@ from choix import CARTES, dossier, editions, lire
 WEB = CARTES / "Aincrad-Cartes.zip"
 ANCIENS = ("001-v2", "002-v1")
 DESSINS = ("atlas.js", "hauteurs.js", "semis.js", "paysage.js", "ambiances.js")
-LECTEUR = ("atlas.css", "bocage.js", "bourgs.js", "carte.js", "geometrie.js", "interface.js", "loupe.js",
+LECTEUR = ("atlas.css", "bocage.js", "bourgs.js", "carte.js", "decors.js", "geometrie.js", "interface.js", "loupe.js",
            "peinture.js", "pinceaux.js", "plans.js", "reseau.js", "souvenir.js", "suivi.js")
 
 
