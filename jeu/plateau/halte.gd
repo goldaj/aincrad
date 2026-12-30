@@ -32,7 +32,8 @@ func titre() -> String:
 	if d.lieu=="003.zumfut":
 		if Vector2(d.x-3006.,d.z+1470.).length()<27. and d.y<13.9: return "Dédale bas   ·   "+("SS1" if d.y>7. else "SS2")
 		if Vector2(d.x-1320.,d.z-4154.).length()<24.: return "Porte aux racines"
-		if Vector2(d.x-821.,d.z-1866.).length()<15. and d.y>18.8: return "Galerie de l’atelier"
+		var tronc:=preload("res://plateau/zumfut.gd").quartier_haut(Vector3(d.x,d.y,d.z))
+		if not tronc.is_empty(): return tronc
 		if Vector2(d.x-780.,d.z-1840.).length()<145.: return "Zumfut"
 		if Vector2(d.x-3998.,d.z+626.).length()<18. and d.y>44.9: return "Belvédère du sureau"
 		if absf(d.x-629.)<6.9 and absf(d.z+2106.)<6.3 and d.y<16.45: return "Hangar aux barques"

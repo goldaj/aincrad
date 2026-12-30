@@ -64,12 +64,29 @@ func proche(p:Vector3) -> int:
 		return PARVIS
 	return -1
 
+static func quartier_haut(q:Vector3) -> String:
+	if q.y<18.8 or q.y>37.32: return ""
+	var ici:=Vector2(q.x,q.z)
+	if ici.distance_to(Vector2(821.,1866.))<15.:
+		if q.y>31.: return "Palier du levant"
+		if q.y<22.5: return "Galerie de l’atelier"
+		return "Colimaçon du levant"
+	if ici.distance_to(Vector2(739.,1866.))<15.:
+		return "Palier du couchant" if q.y>31. else "Colimaçon du couchant"
+	if q.y<28.9: return ""
+	if ici.distance_to(Vector2(780.,1796.))<15.: return "Loggia du nord"
+	for x:float in [821.,739.]:
+		var projection:=Geometry2D.get_closest_point_to_segment(ici,Vector2(780.,1796.),Vector2(x,1866.))
+		if projection.distance_to(ici)<2.7:
+			return "Passerelle du levant" if x>780. else "Passerelle du couchant"
+	return ""
+
 func abrite(q:Vector3) -> bool:
 	var a:=Vector2(q.x,q.z)
 	if absf(q.x-629.)<6.9 and absf(q.z+2106.)<6.3 and q.y<16.45: return true
 	if a.distance_to(Vector2(3006.,-1470.))<27. and q.y<13.9: return true
 	if q.x< -1331. and q.x> -1357. and absf(q.z-2935.)<6. and q.y<23.: return true
-	if q.y<25.5 and (a.distance_to(Vector2(821.,1866.))<13.7 or a.distance_to(Vector2(739.,1866.))<13.7 or a.distance_to(Vector2(780.,1796.))<13.7): return true
+	if q.y<37.4 and (a.distance_to(Vector2(821.,1866.))<13.7 or a.distance_to(Vector2(739.,1866.))<13.7 or a.distance_to(Vector2(780.,1796.))<13.7): return true
 	return q.y<20. and (a.distance_to(Vector2(2107.,2908.))<3.86 or a.distance_to(Vector2(2114.,2920.))<4.37 or a.distance_to(Vector2(2099.,2903.))<2.87)
 
 func lieu(q:Vector3) -> String:
@@ -79,7 +96,8 @@ func lieu(q:Vector3) -> String:
 		return "Dédale bas   ·   Sous-sol 1" if q.y>7. else ("Le réfectoire" if q.x<3015. and q.z< -1462.8 else "Dédale bas   ·   Sous-sol 2")
 	if point.distance_to(Vector2(2099.,2903.))<3.: return "Tente des repas"
 	if point.distance_to(Vector2(2114.,2920.))<4.5: return "Pavillon du fond"
-	if point.distance_to(Vector2(821.,1866.))<15. and q.y>18.8: return "Galerie de l’atelier"
+	var tronc:=quartier_haut(q)
+	if not tronc.is_empty(): return tronc
 	if point.distance_to(Vector2(3998.,-626.))<18. and q.y>44.9: return "Belvédère du sureau"
 	if absf(q.x-629.)<6.9 and absf(q.z+2106.)<6.3 and q.y<16.45: return "Hangar aux barques"
 	var nom:=""
@@ -159,10 +177,14 @@ func construire(p:Node) -> void:
 		[3006.,7.39,-1466.,"ffcd71",8.1,2.291,.0],[2998.,7.63,-1472.,"ffda8b",10.39,1.8,.0],
 		[809.,15.,1858.,"ffdc99",8.,1.06,.0], [826.,23.4,1857.,"ffe194",7.,1.734,.0],
 	]
-	for j in 3:
-		for i in 4:
-			var a:=TAU*i/4.+j*.52
-			plan.lumieres.append([821.+6.*cos(a),15.22+j*4.2,1866.+6.*sin(a),"ffd587",9.36,1.91,.0])
+	for x:float in [821.,739.]:
+		for j in 6:
+			for i in 4:
+				var a:=TAU*i/4.+j*.52
+				plan.lumieres.append([x+6.*cos(a),15.22+j*4.2,1866.+6.*sin(a),"ffd587" if x>780. else "ffc08a",9.36,1.91,.0])
+	plan.lumieres.append([780.,35.65,1799.,"83edc3",12.3,2.7,.0])
+	for cote in [-1,1]:
+		plan.lumieres.append([780.+cote*8.,35.91,1801.,"ffd490",10.9,1.89,.0])
 	_toits(p)
 	# Réutiliser les sons locaux du bassin pour la chute et les sources.
 	for q in [Vector3(-3080.,2.,545.),Vector3(-2031.,30.,-175.),Vector3(-1954.,17.,3701.)]:

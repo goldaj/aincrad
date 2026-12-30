@@ -53,6 +53,20 @@ static func dessiner(c:Control) -> void:
 		_ligne(c,p.axe,maxf(2.5,7./c.pas),OR)
 		for pont:Array in p.pontons:
 			_ligne(c,pont,maxf(2.6,4.2/c.pas),Color("ffefc2"))
+	if not tout:
+		# La loggia est le débouché commun des deux ponts. Le tracé part
+		# des troncs, jamais de la projection au sol du cristal de transfert.
+		var nord:=Vector2(780.,1796.)
+		for x:float in [821.,739.]:
+			var sud:=Vector2(x,1866.)
+			var v:Vector2=(sud-nord).normalized()
+			var debut:Vector2=c.localiser(nord+v*13.6)
+			var fin:Vector2=c.localiser(sud-v*13.6)
+			if not zone.intersects(Rect2(debut,fin-debut).abs().grow(48.)): continue
+			c.draw_line(debut,fin,SOMBRE,3.8/c.pas,true)
+			c.draw_line(debut,fin,CHOIX if c.en_haut else OR,2.64/c.pas,true)
+			if c.en_haut:
+				c.draw_arc(c.localiser(sud),4.2/c.pas,.24,TAU-.64,24,CHOIX,2.5,true)
 	for i in p.stations.size():
 		if tout and not NOMS.has(i) and i!=c.accent: continue
 		var t:Array=p.stations[i]
@@ -78,7 +92,7 @@ static func dessiner(c:Control) -> void:
 	c.draw_string(c.police,pied-Vector2(0,8),"%d m"%pas,HORIZONTAL_ALIGNMENT_LEFT,88,14,OR)
 	c._visiteur()
 
-const GROUPES=["Arrivée","Zumfut","Brume","Rivières","Défilé","Nord"]
+const GROUPES=["Arrivée","Zumfut","Brume","Rivières","Passe et tour","Nord"]
 const DEBUT=[0,6,13,19,27,35,41]
 
 static func presenter(m:Control,dedans:bool) -> void:
@@ -86,7 +100,7 @@ static func presenter(m:Control,dedans:bool) -> void:
 	var premier:=0
 	var proche:=INF
 	if dedans:
-		c.suivre(Vector2(m.position_carte.x,m.position_carte.z),m.angle_carte,2)
+		c.suivre(Vector2(m.position_carte.x,m.position_carte.z),m.angle_carte,2,c.sur_crete(m.position_carte))
 		for i in c.plan.stations.size():
 			var q:Array=c.plan.poses[i]
 			var dist:float=c.ici.distance_to(Vector2(q[0],q[2]))
@@ -109,7 +123,15 @@ static func presenter(m:Control,dedans:bool) -> void:
 		c.accent=i
 		titre.text=t[0]
 		legende.text=t[3]
+		if i==0: legende.text="Retour au plateau 002 en regardant les battants. Vers le nord, les deux chemins se rejoignent avant le pont du sud."
+		if i==7: legende.text="La loggia relie les deux passerelles à 21 m au-dessus de la place. Monter par le tronc des échoppes ou celui de l’atelier."
+		if i==9: legende.text="Deux tours de colimaçon pour l’atelier. Continuer trois tours jusqu’à la passerelle du levant."
+		if i==10: legende.text="Monter au cœur du tronc derrière les étals. La passerelle du couchant rejoint la loggia au nord."
+		if i==8: legende.text="L’oculus éclaire le seuil de l’atelier au troisième niveau du tronc. Poursuivre la montée pour rejoindre la loggia."
+		if i==13: legende.text="Dans les bois au sud, les deux bannières noires marquent l’entrée du camp. Suivre la piste entre les parois."
+		if i==34: legende.text="Face aux sept feuilles du porche, appuie sur E. Les vingt niveaux de la tour conduisent à la porte fermée du 004."
 		source.text=t[5]+"    ·    Position interprétée"
+		if i in [7,8,9,10,34]: source.text="Itinéraire et volumes du projet"
 		if c.pas<5.: localiser(c,i)
 		c.queue_redraw()
 	var groupes:Array[Button]=[]
@@ -137,6 +159,9 @@ static func presenter(m:Control,dedans:bool) -> void:
 			m.reperes[401+i]=b
 	montrer.call(initial)
 	selectionner.call(premier)
+	if dedans and c.en_haut:
+		localiser(c,premier)
+		zoom.text="Vue plateau"
 	m._label(m.panneau,"Choisis un lieu pour t’y rendre",644,561,395,37,16,OR,m.gras)
 	m._label(m.panneau,"E   Franchir le seuil     •     Tab   Changer de lieu     •     M   Fermer",39,662,608,36,15,CLAIR)
 	m._label(m.panneau,"003   ·   La forêt des trois troncs",645,662,395,36,15,OR,m.gras)
@@ -148,4 +173,7 @@ static func localiser(c:Control,i:int) -> void:
 	var regard:=Vector2(pose[0],pose[2])
 	c.pas=maxf(148.,objectif.distance_to(regard)*1.48)/c.size.y
 	c.centre=objectif.lerp(regard,.5)
+	if c.en_haut and i in [6,7,8,9,10]:
+		c.centre=Vector2(780.,1831.)
+		c.pas=147./c.size.y
 	c.queue_redraw()

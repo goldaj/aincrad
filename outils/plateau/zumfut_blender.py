@@ -260,7 +260,113 @@ def huis(o,p,v,col,atelier=False):
             o.fut(q,q+Y*.242,.101,.072,"82ada1",ÉMAIL,8)
 
 
-def galerie(g,p,j,origine):
+def acces(k):
+    """Ouvertures des troncs, dans la direction exacte d'un tablier."""
+    return [(TRONCS[j]-TRONCS[k]).normalized() for j in ([1,2] if k==0 else [0])]
+
+
+def arcade(g,o,p,v,teinte):
+    u=Y.cross(v)
+    q=p+Y*21.+v*14.506
+    for s in (-1,1):
+        t=q+u*s*1.691
+        o.bloc(t+Y*1.91,(.391,4.24,2.788),RIVE,BOIS,(u,Y,v))
+        appui(g,t+Y*1.91,(.38,4.,2.937),v)
+        for h in (.28,3.126):
+            o.bloc(t+Y*h,(.509,.14,2.908),OR,LAITON,(u,Y,v))
+        a=t+Y*2.813+v*1.642
+        o.poutre(a-v*.671,a,.089,OR,LAITON)
+        lanterne(o,a-Y*.773,1.067)
+    o.bloc(q+Y*3.764,(5.36,.569,3.43),teinte,BOIS,(u,Y,v))
+    o.bloc(q+Y*3.492,(4.67,.093,3.147),OR,LAITON,(u,Y,v))
+    for j in range(3):
+        t=q+Y*3.794+v*1.74+u*(j-1)*.52
+        disque(o,t,v,.149,.063,"ffd98e",LAMPE,8)
+    # Fermer l'intervalle de l'écorce entre l'arcade et la menuiserie.
+    for s in (-1,1):
+        o.bloc(q+Y*1.89+u*(s*2.76),(2.134,3.824,.692),BOIS_MIEL,BOIS,(u,Y,v))
+        appui(g,q+Y*1.89+u*(s*2.76),(2.118,3.824,.716),v)
+
+
+def bel_etage(g,p):
+    """Une loggia au-dessus du marché relie les passerelles par le nord."""
+    o=g.lot("Loggia")
+    q=p+Y*21.
+    disque(o,q-Y*.165,Y,14.89,.33,"cb8e53",BOIS,96)
+    disque(g.contact,q-Y*.151,Y,14.91,.302,"777777",BLOC,96)
+    disque(o,q+Y*4.039,Y,14.511,.317,BOIS_OMBRE,BOIS,64)
+    for i in range(12):
+        anneau(o,q+Y*.018,X,Z,1.77+i*1.036,.022,OR if i%3==0 else RIVE,LAITON if i%3==0 else BOIS,64)
+    for i in range(24):
+        d=radial(pi/2+tau*i/24)
+        u=Y.cross(d)
+        o.poutre(q+Y*3.747+d*.68,q+Y*3.747+d*14.1,.183,RIVE,BOIS)
+        if i not in (2,22):
+            a=q+d*13.942
+            o.fut(a,a+Y*3.922,.252,.175,BOIS_OMBRE,TRONC,8)
+            for h in (.21,1.117,3.416): disque(o,a+Y*h,Y,.291,.122,OR,LAITON,8)
+            if i%3==0:
+                t=a-d*.864+Y*2.95+u*1.104
+                o.poutre(t,t+d*.944,.082,OR,LAITON)
+                lanterne(o,t-Y*.982,1.363)
+        if 3<=i<=21:
+            t=q+d*13.451
+            o.bloc(t+Y*1.872,(3.63,4.064,.356),melange(BOIS_MIEL,.937+.085*cos(i)),BOIS,(u,Y,d))
+            appui(g,t+Y*1.872,(3.63,4.064,.356),d)
+            oeil(o,t-d*.229+Y*1.97,-d,.638,"77c5ac" if i%3 else "ffcf75",False)
+            for s in (-1,1):
+                pied=t-d*.263+u*1.607*s
+                o.fut(pied,pied+Y*3.797,.131,.118,RIVE,TRONC,8)
+                for h in (.923,3.124): disque(o,pied+Y*h,Y,.186,.095,OR,LAITON,8)
+                o.poutre(pied+Y*2.81,pied-u*.937*s+Y*3.763,.134,BOIS_OMBRE,BOIS)
+            if i%3==0:
+                t-=d*1.24
+                o.bloc(t+Y*.297,(2.568,.594,.883),VERT,BOIS,(u,Y,d))
+                appui(g,t+Y*.297,(2.568,.594,.883),d)
+                o.bloc(t+Y*.617,(2.711,.114,1.008),BOIS_MIEL,BOIS,(u,Y,d))
+                o.bloc(t+Y*.403,(2.614,.055,.954),OR,LAITON,(u,Y,d))
+            elif i%3==1:
+                t-=d*.747
+                o.fut(t,t+Y*.917,.281,.508,VERT,ÉMAIL,9)
+                disque(o,t+Y*.927,Y,.536,.119,OR,LAITON,10)
+                appui(g,t+Y*.461,(.918,.922,.918),d)
+                for j in range(13):
+                    a=radial(j*2.391+i)
+                    limbe(o,t+Y*.936,a*.743+Y*(1.217-j*.073),Y.cross(a)*.187,
+                          "b5bc49" if j%3 else "6b9b37")
+                    if j%4==0:
+                        o.boule(t+Y*1.511+a*.309,(.133,.182,.128),"dc7142",PETALE,7,4)
+    # Le balcon ouvert donne sur la rosace de la place.
+    for i in range(8):
+        a,b=radial(pi/2+(i-4)*.105),radial(pi/2+(i-3)*.105)
+        x,y=q+a*14.191,q+b*14.191
+        for h in (.135,.42,.702,1.103):
+            o.poutre(x+Y*h,y+Y*h,.119 if h>1. else .069,VERT if h>.5 else OR,BOIS if h>.5 else LAITON)
+        o.fut(x,x+Y*1.217,.119,.078,RIVE,BOIS,7)
+        g.contact.face([x,y,y+Y*1.1,x+Y*1.1],"777777",BLOC)
+    # Les anneaux et les graines restent au centre, à l'écart de la traversée.
+    o.fut(q,q+Y*.67,2.36,2.18,"87532f",BOIS,24)
+    disque(g.contact,q+Y*.361,Y,2.33,.722,"777777",BLOC,28)
+    for h in (.17,.663): disque(o,q+Y*h,Y,2.365,.086,OR,LAITON,32)
+    o.fut(q+Y*.693,q+Y*1.272,.634,.24,"2c705e",ÉMAIL,16)
+    disque(o,q+Y*1.247,Y,.493,.122,OR,LAITON,18)
+    disque(g.contact,q+Y*1.581,Y,1.6,1.811,"777777",BLOC,24)
+    c=q+Y*2.052
+    o.boule(c,(.723,.881,.723),"78f3b4",GRAVURE,18,9)
+    for i in range(4):
+        u=radial(.786*i)
+        d=Y.cross(u)
+        v=(Y+d*(i-1.5)).normalized()
+        r=1.156+i*.207
+        anneau(o,c,u,v,r,.042,OR,LAITON,48)
+        for j in range(3):
+            a=i+j*tau/3.
+            t=c+r*(u*cos(a)+v*sin(a))
+            o.boule(t,(.136,.16,.136),"ffd187",LAMPE,10,5)
+            limbe(o,t,v*.44+u*.284,d*.167,"77bb59")
+
+
+def galerie(g,p,j,origine,k):
     o=g.lot("GalerieAtelier%d"%j)
     h=j*4.2
     for i in range(72):
@@ -282,17 +388,20 @@ def galerie(g,p,j,origine):
         if i%6==0:
             q=p+Y*(h-.41)+radial(a)*4.14
             o.poutre(q,p+Y*(h-.46)+radial(a)*14.368,.198,RIVE,BOIS)
-    for k in range(15):
-        r=4.62+k*.61
-        col=melange("865330",.88+.149*cos(k*2.79))
-        anneau(o,p+Y*(h+.008),X,Z,r,.012+(.011 if k%4==0 else .0),col,BOIS,64)
+    for cerne in range(15):
+        r=4.62+cerne*.61
+        col=melange("865330",.88+.149*cos(cerne*2.79))
+        anneau(o,p+Y*(h+.008),X,Z,r,.012+(.011 if cerne%4==0 else .0),col,BOIS,64)
     for i in range(12):
         a=origine+tau*i/12
         v=radial(a)
         q=p+v*12.614+Y*h
         u=Y.cross(-v)
         axe=(u,Y,-v)
-        ton=[VERT,"835144","a86339",BLEU][(i+j)%4]
+        ton=[VERT,"835144","a86339",BLEU][(i+j+3*(k-1))%4]
+        if j==5 and v.dot(acces(k)[0])>.978:
+            # La menuiserie est centrée au droit du pont.
+            continue
         o.bloc(q+Y*1.97,(6.87,4.226,.306),melange("9d663b",.95+.107*cos(a)),BOIS,axe)
         appui(g,q+Y*1.97,(6.87,4.226,.326),-v)
         for y in (.29,3.54):
@@ -300,12 +409,12 @@ def galerie(g,p,j,origine):
         a=q+u*3.22-v*.177
         o.fut(a,a+Y*4.23,.246,.21,RIVE,TRONC,9)
         disque(o,a+Y*3.23,Y,.295,.176,OR,LAITON)
-        if j==2 and i==0:
+        if j==2 and i==0 and k==1:
             huis(o,q-v*.204,-v,VERT,True)
             o.poutre(q-v*.156+Y*1.47-u*1.534,q-v*.624+Y*1.47-u*1.534,.124,OR,LAITON)
             lanterne(o,q-v*.58+Y*1.53-u*1.534,1.1)
             panier(o,q-v*.83-u*2.251,.488,g,False)
-        elif i%3==1:
+        elif i%3==1 or j>2 or k==2:
             oeil(o,q-v*.252+Y*1.84,-v,.743,"a8e8d2",False)
             lanterne(o,q-v*.54+Y*1.407-u*1.532,.78)
         else:
@@ -318,18 +427,18 @@ def galerie(g,p,j,origine):
         lanterne(o,q-Y*1.43,1.02,"ffd788")
 
 
-def escalier(g,p,direction):
-    """La tangente d'entrée continue l'axe du passage. Deux tours de 4,20 m."""
+def escalier(g,p,direction,k):
+    """Cinq tours de 4,20 m. Une issue radiale après le dernier tour."""
     origine=direction+pi*.5
     o=g.lot("EscalierFibre")
-    n=56
-    o.fut(p-Y*.22,p+Y*13.,1.62,1.45,BOIS_OMBRE,TRONC,18)
-    g.contact.fut(p-Y*.22,p+Y*13.,1.569,1.49,"777777",BLOC,24)
+    n=140
+    o.fut(p-Y*.22,p+Y*25.18,1.62,1.45,BOIS_OMBRE,TRONC,18)
+    g.contact.fut(p-Y*.22,p+Y*25.18,1.569,1.49,"777777",BLOC,24)
     for i in range(18):
         d=radial(i*tau/18+origine)
-        o.fut(p+d*1.482,p+d*1.424+Y*12.78,.174,.098,melange(RIVE,.88+.148*cos(i)),BOIS,7)
-    for k in range(4):
-        disque(o,p+Y*(1.986+k*3.19),Y,1.71,.103,OR,LAITON,32)
+        o.fut(p+d*1.482,p+d*1.424+Y*25.18,.174,.098,melange(RIVE,.88+.148*cos(i)),BOIS,7)
+    for j in range(8):
+        disque(o,p+Y*(1.986+j*3.19),Y,1.71,.103,OR,LAITON,32)
     for i in range(n):
         a,b=origine+i*tau/28,origine+(i+1)*tau/28
         u,v=radial(a),radial(b)
@@ -337,9 +446,9 @@ def escalier(g,p,direction):
         pied,haut=p+Y*h,p+Y*(h+.15)
         # Deux triangles coplanaires par moitié de marche, sans hauteur de marche
         # dans le contact. Le nez reste au plus à 7,5 cm du sol du marcheur.
-        for k in range(2):
-            d0,d1=radial(a+(b-a)*k*.5),radial(a+(b-a)*(k+1)*.5)
-            q,t=pied+Y*.075*k,pied+Y*.075*(k+1)
+        for demi in range(2):
+            d0,d1=radial(a+(b-a)*demi*.5),radial(a+(b-a)*(demi+1)*.5)
+            q,t=pied+Y*.075*demi,pied+Y*.075*(demi+1)
             g.contact.face([q+d0*1.47,t+d1*1.47,t+d1*4.09],"777777",BLOC)
             g.contact.face([t+d1*4.09,q+d0*4.09,q+d0*1.47],"777777",BLOC)
         sol=melange(BOIS_MIEL,.85+.154*sin(i))
@@ -357,8 +466,12 @@ def escalier(g,p,direction):
             o.poutre(a0+Y*y,a1+Y*y,.101 if y<.5 else .179,BOIS_MIEL,BOIS)
         g.contact.face([a0-Y*.123,a1-Y*.123,a1+Y*1.07,a0+Y*1.07],"777777",BLOC)
         if i%7==0: lanterne(o,a0+Y*1.106,.71)
-    galerie(g,p,1,origine)
-    galerie(g,p,2,origine)
+    for j in range(1,6): galerie(g,p,j,origine,k)
+    v=acces(k)[0]
+    u=Y.cross(v)
+    # Un filet clair conduit au jour depuis le dernier palier.
+    for r in (-.972,.972):
+        o.poutre(p+v*5.243+u*r+Y*21.028,p+v*14.614+u*r+Y*21.028,.051,OR,LAITON)
 
 
 def hall(g,k,p,a):
@@ -377,9 +490,9 @@ def hall(g,k,p,a):
         else:
             huis(o,p+v*13.276,-v,[VERT,"8f4927",BLEU][(i+k)%3])
             appui(g,p+v*13.403+Y*1.532,(5.637,3.21,.38),-v)
-    if k==1:
-        escalier(g,p,a)
-        disque(o,p+Y*12.82,Y,14.447,.326,RIVE,BOIS,48)
+    if k in (1,2):
+        escalier(g,p,a,k)
+        disque(o,p+Y*25.104,Y,14.25,.326,RIVE,BOIS,48)
     else:
         o.fut(p-Y*.34,p+Y*9.41,1.11,.847,BOIS_OMBRE,TRONC,16)
         g.contact.fut(p,p+Y*9.43,1.14,.86,"777777",BLOC,14)
@@ -393,16 +506,11 @@ def hall(g,k,p,a):
             oeil(o,p+v*13.62+Y*6.04,-v,.94,"ffce86",False)
         for y in (1.42,3.12,4.7):
             anneau(o,p+Y*y,X,Z,1.146,.089,OR,LAITON,32)
-        if k==0:
-            for j in range(6):
-                v=radial(tau*j/6)
-                o.bloc(p+v*2.1+Y*.29,(1.93,.52,.54),BOIS_MIEL,BOIS,(Y.cross(v),Y,v))
-                appui(g,p+v*2.1+Y*.27,(1.93,.54,.54),v)
-        else:
-            for j in range(4):
-                v=radial(tau*j/4)
-                panier(o,p+v*1.86,.648,g)
-                appui(g,p+v*1.86+Y*.458,(1.18,.92,1.18),v)
+        for j in range(6):
+            v=radial(tau*j/6)
+            o.bloc(p+v*2.1+Y*.29,(1.93,.52,.54),BOIS_MIEL,BOIS,(Y.cross(v),Y,v))
+            appui(g,p+v*2.1+Y*.27,(1.93,.54,.54),v)
+        bel_etage(g,p)
 
 
 def couronne(g,p,k,hauteur=47.,echelle=1.,ton="769a36",nom="Cime"):
@@ -463,6 +571,7 @@ def baobab(g,p,k):
     ext=[(-.54,16.33),(1.2,15.37),(5.24,15.),(11.,14.91),(18.1,14.45),(25.,14.03),
          (31.,13.14),(36.5,12.46),(43.,11.18),(49.,10.79),(55.,11.14),(59.,12.51)]
     n=64
+    issues=acces(k)
     for i in range(n):
         b,c=a+tau*i/n,a+tau*(i+1)/n
         v=radial(b)
@@ -471,8 +580,17 @@ def baobab(g,p,k):
         r=g.r.uniform(-.061,.221)
         t=melange(ton,g.r.uniform(.774,1.114))
         porte=i in [0,1,n-1,n-2]
+        milieu=radial((b+c)*.5)
+        passage=any(milieu.dot(d)>cos(.161) for d in issues)
+        baie=passage or (k==0 and milieu.z>cos(.701))
         for j,((h0,r0),(h1,r1)) in enumerate(zip(ext,ext[1:])):
             if porte and j<2: continue
+            if baie and j==4:
+                for bas,haut in ((h0,20.981),(24.53,h1)):
+                    ra=r0+(r1-r0)*(bas-h0)/(h1-h0)
+                    rb=r0+(r1-r0)*(haut-h0)/(h1-h0)
+                    o.face([p+Y*bas+v*ra,p+Y*haut+v*rb,p+Y*haut+w*rb,p+Y*bas+w*ra],t,TRONC)
+                continue
             q0,q1=p+Y*h0,p+Y*h1
             o.face([q0+v*r0,q1+v*r1,q1+w*r1,q0+w*r0],melange(t,1.+.093*cos(i+j)),TRONC)
             if (i+j)%4==0 or i%3==0:
@@ -482,10 +600,14 @@ def baobab(g,p,k):
         if not porte:
             paroi(o,p,13.728,b,c,-.17,13.36,melange("995933",.91+.117*cos(i)))
             paroi(g.contact,p,13.612,b,c,-.46,13.3,"777777",BLOC)
-            paroi(g.contact,p,15.24,b,c,-.46,55.,"777777",BLOC)
         else:
-            paroi(g.contact,p,15.,b,c,5.2,55.,"777777",BLOC)
             bande(o,p,13.71,15.04,5.24,b,c,BOIS_MIEL)
+        bas=5.2 if porte else -.46
+        if baie:
+            paroi(g.contact,p,15.09,b,c,bas,20.961,"777777",BLOC)
+            paroi(g.contact,p,15.09,b,c,24.53,55.,"777777",BLOC)
+        else:
+            paroi(g.contact,p,15.09,b,c,bas,55.,"777777",BLOC)
         if i not in (0,1,2,62,63) and i%3==0:
             amp=g.r.uniform(3.21,6.66)
             pied=p+v*15.09
@@ -518,6 +640,8 @@ def baobab(g,p,k):
             v=radial(b)
             u=Y.cross(v)
             q=p+Y*h+v*r
+            if j==3 and (any(v.dot(d)>cos(.34) for d in issues) or (k==0 and v.z>cos(.766))):
+                continue
             if (i+j)%3==1:
                 oeil(o,q+Y*1.44,v,.867,"ffe18c" if (i+j)%2 else "8fc6bd",False)
             else:
@@ -530,11 +654,12 @@ def baobab(g,p,k):
                 balcon(o,q+v*.472,v,teinte,3.183)
                 o.bloc(q+Y*3.013+v*.473,(2.94,.294,1.46),teinte,BOIS,(u,Y,v))
         if j in (1,3,5):
-            anneau(o,p+Y*(h-.29),X,Z,r+.11,.241,BOIS_OMBRE,BOIS,64)
-            anneau(o,p+Y*(h-.064),X,Z,r+.155,.071,OR,LAITON,64)
+            anneau(o,p+Y*(h-(.517 if j==3 else .29)),X,Z,r+.11,.241,BOIS_OMBRE,BOIS,64)
+            anneau(o,p+Y*(h-(.383 if j==3 else .064)),X,Z,r+.155,.071,OR,LAITON,64)
     v=radial(a)
     arche(g,o,p+v*15.44,v,4.751,4.886,teinte)
     hall(g,k,p,a)
+    for issue in issues: arcade(g,o,p,issue,teinte)
     couronne(g,p,k,[47.,43.,45.][k],1.,["819e3f","588c3b","a2aa38"][k])
 
 
@@ -542,22 +667,29 @@ def passerelle(g,a,b,k):
     o=g.lot("Passerelle%d"%k)
     v=(b-a).normalized()
     u=Y.cross(v)
-    depart=a+v*13.318+Y*(21.03+k*6.)
-    fin=b-v*13.318+Y*(21.03+k*6.)
-    n=34
+    depart=a+v*14.279+Y*21.
+    fin=b-v*14.279+Y*21.
+    n=64
     def q(t):
-        return depart.lerp(fin,t)-Y*3.34*sin(pi*t)
+        # La pente s'annule à chaque raccord au tronc.
+        return depart.lerp(fin,t)-Y*3.34*sin(pi*t)**2
     for j in range(n):
         p,t=q(j/n),q((j+1)/n)
-        o.face([p-u*1.461,p+u*1.461,t+u*1.461,t-u*1.461],melange(BOIS_MIEL,g.r.uniform(.79,1.07)),BOIS)
+        planches=[p-u*1.461,p+u*1.461,t+u*1.461,t-u*1.461]
+        g.contact.face(planches,"777777",BLOC)
+        o.face([r+Y*.018 for r in planches],melange(BOIS_MIEL,g.r.uniform(.79,1.07)),BOIS)
+        o.face([r-Y*.159 for r in reversed(planches)],RIVE,BOIS)
         for s in (-1,1):
             x,y=p+u*s*1.344,t+u*s*1.344
+            g.contact.face([x-Y*.172,y-Y*.172,y+Y*1.31,x+Y*1.31],"777777",BLOC)
             o.poutre(x-Y*.12,y-Y*.12,.304,RIVE,BOIS)
             o.poutre(x+Y*1.3,y+Y*1.3,.155,VERT,BOIS)
             o.poutre(x,y+Y*1.27,.086,OR,LAITON)
             if j%2==0:
                 o.poutre(x-Y*.53,x+Y*1.46,.184,RIVE,BOIS)
-            if j%6==2: lanterne(o,x-Y*1.383,1.58,"ffda8b")
+            if j%12==4:
+                o.poutre(x-Y*.61,x,.086,OR,LAITON)
+                lanterne(o,x-Y*1.67,1.58,"ffda8b")
 
 
 def jardin(g,o,p,v,j):

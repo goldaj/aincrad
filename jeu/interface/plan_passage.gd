@@ -72,6 +72,8 @@ func localiser(q:Vector2) -> Vector2:
 	return (q-centre)/pas+size*.5
 
 func sur_crete(p:Vector3) -> bool:
+	if plan.get("format","")=="aincrad.zumfut/1":
+		return p.y>28.9 and Vector2(p.x-780.,p.z-1831.).length()<77.
 	if not plan.has("ponts") or p.y-plan.centre[1]<38.5: return false
 	return Vector2(p.x-plan.centre[0],p.z-plan.centre[2]).length()<172.
 

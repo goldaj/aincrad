@@ -121,6 +121,48 @@ def houppier(o, p, rayon, hauteur, ton, r, niveau):
                 limbe(o,q,d*rayon*.28+Y*rayon*(.1+.13*k),d.cross(Y)*rayon*.123,ton)
 
 
+def sapin(o, niveau, feu, ton):
+    """Les mêmes huit verticilles, même quand les petits rameaux disparaissent."""
+    for j in range(8):
+        t = j/7
+        r = Random(2319+j)
+        centre = Y*(7.51+18.47*t)+Z*.214*t
+        rayon = 5.32*(1.-.719*t)
+        col = melange(feu,.744+t*.563)
+        # Cœur dense, nettement en retrait du contour des branches.
+        o.fut(centre+Y*.1,centre+Y*(5.17 if j==7 else 4.07),
+              rayon*.718,.072,col,LIMBE,7,False,nuance=.137,angle=j*.823)
+        for i in range(7):
+            a = j*1.173+i*tau/7+r.uniform(-.135,.135)
+            u = radial(a)
+            v = u.cross(Y)
+            h = r.uniform(.97,1.32)
+            long = rayon*r.uniform(.845,1.108)
+            cote = long*.327
+            bout = centre+u*long-Y*(h*.927)+v*r.uniform(-.38,.38)
+            racine = centre+Y*2.868
+            dos = centre+u*long*.547+Y*(.83+t*.356)
+            pied = centre+u*long*.367-Y*.064
+            teinte = melange(col,r.uniform(.812,1.137))
+            if niveau==2:
+                o.fut(centre-Y*.06,bout.lerp(centre,.33),.134,.034,ton,TRONC,4,False)
+            for s in (-1,1):
+                haut = pied+v*s*cote*1.257+Y*.261
+                bas = centre+u*long*.804+v*s*cote*.737-Y*(.384+h*.384)
+                o.face([racine,dos,haut],melange(teinte,1.118),LIMBE)
+                o.face([dos,bas,haut],teinte,LIMBE)
+                o.face([dos,bout,bas],melange(teinte,.862),LIMBE)
+                if niveau==2:
+                    o.face([haut,pied,bas],melange(teinte,.648),LIMBE)
+                    o.face([pied,bout,bas],melange(teinte,.791),LIMBE)
+                    # Des extrémités plus longues marquent les trouées du ciel.
+                    for k in range(2):
+                        q=haut.lerp(bas,.491+k*.366)
+                        pointe=q+u*long*.216+v*s*cote*.491-Y*.686
+                        o.face([q,pointe,q+u*long*.243-v*s*cote*.186],melange(teinte,.871+k*.274),LIMBE)
+                        o.face([q,pointe,q-u*long*.119+Y*.162],teinte,LIMBE)
+
+
 def arbre(o, k, niveau):
     """Les trois distances partagent axes, racines, cime et palette."""
     r = Random(311+k)
@@ -151,18 +193,7 @@ def arbre(o, k, niveau):
             if i%2==0:
                 limbe(o,p+n*.49,n*.45+Y*.34,n.cross(Y)*.147,"87a039")
     if k==1:
-        for j in range(8 if niveau==2 else 5):
-            t = j/(7 if niveau==2 else 4)
-            h = 7.+19.*t
-            a = Y*h
-            rad = (1.-.73*t)*5.24
-            if niveau==2:
-                for i in range(8):
-                    u = radial(j*1.24+i*tau/8)
-                    b = a+u*rad-Y*.48
-                    o.poutre(a,b,.137,ton,TRONC)
-                    o.face([a,u.cross(Y)*rad*.26+b,b-u.cross(Y)*rad*.26],melange(feu,.814+t*.41),LIMBE)
-            o.fut(a-Y*.38,a+Y*(5.6-t*.51),rad,.31,melange(feu,.71+t*.53),LIMBE,9 if niveau==2 else 6,True)
+        sapin(o,niveau,feu,ton)
         return
     for j in range(7 if niveau==2 else 4):
         a = 2.371*j+k

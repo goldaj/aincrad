@@ -20,8 +20,10 @@ func verifier(c:Node) -> void:
 	_ok(passages.foret!=null and _memoire_001() and joueur.is_on_floor(),"depart")
 	_ok(passages.foret!=null and passages.foret.habitations==122,"maisons")
 	if passages.foret:
-		if "--route" in c.args: await _itineraires()
+		if "--cadence" in c.args: await _cadence_foret()
+		elif "--route" in c.args: await _itineraires()
 		elif "--sombre" in c.args: await _tour_sombre()
+		elif "--ponts" in c.args: await _passerelles()
 		elif "--atelier" in c.args: await _escalier()
 		elif "--camp" in c.args: await _camp()
 		elif "--grottes" in c.args: await _grottes()
@@ -379,3 +381,117 @@ func _album_sombre() -> void:
 			jeu.interface.hide()
 			await _attendre(5)
 	jeu.interface.show()
+
+func _tronc(centre:Vector3) -> Array[Vector3]:
+	var nord:=Vector3(780.,12.,1796.)
+	var v:Vector3=(Vector3(780.,12.,1840.)-centre).normalized()
+	var u:=v.cross(Vector3.UP)
+	var axe:Vector3=(nord-centre).normalized()
+	var t:Array[Vector3]=[centre+v*8.,centre+v*5.31+u*2.841]
+	for j in 141:
+		var a:=TAU*j/28.
+		t.append(centre+2.86*(u*cos(a)-v*sin(a))+Vector3.UP*j*.15)
+	var debut:=atan2(u.z,u.x)
+	var delta:=angle_difference(debut,atan2(axe.z,axe.x))
+	for i in 12:
+		var a:=debut+delta*i/11.
+		t.append(centre+Vector3(7.43*cos(a),21.,7.43*sin(a)))
+	t.append(centre+axe*12.48+Vector3.UP*21.)
+	for j in 17:
+		var rapport:=j/16.
+		var q:Vector3=(centre+axe*14.279).lerp(nord-axe*14.279,rapport)
+		t.append(q+Vector3.UP*(21.-3.34*pow(sin(PI*rapport),2.)))
+	t.append(nord-axe*9.784+Vector3.UP*21.)
+	return t
+
+func _passerelles() -> void:
+	ident="passerelles"
+	jeu._repere(410)
+	await _attendre(13)
+	jeu.interface.hud.hide()
+	var initial:Vector3=joueur.position
+	var t:=_tronc(Vector3(821.,12.,1866.))
+	var pont:=t.size()-10
+	var nord:=t.size()
+	t.append(Vector3(780.,33.,1804.3))
+	var autre:=_tronc(Vector3(739.,12.,1866.))
+	autre.reverse()
+	t.append_array(autre)
+	t.append(Vector3(755.,12.,1856.))
+	var photos:Dictionary={
+		143:["palier",821.,1866.,-.131],155:["issue",780.,1796.,-.047],
+		pont:["passerelle_est",780.,1796.,.134],pont+2:["vue_place",780.,1840.,-.634],
+		nord:["loggia",780.,1796.,.012],nord+1:["haute_place",780.,1850.,-.197],
+		nord+2:["passerelle_ouest",739.,1866.,-.072],
+		nord+10:["echoppes",739.,1866.,.084]}
+	if album:
+		for i:int in photos:
+			var vue:Array=photos[i]
+			joueur.placer(t[i]+Vector3.UP*.071,0.,0.,true)
+			await _attendre(9)
+			_ok(joueur.position.distance_to(t[i])<.093 and joueur.is_on_floor(),"pose_%d"%i)
+			_regard(Vector3(vue[1],0.,vue[2])-joueur.position,vue[3])
+			await controle._photo(vue[0])
+			if i==pont:
+				controle._touche(KEY_M)
+				await _attendre(5)
+				await controle._photo("plan_passerelles")
+				controle._touche(KEY_M)
+				Engine.max_fps=0
+				jeu.interface.hud.hide()
+		jeu.interface.hud.show()
+		return
+	var chocs:int=joueur.nbr_collisions
+	var distance:float=joueur.distance
+	max_pas=0.
+	perdus=0
+	rattrapages=0
+	for j in t.size()*2:
+		var i:=j if j<t.size() else 2*t.size()-j-2
+		var point:Vector3=t[i] if i>=0 else initial
+		if not await _suivre(point) or absf(joueur.position.y-point.y)>.13:
+			_ok(false,"parcours_%d"%j)
+			print(ident," arrêt au point ",i," à ",joueur.position," cible ",point)
+			return
+		if j==pont:
+			_ok(passages.lieu(joueur.position)=="Passerelle du levant","pont")
+			controle._touche(KEY_M)
+			_ok(jeu.interface.carte.en_haut and jeu.interface.carte.pas<.4,"carte_haute")
+			controle._touche(KEY_M)
+			Engine.max_fps=0
+			await _attendre(9)
+			await _verifier_halte()
+			_ok(passages.halte.titre()=="Passerelle du levant","halte_haute")
+			jeu.interface.hud.hide()
+		if j==nord:
+			_ok(passages.lieu(joueur.position)=="Loggia du nord","loggia")
+		if j==nord+10:
+			jeu.interface.hud.show()
+			controle._touche(KEY_TAB)
+			await controle._images(3)
+			_ok(jeu.interface.mini.galerie.en_haut and passages.lieu(joueur.position)=="Passerelle du couchant","mini")
+			controle._touche(KEY_TAB)
+			controle._touche(KEY_F)
+			await _attendre(4)
+			joueur.mobile.global_position=joueur.position+Vector3.UP*10.
+			controle._touche(KEY_G)
+			await _attendre(10)
+			_ok(not joueur.libre and joueur.position.distance_to(point)<.152 and joueur.is_on_floor(),"pose_vol")
+	var bilan:={"distance":joueur.distance-distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+	print(ident," ",bilan)
+	controle.mesures[ident]=bilan
+	_ok(bilan.chocs==0 and max_pas<.111 and rattrapages==0 and perdus==0,"parcours")
+	_ok(joueur.is_on_floor() and joueur.position.distance_to(initial)<.16 and _memoire_001(),"retour_place")
+	jeu.interface.hud.show()
+
+func _cadence_foret() -> void:
+	for pose:Array in [[401,"futaie"],[404,"pont_sud"],[407,"place"],[416,"camp"],[433,"dessell"],[434,"croupe"]]:
+		ident="cadence_003_"+pose[1]
+		jeu._repere(pose[0])
+		Engine.max_fps=0
+		await _chronometrer(Vector3.FORWARD)
+	ident="cadence_003_nef"
+	passages.liberer(true)
+	passages.entrer(435,20)
+	joueur.placer(passages.salle.position+Vector3(0.,.068,51.),0.,.096,true)
+	await _chronometrer(Vector3.FORWARD)
