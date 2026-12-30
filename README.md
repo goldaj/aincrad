@@ -8,32 +8,38 @@
 
 Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 
-[![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
+[[Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
 
 Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ, face au portail bleu et à la tour-horloge. **R** vous y ramène. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) et **V** en change l’échelle. À pied, la marche passe à **6,25 m/s** et la course avec **Maj** à **10 m/s**.
 
 - **M → Passages** mène aux cinq entrées de la [grotte d’Horunka, des ruines de Medai et de la tour du labyrinthe](docs/plateau/passages.md). Avancez jusqu’au seuil, appuyez sur **E** et utilisez **L** pour la lanterne.
-- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans les tours et sur les plateaux 002 et 003, **M → Enregistrer ma position** garde une halte pour la prochaine visite. **M → Passages → 002 · Urbus** propose 48 départs sur le deuxième plateau, dont le parvis de sa tour.
+- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans les tours et sur les plateaux 002 et 003, **M → Enregistrer ma position** garde une halte pour la prochaine partie. **M → Passages → 002 · Urbus** propose 48 départs sur le deuxième plateau, dont le parvis de sa tour.
 - **[De la porte aux racines à Zumfut](docs/plateau/passages.md#la-forêt-des-trois-troncs)**. Au sommet du labyrinthe du 002, franchissez la porte avec **E**. La piste mène aux trois arbres de la ville. Pour redescendre au 002, retournez-vous devant les battants et appuyez sur **E**.
-- **[Visite courte de la 0.7.0](docs/plateau/essais.md#version-windows-070)** · Choisissez **M → Passages → 003 · Zumfut → Zumfut → Volée de l’atelier**. Montez deux tours de colimaçon jusqu’à [l’atelier](docs/plateau/passages/003_atelier.png), puis trois de plus pour franchir les [passerelles](docs/plateau/passages/003_passerelle.png). Redescendez par les échoppes.
+- **[Premiers pas à Zumfut](docs/plateau/essais.md#version-windows-070)** · Choisissez **M → Passages → 003 · Zumfut → Zumfut → Volée de l’atelier**. Montez deux tours de colimaçon jusqu’à [l’atelier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_atelier.png), puis trois de plus pour franchir les [passerelles](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png). Redescendez par les échoppes.
 - **M → Maisons** permet de choisir le perron de l’un des [dix bâtiments d’Horunka](docs/horunka/interieurs.md). Approchez de la porte pour l’ouvrir.
-- **M → I → Cité → Place → Basilique** lance l’une des 48 promenades réversibles.
+- **Tab** affiche ou masque la mini-carte en mouvement. **V** en change l’échelle.
 
 [Commandes et installation Windows](docs/plateau/README.md) · [Rendu et profil Max](docs/atelier/portees-de-rendu.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau) · [Feuille de route](docs/atelier/feuille-de-route-001.md)
 
-La promenade solo est indépendante des lecteurs de l’atlas. Les [versions précédentes](https://github.com/goldaj/aincrad/releases) conservent notamment les extérieurs de la 0.3.5 et le [témoin d’Horunka 0.2.0](docs/horunka/README.md).
+Le jeu solo fonctionne indépendamment des lecteurs de l’atlas. Le [journal des versions](https://github.com/goldaj/aincrad/releases) et le [témoin d’Horunka](docs/horunka/README.md) retracent son évolution.
 
 ## Explorer les étages en 2D
 
-**[Choisir une carte](docs/cartes/README.md#choisir-un-plateau)** · **[Télécharger les nouvelles cartes hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip)** · **[Feuilleter le livre des cartes · PDF de 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
+**[Choisir un étage](docs/cartes/README.md#choisir-un-plateau)** · **[Feuilleter le livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf)**
 
-Depuis la [forêt de Zumfut](docs/cartes/003-v1/README.md) jusqu’au [palais rouge](docs/cartes/100-v1/README.md), **35 nouvelles cartes** complètent les deux premiers plateaux. Chacune couvre le disque entier. Les signes distinguent les motifs des œuvres, les apports de lecteurs et les inventions du projet. Une [ancienne attribution au 058](docs/cartes/058-v1/README.md) se consulte en hors série.
+De la [Cité du Départ](docs/cartes/001-v2/README.md) au [palais rouge](docs/cartes/100-v1/README.md), **les cent disques ont leur carte**. Dans le livre, la page 2 donne accès à chaque étage par son nom. Les pages 4 à 7 permettent de choisir un paysage. Une carte complète peut être presque entièrement inventée. Les dossiers d’étage gardent séparément les témoignages et leurs limites.
 
-Le filtre **Cartes libres** réunit les quatre étages pour lesquels nous n’avons que quelques indices. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. **Isoler les indices officiels** masque le décor proposé.
+**Lecteur hors connexion** · [003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [055 à 100](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-055-100.zip)
 
-[![Les canaux de Rovia, les passes et le château sur le disque du quatrième étage](docs/cartes/004-v1/lecteur.jpg)](docs/cartes/004-v1/README.md)
+Décompressez un volume et ouvrez **index.html**. Pour lire les trois ensemble, extrayez-les au même endroit, acceptez le remplacement des fichiers communs, puis cliquez sur le numéro d’étage et sur **J’ai réuni les 3 ZIP**. Les deux premiers lecteurs restent disponibles ci-dessous. Dans une copie du dépôt, [le sélecteur](docs/cartes/index.html#003/etages) donne accès aux cent cartes.
 
-Décompressez l’archive et ouvrez **index.html**. Cliquez sur le numéro en haut à gauche, tapez un nom de lieu ou appuyez sur **V** pour visiter quatre paysages. Essayez la [maison en rondins du 022](docs/cartes/022-v1/README.md), les [canaux de Lindarth](docs/cartes/048-v1/README.md) ou la [traversée du lac jusqu’à Selmburg](docs/cartes/061-v1/README.md). Le livre réunit tous les plateaux dessinés. Le ZIP des nouvelles cartes propose les téléchargements des deux premiers lecteurs ci-dessous.
+Le filtre **Créations** réunit les 63 propositions qui complètent le château. Entrez sous la [quille d’un navire gigantesque](docs/cartes/053-v1/README.md), longez [deux cours d’eau qui ne se mêlent jamais](docs/cartes/089-v1/README.md) ou descendez [une rue qui fait trois fois le tour du vide](docs/cartes/092-v1/README.md). **V** ouvre quatre haltes peintes par plateau. **Origine de l’ambiance** explique quelle lumière de l’animé a inspiré le décor. Le [lac du 058](docs/cartes/058-v2/README.md) rejoint le parcours. La [montée enneigée de l’ancienne traduction](docs/cartes/058-v1/README.md) reste en archive.
+
+[![Le 092, sa ville en spirale et les quatre raccourcis](docs/cartes/092-v1/lecteur.jpg)](docs/cartes/092-v1/README.md)
+
+Le filtre **Cartes libres** conserve les quatre études construites sur un indice géographique du premier SAO. Suivez les étoffes rouges du [010](docs/cartes/010-v1/README.md), les herbes argentées du [036](docs/cartes/036-v1/README.md), puis le passage entre les [cours du 065](docs/cartes/065-v1/README.md) et les [toits du 066](docs/cartes/066-v1/README.md). Le triangle doré signale une extrapolation et le carré rose une invention. Sur ces quatre plans, **Isoler les indices officiels** masque le décor proposé.
+
+Pour les étages mieux décrits, essayez les [canaux de Rovia](docs/cartes/004-v1/README.md), la [maison en rondins du 022](docs/cartes/022-v1/README.md) ou la [traversée du lac jusqu’à Selmburg](docs/cartes/061-v1/README.md). Les motifs officiels et les apports de lecteurs possèdent chacun leur signe. Les positions précises restent des choix du projet.
 
 **[Premier plateau · carte interactive V2](docs/cartes/001-v2/README.md)** · **[Télécharger le lecteur hors connexion](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/001-v2/Aincrad-01.zip)** · [Aperçu](docs/cartes/001-v2/lecteur.jpg)
 

@@ -1,0 +1,40 @@
+titre|Le puits d’indigo
+accroche|Un morceau de nuit pend au beau milieu du jour. Dans le quartier des teinturiers, les draps sont si longs qu’il faut gagner les toits pour savoir quelle couleur ils ont prise.
+choix|Les mentions du tome 1 laissent le paysage ouvert. La salle de 緑竜, étroite et très haute, devient un séchoir à pièces entières dans une ville de drapiers. L’eau des teinturiers monte dans des godets. Je laisse de côté l’eau chaude de F188.
+reserve|Tracer depuis la rue les deux chemins de remontée, par la tour de séchage et par l’escalier extérieur. Protéger les paliers sous les poulies. Laisser le sommet de la salle disparaître dans la pénombre et retrouver la lumière sur le toit.
+sol plume 16 24 28 bleue
+climat indigo 10 18:47 443778 928edc 554365 d9ceba a9cdea 30245b|Les silhouettes de Selmburg la nuit dans l’épisode 10 gardent des intérieurs chauds derrière un premier plan bleu sombre. Le jour je conserve ce contraste dans la gorge des teinturiers.
+p seuil -1110 -1730 seuil 10 1 0/0 ~C001,C002|Poterne des lisières|Sur le linteau, des fils de verre bleu se retournent en petits nœuds dorés.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 066 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p lin -708 -991 champ 44 1 0/0 !|Les draps blancs|Des nappes de lin pâle s’étendent à plat de la galerie des batteurs jusqu’à la pente fleurie.
+p puits 24 -260 hangar 14 1 0/0 F084|La chambre sans ciel|Une bande indigo pend du noir au-dessus de la cuve. On voit la première passerelle, et quelques planches de la deuxième.
+q puits|緑竜 propose une petite salle dont le plafond échappe au regard.|J’en fais la cage de séchage des pièces entières, dans la partie basse de la ville. Les claies et la liaison aux toits sont ajoutées.
+p ville 519 401 damier 159 1 0/0 !|Bleu-Minuit|Les pièces teintes sèchent en longs pans à motifs d’argent d’une façade à l’autre. À midi le soleil n’atteint que la dernière rangée de fenêtres.
+p toit 991 920 terrasse 92 1 0/0 !|La cour du dessus|Depuis la lisse supérieure les lanternes semblent des étoiles au fond d’une rue bleue.
+p tour 1746 307 tour 39 1 0/0 ~C001,C002|La tour à navette|Dans la fente d’un grand métier de pierre, la cage des marches monte jusqu’à la dernière attache du fil.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 068. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p col -1676 -94 moulin 9 2 0/0 !|Le battoir|Les palettes du moulin sèchent les fibres qui attendent sous l’abri à colonnes cannelées.
+p cuve -897 519 hameau 83 2 0/0 !|Les Doigts bleus|Chaque poignée garde la trace de mains qui ont touché la teinture fraîche.
+p mauve -142 1581 champ 44 2 0/0 !|Le champ du soir|Au crépuscule le bleu des feuilles et celui des draps se confondent sous les hautes claies.
+p tresse 802 -1015 hameau 86 2 0/0 !|Les Crans|La pente entière est garnie de chevilles destinées à tenir les draps tendus de tous côtés.
+p sous 1322 -354 portail 9 2 0/0 !|L’Arc d’argent|Une broderie à claire-voie forme un soleil dans le creux d’une petite arche.
+p clair 71 -1794 kiosque 8 2 0/0 !|L’éclat de la fibre|Une grappe de fils blancs est tendue sur des cadres. Le bleu du matin suffit à les teinter.
+p pas 189 802 escalier 44 2 0/0 !|La montée des poignets|Les anneaux à poignée suspendus le long des marches servent à hisser les paniers de linge.
+r route 8 seuil lin puits ville toit tour|La rue de l’indigo
+r sentier 4 seuil clair tresse sous tour|Le fil d’argent
+r sentier 4 lin col cuve mauve toit|Les étendoirs du jour
+r sentier 4 cuve puits tresse|Les bains de teinture
+r sentier 4 puits pas toit|La montée au grand air
+r sentier 4 pas ville|Le quai des draps
+m table 448 51 71,1180 802,802 1322,448
+m talus 189 -19 -354,-637 165,-94 496,448
+m colline 755 41 47,-1558 850,-991 1369,-142
+z fleurs -991 -755 850 496 -34
+z pres -1227 661 732 378 30
+z garance 283 1180 496 566 -14
+h puits 9 111 132
+h toit 62 142 122
+v lin|À perte de vue|On aperçoit les nappes de lin entre les supports des hangars. La première nappe a déjà la couleur du matin.
+v puits|Le bout du tissu|L’étoffe descend encore. La première passerelle paraît flotter au milieu de la nuit.
+v ville|Les heures sans soleil|Une ligne claire n’a pas pris la teinture. En la suivant du regard on atteint le bord de la rue.
+v toit|Une nuit à l’envers|Sous les pieds brillent des étoiles fixes. Tout en haut, au bord du toit, les pans d’étoffe jouent dans la lumière.

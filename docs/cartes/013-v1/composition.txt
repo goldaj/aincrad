@@ -1,0 +1,44 @@
+titre|L’enfilade des aiguilles
+accroche|Trois yeux de pierre sont visibles depuis le pied du talus. La marche les déplace comme des aiguilles sur un cadran. Au dernier croisement, la porte de la tour tient tout entière dans le plus petit.
+choix|J’emprunte à Integral Factor le lointain de lande et à F033 un franchissement entre falaises. À la place des pitons verticaux de Pani, je creuse trois lames inclinées dans le même sens. Leur vide sert à viser l’étape suivante.
+reserve|Garder un passage de 14 m sous la pierre habitée. La seconde aiguille ne doit cacher la troisième qu’entre la lande et la poterne. La nappe basse de brume ne matérialise pas une chute hors du disque.
+sol pres 16 21 9 fer
+climat aiguille 05 00:02 856236 f6d878 54485d eddebb 685490 f2d294|Les masses bleutées de Pani m’aident à séparer les trois distances. Les ouvertures gardent la lumière du ciel.
+p seuil 3374 1550 seuil 10 1 0/0 ~C001,C002|Poterne des herbes sèches|Des graines d’or se logent entre les pierres du chambranle.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 012 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p lande 2034 633 vue 44 1 0/0 !|Les chardons bleus|Les pompons piquants font trois taches bleues au ras du chemin. Derrière elles apparaissent les trois pointes.
+p ville 723 1266 bourg 265 1 0/0 !|Sous-l’Arche|Une rue en escalier coupe le village. Au-dessus des cheminées la pierre continue d’une rue à l’autre sans toucher les toits.
+p chats 497 2848 ferme 14 2 0/0 !|La meule penchée|Les bottes de foin sont empilées autour d’une pointe de grès. Quelques épis percent au soleil.
+p fil -362 136 pont 44 1 0/0 F033|Le fil de chanvre|La brume entre par les fentes du tablier. Les mains courantes grossissent au droit de la jonction des cordes.
+q fil|Le projet de Team Offline propose un tablier entre deux promontoires.|Je conserve cette idée dans une entaille sèche de la lande. Le pont, ses dimensions et sa position sont ceux du projet.
+p puits -814 1492 puits 4 2 0/0 !|La bouilloire|Une couronne de silex cache le bord d’un trou. Les cordes remontent mouillées de brouillard.
+p mur -1944 1537 hameau 103 2 0/0 !|L’Envers|Des murets concentriques détournent le vent sec. Les portes s’ouvrent toutes vers l’intérieur.
+p pli -2893 452 vue 44 2 0/0 !|Le revers blanc|Le grès paraît éclatant au sommet, presque violet près des sillons.
+p arc -1537 -859 arche 44 2 0/0 !|L’aiguille ébréchée|La paroi arrache au ciel un triangle presque parfait. Un éclat grand comme une maison est couché au pied de la fente.
+p balme -407 -1898 hameau 132 2 0/0 !|Les Balmes|À l’ombre de la grande pente des auvents d’ardoise prolongent les abris naturels.
+p lame 859 -1311 roc 44 2 0/0 !|La pierre à deux sons|Un étroit joint de sable partage une grande dalle creuse. Chaque côté donne un bruit différent.
+p scie 2215 -2079 vue 44 2 0/0 !|Le peigne de silex|À contre-jour les pointes prennent l’aspect d’une lame dentelée.
+p verre 181 -3526 val 44 2 0/0 !|L’herbe de verre|Le givre attardé sur les brins scintille au-dessus de la cuvette.
+p pointe -2802 -1718 vue 44 2 0/0 !|Le point de visée|Au centre de ce cercle de pierres, l’ovale suivant contient toute la façade ouest.
+p tour -1853 -3209 tour 45 1 0/0 ~C001,C002|La tour du dernier œil|La tour s’élargit au pied. Le soleil couchant entre par le haut de l’arc et découpe une longue pointe de lumière sur l’escalier.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 014. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+r route 8 seuil lande ville fil arc pointe tour|Par les trois ouvertures
+r sentier 4 ville chats puits mur pli pointe|Le revers abrité
+r sentier 4 lande scie lame balme verre tour|Par les éboulis clairs
+r sentier 4 fil lame|La sente sonore
+r sentier 4 puits fil|À la corde
+r sentier 4 arc balme|Le talus de l’éclat
+r sentier 4 mur arc|Le chemin de l’Envers
+m pic 588 83 316,542 814,814 1401,1492
+m pic 633 107 -2260,-1175 -1537,-859 -1040,-452
+m pic 768 89 -2893,-3119 -1944,-3074 -1040,-2757
+m colline 1401 39 2757,-2350 2576,-768
+m creux 271 -23 -2034,2576 -904,994 -362,136 1356,-859
+z lande -1944 2667 1446 859 13
+z roc -1311 -2215 2848 768 38
+z craie 1582 -1718 949 1808 -32
+z fleurs 2848 1401 994 768 12
+v lande|Le fil dans le chas|Au bout de la sente, regardez la ligne blanche des nuages. Elle passe à travers chaque trou de la roche.
+v ville|Sous le même toit|La dernière marche est encore à l’ombre. Deux pas plus loin le soleil tombe dans la rue comme dans un puits.
+v fil|Le sol se dérobe|En bas, un pli de terrain rassemble toute la brume du plateau. Les deux cordes y plongent avant de remonter.
+v tour|Une seule flamme|Au crépuscule, la lumière passe au-dessus du couronnement. Sur le palier, elle rejoint la lampe de la porte.

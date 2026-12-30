@@ -1,4 +1,4 @@
-<!-- édition-2d:e7f59c3463ab754b -->
+<!-- édition-2d:62ebd0c65654bd9c -->
 # 074-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/074.md) · [Schéma et variantes](../../074.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 073** · Porte du bois clair · (1 680, 501). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 073** · Porte du bois clair · (1 680, 501). Voir le [raccord voisin](../../073-v1/atelier.json).
 - **Départ vers le 075** · Tour du labyrinthe · (−1 680, −180). Voir le [raccord voisin](../../075-v1/atelier.json).
 
 ## Les repères

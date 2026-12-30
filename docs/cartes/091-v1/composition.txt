@@ -1,0 +1,38 @@
+titre|La flèche de porcelaine
+accroche|La pointe blanche au bout de la vallée a l’épaisseur d’une aiguille. Au coucher du soleil on découvre qu’elle laisse voir le jour à travers sa paroi. Le tour du balcon suffit pour assister à un second couchant.
+choix|De Hollow Fragment je tire la vallée et la flèche. Le jardin clos, la fontaine et la double montée d’Integral Factor m’inspirent la cour d’un atelier de porcelaine. La filiation entre les deux sites est inventée. Le siège du bastion de F145 appartient à un autre récit.
+reserve|Réserver le cône de vue depuis le premier ressaut jusque vers la tour. Rendre les deux escaliers symétriques en façade et séparer leurs arrivées sur le palier. Le vitrage de porcelaine est un parement tenu par des nervures, la tour porte le balcon.
+sol jardin 21 15 23 bleue
+climat email 09 21:10 3f7070 afc785 717a9d e7e1ed 8796ec fff2dc|À la salle vitrée de l’épisode 9, le jour arrive au-dessus des visiteurs. Je le ramène à hauteur des yeux à travers de très minces parois veinées d’or.
+p seuil -792 -691 seuil 10 1 0/0 ~C001,C002|Porte du trait bleu|Le battant blanc porte une ligne d’émail à hauteur de main. Son extrémité dessine un petit bouton de fleur.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 090 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p val -434 -280 vue 44 1 0/0 !|Le premier fuseau|Les pentes du val forment des plis réguliers. Dans leur prolongement la flèche de la tour semble soutenir à elle seule le plafond du plateau.
+p fontaine 70 70 fontaine 5 1 0/0 !|La fleur des quatre eaux|Les quatre filets d’argent se rencontrent au-dessus du cœur de la fontaine. Chaque jet prend naissance dans une branche de poirier peinte sur le bord.
+p ville 420 336 jardins 111 1 0/0 !|Courbe-Lait|Deux escaliers entourent la façade ronde de la maison des émailleurs. Les dessins des contremarches se lisent depuis la rue.
+p tour 812 630 tour 31 1 0/0 ~C001,C002|La tour à peau d’œuf|Un mince feuillet de porcelaine remplace le vitrage des baies. Le soleil en éclaire les veines d’or à travers toute l’épaisseur du mur.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 092. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p poirier -714 294 hameau 50 2 0/0 !|Le Repli des poires|Le verger est taillé si bas que les branches apparaissent au rez-de-chaussée des maisons.
+p four -224 756 forge 8 2 0/0 !|Le four au bleu|Des fleurs peintes sur des débris de porcelaine montrent les nuances que le cobalt peut prendre à la cuisson.
+p cendre 322 868 roc 44 2 0/0 !|La table des essais|À l’ombre d’une dalle on compare par transparence la finesse des dernières fournées.
+p pate 392 -728 moulin 9 2 0/0 !|Les moulins à pâte|Les bras lents du moulin entraînent des meules de granite sur un lit de matière blanche trop fine pour laisser une trace.
+p cobalt 882 -98 hameau 44 2 0/0 !|Les Veines de cobalt|Une mince frange bleue court sous les fenêtres tout autour du quartier. Vue de loin elle le transforme en coupe à thé.
+p lampe 112 -434 kiosque 8 2 0/0 !|Le contrôle des couleurs|Une petite galerie offre deux ouvertures sur le soleil. Ici on juge les bleus le matin et les jaunes à la nuit tombante.
+p fleurs -336 126 bosquet 44 2 0/0 !|Le parterre long|Un escalier très plat raccorde deux lignes de poiriers qui descendent par étages jusqu’au jardin.
+r route 8 seuil val fleurs fontaine ville tour|La ligne de fuite
+r sentier 4 seuil poirier four cendre tour|Les ateliers du bas
+r sentier 4 val lampe pate cobalt tour|Les côtes du bleu
+r sentier 4 fontaine lampe|Les lampes du jardin
+r sentier 4 poirier fleurs four|Le chemin de la taille
+r sentier 4 ville cobalt|La rue de l’émail
+m crete 210 44 -882,322 -196,714 364,854
+m crete 280 56 84,-728 574,-294 910,56
+m talus 182 -25 -770,-588 70,0 714,504
+m colline 434 34 434,-952 1022,-252
+z fleurs -196 210 238 630 -48
+z verger -588 518 350 434 16
+z craie 672 448 266 644 -31
+f cloture 3 -112,-196 280,-98 224,322 -154,238 -112,-196
+v val|Le fil dans la vallée|D’ici les deux versants n’ont presque rien de commun. Tout à l’extrémité ils semblent se rejoindre à la pointe d’une aiguille.
+v fontaine|La dernière goutte|Quatre jets font une seule goutte ronde au-dessus de la coupe. Le dessin des fleurs de poirier se retourne à sa surface.
+v ville|Monter dans les fleurs|La tige bleue commence tout en bas d’une aile de l’escalier. On la suit d’une marche à l’autre jusque sous les fenêtres du palier.
+v tour|Les deux couchants|Avant de prendre l’escalier de la tour, longez le balcon d’ouest en est. Le soleil s’efface d’abord dans le ciel puis dans l’émail.

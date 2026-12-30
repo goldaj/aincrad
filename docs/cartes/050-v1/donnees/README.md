@@ -1,4 +1,4 @@
-<!-- édition-2d:58c0686d4423c3f6 -->
+<!-- édition-2d:7fffbc8cdcc5e003 -->
 # 050-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/050.md) · [Schéma et variantes](../../050.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 049** · Porte des caravanes · (−2 590, −490). Voir le [raccord voisin](../../049-v1/atelier.json).
-- **Départ vers le 051** · Tour des quatre vents · (2 490, 960). L’aplomb reste à comparer avec le futur plan voisin.
+- **Départ vers le 051** · Tour des quatre vents · (2 490, 960). Voir le [raccord voisin](../../051-v1/atelier.json).
 
 ## Les repères
 

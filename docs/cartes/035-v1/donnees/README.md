@@ -19,7 +19,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 034** · Le perron des granges · (850, 3 120). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 034** · Le perron des granges · (850, 3 120). Voir le [raccord voisin](../../034-v1/atelier.json).
 - **Départ vers le 036** · Tour de la lisière · (1 080, −3 040). Voir le [raccord voisin](../../036-v1/atelier.json).
 
 ## Les repères

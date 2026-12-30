@@ -6,7 +6,7 @@
 
 Le critère de cette livraison est la possibilité de juger **les extérieurs en marchant**. L'essai commence sur la place. Le joueur peut contourner le restaurant, longer le bassin, sortir vers les cultures ou le verger, passer au vol et se reposer sur un point accessible. La caméra libre peut traverser les murs. Les bâtiments n'ont pas de pièces visitables. Il n'y a pas de cycle jour-nuit. Le réglage d'ambiance déjà présent compare deux éclairages fixes.
 
-![Vue en vol issue de l’exécutable](vol.png)
+[Vue en vol issue de l’exécutable](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/vol.png)
 
 ## Contrôles de l’exécutable 0.2.0 du 27 décembre 2026
 

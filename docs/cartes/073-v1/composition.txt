@@ -1,0 +1,42 @@
+titre|Le sol en morceaux
+accroche|Au centre du plateau une place s’est écroulée, emportant son dessin. Pour revoir le grand motif en entier, il faut monter dans la maison qui en conserve la maquette à même le sol.
+choix|Je réunis les ruines centrales de うずつるぎ et la maison de 鮑旭, deux contributions sans lien établi. Les grands blocs brisés forment une carte en mosaïque. Les restaurateurs ont garni le plancher de la salle commune de fragments à échelle réduite.
+reserve|Ménager un chemin stable sur la cassure et laisser ouvertes les deux issues du passage bas. Aligner la vue depuis la mezzanine avec le pavage de la maison. Les deux portes à l’est se font face de part et d’autre du dernier balcon.
+sol ruines 20 16 20 terre
+climat tesselles 12 06:50 6a7547 d3a15e 935e44 f2db97 277b79 b94c26|La cour du palais de l’épisode 12 inspire le contraste entre la grande surface éclairée du sol et les petites ombres au pied des murs. Les surfaces sont ici brisées.
+p seuil 1640 -535 seuil 10 1 0/0 ~C001,C002|Porte des tessons|À la première marche, des cubes de pierre bleue suivent le fil d’une fissure qui passe sous la porte.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 072 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p place 21 -233 vue 44 1 0/0 F086|La place renversée|Les colonnes ivoire gisent au milieu d’un grand anneau d’herbe. Entre les tambours apparaît une partie du pavage.
+q place|La fiction de うずつるぎ situe des ruines au centre du terrain.|L’anneau de colonnes, l’effondrement en plusieurs plaques et le premier motif de mosaïque sont inventés.
+p ville -360 -721 carre 124 1 0/0 F087|Les Cent Carrés|Des baies en arc ouvrent sur une maison commune. Le sol de la salle en bois représente la place entière, avant sa rupture.
+q ville|鮑旭 imagine une grande pièce de vie au centre, utilisée pour des réunions.|J’en fais la salle des restaurateurs dans une maison qui donne sur l’anneau. Les deux représentations de la place ne viennent pas du récit.
+p pont -509 148 pont 44 1 0/0 !|La passerelle des ronces|Le sentier en bois descend à hauteur du grand pavage. Une rangée de tesselles dressées ressemble à des maisons rouges et bleues.
+p feu 318 700 dome 16 1 0/0 !|La rotonde sans toit|Des traits de lumière venus du dessous s’échappent entre les pavés. Ils montent le long des seules poutres restées en place.
+p tour 1680 501 tour 37 1 0/0 ~C001,C002|La tour des derniers joints|La frise au-dessus de la grande porte réunit toutes les couleurs du sol et s’interrompt à l’endroit de la première marche.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 074. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p vert 933 -1187 hameau 64 2 0/0 !|Les Mousses|Les maisonnettes ont pris la couleur de la pente. Chaque seuil a sa propre pierre d’un vert plus vif.
+p craie -912 -1208 pic 44 2 0/0 !|Le front d’ivoire|Une marche géante domine les ruines par leur côté le plus clair.
+p hutte -1569 -148 hameau 71 2 0/0 !|Les Tranches|Les petits blocs sont taillés dans un atelier ouvert dont le sol est couvert de poussière vermeille.
+p rond -1081 912 roc 44 2 0/0 !|Le fût couché|À l’intérieur du cylindre gît une section du motif que l’on n’aperçoit pas depuis la ville.
+p terre -64 1548 moulin 9 2 0/0 !|La meule d’ocre|Des sacs de poussière colorée sont suspendus sous le plancher en attendant la prochaine cuisson.
+p pontet 996 1081 kiosque 8 2 0/0 !|Le dernier balcon|En tournant le dos à la tour on peut suivre le tracé du motif depuis le premier porche.
+p coupe 975 -64 arche 44 2 0/0 !|L’envers du cube|Un passage étroit s’ouvre sous le premier morceau du dallage, entre deux lits de petites pierres noires.
+p ombre -42 360 puits 4 2 0/0 !|Le joint creux|Une petite flaque entre deux pierres réunit le bleu et le vert dans le même reflet.
+r route 8 seuil place ville pont feu tour|Le jeu des deux échelles
+r sentier 4 seuil vert craie hutte rond terre pontet tour|L’anneau des tailleurs
+r sentier 4 vert ville|La rue de mousse
+r sentier 4 rond pont ombre place|La marche au pied des colonnes
+r souterrain 5 coupe ombre|Sous les dalles
+r sentier 4 place coupe tour|Le chemin des cubes
+m cratere 806 29 -127,-64 85,0
+m talus 212 -16 -784,-297 -360,233 170,318 721,85
+m talus 191 31 -1314,-784 -700,-1272 85,-1230
+m colline 551 39 -933,1060 106,1208 975,827
+z craie -615 -912 721 297 23
+z cuivre -1187 615 382 890 21
+z pres 572 -890 615 382 21
+f arcade 7 -530,-615 -85,-763 382,-594
+v place|La place dans le pré|Derrière les colonnes effondrées une petite tache verte s’élargit à mesure qu’on avance. Puis une rouge et une couleur d’ivoire.
+v ville|Le monde sous une table|À l’entrée de la maison, contournez le banc. Le dessin entier est là, juste sous les pieds.
+v pont|À la taille d’un cube|Levez les yeux en franchissant le pont. Cette muraille immense est la rayure du dessin qui tient dans la largeur de la table.
+v feu|Les lignes de feu|Au moment où le jour s’en va, un second dessin monte par les joints du sol et se déploie sur les poutres.

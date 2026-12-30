@@ -65,6 +65,8 @@ function champ(d) {
   const z=F(),crag=F(),eau=F(1000),routes=F(2000),terres=F(2000),force=F(),type=new Uint8Array(nb),
         texture=F(),densite=F(),frange=F(),rug=F(),cime=F(),ancrage=F(),sec=F();
   const fond=indice(d.sol.biome);
+  const dessin=d.esquisse?require("./paysages.cjs")(d,noise):null;
+  const casiers=dessin?.casier?new Uint8Array(N*N):null;
   function parcourir(x,y,u,v,fn){
     const l=max(0,floor((x+R)/10)),r=min(N-1,ceil((u+R)/10));
     for(let j=max(0,floor((y+R)/10));j<=min(N-1,ceil((v+R)/10));j++){
@@ -127,6 +129,11 @@ function champ(d) {
       if(["sources","source","gorge"].includes(p.dessin)) routes[k]=min(routes[k],u-r);
     });
   }
+  if(d.esquisse)for(const p of d.sites){
+    if(!["phare","moulin","auberge","maison","forge","boutique","grenier","temple","hangar","ferme","kiosque","chalet","ecurie","hotel","eglise","dome"].includes(p.dessin))continue;
+    const r=p.rayon*4.2+32;
+    parcourir(p.x-r,p.y-r,p.x+r,p.y+r,(x,y,k)=>{terres[k]=min(terres[k],hypot(x-p.x,y-p.y)-r);});
+  }
   if(d.etage===65)for(const [type,w,p] of d.formes){
     if(["aile","rempart"].includes(type))trait(terres,p,w*.57,45,20,true);
   }
@@ -181,9 +188,13 @@ function champ(d) {
     const fin=noise(u/145,v/145),finesse=noise(u/64,v/64),grain=noise(x/26,y/26);
     const variations=.69*grand+.32*moyen+.127*fin+.043*finesse+.02*grain;
     const brut=niveau+ampleur*(.43+.71*variations)+cime[k]+ancrage[k];
-    const distance=eau[k];
+    let distance=eau[k];
     const col=lisse((routes[k]+2)/(crag[k]>.1?88:24));
     let forme=brut-(1-col)*cime[k]*.67;
+    if(dessin){
+      if(dessin.relief)forme+=dessin.relief(x,y,grand,moyen,fin,brut)*lisse((min(routes[k],terres[k])+6)/88);
+      if(casiers){dessin.casier(x,y,k,eau,casiers,routes[k],terres[k]);distance=eau[k];}
+    }
     if(d.etage===36){
       // Crêtes longues et dissymétriques, adoucies à l'approche des rues.
       const pli=plis(x,y)+.34*grand;
@@ -254,6 +265,8 @@ function champ(d) {
     if(x*x+y*y>(R-11)**2||eau[k]<6||terres[k]<8||routes[k]<8||d.etage===66) continue;
     const [a,b,rand]=graine(i,j,d.etage);
     const d0=rand/65536, d1=(hache(i,j,711)>>>16)/65536;
+    // Le champ des deux vues des portiques du 098 ne reçoit que de la bruyère basse.
+    if(d.etage===98&&x>=-898&&x<-76&&y>=-335&&y<=61)continue;
     const taux=(d.etage===27?0:densite[k])*sec[k]*lisse((.86-m)*1.55)*(1-.62*crag[k]);
     let fam=frange[k],r=0;
     if(d0<taux){
@@ -268,7 +281,7 @@ function champ(d) {
     }
     if(r) semis[k]=fam*16+r;
   }
-  return {R,N,z,noise,fond,texture,force,type,pente,soleil,semis,rug,densite,crag,eau,terres,routes};
+  return {R,N,z,noise,fond,dessin,casiers,texture,force,type,pente,soleil,semis,rug,densite,crag,eau,terres,routes};
 }
 
 
@@ -280,9 +293,10 @@ function peindre(d,ch,out) {
   const a=im.data, e=2*R/P;
   const etang=["marais","jonc"].includes(d.sol.biome);
   const eau0=etang?[17,81,75]:[15,75,120],eau1=etang?[79,149,112]:[35,168,173],eau2=etang?[166,189,131]:[145,232,206];
+  const {dessin,casiers}=ch;
   const couleurs=new Array(palette.length);
   for(let i=0;i<palette.length;i++){
-    const ramp=palette[i],tab=new Float32Array(512*3);
+    const ramp=dessin&&i===fond?dessin.rampe:palette[i],tab=new Float32Array(512*3);
     for(let k=0;k<256;k++)for(let j=0;j<3;j++){
       tab[k*3+j]=melange(ramp[0][j],ramp[1][j],k/255);
       tab[k*3+j+768]=melange(ramp[2][j],ramp[3][j],k/255);
@@ -312,6 +326,9 @@ function peindre(d,ch,out) {
         for(let c=0;c<3;c++){
           let b=melange(eau1[c],eau0[c],bleu);
           b=melange(b,eau2[c],opal);
+          if(casiers&&casiers[k])b=melange(dessin.bassins[casiers[k]-1][c],255,opal*.36);
+          else if(dessin?.courant)b=melange(b,dessin.courant(x,y)[c],.8-.13*bleu);
+          else if(dessin?.eau)b=melange(b,dessin.eau[c],.22+.24*(1-bleu));
           a[pos+c]=melange(b,240,ecume)+(grain*7+reflet*7)*(.5+.5*opal)+noise(x/196,y/208)*9;
         }
         continue;
@@ -331,6 +348,13 @@ function peindre(d,ch,out) {
       let bande=0,teinte;
       // Les courbes de niveau servent ici de guide aux terrasses, la terre
       // retournée alterne avec des rangées de feuilles et des murs de craie.
+      if(dessin?.patine){
+        const q=dessin.patine(x,y,tc,grain,g1,mineral,shore,bois);
+        if(q){
+          bande=borne(abs(q))*(1-cour)*lisse(shore/29);
+          teinte=dessin.rampe[q<0?4:5];
+        }
+      }
       if(d.etage===10){
         const r=hypot((x+2270)/1.44,y+1190);
         const plaine=lisse((1230-r)/300)*(1-penteForte)*(1-cour)*lisse(shore/50);
@@ -442,6 +466,11 @@ function altimetrie(d,ch){
   for(const p of d.sites)if(["tour","palais","chateau","fort","bastion","arene","colisee"].includes(p.dessin)){
     const k=round((p.x+R)/10)+round((p.y+R)/10)*N;
     palier(p.x,p.y,min(65,z[k]),p.rayon,p.rayon*.46+50);
+  }
+  if(d.esquisse)for(const p of d.sites){
+    if(!["phare","moulin","auberge","maison","forge","boutique","grenier","temple","hangar","ferme","kiosque","chalet","ecurie","hotel","eglise","dome"].includes(p.dessin))continue;
+    const k=round((p.x+R)/10)+round((p.y+R)/10)*N;
+    palier(p.x,p.y,z[k],p.rayon*4.2+29,44);
   }
   for(const t of d.paliers)palier(...t);
   // Relier les paliers d'une montée au fil du trajet. L'altitude s'interpole

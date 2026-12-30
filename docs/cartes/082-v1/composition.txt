@@ -1,0 +1,44 @@
+titre|Les chemins superposés
+accroche|Au bord de la corniche, le même sentier semble se répéter deux fois en dessous de vos pieds. Le boulanger a même prévu une corbeille au bout d’une corde pour ceux qui passent tout en bas.
+choix|Le guide de Hollow Fragment indique des passages à plusieurs niveaux et une salle cristalline. J’imagine trois chemins en encorbellement reliés par une vis de laiton. Les cristaux demeurent dans une seule salle. La prairie de F126 et la crypte de F191 restent écartées.
+reserve|Le plan déplie les trois vires sur le versant. La coupe les resserre au voisinage du puits. Distinguer une marche continue sur chaque strate et une montée intérieure. Éloigner le cristal des deux arrivées de la vis.
+sol ardoise 25 17 20 cuivre
+climat feuillets 07 09:55 544d84 998dba 373558 b6a8cc 5cb8ca e9b373|Le puits de glace de l’épisode 7 montre comment un jour étroit colore les plans en retrait. Ici je remplace la glace par des roches violettes et une seule lentille de cristal.
+p seuil 1170 -756 seuil 10 1 0/0 ~C001,C002|Porte du bord supérieur|Deux bandes de pierre de couleurs différentes sont jointes par une douille de bronze.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 081 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p haut 581 -546 vue 44 1 0/0 !|La corniche des trois jours|Entre les murets on aperçoit jusqu’au soleil pris dans l’eau du fond. Les voix de la rue du milieu montent avec la brume.
+p ville 35 -106 terrasse 108 1 0/0 !|Les Six Faces|Chaque maison en surplomb présente six faces courtes. La boulangerie a un auvent repliable et deux poulies pour le pain.
+p vis -493 158 escalier 44 1 0/0 !|La vrille de laiton|De fortes marches pliées sont suspendues aux flancs d’une cheminée. Au centre, la lumière descend librement jusqu’au bassin.
+p cristal -176 634 pic 44 1 0/0 !|La salle de la réplique|Un unique bouquet de prismes dressés au milieu d’une petite mare multiplie les reflets d’un escalier qui se trouve en réalité dans le puits voisin.
+p tour -880 845 tour 34 1 0/0 ~C001,C002|La tour au pli net|La courbe de la route s’achève sur une pointe de métal jaune. Une tresse de fils de laiton accompagne les marches.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 083. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p silence -510 -282 arche 44 2 0/0 !|L’arrivée des hauteurs|Les éboulements ont laissé une seule courbe sous la voûte. Il faut s’y placer pour apercevoir l’escalier entier.
+p bas 581 70 roc 44 2 0/0 !|Le banc des lichens|Des coussins bleus poussent sur la tranche accessible de la strate la plus épaisse.
+p balcon 898 422 hameau 57 2 0/0 !|La Rue du bas|Quand la brume couvre les maisons hautes, les fours gardent la lueur du matin.
+p levain 88 -1074 hameau 69 2 0/0 !|Le Repos du levain|Des paniers sous linge humide attendent la cuisson au bord de la falaise.
+p arriere -1109 -422 roc 44 2 0/0 !|Le croc de roche|Cette excroissance abrite du vent un sentier de traverse vers le dehors de la falaise.
+p bac -1126 158 puits 4 2 0/0 !|Le bac des trois pluies|Au fond de la vasque, trois goulottes réunissent les eaux des balcons.
+p lit 141 1144 val 44 2 0/0 !|La langue du jour|Une lame de lumière marque l’extrémité du chemin bas. La mousse s’arrête devant elle.
+r route 8 seuil haut ville vis cristal tour|La descente des trois trouées
+r sentier 4 haut silence arriere bac tour|Le chemin de dessus
+r sentier 4 seuil bas ville|Le chemin du milieu
+r sentier 4 bas balcon cristal|Le chemin sous roche
+r souterrain 5 silence vis|La cheminée des paniers
+r sentier 4 haut levain arriere|La première fournée
+r sentier 4 balcon lit tour|La plaine du revers
+m table 352 61 1162,-792 546,-563 -493,-282 -1091,-70
+m table 211 35 1144,-246 493,0 -18,-106 -1109,141
+m talus 264 -13 950,458 299,370 -158,581 -792,950
+m colline 528 54 -669,-1197 229,-1021 1038,-722
+h haut 83 71 96
+h ville 55 142 122
+h bas 45 100 130
+h vis 50 54 88
+h cristal 19 95 120
+z pins -405 -1179 722 317 -8
+z brume -88 598 1250 264 -16
+z basalte 598 739 370 510 19
+v haut|Une rue sous ses pieds|Trois liserés de pierre disparaissent et reviennent sur la falaise d’en face. Dans la brume on perd par moments celui du milieu.
+v ville|Le pain de la corniche|L’odeur monte par les petites fenêtres ouvertes. Le panier, lui, descend vers la rue du bas.
+v vis|Les degrés du soleil|Regardez vers le haut en prenant appui contre la pierre. La vis s’enroule autour d’une colonne de jour.
+v cristal|L’escalier multiple|Les marches de la vrille réapparaissent dans la pointe transparente des prismes. De deux pas de côté on efface la moitié de la montée.

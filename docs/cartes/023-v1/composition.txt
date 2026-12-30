@@ -1,0 +1,42 @@
+titre|Les feux couchés
+accroche|Au sommet du col, on voit deux villes couleur de lait. Les rues de l’une sont encombrées de cruches encore grises. Dans l’autre, les tuiles vernies étincellent à s’en faire mal aux yeux.
+choix|Le relevé d’Integral Factor inspire la paire de localités et la plaine. Je retiens une activité artisanale de la fiction F107. La terre est tournée à l’ouest et cuite en grimpant vers l’est. La porte émaillée suffit à fermer la perspective, sans reprendre le château du jeu.
+reserve|Garder un chemin froid et large de chaque côté des fours. À l’atelier, veiller à l’écartement entre les pots et le passage. À l’est, ajuster la ligne de toiture à l’angle du col.
+sol craie 17 20 9 terre
+climat tessons 07 00:01 ae713d ffe1a2 9a726a fdf2e5 a6532a 1256a2|La forge de l’épisode 7 montre comment un atelier s’ouvre sur le paysage. Ici la lumière frappe les poteries au premier plan, sur la tranche.
+p seuil 50 -1480 seuil 10 1 0/0 ~C001,C002|Porte du limon|L’empreinte d’un pouce déforme chacune des briques moulées à la main.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 022 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p dos -453 -700 vue 44 1 0/0 !|L’échine de craie|Entre deux murs de roche pâle la plaine s’ouvre d’un bloc. Deux longues traînées de fumée se croisent sans se toucher.
+p ville -1730 165 bourg 240 1 0/0 F107|Motte|Devant les tours de potier, les étagères serrées forment des couloirs aux reflets d’orange.
+q ville|ジャック@SAO imagine un quartier artisanal en pays aride.|La terre à faïence, les grandes cours et le partage du travail entre les deux rives de la crête viennent du dessin.
+p portique -700 906 arche 44 2 0/0 !|La pesée des pains|Au porche, un fléau de bois marque le gabarit d’une motte destinée au tour.
+p feu 536 371 forge 8 1 0/0 !|Le dos du dragon|Les chambres de brique s’épaulent en montant la colline. Des flammes passent d’une chambre à l’autre par de minces fentes.
+p est 1730 -288 bastide 213 1 0/0 !|Bleu-de-Lait|Trois passages de hauteurs différentes s’ouvrent sous le beffroi. Des tessons cobalt garnissent jusqu’au dessous des voûtes.
+p tour 2925 1566 tour 45 1 0/0 ~C001,C002|La tour à glaçure|Une peau bleue et brillante couvre la façade du côté des fours. Le revers porte encore la couleur de la craie.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 024. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p bambou -2184 -1689 hameau 132 2 0/0 !|Les Claies|Un toit mobile couvre une cour chargée de cruches à sécher.
+p fond -3172 577 val 44 2 0/0 !|L’œil du filon|Les grains de terre les plus rouges affleurent ici entre deux couches blanches.
+p bleu 1360 -2431 roc 44 2 0/0 !|La veine bleue|Une fissure de cobalt descend de la crête vers les granges du nord.
+p vasque 3090 -1318 fontaine 5 2 0/0 !|La coupe tournée|L’eau suit en spirale une rayure laissée par un tournage maladroit.
+p pierre -1772 2184 moulin 9 2 0/0 !|Les meules à couleur|Le moulin écrase les pigments sur des dalles de lave.
+p fosse -165 3008 val 44 2 0/0 !|La fosse de réemploi|Les ratés de cuisson tiennent le talus sud. Des anses dépassent des murets.
+p col 1277 1607 kiosque 8 2 0/0 !|Le four froid|Dans la première chambre abandonnée, l’ombre reste couleur de feu.
+p levre -700 -2884 ferme 14 2 0/0 !|Les Pichets|Des amphores d’eau douce enterrées au ras du sol protègent les rangs de vignes.
+r route 8 seuil dos ville portique feu est tour|De la terre à la glaçure
+r sentier 4 seuil levre bambou ville|Les vignes du potier
+r sentier 4 levre bleu vasque est|Le gisement de bleu
+r sentier 4 ville fond pierre fosse col tour|Le chemin des rebuts
+r sentier 4 pierre portique|La rue de l’émail
+r sentier 4 dos feu col|Le sentier des chauffes
+m crete 618 71 -1936,-3296 -577,-783 494,494 1730,1895 2266,2966
+m talus 700 33 -2760,1772 -1236,2678 330,2966
+m table 824 55 1112,-2884 1854,-1566 2925,-948
+m colline 1236 28 -2266,-1648 -1978,948
+z aride -2019 -82 1689 1401 20
+z pres -1071 -2472 906 700 21
+z cuivre 41 1772 948 1566 81
+z roc 1730 -2225 948 536 -14
+v dos|Deux fumées|Derrière les toits blancs, les évents montent à l’assaut du col. Leur alignement dessine le chemin à suivre.
+v ville|Entre les ventres|La lumière n’entre que par la porte du fond. Les pichets qui attendent la cuisson ont la couleur du pain cru.
+v feu|Chambres en escalier|Au milieu de la montée, prenez le chemin du dessus. Le bruit du feu suit vos pas sous terre.
+v est|Les trois portes|À l’heure bleue, quelques carreaux continuent de réfléchir le jour. On les suit de porte en porte.

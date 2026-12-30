@@ -1,0 +1,41 @@
+titre|Les chemins de la roue
+accroche|On jurerait que la ville est tout près. Les ornières tournent derrière un talus, la rue plonge sous terre et débouche à l’autre extrémité de la plaine.
+choix|L’attribution d’un chalet relève d’ALO. Les enceintes de Team Offline me donnent une idée de détours. Je les ouvre et les étire en levées de terre disjointes, avec des routes pour les chariots et des passages plus courts à pied.
+reserve|Laisser 5 m de hauteur libre sur la voie charretière. Le piéton qui sort du petit tunnel retrouve la grande porte à main droite. Donner aux arcades un éclairage visible depuis la digue.
+sol pres 16 12 16 terre
+climat levées 04 06:25 546637 c0ce57 835245 e4a95c 9a4f34 ffd269|La vue de Mishe depuis les toits donne l’idée de ramener les pans bâtis et les cultures dans le même plan de couleur depuis une levée.
+p seuil -2136 2790 seuil 10 1 0/0 ~C001,C002|L’arche des fougères|En bas les fougères ont gardé la forme de lourdes roues.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 017 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p levee -2765 1382 vue 44 1 0/0 F038|Le fort de gazon|Du haut du talus, cinq levées se croisent en apparence. Un noyau de terre rouge tranche sur la pente verte.
+q levee|Team Offline dessine une enceinte en anneaux.|Je la fragmente pour offrir des échappées à chaque passage.
+p ville -1512 -475 bastide 320 1 0/0 !|Jante|Dans la grande rue des charrons, les roues de chêne sont rangées par taille sous les auvents.
+p trois 259 -1426 porte 44 1 0/0 !|La croisée des trois porches|Trois tunnels traversent le même talus. La sortie de chacun donne sur une couleur différente.
+p haut 1426 -130 vue 44 1 0/0 !|La ligne des lanternes|Sur la crête, on devine le chemin du retour au collier de points ambrés qui traverse les collines.
+p tour 1820 3410 tour 45 1 0/0 ~C001,C002|La tour de l’essieu|La clef de voûte représente le moyeu d’une roue. Le perron est creusé de deux larges rainures.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 019. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p halte -691 1512 auberge 11 2 0/0 !|L’Essieu rouge|Une voiture couverte de cuir écarlate tient lieu de tonnelle devant l’auberge.
+p forge -3024 -950 forge 8 2 0/0 !|La pince noire|Les bandages de fer refroidissent le long du mur, classés du plus petit au plus grand.
+p marche -864 -2765 marche 169 2 0/0 !|Le marché aux rayons|Les perches sèchent en pyramides sous une charpente qui n’a jamais reçu de tuiles.
+p porte 1166 -2635 hameau 129 2 0/0 !|Le petit péage|Un escalier très étroit double la herse levée au-dessus du défilé.
+p lac 3024 -1253 fontaine 5 2 0/0 !|Les auges hautes|Trois auges superposées versent leur eau sur une belle pente de dalles ébréchées.
+p sillon 3283 864 roc 44 2 0/0 !|L’ornière fossile|Les sillons continuent sur des bancs de roche dure. Des touffes d’herbe rase en signalent l’écartement.
+p cuir 1426 1598 hameau 111 2 0/0 !|La Courroie|Sous tous les balcons s’étirent des lanières de cuir brun lestées d’un galet.
+p clos -778 3154 ferme 14 2 0/0 !|Le clos des attelages|Une clôture sans angles ceinture une pâture où l’herbe recouvre les anciennes traces.
+r route 8 seuil levee ville trois haut cuir tour|Les portiques de la route haute
+r sentier 4 seuil clos halte ville|Les chariots de l’ouest
+r sentier 4 levee forge marche trois|Le chemin des jantes larges
+r souterrain 6 trois 734,-1987 porte|Le passage du milieu
+r sentier 4 porte lac sillon cuir|Le grand circuit de l’est
+r sentier 4 haut sillon|Les charnières
+r sentier 4 halte 173,907 haut|Par le creux d’argile
+r sentier 4 marche porte|Le chemin des vendeurs
+m talus 562 21 -3586,821 -2678,43 -1814,-1771 -43,-2030 907,-994
+m talus 518 21 -1598,2894 -1037,475 259,-518 1555,173 1858,2117
+m colline 1037 27 1426,-1814 2203,-821 2462,1166
+z cuivre 691 1253 1814 734 36
+z verger -2376 -821 1642 950 17
+z cote 1426 -2333 1166 950 18
+v levee|La plaine enroulée|La route disparaît sous vos pieds. Retrouvez-la un peu plus loin dans la coupure rouge de la levée suivante.
+v ville|Un rayon de plus|Contre le mur de l’atelier, le haut de la plus grande roue atteint la fenêtre de l’étage.
+v trois|Trois éclats du ciel|On voit du bleu, du vert et du jaune à la sortie des trois porches. Le passage du milieu ouvre sur le péage.
+v haut|Le chemin qui s’allume|Attendez le bleu du soir. Les lanternes font apparaître les courbes que les pentes cachaient le jour.

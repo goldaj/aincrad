@@ -1,0 +1,41 @@
+titre|La cicatrice du prisme
+accroche|La fente est rose sur les deux cartes de visite des lapidaires, celle du matin et celle du soir. Le bleu apparaît tout au fond, en levant la tête au pied du monte-charge.
+choix|Le passage du rose au bleu est un motif de Jewelime dans Integral Factor. Je l’ouvre au ciel dans une saignée traversant le plateau. Le bleu vient du jour filtré par la pierre de la seconde lèvre. Les sources de F109 restent hors du dessin.
+reserve|Maintenir la rampe et les escaliers accessibles quand la nacelle est à l’arrêt. Tester la lecture des bords de marche sur roche translucide et protéger le front de taille sous la cour haute.
+sol roc 34 21 18 rubis
+climat prisme 07 07:35 384c5a 9b8cb3 544574 d8aecf ff9eb9 4060be|Le sommet de l’épisode 7 montre des arêtes claires sur des pans sombres. Je réserve le rose aux premiers degrés et retarde le bleu jusqu’au pied du treuil.
+p seuil 2516 -374 seuil 10 1 0/0 ~C001,C002|Porte du fil à plomb|Une lourde pointe de métal pend devant une lame de verre striée de traits fins.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 041 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p rose 1714 -907 vue 44 1 0/0 !|La balafre rose|Deux escaliers se relaient en travers de hautes faces de quartz. Les mélèzes du haut semblent tenir sur la pointe des cristaux.
+p ville 672 -1277 terrasse 204 1 0/0 !|Trait-de-Jour|Au bord de la taille s’élèvent les petits trépieds de bois des mesureurs. Le pavillon des échantillons porte une tourelle rouge.
+p pas 302 -302 arche 44 2 0/0 !|Le pas des paniers|La trace des sabots vient s’arrêter de chaque côté d’une rigole de poussière rose.
+p taille -605 437 boutique 7 1 0/0 !|La chambre à polir|Au fond d’un atelier frais, un disque à main polit des facettes maintenues au laiton. Des bandes de couleur tournoient sur les murs.
+p bleu -1579 1109 hangar 14 1 0/0 !|La fenêtre bleue|Le jour tombe en colonne derrière la cage de levage, entre deux pointes de roche violette. Les cordes paraissent noires.
+p tour -941 2419 tour 45 1 0/0 ~C001,C002|La tour d’équerre|Une paroi de cristal garde l’empreinte négative du premier contrefort. Les autres sont taillés dans la roche opaque.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 043. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p grange -202 -2218 hameau 111 2 0/0 !|La Ligne|Les outils de mesure sont rentrés dans de longs coffres étroits en haut des façades.
+p bois -1613 -1512 foret 44 2 0/0 !|Le bois des témoins|Les anciennes entailles sur les mélèzes montrent jusqu’où la tranchée s’est élargie.
+p nord -2486 -235 moulin 9 2 0/0 !|Les roues à poudre|Une roue lente entraîne des plateaux de grès couverts de poussière de corindon.
+p pente 941 1243 hameau 104 2 0/0 !|Les Brisures|Les débris trop fins pour être taillés recouvrent la toiture d’une halle basse.
+p sentier 2218 773 pic 44 2 0/0 !|La pointe double|De cette face, le reflet de la ville glisse sur l’autre côté du vallon.
+p aile -706 -538 portail 9 2 0/0 !|L’ancienne cage|Le premier treuil finit sa course dans un morceau de veine rose resté en travers du jour.
+p rive -2184 1848 vue 44 2 0/0 !|L’ombre de la fenêtre|On reconnaît la grande ouverture à la bande bleu sombre qui traverse le bois en contrebas.
+r route 8 seuil rose ville pas taille bleu tour|Le sentier des lapidaires
+r sentier 4 ville grange bois nord rive tour|La lèvre des mélèzes
+r sentier 4 seuil sentier pente tour|Les brisures du sud
+r souterrain 5 aile taille|Le boyau des treuils
+r sentier 4 bois aile pas|La rampe des mesures
+r sentier 4 nord bleu|Le pas du bleu
+m table 1075 41 -2285,-134 -907,-1411 437,-1949
+m crete 773 50 -370,2184 874,1109 2386,-202
+m talus 302 -44 -2251,1613 -1478,1042 -538,470 504,-302 2117,-1176
+m pic 403 74 2150,672 1277,168 403,571
+z pins -1646 -1378 1142 773 -18
+z cuivre 1210 -1848 1042 538 -20
+z craie -1075 2117 571 672 35
+h taille 13 90 177
+h bleu 15 130 204
+v rose|En bas et en haut|Derrière les escaliers, le rose descend encore alors que le chemin remonte. Repérez la dernière note verte des mélèzes sur la lèvre.
+v ville|La mesure du jour|Devant les maisons blanches les pieds des trépieds ont marqué des triangles dans la poussière.
+v taille|Le jour en ruban|Une pierre pas plus large qu’un poing envoie un ruban d’or jusqu’à l’autre bout de la pièce.
+v bleu|La source bleue|On croyait voir une cascade. Mais la cage en travers de la lumière reste bien sèche.

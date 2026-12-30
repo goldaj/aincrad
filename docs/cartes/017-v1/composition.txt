@@ -1,0 +1,40 @@
+titre|La nef des hêtres d’argent
+accroche|Au pied des troncs pâles court une nappe de clochettes bleues. Dans cette forêt les chemins les plus anciens passent à l’intérieur même du bois.
+choix|Integral Factor suggère une futaie ancienne. Au 003 on s’élève dans les troncs et au 035 les voies se dérobent. Ici le hêtre devient un chemin à hauteur d’homme. Le bassin en gradins F037 reste de côté.
+reserve|Garder deux issues visibles dans la souche debout et des jours latéraux dans la grume couchée. Le chemin de crête offre un détour sec à qui préfère rester dehors.
+sol foret 19 24 77 chaume
+climat fleurs-bleues 03 03:41 203e39 9ab863 5c6474 c5cdc7 adaaff 5942dc|La lumière tachetée de l’épisode 3 sert à séparer les trouées chaudes du sol bleu. Les feuilles restent assez hautes pour lire le chemin.
+p seuil 2156 -2860 seuil 10 1 0/0 ~C001,C002|Porte du bourgeon|Des feuilles de cuivre battu couvrent le battant inférieur.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 016 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p nef 1177 -1744 foret 44 1 0/0 !|La nef bleue|Le tapis de clochettes court sur une centaine de pas entre les fûts argentés.
+p ville -610 -916 bourg 238 1 0/0 !|Éclisse|Les loges des sculpteurs s’ouvrent sur une rue jonchée de copeaux pâles.
+p creux -1875 262 arche 44 1 0/0 !|Le creux debout|Le sentier franchit la coque d’un hêtre vivant. On aperçoit la clairière dans une fente de l’écorce.
+p grume -872 1570 pont 44 1 0/0 !|La passerelle vivante|Une grume géante enjambe le ravin. On marche dans son cœur évidé au niveau de petites fenêtres ovales.
+p tour -2136 2790 tour 45 1 0/0 ~C001,C002|La tour à aubier|Des nervures minces habillent un donjon gris, à moitié caché par la ramure.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 018. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p col 2747 -305 vue 44 2 0/0 !|La passe sans feuilles|Sur la ligne de partage des pentes une suite de dalles nues dégage le ciel.
+p huile 610 392 moulin 9 2 0/0 !|La presse aux faînes|Le poids de pierre roule dans une auge. Une odeur de noisette flotte sous le toit.
+p taille 1875 1918 hameau 122 2 0/0 !|Les Ébauches|Les pièces de bois mises à sécher dessinent des porches de plus en plus bas.
+p chute 218 3139 roc 44 2 0/0 !|La hanche du ravin|L’eau perdue dans une fissure se fait entendre à travers le dallage.
+p fourche -2834 -1613 arbre 9 2 0/0 !|La fourche grise|Les racines d’un vieil arbre encadrent une borne blanche fendue par le gel.
+p pic -3488 872 vue 44 2 0/0 !|Le dos du grand cerf|La crête laisse voir l’écorce du passage de bois par sa face extérieure.
+p aube -828 -3139 bosquet 44 2 0/0 !|Le vallon du pollen|Une poudre lumineuse s’accumule au creux des feuilles.
+p hutte -2224 1700 kiosque 8 2 0/0 !|Le reposoir|Un anneau d’assises est taillé dans un tronc couché contre le talus.
+r route 8 seuil nef ville creux grume tour|D’une souche à l’autre
+r sentier 4 creux pic hutte tour|Au-dessus du ravin
+r sentier 4 seuil col taille chute grume|Le détour des copeaux
+r sentier 4 taille huile ville|Le chemin de la presse
+r sentier 4 nef aube fourche creux|La sente d’argent
+r sentier 4 col huile|Par le taillis
+m crete 698 63 -3837,698 -2834,1700 -1090,2354 349,3488
+m colline 1570 42 -1962,-2311 -174,-872 1570,-654
+m pic 567 83 2442,-2921 2703,218 2093,1482
+m talus 305 -14 -2616,1046 -1177,1395 -785,1570 305,2485
+z brume -698 2006 2616 610 20
+z fleurs 1003 -1700 1352 698 -18
+z pins -2572 -1439 1264 1046 46
+z craie 2267 392 436 1482 12
+v nef|La vague au ras du sol|Les fleurs tirent vers le gris à mesure qu’on tourne le dos à la clairière.
+v ville|Un bois presque blanc|Au seuil d’une loge, une boucle de bois reste en l’air au bout du rabot.
+v creux|Deux lisières en dix pas|Le passage sent la feuille humide. À l’autre bout, le soleil paraît soudain beaucoup plus chaud.
+v grume|La fenêtre ovale|Depuis le tronc, le ravin se découpe en autant de petits paysages qu’il y a d’ouvertures.

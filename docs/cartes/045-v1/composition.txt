@@ -1,0 +1,42 @@
+titre|Le mur qui se lit
+accroche|Du rempart on voit une mer de feuilles rousses. À l’intérieur, la même distance se mesure en rayonnages. Le mur est une bibliothèque que l’on peut traverser sur la tranche.
+choix|La bibliothèque de 山石 悠 et la vue du rempart de グレイブブレイド appartiennent à deux récits de lecteurs. Je les réunis dans une enceinte habitée, coupée en son milieu par une déchirure de terrain. Le 045 d’ALO garde sa propre histoire.
+reserve|Réserver une double circulation, sur le couronnement et au milieu des livres. Les accès latéraux rejoignent les contreforts. Le pont fonctionne comme plancher fixe dans la proposition. Éclairer le retour jusqu’aux premiers escaliers.
+sol automne 17 17 59 terre
+climat rempart 04 04:44 472f3c e08042 60484b c7aa74 ffb74b 872f23|Dans le bois au crépuscule de l’épisode 4, les derniers reflets portent loin entre les arbres sombres. Ils passent ici par les fentes de la grande salle.
+p seuil -295 2493 seuil 10 1 0/0 ~C001,C002|Porte de la couverture|Deux grands ais de bois recouverts de cuir tournent sur un gond vertical.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 044 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p parapet 97 1555 vue 44 1 0/0 F095|La mer en automne|Le chemin de brique ondule avec le mur au-dessus des hêtres de cuivre. Le sol disparaît complètement.
+q parapet|Le récit Dragon Fang donne l’idée d’une vue sur les arbres depuis le haut d’une muraille.|J’allonge le rempart en travers du disque et j’en fais le premier étage de la bibliothèque.
+p descente 680 745 escalier 44 2 0/0 !|Le tranchefil|Une logette dépasse du parapet. Un escalier à deux volées y plonge entre les pages de pierre.
+p livre 292 65 val 44 1 0/0 F094|La salle sans fenêtre|De petits pupitres de bois font face aux rares fentes. Les livres se confondent avec l’ombre à quelques pas.
+q livre|山石 悠 décrit une bibliothèque presque aveugle.|Je l’installe dans le mur sous la promenade. Une suite de puits obliques éclaire les tables de lecture.
+p ville -454 -486 bourg 183 1 0/0 !|Folio|Les ateliers de reliure se glissent entre les contreforts. Une lanterne en peau dorée signale chaque seuil.
+p pont -1685 -389 pont 44 1 0/0 !|La page déchirée|Les rayonnages s’arrêtent net dans l’air libre. Des chaînes tendent le pont de bois entre les deux tranches du mur.
+p tour -2700 -740 tour 45 1 0/0 ~C001,C002|La tour à fermoirs|Deux cercles de bronze s’emboîtent sur le battant de la tour au bout de la muraille.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 046. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p haut -162 -1458 portail 9 2 0/0 !|La poterne de garde|Une coiffe de lauzes protège les exemplaires des petites salles de consultation.
+p clos -1426 -1782 hameau 107 2 0/0 !|Les Marbrures|Du haut des maisons descendent de grandes feuilles de garde veinées de rouge et de noir.
+p sud -1976 1069 bois 44 2 0/0 !|La feuille d’or|La couleur des arbres change au niveau d’un muret doré, oublié au fond du bois.
+p colle -778 1393 moulin 9 2 0/0 !|Le moulin du pli|Le petit maillet écrase la colle encore sèche sous un auvent de planches.
+p or 1879 -616 hameau 109 2 0/0 !|Les Doreurs|Les fenêtres très hautes prennent la lumière du ciel et évitent les reflets du sol.
+p racine 1814 1328 arbre 9 2 0/0 !|La charnière verte|Une branche de hêtre voûtée rejoint le haut d’un contrefort. Le mur semble s’ouvrir autour d’elle.
+p fond 940 -2138 vue 44 2 0/0 !|Les livres du vent|Des aubans de chanvre soutiennent d’énormes feuilles de toile destinées aux grands volumes.
+r route 8 seuil parapet descente livre ville pont tour|Du parchemin à la reliure
+r sentier 4 descente haut ville|Sur la couverture
+r sentier 4 haut fond or racine parapet|Le chemin des Doreurs
+r sentier 4 parapet colle sud tour|Le tour des hêtres
+r sentier 4 sud ville|Le passage de l’or
+r sentier 4 haut clos pont|Les feuilles de garde
+m colline 1004 44 -1102,-1652 454,-421 1717,1328
+m talus 292 28 -2851,-778 -1750,-389 -486,-486 259,97 713,713 32,1717
+m talus 194 -29 -1328,-1393 -1685,-389 -1814,616
+z cuivre 842 -648 1166 1912 12
+z foret -1717 1199 810 1037 -17
+z brume -1555 -486 389 1037 17
+f rempart 18 -2786,-778 -2074,-551 -1782,-421
+f rempart 18 -1588,-389 -1102,-421 -454,-486 292,65 680,745 97,1555 -65,1976
+v parapet|Au ras de la cime|À l’abri du parapet l’air est tranquille. De l’autre côté toutes les cimes ondulent ensemble.
+v livre|Une lumière par table|Du côté sombre du mur on ne distingue rien. Un pas de côté suffit à retrouver la même lueur sur un autre pupitre.
+v ville|La peau et la feuille|Dans les fenêtres du bourg l’ambre des lanternes prolonge le roux de l’automne jusqu’à la nuit.
+v pont|Face à la tranche|En vous retournant au milieu du pont, vous voyez l’épaisseur exacte du mur et le dernier rayon de la bibliothèque.

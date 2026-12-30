@@ -1,4 +1,4 @@
-<!-- édition-2d:daf6b871f0a14644 -->
+<!-- édition-2d:fc39d9e2a41f4758 -->
 # 059-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/059.md) · [Schéma et variantes](../../059.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,8 +19,8 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 058** · Les marches du pré · (1 640, 1 820). Hors série 058 · raccord d’étude sans adoption.
-- **Départ vers le 060** · Tour du levant des blés · (−1 780, −1 640). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 058** · Les marches du pré · (1 640, 1 820). Voir le [raccord voisin](../../058-v2/atelier.json).
+- **Départ vers le 060** · Tour du levant des blés · (−1 780, −1 640). Voir le [raccord voisin](../../060-v1/atelier.json).
 
 ## Les repères
 

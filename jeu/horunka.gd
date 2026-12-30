@@ -79,14 +79,14 @@ func _ready() -> void:
 			xr.oversample = 1.0
 			vr = xr.initialize()
 	if "--retour" in args:
-		alerte_xr = "Session VR terminée. Tu peux reprendre la visite sur écran."
+		alerte_xr = "Session VR terminée. Tu peux continuer sur écran."
 	if cherche_vr or vr:
 		if profil_souhaite == "pc":
 			profil_souhaite = profil.profil_vr
 		if vr:
 			profil.charger(profil_souhaite,"--rendu-vr-par-defaut" in args)
 		else:
-			alerte_xr = "Casque indisponible. Vérifie la liaison au PC et le logiciel OpenXR actif, puis relance la VR. La visite sur écran reste accessible."
+			alerte_xr = "Casque indisponible. Vérifie la liaison au PC et le logiciel OpenXR actif, puis relance la VR. Tu peux jouer sur écran."
 			journal.ecrire("xr_indisponible",{"profil":profil_souhaite,"interface":xr!=null,
 				"option_openxr":ProjectSettings.get_setting("xr/openxr/enabled")},true)
 	if not vr:
@@ -256,11 +256,6 @@ func _menu(page: String) -> void:
 	if page=="plan":
 		interface.region=0
 		interface.souterrain=passages.site
-		interface.promenades=interface.hud.guide!=null
-		if interface.promenades:
-			interface.famille=interface.hud.guide.groupe
-			interface.choix=interface.hud.guide.indice
-			interface.retour=interface.hud.guide.inverse
 	interface.pause = demarre
 	interface.hud.mode_libre = joueur.libre
 	if not test:
@@ -300,24 +295,6 @@ func _action(nom: String) -> void:
 			_jouer()
 			joueur.basculer()
 		"plan","options": _menu(nom)
-		"arreter":
-			interface.hud.guide=null
-			_jouer()
-			interface.hud.avis("Fin du suivi    ·    Promenade libre")
-		"suivre":
-			var piste:RefCounted=interface.selection_trace
-			if not piste: return
-			var actif:RefCounted=interface.hud.guide
-			if actif and actif.groupe==piste.groupe and actif.indice==piste.indice and actif.inverse==piste.inverse:
-				_jouer()
-				return
-			var debut:Vector2=piste.points[0]
-			joueur.placer(Vector3(debut.x,.0,debut.y),piste.direction,-.046)
-			interface.hud.guide=piste
-			_jouer()
-			interface.hud.lieu(piste.depart)
-			interface.hud.avis("Tab   Mini-carte     •     M   Revoir le tracé ou arrêter le suivi     •     F2   Masquer les indications",5.)
-			journal.ecrire("promenade",{"de":piste.depart,"vers":piste.but,"longueur_m":piste.longueur})
 		"defaut":
 			if edition==null: return
 			edition.defaut()
@@ -337,6 +314,14 @@ func _action(nom: String) -> void:
 		"vr": _lancer_vr()
 		"vr_secours": _lancer_vr(true)
 		"quitter": _fermer()
+
+# Réservé au contrôle de continuité des routes. Aucune action du menu ne l’appelle.
+func _suivre_controle(piste: RefCounted) -> void:
+	if not test or not piste: return
+	var debut:Vector2=piste.points[0]
+	joueur.placer(Vector3(debut.x,.0,debut.y),piste.direction,-.046)
+	interface.hud.guide=piste
+	_jouer()
 
 func _repere(index: int) -> void:
 	if not vr and passages.Rovia.destination(index):
@@ -504,10 +489,6 @@ func _input(e: InputEvent) -> void:
 			interface._onglet(interface.onglet+(-1 if e.shift_pressed else 1))
 			get_viewport().set_input_as_handled()
 			return
-		if e.keycode==KEY_I and attente and interface.page=="plan":
-			interface.basculer_plan()
-			get_viewport().set_input_as_handled()
-			return
 		if e.keycode==KEY_M:
 			if attente and interface.page=="plan": _action("retour")
 			else: _menu("plan")
@@ -534,10 +515,6 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventJoypadButton and e.pressed:
 		if not attente and e.button_index in [JOY_BUTTON_X,JOY_BUTTON_RIGHT_STICK]:
 			interface.carte_en_jeu(e.button_index==JOY_BUTTON_RIGHT_STICK,true)
-			get_viewport().set_input_as_handled()
-			return
-		if attente and interface.page=="plan" and e.button_index==JOY_BUTTON_X:
-			interface.basculer_plan()
 			get_viewport().set_input_as_handled()
 			return
 		if attente and interface.page=="plan" and e.button_index in [JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER]:
@@ -722,7 +699,7 @@ func _process(dt: float) -> void:
 			_lieux()
 			localisation = .39
 		delai_hud -= dt
-		if not attente and hud.guide and not joueur.libre:
+		if test and not attente and hud.guide and not joueur.libre:
 			hud.guide.suivre(Vector2(joueur.position.x,joueur.position.z))
 			if hud.guide.terme(joueur.position,village):
 				var terme:String=hud.guide.but

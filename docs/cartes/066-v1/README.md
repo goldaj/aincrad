@@ -1,7 +1,7 @@
-<!-- édition-2d:9644ef46ec1c0510 -->
+<!-- édition-2d:c88aabb8dafde04b -->
 # Aincrad · Plateau 066 · Le revers des voûtes
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/066.md) · [Schéma documentaire](../066.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 055 à 100](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-055-100.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/066.md) · [Schéma documentaire](../066.md) · [Registre du dessin](donnees/README.md)
 
 > **Carte libre.** Le même souvenir du tome 2 attribue aux 65ᵉ et 66ᵉ un dédale de vieux château à l’atmosphère inquiétante. Le reste du disque est largement imaginé. Dans le lecteur, **Isoler les indices officiels** retire le décor et les tracés. Les coordonnées restent proposées.
 

@@ -1,0 +1,40 @@
+titre|Les marteaux de la pluie
+accroche|Dans la galerie, on croirait entendre la pluie sur un toit de cuivre. Quand on sort, le bruit garde le même rythme. Il provient maintenant de grands marteaux tombant sur les enclumes.
+choix|Je garde d’un côté les chutes du guide de Hollow Fragment et de l’autre les rues d’artisans et les caillebotis d’Integral Factor. Je crée la liaison entre ces deux versions par un bief souterrain et une montée de convoyage. Aucun jeu ne donne cette continuité.
+reserve|Conserver le bleu et le cuivre de part et d’autre d’un coude de pierre. Mettre les marteaux et la roue hors de la bande de visite, offrir un retour sur les dalles pleines. Le circuit d’eau sous la place est réservé, sans simulation de force.
+sol cuivre 27 17 21 fer
+climat marteaux 07 00:01 844536 d69156 453e46 cfbc9a 386984 e5743a|La forge de l’épisode 7 montre le rapport entre le bois des charpentes et la couleur chaude du métal. J’accentue le contraste par une arrivée depuis une galerie froide.
+p seuil -1267 403 seuil 10 1 0/0 ~C001,C002|Porte du maillet|Un linteau de chêne fendu en deux retient les éclats de cuivre entre deux rangées de clous.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 078 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p eau -865 19 chute 44 1 0/0 !|La pluie de pierre|Des dizaines de filets clairs tombent du haut d’une voûte de calcaire dans le même canal. Une petite banquette les longe.
+p ecluse -357 -432 arche 44 2 0/0 !|La gorge du bief|Au coude, l’eau passe sous le chemin par une fente de la pierre. La chaleur vient en sens inverse.
+p ville 113 -75 quartier 133 1 0/0 F122|Martelune|Les dalles pleines de la rue font place à des grilles. Au milieu, l’eau apparaît entre les façades.
+q ville|Senritsu et ソーナ donnent des pistes de présence d’eau au centre.|Je réunis l’eau et l’artisanat autour d’un canal couvert en partie par les grilles de la rue. La combinaison des jeux reste une invention.
+p marteau 733 -188 forge 8 1 0/0 !|Le peuple des maillets|Dans la grande halle, une forêt de manches de chêne se dresse au-dessus des enclumes. Une allée étroite les longe à l’abri des étincelles.
+p tour 921 940 tour 35 1 0/0 ~C001,C002|La tour à claire-dalle|Une lueur persistante passe sous les semelles à travers les barreaux du dernier palier et se perd sur le métal des auvents.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 080. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p roue -432 790 moulin 9 2 0/0 !|La roue enfouie|On n’aperçoit dans la cour que le haut de la roue. À chaque tour une aube remplit le ciel de gouttelettes.
+p toit -714 1222 hameau 70 2 0/0 !|La Tuile brune|Les gouttières sont neuves dans ce quartier de couvreurs. Le reste des toits a pris la couleur du cuir tanné.
+p sous 320 639 kiosque 8 2 0/0 !|Le passage frais|Un seul banc de pierre sous la galerie reste assez frais pour qu’on puisse s’y attarder au soleil.
+p calme -1015 -808 pic 44 2 0/0 !|La chambre du haut|De cette corniche le rideau d’eau en contrebas semble immobile.
+p cintre 56 -1391 hameau 70 2 0/0 !|Les Arceaux froids|La rue haute est un long assemblage de cintres récupérés sur les voûtes des forges.
+p trou 1090 -846 roc 44 2 0/0 !|La fenêtre du feu|Dans la roche anthracite s’ouvre une trouée d’où l’on peut compter les foyers allumés.
+r route 8 seuil eau ecluse ville marteau tour|La levée des marteaux
+r sentier 4 seuil calme cintre trou marteau|La corniche des couvreurs
+r sentier 4 seuil toit roue sous tour|Le chemin de pierre pleine
+r sentier 4 ecluse roue -338,470 94,414 ville|La traverse des roues
+r sentier 4 ville cintre|Les escaliers froids
+r sentier 4 sous marteau|La galerie des maillets
+m table 376 53 -1241,-508 -771,-771 395,-1203
+m crete 207 66 1241,-771 733,19 545,639
+m talus 169 -21 -978,-207 -395,-244 -432,865
+m colline 432 44 -790,996 -132,1203 865,846
+e 34 -921,-526 -790,-113 -639,75 -432,150 -169,301 -282,921 -395,1354 -602,1899
+z craie -921 -357 489 733 -14
+z basalte 639 150 639 921 -6
+z pins -432 1147 677 338 -25
+f canal 10 -526,113 -432,-376 -320,-432 132,-226 301,-75
+v eau|La pluie captive|Du haut de la galerie descendent des filets qui font une dentelle sur l’eau bleue. La pierre amortit chacun des bruits.
+v ville|Le jour dans les grilles|Au débouché du coude la rue paraît brûlante. Les seules taches de bleu restent sous les barreaux du sol.
+v marteau|La ligne des marteaux|En remontant les enclumes par l’extérieur, on peut suivre le mouvement d’un bout à l’autre de la halle.
+v tour|Du feu sous les pieds|Le soleil est déjà passé derrière la tour. La lumière de la forge luit au travers des dernières dalles.

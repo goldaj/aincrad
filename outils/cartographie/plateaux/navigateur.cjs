@@ -6,17 +6,25 @@ const path=require("node:path"),fs=require("node:fs"),assert=require("node:asser
 const {lire}=require("./verifier.cjs");
 const rep=path.resolve(__dirname,"../../../docs/cartes");
 const racine=process.env.AINCRAD_LECTEUR||rep;
-const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
+const tome=process.argv.includes("--tome"),reunion=process.argv.includes("--reunis");
+const adresse=pathToFileURL(path.resolve(racine,"index.html")).href+(reunion?"?reunis=1":"");
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={libres:0,hauteurs:0,cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,libelles:0,haltes:0,niveaux:0};
+const resultats={creations:0,archives:0,libres:0,hauteurs:0,cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,libelles:0,haltes:0,niveaux:0};
 const erreurs=[];
 // Même grille en ligne, dans la copie autonome et dans la diffusion compacte.
 // Relire ici les octets livrés, indépendamment de la fabrication Python.
+const codeVolume=fs.readFileSync(path.join(racine,"plateaux.js"),"utf8");
+const lots=JSON.parse(codeVolume.match(/^window\.TOMES=(.*);\s*$/m)?.[1]||"[]");
+const debut=Number(codeVolume.match(/^window\.TOME=(\d+);/m)?.[1]);
+const plage=lots.find(([n])=>n===debut);
+if(tome||reunion)assert.ok(plage,"Indiquer avec AINCRAD_LECTEUR un volume extrait");
+if(plage&&!tome&&!reunion)throw Error("Préciser --tome ou --reunis pour les ZIP publics");
+const inclus=tome?entrees.filter(p=>p.n>=plage[0]&&p.n<=plage[1]):entrees;
 function grilles(){
   const Geo=require("../../../docs/cartes/lecteur/geometrie.js"),z=require("node:zlib");
-  for(const {nom} of entrees){
+  for(const {nom} of [...inclus,...(inclus.some(p=>p.n===58)?[{nom:"058-v1"}]:[])]){
     const montage=fs.readFileSync(path.join(racine,nom,"donnees/hauteurs.js"),"utf8");
     const fichier=JSON.parse(montage.split("window.MNT=")[1].trim().slice(0,-1));
     const voisins=fichier.voisins?z.gunzipSync(Buffer.from(fichier.voisins,"base64")):null;
@@ -31,7 +39,7 @@ async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
     offline:true,locale:"fr-FR",hasTouch:mobile,isMobile:mobile,acceptDownloads:true});
   const p=await contexte.newPage();
-  p.setDefaultTimeout(45000);
+  p.setDefaultTimeout(Number(process.env.AINCRAD_DELAI_MS)||45000);
   p.on("pageerror",e=>erreurs.push(String(e)));
   p.on("console",m=>{if(m.type()==="error")erreurs.push(m.text().slice(0,200));});
   p.on("requestfailed",r=>{if(r.failure()?.errorText!=="net::ERR_ABORTED")erreurs.push("Ressource "+r.url().slice(0,150));});
@@ -74,7 +82,49 @@ async function mesure(browser,mobile=false){
     assert.deepEqual(dimensions.departs,[],JSON.stringify([p.viewportSize(),dimensions.departs]));
     resultats.formats++;
   };
+  async function archive(){
+    await reprise(58);
+    const nom=entrees.find(p=>p.n===58).titre;
+    assert.equal(await p.textContent("#details h1"),nom);
+    await p.locator('#details a[href*="archive=058"]').click();
+    await p.waitForFunction(()=>window.ANCIEN58&&document.body.dataset.etage==="058");
+    assert.ok((await p.textContent("#details h1")).includes("Hors série"));
+    await suivre("058/voyage:3");await p.locator(".etape").waitFor();
+    assert.equal(await p.locator('[data-act^="continuer:"]').count(),0);
+    await suivre("058");await p.locator('#details a[href$="#058"]').click();
+    await p.waitForFunction(()=>!window.ANCIEN58&&document.body.dataset.etage==="058");
+    assert.equal(await p.textContent("#details h1"),nom);
+    await suivre("058/voyage:3");await p.locator('[data-act="continuer:59"]').waitFor();
+    assert.equal(await p.evaluate(()=>PLATEAUX.length),inclus.length);
+    resultats.archives++;
+  }
   try{
+    if(inclus.some(q=>q.n===58))await archive();
+    if(tome){
+      await p.goto(adresse);await arrivee(plage[0]);
+      await cliquer("etages","header ");
+      assert.deepEqual(await p.evaluate(()=>PLATEAUX.map(a=>a.n)),inclus.map(a=>a.n));
+      assert.equal(await p.locator('#contenu [data-act^="saut:"]').count(),inclus.length);
+      assert.equal(await p.locator('#contenu .tomes a[download],#contenu .tomes a[href^="https:"]').count(),2);
+      assert.equal(await p.locator('#contenu .tomes a[href^="?reunis=1"]').count(),1);
+      assert.ok(await p.evaluate(()=>["#dialogue","#contenu",".choix",".tomes"].every(id=>{
+        const el=document.querySelector(id);return el.scrollWidth-el.clientWidth<4;
+      })), "Le choix des volumes dépasse du dialogue");
+      if(process.env.AINCRAD_CACHE){
+        const nom="volume-"+chiffres(debut)+(mobile?"-mobile":"")+".jpg";
+        await p.screenshot({path:path.join(process.env.AINCRAD_CACHE,nom)});
+      }
+      await p.keyboard.press("Escape");
+      for(const entree of [inclus[0],inclus.find(q=>q.creation),inclus.at(-1)]){
+        await suivre(chiffres(entree.n));await arrivee(entree.n);await tailles();
+        assert.equal(await p.textContent("#details h1"),entree.titre);
+        await p.locator("#details .hero img").first().evaluate(img=>img.decode());
+        await suivre(chiffres(entree.n)+"/voyage:3");await p.locator(".etape").waitFor();
+        assert.equal(await p.locator('[data-act^="continuer:"]').count(),entree.n===plage[1]?0:1);
+        resultats.cartes++;
+      }
+      return;
+    }
     await reprise(10);
     await cliquer("etages","header ");
     await p.getByRole("button",{name:"Cartes libres",exact:true}).click();
@@ -115,8 +165,12 @@ async function mesure(browser,mobile=false){
     assert.equal(await p.locator('#contenu [data-act^="saut:"]').count(),entrees.length);
     assert.equal(await p.locator('#contenu [data-act^="ancien:"]').count(),2);
     assert.equal(await p.locator('#silhouette ellipse:not(.choisi)').count(),100);
-    assert.equal(await p.locator('#silhouette .dessine').count(),entrees.length+1);
-    assert.equal(await p.locator('#silhouette .ecarte').count(),1);
+    const horsSerie=entrees.filter(a=>a.horsSerie).length;
+    assert.equal(await p.locator('#silhouette .dessine').count(),entrees.length+2-horsSerie);
+    assert.equal(await p.locator('#silhouette .ecarte').count(),horsSerie);
+    await p.getByRole("button",{name:"Créations",exact:true}).click();
+    assert.deepEqual(await p.locator('#adresses [data-act^="saut:"]').evaluateAll(bs=>bs.map(b=>b.dataset.act)),
+                     entrees.filter(a=>a.creation).map(a=>"saut:"+a.n));
     await p.locator('#familles button[data-groupe="2"]').click();
     assert.equal(await p.locator('#adresses [data-act="saut:3"]').count(),0);
     assert.equal(await p.locator('#adresses [data-act="saut:4"]').count(),1);
@@ -430,13 +484,24 @@ async function mesure(browser,mobile=false){
       }),"Illustration manquante "+k);
       const images=Object.fromEntries(lire(n).a.sites.map(s=>[s.id,s.images||[]]));
       const bilan=await p.evaluate(async({k,rapide,item,images})=>{
-        const compteur={liens:0,extraits:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,libelles:0,haltes:0};
+        const compteur={creations:0,liens:0,extraits:0,itineraires:0,profils:0,lectures:0,planches:0,numeros:0,libelles:0,haltes:0};
         const naviguer=async cle=>{
           history.replaceState(null,"","#"+k+"/"+cle);dispatchEvent(new HashChangeEvent("hashchange"));
           await new Promise(t=>requestAnimationFrame(()=>t(1)));
           if(!document.getElementById("attente").hidden)throw Error(k+" ouverture interrompue "+cle);
         };
         const selection=v=>rapide?[v[0],v.at(-1)]:v;
+        if(item.creation){
+          if(!document.querySelector("#details .avertir")?.textContent.includes("Géographie imaginée")||
+             document.querySelector('#details [data-act="indices"]')||document.querySelector("#origines .oeuvre"))
+            throw Error(k+" · confusion avec un indice officiel");
+          await naviguer("sources");
+          const source=document.querySelector("#details");
+          if(!source.querySelector('a[href$="/docs/cartes/'+item.nom+'/README.md"]')||
+             !source.textContent.includes("Animé de 2012")||source.querySelector('[data-act^="ref:L"]'))
+            throw Error(k+" · justification de la création");
+          compteur.creations++;
+        }
         for(let [key,t] of selection(item.noms)){
           await naviguer("lieu:"+key);
           if(Carte.opts.selection!==key||document.querySelector("#details h1")?.textContent!==t)throw Error(k+" · repère "+key);
@@ -457,7 +522,8 @@ async function mesure(browser,mobile=false){
              ||!document.querySelector('#details [data-act="postale:'+i+'"]')||!Carte.cibles().some(q=>q.id===lieu))
             throw Error(k+" · halte "+i);
           await hero.decode();haltes.add(lieu);
-          if(document.querySelector('[data-act="continuer:58"]')||(item.horsSerie&&document.querySelector('[data-act^="continuer:"]')))
+          if((document.querySelector('[data-act="continuer:58"]')&&!PLATEAUX.some(p=>p.n===58&&p.creation))||
+             (item.horsSerie&&document.querySelector('[data-act^="continuer:"]')))
             throw Error(k+" · continuité abusive du 058");
           compteur.haltes++;
         }

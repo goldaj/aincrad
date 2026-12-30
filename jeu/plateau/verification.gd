@@ -164,8 +164,7 @@ func _sondes(nom: String) -> void:
 func _engager(g: int, ligne: int, inverse: bool) -> RefCounted:
 	var piste:=Guide.new()
 	piste.preparer(reseau,g,ligne,inverse)
-	jeu.interface.selection_trace=piste
-	jeu._action("suivre")
+	jeu._suivre_controle(piste)
 	Engine.max_fps=0
 	await controle._images(9)
 	return piste

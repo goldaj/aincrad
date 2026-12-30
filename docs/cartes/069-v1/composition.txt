@@ -1,0 +1,43 @@
+titre|La ville qui parfume le vent
+accroche|Quand le vent tombe la ville sent la poussière de brique. Dès qu’il reprend, il suffit de le remonter pour aller du quai au marché par l’odeur des épices.
+choix|Les maisons ocre et les éléments bleus des intérieurs d’Integral Factor m’inspirent deux quartiers distincts. Le contrôle de passage imaginé par jury11 devient un étroit pont couvert. Les moulins d’air au-dessus des épices dessinent le troisième étage de la rue.
+reserve|Garder un trottoir frais au pied des façades et séparer les sorties d’air des places assises. La promenade doit rester compréhensible sans odeur. Les bleus des vitrages indiquent la même direction que les voiles.
+sol sable 22 17 10 bleue
+climat safran 08 13:47 b68831 f3cb68 883b45 e3ae75 235fb0 ffa323|La place de Kamdet de l’épisode 8 donne un exemple de ciel découpé par les toits. Je donne aux plans lointains des coupoles d’un bleu plus profond que ce ciel.
+p seuil -1276 1369 seuil 10 1 0/0 ~C001,C002|Poterne des pots|La petite salle sent le bois frais. On entrevoit un pont bleu au travers d’une treille d’où pendent des écorces sèches.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 068 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p ville -775 593 ville 158 1 0/0 !|Safrane|Une ruelle courbe de terre jaune s’ouvre sur le bleu de quatre coupoles. À l’ombre, jarres et volets jouent sur les mêmes tons.
+p pont -91 114 pont 44 1 0/0 F103|Le pesage des odeurs|Un poste de bois relie les deux rives sous une arcade de faïence bleue. Des sachets d’épices pendent aux solives.
+q pont|jury11 imagine un canal et un poste de passage.|Le bâtiment du contrôle enjambe une courte dérivation. L’arcade de séchage et les deux trottoirs sont inventés.
+p coupes 547 -433 terrasse 121 1 0/0 !|Les disques d’or|De grandes coupes bleues posées à plat reçoivent des millions de filaments orange. Le dernier toit en est tout poudré.
+p ecume 547 -1140 moulin 9 2 0/0 !|La machine au vent|Un vent de plaine se concentre dans les gorges émaillées d’une tour à courants d’air.
+p tour 1277 -1231 tour 39 1 0/0 ~C001,C002|Les cheminées bleues|Deux bonnets de céramique se font face sur le dernier porche. Les pétales montent en spirale dans le ciel du soir.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 070. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p racine -1550 -251 hameau 84 2 0/0 !|Le Bois de poivre|On trouve dans une cour de terre fraîche les pousses aux feuilles piquantes destinées à couvrir les persiennes.
+p tissu -752 -1003 boutique 7 2 0/0 !|Le pli des épices|La poudre qui s’échappe des sacs donne aux foulards suspendus dehors un liseré d’orange.
+p vase -46 -1664 vue 44 2 0/0 !|La mare jaune|L’ancienne mare comblée d’écorces brisées tranche sur le fond brun de la pente.
+p pente 1459 137 hameau 78 2 0/0 !|Le Rebord|Toutes les rues descendent vers les mêmes aires plates où l’on trie les pétales abîmés.
+p dune 889 1163 pic 44 2 0/0 !|La dune des senteurs|Le sable jaune s’amoncelle à hauteur des toits derrière une palissade ajourée.
+p coupe -46 1482 ferme 14 2 0/0 !|Les abris de safran|Une toile serrée garde l’ombre au-dessus des rangs de fleurs violettes.
+p sac 365 388 kiosque 8 2 0/0 !|Le dernier poids|Des plateaux identiques d’une balance s’immobilisent au-dessus du poste de dégustation.
+p dalle -593 -160 portique 44 2 0/0 !|Les ombres de poivre|Le bois ajouré des claustras découpe des feuilles dans les taches de soleil de la chaussée.
+r route 8 seuil ville pont coupes ecume tour|La remontée du parfum
+r sentier 4 seuil racine tissu vase ecume|La sentinelle des vents
+r sentier 4 ville coupe dune pente tour|Les plantations de safran
+r sentier 4 ville dalle tissu|Le marché à couvert
+r sentier 4 pont sac dune|Les allées du poids
+r sentier 4 coupes pente|Les marches de tri
+m dune 479 55 1687,319 1049,1163 160,1733
+m table 342 38 570,-228 1003,-1026 1368,-1186
+m talus 205 23 -1277,137 -524,-456 -137,-1186
+e 36 -479,-502 -91,114 274,752
+l bassin -456 -479 160 68 -32
+l bassin 296 775 182 68 -32
+z fleurs -319 1322 593 365 -14
+z verger -1322 -342 456 547 11
+z cuivre 707 -479 730 388 -38
+f arcade 6 -616,410 -91,114 365,-182
+v ville|Un carré d’azur|On s’attend à déboucher sur le ciel. Dans le virage c’est une coupole bleue qui a pris toute la place.
+v pont|Le passage au frais|Sur le quai, l’air sent le bois sec. Sous l’arche la lumière traverse les paquets suspendus.
+v coupes|Le poids d’un fil|Dans la grande coupe bleue, il faut plusieurs poignées de filaments pour changer la couleur du fond.
+v tour|La dernière pincée|Au-dessus du toit un peu de poussière orange s’élève, retombe, puis disparaît dans la lumière.

@@ -1,7 +1,7 @@
-<!-- édition-2d:ac3d77bdc24dc66b -->
+<!-- édition-2d:f79ff4bcc7548118 -->
 # Aincrad · Plateau 046 · La vallée des Fourmis
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/046.md) · [Schéma documentaire](../046.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/046.md) · [Schéma documentaire](../046.md) · [Registre du dessin](donnees/README.md)
 
 Un filet de ciel suit la falaise trouée de grottes. À la sortie, le givre prend la lumière et l’herbe ocre réapparaît sous l’arbre. Le chemin tourne vers les toits bas du col.
 

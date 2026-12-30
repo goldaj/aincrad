@@ -128,7 +128,7 @@ Repartir des vues 31 et 34 pour le pont de Tolbana, 37 et 39 pour le perron, 17 
 
 ## Reprise des bourgs après la contre-revue
 
-Le tableau précédent garde les coûts et les contrôles du premier lot à sept bibliothèques. La contre-revue confronte le premier plan aux [seuils d’Horunka](../horunka/place.png). Les tables identiques de Tolbana, les rangées de flacons de Medai, les maisons en vis-à-vis de Rēzeru, les fanaux et les seuils de la Cité ont motivé une seconde étape. Les travaux ont d’abord été séparés du candidat en cours de validation.
+Le tableau précédent garde les coûts et les contrôles du premier lot à sept bibliothèques. La contre-revue confronte le premier plan aux [seuils d’Horunka](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/place.png). Les tables identiques de Tolbana, les rangées de flacons de Medai, les maisons en vis-à-vis de Rēzeru, les fanaux et les seuils de la Cité ont motivé une seconde étape. Les travaux ont d’abord été séparés du candidat en cours de validation.
 
 L’[épisode 2](../visuel/02.md) vers 00 min 16 s, repère L061, distribue le gazon, l’arbre et les buissons autour de l’eau et les tables sur les bords. La [planche V2 de Tolbana](../cartes/001-v2/fabrication/sites.cjs) place l’arbre en (193,20, −3 074,65). Les dalles lui laissent une réservation bordée de calcaire. Le choix du tilleul et les plantations relèvent du lot végétal. Le banc de bois du relevé L036 demeure au sud de l’eau. Les trois tables de la bordure pavée présentent des compositions distinctes, avec douze chaises et tabourets, des plateaux de bois, céramiques et tissus. Le dessin du mobilier, les couverts et le parasol sont des inventions du projet.
 

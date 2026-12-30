@@ -1,7 +1,7 @@
-<!-- édition-2d:fdebc16cab27f267 -->
+<!-- édition-2d:d1db37bcbad18ae7 -->
 # Aincrad · Plateau 049 · Le marché de Myugen
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/049.md) · [Schéma documentaire](../049.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/049.md) · [Schéma documentaire](../049.md) · [Registre du dessin](donnees/README.md)
 
 L’horloge se détache au-dessus de la place du portail. Au bout de la grand-rue, les chalets encadrent un arbre chargé de guirlandes dorées. Des rubans de lumière froide se croisent au-dessus des étals.
 

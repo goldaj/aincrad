@@ -1,7 +1,7 @@
-<!-- édition-2d:9c98ca929ce56e2a -->
+<!-- édition-2d:15295740a3f8289a -->
 # Aincrad · Plateau 005 · Le pays des ruines
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/005.md) · [Schéma documentaire](../005.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/005.md) · [Schéma documentaire](../005.md) · [Registre du dessin](donnees/README.md)
 
 Depuis le pavillon écroulé, cherchez les lumières de Karluin au nord-est. Deux trajets conduisent au puits de Mananarena. Sur la dernière crête, le chemin de ronde domine le dédale.
 

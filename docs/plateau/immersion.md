@@ -1,38 +1,22 @@
-# Promenades en réalité virtuelle
+# Jouer en réalité virtuelle
 
 [Premier plateau](README.md) · [Vérifications du jeu](essais.md) · [Réglages et portées](../atelier/portees-de-rendu.md)
 
-## Choisir une promenade
+## Se déplacer et choisir une destination
 
-Après avoir branché le casque au PC et démarré le logiciel OpenXR, utilisez `Options\Rift-CV1.cmd` ou `Options\Quest-1.cmd`. Le départ prévu est la grande place de la Cité du Départ. Pour un premier trajet guidé, essayez **Dernier bois → Clairière**. Ce chemin de 60 m permet de voir le cap, de tourner la tête puis de ranger la boussole avant de se lancer dans une traversée.
+Après avoir branché le casque au PC et démarré le logiciel OpenXR, utilisez `Options\Rift-CV1.cmd` ou `Options\Quest-1.cmd`. Le départ prévu est la grande place de la Cité du Départ.
 
-1. Appuyez sur **X** à gauche. Sur le stick droit, remontez de quatre lignes jusqu’à **Promenades**, puis appuyez sur **A** à droite. Relâchez le stick entre deux crans.
-2. **Gauche et droite** changent de famille. **Haut et bas** font défiler ses huit itinéraires. La première ouverture affiche *Routes*. Passez à gauche sur *Découvertes* et descendez de trois lignes. La famille *Traversées* rassemble les longues liaisons. *Détours* permet notamment de longer l’anse ou de rejoindre un ponton. *Cité* relie le marché, les quais et les corniches. *Paysages* réunit les huit [balades courtes](README.md#huit-promenades-de-moins-de-trois-minutes), dont la traversée des deux mares et la montée vers les aiguilles. Les six familles offrent 48 promenades.
-3. **A** ouvre la fiche du parcours. Elle indique le départ, l’arrivée et la longueur. **Gauche ou droite** inverse le sens. **B** revient à la liste sans voyager.
-4. Appuyez sur **A** pour rejoindre le départ. Un voile précède le changement de lieu. Le regard est orienté vers le chemin, en conservant la hauteur mesurée et l’inclinaison de la tête.
+Appuyez sur **X** à gauche. Avec le stick droit, choisissez **Destinations** et confirmez avec **A**. Gauche et droite changent de région. Haut et bas déplacent la sélection dans la liste. **A** vous place au lieu choisi, **B** revient au menu.
 
-La marche et les bonds restent libres. **B** hors menu bascule entre téléportation seule et marche au stick gauche. Maintenez la gâchette de la main de visée pour examiner le point de chute. Relâchez sur un anneau vert pour vous y rendre. Le stick droit permet de tourner par crans. **Y** recentre hors du menu. La caméra libre reste réservée à l’écran.
+La marche et les bonds restent libres. **B** hors menu bascule entre téléportation seule et marche au stick gauche. Maintenez la gâchette de la main de visée pour examiner le point de chute. Relâchez sur un anneau vert pour vous y rendre. Le stick droit permet de tourner par crans. **Y** recentre la vue.
 
 Sur **Portail → Bord du vide**, visez le milieu de chaque palier de pierre en descendant vers le pont de Rēzeru. Plusieurs bonds courts permettent de franchir la volée centrale. La même visée fonctionne sur les dalles du Belvédère, aux Ruines et à la sortie de Dalhari. Si l’anneau disparaît près d’un rebord, décalez la visée vers le centre du passage pour laisser assez de place au corps.
 
-## Lire le cap et faire une pause
+**Pour faire une pause**, ouvrez le menu avec **X**. La marche au stick et la visée sont suspendues. Le casque continue à suivre vos mouvements physiques. Revenez au jeu avec **B** pour abandonner les changements graphiques en attente, ou **X** pour les appliquer.
 
-La boussole apparaît sous la ligne du regard pendant six secondes au départ. En chemin, **A** la rappelle ou la masque. L’aiguille suit le cap de la tête. Vous pouvez lever les yeux sans emporter le repère avec vous. Le panneau s’efface pendant la visée, le voile et l’ouverture du menu.
+### De l’anse à la Cité
 
-| Indication | Lecture |
-|---|---|
-| Vers Horunka · 13,11 km | Distance restante le long du chemin, mesurée en plan. La flèche indique la suite du tracé. |
-| Hors tracé · 15 m | À plus de 10 m du chemin, la valeur indique l’écart latéral. La flèche ambrée aide à retrouver la voie. Vérifiez le sol et les obstacles avant de couper. |
-| Tracé · 61 m plus bas | Au voisinage de l’arrivée, le niveau du sol attendu diffère d’au moins un mètre. La flèche disparaît. Il faut regagner la bonne hauteur. |
-
-**Pour faire une pause**, ouvrez le menu avec **X**. La marche au stick et la visée sont suspendues. Le casque continue à suivre vos mouvements physiques. Revenez au jeu avec **B** pour abandonner les changements graphiques en attente, ou **X** pour les appliquer. Le parcours reste actif et la boussole reste rangée. Vous pouvez aussi revenir à la fiche du même trajet, dans le même sens, puis choisir **Reprendre ici** pour rappeler le cap sur place.
-
-**Pour quitter le suivi**, ouvrez **Promenades** et sélectionnez **Arrêter le suivi** sous la huitième ligne. Appuyez sur **A**. Vous restez à votre emplacement. À l’arrivée, le suivi s’arrête aussi de lui-même. Choisir une destination ou retourner directement à la place met également fin au suivi.
-
-### De l’anse à la Tour, puis retour à la Cité
-
-- **Bassin de l’anse**. Ouvrez **X**, remontez de deux lignes sur **Destinations** et confirmez avec **A**. Depuis *Ensemble*, un cran à gauche mène à *Haltes*. **Bassin de l’anse** est en tête. **A** vous y conduit. À la prochaine ouverture, le menu retrouve la dernière région consultée.
-- **De la Tour vers Horunka**. Ouvrez **Promenades**, passez sur *Traversées* et choisissez la première ligne **Horunka · Tour**. Appuyez sur **A** puis inversez le sens pour lire *Départ Tour* et *Arrivée Horunka*. Confirmez avec **A**. Après quelques bonds, ouvrez le menu pour faire une pause.
+- **Bassin de l’anse**. Ouvrez **X**, remontez de deux lignes sur **Destinations** et confirmez avec **A**. Depuis *Ensemble*, le premier cran à gauche mène à *Maisons* et le deuxième à *Haltes*. **Bassin de l’anse** est en tête. **A** vous y conduit. À la prochaine ouverture, le menu retrouve la dernière région consultée.
 - **Retour rapide**. Dans le menu principal ouvert avec **X**, remontez de trois lignes sur **Cité du Départ** et validez avec **A**. Sous le voile, le jeu rétablit le sol et les obstacles de la grande place. Pour le village, choisissez **Destinations → Ensemble → Place d’Horunka**.
 
 ## Régler le rendu dans le casque
@@ -49,9 +33,7 @@ Pour retrouver le rendu initial du casque, ouvrez **Réglages → Réalité virt
 
 ## Repères techniques
 
-Le [menu en casque](../../jeu/immersion.gd) et le jeu sur écran lisent les mêmes promenades du [guide du plateau](../../jeu/plateau/guide.gd). Les 82 destinations viennent du [tableau des lieux](../../jeu/marche.gd). Les catégories, longueurs mesurées sur le réseau du jeu et raccourcis sont des choix de visite du projet.
-
-L’aperçu possède son propre guide et ne change ni la progression, ni la position. Le parcours choisi prend effet sous le même voile que les destinations. La progression suit la projection du pied sur le tracé. À moins de 2,5 m de l’extrémité, avec moins de 3,6 m de tracé restant, le guide commun vérifie aussi le niveau du sol avant d’annoncer la fin. La flèche donne une direction locale. Elle ne calcule aucun détour entre les arbres et les murs.
+Le [menu en casque](../../jeu/immersion.gd) et le jeu sur écran utilisent le même [tableau des lieux](../../jeu/marche.gd). Le [banc de contrôle XR](../../outils/horunka/test_promenades_vr.gd) vérifie séparément le défilement dans le menu du joueur et la continuité des trajets de test. Lui seul active le carnet de contrôle du [réseau de chemins](../../jeu/plateau/guide.gd).
 
 Lors des essais, la capsule placée aux Ruines pour le départ de deux itinéraires chevauchait le socle d’environ 4 cm avant le premier pas. Après la préparation des appuis, `Marche.placer` sonde les 21,9 cm au-dessus du sol sur la seule couche des marches et assises. Si la face est assez horizontale, le pied démarre sur cette face avec les mêmes 4,1 cm de garde qu’ailleurs. Ce contrôle concerne aussi les voyages sur écran. Il laisse les hauteurs explicites du Jardin des Sources et les niveaux sous les ponts à la charge du choix de sol existant.
 
@@ -65,7 +47,7 @@ La [visée en casque](../../jeu/immersion.gd) retient le premier contact de l’
 
 ## Refaire les contrôles
 
-Le [scénario de visite](../../outils/horunka/test_promenades_vr.gd) emploie des préférences provisoires. Depuis une copie du dépôt avec les [ressources importées](fabrication.md), placer dans `$godot` le chemin de Godot 4.8 console, puis lancer les essais séparément. La première boucle s’exécute sans fenêtre. La seconde produit des images, à exécuter sur un bureau d’essai. Les fichiers personnels restent hors du dépôt.
+Le [scénario de contrôle](../../outils/horunka/test_promenades_vr.gd) emploie des préférences provisoires. Depuis une copie du dépôt avec les [ressources importées](fabrication.md), placer dans `$godot` le chemin de Godot 4.8 console, puis lancer les essais séparément. La première boucle s’exécute sans fenêtre. La seconde produit des images, à exécuter sur un bureau d’essai. Les fichiers personnels restent hors du dépôt.
 
 ```powershell
 $visite = (Resolve-Path -LiteralPath 'outils\horunka\test_promenades_vr.gd').Path

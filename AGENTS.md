@@ -18,12 +18,21 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 | Branche | Périmètre et point de vigilance |
 |---|---|
 | `decors/001-lieux-emblematiques` | Lieux et cadrages du 001 intégrés à `main` dans `bc25655`. |
-| `decors/002-reliefs` | Reliefs et parcours du 002 intégrés avec le 001. Les exports de chantier restent des témoins. |
-| `decors/003-zumfut` | Liaison 002 ↔ 003, promenade du 003, tour sombre et export des trois plateaux. |
+| `decors/001-interieurs` | Finition du 001, ouverture des bâtiments et du donjon. Le propriétaire autorise des intégrations successives sur `main`. Prévenir le responsable du 004 à chaque lot. |
+| `decors/002-reliefs` | Reliefs et parcours du 002 intégrés avec le 001. Les résultats de contrôle restent dans les fiches. |
+| `decors/003-zumfut` | Liaison 002 ↔ 003, décors du 003, tour sombre et export des trois plateaux. |
 | `cartes/003-100` | Cartes des plateaux documentés. Vérifier les fichiers nouveaux, les sources et les sorties avant publication. |
 | `main` | Intégration et lots vérifiés. Les premiers abords d’Urbus de `decors/002-abords-urbus` sont déjà intégrés. |
 
 À la jonction dans [les passages](docs/plateau/passages.md), conserver les deux sujets indépendants, les premières pistes d’Urbus et l’étude différée sous le palais de Fer Noir. Leur rapprochement documentaire ne lance aucun nouveau chantier.
+
+## Jeu, atelier et conservation locale
+
+[Décision du 30 décembre](docs/journal/README.md#finition-du-001-et-conservation-locale--30-décembre-2026). Présenter au joueur **Aincrad** en exploration libre. La carte et la mini-carte, le déplacement à pied, le vol et les accès restent disponibles. Les parcours guidés et les cadrages de vérification relèvent uniquement de l’atelier. Aucun mode « visite » ou « promenade », bouton, raccourci, message d’aide ou commande de ce type dans l’interface PC ou VR. Les versions antérieures et le journal gardent leur vocabulaire d’époque.
+
+**Une seule version locale.** Conserver la dernière distribution vérifiée et ses archives de livraison. Au 30 décembre, il s’agit de la 0.7.0 sur trois plateaux. Après vérification d’une nouvelle livraison, retirer les anciennes copies, exécutables, paquets, installeurs et raccourcis locaux. Éliminer les captures de preuve validées, planches temporaires, essais ponctuels, imports et copies de construction devenus inutiles. Les preuves du 001 au 003 sont validées. Préserver les sources éditables, générateurs, dépendances, réglages du joueur et données de contrôle réutilisables. Vérifier les chemins et l’absence d’utilisateurs actifs avant tout retrait. Ne pas supprimer le travail d’un autre chantier.
+
+**Fonds de référence.** Supprimer les copies locales déjà exploitées quand les mêmes fichiers sont vérifiés dans le dépôt privé distant. Récupérer au besoin le seul lot utile. Conserver les liens directs, les versions documentaires et les originaux sans sauvegarde confirmée. Cette règle de stockage sur le poste laisse intacts les publications, les dépôts distants et l’historique.
 
 ## Périmètre en cours
 
@@ -51,6 +60,10 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 - **Design visuel · décision du 29 décembre 2026.** Les images de l’animé priment sur toute autre source pour l’apparence des lieux, même si le texte japonais les décrit autrement. Examiner silhouette, proportions visibles, matières, couleurs, composition et ambiance. Indiquer l’épisode, le minutage et le contexte, conserver à côté le texte divergent et identifier le hors-champ inventé. Pour la géographie et l’identification du monde, conserver l’ordre de référence ci-dessous. Une image ne donne pas à elle seule une échelle, une adresse ou une orientation.
 
 **Les lieux emblématiques des 100 étages** doivent retrouver la composition des scènes retenues et recevoir le meilleur niveau de finition du jeu. Rendre chaque cadrage reproductible depuis un point d’intérêt accessible en jeu. Présenter systématiquement au propriétaire la référence à gauche et la capture à droite, au même format. Vérifier la lumière, l’atmosphère et la qualité des volumes jusque dans leurs détails, y compris en mouvement. Une idée générale ou quelques objets communs laissent le lieu en travaux. Suivre la [revue de direction](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
+
+### Qualité de chaque construction du premier plateau
+
+Au 001, appliquer [l’exigence des lieux emblématiques](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) à **chaque construction ou reprise**. Inclure les raccords, les pièces secondaires, les détours et les extérieurs. Horunka est le minimum historique. Contrôler silhouettes, lumière, matières, détails de près, vues latérales, accès et retours. En l’absence d’image, composer un lieu singulier et motiver les choix. Avant présentation, faire la revue critique et les corrections en atelier, puis une revue de direction distincte de l’avis du joueur.
 
 ### Qualité des plateaux du 004 au 100
 
@@ -92,15 +105,15 @@ Documenter et fiabiliser les outils effectivement employés pour le livrable en 
 
 ## Prototype d’Horunka
 
-Pour la suite du premier plateau, lire la [feuille de route et le point de reprise](docs/atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). **Horunka sert de référence de qualité.** Représenter l’ensemble du plateau et étendre la promenade par régions reliées. Développer les outils à partir des besoins rencontrés, préserver les compositions propres à chaque lieu et vérifier les répétitions en marchant. Actualiser la reprise à chaque livraison.
+Pour la suite du premier plateau, lire la [feuille de route et le point de reprise](docs/atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent). **Horunka sert de référence de qualité.** Représenter l’ensemble du plateau et relier les régions entre elles. Développer les outils à partir des besoins rencontrés, préserver les compositions propres à chaque lieu et vérifier les répétitions en marchant. Actualiser la reprise à chaque livraison.
 
-La promenade du premier plateau commence sur la **grande place de la Cité du Départ**, face à la tour-horloge. L’accueil, le premier pas et le retour direct y sont liés. Conserver Horunka comme destination et témoin des mesures. Livrer la promenade Windows sous le nom `Aincrad.exe` et préserver le dossier de préférences existant. Préserver la [mini-carte en marche et en vol](docs/plateau/README.md#se-repérer-en-marchant) et la carte de voyage.
+Le jeu commence sur la **grande place de la Cité du Départ**, face à la tour-horloge. L’accueil, le premier pas et le retour direct y sont liés. Conserver Horunka comme destination et témoin des mesures. Livrer le jeu Windows sous le nom `Aincrad.exe` et préserver le dossier de préférences existant. Préserver la [mini-carte en marche et en vol](docs/plateau/README.md#se-repérer-en-marchant) et la carte de voyage.
 
 **Le livrable s’appelle exclusivement Aincrad.** Le ZIP principal est `Aincrad.zip`, le jeu `Aincrad.exe`, le raccourci et le nom de la publication « Aincrad ». Proposer un seul lancement du jeu à la racine. Garder les options de test, de rendu léger et de casque dans `Options`. Les noms des lieux servent aux destinations du jeu. Ne plus créer de lanceur ni de raccourci au nom d’une destination. Conserver le chemin interne des préférences pour la compatibilité des installations existantes.
 
-Pour les prochaines évolutions du rendu, préserver Ultra et les [deux portées manuelles et le profil Max](docs/atelier/portees-de-rendu.md) introduits en 0.3.0. Le joueur peut régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunit les deux extrêmes. Lire le [bilan de la promenade](docs/plateau/revue.md) et ses réserves avant une nouvelle extension.
+Pour les prochaines évolutions du rendu, préserver Ultra et les [deux portées manuelles et le profil Max](docs/atelier/portees-de-rendu.md) introduits en 0.3.0. Le joueur peut régler indépendamment la visibilité jusqu’à « Sans limite » et le plein détail jusqu’à l’horizon. Max réunit les deux extrêmes. Lire le [bilan du plateau](docs/plateau/revue.md) et ses réserves avant une nouvelle extension.
 
-La première cible reste une promenade solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.
+La première cible reste un jeu solo à l’échelle humaine. Garder les étages non visités hors du chargement, travailler par secteurs et vérifier les transitions en marche, en vol et en réalité virtuelle. Le multijoueur, les quêtes, les PNJ et les monstres sont hors du périmètre actuel.
 
 Lire le [journal du prototype](docs/journal/README.md#27-décembre-2026--horunka-sur-pc-et-en-réalité-virtuelle). Avant chaque nouvelle création, consulter un tutoriel technique pertinent et noter ce qui a servi. Préserver les sources Blender éditables, les dimensions du plan et la possibilité de reproduire les résultats. Documenter les décisions, réglages, vérifications et limites avec chaque livraison. Pour le PC VR, les premiers profils visent le Rift CV1 et le Quest 1 relié à un PC, sans plafonner les niveaux de qualité sur du matériel plus puissant. Conserver les journaux de diagnostic sur la machine de test et hors du dépôt public.
 

@@ -1,0 +1,41 @@
+titre|Les haies du luthier
+accroche|Dans ce pays c’est le vent qui joue. En suivant la haie de cèdres jusqu’au col, on entend la note s’allonger, disparaître, puis revenir d’un peu plus loin sous le pied.
+choix|Les bois de うずつるぎ et le terrain découvert de Reis123 sont des propositions indépendantes. Je les alterne en longues bandes dont les vides mettent l’air en mouvement. Je garde au 065 et au 066 la silhouette du vieux château.
+reserve|Laisser chaque passage libre sous les cordes et porter les attaches sur des plots hors du chemin. Donner un autre accès à la place pour éviter le col sonore. Éviter les vibrations sur le tablier du retour.
+sol lande 20 18 23 terre
+climat luth 02 10:21 67732c cda155 8c4637 e9dbbc b6d56c ffe7ae|Les troncs sombres du bois de l’épisode 2 donnent le rythme d’une palissade. Ici le vert monte par degrés sur la pente avivée d’ocre.
+p seuil 1462 -1260 seuil 10 1 0/0 ~C001,C002|Porte de l’anche|Un contrepoids de cèdre siffle quand le battant finit sa course dans le surplomb.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 063 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p haie 992 -422 bois 44 1 0/0 F081|Les rideaux de cèdre|Les arbres ont perdu toutes les branches du même côté. La lisière forme une suite de grands festons verts.
+q haie|うずつるぎ situe un secteur boisé au 064.|Je taille cette forêt en rangs de cèdres à flanc de coteau. La circulation du vent et les coupes d’entretien sont proposées.
+p ville 50 149 bourg 152 1 0/0 !|Rosace|La plus grande maison de la place est une caisse à nervures blondes. Un banc suit le contour de son ouverture ronde.
+p nervure -521 471 boutique 7 1 0/0 !|Le cintre des bois|Les lames de cèdre sortent du moule encore chaudes. Des copeaux de trois couleurs s’amoncellent sur l’établi.
+p col -1066 -521 vue 44 1 0/0 !|Les douze cordes|Sur le grès rouge, douze fils d’argent retiennent les dernières lueurs du jour. Le grave se tait dès qu’on passe le col.
+p tour -1710 -1190 tour 40 1 0/0 ~C001,C002|La tour à chevalet|Deux pieds de maçonnerie, une traverse de pierre claire. La tour entière semble posée en équilibre sur ce seul appui.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 065. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p pente 397 -1637 hameau 80 2 0/0 !|La Cire blonde|Des pots d’huile et de cire sont disposés dans des rayons en surplomb du chemin des cèdres.
+p champ -422 -1314 champ 44 2 0/0 F183|Les prés ouverts|Entre les fleurs de ciste et la bordure de grès le vent rencontre une longue piste sans obstacle.
+q champ|Reis123 suggère un terrain ouvert.|Les espaces découverts séparent les rangées de bois. La pente à cistes et les couloirs de vent sont des choix du projet.
+p fond -1736 198 kiosque 8 2 0/0 !|Le silence du revers|La roche renvoie la note dans l’autre direction. La place sous l’auvent paraît d’autant plus calme.
+p pin -967 1389 foret 44 2 0/0 !|Les bois de rechange|On reconnaît la parcelle des futurs instruments à ses tiges droites et à ses rangs très espacés.
+p sel 446 1438 hameau 91 2 0/0 !|Les Cordiers|Les cordes sous tension ont laissé sur le bois des fenêtres une série de petites encoches.
+p porte 1513 967 arche 44 2 0/0 !|Le plein cintre|Un arceau de lames blondes ferme exactement le rond du soleil à l’approche du soir.
+p boule 1810 99 moulin 9 2 0/0 !|Le petit rochet|Le vent entraîne une roue à cliquet dans une remise de bois. Elle tourne de plus en plus vite avant la pluie.
+p jeu -198 -471 roc 44 2 0/0 !|La pierre bourdonnante|Deux plaques de grès appuyées l’une contre l’autre vibrent au niveau des semelles.
+r route 8 seuil haie ville nervure col tour|De la lame à la corde
+r sentier 4 seuil pente champ tour|Le chemin sans cordes
+r sentier 4 haie boule porte sel pin fond tour|La boucle des luthiers
+r sentier 4 champ jeu ville sel|Le fil des prés
+r sentier 4 nervure pin|Le sentier des essences
+r sentier 4 col jeu|Le passage de la pierre
+m crete 372 68 -1835,-694 -1190,-496 -1414,471
+m colline 744 55 -942,1215 -74,1562 1339,521
+m talus 322 32 1141,-1488 1166,-397 1612,74
+z pins 992 -843 546 1042 21
+z cuivre -1389 -694 595 818 -21
+z fleurs -273 -1290 694 397 -23
+z verger -670 1364 446 794 29
+v haie|À travers les rideaux|L’ombre pâlit peu à peu dans l’échancrure des arbres. Un dernier rameau dessine une accolade contre le jour.
+v ville|La caisse de la place|En passant devant la rosace, on entend la même rue deux fois. Une seconde place semble exister dans le noir.
+v nervure|Le ruban de bois|Posez les yeux à hauteur d’établi. Les copeaux roulés s’alignent avec la courbe bleue du vallon.
+v col|Sur la corde grave|Le jour file sur les douze fils. Les plus fins ont déjà pris la couleur du ciel que la basse brille encore.

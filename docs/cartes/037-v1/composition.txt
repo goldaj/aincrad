@@ -1,0 +1,44 @@
+titre|Les cours sous la steppe
+accroche|On a beau scruter la plaine, il n’y a là que deux cheminées et la cime d’un poirier. Au pas suivant on découvre trois étages de maisons sous ses pieds.
+choix|Le bourg difficile à voir de 鮑旭 et le restaurant discret de なおTEL viennent de récits distincts. Je réunis les deux dans une ville creusée à l’envers. Les chemins de la steppe sont des directions de marche, sans chaussée maçonnée.
+reserve|Conserver la cour comme vide de référence. Les entrées rayonnent depuis ses parois. Distinguer à la verticale la terrasse haute, les galeries et la place basse. Contrôler que les fumées seules dépassent la crête d’approche.
+sol sable 42 13 3 terre
+climat loess 02 02:17 bd8043 ffd887 955d46 ffebaa 7b473c 769e46|Les gradins de Tolbana de l’épisode 2 guident la descente de l’ombre vers un centre lumineux. Au fond de la cour on ne voit qu’un carré de ciel.
+p seuil -2520 1810 seuil 10 1 0/0 ~C001,C002|Porte du vent ras|Un souffle chaud court sur un dallage dont le sable a déjà effacé les joints.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 036 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p fumee -1460 748 vue 44 1 0/0 !|Les deux fumées|Deux capuchons d’argile marquent le bord d’un trou. Une branche de poirier dépasse du sol, à hauteur des chevilles.
+p rampe -1210 142 arche 44 2 0/0 !|La bouche du bourg|Quelques marches tirées de la terre jaune tournent dans le sens de l’ombre. La lumière revient en bas.
+p ville -498 -249 souterraine 239 1 0/0 F072|Sous-Poire|Une cour creuse distribue des arcades sur trois hauteurs. Le feuillage du poirier met du vert à la place du toit.
+q ville|Le bourg de terre jaune et brune de 鮑旭 ne se distingue qu’à courte distance dans un désert sans routes.|Je remplace la simple couleur de camouflage par la profondeur des cours et des pièces creusées. Seuls quelques indices affleurent.
+p table 178 -676 auberge 11 1 0/0 F073|Le Four à demi-lune|Une ouverture ronde donne sur le ciel. Trois galettes de seigle refroidissent dans le creux d’un mur.
+q table|Le récit de なおTEL évoque un restaurant discret.|Le restaurant de terre et son four occupent une annexe du bourg souterrain. Sa fenêtre sert de premier puits de jour.
+p voute 890 -1317 arche 44 1 0/0 !|L’enfilade des jours|Chaque salle reçoit une lumière différente. Une spirale de terre sèche rejoint la surface dans la dernière.
+p tour 2314 -1032 tour 45 1 0/0 ~C001,C002|La tour basse|De la tour on n’aperçoit qu’une petite coiffe carrée au bout du chemin. Tout le soubassement se cache dans un pli de la plaine.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 038. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p ble -1922 -1282 champ 44 2 0/0 !|Le seigle pauvre|Une bande d’épis blonds ondule au creux d’une longue ride de terre.
+p gorge -249 -2706 roc 44 2 0/0 !|La coupure|Le vent a renversé le mur extérieur d’une autre cour. On voit toutes les pièces depuis le fond du ravin.
+p terre 1424 -2243 puits 4 2 0/0 !|Le puits du soleil|Un rayon descend le col de terre à midi et s’éteint avant d’atteindre le fond.
+p sud -712 1994 hameau 103 2 0/0 !|Les Trois Toits|Pour une fois les maisons dépassent de la plaine. Les réserves de seigle et les terrasses sont dessous.
+p rue 1282 1495 val 44 2 0/0 !|La rue sans maisons|Les avaloirs d’une ancienne citerne rythment un chemin invisible entre deux piquets.
+p plein 676 463 arbre 9 2 0/0 !|La branche basse|Un second poirier prend racine sur une marche à mi-hauteur, à l’abri du vent.
+p marge 2528 570 vue 44 2 0/0 !|L’angle du carré|Un mirador creusé dans la falaise laisse voir les plis de la plaine par le dessous.
+r route 8 seuil fumee rampe ville table voute tour|Le passage des cours
+r souterrain 6 ville plein table|Les galeries du poirier
+r sentier 4 seuil ble gorge terre voute|La direction du seigle
+r sentier 4 ble rampe|Le seuil de la terre
+r sentier 4 fumee sud rue marge tour|La grande diagonale
+r sentier 4 rue plein|Les citernes
+m table 1388 15 -1673,-249 570,-1460 1816,-676
+m talus 498 -33 -997,71 -498,-249 178,-676 890,-1317
+m talus 285 -22 -748,-2955 -249,-2706 570,-2172
+m dune 926 21 -1210,1744 890,1887 2421,570
+h ville 24 281 114
+h table 25 58 76
+h plein 31 73 123
+z aride 1388 641 1495 1673 -16
+z cuivre 71 -2421 1922 534 24
+z pres -1816 -1246 641 249 -39
+v fumee|Les poires à portée de main|Une branche de poirier sur le sol en plein désert, voilà de quoi faire ralentir le pas.
+v ville|Un carré de ciel|Debout au centre, on se croirait dans une maison dont on aurait retiré la toiture. Les fenêtres du haut donnent au niveau du sable.
+v table|Une fenêtre pour trois|Le ciel apparaît dans une lucarne juste assez haute pour éclairer la table. Le prochain filet de fumée sortira de ce four.
+v voute|La suite des jours|Suivez la lumière de chambre en chambre. Dans la dernière, une rampe en spirale vous rend au soleil.

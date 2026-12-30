@@ -1,0 +1,40 @@
+titre|Les chemins tressés
+accroche|Ici on plie les arbres quand ils sont petits. Les branches finissent par se croiser en hauteur au-dessus des pâtures, sous des tresses de bois qui fleurissent au printemps.
+choix|Du récit de 鮑旭 vient le contraste entre la grande maison et les petites. Je lui donne la forme d’un grenier collectif dans une campagne de pruniers, loin de la piste tropicale de F181. La ramure change les distances apparentes et ménage des points de vue.
+reserve|Laisser 4 m libres sous les treilles maîtresses et vérifier la place des racines en bord de chemin. Les portiques doivent rester reconnaissables en hiver. Faire aboutir le tour des haies à la même façade de la grange.
+sol verger 20 26 37 terre
+climat tresses 01 03:19 3c6b36 a9ce60 8a6758 fdd779 ffbbdf 345129|La prairie ouest de l’épisode 1 sépare les verts de premier plan du bleu de la pente lointaine. J’intercale une bordure rose pour donner l’échelle de chaque enclos.
+p seuil 1750 -1470 seuil 10 1 0/0 ~C001,C002|Porte du bourgeon blanc|Entre les deux battants un nœud de bois vivant fait office de serrure.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 061 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p noeud 1075 -947 arche 44 1 0/0 !|Le premier entrelacs|Deux gros pruniers de chaque côté de la route ont été tressés ensemble jusqu’à faire une fenêtre fleurie.
+p ville 230 -77 bourg 198 1 0/0 F080|Faîtehaut|Un immense grenier de bois sombre enjambe des annexes minuscules. De ses combles pendent des claies à sécher les fruits.
+q ville|La fiction de 鮑旭 donne une grande maison de bois serrée entre de plus petites dans un bourg pastoral.|J’en fais la grange où aboutissent les paniers des haies. La portée du pignon et la sortie sous les combles sont inventées.
+p voute -717 154 foret 44 1 0/0 !|Les arceaux vivants|Deux files de branches pliées se soudent au point le plus haut du chemin. Elles passent du rose au vert en quelques travées.
+p abri -1203 794 kiosque 8 1 0/0 !|La loge du plessis|Le plancher du petit abri est hissé dans une fourche. Les bandes tressées de la vallée se déroulent en dessous.
+p tour -742 1894 tour 41 1 0/0 ~C001,C002|La tour des lisières|Trois branches traversent le contrefort. Elles portent des fruits jusque devant les meurtrières.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 063. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p plie 205 -1715 hameau 92 2 0/0 !|Les Éclisses|Les jeunes plants poussent à l’oblique contre des tiges plates pour prendre leur premier pli.
+p bief -1178 -1229 bosquet 44 2 0/0 !|Le pré des greffes|Des bandes d’étoffe serrent chaque rameau sur le porte-greffe. En mars, elles prennent la couleur des fleurs.
+p maille -1920 -51 vue 44 2 0/0 !|L’œil des haies|On aperçoit dans un trou de la tresse trois portiques alignés au-dessus des herbages.
+p motte -77 998 moulin 9 2 0/0 !|La dénoyauteuse|Un arbre de transmission traverse la rue sous un appentis. Les noyaux finissent en tas dans une fosse claire.
+p pete 1152 1075 hameau 85 2 0/0 !|Branche-Basse|Des petites toitures de terre se blottissent contre la haie la plus épaisse. La face sud des maisons reste libre.
+p vin 1690 205 auberge 11 2 0/0 !|Le Pépin vert|Les fenêtres de la salle donnent sur une allée où pendent des paniers de prunes à hauteur de table.
+p place 947 -256 champ 44 2 0/0 !|Les Tresseuses|Les pousses destinées au tressage sont serrées en bottes à l’angle du champ.
+p dos 307 1971 val 44 2 0/0 !|La pierre morte|Un très vieux rameau s’est calcifié à la hauteur du chemin. Il s’est cassé sur un bruit de verre.
+r route 8 seuil noeud ville voute abri tour|Les arches de mars
+r sentier 4 noeud plie bief maille abri|La piste des greffes
+r sentier 4 seuil vin pete dos tour|Les paniers de la récolte
+r sentier 4 vin place ville motte pete|Le tour du grenier
+r sentier 4 bief voute|La sente de l’osier
+r sentier 4 motte abri|La course des noyaux
+m colline 768 55 -1638,-947 -1024,-128 -1357,973
+m crete 384 42 -128,-1894 1306,-1229 1766,-307
+m talus 282 19 256,1408 742,998 1510,640
+z fleurs -358 -179 1229 230 -27
+z pres 486 1075 1178 691 -17
+z pins -1510 870 358 845 31
+z jardin 486 -1024 691 973 -34
+v noeud|Un nœud de branches|Les fleurs restent suspendues à l’envers dans le pli du vieux bois. De l’autre côté du rideau, les toits du village sont déjà secs.
+v ville|La bonne échelle|Au pied de la grange on prend les volets du rez-de-chaussée pour des portes. Une maison entière tient entre les premières piles.
+v voute|Le jour en pointillés|Le chemin se couvre de petits soleils. Dans une trouée au sommet de chaque arceau, le ciel est déjà rose.
+v abri|Le grand tissage|Depuis la hutte, suivez des yeux la ligne d’un pré. La haie monte la crête et redescend de l’autre côté en dessous de la suivante.

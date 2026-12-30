@@ -1,0 +1,50 @@
+{
+  "format": "aincrad.plateau/1",
+  "edition": "058-v2",
+  "etage": 58,
+  "disques": [
+    "arbre",
+    "tronc",
+    "tour",
+    "roche",
+    "moulin",
+    "fontaine",
+    "dome",
+    "puits",
+    "tente",
+    "vasque",
+    "kiosque",
+    "statue",
+    "pilier"
+  ],
+  "registre": "https://github.com/goldaj/aincrad/tree/main/docs/cartes/058-v2/donnees",
+  "relief": {
+    "pas": 10,
+    "zero_cm": 6400
+  },
+  "mosaique": {
+    "colonnes": 1,
+    "colonnes_details": 1
+  },
+  "raccords": {
+    "statut": "Aplombs de conception. Les altitudes de deux plateaux ont des zéros distincts.",
+    "entree": {
+      "id": "seuil",
+      "aplomb_m": [
+        -2260.0,
+        -500.0
+      ],
+      "passage_dans_la_dalle_m": null,
+      "depuis_etage": 57
+    },
+    "sortie": {
+      "id": "tour",
+      "aplomb_m": [
+        1640.0,
+        1820.0
+      ],
+      "passage_dans_la_dalle_m": null,
+      "vers_etage": 59
+    }
+  }
+}

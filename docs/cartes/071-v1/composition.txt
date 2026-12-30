@@ -1,0 +1,41 @@
+titre|La combe du silence
+accroche|Avant d’entrer, on entend chaque brin d’herbe ployer sous la rafale. Au bas de l’escalier, on s’arrête pour écouter ses pas. Même les semelles de bois n’ont plus rien à dire.
+choix|La descente de Suradeku passe du bois à une fraîcheur souterraine. J’y ajoute des rochers poreux et des toits de feutre pour couper progressivement le son. Au 041 la grotte rend les gouttes audibles, celle-ci avale jusqu’au bruit du vent.
+reserve|Régler la transition par paliers et laisser la lumière signaler le changement d’ambiance même sans le son. Un chemin contourne la grotte sous les oliviers. Prévoir un palier assez long après la montée avant d’ouvrir sur la falaise.
+sol lande 27 19 24 chaume
+climat sourdine 12 07:45 9b7d59 d6cc94 784743 d79f78 496564 d9edbc|La galerie souterraine de l’épisode 12 concentre la lumière sur le sol et le premier retour de mur. J’adoucis les bords sombres avec la couleur du grès et les découpes du feutre.
+p seuil 157 1613 seuil 10 1 0/0 ~C001,C002|Poterne des longues herbes|Les tiges se frottent l’une contre l’autre comme des milliers de balais souples.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 070 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p pas 198 968 escalier 44 1 0/0 F085|La dernière rafale|Entre les racines d’oliviers sauvages, un escalier raide plonge dans l’ombre bleue de la falaise.
+q pas|Suradeku propose une descente abrupte depuis le bois vers une caverne calme et fraîche.|Les oliviers, les volées décalées, le nombre de paliers et les effets du sol sur le son sont imaginés.
+p salle 0 154 val 44 1 0/0 !|La salle muette|Le mur roux est percé de petites cavités. Un rai de lumière très droit découpe le sol poli.
+p sortie -572 -154 arche 44 2 0/0 !|La couture|Une ouverture verticale se prolonge dans un rideau de feutre dont le pan central s’arrête à une main du sol.
+p ville -924 -572 bourg 131 1 0/0 !|Murmure|Une épaisse coiffe couleur de sable recouvre chaque logis comme un manteau. Les feutres tendus entre les maisons ne remuent pas.
+p cor -1386 0 vue 44 1 0/0 !|Le premier appel|Un énorme cor de bronze pointe vers le coude de la vallée. Le souffle du large a couché les herbes à son pied.
+p tour -1590 502 tour 38 1 0/0 ~C001,C002|La tour au pavillon|La dernière salle s’élargit au-dessus du vide à la manière d’une trompe. Les pierres cessent d’absorber les bruits.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 072. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p tapis -550 968 hameau 81 2 0/0 !|Les Foulons|Sous les auvents on distingue des maillets de feutre tassé et de lourds rouleaux de laine humide.
+p cour -1034 1386 arbre 9 2 0/0 !|L’olivier au ruban|Une bandelette attachée à la plus basse branche reste tendue en direction du passage.
+p feu 968 682 hameau 90 2 0/0 !|Les Pailles|De très longs chaumes recouvrent les toits jusqu’au trottoir. Ici le vent est le seul bruit continu.
+p col 1342 -594 pic 44 2 0/0 !|Le col d’avoine|Le vent en courant sur la pente fait des vagues parallèles dans l’herbe brillante.
+p roc 154 -1364 roc 44 2 0/0 !|L’éponge de grès|Les alvéoles ont grandi jusqu’à se rejoindre et former des fenêtres au travers de la colline.
+p oreille -264 -704 kiosque 8 2 0/0 !|L’écoute|Une banquette garnie de feutre suit le contour d’une terrasse haute où le vent se divise.
+r route 8 seuil pas salle sortie ville cor tour|L’escalier du silence
+r sentier 4 pas tapis cour tour|Le sentier des oliviers
+r sentier 4 seuil feu col roc ville|La grande vague
+r souterrain 5 salle oreille|Le passage de feutre
+r sentier 4 roc oreille sortie|Le palier du ciel
+r sentier 4 tapis sortie|La voie des foulons
+m table 484 38 -748,770 132,704 924,440
+m talus 198 -34 198,880 0,154 -572,-154
+m crete 462 55 -1210,-1056 110,-1232 1254,-506
+m dune 330 36 -1584,396 -1254,792 -506,1562
+z verger -242 1012 814 418 -15
+z cuivre 132 -88 726 352 24
+z pres 902 132 484 1078 24
+h salle 10 128 195
+h sortie 14 64 148
+v pas|Du côté du vent|Juste avant les marches, regardez la direction des feuilles. Au palier du dessous la plus petite ne bouge déjà plus.
+v salle|Le silence d’un pas|On attend un écho. La lumière se déplace un peu sur le dallage et c’est tout.
+v ville|Un toit pour chaque bruit|Un tapis jeté entre deux toits suffit à calmer la ruelle. L’ombre descend sur les dernières fenêtres.
+v cor|L’heure du premier souffle|Avant même de revoir la plaine, on entend le roseau siffler. Le grand cor lui répond de très loin.

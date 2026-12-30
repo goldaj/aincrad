@@ -810,7 +810,7 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		elif sombre: vers_zumfut(Zumfut.PARVIS)
 		elif autre: vers_urbus(Urbus.PARVIS)
 		else: joueur.repartir(42 if n>1 else id)
-		jeu.interface.hud.avis("Passage indisponible    ·    Vérifie les fichiers de la promenade")
+		jeu.interface.hud.avis("Passage indisponible    ·    Vérifie les fichiers du jeu")
 		return
 	entree=id
 	site=nom

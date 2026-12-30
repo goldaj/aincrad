@@ -1,0 +1,40 @@
+titre|Les saveurs de l’ombre
+accroche|Dans les champs, les feuilles ont la taille d’une maison. Sur le marché on les vend pliées en huit comme de grandes étoffes. Au-dessus du dernier escalier, une seule feuille protège tout le passage.
+choix|Je conserve une partie de l’anneau à l’ombre imaginé par 木野下ねっこ. J’ouvre le cercle vers le haut du versant et je remplace l’arbre unique par des bouquets de feuilles nourricières. Les marchés sont fixes, les cultures dessinent les rues.
+reserve|Ménager un passage à hauteur d’épaule sous la première feuille et un autre largement ouvert aux charrettes. Relever les points de chute de l’eau hors des marches. La lumière sous la plante doit rester verte sans teinter les murs à découvert.
+sol verger 16 21 45 chaume
+climat feuilles 04 15:06 23442c a4ce59 41594a c0a555 ffe886 106452|Le chemin fleuri de l’épisode 4 encadre la vue par deux rangs de feuillage. En agrandissant les limbes je garde un point de lumière au bout de chaque courbe.
+p seuil -1980 1290 seuil 10 1 0/0 ~C001,C002|La porte moutarde|Un cadre à petits carreaux s’ouvre sur un pli de verdure plus haut que le plafond de la salle.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 051 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p ombre -1362 178 foret 44 1 0/0 !|Les feuilles de tente|Une seule nervure couvre tout le chemin. Les maisons en face ont la taille de petits fruits jaunes sur la pente.
+p ville -414 -858 anneau 246 1 0/0 F077|Le Croissant|Les tuiles couleur de beurre s’arrêtent au bord de l’ombre des feuilles. En haut de la pente l’anneau du marché reste ouvert.
+q ville|木野下ねっこ propose un habitat en anneau sous une cime géante.|Je garde la limite entre ombre et soleil. Une percée rend aux maisons du haut la lumière du matin, au pied de plusieurs plantes.
+p etal 326 -681 boutique 7 1 0/0 !|La grande pliure|Dans un panier très plat, les feuilles enroulées ne tiennent en place qu’avec une boucle de fibre jaune.
+p tige 1006 -89 arche 44 2 0/0 !|Le passage des tiges|Le sentier passe au milieu d’un bouquet de tiges. Les espaces entre elles forment des meurtrières vertes.
+p tour 1658 1421 tour 43 1 0/0 ~C001,C002|L’escalier de jade|Des gouttes d’eau frappent le caniveau qui longe la montée. La dernière marche débouche d’un coup en plein soleil.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 053. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p compost -799 1273 ferme 14 2 0/0 !|Les terres noires|Sous le toit de la remise, une longue fosse recueille les feuilles abîmées. Le sol qui en sort est presque noir.
+p abri -355 2190 kiosque 8 2 0/0 !|Le Repos du panier|Un toit tressé tient sur une seule tige, au-dessus de trois bancs de pierre jaune.
+p veine -1687 -1214 pic 44 2 0/0 !|L’arête des tuteurs|Une suite d’étais maintient les plus lourdes feuilles à la hauteur des toits.
+p plat 622 918 hameau 110 2 0/0 !|Les Grandes Tables|Des plateaux de bois ont été installés derrière les maisons à la hauteur du chemin, face aux champs de salade.
+p vent 2190 -30 moulin 9 2 0/0 !|Le séchoir à roue|Des boîtes d’osier montent et redescendent dans le courant d’air chaud.
+p graine 592 -2013 hameau 116 2 0/0 !|La Graineterie|Des étagères rondes cachent dans chacun de leurs tiroirs la graine d’une feuille immense.
+p pli 1717 -1214 champ 44 2 0/0 !|Les feuilles de poche|Une variété naine sert à envelopper les pains et les portions de voyage.
+p cote -385 89 vue 44 2 0/0 !|La salle à manger|En vue plongeante, la couverture végétale ressemble au dessus d’une table dressée.
+r route 8 seuil ombre ville etal tige tour|Le sentier du marché
+r sentier 4 seuil compost abri plat tour|Le repas du sud
+r sentier 4 ombre veine graine pli vent tour|Le tour des champs
+r sentier 4 ville cote plat|Vers les grandes tables
+r sentier 4 cote tige|Les tuteurs
+r sentier 4 graine etal|La rue des semences
+m colline 947 41 -1894,-710 -651,-1569 385,-1450
+m dune 503 26 -592,1125 237,1746 1480,1687
+m crete 414 44 1865,-1006 1954,237 1450,1450
+z jardin -355 -474 1095 858 -18
+z foret -1569 237 533 858 4
+z fleurs 681 1273 681 503 -16
+z tourbe -651 1302 622 355 -23
+v ombre|Les baleines vertes|Le long des nervures claires, les gouttes prennent la forme de grosses perles qui finissent par se rejoindre au bord du chemin.
+v ville|La morsure du soleil|La cime fait une tache sombre sur les maisons. Le versant découvert forme le croissant jaune de l’autre côté.
+v etal|Le goût d’une feuille|Sur l’étal, une seule feuille fait un rouleau de la taille d’un oreiller. La plus petite lui sert d’étiquette.
+v tour|La dernière goutte|Restez un instant à l’ombre de la grande feuille. La lumière orange se faufile sous le vert en touchant les marches.

@@ -2,11 +2,27 @@
 
 [Cartes et téléchargements](../../../docs/cartes/README.md#choisir-un-plateau) · [Contrôles de cette édition](controles.md) · [Atelier à l’échelle](../../README.md) · [Méthode documentaire](../../../docs/methode.md)
 
-Pour une première visite, ouvrez [le lecteur](../../../docs/cartes/index.html#003/etages) depuis une copie du dépôt. Le navigateur lit les fichiers locaux. Dans le ZIP, gardez les sous-dossiers à côté de `index.html`. Un clic sur le numéro de l’étage ouvre le château. Le trait or donne accès à un plan retenu. Le violet mène à l’étude hors série de l’ancien 058.
+Dans une copie du dépôt, ouvrez [le lecteur](../../../docs/cartes/index.html#003/etages). Le numéro en haut à gauche donne accès aux cent cartes. Dans les ZIP, gardez les sous-dossiers à côté de `index.html`. La silhouette passe en or sur les plateaux du filtre courant.
+
+## Les 63 créations
+
+**Créations** réunit les 62 rangs pour lesquels le relevé ne permettait aucune implantation du premier SAO, plus la [seconde édition du 058](../../../docs/cartes/058-v2/README.md). La V2 emprunte son motif de lac à *Integral Factor*. Le japonais réédité et le manga rattachent la montagne au [055](../../../docs/cartes/055-v1/README.md). Le lien [Étude écartée](../../../docs/cartes/index.html?archive=058#058) ouvre l’ancien témoin et isole son trajet. La navigation reprend la V2 dès le changement de plateau.
+
+Dans chaque création, **Origine de l’ambiance** présente trois couleurs du [nuancier de l’animé](../../../docs/visuel/nuancier.md), l’épisode, l’instant, le traitement de la lumière et la transformation imaginée. Les 63 disques puisent dans 40 plans différents. Les jeux et les propositions de fans ont leur propre provenance. La fiche du plateau renvoie aux sources avec leur niveau de lecture. Le registre cite les témoins, les solutions écartées et les apports F. S’il existe un lien privé à la seconde exacte dans la fiche visuelle, le registre le reprend. Aucune photographie de l’œuvre ne figure dans les créations.
+
+Le [compilateur](choix.py) fixe la liste de l’édition dans `INVENTES`. Une nouvelle publication documentaire devra faire l’objet d’une décision distincte. Les `lectures.csv` des créations gardent leur en-tête sans numéro L local. Les cotes communes encadrent le dessin, sans établir de lieu. Le losange violet et le triangle doré indiquent respectivement un emprunt à un lecteur et une extrapolation. Chaque fiche de ces motifs sépare le point de départ, le prolongement et la partie inventée. Le carré rose est une invention entière. Les positions et les détails précis valent 0/0 sur ces disques. Les cartes ne changent ni K ni E.
+
+### Composer un trajet
+
+1. Réserver les deux aplombs des voisins. Tracer la liaison principale et choisir une découverte qui exige de changer de point de vue. Au [098](../../../docs/cartes/098-v1/donnees/README.md), les trois portes n’apparaissent séparément qu’en se décalant vers une dalle latérale. Au [053](../../../docs/cartes/053-v1/donnees/README.md), on descend sous la colline pour se retrouver dans la charpente d’un navire retourné.
+2. Dessiner les régions jusqu’au bord. [Paysages](paysages.cjs) module la grille de hauteur, les lignes du terrain et la végétation selon la composition. Les six couleurs du dessin sont indépendantes des trois mesures du plan animé. La grille de 10 m ne suffit pas pour donner les marches ou l’épaisseur d’une paroi.
+3. Donner une raison de quitter le chemin principal. Exemple au [092](../../../docs/cartes/092-v1/README.md), la rue descend sur trois tours et quatre raccourcis permettent de la traverser. La longueur de cette rue se mesure sur son tracé, celle des raccourcis sur leurs tronçons. Aux [cent colombiers](../../../docs/cartes/038-v1/README.md), les cônes de toiture laissent la tour double reconnaissable au-dessus du pré.
+4. Reporter les supports dans [Ouvrages](ouvrages.cjs), puis les détails dans [Décors](../../../docs/cartes/lecteur/decors.js). Les tabliers, l’eau et le sol nu se contrôlent séparément. La planche vectorielle de chaque étage dans [inventions.js](../../../docs/cartes/lecteur/inventions.js) relie les cotes, les axes et les numéros aux repères du même disque. Une coupe de principe ne fixe aucune hauteur officielle.
+5. Placer quatre haltes accessibles. Les 252 peintures originales sont des propositions de cadrage. La position des chemins, le nombre d’ouvrages et les cotes viennent des registres, y compris si un tableau simplifie la perspective. La jouabilité, les occultations verticales et la validation visuelle du propriétaire restent à examiner lors du passage en volumes.
 
 ## Les quatre cartes libres
 
-Dans **Changer de plateau**, choisissez **Cartes libres**. La sélection du 30 décembre 2026 ajoute les 010, 036, 065 et 066 aux disques du 29 décembre. Chacun possédait un motif situé dans le premier SAO, trop local pour tracer le plateau par recoupement. Le 058 reste une étude à part. Les 62 rangs sans motif géographique retenu restent hors de cette sélection.
+Dans **Changer de plateau**, choisissez **Cartes libres**. La sélection du 30 décembre 2026 ajoute les 010, 036, 065 et 066 aux disques du 29 décembre. Chacun possédait un motif situé dans le premier SAO, trop local pour tracer le plateau par recoupement. Cette première extension portait le total à 37 disques. Le 058 et les 62 rangs sans implantation retenue ont ensuite reçu leur propre création.
 
 Sur les quatre cartes, le bouton **Isoler les indices officiels** ne garde que les repères liés à l’œuvre. Les positions restent celles du projet. Les repères ronds signalent un motif attesté et les losanges une proposition de lecteur. **Extrapolé** signale un prolongement explicable par un indice ou une circulation récurrente. **Inventé** correspond à une création sans témoin. Sur les cartes plus anciennes, le triangle conserve son sens initial, qui regroupe les deux formes d’ajout.
 
@@ -61,7 +77,7 @@ Les assises ponctuelles sont données par les paliers de pente dans chaque compo
 
 Les [détails de quartier](../../../docs/cartes/lecteur/bourgs.js) mettent en place les quais et les boutiques de Rovia d’après L009, L010, L012 et L020, la cale d’après L011 et L044 et les deux rives de Suribus d’après L021 à L023 du 006. Les maisons, ferrures, terrasses, couleurs et lumières restent proposées. L004 et L005 du 048 guident la cour de la forge et la place du café. Les câbles et auvents d’Algade s’appuient sur les vues de l’animé citées en L013 et L014 du 050. Les plans détaillés de Rovia et de Collinia reprennent le tracé des rues et les toits du disque.
 
-Les [raccords du 003](../../../docs/cartes/003-v1/atelier.json) prolongent le 002 en (1 320, 4 154) m. Un raccord compare les aplombs, jamais les zéros verticaux de deux dalles. Lorsque le nord du dessin change, la matrice de l’arrivée transforme le point du plan précédent. Le lecteur ne propose de franchissement direct que pour les voisins retenus ou la porte documentée. Le 058 n’en fait pas partie.
+Les [raccords du 003](../../../docs/cartes/003-v1/atelier.json) prolongent le 002 en (1 320, 4 154) m. Un raccord compare les aplombs, jamais les zéros verticaux de deux dalles. Lorsque le nord du dessin change, la matrice de l’arrivée transforme le point du plan précédent. Le lecteur ne propose de franchissement direct que pour les voisins retenus ou la porte documentée. Les raccords des 057 et 059 désignent le lac du 058 V2. La version antérieure reste hors trajet.
 
 ### Écrire une composition
 
@@ -76,7 +92,8 @@ p seuil 1320 4154 seuil 12 1 88/60 7,17,21,22|La porte aux racines|…
 | `titre`, `accroche`, `choix`, `reserve` | Présenter le paysage, la direction du voyage, les choix et les contraintes de la reprise à l’échelle. |
 | `p` | Identifiant stable, X, Y, motif, rayon indicatif, rang d’affichage, appréciations position/aspect, appuis, puis nom et description. |
 | `7,17,C061,F012` | Exemple de syntaxe des appuis. Les entiers désignent les L de cette édition. Voir le relevé pour chaque attribution. `-` signifie qu’il n’y a pas d’appui, `~` signale un motif inventé malgré un renvoi de contexte. |
-| `!`, `q` | Pour les cartes libres, `!` marque une pure invention, sans renvoi documentaire et à 0/0. Sinon la ligne `q identifiant\|point de départ\|extrapolation` complète le repère. Le dernier champ de `p` contient alors la seule partie inventée. |
+| `climat` | Famille du relief, épisode et minute au format mm:ss, six couleurs RVB hexadécimales puis la transformation du décor. Les couleurs de l’animé sont relues à partir de la paire épisode et minutage. |
+| `!`, `q` | Pour les cartes libres et les créations, `!` marque une pure invention, sans renvoi documentaire et à 0/0. Sinon la ligne `q identifiant\|point de départ\|extrapolation` complète le repère. Le dernier champ de `p` contient alors la seule partie inventée. |
 | `ecarter` | Garder une graphie du registre hors du dessin avec son motif d’exclusion. Le château de la bêta au 010 ne qualifie ni la tour ni son entrée. |
 | `n` | Associer la graphie du [registre des lieux](../../../donnees/lieux.csv) à un titre différent sur le plan. |
 | `j` | Donner le repère et les clés d’images déjà légendées dans la fiche d’étage. Une seule ligne par lieu, aucune image incorporée. |
@@ -123,6 +140,20 @@ python -B -m unittest discover -s outils/tests -p "test_eclate.py"
 node "$atelier/navigateur.cjs"
 ```
 
+### Refaire les créations
+
+```powershell
+$creations = @(python -B -c "import sys; sys.path.insert(0,'outils/cartographie/plateaux'); import choix; print(*choix.INVENTES,sep=chr(10))")
+python -B "$atelier/choix.py" @creations
+node "$atelier/apercu.cjs" @creations
+node "$atelier/apercu.cjs" --sommaire
+python -B "$atelier/notices.py" --creations
+python -B "$atelier/notices.py" --creations --verifier
+python -B "$atelier/verifier.py"
+```
+
+Pour une retouche locale, remplacer `@creations` par les seuls numéros concernés dans les deux commandes de dessin. Le 058 désigne la V2. Le tirage du 038 vérifie qu’il reste bien cent colombiers positionnés sans recouvrir les chemins. La synchronisation `--creations` touche les nouveaux guides, les blocs cartographiques des fiches, les liens des anciennes notices et les lignes de jonction signées ou reconnues. Les paragraphes des autres chantiers sont préservés. Un registre ancien modifié à la main garde sa divergence de signature en attente du chantier documentaire. Ces contrôles ciblés ne recalculent aucun score.
+
 ### Refaire les quatre cartes libres
 
 ```powershell
@@ -144,19 +175,29 @@ Le mode `--cartes-libres` de [notices.py](notices.py) synchronise les fiches et 
 $essai = Join-Path $env:AINCRAD_CACHE 'extrait'
 python -B "$atelier/autonome.py" --extraire $essai
 $env:AINCRAD_LECTEUR = $essai
-node "$atelier/navigateur.cjs" --rapide
+node "$atelier/navigateur.cjs" --reunis --rapide
+$seul = Join-Path $env:AINCRAD_CACHE 'tome3'
+python -B -m zipfile -e docs/cartes/Aincrad-Cartes-055-100.zip $seul
+$env:AINCRAD_LECTEUR = $seul
+node "$atelier/navigateur.cjs" --tome
+$complet = Join-Path $env:AINCRAD_CACHE 'integrale'
+python -B "$atelier/autonome.py" --integrale $complet --extraire $complet
+$env:AINCRAD_LECTEUR = $complet
+node "$atelier/navigateur.cjs"
 Remove-Item Env:AINCRAD_LECTEUR
 ```
 
-[Le conditionnement](autonome.py) garde une liste explicite de fichiers, fixe l’ordre et la date des entrées, vérifie les CRC et relit chaque contenu face au fichier source. `--verifier` contrôle une archive existante. Le ZIP public contient les 36 nouveaux dessins, hors série compris. Réunir les anciennes et les nouvelles cartes dans une seule archive dépasserait la limite de taille d’un fichier ordinaire du dépôt. Le menu propose leurs téléchargements distincts. Pour une copie locale les réunissant tous, utiliser le même dossier de livraison pour `--integrale` et `--extraire`. Le sélecteur y ouvre les deux lecteurs embarqués.
+[Le conditionnement](autonome.py) garde une liste explicite de fichiers, fixe l’ordre et la date des entrées, vérifie les CRC et relit chaque contenu face au fichier source. `--verifier` contrôle les archives existantes. Pour respecter la taille d’un fichier ordinaire sur GitHub, les trois volumes publics couvrent les 003–024, 025–054 et 055–100. Le troisième conserve aussi la première étude du 058. Les ZIP des 001 et 002 restent à part. La copie locale intégrale embarque les deux premiers lecteurs et leurs liens de retour.
+
+Chaque volume contient le même lecteur. Le fichier `plateaux.js` détermine la sélection initiale. Après extraction des trois volumes au même endroit, **J’ai réuni les 3 ZIP** ajoute `?reunis=1` à l’adresse et donne accès aux 98 disques, quel que soit le dernier volume extrait. Pour le contrôle séparé, répéter le bloc de `$seul` dans un dossier vide pour chacun des deux autres volumes. Pour les contrôles du dépôt, ne pas définir `AINCRAD_LECTEUR`. Le délai des interactions se règle en millisecondes avec `AINCRAD_DELAI_MS` pendant les essais sur poste partagé.
 
 Pour la diffusion publique, le sélecteur utilise deux vignettes de 180 px générées par `apercu.cjs --sommaire`. Le relief du ZIP est encodé sans perte. À chaque nœud, on mémorise l’écart à la somme du voisin de gauche et du voisin du haut diminuée du voisin diagonal, avec zéro hors grille. Chaque écart signé est ramené à un entier positif ou nul, puis encodé par groupes de sept bits et compressé en gzip. La lecture reconstitue exactement le R16. Le contrôle `navigateur.cjs` compare le tableau obtenu aux octets du terrain de chaque édition. Les fichiers sources et le ZIP intégral conservent le codage usuel.
 
 ### Tirer le livre
 
-Le livre reprend les fonds du navigateur et les fichiers `ensemble.webp` des deux premiers lecteurs. Les noms, placés en points typographiques, évitent leurs voisins. Quand il manque de la place, seuls les premiers rangs apparaissent. La ligne cuivrée et sa courbe décrivent un trajet choisi sur chaque disque. Le 001 suit le chemin d’Horunka jusqu’à Tolbana. Les 66 dessins et les 30 niveaux des nouvelles tours restent vectoriels. Dans les deux dessins de la porte cachée, le cartouche, la porte, sa légende et le pied de page sont cliquables. Au 065 et au 066, le cartouche et le pied de page donnent accès à la planche de l’autre côté de la dalle.
+Le livre reprend les fonds du navigateur et les fichiers `ensemble.webp` des deux premiers lecteurs. Les noms, placés en points typographiques, évitent leurs voisins. Quand il manque de la place, seuls les premiers rangs apparaissent. La ligne cuivrée et sa courbe décrivent un trajet choisi sur chaque disque. Le 001 suit le chemin d’Horunka jusqu’à Tolbana. Les 128 dessins et les 30 niveaux des tours du 004 et du 006 restent vectoriels. Le sommaire de la page 2 dessert les cent cartes. La page 3 reprend la coupe schématique du château. Les pages 4 à 7 proposent chacune 25 entrées illustrées. Les 63 créations ont en plus une page de quatre haltes avec les couleurs de départ et les choix du dessinateur. Dans les deux dessins de la porte cachée, le cartouche, la porte, sa légende et le pied de page sont cliquables. Au 065 et au 066, le cartouche et le pied de page donnent accès à la planche de l’autre côté de la dalle.
 
-[Tirages](tirages.cjs) emploie le Chromium du lecteur. [Montage et relecture](livre.py) utilisent ReportLab 4.4.10, pypdf 6.21.4 et pypdfium2 5.13.0. Les polices Windows Georgia et Segoe UI de la machine servent au document. `--polices` accepte un dossier contenant ces fontes.
+[Tirages](tirages.cjs) emploie le Chromium du lecteur. [Montage et relecture](livre.py) utilisent ReportLab 4.4.10, pypdf 6.21.4 et pypdfium2 5.13.0. Le livre emploie les polices Windows Georgia et Segoe UI. Yu Gothic Medium (`YuGothM.ttc`) conserve les signatures des contributeurs en japonais et en chinois. `--polices` accepte un dossier contenant ces fontes.
 
 ```powershell
 $presse = Join-Path $env:AINCRAD_CACHE 'impression'
@@ -168,9 +209,19 @@ python -B "$atelier/livre.py" $lecture docs/cartes/Aincrad.pdf
 python -B "$atelier/livre.py" $lecture docs/cartes/Aincrad.pdf --verifier
 ```
 
-Le fond de presse fait 2 816 px de côté, celui de lecture 1 900 px. La mise en page, les renvois et les dessins vectoriels sont communs. Les deux éditions utilisent les mêmes registres et les mêmes choix. Pour une impression à taille native, choisir le format A3 paysage. La barre d’échelle reste utilisable après une réduction proportionnelle.
+Le fond de presse fait 2 816 px de côté, celui de lecture 1 480 px. La mise en page, les renvois et les dessins vectoriels sont communs. Les deux éditions utilisent les mêmes registres et les mêmes choix. Pour une impression à taille native, choisir le format A3 paysage. La barre d’échelle reste utilisable après une réduction proportionnelle.
+
+Pour préparer une vue d’ensemble à valider, l’option `--mosaique` assemble les fonds sans leurs noms de lieux. Les 63 créations ont toutes le même diamètre à l’impression. Cette planche locale sert à comparer leurs silhouettes. Pour les distances, utiliser les échelles du livre.
+
+```powershell
+python -B "$atelier/livre.py" $lecture "$lecture/mosaique.pdf" --mosaique
+pdftoppm -jpeg -jpegopt quality=94 -r 180 -singlefile "$lecture/mosaique.pdf" "$lecture/Aincrad"
+```
 
 ## Lectures techniques appliquées
+
+- Pour ces créations, le [tutoriel de Red Blob Games sur le relief](https://www.redblobgames.com/maps/terrain-from-noise/) aide à distinguer le bruit de détail des crêtes obtenues en repliant un champ par sa valeur absolue. Les lits de rivière et les emprises restent tracés à la main.
+- Le [découpage d’un dessin avec Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Compositing) sert à limiter un motif à une emprise, puis à restituer le contexte du disque. Les [motifs répétables en SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Patterns) ont guidé le calage des hachures de planches. Chaque planche garde des identifiants distincts lors de l’assemblage.
 
 - [Red Blob Games · Terrain from noise](https://www.redblobgames.com/maps/terrain-from-noise/) a guidé le mélange de fréquences sur les versants. La position des passes, bassins et seuils vient de chaque composition.
 - Le [tutoriel Canvas de MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas) a servi pour préparer de petits motifs réutilisables hors écran et limiter le dessin au champ visible.

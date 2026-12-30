@@ -1,0 +1,42 @@
+titre|Le port qui monte la rue
+accroche|Quand il pleut longtemps les bateaux gagnent la ville. Au sommet de la cale, l’un d’eux a laissé ses deux portes ouvertes. Entre ses membrures commence une rue.
+choix|Je pars du ponton pluvieux de Port Cove dans Integral Factor. Le navire à quai devient le premier d’une suite de bateaux hissés à sec sur des berceaux de bois. Les champignons de Hollow Fragment et les deux bois imaginés dans F127 et F192 restent hors de ce port.
+reserve|Séparer la rue à pied de la piste de halage. Le bateau que l’on traverse repose au sec sur des coins, celui du ponton reste à flot. Assurer une voie de retour par le pont supérieur et repérer le dénivelé du treuil.
+sol cote 18 18 23 terre
+climat berceaux 11 06:15 354f66 7f9e94 314258 9eb4bf 4893ae f1bf58|La rive sur pieux dans l’épisode 11 m’inspire les appuis qui descendent sous la ligne de flottaison. J’y place des feux jaunes pour se repérer sous la pluie.
+p seuil -880 845 seuil 10 1 0/0 ~C001,C002|Porte des averses|Un broc posé sur la dalle entre les deux vantaux déborde dans la rigole de la rue.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 082 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p quai -327 344 quai 44 1 0/0 !|Le quai du grand mât|La passerelle est glissante. Des rouleaux de voile d’un jaune de beurre courent d’un bout à l’autre de la coque amarrée.
+p ville -585 -138 quais 133 1 0/0 !|Haut-Bordage|Le toit des maisons s’avance sur les glissières. Les cales à navires occupent une arcade sur deux au rez-de-chaussée.
+p cale -275 -378 hangar 14 1 0/0 !|La rue du traversier|Le navire aux flancs ouverts barre un passage entre les halles. Sur ses couples sont peintes les mêmes fleurs que sur les lanternes de la rue.
+p haut 327 -654 vue 44 1 0/0 !|La pente aux berceaux|L’eau tire des fils d’or sous chaque abri. Une paire de treuils domine la pente qui descend jusqu’à la jetée.
+p tour 1118 -533 tour 34 1 0/0 ~C001,C002|La tour des signaux trempés|Les vitres de l’étage supérieur brillent à travers les nuages. À la base une petite porte donne sur un parapet de bois.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 084. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p chene -1135 189 hameau 60 2 0/0 !|Les Grandes Courbes|La forme des chênes est guidée dès leur jeune âge pour fournir des pièces de coque d’un seul tenant.
+p treuil -1015 -654 moulin 9 2 0/0 !|La chaîne des haleurs|Le pont supérieur se retire en tournant une chaîne à quatre brins. Il y a place en dessous pour le mât le plus haut du port.
+p suif -155 -1273 boutique 7 2 0/0 !|Les chandelles|Dans la grande rue en pente des bougies refroidissent sur une longue planche de pierre noire.
+p vent 722 -1084 pic 44 2 0/0 !|La joue du vent|Une statue de proue échouée ici tourne la joue à la pluie. En dessous s’ouvrent les trois cales de halage.
+p panne 1256 378 phare 12 2 0/0 !|Le feu de la panne|Au bord de l’eau un fanal tout jaune marque le dernier tournant avant le port.
+p abricot 688 1066 hameau 67 2 0/0 !|Les Jardins bâchés|Des toiles imperméables retournées forment des toits de fortune entre les arbres des vergers.
+p galet -189 1187 plage 44 2 0/0 !|La plage des tonneaux|Des fonds de tonneau font une chaussée ronde sur le gravier. Le bois luit davantage que le sable humide.
+r route 8 seuil quai ville cale haut tour|De la mer à la rue
+r sentier 4 seuil chene treuil suif vent tour|L’ancien pont supérieur
+r sentier 4 seuil galet abricot panne tour|La baie par le large
+r sentier 4 treuil ville|Les glissières hautes
+r rue 6 quai -396,0 cale|La rue des mâts
+r sentier 4 vent haut suif|La piste des guetteurs
+l lac 447 258 654 619 4
+l bassin -120 344 189 138 0
+l lac 602 -120 310 275 -18
+m colline 516 33 -1238,310 -808,-464 -378,-808
+m table 413 45 -378,-1101 327,-860 1049,-585
+m talus 138 -11 -378,550 -705,52 -688,-413
+z pins -1015 292 447 654 17
+z brume 224 -533 1152 396 0
+z verger 499 1135 757 241 8
+f arcade 9 -396,292 -654,-138 -912,-585
+f arcade 8 -292,327 -396,0 -292,-327
+v quai|Les reflets sous la pluie|Le navire est à quai, au bout des planches. La voile jaune abrite quelques centimètres de pont, juste assez pour poser le pied.
+v ville|Des bateaux aux fenêtres|Remontez les arcades à couvert. Sur les pentes latérales, les carènes sont à hauteur du premier étage.
+v cale|À travers la cale|Sous les membrures il ne tombe plus qu’une petite pluie de la toile. La rue se voit déjà entre les cordages.
+v haut|Les berceaux du matin|La baie entière se découvre en quittant la dernière cale. Au pied de chaque lanterne une ligne jaune se déplie sur l’eau bleue.

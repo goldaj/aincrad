@@ -1,0 +1,41 @@
+titre|La floraison des ombres
+accroche|Pendant le jour le sol ressemble à une prairie de pierre. À mesure que les branches s’assombrissent, de petits chapeaux se lèvent par cercles entiers et un chemin de lumière se dessine autour des pas.
+choix|Je retiens le contraste entre quartier arboré et champignons lumineux d’Integral Factor. La cascade de Kuuhaku_28 devient le premier endroit de plein jour où l’on distingue le mycélium. L’ouverture des chapeaux en vagues est une invention, indépendante du seuil technique du roman.
+reserve|Laisser lisibles à midi les bords du sentier de nuit grâce aux plaquettes blanches. Garder séparés la buée, l’eau vive et les halos sur les coiffes. La géométrie des chemins reste constante. Vérifier la lisibilité à faible luminosité.
+sol foret 16 24 58 cuivre
+climat mycelium 04 04:44 192d3e 64847d 516588 cfeae3 56f898 a1daf5|Les feuillages de l’épisode 4 à la tombée de la nuit conservent de la profondeur dans les ombres. J’ajoute de petites touches bleues au ras du sol pour baliser les plans.
+p seuil 1277 -1231 seuil 10 1 0/0 ~C001,C002|Porte du crépuscule|Une ligne de pierre blanche traverse le centre de la dalle dans la pénombre et se poursuit sur la route.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 069 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p ville 762 -448 quartier 161 1 0/0 !|Ombrelle|De longues pergolas se glissent entre les arbres. À la nuit tombée, les étals s’éclairent par-dessous et les toits se perdent dans les branches.
+p grotte -45 -874 arche 44 1 0/0 F117|Le premier jour vert|La fine chute d’eau change le plein soleil en ombre bleue. Derrière elle, le fil du champignon court dans la paroi.
+q grotte|Kuuhaku_28 propose une petite cavité liée à une cascade.|Je fais de cette cavité le premier poste d’observation de la floraison. L’emplacement et la couleur appartiennent au projet.
+p rond -493 -269 champ 44 1 0/0 !|Le rond de la première heure|Les petits chapeaux sont presque opaques de jour. La nuit les plus jeunes forment un anneau vert pâle au bord du sentier.
+p tache -739 515 roc 44 2 0/0 !|La pierre qui s’efface|La lumière suit les craquelures de la dalle et en redessine le contour par-dessous.
+p tour 157 1613 tour 38 1 0/0 ~C001,C002|La tour à spores|La première volée a été envahie par les chapeaux couleur de miel. On monte à la lueur des marches, loin des fenêtres.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 071. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p bois -1008 -1366 hameau 75 2 0/0 !|Les Marchepieds|Les maisons s’adossent aux troncs et reçoivent une à une les dernières lueurs du soir dans leurs petits miroirs de cuivre.
+p vent -1680 90 vue 44 2 0/0 !|Le bois noir|Au plus profond du sous-bois les points de lumière se distinguent même au milieu du jour.
+p trou -1165 1232 pic 44 2 0/0 !|Le bord du bol|Du bord crayeux de la dépression, on voit en contrebas les cercles s’emboîter comme des rides sur une flaque.
+p craie 672 896 hameau 73 2 0/0 !|Les Bornes|Des éclats de roche blanche sont rangés par taille contre le pignon du tailleur de bornes.
+p brume 1501 426 val 44 2 0/0 !|Les mille lanternes|Les coiffes se dédoublent dans de petites mares gelées de lumière.
+p noue 67 134 arbre 9 2 0/0 !|La souche de jour|Dans une souche creuse persiste un peu de chaleur. La mousse y garde son vert tendre.
+p cire 403 -1523 atelier 44 2 0/0 !|La salle des cires|Un vernis clair protège les chapeaux les plus fins qui servent de gabarit pour les lampes du bourg.
+r route 8 seuil ville grotte rond tache tour|Le sentier des chapeaux
+r sentier 4 seuil cire bois vent trou tour|Le chemin de la lumière courte
+r sentier 4 vent rond noue ville|Les trouées du jour
+r sentier 4 ville brume craie tour|Les cailloux blancs
+r sentier 4 grotte bois|À l’ombre de l’eau
+r sentier 4 noue craie|La ligne de mousse
+m crete 336 59 -1322,-1299 -470,-918 -45,-963 515,-1187
+m cratere 918 39 -426,717 -269,672
+m colline 672 42 1030,90 1299,918
+e 18 -45,-1277 -22,-896 134,-627 269,-336
+l lac 314 -314 90 134 45
+z craie -336 918 874 717 4
+z marais 1098 538 672 470 16
+z pins -1277 -515 627 1098 12
+z brume -112 -784 246 493 -61
+v ville|Le matin à l’envers|Le soleil est encore sur les arbres. À l’abri des auvents, les petites lumières de la nuit se reflètent déjà dans les coupes.
+v grotte|La goutte verte|Le premier fil vert se devine à travers l’eau de la cascade. Dans la grotte, un rai de lumière entoure la pierre.
+v rond|L’heure de la clairière|Les plus petits chapeaux se redressent les premiers. Cherchez le prochain cercle au-delà de la pierre plate.
+v tour|Un ciel sous les pas|À la lisière la roche devient blanche. Sur ce sol presque lunaire, des anneaux bleus s’éloignent jusqu’à la tour.
