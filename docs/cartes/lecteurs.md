@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**196 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**198 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 77 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 79 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2156,6 +2156,16 @@ Ruines urbaines étendues à tout le plateau.
 **Usage proposé** — Étudier une silhouette ruinée et des traversées entre fragments bâtis.<br>
 **Limite** — Ne pas substituer cette ville au vieux château 65–66 des romans. Aucun asset ni plan copié.
 
+### F200 · Petit village occidental en terre crue
+
+**Variante** · 鮑旭 · fiction croisée de lecteur, chapitre 33<br>
+[Texte japonais](https://syosetu.org/novel/31179/34.html)
+
+Un village occidental hors zone sûre, aux maisons de briques de terre ocre, comporte un restaurant dont des places débordent sur une ruelle sous un auvent textile.
+
+**Usage proposé** — Comparer un petit habitat périphérique et ses ombrages, séparément des ruines.<br>
+**Limite** — Le récit n'établit ni adresse ni raccord au vieux château des romans ; le temps chaud d'une scène n'est pas le climat permanent de l'étage. Licence non établie, aucun média copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 066
@@ -2272,6 +2282,16 @@ Lavos Caverns, veines minérales encaissées dans les parois, salle large et tun
 
 **Usage proposé** — Examiner une variante minière de la circulation souterraine.<br>
 **Limite** — Ni la nature volcanique du plateau entier ni un lien à la ville à coupoles d'IF ne sont confirmés. Aucun asset ni plan copié.
+
+### F199 · Ville de verrerie et église centrale
+
+**Variante** · 鮑旭 · fiction croisée de lecteur, chapitre 33<br>
+[Texte japonais](https://syosetu.org/novel/31179/34.html)
+
+La fiction imagine une ville nommée フラノリア, aux rues en verre de couleurs et à l'église centrale dotée d'une rosace. Des objets de verrerie ponctuent les rues ; la place du portail est fréquentée.
+
+**Usage proposé** — Comparer la lisibilité d'un repère central et une palette colorée de chaussée dans une variante libre.<br>
+**Limite** — Fiction croisée de 鮑旭 ; ni ville ni matériau confirmés dans le SAO d'origine. Ne pas combiner avec les coupoles d'IF ni attribuer l'église à un lieu canonique. Licence non établie, aucun média copié.
 
 [Retour aux étages](#accès-par-étage)
 

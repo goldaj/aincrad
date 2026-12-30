@@ -1280,7 +1280,7 @@ Le matériau est documenté. La forme du plan en entier reste ouverte. Vérifier
 
 **Volume et perspective** · [1ᵉʳ](../etages/001.md)
 
-Au fond du souterrain, T2 §2465, F2 p. 262 et la traduction en chinois traditionnel donnent une salle carrée, une seule entrée et une table décrite comme un cube de pierre noire.<br>
+Au fond du souterrain, T2 §2465, F2 p. 262 et la traduction en chinois traditionnel donnent une salle carrée, une seule entrée et une table décrite comme un cube de pierre noire. La [relecture visuelle F2 p. 257–264](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-257264) confirme ces trois éléments, pas les longueurs des arêtes. Les deux mètres p. 258 ne concernent pas le bloc.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · couloirs](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766)
 
 L’épisode 12 à 14:05, 16:40 et 18:20 montre le dessus rectangulaire d’un support sombre très bas dans un espace clair.<br>
@@ -5023,7 +5023,7 @@ Privilégier les 80 m de la description traduite pour la relation mur-source. Le
 T2 §2384 et 2393–2401 place l’angle mort à droite, décrit une traversée, puis emploie une formulation d’origine à gauche au §2400. Le passage suivant entre dans la branche gauche.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires)
 
-F2 p. 253–254 et le texte en chinois traditionnel décrivent un mouvement vers la gauche, puis environ 10 m dans cette branche. Le chinois précise un croisement à angle droit. Le fascicule 107 montre l’approche sur une carte encore blanche jusqu’au repère, sans plan des couloirs dans l’extrait.<br>
+F2 p. 253–254 et le texte en chinois traditionnel décrivent un mouvement vers la gauche, puis environ 10 m dans cette branche. La [relecture visuelle F2 p. 249–256](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-249256) confirme que le mouvement débute dans l'angle mort à droite ; le regard à droite p. 256 intervient après changement de position, et ne tranche pas T2. Le chinois précise un croisement à angle droit. Le fascicule 107 montre l’approche sur une carte encore blanche jusqu’au repère, sans plan des couloirs dans l’extrait.<br>
 [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · couloirs](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766) · [SAO 2 · fascicule 107 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/107) · [S1 · 12, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep12)
 
 **Incidence sur la carte**
