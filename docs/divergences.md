@@ -3380,6 +3380,8 @@ Le chalet du 22ᵉ fait l’objet de descriptions propres dans les romans. Les r
 La novélisation japonaise de Variant Showdown précise que la maison utilisée dans Cross Edge rappelle le bois du 22ᵉ à l’entrée. Elle distingue explicitement l’enveloppe et la répartition des pièces.<br>
 [SAOVS, chapitre 4 · première moitié](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html)
 
+**Contrôle bilingue de D180 (VS4AEN).** Au même passage du [chapitre japonais](https://sao-game.jp/special_index.php?ms_id=215&html=chapter_04_01.html), la différence porte séparément sur l'apparence et la disposition des pièces (extérieur et plan). La [traduction anglaise officielle](https://sao-game.jp/special_index.php?html=chapter_04_01.html&ms_id=216) réduit ces deux précisions à une différence générale d'aspect. Elle conserve la forêt profonde, la distance à la ville de Cross Edge et la ressemblance olfactive à l'intérieur. Il n'y a pas de contradiction spatiale, mais une perte de précision dans la traduction. Garder la formulation japonaise ; aucun nouveau dessin du chalet initial.
+
 **Incidence sur la carte**
 
 Écarter toute superposition des plans. Garder la comparaison sensorielle ainsi que la source de l’autre bâtiment.
