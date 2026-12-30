@@ -22,6 +22,7 @@ func verifier(c:Node) -> void:
 		jeu.interface.bouton_passages.pressed.emit()
 		jeu.interface.choisir_passage("Rovia")
 		_ok(jeu.interface.reperes.size()==passages.Rovia.DERNIER-500 and jeu.interface.reperes.has(ids[0]),"menu")
+		_essayer_onglets(ids[0])
 		if album: await controle._photo("plan_canaux")
 		jeu.interface.reperes[ids[0]].pressed.emit()
 	else: jeu._repere(ids[0])
@@ -45,6 +46,39 @@ func verifier(c:Node) -> void:
 	joueur.fait.disconnect(_fait)
 	if FileAccess.file_exists(passages.halte.chemin):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(passages.halte.chemin))
+
+func _essayer_onglets(id:int) -> void:
+	var ui:Control=jeu.interface
+	var onglets:Dictionary=preload("res://interface/carte_rovia.gd").GROUPES
+	var valides:=true
+	var retenu:=0
+	var zone:=0
+	for k in onglets.size():
+		if k%8==0:
+			zone=floori(k/8.)
+			var page:Button=ui.panneau.get_node_or_null("Region%d"%zone)
+			if not page or not page.is_visible_in_tree():
+				_ok(false,"region_%d"%zone)
+				return
+			page.pressed.emit()
+		var b:Button=ui.panneau.get_node_or_null("Onglet%d"%k)
+		if not b or not b.is_visible_in_tree():
+			_ok(false,"onglet_%d"%k)
+			return
+		b.pressed.emit()
+		var groupe:Array=onglets.values()[k]
+		if id-501 in groupe: retenu=k
+		for i:int in ui.reperes:
+			var cible:Button=ui.reperes[i]
+			valides=valides and cible.visible==((i-501) in groupe)
+			if cible.visible:
+				var largeur:float=ui.gras.get_string_size(cible.text,HORIZONTAL_ALIGNMENT_LEFT,-1,cible.get_theme_font_size("font_size")).x
+				if largeur>cible.size.x-11.:
+					print("Libellé à resserrer ",cible.text," · ",largeur," px")
+					valides=false
+	ui.panneau.get_node("Region%d"%floori(retenu/8.)).pressed.emit()
+	ui.panneau.get_node("Onglet%d"%retenu).pressed.emit()
+	_ok(valides and ui.reperes[id].is_visible_in_tree(),"onglets_et_titres")
 
 func _poses(ids:Array) -> void:
 	var precedent:Node3D=passages.salle

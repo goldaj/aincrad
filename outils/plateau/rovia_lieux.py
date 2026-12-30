@@ -157,6 +157,16 @@ def sous_le_lac(d):
         d["sous_roche"].append(len(d["stations"])+500)
 
 
+ESCALES=[
+    ("fort_lac","Au pied des remparts","Les écus de cuivre signalent le départ des quatre volées dans la saignée du rocher.",
+     (-2861.63,1.,2692.3,-2900.,2919.,.163)),
+    ("cour_sylve","Les chênes de la cour","À l’abri des créneaux, cherche la montée sur la gauche en entrant.",
+     (-2941.,21.424,2931.69,-2898.,2922.,.161)),
+    ("guet_sylve","Au-dessus de la herse","Entre les tours, suis la ligne des lanternes jusqu’à la rive opposée.",
+     (-2901.243,32.706,2911.93,-2901.,2784.,-.246)),
+]
+
+
 def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
@@ -216,6 +226,16 @@ def completer(d):
     # de la nappe d'eau en dessous et un escalier d'une voûte au-dessus.
     d["sondes"]={"14":3.456,"bains":12.413,"citrons":3.528,"aulnes":1.604,"oratoire":20.3}
     sous_le_lac(d)
+    d["poses"][20]=[-2900.,21.424,2897.,-2900.,2918.,.251]
+    d["detours"]["portes"]=[[-2900.,2897.],[-2900.,2915.],[-2900.,2931.48],[-2900.,2957.],[-2900.,2984.]]
+    d["detours"]["guet"]=[[-2900.,2931.48],[-2945.98,2931.48],[-2945.98,2924.01],[-2944.,2924.01],
+                           [-2931.944,2924.01],[-2920.,2924.01],[-2905.76,2924.01],[-2905.76,2915.91],
+                           [-2901.243,2913.693],[-2901.243,2911.93]]
+    d["sondes"].update(portes=22.11,guet=22.11)
+    for ident,nom,description,pose in ESCALES:
+        x,h,z,a,b,p=pose
+        d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])
+        d["poses"].append([round(v,4) for v in pose])
     if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
 
 

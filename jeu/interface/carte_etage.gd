@@ -71,7 +71,13 @@ static func localiser(c:Control,i:int) -> void:
 	c.centre=objectif.lerp(regard,.5)
 	c.queue_redraw()
 
-static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:Dictionary) -> void:
+static func _marquer(b:Button,actif:bool) -> void:
+	var fond:StyleBoxFlat=b.get_theme_stylebox("normal")
+	fond.bg_color=Color("2d5a5a") if actif else Color("122e39",.89)
+	fond.border_color=OR if actif else Color(CLAIR,.15)
+	b.add_theme_color_override("font_color",OR if actif else CLAIR)
+
+static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:Dictionary,regions:Array=[]) -> void:
 	var c:Control=m.carte
 	var premier:=0
 	var proche:=INF
@@ -103,27 +109,49 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 		if c.pas<5.: localiser(c,i)
 		c.queue_redraw()
 	var onglets:Array[Button]=[]
+	var pages:Array[Button]=[]
+	var pagine:=groupes.size()>8
 	var montrer:=func(g:int):
-		for j in onglets.size(): onglets[j].modulate=Color.WHITE if j==g else Color("9bb2b8")
+		var numero:=floori(float(g)/8.)
+		for j in pages.size():
+			_marquer(pages[j],numero==j)
+		for j in onglets.size():
+			onglets[j].visible=floori(float(j)/8.)==numero
+			_marquer(onglets[j],j==g)
 		var liste:Array=groupes.values()[g]
 		for i in c.plan.stations.size(): m.reperes[debut+i].visible=i in liste
 		selectionner.call(liste[0])
+	if pagine:
+		var n:=ceili(groupes.size()/8.)
+		var w:=396./n
+		for i in n:
+			var texte:String=regions[i] if i<regions.size() else "Région %d"%(i+1)
+			var b:Button=m._bouton(m.panneau,texte,Rect2(644+w*i,140,w-5.,28),montrer.bind(8*i),false,true)
+			m._ligne_002(b,Vector2(w-5.,28))
+			b.add_theme_font_size_override("font_size",15)
+			b.name="Region%d"%i
+			pages.append(b)
 	var initial:=0
 	var colonnes:=3 if groupes.size()<=6 else 4
 	var largeur:=396./colonnes
 	for g in groupes.size():
-		var tab:Button=m._bouton(m.panneau,groupes.keys()[g],Rect2(644+largeur*(g%colonnes),141+32*floori(float(g)/colonnes),largeur-5.,28),montrer.bind(g),false,true)
+		var tab:Button=m._bouton(m.panneau,groupes.keys()[g],Rect2(644+largeur*(g%colonnes),(172 if pagine else 141)+32*floori(float(g%8)/colonnes),largeur-5.,28),montrer.bind(g),false,true)
 		m._ligne_002(tab,Vector2(largeur-5.,28))
 		tab.add_theme_font_size_override("font_size",14 if colonnes==3 else 13)
+		tab.name="Onglet%d"%g
 		onglets.append(tab)
 		var liste:Array=groupes.values()[g]
 		if premier in liste: initial=g
 		for j in liste.size():
 			var i:int=liste[j]
-			var cadre:=Rect2(644+198*(j%2),222+44*floori(j/2.),193,38)
+			var cadre:=Rect2(644+198*(j%2),(238 if pagine else 222)+(42 if pagine else 44)*floori(j/2.),193,38)
 			var b:Button=m._bouton(m.panneau,"%02d   %s"%[i+1,c.plan.stations[i][0]],cadre,func():m.point.emit(debut+i),false,true)
 			b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-			b.add_theme_font_size_override("font_size",13)
+			b.clip_text=true
+			b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+			var taille:=13
+			while taille>11 and m.gras.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,taille).x>181.: taille-=1
+			b.add_theme_font_size_override("font_size",taille)
 			b.tooltip_text="Voyager vers "+c.plan.stations[i][0]
 			m._ligne_002(b,cadre.size)
 			m.reperes[debut+i]=b

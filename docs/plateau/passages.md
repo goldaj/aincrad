@@ -730,6 +730,14 @@ Le [puits bleu, la géode violette, les crocs suspendus et la carrière](../../o
 
 **Carte locale.** Le [dessin des emprises](../../outils/plateau/rovia_emprises.py) lit les surfaces horizontales et inclinées des appuis. Les contours des jetées, les supports, les emprises hautes et les sections d’eau rejoignent le [plan et la mini-carte](../../jeu/interface/carte_rovia.gd). Les aplats distinguent surtout les plateformes basses et les couvertures. Ils ne décrivent ni toutes les pièces ni la hauteur précise des volumes. La carte d’étude reste indépendante du jeu.
 
+### La forteresse du sud-ouest
+
+La [planche japonaise de Progressive 9](../sources/progressive-9-10.md#contre-lecture-de-progressive-9-dans-laperçu-sony--30-décembre-2026) situe la place forte des Elfes de la forêt au sud-ouest. L'implantation sur l'île, les quatre volées d'escalier, les brèches d'eau, les chênes et l'architecture sont des choix du projet. Aucune élévation de l'édifice n'est établie par cette carte.
+
+**Depuis le lac.** Entre les deux brèches, la barque remonte au pied des fanions. La côte du relief règle la retombée des eaux. Les ressauts s'avancent devant la pente et les deux tours du seuil dépassent le feuillage de la rive. Après le perron, passer entre les orangers, sous la herse et entre les deux vantaux. Un escalier à gauche dans la cour revient sur la terrasse entre les tours. La vue entre les merlons vise l'embarcadère. Préserver la largeur du quai et la ligne de vue entre les feux du grand escalier pour les deux yeux.
+
+**Atelier.** Le [retour d'expérience de Xinrun Liu](https://80.lv/articles/shaping-an-atmospheric-medieval-castle-village-in-the-mountains-using-a-mid-poly-workflow) a servi pour les masses vues de loin et les changements de relief dans une même famille de parements. [Les formes du fort](../../outils/plateau/rovia_sylvain.py) distinguent trois hauteurs de tambour et sept embranchements par grand chêne. [Leur placement](../../outils/plateau/rovia_fort.py) garde la cour et la terrasse accessibles sans saut. La carte du jeu sépare « Rivières du nord » et « Lacs du sud ». Changer de région ou d'onglet n'entraîne aucun déplacement avant le choix d'un lieu.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

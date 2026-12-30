@@ -7,14 +7,22 @@ const QUAI=Color("928363")
 const PIERRE=Color("cab692")
 const BATI=Color("c97b59")
 const GROUPES={
-	"Îlot":[0,1,2,3,4,30,35],
-	"Rovia":[5,6,7,8,9,10,11,12],
-	"Méandre":[13,14,15,16,17,18,31,34],
-	"Affluents":[19,20,21,22,23,32,33],
-	"Sud":[24,25,26,27,28,29],
-	"Escales":[36,37,38,39,40,41,42,43],
-	"Sources":[44,45,46,47],
-	"Souterrain":[48,49,50,51,52,53]
+	"Îlot":[0,1,2,3,35,44],
+	"Amont":[4,30,45],
+	"Rovia":[5,6,7,8,9,10,12,43],
+	"Bateliers":[36,38,11,37],
+	"Ouest":[13,14],
+	"Pluies":[31,46,47],
+	"Méandre":[15,34],
+	"Est":[32,33],
+	"Caldeira":[16,17],
+	"Usco":[18,39,40],
+	"Souterrain":[19,48,49,50,51,52,53],
+	"Fort":[54,20,55,56],
+	"Fourche":[21,22,23],
+	"Yofel":[24,26,25,41,42],
+	"Village":[27],
+	"Tour":[28,29]
 }
 const NOMS={
 	0:["Îlot",10,-7], 6:["Rovia",10,-6], 13:["Bois",9,-6], 14:["Village",-64,-6],
@@ -74,7 +82,7 @@ static func indexer(p:Dictionary) -> void:
 		p.segments.append(lots)
 
 static func presenter(m:Control,dedans:bool) -> void:
-	Plan.presenter(m,dedans,501,GROUPES,NOTES)
+	Plan.presenter(m,dedans,501,GROUPES,NOTES,["Rivières du nord","Lacs du sud"])
 
 static func _canal(c:Control,a:Vector2,b:Vector2,w:float) -> void:
 	var p:Vector2=c.localiser(a)
