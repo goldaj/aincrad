@@ -177,3 +177,15 @@ Aucune copie de planche, aucun point de connaissance, cote ni géométrie modifi
 - Pages 18–19 : transition explicitement deux ans auparavant, entraînement avec Klein, sanglier, herbe et végétation arborée en bord de cadre ; horizon clair, ligne oblique au ciel sans détail permettant de l'identifier. Le contexte recoupe le premier étage de T1/AJ01, mais l'aperçu ne localise ni la porte, ni le secteur exact, ni la distance à la Cité.
 
 Même adaptation que MA1DEPRE mais un passage différent du lecteur allemand. [074](../../etages/074.md) · [001](../../etages/001.md). Rien à déduire sur 075 par ce nouvel extrait. Aucun plan, aucune cote ou copie de planche.
+
+## そーどあーと☆おんらいん。 · tome 1 parodique (PARO1JPBW)
+
+[Éditeur KADOKAWA](https://www.kadokawa.co.jp/product/311728600010/) : manga de 南十字星 (2012), format quatre cases et **parodie** explicite. Le [portail officiel de l'animé](https://www.swordart-online.net/sp/book/saol01.html) le présente comme la comédie officielle située dans l'arc Aincrad. Ce double statut justifie une lecture des décors comme variante graphique humoristique, jamais comme attestation du plan principal. L'[aperçu BookWalker](https://bookwalker.jp/de5d1fbd0d-e26d-43a7-83ef-c2d0fd9b7be3/?sample=1) a été lu le 30 décembre 2026 : **13/13 pages du lecteur**, sept positions (1, 3, 5, 7, 9, 11, 13). La dernière double-page montre les pages imprimées 10–11 ; l'aperçu n'est pas le chapitre complet (LOG.002 commence p.13 au sommaire), ni le tome entier.
+
+- Lecteur 1–3 : couverture et titre/sommaire, illustration de prairie sous un gros tronc et illustration étroite de parois, poteau et lumière sans cartouche géographique.
+- Lecteur 4–5 (début LOG.001, p.3 imprimée) : le texte situe la rencontre dans la place centrale de la Cité du Départ, sans vue générale du lieu. Illustration d'ouverture mêlant un arbre, terrain herbu et silhouette boisée ; pas d'azimut ou de géométrie.
+- Lecteur 6–7 (p.4–5) : joints de dalles en perspective dans l'épisode humoristique de changement d'apparence. Les gags sur les fonctions corporelles ou le monde réel ne sont pas un relevé d'équipements du SAO initial.
+- Lecteur 8–11 (p.6–9) : arrière-plan de feuillage, double porte sous entourage décoratif dans une galerie, puis murs de blocs rectangulaires. La porte est montrée sans localisation ni vue complète. Ne pas inférer orientation, largeur, rang de porte ou étage.
+- Lecteur 12–13 (p.10–11) : table dans la scène de guilde, passage avec parement rectangulaire et soldats de l'Armée, Kobatz nommé. Le rapprochement narratif avec le 74ᵉ (T1/AJ09) est possible mais aucun numéro ne localise ces dessins. Pas de nouvelle cote ni tracé.
+
+[001](../../etages/001.md) · [074](../../etages/074.md). Aucun fichier copié, pas de réutilisation graphique, pas de nouvelle attestation métrique.
