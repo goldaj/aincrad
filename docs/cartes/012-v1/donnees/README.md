@@ -9,7 +9,7 @@ Du rivage du soir d’Integral Factor je garde les reflets obliques. Je ferme l�
 
 Ménager une margelle sèche devant les vannes. Dégager à hauteur d’œil la pesée depuis le tournant du quai. Les onze marches du premier bassin peuvent recevoir un passage latéral, les miroirs ont des reflets séparés.
 
-**Limite documentaire.** Distinguer le bassin, ses rives et les passages navigables avant de dessiner une côte.
+**Limite documentaire.** Distinguer le bassin, ses rives et les passages navigables avant de dessiner une côte. **Variante IF, hors canon :** [plage et arche](https://image01.seesaawiki.jp/y/o/yukiyukiki3939-game-info/Y609xe4q4t.jpeg), [second rivage à renflements et étranglements](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/cQocod4d5N.jpeg), [rampe de bois au bord de l'eau](https://image01.seesaawiki.jp/y/o/yukiyukiki3939-game-info/prpWAumc1F.jpeg). Le passage réciproque est un accès de jeu, pas une traversée en bateau, et ne documente pas la salinité ou les coordonnées de la lagune proposée.
 
 ## De l’indice au dessin
 
