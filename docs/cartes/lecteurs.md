@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**174 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**175 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -12,7 +12,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
 | Variante | 63 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 22 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -774,6 +774,18 @@ Salle polygonale d'aspect fermé, mur de pierre sombre percé de grandes baies n
 **Limite** — Le 10e est le terminus propre à cette carte de dix niveaux. Le narrateur de la bêta ne rencontre pas le boss du 10e ; aucune identité avec le château des Mille Serpents, aucun plan d'accès. L'auteur indique lui-même que les lieux et le récit ne sont pas fidèles ; tous droits réservés, aucune image copiée, monde non visité. Texte et image examinés le 30 décembre 2026.
 
 **Contrôle** — [Fiche et passages de référence](../../etages/010.md).
+
+### F177 · Terrain érodé et lande sombre, projet de 2013
+
+**À revoir** · Draulon / Cardinal Games, Age of Aincrad · texte de développement<br>
+[The Terrain Update, 24 novembre 2013](https://www.moddb.com/games/age-of-aincrad/news/the-terrain-update)
+
+Le concepteur décrit un terrain de travail sous Unity avec érosion et reliefs fluviaux, dont une lande en préparation et une ambiance assombrie. La carte carrée est un support de concept pour un plateau circulaire envisagé. Le texte part d'un diamètre supposé de 20 km au premier étage (incompatible avec les 10 km du roman), puis mélange réduction de 50 % et rayon annoncé de 9,25 km. **Ne pas utiliser ces dimensions.**
+
+**Usage proposé** — Examiner seulement le contraste d'une lande érodée avec un terrain plus vert, si le concept devient consultable.<br>
+**Limite** — Prototype ancien indépendant, réorientation ultérieure, quatre liens de plan et vues non rendus le 30 décembre 2026. Aucune forme du relief, pente, orientation ou échelle observée ; aucune licence de réutilisation établie, pas de copie des images ou du moodboard. Hors notes et non admissible avant révision.
+
+**Contrôle** — [010](../../etages/010.md) · [Aria](../sources/aria.md) · [Structure commune](../chateau.md).
 
 [Retour aux étages](#accès-par-étage)
 
