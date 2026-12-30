@@ -302,6 +302,15 @@ et les endroits vides. Les reprises se font dans le relief ou dans les
 sources des volumes. Les tests de parcours restent nécessaires pour
 franchir les raccords dans les deux sens.
 
+Sur les lieux à plusieurs niveaux, `cotes_marche` donne les altitudes à retrouver sur les points du chemin en mètres, dans les deux sens. La sonde de départ évite de placer la capsule sur le toit. Le contrôle `--angle=chemin,point,cap,inclinaison,sens` se déclenche pendant la marche, à l’appui du joueur. Les indices du chemin et du point commencent à zéro. Le cap part du nord vers l’est, en degrés. Une inclinaison positive relève les yeux. Le sens facultatif vaut 0 à l’aller, 1 au retour. Répéter l’argument pour plusieurs prises. Toute prise demandée mais manquée invalide l’essai. À la fenêtre orientale du séjour, `--balcon` répète la prise de l’autre côté de la vitre en vol, aux mêmes hauteur et direction.
+
+```powershell
+python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" --delai 7200 -- --rovia --album --trajets --voies=48,50,51 --angle=48,2,0,19 --angle=50,6,180,-8 --angle=51,5,0,-13
+python -B outils/horunka/controle_isole.py $jeu "$essai\chateau" --delai 7200 -- --rovia --album --vues=573,574 --carte --balcon --vol
+```
+
+[Les coupes intérieures](plateau/niveaux_plan.py) sont calculées avec les emprises. Chaque escalier reprend ses extrémités dans le même tableau que le test à pied. Lire la carte locale et la miniature aux paliers et en descendant. Une pièce dessinée sur le mauvais niveau, une porte invisible, une table gommée par un anneau intérieur ou un obstacle absent du plan demandent un nouvel examen du volume et de sa coupe. Le contrôle de matière de la [fabrique](plateau/fabrique_blender.py) détecte aussi les attributs de feuillage sur un tissu du 004. Les broderies doivent rester immobiles sur les pages, les coussins et les tapis.
+
 ## Essais Windows en arrière-plan
 
 Le [lanceur régional](plateau/visites_002.py) peut tester le 004 sur

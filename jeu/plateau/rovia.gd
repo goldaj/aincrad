@@ -57,6 +57,8 @@ func proche(p:Vector3) -> int:
 	return -1
 
 func _logis(q:Vector3) -> bool:
+	if q.y>10. and q.y<31.866 and absf(absf(q.x-2610.)-57.032)<10.538 and q.z>2652.2 and q.z<2724.22: return true
+	if q.y>18.35 and q.y<53.53 and absf(q.x-2610.)<17.93 and absf(q.z-2655.078)<31.112: return true
 	if q.y>23.92 or q.y<20.35 or absf(q.x+3390.)>36. or absf(q.z+1820.)>48.: return false
 	for i in [412,415,419]:
 		var bat:Array=plan.batiments[i]
@@ -94,6 +96,7 @@ func sol(q:Vector3) -> String:
 	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
 	if absf(q.x+2900.)<5.6 and q.z>2803. and q.z<3019.: return "pierre"
 	if absf(q.x+2900.)<20. and absf(q.z-3003.6)<15.: return "pierre"
+	if q.y>1.16 and absf(q.x-2610.)<118. and absf(q.z-2690.)<159.: return "pierre"
 	if q.y<1.78 or q.distance_to(PORTE)<4.2: return "bois"
 	if absf(q.x-1040.)<340. and absf(q.z+2920.)<351.: return "pierre"
 	return "pierre" if q.distance_to(PIED_TOUR)<108. else "terre"
@@ -320,7 +323,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxOratoire","EauxVerriers","EauxDuBief"] or nom.begins_with("EauxVannes"): return eau
+	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief"] or nom.begins_with("EauxVannes"): return eau
 	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux

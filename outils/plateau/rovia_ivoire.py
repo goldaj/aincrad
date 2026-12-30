@@ -161,7 +161,7 @@ def lisiere(g,o,c,s,t,r):
         u=(X*s*x*.734+Z*z).normalized()
         a=angle(u)
         if z>0. and x<62.38:continue
-        if s<0 and abs(z)<21.:continue
+        if abs(z)<21.:continue
         q=pres(x,z)
         p=q-u*r.uniform(1.48,4.637)
         w=r.uniform(5.771,11.021)
@@ -188,6 +188,7 @@ def lisiere(g,o,c,s,t,r):
         if z>-.5 and x<91.:continue
         if s<0 and (abs(z)<24.788 or (x<113. and abs(z)<46.)):continue
         if x<80. and z>-88.:continue
+        if s>0 and abs(z)<20.:z=(-1. if z<0. else 1.)*(24.+abs(z)*.86)
         p=pres(x,z)
         r0=r.uniform(1.028,2.916)
         if p.y<1.217:continue

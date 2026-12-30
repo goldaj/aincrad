@@ -14,6 +14,7 @@ import numpy as np
 import shapely as sh
 from couture_002 import triangles
 from contours_plan import Contours
+from niveaux_plan import coupes
 
 RACINE=Path(__file__).resolve().parents[2]
 ART=RACINE/"jeu/art/rovia"
@@ -159,12 +160,14 @@ if __name__=="__main__":
     mode.add_argument("--verifier",action="store_true")
     mode.add_argument("--cache",type=Path,help="Reprendre les contours dont les triangles et la méthode sont inchangés")
     args=parser.parse_args()
-    cible=MONDE/"emprises_rovia.json"
-    octets=produire(args.cache)
-    if args.verifier:
-        if octets!=cible.read_bytes(): raise ValueError(f"Régénérer {cible.name}")
-    else:
-        with tempfile.TemporaryDirectory() as dossier:
-            f=Path(dossier)/cible.name
-            f.write_bytes(octets)
-            f.replace(cible)
+    sorties={"emprises_rovia.json":produire(args.cache),
+             "niveaux_rovia.json":coupes(lire_triangles,json.loads((MONDE/"rovia.json").read_text(encoding="utf-8")))}
+    for nom,octets in sorties.items():
+        cible=MONDE/nom
+        if args.verifier:
+            if octets!=cible.read_bytes(): raise ValueError(f"Régénérer {nom}")
+        else:
+            with tempfile.TemporaryDirectory(dir=MONDE) as dossier:
+                f=Path(dossier)/nom
+                f.write_bytes(octets)
+                f.replace(cible)

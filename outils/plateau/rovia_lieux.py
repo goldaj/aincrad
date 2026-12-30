@@ -264,6 +264,115 @@ def salons_du_lac(d):
         d["sondes"][nom]=11.08
 
 
+def escalier_de_yofel(d):
+    def p(x,z,y=33.708):
+        return 2610.+x,y,2690.+z
+    halte(d,"tableau_lac","Le grand escalier",
+          "Le tapis rouge rejoint les deux portes de la galerie. La toile du lac est suspendue entre elles. Le passage latéral revient vers la jetée.",
+          p(0.,-46.551),p(.0,-54.39,.264),"Progressive 3 · L029 et extrapolation")
+    d["detours"]["grand_escalier"]=trace([p(.0,z) for z in (
+        10.461,1.671,-4.918,-7.411,-12.178,-19.515,-21.055,-28.392,-29.932,
+        -37.269,-38.809,-46.146,-46.551,-49.74,-52.25)])
+    d["sondes"]["grand_escalier"]=19.403
+    d["detours"]["tableau_lac"]=trace([p(x,z) for x,z in (
+        (0.,-48.717),(6.756,-48.717),(6.756,-52.195),(6.756,-55.13),
+        (6.756,-59.616),(0.,-59.616),(-6.756,-59.616),(-6.756,-54.112),
+        (-6.756,-48.719),(.0,-48.717))])
+    d["sondes"]["tableau_lac"]=34.513
+    d["detours"]["tour_galerie"]=trace([p(x,z) for x,z in (
+        (.0,-48.717),(13.69,-48.717),(13.69,-34.922),(13.69,-26.231),
+        (13.69,-8.32),(0.,-8.32),(0.,-5.973),(0.,-8.32),(-13.69,-8.32),
+        (-13.69,-21.79),(-13.69,-28.356),(-15.775,-28.356),(-13.69,-28.356),
+        (-13.69,-48.717),(.0,-48.717))])
+    d["sondes"]["tour_galerie"]=34.486
+    d["cotes_marche"]={}
+    cotes(d,"grand_escalier",{0:18.41,3:18.448,5:22.263,7:26.078,9:29.893,
+                              11:33.708,12:33.708,14:33.708})
+    cotes(d,"tableau_lac",33.708)
+    cotes(d,"tour_galerie",33.708)
+    d["detours"]["cabinet"]=trace([p(x,z) for x,z in (
+        (6.756,-54.863),(6.756,-59.616),(9.728,-59.616),(10.576,-59.616),
+        (11.946,-59.616),(13.914,-59.214),(13.89,-59.484),(13.92,-59.123),
+        (15.556,-59.772),(15.541,-59.308),(13.876,-59.399),(6.756,-59.616),
+        (-11.149,-59.616),(-11.149,-57.646),(-14.351,-57.646),(-14.397,-58.327))])
+    d["sondes"]["cabinet"]=34.588
+    cotes(d,"cabinet",33.708)
+
+
+def cotes(d,nom,hauteurs):
+    """Appuis visés sur des itinéraires dont les niveaux se superposent."""
+    chemin=d["detours"][nom]
+    n=len(d["voies"])+list(d["detours"]).index(nom)
+    valeurs=hauteurs if isinstance(hauteurs,dict) else dict.fromkeys(range(len(chemin)),hauteurs)
+    if not valeurs or min(valeurs)<0 or max(valeurs)>=len(chemin):
+        raise ValueError(f"Sonde hors parcours · {nom}")
+    d["cotes_marche"][str(n)]={str(i):float(h) for i,h in valeurs.items()}
+
+
+PALIERS_EST=[(84.534,120.,10.14),(130.,140.,9.161),(148.,154.,7.534),
+             (164.,173.,5.617),(183.,194.116,3.542)]
+
+
+def miroirs(d):
+    def p(x,z,y):return 2610.+x,y,2690.+z
+    halte(d,"miroirs","Miroirs du levant",
+          "Deux toits de cuivre marquent l’embarcadère. Les nénuphars colorent les cinq bassins de l’aile orientale.",
+          p(211.28,.0,1.281),p(96.,.0,.141))
+    trajet=[p(x,81.714,10.14) for x in (39.724,48.,65.,79.154,87.43)]
+    trajet.extend(p(87.43,z,10.14) for z in (74.113,62.386,51.42,42.115,30.,17.811,9.137))
+    for j,(a,b,y) in enumerate(PALIERS_EST):
+        if j:trajet.append(p(a,9.137,y))
+        trajet.append(p(b,9.137,y))
+    trajet.extend([p(205.9,9.137,1.281),p(211.28,9.137,1.281),
+                    p(211.28,.0,1.281),p(211.28,-9.137,1.281),p(205.9,-9.137,1.281)])
+    trajet.extend((x,y,2690.-9.137) for x,y,z in reversed(trajet[11:21]))
+    trajet.extend([p(87.43,.0,10.14),p(91.113,.0,10.14)])
+    d["detours"]["miroirs"]=trace(trajet)
+    d["sondes"]["miroirs"]=11.05
+    cotes(d,"miroirs",dict(enumerate(y for x,y,z in trajet)))
+    d["detours"]["gloriette"]=trace([p(x,-9.137,.0) for x in
+                                      (226.,219.995,217.75,216.487,215.28,211.28)])
+    cotes(d,"gloriette",{0:1.,1:1.,2:1.134,3:1.281,4:1.281,5:1.281})
+
+
+def ailes_du_lac(d):
+    def p(s,x,z,y):
+        return 2610.+s*x,y,2690.+z
+    halte(d,"verriere_du_lac","La baie du séjour",
+          "Le salon relie deux chambres au quatrième niveau de l’aile est. La table est dressée de l’autre côté du jardin, au deuxième niveau.",
+          p(1,63.996,.041,23.436),p(1,93.997,.041,-.137),"Progressive 3 · L018 et extrapolation")
+    for s,nom in [(-1,"couvert"),(1,"chambres_du_lac")]:
+        ligne=[(.0,81.714),(20.41,81.714),(39.724,81.714),(39.724,60.),
+               (39.724,34.162),(39.724,28.8015),(44.99,28.8015),(46.866,28.8015),
+               (50.,28.8015),(54.,28.8015),(54.,26.581),(54.,16.743)]
+        h={i:10.14 for i in range(11)}
+        if s>0:
+            ligne.extend([(54.,14.924),(60.387,14.924),(60.387,16.743),(60.387,26.581),
+                          (60.387,28.417),(54.,28.417),(54.,26.581),(54.,16.743)])
+            h.update(dict.fromkeys(range(11,15),14.572))
+            h.update(dict.fromkeys(range(15,19),19.004))
+        debut=len(ligne)-1
+        ligne.extend([(54.,13.4),(54.,10.729),(54.,7.14)])
+        if s<0:
+            ligne.extend([(54.,.0),(54.,-9.),(54.,-21.832),(54.,-27.76),
+                          (57.4,-30.58),(60.615,-30.58),(60.615,-21.93),
+                          (60.615,-11.71),(60.615,-4.59),(60.615,3.876),(57.4,4.267)])
+        else:
+            ligne.extend([(54.,-3.617),(54.,-8.178),(52.27,-8.178),(52.27,-13.674),
+                          (52.27,-18.988),(52.27,-25.23),(52.27,-30.),(52.27,-8.178),
+                          (61.794,-8.178),(61.794,-13.674),(61.794,-18.988),(61.794,-25.23),
+                          (61.794,-30.),(61.794,-8.178),(64.78,-8.178),(64.78,.364),(63.996,.041)])
+        h.update(dict.fromkeys(range(debut,len(ligne)),14.572 if s<0 else 23.436))
+        d["detours"][nom]=trace([p(s,x,z,h[i]) for i,(x,z) in enumerate(ligne)])
+        d["sondes"][nom]=11.172
+        cotes(d,nom,h)
+    d["detours"]["sejour"]=trace([p(1,x,z,23.436) for x,z in (
+        (63.996,.041),(64.255,5.213),(61.387,5.638),(56.233,5.684),
+        (54.964,1.161),(54.981,-3.583),(59.877,-4.178),(63.816,-4.178),(63.996,.041))])
+    d["sondes"]["sejour"]=24.168
+    cotes(d,"sejour",23.436)
+
+
 def au_village(d):
     # Le chemin de la carte passe par le centre du puits. Dans le jeu
     # les dalles le contournent par le sud en suivant le bord de la margelle.
@@ -300,6 +409,13 @@ def au_village(d):
         _,x,z,_,_,a=d["batiments"][i]
         d["detours"][cle]=[q(u,v) for u,v in points]
         d["sondes"][cle]=21.26
+
+
+class Detours(dict):
+    """Le numéro d'un chemin dépend de sa place dans l'ordre des relevés."""
+    def __setitem__(self,cle,valeur):
+        if cle in self: raise ValueError(f"Nom de détour déjà employé · {cle}")
+        super().__setitem__(cle,valeur)
 
 
 def completer(d):
@@ -341,8 +457,8 @@ def completer(d):
     d["voies"][14]=[[1342.,-2908.427],[1347.793,-2910.49],[1349.47,-2911.797],*v[v.index([1357.,-2912.]):]]
     d["voies"][20]=[[963.,-2766.],[963.,-2722.],[963.,-2707.],[961.81,-2699.],
                     [961.81,-2694.],[961.81,-2688.69],[961.81,-2685.],[961.81,-2683.]]
-    d["detours"]={"balcon":[[round(x,4),round(z,4)] for x,y,z in
-                             [vire(j/72.) for j in range(73)]+[VIRE]]}
+    d["detours"]=Detours(balcon=[[round(x,4),round(z,4)] for x,y,z in
+                             [vire(j/72.) for j in range(73)]+[VIRE]])
     quai_usco(d)
     d["poses"][25]=[2610.,10.14,2759.562,2610.,2682.,.267]
     d["poses"][26]=[2610.,1.431,2911.863,2610.,2687.,.06]
@@ -384,6 +500,9 @@ def completer(d):
     salons_du_lac(d)
     d["detours"]["greve"]=[[1892.25,float(z)] for z in range(2631,2830,9)]
     d["sondes"]["greve"]=2.199
+    escalier_de_yofel(d)
+    ailes_du_lac(d)
+    miroirs(d)
     for k in (0,4):
         vus=set()
         for station in d["stations"]:
