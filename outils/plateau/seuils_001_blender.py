@@ -13,6 +13,7 @@ sys.path.insert(0, str(ICI))
 
 from ensembles_blender import preparer, livrer
 import cour_ferme
+import rue_commerces
 from lointain_logis import relief
 from bati_formes import Facade
 from interieurs_001_blender import cercle, profil, cadre, losange, flamme
@@ -230,6 +231,9 @@ OUVRAGES = {
     "ferme": cour_ferme.ferme,
     "grange": cour_ferme.grange,
     "ecurie": cour_ferme.ecurie,
+    "auberge": rue_commerces.auberge,
+    "armurerie": rue_commerces.armurerie,
+    "occasion": rue_commerces.occasion,
 }
 
 

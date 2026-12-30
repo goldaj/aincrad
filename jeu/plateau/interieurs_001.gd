@@ -161,6 +161,16 @@ static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 	mat.set_shader_parameter("bruit",bruit)
 	mat.set_shader_parameter("lieu",LIEUX.find(d.ambiance))
 	if d.has("centre"): mat.set_shader_parameter("origine_piece",Vector3(d.centre[0],d.centre[1],d.centre[2]))
+	if d.has("eclats"):
+		var g:Array=d.eclats.gabarit
+		var r:Array=d.eclats.rythmes
+		var u:Array=d.eclats.ouvertures
+		mat.set_shader_parameter("dimensions_rue",Vector4(g[0],g[1],g[2],g[3]))
+		mat.set_shader_parameter("rythme_rue",Vector4(r[0],r[1],r[2],r[3]))
+		mat.set_shader_parameter("jours_rue",Vector4i(int(u[0]),int(u[1]),int(u[2]),int(u[3])))
+		if d.eclats.has("foyer"):
+			var feu:Array=d.eclats.foyer
+			mat.set_shader_parameter("foyer_rue",Vector3(feu[0],feu[1],feu[2]))
 	if d.ambiance=="fer":
 		mat.set_shader_parameter("inscriptions",load(DOSSIER+"inscriptions.png"))
 	elif d.ambiance=="douve":
@@ -261,14 +271,47 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 		var geometrie:Mesh=uniques[nom]
 		uniques.erase(nom)
 		# Une même ressource reste occultable et éclairée séparément dans chaque travée.
-		for pose:Array in modeles[nom]:
+		var pivots:Array=p.plan.get("pivots",{}).get(nom,[])
+		if not pivots.is_empty() and pivots.size()!=modeles[nom].size():
+			push_error("Réglage incomplet de "+p.site+" · "+nom)
+			continue
+		var rayon:=0.
+		if not pivots.is_empty():
+			var limite:=geometrie.get_aabb()
+			rayon=limite.get_center().length()+limite.size.length()*.5
+		for i:int in modeles[nom].size():
+			var pose:Array=modeles[nom][i]
 			var objet:=MeshInstance3D.new()
 			objet.mesh=geometrie
 			objet.material_override=p.surface
+			if not pivots.is_empty():
+				var v:Array=pivots[i]
+				objet.set_instance_shader_parameter("pivot_local",Vector4(v[0],v[1],v[2],v[3]))
+				objet.custom_aabb=AABB(-Vector3.ONE*rayon,Vector3.ONE*(2.*rayon))
 			objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 			objet.transform=Transform3D(Basis(Vector3.UP,-pose[3]),Vector3(pose[0],pose[1],pose[2]))
 			p.salle.add_child(objet)
 	p._coque(uniques)
+
+static func charger_lieu(p:Node3D,cle:String,d:Dictionary) -> bool:
+	p.dossier=DOSSIER
+	var lots:=[cle]
+	if d.has("mobilier"): lots.append(String(d.mobilier))
+	for nom:String in lots: p._preparer(nom)
+	for nom:String in lots: p._charger(nom,true)
+	if not p.banques.has_all(lots):
+		for nom:String in lots:p.banques.erase(nom)
+		return false
+	if d.has("mobilier"):
+		var serie:Dictionary=p.banques[d.mobilier]
+		var attendu:Dictionary=d.series
+		if serie.size()!=attendu.size() or not serie.has_all(attendu.keys()):
+			push_error("Banque de séries incomplète · "+cle)
+			for nom:String in lots:p.banques.erase(nom)
+			return false
+		p.banques[cle].merge(serie)
+		p.banques.erase(d.mobilier)
+	return true
 
 func entrer(p:Node3D,id:int) -> void:
 	if acces[id].has("autre_cote"):
@@ -276,9 +319,7 @@ func entrer(p:Node3D,id:int) -> void:
 		return
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
-	p.dossier=DOSSIER
-	p._charger(cle,true)
-	if not p.banques.has(cle):
+	if not charger_lieu(p,cle,d):
 		p.dossier="res://art/passages/"
 		p.jeu.interface.hud.avis("Intérieur indisponible    ·    Vérifie les fichiers du jeu")
 		return

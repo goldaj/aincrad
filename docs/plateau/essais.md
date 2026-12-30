@@ -2,6 +2,36 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Armurerie et magasin d’occasion · 30 décembre 2026
+
+**Décision à vérifier.** Les [deux devantures du 001](passages.md#armurerie-des-petites-rues) doivent rester reconnaissables depuis la rue et depuis le comptoir. Conserver une allée traversante dans la brocante et une vue oblique dégagée sur les armes croisées. Lot `decors/001-interieurs` issu de `41fb65bb`. Changements limités au 001, à ses outils, à ses banques de porches et à sa documentation. Les modèles se refont avec [les commandes des intérieurs](../../outils/README.md#ouvrir-un-intérieur-du-001).
+
+| Contrôle PC | Observation |
+|---|---|
+| Banc des deux commerces en Équilibré | 232 contrôles sans écart. Appuis des 19 repères et des 59 cadrages, rampes, banques, séries et réglages de pivots |
+| Jeu complet à 30 Hz de simulation, `--lieu=armurerie,occasion --cadre=tout` | 357 contrôles sans écart. 253,68 m à pied dans l’armurerie puis deux sens sous l’horloge et deux niveaux du magasin pour 630,60 m cumulés. Trois portes, plans, mini-carte, mouvements de caméra, reprise de la marche et libération |
+| Rendu Forward+ en 1 280 × 720, profil Équilibré | Rue, arrivée, revers, deux vues depuis la galerie, objets proches. Deux prises du cadran au même point au crépuscule, lanterne éteinte. Les aiguilles avancent à des vitesses différentes, le poids change de côté et les deux roues voisines tournent en sens opposés |
+| Contrôle court commun avec les plans | 202 vérifications sans écart |
+
+**Corrections.** Les flammes saturées ont été reprises et les braises séparées. La poutre qui traversait l’écu depuis la galerie est cintrée. Le parcours d’essai finit son virage sur le palier. Le volume de la hotte est repris dans la sellerie, équipée de peaux plissées et d’outils sur les tables. Dans l’autre boutique, les tapis ont reculé pour dégager le virage, l’éclairage a baissé au droit de la porte et l’axe d’une vue sur les poteries s’écarte du poteau. Les deux compositions prolongent le bâti du jeu. Sans cadrage intérieur fourni, aucune correspondance exacte avec un plan de l’animé n’est revendiquée.
+
+**Limites.** La fréquence fixée sert au déplacement reproductible. Elle ne donne aucune cadence réelle. Ni essai physique au casque, ni mesure Max, ni validation du propriétaire sur ces intérieurs. La 0.7.0 distribuée n’inclut pas ce lot.
+
+## Auberge de la Cité du Départ · 30 décembre 2026
+
+**But.** Donner de la profondeur à la [façade au croissant](passages.md#auberge-de-la-cité-du-départ) sans laisser les trois niveaux se confondre. Il n’existe pas de vue d’animé attribuée à ces chambres dans le corpus consulté. Le point de comparaison est ici la façade dans la rue et la lecture du même axe de l’autre côté du vitrage. Le hall, les usages des chambres et la verrière relèvent de la création.
+
+**Problèmes observés et reprises.** La première version ne montrait que les maisons derrière le balcon. La venelle, la chaussée et les arbres manquaient. La nouvelle vue utilise les mêmes données de bâtiments, les deux masques de terrain et les plantations du plateau. Les matériaux discrets étaient interpolés sur le grand sol, d’où des stries alternant bois, herbe et pierre à l’horizon. L’indice est maintenant constant par triangle. L’examen de près a aussi fait déplacer la tablette qui masquait les clés, redimensionner le fourneau et reprendre les sièges du buffet. La lumière de la verrière reprend le quadrillage et les anneaux du lustre. Les projections des fenêtres et les ombres d’arbres sont des approximations locales. Le contrôle final inclut le journal des erreurs de compilation de la carte graphique.
+
+| Contrôle sur PC | Résultat |
+|---|---|
+| [Pièce isolée](../../outils/plateau/controle_interieurs_001.gd), profil Équilibré | 126 contrôles, aucun écart. Deux volées, 17 repères, 34 vues et intégration des deux banques |
+| [Jeu complet](../../outils/plateau/verifier_acces_001.gd), fréquence de simulation fixée à 30 Hz | 195 contrôles, aucun écart. 652,83 m à pied, les huit chambres à l’aller et au retour, plan, vol, retour au sol et libération |
+| Godot 4.8, Forward+, GTX 1070, Équilibré, 1 280 × 720 | 38 vues dans le jeu, dont la rue, l’arrivée et le plan. Relecture de six vues au crépuscule sans lanterne |
+| [Source de fabrication](../../outils/plateau/interieur_auberge.py) | 66 formes réutilisées pour 330 poses. 33 013 644 octets de volumes et 21 740 716 octets de séries. Une seule source Blender |
+
+Les 30 Hz servent à la reproductibilité de la marche. Le débit réel, Ultra et le casque physique ne sont pas mesurés. Au-delà des fenêtres, les arbres sont repris dans un rayon de 191 m et le sol est tangent au seuil. Les maillages de l’horizon restent plus simples que dans la rue. Cette passe n’ajoute aucune distribution.
+
 ## La ferme et ses dépendances · 30 décembre 2026
 
 **Décision.** Conserver [les trois bâtiments sur leur cour](passages.md#ferme-à-lest-de-tolbana) et charger chaque maison au seuil. Les volumes, les ouvertures et les accessoires de la ferme ont été examinés dans Godot 4.8 sur PC, profil Équilibré à 1 280 × 720 sur GTX 1070. La vérification s’appuie sur les indications du roman. Le dossier du premier plateau contient 57 images à cette date, sans cadrage de ces intérieurs. Aucune concordance d’image n’est revendiquée.

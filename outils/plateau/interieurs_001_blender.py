@@ -24,6 +24,9 @@ RECETTES = {
     "ferme": ("Ferme001", "interieur_ferme"),
     "grange": ("Grange001", "interieur_ferme"),
     "ecurie": ("Ecurie001", "interieur_ferme"),
+    "auberge": ("Auberge001", "interieur_auberge"),
+    "armurerie": ("Armurerie001", "interieur_armurerie"),
+    "occasion": ("Occasion001", "interieur_occasion"),
 }
 
 
@@ -74,6 +77,21 @@ class Interieur:
         if pose in positions:
             raise ValueError(f"Doublon dans {nom} en {pose}")
         positions.append(pose)
+
+    def mouvement(self, modele, position, angle, reglage, façonner, *args, **kw):
+        """Une série rigide pivote autour de son origine locale, sans déplacer les appuis.
+        Réglage par pose en tours par heure, amplitude et phase en radians, axe local Z ou Y.
+        L'amplitude nulle donne une rotation continue. La pulsation signée pilote le sens.
+        """
+        tours, amplitude, phase, axe = reglage
+        if not (int(tours) == tours and tours and 0 <= amplitude <= tau and axe in ("y", "z")):
+            raise ValueError(f"Mécanisme invalide {modele}")
+        nom = "Serie" + modele + "_0"
+        self.serie(modele, position, angle, façonner, *args, **kw)
+        pivots = self.plan.setdefault("pivots", {}).setdefault(nom, [])
+        if len(pivots) + 1 != len(self.plan["series"][nom]):
+            raise ValueError(f"Série mêlant poses fixes et mobiles {modele}")
+        pivots.append([tours, amplitude, phase, 1 if axe == "y" else 0])
 
     def piece(self, x, z, l, d, nom="", *, y=0.0, etiquette=None, sol=True):
         self.plan["pieces"].append([x, z, l, d, y])
@@ -284,6 +302,20 @@ def exemplaires(objets, plan):
                 o.name = f"{nom}_pose_{j:02d}"
             o.location = (x, -z, y)
             o.rotation_euler.z = -angle
+            if nom in plan.get("pivots", {}):
+                pivots = plan["pivots"][nom]
+                if len(pivots) != len(poses):
+                    raise ValueError(f"{nom} · pose sans pivot")
+                tours, amp, phase, axe_y = pivots[j]
+                o["Tours par heure"] = tours
+                o["Amplitude (rad)"] = amp
+                o["Phase (rad)"] = phase
+                o["Axe local du jeu"] = "Y" if axe_y else "Z"
+                depart = amp * sin(phase) if amp else phase
+                if axe_y:
+                    o.rotation_euler.z += depart
+                else:
+                    o.rotation_euler.y = -depart
         source["Nombre d’exemplaires"] = len(poses)
 
 
@@ -308,10 +340,23 @@ def fabriquer(cle, sortie):
     xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
     zmin = min(z - d / 2 for x, z, l, d, y in p["pieces"])
     zmax = max(z + d / 2 for x, z, l, d, y in p["pieces"])
+    # Une grande maison peut isoler les séries dans un deuxième GLB. Les poses Blender
+    # et les emprises restent dans le même référentiel, et la banque suit la vie de la pièce.
+    banques = {cle: objets}
+    if "mobilier" in p:
+        nom = p["mobilier"]
+        if nom != cle + "_series" or not p.get("series"):
+            raise ValueError(f"Nom ou contenu de la banque de mobilier invalide pour {cle}")
+        banques = {
+            cle: [o for o in objets if o.name not in p["series"]],
+            nom: [o for o in objets if o.name in p["series"]],
+        }
+        if len(banques[nom]) != len(p["series"]):
+            raise ValueError(f"Série manquante pour {cle}")
     livrer(
         scene,
         "interieurs_001",
-        {cle: objets},
+        banques,
         ((xmin + xmax) / 2, -(zmin + zmax) / 2, 3.0),
         max(xmax - xmin, zmax - zmin) * 0.91,
         masques=("Appuis",),

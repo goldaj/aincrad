@@ -90,7 +90,26 @@ vec3 marbre(vec3 point,vec3 n,vec3 r) {
 	return fond;
 }
 
+#include "res://plateau/vitrines_001.gdshaderinc"
+
+// Pièces rigides indépendantes. La période des tours entiers coïncide avec la reprise de TIME.
+// x = tours par heure, y = amplitude du balancier, z = phase, w = axe de la pièce.
+instance uniform vec4 pivot_local = vec4(.0);
+
 void vertex() {
+	if(pivot_local.x!=.0) {
+		float angle=pivot_local.x*(TIME/3600.)*TAU+pivot_local.z;
+		if(pivot_local.y>.0)angle=pivot_local.y*sin(angle);
+		float ca=cos(angle),sa=sin(angle);
+		mat2 rotation=mat2(vec2(ca,sa),vec2(-sa,ca));
+		if(pivot_local.w>.5) {
+			VERTEX.zx=rotation*VERTEX.zx;
+			NORMAL.zx=rotation*NORMAL.zx;
+		} else {
+			VERTEX.xy=rotation*VERTEX.xy;
+			NORMAL.xy=rotation*NORMAL.xy;
+		}
+	}
 	regard_local=(inverse(MODEL_MATRIX)*vec4(CAMERA_POSITION_WORLD,1.)).xyz;
 	ici=VERTEX;
 	normale=NORMAL;
@@ -104,7 +123,21 @@ void vertex() {
 		VERTEX.y+=sin(TIME*.817+ici.x+ici.z)*.156;
 		VERTEX.x+=sin(TIME*.572+ici.z)*.073;
 	}
-	if(couche==26.) {
+	if(lieu==4&&couche==26.&&foyer_rue.y>.0){
+		vec3 t=ici-foyer_rue;
+		float germe=fract(sin(dot(floor(ici.xz*7.),vec2(44.,81.)))*137.139);
+		float phase=9.291*t.z+13.743*t.x;
+		float v=sin(TIME*5.673+phase);
+		if(ici.y>1.61&&ici.y<2.11){
+			float a=fract(TIME*(.741+.354*germe)+t.y);
+			VERTEX.y+=a*.909-.492;
+			VERTEX.xz+=a*vec2(.113*cos(phase+TIME*4.771),.136*v);
+		}else{
+			float pointe=smoothstep(.011,.454,t.y);
+			VERTEX.xz+=pointe*vec2(.073*v,.069*cos(TIME*7.973+phase));
+			VERTEX.y+=pointe*(.137*v+.074*sin(TIME*8.373+phase));
+		}
+	}else if(couche==26.) {
 		float vague=sin(TIME*5.2+ici.x*2.9+ici.z*2.3);
 		float pointe=clamp(UV2.y,0.,1.95);
 		VERTEX.xz+=pointe*vec2(.055*vague,.038*sin(TIME*6.02+ici.x*4.4));
