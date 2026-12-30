@@ -21,10 +21,12 @@ PROFILS = {
         (.002,1.,1.), (.031,.899,.996), (.057,.745,.91), (.096,.587,.67),
         (.16,.484,.46), (.26,.382,.285), (.38,.324,.11), (.52,.257,.038),
         (.68,.189,0.), (.817,.151,0.), (.94,.092,0.), (1.,.049,0.)],
+    # La lèvre reste fine. Le profil de la vasque ne se resserre en tige
+    # qu’une fois les deux rangs d’arcades dégagés, vers l’amont du jet.
     "Sources": [
-        (.002,1.,1.), (.038,.831,.946), (.097,.679,.743), (.162,.576,.54),
-        (.244,.47,.304), (.335,.363,.156), (.45,.238,.061), (.566,.199,.018),
-        (.674,.147,0.), (.83,.076,0.), (.919,.043,0.), (1.,.008,0.)],
+        (.002,1.,1.), (.018,.827,.992), (.038,.607,.967), (.069,.411,.921),
+        (.107,.303,.796), (.197,.202,.59), (.318,.153,.343), (.464,.124,.153),
+        (.623,.104,.046), (.781,.087,0.), (.896,.054,0.), (1.,.008,0.)],
     "Verger": [
         (.002,1.,1.), (.053,.834,.965), (.076,.655,.921), (.13,.57,.745),
         (.228,.508,.514), (.306,.449,.25), (.426,.425,.148), (.523,.33,.083),
@@ -147,29 +149,30 @@ def aqueduc(o,p,cercle,fin):
     """Deux rangs d'archivoltes prolongent les arcades du jardin des Sources."""
     cercle(4,.586,"62b6ac",CUIVRE,.17)
     cercle(7,.589,IVOIRE,GRÈS,.187)
-    cercle(10,.729,"5e9f9e",CUIVRE,.381)
+    cercle(10,.353,"5e9f9e",CUIVRE,.214)
     if fin:
         cercle(9,.276,OR,LAITON,.26)
         cercle(5,.221,"e2cd99",LAITON,.144)
     n=16
+    portee=3.12
     for i in range(n):
         a=tau*i/n
-        q=p(7,a)-Y*5.36
+        q=p(7,a)-Y*portee
         console=[p(1,a),p(2,a)-Y*.364,p(3,a)-Y*1.31,p(4,a)-Y*2.11,
-                 p(5,a)-Y*3.21,p(6,a)-Y*3.77,q,p(9,a)-Y*1.42,p(11,a)-Y*.069]
-        arceau(o,console,[.173,.539,.874,1.04,1.3,1.21,.87,.738,.363],
+                 p(5,a)-Y*2.39,p(6,a)-Y*2.67,q,p(9,a)-Y*.874,p(11,a)-Y*.069]
+        arceau(o,console,[.107,.327,.564,.866,1.067,1.156,.78,.521,.264],
                "c7d7c7",GRÈS,7 if fin else 5)
         o.fut(q+Y*.52,p(7,a),.746,1.376,"efdbb1",GRÈS,9 if fin else 5)
         o.fut(q+Y*1.13,q-Y*.74,1.358,.942,"609b9d",CUIVRE,10 if fin else 6)
-        o.fut(q-Y*.74,q-Y*2.39,.811,.052,OR,LAITON,9 if fin else 5)
+        o.fut(q-Y*.74,q-Y*1.67,.811,.052,OR,LAITON,9 if fin else 5)
         m=15 if fin else 7
-        arc=[p(7,a+tau*j/(m*n))-Y*(5.36-4.54*sin(pi*j/m)**.637) for j in range(m+1)]
-        o.courbe(arc,.629,IVOIRE,GRÈS,6 if fin else 4,lisser=True)
+        arc=[p(7,a+tau*j/(m*n))-Y*(portee-2.51*sin(pi*j/m)**.637) for j in range(m+1)]
+        o.courbe(arc,.492,IVOIRE,GRÈS,6 if fin else 4,lisser=True)
         if fin:
             o.courbe([v-Y*.546 for v in arc],.212,OR,LAITON,6)
             arceau(o,[v-Y*h for v,h in zip(console[2:],[.886,1.1,1.32,1.28,.97,.77,.397])],
                      [.13,.14,.18,.21,.286,.21,.116],"68bfc2",CUIVRE,6)
-            arriere=[p(5,a+tau*j/(12*n))-Y*(3.28-2.85*sin(pi*j/12)**.788) for j in range(13)]
+            arriere=[p(5,a+tau*j/(12*n))-Y*(2.44-1.99*sin(pi*j/12)**.788) for j in range(13)]
             o.courbe(arriere,.367,"558592",CUIVRE,7)
             o.boule(arc[m//2]-Y*.393,(.683,.844,.652),"ffdf82",LAMPE,8,5)
 

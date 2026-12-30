@@ -90,7 +90,8 @@ def jardin(o,sol,nom,d,fin):
                 o.boule(a+Y*1.742,(.207,.257,.207),"fff1b7",LAMPE,9,5)
     # Les disques sont des ornements en volume. Un ou deux croissants
     # ouverts sont visibles suivant le côté de l'observateur.
-    angles={"Sources":[.36,pi*.475,2.77],"Astronome":[1.98,5.6],"Verger":[.6,3.8]}
+    # Aux Sources, les deux pendants se replient sous le parapet nord.
+    angles={"Sources":[-.67,pi*.475,pi+.67],"Astronome":[1.98,5.6],"Verger":[.6,3.8]}
     for i,a in enumerate(angles[nom]):
         if nom=="Sources" and i==1:
             # Le déversoir est surmonté par l’astre libre de la prairie.
@@ -103,7 +104,7 @@ def jardin(o,sol,nom,d,fin):
         # Deux consoles relient le médaillon au bandeau, de chaque côté
         # du déversoir. Les attaches ne dépassent jamais la margelle.
         for s in (-1,1):
-            attache=p+u*s*(R*.42)-v*.518+Y*.902
+            attache=p+u*s*(R*.42)-v*.518+Y*(1.598 if nom=="Sources" else .902)
             cible=centre-v*.129+u*s*(R*.42)
             o.courbe([attache,attache+v*1.163-Y*.224,cible-v*.176,cible+v*.15],
                      [.339,.316,.25,.367],"7a8476",CUIVRE,6)

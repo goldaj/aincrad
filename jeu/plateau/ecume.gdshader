@@ -71,8 +71,18 @@ void fragment() {
 		opacite=(1.-smoothstep(.16,1.,rayon))*(.227+.462*mousse+ride*.298);
 		if (site==0) {
 			float effiloche=texture(bruit,UV*3.747+vec2(.07,-.113)*temps).r;
-			opacite=(1.-smoothstep(.05,.96,rayon+.146*(n-.5)))*(.213+.176*mousse+.174*ride+.117*effiloche);
-			teinte=mix(vec3(.762,.922,.976),vec3(.945,.741,.559),soir);
+			// La lèvre et le courant de l'anse allongent le sillage selon
+			// le grand axe du bassin, quelle que soit la direction du regard.
+			vec2 ecart=monde.xz-MODEL_MATRIX[3].xz;
+			vec2 nappe=vec2(dot(ecart,vec2(.8727,-.4882))/37.07,dot(ecart,vec2(.4882,.8727))/11.3);
+			rayon=length(nappe);
+			ride=.5+.5*cos(rayon*31.7-temps*4.92+5.73*n);
+			float ondes=rayon+.147*(n-.5)+.098*(effiloche-.493);
+			float couronne=.5+.5*cos(rayon*56.1-temps*2.39+5.517*effiloche+2.18*n);
+			opacite=(1.-smoothstep(.029,.84,ondes))*(.063+.104*mousse+.193*ride+.129*effiloche);
+			opacite+=.371*(1.-smoothstep(.052,.254,ondes));
+			opacite+=.164*smoothstep(.32,.68,couronne+.17*effiloche)*(1.-smoothstep(.24,.91,ondes));
+			teinte=mix(vec3(.762,.922,.976),vec3(1.083,.886,.723),soir);
 		}
 	} else if (effet==1) {
 		float vie=smoothstep(.0,.239,age)*(1.-smoothstep(.38,.998,age));
@@ -84,12 +94,19 @@ void fragment() {
 		float r=length(q);
 		float k=(r-.666)*7.236;
 		vec3 spectre=vec3(smoothstep(.363,.731,k),1.-smoothstep(.057,.438,abs(k-.527)),1.-smoothstep(.261,.5,k));
-		teinte=mix(vec3(.114,.112,.138),vec3(.32,.204,.039),soir)+1.233*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.176);
-		opacite=.393*(1.-smoothstep(.126,.506,abs(k-.5)))*smoothstep(-.259,.648,-q.x+.542)
+		teinte=mix(vec3(.114,.112,.138),vec3(.32,.204,.039),soir)+1.176*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.264);
+		opacite=.379*(1.-smoothstep(.126,.506,abs(k-.5)))*smoothstep(-.259,.648,-q.x+.542)
 				*(1.-smoothstep(.841,1.,UV.y))*(.797+.32*n);
-		opacite*=.113+.887*smoothstep(.031,.358,q.y+.957);
+		opacite*=(.113+.887*smoothstep(.031,.358,q.y+.957))*(1.-.91*smoothstep(.039,.597,q.x));
 		float irise=(1.-smoothstep(.14,1.091,abs(k-.5)))*smoothstep(-.43,.626,-q.x+.566);
-		opacite+=.058*irise*(1.-smoothstep(.662,.995,UV.y));
+		teinte+=vec3(.37,.218,.019)*smoothstep(.611,.93,q.y+1.)*soir;
+		// La lumière se rediffuse sur les gouttelettes au croisement
+		// de la nappe et de l'arc. La zone suit le jet en vue oblique.
+		float entrelacs=exp(-length((monde.xz-vec2(-844.1,1689.07))*.086));
+		float poudre=exp(-2.87*abs(k-.546))*(.403+.597*entrelacs);
+		teinte+=vec3(1.372,.916,.087)*entrelacs*soir;
+		opacite+=.142*poudre*soir*(1.-smoothstep(.801,.999,UV.y));
+		opacite+=.048*irise*(1.-smoothstep(.662,.995,UV.y));
 	} else if (effet==8) {
 		// La brume de choc diffuse le jour sur les deux berges. Les
 		// petits remous sont fixes dans le monde, le grand panache respire.
@@ -103,7 +120,7 @@ void fragment() {
 		teinte*=.699+.21*sens+.28*grain+.546*bouillonnement;
 		float arc=exp(-length(vec2((p.x+.244)*21.74,(p.y-.081)*12.75)));
 		teinte+=vec3(1.862,1.079,.243)*arc*soir;
-		opacite=(voile*.094+bouillonnement*.037+.287*arc)*(.846+.256*grain)*lointain;
+		opacite=(voile*.147+bouillonnement*.067+.287*arc)*(.846+.256*grain)*lointain;
 		float y = monde.y-MODEL_MATRIX[3].y;
 		opacite*=smoothstep(.27,8.75,y)*(1.-smoothstep(8.67,20.216,y));
 	} else if (effet==7) {
@@ -116,8 +133,8 @@ void fragment() {
 		float rayons=sin(d*76.-2.4*temps+.98*etincelle);
 		float glisse=smoothstep(.551,.923,.47*etincelle+.541*bris+.036*rayons);
 		float lueur=pow(glisse,2.1)*.551+.022*glisse;
-		teinte=mix(vec3(.976,1.47,1.655),vec3(3.43,1.546,.382),soir);
-		opacite=voile*(1.+soir)*lueur;
+		teinte=mix(vec3(.976,1.47,1.655),vec3(3.75,1.316,.337),soir);
+		opacite=voile*(1.-.58*soir)*lueur;
 		vec2 aval=vec2(dot(monde.xz-MODEL_MATRIX[3].xz,vec2(.858,-.514)),dot(monde.xz-MODEL_MATRIX[3].xz,vec2(.514,.858)));
 		float courant=texture(bruit,aval*vec2(.031,.271)+vec2(.045,-.032)*temps).r;
 		float soleil_eau=exp(-.048*abs(aval.x+29.))*(1.-smoothstep(8.,21.,abs(aval.y)));
@@ -133,7 +150,11 @@ void fragment() {
 		opacite+=(soleil_eau*(.021+.118*fil)*ciel+.131*aureole*(.476+grain)+orbe*.384)*soir*(1.-smoothstep(.296,.48,d));
 		teinte+=vec3(.53,.386,.217)*orbe;
 		float froissement=(.006+.042*courant)*(.283+.717*pas)*houle;
-		opacite+=froissement*voile;
+				opacite+=froissement*voile;
+		vec2 sillage=monde.xz-vec2(-842.69,1689.07);
+		float versant=smoothstep(3.,39.,-sillage.x+.183*sillage.y);
+		float centre=1.-smoothstep(9.,42.,length(sillage));
+		opacite*=mix(1.,.186+.413*versant+.064*centre+.435*aureole,soir);
 	} else if (effet==5) {
 		vec2 q=p*14.19;
 		float r=length(q);

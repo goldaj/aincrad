@@ -7,6 +7,7 @@ uniform sampler2D profondeur : hint_depth_texture, filter_nearest, repeat_disabl
 uniform sampler2D scene : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
 #include "res://plateau/reflets_fleches.gdshaderinc"
+#include "res://plateau/plan_jardin.gdshaderinc"
 uniform vec2 pile = vec2(-1302.,1677.9);
 uniform vec3 flamme = vec3(-848.,70.073,1685.8);
 
@@ -82,9 +83,14 @@ vec3 crepuscule(vec3 oeil, vec3 r, float jour, float couchant) {
 	ciel += vec3(.121,.079,.023)*traine;
 	ciel *= mix(vec3(.796,.831,.911),vec3(.91,.814,.737),jour);
 	ciel = bancs(ciel,oeil,r,jour,d);
-	float orage=(1.-smoothstep(.21,.813,jour))*smoothstep(.067,.357,h+.261*(masse-.5));
-	ciel=mix(ciel,vec3(.013,.016,.023)+vec3(.028,.023,.028)*(.54*b+.46*d),orage*.826);
+	float orage=(1.-smoothstep(.137,.83,jour))*smoothstep(.071,.386,h+.267*(masse-.5)+.172*(c-.481));
+	ciel=mix(ciel,vec3(.013,.016,.023)+vec3(.028,.023,.028)*(.54*b+.46*d),orage*.741);
+	// La lumière qui traverse les nuages effiloche la limite du banc sombre.
+	float trouee=smoothstep(.316,.747,.364*a+.31*b+.24*c+.086*d);
+	float cirrus=smoothstep(.374,.81,.466*fil+.367*c+.167*d);
+	ciel+=vec3(.113,.041,.016)*orage*(.151+.782*trouee+.547*cirrus);
 	ciel*=vec3(1.141,1.086+.046*jour,1.13-.498*jour);
+	ciel*=mix(vec3(1.),vec3(1.08,.835,.79),smoothstep(.107,.661,jour)*.598);
 	float etincelle=smoothstep(.296,.739,couchant)*exp(-9.67*abs(h-.087));
 	ciel+=vec3(.205,.083,.012)*etincelle;
 	float sillon = r.y-.088-.019*r.x+.049*r.z+.0139*a;
@@ -220,15 +226,16 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	float bord_bassin = (1.-smoothstep(.071,.112,abs(p.y-1.63)))*(1.-smoothstep(.953,1.008,min(length(grand),length(petit))));
 	float ecart_eau = p.x+881.45-.43*(p.z-1693.8);
 	float braise = exp(-.081*abs(ecart_eau));
-	vec3 ambre_eau = mix(vec3(.013,.029,.026),vec3(.423,.102,.017),braise);
-	float impact = (1.-smoothstep(3.,43.,length((p.xz-vec2(-842.69,1689.07))*vec2(.822,1.1))));
-	vec3 eau = mix(ambre_eau,vec3(.281,.273,.245),impact*.98);
-	plan = mix(plan,eau*(.687+.51*ris)+.18*teinte,.91*bord_bassin);
-	plan += vec3(1.01,.71,.276)*bord_bassin*scintille*(.077+1.24*braise+impact*.28);
+	vec3 ambre_eau = mix(vec3(.013,.029,.026),vec3(.474,.121,.023),braise);
 	vec2 centre_remous = p.xz-vec2(-842.69,1689.07);
-	float remous = length(centre_remous+vec2(.347,1.52)*(vague-.529));
+	vec2 clapot = vec2(dot(centre_remous,vec2(.8727,-.4882)),dot(centre_remous,vec2(.4882,.8727)));
+	float impact = (1.-smoothstep(3.,38.,length(clapot*vec2(.919,1.793))));
+	vec3 eau = mix(ambre_eau,vec3(.162,.183,.16),impact*.93);
+	plan = mix(plan,eau*(.687+.51*ris)+.18*teinte,.91*bord_bassin);
+	plan += vec3(1.01,.71,.276)*bord_bassin*scintille*(.034+.98*braise+impact*.086);
+	float remous = length(clapot*vec2(.71,2.074)+vec2(.69,1.73)*(vague-.529));
 	float blanc = .5+.5*cos(remous*1.094-1.84*TIME+3.516*ris+4.41*ombre);
-	plan += vec3(.158,.182,.171)*bord_bassin*impact*(.29+.62*blanc)*smoothstep(3.,18.,remous);
+	plan += vec3(.158,.182,.171)*bord_bassin*impact*(.27+.92*blanc)*smoothstep(3.,18.,remous);
 	float embouchure=smoothstep(1.89,6.,abs(p.x-flamme.x))*(1.-smoothstep(7.,11.,abs(p.x-flamme.x)));
 	plan += .037*plateau*embouchure;
 	// Miroirs diffus tournés vers le bord du plateau.
@@ -296,7 +303,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	plan += vec3(.239,.061,.021)*devers*rase*plateau*(.345+.634*ris);
 	vec2 quai=p.xz-vec2(-874.,1660.);
 	float eclairage = exp(-.1*abs(quai.y+.609*quai.x+4.32*sin(quai.x*.077)));
-	plan+=vec3(.137,.091,.022)*smoothstep(.87,2.1,p.y)*(1.-smoothstep(2.4,4.6,p.y))*eclairage*filet_or;
+	plan+=vec3(.21,.127,.022)*smoothstep(.87,2.1,p.y)*(1.-smoothstep(2.4,4.6,p.y))*eclairage*filet_or;
 	float jardin = 1.-smoothstep(74.,101.,length(p.xz-vec2(-848.,1602.)));
 	float rebord = smoothstep(29.,64.,d)*smoothstep(58.,61.26,p.y)*(1.-smoothstep(61.72,62.577,p.y));
 	plan+=vec3(.247,.058,.014)*rebord*jardin*smoothstep(1642.,1675.,p.z);
@@ -305,6 +312,66 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	float brumeux = smoothstep(172.,394.,d)*(1.-smoothstep(1741.,1799.,p.z));
 	float parcelle=(1.-smoothstep(43.,54.,p.y))*smoothstep(2.,13.,p.y);
 	plan += vec3(.027,.033,.021)*brumeux*parcelle;
+	// La rive que l'on foule joue aussi dans le contre-jour. Le même
+	// contour découpe l'eau, le fin banc de sable et les cinq bouquets.
+	if(pres>.001){
+		vec2 local_m=p.xz-vec2(-864.,1889.);
+		vec2 extent=vec2(67.,44.);
+		float distance_rive=allees_jardin(local_m,extent,6)+.76*(fente-.5);
+		float bordure=abs(1.-length(local_m/extent))*44.;
+		float pied=1.-smoothstep(.15,.83,abs(distance_rive));
+		float ourlet=1.-smoothstep(.2,.83,bordure);
+		float bassin_haut=(1.-smoothstep(-.354,.134,distance_rive))*smoothstep(1.17,2.1,bordure);
+		float creux=exp(-.027*abs(local_m.x+19.+.346*local_m.y));
+		float veine=exp(-.064*abs(local_m.x+18.12+.396*local_m.y));
+		float filon=textureLod(bruit,bief*vec2(.153,.278)+vec2(.007,-.103)*TIME,niveau-2.37).r;
+		float prise=smoothstep(.417,.841,.628*ris+.372*vague+.317*(filon-.5));
+		float orpaillage=pow(prise,2.51);
+		vec3 cuivre=mix(vec3(.224,.077,.028),vec3(.972,.38,.089),creux);
+		cuivre*=.714+.281*ris+.355*vague;
+		cuivre+=vec3(2.047,1.596,.24)*veine*(.233+4.747*orpaillage);
+		cuivre+=vec3(.194,.11,.025)*creux*(.738+1.396*filon);
+		vec3 pelouse=vec3(.162,.143,.029)*(.487+1.011*fente);
+		pelouse*=mix(.389,1.23,smoothstep(-1.3,1.3,local_m.y-.11*local_m.x+9.92*ombre));
+		vec3 baie=mix(pelouse,cuivre,bassin_haut);
+		baie+=vec3(1.347,1.063,.387)*(.482+.688*creux)*(pied*.823+ourlet*.836);
+		plan=mix(plan,baie+.146*teinte,pres*smoothstep(29.,92.,d)*.942);
+	}
+	// Sur le miroir inférieur, un chemin d'éclats suit les vaguelettes.
+	// Les pinèdes restent lisibles de part et d'autre de l'embouchure.
+	float sillage=exp(-.029*abs(p.x+889.+.576*(p.z-1704.)));
+	float vent=textureLod(bruit,bief*vec2(.057,.318)+vec2(.013,.109)*TIME,niveau-2.41).r;
+	float soleil_rive=pow(smoothstep(.486,.932,.413*ris+.318*vent+.269*vague),2.6);
+	if(bord_bassin>.001){
+		plan+=bord_bassin*sillage*vec3(1.016,.498,.166)*(.031+3.46*soleil_rive);
+		plan+=vec3(.392,.178,.033)*bord_bassin*smoothstep(3.,16.,remous)*exp(-.026*remous)*scintille;
+		// La nappe retombe sur une zone de mousse diffuse. Les lames les
+		// plus brillantes se rassemblent à l'ouest, sous l'extrémité de l'arc.
+		float onde_ronde=1.-smoothstep(3.,28.,remous+6.41*(vent-.51));
+		float ecume_ronde=1.-smoothstep(.067,2.4,abs(remous-15.31+1.47*(vague-.38)));
+		float nage=exp(-.073*abs(p.x+882.9+.591*(p.z-1694.7)));
+		vec3 couchant=mix(vec3(.026,.031,.023),vec3(.571,.144,.024),nage);
+		couchant+=vec3(.983,.592,.174)*nage*(.031+2.99*soleil_rive);
+		vec3 choc=vec3(.189,.221,.186)*(.537+.583*vent+.681*blanc+.352*ecume_ronde);
+		choc+=vec3(2.662,2.117,1.324)*exp(-.311*remous)*(.712+.831*ris);
+		plan=mix(plan,mix(couchant,choc,onde_ronde),bord_bassin*smoothstep(34.,71.,d)*.647);
+		float arriere=1.-smoothstep(41.,123.,length(vec2(p.x+853.,p.z-1658.)));
+		float coteau_anse=smoothstep(3.,7.,p.y)*(1.-smoothstep(26.,38.,p.y));
+		plan=mix(plan,plan*vec3(.671,.526,.457)+vec3(.014,.007,.004),arriere*coteau_anse*smoothstep(73.,145.,d));
+		float impact_blanc=exp(-length(clapot*vec2(.048,.179)));
+		float chant=exp(-.129*abs(clapot.y+.596))*(1.-smoothstep(4.,54.,abs(clapot.x)));
+		float fard=exp(-.067*length((clapot+vec2(24.31,7.36))*vec2(.731,1.411)));
+		vec3 resac=vec3(.317,.327,.296)*chant+vec3(.571,.517,.427)*impact_blanc;
+		resac+=vec3(.618,.29,.071)*fard*(.597+1.482*soleil_rive);
+		plan+=resac*bord_bassin*smoothstep(15.,52.,d);
+	}
+	float paleur=smoothstep(105.,260.,d);
+	float marais=1.-smoothstep(.6,1.04,length((p.xz-vec2(-875.,1771.))*vec2(.0127,.0213)));
+	float cote=smoothstep(3.3,4.76,p.y)*(1.-smoothstep(6.31,7.88,p.y));
+	float traverse=exp(-abs(.058*(p.z-1773.)+.026*(p.x+864.)));
+	float nappe_feu=.138+.862*smoothstep(.367,.722,.342*ombre+.543*fente+.26*vent);
+	vec3 pollen=vec3(.161,.091,.029)*(.46+.874*vague);
+	plan+=(pollen*nappe_feu+vec3(.377,.241,.077)*soleil_rive)*marais*cote*traverse*paleur;
 	// Un trait d'or sur les deux fins entonnoirs voisins.
 	vec2 reflet_fanal=(p.xz-vec2(-950.62,1671.85))/vec2(31.,16.);
 	vec2 reflet_luciole=(p.xz-vec2(-993.65,1706.09))/vec2(36.1,21.76);
@@ -317,6 +384,16 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	plan=mix(plan,plan*.521+vec3(.026,.019,.021),ble*filet_or);
 	float ombrelle = (1.-smoothstep(41.,73.,length(vec2(p.x+826.,p.z-1642.))))*smoothstep(62.23,63.69,p.y);
 	plan = mix(plan,plan*vec3(.512,.456,.471)+vec3(.087,.033,.018),ombrelle*smoothstep(21.,66.,d));
+	// Derrière les flèches, une prairie humide prolonge le fil de cuivre
+	// sur la même ellipse que les plantations du jardin.
+	float prairie=(1.-smoothstep(.876,1.005,length(montee/vec2(98.,84.))))*smoothstep(61.27,61.64,p.y);
+	prairie*=(1.-smoothstep(62.49,63.85,p.y))*(1.-plateau);
+	float laque=exp(-.032*abs(p.x+844.1-.38*(p.z-1668.7)));
+	vec3 amont=vec3(.401,.071,.029)*(.625+.682*ris)+vec3(.858,.411,.026)*laque*(.406+1.123*scintille);
+	plan=mix(plan,.113*plan+amont,prairie*smoothstep(52.,111.,d)*.873);
+	float cloche=smoothstep(62.17,64.16,p.y)*(1.-smoothstep(40.,66.,length(montee-vec2(11.,54.))));
+	float reflet_vif=clamp(-normale.x*.719+normale.y*.276+normale.z*.437,0.,1.);
+	plan+=cloche*smoothstep(47.,101.,d)*vec3(.509,.262,.127)*pow(reflet_vif,4.);
 	// Herbes de la corniche, alternance de lumière et d'ombre du feuillage.
 	vec3 proche = teinte*mix(vec3(.527,.499,.462),vec3(1.81,1.541,.966),percee);
 	float corne = (1.-smoothstep(24.5,31.,length(p.xz-vec2(-698.7055,1941.5284))))*smoothstep(68.,70.,p.y);
@@ -325,7 +402,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	float herse = smoothstep(.25,.729,nuage(p.xz*.074)+.163*(lisiere-.396));
 	float tige = smoothstep(.083,.218,teinte.g)*smoothstep(.008,.091,p.y-70.3);
 	float sec = nuage(p.xz*.438);
-	float tache = .487+.836*herse;
+	float tache = .473+.876*herse;
 	vec3 eclats = vec3(1.323,.948,.274)*(.113+.887*pente)*(.38+.62*herse);
 	vec3 brins = teinte*mix(vec3(.327,.167,.118),vec3(.661,.809,.347),herse);
 	brins += (.023+.15*pente*pente)*eclats*(.699+.363*pente);
@@ -354,7 +431,25 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	brins*=.611+.641*nuage_herbe;
 	brins+=vec3(.035,.041,.003)*pente*nuage_herbe;
 	brins.b*=1.-.463*pente;
-	brins*=.934+.163*nielle+.131*pente;
+	brins*=.951+.174*nielle+.093*pente;
+	// Épis éclairés à contre-jour entre les petits dépôts de tuf.
+	float midi=dot(p.xz-vec2(-717.,1931.),vec2(.711,-.703));
+	float talweg=dot(p.xz-vec2(-717.,1931.),vec2(.703,.711));
+	float haie=(1.-smoothstep(.17,1.226,abs(talweg+.117*midi+.148*sin(midi*3.114))));
+	float pli=smoothstep(-2.01,-.342,-talweg+.416*(sec-.47));
+	float dard=smoothstep(.521,.886,rideau*.754+.34*nielle)*(.38+.68*herse);
+	brins+=vec3(.678,.623,.014)*pli*(.063+.262*dard+.211*tige);
+	brins+=vec3(.375,.304,.12)*haie*smoothstep(.33,.86,.454*nielle+.67*rideau)*(.123+.994*sec);
+	brins*=mix(vec3(.69,.544,.496),vec3(.994,1.079,.921),smoothstep(.183,.85,.77*herse+.24*foin+.34*pli));
+	// Ombre oblique des pierres sur la pelouse, indépendante du regard.
+	float adret_haut=smoothstep(-2.01,.92,midi+.047*talweg+.707*(rideau-.53));
+	float flanc=smoothstep(-3.87,-.894,talweg+.292*(sec-.31));
+	float contrebas=smoothstep(-1.36,2.4,midi-.196*(talweg+1.93));
+	float debord=1.-smoothstep(.121,.712,abs(talweg+2.01-.374*midi+.169*(nielle-.3)));
+	float sentier_clair=smoothstep(.323,.966,.363*sec+.649*nielle+.338*tige);
+	float terre_ombre=(.192+.413*flanc+.279*contrebas)*adret_haut;
+	brins*=mix(vec3(1.028,.989,.943),vec3(.216,.084,.085),terre_ombre);
+	brins+=vec3(.247,.138,.074)*debord*sentier_clair*flanc*(.182+1.327*sec);
 	float oxydation = smoothstep(.562,.71,.618*sucre+.422*nuage(vec2(12.37*(p.x+p.z),5.036*p.y)));
 	float croute = .5+.5*cos(p.y*219.326+sucre*2.581+.548*sec);
 	roche*=.632+.546*sucre+.172*croute;
@@ -365,7 +460,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	roche*=1.-.386*(1.-smoothstep(70.417,70.614,p.y));
 	roche += vec3(.271,.142,.036)*soleil_pierre;
 	float aube = smoothstep(.382,1.,clamp(normale.x*-.25+normale.z*.45+.63,0.,1.));
-	roche *= mix(.74,1.19,aube);
+	roche *= mix(.74,1.19,aube)*(1.-.276*terre_ombre);
 	proche = mix(proche,mix(brins,roche,craie),corne);
 	return mix(proche,plan,loin);
 }
@@ -439,7 +534,7 @@ void fragment() {
 	couleur = mix(couleur,couleur*.597+argile*.648,entre*gorge_nord*horizon_froid*(1.-brume));
 	float pente_est = smoothstep(1843.,1937.,oeil.z)*horizon_chaud;
 	float estuaire=(1.-smoothstep(12.,81.,p.y))*(1.-smoothstep(1694.,1832.,p.z))*smoothstep(148.,285.,d);
-	couleur = mix(couleur,couleur*vec3(.236,.298,.396)+vec3(.009,.007,.006),
+	couleur = mix(couleur,couleur*vec3(.293,.327,.426)+vec3(.009,.007,.006),
 				pente_est*estuaire*(1.-brume)*(1.-smoothstep(.074,.455,jour)));
 	// Le couchant dore l'axe du déversoir, les bas-côtés restent dans la lumière diffuse.
 	float aurore=smoothstep(.011,.407,r.y+.42)*smoothstep(38.,89.,d)*entre;

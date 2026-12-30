@@ -745,6 +745,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** Reprise des [cinq vues de la nef](../plateau/passages.md#du-vestibule-au-revers-du-trône--30-décembre-2026). La visite a révélé une paire de colonnes trop sombre et un raccord visible entre verrière et retombées. Les tirants, les plombs, les entrelacs en relief, les filets du seuil et les deux visées les plus obliques ont été repris. Contrôle depuis le joueur en Équilibré et 78 appuis sur le niveau 20 de la tour du 001. Les dix-neuf autres banques et le plan de la tour restent identiques.
 
+**Assistant · 30 décembre 2026.** [Retour sur les Sources](../plateau/terrain.md#dernier-raccord-au-couchant--30-décembre-2026). Les cinq regards ont été repris avec les déplacements et la lumière de la visite. La berge des Miroirs se lit dans le couchant. Les deux médaillons passent au nord et la coupe de l’aqueduc s’effile sous la vasque. Le croissant rentre dans la visée de la chute. L’impact se projette encore un peu bas. Les 28 appuis, dont le retour et les passages au-dessus et sous les jardins, sont conformes. Correction de la vitesse horizontale dans la fiche à partir des cotes effectivement utilisées.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

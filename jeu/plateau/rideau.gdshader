@@ -68,11 +68,23 @@ void fragment() {
 		feu+=vec3(.684,.497,.267)*or_fin;
 		feu+=vec3(1.461,.906,.131)*(1.-smoothstep(.0,.44,t));
 		float lumiere=smoothstep(.72,.993,t);
-		feu=mix(feu,vec3(.336,.289,.246),lumiere*.62);
-		azur=mix(azur,feu,soir*.941*(1.-.337*vapeur));
-		transparence*=.224+.16*peigne-.137*vapeur;
-		transparence=mix(transparence,bord*(.127+.071*peigne-.129*vapeur),.521*soir);
+		feu=mix(feu,vec3(.154,.127,.106),lumiere*.824);
+		azur=mix(azur,feu,soir*.976*(1.-.048*vapeur));
+		transparence*=.221+.147*peigne-.112*vapeur;
+		transparence=mix(transparence,bord*(.119+.066*peigne-.042*vapeur),.521*soir);
 		transparence+=.017*vapeur*bord;
+		// Devant la mousse claire, les filets prennent la couleur du roc
+		// d'en face. La surface capte à nouveau le jour au premier contact.
+		float humide=smoothstep(.672,.873,t)*(1.-smoothstep(.966,.998,t));
+		float brin=pow(peigne,1.81);
+		float contact=smoothstep(.927,.999,t+.017*(ruban-.46));
+		vec3 roche=vec3(.028,.026,.023)*(.74+.54*clair+.346*brin);
+		vec3 choc=vec3(.904,.788,.651)*(.87+.417*filet);
+		azur=mix(azur,mix(roche,choc,contact),soir*humide*.857);
+		transparence=mix(transparence,bord*(.364+.134*brin+.131*contact),soir*humide);
+		transparence+=bord*.136*contact*(.47+.461*filament)*soir;
+		float iris=exp(-.136*abs(monde.y-34.7))*smoothstep(.142,.96,soir);
+		azur+=vec3(.529,.354,.016)*iris*(.497+.837*peigne);
 	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);

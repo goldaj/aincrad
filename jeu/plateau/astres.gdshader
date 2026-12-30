@@ -27,11 +27,11 @@ void fragment() {
 		float r = length(uv);
 		force = (1. - smoothstep(.07, 1., r)) * (.066 + 2.18 * exp(-3.51 * r));
 		force += .029 * exp(-91. * abs(uv.y)) * (1. - smoothstep(.14, .831, abs(uv.x)));
-		force *= (.32 + .961 * soir) * (croissant ? .459 : 1.511);
+		force *= (.32 + .961 * soir) * (croissant ? .238 : 1.214);
 	} else {
 		float coeur = abs(dot(NORMAL, VIEW));
 		lumiere = mix(lumiere, vec3(1., .861, .392), coeur * .719);
-		force = 1.488 + 1.103 * coeur;
+		force = (croissant ? 1.091 : 1.477) + .972 * coeur;
 	}
 	ALBEDO = lumiere * max(1., force);
 	ALPHA = min(1., force) * visible;
