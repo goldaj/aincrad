@@ -10,8 +10,23 @@ const adresse=pathToFileURL(path.resolve(racine,"index.html")).href;
 const rapide=process.argv.includes("--rapide");
 const entrees=JSON.parse(fs.readFileSync(path.join(rep,"plateaux.js"),"utf8").split("window.PLATEAUX=")[1].split(/;\r?\n/)[0].trim().replace(/;$/,""));
 const chiffres=n=>String(n).padStart(3,"0");
-const resultats={cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,libelles:0,haltes:0,niveaux:0};
+const resultats={libres:0,hauteurs:0,cartes:0,anciens:0,liens:0,extraits:0,itineraires:0,fichiers:0,profils:0,lectures:0,formats:0,planches:0,numeros:0,libelles:0,haltes:0,niveaux:0};
 const erreurs=[];
+// Même grille en ligne, dans la copie autonome et dans la diffusion compacte.
+// Relire ici les octets livrés, indépendamment de la fabrication Python.
+function grilles(){
+  const Geo=require("../../../docs/cartes/lecteur/geometrie.js"),z=require("node:zlib");
+  for(const {nom} of entrees){
+    const montage=fs.readFileSync(path.join(racine,nom,"donnees/hauteurs.js"),"utf8");
+    const fichier=JSON.parse(montage.split("window.MNT=")[1].trim().slice(0,-1));
+    const voisins=fichier.voisins?z.gunzipSync(Buffer.from(fichier.voisins,"base64")):null;
+    const donnees=Geo.decoder(fichier,voisins);
+    const original=z.gunzipSync(fs.readFileSync(path.join(rep,nom,"donnees/hauteurs.r16.gz")));
+    assert.equal(Buffer.compare(original,Buffer.from(donnees.buffer)),0,"Relief différent "+nom);
+    resultats.hauteurs+=donnees.length;
+  }
+}
+grilles();
 async function mesure(browser,mobile=false){
   const contexte=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:884},
     offline:true,locale:"fr-FR",hasTouch:mobile,isMobile:mobile,acceptDownloads:true});
@@ -60,6 +75,40 @@ async function mesure(browser,mobile=false){
     resultats.formats++;
   };
   try{
+    await reprise(10);
+    await cliquer("etages","header ");
+    await p.getByRole("button",{name:"Cartes libres",exact:true}).click();
+    assert.deepEqual(await p.locator('#adresses [data-act^="saut:"]').evaluateAll(bs=>bs.map(b=>b.dataset.act)),["saut:10","saut:36","saut:65","saut:66"]);
+    await p.keyboard.press("Escape");
+    for(const n of [10,36,65,66]){
+      await suivre(chiffres(n));await arrivee(n);
+      await tailles();
+      const sites=lire(n).a.sites;
+      const controles=sites.filter(q=>q.origine==="œuvre").map(q=>q.id).sort();
+      await cliquer("indices");
+      await img();
+      assert.equal(await p.evaluate(()=>Carte.opts.terrain),false);
+      const officiels=await p.evaluate(()=>[...new Set(Carte.cibles().map(c=>c.id))].sort());
+      assert.deepEqual(officiels,controles,"Repères isolés sur le "+n);
+      await cliquer("indices");
+      await cliquer("filtre:invention");await img();
+      const ids=await p.evaluate(()=>Carte.cibles().map(c=>c.id));
+      assert.ok(sites.filter(q=>q.origine==="invention").every(s=>!ids.includes(s.id)));
+      await cliquer("filtre:invention");
+      for(const type of ["œuvre","invention","projet"]){
+        const s=sites.find(v=>v.origine===type);
+        await suivre(chiffres(n)+"/"+s.id);await arrivee(n,s.id);
+        const t=await p.locator("#details").textContent();
+        assert.ok(t.includes("Invention")&&t.includes(s.invention));
+        if(type!=="invention")assert.ok(t.includes(s.pointDepart)&&t.includes(s.extrapolation));
+      }
+      resultats.libres++;
+    }
+    await suivre("065/plan:cage");await arrivee(65);
+    await p.locator('#feuille [data-act="autreplan:66:palier"] text').click();await arrivee(66);
+    assert.equal(new URL(p.url()).hash,"#066/plan:palier");
+    await p.locator('#feuille [data-act="autreplan:65:cage"] text').click();await arrivee(65);
+    assert.equal(new URL(p.url()).hash,"#065/plan:cage");
     await reprise(3,"zumfut");
     await tailles();
     await cliquer("etages","header ");

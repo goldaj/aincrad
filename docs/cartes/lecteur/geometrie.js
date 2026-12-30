@@ -40,8 +40,28 @@ const Geo = (() => {
     for(let i=1;i<pts.length;i++) ctx.lineTo(...pts[i]);
     if(ferme) ctx.closePath();
   }
-  function decoder(d) {
-    const b=atob(d.valeurs), raw=new Uint16Array(d.n*d.n);
+  function decoder(d,voisins=null) {
+    const raw=new Uint16Array(d.n*d.n);
+    // ZIP de consultation. Résidu signé par rapport au plan local passant
+    // par les trois voisins déjà décodés. Les bords extérieurs valent zéro.
+    if(d.voisins){
+      if(!voisins)throw Error("Résidus d’altitude absents");
+      let i=0;
+      for(let k=0;k<raw.length;k++){
+        let delta=0,shift=0,b;
+        do{
+          if(i>=voisins.length||shift>=21)throw Error("Résidu d’altitude incomplet");
+          b=voisins[i++];delta|=(b&127)<<shift;shift+=7;
+        }while(b&128);
+        const x=k%d.n,g=x?raw[k-1]:0,h=k>=d.n?raw[k-d.n]:0,c=x&&k>=d.n?raw[k-d.n-1]:0;
+        const v=g+h-c+((delta>>>1)^-(delta&1));
+        if(v<0||v>65535)throw Error("Altitude hors plage");
+        raw[k]=v;
+      }
+      if(i!==voisins.length)throw Error("Taille des résidus incohérente");
+      return raw;
+    }
+    const b=atob(d.valeurs);
     let i=0,k=0,h=0;
     function entier(){
       let v=0, u=0, c;

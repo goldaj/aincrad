@@ -15,7 +15,7 @@ const Planches=(()=>{
   const rep=n=>plans.filter(p=>p.n===n);
   const ech=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const dec=n=>round(n*100)/100;
-  const sym={œuvre:vert,fans:mauve,projet:or};
+  const sym={œuvre:vert,fans:mauve,projet:or,invention:"#ffa3a7"};
   const code=n=>String(n).padStart(3,"0");
   const TAU=2*PI;
   let doc=[];
@@ -156,7 +156,10 @@ const Planches=(()=>{
       o(vx+6,vy-5,4,c,c,1);txt(vx+18,vy,t,c,15,520,"start");
     }
     const ids=[...new Set(tags)];
-    txt(1192,683,ids.length?ids.length+" appui"+(ids.length>1?"s":""):"Dessin libre",pale,15,500,"end");
+    if(d.proposition){
+      r(1045,674,8,8,sym.invention,sym.invention,1);
+      txt(1061,683,"Invention",sym.invention,15,520,"start");
+    }else txt(1192,683,ids.length?ids.length+" appui"+(ids.length>1?"s":""):"Dessin libre",pale,15,500,"end");
     l(42,716,1194,716,"#5b746f",1.2);
     for(let [i,t,c,v] of [[0,d.horsSerie?"Ancien témoin":"Appuis",vert,p.appui],[1,"Dessin proposé",or,p.choix]]){
       const x=42+i*584;
@@ -718,6 +721,104 @@ const Planches=(()=>{
       trace("M209 151L780 256M209 151L635 421",ciel);fleche(777,255,10,ciel);fleche(635,421,31,ciel);
       tag(484,226,"Vue depuis les arcades",ciel);tag(214,485,"Éperon proposé",or);
     });
+  // 010 · La couleur passe de la terre à la rue.
+  const garance="#d74648",ombreRouge="#6e2938";
+  ins(10,"etal","L’étal au bord de la grand-rue","Plan et élévation",
+    "Tome 2, souvenir de la vente d’armes. Le français indique la ville, l’anglais les rues marchandes. La forme de l’étal reste inconnue.",
+    "En haut, je choisis la largeur de la rue et son axe vers l’est. En bas, j’invente la table de 4,60 m, la toile repliable, les lames et le mobilier.",
+    [["ville",90,144,"Ville principale"],["mail",640,142,"Rue des marchands"],["etal",312,112,"Étal d’armes"],["etal",158,369,"Toile rabattable","invention"],["etal",555,427,"Présentoir","invention"]],()=>{
+      r(17,17,766,226,sol,roc,1,6);nord(759,44);
+      for(const y of [24,177])for(let i=0;i<6;i++)toit(32+i*119,y,105,47,i%3?bois:acier);
+      for(const x of [154,274,392,510,632]){
+        l(x,74,x,180,pale,1);
+        for(let i of [-1,1])groupe(x+i*7,74,0,()=>{
+          tr("M-4 0Q-16 49 -5 102H5Q-4 53 5 0Z",rose,1.3,garance);
+        });
+      }
+      trace("M42 144H755",or);fleche(753,144);
+      tag(457,144,"Vers le pont",or,15);
+      r(295,82,84,35,parquet,vert,2);r(291,78,92,16,encre,bois,2);
+      l(267,239,218,285,mur,1,"5 5");l(389,239,594,285,mur,1,"5 5");
+      cote(180,276,620,276,"4,60 m");
+      r(179,304,14,202,parquet,or,2);r(607,304,14,202,parquet,or,2);
+      for(const x of [186,614]){l(x,413,x+(x<400?68:-68),347,bois,9);o(x,483,3,or,or,1);}
+      suite(13,i=>{
+        const x=153+i*38;
+        tr("M"+(180+i*34)+" 307L"+x+" 345v6q19 19 38 0v-6L"+(214+i*34)+" 307Z","#ba9664",1,i%2?"#dfcbaa":"#fff0cf");
+      });
+      r(204,446,392,50,ombreRouge,rose,2);
+      for(let x of [214,567])r(x,495,16,24,parquet,or,1.5);
+      r(203,442,395,9,bois,or,2);
+      for(let i=0;i<4;i++)groupe(262,378+i*29,0,()=>{
+        tr("M52 -4H245L268 0L245 4H52Z",i===3?ciel:or,1.6,i===3?"#c3e6ee":acier);
+        r(44,-10,8,20,bois,or,2,2);r(1,-3,44,6,parquet,or,2);o(0,0,5,or,or,1);
+        if(i===3)l(54,0,252,0,"#ffffff",1);
+        else l(218,-3,218,3,or,3);
+      });
+      l(96,520,708,520,mur,2);txt(400,547,"Côté chaussée",pale,17);
+    });
+  ins(10,"terrasses","De la racine à la toile","Coupe du coteau",
+    "Le journal de l’épisode 3 cite le 10ᵉ dans un tableau agricole. Aucune espèce ni scène de culture du plateau n’y est visible.",
+    "Parcelles à l’écart de la ville, garance et séchoirs inventés. Le parcours est déplié, les distances resserrées. Les hauteurs sont celles du plan.",
+    [["champs",108,138,"Terres cultivées"],["racines",249,130,"Racines de garance"],["sechoirs",416,237,"Grand étendage"],["ville",673,349,"Ville principale"],["cuves",676,465,"Atelier en aval"]],(d,z)=>{
+      const h=id=>{const q=d.sites.find(p=>p.id===id);return round(z(q.x,q.y));};
+      nuages(287,39,423,26,4);o(709,67,26,"#754537",or,2);
+      tr("M19 157H282V216H350V268H524L580 354H732V459H781V525H19Z",mur,2,pierre);
+      tr("M20 157H280V209H355M355 268H524L580 354H730",vert,4);
+      for(const x of [46,78,142,177,212])groupe(x,153,0,()=>{
+        for(let i of [-1,1])for(let j of [0,1])groupe(0,-j*17,i*42,()=>e(0,-14,7,17,pres,vert,1.7));
+        tr("M0 0q-10 14 2 24t-4 23m5-26 9 10",garance,3);
+      });
+      tr("M222 143h44l-9 13h-26Z",or,1.6,bois);tr("M226 141q13-19 35 0",rose,4);
+      for(const x of [360,437]){
+        for(let i of [0,1])r(x+i*67,105,6,163,parquet,or,1.2);
+        l(x-4,115,x+77,115,or,5);
+        suite(3,i=>groupe(x+8+i*20,112,0,()=>{
+          tr("M0 0h17q-7 58 2 109l-16 4Q-9 60 0 0Z",rose,1.2,i%2?ombreRouge:garance);
+          tr("M4 3q-7 54 2 107","#f79279",1);
+        }));
+      }
+      suite(4,i=>groupe(587+i*39,353,0,()=>{
+        const a=i===2?89:37+i*7;
+        r(0,-a,34,a,sol,encre,1.5);tr("M-4 -"+a+"l21 -31 21 31Z",rose,2,ombreRouge);
+        r(10,-a+8,12,16,bois,or,1);
+      }));
+      for(let i=0;i<3;i++){r(580+i*53,419,45,33,bois,or,1);e(602+i*53,420,22,6,garance,rose,1);}
+      for(const [x,y,t] of [[121,68,"racines"],[435,307,"sechoirs"],[607,381,"ville"],[604,488,"cuves"]])tag(x,y,"Z "+h(t)+" m",ciel);
+      tag(184,416,"Garance · choix libre",rose);
+      txt(400,549,"De l’ouest au fond de la vallée",pale,17);
+    });
+  ins(10,"cuves","Le bain de garance","Plan d’atelier",
+    "La lecture d’AJ03 ne suffit pas à identifier un métier. Ici le quartier de fabrication et tout son outillage relèvent de l’invention.",
+    "Trois cuves de 3,8 m de diamètre au nord de l’allée. Le tissu remonte sur la troisième. Le détail de droite déplie cette élévation.",
+    [["cuves",97,190,"Bains de bois"],["cuves",332,119,"Barre de levage"],["cuves",193,308,"Allée traversante"],["mail",334,489,"Vers la grand-rue"],["cuves",632,239,"Poulie et drap"]],()=>{
+      const k=15.3;
+      r(30,79,k*24,k*26,sol,or,2.4);
+      for(let i of [-1,1]){
+        for(let j of [-1,1])r(210+9*k*i,275+10*k*j,9,9,bois,or,2);
+        r(204+10.4*k*i,95,21,366,eau,ciel,1.2);
+      }
+      l(76,125,351,125,or,5);
+      for(const x of [137,214,291]){
+        o(x,186,32,parquet,or,2);o(x,186,26,ombreRouge,rose,2);o(x,186,18,garance,rose,1);
+        suite(12,j=>groupe(x,186,j*30,()=>l(0,-26,0,-31,or,1.6)));
+      }
+      r(282,125,19,65,garance,rose,1.2);
+      voie("M15 279H216L409 464",18,or,acier);trace("M15 279H216L409 464",encre,2.5);
+      fleche(406,462,44);nord(370,46);cote(30,518,397,518,"24 m");
+      l(443,48,443,520,mur,1,"5 8");
+      for(let i of [491,728])r(i,111,12,354,parquet,or,2);
+      r(480,95,270,18,parquet,or,2);o(610,133,18,acier,or,2);o(610,133,6,or,or,1);
+      tr("M591 133V365H637L629 133Q611 100 591 133Z",rose,2,garance);
+      tr("M601 148Q594 262 612 381M619 148Q613 251 627 361","#ffb298",2);
+      tr("M525 362L540 445Q609 471 679 445L695 362Z",or,2,parquet);
+      e(610,365,85,16,ombreRouge,or,2);
+      tr("M590 380L591 343H636L643 380Q618 387 590 380",rose,1,garance);
+      for(let i of [0,1,2])tr("M"+(533+i*27)+" 330q13-13 0-23t0-22",pale,1.4);
+      cote(525,499,695,499,"Ø 3,80 m");
+      tag(610,61,"Coupe sans échelle",or,16);
+    });
+
   ins(11,"taft","Le bassin de Taft","Plan et front de rue",
     "Le cartouche de l’animé confirme Taft et sa rue courbe au bord d’un bassin. Deux niveaux de fenêtres à croisillons se reflètent dans l’eau.",
     "Je referme le bassin et l’anneau des façades. L’arbre signale l’auberge au nord-ouest. L’adresse de la chambre à fenêtre unique reste incertaine.",
@@ -963,6 +1064,101 @@ const Planches=(()=>{
       });
       tag(659,518,"Exemple variable",pale,15);nord(490,56);
     });
+  // 036 · Épaisseur des herbes, galeries et laiton dressé.
+  ins(36,"place","Les trois pointes du parvis","Plan de la place",
+    "Le rassemblement du 36ᵉ figure dans Hopeful Chant. La chronologie japonaise complète la scène par une place de transfert. La forme n’est pas donnée.",
+    "J’ouvre une rue à chaque pointe du triangle. J’invente les toits bleus, les baies en retrait, le dallage, la patine du portail et la loggia.",
+    [["place",450,298,"Parvis de transfert"],["portail",401,216,"Portail"],["loggia",248,461,"Loggia des drisses"],["ville",650,463,"Maisons du parvis"],["orgues",712,363,"Départ vers les tuyaux"],["herbes",89,391,"Vers les prés"]],()=>{
+      const tri=[[400,73],[635,414],[165,414]];
+      const pt=(i,t,k=1)=>{
+        const a=tri[i%3],b=tri[(i+1)%3];
+        return [400+k*(a[0]*(1-t)+b[0]*t-400),286+k*(a[1]*(1-t)+b[1]*t-286)];
+      };
+      tr("M400 65L643 418H157Z",or,2,sol);
+      for(let i=0;i<3;i++){
+        const [x,y]=pt(i,0),[u,v]=pt(i,1);
+        voie("M400 268L"+x+" "+y+"L"+(400+(x-400)*1.45)+" "+(286+(y-286)*1.45),14,mur,acier);
+        const a=Math.atan2(v-y,u-x)*180/PI;
+        for(let j=1;j<=7;j++){
+          const [q,z]=pt(i,j/8,1.31);
+          groupe(q,z,a,()=>toit(-27,-19,54,38,"#235877"));
+        }
+        for(let j=0;j<=16;j++){
+          const [q,z]=pt(i,j/16,.95);
+          l(400,265,q,z,j%4?"#855d39":or,j%4?1:2.7);
+          const [e,t]=pt(i,j/16,1.06);
+          if(j&&j<16)o(e,t,5,acier,encre,1.75);
+        }
+        for(let q of [.39,.73,.95,1.06])l(...pt(i,0,q),...pt(i,1,q),q<1?or:encre,q===.95?3:1.6);
+      }
+      r(365,253,70,23,eau,ciel,2,5);
+      l(361,264,438,264,"#7af2e5",5);
+      for(let c of [-1,1])groupe(400+38*c,265,14*c,()=>r(-6,-18,12,36,pres,vert,3,2));
+      tr("M420 245L241 456L388 282",vert,2,vide,"6 7");
+      tag(400,530,"Versant sud · vue de la loggia",vert,16);nord();
+    });
+  ins(36,"orgues","Les sept bouches","Élévation et plan",
+    "La documentation situe la place de transfert. La crête et ses tuyaux sont des inventions du projet sans modèle attesté au 36ᵉ.",
+    "Sept fûts de diamètre croissant, coupés en biais. Les cercles reprennent les diamètres du plan. La hauteur et la coupe de chaque lèvre sont libres.",
+    [["orgues",260,152,"Sept tuyaux de laiton"],["levre",680,358,"Chemin inférieur"],["orgues",504,447,"Ouvertures en plan"],["herbes",96,388,"Hautes graminées"]],d=>{
+      const tubes=d.objets.filter(([m])=>m==="tuyau").sort((a,b)=>a[1]-b[1]);
+      const metal="#b9813d";
+      nuages(46,45,375,12,6);nuages(493,51,271,21,3);
+      tr("M20 375L100 321L167 337L202 305L325 320L382 283L490 309L567 278L674 327L772 352V384H20Z",pale,2,pierre);
+      tubes.forEach(([,x,y,w],i)=>{
+        const u=155+i*81,Y=238-i*25,b=w*5.58;
+        groupe(u,Y,-2,()=>{
+          r(-b/2,0,b,312-Y,"#8a502b","#d8aa60",2);
+          r(-b*.41,0,b*.25,309-Y,metal,vide,0);
+          r(-b*.28,0,b*.095,309-Y,"#ffe7a4",vide,0);
+          r(b*.31,0,b*.09,309-Y,"#cf8f45",vide,0);
+          for(let j=1;j<=2;j++){
+            const t=(311-Y)*j/3;
+            r(-b*.52,t,b*1.04,5,bois,or,1.5);
+          }
+          groupe(0,0,-13,()=>{
+            e(0,0,b*.52,12,bois,or,3.8);e(0,0,b*.41,8,ombre,"#ffd78b",1);
+          });
+        });
+        o(u,468,w*3.23,bois,or,2);o(u,468,w*2.7,ombre,metal,2);
+        o(u-4,461,w*1.92,vide,or,1);
+        txt(u,526,String(dec(w)).replace(".",",")+" m",ciel,15);
+      });
+      trace("M170 355Q290 373 437 349T748 355",encre,2.4);
+      for(let i=0;i<21;i++)groupe(24+5*i,379,0,()=>{
+        const h=21+9*sin(i);tr("M0 0q1 -16 -12 -"+round(h),vert,1.5);
+        e(-13,-h,5,2,encre,encre,1);
+      });
+      txt(64,475,"Ø",ciel,24,600);txt(96,294,"Profil",pale,17);
+    });
+  ins(36,"ecope","Sous les six nervures de l’écope","Coupe et plan",
+    "Les prairies vallonnées bordant un bois viennent en partie de la suggestion de hirotani. L’écope elle-même et son implantation au sud sont libres.",
+    "Le profil propose un abri ouvert sur l’herbe. En plan, douze pieds soutiennent six nervures. La forme en coquille ménage un passage continu.",
+    [["ecope",109,194,"Enveloppe calcaire"],["ecope",288,160,"Nervures de laiton"],["herbes",694,288,"Prairie d’argent"],["ecope",448,456,"Chemin protégé"],["tour",87,496,"Vers la tour"]],()=>{
+      tr("M25 295Q14 23 263 36Q423 38 526 123Q338 62 193 142Q121 181 156 295Z",encre,2,pierre);
+      tr("M37 294Q29 36 266 48Q402 51 501 113",pale,2);
+      for(let i=0;i<6;i++)groupe(i*31,0,0,()=>{
+        const h=105+i*4;
+        tr("M"+(141+i*10)+" 295 Q"+(61+i*8)+" 79 "+(341+i*4)+" "+h,bois,11);
+        tr("M"+(141+i*10)+" 295 Q"+(61+i*8)+" 79 "+(341+i*4)+" "+h,or,4);
+      });
+      tr("M22 298H419Q555 212 778 242V327H22Z",vert,2,jardin);
+      tr("M432 306Q554 181 784 213M466 277Q573 151 759 191",vert,2);
+      for(let j=0;j<57;j++){
+        const x=464+j*5.35,y=213+75*((x-749)/295)**2;
+        tr("M"+x+" "+y+"q9-22 26-28",pale,1);
+        e(x+26,y-28,6,2.5,encre,encre,1);
+      }
+      l(26,351,774,351,mur,1);tag(681,62,"Coupe libre",ciel,16);
+      tr("M112 483Q337 330 689 392L676 495Q325 459 149 547Z",pale,2,sol);
+      trace("M65 515Q362 394 738 449",or);fleche(112,496,161);
+      for(let i=0;i<6;i++)groupe(218+i*78,459-30*sin(i*.36),-21+i*4,()=>{
+        r(-4,-48,8,96,bois,or,2);
+        for(let s of [-1,1])r(-9,47*s-7,18,14,acier,or,2);
+      });
+      tag(701,539,"Vue en plan",ciel,16);
+    });
+
   ins(39,"demeure","La demeure près de Nolfret","Plan des deux niveaux",
     "Un portail, une entrée et un hall précèdent l’escalier. Au nord du niveau haut, une pièce d’une dizaine de tatamis possède une fenêtre au sud.",
     "Je ménage une avancée pour ouvrir cette pièce vers le sud. Les dix modules donnent une comparaison de surface. Aucun format de tatami n’est imposé.",
@@ -1369,6 +1565,225 @@ const Planches=(()=>{
       trace("M370 293V115");fleche(370,114,-90);
       tag(534,286,"Vers l’est",vert);nord();
     });
+  // 065 et 066 · Les trois ajours relient le seuil, les poids et la rose.
+  function gouttes(x,y,k=1){
+    for(const [u,v] of [[0,-24],[-25,12],[25,12]])groupe(x+k*u,y+k*v,0,()=>{
+      const a=15*k;
+      tr("M0 "+(-a*1.95)+"Q"+(a*1.9)+" "+(a*.54)+" 0 "+a+"Q"+(-a*1.9)+" "+(a*.54)+" 0 "+(-a*1.95)+"Z",or,1.9,ombre);
+      tr("M0 "+(-a*1.36)+"Q"+a+" "+(a*.45)+" 0 "+(a*.69)+"Q"+(-a)+" "+(a*.45)+" 0 "+(-a*1.36)+"Z",pale,1,encre);
+    });
+  }
+  ins(65,"cours","Sous la lande, trois cours","Plan et coupe dépliée",
+    "Le tome 2 rapproche les deux étages dans le souvenir d’un vieux château labyrinthique. Ni le nombre des cours ni leur profondeur ne sont donnés.",
+    "Les trois carrés et leurs fonds suivent la géométrie proposée. La coupe rapproche les descentes. Les passages sous les murs restent à dimensionner.",
+    [["chateau",65,226,"Vue sur le château"],["margelle",97,119,"Portail bas"],["haute",199,142,"Cour des lanternes"],["moyenne",404,202,"Cour des veines"],["basse",585,271,"Cour sans écho"],["revers",728,276,"Galeries du revers"]],(d,z)=>{
+      const centres=[],tab=["haute","moyenne","basse"].map(k=>d.sites.find(q=>q.id===k));
+      const X=x=>428+x*.295,Y=y=>221+y*.295;
+      for(let [m,w,pts] of d.formes.filter(([m])=>["aile","rempart"].includes(m))){
+        tr("M"+pts.map(([x,y])=>dec(X(x))+" "+dec(Y(y))).join("L"),m==="aile"?mur:or,w*.295);
+      }
+      for(const [i,p] of tab.entries()){
+        const x=X(p.x),y=Y(p.y),a=p.rayon*.295;
+        centres.push(x);
+        r(x-a-10,y-a-10,a*2+20,a*2+20,pierre,mur,2);
+        r(x-a,y-a,a*2,a*2,i===2?acier:sol,encre,2.4);
+        for(let j of [-1,1])for(let q of [-1,1])tour(x+j*(a+8),y+q*(a+8),9,6);
+        for(let j=0;j<4;j++)groupe(x,y,j*90,()=>{
+          for(let k=1;k<11;k++)r(-a+.18*k*a,-a-8,5,8,acier,mur,1);
+        });
+      }
+      trace("M99 127H299V174H485V239H561V337H617V359H696V312",rose,2.8);
+      fleche(696,312,-90,rose);nord();
+      tag(601,51,"Vers les galeries",rose);
+      l(24,373,774,373,mur,1.2);
+      const points=[[24,410],[98,410]];
+      for(const [i,p] of tab.entries()){
+        const h=round(z(p.x,p.y)),x=centres[i],y=540-2.1*h;
+        points.push([x-62,y],[x+61,y]);
+        l(x-62,391,x-62,y,pale,1,"3 5");
+        l(x+61,391,x+61,y,pale,1,"3 5");
+        tag(x,y-18,"Z "+h+" m",ciel);
+      }
+      points.push([687,434],[775,434]);
+      const chemin="M"+points.map(q=>q.join(" ")).join("L");
+      tr(chemin+"V550H24Z",mur,2,pierre);tr(chemin,or,3.2);
+      txt(725,414,"Revers",pale,16);
+    });
+  ins(65,"margelle","La porte au ras des herbes","Élévation et plan",
+    "La rétrospective du château laisse son seuil hors champ. Rien ne situe des soupiraux au 65ᵉ. Leur présence traduit l’idée d’un vaste sous-sol.",
+    "Une arche basse encadre cinq marches. Les trois ajours se répètent sur le contrepoids et dans la rose du 066. Les grilles sont à un autre endroit de la lande.",
+    [["margelle",123,147,"Entrée du château"],["margelle",331,194,"Ajours","invention"],["margelle",252,377,"Cinq marches","invention"],["soupiraux",436,498,"Prises de jour"],["biais",711,485,"Vers la tour inclinée"]],()=>{
+      tr("M18 146Q140 174 260 111T532 118T780 91V394H18Z",vert,2,pierre);
+      tr("M35 173Q156 150 263 120T547 128T768 93",pres,10);
+      tr("M119 358V248Q136 106 388 33Q626 102 657 248V358Z",pale,3,roc);
+      for(let i=0;i<5;i++){
+        const a=139+21*i,b=637-21*i,y=46+i*18;
+        tr("M"+a+" 353V259Q"+a+" 166 388 "+y+"Q"+b+" 166 "+b+" 259V353",i===4?encre:mur,i===4?3:2,i===4?ombre:vide);
+      }
+      r(220,207,335,19,pierre,or,2);gouttes(389,171,.94);
+      for(let j of [-1,1])groupe(388+j*203,0,0,()=>{
+        r(-14,257,28,44,bois,or,2,6);r(-9,264,18,24,or,encre,2);
+        tr("M-17 257L0 237L17 257Z",or,2,acier);
+        l(0,217,0,235,or,3);
+      });
+      suite(5,k=>r(235-k*11,324+k*12,307+k*22,12,acier,pale,1.6));
+      for(let j of [-1,1])for(let i=0;i<7;i++)groupe(389+j*(168+13*i),128+11*i,0,()=>{
+        tr("M0 0q-20 23 0 57",rose,1.7);
+        suite(5,k=>groupe(-9+6*cos(k*8),k*13,55+100*(k%2),()=>e(0,0,4.7,9,garance,rose,.7)));
+      });
+      l(23,412,778,412,mur,1.2);
+      tag(129,491,"Ailleurs en plan",ciel,16);
+      for(let i=0;i<3;i++)groupe(295+i*123,500-13*i,-12,()=>{
+        o(0,0,42,acier,or,2);o(0,0,35,bois,rose,1.4);
+        for(let j=-3;j<=3;j++){
+          const w=34*Math.sqrt(1-(j/4)**2);
+          l(j*8.4,-w,j*8.4,w,or,2);l(-w,j*8.4,w,j*8.4,or,2);
+        }
+      });
+      trace("M604 471l90 -12",or,2);fleche(694,459,-10);
+    });
+  ins(65,"cage","La montée du contrepoids","Coupe de liaison",
+    "Les traductions associent le 065 et le 066 au vieux château. Rien ne prouve que les deux dédales communiquent de la manière dessinée.",
+    "Même aplomb aux deux seuils. Les paliers et la gaine sont inventés. Le dessin ne fixe ni le nombre total de volées ni l’épaisseur de la dalle.",
+    [["revers",90,475,"Depuis les galeries"],["cage",509,327,"Bloc aux trois gouttes"],["cage",240,366,"Volées droites"],["tour",387,150,"Gaine de montée"],["tour",508,85,"Sous la dalle"]],()=>{
+      for(let i of [118,591])r(i,88,84,397,pierre,mur,2);
+      r(202,77,389,411,ombre,mur,1.4);
+      for(let j=0;j<4;j++){
+        const y=432-j*80,x=j%2?375:231;
+        groupe(x,y,0,()=>{
+          for(let i=0;i<16;i++){
+            const t=i*(j%2?-1:1)*9.6;
+            r(t,-5*i,13,9,acier,or,1.4);
+            if(!(i%4))l(t+6,-5*i,t+6,-5*i-23,pale,1.4);
+          }
+          l(6,-23,6+15*(j%2?-1:1)*9.6,-98,pale,2.1);
+        });
+        r(j%2?368:198,y,46,16,sol,pale,2);
+      }
+      r(202,112,139,10,sol,or,2);
+      r(18,446,214,21,sol,or,2);l(207,430,207,451,or,2);
+      trace("M35 427H198",or);fleche(194,427);
+      for(let x of [461,560])for(let i=0;i<25;i++){
+        e(x,81+i*10,i%2?3:5.7,8,vide,i%2?mur:or,2.4);
+      }
+      r(447,319,126,97,roc,encre,2.8,5);
+      tr("M447 319l9 -15H561L573 319Z",pale,1.5,acier);gouttes(509,377,.86);
+      r(26,42,265,54,pierre,pale,2);r(415,42,353,54,pierre,pale,2);
+      tr("M291 42L312 15H391L415 42",vert,2);tr("M342 113V27",vert,4);fleche(342,26,-90,vert);
+      tr("M202 445V500H590V445",mur,2);l(416,100,416,476,mur,1,"6 6");
+      passage("autreplan:66:palier","Déboucher sur les toits du 066",()=>tag(618,49,"Vers le 066  ↑",vert,19,179));
+      txt(396,541,"Aplomb commun   ·   1 260 m est   /   1 200 m sud",ciel,17);
+    });
+
+  ins(66,"palier","La sortie au-dessus des voûtes","Coupe et plan de la liaison",
+    "Le château est commun au souvenir des deux étages. Le toit et la sortie unique de l’escalier sont une manière de distribuer les volumes.",
+    "La coupe montre la face supérieure de la dalle. Le plan du bas replace la sortie par rapport à la rue du faîte. La distance verticale entre les cartes reste libre.",
+    [["seuil",264,166,"Arrivée du 065"],["capuchon",464,135,"Treuil et capuchon"],["chateau",650,207,"Le vieux château"],["chateau",249,386,"Loggia haute","invention"],["plombs",95,418,"Vers les lucarnes"]],()=>{
+      nuages(449,65,278,27,6);
+      tr("M14 212H164V238H28M264 212H480V238H264",pale,2,pierre);
+      tr("M28 211V85L253 23L474 85V210",encre,4);
+      tr("M28 85H476M60 210V91L246 209L433 91V210M252 26V93",or,6);
+      tr("M31 85L255 24L472 85",bois,13);tr("M31 79L255 18L472 79",or,3);
+      for(let x of [133,164,304,432]){
+        l(x,90,x,211,mur,6);l(x+2,91,x+2,211,bois,2);
+      }
+      tr("M343 245V125H415V245",or,2.4);o(379,125,33,bois,or,4);
+      suite(10,i=>groupe(379,125,36*i,()=>l(0,7,0,31,or,2)));o(379,125,6,acier,encre,2);
+      escal(181,159,61,97,9);trace("M212 294V143H280",vert);fleche(280,143,0,vert);
+      tr("M477 244Q540 69 603 244Q691 20 780 244",pale,10);
+      tr("M477 230Q540 55 603 230Q691 6 780 230",or,2.4);
+      tr("M538 147Q581 232 690 107",encre,4);
+      for(let x of [537,690])tr("M"+x+" 150v-61l-7 11 7-30 7 30-7-11",or,2,acier);
+      l(30,320,771,320,mur,1);
+      r(37,355,565,92,acier,mur,1.4);
+      suite(9,i=>{l(68+63*i,356,68+63*i,446,pale,2.3);l(71+63*i,356,71+63*i,446,roc,1.3);});
+      voie("M50 403H512V520",17,or,sol);
+      trace("M512 525V403H53",vert);
+      r(480,489,64,61,pierre,encre,1.8);r(488,496,48,46,ombre,or,1.8);
+      escal(495,497,32,43,6);
+      tag(310,510,"Sous le palier",pale,16);
+      passage("autreplan:65:cage","Redescendre dans la cage du 065",()=>tag(652,526,"↓  Vers le 065",vert,19,179));
+      nord(740,375);
+    });
+  ins(66,"rose","Le pont de la rose grenat","Élévation depuis le pont",
+    "Le tome 2 n’attribue aucun vitrail au 066. L’axe du pont, la couleur du verre et les trois gouttes prolongent ici le dessin du seuil inférieur.",
+    "La face du vitrail regarde le sud. Douze pétales, trois baies et deux contreforts encadrent la porte. La perspective est libre.",
+    [["rose",574,131,"Couronne de verre"],["rose",296,303,"Trois gouttes"],["passerelle",436,500,"Lumière sur le pont"],["choeur",122,359,"Accès par les combles"],["chemin",678,362,"Coursive de cuivre"]],()=>{
+      const grenat="#8a2440",bordeaux="#431f36";
+      o(398,188,171,"#292538",vide,0);
+      for(let j of [-1,1]){
+        groupe(400,0,0,()=>{
+          tr("M"+(j*180)+" 138Q"+(j*235)+" 261 "+(j*377)+" 178L"+(j*377)+" 205Q"+(j*257)+" 183 "+(j*180)+" 324Z",pale,2,pierre);
+          tr("M"+(j*182)+" 111L"+(j*212)+" 357H"+(j*155)+"Z",encre,2,roc);
+          for(let k=0;k<4;k++){
+            const x=j*(225+47*k),a=165+17*k;
+            tr("M"+x+" "+a+"v-36l-7 8 7-43 7 43-7-8",or,1.4,acier);
+          }
+        });
+      }
+      tr("M242 391V161Q242 69 400 14Q558 69 558 161V391Z",encre,3,pierre);
+      o(400,164,116,ombre,or,3.8);o(400,164,108,bordeaux,rose,2);
+      for(let i=0;i<12;i++)groupe(400,164,i*30,()=>{
+        tr("M0 -26Q-37 -72 0 -105Q37 -72 0 -26Z",or,2,grenat);
+        tr("M0 -39Q-15 -57 0 -84Q15 -57 0 -39Z",rose,1.6,"#d13a45");
+        tr("M0 -27V-102M-14 -73Q0 -62 14 -73",or,1.5);
+        o(0,-90,4,or,or,1.3);
+      });
+      o(400,164,29,grenat,or,3);
+      suite(8,i=>groupe(400,164,45*i,()=>e(0,-14,5,11,or,rose,1.3)));
+      o(400,164,8,encre,or,2);
+      for(let x of [285,515])for(let i=0;i<3;i++)r(x-6-i*5,293+i*30,12+i*10,30,roc,mur,1.3);
+      tr("M333 392V346Q336 303 400 284Q464 303 467 346V392Z",encre,2.3,bordeaux);
+      gouttes(400,334,.84);
+      tr("M369 394Q366 352 401 353Q434 353 431 394Z",or,2,ombre);
+      tr("M315 392H485L743 552H57Z",encre,2,sol);
+      tr("M354 393H450L528 552H288Z",rose,1.4,grenat);
+      for(let i=1;i<6;i++)l(400-(47+12*i),393+4*i*i,400+(48+12*i),393+4*i*i,rose,1.6);
+      for(let i of [-1,1]){
+        l(400+i*85,372,400+i*367,491,encre,6);
+        for(let k=0;k<=7;k++){
+          const x=400+i*(87+38*k),y=372+16*k;
+          l(x,y,x,y+21+6*k,mur,6);o(x,y,3.4,or,or,1);
+        }
+      }
+    });
+  ins(66,"lucarnes","Les rues sur les berceaux","Coupe et détail de toiture",
+    "Le souvenir du vieux château ne précise pas les formes de sa toiture. Les voûtes, la rue en hauteur, le joint de cuivre et les volets sont inventés.",
+    "Trois nefs en coupe et un extrait de rue en plan. Les 10 lucarnes longent le côté nord de la rue des plombs. Les parapets et les nervures protègent le passage.",
+    [["chateau",162,142,"Voûtes du château","invention"],["entrelacs",298,248,"Palier intermédiaire"],["plombs",470,127,"Faîte habité"],["plombs",544,375,"Lucarnes au nord"],["ardoises",149,471,"Abat-vent du pignon"]],()=>{
+      nuages(78,74,650,13,5);
+      const nefs=[[139,147,111],[400,114,141],[657,157,102]];
+      for(const [x,y,a] of nefs){
+        groupe(x,y,0,()=>{
+          tr("M-"+a+" 169V114A"+a+" 114 0 0 1 "+a+" 114V169",encre,3,acier);
+          const b=a-14;
+          tr("M-"+b+" 156V115A"+b+" 98 0 0 1 "+b+" 115V156",or,2,ombre);
+          for(let i=1;i<16;i++){
+            const c=cos(i*PI/16),s=sin(i*PI/16);
+            l(a*c,114-114*s,(a-14)*c,115-98*s,pale,1.6);
+          }
+          r(-31,-10,62,11,pierre,or,1.7);
+          for(let i of [-1,1]){l(i*31,-10,i*31,-32,pale,3);o(i*31,-33,3,or,or,1);}
+        });
+      }
+      tr("M168 147Q224 228 369 114L369 134Q238 229 248 292",pale,5);
+      tr("M431 114Q490 163 626 157L626 175Q522 170 539 280",pale,5);
+      r(258,222,77,13,parquet,or,1.7);trace("M199 221H324",vert);
+      r(30,329,740,211,acier,mur,1);
+      for(let j=0;j<14;j++)l(30+j*55,330,30+j*55,539,roc,2);
+      for(let i of [-1,1])for(let j=1;j<=5;j++){
+        const x=460+48*i*j;
+        toit(x-12,382,24,16,"#3e5b7f");baie(x,398,16);
+      }
+      voie("M184 422H748",22,pale,sol);l(190,431,744,431,or,3.5);
+      for(let c of [1,-1])groupe(154,420+c*27,c*17,()=>{
+        r(-15,-19,30,38,parquet,or,1.5);suite(6,j=>l(-14,-16+j*6,14,-16+j*6,or,1));
+      });
+      tag(465,491,"Rigole de cuivre",or);nord(741,363);
+      txt(52,37,"Coupe de principe",pale,17,520,"start");
+      txt(48,355,"Plan local",pale,16,520,"start");
+    });
+
   ins(72,"terrasse","Ce que l’on voit depuis Ozmalt","Coupe topographique réelle du dessin",
     "Depuis le café en plein air, la tour s’aperçoit à peine au loin. Les sources ne donnent ni l’azimut ni la distance. La forêt d’Agarla est un autre repère.",
     "Coupe de la grille de projet du café vers l’est. Ligne du regard à 1,60 m, sommet testé à 95 m et hauteurs amplifiées. Les toits et les arbres ne sont pas calculés.",

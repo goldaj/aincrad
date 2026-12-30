@@ -238,6 +238,8 @@
     const suite={
       "3/racines":[["autreplan:4:ilot","Le palier du 004"],["saut:4:seuil","Voir l’îlot"]],
       "4/rovia":[["trajet:20","Faire le tour des quartiers"],["trajet:21","Entrer au chantier"]],
+      "65/cage":[["autreplan:66:palier","Déboucher au 066"],["saut:66:seuil","Sur le disque supérieur"]],
+      "66/palier":[["autreplan:65:cage","Redescendre au 065"],["saut:65:tour","Sur le disque inférieur"]],
       "74/salle":[["saut:75:seuil","Monter au 075"]],
       "4/ilot":[["autreplan:3:racines","Vers les portes du 003"],["trajet:0","Suivre le canal"]],
       "5/cristal":[["saut:6:seuil","Monter au 006"]],
@@ -544,7 +546,7 @@
       const {n,titre,nom}=a;
       const note=n<3?(window.ARCHIVE?"Télécharger le ZIP · ":"Lecteur d’origine · ")+a.v:
         a.horsSerie?"Ancienne traduction · montée située au 55ᵉ en japonais":"Ø "+longueur(2*a.rayon)+" · "+a.noms.length+" repères";
-      return ligne((n<3?"ancien:":"saut:")+n,code(n)+" · "+titre,note,'<img class="mini" alt="" loading="lazy" src="'+nom+'/apercu.'+(n<3?"jpg":"webp")+'">',n===d.etage?"active":"");
+      return ligne((n<3?"ancien:":"saut:")+n,code(n)+" · "+titre,note,'<img class="mini" alt="" loading="lazy" src="'+(n<3?"lecteur/"+code(n)+".webp":nom+"/apercu.webp")+'">',n===d.etage?"active":"");
     };
     dialogueOuvrir("Changer de plateau",'<div class="selecteur"><div id="tour" aria-hidden="true"><div id="ancre"></div><div id="silhouette"></div><small>Plans en or · hors série en violet<br>Hauteur schématique</small></div>'+
       '<div class="choix"><div id="familles" aria-label="Paysages">'+groupes.map(([lib],i)=>'<button data-groupe="'+i+'">'+lib+'</button>').join("")+'</div>'+
@@ -837,11 +839,12 @@
         if(ici!==version)return;
         fond.src=paysage;
         const peinture=new Image();peinture.src=Souvenir.ouvrir(volet);
-        const [texte,semis]=await Promise.all([decompresser(pack),decompresser(vegetation),fond.decode(),peinture.decode()])
+        const [texte,semis,voisins]=await Promise.all([decompresser(pack),decompresser(vegetation),
+          grille.voisins?decompresser(grille.voisins):null,fond.decode(),peinture.decode()])
           .catch(e=>{URL.revokeObjectURL(peinture.src);throw e;});
         if(ici!==version){URL.revokeObjectURL(peinture.src);return;}
         if(decor)URL.revokeObjectURL(decor.peinture.src);
-        const raw=Geo.decoder(grille);
+        const raw=Geo.decoder(grille,voisins);
         d=JSON.parse(new TextDecoder().decode(texte));
         decor={fond,peinture,raw,semis,z:Geo.relief(grille,raw),min:grille.minimum,max:grille.maximum};
         if(d.etage!==meta.n||raw.length!==semis.length||grille.rayon!==d.rayon)throw Error("Édition incohérente");
