@@ -110,6 +110,28 @@ python -B outils/plateau/nuances.py $reference $capture --zone bronze 69 185 158
 
 Lire d’abord la référence puis le jeu. Chaque groupe donne les trois médianes RVB et l’écart type de la somme pondérée des canaux sRGB sur 255. Un métal trop uniforme ou une baie trop sombre se voient vite. Contrôler aussi les pixels les plus clairs, le dessin des reflets, la profondeur des embrasures et l’allure en mouvement. Une différence de cadrage peut faire entrer un bout de ciel ou de mur dans la mesure. Aucun score de reconnaissance ne découle de ces chiffres.
 
+## Ouvrir un intérieur du 001
+
+L’[atelier des intérieurs](plateau/interieurs_001_blender.py) travaille en mètres. Chaque recette nommée fournit le seuil extérieur, sa normale de sortie, la coque physique, les maillages visibles, les plans et les sources de lumière. La collection `Appuis` reste masquée dans la scène Blender. Le jeu ne lit que le répertoire des adresses à l’extérieur. Les [porches](plateau/seuils_001_blender.py) restent dans de petites banques séparées. La pièce est chargée au franchissement, puis libérée au retour. Pour ajouter un intérieur, l’inscrire dans `RECETTES`, réserver un numéro unique de 1001 à 1099 et tester les deux côtés du mur sur le plateau.
+
+Depuis une copie Git propre au chantier, dans PowerShell, indiquer les chemins de Blender et de Godot de l’atelier. L’absence de nom de lieu reconstruit toutes les pièces. Pour une retouche, ne passer que les clés concernées.
+
+```powershell
+& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves
+& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/seuils_001_blender.py -- .
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --import
+$prises = (Resolve-Path outils/plateau/controle_interieurs_001.gd).Path
+$acces = (Resolve-Path outils/plateau/verifier_acces_001.gd).Path
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves --profils=2
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves --cadre=tout
+```
+
+[Contrôle local](plateau/controle_interieurs_001.gd) et [accès dans le jeu](plateau/verifier_acces_001.gd) partagent les mêmes mesures. Le premier vérifie le contact au sol et le dégagement de la tête. Le second active les boutons de la carte, E, la mini-carte, la lanterne et le vol, puis fait marcher la capsule dans les deux sens et contrôle la libération de la pièce. L’option `--court` du second omet la marche. Examiner aussi la sortie d’erreur. Le code de sortie de l’éditeur seul ne suffit pas pour l’import. Pour les images, appliquer les [règles d’essai en arrière-plan](#essais-windows-en-arrière-plan), choisir un bureau non interactif, retirer `--headless` et ajouter `--sortie=D:/Codex/tmp/…` après `--`. `--vues=bornes,chambre` restreint le premier banc, `--cadre=bornes,chambre` le second. Garder les prises temporaires hors Git.
+
+**Régler une perspective.** Le [calage de caméra](plateau/caler_regard.py) ajuste localement position, lacet, inclinaison, focale et roulis aux points 3D repérés sur une planche fournie. `python outils/plateau/caler_regard.py reperes.json --detail` lit un objet par vue. Les clés `cadre`, `camera`, `bornes` et `points` sont précisées dans l’aide. Une paire de bornes identiques verrouille une valeur. Au moins un relevé de plus que d’inconnues facilite le contrôle. Commencer par les lignes de fuite, puis les angles du seuil, les bases des piles ou les bords d’une table. Garder le résultat métrique dans la recette après examen à gauche du plan d’origine et à droite du rendu en jeu. La moyenne quadratique pondérée en pixels mesure l’accord des repères choisis. Elle ne juge pas les matières et ne démontre ni les dimensions d’origine ni l’accès réel à la vue.
+
+**Techniques reprises.** Le [maillage indexé de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) éclaire la séparation des normales et des coordonnées de texture. Les [matériaux 3D](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) motivent le choix de surfaces opaques pour les baies et les lettres. La [matière spatiale](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) porte les veines et les reflets en coordonnées locales. L’[environnement](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) adoucit le changement de lumière dans la porte blanche. Les guides du [chargement en arrière-plan](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) et des [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) servent à séparer les porches du volume intérieur et la surface visible de la rampe continue.
+
 ## Retoucher un secteur
 
 `tuiles` affiche une commande sans l’exécuter. L’exemple renvoie `52 d808 d809 d848 d849`. Les numéros commençant par d désignent les tuiles fines existantes. La marge en mètres doit couvrir les ombres, couronnes et effets de bord du dessin. Pour un déplacement, inclure l’ancien emplacement et le nouveau. Les retouches qui changent tout le paysage demandent une reconstruction complète. Suivre la [notice de fabrication](../docs/cartes/001-v2/fabrication/README.md) pour les sources éditables, les autres tirages et les tests.

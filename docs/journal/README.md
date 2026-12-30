@@ -829,6 +829,18 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant.** Fin des nouveaux lots de nettoyage. La carte et la mini-carte restent indépendantes du banc de contrôle. Les commandes PC et la continuité des tracés d’essai donnent 202 vérifications sans écart, sur le projet en mode sans fenêtre.
 
+### Disponibilité du jeu pendant le travail du 001 · 30 décembre 2026
+
+**Utilisateur.** Après avoir lancé le raccourci de la 0.7.0 sur PC, il voit le processus en arrière-plan sans fenêtre jouable. Il souhaite pouvoir jouer pendant les travaux.
+
+**Assistant.** La cible du raccourci, les fichiers de la distribution, leur taille et la réponse du moteur ont été vérifiés. La création de la première fenêtre a tardé. Une fenêtre sans réponse ne suffit pas à valider l’arrivée en jeu. Le raccourci, les préférences et la 0.7.0 restent inchangés.
+
+**Utilisateur.** Il constate un début de lancement et demande de reprendre le chantier. Il précise ensuite que les opérations de disque gardent la priorité normale et que le développement reste en priorité basse en attendant.
+
+**Assistant.** Priorité normale rétablie pour les travaux de disque. Fabrication du 001 en priorité basse, contrôles graphiques à l’écart de l’écran du propriétaire. La coordination des essais avec le 004 se poursuit.
+
+**Assistant · 30 décembre 2026.** Sur `decors/001-interieurs`, les [deux portes du palais et les douves](../plateau/passages.md#palais-de-fer-noir) rejoignent le jeu après la 0.7.0. Contrôle du chemin à pied dans les deux sens et comparaison des cadrages, dont les neuf vues du souterrain de l’épisode 12. Les noms gravés sont fictifs. L’atelier produit les bâtiments, les seuils et les plans à partir des mêmes mesures. Le joueur garde une carte libre et le réglage manuel du champ de vision en vol. [Résultats et limites](../plateau/essais.md#palais-et-douves-du-001--30-décembre-2026). Prochaine reprise à l’église du district est 7.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

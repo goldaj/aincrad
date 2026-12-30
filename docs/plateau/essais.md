@@ -2,6 +2,17 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Palais et douves du 001 · 30 décembre 2026
+
+Travail dans les sources après la 0.7.0. Fabrication sous Blender 4.5.17 LTS avec un fil de calcul. Contrôles sous Godot 4.8, environnement de test séparé, sans charger les préférences du propriétaire. La [procédure](../../outils/README.md#ouvrir-un-intérieur-du-001) indique les commandes.
+
+- **Accès sur PC** — Le jeu a ouvert les deux adresses depuis la carte. La capsule a marché 149,12 m dans le hall et 586,51 m sous les douves, retours inclus. Les 145 contrôles passent, dont les seuils, le plan, la mini-carte, le changement de focale en vol, le retour à pied et la libération des lieux. Le réglage de la focale reste manuel.
+- **Rendu** — GTX 1070, Forward+, Équilibré, 1 280 × 720, bureau de test non affiché. La vérification courte a donné 85 contrôles sans écart. Comparaison séparée de [neuf plans de l’épisode 12](passages.md#sous-le-palais-de-fer-noir) à gauche avec les cadrages accessibles à droite. Les vues hautes se retrouvent en vol. Contrôle du hall à hauteur des yeux, des côtés, du revers et des lettres tout près. Les niveaux de texture réduisent le moiré de la frise. Les 10 000 inscriptions du décor sont distinctes. La voûte, le relief des bornes et les reflets résultent de la géométrie et des matières. Aucun plan de l’animé n’est incrusté.
+- **Mesure** — Le [réglage de la perspective](../../outils/plateau/caler_regard.py) retrouve une caméra d’essai connue à moins de 0,001 pixel d’erreur quadratique sur sept points de profondeurs différentes. Cette mesure porte sur le calcul. Les proportions des œuvres, l’effet des matériaux, le contraste et les différences de mise en scène se jugent sur les images.
+- **Régression** — Le contrôle court du jeu et des plans a réussi 202 vérifications avant les ajouts au palais. Deux attentes du premier essai des menus XR ne tenaient pas compte de la couche Maisons. Après correction de l’ordre attendu, les 19 contrôles ciblés passent en simulation.
+
+Aucune mesure de fluidité généralisable à Ultra ou Max, aucun casque physique et aucune validation personnelle de ces ajouts. La 0.7.0 installée reste indépendante de cette branche. Les prises de réglage restent locales et temporaires.
+
 ## Version Windows 0.7.0
 
 **30 décembre 2026 · [Aincrad](https://github.com/goldaj/aincrad/releases/tag/v0.7.0).** La [fusion du 001 et du 002](#fusion-des-promenades-du-001-et-du-002) est le point de départ. Le chantier `decors/003-zumfut` reprend la porte aux racines des deux côtés et prolonge la promenade jusqu’à la [porte à la barque](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_barque.png) de la tour sombre. Premier export à [c8f6434](https://github.com/goldaj/aincrad/commit/c8f6434f0837b15ca51fb469b95960401fde08c8), correction de fermeture à [c5e89d0](https://github.com/goldaj/aincrad/commit/c5e89d0754211e3fc31ece889fce8ecf308565b3). Le jeu ne change qu’à la sortie de l’arbre de scène avec affichage. Les volumes, les contrôles du parcours et les outils de livraison sont identiques. Godot 4.8, Blender 4.5.17, Python et [Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d). Les [choix et sources du décor](passages.md#la-forêt-des-trois-troncs) distinguent la lecture des œuvres du relief et de la composition retenus.

@@ -50,6 +50,7 @@ var ouvrages: Node3D
 var dalhari: Node3D
 var flore: Node3D
 var bati: Node3D
+var seuils_001: Node3D
 var tables: Node3D
 var hauts: Node3D
 var parcs: Node3D
@@ -144,6 +145,8 @@ func initialiser(lieu: Node3D) -> void:
 	parcs=preload("res://plateau/parcs.gd").new()
 	milieux.append(parcs)
 	milieux.append(berge)
+	seuils_001=preload("res://plateau/entrees_001.gd").new()
+	milieux.append(seuils_001)
 	for module in milieux:
 		add_child(module)
 		module.initialiser(monde)
@@ -531,6 +534,7 @@ func suspendre() -> void:
 	position_vue=Vector3.INF
 	flore.suspendre()
 	bati.suspendre()
+	seuils_001.suspendre()
 	monde.logis.suspendre()
 
 func suivre(oeil: Vector3, pied: Vector3, force: bool=false) -> void:

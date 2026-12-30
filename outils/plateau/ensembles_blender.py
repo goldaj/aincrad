@@ -19,7 +19,8 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Labyrinthe002": "labyrinthe",
           "Sylve": "zumfut", "Zumfut": "zumfut", "Defile": "zumfut", "Camps003": "zumfut", "Bois003": "zumfut", "Dessell": "zumfut", "Anse": "zumfut", "Porche003": "zumfut",
           "TourSombre": "sombre",
-          "Passages": "passages",
+          "Passages": "passages", "Seuils001": "seuils_001",
+          "Palais001": "interieurs_001", "Douves001": "interieurs_001",
           "LogisHorunka": "logis", "Ouvrages": "ouvrages", "Dalhari": "dalhari", "Tables": "tables",
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}
 

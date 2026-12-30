@@ -1,0 +1,134 @@
+extends RefCounted
+## Plan au sol sans itinéraire imposé. La mini-carte lit les mêmes pièces et appuis.
+
+const TRAIT:=Color("64858a")
+const FOND:=Color("163743")
+const SOL:=Color("40666c")
+const PORTE:=Color("8cf0dc")
+const SABLE:=Color("ecc888")
+const BLEU:=Color("a7cef0")
+
+static func ouvrir(m:Control,cle:String) -> void:
+	m.choisir_passage(cle)
+
+static func onglet(m:Control,sens:int) -> void:
+	var cles:Array=m.passages.interieurs.cles
+	ouvrir(m,cles[posmod(cles.find(m.souterrain)+sens,cles.size())])
+
+static func presenter(m:Control) -> void:
+	var cles:Array=m.passages.interieurs.cles
+	var n:=cles.find(m.souterrain)
+	var d:Dictionary=m.passages.interieurs.lieux[m.souterrain]
+	var dedans:bool=m.passages.site==m.souterrain
+	m._label(m.panneau,"Intérieurs du premier plateau",36,13,469,61,34,m.BLANC,m.titre)
+	m._bouton(m.panneau,"Passages",Rect2(557,28,140,42),func():m.choisir_passage("Grotte"),false,true)
+	m._bouton(m.panneau,"Plateau 001",Rect2(708,28,144,42),func():m.region_plan(0),false,true)
+	var premiere:=floori(n/4.)*4
+	var debut:=87 if cles.size()>4 else 39
+	var pas:=minf(303.,(914. if cles.size()>4 else 1006.)/mini(cles.size(),4))
+	if cles.size()>4:
+		m._onglet_plan("‹",Rect2(39,83,41,40),func():onglet(m,-1),false,23)
+		m._onglet_plan("›",Rect2(1002,83,41,40),func():onglet(m,1),false,23)
+	for i in range(premiere,mini(premiere+4,cles.size())):
+		var cle:String=cles[i]
+		var lieu:Dictionary=m.passages.interieurs.lieux[cle]
+		var tab:Button=m._onglet_plan(lieu.get("court",lieu.nom),Rect2(debut+pas*(i-premiere),83,pas-6.,40),
+				func():ouvrir(m,cle),i==n,16)
+		tab.tooltip_text=lieu.nom
+		if i==n: m.commande=tab
+	var carte:Control=load("res://interface/plan_passage.gd").new()
+	m.carte=carte
+	carte.position=Vector2(39,142)
+	carte.size=Vector2(581,509)
+	m.panneau.add_child(carte)
+	carte.initialiser(d,m.gras)
+	if dedans:
+		carte.altitude=m.position_carte.y-m.passages.salle.position.y
+		carte.suivre(Vector2(m.position_carte.x,m.position_carte.z),m.angle_carte,2)
+	m._label(m.panneau,d.nom,645,136,400,48,27 if d.nom.length()<=28 else 22,m.BLANC,m.titre)
+	m._label(m.panneau,d.rue,646,183,400,29,16,m.CLAIR)
+	var actif:String=m.passages.lieu(m.position_carte) if dedans else ""
+	var double:bool=d.stations.size()>10
+	var lignes:=ceili(d.stations.size()*.5) if double else int(d.stations.size())
+	var intervalle:=minf(38.,354./maxi(1,lignes))
+	for i in d.stations.size():
+		var a:Array=d.stations[i]
+		var x:=645. if i<lignes else 851.
+		var y:float=221.+(i%lignes)*intervalle
+		var b:Button=m._onglet_plan("%02d    %s"%[i+1,a[0]],Rect2(x,y,199 if double else 397,intervalle-4.),
+				func():selection(carte,i),false,13 if double else 16)
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.tooltip_text=a[0]
+		b.mouse_entered.connect(func():selection(carte,i))
+		b.focus_entered.connect(func():selection(carte,i))
+		if a[0]==actif:
+			b.add_theme_color_override("font_color",m.MENTHE)
+			selection(carte,i)
+	var id:=int(d.id)
+	var bouton:Button=m._bouton(m.panneau,"Retrouver la rue" if dedans else "Rejoindre le seuil",
+			Rect2(645,598,397,53),func():m.point.emit(id),false,true)
+	m.reperes[id]=bouton
+	m._label(m.panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,604,36,15,m.CLAIR)
+	m._label(m.panneau,"Vol    ·    Alt + molette    ·    Zoom" if dedans else "Position et architecture interprétées",646,662,400,36,15,m.OR)
+
+static func selection(carte:Control,i:int) -> void:
+	carte.accent=i
+	var station:Array=carte.plan.stations[i]
+	carte.altitude=station[3] if station.size()>3 else 0.
+	carte.queue_redraw()
+
+static func niveau(a:Array,y:float) -> bool:
+	return a.size()<=4 or absf(a[4]-y)<2.78
+
+static func rectangle(c:Control,a:Array) -> Rect2:
+	var s:Vector2=Vector2(a[2],a[3])/c.pas
+	return Rect2(c.localiser(Vector2(a[0],a[1]))-s*.5,s)
+
+static func dessiner(c:Control) -> void:
+	var d:Dictionary=c.plan
+	c.draw_rect(Rect2(Vector2.ZERO,c.size),FOND)
+	for fond in [true,false]:
+		for a:Array in d.pieces:
+			if not fond and not niveau(a,c.altitude): continue
+			var rect:=rectangle(c,a)
+			if fond: c.draw_rect(rect.grow(1.),TRAIT)
+			c.draw_rect(rect,Color("284854") if fond else SOL)
+	for a:Array in d.murs:
+		var delta:float=c.altitude-a[4]
+		var prio:bool=delta>=-1.6 and delta<a[5]+.15
+		var rect:=rectangle(c,a)
+		c.draw_rect(rect,c.ENCRE if prio else Color(c.ENCRE,.38))
+		if prio and not c.mini: c.draw_rect(rect,Color(TRAIT,.791),false,1.)
+	for a:Array in d.piliers:
+		if c.altitude<a[3]-.9 or c.altitude>a[3]+a[4]: continue
+		var point:Vector2=c.localiser(c.point(a))
+		var r:=maxf(1.25,a[2]/c.pas)
+		c.draw_circle(point,r,c.ENCRE,true,-1.,true)
+		if r>3.: c.draw_circle(point,r-.5,TRAIT,false,1.,true)
+	for a:Array in d.volees:
+		var bas:Vector2=c.localiser(Vector2(a[0],a[2]))
+		var haut:Vector2=c.localiser(Vector2(a[3],a[5]))
+		var normale:Vector2=bas.direction_to(haut).orthogonal()*a[6]/(2.*c.pas)
+		var marches:=clampi(floori(bas.distance_to(haut)/4.),2,18)
+		for j in marches:
+			var p:=bas.lerp(haut,float(j)/marches)
+			c.draw_line(p-normale,p+normale,BLEU,1.,true)
+		c.draw_line(bas,haut,SABLE,1.3,true)
+	var porte:Vector2=c.localiser(Vector2.ZERO)
+	c.draw_rect(Rect2(porte-Vector2(6,4),Vector2(12,8)),PORTE)
+	if not c.mini:
+		var nord:Vector2=Vector2(d.dehors[0],-d.dehors[1]).normalized()
+		var compas:=Vector2(c.size.x-30.,40.)
+		c.draw_line(compas,compas+nord*14.,SABLE,2.,true)
+		c.draw_string(c.police,compas+nord*23.+Vector2(-7.,4.),"N",HORIZONTAL_ALIGNMENT_CENTER,14.,12,SABLE)
+		for i in d.stations.size():
+			var a:Array=d.stations[i]
+			var q:Vector2=c.localiser(Vector2(a[1],a[2]))
+			var choisi:bool=i==c.accent
+			var ton:=PORTE if choisi else SABLE
+			if choisi: c.draw_circle(q,17.,Color(PORTE,.246),true,-1.,true)
+			c.draw_circle(q,11.8,c.ENCRE,true,-1.,true)
+			c.draw_circle(q,11.6,ton,false,1.3,true)
+			c.draw_string(c.police,q+Vector2(-11.,4.7),"%02d"%(i+1),HORIZONTAL_ALIGNMENT_CENTER,22.,12,ton)
+	c._visiteur()

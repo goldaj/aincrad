@@ -38,6 +38,7 @@ var du_jeu: Node3D
 var suivant: Control
 var carte: Control
 const Seuils=preload("res://plateau/passages.gd")
+const CarteInterieurs=preload("res://interface/carte_interieurs_001.gd")
 const SITES=["Grotte","Medai","Tour","Urbus","Zumfut"]
 const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut"]
 var passages:Node3D
@@ -172,8 +173,8 @@ func carte_en_jeu(echelle: bool, manette: bool) -> void:
 	if not mini:
 		mini=MiniCarte.new()
 		hud.add_child(mini)
-		mini.initialiser(du_jeu.plateau,gras)
 		mini.passages=passages
+		mini.initialiser(du_jeu.plateau,gras)
 		mini.afficher_trace=montrer_trace
 	mini.manette=manette
 	if echelle:
@@ -432,7 +433,7 @@ func _deplacement() -> void:
 	_bascule("Point central","repere")
 	_bascule("Boussole","boussole")
 	_curseur("Volume","son",0,1,.01,"%d %%",100.)
-	_aide("Tab affiche ou masque la mini-carte. V change son échelle. M ouvre la carte. Dans Passages, E franchit le seuil à pied et L commande la lanterne. ZQSD ou WASD pour marcher, Maj pour courir, Espace pour sauter. En vol, Espace ou Ctrl pour la hauteur, molette pour la vitesse, G pour se poser.",349.)
+	_aide("Tab affiche ou masque la mini-carte. V change son échelle. M ouvre la carte. Dans Intérieurs et Passages, E franchit le seuil à pied et L commande la lanterne. ZQSD ou WASD pour marcher, Maj pour courir, Espace pour sauter. En vol, Espace ou Ctrl pour la hauteur, molette pour la vitesse, G pour se poser.",349.)
 
 func _casque() -> void:
 	var y := _nom("Profil au lancement VR")
@@ -475,6 +476,9 @@ func _accentuer(id: int) -> void:
 		if id<0:
 			origine_plan.text="Choisis une étape pour t’y rendre."
 			return
+		if passages and passages.interieurs.numeros.has(id):
+			origine_plan.text="Intérieur    ·    E   Entrer au seuil\n"+passages.interieurs.plan_pour(id).nom
+			return
 		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
 		origine_plan.text=provenance+"   ·   "+(Marche.titre(id) if region==0 else Marche.POINTS[id][0])
 		if Seuils.SEUILS.has(id):
@@ -483,7 +487,9 @@ func _accentuer(id: int) -> void:
 			origine_plan.text=provenance+" · Intérieur imaginé\n"+Marche.PORTES[id][1]
 
 func onglet_carte(sens: int) -> void:
-	if not souterrain.is_empty():
+	if passages and passages.interieurs.lieux.has(souterrain):
+		CarteInterieurs.onglet(self,sens)
+	elif not souterrain.is_empty():
 		choisir_passage(SITES[posmod(SITES.find(souterrain)+sens,SITES.size())])
 	else:
 		region_plan(region+sens)
@@ -499,9 +505,15 @@ func _onglet_plan(nom: String, rect: Rect2, fn: Callable, actif: bool, px: int) 
 
 func _plan() -> void:
 	reperes.clear()
+	if passages and passages.interieurs.lieux.has(souterrain):
+		CarteInterieurs.presenter(self)
+		return
 	if not souterrain.is_empty():
 		_plan_passage()
 		return
+	if passages and not passages.interieurs.cles.is_empty():
+		var batiments:=_bouton(panneau,"Intérieurs",Rect2(427,28,119,42),func():choisir_passage(passages.interieurs.cles[0]),false,true)
+		batiments.tooltip_text="Bâtiments et souterrains du premier plateau"
 	bouton_passages=_bouton(panneau,"Passages",Rect2(557,28,140,42),func():choisir_passage("Grotte"),false,true)
 	bouton_passages.tooltip_text="Grotte, ruines, tours, vallée d’Urbus et forêt de Zumfut"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
@@ -521,6 +533,7 @@ func _plan() -> void:
 		_bouton(panneau,"Tout Horunka" if retour else "Les dix maisons",Rect2(708,28,158,42),
 				func():region_plan(1 if retour else Marche.MAISONS),false,true)
 	else:
+		if passages: carte.interieurs=passages.interieurs
 		carte.initialiser(du_jeu,position_carte,angle_carte,texte,gras,region)
 		_bouton(panneau,"Ma position",Rect2(708,28,144,42),func():carte.recentrer(),false,true)
 	carte.arrivee.connect(func(i:int):point.emit(i))
@@ -562,7 +575,7 @@ func _plan() -> void:
 		if i==0: commande=b
 	origine_plan=_label(panneau,"",715,587,325,57,15,OR,gras)
 	origine_plan.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_label(panneau,"Double cercle   ·   Accès intérieur" if local else "Distances à vol d’oiseau",715,633,322,35,14,OR if local else CLAIR)
+	_label(panneau,"Double cercle   ·   Accès intérieur" if local else "Portes vertes   ·   Accès intérieur" if carte.get("seuils") else "Distances à vol d’oiseau",715,633,322,35,14,OR if local else CLAIR)
 	var aide:="Tab    Régions      •      M    Fermer le plan" if local else "Molette    Zoomer      •      Glisser    Déplacer      •      Clic droit    Vue d’ensemble"
 	_label(panneau,aide,39,666,670,34,15,CLAIR)
 	_label(panneau,"Positions et décors interprétés",715,666,328,34,14,CLAIR)

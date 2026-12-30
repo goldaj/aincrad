@@ -10,6 +10,8 @@ const SolUrbus=preload("res://plateau/sol_urbus.gd")
 var sol_urbus:SolUrbus
 const Galerie=preload("res://plateau/galerie_urbus.gd")
 var galerie:=Galerie.new()
+const Interieurs001=preload("res://plateau/interieurs_001.gd")
+var interieurs:=Interieurs001.new()
 const MONTEE=301
 const DESCENTE=302
 const PARVIS=303
@@ -136,11 +138,13 @@ func installer(app:Node3D) -> void:
 	monde=jeu.village
 	dossier="res://art/passages/"
 	name="Passages"
+	interieurs.installer(monde._json("interieurs_001"))
 
 func actif() -> bool:
 	return not site.is_empty()
 
 func titre() -> String:
+	if interieurs.numeros.has(entree): return plan.nom
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
 	if foret or vallee or niveau>1 or tour_002() or tour_003(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
@@ -166,6 +170,8 @@ func trouver() -> int:
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
 		if interieur>=0 or niveau>1 or vallee or tour_002() or tour_003(): return interieur
+	var seuil_001:=interieurs.proche(self,p)
+	if seuil_001>=0: return seuil_001
 	var xz:=Vector2(p.x,p.z)
 	for id:int in SEUILS:
 		var a:Array=SEUILS[id]
@@ -193,6 +199,9 @@ func _indication(id:int) -> String:
 			if vallee.au_bord(vue-salle.position): return "Limite de la vallée    ·    M   Carte"
 		return ""
 	var bouton:="E / B" if joueur.manette>=0 else "E"
+	if interieurs.numeros.has(id):
+		var texte:=interieurs.indication(self,id)
+		return bouton+"    "+texte if not texte.is_empty() else ""
 	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
 	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
 	if id==TOUR_SOMBRE:
@@ -236,6 +245,7 @@ func demander() -> void:
 		return
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
+		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
 		if bascule==TOUR_SOMBRE or (bascule==DESCENTE and (foret or ((tour_002() or tour_003()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:
@@ -248,6 +258,7 @@ func demander() -> void:
 
 func transition(dt:float) -> bool:
 	var hud:Control=jeu.interface.hud
+	if interieurs.focale_libre and not joueur.libre: interieurs.restituer(joueur)
 	if galerie.active() and fondu<=0. and bascule<0 and galerie.avancer(self,dt): return true
 	if bascule>=0:
 		fondu=minf(1.,fondu+dt*5.2)
@@ -283,6 +294,7 @@ func transition(dt:float) -> bool:
 
 func lieu(p:Vector3) -> String:
 	if not actif(): return ""
+	if interieurs.numeros.has(entree): return interieurs.lieu(plan,p-salle.position)
 	if foret: return foret.lieu(p)
 	if galerie.active():
 		var q:=p-salle.position
@@ -358,6 +370,9 @@ func _ambiance() -> Environment:
 func regler() -> void:
 	if not actif(): return
 	var opt:Dictionary=jeu.profil.donnees
+	if interieurs.numeros.has(entree):
+		Interieurs001.regler(self,Portees.niveau(opt),opt.ombres>0,opt.soir)
+		return
 	if foret:
 		rais.set_shader_parameter("soir",opt.soir)
 		surface.set_shader_parameter("soir",opt.soir)
@@ -484,6 +499,9 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if not actif(): return
 	var q:=oeil-salle.position
 	lanterne.position=q+Vector3.DOWN*.16
+	if interieurs.numeros.has(entree):
+		# Les tons de la pièce suivent le déplacement des yeux.
+		Interieurs001.lumiere(self,q)
 	if galerie.active(): return
 	if sol_urbus: sol_urbus.suivre(q,joueur.position-salle.position)
 	if vallee: vallee.suivre(q)
@@ -699,6 +717,9 @@ func _presenter_vallee(id:int,depuis_tour_002:bool) -> void:
 	jeu.interface.hud.avis(avis,5.2)
 
 func entrer(id:int,n:=1,retour:=false) -> void:
+	if interieurs.numeros.has(id):
+		interieurs.entrer(self,id)
+		return
 	var sombre:=id==Zumfut.PARVIS
 	var autre:=id==Urbus.PARVIS or sombre
 	var a:Array=SEUILS[42 if autre else id]
@@ -777,6 +798,9 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	jeu.journal.ecrire("entree_passage",{"site":site,"niveau":niveau,"repere":id,"retour":retour,"plateau":plateau()})
 
 func sortir(id:int) -> void:
+	if interieurs.numeros.has(id):
+		interieurs.rejoindre(self,id,true)
+		return
 	var d:Array=SEUILS[id]
 	var ext:Vector2=d[5]
 	var q:=position_seuil(id,false)+Vector3(ext.x,0.,ext.y)*3.17
@@ -789,6 +813,7 @@ func sortir(id:int) -> void:
 	jeu.journal.ecrire("sortie_passage",{"repere":id})
 
 func liberer(en_chaine:=false) -> void:
+	interieurs.restituer(joueur)
 	galerie.fermer(self)
 	bascule=-1
 	fondu=.0
