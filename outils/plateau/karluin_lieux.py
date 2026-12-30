@@ -39,7 +39,30 @@ POSES = {
 AUTRES = [
     ("battants","Relief de la forteresse",(-176.53,58.,4506.69,-183.48,4513.31,.13),
      "La porte du colimaçon porte un château en relief. Les tours en bronze font face aux quartiers du sud."),
+    ("heures","Bastion des heures",(192.,19.,4221.,188.,4181.,.398),
+     "Deux hautes façades protègent cette ancienne entrée de la ville. Au fond de la cour, deux volées de pierre remontent vers le ciel ouvert."),
+    ("courtine","La courtine",(190.,31.6,4182.7,190.,4153.,.442),
+     "Un astrolabe de cuivre domine le chemin du pavillon. Les deux escaliers de la cour se rejoignent sous ses anneaux."),
 ]
+
+
+def parcours(d):
+    """Les boucles de contrôle indiquent un sol puis des points de marche.
+
+    La hauteur de la sonde distingue les sols superposés. On ne fixe pas
+    la hauteur de la capsule le long du trajet.
+    """
+    d["sondes"]={"1":20., "2":20., "3":33., "4":20., "5":20.,
+                 "6":11., "7":30., "8":30., "9":50., "10":60.}
+    d["detours"]={}
+    def ajouter(nom,y,points):
+        d["detours"][nom]=points
+        d["sondes"][nom]=y
+    ajouter("descente",59.5,d["voies"][0][:107])
+    ajouter("porte_des_heures",28.,d["sentiers"][3])
+    ajouter("courtine",20.,[(190,4211),(190,4131.24),(180.85,4131.24),
+                            (180.85,4181),(199.15,4181),(199.15,4131.24),
+                            (190,4131.24),(190,4118)])
 
 
 def completer(d):
@@ -50,6 +73,7 @@ def completer(d):
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
     d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in ("chapelle",)]
+    parcours(d)
     assert len(d["stations"])==len({s[4] for s in d["stations"]})==len(d["poses"])<100
 
 

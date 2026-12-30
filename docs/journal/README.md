@@ -481,6 +481,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 19 h 15** — Construit les [secteurs du disque et les cinq ouvertures](../plateau/essais.md#appuis-du-pays-des-ruines) et le [pavillon](../plateau/passages.md#au-sortir-du-colimaçon). Le premier raccord du sous-sol a demandé une correction. Le relief et le fond sont reproductibles. Sur la copie d’essai, les deux regards du pavillon passent les 21 contrôles sans écran avec la carte et la halte. Le reste des volumes, la marche et la revue visuelle restent en chantier.
 
+- **Assistant, 19 h 39** — Corrige l’appui du pavillon et le contrôle de la mini-carte aux trois échelles. Ajoute le [bastion du sud-ouest et les premiers îlots](../plateau/passages.md#la-descente-sur-karluin). Le test local de la porte du 004 réussit dans les deux sens. Les premiers [essais à pied](../plateau/essais.md#appuis-du-pays-des-ruines) confirment les passages autour des maisons. L’avis visuel de l’atelier garde les rues en chantier.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

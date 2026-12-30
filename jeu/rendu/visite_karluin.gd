@@ -16,7 +16,9 @@ func verifier(c:Node) -> void:
 	if ids.is_empty():
 		for k in range(passages.Karluin.SEUIL,passages.Karluin.DERNIER+1): ids.append(k)
 	var lumiere:float=jeu.profil.donnees.soir
-	if "--couchant" in c.args: jeu.profil.donnees.soir=1.
+	var horizon:int=jeu.profil.donnees.horizon
+	if "--couchant" in c.args: jeu._modifier("soir",1.)
+	if "--lointain" in c.args: jeu._modifier("horizon",1800)
 	if "--carte" in c.args:
 		controle._touche(KEY_M)
 		jeu.interface.bouton_passages.pressed.emit()
@@ -31,12 +33,14 @@ func verifier(c:Node) -> void:
 	if passages.ruines:
 		if "--porte" in c.args: await _forteresse()
 		elif "--trajets" in c.args: await _routes()
+		elif "--echantillons" in c.args: await _paysages()
 		else: await _reperes(ids)
-	jeu.profil.donnees.soir=lumiere
 	var ancien:Node3D=passages.salle
 	controle._touche(KEY_R)
 	await _attendre(19)
 	_ok(not passages.actif() and not is_instance_valid(ancien) and not passages.ruines and passages.banques.is_empty() and not jeu.village.plateau.en_veille and joueur.collision_mask==7 and joueur.is_on_floor(),"retour_cite")
+	if "--couchant" in c.args: jeu._modifier("soir",lumiere)
+	if "--lointain" in c.args: jeu._modifier("horizon",horizon)
 	joueur.fait.disconnect(_fait)
 
 func _onglets_005(id:int) -> void:
@@ -150,19 +154,23 @@ func _reperes(ids:Array) -> void:
 
 func _routes() -> void:
 	joueur.fait.connect(_obstacle)
-	var chemins:Array=passages.plan.voies
+	var chemins:Array=passages.plan.voies+passages.plan.detours.values()
 	var liste:=range(chemins.size())
 	for arg in controle.args:
 		if arg.begins_with("--voies="):
 			liste.clear()
-			for code in arg.get_slice("=",1).split(","): liste.append(code.to_int())
+			for code in arg.get_slice("=",1).split(","):
+				if code.is_valid_int(): liste.append(code.to_int())
+				elif passages.plan.detours.has(code): liste.append(passages.plan.voies.size()+passages.plan.detours.keys().find(code))
+				else: _ok(false,"trajet_inconnu_"+code)
 	for i:int in liste:
 		var trajet:Array=chemins[i].duplicate()
-		ident="ruines_voie_%02d"%i
+		var nom:String=str(i) if i<passages.plan.voies.size() else passages.plan.detours.keys()[i-passages.plan.voies.size()]
+		ident="ruines_voie_"+nom
 		if i==0: jeu._repere(601)
 		else:
 			var depart:Array=trajet[0]
-			var q:=Vector3(depart[0],passages.plan.get("sondes",{}).get(str(i),89.),depart[1])
+			var q:=Vector3(depart[0],passages.plan.sondes.get(nom,89.),depart[1])
 			joueur.placer(q,0.,.0,true)
 			passages.ruines.suivre(q,q,true)
 			await _attendre(3)
@@ -173,7 +181,7 @@ func _routes() -> void:
 			joueur.placer(sol,0.,.0,true)
 		await _attendre(11)
 		for sens in 2:
-			ident="ruines_voie_%02d_%d"%[i,sens]
+			ident="ruines_voie_%s_%d"%[nom,sens]
 			var initial:float=joueur.distance
 			var chocs:int=joueur.nbr_collisions
 			perdus=0
@@ -193,3 +201,76 @@ func _routes() -> void:
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 	joueur.fait.disconnect(_obstacle)
+
+func _paysages() -> void:
+	# La capsule passe sur la voie, sous la voûte si une cote est indiquée.
+	# Ces vues complètent les parcours à pied dans les deux sens.
+	var n:=0
+	for arg in controle.args:
+		if arg.begins_with("--coupes="):
+			var valeurs:String=arg.get_slice("=",1)
+			var regles:PackedStringArray=valeurs.split(",")
+			if regles.size()<2:
+				_ok(false,"coupes_arguments")
+				continue
+			var id:String=regles[0]
+			var points:Array=passages.plan.voies[id.to_int()] if id.is_valid_int() else passages.plan.detours[id]
+			var pas:float=regles[1].to_float()
+			if pas<1.:
+				_ok(false,"coupes_intervalle")
+				continue
+			var debut:=regles[2].to_float() if regles.size()>2 else pas*.5
+			var fin:=regles[3].to_float() if regles.size()>3 else INF
+			var angle:=deg_to_rad(regles[4].to_float()) if regles.size()>4 else .0
+			var ligne:=Curve2D.new()
+			ligne.bake_interval=.58
+			for pt:Array in points: ligne.add_point(Vector2(pt[0],pt[1]))
+			var longueur:=ligne.get_baked_length()
+			var d:=debut
+			while d<=minf(longueur,fin):
+				var p:=ligne.sample_baked(d)
+				var delta:=ligne.sample_baked(minf(longueur,d+9.))-ligne.sample_baked(maxf(.0,d-3.))
+				var cap:=delta.normalized().rotated(angle)*(-1. if "--inverse" in controle.args else 1.)
+				var y:=regles[5].to_float() if regles.size()>5 else 92.
+				var h:=regles[6].to_float() if regles.size()>6 else .05
+				ident="route_%s_%05d"%[id,roundi(d)]
+				await _a_pied(Vector3(p.x,y,p.y),Vector3(cap.x,.0,cap.y),h)
+				n+=1
+				d+=pas
+		elif arg.begins_with("--point=") or arg.begins_with("--vol="):
+			var champ:PackedStringArray=arg.get_slice("=",1).split(",")
+			if champ.size()!=7:
+				_ok(false,"point_arguments")
+				continue
+			var q:=Vector3(champ[1].to_float(),champ[2].to_float(),champ[3].to_float())
+			var but:=Vector3(champ[4].to_float(),champ[5].to_float(),champ[6].to_float())
+			ident=champ[0]
+			if arg.begins_with("--point="):
+				await _a_pied(q,(but-q)*Vector3(1.,.0,1.),NAN,but)
+			elif album:
+				await _survoler(ident,q,but)
+				_ok(joueur.libre and joueur.mobile.global_position.distance_to(q)<.07,"vol")
+				controle._touche(KEY_F)
+				await _attendre(8)
+			n+=1
+	if album: jeu.interface.hud.show()
+	_ok(n>0,"serie")
+
+func _a_pied(q:Vector3,cap:Vector3,h:float,objectif:=Vector3.INF) -> void:
+	joueur.placer(q,0.,.0,true)
+	passages.ruines.suivre(q,q,true)
+	await _attendre(3)
+	var sol:Vector3=passages.appui(q)
+	_ok(sol.is_finite(),"sol")
+	if not sol.is_finite(): return
+	joueur.placer(sol,0.,.0,true)
+	await _attendre(15)
+	if is_nan(h): h=asin((objectif-joueur.camera.global_position).normalized().y)
+	_regard(cap,h)
+	await _attendre(4)
+	_ok(joueur.is_on_floor() and joueur.accessible(joueur.position+Vector3.UP*.056),"appui")
+	if album:
+		jeu.interface.hud.hide()
+		await controle._images(6)
+		await controle._photo(ident)
+	print(ident," · ",joueur.position," chantiers ",passages.ruines.volumes.size()," instances ",passages.ruines.quartiers.visibles)

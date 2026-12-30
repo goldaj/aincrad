@@ -3,7 +3,7 @@ extends RefCounted
 ## restent dans le cadre du 005, aussi bien à pied qu'en vol.
 const Plan=preload("res://interface/carte_etage.gd")
 const GROUPES={
-	"Pavillon":[0,27],
+	"Pavillon":[0,27,28,29],
 	"Karluin":[1,2,3,4,5,7],
 	"Galeries":[6,8],
 	"Mine":[9,10,11],
@@ -42,7 +42,7 @@ static func indexer(p:Dictionary) -> void:
 	if p.has("segments"): return
 	p.sous_roche=p.sous_roche.map(func(id): return int(id))
 	p.segments=[]
-	for v:Array in p.voies+p.annexes:
+	for v:Array in p.voies+p.annexes+p.get("sentiers",[]):
 		var lots:=[]
 		for i in range(0,v.size()-1,14):
 			var extrait:=v.slice(i,i+15)

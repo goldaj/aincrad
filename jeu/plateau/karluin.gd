@@ -261,12 +261,14 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				forme.shape=f
 				fixe.add_child(forme)
 			elif capture:
-				_volume(bati,mesh,_matiere(nom))
+				var visible:=_volume(bati,mesh,_matiere(nom))
+				visible.name=nom
 	if capture:
 		for groupe:Node3D in volumes.values():
 			for m in groupe.get_children():
 				if m is GeometryInstance3D:
-					m.visibility_range_end=Portees.fin_visible(portee+m.get_aabb().size.length()*.5)
+					var limite:=minf(portee,detail) if m.name.begins_with("Proche") else portee
+					m.visibility_range_end=Portees.fin_visible(limite+m.get_aabb().size.length()*.5)
 
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	_lumiere(oeil)

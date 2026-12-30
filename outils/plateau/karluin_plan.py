@@ -35,7 +35,8 @@ VIDES = {
 # Terrasses ajoutées au relief V1. Reporter tout changement dans les
 # niveaux des pas de porte et les plans de coupe des scènes concernées.
 TERRASSES = (
-    (-180,4510, 58., 34, 275), (1260,3520, 49., 150, 282),
+    (-180,4510, 58., 19, 222), (1260,3520, 49., 150, 282),
+    (190,4160, 19., 62, 135),
     (285,3160, 32., 26, 83), (-240,340, 32., 33, 99),
     (-700,-2650, 26., 161, 303), (1960,-1630, 33., 39, 114),
     (3201.28,-3590.22, 17., 551, 730),
@@ -46,6 +47,15 @@ TERRASSES = (
 # Cinq ressauts entre les rues circulaires dont les cotes restent stables.
 # La rampe de terre reste accessible hors du bâti.
 COURONNES = (68.5, 113.5, 158.5, 203.5, 248.5)
+
+# Accès aménagés dans le jeu, hors des 50 rues du relevé. Lier le départ
+# au chemin pratiqué sans modifier les points de la carte de référence.
+SENTIERS = [
+    ([(360,3540),(360,3499)],3.),
+    ([(-700,-2650),(-748,-2664),(-757,-2691)],3.),
+    ([(145,-84),(150,-92),(160,-96)],3.),
+    ([(199,4252),(190,4223),(190,4160),(190,4122),(206,4103),(275,4095)],4.6),
+]
 
 
 def cellule(x, z):
@@ -85,9 +95,7 @@ class Pays:
             self.axes.append((p, a.voies[i]["largeur"]))
         for rue in a.traces["rues"]:
             self.axes.append((rue["trace"], rue["largeur"]))
-        self.axes.extend([([(360,3540),(360,3499)],3.),
-                          ([(-700,-2650),(-748,-2664),(-757,-2691)],3.),
-                          ([(145,-84),(150,-92),(160,-96)],3.)])
+        self.axes.extend(SENTIERS)
         lignes = [decouper(p,.7) for p,_ in self.axes]
         self.chemins = cKDTree(np.concatenate(lignes))
         self.demis = np.repeat([w*.5 for _,w in self.axes],[len(p) for p in lignes])
@@ -177,6 +185,7 @@ def carte(pays,secteurs):
            stations=a.stations(a.lieux),poses=[],batiments=a.bati,pieces=[],lumieres=[],
            contour=[[round(RAYON*cos(i*tau/360),3),round(RAYON*sin(i*tau/360),3)] for i in range(360)],
            voies=pays.voies,axe=pays.voies[0],annexes=pays.rues,ouvertures=VIDES,
+           sentiers=[chemin for chemin,_ in SENTIERS],
            largeurs=[v["largeur"] for v in a.voies],modes=[v["mode"] for v in a.voies],
            titres=[v["titre"] for v in a.voies],sous_roche=[],premier=601)
     d["longueurs"]=[round(np.linalg.norm(np.diff(p,axis=0),axis=1).sum(),2) for p in pays.voies]

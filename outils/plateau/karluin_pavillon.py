@@ -128,15 +128,19 @@ def sol(o,p,r):
 
 
 def dome(g,o,c,p):
-    directions=[U*sin(tau*(i+.5)/12)+F*cos(tau*(i+.5)/12) for i in range(12)]
+    # La rue dévie de six degrés par rapport au regard vers Karluin.
+    # Écarter les deux plinthes pour garder le milieu de la voie au pas.
+    angles=[tau*(i+.5)/12+(.119 if i==0 else -.119 if i==11 else 0.) for i in range(12)]
+    directions=[U*sin(a)+F*cos(a) for a in angles]
     hauteurs=[1.93,4.66,H,H,H,H,H,H,H,H,2.67,1.16]
     for i,(v,h) in enumerate(zip(directions,hauteurs)):
         q=p+v*R
         colonne(o,c,q,.65,h,PIERRE,h!=H,16,h==H)
         if i in (0,1,10,11):
             for j in range(4):
-                t=q+radial(j*1.3+i*2.12)*.39+Y*(h-.19)
-                ronce(o,t,v.cross(Y),v,.39+g.r.random()*.64,g.r,.011)
+                branche=radial(j*1.57+i*2.12)
+                t=q+branche*.562+Y*(h-.327)
+                ronce(o,t,branche.cross(Y),branche,.39+g.r.random()*.68,g.r,.017)
         if i==11: break
         v1=directions[i+1]
         l=(v-v1).length*R
