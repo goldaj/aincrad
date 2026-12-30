@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**191 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**193 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 72 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 74 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2007,6 +2007,15 @@ Extrait direct : terrain corrompu, ciel violet et montagnes sombres; index : ref
 **Usage proposé** — Comparer l'option d'un seuil défendu, sans implantation.<br>
 **Limite** — Seule l'ouverture et un extrait indexé sont lisibles, aucune carte; version différente de F079. Aucun asset ni plan copié.
 
+### F194 · Entrepôt discret à la périphérie commerçante
+
+**Variante** · へーちょ · *Aincrad Senki*, 30 août 2026 ; [passage japonais lu](https://syosetu.org/novel/414895/41.html).
+
+Ruelle peu fréquentée menant à une pièce d'un ancien entrepôt de la périphérie commerciale ; porte en bois endommagée, table centrale, objets le long des parois, fenêtre et ombres de poutres.
+
+**Usage proposé** — Comparer un petit volume de travail réhabilité à la périphérie d'un centre d'échanges.<br>
+**Limite** — Aucune cote ni relation à la lande sèche F079 ; interfaces virtuelles non assimilées à des installations matérielles. Fiction alternative assistée par IA selon son auteur, licence non vérifiée.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 061
@@ -2522,6 +2531,15 @@ L'auteur relie explicitement la faible superficie des étages supérieurs à une
 **Limite** — La proximité est qualitative et ne découle pas mathématiquement de la superficie du disque ; aucun métrage ou relation à l'entrée de prison des jeux. Licence non vérifiée.
 
 **Contrôle** — [Guide IM](https://saokouryaku.com/kouryaku/80sou.html) · [Repères de taille](echelles.md).
+
+### F195 · Parvis dallé et sanctuaire sombre
+
+**Variante** · へーちょ · *Aincrad Senki*, 15 juillet 2026 ; [passage japonais lu](https://syosetu.org/novel/414895/28.html).
+
+Place dallée devant une porte épaisse, entrée d'un escalier sombre puis salle évoquant un temple noir à autel central.
+
+**Usage proposé** — Comparer la transition place ouverte, escalier et salle à autel, sans l'intégrer à la prison HF.<br>
+**Limite** — Aucun nombre de marches, dimension, orientation ou raccord précisément décrit ; ravitaillement temporaire. Fiction alternative assistée par IA selon son auteur, licence non vérifiée.
 
 [Retour aux étages](#accès-par-étage)
 

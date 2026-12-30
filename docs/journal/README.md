@@ -1973,3 +1973,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Romans** — [F2 p. 233–240](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-233240), huit pages examinées. Table ronde utilisée pour accueillir un visiteur dans la salle du repas de l'église est 7 (p. 233–235) ; p. 239–240 destination par cristal en profondeur, zone sûre seulement supposée par un personnage ; impossibilité de messagerie/stockage dans le donjon = règles, non forme. Mention du 74ᵉ sans nouveau décor. **564 pages PDF locales, F1 322/322, F2 242/330 (240 séquentielles +2 crédits)**. T2 non indépendant, aucune image, cote, note, tracé ni choix modifié. Suite p. 241–248.
+
+
+- **30 décembre 2026 · Lecteurs** — **FHECH60/80** — Deux passages japonais ciblés d'une même fiction alternative (*Aincrad Senki*, へーちょ, assistance IA explicitement signalée) : [F194, entrepôt au 60ᵉ](../cartes/lecteurs.md#étage-060) et [F195, parvis et sanctuaire du 80ᵉ](../cartes/lecteurs.md#étage-080). Aucun plan ni dimension. Les recherches 81–82 n'ont pas fourni de décor directement localisé et suffisamment distinct ; ne pas transférer la plage du 80ᵉ au 82ᵉ. **2 179 sources / 1 995 URL, 193 propositions dont 163 hors rejet/révision sur 98 étages**. Aucun score, cote, image, plan ou choix changé.
