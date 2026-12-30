@@ -2131,3 +2131,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Annexes** — [MP1JPSONY / MP2JPSONY](../sources/mangas.md#progressive-manga-1-et-2--aperçus-japonais-sony), deux aperçus Sony. Tome 1 surtout monde réel, ouverture non localisée, fin gratuite atteinte mais total de pages non affirmé (rendu retardé). Tome 2 : 28 pages p. 3–30, chapitre 006 complet, salle terminale du 001 avec supports à têtes élargies, éléments horizontaux et grands joints courbes ; p.4 hôpital hors SAO. **2 225 sources / 2 041 URL**. Fiche 001 et registre 001-v2 enrichis, aucun scan/cote/score/tracé/modèle changé.
+
+
+- **30 décembre 2026 · Romans** — [F2 p. 313–320](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-313320), huit pages examinées. 035 : frontière ~50 m avant dernier transfert, neige et sous-face du plateau supérieur au lieu final ; portail vers section précédente, puis 049 chambre vers 3 h sans souvenir du retour. Chaise/lumière lunaire, aucun cap. **644 pages PDF (322 F1 +322 F2, 320 séquentielles +2 crédits)** ; T2 non indépendant, aucune image, cote, score, tracé ou modèle modifié. Suite p. 321–328.
