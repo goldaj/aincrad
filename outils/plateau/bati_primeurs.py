@@ -70,7 +70,7 @@ def cage(m, x, y, z, w, h, d, c, *, ouvert=True):
         return
     a = min(h * 0.202, 0.043)
     m.bloc((x, y + h * 0.453, z), (w - 0.052, h * 0.892, d - 0.052), melange(c, 0.68), BOIS)
-    n = max(2, round(h / 0.072))
+    n = max(2, round(h / 0.096))
     for k in (-1, 1):
         for t in (-1, 1):
             m.bloc((x + k * (w - a) * 0.5, y + h * 0.5, z + t * (d - a) * 0.5), (a, h + 0.009, a), c, BOIS)
@@ -78,13 +78,13 @@ def cage(m, x, y, z, w, h, d, c, *, ouvert=True):
             col = melange(c, 0.885 + 0.153 * cos(i * 4.12))
             m.bloc(
                 (x, y + h * ((i + 0.5) / n), z + k * (d * 0.5 - 0.017)),
-                (w - 2 * a, h / n - 0.006, 0.028),
+                (w - 2 * a, h / n - 0.011, 0.028),
                 col,
                 BOIS,
             )
             m.bloc(
                 (x + k * (w * 0.5 - 0.019), y + h * ((i + 0.5) / n), z),
-                (0.034, h / n - 0.006, d - 2 * a),
+                (0.034, h / n - 0.011, d - 2 * a),
                 col,
                 BOIS,
             )
@@ -98,12 +98,45 @@ def cage(m, x, y, z, w, h, d, c, *, ouvert=True):
                     6,
                     3,
                 )
+        # Deux bouts de montant en surépaisseur séparent les planchettes au contre-jour.
+        for t in (-1, 1):
+            u = x + t * (w * 0.5 - a * 0.66)
+            v = z + k * (d * 0.5 + 0.002)
+            m.bloc((u, y + h * 0.494, v), (a * 1.268, h * 0.991, 0.017), melange(c, 1.203), BOIS)
+            for s in (-1, 1):
+                m.disque(u, y + h * (0.5 + s * 0.321), v + k * 0.009, 0.008, "794d22", FER, 7, 0.009)
+        m.bloc((x, y + 0.024, z + k * d * 0.5), (w - 2.66 * a, 0.042, 0.022), melange(c, 0.564), BOIS)
     if not ouvert:
         m.bloc((x, y + h - 0.014, z), (w - 0.077, 0.028, d - 0.056), melange(c, 0.883), BOIS)
 
 
+def comptoir_bleu(m, y, h, L, ton):
+    """Deux meubles du même bois. Une plinthe en retrait protège le passage de service."""
+    for x1, x2 in ((-L * 0.5, -1.246), (-0.412, L * 0.5)):
+        w = x2 - x1
+        x = (x2 + x1) * 0.5
+        m.bloc((x, y - 0.054, 0), (w, 0.115, h * 2 + 0.024), ton, BOIS)
+        m.bloc((x, y * 0.474, 0), (w - 0.04, y - 0.096, 2 * h - 0.068), melange(ton, 0.546), BOIS)
+        if not m.pres:
+            continue
+        n = round(w / 0.175)
+        for k in range(n):
+            m.bloc(
+                (x1 + w * (k + 0.5) / n, y * 0.438, h - 0.036),
+                (w / n - 0.008, y - 0.124, 0.049),
+                melange(ton, 0.87 + 0.124 * sin(k * 7.61)),
+                BOIS,
+            )
+        for s in (-1, 1):
+            m.bloc((x + s * (w * 0.5 - 0.036), y * 0.456, h - 0.044), (0.082, y - 0.104, 0.094), "74512f", BOIS)
+        for hauteur in (y - 0.142, 0.108):
+            m.bloc((x, hauteur, h - 0.032), (w - 0.018, 0.039, 0.083), "6b4d2e", BOIS)
+        m.bloc((x, y - 0.048, h + 0.029), (w, 0.041, 0.039), "b49564", BOIS)
+    m.bloc((-0.829, 0.247, -0.474), (0.837, 0.518, 0.782), "c2a883", GRÈS)
+
+
 def comptoir(m, n, s, front, a, b, w, g):
-    y = 0.935 if n > 3 else 0.742 if n in (0, 1, 3) else 0.839
+    y = 0.974 if n == 6 else 0.935 if n > 3 else 0.742 if n in (0, 1, 3) else 0.839
     z = (a + b) * 0.5
     L = b - a
     # On peut longer l'éventaire, de vrais retours sont visibles de côté.
@@ -111,7 +144,9 @@ def comptoir(m, n, s, front, a, b, w, g):
     c = ("a57748", "765439", "966445", "917048", "7f4e3b", "785538", "92774d")[n]
     with m.repere(x, 0, z, s * pi * 0.5):
         h = w * 0.5
-        if n == 3 and m.lisible:
+        if n == 6:
+            comptoir_bleu(m, y, h, L, "bd975c")
+        elif n == 3 and m.lisible:
             # La coupe longitudinale ménage une interruption devant les deux récipients.
             m.bloc((0, y - 0.06, -0.25), (L, 0.12, w - 0.48), c, BOIS)
             for x1, x2 in ((-0.5 * L, -1.288), (-0.703, 0.5 * L)):
@@ -122,15 +157,15 @@ def comptoir(m, n, s, front, a, b, w, g):
         else:
             m.bloc((0, y - 0.061, 0), (L, 0.121, w + 0.035), c, BOIS)
         ajoure = n in (0, 1, 2, 3)
-        if not ajoure:
+        if not ajoure and n != 6:
             m.bloc((0, y * 0.42, 0), (L - 0.037, y - 0.115, w - 0.051), melange(c, 0.717), BOIS)
         if not m.lisible:
             return
-        for i in (-1, 1):
+        for i in () if n == 6 else (-1, 1):
             for j in (-1, 1):
                 m.bloc((i * (L * 0.5 - 0.037), y * 0.42, j * (h - 0.059)), (0.091, y - 0.107, 0.104), c, BOIS)
             m.bloc((i * (L * 0.5 - 0.035), y * 0.249, 0), (0.067, 0.051, w - 0.057), melange(c, 0.689), BOIS)
-        if m.pres:
+        if m.pres and n != 6:
             if ajoure:
                 for s in (-1, 1):
                     m.poutre(
@@ -174,6 +209,12 @@ def comptoir(m, n, s, front, a, b, w, g):
                     boucher=True,
                 )
             return
+        if n == 6:
+            # Deux paniers au premier retour de l'auvent et une caisse de pommes sur la gauche.
+            cage(m, -1.963, y, h - 1.11, 0.483, 0.268, 0.461, "856e39", ouvert=False)
+        if n == 5:
+            cage(m, 1.104, y, h - 0.317, 0.713, 0.151, 0.467, "c1a069", ouvert=False)
+            m.panneau((0.963, y + 0.199, h - 0.494), (0.144, 0, 0), (0.016, 0.197, -0.084), "f8edd9", ÉTOFFE)
         nb = int(L / 0.77)
         choix = [COINGS, POMMES, POIRES, FIGUES]
         for j in range(nb):
@@ -181,29 +222,43 @@ def comptoir(m, n, s, front, a, b, w, g):
             if (n, j) in ((1, 1), (3, 1), (5, 2), (6, 0), (6, 1), (6, 4)):
                 continue
             if n == 6:
-                x = [0.0, -0.713, 0.656, 1.338, 1.871][j]
+                x = 1.024 if j == 2 else 1.71
             if n == 3 and j == 0:
                 x = -1.613
             if n == 3 and j == 2:
                 x = -0.296
             ouvert = j % 4 != 1 or n == 6
-            H = (0.438 if j == 0 else 0.282) if n == 3 else 0.22 if ouvert else 0.327
+            H = (0.356 if j == 0 else 0.218) if n == 3 else 0.22 if ouvert else 0.327
+            if n == 6:
+                H = 0.188
             k = choix[((j + 2 * n) % 4)] if n != 6 else (POMMES if j > 2 else COINGS)
             if n == 3:
                 k = (COINGS, COINGS, FIGUES, POIRES, COINGS)[j]
             teinte = ["af8459", "ab844c", "ba935e", "bea064", "907048", "a58456"][(n + j) % 6]
             l = 0.619 if n == 3 and j == 0 else 0.731 if n != 6 else 0.649
-            zz = h - (0.348 if n != 3 else 0.332 + 0.061 * cos(j * 2.52))
+            zz = h - (0.328 if n == 6 else 0.348 if n != 3 else 0.332 + 0.061 * cos(j * 2.52))
             cage(m, x, y, zz, l, H, 0.523, teinte, ouvert=ouvert)
             if n == 3 and j in (2, 3) and m.pres:
                 m.bloc((x, y + 0.035, zz + 0.088), (l + 0.046, 0.049, 0.635), "b49670", BOIS)
+            if n == 3 and j in (2, 3) and m.pres:
+                for t in range(7):
+                    u = x - 0.164 + 0.046 * t
+                    p = u, y + H - 0.04, zz - 0.153
+                    q = u + (0.076 * (t - 3)), y + H + 0.213 + 0.083 * cos(t * 4.38), zz - 0.291
+                    v = (p[0] + q[0]) * 0.5, (p[1] + q[1]) * 0.5, (p[2] + q[2]) * 0.5
+                    for s in (-1, 1):
+                        m.face(
+                            [p, (v[0] + s * 0.054, v[1], v[2] - 0.04), q, v],
+                            "4b7741" if (t + s) % 3 else "7d9337",
+                            ÉTOFFE,
+                        )
             if ouvert:
-                recolte(m, x, y + H - 0.023, zz, l - 0.081, 0.443, k, g)
-                if m.pres and (j % 2 == 0 or n == 6 and j == 3):
+                recolte(m, x, y + H - (0.05 if n == 6 else 0.023), zz, l - 0.081, 0.443, k, g)
+                if m.pres and (n == 3 and j == 3 or n != 3 and (j % 2 == 0 or n == 6 and j == 3)):
                     m.panneau(
-                        (x - 0.125, y + H + 0.085, zz - 0.153),
+                        (x - 0.125, y + H + (0.12 if n == 6 else 0.085), zz - 0.153),
                         (0.173, 0, 0),
-                        (0, 0.249, -0.081),
+                        (-0.038 if n == 6 else 0, 0.216 if n == 6 else 0.249, -0.072),
                         "f9ecd4",
                         ÉTOFFE,
                     )
@@ -271,7 +326,16 @@ def osier(m, x, y, z, r, h, g, tons):
                 i,
             )
         return
-    recolte(m, x, y + h - 0.066, z, r * 1.457, r * 1.471, tons, g)
+    recolte(
+        m,
+        x,
+        y + h - (0.018 if h > 0.766 else 0.054),
+        z,
+        r * 1.463,
+        r * 1.472,
+        ("ce9044", "af803b", "db9a48", "cf9a4f") if h > 0.766 else tons,
+        g,
+    )
 
 
 def desserte(m, g):
@@ -336,13 +400,15 @@ def bouteilles(m, x, y, z):
         )
 
 
-def corbeille_penchee(m, x, y, z, r, g):
-    """La corbeille de bout d'étal repose sur une cale de chêne."""
-    a = 0.387
-    h = 0.153
+def corbeille_penchee(m, x, y, z, r, g, *, coings=False):
+    """Les corbeilles de bout d'étal reposent sur des cales de chêne."""
+    a, h = (-0.149, 0.049) if coings else (0.387, 0.153)
     c, s = cos(a), sin(a)
     k = len(m.sommets)
-    osier(m, x, y, z, r, 0.163, g, ("557043", "63774d", "849048"))
+    if coings:
+        osier(m, x, y, z, r, 0.782, g, COINGS)
+    else:
+        osier(m, x, y, z, r, 0.163, g, ("557043", "63774d", "849048"))
 
     def tourner(u, v, w):
         return c * u - s * w, v, s * u + c * w
@@ -355,6 +421,17 @@ def corbeille_penchee(m, x, y, z, r, g):
         if j >= k:
             m.normales[j] = [tourner(*n) for n in m.normales[j]]
     for t in (-1, 1):
+        if coings:
+            m.poutre(
+                (x - 0.173, y + 0.053, z + t * 0.135),
+                (x + 0.174, y + 0.001, z + t * 0.135),
+                0.039,
+                "84603b",
+                BOIS,
+                0.057,
+            )
+            m.bloc((x - 0.172, y + 0.023, z + t * 0.135), (0.048, 0.059, 0.059), "664528", BOIS)
+            continue
         m.poutre(
             (x - 0.312, y + 0.031, z + t * 0.15),
             (x + 0.25, y + 0.253, z + t * 0.15),
@@ -366,13 +443,118 @@ def corbeille_penchee(m, x, y, z, r, g):
         m.bloc((x + 0.225, y + 0.112, z + t * 0.15), (0.057, 0.238, 0.052), "886241", BOIS)
 
 
+def jarres_bleues(m, x, y, z, couleurs):
+    """Les deux pots sous le store. La base lestée se resserre avant l'épaulement."""
+    x += 0.063 if couleurs else 0.006
+    z += 0.091 if couleurs else -0.07
+    r, h = (0.238, 0.991) if couleurs else (0.269, 0.854)
+    n = m.echelle(40, 20, 9)
+    profil = [
+        (0.00, 0.752),
+        (0.026, 0.8),
+        (0.075, 0.808),
+        (0.101, 0.748),
+        (0.262, 0.906),
+        (0.461, 0.991),
+        (0.587, 1.0),
+        (0.646, 0.979),
+        (0.696, 0.914),
+        (0.749, 0.788),
+        (0.815, 0.759),
+        (0.928, 0.778),
+        (0.958, 0.815),
+        (0.978, 0.817),
+        (0.992, 0.807),
+        (1.0, 0.751),
+        (0.997, 0.693),
+        (0.972, 0.669),
+        (0.947, 0.691),
+        (0.817, 0.678),
+        (0.684, 0.841),
+        (0.547, 0.886),
+        (0.323, 0.864),
+        (0.12, 0.671),
+        (0.102, 0.512),
+    ]
+    if not couleurs:
+        profil = [(u, a * 1.087 if u >= 0.815 else a) for u, a in profil]
+    tour(
+        m,
+        (x, y, z),
+        [(u * h, a * r) for u, a in profil],
+        "b2b4a2" if couleurs else "a4a391",
+        ÉMAIL,
+        n,
+        doux=0.844,
+    )
+    m.couronne(x, y + h * 0.479, z, r * 0.889, 0.027, "332d29", GRÈS, n)
+    if m.pres:
+        # Lèvre étamée, ombre de la gorge et double filet du col. Conserver l'ouverture réelle.
+        for t in (0.072, 0.955):
+            a = 0.797 if t < 0.9 or couleurs else 0.866
+            tour(
+                m,
+                (x, y + h * t, z),
+                [(-0.013, r * a), (-0.009, r * a + 0.007), (0.015, r * a + 0.007), (0.023, r * a)],
+                "595541",
+                LAITON,
+                n,
+            )
+        for dy, ray in (
+            (0.067, 0.814),
+            (0.948, 0.794 if couleurs else 0.868),
+            (0.978, 0.818 if couleurs else 0.89),
+        ):
+            cercle(m, (x, y + dy * h, z), ray * r, 0.0065, "50402a", LAITON, n, frontal=False)
+    # Epaisseur de chaque rouleau, position dans le col, ouverture et inclinaison.
+    roseaux = (
+        (
+            (-0.082, -0.078, -0.143, 0.396, "d96a27"),
+            (0.082, -0.078, -0.132, 0.417, "8c9b57"),
+            (0, -0.078, -0.065, 0.479, "229bbc"),
+            (0.082, 0, 0.018, 0.409, "7f8437"),
+            (-0.082, 0, 0.047, 0.494, "cd4624"),
+            (0.082, 0.078, 0.116, 0.371, "516736"),
+            (0, 0.078, 0.128, 0.417, "f2cb35"),
+            (0, 0, 0.001, 0.328, "5e7151"),
+            (-0.082, 0.078, 0.141, 0.295, "62815c"),
+        )
+        if couleurs
+        else (
+            (-0.038, -0.078, -0.142, 0.322, "98784a"),
+            (0.038, -0.078, -0.139, 0.298, "384637"),
+            (-0.036, 0, -0.013, 0.331, "a69062"),
+            (0.036, 0, 0.006, 0.325, "344132"),
+            (-0.037, 0.078, 0.167, 0.296, "a39561"),
+            (0.037, 0.078, 0.144, 0.318, "546d49"),
+        )
+    )
+    for i, (dx, dz, b, dep, ton) in enumerate(roseaux):
+        p = x + dx * 0.773, y + 0.514 * h, z + dz * 0.809
+        q = x + dx * 1.041, y + h + dep - 0.011, z + b * (0.845 if couleurs else 1.0)
+        rayon = (0.032 if i != 4 else 0.035) if couleurs else 0.0214
+        mat = ÉTOFFE if couleurs else BOIS
+        m.fut(p, q, rayon * 0.899, rayon, ton, mat, 12)
+        if m.pres:
+            # Deux tours de toile autour d'un coeur évidé. La ligature est sous le bord.
+            def axe(u):
+                return tuple(a + (f - a) * u for a, f in zip(p, q))
+
+            m.fut(axe(0.787), axe(0.797), rayon * 1.021, rayon * 1.022, "aa8f5c", ÉTOFFE, 10)
+            m.fut(q, axe(1.002), rayon * 0.801, rayon * 0.797, melange(ton, 1.34), mat, 12)
+            m.fut(axe(1.002), axe(1.004), rayon * 0.555, rayon * 0.539, melange(ton, 0.452), mat, 10)
+            m.fut(axe(1.004), axe(1.006), rayon * 0.368, rayon * 0.363, "322721", BOIS, 10)
+
+
 def jarre(m, x, z, r, k, g):
     y = niveau(z) - 0.021
+    if x > 0 and k in (0, 6):
+        return jarres_bleues(m, x, y, z, k == 0)
     if k == 7:
         corbeille_penchee(m, x, y, z, r, g)
         return
     if k == 1 and x > 0:
-        osier(m, x, y, z, r, 0.863, g, COINGS)
+        corbeille_penchee(m, x, y, z + 0.006, r, g, coings=True)
         return
     if k in (3, 5) and x < 0 or k == 5:
         osier(m, x, y, z, r, r * 1.831, g, POIRES if x < 0 else POMMES)
@@ -384,19 +566,15 @@ def jarre(m, x, z, r, k, g):
         if x < 0 and z > 18.0
         else 1.991
         if x < 0
-        else 2.565
-        if k == 0
-        else 2.946
-        if k == 6
-        else 2.201
-        if k != 4
         else 1.631
+        if k == 4
+        else 2.201
     )
     n = m.echelle(28, 14, 7)
     if not m.lisible:
         m.boule((x, y + 0.475 * h, z), (r, 0.5 * h, r), TERRE[k], PATE, 7)
         return
-    t = "34362b" if k == 4 else "646555" if k in (0, 6) else TERRE[k]
+    t = "34362b" if k == 4 else "675f4b" if k == 0 else TERRE[k]
     profil = [
         (0.002, 0.646),
         (0.04, 0.691),
@@ -434,7 +612,7 @@ def jarre(m, x, z, r, k, g):
             z,
             r * 1.198,
             r * 1.293,
-            POMMES if k == 1 else FIGUES if z > 19 else COINGS,
+            POMMES if k == 1 else ("7d432b", "ca9854", "ac6543") if z > 19 else COINGS,
             g,
         )
         if m.pres and k == 0 and z < 19.0:
@@ -442,28 +620,22 @@ def jarre(m, x, z, r, k, g):
                 (x + 0.113, y + h - 0.124, z + 0.833 * r), (0.178, 0, 0), (0, 0.174, -0.021), "e9d7b6", ÉTOFFE
             )
         return
-    if k > 0 and k not in (4, 6) and z < 16.0:
+    if k > 0 and k != 4 and z < 16.0:
         return
     # Motifs en spirale visibles à l'extrémité des coupons.
     for i in range(7 if k == 0 else 3 if k == 4 else 4):
         a = i * tau / (3 if k == 4 else 7 if k == 0 else 4) + 0.61
         D = 0.48 * r
-        L = (
-            h * g.uniform(0.359, 0.471)
-            if k == 6
-            else h * g.uniform(1.012, 1.316)
-            if k == 4
-            else h * g.uniform(0.372, 0.481)
-        )
+        L = h * g.uniform(1.181, 1.537) if k == 4 else h * g.uniform(0.372, 0.481)
         p, q = (
             (x + 0.024 * cos(a), y + 0.601 * h, z + 0.024 * sin(a)),
             (
-                x + (1.113 if k == 0 else 1.31) * D * cos(a) + (0.362 if k == 4 else 0.0),
+                x + (1.113 if k == 0 else 1.47) * D * cos(a) + (0.374 if k == 4 else 0.0),
                 y + h + L,
                 z + (1.047 if k == 0 else 1.21) * D * sin(a),
             ),
         )
-        col = PEAUX[(i + k) % 6] if k not in (4, 6) else ("403a2e" if i % 2 else "69543a")
+        col = PEAUX[(i + k) % 6] if k != 4 else ("403a2e" if i % 2 else "69543a")
         r0 = r * 0.049 if k == 4 else r * (0.078 if k == 0 else 0.089)
         m.fut(p, q, r0, r0 * 1.116, col, ÉTOFFE if k != 4 else BOIS, 10)
         if m.pres:
@@ -502,6 +674,6 @@ def boutiques(m):
                         cage(m, 0, 0, 0, d0, h / n - 0.006, w0, "857149" if i < 2 else "ad935d", ouvert=False)
 
                 if i == 2:
-                    cage(m, 0.003, h, -0.086, d - 0.074, 0.061, w - 0.085, "a78755", ouvert=False)
+                    cage(m, 0.003, h, -0.086, d - 0.051, 0.053, w - 0.061, "b99c68", ouvert=False)
         for i, (x, z) in enumerate(((-1.589, 12.213), (-1.701, 11.726))):
             osier(m, x, niveau(z), z, 0.244, 0.49 + 0.113 * i, g, (POMMES, COINGS, POIRES)[i])

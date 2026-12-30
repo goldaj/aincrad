@@ -75,7 +75,7 @@ def lots(noms, modifications=()):
     return [k for k in FABRICATION if k in reste]
 
 
-def commandes(selection, blender, godot, plan):
+def commandes(selection, blender, godot, plan, cache=None):
     python = [sys.executable, "-B"]
     for k in selection:
         if k not in SCENES_004 and k not in ("granit", "emprises"):
@@ -93,7 +93,7 @@ def commandes(selection, blender, godot, plan):
         yield python + [ICI / "granit_plan.py", plan]
         yield editer("granit_blender.py", plan)
     if "emprises" in selection:
-        yield python + [ICI / "rovia_emprises.py"]
+        yield python + [ICI / "rovia_emprises.py"] + (["--cache", cache] if cache else [])
     if godot:
         yield [godot, "--headless", "--audio-driver", "Dummy", "--xr-mode", "off",
                "--path", RACINE / "jeu", "--import"]
@@ -107,6 +107,7 @@ def main():
     parser.add_argument("--depuis", nargs="+", type=Path, default=[], help="Scripts aux recettes à reprendre")
     parser.add_argument("--tous", action="store_true", help="Reconstruire même les sources Blender")
     parser.add_argument("--simuler", action="store_true", help="Lister les travaux sans les lancer")
+    parser.add_argument("--cache", type=Path, help="Dossier temporaire pour les projections inchangées du plan")
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--godot", help="Importer aussi dans l'éditeur indiqué, sans fenêtre")
     args = parser.parse_args()
@@ -120,7 +121,7 @@ def main():
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="2", PYTHONDONTWRITEBYTECODE="1")
     with tempfile.TemporaryDirectory(prefix="granit-") as dossier:
         plan = Path(dossier) / "granit.json"
-        for cmd in commandes(selection, args.blender, args.godot, plan):
+        for cmd in commandes(selection, args.blender, args.godot, plan, args.cache.resolve() if args.cache else None):
             print(subprocess.list2cmdline(cmd), flush=True)
             if args.simuler:
                 continue

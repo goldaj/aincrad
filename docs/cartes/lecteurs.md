@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**202 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**204 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 82 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 86 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -1425,6 +1425,18 @@ Le guide prévoit plusieurs tables de quatre au niveau d’entrée de la Girouet
 
 **Contrôle** — [SAO 2 · Aincrad JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 04, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep04) · [D206](../divergences.md#d206)
 
+### F205 · Éclairage des portes et ruelle commerçante
+
+**Variante** · TheJadeDragon37 · *The Withered Tree*, chapitre 1, fiction ALO / Nouvel Aincrad, passage ciblé lu le 30 décembre 2026.<br>
+[Chapitre 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree)
+
+Mishe reprend murs clairs, tuiles rouges, pavés et bois à cases. Le détail ajouté par le lecteur est celui de lanternes à huile suspendues aux supports et au-dessus des portes, de maçonneries de brique, d'un quartier de commerces et d'une ruelle observée depuis les toits.
+
+**Usage proposé** — Comparer la lumière sous les seuils et la lisibilité des petites rues commerçantes, sans refaire le plan existant.<br>
+**Limite** — Nouvelle continuité ALO : le départ aérien annonce le 32ᵉ puis le texte nomme explicitement le 35ᵉ et Mishe. Ce raccord est incohérent et non exploitable. Les cases du bois et les façades reprennent des motifs de SAO 2 ; ce n'est pas une confirmation indépendante. Ni position d'un commerce, ni lien physique au bois, ni éclairage permanent établis. Licence non vérifiée.
+
+**Contrôle** — [SAO 2 JP](https://booklive.jp/product/index/title_id/382776/vol_no/002) · [AJ04](../visuel/04.md) · [fiche 035](../../etages/035.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 036
@@ -2655,7 +2667,7 @@ Place dallée devant une porte épaisse, entrée d'un escalier sombre puis salle
 
 ### F126 · Prairie ouverte dans une autre continuité
 
-**Option de lecteur F126, à revoir, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : récit ALO situé au 82ᵉ d'un Aincrad postérieur, prairie ouverte et peu accidentée, herbes hautes et rochers. Examiner une variante de contraste visuel avec les galeries de falaise des jeux PSP/Vita, sans les raccorder. Page directe inaccessible ; début du chapitre indexé et signature contrôlés, licence inconnue. Aucun décor du SAO initial établi.
+**Option de lecteur F126, variante vérifiée, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : le passage anglais directement rendu le 30 décembre 2026 situe une scène sur une petite prairie plane du 82ᵉ, herbes hautes, rochers épars, visibilité dégagée et bord du château d'où les personnages s'envolent vers le monde extérieur. Dans cette fiction, la végétation masque la vue au niveau du sol mais pas depuis les airs. Il s'agit explicitement d'ALO et d'un Aincrad postérieur, pas du premier SAO. Le déplacement aérien ne démontre aucun raccord terrestre, aucune échelle ni emplacement de ville, de portail ou de tour. Licence non vérifiée. Le choix du dessin 082-v1 de ne pas retenir la prairie est conservé.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/82sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/82sou.html).
 
@@ -2684,6 +2696,14 @@ Le récit alternatif place au 83ᵉ un bois sombre appelé Greenwood. Il est év
 ### F192 · Hameau de falaise, bassin et ruines végétalisées
 
 **Variante · hors notes** — [SilentSlender, Misfits · 133 Memento of Yore](<https://www.quotev.com/story/14386700/Sword-Art-Online-Misfits/145>) : L'ouverture directe situe Yeluna au 83ᵉ et atteste un escalier en lacets sur une falaise et un hameau dans un décor vertical. L'index de la même page poursuit par bassin boisé et ruines à colonnades. **Usage :** Comparer les volumes de falaise et d'eau dans une option de circulation verticale, sans fixer d'implantation. **Limite :** Ouverture directe lue, suite indexée et non rendue par l'accès direct ; aucune carte, cote ou droit de réutilisation. Variante de lecteur, non canon ni localisation du port IF.
+
+### F206 · Lisière de ville ouverte sur la prairie
+
+**Variante · hors notes** — [Fallen Angel Codester, Partners, chapitre 26](https://www.fanfiction.net/s/10984662/26/Partners), lignes 193–195, chapitre anglais directement lu le 30 décembre 2026.<br>
+La fiction situe Ostmont comme capitale du 83e et place un personnage au bord de la ville face à une prairie ouverte. Aucun mur, porte ni chemin n'est décrit.
+
+**Usage proposé** — Comparer une transition lisible de ville à paysage ouvert, sans l'intégrer au port choisi.<br>
+**Limite** — Fiction alternative, chapitre anglais consulté directement ; ni plan, paysage de tout le plateau, cap, distance, implantation de portes ou lien avec IF/HF. Licence inconnue ; aucun média copié.
 
 [Retour aux étages](#accès-par-étage)
 

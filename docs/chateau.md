@@ -125,7 +125,7 @@ La seconde estimation vaut 0,5 % de la base. Il y a donc un facteur 40 si les te
 
 ## Saisons et éclairage
 
-Le [prologue japonais de Canon I](https://booklive.jp/product/index/title_id/382778/vol_no/005) compare le froid de janvier au ressenti du mois d’août pendant le test. Le cycle général suit les saisons, avec un contraste thermique atténué. Certains plateaux maintiennent un climat particulier. Vérifier ce caractère séparément, sans imposer de neige à tous les étages au même instant.
+Le [prologue japonais de Canon I](https://booklive.jp/product/index/title_id/382778/vol_no/005) compare le froid de janvier au ressenti du mois d’août pendant le test. Le cycle général suit les saisons, avec un contraste thermique atténué. Certains plateaux maintiennent un climat particulier. Corroboration dans [JP5SONY](https://ebookstore.sony.jp/title/10237007/id/LT000094199000756487/) : froid au 005 et 006 lors du passage de janvier, 004 plus chaud selon le rappel ; plage du 007 en bêta seulement. Pas de température précise. Vérifier ce caractère séparément, sans imposer de neige à tous les étages au même instant.
 
 Le [couchant du 5ᵉ](sources/progressive-4.md) illustre la possibilité de recevoir la lumière par un côté puis de perdre presque toute la lumière lunaire réfléchie par la dalle. Le [lac du 6ᵉ](sources/progressive-6.md) donne un tout autre aspect au soleil. La hauteur du soleil, le lieu et la vue sur le rebord conditionnent le résultat.
 

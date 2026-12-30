@@ -10,11 +10,11 @@ from relief_jeu import Relief
 CENTRE=point(2610.,10.,2690.)
 MARCHE="e1dfdc"
 GRANIT="b1b1b8"
-BLEU="4499f6"
+BLEU="1c73eb"
 AZUR="326493"
 CUIVRE_BRUN="644737"
 LUMIERE="ffbd73"
-CYAN="9bdfff"
+CYAN="8ddfff"
 HAIE=["386a55","29624e","4c7f54","324f3d","458061"]
 ECAILLE="c6d1d1"
 REZ=10.14
@@ -61,13 +61,17 @@ def lampion(g,o,c,p,u,e=1.,azur=False):
         disque(o,p+Y*t*e,Y,b*e,.09*e,OR,LAITON,13)
     o.boule(a+Y*.327*e,(.136*e,.191*e,.136*e),FER_DORE,LAITON,11)
     axe=u,Y,u.cross(Y)
-    o.courbe([a+u*x*e+Y*y*e for x,y in [(-.231,.0),(.0,.0),(.313,.021),(.746,.128),
+    bras=.762 if azur else 1.
+    o.courbe([a+u*x*e*bras+Y*y*e for x,y in [(-.231,.0),(.0,.0),(.313,.021),(.746,.128),
                     (1.123,.139),(1.418,.062),(1.544,-.046),(1.539,-.249),(1.472,-.307),(1.373,-.294)]],
               .066*e,FER_NOIR,FER,8,lisser=True)
-    anneau(o,a+u*.428*e-Y*.356*e,u,Y,.392*e,.032*e,FER_NOIR,FER,21)
-    anneau(o,a+u*.421*e-Y*.354*e,u,Y,.211*e,.033*e,FER_DORE,LAITON,17)
-    b=a+u*(1.404*e)-Y*(1.118*e)
-    if azur: bleue(o,b,u,e)
+    anneau(o,a+(u*.428-Y*.356)*e*bras,u,Y,.392*e*bras,.032*e,FER_NOIR,FER,21)
+    anneau(o,a+(u*.421-Y*.354)*e*bras,u,Y,.211*e*bras,.033*e,FER_DORE,LAITON,17)
+    b=a+u*(1.404*e*bras)-Y*(1.118*e)
+    if azur:
+        # Deux maillons en sens contraire au pied de la volute.
+        anneau(o,b+Y*.767*e,u.cross(Y),Y,.117*e,.021*e,FER_NOIR,FER,11)
+        bleue(o,b,u,e*.738)
     else:
         o.poutre(b+Y*.463*e,b+Y*.829*e,.039,FER_NOIR,FER)
         lanterne(o,b,u,e*1.536,"ffd695")
@@ -122,26 +126,49 @@ def ponton(g):
     c=g.contact("jetee","Jetee")
     r=g.r
     a=point(2610.,1.43,2920.)
-    passerelle(o,c,a+Z*2.941,a-Z*66.901,7.5,r,.031,True,4.611,True,True,
-               ["815947","97634d","a56f50","9b6047"],.304,2.184)
+    # Les barges ont la place de tourner contre les deux appontements.
+    # Entre les deux, resserrer sur la passerelle, avec vue sur les reflets.
+    planches=("a56e50","b37754","bc875d","a96d4e","c48b63","a3785b")
+    for debut,fin,largeur,arche,pas in [(2.941,-7.664,7.5,.0,5.305),
+              (-7.664,-57.242,3.98,.058,3.81),(-57.242,-66.901,7.5,.0,4.83)]:
+        passerelle(o,c,a+Z*debut,a+Z*fin,largeur,r,arche,True,pas,True,largeur>4.,
+                   planches,.281,2.184)
+    for s in (-1,1):
+        for z in (-7.664,-57.242):
+            q=a+Z*z
+            cable(o,q+X*3.661*s+Y*.919,q+X*1.903*s+Y*.891,.121,.046,CORDAGE,11,2)
+            c.poutre(q+X*3.661*s+Y*.791,q+X*1.903*s+Y*.791,.179,ACAJOU,PLEIN,.098)
     # Le dernier retour de la barque remonte au centre du ponton.
-    passerelle(o,c,point(2606.93,1.136,2931.86),a+Z*2.67,3.6,r,bordure=False,piquets=False)
+    bas=point(2606.93,1.136,2931.86)
+    pied=point(2606.344,.971,2933.625)
+    passerelle(o,c,pied,bas,3.6,r,bordure=False,piquets=False)
+    passerelle(o,c,bas,a+Z*2.67,3.6,r,bordure=False,piquets=False)
     for s in (-1.,1.):
-        for j in range(16):
-            p=a+X*s*3.747+Z*2.924-Z*(69.818*j/15.)
-            q=p+X*s*.24
-            o.fut(q-Y*2.52,q+Y*.311,.274,.221,"79503d",TRONC,10)
-            for k in range(3): anneau(o,q+Y*(.076+.05*k),X,Z,.236,.031,CORDAGE,BOIS,11)
-            if j<14 and j%2==0:
-                u=Y.cross(-Z)
-                b=q-Z*9.302
-                cable(o,q+Y*.179,b+Y*.174,.924,.041,FER_NOIR,21)
+        for j in range(14):
+            p=a+X*s*1.875-Z*(7.664+49.578*j/13.)
+            q=p+X*s*.061
+            for lot in o,c:
+                lot.fut(q-Y*2.52,q+Y*1.162,.227,.189,"975b3c",TRONC,12)
+            for k in range(4):anneau(o,q+Y*(.739+.066*k),X,Z,.197,.038,"d4ab72",BOIS,13)
+            disque(o,q+Y*1.171,Y,.173,.024,"b48152",BOIS,12)
+            if j<13:
+                b=q-Z*(49.578/13.)
+                cable(o,q+Y*.888,b+Y*.878,.247,.057,"bd975c",15,3)
+                c.poutre(q+Y*.792,b+Y*.792,.253,ACAJOU,PLEIN,.082)
         for k in range(3):
-            p=a+X*s*3.453-Z*(32.374+k*15.013)
-            pieu(o,p,.274,.211,ACAJOU,2.17)
-        if s==1:
-            cable(o,a+X*3.62-Z*9.86+Y*.884,a+X*3.78-Z*18.537+Y*.834,.856,.057,CORDAGE,24)
-    lampion(g,o,c,a-X*3.443-Z*4.318,X,.922,True)
+            q=a+X*s*3.72+Z*(2.94-k*5.302)
+            anneau(o,q+Y*.446,X,Z,.176,.048,CORDAGE,BOIS,11)
+            for i in range(3):anneau(o,q+Y*(.769+i*.059),X,Z,.159,.036,"c6a575",BOIS,11)
+    # Le pied en pierre élargit la gauche. Les consoles descendent jusqu'aux
+    # deux ducs-d'albe du débarcadère, visibles depuis le côté de la barque.
+    t=a-X*4.596-Z*12.678
+    for lot in o,c:
+        lot.bloc(t+X*.837-Y*.197,(3.776,.383,2.496),ACAJOU,BOIS)
+        for k in (-1,1):
+            lot.fut(t-X*.377+Z*.971*k-Y*3.04,t-X*.377+Z*.971*k+Y*.092,.247,.211,ACAJOU,TRONC,11)
+    for k in range(7):
+        o.bloc(t+X*.837+Z*.344*(k-3)+Y*.018,(3.772,.101,.331),TECK[k],BOIS)
+    lampion(g,o,c,t+Y*.067,X,.921,True)
     # La lanterne à émail bleu et son reflet servent d'amer.
     palier=point(2610.,2.511,2845.68)
     escalier(o,c,a-Z*66.734,palier+Z*3.68,7.53,7)
@@ -161,7 +188,7 @@ def ponton(g):
             o.bloc(q,(5.+j,5.673,5.482),NACRE,BLOC)
             o.bloc(q+Y*2.861,(5.531+j,.641,5.76),IVOIRIN,GRÈS)
             c.bloc(q,(5.+j,6.11,5.418),NACRE)
-            g.pose("jardin_blanc","Cypres%d"%(j%3),q+Y*3.021,.17*j,(.942,1.164,.962))
+            cypres(g,q+Y*3.021,.17*j,(.942,1.164,.962),j%3)
     g.ajouter("jetee",o,c)
 
 
@@ -174,22 +201,37 @@ def pin(g,i):
     e=[1.431,1.116,1.218][i]
     a=X*0.
     o.fut(a-Y*.181,a+Y*h,.237,.061,"674d35",TRONC,9)
-    for j in range(19):
-        t=j/19
-        b=a+Y*(1.243+(h-1.177)*t)
-        w=e*(1.-t)**.53*(.773+.371*sin(t*pi))
-        o.fut(b,b+Y*(h*.136),max(.051,w*.883),max(.027,w*.511),HAIE[i],TRONC,11)
-        for k in range(7):
-            u=radial(j*1.14+k*.896)
-            q=b+u*w*.608
+    # Les rameaux et les écailles sont deux objets de la même banque.
+    # Garder le pied des branches sur le fût et lever les branches vers le haut.
+    f=g.lot("jardin_blanc","CanopCypres%d"%i,"Vert sombre",True)
+    from rovia_canopee import feuillage
+    for j in range(24):
+        t=j/24
+        b=a+Y*(1.051+(h-1.157)*t)
+        w=e*(1.-t)**.591*(.673+.462*sin(t*pi))
+        for k in range(8):
+            u=radial(j*1.181+k*.785)
+            q=b+u*w*.442
             v=u.cross(Y)
-            largeur=w*r.uniform(.213,.551)
-            fin=q+u*.16*w+Y*(h*.158)
-            o.face([q-v*largeur,fin,q+v*largeur,q+u*.32*w-Y*.28],r.choice(HAIE),TRONC)
-            for m in (-1.,1.):
-                q0=q+u*w*.492+v*m*largeur*.343
-                feuille(o,q0-Y*.263,u*w*.278+Y*r.uniform(.69,1.79),v*largeur,melange(r.choice(HAIE),r.uniform(.73,1.386)))
-    g.ajouter("jardin_blanc",o)
+            largeur=w*r.uniform(.321,.584)
+            longueur=r.uniform(.713,1.31)
+            fin=q+u*.247*w+Y*(h*.087)
+            teinte=melange(HAIE[(i+k%3)%len(HAIE)],r.uniform(.853,1.263))
+            o.fut(b-Y*.223,fin,.051*(1.-t*.432),.011,"674e3d",TRONC,5)
+            n=(u+Y*r.uniform(.046,.542)+v*r.uniform(-.249,.272)).normalized()
+            direction=(.281*u+Y).normalized()
+            feuillage(f,q,n,v,direction*longueur/max(.273,largeur),max(.31,largeur),
+                      teinte,1,.269)
+            if (j+k)%2==0:
+                d=(.053*u+Y-v*.183).normalized()
+                feuillage(f,fin-u*.084,(n-v*.317).normalized(),
+                          v,d*1.723,largeur*.823,r.choice(HAIE),0,.193)
+    g.ajouter("jardin_blanc",o,f)
+
+
+def cypres(g,p,a,e,k):
+    for modele in ["Cypres","CanopCypres"]:
+        g.pose("jardin_blanc",modele+str(k),p,a,e)
 
 
 def parterre(g,i):
@@ -382,7 +424,8 @@ def logis(g):
                 b=a+v*1.884+Y*26.961
                 pose(g,"Baie00",b,t0,(.69,1.53,.614))
                 o.poutre(a+v*2.317+Y*36.511,a+v*2.317+Y*38.194,.392,ALBATRE,GRÈS)
-            fleche(o,a+Y*36.951,2.791,11.346,8,TOITS[0],pi*.125)
+            # Les meneaux et la couverture de ces pinacles se poursuivent
+            # dans les volumes de la galerie sud (Loggias004).
             c.fut(a,a+Y*36.743,2.181,1.946,ALBATRE,PLEIN,8)
         for k in range(9):
             b=f+X*(k-4)*1.384+Y*14.533+Z*.137*s
@@ -444,7 +487,7 @@ def chapiteaux(g):
             if j%2==0:
                 f=t*1.065+Y*(h+.17)
                 pinacle(o,f,1.414,7.184 if not k else 9.437)
-        fleche(o,Y*(h+.198),1.136*r,10.891 if k==0 else 19.391,n,TOITS[k+1],pi/n)
+        fleche(o,Y*(h+.198),1.136*r,11.733 if k==0 else 19.391,n,("343847","394153")[k],pi/n)
         g.ajouter("quatre_tours",o)
 
 
@@ -568,7 +611,7 @@ def jardin(g):
             if s<0 and k==3: continue
             q=p+X*s*(11.918+.686*sin(k*1.666))+Z*(60.114+6.597*k)
             a=r.uniform(.716,1.042)
-            g.pose("jardin_blanc","Cypres%d"%(k%3),q-Y*.148,r.uniform(0.,pi),a)
+            cypres(g,q-Y*.148,r.uniform(0.,pi),a,k%3)
             c.fut(q,q+Y*5.122,.316,.257,NACRE)
             g.pose("jardin_blanc","Parterre%d"%(k%4),q+Z*3.47,pi*.5,1.,241)
             c.bloc(q+Z*3.47+Y*.242,(1.97,.516,3.973),NACRE)
@@ -576,9 +619,11 @@ def jardin(g):
             lampion(g,o,c,p+Z*z+X*s*8.467,-X*s,1.097)
         for z in [15.,39.,67.,79.582]:
             for dx in (35.,75.,94.):
+                if s<0 and dx==94. and z<21.:continue
                 q=p+Z*z+X*s*dx
                 if dx==75 and z>=39. or dx==35 and z>70.: continue
-                g.pose("jardin_blanc","Cypres%d"%r.randrange(3),q-Y*.12,r.uniform(0.,pi),r.uniform(1.037,1.507))
+                pin0=r.randrange(3)
+                cypres(g,q-Y*.12,r.uniform(0.,pi),r.uniform(1.037,1.507),pin0)
                 c.fut(q,q+Y*4.451,.343,.267,NACRE)
         # Porte de fonte et flèches d'angle, deux accès de côté entre les
         # massifs. Le chemin entre les lampes reste assez large pour marcher.
@@ -594,8 +639,9 @@ def jardin(g):
                 g.pose("jardin_blanc","Parterre%d"%((k+j)%4),q+Z*2.849*j,.0,1.274,354)
                 c.bloc(q+Z*2.849*j+Y*.383,(5.012,.817,2.394),NACRE)
         # Les terrasses extérieures s'évasent jusqu'au bord de l'île.
-        for k in range(4):
-            q=point(2610.+s*(31.141+15.665*k),9.362-1.171*k,2803.112)
+        # Les deux terrasses proches du centre portent les salons ouverts.
+        for k in (2,3):
+            q=point(2610.+s*(36.238+15.665*k),9.362-1.171*k,2803.112)
             y=t.hauteur(q.x,q.z)
             q.y=y-.527
             terrasse(o,c,q,15.427,24.126,5.42)
@@ -605,7 +651,7 @@ def jardin(g):
                 g.pose("jardin_blanc","Parterre%d"%((i+k)%4),z-Z*1.771,.0,.87,377)
             parapet(g,o,c,q+Z*11.693,X,14.734)
         for j in range(21):
-            a=p+X*s*r.uniform(21.,69.)+Z*r.uniform(128.,147.)
+            a=p+X*s*r.uniform(21.,69.)+Z*r.uniform(132.,147.)
             h=t.hauteur(a.x,a.z)
             if h<.836: continue
             a.y=h-.448
@@ -616,7 +662,7 @@ def jardin(g):
     for i in range(200):
         theta=.54+5.73*i/200.
         d=radial(theta)
-        if abs(d.x)<.134 and d.z>0 or d.x<-.959: continue
+        if abs(d.x)<.354 and d.z>0 or d.x<-.959: continue
         a=p+X*d.x*184.18+Z*d.z*154.
         h=t.hauteur(a.x,a.z)
         if h<-.19: continue
@@ -663,11 +709,25 @@ def bains(g):
     for s in (-1.,1.):
         for j in range(7):
             q=p+X*s*14.158+Z*(j-3)*6.194
+            if s<0 and j==3:continue
             pose(g,"Colonne",q,X,(1.188,1.42,1.188))
             c.fut(q,q+Y*6.681,.442,.442,NACRE)
             if j<6:
                 q0=q+Z*3.097
-                arc(o,q0+Y*6.772,Z,X,2.819,3.88,.394,1.122,IVOIRIN,12)
+                if s<0 and j==2:
+                    # Depuis le centre des bains, la ligne vers le sable
+                    # franchit une baie double sans colonne dans son axe.
+                    b=p+X*s*14.158+Y*6.772
+                    arc(o,b,Z,X,5.811,4.118,.441,1.224,IVOIRIN,24)
+                    arc(o,b,Z,X,5.673,3.941,.147,1.316,FER_DORE,23,LAITON)
+                    disque(o,b+Y*2.479,X,.733,1.333,NACRE,GRÈS,21)
+                    for k in (-1.,1.):
+                        rosace(o,b+Y*2.479+X*k*.691,Z,Y,.597,AZUR,ÉMAIL,9)
+                    o.poutre(b+Y*.601,b+Y*4.431,.063,FER_DORE,LAITON)
+                    o.poutre(b+Y*2.073,b+Y*.101,.123,FER_NOIR,FER)
+                    bleue(o,b-Y*.323,Z,.837)
+                else:
+                    arc(o,q0+Y*6.772,Z,X,2.819,3.88,.394,1.122,IVOIRIN,12)
                 if j%2==1:
                     b=q0+Y*8.152
                     o.poutre(b,b+Y*2.453,.047,FER_NOIR,FER)

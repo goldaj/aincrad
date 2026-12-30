@@ -351,7 +351,7 @@ func entrer(p:Node3D,id:int) -> void:
 	var lien:Dictionary=acces[id]
 	var avant:=axe_interieur(lien)
 	var pied:=point_issue(lien)+Vector3.UP*.082-avant*float(lien.get("accueil",2.29))
-	var cap:=atan2(avant.x,avant.z)
+	var cap:=atan2(avant.x,avant.z)+float(lien.get("orientation_accueil",0.))
 	p.joueur.placer(p.salle.position+pied,cap,float(lien.get("regard",.136 if cle=="palais" else -.048)),true)
 	p.suivre(p.joueur.camera.global_position,Vector3.ZERO,true)
 	p.jeu.interface.hud.guide=null

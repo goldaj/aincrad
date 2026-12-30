@@ -317,6 +317,12 @@ class Rives:
         jardin=2.24+7.76*lisse(4.,76.,-r)
         jardin=meler(jardin,10.,1.-lisse(103.,142.,np.maximum(abs(x-2610),abs(z-2690))))
         h=meler(h,meler(-1.45,jardin,lisse(5.,-2.,r)),1.-lisse(10.,20.,r))
+        # Creuser les deux bras d'eau qui passent sous les terrasses.
+        # L'escalier central reste au sec. La base du ponton garde sa cote.
+        lateral=abs(x-2610.)
+        porche=lisse(11.45,17.1,lateral)*(1.-lisse(56.85,66.1,lateral))
+        au_pied=lisse(126.,136.,z-2690.)*(1.-lisse(155.,164.,z-2690.))
+        h=meler(h,-1.47+.173*gres,porche*au_pied)
         plage=np.hypot((x-1900)*1.6,z-2730)
         sable=1.+.063*(1896.-x)+.069*gres
         h=meler(h,np.maximum(-1.2,sable),1.-lisse(98.,156.,plage))
@@ -503,6 +509,9 @@ def jardins(atlas):
         x,z=cos(a)*d,sin(a)*d
         if abs(x-.11*z)<2.78 and z>0: continue
         e=r.uniform(.19,1.17)
+        # Au pied de la pente, le départ est oblique vers l'est. Le galet
+        # et le rayon de la capsule ne doivent pas mordre sur cette ligne.
+        if 1.28<x<11.396 and abs(z-15.+.091*(x-1.61))<.612+.56*e: continue
         yield "Galet",x-1080.,z-4140.,e,e*.61,a,None
     for j in range(104):
         a=r.uniform(0,tau)
@@ -525,6 +534,10 @@ def jardins(atlas):
         else:
             typ=rivage.choice(("Fougere","Aster","Fragon","Genet","Fetuque","Galet","Laiche"))
             e=rivage.uniform(.49,1.38)
+        # Reculer les plus grosses pierres dans l'herbe avec leur contact.
+        # Le sable offre un passage continu entre les racines et l'eau.
+        if typ=="Galet":
+            x=min(x,1892.25-1.189-.56*e)
         if hypot(x-1891.,z-2730.)<2.8: continue
         yield typ,x,z,e,e*rivage.uniform(.81,1.26),rivage.uniform(0,tau),None
 
@@ -596,6 +609,9 @@ def carte_jeu(a,secteurs,effectifs,appuis):
 def fabriquer(cible):
     rives=Rives()
     a=rives.atlas
+    # Détecter un repère doublé ou un raccord manquant avant la construction
+    # coûteuse des tuiles. Les appuis réels remplacent ces valeurs à la fin.
+    carte_jeu(a,{},Counter(),dict.fromkeys(POSES,1.))
     secteurs={}
     effectifs=Counter()
     appuis={}

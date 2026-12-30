@@ -13,6 +13,7 @@ sys.path.insert(0, str(ICI))
 
 from ensembles_blender import preparer, livrer
 import cour_ferme
+import rive_pavillon
 import rue_artisans
 import rue_commerces
 from lointain_logis import relief
@@ -243,6 +244,7 @@ OUVRAGES = {
     "primeur": rue_artisans.primeur,
     "cuivres": rue_artisans.cuivres,
     "epices": rue_artisans.epices,
+    "pavillon": rive_pavillon.pavillon,
 }
 
 

@@ -68,14 +68,15 @@ class Cadre:
             for a, d, h in zip(self.avant, self.droite, self.haut)
         )
 
-    def plan(self, u, v, cote):
-        """Renvoie XYZ au croisement du plan horizontal Y=cote."""
-        if not all(map(isfinite, (u, v, cote))):
-            raise ValueError("Coordonnée non finie")
+    def plan(self, u, v, cote, *, axe="y"):
+        """Croisement du rayon avec le sol Y ou un mur X ou Z d'abscisse connue."""
+        if axe not in ("x", "y", "z") or not isfinite(cote):
+            raise ValueError("Axe X, Y ou Z et cote finie attendus")
         rayon = self.rayon(u, v)
-        if abs(rayon[1]) < 1.0e-8:
+        i = "xyz".index(axe)
+        if abs(rayon[i]) < 1.0e-8:
             raise ValueError("Rayon parallèle au plan demandé")
-        distance = (cote - self.oeil[1]) / rayon[1]
+        distance = (cote - self.oeil[i]) / rayon[i]
         if distance <= 0:
             raise ValueError("Plan derrière l'œil ou confondu avec lui")
         return tuple(o + distance * t for o, t in zip(self.oeil, rayon))
@@ -144,6 +145,10 @@ def main():
     parser.add_argument("--format", type=float, default=16 / 9, help="largeur / hauteur")
     parser.add_argument("--point", nargs=3, metavar=("X", "Y", "Z"), action="append", type=float, default=[])
     parser.add_argument("--plan", nargs=3, metavar=("U", "V", "Y"), action="append", type=float, default=[])
+    for axe in ("x", "z"):
+        parser.add_argument(
+            "--plan-" + axe, nargs=3, metavar=("U", "V", axe.upper()), action="append", type=float, default=[]
+        )
     parser.add_argument("--decentrement", type=float, default=0.0)
     parser.add_argument("--roulis", type=float, default=0.0)
     parser.add_argument("--glb", type=Path, help="Banque du bâti déjà exportée en coordonnées locales")
@@ -153,8 +158,9 @@ def main():
     parser.add_argument("--impact", nargs=2, type=float, metavar=("U", "V"), action="append", default=[])
     parser.add_argument("--couches", type=int, default=1)
     a = parser.parse_args()
-    if not (a.point or a.plan or a.impact):
-        parser.error("Indiquer --point, --plan ou --impact")
+    plans = (("y", a.plan), ("x", a.plan_x), ("z", a.plan_z))
+    if not (a.point or any(pts for _, pts in plans) or a.impact):
+        parser.error("Indiquer --point, --plan, --plan-x, --plan-z ou --impact")
     if a.impact and (a.glb is None or not a.modele or a.couches <= 0 or not all(map(isfinite, a.origine))):
         parser.error("Un impact demande --glb, --modele et un nombre de couches positif")
     try:
@@ -171,9 +177,10 @@ def main():
         for p in a.point:
             u, v, d = cadre.projeter(p)
             print(f"{p} → u={u:.8f}, v={v:.8f}, profondeur={d:.3f} m")
-        for p in a.plan:
-            x, y, z = cadre.plan(*p)
-            print(f"{p} → X={x:.3f}, Y={y:.3f}, Z={z:.3f} m")
+        for axe, pts in plans:
+            for p in pts:
+                x, y, z = cadre.plan(*p, axe=axe)
+                print(f"{p} → X={x:.3f}, Y={y:.3f}, Z={z:.3f} m")
     except (ValueError, TypeError, KeyError, OSError) as exc:
         parser.error(str(exc))
 

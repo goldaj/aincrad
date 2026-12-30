@@ -9,7 +9,7 @@ Le guide de Hollow Fragment indique des passages à plusieurs niveaux et une sal
 
 Le plan déplie les trois vires sur le versant. La coupe les resserre au voisinage du puits. Distinguer une marche continue sur chaque strate et une montée intérieure. Éloigner le cristal des deux arrivées de la vis.
 
-**Limite documentaire.** Identifier les liaisons verticales et les vues sur le vide.
+**Limite documentaire.** Identifier les liaisons verticales et les vues sur le vide. [F126 : texte de lecteur directement vérifié](../../lecteurs.md#f126--prairie-ouverte-dans-une-autre-continuité), prairie plane et bord extérieur du Nouvel Aincrad d'ALO, sans voie terrestre attestée vers les niveaux du château. La variante est lisible en tant que source mais reste écartée pour ce dessin ; aucune modification d'implantation.
 
 ## De l’indice au dessin
 

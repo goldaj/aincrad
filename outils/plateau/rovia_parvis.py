@@ -318,7 +318,8 @@ def arrivee(g,plan):
         g.pose("arches","Lampadaire",f,0.,1.241,252)
         c.fut(f-Y*.08,f+Y*3.33,.183,.081,FER_NOIR,PLEIN,9)
         g.eclairer(f+Y*3.62,"ffb371",6.13,1.8)
-    gradins(o,c,pts[:4],5.659,teinte="d5d0c3",socle=BRIQUE,nez=ECUME,hauteur=.115,pente=.17,bord=.0)
+    # Une dalle biaise immergée remplace le bord à pic au contact de l’eau.
+    gradins(o,c,[p-v*1.594-Y*.173]+pts[:4],5.659,teinte="d5d0c3",socle=BRIQUE,nez=ECUME,hauteur=.115,pente=.17,bord=.0)
     # Les volées encadrées de candélabres reprennent les cotes de la
     # piste. Le palier supérieur donne de biais sur le fût de la tour.
     ouvrage=gradins(o,c,pts[3:],5.568,teinte="c0beb3",socle=OMBRE,nez="d7d0bc",hauteur=.146)

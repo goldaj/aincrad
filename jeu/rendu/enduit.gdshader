@@ -6,6 +6,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 #include "res://plateau/baies.gdshaderinc"
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
+#include "res://plateau/brumes_rovia.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform float vent = 1.0;
 uniform float plein_detail = 0.;
@@ -629,5 +630,6 @@ void fragment() {
 	ALBEDO = base*pied;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	if (patine_des_canaux) FOG.a*=mix(.623,1.,smoothstep(.37,.88,FOG.a));
+	if (patine_des_canaux) FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 	ROUGHNESS = rugosite;
 }

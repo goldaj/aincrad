@@ -145,6 +145,8 @@ func construire(p:Node) -> void:
 		for mat:ShaderMaterial in [terre,portes,roche,veine]:
 			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
 	pepiniere.charger(p.monde.plateau.flore,plan)
+	for vegetal:ShaderMaterial in pepiniere.matieres.values():
+		vegetal.set_shader_parameter("au_bord_des_lacs",true)
 	if capture:
 		preload("res://interface/carte_rovia.gd").indexer(plan)
 		herbiers.preparer(plan)
@@ -190,7 +192,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.global_basis=source.global_basis
 	# Au couchant, le soleil du 004 se lit à droite du logis nord depuis
 	# le ponton. Respecter le curseur du joueur et isoler le ciel du 001.
-	var azimut:=Vector3(-.767,.771,.516).normalized().lerp(Vector3(.671,.139,-.934).normalized(),float(opt.soir)).normalized()
+	var azimut:=Vector3(-.767,.771,.516).normalized().lerp(Vector3(.671,.204,-.934).normalized(),float(opt.soir)).normalized()
 	soleil.look_at(soleil.global_position-azimut)
 	var original:Sky=p.monde.ambiance.environnement.sky
 	if original and original.sky_material is ShaderMaterial:
@@ -318,7 +320,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxOratoire","EauxVerriers"] or nom.begins_with("EauxVannes"): return eau
+	if nom in ["EauxDesBains","EauxOratoire","EauxVerriers","EauxDuBief"] or nom.begins_with("EauxVannes"): return eau
 	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux

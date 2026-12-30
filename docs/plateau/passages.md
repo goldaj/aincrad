@@ -47,6 +47,35 @@ En partant de la porte en ruine, descendez au parvis englouti. Le jour tombe ent
 
 **Choix du projet.** Le plan `ruines` donne 421 m d’axe, une largeur de référence de 6,40 m, onze salles et huit tracés secondaires. Les colonnes, l’atrium, le canal de 57 × 15 m, les lichens et les lianes donnent des repères aux bifurcations. La première volée descend de 8,50 à 1,30 m sur 42 marches. Après la galerie en pente douce, les trois autres remontent de 4,20 à 8,20 m, puis à 12,20 et 22,40 m en 24, 24 et 60 marches. Préserver les paliers, le débouché du portique et les vues en travers du canal si les ruines changent.
 
+## Observatoire des eaux
+
+Au bord sud-ouest du [pavillon de l’îlot ouest](bati.md#grille-du-jardin-et-loge-vitrée), se placer devant le petit cadran de la grille. **E** amène au débouché du monte-charge, dans l’axe de la salle. Se retourner et regarder la grille pour redescendre. **M → Intérieurs → Pavillon** rejoint le pied du bâtiment. La course de la cabine est suggérée au fondu. Le joueur peut aussi continuer à marcher sous la galerie ouverte sans emprunter ce passage.
+
+| Repère du projet | Implantation et usage |
+| --- | --- |
+| 1020 · côté lac | Seuil V2 (−158,213 m, 4 068,968 m), face au sud. La salle de 41,478 × 16,55 m commence 12,496 m au-dessus du sol. Les baies ont six travées sur un grand côté, trois sur un petit. |
+| Horloge à eau | Une mosaïque entoure le bassin de 6,736 m de diamètre. Depuis les aubes on voit le jet se resserrer, les becs latéraux et l’axe de la roue. À 6,761 m du sol, un train de cinq roues anime la façade. Les trois aiguilles et le firmament ont leurs propres axes. |
+| Aile ouest | Une table reproduit la disposition des trois îlots au 1/64. L’étendue de l’eau et le centre des îles reprennent [le tracé du bassin](../../outils/plateau/eaux.py). Les trois ponts lisent les [tabliers du plateau](../../jeu/monde/ouvrages.json). La saillie des berges, les montants des ponts et les pièces de charpente sont accentués. |
+| Aile est | Trois cuves en cascade, leurs flotteurs et un quadrant sur chevalet. Le profil de chaque récipient tourne autour de l’axe de la réglette. Deux volées de vingt marches, avec palier à mi-hauteur, rejoignent la coursive à +7,141 m. |
+| Coursive | Cadran côté sud, ciel tournant côté nord. Au-delà des longues-vues, retrouver les tabliers, l’échancrure de la rive est et les arbres de la V2. Des postes de dessin et des assises occupent les côtés vitrés. Le chemin continue le long de la balustrade. |
+
+Les [plans des épisodes 1 et 14](bati.md#grille-du-jardin-et-loge-vitrée) renseignent l’aspect extérieur. Le nom, les usages, l’ascenseur, les végétaux choisis et tout ce qui se trouve dans la salle sont des inventions. La marche et les cadrages se vérifient dans le jeu. Les [horloges à eau de MacTutor](https://mathshistory.st-andrews.ac.uk/HistTopics/Water_clocks/) ont inspiré le principe des vases et du niveau indiqué par un flotteur. La roue et les astres sont des mécanismes de décor. Les aiguilles ne donnent ni l’heure du PC ni une heure de quête. Le débit et les niveaux des cuves sont fixes.
+
+**Pour la suite.** Garder ensemble l’écart entre les sols, l’appui du perron, le profil du terrain de l’île et l’altitude propre des arbres. Un changement de tablier ou du semis appelle une vérification des vues depuis le lac, depuis la coursive et à hauteur de table. La carte et la mini-carte reprennent les mêmes deux volées et repères que la pièce. Les abords vus par les baies ne portent aucun appui jouable au-dessus de l’eau. [Protocole et résultats](essais.md#observatoire-des-eaux--30-décembre-2026).
+
+## Deux maisons sur arcade
+
+**Sources et implantation.** Dans l’animé de 2012, au premier plateau du SAO d’origine, les ferrures, la hauteur du passage et l’arbre de la cour se lisent sur [AJ11 · 18 min 30 s](https://github.com/goldaj/aincrad-visual-references/blob/b9794c8e8f5c353c0bb8c778b719515a60e99b57/etages/001/anime/AJ11-1110000-ruelle-arche-haute.jpg), [AJ11 · 19 min 00 s](https://github.com/goldaj/aincrad-visual-references/blob/b9794c8e8f5c353c0bb8c778b719515a60e99b57/etages/001/anime/AJ11-1140000-ruelle-baies-creneaux.jpg) et [AJ11 · 20 min 30 s](https://github.com/goldaj/aincrad-visual-references/blob/b9794c8e8f5c353c0bb8c778b719515a60e99b57/etages/001/anime/AJ11-1230000-cour-margelle-arbre.jpg). Les six cadrages [du passage haut et du puits](bati.md#la-grille-le-passage-haut-et-la-cour-du-puits) se répartissent entre deux sites du jeu. L’animé ne donne ni cette répartition, ni une enseigne, ni la distribution des pièces. Les deux maisons donnent un usage aux [passages V2](bati.md#deux-passages-de-la-grande-margelle) existants. Un seul bâtiment reçoit chaque usage. Les positions et cotes ci-dessous sont celles du projet.
+
+| Adresse et seuils absolus X, Z | À découvrir sous les solives |
+|---|---|
+| [Atelier des enseignes](../../outils/plateau/interieur_enseignes.py) · 1018 au sud (3 155,04 · 2 844,6635) et 1280 au nord (3 134,96 · 2 829,3365) | Le soleil sur la plaque de la rue revient en cours de peinture. L’établi conserve les brosses, les récipients et les palettes. Le bois brut et les outils sont aux deux bouts. Les lames découpées sur chevalets se retrouvent suspendues en vis-à-vis. Le cercle d’échantillons du lustre tourne sur son axe. |
+| [Salon de thé du puits](../../outils/plateau/interieur_infusions.py) · 1019 au sud (3 219,54 · 2 798,6635) et 1290 au nord (3 206,46 · 2 783,3365) | Une tasse verte indique la maison. Les deux dessertes s’adossent sous une treille de glycines. Six tables à deux fauteuils, trois services, deux armoires à thé et deux tables de préparation. Les brins retombent autour des suspensions, au-dessus des passants. Les pots, anses, becs, coupes et boîtes restent lisibles de près. |
+
+**En traversant.** Sous l’arche la rue reste libre. Au seuil, un quart de tour vers la gauche présente un petit paysage en marqueterie puis la première rampe. Dans chaque pile, deux volées de seize marches et un palier à 3,068 m. Le sol de la salle est à 6,136 m. La descente opposée mène à l’autre rue. La [coupe commune](../../outils/plateau/maisons_sur_arcade.py) partage le rythme des baies avec [la façade](../../outils/plateau/bati_passages.py). Deux trémies laissent voir la montée depuis le plancher. Depuis les fenêtres, les poses de la cour et des arbres continuent au-delà des façades. Les autres bâtiments sont représentés par une sélection de leur enveloppe, sur un sol de fond. Les verres extérieurs et intérieurs n’ont pas la même transparence.
+
+**Pour la suite.** Préserver les quatre seuils, les deux trottoirs et les débouchés des rampes avant de garnir les murs. Le passage par une enseigne utilise E, les escaliers se montent librement. Le plan du lieu et le retour depuis le vol gardent les deux rues. Les pâtisseries, outils et services restent du décor. [Essais et limites](essais.md#marché-et-maisons-sur-arcade--30-décembre-2026).
+
 ## Les huit maisons de métier
 
 **Dans les sources après la 0.7.0.** Depuis **M → Intérieurs**, les flèches changent de groupe de quatre adresses. Choisir le métier, **Rejoindre le seuil**, puis **E** devant la porte. On retrouve le nom de la boutique au-dessus de la liste de repères. Dans la pièce, choisir un repère sur le plan pour le situer. **Tab** garde la mini-carte à portée de main une fois le menu refermé.
@@ -756,9 +785,19 @@ Les [grumes et les platelages](../../outils/plateau/rovia_pilotis.py) donnent un
 
 ### La jetée et Yofel
 
-La [fiche du 004](../../etages/004.md) conserve les deux sens d'approche relevés en traduction. Le tracé du jeu retient l'arrivée par le sud, compatible avec l'appendice du symbole sur la planche japonaise de Progressive 9. L'image du plan ne tranche ni la longueur du ponton ni l'orientation de chaque façade. La [jetée](../../outils/plateau/rovia_yofel.py) mesure 66,87 m sur 7,50 m d'après le tracé du projet. Elle débouche sur du granit, des grilles et plusieurs accès entre les jardins et les ailes. Depuis « Jetée de la lanterne », le verre bleu occupe la gauche du cadre. La façade, les ouvertures chaudes et les toits d'ardoise se découvrent en remontant les volées. Comparer à [l'intention du projet en bas à droite](../cartes/004-v1/ambiances.webp).
+La [fiche du 004](../../etages/004.md) conserve les deux sens d'approche relevés en traduction. Le tracé du jeu retient l'arrivée par le sud, compatible avec l'appendice du symbole sur la planche japonaise de Progressive 9. L'image du plan ne tranche ni la longueur du ponton ni l'orientation de chaque façade. Sur les 66,87 m d’axe retenus par le projet pour la [jetée](../../outils/plateau/rovia_yofel.py), deux appontements de 7,50 m de large encadrent une passerelle de 49,58 m sur 3,98 m. Elle débouche sur du granit, des grilles et plusieurs accès entre les jardins et les ailes. Depuis « Jetée de la lanterne », le verre bleu occupe la gauche du cadre. La façade, les ouvertures chaudes et les toits d'ardoise se découvrent en remontant les volées. Comparer à [l'intention du projet en bas à droite](../cartes/004-v1/ambiances.webp).
 
 L'implantation en U, les quatre tours et les cinq niveaux s'appuient sur [les lectures recensées](../sources/progressive-3.md), avec les limites des traductions. Le parvis, les hauteurs, les rosettes, les pinacles et la distribution fine des jardins sont des extrapolations. Depuis la loggia des bains à l'ouest, la rive sableuse est dans l'axe du passage entre les deux vasques. L'absence de gel est un choix de moment. Réserver le deuxième niveau ouest pour la salle à manger et le quatrième côté est pour le séjour et les chambres. L'état extérieur ne préjuge pas du cloisonnement. Les [ogives](../../outils/plateau/rovia_ogives.py) reprennent du [tutoriel de tracé à deux centres](https://planex2d.org/docs/examples/rose-window.html) les départs tangents des arcs et l'emboîtement des lancettes sous l'oculus.
+
+**Depuis le ponton** · Repère 527 à 2 911,86 m sur l’axe sud, en marche et au couchant. Les deux [salons](../../outils/plateau/rovia_loggias.py) s’appuient sur les [arcades des jardins](../../outils/plateau/rovia_ivoire.py). Les courbes des colonnettes, la porcelaine et les luminaires se voient depuis la galerie même, notamment en 572. Les aiguilles qui flanquent le pignon prolongent ses contreforts. Le décompte des tours concerne les quatre angles. Les salons ouverts et les allées entre eux et le perron sont des inventions. La vue d’ensemble diffère de la peinture par la rose, les arbres et les baies ouvertes.
+
+**De la grève aux bains** · Les [thermes](../../outils/plateau/rovia_thermes.py) du 543 laissent un axe libre entre les jets, les vasques et les balustres. Le regard rejoint les méandres de sable du 525. Le côté des serviettes reprend le principe de la bande enroulée, d’après la [description écrite de la démonstration](https://www.youtube.com/watch?v=hDccQ3BP-Do) et la [discussion Blender Artists](https://blenderartists.org/t/how-to-make-rolled-fabric/674562). Les motifs géométriques du passage viennent d’une étude des [mosaïques des thermes d’Ostie](https://www.ostia-antica.org/regio2/5/5-1-a.htm). Les médaillons, la vaisselle, les flacons et le tissage sont dessinés pour ces bains.
+
+Le bras de la [grève](../../outils/plateau/rovia_greve.py) se suit à pied sur environ 198 m entre les pins et l’eau peu profonde. Côté lac, deux troncs, des rameaux et les petites corniches découpent les bords de la vue. L’ouverture garde la silhouette de l’île visible selon la portée choisie. Le [retour d’expérience sur la composition d’un environnement](https://80.lv/articles/technical-challenges-of-game-environment-production) a servi au choix du point de vue à hauteur des yeux et à l’équilibre entre avant-plan sombre et lointain clair. Les racines, l’arche et les coquilles sont inventées. Les [lectures L030 et L031](../cartes/004-v1/donnees/lectures.csv) distinguent la plage étroite de la falaise supposée au-delà du bois.
+
+**Au seuil du lac** · La [bande de brume](../../jeu/plateau/brumes_rovia.gdshaderinc) est ancrée sur l’ellipse de l’arrivée ouest. Sur la voie 8, son centre est à une centaine de mètres après l’ouverture des parois. Le [récit](../sources/progressive-3.md) contraint l’approche et l’opacité, sans donner ce tracé précis. La vapeur basse dérive au fond des baies. Elle n’efface pas le front dense ni la coque au premier plan. Dans les deux sens, comparer l’eau, les cimes, l’assise des troncs et les façades sur la même ligne.
+
+Le guide Godot de [perspective aérienne](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html), le [brouillard volumétrique](https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html) et la [sortie spatiale FOG](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) ont servi à distinguer la portée, la densité et la couleur. Le jeu évalue ici la traversée de la couche par rayon à partir de la position de chaque œil, sans grille volumétrique supplémentaire.
 
 ### La tour de granit
 
@@ -850,6 +889,32 @@ La [décomposition de la vallée de Zehra Khan](https://80.lv/articles/breakdown
 a servi à séparer les assises au pied des grands pans et à reprendre la
 transition humide sur la pierre. La mise en place et les matériaux sont
 propres au projet.
+
+### Du pont des jauges au quai de granit
+
+Les prises 567 et 568 reprennent la même conduite depuis le fleuve puis
+au niveau de l’eau qui alimente les jardins. Sous une pile, une cale donne
+accès à trois tours et demi de vis. L’aqueduc, les jauges, les motifs et
+les jardins sont des inventions du jeu. Les deux rangs d’arches laissent
+le courant et la voie de navigation libres. Pour vérifier le raccord, suivre
+la voie 43 dans chaque sens, y compris les derniers pas entre le bois et
+la pierre. Dans `Aqueduc004.blend`, les claveaux se partagent un angle
+au lieu de se chevaucher au sommet. Le [tutoriel Spin de Blender](https://docs.blender.org/manual/nb/3.0/modeling/meshes/tools/spin.html)
+a servi à choisir le centre et la répartition des coupes. Le contact de
+l’escalier reprend les bissectrices aux changements de direction.
+
+Le retour vers la tour suit le [quai encaissé du récit](../../etages/004.md)
+et les [lectures L025 et L032](../cartes/004-v1/donnees/lectures.csv).
+Au dernier virage, l’entaille et la maçonnerie annoncent la fin de la
+navigation. Les bouches d’évacuation, les feux de part et d’autre des
+marches, les levées de basalte et le chantier sont extrapolés.
+Dans `Entaille004.blend`, on peut suivre le câble entre les joues de
+la moufle haute et le réa suspendu. L’[exercice sur les poulies fixes et mobiles](https://www.teachengineering.org/activities/cub_simple_lesson05_activity1)
+a servi à distinguer le support du retour de la corde. Le palan reste au
+repos. Revoir les départs 569, 529, 570, 571 et 530 en se retournant à
+chaque arrêt. Pour rejoindre le chantier depuis la montée, traverser sur
+le premier palier. Les voies 44 et 12 contrôlent l’accès au treuil et
+l’arrivée au portail sur le même sol que celui du joueur.
 
 ## Reconnaissance et raccords
 
