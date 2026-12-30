@@ -112,6 +112,15 @@ Le [café de Mananarena](passages.md#le-café-de-la-couronne) tient dans l’emp
 - Quatorze vues de travail de jour puis les mêmes au couchant, 45 contrôles réussis à chaque visite. Reprise des chenets, des braises et des becs au-dessus des tasses entre les deux séries. L’essai du soir utilise le 004 à `39bf83c6`. Les abords du bourg font l’objet d’un autre contrôle.
 
 
+### Les petites halles et les métiers de Mananarena
+
+Les [ramures du 005](../../jeu/plateau/ramure_karluin.gdshader) conservent les branches plissées du 004 et les deux textures communes du projet. Les feuillages suivent ici la brume du plateau sec. Le [tutoriel Godot sur les niveaux de détail des maillages](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html) explique le choix à l’échelle de la boîte de chaque MultiMesh. Les groupes de troncs et de fruits gardent les petites cellules de 76 m et des portées distinctes.
+
+1. Pose des vingt-cinq arbres de la V1. Douze vues des pieds, houppiers et rues, 37 contrôles réussis.
+2. Cinq allers-retours aux comptoirs, 18 vérifications sans écart. Deux visites des [halles](passages.md#les-cours-de-la-mine), 49 contrôles réussis de jour, puis 49 au couchant après avoir reposé les caisses et la vaisselle sur les plateaux. Le dessin des apports [autour des voies](../../outils/plateau/karluin_cours.py) tient compte des emprises et de la hauteur aux quatre coins.
+3. Premier tirage avec 77 arbres supplémentaires et 978 aménagements. Deux séries de 49 et 55 contrôles d’image. `--karluin --trajets --rues --voies=3,cuvette,cote_nord,rue_31,rue_32,rue_33,rue_34,rue_35,rue_36,rue_37,rue_38,rue_39,rue_40,rue_41,rue_42,rue_43,bascule,chevalement,veranda,cafe,halle0,halle1,halle2,halle3,halle4,filons,verrier,lac` donne 87 contrôles sans écart sur 28 trajets dans les deux sens, 16 715,70 m cumulés. Aucun choc ni manque d’appui. Contrôle distinct des vues des axes, encore dégagées aux entrées.
+
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

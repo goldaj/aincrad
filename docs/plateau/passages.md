@@ -832,6 +832,13 @@ Le [passage de Scherzo à Mananarena](../sources/progressive-4.md) signale un ca
 Deux arches permettent de passer de la rue au balcon. La différence de niveau se rattrape par des lames posées en pente devant la porte et à la sortie est. Côté foyer, des chenets retiennent les braises derrière les plateaux de pâtisseries. La réserve de thé occupe le mur opposé. Sur la véranda, les tables restent à l’abri des bannes. Entre les rampes et les premiers plans de [vaisselle](../../outils/plateau/karluin_tasses.py), conserver le passage et le dégagement de la porte du fond. Les assises, les couverts, le four et les robinets sont décoratifs. L’arrivée en salle laisse la rue et les maisons du gradin voisin chargées.
 
 
+### Les cours de la mine
+
+Les cinq [halles de la couronne](../../sources/plateau/HallesDeLaCouronne005.blend) et les vingt-cinq arbres principaux suivent les emprises de [005-v1](../cartes/005-v1/donnees/README.md). Les gradins les plus hauts accueillent des kiosques sur huit piliers. Suivant le côté de la rue, on y trouve la pesée des pierres, les fûts, les fleurs ou la vaisselle du café. La place sous la lanterne est dégagée et un banc occupe le côté opposé au comptoir. Conserver cette largeur et le débouché du perron.
+
+Les [plantations](../../sources/plateau/OrangersEtSorbiers005.blend), les [fonderies, appentis, treilles et îlots de travail](../../sources/plateau/CoursDeLaMine005.blend) sont un dessin du projet. Les tubes des fours, les grilles, le stockage des bois et des ballots donnent une activité lisible aux arrières des maisons. Garder la place des recettes et des dessertes pour d’éventuels usages. Les dépôts de charbon et les fourneaux servent de décor. Les couleurs, les essences et les métiers n’ajoutent aucun constat au registre de lecture.
+
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

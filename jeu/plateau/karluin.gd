@@ -15,6 +15,7 @@ var parent:Node
 var joueur:CharacterBody3D
 var enduit:ShaderMaterial
 var quartz:=ShaderMaterial.new()
+var feuillage:=ShaderMaterial.new()
 var decor:Dictionary
 var volumes:Dictionary={}
 var soleil_normal:=1.
@@ -130,6 +131,9 @@ func preparer(d:Dictionary) -> bool:
 	terre.shader=preload("res://plateau/dalles_karluin.gdshader")
 	eau.shader=preload("res://plateau/onde_karluin.gdshader")
 	quartz.shader=preload("res://plateau/quartz_karluin.gdshader")
+	feuillage.shader=preload("res://plateau/ramure_karluin.gdshader")
+	feuillage.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
+	feuillage.set_shader_parameter("ramures",preload("res://art/ramures.png"))
 	plafond.shader=preload("res://plateau/plafond.gdshader")
 	return true
 
@@ -214,7 +218,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	ombres_locales=source.shadow_enabled and opt.ombres>=2
 	portee=opt.horizon
 	detail=Portees.etendre(86.+19.*Portees.niveau(opt),opt)
-	for mat:ShaderMaterial in [terre,enduit,plafond,eau]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,eau,feuillage]:
 		mat.set_shader_parameter("soir",opt.soir)
 		mat.set_shader_parameter("soleil",soleil.global_basis.z)
 		mat.set_shader_parameter("vent",opt.vent)
@@ -304,6 +308,7 @@ func _bois(_d:Dictionary,_finesse:int) -> void:
 	pass
 
 func _matiere(nom:String) -> ShaderMaterial:
+	if nom.begins_with("Canop"): return feuillage
 	if nom.begins_with("Nappe"): return eau
 	if nom.begins_with("Mineral"): return quartz
 	return enduit

@@ -212,9 +212,9 @@ def placer(g,relief):
                 if not prio.disponible(em,.241): continue
             s.reserver(em)
             k=i%2 if j>=8 else (j+i)%3
-            en_place(g,"Degres%d"%k,q,a)
+            if g: en_place(g,"Degres%d"%k,q,a)
             franchi+=1
-            g.eclairer(q+radial(a)*3.243+Y*6.131,CHAUDS[k],7.812,1.44)
+            if g: g.eclairer(q+radial(a)*3.243+Y*6.131,CHAUDS[k],7.812,1.44)
         # Trumeaux et baies libres alternent. Contrôle du nu extérieur,
         # les quatre derniers mètres de la banquette entrent dans le remblai.
         div=ceil(tau*rayon/10.7)
@@ -227,10 +227,11 @@ def placer(g,relief):
             e=Emprise(q.x,q.z,9.816,4.842,a-pi*.5,"talus")
             if not divers.disponible(e,.375) or not s.prendre(e,.19): continue
             k=r.randrange(6)
-            en_place(g,"Mur%02d"%k,q,a-pi*.5,(.991,1.,1.))
+            if g: en_place(g,"Mur%02d"%k,q,a-pi*.5,(.991,1.,1.))
             nb+=1
         comptes.append((franchi,nb))
     print("Escaliers et soutènements par gradin",comptes)
+    return s
 
 
 def construire(racine,nom):

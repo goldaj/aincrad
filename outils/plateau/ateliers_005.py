@@ -18,6 +18,9 @@ SCENES_005 = {
     "bascule": "GrandeBascule005",
     "gradins": "ContrefortsDeLaMine005",
     "cafe": "CafeDeLaCouronne005",
+    "verger": "OrangersEtSorbiers005",
+    "halles": "HallesDeLaCouronne005",
+    "cours": "CoursDeLaMine005",
 }
 
 

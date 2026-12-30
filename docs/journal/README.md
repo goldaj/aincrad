@@ -497,6 +497,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 21 h 55** — Ouvre les deux portes et la sortie latérale du [café](../plateau/passages.md#le-café-de-la-couronne). Retient le principe d’un établissement discret dans L010 et la position proposée par la V1. La galerie et le mobilier restent des inventions. Corrige le dégagement des tables et la marqueterie. Rejoue l’essai sur la copie où la branche du 004 est reprise jusqu’à `39bf83c6`.
 
 
+- **Assistant, 22 h 08** — Ajoute les [cinq halles, les vergers et les métiers](../plateau/passages.md#les-cours-de-la-mine). Relit le mobilier depuis l’intérieur et le côté rue, replace les caisses et la vaisselle. Les traversées acceptent la première répartition des cours. À l’arrivée par le sud, décide d’essayer un câble à minerai entre le bas et la galerie de pesage, invention du projet.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

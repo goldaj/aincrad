@@ -4,7 +4,7 @@ L'identité documentaire ne dépend pas du point de prise de vue. Les
 coordonnées du lieu subsistent même quand un passage impose du recul.
 """
 import json
-from math import dist
+from math import dist, hypot
 from pathlib import Path
 from karluin_tunnel import bifurcations, relier
 from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
@@ -128,6 +128,11 @@ def parcours(d):
             (148.4,-89.51),(148.4,-86.598),(145.524,-86.148),(145.,-84.),
             (145.,-78.42),(145.,-76.628),(153.,-76.628),(155.,-76.628),(164.04,-76.49)])
     ajouter("veranda",22.36,[(145.,-76.628),(145.,-77.82),(140.81,-77.82),(140.81,-75.1)])
+    halles=[(x,z) for typ,x,z,w,e,a in d["batiments"] if typ=="kiosque" and hypot(x,z)<300.]
+    for k,(x,z) in enumerate(halles):
+        rho=hypot(x,z)
+        bord=226. if rho<248.5 else 273.
+        ajouter("halle%d"%k,31.126 if k==4 else 26.559,[(round(x*bord/rho,4),round(z*bord/rho,4)),(x,z)])
 
 
 def cadrage(salle,pose):
