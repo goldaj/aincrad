@@ -102,3 +102,5 @@ Distances horizontales sur les tracés du projet. Les parcours composés réutil
 | [Raccourci du lierre](../../index.html#003/trajet:13) | sentier | 1,37 km | Bois d’arrivée → Borne du lierre |
 
 Les [tracés](traces.json) et les **214** [emprises](implantations.csv) partagent le repère du [relief](hauteurs.r16.gz) au pas de 10 m. Le fichier [PNG](hauteurs.png) est une autre sortie du terrain. Voir les [règles de fabrication](../../../../outils/cartographie/plateaux/README.md) pour les unités et les exports.
+
+**MP7JPSONY · camp** — [Aperçu officiel manga Progressive 7](https://ebookstore.sony.jp/title/10111687/id/LT000097398000776597/), p. 11, 14 et 16–19 : tentes à toits coniques, cheminements entre toiles, motifs et braseros sur trépieds, arbres proches. Ne pas attribuer automatiquement ces formes à un emplacement nommé du plan littéraire ; la lisière pierreuse du duel et le camp apparaissent dans des cadrages alternés, aucun raccord continu. [Lecture](../../../sources/mangas.md#progressive-manga-7--chapitre-037-aperçu-japonais-sony).
