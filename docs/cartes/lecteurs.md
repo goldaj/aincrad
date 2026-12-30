@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**170 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**172 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 59 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 61 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -256,6 +256,10 @@ Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal
 
 **Contrôle** — [Fiche du 1ᵉʳ](../../etages/001.md) · [Aria](../sources/aria.md) · [T1](../lectures.md#concordance-des-exemplaires). 
 
+### F173 · Pont de prairie et tour repère
+
+**Variante** · [Pont, chemin et prairie](https://media.itemlevel.net/wp-content/uploads/2023/08/04115028/World-of-Aincrad-Floor-1-dungeon-1.jpg) : tablier clair avec murets bas, deux bornes de rive, voie en terre au-delà et vaste paysage herbeux ; une tour mince dépasse la cime des arbres. [Approche de la tour et porte](https://media.itemlevel.net/wp-content/uploads/2023/08/04115040/World-of-Aincrad-Floor-1-dungeon-2.jpg) : forêt discontinue, rochers et seuil en arc dans un volume sombre. Le [guide de Margareth du 3 août 2023](https://itemlevel.net/world-of-aincrad-floor-1-floor-2-dungeon-location/) situe la tour après un secteur boisé, sans sentier continu dans le bois. Variante World of Aincrad Roblox, non une carte canonique ni un raccord établi à Tolbana. Les deux montages et le texte du guide ont été examinés le 30 décembre ; direction de marche non géographique, ni largeur, ni échelle, ni position du pont. Droits réservés, liens seuls ; aucun parcours joué.
+
 [Retour aux étages](#accès-par-étage)
 
 ### F162 · Bassin rocheux et double cascade sous une arche
@@ -366,6 +370,10 @@ Le relevé des zones du 2ᵉ annonce, outre la zone désertique, une oasis secr�
 **Limite** — Aucun plan ni image vu, texte de campagne, pas de preuve que les éléments correspondent à la clairière méridionale ou à la source du roman.
 
 **Contrôle** — [Curable Pain JP](https://sao-p.net/bddvd/sample/) · [Dossier Progressive](../sources/progressive-1-2.md) · [Fiche 002](../../etages/002.md).
+
+### F174 · Arche naturelle et franchissement vers une tour
+
+**Variante** · Quatre montages du [guide de Margareth, 3 août 2023](https://itemlevel.net/world-of-aincrad-floor-1-floor-2-dungeon-location/), dans la variante Roblox : [panorama orange et tour lointaine](https://media.itemlevel.net/wp-content/uploads/2023/08/04115140/World-of-Aincrad-Floor-2-dungeon-1.jpg), [arche naturelle et passage entre falaises](https://media.itemlevel.net/wp-content/uploads/2023/08/04115217/World-of-Aincrad-Floor-2-dungeon-3.jpg), [borne lumineuse sur placette rocheuse, pont signalé au loin](https://media.itemlevel.net/wp-content/uploads/2023/08/04115152/World-of-Aincrad-Floor-2-dungeon-2.jpg), [chemin et entrée en arc au pied de la tour](https://media.itemlevel.net/wp-content/uploads/2023/08/04115205/World-of-Aincrad-Floor-2-dungeon-4.jpg). Le texte articule champ, arche, corridor de falaises, point Autumnreach Chasm, pont puis embranchement vers la tour ou Emberglade Gorge. Le [guide des points de transfert](https://itemlevel.net/world-of-aincrad-floor-2-all-quests-waypoints-location/) et le [guide des zones du 2ᵉ](https://itemlevel.net/world-of-aincrad-floor-2-mob-locations-drops-tips/comment-page-1/) sont lisibles seulement dans l'index de recherche ; ils ajoutent Vespid Vale et décrivent un dédale au pied de la tour, sans carte totale ni visuels rendus. Comparer la lisibilité d'un chemin guidé par un repère vertical malgré les écrans de relief. Ces toponymes, le coloris automnal et les tracés appartiennent au jeu arrêté ; aucune preuve d'Urbus, Taran, Marome ni d'un pont du 002-v1. Aucun cap, dimension, visite ou licence de republication.
 
 [Retour aux étages](#accès-par-étage)
 
