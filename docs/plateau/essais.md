@@ -147,6 +147,14 @@ Le fichier `karluin_cable.py` donne les mêmes points à la gorge du maillage da
 La seconde passe de la câblerie ajoute l'alimentation par goulotte au tambour. Avec `--karluin --vues=657 --bennes --album`, les six phases du déversement depuis le quai, quatre vues en vol à hauteur du godet, les deux charges, la libération de la banque mobile et la restitution de la Cité donnent 40/40. Il s'agit du contrôle de l'éditeur Windows en bureau isolé, sans casque.
 
 
+### Les deux chemins de fer des ateliers · 30 décembre 2026
+
+Les rails passent sur deux gradins de la cuvette de Mananarena. Dans `karluin_voirie.py` le centre et les deux extrémités de chaque tronçon sont vérifiés sur les deux côtés avec les cotes arrondies comme dans le fichier de pose. Une coordonnée négative presque nulle suffisait à sélectionner deux cases différentes à la division. Le [tutoriel sur la distribution d'un MultiMesh](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) a guidé le choix de varier les dimensions et l'orientation des touffes en conservant les coordonnées du support. Chaque case s'efface selon sa portée.
+
+- Éditeur Windows, copie du raccord au 004. Les trente et un itinéraires de Mananarena, du puits de remontée au quai et au lac, donnent 96/96. Les deux sens cumulent 16 875,57 m, sans heurt ni perte de sol. Au plus 5,14 cm de variation de hauteur sur un pas de contrôle.
+- La première distribution de végétation passait sur certains carrefours. Les dégagements sont désormais communs aux deux séries de rues. La reprise de dix itinéraires dont les deux rues ferrées, la bascule et la gare donne 33/33. Seize vues de jour, dont trois en vol, donnent 49/49. Au couchant deux sondes partaient 1,82 et 2,84 m sous la pente. Après repositionnement, quatorze vues en marche donnent 46/46. Il reste des talus très dégagés et des pans de soutènement à relire sur les vues d'ensemble.
+
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

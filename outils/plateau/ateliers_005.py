@@ -22,6 +22,7 @@ SCENES_005 = {
     "halles": "HallesDeLaCouronne005",
     "cours": "CoursDeLaMine005",
     "porteur": "TransportDuMinerai005",
+    "voirie": "RuesDesBerlines005",
 }
 
 

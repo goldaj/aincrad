@@ -28,6 +28,7 @@ vec3 appareil(vec2 p,float flou) {
 void fragment() {
 	vec2 p=monde.xz;
 	if (dot(p,p)>4840.*4840.) discard;
+	float rayon=length(p);
 	vec3 face=normalize(normale);
 	vec2 pente=p+monde.y*vec2(.365,.271);
 	float distance_oeil=length(monde-CAMERA_POSITION_WORLD);
@@ -114,6 +115,33 @@ void fragment() {
 	terre=mix(terre,terre*(.64+.196*gravier),bas_cote*(1.-chemin));
 	terre=mix(terre,voie,chemin*.978);
 	sol=transition(sol,pave,chemin);
+	// Aux cinq ruptures de pente, l'argile rouge couvre les pierres froides.
+	// Dans les dépressions les éclats de schiste et les herbes croisent le
+	// bord des pavés. Les deux bandes usées suivent les rues en couronne.
+	if (val>.0) {
+		float anneau=abs(mod(rayon-23.5,45.)-22.5);
+		float pente_couronne=val*smoothstep(12.3,19.1,anneau);
+		float hors=val*smoothstep(.71,2.4,bord+gravier-.5);
+		float accumulation=.57*tache+.27*poudre+.28*terrain+.153*fissure;
+		float gratter=smoothstep(.467,.776,accumulation);
+		float mine=val*(.19+.45*gratter+.296*pente_couronne);
+		float mineraux=smoothstep(.53,.73,.583*gravier+.43*poudre+.286*tache-.044);
+		float sombre=smoothstep(.417,.744,.612*terrain+.413*tache+.24*gravier-.09);
+		float traverse=val*(1.-smoothstep(269.,309.,rayon))*smoothstep(27.,39.,rayon);
+		float roue=abs(anneau-.819);
+		float orniere=(1.-smoothstep(.012,.154+flou,roue+.072*(tache-.59)))*traverse*proche;
+		vec3 scories=mix(vec3(.132,.088,.071),vec3(.439,.247,.144),.623*terrain+.372*poudre);
+		scories*=.429+base.albedo*2.174;
+		scories=mix(scories,vec3(.054,.051,.056)+banc.albedo*.233,mineraux*(.368+.532*sombre));
+		float piquant=hors*smoothstep(.5,.762,accumulation-.117*gravier);
+		vec3 herbes=mix(vec3(.05,.086,.036),vec3(.286,.304,.062),tache*.79+poudre*.23);
+		scories=mix(scories,herbes*(.17+base.albedo*2.671),piquant);
+		float boue=clamp(hors*(.47+.462*gratter)+pente_couronne*.291+
+			(.116+.232*sombre)*mine,.0,.972);
+		terre=mix(terre,scories,boue);
+		terre*=1.-.221*val-.177*sombre*val-.293*orniere;
+		sol=transition(sol,base,boue);
+	}
 	terre*=.96+.091*fissure;
 	vec3 relief=vec3(sol.pente.x,0.,sol.pente.y)*.724;
 	ALBEDO=terre;

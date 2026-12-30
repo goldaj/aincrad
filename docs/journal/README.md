@@ -503,6 +503,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 22 h 25 UTC** — La branche du 005 prolonge la pesée vers une gare en bois. Trois nouveaux départs 657 à 659. Le transport des minerais et ses deux quais sont des inventions. Contrôle du mouvement, du gabarit et des retours au sol dans la copie de raccord. Les collisions des poteaux ont été recoupées sous le tablier. La vue d'en haut motive une passe sur les rues de Mananarena.
 
 
+- **Assistant, 22 h 37 UTC** — À Mananarena les deux lignes de rails affleurants, 25 berlines, 36 portiques, 23 postes de décharge, les bandes de talus et les traces au sol complètent les couronnes. Les nouveaux volumes du lot `voirie` sont des propositions du projet. Conserver les emprises de marche à chaque carrefour.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

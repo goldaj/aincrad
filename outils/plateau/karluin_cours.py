@@ -454,11 +454,13 @@ def libre(s,relief,p,a,w,e,hmax,marge,usage):
 
 
 def semer(g,relief):
+    """Avec g à None, rendre les mêmes emprises aux aménagements de rue."""
     s=proteger(relief)
     r=Random(550166)
-    f={o.name for o in g.lots[RESERVE]}
+    f={o.name for o in g.lots[RESERVE]} if g else set()
     cumul={}
     def poser(n,p,a,e):
+        if not g: return
         g.pose(OSSATURE,n,p,a,e,0 if n.startswith(("Fonderie","Remise","Treille")) else 252)
         g.pose(FINITIONS,n+"Pres",p,a,e,117)
         if ("Canop"+n) in f: g.pose(RESERVE,"Canop"+n,p,a,e,183)
@@ -477,7 +479,8 @@ def semer(g,relief):
             q=placette(base+r.choice((-1.,1.))*r.uniform(8.367,12.532),t)
             taille=r.uniform(.716,1.129)
             if not libre(s,relief,q,t,7.783*taille,7.463*taille,.537,.569,"bosquet"): continue
-            planter(g,r.randrange(6),q,t+1.439*k,taille,r.randrange(5))
+            arbre0,bord=r.randrange(6),r.randrange(5)
+            if g: planter(g,arbre0,q,t+1.439*k,taille,bord)
             arbres+=1
     # L'angle de la parcelle varie avec la rue. Le côté droit du quart
     # nord-est est celui des fours. À l'ouest, les treilles ont plus de place.
@@ -540,8 +543,9 @@ def semer(g,relief):
                 taille=r.uniform(.793,1.109)
                 if not libre(s,relief,p,a,2.77*taille,1.768*taille,.049,.386,"rue"): continue
                 poser("Ruelle%d"%typ,p,a,taille)
-                if lanterne_rue: g.eclairer(p+Y*3.351*taille,CHAUDS[typ],6.551,1.013)
-    print("Cours",sum(cumul.values()),sorted(cumul.items()),"arbres",arbres)
+                if g and lanterne_rue: g.eclairer(p+Y*3.351*taille,CHAUDS[typ],6.551,1.013)
+    if g: print("Cours",sum(cumul.values()),sorted(cumul.items()),"arbres",arbres)
+    return s
 
 
 def construire(racine,nom):
