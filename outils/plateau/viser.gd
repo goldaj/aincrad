@@ -1,7 +1,8 @@
 extends SceneTree
 ## Contrôle des lignes de fuite et des axes de visite, hors du réglage
 ## personnel. Les coordonnées sont absolues et viennent du même repère
-## que cotes.json. Aucune mesure de performances.
+## que cotes.json. Les six coordonnées sont suivies du champ, du décentrement
+## et, si nécessaire, du roulis en degrés. Aucune mesure de performances.
 
 const Paysage = preload("res://paysage.gd")
 const Options = preload("res://preferences.gd")
@@ -61,7 +62,7 @@ func _lancer() -> void:
 		lieu.regler(options.donnees)
 	for nom in poses:
 		var pose: Array = poses[nom]
-		if pose.size() != 8 or not String(nom).is_valid_filename():
+		if pose.size() not in [8,9] or not String(nom).is_valid_filename():
 			printerr("Point à relire ", nom)
 			quit(2)
 			return
@@ -69,19 +70,20 @@ func _lancer() -> void:
 		var but := Vector3(pose[3],pose[4],pose[5])
 		var champ := float(pose[6])
 		var maintien := float(pose[7])
+		var roulis := float(pose[8]) if pose.size() == 9 else 0.
 		if not controle_seul:
 			camera.far = Options.Portees.plan_lointain(point,lieu.plateau.CENTRE,lieu.plateau.RAYON)
 			lieu.couvert.initialiser(point)
 			lieu.preparer_visite(point)
 		camera.global_position = point
 		camera.look_at(but)
-		objectif.cadrer(camera,champ,maintien)
+		objectif.cadrer(camera,champ,maintien,roulis)
 		var milieu := root.get_visible_rect().size * .5
 		var erreur := camera.unproject_position(but).distance_to(milieu)
 		var coin := but + camera.global_basis.x * 2.23
 		var ecart := camera.unproject_position(coin + Vector3.UP * 5).x - camera.unproject_position(coin).x
-		print("Angle ",nom," champ ",champ," maintien ",maintien," centre ",snappedf(erreur,.001)," px, aplomb ",snappedf(ecart,.001))
-		if erreur > .4 or (maintien == 1.0 and absf(ecart) > .04):
+		print("Angle ",nom," champ ",champ," maintien ",maintien," roulis ",roulis," centre ",snappedf(erreur,.001)," px, aplomb ",snappedf(ecart,.001))
+		if erreur > .4 or (maintien == 1.0 and is_zero_approx(roulis) and absf(ecart) > .04):
 			quit(3)
 			return
 		if controle_seul: continue

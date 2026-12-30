@@ -94,8 +94,8 @@ void fragment() {
 		float r=length(q);
 		float k=(r-.666)*7.236;
 		vec3 spectre=vec3(smoothstep(.363,.731,k),1.-smoothstep(.057,.438,abs(k-.527)),1.-smoothstep(.261,.5,k));
-		teinte=mix(vec3(.114,.112,.138),vec3(.32,.204,.039),soir)+1.176*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.264);
-		opacite=.379*(1.-smoothstep(.126,.506,abs(k-.5)))*smoothstep(-.259,.648,-q.x+.542)
+		teinte=mix(vec3(.114,.112,.138),vec3(.32,.204,.039),soir)+1.239*mix(spectre,vec3(dot(spectre,vec3(.243,.682,.075))),.133);
+		opacite=.417*(1.-smoothstep(.116,.46,abs(k-.5)))*smoothstep(-.259,.648,-q.x+.542)
 				*(1.-smoothstep(.841,1.,UV.y))*(.797+.32*n);
 		opacite*=(.113+.887*smoothstep(.031,.358,q.y+.957))*(1.-.91*smoothstep(.039,.597,q.x));
 		float irise=(1.-smoothstep(.14,1.091,abs(k-.5)))*smoothstep(-.43,.626,-q.x+.566);
@@ -104,7 +104,7 @@ void fragment() {
 		// de la nappe et de l'arc. La zone suit le jet en vue oblique.
 		float entrelacs=exp(-length((monde.xz-vec2(-844.1,1689.07))*.086));
 		float poudre=exp(-2.87*abs(k-.546))*(.403+.597*entrelacs);
-		teinte+=vec3(1.372,.916,.087)*entrelacs*soir;
+		teinte+=vec3(1.108,.742,.051)*entrelacs*soir;
 		opacite+=.142*poudre*soir*(1.-smoothstep(.801,.999,UV.y));
 		opacite+=.048*irise*(1.-smoothstep(.662,.995,UV.y));
 	} else if (effet==8) {
@@ -150,11 +150,11 @@ void fragment() {
 		opacite+=(soleil_eau*(.021+.118*fil)*ciel+.131*aureole*(.476+grain)+orbe*.384)*soir*(1.-smoothstep(.296,.48,d));
 		teinte+=vec3(.53,.386,.217)*orbe;
 		float froissement=(.006+.042*courant)*(.283+.717*pas)*houle;
-				opacite+=froissement*voile;
+		opacite+=froissement*voile;
 		vec2 sillage=monde.xz-vec2(-842.69,1689.07);
 		float versant=smoothstep(3.,39.,-sillage.x+.183*sillage.y);
 		float centre=1.-smoothstep(9.,42.,length(sillage));
-		opacite*=mix(1.,.186+.413*versant+.064*centre+.435*aureole,soir);
+		opacite*=mix(1.,.147+.364*versant+.046*centre+.397*aureole,soir);
 	} else if (effet==5) {
 		vec2 q=p*14.19;
 		float r=length(q);

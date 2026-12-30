@@ -95,6 +95,56 @@ vec3 crepuscule(vec3 oeil, vec3 r, float jour, float couchant) {
 	ciel+=vec3(.205,.083,.012)*etincelle;
 	float sillon = r.y-.088-.019*r.x+.049*r.z+.0139*a;
 	ciel += vec3(.196,.109,.066)*exp(-abs(sillon)*131.)*smoothstep(.073,.767,jour)*(.37+.69*b);
+	// Le dessous du front de nuages prend la lumière de la trouée ouest.
+	// L'angle de la lisière ambrée dépend du rayon dans le monde, le vent
+	// disperse les filaments plus haut. La crête garde sa propre parallaxe.
+	float ouest=-r.x/max(.001,length(r.xz));
+	float levant=smoothstep(.074,.41,h)*smoothstep(.0,.66,h+ouest*.226+.188);
+	float fin_orage=h-.26*ouest+.128*(b-.5)+.086*(a-.5)+.044*(c-.5);
+	float couvercle=smoothstep(.296,.798,fin_orage);
+	float roux=smoothstep(-.472,.872,ouest-.28*h+.163*(a-.532));
+	vec3 miel=mix(vec3(.74,.136,.049),vec3(1.418,.617,.131),roux);
+	miel=mix(miel,vec3(.11,.027,.014),.773*smoothstep(.117,.568,fin_orage));
+	vec3 ardoise=vec3(.021,.017,.024)+vec3(.077,.037,.023)*(.89*a+.38*cirrus);
+	vec3 trouee_ouest=mix(miel,ardoise,couvercle);
+	vec2 stries=vec2(ouest+.287*r.z,h+.614*r.z+.07*b+.021*c);
+	float lin=nuage(stries*vec2(.123,.531)+vec2(.216,TIME*.000256));
+	float boucles=stries.x+.737*stries.y+.173*b+.061*fil+.019*c+.007*d;
+	float liseron=(1.-smoothstep(.0,.033,abs(fract(boucles*4.631)-.5)))*smoothstep(.276,.716,lin);
+	trouee_ouest*=.659+.436*b+.244*c-.063*d;
+	trouee_ouest+=vec3(.106,.066,.049)*(.413+roux)*(.721*liseron+.371*smoothstep(.569,.698,lin));
+	ciel=mix(ciel,trouee_ouest,.921*levant*smoothstep(-.35,.067,-r.z));
+	float soie=smoothstep(.04,.419,h)*smoothstep(.091,.561,r.z*-1.);
+	ciel=mix(ciel,ciel*vec3(.727,.796,1.067),soie*(1.-roux)*.673);
+	// Quelques trouées rases accrochent le bord froid des cumulus.
+	float front=(1.-smoothstep(.125,.788,ouest))*smoothstep(.094,.299,h+.076*(b-.5)+.033*(c-.481));
+	float front_haut=1.-smoothstep(.294,.617,h);
+	vec3 revers=vec3(.017,.016,.02)+vec3(.071,.058,.049)*(.809*b+.277*c+.268*cirrus);
+	ciel=mix(ciel,revers,front*(.961*front_haut+.423*(1.-front_haut)));
+	float laine=smoothstep(.27,.694,h)*smoothstep(.195,.831,ouest);
+	ciel+=vec3(.038,.041,.016)*laine*ciel;
+	ciel*=mix(vec3(1.),vec3(1.064,.644,.743),smoothstep(.19,.587,jour)*(1.-smoothstep(.641,.993,jour))*(1.-levant));
+	// Un banc d'air sec entre la vallée et la mer de nuages.
+	float coulee=exp(-19.1*abs(h-.021+.032*(a-.5)))*smoothstep(.752,.987,ouest);
+	ciel+=vec3(.439,.237,.056)*coulee;
+	float baie=smoothstep(.096,.543,ouest)*(1.-smoothstep(.473,.984,ouest));
+	ciel=mix(ciel,ciel*vec3(1.038,.713,.825)+vec3(.087,.007,.002),baie*front_haut);
+	float dessous_rouge=(1.-smoothstep(-.143,.433,ouest))*smoothstep(.231,.469,h);
+	ciel*=mix(vec3(1.),vec3(.688,.521,.627),dessous_rouge);
+	// La rive nord reste sous le front froid. La bande au-dessus de
+	// la corniche est projetée sur le plafond, à l'échelle du vallon.
+	vec2 voute=oeil.xz+r.xz*(100.-oeil.y)/max(.041,h);
+	float menace=smoothstep(1721.,1861.,voute.y+39.*(a-.5)+13.*(b-.4))*smoothstep(.064,.239,h);
+	float creux=smoothstep(.327,.937,ouest);
+	float froid=1.-smoothstep(.223,.487,ouest-.171*(a-.5));
+	vec3 ombre_froide=vec3(.029,.031,.034)*(.438+.529*b+.666*d);
+	vec3 reflets=mix(ciel*vec3(.416,.287,.478),ciel*vec3(.917,.609,.706),creux);
+	ciel=mix(ciel,mix(reflets,ombre_froide,.816*froid),menace*.967);
+	ciel*=mix(vec3(1.),mix(vec3(.386,.54,.732),vec3(.764,.694,.863),creux),menace);
+	ciel+=vec3(.019,.032,.006)*(1.-menace)*smoothstep(.247,.791,roux)*(1.-smoothstep(.119,.186,h));
+	float cirque=(1.-menace)*smoothstep(.288,.67,h);
+	ciel*=mix(vec3(1.),mix(vec3(.516,1.016,1.087),vec3(.849,.669,.326),roux),cirque*.861);
+	ciel*=mix(vec3(1.),vec3(.937,1.18,1.046),(1.-menace)*front_haut*roux);
 	// L'ombre de la pile portée dans la brume rejoint son chapiteau.
 	// L'intersection en plan garde son écart angulaire depuis tout le vallon.
 	vec2 axe = normalize(r.xz+vec2(.00001));
@@ -335,7 +385,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 		pelouse*=mix(.389,1.23,smoothstep(-1.3,1.3,local_m.y-.11*local_m.x+9.92*ombre));
 		vec3 baie=mix(pelouse,cuivre,bassin_haut);
 		baie+=vec3(1.347,1.063,.387)*(.482+.688*creux)*(pied*.823+ourlet*.836);
-		plan=mix(plan,baie+.146*teinte,pres*smoothstep(29.,92.,d)*.942);
+		plan=mix(plan,baie*vec3(.737,.616,.441)+.086*teinte,pres*smoothstep(29.,92.,d)*.954);
 	}
 	// Sur le miroir inférieur, un chemin d'éclats suit les vaguelettes.
 	// Les pinèdes restent lisibles de part et d'autre de l'embouchure.
@@ -364,6 +414,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 		vec3 resac=vec3(.317,.327,.296)*chant+vec3(.571,.517,.427)*impact_blanc;
 		resac+=vec3(.618,.29,.071)*fard*(.597+1.482*soleil_rive);
 		plan+=resac*bord_bassin*smoothstep(15.,52.,d);
+		plan*=mix(vec3(1.),vec3(.772,.706,.608),bord_bassin*smoothstep(23.,71.,d)*(.207+.793*(1.-onde_ronde)));
 	}
 	float paleur=smoothstep(105.,260.,d);
 	float marais=1.-smoothstep(.6,1.04,length((p.xz-vec2(-875.,1771.))*vec2(.0127,.0213)));
@@ -448,7 +499,7 @@ vec3 rive(vec3 teinte, vec3 p, vec3 oeil, float d, float jour, float soleil_rasa
 	float debord=1.-smoothstep(.121,.712,abs(talweg+2.01-.374*midi+.169*(nielle-.3)));
 	float sentier_clair=smoothstep(.323,.966,.363*sec+.649*nielle+.338*tige);
 	float terre_ombre=(.192+.413*flanc+.279*contrebas)*adret_haut;
-	brins*=mix(vec3(1.028,.989,.943),vec3(.216,.084,.085),terre_ombre);
+	brins*=mix(vec3(.856,.716,.577),vec3(.209,.064,.053),terre_ombre);
 	brins+=vec3(.247,.138,.074)*debord*sentier_clair*flanc*(.182+1.327*sec);
 	float oxydation = smoothstep(.562,.71,.618*sucre+.422*nuage(vec2(12.37*(p.x+p.z),5.036*p.y)));
 	float croute = .5+.5*cos(p.y*219.326+sucre*2.581+.548*sec);
@@ -532,6 +583,8 @@ void fragment() {
 	float entre = (1.-smoothstep(1736.,1934.,oeil.z))*horizon_chaud;
 	vec3 argile = mix(vec3(.139,.111,.075),vec3(.246,.181,.117),jour);
 	couleur = mix(couleur,couleur*.597+argile*.648,entre*gorge_nord*horizon_froid*(1.-brume));
+	float foret_nord=1.-smoothstep(1488.,1645.,p.z);
+	couleur+=vec3(.036,.026,.016)*foret_nord*smoothstep(88.,217.,d)*entre*(1.-brume);
 	float pente_est = smoothstep(1843.,1937.,oeil.z)*horizon_chaud;
 	float estuaire=(1.-smoothstep(12.,81.,p.y))*(1.-smoothstep(1694.,1832.,p.z))*smoothstep(148.,285.,d);
 	couleur = mix(couleur,couleur*vec3(.293,.327,.426)+vec3(.009,.007,.006),
@@ -543,8 +596,8 @@ void fragment() {
 	couleur=couleur*mix(vec3(1.),vec3(1.048,.932,.823),aurore*feu_haut);
 	float velours = (1.-smoothstep(.151,.372,r.y))*(1.-smoothstep(-.019,.42,jour))*pente_est;
 	couleur=mix(couleur,couleur*vec3(.57,.711,.916)+vec3(.009,.015,.022),velours*smoothstep(144.,294.,d)*.491);
-	float flamme_soir=exp(-19.1*ecart_astre)*ombre_astre*entre_deux;
-	couleur+=vec3(.172,.264,.006)*flamme_soir;
+	float flamme_soir=exp(-22.1*ecart_astre)*ombre_astre*entre_deux;
+	couleur+=vec3(.153,.198,.013)*flamme_soir;
 	float bord_pile = length(plafond-pile);
 	float attache = smoothstep(.024,.146,r.y)*(1.-smoothstep(41.8,102.,bord_pile));
 	attache *= 1.-smoothstep(165.,315.,distance(oeil.xz,pile));

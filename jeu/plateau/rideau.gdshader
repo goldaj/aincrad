@@ -83,8 +83,17 @@ void fragment() {
 		azur=mix(azur,mix(roche,choc,contact),soir*humide*.857);
 		transparence=mix(transparence,bord*(.364+.134*brin+.131*contact),soir*humide);
 		transparence+=bord*.136*contact*(.47+.461*filament)*soir;
+		// Fin mouillée de la nappe. Loin du bord, on voit surtout la
+		// pulvérisation du jet qui s'étale dans la largeur de la baie.
+		float ecrasement=smoothstep(.953,.994,t+.023*(strie-.431)+.017*(filet-.43));
+		transparence*=1.-.792*ecrasement*soir;
 		float iris=exp(-.136*abs(monde.y-34.7))*smoothstep(.142,.96,soir);
 		azur+=vec3(.529,.354,.016)*iris*(.497+.837*peigne);
+		// Vue d'en dessous, la lumière traverse les filets supérieurs.
+		// Une lame observée en plongée réfléchit le versant boisé.
+		float montee=smoothstep(.02,.309,normalize(monde-CAMERA_POSITION_WORLD).y);
+		vec3 cuivre=mix(vec3(.856,.808,.763),vec3(1.562,1.336,1.392),montee);
+		azur*=mix(vec3(1.),cuivre,soir*(1.-smoothstep(.7,.87,t)));
 	}
 	azur*=mix(vec3(1.),vec3(1.23,.827,.887),soir);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);

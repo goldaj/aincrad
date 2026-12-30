@@ -25,6 +25,7 @@ BORDS = (
 # Contrôles de deux tangentes par île. La cubique corrige l'axe du
 # profil entre lèvre et pointe sans déplacer la terrasse ni son aplomb final.
 COURBES = {
+    "Amande": ((-2.731, 0.976), (1.591, 1.736)),
     "Aurore": ((-23.9, 3.2), (-28.73, 1.1)),
     "Ardoises": ((-14.74, -1.78), (-8.59, -3.09)),
     "Brume": ((-15.74, 3.16), (-19.48, 1.91)),

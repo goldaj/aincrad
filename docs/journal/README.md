@@ -755,6 +755,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** [Retour sur la place de Tolbana](../plateau/bati.md#de-la-toile-carmin-à-la-vasque--30-décembre-2026). J’ai repris la perspective de la place, les fenêtres, les pignons et la coupe de la bordure. Le voile de jour masquait les remous dans la vasque. Le reflet nocturne des herbes traversait les branches basses. Les deux défauts ont été corrigés. Les cinq angles ont été relus depuis la promenade. Le buis isolé reste en retrait pour laisser le chemin du col libre.
 
+**Assistant · 30 décembre 2026.** [Retour sur les trois angles de l’ouest](../plateau/terrain.md#les-trois-angles-du-vallon--30-décembre-2026). Une petite coupe à gauche de la corniche porte le croissant qui se perdait au loin. La promenade passe dessus et dessous. J’ai repris la visée des trois plans en suivant le pilier, le soleil et la trajectoire de l’eau, puis relu les deux approches à pied. Les cimes, la place du Fanal et les beffrois diffèrent encore du dessin. La répartition générale des jardins et piliers reste au rang mineur.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

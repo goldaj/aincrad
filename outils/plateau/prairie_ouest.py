@@ -55,6 +55,9 @@ HAUTEURS = {
     ),
     "Fanal": (-3784.62, 1889.85, 44.1, 31.0, 16.0, 31.763, -24.4, 7, (8, 9, 10), 0, "La flèche du fanal"),
     "Braise": (-3810.3, 2140.33, 31.44, 17.92, 12.747, 14.526, -4.23, 7, (5, 18, 19), 0, "Vasque de la braise"),
+    # AJ01, vers 5 min 59 s. Le croissant de gauche repose sur une
+    # petite coupe, entre les Prés des miroirs et la Braise.
+    "Amande": (-3775.0, 2139.0, 57.72, 13.82, 13.18, 14.59, -8.63, 7, (15, 17, 19, 16), 13, "Coupe en amande"),
     "Croissant": (-3533.0, 2050.0, 75.61, 61.0, 23.0, 38.0, 28.83, 4, (8, 9, 18, 19), 36, "Croissant du soir"),
     "Aloes": (-3362.0, 1433.0, 71.7, 53.0, 56.0, 48.0, -20.0, 5, (5, 7, 13, 16, 19), 52, "Bois des alisiers"),
     "Embrun": (-3400.0, 1783.0, 62.2, 40.0, 43.0, 40.0, 27.0, 5, (0, 1, 2, 14, 18), 39, "Îlot des embruns"),
@@ -115,6 +118,7 @@ HAUTEURS = {
 # Le manteau se resserre vers la périphérie. Vue d'en bas, la ligne de
 # cime du verger proche descend avant la lèvre, celle du bois reste haute.
 CIMES = {
+    "Amande": (4.72, 0.854),
     "Aurore": (13.71, 0.741),
     "Ardoises": (8.419, 0.566),
     "Brume": (7.331, 0.698),
@@ -125,9 +129,9 @@ ASTRES = {
     "Sources": (0.0, 8.675, 83.8, 3.106, 0.753, 0),
     "Croissant": (-45.129, 6.39, -4.875, 2.878, 1.433, 1),
     "Braise": (0.0, 3.38, 0.0, 1.822, 0.942, 0),
-    "Luciole": (0.392, 3.74, 0.204, 2.763, 1.281, 1),
+    "Luciole": (0.392, 4.622, 0.204, 2.763, 1.113, 1),
     "Fanal": (0.06, 3.49, 0.106, 1.67, 1.589, 0),
-    "Verger": (-24.0, 5.72, 45.0, 3.52, 1.295, 1),
+    "Amande": (0.711, 6.217, -0.436, 2.243, 0.739, 1),
 }
 
 # L'axe de la vue depuis la corniche reste dégagé entre les deux bouquets.
@@ -162,6 +166,8 @@ def peupler(sites):
             if nom == "Corniche" and u < -5.8 and v < -4.7:
                 return False
             if nom == "Croissant" and (u < -26.16 or v > 11.727):
+                return False
+            if nom == "Amande" and u > -1.54 and abs(v) < 6.379:
                 return False
             if nom == "Miroirs" and (abs(u) < 8.7 or v > 13.8 or (u < -29.4 and v > -9.0)):
                 return False
@@ -280,6 +286,30 @@ def peupler(sites):
                 (-17.2, -4.3, "Aster", 0.783),
             ]:
                 bouquet(u, v, espece, e)
+        if nom == "Luciole":
+            # Buissons du revers. On les voit sous le croissant depuis le
+            # fond du vallon mais pas au bord du canal des Sources.
+            for j in range(25):
+                a = 0.752 + j * 0.0425
+                t = 0.823 + 0.063 * cos(4.53 * j)
+                u, v = w * t * cos(a), d * t * sin(a)
+                espece = ARBRES[(15, 19, 19, 16, 15)[j % 5]]
+                r = 1.074 + 0.281 * sin(1.812 * j)
+                hauteur = 1.59 + 0.713 * sin(1.141 * j) ** 2 + 0.703 * sin((a - 0.741) * pi)
+                arbres.append(
+                    [
+                        espece.nom,
+                        *arrondir(
+                            u,
+                            v,
+                            r,
+                            hauteur / espece.hauteur,
+                            j * 2.39996 % (2 * pi),
+                            hauteur,
+                            max(r * espece.tronc, 0.086),
+                        ),
+                    ]
+                )
         sites[nom] = dict(
             centre=list(local(x, z)),
             y=y,
