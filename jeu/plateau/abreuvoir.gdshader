@@ -3,6 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 // Le même maillage porte le jet et la surface. Les UV de cette dernière
 // donnent la distance en mètres au point d'impact sous le bec.
 uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
+uniform bool taran=false;
 varying flat float jet;
 
 void vertex() {
@@ -19,6 +20,12 @@ void fragment() {
 		eau=mix(vec3(.056,.323,.32),vec3(.86,1.,.96),eclat+ras*.32);
 	} else {
 		float r=length(UV);
+		if (taran) {
+			// Distance à la plus proche des cinq chutes, dans le plan de la vasque.
+			float a=atan(UV.y,UV.x);
+			float d=round(a*5./TAU)*TAU/5.;
+			r=length(UV-1.38*vec2(cos(d),sin(d)));
+		}
 		vec2 grain=vec2(texture(bruit,UV*1.84+vec2(t*.079,t*.132)).r,
 				texture(bruit,UV*3.48+vec2(.02,-.158)*t).r)-.5;
 		float phase=47.*r-11.*t+.9*grain.x;

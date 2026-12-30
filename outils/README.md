@@ -68,14 +68,87 @@ La seconde commande exécute le lecteur de l’édition locale, sur une copie de
 
 La troisième commande exerce les exports sans profil sur les trois tailles des 122 repères et sur 48 portions du pourtour. Elle vérifie les limites, le sens des faces et la présence de chaque emprise, puis sérialise chaque scène en mémoire. Les 414 essais ont produit 1 439 061 triangles et 22 917 occurrences d’emprises, recouvrements compris. Ce contrôle ne juge ni l’architecture ni la fidélité aux œuvres.
 
+### Champ des pistes du 002
+
+Après le terrain, `python -B outils/plateau/urbus_carte.py` produit le plan et les pistes. Avec `--verifier`, il compare le fond au pixel près puis l’index et le contenu décompressé de chaque tuile. [Pavage](plateau/pavage_002.py) rassemble les carrés de 32 m et contrôle leurs bords, coins compris, sur le champ complet. Un seul carré blanc dessert les cases sans chemin ni voisin visible. La table d’adresses de deux octets par carré est lue sans interpolation. Le filtrage linéaire intervient sur la texture des distances avec un pixel de la vraie voisine de chaque côté. Le [chapitre 12 de GPU Gems 2](https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-12-tile-based-texture-mapping) donne le principe de l’adressage indirect. Le recouvrement, la table et le contrôle automatique relèvent du projet. Les fonctions [texelFetch et textureLod](https://docs.godotengine.org/en/latest/tutorials/shaders/shader_reference/shader_functions.html) séparent l’adresse exacte et la lecture filtrée au niveau zéro.
+
 ## Essais Windows en arrière-plan
+
+[La série de visites du 002](plateau/visites_002.py) enchaîne 27 essais sur la même livraison Windows, un à la fois, sans rendu ni son. Elle conserve localement les empreintes des fichiers `Aincrad.exe` et `Aincrad.pck`, le bilan de chaque visite et les rapports du jeu. Un essai ne réussit qu’avec un arrêt normal, un bilan unique non vide, aucun écart et aucune erreur détectée. Le vérificateur croise aussi ce bilan avec l’unique `resultat.json` de la session, ses échecs, son nombre de contrôles et une mesure propre au parcours demandé. Si le jeu change, revoir `TEMOINS` dans le même lot. Dans `bilan.json`, `complet` indique la fin de la série avec les mêmes empreintes. Exiger `ok` à la racine pour la réussite de la sélection, puis comparer `prevus` aux 27 visites pour la couverture totale. `reussies` compte les visites réussies. Le total de contrôles exécutés inclut ceux des visites en échec. Lancer `python -B outils/plateau/visites_002.py $jeu "$essai\ensemble"` après avoir défini les deux variables ci-dessous. Ajouter `--seulement transferts galerie balcon` pour cibler ces trois parcours dans un autre dossier neuf. Les albums, les essais de cadence et la simulation stéréo restent séparés.
 
 [Le lanceur de contrôle](horunka/controle_isole.py) utilise Python 3.11 avec `pywin32` et un dossier neuf par essai, hors du jeu et du dépôt. Le premier argument est `Aincrad.exe`, ou l’éditeur Godot sans le suffixe console si on passe aussi `--projet jeu`. Le lanceur ajoute `--controle`. Pour suivre le chargement et l’arrêt dans `sortie.log`, placer `--verbeux` avant `--` ([options du moteur](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)). Il laisse le clavier, la souris, le volume, les fenêtres et les préférences du joueur sur leur bureau habituel.
 
 ```powershell
-$jeu = "D:\Codex\outputs\Aincrad\0.6.2\Aincrad\Aincrad.exe"
+$jeu = "D:\Codex\outputs\Aincrad\002-reliefs\les-deux-plateaux\Aincrad\Aincrad.exe"
 $essai = Join-Path "D:\Codex\tmp" ("urbus-" + [guid]::NewGuid())
 python -B outils/horunka/controle_isole.py $jeu "$essai\marche" -- --abords
+python -B outils/horunka/controle_isole.py $jeu "$essai\arrivee" -- --abords --album --arrivee
+python -B outils/plateau/couture_002.py --racine . --sud
+python -B outils/plateau/contacts_002.py --racine . --verifier
+python -B outils/horunka/controle_isole.py $jeu "$essai\secteurs" -- --abords --secteurs
+python -B outils/horunka/controle_isole.py $jeu "$essai\cuvette" -- --abords --cuvette
+python -B outils/horunka/controle_isole.py $jeu "$essai\mesa" -- --abords --cuvette --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\parvis" -- --abords --parvis
+python -B outils/horunka/controle_isole.py $jeu "$essai\portail" -- --abords --parvis --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\parvis_mobile" -- --abords --parvis --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\ponton" -- --abords --mare
+python -B outils/horunka/controle_isole.py $jeu "$essai\roseaux" -- --abords --mare --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\roseaux_mobile" -- --abords --mare --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\oued" -- --abords --oued
+python -B outils/horunka/controle_isole.py $jeu "$essai\oued_album" -- --abords --oued --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\oued_mobile" -- --abords --oued --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins" -- --abords --confins
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins_album" -- --abords --confins --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\confins_mobile" -- --abords --confins --album --leger
+python -B outils/plateau/couture_002.py --racine . --sud --disque
+python -B outils/horunka/controle_isole.py $jeu "$essai\balcon" -- --abords --balcon
+python -B outils/horunka/controle_isole.py $jeu "$essai\balcon_album" -- --abords --balcon --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\balcon_mobile" -- --abords --balcon --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\transferts" -- --abords --transferts
+python -B outils/horunka/controle_isole.py $jeu "$essai\jardin" -- --abords --jardin
+python -B outils/horunka/controle_isole.py $jeu "$essai\jardin_album" -- --abords --jardin --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\jardin_mobile" -- --abords --jardin --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\faluns" -- --abords --faluns
+python -B outils/horunka/controle_isole.py $jeu "$essai\faluns_album" -- --abords --faluns --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\faluns_mobile" -- --abords --faluns --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\terrasses" -- --abords --terrasses
+python -B outils/horunka/controle_isole.py $jeu "$essai\verger" -- --abords --terrasses --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\verger_mobile" -- --abords --terrasses --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\craie" -- --abords --craie
+python -B outils/horunka/controle_isole.py $jeu "$essai\filets" -- --abords --craie --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\filets_mobile" -- --abords --craie --album --leger
+python -B outils/plateau/urbus_carte.py --chemins --verifier
+python -B outils/horunka/controle_isole.py $jeu "$essai\labyrinthe" --delai 1200 -- --ascension --labyrinthe
+python -B outils/horunka/controle_isole.py $jeu "$essai\branches" -- --ascension --labyrinthe --annexes
+python -B outils/horunka/controle_isole.py $jeu "$essai\travees" -- --ascension --labyrinthe --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\arene" -- --ascension --labyrinthe --album --sommet --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\spirale" -- --ascension --labyrinthe --depuis=20
+python -B outils/horunka/controle_isole.py $jeu "$essai\cadence_taran" -- --abords --taran --cadence --mesure=2
+python -B outils/plateau/taran_carte.py
+python -B outils/horunka/controle_isole.py $jeu "$essai\taran" -- --abords --taran
+python -B outils/horunka/controle_isole.py $jeu "$essai\chambre" -- --abords --taran --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\taran_mobile" -- --abords --taran --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\sentier" -- --abords --foret
+python -B outils/horunka/controle_isole.py $jeu "$essai\foret" -- --abords --foret --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\foret_mobile" -- --abords --foret --album --leger
+python -B outils/horunka/controle_isole.py $jeu "$essai\fourche" -- --abords --fourche
+python -B outils/horunka/controle_isole.py $jeu "$essai\ravin" -- --abords --fourche --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\marome" -- --abords --marome
+python -B outils/horunka/controle_isole.py $jeu "$essai\filon" -- --abords --marome --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\boucles" -- --abords --boucles
+python -B outils/horunka/controle_isole.py $jeu "$essai\jonction" -- --abords --boucles --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\levant" -- --abords --levant
+python -B outils/horunka/controle_isole.py $jeu "$essai\rose" -- --abords --levant --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\pont" -- --abords --pont
+python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" -- --abords --galerie
+python -B outils/horunka/controle_isole.py $jeu "$essai\maison" -- --abords --galerie --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\nef" -- --abords --nef --album
+python -B outils/horunka/controle_isole.py $jeu "$essai\faille" -- --abords --album --pont
+python -B outils/horunka/controle_isole.py $jeu "$essai\savane" -- --abords --savane
+python -B outils/horunka/controle_isole.py $jeu "$essai\vallon" -- --abords --album --savane
+python -B outils/horunka/controle_isole.py $jeu "$essai\lots" -- --urbus --charge
+python -B outils/horunka/controle_isole.py $jeu "$essai\toits" -- --urbus --toits
+python -B outils/horunka/controle_isole.py $jeu "$essai\prairie" -- --abords --album --prairie
 python -B outils/horunka/controle_isole.py $jeu "$essai\relief" -- --abords --album --details
 python -B outils/horunka/controle_isole.py $jeu "$essai\liaison" --delai 1200 -- --ascension
 python -B outils/horunka/controle_isole.py $jeu "$essai\stereo" -- --stereo --profil=quest
@@ -84,6 +157,8 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\stereo" -- --stereo --pr
 Le choix du bureau suit [`lpDesktop` dans les paramètres de lancement Windows](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow). Le bureau d’essai reste invisible. Si sa création échoue, l’essai s’arrête. Le mode sans écran suffit à la marche. Les albums, le contrôle `--court`, la stéréo simulée et les mesures de rendu utilisent le GPU, même hors du bureau courant. Pour `--stereo`, le lanceur conserve `--xr-mode default` et les shaders à deux vues. Le projet garde l’initialisation automatique d’OpenXR désactivée. Les profils `cv1` et `quest` utilisent chacun la résolution de l’[essai de référence](../docs/horunka/essais.md). Le son reste sur la sortie factice. Les images des albums sont espacées, les chronométrages se font sans ce délai. Lancer les rendus un par un et relever toute charge concurrente.
 
 Le journal `sortie.log` donne le dossier du `resultat.json` et des prises de vue. Contrôler aussi `erreurs.log` et le code de sortie. Au terme du délai (600 secondes par défaut), seul le processus créé pour cet essai est arrêté. Le lanceur renvoie alors 124. Un bilan réussi suivi d’un dépassement de délai reste un incident de fermeture.
+
+Pour préparer les prochains secteurs de la [feuille de route 002](../docs/atelier/feuille-de-route-002.md), lancer `python -B outils/plateau/couverture_002.py --racine .`. Le [contrôle](plateau/couverture_002.py) confronte les axes du jeu à la carte, puis mesure la partie de chaque itinéraire comprise dans le contour. `--detail` explique les coupes, `--secteur fichier.json` ajoute un contour local à la projection. Une inclusion en plan ne suffit pas à valider un lieu.
 
 Pour retoucher les [abords d’Urbus](../docs/plateau/passages.md#chargement-et-fabrication-de-la-liaison), employer le [générateur de la scène](plateau/urbus_blender.py). Puis `python -B outils/plateau/urbus_carte.py` produit le fond du plan à partir des reliefs et poses de la scène. Avec `--verifier`, il confronte aussi les tracés, axes des ponts et repères du jeu aux données de l’édition 002 V1.
 

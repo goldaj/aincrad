@@ -18,19 +18,63 @@ def feuille(o, a, b, demi, c, mat=LIMBE):
 def couronne(o, p, a, port, col, phase, fin):
     """Le cœur ombré garde une découpe irrégulière, également à longue distance."""
     x, y, z = port
-    centre = p + Y * (y * 0.97) + radial(a + 0.65) * 0.19
-    pied = p - Y * (y * 0.74) - radial(a) * 0.21
-    m = 10 if fin else 7
-    tour = []
+    # La même masse décentrée se lit de loin. De près, deux rives
+    # décalées donnent un volume arrondi aux bouquets extérieurs.
+    tige = radial(a + 0.65)
+    centre = p + (Y * 0.923 + tige * 0.103) * y
+    pied = p - (Y * 0.671 + tige * 0.134) * y
+    if not fin and x > 0.53:
+        tour = []
+        for j in range(7):
+            t = a + tau * j / 7
+            r = 1.07 + 0.121 * sin(3 * t + phase)
+            tour.append(
+                p
+                + (X * (cos(t) * x) + Z * (sin(t) * z)) * r
+                + Y * (y * 0.128 * sin(2 * t + a))
+            )
+        for j, b in enumerate(tour):
+            c = tour[j - 1]
+            o.face([centre, b, c], col, LIMBE, tons=[melange(col, 1.31), col, col])
+            o.face([pied, c, b], col, LIMBE, tons=[melange(col, 0.614), col, col])
+        return
+    m = 9 if fin else 5
+
+    def pan(points):
+        ns = []
+        tons = []
+        for q in points:
+            u = q - p
+            ns.append((X * (u.x / x) + Y * (u.y / y) + Z * (u.z / z)).normalized())
+            tons.append(
+                melange(
+                    col,
+                    0.915
+                    + 0.381 * u.y / y
+                    + 0.086 * sin(phase + u.x * 6.7 + u.z * 3.4),
+                )
+            )
+        o.face(points, col, LIMBE, tons=tons, normales=ns)
+
+    bas, haut = [], []
     for j in range(m):
         t = a + tau * j / m
-        r = 1.0 + 0.16 * sin(3 * t + phase) + 0.139 * sin(5 * t - phase)
-        tour.append(p + (X * (cos(t) * x) + Z * (sin(t) * z)) * r + Y * (y * (0.055 + 0.186 * sin(2 * t + a))))
-    for j, b in enumerate(tour):
-        c = tour[j - 1]
-        ton = melange(col, 0.93 + 0.15 * cos(phase + j))
-        o.face([centre, b, c], ton, LIMBE, tons=[melange(ton, 1.31), ton, ton])
-        o.face([pied, c, b], ton, LIMBE, tons=[melange(ton, 0.46), ton, ton])
+        r = 1.0 + 0.112 * sin(3 * t + phase) + 0.063 * sin(5 * t - phase)
+        haut.append(
+            p
+            + (X * (cos(t) * x) + Z * (sin(t) * z)) * 0.909 * r
+            + Y * y * (0.414 + 0.103 * sin(2 * t + a))
+        )
+        t += 0.32 * tau / m
+        bas.append(
+            p
+            + (X * (cos(t) * x) + Z * (sin(t) * z)) * 0.981 * r
+            - Y * y * (0.238 + 0.093 * sin(3 * t - a))
+        )
+    for j in range(m):
+        pan([centre, haut[j], haut[j - 1]])
+        pan([haut[j - 1], haut[j], bas[j], bas[j - 1]])
+        pan([pied, bas[j - 1], bas[j]])
 
 
 def arbre(g, i):
@@ -47,37 +91,104 @@ def arbre(g, i):
         ("56854c", "624738", 5.97, 2.13, 0.41, 1.27),
     ][i]
     tronc = [
-        Y * h * k * 0.18 + X * (0.218 * sin(1.37 * k + i)) + Z * (0.244 * sin(0.95 * k - i)) for k in range(6)
+        Y * h * k * 0.18
+        + X * (0.218 * sin(1.37 * k + i))
+        + Z * (0.244 * sin(0.95 * k - i))
+        for k in range(6)
     ]
     tronc[0] = -Y * 0.66
     tronc[1] *= 0.83
-    o.courbe(tronc, [0.44, 0.277, 0.208, 0.188, 0.115, 0.052], bois, TRONC, n=10, lisser=True)
+    souche = Random(9348 + i)
+    # Les axes des deux distances passent par le pied réel. Quelques torsades
+    # de l'écorce s'évasent et se divisent en racines en touchant le sol.
+    gabarit = [0.46, 0.293, 0.222, 0.183, 0.124, 0.054]
+    axe = [tronc[0], Y * 0.079, tronc[1].lerp(Y * 0.081, 0.42), tronc[1], *tronc[2:]]
+    o.courbe(
+        axe, [gabarit[0], 0.385, 0.328, *gabarit[1:]], bois, TRONC, n=11, lisser=True
+    )
     loin.fut(tronc[0], tronc[5], 0.327, 0.158, bois, TRONC, 6)
     for k in range(7):
         u, _, n = rotation(tau * k / 7 + i)
+        longueur = r.uniform(0.58, 1.02)
+        nuance = melange(bois, souche.uniform(0.74, 1.33))
+        pied = tronc[1] + u * 0.24
+        coude = u * 0.514 + Y * 0.194 + n * souche.uniform(-0.17, 0.17)
+        bout = u * longueur + Y * 0.064
+        fin = u * (longueur * 1.52) - Y * 0.239 + n * 0.191
         o.courbe(
-            [tronc[1], u * 0.357 + Y * 0.29, u * r.uniform(0.58, 1.02) - Y * 0.23],
-            [0.151, 0.179, 0.048],
-            bois,
+            [
+                pied - u * 0.105 + Y * 0.191,
+                pied - Y * 0.114,
+                u * 0.348 + Y * 0.345,
+                coude,
+                bout,
+                fin,
+            ],
+            [0.041, 0.087, 0.134, 0.125, 0.061, 0.008],
+            nuance,
             TRONC,
-            n=5,
+            n=6,
+            lisser=True,
         )
+        o.courbe(
+            [coude, bout + n * 0.233, bout + n * 0.385 + u * 0.247 - Y * 0.252],
+            [0.061, 0.043, 0.007],
+            nuance,
+            TRONC,
+            5,
+        )
+        sommet = tronc[3] + u * 0.144
+        t = tronc[2].lerp(tronc[3], 0.33) + u * 0.188 + n * 0.046
+        o.courbe(
+            [pied - Y * 0.076, tronc[1] + u * 0.284, tronc[2] + u * 0.211, t, sommet],
+            [0.066, 0.048, 0.033, 0.026, 0.008],
+            nuance,
+            TRONC,
+            5,
+            lisser=True,
+        )
+        if k == 1 + i % 3 and i in (0, 3):
+            q = tronc[1].lerp(tronc[2], 0.54)
+            # Une ancienne branche rompue, cerne de bois clair au cœur.
+            c = q + u * 0.327 + Y * 0.093
+            o.fut(q, c, 0.139, 0.108, bois, TRONC, 8)
+            o.fut(c - u * 0.047, c + u * 0.024, 0.087, 0.077, "c89661", TRONC, 8)
+            o.fut(c, c + u * 0.029, 0.055, 0.047, "7e4c27", TRONC, 8)
         if i == 2:
             for a in range(4):
-                t = tronc[a + 1].lerp(tronc[a + 2], r.uniform(0.13, 0.74)) + u * (0.249 - 0.04 * a)
-                o.face([t - n * 0.093, t + Y * 0.038, t + n * 0.107, t - Y * 0.047], "50392a", TRONC)
+                t = tronc[a + 1].lerp(tronc[a + 2], r.uniform(0.13, 0.74)) + u * (
+                    0.249 - 0.04 * a
+                )
+                o.face(
+                    [t - n * 0.093, t + Y * 0.038, t + n * 0.107, t - Y * 0.047],
+                    "50392a",
+                    TRONC,
+                )
+    # Des charpentières de tailles inégales ouvrent des fenêtres de ciel.
     for j in range(12):
         a = i + 2.4 * j + r.uniform(-0.305, 0.31)
         u, _, n = rotation(a)
         etage = j / 11
         cote = (1 - etage**1.65) * envergure * r.uniform(0.81, 1.16)
         p = Y * (h * (0.798 + vertical * etage) + r.uniform(-0.38, 0.22)) + u * cote
+        p += u * (0.53 * sin(i * 1.67 + j * 2.381)) + Y * (
+            0.365 * sin(j * 2.731 + i * 1.457)
+        )
         if i == 2:
             p += X * (0.51 * etage)
         base = tronc[2 + j // 4]
-        coude = base.lerp(p, 0.46) + n * r.uniform(-0.51, 0.55) - Y * r.uniform(0.13, 0.46)
+        coude = (
+            base.lerp(p, 0.46) + n * r.uniform(-0.51, 0.55) - Y * r.uniform(0.13, 0.46)
+        )
         raccord = coude.lerp(p, 0.58) + Y * 0.136
-        o.courbe([base, coude, raccord, p], [0.152, 0.092, 0.047, 0.021], bois, TRONC, n=6)
+        o.courbe(
+            [base, base.lerp(coude, 0.23) + Y * 0.17, coude, raccord, p],
+            [0.139, 0.145, 0.096, 0.054, 0.021],
+            bois,
+            TRONC,
+            n=6,
+            lisser=True,
+        )
         loin.fut(base, p, 0.103, 0.045, bois, TRONC, n=4, cap=False)
         taille = largeur * r.uniform(0.815, 1.163)
         ton = melange(col, 0.67 + 0.53 * etage + r.uniform(0, 0.29))
@@ -103,38 +214,44 @@ def arbre(g, i):
                     n=4,
                     cap=False,
                 )
-            couronne(o, q, angle, (0.43, 0.345, 0.406), nu, k, False)
-            for l in range(7):
-                e, _, m = rotation(angle + l * 2.26)
-                s = q + d * 0.16 + Y * (0.20 * sin(1.61 * l + k))
-                c = s + e * r.uniform(0.285, 0.55) + Y * r.uniform(-0.278, 0.295) + d * 0.14
-                feuille(o, s, c, m * r.uniform(0.081, 0.146) + Y * 0.039, melange(nu, r.uniform(0.82, 1.37)))
-                if fruit and l in (0, 2, 4):
-                    for z in range(4):
-                        b = radial(z * tau / 4 + angle)
-                        v = c + b * 0.118 + Y * 0.043
-                        o.face(
-                            [c, v + t * 0.046 + d * 0.023, v + b * 0.034, v - t * 0.046 - d * 0.023],
-                            "fff4de" if z % 2 else "f9bdd2",
-                            PETALE,
-                        )
+            couronne(o, q, angle, (0.396, 0.345, 0.373), nu, k, False)
+            for foliole in range(7):
+                e, _, m = rotation(angle + foliole * 2.26)
+                s = q + d * .144 + Y * (.174 * sin(1.61 * foliole + k))
+                c = s + e*r.uniform(.18,.309)+Y*r.uniform(-.135,.121)+d*.102
+                demi = m * r.uniform(.054,.103)+Y*.022
+                ton = melange(nu,r.uniform(.79,1.33))
+                # Feuilles courtes, arrondies et rabattues sur le bord du bouquet.
+                centre = s.lerp(c,.56)+Y*.033
+                bout = c-Y*.046
+                o.face([s,centre-demi,bout+e*.046,centre+demi],ton,LIMBE)
+                if fruit and foliole in (0, 2, 4):
+                    # Le cœur commun empêche les pétales de flotter dans les trouées.
+                    for z in range(5):
+                        b = radial(z * tau / 5 + angle)
+                        aile = b.cross(Y)*.05
+                        v = bout + b * .098 + Y * .039
+                        o.face([bout, v+aile, v+b*.031, v-aile],
+                               "fff4de" if z % 2 else "f9bdd2", PETALE)
             if i in (2, 4) and k % 3 == 0 and dy < 0.38:
                 # Chute continue, reprise sur la silhouette pour ne pas escamoter le port du saule.
                 b = q + d * 0.17
-                longueur = min(b.y - 2.28, r.uniform(0.74, 1.24) * (1.60 if i == 4 else 0.85))
+                longueur = min(
+                    b.y - 2.28, r.uniform(0.74, 1.24) * (1.60 if i == 4 else 0.85)
+                )
                 if longueur < 0.36:
                     continue
                 fin = b - Y * longueur + d * 0.14
                 loin.face([b - t * 0.29, b + t * 0.29, fin], nu, LIMBE)
                 o.fut(b, fin, 0.026, 0.008, bois, TRONC, n=3, cap=False)
-                for l in range(8):
-                    s = b.lerp(fin, l / 8)
+                for rang in range(8):
+                    s = b.lerp(fin, rang / 8)
                     feuille(
                         o,
                         s,
-                        s - Y * 0.399 + t * (0.234 * (-1) ** l) + d * 0.124,
+                        s - Y * 0.399 + t * (0.234 * (-1) ** rang) + d * 0.124,
                         (d + t * 0.35) * 0.105,
-                        melange(nu, 1.21 - 0.071 * l),
+                        melange(nu, 1.21 - 0.071 * rang),
                     )
     return o
 

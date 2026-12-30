@@ -56,7 +56,7 @@ La géométrie des passages, escaliers et salles constitue une proposition de tr
 
 ## D’une zone à la suivante
 
-[**Feuille de route du premier plateau et point de reprise**](feuille-de-route-001.md) · [Stratégies comparées et protocole d’essai](apres-horunka.md) · [Fiche de secteur](feuille-de-route-001.md#fiche-de-reprise)
+[**Feuille de route du 002**](feuille-de-route-002.md) · [**Feuille de route du premier plateau et point de reprise**](feuille-de-route-001.md) · [Stratégies comparées et protocole d’essai](apres-horunka.md) · [Fiche de secteur](feuille-de-route-001.md#fiche-de-reprise)
 
 La démarche suivante vaut pour chaque quartier du premier plateau et pour les autres étages après contrôle de leurs propres données. La [promenade 0.3.5](../plateau/README.md) relie les extérieurs du premier plateau à partir du témoin d’Horunka. Les [états par secteur](../plateau/revue.md) distinguent la silhouette, les accès éprouvés et les lieux détaillés. L’outil d’extraction du plateau 001 dépend encore de son édition. Avant d’ouvrir un autre étage, vérifier sa fiche, la disponibilité du registre, la transformation et le relief. Ne pas dupliquer les hauteurs, la flore ou le rayon du premier plateau.
 

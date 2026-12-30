@@ -12,6 +12,9 @@ import zlib
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "outils"))
 from atelier3d.commun import scene_assets  # noqa: E402
+sys.path.insert(0, str(RACINE / "outils/plateau"))
+from contacts_002 import produire as controler_sol_002  # noqa: E402
+from pavage_002 import Plan as Pavage  # noqa: E402
 
 SOURCES = RACINE / "sources/horunka"
 ART = RACINE / "jeu/art"
@@ -55,10 +58,50 @@ def verifier_geometrie(art=ART):
     return nombre, faces, pieces
 
 
+def verifier_labyrinthe(registre, vallee):
+    """Le dernier tour revient sur le même aplomb, douze mètres plus haut."""
+    etages = registre["niveaux"]
+    if registre["format"] != "aincrad.labyrinthe/1" or set(etages) != {str(i) for i in range(1,21)}:
+        raise ValueError("Registre du labyrinthe du 002 incomplet")
+    total = 0.
+    for i in range(1,21):
+        d = etages[str(i)]
+        x,y,z = d["centre"]
+        axe, cotes = d["axe"], d["cotes"]
+        longueur = math.fsum(math.dist(a,b) for a,b in zip(axe,axe[1:]))
+        if (d["numero"] != i or [x,z] != [1320,4270] or not math.isclose(y,(i-1)*4.6)
+                or d["reperes"] != [222] or len(axe) != len(cotes)
+                or len(axe)<4 or cotes[0]!=0 or abs(longueur-d["longueur"])>.00051
+                or axe[0]!=d["bas"] or axe[-1]!=d["haut"]
+                or (i<20 and cotes[-1]!=4.6)):
+            raise ValueError(f"Géométrie des paliers du 002, niveau {i}")
+        total += longueur
+        if i==1:
+            a,b=d["seuil"]
+            u,_,v=vallee["centre"]
+            if ([x+a-u,z+b-v,0]!=vallee["pistes"]["corne"][-1]
+                    or [a,b]!=[-75,-100] or d["bas"]!=[-72.6,-96.8]):
+                raise ValueError("Le vestibule du 002 ne rejoint plus le parvis")
+        elif etages[str(i-1)]["haut"] != d["bas"]:
+            raise ValueError(f"Rupture entre les niveaux {i-1} et {i} du 002")
+    sommet=etages["20"]
+    j=sommet["depart_spirale"]
+    if (j!=6 or len(axe)!=j+289 or axe[j]!=[0,-116] or axe[-1]!=axe[j]
+            or not math.isclose(y+cotes[-1],100.) or sommet["escaliers"] or sommet["volees"]):
+        raise ValueError("Les deux aplombs de la galerie des racines divergent")
+    for k in range(289):
+        t = math.tau*k/288
+        if (abs(cotes[j+k]-.04375*k)>.00001
+                or math.dist(axe[j+k],(116*math.sin(t),-116*math.cos(t)))>.0001):
+            raise ValueError(f"Galerie des racines, cote ou orientation du point {k}")
+    print(f"Labyrinthe 002 · 20 volumes · 19 paliers · {total:.3f} m en plan · 72 seuils de la galerie")
+
+
 def verifier_traversee(art=ART):
     """Le dernier pas d'un niveau donne l'origine du suivant, même en descente."""
-    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers"]
+    chemins = ["ascension/parures", "urbus/vallee", "urbus/quartiers", "urbus/ouest", "urbus/sud", "urbus/levant", "urbus/marome", "urbus/bassin", "urbus/cuvette", "urbus/defile", "urbus/foret", "urbus/chaussee", "urbus/taran", "urbus/mare", "urbus/brume", "urbus/craie", "urbus/falun", "urbus/centre", "urbus/flanc", "urbus/terrasses", "urbus/dunes", "urbus/sables", "urbus/talweg", "urbus/oued", "urbus/jardin", "urbus/tranche"]
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
+    chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
     profil = {
         "schema": "scene-3d/1",
         "glb": [f"art/{nom}.glb" for nom in chemins],
@@ -97,17 +140,114 @@ def verifier_traversee(art=ART):
             or vallee["cotes"][0] != 32 or vallee["axe"][1][0] <= i
             or vallee["axe"][-1] != [0, 0] or vallee["cotes"][-1] != 3):
         raise ValueError("Raccord entre le colimaçon, le lacet est et la place d’Urbus")
+    verifier_labyrinthe(plan("labyrinthe"), vallee)
     verifier_abords(art, vallee)
+    verifier_pistes(art.parent / "monde/chemins_urbus.bin", vallee)
     print(f"Tour et vallée · {len(chemins)} banques · {resultat['meshes']} maillages · 19 paliers et seuil 002.")
+
+
+def verifier_pistes(chemin, vallee):
+    """Le champ R8 garde un centre lisible dans les quatre directions des croisements."""
+    atlas = Pavage(chemin.read_bytes())
+    x0, z0, w, h = atlas.x, atlas.z, atlas.w, atlas.h
+    n = 0
+    for cle in vallee["pistes"]:
+        for x, z, _ in vallee["pistes"][cle]:
+            i, j = math.floor((x - x0) * 2), math.floor((z - z0) * 2)
+            # Demi-mètre par texel. La valeur stockée est une distance au
+            # centre du texel, ramenée à la largeur du chemin et arrondie en R8.
+            dx, dz = x - (x0 + .5*i + .25), z - (z0 + .5*j + .25)
+            limite = math.hypot(dx, dz) * 4.76 / vallee["largeurs"][cle] + 6 / 255
+            if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > limite + 1e-6:
+                raise ValueError(f"Axe hors de la chaussée {cle} en {x}, {z}")
+            n += 1
+    for voie in vallee["marome"]["acces"] + vallee["marome"]["rues"] + vallee["taran"]["rues"]:
+        for (x,z),(a,b) in zip(voie, voie[1:]):
+            pas = math.ceil(math.hypot(a-x, b-z)*4)
+            if pas <= 0:
+                raise ValueError("Segment de rue vide")
+            for k in range(pas+1):
+                i, j = math.floor((x-x0+(a-x)*k/pas)*2), math.floor((z-z0+(b-z)*k/pas)*2)
+                if not (0 <= i < w and 0 <= j < h) or atlas.valeur(i, j) * 12 / 255 > 1.14:
+                    raise ValueError("Sentier interrompu dans le champ des chemins")
+                n += 1
+    print(n, "points du champ des chemins d’Urbus vérifiés.")
 
 
 def verifier_abords(art, vallee):
     """Contrôle léger lors de la livraison, sans dépendance de dessin."""
     pistes = vallee["pistes"]
-    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 11
-            or set(pistes) != {"herbes", "croix", "marome", "ravin"}
+    nord = vallee["galerie"]["axe"]
+    plans = vallee["plans_urbus"]
+    if (len(nord) != 12 or nord[0] != [-44, 3, -92] or nord[2] != [-50, 3, -95]
+            or nord[3] != [-50, -1, -101] or nord[-2:] != [[-50, -1, -139], [-50, 40, -139]]
+            or vallee["ponts"][0] != [-50, -139]
+            or plans["galerie"]["ligne"] != [[x, z] for x, _, z in nord]
+            or plans["galerie"]["escaliers"] != [[2, 3, 20]]
+            or plans["nef"]["escaliers"] != [[2, 3, 23], [4, 5, 23]]
+            or plans["nef"]["ligne"][-1] != [34, 0]
+            or vallee["annexes"][5][-1] != plans["galerie"]["ligne"][0]):
+        raise ValueError("Urbus, vérifier les deux plans intérieurs, le puits et la crête")
+    if (len(vallee["ponts"]) != 7 or len(vallee["stations"]) < 132
+            or len(vallee["marome"]["acces"]) != 22
+            or len(vallee["marome"]["batiments"]) != 25 or len(vallee["marome"]["rues"]) != 3
+            or any(pistes[cle][0] != pistes["marome"][-1] for cle in ("mine", "bazar", "relais"))
+            or pistes["dorsale"][0][:2] != vallee["annexes"][1][-1]
+            or pistes["dorsale"][-1] != [1095, 950, 2.46]
+            or vallee["rose"][::2] != [672, 695] or pistes["falun"][0][:2] != [673, 670]
+            or set(pistes) != {"herbes", "croix", "marome", "ravin", "vallon", "desert", "pont", "creux", "liaison", "falun", "dorsale", "mine", "bazar", "relais", "couloir", "bassin", "defile", "traverse", "paves", "taran", "t-est", "corne", "bambou", "brume", "flanc", "rouge", "vergers", "ouest-haut", "oued", "balcon", "ocre", "mont", "eau", "jardin"}
+            or pistes["ravin"][-1] != pistes["pont"][0]
+            or pistes["pont"][-1] != pistes["creux"][0]
+            or pistes["creux"][-1] != pistes["liaison"][0]
+            or pistes["couloir"][0] != pistes["pont"][0]
+            or pistes["ouest-haut"][0] != pistes["liaison"][0]
+            or pistes["liaison"][-1] != pistes["relais"][-1]
+            or pistes["bassin"][-1] != pistes["defile"][0]
+            or vallee["montee"][0][:2] != pistes["bassin"][499][:2]
+            or vallee["montee"][-1][:2] != [66,4179]
+            or any(pistes[a][-1] != pistes[b][0] for a,b in (("paves","taran"),("taran","t-est"),("t-est","corne")))
+            or pistes["corne"][-1] != [2245,8120,0] or pistes["bambou"][0] != [2140,8060,4.39]
+            or pistes["bambou"][-1] != pistes["brume"][0] or len(pistes["bambou"])!=382
+            or len(pistes["brume"])!=467 or pistes["flanc"][0]!=pistes["brume"][-1]
+            or [len(pistes[k]) for k in ("falun","rouge","vergers")] != [711,407,260]
+            or pistes["rouge"][-1]!=pistes["mine"][-1] or pistes["vergers"][-1]!=pistes["falun"][-1]
+            or [len(pistes[k]) for k in ("desert","ouest-haut","oued","balcon")] != [278,336,726,525]
+            or [len(pistes[k]) for k in ("traverse","ocre","mont")]!=[332,531,389]
+            or len(vallee["belvedere"])!=421 or vallee["belvedere"][230]!=[735,-385,28.912]
+            or vallee["belvedere"][-1]!=[705,-550,48.61]
+            or len(pistes["eau"])!=108 or len(pistes["jardin"])!=17
+            or pistes["mont"][-1]!=pistes["eau"][0] or pistes["eau"][-1]!=pistes["jardin"][0]
+            or len(plans["grotte"]["salles"])!=9 or len(plans["grotte"]["branches"])!=5
+            or len(plans["grotte"]["jalons"])!=6 or plans["grotte"]["largeur"]!=6.4
+            or not all(p in [v[:2]for v in pistes["eau"]] for p in plans["grotte"]["ligne"])
+            or pistes["traverse"][-1]!=pistes["ocre"][0]
+            or not pistes["balcon"][-1]==pistes["ocre"][-1]==pistes["mont"][0]
+            or not pistes["desert"][-1]==pistes["ouest-haut"][-1]==pistes["oued"][0]
+            or pistes["oued"][-1]!=pistes["balcon"][0]
+            or len(pistes["flanc"])!=824 or pistes["flanc"][-1]!=pistes["vergers"][0] or pistes["vergers"][0]!=pistes["rouge"][0]
+            or len(vallee["verger"])!=102 or len(vallee["sources"]["arbres"])!=90
+            or len(vallee["sources"]["eaux"])!=3 or len(vallee["balcons"])!=6
+            or vallee["sources"]["voie"][0]!=pistes["flanc"][177]
+            or len(vallee["craie"])!=8 or len(vallee["cimes_spire"])!=8
+            or any(len(b["bord"])!=72 for b in vallee["craie"])
+            or len(vallee["mare"]["ponton"])!=170 or len(vallee["mare"]["lampes"])!=3
+            or vallee["mare"]["sentes"]["nord"][-1]!=vallee["mare"]["ponton"][0]
+            or vallee["mare"]["sentes"]["sud"][-1]!=vallee["mare"]["ponton"][-1]
+            or vallee["mare"]["sentes"]["joncs"][-1]!=[2950,7353]
+            or len(vallee["taran"]["portes"]) != 46 or len(vallee["taran"]["lanternes"]) != 10
+            or vallee["taran"]["lieux"]["chambre"][-1] != [1167,7922.75]
+            or pistes["defile"][-1] != pistes["paves"][0]
+            or math.dist(pistes["traverse"][0],pistes["defile"][154]) > .005
+            or pistes["bassin"][0] != pistes["relais"][-1]
+            or math.dist(pistes["couloir"][-1], pistes["liaison"][219]) > .46
+            or vallee["faille"]["lit"][32] != [-830, 1130, -4]
+            or vallee["faille"]["lit"][-1][:2] != [-390, 1590]
+            or any(t[2] != 6 for t in pistes["pont"])
+            or pistes["herbes"][-1] != pistes["vallon"][0]
+            or pistes["vallon"][-1] != pistes["desert"][0]
+            or pistes["vallon"][-1] != [-1640, 750, 3]
             or set(pistes) != set(vallee["largeurs"])
-            or set(vallee["departs"]) != {"croix", "herbes"}
+            or set(vallee["departs"]) != {"croix", "herbes", "vallon", "desert", "pont", "liaison", "falun", "dorsale", "mine", "bazar", "bassin", "couloir", "defile", "mesa", "traverse", "paves", "taran", "t-est", "corne", "bambou", "roseaux", "brume", "cascade", "flanc", "sources", "levre", "saillie", "rouge", "fossiles", "refuge", "clocher", "corniche", "pigeonnier", "carriere", "aiguilles", "citerne", "puits", "aqueduc", "selle", "vasques", "arc", "rebord", "falaises", "clochettes", "rampe", "grotte"}
             or any(not math.isfinite(largeur) or largeur <= 0 for largeur in vallee["largeurs"].values())
             or pistes["herbes"][0][:2] != vallee["annexes"][0][-1]
             or pistes["croix"][0][:2] != [0, 150]
@@ -119,17 +259,60 @@ def verifier_abords(art, vallee):
         if len(depart) != 5 or not all(math.isfinite(v) for v in depart):
             raise ValueError("Départ incomplet à Urbus — " + cle)
         position = [depart[0], depart[2]]
-        if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in pistes[cle])
+        if cle=="roseaux":
+            ligne=[pistes["bambou"][233]]
+        elif cle in ("rampe","grotte"):
+            ligne=[pistes["mont"][296 if cle=="rampe" else 385]]
+        elif cle in vallee["confins"]:
+            ligne=vallee["confins"][cle][:1]
+        elif cle in vallee["oued"]:
+            ligne=vallee["oued"][cle][:1]
+        elif cle in vallee["falun"]:
+            ligne=vallee["falun"][cle][:1]
+        elif cle in ("sources","saillie","levre"):
+            ligne=[pistes["flanc"][{"sources":177,"saillie":354,"levre":622}[cle]]]
+        elif cle=="cascade":
+            ligne=[pistes["brume"][214]]
+        elif cle=="brume":
+            ligne=[[*vallee["mare"]["ponton"][0],1.30]]
+        else:
+            ligne = vallee["montee"] if cle == "mesa" else pistes[cle]
+        if (not any(point[:2] == position and abs(point[2] - depart[1]) < .08 for point in ligne)
                 or math.hypot(*depart[3:5]) == 0):
             raise ValueError("Départ ou orientation à vérifier à Urbus — " + cle)
-    fond = art / "urbus/vallee_plan.png"
+    # Les semis de deux régions voisines peuvent viser la même ligne
+    # de la V1. Garder un seul tronc et son appui à chaque centre.
+    centres = {}
+    for nom, lot in vallee["motifs"].items():
+        if not nom.startswith("Bosquet"):
+            continue
+        for u, _, v, *_ in lot:
+            if (u, v) in centres:
+                raise ValueError(f"Troncs superposés {nom} et {centres[u, v]} en {u}, {v}")
+            centres[u, v] = nom
+    print(len(centres), "centres d’arbres distincts sur le 002.")
     x, z = zip(*vallee["contour"])
-    with fond.open("rb") as f:
-        entete = f.read(24)
-    if (entete[:8] != b"\x89PNG\r\n\x1a\n" or len(entete) != 24
-            or struct.unpack_from(">II", entete, 16) != (max(x) - min(x), max(z) - min(z))
-            or not fond.with_suffix(".png.import").is_file()):
-        raise ValueError("Dimensions ou import du plan d’Urbus à vérifier")
+    if len(x)!=1520 or any(abs(math.hypot(u-1000,v-3950)-4939.3)>1.e-5 for u,v in zip(x,z)):
+        raise ValueError("Le garde-fou du 002 doit suivre la tranche")
+    x=(math.floor(min(x)),math.ceil(max(x)))
+    z=(math.floor(min(z)),math.ceil(max(z)))
+    attendus = []
+    pas = 4094
+    for j,b in enumerate(range(min(z), max(z), pas)):
+        for i,a in enumerate(range(min(x), max(x), pas)):
+            nom = f"vallee_plan_{i}_{j}" if i or j else "vallee_plan"
+            w, h = min(max(x)-a,pas), min(max(z)-b,pas)
+            u,v,r,s = int(i>0),int(j>0),int(a+w<max(x)),int(b+h<max(z))
+            attendus.append([nom,a,b,w,h,u,v,r,s])
+            fond = art / "urbus" / (nom+".png")
+            with fond.open("rb") as f:
+                entete = f.read(24)
+            if (entete[:8] != b"\x89PNG\r\n\x1a\n" or len(entete) != 24
+                    or struct.unpack_from(">II", entete, 16) != (w+u+r,h+v+s)
+                    or not fond.with_suffix(".png.import").is_file()):
+                raise ValueError(f"Taille ou import du fond à vérifier · {nom}")
+    if attendus != vallee["fonds"]:
+        raise ValueError("Découpage du fond incomplet")
 
 
 def verifier_couvert(monde=ART.parent / "monde"):
@@ -203,6 +386,7 @@ def verifier():
     verifier_geometrie()
     verifier_traversee()
     verifier_couvert()
+    controler_sol_002(RACINE, verifier=True)
     nombre = 0
     notices = ["Ressources de Poly Haven", "CC0 1.0 · https://polyhaven.com/license", ""]
     for lieu, chemins, titre, auteurs, lien in catalogue():

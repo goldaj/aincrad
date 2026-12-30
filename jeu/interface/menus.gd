@@ -47,6 +47,11 @@ var souterrain:=""
 var montrer_trace:=true
 var bouton_passages:Button
 var vue_urbus:Button
+# Les indices stables sont ceux du plan et gardent le même numéro sur
+# la carte, dans la liste et dans la légende de la vue de région.
+const PARCOURS_002={"Urbus":[0,1,2,3,4,5,6,7,8],"Savane":[9,11,12,13,14],"Pâtures":[10,15,16,17,18,25,26,27,28],"Passages":[19,20,21,22,23,24],"Marome":[29,30,31,32,33,34,35,36],"Boucle sud":[37,38,39,40,41],"Cuvette":[42,43,44,45,46,47],"Forêt":[48,49,50,51,52,53,54,55],"Taran":[56,57,58,59,60,61,62,63,64],"Parvis":[65,66,67,68,69,70,71],"Mare":[72,73,74,75,76,77,78,79],"Craie":[80,81,82,83,84,85,86,87],"Levant":[88,89,90,91,92,93,94,95,96],"Faluns":[97,98,99,100,101,102,103],"Oued":[104,105,106,107,108,109,110,111],"Confins":[112,113,114,115,116,117,118,119],"Jardin":[120,121,122,123,124,125,126,127,128],"Balcon":[129,130,131]}
+var lieux_002:Array[Button]=[]
+var secteurs_002:Array[Button]=[]
 var enregistrer_halte:Button
 var retour_halte:Button
 var pistes: Array[RefCounted]=[]
@@ -602,7 +607,7 @@ func _plan() -> void:
 		_promenades()
 		return
 	bouton_passages=_bouton(panneau,"Passages",Rect2(427,28,119,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grotte, ruines, vingt niveaux de la tour et arrivée à Urbus"
+	bouton_passages.tooltip_text="Grotte, ruines, tours des plateaux 001 et 002, vallée d’Urbus"
 	var marches:=_bouton(panneau,"Promenades",Rect2(557,28,140,42),basculer_plan,false,true)
 	marches.tooltip_text="I    Choisir un parcours à pied"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
@@ -680,14 +685,124 @@ func _tracer_passage() -> void:
 	ouvrir("plan")
 
 func _zoom_urbus(quartier:bool) -> void:
-	if quartier: carte.quartier()
+	var bourg:bool=carte.accent in PARCOURS_002["Marome"]
+	var bassin:bool=carte.accent in PARCOURS_002["Cuvette"] and carte.accent>=44
+	var foret:bool=carte.accent in PARCOURS_002["Forêt"]
+	var taran:bool=carte.accent in PARCOURS_002["Taran"]
+	var parvis:bool=carte.accent in PARCOURS_002["Parvis"]
+	var mare:bool=carte.accent in PARCOURS_002["Mare"]
+	var craie:bool=carte.accent in PARCOURS_002["Craie"]
+	var levant:bool=carte.accent in PARCOURS_002["Levant"]
+	var faluns:bool=carte.accent in PARCOURS_002["Faluns"]
+	var oued:bool=carte.accent in PARCOURS_002["Oued"]
+	var confins:bool=carte.accent in PARCOURS_002["Confins"]
+	var jardin:bool=carte.accent in PARCOURS_002["Jardin"]
+	var balcon:bool=carte.accent in PARCOURS_002["Balcon"]
+	if quartier and balcon:
+		carte.interieur=""
+		carte.centre=Vector2(767.,-365.)
+		carte.pas=476./carte.size.y
+		carte.queue_redraw()
+	elif quartier and jardin:
+		if carte.accent>=121 and carte.accent<=126:
+			carte.ouvrir_plan("grotte")
+		else:
+			carte.interieur=""
+			carte.centre=Vector2(-940.,7710.) if carte.accent==120 else Vector2(-404.,8358.)
+			carte.pas=(218. if carte.accent==120 else 122.)/carte.size.y
+			carte.queue_redraw()
+	elif quartier and confins:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(t[1],t[2])
+		carte.pas=(214. if carte.accent in [112,114,115,116,117] else 124.)/carte.size.y
+		carte.queue_redraw()
+	elif quartier and oued:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(-3382.,4798.) if carte.accent>=110 else Vector2(t[1],t[2])
+		carte.pas=(183. if carte.accent in [105,109,110,111] else 93.)/carte.size.y
+		carte.queue_redraw()
+	elif quartier and faluns:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(2693.,663.) if carte.accent in [98,99] else Vector2(t[1],t[2])
+		carte.pas=(177. if carte.accent in [98,99,101,103] else 107.)/carte.size.y
+		carte.queue_redraw()
+	elif quartier and levant:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(4540.,4063.) if carte.accent in [89,90] else (Vector2(4380.,1960.) if carte.accent in [93,94,95] else Vector2(t[1],t[2]))
+		carte.pas=(366. if carte.accent in [89,90] else (176. if carte.accent in [93,94,95] else 221.))/carte.size.y
+		carte.queue_redraw()
+	elif quartier and craie:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(3886.,6095.) if carte.accent in [81,82] else (Vector2(4450.,5090.) if carte.accent>=84 else Vector2(t[1],t[2]))
+		carte.pas=(86. if carte.accent==83 else (226. if carte.accent>=84 else 158.))/carte.size.y
+		carte.queue_redraw()
+	elif quartier and mare:
+		carte.interieur=""
+		carte.centre=Vector2(2950.,7353.) if carte.accent==72 else Vector2(3515.,7075.)
+		carte.pas=(138. if carte.accent==72 else 324.)/carte.size.y
+		carte.queue_redraw()
+	elif quartier and parvis:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(2241.,8160.) if carte.accent>=67 else Vector2(t[1],t[2])
+		carte.pas=484./carte.size.y
+		carte.queue_redraw()
+	elif quartier and taran:
+		carte.interieur=""
+		carte.centre=Vector2(1160.,7880.)
+		carte.pas=223./carte.size.y
+		carte.queue_redraw()
+	elif quartier and foret:
+		carte.interieur=""
+		var t:Array=carte.plan.stations[carte.accent]
+		carte.centre=Vector2(t[1],t[2])
+		carte.pas=686./carte.size.y
+		carte.queue_redraw()
+	elif quartier and bassin:
+		carte.interieur=""
+		carte.centre=Vector2(148.,4237.)
+		carte.pas=583./carte.size.y
+		carte.queue_redraw()
+	elif quartier: carte.quartier(bourg)
 	else: carte.cadrer()
-	vue_urbus.text="Vue vallée" if quartier else "Vue de la ville"
+	vue_urbus.text="Vue vallée" if quartier else ("Balcon" if balcon else "Jardin" if jardin else "Confins" if confins else "Oued" if oued else "Faluns" if faluns else "Levant" if levant else "Craie" if craie else "Mare" if mare else "Parvis" if parvis else ("Taran" if taran else ("Forêt" if foret else ("Cuvette" if bassin else ("Marome" if bourg else "Vue de la ville")))))
+
+func _groupe_002(i:int) -> void:
+	for j in secteurs_002.size():
+		var tab:=secteurs_002[j]
+		var membres:Array=PARCOURS_002[tab.text]
+		var actif:bool=i in membres
+		tab.modulate=Color.WHITE if actif else Color("94adbb")
+		if not actif: continue
+		_acces_002(3 if i>=104 else 2 if i>=80 else 1 if i>=37 else 0)
+		carte.selection=membres
+		for k in lieux_002.size():
+			var b:=lieux_002[k]
+			b.visible=k in membres
+			if b.visible: b.position.y=221.+membres.find(k)*22.
+		carte.queue_redraw()
+
+func _ouvrir_groupe_002(nom:String) -> void:
+	var i:int=PARCOURS_002[nom][0]
+	_voir_etape(i,carte.plan.stations[i])
 
 func _voir_etape(i:int,t:Array) -> void:
 	carte.accent=i
 	if souterrain=="Urbus":
-		_zoom_urbus(i>=2 and i<9)
+		_groupe_002(i)
+		var interieur:bool=i in PARCOURS_002["Passages"]
+		_zoom_urbus((i>=2 and i<9) or interieur or (i>=30 and i<=34) or i>=44)
+		if i==63:
+			carte.ouvrir_plan("chambre")
+			vue_urbus.text="Vue de Taran"
+		if interieur and carte.plan.has("plans_urbus"):
+			carte.ouvrir_plan("galerie" if i<23 else "nef")
+			vue_urbus.text="Vue de la ville"
 
 	carte.queue_redraw()
 	legende.text=t[3]
@@ -712,15 +827,38 @@ func _signet(dedans:bool) -> void:
 	retour_halte.disabled=nom.is_empty()
 	retour_halte.tooltip_text="Retrouver la position et le regard enregistrés sur cet ordinateur."
 
+func _ligne_002(b:Button,dimensions:Vector2) -> void:
+	# La surface active ne doit pas recouvrir la ligne suivante.
+	for etat in ["normal","hover","pressed","focus"]:
+		var fond:=b.get_theme_stylebox(etat)
+		fond.content_margin_top=0.
+		fond.content_margin_bottom=0.
+		fond.content_margin_left=6.
+		fond.content_margin_right=6.
+	b.size=dimensions
+
+const ACCES_PAR_PAGE=12
+var page_acces_002:=0
+var pages_002:Array[Button]=[]
+
+func _acces_002(page:int) -> void:
+	page_acces_002=page
+	for i in pages_002.size():
+		pages_002[i].modulate=Color.WHITE if page==i else Color("94adbb")
+	for i in reperes.size():
+		var bouton:Button=reperes[reperes.keys()[i]]
+		bouton.visible=floori(float(i)/ACCES_PAR_PAGE)==page
+
 func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary=passages.plan if dedans else (du_jeu._json("urbus") if souterrain=="Urbus" else du_jeu._json("passages").lieux[souterrain])
 	var indice:=SITES.find(souterrain)
+	var labyrinthe:bool=passages and passages.tour_002()
 	_label(panneau,"Passages et plateaux",36,13,469,61,36,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
 	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
 	for j in SITES.size():
-		var tab:=_onglet_plan(TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
+		var tab:=_onglet_plan("002   ·   Labyrinthe" if labyrinthe and j==2 else TITRES[j],Rect2(39+252*j,83,244,40),func():choisir_passage(SITES[j]),j==indice,16)
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
@@ -731,42 +869,76 @@ func _plan_passage() -> void:
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
 	if souterrain=="Urbus":
-		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.pas>1.6),false,true)
+		vue_urbus=_bouton(panneau,"Vue vallée",Rect2(356,28,141,42),func():_zoom_urbus(carte.interieur!="grotte" and (not carte.interieur.is_empty() or carte.pas>1.6)),false,true)
 	if dedans:
 		carte.suivre(Vector2(position_carte.x,position_carte.z),angle_carte,2,carte.sur_crete(position_carte))
 	var detail:="%.0f m    ·    %d salles    ·    "%[d.longueur,d.pieces.size()]
 	detail+=["64 marches","4 volées","Palier à 4,6 m",""][indice]
 	if souterrain=="Urbus":
-		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Vallée d’Urbus    ·    Ville et premières pistes"
+		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Urbus    ·    Savane et vallon"
 	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
-	_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
+	secteurs_002.clear()
+	lieux_002.clear()
+	if souterrain=="Urbus":
+		for nom:String in PARCOURS_002:
+			var idx:=secteurs_002.size()
+			var r:=Rect2(644+(idx%5)*80,133+floori(idx/5.)*22,77,20)
+			var bouton:=_bouton(panneau,nom,r,_ouvrir_groupe_002.bind(nom),false,true)
+			bouton.add_theme_font_size_override("font_size",12)
+			_ligne_002(bouton,r.size)
+			secteurs_002.append(bouton)
+	else:
+		_label(panneau,detail,645,133,398,41,17,MENTHE,gras)
 	var ys:=177.
+	var groupes:bool=souterrain=="Urbus"
+	var lignes:=9 if groupes else int(d.stations.size())
 	var pas_etape:=25 if d.stations.size()>9 else (30 if d.stations.size()>7 else 34)
+	if groupes:
+		ys=221.
+		pas_etape=22
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
 		if souterrain=="Tour" and i==2 and d.get("numero",1)<20: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
-		var b:=_bouton(panneau,"  %d     %s"%[i+1,nom],Rect2(644,ys+i*pas_etape,395,pas_etape-3),
+		var zone:=Rect2(644,ys+i*pas_etape,395,pas_etape-3)
+		var libelle:="  %d     %s"%[i+1,nom]
+		var b:=_bouton(panneau,libelle,zone,
 				func():_voir_etape(i,t),false,true)
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size",15)
+		b.add_theme_font_size_override("font_size",14 if groupes else 15)
+		if groupes:
+			_ligne_002(b,zone.size)
+			lieux_002.append(b)
 		b.mouse_entered.connect(func():_voir_etape(i,t))
 		b.focus_entered.connect(func():_voir_etape(i,t))
-	legende=_label(panneau,"",645,ys+d.stations.size()*pas_etape,391,79,15,CLAIR)
+	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,61 if groupes else 79,14 if groupes else 15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if souterrain=="Tour" and d.get("numero",1)<20:
-		_label(panneau,"Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002.",645,386,384,109,16,OR)
-	_label(panneau,"Voyager vers un accès extérieur",645,524,391,34,16,OR,gras)
+		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
+		_label(panneau,indication,645,386,384,109,16,OR)
+	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
+	pages_002.clear()
+	if groupes:
+		for i in ceili(float(acces.size())/ACCES_PAR_PAGE):
+			var cadre_page:=Rect2(1039.-(ceili(float(acces.size())/ACCES_PAR_PAGE)-i)*35.,483.,32.,24.)
+			var onglet_acces:=_bouton(panneau,str(i+1),cadre_page,_acces_002.bind(i),false,true)
+			onglet_acces.tooltip_text="Destinations %d à %d"%[i*ACCES_PAR_PAGE+1,mini(acces.size(),(i+1)*ACCES_PAR_PAGE)]
+			_ligne_002(onglet_acces,cadre_page.size)
+			pages_002.append(onglet_acces)
 	for j in acces.size():
 		var id:=int(acces[j])
-		var titre_acces:String=Seuils.Urbus.POINTS[id] if souterrain=="Urbus" else Seuils.SEUILS[id][3]
+		var titre_acces:String=Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3]
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
+		if groupes: cadre=Rect2(644+(j%2)*202,513+floori((j%ACCES_PAR_PAGE)*.5)*25,193,23)
 		var b:=_bouton(panneau,titre_acces if double_colonne else "  "+titre_acces,cadre,func():point.emit(id),false,true)
-		if double_colonne: b.add_theme_font_size_override("font_size",15)
+		if double_colonne:
+			b.add_theme_font_size_override("font_size",14 if groupes else 15)
+			if groupes: _ligne_002(b,cadre.size)
 		else: b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		reperes[id]=b
+	if groupes: _acces_002(0)
 	var depart:=0
 	if dedans:
 		var proche:=INF
@@ -776,11 +948,24 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
-	if carte.en_haut:
+	if dedans and labyrinthe and d.has("depart_spirale") and carte.ici.length()>111.:
+		# La porte haute se projette exactement sur le début de la rampe.
+		depart=clampi(3+roundi((position_carte.y-d.centre[1])/3.15),3,7)
+	if dedans and souterrain=="Urbus" and d.has("plans_urbus") and passages.galerie.active():
+		var i:=19 if carte.ici.y> -94. else (20 if carte.ici.y> -101. else (21 if carte.ici.y> -137. else 22))
+		_voir_etape(i,d.stations[i])
+	elif dedans and souterrain=="Urbus" and carte.dans_grotte(position_carte-passages.salle.position):
+		_voir_etape(clampi(depart,121,126),d.stations[clampi(depart,121,126)])
+	elif carte.en_haut:
+		_groupe_002(4)
 		_zoom_urbus(true)
 		legende.text="À +40 m, les sept ponts relient le bord de la ville à la dalle centrale au-dessus de l’arche. Les lieux de la liste sont en contrebas."
 	else:
 		_voir_etape(depart,d.stations[depart])
-		if dedans and souterrain=="Urbus" and carte.ici.length()>166.: _zoom_urbus(false)
+		if dedans and souterrain=="Urbus" and carte.ici.length()>166.:
+			var voisin:bool=carte.ici.distance_to(Vector2(1160.,7880.))<116.
+			var chambre:bool=depart==63 and voisin and position_carte.y>9.2 and position_carte.y<12.93
+			if not chambre:
+				_zoom_urbus(carte.ici.distance_to(Vector2(2121.,2121.))<109. or (depart>=44 and depart<=55) or voisin or depart>=65)
 	_label(panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,600,36,15,CLAIR)
 	_label(panneau,["Récit annexe","Récit annexe","Romans et animé","Romans et livret"][indice]+"    ·    Plan interprété",645,662,400,36,15,OR)

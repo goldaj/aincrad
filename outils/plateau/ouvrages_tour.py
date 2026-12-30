@@ -27,7 +27,7 @@ from maillage import (
 
 
 def famille(n):
-    for k, g in enumerate(((2, 9, 14), (3, 7, 17), (4, 12, 15), (5, 8, 16), (6, 13, 19), (10, 18, 20), (11,))):
+    for k, g in enumerate(((1, 2, 9, 14), (3, 7, 17), (4, 12, 15), (5, 8, 16), (6, 13, 19), (10, 18, 20), (11,))):
         if n in g:
             return k
     raise ValueError(n)

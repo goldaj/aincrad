@@ -237,7 +237,7 @@ class Niveau:
 
         for j, (x, z, w, d, typ) in enumerate(p.pieces):
             m = v(x, 0, z)
-            if typ in ("up", "down", "trone", "spirale", "repos"):
+            if typ in ("up", "down", "trone", "spirale", "repos") or (typ == "vest" and p.n == 1):
                 continue
             self.poser("Caissons" if (j + p.n) % 3 else "Coupole", m, 0, (w / 11.73, 1.0, d / 11.7))
             if typ == "rot" or j % 5 == 1:
@@ -297,6 +297,9 @@ class Niveau:
             b = radial(k * pi / 6)
             a = q + Y * 0.022 + b * 0.68
             o.poutre(a, a + 0.19 * b, 0.054, self.metal, LAITON)
+
+    def pilier_montee(self, axe, cote):
+        return point(self.p.axe[-1]) + axe * 4.56 * cote
 
     def escalier(self):
         p = self.p
@@ -363,7 +366,7 @@ class Niveau:
         )
         o.bloc(a + u * 5.641 + Y * 1.21, (3.884, 2.44, 0.718), "525674", BLOC, (axe, Y, u))
         for s in (-1, 1):
-            t = point(p.axe[-1]) + axe * 4.56 * s
+            t = self.pilier_montee(axe, s)
             self.poser("Colonne1", t, 0, (1.13, 1.777, 1.13))
             self.contact.fut(t - Y * 0.161, t + Y * 8.81, 0.81, 0.71, "ffffff", n=9)
             self.poser("Fanion" + str((p.n + (s + 1) // 2) % 3), t + Y * 6.034 - u * 0.655, cap(-u), 1.21)

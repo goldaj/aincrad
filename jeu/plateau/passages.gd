@@ -4,13 +4,23 @@ extends "res://plateau/ensembles.gd"
 const COUCHE := 32
 const Urbus=preload("res://plateau/urbus.gd")
 var vallee:Urbus
+const SolUrbus=preload("res://plateau/sol_urbus.gd")
+var sol_urbus:SolUrbus
+const Galerie=preload("res://plateau/galerie_urbus.gd")
+var galerie:=Galerie.new()
 const MONTEE=301
 const DESCENTE=302
+const PARVIS=303
+const RACINES=304
+const SEUIL_002:=Vector3(2245.,0.,8120.)
+const AXE_002:=Vector3(.6,0.,.8)
+const CENTRE_002:=Vector3(2320.,0.,8220.)
 var niveau:=0
 const Halte=preload("res://plateau/halte.gd")
 var halte:Halte
 var registre:Dictionary={}
 var verre:ShaderMaterial
+var entree_vallee_ms:Dictionary={}
 
 func _haut() -> Vector3:
 	var a:Array=plan.axe[-1]
@@ -20,18 +30,34 @@ func _bas() -> Vector3:
 	var a:Array=plan.axe[0]
 	return Vector3(a[0],0.,a[1])
 
+func tour_002() -> bool:
+	return niveau>0 and entree==Urbus.PARVIS
+
+func _porche(delta:Vector3,exterieur:bool) -> bool:
+	var d:=delta.dot(AXE_002)
+	return absf(delta.y)<.49 and d>=(1. if exterieur else -.01) and d<=7. and absf(delta.dot(Vector3(.8,0.,-.6)))<2.35
+
 func _palier(p:Vector3) -> int:
 	if vallee:
+		var action:=galerie.proche(p-salle.position)
+		if action>=0 or galerie.active(): return action
+		if _porche(p-salle.position-SEUIL_002,true): return PARVIS
 		var q:=p-salle.position-vallee.position(Urbus.FALAISE)
 		return DESCENTE if absf(q.y)<.51 and absf(q.x)<2.05 and absf(q.z)<1.46 else -1
 	var ici:=p-salle.position
+	if tour_002() and niveau==1 and _porche(ici+CENTRE_002-SEUIL_002,false): return DESCENTE
 	if niveau>1 and ici.distance_to(_bas())<1.85: return DESCENTE
 	var d:=ici-_haut()
-	if absf(d.y)<.182 and d.length()<1.77: return MONTEE
+	if absf(d.y)<.182 and d.length()<1.77: return RACINES if tour_002() and niveau==20 else MONTEE
 	return -1
 
 func changer_niveau(sens:int) -> void:
+	var autre:=tour_002()
 	var n:=niveau+sens if not vallee else 20
+	if autre and n==0:
+		vers_urbus(Urbus.PARVIS,true)
+		return
+	if autre and n>20: return
 	if n==21:
 		vers_urbus(Urbus.FALAISE)
 		return
@@ -39,7 +65,7 @@ func changer_niveau(sens:int) -> void:
 	var voile:=fondu
 	if actif(): liberer(true)
 	fondu=voile
-	entrer(42,n,sens<0)
+	entrer(Urbus.PARVIS if autre else 42,n,sens<0)
 
 func _quitter_palier(n:int,retour:bool) -> void:
 	var q:=_haut() if retour else _bas()
@@ -98,7 +124,8 @@ func actif() -> bool:
 	return not site.is_empty()
 
 func titre() -> String:
-	if vallee or niveau>1: return plan.nom
+	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
+	if vallee or niveau>1 or tour_002(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -117,7 +144,7 @@ func trouver() -> int:
 	var p:Vector3=joueur.position
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
-		if interieur>=0 or niveau>1 or vallee: return interieur
+		if interieur>=0 or niveau>1 or vallee or tour_002(): return interieur
 	var xz:=Vector2(p.x,p.z)
 	for id:int in SEUILS:
 		var a:Array=SEUILS[id]
@@ -137,11 +164,15 @@ func trouver() -> int:
 
 func _indication(id:int) -> String:
 	if id<0:
+		if galerie.active(): return ""
 		if vallee:
 			var vue:Vector3=joueur.mobile.global_position if joueur.libre else joueur.position
 			if vallee.au_bord(vue-salle.position): return "Limite de la vallée    ·    M   Carte"
 		return ""
 	var bouton:="E / B" if joueur.manette>=0 else "E"
+	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
+	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
+	if id==RACINES: return "Porte aux racines    ·    Seuil du plateau 003"
 	if id==MONTEE:
 		# Le regard porte déjà vers le nouvel escalier après une descente.
 		var haut:=_haut()
@@ -152,6 +183,8 @@ func _indication(id:int) -> String:
 		if vallee:
 			if joueur.camera.global_basis.z.z<.05: return ""
 			return bouton+"    Revenir dans la tour    ·    Niveau 20"
+		if tour_002() and niveau==1:
+			return bouton+"    Sortir sur le parvis du 002" if joueur.camera.global_basis.z.dot(AXE_002)>.0 else ""
 		var bas:=_bas()
 		var apres:Array=plan.axe[1]
 		var loin:Array=plan.axe[2]
@@ -165,18 +198,38 @@ func _indication(id:int) -> String:
 	return bouton+"    "+(("Sortir    ·    "+SEUILS[id][3]) if actif() else ("Entrer    ·    "+SEUILS[id][2]))
 
 func demander() -> void:
+	if galerie.sens:
+		galerie.sens=-galerie.sens
+		joueur.tangage=-joueur.tangage
+		joueur.camera.rotation.x=joueur.tangage
+		return
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
+		if bascule==RACINES or (bascule==DESCENTE and tour_002() and niveau==1 and _indication(bascule).is_empty()): bascule=-1
+		if bascule==Galerie.CACHE:
+			galerie.ouvrir()
+			bascule=-1
+		elif bascule==Galerie.ECHELLE:
+			galerie.grimper(self,1)
+			bascule=-1
 		if bascule>=0: joueur.velocity=Vector3.ZERO
 
 func transition(dt:float) -> bool:
 	var hud:Control=jeu.interface.hud
+	if galerie.active() and fondu<=0. and bascule<0 and galerie.avancer(self,dt): return true
 	if bascule>=0:
 		fondu=minf(1.,fondu+dt*5.2)
 		if fondu>=1.:
 			var id:=bascule
 			bascule=-1
-			if id==MONTEE or id==DESCENTE:
+			if vallee and id>=Galerie.MAISON and id<=Galerie.CRETE:
+				galerie.changer(self,id)
+			elif id==PARVIS:
+				var etat:=fondu
+				liberer(true)
+				fondu=etat
+				entrer(Urbus.PARVIS)
+			elif id==MONTEE or id==DESCENTE:
 				changer_niveau(1 if id==MONTEE else -1)
 			elif actif():
 				sortir(id)
@@ -191,6 +244,21 @@ func transition(dt:float) -> bool:
 
 func lieu(p:Vector3) -> String:
 	if not actif(): return ""
+	if galerie.active():
+		var q:=p-salle.position
+		if q.z< -137. and q.x< -48.: return "Puits de la crête"
+		if q.z< -100.: return "Galerie du nord"
+		if q.z< -95.: return "Les vingt marches"
+		return "Maison du nord"
+	if tour_002() and niveau==20:
+		var cote:=p.y-salle.position.y
+		var local:=p-salle.position
+		if cote>12.31 and local.distance_to(_haut())<9.5: return "Porte aux racines"
+		if Vector2(local.x,local.z).distance_to(Vector2(0.,-116.))<9.5 and cote<1.6:
+			return "Départ de la montée"
+		if Vector2(local.x,local.z).length()>111. and cote>.16:
+			var quart:=clampi(roundi(cote/3.15),0,3)
+			return "Galerie des racines" if quart==0 or cote>11.1 else plan.stations[3+quart][0]
 	var ici:=Vector2(p.x-salle.position.x,p.z-salle.position.z)
 	var mini:=9.4
 	var nom:=""
@@ -209,7 +277,8 @@ func _matiere(issue:bool) -> ShaderMaterial:
 	mat.set_shader_parameter("bruit",monde.ambiance.bruit)
 	mat.set_shader_parameter("lieu",["Grotte","Medai","Tour"].find(site))
 	mat.set_shader_parameter("ouverture",issue)
-	mat.set_shader_parameter("salle_du_trone",niveau==20)
+	mat.set_shader_parameter("salle_du_trone",niveau==20 and not tour_002())
+	mat.set_shader_parameter("arene_002",niveau==20 and tour_002())
 	for parametre:String in MAT.PLANS.values():
 		mat.set_shader_parameter(parametre,monde.terre.get_shader_parameter(parametre))
 	return mat
@@ -229,7 +298,7 @@ func _ambiance() -> Environment:
 	e.fog_density=.017 if site=="Grotte" else .0123
 	e.fog_light_color=Color("719096") if site=="Medai" else Color("58748e")
 	e.fog_light_energy=.327
-	if niveau>1:
+	if niveau>1 or tour_002():
 		e.ambient_light_color=Color("abb9d1").lerp(Color(plan.lueur),.17)
 		e.ambient_light_energy=.239
 		e.fog_light_color=Color("505882").lerp(Color(plan.pierre),.322)
@@ -271,10 +340,15 @@ func _coque(banque:Dictionary) -> void:
 	salle.add_child(corps_fixe)
 	for nom:String in banque:
 		var mesh:Mesh=banque[nom]
+		if vallee and (nom.begins_with("Galerie") or nom.begins_with("AppuisGalerie")): continue
 		if vallee and nom.begins_with("AppuisVolee"):
 			vallee.poser_volee(corps_fixe,mesh)
 			continue
-		if nom.begins_with("Appuis") or nom.begins_with("Relief"):
+		# Les contacts ordinaires ont été lus directement dans les GLB.
+		# La galerie et les volées conservent leurs traitements ci-dessus.
+		if vallee and sol_urbus and nom.begins_with("Appuis"): continue
+		var terrain:=nom.begins_with("Relief") and not (vallee and (nom.ends_with("_Fond") or (sol_urbus and nom.begins_with("Relief_"))))
+		if nom.begins_with("Appuis") or terrain or (vallee and nom in ["Roches","Porte"]):
 			var forme:=CollisionShape3D.new()
 			var f:=mesh.create_trimesh_shape()
 			f.backface_collision=true
@@ -283,12 +357,25 @@ func _coque(banque:Dictionary) -> void:
 		if nom.begins_with("Appuis"): continue
 		var m:=MeshInstance3D.new()
 		m.mesh=mesh
+		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
-		if vallee and nom=="Relief_Prairie": m.material_override=vallee.prairie
-		if vallee and nom=="EauAbreuvoir":
+		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
+		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBelvedere","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
+		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
+		if vallee and nom in ["EauTravertin","FilsTravertin","EauCiterne","EauPuits","EauOcres","SourceMesa"]:
+			m.material_override=vallee.gours["FiletsArgent" if nom=="FilsTravertin" else "GoursEau"]
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if vallee and vallee.gours.has(nom):
+			m.material_override=vallee.gours[nom]
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if vallee and nom=="MareSurface":
+			m.material_override=vallee.mare
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if vallee and nom in ["EauAbreuvoir","EauSourceTaran"]:
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/abreuvoir.gdshader")
 			eau.set_shader_parameter("bruit",monde.ambiance.bruit)
+			eau.set_shader_parameter("taran",nom=="EauSourceTaran")
 			m.material_override=eau
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if nom.begins_with("Vitraux"):
@@ -338,6 +425,8 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if not actif(): return
 	var q:=oeil-salle.position
 	lanterne.position=q+Vector3.DOWN*.16
+	if galerie.active(): return
+	if sol_urbus: sol_urbus.suivre(q,joueur.position-salle.position)
 	if vallee: vallee.suivre(q)
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
@@ -364,19 +453,47 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 			l.light_energy=t[5]*(1.+.054*sin(f*2.1)+.038*sin(f*3.77))
 
 
-func vers_urbus(id:int) -> void:
+func vers_urbus(id:int,depuis_tour_002:=false) -> void:
+	var debut:=Time.get_ticks_usec()
+	# Un déplacement de surface sur le même disque réemploie le décor et
+	# les plans. La galerie et les transitions entre étages gardent leur
+	# propre cycle de libération des appuis, des plans et de la caméra.
+	if vallee and site=="Urbus" and not depuis_tour_002 and not galerie.active() and bascule<0 and fondu<=0.:
+		entree=id
+		lanterne.visible=false
+		jeu.interface.hud.passage=""
+		_presenter_vallee(id,false)
+		jeu.journal.ecrire("trajet_002",{"repere":id,"duree_ms":(Time.get_ticks_usec()-debut)*.001})
+		return
 	var d:Dictionary=monde._json("urbus")
 	var attente_avant:=fondu
 	if actif(): liberer()
 	dossier="res://art/urbus/"
+	var lecture:=Time.get_ticks_usec()
+	for cle in ["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _preparer(cle)
 	_charger("vallee",true)
 	_charger("quartiers",true)
-	if not banques.has_all(["vallee","quartiers"]) or d.is_empty():
+	_charger("ouest",true)
+	_charger("sud",true)
+	_charger("levant",true)
+	_charger("marome",true)
+	_charger("bassin",true)
+	_charger("cuvette",true)
+	_charger("defile",true)
+	_charger("foret",true)
+	_charger("chaussee",true)
+	_charger("taran",true)
+	_charger("mare",true)
+	_charger("brume",true)
+	_charger("craie",true)
+	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _charger(cle,true)
+	if not banques.has_all(["vallee","quartiers","ouest","sud","levant","marome","bassin","cuvette","defile","foret","chaussee","taran","mare","brume","craie","falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]) or d.is_empty():
 		jeu.interface.hud.avis("Vallée indisponible    ·    Vérifie les fichiers")
 		banques.clear()
 		dossier="res://art/passages/"
 		joueur.repartir(42)
 		return
+	var charge:=Time.get_ticks_usec()
 	fondu=attente_avant
 	entree=id
 	site="Urbus"
@@ -389,14 +506,76 @@ func vers_urbus(id:int) -> void:
 	vallee=Urbus.new()
 	monde.plateau.suspendre()
 	vallee.construire(self)
+	var lots:=Time.get_ticks_usec()
+	sol_urbus=SolUrbus.new()
+	if sol_urbus.ouvrir(salle,COUCHE):
+		sol_urbus.suivre(vallee.position(id),vallee.position(id))
+	else:
+		push_warning("Secteurs de collision du 002 absents ou invalides. Utilisation des maillages.")
+		sol_urbus=null
+		SolUrbus.troncs_de_secours(salle,COUCHE,plan)
 	_coque(banques.vallee)
+	var ville:=Time.get_ticks_usec()
+	_coque(banques.ouest)
+	var ouest:=Time.get_ticks_usec()
+	_coque(banques.sud)
+	var sud:=Time.get_ticks_usec()
+	_coque(banques.levant)
+	_coque(banques.marome)
+	var marome:=Time.get_ticks_usec()
+	_coque(banques.bassin)
+	_coque(banques.cuvette)
+	var cuvette:=Time.get_ticks_usec()
+	_coque(banques.defile)
+	_coque(banques.foret)
+	var foret:=Time.get_ticks_usec()
+	_coque(banques.chaussee)
+	_coque(banques.mare)
+	_coque(banques.brume)
+	_coque(banques.craie)
+	for cle in ["falun","centre","flanc","terrasses","dunes","sables","talweg","oued","jardin","tranche"]: _coque(banques[cle])
+	_coque(banques.taran)
+	var taran:=Time.get_ticks_usec()
 	lanterne=_foyer("ffe5b6",6.,.94)
 	lanterne.visible=false
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
+	_presenter_vallee(id,depuis_tour_002)
+	entree_vallee_ms={"plan":(lecture-debut)*.001,"banques":(charge-lecture)*.001,
+		"lots":(lots-charge)*.001,"vallee":(ville-lots)*.001,"ouest":(ouest-ville)*.001,
+		"sud":(sud-ouest)*.001,"marome":(marome-sud)*.001,"cuvette":(cuvette-marome)*.001,"foret":(foret-cuvette)*.001,"taran":(taran-foret)*.001,"presentation":(Time.get_ticks_usec()-taran)*.001}
+	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id,"etapes_ms":entree_vallee_ms})
+
+func _presenter_vallee(id:int,depuis_tour_002:bool) -> void:
 	var inclinaison:=.069 if id==Urbus.PLACE else (-.17 if id==Urbus.FALAISE else -.07)
-	joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
+	if id==Urbus.MESA: inclinaison=-.191
+	if id==Urbus.LISIERE: inclinaison=.021
+	if id==Urbus.CASCADE: inclinaison=.213
+	if id==Urbus.SPIRE: inclinaison=.53
+	if id in [Urbus.SAILLIE,Urbus.LEVRE]: inclinaison=.243
+	if id==Urbus.VERGER: inclinaison=.045
+	if id==Urbus.SPIRALE: inclinaison=.135
+	if id==Urbus.REFUGE: inclinaison=.071
+	if id==Urbus.CLOCHER: inclinaison=.124
+	if id==Urbus.PIGEONNIER: inclinaison=.176
+	if id==Urbus.CARRIERE: inclinaison=.062
+	if id==Urbus.AIGUILLES: inclinaison=.384
+	if id==Urbus.CITERNE: inclinaison=-.066
+	if id==Urbus.PUITS: inclinaison=-.078
+	if id==Urbus.AQUEDUC: inclinaison=.117
+	if id==Urbus.SELLE: inclinaison=.254
+	if id==Urbus.OCRES: inclinaison=-.031
+	if id==Urbus.ARC: inclinaison=.34
+	if id==Urbus.REBORD: inclinaison=-.04
+	if id==Urbus.CHUTES: inclinaison=.204
+	if id==Urbus.COL: inclinaison=.098
+	if id==Urbus.RAMPE: inclinaison=.076
+	if id==Urbus.GROTTE: inclinaison=.095
+	if depuis_tour_002:
+		joueur.placer(salle.position+SEUIL_002+AXE_002*4.+Vector3.UP*.061,atan2(.6,.8),-.044,true)
+	else:
+		joueur.placer(salle.position+vallee.position(id),vallee.direction(id),inclinaison,true)
 	regler()
 	suivre(joueur.camera.global_position,Vector3.ZERO,true)
 	jeu.interface.hud.guide=null
@@ -406,17 +585,25 @@ func vers_urbus(id:int) -> void:
 	if id==Urbus.PLACE: avis="Les sept passerelles    ·    M   Carte"
 	if Urbus.PISTES.has(id): avis=Urbus.POINTS[id]+"    ·    Tab   Mini-carte    ·    M   Carte"
 	jeu.interface.hud.avis(avis,5.2)
-	jeu.journal.ecrire("arrivee_002",{"site":site,"repere":id})
 
 func entrer(id:int,n:=1,retour:=false) -> void:
-	var a:Array=SEUILS[id]
+	var autre:=id==Urbus.PARVIS
+	var a:Array=SEUILS[42 if autre else id]
 	var nom:String=a[0]
 	var cle:=nom.to_lower()
 	var d:Dictionary
 	dossier="res://art/passages/"
 	_charger("motifs",true)
-	if n>1:
-		if registre.is_empty(): registre=monde._json("ascension")
+	if autre:
+		if registre.get("format","")!="aincrad.labyrinthe/1": registre=monde._json("labyrinthe")
+		if registre.get("format","")=="aincrad.labyrinthe/1":
+			d=registre.niveaux.get(str(n),{})
+		cle="lab%02d"%n
+		dossier="res://art/ascension/"
+		_charger("parures",true)
+		dossier="res://art/labyrinthe/"
+	elif n>1:
+		if registre.get("format","")!="aincrad.ascension/1": registre=monde._json("ascension")
 		if registre.get("format","")=="aincrad.ascension/1":
 			d=registre.niveaux.get(str(n),{})
 		cle="tour%02d"%n
@@ -426,9 +613,10 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		var index:Dictionary=monde._json("passages")
 		if index.get("format","")=="aincrad.passages/1": d=index.lieux[nom]
 	_charger(cle,true)
-	if not banques.has_all([cle,"motifs"]) or (n>1 and not banques.has("parures")) or d.is_empty():
+	if not banques.has_all([cle,"motifs"]) or ((n>1 or autre) and not banques.has("parures")) or d.is_empty():
 		liberer()
-		joueur.repartir(42 if n>1 else id)
+		if autre: vers_urbus(Urbus.PARVIS)
+		else: joueur.repartir(42 if n>1 else id)
 		jeu.interface.hud.avis("Passage indisponible    ·    Vérifie les fichiers de la promenade")
 		return
 	entree=id
@@ -438,7 +626,7 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	salle=Node3D.new()
 	salle.name=site
 	salle.position=Vector3(plan.centre[0],plan.centre[1],plan.centre[2])
-	if niveau>0: salle.position.y+=position_seuil(id,false).y
+	if niveau>0 and not autre: salle.position.y+=position_seuil(id,false).y
 	add_child(salle)
 	surface=_matiere(false)
 	jour=_matiere(true)
@@ -455,8 +643,8 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	monde.hide()
 	monde.set_process(false)
 	joueur.collision_mask=COUCHE
-	if n>1: monde.plateau.suspendre()
-	if n>1 or retour:
+	if n>1 or autre: monde.plateau.suspendre()
+	if n>1 or retour or autre:
 		_quitter_palier(n,retour)
 	else:
 		var q:=position_seuil(id,true)
@@ -467,10 +655,10 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	suivre(joueur.camera.global_position)
 	jeu.interface.hud.guide=null
 	jeu.son.passage(site,plan)
-	if n==1 and not retour:
+	if n==1 and not retour and not autre:
 		jeu.interface.hud.lieu(plan.nom)
 		jeu.interface.hud.avis("Tab   Mini-carte    ·    M   Plan    ·    L   Lanterne    ·    E   Sortir au seuil",4.6)
-	jeu.journal.ecrire("entree_passage",{"site":site,"niveau":niveau,"repere":id,"retour":retour})
+	jeu.journal.ecrire("entree_passage",{"site":site,"niveau":niveau,"repere":id,"retour":retour,"plateau":2 if autre else 1})
 
 func sortir(id:int) -> void:
 	var d:Array=SEUILS[id]
@@ -485,6 +673,7 @@ func sortir(id:int) -> void:
 	jeu.journal.ecrire("sortie_passage",{"repere":id})
 
 func liberer(en_chaine:=false) -> void:
+	galerie.fermer(self)
 	bascule=-1
 	fondu=.0
 	jeu.interface.hud.voile=.0
@@ -496,6 +685,7 @@ func liberer(en_chaine:=false) -> void:
 	joueur.mobile.environment=null
 	if vallee and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
 	vallee=null
+	sol_urbus=null
 	dossier="res://art/passages/"
 	niveau=0
 	verre=null
@@ -522,18 +712,40 @@ func liberer(en_chaine:=false) -> void:
 		monde.set_process(true)
 		monde.show()
 
+# Toute visée distante, y compris les contrôles de façade, doit charger
+# les cellules traversées avant la requête physique. La galerie est isolée.
+func sonder(rayon:PhysicsRayQueryParameters3D) -> Dictionary:
+	if sol_urbus and not galerie.active():
+		sol_urbus.sonder(rayon.from-salle.position,rayon.to-salle.position)
+	return get_world_3d().direct_space_state.intersect_ray(rayon)
+
 func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	if ecart.is_zero_approx(): return a
 	# Ne pas traverser par mégarde la voûte ou une galerie voisine en vol libre.
 	var dir:=ecart.normalized()
 	var rayon:=PhysicsRayQueryParameters3D.create(a,a+ecart+dir*.24,COUCHE)
-	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
+	var choc:=sonder(rayon)
 	if choc.is_empty(): return a+ecart
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
 	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*30.,COUCHE)
-	var choc:=get_world_3d().direct_space_state.intersect_ray(rayon)
+	var choc:=sonder(rayon)
+	# Certains rayons sur la diagonale exacte de deux triangles manquent
+	# les deux faces. Interpoler seulement entre deux contacts voisins
+	# du même corps ou du même terrain, de hauteur et pente compatibles.
+	if vallee and choc.is_empty():
+		var rive:Dictionary={}
+		for dx in [-.002,.002]:
+			rayon.from=q+Vector3.RIGHT*dx
+			rayon.to=rayon.from-Vector3.UP*30.
+			var voisin:=sonder(rayon)
+			if voisin.is_empty() or voisin.normal.y<.75: return Vector3.INF
+			if not rive.is_empty():
+				if voisin.rid!=rive.rid and not (sol_urbus and sol_urbus.corps.has(voisin.rid) and sol_urbus.corps.has(rive.rid)): return Vector3.INF
+				if absf(voisin.position.y-rive.position.y)>.0036: return Vector3.INF
+				return Vector3(q.x,(voisin.position.y+rive.position.y)*.5+.061,q.z)
+			rive=voisin
 	if choc.is_empty() or choc.normal.y<.75: return Vector3.INF
 	return choc.position+Vector3.UP*.061
 

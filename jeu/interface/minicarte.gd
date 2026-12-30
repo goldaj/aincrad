@@ -112,13 +112,29 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		ici=Vector2.INF
 	if not site.is_empty():
 		var haut:=galerie.sur_crete(p)
-		if ici==position_xz and cap==direction and galerie.trace==afficher_trace and galerie.en_haut==haut: return
+		var vue_locale:=""
+		if site=="Urbus" and galerie.plan.has("plans_urbus"):
+			var locale:Vector3=p-passages.salle.position
+			if passages.galerie.active(): vue_locale="galerie"
+			elif galerie.dans_grotte(locale): vue_locale="grotte"
+			elif locale.y>3.18 and locale.y<12.93 and ((locale.y>9.2 and absf(locale.x-1171.)<4.59 and absf(locale.z-7906.)<3.56) or (absf(locale.x-1167.)<1.15 and locale.z>7908.8 and locale.z<7921.)): vue_locale="chambre"
+			elif locale.x>33.45 and locale.x<52.49 and absf(locale.z)<6.99 and locale.y<14.25: vue_locale="nef"
+		if ici==position_xz and cap==direction and galerie.trace==afficher_trace and galerie.en_haut==haut and galerie.interieur==vue_locale: return
 		ici=position_xz
 		cap=direction
 		fenetre.size=size
 		galerie.size=size
 		galerie.trace=afficher_trace
 		galerie.suivre(ici,cap,niveau,haut)
+		galerie.interieur=vue_locale
+		if not vue_locale.is_empty():
+			var courte:float=71. if vue_locale=="grotte" else 29. if vue_locale=="galerie" else 19.
+			if niveau==2:
+				galerie.ouvrir_plan(vue_locale)
+			else:
+				galerie.pas=(courte if niveau==0 else courte*1.48)/size.x
+				galerie.centre=galerie.ici
+			galerie.queue_redraw()
 		pas=galerie.pas
 		centre=galerie.centre+Vector2(galerie.plan.centre[0],galerie.plan.centre[2])
 		queue_redraw()
@@ -213,10 +229,16 @@ func _legende() -> void:
 	draw_rect(Rect2(7,y-10,23,20),Color(OR,.18))
 	draw_string(police,Vector2(7,y+5),touche,HORIZONTAL_ALIGNMENT_CENTER,23,13,OR)
 	var libelles:=["Rue","Quartier","Vallée"] if site=="Urbus" else ["Galerie","Détour","Plan entier"]
+	if not galerie.interieur.is_empty():
+		var local:Dictionary={"grotte":"Courant","chambre":"Chambre","galerie":"Galerie","nef":"Nef"}
+		libelles=[local[galerie.interieur],"Abords","Plan entier"]
 	if galerie.en_haut: libelles=["Crête","Sept ponts","Vallée"]
 	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
-	var t:="2 km" if m>=1000. else "%d m"%m
+	if not galerie.interieur.is_empty():
+		m=2. if pas*size.x<25. else (5. if pas*size.x<55. else 10.)
+	elif site=="Urbus" and niveau==2: m=1000.
+	var t:=("%d km"%roundi(m*.001)) if m>=1000. else "%d m"%m
 	var fin:=size.x-16.-police.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var debut:=fin-m/pas
 	draw_polyline([Vector2(debut,y-3),Vector2(debut,y+3),Vector2(fin,y+3),Vector2(fin,y-3)],OR,1.6,true)

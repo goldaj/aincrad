@@ -11,7 +11,11 @@ func verifier(c:Node) -> void:
 	joueur.fait.connect(_fait)
 	album="--album" in c.args
 	if "--ascension" in c.args:
-		if album: await _album_tour()
+		if "--labyrinthe" in c.args:
+			if album: await _album_labyrinthe()
+			elif "--annexes" in c.args: await _essai_branches_002()
+			else: await _essai_labyrinthe()
+		elif album: await _album_tour()
 		elif "--raccords" in c.args: await _raccords()
 		elif "--cadence" in c.args and controle.rendu: await _cadence()
 		else: await _essai_tour()
@@ -27,6 +31,7 @@ func verifier(c:Node) -> void:
 		_ok(passages.site=="Urbus" and joueur.is_on_floor() and absf(joueur.position.y-32.)<.08 and cos(joueur.cap)<-.99,"vue_sud")
 		if passages.site=="Urbus":
 			if album: await _album_urbus()
+			elif "--charge" in c.args: await _charge()
 			else: await _route()
 	var noeud:Node3D=passages.salle
 	controle._touche(KEY_R)
@@ -97,6 +102,143 @@ func _assises_colonnes() -> void:
 		if not valide: print(nom," pieds des colonnes ",assises)
 		_ok(valide,"assises_"+nom)
 
+func _parvis_nord() -> void:
+	var origine:Vector3=passages.salle.position
+	var station:Array=passages.plan.stations[7]
+	_ok(Vector2(station[1],station[2]).is_equal_approx(Vector2(6.,-126.)),"repere_colonne")
+	var haut:Vector3=passages.appui(origine+Vector3(station[1],12.,station[2]))
+	_ok(haut.is_finite() and absf(haut.y-origine.y-9.67)<.3,"appui_colonne")
+	var ecarts:=0
+	# Axe et bords de la chaussée V1 de cinq mètres, et ligne de l’ancien socle ouest.
+	for x in [-2.5,0.,2.5,-8.66]:
+		for z in range(-138,-114):
+			var pied:Vector3=passages.appui(origine+Vector3(x,12.,z))
+			if not pied.is_finite() or absf(pied.y-origine.y-3.)>.14 or not joueur.accessible(pied):
+				ecarts+=1
+	_ok(ecarts==0,"chaussee_nord")
+	_ok(passages.lieu(origine+Vector3(0.,3.,-126.))==station[0],"nom_colonne")
+
+func _charge() -> void:
+	# La vallée est déjà passée une fois par le menu. Trois réouvertures
+	# sans le fondu, suivies du même déplacement entre la falaise et Urbus.
+	for tour in 3:
+		var ancien:Node3D=passages.salle
+		passages.liberer()
+		await _attendre(2)
+		_ok(not is_instance_valid(ancien) and passages.banques.is_empty() and passages.sol_urbus==null,"decharge_"+str(tour))
+		var debut:=Time.get_ticks_usec()
+		passages.vers_urbus(201)
+		var attente:=Time.get_ticks_usec()-debut
+		var v=passages.vallee
+		var prets:=0
+		var utiles:=0
+		for t:Array in v.couvert:
+			for m:MultiMeshInstance3D in [t[2],t[3]]:
+				if m and m.multimesh: prets+=1
+				if m and m.visible and m.multimesh: utiles+=1
+		for champ in v.champs:
+			if champ.dessin.multimesh: prets+=1
+			if champ.dessin.visible and champ.dessin.multimesh: utiles+=1
+		var dt:=PackedFloat32Array()
+		var depart:=Vector3(917.,1.7,-367.)
+		var fin:=Vector3(0.,1.7,149.)
+		for i in 200:
+			var q:=depart.lerp(fin,i/199.)
+			var instant:=Time.get_ticks_usec()
+			v.suivre(q)
+			dt.append(.001*(Time.get_ticks_usec()-instant))
+		dt.sort()
+		v.suivre(joueur.position-passages.salle.position)
+		var echantillon:={"ouverture_ms":.001*attente,"lots":v.couvert.size(),"prets":prets,"visibles":utiles,
+				"suivi_ms":dt[100],"p95_ms":dt[189],"pic_ms":dt[-1]}
+		echantillon["etapes_ms"]=passages.entree_vallee_ms
+		_ok(passages.sol_urbus!=null,"contacts_charges_"+str(tour))
+		if passages.sol_urbus:
+			var sol:Dictionary=passages.sol_urbus.bilan()
+			echantillon["sol"]=sol
+			_ok(sol.secteurs>0 and sol.triangles<sol.total*.25,"contacts_debut_"+str(tour))
+		var cle:="ouverture_002_"+str(tour)
+		print(cle," ",echantillon)
+		controle.mesures[cle]=echantillon
+		_ok(utiles>0 and prets>=utiles and _memoire_001(),cle)
+		await _attendre(4)
+	_portees_vallee()
+	_equivalence()
+
+func _pailles(v:RefCounted,lire_poses:bool) -> int:
+	# La liste de référence suit l'ordre d'insertion des petites parcelles.
+	# Lire les transformations rendues, y compris les groupes en lisière.
+	var essais:=0
+	for champ in v.champs:
+		var image:MultiMesh=champ.dessin.multimesh
+		var n:=0
+		for morceau:Array in champ.parcelles:
+			if not morceau[2]: continue
+			for pose:Transform3D in morceau[1]:
+				if not image or n>=image.instance_count: return -1
+				if lire_poses and not pose.is_equal_approx(image.get_instance_transform(n)): return -1
+				n+=1
+		if (n>0)!=champ.dessin.visible: return -1
+		if image and (n!=image.instance_count or image.mesh!=champ.modele): return -1
+		essais+=n
+	return essais
+
+func _equivalence() -> void:
+	# Référence indépendante : recalculer tous les seuils à chaque pas
+	# et comparer les lots réellement préparés, y compris au demi-tour.
+	var v=passages.vallee
+	var origine:=Vector3(917.,32.,-403.)
+	var derniere:=Vector3.INF
+	var actifs:=PackedByteArray()
+	actifs.resize(v.couvert.size())
+	var erreurs:=0
+	var examens:=0
+	var brins:=0
+	# Le serveur factice renvoie une identité à la lecture des poses.
+	# Contrôler alors les effectifs et le modèle. Le rendu relit chaque axe.
+	var lire_poses:=DisplayServer.get_name()!="headless"
+	var opt:Dictionary=jeu.profil.donnees.duplicate()
+	for profil in [350.,750.,1800.,float(Portees.SANS_LIMITE)]:
+		opt.horizon=profil
+		opt.detail=120 if profil==750. else Portees.SELON_PROFIL
+		v.regler(passages,opt)
+		derniere=v.vue
+		for i in actifs.size(): actifs[i]=int(v.couvert[i][2].visible)
+		var seuils:=[v.portee,v.herbes,v.detail,v.lianes]
+		for i in 97:
+			var u:=float(48-abs(i-48))/48.
+			var q:=origine.lerp(Vector3(-376.,4.7,81.),u)
+			q+=Vector3(13.*sin(.26*i),42.*sin(.296*i),13.*cos(.28*i))
+			if i==11 or i==68: q=derniere+Vector3(1.,0.,.3)
+			if i==24: q=Vector3(17.,4.,398.)
+			if i==39: q=Vector3(-830.,-2.,1130.)
+			if i==81: q=Vector3(-1210.,11.,427.)
+			v.suivre(q)
+			if derniere.distance_squared_to(q)>=16.: derniere=q
+			for j in actifs.size():
+				var t:Array=v.couvert[j]
+				var d:=derniere.distance_to(derniere.clamp(t[0],t[1]))
+				var seuil:float=seuils[t[4]]
+				if actifs[j]: seuil+=7.
+				var pres:bool=d<=v.portee and d<=seuil
+				var loin:bool=d<=v.portee and not pres
+				actifs[j]=int(pres)
+				var juste:bool=t[2].visible==pres
+				if not t[5].is_empty(): juste=juste and (t[2].multimesh!=null)==pres
+				if t[3]: juste=juste and t[3].visible==loin and (t[3].multimesh!=null)==loin
+				if t[6]: juste=juste and t[7][2]==loin
+				if not juste: erreurs+=1
+				examens+=1
+			if i in [0,11,24,39,40,47,68,81,96]:
+				var nb:=_pailles(v,lire_poses)
+				if nb<0: erreurs+=1
+				else: brins+=nb
+	_ok(brins>0,"transformations_paille" if lire_poses else "effectifs_paille")
+	controle.mesures["relais_002"]={"examens":examens,"erreurs":erreurs,"pailles":brins,"poses_lues":lire_poses,"champs":v.champs.size()}
+	print("relais_002 ",controle.mesures["relais_002"])
+	_ok(erreurs==0 and examens>0,"equivalence_relais")
+	passages.regler()
+
 func _portees_vallee() -> void:
 	# Sondage en lecture seule du profil. Vérifier les deux représentations
 	# dans la même image de physique, sans enregistrer le réglage temporaire.
@@ -112,14 +254,16 @@ func _portees_vallee() -> void:
 	v.regler(passages,opt)
 	v.suivre(origine)
 	for t:Array in v.couvert:
-		if not t[3]: continue
+		if not t[3] and not t[6]: continue
+		var distant:bool=t[7][2] if t[6] else t[3].visible
 		var distance:=origine.distance_to(origine.clamp(t[0],t[1]))
 		var seuil:float=[v.portee,v.herbes,v.detail,v.lianes][t[4]]
 		if distance<seuil and not t[2].visible: juste=false
 		if distance>seuil+7. and t[2].visible: juste=false
-		if t[2].visible==t[3].visible: juste=false
+		# L'extrémité du vallon peut être au-delà des 1 800 m.
+		if distant!=(distance<=v.portee and not t[2].visible): juste=false
 		if t[2].visible: proches+=1
-		else: loin+=1
+		elif distant: loin+=1
 	_ok(juste and loin>0 and proches>0,"relais_des_plantations")
 	opt.horizon=Portees.SANS_LIMITE
 	opt.detail=Portees.JUSQU_AU_BOUT
@@ -127,7 +271,7 @@ func _portees_vallee() -> void:
 	v.regler(passages,opt)
 	var plein:=true
 	for t:Array in v.couvert:
-		if not t[2].visible or (t[3] and t[3].visible): plein=false
+		if not t[2].visible or (t[3] and t[3].visible) or (t[6] and t[7][2]): plein=false
 	_ok(plein,"portee_max")
 	passages.regler()
 
@@ -177,6 +321,7 @@ func _raccords() -> void:
 		await _attendre(12)
 		_ok(passages.vallee!=null and _memoire_001(),"vallee")
 		if i==0:
+			_parvis_nord()
 			_portees_vallee()
 			_regard(Vector3.LEFT,.126)
 			await _verifier_halte()
@@ -263,6 +408,8 @@ func _angle(nom:String,q:Vector3,cible:Vector3,angle:float) -> void:
 	var pose:Vector3=passages.salle.position+q+Vector3.UP*.068
 	joueur.placer(pose,atan2(q.x-cible.x,q.z-cible.z),angle,true)
 	await _attendre(8)
+	if nom.begins_with("lab_"):
+		_ok(joueur.is_on_floor() and joueur.position.distance_to(pose)<.19 and joueur.accessible(joueur.position),"pose_"+nom)
 	await controle._photo("tour_"+nom)
 
 func _album_tour() -> void:
@@ -336,6 +483,222 @@ func _album_tour() -> void:
 	controle._touche(KEY_M)
 	Engine.max_fps=0
 
+func _essai_branches_002() -> void:
+	# La rotonde de montée relie les branches par le sol, autour de la volée.
+	# La ligne d'axe de la V1 se termine au centre de l'escalier.
+	jeu._repere(42)
+	Engine.max_fps=0
+	for n in range(1,21):
+		ident="branches_002_%02d"%n
+		if passages.actif(): passages.liberer(true)
+		passages.entrer(222,n)
+		await _attendre(11)
+		var d:Dictionary=passages.plan
+		if not passages.tour_002():
+			_ok(false,"volume")
+			return
+		var centre:=Vector2.ZERO
+		var axe:=Vector2.ZERO
+		if n<20:
+			var vol:Array=d.escaliers[0]
+			centre=Vector2(vol[0],vol[1])
+			axe=Vector2(vol[2],vol[3])
+		var essais:=0
+		var erreurs:=0
+		var detours:=0
+		for k in d.annexes.size():
+			var points:Array[Vector2]=[]
+			for a:Array in d.annexes[k]: points.append(Vector2(a[0],a[1]))
+			if n<20 and (points.front()==centre or points.back()==centre):
+				if points.front()==centre: points.reverse()
+				points.pop_back()
+				var lateral:=Vector2(-axe.y,axe.x)
+				if (points.back()-centre).dot(lateral)<0.: lateral=-lateral
+				if (points.back()-centre).dot(axe)>10.:
+					points.append(centre+axe*5.926)
+					points.append(centre+axe*5.926+lateral*3.054)
+				points.append(centre+lateral*3.054)
+				points.append(centre-axe*6.28+lateral*3.054)
+				points.append(centre-axe*6.28)
+				detours+=1
+			for i in points.size()-1:
+				var count:=ceili(points[i].distance_to(points[i+1])/.585)
+				for j in count+1:
+					var v:=points[i].lerp(points[i+1],float(j)/count)
+					var but:Vector3=passages.salle.position+Vector3(v.x,0.,v.y)
+					var sol:Vector3=passages.appui(but+Vector3.UP*.708)
+					essais+=1
+					if not sol.is_finite() or absf(sol.y-but.y)>.117 or not joueur.accessible(sol):
+						if erreurs<4: print(ident," annexe ",k," but ",v," appui ",sol-passages.salle.position)
+						erreurs+=1
+		controle.mesures[ident]={"sondes":essais,"defauts":erreurs,"detours":detours,"branches":d.annexes.size()}
+		print(ident," ",controle.mesures[ident])
+		_ok(essais>0 and erreurs==0,"libres")
+
+func _album_labyrinthe() -> void:
+	ident="album_labyrinthe"
+	jeu._repere(42)
+	Engine.max_fps=0
+	jeu.interface.hide()
+	for n in range(1,21):
+		if "--sommet" in controle.args and n<20: continue
+		passages.liberer(true)
+		passages.entrer(222,n)
+		await _attendre(10)
+		var d:Dictionary=passages.plan
+		_ok(passages.tour_002() and passages.niveau==n and passages.banques.size()==3,"plan_%02d"%n)
+		if not passages.tour_002(): return
+		if n==1:
+			await _angle("lab_entree",Vector3(-72.6,0.,-96.8),Vector3(-54.,0.,-72.),.049)
+			await _angle("lab_coude",Vector3(-60.,0.,-80.),Vector3(-54.,0.,-72.),.042)
+			await _angle("lab_retour",Vector3(-54.,0.,-72.),Vector3(-75.,0.,-100.),.02)
+		if n<20:
+			var station:Array=d.stations[1]
+			var q:=Vector3(station[1],0.,station[2])
+			var travee:Array=d.axe[d.axe.size()-4]
+			var pied:=Vector3(travee[0],0.,travee[1])
+			var vue:=Vector3(d.haut[0],0.,d.haut[1])
+			var recul:Vector3=(pied-vue).normalized()
+			await _angle("lab_repos_%02d"%n,q+Vector3(-1.1,0.,3.91),q+Vector3(1.,0.,-1.),.094)
+			await _angle("lab_montee_%02d"%n,pied+recul*3.,vue,.337)
+			if n in [1,3,6,9,13,16,19]:
+				await _angle("lab_inverse_%02d"%n,vue+Vector3.UP*4.6,pied,-.288)
+		else:
+			for t:Array in [
+				["vantaux",-43.8,0.,-58.4,0.,0.,.128],
+				["vasque",-39.46,0.,-39.64,-40.11,-44.,.137],
+				["vantail",-35.63,0.,-43.34,-41.,-49.,.126],
+				["crosse",-24.43,0.,-50.12,-20.,-62.,.382],
+				["decale_g",-30.8,0.,-36.9,-39.6,-52.8,.141],
+				["decale_d",-26.8,0.,-39.9,-39.6,-52.8,.141],
+				["apres_porte",-28.8,0.,-38.4,-39.6,-52.8,.141],
+				["arene",-22.,0.,-27.,0.,0.,.081],
+				["frise",-31.,0.,-30.,-11.,-54.,.26],
+				["marqueterie",8.,0.,-12.,0.,0.,-.127],
+				["couronnement",0.,0.,0.,-18.,-24.,.51],
+				["entree_vue_centre",0.,0.,0.,-39.6,-52.8,.075],
+				["vers_escalier",0.,0.,-48.,0.,-66.,.106],
+				["galerie",.12,0.,-89.,0.,-116.,.029],
+				["depart_racines",0.,0.,-116.,17.,-114.,.116],
+				["porte_racines",-5.,12.51,-115.892,1.67,-116.,.173],
+				["bois_noueux",-1.1,12.58,-116.,1.67,-116.,.349],
+				["ecorce",-2.5,12.56,-117.13,1.67,-116.,.252],
+				["charniere",-2.5,12.56,-114.87,1.67,-116.,.252],
+				["vers_arene",0.,12.6,-116.,-21.,-113.8,.037],
+				["repos",25.,0.,87.,80.,48.,.116]]:
+				await _angle("lab_"+t[0],Vector3(t[1],t[2],t[3]),Vector3(t[4],0.,t[5]),t[6])
+			for i in [78,150,222]:
+				await _angle("lab_quart_%d"%i,Vector3(d.axe[i][0],d.cotes[i],d.axe[i][1]),Vector3(d.axe[i+8][0],0.,d.axe[i+8][1]),.101)
+			await _angle("lab_seuil",Vector3(0.,12.6,-116.),Vector3(1.7,0.,-116.),.248)
+		if n in [1,3,20]:
+			jeu.interface.show()
+			controle._touche(KEY_TAB)
+			await _attendre(5)
+			await controle._photo("tour_lab_mini_%02d"%n)
+			controle._touche(KEY_TAB)
+			controle._touche(KEY_M)
+			await _attendre(7)
+			_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(222),"carte_%d"%n)
+			await controle._photo("tour_lab_plan_%02d"%n)
+			controle._touche(KEY_M)
+			Engine.max_fps=0
+			jeu.interface.hide()
+			await _attendre(5)
+	jeu.interface.show()
+
+func _essai_labyrinthe() -> void:
+	var debut:=1
+	for arg in controle.args:
+		if arg.begins_with("--depuis="): debut=clampi(arg.get_slice("=",1).to_int(),1,20)
+	ident="labyrinthe"
+	if debut==1:
+		jeu._repere(222)
+		Engine.max_fps=0
+		await _attendre(17)
+		var parvis:Node3D=passages.salle
+		var but:Vector3=parvis.position+Vector3(2247.4,0.,8123.2)
+		for point:Array in passages.plan.pistes.corne.slice(-8):
+			if not await _suivre(parvis.position+Vector3(point[0],point[2],point[1])):
+				_ok(false,"approche")
+				return
+		_ok(await _suivre(but) and passages.trouver()==passages.PARVIS,"devant")
+		var ici:Vector3=joueur.position
+		controle._touche(KEY_E)
+		await _attendre_seuil()
+		_ok(passages.tour_002() and passages.niveau==1 and passages.vallee==null and _memoire_001() and joueur.position.distance_to(ici)<.139 and not is_instance_valid(parvis),"vestibule")
+	else:
+		jeu._repere(42)
+		passages.entrer(222,debut)
+		Engine.max_fps=0
+		await _attendre(15)
+	for sens in [1,-1]:
+		var liste:=range(debut,21) if sens==1 else range(20,debut-1,-1)
+		for n:int in liste:
+			ident="lab_%02d_%s"%[n,"aller" if sens>0 else "retour"]
+			var cle:="lab%02d"%n
+			var valide:bool=passages.tour_002() and passages.niveau==n and passages.banques.has_all([cle,"motifs","parures"]) and passages.banques.size()==3 and _memoire_001()
+			_ok(valide,"niveau")
+			if not valide:
+				print("Banques ",passages.banques.keys()," au ",passages.niveau)
+				return
+			var ancien:Node3D=passages.salle
+			var d:Dictionary=passages.plan
+			if n in [1,9,20]:
+				controle._touche(KEY_TAB)
+				await controle._images(3)
+				_ok(jeu.interface.mini.galerie.plan.nom==d.nom,"mini")
+				controle._touche(KEY_TAB)
+				controle._touche(KEY_M)
+				_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(222),"carte")
+				controle._touche(KEY_M)
+				Engine.max_fps=0
+			var depart:float=joueur.distance
+			var chocs:int=joueur.nbr_collisions
+			max_pas=0.
+			perdus=0
+			rattrapages=0
+			var ecart:=0.
+			for i in range(1,d.axe.size()):
+				var j:int=i if sens>0 else d.axe.size()-1-i
+				var t:Array=d.axe[j]
+				var q:=ancien.position+Vector3(t[0],d.cotes[j],t[1])
+				if not await _suivre(q):
+					_ok(false,"arret_%d"%j)
+					return
+				ecart=maxf(ecart,absf(joueur.position.y-q.y))
+				if n==20 and j in [6,78,150,222,294]:
+					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
+					controle._touche(KEY_M)
+					var attendu:=3+int((j-6)/72.)
+					_ok(jeu.interface.carte.accent==attendu and passages.lieu(joueur.position)==d.stations[attendu][0],"orientation_%d"%j)
+					controle._touche(KEY_M)
+					Engine.max_fps=0
+			var m:={"distance":joueur.distance-depart,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"ecart":ecart}
+			controle.mesures[ident]=m
+			print(ident," ",m)
+			_ok(m.distance>=d.longueur*.98 and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
+			if sens>0 and n==20:
+				_ok(passages.trouver()==passages.RACINES and absf(joueur.position.y-100.)<.1,"haut")
+				controle._touche(KEY_E)
+				await _attendre(22)
+				_ok(passages.niveau==20 and passages.tour_002(),"borne_003")
+				await _verifier_halte()
+				_ok(passages.tour_002() and passages.halte.lire().lieu=="002.tour","halte_haute")
+				continue
+			if n==debut and sens<0 and debut>1: return
+			var prevu:int=passages.MONTEE if sens>0 else passages.DESCENTE
+			if passages.trouver()!=prevu:
+				_ok(false,"palier")
+				return
+			var ici:Vector3=joueur.position
+			if sens<0 and n==1: controle._pad(JOY_BUTTON_B)
+			else: controle._touche(KEY_E)
+			await _attendre_seuil()
+			_ok(not is_instance_valid(ancien) and joueur.position.distance_to(ici)<.154 and joueur.is_on_floor(),"aplomb")
+			if n==1 and sens<0:
+				_ok(passages.vallee!=null and passages.site=="Urbus" and not passages.banques.has("lab01") and _memoire_001(),"retour")
+				if not await _suivre(passages.salle.position+Vector3(2245.,0.,8120.)): _ok(false,"sortie")
+
 func _essai_tour() -> void:
 	var debut:=1
 	for arg in controle.args:
@@ -406,7 +769,111 @@ func _essai_tour() -> void:
 			else:
 				_ok(joueur.position.distance_to(position)<.151 and joueur.is_on_floor(),"aplomb")
 
+func _toitures() -> void:
+	# Sondages à mi-pente depuis le ciel. La pente de certaines maisons
+	# interdit la pose par G, tester la géométrie indépendamment de ce choix.
+	var total:=0
+	var ecarts:=0
+	var pire:=0.
+	var poses:=0
+	var centre:Vector3=passages.salle.position
+	for nom:String in passages.plan.motifs:
+		if not nom.begins_with("Maison") and not nom.begins_with("Echoppe"): continue
+		var i:=int(nom.right(1))
+		var h:=6.15+.21*(i%4)
+		var toit:=2.64+.32*(i%3)
+		var pente:=(toit+.365)/5.57
+		for t:Array in passages.plan.motifs[nom]:
+			var u:=Vector3(cos(t[3]),0.,sin(t[3]))
+			for s in [-1,1]:
+				total+=1
+				var p:Vector3=centre+Vector3(t[0],t[1],t[2])+u*(s*1.41*t[4])
+				var niveau:float=p.y+t[5]*(h+toit+.152-1.41*pente+.1205*sqrt(1.+pente*pente))
+				var rayon:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*18.,p,passages.COUCHE)
+				var trouve:Dictionary=passages.sonder(rayon)
+				if trouve.is_empty():
+					ecarts+=1
+					continue
+				var erreur:=absf(trouve.position.y-niveau)
+				pire=maxf(pire,erreur)
+				if erreur>.06: ecarts+=1
+				if trouve.normal.y>=.75: poses+=1
+	controle.mesures["toits"]={"rampants":total,"ecart_m":pire,"ecarts":ecarts,"pente_admise":poses}
+	print("Toitures ",controle.mesures["toits"])
+	_ok(total>220 and ecarts==0,"rampants")
+	var libres:=0
+	for x in [-2.49,2.49]:
+		var depart:=centre+Vector3(x,4.27,1.3)
+		var rayon:=PhysicsRayQueryParameters3D.create(depart,depart-Vector3.BACK*2.6,passages.COUCHE)
+		if passages.sonder(rayon).is_empty(): libres+=1
+	_ok(libres==2,"arche_cinq_metres")
+
+func _cloches() -> void:
+	var v=passages.vallee
+	var audio:bool=v.cloches.size()==2
+	if audio:
+		for i in 2:
+			var source:AudioStreamPlayer3D=v.cloches[i]
+			var t:Array=passages.plan.cloches[i]
+			audio=audio and source.stream!=null and source.stream==jeu.son.cloche.stream
+			audio=audio and source.get_parent()==passages.salle and source.position.distance_to(Vector3(t[0],t[1],t[2]))<.01
+	_ok(audio,"sources_cloches")
+	if not audio: return
+	var opt:Dictionary=jeu.profil.donnees.duplicate()
+	opt.soir=0.
+	v.regler(passages,opt)
+	var proche:=Vector3(67.7,3.67,26.74)
+	v._clochers(proche,1000)
+	_ok(v.attente<0 and not v.sonnee,"jour_calme")
+	opt.soir=1.
+	v.regler(passages,opt)
+	v._clochers(Vector3(917.,32.,-403.),3000)
+	_ok(v.attente<0 and not v.sonnee,"hors_ville")
+	v._clochers(proche,8000)
+	v._clochers(proche,9649)
+	_ok(not v.sonnee and v.attente>0,"avant_sonnerie")
+	v._clochers(proche,9650)
+	_ok(v.sonnee and v.cloches[0].playing and not v.cloches[1].playing,"premier_clocher")
+	v._clochers(proche,12749)
+	_ok(not v.cloches[1].playing and v.reponse>=0,"delai_cloches")
+	v._clochers(proche,12750)
+	_ok(v.reponse<0 and v.cloches[1].playing,"second_clocher")
+	for source in v.cloches: source.stop()
+	v._clochers(proche,42000)
+	_ok(v.sonnee and not v.cloches[0].playing and not v.cloches[1].playing,"une_seule_fois")
+	opt.soir=0.
+	v.regler(passages,opt)
+	_ok(not v.sonnee and v.reponse<0 and v.attente<0,"retour_jour")
+	passages.regler()
+
+func _poser_sur_toit() -> void:
+	var pose:Array=passages.plan.motifs.Maison3[0]
+	var u:=Vector3(cos(pose[3]),0.,sin(pose[3]))
+	var q:Vector3=passages.salle.position+Vector3(pose[0],pose[1]+18.,pose[2])+u*(1.41*pose[4])
+	# Le rayon central touche le rampant, mais la capsule y chevauche
+	# la lucarne. En aval du même faîtage, le second essai reste dégagé.
+	var lucarne:Vector3=passages.appui(q)
+	_ok(lucarne.is_finite() and not joueur.accessible(lucarne),"reserve_lucarne")
+	q+=u.cross(Vector3.UP)*(2.18*pose[6])
+	var sol:Vector3=passages.appui(q)
+	var cible_libre:bool=sol.is_finite() and joueur.accessible(sol)
+	controle._touche(KEY_F)
+	await _attendre(4)
+	joueur.mobile.global_position=q
+	await _attendre(3)
+	controle._touche(KEY_G)
+	await _attendre(15)
+	print("Toit ouest ",{"appui":sol,"libre":cible_libre,"vol":joueur.libre,"sol":joueur.is_on_floor(),"pied":joueur.position})
+	_ok(sol.is_finite() and not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(sol)<.141,"pose_toiture_ouest")
+	if joueur.libre: controle._touche(KEY_F)
+
 func _route() -> void:
+	_parvis_nord()
+	_toitures()
+	_cloches()
+	if "--urbus" in controle.args and "--toits" in controle.args:
+		await _poser_sur_toit()
+		return
 	max_pas=0.
 	perdus=0
 	rattrapages=0
@@ -438,6 +905,9 @@ func _route() -> void:
 	controle.mesures["urbus_marche"]={"distance":distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
 	print("Urbus ",controle.mesures.urbus_marche)
 	_ok(distance>d.longueur*1.98 and joueur.nbr_collisions==chocs and rattrapages==0 and max_pas<.11 and perdus<10,"aller_retour")
+	# L'ascension repart à pied du battant. La visite indépendante de
+	# la ville se termine, elle, sur la pente de la toiture ouest.
+	if "--urbus" in controle.args: await _poser_sur_toit()
 
 const VUES_002=[
 	["seuil",915.31,32,-403,942,-403,-.233],
@@ -470,7 +940,8 @@ const VUES_002=[
 	["patisserie",-52.,3,-46.,-58.,-46.,.116],
 	["comptoir",-55.33,3,-47.6,-58.,-46.,-.073],
 	["charrette",-1.26,0,71.9,-6.66,66.94,-.056],
-	["colonne",-.37,3,-119.6,-8.66,-129.,.156],
+	["colonne",-2.29,3,-116.6,6.,-126.,.156],
+	["colonne_retour",-.4,3,-136.8,6.,-126.,.156],
 	["quartier",-29.71,3,-6.,-38.,-20.,.189],
 	["auberge",65.,3,17.,70.,35.,.122],
 	["terrasse",67.7,2.,26.74,70.1,30.5,.126],
@@ -478,6 +949,14 @@ const VUES_002=[
 	["pomme",-5.49,0.,89.51,-8.,88.36,-.188],
 	["gateau",-56.23,3.,-46.91,-57.45,-46.68,-.316],
 	["arcades",0.,3.,-17.41,4.,19.,.157],
+	["haut_pont",-.14,40.,.15,-41.,-127.,-.27],
+	["haut_est",22.91,40.,-34.165,30.,0.,-.521],
+	["porche_sud",0.,0.,163.,0.,148.,.288],
+	["contre_allee",0.,0.,140.,0.,32.,.025],
+	["vitrail_haut",21.,3.,-4.,35.,-6.,.703],
+	["nord",0.,3.,-105.,0.,-145.,.123],
+	["seuil_ouest",-154.,3.,.91,-142.,.2,.36],
+	["seuil_est",136.,3.,-.98,150.,0.,.31],
 	["toits",-11.53,40,-32,-53,-141,-.38],
 ]
 

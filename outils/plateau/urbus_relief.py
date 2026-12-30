@@ -53,6 +53,22 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
             (0.023, 1.021, melange(ocre, 0.88), ROC),
             (0.057, 0.955, melange(ocre, 1.206), ROC),
         ]
+    # Les grandes tables ont des assises intermédiaires et une coiffe
+    # subhorizontale. Les pendages des petits blocs ne passent pas à l'échelle.
+    table = hauteur > 17
+    if table:
+        h0 = faille * 0.53
+        strates[4:4] = [
+            (h0 - 0.038, 0.972, melange(ocre, 1.21), ROC),
+            (h0, 0.926, melange(ocre, 0.81), ROC),
+            (h0 + 0.013, 0.985, melange(ocre, 0.95), ROC),
+        ]
+        h1 = 0.5 * (faille + t)
+        strates[-4:-4] = [
+            (h1, 0.956, melange(ocre, 0.95), ROC),
+            (h1 + 0.038, 0.857, melange(ocre, 0.77), ROC),
+            (h1 + 0.057, 0.924, melange(ocre, 1.22), ROC),
+        ]
     precedent = dessous
     fruit = erosion.uniform(0.05, 0.241) if hauteur > 2.2 else erosion.uniform(0.13, 0.41)
     devers = u * erosion.uniform(-0.234, 0.23) + v * erosion.uniform(-0.166, 0.212)
@@ -60,6 +76,9 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
         etage = []
         for d, pente, cassure in points:
             k = e + h * (cassure - fruit) + erosion.uniform(-0.042, 0.035)
+            if table:
+                k = max(k+0.033*h, 0.583)
+                pente *= 0.094 + 0.207 * (1.-h)
             etage.append(
                 p + d * k + devers * h * rayon + Y * hauteur * (h + pente + erosion.uniform(-0.008, 0.008))
             )
@@ -72,6 +91,8 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
         precedent = etage
         if h == t + 0.07:
             levre = etage
+    if hauteur > 4.2:
+        g.plan.setdefault("eperons", []).append([[round(q.x, 2), round(q.z, 2)] for q in levre])
     haut = p + Y * hauteur + devers * rayon
     for i in range(n):
         a, b = precedent[i - 1], precedent[i]
@@ -83,6 +104,15 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
         if hauteur >= 3.4 and (b - a).length > 1.63 and r.random() < 0.42:
             f = atan2(q.z - haut.z, q.x - haut.x)
             bord = levre[i - 1].lerp(levre[i], 0.5)
+            if table:
+                # Départ des tiges pris dans la lèvre, sous un tapis de mousse.
+                axe = (levre[i]-levre[i-1]).normalized()
+                bord -= radial(f) * .18
+                for j in range(-2,3):
+                    tige = bord + axe * (.293*j)
+                    o.boule(tige - Y*.109, (.443,.292,.433), "778a3a", MOUSSE, 7, 4)
+                g.poser("Retombee"+str(i%3),bord-Y*.107,f,(.81,erosion.uniform(.57,1.04),.67))
+                continue
             if erosion.random() < 0.54:
                 g.poser("Corniche" + str(i % 3), bord - Y * 0.25, f - pi / 2, (0.77, 0.85, 0.891))
                 bord += radial(f) * 0.828
@@ -90,6 +120,8 @@ def gradin(g, o, r, x, z, rayon, hauteur, angle):
         elif r.random() < 0.68:
             g.poser("HerbesRive" + str(i % 3), q - Y * 0.047, i * 2.39, r.uniform(0.62, 1.43))
     if (x, z) in [
+        (964, -344),
+        (973, -350),
         (968, -408),
         (981, -397),
         (999, -398),
@@ -170,6 +202,15 @@ def versants(g):
         (990, -400, 2.67, 1.32, 0.52),
         (1026, -347, 6.43, 4.06, 1.27),
         (1012, -354, 4.28, 1.46, 1.13),
+        # Dent orientale. Depuis le premier pas la découpe haute cadre la
+        # prairie sur la gauche. Le sentier de la vallée reste à découvert.
+        (964, -344, 10.8, 29.7, -0.51),
+        (973, -350, 8.8, 33.25, 0.18),
+        (976, -342, 7.9, 22.65, 1.12),
+        (958, -351, 6.7, 13.2, -0.68),
+        (955, -343, 4.3, 5.51, 1.33),
+        (965, -336, 6.1, 8.7, 0.91),
+        (964, -357, 4.1, 6.08, 0.22),
     ):
         gradin(g, o, Random(231795 + x * 67 + z * 17), x, z, d, h, a)
     r = Random(739613)

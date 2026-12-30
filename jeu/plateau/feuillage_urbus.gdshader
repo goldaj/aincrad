@@ -11,9 +11,15 @@ varying flat float semence;
 
 void vertex() {
 	// Le pied d'une touffe reste solidaire de sa propre parcelle.
+	semence=fract(sin(dot(MODEL_MATRIX[3].xz,vec2(16.432,39.184)))*486.17);
+	// La souche et la cime partagent cette déformation aux deux distances.
+	// L'inclinaison commence au-dessus des contacts du joueur.
+	float hauteur=smoothstep(1.95,6.6,VERTEX.y);
+	float pente=semence-.5;
+	VERTEX.xz*=vec2(1.+.32*pente*hauteur,1.-.21*pente*hauteur);
+	VERTEX.xz+=hauteur*vec2(pente,.437*sin(semence*38.71));
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	pousse=monde-MODEL_MATRIX[3].xyz;
-	semence=fract(sin(dot(MODEL_MATRIX[3].xz,vec2(16.432,39.184)))*486.17);
 	couche=round(UV2.x);
 	if(couche>=46.) {
 		float vague=TIME*1.561+monde.x*.314+monde.z*.412;
@@ -38,7 +44,13 @@ void fragment() {
 		float lichen=smoothstep(.552,.84,.56*marbre+.62*grain)*mousse;
 		base=mix(base,vec3(.132,.162,.047),lichen*.81);
 		base*=.517+3.362*dot(peau.albedo,vec3(.28,.564,.156));
-		cavite=.31+.69*peau.cavite;
+		// Écorce qui se creuse le long du fil et noircit au collet.
+		vec2 ruban=vec2(dot(monde.xz,vec2(.79,.62))*3.6,monde.y*.31);
+		float liege=texture(bruit,ruban+.064*grain).r;
+		float fente=1.-smoothstep(.187,.421,.78*liege+.22*marbre);
+		float collet=1.-smoothstep(.034,.65+.21*marbre,pousse.y);
+		base*=1.+proche*(.234*(liege-.44)-.49*fente)-.348*collet;
+		cavite=(.31+.69*peau.cavite)*(1.-.51*collet-.25*fente);
 		vec3 u=cross(n,vec3(.0,1.,.0));
 		if(length(u)>.01) {
 			u=normalize(u);
@@ -52,7 +64,12 @@ void fragment() {
 		vec3 feuille=normalize(n+vec3(.0,.47,.0));
 		n=normalize(mix(axe,feuille,.336+.166*proche));
 		vec3 ton=mix(vec3(.82,.942,1.043),vec3(1.121,1.075,.747),semence);
-		base*=fleur?vec3(1.176,1.101,1.05):ton;
+		base*=fleur?vec3(1.105,1.036,1.023):ton;
+		float cime=smoothstep(1.7,3.54,pousse.y);
+		float trouee=smoothstep(.372,.79,.53*marbre+.36*grain+.23*semence);
+		vec3 bord=mix(vec3(.701,.823,.968),vec3(1.178,1.137,.798),trouee);
+		float ombre=1.-smoothstep(.08,.51,pousse.y);
+		base*=mix(vec3(1.-ombre*.4),bord,cime);
 		base*=.634+.454*marbre+.163*grain+.174*max(.0,n.y);
 		float nervure=smoothstep(.33,.712,.64*grain+.482*marbre);
 		base*=1.+proche*(nervure-.4)*.343;

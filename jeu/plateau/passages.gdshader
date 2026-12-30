@@ -6,12 +6,19 @@ uniform int lieu=0;
 uniform float soir=0.;
 uniform bool ouverture=false;
 uniform bool salle_du_trone=false;
+uniform bool arene_002=false;
+uniform float vent_roseaux=0.;
 varying vec3 monde;
 varying flat float couche;
 
 void vertex() {
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	couche=round(UV2.x);
+	if (vent_roseaux>0. && (couche==46. || couche==47.)) {
+		float vague=sin(dot(monde.xz,vec2(.41,.216))+TIME*1.63);
+		float rafale=.742+.264*sin(dot(monde.xz,vec2(.066,-.092))+TIME*.747);
+		VERTEX.xz+=vent_roseaux*clamp(UV2.y,0.,1.)*rafale*vec2(.172*vague,.087*sin(monde.z*.82+TIME*2.07));
+	}
 	if (couche==26.) {
 		float k=sin(TIME*4.83+monde.x*3.59+monde.z*2.71);
 		float pointe=clamp(UV2.y,0.,1.);
@@ -77,6 +84,23 @@ void fragment() {
 		teinte*=.19+.23*regard;
 		rug=.217;
 		brillant=.327;
+	} else if (couche==6. && lieu<0 && distance(monde.xz,vec2(160.,3930.))<94.) {
+		// Verres de Taran. Le numéro de baie est constant sur une face,
+		// y compris lorsqu’elle partage le mur avec une autre boutique.
+		float variante=fract(round(UV2.y*16.)*.0625);
+		float ouverte=1.-step(4.95,UV2.y);
+		float cadre=1.-smoothstep(.0,.11,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+		float interieur=clamp(.19+.32*marbre+.55*UV.y,0.,1.);
+		float incidence=clamp(1.-abs(dot(NORMAL,VIEW)),0.,1.);
+		vec3 azur=mix(vec3(.019,.046,.048),vec3(.096,.174,.198),interieur);
+		vec3 verre=mix(azur,teinte*.52,.31)+vec3(.23,.29,.315)*incidence*incidence;
+		float lumiere=smoothstep(.15,.83,soir)*ouverte*step(.114,variante);
+		float voile=.76+.216*interieur+.22*variation-.317*cadre;
+		vec3 chaud=mix(vec3(.942,.257,.031),vec3(1.,.576,.174),.37*interieur+variante);
+		teinte=mix(verre,chaud*.43,lumiere);
+		emission=voile*lumiere*chaud*(.81+1.6*variante);
+		brillant=.74;
+		rug=.187+.14*grain;
 	} else if (couche==6.) {
 		// Lit de galets vu au travers des rides. Le miroir s'éclaircit vers
 		// la rive en suivant la forme de la poche, sans carrelage de vagues.
@@ -288,6 +312,46 @@ void fragment() {
 			if (couche==9.) emission+=teinte*.214;
 			if (couche==25.) emission+=teinte*.146;
 			rug=min(rug,.354+.113*grain);
+		}
+	}
+	// Jour diffus de l'oculus et de la corniche, avec le reflet large de l'anneau
+	// au sol. Sa portée n'est pas liée à l'activation des petites lampes proches.
+	if(arene_002) {
+		vec2 local=monde.xz-vec2(1320.,4270.);
+		float rayon=length(local);
+		float y=monde.y-87.4;
+		if(rayon<66.38 && couche!=7. && couche!=26.) {
+			float au_bord=smoothstep(48.,61.,rayon);
+			float front=max(0.,dot(n.xz,-local/max(.1,rayon)));
+			vec3 indirect=vec3(.132,.195,.272)*(.42+.74*front+.24*abs(n.y));
+			indirect+=vec3(.274,.166,.064)*au_bord*(.16+.84*smoothstep(2.,9.2,y));
+			emission+=teinte*indirect;
+			if(n.y>.79 && y<.21) {
+				vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
+				float proj=length(local+r.xz*(12.2/max(.075,r.y)));
+				float flou=.85+1.85*grain;
+				float reflet=1.-smoothstep(.2,flou+.7,abs(proj-9.78));
+				reflet+=.97*(1.-smoothstep(2.,4.5+flou,proj));
+				float halo=1.-smoothstep(4.,25.,rayon);
+				float filet=1.-smoothstep(0.,7.4,abs(rayon-32.51));
+				emission+=vec3(.44,.84,.96)*reflet*(.041+.105*marbre);
+				emission+=teinte*vec3(.75,.92,1.)*(.46*halo+.14*filet);
+				rug=min(rug,.28+.16*marbre);
+			}
+			if(couche==9. || couche==23.) emission+=teinte*(.198+.106*marbre);
+			if(couche==25.) emission+=teinte*vec3(.11,.18,.21);
+		}
+	}
+	if(lieu<0 && distance(monde.xz,vec2(160.,3930.))<94.) {
+		if(couche==7.) emission*=.358+2.42*soir;
+		// Éclat des réverbères sur les outils et griffures du métal poli.
+		if(couche==42. && distance(monde.xz,vec2(182.,3916.))<4.) {
+			vec3 r=reflect(normalize(monde-CAMERA_POSITION_WORLD),n);
+			vec3 feu=normalize(vec3(188.153,6.86,3909.608)-monde);
+			float reflet=pow(clamp(dot(r,feu),0.,1.),13.);
+			emission+=vec3(.923,.478,.189)*soir*(.086+.28*max(dot(n,feu),0.)+1.635*reflet);
+			rug=.156+.148*grain;
+			metal=.676;
 		}
 	}
 	vec3 perturbe=axe*relief.x+up*relief.y;
