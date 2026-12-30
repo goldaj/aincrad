@@ -42,6 +42,9 @@ Le [dossier de direction artistique](sources/direction-artistique.md) met en reg
 
 ## Deux réseaux de circulation distincts
 
+**Cartographie par les joueurs :** le récit de la Fille de la rosée matinale attribue à Kirito la communication de cartes des secteurs praticables du labyrinthe, et décrit l'importance de cette activité même pour un joueur solitaire (exemplaire F2, p. 190 du lecteur, p. 189 imprimée). [Relecture](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-185192). Cela atteste des cartes produites à l'intérieur du récit ; ces pages ne reproduisent aucune carte et ne garantissent pas la couverture de chaque étage. À distinguer des cartes d'interface des jeux et des plans reconstitués du projet.
+
+
 ```mermaid
 flowchart LR
   A["Plateau inférieur"] --> B["Tour et labyrinthe"]
