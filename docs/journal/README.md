@@ -913,6 +913,14 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 - **Assistant** — Livre les [deux archives 0.7.0](../plateau/essais.md#distribution-windows) et le jeu corrigé au même emplacement. Indique les 14 fermetures réussies (dix séries de captures et quatre profils), les 467 contrôles du parcours continu dans les deux versions, les 138 contrôles complémentaires du 002 et la vérification des 14 fichiers installés. Les [origines des lieux](../plateau/passages.md#la-forêt-des-trois-troncs) distinguent les formes inventées et les documents disponibles. La vérification en casque physique reste ouverte.
 
+### Des trois troncs aux canaux du quatrième plateau · 30 décembre 2026
+
+Séance de la promenade 3D. Heure exacte du message indisponible. Échanges accessibles conservés localement, interventions résumées ici dans leur ordre propre.
+
+- **Utilisateur** — Après le 003, réaliser le 004. Estime la qualité en retrait par rapport au premier étage. Demande de rendre la fabrication réutilisable en relevant la qualité, de mobiliser les ressources fournies et de soigner les cadrages emblématiques comme au 001.
+- **Assistant** — Ouvre `decors/004-rovia` depuis `d810014`. Prend en charge dans cette copie le moteur des passages, la carte, le déplacement, les haltes, les contrôles, les décors et la livraison du 004 après intégration du 003. Les travaux documentaires et les cartes en cours gardent leur historique distinct.
+- **Assistant** — Témoin Windows 0.7.0. Contrôler les secteurs du 001, les accès des trois premières tours et leur restitution. Pour la [V1 du 004](../cartes/004-v1/README.md), vérifier les deux sens à la porte de la barque, les 35 repères, les trajets terrestres et sur l’eau, les vingt plans et les retours. Corriger toute rupture, perte de position ou erreur de plateau. Examiner séparément l’aspect des lieux à hauteur de marche et depuis l’eau, les abords et les contrechamps. Le [fonds de référence](../../outils/README.md#cadrer-un-lieu-emblématique) à `9e53f27` ne classe aucune image au 004.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
