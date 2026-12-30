@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**201 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**202 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -1966,6 +1966,18 @@ Le guide décrit des maisons rapprochées à tuiles rouges, souvent à deux ou t
 **Limite** — Marten est classée dans la rubrique du 59ᵉ, contrairement au roman. Le nombre de niveaux demeure indicatif.
 
 **Contrôle** — [SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [S1 · 05, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep05) · [S1 · 06, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep06) · [D204](../divergences.md#d204)
+
+### F204 · Auberge proche du portail et animation du soir
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · texte<br>
+[Infinite Online, chapitre 28](https://syosetu.org/novel/100615/31.html) · [chapitre 32](https://syosetu.org/novel/100615/35.html)
+
+Le premier passage (ch. 28) distingue la grande rue, les restaurants, commerces et atelier de couture ; le second (ch. 32) décrit les éclairages de rue et de maisons au crépuscule et situe une auberge près du portail. L'auberge n'est pas formellement identifiée au logement de la série principale.
+
+**Usage proposé** — Comparer la lisibilité nocturne d'un parcours vers l'hébergement, en distinguant les commerces des ouvertures éclairées.<br>
+**Limite** — Fiction crossover, extrait ciblé lu le 30 décembre 2026, hors canon. La rue vide dans une scène est circonstancielle ; aucune distance, orientation, adresse de boutique ou continuité entre les passages n'est donnée. Ne pas déduire une implantation. Licence non vérifiée, liens seuls.
+
+**Contrôle** — [Fiche 057](../../etages/057.md) : le café près du portail est attesté séparément ; les arcades et baies de l'animé ne confirment pas cette variante d'auberge.
 
 [Retour aux étages](#accès-par-étage)
 

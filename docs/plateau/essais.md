@@ -2,6 +2,21 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les huit maisons de métier · 30 décembre 2026
+
+**Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
+
+| Vérification PC | Observation |
+|---|---|
+| Volume au profil Équilibré | 587 contrôles sans écart. 8 seuils, 19 sols répartis dans les maisons, 11 volées, 77 repères et 145 cadrages. Les hauteurs des deux volées de chaque maison à trois niveaux sont indépendantes. |
+| Jeu complet, 30 Hz de simulation, `--cadre=tout` | 1 191 contrôles sans écart sur 1 653,23 m à pied. Vérification des pages d’adresses et du changement d’onglet, entrée, mini-carte, parcours aller-retour, reprise après le vol, sortie et restitution du secteur. |
+| Forward+ Équilibré en 1 280 × 720 | Façades, vues depuis chaque seuil, arrière et côtés des volumes, plans et détails à hauteur des yeux. Contre-épreuve nocturne sans lanterne portative à la librairie et chez le dinandier. |
+| Contrôle court commun avec les plans | 202 vérifications sans écart. |
+
+**Corrections après examen.** Le soleil du planétaire masquait les montures. Le recul et la luminance ont changé. La cuisson, les tresses et les parois nues du fournil ont été reprises. Le volet du drapier occultait les tissus du balcon. Le tour du potier était hors champ dans la vue de l’argile. Dans la librairie, l’appui de la table basse était perpendiculaire au plateau. Chez le primeur, le nouveau pot imposait un détour que le premier parcours coupait. Le cuivre a retrouvé ses reflets et les lanternes suspendues leurs couleurs. À l’échoppe d’épices, le premier essai groupé a rencontré une impasse entre l’estrade et le pied de l’escalier. En raccourcissant le support et en le rapprochant de la façade, on passe de 0,24 à 1,17 m libres entre les deux emprises. Le trajet d’essai emprunte le passage ainsi rouvert.
+
+**Portée.** Le rapprochement porte ici sur la vitrine existante et son revers. Les plans fournis ne documentent pas l’intérieur de ces huit maisons. Les distances cumulent les deux sens et les reprises d’allée. Le pas de simulation ne mesure pas les performances. Aucun essai physique au casque ni mesure Ultra ou Max. Validation du propriétaire à venir sur ces pièces. La 0.7.0 installée reste antérieure à ces travaux.
+
 ## Armurerie et magasin d’occasion · 30 décembre 2026
 
 **Décision à vérifier.** Les [deux devantures du 001](passages.md#armurerie-des-petites-rues) doivent rester reconnaissables depuis la rue et depuis le comptoir. Conserver une allée traversante dans la brocante et une vue oblique dégagée sur les armes croisées. Lot `decors/001-interieurs` issu de `41fb65bb`. Changements limités au 001, à ses outils, à ses banques de porches et à sa documentation. Les modèles se refont avec [les commandes des intérieurs](../../outils/README.md#ouvrir-un-intérieur-du-001).

@@ -27,6 +27,14 @@ RECETTES = {
     "auberge": ("Auberge001", "interieur_auberge"),
     "armurerie": ("Armurerie001", "interieur_armurerie"),
     "occasion": ("Occasion001", "interieur_occasion"),
+    "horloger": ("Horloger001", "interieur_horloger"),
+    "boulanger": ("Boulanger001", "interieur_boulanger"),
+    "drapier": ("Drapier001", "interieur_drapier"),
+    "potier": ("Potier001", "interieur_potier"),
+    "libraire": ("Libraire001", "interieur_libraire"),
+    "primeur": ("Primeur001", "interieur_primeur"),
+    "cuivres": ("Cuivres001", "interieur_cuivres"),
+    "epices": ("Epices001", "interieur_epices"),
 }
 
 

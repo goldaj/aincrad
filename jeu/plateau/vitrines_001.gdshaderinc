@@ -3,15 +3,17 @@
 uniform vec4 dimensions_rue;
 uniform vec4 rythme_rue;
 uniform ivec4 jours_rue;
+uniform ivec2 jours_hauts;
+uniform vec3 echelle_rue=vec3(1.);
 uniform vec3 foyer_rue;
 
-float montant_rue(float u,float hauteur,float recul,vec2 rythme,int masque){
+float montant_rue(float u,float hauteur,float recul,vec2 rythme,int masque,float largeur){
 	float phase=u/rythme.y+(rythme.x-1.)*.5;
 	int i=int(round(phase));
 	if(i<0||i>=int(rythme.x)||(masque&(1<<i))==0)return 0.;
 	vec2 q=vec2((phase-float(i))*rythme.y,hauteur);
 	float ep=.024+.037*recul;
-	float limite=max(abs(q.x)-min(.661,.211*rythme.y),abs(q.y)-.683);
+	float limite=max(abs(q.x)-min(.661*largeur,.211*rythme.y),abs(q.y)-.683);
 	float fer=min(abs(q.x),abs(q.y-.157));
 	return (1.-smoothstep(-.012,ep,limite))*(.36+.64*smoothstep(.0,.028+.586*ep,fer));
 }
@@ -19,16 +21,18 @@ float montant_rue(float u,float hauteur,float recul,vec2 rythme,int masque){
 void vitrine(float type,vec3 p,float jour,vec3 vue,vec3 n,float grain,float veine,inout vec3 c,inout vec3 e,inout float met,inout float rug){
 	if(dimensions_rue.x<=.0)return;
 	bool haut=p.y>=dimensions_rue.z-.021;
-	float niveau=haut?dimensions_rue.z:.0;
-	float y=p.y-niveau;
+	bool dernier=dimensions_rue.w>.0&&p.y>=dimensions_rue.w-.021;
+	float niveau=dernier?dimensions_rue.w:(haut?dimensions_rue.z:.0);
+	float y=(p.y-niveau)/echelle_rue.y;
 	float axe=haut?1.548:1.937;
 	float facade=abs(p.z+.23);
 	float gauche=abs(p.x+dimensions_rue.x-.211);
 	float cote=abs(abs(p.x)-dimensions_rue.x+.211);
 	float fond=abs(p.z+dimensions_rue.y-.37);
 	vec3 rayon=vec3(-.669,.722,1.);
-	float ligne=montant_rue(p.x+facade*rayon.x,y+facade*rayon.y-axe,facade,rythme_rue.xy,haut?jours_rue.y:jours_rue.x);
-	float lateral=montant_rue(p.z+dimensions_rue.y*.5+gauche/(-rayon.x),y+gauche*(rayon.y/-rayon.x)-axe,gauche,rythme_rue.zw,haut?jours_rue.w:jours_rue.z);
+	ivec2 masque=dernier?jours_hauts:(haut?jours_rue.yw:jours_rue.xz);
+	float ligne=montant_rue(p.x+facade*rayon.x,y+facade*rayon.y/echelle_rue.y-axe,facade,rythme_rue.xy,masque.x,echelle_rue.x);
+	float lateral=montant_rue(p.z+dimensions_rue.y*.5+gauche/(-rayon.x),y+gauche*(rayon.y/-rayon.x)/echelle_rue.y-axe,gauche,rythme_rue.zw,masque.y,echelle_rue.z);
 	vec3 aube=vec3(.497,.726,.911);
 	vec3 soleil_rue=mix(vec3(.958,.281,.066),vec3(1.,.839,.588),jour);
 	float tache=max(ligne,lateral)*clamp(dot(n,normalize(rayon)),.0,1.);
