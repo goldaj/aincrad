@@ -121,6 +121,18 @@ Les [ramures du 005](../../jeu/plateau/ramure_karluin.gdshader) conservent les b
 3. Premier tirage avec 77 arbres supplémentaires et 978 aménagements. Deux séries de 49 et 55 contrôles d’image. `--karluin --trajets --rues --voies=3,cuvette,cote_nord,rue_31,rue_32,rue_33,rue_34,rue_35,rue_36,rue_37,rue_38,rue_39,rue_40,rue_41,rue_42,rue_43,bascule,chevalement,veranda,cafe,halle0,halle1,halle2,halle3,halle4,filons,verrier,lac` donne 87 contrôles sans écart sur 28 trajets dans les deux sens, 16 715,70 m cumulés. Aucun choc ni manque d’appui. Contrôle distinct des vues des axes, encore dégagées aux entrées.
 
 
+### Câblerie du 005 · 30 décembre 2026
+
+Le fichier `karluin_cable.py` donne les mêmes points à la gorge du maillage dans `TransportDuMinerai005.blend`, au plan et au mouvement dans `treuil_005.gd`. Les [courbes par distance](https://docs.godotengine.org/en/stable/tutorials/math/beziers_and_curves.html) et le [suivi sur une boucle](https://docs.godotengine.org/en/stable/classes/class_pathfollow3d.html) ont servi à régler la vitesse en mètres par seconde. L'[orientation de la base](https://docs.godotengine.org/en/stable/tutorials/3d/using_transforms.html) permet de garder les suspentes verticales dans les pentes et d'incliner le godet en gare. Le petit balancement est animé. La chute suit la pesanteur à partir de la lèvre, sans calcul de stock.
+
+- Dans la copie de raccord au 004, `--karluin --trajets --voies=quai,depot,tambour,bascule` a révélé deux extrémités de collision au-dessus du tablier. Après réduction des fûts sous les lames, 15/15, sans arrêt ni perte d'appui.
+- En rendu isolé, `--karluin --vues=657,658,659,610,653,654,611,612,655,656 --revers --carte --album` a donné 145/145, avec les vues latérales et les retours du café et du grenier. Les vues des pentes en direction du carreau montrent des dégagements à reprendre.
+- En mouvement, `--karluin --vues=659 --bennes --album` a donné 32/32 avant la reprise de l'alimentation basse. Sur 3 493 pas réguliers répartis sur 520,418 m, l'écart maximal entre la corde et le pas demandé reste sous 0,12 mm. Sous l'enveloppe du godet pendant le demi-tour, le quai garde 3,297 m de hauteur libre. Le pas est mesuré dans le jeu sur une boucle, sans déduire une précision du relevé de l'œuvre.
+
+
+La seconde passe de la câblerie ajoute l'alimentation par goulotte au tambour. Avec `--karluin --vues=657 --bennes --album`, les six phases du déversement depuis le quai, quatre vues en vol à hauteur du godet, les deux charges, la libération de la banque mobile et la restitution de la Cité donnent 40/40. Il s'agit du contrôle de l'éditeur Windows en bureau isolé, sans casque.
+
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

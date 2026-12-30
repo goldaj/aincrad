@@ -2,6 +2,8 @@ extends "res://plateau/secteurs_hauts.gd"
 ## Les galeries du 005 occupent le même repère que le sol de la ville.
 ## Le chemin de ronde et la porte haute n'écrasent pas le dédale inférieur.
 const SEUIL=601
+const Treuil=preload("res://plateau/treuil_005.gd")
+var transport:Treuil
 const PARVIS=618
 const HAUT=620
 const RAYON=4840.
@@ -332,8 +334,12 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				objet.queue_free()
 				volumes.erase(cle)
 				parent.banques.erase(cle)
+				if cle=="telepherique":
+					transport=null
+					parent.banques.erase("suspentes")
 		elif not volumes.has(cle):
 			parent._preparer(cle)
+			if cle=="telepherique" and capture: parent._preparer("suspentes")
 			attente.append(cle)
 	for cle:String in attente:
 		parent._charger(cle,true)
@@ -359,6 +365,12 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				visible.name=nom
 				if nom.begins_with("Nappe"):
 					visible.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if cle=="telepherique" and capture:
+			parent._charger("suspentes",true)
+			if not parent.banques.has("suspentes"): continue
+			transport=Treuil.new()
+			bati.add_child(transport)
+			transport.installer(plan.cable_005,parent.banques.suspentes,enduit)
 	if capture:
 		for groupe:Node3D in volumes.values():
 			for m in groupe.get_children():

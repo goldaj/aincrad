@@ -500,6 +500,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 22 h 08** — Ajoute les [cinq halles, les vergers et les métiers](../plateau/passages.md#les-cours-de-la-mine). Relit le mobilier depuis l’intérieur et le côté rue, replace les caisses et la vaisselle. Les traversées acceptent la première répartition des cours. À l’arrivée par le sud, décide d’essayer un câble à minerai entre le bas et la galerie de pesage, invention du projet.
 
 
+- **Assistant, 22 h 25 UTC** — La branche du 005 prolonge la pesée vers une gare en bois. Trois nouveaux départs 657 à 659. Le transport des minerais et ses deux quais sont des inventions. Contrôle du mouvement, du gabarit et des retours au sol dans la copie de raccord. Les collisions des poteaux ont été recoupées sous le tablier. La vue d'en haut motive une passe sur les rues de Mananarena.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

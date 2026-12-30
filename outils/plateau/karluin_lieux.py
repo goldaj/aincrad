@@ -8,6 +8,7 @@ from math import dist, hypot
 from pathlib import Path
 from karluin_tunnel import bifurcations, relier
 from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
+from karluin_cable import acces
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -98,6 +99,12 @@ AUTRES = [
      "Au revers de la vitrine, les pâtisseries sèchent près de l’âtre. La seconde porte ouvre sur les tables à l’ombre de la galerie."),
     ("veranda","La galerie du café",(144.438,21.78,-77.177,142.036,-76.02,-.331),
      "Sous les rayures des bannes, les dernières tables dominent la pente. La sortie à l’est rejoint les maisons du gradin supérieur."),
+    ("retour_cable","Le tambour de la mine",(-12.931,9.,48.361,-5.923,36.768,.648),
+     "Le câble plonge entre les maisons, au bord du puits de mine. Les bennes vides tournent sous le grand tambour de fonte."),
+    ("quai","Le quai du minerai",(-31.997,53.4,278.012,-5.923,36.768,-.13),
+     "Près de la galerie de pesage, un pont rejoint la gare haute. Le long des deux câbles, les bennes montent depuis le carreau et repartent vers le puits."),
+    ("poulie","La poulie de renvoi",(-36.71,53.4,282.13,-31.626,285.57,.412),
+     "Les bennes basculent à la hauteur du réservoir de cuivre. Au-delà des poulies, les poids du grenier attendent la prochaine pesée."),
 ]
 
 
@@ -121,6 +128,7 @@ def parcours(d):
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
     fosse(d,ajouter)
+    acces(d,ajouter)
     ajouter("bascule",30.785,[(-43.,273.),(-29.,273.),(-12.,273.),(-7.,273.),
              (10.,273.),(14.3,273.),(14.3,276.),(14.3,284.8),(14.3,287.25),
              (10.,287.25),(-3.,287.25),(-7.3,287.25),(-7.3,271.061),(.38,271.061)])

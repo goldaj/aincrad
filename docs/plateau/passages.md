@@ -839,6 +839,13 @@ Les cinq [halles de la couronne](../../sources/plateau/HallesDeLaCouronne005.ble
 Les [plantations](../../sources/plateau/OrangersEtSorbiers005.blend), les [fonderies, appentis, treilles et îlots de travail](../../sources/plateau/CoursDeLaMine005.blend) sont un dessin du projet. Les tubes des fours, les grilles, le stockage des bois et des ballots donnent une activité lisible aux arrières des maisons. Garder la place des recettes et des dessertes pour d’éventuels usages. Les dépôts de charbon et les fourneaux servent de décor. Les couleurs, les essences et les métiers n’ajoutent aucun constat au registre de lecture.
 
 
+### De la gorge du puits à la trémie
+
+Projet du 005, dans le prolongement de la pesée. Depuis le grenier, le passage de côté mène à une seconde charpente à 53,40 m, au-dessus des dernières maisons. Des lanternes conduisent à la roue de cuivre. S'avancer jusqu'à la balustrade pour voir les deux flèches du câble sur le fond de la mine, puis longer le garde-corps à gauche. Dans le virage haut, les bennes pivotent au-dessus du réservoir. Un tour du tambour inférieur permet de retrouver ces mêmes bennes à vide. Les trois départs 657 à 659 donnent accès au pied du tambour, au quai et à la roue.
+
+Le bourg, le puits et le café viennent de la [fiche 005](../../etages/005.md). Le transport, son implantation, l'écart de niveau, la mise en scène du travail et les structures sont des inventions. La V1 et les connaissances documentaires restent inchangées. Les pendules sont hors de portée d'un piéton. Les poutres fixes délimitent les passages. Le câble ne donne pas accès à la cabine d'une remontée. La liaison avec la tour demeure indépendante du mécanisme.
+
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

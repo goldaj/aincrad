@@ -8,8 +8,9 @@ const GROUPES={
 	"Logis":[42,43,44,6],
 	"Galeries":[30,31,32,33,34],
 	"Tunnel":[35,36,37,38,39,40,41],
-	"Bourg":[8,52,53,9,10,11,54,55],
+	"Bourg":[8,9,10,11,54,55],
 	"Mine":[45,46,47,48,49,50,51],
+	"Câble":[52,53,57,58,56],
 	"Prés":[12,13,25],
 	"Occident":[21,26,22],
 	"Orient":[24,23,14],
@@ -61,6 +62,8 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 	var p:Dictionary=c.plan
 	if not sous and c.pas<5.:
 		Plan.bandeaux(c,p.detours.bascule,maxf(1.81,2.7/c.pas),Color("efbb77"))
+		Plan.bandeaux(c,p.detours.quai,maxf(1.81,2.7/c.pas),Color("efbb77"))
+		Plan.bandeaux(c,p.levee_005,maxf(.974,1.71/c.pas),Color("774936"))
 		Plan.bandeaux(c,p.detours.cafe,maxf(1.36,2.1/c.pas),Color("eda169"))
 	if sous:
 		var lac:Vector2=c.localiser(Vector2(p.bassin[0],p.bassin[1]))

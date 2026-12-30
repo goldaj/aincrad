@@ -21,6 +21,7 @@ SCENES_005 = {
     "verger": "OrangersEtSorbiers005",
     "halles": "HallesDeLaCouronne005",
     "cours": "CoursDeLaMine005",
+    "porteur": "TransportDuMinerai005",
 }
 
 

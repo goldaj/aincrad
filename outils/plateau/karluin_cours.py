@@ -7,6 +7,7 @@ la silhouette des toitures sur les deux premières couronnes.
 from karluin_verger import *
 from karluin_parcelles import Emprise
 from karluin_gradins import axes, placer as gradins
+from karluin_cable import position, AXES
 from karluin_mine import PLANCHES
 
 OSSATURE="poutres"
@@ -426,6 +427,11 @@ def proteger(relief):
             d=e*.5+1.673
             s.reserver(Emprise(x+u.x*d,z+u.z*d,w+.923,4.421,a,"devanture"))
     s.reserver(Emprise(145.,-82.12,26.,22.475,0.,"café"))
+    for t in AXES[:-1]:
+        x,z=position(t)
+        s.reserver(Emprise(x,z,8.74 if t==.0 else 6.43,8.29 if t==.0 else 6.126,.0,"pylône"))
+    s.reserver(Emprise(-32.47,284.28,18.,17.,.0,"quai"))
+    s.reserver(Emprise(-29.,281.12,46.,30.,.0,"galerie"))
     for j in range(31,44): s.rue(plan["annexes"][j],6.172 if j>=39 else 6.562)
     for t in axes(plan)[8:]: s.rue(t,8.571)
     for nom,t in plan["detours"].items():

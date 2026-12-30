@@ -4,6 +4,7 @@ var regard_bas:=.0
 var largeur_profil:=.0
 var accroupi:=0
 var etroit:=0
+const Treuil=preload("res://plateau/treuil_005.gd")
 
 func _mesurer_etroit() -> void:
 	var p:Vector3=joueur.position
@@ -47,6 +48,7 @@ func verifier(c:Node) -> void:
 	_ok(passages.ruines!=null and _memoire_001(),"arrivee")
 	if passages.ruines:
 		if "--porte" in c.args: await _forteresse()
+		elif "--bennes" in c.args: await _bennes()
 		elif "--trajets" in c.args: await _routes()
 		elif "--echantillons" in c.args: await _paysages()
 		else: await _reperes(ids)
@@ -96,6 +98,72 @@ func _onglets_005(id:int) -> void:
 	if album: await controle._photo("plan_local_005")
 	ui.vue_urbus.pressed.emit()
 	_ok(ui.carte.pas>5.,"echelle_plateau")
+
+func _bennes() -> void:
+	ident="cable_005"
+	var t:Treuil=passages.ruines.transport
+	_ok(t!=null,"gare")
+	if not t: return
+	var avant:=t.avance
+	await _attendre(11)
+	_ok(t.avance>avant and t.vitesse>2.4,"mouvement")
+	t.set_process(false)
+	var d:Dictionary=passages.plan.cable_005
+	_ok(absf(t.longueur-d.jalons[-1])<.083 and t.poulies.size()==2 and t.bennes.size()==14,"dimensions")
+	t.defiler(.0)
+	var origine:=t.bennes[0].position
+	var angle:=t.poulies[0].basis
+	var derniere:=origine
+	var ecart:=.0
+	var plus_bas:=INF
+	var plein:=true
+	var vide:=true
+	var copeaux:=0
+	var alimentation:=0
+	var n:=ceili(t.longueur/.149)
+	for k in range(1,n+1):
+		var s:=t.longueur*k/n
+		t.defiler(s)
+		var pose:=t.bennes[0].transform
+		ecart=maxf(ecart,absf(derniere.distance_to(pose.origin)-t.longueur/n))
+		derniere=pose.origin
+		if s<t.jalons[0]: plein=plein and t.charges[0].visible
+		if s>t.jalons[1] and s<t.jalons[2]: vide=vide and not t.charges[0].visible
+		if s>=t.jalons[0] and s<=t.jalons[1]:
+			var boite:MeshInstance3D=t.pivots[0].get_child(0)
+			var bas:AABB=(pose*t.pivots[0].transform)*boite.get_aabb()
+			plus_bas=minf(plus_bas,bas.position.y-53.4)
+			for morceau in t.minerai:
+				if morceau.visible: copeaux+=1
+		if s>=t.jalons[2]:
+			for morceau in t.arrivee:
+				if morceau.visible: alimentation+=1
+	_ok(plein and vide and copeaux>40 and alimentation>21,"chargement")
+	_ok(plus_bas>2.6,"gabarit_quai")
+	_ok(origine.distance_to(derniere)<.011 and ecart<.004,"parcours")
+	_ok(not t.poulies[0].basis.is_equal_approx(angle) and t.poulies[0].basis.is_equal_approx(t.poulies[1].basis),"poulies")
+	controle.mesures["bennes"]={"longueur":t.longueur,"ecart":ecart,"passage":plus_bas,"pas":n,"chute":copeaux}
+	print("Transport ",controle.mesures.bennes)
+	if album:
+		for etape in [.031,.294,.437,.502,.59,.907]:
+			t.defiler(lerpf(t.jalons[0],t.jalons[1],etape))
+			ident="minerai_%03d"%roundi(etape*1000.)
+			await _a_pied(Vector3(-35.742,54.1,284.28),Vector3(3.,.0,2.),NAN,Vector3(-32.68,57.069,287.041))
+		ident="chemin_du_cable"
+		t.defiler(t.jalons[0]-12.37)
+		await _a_pied(Vector3(-31.997,54.1,278.012),Vector3(26.,.0,-231.),-.15)
+		for etape in [.373,.471,.526,.617]:
+			t.defiler(lerpf(t.jalons[2],t.jalons[3],etape))
+			ident="godet_%03d"%roundi(etape*1000.)
+			await _survoler(ident,Vector3(-2.861,28.781,32.055),Vector3(-5.747,28.903,34.205))
+			_ok(joueur.libre,"camera")
+		controle._touche(KEY_F)
+		await _attendre(8)
+	jeu._repere(601)
+	await _attendre(18)
+	if passages.ruines.portee<3100.:
+		_ok(not is_instance_valid(t) and not passages.banques.has("suspentes"),"restitution")
+
 
 func _forteresse() -> void:
 	ident="porte_005"
