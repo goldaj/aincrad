@@ -117,22 +117,27 @@ def mousse(g):
 
 def eau_vive(o,h,largeur,delta,r):
     """Le ruban rejoint la corniche, s'avance vers le bassin puis se disperse."""
-    n=21
+    n=36
+    phase=r.random()*tau
     def q(t,u):
         y=h*(1.-t)
-        x=(u-.5)*largeur*(.769+t*.527)*(.865+.137*sin(1.72*t+.772))+sin(3.43*t)*.11
-        z=delta*sqrt(t)+.118*cos(u*tau*2.7+t*.195)-(.044+u*.066)*t
+        x=(u-.5)*largeur*(.894+t*.397)*(.911+.091*sin(1.72*t+.772))+sin(3.43*t)*.052
+        # Un nez de cascade légèrement arrondi avance jusqu'au-delà du
+        # rebord du promontoire. Les irrégularités suivent le courant.
+        z=delta*sqrt(t)+.029*cos(u*tau*2.7+t*.344+phase)-(.012+u*.032)*t
+        x+=.021*t*sin(t*4.181+phase)+.014*(.5-u)*sin(phase+t*7.1)
+        if t<.02: z-=.233
         return point(x,y,z),(u,h*t)
     for j in range(n):
-        for i in range(6):
-            pts=[q((j+a)/n,(i+b)/6) for a,b in [(0,0),(1,0),(1,1),(0,1)]]
+        for i in range(12):
+            pts=[q((j+a)/n,(i+b)/12) for a,b in [(0,0),(1,0),(1,1),(0,1)]]
             o.face([p[0] for p in pts],"9ad5ec",PLEIN,[p[1] for p in pts])
 
 
 def remise(g):
     for i in range(4):
         o=g.lot("torrents","Cascade%d"%i,"Nappes",True)
-        eau_vive(o,1.,1.,.909,g.r)
+        eau_vive(o,1.,1.,[.956,1.,.927,.969][i],Random(9401+i))
         g.ajouter("torrents",o)
     o=g.lot("torrents","EcumePlaque","Remous",True)
     pale(o,X*0.,X,-Z,2.,2.,"cef7fd",uv=[(0.,0.),(1.,0.),(1.,1.),(0.,1.)])
@@ -154,9 +159,9 @@ def rideau(g,p,a,h,largeur,jet,r,son=True):
     q=p+avant*jet
     g.pose("torrents","Cascade%d"%r.randrange(4),p-Y*.176,a-pi*.5,(largeur,h+.31,jet))
     for j in range(3):
-        t=q+u*largeur*(j-1)*.44
+        t=q+u*largeur*(j-1)*.382
         g.pose("torrents","EcumePlaque",t+Y*(.037+j*.021),a+.752*j,(largeur*.94,1.,largeur*1.251))
-        g.pose("torrents","Brumisation",t+Y*(.369+.1*j),a+1.23*j,(largeur*.943,.671+largeur*.527,largeur*.951))
+        g.pose("torrents","Brumisation",t+Y*(.369+.1*j),a+1.23*j,(largeur*.817,.519+largeur*.348,largeur*.751))
     if son: g.source(q+Y*.24,1.52*largeur+4.,-7.5)
 
 
@@ -167,10 +172,10 @@ def groupe(g,q,a,e,r,plantes=True,basalte=False):
     g.pose("pierres","Falaise%d"%r.randrange(6 if basalte else 0,9 if basalte else 6),q,a-pi*.5,e)
     if not plantes: return
     # Voûte de fougères et bouquet inférieur à deux profondeurs distinctes.
-    sommet=q+Y*(h*.947)+v*d*.4
+    sommet=q+Y*(h*.941)+v*d*.32
     for j in range(max(1,round(w/1.94))):
-        x=r.uniform(-.381,.41)*w
-        z=r.uniform(-.121,.064)*d
+        x=r.uniform(-.338,.363)*w
+        z=r.uniform(-.096,.041)*d
         s=r.uniform(.553,1.426)
         pt=sommet+u*x+v*z
         g.pose("fougeres","Vire%d"%r.randrange(4),pt,a-pi*.5+r.uniform(-.27,.28),
@@ -190,6 +195,8 @@ def ecrin(g):
             v=radial(a)
             u=radial(a-pi*.5)
             p=rive(angle)
+            # La première pile est derrière la paroi du goulet et non sur sa diagonale.
+            if debut==55 and i==0: p+=point(-2.486,0.,2.207)
             w=r.uniform(3.49,5.74)
             p1=r.uniform(.967,4.291)+.92*sin(angle*8.46)
             d1=6.4+r.uniform(-1.6,1.43)

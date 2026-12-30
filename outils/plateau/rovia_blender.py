@@ -83,6 +83,33 @@ def main():
     sortie=Path(args[0]).resolve()
     for nom in args[1:] or ["gondoles"]:
         if nom=="gondoles": gondoles(sortie)
+        elif nom=="balcon":
+            from rovia_balcon import balcon
+            balcon(sortie)
+        elif nom=="palais":
+            from rovia_palais import palais
+            palais(sortie)
+        elif nom=="ponts":
+            from rovia_ponts import ponts
+            ponts(sortie)
+        elif nom=="quais":
+            from rovia_quais import quais
+            quais(sortie)
+        elif nom=="place":
+            from rovia_place import place
+            place(sortie)
+        elif nom=="chantier":
+            from rovia_chantier import chantier
+            chantier(sortie)
+        elif nom=="rues":
+            from rovia_rues import rues
+            rues(sortie)
+        elif nom=="usco":
+            from rovia_usco import usco
+            usco(sortie)
+        elif nom=="yofel":
+            from rovia_yofel import yofel
+            yofel(sortie)
         elif nom=="canopee":
             from rovia_canopee import canopee
             canopee(sortie)

@@ -117,6 +117,70 @@ def seuil(g,o,c,p):
         q=p+Y*3.42+Z*.433+X*(i-6)*.329
         rosace(o,q,X,Y,.099,JADE,ÉMAIL,6)
 
+
+def arabesques(o,p,r):
+    """Petit relief de la barque et des deux rameurs. Chaque moitié est
+    taillée sur son propre vantail sans les réunir au travers du joint."""
+    for s in (-1,1):
+        a=p+Y*1.801+Z*.437
+        u=X*s
+        # Relief des rameurs au-dessus du bateau. Une silhouette d'émail
+        # et une tranche éclairée sur les épaules, les coudes et les pales.
+        q=a+u*.36
+        o.boule(q+Y*.393+Z*.063,(.088,.105,.055),IVOIRE,GRÈS,11,7)
+        o.courbe([q+Y*.241+Z*.062,q+Y*.081+Z*.058-u*.08,q+Y*.018+Z*.042-u*.123],
+                 [.104,.094,.084],"e9c987",LAITON,10,lisser=True)
+        for t in (0.,.047):
+            o.courbe([q+Y*.271+Z*.079,q-u*.127+Y*(.171+t)+Z*.106,
+                      q-u*(.197+t)+Y*(.231+t)+Z*.099],
+                     [.049,.032,.029],IVOIRE,GRÈS,8,lisser=True)
+        o.courbe([q+u*.113+Y*.445+Z*.06,q+u*.21+Y*.48+Z*.041,
+                  q+u*.308+Y*.453+Z*.03],.012,OR,LAITON,6)
+        for j in range(3):
+            off=Y*(.501-.056*j)
+            o.courbe([q+u*.092+off,q+u*(.154+j*.029)+Y*(.437-.04*j),
+                      q+u*(.213+j*.017)+Y*(.439-.042*j)],.009,IVOIRE,GRÈS,5)
+        for i in range(7):
+            angle=pi*(.236+.073*i)
+            b=a+u*(.804*sin(angle))+Y*(.797*cos(angle))
+            disque(o,b+Z*.056,Z,.019,.053,"7af5dd",ÉMAIL,7)
+        # Feuilles incrustées qui s'ouvrent en éventail aux quatre angles.
+        for i in (-1,1):
+            t=p+X*s*1.452+Y*(1.576+1.068*i)+Z*.325
+            for j in range(6):
+                m=(j+.2)*.253
+                b=t-(u*cos(m)+Y*i*sin(m))*(.238+.501*sin(m*2.))
+                v=(u*sin(m)-Y*i*cos(m))*.071
+                centre=t.lerp(b,.664)
+                o.face([t,centre+v,b,centre-v],r.choice(["7fade2","93c9c4","567796"]),ÉMAIL)
+                o.courbe([t,centre+Z*.011,b],.009,OR,LAITON,6)
+            rosace(o,t+Z*.022,X,Y,.094,IVOIRE,GRÈS,7)
+        for i in range(5):
+            q=p+u*1.351+Y*(1.071+.214*i)+Z*.317
+            anneau(o,q,X,Y,.101,.01,OR,LAITON,13)
+            disque(o,q,Z,.032,.018,"a1edcb",ÉMAIL,8)
+
+
+def lierre(o,p):
+    from rovia_palais import pampre
+    r=Random(47122)
+    for i in [0,1,3,4,5,7]:
+        a=radial(pi*(.25*i-.125))
+        u=Y.cross(a)
+        q=p+a*3.921+Y*3.728
+        for j in range(4):
+            t=q+u*(j-1.42)*.199
+            pampre(o,t,u,r,r.choice(["dfdcff","c2baf4","e2caef"]),
+                   r.uniform(.451,1.347)*(1.298 if i in (0,4) else .79),j in (1,3))
+        if i not in (0,4,7): continue
+        def sur_pierre(t):
+            return p+a*3.616+Y*(.024+3.254*t)+u*.236*cos(9.*t)+a*.251*sin(9.*t)
+        o.courbe([sur_pierre(t/48) for t in range(49)],[.035*(1.-t/57) for t in range(49)],"655533",TRONC,5)
+        for k in range(30):
+            b=radial(k*2.429)
+            v=sur_pierre(k/30)
+            feuille(o,v,b*.157-Y*r.uniform(.039,.156),b.cross(Y)*.061,r.choice(["6f953a","94ae4a","639635"]))
+
 def couverture(o,centre,r):
     # Le toit à huit pans incurvés reste ouvert sur ses entraits. Une rangée
     # de tuiles canal forme la tranche bien visible depuis le bas du sentier.
@@ -214,5 +278,7 @@ def pavillon(sortie):
     seuil(g,battants,c,p-Z*.971)
     # Ajouter le volume de la porte avant le registre des contacts.
     couverture(o,p,r)
+    arabesques(battants,p-Z*.971,r)
+    lierre(o,p)
     g.ajouter(cle,o,battants,c)
     g.finir(p,13.)
