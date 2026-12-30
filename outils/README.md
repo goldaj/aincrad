@@ -150,6 +150,21 @@ La troisième commande exerce les exports sans profil sur les trois tailles des 
 
 Après le terrain, `python -B outils/plateau/urbus_carte.py` produit le plan et les pistes. Avec `--verifier`, il compare le fond au pixel près puis l’index et le contenu décompressé de chaque tuile. [Pavage](plateau/pavage_002.py) rassemble les carrés de 32 m et contrôle leurs bords, coins compris, sur le champ complet. Un seul carré blanc dessert les cases sans chemin ni voisin visible. La table d’adresses de deux octets par carré est lue sans interpolation. Le filtrage linéaire intervient sur la texture des distances avec un pixel de la vraie voisine de chaque côté. Le [chapitre 12 de GPU Gems 2](https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-12-tile-based-texture-mapping) donne le principe de l’adressage indirect. Le recouvrement, la table et le contrôle automatique relèvent du projet. Les fonctions [texelFetch et textureLod](https://docs.godotengine.org/en/latest/tutorials/shaders/shader_reference/shader_functions.html) séparent l’adresse exacte et la lecture filtrée au niveau zéro.
 
+## Conserver la dernière distribution Windows
+
+Depuis le 30 décembre 2026, la version de référence locale est la **0.7.0**. Conserver son jeu extrait, l’installateur et le portable dans leurs ZIP avec les deux empreintes. Laisser en place cette version pendant les essais de la suivante. Après validation du nouvel export et contrôle de la publication, indiquer son numéro à [nettoyer_exports.ps1](horunka/nettoyer_exports.ps1). Depuis la racine du dépôt, ces commandes illustrent le cas de la 0.7.0.
+
+```powershell
+.\outils\horunka\nettoyer_exports.ps1 -Version 0.7.0
+.\outils\horunka\nettoyer_exports.ps1 -Version 0.7.0 -Appliquer
+```
+
+La première commande affiche les versions locales concernées et la taille récupérable. La seconde vérifie les empreintes des deux archives à conserver avant le premier retrait. Seuls les répertoires numérotés antérieurs dans `D:\Codex\outputs\Aincrad` sont concernés. Un dossier inconnu dans l’une de ces versions, un fichier imprévu, un lien, une autre version plus récente ou une empreinte incorrecte interrompt le retrait. Le propriétaire du chantier traite ses dossiers de fabrication séparément.
+
+- Pendant la réalisation, produire captures, preuves et comparaisons sous D, hors de Git. Après validation, retirer les exemplaires de travail, copies d’installation, variantes et scripts ponctuels. Les captures déjà consultées des plateaux 001 à 003 sont accessibles aux emplacements historiques liés depuis les fiches. Ne plus intégrer les nouvelles captures dans le dépôt.
+- Conserver les sources modifiables qui permettent de refaire le résultat, les outils réutilisés, les licences, la documentation des mesures et les originaux uniques. Garder intactes les captures personnelles et la copie active de chaque autre agent.
+- Pour lire à nouveau une référence utilisée, appeler `image_privee(fonds, identifiant, revision)` dans [references.py](audit/references.py). La fonction lit le catalogue et l’image au même commit, puis contrôle la taille et l’empreinte SHA-256 avant de transmettre les octets. Avec `fonds=None`, indiquer les 40 caractères du commit et utiliser une session GitHub CLI autorisée. Avec une copie Git privée, le fichier peut rester hors de l’arborescence extraite. Pour un lecteur externe, `python -B outils/audit/references.py --lire AJ12-0840000 --revision b758d43a89165a704f05bdb4920448dd1d818f7a` produit le même flux binaire à consommer directement. Garder les références et les comparaisons privées.
+
 ## Essais Windows en arrière-plan
 
 **Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.

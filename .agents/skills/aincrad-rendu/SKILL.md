@@ -1,6 +1,6 @@
 ---
 name: aincrad-rendu
-description: "Améliorer et tester les décors jouables d’Aincrad dans Blender et Godot, comparer les profils de qualité et livrer la promenade Windows et OpenXR. Pour une implantation ou une simple maquette de l’atlas, utiliser les compétences de cartographie et de volumes."
+description: "Améliorer et tester les décors jouables d’Aincrad dans Blender et Godot, comparer les profils de qualité et livrer le jeu Windows et OpenXR. Pour une implantation ou une simple maquette de l’atlas, utiliser les compétences de cartographie et de volumes."
 ---
 
 # Rendu jouable d’Aincrad
@@ -36,13 +36,19 @@ Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/R
 - Pour chaque nouveau type de création, étudier un tutoriel, indiquer ce qui est repris et qualifier les extrapolations dans les [notes de rendu](../../../docs/horunka/rendu.md). Juger l’ambiance par rapport aux références visuelles de l’animé et vérifier les volumes à hauteur d’œil.
 - Reprendre les [étapes de fabrication](../../../docs/horunka/fabrication.md) strictement utiles. Après un changement des données du sol, relancer la construction Blender qui pose les ouvrages sur ce sol. Pour un réglage de matériau, reprendre directement la scène Godot importée. Conserver les sources, les licences et les empreintes des éléments extérieurs. Lancer `python -B outils/horunka/ressources.py` avant de livrer.
 
+## Jeu et atelier
+
+Les parcours reproductibles appartiennent au banc de contrôle. Ne pas les afficher dans les menus, les commandes, le HUD, le casque ou l’installateur. Contrôler que M ouvre la carte, que Tab conserve la mini-carte et que les portes restent utilisables. Sur le 001, appliquer les exigences des [lieux emblématiques](../../../docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) à chaque construction, depuis plusieurs angles accessibles.
+
+Suivre la [conservation de la dernière distribution](../../../outils/README.md#conserver-la-dernière-distribution-windows). Les captures de validation, doubles locaux d’images déjà consultées et fichiers à usage unique sont temporaires. Vérifier la copie distante avant retrait. Les outils, sources éditables, citations et résultats mesurés restent reproductibles.
+
 ## Comparer puis livrer
 
 Utiliser le [banc de comparaison](../../../docs/horunka/comparaison.md) et ses [cadrages](../../../outils/horunka/vues.json). Comparer les mêmes vues dans le même rendu aux deux réglages visés. Inspecter une vue générale, les silhouettes de profil et les raccords vus de près. Rechercher particulièrement les flottements au sol, les textures étirées, les répétitions, les intersections et les sauts de niveau de détail. Vérifier ce que la qualité haute ajoute réellement à l’image. Mesurer séparément la fluidité au réglage de départ sur le matériel disponible.
 
 Pour les plantations, partir des repères `lupins`, `glycine_basse`, `fourre`, `canopee`, `souche`, `limbe`, `lichen` et `ramure_ilot`, au besoin avec un champ de 55°. Vérifier de profil, sous les branches puis en vol que la géométrie des feuilles et pétales reste visible. Comparer les profils 2 et 4 aux mêmes coordonnées sur les machines adaptées. Le poste courant sert aux profils inférieurs jusqu’à Équilibré. Réserver les essais réels en Ultra au PC de référence choisi par le propriétaire. Vérifier les nouvelles captures locales du joueur en fin d’intervention. Conserver les poses de test sans publier les images personnelles.
 
-Juger en premier la promenade à pied à 1,67 m. Optimiser sans diminuer la qualité visible. La machine locale ne fixe ni le contenu ni les limites de l’Ultra. Vérifier les contacts, les feuillages de profil et les changements de finesse au pas et en tournant la tête. Utiliser `--controle --marche` et confronter la distance, les chocs, les écarts de déplacement de l’œil, les temps par image et le nombre de secteurs manquants. Inspecter le même tronc de deux côtés, le pied au sol puis face au jour. Vérifier la [capture en marche](../../../docs/horunka/comparaison.md#capturer-pendant-la-promenade). Une arrivée progressive des détails en vol accéléré est acceptable.
+Juger en premier la marche à 1,67 m. Optimiser sans diminuer la qualité visible. La machine locale ne fixe ni le contenu ni les limites de l’Ultra. Vérifier les contacts, les feuillages de profil et les changements de finesse au pas et en tournant la tête. Utiliser `--controle --marche` et confronter la distance, les chocs, les écarts de déplacement de l’œil, les temps par image et le nombre de secteurs manquants. Inspecter le même tronc de deux côtés, le pied au sol puis face au jour. Vérifier la [capture en marche](../../../docs/horunka/comparaison.md#capturer-pendant-la-promenade). Une arrivée progressive des détails en vol accéléré est acceptable.
 
 Pour [comparer deux PC](../../../docs/horunka/comparaison.md#comparer-deux-pc-depuis-la-distribution), utiliser la même distribution et `--controle --mesure=2` sur les deux postes. Mesurer l’Ultra séparément sur le poste adapté. Garder les rapports de sessions locaux.
 

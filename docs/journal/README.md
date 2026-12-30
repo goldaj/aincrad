@@ -785,6 +785,28 @@ Séance suivante de cartographie, heures UTC de la conversation. Les décisions 
 
 **Assistant · 30 décembre 2026.** [Transmission à l’intégration](../atelier/feuille-de-route-001.md#remise-des-décors-du-001-à-lintégration--30-décembre-2026). Les nouveautés documentaires de `main` sont reprises dans la seule branche de décors du 001. La section consacrée au souterrain différé a été déplacée sans modification parmi les passages du premier plateau afin de laisser libre la suite des abords du plateau supérieur. Les deux fins de journal restent à rapprocher lors de l’intégration du chantier voisin.
 
+### Finition du 001 et conservation locale · 30 décembre 2026
+
+**Utilisateur.** Appliquer à tout nouveau décor du 001 l’exigence des lieux emblématiques, reprendre les intérieurs, les bâtiments et le donjon différé. Attendre la validation du programme.
+
+**Assistant.** Propose de commencer par l’atelier, le palais de Fer Noir puis le souterrain, avec les neuf cadrages de l’épisode 12. Poursuivre par l’église, la ferme de Tolbana, les commerces et bâtiments des deux villes, les dix intérieurs d’Horunka, les passages, les vingt niveaux de la tour et les extérieurs. Contrôle de direction et fabrication réutilisable.
+
+**Utilisateur.** Valide l’ensemble du programme. Autorise l’intégration lot par lot dans `main` en prévenant le responsable du 004.
+
+**Assistant.** Démarre `decors/001-interieurs` sur `a9273a1`, dans la copie du 001 dont la branche antérieure est intégrée. Prévient le responsable du 004. Les interfaces du jeu, le journal, les consignes, les fiches du plateau et les points d’entrée de la carte et des passages demandent une coordination. Constate le manque d’espace et envisage d’abord de conserver le précédent exécutable pour comparaison.
+
+**Utilisateur.** Demande au contraire de retirer les anciennes distributions, leurs ressources obsolètes et tous les essais ponctuels. Conserver sur le PC uniquement la dernière version, actuellement la 0.7.0 à trois plateaux, et documenter cette règle pour la suite. Les captures de preuve des plateaux 001 à 003 sont toutes validées et peuvent être supprimées. Les procédés et outils réutilisables restent utiles.
+
+**Utilisateur.** Supprimer du jeu les notions de visite et de promenade. Les garder uniquement en atelier si la production s’en sert, sans exposition au joueur.
+
+**Utilisateur.** Retirer aussi les références locales exploitées et déjà disponibles sur GitHub.
+
+**Assistant.** Prévient le responsable du 004 des changements d’interface et de la rétention locale. Sépare les preuves ponctuelles des sources de production et des documents sans sauvegarde vérifiée. Le rangement est local, les publications et le fonds de référence privé sur GitHub sont préservés.
+
+**Utilisateur · 30 décembre 2026.** Après le nettoyage, reprendre le chantier des intérieurs du premier étage selon le plan validé. Utiliser exclusivement le disque D pour les travaux locaux.
+
+**Assistant · 30 décembre 2026.** Les 341 images de contrôle antérieures des trois plateaux concordent avec les fichiers de la version 0.7.0 sur GitHub. Les 530 liens correspondants désignent maintenant cette révision. L’atelier sait lire une seule référence privée et vérifier son empreinte en mémoire. La simulation du rangement Windows conserve la dernière distribution, refuse une version trop ancienne, une archive altérée ou un fichier inattendu. Le jeu reste en exploration libre.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

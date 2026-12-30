@@ -4,21 +4,21 @@
 
 **[Aincrad 0.7.0 pour Windows x64 · Installer et jouer](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.7.0) · [Somme SHA-256 de l’installateur](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad.zip.sha256) · [Somme de la version portable](https://github.com/goldaj/aincrad/releases/download/v0.7.0/Aincrad-Portable.zip.sha256)
 
-La promenade comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md), la [vallée d’Urbus](passages.md#de-la-tour-à-urbus) et la [forêt de Zumfut](passages.md#la-forêt-des-trois-troncs). Le jeu fonctionne en solo. Les passages se visitent sur écran.
+Aincrad comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md), la [vallée d’Urbus](passages.md#de-la-tour-à-urbus) et la [forêt de Zumfut](passages.md#la-forêt-des-trois-troncs). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
-**Visite courte du 003** · Ouvrez **M → Passages → 003 · Zumfut**. Parmi les 41 départs, choisissez **Zumfut → Volée de l’atelier**. Deux tours de colimaçon mènent dans [l’atelier](passages/003_atelier.png). Trois de plus vous hissent à 21 m au-dessus de la place. Traversez les [deux passerelles](passages/003_passerelle.png) et empruntez le second escalier pour rejoindre les échoppes.
+**Premiers pas au 003** · Ouvrez **M → Passages → 003 · Zumfut**. Parmi les 41 départs, choisissez **Zumfut → Volée de l’atelier**. Deux tours de colimaçon mènent dans [l’atelier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_atelier.png). Trois de plus vous hissent à 21 m au-dessus de la place. Traversez les [deux passerelles](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png) et empruntez le second escalier pour rejoindre les échoppes.
 
-[![Passerelle entre les troncs de Zumfut](passages/003_passerelle.png)](passages.md#de-la-futaie-à-la-galerie-de-zumfut)
+[[Passerelle entre les troncs de Zumfut](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png)](passages.md#de-la-futaie-à-la-galerie-de-zumfut)
 
 **Pour passer du 002 au 003**, partez de **M → Passages → 002 · Urbus → Parvis de la tour**. Montez les vingt niveaux de ce labyrinthe. Au sommet de la spirale, franchissez la **porte aux racines** avec **E** ou **B** à la manette. Vous sortez dans les bois, face au sentier. Pour redescendre, tournez-vous vers les battants et appuyez à nouveau sur **E** ou **B**.
 
-**Pour atteindre la tour du 003**, suivez la route par la passe occidentale et Dessell ou choisissez **Passe et tour → Tour sombre** sur la carte du 003. Les sept feuilles du [porche](passages/003_porche.png) marquent l’entrée. La [porte à la barque](passages/003_barque.png) en haut du vingtième niveau indique la fin de la visite. La descente reste ouverte sur tout le trajet.
+**Pour atteindre la tour du 003**, suivez la route par la passe occidentale et Dessell ou choisissez **Passe et tour → Tour sombre** sur la carte du 003. Les sept feuilles du [porche](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_porche.png) marquent l’entrée. La [porte à la barque](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_barque.png) en haut du vingtième niveau indique la limite actuelle du jeu. La descente reste ouverte sur tout le trajet.
 
-**Visite courte du 002** · Ouvrez **M → Passages → 002 · Urbus**. À la porte de la falaise, tournez à gauche et descendez jusqu’à la [première lanterne](passages/abords_balcon.png). En bas, suivez le chemin de terre jusqu’au marché. Parmi les 48 départs du [plan de la vallée](passages/abords_plan_carrefour.png), vous pouvez aussi choisir les [Hautes herbes ou le Carrefour des pâtures](passages.md#les-premières-pistes-autour-durbus). **F6** fait passer au crépuscule.
+**Premiers pas au 002** · Ouvrez **M → Passages → 002 · Urbus**. À la porte de la falaise, tournez à gauche et descendez jusqu’à la [première lanterne](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/abords_balcon.png). En bas, suivez le chemin de terre jusqu’au marché. Parmi les 48 départs du [plan de la vallée](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/abords_plan_carrefour.png), vous pouvez aussi choisir les [Hautes herbes ou le Carrefour des pâtures](passages.md#les-premières-pistes-autour-durbus). **F6** fait passer au crépuscule.
 
-**Au-dessus de la ville**, prenez de la hauteur avec **F** puis **Espace**. Le [plan haut](passages/abords_plan_crete.png) et la mini-carte indiquent les sept passerelles. Visez le disque au centre puis appuyez sur **G**. La couronne se parcourt désormais à pied au-dessus des quatre portes.
+**Au-dessus de la ville**, prenez de la hauteur avec **F** puis **Espace**. Le [plan haut](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/abords_plan_crete.png) et la mini-carte indiquent les sept passerelles. Visez le disque au centre puis appuyez sur **G**. La couronne se parcourt désormais à pied au-dessus des quatre portes.
 
-[![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](vues/grande-place.png)](vues/grande-place.png)
+[Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/grande-place.png)
 
 ## Première sortie
 
@@ -36,54 +36,21 @@ Les exécutables ne sont pas signés. Les [empreintes de la distribution](essais
 
 **Faire une pause.** À pied et à l’arrêt, dans une des trois tours, sur le 002 ou le 003, choisissez **M → Enregistrer ma position**. Une seule halte est conservée. À la prochaine ouverture, sélectionnez **Reprendre ma halte**. **Entrée** au démarrage et **R** en jeu gardent la grande place comme destination.
 
-Pour une première balade d’un peu plus d’une minute, ouvrez la carte avec **M**, puis les **Promenades** avec **I**. Choisissez **Cité → Place → Basilique**, puis **Partir du point A**. La flèche indique la direction du prochain tronçon. Vous pouvez sortir du chemin. Au-delà de 10 m d’écart, la distance qui s’affiche est celle qui vous sépare de la route. **Arrêter le suivi** range la boussole en vous laissant sur place.
-
-Pour sortir de la ville à pied, sélectionnez **Traversées → Horunka → Grande place** puis **Inverser le sens** avant de partir. Au-delà de la porte nord-ouest, la route traverse la prairie et le pont des châtaigniers avant de remonter dans le bois. Pour une traversée plus courte au nord du plateau, essayez le [pont suspendu de Tolbana](vues/pont-de-tolbana.png).
+La place donne sur les rues de la Cité. Pour gagner Horunka à pied, passez la porte nord-ouest et franchissez le pont des châtaigniers. **M → Ensemble → Horunka** permet aussi de rejoindre le village directement.
 
 ### Se repérer en marchant
 
 **Tab** affiche la mini-carte en haut à gauche, sans interrompre la marche ni le vol. Un deuxième appui la range. **V** fait défiler trois échelles. **Alentours** suit votre position dans une rue ou au détour d’un chemin. **Région** montre les quartiers et les routes voisines. **Plateau** laisse le disque entier en vue.
 
-La flèche turquoise indique votre position et la direction du regard. Le nord reste en haut. Les points dorés signalent les destinations. Quand une promenade est active, suivez le trait turquoise jusqu’au repère **B**. La carte revient à son échelle après une pause ou un voyage. **F2** la masque et la rétablit avec les autres indications.
+La flèche turquoise indique votre position et la direction du regard. Le nord reste en haut. Les points dorés signalent les destinations. La carte revient à son échelle après une pause ou un voyage. **F2** la masque et la rétablit avec les autres indications.
 
-| Suivre le chemin | Situer la Cité sur le disque |
+| Autour d’Horunka | Situer la Cité sur le disque |
 |---|---|
-| [![Carte des alentours et itinéraire depuis Horunka](vues/mini-guide.png)](vues/mini-guide.png) | [![Carte du plateau depuis la grande place](vues/mini-plateau.png)](vues/mini-plateau.png) |
-
-### Choisir sa balade
-
-Les 48 promenades se prennent dans les deux sens. Les durées sur écran sont estimées à partir des distances arrondies du tableau, à 6,25 m/s en marchant et 10 m/s en courant. Elles excluent les pauses, les changements d’allure et le dénivelé.
-
-| Envie | Où chercher | Trajet | Marche | Course |
-|---|---|---|---:|---:|
-| Regarder les arbres s’ouvrir sur une clairière | Découvertes | Dernier bois → Clairière · 60 m | 10 s | 6 s |
-| Traverser le pont suspendu et gagner la ferme | Découvertes | Tolbana → Ferme · 235 m | 38 s | 24 s |
-| Descendre entre les murs de pierre jusqu’au vide | Découvertes | Portail → Bord du vide · 141 m | 23 s | 14 s |
-| Lire la façade depuis la grande place | Cité | Place → Basilique · 433 m | 1 min 09 s | 43 s |
-| Suivre le bord de l’eau jusqu’au bois du ponton | Détours | Prairie → Jetée du lac · 979 m | 2 min 37 s | 1 min 38 s |
-| Remonter les racines au nord du verger | Routes | Horunka → Grotte · 1,63 km | 4 min 21 s | 2 min 43 s |
-| Sortir d’Horunka vers la Cité | Routes | Horunka → Porte N.-O. · 2,52 km | 6 min 43 s | 4 min 12 s |
-| Passer par la plaine, les marais et le col | Routes | Porte nord → Tolbana · 5,02 km | 13 min 23 s | 8 min 22 s |
-| Traverser le plateau par les chemins ouverts | Traversées | Horunka → Tour · 13,11 km | 34 min 58 s | 21 min 51 s |
-
-### Huit promenades de moins de trois minutes
-
-Ouvrez **Paysages** dans la liste des promenades. Pour commencer sur la hauteur et redescendre dans le bois, sélectionnez **Corniche → Aiguilles** puis **Inverser le sens**.
-
-| Parcours | Distance | Marche | Course | Où regarder |
-|---|---:|---:|---:|---|
-| Corniche → Aiguilles | 256 m | 41 s | 26 s | Suivez les éclats de schiste sous les arbres jusqu’à l’ouverture sur la plaine. |
-| Bois → Prairie | 235 m | 38 s | 24 s | Sur le pont des châtaigniers, retournez-vous vers la lisière. |
-| Herbages → Couchant | 130 m | 21 s | 13 s | Essayez **F6** à l’arrivée pour voir le reflet du soir sur le lac. |
-| Joncs → Brumes | 330 m | 53 s | 33 s | Comparez les épis cuivrés au premier pont et les épis clairs au second. |
-| Défilé → Haut de Rata | 455 m | 1 min 13 s | 46 s | Suivez les changements de hauteur des parois de part et d’autre de la voie. |
-| Carrefour → Sorbier du col | 78 m | 12 s | 8 s | Après les baies orange, regardez vers le nord. Avec une visibilité de 750 m ou plus, les ailes du moulin apparaissent entre les lisières à près de 700 m. |
-| Falaise → Pont des Hauts | 57 m | 9 s | 6 s | Arrêtez-vous au milieu du tablier pour regarder les croisillons de la charpente. |
-| Belvédère → Chute des lacs | 194 m | 31 s | 19 s | Longez la grève jusqu’aux bancs de pierre claire sous la chute. |
+| [Carte des alentours et itinéraire depuis Horunka](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/mini-guide.png) | [Carte du plateau depuis la grande place](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/mini-plateau.png) |
 
 ### Changer de point de vue
 
-**M → Destinations** donne accès à 90 lieux répartis sur 12 onglets depuis la 0.4.1. Le plan **Maisons** est aussi disponible depuis **Horunka → Les dix maisons**. Les numéros du plan rapproché suivent sa propre liste. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif. Les versions 0.3.5 et 0.4.0 conservent leurs 11 onglets et respectivement 82 et 84 destinations.
+**M** donne accès à 90 lieux répartis sur 12 onglets depuis la 0.4.1. Le plan **Maisons** est aussi disponible depuis **Horunka → Les dix maisons**. Les numéros du plan rapproché suivent sa propre liste. La distance d’une destination se lit à vol d’oiseau. Survolez son nom pour lire l’origine du motif. Les versions 0.3.5 et 0.4.0 conservent leurs 11 onglets et respectivement 82 et 84 destinations.
 
 - **Cascades.** Choisissez **Bassin irisé** pour voir la chute des Sources d’en bas, puis **Jardin des Sources** pour remonter le courant au-dessus du vide. À l’est, la **Chute des lacs** traverse des bancs clairs. Cherchez le pin en surplomb de la **Chute du ravin**.
 - **Balcons.** Depuis la **Flèche des érables**, suivez la sente jusqu’à la balustrade. En vol, descendez le long de la pointe rocheuse et cherchez un terrain libre sous l’îlot. **G** y pose le marcheur. **F** termine le vol à l’endroit où vous l’aviez commencé.
@@ -97,11 +64,11 @@ Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points d
 
 | Dans les bois et les prés | Au fil de l’eau et des rues |
 |---|---|
-| [![Sous les vieux arbres moussus du bois de la tour](vues/bois-de-la-tour.png)](vues/bois-de-la-tour.png) | [![Les massettes et la passerelle du marais de Rata](vues/marais-de-rata.png)](vues/marais-de-rata.png) |
+| [Sous les vieux arbres moussus du bois de la tour](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/bois-de-la-tour.png) | [Les massettes et la passerelle du marais de Rata](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/marais-de-rata.png) |
 | **Bois de la tour** · Suivez le chemin dans l’ombre des troncs jusqu’à la clairière. | **Marais de Rata** · Prenez le pont de bois entre les joncs pour longer les deux mares. |
-| [![Le rempart et ses tours à la sortie de la prairie](vues/porte-nord-ouest.png)](vues/porte-nord-ouest.png) | [![L’allée de feuillages roux au milieu des maisons de la Cité](vues/voute-aux-fruits.png)](vues/voute-aux-fruits.png) |
+| [Le rempart et ses tours à la sortie de la prairie](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/porte-nord-ouest.png) | [L’allée de feuillages roux au milieu des maisons de la Cité](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/voute-aux-fruits.png) |
 | **Porte nord-ouest** · Passez sous le rempart et retournez-vous pour retrouver la prairie. | **Voûte aux fruits** · Regardez les ombres des branches sur les pavés de la Cité. |
-| [![La tour aux garnitures rouges derrière les érables du balcon](vues/fleche-des-erables.png)](vues/fleche-des-erables.png) | [![L’arc-en-ciel dans les embruns sous le jardin suspendu](vues/bassin-irise.png)](vues/bassin-irise.png) |
+| [La tour aux garnitures rouges derrière les érables du balcon](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/fleche-des-erables.png) | [L’arc-en-ciel dans les embruns sous le jardin suspendu](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/bassin-irise.png) |
 | **Flèche des érables** · Montez la pente en restant à droite de la tour. | **Bassin irisé** · Suivez du regard la chute jusqu’au bord du jardin suspendu. |
 
 ## Commandes sur écran
@@ -115,7 +82,6 @@ Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points d
 | Afficher ou masquer la mini-carte | **Tab** en marchant ou en vol |
 | Changer l’échelle de la mini-carte | **V** quand elle est visible |
 | Ouvrir ou fermer la carte de voyage | **M** |
-| Passer de Destinations à Promenades | **I** dans la carte |
 | Changer d’onglet | **Tab** ou **Maj + Tab** dans les menus |
 | Zoomer, déplacer et recadrer le plan régional | Molette, glisser, clic droit |
 | Passer en caméra libre, revenir au point de marche | **F** |
@@ -127,7 +93,7 @@ Choisissez les noms ci-dessous dans **Destinations** pour retrouver ces points d
 | Enregistrer une image et la pose de la caméra | **F9** |
 | Pause et réglages, plein écran | **Échap**, **Alt + Entrée** |
 
-Sur manette, appuyez sur **X** en chemin pour afficher ou masquer la mini-carte. Cliquez sur le **stick droit** pour changer l’échelle. Ouvrez la carte de voyage avec **Back**, alternez les deux listes avec **X**, changez d’onglet avec les boutons d’épaule et validez avec **A**. Pour le Rift CV1 et le Quest 1 reliés au PC, consultez le [guide des commandes OpenXR](immersion.md).
+Sur manette, appuyez sur **X** en chemin pour afficher ou masquer la mini-carte. Cliquez sur le **stick droit** pour changer l’échelle. Ouvrez la carte de voyage avec **Back**, changez d’onglet avec les boutons d’épaule et validez avec **A**. Pour le Rift CV1 et le Quest 1 reliés au PC, consultez le [guide des commandes OpenXR](immersion.md).
 
 ## Choisir une portée
 
@@ -141,7 +107,7 @@ La version 0.7.0 conserve les réglages de la série 0.3. Si vous venez de la 0.
 
 ## Ce qui vient des œuvres
 
-Ce projet indépendant de fans propose **une implantation** du premier plateau du SAO d’origine. Les romans de la série principale priment sur Progressive. La Cité occupe au sud environ un cinquième du disque, lecture provisoire de SAO 1 en traduction. La phrase japonaise reste à contrôler. Les [repères et leurs sources](../cartes/001-v2/donnees/README.md) distinguent les motifs officiels, les contributions de lecteurs et les propositions du projet. Les formes exactes, la disposition d’une façade ou le choix d’une essence peuvent être des interprétations même quand le lieu est attesté. La promenade et la carte ne constituent pas des sources sur l’œuvre.
+Ce projet indépendant de fans propose **une implantation** du premier plateau du SAO d’origine. Les romans de la série principale priment sur Progressive. La Cité occupe au sud environ un cinquième du disque, lecture provisoire de SAO 1 en traduction. La phrase japonaise reste à contrôler. Les [repères et leurs sources](../cartes/001-v2/donnees/README.md) distinguent les motifs officiels, les contributions de lecteurs et les propositions du projet. Les formes exactes, la disposition d’une façade ou le choix d’une essence peuvent être des interprétations même quand le lieu est attesté. Le jeu et la carte ne constituent pas des sources sur l’œuvre.
 
 La marche sur écran atteint 6,25 m/s à pleine commande. La manette permet une approche plus lente. Le marcheur s’arrête au bord du disque ou dans les eaux trop profondes. Les jardins suspendus et les balcons se rejoignent par les destinations ou en vol. Il n’y a ni personnages, ni quêtes, ni autres étages chargés.
 

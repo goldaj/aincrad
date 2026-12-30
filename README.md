@@ -8,20 +8,20 @@
 
 Ouvrez le ZIP, double-cliquez sur **`Installer-Aincrad.exe`**, puis choisissez **Installer et jouer**. Le jeu s’ouvre sur PC. Pour les visites suivantes, cherchez **Aincrad** dans le menu Démarrer. Aucun moteur de jeu à installer séparément.
 
-[![Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
+[[Grande place de la Cité du Départ, face à la tour-horloge et au portail bleu](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/vues/grande-place.png)](docs/plateau/README.md)
 
 Appuyez sur **Entrée** pour arriver sur la grande place de la Cité du Départ, face au portail bleu et à la tour-horloge. **R** vous y ramène. **Tab** affiche ou masque la [mini-carte](docs/plateau/README.md#se-repérer-en-marchant) et **V** en change l’échelle. À pied, la marche passe à **6,25 m/s** et la course avec **Maj** à **10 m/s**.
 
 - **M → Passages** mène aux cinq entrées de la [grotte d’Horunka, des ruines de Medai et de la tour du labyrinthe](docs/plateau/passages.md). Avancez jusqu’au seuil, appuyez sur **E** et utilisez **L** pour la lanterne.
-- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans les tours et sur les plateaux 002 et 003, **M → Enregistrer ma position** garde une halte pour la prochaine visite. **M → Passages → 002 · Urbus** propose 48 départs sur le deuxième plateau, dont le parvis de sa tour.
+- **[De la tour à Urbus](docs/plateau/passages.md#de-la-tour-à-urbus)**. Montez les vingt niveaux, contournez le trône par la droite et prenez le colimaçon. Dans les tours et sur les plateaux 002 et 003, **M → Enregistrer ma position** garde une halte pour la prochaine partie. **M → Passages → 002 · Urbus** propose 48 départs sur le deuxième plateau, dont le parvis de sa tour.
 - **[De la porte aux racines à Zumfut](docs/plateau/passages.md#la-forêt-des-trois-troncs)**. Au sommet du labyrinthe du 002, franchissez la porte avec **E**. La piste mène aux trois arbres de la ville. Pour redescendre au 002, retournez-vous devant les battants et appuyez sur **E**.
-- **[Visite courte de la 0.7.0](docs/plateau/essais.md#version-windows-070)** · Choisissez **M → Passages → 003 · Zumfut → Zumfut → Volée de l’atelier**. Montez deux tours de colimaçon jusqu’à [l’atelier](docs/plateau/passages/003_atelier.png), puis trois de plus pour franchir les [passerelles](docs/plateau/passages/003_passerelle.png). Redescendez par les échoppes.
+- **[Premiers pas à Zumfut](docs/plateau/essais.md#version-windows-070)** · Choisissez **M → Passages → 003 · Zumfut → Zumfut → Volée de l’atelier**. Montez deux tours de colimaçon jusqu’à [l’atelier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_atelier.png), puis trois de plus pour franchir les [passerelles](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png). Redescendez par les échoppes.
 - **M → Maisons** permet de choisir le perron de l’un des [dix bâtiments d’Horunka](docs/horunka/interieurs.md). Approchez de la porte pour l’ouvrir.
-- **M → I → Cité → Place → Basilique** lance l’une des 48 promenades réversibles.
+- **Tab** affiche ou masque la mini-carte en mouvement. **V** en change l’échelle.
 
 [Commandes et installation Windows](docs/plateau/README.md) · [Rendu et profil Max](docs/atelier/portees-de-rendu.md) · [PC VR](docs/plateau/immersion.md) · [Essais et limites](docs/plateau/essais.md) · [Sources Blender](sources/plateau) · [Feuille de route](docs/atelier/feuille-de-route-001.md)
 
-La promenade solo est indépendante des lecteurs de l’atlas. Les [versions précédentes](https://github.com/goldaj/aincrad/releases) conservent notamment les extérieurs de la 0.3.5 et le [témoin d’Horunka 0.2.0](docs/horunka/README.md).
+Le jeu solo fonctionne indépendamment des lecteurs de l’atlas. Le [journal des versions](https://github.com/goldaj/aincrad/releases) et le [témoin d’Horunka](docs/horunka/README.md) retracent son évolution.
 
 ## Explorer les étages en 2D
 

@@ -6,7 +6,7 @@ Depuis la grande place de la Cité du Départ, ouvrez **M → Maisons**. Pour pa
 
 Lancez `Aincrad.exe`, puis choisissez **M → Maisons → Auberge** pour arriver devant l’auberge depuis la grande place. **Tab** commande la mini-carte et **V** en change l’échelle. À l’échelle des alentours, le double cercle repère le bâtiment. La flèche reste à la position du joueur.
 
-[![Le plan Maisons, ses dix destinations et la provenance du repère sélectionné](interieurs/maisons.png)](interieurs/maisons.png)
+[Le plan Maisons, ses dix destinations et la provenance du repère sélectionné](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/maisons.png)
 
 ## Visite des dix bâtiments
 
@@ -25,14 +25,14 @@ Le premier soir, l’[extrait consulté de SAO 8](../sources/sao-8.md) permet de
 | 09 · Maison du sud | De la meule au four voûté, on passe devant les sacs de farine et le plan de travail. La chambre domine les champs. | Fournil imaginé sur le chemin des cultures. |
 | 10 · Maison du verger | Suivez les pommes des cagettes à la presse à vis, puis le jus jusqu’au baquet. | Pressoir imaginé en bordure des pommiers. |
 
-| [![Cuisine et salle du restaurant](interieurs/restaurant.png)](interieurs/restaurant.png) | [![Râteliers de l’armurerie](interieurs/armurerie.png)](interieurs/armurerie.png) |
+| [Cuisine et salle du restaurant](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/restaurant.png) | [Râteliers de l’armurerie](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/armurerie.png) |
 |---|---|
 | **01** · Le service du soir | **05** · L’armurerie |
-| [![L’allée de l’étable](interieurs/etable.png)](interieurs/etable.png) | [![L’herbier ouvert sur le bureau](interieurs/herbier.png)](interieurs/herbier.png) |
+| [L’allée de l’étable](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/etable.png) | [L’herbier ouvert sur le bureau](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/herbier.png) |
 | **06** · Entre les stalles | **07** · Un spécimen de l’herbier |
-| [![Tour du potier](interieurs/poterie.png)](interieurs/poterie.png) | [![Le pain et les tartes du fournil](interieurs/fournil.png)](interieurs/fournil.png) |
+| [Tour du potier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/poterie.png) | [Le pain et les tartes du fournil](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/fournil.png) |
 | **08** · L’atelier de poterie | **09** · La fournée |
-| [![La presse et les pommes](interieurs/verger.png)](interieurs/verger.png) | [![Le guide ouvert de la boutique](interieurs/guide.png)](interieurs/guide.png) |
+| [La presse et les pommes](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/verger.png) | [Le guide ouvert de la boutique](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/guide.png) |
 | **10** · Le pressoir | **03** · Le feuillet illustré |
 
 Le plan provient de l’exécutable Windows. Les détails proviennent du banc de rendu du même projet en Équilibré à 1 440 × 810. Le restaurant est vu le soir. Les autres pièces sont vues de jour. Le [générateur des intérieurs](../../outils/plateau/maisons_village.py) est commun à ces vues et à la promenade.
@@ -43,7 +43,7 @@ Le plan provient de l’exécutable Windows. Les détails proviennent du banc de
 
 Les numéros de cette première visite sont ceux du plan **Horunka**. Ils restent accessibles sur ce plan dans la 0.4.1. Le plan rapproché **Maisons** a sa propre numérotation.
 
-[![Les numéros 04, 10 et 11 sur le plan d’Horunka](interieurs/plan.png)](interieurs/plan.png)
+[Les numéros 04, 10 et 11 sur le plan d’Horunka](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/plan.png)
 
 Les trois fiches qui suivent décrivent le pilote et les appuis conservés pour ces lieux.
 
@@ -51,7 +51,7 @@ Les trois fiches qui suivent décrivent le pilote et les appuis conservés pour 
 
 Le croissant sur la galerie et les deux battants à rosace situent la porte. La table sous le lustre donne sur le foyer et la marmite. Les clés sont suspendues au lambris sous l’escalier. À l’étage, la baie du salon donne sur le village. La chambre à l’ouest comporte un écritoire et la chambre à l’est deux lits.
 
-[![Le foyer, le lustre et la table de l’auberge](interieurs/auberge.png)](interieurs/auberge.png)
+[Le foyer, le lustre et la table de l’auberge](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/auberge.png)
 
 **Source du motif.** L’[extrait anglais de SAO 8, The First Day](../sources/sao-8.md) atteste une auberge parmi les dix bâtiments visibles le premier soir. L019 et L047 sont les appuis du repère `auberge-h` dans le [registre de la carte](../cartes/001-v2/donnees/reperes.csv). L’adresse, l’enseigne, la salle et le nombre de chambres relèvent du projet. Le restaurant conserve son emplacement distinct.
 
@@ -59,7 +59,7 @@ Le croissant sur la galerie et les deux battants à rosace situent la porte. La 
 
 Passez sous le store rayé. À gauche, un exemplaire ouvert et des piles de guides entourent un plumier. À droite, le comptoir de flacons se détache devant un poêle émaillé. La réserve et un second écritoire occupent l’étage.
 
-[![Guides ouverts et reliés, sur le présentoir de gauche](interieurs/guides.png)](interieurs/guides.png)
+[Guides ouverts et reliés, sur le présentoir de gauche](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/guides.png)
 
 **Source du motif.** Le [texte japonais d’Aria, G1 §347–349 et S §348–350](../sources/aria.md), relevé dans le dossier du projet, relie la distribution de guides aux boutiques d’Horunka et de Medai. La [fiche de l’étage](../../etages/001.md) distingue ce passage du témoignage anglais de SAO 8. Le repère `objets-h` conserve L034 et L019. Le lien entre les boutiques n’établit aucun itinéraire direct. Le lieu de présentation, la reliure et les marques graphiques sont proposés ici. Le livre fait partie du décor.
 
@@ -67,7 +67,7 @@ Passez sous le store rayé. À gauche, un exemplaire ouvert et des piles de guid
 
 Repérez le balcon et les jardinières. Le métier à tisser fait face au banc. Les bobines suivent l’appui de la fenêtre. La table de repas est de l’autre côté du tapis. Le grenier comprend le couchage, le linge et un bureau.
 
-[![Métier à tisser et fils en fin de journée](interieurs/metier.png)](interieurs/metier.png)
+[Métier à tisser et fils en fin de journée](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/interieurs/metier.png)
 
 **Création du projet.** La maison `maison-est` reprend le [plan du quartier](../cartes/001-v2/fabrication/quartiers/horunka.json). Le métier et la chambre sont des aménagements imaginés. Les [ruelles et les pâturages décrits dans les extraits traduits](../../etages/001.md) renseignent le cadre du village. Ils n’identifient ni cette adresse ni son occupant.
 

@@ -15,7 +15,7 @@ Le village du premier étage japonais et ses abords forment le premier terrain d
 3. En cas de ralentissements, ouvrir **Échap → Réglages**. Commencer par baisser la portée de vue ou l’échelle de rendu. Le lanceur `Horunka-Leger.cmd` utilise le rendu Mobile et le profil Économie en fenêtre.
 4. Appuyer sur **F9** au moment d’une anomalie à l’écran. Le PNG se trouve dans `%APPDATA%\Aincrad\Horunka\captures`. Son nom permet de retrouver la position et la direction dans le journal de la partie.
 
-![Accueil du jeu](accueil.png)
+[Accueil du jeu](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/horunka/accueil.png)
 
 Les cinq qualités proposent des réglages de départ. Le menu permet ensuite de régler séparément la distance de 120 à 1 800 m, l’échelle de 55 à 160 %, l’anticrénelage jusqu’au MSAA 8×, la végétation et les ombres. Une marche couvre 300 m de rayon autour du centre. Le vol permet de sortir et d’inspecter le décor distant. Seuls les alentours du village sont prévus pour la promenade.
 
