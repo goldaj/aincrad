@@ -99,6 +99,8 @@ def voute(o,c,p,u,largeur,depart,fleche,e,haut,ton=PIERRE,n=16,bande=.53):
 
 def flamme(o,p,u,v,largeur,h,couleur,fil=OR,entailles=0.):
     """Étendard suspendu par deux anneaux. Retombée irrégulière et liséré tissé."""
+    if not 0.<=entailles<.877:
+        raise ValueError("La déchirure est une fraction de la hauteur de toile")
     n,m=10,7
     a=p-u*(largeur*.626)
     b=p+u*(largeur*.626)

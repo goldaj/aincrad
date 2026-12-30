@@ -10,6 +10,7 @@ const NORD_EST=Vector3(.7245,0.,-.68927)
 const TOUR=Vector3(3150.,17.,-3500.)
 static var DERNIER:int=SEUIL+preload("res://interface/carte_karluin.gd").nombre()-1
 var quartiers:=preload("res://plateau/vestiges.gd").new()
+var dessous:=preload("res://plateau/vestiges.gd").new()
 var parent:Node
 var joueur:CharacterBody3D
 var enduit:ShaderMaterial
@@ -20,6 +21,8 @@ var ambiante:=1.
 var abri:=0.
 var ombres_locales:=false
 var sources_feu:Dictionary={}
+var conduits:Dictionary={}
+var enterres:Dictionary={}
 var reflet:Color
 
 static func destination(id:int) -> bool:
@@ -41,22 +44,54 @@ func proche(p:Vector3) -> int:
 	if p.distance_to(position(plan,HAUT))<2.49: return HAUT
 	return -1
 
-static func profondeur_locale(q:Vector3) -> float:
-	# Cotes locales des couvercles. Le sol de la piste peut lui-même
-	# passer sous 19 m en plein air, en particulier au pied du pavillon.
+func passage_bas(q:Vector3) -> Vector3:
+	# C104 et C105 portent sur deux rétrécissements successifs sous le
+	# logis. On se tourne avant le premier, on abaisse la tête avant l'autre.
+	if q.y<4.6 or q.y>7.29 or absf(q.x-285.)>1.92 or q.z<3171. or q.z>3186.:
+		return Vector3.ZERO
+	var profil:=smoothstep(-1.32,-.34,minf(3184.-q.z,q.z-3180.))
+	var genoux:=smoothstep(-1.56,-.39,minf(3177.-q.z,q.z-3173.))
+	if maxf(profil,genoux)<=.0: return Vector3.ZERO
+	return Vector3(lerpf(lerpf(.31,.116,profil),.22,genoux),
+		lerpf(1.79,.499,genoux),lerpf(1.67,.433,genoux))
+
+func _indexer_galerie(axe:Array,largeur:float) -> void:
+	for i in range(1,axe.size()):
+		var a:=Vector2(axe[i-1][0],axe[i-1][1])
+		var b:=Vector2(axe[i][0],axe[i][1])
+		var cadre:=Rect2(a,b-a).abs().grow(largeur)
+		var bas:=Vector2i((cadre.position/32.).floor())
+		var haut:=Vector2i((cadre.end/32.).floor())
+		for x in range(bas.x,haut.x+1):
+			for z in range(bas.y,haut.y+1):
+				var cle:=Vector2i(x,z)
+				if not conduits.has(cle): conduits[cle]=[]
+				conduits[cle].append([a,b,largeur*largeur])
+
+func profondeur_locale(q:Vector3) -> float:
+	# Cotes locales des couvercles. Les abords du bourg et le fond de
+	# la cuvette restent au soleil, même à la cote des premières marches.
 	if absf(q.x+240.)<13. and absf(q.z-340.)<15.:
 		return 1.-smoothstep(20.,31.8,q.y)
-	if q.z>320. and q.z<3430. and q.x> -440. and q.x<584.:
-		return 1.-smoothstep(10.,17.8,q.y)
+	if q.x>=279. and q.x<=291. and q.z>=3151. and q.z<=3205.:
+		return 1.-smoothstep(25.1,32.4,q.y)
+	if q.y>=17.8: return .0
+	var p:=Vector2(q.x,q.z)
+	for voie:Array in conduits.get(Vector2i((p/32.).floor()),[]):
+		if p.distance_squared_to(Geometry2D.get_closest_point_to_segment(p,voie[0],voie[1]))<voie[2]:
+			return 1.-smoothstep(10.,17.8,q.y)
 	return .0
 
 func abrite(q:Vector3) -> bool:
 	if profondeur_locale(q)>.24: return true
+	if absf(q.x-285.)<10. and absf(q.z-3160.)<8.5 and q.y<37.4: return true
 	if absf(q.x-334.)<9. and absf(q.z-3800.)<8. and q.y<28.: return true
 	return false
 
 func lieu(q:Vector3) -> String:
 	if q.distance_to(PORTE)<6.: return "Porte de la forteresse"
+	var pli:=passage_bas(q)
+	if pli!=Vector3.ZERO: return "Sous la dalle" if pli.y<1.78 else "Passage de profil"
 	var nom:=""
 	var distance:=83.
 	for i in plan.stations.size():
@@ -83,6 +118,8 @@ func preparer(d:Dictionary) -> bool:
 		return false
 	plan=d
 	plan.sous_roche=plan.sous_roche.map(func(id): return int(id))
+	_indexer_galerie(plan.voies[2].slice(0,plan.galerie_005.size()),12.5)
+	for salle_laterale:Array in plan.caveaux.values(): _indexer_galerie(salle_laterale.slice(0,4),9.)
 	flux=FileAccess.open("res://monde/karluin.bin",FileAccess.READ)
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="KR5N": return false
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
@@ -119,9 +156,21 @@ func construire(p:Node) -> void:
 	joueur.camera.environment=climat
 	joueur.mobile.environment=climat
 	var fiches:Dictionary=p.monde._json("quartiers_karluin")
+	var voutes:={"chantiers":{}}
+	for cle:String in fiches.chantiers.keys():
+		var lot:Dictionary=fiches.chantiers[cle]
+		if not lot.get("instances_souterraines",false): continue
+		voutes.chantiers[cle]=lot
+		fiches.chantiers.erase(cle)
+		for banque:String in lot.get("appuis",[]): dessous.appuis[banque]=true
 	decor=quartiers.installer(p,fiches,_matiere)
+	var bas:Dictionary=dessous.installer(p,voutes,_matiere)
+	decor.lumieres.append_array(bas.lumieres)
+	decor.lots.merge(bas.lots)
+	decor.sources.append_array(bas.sources)
 	for chantier:Dictionary in fiches.chantiers.values():
 		for banque:String in chantier.get("appuis",[]): quartiers.appuis[banque]=true
+		for cle:String in chantier.get("enterrés",[]): enterres[cle]=true
 	plan.lumieres=decor.lumieres
 	for i in plan.lumieres.size():
 		var t:Array=plan.lumieres[i]
@@ -167,6 +216,8 @@ func regler(p:Node,opt:Dictionary) -> void:
 		mat.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
 		mat.set_shader_parameter("limite",portee)
 	quartiers.regler(opt)
+	dessous.regler(opt)
+	dessous.portee=minf(portee,116.)
 	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("a3b8ed"),.321)
 	reflet=climat.ambient_light_color
 	ambiante=ciel.ambient_light_energy*.929
@@ -258,6 +309,9 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 		for point in [Vector2(oeil.x,oeil.z),Vector2(pied.x,pied.z)]:
 			distance=minf(distance,point.distance_to(point.clamp(rect.position,rect.end)))
 		var limite:=portee if capture else 45.
+		# La brume des galeries devient opaque à 61 m. Pas de convoyage
+		# des salles enfouies derrière plusieurs parois sous la ville.
+		if enterres.has(cle): limite=minf(limite,145.)
 		if distance>limite+28.:
 			if volumes.has(cle):
 				var objet:Node3D=volumes[cle]
@@ -302,4 +356,5 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	if force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.:
 		_quartiers(oeil,pied)
 		quartiers.suivre(oeil,pied)
+		dessous.suivre(oeil,pied)
 		_secteurs(oeil,pied,force)

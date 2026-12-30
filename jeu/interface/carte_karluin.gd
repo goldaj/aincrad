@@ -5,7 +5,9 @@ const Plan=preload("res://interface/carte_etage.gd")
 const GROUPES={
 	"Pavillon":[0,27,28,29],
 	"Karluin":[1,2,3,4,5,7],
-	"Galeries":[30,6,8],
+	"Logis":[42,43,44,6],
+	"Galeries":[30,31,32,33,34],
+	"Tunnel":[35,36,37,38,39,40,41,8],
 	"Mine":[9,10,11],
 	"Prés":[12,13,25],
 	"Occident":[21,26,22],
@@ -56,6 +58,14 @@ static func presenter(m:Control,dedans:bool) -> void:
 
 static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 	var p:Dictionary=c.plan
+	if sous:
+		Plan.bandeaux(c,p.detours.tabletiers.slice(2),maxf(2.,2.74/c.pas),Color("b49cca"))
+		for caveau:Array in p.caveaux.values():
+			Plan.bandeaux(c,caveau.slice(0,3),maxf(2.,2.74/c.pas),Color("b49cca"))
+			Plan.bandeaux(c,caveau.slice(2,4),2.*caveau[4]/c.pas,Color("8976ae"))
+		for salle in [Rect2(275.,3152.,20.,16.),Rect2(-247.5,332.5,15.,15.)]:
+			if zone.intersects(salle):
+				c.draw_rect(Rect2(c.localiser(salle.position),salle.size/c.pas),Color("8976ae"))
 	for i in p.segments.size():
 		var tunnel:bool=i==2
 		if tunnel!=sous: continue

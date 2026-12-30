@@ -1,5 +1,20 @@
 extends "res://rendu/visite_rovia.gd"
 ## Contrôles de l'atelier. Toute pose de comparaison part d'un départ en jeu.
+var regard_bas:=.0
+var largeur_profil:=.0
+var accroupi:=0
+var etroit:=0
+
+func _mesurer_etroit() -> void:
+	var p:Vector3=joueur.position
+	if absf(p.x-285.)>.58 or absf(p.y-5.)>.3: return
+	if p.z>=3173. and p.z<=3177.:
+		regard_bas=maxf(regard_bas,joueur.hauteur_vue+p.y-5.)
+		accroupi+=1
+	if p.z>=3180. and p.z<=3184.:
+		largeur_profil=maxf(largeur_profil,2.*(absf(p.x-285.)+joueur.capsules.radius))
+		etroit+=1
+
 func verifier(c:Node) -> void:
 	controle=c
 	jeu=c.jeu
@@ -117,7 +132,7 @@ func _reperes(ids:Array) -> void:
 		var r:RefCounted=passages.ruines
 		_ok(passages.salle==precedent and passages.plateau()==5 and r.nb_appuis>0 and _memoire_001(),"charge")
 		_ligne_de_vue()
-		print(ident," ",actuel," attendu ",attendu," secteurs ",r.actifs.size()," appuis ",r.nb_appuis," lots ",r.volumes.size()," instances ",r.quartiers.visibles)
+		print(ident," ",actuel," attendu ",attendu," secteurs ",r.actifs.size()," appuis ",r.nb_appuis," lots ",r.volumes.size()," instances ",r.quartiers.visibles," sous roche ",r.dessous.visibles)
 		if "--carte" in controle.args:
 			controle._touche(KEY_M)
 			var ui:Control=jeu.interface
@@ -173,6 +188,7 @@ func _routes() -> void:
 	for i:int in liste:
 		var trajet:Array=chemins[i].duplicate()
 		var nom:String=str(i) if i<passages.plan.voies.size() else passages.plan.detours.keys()[i-passages.plan.voies.size()]
+		var mesurer:=nom in ["profil","tabletiers"]
 		ident="ruines_voie_"+nom
 		if i==0: jeu._repere(601)
 		else:
@@ -187,7 +203,12 @@ func _routes() -> void:
 			if not sol.is_finite(): continue
 			joueur.placer(sol,0.,.0,true)
 		await _attendre(11)
+		if mesurer: arbre.physics_frame.connect(_mesurer_etroit)
 		for sens in 2:
+			largeur_profil=.0
+			regard_bas=.0
+			accroupi=0
+			etroit=0
 			ident="ruines_voie_%s_%d"%[nom,sens]
 			var initial:float=joueur.distance
 			var chocs:int=joueur.nbr_collisions
@@ -203,15 +224,31 @@ func _routes() -> void:
 					fait=false
 					break
 			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
+			if mesurer:
+				m["hauteur_yeux_max"]=regard_bas
+				m["largeur_prise"]=largeur_profil
+				_ok(accroupi>0 and etroit>0 and regard_bas<.6096 and largeur_profil<.3048,"passages_etroits")
+				_ok(is_equal_approx(joueur.capsules.radius,joueur.RAYON) and is_equal_approx(joueur.capsules.height,joueur.HAUTEUR),"debout")
 			controle.mesures[ident]=m
 			print(ident," ",m)
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
+		if mesurer: arbre.physics_frame.disconnect(_mesurer_etroit)
 	if "--rues" in controle.args:
 		for i in passages.plan.annexes.size():
 			passages.plan.sondes.erase("rue_%02d"%i)
 			passages.plan.detours.erase("rue_%02d"%i)
 	joueur.fait.disconnect(_obstacle)
+
+func _cote_de_galerie(d:float) -> float:
+	var points:Array=passages.plan.galerie_005+passages.plan.cotes_puits
+	for i in range(1,points.size()):
+		var a:Array=points[i-1]
+		var b:Array=points[i]
+		var l:=Vector2(a[0],a[2]).distance_to(Vector2(b[0],b[2]))
+		if l>.001 and d<=l: return lerpf(a[1],b[1],d/l)+.873
+		d-=l
+	return 32.873
 
 func _paysages() -> void:
 	# La capsule passe sur la voie, sous la voûte si une cote est indiquée.
@@ -243,6 +280,9 @@ func _paysages() -> void:
 				var delta:=ligne.sample_baked(minf(longueur,d+9.))-ligne.sample_baked(maxf(.0,d-3.))
 				var cap:=delta.normalized().rotated(angle)*(-1. if "--inverse" in controle.args else 1.)
 				var y:=regles[5].to_float() if regles.size()>5 else 92.
+				if regles.size()<=5:
+					if id=="2": y=_cote_de_galerie(d)
+					elif passages.plan.detours.has(id): y=passages.plan.sondes[id]
 				var h:=regles[6].to_float() if regles.size()>6 else .05
 				ident="route_%s_%05d"%[id,roundi(d)]
 				await _a_pied(Vector3(p.x,y,p.y),Vector3(cap.x,.0,cap.y),h)

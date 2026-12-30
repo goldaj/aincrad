@@ -6,6 +6,12 @@ SCENES_005 = {
     "ilots": "IlotsDeKarluin005",
     "arceaux": "ArceauxDeKarluin005",
     "necropole": "Necropole005",
+    "crypte": "ChapelleEnterree005",
+    "remontee": "PuitsDuJour005",
+    "galeries": "GaleriesDeKarluin005",
+    "caveaux": "DixCaveaux005",
+    "lapidaire": "Lapidaire005",
+    "tabletiers": "LogisDesTabletiers005",
 }
 
 

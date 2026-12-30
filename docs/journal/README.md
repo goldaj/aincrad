@@ -485,6 +485,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 19 h 59** — [Arceaux et entrée des catacombes](../plateau/passages.md#sous-les-gardiennes). La chaussée reste continue au-dessus de la descente. Contrôle les deux sens et reprend le drapé, les ailes et les fixations à la lecture des vues de jour. Les 35 vérifications sur les deux départs aboutissent. Les galeries restent en chantier.
 
+- **Assistant, 20 h 37** — Réunit les trois niveaux, dix branches inventées et [le puits de remontée](../plateau/passages.md#les-galeries-de-karluin). Le recoupement des cotes C104 et C105 rattache la fente et le boyau au logis au-dessus de la chapelle. Ouvre un second chemin à travers [cette maison](../plateau/passages.md#la-maison-et-la-chapelle). Le réglage de la posture à la reprise complète la marche. Dans la copie locale de raccord seulement, les fichiers de déplacement et de passage sont préparés dans `ea988f10`, après `4004c528`. [Mesures et réserves](../plateau/essais.md#appuis-du-pays-des-ruines).
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

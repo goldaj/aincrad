@@ -4,7 +4,9 @@ L'identité documentaire ne dépend pas du point de prise de vue. Les
 coordonnées du lieu subsistent même quand un passage impose du recul.
 """
 import json
+from math import dist
 from pathlib import Path
+from karluin_tunnel import bifurcations, relier
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -16,7 +18,7 @@ POSES = {
     "catacombes": (560.,19.,3444.,560.,3423.,.223),
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
     "vieux": (1260.,49.,3573.,1260.,3520.,.165),
-    "remontee": (-240.,32.,355.,-240.,340.,-.143),
+    "remontee": (-243.87,32.,360.48,-240.,340.,.179),
     "mananarena": (0.,30.,270.,0.,0.,-.114),
     "mine": (0.,9.,24.,0.,0.,.037),
     "cafe": (151.,13.2,-79.,145.,-84.,.018),
@@ -45,6 +47,34 @@ AUTRES = [
      "Un astrolabe de cuivre domine le chemin du pavillon. Les deux escaliers de la cour se rejoignent sous ses anneaux."),
     ("vestibule","Sous les gardiennes",(560.,6.4,3399.,560.,3429.,.248),
      "Au bas de l’escalier, les feux de la place ne sont plus visibles. Les ailes des deux gardiennes sont taillées en creux sur les parois."),
+    ("ex_voto","Niche des offrandes",(2.17,2.77,-.32,-1.89,-.06),
+     "Sous la première rangée de maisons, des coupelles en terre cuite occupent les tablettes d’un petit caveau."),
+    ("faille","La fente bleue",(-1.3,1.97,.0,-.38,.031),
+     "Au fond du caveau, un mince rayon bleu filtre entre les blocs tombés sur la veine de cristal."),
+    ("trappe","La trappe de bronze",(-2.01,2.09,.24,-2.36,-.093),
+     "Au deuxième niveau, les maillons d’une chaîne se perdent dans l’ouverture d’un ancien monte-charge."),
+    ("lanternes","Chambre des lanternes",(-2.61,1.69,1.,-2.,.147),
+     "Dans la salle basse, des lampes de verre pendent aux anneaux des anciens porteurs."),
+    ("pontons","Le chenal tari",(1.6,1.64,.15,-1.7,-.044),
+     "Des consoles de pierre marquent l’ancienne ligne d’eau. Le bois a séché entre les piles de la grande salle."),
+    ("geodes","Cristal fendu",(-1.74,2.47,.37,-2.,.053),
+     "Les tailleurs ont buté sur un banc de roche violette. Les pointes les plus fines se serrent au pied de la cassure."),
+    ("cadrans","Les cadrans muets",(1.82,1.41,.03,-.74,.058),
+     "Des disques de laiton sans aiguilles gardent les phases de la lune et le souvenir d’une horloge."),
+    ("atelier","Tailleurs de stèles",(-1.21,3.54,.6,-1.711,-.042),
+     "Les dernières stèles n’ont reçu qu’une bordure. Les traces de gradine sont encore visibles dans la pierre."),
+    ("sanctuaire","Les deux couronnes",(.0,1.02,.0,-2.88,.124),
+     "Deux couronnes de lumière marquent la salle reculée où les anciens piliers retiennent la montagne."),
+    ("vigie","Le guet souterrain",(-1.95,2.73,.17,-1.02,.087),
+     "À l’approche du puits, une dernière salle conserve les signaux de couleur de la mine."),
+    ("jour","Le jour du puits",(-240.,-10.6,343.23,-240.,340.,1.204),
+     "L’escalier tourne autour du vide. Un peu moins de quatre tours séparent les dernières mousses de la lumière du jour."),
+    ("maison","Logis des tabletiers",(285.,32.,3181.4,285.,3167.,.201),
+     "Au bout du chemin du nord, la maison aux tablettes de buis recouvre la chapelle. L’escalier intérieur descend sous les caves."),
+    ("devers","La pierre fendue",(285.,5.,3187.52,285.,3180.,-.084),
+     "Entre les deux dalles, avance de profil vers la bande de lumière. Le dernier boyau se franchit à genoux. L’allée principale de la chapelle arrive de l’autre côté."),
+    ("boyau","Le passage bas",(285.,5.,3175.09,285.,3171.,-.029),
+     "La dalle basse s’arrête près de la chapelle. Le regard se relève progressivement quand le passage s’élargit."),
 ]
 
 
@@ -66,16 +96,31 @@ def parcours(d):
                             (180.85,4181),(199.15,4181),(199.15,4131.24),
                             (190,4131.24),(190,4118)])
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
+    bifurcations(d,ajouter)
+
+
+def cadrage(salle,pose):
+    """Les vues obliques sont cotées par rapport à la salle, pas au nord."""
+    _,_,a,b,_,y=salle
+    l=dist(a,b)
+    vx,vz=(b[0]-a[0])/l,(b[1]-a[1])/l
+    def point(u,v):
+        return round(a[0]+u*vz+v*vx,4),round(a[1]-u*vx+v*vz,4)
+    x,z=point(pose[0],pose[1])
+    return (x,y,z,*point(pose[2],l+pose[3]),pose[4])
 
 
 def completer(d):
+    relier(d)
     d["stations"]=d["stations"][:len(POSES)]
     assert [s[4] for s in d["stations"]]==list(POSES)
     d["poses"]=list(POSES.values())
     for cle,nom,p,notice in AUTRES:
+        if cle in d["caveaux"]: p=cadrage(d["caveaux"][cle],p)
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
-    d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in ("chapelle","vestibule")]
+    souterrains={"chapelle","vestibule","jour","devers","boyau",*d["caveaux"]}
+    d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in souterrains]
     parcours(d)
     assert len(d["stations"])==len({s[4] for s in d["stations"]})==len(d["poses"])<100
 

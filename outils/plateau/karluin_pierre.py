@@ -5,6 +5,7 @@ et l'usure de l'arête n'avancent pas la face du contact.
 """
 from math import floor, hypot
 from fabrique_blender import *
+from fabrique_blender import rosace as ornement
 from relief_jeu import Relief
 
 BASALTE="485168"
@@ -26,6 +27,14 @@ ROUILLE="b44726"
 MAUVE="754464"
 MOUSSES=("586c3a","747c39","5b733c","839448","91a45b")
 DORURES=("e3b363","b9783f","f8ce81","cd984c")
+
+
+def rosace(o,p,u,v,rayon,ton,mat=ÉMAIL,nb=6,bouton=OR):
+    # La rosace de la fabrique commune réserve le marqueur 15 aux pétales.
+    # Sur la gravure et la toile, le shader y lit l'amplitude du vent.
+    if mat in (ÉTOFFE,GRAVURE,TOILE):
+        raise ValueError("Émail ou métal pour une rosace rigide")
+    ornement(o,p,u,v,rayon,ton,mat,nb,bouton)
 
 
 def paire(g,cle,nom):
