@@ -358,7 +358,7 @@ def compiler(n):
             for p in a["sites"]])
     if n in INVENTES and ("esquisse" not in a or any(p["origine"] == "œuvre" for p in a["sites"])):
         raise ValueError(f"{n} · une proposition ne prouve aucun lieu")
-    a["disques"] = CERCLES + {10: ["cuve"], 36: ["tuyau"], 65: ["soupirail", "poivriere"],
+    a["disques"] = CERCLES + {10: ["cuve"], 36: ["tuyau"], 38: ["colombier"], 65: ["soupirail", "poivriere"],
                               66: ["pinacle"], 100: ["fleche"]}.get(n, [])
     def seuil(k):
         x, y = points[k]

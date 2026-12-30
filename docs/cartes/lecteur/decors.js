@@ -1,4 +1,4 @@
-/* Dessins originaux des quatre plateaux fondés sur des indices locaux.
+/* Dessins originaux des quatre cartes sur indices locaux et des 63 créations.
    Échelle du sol en mètres, lumière venant du nord-ouest. */
 "use strict";
 function DecorsLibres(g,d,s,options,vue,P,segment){
@@ -612,7 +612,616 @@ function DecorsLibres(g,d,s,options,vue,P,segment){
       }
     });
   }
+  // Miniatures des propositions. Elles suivent le mètre de la carte. Les
+  // décors en élévation sont projetés au sol, sans ajouter de bâtiment au CSV.
+  function ornements(haut){
+    if(!d.esquisse||!options.terrain||options.invention===false)return;
+    const h=alea(n*973+11),vert="#71ab66",blanc="#fff8d9",eau="#4cbac9",chene="#865034",
+      brique="#ae4240",bleu="#245790",orPale="#ffdfa1",nuit="#253456",argent="#b3c4d2";
+    function autour(id,r,f,angle=0){
+      const p=site(id);
+      if(!p||p.origine==="fans"&&options.fans===false||!vue(p.x,p.y,r))return;
+      at(p.x,p.y,angle);f(p);end();
+    }
+    function entre(a,b,f){
+      const p=site(a),q=site(b);
+      if(!p||!q||!options.fans&&(p.origine==="fans"||q.origine==="fans"))return;
+      const l=hypot(q.x-p.x,q.y-p.y);
+      if(!vue((p.x+q.x)/2,(p.y+q.y)/2,l/2+128))return;
+      at(p.x,p.y,Math.atan2(q.y-p.y,q.x-p.x));f(l);end();
+    }
+    function roue(x,y,r,rayons=12,c=chene){
+      at(x,y);disc(1.6,2.4,r,ombre);disc(0,0,r,c,r*.22);disc(0,0,r*.86,orPale,r*.052);
+      for(let j=0;j<rayons;j++){
+        at(0,0,j*T/rayons);line(0,0,0,r,c,r*.093);box(-.078*r,r*.85,.156*r,.26*r,or);end();
+      }
+      disc(0,0,.24*r,nuit);disc(-.04*r,-.04*r,.16*r,or);end();
+    }
+    function bourgeon(x,y,r,c,a=0,k=7){
+      at(x,y,a);disc(.09*r,.19*r,r,ombre);
+      for(let j=0;j<k;j++){
+        const b=T*j/k;
+        ellipse(r*.51*cos(b),r*.51*sin(b),r*.57,r*.23,c,b);
+        line(0,0,.79*r*cos(b),.79*r*sin(b),ivoire,.04*r);
+      }
+      disc(0,0,r*.26,or);disc(-r*.06,-r*.05,r*.15,blanc);end();
+    }
+    function refletEau(x,y,r,clair=eau){
+      disc(x+2,y+2,r,ombre);disc(x,y,r,ivoire);disc(x,y,r*.92,chene);
+      disc(x,y,r*.85,grad(x,y,r,[encre,clair,ivoire],.26,.26));
+      for(let i=0;i<5;i++){const u=x+r*.3*sin(i*31),v=y+r*(i-2)*.21;line(u-r*.27,v,u+r*.31,v,"#fffde6aa",r*.03);}
+    }
+    function cretes(x,y,r,a,c,k=9){
+      at(x,y,a);
+      for(let i=0;i<k;i++){
+        const t=i/(k-1),f=r*(.54+.46*sin(t*PI));
+        poly([[.81*t*r,0],[.81*t*r+.33*r,-f],[.81*t*r+.43*r,-f-.29*r],[.81*t*r-.12*r,-f]],ombre);
+        poly([[.81*t*r,0],[.81*t*r+.12*r,-f],[.81*t*r+.32*r,-f-.31*r],[.81*t*r+.41*r,-.42*f]],i%2?c:argent);
+        line(.81*t*r,0,.81*t*r+.32*r,-f-.31*r,ivoire,1.1);
+      }
+      end();
+    }
+    function coque(x,y,w,b,a,c){
+      at(x,y,a);ellipse(3,5,w,b,ombre);ellipse(0,0,w,b,chene);ellipse(0,0,w*.93,b*.89,c);
+      line(-w,0,w,0,or,.9);
+      for(let j=-4;j<=4;j++){const v=b*.9*Math.sqrt(1-j*j/25);line(j*w/5,-v,j*w/5,v,ivoire,1.4);}
+      end();
+    }
+    function corde(t,ep=3,c=ivoire){
+      segment(t,ombre,ep+2.6);segment(t,c,ep);
+    }
+    function velum(x,y,r,c,a=0){
+      at(x,y,a);poly([[1,-r+4],[r+1,4],[1,r+4],[1-r,4]],ombre);
+      for(let i=0;i<4;i++){at(0,0,PI*i/2);poly([[0,0],[r,0],[0,r]],i%2?c:ivoire);line(0,0,0,r,or,.8);end();}
+      disc(0,0,1.4,or);end();
+    }
+    function orbe(x,y,r,c){
+      disc(x+r*.16,y+r*.25,r,ombre);disc(x,y,r,grad(x,y,r,[blanc,c,nuit],-.25,-.34));
+      disc(x-.34*r,y-.38*r,r*.14,"#fffff799");lueur(x,y,r*1.7);
+    }
+    if(!haut)switch(n){
+      case 12:
+        autour("vannes",115,()=>{
+          for(let j=-2;j<=2;j++){
+            const t=j*24;box(-21,t-10,42,19,j%2?"#bb8484":"#60909a");box(-19,t-8,38,15,fer);
+            line(-16,t,16,t,argent,6);for(let i=-16;i<18;i+=4)line(i,t-4,i+2,t+4,ivoire,1);
+            roue(24,t,8,7);
+          }
+        },.37);break;
+      case 13:
+        autour("lande",201,()=>{
+          for(let j=0;j<35;j++){
+            const a=j*2.39,r=34+21*Math.sqrt(j);
+            bourgeon(r*cos(a),r*sin(a),h(4,13),j%3?"#6592e5":"#5650a7",a,10);
+          }
+        });break;
+      case 14:
+        autour("roues",134,()=>{
+          for(let j=-2;j<=2;j++){const x=43*j;
+            box(x-17,-27,34,54,ombre);line(x,-31,x,31,chene,7);roue(x,j%2?11:-11,18,14);
+          }
+          line(-113,0,113,0,or,4);
+        },-.51);break;
+      case 15:
+        autour("cercle",128,()=>{
+          for(let j=0;j<58;j++){const a=T*j/60;
+            at(0,0,a);box(-2,73,4,j%5===0?36:24,orPale);box(-1,74,2,21,chene);end();
+          }
+          disc(0,0,62,nuit,7);disc(0,0,58,or,2);line(0,0,47,-78,or,7);
+          orbe(0,0,15,or);
+        });break;
+      case 16:
+        autour("gradins",172,()=>{
+          for(let j=0;j<7;j++){
+            const x=j*33-98,y=43*sin(j*.77);refletEau(x,y,46-3*j,j%2?eau:"#98acdf");
+            ellipse(x-7,y+16,31,15,"#ecfbff74",-.41);
+          }
+        },-.66);break;
+      case 17:
+        autour("nef",195,()=>{
+          for(let i=-4;i<=4;i++)for(const c of [-1,1]){
+            const x=i*31,y=c*(37-12*cos(i*.61));disc(x,y,19,"#224449");
+            for(let j=0;j<9;j++){const a=j*T/9;disc(x+10*cos(a),y+9*sin(a),7,j%2?"#71a498":"#91beb6");}
+            bourgeon(x,y,11,"#3260b9",i);
+          }
+        },.25);break;
+      case 18:
+        autour("trois",110,()=>{
+          for(let j=0;j<3;j++){at(0,0,j*T/3);
+            box(-18,20,36,32,"#b09a6b");box(-22,27,44,12,nuit);
+            for(const x of [-18,18])orbe(x,32,8,vert);line(-12,33,12,33,or,4);
+            end();
+          }
+          disc(0,0,17,ivoire);roue(0,0,14,9,vert);
+        });break;
+      case 21:
+        autour("voiles",180,()=>{
+          for(let i=0;i<4;i++){
+            at(i*59-94,41*sin(i*1.63),-.44+i*.14);
+            poly([[-21,-42],[21,-36],[23,40],[-24,41]],"#e6f4f9a4");
+            for(let j=-6;j<=6;j++)line(-23,j*6,22,j*6+4,blanc,.62);
+            for(const c of [-1,1]){line(c*22,-46,c*22,44,chene,2.3);orbe(c*22,-45,3.8,eau);}
+            end();
+          }
+        });break;
+      case 23:
+        autour("feu",164,()=>{
+          for(let j=0;j<13;j++){
+            const x=38*sin(j*.51),y=(j-6)*19;
+            at(x,y,.51*cos(j*.51));box(-14,-9,28,18,chene);
+            disc(0,0,10,brique);disc(0,0,7,fer);disc(0,0,5,"#f78a36");lueur(0,0,24);end();
+          }
+        },.39);break;
+      case 24:
+        autour("nasses",157,()=>{
+          for(let k=0;k<4;k++)for(const c of [-1,1]){
+            const x=k*17-4,y=(5+k*18)*c;
+            corde([[x,y],[x+17,y+18*c],[x-24,y+18*c]],3.5,chene);
+            for(let i=0;i<6;i++)line(x-i*4,y+i*3*c,x+17-i*7,y+18*c,ivoire,.67);
+          }
+        },-.35);break;
+      case 26:
+        autour("fossile",175,()=>{
+          const p=[];
+          for(let j=0;j<=217;j++){
+            const a=j*.088,r=5+120*(j/217)**1.92;
+            const x=r*cos(a),y=r*sin(a);p.push([x,y]);
+            if(j%4===0)line(x,y,(r*1.26+2)*cos(a+.12),(r*1.26+2)*sin(a+.12),"#b8996a",3.1);
+          }
+          corde(p,8,orPale);
+        });break;
+      case 29:
+        autour("piste",164,()=>{
+          for(let j=-2;j<=2;j++){
+            at(j*48,j*j*16-27,j*.26);
+            poly([[-18,-23],[-3,-7],[0,-30],[3,-7],[18,-23],[14,12],[0,26],[-14,12]],j%2?ivoire:"#edbf85");
+            for(let i=-3;i<=3;i++)line(0,23,i*5,i?-12:-31,chene,1);end();
+          }
+        });break;
+      case 30:
+        autour("cloche",161,()=>{
+          for(let j=-2;j<=2;j++){const x=j*51,y=18*sin(j),r=24-abs(j)*4;
+            disc(x+4,y+11,r+3,ombre);disc(x,y,r+3,or);disc(x,y,r,fer);
+            orbe(x,y,r-3,"#aa6234");roue(x,y,r*.34,6);
+            line(x,y-r*.57,x,y-1.6*r,or,1.9);orbe(x,y-1.63*r,3,eau);
+          }
+        },-.21);break;
+      case 31:
+        autour("breche",115,()=>{
+          for(let j=-9;j<=9;j++){
+            at(0,0,j*.123);poly([[0,0],[-5,82],[0,j%2?97:84],[5,82]],j%2?brique:"#eb7144");line(0,0,0,83,or,.95);end();
+          }
+          orbe(0,0,12,or);
+        },2.71);break;
+      case 32:
+        autour("bleu",116,()=>{
+          for(let r=96;r>8;r-=10)ellipse(0,(96-r)*.18,r,r*.75,["#3b5dad","#526bc6","#9cafd7"][floor(r/10)%3],-.4);
+          ellipse(0,15,21,12,nuit,-.4);roue(39,-24,14);
+        });break;
+      case 33:
+        autour("corde",169,()=>{
+          for(let j=-4;j<=4;j++){
+            const p=[];for(let i=-24;i<=24;i++)p.push([5*i,j*9+5*sin(j*.42+i*.56)]);
+            segment(p,"#522b28",7);segment(p,j%2?"#dc7442":"#efac56",2.4);
+          }
+        },-.92);break;
+      case 34:
+        autour("canne",116,()=>{
+          for(const j of [-3,-2,-1,1,2,3]){
+            const y=j*19;
+            line(-78,y,62,y,fer,1.9);
+            for(let i=0;i<=6;i++)orbe(i*19-67,y+5*sin(i*.58),h(4,8),i%2?"#3fc2a1":"#479867");
+          }
+        },.25);break;
+      case 37:
+        autour("fumee",150,()=>{
+          for(const j of [-1,1]){
+            at(j*64,j*31,.34);box(-29,-26,58,50,orPale);box(-24,-21,48,41,chene);box(-19,-16,38,31,encre);
+            for(let k=0;k<8;k++)box(3,14-k*3,15,2.4,"#c28b4d");
+            orbe(-12,-4,4,brique);
+            for(let i=0;i<9;i++)disc(-12+i*4,-4-i*5,4+i*1.3,"#f7eedd38");end();
+          }
+        });break;
+      case 38:
+        autour("roue",91,()=>{
+          for(let j=0;j<36;j++){at(0,0,j*T/36);
+            box(-3,24,6,9,ivoire);disc(0,29,1.37,encre);end();}
+          line(0,0,-36,-13,chene,4.2);line(0,0,-36,-13,or,1.4);
+        });break;
+      case 41:
+        autour("grotte",145,()=>{
+          for(let j=0;j<100;j++){
+            const a=j*2.39,r=10+Math.sqrt(j)*11.5,x=r*cos(a),y=r*sin(a)*.69;
+            ellipse(x,y,5,8,fer,.28);orbe(x,y,4.2,j%2?"#609bed":"#47bab8");
+            line(x+1.5,y-7,x+5,y-17,"#d1fff1bc",1.3);
+          }
+        });break;
+      case 42:
+        autour("rose",159,()=>{
+          for(let k=-3;k<=3;k++)cretes(k*27,31*sin(k),32+16*cos(k*.78),-.4,"#de7ba6",6);
+        },.86);
+        autour("bleu",95,()=>cretes(-47,30,51,.1,"#3692cb",14));break;
+      case 43:
+        autour("cle",90,()=>{
+          for(let j=0;j<5;j++){
+            at(0,0,j*T/5);const c=[or,bleu,brique,vert,ivoire][j];
+            disc(0,-47,12,nuit);disc(0,-47,9,c,3);
+            line(0,-40,0,-14,c,4);box(0,-19,8,3,c);end();
+          }
+        });break;
+      case 44:
+        autour("fronde",182,()=>{
+          line(0,-135,0,124,ivoire,7);
+          for(let j=-5;j<=5;j++)for(const c of [-1,1]){
+            const u=27+77*cos(j*.27);at(0,j*21,-c*.45);
+            ellipse(c*u*.55,0,u*.5,13,ombre);ellipse(c*u*.55,-3,u*.49,11,j%2?vert:"#397b52");
+            line(0,0,c*u,-4,orPale,2);end();
+          }
+        },-.74);break;
+      case 45:{
+        const pans=d.formes.filter(f=>f[0]==="rempart");
+        for(const [,,p] of pans){
+          for(let j=1;j<p.length;j++){
+            const [x,y]=p[j-1],[u,v]=p[j],L=hypot(u-x,v-y);
+            at(x,y,Math.atan2(v-y,u-x));
+            for(let k=45;k<L-28;k+=86){
+              box(k-22,-26,44,52,chene);
+              for(let i=0;i<6;i++)box(k-20+i*7,-24,5.9,48,["#bd5360","#b58652",vert,nuit][i%4]);
+              line(k-21,-11,k+21,-11,orPale,2.5);
+            }
+            end();
+          }
+        }
+        break;}
+      case 51:
+        autour("haut",144,()=>{
+          for(let j=0;j<4;j++)for(let k=0;k<7;k++){
+            at(0,0,j*T/4);const x=(k-3)*27,c=[brique,"#425592","#18817b","#b77a21"][j];
+            velum(x,107,13,c,.74);orbe(x,83,4.2,or);end();
+          }
+        });break;
+      case 52:
+        autour("ombre",193,()=>{
+          for(let i=0;i<36;i++){
+            const a=i*2.43,r=27+Math.sqrt(i)*20;at(r*cos(a),r*sin(a),a);
+            ellipse(8,15,43,22,ombre,.27);ellipse(0,0,43,22,i%2?"#306940":"#82a740",.27);
+            line(-39,-11,40,11,orPale,1.22);end();
+          }
+        });break;
+      case 53:{
+        const contour=d.formes.find(f=>f[0]==="rempart")[2];
+        poly(contour,"#8e48355c");
+        const pts=contour.map(([x,y])=>[x+14,y+23]);segment(pts,ombre,21);
+        const surBord=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
+        for(let j=0;j<3;j++)for(let i=0;i<10;i++){
+          const a=surBord(contour[j],contour[j+1],i/10);
+          const b=surBord(contour[6-j],contour[5-j],i/10);
+          corde([a,b],10,i%3?chene:"#ba7956");segment([a,b],orPale,1.8);
+        }
+        corde([contour[0],contour[3]],22,chene);segment([contour[0],contour[3]],or,4);
+        autour("vitre",120,()=>refletEau(0,0,72,"#c47a39"));break;}
+      case 54:
+        autour("rond",117,()=>{
+          for(let j=0;j<28;j++){
+            const a=j*T/28;at(0,0,a);
+            ellipse(0,67,6,11,nuit,h(-.21,.21));
+            ellipse(0,65,4.5,9,[argent,"#b35b45",ivoire][j%3],.19);end();
+          }
+          bourgeon(0,0,19,brique,0,11);
+        });break;
+      case 58:
+        autour("fleurs",211,()=>{
+          for(let j=0;j<65;j++){
+            const a=2.4*j,r=36+Math.sqrt(j)*16,x=r*cos(a),y=r*sin(a);
+            disc(x+3,y+3,17,ombre);disc(x,y,16,"#33846a",0,a+.31,a+T-.08);
+            if(j%3!==0)bourgeon(x-2,y-2,9,j%2?blanc:"#ffe3db",a,10);
+          }
+        });break;
+      case 60:
+        autour("puits",240,()=>{
+          for(let j=9;j>=1;j--){
+            const r=20*j;disc(j*4,0,r,j%2?"#bb7650":"#d48859");disc(j*4,0,r,nuit,2.2);
+            disc(j*4,0,r*.97,orPale,2.3,.25,.84*PI);
+          }
+          refletEau(3,0,19);
+        });break;
+      case 62:
+        autour("voute",153,()=>{
+          for(let i=0;i<7;i++){
+            const trace=[];
+            for(let j=-49;j<=49;j++){
+              const x=j*2.8,y=(i-3)*18+10*sin(j*.21+i);
+              trace.push([x,y]);if(!(j%4))bourgeon(x,y+3,6,j%3?blanc:"#ffb7bb",i,5);
+            }
+            segment(trace,"#334d30",6);segment(trace,vert,3.8);
+          }
+        },-.41);break;
+      case 63:
+        autour("glace",180,()=>{
+          for(let i=0;i<75;i++){
+            const a=i*2.42,u=18+14*Math.sqrt(i);at(u*cos(a),u*sin(a),a);
+            disc(1,3,14,"#13376789");disc(0,0,12,"#b2d8e6");
+            for(let j=0;j<6;j++){at(0,0,j*T/6);line(0,0,0,16,blanc,1.2);line(0,8,4,12,blanc,.86);end();}
+            end();
+          }
+        });break;
+      case 64:
+        autour("col",185,()=>{
+          for(const x of [-94,94])box(x-11,-64,22,128,chene);
+          for(let j=-6;j<6;j++){
+            const y=j*9+4;line(-94,y,94,y,ombre,3);line(-94,y,94,y,j%2?or:argent,1.5);
+            for(const x of [-94,94])disc(x,y,3,fer);
+          }
+        },.41);break;
+      case 67:
+        autour("lin",223,()=>{
+          for(let j=-4;j<=4;j++)for(let i=-6;i<=6;i++){
+            const t=j*24+i*2.7;
+            poly([[22*i,t],[22*i+17,t+3],[22*i+16,t+15],[22*i-1,t+12]],j>1?bleu:j>0?"#8da1dc":blanc);
+            line(i*22,t,i*22+22,t+3.1,chene,.91);
+          }
+        },.6);break;
+      case 68:{
+        const cours=d.formes.find(([k])=>k==="arcade")[2];
+        segment(cours,"#dff1d0",34);segment(cours,"#204758",29);segment(cours,"#54ddd8",23);
+        segment(cours,"#478baa",12);
+        autour("jet",91,()=>{for(let j=0;j<93;j++){
+          const a=h(0,T),r=h(3,77);ellipse(r*cos(a),r*sin(a),h(2,7),3,"#ddfffc95",a);
+        }});
+        break;}
+      case 69:
+        autour("coupes",173,()=>{
+          for(let i=0;i<5;i++)for(let j=-3;j<=3;j++){
+            const x=j*27,y=84+i*26;
+            if(i%2&&j%2)continue;
+            disc(x+2,y+5,11,ombre);disc(x,y,11,bleu);disc(x,y,9,or);
+            for(let u=0;u<11;u++)line(x+h(-7,1),y+h(-7,6),x+h(2,7),y+h(-6,6),u%2?brique:orPale,.87);
+          }
+        },-.47);break;
+      case 70:
+        autour("rond",238,()=>{
+          for(let k=0;k<4;k++)for(let i=0;i<33+12*k;i++){
+            const a=T*i/(33+12*k),r=43+46*k+h(-7,7),x=r*cos(a),y=r*sin(a);
+            const c=["#58ffaf","#57e3f7","#a2b9f4",or][k];
+            disc(x,y,14,grad(x,y,14,[c+"ab",c+"00"],0,0));orbe(x,y,h(2,5),c);
+          }
+        });break;
+      case 71:
+        autour("cor",138,()=>{
+          at(0,0,-.7);poly([[-88,-4],[38,-14],[76,-38],[76,38],[38,14],[-88,4]],chene);
+          poly([[-88,-2],[42,-9],[76,-21],[67,7],[-88,1]],or);
+          ellipse(75,0,9,39,or);ellipse(77,0,7,33,nuit);line(9,-12,9,12,blanc,5);end();
+        });break;
+      case 73:
+        autour("place",188,()=>{
+          for(let i=-16;i<=16;i++)for(let j=-16;j<=16;j++){
+            const r=hypot(i,j),t=max(abs(i),abs(j));
+            if(r>16||i+j*.69<0&&h()<.087*r)continue;
+            const c=t%5===0?or:i===j||i+j===0?ivoire:t%3?bleu:brique;
+            box(i*9,j*9,8.3,8.3,c);
+          }
+        },.19);break;
+      case 76:
+        autour("bassin",119,()=>{
+          disc(0,0,97,ivoire,7);disc(0,0,29,fer);disc(0,0,26,ivoire);
+          for(let j=0;j<36;j++){at(0,0,T*j/36);line(0,95,0,j%3?103:108,or,2);end();}
+        });
+        autour("mine",116,()=>{for(let j=-2;j<=2;j++)cretes(-17+j*26,44,43,j*.14,"#7ddacf",7);});
+        break;
+      case 77:
+        autour("treuil",78,()=>roue(-32,3,18,14));break;
+      case 78:
+        autour("fond",108,()=>{
+          disc(0,0,94,ombre);disc(0,0,78,fer);disc(0,0,72,nuit);
+          for(let i=0;i<7;i++)disc(0,0,14+i*10,i%2?orPale:argent,2,-1.34,.86);
+          disc(13,10,26,grad(13,10,26,["#fffadd","#fff6d003"],0,0));
+        },.66);break;
+      case 79:
+        autour("marteau",110,()=>{
+          for(let i=-3;i<=3;i++){
+            const x=i*23;box(x-5,-43,12,73,chene);box(x-8,-42,19,17,fer);
+            line(x-7,-39,x+9,-39,argent,3);disc(x,0,5,or);lueur(x,-35,19);
+          }
+          roue(-16,36,19,12,fer);roue(28,36,19,12,fer);
+        },.07);break;
+      case 80:
+        autour("poids",137,()=>{
+          disc(0,0,93,ombre);disc(0,0,83,nuit);disc(0,0,77,or,2);
+          for(let j=0;j<60;j++){at(0,0,j*T/60);line(0,62,0,j%5?69:75,ivoire,j%5?1:2.5);end();}
+          line(0,0,27,42,or,2);orbe(27,42,14,or);
+        });break;
+      case 81:
+        entre("visee","tour",L=>{
+          for(let j=0;j<6;j++){
+            const x=54*j;box(x-6,-24,18,47,ombre);
+            for(const t of [-1,1]){box(x-6,t*12-6,13,12,nuit);orbe(x,t*12,4,orPale);}
+          }
+          line(0,0,L-31,0,"#fff4d4ad",1.3);
+        });break;
+      case 82:
+        autour("vis",96,()=>{
+          disc(0,0,57,nuit);disc(0,0,54,or,3.8);
+          for(let j=0;j<36;j++){at(0,0,T*j/36);
+            poly([[-2,11],[2,11],[4,50],[-4,50]],["#eab461","#9b6629",orPale][floor(j/12)]);
+            end();
+          }
+        });autour("cristal",90,()=>cretes(-27,12,42,.53,"#cef4fc",9));break;
+      case 83:
+        autour("quai",207,()=>{
+          for(let j=0;j<3;j++){
+            const x=68+j*41,y=-13+j*27;
+            coque(x,y,55-j*7,16,1.39,["#ddac47","#4d8284","#ac7846"][j]);
+            line(x-11,y-42,x+8,y+42,nuit,2);orbe(x,y,3,blanc);
+          }
+          corde([[0,0],[44,-12],[67,-14]],6,chene);
+        });
+        autour("cale",90,()=>coque(0,0,57,14,.32,"#b48952"));break;
+      case 84:
+        autour("graine",147,()=>{
+          ellipse(0,0,123,54,ombre,-.76);
+          at(0,0,-.76);
+          for(let j=-4;j<=4;j++){
+            const t=[];
+            for(let i=0;i<36;i++)t.push([6*i-106,12*j*sin(PI*i/35)]);
+            segment(t,chene,9);segment(t,j%2?orPale:"#e7984f",5);
+          }
+          end();
+        });
+        autour("cime",98,()=>bourgeon(16,-11,52,ivoire,.43,17));break;
+      case 85:{
+        for(const [idx,c] of [[0,blanc],[1,or],[2,vert]]){
+          const t=d.voies[idx].trace;
+          let prec=null;
+          for(const [x,y] of t){
+            if(prec&&hypot(x-prec[0],y-prec[1])<77)continue;
+            prec=[x,y];if(!vue(x,y,28))continue;
+            disc(x+8,y+5,5,nuit);disc(x+8,y+5,3.8,c);
+            disc(x+8,y+5,soir?26:14,grad(x+8,y+5,soir?26:14,[c+"ce",c+"00"],0,0));
+          }
+        }
+        break;}
+      case 86:
+        autour("joint",152,()=>{
+          for(let i=-3;i<=3;i++){
+            const t=i*30;line(-31,t,31,t+5,fer,9);
+            poly([[-31,t-12],[0,t-3],[31,t-10],[31,t+14],[0,t+4],[-31,t+11]],blanc);
+          }
+        },.31);
+        autour("champ",163,()=>{
+          for(let i=0;i<122;i++)bourgeon(h(-114,115),h(-78,78),h(2,7),"#ce3929",i,5);
+        },.15);break;
+      case 87:
+        entre("plage","oeuf",L=>{
+          for(let j=0;j<53;j++){
+            const r=2+(j/52)**2*28;
+            orbe(L*j/53,(j%2?1:-1)*h(44,82),r,[orPale,"#a588c4","#8ac5ad",argent][j%4]);
+          }
+        });break;
+      case 88:
+        autour("arches",156,()=>{
+          disc(0,0,105,"#132738b0",19,.3,1.67*PI);
+          for(let j=1;j<17;j++){
+            const a=j*T/20;at(0,0,a);
+            disc(0,105,14,chene);disc(0,105,11,ivoire);
+            bourgeon(0,106,13,vert,a,7);end();
+          }
+          for(let i=0;i<65;i++)disc(h(-114,105),h(-79,87),h(1.7,3.2),or);
+        });break;
+      case 89:
+        entre("haute","tour",L=>{
+          box(0,-12,L,24,ombre);box(0,-8,L,16,chene);box(0,-4,L,8,orPale);
+          for(let x=28;x<L-22;x+=16)line(x,-9,x,9,or,2.4);
+        });break;
+      case 90:
+        autour("portail",263,()=>{
+          for(let j=0;j<13;j++){
+            const a=j*2.39,x=(79+j*12)*cos(a),y=(79+j*12)*sin(a);
+            at(x,y,j);const r=h(27,48);
+            ellipse(-2,16,r,r*.79,ombre);ellipse(0,2,r,r*.85,chene);
+            ellipse(0,-3,r,r*.79,"#add66b");disc(-4,0,r*.58,"#42703d");
+            for(let i=0;i<8;i++)disc(h(-13,10),h(-12,10),2.95,"#df422f");end();
+          }
+        });break;
+      case 91:
+        autour("fontaine",99,()=>{
+          for(let j=0;j<4;j++){at(0,0,j*T/4);
+            refletEau(0,37,23,"#8cb8f7");bourgeon(0,37,13,blanc,.4,5);
+            line(0,0,0,36,blanc,2.7);end();
+          }
+        });break;
+      case 92:{
+        const t=d.voies[0].trace;let prev=[Infinity,Infinity];
+        for(let i=1;i<t.length-2;i++){
+          const [x,y]=t[i];if(hypot(x-prev[0],y-prev[1])<72||hypot(x,y)<101)continue;
+          prev=[x,y];if(!vue(x,y,63))continue;
+          at(x,y,Math.atan2(t[i+1][1]-y,t[i+1][0]-x));
+          for(let j=0;j<3;j++){box(j*19-23,-26,17,14,j%2?"#9e314a":"#ae3f38");box(j*19-23,-13,17,2,or);}
+          line(-25,-8,31,-8,ivoire,2);end();
+        }
+        break;}
+      case 93:
+        autour("pont",189,()=>{
+          for(let j=-4;j<4;j++){
+            const t=j*31;corde([[-82,t],[74,t+31]],2.5,orPale);
+            corde([[-82,t],[74,t-31]],2.6,chene);
+          }
+          for(const c of [-1,1])line(c*77,-144,c*77,111,fer,5);
+        },-.08);break;
+      case 94:
+        entre("oeil","porte",L=>{
+          for(let i=0;i<11;i++){
+            const x=i*L/11;disc(x,0,10,"#1d3343");disc(x,0,6,"#d33526");
+            line(x,0,x+L/11,0,"#dc352fcd",2.5);
+          }
+        });
+        autour("chute",119,()=>{
+          for(let j=0;j<78;j++){const a=j*.053-.6;
+            orbe((42+h(-9,6))*cos(a),36*sin(a),h(1.4,6),blanc);}
+        });break;
+      case 95:
+        autour("surplomb",157,()=>{
+          for(let j=-3;j<=3;j++){const x=j*29,y=21*sin(j*.76);
+            ellipse(x+4,y,15,32,chene,.29);ellipse(x,y-2,11,26,or,.29);
+            line(x-4,y+12,x+5,y-23,orPale,3);
+          }
+        },.57);break;
+      case 96:
+        entre("pre","ville",L=>{
+          for(let j=0;j<13;j++)for(let c of [-1,1]){
+            at(L*(j+.5)/15,c*(32+j*.89),c*PI/2);
+            poly([[-4,0],[-4,-27],[0,-39],[4,-27],[4,0]],fer);line(0,-36,0,0,argent,2);
+            line(-11,0,11,0,or,3.5);line(0,0,0,9,brique,3);disc(0,9,3,orPale);end();
+          }
+        });break;
+      case 97:
+        autour("voute",119,()=>{
+          disc(0,0,97,"#13263cb3");disc(0,0,94,"#ab865c",3);
+          for(let j=0;j<166;j++){
+            const a=h(0,T),r=91*Math.sqrt(h()),x=r*cos(a),y=r*sin(a);
+            disc(x,y,h(.37,1.65),j%3?blanc:or);lueur(x,y,7);
+          }
+        });break;
+      case 98:
+        for(const id of ["deux","trois"])autour(id,54,()=>{
+          disc(0,0,23,ivoire);disc(0,0,21,brique,2);
+          for(const t of ["une","deuxieme","dos"]){
+            const u=site(t).x-site(id).x,v=site(t).y-site(id).y,a=Math.atan2(v,u);
+            line(0,0,43*cos(a),43*sin(a),brique,1.6);
+          }
+        });break;
+      case 99:
+        autour("cour",576,()=>{
+          poly([[-209,-248],[209,-248],[209,105],[104,318],[-104,318],[-209,105]],"#efdec1ba");
+          for(let j=0;j<99;j++){
+            const k=(j-49)/49;
+            segment([[194*k,-244],[193*k,78],[76*k,303],[23*k,535]],
+              [or,"#55a9bb",brique,"#8d5697","#77b88a",bleu,ivoire][j%7],.97);
+          }
+          for(let i=0;i<19;i++){const w=71-i;
+            box(-w,439+6*i,w*2,5,i%2?orPale:or);
+          }
+        });break;
+    }
+    if(!haut)return;
+    if(n===77)autour("pointe",288,()=>{
+      for(let j=0;j<7;j++){
+        const x=-45-22*j,y=-51-38*sin(j*2.21);
+        line(1,1,x,y,ivoire,.79);at(x,y,-.57+j*.13,.67+.26*cos(j));
+        const c=[brique,bleu,or][j%3];
+        poly([[3,-4],[38,-14],[31,0],[38,14],[3,4]],c);
+        ellipse(-7,0,24,11,c);disc(-20,0,4,blanc);disc(-21,0,2,nuit);
+        for(let i=0;i<5;i++)line(-11+i*5,-6,-7+i*5,6,orPale,1);end();
+      }
+    });
+    if(n===99)entre("cour","tour",L=>{
+      for(const x of [-1,1])for(let i=0;i<7;i++){
+        const a=L*.66+i*29;
+        line(a,x*77,a,x*93,fer,2);poly([[a,x*79],[a-38,x*91],[a-25,x*83],[a-49,x*82]],brique);
+      }
+    });
+  }
   function sol(){
+    if(d.esquisse)ornements(false);
     if(n===66)nefs();
     if(n===65)cours();
     if(n===36)prairie();
@@ -626,6 +1235,7 @@ function DecorsLibres(g,d,s,options,vue,P,segment){
     return false;
   }
   function dessus(){
+    if(d.esquisse)ornements(true);
     if(n===66)vitrail();
     if(n===65)lierre();
     if(n===36)laiton();

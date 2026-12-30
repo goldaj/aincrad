@@ -29,13 +29,23 @@
   let d,decor,version=0,idObjet,tempo,reprise=false;
   $("#modes").innerHTML=modes.map(([k,t,i])=>btn("mode:"+k,t,i,"",t)).join("");
   // Le 058 v1 se lit isolément. Il ne remplace jamais le 058 v2 dans une montée.
+  const reunis=!!window.TOMES&&new URLSearchParams(location.search).get("reunis")==="1";
+  const retourSerie=reunis?"?reunis=1":"?";
+  function volumes(){
+    if(!window.TOMES)return "";
+    if(reunis)return '<span> · Les trois volumes sont réunis.</span>';
+    return '<div class="tags tomes">'+TOMES.map(([a,b,zip])=>a===TOME?
+      '<b>'+code(a)+'–'+code(b)+'</b>':
+      '<a href="https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/'+zip+'">'+code(a)+'–'+code(b)+' ↓</a>').join("")+
+      '<a href="?reunis=1#'+code(d.etage)+'/etages">J’ai réuni les 3 ZIP</a></div>';
+  }
   const courant58=PLATEAUX.find(p=>p.n===58);
   const aDeuxEditions=courant58?.creation&&window.ARCHIVE58;
   window.ANCIEN58=!!(courant58?.horsSerie||aDeuxEditions&&new URLSearchParams(location.search).get("archive")==="058");
   if(aDeuxEditions&&ANCIEN58)PLATEAUX.splice(PLATEAUX.indexOf(courant58),1,ARCHIVE58);
   function autreEdition(){
     if(!aDeuxEditions||d.etage!==58)return "";
-    return '<p class="compact"><a href="'+(ANCIEN58?"?#058":"?archive=058#058")+'">'+
+    return '<p class="compact"><a href="'+retourSerie+(ANCIEN58?"#058":(reunis?"&":"")+"archive=058#058")+'">'+
       (ANCIEN58?"Retour à la création du 058":"Ancienne attribution de la montagne · hors série")+'</a></p>';
   }
   const cleFiltre=v=>v==="projet"&&!d.proposition?"terrain":v;
@@ -103,7 +113,7 @@
     const autre=s=>d.vues.indexOf(d.haltes[(q+4+s)%4].id);
     dialogueOuvrir(p.titre,visuel(i,true)+'<p class="lead">'+ech(d.haltes[q].texte)+'</p>'+
       actions(btn("vue:"+autre(-1),"Précédente","back"),btn("vue:"+autre(1),"Suivante","arrow"),btn("voyage:"+q,"Voir la halte","pin","fort"),postale(q))+
-      '<p class="compact">'+(d.horsSerie?ech(d.horsSerie)+" ":"")+'Étude d’ambiance originale. Les dimensions et les adresses suivent la carte. La perspective peinte ne fournit aucune mesure.</p>');
+      '<p class="compact">'+(d.horsSerie?ech(d.horsSerie)+" ":"")+'Étude d’ambiance originale. La perspective peinte ne fournit aucune mesure. Pour les dimensions et le nombre des ouvrages, suivre le plan.</p>');
   }
   function voyage(i){
     const h=d.haltes[i];if(!h){depart();return;}
@@ -143,7 +153,8 @@
     return ligne("saut:"+n+":"+p.id,p.titre,nomJP(p)||typeOrig[p.origine],signe(p.origine));
   }
   function agences(){
-    return '<div class="tags"><a target="_blank" rel="noopener" href="'+racine+'etages/'+code(d.etage)+'.md">Fiche d’étage ↗</a><a target="_blank" rel="noopener" href="'+racine+'docs/cartes/'+code(d.etage)+'.md">Archives du plan ↗</a></div>';
+    const notice=d.esquisse?d.edition+"/README.md":code(d.etage)+".md";
+    return '<div class="tags"><a target="_blank" rel="noopener" href="'+racine+'etages/'+code(d.etage)+'.md">Fiche d’étage ↗</a><a target="_blank" rel="noopener" href="'+racine+'docs/cartes/'+notice+'">'+(d.esquisse?"Choix et provenance":"Archives du plan")+' ↗</a></div>';
   }
   function depart(centrer=true){
     reinit();hash();if(centrer)viser();
@@ -179,6 +190,10 @@
     const suivant=id==="tour"?d.etage+1:id==="seuil"?d.etage-1:0;
     let passage="";
     if(suivant===2)passage=ligne("ancien:2","Revenir au 2ᵉ","Palier supérieur de la tour",pict("return"));
+    else if(!d.horsSerie&&window.TOMES&&suivant>=3&&suivant<=100&&!PLATEAUX.some(t=>t.n===suivant)){
+      const [a,b,zip]=TOMES.find(([a,b])=>suivant>=a&&suivant<=b);
+      passage='<p><a href="https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/'+zip+'">Accès au '+code(suivant)+' · Télécharger le ZIP '+code(a)+'–'+code(b)+' ↓</a></p>';
+    }
     else if(!d.horsSerie&&PLATEAUX.some(t=>t.n===suivant&&!t.horsSerie)){
       const autre=id==="tour"?"seuil":"tour";
       passage=ligne("saut:"+suivant+":"+autre,(autre==="seuil"?"Monter":"Redescendre")+" au "+suivant+"ᵉ","Voir l’autre côté du passage",pict("volume"));
@@ -294,8 +309,10 @@
     return h3("Lumière et matières")+'<p><b>'+ech(a.lieu)+'</b> · Animé de 2012, épisode '+a.episode+' à '+a.minutage+'.</p>'+
       '<div style="display:flex;gap:3px;height:24px">'+[a.couleur_a,a.couleur_b,a.couleur_c].map(c=>'<div style="flex:1;background:'+c+'"></div>').join("")+'</div>'+
       '<p class="compact">'+ech(a.indication)+'</p><p>'+ech(d.esquisse.parti)+'</p>'+
-      '<p class="compact">Cette scène appartient à un autre lieu. Elle donne une ambiance, aucune position sur ce disque.</p>'+
-      h3("Choix de conception")+'<p>'+ech(d.choix)+'</p><p>'+ech(d.reserve)+'</p>';
+      '<p class="compact">Cette scène donne une ambiance. Elle ne situe aucun lieu sur ce disque. <a target="_blank" rel="noopener" href="'+racine+'docs/visuel/nuancier.md">Nuancier de la série ↗</a></p>'+
+      h3("Ce que retient le dossier")+'<p>'+ech(d.synthese)+'</p>'+
+      '<p class="compact">Les jeux et les récits de fans restent des versions distinctes. Les liens vers les témoins et leur niveau de consultation figurent dans la fiche d’étage.</p>'+
+      h3("Dans cette création")+'<p>'+ech(d.choix)+'</p><p>'+ech(d.reserve)+'</p>';
   }
   function sources(){
     montrer(retour()+titre("Sources du dessin")+inspiration()+'<p class="compact">La série principale prime sur Progressive. Chaque passage conserve son niveau de lecture. Les traductions restent provisoires. Les variantes sont archivées dans la fiche d’étage.</p>'+agences()+
@@ -305,7 +322,7 @@
       }).join(""));
   }
   function confiance(){
-    montrer(retour()+titre("Confiance locale")+'<p>La teinte autour de chaque point porte sur le dessin de ce lieu. Le fond sombre est extrapolé.</p>'+
+    montrer(retour()+titre("Confiance locale")+'<p>'+(d.esquisse?"Chaque point de cette création porte une appréciation nulle pour le premier SAO. La carte reste une proposition entière, y compris les routes et le relief.":"La teinte autour de chaque point porte sur le dessin de ce lieu. Le fond sombre est extrapolé.")+'</p>'+
       actions(btn("qualite:position","Implantation","pin",o.confiance==="position"?"fort":""),btn("qualite:aspect","Détail dessiné","eye",o.confiance==="aspect"?"fort":""))+
       '<div class="sous"><span>Faible</span><span>20 %</span><span>40 %</span><span>65 %</span><span>Forte</span></div><div style="background:linear-gradient(90deg,#c55174,#ec813e,#ffe290,#29dd9f);height:9px;border-radius:4px;margin-top:6px"></div>'+
       h3("Dossier documentaire")+'<p><b>K '+d.K+' %</b> de connaissance du premier SAO. <b>E '+d.E+' %</b> de confiance pour prolonger l’ambiance.</p><p class="compact">Ces notes décrivent la documentation du plateau. Les valeurs par repère apprécient une implantation ou un détail. Aucune de ces valeurs ne mesure une part de surface.</p>'+
@@ -556,10 +573,10 @@
   function etages(){
     const tous=[...PREMIERS,...PLATEAUX];
     const groupes=[
-      ["Tous",null],["Forêts",[1,3,7,11,14,17,20,21,22,35,39,41,45,63,64,70,71,74]],["Au fil de l’eau",[2,4,6,8,9,10,12,14,16,21,22,24,25,26,30,48,58,61,68,72,75,76]],
-      ["Cités",[1,2,5,6,7,9,10,11,15,18,23,25,27,31,34,37,40,43,47,48,49,50,51,55,57,61,65,66,67,69,72,74,75,76,100]],
-      ["Montagnes",[2,3,4,13,16,19,27,29,35,40,42,46,49,55,56]],["Jardins et prairies",[1,2,7,8,9,10,15,19,20,28,32,36,38,39,44,47,52,57,59,61,62,64,72,74,100]],
-      ["Cartes libres",[10,36,65,66]],["Créations",tous.filter(a=>a.creation).map(a=>a.n)]
+      ["Tous",null],["Forêts",[1,3,7,11,14,17,20,21,22,35,39,41,45,63,64,70,71,74,77,78,87,88,90,94,95]],["Au fil de l’eau",[2,4,6,8,9,10,12,14,16,21,22,24,25,26,30,48,58,61,68,72,75,76,79,83,85,88,89,94]],
+      ["Cités",[1,2,5,6,7,9,10,11,15,18,23,25,27,31,34,37,40,43,47,48,49,50,51,55,57,61,65,66,67,69,72,74,75,76,79,80,83,86,91,92,96,98,99,100]],
+      ["Montagnes",[2,3,4,13,16,19,27,29,35,40,42,46,49,55,56,63,64,76,78,82,84,87,95]],["Jardins et prairies",[1,2,7,8,9,10,15,19,20,28,32,36,38,39,44,47,52,57,59,61,62,64,72,74,86,90,91,93,97,98,100]],
+      ["Cartes libres",[10,36,65,66]],["Créations",tous.filter(a=>a.creation).map(a=>a.n)],["Souterrains",[5,11,16,24,33,37,41,42,45,54,60,67,71,76,78,79,82,87,95,97]]
     ].filter(([,ids])=>!ids||tous.some(a=>ids.includes(a.n)));
     const mini=a=>{
       const {n,titre,nom}=a;
@@ -567,17 +584,18 @@
         a.horsSerie?"Ancienne traduction · montée située au 55ᵉ en japonais":(a.creation?"Création · ":"")+"Ø "+longueur(2*a.rayon)+" · "+a.noms.length+" repères";
       return ligne((n<3?"ancien:":"saut:")+n,code(n)+" · "+titre,note,'<img class="mini" alt="" loading="lazy" src="'+(n<3?"lecteur/"+code(n)+".webp":nom+"/apercu.webp")+'">',n===d.etage?"active":"");
     };
-    dialogueOuvrir("Changer de plateau",'<div class="selecteur"><div id="tour" aria-hidden="true"><div id="ancre"></div><div id="silhouette"></div><small>Plans en or · hors série en violet<br>Hauteur schématique</small></div>'+
+    dialogueOuvrir("Changer de plateau",'<div class="selecteur"><div id="tour" aria-hidden="true"><div id="ancre"></div><div id="silhouette"></div><small>Cartes du filtre en or<br>Hauteur schématique</small></div>'+
       '<div class="choix"><div id="familles" aria-label="Paysages">'+groupes.map(([lib],i)=>'<button data-groupe="'+i+'">'+lib+'</button>').join("")+'</div>'+
-      '<p class="compact" id="compte"></p><div id="adresses"></div></div></div>');
+      volumes()+'<p class="compact" id="compte"></p><div id="adresses"></div></div></div>');
     const liste=$("#adresses"),tour=$("#silhouette"),marge=$("#ancre");
     const hauteur=n=>422-(n-1)*4;
     function afficher(groupe){
       const ids=groupes[groupe][1],present=tous.filter(a=>!ids||ids.includes(a.n));
       const retenus=present.filter(a=>!a.horsSerie),annexe=present.filter(a=>a.horsSerie);
       const nbs=retenus.length;
-      $("#compte").textContent=nbs+" cartes"+(annexe.length?" et une étude hors série":"")+". "+
-         (window.ARCHIVE?"Les deux premiers lecteurs ont leurs propres ZIP.":"Les deux premiers plateaux gardent leur lecteur.");
+      $("#compte").textContent=window.ARCHIVE?
+        retenus.filter(p=>p.n>2).length+" cartes ici"+(annexe.length?" et une étude hors série":"")+". Les ZIP du 001 et du 002 sont séparés.":
+        nbs+" cartes"+(annexe.length?" et une étude hors série":"")+". Les deux premiers plateaux gardent leur lecteur.";
       liste.innerHTML='<div class="grille">'+retenus.map(mini).join("")+'</div>'+
         (annexe.length?h3("Hors de la géographie retenue")+annexe.map(mini).join(""):"");
       for(const b of $$("#familles button"))b.setAttribute("aria-pressed",+b.dataset.groupe===groupe);
@@ -842,6 +860,9 @@
     return new Uint8Array(await new Response(flux).arrayBuffer());
   }
   async function ouvrir(n,clef){
+    if(n!==58&&ANCIEN58&&aDeuxEditions){
+      location.replace(retourSerie+"#"+code(n)+(clef?"/"+clef:""));return;
+    }
     Suivi.liberer();
     const ici=++version;
     try{

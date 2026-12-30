@@ -347,6 +347,7 @@ function reseau(a){
 function reperages({a,h}){
   if(!a.esquisse)return;
   const point=id=>a.sites.find(p=>p.id===id);
+  if(a.etage===38)assert.equal(a.objets.filter(([m])=>m==="colombier").length,100);
   if(a.etage===76){
     const p=point("bassin");
     assert.equal(a.ponts.length,3,"Une traversée par accès au portail du 076");

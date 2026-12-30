@@ -408,8 +408,11 @@ function couleur(d,noise) {
       break;}
     case "ambre":{
       const alveole=(x,y,j)=>{
-        const u=(x-.7*y)/162+j*.19,v=(y+.56*x)/138+floor(u)*.5;
-        return proche(hypot(frac(u)-.5,frac(v)-.5)-(.19+.23*soleil(floor(u),floor(v))),.11);};
+        const u=(x-.7*y+58*sin(x/212)+44*cos(y/183))/162+j*.23,
+          v=(y+.56*x+37*cos(x/167)+31*sin(y/175))/138+floor(u)*.5;
+        const a=floor(u),b=floor(v);
+        return proche(hypot(frac(u)-.46-.11*soleil(b,a),frac(v)-.48-.08*soleil(a+5,b))-(.12+.26*soleil(a,b)),.117)
+          *lisse(.64+.49*sin(x/374)+.29*sin(y/107)+.42*j);};
       a.relief=(x,y,u,v)=>11*alveole(x,y,v);
       a.patine=(x,y,t,g,j)=>.85*alveole(x,y,j)*lisse(.58-y/771+j*.33)-.77*lisse(.81+j)*proche(x-y*.32,641)*lisse(.49+y/413);
       break;}
