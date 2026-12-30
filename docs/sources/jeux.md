@@ -292,3 +292,5 @@ Dernière section du [guide Re: Hollow Fragment](https://steamcommunity.com/shar
 
 
 **87ᵉ IF · IC87A–C** — [Contrôle de la localité thermale](integral-factor-plans.md#87ᵉ--contrôle-de-la-carte-thermale) par les trois étapes du guide japonais de もちゆき. Sept vues d'une même emprise et une fiche de quête : eau et rochers, feuillage roux, planches et icône de service. Aucun raccord vers les grottes HF ; [fiche 087](../../etages/087.md).
+
+**ICMOD40 et ICREC91** — [Deux captures de labyrinthe IF au 40ᵉ](integral-factor-plans.md#40ᵉ--approche-et-profondeur-deux-vues-annotées) effectivement examinées, comparaison de deux cartouches ; réemploi de la carte 81, et indication textuelle de quête au 91ᵉ. Aucun plan du SAO initial.

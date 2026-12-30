@@ -1976,3 +1976,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Lecteurs** — **FHECH60/80** — Deux passages japonais ciblés d'une même fiction alternative (*Aincrad Senki*, へーちょ, assistance IA explicitement signalée) : [F194, entrepôt au 60ᵉ](../cartes/lecteurs.md#étage-060) et [F195, parvis et sanctuaire du 80ᵉ](../cartes/lecteurs.md#étage-080). Aucun plan ni dimension. Les recherches 81–82 n'ont pas fourni de décor directement localisé et suffisamment distinct ; ne pas transférer la plage du 80ᵉ au 82ᵉ. **2 179 sources / 1 995 URL, 193 propositions dont 163 hors rejet/révision sur 98 étages**. Aucun score, cote, image, plan ou choix changé.
+
+- **30 décembre 2026 · Jeux** — [Labyrinthe IF du 40ᵉ](../sources/integral-factor-plans.md#40ᵉ--approche-et-profondeur-deux-vues-annotées), 2 captures nouvelles réellement vues, approche et profondeur de contours proches ; 81ᵉ image déjà référencée, annotation de circulation ; 91ᵉ donneur de quête dans secteur 91-2 selon texte. Les plans sociaux 61/75 n'ont pas répondu. **2 181 sources / 1 997 URL distinctes**, aucun dessin, image privée, note, cote, tracé ou choix modifié.
