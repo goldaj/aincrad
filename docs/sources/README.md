@@ -542,3 +542,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IC6S1/2/3** — [Trois guides du 6ᵉ Integral Factor](integral-factor-plans.md#6ᵉ--les-deux-marais-et-le-donjon-obscur), 18 images distinctes vues (9 cartes/9 menus), 4 empreintes dont une du 005. Accès de quête au marais obscur, retour du second marais confirmé, libellé de borne divergent ; pas de continuité physique ni de cote. [Fiche 006](../../etages/006.md) · [004 : contrôle du cartouche](../../etages/004.md). **2 221 sources / 2 037 URL**, aucune image copiée.
+
+
+**ANAVINTGAR24 / ANASUM25** — [Guide Vintgar, double page illustrée](https://www.bled.si/mma/Vintgar_brosura_100x210_ENG.pdf/2024061213423241/?m=1718192552#page=2) et [notice Šum](https://www.vintgar.si/en/point/point-8-sum-fall/), trois vues effectivement examinées : virage de passerelle, perspective haute et basse de cascade. Comparaison non canon pour les sentiers proposés, aucun nouveau chemin ou passage navigable. [004](../../etages/004.md) · [Dossier Progressive 3](progressive-3.md). **2 223 sources / 2 039 URL**, aucune copie ni mesure.
