@@ -841,6 +841,8 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 30 décembre 2026.** Sur `decors/001-interieurs`, les [deux portes du palais et les douves](../plateau/passages.md#palais-de-fer-noir) rejoignent le jeu après la 0.7.0. Contrôle du chemin à pied dans les deux sens et comparaison des cadrages, dont les neuf vues du souterrain de l’épisode 12. Les noms gravés sont fictifs. L’atelier produit les bâtiments, les seuils et les plans à partir des mêmes mesures. Le joueur garde une carte libre et le réglage manuel du champ de vision en vol. [Résultats et limites](../plateau/essais.md#palais-et-douves-du-001--30-décembre-2026). Prochaine reprise à l’église du district est 7.
 
+**Assistant · 30 décembre 2026.** Le palais et les douves ont rejoint la branche principale. À l’[église du district est 7](../plateau/passages.md#église-du-district-est-7), les trois portes de façade, la nef et le jardin rejoignent les salles de l’épisode 12. La montée vers les chambres a été dégagée après l’essai à pied. Le [contrôle de gabarit et les séries de maillages](../../outils/README.md#ouvrir-un-intérieur-du-001) servent aux prochains intérieurs. [Comparaisons et limites](../plateau/essais.md#église-du-district-est-7--30-décembre-2026). Suite au 001 à la ferme orientale de Tolbana.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

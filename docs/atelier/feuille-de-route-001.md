@@ -12,8 +12,8 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 
 1. [Palais de Fer Noir](../plateau/passages.md#palais-de-fer-noir) réalisé dans les sources, abords, grande salle et Monument de la Vie.
 2. [Souterrain du palais](../plateau/passages.md#sous-le-palais-de-fer-noir) réalisé dans les sources, des douves à la salle blanche et au bloc veiné. [Contrôles des deux lieux sur PC](../plateau/essais.md#palais-et-douves-du-001--30-décembre-2026).
-3. **Prochaine reprise** à l’église du district est 7, pièces habitées et jardin.
-4. Ferme à l’est de Tolbana, appartement, bain et dépendances.
+3. [Église du district est 7](../plateau/passages.md#église-du-district-est-7) réalisée dans les sources, nef, chambres, jardin et raccords avec les pièces du repas. [Contrôles du parcours](../plateau/essais.md#église-du-district-est-7--30-décembre-2026).
+4. **Prochaine reprise** à la ferme à l’est de Tolbana, appartement, bain et dépendances.
 5. Cité du Départ, auberge, boutiques, ateliers, marché et pavillon.
 6. Tolbana, moulins, auberge, boutiques et arrière de l’amphithéâtre.
 7. Dix intérieurs d’Horunka, avec les usages propres à chaque maison.

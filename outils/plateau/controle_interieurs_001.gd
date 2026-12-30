@@ -4,6 +4,7 @@ extends SceneTree
 ## En mode sans affichage, relever appuis et volumes sans fabriquer d'image.
 
 const Passages := preload("res://plateau/passages.gd")
+const Marche := preload("res://marche.gd")
 const Options := preload("res://preferences.gd")
 const Interieurs := preload("res://plateau/interieurs_001.gd")
 
@@ -69,6 +70,31 @@ func _bruit() -> ImageTexture:
 	texture.generate_mipmaps()
 	return ImageTexture.create_from_image(texture)
 
+func _voie(p:Node3D,v:Array) -> String:
+	# Tester le gabarit du joueur sur toute la volée, y compris au-dessous du plancher haut.
+	var a:=Vector3(v[0],v[1],v[2])
+	var b:=Vector3(v[3],v[4],v[5])
+	var longueur:=Vector2(b.x-a.x,b.z-a.z).length()
+	if longueur<.05 or v[6]<Marche.RAYON*2.: return "dimensions invalides"
+	var capsule:=CapsuleShape3D.new()
+	capsule.radius=Marche.RAYON
+	capsule.height=Marche.HAUTEUR
+	var etat:=p.get_world_3d().direct_space_state
+	var requete:=PhysicsShapeQueryParameters3D.new()
+	requete.shape=capsule
+	requete.collision_mask=Passages.COUCHE
+	# Le point de tangence sur une pente se trouve en avant du centre.
+	var appui:=Marche.RAYON*(a.distance_to(b)/longueur-1.)+.019
+	var pas:=ceili(longueur/.145)
+	for i in range(pas+1):
+		var ici:=a.lerp(b,float(i)/pas)
+		var bas:Vector3=ici+p.salle.global_position
+		var verticale:=PhysicsRayQueryParameters3D.create(bas+Vector3.UP*.105,bas-Vector3.UP*.119,Passages.COUCHE)
+		if etat.intersect_ray(verticale).is_empty(): return "appui manquant près de "+str(ici)
+		requete.transform=Transform3D(Basis.IDENTITY,bas+Vector3.UP*(appui+Marche.HAUTEUR*.5))
+		if not etat.intersect_shape(requete,1).is_empty(): return "volume occupé près de "+str(ici)
+	return ""
+
 func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	var p:=Passages.new()
 	var observateur:=Observateur.new()
@@ -95,13 +121,17 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	p.surface=Interieurs.matiere(d,bruit)
 	if images and d.ambiance!="fer":
 		_verifier(Interieurs.Matieres.monter([p.surface])>0,cle+" · matières")
-	p._coque(p.banques[cle])
+	Interieurs.assembler(p,p.banques[cle])
 	p.lanterne=p._foyer("ffe3bd",6.58,1.14)
 	p.lanterne.visible=p.lampe_allumee and not args.has("--sans-lanterne")
 	camera.environment=Interieurs.ambiance(d)
 	Interieurs.regler(p,Options.Portees.niveau(options.donnees),options.donnees.ombres>0,options.donnees.soir)
+	if args.has("--sans-halo"): camera.environment.glow_enabled=false
 	await physics_frame
 	await physics_frame
+	for i in d.volees.size():
+		var remarque:=_voie(p,d.volees[i])
+		_verifier(remarque.is_empty(),cle+" · volée "+str(i+1)+" "+remarque)
 	var vues:Dictionary=d.vues
 	if args.has("--serie"):
 		vues=JSON.parse_string(FileAccess.get_file_as_string(args["--serie"]))

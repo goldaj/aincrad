@@ -117,6 +117,12 @@ static func dessiner(c:Control) -> void:
 		c.draw_line(bas,haut,SABLE,1.3,true)
 	var porte:Vector2=c.localiser(Vector2.ZERO)
 	c.draw_rect(Rect2(porte-Vector2(6,4),Vector2(12,8)),PORTE)
+	for lien:Dictionary in d.get("issues",[]):
+		var ancre:Array=lien.ancre
+		var point:Vector2=c.localiser(Vector2(ancre[0],ancre[2]))
+		var axe:=Vector2(lien.normale[0],lien.normale[1])
+		c.draw_line(point-axe.orthogonal()*6.,point+axe.orthogonal()*6.,PORTE,5.,true)
+		c.draw_line(point,point+axe*7.,PORTE,2.,true)
 	if not c.mini:
 		var nord:Vector2=Vector2(d.dehors[0],-d.dehors[1]).normalized()
 		var compas:=Vector2(c.size.x-30.,40.)
@@ -126,6 +132,7 @@ static func dessiner(c:Control) -> void:
 			var a:Array=d.stations[i]
 			var q:Vector2=c.localiser(Vector2(a[1],a[2]))
 			var choisi:bool=i==c.accent
+			if not choisi and a.size()>3 and absf(a[3]-c.altitude)>2.775 and d.get("superpose",false): continue
 			var ton:=PORTE if choisi else SABLE
 			if choisi: c.draw_circle(q,17.,Color(PORTE,.246),true,-1.,true)
 			c.draw_circle(q,11.8,c.ENCRE,true,-1.,true)

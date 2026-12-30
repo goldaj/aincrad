@@ -6,6 +6,7 @@ uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
 uniform sampler2D inscriptions : filter_linear_mipmap_anisotropic,repeat_disable;
 uniform int lieu=0;
 uniform bool porche=false;
+uniform vec3 origine_piece=vec3(.0);
 uniform float soir=0.0;
 uniform float veille=1.;
 #include "res://rendu/matiere.gdshaderinc"
@@ -93,6 +94,11 @@ void vertex() {
 	regard_local=(inverse(MODEL_MATRIX)*vec4(CAMERA_POSITION_WORLD,1.)).xyz;
 	ici=VERTEX;
 	normale=NORMAL;
+	if(lieu>=2) {
+		regard_local=CAMERA_POSITION_WORLD-origine_piece;
+		ici=mat3(MODEL_MATRIX)*VERTEX+(MODEL_MATRIX[3].xyz-origine_piece);
+		normale=MODEL_NORMAL_MATRIX*NORMAL;
+	}
 	couche=round(UV2.x);
 	if(lieu==1 && couche==24.) {
 		VERTEX.y+=sin(TIME*.817+ici.x+ici.z)*.156;
@@ -227,6 +233,8 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 	if(entree && !roche && q.y>.0) e*=mix(1.,.33,halo*smoothstep(.0,.157,q.y));
 	return e;
 }
+
+#include "res://plateau/logis_001.gdshaderinc"
 
 void fragment() {
 	vec3 v=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
@@ -442,6 +450,7 @@ void fragment() {
 		float tombant=max(0.,p.y+3.4-(p.z+23.)*.47222);
 		e+=vec3(.031,.035,.047)*(.411+.667*veine)*exp(-tombant*1.889);
 	}
+	if(lieu>=2) logis(couche,p,uv,UV,a,v,veine,grain,masse,c,n,e,met,rug);
 	if(porche) e=e*2.71+sqrt(max(c,vec3(0.)))*vec3(.099,.198,.387);
 	SPECULAR=(lieu==1?.159:.5);
 	NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);

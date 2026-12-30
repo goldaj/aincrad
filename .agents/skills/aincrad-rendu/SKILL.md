@@ -32,6 +32,8 @@ Lire les [consignes](../../../AGENTS.md) et le [journal](../../../docs/journal/R
 
 Pour les intérieurs du premier plateau, employer [les adresses et la méthode de fabrication](../../../outils/README.md#ouvrir-un-intérieur-du-001). Distinguer les seuils exposés au plateau et les pièces chargées une par une. Relier la carte et la mini-carte aux mêmes données que les appuis. Si le rapprochement avec une planche reste incertain, essayer [le calage](../../../outils/plateau/caler_regard.py), inspecter l’intrados des voûtes, les bords et les angles masqués par le premier plan. Refaire le trajet à pied après toute modification de collision. Conserver les cadrages de contrôle en atelier. Une perspective à hauteur d’œil et une vue haute se vérifient séparément.
 
+Si un lieu a plusieurs entrées, contrôler la bonne paire de portes dans chaque sens, le cap en sortie et la hauteur du plan sur la mini-carte. Avec un étage intérieur, garder libre la trémie au-dessus de chaque marche. Le test du gabarit dans [le contrôle local](../../../outils/plateau/controle_interieurs_001.gd) et le parcours réel se complètent. Examiner aussi une table, une poignée et un pan de mur de très près. Sur une surface tissée ou de petits pétales, comparer avec et sans halo si un point brûlé apparaît. Garder les réglages normaux du jeu pour la comparaison finale.
+
 ## Fabriquer
 
 - Partir du [profil d’implantation](../../../docs/cartes/001-v2/fabrication/quartiers/horunka.json). Dans Godot, une unité vaut un mètre, X pointe vers l’est, Y vers le haut et Z vers le sud. Les cotes des portes, les positions de référence et les hauteurs de plantation doivent s’accorder avec la diagonale du terrain physique.

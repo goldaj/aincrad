@@ -1,7 +1,7 @@
 """Volumes de la façade, de l'allée et des pièces de l'aile orientale du district est.
 
 L'axe local de l'aile longe les fenêtres vers le sud. Sa profondeur augmente
-vers le corps central. L'essentiel du bâtiment reste inaccessible.
+vers le corps central. Le reste de l’église est chargé au passage des portes.
 """
 
 from math import cos, sin, pi
