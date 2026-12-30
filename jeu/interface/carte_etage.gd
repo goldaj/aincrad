@@ -28,7 +28,7 @@ static func borner(c:Control,noms:Dictionary,couche:=-1) -> void:
 		ordre.erase(c.accent)
 		ordre.append(c.accent)
 	for i:int in ordre:
-		if couche>=0 and ((501+i) in c.plan.sous_roche)!=(couche==1): continue
+		if couche>=0 and ((int(c.plan.get("premier",501))+i) in c.plan.sous_roche)!=(couche==1): continue
 		if tout and not noms.has(i) and i!=c.accent: continue
 		var t:Array=c.plan.stations[i]
 		var q:Vector2=c.localiser(Vector2(t[1],t[2]))
@@ -138,6 +138,7 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 		var tab:Button=m._bouton(m.panneau,groupes.keys()[g],Rect2(644+largeur*(g%colonnes),(172 if pagine else 141)+32*floori(float(g%8)/colonnes),largeur-5.,28),montrer.bind(g),false,true)
 		m._ligne_002(tab,Vector2(largeur-5.,28))
 		tab.add_theme_font_size_override("font_size",14 if colonnes==3 else 13)
+		tab.size=Vector2(largeur-5.,28)
 		tab.name="Onglet%d"%g
 		onglets.append(tab)
 		var liste:Array=groupes.values()[g]

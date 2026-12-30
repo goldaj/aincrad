@@ -44,6 +44,9 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	if d.get("format","")=="aincrad.rovia/1":
 		paysage.append(load("res://art/rovia/carte.png"))
 		preload("res://interface/carte_rovia.gd").indexer(d)
+	if d.get("format","")=="aincrad.karluin/1":
+		paysage.append(load("res://art/karluin/carte.png"))
+		preload("res://interface/carte_karluin.gd").indexer(d)
 	for bande:Array in d.get("fonds",[]):
 		paysage.append(load("res://art/urbus/"+bande[0]+".png"))
 	clip_contents=true
@@ -76,6 +79,8 @@ func localiser(q:Vector2) -> Vector2:
 	return (q-centre)/pas+size*.5
 
 func sur_crete(p:Vector3) -> bool:
+	if plan.get("format","")=="aincrad.karluin/1":
+		return p.y>33. and p.x>3000. and p.z< -3090.
 	if plan.get("format","")=="aincrad.zumfut/1":
 		return p.y>28.9 and Vector2(p.x-780.,p.z-1831.).length()<77.
 	if not plan.has("ponts") or p.y-plan.centre[1]<38.5: return false
@@ -283,6 +288,9 @@ func _plan_chambre(voie:Array) -> void:
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+	if plan.get("format","")=="aincrad.karluin/1":
+		preload("res://interface/carte_karluin.gd").dessiner(self)
+		return
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)
 		return
