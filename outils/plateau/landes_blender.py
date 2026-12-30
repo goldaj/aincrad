@@ -22,19 +22,46 @@ BORDS = (
 )
 
 
-def ossature(o, sol, d, fin):
+# Contrôles de deux tangentes par île. La cubique corrige l'axe du
+# profil entre lèvre et pointe sans déplacer la terrasse ni son aplomb final.
+COURBES = {
+    "Aurore": ((-23.9, 3.2), (-28.73, 1.1)),
+    "Ardoises": ((-14.74, -1.78), (-8.59, -3.09)),
+    "Brume": ((-15.74, 3.16), (-19.48, 1.91)),
+    "Merisiers": ((-4.43, 2.98), (-5.03, -1.78)),
+}
+
+
+def devers(nom, y):
+    """Décalage d'un anneau dans le plan XZ, nul à chaque extrémité."""
+    if nom not in COURBES:
+        return 0.0, 0.0
+    (a, c), (b, d) = COURBES[nom]
+    t = max(0.0, min(1.0, (y - 0.121) / 0.879))
+    u = 1.0 - t
+    q = 3.0 * t * u
+    return q * (u * a + t * b), q * (u * c + t * d)
+
+
+def ossature(o, sol, nom, d, fin):
     """La nervure et les faces utilisent les mêmes anneaux aux deux distances."""
     w, t, h, b = (d[key] for key in ("w", "d", "h", "b"))
     n = 96 if fin else 48
 
     def point(j, a, saillie=0.0):
         y, r, k = BORDS[j]
+        dx, dz = devers(nom, y)
+        if nom in COURBES:
+            # Sous la gorge, assouplir la section en conservant la lèvre,
+            # la dernière bague et l'épure exacte de la pointe.
+            s = max(0.0, min(1.0, (y - 0.146) / 0.814))
+            r *= 1.0 - (0.318 if nom == "Ardoises" else 0.231) * sin(pi * s) ** 2
         e = (0.74 + 0.26 * cos(a * 3.0 + b)) * (1.0 - r) * r
         return V(
             (
-                b * k + w * r * cos(a),
+                b * k + w * r * cos(a) + dx,
                 -h * y - 0.063 * h * e * sin(a * 5.0 + w * 0.8) - saillie,
-                -b * k * 0.26 + t * r * sin(a),
+                -b * k * 0.26 + t * r * sin(a) + dz,
             )
         )
 
@@ -227,7 +254,7 @@ def sillon(x):
 
 
 def prairie(o, sol, nom, d, fin):
-    ossature(o, sol, d, fin)
+    ossature(o, sol, nom, d, fin)
     for i, corne in enumerate(d.get("cornes", [])):
         aiguille(o, *corne, i, fin)
     # Petits éclats de terre et dalles ébréchées du sentier de la corniche.

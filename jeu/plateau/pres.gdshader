@@ -63,10 +63,35 @@ vec3 midi(vec3 base,vec3 flou,vec3 large,vec3 p,float d) {
 	tonte+=vec3(.011,.041,.013)*smoothstep(.431,.609,ton.g);
 	// Le moindre brin doit hériter d'un peu de la lumière diffuse.
 	tonte*=mix(vec3(1.),vec3(.851,.997,.614),creux);
-	tonte+=vec3(.027,.009,.021)*bordure*smoothstep(.02,.203,abs(base.g-base.r));
+	tonte+=vec3(.021,.012,.01)*bordure*smoothstep(.02,.203,abs(base.g-base.r));
 	float terrain_sec=fenetre(p.x,-195.,-186.,2.)*fenetre(p.z,1699.,1723.,5.);
 	vec3 ombre_ligne=vec3(.597,.543,.541);
 	tonte*=mix(vec3(1.),ombre_ligne,terrain_sec*terre*(1.-smoothstep(.15,.83,tache)));
+	// Le fond de la cuvette reçoit davantage de lumière. C'est le
+	// versant du creux, indépendamment de la direction de marche.
+	float clairiere=fenetre(xy.y,9.3,18.16,4.72)*fenetre(xy.x,-4.24,2.617,3.54);
+	float soleil_pre=1.-smoothstep(.42,.952,ellipse);
+	tonte+=vec3(.02,.036,.012)*soleil_vert*(1.-soleil_pre);
+	tonte+=vec3(.067,.097,.012)*clairiere*soleil_vert;
+	tonte=mix(tonte,large*vec3(.861,1.474,.735)+vec3(.162,.272,.146),.397*clairiere*soleil_vert);
+	tonte*=mix(vec3(1.),vec3(.695,1.112,.488),soleil_pre);
+	tonte+=vec3(.063,.075,.032)*(1.-smoothstep(1.886,4.224,xy.y));
+	tonte+=vec3(.026,.043,.012)*bordure;
+	tonte*=1.-.178*bordure*(1.-smoothstep(.081,.714,base.g));
+	tonte+=vec3(.051,.031,.018)*pierre*prairie_basse;
+	tonte=mix(tonte,vec3(.341,.25,.124)+.329*tonte,terre*terrain_sec*.548);
+	// Vers le col le piétinement se concentre au milieu de la piste.
+	// La frange reprend la teinte des herbes au bord du passage.
+	float chemin=fenetre(p.z,1701.,1734.,8.)*fenetre(p.x,-195.,-185.,1.4)*terre;
+	float lisere=abs(p.x+190.793-.041*(p.z-1707.))+.613*(tache-.348);
+	float rive=1.-smoothstep(.573,1.399,lisere);
+	vec3 limon=vec3(.242,.226,.139)+tonte*vec3(.701,.672,.551);
+	vec3 accotement=vec3(.008,.068,.009)+tonte*vec3(.303,.947,.204);
+	float caillou=grain(xy*2.881+.063*grain(sqrt(abs(xy))));
+	limon*=.647+.413*caillou+.351*tache;
+	tonte=mix(tonte,mix(accotement,limon,rive),.918*chemin);
+	tonte*=mix(vec3(1.),vec3(.507,.969,.361),creux*fenetre(xy.y,5.91,8.941,2.77));
+	tonte+=vec3(.018,.114,.003)*fenetre(xy.y,11.,18.16,4.52)*soleil_vert;
 	tonte=max(tonte,vec3(.003,.011,.002));
 	ton=mix(ton,tonte,frais);
 	float fines=fenetre(p.z,1711.,1725.,6.)*fenetre(p.x,-216.,-195.,7.);
@@ -90,7 +115,7 @@ vec3 midi(vec3 base,vec3 flou,vec3 large,vec3 p,float d) {
 	ton=mix(ton,vert,soleil_vert*cote);
 	float nuage=smoothstep(51.,281.,d);
 	vec3 air=mix(vec3(.233,.624,.739),vec3(.609,.935,.866),smoothstep(234.,591.,d));
-	ton=mix(ton,air,.813*nuage);
+	ton=mix(ton,air,.823*nuage);
 	float arbres_du_fond=fenetre(p.z,1744.,1767.,5.)*fenetre(p.x,-181.87,-159.,5.);
 	ton=mix(ton,vec3(.063,.107,.079)+base*.19,.591*arbres_du_fond);
 	float plateau=fenetre(p.z,1848.,1957.,21.)*fenetre(p.x,-188.,-58.,27.);
@@ -111,6 +136,7 @@ vec3 midi(vec3 base,vec3 flou,vec3 large,vec3 p,float d) {
 		vec3 dessous=mix(base,flou,.681)*vec3(.196,.229,.327);
 		dessous+=azur*vec3(.667,.867,.89);
 		dessous+=vec3(.07,.103,.015)*soleil_vert;
+		dessous*=mix(vec3(1.),vec3(.796,1.033,1.098),.553);
 		ton=mix(ton,dessous,ile);
 	}
 	return ton;
@@ -124,7 +150,7 @@ vec3 incendie(vec3 oeil,vec3 r,float soir_pre) {
 	float c=grain(uv*vec2(4.44,12.117)+.041*n);
 	float gerbe=(b-.461)*.121+(c-.57)*.09;
 	float h=smoothstep(.011,.228,r.y);
-	vec3 a=mix(vec3(.356,1.087,.937),vec3(.235,.733,1.027),h);
+	vec3 a=mix(vec3(.408,1.148,.943),vec3(.265,.828,1.038),h);
 	a+=vec3(.244,.316,.242)*(n-.519)+gerbe*.443;
 	if (soir_pre<.001) return a;
 	float ecart=1.-min(1.,dot(foyer,r));
@@ -132,13 +158,13 @@ vec3 incendie(vec3 oeil,vec3 r,float soir_pre) {
 	float facteur=clamp(.827*n+.435*b+.138*c-.223,.0,1.);
 	float violet=smoothstep(.058,.17,r.y+.054*(b-.5));
 	vec3 feu=mix(vec3(.374,.086,.09),vec3(.055,.032,.107),violet);
-	feu=mix(feu,vec3(.967,.127,.378),ouest*.416);
+	feu=mix(feu,vec3(.991,.113,.357),ouest*.416);
 	feu+=vec3(.116,.055,.05)*(facteur-.47)*(.075+.602*ouest);
 	float bourrelet=grain(uv*vec2(.684,1.129)+vec2(.087*b,.038*n));
 	float dos=clamp(.608*bourrelet+.404*b+.056*(c-.527),0.,1.);
 	feu+=vec3(.154,.069,.061)*smoothstep(.331,.762,facteur)*ouest;
 	feu*=1.-.527*smoothstep(.421,.696,dos)*smoothstep(.031,.153,ecart)*ouest;
-	feu+=vec3(.289,.09,.04)*exp(-abs(r.y-.178-.099*(bourrelet-.489))*33.)*ouest;
+	feu+=vec3(.327,.08,.04)*exp(-abs(r.y-.178-.099*(bourrelet-.489))*33.)*ouest;
 	feu+=vec3(.094,.067,.041)*smoothstep(.475,.717,dos)*ouest;
 	feu+=vec3(.472,.342,.318)*exp(-ecart*35.);
 	feu+=vec3(.431,.371,.305)*exp(-ecart*187.);
@@ -153,6 +179,8 @@ vec3 incendie(vec3 oeil,vec3 r,float soir_pre) {
 	feu*=1.-.516*bourgeon*debut;
 	feu+=vec3(.153,.092,.057)*debut*bord;
 	float eclair=exp(-abs(length(r-foyer)-.139)*266.);
+	feu*=1.-.21*smoothstep(.062,.202,r.y)*smoothstep(.003,.051,ecart)*ouest;
+	feu+=vec3(.113,.041,.046)*exp(-abs(r.y-.163)*66.)*ouest;
 	feu+=vec3(.103,.078,.045)*eclair*smoothstep(.1,.294,r.y);
 	return mix(a,feu,soir_pre);
 }
@@ -182,6 +210,22 @@ vec3 vesperal(vec3 base,vec3 flou,vec3 large,vec3 p,float d,vec3 r,vec3 oeil) {
 	vec3 pied=vec3(.022,.009,.012)+ton*vec3(.052,.031,.026);
 	pied+=vec3(.023,.011,.008)*pow(angle,7.);
 	colline=mix(colline,pied,dos);
+	float ombrelle=fenetre(p.x,-174.,-82.,2.)*fenetre(p.z,2062.,2113.,3.)*smoothstep(20.3,23.,p.y);
+	colline*=1.-.677*ombrelle;
+	// Soleil bas sur les crêtes voisines. Les pentes tournées vers
+	// l'ouest sont plus chaudes que le revers de la même roche.
+	vec3 nord=normalize(cross(dFdx(p),dFdy(p))+vec3(.00001));
+	if(nord.y<.0)nord=-nord;
+	float talus=smoothstep(.161,.614,dot(nord,normalize(vec3(.891,.231,.393))));
+	float amont=fenetre(p.y,6.,36.,5.)*fenetre(d,59.,326.,52.)*(1.-ombrelle);
+	colline+=vec3(.193,.046,.023)*amont*talus;
+	colline+=vec3(.103,.018,.012)*amont*exp(-abs(r.y-.093)*18.);
+	colline+=vec3(.024,.004,.001)*amont*(1.-talus);
+	float front=fenetre(d,41.,432.,61.)*(1.-ombrelle);
+	float adret=smoothstep(.011,.131,r.y);
+	float crans=smoothstep(.148,.842,n)*smoothstep(.183,.614,large.r);
+	colline*=1.-.621*front*(1.-.673*adret);
+	colline+=vec3(.193,.016,.063)*adret*crans*front;
 	float levre=fenetre(p.y,33.852,34.483,.277)*fenetre(p.x,-388.,-318.,6.)*fenetre(p.z,1894.,1966.,9.);
 	colline+=vec3(.038,.013,.006)*levre;
 	float vapeur=pow(angle,51.)*smoothstep(37.,95.,d);
@@ -189,6 +233,17 @@ vec3 vesperal(vec3 base,vec3 flou,vec3 large,vec3 p,float d,vec3 r,vec3 oeil) {
 	colline+=vec3(.412,.284,.221)*pow(angle,59.)*exp(-abs(p.y-7.9)*.26)*recule;
 	colline+=vec3(.017,.017,.024)*(1.-smoothstep(8.,14.,p.y));
 	colline+=vec3(.043,.008,.012)*smoothstep(.173,.252,angle)*exp(-abs(r.y-.147)*43.)*smoothstep(41.,71.,d);
+	float descente=1.-smoothstep(.0,.147,r.y);
+	float couche=(1.-smoothstep(.73,.989,angle))*smoothstep(41.,71.,d);
+	colline*=1.-.849*descente*couche;
+	colline+=vec3(.014,.007,.012)*descente*couche;
+	float bas_cote=(1.-smoothstep(.067,.119,r.y))*smoothstep(27.,64.,d);
+	float layon=grain(p.xz*.0121);
+	float poudre=smoothstep(.372,.791,layon)*smoothstep(.036,.131,r.y);
+	colline*=1.-.679*bas_cote*(1.-.777*pow(angle,47.));
+	colline+=vec3(.036,.014,.017)*poudre*front;
+	colline+=vec3(.116,.069,.056)*pow(angle,71.)*front*(1.-ombrelle);
+	colline+=vec3(.059,.021,.009)*adret*(1.-talus)*crans;
 	vec3 herbe=ton;
 	if(campagne>.0) {
 		float densite=1.-smoothstep(5.4,18.3,distance(p.xz,vec2(-132.79,1846.633)));
@@ -205,6 +260,17 @@ vec3 vesperal(vec3 base,vec3 flou,vec3 large,vec3 p,float d,vec3 r,vec3 oeil) {
 		herbe+=vec3(.018,.012,.017)*(1.-jour);
 		herbe+=vec3(.061,.031,.011)*smoothstep(.66,.93,base.r)*clair*(1.-jour);
 		herbe*=vec3(1.039,1.019,.944);
+		float contre=fenetre(s.y,2.76,8.11,4.53);
+		float vapeur_lit=smoothstep(6.8,14.7,s.y+.914*n);
+		float rafale=clamp(.471+.46*vague_du_pre(s*.71,TIME)+.418*(n-.538),.0,1.);
+		herbe*=mix(vec3(1.),vec3(.941,.692,.72),contre);
+		herbe+=vec3(.024,.005,.006)*(1.-smoothstep(2.62,4.446,s.y));
+		herbe*=1.+.612*(rafale-.451)*vapeur_lit*(1.-smoothstep(13.71,23.18,s.y));
+		herbe+=vec3(.115,.077,.039)*smoothstep(.59,.919,rafale)*contre;
+		float tache_chaude=1.-smoothstep(2.7,7.36,s.y);
+		herbe*=1.-.206*smoothstep(.22,.74,n)*tache_chaude;
+		herbe+=vec3(.004,.019,.016)*tache_chaude*smoothstep(.52,.827,n);
+		herbe=mix(herbe,herbe*vec3(1.16,.684,.718),.468*contre*(1.-rafale));
 	}
 	return mix(colline,herbe,campagne*ombre);
 }
@@ -243,7 +309,7 @@ void fragment() {
 		reflets+=vec3(.127,.072,.007)*gerbe*exp(-154.*(y+.076)*(y+.076));
 		reflets+=vec3(.029,.154,.05)*gerbe*exp(-259.*(y-.029)*(y-.029));
 		reflets+=vec3(.012,.036,.088)*gerbe*exp(-172.*(y-.133)*(y-.133));
-		ton+=vis*soir_pre*reflets;
+		ton+=vis*soir_pre*reflets*vec3(.781,1.141,1.039);
 	}
 	float aire=mix(jour,bas,soir_pre)*(1.-smoothstep(14.,55.,oeil.y));
 	aire*=smoothstep(-8.,-.94,oeil.y);
