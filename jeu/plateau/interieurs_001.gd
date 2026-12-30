@@ -10,6 +10,9 @@ var lieux:Dictionary = {}
 var numeros:Dictionary = {}
 var portes:Array[Vector2] = []
 var cles:Array[String] = []
+# L’adresse sur la carte reste unique même pour les bâtiments traversants.
+var acces:Dictionary={}
+var passages_par_lieu:Dictionary={}
 
 # Objectif libre en espace étroit. Aucune pose imposée et aucun réglage persistant.
 var focale_libre:=false
@@ -35,6 +38,8 @@ func installer(index:Dictionary) -> void:
 	numeros.clear()
 	portes.clear()
 	cles.clear()
+	acces.clear()
+	passages_par_lieu.clear()
 	if index.get("format","")!="aincrad.interieurs/1":
 		push_error("Répertoire des intérieurs du plateau 001 indisponible")
 		return
@@ -53,44 +58,77 @@ func installer(index:Dictionary) -> void:
 		cles.append(cle)
 		var d:Dictionary=lieux[cle]
 		portes.append(Vector2(d.seuil[0],d.seuil[1]))
+		acces[id]=d
+		passages_par_lieu[cle]=[id]
+		for lien:Dictionary in d.get("issues",[]):
+			var numero:=int(lien.id)
+			if numero<1100 or numero>=2100 or numeros.has(numero):
+				push_error("Numéro d’issue incorrect · "+cle)
+				continue
+			numeros[numero]=cle
+			acces[numero]=lien
+			passages_par_lieu[cle].append(numero)
+		for lien:Dictionary in d.get("traverses",[]):
+			var numero:=int(lien.id)
+			if numero<2100 or numero>=3100 or numeros.has(numero):
+				push_error("Numéro de traversée incorrect · "+cle)
+				continue
+			numeros[numero]=cle
+			acces[numero]=lien
 
 func plan_pour(id:int) -> Dictionary:
 	return lieux[numeros[id]]
 
+static func point_issue(lien:Dictionary) -> Vector3:
+	var t:Array=lien.get("ancre",[0.,0.,0.])
+	return Vector3(t[0],t[1],t[2])
+
+static func axe_interieur(lien:Dictionary) -> Vector3:
+	var t:Array=lien.get("normale",[0.,1.])
+	return Vector3(t[0],0.,t[1])
+
 func seuil(id:int) -> Vector3:
-	var d:=plan_pour(id)
-	return Vector3(d.seuil[0],0.,d.seuil[1])
+	var t:Array=acces[id].seuil
+	return Vector3(t[0],0.,t[1])
 
 func proche(p:Node3D, q:Vector3) -> int:
 	if p.actif():
 		if not numeros.has(p.entree): return -1
 		var point:Vector3=q-p.salle.position
-		if absf(point.y)>.94 or point.z< -3.76 or point.z>.7: return -1
-		return int(p.entree) if absf(point.x)<float(p.plan.get("largeur_sortie",2.4)) else -1
+		for id:int in passages_par_lieu[p.site]:
+			var lien:Dictionary=acces[id]
+			var delta:=point-point_issue(lien)
+			if absf(delta.y)>.94: continue
+			var axe:=axe_interieur(lien)
+			var recul:float=-axe.dot(delta)
+			if recul<-.28 or recul>maxf(lien.get("accueil",2.29)+.38,3.76): continue
+			if absf(axe.cross(delta).y)<lien.get("largeur_sortie",2.4): return id
+		return -1
 	var ici:=Vector2(q.x,q.z)
-	for i in portes.size():
-		var delta:=ici-portes[i]
-		if delta.length_squared()>64.: continue
-		var d:Dictionary=lieux[cles[i]]
+	for id:int in acces:
+		var d:Dictionary=acces[id]
+		var ecart:=ici-Vector2(d.seuil[0],d.seuil[1])
+		if ecart.length_squared()>64.: continue
 		var avant:=Vector2(d.dehors[0],d.dehors[1])
-		var distance:=avant.dot(delta)
-		if distance< -1.05 or distance>float(d.get("portee",4.48)): continue
-		if absf(avant.cross(delta))>float(d.get("largeur_entree",2.44)): continue
-		if absf(q.y-p.monde.altitude(seuil(int(d.id)),true))>3.1: continue
-		return int(d.id)
+		var distance:=avant.dot(ecart)
+		if distance<(-.064 if d.has("autre_cote") or d.has("ancre") else -1.05) or distance>float(d.get("portee",4.48)): continue
+		if absf(avant.cross(ecart))>float(d.get("largeur_entree",2.44)): continue
+		if absf(q.y-p.monde.altitude(seuil(id),true))>3.1: continue
+		return id
 	return -1
 
 func indication(p:Node3D, id:int) -> String:
-	var d:=plan_pour(id)
+	var d:Dictionary=acces[id]
 	var vue:Vector3=-p.joueur.camera.global_basis.z
 	if p.actif():
-		if vue.z<.12: return ""
+		if vue.dot(axe_interieur(d))<.12: return ""
 		return "Sortir    ·    "+d.rue
 	if vue.dot(Vector3(d.dehors[0],0.,d.dehors[1]))>-.08: return ""
-	return "Entrer    ·    "+d.nom
+	if d.has("autre_cote"): return "Franchir    ·    "+acces[int(d.autre_cote)].rue
+	return "Entrer    ·    "+plan_pour(id).nom
 
 func rejoindre(p:Node3D,id:int,sortie:=false) -> void:
-	var d:=plan_pour(id)
+	var d:Dictionary=acces[id]
 	var direction:=Vector3(d.dehors[0],0.,d.dehors[1])
 	var pos:=seuil(id)+direction*float(d.recul)
 	var angle:=atan2(direction.x,direction.z)
@@ -98,7 +136,7 @@ func rejoindre(p:Node3D,id:int,sortie:=false) -> void:
 	p.jeu.interface.hud.guide=null
 	p.joueur.placer(pos,angle+PI if sortie else angle,-.042)
 	p.fondu=voile
-	p.jeu.interface.hud.lieu(d.rue if sortie else d.nom)
+	p.jeu.interface.hud.lieu(d.rue if sortie else plan_pour(id).nom)
 	if sortie:
 		p.jeu.journal.ecrire("sortie_passage",{"repere":id})
 	else:
@@ -120,6 +158,7 @@ static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 	mat.shader=MATIERE
 	mat.set_shader_parameter("bruit",bruit)
 	mat.set_shader_parameter("lieu",LIEUX.find(d.ambiance))
+	if d.has("centre"): mat.set_shader_parameter("origine_piece",Vector3(d.centre[0],d.centre[1],d.centre[2]))
 	if d.ambiance=="fer":
 		mat.set_shader_parameter("inscriptions",load(DOSSIER+"inscriptions.png"))
 	elif d.ambiance=="douve":
@@ -167,6 +206,15 @@ static func ambiance(d:Dictionary) -> Environment:
 		e.ambient_light_energy=.139
 		e.fog_light_color=Color("35313d")
 		e.fog_light_energy=.124
+	if d.ambiance=="vitrail":
+		e.ambient_light_color=Color("dfd5d4")
+		e.ambient_light_energy=.215
+		e.fog_light_color=Color("938d83")
+		e.fog_light_energy=.194
+		e.fog_density=.004
+		e.glow_intensity=.568
+		e.glow_hdr_threshold=.951
+		e.glow_hdr_luminance_cap=2.684
 	return e
 
 static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
@@ -177,6 +225,10 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 	e.ssao_radius=.885
 	e.ssao_intensity=2.33
 	e.ssao_detail=.786
+	if LIEUX.find(p.plan.ambiance)>=2:
+		e.ssao_light_affect=.683
+		e.ssao_ao_channel_affect=.514
+		p.lanterne.light_energy=.773
 	e.glow_enabled=qualite>=1
 	e.ssr_enabled=qualite>=3 and p.plan.ambiance in ["fer","douve"]
 	e.ssr_max_steps=72 if qualite<4 else 118
@@ -185,7 +237,32 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 	p.lanterne.shadow_normal_bias=.53
 	p.proche=Vector3.INF
 
+static func assembler(p:Node3D,banque:Dictionary) -> void:
+	var modeles:Dictionary=p.plan.get("series",{})
+	if modeles.is_empty():
+		p._coque(banque)
+		return
+	var uniques:Dictionary=banque.duplicate()
+	for nom:String in modeles:
+		if not uniques.has(nom):
+			push_error("Série absente de "+p.site+" · "+nom)
+			continue
+		var geometrie:Mesh=uniques[nom]
+		uniques.erase(nom)
+		# Une même ressource reste occultable et éclairée séparément dans chaque travée.
+		for pose:Array in modeles[nom]:
+			var objet:=MeshInstance3D.new()
+			objet.mesh=geometrie
+			objet.material_override=p.surface
+			objet.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+			objet.transform=Transform3D(Basis(Vector3.UP,-pose[3]),Vector3(pose[0],pose[1],pose[2]))
+			p.salle.add_child(objet)
+	p._coque(uniques)
+
 func entrer(p:Node3D,id:int) -> void:
+	if acces[id].has("autre_cote"):
+		rejoindre(p,int(acces[id].autre_cote),true)
+		return
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
 	p.dossier=DOSSIER
@@ -194,7 +271,7 @@ func entrer(p:Node3D,id:int) -> void:
 		p.dossier="res://art/passages/"
 		p.jeu.interface.hud.avis("Intérieur indisponible    ·    Vérifie les fichiers du jeu")
 		return
-	p.entree=id
+	p.entree=int(d.id)
 	p.site=cle
 	p.niveau=0
 	p.plan=d
@@ -205,7 +282,7 @@ func entrer(p:Node3D,id:int) -> void:
 	p.surface=matiere(d,p.monde.ambiance.bruit)
 	for parametre:String in Matieres.PLANS.values():
 		p.surface.set_shader_parameter(parametre,p.monde.terre.get_shader_parameter(parametre))
-	p._coque(p.banques[cle])
+	assembler(p,p.banques[cle])
 	p.lanterne=p._foyer("ffe3bd",6.58,1.14)
 	p.lanterne.visible=p.lampe_allumee
 	p.joueur.camera.environment=ambiance(d)
@@ -214,8 +291,11 @@ func entrer(p:Node3D,id:int) -> void:
 	p.monde.hide()
 	p.monde.set_process(false)
 	p.joueur.collision_mask=p.COUCHE
-	var pied:=Vector3(0.,.082,-float(d.get("accueil",2.29)))
-	p.joueur.placer(p.salle.position+pied,0.,float(d.get("regard",.136 if cle=="palais" else -.048)),true)
+	var lien:Dictionary=acces[id]
+	var avant:=axe_interieur(lien)
+	var pied:=point_issue(lien)+Vector3.UP*.082-avant*float(lien.get("accueil",2.29))
+	var cap:=atan2(avant.x,avant.z)
+	p.joueur.placer(p.salle.position+pied,cap,float(lien.get("regard",.136 if cle=="palais" else -.048)),true)
 	p.suivre(p.joueur.camera.global_position,Vector3.ZERO,true)
 	p.jeu.interface.hud.guide=null
 	p.jeu.son.passage(cle,d)

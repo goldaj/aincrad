@@ -4,6 +4,15 @@ extends SceneTree
 ## Aucune commande du bureau n'est lue ni émise par le banc.
 const Itineraires := {
 	"palais":[[0,-20.56],[0,-16.52],[17.314,-16.52],[17.314,-34.7],[0,-34.7]],
+	"eglise":[[0,-20.8],[8.611,-20.8],[0,-20.8],[0,-39.62],[0,-43.641,.332],
+		[3,-43.069,.332],[3,-47.647,.332],[0,-47.647,.332],[-2.973,-47.647,.332],[-2.973,-42.012,.332],[0,-42.012,.332],
+		[0,-34.415],[-15.553,-34.415],[-15.58,-23.116],[-19.037,-23.116],
+		[-19.037,-11.758,4.686],[-12.364,-11.758,4.686],[-12.364,-31.25,4.686],
+		[-16.908,-31.25,4.686],[-12.364,-31.25,4.686],[-12.364,-20.456,4.686],
+		[-16.891,-20.456,4.686],[-12.364,-20.456,4.686],[-12.364,-4.978,4.686],
+		[-16.792,-4.978,4.686],[-12.364,-4.978,4.686],[-12.364,-11.754,4.686],
+		[-19.037,-11.754,4.686],[-19.037,-23.154],[-16.461,-23.154],
+		[-16.452,-10.141],[-14.998,-9.843],[-14.998,-3.106]],
 	"douves":[[0,-13,-3.4],[32,-13,-3.4],[32,-21,-3.4],[32,-46,-12.92],[32,-81,-12.92],
 		[32,-98,-17.34],[32,-120.8,-17.34],[66.4,-120.8,-17.34],[66.4,-142.17,-17.34],
 		[66.4,-105.9,-17.34],[66.4,-120.8,-17.34],[94.39,-120.8,-17.34],
@@ -60,6 +69,7 @@ func _lancer() -> void:
 		if not controle(p.interieurs.lieux.has(cle),"absent du catalogue"): continue
 		var d:Dictionary=p.interieurs.lieux[cle]
 		await etudier(cle,d)
+		if not p.actif(): await autres_portes(d)
 		print("Seuil ",cle," · ",n," contrôles cumulés, ",echecs," écarts, ",snappedf(j.distance,.01)," m à pied")
 	jeu.commande_test=Vector3.ZERO
 	var bilan:Dictionary=jeu.anomalies.bilan()
@@ -146,6 +156,39 @@ func photos(cle:String,d:Dictionary) -> void:
 	j.basculer()
 	await attendre(5)
 	controle(j.position.distance_to(ici)<.037 and not j.libre and absf(j.mobile.fov-initial)<.001,"restitution "+cle)
+
+func autres_portes(d:Dictionary) -> void:
+	for lien:Dictionary in d.get("issues",[]):
+		var id:=int(lien.id)
+		p.interieurs.rejoindre(p,id)
+		await attendre(26)
+		controle(j.is_on_floor() and j.accessible(j.position),"recul à "+lien.rue)
+		await capture("exterieur"+str(id))
+		if not await franchir(id,true): return
+		var point:Vector3=p.interieurs.point_issue(lien)
+		var axe:Vector3=p.interieurs.axe_interieur(lien)
+		var but:Vector3=p.salle.position+point-axe*float(lien.accueil)
+		controle(j.is_on_floor() and j.accessible(j.position) and j.position.distance_to(but)<.176,"arrivée depuis "+lien.rue)
+		controle(p._indication(p.trouver()).is_empty(),"dos à la porte intérieure "+lien.rue)
+		face(atan2(-axe.x,-axe.z))
+		await capture("interieur"+str(id))
+		if not await franchir(id,false): return
+		liberations()
+		controle(j.accessible(j.position) and p._indication(p.trouver()).is_empty(),"retour vers "+lien.rue)
+	for lien:Dictionary in d.get("traverses",[]):
+		var id:=int(lien.id)
+		p.interieurs.rejoindre(p,id)
+		await attendre(26)
+		controle(j.is_on_floor() and j.accessible(j.position),"départ de "+lien.rue)
+		await capture("exterieur"+str(id))
+		if not await franchir(id,false): return
+		liberations()
+		var ici:Vector2=Vector2(j.position.x,j.position.z)
+		var face_b:Dictionary=p.interieurs.acces[int(lien.autre_cote)]
+		var but:=Vector2(face_b.seuil[0],face_b.seuil[1])+Vector2(face_b.dehors[0],face_b.dehors[1])*float(face_b.recul)
+		controle(j.accessible(j.position) and ici.distance_to(but)<.184,"autre côté de "+lien.rue)
+		controle(p._indication(p.trouver()).is_empty(),"sortie sans retour immédiat")
+		await capture("apres"+str(id))
 
 func etudier(cle:String,d:Dictionary) -> void:
 	var id:=int(d.id)

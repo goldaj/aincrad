@@ -2,6 +2,21 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Église du district est 7 · 30 décembre 2026
+
+**Décision.** Conserver le réfectoire et le salon de thé dans leur secteur, ajouter la nef et le logis de l’autre côté du vestibule. Le [parcours et ses sources](passages.md#église-du-district-est-7) distinguent les trois plans fournis des pièces interprétées. Après comparaison des plans à gauche et du jeu à droite, le pignon, les allées entre les tables et le petit service gardent leur composition. Les feuillages de part et d’autre du parvis sont moins denses à moyenne hauteur, les montants des chaises sont plus nets et le bois du salon moins sombre. Aucun occupant n’est représenté.
+
+| Contrôle sur PC | Résultat et correction |
+|---|---|
+| Comparaison en Équilibré à 1 280 × 720, GTX 1070 | `rosaces`, `nappeHaut`, `nappe` et `the` sur le plateau. Dans l’église, examen de vingt cadres de la nef à l’écritoire. Contrôle du plan et des seuils dans le jeu, 149 vérifications sans écart. Six cadres complémentaires au soir après avoir déplacé un tableau que masquait un poteau. |
+| Accès et dégagements | La chambre des roses empiétait sur la trémie, malgré des points de vue tous utilisables. Reprise des cloisons et du mobilier. Le banc local suit maintenant le gabarit du joueur sur chaque volée. 44 contrôles sur le modèle final. Le trajet en jeu valide 183 contrôles, dont 510,18 m de marche cumulée, montée et retour, porte de jardin, réfectoire, plan, vol et retour au sol. Aucun écart relevé. |
+| Lecture à courte distance | Premier contrôle du livre et des fleurs en défaut, le support et les objets appartenaient à des repères distincts. Correction du repère, reprise du drapé, des feuillets et de l’ombre de contact. Sur les petites fleurs, un point surexposé à distance disparaissait sans halo. Le bornage des couleurs interpolées avant la racine carrée a permis de garder le halo. Le test sans lanterne seule ne corrigeait pas ce défaut. |
+| Partage des répétitions | À contenu égal, 81 514 256 puis 43 705 408 octets de GLB avec les premiers modèles partagés. Après ajout des tentures, rosaces de tissu, tableaux, serrures et enluminures, 46 927 688 octets, 20 formes partagées et 170 occurrences. Le fichier contient 452 112 triangles uniques, soit 816 020 après restitution de toutes les poses, appuis compris. C’est un comptage géométrique hors ligne. Il ne donne ni les triangles affichés à une image donnée ni les performances du GPU. |
+
+Les [lumières locales de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) apportent le reflet du feu sur les surfaces voisines. Le [plafond HDR du halo](https://docs.godotengine.org/en/stable/classes/class_environment.html#class-environment-property-glow-hdr-luminance-cap) limite l’étalement autour des vitraux. Pour garder les travées occultables indépendamment, l’atelier partage le maillage entre des instances distinctes, en tenant compte des [limites de visibilité des groupes MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html). [Commandes de reproduction](../../outils/README.md#ouvrir-un-intérieur-du-001).
+
+Validation interne sur la copie de travail, hors de la distribution 0.7.0. Les vues de la nef et des chambres sont une interprétation du texte. Leur correspondance à un plan de l’animé, le casque physique, les performances Ultra et Max et l’avis du propriétaire sur ces nouveaux volumes ne sont pas établis.
+
 ## Palais et douves du 001 · 30 décembre 2026
 
 Travail dans les sources après la 0.7.0. Fabrication sous Blender 4.5.17 LTS avec un fil de calcul. Contrôles sous Godot 4.8, environnement de test séparé, sans charger les préférences du propriétaire. La [procédure](../../outils/README.md#ouvrir-un-intérieur-du-001) indique les commandes.

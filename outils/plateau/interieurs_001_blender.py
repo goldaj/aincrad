@@ -20,6 +20,7 @@ from maillage import FER, BLOC, PLEIN, BOIS, LAITON, FEU, LAMPE, Y, V, melange
 RECETTES = {
     "palais": ("Palais001", "interieur_palais"),
     "douves": ("Douves001", "interieur_douves"),
+    "eglise": ("Eglise001", "interieur_eglise"),
 }
 
 
@@ -57,6 +58,20 @@ class Interieur:
             self.lots[cle] = Facade(cle + "_0", groupe)
         return self.lots[cle]
 
+    def serie(self, modele, position, angle, façonner, *args, **kw):
+        """Un maillage éditable, plusieurs poses dans le plan. Rester indépendant des appuis."""
+        nom = "Serie" + modele
+        if not nom.isascii() or not nom.isalnum():
+            raise ValueError(f"Nom de série invalide {nom}")
+        objet = self.lot(nom, "Séries")
+        positions = self.plan.setdefault("series", {}).setdefault(nom + "_0", [])
+        if not positions:
+            façonner(objet, *args, **kw)
+        pose = [*position, angle]
+        if pose in positions:
+            raise ValueError(f"Doublon dans {nom} en {pose}")
+        positions.append(pose)
+
     def piece(self, x, z, l, d, nom="", *, y=0.0, etiquette=None, sol=True):
         self.plan["pieces"].append([x, z, l, d, y])
         if nom:
@@ -90,6 +105,54 @@ class Interieur:
         u = Y.cross(vers).normalized() * (largeur * 0.5)
         self.appuis.face([a - u, a + u, b + u, b - u], "a49880")
         self.plan["volees"].append([*depart, *arrivee, largeur])
+
+    def issue(self, rue, seuil, dehors, ancre, normale, *, recul=2.2, largeur=1.35, portee=2.45, accueil=1.78):
+        """Sortie secondaire. Seuil sur le plateau, ancre locale au sol et normale vers la rue."""
+        issues = self.plan.setdefault("issues", [])
+        if len(issues) >= 9 or len(ancre) != 3 or len(seuil) != 2:
+            raise ValueError(f"Issue incorrecte {rue}")
+        if not (0.32 < largeur < 6 and 0.39 < recul <= portee < 7 and 0.44 < accueil < 4):
+            raise ValueError(f"Dégagement de la porte {rue}")
+        for v in (dehors, normale):
+            if len(v) != 2 or abs(sum(x * x for x in v) - 1.0) > 1e-4:
+                raise ValueError("Normale non unitaire")
+        issues.append(
+            dict(
+                id=1100 + 10 * (self.plan["id"] - 1000) + len(issues),
+                rue=rue,
+                seuil=list(seuil),
+                dehors=list(dehors),
+                recul=recul,
+                portee=portee,
+                largeur_entree=largeur,
+                largeur_sortie=largeur,
+                accueil=accueil,
+                ancre=list(ancre),
+                normale=list(normale),
+            )
+        )
+
+    def traverse(self, rue, salle, exterieur, interieur, direction, *, recul=2.1, dedans=1.617, largeur=1.174):
+        """Deux faces d'une porte entre espaces déjà présents en surface."""
+        traverses = self.plan.setdefault("traverses", [])
+        if len(traverses) > 7 or abs(sum(x * x for x in direction) - 1.0) > 1e-4:
+            raise ValueError(f"Traversée incorrecte {rue}")
+        i = 2100 + 10 * (self.plan["id"] - 1000) + len(traverses)
+        for j, (nom, p, face, t) in enumerate(
+            [(rue, exterieur, direction, recul), (salle, interieur, [-x for x in direction], dedans)]
+        ):
+            traverses.append(
+                dict(
+                    id=i + j,
+                    rue=nom,
+                    seuil=list(p),
+                    dehors=list(face),
+                    recul=t,
+                    autre_cote=i + 1 - j,
+                    portee=t + 0.487,
+                    largeur_entree=largeur,
+                )
+            )
 
     def lumiere(self, p, teinte, rayon, force, mouvement=0.0):
         self.plan["lumieres"].append([*p, teinte, rayon, force, mouvement])
@@ -205,6 +268,22 @@ def pavage(o, x, z, l, d, teintes, *, y=0.0, module=(1.2, 0.8), joint=0.013, mat
         i += 1
 
 
+def exemplaires(objets, plan):
+    """Les copies Blender partagent les données du premier exemplaire et suivent les mêmes poses que le jeu."""
+    par_nom = {o.name: o for o in objets}
+    for nom, poses in plan.get("series", {}).items():
+        source = par_nom[nom]
+        for j, (x, y, z, angle) in enumerate(poses):
+            o = source
+            if j:
+                o = source.copy()
+                source.users_collection[0].objects.link(o)
+                o.name = f"{nom}_pose_{j:02d}"
+            o.location = (x, -z, y)
+            o.rotation_euler.z = -angle
+        source["Nombre d’exemplaires"] = len(poses)
+
+
 def fabriquer(cle, sortie):
     scene, source = RECETTES[cle]
     mats = preparer()
@@ -217,6 +296,7 @@ def fabriquer(cle, sortie):
     objets = [o.finir(mats) for o in piece.lots.values()]
     print(cle, len(objets), "objets", sum(len(o.faces) for o in piece.lots.values()), "faces", flush=True)
     p = piece.plan
+    exemplaires(objets, p)
     xmin = min(x - l / 2 for x, z, l, d, y in p["pieces"])
     xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
     zmin = min(z - d / 2 for x, z, l, d, y in p["pieces"])
@@ -250,6 +330,8 @@ def lancer():
     for cle in a.cles or RECETTES:
         registre["lieux"][cle] = fabriquer(cle, a.sortie)
     ids = [p["id"] for p in registre["lieux"].values()]
+    ids.extend(i["id"] for p in registre["lieux"].values() for i in p.get("issues", []))
+    ids.extend(i["id"] for p in registre["lieux"].values() for i in p.get("traverses", []))
     if len(set(ids)) != len(ids):
         raise ValueError("Identifiants de seuil en double")
     fichier.parent.mkdir(parents=True, exist_ok=True)

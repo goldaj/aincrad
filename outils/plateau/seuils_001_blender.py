@@ -215,7 +215,13 @@ def douves(m, appuis):
     m.bloc((0, -0.362, -4.101), (9.693, 0.727, 0.714), GRES, GRÈS)
 
 
-OUVRAGES = {"palais": palais, "douves": douves}
+def eglise(m, appuis):
+    from jardins_logis import parvis
+
+    parvis(m, appuis)
+
+
+OUVRAGES = {"palais": palais, "douves": douves, "eglise": eglise}
 
 
 def lancer():
@@ -227,9 +233,16 @@ def lancer():
         batir(m, a)
         objets = [m.finir(mats), a.finir(mats)]
         for objet in objets:
-            objet.location.x = 48.0 * i
+            objet.location.x = 69.0 * i
         modeles[cle] = objets
-    livrer("Seuils001", "seuils_001", modeles, (24.0, 0.0, 5.0), 51.0, masques=("Appuis",))
+    livrer(
+        "Seuils001",
+        "seuils_001",
+        modeles,
+        (34.5 * (len(modeles) - 1), 0.0, 5.0),
+        31.0 + 39.0 * len(modeles),
+        masques=("Appuis",),
+    )
 
 
 if __name__ == "__main__":

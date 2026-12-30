@@ -6,7 +6,7 @@
 
 Aincrad comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md), la [vallée d’Urbus](passages.md#de-la-tour-à-urbus) et la [forêt de Zumfut](passages.md#la-forêt-des-trois-troncs). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
-**Dans les sources après la 0.7.0** · Sur PC, appuyez sur **M → Intérieurs** au premier plateau. Choisissez le [palais de Fer Noir](passages.md#palais-de-fer-noir) pour sa grande salle ou le [souterrain du palais](passages.md#sous-le-palais-de-fer-noir) pour les douves. Rejoignez la porte à pied, puis utilisez **E** au clavier ou **B** à la manette pour entrer et ressortir. **L** allume la lanterne. La mini-carte montre le plan du lieu.
+**Dans les sources après la 0.7.0** · Sur PC, appuyez sur **M → Intérieurs** au premier plateau. Choisissez le [palais de Fer Noir](passages.md#palais-de-fer-noir) pour sa grande salle, le [souterrain du palais](passages.md#sous-le-palais-de-fer-noir) pour les douves ou l’[église](passages.md#église-du-district-est-7) pour sa nef et ses chambres. Rejoignez la porte à pied, puis utilisez **E** au clavier ou **B** à la manette pour entrer et ressortir. **L** allume la lanterne. La mini-carte montre le plan du lieu.
 
 Pour cadrer une vue dans ces pièces, passez en vol avec **F**. **Alt + molette** règle le champ vertical entre 20° et 110°. Ajoutez **Maj** pour avancer au dixième de degré. **F2** masque l’interface et **F9** conserve la prise et sa position. Revenez à pied avec **F** pour retrouver la focale habituelle.
 
