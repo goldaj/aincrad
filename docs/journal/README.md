@@ -753,6 +753,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** [Retour sur les deux vues aériennes du Départ](../plateau/bati.md#du-jardin-aux-toits--30-décembre-2026). Les 1 166 implantations précédentes sont conservées et 522 ateliers s’ajoutent le long de l’axe du jardin. Les trois îlots se différencient au niveau de la rive. L’auvent qui traversait un tilleul est corrigé. Les cinq angles ont été relus dans la visite jouable sur PC. La coupole, les rues et l’horizon conservent les écarts indiqués dans la fiche. Le bord du socle reste inchangé.
 
+**Assistant · 30 décembre 2026.** [Retour sur la place de Tolbana](../plateau/bati.md#de-la-toile-carmin-à-la-vasque--30-décembre-2026). J’ai repris la perspective de la place, les fenêtres, les pignons et la coupe de la bordure. Le voile de jour masquait les remous dans la vasque. Le reflet nocturne des herbes traversait les branches basses. Les deux défauts ont été corrigés. Les cinq angles ont été relus depuis la promenade. Le buis isolé reste en retrait pour laisser le chemin du col libre.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

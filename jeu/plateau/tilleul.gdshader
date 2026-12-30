@@ -205,20 +205,20 @@ void fragment(){
 		float l=petites_feuilles(p.zy*18.73);
 		vec3 doux=ton*vec3(1.034,.857,.795);
 		if(touche==3.)doux=ton*vec3(1.81,1.182,1.176)+vec3(.004,.003,.006);
-		if(touche==4.)doux=ton*vec3(1.052,.912,.817);
+		if(touche==4.)doux=ton*vec3(1.217,1.064,.967);
 		if(touche==20.)doux=ton*vec3(1.029,.993,.796);
-		if(touche==25.)doux=ton*vec3(1.17,.82,.706)+vec3(.061,.053,.055)*(.51+.84*smoothstep(2.159,2.074+.666,p.y));
+		if(touche==25.)doux=ton*vec3(1.17,.82,.706)+vec3(.042,.037,.036)*(.51+.84*smoothstep(2.159,2.074+.666,p.y));
 		if(touche==9.)doux+=vec3(.024,.022,.005);
 		if(touche==3.)doux=vec3(dot(doux,vec3(.198,.667,.135)))*vec3(1.068,1.066,.987);
-		if(touche==25.)doux+=vec3(.013,.029,.053)*(1.-smoothstep(2.079,2.271,p.y));
+		if(touche==25.)doux+=vec3(.009,.021,.041)*(1.-smoothstep(2.079,2.271,p.y));
 		if(touche==9.)doux*=vec3(.707,.749,.641);
 		if(touche==2.)doux+=vec3(.003,.002,.001)*smoothstep(.639,.911,l);
 		doux*=.856+.073*e+.115*l;
-		if(touche==20. && p.z>-29.89) doux*=vec3(.697,.631,.641);
+		if(touche==20. && p.z>-29.89) doux*=vec3(.802,.714,.732);
 		doux*=1.-.277*smoothstep(.67,.907,e*.74+l*.26);
 		float travers=dot(p.xz-vec2(6.,-29.),vec2(-.149438,.988771));
-		float dormant=pan(travers,-1.045,-.362,.01)*pan(p.y,1.721,2.388,.014);
-		if (touche==20.)doux=mix(doux,vec3(.028,.026,.023)*(.867+.21*l),dormant);
+		float dormant=pan(travers,-1.026,-.383,.012)*pan(p.y,1.652,2.359,.014);
+		if (touche==20.)doux=mix(doux,vec3(.034,.033,.031)*(.867+.21*l),dormant);
 		if (touche==2.)doux*=1.-.171*dormant;
 		if (touche==2. && travers>.362){
 			float nervure=petites_feuilles(vec2(travers*33.,p.y*.87));
@@ -236,7 +236,7 @@ void fragment(){
 			doux*=1.-.269*smoothstep(.67,.845,petites_feuilles(vec2(travers*111.,p.y*.696)));
 		}
 		if(touche==9. && travers>.363){
-			doux*=vec3(.574,.636,.769);
+			doux*=vec3(.438,.47,.47);
 			doux+=vec3(.041,.045,.039)*pow(max(0.,dot(n,normalize(vec3(-.716,.226,.668)))),5.);
 		}
 		doux+=vec3(.195,.152,.051)*(1.-smoothstep(1.356,1.369,p.y+(travers+2.441)*2.41))*(.513+.429*e+.231*l)*(.5+2.364*ton.g);
