@@ -12,7 +12,8 @@ const Planches=(()=>{
     const points=rep.map(([lieu,x,y,nom,appui])=>({lieu,x,y,nom,appui}));
     plans.push({n,id,titre,type,appui,choix,points,executer});
   };
-  const rep=n=>plans.filter(p=>p.n===n);
+  const rep=(n,archive=!!globalThis.ANCIEN58)=>plans.filter(p=>p.n===n&&
+    (n!==58||!plans.some(q=>q.n===58&&q.id!=="hypothese")||(p.id==="hypothese")===archive));
   const ech=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const dec=n=>round(n*100)/100;
   const sym={œuvre:vert,fans:mauve,projet:or,invention:"#ffa3a7"};
@@ -2010,6 +2011,10 @@ const Planches=(()=>{
       l(450,504,790,504,or,2);
       txt(620,535,"Élévation sans échelle",or,19,540,"middle",true);
     });
+  const ajouter=typeof module!=="undefined"?require("./inventions.js"):window.Esquisses;
+  ajouter({ins,r,o,e,l,tr,tag,txt,groupe,suite,tour,toit,voie,eauVive,arbre,foret,escal,spirale,table,lit,baie,porte,
+    cote,trace,fleche,nord,nuages,fleurs,gouttes,PI,TAU,sin,cos,min,max,round,dec,add,fond,encre,vert,ciel,or,rose,mauve,pale,
+    mur,ombre,eau,roc,bois,pres,acier,sol,jardin,lac,pierre,parquet,vide});
   return {rep,svg};
 })();
 if(typeof module!=="undefined")module.exports=Planches;

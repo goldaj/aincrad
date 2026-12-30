@@ -1,7 +1,7 @@
-<!-- édition-2d:85cc4106c7dd9f0a -->
+<!-- édition-2d:62f783460e079da4 -->
 # Aincrad · Plateau 025 · Les chaussées de Giltstein
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/025.md) · [Schéma documentaire](../025.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 025 à 054](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes-025-054.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/025.md) · [Schéma documentaire](../025.md) · [Registre du dessin](donnees/README.md)
 
 À peine la porte franchie, la route se replie sur elle-même. La première localité semble toute proche. Plusieurs ravins, des fosses et les bras du marécage imposent pourtant un long détour.
 

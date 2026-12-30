@@ -1,0 +1,40 @@
+titre|Le sentier des plis rouges
+accroche|En haut, la canopée paraît couverte de neige. Une fente dans les fleurs blanches révèle tout un quartier rouge sous la falaise. Ses maisons se ferment comme des éventails.
+choix|Je reprends les fenêtres colorées et la piste éclairée d’Integral Factor. Je remplace les hypothèses de donjons de F135 et F136 par un surplomb ouvert à la lumière du sud. Les plis des façades donnent l’orientation du sentier.
+reserve|Coter le recul des panneaux sur les seuils et le débattement des vantaux de la tour. Sur la corniche, les lanternes sous leur cage de bois doivent indiquer le prochain virage, y compris de jour.
+sol pins 18 24 31 rubis
+climat eventail 05 06:07 303745 9ea873 494359 e4ccbe ffeef2 d41d3c|Les arcades de Marten dans l’épisode 5 alternent l’ombre et le jour. Ici la lumière est colorée par les rideaux et se déplace sur les plis à chaque pas.
+p seuil 1882 -1766 seuil 10 1 0/0 ~C001,C002|Porte du papier huilé|Une lumière rose filtre entre les coutures. La roche dehors est presque noire.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 030 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p pin 2166 -494 arbre 9 2 0/0 !|La main sombre|Cinq branches sortent à la même hauteur et font un porche au commencement des lacets.
+p breche 912 0 vue 44 1 0/0 !|La déchirure blanche|Dans la fente des pétales on voit les fenêtres de la rue basse, des dizaines de carrés rouges dans le noir.
+p ville -532 380 arcades 227 1 0/0 !|Plissane|Les baies de papier se replient sur les montants de bois sombre. Sous l’arcade de chaux, il est facile de perdre la couleur du jour.
+p filet -1634 1292 roc 44 1 0/0 !|Le fil de cinabre|Des lanternes éclairent une mince veine rouge qui contourne la paroi à mi-hauteur.
+p tour -2052 2280 tour 45 1 0/0 ~C001,C002|La tour à claire-voie|Au-dessus d’une porte très étroite les lames d’une immense persienne s’ouvrent en éventail.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 032. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p cime -1862 -874 vue 44 2 0/0 !|Le revers du bourg|Un épais lit de fleurs tombées couvre la dalle au-dessus des ateliers.
+p nord 0 -2584 hameau 115 2 0/0 !|Les Épingles|Chaque balcon dispose d’une corde à sécher les minces baguettes des éventails.
+p hall 1026 -1292 boutique 7 2 0/0 !|La grande feuille|Une seule feuille claire tendue à la hauteur du toit protège la table du marchand.
+p trou -2964 722 arche 44 2 0/0 !|Le trou d’aiguille|Un pli dans le rocher débouche à une brassée d’un grand pin penché.
+p coin 2014 1254 hameau 122 2 0/0 !|Les Quatre Coins|Les maisons de bois rouge tournent autour d’une cour dont l’ombre change de coin toutes les trois heures.
+p cote 228 2774 champ 44 2 0/0 !|Le champ de mûriers|Les branches les plus longues touchent la clôture du promontoire.
+p voile -456 1786 kiosque 8 2 0/0 !|Le pavillon sans murs|Il suffit de rabattre les stores pour transformer le belvédère en chambre de papier.
+p sauge -1330 -2394 bois 44 2 0/0 !|Le bois des buvards|Les feuilles couvertes de duvet retiennent la rosée jusqu’à midi.
+r route 8 seuil pin breche ville filet tour|La rue de lumière
+r sentier 4 seuil hall nord sauge cime trou filet|Le dessus des pétales
+r sentier 4 hall breche|La sente des coutures
+r sentier 4 cime ville voile cote|Le chemin des feuilles
+r sentier 4 pin coin cote|Le pli du sud
+r sentier 4 voile filet|L’entrebâillement
+m table 608 81 -2660,-114 -1330,-532 152,-608 950,-152 1824,-456
+m crete 456 74 -3078,570 -2014,1140 -1748,2356
+m colline 1216 38 -380,2432 1748,1710
+m talus 228 -17 -760,266 228,190 1064,342
+z fleurs -798 -304 2394 646 5
+z basalte -2128 1216 532 1596 17
+z verger 266 2356 1406 874 -16
+z pres 1254 -1786 608 1216 -33
+v breche|Au-dessus des vitres|Les pétales sont tout blancs dans la trouée. Beaucoup plus bas, l’orage du soir fait déjà ressortir les rectangles rouges.
+v ville|Le matin rose|Traversez la galerie de biais. L’éventail posé à plat sur la table prend la teinte des panneaux par lesquels entre le jour.
+v filet|Un seul trait|Le chemin se resserre. Une veine rouge ressort du granite comme un ruban que l’on n’a pas fini d’enrouler.
+v tour|L’ombre de l’éventail|Une marche sur deux est dans la lumière. Au bout de l’escalier, on ne voit de la tour que sa persienne ouverte.

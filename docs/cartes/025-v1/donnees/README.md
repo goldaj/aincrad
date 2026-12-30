@@ -1,4 +1,4 @@
-<!-- édition-2d:4231b2ecbda0a4bd -->
+<!-- édition-2d:ce0f055eacffdbbe -->
 # 025-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/025.md) · [Schéma et variantes](../../025.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,8 +19,8 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 024** · Perron de la chaussée · (−1 650, 3 240). L’aplomb reste à comparer avec le futur plan voisin.
-- **Départ vers le 026** · Tour des chaussées · (2 450, −2 780). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 024** · Perron de la chaussée · (−1 650, 3 240). Voir le [raccord voisin](../../024-v1/atelier.json).
+- **Départ vers le 026** · Tour des chaussées · (2 450, −2 780). Voir le [raccord voisin](../../026-v1/atelier.json).
 
 ## Les repères
 

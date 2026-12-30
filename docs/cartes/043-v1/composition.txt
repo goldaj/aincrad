@@ -1,0 +1,42 @@
+titre|La ville aux cinq clés
+accroche|D’en haut c’est une ville sans rues. À pied, on peut la traverser en passant d’une cour à l’autre par cinq portes que le soleil aligne un instant sur la même place.
+choix|Une pièce vacante ouvrant sur une ruelle dans le récit de うずつるぎ suffit pour lancer le jeu des portes. Je fais de la chambre un repère de poche. La ville associe cinq petits quartiers bâtis au lieu de remplir le disque d’un seul pavage.
+reserve|Coter la chaîne des seuils et la ligne de vue entre les cinq cours. Chaque porte du raccourci reste ouverte. Dégager l’embrasure de la petite chambre et placer l’atelier sur le chemin long pour donner envie d’y revenir.
+sol jardin 21 18 27 terre
+climat serrures 05 12:31 335645 a5bc80 b88b61 f4e7b6 c8a04a 134333|Le dédale d’Algade dans l’épisode 5 propose des traversées brèves et une lecture par pans de façade. J’utilise le vert sauge d’une porte et les laitons en guise d’enseignes.
+p seuil -941 2419 seuil 10 1 0/0 ~C001,C002|Porte du loquet|Sur le battant ouvert, le loquet se termine par une minuscule porte de cuivre.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 042 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p vue -1461 1594 vue 44 1 0/0 !|La table des toits|Le fouillis de tuiles s’interrompt à chaque cour. On distingue mieux les orangers que les rues.
+p marche -1228 664 marche 210 2 0/0 !|Les Orangers|Des arceaux de vigne couvrent cinq étals au bord du grand escalier extérieur.
+p porte -697 166 maison 8 1 0/0 F076|La chambre libre|Au fond de la ruelle, une porte vert sauge s’ouvre sur une petite pièce vide. Le seul meuble est dehors, une chaise sous le citronnier.
+q porte|Le récit de うずつるぎ donne une pièce sans occupant dont la porte ouvre directement dans une ruelle.|Je resserre la venelle dans le quartier des Orangers et garde la chambre comme halte latérale. La couleur et la serrure sont des inventions.
+p ville 33 -365 quartier 256 1 0/0 !|Panneton|Les devantures de la grand-rue occupent l’espace entre les cinq entrées des cours traversantes.
+p cle 697 -66 boutique 7 1 0/0 !|Le clavier de la rue|Des clés longues comme l’avant-bras pendent à des hauteurs différentes au-dessus du comptoir du serrurier.
+p cour 1162 498 quartier 197 1 0/0 !|Les Cinq Jardins|En se plaçant sous l’anneau de la première porte on peut lire toute la suite des seuils, jusqu’à la tour.
+p tour 2457 66 tour 45 1 0/0 ~C001,C002|La tour à guichet|Une ouverture à hauteur des yeux découpe un nouvel alignement en sens inverse, de la dernière à la première cour.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 044. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p etain -1793 -996 carre 170 2 0/0 !|L’Étamerie|Le quartier des boutons de porte a de petits pavés brillants comme des pièces d’étain.
+p loges -299 -1793 arcades 164 2 0/0 !|Les Loges hautes|La rue descend en marches régulières entre les arcades à encadrements de chaux.
+p jasmin 1594 -1527 bosquet 44 2 0/0 !|Le rempart du jasmin|Les fleurs débordent par les créneaux d’une enceinte enfouie sous les racines.
+p clou -398 1361 forge 8 2 0/0 !|La maison des clous|Dix cloutiers pourraient tenir côte à côte autour du même soufflet.
+p vert 730 2058 hameau 112 2 0/0 !|Le Clos sauge|On laisse les portes à plat dans les prés le temps que le vernis durcisse.
+p fond -2324 133 puits 4 2 0/0 !|Le puits du verrou|Une barre formant balancier se relève quand le seau atteint la margelle.
+p parc 1793 1527 val 44 2 0/0 !|Le bas des murs|D’ici, des escaliers de pierre montent en terrasses successives vers les cinq jardins.
+r route 8 seuil vue marche porte ville cle cour tour|Le long des devantures
+r sentier 4 seuil clou vert parc tour|Le tour des vernis
+r sentier 4 vue fond etain loges jasmin tour|Le tracé de l’enceinte
+r sentier 4 loges ville clou|La rue des boutons
+r sentier 4 marche fond|Les degrés de vigne
+r sentier 4 ville cour|La passe aux cinq clés
+m colline 1062 41 -2424,-299 -1461,-1494 465,-2058
+m talus 697 35 -1693,1096 -498,-332 1195,-531
+m talus 531 26 299,1062 1428,797 2457,-299
+z verger -1394 266 963 1461 14
+z pres 631 1760 797 1096 12
+z craie 1162 -1760 1428 398 37
+f rempart 7 -2556,432 -2424,-1228 -1096,-2058 166,-2490 1527,-1992 2158,-1029
+f arcade 8 896,365 1228,498 1627,365 1926,266
+v vue|Trouver la rue|Repérez un oranger dans le tapis des toits. La place qui l’entoure vous paraîtra bien plus grande d’en bas.
+v porte|La sixième clé|Le laiton est poli à la hauteur du regard. Il y a tout juste de la place pour la chaise à côté de la porte.
+v cle|Une rue en escalier|La plus petite des clés arrive à la hauteur de la marche du haut. La plus longue effleure le bois du comptoir.
+v cour|Les cinq seuils|Reculez d’un pas à la première porte. Le dernier carré de lumière se change en guichet.

@@ -1,4 +1,4 @@
-<!-- édition-2d:a54d623c0e28f2aa -->
+<!-- édition-2d:a03940814b742951 -->
 # 057-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/057.md) · [Schéma et variantes](../../057.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -20,7 +20,7 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
 - **Arrivée depuis le 056** · Porte des gouttières · (2 090, −1 180). Voir le [raccord voisin](../../056-v1/atelier.json).
-- **Départ vers le 058** · Tour sous la pluie · (−2 260, −500). Hors série 058 · raccord d’étude sans adoption.
+- **Départ vers le 058** · Tour sous la pluie · (−2 260, −500). Voir le [raccord voisin](../../058-v2/atelier.json).
 
 ## Les repères
 

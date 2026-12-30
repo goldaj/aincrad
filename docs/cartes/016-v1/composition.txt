@@ -1,0 +1,41 @@
+titre|Les bains de la lune pâle
+accroche|Une vapeur très basse coupe les cyprès à mi-hauteur. À travers elle, une eau bleue, puis la suivante, puis une vingtaine de miroirs étagés dans la craie.
+choix|Du jeu Integral Factor je retiens l’humidité thermale, sans importer son réseau. Je place les sources à mi-pente pour alimenter des gradins de calcite et un bourg de bains. Les comparaisons de port et d’oasis (F036 et F100) restent écartées.
+reserve|Conserver une voie sèche parallèle aux bassins. Coter séparément les bassins des gradins et l’eau libre de la carte. Vérifier la lisibilité de l’entrée de la grotte même à hauteur d’assise.
+sol automne 17 23 23 chaume
+climat calcite 06 05:49 948553 f3dbc7 7b6377 f0e6dc fffce3 98eff4|La colline voilée de l’épisode 6 apprend à garder une différence de valeur entre la première frondaison et le dernier toit. Ici le voile vient des sources.
+p seuil -3241 1376 seuil 10 1 0/0 ~C001,C002|Le perron givré|Un dépôt de calcite blanche épaissit le nez des marches du côté du vent.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 015 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p lit -2420 396 vue 44 2 0/0 !|Le premier cyprès|Un seul arbre noir marque la limite de la nappe de brouillard.
+p gradins -1408 -1012 val 44 1 0/0 !|Les vasques de perle|Des lèvres de calcaire d’une blancheur crue retiennent des bassins laiteux. Des planches sèches passent en biais entre les mares.
+p ville -616 792 arcades 273 1 0/0 !|Caldrine|Des voûtes basses en pierre de miel supportent des toits de céramique verte. Une rigole court sous les banquettes de pierre.
+p grotte 440 1496 arche 44 1 0/0 !|Le bain de minuit|Des lampes ambrées éclairent l’escalier circulaire. À travers le rideau de vapeur la forêt paraît rose.
+p pont 1672 704 vue 44 2 0/0 !|Les manteaux de cuivre|Des hottes énormes captent la vapeur de la fissure. Le vent les fait siffler pendant la montée.
+p tour 2156 -2860 tour 45 1 0/0 ~C001,C002|La tour du grand souffle|L’étage des créneaux a reçu un toit vert très haut. Au-dessous la maçonnerie disparaît par instants dans une nappe blanche.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 017. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p sud -968 2640 hameau 130 2 0/0 !|La Robe|Les toiles sèchent derrière des claustras de bois dentelé.
+p tache 308 -2288 hameau 119 2 0/0 !|La tuilerie d’eau|Une épaisse croûte vert pâle se forme sur les tuiles laissées dans la source.
+p arbre -2332 -2024 bosquet 44 2 0/0 !|Le bois de feu|Chaque érable porte un cercle de petites feuilles écarlates à son pied.
+p drap -2332 2508 auberge 11 2 0/0 !|Les Deux Peignoirs|De la balustrade de mélèze, on peut voir le brouillard remonter le chemin.
+p boue 2552 2068 val 44 2 0/0 !|Les cratères d’argile|Les bulles forment de petits cônes souples. Un chemin de grès longe la zone grise.
+p pierre 3168 -396 moulin 9 2 0/0 !|La meule tiède|Un mécanisme de bois réduit en poudre les écailles de calcite.
+p bleu 528 -528 fontaine 5 2 0/0 !|La fontaine fraîche|Trois dauphins de faïence soufflent une eau froide qui ne laisse aucun dépôt.
+r route 8 seuil lit gradins ville grotte pont 1496,0 1320,-396 bleu 704,-1364 tache tour|Du cyprès aux créneaux
+r sentier 4 seuil drap sud grotte|La ronde du linge
+r sentier 4 lit arbre tache|Le chemin des feuilles
+r sentier 4 grotte boue pierre tour|Le sentier des souffles
+r sentier 4 pierre pont|Les poudres
+r sentier 4 ville bleu|Le pas frais
+m colline 1276 60 -2596,44 -1452,-1188 -1100,-2420
+m crete 660 91 220,2244 1144,1672 2112,660 2684,-1320
+m talus 528 41 -1584,2244 -968,1804 -308,1672
+l lac 0 -924 308 484 31
+l lac 968 220 220 352 -21
+z craie -1408 -1012 1232 748 -38
+z pins -2904 176 616 2024 5
+z basalte 2376 2024 968 792 -26
+z brume 2112 -2024 1804 748 -55
+v gradins|En escalier|La couleur s’approfondit d’une vasque à l’autre. En chemin, la petite tonnelle passe plusieurs fois au niveau des yeux.
+v ville|Pour le dos et les pieds|Le banc suit la courbe de la colonnade. La rigole au-dessous prend le reflet du feuillage.
+v grotte|La lumière du dehors|Un cercle de pierre descend dans l’eau. La roche garde la chaleur, les érables donnent l’heure.
+v tour|La fumée sans feu|Traversez les nuées basses. La tour montre sa toiture bien avant ses murs.

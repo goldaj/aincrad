@@ -1,0 +1,43 @@
+titre|La forêt sous l’ambre
+accroche|La corniche est sèche et brûlante. Dans la roche pâle la première fenêtre d’ambre enferme une fougère. Quelques marches encore et la même feuille se balance devant vous dans une forêt fraîche sous le canyon.
+choix|Le tome 1 donne un objectif, sans plan de la région. La suite canyon, grotte et forêt de Hollow Fragment inspire ici une réserve de verdure à l’abri du vent. La résine qui lui donne sa lumière est une invention. Je garde à part les ponts lumineux de F149.
+reserve|Rendre le cheminement lisible en distinguant le sol du canyon et les corniches sous roche. Ouvrir des puits d’air entre les alvéoles de résine, poser une main courante sur le sentier de la paroi et maintenir une deuxième sortie vers le bas de la forêt.
+sol craie 30 18 10 terre
+climat ambre 11 07:30 b2814a e4c179 a4795d eed9ab 186449 f6a838|La profondeur du sous-bois dans l’épisode 11 repose sur des trouées claires successives. Ici je donne une teinte de miel aux premières trouées, puis de plus en plus de vert.
+p seuil -794 -294 seuil 10 1 0/0 ~C001,C002|Porte du vent sec|Une trace de sable collé au linteau marque le niveau de la dernière rafale. Les roches luisent au soleil.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 094 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p surplomb -471 -446 pic 44 1 0/0 !|Les alvéoles|De grands trous ovales traversent la falaise. Certains sont fermés par une peau transparente. La lumière se fait plus chaude au-dessous.
+p galerie -186 -124 arche 44 1 0/0 !|Les fougères captives|Une marche sur quatre reçoit le soleil par une petite fenêtre. Les feuilles prises dans la résine se projettent sur les pierres.
+p ville 198 186 bourg 90 1 0/0 !|Dessous-Bois|Les maisons de bois vert sont prises entre les racines hautes. Chaque fenêtre conserve une des petites lentilles d’ambre tombées de la voûte.
+p balcon 533 -161 vue 44 1 0/0 !|La veine du soir|Une fente se met à briller devant la dernière terrasse. La teinte verte de la forêt s’achève au pied de la tour blanche.
+p tour 608 -645 tour 29 1 0/0 ~C001,C002|L’aiguille d’ivoire|Une vis en pierre blanche monte le long du mur intérieur. Des ouvertures à la hauteur des fougères éclairent les premières marches.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 096. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p toit -99 -781 hameau 45 2 0/0 !|Le Toit sec|Des habitations accrochées dans les plis de la pierre se tiennent à l’ombre de grandes claires-voies en osier.
+p source -707 236 puits 4 2 0/0 !|Le souffle de terre|Un air humide remonte par un boyau qui résonne comme un puits. Une grille de laiton en protège les bords.
+p miel -397 595 hameau 43 2 0/0 !|L’Écoulement|On a construit la place autour d’un bloc de résine couleur de miel. L’été des larmes neuves se forment sur ses flancs.
+p lisiere 124 856 foret 44 2 0/0 !|Le bas des mousses|Les festons de mousse touchent le sol. En passant dessous on devine une seconde remontée au pied du canyon.
+p petit 756 298 moulin 9 2 0/0 !|L’atelier des lentilles|Un tour lent polit les petits blocs de résine entre deux plaques de granit. Les copeaux tombent dans de minces corbeilles de métal.
+p air 136 -397 roc 44 2 0/0 !|La gorge respirante|Entre deux plaques d’ambre il reste un passage pour l’air. Une buée légère s’y dépose au lever du jour.
+r route 8 seuil source miel lisiere petit 856,-260 tour|Le bas du canyon
+r route 8 seuil surplomb|Le sentier des alvéoles
+r souterrain 6 surplomb galerie ville|Les fenêtres d’ambre
+r route 8 ville balcon tour|La dernière veine
+r sentier 4 surplomb toit air tour|Les terrasses sèches
+r souterrain 6 source galerie air|La veine cachée
+r sentier 4 miel ville petit|Le chemin de la résine
+r sentier 4 lisiere ville|La sente aux mousses
+t 2 3 4|Les fenêtres successives
+m table 397 49 -781,-186 -372,-657 198,-570
+m talus 211 -16 -459,-260 112,87 74,694
+m crete 186 57 521,-682 719,-236 868,459
+m colline 384 27 -707,608 -260,818
+z foret 74 273 496 632 -18
+z pins 260 298 136 422 31
+z aride -533 -484 347 682 -32
+h galerie 37 42 73
+h ville 15 102 119
+h balcon 49 34 75
+v surplomb|L’ambre du plafond|Le canyon garde des traces de forêt dans ses parois. Sous les grandes fenêtres la lumière prend la forme d’un feuillage très ancien.
+v galerie|La fougère immobile|Un pan de résine contient une petite fronde. Au soleil elle paraît assez grande pour couvrir à elle seule tout le passage.
+v ville|La plante vivante|En quittant les dernières marches, relevez le rideau de mousse. La même fougère pousse aux fenêtres du hameau.
+v balcon|Un trait dans la paroi|À la tombée du soir la lumière glisse le long d’une veine puis s’immobilise à la base de la tour.

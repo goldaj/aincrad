@@ -4,6 +4,28 @@
 module.exports=function ouvrages(d,ajouter){
   const lieu=id=>d.sites.find(p=>p.id===id);
   const poser=(t,x,y,w,b,a=0)=>ajouter(t,x,y,w,b,a,true);
+  if(d.etage===38){
+    // Le pré est traversé par deux chemins. Laisser les passages libres,
+    // écarter chaque fût des voisins et retenir cent assises après essai.
+    const p=lieu("pres"),possibles=[];
+    for(let i=0;possibles.length<100&&i<530;i++){
+      const a=i*2.39996323,r=67+47*Math.sqrt(i)+15*Math.sin(i*53);
+      const x=p.x+r*Math.cos(a),y=p.y+r*Math.sin(a)*.89;
+      if(possibles.some(([u,v])=>Math.hypot(u-x,v-y)<43))continue;
+      const diametre=19+6*Math.cos(i*13.73);
+      if(ajouter("colombier",x,y,diametre,diametre,a))possibles.push([x,y]);
+    }
+    if(possibles.length!==100)throw Error("La centaine de colombiers n’est pas complète");
+  }
+  if(d.etage===98){
+    // Gabarits du plan 098. Les trois portiques gardent le même jour libre de 12 m.
+    for(const [type,,contour] of d.formes){
+      if(type!=="dalle")continue;
+      const [[x,y],,[u,v]]=contour,h=(v-y-12)/2;
+      if(u<=x||h<=0)throw Error("Socle des portiques du 098");
+      for(const z of [y+h/2,v-h/2])poser("pied-dore",(x+u)/2,z,u-x,h);
+    }
+  }
   if(d.etage===66){
     // Les lucarnes et les pinacles occupent la partie horizontale des
     // faîtes. Pas de maison flottante dans une noue.

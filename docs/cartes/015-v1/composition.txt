@@ -1,0 +1,39 @@
+titre|Les chemins de midi
+accroche|À l’aube le grand style désigne les greniers. À midi son ombre tombe dans le bassin de la ville. Le soir il suffit de suivre les deux anneaux pour trouver la tour.
+choix|L’annonce AJ03 ne décrit aucun site. Les traditions contraires de F035, F099, F178 et F179 restent au dossier. Je bâtis un observatoire à ciel ouvert sur une mer d’orge dont la couleur sert de fond aux ombres.
+reserve|Vérifier la visée des anneaux depuis la borne occidentale. Réserver la course des ombres sur la place. Dans la salle de midi, la méridienne seule doit s’allumer quand le soleil est haut.
+sol pres 18 24 8 cuivre
+climat cadran 02 02:17 9d6026 fcdc88 68454e e0b686 71334b fff3bf|Les gradins de Tolbana donnent une référence de pierre claire, dont je fais une échelle pour lire le déplacement de l’ombre.
+p seuil 3539 179 seuil 10 1 0/0 ~C001,C002|Porte du levant|Un faisceau rasant dessine un rai brun au milieu du premier palier.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 014 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p ble 2531 -1110 ferme 14 2 0/0 !|La paille haute|Le chaume des granges est retenu par des archets de coudrier.
+p cercle 1465 -1732 vue 44 1 0/0 !|L’armille fendue|Trois arcs de bronze semblent émerger des épis. À leurs pieds on passe de l’un à l’autre par un fossé tapissé de mousse.
+p gerbe 178 -2975 grenier 9 2 0/0 !|Les greniers d’ambre|Des fanaux bas tournent avec les petites girouettes des pignons.
+p ville 222 -400 rond 325 1 0/0 !|Solance|Au centre d’une mosaïque de granite rouge se dresse un style oblique dont la pointe passe au-dessus du toit des loges.
+p midi -1154 -1066 dome 16 1 0/0 !|La salle de midi|Le soleil entre par un oculus. Il dessine un œuf blanc sur une lame de laiton enchâssée dans le pavement.
+p regle -2398 -1598 hameau 152 2 0/0 !|Les Règles|Des travées étroites de tuiles creuses canalisent les pluies d’été vers une citerne étoilée.
+p oeil -2975 -222 vue 44 2 0/0 !|L’œil fixe|Deux petits trous pratiqués dans un muret permettent d’aligner les cercles occidentaux.
+p aube 2531 1288 hameau 114 2 0/0 !|L’Envers du jour|Les volets de peuplier du hameau s’ouvrent par le haut pour tempérer l’éblouissement.
+p bassin 710 1776 fontaine 5 2 0/0 !|La clepsydre|Une série de lèvres ébréchées fait passer les gouttes d’une vasque à l’autre.
+p tresse -444 3064 marche 142 2 0/0 !|Le marché aux nattes|Des filets d’épis jaunes maintiennent les paniers à l’abri du vent.
+p braise -1776 1732 pic 44 2 0/0 !|Le col des braises|À mesure que le jour descend sur les toits, le reflet des deux armilles remonte la pente.
+p abside -1199 577 temple 13 2 0/0 !|Le cadran d’hiver|Des pierres blanches encadrent une toute petite arcade réservée au passage de la lumière basse.
+p tour -3241 1376 tour 45 1 0/0 ~C001,C002|La tour des équinoxes|Deux cercles de bronze immenses se coupent sur le chemin. Le dernier rayon double le contour de la porte.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 016. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+r route 8 seuil ble cercle ville midi oeil tour|Des premiers épis au soleil bas
+r sentier 4 seuil aube bassin tresse braise tour|La ronde des heures lentes
+r sentier 4 cercle gerbe regle oeil|Le chemin de la pluie
+r sentier 4 regle midi|La barre de midi
+r sentier 4 ville abside braise|Le raccourci d’hiver
+r sentier 4 abside bassin|La rigole claire
+m colline 1421 42 755,-3152 1909,-1820 2264,-666
+m dune 577 20 -2486,977 -1909,2531 -488,3685
+m colline 888 24 -3152,-888 -1687,-2353
+z cuivre 266 -178 755 710 0
+z jardin 2042 1732 666 1510 -35
+z lande -1732 1376 710 1243 26
+f arcade 6 -2708,844 -2176,1021 -1909,1288
+v cercle|La courbe du bronze|Avancez dans les blés courbés vers la première armille. Seul l’arrondi de son ombre permet de deviner sa taille.
+v ville|Une place sans aiguilles|Sur le sol, deux incrustations se touchent. L’ombre traverse le pavé clair avant de gagner la colonnade.
+v midi|La chambre d’un seul instant|Dans la pénombre tiède, un peu de poussière et une ligne de laiton suffisent à rendre l’heure visible.
+v tour|Le dernier alignement|La paume du soleil entre dans les deux cercles avant de s’éteindre dans le bronze de la porte.

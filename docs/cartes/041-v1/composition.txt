@@ -1,0 +1,43 @@
+titre|La goutte sous les pins
+accroche|Dans le village on dort avec le vent au plafond. Dans la grotte d’en dessous, le vent s’arrête et laisse entendre la chute de chaque goutte, avec une seconde de retard.
+choix|Le village de PhLi et la grotte de 坂道 ne sont pas liés dans leurs récits. J’installe le premier sur un rebord et la seconde sous les racines qui percent sa falaise. Entre les deux, un trajet de surface laisse le choix de rester au soleil.
+reserve|Caler deux issues sur le même flanc et réserver la profondeur de la galerie derrière la falaise. La lame d’air au-delà des racines reste une vue sans accès. Marquer au sol la limite des dalles sèches.
+sol pins 27 23 51 fer
+climat ressac 11 07:30 1d4b52 83ac80 42526c cbc1a1 c1faff f9b64d|Le contraste de la forêt intérieure de l’épisode 11 fait ressortir les troncs proches sur un lointain clair. Les racines de la caverne reprennent ici cette silhouette en bas de l’image.
+p seuil -2860 610 seuil 10 1 0/0 ~C001,C002|Le portail des embruns|Le ciel éclaire déjà l’arrière des marches. Un parfum de pin brûlé reste dans le sas.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 040 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p penche -2244 -884 bois 44 1 0/0 !|La révérence|Les branches dépassent toutes du même côté. Le chemin tourne derrière chaque tronc pour garder son abri.
+p ville -1224 -2346 bourg 208 1 0/0 F075|Haute-Rive|De grandes côtes en bois pâle enjambent la rue pour retenir les toits. Les lanternes pendent très bas, à hauteur des mains.
+q ville|PhLi propose un village en périphérie et une pinède.|La charpente qui traverse la rue, l’exposition aux vents et le sentier de descente sont inventés ici.
+p bouche -34 -1904 arche 44 2 0/0 !|La gorge de résine|Un escalier descend derrière les fûts des grands pins. La dernière marche reste jaune de sève.
+p grotte 612 -1190 val 44 1 0/0 F074|Les cent gouttières|Une passerelle de bois suit des vasques de hauteurs différentes. Une goutte lente tombe toujours dans la plus petite.
+q grotte|La grotte humide de 坂道 fait résonner les chutes d’eau.|Je dispose les concrétions par hauteur et trace un sentier de bois pour comparer les sons sans quitter le sec.
+p sortie 1428 -918 portail 9 2 0/0 !|La déchirure|Le revers de la pinède se montre ici en plafond de racines brutes, avec des trous de ciel entre elles.
+p tour 2516 -374 tour 45 1 0/0 ~C001,C002|La porte d’ardoise|Une immense dalle bleue se dresse derrière les racines d’une grotte effondrée. La lumière du couchant en révèle le joint.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 042. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p col 816 -2414 pic 44 2 0/0 !|Le bonnet de laine|Les aiguilles mortes forment un tapis roux au sommet. Le vent y emporte le bruit des pas.
+p fuite -986 -544 kiosque 8 2 0/0 !|Le brise-vent|Des panneaux pivotent derrière le banc, retenus par des chevilles en bronze.
+p bois -238 612 foret 44 2 0/0 !|Le ventre du bois|La lumière n’arrive ici que par taches de la largeur d’une fougère.
+p pin -1904 1598 hameau 126 2 0/0 !|Les Résiniers|Sous les appentis, des pots de terre reçoivent les premiers copeaux gorgés d’ambre.
+p falaise 136 2652 vue 44 2 0/0 !|La dalle blanche|Sur la tranche du plateau une pierre douce porte les marques laissées par les éclats de mica.
+p barque 1564 1394 hameau 112 2 0/0 !|Les Arceaux|La cour des charpentiers ressemble à une nef ouverte. Des membrures attendent d’être envoyées au village du nord.
+p eau 986 170 puits 4 2 0/0 !|Le puits sourd|Le bruit de l’eau en bas a le même rythme que celui des vasques de la grotte.
+r route 8 seuil penche ville bouche col sortie tour|L’épine des pins
+r souterrain 5 bouche grotte sortie|Les notes de l’eau
+r sentier 4 seuil pin falaise barque tour|Le détour des charpentiers
+r sentier 4 pin bois eau sortie|Le chemin des copeaux
+r sentier 4 penche fuite bois|La traversée du bois
+r sentier 4 fuite bouche|La sente d’ambre
+m crete 748 64 -2346,-1530 -1122,-2040 -136,-1666 1020,-2142 2448,-952
+m talus 238 -23 68,-1564 578,-1122 1564,-816
+m colline 1190 45 -2108,952 -272,1054 1020,1938
+m pic 442 76 1394,986 2244,374
+z brume 782 -1156 884 374 22
+z craie -34 2686 850 204 3
+z pres -1734 1394 986 476 6
+z lande 1904 1394 646 816 6
+h grotte 12 70 150
+v penche|Le ciel entre les aiguilles|La lumière vient d’en bas. À travers les pins inclinés, on distingue enfin la ligne noire des toits.
+v ville|La rue sous les côtes|Entre les membrures tendues au-dessus du chemin, le vent couche les flammes des lampes.
+v grotte|Trois pas, deux notes|Arrêtez-vous à la troisième marche. La petite vasque répond à la grande avant même qu’elle ait fini de résonner.
+v tour|L’œil des racines|Derrière les racines, le bord de l’étage prend la couleur de la nacre. La porte apparaît sur la droite du jour.

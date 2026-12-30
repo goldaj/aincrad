@@ -1,7 +1,7 @@
-<!-- édition-2d:8b6641c16a722b7c -->
+<!-- édition-2d:c918f03211dd449e -->
 # Aincrad · Plateau 010 · La vallée des toiles rouges
 
-[Télécharger les nouvelles cartes](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cartes · 116 pages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/010.md) · [Schéma documentaire](../010.md) · [Registre du dessin](donnees/README.md)
+[Télécharger les cartes 003 à 024](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad-Cartes.zip) · [Livre des cent étages](https://github.com/goldaj/aincrad/raw/refs/heads/main/docs/cartes/Aincrad.pdf) · [Choisir un étage](../README.md#choisir-un-plateau) · [Fiche et passages](../../../etages/010.md) · [Schéma documentaire](../010.md) · [Registre du dessin](donnees/README.md)
 
 > **Carte libre.** Le souvenir du tome 2 situe une vente en ville. La lecture anglaise précise les rues commerçantes. Le reste du disque est largement imaginé. Dans le lecteur, **Isoler les indices officiels** retire le décor et les tracés. Les coordonnées restent proposées.
 

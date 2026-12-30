@@ -1,0 +1,41 @@
+titre|La forêt sous verre
+accroche|Quand le verglas cède, la ville s’abrite sous la forêt. Dans sa gangue transparente chaque fruit garde un peu de couleur et dans chaque éclaircie il pleut une seconde fois.
+choix|Le front du tome 2 ne fixe pas de paysage. J’emprunte la glace aux bois d’Integral Factor et la pluie à Reis123. La promenade saisit l’heure du dégel. Les auvents et les galeries deviennent le véritable réseau du bourg.
+reserve|Vérifier la continuité d’une bande sèche entre les auvents et la place, donner un contraste stable aux rives vitrifiées. Les branches prises dans la glace restent hors des accès. Distinguer visuellement la glace et le verre d’abri.
+sol givre 22 17 42 bleue
+climat verglas 03 15:18 26465a b7e2ee a2afbe f8f3d9 f47628 1a7f9a|La forêt de neige de l’épisode 3 détache de petits points chauds sur un fond froid. Ils deviennent ici les baies orange des sorbiers sous la couche de glace.
+p seuil -742 1894 seuil 10 1 0/0 ~C001,C002|Le sas des gouttes|Des lames de verre légèrement inclinées vers l’extérieur font couler le dégel loin des marches.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 062 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p glace -1285 1134 foret 44 1 0/0 !|Le bois confit|À l’intérieur des branches de cristal, les baies orange des sorbiers ont gardé leur fine pellicule de givre.
+p place -857 277 fontaine 5 2 0/0 F182|La seconde pluie|Une cour où les gouttes tombent encore quand l’averse s’arrête. Le trop-plein descend sous la rue.
+q place|Reis123 propose un plateau où la pluie ne cesse pas.|Je limite l’impression de pluie continue au dégel retardé par les branches. Les avaloirs et l’organisation de la cour sont imaginés.
+p ville -353 -252 parvis 155 1 0/0 !|Vergelle|Des toitures d’ardoise bleue font cercle autour d’une place couverte de verrières en porte-à-faux. Les fenêtres sont allumées à toute heure.
+p feuille 378 -882 arcade 44 1 0/0 !|Le livre de glace|Un chemin couvert file sous une voûte claire. De petites feuilles sont prisonnières du plafond, à portée de main.
+p tour 1462 -1260 tour 40 1 0/0 ~C001,C002|La tour de l’arbre creux|Un porche de feu traverse le grand tronc gelé qui sert d’avant-corps à la forteresse.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 064. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p coin -1613 -605 hameau 99 2 0/0 !|Les Peignes|Des rangs de dents transparentes descendent au bord des toits. L’entrée des maisons se fait par le milieu du bâtiment.
+p pente -731 -1714 pic 44 2 0/0 !|Le bleu profond|La plaque de verglas s’épaissit dans une combe où le soleil ne passe plus depuis longtemps.
+p haut 277 -1940 vue 44 2 0/0 !|Le bois à rebours|L’éclat d’un givre très fin a blanchi les cimes du côté de la terre.
+p miel 1033 50 hameau 85 2 0/0 !|Bougies|Les mèches de coton pendent en guirlandes à l’intérieur des ateliers. La cire a la couleur des baies.
+p banc 1663 958 kiosque 8 2 0/0 !|Le banc fumant|Une conduite d’eau tiède passe sous la pierre et maintient à distance la glace de la pente.
+p pas 227 1109 pont 44 2 0/0 !|Le pas du matin|Le tablier abrité repose sur des piles chargées de glaçons en forme de plumes.
+p fil -202 479 moulin 9 2 0/0 !|Le pressoir des pluies|Les gouttes qui ruissellent sur les auvents font tourner la petite roue d’une presse.
+p roc 781 1789 roc 44 2 0/0 !|La pierre orange|Cette masse d’ambre permet de retrouver le chemin de la grande route dans le contre-jour.
+r route 8 seuil glace place ville feuille tour|Le chemin du dégel
+r sentier 4 glace coin pente haut tour|Le tour du givre
+r sentier 4 pente ville fil pas|Le long des auvents
+r sentier 4 seuil roc banc miel tour|Les haltes chaudes
+r sentier 4 fil miel|Le passage des mèches
+r sentier 4 pas banc|Le petit matin
+m colline 731 47 -1613,428 -1008,-1411 126,-1764
+m talus 277 34 1084,-1336 832,-378 1688,983
+m crete 403 40 1411,1512 101,1688 -857,1361
+e 31 -529,-2092 -630,-806 -706,202 -227,932 630,1336 932,2167 932,2444
+z glace -983 -1436 857 529 -20
+z pins 806 706 932 630 30
+z brume -958 781 605 781 -9
+f arcade 6 -731,176 -403,-252 0,-706 378,-882
+v glace|Sous la coque froide|Approchez-vous d’une grappe orange. Le noyau sombre se dédouble dans le cristal et finit par disparaître.
+v ville|Au milieu de l’averse|Levez les yeux dans la cour. Il fait déjà soleil en haut, mais la dernière pluie du matin est encore en chemin.
+v feuille|Les feuilles du plafond|Le passage est assez bas pour qu’on voie les petites veines des feuilles par transparence. Les plus claires sont aussi les plus proches.
+v tour|Une fente dans l’hiver|À la première lueur de la torche, le grand tronc cesse de paraître plein. Une galerie se cache dans sa coque.

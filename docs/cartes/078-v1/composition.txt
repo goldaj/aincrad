@@ -1,0 +1,38 @@
+titre|La vallée à deux voix
+accroche|Près du rocher, un cri revient du côté où le chemin semble fermé. En prenant la sente à droite on le retrouve plus tard au-dessus de la rue, dans la fenêtre de la maison d’en face.
+choix|La bifurcation de Hollow Fragment offre une vraie raison de prendre le cul-de-sac. J’en fais une chambre qui renvoie les sons au village. La voie de droite rejoint la tour par le bois. La pente brûlée et l’arène de F142 restent une variante de lecteur.
+reserve|Garder les deux branches visibles dès la première borne et la cavité sans traversée. Une cheminée étroite transmet la lumière sans devenir une issue. La rue garde un gabarit au sol même lorsque les étages se touchent presque.
+sol pins 21 24 41 terre
+climat oreille 10 10:23 273f45 7aab73 57606c e49e67 f1dc94 667aac|Dans le défilé de l’épisode 10, un filet de ciel au sommet de la pierre évite d’étouffer la marche. Je le réduis en approchant de la dernière porte.
+p seuil 1137 -921 seuil 10 1 0/0 ~C001,C002|Poterne des deux mots|Les deux heurtoirs ont la même forme. Celui de gauche donne un son beaucoup plus long.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 077 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p fourche 442 -365 roc 44 1 0/0 !|La pierre qui sépare|La route de gauche s’enfonce immédiatement sous le rocher. Celle de droite longe les sapins contre un mur qui se resserre.
+p ville 77 -883 bourg 116 1 0/0 !|Vis-à-Vis|Les façades penchent sur une rue étroite. Par les fenêtres les plus hautes on peut presque toucher le battant de la maison d’en face.
+p creux -384 -192 portail 9 2 0/0 !|La gorge des paroles|La fente est large au niveau des pieds et s’élargit au sommet comme la bouche d’un cor.
+p tour -1267 403 tour 36 1 0/0 ~C001,C002|La herse du dernier son|Entre deux murs de roche la herse de bronze découpe le ciel en petites touches d’or. La voix y revient très basse.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 079. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p fond 710 154 val 44 1 0/0 !|La chambre d’écoute|Un banc de pierre suit le fond rond de la grotte borgne. Un filet de jour s’échappe par la cheminée au-dessus des sièges.
+p pins 1363 77 hameau 62 2 0/0 !|La Ligne des pics|Des maisons en pignon s’abritent les unes derrière les autres au pied de la falaise.
+p chemin 730 1056 bois 44 2 0/0 !|La sortie des sapins|Les hautes branches se rejoignent et l’écho de la forêt devient plus doux.
+p haute -538 -1286 pic 44 2 0/0 !|Le bec rauque|Les deux parois sont entaillées de fissures qui sifflent l’une après l’autre.
+p source -1171 -538 puits 4 2 0/0 !|Le souffle frais|Les cordes du puits vibrent chaque fois que la porte de la chambre de décharge est ouverte.
+p rue -19 538 escalier 44 2 0/0 !|La rue en épingle|Des rampes de bois blond reçoivent l’écho sec des pas sur le bois.
+p loge -403 1363 hameau 60 2 0/0 !|La grande Oreille|Les rives relevées des toitures captent la brise qui descend de la ville.
+r route 8 seuil fourche ville creux tour|La branche des pins
+r souterrain 5 fourche fond|La branche qui revient
+r sentier 4 seuil pins chemin loge tour|Le versant ouvert
+r sentier 4 ville haute source tour|Au-dessus du village
+r sentier 4 creux rue chemin|Le pli du fond
+r sentier 4 rue loge|Les dernières fenêtres
+m crete 288 68 902,-1286 480,-653 634,-77 1190,749
+m pic 250 79 -1114,-902 -576,-634 58,-269 -653,307 -1171,672
+m talus 154 -19 384,-307 77,-845 -442,-192 -1286,365
+m colline 614 41 461,1325 -749,1037
+z ardoise -672 -499 346 806 21
+z pres 998 461 307 653 -23
+z brume -192 614 442 269 19
+h fond 17 74 148
+v fourche|La fausse direction|Pour voir les sapins, regardez à droite. Pour entendre le village, approchez-vous de la bouche noire à gauche.
+v ville|La rue d’en face|Il suffit de se pencher pour que le balcon de l’autre côté du chemin semble le prolongement de celui-ci.
+v fond|Revenir sur ses pas|Au fond, tournez le dos au dernier jour de la cheminée. La lumière se met à courir dans le sens du retour.
+v tour|Le ciel entre deux doigts|La haute fente laisse passer une couleur de miel. Sous la herse, le soleil revient en entier.

@@ -1,0 +1,38 @@
+titre|L’envers du sable
+accroche|La ville brille une seconde au ras du sol puis apparaît, à l’envers, sous les dunes. Pour la retrouver, marchez de pierre en pierre en vous fiant aux trous de visée.
+choix|Je suis le désert et les mirages du guide de Hollow Fragment. À chaque bifurcation une pierre aide à reconnaître l’horizon qui tient en place. Je garde à part la falaise boisée d’Integral Factor et de F125 ainsi que le dôme de F190.
+reserve|Les reflets sont des phénomènes optiques sans emprise circulable. Au sol, aligner la ligne de vue entre les pierres et conserver une bordure mate dans le sable blanc. Des voiles donnent une pause à l’ombre avant chaque nouvelle montée.
+sol sable 21 17 2 chaume
+climat mirage 08 19:58 b18b40 e9dca0 ae8058 f2ebb9 9ba74f ffffe5|Au seuil de la tour de l’épisode 8, le contraste du trou sombre et de la pente claire me sert à fixer l’échelle. Je fais vaciller le reste du paysage.
+p seuil -1012 -478 seuil 10 1 0/0 ~C001,C002|Porte du dernier puits|Une ligne de mortier blanc dessine autour de la porte un cadre que le vent efface sous les semelles.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 080 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p faux -522 -90 vue 44 1 0/0 !|L’autre côté de la ville|Du sommet de la dune on peut faire flotter la cité dans le ciel en avançant de quelques pas.
+p ville 36 216 marche 148 1 0/0 !|Les Sept Voiles|Les toits de soie blanche et verte ne tiennent que par des cordes. Les bouteilles se couvrent de buée dans les loges les plus basses.
+p visee 558 -252 pilier 5 1 0/0 !|Les yeux de basalte|Des fenêtres rondes enfoncées dans l’épaisseur de la pierre encadrent une tache noire dont la forme ne change jamais.
+p tour 1170 -756 tour 35 1 0/0 ~C001,C002|La tour à l’ombre longue|Le soleil couchant trace une raie de nuit sur le fond du lac desséché. Elle part du seul édifice qui touche terre.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 082. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p boire -1116 630 hameau 73 2 0/0 !|Roche-Froide|La halte est posée sur une lentille de roche poreuse. Des pots descendent au frais à travers les trous du sol.
+p ride -360 1170 pic 44 2 0/0 !|La dune aux plumes|Depuis l’arête, le sable forme au soleil des plumes d’un vert pâle qui tremblent à l’horizon.
+p lit 630 738 roc 44 2 0/0 !|Le fond du lac|Le sel empêche les dunes d’avancer. Des écailles de gypse couvertes de poussière font une seconde mer.
+p tentes 1152 216 hameau 63 2 0/0 !|Les Rustines|Un camp minuscule répare les toiles trouées par le vent. Des passerelles de chanvre permettent de les examiner de haut.
+p nuit -216 -1152 bosquet 44 2 0/0 !|Le bois des parasols|Des perches sans feuillage portent de lourds nids d’osier. Les perches en bois noir restent fraîches jusqu’au soir.
+p flute 558 -1044 boutique 7 2 0/0 !|Les souffleurs de verre|Le jour traverse les bouteilles évasées. Au vent un léger trille se fait entendre.
+p fente 108 -522 val 44 2 0/0 !|La gorge de verre|Le sable vitrifié s’est fendu sous le poids de la colline. Des dalles lentes à refroidir gardent la tiédeur du midi.
+r route 8 seuil faux ville visee tour|À travers les yeux de pierre
+r sentier 4 seuil boire ride lit tentes tour|Le long des dunes
+r sentier 4 seuil nuit flute tour|Le vent du matin
+r sentier 4 boire ville lit|Les réserves froides
+r sentier 4 faux fente flute|La poche de verre
+r sentier 4 visee tentes|Le pas des voiles
+m dune 378 53 -1404,-270 -972,36 -540,-108 -324,-432
+m dune 360 64 -1242,594 -666,864 -324,1332
+m dune 234 54 -198,-1314 288,-684 756,-1188
+m table 576 -10 504,828 1116,90 1026,-576
+z craie 810 252 522 846 28
+z aride 18 -378 342 738 -41
+z basalte 612 -270 126 504 51
+f arcade 5 342,-72 1062,-666
+v faux|L’horizon qui s’ouvre|Un souffle chaud dessine une ville très haute à l’envers du paysage. Un autre le plie en accordéon.
+v ville|Le marchand de fraîcheur|Les coutures laissent filtrer le soleil en traits minces. Chaque fiole en emprisonne un dans son ventre.
+v visee|Viser juste|Trouvez la pièce de ciel commune à tous les disques. La véritable tour est au milieu de ce petit cercle.
+v tour|Une seule ombre|À cette heure le lac qui n’existe plus reflète le ciel. La trace sombre d’une tour bien réelle s’y allonge.

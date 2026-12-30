@@ -1,4 +1,4 @@
-<!-- édition-2d:088698febefacc4b -->
+<!-- édition-2d:d4612627bebc9e5b -->
 # 072-v1 · Registre du dessin
 
 [Carte et parcours](../README.md) · [Fiche et passages](../../../../etages/072.md) · [Schéma et variantes](../../072.md) · [Sources](../../../sources/README.md) · [Atelier de cartographie](../../../../outils/cartographie/plateaux/README.md)
@@ -19,8 +19,8 @@ L’[estimation minimale de conception](../../superficies.md#les-100-étages) va
 
 Les raccords de l’[atelier](../atelier.json) définissent des aplombs de projet. Ils ne donnent ni l’épaisseur des dalles ni la géométrie des marches à travers la pierre.
 
-- **Arrivée depuis le 071** · Porte de la levée · (−1 590, 502). L’aplomb reste à comparer avec le futur plan voisin.
-- **Départ vers le 073** · Tour à peine visible · (1 640, −535). L’aplomb reste à comparer avec le futur plan voisin.
+- **Arrivée depuis le 071** · Porte de la levée · (−1 590, 502). Voir le [raccord voisin](../../071-v1/atelier.json).
+- **Départ vers le 073** · Tour à peine visible · (1 640, −535). Voir le [raccord voisin](../../073-v1/atelier.json).
 
 ## Les repères
 

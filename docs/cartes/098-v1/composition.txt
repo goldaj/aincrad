@@ -1,0 +1,51 @@
+titre|La troisième silhouette
+accroche|Au bout de l’avenue il y a deux tours. Dans le reflet d’une feuille d’or il y en a trois. Le chemin tourne, une tranche d’or paraît sous un autre angle, et la tour qui manquait sort de l’ombre de sa voisine.
+choix|Infinity Moment donne une paire de tours, le guide de Hollow Fragment une ligne de trois. Je dessine trois portes dans le même alignement et un point de vue où deux se superposent. Cet effet inventé ne résout pas la différence entre les jeux. Le verre noir de F152 reste écarté.
+reserve|Conserver les deux stations de vue, le gabarit du porche du milieu et la même cote au pied des trois portiques. Réserver 12 m libres au centre de chaque porte et un bandeau opaque en hauteur pour le jeu des silhouettes. Ne rien construire dans le cône de vue depuis l’avenue. Une fois la troisième dévoilée, rejoindre la tour du labyrinthe par un dernier parvis.
+sol lande 20 9 5 rubis
+climat visees 14 18:05 90975f e5d9bb 855966 f7efe6 af2f44 e4b849|Les couronnes du château dans l’épisode 14 s’occultent par étages. J’utilise ce même effet à l’horizontale en isolant trois lames d’or devant le ciel.
+p seuil 719 302 seuil 10 1 0/0 ~C001,C002|Porte du revers rouge|Une baie blanche laisse deviner au revers du mur une gorge rouge tapissée de minces écailles de métal jaune.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 097 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p deux -874 -157 vue 44 1 0/0 !|La dalle des deux tours|Sur cette dalle une longue rayure rouge coupe le pavé à la rencontre de deux lignes de visée. Au-delà des bruyères il n’y a que deux silhouettes.
+p ville -470 -482 quartier 70 1 0/0 !|Les Batteurs d’or|Derrière les ateliers une ruelle blanche accueille les tables à dorer. Quand les feuilles tendues frémissent on peut compter trois petites flèches dans leur éclat.
+p trois -202 -302 vue 44 1 0/0 !|La dalle des trois tours|Au bout d’une ligne de bruyère blanche on découvre le rythme inégal des trois portiques et leurs couronnements d’or taillés en biais.
+p alle -616 0 vue 44 2 0/0 !|Le premier emmarchement|Le dallage se resserre entre les feuillages de pierre. Ici les trois portes se présentent enfin dans l’axe.
+p une -538 0 portique 44 2 0/0 !|La première porte|Dans l’axe, une tourelle mince oblige à ralentir. Sa voûte est doublée d’un velours rouge sans motif.
+p deuxieme -235 0 portique 44 2 0/0 !|La porte large|Deux ailes finement dorées prolongent la façade. De la dalle de l’avenue elles masquent entièrement la dernière porte.
+p sortie -45 0 vue 44 2 0/0 !|La dalle du retour|La craie blanche du passage fait place aux pierres de couleur. Tournez-vous pour voir les trois portes s’emboîter.
+p dos -112 0 portique 44 1 0/0 !|La porte dérobée|Depuis sa dernière marche le regard traverse les deux autres portes. Dans l’autre sens il rencontre la cour rouge.
+p tour 381 549 tour 28 1 0/0 ~C001,C002|L’aiguille de la cour|Les trois couronnements sont ici réunis en une seule pointe. L’ombre intérieure est rouge, exactement comme celle du premier passage.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 099. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p feuilles 269 -638 hameau 41 2 0/0 !|Le Bois de buis|Les maillets sont taillés dans un bois très dense et très clair. Les copeaux couvrent le sol jusque sur le pas des portes.
+p soleil 549 -67 kiosque 8 2 0/0 !|L’attrape-soleil|Un cadre de bois porte une seule feuille d’or. On peut en éclairer les deux faces en suivant la courbe de la route.
+p cire -235 538 hameau 38 2 0/0 !|Les Cires rouges|Les appuis des fenêtres sont rouges et polis comme les pains de cire qui refroidissent au fond des loges.
+p fleur -683 347 bosquet 44 2 0/0 !|Le pré des bruyères|Les bosquets s’arrêtent derrière la corolle blanche des fleurs. La chaussée reste la seule ligne droite de ce côté du plateau.
+p caillou 0 829 roc 44 2 0/0 !|Le banc des outils|Des pierres très dures rainurées par les polissoirs font des sièges qui regardent le couchant.
+r route 8 seuil soleil feuilles 34,-773 -526,-806 deux ville trois alle une deuxieme dos sortie tour|Le jeu des deux vues
+r sentier 4 seuil tour|L’allée du revers
+r sentier 4 deux fleur cire caillou tour|Les bruyères royales
+r sentier 4 ville feuilles|Les batteurs et les bois
+r sentier 4 alle fleur|La traversée du pré
+r sentier 4 trois soleil|La route des reflets
+r sentier 4 sortie cire|Le reflet de la cire
+m table 358 12 -582,-123 -34,78 269,146
+m colline 291 37 -459,-638 101,-650 549,-426
+m colline 246 32 -347,739 90,627 549,549
+z fleurs -302 146 493 157 -14
+z verger 314 -616 202 258 0
+z craie 235 459 235 123 31
+h -661,-101 28 238 92
+h -392,-101 28 202 108
+h -213,-146 28 208 97
+h deux 28 67 95
+h trois 28 52 90
+h une 28 59 102
+h deuxieme 28 81 72
+h dos 28 48 69
+f dalle 1 -554,-17 -521,-17 -521,17 -554,17
+f dalle 1 -258,-50 -213,-50 -213,50 -258,50
+f dalle 1 -125,-13 -99,-13 -99,13 -125,13
+v deux|La paire au soleil|Mettez les pieds à cheval sur le petit trait rouge. La haute façade et la porte mince laissent une fente de ciel entre elles.
+v ville|Trois éclats d’or|La feuille de métal est si mince qu’un courant d’air suffit à la plier. Dans son reflet on distingue déjà trois éclats.
+v trois|La troisième arrive|Longez le mur des ateliers vers la droite. Une pointe se dégage dans l’intervalle entre les deux autres et devient une tour entière.
+v dos|Passer au travers|Les nervures dorées des trois portes se replient les unes dans les autres. Au sortir de la dernière la lumière devient rouge.

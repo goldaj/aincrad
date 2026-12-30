@@ -1,0 +1,41 @@
+titre|La marque vermillon
+accroche|Un éclat de rouge dans le bois disparaît à chaque tournant. En prenant juste un peu de recul, on voit le trait continu sur les troncs et sur la porte de pierre tout au bout de l’allée.
+choix|J’emprunte la chute et les deux chemins du bois à Hollow Fragment. La bande rouge du laboratoire d’Integral Factor inspire un repère de visée à travers les sapins. J’en invente le pendant lumineux parmi les bouleaux. La glace et les îlots de F148 restent une autre version.
+reserve|Conserver le point de vue où les bandes rouges se rejoignent et une seconde lecture par entailles. Les deux itinéraires donnent sur le passage en haut de la chute. Protéger la bande sèche derrière l’eau et le sentier de retour en aval.
+sol pins 25 14 57 bleue
+climat marque 02 10:21 123c38 61996b 365258 b6b5a0 e13a32 c4e2c6|La lumière traverse le bois du premier plateau à l’épisode 2 par petites ouvertures. J’écarte les bouleaux du côté clair, et resserre les branches sombres devant le laboratoire.
+p seuil 832 238 seuil 10 1 0/0 ~C001,C002|Porte des deux écorces|L’intérieur du porche est sombre comme le sapin. Son arête blanche éclate au soleil.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 093 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p chute 282 218 chute 44 1 0/0 !|Le partage de l’eau|La cascade tombe sur une lame de roche qui la sépare en deux éventails. Les chemins commencent de part et d’autre d’une langue de gravier.
+p ville -179 499 quartier 89 1 0/0 !|Bouleau-Blanc|Des rampes de bois blond desservent les étages des maisons. L’écorce reste visible entre les bardeaux par des fenêtres ouvertes dans les auvents.
+p porte 154 -589 portail 9 1 0/0 !|La porte de la mesure|Une bande vermillon passe du dernier sapin à la pierre du linteau. En dessous deux anneaux se touchent presque. Le laboratoire reste fermé.
+p rideau -243 -115 vue 44 1 0/0 !|Le revers de la chute|Du haut de la coursive on voit les cimes des deux forêts se rejoindre au même niveau juste derrière le voile d’eau.
+p tour -794 -294 tour 30 1 0/0 ~C001,C002|La tour à deux ombres|Deux grandes lucarnes tournées vers la vallée dessinent des taches de lumière sur l’escalier. Leur teinte varie avec celle du feuillage.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 095. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p noir 525 -230 foret 44 2 0/0 !|La rue de minuit|Des entailles dans les troncs font le même dessin que la ligne de couleur. Sous les branches basses on peut les trouver à la main.
+p oeil 358 -410 vue 44 2 0/0 !|Le regard juste|Une petite fourche de bois désigne le point précis où la bande peinte se referme, d’arbre en arbre, jusqu’à la porte.
+p toit -346 -755 hameau 45 2 0/0 !|Les Pentes du nord|Le toit des remises est aussi raide que la pente. Du haut du chemin la place disparaît entièrement dessous.
+p mail -691 320 hameau 46 2 0/0 !|Le mail d’écorce|Une allée d’arbres blancs partage la rue. Devant chaque maison un rouleau d’écorce pend à un support de pierre.
+p leche 474 717 plage 44 2 0/0 !|Les lacets de sable|Des rigoles entre les racines répètent les deux bras d’eau en miniature. De grandes flaques en gardent un peu de bleu.
+p ruisseau -90 51 arche 44 2 0/0 !|La corniche sèche|On peut longer la cascade sous une arcade où la pierre est restée sèche au-dessus de l’eau vive.
+r route 8 seuil chute ville ruisseau rideau tour|La branche de bouleau
+r sentier 4 chute noir oeil porte rideau|La branche du sapin
+r sentier 4 seuil leche ville mail tour|Le passage des rives
+r sentier 4 noir 358,-781 toit tour|Le sentier des remises
+r sentier 4 porte toit|La dernière entaille
+r sentier 4 mail rideau|L’approche blanche
+m table 307 48 -691,-294 -307,-410 77,-666
+m crete 192 41 461,-653 717,-192 627,397
+m talus 115 -21 -166,-115 205,256 397,666
+m colline 410 22 -781,448 -205,768 333,781
+e 25 -806,-794 -525,-525 -230,-269 -154,-102 13,13 115,307 230,691 269,1229
+e 20 -154,-102 90,-13 294,128 307,435 230,691
+z foret -422 358 397 563 31
+z jonc 218 538 218 499 -16
+z pres -666 -563 333 230 2
+h rideau 47 44 75
+h ville 22 109 118
+v chute|Les deux éventails|À travers la vapeur le rocher prend la forme d’une proue de navire. Le sable au pied de la pointe est sec.
+v ville|Monter parmi les bouleaux|La passerelle sort de l’ombre d’un toit et passe au soleil entre deux troncs blancs. En se penchant on voit la rue bien plus bas.
+v porte|La ligne de mire|Déplacez-vous jusqu’à la fourche. Les bandes rouges se rejoignent et la porte fait partie un instant du même arbre que le premier sapin.
+v rideau|Les cimes réunies|Derrière les filets d’eau il n’y a presque plus de contraste. Au soleil du soir les deux bois se fondent en un seul.

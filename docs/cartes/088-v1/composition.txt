@@ -1,0 +1,47 @@
+titre|La ville à fleur d’eau
+accroche|Les premières marches descendent dans l’encre. Les dernières, au milieu de l’ancienne ville, remontent dans un bouleau. Au-dessus du marais on retrouve les fenêtres de pierre dans les dessins d’une rue de bois bleu.
+choix|Du guide de Hollow Fragment je garde le marécage sombre, la rive fleurie et les ruines au centre. Les racines, la nacre enchâssée dans le bois et les fleurs couleur de beurre relient la ville basse abandonnée au quartier neuf sur pilotis. Le bois de F139 reste une variante.
+reserve|Préserver l’escalier noyé comme vue latérale. Continuer par un platelage au sec et longer les arches sur une assise indépendante. Les pilotis du quartier haut sont implantés dans la tourbe ferme. Garder un retour de plain-pied par la rive est.
+sol tourbe 13 12 23 bleue
+climat incrustes 04 04:44 143742 468375 253846 76a298 46b2cc f5ce49|Le bois au crépuscule de l’épisode 4 prend plusieurs nuances de bleu. J’y ajoute des taches jaunes presque au ras de l’eau, espacées comme les étoiles dans un ciel noir.
+p seuil 16 -1123 seuil 10 1 0/0 ~C001,C002|Porte du bois mouillé|Au premier tournant le bois des montants passe de l’ocre au bleu profond. Une goutte pend au bout de chaque ferrure.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 087 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p marais -334 -699 escalier 44 1 0/0 !|La descente noire|Six degrés se noient dans les plantes de rive. On voit encore la lueur du septième quand l’eau redevient immobile.
+p ville -638 -167 quais 111 1 0/0 !|Rive-de-Suie|Les rues surélevées ont la largeur des fenêtres de la ville engloutie. Les bouleaux poussent dans des auges de pierre entre les pilotis.
+p arches 15 61 arche 44 1 0/0 !|Le Cloître des racines|Un rang d’arcades se dresse encore dans l’eau du centre. Les feuilles des bouleaux ont recouvert leurs décors mais les racines font ressortir les filets d’or.
+p huis 471 456 portail 9 1 0/0 !|L’ancienne porte du soir|Il faut enjamber la pierre basse pour passer entre les huisseries piquées de nacre. Juste à côté une passerelle les contourne dans les fleurs.
+p tour 958 243 tour 32 1 0/0 ~C001,C002|Le clocher de tourbe|Des branches dépassent des grandes baies au-dessus des créneaux. La charpente qui porte le dernier escalier est de bois bleu.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 089. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p toit 441 -760 hameau 56 2 0/0 !|Toit-d’Ardoise|Un petit hameau prolonge le chemin sec. Sur les pentes des toits les lichens poussent en longs traits d’argent.
+p bouton 927 -319 bois 44 2 0/0 !|La bordure d’or|En saison, des milliers de fleurs ont pris possession du fossé. Même à l’ombre les corolles semblent allumées.
+p coq -988 -441 boutique 7 2 0/0 !|La loge du graveur|Une conque ouverte sert de porte-enseigne à une boutique étroite. Sur la planche on taille des festons dans des éclats de nacre.
+p semis -1003 395 foret 44 2 0/0 !|Le bois des pépinières|Les bouleaux jeunes poussent sur des mottes circulaires. Chaque tronc reçoit une petite attelle de jonc.
+p miroir -441 851 puits 4 2 0/0 !|Le miroir des nuages|Un puits se remplit d’eau claire sous la première couche de terre noire. Sa couleur étonne au retour du cloître.
+p iles 106 1018 hameau 50 2 0/0 !|Les Pontets|Des touffes de joncs s’étirent jusqu’au premier plancher. Toutes les portes sont sur la rive qui regarde le marais.
+p tronc -198 319 arbre 9 2 0/0 !|L’arbre de la nef|Le bouleau s’est pris dans les trous d’une frise en pierre. Chaque printemps ses chatons pâles tiennent lieu de gouttière.
+r route 8 seuil marais ville -395,-30 -167,0 arches 243,198 huis tour|Le retour des marches
+r sentier 4 seuil toit bouton tour|La lisière des fleurs jaunes
+r sentier 4 marais coq semis miroir iles 380,912 532,730 huis|La rive extérieure
+r sentier 4 coq ville semis|La passerelle des graveurs
+r sentier 4 ville -517,228 tronc arches|À hauteur des racines
+r sentier 4 tronc miroir|L’eau claire
+l lac -61 -380 274 258 20
+l lac 289 -46 380 213 -14
+l lac -228 76 274 152 5
+l lac 122 517 319 274 26
+l lac -669 456 152 167 5
+l ile-nette 15 61 106 137 0
+l ile -228 0 213 76 -4
+l ile 243 228 152 91 35
+l ile 380 395 137 91 37
+l ile -122 243 137 122 0
+m colline 395 25 -684,-714 -912,46 -927,517
+m talus 167 19 593,-775 775,-198 1003,198
+z fleurs 669 -243 243 760 21
+z jonc -456 243 654 441 24
+z pins -897 76 182 578 -7
+f arcade 7 -198,-30 0,-46 198,91
+v marais|Un escalier sans fond|Quand un nuage passe on ne distingue plus la première marche de la dernière. Le pont de bois reste juste au-dessus.
+v ville|Les maisons des bouleaux|La pierre incrustée des anciennes fenêtres se porte maintenant au-dessus des traverses de bois bleu. Aux balcons les jeunes bouleaux ont leurs propres ouvertures.
+v arches|Les piliers vivants|Entre la pierre et les racines brillent encore les tesselles. Dans l’eau leur reflet remonte le long de l’arcade.
+v huis|Au bout du sentier jaune|Les fleurs guident la passerelle dans son dernier zigzag. Depuis la porte noyée de nacre on aperçoit enfin des branches dans le clocher.

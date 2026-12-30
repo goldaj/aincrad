@@ -1,0 +1,40 @@
+titre|La foire aux quatre faces
+accroche|Au petit matin vous retrouvez l’emplacement exact de la boutique aux lanternes. Mais c’est la vitrine d’un confiseur qui vous attend. Sur les pavés roses, une rainure fait tout le tour de la maison.
+choix|Les barrières et le parcours changeant de Pit dans Integral Factor inspirent une foire dont les boutiques pivotent sur place. Je dessine une seule ouverture de nuit. Les rues restent fixes, les quartiers hauts permettent de voir bouger les vitrines.
+reserve|Réserver sous les étals l’espace des galets et du pivot. Garder libre la couronne de circulation au-delà de leur débattement et ne faire dépendre aucun trajet d’une animation. Vérifier la lisibilité des seuils sur fond de lanternes.
+sol ardoise 21 16 24 rubis
+climat forains 03 13:25 61589d cd9dc7 39526e cab0a6 ffc654 53d8ed|Les fenêtres éclairées du marché de Noël de l’épisode 3 guident la lecture de la place au crépuscule. La pluie étire ici les points chauds sur l’ardoise violette.
+p seuil 2490 960 seuil 10 1 0/0 ~C001,C002|Porte du change|Le cuivre de la poignée tourne entre deux couches de bois de couleurs différentes.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 050 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p haut 1710 120 vue 44 1 0/0 !|Le balcon des rosaces|D’en haut les étals ressemblent à des boutons de fleurs au milieu d’une rosace de cuivre.
+p ville 480 -330 marche 285 1 0/0 !|Quatrevents|Un étal carré pivote dans un cerclage de bronze. Des lampes ambrées occupent une face et les violettes débordent par l’autre.
+p poids -630 -480 forge 8 1 0/0 !|Le ventre de l’étal|Derrière les potelets on distingue les galets de bronze en partie cachés dans le pavé et la vis de rappel en bois noir.
+p haute -1140 330 arcade 44 2 0/0 !|La voie des auvents|Une file de lanternes bleues indique la route de la tour au-dessus des stands encore fermés.
+p tour -1980 1290 tour 44 1 0/0 ~C001,C002|La tour à huit pans|Une arcade chaude est encadrée de deux montants de pierre noire. Les vitrines voisines semblent s’écarter au passage.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 052. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p drap -1890 -510 hameau 115 2 0/0 !|Les Rayures|Les bâches des étals sèchent tendues entre les fenêtres, rayées de rose et de noir.
+p grue -750 -1800 hangar 14 2 0/0 !|La bascule des charrettes|Un plancher peut tourner d’un quart de tour pour renvoyer les attelages vers la sortie.
+p soir 810 -1830 hameau 150 2 0/0 !|Le Fond du sac|Un bourg serré vend aux heures claires les petits sachets d’épices de la nuit précédente.
+p ferme 2100 -1230 maison 8 2 0/0 F116|La lanterne solitaire|Une maison sans voisine éclaire les champs par une enseigne de papier longue comme un lit.
+q ferme|Reis123 suggère un logis isolé et un seuil de transfert.|Le logis isolé devient ici une fabrique de lanternes excentrée. La liaison avec un portail de transfert n’est pas adoptée.
+p lait 540 1260 anneau 159 2 0/0 !|Les Sucres|Le cercle des confiseurs se reconnaît aux deux rangs de lampes rondes et à ses vasques de cuivre clair.
+p fete -420 2070 vue 44 2 0/0 !|La combe de la veille|En dehors des heures de foire on voit depuis cette pente les rayons nus de la place vide.
+p bas 1530 1650 kiosque 8 2 0/0 !|Le dernier pli|Dans le kiosque léger, les papiers réformés s’empilent par couleur jusqu’à la charpente.
+p noeud -90 390 horloge 6 2 0/0 !|La boussole des vitrines|L’aiguille s’arrête au-dessus d’une petite couleur peinte au lieu de l’heure attendue.
+r route 8 seuil haut ville poids haute tour|La rue de nuit
+r sentier 4 seuil bas lait fete tour|La couronne des lampes
+r sentier 4 haut ferme soir grue drap tour|Les coulisses de la foire
+r sentier 4 grue poids|Les remises du matin
+r sentier 4 ville noeud lait|Vers les douceurs
+r sentier 4 noeud haute|Les auvents hauts
+m colline 930 44 1980,1260 1860,-60 1530,-1560
+m talus 420 29 -1230,90 -660,-1410 600,-1920
+m colline 750 32 -1620,1800 -390,2190 750,1830
+z jardin 1080 -1380 1230 660 -36
+z fleurs -1290 -630 870 660 17
+z craie -30 1470 900 450 18
+f arcade 9 -1020,450 -1410,720 -1710,1050
+v haut|La place avant la nuit|Les cercles de cuivre retiennent l’eau de la pluie. Les roses de lumière se mettent à briller avant les devantures.
+v ville|Quatre matins différents|Les rouleaux sont cachés dans la rainure. À l’angle se rencontrent une fleur de papier et sa sœur bien vivante.
+v poids|Le passage qui reste|Levez les yeux au-dessus de la boutique. La passerelle de pierre mène tout droit au prochain étal.
+v tour|Une fois le marché fermé|Le dernier auvent s’interrompt au droit de la tour. La lumière a exactement la couleur du sucre chaud.

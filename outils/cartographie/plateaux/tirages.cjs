@@ -15,7 +15,7 @@ const lecture=process.argv[3]==="--lecture"?process.argv[4]:null;
 const selection=lecture?[]:process.argv.slice(3).map(Number);
 const etiquette=n=>String(n).padStart(3,"0");
 const destination=(f)=>path.join(dossier,f);
-const version=n=>path.join(rep,etiquette(n)+(n===1?"-v2":"-v1"));
+const version=n=>path.join(rep,etiquette(n)+(n===1||n===58?"-v2":"-v1"));
 sharp.concurrency(1);
 const attendre=ms=>new Promise(r=>setTimeout(r,ms));
 async function fond(contexte,n){
@@ -93,8 +93,8 @@ async function tour(contexte,n){
     for(const n of [1,2,...sommaire.map(p=>p.n)]){
       for(const suffixe of [".jpg","-vues.jpg"]){
         const nom=etiquette(n)+suffixe;
-        await sharp(destination(nom)).resize(suffixe===".jpg"?1900:1360,null,{withoutEnlargement:true})
-          .jpeg({quality:suffixe===".jpg"?83:88}).toFile(path.join(lecture,nom));
+        await sharp(destination(nom)).resize(suffixe===".jpg"?1480:1176,null,{withoutEnlargement:true})
+          .jpeg({quality:suffixe===".jpg"?81:82}).toFile(path.join(lecture,nom));
       }
     }
     console.log("Fonds allégés et planches vectorielles contrôlées à la lecture.");return;

@@ -1,0 +1,41 @@
+titre|Les heures englouties
+accroche|Le plein du lac se voit à la dernière cloche. Elle disparaît d’abord jusqu’à la lèvre, puis le bronze s’efface et il reste une petite onde ronde sous le portique.
+choix|Je pars d’une simple possibilité de pêche, encore à revoir dans les index F055. Je ne reprends ni l’île de F093 ni la prairie de la fiction. Les cloches servent à lire le niveau d’une retenue intérieure et le grand détour en fait le tour.
+reserve|Garder les maisons au-dessus du trait des hautes eaux. Les bases des cloches se voient à travers l’eau près de la rive. Protéger la crête du barrage et dégager la vue depuis le balcon de l’auberge.
+sol lande 20 14 25 terre
+climat cloches 13 00:50 504667 c59b85 5f5258 d8c899 f3c649 56b492|Le lac à la sortie de Coral dans l’épisode 13 inspire la grande plage de couleur sur laquelle on lit le moindre montant de bois. Je passe au vert au revers des collines mauves.
+p seuil -2561 -2095 seuil 10 1 0/0 ~C001,C002|Porte des cornes|Deux cornes de bois noir supportent une charpente légère, creuse et pourtant très sonore.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 029 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p cloche -1958 -883 vue 44 1 0/0 !|Le premier bourdon|À la place d’une horloge une série de cloches descend dans l’eau. La bouche de la plus grave trempe entre les barques.
+p ville -1843 538 quais 218 1 0/0 !|Rivebrune|Des façades ocre à quatre étages regardent l’escalier qui se perd dans l’eau. Les paniers suspendus servent de garde-manger.
+p dos -960 1690 vue 44 2 0/0 !|Les sept poids|La route domine les sept charpentes. Chaque ombre tombe sur une ligne de la grève.
+p barrage 691 1766 vanne 44 1 0/0 !|Le fléau de bronze|Une boule de métal en équilibre sur l’eau lève un bras de chêne au-dessus du vide. Un mince rideau d’eau en suit le mouvement.
+p feu 1805 768 auberge 11 2 0/0 !|La Crépine|Dans le manteau de la cheminée un miroir renvoie la lueur du lac au fond de la salle.
+p tour 1882 -1766 tour 45 1 0/0 ~C001,C002|Le campanile noyé|Une tour aux étages décroissants occupe le rocher entre deux rives. Le soir on peut compter deux fois ses cloches.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 031. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p hutte -1229 -2381 hameau 133 2 0/0 !|Les Vanneries|Sur chaque toit les nasses à sécher ajoutent une tourelle de jonc.
+p ecart 0 -2534 bosquet 44 2 0/0 !|Le goulet des hampes|Des cannes souples poussent entre deux longues levées de gravier roux.
+p bac 1306 -768 plage 44 2 0/0 !|Le pas du bac|Les bornes d’amarrage dans l’herbe montrent à quel point le niveau de l’eau a baissé.
+p saule 2726 115 arbre 9 2 0/0 !|La corde verte|Le saule a pris la forme d’une hampe courbée. Ses branches tirent sur le chemin.
+p boue 1920 2227 hameau 100 2 0/0 !|Les Marnes|Au-dessus du déversoir, les fours préparent des moules pour la fonderie.
+p trou -115 3034 val 44 2 0/0 !|Le puits de fuite|De petites bulles de vase marquent le passage sous la terre des eaux perdues.
+p or -2534 1651 champ 44 2 0/0 !|La butte d’or|Un champ de boutons d’or se voit depuis la dernière chambre du campanile.
+r route 8 seuil cloche -2189,-461 -2112,230 ville dos barrage feu 1882,-307 tour|La marche des bourdons
+r sentier 4 seuil hutte ecart 1190,-2496 tour|La rive tranquille
+r sentier 4 cloche hutte|Les joncs
+r sentier 4 feu 1613,-269 bac 1613,-1229 tour|Les amarres
+r sentier 4 feu saule boue trou or ville|La sente de la fonderie
+r sentier 4 trou barrage|Le chemin de fuite
+l lac -269 -307 1344 1766 -20
+l lac 691 77 653 998 25
+m crete 691 51 -2918,-883 -2035,1037 -1075,2342
+m colline 1152 47 1958,-2419 2650,230 2112,1766
+m talus 192 31 -806,1805 538,1766 1498,1190
+e 32 384,1344 422,1805 346,2189 461,2918 422,3878
+z fleurs -2381 1114 922 730 25
+z cuivre 1190 2534 998 730 -19
+z foret 1920 -1152 883 1421 15
+v cloche|Le bronze en sourdine|Guettez l’instant où l’eau atteint la lèvre. Les remous font vibrer le reflet de la charpente.
+v ville|Des provisions en hauteur|Aux dernières marches, les greniers ont des balcons minuscules. Tout en bas il reste une barque.
+v barrage|Le poids d’une goutte|Par la fente du déversoir, on entrevoit la bille de bronze. Sa montée tient la chute ouverte.
+v tour|La seconde tour|En vous plaçant contre la vitre de l’auberge, comptez les étages dans le ciel et dans l’eau.

@@ -1,0 +1,43 @@
+titre|L’or et l’azur
+accroche|Deux ruisseaux cheminent côte à côte sans jamais se mélanger. Depuis la galerie suspendue, une seule marche suffit pour passer d’un reflet d’or à un reflet d’azur.
+choix|Les deux sources, les tours et le passage aérien sont inspirés de Hollow Fragment. Je donne aux eaux des couleurs minérales et aux tours deux hauteurs différentes. Les constructions colorées d’Integral Factor m’inspirent la rue. L’incendie de cette autre version et les passages instables de F144 restent à part.
+reserve|Le trait entre les tours indique la projection de la galerie haute. Conserver deux chenaux indépendants sous le tablier et une voie basse au sud. La différence de niveau se rattrape par des paliers dans les deux édifices, les portées restent à dimensionner.
+sol pres 18 18 13 bleue
+climat jumelles 08 07:05 647747 b5bd75 716760 f0d997 2c9dcf eb983e|L’arcade sur le lac de l’épisode 8 dirige l’œil vers une eau claire. Sur la galerie je décale les baies pour donner à voir les deux eaux l’une après l’autre.
+p seuil 958 243 seuil 10 1 0/0 ~C001,C002|Porte du double fil|Deux traits dans le sol se suivent, se resserrent au passage de la porte et se séparent au premier reposoir.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 088 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p froid 503 -281 puits 4 1 0/0 !|La source de la vitre|Le bassin bleu ne se ride qu’au-dessus de ses trois résurgences. L’eau tombe d’une marche à l’autre dans l’herbe blanche.
+p ville 118 -858 marche 110 1 0/0 !|L’Échange|À mi-pente les toits bleus passent à l’ocre au détour d’une marche. Pour les étals du marché, chaque toile est rayée des deux couleurs.
+p dome -488 -414 dome 16 1 0/0 !|La chambre d’ambre|Sous la rotonde, une tache jaune se déplace avec le soleil sur les grandes dalles. L’eau arrive tiède par les fissures du sol.
+p haute 207 74 phare 12 1 0/0 !|La tour d’azur|Une haute aiguille carrée commande les deux entrées de la galerie. À ses pieds on voit les rivières se rapprocher dans le même vallon.
+p tour -207 222 tour 32 1 0/0 ~C001,C002|La tour d’ocre|Large et plus basse que sa voisine, la tour s’évase à la base. Il faut monter encore en entrant pour atteindre le départ de l’escalier terminal.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 090. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p craie 799 -681 hameau 48 2 0/0 !|Haut-de-Craie|Le fond des deux lavoirs est blanc pour faire ressortir la couleur du linge à la sortie du bain.
+p plat -888 -59 moulin 9 2 0/0 !|Le battoir|Le poids de la roue suffit à soulever deux planches qui retombent tour à tour dans la cuve des draps.
+p aire -696 636 hameau 58 2 0/0 !|La sécherie|Au bout des terrasses les étendoirs sont ouverts aux quatre vents. Ici les tissus de teinte claire virent au jaune paille.
+p bas 400 651 vue 44 2 0/0 !|Les regards du bas|Depuis les arches basses de la route on voit passer la galerie au-dessus des deux filets d’eau.
+p pavot 844 577 ferme 14 2 0/0 !|Les pavots blancs|Un filet couleur de ciel entoure les fleurs pâles. L’été la route paraît les traverser de part en part.
+p lien -237 932 arche 44 2 0/0 !|La pierre des ourlets|Les eaux repartent chacune de son côté au pied d’une dalle entaillée de longues griffures.
+r route 8 seuil froid ville dome -207,-607 178,-548 178,-326 haute tour|L’écharpe des deux eaux
+r sentier 4 seuil pavot bas lien aire plat dome|La voie des teinturiers
+r sentier 4 seuil craie ville|La sente des cuves
+r sentier 4 froid haute bas|La rive froide
+r sentier 4 dome tour aire|La rive chaude
+r sentier 4 plat tour|Les dernières planches
+m table 296 48 710,-799 -133,-873 -696,-666
+m talus 118 -18 59,-192 0,474 44,1125
+m crete 222 38 903,400 266,133 429,-474
+l bassin 355 -281 118 89 -21
+l bassin -340 -400 104 89 21
+e 24 355,-281 104,-133 59,311 104,829 118,1125 311,1421
+e 26 -340,-400 -89,-133 -74,340 -44,814 -104,1095 -311,1421
+z craie 518 -459 474 281 -29
+z cuivre -651 -400 474 311 21
+z jonc 15 636 178 607 5
+f arcade 9 haute tour
+h haute 24 65 96
+h tour 20 53 89
+v froid|De l’eau comme du verre|Même le reflet de la tour semble taillé dans un bloc bleu. Il n’y a que trois petits ronds blancs pour trahir la source.
+v ville|Une marche et deux couleurs|Au pied des maisons le marché tient sur des demi-marches. Levez les yeux, les couleurs des étals se retrouvent tout en haut des façades.
+v dome|Un peu de soleil sous le dôme|En descendant jusqu’aux dalles du fond on voit la vapeur devant les piliers. La pierre luit aussi jaune que l’eau.
+v haute|Descendre vers l’ocre|À chaque baie de la galerie les deux courants changent de place dans le paysage. En dessous ils demeurent séparés par un fil de terre.
