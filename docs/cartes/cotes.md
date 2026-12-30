@@ -43,7 +43,7 @@ Pour un conflit, ouvrir le dossier D indiqué. Les identifiants de source renvoi
 
 | ID | Lieu et grandeur | Lecture | Origine et statut | Passage | Limite et comparaison |
 |---|---|---|---|---|---|
-| C003 | **Pilier de bordure**<br>Ascension avant arrêt | **≈ 80 m** | SAO traduit<br>À vérifier | [T2](../lectures.md#concordance-des-exemplaires) · [F2](../lectures.md#concordance-des-exemplaires) · [ZN2D](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766)<br>T2 §1568–1586, F2 p. 169–170, souvenir rapporté au 22ᵉ | Essai dans une zone rocheuse sans numéro vérifié. Ni hauteur du pilier, ni hauteur d’arbre. [D243](../divergences.md#d243) |
+| C003 | **Pilier de bordure**<br>Ascension avant arrêt | **≈ 80 m** | SAO traduit<br>À vérifier | [T2](../lectures.md#concordance-des-exemplaires) · [F2](../lectures.md#concordance-des-exemplaires) · [ZN2D](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766)<br>T2 §1568–1586, [F2 p. 170–171 relues](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-169176), souvenir rapporté au 22ᵉ | Essai dans une zone rocheuse sans numéro vérifié. Ni hauteur du pilier, ni hauteur d’arbre. [D243](../divergences.md#d243) |
 
 [Sommaire](#sommaire)
 

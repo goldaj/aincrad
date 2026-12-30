@@ -148,7 +148,7 @@ Un souterrain ou une grotte en zone sûre peuvent exister en dehors des tours de
 
 ### Limite de montée sur les supports
 
-Dans le tome 2, l’observation des cimes précède celle des montants du bord. T2 §1574–1586 et F2 p. 170 rapportent un essai d’escalade sur roche et un blocage du système à environ **80 m**. Ni le plateau où a eu lieu cette tentative ni l’altitude du point de départ ne sont précisés. Ce nombre ne donne donc aucune hauteur totale de pilier ou d’arbre. [D243](divergences.md#d243).
+Dans le tome 2, l’observation des cimes précède celle des montants du bord. T2 §1574–1586 et F2 p. 170–171 [relues](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-169176) rapportent un essai d’escalade sur roche et un blocage du système à environ **80 m**, puis une chute et un transfert de secours racontés. Ni le plateau où a eu lieu cette tentative ni l’altitude du point de départ ne sont précisés. Ce nombre ne donne donc aucune hauteur totale de pilier ou d’arbre. [D243](divergences.md#d243).
 
 ### Mesures réservées à une autre rédaction
 
