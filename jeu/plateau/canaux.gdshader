@@ -6,6 +6,7 @@ uniform sampler2D opaque : hint_screen_texture, filter_linear_mipmap,repeat_disa
 uniform sampler2D z_opaque : hint_depth_texture,filter_nearest,repeat_disable;
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
 uniform float soir;
+uniform float profondeur;
 uniform float distance_vue=750.;
 uniform float vent=1.;
 uniform int qualite=2;
@@ -133,7 +134,7 @@ void fragment() {
 	vec2 remous=flot*.413+rides*.312;
 	float arriere=1.-smoothstep(.17,1.84,hauteur+volute*.14);
 	float ligne=reseau(p*1.78+remous,t*.867);
-	float jour=1.-.84*soir;
+	float jour=mix(1.-.84*soir,.143,profondeur);
 	eau*=jour*(.85+.22*flot.x+.105*rides.y);
 	float rayon=(.53+.47*smoothstep(.05,.56,image.g))*jour;
 	float lumiere=reseau(sol.xz*4.86,t)*.53+reseau(sol.zx*6.92,-t*1.2)*.34;
@@ -147,9 +148,10 @@ void fragment() {
 		PROJECTION_MATRIX,INV_PROJECTION_MATRIX,FRAGCOORD.xy);
 	// Les bords sans information prennent les couleurs de l'atmosphère.
 	vec3 reflet_loin=mix(eau,ciel,.274+.34*max(axe.y,.0));
+	reflet_loin=mix(reflet_loin,vec3(.006,.057,.091),profondeur);
 	vec3 retour=mix(reflet_loin,reflet.rgb,reflet.a);
 	couleur=mix(couleur,retour,clamp(.136+.754*fresnel+.172*reflet.a,.09,.976));
-	float eclat=max(.0,dot(axe,soleil));
+	float eclat=max(.0,dot(axe,soleil))*(1.-profondeur);
 	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
 		(2.84*pow(eclat,853.)+.33*pow(eclat,78.));
 	float recif=smoothstep(.247,.646,flot.x+rides.y+.371+.262*volute);
@@ -164,6 +166,9 @@ void fragment() {
 	float horizon=smoothstep(.39,.98,d/distance_vue);
 	vec3 loin=mix(vec3(.421,.716,.837),vec3(.961,.489,.291),soir);
 	couleur=mix(couleur,loin,min(.814,distance_brumes*.647+horizon*.651));
+	vec3 souterrain=vec3(.002,.021,.047)+.293*image+.92*retour
+		+vec3(.037,.278,.303)*(.43*ligne*claire+bord+.93*ecume);
+	couleur=mix(couleur,mix(souterrain,vec3(.015,.083,.121),smoothstep(29.,139.,d)),profondeur);
 	ALBEDO=couleur;
 	ALPHA=1.;
 }

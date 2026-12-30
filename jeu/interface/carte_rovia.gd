@@ -13,7 +13,8 @@ const GROUPES={
 	"Affluents":[19,20,21,22,23,32,33],
 	"Sud":[24,25,26,27,28,29],
 	"Escales":[36,37,38,39,40,41,42,43],
-	"Sources":[44,45,46,47]
+	"Sources":[44,45,46,47],
+	"Souterrain":[48,49,50,51,52,53]
 }
 const NOMS={
 	0:["Îlot",10,-7], 6:["Rovia",10,-6], 13:["Bois",9,-6], 14:["Village",-64,-6],
@@ -44,6 +45,23 @@ static func nombre() -> int:
 
 static func indexer(p:Dictionary) -> void:
 	if p.has("segments"): return
+	p.sous_roche=p.sous_roche.map(func(id): return int(id))
+	p.empreintes=[]
+	var formes:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://monde/emprises_rovia.json"))
+	if not formes is Array:
+		push_error("Carte des rives introuvable")
+		return
+	for lot:Array in formes:
+		var cadre:=Rect2(Vector2(lot[1][0],lot[1][1]),Vector2(lot[1][2]-lot[1][0],lot[1][3]-lot[1][1]))
+		var dessins:=[]
+		for forme:Array in lot[2]:
+			var lignes:=[]
+			for coords:Array in forme[1]:
+				var trace:=PackedVector2Array()
+				for i in range(0,coords.size()-2,2): trace.append(Vector2(coords[i],coords[i+1]))
+				lignes.append(trace)
+			dessins.append([int(forme[0]),lignes])
+		p.empreintes.append([bool(lot[0]),cadre,dessins])
 	p.segments=[]
 	for chemin:Array in p.voies:
 		var lots:=[]
@@ -99,21 +117,55 @@ static func _bati(c:Control,zone:Rect2) -> void:
 			c.draw_rect(Rect2(-s*.5,s),Plan.SOMBRE,false,1.)
 		c.draw_set_transform(Vector2.ZERO)
 
+static func _souterrain(c:Control) -> bool:
+	if c.pas>5.: return false
+	if c.mini or c.accent<0: return c.plan.get("sous_voute",false)
+	return (c.accent+501) in c.plan.sous_roche
+
+static func _ouvrages(c:Control,zone:Rect2,souterrain:bool) -> void:
+	var eau:=Color("275674")
+	var rives:=Color("8fdae8")
+	var fond:=Color("121f33")
+	var palette:=[PIERRE,BATI,QUAI,eau,Color("667c99")]
+	if souterrain:
+		c.draw_rect(Rect2(Vector2.ZERO,c.size),fond)
+		palette[0]=Color("c69c61")
+	for lot:Array in c.plan.empreintes:
+		if lot[0]!=souterrain or not zone.intersects(lot[1]): continue
+		# Centrer les petits polygones près de l'origine pour limiter
+		# l'erreur de triangulation à plusieurs kilomètres du centre.
+		for forme:Array in lot[2]:
+			var couleur:Color=palette[forme[0]]
+			var ombre:Color=rives if forme[0]==3 else Plan.SOMBRE
+			var contour:=true
+			for pts:PackedVector2Array in forme[1]:
+				var trace:=PackedVector2Array()
+				for p in pts: trace.append(c.localiser(p))
+				c.draw_colored_polygon(trace,couleur if contour else (eau if souterrain else EAU))
+				trace.append(trace[0])
+				c.draw_polyline(trace,ombre,.83 if c.mini else 1.07,true)
+				contour=false
+
+
 static func dessiner(c:Control) -> void:
 	var p:Dictionary=c.plan
 	var tout:bool=c.pas>5.
+	var dedans:=_souterrain(c)
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas)
 	var coin:Vector2=c.localiser(Vector2(-4900.,-4900.))
 	c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*9800./c.pas),false)
 	if tout: c.draw_arc(c.localiser(Vector2.ZERO),4850./c.pas,0.,TAU,180,Plan.OR,1.31,true)
+	elif dedans: _ouvrages(c,zone,true)
 	else:
 		if zone.intersects(Rect2(671,-3290,740,740)): _ville(c)
 		if zone.intersects(Rect2(-1210,-4320,460,774)):
 			Plan.bandeaux(c,p.voies[1],3./c.pas,EAU)
+		_ouvrages(c,zone,false)
 		_bati(c,zone)
 		for pont:Array in p.pontons: Plan.bandeaux(c,pont,maxf(2.6,4.2/c.pas),PIERRE)
 	if c.trace:
 		for i in p.voies.size():
+			if dedans and i!=11: continue
 			var eau:bool=p.modes[i] in ["barque","canal"] and i!=0
 			var principal:bool=i in [0,1,4,5,6,12]
 			if tout and i>=18: continue
@@ -121,12 +173,16 @@ static func dessiner(c:Control) -> void:
 			if i==11: couleur=Color("d1addd")
 			if principal: couleur=Color("d7ffec") if eau else Plan.OR
 			var largeur:=2.1 if principal else 1.43
-			if tout or not c.plan.has("segments"):
+			if i==11 and not tout and not dedans:
+				Plan.bandeaux(c,p.voies[i].slice(0,22),largeur,couleur)
+				Plan.bandeaux(c,p.voies[i].slice(225),largeur,couleur)
+			elif tout or not c.plan.has("segments"):
 				Plan.bandeaux(c,p.voies[i],largeur,couleur)
 			else:
 				for segment:Array in p.segments[i]:
 					var r:=Rect2(segment[0],segment[1],segment[2],segment[3])
 					if zone.intersects(r): Plan.bandeaux(c,segment[4],largeur,couleur)
 		if not tout:
-			for ligne:Array in p.detours.values(): Plan.bandeaux(c,ligne,2.4,Plan.OR)
-	Plan.borner(c,NOMS)
+			for nom:String in p.detours:
+				if (nom in p.detours_couverts)==dedans: Plan.bandeaux(c,p.detours[nom],2.4,Plan.OR)
+	Plan.borner(c,NOMS,-1 if tout else (1 if dedans else 0))

@@ -17,10 +17,10 @@ from ateliers_004 import SCENES_004, module
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
-FABRICATION = ("terrain", "berges", "carte", "lieux", *SCENES_004, "granit")
+FABRICATION = ("terrain", "berges", "carte", "lieux", *SCENES_004, "granit", "emprises")
 ENTREES = {nom: module(nom) for nom in SCENES_004}
 ENTREES.update(terrain="rovia_plan", berges="rovia_berges", carte="rovia_carte",
-               lieux="rovia_lieux", granit="granit_blender")
+               lieux="rovia_lieux", granit="granit_blender", emprises="rovia_emprises")
 
 
 @lru_cache(maxsize=None)
@@ -71,13 +71,14 @@ def lots(noms, modifications=()):
         # Certaines recettes lisent les triangles, d'autres les axes du plan.
         reste.update(("berges", "carte", *SCENES_004))
         reste.discard("lieux")
+    if reste.intersection(SCENES_004): reste.add("emprises")
     return [k for k in FABRICATION if k in reste]
 
 
 def commandes(selection, blender, godot, plan):
     python = [sys.executable, "-B"]
     for k in selection:
-        if k not in SCENES_004 and k != "granit":
+        if k not in SCENES_004 and k not in ("granit", "emprises"):
             yield python + [ICI / (ENTREES[k] + ".py")]
     def editer(fichier, *noms):
         return [blender, "--background", "--threads", "2", "-noaudio", "--factory-startup",
@@ -91,6 +92,8 @@ def commandes(selection, blender, godot, plan):
     if "granit" in selection:
         yield python + [ICI / "granit_plan.py", plan]
         yield editer("granit_blender.py", plan)
+    if "emprises" in selection:
+        yield python + [ICI / "rovia_emprises.py"]
     if godot:
         yield [godot, "--headless", "--audio-driver", "Dummy", "--xr-mode", "off",
                "--path", RACINE / "jeu", "--import"]

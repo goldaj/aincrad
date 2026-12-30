@@ -20,7 +20,7 @@ static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void
 		dernier=q
 	if t.size()>1: c.draw_polyline(t,couleur,largeur,true)
 
-static func borner(c:Control,noms:Dictionary) -> void:
+static func borner(c:Control,noms:Dictionary,couche:=-1) -> void:
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(Vector2.ZERO,c.size).grow(14.)
 	var ordre:=range(c.plan.stations.size())
@@ -28,6 +28,7 @@ static func borner(c:Control,noms:Dictionary) -> void:
 		ordre.erase(c.accent)
 		ordre.append(c.accent)
 	for i:int in ordre:
+		if couche>=0 and ((501+i) in c.plan.sous_roche)!=(couche==1): continue
 		if tout and not noms.has(i) and i!=c.accent: continue
 		var t:Array=c.plan.stations[i]
 		var q:Vector2=c.localiser(Vector2(t[1],t[2]))
@@ -77,6 +78,7 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 	if dedans:
 		c.suivre(Vector2(m.position_carte.x,m.position_carte.z),m.angle_carte,2,c.sur_crete(m.position_carte))
 		for i in c.plan.stations.size():
+			if c.plan.has("sous_roche") and ((debut+i) in c.plan.sous_roche)!=c.plan.get("sous_voute",false): continue
 			var q:Array=c.plan.poses[i]
 			var dist:float=c.ici.distance_to(Vector2(q[0],q[2]))
 			if dist<proche:

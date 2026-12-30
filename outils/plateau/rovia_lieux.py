@@ -100,6 +100,63 @@ DETOURS=[
 ]
 
 
+class Ligne:
+    """Lire les distances en mètres le long d'un tracé de la carte."""
+    def __init__(self,points):
+        from itertools import accumulate,pairwise
+        self.xy=points
+        self.s=list(accumulate((dist(a,b) for a,b in pairwise(points)),initial=0.))
+
+    def point(self,d):
+        from bisect import bisect_right
+        i=max(0,min(len(self.xy)-2,bisect_right(self.s,d)-1))
+        t=(d-self.s[i])/max(.001,self.s[i+1]-self.s[i])
+        return tuple(v*(1-t)+w*t for v,w in zip(self.xy[i],self.xy[i+1]))
+
+    def travers(self,d,largeur=.0,longueur=.0,base=9.):
+        x,z=self.point(d)
+        a,b=self.point(d-base)
+        h,k=self.point(d+base)
+        l=dist((a,b),(h,k))
+        ux,uz=(k-b)/l,(a-h)/l
+        return (round(x+largeur*ux-longueur*uz,4),round(z+largeur*uz+longueur*ux,4))
+
+    def visee(self,d,s,h,x,z,tangage):
+        a,b=self.travers(d,s)
+        return a,h,b,*self.travers(d,x,z),tangage
+
+
+def sous_le_lac(d):
+    t=Ligne(d["voies"][11])
+    # Accostages et repères du jeu. Les regards ne sont pas des points de
+    # la V1. La première bouche s'écarte progressivement du méandre.
+    d["poses"][19]=list(t.visee(55.,-.83,1.,.0,29.,.164))
+    d["sous_roche"]=[]
+    d["detours_couverts"]=["alidade"]
+    d["detours"]["alidade"]=[list(t.travers(1560.,z,-x)) for x,z in
+        [(0.,1.24),(0.,5.42),(0.,7.86),(0.,9.2),(0.,13.276),(0.,17.37),(0.,20.743),
+         (-7.791,20.743),(-8.728,21.492),(-8.728,28.569),(-8.728,38.91),(0.,38.91)]]
+    prises=[
+        ("puits","Le puits de cristal","Des aiguilles de calcite font une couronne sous la coupole bleue.",
+         t.visee(677.,-.94,1.,.49,18.,.391)),
+        ("geode","La géode ouverte","Les deux rives se répondent par des gerbes de quartz violet. Entre elles passe le fil d’eau.",
+         t.visee(1102.,1.54,1.,4.69,13.,.114)),
+        ("marees","La chambre des marées","Dans le bras gauche, un escalier mène à une sphère suspendue au-dessus du bassin.",
+         t.visee(1560.,-.42,1.,25.,.0,.141)),
+        ("crocs","Les crocs de givre","La lumière du lac traverse la calcite suspendue.",
+         t.visee(2038.,-.37,1.,.81,15.5,.331)),
+        ("carriere","L’ancienne carrière","Le feu des lanternes balise un passage entre les étais des carriers.",
+         t.visee(2282.,-.718,1.,.0,9.,.236)),
+        ("alidade","La sphère de cuivre","Les dents du grand cercle tournent entre les deux galeries. La volée centrale redescend vers le canal.",
+         t.visee(1560.,17.956,3.376,29.78,.0,.271)),
+    ]
+    for ident,nom,description,pose in prises:
+        x,h,z,a,b,p=pose
+        d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])
+        d["poses"].append([round(v,4) for v in pose])
+        d["sous_roche"].append(len(d["stations"])+500)
+
+
 def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
@@ -158,6 +215,7 @@ def completer(d):
     # Altitude de départ du rayon vertical, pour distinguer une passerelle
     # de la nappe d'eau en dessous et un escalier d'une voûte au-dessus.
     d["sondes"]={"14":3.456,"bains":12.413,"citrons":3.528,"aulnes":1.604,"oratoire":20.3}
+    sous_le_lac(d)
     if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
 
 

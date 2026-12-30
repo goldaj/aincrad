@@ -1,0 +1,121 @@
+"""Dessiner les ouvrages physiques du 004 aux deux échelles du jeu.
+
+La carte d'étude reste indépendante. Les grandes emprises sont tirées des
+contacts de l'export, les rives du souterrain des sections de sa voûte.
+"""
+from argparse import ArgumentParser
+import json
+import mmap
+from pathlib import Path
+import struct
+import tempfile
+
+import numpy as np
+import shapely as sh
+from couture_002 import triangles
+
+RACINE=Path(__file__).resolve().parents[2]
+ART=RACINE/"jeu/art/rovia"
+MONDE=RACINE/"jeu/monde"
+# Les deux classes distinguent la silhouette d'un logis du tablier voisin.
+# L'altitude ici est une convention de lecture, pas une cote de l'œuvre.
+MURS={"Yofel":23., "Usco":4.3, "Pavillon":6., "Transfert004":5.6,
+      "Chantier004":5.7, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
+      "Marees004":10., "Fort004":27., "Village004":30., "Viviers004":4.2}
+BASE,TOIT,PIERRE,EAU,CRISTAL=range(5)
+
+
+def lire_triangles(cle):
+    with (ART/(cle+".glb")).open("rb") as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as glb:
+        n=struct.unpack_from("<I",glb,12)[0]
+        doc=json.loads(glb[20:20+n])
+        for o in doc["nodes"]:
+            if o["name"].startswith("Appuis"):
+                yield from triangles(glb,o["name"],blocs=True)
+
+
+def polygones(s):
+    if s.is_empty: return
+    if s.geom_type=="Polygon":
+        yield s
+    elif s.geom_type in ("MultiPolygon","GeometryCollection"):
+        for p in s.geoms:
+            yield from polygones(p)
+
+
+def reduire(polys,seuil=.42,pas=.04):
+    if not len(polys): return []
+    forme=sh.union_all(polys,grid_size=pas)
+    forme=sh.simplify(forme,.091,preserve_topology=True)
+    resultat=[]
+    for p in polygones(forme):
+        if p.area<seuil: continue
+        def coord(anneau):
+            a=sh.get_coordinates(anneau).round(3)
+            return a.ravel().tolist()
+        resultat.append([coord(p.exterior),*(coord(i) for i in p.interiors
+                                              if sh.Polygon(i).area>seuil)])
+    return resultat
+
+
+def projection(nom,cle):
+    lots=list(lire_triangles(cle))
+    if not lots: return []
+    tri=np.vstack(lots).astype(np.float64)
+    normale=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    aire=abs(normale[:,1])
+    y=tri[:,:,1].mean(axis=1)
+    if nom=="Conduit004":
+        # Ni la voûte ni l'eau ne sont des jetées. Conserver les socles qui
+        # coupent le plan du canal. Les pointes portent souvent peu de faces.
+        bas=tri[:,:,1].min(axis=1)
+        haut=tri[:,:,1].max(axis=1)
+        ok=(bas<.98)&(haut>1.02)&(aire>.018)&(haut<9.)
+        classes=[(CRISTAL,ok,1.04)]
+    else:
+        ok=(aire>.062)&(aire>=np.linalg.norm(normale,axis=1)*.84)&(y>1.071)
+        toit=y>MURS.get(nom,120.)
+        classes=[(BASE,ok&~toit,.646),(TOIT,ok&toit,1.02)]
+    dessins=[]
+    for couleur,filtre,seuil in classes:
+        t=tri[filtre][:,:,[0,2]]
+        if not len(t): continue
+        for polygone in reduire(sh.polygons(t),seuil):
+            dessins.append([couleur,polygone])
+    return dessins
+
+
+def produire():
+    doc=json.loads((MONDE/"quartiers_rovia.json").read_text(encoding="utf-8"))
+    resultat=[]
+    for nom,fiche in sorted(doc["chantiers"].items()):
+        # Les contours des îlots et les façades des îles de Rovia sont déjà
+        # lus sur le plan de la ville. Garder les petits quais ajoutés à part.
+        for cle,rectangle in sorted(fiche["lots"].items()):
+            if cle.startswith("rovia_"): continue
+            dessins=projection(nom,cle)
+            if dessins:
+                resultat.append([nom in ("Conduit004","Marees004"),rectangle,dessins])
+    for cle,sections in doc["chantiers"]["Conduit004"].get("coupes",{}).items():
+        bande=[[i[0:2],i[2:4],j[2:4],j[0:2]] for i,j in zip(sections,sections[1:])]
+        figures=reduire(sh.polygons(np.array(bande)),.086,.01)
+        if not figures: raise ValueError(f"Chenal sans largeur · {cle}")
+        resultat.insert(0,[True,doc["chantiers"]["Conduit004"]["lots"][cle],
+                            [[EAU,p] for p in figures]])
+    print(len(resultat),"lots sur le plan,",sum(len(f[2]) for f in resultat),"emprises")
+    return (json.dumps(resultat,separators=(",",":"))+"\n").encode()
+
+
+if __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier",action="store_true")
+    args=parser.parse_args()
+    cible=MONDE/"emprises_rovia.json"
+    octets=produire()
+    if args.verifier:
+        if octets!=cible.read_bytes(): raise ValueError(f"Régénérer {cible.name}")
+    else:
+        with tempfile.TemporaryDirectory() as dossier:
+            f=Path(dossier)/cible.name
+            f.write_bytes(octets)
+            f.replace(cible)

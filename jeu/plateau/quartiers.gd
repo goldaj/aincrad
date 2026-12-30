@@ -21,9 +21,10 @@ func installer(p:Node,documents:Dictionary,choix:Callable) -> Dictionary:
 	famille=p
 	rendu=DisplayServer.get_name()!="headless"
 	matiere=choix
-	var d:={"lots":{},"lumieres":[],"sources":[],"barque":false,"roues":{}}
+	var d:={"lots":{},"lumieres":[],"sources":[],"barque":false,"roues":{},"pertuis":[]}
 	for fiche:Dictionary in documents.chantiers.values():
 		d.lots.merge(fiche.lots)
+		d.pertuis.append_array(fiche.get("pertuis",[]))
 		d.roues.merge(fiche.get("roues",{}))
 		d.lumieres.append_array(fiche.lumieres)
 		d.sources.append_array(fiche.sources)
@@ -147,6 +148,15 @@ func _obstacles(cle:Vector2i) -> void:
 		corps.add_child(col)
 	famille.salle.add_child(corps)
 	contacts[cle]=corps
+
+func replier() -> void:
+	for liste:Dictionary in [actifs,contacts]:
+		for objet:Node3D in liste.values():
+			objet.get_parent().remove_child(objet)
+			objet.queue_free()
+		liste.clear()
+	visibles=0
+	jardin.clear()
 
 func suivre(oeil:Vector3,pied:Vector3) -> void:
 	var q:=Vector2(oeil.x,oeil.z)

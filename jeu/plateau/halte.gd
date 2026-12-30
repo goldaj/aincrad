@@ -32,6 +32,7 @@ func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.lieu=="004.rovia":
+		if d.get("conduit",false)==true: return "Sous le lac"
 		if Vector2(d.x+1080.,d.z+4140.).length()<44.: return "Îlot de l’escalier"
 		if Vector2(d.x-2610.,d.z-2690.).length()<320.: return "Château de Yofel"
 		if Vector2(d.x+2050.,d.z-1600.).length()<170.: return "Usco"
@@ -100,6 +101,7 @@ func retenir(p:Node) -> Error:
 	var d:={"format":"aincrad.halte/1","lieu":("%03d.tour"%p.plateau()) if p.niveau>0 else ("004.rovia" if p.canaux else ("003.zumfut" if p.foret else "002.urbus")),
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
+	if p.canaux and p.canaux.galerie.au_sol: d["conduit"]=true
 	if p.galerie.active():
 		d["galerie"]=true
 		d["ouverte"]=p.galerie.ouverte
@@ -131,7 +133,10 @@ func reprendre(p:Node) -> void:
 	var salle:Node3D=p.salle
 	var q:=salle.position+Vector3(d.x,d.y,d.z)
 	if p.foret: p.foret.suivre(q,q,true)
-	if p.canaux: p.canaux.suivre(q,q,true)
+	if p.canaux:
+		p.canaux.galerie.placer(d.get("conduit",false)==true)
+		p.joueur.placer(q,d.cap,d.tangage,true)
+		p.canaux.suivre(q,q,true)
 	if n==0 and d.get("galerie",false)==true:
 		p.galerie.entrer(p)
 		if d.get("ouverte",false)==true: p.galerie.ouvrir(true)
@@ -145,6 +150,7 @@ func reprendre(p:Node) -> void:
 		if p.galerie.active():
 			p.galerie.fermer(p)
 			p.joueur.placer(salle.position+p.galerie.PORTE+Vector3.UP*.059,PI*.5,-.05,true)
+		if p.canaux: p.vers_rovia(p.Rovia.SEUIL)
 		p.jeu.interface.hud.avis("Appui modifié    ·    Reprise au seuil",4.)
 		return
 	p.joueur.placer(sol,d.cap,d.tangage,true)

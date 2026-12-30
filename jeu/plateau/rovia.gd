@@ -16,6 +16,9 @@ var portes:=ShaderMaterial.new()
 var chutes:=ShaderMaterial.new()
 var ecume:=ShaderMaterial.new()
 var roche:=ShaderMaterial.new()
+var veine:=ShaderMaterial.new()
+var galerie:=preload("res://plateau/galerie_rovia.gd").new()
+var nappes:Dictionary={}
 var transfert:=ShaderMaterial.new()
 var rameaux:=ShaderMaterial.new()
 var vapeur:=ShaderMaterial.new()
@@ -52,6 +55,7 @@ func proche(p:Vector3) -> int:
 	return -1
 
 func abrite(q:Vector3) -> bool:
+	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
 	if absf(q.x-963.)<13. and absf(q.z+2683.)<8.9 and q.y<7.: return true
 	return false
@@ -59,9 +63,10 @@ func abrite(q:Vector3) -> bool:
 func lieu(q:Vector3) -> String:
 	var p:=Vector2(q.x,q.z)
 	if q.distance_to(PORTE)<6.: return "Porte à la barque"
-	var nom:=""
+	var nom:="Conduit souterrain" if galerie.dedans else ""
 	var distance:=83.
 	for i in plan.stations.size():
+		if (i+SEUIL in plan.sous_roche)!=galerie.dedans: continue
 		var a:Array=plan.stations[i]
 		var ecart:=minf(p.distance_to(Vector2(a[1],a[2])),q.distance_to(position(plan,SEUIL+i)))
 		if ecart<distance:
@@ -72,6 +77,7 @@ func lieu(q:Vector3) -> String:
 
 func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
+	if galerie.dedans: return "pierre"
 	if q.y<1.78 or q.distance_to(PORTE)<4.2: return "bois"
 	if absf(q.x-1040.)<340. and absf(q.z+2920.)<351.: return "pierre"
 	return "pierre" if q.distance_to(PIED_TOUR)<108. else "terre"
@@ -82,6 +88,9 @@ func preparer(d:Dictionary) -> bool:
 		push_error("004 · Carte %d, lieux %d, positions %d"%[DERNIER-SEUIL+1,d.stations.size(),d.poses.size()])
 		return false
 	plan=d
+	# Les nombres du plan JSON arrivent comme réels, la sélection des
+	# départs du jeu emploie les identifiants entiers de la carte.
+	plan.sous_roche=plan.sous_roche.map(func(id): return int(id))
 	flux=FileAccess.open("res://monde/rovia.bin",FileAccess.READ)
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="RV04": return false
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
@@ -94,6 +103,7 @@ func preparer(d:Dictionary) -> bool:
 	rameaux.shader=preload("res://plateau/rameaux.gdshader")
 	rameaux.set_shader_parameter("feuillage",preload("res://art/feuillage.png"))
 	rameaux.set_shader_parameter("ramures",preload("res://art/ramures.png"))
+	veine.shader=preload("res://plateau/nacre.gdshader")
 	roche.shader=preload("res://plateau/karst.gdshader")
 	vapeur.shader=preload("res://plateau/embruns.gdshader")
 	transfert.shader=preload("res://plateau/transfert.gdshader")
@@ -113,8 +123,9 @@ func construire(p:Node) -> void:
 	plafond.shader=preload("res://plateau/plafond.gdshader")
 	for mat:ShaderMaterial in [terre,eau,portes,plafond,chutes,ecume,roche,vapeur,rameaux,transfert]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+	veine.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	for nom:String in p.MAT.PLANS.values():
-		for mat:ShaderMaterial in [terre,portes,roche]:
+		for mat:ShaderMaterial in [terre,portes,roche,veine]:
 			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
 	pepiniere.charger(p.monde.plateau.flore,plan)
 	var grille:=PlaneMesh.new()
@@ -137,6 +148,7 @@ func construire(p:Node) -> void:
 	joueur.mobile.environment=climat
 	decor=quartiers.installer(p,p.monde._json("quartiers_rovia"),_matiere)
 	if not quartiers.annexer("res://monde/rovia_berges.bin"): push_error("Index des rives indisponible")
+	galerie.seuils=decor.pertuis
 	plan.lumieres=decor.get("lumieres",[])
 	if decor.get("barque",false):
 		p._charger("gondoles",true)
@@ -171,6 +183,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 		climat.sky=couche_ciel
 	soleil.light_color=source.light_color.lerp(Color("ffecbc"),.19*(1.-opt.soir))
 	soleil.light_energy=source.light_energy*lerpf(1.056,1.094,opt.soir)
+	galerie.initialiser(soleil)
 	soleil.shadow_enabled=source.shadow_enabled
 	soleil.directional_shadow_max_distance=source.directional_shadow_max_distance
 	soleil.shadow_bias=source.shadow_bias
@@ -275,6 +288,8 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 	if distance<pepiniere.limite+30.: inspections.append(d)
 
 func _matiere(nom:String) -> ShaderMaterial:
+	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
+	if nom.begins_with("CanalVoute"): return eau
 	if nom in ["EauxDesBains","EauxOratoire"]: return eau
 	if nom=="EclatPortail": return transfert
 	if nom.begins_with("Canop"): return rameaux
@@ -293,13 +308,14 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 		for point in [Vector2(oeil.x,oeil.z),Vector2(pied.x,pied.z)]:
 			distance=minf(distance,point.distance_to(point.clamp(rect.position,rect.end)))
 		var limite:=portee if capture else 45.
-		if distance>limite+28.:
+		if not galerie.utile(cle) or distance>limite+28.:
 			if volumes.has(cle):
 				var objet:Node3D=volumes[cle]
 				salle.remove_child(objet)
 				objet.queue_free()
 				volumes.erase(cle)
 				roues.erase(cle)
+				nappes.erase(cle)
 				parent.banques.erase(cle)
 		elif not volumes.has(cle):
 			parent._preparer(cle)
@@ -327,6 +343,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			if not capture: continue
 			var mat:=_matiere(nom)
 			var m:=_volume(batiments,mesh,mat)
+			if nom.begins_with("CanalVoute"): nappes[cle]=m
 			if mat in [ecume,chutes,transfert,eau]: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if capture and decor.roues.has(cle):
 			var roue:Array=decor.roues[cle]
@@ -338,6 +355,9 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			pivot.rotation.y=-roue[5]
 			var moyeu:=_volume(pivot,parent.banques[roue[0]][roue[1]],portes)
 			roues[cle]=[moyeu,float(roue[6])]
+	# Dans les deux bouches, le reflet remplace celui du plateau en
+	# même temps que ses collisions. Aucun plan transparent en double.
+	for plan_eau:MeshInstance3D in nappes.values(): plan_eau.visible=galerie.dedans
 	for groupe:Node3D in volumes.values():
 		for m in groupe.get_children():
 			if m is GeometryInstance3D:
@@ -378,12 +398,26 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	climat.fog_depth_curve=lerpf(courbe,.63,maxf(entree*.66,brume_lac*.91))
 	climat.fog_depth_end=minf(profondeur,lerpf(profondeur,278.,maxf(entree*.92,brume_lac*.73)))
 	if brume_lac>0.: climat.fog_depth_end=minf(climat.fog_depth_end,lerpf(590.,92.,brume_lac))
-	var charger:=force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.
+	var bascule:=galerie.trancher(oeil,pied,joueur.libre,derniere_vue)
+	plan.sous_voute=galerie.dedans
+	galerie.lumiere(self)
+	var charger:=bascule or force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.
 	if charger:
 		inspections.clear()
 		_quartiers(oeil,pied)
-		quartiers.suivre(oeil,pied)
-		_secteurs(oeil,pied,force)
+		if galerie.dedans:
+			if not actifs.is_empty():
+				for d:Dictionary in actifs.values():
+					_retirer_appuis(d)
+					salle.remove_child(d.noeud)
+					d.noeud.queue_free()
+				actifs.clear()
+				quartiers.replier()
+			vue=oeil
+			marche=pied
+		else:
+			quartiers.suivre(oeil,pied)
+			_secteurs(oeil,pied,force or bascule)
 		derniere_vue=oeil
 	elif capture and oeil.distance_squared_to(derniere_vue)>.96:
 		for d in inspections: pepiniere.suivre(d,oeil)

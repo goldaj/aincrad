@@ -636,6 +636,7 @@ func vers_rovia(id:int,retour:=false) -> void:
 	entree=id
 	lanterne.visible=false
 	proche=Vector3.INF
+	canaux.galerie.placer(id in plan.sous_roche)
 	var cible:=Rovia.position(plan,id)
 	joueur.placer(cible,.27 if retour else Rovia.direction(plan,id),-.062 if retour else plan.poses[id-Rovia.SEUIL][5],true)
 	canaux.suivre(cible,cible,true)

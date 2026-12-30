@@ -57,7 +57,11 @@ func _poses(ids:Array) -> void:
 		await _attendre(32)
 		var actuel:Vector3=joueur.position
 		_ok(joueur.is_on_floor() and attendu.distance_to(actuel)<.108 and joueur.accessible(actuel+Vector3.UP*.069),"appui")
-		_ok(passages.salle==precedent and passages.plateau()==4 and passages.canaux.nb_appuis>0 and _memoire_001(),"charge")
+		var abri:bool=passages.plan.stations[id-501][4] in ["puits","geode","marees","crocs","carriere","alidade"]
+		_ok(abri==(id in passages.plan.sous_roche),"couche")
+		var canaux:RefCounted=passages.canaux
+		var charge:bool=canaux.actifs.is_empty() and canaux.quartiers.contacts.is_empty() and not canaux.volumes.is_empty() if abri else canaux.nb_appuis>0
+		_ok(passages.salle==precedent and passages.plateau()==4 and canaux.galerie.dedans==abri and charge and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
 		_ligne_de_vue()
 		print(ident," ",actuel," attendu ",attendu," secteurs ",passages.canaux.actifs.size()," appuis ",passages.canaux.nb_appuis," lots ",passages.canaux.volumes.size())
@@ -81,7 +85,7 @@ func _poses(ids:Array) -> void:
 			controle._touche(KEY_TAB)
 			if id==ids[-1]:
 				await _verifier_halte()
-				_ok(passages.canaux!=null and passages.halte.lire().get("lieu","")=="004.rovia","halte")
+				_ok(passages.canaux!=null and passages.halte.lire().get("lieu","")=="004.rovia" and passages.canaux.galerie.au_sol==abri,"halte")
 		if album:
 			jeu.interface.hud.hide()
 			await controle._images(6)
@@ -132,6 +136,10 @@ func _voies() -> void:
 	for i:int in liste:
 		var trajet:Array=chemins[i].duplicate()
 		ident="rive_%02d"%i
+		if i==11 and "--pertuis" in controle.args:
+			# Traverser les deux bouches avant de revenir par le lac.
+			# Le contrôle complet se poursuit, lui, jusqu'au seuil du fort.
+			trajet.resize(264)
 		if i==0:
 			jeu._repere(501)
 		else:
@@ -143,6 +151,7 @@ func _voies() -> void:
 			# recharge sa région de départ entre les deux pas physiques.
 			# La caméra libre conserve ensuite son propre rayon de détection.
 			joueur.placer(q,0.,.0,true)
+			passages.canaux.galerie.placer(nom in passages.plan.detours_couverts)
 			passages.canaux.suivre(q,q,true)
 			await _attendre(3)
 			var sol:Vector3=passages.appui(q)
@@ -166,6 +175,8 @@ func _voies() -> void:
 				if not await _suivre(Vector3(t[0],0.,t[1])):
 					fait=false
 					break
+				if i==11 and indice in [8,36,117,185,217,240]:
+					_ok(passages.canaux.galerie.au_sol==(indice>8 and indice<240),"bief_%d"%indice)
 			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
 			controle.mesures[ident]=m
 			print(ident," ",m)

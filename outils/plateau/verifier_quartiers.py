@@ -157,6 +157,37 @@ def verifier_paliers(monde,plan):
     return [f"granit/granit{i:02}" for i in range(1,21)]+["granit/granit_parures"]
 
 
+def verifier_galerie(monde,d):
+    fiche=lire(monde/"quartiers_rovia.json")["chantiers"]["Conduit004"]
+    if len(fiche["pertuis"])!=2 or set(fiche["coupes"])!=set(fiche["lots"]):
+        raise ValueError("Les deux entrées et les tronçons doivent correspondre à la carte")
+    for x,z,u,v in fiche["pertuis"]:
+        if abs(hypot(u,v)-1.)>.001 or min(dist((x,z),p) for p in d["voies"][11])>7.5:
+            raise ValueError("Le seuil du canal n'est plus sur l'axe du passage")
+    def rang(cle):
+        return int(cle.rsplit("_",1)[1])
+    precedent=None
+    for cle,sections in sorted(fiche["coupes"].items(),key=lambda ligne:rang(ligne[0])):
+        if precedent and sections[0]!=precedent: raise ValueError(f"Raccord de voûte ouvert · {cle}")
+        for a,b in zip(sections,sections[1:]):
+            if dist(a[:2],a[2:])<5.4 or max(dist(a[:2],b[:2]),dist(a[2:],b[2:]))>7.:
+                raise ValueError(f"Rupture sur le canal · {cle} · {a} puis {b}")
+        precedent=sections[-1]
+    if (len(set(d["sous_roche"]))!=len(d["sous_roche"]) or not d["sous_roche"]
+            or not set(d["sous_roche"])<=set(range(501,501+len(d["poses"])))
+            or not set(d["detours_couverts"])<=set(d["detours"])):
+        raise ValueError("Point souterrain absent ou en double")
+    zones=lire(monde/"emprises_rovia.json")
+    eau=0
+    for bas,(_,_,_,_),figures in zones:
+        for teinte,contours in figures:
+            if teinte==3 and bas: eau+=1
+            if not contours or any(len(c)<8 or len(c)%2 or c[:2]!=c[-2:] for c in contours):
+                raise ValueError("Contour incomplet sur le plan des quartiers")
+    if eau<len(fiche["coupes"]): raise ValueError("Des tronçons manquent sur la carte")
+    print(f"Plan local · {sum(len(z[2]) for z in zones)} emprises · {len(fiche['coupes'])} tronçons souterrains")
+
+
 def verifier_004(art):
     monde=art.parent/"monde"
     d=lire(monde/"rovia.json")
@@ -167,6 +198,7 @@ def verifier_004(art):
     for i,(x,y,z,u,v,inclinaison) in enumerate(d["poses"],501):
         if hypot(x,z)>d["rayon"] or hypot(x-u,z-v)<.1 or not 1.<=y<=99. or abs(inclinaison)>1.53:
             raise ValueError(f"Regard incorrect · {i}")
+    verifier_galerie(monde,d)
     n=verifier_maillage(monde,"rovia",d)
     print(f"Rovia · {len(d['secteurs'])} secteurs · {n} plantations et roches · {len(d['poses'])} départs")
     return verifier_chantiers(art,monde,"rovia")+verifier_paliers(monde,d)
