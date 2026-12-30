@@ -24,7 +24,7 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 | `cartes/003-100` | Cartes des plateaux documentés. Vérifier les fichiers nouveaux, les sources et les sorties avant publication. |
 | `main` | Intégration et lots vérifiés. Les premiers abords d’Urbus de `decors/002-abords-urbus` sont déjà intégrés. |
 
-À la jonction dans [les passages](docs/plateau/passages.md), conserver les deux sujets indépendants, les premières pistes d’Urbus et l’étude différée sous le palais de Fer Noir. Leur rapprochement documentaire ne lance aucun nouveau chantier.
+Les [deux accès du Palais du 001](docs/plateau/passages.md#palais-de-fer-noir) sont distincts des passages vers les plateaux suivants. Le report du souterrain a été levé par le propriétaire le 30 décembre. Préserver les cinq seuils initiaux, les premières pistes d’Urbus et le travail des autres plateaux.
 
 ## Jeu, atelier et conservation locale
 

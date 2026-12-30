@@ -6,6 +6,10 @@
 
 Aincrad comprend les extérieurs du premier plateau, les [dix bâtiments d’Horunka](../horunka/interieurs.md), les [trois passages](passages.md), la [vallée d’Urbus](passages.md#de-la-tour-à-urbus) et la [forêt de Zumfut](passages.md#la-forêt-des-trois-troncs). Le jeu fonctionne en solo. Les passages se visitent sur écran.
 
+**Dans les sources après la 0.7.0** · Sur PC, appuyez sur **M → Intérieurs** au premier plateau. Choisissez le [palais de Fer Noir](passages.md#palais-de-fer-noir) pour sa grande salle ou le [souterrain du palais](passages.md#sous-le-palais-de-fer-noir) pour les douves. Rejoignez la porte à pied, puis utilisez **E** au clavier ou **B** à la manette pour entrer et ressortir. **L** allume la lanterne. La mini-carte montre le plan du lieu.
+
+Pour cadrer une vue dans ces pièces, passez en vol avec **F**. **Alt + molette** règle le champ vertical entre 20° et 110°. Ajoutez **Maj** pour avancer au dixième de degré. **F2** masque l’interface et **F9** conserve la prise et sa position. Revenez à pied avec **F** pour retrouver la focale habituelle.
+
 **Premiers pas au 003** · Ouvrez **M → Passages → 003 · Zumfut**. Parmi les 41 départs, choisissez **Zumfut → Volée de l’atelier**. Deux tours de colimaçon mènent dans [l’atelier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_atelier.png). Trois de plus vous hissent à 21 m au-dessus de la place. Traversez les [deux passerelles](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png) et empruntez le second escalier pour rejoindre les échoppes.
 
 [[Passerelle entre les troncs de Zumfut](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/003_passerelle.png)](passages.md#de-la-futaie-à-la-galerie-de-zumfut)

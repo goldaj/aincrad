@@ -329,6 +329,11 @@ func _repere(index: int) -> void:
 		passages.vers_rovia(index)
 		dernier_lieu=""
 		return
+	if not vr and passages.interieurs.numeros.has(index):
+		_jouer()
+		passages.interieurs.rejoindre(passages,index)
+		dernier_lieu=""
+		return
 	if not vr and passages.Zumfut.destination(index):
 		_jouer()
 		passages.vers_zumfut(index)
@@ -541,6 +546,9 @@ func _input(e: InputEvent) -> void:
 			_menu("plan")
 			return
 	if not attente:
+		if e is InputEventMouseButton and passages.interieurs.zoom(passages,e):
+			get_viewport().set_input_as_handled()
+			return
 		joueur.commande(e)
 
 func _notification(quoi: int) -> void:
@@ -737,7 +745,7 @@ func _capture() -> void:
 	debut_capture_us = Time.get_ticks_usec()
 	var im := get_viewport().get_texture().get_image()
 	donnee_capture = _etat()
-	donnee_capture.merge({"fichier":nom,"fov":profil.donnees.fov,
+	donnee_capture.merge({"fichier":nom,"fov":joueur.mobile.fov if joueur.libre else joueur.camera.fov,
 		"extraction_ms":(Time.get_ticks_usec()-debut_capture_us)*.001})
 	var err := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier))
 	if err!=OK or not im or im.is_empty():

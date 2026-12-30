@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**198 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**200 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 79 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 81 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1295,6 +1295,16 @@ Dans la même fiction, le 30ᵉ présente une seule grande île, un océan, des 
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S2 · galerie 18](https://www.swordart-onlineusa.com/mothers_rosario/story/?no=18) · [D209](../divergences.md#d209) · [D272](../divergences.md#d272)
 
+### F201 · Colline fleurie et lac distant
+
+**Variante** · へーちょ · fiction japonaise de lecteur, Aincrad Senki<br>
+[Chapitre publié le 21 juin 2026](https://syosetu.org/novel/414895/21.html) · [Présentation de la fiction et recours déclaré à l'IA](https://syosetu.org/novel/414895/)
+
+Le chapitre 16 situe une sortie dans une prairie du 30ᵉ, avec une colline de fleurs blanches et un lac visible au loin. Après rassemblement au portail, un transfert précède la marche.
+
+**Usage proposé** — Comparer la découverte d'une vue lacustre depuis un replat herbeux, sans déplacer la retenue du plan actuel.<br>
+**Limite** — Fiction alternative avec assistance IA déclarée par l'auteur ; calme local vérifié dans la scène, pas de zone sûre permanente, rive accessible, direction, distance ou connexion physique au portail. Pas un témoin indépendant de l'œuvre. Licence non vérifiée ; aucune image ou texte copié.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 031
@@ -2071,6 +2081,16 @@ Jungle aux voies tortueuses, cartographie difficile.
 
 **Usage proposé** — Envisager des chemins changeant souvent de direction.<br>
 **Limite** — Aucun nom de ville ou tracé; distinguer de F080. Aucun asset ni plan copié.
+
+### F202 · Avant-cour de pierre et porte monumentale
+
+**Variante** · へーちょ · fiction japonaise de lecteur, Aincrad Senki<br>
+[Chapitre publié le 4 juin 2026](https://syosetu.org/novel/414895/5.html) · [Présentation de la fiction et recours déclaré à l'IA](https://syosetu.org/novel/414895/)
+
+Le chapitre 4 (seconde partie) situe au 62ᵉ une vaste avant-cour en pierre éclairée par des braseros, une grande porte vers une salle haute et sombre, et des motifs annulaires au sol qui s'illuminent durant l'épreuve.
+
+**Usage proposé** — Comparer le contraste entre aire de rassemblement et salle intérieure, sans ajouter de lieu au plan existant.<br>
+**Limite** — Fiction alternative avec assistance IA déclarée ; effets lumineux liés au jeu, non matière permanente. Aucun cap, dimension ni plan de tour ; ne pas déduire une architecture du boss ou du bourg F080. Licence non vérifiée ; aucune image ou texte copié.
 
 [Retour aux étages](#accès-par-étage)
 

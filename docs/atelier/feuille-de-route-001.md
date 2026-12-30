@@ -10,9 +10,9 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 
 **Chantier en cours après la 0.7.0.** `decors/001-interieurs` traite uniquement le premier plateau. Chaque réalisation suit le [contrôle de reconnaissance](../plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques). Vérifier l’approche, la vue à hauteur des yeux, les côtés, l’arrière, les détails proches, l’éclairage, les obstacles et le retour. L’animé fourni décide de l’aspect. Consigner ce qui est inventé et garder la hiérarchie des textes pour la géographie. À chaque comparaison, montrer la référence à gauche et le jeu à droite. La partie reste libre, les tracés automatiques servent aux essais. [Ranger les sorties après validation](../../outils/README.md#conserver-la-dernière-distribution-windows).
 
-1. Palais de Fer Noir, abords, grande salle et Monument de la Vie.
-2. Souterrain du palais, des douves à la salle blanche et au bloc veiné. L’ancien report est levé.
-3. Église du district est 7, pièces habitées et jardin.
+1. [Palais de Fer Noir](../plateau/passages.md#palais-de-fer-noir) réalisé dans les sources, abords, grande salle et Monument de la Vie.
+2. [Souterrain du palais](../plateau/passages.md#sous-le-palais-de-fer-noir) réalisé dans les sources, des douves à la salle blanche et au bloc veiné. [Contrôles des deux lieux sur PC](../plateau/essais.md#palais-et-douves-du-001--30-décembre-2026).
+3. **Prochaine reprise** à l’église du district est 7, pièces habitées et jardin.
 4. Ferme à l’est de Tolbana, appartement, bain et dépendances.
 5. Cité du Départ, auberge, boutiques, ateliers, marché et pavillon.
 6. Tolbana, moulins, auberge, boutiques et arrière de l’amphithéâtre.
@@ -43,7 +43,7 @@ Donner rapidement une silhouette à l’ensemble du plateau, ouvrir de grandes r
 | **Prochaine étape du 002** | Suivre la [feuille de route du deuxième étage](feuille-de-route-002.md#point-de-reprise). Finir les détails à départ constant, puis raccorder et éprouver les secteurs suivants de la V1. |
 | **À préserver** | La validation personnelle des extérieurs porte sur la promenade PC 0.3.4 avec les 18 réserves. La direction a revu les corrections dans la 0.3.5. Les [réserves matérielles](../plateau/revue.md#essais-qui-demandent-un-autre-matériel) et la pointe isolée de la porte nord-ouest restent documentées. |
 | **Décors du 001 · 30 décembre** | [Revue et parcours PC](../plateau/revue.md#visite-des-lieux-emblématiques-du-001) de la branche `decors/001-lieux-emblematiques`. Depuis le témoin `0f3b26a`, les 41 plans retenus ont été repris et comparés dans la promenade. Dernier état des décors `603ef83`. Conserver l’export local séparé et les réserves de la revue. Avis du propriétaire en attente. |
-| **Backlog · priorité importante** | [Lieux emblématiques et points d’intérêt](#lieux-emblématiques-et-points-dintérêt) à traiter dès qu’une intervention les touche. Transmettre les 21 repères du 001 à l’intégration de la carte. Conserver le souterrain sous le palais pour une autre intervention. La même exigence de fidélité et de finition s’applique aux 99 étages suivants. |
+| **Backlog · priorité importante** | [Lieux emblématiques et points d’intérêt](#lieux-emblématiques-et-points-dintérêt) à traiter dès qu’une intervention les touche. Transmettre les 21 repères du 001 à l’intégration de la carte. Le propriétaire a depuis levé le report du souterrain pour la passe des intérieurs. La même exigence de fidélité et de finition s’applique aux 99 étages suivants. |
 
 Mettre ce tableau à jour à chaque livraison avec le dernier secteur éprouvé, son témoin, les réserves et la prochaine action. Garder les anciennes décisions dans le journal. Les phases et les critères de passage ci-dessous conservent le plan adopté le 27 décembre.
 
@@ -139,9 +139,9 @@ Les dix priorités portent sur la **finition**. Préparer plus tôt les accès s
 
 <a id="finitions-visuelles-en-attente"></a>
 
-### Sous le palais de Fer Noir · priorité importante
+### Sous le palais de Fer Noir · intérieurs du 001
 
-- [ ] **Lot différé par le propriétaire le 29 décembre 2026**, jusqu’à la salle blanche incluse. Reprendre [les vues du passage et de la salle](../plateau/passages.md#sous-le-palais-de-fer-noir) lors de la création de ce souterrain du 001. Préserver la distinction entre la cour, la galerie du palais et le donjon. Réserver l’accès, la remontée et le repère à cette future intervention. Pour l’instant, travailler la cour et les volumes en surface.
+- [x] Accès par les douves, galeries, carrefour et salle blanche au programme du 30 décembre. Le [relevé des neuf plans](../plateau/passages.md#sous-le-palais-de-fer-noir) et le [retour à la cour](../plateau/passages.md#palais-de-fer-noir) restent à contrôler sur chaque nouvelle distribution.**, jusqu’à la salle blanche incluse. Reprendre [les vues du passage et de la salle](../plateau/passages.md#sous-le-palais-de-fer-noir) lors de la création de ce souterrain du 001. Préserver la distinction entre la cour, la galerie du palais et le donjon. Réserver l’accès, la remontée et le repère à cette future intervention. Pour l’instant, travailler la cour et les volumes en surface.
 
 ### Piliers de soutènement · backlog mineur du 29 décembre 2026
 

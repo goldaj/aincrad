@@ -17,6 +17,7 @@ var selection:Array=[]
 var emprise:Rect2
 var paysage:Array[Texture2D]=[]
 var en_haut:=false
+var altitude:=0.
 var interieur:=""
 # Pointes des traits de rappel. Le point d'intérêt conserve sa position réelle.
 const DECALAGES=[Vector2(-16,66),Vector2(-31,32),Vector2(0,0),Vector2(36,-8),
@@ -87,7 +88,10 @@ func suivre(p:Vector2,direction:float,niveau:int,haut:=false) -> void:
 	if niveau==2:
 		cadrer()
 	else:
-		pas=(72. if niveau==0 else 178.)/size.x
+		if plan.get("format","")=="aincrad.interieur/1":
+			pas=(22. if niveau==0 else 47.)/size.x
+		else:
+			pas=(72. if niveau==0 else 178.)/size.x
 		centre=ici
 	queue_redraw()
 
@@ -281,6 +285,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)
+		return
+	if plan.get("format","")=="aincrad.interieur/1":
+		preload("res://interface/carte_interieurs_001.gd").dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.zumfut/1":
 		preload("res://interface/carte_zumfut.gd").dessiner(self)

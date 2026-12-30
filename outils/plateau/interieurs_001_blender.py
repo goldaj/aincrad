@@ -1,0 +1,263 @@
+"""Volumes des intérieurs habités du 001. Même repère pour le dessin, les appuis et le plan.
+
+Dans Blender en arrière-plan, passer la racine du dépôt puis les noms voulus après --.
+Les pièces utilisent +y vers le haut et -z vers le fond. Le seuil local est en (0,0,0).
+"""
+
+import argparse
+import importlib
+import json
+import sys
+from pathlib import Path
+from math import cos, sin, tau
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+from ensembles_blender import preparer, livrer
+from bati_formes import Facade
+from maillage import FER, BLOC, PLEIN, BOIS, LAITON, FEU, LAMPE, Y, V, melange
+
+RECETTES = {
+    "palais": ("Palais001", "interieur_palais"),
+    "douves": ("Douves001", "interieur_douves"),
+}
+
+
+class Interieur:
+    """Petits lots nommés éditables, un seul volume physique, une carte issue des mesures."""
+
+    def __init__(
+        self, identifiant, nom, rue, sortie, orientation=(0, 1), *, ambiance="pierre", altitude=850.0, recul=3.17
+    ):
+        self.lots = {}
+        self.plan = dict(
+            format="aincrad.interieur/1",
+            id=identifiant,
+            nom=nom,
+            rue=rue,
+            seuil=list(sortie),
+            dehors=list(orientation),
+            recul=recul,
+            ambiance=ambiance,
+            centre=[sortie[0], altitude, sortie[1]],
+            axe=[[0.0, 0.0], [0.0, -1.8]],
+            annexes=[],
+            pieces=[],
+            stations=[],
+            lumieres=[],
+            murs=[],
+            piliers=[],
+            volees=[],
+            vues={},
+        )
+        self.appuis = self.lot("Appuis", "Appuis")
+
+    def lot(self, cle, groupe="Architecture"):
+        if cle not in self.lots:
+            self.lots[cle] = Facade(cle + "_0", groupe)
+        return self.lots[cle]
+
+    def piece(self, x, z, l, d, nom="", *, y=0.0, etiquette=None, sol=True):
+        self.plan["pieces"].append([x, z, l, d, y])
+        if nom:
+            self.repere(nom, *(etiquette or (x, z)), y)
+        if sol:
+            self.appuis.bloc((x, y - 0.16, z), (l, 0.32, d), "8b9b8e")
+
+    def repere(self, nom, x, z, y=0.0):
+        self.plan["stations"].append([nom, x, z, y])
+
+    def vue(self, nom, ici, cible, champ=60.0, niveau=0):
+        """Hauteur des yeux dans le repère du lieu. Repères du banc uniquement."""
+        self.plan["vues"][nom] = [*ici, *cible, champ, niveau]
+
+    def bloc(self, p, taille, *, plan=True):
+        self.appuis.bloc(p, taille, "b19568")
+        x, y, z = p
+        l, h, d = taille
+        if plan:
+            self.plan["murs"].append([x, z, l, d, y - h / 2.0, h])
+
+    def pilier(self, x, z, r, h=4.0, y=0.0, n=14, *, plan=True):
+        self.appuis.fut((x, y, z), (x, y + h, z), r, r, "b19568", PLEIN, n)
+        if plan:
+            self.plan["piliers"].append([x, z, r, y, h])
+
+    def rampe(self, depart, arrivee, largeur):
+        """Les marches sont sculptées à part. Les pieds glissent sur un plan continu."""
+        a, b = V(depart), V(arrivee)
+        vers = b - a
+        u = Y.cross(vers).normalized() * (largeur * 0.5)
+        self.appuis.face([a - u, a + u, b + u, b - u], "a49880")
+        self.plan["volees"].append([*depart, *arrivee, largeur])
+
+    def lumiere(self, p, teinte, rayon, force, mouvement=0.0):
+        self.plan["lumieres"].append([*p, teinte, rayon, force, mouvement])
+
+    def verifier(self):
+        plan = self.plan
+        assert 1000 < plan["id"] < 1100 and plan["pieces"] and plan["vues"]
+        assert abs(sum(u * u for u in plan["dehors"]) - 1) < 1e-4
+        for famille in ("pieces", "murs"):
+            for x, z, l, d, *_ in plan[famille]:
+                if min(l, d) <= 0:
+                    raise ValueError(f"{famille} en {x},{z} sans surface")
+        for nom, lot in self.lots.items():
+            if not lot.faces or len(lot.uv2) != len(lot.sommets):
+                raise ValueError(f"Lot vide ou incomplet {nom}")
+
+
+def profil(o, x, y, z, coupes, teinte, mat=FER, n=20):
+    """Profil tourné avec baguettes, cavets et doucines, y puis rayon."""
+    for (a, ra), (b, rb) in zip(coupes, coupes[1:]):
+        if b <= a:
+            raise ValueError((a, b))
+        o.fut((x, y + a, z), (x, y + b, z), ra, rb, teinte, mat, n, cap=False)
+    for (h, r), sens in [(coupes[0], 1), (coupes[-1], -1)]:
+        if r <= 0:
+            continue
+        o.face(
+            [(x + r * cos(tau * i / n), y + h, z + r * sin(tau * i / n)) for i in range(0, sens * n, sens)],
+            teinte,
+            mat,
+        )
+
+
+def cercle(o, p, u, v, r, ep, ton, mat=LAITON, n=24, *, debut=0.0, fin=tau, hauteur=None, pans=5):
+    """Baguette circulaire ou elliptique, dans n’importe quel plan."""
+    a, b, c = V(p), V(u) * r, V(v) * (hauteur if hauteur is not None else r)
+    pts = [a + b * cos(t) + c * sin(t) for t in (debut + (fin - debut) * i / n for i in range(n + 1))]
+    o.courbe(pts, ep, ton, mat, pans, cap=(fin - debut) < tau, lisser=True)
+
+
+def cadre(o, x, y, z, largeur, hauteur, ep, ton, mat=BOIS, profondeur=None):
+    """Cadre dans le plan xy, dimensions hors tout."""
+    p = profondeur or ep
+    for s in (-1, 1):
+        o.bloc((x + s * (largeur - ep) / 2, y, z), (ep, hauteur, p), ton, mat)
+        o.bloc((x, y + s * (hauteur - ep) / 2, z), (largeur - 2 * ep, ep, p), ton, mat)
+
+
+def losange(o, x, y, z, l, h, ton, mat=LAITON, saillie=0.04):
+    coins = [(x - l, y, z), (x, y - h, z), (x + l, y, z), (x, y + h, z)]
+    for i, p in enumerate(coins):
+        o.face([p, coins[(i + 1) % 4], (x, y, z + saillie)], ton, mat)
+
+
+def flamme(o, p, h, base="2994ec", milieu="61e7ff", coeur="f7ffff", brins=8):
+    """Langues torses. La racine ne bouge pas, même quand les pointes oscillent."""
+    x, y, z = p
+    o.boule((x, y + h * 0.06, z), (h * 0.235, h * 0.119, h * 0.235), coeur, LAMPE, 10, 5)
+    for i in range(brins):
+        theta = tau * i / (brins - 1)
+        coeff = 1.0 if i == 0 else o.r.uniform(0.33, 0.87)
+        dx, dz = (0.0, 0.0) if not i else (0.165 * cos(theta), 0.165 * sin(theta))
+        r = h * (0.177 if not i else o.r.uniform(0.049, 0.116))
+        prec, fp, cp = [], 0.0, base
+        for j, (f, k, ton) in enumerate(
+            (
+                (0, 0.94, base),
+                (0.17, 1, coeur),
+                (0.42, 0.77, milieu),
+                (0.68, 0.46, base),
+                (0.88, 0.19, milieu),
+                (1, 0.015, coeur),
+            )
+        ):
+            a = theta + f * 4.3
+            cx = x + h * (dx * (1.0 - f * 0.45) + f * (0.078 * sin(a) + 0.11 * dx))
+            cz = z + h * (dz * (1.0 - f * 0.45) + f * (0.067 * cos(a) + 0.11 * dz))
+            anneau = [
+                (cx + r * k * cos(tau * n / 6), y + h * f * coeff, cz + r * k * sin(tau * n / 6))
+                for n in range(6)
+            ]
+            if j:
+                for n in range(6):
+                    o.face(
+                        [prec[n - 1], anneau[n - 1], anneau[n], prec[n]],
+                        ton,
+                        FEU,
+                        vent=[fp * h, f * h, f * h, fp * h],
+                        tons=[cp, ton, ton, cp],
+                    )
+            prec, fp, cp = anneau, f, ton
+
+
+def pavage(o, x, z, l, d, teintes, *, y=0.0, module=(1.2, 0.8), joint=0.013, mat=BLOC, quinconce=True):
+    """Pose un lit de dalles entières et de coupes, avec un joint à fleur."""
+    w, h = module
+    o.bloc((x, y - 0.08, z), (l, 0.15, d), "30303b", PLEIN)
+    z0 = z - d / 2
+    i = 0
+    while z0 < z + d / 2 - 0.0001:
+        z1 = min(z0 + h, z + d / 2)
+        x0 = x - l / 2
+        u = w * 0.5 if quinconce and i % 2 else w
+        while x0 < x + l / 2 - 0.0001:
+            x1 = min(x0 + u, x + l / 2)
+            if min(z1 - z0, x1 - x0) > joint:
+                t = melange(o.r.choice(teintes), o.r.uniform(0.91, 1.08))
+                o.bloc(
+                    ((x0 + x1) / 2, y - 0.027, (z0 + z1) / 2), (x1 - x0 - joint, 0.054, z1 - z0 - joint), t, mat
+                )
+            x0, u = x1, w
+        z0 = z1
+        i += 1
+
+
+def fabriquer(cle, sortie):
+    scene, source = RECETTES[cle]
+    mats = preparer()
+    if cle == "palais":
+        from inscriptions_palais import graver
+
+        graver(sortie)
+    piece = importlib.import_module(source).construire(cle)
+    piece.verifier()
+    objets = [o.finir(mats) for o in piece.lots.values()]
+    print(cle, len(objets), "objets", sum(len(o.faces) for o in piece.lots.values()), "faces", flush=True)
+    p = piece.plan
+    xmin = min(x - l / 2 for x, z, l, d, y in p["pieces"])
+    xmax = max(x + l / 2 for x, z, l, d, y in p["pieces"])
+    zmin = min(z - d / 2 for x, z, l, d, y in p["pieces"])
+    zmax = max(z + d / 2 for x, z, l, d, y in p["pieces"])
+    livrer(
+        scene,
+        "interieurs_001",
+        {cle: objets},
+        ((xmin + xmax) / 2, -(zmin + zmax) / 2, 3.0),
+        max(xmax - xmin, zmax - zmin) * 0.91,
+        masques=("Appuis",),
+    )
+    return p
+
+
+def lancer():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("sortie", type=Path)
+    args.add_argument("cles", nargs="*", metavar="LIEU")
+    a = args.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    if set(a.cles) - RECETTES.keys():
+        args.error("Choisir parmi " + ", ".join(RECETTES))
+    fichier = a.sortie / "jeu/monde/interieurs_001.json"
+    registre = (
+        json.loads(fichier.read_text("utf-8"))
+        if fichier.exists()
+        else {"format": "aincrad.interieurs/1", "lieux": {}}
+    )
+    if registre.get("format") != "aincrad.interieurs/1":
+        raise ValueError("Format des intérieurs inconnu")
+    for cle in a.cles or RECETTES:
+        registre["lieux"][cle] = fabriquer(cle, a.sortie)
+    ids = [p["id"] for p in registre["lieux"].values()]
+    if len(set(ids)) != len(ids):
+        raise ValueError("Identifiants de seuil en double")
+    fichier.parent.mkdir(parents=True, exist_ok=True)
+    fichier.write_text(
+        json.dumps(registre, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    lancer()

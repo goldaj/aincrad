@@ -30,6 +30,8 @@ var ancre:=Vector2.ZERO
 var glisse:=false
 var zoom_base:=1.
 var sentier: RefCounted
+var interieurs: RefCounted
+var seuils:Dictionary={}
 
 func initialiser(lieu: Node3D, p: Vector3, direction: float, f: Font, g: Font, groupe: int) -> void:
 	clip_contents=true
@@ -97,6 +99,7 @@ func localiser(p: Vector2) -> Vector2:
 
 func _repartir() -> void:
 	marqueurs.clear()
+	seuils.clear()
 	if sentier: return
 	# Séparer les épingles de la place, du parvis et du pont quand le
 	# district est vu en entier. Le pied du filet désigne la vraie pose.
@@ -119,12 +122,29 @@ func _repartir() -> void:
 				prix=cout
 				if prix<.01: break
 		marqueurs[id]=place
+	if not interieurs or pas>8.: return
+	for j in interieurs.portes.size():
+		var p:=localiser(interieurs.portes[j])
+		if not Rect2(Vector2.ZERO,size).grow(-8.).has_point(p): continue
+		var id:=int(interieurs.lieux[interieurs.cles[j]].id)
+		for i in 39:
+			var q:Vector2=p if i==0 else p+Vector2.from_angle(2.4*i)*(9.+7.3*sqrt(i))
+			if not Rect2(Vector2.ZERO,size).grow(-17.).has_point(q): continue
+			if (q.x<77. and q.y<91.) or (q.x<171. and q.y>size.y-51.): continue
+			var libre:=q.distance_to(localiser(ici))>28.
+			for autre:Vector2 in marqueurs.values()+seuils.values():
+				if q.distance_to(autre)<32.: libre=false
+			if libre:
+				seuils[id]=q
+				break
 
 func accentuer(id: int) -> void:
 	selection=id
 	queue_redraw()
 
 func _choix(p: Vector2) -> int:
+	for id:int in seuils:
+		if p.distance_to(seuils[id])<14.: return id
 	for id in marqueurs:
 		if p.distance_to(marqueurs[id])<18.: return id
 	return -1
@@ -209,6 +229,18 @@ func _draw() -> void:
 		draw_circle(b,16. if actuel else 13.6,ENCRE,true,-1.,true)
 		draw_circle(b,14.4 if actuel else 12.5,couleur,actuel,-1. if actuel else 1.15,true)
 		draw_string(gras,b+Vector2(-11,5),str(indices.find(id)+1),HORIZONTAL_ALIGNMENT_CENTER,22,14,ENCRE if actuel else couleur)
+	for id:int in seuils:
+		var b:Vector2=seuils[id]
+		var porte:Vector3=interieurs.seuil(id)
+		var point:=localiser(Vector2(porte.x,porte.z))
+		if b.distance_to(point)>12.:
+			draw_line(point,b,ENCRE,2.4,true)
+			draw_circle(point,2.8,MENTHE,true,-1.,true)
+		draw_circle(b,13.,ENCRE,true,-1.,true)
+		var ton:=OR if id==selection else MENTHE
+		draw_circle(b,11.6,ton,false,1.3,true)
+		draw_polyline([b+Vector2(-4,6),b+Vector2(-4,-2),b+Vector2(0,-6),b+Vector2(4,-2),b+Vector2(4,6)],ton,1.8,true)
+		draw_circle(b+Vector2(1.7,1.9),1.2,ton,true,-1.,true)
 	if sentier:
 		for extremite in [0,-1]:
 			var q:=localiser(sentier.points[extremite])

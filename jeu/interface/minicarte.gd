@@ -82,6 +82,14 @@ func _echelle() -> void:
 		titres.append(titre)
 		largeurs.append(police.get_string_size(titre,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
 
+	if passages and niveau==0:
+		for j in passages.interieurs.portes.size():
+			var fiche:Dictionary=passages.interieurs.lieux[passages.interieurs.cles[j]]
+			var nom:String=fiche.get("court",fiche.nom)
+			reperes.append(passages.interieurs.portes[j])
+			titres.append(nom)
+			largeurs.append(police.get_string_size(nom,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
+
 func changer() -> void:
 	niveau=(niveau+1)%NOMS.size()
 	_echelle()
@@ -111,6 +119,7 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 			galerie.effacer()
 		ici=Vector2.INF
 	if not site.is_empty():
+		if passages.interieurs.lieux.has(site): galerie.altitude=p.y-passages.salle.position.y
 		var haut:=galerie.sur_crete(p)
 		var vue_locale:=""
 		if site=="Urbus" and galerie.plan.has("plans_urbus"):
@@ -189,6 +198,12 @@ func _reperes(fleche: Vector2, zone: Rect2) -> void:
 		var point:=localiser(reperes[i])
 		if not zone.has_point(point): continue
 		var distance:=point.distance_to(fleche)
+		if niveau==0 and i>=Marche.POINTS.size():
+			if distance>11.:
+				draw_circle(point,6.1,ENCRE,true,-1.,true)
+				draw_circle(point,5.,Color("82ffe1"),false,1.5,true)
+				draw_circle(point,2.1,Color("82ffe1"),true,-1.,true)
+			if distance<19.: continue
 		if niveau==0 and (Marche.PORTES.has(i) or Seuils.SEUILS.has(i)) and distance>11.:
 			draw_circle(point,5.,ENCRE,true,-1.,true)
 			draw_circle(point,4.,OR,false,1.,true)
@@ -199,7 +214,9 @@ func _reperes(fleche: Vector2, zone: Rect2) -> void:
 			if r.has_point(point):
 				proche=true
 				break
-		if not proche and distance>=19. and (niveau!=0 or not Seuils.SEUILS.has(i)):
+		if i>=Marche.POINTS.size() and niveau==0:
+			if proche: continue
+		elif not proche and distance>=19. and (niveau!=0 or not Seuils.SEUILS.has(i)):
 			draw_circle(point,4.7,ENCRE,true,-1.,true)
 			draw_circle(point,2.9,OR,true,-1.,true)
 		elif niveau!=2: continue
@@ -233,11 +250,15 @@ func _legende() -> void:
 		var local:Dictionary={"grotte":"Courant","chambre":"Chambre","galerie":"Galerie","nef":"Nef"}
 		libelles=[local[galerie.interieur],"Abords","Plan entier"]
 	if site=="Rovia": libelles=["Rive","Canal","Plateau"]
+	var piece:bool=galerie.plan.get("format","")=="aincrad.interieur/1"
+	if piece: libelles=["Pièce","Bâtiment","Plan entier"]
 	if site=="Zumfut": libelles=["Sentier","Clairière","Plateau"]
 	if galerie.en_haut: libelles=["Crête","Sept ponts","Vallée"]
 	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
-	if not galerie.interieur.is_empty():
+	if piece:
+		m=1. if pas*size.x<14. else (2. if pas*size.x<31. else (5. if pas*size.x<77. else 10.))
+	elif not galerie.interieur.is_empty():
 		m=2. if pas*size.x<25. else (5. if pas*size.x<55. else 10.)
 	elif site in ["Urbus","Zumfut","Rovia"] and niveau==2: m=1000.
 	var t:=("%d km"%roundi(m*.001)) if m>=1000. else "%d m"%m

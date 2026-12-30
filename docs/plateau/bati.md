@@ -6,6 +6,10 @@ Le lot couvre les **extérieurs** hors d’Horunka. Le village d’origine, les 
 
 [Carte V2](../cartes/001-v2/README.md) · [Données d’implantation](../cartes/001-v2/donnees/implantations.csv) · [Statut des lieux](../cartes/001-v2/donnees/reperes.csv) · [Registre des lectures](../cartes/001-v2/donnees/lectures.csv) · [Organisation de l’extension](README.md)
 
+## Portails de la cour et des douves
+
+Le [plan de la grande salle](passages.md#palais-de-fer-noir) prolonge le pont de la galerie. Conserver les volumes de la cour visibles de biais. Le battant, les rosaces et la lumière bleue sous l’arche sont liés au vestibule. Le [second seuil](passages.md#sous-le-palais-de-fer-noir) est une barbacane sur la rive opposée. Des ferrures, le treuil et la grille annoncent l’eau en contrebas. Ce choix du projet évite de placer l’entrée sous le monumental portail de surface. Les [deux porches](../../outils/plateau/seuils_001_blender.py) sont chargés à proximité, indépendamment des intérieurs. Préserver le débattement de chaque côté des portes et la largeur libre devant les commandes du treuil si le décor reçoit plus tard des interactions.
+
 ## Appuis et choix de représentation
 
 La mise en volume s’appuie sur les relevés du dépôt, relus pour ce lot. Les mentions « japonais consulté » ci-dessous décrivent le niveau de consultation enregistré dans l’atlas. Cette modélisation n’ajoute aucune vérification des originaux. Les minutages sont les repères des fiches de l’animé de 2012. Le modèle est une création du projet. Les formes exactes, teintes, travées, ornements, implantations et adaptations aux pentes relèvent de la conception du jeu sauf indication contraire.

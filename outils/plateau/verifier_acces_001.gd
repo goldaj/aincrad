@@ -1,0 +1,223 @@
+extends SceneTree
+## Banc PC du premier plateau. Charge le jeu réel avec -- --jouer --lieu=palais,douves.
+## Les franchissements se font au sol avec la commande E et la carte du jeu.
+## Aucune commande du bureau n'est lue ni émise par le banc.
+const Itineraires := {
+	"palais":[[0,-20.56],[0,-16.52],[17.314,-16.52],[17.314,-34.7],[0,-34.7]],
+	"douves":[[0,-13,-3.4],[32,-13,-3.4],[32,-21,-3.4],[32,-46,-12.92],[32,-81,-12.92],
+		[32,-98,-17.34],[32,-120.8,-17.34],[66.4,-120.8,-17.34],[66.4,-142.17,-17.34],
+		[66.4,-105.9,-17.34],[66.4,-120.8,-17.34],[94.39,-120.8,-17.34],
+		[94.39,-123.05,-17.34],[98.41,-123.05,-17.34],[98.41,-120.8,-17.34]],
+}
+var jeu:Node3D
+var p:Node3D
+var j:CharacterBody3D
+var m:Control
+var n:=0
+var echecs:=0
+var args:Dictionary={}
+var vu:=""
+var images:=false
+var sortie:=""
+
+func _initialize() -> void:
+	call_deferred("_lancer")
+
+func controle(ok:bool,nom:String) -> bool:
+	n+=1
+	if not ok:
+		echecs+=1
+		printerr("Écart ",vu," · ",nom," ",j.position-p.salle.position if p.salle else j.position)
+	return ok
+
+func attendre(tours:=15) -> void:
+	for i in tours: await physics_frame
+
+func _lancer() -> void:
+	for a in OS.get_cmdline_user_args(): args[a.get_slice("=",0)]=a.get_slice("=",1)
+	images=DisplayServer.get_name()!="headless"
+	sortie=args.get("--sortie","")
+	if images and (not sortie.is_absolute_path() or DirAccess.make_dir_recursive_absolute(sortie)!=OK):
+		printerr("Choisir un répertoire de sortie absolu hors du jeu")
+		quit(2)
+		return
+	jeu=load("res://horunka.tscn").instantiate()
+	jeu.anomalies=jeu.Anomalies.new()
+	OS.add_logger(jeu.anomalies)
+	root.add_child(jeu)
+	# Activer l'injection des axes après l'initialisation normale pour isoler ce scénario.
+	jeu.test=true
+	jeu.commande_test=Vector3.ZERO
+	j=jeu.joueur
+	p=jeu.passages
+	m=jeu.interface
+	if not jeu.demarre: jeu._jouer()
+	await attendre()
+	var filtres:String=args.get("--lieu","tout")
+	var liste:Array=p.interieurs.cles if filtres=="tout" else Array(filtres.split(","))
+	for cle:String in liste:
+		vu=cle
+		if not controle(p.interieurs.lieux.has(cle),"absent du catalogue"): continue
+		var d:Dictionary=p.interieurs.lieux[cle]
+		await etudier(cle,d)
+		print("Seuil ",cle," · ",n," contrôles cumulés, ",echecs," écarts, ",snappedf(j.distance,.01)," m à pied")
+	jeu.commande_test=Vector3.ZERO
+	var bilan:Dictionary=jeu.anomalies.bilan()
+	controle(bilan.scripts==0 and bilan.shaders==0,"moteur "+str(bilan))
+	print("Accès 001    ",n," contrôles, ",echecs," écarts")
+	jeu._fermer(1 if echecs else 0)
+
+func capture(nom:String) -> void:
+	if not images: return
+	for i in int(args.get("--stabilisation","12")): await process_frame
+	await RenderingServer.frame_post_draw
+	var fichier:=sortie.path_join("2-"+vu+"-"+nom+".png")
+	controle(root.get_texture().get_image().save_png(fichier)==OK,"capture "+nom)
+
+func face(angle:float,inclinaison:=0.) -> void:
+	j.cap=angle
+	j.tangage=inclinaison
+	j.camera.rotation=Vector3(inclinaison,angle,0.)
+
+func marcher(chemin:Array) -> bool:
+	var a:Vector3=p.salle.position
+	for cible:Array in chemin:
+		var b:=Vector3(cible[0],float(cible[2]) if cible.size()>2 else .0,cible[1])+a
+		var delta:Vector3=b-j.position
+		delta.y=0.
+		var delai:=ceili((delta.length()/4.12+1.25)*Engine.physics_ticks_per_second)
+		var precedent:Vector3=j.position
+		var calage:=0
+		while delta.length()>.116 and delai>0:
+			face(atan2(-delta.x,-delta.z))
+			jeu.commande_test=Vector3.FORWARD*minf(1.,delta.length()*2.9)
+			await physics_frame
+			delta=b-j.position
+			delta.y=0.
+			delai-=1
+			calage=calage+1 if j.position.distance_to(precedent)<.0025 else 0
+			precedent=j.position
+			if calage>18: break
+		jeu.commande_test=Vector3.ZERO
+		await attendre(7)
+		if not controle(j.position.distance_to(b)<.245 and j.is_on_floor(),"marche vers "+str(cible)): return false
+	return true
+
+func franchir(id:int,dedans:bool) -> bool:
+	if not controle(j.is_on_floor() and p.trouver()==id and not p._indication(id).is_empty(),"E au seuil "+str(id)): return false
+	p.demander()
+	if not controle(p.bascule==id,"début du fondu"): return false
+	await attendre(ceili(Engine.physics_ticks_per_second*.89))
+	return controle(p.actif()==dedans and p.fondu<=0. and p.bascule==-1,"fin du fondu")
+
+func liberations() -> void:
+	controle(not p.actif() and p.salle==null and p.banques.is_empty() and p.lumieres.is_empty(),"libération")
+	controle(j.collision_mask==7 and j.camera.environment==null and j.mobile.environment==null,"retour de l’éclairage et des appuis")
+	controle(jeu.village.is_processing() and jeu.village.visible and j.is_on_floor(),"retour sur le plateau")
+
+func photos(cle:String,d:Dictionary) -> void:
+	var ici:Vector3=j.position
+	var initial:float=j.camera.fov
+	var cible:String=args.get("--cadre","")
+	j.basculer()
+	var molette:=InputEventMouseButton.new()
+	molette.pressed=true
+	molette.alt_pressed=true
+	molette.button_index=MOUSE_BUTTON_WHEEL_UP
+	controle(p.interieurs.zoom(p,molette) and absf(j.mobile.fov-initial+1.)<.01,"zoom en vol")
+	for nom:String in d.vues:
+		if cible!="tout" and not nom in cible.split(","): continue
+		var pose:Array=d.vues[nom]
+		var point:Vector3=Vector3(pose[0],pose[1],pose[2])+p.salle.position
+		var visee:Vector3=Vector3(pose[3],pose[4],pose[5])+p.salle.position
+		j.mobile.global_position=point
+		j.mobile.look_at(visee)
+		j.mobile.fov=pose[6]
+		j.cap=j.mobile.rotation.y
+		j.tangage=j.mobile.rotation.x
+		if pose.size()>9: j.mobile.rotate_object_local(Vector3.BACK,deg_to_rad(pose[9]))
+		await attendre(4)
+		controle(j.libre and j.mobile.global_position.distance_to(point)<.002,"position de la caméra "+nom)
+		controle(absf(j.mobile.fov-pose[6])<.001 and (-j.mobile.global_basis.z).dot(point.direction_to(visee))>.99999,"visée "+nom)
+		if images:
+			m.hide()
+			await capture(nom)
+			m.show()
+	j.basculer()
+	await attendre(5)
+	controle(j.position.distance_to(ici)<.037 and not j.libre and absf(j.mobile.fov-initial)<.001,"restitution "+cle)
+
+func etudier(cle:String,d:Dictionary) -> void:
+	var id:=int(d.id)
+	jeu._menu("plan")
+	m.choisir_passage(cle)
+	await process_frame
+	if not controle(m.reperes.has(id),"bouton extérieur"): return
+	m.reperes[id].pressed.emit()
+	await attendre(24)
+	var dehors:=Vector3(d.dehors[0],0.,d.dehors[1])
+	var direction:=atan2(dehors.x,dehors.z)
+	var rue:=Vector2(j.position.x,j.position.z)
+	var seuil:=Vector2(d.seuil[0],d.seuil[1])
+	controle(absf(rue.distance_to(seuil)-d.recul)<.18,"recul extérieur")
+	controle(j.accessible(j.position),"espace devant le porche")
+	controle(not p.actif() and p.banques.is_empty(),"pièce absente dans la rue")
+	await capture("rue")
+	if images:
+		j.basculer()
+		j.mobile.global_position+=dehors*8.15+Vector3.UP*.43
+		j.mobile.rotation=Vector3(.1,direction,0.)
+		await capture("facade")
+		j.basculer()
+		await attendre()
+	face(direction+PI)
+	p.demander()
+	controle(p.bascule<0,"dos à la porte")
+	face(direction)
+	if not await franchir(id,true): return
+	controle(p.entree==id and p.site==cle and p.niveau==0,"identité de la pièce")
+	controle(not jeu.village.visible and not jeu.village.is_processing() and j.collision_mask==p.COUCHE,"isolation du secteur")
+	controle(j.is_on_floor() and j.accessible(j.position),"arrivée")
+	controle(p._indication(p.trouver()).is_empty(),"entrée sans rebond")
+	await capture("arrivee")
+	jeu._menu("plan")
+	await process_frame
+	controle(m.souterrain==cle and m.reperes.has(id) and m.carte.plan.id==id,"carte de l’intérieur")
+	await capture("plan")
+	m.onglet_carte(1)
+	m.onglet_carte(-1)
+	controle(m.souterrain==cle and m.reperes.has(id),"changement d’onglet")
+	jeu._jouer()
+	await photos(cle,d)
+	if not m.mini or not m.mini.ouverte: m.carte_en_jeu(false,false)
+	m.mini.suivre(j.position,j.cap,null)
+	controle(m.mini.site==cle and m.mini.galerie.plan.id==id,"mini-carte")
+	var etat:bool=p.lanterne.visible
+	p.basculer_lanterne()
+	controle(p.lanterne.visible!=etat,"lanterne")
+	p.basculer_lanterne()
+	var depart:Vector3=j.position
+	var trajet:Array=Itineraires.get(cle,[]).duplicate()
+	if not args.has("--court") and not trajet.is_empty():
+		var succes:=await marcher(trajet)
+		if succes:
+			await capture("fond")
+			trajet.pop_back()
+			trajet.reverse()
+			trajet.append([0.,-float(d.get("accueil",2.29))])
+			succes=await marcher(trajet)
+		if not succes:
+			j.placer(depart+Vector3.UP*.06,PI,0.,true)
+			await attendre()
+	face(PI)
+	if not await franchir(id,false):
+		p.liberer()
+		return
+	liberations()
+	face(direction)
+	if not await franchir(id,true): return
+	jeu._menu("plan")
+	if not controle(m.reperes.has(id),"bouton retour"): return
+	m.reperes[id].pressed.emit()
+	await attendre(21)
+	liberations()
