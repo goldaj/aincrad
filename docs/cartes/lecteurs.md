@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**187 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**190 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 70 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 71 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 23 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -2523,6 +2523,10 @@ L'auteur relie explicitement la faible superficie des étages supérieurs à une
 
 **Contrôle** — [IF81V](https://www.4gamer.net/games/396/G039655/20220309086/) · [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/81sou.php). Les milieux de ces deux jeux sont différents.
 
+### F190 · Dôme abandonné et installation intérieure
+
+**À revoir · hors notes** — [SilentSlender, Misfits · 132-5 Intermission IX](<https://www.fanfiction.net/s/14001929/144/Sword-Art-Online-Misfits>) : L'interlude indexé place une installation à couloirs et portes coulissantes au sein d'un écosystème sous dôme abandonné au 81ᵉ. **Usage :** Variante de volume enveloppant et de parcours technique en souterrain. **Limite :** Texte indexé, page directe non rendue ; état de ruine circonstanciel, ni échelle ni emplacement. Hors canon, licence non vérifiée.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 082
@@ -2534,6 +2538,10 @@ L'auteur relie explicitement la faible superficie des étages supérieurs à une
 **Option de lecteur F126, à revoir, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : récit ALO situé au 82ᵉ d'un Aincrad postérieur, prairie ouverte et peu accidentée, herbes hautes et rochers. Examiner une variante de contraste visuel avec les galeries de falaise des jeux PSP/Vita, sans les raccorder. Page directe inaccessible ; début du chapitre indexé et signature contrôlés, licence inconnue. Aucun décor du SAO initial établi.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/82sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/82sou.html).
+
+### F191 · Collines funéraires et crypte
+
+**À revoir · hors notes** — [SilentSlender, Misfits · 132-5 Intermission IX](<https://www.fanfiction.net/s/14001929/144/Sword-Art-Online-Misfits>) : Le même interlude indexé décrit collines à sol sombre, arbres dénudés, brume basse, cimetière et sentier vers une crypte. **Usage :** Comparer le paysage et l'approche d'un seuil de pierre aux galeries des jeux. **Limite :** Texte indexé seulement, page directe non rendue ; aucun plan ni dimension, matériel de quête non retenu. Hors canon.
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2552,6 +2560,10 @@ Le récit alternatif place au 83ᵉ un bois sombre appelé Greenwood. Il est év
 **Limite** — Le synopsis annonce une continuité alternative après le 75ᵉ. Texte indexé accessible lors du premier contrôle, accès direct ultérieur refusé ; licence inconnue, aucune carte.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/83sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/83sou.html).
+
+### F192 · Hameau de falaise, bassin et ruines végétalisées
+
+**Variante · hors notes** — [SilentSlender, Misfits · 133 Memento of Yore](<https://www.quotev.com/story/14386700/Sword-Art-Online-Misfits/145>) : L'ouverture directe situe Yeluna au 83ᵉ et atteste un escalier en lacets sur une falaise et un hameau dans un décor vertical. L'index de la même page poursuit par bassin boisé et ruines à colonnades. **Usage :** Comparer les volumes de falaise et d'eau dans une option de circulation verticale, sans fixer d'implantation. **Limite :** Ouverture directe lue, suite indexée et non rendue par l'accès direct ; aucune carte, cote ou droit de réutilisation. Variante de lecteur, non canon ni localisation du port IF.
 
 [Retour aux étages](#accès-par-étage)
 
