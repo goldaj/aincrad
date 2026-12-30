@@ -205,3 +205,14 @@ Même adaptation que MA1DEPRE mais un passage différent du lecteur allemand. [0
 - P. 23 : dessin d'une maison de bois à pignons dans des conifères, au sein d'un montage de souvenirs, et silhouette au bord d'une falaise. Aucune inscription d'étage, ni continuité de parcours entre les deux images. Ne pas traiter la maison comme un nouvel état attesté du chalet de 022.
 
 Voir [les deux Cités du Départ et Ainground](jeux-derives.md#deux-cités-du-départ). Cette adaptation croise le témoignage du producteur, sans transformer la terre d'Ainground en carte plane des cent étages. Aucun fichier copié, aucune cote ou géométrie ajoutée.
+
+#### Suite des planches 24–35 : ville et sortie
+
+Reprise du 30 décembre, six doubles pages consécutives effectivement rendues et lues (positions 12–17 du lecteur, p. 24–35 imprimées). Les pages antérieures partiellement rendues et la suite p. 36 et suivantes restent à vérifier.
+
+- P. 24–25 : rue pavée nocturne, lampadaire suspendu, garde-corps et petit pont en arrière-plan, jardinière circulaire au milieu d'un espace pavé. Façade de boutique d'armes à enseigne, intérieur en briques avec étagères, présentoir mural et comptoir. Le personnage trouve le quartier et cette boutique familiers ; l'autre rapporte que les données de la ville auraient été reprises telles quelles de SAO. **C'est une affirmation rapportée dans le manga de la continuité des jeux, non un constat technique sur les fichiers, ni une preuve que la Cité du Départ des romans et SA:Origin ont la même implantation.** L'eau et l'emplacement précis du pont ne sont pas établis sur ces vues.
+- P. 26–27 : vue d'un chemin aménagé bordé de bacs plantés, éclairage des rues ; transition vers la forêt dans un montage, sans raccord topographique démontré.
+- P. 28–31 : distinction du nom du château et du monde A.I.N. Ground reprise explicitement ; dalles courbes et morceaux représentés dans l'illustration de contexte, place pavée et arcades de maçonnerie dans la scène. Ne pas fusionner l'illustration de contexte et les lieux de la scène, ni attribuer l'arcade à un palais déterminé.
+- P. 32–35 : fragment de carte d'interface quadrillée, contour de zone et marqueur de destination ; aucune échelle, coordonnées ou orientation lisibles. Dans l'espace ouvert, équipement de transfert figuré par des éléments verticaux ornés autour d'une base centrale, puis terrain d'herbes avec relief distant. Aucune continuité de marche ni étage numéroté à déduire.
+
+[Planches officielles, lecteur p. 24–35](<https://comic-walker.com/detail/KC_002014_S/episodes/KC_0020140000100012_E?episodeType=comics>) · [Comparaison de la ville](jeux-derives.md#deux-cités-du-départ) · [001, variantes hors notes](../../etages/001.md). Aucun dessin copié, aucune cote ou choix changé.
