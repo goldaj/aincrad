@@ -40,6 +40,8 @@ Si un lieu a plusieurs entrées, contrôler la bonne paire de portes dans chaque
 
 Pour une maison issue d’une série de façades, [extraire la pose de la parcelle](../../../outils/README.md#les-huit-maisons-de-métier). Employer ses trois facteurs pour la coque et une base orthonormée pour le mobilier, le seuil et les accès. Vérifier la lumière par travée, y compris au dernier niveau. Comparer un objet vu de la rue et depuis la fenêtre. Franchir la porte, contourner les objets saillants et monter chaque volée dans les deux sens. Un repère ou un cadrage libre ne garantit pas que le trajet qui y mène est praticable.
 
+Pour les façades et étals, [projeter les repères sur un plan vertical](../../../outils/README.md#cadrer-un-lieu-emblématique) avec `--plan-x` ou `--plan-z`. Revenir au point de vue opposé pour vérifier les profondeurs et les fixations. [Comparer les objets de la banque](../../../outils/README.md#reprendre-un-passage-sous-une-maison) avec la base Git avant de partager un réexport. Pour une maison sur rue, vérifier séparément les mailles visibles et les appuis de chaque volée. Regarder la trémie depuis le palier bas et le nez de la dernière marche. Sortir par le revers, faire demi-tour dans la rue, rentrer puis redescendre jusqu’au premier seuil.
+
 Pour une [pièce ouverte sur un quartier](../../../outils/README.md#construire-autour-dune-cour-existante), reprendre les poses du bâti déjà en place. Vérifier la parallaxe de face et de biais, les bases des meubles, les angles du toit, la découpe des jours et le plan à chaque niveau habité. Rejoindre à pied les points d’observation. Contrôler la capsule entière aux positions de prise de vue, y compris au niveau des genoux.
 
 ## Fabriquer

@@ -3,7 +3,6 @@
 from math import cos, sin, pi, tau
 from maillage import BOIS, GRÈS, LAITON, FER, LAMPE, ÉMAIL, ÉTOFFE, PATE, melange
 from bati_formes import ASSISE, CALCAIRE, CHENE, CHATAIGNE, FER_NOIR, OR, IVOIRE, NOYER, BRONZE
-from bati_bourgs import carafe
 from bati_jardinieres import jardiniere
 from bati_cours import fanal
 from bati_ciselure import attaches, pommette
@@ -133,7 +132,6 @@ def antichambre(m):
                 gravure(
                     m, [(u, z), (v, z), (v, z1), (u, z1)], melange(ton, 0.918 + 0.107 * cos(i * 372 + j * 4.63))
                 )
-
 
 
 def lanterne_de_rue(m, x, y, z, k, ton, verre, nb):
@@ -302,9 +300,7 @@ def corbeille(m):
                     m.disque(x, 0.812, 0.722, 0.137, VERDE, ÉMAIL, 26, 0.017)
                     for i in range(8):
                         a = tau * i / 8
-                        m.disque(
-                            x + 0.092 * cos(a), 0.812 + 0.092 * sin(a), 0.733, 0.024, OR, LAITON, 10, 0.014
-                        )
+                        m.disque(x + 0.092 * cos(a), 0.812 + 0.092 * sin(a), 0.733, 0.024, OR, LAITON, 10, 0.014)
                     m.disque(x, 0.812, 0.739, 0.048, OR, LAITON, 18, 0.021)
 
 
@@ -368,38 +364,9 @@ def pavillon_etal(m, ton, style):
                     if style == 2
                     else (ton if i % 4 < 2 else "acd3ac")
                 )
-                if style == 2:
-                    m.face([(0, h, 0), (b, bas, d), (a, bas, d)], tissu, ÉTOFFE)
-                else:
-                    for (v, y), (v2, y2) in zip(axe, axe[1:]):
-                        m.face([(a, y, v), (b, y, v), (b, y2, v2), (a, y2, v2)], tissu, ÉTOFFE)
-                key = 0.19 if style != 2 else 0.223 + 0.073 * sin((i + 0.5) * pi / n)
-                pointe = (0.105, 0.173, 0.053)[style - 1]
-                m.face(
-                    [
-                        (a, bas, d),
-                        (b, bas, d),
-                        (b, bas - key, d),
-                        ((a + b) * 0.5, bas - key - pointe, d),
-                        (a, bas - key, d),
-                    ],
-                    tissu,
-                    ÉTOFFE,
-                    vent=[0, 0, 0.056, 0.084, 0.056],
-                )
-                if m.pres and style == 2:
-                    mid = (a + b) * 0.5
-                    y = bas - key - pointe + 0.013
-                    m.face(
-                        [
-                            (mid - 0.041, y + 0.018, d + 0.007),
-                            (mid + 0.041, y + 0.018, d + 0.007),
-                            (mid, y - 0.164, d + 0.007),
-                        ],
-                        OR,
-                        ÉTOFFE,
-                        vent=[0.082, 0.082, 0.131],
-                    )
+                from bati_etalages import le_de_toile
+
+                le_de_toile(m, a, b, d, h, axe, style, tissu, i)
             if style == 2:
                 # La demi-ferme droite est visible de l'extérieur du marché.
                 for i in range(6):
@@ -474,6 +441,11 @@ def marche(m, ton):
         m.poutre((s * 0.631, 3.463, 1.897), (s * 0.631, 2.954, 1.897), 0.043, FER_NOIR, FER)
     m.bloc((0, 2.766, 1.901), (1.984, 0.764, 0.154), NOYER, BOIS)
     m.bloc((0, 2.766, 1.992), (1.858, 0.632, 0.059), ton, BOIS)
+    if m.pres:
+        from bati_etalages import presenter
+
+        presenter(m, style, ton)
+        return
     if style == 0:
         for k in (-1, 1):
             m.disque(k * 0.117, 2.719, 2.065, 0.169, IVOIRE, ÉMAIL, 12)
@@ -482,39 +454,14 @@ def marche(m, ton):
             x = (k - 2.5) * 1.172
             for i in range((3, 2, 1, 3, 2, 2)[k]):
                 m.bloc((x, 1.404 + i * 0.471, -1.588), (0.922, 0.329, 0.682), CHATAIGNE, BOIS)
-                if m.pres:
-                    for j in (-1, 1):
-                        m.bloc((x + j * 0.314, 1.407 + i * 0.471, -1.219), (0.081, 0.353, 0.078), NOYER, BOIS)
     elif style == 1:
         m.boule((0, 2.772, 2.081), (0.414, 0.198, 0.077), IVOIRE, ÉMAIL, 10, 5)
         for i in range(6):
             x = (i - 2.5) * 1.216
             m.bloc((x, 1.163, 1.728), (1.107, 0.097, 0.842), "bd8958", BOIS)
-            for j in range((4, 2, 4, 3, 4, 1)[i] if m.pres else 1):
-                u = x + (0.223 if j % 2 else -0.223) if m.pres else x
-                v = 1.727 + (0.194 if j < 2 else -0.194)
-                m.boule(
-                    (u, 1.337, v),
-                    (0.236, 0.183, 0.212) if m.pres else (0.511, 0.287, 0.452),
-                    "e3af5b" if i % 2 else "cd823b",
-                    PATE,
-                    9,
-                    5,
-                )
-                if m.pres:
-                    for k in (-1, 1):
-                        m.poutre(
-                            (u + k * 0.077, 1.472, v - 0.105),
-                            (u + k * 0.077, 1.483, v + 0.082),
-                            0.042,
-                            "f8dca1",
-                            PATE,
-                        )
-            if i % 2 == 0:
-                m.boule((x, 1.587, 1.716), (0.336, 0.198, 0.187), "f2bb6a", PATE, 10, 5)
-            if m.pres:
-                for j in range((1, 2, 3, 1, 3, 2)[i]):
-                    m.boule((x, 1.389 + j * 0.471, -1.541), (0.529, 0.169, 0.347), "d6893c", PATE, 10, 5)
+            m.boule((x, 1.337, 1.727), (0.511, 0.204, 0.382), "e3af5b" if i % 2 else "cd823b", PATE, 9, 5)
+            for j in range((1, 2, 3, 2, 1, 3)[i]):
+                m.boule((x, 1.383 + j * 0.471, -1.621), (0.532, 0.16, 0.346), "d6893c", PATE, 9, 4)
     elif style == 2:
         for i in (-1, 0, 1):
             m.bloc((i * 0.244, 2.758, 2.053), (0.164, 0.334, 0.074), IVOIRE if i else OR, ÉTOFFE)
@@ -522,8 +469,6 @@ def marche(m, ton):
             x = (i - 3) * 1.055
             for j in range(2 + i % 3):
                 m.bloc((x, 1.198 + j * 0.153, 1.721), (0.919, 0.156, 0.736), tissus[(i + j) % 7], ÉTOFFE)
-                if m.pres:
-                    m.bloc((x, 1.198 + j * 0.153, 2.097), (0.77, 0.025, 0.023), OR, ÉTOFFE)
             m.fut(
                 (x, 1.213, -1.57),
                 (x, 2.943 + 0.178 * sin(i * 3.71), -1.57),
@@ -544,11 +489,16 @@ def marche(m, ton):
             from bati_comptoirs import cruche
 
             cruche(m, i, x, tissus[(i + 4) % 7])
-            if m.pres:
-                for j in range((3, 2, 2, 3, 1)[i % 5]):
-                    carafe(
-                        m, x, 1.216 + j * 0.471, -1.386, 0.524 + 0.035 * cos(i * 4.71 + j), tissus[(i + j) % 7]
-                    )
+            for j in range((2, 3, 1, 3, 2)[i % 5]):
+                m.fut(
+                    (x, 1.216 + j * 0.471, -1.587),
+                    (x, 1.524 + j * 0.471, -1.587),
+                    0.217,
+                    0.143,
+                    tissus[(i + j) % 7],
+                    ÉMAIL,
+                    9,
+                )
         for k in (-1, 1):
             for j in range(3):
                 x = k * (3.627 - j * 0.782)
