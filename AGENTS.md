@@ -52,6 +52,12 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 
 **Les lieux emblématiques des 100 étages** doivent retrouver la composition des scènes retenues et recevoir le meilleur niveau de finition du jeu. Rendre chaque cadrage reproductible depuis un point d’intérêt accessible en jeu. Présenter systématiquement au propriétaire la référence à gauche et la capture à droite, au même format. Vérifier la lumière, l’atmosphère et la qualité des volumes jusque dans leurs détails, y compris en mouvement. Une idée générale ou quelques objets communs laissent le lieu en travaux. Suivre la [revue de direction](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques).
 
+### Qualité des plateaux du 004 au 100
+
+[Décision du propriétaire du 30 décembre 2026](docs/journal/README.md#finition-de-chaque-plateau-à-partir-du-004--30-décembre-2026). **Horunka fixe la qualité minimale de la promenade**, jusque dans les rues secondaires, les rives et les trajets qui séparent deux destinations. **Dépasser ce niveau pour chaque point d’intérêt, paysage remarquable, lieu idyllique et scène issue des œuvres.** Le propriétaire a jugé les décors du 002 et du 003 très en retrait. Ne pas les reprendre dans le chantier du 004.
+
+Quand les sources laissent des blancs, les habiter. Concevoir de vrais détours et des lieux à explorer en accord avec le thème de l’étage, par exemple un bourg, un village, une grotte, un donjon ou un paysage à découvrir au bout d’un chemin. Renouveler les idées, les silhouettes et les parcours d’un étage à l’autre. Identifier les inventions dans les fiches et la carte selon leur portée. Industrialiser la fabrication et les contrôles en préservant les compositions particulières. [Faire la visite de qualité](docs/plateau/revue.md#visiter-un-plateau-avant-sa-remise) et corriger soi-même ce qui reste en dessous du niveau demandé avant la première présentation.
+
 **Relecture de l’existant et des futures constructions.** Faire soi-même la contre-vérification visuelle avant la remise. Revoir aussi les lieux déjà présentés et les abords affectés. Chercher ce qui trahit encore le décor aux différents angles. Signaler les écarts persistants et distinguer l’avis de direction du retour du propriétaire. Ne pas attendre que celui-ci repère les défauts.
 
 - Distinguer les plateaux du château et les niveaux d’un bâtiment. Lire le numéro à l’image en japonais puis comparer la traduction de chaque édition. Aucune conversion automatique entre les deux numérotations.
