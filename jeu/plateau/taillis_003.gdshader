@@ -31,6 +31,14 @@ void vertex() {
 	float eclaircie=textureLod(bruit,ancre*.093,0.).x;
 	float reserve=smoothstep(.86,1.66,voie(ancre))*smoothstep(1.82,2.38,pied.x);
 	reserve*=pied.y*(1.-smoothstep(48.,61.,pied.x))*(1.-smoothstep(4909.,4917.,length(ancre)));
+	// Les plateaux des sources sont à +29,60 m, au-dessus du masque de rive.
+	if (distance(ancre,vec2(-2040.,-170.))<54.) {
+		float bord=min(distance(ancre,vec2(-2065.,-165.))-5.321,distance(ancre,vec2(-2016.,-170.))-6.083);
+		bord=min(bord,distance(ancre,vec2(-2035.,-204.))-4.745);
+		bord=min(bord,distance(ancre,vec2(-2072.,-149.))-3.086);
+		bord=min(bord,distance(ancre,vec2(-2017.,-144.))-4.279);
+		reserve*=smoothstep(.64,3.8,bord)*.83;
+	}
 	float poids=reserve*(1.-smoothstep(.76*limite,limite,m));
 	poids*=smoothstep(.28,.65,.42*r+.49*eclaircie+.47*alea);
 	float couche=VERTEX.y;

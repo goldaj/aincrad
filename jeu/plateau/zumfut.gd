@@ -18,6 +18,7 @@ var flux:FileAccess
 var soleil:DirectionalLight3D
 var terre:=ShaderMaterial.new()
 var eau:=ShaderMaterial.new()
+var chutes:Array[ShaderMaterial]=[]
 var feuillage:=ShaderMaterial.new()
 var plafond:=ShaderMaterial.new()
 var clairiere:=ShaderMaterial.new()
@@ -103,6 +104,12 @@ func construire(p:Node) -> void:
 	prototypes=p.banques.get("sylve",{})
 	capture=DisplayServer.get_name()!="headless"
 	eau.shader=preload("res://plateau/riviere_003.gdshader")
+	for mode in [1,2]:
+		var nappe:=ShaderMaterial.new()
+		nappe.shader=preload("res://plateau/craie_002.gdshader")
+		nappe.set_shader_parameter("bruit",p.monde.ambiance.bruit)
+		nappe.set_shader_parameter("mode_eau",mode)
+		chutes.append(nappe)
 	feuillage.shader=preload("res://plateau/feuillage_urbus.gdshader")
 	plafond.shader=preload("res://plateau/plafond.gdshader")
 	for mat:ShaderMaterial in [terre,eau,feuillage,plafond]:
@@ -202,6 +209,9 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.shadow_normal_bias=source.shadow_normal_bias
 	for mat:ShaderMaterial in [terre,eau,feuillage,plafond]:
 		mat.set_shader_parameter("soir",opt.soir)
+	for mat:ShaderMaterial in chutes:
+		mat.set_shader_parameter("soir",opt.soir)
+		mat.set_shader_parameter("vent",opt.vent)
 	for mat:ShaderMaterial in [feuillage,eau]: mat.set_shader_parameter("vent",opt.vent)
 	for mat:ShaderMaterial in [terre,feuillage]: mat.set_shader_parameter("qualite",Portees.niveau(opt))
 	portee=opt.horizon

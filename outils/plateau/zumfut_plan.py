@@ -75,13 +75,13 @@ POSES = {
     "bifurcation": (-2250, 790, -2370, 490, .01),
     "base": (-365, 622, -380, 580, .119),
     "gorge": (-2180, 100, -2090, 0, .142),
-    "sources": (-2040, -170, -2060, -195, .075),
+    "sources": (-2053, -166, -2065, -165, -.036),
     "dessell": (-1420, -2994, -1420, -3020, .14),
     "tour": (*PARVIS, *TOUR, .216),
     "toiles": (2560, -2560, 2600, -2560, .032),
     "cave": (2990, -1480, 3005, -1474, .09),
     "jetee": (1018.6, -2180, 1080, -2500, -.07),
-    "port": (645, -2077, 645, -2110, .189),
+    "port": (645, -2077, 645, -2110, .333),
     "belvedere": (3984, -623, 4040, -610, -.078),
     "colliers": (-3140, -2250, -3155, -2250, .19),
     "sous-bois": (-1970, 3690, -1954, 3701, -.15),
@@ -132,6 +132,13 @@ def ponts(carte):
         yield a-axe*1.6, b+axe*(.4 if i == 3 else 1.6), pont["largeur"]
 
 
+def vasque_haute(x,z):
+    """Distance signée pour le lit supérieur de la chute et ses deux berges."""
+    lac=(np.hypot((x+3055)/86.,(z-323)/117.)-1.)*86.
+    chenal=np.maximum(abs(x+3080.)-12.6,390.-z)
+    return np.minimum(lac,chenal)
+
+
 def sol(carte):
     raw = gzip.decompress((DOSSIER / "hauteurs.r16.gz").read_bytes())
     h = np.frombuffer(raw, "<u2").reshape(N, N)
@@ -148,6 +155,11 @@ def sol(carte):
     # La chute sépare la vasque de tête et le lac inférieur.
     c = cadre(-3050, 372, 263)
     h[c] += 18*lisse((542-z[c])/16.)*lisse((243-np.hypot(x[c]+3050, z[c]-367))/56.)
+    # Le miroir supérieur s'arrête sur le seuil. Resserrer les deux rives
+    # au bec de la chute pour éviter une nappe suspendue dans la falaise.
+    d = vasque_haute(x[c],z[c])
+    poids = lisse((22.-d)/10.)*(z[c] <= 530.)
+    h[c] += (19.+3.3*lisse((d+4.)/13.)-h[c])*poids
     for i, (a, b, largeur) in enumerate(ponts(carte)):
         c = cadre(*(a+b)*.5, 85)
         d = np.linalg.norm(b-a)
@@ -199,10 +211,12 @@ def pied_des_herbes(h):
     z, x = np.mgrid[-R:R+1:PAS, -R:R+1:PAS]
     couvert = np.full(h.shape, 255, dtype=np.uint8)
     for u, v, r, _, _ in PLACES:
+        if (u,v)==(-2040,-170): continue  # L'herbe monte aux sources.
         # Ces trois grands parvis sont bordés de jardins champêtres.
         r = {(1320,4154):5, (780,1840):75, (-2580,1160):103, (-1420,-3020):159}.get((u,v), r*.82)
         c = cadre(u, v, r+11)
         couvert[c] = np.minimum(couvert[c], lisse((np.hypot(x[c]-u,z[c]-v)-r)/10.)*255)
+    couvert[(vasque_haute(x,z) < 4.) & (z <= 546.)] = 0
     cm = np.rint(h*100.).clip(0,65535).astype("<u2")
     raster = np.stack((cm & 255, cm >> 8, couvert), axis=-1).astype("u1")
     return zlib.compress(raster.tobytes(), 6)
@@ -249,6 +263,7 @@ def planter(h, carte):
         ok &= (x-b[0])**2+(z-b[1])**2 > 11.**2
     # Dégagement de la visée sur Dessell et la Tour sombre.
     ok &= ~((z < -3000) & (z > -4140) & (abs(x+1420+(z+3020)*.304) < 14))
+    ok &= ~((vasque_haute(x,z) < 7.) & (z <= 546.))
     ok &= ~((z > 474) & (z < 575) & (abs(x+3080) < 58))
     ids = ((j//COTE)*41+i//COTE)*5+genre
     ordre = np.flatnonzero(ok)

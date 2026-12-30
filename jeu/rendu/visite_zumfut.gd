@@ -24,6 +24,7 @@ func verifier(c:Node) -> void:
 		elif "--atelier" in c.args: await _escalier()
 		elif "--camp" in c.args: await _camp()
 		elif "--grottes" in c.args: await _grottes()
+		elif "--cretes" in c.args: await _cretes()
 		elif album: await _vues_foret()
 		else: await _stations()
 	var ancien:Node3D=passages.salle
@@ -259,3 +260,16 @@ func _grottes() -> void:
 		{0:["tronc_creux",3208.,1893.,.166],2:["gemme",3208.,1893.,.125]})
 	await _promenade("couchant",427,[[-4020.,1735.],[-4020.,1743.],[-4020.,1750.,9.3]],
 		{2:["resine",-4020.,1758.,.214]})
+
+func _cretes() -> void:
+	var sentier:=[]
+	for pt:Array in passages.plan.axe:
+		if pt[1]<99.99 and pt[1]> -465.: sentier.append(pt)
+	await _promenade("faille",430,sentier,{8:["faille",-2090.,0.,.256],
+		17:["creux",-2040.,-180.,.106],24:["sortie_de_la_faille",-2070.,-189.,.136]})
+	await _promenade("sources",431,[[-2057.,-165.,29.6],[-2057.,-154.],[-2066.,-155.],
+		[-2056.,-154.],[-2040.,-170.],[-2026.,-170.],[-2028.,-191.],[-2036.,-195.,29.6]],
+		{0:["filets",-2066.,-165.,-.114],2:["vasques",-2064.,-167.,-.058],
+		5:["miroir",-2016.,-170.,-.072],7:["roches",-2034.,-204.,.028]})
+	await _promenade("embruns",426,[[-3056.,572.],[-3061.,569.],[-3077.,565.],[-3080.,554.]],
+		{2:["voile_blanc",-3080.,538.,.263],3:["sous_le_voile",-3080.,539.,.491]})
