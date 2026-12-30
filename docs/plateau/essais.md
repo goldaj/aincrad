@@ -2,6 +2,21 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Armurerie et magasin d’occasion · 30 décembre 2026
+
+**Décision à vérifier.** Les [deux devantures du 001](passages.md#armurerie-des-petites-rues) doivent rester reconnaissables depuis la rue et depuis le comptoir. Conserver une allée traversante dans la brocante et une vue oblique dégagée sur les armes croisées. Lot `decors/001-interieurs` issu de `41fb65bb`. Changements limités au 001, à ses outils, à ses banques de porches et à sa documentation. Les modèles se refont avec [les commandes des intérieurs](../../outils/README.md#ouvrir-un-intérieur-du-001).
+
+| Contrôle PC | Observation |
+|---|---|
+| Banc des deux commerces en Équilibré | 232 contrôles sans écart. Appuis des 19 repères et des 59 cadrages, rampes, banques, séries et réglages de pivots |
+| Jeu complet à 30 Hz de simulation, `--lieu=armurerie,occasion --cadre=tout` | 357 contrôles sans écart. 253,68 m à pied dans l’armurerie puis deux sens sous l’horloge et deux niveaux du magasin pour 630,60 m cumulés. Trois portes, plans, mini-carte, mouvements de caméra, reprise de la marche et libération |
+| Rendu Forward+ en 1 280 × 720, profil Équilibré | Rue, arrivée, revers, deux vues depuis la galerie, objets proches. Deux prises du cadran au même point au crépuscule, lanterne éteinte. Les aiguilles avancent à des vitesses différentes, le poids change de côté et les deux roues voisines tournent en sens opposés |
+| Contrôle court commun avec les plans | 202 vérifications sans écart |
+
+**Corrections.** Les flammes saturées ont été reprises et les braises séparées. La poutre qui traversait l’écu depuis la galerie est cintrée. Le parcours d’essai finit son virage sur le palier. Le volume de la hotte est repris dans la sellerie, équipée de peaux plissées et d’outils sur les tables. Dans l’autre boutique, les tapis ont reculé pour dégager le virage, l’éclairage a baissé au droit de la porte et l’axe d’une vue sur les poteries s’écarte du poteau. Les deux compositions prolongent le bâti du jeu. Sans cadrage intérieur fourni, aucune correspondance exacte avec un plan de l’animé n’est revendiquée.
+
+**Limites.** La fréquence fixée sert au déplacement reproductible. Elle ne donne aucune cadence réelle. Ni essai physique au casque, ni mesure Max, ni validation du propriétaire sur ces intérieurs. La 0.7.0 distribuée n’inclut pas ce lot.
+
 ## Auberge de la Cité du Départ · 30 décembre 2026
 
 **But.** Donner de la profondeur à la [façade au croissant](passages.md#auberge-de-la-cité-du-départ) sans laisser les trois niveaux se confondre. Il n’existe pas de vue d’animé attribuée à ces chambres dans le corpus consulté. Le point de comparaison est ici la façade dans la rue et la lecture du même axe de l’autre côté du vitrage. Le hall, les usages des chambres et la verrière relèvent de la création.

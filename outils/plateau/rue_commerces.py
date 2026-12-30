@@ -103,3 +103,92 @@ def auberge(m, appuis):
             m.bloc((-0.173, 0.871 - i * 0.119, 0.194), (0.305 + 0.167 * (i % 2), 0.019, 0.02), "f5ddaa", ÉTOFFE)
             m.disque(0.271, 0.874 - i * 0.119, 0.195, 0.037, OR, LAITON, 8, 0.029)
     appuis.bloc((3.783, 0.715, 1.583), (0.978, 1.439, 0.734), NOYER, BOIS)
+
+
+def armurerie(m, appuis):
+    from armurerie import casque, ecu, pavois
+    from outils_atelier import tas
+    from maillage import FER
+
+    # Espace dégagé sur l'axe du double vantail.
+    for s in (-1, 1):
+        with m.repere(s * 1.631, 0, 1.034):
+            m.taille_douce((0, 0.348, 0), (0.489, 0.707, 0.488), NOYER, BOIS, coupe=0.084)
+            m.taille_douce((0, 0.724, 0), (0.611, 0.076, 0.539), CHENE, BOIS, coupe=0.069)
+            for y in (0.142, 0.632):
+                m.taille_douce((0, y, 0), (0.514, 0.056, 0.517), "3a4046", FER, coupe=0.084)
+            with m.repere(0, 0.914, 0, -0.394 * s):
+                casque(m, 0.214, fer="818789", cimier=s == 1)
+        appuis.bloc((s * 1.631, 0.601, 1.036), (0.592, 1.206, 0.586), NOYER, BOIS)
+        for k in range(3):
+            m.taille_douce(
+                (s * (2.008 + k * 0.539), 0.028, 2.139), (0.528, 0.082, 0.574), "b3a78a", GRÈS, coupe=0.054
+            )
+    with m.repere(-8.746, 0, 1.136, -0.436):
+        tas(m)
+    appuis.bloc((-8.781, 0.534, 1.16), (1.136, 1.063, 0.865), NOYER, BOIS)
+    with m.repere(-2.379, 0.0, 1.578, -0.39):
+        m.poutre((-0.187, 0.0, 0), (0.0, 1.352, -0.048), 0.064, CHENE)
+        m.poutre((0.187, 0.0, 0), (0.0, 1.352, -0.048), 0.064, CHENE)
+        m.poutre((0, 0.0, -0.348), (0, 1.352, -0.048), 0.064, CHENE)
+        with m.repere(0.0, 0.712, 0.0):
+            pavois(m, 1.066, "364c62")
+    appuis.bloc((-2.379, 0.693, 1.567), (0.938, 1.392, 0.519), NOYER, BOIS)
+    with m.repere(11.733, 0.0, 0.965, 0.088):
+        coffre(m, 1.704, 0.637, 0.766)
+        with m.repere(0.0, 0.934, 0.436):
+            ecu(m, 0.399, champ="7e3738", decor=3)
+    appuis.bloc((11.733, 0.584, 0.965), (1.781, 1.169, 0.957), NOYER, BOIS)
+    m.bloc((0, 2.928, 1.379), (2.776, 0.185, 0.092), "25374a", FER)
+    for k in range(9):
+        m.disque((k - 4) * 0.281, 2.913, 1.436, 0.052, BRONZE if k % 2 else OR, LAITON, 4, 0.036)
+
+
+def occasion(m, appuis):
+    from math import pi
+    from objets_logis import caissette
+    from mobilier_interieur import vase, parchemin
+    from rouages import roue
+    from bati_maisons import FRONTS
+
+    # Les vitrines restent à la charge de la façade. Les deux dépôts sont décalés de l'allée.
+    with m.repere(-1.912, 0.004, 1.152, -0.139):
+        coffre(m, 0.974, 0.549, 0.693, teinte=NOYER)
+        with m.repere(0.0, 0.941, 0.067):
+            roue(m, 0.411, 24, BRONZE)
+        m.poutre((-0.291, 0.53, -0.196), (0.0, 1.216, 0.001), 0.065, CHENE)
+        m.poutre((0.291, 0.53, -0.196), (0.0, 1.216, 0.001), 0.065, CHENE)
+    appuis.bloc((-1.912, 0.711, 1.152), (1.016, 1.424, 0.781), NOYER, BOIS)
+    with m.repere(1.988, 0, 1.149, 0.159):
+        caissette(m, 1.043, 0.651, 0.723, teinte=CHENE)
+        vase(m, 0.209, 0.657, -0.079, 0.535, "528f90", anse=True)
+        parchemin(m, -0.231, 0.656, 0.134, 0.374, 0.25, ouvert=False)
+    appuis.bloc((1.988, 0.602, 1.149), (1.094, 1.207, 0.832), CHENE, BOIS)
+    jarre(m, appuis, -9.471, 1.168, "406869", ("ffecb3", "ff9e56", "e7854d"))
+    jarre(m, appuis, 14.211, 1.143, "975135", ("f3ded8", "e87967", "b65146"))
+    profondeur = FRONTS["Occasion"][2] - 1.36
+    with m.repere(0, 0, -profondeur, pi), appuis.repere(0, 0, -profondeur, pi):
+        for k in (-1, 1):
+            # Reprise du seuil dans la terre. Les traverses de chargement s'usent au milieu.
+            for j in range(3):
+                x = k * (0.267 + j * 0.549)
+                m.taille_douce(
+                    (x, 0.023, 0.852), (0.537, 0.079, 1.308 - abs(x) * 0.119), "ac9671", GRÈS, coupe=0.053
+                )
+            for x in (1.472, 2.117):
+                m.bloc((k * x, 0.831, 0.226), (0.109, 1.662, 0.109), NOYER, BOIS)
+                m.couronne(k * x, 1.617, 0.226, 0.103, 0.071, BRONZE, LAITON, 9)
+            for j in range(4):
+                m.bloc((k * 1.791, 0.439 + j * 0.279, 0.188), (0.814, 0.216, 0.072), CHENE, BOIS)
+        with m.repere(-2.307, 0, 0.814, -0.12):
+            caissette(m, 1.412, 0.724, 0.792, teinte="8b603f")
+            with m.repere(-0.139, 0.736, 0.037, 0.139):
+                caissette(m, 0.94, 0.523, 0.632, teinte="946b47")
+        appuis.bloc((-2.307, 0.649, 0.814), (1.49, 1.271, 0.917), NOYER, BOIS)
+        for i in range(2):
+            x = 1.975 + i * 0.826
+            with m.repere(x, 0.013, 1.036 - i * 0.066):
+                futaille(m, 0.847 + i * 0.257, 0.381, bois="725035")
+            appuis.bloc((x, 0.513, 1.036 - i * 0.066), (0.75, 1.01, 0.75), CHENE, BOIS)
+        for j in range(4):
+            m.disque((j - 1.5) * 0.436, 2.827, 0.164, 0.063, OR, LAITON, 4, 0.098)

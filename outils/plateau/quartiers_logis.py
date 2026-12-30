@@ -175,6 +175,12 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
     largeur, profondeur = adresse.dimensions
     if niveaux is None:
         niveaux = [0.0] + [front.rez + 3.11 * i for i in range(front.niveaux - 1)]
+    if d.plan["ambiance"] == "boutique":
+        d.plan["eclats"] = {
+            "gabarit": [bord, profondeur, front.rez, 0.0],
+            "rythmes": [*adresse.baies(0), *adresse.baies(3)],
+            "ouvertures": [0, 0, 0, 0],
+        }
     for b, y in enumerate(niveaux):
         haut = front.rez - 0.281 if b == 0 else 3.11 - 0.261
         if b == len(niveaux) - 1:
@@ -219,6 +225,10 @@ def contour(d, adresse, *, niveaux=None, tons=(), couleur=None, hublot=None, lam
                     typ = hublot(b, j, i, n, typ)
                     if typ is None:
                         continue
+                if "eclats" in d.plan and b < 2 and j in (0, 3) and typ != "clos":
+                    if i >= 30:
+                        raise ValueError(f"{adresse.nom} · trop de travées pour le masque de lumière")
+                    d.plan["eclats"]["ouvertures"][b + (2 if j == 3 else 0)] |= 1 << i
                 if typ == "jour" and not b:
                     coloris_jour = "597677"
                 else:

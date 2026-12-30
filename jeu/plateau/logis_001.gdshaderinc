@@ -259,7 +259,10 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		}
 	}
 	if(type==7.||type==26.){
-		e*=type==26.?2.261:1.817;
+		if(lieu==4&&type==26.&&foyer_rue.y>.0){
+			float pied=1.-smoothstep(.064,.41,p.y-foyer_rue.y);
+			e*=mix(vec3(.439,.237,.157),vec3(.832,.468,.321),pied);
+		}else e*=type==26.?2.261:1.817;
 		return;
 	}
 	if(type==42.||type==9.||type==23.) e*=.635+.434*jour;
@@ -270,6 +273,7 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		e+=sqrt(c)*vec3(.183,.179,.093)*(.241+.759*jour)*(.431+bord+.326*dorure);
 		rug=.622;
 	}
+	if(lieu==4) vitrine(type,p,jour,vue,n,grain,veine,c,e,met,rug);
 	if(lieu==5) lumiere_auberge(p,type,jour,n,vue,veine,c,e,rug);
 	if(lieu==3) lumiere_logis(type,p,jour,grain,veine,vue,n,c,e,rug);
 	if(lieu==7||lieu==8) lumiere_dependance(p,type,jour,n,grain,veine,c,e,rug);

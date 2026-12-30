@@ -113,6 +113,28 @@ func _poste(p:Node3D,sol:Vector3) -> String:
 	requete.transform=Transform3D(Basis.IDENTITY,sol+Vector3.UP*(.023+tangence+Marche.HAUTEUR*.5))
 	return "" if etat.intersect_shape(requete,1).is_empty() else "volume occupé"
 
+func _pivots(p:Node3D,cle:String,d:Dictionary) -> void:
+	var attendus:=0
+	var vus:=0
+	for nom:String in d.pivots:
+		var poses:Array=d.series.get(nom,[])
+		var valeurs:Array=d.pivots[nom]
+		attendus+=poses.size()
+		_verifier(not poses.is_empty() and poses.size()==valeurs.size(),cle+" · nombre de pivots "+nom)
+		for v:Array in valeurs:
+			_verifier(v.size()==4 and v[0]!=0. and v[0]==int(v[0]) and v[1]>=0. and v[1]<=TAU and v[3] in [0.,1.],cle+" · cadence "+nom)
+	if not images: return
+	for objet:Node in p.salle.get_children():
+		if not objet is MeshInstance3D or objet.material_override!=p.surface: continue
+		var reglage:Variant=objet.get_instance_shader_parameter("pivot_local")
+		if not reglage is Vector4 or reglage.x==0.: continue
+		vus+=1
+		var boite:AABB=objet.mesh.get_aabb()
+		var rayon:=boite.get_center().length()+boite.size.length()*.5
+		_verifier(objet.custom_aabb.size.x>=2.*rayon-.0001 and objet.custom_aabb.get_center().length()<.001,cle+" · volume du mécanisme")
+	_verifier(vus==attendus,cle+" · mécanismes montés "+str(vus)+"/"+str(attendus))
+
+
 func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	var p:=Passages.new()
 	var observateur:=Observateur.new()
@@ -152,6 +174,7 @@ func _piece(cle:String,d:Dictionary,bruit:ImageTexture) -> void:
 	if args.has("--sans-halo"): camera.environment.glow_enabled=false
 	await physics_frame
 	await physics_frame
+	if d.has("pivots"): _pivots(p,cle,d)
 	for i in d.volees.size():
 		var remarque:=_voie(p,d.volees[i])
 		_verifier(remarque.is_empty(),cle+" · volée "+str(i+1)+" "+remarque)

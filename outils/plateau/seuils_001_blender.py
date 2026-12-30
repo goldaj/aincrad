@@ -232,6 +232,8 @@ OUVRAGES = {
     "grange": cour_ferme.grange,
     "ecurie": cour_ferme.ecurie,
     "auberge": rue_commerces.auberge,
+    "armurerie": rue_commerces.armurerie,
+    "occasion": rue_commerces.occasion,
 }
 
 
