@@ -2,6 +2,46 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Les deux rues du tilleul · 30 décembre 2026
+
+**Question.** Peut-on [traverser les trois maisons de Tolbana](passages.md#les-deux-rues-du-tilleul) par leurs portes de rue, retrouver les ouvertures extérieures à l’étage et circuler entre les meubles sans traverser un ornement ?
+
+**Méthode.** Les trois clés sont `beffroi lueurs reliure`. Refaire [le relevé et le contrôle](../../outils/README.md#raccorder-plusieurs-portes-sur-une-même-façade), puis le parcours PC `--jouer --lieu=beffroi,lueurs,reliure --cadre=tout`. L’examen visuel en Équilibré porte sur les façades, le palier haut et bas, les ateliers, la vue vers le tilleul et les fenêtres opposées. Les vues de la place à 00 min 15 et 00 min 30 de l’épisode 2 permettent de juger les dehors. L’agencement intérieur est inventé.
+
+**Constats.** Dans Lueurs, le passage entre la balustrade et la cuve bloquait la marche. Le dos d’un tableau et un rideau de l’auberge entraient dans les portes malgré un trajet praticable. Le sondage du décor posé reproduit les deux empiètements. Après dégagement des passages, 544 rayons franchissent les trois ouvertures de chambre et 476 les deux passages de la reliure. Le même contrôle passe sur les 18 ouvertures de la ferme et de l’auberge de la Cité, soit 4 165 rayons supplémentaires. Pour les trois nouvelles volées, 396 sondes de trémie. Ce maillage de rayons peut manquer une petite saillie.
+
+La première déformation du papier du relieur repliait des mailles. Contrôler les deux triangles de chacune des 11 856 cellules des trois dessins dans le plan de la feuille. Réduire la torsion, puis choisir la diagonale qui maximise la plus petite aire signée. Refuser toute inversion à la fabrication. La cuve et les feuilles en train de sécher gardent les mêmes veines.
+
+**Résultat.** Huit accès dans les deux sens, trois escaliers et 23 stations. Sur 342,45 m de marche cumulée, 418 contrôles réussis, avec retour en rue. Les 354 poses de quartier, dont neuf voilures, sont présentes en rendu. Pas d’écart sur les 555 contrôles des trois moulins avec la vue de vallée commune, ni sur les 202 contrôles courts du jeu et des plans. Les ailes ne sont visibles qu’en partie depuis la fenêtre ouest du relieur. L’angle dépend de l’endroit où l’on se place et du moment de la rotation. La presse masque la vue si l’on reste au milieu de la pièce. Les contrôles portent sur les sources PC, sans mesure de fréquence ni validation en casque.
+
+## Place du tilleul · 30 décembre 2026
+
+**Question.** Retrouve-t-on à la fois le point de vue du marché, le porche en retrait et les buis éclairés sans déplacer le décor entre les plans ? Comparer les trois [vues privées de l’épisode 2 et les angles](bati.md#le-jardin-et-le-porche-de-tolbana) en Équilibré à 1 280 × 720, avec la référence à gauche. Revenir au sol à 1,67 m. Regarder les dos, les passages entre les maisons, le retour le long du quai et les raccords du marché, puis le même terrain au couchant.
+
+| Contrôle | Constat |
+| --- | --- |
+| Cadrage en 960 × 540 | 21 repères annotés. À géométrie finale identique, la cote antérieure donne une erreur quadratique pondérée par coordonnée de 10,15 px. La nouvelle donne 5,16 px. Les calculs utilisent des arrondis de dessin et des poids de 0,31 à 1,755. Les cinq points du relieur ont un poids nul. Sur ces témoins, trois croisées et le seuil restent à moins de 6 px de leur cible. L’écart du versant est de 22,75 px. Les tolérances de reprise sont propres à ce dessin. |
+| Outil | [Calage](../../outils/plateau/caler_regard.py) avec et sans décentrement, essai sur dix couples de poses synthétiques avec axe bloqué et point aberrant. La médiane des autres résidus baisse avec le seuil robuste dans les dix cas. Dix résultats de l’ancien modèle à sept paramètres sont retrouvés, huit entrées invalides rejetées. Les [points de contrôle](../../outils/plateau/alignements.json) permettent de mesurer le cadrage enregistré sans réajuster l’œil. |
+| Visibilité | Un tronc générique se superposait au modèle. Le pied et les ombres restent dans la plantation, la forme visible est portée par le verger aux trois distances. Les retours depuis le quartier et les vues lointaines à plus de 90 et 300 m montrent les raccords. Dans le contrôle, une matière étrangère ou un pied décalé font échouer chacun des trois niveaux. |
+| Sol et charpentes | 430 909 axes et 25 443 implantations. Le premier contrôle confondait les trois représentations du tronc avec les toits. Après séparation du bois et des feuilles du sujet raccordé, trois raccords vérifiés et aucun contact de charpente sur 540 voisinages et 666 proximités de couronne. La vérification finale du maillage du tilleul conserve les trois ancrages. 154 122 touffes dans 110 cases, écart d’appui maximal de 0,129 mm. Les 24 cases modifiées du semis proche restent autour du tilleul. |
+| Parcours | 36 sondes réussies avec le détour de la fontaine dans les deux sens et retour au départ. Le point de contrôle sous les lanternes était trop près du muret. Recul de 65 cm et vérification de l’appui. Les 202 contrôles communs passent. Les trois registres d’abords des moulins sont à jour, les vues depuis le fournil et le chemin de ronde du carillon passent 128 vérifications. |
+
+L’écart numérique s’applique aux coordonnées relevées dans la référence. Un recouvrement, une couleur, un changement de volume autour d’un repère ou l’effet d’un éclairage restent à juger à l’œil. Les silhouettes humaines du dessin ne font pas partie du décor. Les références et les prises de travail restent hors du dépôt public.
+
+## Moulins de Tolbana · 30 décembre 2026
+
+**Question.** Peut-on atteindre les machines, voir les trois jeux d’ailes et redescendre sans accroc dans chacune des tours ? La [méthode de reconstruction](../../outils/README.md#ouvrir-une-tour-de-meunier) sépare appuis, géométrie visible et poses des abords. La [planche de la fontaine](bati.md#du-four-au-rouet-des-moulins) ne montre pas les chambres de travail.
+
+| Contrôle | Constat sur PC |
+| --- | --- |
+| Appuis | Au premier essai, la réserve du carillon empiétait sur le gabarit au pied des marches. Après déplacement, 4 563 sondes de la géométrie des douze volées et 555 contrôles hors affichage sans écart. Vérification des nez de marche et des trémies, du sol, des portes et de la place au-dessus de la tête. |
+| Ailes | Un tour complet des voiles du moulin central coupait la toiture avant réduction du rayon de 6,4 %. Garde minimale obtenue sur l’ensemble des sommets et des trois niveaux de détail, 0,609 m au toit et 0,493 m aux souches. Au revers des ailes, 0,199 m devant le bord externe de la galerie avant application de l’échelle de la tour, soit au moins 0,175 m. L’arbre, les galets et les pilons partagent la phase de la rue. Un arrêt du vent suspend la transmission. |
+| Parcours et carte | 945 contrôles sans écart, sur 557,36 m en marche cumulée. 202,58 m au carillon, 168,95 m à l’huilerie et 185,83 m à la papeterie. Dix-neuf stations, trois entrées, trois tours complets de galerie dans chaque sens, retours par la porte et par la carte. |
+| Équilibré | 433 contrôles dans le jeu avec 102 cadres de pièce, les trois approches, seuils, premières vues et plans. 347 contrôles en pièces isolées au couchant, sans lanterne portative. Les 348 poses de rue sont retrouvées dans 269 nœuds, dont les matrices non lisibles hors affichage. Images à 1 280 × 720, sans affichage sur le bureau. |
+| Abords | Depuis l’huilerie les ailes passent devant la vue du pont, depuis la papeterie les premières maisons cachent la base du tilleul. Reprendre le panorama au prochain changement du quartier. Au pavillon, les trois passerelles des nénuphars suivaient le mauvais niveau du profil. L’abaissement de 0,93 à 0,95 m reprend les cotes des tabliers de rue. Les 54 vérifications de ce retour passent. |
+
+Sur les dix seuils déjà ouverts qui portent du feuillage en pot, le [contrôle des banques](../../outils/README.md#ouvrir-une-tour-de-meunier) relève seulement la correction d’ancrage des feuilles. Une substitution volontairement fausse est refusée. Les 454 vérifications de chargement, de carte et d’accès à ces dix lieux à 960 × 540 passent. Les vérifications portent sur la version de développement et la cohérence des vues, sans mesure de performances ni essai au casque.
+
 ## Observatoire des eaux · 30 décembre 2026
 
 **Question.** L’ouverture du pavillon conserve-t-elle la traversée de l’îlot et la vue du bassin depuis les galeries superposées ? Base `8912fbc9`. Voir les [images consultées et leurs limites](bati.md#grille-du-jardin-et-loge-vitrée), [le plan](passages.md#observatoire-des-eaux) et [les commandes](../../outils/README.md).

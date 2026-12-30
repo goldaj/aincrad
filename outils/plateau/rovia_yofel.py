@@ -6,6 +6,7 @@ from rovia_ponts import paves
 from rovia_palais import pampre, FLEURS
 from rovia_corniches import groupe
 from relief_jeu import Relief
+from rovia_huis import cadre_du_logis,battant,murs_aile,baies_aile
 
 CENTRE=point(2610.,10.,2690.)
 MARCHE="e1dfdc"
@@ -354,7 +355,12 @@ def grand_portail(o,c,p):
     h=6.779
     b=p+Y*h
     # Deux portes sculptées, ogive à plusieurs voussures et oculus supérieur.
-    verriere(o,p+v*.106,X,r,4.77,h,"493c45",BOIS)
+    vides=ogive(b+v*.106,X,r,4.77,13)
+    for premiere,suivante in zip(vides,vides[1:]):
+        o.face([b+v*.106,premiere,suivante],"493c45",BOIS)
+    o.bloc(b+Z*.022,(6.798,.222,1.083),LEAD,BOIS)
+    for j in (0,1):
+        disque(o,b+Z*(.112-.762*j)+Y*1.711,Z,1.616,.168,OR,LAITON,22)
     for t,col in [(0.,LEAD),(.361,ALBATRE),(.707,IVOIRIN),(1.061,NACRE),(1.387,ALBATRE)]:
         arc(o,b+v*(.27+.653*t),u,v,r+t,4.77+1.481*t,.312,.652,col,19)
         for s in (-1.,1.):
@@ -362,26 +368,11 @@ def grand_portail(o,c,p):
             colonne(o,q,h,.177,col,False)
             o.bloc(q+Y*.218,(.513,.438,.718),NACRE,GRÈS)
     for s in (-1.,1.):
-        q=p+u*s*r*.5+v*.181
-        o.taille_douce(q+Y*3.321,(r-.049,6.624,.209),"694239",BOIS,coupe=.063)
-        for k in range(2):
-            a=q+Y*(1.674+3.243*k)+Z*.131
-            o.taille_douce(a,(r-.544,2.939,.184),"966044",BOIS,coupe=.063)
-            o.taille_douce(a+Z*.108,(r-1.046,2.466,.094),"673d34",BOIS,coupe=.046)
-            for i in (-1.,1.):
-                o.bloc(a+X*i*1.147+Z*.161,(.071,2.617,.066),OR,LAITON)
-                o.bloc(a+Y*i*1.273+Z*.166,(2.248,.064,.076),OR,LAITON)
-            rosace(o,a+Z*.173,X,Y,.716,FER_DORE,LAITON,9)
-        t=p+X*.476*s+Y*1.713+Z*.553
-        disque(o,t,Z,.231,.11,FER_NOIR,FER,14)
-        anneau(o,t+Z*.122-Y*.148,X,Y,.18,.044,OR,LAITON,18)
-        for k in range(4):
-            q=p+u*(.235+.791*k)*s+v*.369+Y*6.491
-            disque(o,q,Z,.063,.149,OR,LAITON,10)
+        # Les vantaux s'ouvrent vers la cour. La poignée reste sur le
+        # montant mobile des deux côtés.
+        battant(o,c,p+X*s*(r-.178)+Z*.153,-X*s,r-.216,6.642,-s*1.381,.226)
     q=b+Y*1.594+Z*.409
     rose(o,q,X,1.446,9)
-    c.bloc(p+Y*3.513+Z*.43,(6.656,7.038,1.015),LEAD)
-
 
 
 def logis(g):
@@ -392,12 +383,8 @@ def logis(g):
     # Le parvis se termine au pied du grand portail, sur le même axe que la jetée.
     terrasse(o,c,p-Z*21.274,94.82,73.678,8.723)
     q=p-Z*34.922
-    o.bloc(q+Y*17.863,(35.819,35.832,62.219),ALBATRE,CHAUX)
-    c.bloc(q+Y*17.863,(35.819,35.832,62.219),NACRE)
-    for y,h,saillie,col in [(.768,1.535,.621,NACRE),(1.78,.41,.731,IVOIRIN),(12.817,.752,.669,NACRE),
-                            (13.339,.297,1.163,ALBATRE),(30.43,.471,.643,NACRE),(33.918,.844,.77,NACRE),
-                            (34.671,.519,1.273,IVOIRIN),(35.523,1.,1.41,JOINT)]:
-        o.bloc(q+Y*y,(35.831+saillie,h,62.238+saillie),col,GRÈS)
+    o.vitres=g.lot(cle,"FlaconsLogis")
+    cadre_du_logis(o,c,q)
     grand_portail(o,c,p-Z*3.823)
     toit_pentu(g,o,q+Y*35.827,X,39.792,65.561,16.217,16,TOITS[2])
     for s in (-1.,1.):
@@ -428,6 +415,7 @@ def logis(g):
             # dans les volumes de la galerie sud (Loggias004).
             c.fut(a,a+Y*36.743,2.181,1.946,ALBATRE,PLEIN,8)
         for k in range(9):
+            if s>0 and abs(k-4)<=1: continue
             b=f+X*(k-4)*1.384+Y*14.533+Z*.137*s
             pose(g,"Baie01",b,X*s,(.574,1.392,.619))
     for s in (-1.,1.):
@@ -436,8 +424,13 @@ def logis(g):
         a=q+v*17.952
         for j in range(9):
             f=a+u*(j-4)*6.566
-            pose(g,"Baie2%d"%(1 if j%4 else 0),f+Y*19.081,u,(1.267,1.141,1.))
-            pose(g,"Baie1%d"%(j%2),f+Y*9.471,u,(1.32,1.196,1.))
+            jour=(s<0 and j in (5,6)) or (s>0 and j==4)
+            if not jour:
+                pose(g,"Baie2%d"%(1 if j%4 else 0),f+Y*19.081,u,(1.267,1.141,1.))
+                pose(g,"Baie1%d"%(j%2),f+Y*9.471,u,(1.32,1.196,1.))
+            else:
+                pose(g,"Baie00",f+Y*9.471,u,(1.622,1.246,1.))
+                pose(g,"Baie21",f+Y*21.7,u,(1.267,.761,1.))
             pose(g,"Baie11",f+Y*1.937,u,(1.197,.86,.969))
             a0=f+u*3.219
             pose(g,"Meneau1",a0,u,(1.,1.532,1.613))
@@ -449,7 +442,7 @@ def logis(g):
         for x,w in [(14.178,9.592),(38.138,16.727)]:
             parapet(g,o,c,p+v*x+Z*15.291,X,w)
         parapet(g,o,c,p+v*46.931+Z*5.633,Z,17.181)
-    g.ajouter(cle,o,c)
+    g.ajouter(cle,o,c,o.vitres)
 
 
 def chapiteaux(g):
@@ -513,11 +506,8 @@ def aile(g,s):
     # Cinq niveaux, deux ailes de gabarit commun et des retours au nord.
     q=p-Z*2.84
     H=22.161
-    o.bloc(q+Y*H*.5,(21.083,H,123.511),ALBATRE,CHAUX)
-    c.bloc(q+Y*H*.5,(21.233,H,123.656),ALBATRE)
-    for j in range(6):
-        w=1.328 if j in (0,5) else .42
-        o.bloc(q+Y*4.432*j,(21.073+w,.364,123.518+w),NACRE,GRÈS)
+    o.vitres=g.lot(cle,"FlaconsAileOuest" if s<0 else "FlaconsAileEst")
+    murs_aile(o,c,q,s)
     for m in (-1.,1.):
         u=-Z*m*s
         v=u.cross(Y)
@@ -527,15 +517,20 @@ def aile(g,s):
             for j in range(5):
                 f=a+Y*(.774+j*4.432)
                 for k in (-1.,1.):
-                    pose(g,"Baie0%d"%(r.random()>.361),f+u*1.168*k,u,(.887,.979,.743))
+                    modele="Baie0%d"%(r.random()>.361)
+                    if any(abs(a.z-2690.-z)<.071 and y-.01<=.774+j*4.432<h
+                           for z,_,y,h in baies_aile(s,m<0)):continue
+                    pose(g,modele,f+u*1.168*k,u,(.887,.979,.743))
             pose(g,"Meneau%d"%(1 if i%3==0 else 0),a+u*2.876+v*.123,u,(.788,1.,.839))
-            if i%3!=0:
+            if i%3!=0 and not (m==1 and s<0 and i in (4,7,8,9,10)):
                 for k in range(3):
                     g.pose("treilles","Glycine%d"%((i+k)%5),a+u*(k-1)*1.399+Y*8.91+v*.427,
                            atan2(u.z,u.x),1.49,268)
         # Vitres saillantes et avancées qui interrompent les longues ailes.
         for j in (1,5,11,15):
-            a=b+u*(j-8.)*5.753+v*1.147
+            # Sous la charpente orientale le revers des échauguettes
+            # doit s'arrêter dans le mur, y compris au niveau de la coiffe.
+            a=b+u*(j-8.)*5.753+v*(3.25 if j in (5,11) else 1.147)
             o.fut(a-Y*.317,a+Y*16.118,3.664,3.664,ALBATRE,GRÈS,8,True,angle=pi/8)
             c.fut(a,a+Y*16.118,3.712,3.712,ALBATRE,PLEIN,8,True,angle=pi/8)
             for l in (-1,0,1):
@@ -559,7 +554,7 @@ def aile(g,s):
             for k in range(3):
                 pose(g,"Baie1%d"%(int(r.random()<.563)),a+Y*(1.726+7.61*k),u)
             pose(g,"Meneau0",a+u*2.726,u,(.839,1.151,1.137))
-    g.ajouter(cle,o,c)
+    g.ajouter(cle,o,c,o.vitres)
 
 
 
@@ -610,6 +605,7 @@ def jardin(g):
         for k in range(7):
             if s<0 and k==3: continue
             q=p+X*s*(11.918+.686*sin(k*1.666))+Z*(60.114+6.597*k)
+            if k==3:q=p+X*19.94+Z*73.12
             a=r.uniform(.716,1.042)
             cypres(g,q-Y*.148,r.uniform(0.,pi),a,k%3)
             c.fut(q,q+Y*5.122,.316,.257,NACRE)
@@ -663,6 +659,7 @@ def jardin(g):
         theta=.54+5.73*i/200.
         d=radial(theta)
         if abs(d.x)<.354 and d.z>0 or d.x<-.959: continue
+        if d.x>0. and abs(d.z)<.141: continue
         a=p+X*d.x*184.18+Z*d.z*154.
         h=t.hauteur(a.x,a.z)
         if h<-.19: continue

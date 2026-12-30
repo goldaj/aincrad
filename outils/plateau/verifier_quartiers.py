@@ -211,6 +211,26 @@ def verifier_004(art):
     for i,(x,y,z,u,v,inclinaison) in enumerate(d["poses"],501):
         if hypot(x,z)>d["rayon"] or hypot(x-u,z-v)<.1 or not 1.<=y<=99. or abs(inclinaison)>1.53:
             raise ValueError(f"Regard incorrect · {i}")
+    # Un mélange d'abscisse locale et de coordonnée du monde expédie
+    # la barque de l'autre côté du lac au milieu d'un parcours intérieur.
+    for nom,voie in d["detours"].items():
+        if len(voie)<2 or any(not isfinite(hypot(*p)) or hypot(*p)>d["rayon"] for p in voie):
+            raise ValueError(f"{nom} · détour incomplet ou sortie du disque")
+        for i,(a,b) in enumerate(zip(voie,voie[1:])):
+            if dist(a,b)>100.:
+                raise ValueError(f"{nom} · contrôler la portée de {i} à {i+1} ou ajouter un point intermédiaire")
+    chemins=d["voies"]+list(d["detours"].values())
+    for i,cotes in d["cotes_marche"].items():
+        if not 0<=int(i)<len(chemins) or any(not isfinite(y) or not 0<=int(j)<len(chemins[int(i)])
+                                             for j,y in cotes.items()):
+            raise ValueError(f"{i} · cote de passage sans appui associé")
+    coupes=lire(monde/"niveaux_rovia.json")
+    for x,y,z,*_ in d["poses"][72:74]:
+        niveaux=[n for fiche in coupes
+                 if fiche["cadre"][0]<=x<=fiche["cadre"][2] and fiche["cadre"][1]<=z<=fiche["cadre"][3]
+                 for n in fiche["coupes"] if abs(n["hauteur"]-y)<.12]
+        if len(niveaux)!=1 or not niveaux[0]["formes"][0] or not niveaux[0]["escaliers"]:
+            raise ValueError(f"Plan de palier manquant à {y}")
     verifier_galerie(monde,d)
     n=verifier_maillage(monde,"rovia",d)
     print(f"Rovia · {len(d['secteurs'])} secteurs · {n} plantations et roches · {len(d['poses'])} départs")

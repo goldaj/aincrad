@@ -38,6 +38,12 @@ RECETTES = {
     "enseignes": ("Enseignes001", "interieur_enseignes"),
     "infusions": ("Infusions001", "interieur_infusions"),
     "pavillon": ("Pavillon001", "interieur_pavillon"),
+    "carillon": ("Carillon001", "interieur_moulins"),
+    "huilerie": ("Huilerie001", "interieur_moulins"),
+    "papeterie": ("Papeterie001", "interieur_moulins"),
+    "beffroi": ("Beffroi001", "interieur_beffroi"),
+    "lueurs": ("Lueurs001", "interieur_lueurs"),
+    "reliure": ("Reliure001", "interieur_reliure"),
 }
 
 
@@ -48,6 +54,7 @@ class Interieur:
         self, identifiant, nom, rue, sortie, orientation=(0, 1), *, ambiance="pierre", altitude=850.0, recul=3.17
     ):
         self.lots = {}
+        self.passages = []
         self.plan = dict(
             format="aincrad.interieur/1",
             id=identifiant,
@@ -91,18 +98,24 @@ class Interieur:
 
     def mouvement(self, modele, position, angle, reglage, façonner, *args, **kw):
         """Une série rigide pivote autour de son origine locale, sans déplacer les appuis.
-        Réglage par pose en tours par heure, amplitude et phase en radians, axe local Z ou Y.
-        L'amplitude nulle donne une rotation continue. La pulsation signée pilote le sens.
+        Unité de cadence en tours par heure ou par tour d'ailes dans les moulins.
+        Amplitude du balancier et phase en radians, levée en mètres, rapport du galet sans unité.
         """
         tours, amplitude, phase, axe = reglage
-        if not (int(tours) == tours and tours and 0 <= amplitude <= tau and axe in ("y", "z")):
+        axes = ("z", "y", "levee", "rouleau", "cadran")
+        if not (int(tours) == tours and tours and 0 <= amplitude <= tau and axe in axes):
             raise ValueError(f"Mécanisme invalide {modele}")
+        if axe in axes[2:4]:
+            if "moulin" not in self.plan or amplitude <= 0.0:
+                raise ValueError(f"Mouvement de moulin invalide {modele}")
+            if axe == "rouleau" and int(amplitude * tours) != amplitude * tours:
+                raise ValueError(f"Retour discontinu du galet {modele}")
         nom = "Serie" + modele + "_0"
         self.serie(modele, position, angle, façonner, *args, **kw)
         pivots = self.plan.setdefault("pivots", {}).setdefault(nom, [])
         if len(pivots) + 1 != len(self.plan["series"][nom]):
             raise ValueError(f"Série mêlant poses fixes et mobiles {modele}")
-        pivots.append([tours, amplitude, phase, 1 if axe == "y" else 0])
+        pivots.append([tours, amplitude, phase, axes.index(axe)])
 
     def piece(self, x, z, l, d, nom="", *, y=0.0, etiquette=None, sol=True):
         self.plan["pieces"].append([x, z, l, d, y])
@@ -129,6 +142,10 @@ class Interieur:
         self.appuis.fut((x, y, z), (x, y + h, z), r, r, "b19568", PLEIN, n)
         if plan:
             self.plan["piliers"].append([x, z, r, y, h])
+
+    def passe_libre(self, centre, angle, largeur, hauteur, epaisseur):
+        """Conserver les cadres réellement ouverts pour les épreuves, sans nouvelle donnée en jeu."""
+        self.passages.append((centre, angle, largeur, hauteur, epaisseur))
 
     def rampe(self, depart, arrivee, largeur):
         """Les marches sont sculptées à part. Les pieds glissent sur un plan continu."""
@@ -317,16 +334,22 @@ def exemplaires(objets, plan):
                 pivots = plan["pivots"][nom]
                 if len(pivots) != len(poses):
                     raise ValueError(f"{nom} · pose sans pivot")
-                tours, amp, phase, axe_y = pivots[j]
-                o["Tours par heure"] = tours
-                o["Amplitude (rad)"] = amp
+                tours, amp, phase, mode = pivots[j]
+                o["Tours par tour d'ailes" if "moulin" in plan and mode != 4 else "Tours par heure"] = tours
+                o[("Amplitude (rad)", "Amplitude (rad)", "Course (m)", "Rapport", "Amplitude (rad)")[mode]] = amp
                 o["Phase (rad)"] = phase
-                o["Axe local du jeu"] = "Y" if axe_y else "Z"
-                depart = amp * sin(phase) if amp else phase
-                if axe_y:
-                    o.rotation_euler.z += depart
+                o["Axe local du jeu"] = ("Z", "Y", "Levée", "Galet", "Z")[mode]
+                if mode == 2:
+                    o.location.z += amp * (0.5 + 0.5 * sin(phase)) ** 2
+                elif mode == 3:
+                    if phase:
+                        raise ValueError("Phase initiale des galets exigée nulle")
                 else:
-                    o.rotation_euler.y = -depart
+                    depart = amp * sin(phase) if amp else phase
+                    if mode == 1:
+                        o.rotation_euler.z += depart
+                    else:
+                        o.rotation_euler.y = -depart
         source["Nombre d’exemplaires"] = len(poses)
 
 
@@ -347,6 +370,10 @@ def fabriquer(cle, sortie):
 
         calculer_contact(p)
     exemplaires(objets, p)
+    if piece.passages:
+        from tremies import verifier_passages
+
+        print(cle, verifier_passages(piece.passages), "sondes sur les portes intérieures", flush=True)
     if p["volees"]:
         from tremies import verifier as degagement
 
@@ -384,9 +411,16 @@ def lancer():
     args.add_argument(
         "--reperes", action="store_true", help="Resynchroniser repères et vues d’un décor inchangé"
     )
+    args.add_argument(
+        "--voisinage",
+        action="store_true",
+        help="Synchroniser seulement les poses de bâtiments et ouvrages visibles par les fenêtres",
+    )
     args.add_argument("sortie", type=Path)
     args.add_argument("cles", nargs="*", metavar="LIEU")
     a = args.parse_intermixed_args(sys.argv[sys.argv.index("--") + 1 :])
+    if a.voisinage and (a.reperes or not a.cles):
+        args.error("Donner les bâtiments à recaler, séparément des repères")
     if set(a.cles) - RECETTES.keys():
         args.error("Choisir parmi " + ", ".join(RECETTES))
     fichier = a.sortie / "jeu/monde/interieurs_001.json"
@@ -398,18 +432,26 @@ def lancer():
     if registre.get("format") != "aincrad.interieurs/1":
         raise ValueError("Format des intérieurs inconnu")
     for cle in a.cles or RECETTES:
-        if a.reperes:
+        if a.reperes or a.voisinage:
             p = registre["lieux"][cle]
             recette = importlib.import_module(RECETTES[cle][1]).construire(cle)
             recette.verifier()
             ancien, nouveau = p.copy(), recette.plan.copy()
+            champs = ("stations", "vues") if a.reperes else ("lots",)
             for plan in (ancien, nouveau):
-                for champ in ("stations", "vues", "contact"):
-                    plan.pop(champ, None)
+                plan.pop("contact", None)
+                if a.voisinage:
+                    plan["abords"] = plan["abords"].copy()
+                cible = plan["abords"] if a.voisinage else plan
+                for champ in champs:
+                    cible.pop(champ)
             if ancien != json.loads(json.dumps(nouveau, allow_nan=False)):
-                raise ValueError(f"{cle} modifié au-delà des repères, régénérer le bâtiment")
-            for champ in ("stations", "vues"):
-                p[champ] = recette.plan[champ]
+                raise ValueError(f"{cle} modifié au-delà de la sélection, régénérer le bâtiment")
+            if a.voisinage:
+                p["abords"]["lots"] = recette.plan["abords"]["lots"]
+            else:
+                for champ in champs:
+                    p[champ] = recette.plan[champ]
         else:
             registre["lieux"][cle] = fabriquer(cle, a.sortie)
     ids = [p["id"] for p in registre["lieux"].values()]

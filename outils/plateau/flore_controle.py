@@ -361,8 +361,8 @@ def verifier_appuis(jeu, lignes, genres, obstacles):
     for a, b in ((191., -3068.), (193.58, -3069.), (210.1, -3078.54), (210.08, -3067.)):
         ici = np.hypot(x[plantes]-a, z[plantes]-b) < 1.34
         exige(ici.sum() > 19 and len(np.unique(genres[plantes][ici])) >= 4, "Massif incomplet")
-    exige((np.hypot(x-193.2, z+3074.65) < .02)[genres == NOMS.index("Tilleul")].any(),
-          "Tilleul de la fontaine absent")
+    exige(np.count_nonzero((np.hypot(x-193.2, z+3074.65) < .015) & (genres == NOMS.index("Tilleul"))) == 1,
+          "Tilleul de la fontaine absent ou doublé")
     exige(plantes.sum() == sum(meta["regions"]["fontaine-tolbana"].values()),
           "Bouquets de Tolbana hors du gazon")
     margelle = (np.hypot(x-193.2,z+3074.65)<.02) & (genres==NOMS.index("Tilleul"))

@@ -66,10 +66,10 @@
     {
       "titre": "Tolbana et la forêt",
       "vues": [
-        {"id": "ombrage", "repere": "fontaine", "source": "AJ02-0015000", "titre": "La place du tilleul à Tolbana", "mode": "vol", "soir": 0, "champ": 38.241, "decentrement": 0.804, "entree": "buis_soir"},
+        {"id": "ombrage", "repere": "fontaine", "source": "AJ02-0015000", "titre": "La place du tilleul à Tolbana", "mode": "vol", "soir": 0, "champ": 40.34382, "decentrement": 0.56284, "entree": "buis_soir"},
         {"id": "huis_brun", "repere": "tolbana", "source": "AJ02-0030000", "titre": "Le porche à quatre carreaux", "mode": "marche", "soir": 0, "champ": 49.48, "decentrement": 1},
         {"id": "buis_soir", "repere": "fontaine", "source": "AJ02-0490000", "titre": "Le retour des buis à la nuit tombée", "mode": "marche", "soir": 1, "champ": 32.27, "decentrement": 0},
-        {"id": "haut_buis", "repere": "fontaine", "source": "AJ02-0490000", "titre": "La contre-allée dans le soir", "mode": "vol", "soir": 1, "entree": "buis_soir", "champ": 16.7861, "decentrement": 0},
+        {"id": "haut_buis", "repere": "fontaine", "source": "AJ02-0490000", "titre": "La contre-allée dans le soir", "mode": "vol", "soir": 1, "entree": "buis_soir", "champ": 23.59, "decentrement": 0.68127},
         {"id": "tribune", "repere": "theatre", "source": "AJ02-0137000", "titre": "Les colonnes du théâtre de Tolbana", "mode": "vol", "soir": 0, "entree": "parterre", "champ": 28.5895714, "decentrement": 0, "autre_source": "AJ02-0200000"},
         {"id": "lierre", "repere": "sylve", "source": "AJ02-0621000", "titre": "La trouée des grands hêtres", "mode": "marche", "soir": 0, "champ": 40.94, "decentrement": 0.97}
       ]

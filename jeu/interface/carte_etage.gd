@@ -20,7 +20,7 @@ static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void
 		dernier=q
 	if t.size()>1: c.draw_polyline(t,couleur,largeur,true)
 
-static func borner(c:Control,noms:Dictionary,couche:=-1) -> void:
+static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF) -> void:
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(Vector2.ZERO,c.size).grow(14.)
 	var ordre:=range(c.plan.stations.size())
@@ -28,6 +28,7 @@ static func borner(c:Control,noms:Dictionary,couche:=-1) -> void:
 		ordre.erase(c.accent)
 		ordre.append(c.accent)
 	for i:int in ordre:
+		if is_finite(altitude) and absf(c.plan.poses[i][1]-altitude)>.28: continue
 		if couche>=0 and ((int(c.plan.get("premier",501))+i) in c.plan.sous_roche)!=(couche==1): continue
 		if tout and not noms.has(i) and i!=c.accent: continue
 		var t:Array=c.plan.stations[i]
@@ -69,6 +70,8 @@ static func localiser(c:Control,i:int) -> void:
 	var regard:=Vector2(pose[0],pose[2])
 	c.pas=maxf(148.,objectif.distance_to(regard)*1.62)/c.size.y
 	c.centre=objectif.lerp(regard,.5)
+	if c.plan.has("releves") and not preload("res://interface/plan_logis.gd").choisir(c).is_empty():
+		c.pas=54./c.size.y
 	c.queue_redraw()
 
 static func _marquer(b:Button,actif:bool) -> void:
@@ -163,6 +166,8 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 	if dedans:
 		localiser(c,premier)
 		c.centre=c.ici
+		if c.plan.has("releves") and not preload("res://interface/plan_logis.gd").choisir(c).is_empty():
+			c.pas=54./c.size.y
 		zoom.text="Vue plateau"
 	m._label(m.panneau,"Choisis un lieu pour t’y rendre",644,564,395,37,16,OR,m.gras)
 	m._label(m.panneau,"E   Franchir le seuil     •     Tab   Changer de lieu     •     M   Fermer",39,662,608,36,15,CLAIR)

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded;
 #include "res://rendu/air.gdshaderinc"
+#include "res://plateau/brumes_rovia.gdshaderinc"
 // Verre soufflé et vitraux dans un lot distinct des montures opaques.
 // La lumière rasante se calcule dans le repère de l'œil, sans dupliquer
 // le rendu de la place pour chaque fiole ni décaler les rayons en stéréo.
@@ -25,5 +26,11 @@ void fragment() {
 	vec3 eclairage=(ciel*(clarte+ligne*.363)+vec3(1.,.923,.792)*eclat)*(.77-soir*.29);
 	ALBEDO=clamp(couche*(.77+.216*fil+.571*levre-.292*soir)+eclairage,vec3(.01),vec3(1.71));
 	ALPHA=clamp(.399+bord*.429+ligne*.213+fil*.061+eclat*.563,.33,.932);
-	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	// Le verre plan des ailes laisse passer le paysage du même œil.
+	// L'angle rasant accroît le reflet sans décaler le dessin du rivage.
+	if (abs(UV2.x-6.)<.1) {
+		ALBEDO=mix(couche,ciel,.671)+eclairage*.378;
+		ALPHA=.043+.367*bord+.065*ligne+.047*eclat;
+	}
+	FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,air_du_plateau(monde,CAMERA_POSITION_WORLD));
 }

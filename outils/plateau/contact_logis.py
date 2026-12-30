@@ -13,7 +13,7 @@ def preparer(plan, resolution=14.0):
     import numpy as np
 
     niveaux = sorted({y for x, z, w, p, y in plan["pieces"]})
-    if not 0 < len(niveaux) <= 4:
+    if not 0 < len(niveaux) <= 8:
         raise ValueError(f"{plan['nom']} possède {len(niveaux)} sols distincts, choisir les niveaux à projeter")
     x0 = min(x - w * 0.5 for x, z, w, p, y in plan["pieces"]) - 0.392
     z0 = min(z - p * 0.5 for x, z, w, p, y in plan["pieces"]) - 0.392

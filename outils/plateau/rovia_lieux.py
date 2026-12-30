@@ -264,6 +264,205 @@ def salons_du_lac(d):
         d["sondes"][nom]=11.08
 
 
+def escalier_de_yofel(d):
+    def p(x,z,y=33.708):
+        return 2610.+x,y,2690.+z
+    halte(d,"tableau_lac","Le grand escalier",
+          "Le tapis rouge rejoint les deux portes de la galerie. La toile du lac est suspendue entre elles. Le passage latéral revient vers la jetée.",
+          p(0.,-46.551),p(.0,-54.39,.264),"Progressive 3 · L029 et extrapolation")
+    d["detours"]["grand_escalier"]=trace([p(.0,z) for z in (
+        10.461,1.671,-4.918,-7.411,-12.178,-19.515,-21.055,-28.392,-29.932,
+        -37.269,-38.809,-46.146,-46.551,-49.74,-52.25)])
+    d["sondes"]["grand_escalier"]=19.403
+    d["detours"]["tableau_lac"]=trace([p(x,z) for x,z in (
+        (0.,-48.717),(6.756,-48.717),(6.756,-52.195),(6.756,-55.13),
+        (6.756,-59.616),(0.,-59.616),(-6.756,-59.616),(-6.756,-54.112),
+        (-6.756,-48.719),(.0,-48.717))])
+    d["sondes"]["tableau_lac"]=34.513
+    d["detours"]["tour_galerie"]=trace([p(x,z) for x,z in (
+        (.0,-48.717),(13.69,-48.717),(13.69,-34.922),(13.69,-26.231),
+        (13.69,-8.32),(0.,-8.32),(0.,-5.973),(0.,-8.32),(-13.69,-8.32),
+        (-13.69,-21.79),(-13.69,-28.356),(-15.775,-28.356),(-13.69,-28.356),
+        (-13.69,-48.717),(.0,-48.717))])
+    d["sondes"]["tour_galerie"]=34.486
+    d["cotes_marche"]={}
+    cotes(d,"grand_escalier",{0:18.41,3:18.448,5:22.263,7:26.078,9:29.893,
+                              11:33.708,12:33.708,14:33.708})
+    cotes(d,"tableau_lac",33.708)
+    cotes(d,"tour_galerie",33.708)
+    d["detours"]["cabinet"]=trace([p(x,z) for x,z in (
+        (6.756,-54.863),(6.756,-59.616),(9.728,-59.616),(10.576,-59.616),
+        (11.946,-59.616),(13.914,-59.214),(13.89,-59.484),(13.92,-59.123),
+        (15.556,-59.772),(15.541,-59.308),(13.876,-59.399),(6.756,-59.616),
+        (-11.149,-59.616),(-11.149,-57.646),(-14.351,-57.646),(-14.397,-58.327))])
+    d["sondes"]["cabinet"]=34.588
+    cotes(d,"cabinet",33.708)
+
+
+def cotes(d,nom,hauteurs):
+    """Appuis visés sur des itinéraires dont les niveaux se superposent."""
+    chemin=d["detours"][nom]
+    n=len(d["voies"])+list(d["detours"]).index(nom)
+    valeurs=hauteurs if isinstance(hauteurs,dict) else dict.fromkeys(range(len(chemin)),hauteurs)
+    if not valeurs or min(valeurs)<0 or max(valeurs)>=len(chemin):
+        raise ValueError(f"Sonde hors parcours · {nom}")
+    d["cotes_marche"][str(n)]={str(i):float(h) for i,h in valeurs.items()}
+
+
+PALIERS_EST=[(84.534,120.,10.14),(130.,140.,9.161),(148.,154.,7.534),
+             (164.,173.,5.617),(183.,194.116,3.542)]
+
+
+def miroirs(d):
+    def p(x,z,y):return 2610.+x,y,2690.+z
+    halte(d,"miroirs","Miroirs du levant",
+          "Deux toits de cuivre marquent l’embarcadère. Les nénuphars colorent les cinq bassins de l’aile orientale.",
+          p(211.28,.0,1.281),p(96.,.0,.141))
+    trajet=[p(x,81.714,10.14) for x in (39.724,48.,65.,79.154,87.43)]
+    trajet.extend(p(87.43,z,10.14) for z in (74.113,62.386,51.42,42.115,30.,17.811,9.137))
+    for j,(a,b,y) in enumerate(PALIERS_EST):
+        if j:trajet.append(p(a,9.137,y))
+        trajet.append(p(b,9.137,y))
+    trajet.extend([p(205.9,9.137,1.281),p(211.28,9.137,1.281),
+                    p(211.28,.0,1.281),p(211.28,-9.137,1.281),p(205.9,-9.137,1.281)])
+    trajet.extend((x,y,2690.-9.137) for x,y,z in reversed(trajet[11:21]))
+    trajet.extend([p(87.43,.0,10.14),p(91.113,.0,10.14)])
+    d["detours"]["miroirs"]=trace(trajet)
+    d["sondes"]["miroirs"]=11.05
+    cotes(d,"miroirs",dict(enumerate(y for x,y,z in trajet)))
+    d["detours"]["gloriette"]=trace([p(x,-9.137,.0) for x in
+                                      (226.,219.995,217.75,216.487,215.28,211.28)])
+    cotes(d,"gloriette",{0:1.,1:1.,2:1.134,3:1.281,4:1.281,5:1.281})
+
+
+# Les douze adresses du plan occupent un dodécagone. La seule coupure
+# dans le chemin de service est le passage de la barque au sud-ouest.
+PÊCHERIE=(3510.,-1120.)
+QUAI_VIVIERS=1.714
+PORCHE_VIVIERS=1.36
+RAYON_VIVIERS=33.12
+ANGLE_PASSE=pi*.75
+PLANCHER_FUMOIR=5.478
+ESCALIER_FUMOIR=((-6.512,-4.132,PORCHE_VIVIERS),(2.176,-4.132,PLANCHER_FUMOIR))
+
+
+def claie(i,x,z,h=QUAI_VIVIERS):
+    """Repère des façades tournées vers l'auberge. z avance vers le centre."""
+    a=i*pi/6.
+    return (PÊCHERIE[0]+cos(a)*(RAYON_VIVIERS-z)-sin(a)*x,
+            h,PÊCHERIE[1]+sin(a)*(RAYON_VIVIERS-z)+cos(a)*x)
+
+
+def bassin_central(x,z,h=PORCHE_VIVIERS):
+    return PÊCHERIE[0]+x,h,PÊCHERIE[1]+z
+
+
+def ponts_des_viviers():
+    for i,dist0 in [(0,11.233),(3,9.568),(6,11.233),(9,9.568)]:
+        yield i,claie(i,0.,RAYON_VIVIERS-dist0,PORCHE_VIVIERS),claie(i,.0,8.018)
+
+
+def vers_viviers(d):
+    def passe(r,h=1.): return bassin_central(cos(ANGLE_PASSE)*r,sin(ANGLE_PASSE)*r,h)
+    voie=d["voies"][16]
+    # Arriver sur la bissectrice. Ne pas couper les flotteurs de l'une
+    # ou l'autre cabane en approchant obliquement depuis le méandre.
+    voie[:]=voie[:voie.index([3457.84,-1074.06])+1]+trace(
+        [passe(r) for r in (55.,43.,34.5,26.1,19.422)]
+        +[bassin_central(-10.079,13.251,1.),bassin_central(-10.079,11.47,1.122),
+          bassin_central(-10.079,9.576),bassin_central(-9.061,8.29),
+          bassin_central(-9.061,.0),bassin_central(.0,.0)])
+    d["poses"][32]=[3510.,1.36,-1120.,3544.357,-1120.,.071]
+    halte(d,"passe_filets","À fleur d’eau",
+          "Entre les deux maisons, la passe sud-ouest laisse juste assez d’eau pour une barque. Une cale basse donne sur la table commune.",
+          passe(53.149),bassin_central(5.41,-5.41,.109))
+    halte(d,"croisillons","Les carrelets",
+          "La grande perche monte au-dessus des nasses. Des câbles tendus entre les potences soutiennent les filets carrés.",
+          claie(7,7.437,-20.264,3.246),claie(7,-.107,-21.529,-.151))
+    halte(d,"douze_toits","Douze toits",
+          "De ce côté de l’auberge, les pignons de la rive donnent leur couleur aux reflets. Une passerelle conduit aux viviers.",
+          bassin_central(-7.037,-7.612),claie(10,.0,-3.,.076))
+    # Au pied de chaque pignon, vérifier les deux extrémités du platelage.
+    rue=[]
+    for i in list(range(5,12))+list(range(5)):
+        for x in (-4.882,.0,4.882): rue.append(claie(i,x,6.326))
+    d["detours"]["douze_toits"]=trace(rue)
+    cotes(d,"douze_toits",QUAI_VIVIERS)
+    for i,a,b in ponts_des_viviers():
+        nom="cale_%02d"%i
+        u,v=(a[0]-3510.)*.65,(a[2]+1120.)*.65
+        d["detours"][nom]=trace([bassin_central(0.,0.),bassin_central(u,v),a,b,claie(i,0.,6.326)])
+        cotes(d,nom,{0:PORCHE_VIVIERS,1:PORCHE_VIVIERS,2:PORCHE_VIVIERS,
+                     3:QUAI_VIVIERS,4:QUAI_VIVIERS})
+    for i in (1,7,10):
+        nom="carrelet_%02d"%i
+        d["detours"][nom]=trace([claie(i,x,z) for x,z in (
+            (.0,6.326),(.0,4.217),(.0,2.77),(.0,.0),(.0,-3.982),(.0,-5.918),
+            (.0,-9.278),(.0,-12.293),(1.187,-14.876),(1.187,-16.418))])
+        cotes(d,nom,{0:QUAI_VIVIERS,1:QUAI_VIVIERS,3:QUAI_VIVIERS,4:QUAI_VIVIERS,
+                     8:QUAI_VIVIERS,9:QUAI_VIVIERS})
+        if i==7:
+            d["detours"][nom].extend(trace([claie(7,x,z,haut) for x,z,haut in [
+                (1.041,-13.927,1.714),(3.177,-13.927,1.714),(6.14,-13.927,3.246),
+                (7.874,-13.927,3.246),(7.833,-17.937,3.246),(7.437,-20.264,3.246)]]))
+            cotes(d,nom,{j:1.714 if j<12 else 3.246 for j in (0,1,3,4,8,9,10,11,12,13,14,15)})
+    d["detours"]["hall_fumoir"]=trace([bassin_central(x,z) for x,z in (
+        (-9.061,.0),(-9.061,-6.414),(-7.037,-7.612),(.0,-7.612),(8.934,-7.612),
+        (9.267,.0),(9.267,7.297),(.0,7.534),(-9.061,7.534),(-9.061,.0))])
+    cotes(d,"hall_fumoir",PORCHE_VIVIERS)
+
+    a,b=ESCALIER_FUMOIR
+    d["detours"]["balcon_des_bouees"]=trace([bassin_central(-9.061,.0),bassin_central(-9.061,-4.132),
+        bassin_central(*a),bassin_central(*b),bassin_central(4.567,b[1]),
+        bassin_central(4.567,-1.741),bassin_central(1.158,-1.741),
+        bassin_central(-3.571,-1.741),bassin_central(-5.914,-1.741),
+        bassin_central(-5.914,3.966),bassin_central(-1.618,4.269)])
+    cotes(d,"balcon_des_bouees",{i:PORCHE_VIVIERS if i<3 else PLANCHER_FUMOIR for i in range(11)})
+    halte(d,"bouees","La tribune aux bouées",
+          "Au-dessus de la table, les flotteurs de verre filtrent la lumière. Une rampe ajourée borde la tribune.",
+          bassin_central(-1.618,4.269,PLANCHER_FUMOIR),claie(4,-4.53,3.668,-.071))
+    d["detours"]["passe_des_viviers"]=voie[-13:]
+    cotes(d,"passe_des_viviers",{0:1.,4:1.,6:1.,10:PORCHE_VIVIERS,11:PORCHE_VIVIERS,12:PORCHE_VIVIERS})
+
+
+def ailes_du_lac(d):
+    def p(s,x,z,y):
+        return 2610.+s*x,y,2690.+z
+    halte(d,"verriere_du_lac","La baie du séjour",
+          "Le salon relie deux chambres au quatrième niveau de l’aile est. La table est dressée de l’autre côté du jardin, au deuxième niveau.",
+          p(1,63.996,.041,23.436),p(1,93.997,.041,-.137),"Progressive 3 · L018 et extrapolation")
+    for s,nom in [(-1,"couvert"),(1,"chambres_du_lac")]:
+        ligne=[(.0,81.714),(20.41,81.714),(39.724,81.714),(39.724,60.),
+               (39.724,34.162),(39.724,28.8015),(44.99,28.8015),(46.866,28.8015),
+               (50.,28.8015),(54.,28.8015),(54.,26.581),(54.,16.743)]
+        h={i:10.14 for i in range(11)}
+        if s>0:
+            ligne.extend([(54.,14.924),(60.387,14.924),(60.387,16.743),(60.387,26.581),
+                          (60.387,28.417),(54.,28.417),(54.,26.581),(54.,16.743)])
+            h.update(dict.fromkeys(range(11,15),14.572))
+            h.update(dict.fromkeys(range(15,19),19.004))
+        debut=len(ligne)-1
+        ligne.extend([(54.,13.4),(54.,10.729),(54.,7.14)])
+        if s<0:
+            ligne.extend([(54.,.0),(54.,-9.),(54.,-21.832),(54.,-27.76),
+                          (57.4,-30.58),(60.615,-30.58),(60.615,-21.93),
+                          (60.615,-11.71),(60.615,-4.59),(60.615,3.876),(57.4,4.267)])
+        else:
+            ligne.extend([(54.,-3.617),(54.,-8.178),(52.27,-8.178),(52.27,-13.674),
+                          (52.27,-18.988),(52.27,-25.23),(52.27,-30.),(52.27,-8.178),
+                          (61.794,-8.178),(61.794,-13.674),(61.794,-18.988),(61.794,-25.23),
+                          (61.794,-30.),(61.794,-8.178),(64.78,-8.178),(64.78,.364),(63.996,.041)])
+        h.update(dict.fromkeys(range(debut,len(ligne)),14.572 if s<0 else 23.436))
+        d["detours"][nom]=trace([p(s,x,z,h[i]) for i,(x,z) in enumerate(ligne)])
+        d["sondes"][nom]=11.172
+        cotes(d,nom,h)
+    d["detours"]["sejour"]=trace([p(1,x,z,23.436) for x,z in (
+        (63.996,.041),(64.255,5.213),(61.387,5.638),(56.233,5.684),
+        (54.964,1.161),(54.981,-3.583),(59.877,-4.178),(63.816,-4.178),(63.996,.041))])
+    d["sondes"]["sejour"]=24.168
+    cotes(d,"sejour",23.436)
+
+
 def au_village(d):
     # Le chemin de la carte passe par le centre du puits. Dans le jeu
     # les dalles le contournent par le sud en suivant le bord de la margelle.
@@ -300,6 +499,13 @@ def au_village(d):
         _,x,z,_,_,a=d["batiments"][i]
         d["detours"][cle]=[q(u,v) for u,v in points]
         d["sondes"][cle]=21.26
+
+
+class Detours(dict):
+    """Le numéro d'un chemin dépend de sa place dans l'ordre des relevés."""
+    def __setitem__(self,cle,valeur):
+        if cle in self: raise ValueError(f"Nom de détour déjà employé · {cle}")
+        super().__setitem__(cle,valeur)
 
 
 def completer(d):
@@ -341,8 +547,8 @@ def completer(d):
     d["voies"][14]=[[1342.,-2908.427],[1347.793,-2910.49],[1349.47,-2911.797],*v[v.index([1357.,-2912.]):]]
     d["voies"][20]=[[963.,-2766.],[963.,-2722.],[963.,-2707.],[961.81,-2699.],
                     [961.81,-2694.],[961.81,-2688.69],[961.81,-2685.],[961.81,-2683.]]
-    d["detours"]={"balcon":[[round(x,4),round(z,4)] for x,y,z in
-                             [vire(j/72.) for j in range(73)]+[VIRE]]}
+    d["detours"]=Detours(balcon=[[round(x,4),round(z,4)] for x,y,z in
+                             [vire(j/72.) for j in range(73)]+[VIRE]])
     quai_usco(d)
     d["poses"][25]=[2610.,10.14,2759.562,2610.,2682.,.267]
     d["poses"][26]=[2610.,1.431,2911.863,2610.,2687.,.06]
@@ -384,6 +590,10 @@ def completer(d):
     salons_du_lac(d)
     d["detours"]["greve"]=[[1892.25,float(z)] for z in range(2631,2830,9)]
     d["sondes"]["greve"]=2.199
+    escalier_de_yofel(d)
+    ailes_du_lac(d)
+    miroirs(d)
+    vers_viviers(d)
     for k in (0,4):
         vus=set()
         for station in d["stations"]:

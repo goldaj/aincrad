@@ -20,13 +20,17 @@ from terrain import Terrain, N, ORIGINE, PAS, triangle as cote_eau
 from surfaces import surfaces
 
 
-def lire(path):
+def lire(path, *, matieres=None):
     for nom, pts, idx, nature in surfaces(path):
         if nom.split("_")[0] in ("Serre", "Oratoire", "Palais", "Eglise", "Basilique", "Horloge"):
             # UV2.x = type de surface. La vitre 6 projette des pièces de
             # maisons. Les grandes baies de ces édifices n’en reçoivent pas.
             if np.any(np.isclose(nature, 6.0)):
                 raise ValueError(f"{nom} · pièce d’habitation dans une baie monumentale")
+        # Les contrôles d'un assemblage mixte peuvent demander les matières
+        # de quelques prototypes, sans charger celles de toutes les banques.
+        if matieres is not None and nom in matieres:
+            matieres[nom] = nature[idx]
         triangles = pts[idx]
         yield nom, (triangles.min(axis=1), triangles.max(axis=1), triangles)
 

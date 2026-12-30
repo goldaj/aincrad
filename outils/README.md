@@ -148,13 +148,13 @@ Les [déplacements](plateau/verifier_acces_001.gd) et les cadrages se donnent da
 Depuis une copie Git propre au chantier, dans PowerShell, indiquer les chemins de Blender et de Godot de l’atelier. L’absence de nom de lieu reconstruit toutes les pièces. Pour une retouche, ne passer que les clés concernées.
 
 ```powershell
-& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie auberge armurerie occasion horloger boulanger drapier potier libraire primeur cuivres epices enseignes infusions pavillon
+& $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieurs_001_blender.py -- . palais douves eglise ferme grange ecurie auberge armurerie occasion horloger boulanger drapier potier libraire primeur cuivres epices enseignes infusions pavillon carillon huilerie papeterie beffroi lueurs reliure
 & $blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/seuils_001_blender.py -- .
 & $godot --headless --path jeu --xr-mode off --audio-driver Dummy --import
 $prises = (Resolve-Path outils/plateau/controle_interieurs_001.gd).Path
 $acces = (Resolve-Path outils/plateau/verifier_acces_001.gd).Path
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon --profils=2
-& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon --cadre=tout
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --script $prises -- --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon,carillon,huilerie,papeterie,beffroi,lueurs,reliure --profils=2
+& $godot --headless --path jeu --xr-mode off --audio-driver Dummy --fixed-fps 30 --script $acces -- --jouer --lieu=palais,douves,eglise,ferme,grange,ecurie,auberge,armurerie,occasion,horloger,boulanger,drapier,potier,libraire,primeur,cuivres,epices,enseignes,infusions,pavillon,carillon,huilerie,papeterie,beffroi,lueurs,reliure --cadre=tout
 ```
 
 [Contrôle local](plateau/controle_interieurs_001.gd) et [accès dans le jeu](plateau/verifier_acces_001.gd) partagent les mêmes mesures. Le premier vérifie le contact au sol, le dégagement de la tête et le passage de la capsule du joueur sur chaque volée à intervalles de 14,5 cm au plus. Le second active les boutons de la carte, E, la mini-carte, la lanterne et le vol, puis fait marcher la capsule dans les deux sens et contrôle la libération de la pièce. L’option `--court` du second omet la marche. Examiner aussi la sortie d’erreur. Le code de sortie de l’éditeur seul ne suffit pas pour l’import. Pour les images, appliquer les [règles d’essai en arrière-plan](#essais-windows-en-arrière-plan), choisir un bureau non interactif, retirer `--headless` et ajouter `--sortie=D:/Codex/tmp/…` après `--`. `--vues=bornes,chambre` restreint le premier banc, `--cadre=bornes,chambre` le second. Garder les prises temporaires hors Git.
@@ -162,6 +162,18 @@ $acces = (Resolve-Path outils/plateau/verifier_acces_001.gd).Path
 Si seuls les repères et les vues changent, l’option `--reperes` après le chemin de sortie de Blender resynchronise le plan, par exemple `-- . --reperes ferme grange`. Elle refuse un écart sur les autres champs du plan structurel. Une modification visuelle, même sans effet sur les appuis, demande toujours de régénérer les maillages.
 
 **Régler une perspective.** Le [calage de caméra](plateau/caler_regard.py) ajuste localement position, lacet, inclinaison, focale et roulis aux points 3D repérés sur une planche fournie. `python outils/plateau/caler_regard.py reperes.json --detail` lit un objet par vue. Les clés `cadre`, `camera`, `bornes` et `points` sont précisées dans l’aide. Une paire de bornes identiques verrouille une valeur. Au moins un relevé de plus que d’inconnues facilite le contrôle. Commencer par les lignes de fuite, puis les angles du seuil, les bases des piles ou les bords d’une table. Garder le résultat métrique dans la recette après examen à gauche du plan d’origine et à droite du rendu en jeu. La moyenne quadratique pondérée en pixels mesure l’accord des repères choisis. Elle ne juge pas les matières et ne démontre ni les dimensions d’origine ni l’accès réel à la vue.
+
+La forme `[x,y,z,lacet,site,champ,roulis,décentrement]` décrit une prise décentrée de rue. Préciser aussi la huitième paire de bornes entre 0 et 1. La forme à sept paramètres reste utilisable pour les prises d’intérieur. Pour chaque point, saisir les trois positions mondiales puis les deux coordonnées du dessin, en pixels depuis le haut gauche. Une seule des deux coordonnées d’image peut rester inconnue. Le sixième nombre facultatif est le poids. Un zéro met de côté un témoin indépendant du réglage. `robustesse` en pixels limite l’influence d’une mesure isolée pendant le calcul. Le bilan conserve les écarts pondérés d’origine.
+
+Trois commandes contrôlent des choses différentes.
+
+```powershell
+python outils/plateau/caler_regard.py outils/plateau/alignements.json --detail --verifier
+python outils/plateau/caler_regard.py outils/plateau/alignements.json --axes outils/plateau --verifier
+python outils/plateau/preparer_regards.py
+```
+
+La première recalcule une position. La deuxième lit le champ, le décentrement et les coordonnées déjà retenues sans les réajuster. Les deux vérifient `tolerance` sur l’erreur quadratique pondérée par coordonnée et `limite_temoins` sur la plus grande distance non pondérée d’un témoin à sa cible. Pour une nouvelle vue, noter dans [le relevé](plateau/alignements.json) la taille originale du cadre, la source, les points et leurs noms dans le même ordre. Actualiser les coordonnées 3D quand la géométrie change. Une nouvelle cible nécessite un nouveau relevé du dessin. La troisième commande vérifie le lien avec les repères de carte. Revoir enfin la scène en jeu aux angles accessibles. Les fichiers d’atelier ne créent aucun mode de jeu supplémentaire.
 
 **Techniques reprises.** Le [maillage indexé de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) éclaire la séparation des normales et des coordonnées de texture. Les [matériaux 3D](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) motivent le choix de surfaces opaques pour les baies et les lettres. La [matière spatiale](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) porte les veines et les reflets en coordonnées locales. L’[environnement](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) adoucit le changement de lumière dans la porte blanche. Les guides du [chargement en arrière-plan](https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html) et des [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) servent à séparer les porches du volume intérieur et la surface visible de la rampe continue.
 
@@ -188,6 +200,28 @@ $poses = (Resolve-Path outils/plateau/points_de_vue.gd).Path
 `--pavillon` parcourt dix-sept axes droits, trois diagonales et l’approche du monte-charge. Chaque trajet se fait dans les deux sens avec la capsule du jeu. L’outil contrôle la présence du porche et sa restitution après retour sur la place. Vérifier la salle séparément avec `--lieu=pavillon`. Pour les deux regards aériens de la ville à plusieurs kilomètres, indiquer la portée en même temps que le profil du rendu.
 
 Avec des abords étendus (`panorama`), le [contrôle des intérieurs](plateau/controle_interieurs_001.gd) décompte les occurrences sans affichage. Pour contrôler chaque transformation des `MultiMesh` et les écarts de position, lancer aussi le contrôle **avec rendu**. Les totaux séparent les matrices qui restent à vérifier. Le ciel de la salle isolée reste procédural. Contrôler le ciel de la rue avec le [jeu complet](plateau/verifier_acces_001.gd), en mode graphique. La prise utilise Équilibré et accepte `--soir=1 --sans-lanterne`. Employer un profil de travail hors des préférences du joueur.
+
+### Raccorder plusieurs portes sur une même façade
+
+Pour les clés `beffroi lueurs reliure`, [le relevé](plateau/releve_baies.py) rejoue le constructeur de rue en enregistrant chaque appel à `baie` par `relever_baie`. Choisir un seuil unique. Distinguer les longueurs des trois axes et les directions unitaires comme dans le [tutoriel Godot sur les transformations](https://docs.godotengine.org/en/stable/tutorials/3d/using_transforms.html). Orienter les autres baies depuis ce seuil. [La doublure intérieure](plateau/parements_logis.py) découpe les murs et contrôle qu’une baie ne soit ni perdue ni affectée à deux parois. Refaire le relevé si un mur oblique rend l’association ambiguë. [Les maisons du tilleul](plateau/logis_tilleul.py) donnent trois exemples, dont une porte d’angle sur un porche en retrait. La façade fournit déjà les portes, inutile de superposer de nouveaux porches.
+
+Quand une ouverture donne sur un ensemble animé, vérifier son mouvement depuis la pièce et le dehors. La [vue de la vallée](plateau/vue_vallee.py) associe les ailes à leurs tours indépendamment de la présence d’un mécanisme dans la maison. Un changement de position des ailes demande de reconstruire les maisons concernées. Pour retoucher uniquement les stations et cadrages, `--reperes` suffit.
+
+Enregistrer les ouvertures de pièce à pièce dans `d.passe_libre` comme dans [charpente_logis](plateau/charpente_logis.py). [Le contrôle des passages](plateau/tremies.py) s’exécute après la pose des exemplaires. Il cherche une saillie dans l’ouverture jusqu’à 2,07 m de haut, par rayons verticaux et transversaux. Les fenêtres, les battants de rue et la marge des chambranles restent hors de ce sondage. Contrôler aussi les deux faces en marchant.
+
+### Ouvrir une tour de meunier
+
+Les clés `carillon huilerie papeterie` reconstruisent les trois [moulins de Tolbana](../docs/plateau/passages.md#moulins-de-tolbana). Le [colimaçon](plateau/colimacon.py) produit les marches, les ouvertures et les segments du plan à partir des mêmes rayons. Renseigner les hauteurs **avant** mise à l’échelle. Limiter les niveaux de l’atlas de contact à huit. Le contrôle automatique réalise les quatre montées, le tour de chaque galerie dans les deux sens et les descentes. `--cadre=tout` contrôle également le point de vue et l’arrêt par vent nul. Le script de pièce ajoute la clé du lieu devant le nom du cadre lorsqu’il traite plusieurs bâtiments dans la même passe.
+
+Pour l’[entraînement](../jeu/plateau/interieurs_001.gd), la phase de référence est celle des voiles du modèle de rue avec son déphasage de pose. Les tours par tour d’ailes concernent les axes, galets et pilons. Conserver un nombre entier de cycles par tour complet pour franchir zéro sans saut. Les cadrans restent en tours par heure. Vérifier la garde au toit et aux souches sur **tous** les sommets des voiles à chacun des trois niveaux de détail. Vérifier en rendu les trois jeux de voiles vus depuis les fenêtres. Reprendre `vers_place` et `passerelle` depuis la coursive, puis contrôler le pied du talus au revers de chaque moulin.
+
+Pour une correction limitée aux matrices de rue, `-- . --voisinage pavillon` réécrit seulement `abords.lots` du lieu demandé. Le script compare le reste du plan structurel hors atlas de contact, refuse un autre changement et ne régénère aucun maillage. Cette option ne convient pas à une nouvelle géométrie, à un changement de sol, d’implantation du seuil, de contact ou d’orientation des ailes.
+
+En cas de correction de la prise au vent, comparer aussi les valeurs du second canal de coordonnées. L’exemple ci-dessous doit retrouver **uniquement** le changement du couple (46, 0) en (46, 14) dans le fichier glTF, après inversion du second axe à l’export. La géométrie et les appuis restent comparés. Employer la révision Git de référence du lot à vérifier.
+
+```powershell
+python -B outils/audit/banques.py jeu/art/seuils_001/auberge.glb --depuis 15d22d97 --attendus Rue_auberge_0 --changer-uv2 46 0 46 14
+```
 
 ### Construire autour d’une cour existante
 
@@ -302,6 +336,15 @@ et les endroits vides. Les reprises se font dans le relief ou dans les
 sources des volumes. Les tests de parcours restent nécessaires pour
 franchir les raccords dans les deux sens.
 
+Sur les lieux à plusieurs niveaux, `cotes_marche` donne les altitudes à retrouver sur les points du chemin en mètres, dans les deux sens. La sonde de départ évite de placer la capsule sur le toit. Le contrôle `--angle=chemin,point,cap,inclinaison,sens` se déclenche pendant la marche, à l’appui du joueur. Les indices du chemin et du point commencent à zéro. Le cap part du nord vers l’est, en degrés. Une inclinaison positive relève les yeux. Le sens facultatif vaut 0 à l’aller, 1 au retour. Répéter l’argument pour plusieurs prises. Toute prise demandée mais manquée invalide l’essai. À la fenêtre orientale du séjour, `--balcon` répète la prise de l’autre côté de la vitre en vol, aux mêmes hauteur et direction.
+
+```powershell
+python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" --delai 7200 -- --rovia --album --trajets --voies=48,50,51 --angle=48,2,0,19 --angle=50,6,180,-8 --angle=51,5,0,-13
+python -B outils/horunka/controle_isole.py $jeu "$essai\chateau" --delai 7200 -- --rovia --album --vues=573,574 --carte --balcon --vol
+```
+
+[Les coupes intérieures](plateau/niveaux_plan.py) sont calculées avec les emprises. Chaque escalier reprend ses extrémités dans le même tableau que le test à pied. Lire la carte locale et la miniature aux paliers et en descendant. Une pièce dessinée sur le mauvais niveau, une porte invisible, une table gommée par un anneau intérieur ou un obstacle absent du plan demandent un nouvel examen du volume et de sa coupe. Le contrôle de matière de la [fabrique](plateau/fabrique_blender.py) détecte aussi les attributs de feuillage sur un tissu du 004. Les broderies doivent rester immobiles sur les pages, les coussins et les tapis.
+
 ## Essais Windows en arrière-plan
 
 Le [lanceur régional](plateau/visites_002.py) peut tester le 004 sur
@@ -317,6 +360,10 @@ python -B outils/plateau/visites_002.py $jeu "$essai\tours" --seulement continu_
 - `barque` franchit la porte dans les deux sens. `canaux` exige l’appui,
   le regard et le plan de **chaque** départ inscrit. `escales` ajoute
   le vol et le retour au sol, la halte et les changements de couche.
+  Dans les [viviers](../docs/plateau/passages.md#les-viviers-des-collines),
+  ajouter au contrôle isolé `--rovia --album --vues=577 --carrelets` pour
+  photographier les trois positions du filet. La course de chacun des trois
+  treuils doit garder le câble de la bonne longueur et le moyeu sur son axe.
 - `conduits` joue toutes les voies, puis chaque détour, dans les deux sens.
   Le contrôle suit les nouveaux tracés du jeu sans modifier la série.
   `refuges` passe dans les deux salles. `granit` monte et redescend les

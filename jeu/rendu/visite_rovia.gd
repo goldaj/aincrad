@@ -107,6 +107,10 @@ func _poses(ids:Array) -> void:
 		_ok(passages.salle==precedent and passages.plateau()==4 and canaux.galerie.dedans==abri and charge and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
 		_ligne_de_vue()
+		if id in [573,574]:
+			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
+		if id in [533,577,578,579]:
+			_ok(canaux.abrite(actuel)==(id in [533,579]) and canaux.sol(actuel)=="bois","platelage")
 		if id in [561,563,564,565]:
 			_ok(canaux.abrite(actuel)==(id!=561) and canaux.sol(actuel)=="pierre","seuil_village")
 		if album:
@@ -119,6 +123,9 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
+			if id in [533,573,574,579]:
+				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
+				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
 			ui.vue_urbus.pressed.emit()
 			_ok(ui.carte.pas>5.,"plateau")
@@ -130,12 +137,16 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
+			if id in [533,573,574,579]:
+				var mini:Control=ui.mini.galerie
+				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
+				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")
 			if album: await controle._photo("mini_%d"%id)
 			controle._touche(KEY_TAB)
 			if "--vol" in controle.args:
 				controle._touche(KEY_F)
 				await _attendre(5)
-				var haut:=3.312 if abri else 13.465
+				var haut:=1.317 if canaux._logis(actuel) else (3.312 if abri else 13.465)
 				joueur.mobile.global_position=actuel+Vector3.UP*haut
 				await _attendre(5)
 				_ok(joueur.libre and canaux.galerie.au_sol==abri and canaux.galerie.dedans==abri,"envol")
@@ -164,11 +175,39 @@ func _poses(ids:Array) -> void:
 			if id==501:
 				_regard(Vector3.FORWARD,.127)
 				await controle._photo("battants")
+			if id==577 and "--carrelets" in controle.args:
+				await _lever_filets()
+			if id==574 and "--balcon" in controle.args:
+				var avant:Vector3=joueur.camera.global_position
+				var axe:Vector3=-joueur.camera.global_basis.z
+				var exterieur:=Vector3(2679.644,avant.y,avant.z)
+				await _survoler("vitre_exterieure",exterieur,exterieur+axe*100.)
+				_ok(absf(joueur.mobile.global_position.y-avant.y)<.005 and -joueur.mobile.global_basis.z.dot(axe)>.99999,"cap_baie")
+				if joueur.libre: controle._touche(KEY_F)
 			if id==502:
 				await _survoler("tour_ile",Vector3(-1061.7,6.1,-4138.),Vector3(-1083.,4.11,-4141.))
 				await _survoler("chutes",Vector3(-1085.38,3.47,-4129.1),Vector3(-1114.,11.1,-4138.))
 				if joueur.libre: controle._touche(KEY_F)
 	if album: jeu.interface.hud.show()
+
+func _lever_filets() -> void:
+	var filets:Dictionary=passages.canaux.carrelets
+	_ok(filets.size()==3,"postes")
+	for k in range(3):
+		for cle:String in filets:
+			var filet=filets[cle]
+			filet.butee=.5*k
+			filet.lever(0.)
+			var cable:MeshInstance3D=filet.corde
+			var bas:Vector3=cable.transform*cable.get_aabb().position
+			var haut:Vector3=cable.transform*cable.get_aabb().end
+			var centre:Vector3=filet.tambour.transform*filet.pivot
+			var debattement:float=filet.nappe.position.y
+			_ok(absf(haut.y-filet.poulie)<.002 and absf(bas.y-filet.poulie+filet.longueur-debattement)<.002,"poulie_%s_%d"%[cle,k])
+			_ok(centre.distance_to(filet.pivot)<.004 and absf(debattement-1.473*k)<.002,"arbre_%s_%d"%[cle,k])
+		await controle._images(6)
+		await controle._photo("carrelet_%d"%k)
+	for filet in filets.values(): filet.butee=-1.
 
 func _ligne_de_vue() -> void:
 	# La capsule peut tenir sous un muret ou un toit. Examiner aussi un
@@ -200,16 +239,47 @@ func _survoler(nom:String,q:Vector3,cible:Vector3) -> void:
 func _obstacle(action:String,etape:Dictionary) -> void:
 	if action=="obstacle": print(ident," · obstacle ",etape)
 
+func _angle_en_marche(prises:Array,chemin:int,indice:int,sens:int) -> void:
+	# La capsule est celle du trajet. Seul le regard change. Cette sonde
+	# peut donc photographier une fenêtre sous le plancher d'un autre étage.
+	for j in prises.size():
+		var p:PackedStringArray=prises[j]
+		if p[0].to_int()!=chemin or p[1].to_int()!=indice or p[4].to_int()!=sens: continue
+		var poste:="pas_%02d_%02d_%d_%02d"%[chemin,indice,sens,j]
+		var direction:=Vector3.FORWARD.rotated(Vector3.UP,-deg_to_rad(p[2].to_float()))
+		_regard(direction,deg_to_rad(p[3].to_float()))
+		await controle._images(8)
+		print(poste," · ",joueur.position)
+		_ok(joueur.is_on_floor() and not joueur.libre,"sol_"+poste)
+		await controle._photo(poste)
+		prises[j][0]="-1"
+
 func _voies() -> void:
 	joueur.fait.connect(_obstacle)
 	var chemins:Array=passages.plan.voies+passages.plan.detours.values()
+	var prises:Array=[]
+	var total:=0
 	var liste:=range(chemins.size())
 	for arg in controle.args:
 		if arg.begins_with("--voies="):
 			liste.clear()
-			for code in arg.get_slice("=",1).split(","): liste.append(code.to_int())
+			for code in arg.get_slice("=",1).split(","):
+				if not code.is_valid_int() or code.to_int()<0 or code.to_int()>=chemins.size():
+					_ok(false,"voie_inconnue")
+					return
+				liste.append(code.to_int())
+		if arg.begins_with("--angle="):
+			var values:PackedStringArray=arg.get_slice("=",1).split(",")
+			if values.size()==4: values.append("0")
+			if not album or values.size()!=5 or not values[0].is_valid_int() or not values[1].is_valid_int() or not values[2].is_valid_float() or not values[3].is_valid_float() or values[4] not in ["0","1"]:
+				_ok(false,"arguments_de_prise")
+				return
+			prises.append(values)
+			total+=1
+	if total: jeu.interface.hud.hide()
 	for i:int in liste:
 		var trajet:Array=chemins[i].duplicate()
+		var hauteurs:Dictionary=passages.plan.get("cotes_marche",{}).get(str(i),{})
 		ident="rive_%02d"%i
 		if i==11 and "--pertuis" in controle.args:
 			# Traverser les deux bouches avant de revenir par le lac.
@@ -244,12 +314,19 @@ func _voies() -> void:
 			max_pas=0.
 			var fait:=true
 			var indice:=0
+			if total: await _angle_en_marche(prises,i,0 if sens==0 else trajet.size()-1,sens)
 			for j in range(1,trajet.size()):
 				indice=j if sens==0 else trajet.size()-j-1
 				var t:Array=trajet[indice]
 				if not await _suivre(Vector3(t[0],0.,t[1])):
 					fait=false
 					break
+				if hauteurs.has(str(indice)):
+					var objectif:float=hauteurs[str(indice)]
+					var valide:=absf(joueur.position.y-objectif)<.084
+					if not valide: print(ident," · sol ",indice," à ",joueur.position.y," m au lieu de ",objectif," m")
+					_ok(valide,"cote_%02d"%indice)
+				if total: await _angle_en_marche(prises,i,indice,sens)
 				if i==11 and indice in [8,36,117,185,217,240]:
 					_ok(passages.canaux.galerie.au_sol==(indice>8 and indice<240),"bief_%d"%indice)
 			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
@@ -258,6 +335,9 @@ func _voies() -> void:
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 	joueur.fait.disconnect(_obstacle)
+	if total:
+		jeu.interface.hud.show()
+		_ok(prises.all(func(p): return p[0]=="-1"),"angles_complets")
 	if liste.size()==chemins.size():
 		var tous:=true
 		for i in chemins.size():

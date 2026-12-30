@@ -147,7 +147,9 @@ def rosace(o,p,u,v,rayon,ton,mat=ÉMAIL,nb=6,bouton=OR):
         b=p+q*rayon
         t=p+q*(rayon*.44)+normal*.067*rayon
         o.face([p,t-z*.185*rayon,b,t+z*.185*rayon],ton,mat,
-               [(.5,.0),(.0,.56),(.5,1.),(1.,.56)],vent=15.)
+               # Le canal de couleur d'un pétale pilote le vent du tissu.
+               # Une broderie au sol ou sur une page doit rester cousue.
+               [(.5,.0),(.0,.56),(.5,1.),(1.,.56)],vent=.0 if mat in (ÉTOFFE,TOILE,GRAVURE) else 15.)
     disque(o,p+normal*(.053*rayon),normal,rayon*.183,rayon*.156,bouton,LAITON,8)
 
 
@@ -195,6 +197,13 @@ class Fabrique:
     def ajouter(self, cle, *objets):
         for o in objets:
             if not o.faces: continue
+            if self.plateau=="rovia":
+                # L'exporteur inverse V. Les enseignes souples du plateau
+                # ont un débattement nominal inférieur au mètre. Les codes
+                # 13 à 15 des feuilles doivent rester sur les végétaux.
+                for mat,inv in o.uv2:
+                    if mat in (ÉTOFFE,TOILE,GRAVURE) and not abs(1.-inv)<=1.:
+                        raise ValueError(f"{self.nom} · {o.nom} · vent textile {1.-inv} m")
             if cle not in self.banques:
                 b=self.limites.setdefault(cle,[1.e6,1.e6,-1.e6,-1.e6])
                 x=[p[0] for p in o.sommets]

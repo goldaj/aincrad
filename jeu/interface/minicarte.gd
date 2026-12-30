@@ -120,6 +120,7 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		ici=Vector2.INF
 	if not site.is_empty():
 		if passages.interieurs.lieux.has(site): galerie.altitude=p.y-passages.salle.position.y
+		elif site=="Rovia": galerie.altitude=p.y
 		var haut:=galerie.sur_crete(p)
 		var vue_locale:=""
 		if site=="Urbus" and galerie.plan.has("plans_urbus"):
@@ -136,6 +137,8 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		galerie.trace=afficher_trace
 		galerie.suivre(ici,cap,niveau,haut)
 		galerie.interieur=vue_locale
+		if site=="Rovia" and niveau==0 and not preload("res://interface/plan_logis.gd").choisir(galerie).is_empty():
+			galerie.pas=31./size.x
 		if not vue_locale.is_empty():
 			var courte:float=71. if vue_locale=="grotte" else 29. if vue_locale=="galerie" else 19.
 			if niveau==2:

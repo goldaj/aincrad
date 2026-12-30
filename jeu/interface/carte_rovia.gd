@@ -1,6 +1,7 @@
 extends RefCounted
 ## Rives, chenaux et emprises du 004. Les tracés suivent le cheminement jouable.
 const Plan=preload("res://interface/carte_etage.gd")
+const Logis=preload("res://interface/plan_logis.gd")
 const EAU=Color("225b71")
 const BORD=Color("7eb8ac")
 const QUAI=Color("928363")
@@ -14,13 +15,13 @@ const GROUPES={
 	"Ouest":[13,14,60,61,62,63,64,65],
 	"Pluies":[31,46,47],
 	"Méandre":[15,34],
-	"Est":[32,33],
+	"Est":[32,33,75,76,77,78],
 	"Caldeira":[16,17],
 	"Usco":[18,39,40],
 	"Souterrain":[19,48,49,50,51,52,53],
 	"Fort":[54,20,55,56,59,57,58],
-	"Fourche":[21,22,23],
-	"Yofel":[24,26,25,41,42,71],
+	"Lac":[21,22,23,74],
+	"Yofel":[24,26,25,41,42,71,72,73],
 	"Village":[27],
 	"Tour":[68,28,69,70,29]
 }
@@ -54,6 +55,7 @@ static func nombre() -> int:
 static func indexer(p:Dictionary) -> void:
 	if p.has("segments"): return
 	p.sous_roche=p.sous_roche.map(func(id): return int(id))
+	Logis.charger(p)
 	p.empreintes=[]
 	var formes:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://monde/emprises_rovia.json"))
 	if not formes is Array:
@@ -82,6 +84,7 @@ static func indexer(p:Dictionary) -> void:
 		p.segments.append(lots)
 
 static func presenter(m:Control,dedans:bool) -> void:
+	m.carte.altitude=m.position_carte.y if dedans else -INF
 	Plan.presenter(m,dedans,501,GROUPES,NOTES,["Rivières du nord","Lacs du sud"])
 
 static func _canal(c:Control,a:Vector2,b:Vector2,w:float) -> void:
@@ -162,6 +165,11 @@ static func _ouvrages(c:Control,zone:Rect2,souterrain:bool) -> void:
 static func dessiner(c:Control) -> void:
 	var p:Dictionary=c.plan
 	var tout:bool=c.pas>5.
+	var coupe:=Logis.choisir(c)
+	if not coupe.is_empty():
+		Logis.tracer(c,coupe)
+		Plan.borner(c,NOMS,0,coupe.hauteur)
+		return
 	var dedans:=_souterrain(c)
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas)
 	var coin:Vector2=c.localiser(Vector2(-4900.,-4900.))
