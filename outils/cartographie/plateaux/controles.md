@@ -2,7 +2,54 @@
 
 [Atlas](../../../docs/cartes/README.md) · [Méthode](../../../PROJECT_TOOLKIT.md) · [Précédent du 002](../../../docs/cartes/002-v1/fabrication/controles.md)
 
+## Cent plateaux · 30 décembre 2026
+
+**Décision à éprouver.** Compléter les 37 disques antérieurs sans confondre la réussite d’une traversée avec la connaissance du premier SAO. Les 62 rangs sans implantation retenue reçoivent une création. Le [058 V2](../../../docs/cartes/058-v2/README.md) ferme la seule lacune restante. La [V1](../../../docs/cartes/058-v1/README.md), dessin de l’ancienne attribution, reste en archive avec ses propres identifiants. Le lecteur ne peut pas la proposer comme étape de la montée. Les 63 créations ne modifient aucun score du dépouillement.
+
+Pour accepter un disque, confronter le tracé du lecteur aux emprises, aux lignes d’eau, aux paliers et aux trois fichiers de relief. Vérifier les aplombs, toutes les paires de lieux, les textes des planches, les renvois et les exports. La qualité d’une découverte se juge aussi au dessin et dans les quatre haltes. Une intersection calculée en plan ne vaut pas une ligne de vue éprouvée en volume.
+
+| Périmètre | Vérification |
+|---|---|
+| 63 créations | 855 repères dont 695 inventions, 126 extrapolations et 34 emprunts locaux à des lecteurs. Aucun point classé comme motif du premier SAO. 389 itinéraires et 63 dessins de détail. |
+| Lumière | 40 instants du nuancier pour 63 partis de couleur. 252 scènes originales en 63 planches de quatre images. Les données de cadrage accompagnent chaque disque. |
+| 003 à 100 | 98 disques actifs, 1 654 repères, 774 tracés, 37 350 emprises et 141 ponts répertoriés. Les 001 et 002 gardent leurs propres relevés. |
+| Itinéraires et cotes | 14 820 paires de lieux vérifiées, 2 438 cadres de quartier et 1 172 740 altitudes comparées. Le cumul de tous les tronçons mélangerait des parcours qui se recouvrent. |
+| Édition technique | Les 27 tests de l’atelier passent. Les contrôles de planche comparent les cadres et les textes dans la police principale et avec Arial. |
+| Fiches | `notices.py --creations --verifier` contrôle les 254 documents de l’édition ciblée. Les signatures des registres antérieurs retouchés à la main ne sont pas recalculées en bloc. |
+
+### Traversées et limites
+
+- Sur le [038](../../../docs/cartes/038-v1/README.md), les cent emprises des colombiers sont distinctes et dégagent les chemins. La première sortie du dessin a révélé une couleur de coupole passée comme une simple chaîne au lieu d’une palette. Le tirage du disque réussit après correction.
+- Le [076](../../../docs/cartes/076-v1/README.md) donne trois débouchés au bassin. Les trois traversées mesurent environ 59,44, 69,61 et 70,64 m. Une halte peinte peut n’en cadrer que deux. Au 079, le redessin du bief laisse quatre tabliers courts. Les franchissements des 085 et 088 ont aussi été raccourcis.
+- Au [089](../../../docs/cartes/089-v1/README.md) les deux eaux conservent chacune leur lit. Au [092](../../../docs/cartes/092-v1/README.md), la rue descend sur trois tours avec quatre raccourcis. Le profil de la rue et les chemins de traverse se relisent séparément.
+- Au [098](../../../docs/cartes/098-v1/README.md), depuis l’avenue, la projection horizontale de la dernière porte est comprise dans celle de la porte large. Les trois intervalles sont disjoints depuis la dalle latérale. La largeur de la trouée et la hauteur du bandeau demeurent des choix de conception à contrôler à hauteur d’œil. Le [099](../../../docs/cartes/099-v1/README.md) rejoint l’entrée du [100](../../../docs/cartes/100-v1/README.md) au sud de la dernière couronne.
+
+### Lecture hors connexion
+
+| Sortie | Octets | Contenu |
+|---|---:|---|
+| [003 à 024](../../../docs/cartes/Aincrad-Cartes.zip) | 82 085 038 | 153 fichiers, dont les deux éclatés de tours. |
+| [025 à 054](../../../docs/cartes/Aincrad-Cartes-025-054.zip) | 91 129 064 | 199 fichiers. |
+| [055 à 100](../../../docs/cartes/Aincrad-Cartes-055-100.zip) | 93 953 986 | 301 fichiers, y compris les deux études du 058. |
+| Intégrale locale | 365 410 845 | 618 fichiers avec les deux lecteurs antérieurs. |
+| [Livre de lecture](../../../docs/cartes/Aincrad.pdf) | 102 533 041 | Fonds de 1 480 px. |
+| Livre local | 329 297 460 | Fonds de 2 816 px, A3 paysage. |
+
+Les quatre archives passent la relecture du contenu et des CRC. Le contrôle séparé `--tome` relit 40 232 587 valeurs du relief, archive comprise. Il ouvre les deux extrémités de chaque volume et une création intermédiaire sur les deux formats. Il vérifie la liste de destinations, les boutons des volumes et la fin du voyage. Au troisième volume, les deux visites du 058 contrôlent aussi le retour de la V1 à la V2.
+
+Dans la copie locale intégrale, Chromium 161.0.8219.4 en mode hors connexion ouvre les 1 654 repères du lecteur commun et les 251 entrées du 001 et du 002. Les visites passent par 392 haltes, 811 profils incluant les circuits composés, 830 fiches d’appui, les 30 niveaux, les 128 planches, leurs 603 renvois numérotés et leurs 4 386 libellés. Les contrôles portent aussi sur 122 configurations de vue, 12 téléchargements et les 195 renvois à des images privées. Ils comparent les adresses sans télécharger ces images.
+
+Les deux résolutions du livre ont **308 pages**. Les trois accès aux cent cartes passent par le sommaire de la page 2, la silhouette de la page 3 et les vues des pages 4 à 7. Les 128 dessins et les 30 niveaux de tours sont vectoriels. Le montage contrôle 1 529 libellés, les signatures en graphie d’origine, les 308 titres et signets, 2 544 liens internes et 229 liens vers le dépôt. Le premier montage a signalé les caractères manquants de plusieurs signatures, puis la limite de profondeur lors du clonage de l’arborescence. Yu Gothic Medium couvre les caractères concernés. Le relèvement de la limite est réservé à cet appel. Les liens des trois suggestions de la page 3 sont vérifiés en plus de ceux de la silhouette.
+
+**Livraison de la branche `cartes/cent-plateaux`.** Le chantier part de `0b6c56f`. Les dessins sont dans `8604e18`, `fe75ff3`, `db25be7` et `562aa0f`, les détails dans `7120a18`, les notices dans `ad8bdcc` et les tirages dans `e8bcba4`. La reprise des autres travaux documentaires conserve leurs paragraphes. La cible et le sommet livré sont les deux parents du commit d’intégration. Les fichiers communs sont les fiches d’étage, les guides de carte, le sommaire, le lecteur, l’atelier et le journal. Aucune dépendance au chantier de décor des autres agents.
+
+Le contrôle des 340 documents de cette édition a vérifié 9 699 renvois locaux dont 29 vers l’archive. Il contrôle les destinations internes, les ancres et la correspondance avec les identifiants des plans. Les 469 liens externes sont recensés. Ce décompte ne vaut pas contrôle de disponibilité des sites tiers.
+
+Les contrôles portent sur les cartes et leurs lecteurs. Le passage en 3D, la reconnaissance depuis les points d’intérêt et la validation artistique du propriétaire restent à faire. La promenade et ses fichiers de sauvegarde sont inchangés.
+
 ## Quatre cartes libres du 30 décembre 2026
+
+> **Lecture des essais précédents.** À partir de cette section, les nombres, exclusions et tailles désignent la livraison de l’époque. Les liens de téléchargement courants desservent les nouvelles éditions. Le dépôt conserve les [sorties des quatre cartes libres](https://github.com/goldaj/aincrad/tree/0b6c56f/docs/cartes) dans l’historique.
 
 Le 29 décembre, le seuil de sélection laissait de côté quatre plateaux avec un indice local. La commande du lendemain permet de dessiner le disque entier dès qu’un tel indice subsiste. Les [100 fiches](../../../donnees/etages.csv) et les éditions du lecteur ont été croisées avant le tracé. Les 010 et 036 ont un indice de connaissance K de 5 %, les 065 et 066 de 15 %. Les 62 autres rangs sans décor exploitable restent vides. Les scores du relevé ne changent pas. Le 058 reste une étude séparée.
 
