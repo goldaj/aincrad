@@ -289,7 +289,7 @@ func _ecouter(p: Vector3) -> void:
 
 func passage(nom:String, plan:Dictionary={}) -> void:
 	galerie=nom
-	var dehors:=nom in ["","Urbus","Zumfut"]
+	var dehors:=nom in ["","Urbus","Zumfut","Rovia"]
 	sources.clear()
 	echantillon=Vector3.INF
 	if nom=="Grotte":

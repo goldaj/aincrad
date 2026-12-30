@@ -1,0 +1,138 @@
+extends RefCounted
+## Plan de plateau. Les groupes de destinations et les légendes appartiennent au lieu.
+const OR=Color("f8ce81")
+const SOMBRE=Color("0a222d")
+const CLAIR=Color("c4e7d4")
+const CHOIX=Color("8affdd")
+
+static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void:
+	var zone:=Rect2(Vector2.ZERO,c.size).grow(largeur+3.)
+	var t:=PackedVector2Array()
+	var dernier:=Vector2.INF
+	for p:Array in points:
+		var q:Vector2=c.localiser(c.point(p))
+		if dernier.is_finite() and (zone.has_point(q) or zone.has_point(dernier) or zone.intersects(Rect2(dernier,q-dernier).abs().grow(1.))):
+			if t.is_empty(): t.append(dernier)
+			t.append(q)
+		elif not t.is_empty():
+			c.draw_polyline(t,couleur,largeur,true)
+			t.clear()
+		dernier=q
+	if t.size()>1: c.draw_polyline(t,couleur,largeur,true)
+
+static func borner(c:Control,noms:Dictionary) -> void:
+	var tout:bool=c.pas>5.
+	var zone:=Rect2(Vector2.ZERO,c.size).grow(14.)
+	var ordre:=range(c.plan.stations.size())
+	if c.accent in ordre:
+		ordre.erase(c.accent)
+		ordre.append(c.accent)
+	for i:int in ordre:
+		if tout and not noms.has(i) and i!=c.accent: continue
+		var t:Array=c.plan.stations[i]
+		var q:Vector2=c.localiser(Vector2(t[1],t[2]))
+		if not zone.has_point(q): continue
+		var choisi:bool=i==c.accent
+		var rayon:=4.4 if tout else (5. if c.mini else 9.)
+		var ton:Color=CHOIX if choisi else (OR if t[5]!="Extrapolation" else Color("f5a589"))
+		c.draw_circle(q,rayon+2.,SOMBRE,true,-1.,true)
+		c.draw_circle(q,rayon,ton,true,-1.,true)
+		if choisi: c.draw_circle(q,rayon+5.,CHOIX,false,1.7,true)
+		if tout and noms.has(i) and not c.mini:
+			var n:Array=noms[i]
+			var a:=q+Vector2(n[1],n[2])
+			c.draw_string_outline(c.police,a,n[0],HORIZONTAL_ALIGNMENT_LEFT,131,14,4,SOMBRE)
+			c.draw_string(c.police,a,n[0],HORIZONTAL_ALIGNMENT_LEFT,131,14,CLAIR)
+		elif not tout and not c.mini:
+			c.draw_string(c.police,q+Vector2(-12,4),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,24,12,SOMBRE)
+		if choisi and not c.mini and not tout:
+			var v:Array=c.plan.poses[i]
+			var a:Vector2=c.localiser(Vector2(v[0],v[2]))
+			var visee:=Vector2(v[3]-v[0],v[4]-v[2]).normalized()
+			if a.distance_to(q)>17.:
+				c.draw_dashed_line(q,a,CHOIX,1.5,4.)
+				c.draw_circle(a,4.,CHOIX,true,-1.,true)
+				c.draw_arc(a,12.,visee.angle()-.51,visee.angle()+.51,12,CHOIX,2.4,true)
+	if c.mini: return
+	var pied:=Vector2(23,c.size.y-24)
+	var pas:=1000 if tout else (100 if c.pas>1. else 50 if c.pas>.45 else 20)
+	c.draw_string(c.police,Vector2(19,31),"N  ↑",HORIZONTAL_ALIGNMENT_LEFT,65,16,OR)
+	c.draw_line(pied,pied+Vector2.RIGHT*pas/c.pas,OR,2.)
+	c.draw_string(c.police,pied-Vector2(0,8),"%d m"%pas,HORIZONTAL_ALIGNMENT_LEFT,88,14,OR)
+	c._visiteur()
+
+static func localiser(c:Control,i:int) -> void:
+	var t:Array=c.plan.stations[i]
+	var pose:Array=c.plan.poses[i]
+	var objectif:=Vector2(t[1],t[2])
+	var regard:=Vector2(pose[0],pose[2])
+	c.pas=maxf(148.,objectif.distance_to(regard)*1.62)/c.size.y
+	c.centre=objectif.lerp(regard,.5)
+	c.queue_redraw()
+
+static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:Dictionary) -> void:
+	var c:Control=m.carte
+	var premier:=0
+	var proche:=INF
+	if dedans:
+		c.suivre(Vector2(m.position_carte.x,m.position_carte.z),m.angle_carte,2,c.sur_crete(m.position_carte))
+		for i in c.plan.stations.size():
+			var q:Array=c.plan.poses[i]
+			var dist:float=c.ici.distance_to(Vector2(q[0],q[2]))
+			if dist<proche:
+				premier=i
+				proche=dist
+	m._signet(dedans)
+	var titre:Label=m._label(m.panneau,"",644,408,397,38,22,OR,m.gras)
+	var legende:Label=m._label(m.panneau,"",644,451,392,124,16,CLAIR)
+	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var source:Label=m._label(m.panneau,"",645,609,400,40,13,CLAIR,m.gras)
+	var zoom:Button=m._bouton(m.panneau,"Vue locale",Rect2(356,28,141,42),func():
+		if c.pas<5.: c.cadrer()
+		else: localiser(c,c.accent)
+		m.vue_urbus.text="Vue locale" if c.pas>5. else "Vue plateau",false,true)
+	m.vue_urbus=zoom
+	var selectionner:=func(i:int):
+		var t:Array=c.plan.stations[i]
+		c.accent=i
+		titre.text=t[0]
+		legende.text=notes.get(i,t[3])
+		source.text="Lieu imaginé pour ce plateau" if t[5]=="Extrapolation" else t[5]+"    ·    Position interprétée"
+		if c.pas<5.: localiser(c,i)
+		c.queue_redraw()
+	var onglets:Array[Button]=[]
+	var montrer:=func(g:int):
+		for j in onglets.size(): onglets[j].modulate=Color.WHITE if j==g else Color("9bb2b8")
+		var liste:Array=groupes.values()[g]
+		for i in c.plan.stations.size(): m.reperes[debut+i].visible=i in liste
+		selectionner.call(liste[0])
+	var initial:=0
+	var colonnes:=3 if groupes.size()<=6 else 4
+	var largeur:=396./colonnes
+	for g in groupes.size():
+		var tab:Button=m._bouton(m.panneau,groupes.keys()[g],Rect2(644+largeur*(g%colonnes),141+32*floori(float(g)/colonnes),largeur-5.,28),montrer.bind(g),false,true)
+		m._ligne_002(tab,Vector2(largeur-5.,28))
+		tab.add_theme_font_size_override("font_size",14 if colonnes==3 else 13)
+		onglets.append(tab)
+		var liste:Array=groupes.values()[g]
+		if premier in liste: initial=g
+		for j in liste.size():
+			var i:int=liste[j]
+			var cadre:=Rect2(644+198*(j%2),222+44*floori(j/2.),193,38)
+			var b:Button=m._bouton(m.panneau,"%02d   %s"%[i+1,c.plan.stations[i][0]],cadre,func():m.point.emit(debut+i),false,true)
+			b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+			b.add_theme_font_size_override("font_size",13)
+			b.tooltip_text="Voyager vers "+c.plan.stations[i][0]
+			m._ligne_002(b,cadre.size)
+			m.reperes[debut+i]=b
+			b.mouse_entered.connect(selectionner.bind(i))
+			b.focus_entered.connect(selectionner.bind(i))
+	montrer.call(initial)
+	selectionner.call(premier)
+	if dedans:
+		localiser(c,premier)
+		c.centre=c.ici
+		zoom.text="Vue plateau"
+	m._label(m.panneau,"Choisis un lieu pour t’y rendre",644,564,395,37,16,OR,m.gras)
+	m._label(m.panneau,"E   Franchir le seuil     •     Tab   Changer de lieu     •     M   Fermer",39,662,608,36,15,CLAIR)
+	m._label(m.panneau,c.plan.nom,645,662,395,36,15,OR,m.gras)

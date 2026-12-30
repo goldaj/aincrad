@@ -690,10 +690,9 @@ func _niveaux(debut:int,sombre:bool) -> void:
 			print(ident," ",m)
 			_ok(m.distance>=d.longueur*.98 and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
 			if sens>0 and n==20 and sombre:
-				_ok(passages.trouver()<0 and "004 fermé" in passages._indication(-1) and absf(joueur.position.y-100.)<.1,"haut")
-				controle._touche(KEY_E)
-				await _attendre(8)
-				_ok(passages.tour_003() and passages.salle==ancien and passages.bascule<0,"porte_fermee")
+				_ok(passages.trouver()==passages.BARQUE and absf(joueur.position.y-100.)<.1,"haut")
+				await _franchir_barque()
+				if not passages.tour_003(): return
 				if "--continu" in controle.args: continue
 				await _verifier_halte()
 				_ok(passages.tour_003() and passages.halte.lire().lieu=="003.tour","halte_haute")
@@ -723,6 +722,25 @@ func _niveaux(debut:int,sombre:bool) -> void:
 			if n==1 and sens<0:
 				_ok(passages.vallee!=null and passages.site=="Urbus" and not passages.banques.has("lab01") and _memoire_001(),"retour")
 				if not await _suivre(passages.salle.position+Vector3(2245.,0.,8120.)): _ok(false,"sortie")
+
+func _franchir_barque() -> void:
+	var precedent:Node3D=passages.salle
+	var position:Vector3=joueur.position
+	_regard(Vector3.FORWARD,.08)
+	_ok(not passages._indication(passages.trouver()).is_empty(),"invitation_004")
+	controle._touche(KEY_E)
+	await _attendre_seuil()
+	_ok(passages.canaux!=null and passages.niveau==0 and passages.site=="Rovia" and joueur.is_on_floor(),"borne_004")
+	if not passages.canaux: return
+	_ok(not is_instance_valid(precedent) and _memoire_001() and not passages.banques.has("sombre20"),"liberation_003")
+	_ok(joueur.position.distance_to(passages.Rovia.PORTE+Vector3.BACK*2.59)<.18 and cos(joueur.cap)<-.91,"depart_004")
+	_ok(passages._indication(passages.trouver()).is_empty(),"face_sentier")
+	precedent=passages.salle
+	_regard(Vector3.FORWARD,-.08)
+	_ok(passages.trouver()==passages.DESCENTE and not passages._indication(passages.DESCENTE).is_empty(),"invitation_003")
+	controle._pad(JOY_BUTTON_B)
+	await _attendre_seuil()
+	_ok(not is_instance_valid(precedent) and passages.canaux==null and passages.niveau==20 and passages.tour_003() and joueur.position.distance_to(position)<.16 and joueur.is_on_floor(),"retour_003")
 
 func _franchir_racines() -> void:
 	var precedent:Node3D=passages.salle

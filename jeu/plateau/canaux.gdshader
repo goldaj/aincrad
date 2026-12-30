@@ -1,0 +1,156 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+// Une seule lame pour le reflet, le fond réfracté et le sillage. Le tampon
+// de profondeur contient le lit, les coques et la pierre avant les embruns.
+uniform sampler2D opaque : hint_screen_texture, filter_linear_mipmap,repeat_disable;
+uniform sampler2D z_opaque : hint_depth_texture,filter_nearest,repeat_disable;
+uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
+uniform float soir;
+uniform float vent=1.;
+uniform int qualite=2;
+uniform vec3 soleil;
+uniform vec4 sillage;
+varying vec3 monde;
+
+void vertex() {
+	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+}
+
+vec3 reconstruire(vec2 uv, mat4 inv) {
+	vec4 p=inv*vec4(uv*2.-1.,textureLod(z_opaque,uv,0.).x,1.);
+	return p.xyz/p.w;
+}
+
+vec2 projeter(vec3 p, mat4 projection) {
+	vec4 clip=projection*vec4(p,1.);
+	return clip.xy/clip.w*.5+.5;
+}
+
+float marge(vec2 uv) {
+	vec2 m=.5-abs(uv-.5);
+	return smoothstep(0.,.042,min(m.x,m.y));
+}
+
+vec4 image_eau(vec3 debut,vec3 dir,mat4 proj,mat4 inv,vec2 frag) {
+	// Espacement croissant et recherche du premier croisement. Rejeter
+	// une silhouette en avant du rayon au lieu de l’étirer sur le canal.
+	float pas=mix(.75,.139,smoothstep(0.,3.,float(qualite)));
+	float alea=fract(52.982*fract(dot(floor(frag),vec2(.06711056,.00583715))));
+	float t=.09+pas*(.9+.43*alea);
+	float dernier=.0;
+	int nb=qualite==0?8:(qualite==1?13:(qualite==2?19:27));
+	float base=pow(1.+112./pas,1./float(nb));
+	for(int k=0;k<27;k++) {
+		if(k>=nb) break;
+		vec3 point=debut+dir*t;
+		if(point.z>-.08) break;
+		vec2 uv=projeter(point,proj);
+		if(max(abs(uv.x-.5),abs(uv.y-.5))>.498) break;
+		float delta=reconstruire(uv,inv).z-point.z;
+		if(delta>.0 && delta<max(.38,2.4*(t-dernier))) {
+			float lo=dernier;
+			float hi=t;
+			for(int j=0;j<4;j++) {
+				float m=(lo+hi)*.5;
+				vec3 q=debut+dir*m;
+				vec2 st=projeter(q,proj);
+				if(reconstruire(st,inv).z>q.z) hi=m;
+				else lo=m;
+			}
+			vec3 hit=debut+dir*hi;
+			vec2 st=projeter(hit,proj);
+			float erreur=abs(reconstruire(st,inv).z-hit.z);
+			float rejet=max(.36,.086*hi);
+			return vec4(textureLod(opaque,st,clamp(.186+.017*t,.0,2.1)).rgb,
+				marge(st)*(1.-smoothstep(rejet,2.*rejet,erreur)));
+		}
+		dernier=t;
+		t=t*base+pas;
+	}
+	return vec4(0.);
+}
+
+float reseau(vec2 p,float t) {
+	// Deux trains d’ondes convergents donnent des lignes claires sur le sable.
+	vec2 q=p;
+	for(int i=1;i<=3;i++) {
+		float f=float(i);
+		q+=.72/f*vec2(sin(q.y*1.41+f+t*.69),cos(q.x*1.73-f-t*.65));
+		q=mat2(vec2(.8,.6),vec2(-.6,.8))*q;
+	}
+	float v=abs(sin(q.x+sin(q.y))+cos(q.y+cos(q.x)));
+	return pow(1.-smoothstep(.0,.44,v),1.81);
+}
+
+void fragment() {
+	vec2 p=monde.xz;
+	if(dot(p,p)>4850.*4850.) discard;
+	float t=TIME*(.61+.39*vent);
+	vec3 oeil=normalize(CAMERA_POSITION_WORLD-monde);
+	float d=length(VERTEX);
+	vec2 flot=vec2(texture(bruit,p*.041+vec2(.008,-.019)*t).r,
+		texture(bruit,p.yx*vec2(.032,.068)+.013*t).r)-.5;
+	vec2 rides=vec2(texture(bruit,p*vec2(.124,.294)+flot*.147-t*.047).r,
+		texture(bruit,p.yx*.21-flot*.164+t*.036).r)-.5;
+	vec2 cap=vec2(sin(sillage.z),cos(sillage.z));
+	vec2 fond=p-sillage.xy;
+	vec2 vel=vec2(dot(fond,vec2(cap.y,-cap.x)),dot(fond,cap));
+	float vague=abs(vel.x)-.411-.243*(vel.y+1.);
+	float s=smoothstep(.04,4.,sillage.w)*smoothstep(-2.,-.3,vel.y)*(1.-smoothstep(2.,11.,vel.y));
+	float ecume=s*(1.-smoothstep(.0,.31+.34*rides.x,abs(vague)));
+	float vent_fort=.67+.33*vent;
+	vec2 pente=(flot*.126+rides*.119)*vent_fort*mix(1.,.34,smoothstep(14.,156.,d));
+	pente+=s*.047*(1.-smoothstep(.0,1.3,abs(vague)))*sin(11.*vague-.77*t)*sign(vel.x)*vec2(cap.y,-cap.x);
+	vec3 n=normalize(vec3(pente.x,1.,pente.y));
+	vec3 axe=reflect(-oeil,n);
+	float regard=clamp(dot(n,oeil),0.,1.);
+	float fresnel=pow(1.-regard,4.);
+	vec3 lit=reconstruire(SCREEN_UV,INV_PROJECTION_MATRIX);
+	float trajet=length(lit-VERTEX);
+	vec2 decale=pente*.073*min(1.,trajet*.53)*min(1.,16./d);
+	vec2 st=SCREEN_UV+decale;
+	vec3 filtre=reconstruire(st,INV_PROJECTION_MATRIX);
+	if(filtre.z>=VERTEX.z-.01) {
+		st=SCREEN_UV;
+		filtre=lit;
+	}
+	vec3 sol=(INV_VIEW_MATRIX*vec4(filtre,1.)).xyz;
+	float hauteur=clamp(monde.y-sol.y,.0,15.);
+	vec3 image=textureLod(opaque,st,.097).rgb;
+	vec3 transmission=exp(-vec3(.912,.342,.254)*min(trajet,32.));
+	float lagon=1.-smoothstep(140.,750.,length(p-vec2(-1080.,-4140.)));
+	float lac=smoothstep(940.,2200.,p.y);
+	float claire=1.-smoothstep(.42,6.32,hauteur+.13*trajet);
+	vec3 eau=mix(vec3(.003,.128,.208),vec3(.016,.076,.148),lac);
+	eau=mix(eau,vec3(.013,.391,.388),claire*.71);
+	float rive=1.-smoothstep(.37,2.978,hauteur+.17*rides.y+.28*flot.x);
+	eau=mix(eau,vec3(.078,.653,.526),rive*lagon*.94);
+	float volute=sin(hauteur*7.+rides.x+flot.y*3.1-t*.54);
+	vec2 remous=flot*.413+rides*.312;
+	float arriere=1.-smoothstep(.17,1.84,hauteur+volute*.14);
+	float ligne=reseau(p*1.78+remous,t*.867);
+	float jour=1.-.84*soir;
+	eau*=jour*(.85+.22*flot.x+.105*rides.y);
+	float rayon=(.53+.47*smoothstep(.05,.56,image.g))*jour;
+	float lumiere=reseau(sol.xz*4.86,t)*.53+reseau(sol.zx*6.92,-t*1.2)*.34;
+	image+=vec3(.54,.91,.86)*lumiere*rayon*(1.-smoothstep(1.9,7.,trajet));
+	vec3 couleur=mix(eau,image,transmission);
+	couleur+=vec3(.157,.466,.364)*ligne*(.138*lagon+.554*arriere)*jour*(1.-smoothstep(27.,81.,d));
+	couleur*=mix(vec3(.673,.797,.882),vec3(1.),smoothstep(.054,.426,image.g));
+	vec3 ciel=mix(vec3(.267,.633,.933),vec3(.89,.965,1.),smoothstep(.05,.76,flot.x+.33));
+	ciel=mix(ciel,mix(vec3(.159,.131,.234),vec3(1.,.534,.293),max(0.,dot(soleil,axe))),soir);
+	vec4 reflet=image_eau(VERTEX+mat3(VIEW_MATRIX)*vec3(.0,.034,.0),mat3(VIEW_MATRIX)*axe,
+		PROJECTION_MATRIX,INV_PROJECTION_MATRIX,FRAGCOORD.xy);
+	// Les bords sans information prennent les couleurs de l'atmosphère.
+	vec3 reflet_loin=mix(eau,ciel,.274+.34*max(axe.y,.0));
+	vec3 retour=mix(reflet_loin,reflet.rgb,reflet.a);
+	couleur=mix(couleur,retour,clamp(.136+.754*fresnel+.172*reflet.a,.09,.976));
+	float eclat=max(.0,dot(axe,soleil));
+	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
+		(2.84*pow(eclat,853.)+.33*pow(eclat,78.));
+	float bord=(1.-smoothstep(.03,.34,trajet))*(.188+.233*flot.x+.091*rides.x);
+	float fil=1.-smoothstep(.024,.224,abs(.19+.451*flot.x+.37*rides.y+.094*volute-hauteur));
+	couleur+=vec3(.587,.886,.817)*(bord+.519*ecume+fil*(.244+.314*ligne))*jour;
+	ALBEDO=couleur;
+	ALPHA=1.;
+}

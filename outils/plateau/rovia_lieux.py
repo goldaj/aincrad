@@ -6,6 +6,46 @@ from math import cos, sin, pi
 from pathlib import Path
 
 
+
+USCO=(-2030.,1.58,1610.)
+
+
+def maison_usco(i):
+    t=(i%12)*pi/6.
+    return round(USCO[0]+43.2*cos(t),2),USCO[1],round(USCO[2]+43.2*sin(t),2),t+pi*.5
+
+
+def flotter(i,dx,dz,cote=1.58):
+    x,h,z,a=maison_usco(i)
+    return (x+dx*cos(a)-dz*sin(a),cote,z+dx*sin(a)+dz*cos(a))
+
+
+def rives_usco(i):
+    return flotter(i,6.961,5.811),flotter(i+1,-6.961,5.811)
+
+
+def amarres_usco():
+    return [(flotter(i,.0,7.172),flotter(i,.0,43.2-(12.553 if i%2==0 else 10.221)))
+            for i in [0,3,6,9]]
+
+
+def trace(points):
+    return [[round(x,4),round(z,4)] for x,y,z in points]
+
+
+def quai_usco(d):
+    # Le trait de liaison de la V1 se termine au centre du hameau. Le
+    # cheminement précis passe par le flanc de la cabane du nord-est.
+    v=d["voies"][7]
+    n=v.index([-1974.73,1583.27])
+    d["voies"][7]=v[:n+1]+trace([flotter(11,5.364,z) for z in (-16.642,-13.471,-7.172,5.811)]+[
+            *rives_usco(11),flotter(0,0.,5.811),*amarres_usco()[0],USCO])
+    d["detours"]["usco"]=trace([q for i in range(12) for q in
+        [flotter(i,.0,5.811),*rives_usco(i)]]+[flotter(0,.0,5.811)])
+    for i,(a,b) in enumerate(amarres_usco()[1:],1):
+        d["detours"]["flottant%d"%i]=trace([flotter(i*3,.0,5.811),a,b,USCO])
+
+
 def vire(t):
     angle=(114.-59.*t)*pi/180.
     h=1.145+11.495*max(.0,min(1.,(t-.064)/.837))
@@ -26,6 +66,14 @@ DETOURS=[
      (966.96,1.48,-2688.468,963.24,-2693.2,-.309)),
     ("entree_nord","La ville sur l’eau","Depuis la rivière, le canal passe entre les débarcadères et rejoint la place de transfert.",
      (1040.,1.,-3243.,1040.73,-3185.,.124)),
+    ("joncs","L’anse des roseaux","Contre le jour, les amarres et les toits de chaume découpent les chutes du croissant.",
+     (*flotter(9,4.924,5.968),-1993.,1606.,.088)),
+    ("cuisine","La table d’Usco","Au centre de l’anneau, la salle du restaurant reste ouverte sur les quatre pontons.",
+     (-2030.34,1.58,1617.884,-2026.74,1607.1,-.042)),
+    ("terrasse","Blocs de granit","Passé le ponton, les volées du jardin montent vers les verrières et la porte du château.",
+     (2610.,2.511,2846.74,2610.,2682.,.153)),
+    ("bains","Bains du couchant","La plage du bord ouest se devine entre les colonnes. Un escalier donne sur ce balcon depuis le jardin.",
+     (2514.28,16.716,2690.17,1891.,2730.,-.06)),
 ]
 
 
@@ -33,6 +81,7 @@ def completer(d):
     d["stations"]=d["stations"][:35]
     d["poses"]=d["poses"][:35]
     d["poses"][10]=[811.,3.,-2677.25,812.,-2698.,.166]
+    d["poses"][18]=[-2035.,1.58,1603.34,-2061.,1595.,.043]
     for ident,nom,description,pose in DETOURS:
         x,h,z,a,b,p=pose
         d["stations"].append([nom,round(x,3),round(z,3),description,ident,"Extrapolation"])
@@ -46,6 +95,14 @@ def completer(d):
                     [961.81,-2694.],[961.81,-2688.69],[961.81,-2685.],[961.81,-2683.]]
     d["detours"]={"balcon":[[round(x,4),round(z,4)] for x,y,z in
                              [vire(j/72.) for j in range(73)]]}
+    quai_usco(d)
+    d["poses"][25]=[2610.,10.14,2744.,2610.,2676.,.187]
+    d["poses"][26]=[2610.,1.43,2920.,2610.,2687.,.071]
+    # Le haubanage laisse une rampe de 3,60 m avant le ponton.
+    d["voies"][9]=d["voies"][9][:-2]+[[2609.149,2925.159],[2610.,2920.]]
+    d["detours"]["bains"]=[[2610.,2781.],[2610.,2772.],[2568.39,2772.],
+            [2528.,2772.],[2519.,2767.],[2519.,2735.],[2519.,2709.614],
+            [2519.,2706.37],[2526.06,2706.37],[2526.06,2690.17],[2514.28,2690.17]]
     if len(set(t[4] for t in d["stations"]))!=len(d["stations"]): raise ValueError("Identifiant en double")
 
 

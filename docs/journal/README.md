@@ -938,6 +938,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Assistant, 13 h 10 à 13 h 15 UTC** — Coordination avec le 001. La branche `decors/004-rovia` emploie les identifiants 501 et suivants dans la tranche 500, la clé de halte `004.rovia`, le code de carte `Rovia` et les niveaux `granit` du labyrinthe. Elle raccorde ces données dans `jeu/plateau/passages.gd`, `jeu/interface/menus.gd`, `jeu/interface/plan_passage.gd`, `jeu/horunka.gd`, `jeu/marche.gd` et les contrôles. Les entrées intérieures du 001 restent chez `decors/001-interieurs`. À la fusion, reprendre les nouveaux accès du 001 et le retrait des parcours guidés des menus. Garder les prises de vue de contrôle en dehors des commandes du joueur.
 
+- **Utilisateur, 13 h 28 UTC** — Pendant sa partie, conserver la priorité basse pour le développement.
+- **Assistant** — Diffère les mesures à l'écran puis poursuit les sources des maisons flottantes, du château et des jardins. Le relevé du sol de jeu sert aux appuis des éléments bâtis.
+- **Utilisateur, 13 h 38 UTC** — Autorise la reprise des rendus et des mesures du 004, laisse le choix de l'ordre des travaux.
+- **Assistant** — Reprend les essais en priorité basse sur le bureau isolé. Le premier lot du 001 est arrivé sur la branche principale. Il faut préserver les menus d'exploration libre à l'intégration.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.

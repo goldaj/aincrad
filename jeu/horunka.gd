@@ -339,6 +339,11 @@ func _action(nom: String) -> void:
 		"quitter": _fermer()
 
 func _repere(index: int) -> void:
+	if not vr and passages.Rovia.destination(index):
+		_jouer()
+		passages.vers_rovia(index)
+		dernier_lieu=""
+		return
 	if not vr and passages.Zumfut.destination(index):
 		_jouer()
 		passages.vers_zumfut(index)
@@ -693,7 +698,7 @@ func _process(dt: float) -> void:
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
-		var abrite:bool=passages.foret.abrite(position_precedente) if passages.foret else (not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		var abrite:bool=passages.canaux.abrite(position_precedente) if passages.canaux else passages.foret.abrite(position_precedente) if passages.foret else (not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
 		son.suivre(position_precedente,dt,abrite)
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier

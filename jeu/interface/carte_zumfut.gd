@@ -129,7 +129,7 @@ static func presenter(m:Control,dedans:bool) -> void:
 		if i==10: legende.text="Monter au cœur du tronc derrière les étals. La passerelle du couchant rejoint la loggia au nord."
 		if i==8: legende.text="L’oculus éclaire le seuil de l’atelier au troisième niveau du tronc. Poursuivre la montée pour rejoindre la loggia."
 		if i==13: legende.text="Dans les bois au sud, les deux bannières noires marquent l’entrée du camp. Suivre la piste entre les parois."
-		if i==34: legende.text="Face aux sept feuilles du porche, appuie sur E. Les vingt niveaux de la tour conduisent à la porte fermée du 004."
+		if i==34: legende.text="Face aux sept feuilles du porche, appuie sur E. Les vingt niveaux de la tour conduisent à la porte à la barque et au 004."
 		source.text=t[5]+"    ·    Position interprétée"
 		if i in [7,8,9,10,34]: source.text="Itinéraire et volumes du projet"
 		if c.pas<5.: localiser(c,i)

@@ -15,10 +15,12 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour"]): return {}
+	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if absf(d.y)>150.: return {}
-	if d.lieu=="003.zumfut":
+	if d.lieu=="004.rovia":
+		if Vector2(d.x,d.z).length()>4850. or d.get("galerie",false)!=false: return {}
+	elif d.lieu=="003.zumfut":
 		if Vector2(d.x,d.z).length()>4920. or d.get("galerie",false)!=false: return {}
 	elif d.niveau==0:
 		# Origine de la vallée à Urbus. Les haltes suivent le disque de la V1.
@@ -29,6 +31,12 @@ func lire() -> Dictionary:
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
+	if d.lieu=="004.rovia":
+		if Vector2(d.x+1080.,d.z+4140.).length()<44.: return "Îlot de l’escalier"
+		if Vector2(d.x-2610.,d.z-2690.).length()<320.: return "Château de Yofel"
+		if Vector2(d.x+2050.,d.z-1600.).length()<170.: return "Usco"
+		if absf(d.x-1040.)<337. and absf(d.z+2920.)<342.: return "Rovia"
+		return "En barque au 004" if d.y<1.09 else "Rives du 004"
 	if d.lieu=="003.zumfut":
 		if Vector2(d.x-3006.,d.z+1470.).length()<27. and d.y<13.9: return "Dédale bas   ·   "+("SS1" if d.y>7. else "SS2")
 		if Vector2(d.x-1320.,d.z-4154.).length()<24.: return "Porte aux racines"
@@ -84,12 +92,12 @@ func titre() -> String:
 	return ("Tour %02d" if d.lieu=="001.tour" else d.lieu.left(3)+" · Tour %02d")%int(d.niveau)
 
 func disponible(p:Node) -> bool:
-	return (p.niveau>0 or p.vallee!=null or p.foret!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
+	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
 
 func retenir(p:Node) -> Error:
 	if not disponible(p): return ERR_UNAVAILABLE
 	var q:Vector3=p.joueur.position-p.salle.position
-	var d:={"format":"aincrad.halte/1","lieu":("%03d.tour"%p.plateau()) if p.niveau>0 else ("003.zumfut" if p.foret else "002.urbus"),
+	var d:={"format":"aincrad.halte/1","lieu":("%03d.tour"%p.plateau()) if p.niveau>0 else ("004.rovia" if p.canaux else ("003.zumfut" if p.foret else "002.urbus")),
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
 	if p.galerie.active():
@@ -113,14 +121,17 @@ func reprendre(p:Node) -> void:
 		return
 	var n:=int(d.niveau)
 	if p.actif(): p.liberer()
-	if d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
+	if d.lieu=="004.rovia": p.vers_rovia(p.Rovia.SEUIL)
+	elif d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
 	elif n==0: p.vers_urbus(p.Urbus.FALAISE)
+	elif d.lieu=="004.tour": p.entrer(p.Rovia.PARVIS,n)
 	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)
 	if not p.actif(): return
 	var salle:Node3D=p.salle
 	var q:=salle.position+Vector3(d.x,d.y,d.z)
 	if p.foret: p.foret.suivre(q,q,true)
+	if p.canaux: p.canaux.suivre(q,q,true)
 	if n==0 and d.get("galerie",false)==true:
 		p.galerie.entrer(p)
 		if d.get("ouverte",false)==true: p.galerie.ouvrir(true)

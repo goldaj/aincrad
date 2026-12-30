@@ -33,6 +33,10 @@ func verifier(app: Node3D, arguments: PackedStringArray) -> void:
 		if not rendu and not jeu.vr: await _essai_fenetre()
 		_fin()
 		return
+	if "--rovia" in args:
+		await preload("res://rendu/visite_rovia.gd").new().verifier(self)
+		_fin()
+		return
 	if "--zumfut" in args:
 		await preload("res://rendu/visite_zumfut.gd").new().verifier(self)
 		_fin()
