@@ -109,6 +109,8 @@ func _poses(ids:Array) -> void:
 		_ligne_de_vue()
 		if id in [573,574]:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
+		if id in [533,577,578,579]:
+			_ok(canaux.abrite(actuel)==(id in [533,579]) and canaux.sol(actuel)=="bois","platelage")
 		if id in [561,563,564,565]:
 			_ok(canaux.abrite(actuel)==(id!=561) and canaux.sol(actuel)=="pierre","seuil_village")
 		if album:
@@ -121,7 +123,7 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
-			if id in [573,574]:
+			if id in [533,573,574,579]:
 				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
 				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
@@ -135,7 +137,7 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
-			if id in [573,574]:
+			if id in [533,573,574,579]:
 				var mini:Control=ui.mini.galerie
 				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
 				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")
@@ -173,6 +175,8 @@ func _poses(ids:Array) -> void:
 			if id==501:
 				_regard(Vector3.FORWARD,.127)
 				await controle._photo("battants")
+			if id==577 and "--carrelets" in controle.args:
+				await _lever_filets()
 			if id==574 and "--balcon" in controle.args:
 				var avant:Vector3=joueur.camera.global_position
 				var axe:Vector3=-joueur.camera.global_basis.z
@@ -185,6 +189,25 @@ func _poses(ids:Array) -> void:
 				await _survoler("chutes",Vector3(-1085.38,3.47,-4129.1),Vector3(-1114.,11.1,-4138.))
 				if joueur.libre: controle._touche(KEY_F)
 	if album: jeu.interface.hud.show()
+
+func _lever_filets() -> void:
+	var filets:Dictionary=passages.canaux.carrelets
+	_ok(filets.size()==3,"postes")
+	for k in range(3):
+		for cle:String in filets:
+			var filet=filets[cle]
+			filet.butee=.5*k
+			filet.lever(0.)
+			var cable:MeshInstance3D=filet.corde
+			var bas:Vector3=cable.transform*cable.get_aabb().position
+			var haut:Vector3=cable.transform*cable.get_aabb().end
+			var centre:Vector3=filet.tambour.transform*filet.pivot
+			var debattement:float=filet.nappe.position.y
+			_ok(absf(haut.y-filet.poulie)<.002 and absf(bas.y-filet.poulie+filet.longueur-debattement)<.002,"poulie_%s_%d"%[cle,k])
+			_ok(centre.distance_to(filet.pivot)<.004 and absf(debattement-1.473*k)<.002,"arbre_%s_%d"%[cle,k])
+		await controle._images(6)
+		await controle._photo("carrelet_%d"%k)
+	for filet in filets.values(): filet.butee=-1.
 
 func _ligne_de_vue() -> void:
 	# La capsule peut tenir sous un muret ou un toit. Examiner aussi un

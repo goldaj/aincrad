@@ -37,6 +37,7 @@ var inspections:Array[Dictionary]=[]
 var direction_coque:=.0
 var vitesse:=.0
 var roues:Dictionary={}
+var carrelets:Dictionary={}
 var habitations:=0
 
 static func destination(id:int) -> bool:
@@ -56,7 +57,17 @@ func proche(p:Vector3) -> int:
 	if absf(p.y-8.)<.56 and absf(p.x-PIED_TOUR.x)<3.2 and absf(p.z-PIED_TOUR.z)<3.82: return PARVIS
 	return -1
 
+func _viviers(q:Vector3) -> bool:
+	return Vector2(q.x-3510.,q.z+1120.).length_squared()<66.*66.
+
 func _logis(q:Vector3) -> bool:
+	if q.y>1.31 and q.y<10. and _viviers(q):
+		if absf(q.x-3510.)<8.226 and absf(q.z+1120.)<5.806: return true
+		for i in [526,532,535]:
+			var maison:Array=plan.batiments[i]
+			var net:=Vector2(q.x-maison[1],q.z-maison[2]).rotated(-maison[5]).abs()
+			if net.x<5. and net.y<4.: return true
+		return false
 	if q.y>10. and q.y<31.866 and absf(absf(q.x-2610.)-57.032)<10.538 and q.z>2652.2 and q.z<2724.22: return true
 	if q.y>18.35 and q.y<53.53 and absf(q.x-2610.)<17.93 and absf(q.z-2655.078)<31.112: return true
 	if q.y>23.92 or q.y<20.35 or absf(q.x+3390.)>36. or absf(q.z+1820.)>48.: return false
@@ -91,6 +102,7 @@ func lieu(q:Vector3) -> String:
 
 func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
+	if _viviers(q): return "bois"
 	if galerie.dedans or _logis(q): return "pierre"
 	if q.y>20.513 and q.y<20.712 and absf(q.x+3390.)<153. and absf(q.z+1820.)<153.: return "pierre"
 	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
@@ -349,6 +361,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				objet.queue_free()
 				volumes.erase(cle)
 				roues.erase(cle)
+				carrelets.erase(cle)
 				nappes.erase(cle)
 				parent.banques.erase(cle)
 		elif not volumes.has(cle):
@@ -377,6 +390,10 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			if not capture: continue
 			var mat:=_matiere(nom)
 			var m:=_volume(batiments,mesh,mat)
+			if cle.begins_with("balance_"):
+				if not carrelets.has(cle): carrelets[cle]=Carrelet.new(cle.right(2).to_int())
+				var filet:Carrelet=carrelets[cle]
+				filet.assembler(nom,m)
 			if nom.begins_with("CanalVoute"): nappes[cle]=m
 			if mat in [ecume,chutes,transfert,eau,flacons]: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if capture and decor.roues.has(cle):
@@ -397,8 +414,51 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			if m is GeometryInstance3D:
 				m.visibility_range_end=Portees.fin_visible(portee+m.get_aabb().size.length()*.5)
 
+class Carrelet:
+	## Les mailles et les cerceaux forment une seule pièce. La perche est
+	## immobile, la longueur que le tambour avale est celle du câble vertical.
+	var nappe:MeshInstance3D
+	var corde:MeshInstance3D
+	var tambour:MeshInstance3D
+	var axe:Vector3
+	var poulie:float
+	var longueur:float
+	var pivot:Vector3
+	var decalage:float
+	var butee:float=-1.
+	const COURSE=2.946
+	const RAYON=.329
+
+	func _init(i:int) -> void:
+		var azimut:=PI*.5+PI*i/6.
+		axe=Vector3(cos(azimut),0.,sin(azimut))
+		decalage=i*1.951
+
+	func assembler(nom:String,m:MeshInstance3D) -> void:
+		if nom.begins_with("NappeCarrelet"):
+			nappe=m
+		elif nom.begins_with("CordeTreuil"):
+			corde=m
+			poulie=m.get_aabb().end.y
+			longueur=m.get_aabb().size.y
+		elif nom.begins_with("Tambour"):
+			tambour=m
+			pivot=m.get_aabb().get_center()
+
+	func lever(t:float) -> void:
+		# Petite pause aux deux butées de la course, avec accélération douce.
+		var phase:=butee if butee>=0. else smoothstep(-.838,.838,sin(t*.369+decalage))
+		var h:=phase*COURSE
+		nappe.position.y=h
+		corde.scale.y=1.-h/longueur
+		corde.position.y=poulie*(1.-corde.scale.y)
+		var orientation:=Basis(axe,h/RAYON)
+		tambour.transform=Transform3D(orientation,pivot-orientation*pivot)
+
+
 func _naviguer(pied:Vector3,force:bool) -> void:
 	var t:=Time.get_ticks_msec()
+	for filet:Carrelet in carrelets.values(): filet.lever(t*.001)
 	for paire:Array in roues.values():
 		var roue:MeshInstance3D=paire[0]
 		roue.rotation.z=fposmod(t*.001*float(paire[1]),TAU)

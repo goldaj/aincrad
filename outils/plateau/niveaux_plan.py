@@ -104,6 +104,9 @@ def coupes(lire,plan):
                  [2656.448,2652.16,2677.59,2724.234],
                  [(10.14,"Est   ·   Vestibule"),(14.572,"Est   ·   Premier palier"),
                   (19.004,"Est   ·   Second palier"),(23.436,"Est   ·   Séjour et chambres")],
-                 [rampe(53,i,i+1,4.) for i in [10,14,18]])]
+                 [rampe(53,i,i+1,4.) for i in [10,14,18]]),
+        batiment(lire,["auberge_des_viviers"], [3498.69,-1129.651,3521.31,-1110.349],
+                 [(1.36,"Viviers   ·   Table commune"),(5.478,"Viviers   ·   Tribune")],
+                 [rampe(66,2,3,2.053)])]
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"))+"\n").encode()

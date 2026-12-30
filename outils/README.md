@@ -360,6 +360,10 @@ python -B outils/plateau/visites_002.py $jeu "$essai\tours" --seulement continu_
 - `barque` franchit la porte dans les deux sens. `canaux` exige l’appui,
   le regard et le plan de **chaque** départ inscrit. `escales` ajoute
   le vol et le retour au sol, la halte et les changements de couche.
+  Dans les [viviers](../docs/plateau/passages.md#les-viviers-des-collines),
+  ajouter au contrôle isolé `--rovia --album --vues=577 --carrelets` pour
+  photographier les trois positions du filet. La course de chacun des trois
+  treuils doit garder le câble de la bonne longueur et le moyeu sur son axe.
 - `conduits` joue toutes les voies, puis chaque détour, dans les deux sens.
   Le contrôle suit les nouveaux tracés du jeu sans modifier la série.
   `refuges` passe dans les deux salles. `granit` monte et redescend les
