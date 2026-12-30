@@ -1,0 +1,50 @@
+titre|La rue sans angle
+accroche|Vous passez trois fois devant la même enseigne rouge. Chaque fois elle est un peu plus haut au-dessus de vous. Dans la cour du fond la seule rue de cette ville s’enroule tout autour du ciel.
+choix|La spirale et l’espace à plusieurs niveaux proviennent du guide de Hollow Fragment. J’en fais un quartier à trois tours de rue dans une vasque de marbre. La version d’Antiquum Castle reste à Integral Factor. Le verre noir et le trône de F146 sont laissés à leur fiction.
+reserve|Le premier chemin enroule trois spires sans couper la pente. Quatre familles de raccourcis entre anneaux servent de retour. Soutenir les balcons du côté amont et réserver le centre au départ de la montée terminale, à distance des dernières maisons.
+sol basalte 49 8 7 rubis
+climat spirale 02 02:17 57424b 967561 3c3540 e2c7a4 af6a55 e5b25d|Les gradins de l’épisode 2 me servent à étager les premiers plans sans cacher le bas de la cour. Je change leur échelle et laisse les petits auvents rouges marquer les niveaux.
+p seuil 812 630 seuil 10 1 0/0 ~C001,C002|Porte du rebord|Des garde-roues empêchent de quitter la route avant le premier tournant. En dessous il y a déjà une autre rue.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 091 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p haut -377 887 vue 44 1 0/0 !|L’entame de la coquille|L’esplanade réunit le bord lumineux du plateau et la veine sombre du marbre. D’ici on peut compter les trois tours de la descente.
+p cache -816 -347 hameau 49 2 0/0 !|Le Guichet du haut|On découpe les pains en forme de quartier pour qu’ils s’alignent sur le rebord des fenêtres courbes.
+p ile 317 -747 pic 44 2 0/0 !|Le perron du nord|Le banc de pierre en surplomb permet de se croire au milieu de la place. Sous le banc on a gravé une coquille.
+p ville 676 287 arcades 100 1 0/0 !|Rougevire|Des arcades recourbées vers le vide soutiennent les terrasses de la ville. Les stores rouges s’abaissent au passage d’une ombre.
+p rouge -257 605 auberge 11 2 0/0 !|L’auberge des trois vues|Une enseigne à trois becs est visible depuis chacune des rues du dessous. Une petite plaque au sol en indique l’ombre de midi.
+p porte -534 -227 arche 44 2 0/0 !|La porte des quartiers|Une arcade sans battant marque le passage d’un étage de maisons au suivant. Une sente traverse les caves juste derrière.
+p laiton 197 -465 escalier 44 1 0/0 !|La traverse des pointes|Les marches de grès sont taillées en coin. Un fil de laiton sur le nez des marches garde longtemps la couleur du jour.
+p basse 394 167 hameau 53 2 0/0 !|Les Volets rouges|Au-dessous de la ville haute, les auvents ont fait place à des panneaux de bois rabattus le soir contre les fenêtres.
+p cave -137 324 roc 44 2 0/0 !|La queue de l’ombre|Dans une cave ouverte au pied du rempart, une longue rayure claire rejoint le fil de la rue.
+p corde -254 -107 moulin 9 2 0/0 !|Le petit monte-charge|La corde qui dessert les étals d’en haut a fini par arrondir un créneau de marbre.
+p penombre 78 -184 kiosque 8 2 0/0 !|L’arrêt des derniers feux|Un réflecteur d’airain donne une demi-heure de lumière aux dernières tables de la journée.
+p fond 113 48 place 20 1 0/0 !|La cour de l’œil|Depuis le fond, les balcons font trois cercles presque parfaits. Une seule coupure permet à l’escalier de pierre de s’élever jusqu’au ciel.
+p tour 0 0 tour 30 1 0/0 ~C001,C002|L’aiguille du fond|La première volée a été taillée dans la coquille. Au-dessus, la pierre blonde reprend le ton de la route à l’arrivée sur le plateau.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 093. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+r route 8 seuil 611,809 375,929 121,982 -136,967 haut -585,749 -749,564 -858,347 -906,112 -891,-125 cache -688,-539 -518,-688 -318,-787 -102,-830 114,-815 ile 491,-628 627,-472 715,-290 753,-92 740,103 ville 568,445 427,566 261,645 83,679 -94,664 rouge -397,509 -505,381 -574,233 -602,73 -589,-83 porte -447,-350 -335,-443 -204,-503 -65,-526 72,-513 laiton 303,-388 384,-288 432,-175 450,-56 437,61 basse 328,256 242,322 147,362 46,375 -50,362 cave -209,268 -261,197 -291,117 -299,37 -286,-41 corde -207,-162 -151,-200 -88,-220 -27,-223 30,-209 penombre 114,-147 139,-105 150,-60 147,-18 135,19 fond 87,68 tour|Les trois tours de la coquille
+r sentier 4 haut rouge cave tour|Le raccourci de l’enseigne
+r sentier 4 cache porte corde|Les portes du couchant
+r sentier 4 ile laiton penombre|Les escaliers du nord
+r sentier 4 ville basse fond|La traverse des auvents
+m table 1020 -33 0,0 14,14
+z aride 966 -204 163 558 16
+z pres -707 -775 190 394 -41
+z cuivre 218 938 462 109 -21
+h seuil 81 53 89
+h haut 77 58 111
+h cache 72 83 105
+h ile 66 64 108
+h ville 61 118 109
+h rouge 55 42 79
+h porte 49 39 85
+h laiton 43 40 77
+h basse 37 81 100
+h cave 31 37 79
+h corde 25 37 79
+h penombre 19 40 62
+h fond 12 38 53
+h tour 10 54 51
+i 1 98 81 80.2 79.4 78.6 77.8 77 76.17 75.33 74.5 73.67 72.83 72 71 70 69 68 67 66 65.17 64.33 63.5 62.67 61.83 61 60 59 58 57 56 55 54 53 52 51 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 17.83 16.67 15.5 14.33 13.17 12 11 10
+v haut|Depuis le bord|La douceur de la première courbe cache la longueur de la marche. Les arcades deviennent toutes petites au troisième tour.
+v ville|Le passage des stores|Une toile rouge, puis un deuxième auvent. Sous vos pieds, au-dessus de votre tête, les mêmes couleurs marquent d’autres heures du jour.
+v laiton|La coupe du virage|Les marches sont étroites du côté du mur. À l’extérieur la bande de laiton s’élargit pour recevoir tout le pied.
+v fond|Le ciel du fond|Depuis la dernière place, regardez le bord d’où vous êtes parti. La rue entière apparaît dans le ciel comme l’intérieur d’une coquille.

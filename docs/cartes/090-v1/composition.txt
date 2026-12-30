@@ -1,0 +1,38 @@
+titre|Les pommiers à l’envers
+accroche|Le pommier donne ses premières pommes par la cheminée. Quelques mètres au-dessus de la colline, des mottes entières ont quitté le pré. Sous les racines qui pendent à l’air libre, la récolte continue.
+choix|Le tome 1 évoque la difficulté à venir sans dessiner le lieu. Je prends les collines et terres flottantes de Hollow Fragment pour imaginer une cueillette sur deux hauteurs. La porte de la salle boisée rappelle F128, piste de lecteur à revoir. Ni le port de F133 ni la bibliothèque de F134 ne sont repris.
+reserve|Les îlots surnagent à 5–15 m au-dessus des pâtures. Leur projection sur la carte ne compte qu’une fois dans la surface. Garder praticables le pied du talus et la montée douce. Les échelles ne constituent jamais le seul retour.
+sol verger 17 20 24 terre
+climat vergerhaut 06 21:00 4f7539 b6d269 897754 d6ca94 d24a40 fff6d2|La clairière de l’épisode 6 s’ouvre sur un ciel très clair. Les ombres rondes sous les îlots viennent ici interrompre la lumière de la prairie.
+p seuil -207 222 seuil 10 1 0/0 ~C001,C002|Porte de la petite pomme|Au revers du battant on a sculpté un fruit à la place du heurtoir. Par-dessus la porte on en voit passer de vrais.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 089 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p portail 173 590 portail 9 1 0/0 !|La barrière du ciel|Une petite barrière au sommet du pré s’ouvre sur des quartiers de verger qui flottent à quelques mètres de l’herbe.
+p ville 634 202 quartier 106 1 0/0 !|Pommeraie-Haute|Autour des cheminées des manches en toile font descendre les fruits, de branche en branche, jusque dans les tonneaux de la rue.
+p hall -43 -288 arche 44 1 0/0 !|La grange en plein vent|Les grandes portes s’ouvrent sur une allée de troncs. Quand on arrive à la première rangée, le toit de la grange a disparu.
+p ombre -619 -302 vue 44 1 0/0 !|Sous les arbres du haut|De cette pente on voit l’autre face du verger et les yeux de lumière entre les racines. Un pont incliné rejoint le bord d’un pré flottant.
+p tour -792 -691 tour 31 1 0/0 ~C001,C002|La tour à mi-ciel|Sur la route haute l’herbe arrive de plain-pied au balcon du premier niveau. L’entrée du bas s’ouvre dans les racines.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 091. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p jus 806 -461 moulin 9 2 0/0 !|Le pressoir des voiles|Un toit mobile suit l’ombre de l’îlot le plus large. Sa voile claire égoutte la rosée dans les tonneaux de réserve.
+p neige 202 -979 ferme 14 2 0/0 !|Les Pétales blancs|Un seul arbre tardif couvre la rue de pétales longtemps après les autres. L’herbe monte jusque sur le toit de la laiterie.
+p vide -518 461 hameau 49 2 0/0 !|L’ancienne assise|Le fond de la mare aux oies ressemble à un morceau de ciel vert. Les maisons en dessinent les contours.
+p col -1008 29 pic 44 2 0/0 !|Le col des échelles|Deux échelles se rejoignent au reposoir dans la cime d’un arbre double. On voit tout le plateau depuis les branches.
+p faute 619 778 roc 44 2 0/0 !|Le pré des ornières|Un sillon de terre fraîche marque encore le départ d’un îlot. Le chemin en fait le tour par un terrain couvert de thym.
+p mottes -173 1008 bosquet 44 2 0/0 !|Le bois des corbeilles|On a tressé des corbeilles dans les branches surplombantes. Les fruits qui tombent roulent en leur milieu.
+r route 8 seuil portail ville hall ombre tour|La récolte des hauteurs
+r sentier 4 seuil vide col tour|Le chemin sous les îlots
+r sentier 4 ville jus neige tour|La lumière des branches
+r sentier 4 portail faute ville|La sente des ornières
+r sentier 4 hall neige|Le filtre des fleurs
+r sentier 4 vide mottes faute|La route des paniers
+m colline 461 42 -1022,-115 -475,-677 187,-778
+m colline 274 39 -115,648 245,446 734,245
+m talus 187 -15 -907,418 -518,518 -259,259
+m table 158 28 288,749 518,418 893,72
+z fleurs 158 -835 475 173 -23
+z foret -835 274 230 446 16
+z pres -43 461 734 346 -41
+l bassin -734 619 101 58 25
+v portail|Au bout du pré|Là-haut chaque motte a emporté un peu de la clôture blanche. Les petits bouts qui manquent sont ici, de chaque côté de la porte.
+v ville|Une rue sous les fruits|Au bord des gouttières la toile se plisse. Tout au bout une pomme rouge attend que son poids ouvre le dernier pli.
+v hall|La grange de plein jour|On a fermé deux battants devant un verger entier. Il suffit de les pousser pour entrer dans une nef de feuilles.
+v ombre|La colline du dessous|Levez les yeux vers les racines libres. Entre elles le soleil tombe à l’endroit précis où le pont prend pied sur la terre suspendue.

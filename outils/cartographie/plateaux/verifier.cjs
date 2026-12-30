@@ -343,13 +343,78 @@ function reseau(a){
   }
   return {acces:pts.map(p=>p.pt),liaisons};
 }
+// Mesures au sol des créations. Ces vérifications n'attribuent rien aux œuvres.
+function reperages({a,h}){
+  if(!a.esquisse)return;
+  const point=id=>a.sites.find(p=>p.id===id);
+  if(a.etage===76){
+    const p=point("bassin");
+    assert.equal(a.ponts.length,3,"Une traversée par accès au portail du 076");
+    for(const t of a.ponts){
+      const distances=t.trace.map(([x,y])=>Math.hypot(x-p.x,y-p.y));
+      assert.ok(Math.min(...distances)<40&&Math.max(...distances)>88,"Tablier en dehors du bassin");
+    }
+  }
+  if(a.etage===89){
+    assert.equal(a.rivieres.length,2);
+    for(const [w,ligne] of a.rivieres){
+      const signe=Math.sign(ligne[0][0]);
+      assert.ok(ligne.every(([x])=>signe*x>w/2),"Chevauchement des deux chenaux");
+    }
+  }
+  if(a.etage===92){
+    let precedent=86,montée=0,arc=0;
+    const trace=a.voies[0].trace;
+    for(let i=0;i<trace.length;i++){
+      const [x,y]=trace[i],z=h(x,y);
+      montée=Math.max(montée,z-precedent);
+      precedent=Math.min(precedent,z);
+      if(!i||Math.hypot(x,y)<108)continue;
+      const [u,v]=trace[i-1];
+      arc+=Math.atan2(y*u-x*v,x*u+y*v);
+    }
+    assert.ok(Math.abs(arc/(2*Math.PI)-3)<.03,"La rue du 092 doit parcourir trois spires");
+    assert.ok(montée<1.6,"Reprise de pente dans les trois spires · "+montée);
+    return {tours:arc/(2*Math.PI),montée};
+  }
+  if(a.etage===98){
+    // Projection horizontale des six pieds, par paire. La hauteur du fût,
+    // ses ajours et la couverture de sa silhouette restent à essayer en 3D.
+    const pieds=a.objets.filter(([m])=>m==="pied-dore");
+    assert.equal(pieds.length,6);
+    const tours=[...new Set(pieds.map(([,x])=>x))].sort((a,b)=>a-b);
+    assert.equal(tours.length,3);
+    const champ=id=>{
+      const p=point(id);
+      return tours.map(u=>{
+        const angles=[],appuis=pieds.filter(t=>t[1]===u);
+        assert.equal(appuis.length,2);
+        for(const [,x,y,w,b] of appuis)for(const i of [-1,1])for(const j of [-1,1]){
+          const X=x+i*w/2,Y=y+j*b/2;
+          for(let k=0;k<=24;k++){
+            const t=k/24;
+            assert.ok(Math.abs(h(p.x*(1-t)+t*X,p.y*(1-t)+t*Y)-28)<.08,"Sol du cône de vue · "+id);
+          }
+          angles.push(Math.atan2(Y-p.y,X-p.x)*180/Math.PI);
+        }
+        return [Math.min(...angles),Math.max(...angles)];
+      });
+    };
+    const deux=champ("deux"),trois=champ("trois");
+    const [[a1],[a2,b2],[a3,b3]]=deux;
+    assert.ok(a1>b2+1&&a3>a2+.5&&b3<b2-.5,"Le portique médian doit recouvrir le dernier à la première station");
+    assert.ok(trois[0][0]>trois[1][1]+1&&trois[1][0]>trois[2][1]+1,"Les trois portiques doivent se détacher à la deuxième station");
+    return {deux,trois};
+  }
+}
 if(require.main===module){
   const res=lire(+process.argv[2]),{a,h}=res;
   relations(res);
+  reperages(res);
   const cadres=JSON.parse(fs.readFileSync(0,"utf8"));
   process.stdout.write(JSON.stringify({
     coupes:chronologie(a),assises:assises(res),ruelles:ruelles(res),reseau:reseau(a),sols:res.sols,min:res.grille.minimum,max:res.grille.maximum,
     zones:cadres.map(({x,y,cote,objet})=>Geo.releve(a,x,y,cote,h,objet))
   }));
 }
-module.exports={lire,relations,assises};
+module.exports={lire,relations,assises,reperages};

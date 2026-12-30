@@ -1,0 +1,43 @@
+titre|La cour des quatre-vingt-dix-neuf fils
+accroche|Au bout de la ville les heurtoirs s’arrêtent, les couleurs des portes descendent sur le pavé et quatre-vingt-dix-neuf fils de pierre convergent vers la même marche. Le centième prend la forme d’un ruban rouge qui disparaît au-dessus de la voûte.
+choix|Je suis la progression ville, cour et approche du palais de Hollow Fragment. Des marches lumineuses d’Integral Factor je garde la lumière, en laissant de côté l’archipel. Les galeries de F153 restent une autre version. La cour annonce le palais rouge du 100. Elle ne contient pas ce palais.
+reserve|Garder un retrait couvert au bord du disque, une vraie échelle de porte dans les rues et une longue vue dégagée dans la cour. La tour rejoint le seuil sud retenu au 100. Les marches d’or n’en donnent que l’approche et la hauteur intérieure reste libre.
+sol craie 30 12 9 rubis
+climat couronne 14 19:09 918d83 ebc9a6 b79180 fff1d7 ad2439 f5ca6d|La vue du couronnement dans l’épisode 14 m’inspire le décalage d’échelle entre les petites portes au premier plan et la grande ombre de la dalle supérieure. La cour est créée pour cette montée.
+p seuil 381 549 seuil 10 1 0/0 ~C001,C002|Porte du fil neuf|Une entaille dans la pierre reçoit une étroite lame de tissu rouge. On retrouve cette couleur beaucoup plus loin, au-dessus des toits.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 098 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p bord 788 410 vue 44 1 0/0 !|Le balcon des couronnes|Le chemin se resserre entre les grands créneaux. Par temps clair, sous la route, plusieurs plateaux s’enfoncent dans les couches de nuages.
+p ville 270 -400 anneau 93 1 0/0 !|Les Cent Seuils|La rue se courbe autour de maisons à front blanc. Chacune a son heurtoir et sa bande d’étoffe souple. La dernière ne porte encore qu’un anneau vide.
+p cour 0 162 place 45 1 0/0 !|La cour des fils|Entre les dalles, quatre-vingt-dix-neuf rainures de couleur suivent le chemin qui mène au grand escalier. Les lignes prennent un éclat d’or près de la voûte.
+p tour 0 885 tour 27 1 0/0 ~C001,C002|La dernière marche d’or|Une unique flamme de soie rouge s’élève au-dessus du perron. L’ascension qui commence ici débouche au sud de la couronne verte du palais rouge.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 100. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p dore 616 -140 forge 8 2 0/0 !|Les heurtoirs|Des pièces de cuivre et de bronze sont fixées à la même hauteur sur un mur d’essai. Certaines ont la forme d’une feuille, d’un bec ou d’une clef.
+p jour -76 -799 hameau 45 2 0/0 !|Le matin des voiles|Dans un pli de la terrasse on lave de longues étoffes au soleil. Elles sont suspendues d’une rive à l’autre de la rue.
+p fil -475 -432 boutique 7 2 0/0 !|La dernière couleur|Une tige de pierre jaune prolonge exactement au sol la marque d’un cordon de laine qui sèche devant la vitrine.
+p horizon -821 -43 vue 44 2 0/0 !|Le bord du couchant|Un banc réunit deux baies qui ne donnent pas sur le même ciel. L’une encadre la cour, l’autre le dessous du dernier plateau.
+p repos -518 356 hameau 39 2 0/0 !|La halte des seuils|Les portes restent très basses et près du sol. Depuis les auvents on ne voit de la tour que les toutes premières marches.
+p coin 324 464 kiosque 8 2 0/0 !|Le dernier pli|Dans le tournant de la galerie une table de pierre porte les échantillons des fils de marbre. Une longue rainure y est laissée libre.
+p naissance -43 -227 portail 9 2 0/0 !|La rue sans porte|Au sortir des dernières maisons on entre dans un cadre de ciel nu. Les bandes de couleur commencent juste après le seuil.
+p ciel -281 670 roc 44 2 0/0 !|La pierre levée|Le bord d’une marche semble se détacher du sol et s’élever dans le vide. De profil on voit son appui dans la façade.
+r route 8 seuil bord dore ville naissance cour 0,518 tour|La dernière rue
+r sentier 4 seuil coin 194,702 tour|Le passage au soleil
+r sentier 4 ville jour fil horizon repos ciel tour|Le tour des fenêtres
+r sentier 4 naissance fil|La promenade des tissus
+r sentier 4 repos cour coin|La voie des échantillons
+r sentier 4 bord coin|Le balcon intérieur
+m table 216 25 659,292 302,-335 -119,-551
+m colline 248 21 -529,-302 -734,108 -421,583
+m talus 194 -10 86,-227 0,410 0,788
+z pres -551 119 205 443 -24
+z fleurs 475 151 151 464 31
+z jardin 22 -551 389 184 -19
+h cour 28 178 125
+h naissance 32 67 83
+h ville 41 126 86
+h tour 49 67 86
+f arcade 6 -227,0 -227,281 -108,508
+f arcade 6 227,0 227,281 108,508
+v bord|Les plateaux lointains|Attendez entre deux créneaux que l’air s’éclaircisse. Le chemin parcouru se lit un instant sur la tranche des plateaux du dessous.
+v ville|Le bruit des portes|Dans cette rue la plus haute du parcours, écoutez le tintement des heurtoirs contre le bois. Tous les seuils sont encore à taille humaine.
+v cour|Les lignes du retour|Les fils gardent la couleur des chemins qu’on vient de quitter. Marchez dans leur sens jusqu’à ce qu’on ne distingue plus qu’une seule ligne claire.
+v tour|Le centième fil|À la première marche, la dernière couleur quitte le sol. Suivez du regard le ruban rouge jusqu’à ce qu’il se perde sous la dalle du centième.

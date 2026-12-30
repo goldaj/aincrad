@@ -1,0 +1,37 @@
+titre|La montagne aux œufs
+accroche|Sur la grève les galets entrent à cinq dans la paume. En remontant la vallée on en trouve un gros comme une maison. La tour apparaît au bout du chemin entre deux pierres en équilibre.
+choix|Du guide de Hollow Fragment je tire une succession de graviers, de forêt et de galeries. Je pousse le changement d’échelle jusqu’à inventer des tamis de montagne. Une seule fumerolle salue la piste thermale d’Integral Factor. Je n’en déduis ni ville de bains ni fonderie comme dans F143.
+reserve|Rendre lisible la taille des roches en laissant dans le champ une fenêtre ou une barrière. Séparer le niveau de tri et la galerie de visite. Réserver un couloir stable entre les pierres, avec un accès latéral en forêt.
+sol craie 19 14 25 terre
+climat galets 03 03:41 756782 c7bcb8 62556e fceac5 88bdb0 f4bc74|Les taches de soleil du sous-bois dans l’épisode 3 soulignent les paliers de végétation. Je m’en sers pour détacher les pierres claires de l’ombre des hêtres.
+p seuil 288 1072 seuil 10 1 0/0 ~C001,C002|Porte du petit gravier|La battée de bronze s’ouvre au ras du sol. Le vent y pousse des milliers de petits grains arrondis.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 086 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p plage -16 608 plage 44 1 0/0 !|La plage sans eau|Des lignes de pierres polies forment des vagues blanches dans le creux d’un vallon qui n’a plus d’eau.
+p ville -468 250 bourg 110 1 0/0 !|Les Toits lestés|Une rangée de galets ambrés maintient chaque toit en place. Dans la rue de la montagne, un filet de vapeur s’échappe entre les pavés.
+p tri -156 -234 hangar 14 1 0/0 !|La galerie des tamis|Quatre planchers de chêne sont percés de trous ronds. Les roches descendent jusqu’au premier trou trop petit pour les laisser passer.
+p oeuf 452 -640 roc 44 1 0/0 !|Les œufs du col|Le chemin se rétrécit au passage d’une roche couleur de miel coincée en hauteur entre deux gros galets pâles.
+p tour 16 -1123 tour 32 1 0/0 ~C001,C002|La tour au nid|Le pied de la tour repose au fond d’une cuvette pleine de pierres presque sphériques. Les parements sont faits des mêmes galets, tranchés dans leur longueur.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 088. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p mousse -1076 187 hameau 50 2 0/0 !|La rue de Mousse|Des petits jardins en creux retiennent les pierres sur le versant boisé. Un sentier fait le tour des plus beaux îlots.
+p bois -749 -577 foret 44 2 0/0 !|Les hêtres à rouleaux|Les racines se soulèvent autour de quelques galets noirs. Des axes de bois ont été mis en travers pour empêcher les pierres de rouler.
+p toque -546 889 ferme 14 2 0/0 !|Les Paniers|Au fond d’un champ d’avoine séchée des paniers en osier sont alignés du plus petit au plus grand.
+p jais 796 374 hameau 51 2 0/0 !|Le Filon de jais|Des pendentifs de pierre noire sur un grand fil de lin traversent la rue d’un étage à l’autre.
+p bras 1014 -265 vue 44 2 0/0 !|La veine claire|D’ici les couleurs des roches dessinent un bras d’étoffe pâle dans les forêts sombres.
+p miel 250 109 pic 44 2 0/0 !|Le fond de la passe|Sous le talus, une épaisse veine couleur de miel se laisse traverser par la lumière. Une route de pierres noires tourne devant elle.
+r route 8 seuil plage ville tri oeuf tour|Du caillou à la montagne
+r sentier 4 seuil toque mousse bois tour|Les lisières en terrasses
+r sentier 4 seuil jais bras oeuf|La route des pendentifs
+r sentier 4 plage miel bras|Le tour des pierres claires
+r sentier 4 ville mousse|La rue des faîtes
+r souterrain 6 bois tri miel|Le crible des galeries
+m colline 499 41 -577,718 -983,125 -515,-733
+m crete 234 57 874,-125 499,-577 -109,-952
+m talus 234 -18 203,998 -218,437 -94,-109 172,-437
+m table 312 24 172,-1030 671,-452
+z pins -764 -31 484 702 14
+z foret -94 -421 671 281 2
+z verger 811 546 218 530 9
+v plage|Le bruit du pas|Tout en bas le gravier crisse. Plus haut les pas résonnent et l’on commence à marcher sur le sommet des pierres.
+v ville|La rue qui fume|À l’extrémité de la rue inclinée on voit un peu de vapeur dans la mousse. Ailleurs le soleil chauffe les galets des toits.
+v tri|Un tamis trop petit|Les pierres pâles ont traversé deux étages avant de rester là. Dans le trou juste à côté on voit le plancher suivant.
+v oeuf|Sous le galet de miel|La passe s’ouvre sur le blanc de la tour et le vert des hêtres. Un seul œuf haut perché prend à lui seul toute la couleur du soir.

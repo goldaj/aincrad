@@ -1,0 +1,38 @@
+titre|La nef d’acier
+accroche|Sur le pré les épées dressées ont la taille de peupliers. Dans la nef une centaine de lames montent de la plus courte à la plus haute. Leurs reflets font courir un seul éclair d’un mur à l’autre.
+choix|Le guide de Hollow Fragment laisse entrevoir des verrous et une salle des épées. J’en fais une suite de changements d’échelle, du pommeau de porte aux lames de la voûte. La cour d’eau et les treillis d’Integral Factor ainsi que la forteresse de F150 suivent d’autres partis.
+reserve|Laisser un passage fixe et large devant les verrous, sans manipulation à imposer. Réserver les lames émoussées à des niches séparées du chemin par un socle. Leurs reflets obliques doivent guider le regard le long de la nef.
+sol ardoise 17 13 13 fer
+climat orgue 09 10:34 354f4b 84a68c 404357 abbaca b4302f f2c585|L’ogive de l’épisode 9 donne le rapport entre la porte intérieure et l’espace d’approche. Je prolonge sa pointe en une rangée de lames brillantes.
+p seuil 608 -645 seuil 10 1 0/0 ~C001,C002|Porte du ruban|Sur la tôle sombre, un lien rouge traverse deux œillets. Il se prolonge dans les herbes rases du chemin.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 095 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p pre 312 -240 vue 44 1 0/0 !|Le pré des lames|De grandes gardes en laiton émergent de l’herbe sombre. Les dernières lames soutiennent l’auvent qui borde la voie.
+p ville -168 -216 quartier 85 1 0/0 !|Les Pommeaux|Les fenêtres ressemblent à de petites gardes d’épée. Des cordons de soie rouge retiennent les volets contre les murs d’acajou.
+p portes -444 216 portail 9 1 0/0 !|La rue des verrous|Sous une série de lucarnes étroites les verrous de bronze restent retirés dans leurs loges. Un pont de bois traverse devant eux.
+p nef -144 564 dome 16 1 0/0 !|La nef aux cent lames|Les pointes sont fichées dans la voûte comme les tuyaux d’un orgue. Un rai de soleil touche les gardes à tour de rôle.
+p tour -588 576 tour 29 1 0/0 ~C001,C002|La tour au pommeau d’or|Un nœud de soie rouge occupe toute la base de la rampe et remonte avec elle en s’amincissant sur les marches.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 097. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p net 516 276 moulin 9 2 0/0 !|Le filet de lumière|Un grand disque poli tourne lentement devant la cour. À intervalles réguliers un filet de clarté atteint le portail.
+p herbe 828 -96 ferme 14 2 0/0 !|Les prairies de fer|Au ras du chemin les feuilles de graminées ont un mince bord argenté. Le soir on les voit mieux que les lames.
+p feu -168 -708 hameau 43 2 0/0 !|Les Éteignoirs|Les petites maisons en pierre froide se serrent autour d’une place creusée dans une ancienne meule.
+p cour -720 -228 forge 8 2 0/0 !|Le dernier polissoir|Sur la cour le sol est rayé de traits parallèles. Par endroits la poussière de métal fait briller le pavé.
+p noeuds 204 768 hameau 44 2 0/0 !|Les Cordons|Des liens de soie se croisent sur les frontons. Les boucles anciennes ont la couleur des tuiles au matin.
+p douce 84 132 bosquet 44 2 0/0 !|Le pli du pré|L’allée d’arbres longe la grande voie sans jamais la rejoindre. À son extrémité on aperçoit les claires-voies au toit de la nef.
+r route 8 seuil pre ville portes nef tour|Les reflets d’acier
+r sentier 4 seuil feu cour portes|Le revers des lames
+r sentier 4 seuil herbe net noeuds nef|Les jardins des polisseurs
+r sentier 4 ville feu|La rue des maisons de fer
+r sentier 4 pre douce nef|Le détour des ombrages
+r sentier 4 douce net|La volée de lumière
+m table 252 29 -492,96 -108,504 -420,672
+m colline 384 41 888,-72 528,396 252,552
+m talus 108 -10 336,-168 -216,-252 -600,12
+m crete 180 34 -732,-192 -348,-564 252,-768
+z pres 396 -252 456 348 -32
+z basalte -324 444 480 168 -14
+z garance 168 768 336 144 0
+f arcade 9 -492,144 -384,312 -252,420 -144,564
+v pre|L’herbe et l’acier|Sous certaines gardes on pourrait installer une maison. Le fil clair des feuilles dans le vent suffit encore à leur voler la lumière.
+v ville|Une lame à chaque seuil|Le plus petit pommeau tient dans la main. Le plus grand, monté sur une traverse de porte, porte une corde grosse comme un bras.
+v portes|Le pas des verrous|Le passage reste grand ouvert devant les mécanismes de bronze. Seuls leurs reflets se touchent au milieu de l’allée.
+v nef|Un éclair traversant|Le soleil prend la plus longue des lames. De garde en garde sa tache claire court vers l’issue étroite de la nef.

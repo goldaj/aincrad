@@ -1,0 +1,42 @@
+titre|Le ciel sous la pierre
+accroche|La nuit tombe par étages. Tout au fond des galeries il ne reste plus un rayon de soleil, et c’est là, au-dessous de la pierre, que s’allume le plus grand ciel de la promenade.
+choix|Les corridors et les salles funéraires à plusieurs niveaux viennent du guide de Hollow Fragment. Les dalles sans inscription, le puits de jour et la voûte étoilée forment un parcours de lumière inventé. L’orage et les abris de F151 restent une autre ambiance.
+reserve|Garder un chemin extérieur sur les terrasses et deux remontées depuis la galerie basse. Donner aux yeux un palier avant chaque baisse de lumière. Sous les perforations de la fausse voûte le bord des marches reste visible en continu.
+sol basalte 34 13 12 fer
+climat veilleuse 11 11:05 202c46 4d7084 172637 8f9ea9 61b4c4 f4e0a6|La chambre de nuit de l’épisode 11 laisse lire les surfaces dans une étroite gamme de bleus. Je passe du bleu des ardoises à celui, presque noir, du basalte poli.
+p seuil -588 576 seuil 10 1 0/0 ~C001,C002|Porte du repos|Les deux battants tiennent dans l’épaisseur d’une colonne. Le grès doré du premier pas se couvre peu à peu d’ardoise.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 096 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p lys -302 302 jardins 55 1 0/0 !|Les terrasses de lys|De minces fleurs blanches émergent entre des dalles sans inscription. Le chemin en fait le tour par le bas.
+p ville -394 -151 bourg 76 1 0/0 !|Le Hameau des veilles|Sous les linteaux de pierre bleue les bougies sont à hauteur des yeux. Les cheminées blanches se confondent avec le ciel au lever de la lune.
+p oeil -35 -325 dome 16 1 0/0 !|Le puits des quatre jours|Le jour traverse quatre galeries de profondeur. Il faut s’écarter au troisième palier pour voir le plus petit rond de soleil, tout en bas.
+p voute 290 -23 val 44 1 0/0 !|L’autre ciel|Des points de lumière tombent d’une voûte de bronze percée d’étoiles minuscules. Le sol de basalte les redouble dans un silence parfait.
+p tour 719 302 tour 28 1 0/0 ~C001,C002|La tour de l’aube bleue|Le premier escalier semble prolonger la nuit des galeries. Au second tournant le jour redevient éblouissant derrière une dalle de quartz.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 098. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p doux -754 -139 hameau 38 2 0/0 !|La Lueur du bord|Dernières fenêtres avant le sentier de la couronne. Des pare-vent en pierre empêchent les bougies de s’éteindre.
+p jardin -394 -708 bois 44 2 0/0 !|La promenade des cyprès|Un tapis d’aiguilles épaisses assourdit les pas sur le chemin du nord.
+p sel 267 -754 hameau 42 2 0/0 !|Les Pâleurs|On polit ici de très petites lames de quartz destinées à fermer les trous de la voûte souterraine.
+p haut 661 -371 roc 44 2 0/0 !|Le dos de la nuit|Les miroirs en pierre claire à la surface du plateau alimentent les cheminées de lumière du dessous.
+p arc 220 499 portail 9 2 0/0 !|L’issue des lampes|Un corridor latéral rejoint une terrasse exposée au sud. La rampe s’enroule autour d’une lanterne presque blanche.
+p banc -35 847 vue 44 2 0/0 !|Le banc des derniers feux|Sous le ciel ouvert on reconnaît dans l’ordre les quatre terrasses, puis le hameau et au loin la pointe d’une tour.
+r route 8 seuil doux jardin sel haut tour|Le tour des cheminées
+r route 8 seuil lys ville|Le jour décroissant
+r souterrain 7 ville oeil voute tour|Le ciel de bronze
+r sentier 4 seuil banc arc tour|Les terrasses du sud
+r sentier 4 ville jardin|La sente de l’ardoise
+r souterrain 6 arc voute|La galerie latérale
+r sentier 4 lys arc|Le sentier des fleurs blanches
+t 2 3|Le chemin de la lumière
+m table 336 41 -603,-139 -278,-568 510,-441
+m colline 348 27 -35,626 452,487 789,186
+m talus 104 -14 -394,-244 35,-174 302,35
+z fleurs -162 383 418 151 25
+z ardoise -557 -441 290 360 43
+z pins 302 -789 452 174 -14
+h ville 56 111 101
+h oeil 41 61 88
+h voute 14 67 90
+h tour 32 59 81
+v lys|Les petites flammes blanches|Au bout des terrasses le soleil se retire, rangée par rangée. Les lys sont les derniers à garder la lumière.
+v ville|La dernière fenêtre|De la chambre haute on distingue la première marche de la descente. En dessous il y a déjà de la nuit.
+v oeil|Quatre fois le jour|D’un étage à l’autre le même rayon s’amincit. L’ombre d’une balustrade passe très lentement au milieu.
+v voute|Les étoiles du dessous|Attendez dans la pénombre au bord du passage. Les points d’or se multiplient autour de vous jusqu’à ce que l’escalier donne l’impression de monter dans le ciel.

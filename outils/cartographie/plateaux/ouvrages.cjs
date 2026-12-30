@@ -4,6 +4,15 @@
 module.exports=function ouvrages(d,ajouter){
   const lieu=id=>d.sites.find(p=>p.id===id);
   const poser=(t,x,y,w,b,a=0)=>ajouter(t,x,y,w,b,a,true);
+  if(d.etage===98){
+    // Gabarits du plan 098. Les trois portiques gardent le même jour libre de 12 m.
+    for(const [type,,contour] of d.formes){
+      if(type!=="dalle")continue;
+      const [[x,y],,[u,v]]=contour,h=(v-y-12)/2;
+      if(u<=x||h<=0)throw Error("Socle des portiques du 098");
+      for(const z of [y+h/2,v-h/2])poser("pied-dore",(x+u)/2,z,u-x,h);
+    }
+  }
   if(d.etage===66){
     // Les lucarnes et les pinacles occupent la partie horizontale des
     // faîtes. Pas de maison flottante dans une noue.

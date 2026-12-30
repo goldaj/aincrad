@@ -815,6 +815,327 @@ function esquisses({ins,r,o,e,l,tr,tag,txt,groupe,suite,tour,toit,voie,eauVive,a
       r(523,189,63,72,bois,or);toitVue(511,193,90,29);arcade(536,259,34,41,5);
       tag(362,535,"Trois paliers ouverts sur le jour",or);
     },"Coupe des vires");
+  coupe(83,"cale","Un bateau en travers de la rue",
+    "Le navire à quai et la pluie de Port Cove dans Integral Factor donnent le point de départ. Le deuxième navire est à terre.",
+    "Des coins bloquent le berceau. Un passage entre deux couples de la coque permet de passer du pavé du port au seuil des halles.",
+    [["cale",401,221,"Rue dans la cale"],["cale",199,369,"Coins d’arrêt"],["ville",117,252,"Rue basse"],["haut",670,210,"Vers les cales"]],()=>{
+      tr("M0 278H160V471H629V236H800V566H0Z",mur,2,pierre);
+      r(44,231,123,48,sol,or);r(651,184,158,47,sol,or);
+      for(let j=0;j<2;j++)groupe(j?592:251,453,j?37:-37,()=>{
+        r(-32,-121,64,151,parquet,or);tr("M-12 -130H32V-53Z",or,2,bois);
+      });
+      tr("M128 95Q176 451 401 451Q637 451 672 95Z",or,3,parquet);
+      for(let j=0;j<6;j++)tr(`M${139+j*17} 98Q${198+j*13} ${763-63*j} ${661-j*17} 98`,or,1.3);
+      tr("M145 176L657 128 648 205 151 257Z",or,2,fond);
+      tr("M111 253L689 196L688 219L112 275Z",or,2,bois);
+      r(91,74,598,26,parquet,or);
+      tr("M371 71V-50H414V71",or,2,bois);
+      tr("M306 100Q322 151 402 137T540 100Z",or,1.6,or);
+      l(86,258,729,196,vert,3,"7 7");fleche(718,197,-5,vert);
+      tag(400,513,"Berceau immobilisé",or);
+    },"Coupe transversale");
+  coupe(84,"coque","Au creux du fruit",
+    "La géologie de grès et les cavités du jeu Hollow Fragment ont inspiré une grotte végétale déposée dans une faille.",
+    "La capsule se cale entre les deux bancs de pierre. Une ouverture à chaque bout donne sur le chemin. Les cloisons internes forment un banc.",
+    [["graine",111,286,"Fente d’entrée"],["graine",377,383,"Cloison aplatie"],["graine",510,129,"Jour du fruit"],["graine",669,314,"Sortie vers la rive"]],()=>{
+      r(0,387,800,208,pierre,mur);
+      tr("M84 300Q122 78 358 78Q618 64 727 302L658 280Q571 144 353 135Q213 138 139 300Z",or,2,parquet);
+      tr("M72 362Q391 545 751 353L555 351 362 374 224 356Z",or,2,parquet);
+      for(const x of [142,214,278,517,565,642])tr(`M${x} 153Q${x<400?x-120:x+120} 269 ${x} 412`,or,7);
+      tr("M487 64L541 89 425 365 315 370Z",or,1.2,"#fbd08c49");e(514,116,24,18,fond,or);
+      for(const [x,y,a] of [[281,257,-12],[388,171,18],[540,315,38],[413,275,68],[41,195,9],[735,90,25]]){
+        groupe(x,y,a,()=>{
+          for(let j=-4;j<=4;j++)l(0,0,j*7,-31+j*j*.85,encre,1.5);
+          l(0,0,0,31,encre,2);e(0,28,4,9,or,or);
+        });
+      }
+      tr("M0 354H167L327 372H421L638 353H800",vert,4);tag(403,507,"Rive du lit sec",or);
+    },"Coupe de la capsule");
+  coupe(85,"signaux","Trouver son chemin dans la brume",
+    "Le lac et la brume sont repris du guide de Hollow Fragment. Je crée une lanterne dont le feu change de hauteur selon le chemin.",
+    "Trois lentilles et une seule flamme par mât. La hauteur du foyer et la forme de la coiffe permettent de s’orienter sans lire la couleur.",
+    [["verre",148,156,"Verre à facettes"],["haut",175,74,"Chemin haut"],["feu",400,241,"Rive du lac"],["ligne",661,357,"Passage sur l’eau"]],()=>{
+      r(0,441,800,135,lac,ciel);
+      for(let i=0;i<3;i++){
+        const x=147+253*i,c=[vert,or,encre][i];r(x-14,142,28,348,bois,or);
+        r(x-55,86,110,312,acier,mur);r(x-86,436,172,26,parquet,or);
+        for(let j=0;j<3;j++){
+          const y=141+j*101;o(x,y,39,ombre,or);
+          if(i===j){
+            tr(`M${x} ${y-31}l31 31 -31 31 -31 -31Z`,c,2,c);
+            o(x,y,16,or,encre);tr(`M${x+24} ${y-13}l107 -35v96l-107 -35Z`,c,1.3,c+"31");
+          }else l(x-21,y,x+21,y,mur,4);
+        }
+        if(!i)toitVue(x-76,88,152,59);
+        else if(i===1)tr(`M${x-70} 86a70 49 0 0 1 140 0Z`,or,2,bois);
+        else r(x-74,66,148,20,bois,or);
+        tag(x,517,["Crête","Berge","Levée"][i],c);
+      }
+    },"Élévation des feux");
+  coupe(86,"papillons","La couture du rempart",
+    "Le passage entre les ouvrages de défense et le champ évoqué dans Hollow Fragment me suggère un geste de reconstruction.",
+    "Des pièces de calcaire en papillon rapprochent visuellement les parements. Un escalier placé sur la face intérieure donne accès au haut du mur.",
+    [["joint",209,296,"Ancien mur"],["joint",441,202,"Clef en papillon"],["joint",370,393,"Ligne de rupture"],["ville",636,98,"Chemin de ronde"]],()=>{
+      r(0,464,800,102,jardin,vert);
+      tr("M48 461V50H106V92H167V50H223V92H281V50H343V92H398V49H461V92H522V49H582V92H640V49H731V462Z",or,2,pierre);
+      suite(7,j=>{
+        l(48,106+j*52,731,106+j*52,mur);
+        for(let i=0;i<5;i++){const x=119+i*124+(j%2)*50;l(x,106+j*52,x,158+j*52,mur);}
+      });
+      tr("M373 42L404 135 381 212 418 270 382 352 401 463",fond,17);
+      for(const [x,y,a] of [[398,127,-9],[392,202,9],[412,278,15],[390,354,-7],[396,413,-11]]){
+        groupe(x,y,a,()=>{tr("M-70 -25L0 -9 70 -25 70 25 0 9 -70 25Z",encre,2,pale);l(0,-6,0,6,or,2);});
+      }
+      suite(46,j=>{const x=(j*337)%800,y=453+55*sin(31*j);l(x,532,x+4,y,vert);o(x+4,y,6,rose,rose);});
+    },"Élévation extérieure");
+  coupe(87,"tamis","Le tri des œufs de pierre",
+    "Graviers et galeries de Hollow Fragment donnent les deux échelles de départ. Le mécanisme est une proposition de promenade.",
+    "Chaque étage retient les pierres qui dépassent un certain diamètre. On descend par des galeries latérales en suivant le tri du haut vers le bas.",
+    [["tri",276,111,"Première maille"],["tri",572,235,"Passage du milieu"],["tri",347,343,"Petit calibre"],["tri",639,422,"Escalier de visite"]],()=>{
+      r(0,0,800,566,pierre,mur);r(109,-1,576,498,fond,or);
+      for(let j=0;j<4;j++){
+        const y=125+110*j,w=84-19*j,k=3+j*2,v=420/k;
+        r(116,y+2,46,19,bois,or);
+        for(let i=0;i<k;i++){
+          r(164+i*v,y,v-w,20,parquet,or);
+          if((i+j)%3!==0)o(164+(i+1)*v-w/2,y-w*.24,w*.57,j%2?acier:bois,pale);
+          else{l(164+(i+1)*v-w/2,y-22,164+(i+1)*v-w/2,y+39,ciel,2,"6 5");}
+        }
+        r(585,y,91,20,bois,or);rambarde(590,y,83,3,28);
+        if(j<3)escal(596,y+19,64,90,8);
+      }
+      l(581,0,581,499,mur,3);tag(387,529,"Salle de tri",or);
+    });
+  coupe(88,"racine","Les deux vies du cloître",
+    "Une ruine centrale dans les marais est signalée par le guide de Hollow Fragment. Sa forme et la nouvelle rue sont des choix libres.",
+    "Les bouleaux prennent appui sur le haut des voûtes. La passerelle portée par ses propres pieux rejoint la rue de bois du quartier habité.",
+    [["arches",200,238,"Pierre de l’arcade"],["arches",449,134,"Lit des racines"],["tronc",277,84,"Bouleau de la nef"],["ville",626,324,"Chemin sur pilotis"]],()=>{
+      r(0,399,800,168,lac,ciel);
+      for(let x of [25,251,477])arcade(x,450,243,302,26,ciel,pierre);
+      for(const x of [264,492]){
+        tr(`M${x} 153l-5 -54 26 -49 -6 -76`,pale,13);
+        for(let j=0;j<12;j++){
+          const d=j%2?1:-1;tr(`M${x} 128q${d*j*17} 18 ${d*j*10} 60t${d*(j-4)*7} ${64+56*sin(j*91)}`,vert,2.4);
+          l(x-1,132-j*9,x+5,128-j*9,fond,1.9);
+        }
+        for(const y of [65,34,11])for(const s of [-1,1])o(x+56*s+17*cos(y),y,32+15*sin(y),pres,vert);
+      }
+      for(let i=0;i<6;i++)support(431+61*i,360,113,10);
+      r(407,352,398,21,acier,ciel);rambarde(413,351,387,17,35);
+      suite(24,i=>{const x=21+(i*79)%754,y=429+(i*111)%124;reflet(x,y,47,2);o(x-7,y-7,4,or,or);});
+    },"Façade sur l’eau");
+  coupe(89,"cours","La diagonale des tours",
+    "Deux sources, deux tours et un passage dans les airs sont indiqués pour Hollow Fragment. Les hauteurs et les minéraux sont de projet.",
+    "On entre dans la galerie par la tour bleue. La pente accompagne la descente vers la tour courte. Les deux eaux restent séparées au fond.",
+    [["haute",677,99,"Tour d’azur"],["haute",394,206,"Passage aérien"],["tour",116,220,"Tour d’ocre"],["bas",367,455,"Deux lits distincts"]],()=>{
+      cielDeFond("M-5 283L204 350 367 473 478 447 572 348 805 277");
+      tr("M0 370H217L277 436 320 480H497L575 393H800V566H0Z",mur,2,pierre);
+      r(321,451,63,38,bois,or);r(411,451,71,38,lac,ciel);
+      reflet(363,462,41,2,or);reflet(453,462,36,2);
+      tr("M29 375L63 178H186L220 375Z",or,2,parquet);
+      tr("M41 179Q117 66 205 179Z",or,2,bois);o(120,126,9,or,or);
+      r(634,91,99,302,acier,ciel);toitVue(626,90,116,76,eau);
+      for(let i=0;i<5;i++){r(663,135+i*52,37,29,ombre,ciel);r(86,188+i*35,57,20,fond,or);}
+      groupe(172,262,-8,()=>{
+        r(0,-75,485,75,ombre,or);rambarde(0,0,485,21,24);
+        suite(12,i=>support(6+43*i,-72,55,7));
+        r(-8,-88,503,15,parquet,or);
+      });
+      tag(402,525,"Regard vers le nord",ciel);
+    },"Coupe de la galerie");
+  coupe(90,"verger","La pomme qui tombe du pré",
+    "Les terres en l’air du jeu Hollow Fragment m’inspirent deux niveaux d’un même verger. La toile accompagne les fruits jusqu’au village.",
+    "Le reposoir de la route haute est à portée du pont. Sous les racines, le chemin au sol demeure libre sur toute la largeur du dessin.",
+    [["portail",221,137,"Motte suspendue"],["ombre",118,277,"Route inclinée"],["ville",554,271,"Manche de toile"],["ville",679,414,"Tonneau de réception"]],()=>{
+      cielDeFond("M0 375Q196 234 339 343Q583 275 800 371");
+      tr("M0 379L103 390Q256 507 408 451L800 456V566H0Z",vert,2,jardin);
+      tr("M157 133Q285 157 558 132Q503 260 296 200L225 240Z",or,2,pierre);
+      for(const x of [235,283,343,419,472])tr(`M${x} 186l18 37 -23 27 9 23`,bois,4);
+      for(const x of [257,377,492]){
+        l(x,85,x,143,bois,11);o(x,65,57,pres,vert);
+        for(let i=0;i<6;i++)o(x+39*cos(i),64+38*sin(i),7,rose,rose);
+      }
+      tr("M0 385Q142 309 236 140",or,16);
+      tr("M0 353Q115 305 219 115",or,2);
+      r(406,320,191,133,parquet,or);toitVue(378,322,245,88);
+      tr("M541 121Q506 218 619 212Q655 226 570 247Q533 271 630 300Q675 314 688 385",or,21);
+      tr("M541 121Q506 218 619 212Q655 226 570 247Q533 271 630 300Q675 314 688 385",bois,16);
+      r(638,373,106,82,bois,or);o(598,219,8,rose,rose);o(684,354,9,rose,rose);
+      for(const y of [390,431])l(634,y,748,y,or,3);
+      tag(328,519,"Passage sous les racines",vert);
+    });
+  coupe(91,"email","Les fleurs de l’escalier",
+    "Le jardin enclos, le bassin, la façade arrondie et les deux escaliers viennent d’Integral Factor. L’ornement en porcelaine est inventé.",
+    "Une branche bleue se prolonge sur les marches. Les deux volées longent les murs puis se rejoignent devant les baies du balcon.",
+    [["ville",294,174,"Balcon central"],["ville",196,333,"Volée de gauche"],["ville",597,335,"Rameau d’émail"],["fontaine",407,461,"Jets réunis"]],()=>{
+      r(0,421,800,159,sol,mur);tr("M244 417V75Q397 5 556 75V417Z",pale,2,pierre);
+      for(const x of [271,367,463]){arcade(x,218,67,133,9,encre,acier);l(x+33,117,x+33,211,ciel);}
+      arcade(349,421,100,139,14,encre,acier);
+      r(211,219,378,23,pierre,encre);rambarde(218,218,364,18,31);
+      for(let j=0;j<2;j++){
+        for(let i=0;i<16;i++){
+          const a=i/15,x=261-181*sin(a*1.6),u=j?800-x:x,y=222+12.7*i;
+          r(u-74,y,148,15,acier,encre,1);
+          e(u+14*cos(i*.64),y+7,7,4,ciel,ciel);l(u-63,y+15,u-63,y-20,encre,2);
+        }
+      }
+      e(400,495,140,41,acier,pale);e(400,486,131,33,lac,ciel);
+      for(const x of [262,309,491,538])tr(`M${x} 482Q${x} 359 400 417`,ciel,2);
+      l(400,417,400,485,ciel,4);
+    },"Façade sur la cour");
+  coupe(92,"spirale","L’adresse du dernier balcon",
+    "La descente en spirale de Hollow Fragment guide le dessin. Les trois tours et la disposition des rues sont inventés.",
+    "Au long de la spirale le rayon diminue de 306 m par tour. Les quatre traverses rejoignent les adresses de même orientation par des escaliers.",
+    [["haut",301,483,"Rebord"],["ville",544,345,"Arcades rouges"],["laiton",433,172,"Coupe du nord"],["fond",414,290,"Dernier tournant"]],()=>{
+      function p(t){
+        const a=(38+15*t)*PI/180,d=(75.5-.936*t)*3.13;
+        return [388+d*cos(a),279+d*sin(a)];
+      }
+      o(388,279,253,pierre,mur);o(388,279,42,fond,or);nord();
+      for(const j of [5,11,17,23])voie("M"+p(j)+"L"+p(j+48),10,vert,pres);
+      let route="M"+p(0);for(let t=.25;t<=72;t+=.25)route+="L"+p(t);
+      voie(route+"L388 279",18,or,bois);
+      for(let j=0;j<71;j++)if(j%6!==5)groupe(...p(j),38+15*j,()=>{
+        r(12,-5,9,10,j%4?rose:sol,or,1);l(0,-4,0,4,encre,1);
+      });
+      o(388,279,12,acier,or);tag(658,494,"Entrée",or);l(600,474,576,429,or);
+      tag(116,84,"Escaliers",vert);l(142,112,224,210,vert);
+    },"Plan des trois spires");
+  coupe(93,"navette","Le sol passé dans la navette",
+    "Le guide de Hollow Fragment offre une plaine fracturée. Les amarres du métier distinguent ici le passage à pied des grandes lignes de tension.",
+    "Au-dessus de la faille, trois nappes de fibres portent le passage. Un cordage de chaque côté précède le point d’attache dans l’herbe.",
+    [["faille",141,103,"Prairie haute"],["pont",400,241,"Tablier de chanvre"],["pont",646,126,"Retour de l’amarre"],["bas",433,463,"Passage sous les fils"]],()=>{
+      tr("M0 164H168L237 347 337 484H508L563 298 627 174H800V566H0Z",ciel,2,acier);
+      for(let j=0;j<7;j++){
+        tr(`M${18+j*22} 198L${188+j*11} 381`,ciel,1.3);
+        tr(`M${645+j*22} 198L${544+j*11} 399`,ciel,1.3);
+      }
+      r(0,127,162,52,jardin,vert);r(637,127,163,52,jardin,vert);
+      tr("M45 178Q402 312 759 178",or,17);
+      tr("M53 118Q402 252 751 118",or,4);
+      for(let j=0;j<=32;j++){
+        const a=j/32,x=54+696*a,y=118+268*a*(1-a);
+        l(x,y-5,x,y+65,or,2);l(x-7,y+53,x+4,y+67,bois,4);
+      }
+      for(const x of [70,728]){pilier(x,183,94,15);o(x,120,23,vide,or,6);}
+      tr("M189 241L595 324 M617 235L229 344",pale,4);
+      r(319,476,198,33,sol,or);tag(397,533,"Voie basse",ciel);
+    });
+  coupe(94,"ligne","La ligne qui se referme",
+    "Porte et bande rouge viennent du décor d’Integral Factor. Je reporte la couleur sur des arbres du bois sombre, jusqu’au passage de la chute.",
+    "En se plaçant dans la fourche on aligne les marques. Décalé de trois pas, on voit de nouveau les intervalles entre les troncs.",
+    [["oeil",65,151,"Fourche de visée"],["noir",325,126,"Troncs du premier rang"],["porte",637,146,"Porte du bois"],["noir",455,373,"Décalage des troncs"]],()=>{
+      function aspect(y,dx){
+        r(17,y,766,228,jardin,vert);
+        r(552,y+32,177,177,pierre,mur);arcade(585,y+208,110,162,17,or,pierre);
+        r(600,y+107,76,102,bois,or);r(563,y+119,154,17,rose,rose);
+        for(let i=8;i>=0;i--){
+          const w=48+.8*(8-i),x=115+50*i+(i-4)*dx,z=y+(i-5)*dx*.62;
+          r(x,y+15+(i%3)*12,w,202-i%3*12,parquet,bois);
+          l(x+13,y+64,x+13,y+182,or,1.4);
+          r(x,z+119,w,17,rose,rose);
+        }
+        tr(`M53 ${y+207}v-70l-19 -27 M53 ${y+137}l32 -29`,or,6);
+      }
+      aspect(18,0);aspect(320,12);
+      tag(400,283,"Au repère, puis trois pas de côté",or);
+    },"Étude de visibilité");
+  coupe(95,"resine","Le soleil de la forêt basse",
+    "Le canyon, la grotte et la forêt de Hollow Fragment donnent les trois moments du parcours. J’installe le couvert sous la lèvre du canyon.",
+    "Deux puits d’air restent ouverts à côté des alvéoles d’ambre. Le chemin entre dans l’ombre puis rejoint les arbres sous le deuxième puits.",
+    [["surplomb",610,157,"Fenêtre de résine"],["galerie",250,230,"Descente"],["ville",501,410,"Forêt basse"],["balcon",682,324,"Balcon de la veine"]],()=>{
+      soleil(443,48,23);
+      tr("M0 166L258 130 513 107 763 133 800 131V566H0Z",mur,2,pierre);
+      tr("M0 180Q174 148 275 196L423 224Q590 153 739 205L683 419 334 471 248 353 0 271Z",mauve,1.8,fond);
+      for(const [x,w] of [[292,91],[438,27],[555,105],[692,25]]){
+        const c=w<31?fond:bois;r(x,108,w,115,c,or);
+        if(w>31){
+          e(x+w*.49,167,w*.25,39,or,pale);
+          tr(`M${x} 219L${x-154} 456H${x-27}L${x+w} 219Z`,or,1,"#e8b04454");
+        }
+      }
+      tr("M0 267L223 286 344 454 661 415",or,6);
+      for(let j=0;j<11;j++)cime(349+j*31,454-j*4,148+59*sin(j*3.47));
+      r(626,333,128,21,parquet,or);rambarde(631,334,106,5,39);
+      tag(157,93,"Vent du canyon",pale);tag(387,515,"Couvert à l’abri du vent",vert);
+    });
+  coupe(96,"orgue","La voûte aux cent lames",
+    "Les verrous et la salle des épées sont signalés dans Hollow Fragment. Les lames sans tranchant deviennent ici un décor de façade intérieure.",
+    "Quatre groupes de vingt-cinq lames graduées reposent au-dessus du soubassement. Deux rails en retrait isolent le chemin et son entrée dans la tour.",
+    [["nef",134,270,"Lames latérales"],["nef",306,375,"Gardes dorées"],["nef",409,415,"Départ du passage"],["tour",411,241,"Baie de la tour"]],()=>{
+      r(0,387,800,189,pierre,mur);arcade(24,404,752,387,29,or,acier);
+      arcade(326,430,148,259,15,or,pierre);
+      for(let i=0;i<100;i++){
+        const j=i%25,k=Math.floor(i/25),x=54+5.23*j+k*134+(i>=50?164:0),
+          h=83+max(0,177-Math.abs(x-400)*.51)+23*sin(j*PI/24),y=383-12*cos(k*TAU/4);
+        tr(`M${x-2} ${y}v-${h}l2 -13 2 13v${h}Z`,i%5?pale:or,.8,acier);
+        l(x-3,y,x+3,y,or,2);l(x,y,x,y+11,rose,1.7);
+      }
+      for(const x of [37,488]){r(x,414,274,37,pierre,or);rambarde(x,462,271,17,28);}
+      tr("M335 404L259 566H539L462 404",or,2,parquet);
+      tag(401,527,"Passage libre",or);
+    },"Élévation de la nef");
+  coupe(97,"voute","Quatre jours puis la nuit",
+    "Les volumes funéraires à plusieurs niveaux reprennent un motif de Hollow Fragment. Leur nombre et la seconde voûte sont inventés.",
+    "Le puits de gauche distribue un jour décroissant. À sa droite, les conduits renvoient le ciel vers une plaque percée au-dessus de la galerie.",
+    [["lys",100,88,"Terrasse du jour"],["oeil",221,238,"Faisceau traversant"],["voute",589,362,"Plaque de bronze"],["voute",573,471,"Voûte étoilée"]],()=>{
+      r(-1,89,802,479,pierre,mur);
+      for(let i=0;i<4;i++){
+        const y=108+105*i;
+        r(33,y,365,82,fond,acier);r(150+i*9,y-23,145-18*i,26,fond,mur);
+        for(let x of [49,310]){arcade(x,y+81,72,78,7,ciel,acier);r(x+9,y+62,53,18,acier,or);}
+      }
+      tr("M140 26H297L243 508H207Z",or,1,"#efe2ad52");
+      tr("M418 507V426Q425 273 765 375V507Z",ciel,2,fond);
+      for(let i=0;i<3;i++)tr(`M${489+i*101} 92L${547+i*68} 346`,or,12);
+      tr("M416 427Q468 293 765 385",or,9);
+      for(let i=0;i<59;i++){
+        const x=456+(i*137)%291,y=390+(i*37)%95;
+        o(x,y,1+(i%3)*.65,or,or,1);
+      }
+      suite(11,i=>{l(54+i*59,88,45+i*59,55,vert,2);o(44+i*59,52,5,pale,pale);});
+      l(0,90,800,90,vert,3);tag(392,538,"Galerie de nuit",ciel);
+    },"Coupe dépliée");
+  coupe(98,"portiques","Deux tours puis trois",
+    "Les jeux donnent deux lectures différentes. Le diagramme teste comment une ligne de trois portiques peut ne donner que deux silhouettes.",
+    "En or, la vue de l’avenue. La porte large couvre toute la largeur de la dernière. En bleu, une seconde station vers laquelle les trois façades sont dégagées.",
+    [["deux",63,238,"Avenue des deux tours"],["trois",568,89,"Station latérale"],["deuxieme",547,364,"Porte large"],["dos",633,347,"Dernière porte"]],()=>{
+      // Les coordonnées suivent les ancrages arrondis du disque. Échelle des deux axes identique.
+      const pt=(x,y)=>[713+.746*x,355+.746*y],A=pt(-874,-157),B=pt(-202,-302);
+      const tours=[[-537.5,16.5,17],[-235.5,22.5,50],[-112,13,13]];
+      const coin=(x,y)=>pt(x,y).join(" ");
+      r(0,0,800,565,jardin,vert);nord();
+      for(let i=0;i<9;i++)l(0,355-61*i,800,355-61*i,mur,.55);
+      l(0,355,800,355,encre,1.4,"12 5");
+      tr("M"+A+"L"+coin(-213,-50)+"L792 356L792 479L"+coin(-258,50)+"Z",or,1.8,"#eeb24c35");
+      for(const [x,w,h] of tours){
+        const angles=[pt(x-w,h),pt(x+w,h),pt(x-w,-h),pt(x+w,-h)].sort(([s,t],[u,v])=>(s-B[0])/(t-B[1])-(u-B[0])/(v-B[1]));
+        for(const z of [angles[0],angles[3]])l(...B,...z,ciel,1.8,"5 5");
+        r(...pt(x-w,-h),2*w*.746,2*h*.746,parquet,or,2);
+        l(...pt(x-w,0),...pt(x+w,0),or,5);
+      }
+      for(const [u,v] of [[-521,-17],[-554,17],[-125,-13],[-99,13]])l(...A,...pt(u,v),or,1.3);
+      o(...A,10,or,or);o(...B,10,ciel,ciel);
+      tag(166,451,"Deux silhouettes",or);
+      tag(269,68,"Trois silhouettes",ciel);
+      cote(312,502,538,502,"303 m");
+    },"Plan des lignes de vue");
+  coupe(99,"quatrevingt","Là où montent les couleurs",
+    "La ville puis la cour viennent de Hollow Fragment. Des marches d’Integral Factor je garde la lumière. Le ruban et les fils sont inventés.",
+    "Chaque plateau traversé est évoqué par une ligne dans le sol. La dernière monte à la verticale et change de matière au seuil du 100.",
+    [["naissance",134,481,"Entrée des couleurs"],["cour",514,349,"Fils de pierre"],["tour",415,223,"Perron doré"],["tour",439,75,"Ruban du centième"]],()=>{
+      tr("M0 75H800V249H0Z",mur,2,pierre);
+      arcade(267,259,266,244,27,or,pierre);arcade(301,247,198,198,17,or,acier);
+      for(const x of [38,152,564,678])arcade(x,240,93,164,13,pale,acier);
+      for(let j=0;j<13;j++)r(335-4*j,179+j*7,130+8*j,7,bois,or,1.6);
+      tr("M298 268L11 566H790L502 268Z",or,2,sol);
+      for(let i=0;i<99;i++){
+        const s=(i-49)/49,c=[or,ciel,vert,rose,mauve,pale][i%6];
+        tr(`M${400+387*s} 566Q${400+173*s} 416 ${400+101*s} 271`,c,i%11?1:2.5);
+      }
+      tr("M402 267Q424 199 394 148Q345 97 438 51Q492 32 467 -8H501Q518 54 453 75Q384 100 414 141Q435 191 402 267Z",rose,2,"#c73b43");
+      tag(131,304,"99 lignes",or);tag(653,305,"Vers le 100",rose);
+    },"Perspective de la cour");
 }
 if(typeof module!=="undefined")module.exports=esquisses;
 else window.Esquisses=esquisses;

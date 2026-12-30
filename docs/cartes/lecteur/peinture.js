@@ -698,6 +698,12 @@ const Peinture=(()=>{
             for(let j=0;j<10;j++)poly([[x,y],c[j],c[(j+1)%10]],j%2?"#834158":"#b0647b");
             disc(x,y,.4,clair);
           }else dome(x,y,r,col,9);break;
+        case "pied-dore":
+          box(x-w/2,y-b/2,w,b,"#632b43");
+          box(x-w/2+.9,y-b/2+.9,w-1.8,b-1.8,"#f2dfb6");
+          box(x-w/2+1.5,y-b/2+1.5,w*.29,b-3,"#d69d42");
+          box(x+w/2-3,y-b/2+.8,2.1,b-1.6,"#fff4cf");
+          break;
         case "portail":
           at(x,y,a);
           for(let j of [-1,1]){stone(j*r-1,-b/2,2,b);disc(j*r,0,1.3,clair);}

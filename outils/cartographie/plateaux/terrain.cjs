@@ -265,6 +265,8 @@ function champ(d) {
     if(x*x+y*y>(R-11)**2||eau[k]<6||terres[k]<8||routes[k]<8||d.etage===66) continue;
     const [a,b,rand]=graine(i,j,d.etage);
     const d0=rand/65536, d1=(hache(i,j,711)>>>16)/65536;
+    // Le champ des deux vues des portiques du 098 ne reçoit que de la bruyère basse.
+    if(d.etage===98&&x>=-898&&x<-76&&y>=-335&&y<=61)continue;
     const taux=(d.etage===27?0:densite[k])*sec[k]*lisse((.86-m)*1.55)*(1-.62*crag[k]);
     let fam=frange[k],r=0;
     if(d0<taux){
@@ -325,6 +327,7 @@ function peindre(d,ch,out) {
           let b=melange(eau1[c],eau0[c],bleu);
           b=melange(b,eau2[c],opal);
           if(casiers&&casiers[k])b=melange(dessin.bassins[casiers[k]-1][c],255,opal*.36);
+          else if(dessin?.courant)b=melange(b,dessin.courant(x,y)[c],.8-.13*bleu);
           else if(dessin?.eau)b=melange(b,dessin.eau[c],.22+.24*(1-bleu));
           a[pos+c]=melange(b,240,ecume)+(grain*7+reflet*7)*(.5+.5*opal)+noise(x/196,y/208)*9;
         }
