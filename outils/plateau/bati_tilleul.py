@@ -350,6 +350,8 @@ def ecrins(m):
 
 def baie(m, x, y, z, w, h, haut=0.0, vitre="446d71", bois=DORMANT, porte=False, paire=False, bandeau=False):
     """Tableau creux avec claveaux, croisée et linteau, ou deux vantaux."""
+    if hasattr(m, "relever_baie"):
+        m.relever_baie(x,y,z,w,h,haut,vitre,bois,porte,paire,bandeau)
     r = 0.5 * w
     y0 = y + h - haut
     fin = 0.081 if porte else 0.047
@@ -746,6 +748,8 @@ def croisee_de_l_auberge(m):
     """Quatre vitres à feuillure. Le dormant est inclus dans la cote hors tout."""
     with m.repere(-0.692, 2.012, 0.003):
         # Tableau à l'ombre côté haut. La traverse centrale reste fine.
+        if hasattr(m, "relever_baie"):
+            m.relever_baie(0,-0.3,0,0.532,0.6,0,"7fa2ae","594c41",False,False,False)
         m.bloc((0, 0, 0.027), (0.532, 0.6, 0.051), "382e28", BOIS)
         for k in (-1, 1):
             for j in (-1, 1):

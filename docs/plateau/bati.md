@@ -876,7 +876,7 @@ Dans [AJ12 · 04 min 40 s](https://github.com/goldaj/aincrad-visual-references/b
 
 ## Le jardin et le porche de Tolbana
 
-Depuis le sentier méridional, on passe devant l’étal, on tourne le dos au jet pour voir les buis puis on rejoint le porche à l’ouest de l’auberge. La chaussée reste praticable dans le jardin. Les positions géographiques viennent du plan retenu du 001. Les trois images de l’épisode 2 de 2012, vues directement, donnent les formes et les contrastes. Les enseignes françaises, les objets vendus, le bois au revers de la vasque, la venelle et les étages au-dessus du passage sont des interprétations. L’auberge est un extérieur fermé.
+Depuis le sentier méridional, on passe devant l’étal, on tourne le dos au jet pour voir les buis puis on rejoint le porche à l’ouest de l’auberge. La chaussée reste praticable dans le jardin. Les positions géographiques viennent du plan retenu du 001. Les trois images de l’épisode 2 de 2012, vues directement, donnent les formes et les contrastes. Les enseignes françaises, les objets vendus, le bois au revers de la vasque, la venelle et les étages au-dessus du passage sont des interprétations. [Les trois maisons du tilleul](passages.md#les-deux-rues-du-tilleul) ouvrent sur les deux rues et le quai dans les sources après 0.7.0.
 
 | Référence et observation | Angle du 001 et limites |
 |---|---|
@@ -894,7 +894,7 @@ Le fond du dessin a motivé la rangée de trois fenêtres au-dessus de la grande
 
 **Reproduction.** Générer `bati.py`, les banques `vallee` et `fontainiers` avec `bati_blender.py`, puis `ombres_rues.py fontainiers`, `flore.py`, `ombres_futaie.py` et `fetuques.py`. Après import, utiliser `viser.gd` et les cotes des quatre vues. Les témoins de la reprise du 30 décembre sont en Équilibré à 750 m. Les positions d’œil et le parcours de part et d’autre du bassin se contrôlent par `points_de_vue.gd -- --vues=huis_brun,buis_soir,orme0 --relier=orme0,orme1,orme2,orme3,orme4,buis_soir,orme6,orme7,orme8,orme9,orme10,orme11,orme12,huis_brun`. Le contrôle inclut aussi les seuils futurs et le côté couvert. Voir les [résultats du 30 décembre](essais.md#place-du-tilleul--30-décembre-2026). Lors de la première passe avec galerie haute, les 107 itinéraires totalisaient 242 874 échantillons, les 19 071 poses étaient reproductibles et les 420 proximités de troncs et 658 croisements avec les couronnes contrôlés n’ont signalé aucun contact de charpente. Garder les vues distinctes des contrôles de passage et de toute conclusion sur la fréquence d’affichage.
 
-**Suite du lieu.** Préserver le détour piéton au pied de la vasque et la largeur libre vers la tour. Une future ouverture de l’auberge demandera un seuil et un intérieur indépendants. Les inscriptions et la vente restent décoratives. Les points sont remis au chantier de carte par leurs identifiants, sans changer l’interface de voyage.
+**Suite du lieu.** Préserver le détour piéton au pied de la vasque et la largeur libre vers la tour. Maintenir l’accès par les deux arcs du quai et la porte brune et conserver les hauteurs sous le pignon. Les inscriptions et la vente restent décoratives. Les points sont remis au chantier de carte par leurs identifiants, sans changer l’interface de voyage.
 
 
 ### Du four au rouet des moulins

@@ -861,6 +861,8 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 30 décembre 2026.** Note l’état de reprise dans le dossier du chantier sur D: et précise les limites d’une reprise après une coupure complète. Sur `decors/001-interieurs`, reprise de la [place du tilleul](../plateau/bati.md#le-jardin-et-le-porche-de-tolbana), des maisons de la place, du quai, des jets, de l’étal et de la contre-allée. Comparaison des trois plans de l’épisode 2 fournis. Le [contrôle](../plateau/essais.md#place-du-tilleul--30-décembre-2026) distingue les repères d’ajustement des témoins, et le bois du tilleul de la charpente des maisons. L’accès aux intérieurs de l’auberge et des boutiques suit ce lot.
 
+**Assistant · 30 décembre 2026.** Sur le premier plateau, j’ai ouvert [l’auberge du beffroi, Lueurs et le relieur de Tolbana](../plateau/passages.md#les-deux-rues-du-tilleul). Les huis reprennent les ouvertures de la place. Les métiers et l’agencement intérieur relèvent du projet. Les huit accès communiquent avec les rues. J’ai ajouté un contrôle de l’espace réellement libre dans les portes après la pose des objets. Les deux vues supplémentaires du champ de l’ouest à 05 min 33 et 05 min 37 de l’épisode 1 sont à confronter aux extérieurs dans le neuvième lot. La distribution 0.7.0 reste inchangée.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

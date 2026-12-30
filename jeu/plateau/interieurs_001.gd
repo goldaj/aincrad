@@ -19,7 +19,7 @@ var passages_par_lieu:Dictionary={}
 var focale_libre:=false
 
 # La rue et les mécanismes du moulin partagent un angle, y compris au retour.
-# Les autres logis emploient l'horloge du matériau sans créer ce relais.
+# Les baies donnant sur les moulins partagent aussi ce relais, sans machine intérieure.
 class Entrainement extends Node:
 	var bati:Node3D
 	var surface:ShaderMaterial
@@ -301,13 +301,13 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 		p._coque(banque)
 		return
 	var uniques:Dictionary=banque.duplicate()
-	if p.plan.has("moulin"):
+	if p.plan.get("abords",{}).has("voiles"):
 		var relais:=Entrainement.new()
 		relais.name="Entrainement"
 		relais.surface=p.surface
 		if p.monde!=null:
 			relais.bati=p.monde.plateau.bati
-			relais.decalage=relais.bati.dephasage(p.plan.moulin)
+			if p.plan.has("moulin"): relais.decalage=relais.bati.dephasage(p.plan.moulin)
 		p.salle.add_child(relais)
 		relais._process(.0)
 	Fenetres.monter(p,uniques)

@@ -41,6 +41,9 @@ RECETTES = {
     "carillon": ("Carillon001", "interieur_moulins"),
     "huilerie": ("Huilerie001", "interieur_moulins"),
     "papeterie": ("Papeterie001", "interieur_moulins"),
+    "beffroi": ("Beffroi001", "interieur_beffroi"),
+    "lueurs": ("Lueurs001", "interieur_lueurs"),
+    "reliure": ("Reliure001", "interieur_reliure"),
 }
 
 
@@ -51,6 +54,7 @@ class Interieur:
         self, identifiant, nom, rue, sortie, orientation=(0, 1), *, ambiance="pierre", altitude=850.0, recul=3.17
     ):
         self.lots = {}
+        self.passages = []
         self.plan = dict(
             format="aincrad.interieur/1",
             id=identifiant,
@@ -138,6 +142,10 @@ class Interieur:
         self.appuis.fut((x, y, z), (x, y + h, z), r, r, "b19568", PLEIN, n)
         if plan:
             self.plan["piliers"].append([x, z, r, y, h])
+
+    def passe_libre(self, centre, angle, largeur, hauteur, epaisseur):
+        """Conserver les cadres réellement ouverts pour les épreuves, sans nouvelle donnée en jeu."""
+        self.passages.append((centre, angle, largeur, hauteur, epaisseur))
 
     def rampe(self, depart, arrivee, largeur):
         """Les marches sont sculptées à part. Les pieds glissent sur un plan continu."""
@@ -362,6 +370,10 @@ def fabriquer(cle, sortie):
 
         calculer_contact(p)
     exemplaires(objets, p)
+    if piece.passages:
+        from tremies import verifier_passages
+
+        print(cle, verifier_passages(piece.passages), "sondes sur les portes intérieures", flush=True)
     if p["volees"]:
         from tremies import verifier as degagement
 

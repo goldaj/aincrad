@@ -83,7 +83,7 @@ static func _vue(p:Node3D,mat:ShaderMaterial,mats:Dictionary) -> void:
 			continue
 		# Seul le maillage demandé est conservé. Pas de deuxième secteur, ni de corps physique.
 		var etat:=ressource.get_state()
-		var moulin:bool=cle=="bati-vallee" and p.plan.has("moulin")
+		var moulin:bool=cle=="bati-vallee" and cour.has("voiles")
 		var ailes:Mesh
 		for i in etat.get_node_count():
 			var nom:=String(etat.get_node_name(i))

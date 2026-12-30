@@ -4,6 +4,20 @@ extends SceneTree
 ## Aucune commande du bureau n'est lue ni émise par le banc.
 const PlansInterieurs:=preload("res://interface/carte_interieurs_001.gd")
 const Itineraires := {
+	"reliure":[[-0.029,-3.381],[-4.628,-3.388],[-4.696,-1.902],[-4.913,-3.767],[-5.192,-6.199],
+		[-4.932,-3.427],[-0.179,-3.392],[2.454,-2.962],[6.991,-3.141],[3.507,-3.092],
+		[0.047,-3.317],[-0.156,-6.561],[7.264,-6.561,3.439],[6.786,-4.032,3.439],[4.506,-3.172,3.439],
+		[2.486,-3.682,3.439],[1.261,-4.821,3.439],[-1.385,-4.852,3.439],[-1.547,-3.529,3.439],[-4.809,-3.531,3.439],
+		[-4.634,-5.483,3.439]],
+	"lueurs":[[-0.88,-3.367],[-0.885,-5.71],[-0.888,-7.41],[-4.292,-7.445],[-4.243,-9.026],
+		[-3.436,-10.751],[-1.222,-10.798],[-3.015,-10.771],[-4.211,-9.025],[2.392,-9.018,3.109],
+		[2.013,-10.578,3.109],[0.118,-10.501,3.109],[2.106,-10.605,3.109],[2.184,-7.612,3.109],[1.776,-6.998,3.109],
+		[1.651,-2.729,3.109],[-0.631,-2.642,3.109],[-1.683,-2.631,3.109],[-2.288,-2.608,3.109],[-3.021,-3.124,3.109],
+		[-3.562,-3.521,3.109],[-3.416,-7.382,3.109],[-0.759,-7.37,3.109]],
+	"beffroi":[[0,-3.18],[-7.68,-3.18],[-5.8,-3.25],[-2.2,-3.25],[-0.59,-4.12],
+		[-0.53,-8.32],[-8.52,-8.32,3.868],[-8.46,-5.27,3.868],[-8.45,-1.62,3.868],[-8.445,-5.981,3.868],
+		[-7.541,-6.5,3.868],[-5.565,-6.496,3.868],[-5.565,-2.61,3.868],[-5.565,-6.446,3.868],[-0.661,-6.888,3.868],
+		[-0.631,-2.046,3.868],[-0.531,-0.85,3.868]],
 	"pavillon":[[0,-3.397,0],[-0.027,-5.636,0],[2.813,-5.578,0],[8.553,-5.329,0],[11.913,-6.273,0],
 		[12.878,-10.841,0],[8.06,-11.556,0],[2.118,-11.586,0],[-0.057,-12.12,0],[0.059,-13.95,0],
 		[3.44,-14.042,0],[3.501,-12.04,0],[13.872,-12.049,0],[19.871,-12.104,0],[24.216,-11.683,0],
@@ -384,7 +398,7 @@ func controle_vent(d:Dictionary) -> void:
 	var bati:Node3D=jeu.village.plateau.bati
 	var vent:float=bati.options.vent
 	var relais:Node=p.salle.get_node("Entrainement")
-	controle(relais.voisins.size()==3,"voiles du moulin et de ses deux voisins")
+	controle(relais.voisins.size()==3,"voiles des trois tours de la vallée")
 	var angle:float=bati.phase
 	bati.options.vent=1.
 	await attendre(9)
@@ -394,7 +408,7 @@ func controle_vent(d:Dictionary) -> void:
 	await attendre(8)
 	var roue:float=p.surface.get_shader_parameter("phase_ailes")
 	controle(is_equal_approx(angle,bati.phase),"arrêt des ailes sans vent")
-	controle(is_equal_approx(roue,angle+bati.dephasage(d.moulin)),"transmission de la phase au rouet")
+	if d.has("moulin"): controle(is_equal_approx(roue,angle+bati.dephasage(d.moulin)),"transmission de la phase au rouet")
 	bati.options.vent=vent
 
 func etudier(cle:String,d:Dictionary) -> void:
@@ -460,9 +474,9 @@ func etudier(cle:String,d:Dictionary) -> void:
 	p.basculer_lanterne()
 	var depart:Vector3=j.position
 	var trajet:Array=Itineraires.get(cle,[]).duplicate()
-	if d.has("moulin"):
+	if d.get("abords",{}).has("voiles"):
 		await controle_vent(d)
-		trajet=parcours_helice(cle,d)
+		if d.has("moulin"): trajet=parcours_helice(cle,d)
 	if not args.has("--court") and not trajet.is_empty():
 		var succes:=await marcher(trajet)
 		if succes:
