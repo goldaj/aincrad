@@ -15,10 +15,32 @@ from pathlib import Path
 PROJET = Path(__file__).resolve().parents[2]
 
 
-def lire(base, session):
+def numeros_visite(chemin):
+    if not chemin:
+        return {}
+    visite = json.loads(chemin.read_text(encoding="utf-8-sig"))
+    if visite.get("format") != "aincrad.regards/1":
+        raise ValueError("Format des stations de visite non reconnu")
+    par_nom = {}
+    for partie in visite["groupes"]:
+        for v in partie["vues"]:
+            if v["id"] in par_nom:
+                raise ValueError(f"Nom de station en double · {v['id']}")
+            par_nom[v["id"]] = (len(par_nom) + 1, {v["source"], v.get("autre_source", v["source"])})
+    return par_nom
+
+
+def lire(base, session, visite=None):
+    stations = numeros_visite(visite)
     with (base / "catalogue.csv").open("r", encoding="utf-8-sig", newline="") as f:
         catalogue = {l["id"]: l for l in csv.DictReader(f)}
-    for ligne in json.loads(session.read_text(encoding="utf-8-sig")):
+    lignes = json.loads(session.read_text(encoding="utf-8-sig"))
+    if stations:
+        lignes.sort(key=lambda vue: stations.get(vue.get("station"), (0,))[0])
+    if not any(not x.get("complement_de") for x in lignes):
+        raise ValueError("Il faut au moins un plan principal")
+    rapprochees = {(x["source"], x.get("station")) for x in lignes if not x.get("complement_de")}
+    for index, ligne in enumerate(lignes):
         identifiant = ligne["source"]
         ref = catalogue[identifiant]
         source = (base / ref["fichier"]).resolve(strict=True)
@@ -33,22 +55,47 @@ def lire(base, session):
             temps = f"{sec:06.3f}".removesuffix(".000").replace(".", ",")
             repere = f"Ép. {identifiant[2:4]} · {int(mn):02} min {temps} s"
         titre = escape(ligne["titre"])
+        station = ligne.get("station", "")
+        parent = ligne.get("complement_de", "")
+        if parent and (parent == station or (identifiant, parent) not in rapprochees):
+            raise ValueError(f"{identifiant} · rapprochement principal absent pour {parent}")
+        numero = ""
+        if stations:
+            if station not in stations or identifiant not in stations[station][1]:
+                raise ValueError(f"{identifiant} · association de visite incorrecte pour {station}")
+            numero = f"Visite {stations[station][0]:02} · "
+        complement = "oui" if parent else "non"
+        complement_titre = "Autre angle · " if parent else ""
+        code = escape(station)
+        en_tete = f"{numero}{complement_titre}{titre}"
+        renvois = []
+        for j, autre in enumerate(lignes):
+            if index == j or autre["source"] != identifiant:
+                continue
+            if parent and autre.get("station") == parent and not autre.get("complement_de"):
+                label = "Revenir au plan de référence"
+            elif station and autre.get("complement_de") == station:
+                label = "À pied · " + autre["titre"]
+            else:
+                continue
+            renvois.append(f'<button data-voisin="{j}">{escape(label)}</button>')
         gauche = escape(f"{ref['support']} · {repere}")
         droite = escape(ligne["vue"])
         note = escape(ligne.get("note", ""))
         a, b = escape(source.as_uri()), escape(image.as_uri())
         yield (
-            titre,
+            en_tete,
             f"""
-<article hidden>
- <h1>{titre}</h1>
+<article data-station="{code}" data-parent="{escape(parent)}" data-complement="{complement}" hidden>
+ <h1>{en_tete}</h1>
  <div class="deux">
  <figure><figcaption>Référence <small>{gauche}</small></figcaption>
- <div><img src="{a}" alt="{gauche}"></div><a target="_blank" rel="noopener" href="{a}">Voir la source · {escape(identifiant)}</a></figure>
+ <div><img decoding="async" loading="lazy" src="{a}" alt="{gauche}"></div><a target="_blank" rel="noopener" href="{a}">Voir la source · {escape(identifiant)}</a></figure>
  <figure><figcaption>Aincrad <small>{droite}</small></figcaption>
- <div><img src="{b}" alt="{titre} dans le jeu"></div><a target="_blank" rel="noopener" href="{b}">Voir la capture originale</a></figure>
+ <div><img decoding="async" loading="lazy" src="{b}" alt="{titre} dans le jeu"></div><a target="_blank" rel="noopener" href="{b}">Voir la capture originale</a></figure>
  </div>
  <p>{note}</p>
+ <div class="renvois">{"".join(renvois)}</div>
 </article>""",
         )
 
@@ -85,12 +132,14 @@ figcaption{color:#ecf0f5;font-weight:600;display:flex;flex-wrap:wrap;justify-con
 small,a,footer{font-weight:400;color:#a6bfce;font-size:.86em}
 a{display:inline-block;padding:.55rem 0;text-underline-offset:.25em}
 p{color:#e0e6ea;max-width:84ch;line-height:1.55;margin:.84rem 0 1.4rem}
+.renvois:not(:empty){display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.35rem}
+.renvois button{color:#efdaae;border-color:#857450}
 footer{border-top:1px solid #3c4652;padding:1rem 0}
 @media(max-width:720px){body{font-size:.77rem}small{width:100%}figcaption{min-height:4.7em}nav{margin:1rem 0}strong{width:100%}}
 </style>
 <nav><strong>AINCRAD</strong><span id="n"></span><button aria-label="Précédent" id="prev">←</button>
 <select aria-label="Choisir le point de vue" id="vue">CHOIX</select>
-<button aria-label="Suivant" id="next">→</button><button id="zoom">Agrandir les deux</button><button id="grille" aria-pressed="false">Grille commune</button></nav>
+<button aria-label="Suivant" id="next">→</button><button id="zoom">Agrandir les deux</button><button id="grille" aria-pressed="false">Grille commune</button><button id="plus" aria-pressed="false" hidden>Autres angles</button></nav>
 <main>PAIRES</main>
 <footer>← et → changent de lieu. Un clic agrandit les deux images autour du même point. La grille partage les deux cadres en dixièmes. Le réticule suit la souris dans les deux cadres. Échap rétablit la vue entière.</footer>
 <script>
@@ -121,38 +170,70 @@ function grille(){
  if(!active)document.body.classList.remove('pointe')
 }
 $('#grille').onclick=grille
+let indices=t.map((_,j)=>j)
+const plus=$('#plus')
+const variantes=t.some(el=>el.dataset.complement==='oui')
+plus.hidden=!variantes
+function filtrer(etat){
+ plus.setAttribute('aria-pressed',String(etat))
+ indices=[]
+ t.forEach((v,j)=>{
+  const cache=!etat&&v.dataset.complement==='oui'
+  choix.options[j].hidden=cache
+  choix.options[j].disabled=cache
+  if(!cache)indices.push(j)
+ })
+}
 function voir(i){
+ if(!t[i])i=0
+ if(!indices.includes(i))filtrer(true)
  document.body.classList.remove('pointe')
  taille(false)
- index=(i+t.length)%t.length
+ index=i
  t.forEach((v,j)=>v.hidden=j!==index)
  choix.selectedIndex=index
- $('#n').textContent=(index+1)+' / '+t.length
- location.hash='vue-'+(index+1)
+ $('#n').textContent=(indices.indexOf(i)+1)+' / '+indices.length
+ if(location.hash!=='#vue-'+(i+1))location.hash='vue-'+(i+1)
 }
+function avancer(pas){
+ const courant=indices.indexOf(index)
+ voir(indices[(courant+pas+indices.length)%indices.length])
+}
+plus.onclick=()=>{
+ filtrer(plus.getAttribute('aria-pressed')!=='true')
+ if(!indices.includes(index)){
+  const station=t[index].dataset.parent
+  index=indices.find(j=>t[j].dataset.station===station)??indices[0]
+ }
+ voir(index)
+}
+filtrer(false)
 function ancre(){
  const i=Number(location.hash.replace('#vue-',''))
- voir(Number.isInteger(i)&&i>0&&i<=t.length?i-1:0)
+ voir(Number.isInteger(i)&&i>0&&i<=t.length?i-1:indices[0])
 }
-$('#prev').onclick=()=>voir(index-1)
-$('#next').onclick=()=>voir(index+1)
+for(let b of document.querySelectorAll('button[data-voisin]')){
+ b.onclick=()=>voir(Number(b.dataset.voisin))
+}
+$('#prev').onclick=()=>avancer(-1)
+$('#next').onclick=()=>avancer(1)
 $('#zoom').onclick=()=>taille(!large)
 choix.onchange=()=>voir(choix.selectedIndex)
 document.onkeydown=e=>{
  if(e.key==='Escape'){taille(false);document.body.classList.remove('pointe')}
- if(e.target!==choix && ['ArrowLeft','ArrowRight'].includes(e.key))voir(index+(e.key==='ArrowRight'?1:-1))
+ if(e.target!==choix && ['ArrowLeft','ArrowRight'].includes(e.key))avancer(e.key==='ArrowRight'?1:-1)
 }
 window.onhashchange=ancre
 ancre()
 </script></html>"""
 
 
-def produire(base, session, sortie):
+def produire(base, session, sortie, visite=None):
     base = base.resolve(strict=True)
     sortie = sortie.resolve()
     if sortie.suffix.lower() != ".html" or sortie.is_relative_to(base) or sortie.is_relative_to(PROJET):
         raise ValueError("Garder la page locale hors des dépôts")
-    selections = list(lire(base, session))
+    selections = list(lire(base, session, visite))
     if not selections:
         raise ValueError("Aucun point de vue")
     choix = "".join(f"<option>{t}</option>" for t, _ in selections)
@@ -167,5 +248,8 @@ if __name__ == "__main__":
     p.add_argument("fonds", type=Path)
     p.add_argument("seance", type=Path)
     p.add_argument("sortie", type=Path)
+    p.add_argument(
+        "--visite", type=Path, help="Afficher les numéros de la visite et vérifier chaque association"
+    )
     args = p.parse_args()
-    produire(args.fonds, args.seance, args.sortie)
+    produire(args.fonds, args.seance, args.sortie, args.visite)

@@ -16,12 +16,18 @@ func _lancer() -> void:
 	var args := {}
 	for arg in OS.get_cmdline_user_args():
 		if arg.contains("="): args[arg.get_slice("=", 0)] = arg.substr(arg.find("=") + 1)
-	var base := ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir()
-	var fichier := base.path_join("outils/plateau/objectif.gd")
+	var base: String = get_script().resource_path.get_base_dir()
+	var fichier := base.path_join("objectif.gd")
 	var objectif := GDScript.new()
 	objectif.source_code = FileAccess.get_file_as_string(fichier)
 	if objectif.reload() != OK:
 		printerr("Objectif absent ou invalide ", fichier)
+		quit(2)
+		return
+	var attente_visite := GDScript.new()
+	attente_visite.source_code = FileAccess.get_file_as_string(base.path_join("attente_visite.gd"))
+	if attente_visite.reload() != OK:
+		printerr("Contrôle du chargement absent ou invalide")
 		quit(2)
 		return
 	var camera := Camera3D.new()
@@ -87,7 +93,7 @@ func _lancer() -> void:
 			quit(3)
 			return
 		if controle_seul: continue
-		if not await _attendre_lieu(lieu,point):
+		if not await attente_visite.charger(self,lieu,point,point):
 			printerr("Vue incomplète ",nom)
 			quit(6)
 			return
@@ -101,33 +107,3 @@ func _lancer() -> void:
 	OS.remove_logger(anomalies)
 	var bilan := anomalies.bilan()
 	quit(9 if bilan.shaders > 0 or bilan.scripts > 0 else 0)
-
-# L'horizon étendu se peuple par couronnes. Les mêmes fonctions de
-# chargement peuvent progresser plusieurs fois entre deux rafraîchissements.
-# On ne modifie ni les seuils de détail, ni le budget de la promenade.
-func _attendre_lieu(lieu:Paysage,point:Vector3) -> bool:
-	var terrain = lieu.plateau
-	var debut := Time.get_ticks_msec()
-	var tour := 0
-	var confirmations := 0
-	while Time.get_ticks_msec()-debut<240000:
-		await process_frame
-		var fin := Time.get_ticks_msec()+37
-		for i in 28:
-			var arbres:Dictionary=terrain.flore.bilan()
-			var murs:Dictionary=terrain.bati.bilan()
-			if terrain.erreurs or arbres.erreurs or murs.erreurs:
-				return false
-			if arbres.attente==0 and arbres.a_poser==0 and arbres.tache<0 and murs.en_attente==0 and murs.en_lecture==0:
-				confirmations+=1
-				if confirmations>=2:
-					print("Prêt · portée ",arbres.perimetre," · flore ",arbres.actifs," · bâti ",murs.actifs," · files vides")
-					return true
-				break
-			confirmations=0
-			if i==0 and tour%43==0:
-				print("Portée ",arbres.perimetre," m · flore en attente ",arbres.attente," · bâti ",murs.en_attente)
-			terrain.suivre(point,point)
-			if Time.get_ticks_msec()>=fin: break
-		tour+=1
-	return false

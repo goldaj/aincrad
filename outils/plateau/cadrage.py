@@ -170,7 +170,7 @@ def main():
                     )
         for p in a.point:
             u, v, d = cadre.projeter(p)
-            print(f"{p} → u={u:.4f}, v={v:.4f}, profondeur={d:.3f} m")
+            print(f"{p} → u={u:.8f}, v={v:.8f}, profondeur={d:.3f} m")
         for p in a.plan:
             x, y, z = cadre.plan(*p)
             print(f"{p} → X={x:.3f}, Y={y:.3f}, Z={z:.3f} m")
