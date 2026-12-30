@@ -296,3 +296,5 @@ Dernière section du [guide Re: Hollow Fragment](https://steamcommunity.com/shar
 **ICMOD40 et ICREC91** — [Deux captures de labyrinthe IF au 40ᵉ](integral-factor-plans.md#40ᵉ--approche-et-profondeur-deux-vues-annotées) effectivement examinées, comparaison de deux cartouches ; réemploi de la carte 81, et indication textuelle de quête au 91ᵉ. Aucun plan du SAO initial.
 
 **IC3S4 · Integral Factor** — [Chapitre 4, entrée par le guide Einos](integral-factor-plans.md#3ᵉ--accès-au-labyrinthe-par-un-guide). Le secteur et l'accès de jeu sont confirmés ; la continuité d'un chemin physique reste estimée. Images liées depuis la [fiche 003](../../etages/003.md), sans copie ni transposition au SAO original.
+
+**IC3KIB / IC3KEI / IC3KUR · Integral Factor** — [Services et accès à la grotte du second sentier](integral-factor-plans.md#3ᵉ--services-et-accès-à-la-grotte-du-second-sentier). Un plan annoté distinct examiné, trois notices lues, doublons d'image exclus ; l'implantation de la grotte du côté 3-2 est déclarée par le guide, pas une preuve de contiguïté physique. [Fiche 003](../../etages/003.md).
