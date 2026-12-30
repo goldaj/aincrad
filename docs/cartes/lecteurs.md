@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**172 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**174 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 61 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 63 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 51 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 21 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -261,6 +261,18 @@ Feuille souterraine de 5000 × 5000 px : un ensemble central dense et orthogonal
 **Variante** · [Pont, chemin et prairie](https://media.itemlevel.net/wp-content/uploads/2023/08/04115028/World-of-Aincrad-Floor-1-dungeon-1.jpg) : tablier clair avec murets bas, deux bornes de rive, voie en terre au-delà et vaste paysage herbeux ; une tour mince dépasse la cime des arbres. [Approche de la tour et porte](https://media.itemlevel.net/wp-content/uploads/2023/08/04115040/World-of-Aincrad-Floor-1-dungeon-2.jpg) : forêt discontinue, rochers et seuil en arc dans un volume sombre. Le [guide de Margareth du 3 août 2023](https://itemlevel.net/world-of-aincrad-floor-1-floor-2-dungeon-location/) situe la tour après un secteur boisé, sans sentier continu dans le bois. Variante World of Aincrad Roblox, non une carte canonique ni un raccord établi à Tolbana. Les deux montages et le texte du guide ont été examinés le 30 décembre ; direction de marche non géographique, ni largeur, ni échelle, ni position du pont. Droits réservés, liens seuls ; aucun parcours joué.
 
 **Complément textuel de F173 (FWAIL1Q/FWAIL1C)** — Deux guides de la même version Roblox de juillet–août 2023, [Alexis Ongsansoy, 27 juillet](https://itemlevel.net/world-of-aincrad-floor-1-all-quests-waypoints-other-important-locations/) et [Jawad Saeed, 1ᵉʳ août](https://itemlevel.net/world-of-aincrad-floor-1-complete-guide/), décrivent un trajet depuis une place avec horloge, une rue de marché, un pont urbain et une sortie menant par un chemin de terre au bois. Au-delà, le second guide situe des cascades et un grand lac près d'une falaise, un chemin en bord de relief puis un feu avec borne de transfert ; les deux décrivent une entrée du donjon près du relief et un itinéraire intérieur à huit changements de direction. Un autre secteur emploie une île flottante comme repère vers une aire à quatre piliers : détail de la variante seulement. Ne pas fusionner le pont urbain décrit avec le pont de prairie vu précédemment, ni identifier ce lac à la cascade d'AJ01. Textes indexés lus, pages directes non rendues ; aucune de leurs nouvelles images examinée. Même jeu et même site, non preuve indépendante du premier SAO ; pas de nord, distance ou raccord cartographié.
+
+### F176 · Cascade et masses rocheuses dans le paysage
+
+**Variante** · mtr6561 · Core Games, Anime Jam 2022<br>
+[Notice du terrain](https://www.coregames.com/games/8d9b7d/sword-art-online-aincrad-flr-1) · [Capture du panorama](https://manticoreprod-ms.azureedge.net/screenshots/8d9b7d60a1294743bdd064c35f9da606_0_4Uv6V5CLATTft98x6wqaAb_B46A2CCF4D9C1DB21A40EDEBE5718CCC56EF4AC7.jpg)
+
+Au premier plan, herbes hautes et pierres verticales ; plus loin, un plan d'eau, des conifères et la cascade d'un volume haut. L'arrière-plan ocre comprend des masses suspendues et un pilier qui sort du cadrage. La notice déclare des décors communautaires préexistants, notamment pont, roches et cours d'eau.
+
+**Usage proposé** — Comparer le premier plan herbeux et la visibilité d'une cascade depuis le sol.<br>
+**Limite** — Variante personnelle du terrain d'entraînement ; autres modèles crédités, même créateur que FCORE22. Ne pas importer les masses suspendues, le nombre de piliers, la lumière ou le tracé du terrain dans la carte canonique. Aucun lieu nommé, cote, échelle, visite ni copie.
+
+**Contrôle** — [AJ01](../visuel/01.md) · [Aria](../sources/aria.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -1133,6 +1145,18 @@ Le guide étend les pièges et les itinéraires de type labyrinthe à l’ensemb
 **Limite** — Le texte japonais appuie les marais et les pièges. Il ne chiffre pas la proportion de zones accessibles ou sèches.
 
 **Contrôle** — [SAO 22 · Kiss and Fly JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · [SAO 22 · avant](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel)
+
+### F175 · Carte de secteurs et halte intermédiaire
+
+**Variante** · Francesco Naletto (Hisukurifu) · GAO, jeu 2D de fans déclaré assisté par IA, 1ᵉʳ décembre 2026<br>
+[Notice du créateur](https://hiisukurifu.itch.io/gao) · [Carte du 25ᵉ Lanternfall](https://img.itch.zone/aW1nLzMzMTIzOTczLnBuZw%3D%3D/original/kw4gH8.png) · [Halte du labyrinthe](https://img.itch.zone/aW1nLzMzMTIzOTY5LnBuZw%3D%3D/original/%2FATF2k.png)
+
+La carte visible distingue Lanternfall, Upper galleries, Stillwater avec bassin, Lower workings, the Breach et un labyrinthe à couloirs orthogonaux, avec une zone sûre signalée. Des passages minces séparent les secteurs irréguliers. La seconde capture montre un foyer circulaire dans un élargissement du corridor ; son étage n'est pas indiqué.
+
+**Usage proposé** — Comparer la lisibilité des seuils et d'une halte à l'intérieur d'un dédale.<br>
+**Limite** — Le créateur annonce neuf plateaux faits à la main et 91 produits par une graine, sans identifier le statut du 25ᵉ. Ni ces noms, ni l'orientation de l'écran, ni le bassin ou les jonctions n'établissent le plan de Giltstein. Jeu non lancé, aucune image ou donnée copiée. Les crédits CC0 d'éléments tiers ne valent pas licence de tous les éléments du jeu.
+
+**Contrôle** — [SAO 22 JP](https://booklive.jp/product/index/title_id/382776/vol_no/022) · F053.
 
 [Retour aux étages](#accès-par-étage)
 
