@@ -10,9 +10,9 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 82 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 84 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
-| À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
+| À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
 ## Accès par étage
@@ -2655,7 +2655,7 @@ Place dallée devant une porte épaisse, entrée d'un escalier sombre puis salle
 
 ### F126 · Prairie ouverte dans une autre continuité
 
-**Option de lecteur F126, à revoir, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : récit ALO situé au 82ᵉ d'un Aincrad postérieur, prairie ouverte et peu accidentée, herbes hautes et rochers. Examiner une variante de contraste visuel avec les galeries de falaise des jeux PSP/Vita, sans les raccorder. Page directe inaccessible ; début du chapitre indexé et signature contrôlés, licence inconnue. Aucun décor du SAO initial établi.
+**Option de lecteur F126, variante vérifiée, hors notes** — [TheJadeDragon37, The Withered Tree, ch. 1](https://www.fanfiction.net/s/10472648/1/The-Withered-Tree) : le passage anglais directement rendu le 30 décembre 2026 situe une scène sur une petite prairie plane du 82ᵉ, herbes hautes, rochers épars, visibilité dégagée et bord du château d'où les personnages s'envolent vers le monde extérieur. Dans cette fiction, la végétation masque la vue au niveau du sol mais pas depuis les airs. Il s'agit explicitement d'ALO et d'un Aincrad postérieur, pas du premier SAO. Le déplacement aérien ne démontre aucun raccord terrestre, aucune échelle ni emplacement de ville, de portail ou de tour. Licence non vérifiée. Le choix du dessin 082-v1 de ne pas retenir la prairie est conservé.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/82sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/82sou.html).
 
