@@ -4,6 +4,7 @@ from math import pi
 from random import Random
 
 from baies_de_pierre import PATINE, ENDUIT, assises, barreaudage, coupe
+from bati_relief import chanfrein
 from maillage import BOIS, FER, LAITON, ÉMAIL, GRÈS, PATE, melange
 from profils import tour, cintre, voussure
 from venelles_plan import SEUILS
@@ -74,7 +75,27 @@ def rideau(m):
         for i in range(6):
             m.bloc((4.167, t - 0.185, z + (i + 0.237) * (b - z) / 6), (3.251, 0.139, 0.161), "5c4435", BOIS)
     with m.repere(2.212, 0, -1.016, a=pi * 0.5):
-        for x, w in [(-3.413, 0.903), (0.825, 0.383), (3.543, 0.641)]:
+        # Le meneau est visible des trois côtés. Un même bloc tourne à
+        # l'angle pour que chaque joint continue dans la profondeur.
+        if m.pres:
+            chant = Random(1347)
+            m.bloc((1.334, 3.262, -0.187), (0.338, 3.932, 0.329), "665c4a", GRÈS)
+            hauteurs = (1.29, 1.601, 2.013, 2.587, 3.146, 3.827, 4.358, 4.82, 5.263)
+            for i, (pied, tete) in enumerate(zip(hauteurs, hauteurs[1:])):
+                ton = chant.choice(("b4ad86", "bdb58a", "afa77f", "b5a981"))
+                saillie = chant.uniform(-0.002, 0.008)
+                chanfrein(
+                    m,
+                    (1.334, (pied + tete) * 0.5, -0.187),
+                    (0.378 + saillie, tete - pied - 0.012, 0.38 + 0.25 * saillie),
+                    ton,
+                    GRÈS,
+                    2 if i % 3 else 0,
+                    chant.uniform(0.012, 0.021),
+                )
+        else:
+            m.bloc((1.334, 3.272, -0.187), (0.384, 3.961, 0.374), "8d8061", GRÈS)
+        for x, w in [(-3.413, 0.903), (3.65, 0.498)]:
             m.bloc((x, 3.934, -0.187), (w, 5.246, 0.374), "8e8368", GRÈS)
             with m.repere(x):
                 assises(m, w, 6.551, ENDUIT, g, bas=1.357)
@@ -88,14 +109,18 @@ def rideau(m):
             assises(m, 7.61, 6.568, "c7bd97", g, bas=5.273)
         for z in (-0.12, -0.295):
             m.bloc((0.0, 5.267, z), (7.648, 0.15, 0.289), "c1b893", GRÈS)
-        for a, b, n in ((-2.962, 0.634, 16), (1.016, 3.223, 9)):
+        # Le meneau laisse six fers dans la baie sud. L'appui avance
+        # davantage sous les ferrures côté loggia que côté rue.
+        for a, b, n in ((-2.962, 1.142, 18), (1.526, 3.401, 7)):
+            ecarts = (0, -0.027, -0.005, 0.023, 0.019, 0.012, -0.017, 0) if n == 7 else (0,) * (n + 1)
+            axes = [a + (b - a) * j / n + ecarts[j] for j in range(n + 1)]
             for i in range(1, n):
-                u = a + (b - a) * i / n
+                u = axes[i]
                 m.fut(
                     (u, 1.349, -0.191),
                     (u, 5.234, -0.191),
-                    0.0178,
-                    0.0178,
+                    0.0216 if n == 7 else 0.0178,
+                    0.0216 if n == 7 else 0.0178,
                     PATINE,
                     FER,
                     m.echelle(14, 7, 4),
@@ -104,19 +129,26 @@ def rideau(m):
                 if m.pres:
                     for y in (1.418, 5.112):
                         m.fut((u, y, -0.191), (u, y + 0.076, -0.191), 0.039, 0.028, "474737", FER, 8)
-            m.bloc(((a + b) * 0.5, 2.903, -0.186), (b - a, 0.461, 0.372), "a9a385", GRÈS)
-            m.bloc(((a + b) * 0.5, 3.094, -0.17), (b - a, 0.103, 0.461), "988665", GRÈS)
+            m.bloc(((a + b) * 0.5, 2.885, -0.235), (b - a, 0.425, 0.282), "a9a385", GRÈS)
+            m.bloc(((a + b) * 0.5, 3.094, -0.242), (b - a, 0.103, 0.327), "988665", GRÈS)
             if m.pres:
                 for i in range(0, n):
-                    u = a + (b - a) * i / n
-                    v = a + (b - a) * min(i + 1, n) / n
-                    m.bloc(
-                        ((u + v) * 0.5, 3.147, -0.17),
-                        (v - u - 0.006, 0.021, 0.465),
+                    u, v = axes[i : i + 2]
+                    decalage = 0.017 if i > 0 else 0.0
+                    suivant = 0.017 if i + 1 < n else 0.0
+                    du = v - u + suivant - decalage
+                    chanfrein(
+                        m,
+                        ((u + v + decalage + suivant) * 0.5, 3.145, -0.237),
+                        (du - 0.005, 0.028, 0.362),
                         g.choice(("dad4a7", "c7bc91", "ccc59d")),
                         GRÈS,
+                        0,
+                        0.005,
                     )
-            with m.repere((a + b) * 0.5):
+                    if i:
+                        m.couronne(u, 3.163, -0.191, 0.031, 0.012, PATINE, FER, 10)
+            with m.repere((a + b) * 0.5, z=-0.093):
                 assises(m, b - a, 3.039, "b2a987", g, bas=2.677)
             m.bloc(((a + b) * 0.5, 1.947, -0.198), (b - a, 0.037, 0.05), "34382e", FER)
         with m.repere(0.0):
@@ -179,7 +211,7 @@ def taverne(m):
         ]
         tour(m, (x, 1.218, z), profil, ton, ÉMAIL, 17)
         m.fut((x, 1.232, z), (x, 1.289 * k + 1.23 * (1.0 - k), z), 0.016 * k, 0.03 * k, "4d2b24", PATE, 16)
-    for x, z, k, teinte in ((2.758, 9.516, 0.874, "31512e"), (2.879, 9.405, 0.765, "5c2c27")):
+    for x, z, k, teinte in ((2.692, 9.499, 0.786, "31512e"), (2.756, 9.433, 0.638, "5c2c27")):
         tour(
             m,
             (x, 1.217, z),

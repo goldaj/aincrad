@@ -749,6 +749,8 @@ Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes 
 
 **Assistant · 30 décembre 2026.** [Reprise du portique et de la stèle](../plateau/bati.md#les-deux-retours-et-la-stèle--30-décembre-2026). Les neuf vues de la visite ont été relues. La seconde file de la galerie se détache et la balustrade reste continue. Le déplacement des deux bornes rend le cartouche lisible depuis la place. Une marche latérale bloquait le joueur malgré le contrôle de l’itinéraire vu de haut. Les deux bordures sont maintenant biseautées et les 34 sondes passent. La différence de hauteur apparente du dôme depuis la stèle et les écarts de matière restent dans la fiche.
 
+**Assistant · 30 décembre 2026.** [Retour sur les ferrures et le puits](../plateau/bati.md#ferronnerie-et-puits--30-décembre-2026). La plongée sur les six fers retrouve la diagonale de la tablette. La reprise des étages en surplomb dégage les fenêtres et resserre la vue sur le ciel. La cour retrouve le joint décalé des deux rangs de la margelle et la continuité de la courtine derrière les trois fenêtres. Les neuf comparaisons de la visite ont été relues en Équilibré. Les 33 sondes des deux trajets aboutissent. Les messages intermédiaires de la reprise du palais sont conservés partiellement, sans reconstituer les échanges manquants.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

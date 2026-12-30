@@ -11,27 +11,27 @@ from bati_mobilier import voussoir
 def jardiniere(m):
     g = Random(13944)
     n = m.echelle(19, 15, 12)
-    m.fut((0.0, -0.084, 0.0), (0.0, 0.086, 0.0), 1.183, 1.173, "776843", TERRE, 34)
+    m.fut((0.0, -0.084, 0.0), (0.0, 0.109, 0.0), 1.17, 1.128, "584f37", TERRE, 34)
     for i in range(n):
         a, b = tau * i / n, tau * (i + 1) / n
-        h = 0.107 + g.uniform(-0.003, 0.003)
+        h = 0.146 + g.uniform(-0.003, 0.003)
         profil = [
             (1.026, -0.058),
             (1.322, -0.058),
             (1.322, h - 0.021),
             (1.299, h),
-            (1.113, h),
-            (1.083, h - 0.024),
-            (1.083, 0.048),
+            (1.042, h),
+            (1.024, h - 0.017),
+            (1.024, 0.052),
         ]
-        voussoir(m, profil, a + 0.002, b - 0.003, melange("c8c4a0", g.uniform(0.902, 1.061)), GRÈS, m.lisible)
+        voussoir(m, profil, a + 0.0044, b - 0.0046, melange("c8c4a0", g.uniform(0.826, 1.064)), GRÈS, m.lisible)
     if not m.pres:
         return
     for _ in range(37):
         a = g.random() * tau
-        r = g.uniform(0.571, 1.031)
+        r = g.uniform(0.517, 0.973)
         m.boule(
-            (r * cos(a), 0.087, r * sin(a)),
+            (r * cos(a), 0.109, r * sin(a)),
             (0.052, 0.026, 0.037),
             g.choice(("696143", "8a894e", "8a754f")),
             TERRE,
@@ -106,16 +106,16 @@ def ramure(m):
             ligne = [
                 (0.185, 1.065 * p, 0.0),
                 (0.301, 0.516 * p, 0.031),
-                (0.411, 0.277, 0.167),
-                (0.65, 0.183, 0.16),
-                (0.831, 0.124, 0.152),
-                (1.025, 0.087, 0.13),
+                (0.411, 0.347, 0.157),
+                (0.589, 0.233, 0.16),
+                (0.805, 0.137, 0.151),
+                (0.991, 0.061, 0.126),
             ]
             rac = [(x * k * cos(a + t), y, x * k * sin(a + t)) for x, y, t in ligne]
             m.courbe(
                 rac,
                 [0.082, 0.119, 0.122, 0.083, 0.061, 0.029],
-                melange("896b37", p),
+                melange("78663a", p),
                 TRONC,
                 n=m.echelle(11, 7, 5),
                 lisser=True,
@@ -155,7 +155,9 @@ def ramure(m):
         # laissant la cime et les pointes des merlons se détacher.
         d *= (1.143 if cos(a) < -0.56 else 1.0) * (1.0 - 0.295 * max(0.0, sin(a)) * (j / 15))
         if j in (0, 3, 5):
-            d *= 1.229
+            d *= 1.108
+        if j in (9, 12, 14):
+            d *= 0.759
         if cos(a) > 0.0:
             d = min(d, 1.978 / cos(a))
         depart = min(range(5, 10), key=lambda k: abs(tronc[k][1] - y))

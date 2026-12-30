@@ -28,6 +28,14 @@ vec3 cour_et_rue(vec3 base,vec3 oeil,vec3 r,vec3 p,float d,float ciel,float est,
 	vec3 ton=mix(base,teinte,.164+.291*lointain+.142*soir);
 	ton=mix(ton,lueur,.029+.073*lointain);
 	vec3 matin=mix(vec3(.779,.987,1.022),vec3(.603,1.318,1.369),est);
+	if(est>.0 && plein>.0 && ciel>.0) {
+		// Brume bleutée dans l'axe des deux sorties, plus chaude vers les créneaux.
+		float cirrus=moutons(oeil,normalize(vec3(r.x-.147,1.732*r.y,r.z)));
+		float regard=smoothstep(.25,.78,-r.x)*smoothstep(.06,.68,-r.z);
+		vec3 nappe=mix(vec3(.486,.936,1.107),vec3(.842,.978,1.043),regard);
+		nappe+=vec3(.172,.107,.081)*smoothstep(.133,.844,cirrus);
+		matin=mix(matin,nappe,plein*est);
+	}
 	if(cour>.0) {
 		float nuages=moutons(oeil,r);
 		float etage=smoothstep(.432,.894,r.y+nuages*.16);
@@ -41,6 +49,8 @@ vec3 cour_et_rue(vec3 base,vec3 oeil,vec3 r,vec3 p,float d,float ciel,float est,
 		azur+=vec3(.151,.171,.172)*smoothstep(.366,.85,.311*voile+.144*bris+.545*strie);
 		azur+=.031*pow(1.-abs(voile-.5),12.);
 		azur+=vec3(.308,.373,.214)*(1.-smoothstep(.1,.627,r.y));
+		float renvoi=smoothstep(.347,.918,-r.x)*smoothstep(.286,.62,r.y);
+		azur=mix(azur,vec3(.849,1.228,1.246),renvoi*.662);
 		matin=mix(matin,azur,cour);
 		float bassin=1.-smoothstep(5.453,5.51,length(t.xz));
 		bassin*=fenetre(t.y,-.034,.732,.047)*fenetre(length(t.xz),4.728,5.49,.044);
@@ -51,7 +61,19 @@ vec3 cour_et_rue(vec3 base,vec3 oeil,vec3 r,vec3 p,float d,float ciel,float est,
 		float joint=abs(t.y-.351);
 		bord*=.512+.488*smoothstep(.0,.019,joint);
 		bord+=vec3(.417,.478,.314)*dessus*(.331+.843*v);
-		ton=mix(ton,bord,cour*bassin*.669);
+		// Deux rangs décalés de claveaux, en pierre plus claire sur la tranche.
+		if(bassin>.001){
+			// puits_clair place les 58 secteurs par (sin(a), cos(a)).
+			float azimut=atan(t.x,t.z)*(58./6.28318530718)-.48*step(.351,t.y);
+			float ligne=abs(fract(azimut+.5)-.5);
+			float pierre=grain(vec2(floor(azimut+.5),57.4+step(.351,t.y)));
+			float coupe=smoothstep(.006,.026,ligne);
+			bord*=.671+.576*pierre;
+			bord*=.162+.838*coupe;
+			bord+=vec3(.059,.066,.049)*smoothstep(.0,.026,ligne)*(1.-smoothstep(.016,.039,ligne));
+		}
+		float bord_proche=1.-smoothstep(12.,17.,d);
+		ton=mix(ton,bord,cour*bassin*.951*bord_proche);
 	}
 	if(est<.5)ton=jour_de_verre(ton,r,q,d,matin);
 	float vitre=smoothstep(1.48,5.971,t.y)*smoothstep(1.721,16.527,d);
@@ -67,14 +89,17 @@ vec3 cour_et_rue(vec3 base,vec3 oeil,vec3 r,vec3 p,float d,float ciel,float est,
 	brume+=plein*(.019+.051*eclaircie)*vitre;
 	brume+=.104*nord*haut+.106*arc*haut;
 	brume+=.179*plein*est*smoothstep(25.871,43.617,d)*smoothstep(-1.013,1.522,t.y);
+	float rue_nord=plein*est*smoothstep(.429,.976,-r.z)*smoothstep(7.942,17.92,d);
+	brume+=.135*rue_nord*smoothstep(.677,5.794,t.y);
 	brume+=.018*lointain;
 	brume+=.008*smoothstep(1.,9.,d);
 	vec3 air=mix(vec3(.216,.331,.311),matin,haut*(.81+.19*eclaircie));
+	air=mix(air,vec3(.178,.376,.347),rue_nord*(1.-smoothstep(3.999,8.885,t.y))*.872);
 	brume*=1.-.851*ogive*smoothstep(-12.712,-6.531,t.z);
 	brume*=1.-.573*ogive*(1.-smoothstep(5.441,6.11,t.y));
 	brume*=1.-.753*cour*(1.-smoothstep(2.413,4.17,t.y));
 	ton=mix(ton,air,(1.-soir)*clamp(brume,.0,.975));
-	ton+=vec3(.538,.497,.455)*arc*smoothstep(7.067,10.414,t.y)*(1.-soir);
+	ton+=vec3(.411,.392,.358)*arc*smoothstep(7.067,10.414,t.y)*(1.-soir);
 	ton+=vec3(.006,.008,.003)*est*plein*fenetre(t.x,-10.61,-9.843,.163)*fenetre(t.z,-28.746,-23.746,.731)*smoothstep(1.77,3.294,t.y);
 	float proche=1.-smoothstep(1.612,2.261,d);
 	float loggia=(1.-est)*proche*fenetre(q.z,-4.,2.,.521);
@@ -101,16 +126,21 @@ vec3 cour_et_rue(vec3 base,vec3 oeil,vec3 r,vec3 p,float d,float ciel,float est,
 	ton+=vec3(.169,.136,.11)*smoothstep(3.427,4.968,t.y)*exp(-abs(t.x-2.57)*1.844)*(1.-est)*plein*(1.-soir)*smoothstep(2.396,4.522,d);
 	ton*=1.-.394*ogive*smoothstep(3.618,4.835,d)*(1.-smoothstep(.032,.311,r.y));
 	float ouverture=ogive*smoothstep(20.31,26.895,d)*smoothstep(4.21,6.835,t.y);
-	ton+=vec3(.076,.061,.048)*ouverture*fenetre(t.z,-12.348,-7.672,.46);
+	ton+=vec3(.144,.129,.124)*ouverture*fenetre(t.z,-12.348,-7.672,.46);
 	vec3 soir_table=ton+vec3(.004,.002,.001)*fenetre(t.z,8.269,10.631,.058)*fenetre(t.y,1.088,1.563,.051);
 	ton=mix(ton,soir_table,soir*(1.-est));
 	float mur_haut=fenetre(t.z,-41.383,-25.23,1.)*fenetre(t.x,-10.511,-9.984,.173);
 	ton*=mix(vec3(1.),vec3(.996,1.128,.927),mur_haut*(1.-smoothstep(4.539,5.044,t.y)));
 	float creneau=cour*smoothstep(8.911,9.369,t.y)*smoothstep(13.458,13.814,t.x);
-	ton*=1.-.403*creneau;
+	ton*=1.-.336*creneau;
+	float acrotere=cour*fenetre(t.x,-12.734,-11.574,.168)*fenetre(t.z,-.683,6.835,.128)*smoothstep(7.278,8.118,t.y);
+	ton*=1.-.331*acrotere;
+	float parapet=cour*fenetre(t.x,5.255,13.933,.039)*fenetre(t.z,-8.416,-7.77,.061)*smoothstep(8.017,8.873,t.y);
+	ton+=vec3(.247,.253,.227)*parapet*(1.-soir);
 	ton=mix(ton,teinte,proche*logis*.149);
 	float altitude=smoothstep(8.771,11.67,t.y+.02*d);
 	float horizon=plein*smoothstep(21.33,36.431,d)*smoothstep(.086,.346,r.y)*altitude;
+	horizon*=1.-.851*est*plein*fenetre(t.x,-10.851,-5.072,.081)*fenetre(t.z,-41.24,-8.067,.31);
 	ton=mix(ton,matin,horizon*.893*(1.-soir));
 	if(ciel>.0)ton=mix(ton,mix(matin,verriere(oeil,r,base),soir),ciel);
 	return ton;
