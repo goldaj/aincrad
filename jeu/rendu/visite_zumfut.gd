@@ -21,6 +21,7 @@ func verifier(c:Node) -> void:
 	if passages.foret:
 		if "--route" in c.args: await _itineraires()
 		elif "--atelier" in c.args: await _escalier()
+		elif "--camp" in c.args: await _camp()
 		elif album: await _vues_foret()
 		else: await _stations()
 	var ancien:Node3D=passages.salle
@@ -189,3 +190,50 @@ func _escalier() -> void:
 			_ok(joueur.is_on_floor(),"cercle_complet")
 	_ok(joueur.position.distance_to(initial)<.16 and _memoire_001(),"retour_place")
 	jeu.interface.hud.show()
+
+func _promenade(nom:String,id:int,ligne:Array,photos:Dictionary={},revenir:=true) -> bool:
+	ident=nom
+	jeu._repere(id)
+	await _attendre(12)
+	jeu.interface.hud.hide()
+	var initial:Vector3=joueur.position
+	var chocs:int=joueur.nbr_collisions
+	var distance:float=joueur.distance
+	max_pas=0.
+	perdus=0
+	rattrapages=0
+	var ok:=true
+	for j in range((2 if revenir else 1)*ligne.size()):
+		var i:=j if j<ligne.size() else 2*ligne.size()-j-2
+		var point:=initial
+		if i>=0:
+			var a:Array=ligne[i]
+			point=Vector3(a[0],0.,a[1])
+		if not await _suivre(point):
+			print(nom," segment ",j," à ",point)
+			ok=false
+			break
+		if album and photos.has(j):
+			var t:Array=photos[j]
+			_regard(Vector3(t[1],0.,t[2])-joueur.position,t[3])
+			await controle._photo(t[0])
+		if i>=0 and ligne[i].size()>2:
+			_ok(absf(joueur.position.y-ligne[i][2])<.17,"altitude_%d"%j)
+	var m:={"distance":joueur.distance-distance,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages}
+	print(nom," ",m)
+	controle.mesures[nom]=m
+	_ok(ok and m.chocs==0 and max_pas<.111 and rattrapages==0 and perdus==0,"parcours")
+	_ok(joueur.is_on_floor() and (not revenir or joueur.position.distance_to(initial)<.16),"arrivee")
+	jeu.interface.hud.show()
+	return ok
+
+func _camp() -> void:
+	await _promenade("tentes_sud",415,[[2060.,2920.],[2071.,2920.],[2087.,2920.],[2096.,2920.],
+		[2100.,2915.],[2104.75,2910.46,16.],[2105.46,2909.68,16.],[2104.2,2911.1],
+		[2100.,2915.],[2098.9,2910.],[2098.18,2907.66],[2098.63,2905.12,16.],[2098.18,2907.66],
+		[2098.9,2910.],[2100.,2915.],[2104.,2920.],[2111.53,2920.,16.]],
+		{0:["bannieres",2071.,2920.,.064],3:["foyer",2096.,2926.,-.08],
+		6:["bains",2106.42,2907.13,-.17],11:["repas",2099.,2903.,-.261],
+		16:["pavillon",2114.,2920.,-.094]})
+	await _promenade("demi_lune",422,[[-890.,1757.],[-890.,1744.],[-890.,1721.],[-890.,1710.,17.4],[-890.,1680.]],
+		{1:["palissade",-890.,1700.,.069],3:["camp_riviere",-875.,1710.,.0]})

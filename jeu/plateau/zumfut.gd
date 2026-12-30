@@ -58,9 +58,16 @@ func proche(p:Vector3) -> int:
 		return PARVIS
 	return -1
 
+func abrite(q:Vector3) -> bool:
+	var a:=Vector2(q.x,q.z)
+	if q.y<25.5 and (a.distance_to(Vector2(821.,1866.))<13.7 or a.distance_to(Vector2(739.,1866.))<13.7 or a.distance_to(Vector2(780.,1796.))<13.7): return true
+	return q.y<20. and (a.distance_to(Vector2(2107.,2908.))<3.86 or a.distance_to(Vector2(2114.,2920.))<4.37 or a.distance_to(Vector2(2099.,2903.))<2.87)
+
 func lieu(q:Vector3) -> String:
 	if q.distance_to(PORTE)<21.: return "Porte aux racines"
 	var point:=Vector2(q.x,q.z)
+	if point.distance_to(Vector2(2099.,2903.))<3.: return "Tente des repas"
+	if point.distance_to(Vector2(2114.,2920.))<4.5: return "Pavillon du fond"
 	if point.distance_to(Vector2(821.,1866.))<15. and q.y>18.8: return "Galerie de l’atelier"
 	var nom:=""
 	var distance:=55.
@@ -118,6 +125,10 @@ func construire(p:Node) -> void:
 	plan.lumieres=[
 		[780.,18.,1796.,"ffca7c",15.,2.15,.0], [739.,18.,1866.,"ffc584",15.,2.17,.0],
 		[780.,17.,1840.,"7affdb",10.,1.462,.0], [1320.,18.,4151.,"ffdd95",6.5,.57,.0],
+		[2106.3,17.4,2909.1,"ff9144",6.,2.74,2.1], [2099.,18.,2903.,"ffcb81",4.9,1.678,.0],
+		[2113.,18.7,2920.,"ffbf6a",6.3,1.46,.0], [2096.,17.1,2926.3,"ffa359",8.,1.94,1.2],
+		[-881.37,18.43,1710.,"ff9754",8.,1.96,2.3], [2568.64,13.3,-2560.,"ff8d4a",8.,2.1,2.5],
+		[-380.,15.88,572.78,"ffad53",7.,1.784,1.5],
 		[809.,15.,1858.,"ffdc99",8.,1.06,.0], [826.,23.4,1857.,"ffe194",7.,1.734,.0],
 	]
 	for j in 3:
@@ -352,15 +363,15 @@ func _autour(q:Vector3,rayon:float,cibles:Dictionary) -> void:
 				cibles[cle]=minf(dist,cibles.get(cle,INF))
 
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
-	if not force and vue.distance_squared_to(oeil)<100. and marche.distance_squared_to(pied)<100.: return
-	vue=oeil
-	marche=pied
 	var brume_sud:=smoothstep(2190.,2810.,oeil.z)*(1.-smoothstep(3580.,4140.,oeil.z))
-	var faille:=(1.-smoothstep(2.,11.,2059.-oeil.x))*(1.-smoothstep(45.,103.,absf(oeil.z-2920.)))
+	var faille:=(1.-smoothstep(.0,4.7,2060.-oeil.x))*(1.-smoothstep(45.,87.,Vector2(oeil.x-2096.,oeil.z-2920.).length()))
 	brume_sud*=1.-faille
 	climat.fog_light_color=brume.lerp(Color("abcfc0"),.41*brume_sud)
 	climat.fog_depth_curve=lerpf(courbe,.72,brume_sud*.82)
 	climat.fog_depth_end=minf(profondeur,lerpf(profondeur,235.,brume_sud*.95))
+	if not force and vue.distance_squared_to(oeil)<100. and marche.distance_squared_to(pied)<100.: return
+	vue=oeil
+	marche=pied
 	var proches:={}
 	_autour(oeil,minf(portee+44.,12000.) if capture else 44.,proches)
 	_autour(pied,44.,proches)

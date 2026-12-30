@@ -693,7 +693,8 @@ func _process(dt: float) -> void:
 		vitesse_vue = lerpf(vitesse_vue,minf(v,480.0),minf(1.,dt*7.))
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
-		son.suivre(position_precedente,dt,not passages.vallee and not passages.foret and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		var abrite:bool=passages.foret.abrite(position_precedente) if passages.foret else (not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		son.suivre(position_precedente,dt,abrite)
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier
 		if not journal.etat_erreur.is_empty():

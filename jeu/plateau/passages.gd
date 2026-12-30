@@ -381,6 +381,9 @@ func _coque(banque:Dictionary) -> void:
 		m.mesh=mesh
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
+		if foret and nom.begins_with("Vasque"):
+			m.material_override=foret.eau
+			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if vallee and (nom.begins_with("Relief_") or nom=="TablierSud"): m.material_override=vallee.prairie
 		if vallee and (nom in ["Roches","Talus","GresSpire","GresLevre","GresBelvedere","GresBalcon","CornicheArbresClairs"] or nom.begins_with("GresSavane") or nom.begins_with("GresSud")): m.material_override=vallee.gres
 		if vallee and nom in ["MareRoseaux","MareMassette"]: m.material_override=vallee.roseaux
@@ -500,7 +503,7 @@ func vers_zumfut(id:int) -> void:
 		rais.shader=preload("res://plateau/rais.gdshader")
 		rais.set_shader_parameter("bruit",monde.ambiance.bruit)
 		dossier="res://art/zumfut/"
-		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes"]
+		var lots:=["sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord"]
 		for cle:String in lots: _preparer(cle)
 		for cle:String in lots: _charger(cle,true)
 		if not banques.has_all(lots):
