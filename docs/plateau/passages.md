@@ -2,7 +2,7 @@
 
 **[Installer et jouer sur Windows x64](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad.zip)** · [Version portable](https://github.com/goldaj/aincrad/releases/download/v0.6.2/Aincrad-Portable.zip) · [Notes de version](https://github.com/goldaj/aincrad/releases/tag/v0.6.2) · [Installation](README.md#première-sortie) · [Prochaines étapes](../strategie-long-terme.md#du-premier-au-deuxième-plateau)
 
-À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour rejoint le [plateau 002 et Urbus](#de-la-tour-à-urbus) par ses vingt niveaux. Les trois visites se font en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
+À l’ouest de Dalhari, on peut quitter le bois d’Horunka, traverser la montagne par la grotte et ressortir sur le belvédère. À l’est, une seconde voie passe sous les ruines de Medai. Au nord du plateau, la tour rejoint le [plateau 002 et Urbus](#de-la-tour-à-urbus) par ses vingt niveaux. La tour du 002 débouche à son tour dans la [forêt de Zumfut](#la-forêt-des-trois-troncs) au troisième plateau. Les passages se visitent en solo sur écran. Les [dix bâtiments d’Horunka](../horunka/interieurs.md) restent ouverts.
 
 ## Choisir une promenade
 

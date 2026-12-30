@@ -2,6 +2,55 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Version Windows 0.7.0
+
+**30 décembre 2026 · [Aincrad](https://github.com/goldaj/aincrad/releases/tag/v0.7.0).** La [fusion du 001 et du 002](#fusion-des-promenades-du-001-et-du-002) est le point de départ. Le chantier `decors/003-zumfut` reprend la porte aux racines des deux côtés et prolonge la promenade jusqu’à la [porte à la barque](passages/003_barque.png) de la tour sombre. Premier export à [c8f6434](https://github.com/goldaj/aincrad/commit/c8f6434f0837b15ca51fb469b95960401fde08c8), correction de fermeture à [c5e89d0](https://github.com/goldaj/aincrad/commit/c5e89d0754211e3fc31ece889fce8ecf308565b3). Le jeu ne change qu’à la sortie de l’arbre de scène avec affichage. Les volumes, les contrôles du parcours et les outils de livraison sont identiques. Godot 4.8, Blender 4.5.17, Python et [Agent Toolkit](../../PROJECT_TOOLKIT.md#scènes-3d). Les [choix et sources du décor](passages.md#la-forêt-des-trois-troncs) distinguent la lecture des œuvres du relief et de la composition retenus.
+
+### Du pied de la première tour au sommet de la troisième
+
+**467 contrôles réussis, retour compris.** Le [parcours continu](../../outils/README.md#essais-windows-en-arrière-plan) utilise la capsule, les collisions et les entrées du jeu Windows sans écran. Il commence devant la première tour par le repère du plan. Après ce départ, aucune halte, aucun vol, aucun voyage par la carte. La simulation suit le sol et franchit chaque palier. **E** déclenche les montées, le bouton **B** le retour par les deux portes extérieures. Les secteurs du 001 restent suspendus pendant la visite des plateaux supérieurs. Les plans et la mini-carte sont consultables sur le trajet.
+
+| Partie mesurée à l’aller et au retour | Distance parcourue |
+|---|---:|
+| 20 niveaux de la tour du 001 | 16 198,214 m |
+| Porte au taureau, arche d’Urbus, Taran et parvis du labyrinthe | 26 332,701 m |
+| 20 niveaux du labyrinthe du 002 | 14 286,305 m |
+| Porte aux racines, Zumfut, passe occidentale, Dessell et parvis de la tour sombre | 24 060,703 m |
+| 20 niveaux de la tour sombre | 16 874,892 m |
+| **Total des 124 tronçons mesurés** | **97 752,815 m** |
+
+Les 120 traversées de niveaux et les quatre trajets de surface ne comptent aucun choc, aucune perte d’appui et aucune reprise automatique. Le plus grand déplacement vertical entre deux pas de simulation est de 7,01 cm. Les distances cumulent les mouvements mesurés par le personnage. Le tronçon entre la place de la Cité et la première tour est hors de ce total. La porte du 004 reste fermée. Au retour, le seuil du 001 rend le masque de collision extérieur. Le contrôle de la porte du 002, lancé séparément avec `--ascension --labyrinthe --depuis=20`, passe **40 contrôles**, dont la halte haute, la restitution du regard et le retour. Les deux processus quittent avec le code 0.
+
+Le [lecteur des bilans](../../outils/plateau/visites_002.py) recoupe neuf témoins propres à la traversée. Leur retrait un à un, le bilan du seul dernier niveau et un arrêt forcé après un bilan correct donnent tous un refus. Le lecteur accepte le résultat complet et celui de l’ancienne ascension lorsqu’on sélectionne le bon trajet.
+
+### Chemins et intérieurs du 003
+
+Les cinq sorties du [générateur de terrain](../../outils/plateau/zumfut_plan.py) se reproduisent à l’octet près avec `--verifier`. Le [contrôle des ressources](../../outils/horunka/ressources.py) retrouve 1 393 secteurs, 333 926 arbres, 41 arrivées, 20 volumes de tour, 19 paliers et 96 marches de la spirale supérieure. Deux corrections ont suivi les premiers trajets. La piste au lac passe à côté du poteau. Les deux tracés latéraux de la dernière nef contournent les socles des piles.
+
+### Onze visites sur le même export
+
+Le premier export de la 0.7.0 termine les onze visites du 003, soit **554 contrôles réussis**. Le [lanceur](../../outils/plateau/visites_002.py) vérifie les empreintes des fichiers du jeu au départ et à l’arrivée. Les 112 mesures de déplacement avec compteur de chocs totalisent 103 836,774 m. Aucun choc, perte d’appui ou rattrapage. Certaines rues et la route de la tour figurent aussi dans d’autres essais. Ces longueurs ne s’additionnent donc pas à celles du parcours continu pour mesurer le réseau.
+
+| Visite | Contrôles | Portée |
+|---|---:|---|
+| Départs | 115 | 41 appuis, plans locaux, mini-carte, vol et retour au sol, reprise depuis la Cité |
+| Rues | 47 | Les quatorze rues des deux villages dans les deux sens |
+| Atelier | 14 | Deux tours d’escalier, halte et descente |
+| Passerelles | 16 | 777,81 m sur les deux escaliers, les ponts et la loggia avec retour au départ |
+| Camp | 18 | Entrée des tentes et chemin de rive |
+| Grottes | 38 | Sol couvert, deux sous-sols, deux arbres isolés |
+| Crête | 14 | Faille, passe, vasques et sources |
+| Anse | 60 | Rive du lac, moulin, colliers, belvédère |
+| Embranchements | 25 | 19 381 sondes sur 195 branches sans défaut de passage |
+| Tour sombre | 160 | Entrée depuis le parvis, vingt niveaux aller et retour et halte haute |
+| Voies | 47 | 76 334,198 m pour les quatorze voies dans les deux sens |
+
+### Fermeture après une visite illustrée
+
+Lors des essais sur le premier export, quatre sessions se sont bloquées après leur bilan. Deux séries de six images en mode Léger, une série identique en rendu standard et les vues de la tour sombre avaient enregistré leurs images et leur résultat sans erreur. Elles ont dépassé leur délai de sortie. Ces quatre exécutions restent des échecs. Les parcours courts Équilibré et Économie (204 contrôles chacun) et les deux profils stéréo simulés (37 chacun) se sont fermés normalement. Trois répétitions successives de la même série en Léger ont aussi quitté normalement.
+
+Le [signalement Godot 126038](https://github.com/godotengine/godot/issues/126038) décrit une attente de fin de processus avec des travaux à basse priorité en file, notamment pendant la compilation des pipelines graphiques. Cette explication est compatible avec les observations locales. Le diagnostic ne démontre pas l’origine des blocages. La correction dans [la sortie du jeu](../../jeu/horunka.gd) place une tâche légère dans la même file après la sortie des scènes. Elle laisse les travailleurs l’atteindre avant de récupérer son résultat. La boucle de consultation est bornée à dix secondes et le résultat est ensuite recueilli avec [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html). Ce traitement ne s’active qu’à la fermeture d’une session avec affichage.
+
 ## Recette Windows du disque du 002
 
 **29 décembre 2026 · Branche `decors/002-reliefs`.** La version de travail d’Aincrad garde la base 0.6.2. L’export des sources `f05b193` inclut les deux tours jouables, les 48 départs de la vallée et la [vue de la falaise](#la-lueur-au-pied-de-la-falaise). Aucun ajout de la branche parallèle du 001. Les mises à jour de la documentation jusqu’à `25029b3` laissent identiques le jeu, ses sources de volumes et ses outils. Les contrôles et les images brutes restent sur le poste, hors dépôt public.
