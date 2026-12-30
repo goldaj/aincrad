@@ -58,6 +58,8 @@ Les L désignent les [passages avec leur niveau de consultation](lectures.csv), 
 Les mentions ci-dessous créditent les apports mobilisés. L’usage exact est décrit à chaque lieu. Les autres propositions, y compris les versions écartées, restent au [dossier comparatif](../../lecteurs.md#étage-057).
 - **[F046](../../lecteurs.md#étage-057) · YaoiFan4Eva** · Des rangées de deux ou trois niveaux. Marten est classée dans la rubrique du 59ᵉ, contrairement au roman. Le nombre de niveaux demeure indicatif.
 
+**Autre variante non retenue dans le tracé :** [F204 · ch. 28 et 32 d'Infinite Online](../../lecteurs.md#f204--auberge-proche-du-portail-et-animation-du-soir). Rue commerçante et éclairages du soir, auberge décrite comme proche du portail dans cette fiction seulement. Ne pas rattacher arbitrairement l'auberge du roman au portail ni déplacer les repères existants. 
+
 ## Chemins
 
 Distances horizontales sur les tracés du projet. Les parcours composés réutilisent des tronçons du réseau. Les additionner compterait deux fois plusieurs passages. Les tronçons sans repère nommé commencent ou terminent leur parcours sur une jonction du réseau.
