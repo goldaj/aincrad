@@ -13,7 +13,7 @@ POSES = {
     "auvents": (752.,19.,3739.,781.,3740.,.098),
     "blink": (331.,19.,3800.,300.,3800.,-.069),
     "parvis": (380.,19.,3552.,356.,3539.,.044),
-    "catacombes": (560.,19.,3443.,560.,3423.,.064),
+    "catacombes": (560.,19.,3444.,560.,3423.,.223),
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
     "vieux": (1260.,49.,3573.,1260.,3520.,.165),
     "remontee": (-240.,32.,355.,-240.,340.,-.143),
@@ -43,6 +43,8 @@ AUTRES = [
      "Deux hautes façades protègent cette ancienne entrée de la ville. Au fond de la cour, deux volées de pierre remontent vers le ciel ouvert."),
     ("courtine","La courtine",(190.,31.6,4182.7,190.,4153.,.442),
      "Un astrolabe de cuivre domine le chemin du pavillon. Les deux escaliers de la cour se rejoignent sous ses anneaux."),
+    ("vestibule","Sous les gardiennes",(560.,6.4,3399.,560.,3429.,.248),
+     "Au bas de l’escalier, les feux de la place ne sont plus visibles. Les ailes des deux gardiennes sont taillées en creux sur les parois."),
 ]
 
 
@@ -63,6 +65,7 @@ def parcours(d):
     ajouter("courtine",20.,[(190,4211),(190,4131.24),(180.85,4131.24),
                             (180.85,4181),(199.15,4181),(199.15,4131.24),
                             (190,4131.24),(190,4118)])
+    ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
 
 
 def completer(d):
@@ -72,7 +75,7 @@ def completer(d):
     for cle,nom,p,notice in AUTRES:
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
-    d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in ("chapelle",)]
+    d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in ("chapelle","vestibule")]
     parcours(d)
     assert len(d["stations"])==len({s[4] for s in d["stations"]})==len(d["poses"])<100
 

@@ -64,9 +64,9 @@ void fragment() {
 	float affleure=smoothstep(.435,.792,.51*tache+.27*poudre+.38*terrain);
 	float tuf=max(roche,affleure*(1.-ville*.86));
 	Surface sol=transition(base,banc,tuf);
-	vec3 suie=vec3(.241,.244,.269);
+	vec3 suie=vec3(.084,.092,.127);
 	vec3 ocre=vec3(.455,.332,.253);
-	vec3 craie=vec3(.472,.466,.474);
+	vec3 craie=vec3(.306,.304,.339);
 	vec3 terre=mix(suie,craie,terrain*.78+.12*tache);
 	terre=mix(terre,ocre,val*.71);
 	terre=mix(terre,vec3(.2,.206,.229),bois*.718);
@@ -79,6 +79,17 @@ void fragment() {
 	ruine*=1.-.91*roche;
 	terre=mix(terre,terre*vec3(.91,.957,1.047)*(.83+.29*rang.x)*
 			(1.-.518*rang.y-.105*rang.z),ruine);
+	// Aux pieds des façades, le pavement ancien affleure sous des plaques
+	// d'argile, de mousse et de gravillon. La grande rue les interrompt.
+	float calade=smoothstep(.04,.77,ville+.13*tache-.08);
+	float drain=smoothstep(.42,.64,.31*terrain+.44*tache+.27*poudre+.21*fissure-.085);
+	float humus=smoothstep(.37,.84,.42*terrain+.31*gravier+.38*poudre+.224*rang.y);
+	humus*=smoothstep(-.7,1.6,bord)*drain;
+	float ombre=clamp(1.-.223*rang.y*ruine-.14*humus,.44,1.);
+	vec3 patine=vec3(.339,.394,.154)*(.19+.58*gravier+.478*tache);
+	terre*=mix(vec3(.793,.787,.798),vec3(.512,.596,.732),calade);
+	terre=mix(terre,terre*patine*1.713,humus*(.706+.214*ville));
+	terre*=ombre;
 	if (pres>.001) {
 		Surface herbe=scan(12.,pente*.301,dfx*1.17,dfy*1.17);
 		float vert=smoothstep(.13,.74,pres+.39*(tache-.5)+.28*(gravier-.45));
@@ -86,9 +97,20 @@ void fragment() {
 		terre=mix(terre,pelouse*(.41+herbe.albedo*2.18),vert);
 		sol=transition(sol,herbe,vert);
 	}
-	vec3 voie=(.136+pave.albedo*.927)*mix(vec3(.84,.898,1.047),vec3(1.11,.871,.68),val);
+	vec3 voie=(.055+pave.albedo*.621)*mix(vec3(.84,.898,1.047),vec3(1.11,.871,.68),val);
 	voie*=mix(vec3(1.),vec3(.562,.672,.912),bois*.739);
-	voie*=.87+.271*poudre+.18*(tache-.5);
+	voie*=.744+.392*poudre+.369*(tache-.5);
+	// Deux cours de pierre soulignent les caniveaux encore en état.
+	// Une empreinte large s'efface d'elle-même dans les vues lointaines.
+	float proche=1.-smoothstep(.049,.389,flou);
+	float rive=abs(UV.x+.259+bruit_voie*.172);
+	float dalle=(1.-smoothstep(.099,.144+flou,rive))*proche;
+	float filet=(1.-smoothstep(.016,.043+flou,abs(rive-.178)))*proche;
+	float usure=smoothstep(.258,.59,.731*terrain+.21*poudre+.199*gravier);
+	vec3 joint=mix(vec3(.715,.528,.393),vec3(.633,.676,.721),ville);
+	voie=mix(voie,voie*joint*(1.834-.383*rang.y),dalle*usure);
+	voie*=1.-.576*filet*usure;
+	voie*=1.-.281*smoothstep(-1.5,-.05,bord);
 	terre=mix(terre,terre*(.64+.196*gravier),bas_cote*(1.-chemin));
 	terre=mix(terre,voie,chemin*.978);
 	sol=transition(sol,pave,chemin);
@@ -96,7 +118,7 @@ void fragment() {
 	vec3 relief=vec3(sol.pente.x,0.,sol.pente.y)*.724;
 	ALBEDO=terre;
 	NORMAL=normalize(mat3(VIEW_MATRIX)*(face+relief-face*dot(face,relief)));
-	ROUGHNESS=clamp(sol.rugosite+.066-.093*chemin,.41,.958);
-	AO=clamp(.27+.73*sol.cavite-.16*rang.y*ruine,.18,1.);
+	ROUGHNESS=clamp(sol.rugosite+.061-.14*chemin-.155*drain*ville,.312,.958);
+	AO=clamp(.21+.79*sol.cavite-.334*rang.y*ruine-.13*filet*chemin,.18,1.);
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 }

@@ -4,6 +4,8 @@ SCENES_005 = {
     "pavillon": "Pavillon005",
     "bastion": "BastionDesHeures005",
     "ilots": "IlotsDeKarluin005",
+    "arceaux": "ArceauxDeKarluin005",
+    "necropole": "Necropole005",
 }
 
 

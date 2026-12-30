@@ -154,8 +154,15 @@ func _reperes(ids:Array) -> void:
 
 func _routes() -> void:
 	joueur.fait.connect(_obstacle)
+	if "--rues" in controle.args:
+		for i in passages.plan.annexes.size():
+			var nom_rue:="rue_%02d"%i
+			passages.plan.sondes[nom_rue]=20.719 if i<31 else 33.25
+			passages.plan.detours[nom_rue]=passages.plan.annexes[i]
 	var chemins:Array=passages.plan.voies+passages.plan.detours.values()
 	var liste:=range(chemins.size())
+	if "--rues" in controle.args:
+		liste=range(chemins.size()-passages.plan.annexes.size(),chemins.size())
 	for arg in controle.args:
 		if arg.begins_with("--voies="):
 			liste.clear()
@@ -200,6 +207,10 @@ func _routes() -> void:
 			print(ident," ",m)
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
+	if "--rues" in controle.args:
+		for i in passages.plan.annexes.size():
+			passages.plan.sondes.erase("rue_%02d"%i)
+			passages.plan.detours.erase("rue_%02d"%i)
 	joueur.fait.disconnect(_obstacle)
 
 func _paysages() -> void:

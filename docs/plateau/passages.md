@@ -740,6 +740,14 @@ L016 place la forteresse sombre et les lumières de Karluin au nord-est du pavil
 
 Le [tutoriel Godot sur les niveaux de détail](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html) motive l’import des variantes simplifiées des volumes. En complément, les ferrures, volets et cadres des [baies](../../outils/plateau/karluin_ouvrages.py) rejoignent le rendu dans une seconde portée. Les [conseils sur la lumière](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) conduisent à séparer les vitrages colorés de la faible part des lanternes qui éclairent réellement la rue.
 
+### Sous les gardiennes
+
+Les [travées rapportées](../../sources/plateau/ArceauxDeKarluin005.blend) prolongent des cours et des ateliers entre les emprises de la ville. La [répartition](../../outils/plateau/karluin_parcelles.py) réserve le passage des rues et les abords de la nécropole. Les portiques à fragments de voûte, le retour des murets et les puits de lumière interprètent le réemploi des ruines.
+
+La [grande ruine](../../sources/plateau/Necropole005.blend) s’ouvre au milieu de la place. Deux statues encadrent la descente. Des foyers éclairent les quatre angles. Ces trois motifs viennent du [passage de Scherzo sur l’entrée](../../etages/005.md) lu en anglais, L007. Le dessin des gardiennes ailées, leurs disques et le médaillon de l’arc sont des inventions. La V1 place la première marche à 560 m est et 3 430 m sud. Les 75 marches descendent de 12,60 m sur 30 m. La rue qui coupe leur axe repose sur la voûte. Les rampes suivent les deux rives de l’escalier. Le grand logis accolé à la voûte occupe le dernier des trois emplacements réservés.
+
+Le [tutoriel sur les environnements de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) aide à séparer les réglages de caméra et l’éclairage ambiant. Le passage au sous-sol atténue le soleil et resserre la brume. Les brasiers proches apportent une lumière mobile, avec ombres selon le profil.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

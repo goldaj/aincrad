@@ -5,7 +5,7 @@ const Plan=preload("res://interface/carte_etage.gd")
 const GROUPES={
 	"Pavillon":[0,27,28,29],
 	"Karluin":[1,2,3,4,5,7],
-	"Galeries":[6,8],
+	"Galeries":[30,6,8],
 	"Mine":[9,10,11],
 	"Prés":[12,13,25],
 	"Occident":[21,26,22],

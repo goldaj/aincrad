@@ -16,6 +16,8 @@ Le contrôle isolé depuis le niveau 20 de la tour du 004 puis dans l’autre se
 
 Sur la copie combinée, employer le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) avec `--karluin --trajets --voies=descente,porte_des_heures,courtine,1,4,5`. Les échantillons entre les départs se prennent avec `--karluin --album --echantillons --coupes=0,51,816,1260` pour la dernière approche avant la ville. Le deuxième nombre donne le pas en mètres, les deux suivants les bornes. Un angle en degrés et une hauteur de sonde peuvent compléter la série.
 
+**Nécropole.** L’essai des 31 rues a révélé une interruption de la première rue au-dessus de la volée. Avec la voûte, les 730 m de cet axe, l’approche et l’escalier passent dans les deux sens, 12 contrôles sans heurt. La première vue a motivé la correction des normales du drapé, des ailes et de la fixation des lanternes. La seconde passe de jour, `--karluin --album --carte --vues=606,631`, réussit ses 35 vérifications. Le repère 631 regarde le jour depuis le bas. Le prolongement vers la chapelle reste à vérifier.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

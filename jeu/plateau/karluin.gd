@@ -18,6 +18,9 @@ var volumes:Dictionary={}
 var soleil_normal:=1.
 var ambiante:=1.
 var abri:=0.
+var ombres_locales:=false
+var sources_feu:Dictionary={}
+var reflet:Color
 
 static func destination(id:int) -> bool:
 	return id>=SEUIL and id<=DERNIER
@@ -38,9 +41,17 @@ func proche(p:Vector3) -> int:
 	if p.distance_to(position(plan,HAUT))<2.49: return HAUT
 	return -1
 
+static func profondeur_locale(q:Vector3) -> float:
+	# Cotes locales des couvercles. Le sol de la piste peut lui-même
+	# passer sous 19 m en plein air, en particulier au pied du pavillon.
+	if absf(q.x+240.)<13. and absf(q.z-340.)<15.:
+		return 1.-smoothstep(20.,31.8,q.y)
+	if q.z>320. and q.z<3430. and q.x> -440. and q.x<584.:
+		return 1.-smoothstep(10.,17.8,q.y)
+	return .0
+
 func abrite(q:Vector3) -> bool:
-	if q.y<4.: return true
-	if q.y<15.7 and q.z>350.: return true
+	if profondeur_locale(q)>.24: return true
 	if absf(q.x-334.)<9. and absf(q.z-3800.)<8. and q.y<28.: return true
 	return false
 
@@ -112,6 +123,10 @@ func construire(p:Node) -> void:
 	for chantier:Dictionary in fiches.chantiers.values():
 		for banque:String in chantier.get("appuis",[]): quartiers.appuis[banque]=true
 	plan.lumieres=decor.lumieres
+	for i in plan.lumieres.size():
+		var t:Array=plan.lumieres[i]
+		if t[6]>1.:
+			sources_feu[i]=Vector3(t[0],t[1],t[2])
 	for a:Array in decor.sources:
 		var son:=AudioStreamPlayer3D.new()
 		son.stream=p.jeu.son.fontaine.stream
@@ -141,6 +156,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.directional_shadow_max_distance=source.directional_shadow_max_distance
 	soleil.shadow_bias=source.shadow_bias
 	soleil.shadow_normal_bias=source.shadow_normal_bias
+	ombres_locales=source.shadow_enabled and opt.ombres>=2
 	portee=opt.horizon
 	detail=Portees.etendre(86.+19.*Portees.niveau(opt),opt)
 	for mat:ShaderMaterial in [terre,enduit,plafond]:
@@ -152,6 +168,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 		mat.set_shader_parameter("limite",portee)
 	quartiers.regler(opt)
 	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("a3b8ed"),.321)
+	reflet=climat.ambient_light_color
 	ambiante=ciel.ambient_light_energy*.929
 	climat.fog_light_energy=ciel.fog_light_energy*.841
 	climat.adjustment_enabled=true
@@ -167,13 +184,23 @@ func regler(p:Node,opt:Dictionary) -> void:
 
 func _lumiere(q:Vector3) -> void:
 	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
-	abri=1.-smoothstep(1.,8.,q.y)
-	if q.z>480. and q.x<950.: abri=1.-smoothstep(8.,18.5,q.y)
+	abri=profondeur_locale(q)
+	plan.sous_voute=abri>.24
 	soleil.light_energy=soleil_normal*(1.-abri)
 	climat.ambient_light_energy=lerpf(ambiante,.31,abri)
+	climat.ambient_light_color=reflet.lerp(Color("688aac"),abri)
 	climat.fog_depth_end=lerpf(profondeur,61.,abri)
 	climat.fog_light_color=brume.lerp(Color("d8b381"),mine*.41).lerp(Color("172540"),abri)
 	climat.fog_depth_curve=lerpf(courbe,.87,abri)
+	if capture and not sources_feu.is_empty():
+		var temps:=Time.get_ticks_msec()*.001
+		for i:int in parent.lumieres:
+			if not sources_feu.has(i): continue
+			var feu:OmniLight3D=parent.lumieres[i]
+			var origine:Vector3=sources_feu[i]
+			var actif:=ombres_locales and q.distance_squared_to(origine)<196.
+			if feu.shadow_enabled!=actif: feu.shadow_enabled=actif
+			feu.position=origine+Vector3(sin(4.76*temps+i)*.086,sin(7.21*temps+3.*i)*.129,cos(5.17*temps+i)*.11)
 
 func _lire(cle:int) -> Dictionary:
 	var fiche:Array=plan.secteurs.get(str(cle),[])
