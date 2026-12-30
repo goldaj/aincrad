@@ -612,3 +612,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC11S3/4/5** — [Suite de trois guides du 11ᵉ](integral-factor-plans.md#11ᵉ--déserts-rocheux-cavité-et-accès-au-second-secteur), 23/25 vues examinées : oasis occidentale, accès par dialogue au trésor et deux plans intérieurs distincts. [Fiche 011](../../etages/011.md). **2303 sources / 2119 URL**, IFM11 inchangé, aucun média copié.
 
 **ANAMETRIA** — [James Holland, marché des oranges, Met 2000.319](https://www.metmuseum.org/art/collection/search/341666), notice et [image](https://collectionapi.metmuseum.org/api/collection/v1/iiif/341666/771655/main-image) examinées, domaine public. Comparaison non canonique de l'arrivée nautique au marché de Rovia, visuel directement intégré à la [fiche 004](../../etages/004.md). **2304 sources / 2120 URL**, aucun plan dérivé.
+
+**IC12S1/2/3** — [Deux rivages et détour par transfert](integral-factor-plans.md#12ᵉ--rivages-reliés-et-détour-par-transfert), 12 captures ciblées vues (10 cartes, 2 menus), trois empreintes dont une du 010. [Fiche 012](../../etages/012.md). **2307 sources / 2123 URL**, IFM12 inchangé ; aucun média copié ni tracé déduit.
