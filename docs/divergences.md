@@ -1280,7 +1280,7 @@ Le matériau est documenté. La forme du plan en entier reste ouverte. Vérifier
 
 **Volume et perspective** · [1ᵉʳ](../etages/001.md)
 
-Au fond du souterrain, T2 §2465, F2 p. 262 et la traduction en chinois traditionnel donnent une salle carrée, une seule entrée et une table décrite comme un cube de pierre noire.<br>
+Au fond du souterrain, T2 §2465, F2 p. 262 et la traduction en chinois traditionnel donnent une salle carrée, une seule entrée et une table décrite comme un cube de pierre noire. La [relecture visuelle F2 p. 257–264](sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-257264) confirme ces trois éléments, pas les longueurs des arêtes. Les deux mètres p. 258 ne concernent pas le bloc.<br>
 [T2 · SAO 2 FR](lectures.md#concordance-des-exemplaires) · [F2 · SAO 2 EN](lectures.md#concordance-des-exemplaires) · [SAO 2 ZH · couloirs](https://www.bookwalker.com.tw/search?detail=1&m=3&order=rank&series=766)
 
 L’épisode 12 à 14:05, 16:40 et 18:20 montre le dessus rectangulaire d’un support sombre très bas dans un espace clair.<br>
