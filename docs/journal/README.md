@@ -1949,3 +1949,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Jeux** — [Contrôle du 87ᵉ IF](../sources/integral-factor-plans.md#87ᵉ--contrôle-de-la-carte-thermale), IC87A–C : trois textes japonais, sept captures de même carte et une fiche de quête réellement examinées. Axe long à deux lobes et poche latérale, eau, roches, feuillage roux et planches ; pas de localisation du bain, de mesure ni de connexion aux cavernes HF. **2 176 sources / 1 992 URL**. Fiche 087 et dossier des plans existants enrichis. Aucun score, cote, tracé, image privée ou choix modifié.
+
+
+- **30 décembre 2026 · Annexes** — [SAOA14, liste officielle de décors](https://www.swordart-online.net/SAOA/), texte indexé japonais/anglais recoupé, images non rendues. Cinq fiches (022, 035, 047, 055, 059) et l'enveloppe du château enrichies ; ancienne attribution officielle du massif ouest au 55ᵉ, aucune conclusion littéraire 55/58 ni échelle. **2 177 sources / 1 993 URL**, vues privées et scores inchangés. Aucun plan, choix ni modèle modifié.

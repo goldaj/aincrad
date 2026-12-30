@@ -6,6 +6,8 @@ Depuis la plaine du premier plateau, le regard peut rencontrer une ville, de l�
 
 **Aria, deuxième visuel promotionnel (27 mars 2021).** [Illustration d'abec, lien direct officiel](https://sao-p.net/news/SYS/CONTENTS/2021032713223524875749/w776), examinée le 29 décembre 2026 : tour terminale brun-rouge, courbes étagées du château visibles derrière les personnages, reste largement masqué. Le [compte rendu Dengeki de l'AnimeJapan](https://dengekionline.com/articles/73694/) rapporte qu'abec a utilisé des données 3D fournies par Bandai Namco Entertainment pour le château d'arrière-plan ; [annonce officielle](https://sao-p.net/news/?id=56961) confirme la date et l'attribution de l'affiche. Cette forme issue d'un transfert entre médias ne constitue pas un témoin géométrique indépendant des jeux. Le fichier 3D exact et le titre de jeu source ne sont pas identifiés ; ne pas étendre cette provenance aux autres affiches ou décors du film, ni extraire des cotes, dénombrer les plateaux ou attribuer une couleur à tout le château.
 
+**Attribution de l'enveloppe (SAOA14).** Le [SAO Award 2014, catégorie des décors](https://www.swordart-online.net/SAOA/) distingue l'extérieur du château flottant Aincrad des paysages numérotés et des deux lieux explicitement ALO. L'intitulé officiel est indexé ; la vignette n'a pas été rendue, donc aucune silhouette, couleur ou géométrie supplémentaire n'est déduite.
+
 ## Forme et échelle
 
 **Pour dimensionner les plans**, consulter les [100 superficies retenues](cartes/superficies.md) et les [huit bras du premier socle](#les-huit-bras-du-socle). Les trois modèles permettent un choix de conception là où les textes ne déterminent pas la série complète des diamètres.

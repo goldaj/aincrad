@@ -485,3 +485,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IC87A–C** — [Localité thermale IF, contrôle des trois étapes](integral-factor-plans.md#87ᵉ--contrôle-de-la-carte-thermale), sept captures d'une même emprise et une fiche de quête effectivement vues. Fiche 087 enrichie, trois nouvelles sources d'un même auteur ; **2 176 sources / 1 992 URL distinctes**. Pas de variation des notes ni de plan.
+
+
+**SAOA14 · SAO Award 2014** — [Portail officiel](https://www.swordart-online.net/SAOA/) ([version anglaise](https://www.swordart-online.net/SAOA/en/), même publication) : la catégorie des décors nomme [Coral 22](../../etages/022.md), [Forêt de l'Égarement 35](../../etages/035.md), [Floria 47](../../etages/047.md), [montagne occidentale 55](../../etages/055.md), [Danac 59](../../etages/059.md) et [l'extérieur du château](../chateau.md), séparément des lieux ALO Arun et Arbre-Monde. Libellés japonais et anglais indexés ; accès direct non rendu, images non examinées. Attribution officielle, aucune nouvelle cote ni sélection d'image. **2 177 sources / 1 993 URL distinctes.**
