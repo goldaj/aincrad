@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**193 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**196 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 74 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 77 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2484,6 +2484,18 @@ Une lande minérale nue à pierre noire fissurée, des aiguilles sombres autour 
 
 **Contrôle** — [HF](https://hf.saokouryaku.com/kouryaku/kaisou/78sou.php) · [IM](https://saokouryaku.com/kouryaku/78sou.html).
 
+### F196 · Sentier forestier et branche vers une ressource minérale
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · *Infinite Online*, texte japonais ciblé lu le 30 décembre 2026.<br>
+[Chapitre 138](https://syosetu.org/novel/100615/155.html)
+
+Un bois sur la route du labyrinthe possède un autre chemin vers un site de quête minérale, atteint lors d'une marche d'environ trente minutes.
+
+**Usage proposé** — Comparer une bifurcation forestière et un site minéral sans relier les deux grottes HF.<br>
+**Limite** — Fiction alternative crossover inspirée des jeux ; durée non métrique, point de départ imprécis, ressource et adversaires non permanents. Pas de cap ni plan. Droits de réutilisation non établis, lien seul.
+
+**Contrôle** — [fiche 078](../../etages/078.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 079
@@ -2501,6 +2513,18 @@ Le premier récit place le transfert au centre de la ville dans un milieu de gor
 **Limite** — Les deux récits reprennent une continuité de jeu : ne pas les compter comme confirmations indépendantes des sources HF/IM. Aucun lien avec les galeries industrielles IF, aucune largeur ou forme de rive attestée. Licence non vérifiée.
 
 **Contrôle** — [Guide HF](https://hf.saokouryaku.com/kouryaku/kaisou/79sou.php) · [Guide IM](https://saokouryaku.com/kouryaku/79sou.html).
+
+### F197 · Écart vers la lisière d'une forêt profonde
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · *Infinite Online*, texte japonais ciblé lu le 30 décembre 2026.<br>
+[Chapitre 138](https://syosetu.org/novel/100615/155.html)
+
+Le groupe quitte la route vers le labyrinthe en direction de la bordure du bois pour une quête.
+
+**Usage proposé** — Étudier une courte desserte latérale du chemin principal dans une variante forestière.<br>
+**Limite** — Récit de jeu alternatif, pas de lien démontré avec le lac et les galeries d'eau HF ou l'industrie IF ; aucun cap, mesure ou carte. Objet de quête temporaire. Droits de réutilisation non établis, lien seul.
+
+**Contrôle** — [fiche 079](../../etages/079.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2924,5 +2948,17 @@ Le guide privilégie une masse rouge surmontée de flèches.
 **Limite** — Le guide n’établit aucun parcours continu entre la façade et l’intérieur. La couronne vue du dehors ne donne pas la forme du plateau inférieur.
 
 **Contrôle** — [S1 · 14, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep14) · [Cordial Chords · EN](https://sao-movie.net/sp/bddvd/bddvd.html)
+
+### F198 · Jardin fleuri, marches et axe de la salle
+
+**Variante** · 黒ヶ谷・ユーリ・メリディエス · *Infinite Online*, texte japonais ciblé lu le 30 décembre 2026.<br>
+[Chapitre 139](https://syosetu.org/novel/100615/156.html)
+
+Des allées pavées traversent un jardin de fleurs vers l'escalier rouge et la porte du palais ; le texte situe le trône sur l'axe de l'entrée.
+
+**Usage proposé** — Comparer le contraste entre jardin et masse rouge, puis axe vers le trône en variante distincte.<br>
+**Limite** — Crossover non canon ; l'auteur dit s'inspirer d'un film pour le boss. Effondrement du sol et chute vers une salle de type cathédrale sont un événement inventé, ni ouverture permanente ni cote ; estimations de hauteur non retenues. Droits de réutilisation non établis, lien seul.
+
+**Contrôle** — [fiche 100](../../etages/100.md).
 
 [Retour aux étages](#accès-par-étage)
