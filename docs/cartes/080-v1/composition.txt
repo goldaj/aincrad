@@ -1,0 +1,39 @@
+titre|La prison des heures
+accroche|Dans le défilé on ne voit que des murs percés d’un rai de lumière. L’une de ces fentes s’ouvre devant vous. À l’intérieur un balancier aussi haut que cinq maisons fend le soleil en deux.
+choix|Du trajet de Hollow Fragment je garde la succession du défilé, de la prison et d’un lieu de recherche. J’invente un observatoire du temps avec une expérience par cellule. La mer de F123 et le sanctuaire de F195 ne se retrouvent pas ici.
+reserve|Desservir les galeries de chaque côté de la salle centrale. Protéger la course des poids au sol et au-dessus des loges. Un sentier en lacets sur la face nord rejoint la tour sans franchir une grille.
+sol ardoise 17 18 15 fer
+climat pendules 12 07:45 392f57 9081a1 3e354e e5d4cb a9b4ee eaa456|Dans la galerie souterraine de l’épisode 12 les arêtes prennent la lumière bien avant le fond. Je retourne ce dispositif vers le ciel, avec du jour entre les murs.
+p seuil 921 940 seuil 10 1 0/0 ~C001,C002|Le guichet des heures|Le poids d’un ancien mécanisme pend au centre d’une cage étroite. Une meurtrière fait ressortir les chiffres de son échelle.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 079 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p mur 534 331 portail 9 1 0/0 !|Le couloir du soir|D’un mur à l’autre les fentes se répondent. La dernière bande de soleil se déplace lentement de l’une à l’autre.
+p ville -626 -313 citadelle 139 1 0/0 F124|La Minute|Depuis les fenêtres hautes on règle les horloges sur la cloche de la forteresse. Le trajet jusqu’à la tour prend à peine le temps d’un tour de cadran.
+q ville|hirotani rapproche la ville et la tour dans son récit.|Je les place à environ quatre cents mètres à vol d’oiseau, sur le même versant. Un guichet ménagé sous les marches les fait communiquer.
+p poids -368 202 dome 16 1 0/0 !|La cellule du grand poids|Un fil de huit toises descend d’une pierre noire de la voûte. Dessous, des rayons ont été tracés sur le sol en ivoire pour y lire sa course.
+p sortie -938 92 vue 44 1 0/0 !|Les loges du couchant|La dernière galerie débouche sans prévenir sur toute l’épaisseur d’une muraille. La plaine couvre le versant qui descend de l’autre côté.
+p tour -1012 -478 tour 35 1 0/0 ~C001,C002|La tour à l’aiguille courte|Une pépite dorée marque la pointe du pignon. Dans l’ombre de l’après-midi on lit l’heure au pied de la porte.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 081. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p sablier 975 -570 hameau 64 2 0/0 !|Sablefin|Un vallon de roche tendre fournit aux souffleurs du sable mauve trié grain après grain.
+p lion 166 -1233 pic 44 2 0/0 !|Le mufle du lion|Deux pans de paroi coupent presque tout le ciel. Dans l’entrebâillement la ville luit en plein jour.
+p cour 55 -147 parvis 63 2 0/0 !|La cour des anneaux|Les visiteurs passaient par ce portique où la clef du soir pend encore à sa chaîne.
+p ombre -626 994 roc 44 2 0/0 !|Les cadrans couchés|Des pierres longues ont roulé dans l’herbe. Gravées sur deux faces elles indiquent pourtant des heures différentes.
+p salle 110 1196 hameau 67 2 0/0 !|Bel-Écart|Quelques guérites sur la route de la plaine ont conservé leurs fenêtres d’inspection et leurs registres en bois.
+p cote -1380 515 foret 44 2 0/0 !|L’ancienne ronde|Les carrés de verdure s’enchevêtrent entre les embrasures désertées du rempart.
+r route 8 seuil mur cour ville poids sortie tour|Les prisons du jour
+r sentier 4 seuil sablier lion tour|Le sentier de la plaine
+r sentier 4 sablier cour poids ombre salle seuil|Le tour des sabliers
+r sentier 4 tour cote ombre|La garde du soir
+r rue 6 ville tour|Le raccourci de l’horloger
+m crete 184 69 1233,607 386,55 74,-239 -202,-1012
+m crete 258 65 386,1030 147,552 -350,386 -846,166
+m talus 129 -26 883,957 478,368 -18,-166 -589,-386
+m colline 497 26 442,-1435 -902,-865 -1417,147
+z pres -1049 350 754 1086 19
+z basalte 423 423 258 938 -43
+z lande 1030 -478 423 534 24
+f rempart 9 810,405 276,0 -166,-386 -662,-589 -1030,-166
+f rempart 11 570,626 18,239 -331,460 -883,350 -1067,55
+v mur|Les portes de lumière|Le chemin remonte entre les murs sans crénelage. La lumière est si franche que les fentes semblent peintes à l’or.
+v ville|À l’heure des fenêtres|Les lourds rideaux laissent paraître une lentille dorée au fond de chaque chambre.
+v poids|Le silence du balancier|Levez les yeux jusqu’au joint sombre tout en haut de la voûte. Au retour, le poids paraît s’être déplacé d’un trait.
+v sortie|Après la dernière grille|De ce côté, aucun mur ne découpe plus le ciel. Une dernière tige partage pourtant la vue en deux.

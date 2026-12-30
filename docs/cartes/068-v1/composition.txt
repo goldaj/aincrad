@@ -1,0 +1,42 @@
+titre|La rivière au plafond
+accroche|Une rivière traverse la vallée au-dessus de vos têtes. Sous ses arceaux, on marche du côté sec d’une eau si claire qu’on peut choisir une rue du bourg à travers son courant.
+choix|L’eau au-dessus d’une galerie et la végétation visible à travers les arceaux viennent d’Integral Factor. Je retourne l’ouvrage comme une gouttière au-dessus de la vallée. Le passage latéral protège la promenade et donne accès à la surface.
+reserve|Traiter le voile transparent comme une convention de ce monde. Séparer la cote d’eau haute de celle des bassins au sol et conserver une sortie sèche aux deux bouts. Éviter les vues superposant des reflets opaques à la porte du bourg.
+sol marais 15 20 34 terre
+climat voiles 09 21:10 285848 bdd580 a67950 f8ca92 35876e 80ffdc|La salle vitrée de l’épisode 9 permet de distinguer le cadre sombre de la profondeur colorée. Je remplace la vitre par un courant et je garde le dessin épais de chaque montant.
+p seuil 1746 307 seuil 10 1 0/0 ~C001,C002|Porte du courant|Des reflets d’eau tournent sur le battant avant même qu’on aperçoive la rivière.
+q seuil|Les cent dalles et le principe de montée sont communs au château.|Je reprends la sortie proposée au 067 à l’aplomb de cette entrée. Le passage dans la dalle reste à dimensionner.
+p crete 1021 -371 vue 44 1 0/0 !|La combe des fougères|Au-dessus du creux vert, deux longues voûtes inversées tiennent à elles seules le poids d’un chenal d’eau claire.
+p pilier 418 -882 arche 44 2 0/0 !|La tête du canal|Un premier arceau creusé dans le grès ménage un passage sec entre le déversoir et les marches.
+p galerie -23 -325 val 44 1 0/0 !|Le dessous de l’eau|Quand le regard quitte le dallage, des herbes ondulent dans l’eau du plafond. Une déchirure de lumière se forme sous chaque vague.
+p jet -487 139 portail 9 2 0/0 !|Le rideau de la rue|Une nappe transparente entre deux montants déforme la rue du bourg. Deux pas de côté rendent aux maisons leurs angles.
+p ville -1114 93 terrasse 159 1 0/0 !|Traverse|Au pied des arches, les maisons de grès se superposent par petites marches. Le canal leur fait de grandes ombres vertes.
+p dessus -951 858 pont 44 1 0/0 !|Le dos du courant|La rampe rejoint le canal haut. Un petit parapet côté village retient quelques fougères mouillées.
+p tour -1276 1369 tour 39 1 0/0 ~C001,C002|La tour renversée|Son sommet se voit d’abord dans le courant. Pour retrouver la vraie porte il faut passer sous le dernier arc.
+q tour|Le principe de la tour relie deux plateaux successifs.|Je réserve ici la montée vers le 069. La hauteur de la dalle et l’organisation intérieure ne sont pas déduites du plan.
+p cuvette -1206 -1090 hameau 79 2 0/0 !|Les Housses|Les manteaux de pêche sont taillés dans un tissu rigide comme les feuilles des fougères.
+p ruche 70 -1647 hangar 14 2 0/0 !|Le peigne du nord|Une charpente dentée retient les végétaux emportés par la rivière avant son entrée dans le grand ouvrage.
+p clair 139 835 arbre 9 2 0/0 !|La feuille de verre|Un rideau de grandes fougères sépare le chemin du bassin inférieur. Le ciel reste visible entre les tiges.
+p haut 1322 974 hameau 82 2 0/0 !|Les Dos verts|Les teintes du courant ont inspiré le badigeon des toits de la rive sèche.
+p fuite 162 1810 moulin 9 2 0/0 !|La roue des pertes|Le trop-plein d’une seule travée suffit à actionner la roue calée contre le rocher.
+p abri -1670 -394 kiosque 8 2 0/0 F118|L’abri intérieur|La paroi couleur de miel cède la place à une banquette large dans son épaisseur.
+q abri|弥勒雷電 suggère un refuge inscrit dans le relief.|Le refuge est découpé dans du grès, à proximité de la sortie du chemin bas. Il permet de revoir l’ouvrage à contre-jour.
+r route 8 seuil crete pilier galerie jet ville dessus tour|La rue sous la rivière
+r souterrain 6 pilier -209,-812 ville|La traverse des grès
+r sentier 4 seuil haut clair dessus|La rive de plein jour
+r sentier 4 pilier ruche cuvette abri ville|Les fougères du nord
+r sentier 4 jet clair|Sous le déversoir
+r sentier 4 tour fuite haut|Le détour des pertes
+m colline 742 51 -1578,-626 -951,-1369 -116,-1717
+m talus 209 29 882,-1206 394,-766 -93,-93 -951,858 -1322,1554
+m crete 348 43 534,1531 1485,603 1415,-696
+l lac 742 394 302 302 0
+l lac -418 -1090 325 209 -14
+z jonc 742 139 464 789 31
+z foret -93 858 719 325 6
+z sable -1067 -302 487 603 39
+f arcade 14 650,-1206 418,-882 -23,-325 -487,139 -951,858 -1230,1346
+v crete|À contre-jour|Dans l’intervalle entre deux arches, la rivière coupe le ciel comme un ruban vert. Les arbres passent en dessous.
+v galerie|Regarder vers le haut|Arrêtez-vous à l’abri des gouttes. Une herbe beaucoup plus longue que les autres se déplie à la surface du courant.
+v ville|Une ville liquide|Sur le mur d’eau un balcon se tord, s’efface puis retrouve exactement sa place, la lampe toujours allumée.
+v dessus|Par-dessus les reflets|Sur la rampe, la lueur qui glissait au plafond passe sous la main et s’en va vers la tour.

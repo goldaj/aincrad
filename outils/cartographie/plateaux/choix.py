@@ -220,6 +220,8 @@ def compiler(n):
                                 bois=int(bois), toits=toits)
             elif op == "p":
                 id_, x, y, dessin, r, rang, taux, sources = t
+                if id_ == "plateau":
+                    raise ValueError("Identifiant réservé au centre du disque dans le lecteur de l’atelier")
                 if id_ in points or not re.fullmatch(r"[a-z0-9-]+", id_):
                     raise ValueError("Identifiant répété ou mal formé")
                 x, y, r = map(float, (x, y, r))
