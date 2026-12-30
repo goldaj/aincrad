@@ -408,7 +408,7 @@ func _angle(nom:String,q:Vector3,cible:Vector3,angle:float) -> void:
 	var pose:Vector3=passages.salle.position+q+Vector3.UP*.068
 	joueur.placer(pose,atan2(q.x-cible.x,q.z-cible.z),angle,true)
 	await _attendre(8)
-	if nom.begins_with("lab_"):
+	if nom.begins_with("lab_") or nom.begins_with("sombre_"):
 		_ok(joueur.is_on_floor() and joueur.position.distance_to(pose)<.19 and joueur.accessible(joueur.position),"pose_"+nom)
 	await controle._photo("tour_"+nom)
 
@@ -631,12 +631,17 @@ func _essai_labyrinthe() -> void:
 		passages.entrer(222,debut)
 		Engine.max_fps=0
 		await _attendre(15)
+	await _niveaux(debut,false)
+
+func _niveaux(debut:int,sombre:bool) -> void:
+	var prefixe:="sombre" if sombre else "lab"
+	var parvis:int=passages.Zumfut.PARVIS if sombre else passages.Urbus.PARVIS
 	for sens in [1,-1]:
 		var liste:=range(debut,21) if sens==1 else range(20,debut-1,-1)
 		for n:int in liste:
-			ident="lab_%02d_%s"%[n,"aller" if sens>0 else "retour"]
-			var cle:="lab%02d"%n
-			var valide:bool=passages.tour_002() and passages.niveau==n and passages.banques.has_all([cle,"motifs","parures"]) and passages.banques.size()==3 and _memoire_001()
+			ident="%s_%02d_%s"%[prefixe,n,"aller" if sens>0 else "retour"]
+			var cle:="%s%02d"%[prefixe,n]
+			var valide:bool=passages.entree==parvis and passages.niveau==n and passages.banques.has_all([cle,"motifs","parures"]) and passages.banques.size()==3 and _memoire_001()
 			_ok(valide,"niveau")
 			if not valide:
 				print("Banques ",passages.banques.keys()," au ",passages.niveau)
@@ -649,7 +654,7 @@ func _essai_labyrinthe() -> void:
 				_ok(jeu.interface.mini.galerie.plan.nom==d.nom,"mini")
 				controle._touche(KEY_TAB)
 				controle._touche(KEY_M)
-				_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(222),"carte")
+				_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(parvis),"carte")
 				controle._touche(KEY_M)
 				Engine.max_fps=0
 			var depart:float=joueur.distance
@@ -666,7 +671,14 @@ func _essai_labyrinthe() -> void:
 					_ok(false,"arret_%d"%j)
 					return
 				ecart=maxf(ecart,absf(joueur.position.y-q.y))
-				if n==20 and j in [6,78,150,222,294]:
+				if sombre and n==20 and j in [int(d.depart_spirale),int(d.depart_spirale)+48,int(d.depart_spirale)+96,d.axe.size()-1]:
+					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
+					controle._touche(KEY_M)
+					var etape:=4 if j==d.axe.size()-1 else 3
+					_ok(jeu.interface.carte.accent==etape and passages.lieu(joueur.position)==d.stations[etape][0],"orientation_%d"%j)
+					controle._touche(KEY_M)
+					Engine.max_fps=0
+				elif not sombre and n==20 and j in [6,78,150,222,294]:
 					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
 					controle._touche(KEY_M)
 					var attendu:=3+int((j-6)/72.)
@@ -677,6 +689,14 @@ func _essai_labyrinthe() -> void:
 			controle.mesures[ident]=m
 			print(ident," ",m)
 			_ok(m.distance>=d.longueur*.98 and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
+			if sens>0 and n==20 and sombre:
+				_ok(passages.trouver()<0 and "004 fermé" in passages._indication(-1) and absf(joueur.position.y-100.)<.1,"haut")
+				controle._touche(KEY_E)
+				await _attendre(8)
+				_ok(passages.tour_003() and passages.salle==ancien and passages.bascule<0,"porte_fermee")
+				await _verifier_halte()
+				_ok(passages.tour_003() and passages.halte.lire().lieu=="003.tour","halte_haute")
+				continue
 			if sens>0 and n==20:
 				_ok(passages.trouver()==passages.RACINES and absf(joueur.position.y-100.)<.1,"haut")
 				await _franchir_racines()
@@ -693,6 +713,10 @@ func _essai_labyrinthe() -> void:
 			if sens<0 and n==1: controle._pad(JOY_BUTTON_B)
 			else: controle._touche(KEY_E)
 			await _attendre_seuil()
+			if sombre and n==1 and sens<0:
+				_ok(passages.foret!=null and not is_instance_valid(ancien) and not passages.banques.has("sombre01") and _memoire_001(),"retour")
+				_ok(joueur.position.distance_to(Vector3(-1090,14,-4029))<.13 and joueur.is_on_floor() and passages._indication(passages.trouver()).is_empty(),"sortie")
+				return
 			_ok(not is_instance_valid(ancien) and joueur.position.distance_to(ici)<.154 and joueur.is_on_floor(),"aplomb")
 			if n==1 and sens<0:
 				_ok(passages.vallee!=null and passages.site=="Urbus" and not passages.banques.has("lab01") and _memoire_001(),"retour")

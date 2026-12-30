@@ -53,7 +53,7 @@ def borne(g,o,p,v,brisee=False):
 def carrefour(g):
     for j,(x,z) in enumerate([(720,2970),(-2250,790),(940,3600),(1540,2800),(-1150,-3590)]):
         o=g.lot("Piste%d"%j)
-        dx,dz=[(-5.3,-4.88),(6.47,2.77),(5.07,-3.93),(4.36,-4.63),(6.16,-2.79)][j]
+        dx,dz=[(-5.3,-4.88),(6.47,-5.24),(5.07,-3.93),(4.36,-4.63),(6.16,-2.79)][j]
         q=g.sol(x+dx,z+dz)
         v=point(-dx,0,-dz).normalized()
         u=Y.cross(v)

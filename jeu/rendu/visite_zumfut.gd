@@ -21,6 +21,7 @@ func verifier(c:Node) -> void:
 	_ok(passages.foret!=null and passages.foret.habitations==122,"maisons")
 	if passages.foret:
 		if "--route" in c.args: await _itineraires()
+		elif "--sombre" in c.args: await _tour_sombre()
 		elif "--atelier" in c.args: await _escalier()
 		elif "--camp" in c.args: await _camp()
 		elif "--grottes" in c.args: await _grottes()
@@ -305,3 +306,76 @@ func _anse() -> void:
 	await _promenade("belvedere",441,voie,
 		{0:["pilots",4002.,-620.,.418],14:["escalier_sureau",4001.,-620.,.317],
 		19:["sureau",-1420.,-3020.,-.109],20:["cimes",3644.,-1378.,-.151]})
+
+func _tour_sombre() -> void:
+	ident="tour_sombre"
+	if album:
+		await _album_sombre()
+		return
+	var debut:=1
+	for arg in controle.args:
+		if arg.begins_with("--depuis="): debut=clampi(arg.get_slice("=",1).to_int(),1,20)
+	if debut==1:
+		jeu._repere(435)
+		Engine.max_fps=0
+		await _attendre(16)
+		var parvis:Node3D=passages.salle
+		_ok(passages.trouver()==passages.TOUR_SOMBRE and not passages._indication(passages.trouver()).is_empty(),"devant")
+		_regard(Vector3.BACK,-.08)
+		controle._touche(KEY_E)
+		await _attendre(4)
+		_ok(passages.salle==parvis and passages.bascule<0,"dos")
+		_regard(Vector3.FORWARD,.08)
+		controle._touche(KEY_E)
+		await _attendre_seuil()
+		_ok(passages.tour_003() and passages.niveau==1 and not passages.foret and _memoire_001() and not is_instance_valid(parvis),"vestibule")
+	else:
+		passages.liberer(true)
+		passages.entrer(435,debut)
+		Engine.max_fps=0
+		await _attendre(15)
+	await _niveaux(debut,true)
+
+func _album_sombre() -> void:
+	jeu.interface.hide()
+	for n:int in [1,3,7,9,11,13,15,18,19,20]:
+		if "--sommet" in controle.args and n<20: continue
+		passages.liberer(true)
+		passages.entrer(435,n)
+		await _attendre(12)
+		var d:Dictionary=passages.plan
+		_ok(passages.tour_003() and passages.niveau==n and passages.banques.size()==3,"plan_%02d"%n)
+		if not passages.tour_003(): return
+		if n==1:
+			await _angle("sombre_entree",passages._bas(),Vector3(-10.,0.,63.),.065)
+			await _angle("sombre_seuil",Vector3(-10.,0.,100.),passages._bas(),.187)
+		if n<20:
+			var station:Array=d.stations[1]
+			var q:=Vector3(station[1],0.,station[2])
+			var pied:=Vector3(d.axe[-4][0],0.,d.axe[-4][1])
+			var vue:=Vector3(d.haut[0],0.,d.haut[1])
+			var recul:Vector3=(pied-vue).normalized()
+			await _angle("sombre_repos_%02d"%n,q+Vector3(-1.1,0.,3.91),q+Vector3(1.,0.,-1.),.094)
+			await _angle("sombre_montee_%02d"%n,pied+recul*3.,vue,.337)
+		else:
+			await _angle("sombre_nef",Vector3(0.,0.,56.),Vector3(0.,0.,4.),.108)
+			await _angle("sombre_sources",Vector3(0.,0.,37.),Vector3(-3.,0.,4.),.195)
+			await _angle("sombre_spirale",Vector3(0.,0.,21.8),Vector3(-4.,0.,4.),.303)
+			await _angle("sombre_volute",Vector3(-9.66,3.15,6.69),Vector3(-6.,3.15,11.52),.145)
+			await _angle("sombre_barque",Vector3(0.,12.6,6.69),Vector3(0.,12.6,0.),.238)
+			await _angle("sombre_passerelle",Vector3(0.,12.6,0.),Vector3(0.,12.6,20.),-.195)
+		if n in [1,20]:
+			jeu.interface.show()
+			controle._touche(KEY_TAB)
+			await _attendre(7)
+			await controle._photo("tour_sombre_mini_%02d"%n)
+			controle._touche(KEY_TAB)
+			controle._touche(KEY_M)
+			await _attendre(7)
+			_ok(jeu.interface.carte.plan.nom==d.nom and jeu.interface.reperes.has(435),"menu_%d"%n)
+			await controle._photo("tour_sombre_plan_%02d"%n)
+			controle._touche(KEY_M)
+			Engine.max_fps=0
+			jeu.interface.hide()
+			await _attendre(5)
+	jeu.interface.show()

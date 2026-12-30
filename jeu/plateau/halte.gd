@@ -15,7 +15,7 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour"]): return {}
+	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if absf(d.y)>150.: return {}
 	if d.lieu=="003.zumfut":
@@ -80,7 +80,7 @@ func titre() -> String:
 		if d.z>3800.: return "Cuvette"
 		if d.x>1800.: return "Marome"
 		return "Urbus"
-	return ("002 · Tour %02d" if d.lieu=="002.tour" else "Tour %02d")%int(d.niveau)
+	return ("Tour %02d" if d.lieu=="001.tour" else d.lieu.left(3)+" · Tour %02d")%int(d.niveau)
 
 func disponible(p:Node) -> bool:
 	return (p.niveau>0 or p.vallee!=null or p.foret!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
@@ -88,7 +88,7 @@ func disponible(p:Node) -> bool:
 func retenir(p:Node) -> Error:
 	if not disponible(p): return ERR_UNAVAILABLE
 	var q:Vector3=p.joueur.position-p.salle.position
-	var d:={"format":"aincrad.halte/1","lieu":("002.tour" if p.tour_002() else "001.tour") if p.niveau>0 else ("003.zumfut" if p.foret else "002.urbus"),
+	var d:={"format":"aincrad.halte/1","lieu":("%03d.tour"%p.plateau()) if p.niveau>0 else ("003.zumfut" if p.foret else "002.urbus"),
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
 	if p.galerie.active():
@@ -114,6 +114,7 @@ func reprendre(p:Node) -> void:
 	if p.actif(): p.liberer()
 	if d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
 	elif n==0: p.vers_urbus(p.Urbus.FALAISE)
+	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)
 	if not p.actif(): return
 	var salle:Node3D=p.salle

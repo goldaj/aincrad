@@ -666,7 +666,7 @@ func _etat() -> Dictionary:
 		etat["plateau"]=village.plateau.bilan()
 		if passages.actif():
 			etat["passage"]=passages.site
-			etat["plateau"]=3 if passages.foret else (2 if passages.vallee or passages.tour_002() else 1)
+			etat["plateau"]=passages.plateau()
 			etat["niveau_tour"]=passages.niveau
 		etat["mixage"]=son.bilan()
 	if vr and immersion!=null:

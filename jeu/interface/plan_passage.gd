@@ -325,7 +325,7 @@ func _draw() -> void:
 			var q:=localiser(point(salle))
 			var s:Vector2=Vector2(salle[2],salle[3])/pas+Vector2.ONE*marge
 			if not Rect2(Vector2.ZERO,size).grow(s.length()*.5).has_point(q): continue
-			var c:=teinte if bord or salle[4] not in ["repos","nef","up"] else Color("c4d9b2")
+			var c:=teinte if bord or salle[4] not in ["repos","nef","nef_rectangulaire","up"] else Color("c4d9b2")
 			if salle[4] in ["roche","goutte","nef","rot"]:
 				var points:=PackedVector2Array()
 				for j in 20: points.append(q+Vector2.from_angle(j*PI*.1)*s*.5)

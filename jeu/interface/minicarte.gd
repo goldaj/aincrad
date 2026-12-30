@@ -99,7 +99,7 @@ func quitter_vallee() -> void:
 func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 	var position_xz:=Vector2(p.x,p.z)
 	var lieu:String=passages.site if passages else ""
-	if site!=lieu or (lieu=="Tour" and galerie.plan.get("numero",1)!=passages.niveau):
+	if site!=lieu or (lieu=="Tour" and galerie.plan.get("nom","")!=passages.plan.nom):
 		site=lieu
 		fond.visible=site.is_empty()
 		fenetre.visible=not site.is_empty()
