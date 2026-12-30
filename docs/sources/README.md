@@ -548,3 +548,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **MP1JPSONY / MP2JPSONY** — [Aperçus officiels japonais Sony 1 et 2](mangas.md#progressive-manga-1-et-2--aperçus-japonais-sony), tome 1 écrans lisibles surtout monde réel, total non affirmé ; tome 2 p. 3–30 (28 pages, chapitre 006 complet), salle terminale du 001. **2 225 sources / 2 041 URL** ; aucune copie, mesure ni palette inférée.
+
+**IC6S4/5** — [Suite du guide du 6ᵉ Integral Factor](integral-factor-plans.md#6ᵉ--les-deux-marais-et-le-donjon-obscur), 12 captures distinctes effectivement rendues. Accès de quête depuis 静寂の湿地 confirmé, plan du labyrinthe et arène examinés ; cinq empreintes IFM6 inchangées. [Fiche 006](../../etages/006.md). **2 227 sources / 2 043 URL**, aucune copie ni mesure.

@@ -2134,3 +2134,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **30 décembre 2026 · Romans** — [F2 p. 313–320](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-f2--pages-313320), huit pages examinées. 035 : frontière ~50 m avant dernier transfert, neige et sous-face du plateau supérieur au lieu final ; portail vers section précédente, puis 049 chambre vers 3 h sans souvenir du retour. Chaise/lumière lunaire, aucun cap. **644 pages PDF (322 F1 +322 F2, 320 séquentielles +2 crédits)** ; T2 non indépendant, aucune image, cote, score, tracé ou modèle modifié. Suite p. 321–328.
+
+- **30 décembre 2026 · Jeux** — [IC6S4/5](../sources/integral-factor-plans.md#6ᵉ--les-deux-marais-et-le-donjon-obscur), 13 tentatives, 12 captures distinctes rendues (4 cartes, 5 menus, 3 décors/jeu). Approche du labyrinthe nommée dans le second marais ; vue boisée, plan orthogonal et arène à anneaux et pointes pâles. Un rendu indisponible. **2 227 sources / 2 043 URL**. Fiche 006 et registre existant complétés ; IFM6 5 / 2 / 2 inchangé, aucune copie, cote, tracé, note ou modèle modifié.
