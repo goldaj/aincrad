@@ -69,6 +69,8 @@ Les mentions ci-dessous créditent les apports mobilisés. L’usage exact est d
 - **[F018](../../lecteurs.md#étage-008) · Living in Aincrad, site tenu par Dlayeth** · Habitat suspendu. La grande agglomération et les ponts visibles du plateau ne doivent pas être déplacés. Aucun lien démontré entre ce village et le rocher de Friben.
 - **[F028](../../lecteurs.md#étage-008) · Wiki de joueurs de Sword Art Offline, projet de Team Offline** · Chemin entre les arbres. Le nombre de ponts de Friben et la forme du lac annulaire ne se déduisent pas d’une vue d’approche. La tour de ce jeu est au nord-est.
 
+**Comparaison de variante, sans tracé retenu** — [IC8S1/2/3](../../../sources/integral-factor-plans.md#8ᵉ--deux-forêts-glacées-et-passage-vers-la-grotte) : deux forêts glacées propres à Integral Factor, sorties nommées réciproques et accès de quête vers une grotte. [Carte du premier bois](https://image02.seesaawiki.jp/y/o/yukiyukiki3939-game-info/l2WJpeBQrD.jpeg) · [Carte du second](https://image01.seesaawiki.jp/y/o/yukiyukiki3939-game-info/_tg18WTaGf.jpeg). Ne pas substituer ces contours à l'anneau d'eau, ni leurs services à la topographie de Friben. Le dessin publié et les appuis par lieu restent inchangés.
+
 ## Chemins
 
 Distances horizontales sur les tracés du projet. Les parcours composés réutilisent des tronçons du réseau. Les additionner compterait deux fois plusieurs passages. Les tronçons sans repère nommé commencent ou terminent leur parcours sur une jonction du réseau.
