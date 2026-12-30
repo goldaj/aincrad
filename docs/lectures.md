@@ -141,3 +141,16 @@ Ce tableau suit la nouvelle passe, pas l'intégralité des lectures ciblées ant
 **Nakamura tome 1 (MA1JPBW).** [Aperçu japonais BookWalker](https://bookwalker.jp/de36f81623-92ea-4cbd-89ac-475d9db201ec/?sample=1), 19/19 pages gratuites vues le 30 décembre, dix positions du lecteur. Combat sans cartouche puis retour deux ans auparavant (18–19). [Lecture](sources/mangas.md#tome-1-de-nakamura--ouverture-japonaise-ma1jpbw). Pas de lecture intégrale du tome, aucune copie ni compteur PDF/ODT local ajouté.
 
 **PARO1JPBW, quatre cases (30 décembre).** [Aperçu BookWalker](https://bookwalker.jp/de5d1fbd0d-e26d-43a7-83ef-c2d0fd9b7be3/?sample=1) 13/13 pages du lecteur, sept positions ; LOG.001 p.3–11 imprimées, sommaire et couverture. [Observations](sources/mangas.md#そーどあーとおんらいん--tome-1-parodique-paro1jpbw). Parodie, non source du SAO canonique ; aucune nouvelle page PDF/ODT locale.
+
+## Concordance d'édition papier et lecteurs numériques · 30 décembre 2026
+
+La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions papier des quatre ouvrages dont des aperçus ont été lus. Les ISBN correspondent à ceux des notices commerciales de KADOKAWA, **mais les nombres de pages annoncés diffèrent** :
+
+| Ouvrage | ISBN papier | NDL (pagination cataloguée) | Éditeur (nombre annoncé) |
+|---|---|---:|---:|
+| Progressive 9, mars 2025 | 9784049161823 | [263](https://ndlsearch.ndl.go.jp/books/R100000002-I033944560) | [280](https://www.kadokawa.co.jp/product/322409000709/) |
+| Progressive 10, novembre 2026 | 9784049523010 | [249](https://ndlsearch.ndl.go.jp/books/R100000002-I034987097) | [264](https://www.kadokawa.co.jp/product/322603000284/) |
+| SAO 22, octobre 2019 | 9784049126754 | [335](https://ndlsearch.ndl.go.jp/books/R100000002-I029970198) | [344](https://www.kadokawa.co.jp/product/321904000061/) |
+| Material 1, août 2026 | 9784049524376 | [255](https://ndlsearch.ndl.go.jp/books/R100000137-I9784049524376) | [264](https://www.kadokawa.co.jp/product/322606000123/) |
+
+Écarts respectifs 17, 15, 9 et 9 pages à ISBN identique. Ce contrôle confirme l'identité bibliographique, pas la cause du décompte différent ni une correspondance des pages. La NDL indique également que *Material 1* reprend des écrits personnels de l'auteur avec des ajouts et modifications (résumé d'une bibliothèque partenaire) : ne pas traiter le recueil de 2026 comme une transcription garantie des anciens fascicules. Les numéros d'écran des aperçus BookWalker, les sections du lecteur Sony et les pages imprimées ne sont donc pas interchangeables ; ne pas calculer un pourcentage de lecture du volume d'après un nombre d'écrans. Préserver les repères concrets du [tome 9 et 10](sources/progressive-9-10.md), de [SAO 22](sources/sao-22.md) et de [Sugary Days](sources/sugary-days.md). Les six notices sont seulement bibliographiques ; aucun nouveau passage ni média consulté dans les volumes, aucun compteur de lecture ou score de terrain modifié.

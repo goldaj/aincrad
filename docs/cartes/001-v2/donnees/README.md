@@ -68,7 +68,7 @@ Le fichier `traces.json` décrit le fond extérieur peint. Le lecteur rajoute le
 | Horunka | Porte nord-ouest → Tolbana | 9 897 m |
 | Rata | Grande porte du nord → Tolbana | 5 025 m |
 | Medai | Porte nord-est → Tolbana | 8 481 m |
-| Bois de la tour | Tolbana → base du fût | 1 175 m |
+| Bois de la tour | Tolbana → base du fût | 1 175 m (projet ; [AJ02 10:33 · sentier lumineux](https://github.com/goldaj/aincrad-visual-references/blob/a05bacf542fb370ace86035f0b378dfe426bcbbc/etages/001/anime/AJ02-0633000-bois-sentier-lumineux.jpg), aucune mesure tirée de l'image) |
 | Place et districts | Pied sud de l’horloge → terrain de l’est 5 | 2 160 m |
 | Sous la Cité | Pied nord-ouest de l’horloge → salle du cube | 1 581 m |
 | Pont suspendu | Centre de Tolbana → cour de la ferme | 235 m |

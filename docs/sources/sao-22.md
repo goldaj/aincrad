@@ -107,3 +107,5 @@ Le [livret du disque 9 de la première saison](https://www.swordart-online.net/s
 - **Début de la section 3 :** l'espace circulaire herbeux en haut de la montée est temporairement vide de construction, état de quête, sans nouvelle empreinte permanente. L'observateur voit une forêt derrière la pelouse, puis au-delà des fûts un pilier périphérique du château et le ciel. La lumière de l'après-midi est décrite ; aucun azimut solaire ou rayon de clairière. Le passage confirme les constats déjà attribués à SAO 22, pas la géométrie des cartes actuelles. La suite concernant l'apparition de la maison n'a pas été lue dans ce lot.
 
 [022](../../etages/022.md) · [025](../../etages/025.md) · [C199/C200](../cartes/cotes.md#étage-022). Pas d'extrait reproduit ni image copiée. Aucune note ou cote numérique modifiée.
+
+**Concordance papier** — [NDL22](https://ndlsearch.ndl.go.jp/books/R100000002-I029970198), ISBN 9784049126754, 335 pages cataloguées, contre 344 annoncées par [KADOKAWA](https://www.kadokawa.co.jp/product/321904000061/). Aucun décalage d'écran déductible. [Contrôle](../lectures.md#concordance-dédition-papier-et-lecteurs-numériques--30-décembre-2026).

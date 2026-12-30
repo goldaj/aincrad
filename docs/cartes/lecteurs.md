@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**200 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**201 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 81 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 82 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 25 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1645,6 +1645,18 @@ Le récit place une ruine isolée sur un terrain de collines colorées du secteu
 
 **Contrôle** — [Plan IF 44](https://saoif.nayu.fun/map/?lang=ja#floor/44) · [Fiche 44](../../etages/044.md)
 
+### F203 · Maison de bois dans un quartier de briques
+
+**Variante** · うずつるぎ · *SAO with Yuuki*, chapitre 159 ; passage spatial japonais effectivement lu le 30 décembre 2026.<br>
+[Chapitre 159](https://syosetu.org/novel/267031/161.html)
+
+Le récit situe dans le **Nouvel Aincrad d'ALO**, au 44ᵉ débloqué, une ville de briques rouges avec bâtiments religieux dispersés. À l'écart de la place du portail et au fond du réseau de rues, une maison ancienne en bois tranche avec ce quartier. La porte coulisse latéralement ; l'intérieur dégagé contient une cheminée, une table et un meuble, et un espace à tatamis est mentionné. Les protagonistes disent reconnaître le décor d'une visite antérieure de leur SAO alternatif.
+
+**Usage proposé** — Comparer une petite halte de contraste architectural dans une variante libre, sans l'ajouter au jardin retenu.<br>
+**Limite** — Fiction de lecteur, scène directement située dans ALO, souvenir interne au récit seulement. Aucun cap, dimension, plan de rue, nombre de lieux religieux ou rapport avec Petra-Pagina et la ruine F111 ; ni copie, ni droit de réutilisation établi. Les deux premiers chapitres de [Gespenst, haraita](https://syosetu.org/novel/17718/) proposent une forêt enneigée et une ville au nord de celle-ci, mais le numéro du secteur n'est pas explicité dans le texte spatial : le synopsis annonce le 44ᵉ sans suffire à rattacher la forêt ou la ville anonyme à cet étage. Ne pas fusionner ces deux fictions.
+
+**Contrôle** — [Fiche 044](../../etages/044.md) · [IFM44](https://saoif.nayu.fun/map/?lang=ja#floor/44).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 045
@@ -1834,8 +1846,10 @@ La fiction place un grand logement au bord d'un lac hors du bourg protégé. La 
 
 La fiction imagine la ville ジュイン au pied d’un arbre central dont la couronne plonge presque tout le plateau dans la pénombre. Les feuilles, les pétales translucides et des particules lumineuses éclairent le sous-bois.
 
+Contre-lecture de la version Hameln du même texte, chapitres 3, 4 et début 6, publiée en juillet 2014 : un labyrinthe est trouvé à l'ouest, à une distance non chiffrée ; le petit village ウィークラック (romanisation non fixée) est dans la direction opposée. Le transfert de ジュイン à ce village ne montre pas de route ni sa longueur. L'entrée donne sur une ruelle visible en profondeur, et les arrières des maisons près de la sortie forment un espace moins fréquenté que le centre. La pénombre varie avec l'heure ; les végétaux lumineux la compensent dans cette fiction. [Chapitre 3](https://syosetu.org/novel/29878/4.html) · [chapitre 4](https://syosetu.org/novel/29878/5.html) · [chapitre 6](https://syosetu.org/novel/29878/7.html). Même auteur et récit que FUNH3, pas un second témoin indépendant. L'anneau, l'arbre unique et les deux directions restent des choix libres, pas des contraintes du plateau 052-v1 qui a retenu un autre paysage.
+
 **Usage proposé** — Comparer le contraste entre la lumière au sol et l’ombre de la couronne. Si cette piste est choisie, contrôler la place disponible sous la dalle.<br>
-**Limite** — Aucun diamètre ni hauteur confirmés. Cette ville n’est ni Zumfut ni Friben. Le texte de la fiction a été lu par extraits, ses illustrations restent à examiner.
+**Limite** — Aucun diamètre ni hauteur confirmés. Cette ville n’est ni Zumfut ni Friben. Les passages spatiaux des chapitres 3, 4 et 6 ont été contrôlés directement sur Hameln ; les illustrations restent à examiner. Aucun plan, aucune mesure ni réutilisation autorisée des médias.
 
 **Contrôle** — [Index SAOP · 52](https://w.atwiki.jp/saop/pages/426.html) · [Chronologie KADOKAWA](https://promo.kadokawa.co.jp/dengekibunko/title/sao/chronology/) · [D215](../divergences.md#d215)
 

@@ -75,7 +75,7 @@ flowchart TB
   D --> F["Table au fond · trois places"]
 ```
 
-L’intervalle entre deux portes varie, comme le matériau et les couleurs. L’air de forêt, les voix sous la place et la lumière chaude de certaines ouvertures marquent le passage de la terrasse à l’intérieur. Une petite plaque en bronze en forme de gland et une vitre dépolie identifient la porte. À l’intérieur, trois sièges au comptoir et trois à la table en demi-cercle sont décrits. L’ouverture du tome 10 japonais confirme le nom du lieu, le tabouret et la surface polie du bois.
+L’intervalle entre deux portes varie, comme le matériau et les couleurs. L’air de forêt, les voix sous la place et la lumière chaude de certaines ouvertures marquent le passage de la terrasse à l’intérieur. Une petite plaque en bronze en forme de gland et une vitre dépolie identifient la porte. À l’intérieur, trois sièges au comptoir et trois à la table en demi-cercle sont décrits. L’ouverture du tome 10 japonais confirme le nom du lieu, le tabouret et la surface polie du bois. [JP10SONY](https://ebookstore.sony.jp/title/10237007/id/LT000256415004805515/) confirme aussi une porte battante près du comptoir, distincte du seuil extérieur en bout de galerie ; voir [contre-lecture](progressive-9-10.md#contre-lecture-de-progressive-10-dans-laperçu-sony--30-décembre-2026).
 
 Le **niveau 12** sert d’adresse dans la roche. L’exemple **10 → 7 → 9** illustre séparément des escaliers qui sautent des niveaux. Les chiffres ne se concatènent pas pour produire une route vers la taverne. Les secteurs d’un même numéro peuvent être isolés. Le ratio de commerces de bouche est une estimation globale et ne donne pas le nombre de locaux par galerie. [D264](../divergences.md#d264).
 
