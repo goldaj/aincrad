@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**185 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**187 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,8 +10,8 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 69 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 54 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Variante | 70 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 23 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
@@ -2158,7 +2158,7 @@ Le récit mène par un escalier en spirale à un décor d’abord semblable au p
 **Variante** · Reis123 · fiction de lecteur<br>
 [Source](https://dynamic.webnovel.com/story/25543079706469105/96008041614330602) · [Source (même chapitre indexé)](https://secure.ao3.org/works/79705116/chapters/222326991)
 
-Sol vitreux, opaque ou transparent, petite ville visible sur terrain dégagé.
+Sol vitreux, opaque ou transparent, petite ville visible sur terrain dégagé. Le [chapitre 244](https://en.webnovel.com/book/25543079706469105/96068986260741682) confirme la matière du sol ; les altérations durant l'action ne définissent pas des reliefs permanents.
 
 **Usage proposé** — Comparer les effets de matière et de visibilité.<br>
 **Limite** — Version divergente du vieux château; aucun matériau, altitude ou distance canonique. Aucun asset ni plan copié.
@@ -2180,6 +2180,19 @@ Le chapitre sur le labyrinthe du 67ᵉ décrit une pièce finale dont le sol tie
 **Limite** — Ne pas convertir une perte de visibilité en hauteur dépassant la dalle. Les mentions des romans ne chiffrent pas la salle.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [Agil and Klein’s Exciting Meal · EN](https://www.kadokawa.co.jp/topics/418/)
+
+### F188 · Village et eau chaude de détente
+
+**Libre** · Reis123 · *Shattered*, chapitre 245 · texte anglais
+
+[Passage du lecteur](https://en.webnovel.com/book/25543079706469105/96419099915119170)
+
+Le chapitre situe sur le 67ᵉ le village principal, une voie centrale et une halte dans une source chaude avec des espaces de baignade d'usages distincts.
+
+**Usage proposé** — Comparer l'aménagement d'un lieu de détente à proximité d'un habitat, sans imposer leur liaison ni reproduire le récit.<br>
+**Limite** — La distance, la forme des bassins, le caractère naturel ou aménagé et la localisation dans le village ne sont pas donnés. Variante de lecteur, non canon ; aucun plan ni asset.
+
+**Contrôle** — [Fiche des sources](../../etages/067.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -2204,7 +2217,7 @@ Cette fiction propose un plateau montagneux, avec un site de ruines distinct sit
 **Variante** · Reis123 · Shattered, chapitre 247 · texte anglais<br>
 [Passage au 68ᵉ](https://en.webnovel.com/book/25543079706469105/96701383419424158)
 
-Le décor imaginé est métallique, avec deux parties opposées : au sud une étendue claire à végétation métallique éparse et au nord une surface sombre parcourue de coulées chaudes et de fumées.
+Le décor imaginé est métallique, avec deux parties opposées : au sud une étendue claire à végétation métallique éparse et au nord une surface sombre parcourue de coulées chaudes et de fumées. La même source relue confirme l'arrivée dans la partie méridionale et la distinction des deux zones, sans cheminement mesuré.
 
 **Usage proposé** — Comparer, comme option d'ambiance uniquement, la lisibilité d'une transition entre deux biomes contrastés.<br>
 **Limite** — Cette répartition n'est ni celle de F118 ni une propriété attestée d'IF. Aucun nombre de secteurs retenu pour la carte du projet ; ne pas reproduire les détails créatifs de la fiction. Licence de réutilisation non établie.
@@ -2256,6 +2269,19 @@ Un récit de lecteur situe un chemin menant à une cascade dont l'entrée de cav
 **Limite** — Fiction multivers, traductions automatiques déclarées ; pas d'orientation du cours d'eau, hauteur de chute ni raccord aux quartiers forestiers IF attestés. Licence de réutilisation non vérifiée ; aucun asset ni texte d'origine repris.
 
 **Contrôle** — [Annonce IF 70](https://store.steampowered.com/news/app/2371630/view/1842846814439052) · [Carte IF](https://saoif.nayu.fun/map/?lang=ja#floor/70).
+
+### F189 · Plaine minérale claire et zone protégée
+
+**Variante** · Reis123 · *Shattered*, chapitre 247 · texte anglais
+
+[Passage du lecteur](https://en.webnovel.com/book/25543079706469105/96701383419424158)
+
+Le même chapitre 247 distingue une surface minérale pâle, un sous-sol rouge par endroits et des saillies de matière osseuse ; une palissade de zone protégée est aperçue au loin.
+
+**Usage proposé** — Comparer le contraste matière/relief et la visibilité d'un seuil habité depuis une plaine.<br>
+**Limite** — Identité de la couche claire incertaine dans le récit ; aucun cap ni distance. Alternative incompatible avec une identification automatique au décor boisé d'Integral Factor. Aucun plan, asset ou texte repris.
+
+**Contrôle** — [Carte IF](https://saoif.nayu.fun/map/?lang=ja#floor/70).
 
 [Retour aux étages](#accès-par-étage)
 
