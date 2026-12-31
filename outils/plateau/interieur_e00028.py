@@ -259,6 +259,60 @@ class BaieTrefle(Baie):
     def poser(self,d,origine,a,ep):
         if not self.type.startswith("depoli"):return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage_trefle,self.w,self.h,self.type,self.couleur,ep)
+def casier_lapidaires(m):
+    # Tiroirs numérotés par points, échantillons bruts et plateaux de tri distincts du showroom.
+    for x in (-1.05,1.05):m.taille_douce((x,1.04,0),(.14,2.08,.72),EBENE,BOIS,coupe=.027)
+    m.bloc((0,1.05,-.34),(2.0,2.00,.07),FORET,BOIS)
+    m.taille_douce((0,.10,0),(2.24,.20,.80),NOIX,BOIS,coupe=.028)
+    for row in range(3):
+        for i in range(4):
+            x=(i-1.5)*.51;y=.29+row*.27
+            m.taille_douce((x,y,.36),(.47,.23,.06),NOIX if row%2 else SAUGE,BOIS,coupe=.018)
+            m.disque(x,y,.398,.033,ARGENT,LAITON,10,.015)
+            for j in range(i%3+1):m.boule((x-.12+j*.027,y+.06,.395),(.008,.008,.006),FONCE,BOIS,8,4)
+    for y in (1.07,1.52,2.05):m.taille_douce((0,y,0),(2.25,.11,.80),NOIX,BOIS,coupe=.024)
+    for i in range(4):
+        x=(i-1.5)*.49
+        m.taille_douce((x,1.15,0),(.43,.11,.59),EBENE,BOIS,coupe=.022)
+        for j in range(3):
+            with m.repere(x+(j-1)*.12,1.24,.02,.14*i):gemme(m,.045,.10,i,2)
+        m.taille_douce((x,1.61,0),(.39,.075,.53),IVOIRE,ÉTOFFE,coupe=.023)
+        for j in range(4):
+            a=j*tau/4
+            with m.repere(x+.11*cos(a),1.67,.11*sin(a),.3*j):gemme(m,.043,.095,(i+2)%4,1)
+def chevet_trefle(m):
+    for x in (-.31,.31):
+        for z in (-.26,.26):m.taille_douce((x,.27,z),(.11,.54,.11),NOIX,BOIS,coupe=.024)
+    m.taille_douce((0,.48,0),(.83,.21,.65),EBENE,BOIS,coupe=.03)
+    m.taille_douce((0,.66,0),(.90,.13,.74),FORET,BOIS,coupe=.041)
+    m.taille_douce((0,.47,.334),(.70,.15,.043),SAUGE,BOIS,coupe=.025)
+    cercle(m,(0,.47,.362),(1,0,0),(0,1,0),.059,.019,ARGENT,LAITON,16)
+    m.fut((-.18,.73,0),(-.18,.79,0),.12,.12,NOIX,BOIS,16)
+    m.poutre((-.18,.79,0),(-.18,1.05,0),.041,ARGENT,LAITON)
+    m.fut((-.18,1.05,0),(-.18,1.29,0),.16,.11,IVOIRE,ÉTOFFE,18)
+    cercle(m,(-.18,1.05,0),(1,0,0),(0,0,1),.16,.016,ARGENT,LAITON,20)
+    m.taille_douce((.19,.76,.06),(.28,.055,.23),PRUNE,BOIS,coupe=.015)
+def table_repos(m):
+    for x in (-.46,.46):
+        for z in (-.30,.30):m.poutre((x,.024,z),(x*.95,.69,z),.088,NOIX,BOIS)
+    m.taille_douce((0,.75,0),(1.15,.16,.85),EBENE,BOIS,coupe=.040)
+    m.taille_douce((0,.837,0),(.75,.025,.79),SAUGE,ÉTOFFE,coupe=.025)
+    m.fut((-.28,.85,.05),(-.28,.884,.05),.14,.16,IVOIRE,ÉMAIL,16)
+    m.fut((.20,.85,-.16),(.20,1.01,-.16),.054,.078,FORET,ÉMAIL,16)
+    m.courbe([(.276,.876,-.16),(.32,.90,-.16),(.31,.97,-.16),(.275,.98,-.16)],.012,IVOIRE,ÉMAIL,6)
+    for j in range(3):m.taille_douce((.20,.85+j*.045,.19),(.30,.041,.22),(IVOIRE,PRUNE,SAUGE)[j],ÉTOFFE,coupe=.016)
+def siege_trefle(m):
+    for x in (-.27,.27):
+        for z in (-.26,.26):m.poutre((x,.025,z),(x,.45,z),.072,NOIX,BOIS)
+    m.taille_douce((0,.49,0),(.75,.14,.72),FORET,ÉTOFFE,coupe=.054)
+    for j in range(4):
+        a=j*tau/4;m.boule((.15*cos(a),.563,.15*sin(a)),(.062,.014,.06),SAUGE,ÉTOFFE,10,5)
+    m.boule((0,.566,0),(.036,.015,.036),ARGENT,LAITON,10,5)
+def coffre_linge_trefle(m):
+    m.taille_douce((0,.30,0),(1.15,.59,.65),NOIX,BOIS,coupe=.040)
+    m.taille_douce((0,.62,0),(1.18,.09,.69),FORET,BOIS,coupe=.035)
+    for x in (-.42,.42):m.bloc((x,.31,.334),(.075,.56,.026),ARGENT,LAITON)
+    for i in range(3):m.taille_douce((-.06,.69+i*.063,.02),(.64,.058,.40),IVOIRE if i%2 else SAUGE,ÉTOFFE,coupe=.021)
 def construire():
     d=Interieur(ID,"Joaillerie du trèfle d'argent","Porte de la joaillerie",SEUIL,DEHORS,ambiance="boutique",recul=1.28)
     d.plan.update(superpose=True,court="Joaillerie",largeur_entree=.88,largeur_sortie=.88,portee=2.49,accueil=1.10,
@@ -297,12 +351,20 @@ def construire():
     # Atelier haut et logis, pas d'autre façade modifiée.
     d.serie("EtabliLapidaire",(-3.73,H,-3.55),-pi/2,etabli_lapidaire)
     d.bloc((-3.73,H+.80,-3.55),(1.12,1.60,2.72));d.repere("Établi lapidaire",-2.20,-3.55,H)
-    d.serie("CommodeEchantillons",(-.48,H,-5.48),0,commode_echantillons)
+    d.serie("CasierLapidaire",(-.48,H,-5.48),0,casier_lapidaires)
     d.bloc((-.48,H+1.04,-5.48),(2.30,2.08,.83));d.repere("Pierres en réserve",-.48,-4.42,H)
     d.serie("LitTrefle",(3.37,H,-2.70),0,lit_trefle)
     d.bloc((3.37,H+.65,-2.70),(1.58,1.30,2.20));d.repere("Logis",1.94,-2.70,H)
     d.serie("CoffreFinition",(3.94,H,-5.04),pi/2,coffre_finition)
     d.bloc((3.94,H+.74,-5.04),(.80,1.48,1.83));d.repere("Écrins finis",2.56,-5.04,H)
+    d.serie("ChevetTrefle",(3.37,H,-1.08),pi,chevet_trefle)
+    d.bloc((3.37,H+.66,-1.08),(.94,1.32,.78));d.repere("Chevet",2.32,-1.08,H)
+    d.serie("TableRepos",(-1.06,H,-1.28),0,table_repos)
+    d.bloc((-1.06,H+.51,-1.28),(1.18,1.02,.87));d.repere("Repas",-.10,-1.28,H)
+    d.serie("SiegeTrefle",(-2.16,H,-1.28),0,siege_trefle)
+    d.bloc((-2.16,H+.29,-1.28),(.78,.58,.75))
+    d.serie("CoffreLingeTrefle",(1.41,H,-1.05),0,coffre_linge_trefle)
+    d.bloc((1.41,H+.43,-1.05),(1.22,.86,.72));d.repere("Linge",1.41,-2.05,H)
     tapis_trefles(d.lot("TapisHaut"),.19,H,-3.80,1.73,3.32,FORET)
     # Lumière plus froide sur gemmes, chaude sur l'établi et le logis.
     for y,ceil,poses in ((0,H-.27,((-2.2,-2.88,1.65),(2.1,-3.63,1.73),(0,-5.2,1.04))),
@@ -318,6 +380,9 @@ def construire():
     d.vue("reserve",(-.48,H+1.67,-3.69),(-.48,H+1.42,-5.48),57,1)
     d.vue("logis",(.93,H+1.67,-2.70),(3.37,H+.94,-2.70),62,1)
     d.vue("ecrins",(2.0,H+1.67,-5.04),(3.94,H+1.13,-5.04),58,1)
+    d.vue("chevet",(2.32,H+1.67,-1.08),(3.37,H+.74,-1.08),63,1)
+    d.vue("repas",(-.10,H+1.67,-1.28),(-1.06,H+.85,-1.28),63,1)
+    d.vue("linge",(1.41,H+1.67,-2.05),(1.41,H+.70,-1.05),63,1)
     d.plan["vues"]["montee"][0]=-3.48-.936;d.plan["vues"]["descente"][0]=3.48+.966
     d.plan["parcours"]=[[0,-2.36],[-1.88,-2.14],[-2.77,-3.28],[-2.31,-4.91],[-1.0,-4.74],[2.57,-4.74],[2.57,-3.51],[2.0,-2.12],[1.68,-4.60],[0,-4.74],[-2.31,-4.91],[-4.416,-5.00],[-4.416,-7.39],[-3.48,-7.39],
       [3.48,-7.39,H],[4.446,-7.39,H],[4.446,-6.24,H],[2.56,-6.24,H],[2.56,-5.04,H],[1.94,-2.70,H],[-1.25,-2.62,H],[-2.20,-3.55,H],[-2.20,-4.42,H],[-.48,-4.42,H],[1.32,-4.42,H],[1.32,-6.15,H],[2.56,-6.24,H],[4.446,-6.24,H],[4.446,-7.39,H],[3.48,-7.39,H],[-3.48,-7.39],[-4.416,-7.39],[-4.416,-5.00],[-2.31,-4.91],[-2.77,-3.28],[-1.88,-2.14],[0,-1.10]]
