@@ -244,6 +244,10 @@ def construire():
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("a58261","b18f6d","92755b","bf9a77"),module=(.81,.49),joindre=.009)
     adresse=SimpleNamespace(emprise=(B,F,R), front=SimpleNamespace(rez=H), etage=ETAGE, nom=d.plan["nom"])
     galerie(d,adresse,(-3.16,3.16,-6.69,1.46),teinte=CHENE,lames=("875637","a47145","94603b","b48050"))
+    # Les cadrages automatiques sont plus près des murs que les stations de marche.
+    # Reprendre les pieds des stations validées, à hauteur des yeux, mêmes cibles.
+    d.plan["vues"]["montee"][0] = -3.16 - .936
+    d.plan["vues"]["descente"][0] = 3.16 + .966
     # Mobilier unique de la cordonnerie; surfaces de mobilier et rangements solides.
     d.serie("EtabliCuir",(-3.38,0,-3.55),-pi/2,meuble_etabli,2.38,.98)
     d.bloc((-3.38,.44,-3.55),(.98,.88,2.38))
