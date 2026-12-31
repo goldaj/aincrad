@@ -162,11 +162,31 @@
           "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058439967
+        },
+        {
+          "asset_sha256": "e240bca3ff50c5dcbd8d1b8d0ef13011313f670149de894c49449847421bc92c",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "ad1ba93ae6c5a9fea952bbe3d9dcc4503de2e77e66ce0ce8038ee365617be142",
+          "inventory_source_commit": "98b278730dd6264fa9cb1e67ca7fd4da009a5293",
+          "inventory_summary_sha256": "da160e803cdd9c5ec6231752d738f7b5030e67f8545200f23cb924603435cc01",
+          "main_pin": "5f46f3ea7e7e2a694cf9ef6f827f50eb27364604",
+          "nonce": "d4793ea412734aa28b5d93017650668c",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
+          "plan_sha256": "ef64892c9033c712a2035f74af44185904a221de61010eef9f9e8723e8d74b44",
+          "prior_candidate_pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "b370691ba87fe3f32e70dcde57c50a9636c4813f",
+          "reason": "Reprise coordonnee du candidat historique E31 exact; prevol 7 vues et defauts qualifies, source preservee, retouches locales seules avant QA native.",
+          "refs_sha256": "3292abdc769f064da4057f94595b0dac775fe4c5eec5d9aa34f5f402265799ab",
+          "source_ref": "refs/heads/dot/interieurs001-residentiel-08",
+          "utc_ns": 1798739995842592600
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00032": {
       "history": [
