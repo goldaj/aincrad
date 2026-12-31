@@ -1,0 +1,21 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "r0004-aaa",
+      "id": 200004,
+      "commit": "4c04884c6fbae11b72fd87409d1472d7c2ce26b2",
+      "glb": "r0004-aaa/r0004.glb",
+      "plan": "r0004-aaa/r0004.json",
+      "glb_sha256": "f795fc0c02f2edda0f7618b73abf3809ed644c3b1cd729367bb04e9d4846fa91",
+      "plan_sha256": "a928fbc8c256d0cdec022bfe263bdf8a18b2cac1103e809b61b113288e089d87",
+      "views": {
+        "arrival": "arrival",
+        "flotteurs-detail": "flotteurs-detail",
+        "filet-detail": "filet-detail",
+        "cannes-detail": "cannes-detail",
+        "lit2": "lit2"
+      }
+    }
+  ]
+}

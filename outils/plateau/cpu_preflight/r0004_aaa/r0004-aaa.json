@@ -1,0 +1,111 @@
+{
+  "tag": "r0004-aaa",
+  "plan_id": 200004,
+  "plan_sha256": "a928fbc8c256d0cdec022bfe263bdf8a18b2cac1103e809b61b113288e089d87",
+  "glb_sha256": "f795fc0c02f2edda0f7618b73abf3809ed644c3b1cd729367bb04e9d4846fa91",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 55,
+  "visible_lots": 54,
+  "collider_lots_hidden": 1,
+  "visible_instances": 180,
+  "series_transform_verified": 180,
+  "max_native_transform_error_m": 1.430511474609375e-06,
+  "visible_triangles_instanced": 305155,
+  "setup_s": 0.9547374470002978,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        -4.746641597860316,
+        2.300891504185874,
+        -3.1724509017602687,
+        68.0,
+        0
+      ],
+      "image": "r0004-aaa-arrival.png",
+      "seconds": 15.233787322998978,
+      "sha256": "ae0f74e170fd513c9645e2e6a13309f1f15b72d27080fbfe94966440f8ddda9e",
+      "bytes": 487708
+    },
+    {
+      "name": "flotteurs-detail",
+      "plan_pose": [
+        -3.54,
+        1.67,
+        -2.98,
+        -4.72,
+        1.12,
+        -2.98,
+        54,
+        0
+      ],
+      "image": "r0004-aaa-flotteurs-detail.png",
+      "seconds": 16.21154616899912,
+      "sha256": "d3d5aa4a8293fa4569054d3c00b80f789f4be28b77d99d00415c102362105086",
+      "bytes": 431558
+    },
+    {
+      "name": "filet-detail",
+      "plan_pose": [
+        4.07,
+        1.67,
+        -9.54,
+        5.1,
+        1.49,
+        -11.11,
+        59,
+        0
+      ],
+      "image": "r0004-aaa-filet-detail.png",
+      "seconds": 16.179564306999964,
+      "sha256": "d3723076f825b80a9d9f7d3f514200f1a7507b78f097d04251e8c9f5bfd9b482",
+      "bytes": 497075
+    },
+    {
+      "name": "cannes-detail",
+      "plan_pose": [
+        4.39,
+        1.67,
+        -3.72,
+        5.75,
+        1.89,
+        -3.18,
+        56,
+        0
+      ],
+      "image": "r0004-aaa-cannes-detail.png",
+      "seconds": 15.990665053001067,
+      "sha256": "c23c41a64bcc51dea73d99b6237f182c678d12e83c5b37b225c3819e7873a6ed",
+      "bytes": 517621
+    },
+    {
+      "name": "lit2",
+      "plan_pose": [
+        6.5,
+        6.263324588,
+        -3.34,
+        6.5,
+        5.413324588,
+        -5.02,
+        64,
+        0
+      ],
+      "image": "r0004-aaa-lit2.png",
+      "seconds": 15.522648026000752,
+      "sha256": "835522817af93105f067ab57b51173233449eb5f40b71413ff61906e02fbe0af",
+      "bytes": 494502
+    }
+  ]
+}
