@@ -567,10 +567,18 @@
           "pin": "3c6e82cac951c04e31162f3adf2e30a3e5f9f67e",
           "reason": "V7 targeted wardrobe and curtain bracket correction; owner 26/28 exact, independent A/B 10 images favorable, native QA pending",
           "utc_ns": 1798734795886399500
+        },
+        {
+          "nonce": "481c589275bb4ebf92f0366c619e5e24",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "ae659fa84aeffa6558fddb6f63f9573baf3b0817",
+          "reason": "V8 exact garment rear and physical mounts; plan unchanged, 27/28 meshes exact, independent A/B favorable, 70/70 contact rays and 18/18 rear, native QA pending",
+          "utc_ns": 1798736088234485100
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "3c6e82cac951c04e31162f3adf2e30a3e5f9f67e",
+      "pin": "ae659fa84aeffa6558fddb6f63f9573baf3b0817",
       "status": "candidate"
     },
     "e00070": {
