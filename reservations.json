@@ -2271,10 +2271,18 @@
           "pin": "9bed7db7f2ac2e5f084e90f36aad4b4f717d90bf",
           "reason": "V4 exact preflight 25 views, CPU day/night/closeups; native QA and independent review pending",
           "utc_ns": 1798728898549524600
+        },
+        {
+          "nonce": "8ee4f090ab384ec6bf1be176252430dc",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
+          "reason": "V5 prevention cibl\u00e9e support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU ind\u00e9pendants favorables, QA native requise",
+          "utc_ns": 1798742849120925800
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "9bed7db7f2ac2e5f084e90f36aad4b4f717d90bf",
+      "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
       "status": "candidate"
     },
     "e05219": {
