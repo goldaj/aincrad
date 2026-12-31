@@ -848,10 +848,18 @@
           "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
           "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesur\u00e9s; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
           "utc_ns": 1798749037590976000
+        },
+        {
+          "nonce": "e0067c16fc244361b2d38d0c79a6605e",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "6dbbd478213c0cecd6d75950a4a40a37bb454d3a",
+          "reason": "Reprise E42 V5: retombe rideaux raccourcie 346 mm, source Blender4.5.17 no-op exact, plan et 41/42 lots identiques, 0 exact traversees, 3/3 CPU A/B etiquete favorable, validation native requise.",
+          "utc_ns": 1798757057965001600
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
+      "pin": "6dbbd478213c0cecd6d75950a4a40a37bb454d3a",
       "status": "candidate"
     },
     "e00043": {
