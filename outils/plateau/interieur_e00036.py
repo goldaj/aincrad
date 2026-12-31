@@ -119,7 +119,7 @@ def echantillon(m,mode):
 
 def construit():
     d=Interieur(100036,"Papeterie du feuillet blond","Porte du papetier",SEUIL,DEHORS,ambiance="boutique",recul=2.55)
-    d.plan.update(court="Papeterie",superpose=True,largeur_entree=.90,largeur_sortie=.90,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Papeterie",superpose=True,largeur_entree=.90,largeur_sortie=.90,portee=3.5,accueil=1.71,regard=-0.11,orientation_accueil=-1.6,
         eclairage={"fond":"aeb5a5","ambiant":"e7e1ce","energie":.33,"brume":"b5b4a1","densite":.0024,"lueur":.35},
         axe=[[0,0],[0,-1.71],[0,-2.8],[-7.05,-2.8],[-7.05,-4.95]],
         parcours=[[0,-2.8,0],[-7.05,-2.8,0],[-7.05,-4.95,0],[-6.15,-4.95,0],[2.45,-4.95,H0],[3.32,-4.95,H0],
@@ -211,8 +211,8 @@ def construit():
     stations=[("Seuil",0,-1.71,0),("Casier",-5.1,-2.1,0),("Presse",2.7,-4.78,0),("Moule",2.1,-7.0,0),("Volée basse",-7.05,-4.95,0),("Palier bas",3.32,-4.95,H0),("Séchage",-5.2,-2.85,H0),("Tri",0,-2.85,H0),("Paquets",3.3,-2.85,H0),("Volée haute",6.62,-7.475,H0),("Palier haut",-3.55,-7.475,H2),("Alcôve",-5.6,-3.36,H2),("Lecture",.55,-2.2,H2),("Lit",5.65,-3.33,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for k,(nom,x,z,y) in enumerate(stations):
-        targets=[(0,1.30,-4.1),(-5.1,1.35,-1.25),(4.35,1.5,-4.78),(3.8,1.09,-7.0),(-1.0,2.3,-4.95),(3.3,H0+1.4,-1.5),(-5.2,H0+1.45,-1.5),(0,H0+1.15,-1.14),(3.3,H0+1.5,-1.5),(1,H0+2.2,-7.475),(-6.1,H2+.7,-8.30),(-5.8,H2+1.0,-1.68),(1.95,H2+.94,-2.2),(5.65,H2+.9,-1.8)]
-        d.vue(("arrivee","casier","presse","moule","escalier1","palier1","sechage","tri","paquets","escalier2","palier2","alcove","lecture","lit")[k],(x,y+1.67,z),targets[k],64)
+        targets=[(3.974129,1.230887,-1.593908),(-5.1,1.35,-1.25),(4.35,1.5,-4.78),(3.8,1.09,-7.0),(-1.0,2.3,-4.95),(3.3,H0+1.4,-1.5),(-5.2,H0+1.45,-1.5),(0,H0+1.15,-1.14),(3.3,H0+1.5,-1.5),(1,H0+2.2,-7.475),(-6.1,H2+.7,-8.30),(-5.8,H2+1.0,-1.68),(1.95,H2+.94,-2.2),(5.65,H2+.9,-1.8)]
+        d.vue(("arrivee","casier","presse","moule","escalier1","palier1","sechage","tri","paquets","escalier2","palier2","alcove","lecture","lit")[k],(x,y+1.67,z),targets[k],72 if k==0 else 64)
     return d
 
 def verifier(d):
