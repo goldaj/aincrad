@@ -70,20 +70,21 @@ def miche(m,forme,ton,e=1.):
             y=h*(.47+.60*sqrt(max(0,1-(x/r)**2-(z/(r*.86))**2)))
             m.boule((x,y+.006,z),(.011,.008,.018),"d6ae6e",FRUIT,7,4)
 
-def plateau_pain(m,forme):
-    # Claie oblongue à baguettes, deux poignées nouées.
-    m.taille_douce((0,.042,0),(1.43,.075,.68),CHENE,BOIS,coupe=.048)
+def plateau_pain(m,forme,compact=False):
+    # Claie de comptoir généreuse ; modèle de rangement plus étroit et moins
+    # profond, réellement construit aux dimensions utiles d'un demi-rayon.
+    sx,sz=(.79,.79) if compact else (1.,1.)
+    m.taille_douce((0,.042,0),(1.43*sx,.075,.68*sz),CHENE,BOIS,coupe=.048)
     for i in range(9):
-        x=(i-4)*.143
-        m.bloc((x,.096,0),(.106,.025,.59),melange(CHENE,.84+.06*((i+forme)%4)),BOIS)
-    for s in (-1,1):
-        m.bloc((0,.11,s*.32),(1.44,.08,.05),FUME,BOIS)
-        m.fut((s*.72,.16,-.18),(s*.72,.16,.18),.036,.036,BRONZE,LAITON,10)
-        m.bloc((s*.68,.082,0),(.08,.15,.47),FUME,BOIS)
+        x=(i-4)*.143*sx
+        m.bloc((x,.096,0),(.106*sx,.025,.59*sz),melange(CHENE,.84+.06*((i+forme)%4)),BOIS)
+    for sgn in (-1,1):
+        m.bloc((0,.11,sgn*.32*sz),(1.44*sx,.08,.05),FUME,BOIS)
+        m.fut((sgn*.72*sx,.16,-.18*sz),(sgn*.72*sx,.16,.18*sz),.036,.036,BRONZE,LAITON,10)
+        m.bloc((sgn*.68*sx,.082,0),(.08,.15,.47*sz),FUME,BOIS)
     for i in range(3):
-        with m.repere((i-1)*.43,.12,.02, i*.25):
-            miche(m,(forme+i)%4,("bd742e","c78638","9d5a25","c99049")[(forme+i)%4],.9)
-
+        with m.repere((i-1)*.43*sx,.12,.02, i*.25):
+            miche(m,(forme+i)%4,("bd742e","c78638","9d5a25","c99049")[(forme+i)%4],.70 if compact else .9)
 def rayonnage(m):
     # Montants inclinés et rayons ajourés à petites traverses, ossature du fournil.
     for s in (-1,1):
@@ -176,9 +177,18 @@ def four(m):
             # Fond explicitement creux, pierre sombre et lueur douce de braises.
             m.bloc((0,.32,.82),(1.37,.64,.04),"342b28",BLOC)
             m.taille_douce((0,.09,1.12),(1.32,.08,.38),"65412e",BLOC,coupe=.04)
-            for i in range(7):
-                xx=(i-3)*.153
-                m.boule((xx,.159,1.11+.045*cos(i)),(.099,.051,.07),("bb572d","ca6930","8c4230")[i%3],FEU,8,4)
+            # Amas de charbon et bûches irréguliers, petits éclats chauds
+            # séparés de la masse sombre (pas une guirlande de lampes).
+            m.fut((-.57,.16,.96),(.10,.18,1.19),.064,.047,"382c25",BOIS,9)
+            m.fut((-.10,.16,1.24),(.48,.21,.97),.056,.038,"45302a",BOIS,9)
+            for i in range(10):
+                xx=(i-4.5)*.11+.034*sin(2.7*i)
+                zz=1.09+.085*sin(i*1.63+s)
+                yy=.143+.016*(i%3)
+                with m.repere(xx,yy,zz,.63*i):
+                    m.taille_douce((0,0,0),(.11+.031*(i%3),.063+.012*(i%2),.08+.02*(i%4)),("493127","65402f","56342a")[i%3],BLOC,coupe=.019)
+                if i in (0,3,7):
+                    m.boule((xx+.01,yy+.038,zz+.018),(.021+.005*(i%2),.014,.020),("77341d","9c4a28","af5a2b")[i%3],FEU,7,4)
             # Voussoirs modelés, joints sombres, face vue depuis l'avant.
             for i in range(13):
                 a0=pi*i/13+.012
@@ -282,6 +292,47 @@ def meuble_vie(m,w=2.2):
             for j in range(3):
                 m.taille_douce((x,1.35+.034*j,0),(.28,.035,.38),FARINE if j%2 else INDIGO,ÉTOFFE,coupe=.011)
 
+def vaisselier_garni(m,w=2.2):
+    meuble_vie(m,w)
+    # Piles de linge plié, corbeilles de cuisson et petite vaisselle.
+    for i in range(3):
+        x=(i-1)*.56
+        for j in range(3):
+            m.taille_douce((x,.905+j*.049,-.025),(.43,.046,.36),INDIGO if (i+j)%2 else FARINE,ÉTOFFE,coupe=.016)
+        if i%2==0:
+            with m.repere(x,1.823,.00):
+                profil(m,[(0,.095),(.02,.13),(.13,.15),(.14,.125),(.035,.087)],"bd905b",ÉMAIL,16)
+        else:
+            m.taille_douce((x,1.891,-.01),(.40,.134,.33),CHENE,BOIS,coupe=.026)
+            m.taille_douce((x,1.966,-.01),(.42,.030,.35),FUME,BOIS,coupe=.01)
+
+def coin_toilette(m):
+    # Meuble bas, cuvette, pichet et textile plié, sans mécanique interactive.
+    for x in (-.72,.72):
+        for z in (-.31,.31):
+            m.poutre((x,.02,z),(x*.95,.83,z*.86),.105,FUME,BOIS)
+    m.taille_douce((0,.83,0),(1.70,.14,.82),CHENE,BOIS,coupe=.055)
+    m.bloc((0,.35,0),(1.42,.09,.55),INDIGO,BOIS)
+    for j in range(3):
+        m.taille_douce((.45,.42+j*.05,0),(.46,.045,.36),FARINE if j%2 else INDIGO,ÉTOFFE,coupe=.02)
+    with m.repere(-.30,.90,.05):
+        profil(m,[(0,.12),(.04,.19),(.17,.24),(.19,.21),(.055,.105)],"b29368",ÉMAIL,24)
+        cercle(m,(0,.184,0),(1,0,0),(0,0,1),.23,.013,INDIGO,ÉMAIL,24)
+    with m.repere(.47,.90,-.12):
+        profil(m,[(0,.10),(.045,.15),(.23,.18),(.33,.10),(.40,.09)],TERRA,ÉMAIL,20)
+        m.courbe([(.09,.34,0),(.20,.29,0),(.21,.17,0),(.13,.105,0)],.027,TERRA,ÉMAIL,9,lisser=True)
+
+def panneau_ble(m,mode):
+    # Blé stylisé sculpté sur panneau de bois, référence métier inventée.
+    m.taille_douce((0,0,-.045),(1.04,.78,.11),FUME,BOIS,coupe=.044)
+    cadre(m,0,0,.03,.95,.69,.048,CHENE,profondeur=.033)
+    for i in range(3):
+        x=(i-1)*.22
+        m.courbe([(x,-.27,.065),(x+.045,.03,.065),(x+.02,.25,.065)],.011,BRONZE,LAITON,6)
+        for k in range(4):
+            q=-.013+.059*k;sgn=(-1)**k
+            m.taille_douce((x+.036*sgn,q,.072),(.055,.078,.025),MARMELADE if mode%2 else SABLE,BOIS,coupe=.013)
+
 def nav(d,nom,x,z,y):
     d.repere(nom,x,z,y)
 
@@ -329,7 +380,7 @@ def construit():
     # Rez : four, pétrin, façonnage et fournées. Les meubles primaires sont uniques.
     m=d.lot("FourTroisBraises","Métier")
     with place(d,m,5.51,-8.18,0,4.52,2.85,3.05):four(m)
-    for x in (-1.04,1.04):d.lumiere((5.51+x,1.35,-6.68),"eaa25b",2.5,1.58,.44)
+    for x in (-1.04,1.04):d.lumiere((5.51+x,1.35,-6.68),"eaa25b",2.5,1.15,.22)
     o=d.lot("PetrinEtPaillasses","Métier")
     with place(d,o,-3.96,-5.02,0,2.74,1.05,1.04):pétrin(o)
     with place(d,o,.10,-5.10,0,3.12,1.20,1.03):
@@ -342,18 +393,18 @@ def construit():
         paillasse(o,3.32)
         with o.repere(-.82,1.02,0):plateau_pain(o,0)
         with o.repere(.82,1.02,.02):plateau_pain(o,2)
-    with place(d,o,7.87,-4.15,0,3.22,.84,2.6,pi/2):rayonnage(o)
-    with place(d,o,-7.82,-4.39,0,3.22,.84,2.6,-pi/2):rayonnage(o)
+    with place(d,o,7.62,-4.15,0,3.22,.84,2.6,pi/2):rayonnage(o)
+    with place(d,o,-7.60,-4.39,0,3.22,.84,2.6,-pi/2):rayonnage(o)
     # Chaque claie de pain est une série originale instanciée, pas une duplication de géométrie.
-    for x,z,a in [(7.87,-4.15,pi/2),(-7.82,-4.39,-pi/2)]:
+    for x,z,a in [(7.62,-4.15,pi/2),(-7.60,-4.39,-pi/2)]:
         for i in range(4):
             for j in range(2):
-                u=(j-.5)*1.48
-                d.serie("PainClaie"+str((i+j)%3),(x+cos(a)*u,.362+.58*i,z+sin(a)*u),a,plateau_pain,(i+j)%3)
+                u=(j-.5)*1.42
+                d.serie("PainClaie"+str((i+j)%3),(x+cos(a)*u-.035*sin(a),.362+.58*i,z+sin(a)*u+.035*cos(a)),a,plateau_pain,(i+j)%3,True)
     for i,(x,z) in enumerate([(-7.88,-7.22),(-7.86,-8.0),(-7.83,-8.75),(6.65,-10.37),(7.35,-10.34)]):
         d.serie("SacDuFournil"+str(i%3),(x,0,z),.25*i,sac_grain,i%3)
         d.bloc((x,.425,z),(.69,.85,.69))
-    with place(d,o,7.45,-10.95,0,1.26,1.03,.22):
+    with place(d,o,7.45,-11.27,0,1.26,1.03,.22):
         palette(o)
         with o.repere(0,.18,0):bois_fente(o,1)
     for i in range(3):
@@ -365,12 +416,12 @@ def construit():
         with a.repere(-.72,1.02,0):plateau_pain(a,1)
         with a.repere(.74,1.02,-.02):plateau_pain(a,2)
     with place(d,a,-2.75,-5.65,H0,2.74,1.05,1.04):pétrin(a)
-    for x,z,angle in [(-7.88,-6.9,-pi/2),(7.87,-4.55,pi/2),(-6.31,-.54,pi)]:
+    for x,z,angle in [(-7.62,-6.9,-pi/2),(7.62,-4.55,pi/2),(-6.31,-.80,pi)]:
         with place(d,a,x,z,H0,3.23,.84,2.6,angle):rayonnage(a)
         for j in range(4):
             for i in range(2):
-                u=(i-.5)*1.45
-                d.serie("PainClaie"+str((i+j+1)%3),(x+u*cos(angle),H0+.362+.58*j,z+u*sin(angle)),angle,plateau_pain,(i+j+1)%3)
+                u=(i-.5)*1.42
+                d.serie("PainClaie"+str((i+j+1)%3),(x+u*cos(angle)-.035*sin(angle),H0+.362+.58*j,z+u*sin(angle)+.035*cos(angle)),angle,plateau_pain,(i+j+1)%3,True)
     for i,(x,z) in enumerate([(-7.0,-1.62),(-7.8,-1.62),(-7.8,-2.36),(7.85,-9.66),(7.85,-10.40),(6.9,-10.43)]):
         d.serie("SacDuFournil"+str(i%3),(x,H0,z),.20*i,sac_grain,i%3)
         d.bloc((x,H0+.425,z),(.68,.85,.68))
@@ -380,12 +431,24 @@ def construit():
     h=d.lot("LogisDuFournier","Mobilier domestique")
     with place(d,h,-6.46,-7.91,H2,1.69,2.26,1.66):lit(h,1.56)
     with place(d,h,-4.18,-8.2,H2,1.60,.82,.76):coffre(h,1.53,INDIGO)
-    with place(d,h,-7.94,-4.88,H2,2.23,.74,2.08,-pi/2):meuble_vie(h,2.18)
+    with place(d,h,-7.94,-4.88,H2,2.23,.74,2.08,-pi/2):vaisselier_garni(h,2.18)
     with place(d,h,1.26,-6.46,H2,2.26,1.40,.92):table_famille(h)
     for z in (-5.28,-7.63):
         with place(d,h,1.26,z,H2,1.99,.43,.50):banc(h,1.95)
-    with place(d,h,7.86,-7.25,H2,2.94,.76,2.11,pi/2):meuble_vie(h,2.88)
+    with place(d,h,7.86,-7.25,H2,2.94,.76,2.11,pi/2):vaisselier_garni(h,2.88)
     with place(d,h,6.47,-2.18,H2,1.6,.82,.76):coffre(h,1.56,INDIGO)
+    with place(d,h,-4.95,-11.14,H2,2.62,.76,2.10):vaisselier_garni(h,2.55)
+    with place(d,h,-2.05,-10.98,H2,1.60,.82,.76):coffre(h,1.55,INDIGO)
+    with place(d,h,4.90,-9.20,H2,1.72,.86,1.35):coin_toilette(h)
+    with place(d,h,-1.80,-3.65,H2,1.78,.44,.50):banc(h,1.74)
+    # Draps devant le lit et coussins distincts sur coffre.
+    with h.repere(-4.18,H2+.676,-8.2):
+        for j in range(3):
+            h.taille_douce((0,.07+j*.043,0),(1.10,.040,.53),SABLE if j%2 else INDIGO,ÉTOFFE,coupe=.016)
+    # Décor mural sous hauteur de charpente ; ne pas superposer à une baie.
+    dec=d.lot("PanneauxBleEtLinge","Ornements")
+    for x,z,y,ang,mode in [(-4.65,-11.606,1.76,0,0),(-2.2,-11.606,2.48,0,1),(-1.35,-11.606,H0+1.55,0,0),(2.0,-11.606,H0+1.55,0,1),(-6.6,-11.606,H2+1.66,0,0),(1.0,-11.606,H2+1.66,0,1),(8.12,-4.85,H2+1.66,pi/2,1),(-8.12,-6.9,H2+1.45,-pi/2,0)]:
+        with dec.repere(x,y,z,ang):panneau_ble(dec,mode)
     # Tapis tissé original, motifs de petits carreaux indigo et tons de miel.
     tapis=d.lot("TissageFournier","Ornements")
     x,z,y=1.24,-6.45,H2+.014
@@ -416,7 +479,7 @@ def construit():
     for nom,x,z,y in stations:nav(d,nom,x,z,y)
     for n,p,q,fov in [
         ("arrivee",(0,1.67,-1.65),(1.5,1.3,-6.1),69),
-        ("fournées",(-4.52,1.67,-.96),(-4.52,.98,-2.27),65),
+        ("fournees",(-4.52,1.67,-.96),(-4.52,.98,-2.27),65),
         ("petrissage",(-3.95,1.67,-6.2),(-3.96,.89,-5.02),58),
         ("four",(5.5,1.67,-5.85),(5.51,1.5,-8.02),65),
         ("retour",(0,1.67,-3.8),(0,1.6,-.12),66),
