@@ -1470,10 +1470,18 @@
           "pin": "988b64468a62dbe31e2046746a5493c384facc71",
           "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798727095223521800
+        },
+        {
+          "nonce": "c7265a1bf790433d8e086ca61ec39539",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
+          "reason": "V2 cap cibl\u00e9 joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
+          "utc_ns": 1798736855085546400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "988b64468a62dbe31e2046746a5493c384facc71",
+      "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
       "status": "candidate"
     },
     "e00197": {
