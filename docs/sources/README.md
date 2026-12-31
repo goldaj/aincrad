@@ -766,3 +766,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IFADO11B/610** — [Repères historiques de six étages](integral-factor-plans.md#11ᵉ--arène-historique-et-repères-des-secteurs-6-à-10), arène 011 et repères d'interface 006–010, deux billets textuels de 2018. **2431 sources /2247 URL**, aucune feuille IFM nouvelle.
+
+
+**ANAKEW003/ANAMAC003** — [Zumfut, comparaison de perception](../../etages/003.md#après-examen-des-sources-et-des-cartes-de-fans) : ouvrages réels à hauteur de cimes, vue latérale de Kew et vue axiale NParks ; liens exacts directement dans la fiche. Ancien PDF NParks redirige, remplacé par le lien institutionnel actuel. **2433 sources /2249 URL**, aucun ajout canonique.

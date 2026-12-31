@@ -2604,3 +2604,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Jeux** — [IFADO11B/610](../sources/integral-factor-plans.md#11ᵉ--arène-historique-et-repères-des-secteurs-6-à-10) : arène 011 approximativement circulaire, approche longue ; repères historiques de carte aux 006–010. Liens dans les six fiches existantes, deux sources textuelles, aucune image ou feuille nouvelle. **2431 sources /2247 URL.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
+
+
+- **31 décembre 2026 · Lecteurs/conception** — [003 Zumfut](../../etages/003.md#après-examen-des-sources-et-des-cartes-de-fans), deux références institutionnelles examinées pour contraster les regards latéral et axial des passerelles dans les cimes ; contrôle de lisibilité proposé, pas effectué dans le modèle. Ancien guide NParks indisponible, lien actuel utilisé. **2433 sources /2249 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
