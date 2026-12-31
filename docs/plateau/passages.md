@@ -1304,3 +1304,7 @@ Adresse originale 100013, intérieur non canonique, carte indépendante, accès 
 ### Lutherie des harmoniques (E00025) — 31 décembre 2026
 
 Adresse originale 100025, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00025.md) et [recette finale](essais.md#lutherie-des-harmoniques-e00025--contrôle-final-du-31-décembre-2026).
+
+### Chapellerie des trois saisons (E00081) — 31 décembre 2026
+
+Adresse originale 100081, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00081.md) et [recette finale](essais.md#chapellerie-des-trois-saisons-e00081--contrôle-final-du-31-décembre-2026).

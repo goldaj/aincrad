@@ -223,6 +223,20 @@
       },
       "preuve": "docs/plateau/essais.md#lutherie-des-harmoniques-e00025--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "09f6248cf5a74938172344e220612c67365da98a4732a23fcae466951c74846f"
+    },
+    "E00081": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00081.glb": "1b8b7f6c7c4528a497494c62d5f948fd57441caf5908a09829e7311b5ded96c3"
+      },
+      "preuve": "docs/plateau/essais.md#chapellerie-des-trois-saisons-e00081--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "28989684b8de8c89c3dd5bbf1b5e3d645d9efb736f8711234bcae5280c4386c5"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
