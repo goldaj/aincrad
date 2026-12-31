@@ -1635,11 +1635,19 @@
           "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
           "reason": "V7 retouche logis apr\u00e8s refus ind\u00e9pendant, 24 maillages exacts, route et stations inchang\u00e9es; pr\u00e9vol z\u00e9ro, 23 vues CPU, QA en attente",
           "utc_ns": 1798726875366367000
+        },
+        {
+          "nonce": "911ef81c5a644189b34e9d73601f4359",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "8f587b6f24bfd3b028a4d15bc3bfd3e7c13e0273",
+          "reason": "Validation native 785/785,74 images,232.25 m, revue renforcee favorable et regression; main/dot integres et bytes GLB/plan verifiees",
+          "utc_ns": 1798727912014498300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
-      "status": "candidate"
+      "pin": "8f587b6f24bfd3b028a4d15bc3bfd3e7c13e0273",
+      "status": "merged"
     },
     "e01624": {
       "history": [
