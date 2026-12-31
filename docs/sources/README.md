@@ -727,3 +727,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC1S3/IC1S4** — [Guides de quête 2021–22](integral-factor-plans.md#deux-itinéraires-dinitiation-et-un-étal-extérieur-au-1ᵉʳ), six captures examinées ; étal devant mur de pierre, ancienne prairie et voie boisée à garde-corps. **2403 sources / 2219 URL**, aucune feuille IFM1 nouvelle.
 
 **FHECH63WATER** — [Aincrad Senki chapitre 6](https://syosetu.org/novel/414895/7.html), passages spatiaux japonais lus ; [F221](../cartes/lecteurs.md#f221--terrasses-humides-et-défilé-aquatique), zones humides et défilé en variante uniquement. **2404 sources /2220 URL ;219 propositions dont190 admissibles.** Aucun choix adopté.
+
+**IC1S7/IC1S8** — [Itinéraire vers le boss du 1ᵉʳ](integral-factor-plans.md#itinéraire-vers-le-boss-du-1ᵉʳ), 12 captures examinées, ancien itinéraire fonctionnel et topologie de la feuille du boss. **2406 sources /2222 URL**, aucune feuille IFM1 nouvelle.
