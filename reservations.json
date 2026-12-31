@@ -1660,10 +1660,18 @@
           "pin": "18ceb081d818015baa0d0f8dcde23b7b74ab49ed",
           "reason": "V5 correction couverture ciblee et controle topographie 2401/2401 avec A/B independant favorable, plan identique, native attendue.",
           "utc_ns": 1798735230531234000
+        },
+        {
+          "nonce": "51c069183cd240d187dddb5c8d80f1ef",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "39de0d872338da41046dd617e2d84e60d7d03177",
+          "reason": "V6 assistance directe, joint 36/36, controle independant A/B favorable; recette native necessaire",
+          "utc_ns": 1798737174060646800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "18ceb081d818015baa0d0f8dcde23b7b74ab49ed",
+      "pin": "39de0d872338da41046dd617e2d84e60d7d03177",
       "status": "candidate"
     },
     "e00283": {
