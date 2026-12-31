@@ -1,7 +1,7 @@
 """E00031 - Maison des faïences peintes, invention non canonique."""
 import sys,json,os
 from pathlib import Path
-from math import pi,tau,sin,cos
+from math import pi,tau,sin,cos,atan2
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 if os.getenv("AINCRAD_RECETTES"):sys.path.append(os.environ["AINCRAD_RECETTES"])
@@ -16,6 +16,8 @@ KEY="e00031";ID=100031;SCENE="E00031";NOM="Maison des faïences peintes"
 W,D=23.998577492,10.884413941;H,H2=3.770665615,3.062619500
 ANCHOR=(3275.963651733,1212.794371948);NORMAL=(-.309846826,.950786487)
 X0,X1=-W/2+.24,W/2-.24;Z0,Z1=-.15,-D+.24
+# Anciennes cotes de cloison et mobilier intactes ; surfaces jointives prolongées derrière biseau.
+XF0,XF1=-W/2+.18,W/2-.18;ZF1=-D+.18
 IVOIRE="eee4ce";COBALT="355783";BLEUCLAIR="6e92b1";TERRE="b2694b";PIN="c49c64";NOYER="775039";MIEL="cfad68";FEUILLE="778557";LIN="ded1b1";FERNOIR="44413f";PIERRE="c4b197"
 PLANCHES=("bc9b71","c4ab80","b79665","c9ac85","bfa47b")
 DALLES=("c2b49d","d7c6ab","cbbda3","c5af91","ceb89e")
@@ -52,9 +54,9 @@ def architecture(d):
             if cote==0 and n==0:baies.append(huis(0,3.259422183,2.700225938,ferme=True,modele="Faiences",couleur=COBALT))
             ox,oz,largeur,angle=((0,a,W-.24,pi),(x,(a+b)/2,D-.43,pi/2),(0,b,W-.24,0),(-x,(a+b)/2,D-.43,-pi/2))[cote]
             mur(d,ox,oz,largeur,ht,y=y,a=angle,baies=baies,ton=IVOIRE,bois=COBALT if n==0 else TERRE,lambris=.86 if n==0 else .70,ep=.19)
-    sol(d,X0,-3.6,Z1,Z0,teintes=DALLES,mat=GRÈS,module=(.60,.55))
-    sol(d,-3.6,3.7,Z1,Z0,teintes=PLANCHES)
-    sol(d,3.7,X1,Z1,Z0,teintes=("b49b77","c4ae8a","bb9e7a","c7b698"))
+    sol(d,XF0,-3.6,ZF1,Z0,teintes=DALLES,mat=GRÈS,module=(.60,.55))
+    sol(d,-3.6,3.7,ZF1,Z0,teintes=PLANCHES)
+    sol(d,3.7,XF1,ZF1,Z0,teintes=("b49b77","c4ae8a","bb9e7a","c7b698"))
     mid=(Z1+Z0)/2;dl=Z0-Z1
     # Une cloison pleine à droite seulement ; pièce maîtresse à l'ouest en volume ouvert.
     mur(d,3.7,mid,dl,H-.29,a=pi/2,cloison=True,ep=.18,bois=COBALT,lambris=.77,
@@ -68,9 +70,9 @@ def architecture(d):
         d.bloc((-3.75,H*.45,z),(.42,H*.90,.42))
     m.bloc((-3.75,H-.46,-3.45),(.38,.31,4.92),NOYER,BOIS)
     pied=2.20;sommet=-7.20;z=-8.66;e=.93
-    sol(d,X0,X1,z+e,Z0,y=H,teintes=PLANCHES)
-    sol(d,X0,sommet,z-e,z+e,y=H,teintes=PLANCHES);sol(d,pied,X1,z-e,z+e,y=H,teintes=PLANCHES)
-    sol(d,X0,X1,Z1,z-e,y=H,teintes=PLANCHES)
+    sol(d,XF0,XF1,z+e,Z0,y=H,teintes=PLANCHES)
+    sol(d,XF0,sommet,z-e,z+e,y=H,teintes=PLANCHES);sol(d,pied,XF1,z-e,z+e,y=H,teintes=PLANCHES)
+    sol(d,XF0,XF1,ZF1,z-e,y=H,teintes=PLANCHES)
     escalier(d,pied,sommet,z,1.65,H,n=20,ouvert=False,retour=None,couleur=COBALT)
     m=d.lot("BalustresFaiencesEtBois","Charpente")
     for bord in (z-e,z+e):
@@ -78,12 +80,12 @@ def architecture(d):
         d.bloc(((pied+sommet)/2,H+.51,bord),(pied-sommet,1.02,.09),plan=False)
     with m.repere(pied,H,z,pi/2):garde(m,2*e-.22,haut=1.02,barre=COBALT,ornes=False)
     d.bloc((pied,H+.51,z),(.11,1.02,2*e),plan=False)
-    poutres(d,X0,X1,z+e+.16,Z0,H-.31,fermer=False,ton=NOYER,portee=1.94,aisseliers=True)
-    poutres(d,X0,X1,Z1,Z0,H+H2-.18,fermer=True,ton=NOYER,portee=1.80,aisseliers=False)
+    poutres(d,XF0,XF1,z+e+.16,Z0,H-.31,fermer=False,ton=NOYER,portee=1.94,aisseliers=True)
+    poutres(d,XF0,XF1,ZF1,Z0,H+H2-.18,fermer=True,ton=NOYER,portee=1.80,aisseliers=False)
     # Chambre ouest et salon privé est, le grand palier reste aéré.
-    mur(d,-3.7,-3.88,7.46,H2-.20,y=H,a=pi/2,cloison=True,ep=.18,bois=TERRE,lambris=.69,
+    mur(d,-3.7,-3.88,7.46,H2-.175,y=H,a=pi/2,cloison=True,ep=.18,bois=TERRE,lambris=.69,
         baies=[huis(.61,1.75,2.31,modele="Chambre"),huis(-2.57,1.70,2.31,modele="Linge")])
-    mur(d,3.8,-2.61,4.86,H2-.20,y=H,a=pi/2,cloison=True,ep=.18,bois=TERRE,lambris=.69,
+    mur(d,3.8,-2.61,4.86,H2-.175,y=H,a=pi/2,cloison=True,ep=.18,bois=TERRE,lambris=.69,
         baies=[huis(-.32,1.70,2.31,modele="Intimite")])
 
 def fleur_plane(m,x,y,z,r,ton,variant):
@@ -355,13 +357,23 @@ def construire(cle=KEY):
         (0,-3.31,0,H,"efe6ca",6.0,1.87),(7.35,-3.3,0,H,"f5e1bb",5.4,1.76),(7.75,-7.58,0,H,"ffd9a8",5.1,1.74),
         (-7.15,-3.13,H,H+H2,"f3e5c7",5.20,1.72),(-8.14,-6.52,H,H+H2,"e6eddf",4.65,1.66),
         (0,-3.30,H,H+H2,"e7ede3",5.55,1.63),(7.34,-3.13,H,H+H2,"f3deba",5.15,1.72),(9.05,-6.71,H,H+H2,"e8e4d4",4.58,1.62)]:
-        suspension(d,x,z,plafond-.79,plafond-.20,taille=.43,rayon=r,niveau=energie,teinte=ton,mouvement=.42)
+        cap=plafond-.20
+        if y==H:
+            if x==0:
+                # Traverse au centre : cale de bois solidaire du ciel, et cap engagé 5 mm.
+                bas=plafond-.288;haut=plafond-.175
+                d.lot("Solives","Charpente").taille_douce((x,(bas+haut)*.5,z),(.32,haut-bas,.32),NOYER,BOIS,k=0,coupe=.004)
+                cap=bas+.004
+            else:
+                cap=plafond-.176
+        suspension(d,x,z,plafond-.79,cap,taille=.43,rayon=r,niveau=energie,teinte=ton,mouvement=.42)
     stations=[("Entrée",0,-2.18,0),("Peinture",-5.25,-3.15,0),("Vaisselier",-9.05,-7.10,0),
       ("Repas",4.65,-3.1,0),("Foyer",8.65,-7.1,0),("Vaisselle",6.0,-8.10,0),("Pied volée",2.85,-8.66,0),
       ("Palier",-8.05,-8.66,H),("Chambre",-5.1,-3.73,H),("Repos arrière",-5.2,-6.73,H),
       ("Salon Est",5.02,-2.89,H),("Repos Est",5.20,-4.62,H),("Vaisselle haute",8.05,-7.62,H)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.18,0,0,1.35,-5.6,73),("peinture",-5.25,-3.15,0,-7.42,1.12,-3.15,75),
+    d.plan["orientation_accueil"]=atan2(7.43,.97)
+    vues=[("entree",0,-2.18,0,-7.43,1.35,-3.15,73),("peinture",-5.25,-3.15,0,-7.42,1.12,-3.15,75),
       ("vaisselier",-9.05,-7.1,0,-10.65,1.38,-7.1,71),("repas",4.65,-3.1,0,7.44,1.12,-3.0,75),
       ("foyer",8.65,-7.1,0,10.35,1.44,-7.1,68),("vaisselle",6.0,-8.1,0,7.75,1.35,-9.62,73),
       ("montee",2.85,-8.66,0,-3.5,2.75,-8.66,74),("palier",-8.05,-8.66,H,-3.2,H+1.1,-5.5,75),
