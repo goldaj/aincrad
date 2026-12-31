@@ -219,6 +219,80 @@ class BaieOndes(Baie):
     def poser(self,d,origine,a,ep):
         if not self.type.startswith("depoli"):return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage_ondes,self.w,self.h,self.type,self.couleur,ep)
+def casier_tesselles_reserve(m):
+    # Essences/minéraux à classer, six grands tiroirs et bacs distincts du rayon de vente.
+    for x in (-1.43,1.43):m.taille_douce((x,1.19,0),(.16,2.38,.67),NOIX,BOIS,coupe=.029)
+    m.bloc((0,1.32,-.33),(2.91,2.12,.05),ARDOISE,BOIS)
+    m.taille_douce((0,.20,0),(3.04,.18,.79),NOIX,BOIS,coupe=.028)
+    for row in range(2):
+        for i in range(3):
+            x=(i-1)*.92;y=.42+row*.36
+            m.taille_douce((x,y,.35),(.86,.31,.06),CHENE if row else ARDOISE,BOIS,coupe=.021)
+            m.taille_douce((x,y,.388),(.23,.08,.019),TEINTES[(i+row*3)%6],GRÈS,coupe=.008)
+            m.disque(x,y-.07,.402,.036,OR,LAITON,10,.017)
+    for y in (1.13,1.77,2.42):m.taille_douce((0,y,0),(3.04,.10,.74),CHENE,BOIS,coupe=.025)
+    for i in range(5):
+        with m.repere((i-2)*.55,1.20,.04):caissette(m,(i+2)%6,.46,.54)
+    for j in range(3):
+        x=(j-1)*.91
+        m.taille_douce((x,1.86,.02),(.80,.12,.58),NOIX,BOIS,coupe=.019)
+        for i in range(7):
+            m.taille_douce((x-.30+i*.10,1.95,.01),(.075,.075,.46),TEINTES[(i+j)%6],GRÈS,coupe=.012)
+def plateau_archive(m):
+    # Porteplans haut : casiers horizontaux et rouleaux, pas clone de commode basse.
+    for x in (-1.04,1.04):
+        for z in (-.30,.30):m.taille_douce((x,.22,z),(.15,.44,.15),NOIX,BOIS,coupe=.025)
+    m.bloc((0,.82,-.34),(2.24,.98,.08),ARDOISE,BOIS)
+    for y in (.40,.70,1.0,1.33):m.taille_douce((0,y,0),(2.39,.10,.82),CHENE,BOIS,coupe=.035)
+    for j in range(3):
+        for i,x in enumerate((-.71,0,.71)):
+            m.taille_douce((x,.48+j*.3,0),(.59,.05,.60),NOIX if i%2 else CHENE,BOIS,coupe=.012)
+            m.taille_douce((x,.52+j*.3,.03),(.53,.027,.51),IVOIRE,ÉTOFFE,coupe=.011)
+            m.bloc((x,.54+j*.30,.23),(.40,.007,.012),TEINTES[(i+j)%6],GRÈS)
+    for i in range(5):
+        x=(i-2)*.41
+        m.fut((x,1.39,-.07),(x,1.39,.25),.074,.074,IVOIRE,ÉTOFFE,16)
+        cercle(m,(x,1.39,.251),(1,0,0),(0,1,0),.052,.010,OCRE,ÉTOFFE,14)
+def chevalet_fini(m):
+    # Un support large et plus bas à traverses horizontales, motif original ondulé.
+    for x in (-.88,.88):
+        m.poutre((x,.02,.43),(x,1.88,-.15),.13,CHENE,BOIS)
+        m.poutre((x,.02,-.40),(x,1.88,-.15),.09,NOIX,BOIS)
+    m.taille_douce((0,.46,.13),(2.11,.14,.67),NOIX,BOIS,coupe=.033)
+    m.poutre((-.88,1.85,-.13),(.88,1.85,-.13),.10,NOIX,BOIS)
+    with m.repere(0,1.23,.18):panneau_mosaique(m,1.94,1.36,0)
+    m.poutre((-.96,.49,.42),(.96,.49,.42),.07,CHENE,BOIS)
+def chevet_ondes(m):
+    for x in (-.33,.33):
+        for z in (-.25,.25):m.taille_douce((x,.28,z),(.13,.56,.13),NOIX,BOIS,coupe=.028)
+    m.taille_douce((0,.47,0),(.87,.26,.68),CHENE,BOIS,coupe=.036)
+    m.taille_douce((0,.65,0),(.93,.12,.74),NOIX,BOIS,coupe=.041)
+    for i in range(5):m.bloc(((i-2)*.14,.47,.353),(.11,.12,.027),TEINTES[i],GRÈS)
+    m.disque(0,.47,.373,.03,OR,LAITON,10,.018)
+    m.fut((-.18,.715,0),(-.18,.78,0),.13,.13,ARDOISE,ÉMAIL,16)
+    m.poutre((-.18,.78,0),(-.18,1.04,0),.038,OR,LAITON)
+    m.fut((-.18,1.04,0),(-.18,1.30,0),.16,.11,IVOIRE,ÉTOFFE,18)
+    cercle(m,(-.18,1.04,0),(1,0,0),(0,0,1),.16,.014,OCRE,ÉTOFFE,18)
+    m.taille_douce((.19,.74,.08),(.30,.055,.22),TURQ,BOIS,coupe=.015)
+def coffre_linge_ondes(m):
+    m.taille_douce((0,.35,0),(1.35,.69,.76),CHENE,BOIS,coupe=.04)
+    m.taille_douce((0,.73,0),(1.39,.10,.80),NOIX,BOIS,coupe=.03)
+    for i in range(7):m.bloc(((i-3)*.17,.35,.393),(.14,.20,.030),TEINTES[i%6],GRÈS)
+    for j in range(4):m.taille_douce((-.06,.82+j*.062,.03),(.72,.058,.47),IVOIRE if j%2 else TURQ,ÉTOFFE,coupe=.025)
+def table_tasse(m):
+    for x in (-.46,.46):
+        for z in (-.30,.30):m.poutre((x,.024,z),(x*.95,.69,z),.088,NOIX,BOIS)
+    m.taille_douce((0,.75,0),(1.17,.16,.85),CHENE,BOIS,coupe=.040)
+    for i in range(6):
+        for j in range(4):m.bloc(((i-2.5)*.11,.836,(j-1.5)*.12),(.101,.016,.111),TEINTES[(i+j)%6],GRÈS)
+    m.fut((-.28,.85,.05),(-.28,.884,.05),.14,.16,IVOIRE,ÉMAIL,16)
+    m.fut((.20,.85,-.16),(.20,1.01,-.16),.054,.078,TURQ,ÉMAIL,16)
+    m.courbe([(.276,.876,-.16),(.32,.90,-.16),(.31,.97,-.16),(.275,.98,-.16)],.012,IVOIRE,ÉMAIL,6)
+def tabouret_tesselles(m):
+    for x in (-.27,.27):
+        for z in (-.26,.26):m.poutre((x,.025,z),(x,.45,z),.072,NOIX,BOIS)
+    m.taille_douce((0,.49,0),(.75,.14,.72),TURQ,ÉTOFFE,coupe=.054)
+    for j in range(5):m.bloc(((j-2)*.13,.563,0),(.08,.013,.50),IVOIRE,ÉTOFFE)
 def construire():
     d=Interieur(ID,"Mosaïsterie des ondes","Porte de la mosaïsterie",SEUIL,DEHORS,ambiance="boutique",recul=1.56)
     d.plan.update(superpose=True,court="Mosaïsterie",largeur_entree=1.15,largeur_sortie=1.15,portee=2.88,accueil=1.27,
@@ -265,14 +339,22 @@ def construire():
     # Étage plus doux : table de dessin, réserve, panneau mural et chambre.
     d.serie("TableDessin",(-3.94,H,-3.81),0,table_dessin)
     d.bloc((-3.94,H+.60,-3.81),(2.50,1.20,1.24));d.repere("Dessins",-3.94,-2.52,H)
-    d.serie("RayonTesselles",(-5.61,H,-7.00),-pi/2,rayon_tesselles)
+    d.serie("CasierTessellesReserve",(-5.61,H,-7.00),-pi/2,casier_tesselles_reserve)
     d.bloc((-5.61,H+1.27,-7.00),(.83,2.54,3.15));d.repere("Réserves",-4.19,-7.00,H)
-    d.serie("CommodePlans",(0,H,-5.63),0,commode_plans)
+    d.serie("PlateauArchive",(0,H,-5.63),0,plateau_archive)
     d.bloc((0,H+.79,-5.63),(2.43,1.58,.88));d.repere("Plans d'atelier",0,-4.59,H)
     d.serie("LitMosaique",(4.93,H,-3.35),0,lit_mosaique)
     d.bloc((4.93,H+.67,-3.35),(1.57,1.34,2.21));d.repere("Logis",3.44,-3.35,H)
-    d.serie("ChevaletTerre",(5.45,H,-7.07),pi/2,chevalet,2)
+    d.serie("ChevaletFini",(5.45,H,-7.07),pi/2,chevalet_fini)
     d.bloc((5.45,H+1.22,-7.07),(.99,2.44,2.10));d.repere("Ouvrage fini",4.02,-7.07,H)
+    d.serie("ChevetOndes",(6.19,H,-3.85),0,chevet_ondes)
+    d.bloc((6.19,H+.66,-3.85),(.97,1.32,.78));d.repere("Chevet",6.19,-2.62,H)
+    d.serie("CoffreLingeOndes",(-5.21,H,-1.15),0,coffre_linge_ondes)
+    d.bloc((-5.21,H+.54,-1.15),(1.42,1.10,.84));d.repere("Linge",-4.04,-1.15,H)
+    d.serie("TableTasse",(1.52,H,-1.20),0,table_tasse)
+    d.bloc((1.52,H+.51,-1.20),(1.20,1.02,.87));d.repere("Repas",1.52,-2.19,H)
+    d.serie("TabouretTesselles",(.37,H,-1.20),0,tabouret_tesselles)
+    d.bloc((.37,H+.29,-1.20),(.78,.58,.75))
     tapis_losanges(d.lot("TapisHaut"),-.07,H,-2.92,1.68,3.04)
     tapis_losanges(d.lot("TapisLogis"),3.45,H,-3.30,1.01,2.42)
     # Lampes réparties sur les zones de travail et les panneaux, angles à l'œil.
@@ -293,6 +375,9 @@ def construire():
     d.vue("plans_haut",(0,H+1.67,-3.75),(0,H+1.20,-5.63),60,1)
     d.vue("logis",(2.69,H+1.67,-3.41),(4.93,H+.88,-3.35),60,1)
     d.vue("ouvrage",(3.75,H+1.67,-7.07),(5.45,H+1.36,-7.07),59,1)
+    d.vue("chevet",(6.19,H+1.67,-2.62),(6.19,H+.65,-3.50),63,1)
+    d.vue("linge",(-4.04,H+1.67,-1.15),(-5.21,H+.86,-1.15),63,1)
+    d.vue("repas",(1.52,H+1.67,-2.19),(1.52,H+.85,-1.20),63,1)
     d.plan["vues"]["montee"][0]=-3.80-.936;d.plan["vues"]["descente"][0]=3.80+.966
     d.plan["parcours"]=[[0,-2.27],[-4.04,-3.20],[-4.24,-6.76],[-4.31,-9.65],[-4.31,-8.70],[-3.13,-8.05],[-2.2,-5.91],[0,-5.91],[2.25,-5.91],[3.97,-6.68],[4.10,-3.20],[2.77,-2.01],[0,-4.85],[-2.25,-5.91],[-3.13,-8.05],[-4.736,-8.44],[-4.736,-10.08],[-3.80,-10.08],
         [3.80,-10.08,H],[4.766,-10.08,H],[4.766,-8.53,H],[4.02,-7.07,H],[3.44,-3.35,H],[1.68,-3.02,H],[0,-4.59,H],[-2.02,-3.02,H],[-3.94,-2.52,H],[-2.20,-2.52,H],[-2.20,-4.93,H],[-4.19,-4.93,H],[-4.19,-7.00,H],[-4.19,-8.57,H],[0,-8.57,H],[4.766,-8.57,H],[4.766,-10.08,H],[3.80,-10.08,H],
