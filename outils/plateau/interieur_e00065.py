@@ -115,7 +115,7 @@ def vaisselle(m,mode):
 
 def construit():
     d=Interieur(100065,"Atelier des grandes jarres","Porte des grandes jarres",SEUIL,DEHORS,ambiance="boutique",recul=2.65)
-    d.plan.update(court="Grandes jarres",superpose=True,largeur_entree=.95,largeur_sortie=.95,portee=3.5,accueil=1.85,regard=.12,
+    d.plan.update(court="Grandes jarres",superpose=True,largeur_entree=.95,largeur_sortie=.95,portee=3.5,accueil=1.85,regard=-0.0987569,orientation_accueil=-1.0032587,
         eclairage={"fond":"dfc2a4","ambiant":"e9d8bd","energie":.34,"brume":"d2bda5","densite":.0022,"lueur":.33},
         axe=[[0,0],[0,-1.85],[0,-3.15],[-9.05,-3.15],[-9.05,-6.30]],
         parcours=[[0,-3.15,0],[-9.05,-3.15,0],[-9.05,-6.30,0],[-7.6,-6.30,0],[.55,-6.30,H0],[1.45,-6.30,H0],[1.45,-4.40,H0],
