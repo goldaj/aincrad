@@ -20,7 +20,7 @@ static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void
 		dernier=q
 	if t.size()>1: c.draw_polyline(t,couleur,largeur,true)
 
-static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF) -> void:
+static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur:=Rect2()) -> void:
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(Vector2.ZERO,c.size).grow(14.)
 	var ordre:=range(c.plan.stations.size())
@@ -33,6 +33,11 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF) -> void:
 		if tout and not noms.has(i) and i!=c.accent: continue
 		var t:Array=c.plan.stations[i]
 		var q:Vector2=c.localiser(Vector2(t[1],t[2]))
+		if interieur.has_area():
+			var depart:Array=c.plan.poses[i]
+			var ici:=Vector2(depart[0],depart[2])
+			if not interieur.has_point(ici): continue
+			q=c.localiser(ici)
 		if not zone.has_point(q): continue
 		var choisi:bool=i==c.accent
 		var rayon:=4.4 if tout else (5. if c.mini else 9.)
