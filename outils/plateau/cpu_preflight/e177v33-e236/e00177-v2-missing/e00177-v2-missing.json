@@ -1,0 +1,111 @@
+{
+  "tag": "e00177-v2-missing",
+  "plan_id": 100177,
+  "plan_sha256": "46125448fdfa4a26fc327567181b40e0cf9c8359a04d63d5691f4738f74f8cb8",
+  "glb_sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 32,
+  "visible_lots": 31,
+  "collider_lots_hidden": 1,
+  "visible_instances": 80,
+  "series_transform_verified": 80,
+  "max_native_transform_error_m": 1.353957258653706e-06,
+  "visible_triangles_instanced": 301192,
+  "setup_s": 0.7925754210009472,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "parents",
+      "plan_pose": [
+        -5.5,
+        5.3483203,
+        -1.75,
+        -7.02,
+        4.5983203,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v2-missing-parents.png",
+      "seconds": 16.021875645001273,
+      "sha256": "3bf3a59adba60f496827399012df392d4204c360d3294dc334ebee07b060983f",
+      "bytes": 473730
+    },
+    {
+      "name": "compagnon",
+      "plan_pose": [
+        5.5,
+        5.3483203,
+        -1.75,
+        7.02,
+        4.5983203,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v2-missing-compagnon.png",
+      "seconds": 16.90434672899937,
+      "sha256": "dc541ca627ed53a9af74df985a684ccf5c973c6f5f83a8726ea50c56bd04c7b7",
+      "bytes": 480143
+    },
+    {
+      "name": "repos-haut",
+      "plan_pose": [
+        -5.5,
+        8.533944398,
+        -1.75,
+        -7.02,
+        7.7639443980000005,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v2-missing-repos-haut.png",
+      "seconds": 15.240638548000788,
+      "sha256": "9cce24f1b11cfa1ed2d1cbc382a67c845ffdeb36bc150d06cf3b0c6395635235",
+      "bytes": 477273
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        6.18,
+        5.3483203,
+        -6.66,
+        6.18,
+        4.7983203,
+        -2.25,
+        73,
+        0
+      ],
+      "image": "e00177-v2-missing-galerie.png",
+      "seconds": 15.072070729000188,
+      "sha256": "e0f7e27b5f82af8c369f3af9f8033f96b6051212a12a4f314c39c70f8dff0020",
+      "bytes": 477726
+    },
+    {
+      "name": "souvenirs",
+      "plan_pose": [
+        -7.22,
+        8.533944398,
+        -6.03,
+        -7.22,
+        7.743944398,
+        -7.15,
+        73,
+        0
+      ],
+      "image": "e00177-v2-missing-souvenirs.png",
+      "seconds": 14.354063921999114,
+      "sha256": "700f585c0d5c2d461be67d89ef577e521712ab90a4e18070843dee1e97aa5bc2",
+      "bytes": 448302
+    }
+  ]
+}

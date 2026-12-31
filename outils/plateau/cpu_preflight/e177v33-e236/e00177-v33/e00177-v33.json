@@ -1,0 +1,264 @@
+{
+  "tag": "e00177-v33",
+  "plan_id": 100177,
+  "plan_sha256": "709e9f875f3d49bf3ca2bd56eb37b1799a3f4809141f7d82405eb8821671bea1",
+  "glb_sha256": "4a3ef0879be1e418074eb33837bbf01665745c66a254058d0b0dc09c0169d0e3",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 34,
+  "visible_lots": 33,
+  "collider_lots_hidden": 1,
+  "visible_instances": 82,
+  "series_transform_verified": 82,
+  "max_native_transform_error_m": 1.353957258653706e-06,
+  "visible_triangles_instanced": 350144,
+  "setup_s": 1.3840129159998469,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-veste",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -4.08,
+        -5.05,
+        1.38,
+        -4.08,
+        45,
+        0
+      ],
+      "image": "e00177-v33-detail-veste.png",
+      "seconds": 16.587527865000084,
+      "sha256": "f7760dfc4061b0d0057f7958a79020aa339c562a38a8873b6ba5cbff8dcd4353",
+      "bytes": 461233
+    },
+    {
+      "name": "veste",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -4.08,
+        -5.22,
+        1.32,
+        -4.08,
+        73,
+        0
+      ],
+      "image": "e00177-v33-veste.png",
+      "seconds": 15.937167414000214,
+      "sha256": "b9170f6460cbf072430ed531f15d5c68ac6dd6d9137661a77ee111cf9cc0b74d",
+      "bytes": 478004
+    },
+    {
+      "name": "parents",
+      "plan_pose": [
+        -5.5,
+        5.3483203,
+        -1.75,
+        -7.02,
+        4.5983203,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v33-parents.png",
+      "seconds": 16.461898441000812,
+      "sha256": "b2d986646911271eb25881c37aa1483a0c15e83d85eed8e8295d6d9fca4aee23",
+      "bytes": 480558
+    },
+    {
+      "name": "compagnon",
+      "plan_pose": [
+        5.5,
+        5.3483203,
+        -1.75,
+        7.02,
+        4.5983203,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v33-compagnon.png",
+      "seconds": 17.265101954000784,
+      "sha256": "90b5f704c1744378498a4ad660aa7400a08bfffca8e6d7e8cd6c5e5674d8dfa2",
+      "bytes": 487002
+    },
+    {
+      "name": "repos-haut",
+      "plan_pose": [
+        -5.5,
+        8.533944398,
+        -1.75,
+        -7.02,
+        7.7639443980000005,
+        -1.75,
+        73,
+        0
+      ],
+      "image": "e00177-v33-repos-haut.png",
+      "seconds": 16.74819790100082,
+      "sha256": "91c0a562b5e19c27af2e3132cd9ed30590aeae30761ac7ca2680c27ab30f83e3",
+      "bytes": 480285
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        6.18,
+        5.3483203,
+        -6.66,
+        6.18,
+        4.7983203,
+        -2.25,
+        73,
+        0
+      ],
+      "image": "e00177-v33-galerie.png",
+      "seconds": 17.015886114999375,
+      "sha256": "99d3b51b32f1fafaa602bf996ab8f84906f88270c447920f2652356125b5a0ce",
+      "bytes": 479930
+    },
+    {
+      "name": "souvenirs",
+      "plan_pose": [
+        -7.22,
+        8.533944398,
+        -6.03,
+        -7.22,
+        7.743944398,
+        -7.15,
+        73,
+        0
+      ],
+      "image": "e00177-v33-souvenirs.png",
+      "seconds": 15.553383172000395,
+      "sha256": "14a306d1fba4f0c280c69ae06de7ed774867556ac2163b7c25e5e18979aad77a",
+      "bytes": 454133
+    },
+    {
+      "name": "entraide",
+      "plan_pose": [
+        4.8,
+        1.67,
+        -2.68,
+        6.65,
+        1.07,
+        -2.68,
+        73,
+        0
+      ],
+      "image": "e00177-v33-entraide.png",
+      "seconds": 14.998182857001666,
+      "sha256": "3187e1b17a2d1b1ac0c86d2e01e7c2695d4de1959b43913fd03935b86af8eb2b",
+      "bytes": 477658
+    },
+    {
+      "name": "detail-carte",
+      "plan_pose": [
+        4.8,
+        1.67,
+        -2.68,
+        6.55,
+        1.02,
+        -2.68,
+        47,
+        0
+      ],
+      "image": "e00177-v33-detail-carte.png",
+      "seconds": 15.443769327001064,
+      "sha256": "401fad8fdbf51d3ccb4a34a747abf85dd1b6fc758afc8043ec6f9e1a3b31558d",
+      "bytes": 467748
+    },
+    {
+      "name": "detail-veste-oblique",
+      "plan_pose": [
+        -3.72,
+        1.67,
+        -4.83,
+        -5.05,
+        1.34,
+        -4.08,
+        45,
+        0
+      ],
+      "image": "e00177-v33-detail-veste-oblique.png",
+      "seconds": 17.62164605900034,
+      "sha256": "23964177125010d0149e27c8bdf350c2684f55bf3c725362af748cee19aae4a0",
+      "bytes": 466039
+    },
+    {
+      "name": "detail-chevet-parents",
+      "plan_pose": [
+        -5.5,
+        5.3483203,
+        -3.39,
+        -7.02,
+        4.5983203,
+        -3.39,
+        46,
+        0
+      ],
+      "image": "e00177-v33-detail-chevet-parents.png",
+      "seconds": 16.38980544200058,
+      "sha256": "70692d9f8ff41a40a50429edb938a37ef65294d89a172bb0cbeb39ff1234f872",
+      "bytes": 482818
+    },
+    {
+      "name": "detail-chevet-compagnon",
+      "plan_pose": [
+        5.5,
+        5.3483203,
+        -3.37,
+        7.02,
+        4.5883203,
+        -3.37,
+        46,
+        0
+      ],
+      "image": "e00177-v33-detail-chevet-compagnon.png",
+      "seconds": 17.845631690999653,
+      "sha256": "2a525ff44ebdae2f1243e4951a1434cf41ffd68d8c3d2933f14ee3366b505c34",
+      "bytes": 469790
+    },
+    {
+      "name": "detail-chevet-repos",
+      "plan_pose": [
+        -5.5,
+        8.533944398,
+        -3.37,
+        -7.02,
+        7.753944398,
+        -3.37,
+        46,
+        0
+      ],
+      "image": "e00177-v33-detail-chevet-repos.png",
+      "seconds": 15.869627840998874,
+      "sha256": "0929ff7659cc4e1dac22ee6962656c218f5c4adafa24a94c136e07c41c1d2dfa",
+      "bytes": 460001
+    },
+    {
+      "name": "detail-souvenirs",
+      "plan_pose": [
+        -7.22,
+        8.533944398,
+        -6.03,
+        -7.22,
+        7.993944398,
+        -7.15,
+        45,
+        0
+      ],
+      "image": "e00177-v33-detail-souvenirs.png",
+      "seconds": 15.726145137999993,
+      "sha256": "a50abfdcbd985a7173e3f15bc2c883648ad2f93cca98b68b07d638c986f43f56",
+      "bytes": 438180
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "tag": "e00236-v5",
+  "plan_id": 100236,
+  "plan_sha256": "7968a6151239e3c125865c676396712fb3858ac7044f08499b670ad008e7be75",
+  "glb_sha256": "d35ae50ad70669f87fa75f2ca678f8d27e4189d862dc3b1db8846db13cd69829",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 5.331201499700045e-07,
+  "visible_triangles_instanced": 156726,
+  "setup_s": 0.8588417740011209,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.38,
+        0.0,
+        1.5120921493837503,
+        -6.374241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00236-v5-arrivee.png",
+      "seconds": 15.77041140000074,
+      "sha256": "f2eaee6d753b9e16656faa01c96e942faf19589026a55ec98ade019006f3ba97",
+      "bytes": 496255
+    },
+    {
+      "name": "masque_astre",
+      "plan_pose": [
+        -3.58,
+        1.67,
+        -1.15,
+        -4.13,
+        1.46,
+        -2.45,
+        36,
+        0
+      ],
+      "image": "e00236-v5-masque_astre.png",
+      "seconds": 16.5235424399998,
+      "sha256": "aba4d45d2a1eba6c657906c9c66aee127583ed28451afad352840d7a00cc2082",
+      "bytes": 480708
+    },
+    {
+      "name": "masque_hibou",
+      "plan_pose": [
+        -2.55,
+        1.67,
+        -1.15,
+        -3.1,
+        1.46,
+        -2.45,
+        36,
+        0
+      ],
+      "image": "e00236-v5-masque_hibou.png",
+      "seconds": 16.301042086999587,
+      "sha256": "dad17597618a9ce8f366176629da36b3f23d12e1f53195b5c472b0cf980c460c",
+      "bytes": 475498
+    },
+    {
+      "name": "masque_feuille",
+      "plan_pose": [
+        -1.52,
+        1.67,
+        -1.15,
+        -2.07,
+        1.46,
+        -2.45,
+        36,
+        0
+      ],
+      "image": "e00236-v5-masque_feuille.png",
+      "seconds": 17.339258784000776,
+      "sha256": "97cb547f3a85b007e12df28fa3c1aa7e5ec8c0977ffe7edff8a59fe665ab796b",
+      "bytes": 497124
+    },
+    {
+      "name": "brut_detail",
+      "plan_pose": [
+        2.32,
+        1.67,
+        -1.61,
+        2.32,
+        1.42,
+        -3.08,
+        38,
+        0
+      ],
+      "image": "e00236-v5-brut_detail.png",
+      "seconds": 14.517103254000176,
+      "sha256": "0fdc2cf934072f5935a631e1eb4e0b68cc6ee327daa9459f3a00aa05dc1513ad",
+      "bytes": 466772
+    },
+    {
+      "name": "logis_general",
+      "plan_pose": [
+        0,
+        5.534068323,
+        -1.9,
+        -3.3,
+        4.7440683230000005,
+        -3.18,
+        73,
+        1
+      ],
+      "image": "e00236-v5-logis_general.png",
+      "seconds": 13.914223927999046,
+      "sha256": "827952c812cb8c3d525185db92c433783a404f6c4c485467ade539710ad71b4f",
+      "bytes": 515979
+    }
+  ]
+}
