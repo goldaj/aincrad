@@ -1,0 +1,99 @@
+{
+  "art_qa": false,
+  "candidate_registered": false,
+  "complete_archives": [
+    "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117"
+  ],
+  "keys": [
+    "e15569",
+    "e17999"
+  ],
+  "manifest_sha256": "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea",
+  "members": [
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "docs/atelier/001/e15569.md",
+      "bytes": 5431,
+      "member": "docs/atelier/001/e15569.md",
+      "sha256": "cb12475d32910e589bd6cd2ce9389a4ebca86de4b2a3bd447889fa1f1f28a9b4"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "docs/atelier/001/e17999.md",
+      "bytes": 5198,
+      "member": "docs/atelier/001/e17999.md",
+      "sha256": "353a5ed8358997ff467cf8b31f03f1b4004cdea6c36ba5af879655cf5c1208fa"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": null,
+      "bytes": 25148,
+      "member": "handoff/checkpoint.json",
+      "sha256": "c9ffc1747765d68dfcd32cdaf5f9ef5e1c7a5cdca289d44fe38e6c19f1964bee"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "jeu/art/interieurs_001/e15569.glb",
+      "bytes": 7026248,
+      "member": "jeu/art/interieurs_001/e15569.glb",
+      "sha256": "f72bfc754c5cd37372a372ea614923ba10fc831355e17c6aca3e305232495e14"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "jeu/art/interieurs_001/e17999.glb",
+      "bytes": 6504456,
+      "member": "jeu/art/interieurs_001/e17999.glb",
+      "sha256": "cbb7207a85b134d5cf96dd8f6f43fd81c01d55712bb322e6bc24a932244ea9ab"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "jeu/monde/interieurs_001_additions/e15569.json",
+      "bytes": 19991,
+      "member": "jeu/monde/interieurs_001_additions/e15569.json",
+      "sha256": "b4525af21ba7e8847e7aded71b730abbb5b408f02b6241c953995ff9dc9ff7ef"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "jeu/monde/interieurs_001_additions/e17999.json",
+      "bytes": 20032,
+      "member": "jeu/monde/interieurs_001_additions/e17999.json",
+      "sha256": "b3efa50ef96e9b8c8b9b62fdf6d1789c0cfa200e34abd7e612f08e54f722d306"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "outils/plateau/interieur_e15569.py",
+      "bytes": 3744,
+      "member": "outils/plateau/interieur_e15569.py",
+      "sha256": "edcde1b9bf8d99058c0f2ff29d1b0077a2eee38ee5051c6f5cd1689c49b3e271"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "outils/plateau/interieur_e17999.py",
+      "bytes": 3748,
+      "member": "outils/plateau/interieur_e17999.py",
+      "sha256": "4a9e234e7bb240af674a8d867ebdc2abaac4216c178fca1e7faed631fdc42fa1"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "sources/plateau/E15569.blend",
+      "bytes": 998314,
+      "member": "sources/plateau/E15569.blend",
+      "sha256": "88adea15e16b03b3a11d9ad372fa08bb3a905a9eee75556a873641ecec289fbc"
+    },
+    {
+      "archive_sha256": "eecb458c455eb7888134db0e98fc09c9dd904f9b19d86e15a1370daad2f1a117",
+      "artifact": "sources/plateau/E17999.blend",
+      "bytes": 947880,
+      "member": "sources/plateau/E17999.blend",
+      "sha256": "3416bfba725487dff58e724451b5bc4357e0d5ce79b0ebfcfad1e23174aef846"
+    }
+  ],
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "reservation_pin": "fb8c65df07b5c1200ac1b446f415d28d7ae24aac",
+  "reservation_sha256": "6c46684644eab6636f3c2b3fd42e8335df233857bf809100f5530d79eeb11064",
+  "schema": "aincrad.authored-stock-archive-check/2",
+  "scope": "all files in required ZIP archives; selected exact five address paths; pinned historical reservation only",
+  "selected_artifacts": 10
+}
