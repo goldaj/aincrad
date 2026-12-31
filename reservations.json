@@ -1284,6 +1284,20 @@
       "pin": "6933aaa25cae968d725eebb0b49c7c05f4448a0e",
       "status": "candidate"
     },
+    "e00198": {
+      "history": [
+        {
+          "nonce": "c07321294d9045f79d13a36befaaa101",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Logis original du couple, E00198 Cite2, habitat domestique non iconique, foyer et vie partagee; registre avant generation",
+          "utc_ns": 1798724805966036400
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00224": {
       "history": [
         {
