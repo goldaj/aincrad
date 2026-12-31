@@ -165,8 +165,9 @@ def finition_marque(m):
     for k,c in enumerate((PRUNE,LIN,BLEU)):
         with m.repere(.78,.93+.046*k,.24,.08*(k-1)):
             m.taille_douce((0,0,0),(.54,.043,.35),c,ÉTOFFE,coupe=.020)
-    for i,(x,z) in enumerate(((.30,-.24),(.64,-.18),(.94,-.24))):
+    for i,(x,z) in enumerate(((.30,-.24),)):
         m.fut((x,.91,z),(x,1.05+.013*i,z),.076,.065,VERT if i==0 else MIEL,GRÈS,14)
+    with m.repere(.87,.914,-.25):outils_placage(m)
     with m.repere(.17,.921,.25,.24):
         m.taille_douce((0,.033,0),(.21,.066,.094),NOIX,BOIS,coupe=.02)
         for k in range(9):m.poutre((-.09+k*.022,0,0),(-.09+k*.022,-.025,.024),.014,LIN,ÉTOFFE)
@@ -236,6 +237,92 @@ def console_finie(m):
             for k in range(8):
                 m.fut((-.09+k*.025,0,0),(-.09+k*.025,-.025,.03),.014,.010,LIN,ÉTOFFE,6)
     m.taille_douce((.72,1.21,.25),(.38,.034,.22),PRUNE,ÉTOFFE,coupe=.012)
+def casier_essences(m):
+    # Stockage haut : tiroirs bas, placages minces verticaux, arcs préformés.
+    for x in (-1.20,1.20):
+        m.taille_douce((x,1.28,0),(.16,2.56,.82),CHENE,BOIS,coupe=.035)
+    m.bloc((0,1.23,-.36),(2.28,2.41,.08),NOIX,BOIS)
+    m.taille_douce((0,.10,0),(2.61,.20,.88),FONCE,BOIS,coupe=.036)
+    for j in range(2):
+        for i in range(3):
+            x=(i-1)*.76;y=.30+j*.34
+            m.taille_douce((x,y,.39),(.70,.30,.065),(ERABLE,MIEL,CHENE)[i],BOIS,coupe=.023)
+            m.bloc((x,y+.055,.427),(.22,.045,.02),FONCE,BOIS)
+            m.disque(x,y-.05,.436,.034,LAIT,LAITON,10,.020)
+    for y in (.81,1.65,2.46):m.taille_douce((0,y,0),(2.58,.12,.87),MIEL,BOIS,coupe=.024)
+    for i in range(12):
+        with m.repere(-1.04+i*.181,.88,0,.03*(i%3-1)):
+            m.taille_douce((0,.32,0),(.13,.63,.63),(ERABLE,MIEL,CHENE,NOIX)[i%4],BOIS,coupe=.012)
+            m.courbe([(-.03,.04,.32),(.03,.32,.32),(-.035,.60,.32)],.006,NOIX,BOIS,5)
+    for i in range(4):
+        x=(i-1.5)*.51
+        m.courbe([(x+.21*cos(a*pi/12),1.73+.43*sin(a*pi/12),.05+.042*i) for a in range(13)],.037,ERABLE if i%2 else CHENE,BOIS,7)
+        m.poutre((x-.21,1.73,.05+.042*i),(x-.21,1.97,.05+.042*i),.040,CHENE,BOIS)
+        m.poutre((x+.21,1.73,.05+.042*i),(x+.21,1.97,.05+.042*i),.040,CHENE,BOIS)
+def tabouret_salon(m):
+    for x in (-.34,.34):
+        for z in (-.28,.28):pied_cambrure(m,x,z,-1 if x<0 else 1,.42)
+    m.taille_douce((0,.44,0),(.91,.13,.78),NOIX,BOIS,coupe=.039)
+    m.taille_douce((0,.56,0),(.83,.14,.72),PRUNE,ÉTOFFE,coupe=.054)
+    for i in range(3):m.courbe([((i-1)*.22,.63,-.26),((i-1)*.22,.63,0),((i-1)*.22,.63,.26)],.008,LIN,ÉTOFFE,6)
+def chevet(m):
+    for x in (-.28,.28):
+        for z in (-.27,.27):pied_cambrure(m,x,z,1 if x>0 else -1,.34)
+    m.taille_douce((0,.49,0),(.76,.38,.72),NOIX,BOIS,coupe=.032)
+    m.taille_douce((0,.70,0),(.80,.11,.80),ERABLE,BOIS,coupe=.041)
+    m.taille_douce((0,.50,.383),(.65,.24,.046),MIEL,BOIS,coupe=.018)
+    losange_boiserie(m,0,.50,.413,.48,.19,ERABLE,CHENE)
+    m.disque(0,.50,.432,.03,LAIT,LAITON,12,.022)
+    m.fut((-.19,.76,0),(-.19,.81,0),.15,.15,NOIX,BOIS,18)
+    m.fut((-.19,.81,0),(-.19,1.11,0),.042,.039,LAIT,LAITON,14)
+    m.fut((-.19,1.10,0),(-.19,1.40,0),.19,.105,LIN,ÉTOFFE,18)
+    cercle(m,(-.19,1.10,0),(1,0,0),(0,0,1),.19,.014,MIEL,ÉTOFFE,20)
+    m.taille_douce((.22,.79,.05),(.28,.055,.25),PRUNE,BOIS,coupe=.013)
+    m.bloc((.22,.824,.162),(.20,.012,.017),LIN,BOIS)
+def coffre_linge(m):
+    m.taille_douce((0,.37,0),(1.38,.71,.79),CHENE,BOIS,coupe=.047)
+    m.taille_douce((0,.75,0),(1.42,.09,.83),ERABLE,BOIS,coupe=.039)
+    for x in (-.47,.47):
+        m.bloc((x,.39,.407),(.085,.65,.028),FONCE,FER)
+        m.bloc((x,.807,0),(.08,.025,.79),FONCE,FER)
+    for x in (-.2,.2):losange_boiserie(m,x,.39,.423,.30,.31,MIEL,ERABLE)
+    for i in range(3):m.taille_douce((-.13,.84+i*.065,0),(.67,.064,.47),LIN if i%2 else BLEU,ÉTOFFE,coupe=.026)
+def pupitre_commande(m):
+    for x in (-.66,.66):
+        for z in (-.32,.32):pied_cambrure(m,x,z,1 if x>0 else -1,.73)
+    m.taille_douce((0,.78,0),(1.67,.16,.91),NOIX,BOIS,coupe=.042)
+    m.bloc((0,.62,.39),(1.47,.16,.11),CHENE,BOIS)
+    m.taille_douce((-.35,.87,.05),(.60,.065,.37),ERABLE,BOIS,coupe=.024)
+    for i in range(5):m.bloc((-.35,.91,(i-2)*.056+.05),(.44,.008,.01),NOIX,BOIS)
+    for i in range(4):
+        with m.repere(.24+i*.15,.863,-.08,.12*(i-1)):
+            m.taille_douce((0,.02,0),(.12,.043,.44),(NOIX,ERABLE,MIEL,CHENE)[i],BOIS,coupe=.008)
+    m.fut((-.69,.87,-.21),(-.69,.99,-.21),.06,.049,ACIER,FER,12)
+    m.poutre((-.69,1.00,-.21),(-.62,1.16,-.02),.012,NOIX,BOIS)
+def outils_placage(m):
+    # Boîte d'outils distincte, râpes décoratives et chutes ; posée directement sur l'établi.
+    m.bloc((0,.026,0),(.60,.052,.32),NOIX,BOIS)
+    for s in (-1,1):
+        m.taille_douce((s*.285,.11,0),(.055,.18,.33),CHENE,BOIS,coupe=.01)
+        m.taille_douce((0,.11,s*.15),(.55,.18,.045),CHENE,BOIS,coupe=.01)
+    for i,x in enumerate((-.19,0,.19)):
+        m.fut((x,.09,-.10),(x,.09,.013),.028,.024,NOIX,BOIS,12)
+        m.bloc((x,.09,.078),(.048,.025,.14),ACIER,FER)
+        for j in range(7):m.bloc((x,.107,.026+j*.018),(.041,.009,.006),LAIT,LAITON)
+def panneau_echantillons(m):
+    m.taille_douce((0,0,0),(1.60,1.35,.10),NOIX,BOIS,coupe=.032)
+    for i in range(3):
+        for j in range(3):
+            x=(i-1)*.43;y=(j-1)*.39
+            m.taille_douce((x,y,.067),(.37,.32,.045),(ERABLE,CHENE,MIEL)[(i+j)%3],BOIS,coupe=.018)
+            losange_boiserie(m,x,y,.091,.25,.20,MIEL,NOIX)
+def panneau_echantillons_haut(m):
+    m.taille_douce((0,0,0),(.86,1.35,.10),NOIX,BOIS,coupe=.029)
+    for i in range(2):
+        for j in range(3):
+            x=(i-.5)*.36;y=(j-1)*.39
+            m.taille_douce((x,y,.067),(.31,.32,.045),(ERABLE,CHENE,MIEL)[(i+j)%3],BOIS,coupe=.018)
+            losange_boiserie(m,x,y,.091,.22,.20,MIEL,NOIX)
 def tapis_losanges(m,x,y,z,w,l):
     m.taille_douce((x,y+.017,z),(w,.031,l),BLEU,ÉTOFFE,coupe=.012)
     for s in (-1,1):m.bloc((x+s*(w*.5-.07),y+.036,z),(.045,.007,l-.10),LIN,ÉTOFFE)
@@ -302,6 +389,12 @@ def construire():
         with m.repere(-5.96,.07+j*.11,-1.01,.018*(j-1)):
             m.taille_douce((0,0,0),(.66,.10,.48),ERABLE if j%2 else NOIX,BOIS,coupe=.018)
     d.bloc((-5.96,.27,-1.01),(.69,.54,.51))
+    # Commandes clients en façade, coin salon habité, échantillons articulés à la boiserie.
+    d.serie("PupitreCommande",(5.97,0,-1.10),0,pupitre_commande)
+    d.bloc((5.97,.57,-1.10),(1.72,1.14,.94));d.repere("Commande",4.55,-1.10)
+    d.serie("TabouretSalon",(4.03,0,-2.15),0,tabouret_salon)
+    d.bloc((4.03,.33,-2.15),(.94,.66,.81))
+    d.serie("PanneauEchantillons",(7.23,1.82,-5.57),pi/2,panneau_echantillons)
     # Étage : console de finition, établi, lit et salon discret, sans encombrer les retours de rampe.
     d.serie("ConsoleCires",(-5.97,H,-3.85),-pi/2,console_finie)
     d.bloc((-5.97,H+.70,-3.85),(.90,1.40,2.08));d.repere("Cires et placages",-4.48,-3.85,H)
@@ -309,10 +402,17 @@ def construire():
     d.bloc((-1.38,H+.65,-3.29),(2.94,1.30,1.35));d.repere("Finition",-1.38,-1.87,H)
     d.serie("LitPanneaux",(5.22,H,-3.12),0,lit_panneaux)
     d.bloc((5.22,H+.76,-3.12),(1.78,1.52,2.37));d.repere("Logis",3.77,-3.12,H)
-    d.serie("ArmoireArchee",(6.02,H,-6.03),pi/2,armoire_archee)
+    d.serie("CasierEssences",(6.02,H,-6.03),pi/2,casier_essences)
     d.bloc((6.02,H+1.44,-6.03),(.96,2.88,2.80));d.repere("Réserve",4.56,-6.03,H)
     d.serie("TableEtoilee",(1.93,H,-5.59),-.18,table_marqueterie)
     d.bloc((1.93,H+.46,-5.59),(1.33,.92,1.33))
+    d.serie("Chevet",(6.63,H,-3.98),0,chevet)
+    d.bloc((6.63,H+.70,-3.98),(.84,1.40,.84));d.repere("Chevet",6.63,-2.69,H)
+    d.serie("CoffreLinge",(-5.84,H,-1.15),0,coffre_linge)
+    d.bloc((-5.84,H+.55,-1.15),(1.46,1.10,.88));d.repere("Linge",-4.67,-1.15,H)
+    d.serie("TabouretSalon",(.13,H,-5.20),0,tabouret_salon)
+    d.bloc((.13,H+.33,-5.20),(.94,.66,.81));d.repere("Pause",.13,-4.25,H)
+    d.serie("PanneauEchantillonsHaut",(-1.63,H+1.50,-.40),pi,panneau_echantillons_haut)
     tapis_losanges(d.lot("TapisLogis"),3.64,H,-3.22,1.22,2.56)
     for y,ceil,poses in ((0,H-.27,((-3.9,-2.55,1.32),(-1.0,-4.38,1.88),(4.36,-3.64,1.47),(0,-6.57,1.08))),
                           (H,H+U-.25,((-3.64,-3.12,1.63),(1.63,-3.1,1.17),(4.62,-5.54,1.31)))):
@@ -321,13 +421,17 @@ def construire():
     d.vue("armoire",(-4.30,1.67,-3.05),(-6.07,1.50,-3.11),60)
     d.vue("assemblage",(-1.12,1.67,-2.43),(-1.12,1.03,-4.23),60)
     d.vue("reserve_bois",(-4.28,1.67,-6.58),(-6.17,1.28,-6.76),58)
-    d.vue("salon",(3.17,1.67,-2.80),(5.65,.90,-3.54),62)
+    d.vue("salon",(3.17,1.67,-2.80),(5.65,.90,-3.54),66)
     d.vue("marqueterie",(2.75,1.67,-5.19),(4.22,.79,-5.51),55)
     d.vue("contrechamp",(0,1.67,-6.03),(2.54,1.22,-3.04),70)
     d.vue("cires",(-4.20,H+1.67,-3.77),(-5.97,H+.98,-3.85),58,1)
     d.vue("finition",(-1.38,H+1.67,-5.12),(-1.38,H+1.04,-3.29),58,1)
     d.vue("logis",(2.48,H+1.67,-3.32),(5.22,H+.96,-3.12),62,1)
     d.vue("reserve",(4.08,H+1.67,-5.85),(6.02,H+1.45,-6.03),58,1)
+    d.vue("commande",(4.55,1.67,-1.10),(5.97,.96,-1.10),63)
+    d.vue("chevet",(6.63,H+1.67,-2.69),(6.63,H+.50,-3.60),61,1)
+    d.vue("linge",(-4.67,H+1.67,-1.15),(-5.84,H+.86,-1.15),61,1)
+    d.vue("pause",(.13,H+1.67,-4.25),(.98,H+.68,-5.38),68,1)
     d.plan["vues"]["montee"][0]=-4.37-.936;d.plan["vues"]["descente"][0]=4.37+.966
     d.plan["parcours"]=[[0,-2.18],[-1.12,-2.93],[-4.65,-3.11],[-4.45,-5.22],[-4.79,-6.76],[-2.0,-6.43],[2.89,-5.51],[3.97,-3.54],[2.3,-2.03],[.96,-2.25],[.96,-5.65],[0,-7.34],[-5.306,-7.34],[-5.306,-8.60],[-4.37,-8.60],
         [4.37,-8.60,H],[5.336,-8.60,H],[5.336,-7.80,H],[4.56,-7.80,H],[4.56,-6.03,H],[3.77,-3.12,H],[1.0,-3.15,H],[.94,-1.87,H],[-1.38,-1.87,H],[-3.60,-1.87,H],[-3.60,-3.85,H],[-4.48,-3.85,H],[-4.48,-5.56,H],[-2.90,-6.15,H],[-1.40,-6.65,H],[.75,-6.96,H],[2.83,-6.78,H],[4.80,-7.03,H],[4.80,-7.43,H],[5.336,-7.80,H],[5.336,-8.60,H],[4.37,-8.60,H],[-4.37,-8.60],[-5.306,-8.60],[-5.306,-7.34],[-4.79,-6.76],[-4.45,-5.22],[-4.65,-3.11],[-1.12,-2.93],[0,-1.31]]
