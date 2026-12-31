@@ -71,4 +71,15 @@ class Preflight(unittest.TestCase):
         plan['murs'].append(plan['murs'][0][:]);self.assertFalse(pre.posed_bounds(plan,GLB(),set())[0]['unique'])
         plan['murs']=[[4,7,4,4,2,2]];self.assertFalse(pre.posed_bounds(plan,GLB(),set())[0]['unique'])
 
+    def test_domain_l_r(self):
+        with tempfile.TemporaryDirectory() as t:
+            r=Path(t)/'stage'
+            for k,ident in [('l0001',300001),('r1217',201217)]:
+                plan={'format':'aincrad.interieur/1','id':ident,'parcours':[[]],'stations':[[]],'murs':[[]],'pieces':[[]],'volees':[[]],'series':{'m':[]},'vues':{'v':[]}}
+                for name,data in [(f'jeu/monde/interieurs_001_additions/{k}.json',(json.dumps(plan)+'\n').encode()),(f'jeu/art/interieurs_001/{k}.glb',b'x'),(f'outils/plateau/interieur_{k}.py',b'pass\n'),(f'sources/plateau/{k.upper()}.blend',b'x')]:
+                    f=r/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(data)
+                self.assertEqual(pre.paths(r,k)[1]['id'],ident)
+                f=r/f'jeu/monde/interieurs_001_additions/{k}.json'; plan['id']=100001;f.write_bytes((json.dumps(plan)+'\n').encode())
+                with self.assertRaises(ValueError):pre.paths(r,k)
+
 if __name__=='__main__':unittest.main()

@@ -58,7 +58,9 @@ def unique_output(stage,sortie):
 
 
 def paths(stage,key):
-    if not re.fullmatch(r"e[0-9]{5}",key) or int(key[1:])==0:raise ValueError("Ordinary Cite candidate key required")
+    if re.fullmatch(r"e[0-9]{5}",key) and int(key[1:])>0:expected=100000+int(key[1:])
+    elif re.fullmatch(r"[rl][0-9]{4}",key):expected=(200000 if key[0]=="r" else 300000)+int(key[1:])
+    else:raise ValueError("Ordinary E/R/L candidate key required")
     root=Path(stage).resolve()
     files={"plan":root/f"jeu/monde/interieurs_001_additions/{key}.json",
            "glb":root/f"jeu/art/interieurs_001/{key}.glb",
@@ -72,7 +74,7 @@ def paths(stage,key):
         raw.decode("utf-8")
     compile(files["recipe"].read_text("utf-8"),str(files["recipe"]),"exec")
     p=read(files["plan"])
-    if p.get("format")!="aincrad.interieur/1" or p.get("id")!=100000+int(key[1:]):raise ValueError("Wrong format or id")
+    if p.get("format")!="aincrad.interieur/1" or p.get("id")!=expected:raise ValueError("Wrong format or id")
     if p.get("annexes"):raise ValueError("Preflight covers single-bank ordinary candidates only")
     for f in ("parcours","stations","murs","pieces","volees"):
         if not isinstance(p.get(f),list) or not p[f]:raise ValueError(f"Required plan list {f}")

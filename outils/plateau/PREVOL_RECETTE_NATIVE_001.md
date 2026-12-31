@@ -28,7 +28,7 @@ n'est jamais découvert/exécuté automatiquement.
 ## Contrôles
 
 - Contrat JSON ID, source Python UTF8 LF compilable et quatre artefacts exacts
-  (GLB, plan, recette, .blend). Portée actuelle : Cite E ordinaire, mono-banque,
+  (GLB, plan, recette, .blend). Portée actuelle : adresses ordinaires E/R/L, mono-banque,
   avec volées horizontales sur X. Hors de ce domaine le prévol refuse.
 - Parcours échantillonné AABB .225 m (ancien proxy) et masque rectangulaire
   **analytique** .53 m sur volées. Seuls prolongements axiaux et courts du pied
@@ -86,3 +86,7 @@ Cette démonstration porte sur deux maisons réelles, pas sur l'intégralité de
 adresses ni sur l'expérience joueur. Toute révision de géométrie, de plan,
 d'outil ou de focus impose un nouveau reçu. Les pièces brutes de chaque
 exécution restent localement disponibles et sont identifiées par leur SHA.
+
+### Extension du domaine R/L
+
+Les clés R et L portent leurs propres plages d'identifiants (200000+n ou 300000+n); elles ne sont jamais confondues avec E, ni n=0 refusé dans ces deux familles. Nouveau contrôle unitaire positif/négatif. E03468 Rue5 et L0001 Logette3 ont réellement exécuté la version étendue : 0 flag tous deux, 26,51 s / 41,27 s somme processus externes, E : 14 appuis/38 poses, L : 13 appuis/42 poses, 9 modèles et 14 vues chacun, SHA réexport identique. Ce ne sont pas des validations jeu. Preuves hashées dans fichiers de données et fiches des deux candidats. Les résultats E404/E476 référencent la version précédente exacte, qui est conservée dans son commit.
