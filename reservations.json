@@ -1548,6 +1548,20 @@
       "pin": "09f2065409092fba4a4602abd320688d8eeaa156",
       "status": "candidate"
     },
+    "e00245": {
+      "history": [
+        {
+          "nonce": "b0fd5fd610a2480a80ea91a1ca101e3a",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Atelier fictif de champignons decoratifs et de cueillette, culture imaginee non canonique, espace artisanal distinct",
+          "utc_ns": 1798731283366263500
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00283": {
       "history": [
         {
