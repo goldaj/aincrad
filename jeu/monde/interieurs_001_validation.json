@@ -545,6 +545,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-collectionneurs-des-sentiers-e00191--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "77ff98a5294751d8b7814bc32fd4261c72818b3148349c98a8c40946d82d2eec"
+    },
+    "E00189": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00189.glb": "dab6971b562c09b6103e19d904bd0b327f6477d584b6699c627d8af662cf53c7"
+      },
+      "preuve": "docs/plateau/essais.md#foyer-des-relèves-e00189--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "63dbd86f34204517f44a6b370ba93ab82de3f9f097bd44182ee2aa5fd8114b21"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

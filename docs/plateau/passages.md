@@ -1396,3 +1396,7 @@ Adresse originale 300006, intérieur non canonique, carte indépendante, accès 
 ### Maison des collectionneurs des sentiers (E00191) — 31 décembre 2026
 
 Adresse originale 100191, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00191.md) et [recette finale](essais.md#maison-des-collectionneurs-des-sentiers-e00191--contrôle-final-du-31-décembre-2026).
+
+### Foyer des relèves (E00189) — 31 décembre 2026
+
+Adresse originale 100189, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00189.md) et [recette finale](essais.md#foyer-des-relèves-e00189--contrôle-final-du-31-décembre-2026).
