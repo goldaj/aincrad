@@ -222,7 +222,7 @@ def lit_niche(m):
     for s in (-1,1):
         for z in (-1.02,1.02):
             m.taille_douce((s*.69,1.16,z),(.13,2.32,.13),CHENE,BOIS,coupe=.021)
-            m.boule((s*.69,2.36,z),(.156,.18,.156),BRONZE,BOIS,12,5)
+            m.boule((s*.69,2.36,z),(.083,.104,.083),BRONZE,BOIS,12,5)
         m.poutre((s*.69,2.26,-1.02),(s*.69,2.26,1.02),.069,CHENE)
     for z in (-1.02,1.02):
         m.poutre((-.69,2.26,z),(.69,2.26,z),.069,CHENE)
@@ -233,7 +233,7 @@ def lit_niche(m):
         z=-.33+j*.14
         m.bloc((0,.751,z),(1.36,.006,.02),SABLE,ÉTOFFE)
     for s in (-1,1):
-        m.boule((s*.32,.72,-.68),(.48,.25,.40),IVOIRE,ÉTOFFE,12,6)
+        m.taille_douce((s*.30,.685,-.60),(.50,.19,.38),IVOIRE,ÉTOFFE,coupe=.069)
     for z in (-1.02,1.02):
         for s in (-1,1):
             for i in range(9):
@@ -252,6 +252,54 @@ def armoire_logis(m):
             m.taille_douce((s*.41,y,.35),(.77,.21,.067),CHENE,BOIS,coupe=.016)
             m.disque(s*.41,y,.401,.038,BRONZE,LAITON,10,.02)
     m.taille_douce((0,2.26,0),(1.78,.13,.72),CHENE,BOIS,coupe=.032)
+
+def panneau_ferrures(m):
+    # Meuble de presentation bas ancre au sol; ferrures et poignets domestiques.
+    for x in (-1.10,1.10):
+        m.taille_douce((x,.91,0),(.16,1.82,.58),CHENE,BOIS,coupe=.022)
+        m.taille_douce((x,.11,0),(.28,.22,.69),NOIR,BOIS,coupe=.025)
+    m.bloc((0,1.03,-.25),(2.12,1.51,.10),ARDOISE,BOIS)
+    m.taille_douce((0,.48,0),(2.40,.13,.61),CHENE,BOIS,coupe=.033)
+    m.taille_douce((0,1.76,0),(2.40,.12,.61),CHENE,BOIS,coupe=.033)
+    for j in range(5):
+        x=(j-2)*.40
+        m.taille_douce((x,1.17,-.16),(.30,.14,.08),FER_NOIR,FER,coupe=.018)
+        for s in (-1,1):m.disque(x+s*.10,1.17,-.107,.023,BRONZE,LAITON,10,.014)
+        m.courbe([(x-.10,1.19,-.10),(x-.10,1.08,-.035),(x,1.02,.010),(x+.10,1.08,-.035),(x+.10,1.19,-.10)],.023,FER_CLAIR,FER,6)
+        m.taille_douce((x,.55,0),(.33,.10,.41),BRIQUE,GRÈS,coupe=.024)
+        cercle(m,(x,.622,0),(1,0,0),(0,0,1),.115,.022,BRONZE,LAITON,16)
+    for j in range(3):
+        x=(j-1)*.52
+        m.poutre((x,1.5,-.10),(x,1.21,.05),.036,FER_NOIR,FER)
+        m.taille_douce((x,1.48,-.11),(.19,.12,.10),BRONZE,LAITON,coupe=.023)
+def buffet_logis(m):
+    # Vaisselle, paniers et pots a usage domestique, rangement ouvert.
+    for x in (-.96,.96):
+        m.taille_douce((x,.51,0),(.14,1.01,.60),CHENE,BOIS,coupe=.029)
+    m.taille_douce((0,.94,0),(2.15,.16,.68),CHENE,BOIS,coupe=.045)
+    m.bloc((0,.49,-.27),(1.93,.80,.07),PRUNE,BOIS)
+    for j in range(3):
+        x=(j-1)*.64
+        m.taille_douce((x,.47,.30),(.56,.63,.055),CHENE,BOIS,coupe=.023)
+        cercle(m,(x,.52,.345),(1,0,0),(0,1,0),.051,.014,BRONZE,LAITON,12)
+    for j,x in enumerate((-.66,-.16,.52)):
+        h=.27+j*.08;r=.16+.03*(j%2)
+        m.fut((x,1.027,0),(x,1.07,0),r*.75,r*.90,SABLE,ÉMAIL,16)
+        m.fut((x,1.07,0),(x,1.027+h,0),r*.90,r*.72,(IVOIRE,PRUNE,SABLE)[j],ÉMAIL,16)
+        cercle(m,(x,1.027+h,0),(1,0,0),(0,0,1),r*.72,.019,BRONZE,ÉMAIL,18)
+    for j in range(4):
+        m.taille_douce((.82,1.04+j*.04,.17),(.33,.04,.32),PRUNE if j%2 else IVOIRE,ÉTOFFE,coupe=.018)
+def chevet_logis(m):
+    for x in (-.26,.26):
+        for z in (-.23,.23):m.poutre((x,.025,z),(x,.59,z),.085,CHENE,BOIS)
+    m.taille_douce((0,.58,0),(.71,.13,.61),CHENE,BOIS,coupe=.037)
+    m.taille_douce((0,.37,0),(.63,.20,.53),SABLE,BOIS,coupe=.024)
+    m.disque(0,.37,.283,.045,BRONZE,LAITON,12,.02)
+    m.taille_douce((-.13,.68,.01),(.22,.07,.29),PRUNE,BOIS,coupe=.018)
+    m.bloc((-.13,.716,.01),(.18,.014,.26),IVOIRE,BOIS)
+    m.fut((.20,.652,-.08),(.20,.84,-.08),.065,.047,BRONZE,LAITON,14)
+    m.fut((.20,.84,-.08),(.20,.88,-.08),.10,.10,FER_NOIR,FER,16)
+    m.taille_douce((.20,.935,-.08),(.069,.11,.069),IVOIRE,ÉMAIL,coupe=.018)
 
 def croisee_atelier(m,w,h,typ,ton,ep):
     croisee(m,w,h,"vue",ton,ep)
@@ -279,7 +327,7 @@ def construire():
                     res.append(huis(0,2.301433355,2.937622682,ferme=True,couleur="a13d39",modele="PorteFoyer"))
                     continue
                 ferme=(i+4*4+j*5+niveau*3)%11==3
-                typ="clos" if ferme else (("depoli_chaud" if j in (1,3) else "jour") if niveau==0 else "jour")
+                typ="clos" if ferme else (("depoli_chaud" if j in (1,3) else "jour") if niveau==0 else ("depoli_chaud" if j in (1,3) else "jour"))
                 res.append(BaieAtelier(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,(1.376 if niveau else 1.481)*fy,typ,f"Foyer{niveau}{int(j%2)}"+typ.title().replace("_",""),"a13d39"))
             return res
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,16.945066827,sx),ton=col,lambris=lambris,bois=CHENE)
@@ -307,6 +355,11 @@ def construire():
     d.serie("RatelierCasseroles",(6.56,0,-6.93),pi/2,rack)
     d.bloc((6.56,1.24,-6.93),(.68,2.49,2.69))
     d.repere("Ustensiles",5.05,-6.93)
+    d.serie("PanneauFerrures",(1.48,0,-8.05),0,panneau_ferrures)
+    d.bloc((1.48,.93,-8.05),(2.45,1.86,.70));d.repere("Poignees et ferrures",1.48,-6.95)
+    # Liaison scenographique courbe, non fonctionnelle, le long du mur.
+    m=d.lot("LiaisonDecorSoufflet")
+    m.courbe([(-6.60,1.10,-3.27),(-6.60,1.10,-3.49),(-6.64,.98,-3.76),(-6.66,.97,-4.04)],.055,FER_NOIR,FER,10)
     # Zone de travail sombre, petit pavement de braises/terre cuite sans collision.
     m=d.lot("PavageFoyer")
     for j in range(5):
@@ -328,6 +381,12 @@ def construire():
     d.serie("BancFoyer",(3.43,H,-5.22),pi,banc_logis)
     d.bloc((3.43,H+.34,-5.22),(1.4,.68,.53))
     d.repere("Table du logis",1.94,-3.47,H)
+    d.serie("BuffetLogis",(6.54,H,-3.50),pi/2,buffet_logis)
+    d.bloc((6.54,H+.73,-3.50),(.72,1.46,2.18));d.repere("Vaisselle",5.17,-3.50,H)
+    d.serie("ChevetLogis",(-6.65,H,-1.16),0,chevet_logis)
+    d.bloc((-6.65,H+.53,-1.16),(.73,1.06,.64));d.repere("Chevet",-5.45,-1.16,H)
+    d.serie("BuffetLogis",(1.52,H,-1.05),pi,buffet_logis)
+    d.bloc((1.52,H+.73,-1.05),(2.18,1.46,.72));d.repere("Linge",1.52,-2.03,H)
     # Descente de lit à losanges, distincte des tapis de l'autre maison.
     tapis=d.lot("NatteAlcove")
     tapis.taille_douce((-4.44,H+.018,-2.54),(.65,.034,1.83),SABLE,ÉTOFFE,coupe=.012)
@@ -336,6 +395,13 @@ def construire():
         for s in (-1,1):
             tapis.poutre((-4.44,H+.04,z-.12),(-4.44+s*.19,H+.04,z),.012,PRUNE,ÉTOFFE)
             tapis.poutre((-4.44+s*.19,H+.04,z),(-4.44,H+.04,z+.12),.012,PRUNE,ÉTOFFE)
+    tapis=d.lot("TapisRepas")
+    tapis.taille_douce((3.43,H+.018,-3.47),(3.98,.034,4.21),PRUNE,ÉTOFFE,coupe=.025)
+    for s in (-1,1):tapis.bloc((3.43+s*1.88,H+.039,-3.47),(.045,.009,3.98),SABLE,ÉTOFFE)
+    for i in range(12):
+        zz=-5.31+i*.336
+        for j in range(3):
+            x=3.43+(j-1)*1.12;tapis.face([(x-.17,H+.043,zz),(x,H+.043,zz+.12),(x+.17,H+.043,zz),(x,H+.043,zz-.12)],SABLE if i%2 else ROUGE,ÉTOFFE)
     for y,ceiling in ((0,H-.28),(H,H+ETAGE-.20)):
         for j,(x,z) in enumerate(((-2.83,-2.18),(3.98,-3.44),(-2.30,-6.82),(3.83,-7.72))):
             suspension(d,x,z,ceiling-.53,ceiling,taille=.49,teinte=("ffd28a" if y==0 else "ffebbe"),niveau=((.95,1.58,1.11,1.30)[j] if y==0 else (1.12,1.63,.93,1.21)[j]),rayon=5.0)
@@ -345,10 +411,14 @@ def construire():
     d.vue("soufflet",(-4.75,1.67,-2.62),(-6.28,1.10,-2.62),57)
     d.vue("etabli",(4.65,1.67,-3.78),(6.54,1.05,-3.74),62)
     d.vue("ustensiles",(4.62,1.67,-6.95),(6.56,1.64,-6.93),58)
-    d.vue("alcove",(-4.43,H+1.67,-3.63),(-5.71,H+.87,-2.65),59,1)
+    d.vue("alcove",(-4.43,H+1.67,-3.86),(-5.71,H+.95,-2.65),67,1)
     d.vue("reserve",(-5.09,H+1.67,-5.63),(-6.59,H+1.24,-5.63),57,1)
     d.vue("logis",(0.85,H+1.67,-3.61),(3.43,H+.91,-3.47),64,1)
-    d.plan["parcours"]=[[0,-3.0],[-.98,-4.1],[-.98,-2.65],[-4.20,-2.65],[-4.78,-2.62],[-4.94,-5.70],[0,-6.5],[5.05,-6.93],[5.02,-3.74],[1.0,-5.8],[0,-8.25],[-4.73,-8.25],[-4.73,-9.54],[-3.80,-9.54],[3.80,-9.54,H],[4.77,-9.54,H],[4.77,-8.18,H],[1.94,-6.33,H],[1.94,-3.47,H],[0,-5.06,H],[-4.42,-5.06,H],[-4.42,-2.65,H],[-4.42,-5.06,H],[-5.25,-5.63,H],[-4.42,-5.06,H],[0,-5.06,H],[1.94,-6.33,H],[4.77,-8.18,H],[4.77,-9.54,H],[3.80,-9.54,H],[-3.80,-9.54],[-4.73,-9.54],[-4.73,-8.25],[0,-8.25],[0,-1.35]]
+    d.vue("ferrures",(1.48,1.67,-6.95),(1.48,1.10,-8.05),62)
+    d.vue("vaisselle",(5.17,H+1.67,-3.50),(6.54,H+1.10,-3.50),61,1)
+    d.vue("linge",(1.52,H+1.67,-2.03),(1.52,H+1.08,-1.05),61,1)
+    d.vue("chevet",(-5.45,H+1.67,-1.16),(-6.65,H+.71,-1.16),63,1)
+    d.plan["parcours"]=[[0,-3.0],[-.98,-4.1],[-.98,-2.65],[-4.20,-2.65],[-4.78,-2.62],[-4.94,-5.70],[0,-6.5],[5.05,-6.93],[5.02,-3.74],[1.0,-5.8],[1.48,-6.95],[-.35,-6.95],[-.35,-8.25],[-4.73,-8.25],[-4.73,-9.54],[-3.80,-9.54],[3.80,-9.54,H],[4.77,-9.54,H],[4.77,-8.18,H],[1.94,-6.33,H],[1.94,-3.47,H],[1.52,-2.03,H],[1.94,-3.47,H],[0,-5.06,H],[-4.42,-5.06,H],[-4.42,-2.65,H],[-4.42,-1.16,H],[-5.45,-1.16,H],[-4.42,-1.16,H],[-4.42,-5.06,H],[-5.25,-5.63,H],[-4.42,-5.06,H],[0,-5.06,H],[1.94,-6.33,H],[4.92,-6.33,H],[5.17,-3.50,H],[4.92,-6.33,H],[4.77,-8.18,H],[4.77,-9.54,H],[3.80,-9.54,H],[-3.80,-9.54],[-4.73,-9.54],[-4.73,-8.25],[0,-8.25],[0,-1.35]]
     return d
 
 def main():
