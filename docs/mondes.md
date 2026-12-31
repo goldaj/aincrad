@@ -6,6 +6,8 @@ La série *Sword Art Online* visite plusieurs mondes. L’atlas cible les cent p
 
 **Le tome 22 signale lui-même la difficulté.** Dans la première section de [The Day After](sources/sao-22.md), une différence de terrain entre les deux châteaux pourrait modifier l’emplacement de la maison. Les deux états du texte lus en anglais concordent sur cette réserve. Elle n’établit aucun déplacement précis. Voir [D192](divergences.md#d192).
 
+Le [japonais de SAO 7 §1](sources/sao-22.md#contre-lecture-de-sao-7-dans-laperçu-sony--31-décembre-2026) ajoute un exemple concret : le foyer est placé à l'est dans le séjour du 22ᵉ du Nouvel Aincrad, distinct du foyer ouest décrit par Sugary Days pour le premier SAO. Le souvenir du porche et du siège d'Agil, eux, est explicitement rattaché à l'ancien château. Ne pas fusionner ces états.
+
 Le même volume contient un projet de pont vers le 100ᵉ du Nouvel Aincrad et une évocation de SAO depuis Serene Garden. [Les deux derniers récits](sources/sao-22.md#rainbow-bridge-et-sisters-prayer) ne fournissent aucune implantation supplémentaire pour le premier jeu dans les passages consultés.
 
 ## Règles d’attribution

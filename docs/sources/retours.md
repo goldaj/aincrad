@@ -10,6 +10,7 @@ Dans une même page, l’endroit d’où l’on raconte et le lieu dont on se so
 
 | Témoin japonais et repère | Détail trouvé | Traitement |
 |---|---|---|
+| [SAO 7, §1](https://ebookstore.sony.jp/title/10237006/id/LT000060776000574722/) | Souvenir de siège de repos à l'étage d'Agil et sur le porche de la maison forestière de l'ancien SAO. | Repères 050/022, sans position ou mesure ; le séjour et son poêle est décrit au présent ALO. [Contrôle](sao-22.md#contre-lecture-de-sao-7-dans-laperçu-sony--31-décembre-2026). |
 | [SAO 12](https://booklive.jp/product/index/title_id/382776/vol_no/012), chapitre 7, §1 | Le souvenir scolaire évoque les labyrinthes aux environs du 50ᵉ. | Un ordre de progression. Aucune adresse de tour à Algade. |
 | [SAO 17](https://booklive.jp/product/index/title_id/382776/vol_no/017), prise de parole sous le dôme | Le texte oppose des logements dans le château suspendu d’ALO aux villes du sol. | « Nouvel Aincrad » est explicite. La seule évocation d’un domicile ne fixe pas son étage. |
 | [SAO 21](https://booklive.jp/product/index/title_id/382776/vol_no/021), §2 | Maison du 22ᵉ en forêt, éclairage doré par la fenêtre, sortie au 45ᵉ mentionnée dans un message. La progression au 46ᵉ, la boutique à roue envisagée au 48ᵉ et le magasin d’Algade projeté au 50ᵉ sont distingués. | Ensemble situé dans ALO. L’architecture domestique offre une comparaison, sans réécrire les plans d’origine. L’allusion au 50ᵉ dans le tome 5 français reste un [écart à contrôler](../divergences.md#d109). |
