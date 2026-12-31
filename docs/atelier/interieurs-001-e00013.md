@@ -55,3 +55,7 @@ SHA256 GLB c61b39c60c54041e4658a7bd1c4730d62412d3ad731afe3b8b13ed7f6cdfce9f ; so
 L'occupant herboriste entre et se tourne vers l'ouverture du cabinet gauche, avec le cadre de feuilles sur la cloison et les tiroirs/ouvrage à portée du regard. Il poursuit vers séchoir/réserve puis séjour ; en haut les pots de la serre et les champignons indiquent les soins aux plantes. La vue entree vise maintenant (-6,22 ; 1,40 ; -2,65) et orientation_accueil 1,473038195781 rad. Cette orientation seule répond à la réserve de la revue, sans modification de l'accès ni des objets. À confirmer réellement par captures arrivée et entree. Au proxy exact capsule .31/H1,79 et marge .34, aucune station et uniquement les deux contacts du pied de volée (.2593).
 
 Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant 1513d8a8aebeee83edd4c4785f6bcf963924f3e3c79ea3111dda88499dc53c35, après cb05136a903195ebce1e4e5ead4d0aeec8a992629ac08ae8fb962a75bcb4c43d.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026) : 650/650, 44 nouvelles vues, 180.26 m à pied, régression E00023 172/172.

@@ -2780,3 +2780,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · R1217** — [Recette finale](../plateau/essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026) : 589/589, 44 nouvelles vues, 175.28 m à pied et régression E00024 152/152. Revue indépendante favorable.
 
 - **Assistant · E00023** — [Recette finale](../plateau/essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026) : 636/636, 50 nouvelles vues, 192.68 m à pied et régression R1217 162/162. Revue indépendante favorable.
+
+- **Assistant · E00013** — [Recette finale](../plateau/essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026) : 650/650, 44 nouvelles vues, 180.26 m à pied et régression E00023 172/172. Revue indépendante favorable.

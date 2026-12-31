@@ -1296,3 +1296,7 @@ Adresse originale 201217, intérieur non canonique, carte indépendante, accès 
 ### Ébénisterie des arches (E00023) — 31 décembre 2026
 
 Adresse originale 100023, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00023.md) et [recette finale](essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026).
+
+### Logis de l'herbier (E00013) — 31 décembre 2026
+
+Adresse originale 100013, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00013.md) et [recette finale](essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026).

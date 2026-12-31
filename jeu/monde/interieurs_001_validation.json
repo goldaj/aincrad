@@ -195,6 +195,20 @@
       },
       "preuve": "docs/plateau/essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "c375c6c5be3c12c41166754c8d5d7fa1ebd5b2354a7a3b8a9272206cbcbee75a"
+    },
+    "E00013": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00013.glb": "c61b39c60c54041e4658a7bd1c4730d62412d3ad731afe3b8b13ed7f6cdfce9f"
+      },
+      "preuve": "docs/plateau/essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "1fc408a6ce3cd968e419da37097d3e4c0256c022dfc05058c0f7a2cfb1404ec2"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
