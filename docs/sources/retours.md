@@ -261,3 +261,9 @@ Aucun média recopié, aucune cote ou géométrie nouvelle.
 - §74–200 : le vaste café proche d'une fenêtre est **Ginza**, monde réel (§93), et non une auberge du château. La courte allusion à Yg-city (§157) appartient à ALO. Les échanges sur les mondes virtuels et le rappel général de l'incident SAO n'établissent aucun nouveau lieu ni plan du premier château.
 
 [Registre](../lectures.md) · [Mondes](../mondes.md). **13 969 éléments ODT cumulés, 652 pages PDF locales.** Aucun fichier source copié ; pas de média, mesure, orientation, cote, tracé, note, choix ou modèle modifié. Suite §201–400.
+
+## Relecture séquentielle du témoin T5 — §201–400
+
+31 décembre 2026. **200 éléments non vides supplémentaires, 400/2 343**. §209/224 distinguent le pub et le parc doté d'une scène de SBC Gurokken (GGO) ; la règle de protection urbaine y est explicitement propre à GGO. §245 est une invitation au groupe de front d'Aincrad **dans ALO**. §350 donne deux niveaux de connaissance : origine de The Seed connue du narrateur et d'Agil, et explication généralement admise de la réapparition d'Aincrad à partir de l'ancien serveur, dans ALO. Ce n'est pas une garantie de copie identique des géométries ni des boss.
+
+§367–400 : le pont, la porte gardée, les eaux et les voies pavées appartiennent aux abords du Palais impérial de Tokyo (§371, §394) ; Asuna se souvient du château originel et de l'arbre d'ALO, sans scène spatiale nouvelle dans l'un ou l'autre. Aucun plan, localisation ou cote d'étage ne s'en déduit. [Mondes](../mondes.md) · [Registre](../lectures.md). **14 169 éléments ODT cumulés, 652 pages PDF locales.** Aucun fichier source copié ; pas de média, cote, tracé, note, choix ou modèle modifié. Suite §401–600.
