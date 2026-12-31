@@ -268,6 +268,68 @@ class BaieHarmonie(Baie):
     def poser(self,d,origine,a,ep):
         if not self.type.startswith("depoli"):return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage_harmonie,self.w,self.h,self.type,self.couleur,ep)
+def reserve_eclisses(m):
+    # Tiroirs bas, éclisses non montées, rouleaux et gabarits ; pas un clone du rayon de vente.
+    for x in (-1.68,1.68):m.taille_douce((x,1.55,0),(.15,3.10,.59),EBENE,BOIS,coupe=.025)
+    m.bloc((0,1.60,-.281),(3.38,2.88,.055),NUIT,BOIS)
+    for y in (.22,.80,1.62,2.44,3.08):m.taille_douce((0,y,0),(3.39,.11,.62),NOIX,BOIS,coupe=.028)
+    for j in range(2):
+        for i in range(4):
+            x=(i-1.5)*.81;y=.40+j*.21
+            m.taille_douce((x,y,.325),(.75,.18,.044),AMBRE if j else EPICEA,BOIS,coupe=.016);m.disque(x,y,.355,.029,LAIT,LAITON,10,.015)
+    for i in range(5):
+        x=(i-2)*.61
+        m.courbe([(x+.235*cos(a*pi/12),.88+.52*sin(a*pi/12),.05+.021*i) for a in range(13)],.042,EPICEA if i%2 else AMBRE,BOIS,8)
+        m.poutre((x-.235,.88,.05+.021*i),(x-.235,1.12,.05+.021*i),.040,NOIX,BOIS)
+        m.poutre((x+.235,.88,.05+.021*i),(x+.235,1.12,.05+.021*i),.040,NOIX,BOIS)
+    for i in range(6):
+        x=(i-2.5)*.53
+        m.fut((x,1.70,0),(x,2.18,0),.15,.15,LIN,ÉTOFFE,16)
+        for y in (1.75,2.11):cercle(m,(x,y,0),(1,0,0),(0,0,1),.15,.014,BORDEAUX,ÉTOFFE,16)
+    for i in range(4):
+        x=(i-1.5)*.75;m.taille_douce((x,2.66,0),(.60,.28,.49),AMBRE,BOIS,coupe=.036)
+def chevet_lyre(m):
+    for x in (-.26,.26):
+        for z in (-.26,.26):m.courbe([(x,.025,z),(x*1.1,.19,z),(x*.85,.45,z)],.048,NOIX,BOIS,7)
+    m.taille_douce((0,.48,0),(.70,.21,.65),EBENE,BOIS,coupe=.028)
+    m.taille_douce((0,.64,0),(.77,.12,.75),EPICEA,BOIS,coupe=.044)
+    m.taille_douce((0,.48,.34),(.57,.16,.03),AMBRE,BOIS,coupe=.016)
+    m.disque(0,.48,.363,.042,LAIT,LAITON,12,.020)
+    m.fut((-.15,.705,-.08),(-.15,.76,-.08),.11,.12,NOIX,BOIS,16)
+    m.poutre((-.15,.76,-.08),(-.15,1.08,-.08),.040,LAIT,LAITON)
+    m.fut((-.15,1.06,-.08),(-.15,1.29,-.08),.155,.10,LIN,ÉTOFFE,18)
+    cercle(m,(-.15,1.06,-.08),(1,0,0),(0,0,1),.155,.012,AMBRE,BOIS,18)
+    m.taille_douce((.19,.735,.12),(.25,.05,.22),BORDEAUX,BOIS,coupe=.025)
+def coffre_prive(m):
+    m.taille_douce((0,.35,0),(1.21,.69,.78),NOIX,BOIS,coupe=.043)
+    m.taille_douce((0,.73,0),(1.26,.11,.84),EPICEA,BOIS,coupe=.038)
+    for x in (-.42,.42):
+        m.bloc((x,.36,.404),(.065,.64,.029),EBENE,BOIS)
+        m.bloc((x,.79,0),(.065,.027,.79),EBENE,BOIS)
+    m.disque(0,.42,.421,.048,LAIT,LAITON,12,.022)
+    for j in range(3):m.taille_douce((-.10,.82+j*.066,0),(.73,.065,.51),LIN if j%2 else NUIT,ÉTOFFE,coupe=.022)
+def table_pause(m):
+    for x in (-.43,.43):
+        for z in (-.29,.29):m.courbe([(x,.025,z),(x*1.1,.24,z),(x*.9,.68,z)],.054,NOIX,BOIS,7)
+    m.taille_douce((0,.73,0),(1.13,.14,.81),EPICEA,BOIS,coupe=.053)
+    m.taille_douce((-.15,.806,0),(.61,.024,.72),BORDEAUX,ÉTOFFE,coupe=.018)
+    # Deux tasses et un carnet vierge, aucun document musical ni logo.
+    for x,z in ((-.37,.12),(.31,-.18)):
+        m.fut((x,.807,z),(x,.938,z),.059,.071,LIN,GRÈS,14)
+        cercle(m,(x,.942,z),(1,0,0),(0,0,1),.071,.009,AMBRE,GRÈS,14)
+        m.courbe([(x+.061,.837,z),(x+.108,.86,z),(x+.102,.913,z),(x+.062,.917,z)],.011,LIN,GRÈS,6)
+    m.taille_douce((.31,.831,.15),(.28,.047,.22),NUIT,BOIS,coupe=.011)
+def panneau_formes(m):
+    m.taille_douce((0,0,0),(2.18,1.29,.11),NOIX,BOIS,coupe=.033)
+    for x in (-.96,.96):
+        m.poutre((x,-1.44,.03),(x,-.55,.03),.088,NOIX,BOIS)
+        m.taille_douce((x,-1.41,.10),(.19,.10,.27),AMBRE,BOIS,coupe=.02)
+    for i in range(3):
+        x=(i-1)*.70
+        m.taille_douce((x,0,.063),(.61,1.13,.036),EPICEA,BOIS,coupe=.023)
+        pts=[(x+.23*cos(a*tau/24),.03+.43*sin(a*tau/24),.089) for a in range(25)]
+        m.courbe(pts,.017,EBENE,BOIS,6)
+        for j in range(3):m.poutre((x-.18,-.21+j*.22,.091),(x+.18,-.21+j*.22,.091),.012,AMBRE,BOIS)
 def construire():
     d=Interieur(ID,"Lutherie des harmoniques","Porte de la lutherie",SEUIL,DEHORS,ambiance="boutique",recul=1.54)
     d.plan.update(superpose=True,court="Lutherie",largeur_entree=1.18,largeur_sortie=1.18,portee=2.92,accueil=1.29,
@@ -313,12 +375,8 @@ def construire():
     nattes(d.lot("TapisVente"),3.65,0,-2.40,2.18,2.65,BORDEAUX)
     nattes(d.lot("TapisAccueil"),0,0,-1.25,1.42,1.64,NUIT)
     # Niveau de détente et rangement, luths sur une autre rangée (réutilisation des meshes).
-    d.serie("PresentoirCordes",(-6.12,H,-3.56),-pi/2,presentoir)
+    d.serie("ReserveEclisses",(-6.12,H,-3.56),-pi/2,reserve_eclisses)
     d.bloc((-6.12,H+1.65,-3.56),(.70,3.30,3.53));d.repere("Réserve des cordes",-4.66,-3.56,H)
-    for j in range(4):
-        z=-3.56-(-1.08+j*.72)
-        d.serie("Luth"+str(j%3),(-5.81,H+.45,z),-pi/2,luth,j%3)
-        if j%2==0:d.serie("LuthNu"+str((j+1)%3),(-5.81,H+2.02,z),-pi/2,luth,(j+1)%3,True)
     d.serie("Pupitre",(-2.70,H,-3.38),-.26,pupitre)
     d.bloc((-2.70,H+.74,-3.38),(.82,1.48,.82));d.repere("Salon d'essai",-1.56,-3.38,H)
     d.serie("TabouretVelours",(-2.56,H,-1.83),0,tabouret_rond)
@@ -328,6 +386,16 @@ def construire():
     d.serie("Etui",(5.84,H,-4.89),pi/2,coffre_etui)
     d.bloc((5.84,H+.25,-4.89),(.81,.50,1.85));d.repere("Étuis",4.40,-4.89,H)
     d.serie("Flutes",(5.84,H+.495,-4.89),pi/2,flutes)
+    d.serie("ChevetLyre",(6.66,H,-2.95),0,chevet_lyre)
+    d.bloc((6.66,H+.66,-2.95),(.80,1.32,.78));d.repere("Chevet",6.66,-1.89,H)
+    d.serie("CoffrePrive",(-4.65,H,-1.16),0,coffre_prive)
+    d.bloc((-4.65,H+.50,-1.16),(1.29,1.00,.87));d.repere("Linge",-3.61,-1.16,H)
+    d.serie("TablePause",(1.86,H,-1.07),0,table_pause)
+    d.bloc((1.86,H+.49,-1.07),(1.17,.98,.85));d.repere("Pause",1.86,-2.08,H)
+    d.serie("TabouretVelours",(.81,H,-1.07),0,tabouret_rond)
+    d.bloc((.81,H+.34,-1.07),(.69,.68,.69))
+    d.serie("PanneauFormes",(.25,H+1.46,-5.27),0,panneau_formes)
+    d.bloc((.25,H+1.05,-5.18),(2.20,2.1,.30))
     nattes(d.lot("TapisEssai"),-.84,H,-3.52,2.24,2.42,NUIT)
     nattes(d.lot("TapisLogis"),3.81,H,-2.60,.98,2.42,BORDEAUX)
     # Ambiance distincte, lanternes concentrées dans les zones de travail.
@@ -345,9 +413,12 @@ def construire():
     d.vue("essai",(-.84,H+1.67,-3.26),(-2.70,H+1.03,-3.38),60,1)
     d.vue("logis",(2.86,H+1.67,-2.64),(5.41,H+.86,-2.70),62,1)
     d.vue("etuis",(3.88,H+1.67,-4.70),(5.84,H+.65,-4.89),56,1)
+    d.vue("chevet",(6.66,H+1.67,-1.89),(6.66,H+.48,-2.59),63,1)
+    d.vue("linge",(-3.61,H+1.67,-1.16),(-4.65,H+.86,-1.16),63,1)
+    d.vue("pause",(1.86,H+1.67,-2.08),(1.86,H+.82,-1.07),63,1)
     d.plan["vues"]["montee"][0]=-4.43-.936;d.plan["vues"]["descente"][0]=4.43+.966
     d.plan["parcours"]=[[0,-1.79],[-.98,-2.05],[-3.35,-2.05],[-4.63,-3.11],[-4.54,-4.65],[-4.14,-4.9],[0,-4.96],[2.32,-4.96],[2.32,-4.32],[4.83,-4.75],[4.0,-2.14],[2.56,-1.76],[2.32,-1.88],[2.32,-4.96],[0,-4.96],[-4.16,-4.96],[-5.366,-4.87],[-5.366,-6.14],[-4.43,-6.14],
-      [4.43,-6.14,H],[5.396,-6.14,H],[4.40,-5.23,H],[4.40,-4.89,H],[3.95,-2.70,H],[1.0,-2.77,H],[-1.56,-3.38,H],[-1.32,-4.8,H],[-4.66,-4.8,H],[-4.66,-3.56,H],[-4.66,-4.80,H],[-.72,-4.80,H],[4.40,-4.80,H],[5.396,-6.14,H],[4.43,-6.14,H],[-4.43,-6.14],[-5.366,-6.14],[-5.366,-4.87],[-4.63,-3.11],[-3.35,-2.05],[-.98,-2.05],[0,-1.29]]
+      [4.43,-6.14,H],[5.396,-6.14,H],[5.10,-6.14,H],[5.10,-4.99,H],[4.40,-4.89,H],[3.95,-2.70,H],[1.0,-2.77,H],[-1.56,-3.38,H],[-1.32,-4.8,H],[-4.66,-4.8,H],[-4.66,-3.56,H],[-4.66,-4.80,H],[-.72,-4.80,H],[4.40,-4.80,H],[5.10,-4.99,H],[5.10,-6.14,H],[5.396,-6.14,H],[4.43,-6.14,H],[-4.43,-6.14],[-5.366,-6.14],[-5.366,-4.87],[-4.63,-3.11],[-3.35,-2.05],[-.98,-2.05],[0,-1.29]]
     return d
 def main():
     sortie=Path(sys.argv[sys.argv.index("--")+1])
