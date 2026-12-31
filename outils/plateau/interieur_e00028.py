@@ -358,7 +358,7 @@ def construire():
     d.serie("CoffreFinition",(3.94,H,-5.04),pi/2,coffre_finition)
     d.bloc((3.94,H+.74,-5.04),(.80,1.48,1.83));d.repere("Écrins finis",2.56,-5.04,H)
     d.serie("ChevetTrefle",(3.37,H,-1.08),pi,chevet_trefle)
-    d.bloc((3.37,H+.66,-1.08),(.94,1.32,.78));d.repere("Chevet",2.32,-1.08,H)
+    d.bloc((3.37,H+.66,-1.08),(.94,1.32,.78));d.repere("Chevet",2.47,-1.08,H)
     d.serie("TableRepos",(-1.06,H,-1.28),0,table_repos)
     d.bloc((-1.06,H+.51,-1.28),(1.18,1.02,.87));d.repere("Repas",-.10,-1.28,H)
     d.serie("SiegeTrefle",(-2.16,H,-1.28),0,siege_trefle)
@@ -380,7 +380,7 @@ def construire():
     d.vue("reserve",(-.48,H+1.67,-3.69),(-.48,H+1.42,-5.48),57,1)
     d.vue("logis",(.93,H+1.67,-2.70),(3.37,H+.94,-2.70),62,1)
     d.vue("ecrins",(2.0,H+1.67,-5.04),(3.94,H+1.13,-5.04),58,1)
-    d.vue("chevet",(2.32,H+1.67,-1.08),(3.37,H+.74,-1.08),63,1)
+    d.vue("chevet",(2.47,H+1.67,-1.08),(3.37,H+.74,-1.08),63,1)
     d.vue("repas",(-.10,H+1.67,-1.28),(-1.06,H+.85,-1.28),63,1)
     d.vue("linge",(1.41,H+1.67,-2.05),(1.41,H+.70,-1.05),63,1)
     d.plan["vues"]["montee"][0]=-3.48-.936;d.plan["vues"]["descente"][0]=3.48+.966
