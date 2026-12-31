@@ -2664,6 +2664,14 @@ Le récit de lecteur décrit un bâtiment mixte : restauration au niveau de l'en
 
 [Retour aux étages](#accès-par-étage)
 
+### F218 · Forêt à l'est d'Arc Sophia
+
+**Variante** · 剣の舞姫 · SAO Return, ch. 29 · texte japonais<br>
+[Passage au 76ᵉ](https://syosetu.org/novel/10782/30.html)
+
+Lignes 55–65, 107–139 : la fiction situe un bois à l'est et décrit le départ de la ville vers lui, puis une exploration. **Usage proposé** — comparer une excursion boisée distincte du trajet minéral de la création 076-v1.<br>
+**Limite** — fiction alternative, aucun cap fin, porte, mesure, plan ni raccord au secteur portant le cartouche 77 dans le jeu. Aucun emprunt d'assets ou de texte ; licence non vérifiée. [D134](../divergences.md#d134).
+
 ## Étage 077
 
 **[Fiche et passages de référence](../../etages/077.md)** · connaissance 0 %

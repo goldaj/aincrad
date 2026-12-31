@@ -711,3 +711,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC50FRAME / IC50POTION / IC50RING** — [Guide 50−2](https://mochiyuki39.com/saoif-record-flame-l/), [carrière 50−1](https://mochiyuki39.com/saoif-joukapo/), [notice événement permanent](https://mochiyuki39.com/saoif-mugenno-rafukofu-news/). Trois captures ciblées vues et trois textes ; retour de l'atelier vers carrière et accès distinct depuis Algade, sans emplacement de porte du donjon. [Dossier 050 IF](integral-factor-plans.md#50ᵉ--atelier-carrière-et-accès-événementiel-dalgade). **2391 sources / 2207 URL** ; aucune géométrie nouvelle.
 
 **IF55GB** — [Gamebiz](https://gamebiz.jp/news/298936), reprise du communiqué IF55V ; deux montages spatiaux et une image promotionnelle examinés, plus vue 012 sur 4Gamer. [55](../../etages/055.md) ; aucun nouveau tracé. **2392 sources / 2208 URL**.
+
+**FRETURN76** — [SAO Return, ch. 29](https://syosetu.org/novel/10782/30.html), texte de lecteur directement lu. Forêt orientale du 76ᵉ distincte des cartes des jeux ; [F218](../cartes/lecteurs.md#étage-076), hors notes. **2393 sources / 2209 URL**.
