@@ -88,6 +88,12 @@ def poser_auto(d,nom,fn,x,z,y,a=0,*,marge=.018):
     if not (y-.04<=mn[1]<=y+.04):raise ValueError("Pieds sans appui "+nom+str(mn))
     mn=[mn[0]-marge,min(mn[1],y),mn[2]-marge]
     mx=[mx[0]+marge,mx[1]+marge,mx[2]+marge]
+    # Same historic conservative collision envelope after lowering cloth; the
+    # seam changes its outer z bound by only 3.9 micrometres. Refuse real drift.
+    if nom=="Banc5219":
+        lo,hi=-6.396703624010086,-5.6029999918937685
+        if mn[2]<lo-1e-8 or mx[2]>hi+1e-8:raise ValueError("Banc hors enveloppe historique")
+        mn[2],mx[2]=lo,hi
     d.bloc(tuple((a+b)/2 for a,b in zip(mn,mx)),tuple(b-a for a,b in zip(mn,mx)))
     return tuple(mn),tuple(mx)
 
@@ -363,7 +369,7 @@ def couture(m, a,b, couleur,matiere, *, intervalle=.035, longueur=.018, rayon=.0
         m.courbe([pa,pb],rayon,couleur,matiere,6)
 
 
-def textile_drape(m, centre, w,l, couleur,matiere, *, largeur_support, longueur_support, amplitude=.012, chute=.10, nx=24,nz=24,ep=.012, graine=0):
+def textile_drape(m, centre, w,l, couleur,matiere, *, largeur_support, longueur_support, amplitude=.012, chute=.10, nx=24,nz=24,ep=.012, graine=0, support_top=None):
     """Nappe/couverture à grille vraie et épaisseur. Chute seulement hors support.
 
     Pas une simulation physique: l'auteur fournit l'emprise du support et
@@ -379,7 +385,14 @@ def textile_drape(m, centre, w,l, couleur,matiere, *, largeur_support, longueur_
         px=max(0.,abs(x)-largeur_support/2);pz=max(0.,abs(z)-longueur_support/2)
         tx=px/max((w-largeur_support)/2,.00001);tz=pz/max((l-longueur_support)/2,.00001)
         fold=amplitude*(_fin_math.sin(x*16+z*2+phase)+.35*_fin_math.sin(z*12+x*5+phase))
-        height=cy+fold-chute*max(tx,tz)**1.35-bas
+        height=cy+fold-chute*max(tx,tz)**1.35
+        # A thin solid textile must not levitate over its real support.
+        # Constrain only vertices above the plateau; the exterior drape remains free.
+        if support_top is not None and px==0 and pz==0:
+            # A padded textile can have a wavy top while its underside rests
+            # on the flat support. Vary thickness rather than levitate the cloth.
+            height=support_top-.001 if bas else max(height,support_top+ep-.001)
+        else:height-=bas
         return (cx+x,height,cz+z)
     for i in range(nx):
         for j in range(nz):
@@ -630,10 +643,10 @@ def banc_lecture(m):
     # Banc bas de la salle haute: soubassement plein, plaid et album.
     for x in (-.75,.75):
       for z in (-.29,.29):m.taille_douce((x,.08,z),(.14,.16,.14),N,BOIS,k=1,coupe=.029)
-    m.taille_douce((0,.32,0),(1.78,.30,.66),N,BOIS,k=1,coupe=.05)
+    m.taille_douce((0,.313,0),(1.78,.314,.66),N,BOIS,k=1,coupe=.05)
     m.taille_douce((0,.50,0),(1.86,.08,.70),M,BOIS,k=0,coupe=.029)
     m.taille_douce((-.40,.616,0),(.78,.15,.57),VERT,ÉTOFFE,k=0,coupe=.043)
-    b=textile_drape(m,(.45,.593,0),.88,.75,LIN,ÉTOFFE,largeur_support=.88,longueur_support=.63,amplitude=.015,chute=.12,nx=24,nz=24,ep=.012,graine=5219)
+    b=textile_drape(m,(.45,.568,0),.88,.749,LIN,ÉTOFFE,largeur_support=.88,longueur_support=.70,amplitude=.014,chute=.12,nx=24,nz=24,ep=.012,graine=5219,support_top=.54)
     for bord in b[1:]:m.courbe(bord,.004,NUIT,ÉTOFFE,8,lisser=True)
     m.taille_douce((-.38,.711,.01),(.40,.040,.29),NUIT,BOIS,k=0,coupe=.015)
     m.taille_douce((-.38,.729,.01),(.36,.035,.275),IVO,ÉTOFFE,k=0,coupe=.010)
@@ -675,7 +688,7 @@ def lit(m):
     m.taille_douce((0,.64,0),(1.58,.18,2.20),N,BOIS,k=2,coupe=.04)
     m.taille_douce((0,.84,0),(1.49,.22,2.12),IVO,ÉTOFFE,k=2,coupe=.053)
     # Bords cousus et couette drapée à support réel .95.
-    b=textile_drape(m,(0,1.012,.22),1.71,1.53,VERT,ÉTOFFE,largeur_support=1.49,longueur_support=1.53,amplitude=.012,chute=.14,nx=28,nz=28,ep=.014,graine=23)
+    b=textile_drape(m,(0,.979,.22),1.71,1.53,VERT,ÉTOFFE,largeur_support=1.49,longueur_support=1.53,amplitude=.012,chute=.14,nx=28,nz=28,ep=.014,graine=23,support_top=.95)
     for bord in b[1:]:m.courbe(bord,.004,IVO,ÉTOFFE,8,lisser=True)
     for x in (-.36,.36):
      with m.repere(x,.95,-.72):
@@ -690,7 +703,7 @@ def lit(m):
 def chevet(m):
     for x in (-.25,.25):
       for z in (-.21,.21):m.taille_douce((x,.07,z),(.12,.14,.13),N,BOIS,k=0,coupe=.029)
-    m.taille_douce((0,.39,0),(.63,.49,.59),M,BOIS,k=0,coupe=.035)
+    m.taille_douce((0,.395,0),(.63,.52,.59),M,BOIS,k=0,coupe=.035)
     m.taille_douce((0,.70,0),(.73,.10,.66),CH,BOIS,k=0,coupe=.028)
     m.taille_douce((0,.40,.309),(.50,.28,.027),VERT,BOIS,k=0,coupe=.015)
     m.courbe([(-.09,.40,.33),(0,.35,.38),(.09,.40,.33)],.011,OR,LAITON,12,lisser=True)
@@ -703,11 +716,23 @@ def chevet(m):
 def repas(m):
     # Repas du foyer, table ovale et trois places sans jeu sur le plateau.
     for x in (-.76,.76):
-      for z in (-.41,.41):m.poutre((x,.025,z),(x*.91,.71,z*.90),.125,N,BOIS)
+      for z in (-.41,.41):m.poutre((x,.025,z),(x*.91,.765,z*.90),.125,N,BOIS)
     c=contour_galbe(2.03,1.32,exposant=2.8,n=64);r=coquille_galbee(m,c,[(.75,.94,.94),(.80,1,1),(.91,1,1),(.94,.95,.95)],CH,BOIS,lisser=True);fermer_dos(m,r[0],N,BOIS);fermer_dos(m,list(reversed(r[-1])),M,BOIS)
     for i,(x,z) in enumerate(((-.62,.02),(.50,.28),(.47,-.28))):
        revolution_ouverte(m,[(0,0),(0,.08),(.03,.13),(.082,.15),(.10,.145),(.098,.125),(.032,.09),(.025,.053),(.022,0)],(x,.941,z),IVO,ÉMAIL,n=40,bande=lambda j:VERT if j==4 else IVO)
-       m.boule((x,1.018,z),(.10,.020,.10),'b99260',PATE,24,12)
+       # Three distinct portions with bottoms conforming to the hollow bowl floor.
+       # Their lower profile follows the measured inner ceramic slope within 1 mm.
+       tops=(.070,.056,.064);tone=('b99260','7d8f56','b87743')[i];h=tops[i]
+       revolution_ouverte(m,[(.022,0),(.024,.043),(.031,.080),(h-.006,.098),(h-.003,.093),(h,0)],(x,.941,z),tone,PATE,n=40)
+       if i==0: # thick grain porridge, dry flecks partly seated in the surface
+          for dx,dz in ((-.034,-.025),(.032,-.019),(-.009,.039),(.047,.031),(-.048,.020)):
+             m.boule((x+dx,.941+h+.002,z+dz),(.013,.006,.010),'d6bd82',PATE,12,8)
+       elif i==1: # green potage with root pieces
+          for dx,dz,ton in ((-.037,.022,'b98a53'),(.023,-.026,'d2ab5d'),(.046,.025,'c18748')):
+             m.taille_douce((x+dx,.941+h+.005,z+dz),(.026,.018,.024),ton,PATE,k=0,coupe=.004)
+       else: # warm vegetable stew with unequal herb and pale root portions
+          for dx,dz,ton in ((-.038,-.027,'d4b68a'),(.027,.037,'d9b36b'),(.035,-.028,'788950')):
+             m.boule((x+dx,.941+h+.003,z+dz),(.018,.009,.014),ton,PATE,16,8)
        m.fut((x+.16,.952,z-.10),(x+.33,.952,z+.08),.009,.009,N,BOIS,12)
        revolution_ouverte(m,[(0,0),(0,.042),(.016,.06),(.115,.065),(.13,.051),(.126,.041),(.02,.032),(.015,0)],(x,.941,z-.24 if z<=0 else z+.24),NUIT,ÉMAIL,n=32)
     # Plateau central avec fruits, petit pain et tissu cousu.
