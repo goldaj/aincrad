@@ -6,9 +6,11 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D vitrines : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 #include "res://plateau/baies.gdshaderinc"
 uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
+#include "res://plateau/brumes_rovia.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform float vent = 1.0;
 uniform float plein_detail = 0.;
+uniform bool patine_des_canaux=false;
 varying vec3 monde;
 varying flat float touche;
 varying flat vec4 glacis;
@@ -344,6 +346,42 @@ void fragment() {
 			base*=mix(vec3(.42,.54,.394),vec3(1.),1.-depot);
 			base*=.784+patine*.44;
 		}
+		if (patine_des_canaux) {
+			// Distinguer le mortier jointé, le lait de chaux et le calcaire.
+			// L'eau remonte dans la pierre au bas des soubassements.
+			if (touche==3.) {
+				float platre=.924+.143*patine+.113*(t-.5);
+				base=mix(base,COLOR.rgb*vec3(1.076,1.,.945)*platre,.736);
+				NORMAL_MAP_DEPTH*=.462;
+				AO=mix(creux,1.,.524);
+			} else if (touche==4.) {
+				float humidite=1.-smoothstep(.986,2.218,monde.y+.683*t-.325);
+				base=mix(base,COLOR.rgb*vec3(1.053,1.,.95)*(.658+.426*patine),.284);
+				base*=mix(vec3(1.),vec3(.327,.452,.381),humidite);
+				rugosite=mix(rugosite,.284,humidite);
+			} else if (touche==5.) {
+				// Les houppiers coupent la lumière directe. Sous les branches,
+				// rendre le grain de l'écorce imprégnée de lumière diffuse.
+				vec3 fibre=COLOR.rgb*(.43+.496*patine+.143*t);
+				base=mix(base,fibre,.341);
+				EMISSION=base*vec3(.081,.091,.119)*(1.-.651*soir);
+				AO=mix(creux,1.,.254);
+			} else if (touche==28.) {
+				// Les corniches statiques reçoivent le rebond de l'eau,
+				// y compris sur les pans opposés à la lumière du ciel.
+				float bas=1.-smoothstep(.82,3.791,monde.y+.719*n);
+				vec3 gres_clair=COLOR.rgb*(.643+.462*t+.224*n);
+				gres_clair*=mix(vec3(.896,1.,1.073),vec3(.558,.724,.678),bas);
+				base=mix(base,gres_clair,.717);
+				AO=mix(creux,1.,.317);
+				NORMAL_MAP_DEPTH=.657;
+				EMISSION=gres_clair*vec3(.062,.095,.134)*(1.-.633*soir);
+			} else if (touche==20.) {
+				float sec=smoothstep(.859,2.264,monde.y+.476*n-.272);
+				base=mix(base,COLOR.rgb*(.82+.335*patine),.29*sec);
+				EMISSION=base*vec3(.047,.063,.071)*sec*(1.-.852*soir);
+			}
+		}
 		base*=.414+creux*.586;
 	} else if (touche==43.) {
 		float croute=texture(bruit,cour*13.).r;
@@ -585,7 +623,13 @@ void fragment() {
 		RIM_TINT=.913;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
+	if (patine_des_canaux && (touche==46. || touche==47.)) {
+		BACKLIGHT=base*vec3(.32,.43,.294);
+		EMISSION+=base*vec3(.094,.133,.079)*(1.-.613*soir);
+	}
 	ALBEDO = base*pied;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	if (patine_des_canaux) FOG.a*=mix(.623,1.,smoothstep(.37,.88,FOG.a));
+	if (patine_des_canaux) FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 	ROUGHNESS = rugosite;
 }

@@ -1,4 +1,4 @@
-"""Rejouer les régions du 002 ou du 003 sur le même export Windows, un essai à la fois.
+"""Rejouer les régions du 002, du 003 ou du 004 sur le même export Windows, un essai à la fois.
 
 Emploie le bureau privé et les réglages de controle_isole. Journaux, sorties et
 bilan restent dans le dossier d'essai hors du dépôt. Un code de sortie nul sans
@@ -50,8 +50,18 @@ VISITES_003 = {
     "voies": "--zumfut --route",
 }
 VISITES.update(VISITES_003)
-# Le parcours sans voyage rapide traverse les trois plateaux. Il se lance
-# à part pour que chaque série conserve sa portée et une durée prévisible.
+VISITES_004 = {
+    "barque": "--rovia --porte",
+    "canaux": "--rovia --carte",
+    "escales": "--rovia --carte --vol --vues=502,505,519,527,536,551,554,573,574,575,533,576,577,579,580,581",
+    "conduits": "--rovia --trajets",
+    "refuges": "--rovia --granit --salles --niveaux=10,18",
+    "granit": "--rovia --granit",
+}
+VISITES.update(VISITES_004)
+# Garder « continu » pour l'export 0.7.0. Sur les quatre étages, employer
+# « continu_004 » dont les témoins exigent la traversée de la porte à la barque.
+VISITES["continu_004"] = "--ascension --continu"
 VISITES["continu"] = "--ascension --continu"
 # Une mesure propre à chaque trajet. Le code de sortie et le nombre de
 # contrôles ne permettent pas seuls de détecter un argument ignoré.
@@ -102,7 +112,40 @@ TEMOINS = {
         "tour_01_retour_retour_001",
     ],
 }
+TEMOINS.update({
+    "barque": ["rovia_borne_004", "rovia_liberation_003", "rovia_retour_003"],
+    "canaux": ["rovia_onglets_et_titres", "canaux_501_appui", "canaux_537_plan",
+               "canaux_540_regard", "canaux_527_mini", "canaux_536_charge",
+               "canaux_565_zoom", "canaux_568_plateau", "rovia_destinations"],
+    "escales": ["canaux_%d_vol_pose" % n for n in (502, 505, 519, 527, 536, 551, 554, 573, 574, 575, 533, 576, 577, 579, 580, 581)]
+               + ["canaux_573_coupe_plan", "canaux_574_coupe_mini", "canaux_533_coupe_plan",
+                  "canaux_579_coupe_mini", "canaux_580_coupe_plan", "canaux_581_halte"],
+    "conduits": ["rive_00_0_parcours", "rive_06_1_parcours", "rive_11_0_bief_117",
+                 "rive_11_1_bief_240", "rive_34_1_parcours", "rive_43_0_parcours",
+                 "rive_48_0_cote_11", "rive_52_1_parcours", "rive_53_0_cote_39",
+                 "rive_55_1_cote_16", "rive_56_1_parcours", "rive_57_0_cote_35",
+                 "rive_63_0_cote_15", "rive_65_1_parcours", "rive_66_1_cote_02",
+                 "rive_67_0_cote_12", "rive_68_0_cote_102", "rive_69_1_parcours",
+                 "rive_70_0_cote_17", "rive_71_0_cote_37", "rovia_itineraires"],
+    "refuges": ["granit_10_salle", "granit_18_revenir", "granit_18_fermeture"],
+    "granit": ["granit_20_aller_porte_fermee", "granit_20_aller_halte_haute",
+               "granit_01_retour_sortie"],
+    "continu_004": [
+        "continu_002_aller_marche", "continu_003_aller_marche",
+        "sombre_20_aller_borne_004", "continu_004_aller_marche",
+        "granit_20_aller_porte_fermee", "granit_01_retour_sortie",
+        "continu_004_retour_marche", "sombre_20_aller_retour_003",
+        "sombre_01_retour_sortie", "continu_003_retour_marche",
+        "lab_20_aller_retour_002", "continu_002_retour_marche",
+        "tour_20_aller_retour_sommet", "tour_01_retour_retour_001",
+    ],
+})
 DELAIS = {
+    "continu_004": 10800,
+    "canaux": 5400,
+    "conduits": 10800,
+    "escales": 2400,
+    "granit": 3600,
     "traverse": 2400,
     "origine": 1800,
     "tour": 1800,
@@ -237,10 +280,10 @@ def main():
     )
     choix = cli.add_mutually_exclusive_group()
     choix.add_argument(
-        "--plateau", choices=["002", "003"], default="002", help="Série complète (002 par défaut)"
+        "--plateau", choices=["002", "003", "004"], default="002", help="Série complète (002 par défaut)"
     )
     choix.add_argument(
-        "--seulement", nargs="+", choices=VISITES, help="Trajets nommés ou continu pour les trois plateaux"
+        "--seulement", nargs="+", choices=VISITES, help="Trajets nommés, continu pour 0.7.0 ou continu_004 pour les quatre plateaux"
     )
     args = cli.parse_args()
     if os.name != "nt":
@@ -248,7 +291,7 @@ def main():
     rep = args.dossier.resolve()
     if rep.is_relative_to(OUTILS.parent) or rep.exists():
         cli.error("Choisir un nouveau dossier de mesures en dehors du dépôt.")
-    serie = VISITES_003 if args.plateau == "003" else VISITES_002
+    serie = {"002": VISITES_002, "003": VISITES_003, "004": VISITES_004}[args.plateau]
     noms = list(dict.fromkeys(args.seulement or serie))
     return verifier(args.programme.resolve(strict=True), rep, noms)
 

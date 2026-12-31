@@ -101,7 +101,7 @@ const POINTS = [
 	["Parvis du rebord",-1310.7,2557.2,-1291,2539],
 	["Amphithéâtre",2986,-3339,2986,-3359],
 	["Étang des hauteurs",5684,-1269,5620,-1370],
-	["Placette au banc",2585.9,4516.14,2583.5,4509.9],
+	["Placette au banc",2585.9,4515.14,2583.5,4509.9],
 	["Jetée de pêche",-514,2698,-513,2718],
 	["Terrain vague",3955.36,3422.26,3947,3408],
 	["Pré du couchant",-702.,2235.,-761.,2810.],
@@ -415,7 +415,7 @@ func _franchir(plan: Vector3) -> void:
 	# Seuls les perrons peuvent déclencher la montée. La boîte englobe le
 	# pas testé, ses 9,5 cm d'avance et la capsule debout ou accroupie.
 	# Aux grandes vitesses conserver la sonde complète sans filtre.
-	if plan.length_squared()<=.25:
+	if collision_mask!=INTERIEUR and plan.length_squared()<=.25:
 		perrons.transform=Transform3D(Basis.IDENTITY,global_position+Vector3.UP*1.1)
 		if get_world_3d().direct_space_state.intersect_shape(perrons,1).is_empty(): return
 	var hauteur_max := .219
@@ -424,7 +424,7 @@ func _franchir(plan: Vector3) -> void:
 	if not test_move(global_transform,pas_test,contact,.002):
 		return
 	var mur := contact.get_collider() as CollisionObject3D
-	if not mur or mur.collision_layer!=4:
+	if not mur or mur.collision_layer!=(INTERIEUR if collision_mask==INTERIEUR else 4):
 		return
 	var haut := global_transform.translated(Vector3.UP*hauteur_max)
 	if test_move(haut,plan):
@@ -457,6 +457,8 @@ func presenter() -> void:
 func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> void:
 	if not mode_vr: vue_precedente=position+Vector3.UP*hauteur_vue
 	var p := position
+	var barque:bool=passages!=null and passages.canaux!=null and position.y<1.079
+	if barque: saut=false
 	var visee := direction.limit_length(1.)*vitesse
 	var accelerer := 21.0 if is_on_floor() else 9.0
 	if not mode_vr and is_on_floor():
@@ -476,7 +478,7 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		velocity.y = maxf(velocity.y-GRAVITE*dt,-25.)
 	else:
 		velocity.y = -.13
-		if collision_mask!=INTERIEUR: _franchir(horizontale*dt)
+		if collision_mask!=INTERIEUR or (passages.canaux and position.y<1.52): _franchir(horizontale*dt)
 	var verticale:=velocity.y
 	move_and_slide()
 	# Le centre du disque est décalé par rapport à la place du village.
@@ -519,12 +521,12 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 		if not mode_vr:
 			# Adapter l’intervalle à la vitesse réelle, y compris au petit débattement du stick.
 			foulee=clampf(0.55+(v/dt)*.168,.765,2.1)
-		cycle_pas += v/foulee
+		cycle_pas += .0 if barque else v/foulee
 		if cycle_pas >= 1.:
 			pas.emit(position,passages.sol(position) if interieur else paysage.semelle(position),course)
 			cycle_pas = .0 if mode_vr else fmod(cycle_pas,1.)
 	if not mode_vr:
-		hauteur_vue = lerpf(hauteur_vue,YEUX,1.-exp(-dt*13.0))
+		hauteur_vue = lerpf(hauteur_vue,1.12 if barque else YEUX,1.-exp(-dt*(6.4 if barque else 13.0)))
 
 func coordonnees(v: Vector3) -> Array:
 	return [snappedf(v.x,.001),snappedf(v.y,.001),snappedf(v.z,.001)]

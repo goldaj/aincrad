@@ -1,7 +1,5 @@
-extends RefCounted
-## La surface du plateau 003. Les positions sont celles du plan, en mètres.
-## Le seul fichier de secteurs ouvert appartient au plateau visité.
-const Portees=preload("res://rendu/portees.gd")
+extends "res://plateau/secteurs_hauts.gd"
+## Surface du 003, en mètres dans le repère de la carte.
 const SEUIL=401
 const PARVIS=435
 const DERNIER=441
@@ -12,33 +10,12 @@ const PAS=240.
 const TAILLE=25
 const ESPECES=["Charme","Sapin","Erable","Bloc","Fougere"]
 const LECTURE=TAILLE*TAILLE*12
-var plan:Dictionary
-var salle:Node3D
-var flux:FileAccess
-var soleil:DirectionalLight3D
-var terre:=ShaderMaterial.new()
-var eau:=ShaderMaterial.new()
 var chutes:Array[ShaderMaterial]=[]
 var feuillage:=ShaderMaterial.new()
-var plafond:=ShaderMaterial.new()
 var clairiere:=ShaderMaterial.new()
 var brins:Array[MultiMesh]=[]
-var climat:Environment
 var indices:=PackedInt32Array()
-var actifs:Dictionary={}
 var prototypes:Dictionary={}
-var couche:=0
-var portee:=0.
-var detail:=0.
-var capture:=false
-var vue:=Vector3.INF
-var marche:=Vector3.INF
-var brume:Color
-var profondeur:=0.
-var courbe:=1.
-var heure:=0.
-var lectures:=0
-var nb_appuis:=0
 var habitations:=0
 var ailes:MeshInstance3D
 var brise:=1.
@@ -113,6 +90,8 @@ func lieu(q:Vector3) -> String:
 func preparer(d:Dictionary) -> bool:
 	if d.get("format","")!="aincrad.zumfut/1" or d.poses.size()!=DERNIER-SEUIL+1: return false
 	plan=d
+	plan.taille=PAS
+	plan.cote=41
 	flux=FileAccess.open("res://monde/zumfut.bin",FileAccess.READ)
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="ZF03": return false
 	if flux.get_32()!=24 or flux.get_32()!=10 or flux.get_32()!=4920: return false
@@ -271,14 +250,6 @@ func regler(p:Node,opt:Dictionary) -> void:
 	courbe=ciel.fog_depth_curve
 	heure=opt.soir
 	vue=Vector3.INF
-
-func _volume(parent:Node3D,modele:Mesh,mat:Material) -> MeshInstance3D:
-	var m:=MeshInstance3D.new()
-	m.mesh=modele
-	m.material_override=mat
-	m.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
-	parent.add_child(m)
-	return m
 
 func _trame(bloc:PackedByteArray,debut:int) -> PackedVector3Array:
 	var t:=PackedVector3Array()
@@ -443,28 +414,6 @@ func _contacts(d:Dictionary,a:Vector3,b:Vector3) -> void:
 		d.troncs[cle].queue_free()
 		d.troncs.erase(cle)
 
-func _retirer_appuis(d:Dictionary) -> void:
-	if not d.corps: return
-	d.noeud.remove_child(d.corps)
-	d.corps.queue_free()
-	d.corps=null
-	d.troncs.clear()
-	nb_appuis-=1
-
-func _autour(q:Vector3,rayon:float,cibles:Dictionary) -> void:
-	var point:=Vector2(q.x,q.z)
-	var i0:=maxi(0,floori((q.x-rayon+RAYON)/PAS))
-	var i1:=mini(40,floori((q.x+rayon+RAYON)/PAS))
-	var j0:=maxi(0,floori((q.z-rayon+RAYON)/PAS))
-	var j1:=mini(40,floori((q.z+rayon+RAYON)/PAS))
-	for j in range(j0,j1+1):
-		for i in range(i0,i1+1):
-			var bas:=Vector2(i*PAS-RAYON,j*PAS-RAYON)
-			var dist:=point.distance_to(point.clamp(bas,bas+Vector2.ONE*PAS))
-			if dist<=rayon:
-				var cle:=j*41+i
-				cibles[cle]=minf(dist,cibles.get(cle,INF))
-
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	if ailes:
 		var t:=Time.get_ticks_msec()
@@ -478,23 +427,4 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	climat.fog_light_color=brume.lerp(Color("abcfc0"),.41*brume_sud)
 	climat.fog_depth_curve=lerpf(courbe,.72,brume_sud*.82)
 	climat.fog_depth_end=minf(profondeur,lerpf(profondeur,235.,brume_sud*.95))
-	if not force and vue.distance_squared_to(oeil)<100. and marche.distance_squared_to(pied)<100.: return
-	vue=oeil
-	marche=pied
-	var proches:={}
-	_autour(oeil,minf(portee+44.,12000.) if capture else 44.,proches)
-	_autour(pied,44.,proches)
-	for cle:int in proches:
-		var d:Dictionary=actifs[cle] if actifs.has(cle) else _lire(cle)
-		if d.is_empty(): continue
-		var distance:float=proches[cle]
-		if distance<43.: _contacts(d,oeil,pied)
-		elif distance>70.: _retirer_appuis(d)
-		if capture: _bois(d,2 if distance<detail else (1 if distance<maxf(305.,detail) else 0))
-	for cle:int in actifs.keys():
-		if proches.has(cle): continue
-		var d:Dictionary=actifs[cle]
-		_retirer_appuis(d)
-		salle.remove_child(d.noeud)
-		d.noeud.queue_free()
-		actifs.erase(cle)
+	_secteurs(oeil,pied,force)

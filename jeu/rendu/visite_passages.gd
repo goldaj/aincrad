@@ -28,7 +28,10 @@ func _suivre(q:Vector3) -> bool:
 	var minimum:=INF
 	var fige:=0
 	var y:=joueur.position.y
-	for i in 2700:
+	# Deux longues lignes d'eau dépassent le rayon des anciennes étapes.
+	# La détection d'un arrêt sur obstacle reste active à chaque pas.
+	var distance:=Vector2(q.x-joueur.position.x,q.z-joueur.position.z).length()
+	for i in maxi(2700,ceili(20.*distance)):
 		var dir:Vector3=(q-joueur.position)*Vector3(1.,0.,1.)
 		var d:=dir.length()
 		if d<.052: break
@@ -44,7 +47,9 @@ func _suivre(q:Vector3) -> bool:
 		if variation>.109 and variation>max_pas:
 			print(ident," ressaut de ",variation," m à ",joueur.position," vers ",q)
 		max_pas=maxf(max_pas,variation)
-		if not joueur.is_on_floor(): perdus+=1
+		if not joueur.is_on_floor():
+			perdus+=1
+			if perdus<=14: print(ident," appui absent ",joueur.position," vers ",q," vitesse ",joueur.velocity)
 		y=joueur.position.y
 	jeu.commande_test=Vector3.ZERO
 	await _attendre(7)

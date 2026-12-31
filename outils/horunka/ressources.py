@@ -15,6 +15,7 @@ from atelier3d.commun import scene_assets  # noqa: E402
 sys.path.insert(0, str(RACINE / "outils/plateau"))
 from contacts_002 import produire as controler_sol_002  # noqa: E402
 from pavage_002 import Plan as Pavage  # noqa: E402
+from verifier_quartiers import verifier_004  # noqa: E402
 
 SOURCES = RACINE / "sources/horunka"
 ART = RACINE / "jeu/art"
@@ -98,7 +99,7 @@ def verifier_labyrinthe(registre, vallee):
 
 
 def verifier_sombre(registre, foret):
-    """Le dernier escalier du 003 débouche sur une passerelle, au centre du 004."""
+    """Le dernier escalier du 003 débouche sur le seuil de l’îlot du 004."""
     etages = registre["niveaux"]
     if registre["format"] != "aincrad.sombre/1" or set(etages) != {str(i) for i in range(1,21)}:
         raise ValueError("Registre de la tour du 003 incomplet")
@@ -167,6 +168,7 @@ def verifier_traversee(art=ART):
     chemins.extend(f"ascension/tour{i:02}" for i in range(2, 21))
     chemins.extend(f"labyrinthe/lab{i:02}" for i in range(1, 21))
     chemins.extend(f"sombre/sombre{i:02}" for i in range(1, 21))
+    chemins.extend(verifier_004(art))
     chemins.extend("zumfut/"+nom for nom in ("sylve","entree","marche","septentrion","atelier","echoppes","camp_sud","camp_rive","camp_nord","borne","grotte","auges","dedale","levant_vert","couchant","chaumes","lauzes","dessell","rives","arete","passe","cuvette_verte","voile","galets","moulin","colliers","sureau","basalte"))
     profil = {
         "schema": "scene-3d/1",

@@ -5,6 +5,8 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://plateau/flore_vent.gdshaderinc"
 #include "res://plateau/flore_pays.gdshaderinc"
 #include "res://plateau/flore_racines.gdshaderinc"
+#include "res://plateau/brumes_rovia.gdshaderinc"
+uniform bool au_bord_des_lacs=false;
 
 uniform sampler2D bruit : filter_linear_mipmap,repeat_enable;
 uniform bool sous_bois=false;
@@ -268,4 +270,5 @@ void fragment() {
 	AO=cavite;
 	SPECULAR=.238;
 	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	if (au_bord_des_lacs) FOG=banc_du_lac(monde,CAMERA_POSITION_WORLD,TIME,soir,soleil,FOG);
 }

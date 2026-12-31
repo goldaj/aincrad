@@ -79,6 +79,14 @@ python -B outils/plateau/rapprocher.py $fonds "$seance\seance.json" "$seance\Com
 
 Le lecteur vérifie l’empreinte du fichier source dans le catalogue et refuse une capture prise dans le répertoire des références. Les chemins relatifs des captures partent de la séance. Consigner le champ vertical, la lumière, le profil et le mode de déplacement. Vérifier également l’approche et le contrechamp. Une comparaison directe reste nécessaire après les contrôles géométriques.
 
+Pour les cartes du projet qui portent quatre études peintes, le même lecteur accepte `--etude`. La gauche correspond au quart choisi de la planche de travail. Cette planche n’est pas une illustration de l’œuvre. Le cadre de droite contient la capture entière au même format 16/9. Aucun recadrage des fichiers sur disque. Le mode privé ci-dessus conserve ses propres vérifications du manifeste.
+
+```powershell
+python -B outils/plateau/rapprocher.py docs/cartes/004-v1/ambiances.webp "$seance\quatre.json" "$seance\Cadrages.html" --etude
+```
+
+La séance est une liste JSON. Chaque entrée donne `titre`, `quart` parmi NO, NE, SO et SE, `repere` entier unique, `image` vers un PNG local, `vue` avec la position et la lumière, `note` sur les correspondances et écarts, `lecture` et `lien` HTTPS pour le dossier de référence. Copier les images à conserver dans le dossier de la séance avant de retirer les essais. La page et ses captures restent hors du dépôt.
+
 ### Retrouver ces angles dans le jeu
 
 [Le parcours du premier plateau](plateau/regards.json) ordonne les vues en sept chapitres. Chaque station nomme sa pose de [surface](plateau/cotes.json) ou du passage, ses images de référence, un repère V2 et la façon de l’approcher. Un même angle peut servir à deux références, comme aux gradins. Le lecteur accepte `--visite outils/plateau/regards.json`. Ajouter alors à chaque paire du fichier de séance le champ `"station": "corniche_55"` avec l’identifiant correspondant. Pour une vue de contrôle prise depuis un autre endroit, comme `"station": "iris_55"`, ajouter aussi `"complement_de": "lame_55"` avec l’identifiant de la vue principale de la même source. Le bouton **Autres angles** rend ces paires supplémentaires visibles.
@@ -280,7 +288,92 @@ La première commande affiche les versions locales concernées et la taille réc
 - Conserver les sources modifiables qui permettent de refaire le résultat, les outils réutilisés, les licences, la documentation des mesures et les originaux uniques. Garder intactes les captures personnelles et la copie active de chaque autre agent.
 - Pour lire à nouveau une référence utilisée, appeler `image_privee(fonds, identifiant, revision)` dans [references.py](audit/references.py). La fonction lit le catalogue et l’image au même commit, puis contrôle la taille et l’empreinte SHA-256 avant de transmettre les octets. Avec `fonds=None`, indiquer les 40 caractères du commit et utiliser une session GitHub CLI autorisée. Avec une copie Git privée, le fichier peut rester hors de l’arborescence extraite. Pour un lecteur externe, `python -B outils/audit/references.py --lire AJ12-0840000 --revision b758d43a89165a704f05bdb4920448dd1d818f7a` produit le même flux binaire à consommer directement. Garder les références et les comparaisons privées.
 
+## Construire les paysages du 004
+
+[Le registre du 004](plateau/ateliers_004.py) relie chaque recette à une scène éditable. [L’atelier](plateau/produire_004.py) reconnaît les dépendances Python des recettes. Après une modification de pilotis, inspecter la liste proposée puis lancer les travaux dans la copie du chantier. Utiliser Python 3.11 avec NumPy, SciPy, Pillow et Shapely 2.1 ou ultérieur, Blender 4.5 LTS et Godot 4.8. Les temporaires suivent TMP et TEMP sur le volume du projet.
+
+```powershell
+python -B outils/plateau/produire_004.py
+python -B outils/plateau/produire_004.py --simuler --depuis outils/plateau/rovia_pilotis.py
+python -B outils/plateau/produire_004.py --blender $blender --godot $godot --depuis outils/plateau/rovia_pilotis.py
+python -B outils/plateau/produire_004.py gondoles lieux --blender $blender --godot $godot
+```
+
+Pour itérer sur une scène, on peut réemployer les [contours inchangés](plateau/contours_plan.py). Donner un dossier temporaire **propre à ce chantier**, hors du dépôt.
+
+```powershell
+python -B outils/plateau/produire_004.py gondoles --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/plateau/contours_plan.py
+python -B outils/plateau/rovia_emprises.py --verifier
+```
+
+Le premier passage lit les appuis, calcule puis conserve un fichier par lot. Les suivants relisent les triangles, la méthode de projection et les versions de calcul. Une modification entraîne une nouvelle projection du lot. Les seuils de maisons, les bandes d'eau et l'assemblage du plan sont toujours recalculés. La deuxième commande vérifie la reprise sur un exemple éphémère. La troisième reconstruit **sans cache** et compare chaque octet au plan du jeu. Avant la remise, la lancer même si le contrôle rapide d'assemblage passe. Sur les 121 lots du chantier `f321d8ae`, les 7 197 emprises étaient identiques en calcul complet (65,3 s), en création du cache (47,1 s) et à la reprise (4,8 s). Mesures ponctuelles sur le poste de développement en charge, hors Blender, Godot et tests en jeu.
+
+Sans sélection, `produire_004.py` [vérifie](plateau/verifier_quartiers.py) les registres, poses, maillages, paliers et secteurs. `lieux` déplace les départs et chemins d’essai indépendamment du terrain. `terrain` rebâtit aussi les rives, le fond de carte et les recettes des volumes. `granit` reconstruit les vingt niveaux de la tour. `--tous` combine ces opérations et **remplace les sources Blender concernées**. Pour conserver une sculpture manuelle, réexporter directement sa source puis contrôler les appuis et les limites de lot.
+
+```powershell
+& $blender --background --factory-startup --threads 2 --python-exit-code 1 --python outils/plateau/ensembles_blender.py -- sources/plateau/Gondoles.blend .
+```
+
+L’ordre des travaux est séquentiel. Les écritures partagent le registre des quartiers. Après construction d’un décor, [les emprises de la carte locale](plateau/rovia_emprises.py) sont recalculées sur les contacts exportés. La recette `emprises` seule suffit après une retouche directe de maillage. Contrôler leur correspondance avec `python -B outils/plateau/rovia_emprises.py --verifier`. Le calcul des dépendances porte sur les imports locaux, y compris les fonctions empruntées à une autre recette. Pour un changement du dessin des voies, de fichiers de données ou de ressources référencées par leur nom dans une chaîne de caractères, choisir les lots à la main. Le fond de carte et les deux semis se comparent aussi en lecture seule avec `--verifier` sur [rovia_plan](plateau/rovia_plan.py), [rovia_berges](plateau/rovia_berges.py) et [rovia_carte](plateau/rovia_carte.py). Contrôler ensuite les trajets voisins dans les deux sens et revoir la matière, les cadrages et les abords en jeu.
+
+### Relire les paysages entre deux destinations
+
+Sur le 004, les coupes d’un même appel partagent le chargement du plateau.
+Indiquer le numéro de voie, l’intervalle en mètres puis, si nécessaire, le
+début, la fin exclue et l’angle du regard en degrés. Le premier départ est
+à mi-intervalle par défaut. `--inverse` retourne le regard. Pour contrôler
+ce que le cadrage d’une destination laisse derrière et sur les côtés,
+utiliser `--revers` avec `--album`. Ranger ces essais hors du dépôt.
+
+```powershell
+python -B outils/horunka/controle_isole.py $jeu "$essai\rives" --delai 7200 -- --rovia --album --echantillons --coupes=6,500 --coupes=4,300,150,1800,35
+python -B outils/horunka/controle_isole.py $jeu "$essai\quais" --delai 7200 -- --rovia --album --carte --revers --vues=536,537,544
+python -B outils/horunka/controle_isole.py $jeu "$essai\contact" --delai 7200 -- --rovia --trajets --voies=0,4,6,12
+```
+
+La caméra se pose sur le contact réellement chargé. Les images servent
+à relever les répétitions, les éléments flottants, les transitions brutales
+et les endroits vides. Les reprises se font dans le relief ou dans les
+sources des volumes. Les tests de parcours restent nécessaires pour
+franchir les raccords dans les deux sens.
+
+Sur les lieux à plusieurs niveaux, `cotes_marche` donne les altitudes à retrouver sur les points du chemin en mètres, dans les deux sens. La sonde de départ évite de placer la capsule sur le toit. Le contrôle `--angle=chemin,point,cap,inclinaison,sens` se déclenche pendant la marche, à l’appui du joueur. Les indices du chemin et du point commencent à zéro. Le cap part du nord vers l’est, en degrés. Une inclinaison positive relève les yeux. Le sens facultatif vaut 0 à l’aller, 1 au retour. Répéter l’argument pour plusieurs prises. Toute prise demandée mais manquée invalide l’essai. À la fenêtre orientale du séjour, `--balcon` répète la prise de l’autre côté de la vitre en vol, aux mêmes hauteur et direction.
+
+```powershell
+python -B outils/horunka/controle_isole.py $jeu "$essai\galerie" --delai 7200 -- --rovia --album --trajets --voies=48,50,51 --angle=48,2,0,19 --angle=50,6,180,-8 --angle=51,5,0,-13
+python -B outils/horunka/controle_isole.py $jeu "$essai\chateau" --delai 7200 -- --rovia --album --vues=573,574 --carte --balcon --vol
+```
+
+[Les coupes intérieures](plateau/niveaux_plan.py) sont calculées avec les emprises. Chaque escalier reprend ses extrémités dans le même tableau que le test à pied. Lire la carte locale et la miniature aux paliers et en descendant. Une pièce dessinée sur le mauvais niveau, une porte invisible, une table gommée par un anneau intérieur ou un obstacle absent du plan demandent un nouvel examen du volume et de sa coupe. Le contrôle de matière de la [fabrique](plateau/fabrique_blender.py) détecte aussi les attributs de feuillage sur un tissu du 004. Les broderies doivent rester immobiles sur les pages, les coussins et les tapis.
+
 ## Essais Windows en arrière-plan
+
+Le [lanceur régional](plateau/visites_002.py) peut tester le 004 sur
+l’exécutable Windows. Les témoins de chaque commande vérifient que le
+jeu a bien emprunté le trajet demandé. Une étape incomplète ou la
+substitution d’un résultat d’un autre essai fait échouer la série.
+
+```powershell
+python -B outils/plateau/visites_002.py $jeu "$essai\quatre" --plateau 004
+python -B outils/plateau/visites_002.py $jeu "$essai\tours" --seulement continu_004
+```
+
+- `barque` franchit la porte dans les deux sens. `canaux` exige l’appui,
+  le regard et le plan de **chaque** départ inscrit. `escales` ajoute
+  le vol et le retour au sol, la halte et les changements de couche.
+  Dans les [viviers](../docs/plateau/passages.md#les-viviers-des-collines),
+  ajouter au contrôle isolé `--rovia --album --vues=577 --carrelets` pour
+  photographier les trois positions du filet. La course de chacun des trois
+  treuils doit garder le câble de la bonne longueur et le moyeu sur son axe.
+- `conduits` joue toutes les voies, puis chaque détour, dans les deux sens.
+  Le contrôle suit les nouveaux tracés du jeu sans modifier la série.
+  `refuges` passe dans les deux salles. `granit` monte et redescend les
+  vingt niveaux. `continu_004` enchaîne les quatre tours sans voyage rapide.
+- Garder le terrain, la carte et les ressources fixes pendant un contrôle
+  sur les sources. Les données sont relues à chaque retour d’une tour.
+  Sur un export le lanceur compare les empreintes des fichiers avant et
+  après la série. Il conserve son rapport hors du dépôt.
 
 **Passer d’un étage à l’autre.** Sur l’[export 0.7.0](../docs/plateau/essais.md#version-windows-070), utiliser `--seulement continu` avec le [lanceur de visites](plateau/visites_002.py). Le joueur part du seuil de la première tour, traverse les trois tours et les deux plateaux supérieurs puis revient au 001 sans autre voyage rapide. Chaque sens de chaque plateau, le retour aux racines, la porte fermée du 004 et le retour au 001 ont leurs propres témoins. `--plateau 003` exécute indépendamment les onze parcours de la forêt, des intérieurs, des rues, des voies et de la tour. Le choix par défaut conserve la série du 002.
 

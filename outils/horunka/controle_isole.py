@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 
 def commande_controle(programme, arguments, projet=None, verbeux=False):
@@ -47,6 +48,7 @@ def commande_controle(programme, arguments, projet=None, verbeux=False):
 def lancer(programme, dossier, arguments, delai, projet, verbeux):
     import msvcrt
 
+    import pywintypes
     import win32con as con
     import win32event
     import win32process as proc
@@ -95,7 +97,28 @@ def lancer(programme, dossier, arguments, delai, projet, verbeux):
             fil.Close()
             try:
                 print(f"Essai {pid} sur {debut.lpDesktop}", flush=True)
-                fini = win32event.WaitForSingleObject(processus, 1000 * delai)
+                # Un pilote ou le moteur peut relever la classe après
+                # l'initialisation graphique. Garder la priorité de l'essai
+                # en utilisant exclusivement le handle créé ici. Ne jamais
+                # remonter un processus déjà plus bas.
+                echeance = time.monotonic() + delai
+                while True:
+                    reste = max(0, round((echeance - time.monotonic()) * 1000))
+                    fini = win32event.WaitForSingleObject(processus, min(reste, 1250))
+                    if fini != win32event.WAIT_TIMEOUT or reste <= 1250:
+                        break
+                    try:
+                        if proc.GetPriorityClass(processus) not in (
+                            proc.IDLE_PRIORITY_CLASS, proc.BELOW_NORMAL_PRIORITY_CLASS
+                        ):
+                            proc.SetPriorityClass(processus, proc.BELOW_NORMAL_PRIORITY_CLASS)
+                            print(f"Priorité basse rétablie pour l’essai {pid}", flush=True)
+                    except (OSError, pywintypes.error):
+                        # Le moteur a pu terminer entre l'attente et la lecture.
+                        if win32event.WaitForSingleObject(processus, 0) == win32event.WAIT_TIMEOUT:
+                            proc.TerminateProcess(processus, 124)
+                            win32event.WaitForSingleObject(processus, 10000)
+                            raise
                 if fini == win32event.WAIT_TIMEOUT:
                     print(f"Délai de {delai} s dépassé pour cet essai", file=sys.stderr)
                     proc.TerminateProcess(processus, 124)

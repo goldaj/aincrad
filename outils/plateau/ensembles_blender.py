@@ -9,6 +9,8 @@ import bpy
 
 ICI = Path(__file__).resolve().parent
 ROOT = ICI.parents[1]
+sys.path.insert(0,str(ICI))
+from ateliers_004 import SCENES_004
 sys.path.insert(0,str(ICI.parent/"horunka"))
 from source_blender import enregistrer_source
 from blender import materiau
@@ -19,6 +21,8 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Labyrinthe002": "labyrinthe",
           "Sylve": "zumfut", "Zumfut": "zumfut", "Defile": "zumfut", "Camps003": "zumfut", "Bois003": "zumfut", "Dessell": "zumfut", "Anse": "zumfut", "Porche003": "zumfut",
           "TourSombre": "sombre",
+          "TourGranit": "granit",
+          **dict.fromkeys(SCENES_004.values(), "rovia"),
           "Passages": "passages", "Seuils001": "seuils_001",
           "Palais001": "interieurs_001", "Douves001": "interieurs_001",
           "Eglise001": "interieurs_001", "Ferme001": "interieurs_001",
