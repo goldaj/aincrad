@@ -1,7 +1,7 @@
 """E00827 Atelier des heures retenues -- architecture et accessoires originaux, mécanismes statiques."""
 import sys,json,os
 from pathlib import Path
-from math import pi,tau,sin,cos,sqrt
+from math import pi,tau,sin,cos,sqrt,exp
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 if os.getenv('AINCRAD_RECETTES'):sys.path.append(os.environ['AINCRAD_RECETTES'])
@@ -91,18 +91,31 @@ def roue(m,x,y,z,r,nt=24,ep=.039,phase=0,teinte=OR):
     m.fut((x,y,z-ep*1.2),(x,y,z+ep*1.6),r*.067,r*.055,FERNOIR,FER,24)
 
 def cadran(m,x,y,z,r,v):
-    # enamel dial with a small curved surface and real applied markers, two distinct hands and central cap.
-    m.fut((x,y,z-.035),(x,y,z+.004),r*.88,r*.91,IV,ÉMAIL,72)
-    anneau(m,x,y,z+.005,r*.888,r*1.03,.052,OR,LAITON,72)
-    anneau(m,x,y,z+.032,r*.73,r*.746,.012,CUIVRE,LAITON,72)
+    # Thin enamel dial inset in a turned bronze bezel, patina follows ring segments.
+    m.fut((x,y,z-.018),(x,y,z+.003),r*.88,r*.91,IV,ÉMAIL,72)
+    anneau(m,x,y,z+.003,r*.902,r*1.013,.028,OR,LAITON,96)
+    anneau(m,x,y,z+.018,r*.866,r*.889,.009,CUIVRE,LAITON,96)
+    anneau(m,x,y,z+.014,r*.705,r*.716,.008,CUIVRE,LAITON,96)
     for i in range(60):
-        a=tau*i/60;rr=r*(.672 if i%5==0 else .695);r2=r*.823;ww=(.022 if i%5==0 else .008)*r/.3
-        m.poutre((x+rr*cos(a),y+rr*sin(a),z+.035),(x+r2*cos(a),y+r2*sin(a),z+.035),ww,FERNOIR if i%5==0 else CUIVRE,LAITON)
-    # Non-functional hands frozen to an arbitrary display arrangement.
+        a=tau*i/60;rr=r*(.765 if i%5==0 else .798);r2=r*.854;ww=(.013 if i%5==0 else .005)*r/.3
+        m.poutre((x+rr*cos(a),y+rr*sin(a),z+.017),(x+r2*cos(a),y+r2*sin(a),z+.017),ww,FERNOIR,LAITON)
+    # Cardinal Roman indicators physically applied at a fine readable scale, not a row of large blocks.
+    def numeral(u,h,segments):
+        for (a0,b0),(a1,b1) in segments:m.poutre((u+a0*r,h+b0*r,z+.022),(u+a1*r,h+b1*r,z+.022),.008*r/.3,FERNOIR,FER)
+    numeral(x,y+r*.59,[((-.12,-.07),(-.035,.07)),((-.12,.07),(-.035,-.07)),((.015,-.07),(.015,.07)),((.08,-.07),(.08,.07))])
+    numeral(x+r*.60,y,[((-.06,-.07),(-.06,.07)),((0,-.07),(0,.07)),((.06,-.07),(.06,.07))])
+    numeral(x,y-r*.61,[((-.09,.06),(-.04,-.07)),((-.04,-.07),(.01,.06)),((.074,-.07),(.074,.07))])
+    numeral(x-r*.60,y,[((-.08,-.07),(-.08,.07)),((-.012,-.07),(.075,.07)),((-.012,.07),(.075,-.07))])
+    # Long taper, narrow raised bronze edge and dark steel field; static arbitrary indication.
     for aa,L,ww in ((.7+v*.45,r*.47,.029*r/.3),(2.28-v*.31,r*.72,.019*r/.3)):
-        p=(x+L*cos(aa),y+L*sin(aa),z+.044);q=(x-.08*r*cos(aa),y-.08*r*sin(aa),z+.044)
-        m.poutre(q,p,ww,BLEU_D,FER);m.boule(p,(ww*.68,ww*.68,ww*.42),BLEU_D,FER,14,7)
-    m.fut((x,y,z+.039),(x,y,z+.072),r*.064,r*.043,OR,LAITON,24)
+        dx,dy=cos(aa),sin(aa);ux,uy=-dy,dx
+        def p(mu,la,zz):return x+dx*mu+ux*la,y+dy*mu+uy*la,zz
+        outline=[p(-.09*r,0,z+.033),p(0,ww*.52,z+.033),p(L*.67,ww*.26,z+.033),p(L,0,z+.033),p(L*.67,-ww*.26,z+.033),p(0,-ww*.52,z+.033)]
+        m.face(outline,BLEU_D,FER);back=[(p[0],p[1],z+.025) for p in outline];m.face(back[::-1],FERNOIR,FER)
+        for k in range(len(outline)):j=(k+1)%len(outline);m.face([outline[k],outline[j],back[j],back[k]],OR,LAITON)
+    m.fut((x,y,z+.028),(x,y,z+.054),r*.055,r*.032,OR,LAITON,24)
+    # A delicate subdial engraved with concentric brass rings, no extra function.
+    anneau(m,x,y-r*.34,z+.012,r*.105,r*.115,.006,CUIVRE,LAITON,40)
 
 def horloge(d,x,z,y,a,v):
     m=d.lot('HorlogesDomestiquesBoitiers','Mobilier');w=.97 if v==0 else .83;ht=2.28 if v==0 else 2.13
@@ -119,22 +132,30 @@ def horloge(d,x,z,y,a,v):
         m.taille_douce((0,1.91,0),(w,.13,.65),wood,BOIS,coupe=.041)
         # Crown profile differs by cabinet, both own relief and trim.
         if v==0:
-            for j in range(22):
-                a0=pi*j/22;a1=pi*(j+1)/22;r=w*.5
-                p=[(r*cos(a0),1.94+r*.55*sin(a0)),(r*cos(a1),1.94+r*.55*sin(a1))]
-                m.face([(p[0][0],p[0][1],front),(p[1][0],p[1][1],front),(p[1][0],1.93,front),(p[0][0],1.93,front)],wood,BOIS)
-            with m.repere(0,1.95,front):m.taille_douce((0,.018,0),(w,.04,.055),OR,BOIS,coupe=.01)
+            # Laminate a three dimensional arched crest with interior offset mouldings.
+            n=40;rad=w*.46
+            def pp(a,scale,zz):return (rad*scale*cos(a),1.955+rad*.56*scale*sin(a),zz)
+            for i in range(n):
+                a0=pi*i/n;a1=pi*(i+1)/n
+                m.face([pp(a0,1,front),pp(a1,1,front),(rad*cos(a1),1.942,front),(rad*cos(a0),1.942,front)],wood,BOIS)
+                m.face([pp(a0,1,-.16),pp(a1,1,-.16),pp(a1,1,front),pp(a0,1,front)],melange(wood,.88+.09*sin(i*.27)),BOIS)
+                m.face([pp(a0,.84,front+.008),pp(a1,.84,front+.008),pp(a1,.91,front+.008),pp(a0,.91,front+.008)],melange(PIN,.80+.11*sin(i*.25)),BOIS)
+            m.taille_douce((0,1.94,.214),(w-.035,.039,.12),NOYER,BOIS,coupe=.012)
         else:
-            m.taille_douce((0,2.02,0),(w-.10,.12,.59),wood,BOIS,coupe=.052)
+            m.taille_douce((0,2.02,0),(w-.1,.12,.59),wood,BOIS,coupe=.052)
+            m.taille_douce((0,2.079,.245),(w-.21,.025,.11),PIN,BOIS,coupe=.010)
         # Clockface upper separate from open lower movement bay.
-        m.taille_douce((0,1.66,.08),(w-.22,.49,.30),NOYER,BOIS,coupe=.033)
+        m.taille_douce((0,1.66,.08),(w-.22,.49,.28),NOYER,BOIS,coupe=.033)
+        for s in (-1,1):m.taille_douce((s*(w*.35),1.66,.228),(.032,.42,.019),PIN,BOIS,coupe=.009)
         cadran(m,0,1.69,.251,w*.25,v)
         # Open restoration case: actual exposed back support, weights and suspended bob, no opaque fake glass.
         m.taille_douce((0,1.22,-.13),(w-.27,.24,.14),BLEU_D,BOIS,coupe=.019)
         for s in (-1,1):
             m.poutre((s*.12,1.28,-.025),(s*.12,.58,-.025),.018,OR,LAITON)
-            m.fut((s*.12,.49,-.025),(s*.12,.79,-.025),.044,.044,CUIVRE,LAITON,28)
-        m.poutre((0,1.28,.117),(0,.50,.117),.031,OR,LAITON)
+            m.fut((s*.12,.49,-.025),(s*.12,.79,-.025),.036,.040,CUIVRE,LAITON,32)
+            for yy in (.495,.785):m.fut((s*.12,yy-.009,-.025),(s*.12,yy+.009,-.025),.045,.044,OR,LAITON,32)
+        m.poutre((0,1.28,.117),(0,.50,.117),.020,OR,LAITON)
+        m.fut((0,1.21,.096),(0,1.29,.096),.042,.035,OR,LAITON,24)
         m.fut((0,.57,.110),(0,.57,.15),.13,.14,OR,LAITON,48)
         anneau(m,0,.57,.152,.113,.139,.016,CUIVRE,LAITON,48)
         # Insets for missing glass door and brass hinge plates, visibly serviceable but static.
@@ -144,11 +165,13 @@ def horloge_table(m,v):
     # Portable clock silhouette: arched housing and low brass feet, not scaled-down grandfather clock.
     w=.62 if v==0 else .72;h=.55 if v==0 else .49
     for s in (-1,1):m.taille_douce((s*w*.34,.043,0),(.14,.086,.34),CUIVRE,LAITON,coupe=.02)
-    m.taille_douce((0,.12,0),(w,.12,.38),NOYER,BOIS,coupe=.046)
+    m.taille_douce((0,.105,0),(w,.084,.36),NOYER,BOIS,coupe=.028)
+    m.taille_douce((0,.154,0),(w-.07,.031,.31),PIN,BOIS,coupe=.012)
     # circular body with laminated wood frame, front/rear cap.
-    m.fut((0,h*.61,-.13),(0,h*.61,.123),h*.46,h*.47,BLEU_D if v==0 else NOYER,BOIS,48)
+    m.fut((0,h*.61,-.13),(0,h*.61,.109),h*.43,h*.44,BLEU_D if v==0 else NOYER,BOIS,64)
+    anneau(m,0,h*.61,.126,h*.415,h*.45,.023,NOYER,BOIS,72)
     cadran(m,0,h*.61,.147,h*.36,v+2)
-    for s in (-1,1):m.poutre((s*w*.41,.18,0),(s*w*.21,h*.72,0),.052,PIN,BOIS)
+    for s in (-1,1):m.poutre((s*w*.39,.15,0),(s*w*.22,h*.64,0),.036,PIN,BOIS)
 
 def etabli(d,x,z,y,a):
     m=d.lot('EtabliDesMouvementsTenons','Mobilier')
@@ -160,6 +183,9 @@ def etabli(d,x,z,y,a):
             m.poutre((u,.18,-.43),(u,.58,.43),.071,PIN,BOIS)
         for t in (-.45,.45):m.taille_douce((0,.73,t),(2.20,.22,.115),NOYER,BOIS,coupe=.029)
         for i in range(5):m.taille_douce((0,.91,(i-2)*.22),(2.42,.145,.213),melange(PIN,.83+.08*(i%3)),BOIS,k=0,coupe=.018)
+        for z0 in (-.533,.533):m.taille_douce((0,.931,z0),(2.38,.083,.045),NOYER,BOIS,coupe=.014)
+        for u in (-1.03,1.03):
+            for t in (-.443,.443):m.boule((u,.985,t),(.017,.005,.017),melange(PIN,.52),BOIS,18,8)
         for u in (-.66,0,.66):
             m.taille_douce((u,.76,.514),(.56,.19,.075),BLEU_D,BOIS,coupe=.018)
             m.taille_douce((u,.76,.557),(.44,.13,.016),PIN,BOIS,coupe=.01)
@@ -177,17 +203,38 @@ def etabli(d,x,z,y,a):
                 for j in range(10):
                     aa=tau*j/10;m.bloc((u+.056*cos(aa),.009,.056*sin(aa)),(.018,.017,.018),OR,LAITON)
                 m.fut((u,.018,0),(u,.034,0),.015,.014,FERNOIR,FER,14)
-        for i in range(3):
-            u=-.95+i*.20;t=.32-.04*sin(i*1.7)
-            m.fut((u,1.012,t-.055),(u,1.012,t+.015),.018,.021,NOYER,BOIS,16)
-            m.poutre((u,1.012,t+.008),(u,1.012,t+.15),.012,FERNOIR,FER)
-        m.taille_douce((-.30,1.02,-.20),(.58,.068,.37),BLEU_D,BOIS,coupe=.026)
-        for s in (-1,1):m.taille_douce((-.30+s*.225,1.19,-.27),(.055,.34,.075),NOYER,BOIS,coupe=.012)
-        m.poutre((-.525,1.31,-.27),(-.075,1.31,-.27),.052,CUIVRE,LAITON)
-        # Display movement mounted upright between frame bars. Static gears with gaps between silhouettes.
-        roue(m,-.30,1.20,-.218,.17,18,.024,0,OR)
-        roue(m,-.065,1.15,-.218,.064,10,.020,.11,CUIVRE)
-        m.fut((-.30,1.20,-.29),(-.30,1.20,-.17),.018,.014,FERNOIR,FER,18)
+        # Three genuinely different hand tools with restrained metal detail, on a small lined work area.
+        # Screwdriver: turned wooden handle, ferrule and narrow slotted blade.
+        m.fut((-.98,1.015,.15),(-.98,1.015,.26),.028,.025,NOYER,BOIS,28)
+        for zz in (.17,.23):m.fut((-.98,1.015,zz),(-.98,1.015,zz+.010),.030,.029,PIN,BOIS,24)
+        m.fut((-.98,1.015,.255),(-.98,1.015,.27),.027,.023,OR,LAITON,24)
+        m.poutre((-.98,1.016,.27),(-.98,1.016,.43),.013,FERNOIR,FER)
+        # Bow winding key with round opening and socket, oriented differently on board.
+        m.courbe([(-.75+.067*cos(tau*i/34),1.024,.23+.045*sin(tau*i/34)) for i in range(35)],.012,OR,LAITON,12)
+        m.poutre((-.75,1.024,.27),(-.72,1.024,.41),.018,OR,LAITON)
+        m.fut((-.72,1.024,.40),(-.72,1.024,.43),.022,.023,OR,LAITON,18)
+        # Small gripping tool with two slim handles, visible pivot and paired jaws.
+        for s in (-1,1):
+            m.poutre((-.47+s*.055,1.016,.17),(-.47+s*.018,1.016,.31),.019,NOYER,BOIS)
+            m.poutre((-.47+s*.014,1.021,.30),(-.47+s*.029,1.021,.41),.013,FERNOIR,FER)
+        m.fut((-.47,1.008,.30),(-.47,1.035,.30),.024,.019,OR,LAITON,18)
+        # Open movement mounted on solid framework with a visible axle-bearing plate and separated gears.
+        m.taille_douce((-.30,1.018,-.22),(.64,.064,.42),BLEU_D,BOIS,coupe=.025)
+        for s in (-1,1):
+            u=-.30+s*.265;m.taille_douce((u,1.27,-.30),(.055,.46,.075),NOYER,BOIS,coupe=.012)
+            m.taille_douce((u,1.104,-.27),(.083,.043,.10),OR,LAITON,coupe=.009)
+        m.poutre((-.565,1.49,-.30),(-.035,1.49,-.30),.047,CUIVRE,LAITON)
+        for yy in (1.19,1.37):m.poutre((-.545,yy,-.294),(-.055,yy,-.294),.040,CUIVRE,LAITON)
+        for u,yy in ((-.36,1.275),(-.095,1.22),(-.165,1.40)):
+            m.fut((u,yy,-.326),(u,yy,-.230),.023,.020,OR,LAITON,24)
+            m.fut((u,yy,-.31),(u,yy,-.175),.012,.011,FERNOIR,FER,22)
+        roue(m,-.36,1.275,-.218,.17,26,.027,.02,OR)
+        roue(m,-.095,1.22,-.218,.075,14,.020,.11,CUIVRE)
+        roue(m,-.165,1.40,-.244,.079,16,.021,.27,OR)
+        # Fine crosspiece and visible fastening pins, actual supports behind wheels, all stationary.
+        for u in (-.542,-.058):
+            for yy in (1.19,1.37,1.48):m.fut((u,yy,-.272),(u,yy,-.258),.018,.016,FERNOIR,FER,18)
+        m.poutre((-.325,1.30,-.178),(-.295,1.47,-.178),.013,FERNOIR,FER)
     # Fixed focused light at worktable, without artificial ceiling fixture occupying player's lintel.
     d.lumiere((x-.10*sin(a),y+2.10,z+.40*cos(a)), 'f3ca84',2.55,1.27,.14)
 
@@ -230,6 +277,24 @@ def cartouche(d,x,z,y,a,v):
             m.poutre((.13,-.19,.037),(.18,.22,.037),.013,OR,LAITON)
         for u in (-.31,.31):m.boule((u,.28,.011),(.021,.021,.012),OR,LAITON,12,8)
 
+def oreiller_horloger(m,x,z):
+    # Stuffed rectangular silhouette with pressed center, edge seam and continuous fabric normals.
+    n,st=48,20;w,l,h=.62,.43,.146;y=.850
+    def p(t,a):
+        c,s=cos(a),sin(a);r=sin(t);u=w*.5*(1 if c>=0 else -1)*abs(c)**.48*r**.66;v=l*.5*(1 if s>=0 else -1)*abs(s)**.56*r**.69
+        py=y+h*.5*cos(t)*(1-.20*exp(-((u/.17)**2+(v/.12)**2)))+.009*sin(3*a+2*t)*r
+        return x+u,py,z+v
+    def vtx(t,a):
+        q=p(t,a);eps=.0005;b=p(t,a+eps);c=p(t,a-eps);d=p(min(pi,t+eps),a);e=p(max(0,t-eps),a)
+        u=tuple(b[i]-c[i] for i in range(3));w=tuple(d[i]-e[i] for i in range(3));N=(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]);l2=sqrt(sum(v*v for v in N))
+        return q,tuple(v/l2 for v in N) if l2>1e-10 else (0,1 if t<pi/2 else -1,0),(a/tau*1.3,t/pi*.6)
+    def face(ps,ton):m.face([p[0] for p in ps],ton,ÉTOFFE,normales=[p[1] for p in ps],uv=[p[2] for p in ps])
+    rows=[[vtx(pi*j/st,tau*i/n) for i in range(n)] for j in range(1,st)]
+    for i in range(n):j=(i+1)%n;face([vtx(0,tau*(i+.5)/n),rows[0][j],rows[0][i]],LIN)
+    for k,(a,b) in enumerate(zip(rows,rows[1:])):
+        ton=melange(LIN,.87 if k==st//2-2 else .96+.04*cos(k*.55))
+        for i in range(n):j=(i+1)%n;face([a[i],a[j],b[j],b[i]],ton)
+    for i in range(n):j=(i+1)%n;face([vtx(pi,tau*(i+.5)/n),rows[-1][i],rows[-1][j]],melange(LIN,.86))
 def lit_horloger(d,x,z,y,a):
     m=d.lot('LitHorlogerTournes','Mobilier');w,l=1.86,2.14
     with place(d,m,x,z,y,w,l,1.10,a):
@@ -249,7 +314,7 @@ def lit_horloger(d,x,z,y,a):
         def p(i,j):
             u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M
             env=sin(pi*i/N)**.53*sin(pi*j/M)**.55
-            yy=.785+env*(.018*sin(z*16+u*5)+.011*sin(u*20-z*7))-.009*cos(u*6)*(j/M)**2
+            yy=.810+env*(.015*sin(z*16+u*5)+.010*sin(u*20-z*7))-.005*cos(u*6)*(j/M)**2
             return u,yy,z
         rows=[[p(i,j) for i in range(N+1)] for j in range(M+1)]
         for j in range(M):
@@ -259,11 +324,10 @@ def lit_horloger(d,x,z,y,a):
         border=rows[0]+[r[-1] for r in rows[1:]]+rows[-1][-2::-1]+[r[0] for r in rows[-2:0:-1]]
         for i,a0 in enumerate(border):
             b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
-            m.face([a0,b,(b[0],.753,b[2]),(a0[0],.753,a0[2])],BLEU_D,ÉTOFFE,uv=[(0,(a0[1]-.753)/1.3),(dist/1.3,(b[1]-.753)/1.3),(dist/1.3,0),(0,0)])
+            m.face([a0,b,(b[0],.777,b[2]),(a0[0],.777,a0[2])],BLEU_D,ÉTOFFE,uv=[(0,(a0[1]-.777)/1.3),(dist/1.3,(b[1]-.777)/1.3),(dist/1.3,0),(0,0)])
         # Rectangular stuffed pillows with a seam and a rounded edge, not disks.
         for u in (-w*.225,w*.225):
-            m.taille_douce((u,.825,-l*.27),(.62,.13,.43),LIN,ÉTOFFE,coupe=.061)
-            for s in (-1,1):m.poutre((u+s*.265,.856,-l*.27-.12),(u+s*.265,.856,-l*.27+.12),.009,melange(LIN,.7),ÉTOFFE)
+            oreiller_horloger(m,u,-l*.27)
 
 def commode_linge(d,x,z,y,a,w=1.58):
     m=d.lot('CommodeHeuresLinge','Mobilier')
@@ -287,13 +351,18 @@ def table_repas(d,x,z,y,a):
                 profil(m,u,0,t,[(0,.08),(.07,.071),(.19,.084),(.32,.048),(.61,.053),(.68,.079),(.72,.087)],NOYER,BOIS,n=20)
         for t in (-.40,.40):m.taille_douce((0,.69,t),(1.49,.12,.10),NOYER,BOIS,coupe=.015)
         for t in (-.37,-.125,.125,.37):m.taille_douce((0,.782,t),(1.65,.105,.238),PIN,BOIS,k=0,coupe=.014)
+        m.taille_douce((0,.846,.02),(.31,.018,.82),BLEU,ÉTOFFE,coupe=.006)
+        for zz in (-.36,.40):
+            for i in range(-2,3):m.poutre((i*.052,.856,zz),(i*.052+.006,.856,zz+.028),.005,LIN,ÉTOFFE)
         # Two uneven plates with hollow rim and pitcher, faint signs of meal.
         for u in (-.43,.44):
             m.fut((u,.836,0),(u,.850,0),.135,.145,IV,ÉMAIL,40)
             m.courbe([(u+.147*cos(tau*i/48),.861,.147*sin(tau*i/48)) for i in range(49)],.013,BLEU,ÉMAIL,10)
             m.poutre((u+.19,.85,-.13),(u+.192,.85,.12),.017,NOYER,BOIS)
-        profil(m,0,.837,-.20,[(0,.064),(.025,.100),(.15,.115),(.23,.081),(.26,.088)],CUIR,ÉMAIL,n=32)
-        m.courbe([(.084,1.072,-.20),(.146,1.053,-.20),(.147,.958,-.20),(.101,.94,-.20)],.025,CUIR,ÉMAIL,12)
+            m.fut((u+.08,.837,.28),(u+.08,.968,.28),.046,.052,CUIR,ÉMAIL,26)
+            m.courbe([(u+.126,.95,.28),(u+.156,.937,.28),(u+.146,.885,.28),(u+.123,.878,.28)],.012,CUIR,ÉMAIL,12)
+        profil(m,0,.856,-.20,[(0,.064),(.025,.100),(.15,.115),(.23,.081),(.26,.088)],CUIR,ÉMAIL,n=32)
+        m.courbe([(.084,1.091,-.20),(.146,1.072,-.20),(.147,.977,-.20),(.101,.959,-.20)],.025,CUIR,ÉMAIL,12)
 
 def banc(d,x,z,y,a,w=1.6):
     m=d.lot('BancHeuresFuseaux','Mobilier')
