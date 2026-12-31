@@ -797,11 +797,19 @@
           "pin": "41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf",
           "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798746274578408300
+        },
+        {
+          "nonce": "57b222b9c10b4a8a9884ee2222eb7a1f",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "77bec6738a9e5025db65ac66b49213c6bdbc9930",
+          "reason": "Candidate E41 V2 41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf published main/dot after 435/435,40 views,137.06m independent favorable; QA e22c51c58ae37fac8bcb7967acfdb25d9179e5f4; publication proof c918351dfa9865d7a00078858ec85a55bc49da0c3cd70321fdf0ca7723d19ac5",
+          "utc_ns": 1798752392774890600
         }
       ],
       "owner": "atelier-potions",
-      "pin": "41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf",
-      "status": "candidate"
+      "pin": "77bec6738a9e5025db65ac66b49213c6bdbc9930",
+      "status": "merged"
     },
     "e00042": {
       "history": [
