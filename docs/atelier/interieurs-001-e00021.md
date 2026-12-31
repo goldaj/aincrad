@@ -24,3 +24,10 @@ Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON cano
 - Recette brute avant : 174ba2a44c25b7ec6a6eddc53411574a79af3fd5d890587f12e8361ff2498c99 ; après : 3493f84de6f56028dfe0bb5ec7da95dac25e7408ac6d4716c7270e0b52209224.
 - Fiche brute avant : 6ea32cabc6c8147d91f9c642ee209bcf5ec0e831a185db88cc1f6c5b300fdfa5 (la présente section modifie la fiche).
 - SHA256 GLB d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370 ; source d7c6ae8ef699b41908250b50bbdca36526f4fa00c82e4d7487ed494c54335f92 ; plan 9c74e2a038baaf0816fa080dbb1b1c5481b8be1b9d65b56b3c1891efadc3ad72.
+
+
+## Prévol capsule réelle et détours de circulation
+
+Le foyer de pêcheurs vit près de la table et cuisine d'abord, puis rangement des filets et flotteurs, chambre et lecture à l'étage. La route cuisine suit x -3,88, et le chemin vers volée s'engage orthogonalement par x -2,30 à z -5,30 avant le pied, plus de coupe du flanc. Proxy exact : uniquement deux contacts premier pied .2777, aucun autre segment ni station sous .34.
+
+Vérification recette : construction native Blender 4.5.17 un fil sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule rayon .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant 9c74e2a038baaf0816fa080dbb1b1c5481b8be1b9d65b56b3c1891efadc3ad72, après a53334eebafa0624fabebaa4785d98b554c180dbe1d6e3a9626f8d03f02530dd.
