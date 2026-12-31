@@ -1,0 +1,19 @@
+{
+  "validations": {
+    "E00003": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00003.glb": "b61c1fee9ad9d5af048fc5e2f08d8cf712e6bd4f917ff182cb701cada7cf72ef"
+      },
+      "preuve": "docs/plateau/essais.md#cordonnerie-e00003--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "511abfc9e272d90d504eb5514a30c3672a9660873b92aca20f7b2474a1cd95de"
+    }
+  },
+  "format": "aincrad.qa-interieurs-001/1"
+}

@@ -2054,3 +2054,23 @@ Import, export et les trois contrôles : code de sortie zéro. Les journaux d'er
 |---|---:|---|
 | `Aincrad.exe` | 104 458 752 | `d11322ff544730371950d9ecf96b2715def163449c9d1356eb0b2612f53655c1` |
 | `Aincrad.pck` | 2 682 208 612 | `1e60b3bd8fce05e283914dd51b8b3e3229dbdfda10242eebb7a00ed6d0e9eb41` |
+
+### Cordonnerie E00003 — contrôle final du 31 décembre 2026
+
+Témoin intégré : Godot 4.8 stable 6b1d9928d, GTX 1070 Vulkan Forward+, profil Équilibré 1440 × 810, audio Dummy, bureau isolé Win32, jamais le bureau du joueur. Source scène révisée `3bd4412a1cd922797bb1bcc29160eb7c69cf96c5`, intégration `5545f114` ; code de carte/clavier et prise finale `b0915b84` ; GLB SHA-256 `b61c1fee9ad9d5af048fc5e2f08d8cf712e6bd4f917ff182cb701cada7cf72ef`, plan JSON canonique SHA-256 `511abfc9e272d90d504eb5514a30c3672a9660873b92aca20f7b2474a1cd95de`, Blender SHA-256 `cc40a66029950411676f240bf780e50a68eec261391d1eae0a55cee33bfceb7e`. Les contrôles portent sur ce décor seul et les témoins historiques ; le jeu a été testé en mode projet, pas un nouvel exécutable de distribution. Les images et journaux de diagnostic sont locaux ; empreintes ci-dessous pour vérifier les preuves.
+
+| Contrôle | Résultat observé | SHA-256 du journal |
+|---|---|---|
+| `controle_interieurs_001.gd` sans écran, Équilibré | 33/33, zéro écart | `30a16f61ce1273ced936cf4fd4c42e09f84e35b8874105eeee1b9cf5678108d3` |
+| `verifier_acces_001.gd --jouer --lieu=e00003 --clavier`, sans écran | 103/103, 122,95 m à pied | `edf16aebbff608f75295b316a0fe0e7bc6ca9059f6f4e25965b54e13d2a16391` |
+| Jour, même parcours plus clavier, rendu Vulkan réel | 121/121, 122,95 m, 14 vues | `ee9243a867ee7987768e36d8eca67f12e2cf34d1a3bc4f0480277bcda521dbeb` |
+| Soir, sans lanterne, rendu Vulkan réel (banc précédent sans attente de titre prolongée, mêmes assets) | 119/119, 122,95 m, 14 vues | `d147c0ebea733d0bae8215c6037734a3a438582996c0e4095594bf31d6898afd` |
+| Régression `--court` graphique générale, avant retouche artistique (même moteur hors banc) | 204/204, allure marche 6,249 m/s, course 9,999 m/s | `65527d4260c4598e362b4f836791419aae513e57cadf241fcae3583fea065a32` |
+| Horloger, boulanger, reliure locaux, sans écran | 245/245, 34 matrices de reliure restent à vérifier par rendu | `4e01c1259038c9ae9903bfd78e53ca3ff3757e1cff464d2b5db0fb81a4cd9bc8` |
+| Horloger, boulanger, reliure, accès dans jeu sans écran | 411/411, 524,14 m à pied | `4c3d281abd7d35c04902822aaf7876ccb3f4a129ba9d5bfdade68df51c0a9a81` |
+
+Tests complémentaires : 160/160 contrôles index Godot sur 19 783 positions (19 745 candidats + 38 anciens seuils), 68/68 contrôles d'entête six résolutions, 5/5 index Python, 10/10 inventaire, 6/6 lanceur. Fenêtres, appuis, stations, meubles et deux niveaux vérifiés à hauteur d'œil ; après retouche 159 sondes Blender de la volée, 30 maillages et 54 307 faces, contrôle des surfaces sans écart. Rendu réel jour couture des chaussures visible et rideaux dégagés ; nouvelle carte niveau 0, champ de recherche lisible, E sortie visible sans titre incongru. Empreintes vues jour : présentoir `b7b5a3ffbe12b0f5d0a163f62d6181284f2ec0db98200df89febbb00d2084fda`, plan `cfdc1c2506c003087507a7ae6bfaa02e9c345c2bc496cb4f711f8f9bef56f5e4`, retour intérieur `f6d5c05875762999a0dd3fd326d2bf436b2059e5feba0cc7aee75a249ee6b245` ; vue atelier haut au soir `c9872ca2ce23175868ff1e512d8c56c2faba3adb70d9710b011424fe44d2ac45`.
+
+Échecs conservés dans le journal d'atelier local : parse initial (double variable q, `--check-only` exit1 malgré import exit0) corrigé, deux cadrages de volée occupés (28/30), corrigés puis 30/30, première revue artistique refusée (rideau et oreiller intersectés, présentation et ambiance), reprise puis 33/33 local et 96/96 marche, ajouté clavier/niveau 103/103. Un premier lanceur graphique appelait deux bancs simultanément à cause d'un argument superflu : arrêt de l'essai, lanceur corrigé, reprit les essais sans injection de `--controle` dans le banc personnalisé. Ne pas traiter les exécutions en erreur comme preuves. Avis de l'utilisateur, Ultra, VR et FPS en jeu libre ne sont pas vérifiés.
+
+Revue indépendante : 14/14 vues du jour et 14/14 vues du soir, confrontées aux cinq témoins Horunka sur le même profil. Direction favorable à l'intégration : détails de chaussures, étagère sans collision de rideau, chambre et atelier, matériaux et garde-corps à l'échelle, entrée et retour lisibles, corrections UI validées. Le verre diffus et les vitrines extérieures héritées limitent la fidélité aux vues de rue ; aucune prétention canonique ni validation personnelle du joueur. Les éclairages plus nuancés du soir gardent la circulation lisible ; l'Ultra et la VR ne sont pas testés.
