@@ -150,7 +150,9 @@ def construit():
         parcours=[[0,-3.3,0],[-4.80,-5.65,0],[-4.80,-8.2,0],[-3.90,-8.2,0],[2.80,-8.2,H0],
           [3.70,-8.2,H0],[4.70,-6.20,H0],[3.70,-5.63,H0],[0,-5.63,H0],[-3.30,-5.63,H0],[0,-5.63,H0],[4.70,-5.63,H0],[4.70,-3.70,H0],[3.80,-3.70,H0],[-2.60,-3.70,H2],[-3.52,-3.70,H2],
           [-4.25,-5.50,H2],[-3.80,-8.1,H2],[1.60,-8.1,H2],[1.6,-5.45,H2],[-4.25,-5.5,H2],[-3.52,-3.7,H2],[-2.60,-3.70,H2],[3.8,-3.7,H0],[4.70,-3.70,H0],[4.7,-6.2,H0],[3.70,-8.2,H0],[2.8,-8.2,H0],[-3.9,-8.2,0],[-4.8,-8.2,0],[-4.8,-5.65,0],[0,-3.3,0],[0,-1.42,0]])
-    f=X-.145;r=ZR+.12;mid=(ZR+ZF)/2;dep=ZF-ZR
+    # Slabs extend behind the interior side wall face (25 mm overlap).
+    # Original facade, openings, furniture and circulation remain unchanged.
+    f=X-.095;r=ZR+.12;mid=(ZR+ZF)/2;dep=ZF-ZR
     sol(d,-f,f,r,.025,teintes=PAV,mat=GRÈS,module=(.63,.69),joindre=.008)
     for niveau,y,h in [(0,0,H0-.16),(1,H0,H-.15),(2,H2,H-.12)]:
         baies=[Baie(-3.45,1.48,1.5,1.56,"jour","BrodeF"+str(niveau)+"A",PRUNE),Baie(3.45,1.48,1.50,1.56,"jour","BrodeF"+str(niveau)+"B",PRUNE)]
@@ -230,17 +232,22 @@ def construit():
     meuble(Meuble("rangement","commode",1.75,.67,1.19,20032,PRIVE),-.96,-11.33,H2)
     # Grand panneau mural et tapis en tesselles textiles, sans image externe.
     t=d.lot("RosacesEtTissus","Ornements")
-    for y,x,z,ang,mode in [(0,0,-11.92,0,0),(H0,-2.37,-.39,pi,2),(H0,0,-11.92,0,4),(H2,2.52,-11.92,0,3)]:
+    for y,x,z,ang,mode in [(0,0,-11.92,0,0),(H0,X-.12-.11,-6.10,pi/2,2),(H0,0,-11.92,0,4),(H2,2.52,-11.92,0,3)]:
         with t.repere(x,y+1.73,z,ang):échantillons(t,mode)
     for j in range(16):
         for s in (-1,1):
             with t.repere(s*.70,.013,-1.3-j*.17,s*pi/4):
                 t.bloc((0,0,0),(.12,.020,.20),PRUNE if j%2 else ROUGE,GRÈS)
     for y,h,locs in [(0,H0,[(-3.9,-2.3),(3.8,-2.3),(-4.0,-5.6),(3.7,-5.6),(-3.1,-10.2),(3.6,-10.5)]),
-       (H0,H,[(-3.5,-1.4),(1.5,-1.4),(-4.4,-5.5),(2.5,-5.5),(-4.0,-10.5),(3.4,-10.5)]),
+       (H0,H,[(-3.5,-1.4),(1.5,-1.4),(-4.4,-5.5),(2.5,-5.5),(-2.10,-10.5),(3.4,-10.5)]),
        (H2,H,[(-3.4,-1.5),(3.9,-1.5),(-4.2,-6.2),(3.5,-6.2),(-2.2,-10.5),(3.8,-10.5)])]:
         for x,z in locs:
-            suspension(d,x,z,y+h-.70,y+h-.24,taille=.36,teinte="fbe4c6" if y<H2 else "efcfd8",niveau=2.43,rayon=5.5,mouvement=.17)
+            cap=y+h-.24
+            # Four exposed upper caps need 54 mm extension to engage roof by 5 mm.
+            # Both caps already mounted to beams remain at their original height.
+            if y==H2 and (x,z) in ((-3.4,-1.5),(3.9,-1.5),(-2.2,-10.5),(3.8,-10.5)):
+                cap=y+h-.186
+            suspension(d,x,z,y+h-.70,cap,taille=.36,teinte="fbe4c6" if y<H2 else "efcfd8",niveau=2.43,rayon=5.5,mouvement=.17)
     for y in (0,H0,H2):
         for x in (-3.45,3.45):d.lumiere((x,y+2.10,-.62),"e9dbca",4.0,.90)
     stations=[("Seuil",0,-1.71,0),("Mannequins",-3.30,-3.28,0),("Fils",4.1,-5.25,0),("Point de vente",2.10,-3.05,0),
@@ -248,8 +255,9 @@ def construit():
        ("Etabli",.82,-2.22,H0),("Reserve",3.20,-9.60,H0),("Volée haute",4.70,-3.70,H0),
        ("Palier haut",-3.52,-3.70,H2),("Lit",-3.85,-2.66,H2),("Coffre",-3.8,-8.1,H2),("Table",2.11,-6.55,H2),("Second lit",3.05,-10.28,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
+    d.plan["orientation_accueil"]=-1.30
     for n,p,q,fov in [
-        ("arrivee",(0,1.67,-1.71),(-.58,1.25,-5.50),66),
+        ("arrivee",(0,1.67,-1.71),(3.8542,1.25,-2.7800),66),
         ("mannequins",(-3.30,1.67,-3.28),(-3.7,1.3,-2.15),64),
         ("fils",(4.10,1.67,-5.25),(5.25,1.35,-5.25),62),
         ("point_vente",(2.10,1.67,-3.05),(2.72,1.12,-4.13),64),
