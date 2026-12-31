@@ -2826,3 +2826,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · L0005** — [Recette finale](../plateau/essais.md#cabinet-des-loupes-de-cuivre-l0005--contrôle-final-du-31-décembre-2026) : 879/879, 70 nouvelles vues, 240.37 m à pied et régression R0004 140/140. Revue indépendante favorable.
 
 - **Assistant · R0003** — [Recette finale](../plateau/essais.md#atelier-des-marionnettes-de-récit-r0003--contrôle-final-du-31-décembre-2026) : 860/860, 70 nouvelles vues, 333.69 m à pied et régression L0005 238/238. Revue indépendante favorable.
+
+- **Assistant · L0006** — [Recette finale](../plateau/essais.md#logette-des-visages-et-miniatures-l0006--contrôle-final-du-31-décembre-2026) : 583/583, 52 nouvelles vues, 185.53 m à pied et régression R0003 230/230. Revue indépendante favorable.

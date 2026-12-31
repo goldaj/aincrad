@@ -517,6 +517,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-marionnettes-de-récit-r0003--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "7b0330b397967b178786e698996dcdd537120701a1c14e6afc1caef2a9e531f1"
+    },
+    "L0006": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/l0006.glb": "86581939151e728456b8ba69f99dd1a52c1d2a64fd3ba65bb36ee966418e8911"
+      },
+      "preuve": "docs/plateau/essais.md#logette-des-visages-et-miniatures-l0006--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "e63929da1437a86d28150996615af43b4d99ed4d724d60d84a2f60b49951eb43"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -1388,3 +1388,7 @@ Adresse originale 300005, intérieur non canonique, carte indépendante, accès 
 ### Atelier des marionnettes de récit (R0003) — 31 décembre 2026
 
 Adresse originale 200003, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r0003.md) et [recette finale](essais.md#atelier-des-marionnettes-de-récit-r0003--contrôle-final-du-31-décembre-2026).
+
+### Logette des visages et miniatures (L0006) — 31 décembre 2026
+
+Adresse originale 300006, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0006.md) et [recette finale](essais.md#logette-des-visages-et-miniatures-l0006--contrôle-final-du-31-décembre-2026).
