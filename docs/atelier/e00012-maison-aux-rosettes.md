@@ -29,3 +29,25 @@ Rejouer les tests runtime du projet avec router fragments ID100012, rue E→int�
 1f9a0690e79923901cbb5b929ddb6874ed9f8e225cdbe851216bf768deff80c2  sources/plateau/MaisonE00012.blend
 470dc1ba8e8b50b60f614a8c766cecad943818591a5a0d309db6b775f0270919  jeu/monde/interieurs_001_additions/e00012.json
 ```
+
+
+# E00012 — correction des chevauchements fenêtres/meubles (prototype)
+
+Révision du candidat `f547239f2885350390fe748648d3950ccf6a8b5b`, non validé en jeu. Les quatre meubles au contact des appuis et rideaux de baie sont déplacés à l'intérieur de 0,26 m : 001 garde-manger, 007 armoire, 015 bureau (z décroissant), 010 bibliothèque (x décroissant). Même palette, détail, meuble, fenêtre (rideau compris), station, façade, repère de pièce et escalier. Les boîtes physiques et les vues ciblant le meuble suivent la position du blueprint. Les quatre positions du blueprint ont été rectifiées, pas de correction manuelle du GLB. Les fichiers de recette `.py` restent inchangés.
+
+## Mesure avant/après, contrat strict identique (38 poses, 17 meubles, aucune exclusion, aucune dérogation)
+
+| Paire | Avant | Après |
+|---|---:|---:|
+| W003 / Mobilier001 | 426 | 0 |
+| W103 / Mobilier007 | 424 | 0 |
+| W131 / Mobilier010 | 943 | 0 |
+| W200 / Mobilier015 | 354 | 0 |
+| total | 2147 | 0 |
+
+Couples AABB mobilier/poses 6→3 ; pose/pose 0→0. Contrat et rapports JSON dans `e00012-audit-*.json`. Le contrôle non coplanaire ne garantit ni absence d'inclusion complète, ni appui moteur, ni qualité du rendu. Aucun compte de maison terminée.
+
+Recette Blender 4.3.2, CPU 2 threads, Agent Toolkit version initiale, 75 objets 80 191 faces, 918 sondes de portes, 288 sondes volées : OK. Toutes stations des trois niveaux restent reliées aux accès; mask navigation rayon .218 m / pas .025 m. SHA GLB corrigée `421f5b5b776fa13eefbcaed46fc8ba5ff461e1a07dac9caef2df816a5385c02b`, plan `b4e3a72c1e1aee5362503b4e873d972af28187fbc0dd134fb61d143a9eda416f`, blend `6e065ba6759e2018c155dc48872e8864fabc0a7fe9f8dec6f0d2adf2ac422e0e`. Les sources atlas natives ne sont pas redistribuées. Le QA visuel dans le vrai Godot et le parcours E restent requis par l'intégrateur.
+
+
+[Contrat](e00012-audit-contract.json) | [Avant](e00012-audit-avant.json) | [Après](e00012-audit-apres.json).

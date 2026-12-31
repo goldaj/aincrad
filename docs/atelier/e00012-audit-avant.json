@@ -1,0 +1,162 @@
+{
+  "allowed": [],
+  "allowed_crossings": 0,
+  "contract_sha256": "fdbf469f163978a5c5dec03f9d5817f7c189edbc1fc777530072b415f5859a07",
+  "dynamic_aabb_pairs": 0,
+  "dynamic_crossings": 0,
+  "excluded_series": {},
+  "glb_sha256": "8845d943107898bf66f43ab6f3dac80256d1f4d3ddf9a44ae9aca3dcecbd6569",
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pairs_with_crossings": [
+    {
+      "a": "SerieCroiseeE12W003_0#0",
+      "allowed_crossings": 0,
+      "b": "Mobilier001_0",
+      "candidate_triangle_pairs": 934,
+      "samples": [
+        [
+          -1.7613999843597412,
+          1.219179585856891,
+          -0.44800000071525553
+        ],
+        [
+          -1.7234001159667969,
+          1.219179585856891,
+          -0.44800000071525553
+        ],
+        [
+          -2.7314000129699707,
+          1.219179585856891,
+          -0.4480000007152554
+        ],
+        [
+          -2.6934001445770264,
+          1.219179585856891,
+          -0.4480000007152554
+        ]
+      ],
+      "samples_truncated": true,
+      "unexplained_crossings": 426
+    },
+    {
+      "a": "SerieCroiseeE12W103_0#0",
+      "allowed_crossings": 0,
+      "b": "Mobilier007_0",
+      "candidate_triangle_pairs": 1018,
+      "samples": [
+        [
+          -2.116150140762329,
+          4.750923780528465,
+          -0.4480000007152555
+        ],
+        [
+          -2.076849937438965,
+          4.750923780528465,
+          -0.4480000007152555
+        ],
+        [
+          -2.864950180053711,
+          4.750923780528465,
+          -0.44800000071525536
+        ],
+        [
+          -2.8256499767303467,
+          4.750923780528465,
+          -0.44800000071525536
+        ]
+      ],
+      "samples_truncated": true,
+      "unexplained_crossings": 424
+    },
+    {
+      "a": "SerieCroiseeE12W131_0#0",
+      "allowed_crossings": 0,
+      "b": "Mobilier010_0",
+      "candidate_triangle_pairs": 2264,
+      "samples": [
+        [
+          5.371377636284744,
+          4.729631423950195,
+          -1.71465003490448
+        ],
+        [
+          5.371377636284744,
+          4.750923780528465,
+          -1.71465003490448
+        ],
+        [
+          5.371377636284744,
+          4.729631423950195,
+          -1.6506614542580207
+        ],
+        [
+          5.371377636284744,
+          4.750923780528465,
+          -1.7146999835968018
+        ]
+      ],
+      "samples_truncated": true,
+      "unexplained_crossings": 943
+    },
+    {
+      "a": "SerieCroiseeE12W200_0#0",
+      "allowed_crossings": 0,
+      "b": "Mobilier015_0",
+      "candidate_triangle_pairs": 1005,
+      "samples": [
+        [
+          5.262121537757806,
+          7.9546637535095215,
+          -0.44800000071525636
+        ],
+        [
+          4.284430440779284,
+          7.9546637535095215,
+          -0.4480000007152563
+        ],
+        [
+          4.284430440779284,
+          7.9546637535095215,
+          -0.4480000007152563
+        ],
+        [
+          5.262121537757806,
+          7.9949559620979525,
+          -0.2800000011920929
+        ]
+      ],
+      "samples_truncated": true,
+      "unexplained_crossings": 354
+    }
+  ],
+  "plan_sha256": "470dc1ba8e8b50b60f614a8c766cecad943818591a5a0d309db6b775f0270919",
+  "retained_poses": 38,
+  "schema": "aincrad.audit-poses/1",
+  "scope": "Traversées strictes non coplanaires entre poses et structure sélectionnée, et entre poses distinctes. Ni collision, ni contact coplanaire, ni contrôle interne, ni validation en jeu.",
+  "series_count": 38,
+  "static": [
+    "Mobilier001_0",
+    "Mobilier002_0",
+    "Mobilier003_0",
+    "Mobilier004_0",
+    "Mobilier005_0",
+    "Mobilier006_0",
+    "Mobilier007_0",
+    "Mobilier008_0",
+    "Mobilier009_0",
+    "Mobilier010_0",
+    "Mobilier011_0",
+    "Mobilier012_0",
+    "Mobilier013_0",
+    "Mobilier014_0",
+    "Mobilier015_0",
+    "Mobilier016_0",
+    "Mobilier017_0"
+  ],
+  "static_aabb_pairs": 6,
+  "static_crossings": 2147
+}
