@@ -1996,11 +1996,19 @@
           "pin": "64da647d0939107ed80ebfb522d240e4d4850c2e",
           "reason": "Correction artistique V2 apres revue native; cinq fichiers et pins exacts, nouveau controle attendu.",
           "utc_ns": 1798727828486972000
+        },
+        {
+          "nonce": "84d429c3bc584591bf00787ee9c0551d",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "148c4e17ab4d34e6f59199932310ad7a1f741527",
+          "reason": "V2 publiee et QA Godot native 808/808, 68 images; main distant et fiche verifies.",
+          "utc_ns": 1798729697957460400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "64da647d0939107ed80ebfb522d240e4d4850c2e",
-      "status": "candidate"
+      "pin": "148c4e17ab4d34e6f59199932310ad7a1f741527",
+      "status": "merged"
     },
     "r0003": {
       "history": [
