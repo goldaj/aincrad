@@ -559,6 +559,20 @@
       },
       "preuve": "docs/plateau/essais.md#foyer-des-relèves-e00189--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "63dbd86f34204517f44a6b370ba93ab82de3f9f097bd44182ee2aa5fd8114b21"
+    },
+    "E00069": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00069.glb": "69e5ac8623bfb7b0286c5a3a59e8b495a01471b003542e6fb0097d86a1591107"
+      },
+      "preuve": "docs/plateau/essais.md#le-foyer-des-rondes-de-nuit-e00069--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "f09ab26f28f88c55cbc478efc0e22521f9c55d66e82c8e9577ec2bf4436c4703"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

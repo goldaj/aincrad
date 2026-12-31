@@ -1400,3 +1400,7 @@ Adresse originale 100191, intérieur non canonique, carte indépendante, accès 
 ### Foyer des relèves (E00189) — 31 décembre 2026
 
 Adresse originale 100189, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00189.md) et [recette finale](essais.md#foyer-des-relèves-e00189--contrôle-final-du-31-décembre-2026).
+
+### Le foyer des rondes de nuit (E00069) — 31 décembre 2026
+
+Adresse originale 100069, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00069.md) et [recette finale](essais.md#le-foyer-des-rondes-de-nuit-e00069--contrôle-final-du-31-décembre-2026).

@@ -2832,3 +2832,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00191** — [Recette finale](../plateau/essais.md#maison-des-collectionneurs-des-sentiers-e00191--contrôle-final-du-31-décembre-2026) : 667/667, 54 nouvelles vues, 163.99 m à pied et régression L0006 148/148. Revue indépendante favorable.
 
 - **Assistant · E00189** — [Recette finale](../plateau/essais.md#foyer-des-relèves-e00189--contrôle-final-du-31-décembre-2026) : 724/724, 68 nouvelles vues, 236.40 m à pied et régression E00191 180/180. Revue indépendante favorable.
+
+- **Assistant · E00069** — [Recette finale](../plateau/essais.md#le-foyer-des-rondes-de-nuit-e00069--contrôle-final-du-31-décembre-2026) : 776/776, 76 nouvelles vues, 172.80 m à pied et régression E00189 184/184. Revue indépendante favorable.

@@ -2829,3 +2829,59 @@ Malle ouest : vrai tissu plié à trois couches, retour et ourlets, médaille so
 A/B CPU indépendant demandé pour detail-malle/detail-lit-est/detail-lit-ouest aux poses exactes, et detail-tours recadré. A/B indépendant 8 rendus CPU exacts : V7 malle ouest tissu couches/ourlets et médaille ronde visibles ; est rouleau spiralé, linge plié et sachet noué distincts. Lits et silhouettes privées conservés. Detail-tours nouveau montre soleil entier, jeton occupé et compas voisin, plutôt que crochet vide et plaques coupées. Parité indépendante 25/26 meshes, 1248 triangles du casier rez exacts, plaque seule 0/8→8/8 coins et plaque+jeton 2/8→8/8. Pas de rainure noire/z-fighting évident sur ces macros proxy neutre, résolution/shader insuffisants pour réfuter les microjoints. Visuel favorable, revue native obligatoire. Archive compacte des planches A/B et diagnostics exacts SHA b3aaf090f65ec7b10b9b67aa93176edaf1700a44321d722e718d5040a14c748b. Contrôle native jour/soir, marche et accès E, revue macro et globale obligatoires; aucun verdict artistique anticipé. Ne compléter le verdict, métriques natives et fusion qu'après résultats exacts.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `537d05d3fceeeb889cc03925f5dbf8304fd00c2de50e9560c7cf7ecb8d0a1b85`, plan QA `5f023c4629d20c6905b78d16b8b93b039bf3dcc10d2aab08e555c023baa13422`, revue indépendante `a9c0e61790fe78b92d767792ad606a34c946c6fe2c2b08d68aa607c3453e09e9`. Reçu de régression prospectif `496f211e8f8d364702cd80ccc4150e2b2ff733bca5683a7232fb30f8539aff71`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Le foyer des rondes de nuit E00069 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `d73521849a0114ca48f3aa43d64af7fba21bb619`. [Fiche](../atelier/001/e00069.md). GLB `69e5ac8623bfb7b0286c5a3a59e8b495a01471b003542e6fb0097d86a1591107`, plan canonique `f09ab26f28f88c55cbc478efc0e22521f9c55d66e82c8e9577ec2bf4436c4703`. Recette isolée : 776/776 contrôles, 76 nouvelles vues, 172.80 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 92/92, 0 vues | `ec5bae88d909ed5037c0e55ea4e4cededa2ff297ac28f2f42d1f7622af61e856` |
+| marche | 200/200, 0 vues | `0ab321108fe35c3a5cb33681d21e44a0b8d011c0754ee02c80246d7a95e7b873` |
+| jour | 242/242, 38 vues | `44daebb0ef391de3d4a910299845f82e45d95563c39c26dfaabeac12ef3af5cd` |
+| soir | 242/242, 38 vues | `0026fbd38a16a0de9ecd94aabd05f353d803a81457f402e9c775efcf327e21df` |
+| Régression E00189 | 184/184 | `42f26e06d0bc6ec98e463d87fbfb5d338ba8884518c207e51663fad7824d7203` |
+
+# E00069 V8 — le foyer des rondes de nuit
+
+Candidat original non canonique : foyer d'un allumeur de lanternes, deux
+niveaux Cite0. Vestiaire manteau, bottes, lanterne, carnet, repas et repos diurne.
+V7 technique passée mais refus artistique ciblé sur vestiaire : cintre flottant,
+patte lanterne non ancrée et manteau sans dos. Les corrections V7 d'armoire
+et supports rideau sont conservées.
+
+V8 propriétaire exact ae659fa84aeffa6558fddb6f63f9573baf3b0817, parent direct
+V7 3c6e82cac951c04e31162f3adf2e30a3e5f9f67e, branche
+dot/interieurs001-rondes-de-nuit-e00069, registre candidat
+b9f89b069738057b3c0332f787786164abd51bb3. Quatre fichiers changés seulement.
+
+GLB69e5ac8623bfb7b0286c5a3a59e8b495a01471b003542e6fb0097d86a1591107 ;
+plan e87d88cf3d83adfa1b49e058a7f042983238e2e2070e87b306d8cdf2cf5d8a62
+(strictement identique V7) ; recette
+69e0083784dd83687cc981089c134d3b8354d3a260adff3c3605ace3422cad25 ;
+Blend b783aa3357995eb24a86e4ebfffbf4283d5f4c07676cc2a4cbba089b7927b1f2 ;
+fiche 2fc4b87964226cdf5defce1ae1b0624c731dc31972abd4d720d1984e67a6171b.
+
+Dos plissé raccordé aux bords et épaules des deux devants, ouverture frontale
+et col préservés. Crochet de cintre engagé dans traverse et cintre, bras
+de lanterne engagé dans montant avec flasque, liaison du crochet à poignée.
+27/28 maillages exacts (incl. Appuis), nœuds et matériaux exacts ; 14 808/14 808
+triangles orientés et attributs antérieurs conservés dans le vestiaire, +2 936.
+Composante textile soudée 3 980 triangles. 7 paires d'engagements volontaires,
+70/70 rayons internes ; 18/18 rayons dans fente rencontrent le dos. Réexport
+Blender4.3.2 exact. Aiguilles zéro, triangle dégénéré zéro. Coplanaire 12
+same-facing à x=.825 (0,00098405m² non-union) caps tige/flasque enfouis
+dans montant (20 mm), contacts de couture opposés intentionnels.
+
+A/B CPU 3 vues communes 6 PNG exacts ; relecture indépendante favorable,
+cintre et patte visibles ancrés, dos visible, no new convincing issue.
+Pas de validation native ni certification AAA. ZIP preuves/source
+libfile_78562c3fb8f081919393ebb3b65fabfc SHA256
+60281c1da05e63e562b9123f35fba40a06860cc8d95d4abd671aac7d56b45933 ;
+staging Eclaire-Aincrad-E69-v8-transfer/unpack.
+
+Validation native complète de la V8 exacte nécessaire (collisions, E,
+carte/niveaux, marche, jour/soir, macro et avis indépendant), puis fusion
+main seulement si favorable. Aucun changement de plan et aucun autre chantier.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `434ad483beee8e649df3f952097aaa6cf6cd8f474395cb43f0418b119c22bf0e`, plan QA `7a325786564dd71c16d5191a30885431b18885834d71b75be6562e3b458ec04c`, revue indépendante `ecb2add6c4f2117e505319c1863655255dfc139b35f0367ae643bd455d456b01`. Reçu de régression prospectif `47c78d44d6e9ea35e8d2724370d75f540f1054b54486502c750d34fb1c1b62b2`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
