@@ -1178,11 +1178,19 @@
           "owner": "maison-residentielle",
           "reason": "Domicile anciens aventuriers, conservatoire tenues de voyage et salon entraide, snapshot 99c43900/31b538c0",
           "utc_ns": 1798722048720416500
+        },
+        {
+          "nonce": "8467ee14fbc74b178eb5ca7f1bfc6847",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "0b8f56d106e0ba9650915c9339b95caa6ca9ea43",
+          "reason": "Domicile compagnons preflight strict avant revue artiste",
+          "utc_ns": 1798722474438286200
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "0b8f56d106e0ba9650915c9339b95caa6ca9ea43",
+      "status": "candidate"
     },
     "e00186": {
       "history": [
