@@ -410,11 +410,11 @@ def construire(cle=CLE):
     banquette(d)
     coffret(d,1.63,-1.03,0,pi)
     lit_alcove(d,-6.28,-2.1,H,grand=True,a=pi)
-    coffret(d,-7.31,-6.75,H,a=-pi/2)
+    coffret(d,-7.02,-7.20,H,a=-pi/2)
     buffet(d,-7.95,-5.3,-pi/2,H)
     lit_alcove(d,6.48,-1.75,H,grand=False,a=pi)
     lit_alcove(d,6.50,-4.95,H,grand=False,a=0)
-    coffret(d,4.36,-1.02,H,0)
+    coffret(d,4.60,-1.02,H,0)
     tapis(d,-5.64,-4.06,2.9,1.65,H)
     couture(d)
     # Petits détails personnels : patère à branches, pot de fleurs et paniers.
@@ -424,7 +424,7 @@ def construire(cle=CLE):
     bouquet(m,7.6,.89,-5.75,.31,teinte=SAUGE,petales=("dfc6a0","e2a38c","eed89d"))
     m.bloc((7.6,.44,-5.75),(.68,.88,.53),NOYER,BOIS)
     d.bloc((7.6,.44,-5.75),(.68,.88,.53))
-    with m.repere(1.62,2.1,-.28,pi):
+    with m.repere(2.61,2.1,-1.10,pi/2):
         cadre(m,0,0,0,.85,.63,.057,NOYER,profondeur=.08)
         m.bloc((0,0,.041),(.72,.5,.037),CIRE,ÉTOFFE)
         rameau(m,0,-.013,.071)
