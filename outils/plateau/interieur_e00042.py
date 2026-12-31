@@ -289,8 +289,8 @@ def tapis(d,x,z,y,w,l,ton):
 
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00042",ANCHOR,NORMAL,ambiance="ferme",recul=2.20)
-    d.plan.update(court="Cire et miel",superpose=True,largeur_entree=1.22,largeur_sortie=1.18,portee=3.12,accueil=2.16,
+    d=Maison(ID,NOM,"Logis du rucher de cire, E00042",ANCHOR,NORMAL,ambiance="ferme",recul=2.20)
+    d.plan.update(court="Cire et miel",superpose=True,largeur_entree=1.22,largeur_sortie=1.18,portee=3.12,accueil=2.16,orientation_accueil=-1.2150163606566495,
       axe=[[0,0],[0,-2.16],[0,-5.22]],eclairage={"fond":"dfd4b8","ambiant":"eae0ca","energie":.46,"brume":"e3d6af","densite":.0024,"lueur":.32})
     architecture(d)
     buffet(d,2.14,-1.24,0,pi/2,1.35,CHARBON,0)
@@ -355,7 +355,7 @@ def construire(cle=KEY):
        ("Palier premier",5.74,ZA,H),("Etabli",-3.44,-2.91,H),("Cuve",-4.42,-6.58,H),("Ruches",-5.91,-8.63,H),("Réserve cire",5.28,-2.55,H),("Volée B",5.75,ZB,H),
        ("Palier second",-4.52,ZB,U),("Chambre ouest",-3.70,-2.91,U),("Chambre est",3.70,-2.91,U),("Salon",4.30,-4.68,U),("Linge arrière",-6.03,-9.28,U),("Lecture arrière",5.60,-9.28,U)]
     for name,x,z,y in stations:d.repere(name,x,z,y)
-    vues=[("entree",0,-2.16,0,0,1.35,-6.8,73),("repas",-3.31,-2.91,0,-5.25,1.12,-2.60,73),("reserve",-6.8,-9.42,0,-6.8,1.29,-10.65,71),
+    vues=[("entree",0,-2.16,0,6.97,1.4,-4.75,73),("repas",-3.31,-2.91,0,-5.25,1.12,-2.60,73),("reserve",-6.8,-9.42,0,-6.8,1.29,-10.65,71),
        ("foyer",5.75,-4.75,0,6.97,1.30,-4.75,72),("miel",5.72,-9.60,0,6.87,1.27,-9.60,73),("montee",-4.52,ZA,0,.4,1.8,ZA,73),
        ("palier1",5.74,ZA,H,5.74,H+1.21,-6.9,74),("etabli",-3.44,-2.91,H,-5.4,H+1.13,-2.44,75),("cuve",-4.42,-6.58,H,-6.12,H+1.11,-6.58,73),
        ("ruches",-5.91,-8.63,H,-7.14,H+.91,-8.63,74),("stock",5.28,-2.55,H,5.48,H+1.24,-.73,74),("montee2",5.75,ZB,H,.5,H+1.56,ZB,75),
