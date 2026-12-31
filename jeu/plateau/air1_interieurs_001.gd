@@ -1,0 +1,65 @@
+extends RefCounted
+const Recette=preload("res://plateau/recette_compacte_001.gd")
+var actif=false
+var erreur=""
+var erreur_config=""
+var entries:Dictionary={}
+var base=""
+var cache_cle=""
+var cache_sha=""
+var cache_plan_sha=""
+var cache_plan:Dictionary={}
+var cache_bank:Dictionary={}
+var metrics:Dictionary={}
+func refuser(s:String)->bool:
+ erreur=s
+ return false
+func digest(s:Variant)->bool:
+ return s is String and s.length()==64 and s.is_valid_hex_number(false)
+func configurer(path:String,lieux:Dictionary)->void:
+ actif=true
+ base=path.get_base_dir()
+ erreur_config="Manifeste AIR1 invalide"
+ var a:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+ if not a is Dictionary or a.get("format")!="aincrad.air1_interieurs/1" or a.get("engine_contract")!="aincrad.interieur/1" or not a.get("entries") is Dictionary:return
+ var tmp:Dictionary={}
+ for cle in a.entries:
+  var e:Variant=a.entries[cle]
+  if not lieux.has(cle) or not e is Dictionary or e.get("id")!=lieux[cle].id or not e.get("file") is String:return
+  var nom:String=e.file
+  if nom.get_file()!=nom or nom.contains("..") or nom.contains(":") or not nom.ends_with(".air"):return
+  if not digest(e.get("sha256")) or not digest(e.get("plan_sha256")) or not digest(e.get("glb_sha256")):return
+  tmp[cle]=e
+ entries=tmp
+ erreur_config=""
+func selectionne(cle:String)->bool:
+ return actif and entries.has(cle)
+func valide(cle:String)->bool:
+ return selectionne(cle) and cache_cle==cle and not cache_bank.is_empty()
+func preparer(cle:String,plan:Dictionary)->bool:
+ erreur=""
+ if erreur_config!="":return refuser(erreur_config)
+ if not selectionne(cle):return refuser("Recette AIR1 non déclarée")
+ var e:Dictionary=entries[cle]
+ var p:=base.path_join(String(e.file))
+ var f:="res://monde/interieurs_001_additions/"+cle+".json"
+ if not FileAccess.file_exists(f) or FileAccess.get_sha256(f)!=e.plan_sha256:return refuser("Plan AIR1 différent")
+ if not FileAccess.file_exists(p) or FileAccess.get_sha256(p)!=e.sha256:return refuser("Empreinte AIR1 différente")
+ if plan.is_empty() or plan.get("id")!=e.id or plan.has("mobilier"):return refuser("Plan AIR1 non pris en charge")
+ if valide(cle) and cache_sha==e.sha256 and cache_plan_sha==e.plan_sha256 and cache_plan==plan:
+  metrics={"warm":true};return true
+ var t:=Time.get_ticks_usec()
+ cache_cle="";cache_bank.clear();cache_plan.clear()
+ var d:=Recette.load_stream(p)
+ if FileAccess.get_sha256(p)!=e.sha256 or FileAccess.get_sha256(f)!=e.plan_sha256:return refuser("Source AIR1 modifiee pendant decodage")
+ if d.is_empty() or d.plan_fields!=plan:return refuser("Décodage AIR1 ou plan incohérent")
+ var bank:Dictionary=d.bank
+ if not bank.keys().any(func(n):return String(n).begins_with("Appuis")):return refuser("Appuis AIR1 manquants")
+ for n in bank:
+  if not bank[n] is Mesh:return refuser("Lot AIR1 invalide")
+ cache_cle=cle;cache_sha=e.sha256;cache_plan_sha=e.plan_sha256;cache_plan=plan.duplicate(true);cache_bank=bank
+ metrics={"warm":false,"ms":float(Time.get_ticks_usec()-t)/1000.,"lots":d.lots,"unique":d.unique}
+ return true
+func banque(cle:String,plan:Dictionary)->Dictionary:
+ if not valide(cle) or plan!=cache_plan:return {}
+ return cache_bank.duplicate()

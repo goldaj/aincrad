@@ -112,7 +112,7 @@ func titre() -> String:
 	return ("Tour %02d" if d.lieu=="001.tour" else d.lieu.left(3)+" · Tour %02d")%int(d.niveau)
 
 func interieur_optionnel(p:Node) -> bool:
-	return p.interieurs.paquets.actif and p.interieurs.complements.has(p.site) and p.interieurs.paquets.montes.get(p.site,false)
+	return p.interieurs.air1.valide(p.site) or (p.interieurs.paquets.actif and p.interieurs.complements.has(p.site) and p.interieurs.paquets.montes.get(p.site,false))
 
 func disponible(p:Node) -> bool:
 	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null or p.ruines!=null or interieur_optionnel(p)) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
@@ -129,6 +129,7 @@ func retenir(p:Node) -> Error:
 		d["cle"]=p.site
 		d["id"]=p.entree
 		d["plan_sha256"]=FileAccess.get_sha256("res://monde/interieurs_001_additions/"+String(p.site)+".json")
+		if p.interieurs.air1.valide(p.site):d["air_sha256"]=p.interieurs.air1.cache_sha
 	if p.canaux and p.canaux.galerie.au_sol: d["conduit"]=true
 	if p.galerie.active():
 		d["galerie"]=true
@@ -197,7 +198,7 @@ func reprendre(p:Node) -> void:
 # et restaurer l'appui dans le repère local, pas une position globale périmée.
 func reprendre_interieur(p:Node,d:Dictionary) -> void:
 	var id:=int(d.id)
-	if not p.interieurs.paquets.actif or p.interieurs.numeros.get(id,"")!=d.cle or not p.interieurs.preparer_entree(id):
+	if not (p.interieurs.paquets.actif or p.interieurs.air1.actif) or p.interieurs.numeros.get(id,"")!=d.cle or not p.interieurs.preparer_entree(id) or (d.has("air_sha256") and (not p.interieurs.air1.valide(d.cle) or p.interieurs.air1.cache_sha!=d.air_sha256)):
 		p.jeu.interface.hud.avis("Halte intérieure indisponible : vérifie le paquet local",4.)
 		return
 	if p.actif():p.liberer()

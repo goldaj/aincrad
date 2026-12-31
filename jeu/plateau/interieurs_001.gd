@@ -10,6 +10,8 @@ const Adresses := preload("res://plateau/adresses_interieurs_001.gd")
 var adresses:=Adresses.new()
 const Paquets:=preload("res://plateau/paquets_interieurs_001.gd")
 var paquets:=Paquets.new()
+const AIR1:=preload("res://plateau/air1_interieurs_001.gd")
+var air1:=AIR1.new()
 var complements:Dictionary={}
 var derniere_cle:=""
 var dernier_plan:Dictionary={}
@@ -135,12 +137,21 @@ func configurer_paquets() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--paquets-interieurs="):
 			paquets.configurer(a.trim_prefix("--paquets-interieurs="),lieux)
-			return
+		elif a.begins_with("--air1-manifeste="):
+			air1.configurer(a.trim_prefix("--air1-manifeste="),lieux)
 
 func preparer_entree(id:int) -> bool:
-	if not paquets.actif or not numeros.has(id) or not complements.has(numeros[id]): return true
+	if not numeros.has(id) or not complements.has(numeros[id]): return true
 	var cle:String=numeros[id]
+	if air1.actif and (air1.erreur_config!="" or air1.selectionne(cle)):
+		return air1.preparer(cle,plan_du_lieu(cle))
+	if air1.actif and not paquets.actif and not ResourceLoader.exists(DOSSIER+cle+".glb"):
+		return air1.refuser("Recette ou banque absente")
+	if not paquets.actif:return true
 	return paquets.preparer(cle,plan_du_lieu(cle))
+
+func erreur_entree()->String:
+	return air1.erreur if air1.actif and air1.erreur!="" else paquets.erreur
 
 func plan_du_lieu(cle:String) -> Dictionary:
 	if not lieux.has(cle): return {}
@@ -411,6 +422,11 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 
 static func charger_lieu(p:Node3D,cle:String,d:Dictionary) -> bool:
 	p.dossier=DOSSIER
+	if p.interieurs.air1.selectionne(cle):
+		var banque_air:Dictionary=p.interieurs.air1.banque(cle,d)
+		if banque_air.is_empty():return false
+		p.banques[cle]=banque_air
+		return true
 	var lots:=[cle]
 	if d.has("mobilier"): lots.append(String(d.mobilier))
 	for nom:String in lots: p._preparer(nom)
@@ -436,7 +452,7 @@ func entrer(p:Node3D,id:int) -> void:
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
 	if not preparer_entree(id):
-		p.jeu.interface.hud.avis("Intérieur indisponible : "+paquets.erreur)
+		p.jeu.interface.hud.avis("Intérieur indisponible : "+erreur_entree())
 		return
 	if d.is_empty() or not charger_lieu(p,cle,d):
 		p.dossier="res://art/passages/"

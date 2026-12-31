@@ -289,7 +289,7 @@ func demander() -> void:
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
 		if interieurs.numeros.has(bascule) and not actif() and not interieurs.preparer_entree(bascule):
-			jeu.interface.hud.avis("Intérieur indisponible : "+interieurs.paquets.erreur)
+			jeu.interface.hud.avis("Intérieur indisponible : "+interieurs.erreur_entree())
 			bascule=-1
 		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,FORTERESSE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_004()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
