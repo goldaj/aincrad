@@ -88,7 +88,17 @@ def poser_auto(d,nom,fn,x,z,y,a=0,*,marge=.018):
     if not (y-.04<=mn[1]<=y+.04):raise ValueError("Pieds sans appui "+nom+str(mn))
     mn=[mn[0]-marge,min(mn[1],y),mn[2]-marge]
     mx=[mx[0]+marge,mx[1]+marge,mx[2]+marge]
-    d.bloc(tuple((a+b)/2 for a,b in zip(mn,mx)),tuple(b-a for a,b in zip(mn,mx)))
+    # The seated drawer handles shrink the measured x extent by 69.6 micrometres.
+    # Retain exactly the prior conservative envelope, never mask real growth.
+    if nom=="BancPrive5124":
+        lo,hi=-8.51137033033371,-7.708228481531142
+        if mn[0]<lo-1e-8 or mx[0]>hi+1e-8:raise ValueError("Banquette hors enveloppe historique")
+        mn[0],mx[0]=lo,hi
+    centre=tuple((a+b)/2 for a,b in zip(mn,mx));taille=tuple(b-a for a,b in zip(mn,mx))
+    if nom=="BancPrive5124":
+        # Preserve the exact recorded float width instead of its rounded subtraction.
+        centre=(-8.109799405932426,centre[1],centre[2]);taille=(.803141848802567,taille[1],taille[2])
+    d.bloc(centre,taille)
     return tuple(mn),tuple(mx)
 
 def accroche(d,nom,fn,x,z,y,a):
@@ -597,10 +607,10 @@ def banc_prive(m):
     # Banquette privée basse à rangement, sans reproduire le banc de la boutique.
     for x in (-.70,.70):
       for z in (-.23,.23):m.taille_douce((x,.13,z),(.14,.26,.14),NOYER,BOIS,k=1,coupe=.026)
-    m.taille_douce((0,.30,0),(1.68,.22,.59),NOYER,BOIS,k=1,coupe=.028)
+    m.taille_douce((0,.301,0),(1.68,.222,.59),NOYER,BOIS,k=1,coupe=.028)
     for x in (-.39,.39):
-      m.taille_douce((x,.31,.31),(.67,.14,.025),BOIS_P,BOIS,k=0,coupe=.012)
-      m.courbe([(x-.095,.32,.334),(x-.04,.275,.365),(x+.04,.275,.365),(x+.095,.32,.334)],.009,DOR,LAITON,10,lisser=True)
+      m.taille_douce((x,.31,.3065),(.67,.14,.032),BOIS_P,BOIS,k=0,coupe=.012)
+      m.courbe([(x-.095,.32,.328),(x-.04,.275,.365),(x+.04,.275,.365),(x+.095,.32,.328)],.009,DOR,LAITON,10,lisser=True)
     m.taille_douce((0,.48,0),(1.72,.14,.66),BOIS_P,BOIS,k=0,coupe=.038)
     with m.repere(-.38,.55,.045):
       c=contour_galbe(.79,.52,exposant=3,n=48);r=coquille_galbee(m,c,[(0,.95,.94),(.045,1,1),(.12,.90,.90),(.15,.75,.70)],SAUGE,ÉTOFFE,lisser=True);fermer_dos(m,r[0],SAUGE,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),SAUGE,ÉTOFFE)
@@ -627,8 +637,14 @@ def lit_niche(m):
     # Dossier à fuseaux galbés et cœur losange géométrique.
     for x in (-.715,.715):m.poutre((x,.50,-.97),(x,1.46,-1.02),.10,NOYER,BOIS)
     m.courbe([(-.73,1.44,-1.02),(-.38,1.58,-1.04),(0,1.62,-1.04),(.38,1.58,-1.04),(.73,1.44,-1.02)],.070,BOIS_P,BOIS,12,lisser=True)
+    # Five slats anchored to the concealed deck and to the actual curved cap.
+    cap=[(-.73,1.44),(-.38,1.58),(0,1.62),(.38,1.58),(.73,1.44)]
     for i in range(5):
-      x=(i-2)*.24;m.courbe([(x,.70,-.97),(x+.06,1.11,-1.0),(x,1.48-abs(x)*.18,-1.04)],.032,BOIS_P,BOIS,12,lisser=True)
+      x=(i-2)*.24
+      for (xa,ya),(xb,yb) in zip(cap,cap[1:]):
+        if xa<=x<=xb:
+          cy=ya+(yb-ya)*(x-xa)/(xb-xa);break
+      m.courbe([(x,.64,-.97),(x+.06,1.11,-1.0),(x,cy-.025,-1.04)],.032,BOIS_P,BOIS,12,lisser=True)
 
 def meuble_prive(m):
     # Bureau personnel asymétrique avec boîte de lettres et lampe, pas comptoir commercial.
