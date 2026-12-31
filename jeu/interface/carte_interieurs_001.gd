@@ -119,6 +119,36 @@ static func selection(carte:Control,i:int) -> void:
 static func niveau(a:Array,y:float) -> bool:
 	return a.size()<=4 or absf(a[4]-y)<2.78
 
+# Les étages réels des plans sont donnés par la hauteur de chaque pièce,
+# pas par une tranche arbitraire de 2,78 m. Le même index choisit l'étiquette
+# et les volées touchant le niveau visible, sur le plan comme sur la mini-carte.
+static func niveaux_plan(d:Dictionary) -> Array[float]:
+	var niveaux:Array[float]=[]
+	for a:Array in d.pieces:
+		var h:=float(a[4]) if a.size()>4 else 0.
+		if not niveaux.has(h): niveaux.append(h)
+	niveaux.sort()
+	return niveaux
+
+static func niveau_proche(niveaux:Array[float],altitude:float) -> int:
+	if niveaux.is_empty(): return -1
+	var proche:=0
+	for i in niveaux.size():
+		if absf(niveaux[i]-altitude)<absf(niveaux[proche]-altitude): proche=i
+	return proche
+
+static func volee_visible(d:Dictionary,a:Array,altitude:float) -> bool:
+	# Ne pas recadrer les vues historiques ni les plans sans superposition.
+	if int(d.get("id",0))<100001 or not d.get("superpose",false): return true
+	if a.size()<5: return false
+	var niveaux:=niveaux_plan(d)
+	var i:=niveau_proche(niveaux,altitude)
+	if i<0: return true
+	var bas:=minf(float(a[1]),float(a[4]))
+	var haut:=maxf(float(a[1]),float(a[4]))
+	# Les plans des recettes placent l'appui des escaliers à +1 mm.
+	return niveaux[i]>=bas-.04 and niveaux[i]<=haut+.04
+
 static func rectangle(c:Control,a:Array) -> Rect2:
 	var s:Vector2=Vector2(a[2],a[3])/c.pas
 	return Rect2(c.localiser(Vector2(a[0],a[1]))-s*.5,s)
@@ -145,6 +175,7 @@ static func dessiner(c:Control) -> void:
 		c.draw_circle(point,r,c.ENCRE,true,-1.,true)
 		if r>3.: c.draw_circle(point,r-.5,TRAIT,false,1.,true)
 	for a:Array in d.volees:
+		if not volee_visible(d,a,c.altitude): continue
 		var bas:Vector2=c.localiser(Vector2(a[0],a[2]))
 		var haut:Vector2=c.localiser(Vector2(a[3],a[5]))
 		var normale:Vector2=bas.direction_to(haut).orthogonal()*a[6]/(2.*c.pas)
@@ -163,15 +194,9 @@ static func dessiner(c:Control) -> void:
 		c.draw_line(point,point+axe*7.,PORTE,2.,true)
 	if not c.mini:
 		if d.get("superpose",false):
-			var niveaux:Array[float]=[]
-			for a:Array in d.pieces:
-				var h:=float(a[4]) if a.size()>4 else 0.
-				if not niveaux.has(h): niveaux.append(h)
-			niveaux.sort()
-			if not niveaux.is_empty():
-				var proche:=0
-				for i in niveaux.size():
-					if absf(niveaux[i]-c.altitude)<absf(niveaux[proche]-c.altitude): proche=i
+			var niveaux:=niveaux_plan(d)
+			var proche:=niveau_proche(niveaux,c.altitude)
+			if proche>=0:
 				var niveau_nom:="Niveau %d • %+.2f m"%[proche,niveaux[proche]]
 				c.draw_rect(Rect2(10,8,183,25),Color(FOND,.95))
 				c.draw_string(c.police,Vector2(17,26),niveau_nom,HORIZONTAL_ALIGNMENT_LEFT,169.,13,PORTE)
