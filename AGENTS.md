@@ -68,6 +68,8 @@ Au 001, appliquer [l’exigence des lieux emblématiques](docs/plateau/revue.md#
 
 Pour les intérieurs ordinaires du 001, appliquer aussi le [cadrage des occupants, usages et diversité](docs/atelier/usages-interieurs-001.md) : concevoir des lieux habités selon le jeu final (guildes, aventuriers, couples, familles, métiers), sans inventer d'attribution canonique ni déclarer du gameplay non livré.
 
+**Décision du propriétaire du 31 décembre 2026 à 13 h 04 et 13 h 07 :** renforcer les finitions artistiques des intérieurs dont la fabrication n'a pas encore démarré, sans reprendre rétroactivement les maisons déjà terminées ou en cours. Voir la passe de finition dans la même [fiche d'usages et de qualité](docs/atelier/usages-interieurs-001.md). Industrialiser les étapes répétitives (briques de construction et matière, préréglages, tests, preuves), pas les compositions ni les meubles finaux. L'ambition est la finition d'un jeu 3D professionnel ; ne pas revendiquer une qualité AAA certifiée sans validation.
+
 ### Qualité des plateaux du 004 au 100
 
 [Décision du propriétaire du 30 décembre 2026](docs/journal/README.md#finition-de-chaque-plateau-à-partir-du-004--30-décembre-2026). **Horunka fixe la qualité minimale de la promenade**, jusque dans les rues secondaires, les rives et les trajets qui séparent deux destinations. **Dépasser ce niveau pour chaque point d’intérêt, paysage remarquable, lieu idyllique et scène issue des œuvres.** Le propriétaire a jugé les décors du 002 et du 003 très en retrait. Ne pas les reprendre dans le chantier du 004.
