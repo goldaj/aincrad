@@ -575,11 +575,19 @@
           "pin": "ae659fa84aeffa6558fddb6f63f9573baf3b0817",
           "reason": "V8 exact garment rear and physical mounts; plan unchanged, 27/28 meshes exact, independent A/B favorable, 70/70 contact rays and 18/18 rear, native QA pending",
           "utc_ns": 1798736088234485100
+        },
+        {
+          "nonce": "ce995f044279429fb6c35dea9480d756",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "e706256a7b97040c52b8fd949681038ab1157edf",
+          "reason": "E69 V8 native QA 776 checks 76 captures 172.8m favorable; GLB and plan byte-identical verified exact main and dot; regression E189 184 pass",
+          "utc_ns": 1798736628960720300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "ae659fa84aeffa6558fddb6f63f9573baf3b0817",
-      "status": "candidate"
+      "pin": "e706256a7b97040c52b8fd949681038ab1157edf",
+      "status": "merged"
     },
     "e00070": {
       "history": [
