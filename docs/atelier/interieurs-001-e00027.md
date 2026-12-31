@@ -35,3 +35,7 @@ Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON cano
 L'occupant luthier commence à l'atelier gauche et contrôle les instruments, passe aux cahiers/réserve puis se repose dans le salon. Les vues atelier et galerie-haute conservent leurs cibles, mais recul de la station Atelier de x -3,72 à -3,55 et Galerie haute de -2,4 à -2,25. Le chemin aborde le pied de première volée par un détour orthogonal x -2,25 avant le virage au lieu de couper son flanc. Proxy exact : seules quatre transitions pieds des deux volées .2719/.2819, aucune autre alerte sous .34 ; aucune station sous .34.
 
 Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant a9c27d21d9497b12f688fcaedbc54647f1e97dcd0579f4c9388677bbdb3e4346, après 2298853811b386bd4dc5e458b1961cc77d897ced2ea1a8324aeedd7280dab749.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026) : 791/791, 52 nouvelles vues, 359.36 m à pied, régression E00197 222/222.

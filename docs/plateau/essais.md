@@ -2533,3 +2533,19 @@ Retouche V3.2 après refus artistique natif : bruit géométrique des croûtes r
 V3.3 après deuxième revue artistique : trois chevets et objets personnels distincts, literie avec volume, retombées et spirales de linge roulé, rangement sec dédié aux bocaux et caisses au lieu de sacs répétés, vaisselle creuse et usages du foyer. 28/33 meshes anciens inchangés par accessors, dont tous les héros du four et les pains, 32/32 appuis inchangés 2,5–5,5 mm ; 5 lots modifiés et deux nouveaux, 258 paires sans traversée, 87 enveloppes, routes et stations inchangées, 28 yeux et quatre pieds de volées. 25,35 Mo, 251 044 triangles uniques. Prévol CPU indépendant sept mêmes poses montre amélioration ciblée, trois macros chevet supplémentaires ; niveau encore stylisé, pas de certification AAA. Le verdict natif de cette version reste obligatoire.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `533104854c9f00d67d855a29205de32296f7e2c591c212594d1a3d793d0d8bf3`, plan QA `4a7756c37a3c6b3f871dd5624264210b1df9a0c47604d4d46d5176e6355917f9`, revue indépendante `172ccc278208514853f8645dd5f42c8eef074939339a2946e82040d52d7b2629`. Reçu de régression prospectif `cb465f83ae7c0578a20b162eddec21dc1a84862d582cc09c649d0d6991901ed6`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Logis des sonorités de bois E00027 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `4ef16de350bb56979c79353b8929508a098233cb`. [Fiche](../atelier/interieurs-001-e00027.md). GLB `29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94`, plan canonique `b9d1ad380ea9b79fa44229e55b698f149661845a3f13f20d9cb496303e60c3cb`. Recette isolée : 791/791 contrôles, 52 nouvelles vues, 359.36 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 71/71, 0 vues | `a97afb11aa1964c0807bb2a8773a7cd119a4b60c56644c6efed05e228db67ff7` |
+| marche | 220/220, 0 vues | `48147308c099559bd716a9ea17cb8fb066b626d7cdb81aa0077b4ab8551ee751` |
+| jour | 250/250, 26 vues | `08d7c1c8b2c065978453c18fb80b9ed837789e314b3631973306a67ebda3693e` |
+| soir | 250/250, 26 vues | `21df29afcc037bf4424360800fa98990cbcc2c23a77990efe618824315c9436d` |
+| Régression E00197 | 222/222 | `aae8410c49951029f4428669cb078c3558e65ae8cedb3a07b725648e33677ec1` |
+
+Logis des sonorités de bois, habitation d'un luthier amateur, trois niveaux, salon d'étude, collection personnelle et établi de réparation, partitions fictives sans notation ni mélodie, lieu ordinaire non canonique. Candidat commencé avant relèvement du niveau de finition à 13 h 04. 44 objets, 134 856 triangles GLB, 2 363 sondes portes et 396 volées, 1 954 points et 16 stations ; 104 lots et 232 paires sans croisement strict après corrections. Dernière retouche du parcours par capsule réelle rayon .31 : quatre transitions pieds attendues, aucune station sous .34 m. GLB/source inchangés, pas de verdict natif présumé. Contrôle complet E, profils jour/soir et revue indépendante requis.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `f9096215f8b9f6d351fcb02782bc85313b68f1fe0fc1960520d220a0f06c842c`, plan QA `1841cf24efc12fb4145770a247ef21dfcbcd091f78782badb241cb96a476809b`, revue indépendante `6ee7d0c10994928ca73f6078f72e9a959913c11c54a0f93a0ffcab3b3f0ffc69`. Reçu de régression prospectif `0ee167f79b0cc7a033253b3eb4fe75036463a18ff7f935a6d0417adde9ef0203`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

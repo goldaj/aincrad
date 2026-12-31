@@ -363,6 +363,20 @@
       },
       "preuve": "docs/plateau/essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "4f4bba9a09188e2483c887696255775b05598776f2459ca697ba2d51d2e47344"
+    },
+    "E00027": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00027.glb": "29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94"
+      },
+      "preuve": "docs/plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "b9d1ad380ea9b79fa44229e55b698f149661845a3f13f20d9cb496303e60c3cb"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

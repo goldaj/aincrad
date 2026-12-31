@@ -1344,3 +1344,7 @@ Adresse originale 100827, intérieur non canonique, carte indépendante, accès 
 ### Fournil des trois croûtes (E00197) — 31 décembre 2026
 
 Adresse originale 100197, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00197.md) et [recette finale](essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026).
+
+### Logis des sonorités de bois (E00027) — 31 décembre 2026
+
+Adresse originale 100027, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00027.md) et [recette finale](essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026).
