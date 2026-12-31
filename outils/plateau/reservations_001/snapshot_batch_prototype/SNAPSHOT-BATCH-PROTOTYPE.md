@@ -64,8 +64,7 @@ est préférable à un résultat partiel; aucune réutilisation de keys.
 ## Reproduction (fixture uniquement)
 
 ```sh
-cd outils/plateau/reservations_001/snapshot_batch_prototype
-PYTHONPATH=.. python -m unittest -q test_snapshot_batch
+python -m unittest -q test_snapshot_batch
 ```
 
 20 tests fixtures Git locales: égalité du snapshot entier, autres refs
@@ -77,4 +76,8 @@ pas création de lien; Linux 20/20. Benchmarks cloud et panel PC sont
 preuves séparées. Ne pas exécuter snapshot avec output de réservation
 avant revue root. Prototype n'est pas branch production.
 
-PowerShell equivalent from prototype folder: `$env:PYTHONPATH=".."; python -m unittest -q test_snapshot_batch`.
+## V2: garde du dépôt local (revue root)
+
+Avant tout `cat-file --batch` : format d'objet SHA1 uniquement (`git rev-parse --show-object-format`), absence des paramètres effectifs `extensions.partialClone` et `remote.*.promisor/partialclonefilter`, absence de fichier `.promisor` dans `objects/pack` et d'alternates (`objects/info/alternates`, `GIT_OBJECT_DIRECTORY`, `GIT_ALTERNATE_OBJECT_DIRECTORIES`), `core.quotePath` absent (défaut true) ou explicitement true. Un dépôt partial/promisor est refusé même si les objets demandés semblent présents ; Git 2.33 pourrait ignorer `GIT_NO_LAZY_FETCH`, donc ce drapeau seul ne suffit pas. Ces garde-fous s'ajoutent aux limites et à la vérification des SHA exactes. L'original inspecte les refs distantes, donc ceci signifie **aucun téléchargement d'objets implicite**, non aucune connexion distante.
+
+Avec quotePath true, les noms non-ASCII sont échappés/quotés dans l'ancien `ls-tree --name-only`, et ne correspondent pas au motif ancré (test `e１２３４５.json`). Le prototype ne reconnaît que les noms ASCII canoniques dans les arbres ; si quotePath false, l'ancien `\\d` reconnaît les chiffres Unicode et l'adaptateur pourrait perdre un indice hors périmètre : refus explicite plutôt qu'exclusion silencieuse. Les refs continuent d'être inspectées via la fonction originale. Les tests V2 couvrent également SHA256, partial filter, promisor pack, alternates et override d'objets. 27/27 fixtures Linux, 3.178s sur cette exécution. Aucun benchmark réel V2, aucune nouvelle prétention de vitesse globale. Un dépôt non standard échoue fermé : ne pas désactiver les gardes pour le rendre compatible.

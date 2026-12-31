@@ -164,4 +164,35 @@ class Adversarial(unittest.TestCase):
    time.sleep(.08)
    with self.assertRaisesRegex(ValueError,"deadline exceeded"):r.get(self.f.base,"commit")
   finally:r.close()
+class RepositoryGuards(unittest.TestCase):
+ def setUp(self):self.f=Fixture(groups=1,per_group=1)
+ def tearDown(self):self.f.close()
+ def test_partial_config_refused_before_cat_file(self):
+  run(self.f.repo,"config","remote.origin.promisor","true")
+  with self.assertRaisesRegex(ValueError,"partial/promisor"):BatchTreeGit(self.f.repo)
+ def test_partial_filter_even_without_promisor_refused(self):
+  run(self.f.repo,"config","remote.origin.partialclonefilter","blob:none")
+  with self.assertRaisesRegex(ValueError,"partial/promisor"):BatchTreeGit(self.f.repo)
+ def test_promisor_pack_refused(self):
+  p=self.f.repo/".git/objects/pack/test.promisor";p.touch()
+  with self.assertRaisesRegex(ValueError,"promisor pack"):BatchTreeGit(self.f.repo)
+ def test_alternates_refused(self):
+  p=self.f.repo/".git/objects/info/alternates";p.write_text("/unknown/store\n")
+  with self.assertRaisesRegex(ValueError,"alternate object store"):BatchTreeGit(self.f.repo)
+ def test_unicode_digits_default_quote_parity(self):
+  self.f.write(FRAG+"/e１２３４５.json",b"out-of-scope fixture")
+  pin=self.f.commit("unicode decimal name")
+  self.assertEqual(Git(self.f.repo).fragments(pin),{"e00001"})
+  with BatchTreeGit(self.f.repo) as g:self.assertEqual(g.fragments(pin),{"e00001"})
+  run(self.f.repo,"config","core.quotePath","false")
+  self.assertIn("e１２３４５",Git(self.f.repo).fragments(pin))
+  with self.assertRaisesRegex(ValueError,"quotePath=false"):BatchTreeGit(self.f.repo)
+ def test_sha256_refused(self):
+  with tempfile.TemporaryDirectory() as d:
+   r=subprocess.run(["git","init","--object-format=sha256",d],capture_output=True)
+   if r.returncode:self.skipTest("Git does not support SHA256 fixture")
+   with self.assertRaisesRegex(ValueError,"SHA1 repositories only"):BatchTreeGit(d)
+ def test_external_object_env_refused(self):
+  with patch.dict("os.environ",{"GIT_ALTERNATE_OBJECT_DIRECTORIES":"/unknown/store"}):
+   with self.assertRaisesRegex(ValueError,"external object stores"):BatchTreeGit(self.f.repo)
 if __name__=="__main__":unittest.main()

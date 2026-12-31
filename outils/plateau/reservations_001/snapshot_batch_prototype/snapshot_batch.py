@@ -4,7 +4,7 @@ Exact Git tree/commit reads via one cat-file process and immutable in-process
 object cache. Existing snapshot policy, inventory, static checks and live refs
 before/after are unchanged. No writes, fetches, durable cache or reservations.
 """
-import contextlib,hashlib,os,re,subprocess,threading,time
+import contextlib,hashlib,os,pathlib,re,subprocess,threading,time
 from snapshot_exclusions import Git,FRAG,STATIC,KEY
 PIN=re.compile(r"[0-9a-f]{40}")
 TYPE=re.compile(rb"(?:commit|tree|blob|tag)")
@@ -12,9 +12,36 @@ MAX_OBJECT=64*1024*1024
 MAX_CACHE=64*1024*1024
 MAX_CACHE_OBJECTS=30000
 MAX_PARSED_ENTRIES=200000
+def guard_repository(repo):
+    """Reject stores/quoting where exact local-only equivalence is not proven.
+
+    Git 2.33 may not honor GIT_NO_LAZY_FETCH, so do not start cat-file at all
+    when a partial/promisor marker exists. Reject alternates as uninspected stores.
+    Config is effective (including includes and environment overrides).
+    """
+    env=os.environ.copy();env["GIT_NO_REPLACE_OBJECTS"]="1";env["GIT_OPTIONAL_LOCKS"]="0"
+    if env.get("GIT_OBJECT_DIRECTORY") or env.get("GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+        raise ValueError("external object stores unsupported")
+    def run(*args,allow_missing=False):
+        r=subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),*args],capture_output=True,env=env,timeout=10)
+        if r.returncode==1 and allow_missing:return None
+        if r.returncode:raise ValueError("repository guard failed: "+" ".join(args))
+        return r.stdout
+    if run("rev-parse","--show-object-format").strip()!=b"sha1":raise ValueError("SHA1 repositories only")
+    if run("config","--get-regexp",r"^(extensions\.partialclone|remote\..*\.(promisor|partialclonefilter))$",allow_missing=True) is not None:
+        raise ValueError("partial/promisor repository unsupported")
+    quote=run("config","--type=bool","--get","core.quotePath",allow_missing=True)
+    if quote is not None and quote.strip()!=b"true":raise ValueError("core.quotePath=false unsupported: Unicode evidence parity")
+    raw=run("rev-parse","--git-path","objects").rstrip(b"\r\n")
+    objects=pathlib.Path(os.fsdecode(raw));objects=objects if objects.is_absolute() else pathlib.Path(repo)/objects
+    if not objects.is_dir():raise ValueError("object store not readable")
+    if (objects/"info/alternates").exists():raise ValueError("alternate object store unsupported")
+    if any((objects/"pack").glob("*.promisor")):raise ValueError("promisor pack unsupported")
+
 class ObjectReader:
     def __init__(self,repo,max_seconds=30):
         if not (0 < max_seconds <= 120):raise ValueError("invalid batch time bound")
+        guard_repository(repo)
         self.repo=str(repo);self.cache={};self.parsed={};self.cache_bytes=0;self.parsed_entries=0;self.lock=threading.RLock()
         self.requests=0;self.hits=0;self.bytes_read=0;self.seconds=0
         self.env=os.environ.copy();self.env["GIT_NO_REPLACE_OBJECTS"]="1";self.env["GIT_NO_LAZY_FETCH"]="1";self.env["GIT_OPTIONAL_LOCKS"]="0"
