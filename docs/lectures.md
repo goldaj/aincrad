@@ -186,3 +186,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 **F9, p. 17–24 (31 décembre).** Sept pages textuelles et une planche examinées, 24/376 ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-1724). **756 PDF locales distinctes (322 F1 + 330 F2 + 80 V5 + 24 F9)** ; 16 112 éléments ODT. Suite p. 25–32.
 
 **PDF V5, p. 81–88 (31 décembre).** Huit pages textuelles, 88/204. [Contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8188). **764 PDF locales (322 F1 + 330 F2 + 88 V5 + 24 F9)** ; 16 112 éléments ODT. Suite V5 p. 89–96.
+
+**F9, p. 25–32 (31 décembre).** Huit pages textuelles examinées (32/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-2532) ; Underworld exclusivement. **V5, p. 89–96 (31 décembre).** Huit pages textuelles (96/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8996) ; 074 corridor, portes, restriction système et état du décor. **780 PDF locales distinctes (322 F1 + 330 F2 + 96 V5 + 32 F9), 16 112 éléments ODT.** Suite F9 p. 33–40 et V5 p. 97–104.

@@ -2519,3 +2519,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Romans ultérieurs F9** — [p. 17–24](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-1724), 24/376 ; sous-bois et champ au sud de Rulid, école et puits de l'Underworld uniquement. **756 PDF locales ;16 112 éléments ODT.** Aucun média, cote, tracé, note, choix ou modèle modifié.
 
 - **31 décembre 2026 · Relecture PDF V5** — [p. 81–88](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8188),88/204 ; vaste zone sûre interne du 074, murs en vis-à-vis, passage vers le dernier niveau ; pas de pente ni de plan nouveau. **764 PDF locales,16 112 éléments ODT.** Aucun média, cote, tracé, note, choix ou modèle modifié.
+
+- **31 décembre 2026 · Romans et annexes** — [F9 p. 25–32](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-2532), 32/376, Underworld seulement ; [V5 p. 89–96](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8996), 96/204, corridor terminal et salle 074, effets transitoires distincts du bâti. **780 PDF locales, 16 112 éléments ODT.** Aucun média, cote, tracé, note, choix ou modèle modifié.
