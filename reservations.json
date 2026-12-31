@@ -353,10 +353,18 @@
           "refs_sha256": "9bcc4c4d7b9088a2eaaf09abc5ac6bacb8109a9ada36a7b3bc512c38d74397e2",
           "source_ref": "refs/heads/dot/interieurs001-artisan-08-e00029",
           "utc_ns": 1798743856736400100
+        },
+        {
+          "nonce": "7269222c455247e0a5a279fc0b246c34",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
+          "reason": "V2 correction cibl\u00e9e appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons ind\u00e9pendants; revue CPU favorable, native requise.",
+          "utc_ns": 1798744416235482400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+      "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
       "status": "candidate"
     },
     "e00031": {
