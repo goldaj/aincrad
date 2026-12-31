@@ -28,3 +28,10 @@ Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON cano
 - Recette brute avant : faaac871b5dd0d195c5908ac846bcb8667f2544e53ab8cb0bd75da9cd0f6d6a6 ; après : dd5bc9ed2a2a4b36c91a76b39f5bf5a31e02b28d2f406534229816b339c8d44e.
 - Fiche brute avant : 4378a1382c17fcf58763586e988e5f998d3da6e068dcc5ba8e11d88e4cdcd17e (la présente section modifie la fiche).
 - SHA256 GLB 29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94 ; source 11a0479b76d36856d0ae9c1706f8d0e934d3aff1c4fdb3d8919a7e21c0c9f5df ; plan a9c27d21d9497b12f688fcaedbc54647f1e97dcd0579f4c9388677bbdb3e4346.
+
+
+## Prévol capsule réelle et marge de circulation
+
+L'occupant luthier commence à l'atelier gauche et contrôle les instruments, passe aux cahiers/réserve puis se repose dans le salon. Les vues atelier et galerie-haute conservent leurs cibles, mais recul de la station Atelier de x -3,72 à -3,55 et Galerie haute de -2,4 à -2,25. Le chemin aborde le pied de première volée par un détour orthogonal x -2,25 avant le virage au lieu de couper son flanc. Proxy exact : seules quatre transitions pieds des deux volées .2719/.2819, aucune autre alerte sous .34 ; aucune station sous .34.
+
+Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant a9c27d21d9497b12f688fcaedbc54647f1e97dcd0579f4c9388677bbdb3e4346, après 2298853811b386bd4dc5e458b1961cc77d897ced2ea1a8324aeedd7280dab749.
