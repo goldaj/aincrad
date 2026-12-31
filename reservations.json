@@ -1300,6 +1300,20 @@
       "pin": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
       "status": "candidate"
     },
+    "e00190": {
+      "history": [
+        {
+          "nonce": "97180769354a40acbc12edbbac4bc1f2",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Maison des pas surs - foyer aventuriers condition physique et equilibre non combatif, zone exercice, rangement, eau et linge, repas et chambres; usage fictif, aucune arme ni gameplay.",
+          "utc_ns": 1798728215855436900
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00191": {
       "history": [
         {
