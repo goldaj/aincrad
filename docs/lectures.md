@@ -220,3 +220,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **V5, p.169–176 (31 décembre).** Sept pages textuelles et une planche non retenue (176/204) ; [contre-lecture](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-169176), 075 couloir, matière, brume et courbure du dôme, aucun nouveau nombre architectural. **932 PDF locales distinctes (322 F1+330 F2+176 V5+104 F9),16 112 éléments ODT.** Suite V5 p.177–184 et F9 p.105–112.
+
+**V5, p.177–184 (31 décembre).** Sept pages textuelles et planche p.183 non retenue (184/204) ; [contre-lecture](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-177184), sol du dôme 075, distinction protection système et paroi ; p.179–180 le palais final sur le 100ᵉ, mentions 90/95 non spatiales. **940 PDF locales distinctes (322 F1+330 F2+184 V5+104 F9),16 112 éléments ODT.** Suite V5 p.185–192 et F9 p.105–112.
