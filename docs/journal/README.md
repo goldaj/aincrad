@@ -2593,3 +2593,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Jeux** — [012, témoignages historiques](../sources/integral-factor-plans.md#12ᵉ--répartition-et-embranchements-dans-les-témoignages-de-2019) : trois textes japonais, bifurcation, secteurs du bateau et forme approximative d'arène ; liens fiche 012, état 2019, aucune capture ni nouvelle feuille. **2425 sources /2241 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
 
 - **31 décembre 2026 · Lecteurs** — [F224](../cartes/lecteurs.md#étage-067), 067, variante d'embranchements et carrefour à colonnes ; F084 complété par la même fiction, forme haute presque circulaire. **2427 sources /2243 URL, 222 propositions, 193 admissibles sur 99 étages.** Aucun nouveau tracé, note, cote, modèle, choix ni média.
+
+
+- **31 décembre 2026 · Romans et annexes** — [F9 p.81–88](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8188) (88/376), Rulid Underworld, illustration non retenue ; [V5 p.153–160](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-153160) (160/204), contrôle talus et banc 022, D293 conservée. **Jalon 900 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.

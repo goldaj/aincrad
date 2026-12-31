@@ -208,3 +208,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **F9, p.73–80 (31 décembre).** Huit pages textuelles (80/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-7380), Rulid et l'Underworld uniquement. **V5, p.145–152 (31 décembre).** Huit pages textuelles (152/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-145152), 022 et 061, chemin de grands pins vers le lac de pêche. **884 PDF locales distinctes (322 F1+330 F2+152 V5+80 F9),16 112 éléments ODT.** Suite F9 p.81–88 et V5 p.153–160.
+
+
+**F9, p.81–88 (31 décembre).** Sept pages textuelles et une planche sans décor (88/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8188), place pavée de Rulid en Underworld exclusivement. **V5, p.153–160 (31 décembre).** Huit pages textuelles (160/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-153160), talus du lac et banc de la place du portail 022. **900 PDF locales distinctes (322 F1+330 F2+160 V5+88 F9),16 112 éléments ODT.** Suite F9 p.89–96 et V5 p.161–168.

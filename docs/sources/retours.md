@@ -361,3 +361,8 @@ Huit pages textuelles examinées le 31 décembre (numérotation imprimée 64–7
 ## Relecture séquentielle du PDF F9 — pages 73–80
 
 Huit pages textuelles vues le 31 décembre (numérotation imprimée 72–79). P.73–75 : retour vers Rulid, forêt, rive de la rivière, col supposé et deux étangs, arrivée au pont nord ; place du village, logement à l'ouest. P.76–80 : au sud, chemin étroit du bois depuis les champs, remise et grand cèdre ; liaison du sentier avec la voie des champs, porte sud, rue commerçante et petit pont maçonné précédant la place de l'église. **Underworld exclusivement**, aucun raccord à un village d'Aincrad. Le survol du dragon ne constitue ni une cote ni une architecture. [Mondes](../mondes.md). **F9 80/376 ; 876 PDF locales avant V5 p.145–152.** Suite p.81–88.
+
+
+## Relecture séquentielle du PDF F9 — pages 81–88
+
+Sept pages textuelles et une planche examinées le 31 décembre (numérotation imprimée 80–87). P.81–86 et 88 : place de Rulid, bâtiment villageois d'où arrive le responsable, chaussée pavée où fond la glace exposée au soleil. La distance entre personnages et la voix réverbérée ne fixent ni dimensions de la place ni paramètres acoustiques. Planche p.87 : groupe de personnages, sans vue générale du décor, non retenue. **Underworld exclusivement**, aucun raccord à Aincrad. [Mondes](../mondes.md). **F9 88/376 ; 892 PDF locales avant V5 p.153–160.** Suite p.89–96.
