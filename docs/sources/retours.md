@@ -231,3 +231,14 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - §2330 : le refuge forestier de Kayaba est un chalet réel dans la préfecture de Nagano, non la maison du 22ᵉ. Les jardins et la cafétéria scolaire (§2260–2261, 2350–2353) ainsi que la scène arrière du café (§2395) sont également terrestres. §2354 est un nom d'illustration sans image incorporée.
 
 [Fiche 001](../../etages/001.md) · [050](../../etages/050.md) · [074](../../etages/074.md) · [Distinction des mondes](../mondes.md) · [Registre](../lectures.md). **T4 2 400/2 650 ; 13 519 éléments ODT cumulés, 652 pages PDF locales.** Aucun nouveau média, cote, tracé, note ou modèle modifié. Suite §2401–2650.
+
+## Relecture séquentielle du témoin T4 — §2401–2650
+
+250 derniers éléments non vides effectivement relus le 31 décembre 2026 ; **T4 complet 2 650/2 650**. La fin distingue l'abandon du serveur d'origine (§2466) de la réapparition du château dans le nouvel ALfheim.
+
+- §2401–2474 : café terrestre ; plafond de bois sombre (§2467) et vision mentale du château, non une vue de l'intérieur d'Algade. Les explications concernant la nouvelle infrastructure virtuelle ne prouvent pas une réutilisation à l'identique des décors.
+- §2476–2578 : vol sans la précédente limitation de durée, mais limite d'altitude virtuelle (§2496). Yggdrasil City au sommet de l'Arbre-Monde, les branches et lumières urbaines, une haute tour centrale, et un ascenseur vers Alne (§2575–2578) appartiennent à ALO. Aucun cap, cote ou raccord avec une tour d'étage du château.
+- §2594–2609 : vue externe du **Nouvel Aincrad**, de forme conique apparente, avec couches superposées, intervalles éclairés et trois grands éléments suspendus sous le socle dont les extrémités rayonnent (§2598). Les projections verticales et leurs fenêtres permettent au personnage une estimation très large de hauteur, de plusieurs centaines de mètres à quelques kilomètres (§2600–2601), sans mesure. Arrêt près des branches hautes de l'Arbre-Monde (§2609) ; aucun contact démontré. Confirmation textuelle de l'appui déjà signalé dans [D65](../divergences.md#d65), et non preuve du nombre exact de supports extérieurs du château initial ou de leur fonction.
+- §2612 : projet de terminer les cent étages, pas preuve de leur disponibilité immédiate. La postface §2641–2650 explique l'intention narrative de Fairy Dance ; aucun repère spatial nouveau.
+
+[Château](../chateau.md) · [Mondes](../mondes.md) · [Registre](../lectures.md). **13 769 éléments ODT cumulés, 652 pages PDF locales.** Aucun fichier source copié ; aucun média, cote, tracé, note ou modèle modifié. Suite : témoin T5, puis illustrations locales restantes.
