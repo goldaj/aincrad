@@ -1608,11 +1608,19 @@
           "owner": "architecture-interieurs",
           "reason": "Atelier composition florale et foyer, Cite0, deux niveaux, modele distinct. Fabrication renforc\u00e9e",
           "utc_ns": 1798724477334618800
+        },
+        {
+          "nonce": "d6eb6442b12943d28414ec7316c264eb",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "81ca5236699edfdc16f975b749dc5eca0406da2e",
+          "reason": "V5 composition florale, prevol 0 alertes, 25 pieds, 19 vues CPU; QA native en attente",
+          "utc_ns": 1798725879385304500
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "81ca5236699edfdc16f975b749dc5eca0406da2e",
+      "status": "candidate"
     },
     "l0001": {
       "history": [
