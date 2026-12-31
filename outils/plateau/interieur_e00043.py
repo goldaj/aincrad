@@ -63,7 +63,7 @@ def caisse_cire(m):
         m.taille_douce((x,.28,0),(.59,.56,.63),BOISBRUN,BOIS,coupe=.032)
         m.taille_douce((x,.56,0),(.64,.10,.65),BOISCLAIR,BOIS,coupe=.026)
         for j in range(4):
-            with m.repere(x+(.13 if j%2 else -.13),.618,(-.13 if j<2 else .13)):
+            with m.repere(x+(.13 if j%2 else -.13),.603,(-.13 if j<2 else .13)):
                 m.fut((0,.006,0),(0,.09,0),.11,.105,CIRE[(i+j)%5],ÉMAIL,12)
         m.disque(x,.31,.334,.051,OR,LAITON,12,.02)
 def table_chandeliers(m):
@@ -73,7 +73,7 @@ def table_chandeliers(m):
     m.taille_douce((0,.85,0),(2.65,.16,1.12),BOISCLAIR,BOIS,coupe=.07)
     m.taille_douce((0,.942,0),(2.50,.032,.98),PRUNE,ÉTOFFE,coupe=.05)
     for i,x in enumerate((-.79,0,.79)):
-        with m.repere(x,.963,0,.15*i):chandelier(m,i)
+        with m.repere(x,.953,0,.15*i):chandelier(m,i)
     m.bloc((0,.29,0),(2.31,.10,.80),BOISBRUN,BOIS)
     for j in range(5):
         with m.repere((j-2)*.40,.348,0,.09*j):bougie(m,.095,.34,j)
@@ -92,40 +92,42 @@ def rayons_ruches(m):
         m.taille_douce((0,y,0),(2.85,.10,.84),BOISCLAIR,BOIS,coupe=.021)
         if i==0:
             for j in range(4):
-                with m.repere((j-1.5)*.60,y+.059,.015,.11*j):modele_ruche(m,.24,.57+.07*(j%2))
+                with m.repere((j-1.5)*.60,y+.043,.015,.11*j):modele_ruche(m,.24,.57+.07*(j%2))
         elif i==1:
             for j in range(5):
                 x=(j-2)*.51;m.taille_douce((x,y+.20,.02),(.45,.30,.62),LIN,BOIS,coupe=.03)
                 for k in range(3):m.bloc((x+(k-1)*.12,y+.35,.02),(.018,.014,.57),OR,BOIS)
 def etabli_moules(m):
     for x in (-1.09,1.09):
-        for z in (-.39,.39):m.poutre((x,.025,z),(x,.83,z),.15,BOISBRUN,BOIS)
+        for z in (-.39,.39):m.poutre((x,-.001,z),(x,.83,z),.15,BOISBRUN,BOIS)
     m.taille_douce((0,.87,0),(2.78,.17,1.17),BOISCLAIR,BOIS,coupe=.045)
     for j,x in enumerate((-.87,-.33,.23,.79)):
         n=8;r=.13+.022*(j%2);h=.39+.09*(j%3)
-        m.fut((x,.961,-.13),(x,1.005,-.13),r*1.14,r*1.14,NOIR,FER,16)
-        for i in range(n):
-            a=i*tau/n;b=(i+1)*tau/n
-            pt=lambda a,y,rr:(x+rr*cos(a),y,-.13+rr*sin(a))
-            m.face([pt(a,1,r),pt(b,1,r),pt(b,1+h,r*.78),pt(a,1+h,r*.78)],OR,LAITON)
-            m.face([pt(a,1+h,r*.78),pt(b,1+h,r*.78),pt(b,1+h,r*.78-.025),pt(a,1+h,r*.78-.025)],NOIR,FER)
-        cercle(m,(x,1+h,-.13),(1,0,0),(0,0,1),r*.78,.018,NOIR,FER,12)
+        with m.repere(0,-.007,0):
+            m.fut((x,.961,-.13),(x,1.005,-.13),r*1.14,r*1.14,NOIR,FER,16)
+            for i in range(n):
+                a=i*tau/n;b=(i+1)*tau/n
+                pt=lambda a,y,rr:(x+rr*cos(a),y,-.13+rr*sin(a))
+                m.face([pt(a,1,r),pt(b,1,r),pt(b,1+h,r*.78),pt(a,1+h,r*.78)],OR,LAITON)
+                m.face([pt(a,1+h,r*.78),pt(b,1+h,r*.78),pt(b,1+h,r*.78-.025),pt(a,1+h,r*.78-.025)],NOIR,FER)
+            cercle(m,(x,1+h,-.13),(1,0,0),(0,0,1),r*.78,.018,NOIR,FER,12)
     for j in range(4):
         x=(j-1.5)*.57
-        with m.repere(x,.958,.36,.19*j):bougie(m,.09,.19+j*.025,j)
+        with m.repere(x,.954-(.006,.005,0)[j%3],.36,.19*j):bougie(m,.09,.19+j*.025,j)
     m.taille_douce((0,.31,0),(2.44,.10,.81),BOISBRUN,BOIS,coupe=.02)
     for j in range(3):m.taille_douce(((j-1)*.70,.52,0),(.62,.27,.68),CIRE[j],ÉMAIL,coupe=.035)
 def atelier_matrice(m):
     for x in (-1.09,1.09):
-        for z in (-.39,.39):m.poutre((x,.025,z),(x,.83,z),.14,BOISBRUN,BOIS)
+        for z in (-.39,.39):m.poutre((x,-.001,z),(x,.83,z),.14,BOISBRUN,BOIS)
     m.taille_douce((0,.86,0),(2.76,.17,1.12),BOISCLAIR,BOIS,coupe=.045)
     for x in (-.74,.65):
-        m.fut((x,.957,-.02),(x,1.20,-.02),.31,.35,OR,LAITON,20)
-        cercle(m,(x,1.21,-.02),(1,0,0),(0,0,1),.35,.034,NOIR,FER,20)
-        m.fut((x,1.18,-.02),(x,1.19,-.02),.29,.29,MIEL,ÉMAIL,20)
-        for s in (-1,1):m.courbe([(x+s*.28,1.1,-.02),(x+s*.43,1.1,-.02),(x+s*.44,1.03,-.02),(x+s*.30,1.02,-.02)],.018,NOIR,FER,6)
-    m.taille_douce((0,.972,.38),(.39,.04,.22),LIN,BOIS,coupe=.018)
-    for j in range(5):m.poutre((-.17+j*.079,1.002,.31),(-.17+j*.079,1.002,.44),.017,OR,LAITON)
+        with m.repere(0,-.013,0):
+            m.fut((x,.957,-.02),(x,1.20,-.02),.31,.35,OR,LAITON,20)
+            cercle(m,(x,1.21,-.02),(1,0,0),(0,0,1),.35,.034,NOIR,FER,20)
+            m.fut((x,1.18,-.02),(x,1.19,-.02),.29,.29,MIEL,ÉMAIL,20)
+            for s in (-1,1):m.courbe([(x+s*.28,1.1,-.02),(x+s*.43,1.1,-.02),(x+s*.44,1.03,-.02),(x+s*.30,1.02,-.02)],.018,NOIR,FER,6)
+    m.taille_douce((0,.964,.38),(.39,.04,.22),LIN,BOIS,coupe=.018)
+    for j in range(5):m.poutre((-.17+j*.079,.994,.31),(-.17+j*.079,.994,.44),.017,OR,LAITON)
     m.bloc((0,.30,0),(2.42,.10,.84),BOISBRUN,BOIS)
     for j in range(4):m.taille_douce(((j-1.5)*.56,.48,.0),(.49,.26,.59),CIRE[j],ÉMAIL,coupe=.03)
 def lit_miel(m):
@@ -157,6 +159,9 @@ def vignette_mur(m):
             x=(i-1.5)*.30+(j%2)*.06;y=.94+j*.30
             cercle(m,(x,y,.11),(1,0,0),(0,1,0),.156,.027,OR,BOIS,6)
     m.boule((0,1.26,.145),(.13,.09,.06),MIEL,BOIS,12,6)
+    # Three discreet wall spacers engage the measured stair flank at z=-5.03.
+    for x,y in ((0,1.26),(-.50,.86),(.45,.86)):
+        m.bloc((x,y,-.105),(.09,.09,.094),BOISBRUN,BOIS)
 def vitrage(m,w,h,typ,ton,ep):
     croisee(m,w,h,"vue",ton,ep)
     m.bloc((0,h*.25,-.049),(w,h*.50,.019),"d6cea9",VITRE)
@@ -182,10 +187,19 @@ def construire():
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,17.287111483,sx),ton=col,lambris=lambris,bois=BOISBRUN)
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,17.287111483,sx),ton=col,lambris=lambris,bois=BOISBRUN)
         for s,j in ((-1,3),(1,1)):mur(d,s*B,(F+R)/2,R-F,ht,y=y,a=s*pi/2,baies=baies(j,2,8.077241446,sz),ton=col,lambris=lambris,bois=BOISBRUN)
+    # Separate finish cap: no collision or original wall panel change.
+    m=d.lot("Pans");low=T+U-.202;high=T+U-.147;ep=.244
+    for z in (F,R):m.bloc((0,(low+high)*.5,z),(2*B+ep,high-low,ep),"e1d4b8",CHAUX)
+    for x in (-B,B):m.bloc((x,(low+high)*.5,(F+R)*.5),(ep,high-low,R-F-ep),"e1d4b8",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("c0aa8c","b6ad93","c5b79e","aba68a"),module=(.67,.67),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.56,3.56,-5.75,1.51),teinte=BOISBRUN,lames=("b8a47f","c4b391","b0a182","aa956d"),couvrir=False)
     galerie(d,adr,(3.25,-3.25,-1.63,1.51),teinte=BOISBRUN,lames=("b2a081","c4b391","b0a182","bbaa88"),bas_sol=H,face_rue=True)
+    # Reposition only the four historical sconces on solid panels, their lights follow.
+    for i,(dx,dy,z) in enumerate(((-1.,-.5,-7.233),(-.375,0,-7.233),(0,-.875,-.377),(0,.125,-.377))):
+        pose=d.plan["series"]["SerieAppliqueEscalier_0"][i];dz=z-pose[2]
+        pose[:3]=[pose[0]+dx,pose[1]+dy,z]
+        light=d.plan["lumieres"][i];light[:3]=[light[0]+dx,light[1]+dy,light[2]+dz]
     for nom,x in (("montee",-4.496),("descente",4.426),("monteeHaut",4.186),("descenteHaut",-4.216)):d.plan["vues"][nom][0]=x
     d.plan["vues"]["descente"][2]=-5.65
     d.plan["stations"][1][1:3]=[4.426,-5.65]
@@ -212,7 +226,9 @@ def construire():
     meuble("CaisseCire",(3.51,T,-5.46),0,caisse_cire,(2.01,.75,.70),("Coffres",3.51,-4.48))
     m=d.lot("TapisLogis");tapis_hex(m,-4.17,T,-4.52,1.35,2.61);tapis_hex(m,0,T,-5.19,3.18,1.79)
     for y,ceil,poses in ((0,H-.27,((-5.7,-2.55,1.42),(-3.9,-2.5,1.18),(0,-2.78,1.54),(3.86,-2.54,1.18),(5.62,-2.55,1.44))), (H,T-.27,((-5.71,-3.42,1.45),(5.71,-3.45,1.42),(0,-3.78,1.15))), (T,T+U-.25,((-4.6,-4.35,1.13),(0,-5.19,1.40),(5.5,-4.44,1.26)))):
-        for x,z,e in poses:suspension(d,x,z,ceil-.43,ceil,taille=.38,teinte="f8dfa8",niveau=e,rayon=4.8)
+        for x,z,e in poses:
+            if y==T and x==0:x=.35
+            suspension(d,x,z,ceil-.43,ceil+(.098 if y==T else 0),taille=.38,teinte="f8dfa8",niveau=e,rayon=4.8)
     for nom,pos,target,fov,level in (("entree",(0,1.67,-1.37),(-4.37,1.1,-2.65),68,0),("bougies",(-5.67,1.67,-2.62),(-7.09,1.35,-2.62),62,0),("ruches",(5.62,1.67,-2.55),(7.05,1.33,-2.55),62,0),("chandeliers",(0,1.67,-1.50),(0,1.24,-2.79),64,0),("cires",(-3.85,1.67,-1.50),(-3.85,.55,-2.53),61,0),("teintes",(3.86,1.67,-1.50),(3.86,.55,-2.54),61,0),("moules",(-5.71,H+1.67,-2.29),(-5.71,H+1.19,-3.42),62,1),("matrice",(5.71,H+1.67,-2.31),(5.71,H+1.12,-3.45),62,1),("echantillons",(0,H+1.67,-2.85),(0,H+.53,-3.78),61,1),("reserve",(-6.18,H+1.67,-5.15),(-6.18,H+1.32,-6.38),61,1),("boites",(6.18,H+1.67,-5.15),(6.18,H+1.31,-6.38),61,1),("logis",(-4.18,T+1.67,-4.52),(-5.63,T+.84,-4.52),61,1),("finitions",(0,T+1.67,-3.89),(0,T+1.22,-5.19),64,1),("rangements",(5.62,T+1.67,-4.44),(7.01,T+1.32,-4.44),61,1),("coffres",(3.51,T+1.67,-4.48),(3.51,T+.58,-5.46),61,1)):
         d.vue(nom,pos,target,fov,level)
     d.plan["parcours"]=[[0,-1.50],[-3.85,-1.50],[-5.67,-1.50],[-5.67,-2.62],[-5.67,-4.16],[-4.496,-4.16],[-4.496,-5.75],[-3.56,-5.75],[3.56,-5.75,H],[4.426,-5.65,H],[4.526,-4.60,H],[6.18,-5.15,H],[3.90,-4.72,H],[3.90,-3.05,H],[3.90,-2.45,H],[4.186,-2.45,H],[4.186,-1.63,H],[3.25,-1.63,H],[-3.25,-1.63,T],[-4.216,-1.63,T],[-4.216,-3.05,T],[-4.18,-4.52,T],[-2.15,-3.89,T],[0,-3.89,T],[3.51,-3.89,T],[3.51,-4.48,T],[5.62,-4.44,T],[5.62,-3.06,T],[2.5,-3.06,T],[-4.216,-3.06,T],[-4.216,-1.63,T],[-3.25,-1.63,T],[3.25,-1.63,H],[4.186,-1.63,H],[4.186,-2.31,H],[5.71,-2.31,H],[4.186,-2.31,H],[3.90,-2.45,H],[3.90,-3.05,H],[0,-2.85,H],[-3.35,-2.85,H],[-4.32,-2.29,H],[-5.71,-2.29,H],[-4.0,-2.29,H],[-3.4,-3.08,H],[-3.4,-4.58,H],[-6.18,-5.15,H],[-4.9,-4.65,H],[0,-4.65,H],[4.526,-4.60,H],[4.426,-5.65,H],[3.56,-5.75,H],[-3.56,-5.75],[-4.496,-5.75],[-4.496,-4.16],[-2.24,-4.16],[0,-4.16],[2.24,-4.16],[5.62,-4.16],[5.62,-2.55],[5.62,-1.50],[3.86,-1.50],[0,-1.26]]
