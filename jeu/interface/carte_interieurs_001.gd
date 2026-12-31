@@ -70,9 +70,10 @@ static func presenter(m:Control) -> void:
 	for i in range(premiere,mini(premiere+4,cles.size())):
 		var cle:String=cles[i]
 		var lieu:Dictionary=m.passages.interieurs.lieux[cle]
-		var tab:Button=m._onglet_plan(lieu.get("court",lieu.nom),Rect2(debut+pas*(i-premiere),83,pas-6.,40),
+		var rect_onglet:=Rect2(debut+pas*(i-premiere),83,pas-6.,40)
+		var tab:Button=m._onglet_plan(lieu.get("court",lieu.nom),rect_onglet,
 				func():ouvrir(m,cle),i==n,16)
-		tab.tooltip_text=lieu.nom
+		ajuster_onglet(tab,rect_onglet,lieu.nom)
 		if i==n: m.commande=tab
 	var carte:Control=load("res://interface/plan_passage.gd").new()
 	m.carte=carte
@@ -109,6 +110,28 @@ static func presenter(m:Control) -> void:
 	m.reperes[id]=bouton
 	m._label(m.panneau,"E   Franchir le seuil à pied     •     Tab   Changer de lieu     •     M   Fermer",39,662,604,36,15,m.CLAIR)
 	m._label(m.panneau,"Vol    ·    Alt + molette    ·    Zoom" if dedans else "Position et architecture interprétées",646,662,400,36,15,m.OR)
+
+# Button's intrinsic minimum width can exceed the prescribed cell when a name
+# is long. Keep the 6 px gutters and entire hit-box inside the cell. A shorter
+# type size preserves more of the name before using an ellipsis; the complete
+# name is retained in the tooltip and in the selected identity panel.
+static func ajuster_onglet(tab:Button,rect:Rect2,nom_complet:String) -> void:
+	var police:Font=tab.get_theme_font("font")
+	var marges:=0.0
+	for etat in ["normal","hover","pressed","focus"]:
+		var style:StyleBox=tab.get_theme_stylebox(etat)
+		marges=maxf(marges,style.get_margin(SIDE_LEFT)+style.get_margin(SIDE_RIGHT))
+	var disponible:=maxf(0.,rect.size.x-marges-2.)
+	var px:=16
+	while px>12 and police.get_string_size(tab.text,HORIZONTAL_ALIGNMENT_LEFT,-1.,px).x>disponible:
+		px-=1
+	tab.add_theme_font_size_override("font_size",px)
+	tab.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	tab.tooltip_text=nom_complet
+	# Reapply after changing the minimum size, not before.
+	tab.position=rect.position
+	tab.size=rect.size
+
 
 static func selection(carte:Control,i:int) -> void:
 	carte.accent=i
