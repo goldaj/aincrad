@@ -296,6 +296,18 @@ def construire(blueprint_path=None):
             room_walls(d,r,y,height,shell)
             # Exposed, carved ceiling joists only over enclosed rooms and outside the stair void.
             poutres(d,room[0]+.10,room[2]-.10,room[1]+.10,room[3]-.10,y+height-.28,fermer=False,ton=OAK,portee=1.6,aisseliers=False)
+            # L'ancienne solive du salon/bibliotheque/cabinet s'arretait a 100 mm du mur exterieur.
+            # Ajouter les tenons de fixation derriere ses extremites et consoles, ne pas refaire les poutres.
+            if abs(room[2]-shell[2])<.001:
+                m=d.lot('Solives','Charpente'); zlo,zhi=room[1]+.10,room[3]-.10; t=zhi-zlo; n=max(1,round(t/1.6)); inner=W/2-.16
+                for k in range(n):
+                    zz=zlo+(k+.5)*t/n
+                    for end,yy,dy,dz,tone in ((room[2]-.10,y+height-.28-.093,.16,.13,OAK),(room[2]-.10+.0225,y+height-.28-.179,.13,.16,NOYER)):
+                        # 5 mm de recouvrement de chaque support; la face principale reste intacte.
+                        # Decaler de 2 mm la surface arriere des deux tenons (console 7 mm,
+                        # poutre 5 mm dans la pierre) : aucune face coplanaire dupliquée.
+                        profondeur=.007 if dy<.15 else .005
+                        m.bloc(((end-.005+inner+profondeur)/2,yy,zz),(inner+profondeur-end+.005,dy,dz),tone,BOIS)
             if level==0:label=['Cuisine et salle commune','Salon du foyer'][i]
             elif level==1:label=['Lingerie et rangements','Bibliothèque tranquille'][i]
             else:label=['Chambre aux rosettes','Cabinet d’écriture'][i]
@@ -321,7 +333,9 @@ def construire(blueprint_path=None):
             if level==0:sol(d,q[0],q[2],q[1],q[3],y=y,teintes=('7e7568','918679','b19d80','675e54'),mat=GRÈS,module=(.65,.43),joindre=.009)
             else:sol(d,q[0],q[2],q[1],q[3],y=y,teintes=('805338','976444','68472e','b17a4f'),mat=BOIS,module=(2.18,.24),joindre=.004)
         # One lantern each hall, high above the clear circulation rather than under a flight.
-        suspension(d,2.603,-3.3,y+height-.68,y+height-.22,taille=.44,teinte='ffdbab',niveau=1.76,rayon=4.8,mouvement=.37)
+        # Au dernier niveau, prolonger seulement la tige et le capuchon metallique de 24 mm:
+        # leur sommet atteint TOP-.195 (5 mm dans le plafond). Corps et lumiere inchangés.
+        suspension(d,2.603,-3.3,y+height-.68,y+height-(.196 if level==2 else .22),taille=.44,teinte='ffdbab',niveau=1.76,rayon=4.8,mouvement=.37)
         d.repere('Palier' if level else 'Galerie centrale',2.603,-5.85,y)
     # Upper exposed rails only on long edges. Their collision is outside each run.
     for level in (1,2):
@@ -343,5 +357,8 @@ def construire(blueprint_path=None):
     d.vue('entree',(0,1.66,-.91),(1.30,1.52,-5.75),65)
     d.vue('escalier',(2.603,1.66,-5.85),(-3.5,2.4,STAIRCZ),65)
     d.vue('palier2',(2.603,Y[2]+1.66,-5.86),(2.603,Y[2]+1.36,-1.7),65,niveau=2)
+    # Parcours prospectif de 26 stations, trois niveaux et deux volees, retour au seuil.
+    # Capsule statique .31 x 1.79, appui reel et pas .05: les quatre approches pied de volee restent a valider dans le jeu.
+    d.plan["parcours"]=[[0, -0.92, 0.0], [-0.3, -5.4, 0.0], [-0.6, -5.55, 0.0], [-1.2, -5.55, 0.0], [-1.5, -5.25, 0.0], [-2.2274, -1.49, 0.0], [-2.0901, -2.4728, 0.0], [-2.46485, -2.68325, 0.0], [-2.8538, -3.868, 0.0], [-3.4323, -1.7768, 0.0], [-1.35, -5.4, 0.0], [-1.2, -5.55, 0.0], [2.603, -5.85, 0.0], [4.05, -5.55, 0.0], [4.35, -5.25, 0.0], [4.4515, -4.1742, 0.0], [4.47125, -2.68325, 0.0], [4.3007, -1.0875, 0.0], [4.35, -5.25, 0.0], [4.05, -5.55, 0.0], [-4.35, -6.15, 0.0], [-4.65, -6.45, 0.0], [-4.9499, -7.2011, 0.0], [-4.2499, -7.2011, 0], [1.4701, -7.2011, 3.881231597], [2.1701, -7.2011, 3.881231597], [2.603, -5.85, 3.881231597], [3.75, -5.55, 3.881231597], [4.05, -4.65, 3.881231597], [4.47125, -2.68325, 3.881231597], [4.5478, -1.1512, 3.881231597], [3.9, -5.4, 3.881231597], [3.6, -5.55, 3.881231597], [3.15, -5.55, 3.881231597], [-0.45, -1.95, 3.881231597], [-2.4709, -1.4312, 3.881231597], [-2.46485, -2.68325, 3.881231597], [-1.8963, -4.015, 3.881231597], [-2.9346, -4.384, 3.881231597], [-1.05, -1.95, 3.881231597], [-0.75, -1.8, 3.881231597], [-0.3, -2.1, 3.881231597], [-0.3, -5.4, 3.881231597], [-0.6, -5.55, 3.881231597], [-4.5, -6.15, 3.881231597], [-4.9499, -7.2011, 3.881231597], [-4.2499, -7.2011, 3.881231597], [1.4701, -7.2011, 7.11126378], [2.1701, -7.2011, 7.11126378], [2.603, -5.85, 7.11126378], [3.0, -3.3, 7.11126378], [3.45, -3.15, 7.11126378], [4.2498, -3.9236, 7.11126378], [5.0484, -3.932, 7.11126378], [4.47125, -2.68325, 7.11126378], [4.6044, -1.5694, 7.11126378], [3.6, -2.85, 7.11126378], [-0.6, -5.55, 7.11126378], [-2.1, -5.55, 7.11126378], [-2.4, -5.1, 7.11126378], [-1.5089, -1.3111, 7.11126378], [-1.8, -2.25, 7.11126378], [-2.46485, -2.68325, 7.11126378], [-2.9683, -2.6357, 7.11126378], [-3.0407, -3.7377, 7.11126378], [-2.0025, -4.193, 7.11126378], [-2.4, -5.25, 7.11126378], [-2.1, -5.55, 7.11126378], [1.65, -6.15, 7.11126378], [2.1, -6.9, 7.11126378], [2.1701, -7.2011, 7.11126378], [1.4701, -7.2011, 7.11126378], [-4.2499, -7.2011, 3.881231597], [-4.9499, -7.2011, 3.881231597], [-4.5, -6.15, 3.881231597], [-0.6, -5.55, 3.881231597], [-0.3, -5.4, 3.881231597], [-0.3, -2.1, 3.881231597], [-0.75, -1.8, 3.881231597], [-1.05, -1.95, 3.881231597], [-2.9346, -4.384, 3.881231597], [-1.8963, -4.015, 3.881231597], [-2.46485, -2.68325, 3.881231597], [-2.4709, -1.4312, 3.881231597], [-0.45, -1.95, 3.881231597], [3.15, -5.55, 3.881231597], [3.6, -5.55, 3.881231597], [3.9, -5.4, 3.881231597], [4.5478, -1.1512, 3.881231597], [4.47125, -2.68325, 3.881231597], [4.05, -4.65, 3.881231597], [3.75, -5.55, 3.881231597], [2.603, -5.85, 3.881231597], [2.1701, -7.2011, 3.881231597], [1.4701, -7.2011, 3.881231597], [-4.2499, -7.2011, 0], [-4.9499, -7.2011, 0.0], [-4.65, -6.45, 0.0], [-4.35, -6.15, 0.0], [4.05, -5.55, 0.0], [4.35, -5.25, 0.0], [4.3007, -1.0875, 0.0], [4.47125, -2.68325, 0.0], [4.4515, -4.1742, 0.0], [4.35, -5.25, 0.0], [4.05, -5.55, 0.0], [2.603, -5.85, 0.0], [-1.2, -5.55, 0.0], [-1.35, -5.4, 0.0], [-3.4323, -1.7768, 0.0], [-2.8538, -3.868, 0.0], [-2.46485, -2.68325, 0.0], [-2.0901, -2.4728, 0.0], [-2.2274, -1.49, 0.0], [-1.5, -5.25, 0.0], [-1.2, -5.55, 0.0], [-0.6, -5.55, 0.0], [-0.3, -5.4, 0.0], [0, -0.92, 0.0]]
     validate_native(d)
     return d

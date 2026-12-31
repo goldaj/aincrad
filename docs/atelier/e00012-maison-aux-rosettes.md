@@ -51,3 +51,44 @@ Recette Blender 4.3.2, CPU 2 threads, Agent Toolkit version initiale, 75 objets 
 
 
 [Contrat](e00012-audit-contract.json) | [Avant](e00012-audit-avant.json) | [Après](e00012-audit-apres.json).
+
+## Reprise historique V4 — fixations et parcours de recette
+
+L'ancienne Maison aux Rosettes reste une habitation non canonique, produite avant la grille artistique renforcée. Pin historique `533f74b1202d9f0eca985205c2c9315edade6b65` (correctif des quatre meubles/fenêtres conservé). Rejeu **sans modification** de la recette, du loader et du blueprint exacts, Blender 4.3.2 cloud, un fil, dépendances git `ddc478c0d4fb409b392c7598abfa3a6f52fedf3b`, Agent Toolkit `817e076633d78a16231f258a8daaad2108c82e45` : GLB et JSON historiques reproduits octet pour octet. Aucun changement de blueprint, générateur partagé, fenêtres ou ameublement.
+
+### Supports mesurés
+- Neuf solives du salon, bibliothèque et cabinet (3/étage) étaient engagées de 30 mm dans la cloison gauche, mais s'arrêtaient 99,978 mm avant le mur droit ; neuf consoles, écart77,477 mm. Les étages inférieurs avaient aussi le dessus engagé42,5 mm dans leur dalle ; le haut présentait63,5 mm jusqu'au plafond apparent. V4 conserve toutes les anciennes 1680 triangles des solives, ajoute uniquement 18 tenons bois (+216 triangles) : 90/90 rayons sélectionnés confirment l'engagement physique 5–7 mm au mur. Les deux profondeurs arrière empêchent les faces superposées (36 avertissements coplanaires cachés V2 → 0 en V3/V4). Le plafond haut reste volontairement apparent, les poutres sont désormais tenues aux deux extrémités. Aucun changement aux 16 panneaux de galerie mesurés en contact à 0 mm ni aux 52 rayons de rive avant déjà couverts.
+- Unique suspension supérieure du couloir à x2.603,z−3.3, ancien capuchon 19 mm sous plafond. V3 ajoutait un socle carré (contact réel mais préférence esthétique défavorable à l'aveugle), abandonné. V4 prolonge **seulement** la tige et le capuchon d'origine de24 mm, sans déplacer le luminaire, sa source de lumière, sa couleur ou le corps de la lampe. 5/5 rayons du capuchon : +19 mm → −5 mm de contact avec le plafond ; 3928/3996 anciennes triangles de Suspensions préservées, seules68 supprimées et68 ajoutées dans ROI x2.4708–2.7352,y9.9486–10.1463,z−3.4390–−3.1610 (tige/capuchon).
+- V4 : 73/75 maillages exacts (accessors, indices et matériaux) ; changements seulement Solives et Suspensions ; tous nodes/materials strictement identiques. 503 croisements stricts ciblés pour les 18 tenons (144 mur,62 dalles historiques,297 solives anciennes),32 capuchon/plafond, tous dans les zones de contact physique autorisées et délimitées, zéro inexpliqué. Aucun nouveau contact fenêtre/meuble. Probe coplanaire axial des deux lots modifiés : zéro avertissement initial et final. 162914 triangles, aucune aire nulle/petite, normale nulle/non unitaire, UV0 dégénérée ni couche UV2 mélangée. Source Blender portable. Recette source Blender native 918 sondes portes, 288 sondes volées, 75 objets 80299 faces; pas d'exécution Godot alléguée.
+
+### Parcours réellement à vérifier dans le moteur
+
+Le fragment original n'avait pas `parcours` et E00012 n'était pas dans `Itineraires`, ce qui aurait laissé le banc passer sans marche. La seule modification sémantique du JSON est l'ajout du parcours 119 points, 26 stations (9/7/10) à travers trois niveaux, deux volées montées/descendues et retour réel au seuil. A* 0,15 m puis segments vérifiés au pas ≤ 0,05 m avec capsule .31×1.79, appui horizontal Appuis exact et marge .312. Parcours aller/retour prospectif 222,824 m, 4083 échantillons même niveau sur le GLB final, appuis présents, quatre alertes localisées uniquement aux pieds de volées x−4.2499,z−7.2011 (0,255694/0,269065 m) correspondant aux approches des premières marches, pas de heurt latéral démontré ; l'essai de marche moteur est indispensable et doit être effectif. Toutes 26 stations libres à rayon .31, quatre rapprochées à .32. Appuis exact, caméra historique y=sol+1.66 et orientation/réglage d'arrivée conservés. Le proxy de pied de vue .005 de levée signale le sol à .305 m sur neuf anciennes caméras, tandis que la requête native _poste lève .023 et conserve un dégagement .013 ; aucune correction automatique sans échec en jeu. Les 6 positions de preuve supplémentaires à hauteur1.67 sont sans alerte.
+
+SHA exacts :
+- GLB `4aa4d3c691bc73f9a3968641ce55eec27c21d71ada621fe581c56eeec5acd8e8`
+- plan `cd09fb719878c7b44a7db72d16dcdfa4ceee3f542f4e2470a57d2bf701d69d3f`
+- recette `1da7a7b2e64782a8366ef85fa8f852db5d9c62c7a1cc746f00846a989825485a`
+- Blend `ce147858f46af529c252136cfe65a8a1311063ea3fc7abad21f067633ec3234d`
+
+Rapports bruts de preuve (conservés producteurs, pas artefacts distribués) :
+- `qa-targeted-v4.json` `5235e48c86a93d1cb0155c4e847f5d66cfb5462ace7b1120cdbeab19144b0617`
+- `lamp-v4-proof.json` `7835459bb35667cb75ff9964234746b7735e09fb22a81ca2a5c773db38dc8b95`
+- `coplanar-lamp-v4.json` `6775f62ddc7ea4fd6640c86e2b6128d0b2aa73c9a90c8d6c60eb8ab6a8455676`
+- `finish-profile-v4.json` `9fc78a638aa24331bd2c45fa4696b48769e6530b0845e650963de83d5769b377`
+- `parity-v4.json` `c9626bcb16692d51fc69ed1555aea1d2ddb200749b5e9d3c4dcf18d24c9eaeee`
+- `route-final-exact-v4.json` `e658bd861a42f4cb90a51e480631bdcd5998744427a56e58e0ae775174a8772b`
+- `qa-capsule-vues-review.json` `0a2940c17ddcd78159324e55174c9cefe858570f8ca69f24d5884be760d3e983`
+- `route-prospective-full-readonly.json` `8c4d16d1d3f03d4b2e60e81ebca50d50134b38b6b94d246fbf37f969f01bf68a`
+
+Aucun PASS du jeu à ce stade. Recette native jour/soir, déplacement complet, E et carte, inspection du visuel indépendant, puis intégration uniquement après résultats.
+
+### Comparaisons CPU indépendantes et choix de correction
+
+V3 comparée au témoin original : 7 poses strictement appariées, 14 PNG vérifiées par SHA, 480×270, 16 échantillons, 188,06 s CPU cloud sans débruitage. Relecture indépendante en aveugle verrouillée avant révélation : 6/7 équivalences (poutres, arrivée, salon, chambre, identité inchangée), 1 préférence ancienne au capuchon, malgré vide réel19mm ; le socle carré V3 se lisait comme une sombre ligne de raccord. V4 abandonne ce socle, prolonge la seule tige/rosette métallique.
+
+V4 contre historique : 2 poses macro appariées (dont gros plan), 4 PNG SHA vérifiées, 640×360, 32 échantillons, 177,35 s CPU. Un autre relecteur indépendant en aveugle a verrouillé : préférence faible pour B à la première vue (capuchon un peu plus plein ; A plausible), deuxième vue équivalente, faible B si forcé, aucune nouvelle plaque carrée ni tige manifestement détachée, aucun blocage visuel crédible ni changement esthétique fort. La révélation donne A=V4, B=historique, dont le capuchon plus bas présentait pourtant un vide physique mesuré. V4 est la solution d'attache réelle préservant la silhouette d'origine, avec cette réserve esthétique mineure explicitement conservée pour la recette native. Le bruit CPU ne permet pas de trancher le joint millimétrique (rayons séparés) ni les matériaux du moteur.
+
+Rapport de synthèse aveugle `893e71e5edc3d15f5296b5f1a05743aada9c6c07d7c0b088ddb2a3bdccb58144` ; V3 rapports `93a94db96ac4be97b5b000fe7a396ecc3678a115bb116b973733a74fae163931` / `2fe7cbfe65ff8927d60a33b6fbf6eaa7e7e75abd0146d78bf7375f23b384fe2e` ; V4 rapports `3dda71ad001eef821659dd945f35c824731fa13b9c9356605e89d478219878f5` / `3ec91acf8a8afdd59c9152e01f964d20267363df3ba17430d5cae08c57e3d1d8`, clé aveugle `caed028f7745c9f78bf1e94f27db9898b1ac6d38b98392e2c69265a6131c3781`. Aucun verdict natif ni autorisation de fusion issu de ces comparaisons.
+
+Avis final independant cible favorable V4 ancienne norme apres revelation : la tres faible preference pour la cloche plus pleine du temoin ne justifie pas le maintien du jeu d'air physique; pas de nouvelle anomalie visuelle bloquante. Recette native toujours requise.
