@@ -1340,3 +1340,7 @@ Adresse originale 100651, intérieur non canonique, carte indépendante, accès 
 ### Atelier des heures retenues (E00827) — 31 décembre 2026
 
 Adresse originale 100827, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00827.md) et [recette finale](essais.md#atelier-des-heures-retenues-e00827--contrôle-final-du-31-décembre-2026).
+
+### Fournil des trois croûtes (E00197) — 31 décembre 2026
+
+Adresse originale 100197, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00197.md) et [recette finale](essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026).

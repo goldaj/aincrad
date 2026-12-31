@@ -2802,3 +2802,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00651** — [Recette finale](../plateau/essais.md#la-table-aux-cordes-dérable-e00651--contrôle-final-du-31-décembre-2026) : 851/851, 72 nouvelles vues, 175.88 m à pied et régression E00026 152/152. Revue indépendante favorable.
 
 - **Assistant · E00827** — [Recette finale](../plateau/essais.md#atelier-des-heures-retenues-e00827--contrôle-final-du-31-décembre-2026) : 617/617, 60 nouvelles vues, 160.74 m à pied et régression E00651 228/228. Revue indépendante favorable.
+
+- **Assistant · E00197** — [Recette finale](../plateau/essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026) : 852/852, 74 nouvelles vues, 401.31 m à pied et régression E00827 156/156. Revue indépendante favorable.

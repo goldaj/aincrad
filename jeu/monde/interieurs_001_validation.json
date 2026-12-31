@@ -349,6 +349,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-heures-retenues-e00827--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "22e3e505106571f236d6092d76f2105d8dce7733aaa3c352cff1b23d6d760e42"
+    },
+    "E00197": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00197.glb": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce"
+      },
+      "preuve": "docs/plateau/essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "4f4bba9a09188e2483c887696255775b05598776f2459ca697ba2d51d2e47344"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
