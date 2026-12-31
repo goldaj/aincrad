@@ -1,0 +1,4361 @@
+{
+  "format": "aincrad.blueprint/1",
+  "origin": "E00012",
+  "entrance_id": 100012,
+  "model": "Cite5",
+  "seed": "9b7f1846c12a6098367a98290605097908be78dc2bd7d19b1c1751398e5e83b7",
+  "source": "ordinary facade, original interpretation",
+  "dimensions": {
+    "shell_width": 11.638755274,
+    "shell_depth": 8.086069256,
+    "ground_height": 3.881231597,
+    "upper_height": 3.230032183,
+    "storeys": 3,
+    "door_width": 1.580744406,
+    "door_height": 2.847829018,
+    "door_local_x": 0
+  },
+  "approach_status": "non_verifie",
+  "qa": "not_rendered",
+  "role": "maison_famille",
+  "facade_role_hint": "habitation_polyvalente",
+  "palette": [
+    "chene_noir",
+    "chaux_beige",
+    "pierre_grise",
+    "tissu_ocre",
+    "laiton"
+  ],
+  "motif": "rosettes",
+  "layout": "spine_offset",
+  "shell": [
+    -5.6594,
+    -7.9261,
+    5.6594,
+    -0.16
+  ],
+  "aisle_width": 1.3595,
+  "stairs": {
+    "reserve": [
+      -4.2499,
+      -7.8361,
+      1.1051,
+      -6.5661
+    ],
+    "reserve_regions": [
+      [
+        -4.2499,
+        -7.8361,
+        1.1051,
+        -6.5661
+      ]
+    ],
+    "connector_regions": [
+      [
+        -5.6094,
+        -7.8361,
+        -4.2499,
+        -6.5661
+      ],
+      [
+        1.1051,
+        -7.8361,
+        2.4647,
+        -6.5661
+      ],
+      [
+        -5.6594,
+        -6.5661,
+        5.6594,
+        -5.2065
+      ]
+    ],
+    "flight_axes": [
+      "x"
+    ],
+    "topology": "straight_x",
+    "flow_rear": -6.5661,
+    "flight_details": [
+      {
+        "rise": 0.1764,
+        "tread": 0.255,
+        "total_risers": 22,
+        "flight_risers": [
+          22
+        ],
+        "horizontal_runs": [
+          5.355
+        ],
+        "level_rise": 3.8812,
+        "clear_width": 1.05,
+        "landing_depth": 1.1
+      },
+      {
+        "rise": 0.1794,
+        "tread": 0.255,
+        "total_risers": 18,
+        "flight_risers": [
+          18
+        ],
+        "horizontal_runs": [
+          4.335
+        ],
+        "level_rise": 3.23,
+        "clear_width": 1.05,
+        "landing_depth": 1.1
+      }
+    ],
+    "headroom_status": "a_verifier_3d",
+    "guardrail": "required",
+    "stacked": true
+  },
+  "levels": [
+    {
+      "index": 0,
+      "y": 0.0,
+      "height": 3.8812,
+      "corridors": [
+        [
+          1.9236,
+          -6.5661,
+          3.2831,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -1.5195,
+          3.2831,
+          -0.16
+        ],
+        [
+          -5.6094,
+          -7.8361,
+          -4.2499,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -7.8361,
+          2.4647,
+          -6.5661
+        ],
+        [
+          -5.6594,
+          -6.5661,
+          5.6594,
+          -5.2065
+        ]
+      ],
+      "rooms": [
+        {
+          "room_type": "piece_de_vie",
+          "rect": [
+            -4.2499,
+            -5.2065,
+            -0.6798,
+            -0.16
+          ],
+          "door": {
+            "side": "rear",
+            "point": [
+              -1.6152,
+              -5.2065
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              -3.0648,
+              -5.2065,
+              -1.0152,
+              -4.0065
+            ],
+            [
+              -3.0648,
+              -5.2065,
+              -1.8648,
+              -2.0833
+            ],
+            [
+              -2.2152,
+              -5.2065,
+              -1.0152,
+              -4.6065
+            ],
+            [
+              -2.7774,
+              -3.2332,
+              -1.6774,
+              -0.94
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -1.6774,
+              -2.1333
+            ],
+            [
+              -2.7774,
+              -2.04,
+              -1.6774,
+              -0.94
+            ],
+            [
+              -3.4038,
+              -4.418,
+              -2.3038,
+              -2.1333
+            ],
+            [
+              -3.4038,
+              -3.2332,
+              -1.9148,
+              -2.1333
+            ],
+            [
+              -3.4038,
+              -4.418,
+              -2.3038,
+              -3.318
+            ],
+            [
+              -3.9823,
+              -3.2332,
+              -2.8823,
+              -1.2268
+            ],
+            [
+              -3.9823,
+              -3.2332,
+              -1.9148,
+              -2.1333
+            ],
+            [
+              -3.9823,
+              -2.3268,
+              -2.8823,
+              -1.2268
+            ],
+            [
+              -2.6401,
+              -3.2332,
+              -1.5401,
+              -1.9228
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -1.5401,
+              -2.1333
+            ],
+            [
+              -2.6401,
+              -3.0228,
+              -1.5401,
+              -1.9228
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "garde_manger",
+              "position": [
+                -2.2274,
+                0.0,
+                -0.595
+              ],
+              "size": [
+                1.008,
+                0.63,
+                1.5185
+              ],
+              "yaw_deg": 180,
+              "bbox": [
+                -2.7313,
+                -0.91,
+                -1.7234,
+                -0.28
+              ],
+              "mesh": {
+                "assembly": "cabinet",
+                "joinery": "assemblage_biseaute",
+                "motif": "rosettes",
+                "parameters": {
+                  "shelves": 6,
+                  "closed": true
+                },
+                "parts": [
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.485,
+                      0.7592,
+                      0.0
+                    ],
+                    "size": [
+                      0.038,
+                      1.5185,
+                      0.63
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      0.485,
+                      0.7592,
+                      0.0
+                    ],
+                    "size": [
+                      0.038,
+                      1.5185,
+                      0.63
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dos",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7592,
+                      -0.296
+                    ],
+                    "size": [
+                      0.9319,
+                      1.5185,
+                      0.038
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.019,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.2658,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5125,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7592,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.006,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.2527,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.4995,
+                      0.0
+                    ],
+                    "size": [
+                      0.9319,
+                      0.038,
+                      0.592
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      -0.2231,
+                      0.7592,
+                      0.296
+                    ],
+                    "size": [
+                      0.4074,
+                      1.1996,
+                      0.038
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      0.2231,
+                      0.7592,
+                      0.296
+                    ],
+                    "size": [
+                      0.4074,
+                      1.1996,
+                      0.038
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "lavoir",
+              "position": [
+                -3.7819,
+                0.0,
+                -3.868
+              ],
+              "size": [
+                1.0283,
+                0.6961,
+                0.8927
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                -4.1299,
+                -4.3821,
+                -3.4338,
+                -3.3538
+              ],
+              "mesh": {
+                "assembly": "vats",
+                "joinery": "assemblage_biseaute",
+                "motif": "rosettes",
+                "parameters": {
+                  "containers": 1
+                },
+                "parts": [
+                  {
+                    "label": "banc",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1071,
+                      0.0
+                    ],
+                    "size": [
+                      1.0283,
+                      0.2142,
+                      0.6961
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "recipient",
+                    "primitive": "lathe",
+                    "center": [
+                      0.0,
+                      0.4731,
+                      0.0
+                    ],
+                    "size": [
+                      0.7713,
+                      0.5177,
+                      0.5777
+                    ],
+                    "material": "laiton",
+                    "profile": "douelles",
+                    "segments": 12
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "table",
+              "position": [
+                -3.4323,
+                0.0,
+                -0.7384
+              ],
+              "size": [
+                1.2609,
+                0.9168,
+                0.8055
+              ],
+              "yaw_deg": 180,
+              "bbox": [
+                -4.0627,
+                -1.1968,
+                -2.8018,
+                -0.28
+              ],
+              "mesh": {
+                "assembly": "table",
+                "joinery": "cheville_traversante",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "treteau"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5245,
+                      0.3725,
+                      -0.3524
+                    ],
+                    "size": [
+                      0.1325,
+                      0.7451,
+                      0.1325
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.7674
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5245,
+                      0.3725,
+                      0.3524
+                    ],
+                    "size": [
+                      0.1325,
+                      0.7451,
+                      0.1325
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.4562
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5245,
+                      0.3725,
+                      -0.3524
+                    ],
+                    "size": [
+                      0.1325,
+                      0.7451,
+                      0.1325
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.5428
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5245,
+                      0.3725,
+                      0.3524
+                    ],
+                    "size": [
+                      0.1325,
+                      0.7451,
+                      0.1325
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.5974
+                  },
+                  {
+                    "label": "entretoise",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.2235,
+                      0.0
+                    ],
+                    "size": [
+                      1.0087,
+                      0.0564,
+                      0.1192
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "plateau",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.7753,
+                      0.0
+                    ],
+                    "size": [
+                      1.2609,
+                      0.0604,
+                      0.9168
+                    ],
+                    "material": "chene_noir",
+                    "bevel": 0.0294
+                  },
+                  {
+                    "label": "traverse",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5961,
+                      0.0
+                    ],
+                    "size": [
+                      1.0339,
+                      0.0564,
+                      0.165
+                    ],
+                    "material": "chene_noir"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "armoire",
+              "position": [
+                -1.1549,
+                0.0,
+                -2.4728
+              ],
+              "size": [
+                1.2528,
+                0.7103,
+                1.9932
+              ],
+              "yaw_deg": 270,
+              "bbox": [
+                -1.5101,
+                -3.0992,
+                -0.7998,
+                -1.8464
+              ],
+              "mesh": {
+                "assembly": "cabinet",
+                "joinery": "tenon_mortaise",
+                "motif": "rosettes",
+                "parameters": {
+                  "shelves": 6,
+                  "closed": true
+                },
+                "parts": [
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.5992,
+                      0.9966,
+                      0.0
+                    ],
+                    "size": [
+                      0.0544,
+                      1.9932,
+                      0.7103
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      0.5992,
+                      0.9966,
+                      0.0
+                    ],
+                    "size": [
+                      0.0544,
+                      1.9932,
+                      0.7103
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dos",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.9966,
+                      -0.328
+                    ],
+                    "size": [
+                      1.144,
+                      1.9932,
+                      0.0544
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0272,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3503,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.6735,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.9966,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.3197,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.6429,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.966,
+                      0.0
+                    ],
+                    "size": [
+                      1.144,
+                      0.0544,
+                      0.6559
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      -0.2756,
+                      0.9966,
+                      0.328
+                    ],
+                    "size": [
+                      0.5033,
+                      1.5746,
+                      0.0544
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      0.2756,
+                      0.9966,
+                      0.328
+                    ],
+                    "size": [
+                      0.5033,
+                      1.5746,
+                      0.0544
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "garde_manger",
+              "point": [
+                -2.2274,
+                -1.49
+              ],
+              "clearance": [
+                -2.7774,
+                -2.04,
+                -1.6774,
+                -0.94
+              ]
+            },
+            {
+              "kind": "lavoir",
+              "point": [
+                -2.8538,
+                -3.868
+              ],
+              "clearance": [
+                -3.4038,
+                -4.418,
+                -2.3038,
+                -3.318
+              ]
+            },
+            {
+              "kind": "table",
+              "point": [
+                -3.4323,
+                -1.7768
+              ],
+              "clearance": [
+                -3.9823,
+                -2.3268,
+                -2.8823,
+                -1.2268
+              ]
+            },
+            {
+              "kind": "armoire",
+              "point": [
+                -2.0901,
+                -2.4728
+              ],
+              "clearance": [
+                -2.6401,
+                -3.0228,
+                -1.5401,
+                -1.9228
+              ]
+            }
+          ]
+        },
+        {
+          "room_type": "salon_prive",
+          "rect": [
+            3.2831,
+            -5.2065,
+            5.6594,
+            -0.16
+          ],
+          "door": {
+            "side": "rear",
+            "point": [
+              4.4765,
+              -5.2065
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              3.8765,
+              -5.2065,
+              5.0765,
+              -2.0833
+            ],
+            [
+              3.8712,
+              -3.2833,
+              5.0765,
+              -2.0833
+            ],
+            [
+              3.8765,
+              -5.2065,
+              5.0765,
+              -4.6065
+            ],
+            [
+              3.7507,
+              -3.2332,
+              4.8507,
+              -0.5375
+            ],
+            [
+              3.7507,
+              -3.2332,
+              5.0212,
+              -2.1333
+            ],
+            [
+              3.7507,
+              -1.6375,
+              4.8507,
+              -0.5375
+            ],
+            [
+              3.9015,
+              -4.7242,
+              5.0015,
+              -2.1333
+            ],
+            [
+              3.9015,
+              -3.2332,
+              5.0212,
+              -2.1333
+            ],
+            [
+              3.9015,
+              -4.7242,
+              5.0015,
+              -3.6242
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "coffre",
+              "position": [
+                5.21,
+                0.0,
+                -1.0875
+              ],
+              "size": [
+                1.1203,
+                0.6587,
+                0.5631
+              ],
+              "yaw_deg": 270,
+              "bbox": [
+                4.8807,
+                -1.6477,
+                5.5394,
+                -0.5273
+              ],
+              "mesh": {
+                "assembly": "chest",
+                "joinery": "assemblage_biseaute",
+                "motif": "rosettes",
+                "parameters": {
+                  "divisions": 2
+                },
+                "parts": [
+                  {
+                    "label": "socle",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0394,
+                      0.0
+                    ],
+                    "size": [
+                      1.1203,
+                      0.0788,
+                      0.6587
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      -0.5209,
+                      0.2816,
+                      0.0
+                    ],
+                    "size": [
+                      0.0784,
+                      0.4674,
+                      0.6587
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      0.5209,
+                      0.2816,
+                      0.0
+                    ],
+                    "size": [
+                      0.0784,
+                      0.4674,
+                      0.6587
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1915,
+                      0.2997
+                    ],
+                    "size": [
+                      0.9635,
+                      0.1689,
+                      0.0593
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.1915,
+                      0.3162
+                    ],
+                    "size": [
+                      0.168,
+                      0.0197,
+                      0.0263
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3717,
+                      0.2997
+                    ],
+                    "size": [
+                      0.9635,
+                      0.1689,
+                      0.0593
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.3717,
+                      0.3162
+                    ],
+                    "size": [
+                      0.168,
+                      0.0197,
+                      0.0263
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "dessus",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5293,
+                      0.0
+                    ],
+                    "size": [
+                      1.1203,
+                      0.0676,
+                      0.6587
+                    ],
+                    "material": "chene_noir"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "banquette",
+              "position": [
+                3.6373,
+                0.0,
+                -4.1742
+              ],
+              "size": [
+                1.2414,
+                0.4684,
+                0.5494
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                3.4031,
+                -4.7949,
+                3.8715,
+                -3.5535
+              ],
+              "mesh": {
+                "assembly": "seat",
+                "joinery": "assemblage_biseaute",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "treteau"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5631,
+                      0.1991,
+                      -0.1766
+                    ],
+                    "size": [
+                      0.072,
+                      0.3983,
+                      0.072
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.5525
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5631,
+                      0.1991,
+                      0.1766
+                    ],
+                    "size": [
+                      0.072,
+                      0.3983,
+                      0.072
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.8112
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5631,
+                      0.1991,
+                      -0.1766
+                    ],
+                    "size": [
+                      0.072,
+                      0.3983,
+                      0.072
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.8576
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5631,
+                      0.1991,
+                      0.1766
+                    ],
+                    "size": [
+                      0.072,
+                      0.3983,
+                      0.072
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.7543
+                  },
+                  {
+                    "label": "entretoise",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1195,
+                      0.0
+                    ],
+                    "size": [
+                      0.9931,
+                      0.0385,
+                      0.0609
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "assise",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.4189,
+                      0.0
+                    ],
+                    "size": [
+                      1.2414,
+                      0.0412,
+                      0.4684
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.025
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "coffre",
+              "point": [
+                4.3007,
+                -1.0875
+              ],
+              "clearance": [
+                3.7507,
+                -1.6375,
+                4.8507,
+                -0.5375
+              ]
+            },
+            {
+              "kind": "banquette",
+              "point": [
+                4.4515,
+                -4.1742
+              ],
+              "clearance": [
+                3.9015,
+                -4.7242,
+                5.0015,
+                -3.6242
+              ]
+            }
+          ]
+        }
+      ],
+      "niches_unbuilt": [
+        [
+          -5.6094,
+          -5.2065,
+          -4.2499,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -5.2065,
+          1.1051,
+          -1.5195
+        ],
+        [
+          3.2831,
+          -7.9261,
+          5.6594,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -5.2065,
+          1.9236,
+          -1.5195
+        ],
+        [
+          2.4647,
+          -7.9261,
+          3.2831,
+          -6.5661
+        ],
+        [
+          -4.2499,
+          -7.9261,
+          -0.6798,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -5.2065,
+          -5.6094,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -7.9261,
+          1.1051,
+          -7.8361
+        ],
+        [
+          -5.6094,
+          -7.9261,
+          -4.2499,
+          -7.8361
+        ],
+        [
+          1.1051,
+          -7.9261,
+          1.9236,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -7.9261,
+          -5.6094,
+          -6.5661
+        ],
+        [
+          1.9236,
+          -7.9261,
+          2.4647,
+          -7.8361
+        ]
+      ],
+      "stair_void": [
+        -4.2499,
+        -7.8361,
+        1.1051,
+        -6.5661
+      ],
+      "stair_voids": [
+        [
+          -4.2499,
+          -7.8361,
+          1.1051,
+          -6.5661
+        ]
+      ],
+      "stairs_access": "two_landings_reserved"
+    },
+    {
+      "index": 1,
+      "y": 3.8812,
+      "height": 3.23,
+      "corridors": [
+        [
+          1.9236,
+          -6.5661,
+          3.2831,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -1.5195,
+          3.2831,
+          -0.16
+        ],
+        [
+          -5.6094,
+          -7.8361,
+          -4.2499,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -7.8361,
+          2.4647,
+          -6.5661
+        ],
+        [
+          -5.6594,
+          -6.5661,
+          5.6594,
+          -5.2065
+        ]
+      ],
+      "rooms": [
+        {
+          "room_type": "chambre",
+          "rect": [
+            -4.2499,
+            -5.2065,
+            -0.6798,
+            -0.16
+          ],
+          "door": {
+            "side": "east",
+            "point": [
+              -0.6798,
+              -0.8257
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              -1.8798,
+              -3.2833,
+              -0.6798,
+              -0.2257
+            ],
+            [
+              -3.0648,
+              -3.2833,
+              -0.6798,
+              -2.0833
+            ],
+            [
+              -1.2798,
+              -1.4257,
+              -0.6798,
+              -0.2257
+            ],
+            [
+              -3.0209,
+              -1.9812,
+              -1.9148,
+              -0.8812
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -1.9148,
+              -0.8812
+            ],
+            [
+              -3.0209,
+              -1.9812,
+              -1.9209,
+              -0.8812
+            ],
+            [
+              -3.4846,
+              -4.934,
+              -2.3846,
+              -2.1333
+            ],
+            [
+              -3.4846,
+              -3.2332,
+              -1.9148,
+              -2.1333
+            ],
+            [
+              -3.4846,
+              -4.934,
+              -2.3846,
+              -3.834
+            ],
+            [
+              -2.4463,
+              -4.565,
+              -1.3463,
+              -2.1333
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -1.3463,
+              -2.1333
+            ],
+            [
+              -2.4463,
+              -4.565,
+              -1.3463,
+              -3.465
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "armoire",
+              "position": [
+                -2.4709,
+                0.0,
+                -0.5656
+              ],
+              "size": [
+                0.788,
+                0.5712,
+                2.1438
+              ],
+              "yaw_deg": 180,
+              "bbox": [
+                -2.8649,
+                -0.8512,
+                -2.0769,
+                -0.28
+              ],
+              "mesh": {
+                "assembly": "cabinet",
+                "joinery": "cheville_traversante",
+                "motif": "rosettes",
+                "parameters": {
+                  "shelves": 6,
+                  "closed": true
+                },
+                "parts": [
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.3744,
+                      1.0719,
+                      0.0
+                    ],
+                    "size": [
+                      0.0393,
+                      2.1438,
+                      0.5712
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      0.3744,
+                      1.0719,
+                      0.0
+                    ],
+                    "size": [
+                      0.0393,
+                      2.1438,
+                      0.5712
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dos",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.0719,
+                      -0.266
+                    ],
+                    "size": [
+                      0.7095,
+                      2.1438,
+                      0.0393
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0196,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3704,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7212,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.0719,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.4227,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.7734,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      2.1242,
+                      0.0
+                    ],
+                    "size": [
+                      0.7095,
+                      0.0393,
+                      0.5319
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      -0.1722,
+                      1.0719,
+                      0.266
+                    ],
+                    "size": [
+                      0.3145,
+                      1.6936,
+                      0.0393
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      0.1722,
+                      1.0719,
+                      0.266
+                    ],
+                    "size": [
+                      0.3145,
+                      1.6936,
+                      0.0393
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "chaise",
+              "position": [
+                -3.8222,
+                0.0,
+                -4.384
+              ],
+              "size": [
+                0.5843,
+                0.6153,
+                1.0317
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                -4.1299,
+                -4.6761,
+                -3.5146,
+                -4.0918
+              ],
+              "mesh": {
+                "assembly": "seat",
+                "joinery": "assemblage_biseaute",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "fuseau"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      -0.2398,
+                      0.2295,
+                      -0.2553
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4591,
+                      0.0654
+                    ],
+                    "material": "chene_noir",
+                    "profile": "fuseau",
+                    "taper": 0.4691
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      -0.2398,
+                      0.2295,
+                      0.2553
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4591,
+                      0.0654
+                    ],
+                    "material": "chene_noir",
+                    "profile": "fuseau",
+                    "taper": 0.8395
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2398,
+                      0.2295,
+                      -0.2553
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4591,
+                      0.0654
+                    ],
+                    "material": "chene_noir",
+                    "profile": "fuseau",
+                    "taper": 0.7637
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2398,
+                      0.2295,
+                      0.2553
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4591,
+                      0.0654
+                    ],
+                    "material": "chene_noir",
+                    "profile": "fuseau",
+                    "taper": 0.7828
+                  },
+                  {
+                    "label": "assise",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.4978,
+                      0.0
+                    ],
+                    "size": [
+                      0.5843,
+                      0.0774,
+                      0.6153
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.025
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.2454,
+                      0.7841,
+                      -0.2646
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4952,
+                      0.0654
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      0.2454,
+                      0.7841,
+                      -0.2646
+                    ],
+                    "size": [
+                      0.0654,
+                      0.4952,
+                      0.0654
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.8311,
+                      -0.2707
+                    ],
+                    "size": [
+                      0.4967,
+                      0.2377,
+                      0.0677
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "coffre",
+              "position": [
+                -1.058,
+                0.0,
+                -4.015
+              ],
+              "size": [
+                0.8097,
+                0.5166,
+                0.7453
+              ],
+              "yaw_deg": 270,
+              "bbox": [
+                -1.3163,
+                -4.4198,
+                -0.7998,
+                -3.6101
+              ],
+              "mesh": {
+                "assembly": "chest",
+                "joinery": "cheville_traversante",
+                "motif": "rosettes",
+                "parameters": {
+                  "divisions": 3
+                },
+                "parts": [
+                  {
+                    "label": "socle",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0522,
+                      0.0
+                    ],
+                    "size": [
+                      0.8097,
+                      0.1043,
+                      0.5166
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      -0.3765,
+                      0.3727,
+                      0.0
+                    ],
+                    "size": [
+                      0.0567,
+                      0.6186,
+                      0.5166
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      0.3765,
+                      0.3727,
+                      0.0
+                    ],
+                    "size": [
+                      0.0567,
+                      0.6186,
+                      0.5166
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.2137,
+                      0.235
+                    ],
+                    "size": [
+                      0.6963,
+                      0.1491,
+                      0.0465
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.2137,
+                      0.248
+                    ],
+                    "size": [
+                      0.1215,
+                      0.0261,
+                      0.0207
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3727,
+                      0.235
+                    ],
+                    "size": [
+                      0.6963,
+                      0.1491,
+                      0.0465
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.3727,
+                      0.248
+                    ],
+                    "size": [
+                      0.1215,
+                      0.0261,
+                      0.0207
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5317,
+                      0.235
+                    ],
+                    "size": [
+                      0.6963,
+                      0.1491,
+                      0.0465
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.5317,
+                      0.248
+                    ],
+                    "size": [
+                      0.1215,
+                      0.0261,
+                      0.0207
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "dessus",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7006,
+                      0.0
+                    ],
+                    "size": [
+                      0.8097,
+                      0.0894,
+                      0.5166
+                    ],
+                    "material": "chene_noir"
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "armoire",
+              "point": [
+                -2.4709,
+                -1.4312
+              ],
+              "clearance": [
+                -3.0209,
+                -1.9812,
+                -1.9209,
+                -0.8812
+              ]
+            },
+            {
+              "kind": "chaise",
+              "point": [
+                -2.9346,
+                -4.384
+              ],
+              "clearance": [
+                -3.4846,
+                -4.934,
+                -2.3846,
+                -3.834
+              ]
+            },
+            {
+              "kind": "coffre",
+              "point": [
+                -1.8963,
+                -4.015
+              ],
+              "clearance": [
+                -2.4463,
+                -4.565,
+                -1.3463,
+                -3.465
+              ]
+            }
+          ]
+        },
+        {
+          "room_type": "etude",
+          "rect": [
+            3.2831,
+            -5.2065,
+            5.6594,
+            -0.16
+          ],
+          "door": {
+            "side": "rear",
+            "point": [
+              4.0627,
+              -5.2065
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              3.4627,
+              -5.2065,
+              5.0712,
+              -4.0065
+            ],
+            [
+              3.8712,
+              -5.2065,
+              5.0712,
+              -2.0833
+            ],
+            [
+              3.4627,
+              -5.2065,
+              4.6627,
+              -4.6065
+            ],
+            [
+              3.9212,
+              -1.7012,
+              5.0978,
+              -0.6012
+            ],
+            [
+              3.9212,
+              -3.2332,
+              5.0212,
+              -0.6012
+            ],
+            [
+              3.9978,
+              -1.7012,
+              5.0978,
+              -0.6012
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "bibliotheque",
+              "position": [
+                5.3336,
+                0.0,
+                -1.1512
+              ],
+              "size": [
+                1.1773,
+                0.4116,
+                2.1463
+              ],
+              "yaw_deg": 270,
+              "bbox": [
+                5.1278,
+                -1.7399,
+                5.5394,
+                -0.5626
+              ],
+              "mesh": {
+                "assembly": "shelf",
+                "joinery": "tenon_mortaise",
+                "motif": "rosettes",
+                "parameters": {
+                  "shelves": 5,
+                  "closed": false
+                },
+                "parts": [
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.5761,
+                      1.0731,
+                      0.0
+                    ],
+                    "size": [
+                      0.0252,
+                      2.1463,
+                      0.4116
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      0.5761,
+                      1.0731,
+                      0.0
+                    ],
+                    "size": [
+                      0.0252,
+                      2.1463,
+                      0.4116
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dos",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.0731,
+                      -0.1932
+                    ],
+                    "size": [
+                      1.1269,
+                      2.1463,
+                      0.0252
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0126,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.4368,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.861,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.2852,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.7095,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      2.1337,
+                      0.0
+                    ],
+                    "size": [
+                      1.1269,
+                      0.0252,
+                      0.3864
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.3589,
+                      0.1428,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.217,
+                      0.2352,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1384,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.2897,
+                      0.2265,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.3589,
+                      0.1601,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.2012,
+                      0.2699,
+                      0.2264
+                    ],
+                    "material": "pierre_grise"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.4306,
+                      0.5451,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1659,
+                      0.1914,
+                      0.2264
+                    ],
+                    "material": "tissu_ocre"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.2153,
+                      0.5875,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1698,
+                      0.2762,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.0,
+                      0.5702,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1116,
+                      0.2415,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2153,
+                      0.5678,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1742,
+                      0.2367,
+                      0.2264
+                    ],
+                    "material": "pierre_grise"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.4306,
+                      0.5476,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1434,
+                      0.1964,
+                      0.2264
+                    ],
+                    "material": "tissu_ocre"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.3589,
+                      0.9946,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.3026,
+                      0.242,
+                      0.2264
+                    ],
+                    "material": "pierre_grise"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.9843,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.2503,
+                      0.2213,
+                      0.2264
+                    ],
+                    "material": "tissu_ocre"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.3589,
+                      0.9855,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.2133,
+                      0.2237,
+                      0.2264
+                    ],
+                    "material": "pierre_grise"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.4486,
+                      1.4181,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1451,
+                      0.2406,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.2691,
+                      1.4206,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1344,
+                      0.2454,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "box",
+                    "center": [
+                      -0.0897,
+                      1.4319,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1384,
+                      0.2681,
+                      0.2264
+                    ],
+                    "material": "tissu_ocre"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.0897,
+                      1.4357,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.1568,
+                      0.2758,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2691,
+                      1.3926,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.093,
+                      0.1895,
+                      0.2264
+                    ],
+                    "material": "pierre_grise"
+                  },
+                  {
+                    "label": "contenu",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.4486,
+                      1.375,
+                      -0.0206
+                    ],
+                    "size": [
+                      0.12,
+                      0.1543,
+                      0.2264
+                    ],
+                    "material": "laiton"
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "bibliotheque",
+              "point": [
+                4.5478,
+                -1.1512
+              ],
+              "clearance": [
+                3.9978,
+                -1.7012,
+                5.0978,
+                -0.6012
+              ]
+            }
+          ]
+        }
+      ],
+      "niches_unbuilt": [
+        [
+          -5.6094,
+          -5.2065,
+          -4.2499,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -5.2065,
+          1.1051,
+          -1.5195
+        ],
+        [
+          3.2831,
+          -7.9261,
+          5.6594,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -5.2065,
+          1.9236,
+          -1.5195
+        ],
+        [
+          2.4647,
+          -7.9261,
+          3.2831,
+          -6.5661
+        ],
+        [
+          -4.2499,
+          -7.9261,
+          -0.6798,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -5.2065,
+          -5.6094,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -7.9261,
+          1.1051,
+          -7.8361
+        ],
+        [
+          -5.6094,
+          -7.9261,
+          -4.2499,
+          -7.8361
+        ],
+        [
+          1.1051,
+          -7.9261,
+          1.9236,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -7.9261,
+          -5.6094,
+          -6.5661
+        ],
+        [
+          1.9236,
+          -7.9261,
+          2.4647,
+          -7.8361
+        ]
+      ],
+      "stair_void": [
+        -4.2499,
+        -7.8361,
+        1.1051,
+        -6.5661
+      ],
+      "stair_voids": [
+        [
+          -4.2499,
+          -7.8361,
+          1.1051,
+          -6.5661
+        ]
+      ],
+      "stairs_access": "two_landings_reserved"
+    },
+    {
+      "index": 2,
+      "y": 7.1113,
+      "height": 3.23,
+      "corridors": [
+        [
+          1.9236,
+          -6.5661,
+          3.2831,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -1.5195,
+          3.2831,
+          -0.16
+        ],
+        [
+          -5.6094,
+          -7.8361,
+          -4.2499,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -7.8361,
+          2.4647,
+          -6.5661
+        ],
+        [
+          -5.6594,
+          -6.5661,
+          5.6594,
+          -5.2065
+        ]
+      ],
+      "rooms": [
+        {
+          "room_type": "chambre",
+          "rect": [
+            -4.2499,
+            -5.2065,
+            -0.6798,
+            -0.16
+          ],
+          "door": {
+            "side": "rear",
+            "point": [
+              -2.4785,
+              -5.2065
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              -3.0785,
+              -5.2065,
+              -1.8785,
+              -2.0833
+            ],
+            [
+              -3.0785,
+              -3.2833,
+              -1.8648,
+              -2.0833
+            ],
+            [
+              -3.0785,
+              -5.2065,
+              -1.8785,
+              -4.6065
+            ],
+            [
+              -2.0589,
+              -3.2332,
+              -0.9589,
+              -0.7611
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -0.9589,
+              -2.1333
+            ],
+            [
+              -2.0589,
+              -1.8611,
+              -0.9589,
+              -0.7611
+            ],
+            [
+              -3.5907,
+              -4.2877,
+              -1.9148,
+              -3.1877
+            ],
+            [
+              -3.0148,
+              -4.2877,
+              -1.9148,
+              -2.1333
+            ],
+            [
+              -3.5907,
+              -4.2877,
+              -2.4907,
+              -3.1877
+            ],
+            [
+              -3.0148,
+              -4.743,
+              -1.4525,
+              -3.643
+            ],
+            [
+              -3.0148,
+              -4.743,
+              -1.9148,
+              -2.1333
+            ],
+            [
+              -2.5525,
+              -4.743,
+              -1.4525,
+              -3.643
+            ],
+            [
+              -3.5183,
+              -3.1857,
+              -1.9148,
+              -2.0857
+            ],
+            [
+              -3.0148,
+              -3.2332,
+              -1.9148,
+              -2.0857
+            ],
+            [
+              -3.5183,
+              -3.1857,
+              -2.4183,
+              -2.0857
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "lit",
+              "position": [
+                -3.1094,
+                0.0,
+                -1.3111
+              ],
+              "size": [
+                1.3778,
+                2.041,
+                0.926
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                -4.1299,
+                -2.0,
+                -2.0889,
+                -0.6222
+              ],
+              "mesh": {
+                "assembly": "bed",
+                "joinery": "cannelure",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "carre"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5822,
+                      0.1482,
+                      -0.9138
+                    ],
+                    "size": [
+                      0.1334,
+                      0.2963,
+                      0.1334
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.8542
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.5822,
+                      0.1482,
+                      0.9138
+                    ],
+                    "size": [
+                      0.1334,
+                      0.2963,
+                      0.1334
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.6148
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5822,
+                      0.1482,
+                      -0.9138
+                    ],
+                    "size": [
+                      0.1334,
+                      0.2963,
+                      0.1334
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.7819
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.5822,
+                      0.1482,
+                      0.9138
+                    ],
+                    "size": [
+                      0.1334,
+                      0.2963,
+                      0.1334
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.5539
+                  },
+                  {
+                    "label": "sommier",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3334,
+                      0.0
+                    ],
+                    "size": [
+                      1.3778,
+                      0.1111,
+                      2.041
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "matelas",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.4537,
+                      0.0
+                    ],
+                    "size": [
+                      1.2951,
+                      0.1204,
+                      1.8777
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.046
+                  },
+                  {
+                    "label": "tete",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5649,
+                      -0.9389
+                    ],
+                    "size": [
+                      1.3778,
+                      0.7223,
+                      0.1633
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "pied_de_lit",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.2222,
+                      0.9389
+                    ],
+                    "size": [
+                      1.3778,
+                      0.4445,
+                      0.1633
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "oreiller",
+                    "primitive": "rounded_box",
+                    "center": [
+                      -0.2756,
+                      0.5556,
+                      -0.5715
+                    ],
+                    "size": [
+                      0.496,
+                      0.1204,
+                      0.4082
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.032
+                  },
+                  {
+                    "label": "oreiller",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.2756,
+                      0.5556,
+                      -0.5715
+                    ],
+                    "size": [
+                      0.496,
+                      0.1204,
+                      0.4082
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.032
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "armoire",
+              "position": [
+                -3.8753,
+                0.0,
+                -3.7377
+              ],
+              "size": [
+                1.4598,
+                0.5092,
+                2.0894
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                -4.1299,
+                -4.4676,
+                -3.6207,
+                -3.0078
+              ],
+              "mesh": {
+                "assembly": "cabinet",
+                "joinery": "cheville_traversante",
+                "motif": "rosettes",
+                "parameters": {
+                  "shelves": 6,
+                  "closed": true
+                },
+                "parts": [
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.7085,
+                      1.0447,
+                      0.0
+                    ],
+                    "size": [
+                      0.0428,
+                      2.0894,
+                      0.5092
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "montant",
+                    "primitive": "box",
+                    "center": [
+                      0.7085,
+                      1.0447,
+                      0.0
+                    ],
+                    "size": [
+                      0.0428,
+                      2.0894,
+                      0.5092
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dos",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.0447,
+                      -0.2332
+                    ],
+                    "size": [
+                      1.3741,
+                      2.0894,
+                      0.0428
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0214,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3625,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7036,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.0447,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.3858,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      1.7269,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tablette",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      2.068,
+                      0.0
+                    ],
+                    "size": [
+                      1.3741,
+                      0.0428,
+                      0.4664
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      -0.3259,
+                      1.0447,
+                      0.2332
+                    ],
+                    "size": [
+                      0.5951,
+                      1.6506,
+                      0.0428
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "vantail_cadre",
+                    "primitive": "box",
+                    "center": [
+                      0.3259,
+                      1.0447,
+                      0.2332
+                    ],
+                    "size": [
+                      0.5951,
+                      1.6506,
+                      0.0428
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "coffre",
+              "position": [
+                -1.1111,
+                0.0,
+                -4.193
+              ],
+              "size": [
+                0.7292,
+                0.6228,
+                0.6278
+              ],
+              "yaw_deg": 270,
+              "bbox": [
+                -1.4225,
+                -4.5576,
+                -0.7998,
+                -3.8284
+              ],
+              "mesh": {
+                "assembly": "chest",
+                "joinery": "cannelure",
+                "motif": "rosettes",
+                "parameters": {
+                  "divisions": 2
+                },
+                "parts": [
+                  {
+                    "label": "socle",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0439,
+                      0.0
+                    ],
+                    "size": [
+                      0.7292,
+                      0.0879,
+                      0.6228
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      -0.3391,
+                      0.3139,
+                      0.0
+                    ],
+                    "size": [
+                      0.051,
+                      0.5211,
+                      0.6228
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      0.3391,
+                      0.3139,
+                      0.0
+                    ],
+                    "size": [
+                      0.051,
+                      0.5211,
+                      0.6228
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.2135,
+                      0.2834
+                    ],
+                    "size": [
+                      0.6271,
+                      0.1883,
+                      0.056
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.2135,
+                      0.2989
+                    ],
+                    "size": [
+                      0.1094,
+                      0.022,
+                      0.0249
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.4144,
+                      0.2834
+                    ],
+                    "size": [
+                      0.6271,
+                      0.1883,
+                      0.056
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.4144,
+                      0.2989
+                    ],
+                    "size": [
+                      0.1094,
+                      0.022,
+                      0.0249
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "dessus",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.5901,
+                      0.0
+                    ],
+                    "size": [
+                      0.7292,
+                      0.0753,
+                      0.6228
+                    ],
+                    "material": "chene_noir"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "chaise",
+              "position": [
+                -3.8391,
+                0.0,
+                -2.6357
+              ],
+              "size": [
+                0.5118,
+                0.5816,
+                1.0749
+              ],
+              "yaw_deg": 90,
+              "bbox": [
+                -4.1299,
+                -2.8915,
+                -3.5483,
+                -2.3798
+              ],
+              "mesh": {
+                "assembly": "seat",
+                "joinery": "cannelure",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "tourne"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      -0.2045,
+                      0.2392,
+                      -0.2395
+                    ],
+                    "size": [
+                      0.0642,
+                      0.4783,
+                      0.0642
+                    ],
+                    "material": "chene_noir",
+                    "profile": "tourne",
+                    "taper": 0.8549
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      -0.2045,
+                      0.2392,
+                      0.2395
+                    ],
+                    "size": [
+                      0.0642,
+                      0.4783,
+                      0.0642
+                    ],
+                    "material": "chene_noir",
+                    "profile": "tourne",
+                    "taper": 0.6021
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2045,
+                      0.2392,
+                      -0.2395
+                    ],
+                    "size": [
+                      0.0642,
+                      0.4783,
+                      0.0642
+                    ],
+                    "material": "chene_noir",
+                    "profile": "tourne",
+                    "taper": 0.5888
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "cylinder",
+                    "center": [
+                      0.2045,
+                      0.2392,
+                      0.2395
+                    ],
+                    "size": [
+                      0.0642,
+                      0.4783,
+                      0.0642
+                    ],
+                    "material": "chene_noir",
+                    "profile": "tourne",
+                    "taper": 0.5851
+                  },
+                  {
+                    "label": "assise",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.5186,
+                      0.0
+                    ],
+                    "size": [
+                      0.5118,
+                      0.0806,
+                      0.5816
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.025
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.2149,
+                      0.8169,
+                      -0.2501
+                    ],
+                    "size": [
+                      0.0642,
+                      0.516,
+                      0.0642
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      0.2149,
+                      0.8169,
+                      -0.2501
+                    ],
+                    "size": [
+                      0.0642,
+                      0.516,
+                      0.0642
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.8659,
+                      -0.2559
+                    ],
+                    "size": [
+                      0.435,
+                      0.2477,
+                      0.064
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "lit",
+              "point": [
+                -1.5089,
+                -1.3111
+              ],
+              "clearance": [
+                -2.0589,
+                -1.8611,
+                -0.9589,
+                -0.7611
+              ]
+            },
+            {
+              "kind": "armoire",
+              "point": [
+                -3.0407,
+                -3.7377
+              ],
+              "clearance": [
+                -3.5907,
+                -4.2877,
+                -2.4907,
+                -3.1877
+              ]
+            },
+            {
+              "kind": "coffre",
+              "point": [
+                -2.0025,
+                -4.193
+              ],
+              "clearance": [
+                -2.5525,
+                -4.743,
+                -1.4525,
+                -3.643
+              ]
+            },
+            {
+              "kind": "chaise",
+              "point": [
+                -2.9683,
+                -2.6357
+              ],
+              "clearance": [
+                -3.5183,
+                -3.1857,
+                -2.4183,
+                -2.0857
+              ]
+            }
+          ]
+        },
+        {
+          "room_type": "etude",
+          "rect": [
+            3.2831,
+            -5.2065,
+            5.6594,
+            -0.16
+          ],
+          "door": {
+            "side": "west",
+            "point": [
+              3.2831,
+              -3.0597
+            ],
+            "width": 1.05
+          },
+          "circulation": [
+            [
+              3.2831,
+              -3.6597,
+              4.4831,
+              -2.0833
+            ],
+            [
+              3.2831,
+              -3.2833,
+              5.0712,
+              -2.0833
+            ],
+            [
+              3.2831,
+              -3.6597,
+              3.8831,
+              -2.4597
+            ],
+            [
+              3.9212,
+              -2.1194,
+              5.1544,
+              -1.0194
+            ],
+            [
+              3.9212,
+              -3.2332,
+              5.0212,
+              -1.0194
+            ],
+            [
+              4.0544,
+              -2.1194,
+              5.1544,
+              -1.0194
+            ],
+            [
+              3.6998,
+              -4.4736,
+              4.7998,
+              -2.1333
+            ],
+            [
+              3.6998,
+              -3.2332,
+              5.0212,
+              -2.1333
+            ],
+            [
+              3.6998,
+              -4.4736,
+              4.7998,
+              -3.3736
+            ],
+            [
+              4.4984,
+              -4.482,
+              5.5984,
+              -2.1333
+            ],
+            [
+              3.9212,
+              -3.2332,
+              5.5984,
+              -2.1333
+            ],
+            [
+              4.4984,
+              -4.482,
+              5.5984,
+              -3.382
+            ]
+          ],
+          "furniture": [
+            {
+              "kind": "bureau",
+              "position": [
+                4.6044,
+                0.0,
+                -0.6347
+              ],
+              "size": [
+                1.5938,
+                0.7094,
+                0.9118
+              ],
+              "yaw_deg": 180,
+              "bbox": [
+                3.8075,
+                -0.9894,
+                5.4013,
+                -0.28
+              ],
+              "mesh": {
+                "assembly": "table",
+                "joinery": "cannelure",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "carre"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.7324,
+                      0.4217,
+                      -0.2903
+                    ],
+                    "size": [
+                      0.0806,
+                      0.8434,
+                      0.0806
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.8631
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.7324,
+                      0.4217,
+                      0.2903
+                    ],
+                    "size": [
+                      0.0806,
+                      0.8434,
+                      0.0806
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.5082
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.7324,
+                      0.4217,
+                      -0.2903
+                    ],
+                    "size": [
+                      0.0806,
+                      0.8434,
+                      0.0806
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.6669
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.7324,
+                      0.4217,
+                      0.2903
+                    ],
+                    "size": [
+                      0.0806,
+                      0.8434,
+                      0.0806
+                    ],
+                    "material": "chene_noir",
+                    "profile": "carre",
+                    "taper": 0.8489
+                  },
+                  {
+                    "label": "plateau",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.8776,
+                      0.0
+                    ],
+                    "size": [
+                      1.5938,
+                      0.0684,
+                      0.7094
+                    ],
+                    "material": "chene_noir",
+                    "bevel": 0.052
+                  },
+                  {
+                    "label": "traverse",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.6747,
+                      0.0
+                    ],
+                    "size": [
+                      1.3069,
+                      0.0638,
+                      0.1277
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "tiroir",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7568,
+                      0.0922
+                    ],
+                    "size": [
+                      0.8606,
+                      0.155,
+                      0.3902
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "chaise",
+              "position": [
+                4.2498,
+                0.0,
+                -4.795
+              ],
+              "size": [
+                0.5604,
+                0.5829,
+                0.985
+              ],
+              "yaw_deg": 0,
+              "bbox": [
+                3.9696,
+                -5.0865,
+                4.53,
+                -4.5036
+              ],
+              "mesh": {
+                "assembly": "seat",
+                "joinery": "cheville_traversante",
+                "motif": "rosettes",
+                "parameters": {
+                  "base": "treteau"
+                },
+                "parts": [
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.2346,
+                      0.2192,
+                      -0.2459
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4383,
+                      0.0569
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.8675
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      -0.2346,
+                      0.2192,
+                      0.2459
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4383,
+                      0.0569
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.5213
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.2346,
+                      0.2192,
+                      -0.2459
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4383,
+                      0.0569
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.8605
+                  },
+                  {
+                    "label": "pied",
+                    "primitive": "box",
+                    "center": [
+                      0.2346,
+                      0.2192,
+                      0.2459
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4383,
+                      0.0569
+                    ],
+                    "material": "chene_noir",
+                    "profile": "treteau",
+                    "taper": 0.6285
+                  },
+                  {
+                    "label": "entretoise",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1315,
+                      0.0
+                    ],
+                    "size": [
+                      0.4483,
+                      0.0689,
+                      0.0758
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "assise",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.4752,
+                      0.0
+                    ],
+                    "size": [
+                      0.5604,
+                      0.0739,
+                      0.5829
+                    ],
+                    "material": "tissu_ocre",
+                    "bevel": 0.025
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      -0.2354,
+                      0.7486,
+                      -0.2507
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4728,
+                      0.0569
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier_montant",
+                    "primitive": "box",
+                    "center": [
+                      0.2354,
+                      0.7486,
+                      -0.2507
+                    ],
+                    "size": [
+                      0.0569,
+                      0.4728,
+                      0.0569
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "dossier",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.7935,
+                      -0.2565
+                    ],
+                    "size": [
+                      0.4763,
+                      0.2269,
+                      0.0641
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "coffre",
+              "position": [
+                5.0484,
+                0.0,
+                -4.7993
+              ],
+              "size": [
+                0.7304,
+                0.5745,
+                0.5011
+              ],
+              "yaw_deg": 0,
+              "bbox": [
+                4.6832,
+                -5.0865,
+                5.4136,
+                -4.512
+              ],
+              "mesh": {
+                "assembly": "chest",
+                "joinery": "cannelure",
+                "motif": "rosettes",
+                "parameters": {
+                  "divisions": 2
+                },
+                "parts": [
+                  {
+                    "label": "socle",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.0351,
+                      0.0
+                    ],
+                    "size": [
+                      0.7304,
+                      0.0701,
+                      0.5745
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      -0.3396,
+                      0.2505,
+                      0.0
+                    ],
+                    "size": [
+                      0.0511,
+                      0.4159,
+                      0.5745
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "joue",
+                    "primitive": "box",
+                    "center": [
+                      0.3396,
+                      0.2505,
+                      0.0
+                    ],
+                    "size": [
+                      0.0511,
+                      0.4159,
+                      0.5745
+                    ],
+                    "material": "chene_noir"
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.1704,
+                      0.2614
+                    ],
+                    "size": [
+                      0.6282,
+                      0.1503,
+                      0.0517
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.1704,
+                      0.2758
+                    ],
+                    "size": [
+                      0.1096,
+                      0.0175,
+                      0.023
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "panneau",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.3307,
+                      0.2614
+                    ],
+                    "size": [
+                      0.6282,
+                      0.1503,
+                      0.0517
+                    ],
+                    "material": "chene_noir",
+                    "motif": "rosettes"
+                  },
+                  {
+                    "label": "poignee",
+                    "primitive": "rounded_box",
+                    "center": [
+                      0.0,
+                      0.3307,
+                      0.2758
+                    ],
+                    "size": [
+                      0.1096,
+                      0.0175,
+                      0.023
+                    ],
+                    "material": "laiton",
+                    "bevel": 0.009
+                  },
+                  {
+                    "label": "dessus",
+                    "primitive": "box",
+                    "center": [
+                      0.0,
+                      0.471,
+                      0.0
+                    ],
+                    "size": [
+                      0.7304,
+                      0.0601,
+                      0.5745
+                    ],
+                    "material": "chene_noir"
+                  }
+                ]
+              }
+            }
+          ],
+          "stations": [
+            {
+              "kind": "bureau",
+              "point": [
+                4.6044,
+                -1.5694
+              ],
+              "clearance": [
+                4.0544,
+                -2.1194,
+                5.1544,
+                -1.0194
+              ]
+            },
+            {
+              "kind": "chaise",
+              "point": [
+                4.2498,
+                -3.9236
+              ],
+              "clearance": [
+                3.6998,
+                -4.4736,
+                4.7998,
+                -3.3736
+              ]
+            },
+            {
+              "kind": "coffre",
+              "point": [
+                5.0484,
+                -3.932
+              ],
+              "clearance": [
+                4.4984,
+                -4.482,
+                5.5984,
+                -3.382
+              ]
+            }
+          ]
+        }
+      ],
+      "niches_unbuilt": [
+        [
+          -5.6094,
+          -5.2065,
+          -4.2499,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -5.2065,
+          1.1051,
+          -1.5195
+        ],
+        [
+          3.2831,
+          -7.9261,
+          5.6594,
+          -6.5661
+        ],
+        [
+          1.1051,
+          -5.2065,
+          1.9236,
+          -1.5195
+        ],
+        [
+          2.4647,
+          -7.9261,
+          3.2831,
+          -6.5661
+        ],
+        [
+          -4.2499,
+          -7.9261,
+          -0.6798,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -5.2065,
+          -5.6094,
+          -0.16
+        ],
+        [
+          -0.6798,
+          -7.9261,
+          1.1051,
+          -7.8361
+        ],
+        [
+          -5.6094,
+          -7.9261,
+          -4.2499,
+          -7.8361
+        ],
+        [
+          1.1051,
+          -7.9261,
+          1.9236,
+          -7.8361
+        ],
+        [
+          -5.6594,
+          -7.9261,
+          -5.6094,
+          -6.5661
+        ],
+        [
+          1.9236,
+          -7.9261,
+          2.4647,
+          -7.8361
+        ]
+      ],
+      "stair_void": [
+        -4.2499,
+        -7.8361,
+        1.1051,
+        -6.5661
+      ],
+      "stair_voids": [
+        [
+          -4.2499,
+          -7.8361,
+          1.1051,
+          -6.5661
+        ]
+      ],
+      "stairs_access": "two_landings_reserved"
+    }
+  ],
+  "ventilation_review": false,
+  "status": "blueprint_checked"
+}
