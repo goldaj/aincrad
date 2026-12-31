@@ -64,4 +64,11 @@ class Tests(unittest.TestCase):
   (d/'recu-regression.json').write_text('fixture receipt');(d/'plan-regression.json').write_text('fixture plan');d.with_name(d.name+'-plan-regression.json').write_text('fixture plan')
   self.a.regression_proof_sha=pub.sha(d/'recu-regression.json');self.assertEqual(pub.orchestrate(self.a)['phase'],'dry_ok')
   (d/'plan-regression.json').write_text('changed plan');self.assertRaises(ValueError,self.apply);self.assertEqual(pub.head(self.repo),self.qahead)
+ def test_retry_branch_exact(self):
+  self.a.mode='initial';d=self.a.regression
+  (d/'recu-regression.json').write_text('fixture receipt');(d/'plan-regression.json').write_text('fixture plan');d.with_name(d.name+'-plan-regression.json').write_text('fixture plan');self.a.regression_proof_sha=pub.sha(d/'recu-regression.json')
+  for bad in ['dot/interieurs001-qa-pub-e00003-initial-v2','dot/interieurs001-qa-pub-e00002-other-v2','dot/interieurs001-qa-pub-e00002-initial-v2/sub']:
+   pub.git(self.repo,'branch','-m',bad);self.assertRaises(ValueError,pub.spec_for,self.a)
+  pub.git(self.repo,'branch','-m','dot/interieurs001-qa-pub-e00002-initial-v2');self.assertEqual(pub.orchestrate(self.a)['phase'],'dry_ok')
+  self.a.mode='rejeu';self.assertRaises(ValueError,pub.spec_for,self.a)
 if __name__=='__main__':unittest.main()

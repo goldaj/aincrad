@@ -99,7 +99,8 @@ def spec_for(a):
     repo=a.repo.resolve(strict=True);qa=a.qa.resolve(strict=True);reg=a.regression.resolve(strict=True);state=a.state.resolve();cle=a.cle
     require(re.fullmatch(r'(?:e[0-9]{5}|[rl][0-9]{4})',cle) and cle!=a.regression_cle,'invalid publication/regression key')
     require(repo not in state.parents and repo!=state and qa not in state.parents and qa!=state and reg not in state.parents and reg!=state,'external state folder required')
-    require(git(repo,'branch','--show-current')=='dot/interieurs001-qa-pub-'+cle,'publication requires dedicated branch for this address')
+    branch=git(repo,'branch','--show-current');prefix='dot/interieurs001-qa-pub-'+cle
+    require(branch==prefix or (a.mode=='initial' and re.fullmatch(re.escape(prefix)+r'-initial-[a-z0-9][a-z0-9-]{0,31}',branch)), 'publication requires exact dedicated address/retry branch')
     plan=read(qa/'plan.json');require(re.fullmatch('[0-9a-f]{40}',a.expected_head) and plan['cles']==[cle] and plan['commit']==a.expected_head and Path(plan['repo']).resolve()==repo,'QA plan/expected head/worktree mismatch')
     require(re.fullmatch('[0-9a-f]{40}',a.base_main) and git(repo,'rev-parse','origin/main')==a.base_main,'local remote main changed; re-stage explicitly')
     require(git(repo,'merge-base',a.expected_head,a.base_main)==a.base_main,'QA head not descended from base main')
@@ -112,7 +113,7 @@ def spec_for(a):
         pinputs += [reg/'recu-regression.json',reg/'plan-regression.json',reg.with_name(reg.name+'-plan-regression.json')]
     cmd=[sys.executable,'-B',str(repo/'outils/plateau/finaliser_maison_001.py'),'--repo',str(repo),'--qa',str(qa),'--cle',cle,'--review',str(review),'--review-sha',a.review_sha,'--regression',str(reg),'--regression-cle',a.regression_cle,'--regression-n',str(a.regression_n),'--fiche',a.fiche,'--resume',str(resume),'--mode',a.mode]
     if proof:cmd+=['--regression-proof-sha',proof]
-    return repo,state,docs,{'format':SCHEMA,'repo':str(repo),'cle':cle,'base_main':a.base_main,'head_qa':a.expected_head,'mode':a.mode,'finalizer':cmd,'inputs':{str(x):sha(x) for x in pinputs},'tools':{p:sha(repo/p) for p in ('outils/plateau/finaliser_maison_001.py','outils/plateau/inventaire_001.py')}}
+    return repo,state,docs,{'format':SCHEMA,'repo':str(repo),'cle':cle,'base_main':a.base_main,'head_qa':a.expected_head,'mode':a.mode,'branch':branch,'finalizer':cmd,'inputs':{str(x):sha(x) for x in pinputs},'tools':{p:sha(repo/p) for p in ('outils/plateau/finaliser_maison_001.py','outils/plateau/inventaire_001.py')}}
 
 def orchestrate(a):
     repo,state,docs,spec=spec_for(a);manifest=state/'etat.json'
