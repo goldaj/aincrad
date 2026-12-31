@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 LIMITS={'mean_abs':.5,'pixel_max_p99':3.,'fraction_over_8':.005}
-METADATA={'format','cle','view','repeat','provider','plan_sha256','shader_sha256','fixed_shader_sha256','camera','fov','near','far','size','lights','quality','soir','uniform_names'}
+METADATA={'format','cle','view','repeat','provider','plan_sha256','shader_sha256','fixed_shader_sha256','camera','fov','near','far','size','lights','quality','soir','uniform_names','uniform_values','texture_hashes','environment','reference_glb_sha256','native_import_sha256'}
 def scalar_equal(a,b):
  if isinstance(a,bool) or isinstance(b,bool):return a==b
  if isinstance(a,(int,float)) and isinstance(b,(int,float)):return math.isfinite(a) and math.isfinite(b) and abs(a-b)<=1e-5
@@ -26,7 +26,8 @@ def load(p,provider):
  meta=json.loads(p.with_suffix('.json').read_text('utf8'));missing=METADATA-meta.keys()
  if missing or meta.get('format')!='aincrad.air1_ab/1' or meta.get('provider')!=provider:raise ValueError(f'wrong/missing metadata {p.name}: {missing}, provider={meta.get("provider")}')
  if p.stem!=f"{meta['cle']}-{meta['view']}-{meta['repeat']}" or str(meta['repeat']) not in ('1','2'):raise ValueError(f'filename/metadata mismatch {p.name}')
- if any(not isinstance(meta[k],str) or len(meta[k])!=64 for k in ('plan_sha256','shader_sha256','fixed_shader_sha256')):raise ValueError(f'missing shader/plan hash {p.name}')
+ if any(not isinstance(meta[k],str) or len(meta[k])!=64 for k in ('plan_sha256','shader_sha256','fixed_shader_sha256','reference_glb_sha256','native_import_sha256')):raise ValueError(f'missing shader/plan hash {p.name}')
+ if not all(k in meta['texture_hashes'] and len(meta['texture_hashes'][k].get('sha256',''))==64 for k in ('bruit','pigments','normales','reponse','epaisseur')):raise ValueError(f'actual texture identity missing {p.name}')
  im=np.asarray(Image.open(p).convert('RGB'));assert [im.shape[1],im.shape[0]]==meta['size'],p.name
  return im,meta
 

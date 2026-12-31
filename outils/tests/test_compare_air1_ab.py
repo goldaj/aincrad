@@ -8,7 +8,7 @@ class PixelAB(unittest.TestCase):
   ref=root/'glb';air=root/'air';out=root/'out';ref.mkdir();air.mkdir();blank=np.zeros((20,20,3),dtype=np.uint8)
   for provider,base in [('glb',ref),('air1',air)]:
    for i in ('1','2'):
-    m={'format':'aincrad.air1_ab/1','cle':'e00003','view':'view','repeat':i,'provider':provider,'plan_sha256':'1'*64,'shader_sha256':'2'*64,'fixed_shader_sha256':'3'*64,'camera':[[1.,2.,3.],[1,0,0],[0,1,0],[0,0,1]],'fov':74.,'near':.05,'far':1000.,'size':[20,20],'lights':[],'quality':2,'soir':0.,'uniform_names':['lieu']};img=blank.copy()
+    m={'format':'aincrad.air1_ab/1','cle':'e00003','view':'view','repeat':i,'provider':provider,'plan_sha256':'1'*64,'shader_sha256':'2'*64,'fixed_shader_sha256':'3'*64,'camera':[[1.,2.,3.],[1,0,0],[0,1,0],[0,0,1]],'fov':74.,'near':.05,'far':1000.,'size':[20,20],'lights':[],'quality':2,'soir':0.,'uniform_names':['lieu'],'uniform_values':{'lieu':'4'},'environment':{'tonemap_mode':'0'},'texture_hashes':{k:{'sha256':'4'*64,'layers':[[16,16,5,False,1024]]} for k in ('bruit','pigments','normales','reponse','epaisseur')},'reference_glb_sha256':'5'*64,'native_import_sha256':'6'*64};img=blank.copy()
     if edit:edit(provider,i,m,img)
     name=base/f'e00003-view-{i}';Image.fromarray(img).save(name.with_suffix('.png'));name.with_suffix('.json').write_text(json.dumps(m))
   return ref,air,out

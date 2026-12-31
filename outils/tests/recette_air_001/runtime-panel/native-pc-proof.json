@@ -1,0 +1,519 @@
+{
+  "schema": "aincrad.air1_native_panel/1",
+  "prototype": "db88959d1beb93b74b85ed3fcaddf9e1b6b58878",
+  "engine": "Godot 4.8 Windows headless",
+  "profile_isolated": true,
+  "gpu_used": false,
+  "priority": "BelowNormal",
+  "min_free_gib": 5.45397567749023,
+  "total_checks": 515,
+  "total_errors": 0,
+  "cases": {
+    "cycles": {
+      "checks": 165,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "945c40c5f3ac370361d432a6c6be142ca863eecdb28846239528fa75d0af2d04",
+      "stderr_bytes": 0,
+      "cycles": [
+        {
+          "air": {},
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "rue",
+          "i": 1,
+          "memoire_godot": 1046337732,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 1,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00003",
+          "etape": "entree",
+          "i": 1,
+          "memoire_godot": 1057574350,
+          "montes": 0,
+          "ms": 2686.215,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 1,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "sortie",
+          "i": 1,
+          "memoire_godot": 1061606954,
+          "montes": 0,
+          "ms": 56.597,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 1,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "rue",
+          "i": 2,
+          "memoire_godot": 1061604394,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 3,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00003",
+          "etape": "entree",
+          "i": 2,
+          "memoire_godot": 1062046550,
+          "montes": 0,
+          "ms": 57.726,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 3,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "sortie",
+          "i": 2,
+          "memoire_godot": 1061611430,
+          "montes": 0,
+          "ms": 74.978,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 1,
+            "evictions": 0,
+            "lots": 30,
+            "reutilisations": 3,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "rue",
+          "i": 3,
+          "memoire_godot": 1061728654,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 4,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00004",
+          "etape": "entree",
+          "i": 3,
+          "memoire_godot": 1061074282,
+          "montes": 0,
+          "ms": 2557.954,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 4,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "sortie",
+          "i": 3,
+          "memoire_godot": 1061042424,
+          "montes": 0,
+          "ms": 54.985,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 4,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "rue",
+          "i": 4,
+          "memoire_godot": 1061039884,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 6,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00004",
+          "etape": "entree",
+          "i": 4,
+          "memoire_godot": 1061507120,
+          "montes": 0,
+          "ms": 74.473,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 6,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "sortie",
+          "i": 4,
+          "memoire_godot": 1061045232,
+          "montes": 0,
+          "ms": 52.672,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 2,
+            "evictions": 1,
+            "lots": 32,
+            "reutilisations": 6,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "rue",
+          "i": 5,
+          "memoire_godot": 1061120664,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 3,
+            "evictions": 2,
+            "lots": 30,
+            "reutilisations": 7,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00003",
+          "etape": "entree",
+          "i": 5,
+          "memoire_godot": 1062678112,
+          "montes": 0,
+          "ms": 1939.257,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 3,
+            "evictions": 2,
+            "lots": 30,
+            "reutilisations": 7,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00003",
+          "etape": "sortie",
+          "i": 5,
+          "memoire_godot": 1062241416,
+          "montes": 0,
+          "ms": 47.158,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 3,
+            "evictions": 2,
+            "lots": 30,
+            "reutilisations": 7,
+            "unique": 28,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00016",
+          "etape": "rue",
+          "i": 6,
+          "memoire_godot": 1062165332,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 4,
+            "evictions": 3,
+            "lots": 121,
+            "reutilisations": 8,
+            "unique": 87,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00016",
+          "etape": "entree",
+          "i": 6,
+          "memoire_godot": 1069436196,
+          "montes": 0,
+          "ms": 2536.714,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 4,
+            "evictions": 3,
+            "lots": 121,
+            "reutilisations": 8,
+            "unique": 87,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00016",
+          "etape": "sortie",
+          "i": 6,
+          "memoire_godot": 1068361216,
+          "montes": 0,
+          "ms": 78.958,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 4,
+            "evictions": 3,
+            "lots": 121,
+            "reutilisations": 8,
+            "unique": 87,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "rue",
+          "i": 7,
+          "memoire_godot": 1068453424,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 5,
+            "evictions": 4,
+            "lots": 32,
+            "reutilisations": 9,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00004",
+          "etape": "entree",
+          "i": 7,
+          "memoire_godot": 1061579376,
+          "montes": 0,
+          "ms": 2108.669,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 5,
+            "evictions": 4,
+            "lots": 32,
+            "reutilisations": 9,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "sortie",
+          "i": 7,
+          "memoire_godot": 1061117392,
+          "montes": 0,
+          "ms": 74.717,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 5,
+            "evictions": 4,
+            "lots": 32,
+            "reutilisations": 9,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "rue",
+          "i": 8,
+          "memoire_godot": 1061114852,
+          "montes": 0,
+          "ms": 0.0,
+          "salle": false
+        },
+        {
+          "air": {
+            "constructions": 5,
+            "evictions": 4,
+            "lots": 32,
+            "reutilisations": 11,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 1,
+          "cle": "e00004",
+          "etape": "entree",
+          "i": 8,
+          "memoire_godot": 1061582088,
+          "montes": 0,
+          "ms": 82.054,
+          "salle": true
+        },
+        {
+          "air": {
+            "constructions": 5,
+            "evictions": 4,
+            "lots": 32,
+            "reutilisations": 11,
+            "unique": 32,
+            "warm": true
+          },
+          "banques": 0,
+          "cle": "e00004",
+          "etape": "sortie",
+          "i": 8,
+          "memoire_godot": 1061120200,
+          "montes": 0,
+          "ms": 47.634,
+          "salle": false
+        }
+      ],
+      "construction_count": 5,
+      "hit_count": 11,
+      "eviction_count": 4
+    },
+    "route": {
+      "checks": 273,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "d3dc55d34ea12771957280a0eda4721a1a3143a6d37fce08f9427a9f66f2515a",
+      "stderr_bytes": 0,
+      "walk_m": {
+        "e00003": 122.95,
+        "e00004": 182.5,
+        "total": 305.45
+      }
+    },
+    "e00003-save": {
+      "checks": 25,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "9a9da270daa2f940a8a84d21579efab5ecf51a41b267dd932e95d9e2b7ce0c7d",
+      "stderr_bytes": 0,
+      "save": {
+        "air_sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513",
+        "cap": -1.56877203806193,
+        "cle": "e00003",
+        "format": "aincrad.halte/1",
+        "id": 100003.0,
+        "lieu": "001.interieur",
+        "niveau": 0.0,
+        "plan_sha256": "a9d74e47e76d92aa6ecb7450c3198328391695d7b745280b32cca072aba5a61c",
+        "tangage": 0.0,
+        "x": 4.03662109375,
+        "y": 4.01947021484375,
+        "z": -6.689697265625
+      }
+    },
+    "e00003-resume": {
+      "checks": 9,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "700ea1e04edd33a2f5c8af5493af91c29552c3d9b7c73cfb53c8b00c47472a14",
+      "stderr_bytes": 0
+    },
+    "e00004-save": {
+      "checks": 34,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "8e6e9de1969742081e9511d5b6cc6962ec8dbe3715a13bfaf6bbbba5d6e04f4e",
+      "stderr_bytes": 0,
+      "save": {
+        "air_sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52",
+        "cap": -1.57266199627206,
+        "cle": "e00004",
+        "format": "aincrad.halte/1",
+        "id": 100004.0,
+        "lieu": "001.interieur",
+        "niveau": 0.0,
+        "plan_sha256": "99bfb3b1f3113d6d98c928da3a1ae31e91f5be9d7a35cac73979e4c98fd30dea",
+        "tangage": 0.0,
+        "x": 4.752685546875,
+        "y": 4.4029541015625,
+        "z": -7.76025390625
+      }
+    },
+    "e00004-resume": {
+      "checks": 9,
+      "errors": 0,
+      "exit_code": 0,
+      "stdout_sha256": "45d69f93da017424baf065f3c63de3a63babedfdf570779194eed3f0dbaa9323",
+      "stderr_bytes": 0
+    }
+  },
+  "qualification": "native route, E doorway, cache, material binding, maps, upper-floor save/reopen, no graphical GPU comparison"
+}
