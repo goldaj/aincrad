@@ -568,3 +568,13 @@ Guides secondaires IC1S3 et IC1S4 (もちゆき, 22 décembre 2021, révision 2 
 - Le [panneau suivant](https://mochiyuki39.com/wp-content/uploads/2022/08/image-2-6-800x658.jpg) situe explicitement un camp des elfes noirs dans le sud du second secteur ; [carte avec marqueur du guide](https://mochiyuki39.com/wp-content/uploads/2022/08/image-2-7-800x804.jpg) en bas à gauche. Le texte du guide place Orobas à droite du guide de donjon, tandis que le panneau donne un nom en alphabet latin différent ; conserver cette différence sans fusionner les PNJ. Aucun plan, bâtiment, dimension ou alignement de camp montré. Le sud est une indication du panneau pour IF, non un azimut déduit de l'écran ni la preuve d'une identité avec le camp de Progressive.
 
 Liens directs dans [003](../../etages/003.md), aucun nouveau polygone IF ni modification 3D.
+
+
+## Arènes du 14ᵉ et du 20ᵉ, témoignages de 2019
+
+Deux guides historiques d'ADO (Doremiwonder), [014, 24 juin 2019](https://doremiwonder.hatenablog.com/entry/2019/06/24/050000) et [020, 22 septembre 2019](https://doremiwonder.hatenablog.com/entry/2019/09/22/050000), parties spatiales lues directement. Leurs schémas sont textuels, non des captures ni des feuilles géométriques.
+
+- 014 : le joueur décrit une arène approximativement circulaire, sortie d'un côté, boss vers le centre et quatre cristaux de couleur répartis aux angles de son schéma. Les cristaux sont des objets temporaires du mécanisme de rencontre, destructibles et réapparaissant ; leur position dans la vue ne prouve ni quatre angles du bâtiment ni un dispositif architectural permanent. Un objet de récupération est signalé sur le trajet d'approche, sans localisation mesurée. Voir [014](../../etages/014.md).
+- 020 : schéma également approximativement circulaire, sortie latérale et boss situé vers le centre au départ, pas de dispositif comparable de quatre cristaux. L'auteur mentionne une bifurcation immédiate lors des parcours de labyrinthe et distingue l'objet de récupération fongique de l'approche du boss. Aucun cap, angle, longueur ou correspondance avec une forêt ou ville du roman. Voir [020](../../etages/020.md).
+
+Ces deux témoignages documentent la version IF de 2019, non l'état actuel ni la géométrie du SAO initial. Aucun nouveau polygone IFM, image ou cote créé.

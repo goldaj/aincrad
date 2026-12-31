@@ -2570,3 +2570,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Animation** — [AJ06 05:09–05:55](../visuel/06.md#contre-lecture-de-la-transition-vers-la-colline--31-décembre-2026),24 instants examinés dont19 nouveaux, continuité de la scène du banc, transition distincte 019 et relief sombre non assimilé au bord du château. **4 685 examens locaux (3 441 réguliers+1 244 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
+
+
+- **31 décembre 2026 · Jeux** — [IFADO14/20](../sources/integral-factor-plans.md#arènes-du-14ᵉ-et-du-20ᵉ-témoignages-de-2019), deux témoignages de 2019 à schémas textuels : cristaux temporaires dans le 014, bifurcation 020. Liens directement dans les fiches, aucune nouvelle feuille IFM. **2418 sources /2234 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.

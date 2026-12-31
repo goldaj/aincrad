@@ -746,3 +746,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **ANAVILLALANTE** — [Référence de conception](../../etages/004.md), notice du ministère italien et quatre photos réellement vues ; aucune filiation canonique. **2416 sources /2232 URL.**
+
+
+**IFADO14/20** — [Arènes du 14ᵉ et du 20ᵉ](integral-factor-plans.md#arènes-du-14ᵉ-et-du-20ᵉ-témoignages-de-2019), témoignages de 2019, schémas textuels sans géométrie. **2418 sources /2234 URL.**
