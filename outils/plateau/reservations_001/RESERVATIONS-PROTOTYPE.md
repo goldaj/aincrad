@@ -8,7 +8,7 @@ Une adresse = clé canonique E00001 (5 chiffres), R1217 ou L0000 (4 chiffres), l
 
 ## Concurrence et échecs
 
-Chaque transaction lit `ls-remote`, fetch du commit exact de registre, relit la clé, crée un commit fils via index temporaire et pousse sans force. Si rejet concurrent, relit et réapplique. Si rejet sans avance concurrente, ne boucle pas (permission/réseau). Même clé ne peut pas être prise deux fois sous ce protocole; deux clés distinctes obtiennent deux transactions. Un crash avant push n'enregistre rien; après push, inspecter avant retry. Les `heartbeat` ne libèrent jamais automatiquement. Lors d'un transfert entre agents, demander au coordinateur, ne pas recycler une adresse silencieusement. La branche de registre ne doit ni être supprimée ni force-poussée.
+Chaque transaction lit `ls-remote`, fetch du commit exact de registre, relit la clé, crée un commit fils via index temporaire et pousse sans force. Si rejet concurrent, relit et réapplique. Si rejet sans avance concurrente, ne boucle pas (permission/réseau). Même clé ne peut pas être prise deux fois sous ce protocole; deux clés distinctes obtiennent deux transactions. Un crash avant push n’enregistre rien; après push, inspecter avant retry. Si le transport renvoie une erreur après réception côté serveur, un tip identique au commit propre ou un descendant avec nonce propre et ascendance vérifiée vaut succès, sans réappliquer. Git désactive gc et maintenance automatiques pendant ces petites transactions. Les `heartbeat` ne libèrent jamais automatiquement. Lors d'un transfert entre agents, demander au coordinateur, ne pas recycler une adresse silencieusement. La branche de registre ne doit ni être supprimée ni force-poussée.
 
 ## Bootstrap avant adoption
 
@@ -21,10 +21,10 @@ Instantané `bootstrap.json` : 110 refs distantes, 90 clés candidates distincte
 - `... heartbeat e00133 --owner atelier-artisan`
 - `... candidate e00133 --owner atelier-artisan --pin <40 hex> --reason 'pin distant vérifié'`
 - `... merge e00133 --owner atelier-artisan --pin <main SHA> --reason 'main et QA vérifiés'` (coordinateur après vérification)
-- `... release e00133 --owner atelier-artisan --reason 'abandonnée, aucun candidat publié'`
+- `... release e00133 --owner atelier-artisan --inventory inventory-keys.json --blocked-keys exclusions-verified.json --reason 'abandonnée, aucun candidat publié'`
 
 Deux listes JSON de clés exactes : inventaire exhaustif et exclusions figées par coordinateur (main déjà équipé, ancien candidat non importé dans le registre). Le scan complémentaire live de refs nommées est conservateur. Ne pas passer une liste vide par défaut. Ne pas considérer le bootstrap comme exhaustif des travaux non publiés. Le prototype n'autorise pas de transfert de propriété automatique ni de récupération de branche supprimée.
 
 ## Test reproductible
 
-`python test_reservations.py`: 6/6 PASS, même clé en course à deux → un gagnant/un refus; clés distinctes → un gagnant/un retry conservé; non titulaire, release sans validation, candidat connu, branche nommée, inventaire. Dépôt bare isolé et deux clones fictifs. L'objectif est cohérence de réservation, pas autorisation ni qualité graphique.
+`python test_reservations.py`: 10/10 PASS, même clé en course à deux → un gagnant/un refus; clés distinctes → un gagnant/un retry conservé; non titulaire, release sans validation, candidat connu, branche nommée, inventaire. Ajout de deux cas d’erreur transport après push (même tip et descendant), exclusion au release et interdiction de modifier un candidat non assigné. Dépôt bare isolé et deux clones fictifs. L'objectif est cohérence de réservation, pas autorisation ni qualité graphique.

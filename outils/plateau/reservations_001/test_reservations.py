@@ -35,4 +35,24 @@ class Test(unittest.TestCase):
   with self.assertRaises(Conflict):transaction(g,'e00133','owner1','reserve')
  def test_inventory(self):
   with self.assertRaises(Conflict):transaction(self.repos[0],'e00001','owner0','reserve',inventory={'e00002'})
+ def test_ambiguous_push_same_tip(self):
+  g=self.repos[0];publish=g.publish
+  def masked(commit):
+   assert publish(commit).returncode==0
+   return subprocess.CompletedProcess(args=[],returncode=1,stdout=b'',stderr=b'transport lost after success')
+  g.publish=masked; c=transaction(g,'e00133','owner0','reserve');self.assertEqual(g.read()[0],c);self.assertEqual(len(g.read()[1]['entries']['e00133']['history']),1)
+ def test_ambiguous_push_descendant(self):
+  g,other=self.repos;publish=g.publish
+  def masked(commit):
+   assert publish(commit).returncode==0
+   transaction(other,'e00134','owner1','reserve')
+   return subprocess.CompletedProcess(args=[],returncode=1,stdout=b'',stderr=b'transport lost after other writer')
+  g.publish=masked;c=transaction(g,'e00133','owner0','reserve');latest,d=g.read();self.assertNotEqual(c,latest);self.assertEqual(set(d['entries']),{'e00133','e00134'});self.assertEqual(len(d['entries']['e00133']['history']),1)
+ def test_unassigned_immutable(self):
+  g=self.repos[0];transaction(g,'e00133','unassigned','seed',pin='a'*40)
+  for op in ('candidate','merge','heartbeat','release'):
+   with self.assertRaises(Conflict):transaction(g,'e00133','unassigned',op,pin='b'*40,reason='no')
+ def test_generic_exclusion_release(self):
+  g=self.repos[0];transaction(g,'e00133','owner0','reserve')
+  with self.assertRaises(Conflict):transaction(g,'e00133','owner0','release',reason='tried',known_pins=['e00133'])
 if __name__=='__main__':unittest.main(verbosity=2)

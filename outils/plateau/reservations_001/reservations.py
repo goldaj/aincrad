@@ -9,7 +9,7 @@ class Conflict(ValueError): pass
 class Git:
  def __init__(self,repo,remote='origin'): self.repo=P(repo);self.remote=remote
  def run(self,*a,data=None,check=True,env=None):
-  p=subprocess.run(['git','-C',str(self.repo),*a],input=data,capture_output=True,env=env)
+  p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','-C',str(self.repo),*a],input=data,capture_output=True,env=env)
   if check and p.returncode:raise RuntimeError('git: '+p.stderr.decode(errors='replace').strip())
   return p
  def get(self,*a,**kw): return self.run(*a,**kw).stdout.decode().strip()
@@ -43,6 +43,7 @@ def validate(d):
 
 def apply(d,key,owner,op,pin=None,reason='',known_pins=(),foreign_branches=(),inventory=None):
  if not KEY.fullmatch(key) or not OWNER.fullmatch(owner):raise ValueError('bad key/owner')
+ if owner=='unassigned' and op!='seed':raise Conflict('unassigned historical candidate requires coordinator reconciliation')
  if inventory is not None and key not in inventory:raise Conflict('not in inventory')
  e=d['entries'].get(key);state=e['status'] if e else None
  if op=='reserve':
@@ -73,9 +74,13 @@ def transaction(g,key,owner,op,pin=None,reason='',inventory=None,known_pins=(),t
   parent,d=g.read();hits=g.audit({key})[key]
   # For reservation/release all extant pins detected via ref names are conservative blocks.
   apply(d,key,owner,op,pin,reason,known_pins,hits,inventory)
-  c=g.make(parent,d);p=g.publish(c)
+  nonce=d['entries'][key]['history'][-1]['nonce'];c=g.make(parent,d);p=g.publish(c)
   if p.returncode==0:return c
-  latest,_=g.read()
+  latest,observed=g.read()
+  if latest==c:return c
+  if latest and any(h.get('nonce')==nonce and h.get('owner')==owner and h.get('op')==op for h in observed['entries'].get(key,{}).get('history',[])):
+   # A later writer advanced the branch after our ambiguous transport result.
+   if g.run('merge-base','--is-ancestor',c,latest,check=False).returncode==0:return c
   if latest==parent:raise RuntimeError('push failed without concurrent registry advance: '+p.stderr.decode(errors='replace')[:1000])
  raise Conflict('concurrent updates exhausted retry limit')
 
@@ -91,7 +96,7 @@ def cli():
  parent,_=g.read()
  if parent is None:raise SystemExit('Registry not initialized: reviewed bootstrap required.')
  # Inventory and exclusions must be supplied and frozen for each reservation.
- if a.op=='reserve' and (not a.inventory or not a.blocked_keys):raise SystemExit('Reserve requires inventory and approved exclusions snapshot.')
+ if a.op in ('reserve','release') and (not a.inventory or not a.blocked_keys):raise SystemExit('Reserve/release requires inventory and approved exclusions snapshot.')
  def read_keys(p):
   if p is None:return None
   x=json.loads(p.read_bytes());assert isinstance(x,list) and all(KEY.fullmatch(k) for k in x);return set(x)
