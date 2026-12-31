@@ -9,11 +9,31 @@
           "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058317966
+        },
+        {
+          "asset_sha256": "421f5b5b776fa13eefbcaed46fc8ba5ff461e1a07dac9caef2df816a5385c02b",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "a04c4796125fb940280412ed486284944633289207fa4fb144927aa7d2b7752f",
+          "inventory_source_commit": "4c3d29e4d219fb8436b390b8b584b5f489596420",
+          "inventory_summary_sha256": "668293ec67ab4259c5b50c25582764d5f836875285666431b9cde8492cbd85eb",
+          "main_pin": "6edeb874c9e90b41f44b37c0fcc58063bfe1119c",
+          "nonce": "d3834fd9f8a34bb2a0d4270771fc874a",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+          "plan_sha256": "b4e3a72c1e1aee5362503b4e873d972af28187fbc0dd134fb61d143a9eda416f",
+          "prior_candidate_pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "e4cb99aa45dcfedc8b1d101d92ec54cc6cefda97",
+          "reason": "Historical Maison aux Rosettes E12 pre-cutoff; exact old candidate, fix measured upper lamp and beam end support and document real walk route, preserve original art, existing window fixes and camera, native QA mandatory.",
+          "refs_sha256": "0390df5817a2aefd6065fe73a6c2108700c361d2ff71429a59ff1c355d654f2f",
+          "source_ref": "refs/heads/dot/interieurs001-blueprint-01",
+          "utc_ns": 1798745184533607800
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00016": {
       "history": [
