@@ -1268,3 +1268,7 @@ Le propriétaire demande de concevoir les bâtiments selon leurs futurs occupant
 ### Atelier des Éclisses (E00010) — 31 décembre 2026
 
 Adresse originale, porte 100010, façade Cite9, atelier de luthier non canonique à trois niveaux (0 ; 3,865 ; 7,082 m), coque 16,316 × 11,343 m. Galerie d'instruments ornementaux, bois/gabarits, atelier de réparation, étage logis et réserve. E pour entrer/sortir et carte indépendante ; [fiche](../atelier/001/e00010.md), [contrôles finaux](essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026).
+
+### Forge du foyer rouge (E00011) — 31 décembre 2026
+
+Adresse originale 100011, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00011.md) et [recette finale](essais.md#forge-du-foyer-rouge-e00011--contrôle-final-du-31-décembre-2026).

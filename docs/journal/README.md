@@ -2766,3 +2766,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Propriétaire (31 décembre 2026, 11 h 08)** — Concevoir les intérieurs en pensant à leurs usages dans le jeu final : guildes, aventuriers, couples, familles, artisans, variété et cohérence SAO. [Cadrage des usages](../atelier/usages-interieurs-001.md). Les lieux inconnus restent des créations non canoniques ; la recette graphique et technique par adresse ne change pas.
 
 - **Assistant · E00010** — Atelier de luthier retouché après refus artistique ; [rejeu final](../plateau/essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026) : 540/540, 46 nouvelles vues, 169,36 m, trois cartes ; régression E00008 186/186. Revue indépendante favorable.
+
+- **Assistant · E00011** — [Recette finale](../plateau/essais.md#forge-du-foyer-rouge-e00011--contrôle-final-du-31-décembre-2026) : 614/614, 46 nouvelles vues, 232.46 m à pied et régression E00010 142/142. Revue indépendante favorable.
