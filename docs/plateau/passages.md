@@ -1368,3 +1368,7 @@ Adresse originale 100167, intérieur non canonique, carte indépendante, accès 
 ### Maison des anciens compagnons (E00177) — 31 décembre 2026
 
 Adresse originale 100177, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00177.md) et [recette finale](essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026).
+
+### Douceurs du Long Chemin (E01668) — 31 décembre 2026
+
+Adresse originale 101668, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e01668.md) et [recette finale](essais.md#douceurs-du-long-chemin-e01668--contrôle-final-du-31-décembre-2026).

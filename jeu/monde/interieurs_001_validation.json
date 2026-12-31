@@ -447,6 +447,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "e8d2ce2caf516f0748b48dc4a371b2c90db172ab86ca5fe22ff10d6dbae1ea10"
+    },
+    "E01668": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e01668.glb": "4785d1705dd506883759a8c2fbfdd8bf02325a6d299617b7b39652bc8fef25e6"
+      },
+      "preuve": "docs/plateau/essais.md#douceurs-du-long-chemin-e01668--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "81b9309dceb928cfcb45df293ffaa40e3f903ec748590182e45067ab9ccd0618"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
