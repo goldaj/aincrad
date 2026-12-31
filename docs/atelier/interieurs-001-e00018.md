@@ -29,3 +29,7 @@ Normalisation texte UTF-8 sans BOM, LF final unique ; plan contenu sémantiqueme
 - Retouche V1 : 39 traversées carte-mur côté est ; V2 : 41 traversées (26 carte-mur côté ouest et 15 fixation du flanc). V3 : 15 traversées uniquement EchantillonsFlancVeines_0 / Degres_0, diagnostic localisé aux fixations en bois au bord de la volée (sample z=-8,386), contact volontaire de support, à contrôler au rendu. Aucune autre traversée parmi 122 paires inter-lots, 86 lots/poses. 89 enveloppes dans la coque, aucun signalement de baie, 0 traversée tapis-balustrades, aucune largeur aberrante, source portable. 2363 sondes portes/432 volées, 57 objets, 138004 triangles, 2005 positions de capsule +16 stations sans collision statique. Plan identique sur id, seuil, dehors, centre, pièces, volées, stations et parcours (égalité JSON) ; mobilier, vues et libellé rue changés. 
 - Contrôle graphique jour/soir et E aller-retour du nouveau candidat restent obligatoires ; l'argument de qualité est la revue réelle, pas le diagnostic inter-lots. Toutes les créations et cartes de gisements sont fictives, non canoniques.
 - SHA256 GLB c6874ec0cec8593810716d3d8bc9fc1ff1e07b35929d939ab49f4d9dfc3b9ef2 ; source e0addc16eac456be7fc05bcdd8ec04cc8b08ae6343d6746c66e1330feda68585 ; plan 675b0cca7b66a00d1bdd6fa9cd7984df310c00125ef5003afc6640c401380ea5.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-veines-de-pierre-e00018--contrôle-final-du-31-décembre-2026) : 795/795, 56 nouvelles vues, 369.15 m à pied, régression L0000 166/166.

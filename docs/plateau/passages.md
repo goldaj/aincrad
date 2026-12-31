@@ -1280,3 +1280,7 @@ Adresse originale 100015, intérieur non canonique, carte indépendante, accès 
 ### Logette des cadres clairs (L0000) — 31 décembre 2026
 
 Adresse originale 300000, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-l0000.md) et [recette finale](essais.md#logette-des-cadres-clairs-l0000--contrôle-final-du-31-décembre-2026).
+
+### Maison des veines de pierre (E00018) — 31 décembre 2026
+
+Adresse originale 100018, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00018.md) et [recette finale](essais.md#maison-des-veines-de-pierre-e00018--contrôle-final-du-31-décembre-2026).
