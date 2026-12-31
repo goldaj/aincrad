@@ -307,10 +307,30 @@ def poser(d,name,fn,x,z,y,w,depth,h,a=0):
     d.bloc((x,y+h/2,z),(w*c+depth*s,h,w*s+depth*c))
     return (x,z,y)
 
+
+def tableau_departs(m):
+    # Écritoire verticale de départ et carte stylisée sur panneau oblique,
+    # marque de guilde, routes et fiches sans texte canonique imprimé.
+    for x in (-.43,.43):
+        m.taille_douce((x,.045,0),(.14,.09,.48),DARK,BOIS,coupe=.022)
+        m.poutre((x,.08,-.13),(x,1.67,-.13),.082,OAK,BOIS)
+    m.taille_douce((0,1.20,-.13),(1.04,.91,.10),DARK,BOIS,coupe=.037)
+    m.bloc((0,1.20,-.067),(.90,.77,.021),OCHRE,BOIS)
+    for i in range(5):
+        x=-.38+.19*i
+        pts=[(x,1.00,-.05),(x+.07,1.14,-.048),(x-.04,1.31,-.047),(x+.08,1.44,-.046)]
+        m.courbe(pts,.012,TEAL,BOIS,7)
+        m.fut((x,1.00,-.045),(x,1.00,-.021),.036,.025,RUST,BOIS,8)
+    badge(m,0,1.57,-.031,.15)
+    for i in range(3):
+        x=-.32+.32*i
+        m.taille_douce((x,.75,-.035),(.24,.16,.026),LINEN,ÉTOFFE,coupe=.015)
+
 def ameu(d):
     # Dispositions dynamiques : meubles à dégagement généreux, fonctions
     # différentes par pièce. L'ouverture de la salle commune depuis le hall
     # se fait en biais (cloisons asymétriques en enfilade).
+    poser(d,"TableauDepartsMeridien",tableau_departs,1.35,-4.18,0,1.08,.56,1.76,0)
     poser(d,"ComptoirMeridien",comptoir,-.95,-2.62,0,1.92,.84,1.40,pi/2)
     poser(d,"TableCommuneMeridien",table_commune,-6.58,-3.07,0,3.32,1.32,1.32)
     poser(d,"BancMeridien",banc_guilde,-6.58,-1.52,0,2.40,.67,1.27)
@@ -399,7 +419,7 @@ def parcours(d):
         return out
     # Stations/cadrages: d'abord vrais points libres; vue par station.
     entries=[
-        ("Vestibule","entree",0,-1.70,0,(-.95,1.04,-2.62)),
+        ("Vestibule","entree",0,-1.70,0,(1.35,1.29,-4.18)),
         ("Table commune","commune",-4.48,-3.08,0,(-6.58,1.0,-3.07)),
         ("Réserve de route","reserve",-8.70,-8.0,0,(-8.70,1.1,-9.50)),
         ("Comptoir des expéditions","comptoir",.66,-2.62,0,(-.95,1.02,-2.62)),
@@ -435,7 +455,7 @@ def parcours(d):
 
 def construire(cle=CLE):
     d=Interieur(ID,"Maison de la guilde du méridien","Porte du méridien",SEUIL,DEHORS,ambiance="boutique",recul=2.0)
-    d.plan.update(superpose=True,court="Guilde du méridien",largeur_entree=1.20,largeur_sortie=1.20,portee=3.2,accueil=1.7,
+    d.plan.update(superpose=True,court="Guilde du méridien",largeur_entree=1.20,largeur_sortie=1.20,portee=3.2,accueil=1.7,orientation_accueil=-0.498499,regard=-0.133775,
                   eclairage={"fond":"a4b7a9","ambiant":"e0d1b3","energie":.27,"brume":"adbdb4","densite":.002,"lueur":.32})
     architecture(d);ameu(d);parcours(d);return d
 
