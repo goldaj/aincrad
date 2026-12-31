@@ -5567,7 +5567,7 @@ Ces écarts sont conservés pour retrouver les sources. Ils ne modifient ni les 
 | [D40 · Le 12 ou le 22 juin 2023 ?](#d40) | 27 | Datations distinctes |
 | [D69 · Le bois de l’épisode 2 et la progression d’Aria sont-ils datés du même jour ?](#d69) | 1, 2 | Calendriers des supports |
 | [D70 · À onze heures, départ ou arrivée au labyrinthe ?](#d70) | 1 | Traductions divergentes |
-| [D90 · À quelle heure a lieu le rendez-vous à Marten ?](#d90) | 57 | Traduction · japonais vérifié |
+| [D90 · À quelle heure a lieu le rendez-vous à Marten ?](#d90) | 57 | Lecture corrigée · japonais vérifié |
 | [D109 · Le magasin d’Algade est-il déjà ouvert dans ALO ?](#d109) | 46, 48, 50 | Écart entre une traduction et un roman japonais ultérieur |
 
 ## D08
@@ -5702,17 +5702,17 @@ Selon la traduction les 90 minutes couvrent deux parcours différents. Ne pas le
 
 ### À quelle heure a lieu le rendez-vous à Marten ?
 
-**Traduction · japonais vérifié** · [57ᵉ](../etages/057.md)
+**Lecture corrigée · japonais vérifié** · [57ᵉ](../etages/057.md)
 
-Au début de la section 4 de l’incident en zone sûre, le texte japonais donne dix heures précises pour le rendez-vous au portail du 57ᵉ. Un peu plus loin, le retour sur la place s’accompagne de la sonnerie d’onze heures.<br>
-[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008)
+La contre-lecture de la section 4 distingue deux rendez-vous : Kirito et Asuna se retrouvent à neuf heures précises au portail de transfert du 57ᵉ, puis prennent le petit déjeuner au café-terrasse. À dix heures précises, Yolko sort de l'auberge pour le second rendez-vous. Le retour sur la place de transfert s'accompagne de la sonnerie de onze heures.<br>
+[SAO 8 · Early and Late JP](https://booklive.jp/product/index/title_id/382776/vol_no/008) · [Contre-lecture Sony](https://ebookstore.sony.jp/title/10237006/id/LT000060776000574723/)
 
-Le témoin anglais du même petit déjeuner au portail donne neuf heures précises.<br>
+Le témoin anglais du petit déjeuner au portail donne neuf heures : accord avec le japonais sur ce premier rendez-vous. L'ancienne note D90 confondait le rendez-vous du portail et celui de l'auberge.<br>
 [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel)
 
 **Note de source**
 
-Pour le roman retenir 10 h, puis 11 h. La bruine appartient au premier état et la brume plus dense au second. L’existence d’une cloche ne donne pas sa position. La divergence de date avec l’animé relève de D34.
+Retenir 9 h (portail/café), 10 h (Yolko sort de l'auberge), puis 11 h (retour sur la place). Pluie le matin puis brume épaisse après 11 h. La sonnerie ne fixe pas l'emplacement de la cloche. D34 reste distincte, aucun itinéraire ni cote déduit de ces heures.
 
 [Retour aux notes](#notes-de-lecture)
 
