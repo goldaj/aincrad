@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**214 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**215 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -2191,6 +2191,18 @@ La fiction situe Selmburg et une montagne sur l'une de deux îles, une seconde v
 **Limite** — Fiction alternative japonaise, chapitre 72 lignes 39–62 et 92–122. Le nombre d'îles reprend en partie F065 mais les rives, fortification et opposition entre les deux villes constituent des spécificités de cette fiction ; aucune profondeur, salinité, dimension, nombre d'îlots, accès bloqué ou orientation n'est transposable au roman. Licence non établie, lien seul.
 
 **Contrôle** — [D24](../divergences.md#d24) · [D210](../divergences.md#d210) · F065/F180, ci-dessus.
+
+### F217 · Deux haltes de pêche dans un milieu cavernicole
+
+**Variante** · いちごの入った大福 · *Fish Art Online*, texte japonais ciblé lu le 31 décembre 2026.<br>
+[Source](https://syosetu.org/novel/78008/)
+
+Dans cette nouvelle de lecteur, une excursion de pêche passe par une étendue évoquant un étang, puis par un grand lac d'aspect souterrain plus loin dans le même secteur. Le dernier repère nomme le 61ᵉ.
+
+**Usage proposé** — Comparer la variété de petites haltes aquatiques et la découverte d'un plan d'eau plus ample dans une zone annexe hypothétique.<br>
+**Limite** — Lignes 326, 362, 395–405 et 530–532. La ressemblance avec une grotte ne démontre ni une cavité sous le plateau ni une connexion au lac de Selmburg. Aucune cote, issue, profondeur, orientation ou nature de l'eau. Nouvelle autonome explicitement non canon, licence non vérifiée.
+
+**Contrôle** — [fiche 061](../../etages/061.md) · [D24](../divergences.md#d24).
 
 [Retour aux étages](#accès-par-étage)
 
