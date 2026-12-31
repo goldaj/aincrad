@@ -202,12 +202,12 @@ def construit():
     a=d.lot("EtalsDesMeules","Vente")
     for x,z,mode in [(-4.10,-1.51,0),(4.45,-1.85,2)]:
         with place(d,a,x,z,0,3.20,1.20,1.55):présentoir(a,mode)
-    for x,z,angle,mode in [(-8.52,-1.90,-pi/2,0),(8.56,-3.56,pi/2,1),(-3.45,-9.62,0,2),(4.15,-9.62,0,3)]:
+    for x,z,angle,mode in [(-8.20,-2.20,-pi/2,0),(8.25,-3.56,pi/2,1),(-3.45,-9.37,0,2),(4.15,-9.37,0,3)]:
         with place(d,a,x,z,0,3.28,.96,2.55,angle):étagères(a,mode)
     meuble=lambda s,x,z,y,angle=0:placer(d,s,x,z,y,angle)
     meuble(Meuble("rangement","commode",2.5,.75,1.19,24001,PALETTE),8.56,-7.03,0,pi/2)
     meuble(Meuble("table","treteaux",2.20,1.05,.90,24002,PALETTE),4.45,-5.1,0)
-    with a.repere(4.45,.90,-5.1):
+    with a.repere(4.45,.904,-5.1):
         for i in range(2):
             with a.repere(-.55+1.10*i,0,0):panier(a,i)
     meuble(Meuble("banc","dossier",1.82,.62,1.10,24003,PALETTE),6.74,-5.25,0)
@@ -221,10 +221,10 @@ def construit():
     with place(d,b,5.65,-8.05,H0,2.25,1.70,2.61,pi/2):presse(b)
     with place(d,b,-7.98,-8.66,H0,1.76,1.70,1.52):cuve(b)
     c=d.lot("RacksAffinage","Métier")
-    for x,z,angle,mode in [(-8.50,-2.83,-pi/2,4),(8.53,-3.78,pi/2,5),(-1.87,-9.60,0,3),(8.50,-7.44,pi/2,1)]:
+    for x,z,angle,mode in [(-8.20,-2.83,-pi/2,4),(8.25,-3.78,pi/2,5),(-1.87,-9.36,0,3),(8.25,-7.44,pi/2,1)]:
         with place(d,c,x,z,H0,3.28,.96,2.55,angle):étagères(c,mode)
     meuble(Meuble("table","etabli",2.50,1.05,1.02,24004,PALETTE),-.90,-1.34,H0)
-    with b.repere(-.90,H0+1.02,-1.34):
+    with b.repere(-.90,H0+1.024,-1.34):
         with b.repere(-.55,0,0):part(b,2)
         with b.repere(.55,0,0):panier(b,3)
     meuble(Meuble("rangement","etagere",2.80,.71,2.45,24005,PALETTE),-5.63,-9.62,H0)
@@ -237,11 +237,11 @@ def construit():
     meuble(Meuble("rangement","commode",2.25,.62,1.18,24010,LOGIS),7.83,-8.0,H2,pi/2)
     meuble(Meuble("table","pied_central",1.50,1.18,.87,24011,LOGIS),5.58,-5.42,H2)
     meuble(Meuble("banc","treteaux_banc",1.65,.53,.49,24012,LOGIS),5.58,-4.33,H2)
-    meuble(Meuble("rangement","etagere",2.40,.64,2.35,24013,LOGIS),-3.25,-.53,H2,pi)
+    meuble(Meuble("rangement","etagere",2.40,.64,2.35,24013,LOGIS),-3.25,-.84,H2,pi)
 
     # Parure propre au lieu : emblèmes de gerbes et roues solaires, linges pliés.
     t=d.lot("EmblemesDuCielFrais","Ornements")
-    for y,x,z,ang in [(0,0,-9.96,0),(H0,-2.4,-.31,pi),(H0,3.15,-9.99,0),(H2,2.41,-.31,pi)]:
+    for y,x,z,ang in [(0,0,-9.96,0),(H0,-2.4,-.39,pi),(H0,3.15,-9.99,0),(H2,2.41,-.39,pi)]:
         with t.repere(x,y+1.92,z,ang):
             t.taille_douce((0,0,-.045),(1.52,1.30,.12),BLEU,BOIS,coupe=.065)
             cercle(t,(0,0,.045),(1,0,0),(0,1,0),.47,.026,CIRE,LAITON,28)
