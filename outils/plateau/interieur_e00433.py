@@ -126,6 +126,28 @@ def lampe(m,r=.22,h=.55,k=0):
     # Non interactive opaque glass/light indication within pierced shade.
     m.fut((0,.112,0),(0,h*.76,0),r*.53,r*.53,"edbf77",VITRE,24)
 
+CONTACTS=[]
+def pose_sur(m,x,y,z,a,f,args,appui,plafond=None):
+    """Aligner la face du pied généré sur le haut mesuré du support.
+    y est la pose ancienne, conservée pour chiffrer avant/après. La
+    translation verticale ne modifie ni empreinte xz, ni normales, ni pose
+    du meuble, ni collision. Un rayon haut trop serré échoue explicitement.
+    """
+    debut=len(m.sommets)
+    with m.repere(x,y,z,a):f(m,*args)
+    coords=m.sommets[debut:]
+    assert coords,"objet vide"
+    bas=min(q[2] for q in coords);haut=max(q[2] for q in coords)
+    delta=appui-bas
+    for i in range(debut,len(m.sommets)):
+        q=m.sommets[i]
+        m.sommets[i]=(q[0],q[1],q[2]+delta)
+    nouveau=min(q[2] for q in m.sommets[debut:])
+    nouveau_haut=max(q[2] for q in m.sommets[debut:])
+    if abs(nouveau-appui)>1e-6:raise ValueError("appui")
+    marge=plafond-nouveau_haut if plafond is not None else None
+    if marge is not None and marge<.015:raise ValueError(f"{m.nom} {f.__name__} marge rayon {marge:.5f}")
+    CONTACTS.append(dict(mesh=m.nom,objet=f.__name__,x=x,z=z,appui=appui,gap_avant=bas-appui,gap_apres=nouveau-appui,haut=nouveau_haut,jeu_superieur=marge))
 def planche(m,centre,w,l,t=.08,c=BOISF):
     x,y,z=centre
     for j in range(5):
@@ -143,11 +165,11 @@ def table_vitrine(m):
     planche(m,(0,.92,0),2.82,1.20,.12)
     planche(m,(0,.31,0),2.42,.90,.09)
     m.taille_douce((0,.994,0),(2.58,.025,1.03),INDIGO,ÉTOFFE,coupe=.012)
-    with m.repere(-.83,1.02,0,.20):marteler(m,.28,.59,0)
-    with m.repere(.03,1.02,.04,.05):marteler(m,.32,.25,1)
-    with m.repere(.91,1.02,-.04,-.10):lampe(m,.24,.63)
-    with m.repere(-.65,.365,0,0):marteler(m,.30,.23,1)
-    with m.repere(.62,.365,0,.15):marteler(m,.27,.39,2)
+    pose_sur(m,-.83,1.02,0,.20,marteler,(.28,.59,0),1.0065)
+    pose_sur(m,.03,1.02,.04,.05,marteler,(.32,.25,1),1.0065)
+    pose_sur(m,.91,1.02,-.04,-.10,lampe,(.24,.63),1.0065)
+    pose_sur(m,-.65,.365,0,0,marteler,(.30,.23,1),.355,.86)
+    pose_sur(m,.62,.365,0,.15,marteler,(.27,.39,2),.355,.86)
 
 def buffet(m):
     for x in (-1.42,1.42):
@@ -156,9 +178,9 @@ def buffet(m):
     m.bloc((0,1.19,-.36),(2.89,2.35,.055),VERT,BOIS)
     for y in (.22,.94,1.65,2.31):planche(m,(0,y,0),3.03,.82,.10)
     for i,x in enumerate((-.98,0,.98)):
-        with m.repere(x,.28,.01,.35*i):marteler(m,.26,.38,2)
-        with m.repere(x,1.00,0,.2*i):marteler(m,.29,.22,1)
-        with m.repere(x,1.71,.03,.35*i):lampe(m,.21,.51,i)
+        pose_sur(m,x,.28,.01,.35*i,marteler,(.26,.38,2),.27,.89)
+        pose_sur(m,x,1.00,0,.2*i,marteler,(.29,.22,1),.99,1.60)
+        pose_sur(m,x,1.71,.03,.35*i,lampe,((.21,.19,.23)[i],(.45,.475,.42)[i],i),1.70,2.26)
     m.taille_douce((0,2.40,0),(3.10,.13,.86),NOYER,BOIS,coupe=.025)
 
 def maillet(m,x,y,z,a=0):
@@ -200,9 +222,9 @@ def etabli(m):
         m.poutre((x,.20,-.44),(x,.66,.42),.11,BOISF,BOIS)
     # Marteau sur cale cintrée, ébauche formée, repoussé et coupons.
     m.taille_douce((-.72,1.05,-.10),(.62,.16,.50),NOYER,BOIS,coupe=.044)
-    with m.repere(-.72,1.13,-.10,.0):marteler(m,.26,.20,1)
+    pose_sur(m,-.72,1.13,-.10,.0,marteler,(.26,.20,1),1.13)
     maillet(m,-1.12,.97,.32,.85);maillet(m,-.25,.97,.30,-.9)
-    with m.repere(.37,.97,.04,.35):marteler(m,.20,.38,0)
+    pose_sur(m,.37,.97,.04,.35,marteler,(.20,.38,0),.965)
     for j in range(3):
         m.taille_douce((1.03,.98+j*.012,-.11),(.46,.011,.52),melange(CUIV,.87+.08*j),CUIVRE,coupe=.008)
     # Petits copeaux/ébauches de métal déposés sur la droite de l'établi.
@@ -223,8 +245,8 @@ def rangement(m):
         m.taille_douce((x,.55,0),(.82,.56,.67),BOISF,BOIS,coupe=.029)
         m.taille_douce((x,.55,.346),(.73,.45,.039),VERT,BOIS,coupe=.019)
         m.poutre((x-.13,.56,.38),(x+.13,.56,.38),.035,OR,LAITON)
-        for j in range(3):m.taille_douce((x,1.05+j*.044,0),(.78,.041,.65),melange(CUIV,.80+.10*j),CUIVRE,coupe=.007)
-        with m.repere(x,1.22,0,.10*i):marteler(m,.23,.39,2)
+        for j in range(3):m.taille_douce((x,1.0255+j*.041,0),(.78,.041,.65),melange(CUIV,.80+.10*j),CUIVRE,coupe=.007)
+        pose_sur(m,x,1.22,0,.10*i,marteler,((.23,.25,.20)[i],(.39,.24,.46)[i],(2,1,0)[i]),1.128,1.94)
 
 def comptoir(m):
     m.taille_douce((0,.45,0),(2.38,.88,.86),NOYER,BOIS,coupe=.053)
@@ -233,8 +255,8 @@ def comptoir(m):
         for k in (-1,1):m.poutre((x+k*.22,.20,.485),(x+k*.22,.70,.485),.029,OR,LAITON)
         m.disque(x,.46,.484,.038,OR,LAITON,14,.019)
     planche(m,(0,.97,0),2.52,1.04,.13)
-    with m.repere(-.64,1.04,.12,.19):marteler(m,.19,.26,2)
-    with m.repere(.52,1.04,-.04,.03):lampe(m,.18,.52)
+    pose_sur(m,-.64,1.04,.12,.19,marteler,(.19,.26,2),1.035)
+    pose_sur(m,.52,1.04,-.04,.03,lampe,(.18,.52),1.035)
     # Grand carnet à onglets, porte-plumes.
     m.taille_douce((-.19,1.057,.05),(.39,.025,.32),CUIR,BOIS,coupe=.009)
     for j in range(5):m.taille_douce((-.19,1.075+j*.007,.05),(.365,.006,.298),CREME,ÉTOFFE,coupe=.002)
@@ -266,12 +288,12 @@ def coussin(m,x,y,z,w,h,l,c,seed=0):
 def couvre_lit(m):
     # Une nappe souple et non des plaques collées : plis, retombées,
     # surpiqûres peu saillantes. Quatre bords fermés sur l'envers.
-    nx=20;nz=22;w=1.64;l=1.68;x0=0;z0=.19
+    nx=20;nz=22;w=1.76;l=1.62;x0=0;z0=.19
     def pt(i,j):
         u=i/nx;v=j/nz
         x=(u-.5)*w;z=z0+(v-.5)*l
         edge=min(u,1-u,v,1-v)
-        drape=.078*max(0,1-edge/.12)**2
+        drape=.145*max(0,1-edge/.12)**2
         y=.735-drape + .011*sin(7*pi*u+.35*sin(5*pi*v))*sin(pi*v)*sin(pi*u)
         y+=.008*sin(12*pi*v+.6*u)*sin(pi*u)*sin(pi*v)
         return Vector((x,y,z))
@@ -312,21 +334,48 @@ def chevet(m):
     m.taille_douce((0,.49,.32),(.62,.25,.037),VERT,BOIS,coupe=.018)
     m.poutre((-.11,.47,.35),(.11,.47,.35),.03,OR,LAITON)
     planche(m,(0,.70,0),.78,.68,.09)
-    with m.repere(-.15,.75,-.10,.10):lampe(m,.14,.37)
+    pose_sur(m,-.15,.75,-.10,.10,lampe,(.14,.37),.745)
     m.taille_douce((.19,.758,.09),(.22,.024,.28),CUIR,BOIS,coupe=.009)
 def table_repas(m):
     for x in (-.58,.58):
         for z in (-.35,.35):m.taille_douce((x,.41,z),(.13,.80,.13),NOYER,BOIS,coupe=.028)
     planche(m,(0,.87,0),1.43,.93,.12)
     m.taille_douce((0,.942,0),(1.27,.022,.38),LIN,ÉTOFFE,coupe=.012)
-    with m.repere(0,.958,-.14,.10):marteler(m,.16,.32,0)
+    pose_sur(m,0,.958,-.10,.10,marteler,(.16,.32,0),.953)
     for x in (-.46,.46):
-        with m.repere(x,.958,.14,.0):marteler(m,.17,.10,1)
+        pose_sur(m,x,.958,.09,.0,marteler,(.17,.10,1),.953)
         for dx in (-.17,.17):
             for dz in (-.17,.17):m.taille_douce((x+dx,.23,.70+dz),(.065,.43,.065),NOYER,BOIS,coupe=.011)
         m.taille_douce((x,.47,.70),(.46,.13,.43),CUIR,ÉTOFFE,coupe=.036)
         for dx in (-.18,.18):m.poutre((x+dx,.49,.84),(x+dx,.86,.84),.065,BOISF,BOIS)
         m.taille_douce((x,.87,.84),(.46,.12,.08),NOYER,BOIS,coupe=.020)
+def linge_plie(m,x,y,z,w,l,h,c,seed=0):
+    # Étoffe pliée en accordéon doux, un bord roulé et plis asymétriques.
+    # Le dessous commence exactement à y, les retombées suivent le contour.
+    nx=13;nz=11
+    def pt(i,j,f=True):
+        u=i/nx;v=j/nz
+        xx=x+(u-.5)*w;zz=z+(v-.5)*l
+        edge=min(u,1-u,v,1-v)
+        curve=.013*sin(5*pi*u+seed)*sin(pi*v)+.007*cos(6*pi*v+seed)
+        yy=y+(h*.80+curve-h*.25*max(0,1-edge/.13)**2 if f else .001)
+        return Vector((xx,yy,zz))
+    def normale(i,j):
+        du=pt(min(nx,i+1),j)-pt(max(0,i-1),j)
+        dv=pt(i,min(nz,j+1))-pt(i,max(0,j-1))
+        return dv.cross(du).normalized()
+    for i in range(nx):
+        for j in range(nz):
+            ids=((i,j),(i,j+1),(i+1,j+1),(i+1,j))
+            m.face([pt(*q) for q in ids],c,ÉTOFFE,normales=[normale(*q) for q in ids])
+    contour=[(i,0) for i in range(nx+1)]+[(nx,j) for j in range(1,nz+1)]+[(i,nz) for i in range(nx-1,-1,-1)]+[(0,j) for j in range(nz-1,0,-1)]
+    for i in range(len(contour)):
+        a,b=contour[i],contour[(i+1)%len(contour)]
+        m.face([pt(*a),pt(*b),pt(*b,False),pt(*a,False)],c,ÉTOFFE)
+    for i in (2,nx-2):
+        pts=[pt(i,j)+Vector((0,.003,0)) for j in range(nz+1)]
+        m.courbe(pts,.0035,melange(c,.82),ÉTOFFE,6,lisser=True)
+    m.courbe([pt(i,nz)+Vector((0,.002,0)) for i in range(nx+1)],.006,c,ÉTOFFE,8,lisser=True)
 def coffre(m):
     m.taille_douce((0,.30,0),(1.36,.55,.72),NOYER,BOIS,coupe=.035)
     planche(m,(0,.62,0),1.44,.78,.12)
@@ -335,8 +384,9 @@ def coffre(m):
         m.bloc((x,.681,0),(.075,.021,.78),OMBRE,CUIVRE)
         for y in (.11,.48):m.disque(x,y,.385,.018,OR,LAITON,10,.006)
     m.taille_douce((0,.42,.377),(.14,.14,.035),OR,LAITON,coupe=.013)
-    m.taille_douce((0,.766,0),(.90,.09,.63),LIN,ÉTOFFE,coupe=.023)
-    for i in range(3):m.taille_douce((0,.82+i*.02,0),(.81,.021,.58),melange(INDIGO,1+.1*i),ÉTOFFE,coupe=.006)
+    linge_plie(m,-.27,.68,.01,.60,.63,.090,LIN,1)
+    linge_plie(m,.27,.68,.015,.50,.53,.071,CUIR,3)
+    linge_plie(m,-.22,.753,.02,.45,.48,.074,INDIGO,4)
 def vaisselier_foyer(m):
     # Le buffet du couple n'est pas le présentoir de vente.
     for x in (-1.20,1.20):
@@ -350,19 +400,19 @@ def vaisselier_foyer(m):
             m.poutre((x+k*.47,.21,.451),(x+k*.47,.78,.451),.025,OR,LAITON)
         m.disque(x,.51,.451,.04,OR,LAITON,14,.019)
     for y in (.98,1.58,2.17):planche(m,(0,y,0),2.58,.85,.10)
-    with m.repere(-.70,1.045,.0,-.17):marteler(m,.28,.22,1)
-    with m.repere(.63,1.045,.02,.15):marteler(m,.24,.46,0)
-    for i in range(3):m.taille_douce((-.72,1.64+i*.047,.02),(.69,.04,.57),melange(LIN,.92+.04*i),ÉTOFFE,coupe=.016)
-    with m.repere(.59,1.635,.03,.18):lampe(m,.16,.42)
+    pose_sur(m,-.70,1.045,.0,-.17,marteler,(.28,.22,1),1.03,1.53)
+    pose_sur(m,.63,1.045,.02,.15,marteler,(.24,.43,0),1.03,1.53)
+    for i in range(3):linge_plie(m,-.72,1.63+i*.041,.02,.69-.04*i,.57-.03*i,.052,melange(LIN,.92+.04*i),i)
+    pose_sur(m,.59,1.635,.03,.18,lampe,(.16,.40),1.63,2.12)
 def polissage(m):
     # Planche de travail rembourrée, linge, produit unique plutôt que rayon.
     for x in (-1.16,1.16):
         for z in (-.42,.42):m.taille_douce((x,.43,z),(.14,.83,.14),NOYER,BOIS,coupe=.023)
     planche(m,(0,.90,0),2.71,1.16,.14)
     m.taille_douce((-.29,.995,0),(1.28,.071,.86),LIN,ÉTOFFE,coupe=.025)
-    with m.repere(-.31,1.035,-.03,.60):marteler(m,.31,.59,0)
+    pose_sur(m,-.31,1.035,-.03,.60,marteler,(.31,.59,0),1.0305)
     for j in range(3):
-        m.taille_douce((.67,1.00+j*.042,.02),(.71,.038,.49),melange(CREME,.92+.06*j),ÉTOFFE,coupe=.016)
+        linge_plie(m,.67,.97+j*.035,.02,.71-.04*j,.49-.02*j,.045,melange(CREME,.92+.06*j),j)
     m.taille_douce((1.05,1.03,-.33),(.37,.11,.21),NOYER,BOIS,coupe=.022)
     m.taille_douce((1.05,1.09,-.33),(.29,.012,.16),LIN,ÉTOFFE,coupe=.005)
     planche(m,(0,.31,0),2.20,.89,.09)
@@ -401,6 +451,17 @@ class BaieDinanderie(Baie):
     def poser(self,d,origine,a,ep):
         if self.type!="depoli":return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage,self.w,self.h,self.type,self.couleur,ep)
+def panneau_escalier(m):
+    # Échantillons repoussé : deux petites plaques fixées sur planche,
+    # motif abstrait distinct du panneau de droite.
+    m.taille_douce((0,.34,0),(1.32,.68,.067),NOYER,BOIS,k=0,coupe=.020)
+    for x in (-.48,.48):m.bloc((x,.26,-.09),(.12,.17,.110),NOYER,BOIS)
+    for j,x in enumerate((-.37,.37)):
+        r=.23 if j==0 else .19
+        tour(m,(x,.34,.037),[(.002,r*.84),(.013,r),(.028,r*.93),(.048,r*.73),(.073,r*.16)],CUIV,CUIVRE,40,frontal=True,boucher=True,nuance=.025)
+        for k in range(8):
+            a=k*tau/8
+            m.boule((x+r*.62*cos(a),.34+r*.62*sin(a),.076),(.023,.023,.009),OR,LAITON,10,5)
 def construire():
     d=Interieur(ID,"Dinanderie des reflets rouges","Porte de la dinanderie",SEUIL,DEHORS,ambiance="boutique",recul=1.48)
     d.plan.update(superpose=True,court="Dinanderie",largeur_entree=1.31,largeur_sortie=1.31,portee=2.84,accueil=1.38,eclairage={"fond":"a0a9a9","ambiant":"e6d3bc","energie":.25,"brume":"b9b8a9","densite":.002,"lueur":.32})
@@ -438,6 +499,7 @@ def construire():
     meuble("ReserveCuivre",(5.85,0,-7.64),pi/2,rangement,(3.06,2.08,.85),("Métal",4.44,-7.64))
     meuble("VitrineCuivre",(-5.88,0,-7.82),-pi/2,table_vitrine,(2.86,1.73,1.24),("Cuivre",-4.24,-7.82))
     d.serie("PanneauRepousse",(6.99,1.82,-6.18),pi/2,echantillons_mur)
+    d.serie("PanneauEscalierCuivre",(-.80,.45,-8.65),0,panneau_escalier)
     tapis(d.lot("TapisVente"),0,0,-1.37,1.78,1.54)
     meuble("EtabliDinandier",(-2.51,H,-4.68),0,etabli,(3.09,1.48,1.35),("Repoussé",-2.51,-3.22))
     meuble("ReserveCuivre",(-5.85,H,-4.8),-pi/2,rangement,(3.06,2.08,.85),("Coupons",-4.43,-4.8))
@@ -476,5 +538,6 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/(CLE+".glb"))
     fragment=sortie/"jeu/monde/interieurs_001_additions"/(CLE+".json");fragment.parent.mkdir(parents=True,exist_ok=True)
     fragment.write_text(json.dumps(piece.plan,ensure_ascii=False,allow_nan=False,indent=2)+"\n","utf-8",newline="\n")
+    print("CONTACTS",json.dumps(CONTACTS,ensure_ascii=False),flush=True)
     print(CLE,len(objets),"maillages",sum(len(o.faces) for o in piece.lots.values()),"faces",flush=True)
 if __name__=="__main__":main()
