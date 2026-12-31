@@ -69,13 +69,13 @@ def architecture(d):
                 (0,back,W-.24,0),(-x,(front+back)/2,D-.43,-pi/2))[cote]
             mur(d,ox,oz,largeur,ht,y=y,a=angle,baies=baies,ton=BLANC if level==0 else "dde0c4",
                 bois=MOUSSE if level==0 else OCRE,lambris=.86 if level==0 else .69,ep=.19)
-    sol(d,X0,-2.05,Z1,Z0,teintes=PLANCHES)
-    sol(d,-2.05,2.0,Z1,Z0,teintes=PAVES,mat=GRÈS,module=(.66,.52))
+    sol(d,X0,-2.40,Z1,Z0,teintes=PLANCHES)
+    sol(d,-2.40,2.0,Z1,Z0,teintes=PAVES,mat=GRÈS,module=(.66,.52))
     sol(d,2.0,X1,Z1,Z0,teintes=("b76e48","c98253","c69466","ad7452"),mat=GRÈS,module=(.47,.36))
-    mur(d,-2.05,(Z1+Z0)/2,Z0-Z1,H-.34,a=pi/2,cloison=True,ep=.17,bois=MOUSSE,lambris=.76,
+    mur(d,-2.40,(Z1+Z0)/2,Z0-Z1,H-.34,a=pi/2,cloison=True,ep=.17,bois=MOUSSE,lambris=.76,
         baies=[huis(2.12,1.65,2.53,modele="CabinetHerbier"),huis(-2.02,1.65,2.50,modele="Sechoir")])
     # Une séparation de réserve laisse l'espace de travail et les bouquets respirer.
-    mur(d,(X0-2.05)/2,-5.58,-2.05-X0,H-.34,cloison=True,ep=.18,bois=MOUSSE,lambris=.72,
+    mur(d,(X0-2.40)/2,-5.58,-2.40-X0,H-.34,cloison=True,ep=.18,bois=MOUSSE,lambris=.72,
         baies=[huis(.93,1.63,2.48,modele="ReserveHerbier")])
     pied=-1.40; sommet=5.28; z=-7.65; e=.83
     sol(d,X0,X1,z+e,Z0,y=H,teintes=("b68e59","bd9d6d","a78e64","c29b69"))
@@ -447,7 +447,7 @@ def construire(cle=KEY):
     chaise_feuilles(d,-4.66,-2.08,0,0)
     herbier_mural(d,-6.82,2.50,-4.2,-pi/2,1)
     herbier_mural(d,-4.25,2.30,-.27,pi,2)
-    herbier_mural(d,-1.90,2.22,-1.10,-pi/2,4)
+    herbier_mural(d,-2.25,2.22,-1.10,-pi/2,4)
     sechoir(d)
     table_rustique(d)
     poele(d)
@@ -487,12 +487,12 @@ def construire(cle=KEY):
     d.plan["parcours"]=[[0,-2.04],[-1.40,-2.60],[-3.12,-2.60],[-3.12,-3.75],[-3.12,-5.07],
         [-3.61,-5.58],[-3.55,-6.85],[-4.60,-7.36],[-3.55,-6.60],[-1.45,-6.42],
         [0,-5.05],[2.84,-2.32],[2.84,-4.38],[4.58,-4.38],[2.84,-4.38],[0,-5.05],
-        [-1.40,-6.42],[-1.58,-7.65],[-1.40,-7.65,0],[5.28,-7.65,H],[6.02,-7.65,H],
+        [-1.40,-6.42],[-1.90,-6.42],[-1.90,-7.65],[-1.58,-7.65],[-1.40,-7.65,0],[5.28,-7.65,H],[6.02,-7.65,H],
         [6.02,-6.00,H],[6.02,-4.40,H],[4.25,-4.40,H],[4.25,-3.97,H],[4.75,-2.52,H],[3.3,-2.52,H],
         [.75,-3.35,H],[-1.50,-3.35,H],[-3.28,-3.35,H],[-1.50,-3.35,H],
         [-1.5,-6.45,H],[-3.30,-6.45,H],[-3.30,-5.60,H],[-3.30,-6.45,H],[-2.75,-6.45,H],
         [-2.75,-3.35,H],[-1.5,-3.35,H],[3.3,-3.37,H],[3.3,-4.40,H],[6.02,-4.40,H],[6.02,-7.65,H],
-        [5.28,-7.65,H],[-1.40,-7.65,0],[-1.58,-7.65],[-1.40,-6.42],[0,-4.8],[0,-2.04]]
+        [5.28,-7.65,H],[-1.40,-7.65,0],[-1.58,-7.65],[-1.90,-7.65],[-1.90,-6.42],[-1.40,-6.42],[0,-4.8],[0,-2.04]]
     return d
 
 def lancer():
