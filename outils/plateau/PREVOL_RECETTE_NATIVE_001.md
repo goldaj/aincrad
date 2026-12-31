@@ -90,3 +90,64 @@ exécution restent localement disponibles et sont identifiées par leur SHA.
 ### Extension du domaine R/L
 
 Les clés R et L portent leurs propres plages d'identifiants (200000+n ou 300000+n); elles ne sont jamais confondues avec E, ni n=0 refusé dans ces deux familles. Nouveau contrôle unitaire positif/négatif. E03468 Rue5 et L0001 Logette3 ont réellement exécuté la version étendue : 0 flag tous deux, 26,51 s / 41,27 s somme processus externes, E : 14 appuis/38 poses, L : 13 appuis/42 poses, 9 modèles et 14 vues chacun, SHA réexport identique. Ce ne sont pas des validations jeu. Preuves hashées dans fichiers de données et fiches des deux candidats. Les résultats E404/E476 référencent la version précédente exacte, qui est conservée dans son commit.
+
+### Diagnostics explicites des appuis caméra et plans coplanaires
+
+Les options sont facultatives et n'exécutent aucun script nouveau par défaut.
+Elles utilisent le répertoire `--toolkit` fourni ; versions compatibles
+épinglées : develop agent-toolkit `ea3430b1846ec977cd40ea4dd2a68f56dcd08ba6`,
+coplanar axe PR38 et view-feet. Exemple (en plus de la commande de prévol) :
+
+```powershell
+--foot-diagnostic --coplanar-mesh SerieTable_0 --coplanar-mesh SerieArmoire_0
+```
+
+- `--foot-diagnostic` génère un contrat exact pour **toutes les vues authored**,
+  y compris les niveaux hauts, sans exception sur le huitième champ. Un seul
+  Appuis_0 non instancié, rayon .31, hauteur 1.79, œil 1.67, tolérance appui .23,
+  rayons pied .128 et tête .133, descente max 30 m, normales minimales .75/.661,
+  relèvement capsule .023 et grille .55. Le reçu contient chaque avertissement
+  et la vue correspondante, même si le contrôle natif historique tolère une
+  vue élevée. C'est un proxy rayons/surfaces, pas une preuve de collision,
+  d'appui, de trajectoire, ni un verdict esthétique.
+- `--coplanar-mesh` répète 1–24 noms exacts de maillage **sélectionnés par
+  l'auteur**, pas tout le GLB. Budgets bornés par maillage : 2 000 000 paires
+  AABB positives et 5 000 000 paires de plan, tolérance plane 1e-6 m et aire
+  projetée minimale 1e-6 m². Le diagnostic local distingue les paires dans
+  le même sens et les opposées, avec aire positive cumulée par paires (non-union).
+  Les surfaces cachées et raccords voulus peuvent apparaître. Pas de preuve
+  d'absence générale de z-fighting. Choisir en priorité coins de tiroirs,
+  plans de tables et détails visibles plausibles ; ne pas en faire un gate.
+- Les deux outils refusent les géométries ambiguës/non baked : chaque maillage
+  doit avoir un nœud racine actif unique et transformée identité (pas de
+  parent, animation/skin/morph/extension de nœud); les placements de séries
+  du plan restent distincts et ne sont **pas** analysés entre eux par le
+  probe coplanaire intra-lot. Le reçu contrôle précisément le SHA de l'asset
+  et du contrat/sélection, le schéma, la couverture et les compteurs, enregistre
+  les versions et SHA des dépendances, les fichiers et les temps. Un diagnostic
+  demandé mais non exécuté ou échoué est **unavailable** avec raison, distinct
+  d'un résultat **completed** avec zéro avertissement. La console imprime
+  aussi l'état des options demandées. Aucun de ces compteurs ne se convertit
+  en `flagged` natif, qui reste `null` pour ces états. Les drapeaux historiques
+  et les trois champs faux de QA/publication sont inchangés.
+
+Le test de contrat offline est autonome; l'intégration CLI synthétique utilise
+explicitement le toolkit épinglé (définir `AINCRAD_TEST_TOOLKIT` vers sa copie
+locale complète). Sans cette variable ce seul test est marqué skipped;
+aucune récupération réseau automatique. Les témoins comprennent appui étage
+haut, macro trop basse, maillage translaté/parenté, transformation ambiguë,
+rapport faux SHA, avertissement coplanaire same-facing, contact opposé, et
+absence d'outil. Les recettes anciennes sont conservées à leurs pins exacts.
+
+### Parité observée sur E05219
+
+[Reçu de comparaison](../tests/prevol_recette_native_001_optional_evidence.json)
+sur le candidat exact `f627264accc5c50dcf9b313244ae0694bf7eb0a3` (sans
+Blender, sans jeu) : 10 états historiques identiques, 17 rapports/logs
+SHA identiques, quatre empreintes d'entrée identiques, puis 31 vues pieds
+sans avertissement et six maillages coplanaires sélectionnés avec zéro paire
+same-facing. Cela ne signifie pas zéro paire de contact opposé, ni absence
+générale de z-fighting. Somme des processus externes baseline 87,21 s,
+surcoût options réel local .268 s + 1.273 s (ne pas extrapoler à 19 745
+maisons). Les 13 tests passent avec la dépendance explicite, dont appel CLI
+synthétique positif et avertissements non transformés en gate.

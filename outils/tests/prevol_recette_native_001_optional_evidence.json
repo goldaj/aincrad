@@ -1,0 +1,193 @@
+{
+  "advisory_only": true,
+  "all_input_hashes_equal": true,
+  "baseline_orchestrator_sha256": "871e0e6b96dee474ffd30c84dd2303f5722dcdbaf05c5c2e58ae0263da627cd8",
+  "baseline_receipt_sha256": "0c09e0e93bc607456584406699e5862ca9854d61800df1fcaa6ae27b293d61e1",
+  "baseline_seconds_external": 87.20992660010234,
+  "baseline_source_commit": "f792857e71f309987683cd5cd016429fff0e4775",
+  "baseline_states": {
+    "analytic": {
+      "flagged": false
+    },
+    "arrival_orientation": {
+      "flagged": false,
+      "pitch_difference_rad": 1.1102230246251565e-16,
+      "yaw_difference_rad": 0.0
+    },
+    "bounds": {
+      "flagged": false,
+      "pose_count": 18
+    },
+    "camera": {
+      "center_missed": [],
+      "declared_architecture": [],
+      "flagged": false,
+      "near_fraction_max": 0.0
+    },
+    "capsule": {
+      "flagged": false,
+      "height_skipped": 4,
+      "lower_approach_hits": [
+        17,
+        38,
+        66,
+        74
+      ],
+      "other_horizontal_hits": [],
+      "station_hits": []
+    },
+    "poses-dynamic": {
+      "flagged": false,
+      "retained_poses": 56
+    },
+    "poses-static": {
+      "flagged": false,
+      "retained_poses": 18
+    },
+    "reexport": {
+      "flagged": null,
+      "not_run": "No Blender/exporter supplied"
+    },
+    "shapes": {
+      "distinct": 15,
+      "flagged": false
+    },
+    "spike": {
+      "flagged": null,
+      "not_run": "No explicit advisory spike script supplied"
+    }
+  },
+  "candidate": "e05219",
+  "candidate_commit": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
+  "common_report_hashes_equal": true,
+  "focus_sha256": "fc2c38d937f872296081e9ed5d58d28a8e3f35b2b1ae31880001de74188b9ca5",
+  "game_qa_passed": false,
+  "identical_report_count": 17,
+  "identical_states_count": 10,
+  "input_files": {
+    "blend": {
+      "sha256": "423d8df1f3d5b950ae82b9a41e089f82ad3f46f27ddd5606571a71eafdbbfbf2",
+      "size": 2170962
+    },
+    "glb": {
+      "sha256": "15fcc25661b048f0bdd9321727016524ff714eea112d46329f51404e5d7cac46",
+      "size": 13940872
+    },
+    "plan": {
+      "sha256": "3001f9337e012a32706a2601f85a224c617d960db05dd8c5a47293ca0758f012",
+      "size": 19620
+    },
+    "recipe": {
+      "sha256": "cf9d16a9300c32a60840b1c7e77399e378d94d26c8dedb9f06774b8c44648c9c",
+      "size": 46151
+    }
+  },
+  "optional_only_seconds": {
+    "coplanar": 1.2725176999811083,
+    "view-feet": 0.2681661999085918
+  },
+  "optional_orchestrator_sha256": "01e0dab9e4a4dc12f9c0d892b467cedcf9a64c532fe6be6a9548a24daf7ff4fa",
+  "optional_receipt_sha256": "1ffee83cb6e6a19abaf04cb7587719e78eda79ec9b6cb3435964039e42c5fa5c",
+  "optional_report_sha256": {
+    "coplanar.json": "d5deec16cae2de269ffc755e8a9921331fed9df1a043d2b269907bcce74c71b0",
+    "coplanar.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coplanar.stdout.log": "42e2704cc26b88b979150dea3981f6206a1ced516ac27a1228a4df26e7267abb",
+    "view-feet-contract.json": "13c31b47099a5d78c54cda263163ecc250ae717933d4e91bea4f924f329b5191",
+    "view-feet.json": "0fc53ce1a8f3019a951b1f4e404f804b3e40e8655b0beab3fecd7882492a5945",
+    "view-feet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "view-feet.stdout.log": "ce84bb619976e4d7f5f62882b78750cc50f7d142c8bc1de55faaae74b6b6ac85"
+  },
+  "optional_states": {
+    "coplanar": {
+      "advisory_only": true,
+      "flagged": null,
+      "limitation": "Intra-mesh local axis-aligned near-coplanar triangles only; positive areas summed per pair, not union. Opposite contact may be intentional. Not native z-fighting or artistic approval.",
+      "meshes": {
+        "SerieArmoire5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 0.6579920499359122,
+          "opposite_facing_pairs": 84,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        },
+        "SerieAtelier5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 1.2241144938127235,
+          "opposite_facing_pairs": 637,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        },
+        "SerieChevalet5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 0.05094696055495879,
+          "opposite_facing_pairs": 220,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        },
+        "SerieDemo5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 2.2131287442448646,
+          "opposite_facing_pairs": 997,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        },
+        "SerieExpo5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 0.3199815400454101,
+          "opposite_facing_pairs": 598,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        },
+        "SerieRepas5219_0": {
+          "opposite_facing_area_sum_m2_nonunion": 0.23349920698659424,
+          "opposite_facing_pairs": 94,
+          "same_facing_area_sum_m2_nonunion": 0,
+          "same_facing_pairs": 0
+        }
+      },
+      "same_facing_pairs": 0,
+      "status": "completed"
+    },
+    "view-feet": {
+      "advisory_only": true,
+      "flagged": null,
+      "limitation": "Static embedded local GLB surfaces, Y up. Absolute normal used for two-sided ray diagnostic; edge ties conservative. No native collision masks/transforms/dynamics, no solid containment, path or framing certification. No bypass for elevated views. A warning needs native review; no-warning does not approve.",
+      "status": "completed",
+      "views": 31,
+      "warning_count": 0,
+      "warning_views": [],
+      "warnings": {}
+    }
+  },
+  "publication_allowed": false,
+  "same_report_sha256": {
+    "analytic.json": "6d96ea20e4b28ac1bdd1454c15652f24f699ce6d888f530d6acea0b796005e91",
+    "bounds.json": "e718f4a29beba574172e40ee1c6b63c3e33782ce75f148804fb5ab98d0b65454",
+    "camera-contract.json": "21344cf9ac485510a5774251e07bee01fa7219b6708b59f73e7c65f62a083cc4",
+    "camera.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "camera.stdout.log": "07c073abab56c5f17472b890b0eb5c2c087d136a783b8a568b0075b3a52a5733",
+    "capsule-contract.json": "b7c2fe3667ca40ae7effb8893dc5af3d5e43db089c635513a16bb315ba31f8b5",
+    "capsule.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.stdout.log": "78e6e8872132bf9a19cbc254fcfb10f816742a7f3da5235f5dd188cd7e1d29a8",
+    "poses-dynamic-contract.json": "6b8752f431a671846c6cb5b7389c207d369f8c9854e296983fec4f8bf862bdcf",
+    "poses-dynamic.json": "903a25a02eb184d307005cf63b80c17bbc28917ce768656a043b58379ca9589f",
+    "poses-dynamic.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poses-dynamic.stdout.log": "3402d53cb529a5c69b590904653897edad5226aa60cb39e655999820e69b430f",
+    "poses-static-contract.json": "9b657c12e1e30ef25bd13ff5fd4eae2e6c48f54e7d26428c2a70ff3228f60731",
+    "poses-static.json": "689b047e59db1b61f5666aac5ef16f741f915a9be695ebd8d037bb58b1cad813",
+    "poses-static.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poses-static.stdout.log": "8ebbf86fb0ee72a6feb7b733536694ffeba7bd3a02348f3155bee4cb7bc0e726",
+    "shapes.json": "8b858ecf49515b3e4d9eaab8fddb689876996bca7b9876c355ef738af73418cd"
+  },
+  "schema": "aincrad.prevol-recette-optional-evidence/1",
+  "scope": "One real candidate, Windows Python CPU only; no Blender/reexport, GPU/native QA, no acceptance. Times local; no new native gate. Unit and synthetic CLI 13/13 on pinned toolkit.",
+  "toolkit_commit": "ea3430b1846ec977cd40ea4dd2a68f56dcd08ba6",
+  "tools": {
+    "camera_diagnostic.py": "e07f14b0e8223192f9e17c05f65953d59cb1a3af6e5dd19e78ef9a078747310c",
+    "capsule_route.py": "a9c221ffe5fbf0d2bdac6181c25f5c8beef5f8ffb8939aaae80e656cd7d56713",
+    "coplanar_axis_probe.py": "e68914e010b963004f825ca477c6d4a37aba8caea979d1ce779aae67dd86596a",
+    "interior_audit.py": "fcadda5d11bdcaa3b1d654b7aaf9d849d1c18c5aca0ae1d76ab94a1ae8a72255",
+    "mesh_intersections.py": "421c8aa27a1321990a167e187c3888eef8074ac811bb7e73e632c9a3a9e5a05b",
+    "mesh_support_gap.py": "cf1192c276b81f398d0c9e2be121637a701a5320c15269da18060ff058d4c163",
+    "orchestrator": "01e0dab9e4a4dc12f9c0d892b467cedcf9a64c532fe6be6a9548a24daf7ff4fa",
+    "posed_audit": "e2a7d150cd50f920d0d74927fca43fd47446fa28dbc35249d78ecea4ddabdd91",
+    "scene_assets.py": "9e21957c74ae06e58831b0ff25cf933305aecc93120066c8550d2e846c8b025f",
+    "view_feet_diagnostic.py": "aa8bebb1fa436b24b398b35afe5ef65981c525e9ffc04ed7dff56f24f17a2944"
+  },
+  "visual_qa_passed": false
+}

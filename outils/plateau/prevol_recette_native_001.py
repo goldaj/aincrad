@@ -292,6 +292,145 @@ def check_json_file(path,asset_sha,plan_sha=None):
     return report
 
 
+
+# Optional diagnostics have their own status, never a native or publication gate.
+def identity_meshes(g,names):
+    """Refuse ambiguous/unbaked GLB node transforms for local-axis diagnostics.
+
+    One mesh per named node, one active root occurrence, no parent, no
+    animation, skin, weights, transform-bearing extensions or morph targets.
+    Explicit identity TRS/matrix is permitted without tolerance.
+    """
+    doc=g.document
+    if doc.get("animations") or doc.get("skins"):raise ValueError("Optional diagnostics require static unskinned geometry")
+    nodes=doc.get("nodes",[]);meshes=doc.get("meshes",[]);scenes=doc.get("scenes",[])
+    if not all(isinstance(v,list) and all(isinstance(x,dict) for x in v) for v in (nodes,meshes,scenes)):
+        raise ValueError("Invalid GLB scene arrays")
+    active=doc.get("scene",0)
+    if type(active) is not int or not 0<=active<len(scenes):raise ValueError("No unambiguous active GLB scene")
+    roots=scenes[active].get("nodes",[])
+    if not isinstance(roots,list) or any(type(i) is not int or not 0<=i<len(nodes) for i in roots):raise ValueError("Invalid scene roots")
+    if any(not isinstance(n.get("children",[]),list) or any(type(i) is not int or not 0<=i<len(nodes) for i in n.get("children",[])) for n in nodes):raise ValueError("Invalid node children")
+    ident={"translation":(0,0,0),"rotation":(0,0,0,1),"scale":(1,1,1),
+           "matrix":(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)}
+    for name in names:
+        ids=[i for i,m in enumerate(meshes) if m.get("name")==name]
+        if len(ids)!=1:raise ValueError("Unknown or ambiguous mesh "+name)
+        who=[i for i,n in enumerate(nodes) if n.get("mesh")==ids[0]]
+        if len(who)!=1:raise ValueError("Expected one baked node for "+name)
+        i=who[0];node=nodes[i]
+        if roots.count(i)!=1 or any(i in n.get("children",[]) for n in nodes):
+            raise ValueError("Expected one unparented active root for "+name)
+        if node.get("children") or any(k in node for k in ("skin","weights","extensions")) or any(k in meshes[ids[0]] for k in ("weights","extensions")) or any(pr.get("targets") or pr.get("extensions") for pr in meshes[ids[0]].get("primitives",[])):
+            raise ValueError("Unsupported node/mesh transform or deformation for "+name)
+        if "matrix" in node and any(k in node for k in ("translation","rotation","scale")):
+            raise ValueError("Conflicting GLB transform for "+name)
+        for k,v in ident.items():
+            if k in node and vec(node[k],len(v))!=v:raise ValueError("Nonidentity GLB "+k+" for "+name)
+
+
+FOOT_PARAMETERS={"radius":RADIUS,"height":HEIGHT,"eye_height":1.67,
+                 "eye_support_tolerance":.23,"foot_ray_half":.128,
+                 "head_ray":.133,"max_downward":30,
+                 "minimum_eye_normal_y":.75,"minimum_foot_normal_y":.661,
+                 "capsule_lift":.023,"grid_cell":.55}
+COPLANAR_PARAMETERS={"plane_eps":1e-6,"min_area":1e-6,
+                     "max_pairs":2000000,"max_plane_pairs":5000000}
+
+
+def view_feet_contract(p,g):
+    identity_meshes(g,["Appuis_0"])
+    if "Appuis_0" in p["series"]:raise ValueError("Collision mesh must not be instanced in plan")
+    views=[{"id":name,"eye":vec(v,8)[:3]} for name,v in sorted(p["vues"].items())]
+    if not views:raise ValueError("No authored views")
+    return {"schema":"view-feet-diagnostic/1","collision_meshes":["Appuis_0"],**FOOT_PARAMETERS,"views":views}
+
+
+def view_feet_summary(report,contract,contract_sha,asset_sha):
+    if (report.get("schema")!="view-feet-diagnostic/1" or report.get("asset_sha256")!=asset_sha or
+            report.get("contract_sha256")!=contract_sha or report.get("parameters")!=FOOT_PARAMETERS or
+            report.get("collision_meshes")!=contract["collision_meshes"]):
+        raise ValueError("View-feet report identity/contract mismatch")
+    goals={v["id"]:tuple(v["eye"]) for v in contract["views"]}
+    views=report["views"]
+    if set(views)!=set(goals):raise ValueError("View-feet report coverage mismatch")
+    warnings={}
+    for name,v in views.items():
+        if vec(v["eye"],3)!=goals[name]:raise ValueError("View-feet report eye mismatch")
+        items=v["warnings"]
+        if not isinstance(items,list) or any(not isinstance(x,str) or not x for x in items) or len(items)!=len(set(items)):
+            raise ValueError("Invalid warning codes")
+        if items:warnings[name]=items
+    listed=report["warning_views"]
+    if not isinstance(listed,list) or any(not isinstance(x,str) for x in listed) or sorted(listed)!=sorted(warnings):raise ValueError("View-feet warning summary mismatch")
+    if not isinstance(report["limitation"],str) or not report["limitation"]:raise ValueError("Missing view-feet limitation")
+    return {"views":len(goals),"warnings":warnings,"warning_count":sum(map(len,warnings.values())),
+            "warning_views":sorted(warnings),"limitation":report["limitation"]}
+
+
+def coplanar_summary(report,names,asset_sha):
+    if (report.get("schema")!="coplanar-axis-probe/1" or report.get("glb_sha256")!=asset_sha or
+            report.get("parameters")!=COPLANAR_PARAMETERS or set(report["meshes"])!=set(names)):
+        raise ValueError("Coplanar report identity/selection mismatch")
+    results={}
+    for name,v in report["meshes"].items():
+        w=v["warnings"]
+        if not isinstance(w,list) or type(v["warning_count"]) is not int or len(w)!=v["warning_count"]:
+            raise ValueError("Coplanar warning count mismatch")
+        areas={True:[],False:[]}
+        for item in w:
+            facing=item["same_facing"];area=item["area_m2"]
+            if type(facing) is not bool or type(area) not in (int,float) or not math.isfinite(area) or area<=0:
+                raise ValueError("Invalid coplanar witness")
+            areas[facing].append(area)
+        if not math.isclose(sum(areas[True])+sum(areas[False]),v["positive_area_sum_m2_nonunion"],rel_tol=1e-9,abs_tol=1e-12):
+            raise ValueError("Coplanar area summary mismatch")
+        results[name]={"same_facing_pairs":len(areas[True]),"opposite_facing_pairs":len(areas[False]),
+                       "same_facing_area_sum_m2_nonunion":sum(areas[True]),"opposite_facing_area_sum_m2_nonunion":sum(areas[False])}
+    return {"meshes":results,"same_facing_pairs":sum(v["same_facing_pairs"] for v in results.values()),
+            "limitation":"Intra-mesh local axis-aligned near-coplanar triangles only; positive areas summed per pair, not union. Opposite contact may be intentional. Not native z-fighting or artistic approval."}
+
+
+def optional_advisories(a,tool,p,glb,files,asset_sha,out,tools,states,runlog):
+    # No extra default states or commands: historical unrequested path intact.
+    names=getattr(a,"coplanar_mesh",None) or []
+    jobs=[]
+    if getattr(a,"foot_diagnostic",False):
+        jobs.append(("view-feet",("view_feet_diagnostic.py","mesh_support_gap.py")))
+    if names:jobs.append(("coplanar",("coplanar_axis_probe.py",)))
+    for kind,dependencies in jobs:
+        state={"flagged":None,"advisory_only":True,"status":"not_run"}
+        states[kind]=state
+        try:
+            # Hash optional and indirect common modules exactly; fail visibly
+            # if a concurrently edited toolkit changes during the call.
+            deps=dependencies+("scene_assets.py","mesh_intersections.py","interior_audit.py")
+            pinned={n:sha(tool/n) for n in deps}
+            if any(n in tools and tools[n]!=h for n,h in pinned.items()):
+                raise ValueError("Toolkit dependency changed before optional diagnostic")
+            tools.update(pinned)
+            result=out/f"{kind}.json"
+            if kind=="view-feet":
+                cfg=view_feet_contract(p,glb);contract=out/"view-feet-contract.json";write(contract,cfg)
+                cmd=[sys.executable,tool/dependencies[0],files["glb"],contract,"--out",result]
+            else:
+                if len(names)>24 or len(names)!=len(set(names)) or any(not isinstance(n,str) or not n or n.startswith("-") for n in names):
+                    raise ValueError("Select 1–24 different exact mesh names")
+                identity_meshes(glb,names)
+                cmd=[sys.executable,tool/dependencies[0],files["glb"],"--out",result]
+                for n in names:cmd+=["--mesh",n]
+                for k,v in COPLANAR_PARAMETERS.items():cmd+=["--"+k.replace("_","-"),str(v)]
+            runlog[kind]=run_tool(cmd,out,kind)
+            if runlog[kind]["returncode"]!=0:raise ValueError("Diagnostic returned nonzero; see separate logs")
+            if any(sha(tool/n)!=h for n,h in pinned.items()):raise ValueError("Toolkit changed during optional diagnostic")
+            report=read(result)
+            summary=(view_feet_summary(report,cfg,sha(contract),asset_sha) if kind=="view-feet" else coplanar_summary(report,names,asset_sha))
+            state.update(status="completed",**summary)
+        except (OSError,ValueError,TypeError,KeyError,IndexError) as e:
+            # An optional diagnostic failure must be visible and must not hide
+            # standard preflight results or falsely imply a passed check.
+            state.update(status="unavailable",reason=str(e))
+
 def do_work(a):
     files,p=paths(a.stage,a.key);out=unique_output(a.stage,a.sortie);a._output_created=True
     before={n:{"sha256":sha(f),"size":f.stat().st_size} for n,f in files.items()}
@@ -345,6 +484,7 @@ def do_work(a):
         exact=reexport/f"jeu/art/interieurs_001/{a.key}.glb"
         states["reexport"]={"flagged":runlog["reexport"]["returncode"]!=0 or not exact.is_file() or sha(exact)!=asset_sha,"sha256":sha(exact) if exact.is_file() else None}
     else:states["reexport"]={"flagged":None,"not_run":"No Blender/exporter supplied"}
+    optional_advisories(a,tool,p,glb,files,asset_sha,out,tools,states,runlog)
     after={n:{"sha256":sha(f),"size":f.stat().st_size} for n,f in files.items()}
     if before!=after:raise ValueError("Candidate changed during preflight")
     reports={str(f.relative_to(out)):sha(f) for f in sorted(out.rglob("*")) if f.is_file()}
@@ -362,10 +502,19 @@ def main():
     parser.add_argument("--reference",type=Path,action="append");parser.add_argument("--decorative",action="append")
     parser.add_argument("--blender",type=Path);parser.add_argument("--exporter",type=Path)
     parser.add_argument("--spike-audit",type=Path,help="Explicit optional compatible fan heuristic script")
+    parser.add_argument("--foot-diagnostic",action="store_true",help="Optional baked Appuis camera/support/capsule advisory; all views, no native bypass")
+    parser.add_argument("--coplanar-mesh",action="append",help="Optional exact mesh name for local-axis coplanar advisory (repeat; 1–24; fixed budgets)")
     a=parser.parse_args()
     if bool(a.blender)!=bool(a.exporter):parser.error("--blender and --exporter required together")
     try:
-        r=do_work(a);print(json.dumps({"candidate":a.key,"flags":[k for k,v in r["states"].items() if v["flagged"] is True],"native_qa":False,"receipt":str(a.sortie/"receipt.json")},ensure_ascii=False));return 0
+        r=do_work(a)
+        brief={"candidate":a.key,"flags":[k for k,v in r["states"].items() if v["flagged"] is True],"native_qa":False,"receipt":str(a.sortie/"receipt.json")}
+        advisory={k:{"status":v["status"],**({"reason":v["reason"]} if "reason" in v else {}),
+                      **({"warning_count":v["warning_count"]} if "warning_count" in v else {}),
+                      **({"same_facing_pairs":v["same_facing_pairs"]} if "same_facing_pairs" in v else {})}
+                  for k,v in r["states"].items() if k in ("view-feet","coplanar")}
+        if advisory:brief["optional_advisories"]=advisory
+        print(json.dumps(brief,ensure_ascii=False));return 0
     except (OSError,ValueError,TypeError,KeyError,IndexError) as e:
         if getattr(a,"_output_created",False):
             write(a.sortie/"failure.json",{"schema":SCHEMA,"candidate":a.key,"error":str(e),"advisory_only":True,"game_qa_passed":False,"visual_qa_passed":False,"publication_allowed":False})
