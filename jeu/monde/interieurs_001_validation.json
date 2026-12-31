@@ -629,6 +629,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-pas-sûrs-e00190--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "61c98804d5801429abbfbc01a54e4889e5a27bd0bc23e12f0a8c2d2e797084c8"
+    },
+    "E00194": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00194.glb": "88238e3fecee8fea43141308a9edb3b296db2a86f4018ee7da425fdaf764d9af"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-gardiens-des-fontaines-e00194--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "70e4b482fcc4a21f49d58b5324e73dfe3146236d370f767fa3b3ee13141469c1"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
