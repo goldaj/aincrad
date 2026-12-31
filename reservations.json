@@ -2092,11 +2092,19 @@
           "pin": "62d4d3dd301815f9eb88b5ae1b3a5c4684330ba6",
           "reason": "V8 logis et portrait domestique corriges apres refus V6, 5/5 aveugle CPU, prevol exact, nouveau natif requis",
           "utc_ns": 1798733621780579100
+        },
+        {
+          "nonce": "467de25a8b1e46cba917761c209cec9e",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "47da2b46a40a026ddc231fa5c0bdba5722d0c750",
+          "reason": "Candidate exact 62d4d3dd301815f9eb88b5ae1b3a5c4684330ba6: 583/583 native, 52/52 images,185.53m, review favorable dd45ebc0, regression R3 230/230; main et branche integration identiques et quatre artefacts exacts",
+          "utc_ns": 1798734473813330700
         }
       ],
       "owner": "atelier-potions",
-      "pin": "62d4d3dd301815f9eb88b5ae1b3a5c4684330ba6",
-      "status": "candidate"
+      "pin": "47da2b46a40a026ddc231fa5c0bdba5722d0c750",
+      "status": "merged"
     },
     "l0224": {
       "history": [
