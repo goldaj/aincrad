@@ -1385,11 +1385,19 @@
           "pin": "d01ea84adb1392be08501e899c5384852d3918ff",
           "reason": "V6 local desk coplanarity fixed after 15 CPU views; 27/28 mesh accessors unchanged, plan exact, native QA pending",
           "utc_ns": 1798726375270176400
+        },
+        {
+          "nonce": "e2cd3fd062b34d64aaf5cab97fa56c24",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "c89bf1c5dd435f3043051a899daa3d256c5b7371",
+          "reason": "V6 native favorable 675 controles 64 vues; blobs GLB/plan verifies identiques au candidat d01ea84a, publication main/dot.",
+          "utc_ns": 1798727375006042600
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "d01ea84adb1392be08501e899c5384852d3918ff",
-      "status": "candidate"
+      "pin": "c89bf1c5dd435f3043051a899daa3d256c5b7371",
+      "status": "merged"
     },
     "e00224": {
       "history": [
