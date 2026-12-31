@@ -1,0 +1,256 @@
+{
+  "tag": "e00068-secondary-ray",
+  "plan_id": 100068,
+  "plan_sha256": "c4ae2a933e0dc1819ba5aa3897512b6b3f533ba5d10e303814707099959a0f97",
+  "glb_sha256": "3ee6db2af997fe839f0798e93a469769ea310e0d54b545d80af8a60e985cc720",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 55,
+  "visible_triangles_instanced": 119730,
+  "setup_s": 0.6417858150002758,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "secondaire",
+      "plan_pose": [
+        -5.72,
+        1.67,
+        -6.79,
+        -7.02,
+        1.8,
+        -6.79,
+        65,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 0.08954980969429016,
+          "mesh": "SerieFourneau_0__0"
+        },
+        "mesh_hits": {
+          "SerieFourneau_0__0": 17,
+          "Pans_0__0": 4,
+          "SerieCroiseeManger01Clos_0__0": 4
+        },
+        "hits_lt_0_2m": 3,
+        "hits_lt_0_5m": 15,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 0.6532817482948303,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 0.27142471075057983,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 0.23525428771972656,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 0.271424800157547,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 0.6532818675041199,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 3.4406018257141113,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 0.2558766007423401,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 0.2187095731496811,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 0.2558765709400177,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 2.6656124591827393,
+            "mesh": "SerieCroiseeManger01Clos_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 3.4670004844665527,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 0.2523878812789917,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 0.08954980969429016,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 0.2523878514766693,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 2.978158473968506,
+            "mesh": "SerieCroiseeManger01Clos_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.620539426803589,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 0.2624014616012573,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 0.09474658966064453,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 0.26240143179893494,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 3.0307958126068115,
+            "mesh": "SerieCroiseeManger01Clos_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.9050605297088623,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 0.28544625639915466,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 0.10572021454572678,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 0.2854461669921875,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 3.1834914684295654,
+            "mesh": "SerieCroiseeManger01Clos_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}

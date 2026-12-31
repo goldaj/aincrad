@@ -1,0 +1,256 @@
+{
+  "tag": "e00064-tri-ray-confirm",
+  "plan_id": 100064,
+  "plan_sha256": "58f33e4787ac336cfacb73588996534645aea17f144dd1eef265d3821a3386b1",
+  "glb_sha256": "fe0a428c5d13ca9f1d9ad341bd79962f6a2541f7fa05e2f30c92b3e3641ee275",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 45,
+  "series_transform_verified": 45,
+  "max_native_transform_error_m": 5.364418029785156e-07,
+  "visible_triangles_instanced": 55727,
+  "setup_s": 0.49242247399979533,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "metier",
+      "plan_pose": [
+        -2.65,
+        1.67,
+        -2.61,
+        -3.89,
+        1.38,
+        -2.61,
+        62,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 0.9191503524780273,
+          "mesh": "SerieTrieur_0__0"
+        },
+        "mesh_hits": {
+          "SerieTrieur_0__0": 25
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 1.7125778198242188,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.4135791063308716,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.1489957571029663,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.4135794639587402,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.7125780582427979,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.2295116186141968,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.0603886842727661,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 0.979243278503418,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.060388445854187,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.229511022567749,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 1.4049268960952759,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 1.1799042224884033,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 0.9191503524780273,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 1.170151948928833,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.4049263000488281,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 1.635169506072998,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 1.3241021633148193,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 0.8950166702270508,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 1.3241022825241089,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 1.6351701021194458,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 1.1313021183013916,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 0.9604413509368896,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 0.8962786793708801,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 0.9604412317276001,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 1.1313016414642334,
+            "mesh": "SerieTrieur_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}

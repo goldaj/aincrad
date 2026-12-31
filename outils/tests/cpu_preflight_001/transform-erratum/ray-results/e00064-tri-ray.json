@@ -1,0 +1,254 @@
+{
+  "tag": "e00064-tri-ray",
+  "plan_id": 100064,
+  "plan_sha256": "58f33e4787ac336cfacb73588996534645aea17f144dd1eef265d3821a3386b1",
+  "glb_sha256": "fe0a428c5d13ca9f1d9ad341bd79962f6a2541f7fa05e2f30c92b3e3641ee275",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 45,
+  "visible_triangles_instanced": 55727,
+  "setup_s": 0.5391883769998458,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "metier",
+      "plan_pose": [
+        -2.65,
+        1.67,
+        -2.61,
+        -3.89,
+        1.38,
+        -2.61,
+        62,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 0.04621421545743942,
+          "mesh": "SerieTrieur_0__0"
+        },
+        "mesh_hits": {
+          "SerieTrieur_0__0": 25
+        },
+        "hits_lt_0_2m": 25,
+        "hits_lt_0_5m": 25,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 0.07291937619447708,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 0.0619063675403595,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 0.057770680636167526,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 0.0619063675403595,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 0.07291937619447708,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 0.06547687202692032,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 0.054534219205379486,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 0.050361040979623795,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 0.05453421175479889,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 0.06547686457633972,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 0.06079002842307091,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 0.050256069749593735,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 0.04621421545743942,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 0.050256069749593735,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 0.060790035873651505,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 0.05850774794816971,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 0.048729799687862396,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 0.045000799000263214,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 0.048729799687862396,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 0.05850775167346001,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 0.05818118155002594,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 0.04939407482743263,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 0.04609428718686104,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 0.04939407482743263,
+            "mesh": "SerieTrieur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 0.05818118527531624,
+            "mesh": "SerieTrieur_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}

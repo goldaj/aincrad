@@ -1,0 +1,257 @@
+{
+  "tag": "e00036-secondary-ray",
+  "plan_id": 100036,
+  "plan_sha256": "be79e7077a36fe807f16ac1181ede98c58bf22a5befe22455ebb4bf0c974686d",
+  "glb_sha256": "2695469d13a67a1e0593b7fa5f57bb3492cbb85b6a4d0f773ddc38ed94403eec",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 47,
+  "visible_lots": 46,
+  "collider_lots_hidden": 1,
+  "visible_instances": 63,
+  "visible_triangles_instanced": 92220,
+  "setup_s": 0.5500773139997364,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "secondaire",
+      "plan_pose": [
+        -5.6,
+        9.422975769,
+        -3.36,
+        -5.8,
+        8.752975768999999,
+        -1.68,
+        64,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 0.682386577129364,
+          "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 1,
+          "SerieMVd28949041265b3cbdd33_0__0": 16,
+          "Pans_0__0": 6,
+          "SerieCroiseePapF2B_0__0": 2
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.863312005996704,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 0.9557805061340332,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 0.9512050151824951,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.1017402410507202,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.4160245656967163,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 0.9151616096496582,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 0.799606204032898,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 0.7806501984596252,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 0.9073973298072815,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.179731845855713,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 0.8196487426757812,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 0.7065234780311584,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 0.682386577129364,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 0.7917705774307251,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.0301402807235718,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.7863407135009766,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 3.3411688804626465,
+            "mesh": "SerieCroiseePapF2B_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 3.1645820140838623,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 1.7900292873382568,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 1.2158535718917847,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.673469305038452,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 3.2985947132110596,
+            "mesh": "SerieCroiseePapF2B_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 3.148768424987793,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 3.557311534881592,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 3.1671600341796875,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "tag": "e00036-secondary-ray",
+  "plan_id": 100036,
+  "plan_sha256": "be79e7077a36fe807f16ac1181ede98c58bf22a5befe22455ebb4bf0c974686d",
+  "glb_sha256": "2695469d13a67a1e0593b7fa5f57bb3492cbb85b6a4d0f773ddc38ed94403eec",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 47,
+  "visible_lots": 46,
+  "collider_lots_hidden": 1,
+  "visible_instances": 63,
+  "series_transform_verified": 63,
+  "max_native_transform_error_m": 1.1680077279964342e-06,
+  "visible_triangles_instanced": 92220,
+  "setup_s": 0.5263887290002458,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "secondaire",
+      "plan_pose": [
+        -5.6,
+        9.422975769,
+        -3.36,
+        -5.8,
+        8.752975768999999,
+        -1.68,
+        64,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 0.9735468626022339,
+          "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 2,
+          "SerieMVd28949041265b3cbdd33_0__0": 13,
+          "Boiseries_0__0": 2,
+          "Pans_0__0": 6,
+          "SerieCroiseePapF2B_0__0": 2
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.863312005996704,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.3502295017242432,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.3570642471313477,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.6734992265701294,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 2.863312244415283,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.3164719343185425,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.129602313041687,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.1137373447418213,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.5699247121810913,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 3.032531976699829,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 1.1579164266586304,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 0.998104453086853,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 0.9735468626022339,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 3.8369452953338623,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 3.0318551063537598,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 1.1023762226104736,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 0.9361373782157898,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 0.9131143689155579,
+            "mesh": "SerieMVd28949041265b3cbdd33_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 3.634260892868042,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 3.0508711338043213,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.5956368446350098,
+            "mesh": "SerieCroiseePapF2B_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 3.4003615379333496,
+            "mesh": "SerieCroiseePapF2B_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 3.148768424987793,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 3.557311534881592,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 3.1671600341796875,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}

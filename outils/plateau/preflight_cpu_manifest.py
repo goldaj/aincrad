@@ -35,7 +35,7 @@ def verify_entry(root,e):
  if not views:raise ValueError('no views')
  return glb,plan,views
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=P,required=True);p.add_argument('--source',type=P,required=True);p.add_argument('--out',type=P,required=True);p.add_argument('--mode',choices=('fast','detail'),default='fast');p.add_argument('--threads',type=int,default=6);p.add_argument('--seed',type=int,default=42);p.add_argument('--blender',default='blender');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=P,required=True);p.add_argument('--source',type=P,required=True);p.add_argument('--out',type=P,required=True);p.add_argument('--mode',choices=('fast','detail'),default='fast');p.add_argument('--threads',type=int,default=6);p.add_argument('--seed',type=int,default=42);p.add_argument('--rays-only',action='store_true');p.add_argument('--blender',default='blender');a=p.parse_args()
  root=a.source.resolve(strict=True);out=a.out.resolve();assert not out.exists() and not out.is_relative_to(root) and 1<=a.threads<=8
  m=json.loads(a.manifest.read_bytes());assert m['format']==SCHEMA and m['entries'] and len(m['entries'])<=128
  assert len({e['tag'] for e in m['entries']})==len(m['entries'])
@@ -43,14 +43,18 @@ def main():
  for e in m['entries']:
   glb,plan,views=verify_entry(root,e);dst=out/e['tag'];dst.mkdir()
   camera=dst/'cameras.json';camera.write_text(json.dumps(views,indent=2))
-  env=os.environ.copy();env.update(A1_RENDER_W=str(w),A1_RENDER_H=str(h),A1_RENDER_SAMPLES=str(samples),A1_RENDER_THREADS=str(a.threads),A1_RENDER_SEED=str(a.seed))
+  env=os.environ.copy();env.update(A1_RENDER_W=str(w),A1_RENDER_H=str(h),A1_RENDER_SAMPLES=str(samples),A1_RENDER_THREADS=str(a.threads),A1_RENDER_SEED=str(a.seed),A1_RAYS_ONLY='1' if a.rays_only else '0')
   q=subprocess.run([a.blender,'--background','--factory-startup','--threads',str(a.threads),'--python-exit-code','17','--python',str(P(__file__).with_name('render_cpu_preflight.py')),'--',str(glb),str(plan),str(dst),e['tag'],'--poses='+str(camera),*views],env=env,capture_output=True,timeout=180*len(views))
   (dst/'render.log').write_bytes(q.stdout+q.stderr)
   if q.returncode:raise RuntimeError('render failed: '+e['tag'])
   r=json.loads((dst/(e['tag']+'.json')).read_text())
+  assert r['series_transform_verified']==r['visible_instances'] and r['max_native_transform_error_m']<2e-5, 'unverified native series transforms'
   assert r['plan_sha256']==e['plan_sha256'] and r['glb_sha256']==e['glb_sha256'] and r['resolution']==[w,h] and r['samples']==samples and r['device']=='Cycles CPU'
   assert [x['name'] for x in r['views']]==list(views)
   for v in r['views']:
-   assert v['plan_pose']==views[v['name']] and sha(under(dst,v['image']))==v['sha256']
-  print(e['tag'],len(r['views']),round(sum(v['seconds'] for v in r['views']),3),flush=True)
+   assert v['plan_pose']==views[v['name']]
+   if a.rays_only:
+    rd=v['ray_diagnostic'];assert len(rd['rays'])==25 and sum(rd['mesh_hits'].values())==25
+   else:assert sha(under(dst,v['image']))==v['sha256']
+  print(e['tag'],len(r['views']),('rays-only' if a.rays_only else round(sum(v['seconds'] for v in r['views']),3)),flush=True)
 if __name__=='__main__':main()

@@ -1,3 +1,9 @@
+# ⚠ ERRATUM — anciennes images invalidées pour décision
+
+Le commit 89edd51c contenait un défaut de proxy : l'import glTF Blender crée les objets en mode QUATERNION ; l'affectation de rotation_euler ne changeait donc **pas** la matrice monde. Les instances de série à angle non nul étaient mal tournées. Les images, rôles, signaux, bruit et recommandations de cadrage de ce premier lot sont **annulés pour toute décision**, même si la différence de vue paraît plausible. Les mesures de disponibilité Godot, identités SHA de sources et chronométrages descriptifs restent des observations, mais les rendus doivent être refaits avec la matrice corrigée avant utilisation. Ne pas modifier une maison à partir de ces anciens diagnostics.
+
+Lire [ERRATUM transform natif](CPU-PREFLIGHT-TRANSFORM-ERRATUM.md) et les nouvelles preuves avant usage. Les anciens témoins restent conservés pour traçabilité, non pour QA.
+
 # Prévol graphique CPU 001 — cadrage et rôle, pas qualification visuelle
 
 Branche expérimentation. Ne jamais comptabiliser un intérieur comme terminé sur ce seul test.

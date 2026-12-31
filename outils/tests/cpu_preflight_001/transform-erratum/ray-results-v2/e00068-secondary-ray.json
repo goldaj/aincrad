@@ -1,0 +1,257 @@
+{
+  "tag": "e00068-secondary-ray",
+  "plan_id": 100068,
+  "plan_sha256": "c4ae2a933e0dc1819ba5aa3897512b6b3f533ba5d10e303814707099959a0f97",
+  "glb_sha256": "3ee6db2af997fe839f0798e93a469769ea310e0d54b545d80af8a60e985cc720",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 55,
+  "series_transform_verified": 55,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 119730,
+  "setup_s": 0.5039863219999461,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "secondaire",
+      "plan_pose": [
+        -5.72,
+        1.67,
+        -6.79,
+        -7.02,
+        1.8,
+        -6.79,
+        65,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 2.5692501068115234,
+          "mesh": "Pans_0__0"
+        },
+        "mesh_hits": {
+          "SerieFourneau_0__0": 22,
+          "Pans_0__0": 3
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 0.8414058685302734,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 0.7060226798057556,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 0.6547029614448547,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 0.7060226202011108,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 0.8414056301116943,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.3498480319976807,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.1656148433685303,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.5741302967071533,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.165614128112793,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.3498470783233643,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 1.3002876043319702,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 1.1189079284667969,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 2.5692501068115234,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 1.1189076900482178,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.3002873659133911,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 1.7544620037078857,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 1.6918030977249146,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 1.5491042137145996,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 1.691802740097046,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 1.7544618844985962,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.9050605297088623,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 1.8072339296340942,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 1.6758688688278198,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 1.8072335720062256,
+            "mesh": "SerieFourneau_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 3.905060291290283,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    }
+  ]
+}
