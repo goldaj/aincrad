@@ -63,7 +63,7 @@ def rayons_douelles(m):
     for x in (-1.30,1.30):m.taille_douce((x,h*.5,0),(.18,h,.75),BRUN,BOIS,coupe=.03)
     m.bloc((0,h*.53,-.34),(2.65,2.24,.06),VERT,BOIS)
     for y in (.22,.96,1.68,2.39):m.taille_douce((0,y,0),(w,.10,.78),CLAIR,BOIS,coupe=.027)
-    for row,y in enumerate((.28,1.02)):
+    for row,y in enumerate((.268,1.008)):
         for j in range(4):
             x=(j-1.5)*.64
             with m.repere(x,y,.045,.11*j):fut(m,.19,.47+.10*(j%2),j+row)
@@ -74,14 +74,14 @@ def rayons_douelles(m):
 def rack_couches(m):
     # Berceaux ajoures et deux niveaux; les futs sont des lots independants ailleurs.
     for x in (-1.25,1.25):
-        for z in (-.39,.39):m.poutre((x,.025,z),(x,1.65,z),.14,BRUN,BOIS)
+        for z in (-.39,.39):m.poutre((x,-.001,z),(x,1.65,z),.14,BRUN,BOIS)
     for y in (.16,.94,1.65):
         m.poutre((-1.37,y,-.44),(1.37,y,-.44),.13,CLAIR,BOIS)
         m.poutre((-1.37,y,.44),(1.37,y,.44),.13,CLAIR,BOIS)
         for x in (-.81,0,.81):m.poutre((x-.19,y,-.44),(x+.19,y,.44),.13,BRUN,BOIS)
     for y in (.25,1.03):
         for j in range(3):
-            with m.repere((j-1)*.86,y,0,.10*(j-1)):fut(m,.31,.64,j,True)
+            with m.repere((j-1)*.86,y-(.025,.026,.028)[j],0,.10*(j-1)):fut(m,.31,.64,j,True)
 def etabli_douelles(m):
     for x in (-1.16,1.16):
         for z in (-.39,.39):m.poutre((x,.025,z),(x,.83,z),.16,BRUN,BOIS)
@@ -93,11 +93,11 @@ def etabli_douelles(m):
         m.courbe([(x+.040*sin(i*pi/12),.972+.058*sin(i*pi/12),-.39+i*.065) for i in range(13)],.042,DOUELLES[j%5],BOIS,6)
     for j in range(3):
         x=.63+j*.10
-        cercle(m,(x,.981,-.07),(1,0,0),(0,0,1),.29-j*.032,.017,FERNOIR,FER,24)
+        cercle(m,(x,.96775,-.07),(1,0,0),(0,0,1),.29-j*.032,.017,FERNOIR,FER,24)
     for j in range(3):
-        x=.37+j*.20;m.poutre((x,.972,.36),(x+.08,.99,.14),.023,FERNOIR,FER);m.poutre((x+.08,.99,.14),(x+.17,1.00,-.05),.040,BRUN,BOIS)
+        x=.37+j*.20;m.poutre((x,.965,.36),(x+.08,.983,.14),.023,FERNOIR,FER);m.poutre((x+.08,.983,.14),(x+.17,.993,-.05),.040,BRUN,BOIS)
     m.bloc((0,.32,0),(2.61,.12,.87),BRUN,BOIS)
-    for j in range(4):m.taille_douce(((j-1.5)*.61,.52,0),(.54,.27,.68),DOUELLES[j%5],BOIS,coupe=.03)
+    for j in range(4):m.taille_douce(((j-1.5)*.61,.514,0),(.54,.27,.68),DOUELLES[j%5],BOIS,coupe=.03)
 def panneau_cercles(m):
     # Cadres de gabarits concentriques et fan de douelles sur support mural.
     for x in (-1.02,1.02):
@@ -105,19 +105,19 @@ def panneau_cercles(m):
         m.poutre((x,.025,.18),(x,.42,0),.14,BRUN,BOIS)
     m.taille_douce((0,1.38,0),(2.43,2.17,.14),BRUN,BOIS,coupe=.045)
     m.bloc((0,1.38,.086),(2.24,2.00,.035),VERT,BOIS)
-    for r in (.19,.32,.46,.59):cercle(m,(-.49,1.41,.136),(1,0,0),(0,1,0),r,.019,LAIT if r<.4 else FERNOIR,FER,28)
+    for r in (.19,.32,.46,.59):cercle(m,(-.49,1.41,.1179),(1,0,0),(0,1,0),r,.019,LAIT if r<.4 else FERNOIR,FER,28)
     for j in range(7):
         a=-.5+j*.16;x=.53+.36*sin(a);z=.142
         m.courbe([(x+.11*sin(i*pi/12+a),.53+i*.124,z) for i in range(13)],.038,DOUELLES[j%5],BOIS,6)
 def comptoir(m):
     for x in (-.76,.76):
-        for z in (-.32,.32):m.poutre((x,.025,z),(x,.76,z),.14,BRUN,BOIS)
+        for z in (-.32,.32):m.poutre((x,-.001,z),(x,.76,z),.14,BRUN,BOIS)
     m.taille_douce((0,.77,0),(1.91,.16,.91),CLAIR,BOIS,coupe=.055)
     m.bloc((0,.34,-.39),(1.8,.60,.08),VERT,BOIS)
     for j in range(3):
-        with m.repere((j-1)*.55,.86,.05,.13*j):fut(m,.19,.41+.04*j,j)
+        with m.repere((j-1)*.55,.848,.05,.13*j):fut(m,.19,.41+.04*j,j)
     for j in range(4):
-        x=-.65+j*.43;m.taille_douce((x,.89,.34),(.31,.045,.14),LIN,BOIS,coupe=.014)
+        x=-.65+j*.43;m.taille_douce((x,.8715,.34),(.31,.045,.14),LIN,BOIS,coupe=.014)
 def lit_cellier(m):
     for x in (-.65,.65):
         for z in (-1.00,1.00):m.taille_douce((x,.39,z),(.14,.78,.14),BRUN,BOIS,coupe=.027)
@@ -164,9 +164,18 @@ def construire():
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,16.076088538,sx),ton=col,lambris=lambris,bois=BRUN)
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,16.076088538,sx),ton=col,lambris=lambris,bois=BRUN)
         for s,j in ((-1,3),(1,1)):mur(d,s*B,(F+R)/2,R-F,ht,y=y,a=s*pi/2,baies=baies(j,2,10.884413804,sz),ton=col,lambris=lambris,bois=BRUN)
+    # Separate finish cap: no collision or historical wall panel change.
+    m=d.lot("Pans");low=H+U-.192;high=H+U-.147;ep=.244
+    for z in (F,R):m.bloc((0,(low+high)*.5,z),(2*B+ep,high-low,ep),"d7cdb5",CHAUX)
+    for x in (-B,B):m.bloc((x,(low+high)*.5,(F+R)*.5),(ep,high-low,R-F-ep),"d7cdb5",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("aeb6a4","c0beaa","b8b2a1","a1ad9e"),module=(.76,.58),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.78,3.78,-8.19,1.53),teinte=BRUN,lames=("a6a18c","b5a68b","908c78","a79c86"))
+    # Sconces moved to solid pilasters; their original lights follow.
+    for i,(dx,dy,z) in enumerate(((-.75,-.125,-9.943),(-.625,0,-9.943))):
+        pose=d.plan["series"]["SerieAppliqueEscalier_0"][i];dz=z-pose[2]
+        pose[:3]=[pose[0]+dx,pose[1]+dy,z]
+        light=d.plan["lumieres"][i];light[:3]=[light[0]+dx,light[1]+dy,light[2]+dz]
     def meuble(n,xyz,a,f,dim,station=None):
         d.serie(n,xyz,a,f);x,y,z=xyz;w,ht,l=dim
         if abs(abs(a)-pi/2)<.01:w,l=l,w
@@ -193,7 +202,9 @@ def construire():
     m=d.lot("TapisVente");tapis(m,0,0,-1.4,2.16,1.78);tapis(m,-4.40,0,-3.38,1.38,2.83);tapis(m,4.40,0,-3.38,1.38,2.83)
     m=d.lot("TapisHaut");tapis(m,-4.39,H,-3.55,3.26,2.49);tapis(m,4.2,H,-3.2,1.16,2.73)
     for y,ceil,poses in ((0,H-.27,((-5.1,-3.20,1.46),(0,-3.18,1.52),(5.1,-3.16,1.49),(-4.5,-5.7,1.37),(4.5,-5.7,1.37),(0,-6.0,1.24))), (H,H+U-.25,((-4.39,-3.55,1.47),(-5.7,-5.73,1.23),(0,-5.05,1.2),(4.7,-3.2,1.10),(4.7,-6.23,1.24)))):
-        for x,z,e in poses:suspension(d,x,z,ceil-.47,ceil,taille=.38,teinte="f7e4bf",niveau=e,rayon=4.8)
+        for x,z,e in poses:
+            if y==H and x==-5.7:x+=.20
+            suspension(d,x,z,ceil-.47,ceil+(.098 if y==H else 0),taille=.38,teinte="f7e4bf",niveau=e,rayon=4.8)
     for nom,pos,target,fov,level in (("entree",(0,1.67,-1.43),(-4.3,1.2,-3.28),69,0),("douelles",(-4.97,1.67,-3.14),(-6.40,1.30,-3.14),61,0),("rack",(4.92,1.67,-3.14),(6.34,1.12,-3.14),62,0),("comptoir",(0,1.67,-2.05),(0,.95,-3.18),61,0),("futs",(-4.45,1.67,-4.76),(-5.56,.60,-5.7),62,0),("rang",(4.45,1.67,-4.76),(5.48,.60,-5.7),62,0),("cuves",(0,1.67,-4.99),(0,.40,-6.10),64,0),("assemblage",(-4.39,H+1.67,-2.31),(-4.39,H+1.0,-3.55),62,1),("bois",(-4.98,H+1.67,-5.73),(-6.37,H+1.33,-5.73),61,1),("gabarits",(0,H+1.67,-4.55),(0,H+1.38,-5.82),62,1),("logis",(4.20,H+1.67,-3.20),(5.65,H+.82,-3.20),62,1),("cellier",(4.70,H+1.67,-5.30),(4.70,H+.46,-6.23),60,1),("attente",(-1.8,H+1.67,-5.43),(-1.8,H+.57,-6.65),61,1)):
         d.vue(nom,pos,target,fov,level)
     d.plan["vues"]["montee"][0]=-4.716;d.plan["vues"]["descente"][0]=4.746
