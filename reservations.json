@@ -1360,11 +1360,31 @@
           "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058588548
+        },
+        {
+          "asset_sha256": "96237451bdc0f94a73e73178ff4021fb208c205744805bdffb091ace7573cbb6",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "96b0f24ab39998252982d94f1ef445196c5db5ec36ac22f70057d482659684d7",
+          "inventory_source_commit": "0140250b07e02ae5b9829978399bb818d95f9463",
+          "inventory_summary_sha256": "74e4c46d0d069aae04a0df052cd6797ac78d35051146ccad8fd9534f7e6bdd53",
+          "main_pin": "5bc600ecd2d35f533004c560b6db1163fe80ce94",
+          "nonce": "d569e8becd9649c9a299b8f9a12f7a5f",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+          "plan_sha256": "3e874c5e131908d61295a6d185b000b0f52cd6b76be48585fadb5da3ca6901b3",
+          "prior_candidate_pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "608969c4ef82e49a7d6dece68c7abfcc7a7337c1",
+          "reason": "Reprise historique coordonnee, supports physiques mesures et prevol, style et parcours conserves",
+          "refs_sha256": "89d65ab7e3648f04338388776d83b29b7963d2260b8055b450bfbb8f6966d077",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-17",
+          "utc_ns": 1798751786650935500
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00082": {
       "history": [
