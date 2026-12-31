@@ -138,7 +138,7 @@ def import_eol_probe(work, head, name):
     require(git(work,'check-attr','filter','--',name) in (name+': filter: unspecified',name+': filter: unset'), 'custom remap filter not permitted: '+name)
     raw=path.read_bytes()
     original=subprocess.check_output(['git','-C',str(work),'cat-file','blob',blob])
-    require(raw!=original and raw.replace(b'\r\n',b'\n')==original.replace(b'\r\n',b'\n'), 'remap differs beyond CRLF/LF: '+name)
+    require(raw.replace(b'\r\n',b'\n')==original.replace(b'\r\n',b'\n'), 'remap differs beyond CRLF/LF: '+name)
     require(git(work,'hash-object','--path='+name,str(path))==blob, 'remap normalized Git hash differs: '+name)
     return raw, {'path':name,'head_blob':blob,'raw_sha256':hashlib.sha256(raw).hexdigest(),'head_sha256':hashlib.sha256(original).hexdigest()}
 

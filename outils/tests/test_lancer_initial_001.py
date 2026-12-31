@@ -87,6 +87,23 @@ class ImportEolTests(unittest.TestCase):
         self.assertEqual(len(result),2); self.assertEqual((self.repo/self.a).read_bytes(),self.raw);self.assertEqual((self.repo/self.b).read_bytes(),self.raw)
         self.assertEqual((self.backup/self.a).read_bytes(),self.raw.replace(b'\n',b'\r\n'));self.assertEqual((self.backup/self.b).read_bytes(),self.raw.replace(b'\n',b'\r\n'));self.assertEqual(runner.read(self.backup/'manifest.json')['head'],self.head)
         self.assertEqual(runner.import_status(self.repo),['?? '+self.new]); self.assertEqual(runner.git(self.repo,'rev-parse','HEAD'),self.head)
+    def test_raw_equal_blob_checkout_expects_crlf(self):
+        # Reproduce the actual import anomaly: clean index expects CRLF, but
+        # Godot rewrites exact LF blob bytes. Git may report this as modified.
+        runner.git(self.repo,'config','core.autocrlf','true')
+        (self.repo/'.gitattributes').write_bytes(b'*.glb.import text eol=crlf\n')
+        runner.git(self.repo,'add','--','.gitattributes');runner.git(self.repo,'commit','-qm','crlf policy')
+        self.head=runner.git(self.repo,'rev-parse','HEAD')
+        (self.repo/self.a).write_bytes(self.raw)
+        with self.fake_status(' M '+self.a): result=self.run_reconcile()
+        self.assertEqual(len(result),1)
+        self.assertEqual((self.backup/self.a).read_bytes(),self.raw)
+        self.assertEqual(result[0]['raw_sha256'],result[0]['head_sha256'])
+        # Git may skip rewriting a canonically identical file. The required
+        # postcondition is clean status and exact normalized blob, not raw EOL.
+        self.assertIn((self.repo/self.a).read_bytes(),(self.raw,self.raw.replace(b'\n',b'\r\n')))
+        self.assertEqual(runner.git(self.repo,'hash-object','--path='+self.a,str(self.repo/self.a)),runner.git(self.repo,'rev-parse',self.head+':'+self.a))
+        self.assertEqual(runner.import_status(self.repo),['?? '+self.new])
     def test_uid_change_blocks_all(self):
         self.eol(self.a);(self.repo/self.b).write_bytes(self.raw.replace(b'abc',b'new'))
         with self.fake_status(' M '+self.a,' M '+self.b):
