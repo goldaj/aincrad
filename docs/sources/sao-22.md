@@ -122,3 +122,5 @@ Le [livret du disque 9 de la première saison](https://www.swordart-online.net/s
 
 
 **SAO 24, contre-lecture Sony.** [S24JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000129925001067508/) confirme, en fin de §1, la réminiscence du fauteuil à bascule du chalet forestier du premier 022. La carte et §2 décrivent seulement le transfert dans Unital Ring : enceinte du village d'environ 60 m de diamètre, cour centrale de 15 m de diamètre (~180 m²), installations en bordure, aucun report de ces dimensions sur l'ancien 022. [Dossier](retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026).
+
+**T5 §490, 511–512.** [Relecture française](retours.md#relecture-séquentielle-du-témoin-t5--401600) : souvenir explicite de la maison forestière de bois au 22ᵉ puis de son effacement ; le domicile loué à Yggdrasil City appartient à ALO. Pas un nouvel emplacement du chalet ni un second témoin indépendant du même exemplaire. Aucune cote ajoutée.

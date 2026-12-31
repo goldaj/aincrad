@@ -16,7 +16,7 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | F2 | SAO 2 · Aincrad, anglais, traduction communautaire Baka-Tsuki (crédits p. 329) | 330 pages | Contrôle des orientations, matières et distances ; traducteurs distincts selon les nouvelles |
 | T3 | SAO 3 · Fairy Dance, français | 2 724 § | Réminiscences du 22ᵉ et du 50ᵉ. §392 donne une approximation autour du 40ᵉ, trop vague pour relocaliser le 35ᵉ |
 | T4 | SAO 4 · Fairy Dance, français | 2 650 § | §691, 1107, 1172, 2251, 2299. Écologie du 61ᵉ, salle du 75ᵉ, cloche du 1ᵉʳ, souvenir alimentaire du 74ᵉ |
-| T5 | SAO 5 · Phantom Bullet, français | 2 343 § ; [400 relus séquentiellement](sources/retours.md#relecture-séquentielle-du-témoin-t5--201400) | §490, 511, 1362, 1940 et 2021–2035. Distinguer souvenir du 22ᵉ, magasin du 50ᵉ d’ALO, [forêt ou ruines du 65ᵉ](divergences.md#d185), grotte sans numéro et prison du palais |
+| T5 | SAO 5 · Phantom Bullet, français | 2 343 § ; [600 relus séquentiellement](sources/retours.md#relecture-séquentielle-du-témoin-t5--401600) | §490, 511, 1362, 1940 et 2021–2035. Distinguer souvenir du 22ᵉ, magasin du 50ᵉ d’ALO, [forêt ou ruines du 65ᵉ](divergences.md#d185), grotte sans numéro et prison du palais |
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
