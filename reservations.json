@@ -190,11 +190,19 @@
           "pin": "67c40e42a2f1ae8009fefbee077ff0ac6d9dd3e9",
           "reason": "Reprise historique V2: noeud direct du pin claim, correction supports/joints et orientation seulement, 37/43 accessors exacts, deux avis CPU favorables et replay independent 259/215. Native obligatoire.",
           "utc_ns": 1798740490378551600
+        },
+        {
+          "nonce": "96dc734932f849a69658f50135a1862d",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "d5b8fc069c2339cae2c30e84e4679bd5cf47a109",
+          "reason": "Reprise historique V2 publiee main/dot exact 668/668,44 vues,272.66m, regression E236 178/178; GLB et fragment/source verifie.",
+          "utc_ns": 1798740943528586600
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "67c40e42a2f1ae8009fefbee077ff0ac6d9dd3e9",
-      "status": "candidate"
+      "pin": "d5b8fc069c2339cae2c30e84e4679bd5cf47a109",
+      "status": "merged"
     },
     "e00032": {
       "history": [
