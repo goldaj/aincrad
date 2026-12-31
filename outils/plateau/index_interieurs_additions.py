@@ -23,7 +23,10 @@ REQUIS = {
 
 
 def identifiant(cle):
-    if not re.fullmatch(r"[erl][0-9]{5}", cle) or int(cle[1:]) == 0:
+    # Match the frozen inventory: E00001..., R0000..., L0000...
+    e = re.fullmatch(r"e[0-9]{5}", cle) and int(cle[1:]) > 0
+    rl = re.fullmatch(r"[rl][0-9]{4}", cle)
+    if not (e or rl):
         raise ValueError(f"invalid building key: {cle}")
     return ("erl".index(cle[0]) + 1) * 100000 + int(cle[1:])
 

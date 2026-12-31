@@ -52,9 +52,9 @@ class RegistreTest(unittest.TestCase):
                 self.assertEqual(proche["id"], p["id"])
 
     def test_namespace(self):
-        for cle, id in (("e00001", 100001), ("e17454", 117454), ("r00611", 200611), ("l01688", 301688)):
+        for cle, id in (("e00001", 100001), ("e17454", 117454), ("r0611", 200611), ("l1687", 301687), ("r0000", 200000), ("l0000", 300000)):
             self.assertEqual(MOD.identifiant(cle), id)
-        for cle in ("a00001", "e00000", "e0001", "e+0001", "../x"):
+        for cle in ("a00001", "e00000", "e0001", "e+0001", "r00000", "l00000", "../x"):
             with self.assertRaises(ValueError):
                 MOD.identifiant(cle)
 
@@ -68,6 +68,8 @@ class RegistreTest(unittest.TestCase):
         dossier = scope["dossier_scene"]
         self.assertEqual(dossier("E00003", ["e00003", "e00003_series"]), "interieurs_001")
         self.assertEqual(dossier("Palais001", ["palais"]), "interieurs_001")
+        self.assertEqual(dossier("R0000", ["r0000"]), "interieurs_001")
+        self.assertEqual(dossier("L1687", ["l1687", "l1687_series"]), "interieurs_001")
         with self.assertRaises(ValueError):
             dossier("E00003", ["e00003", "palais"])
         with self.assertRaises(KeyError):

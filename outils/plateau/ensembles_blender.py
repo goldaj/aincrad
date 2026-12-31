@@ -57,7 +57,7 @@ def dossier_scene(nom, lots):
     Un nom stable et ses banques strictement associées évitent d'écraser une
     autre livraison même lors d'un réexport d'une source .blend éditée.
     """
-    if re.fullmatch(r"[ERL][0-9]{5}", nom) and int(nom[1:]) > 0:
+    if (re.fullmatch(r"E[0-9]{5}", nom) and int(nom[1:]) > 0) or re.fullmatch(r"[RL][0-9]{4}", nom):
         cle = nom.lower()
         if cle not in lots or not set(lots) <= {cle, cle + "_series"}:
             raise ValueError(f"Banques indépendantes invalides pour {nom}")
