@@ -11,8 +11,8 @@ if os.environ.get("AINCRAD_SOURCE_TOOLS"):
     sys.path.append(os.environ["AINCRAD_SOURCE_TOOLS"])
 from interieurs_001_blender import Interieur, exemplaires, cercle
 from ensembles_blender import preparer, livrer, SCENES
-from maillage import BOIS, FER, LAITON, CHAUX, GRÈS, ÉTOFFE, ÉMAIL, LAMPE
-from charpente_logis import Baie, huis, mur, sol, suspension
+from maillage import VITRE, BOIS, FER, LAITON, CHAUX, GRÈS, ÉTOFFE, ÉMAIL, LAMPE
+from charpente_logis import Baie, huis, mur, sol, suspension, croisee, point
 from boutiques import galerie
 from surfaces import verifier_surfaces
 CLE="e00004"
@@ -231,9 +231,22 @@ def table_coupe(m):
     for j,color in enumerate((GARANCE,CELADON,SAFRAN)):
         m.bloc((.91,1.005+j*.038,.32),(.47,.036,.35),color,ÉTOFFE)
 
+def croisee_atelier(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    palette=("b4c7bf","c6cbbb") if typ=="depoli_froid" else ("dbc3a3","cbb49d")
+    m.bloc((0,h*.25,-.049),(w,h*.50,.019),palette[0],VITRE)
+    m.bloc((0,-h*.25,-.049),(w,h*.50,.019),palette[1],VITRE)
+
+class BaieAtelier(Baie):
+    def poser(self,d,origine,a,ep):
+        if not self.type.startswith("depoli"):
+            return super().poser(d,origine,a,ep)
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,croisee_atelier,
+                self.w,self.h,self.type,self.couleur,ep)
+
 def construire():
     d=Interieur(ID,"Atelier des couleurs de rivière","Porte de la teinturerie",SEUIL,DEHORS,ambiance="boutique",recul=1.45)
-    d.plan.update(superpose=True,court="Teinture et tissage",largeur_entree=1.09,largeur_sortie=1.09,portee=2.75,accueil=1.20,eclairage={"fond":"c9d5bf","ambiant":"e6ddc9","energie":.328,"brume":"b5c3b4","densite":.002,"lueur":.39})
+    d.plan.update(superpose=True,court="Teinture et tissage",largeur_entree=1.09,largeur_sortie=1.09,portee=2.75,accueil=1.20,eclairage={"fond":"c9d5bf","ambiant":"e6ddc9","energie":.286,"brume":"b5c3b4","densite":.002,"lueur":.39})
     for niveau,y,ht,col,lambris in ((0,0,H-.22,"dbd8bb",.92),(1,H,ETAGE-.19,"e8e4d3",.64)):
         sx=1.948622238/2.26;sz=10.072275851/10.24;fy=H/3.829
         def baies(j,n,w,e):
@@ -244,8 +257,8 @@ def construire():
                     res.append(huis(0,1.948622238,3.151188669,ferme=True,couleur=CHENE,modele="PorteLin"))
                     continue
                 ferme=(i+8*4+j*5+niveau*3)%11==3
-                typ="clos" if ferme else "jour"
-                res.append(Baie(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,(1.376 if niveau else 1.481)*fy,typ,f"Lin{niveau}{int(j%2)}"+typ.capitalize(),CELADON))
+                typ="clos" if ferme else (("depoli_froid" if j in (1,3) else "jour") if niveau==0 else "jour")
+                res.append(BaieAtelier(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,(1.376 if niveau else 1.481)*fy,typ,f"Lin{niveau}{int(j%2)}"+typ.title().replace("_",""),CELADON))
             return res
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,14.347377893,sx),ton=col,lambris=lambris,bois=CHENE)
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,14.347377893,sx),ton=col,lambris=lambris,bois=CHENE)
@@ -263,8 +276,8 @@ def construire():
         d.serie("Cuve"+str(j),(x,0,z),0,peau_cuve,r,h,c)
         d.bloc((x,h*.5,z),(r*2.02,h,r*2.02))
         d.repere(("Bain d'indigo","Bain de garance","Bain de safran")[j],x+r+1.03,z)
-    d.serie("PaillassePigments",(5.64,0,-2.96),pi/2,table_teinture)
-    d.bloc((5.64,.52,-2.96),(1.17,1.04,2.65))
+    d.serie("PaillassePigments",(5.52,0,-2.96),pi/2,table_teinture)
+    d.bloc((5.52,.52,-2.96),(1.17,1.04,2.65))
     d.repere("Pigments",4.22,-2.96)
     d.serie("SechoirPlisse",(5.64,0,-5.86),pi/2,sechoir)
     d.bloc((5.64,1.21,-5.86),(.82,2.42,2.91))
@@ -292,11 +305,11 @@ def construire():
         banner.poutre((-0.75,.056,0),(.75,.056,0),.035,CHENE)
     for y,ceiling in ((0,H-.28),(H,H+ETAGE-.20)):
         for j,(x,z) in enumerate(((-3.32,-2.55),(3.48,-3.55),(0,-5.78))):
-            suspension(d,x,z,ceiling-.55,ceiling,taille=.49,teinte=("fff0bc" if j%2==0 else "ffddb0"),niveau=2.78,rayon=5.8)
+            suspension(d,x,z,ceiling-.55,ceiling,taille=.49,teinte=("fff0bc" if j%2==0 else "ffddb0"),niveau=((1.86,1.58,1.12)[j] if y==0 else (1.42,1.58,1.16)[j]),rayon=5.1)
     d.vue("entree",(0,1.67,-1.43),(-2.2,1.22,-4.34),66)
     d.vue("cuves",(-3.4,1.67,-3.58),(-5.43,.88,-4.00),63)
     d.vue("baguette",(-3.83,1.67,-2.55),(-5.39,.97,-2.63),54)
-    d.vue("pigments",(3.8,1.67,-3.02),(5.64,1.00,-2.96),60)
+    d.vue("pigments",(3.8,1.67,-3.02),(5.52,1.00,-2.96),60)
     d.vue("sechoir",(3.88,1.67,-5.61),(5.64,1.31,-5.86),58)
     d.vue("metier",(-2.85,H+1.67,-3.14),(-4.65,H+1.37,-3.1),57,1)
     d.vue("etoffes",(-3.93,H+1.67,-5.72),(-5.79,H+1.30,-5.75),58,1)
