@@ -1350,11 +1350,31 @@
           "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058594377
+        },
+        {
+          "asset_sha256": "dd45f5bbd888f1e6c3aceb43887fcd3e24a45eef3ea31372d6fdac3fc3ed8494",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "bbb05a47e7e8bf16a3a3b9925f0d0df565be5d47",
+          "nonce": "8a2c4badc3b744e8b792bf010d946975",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+          "plan_sha256": "251d90c510a359f3af7dbbabf8c74877ff44c7c2dee249ba627cc71c7891281a",
+          "prior_candidate_pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "eecf5f3bfeb7577071a4e70eef28d0df92600f23",
+          "reason": "Reprise historique E84: supports lampes, panneaux, matelas et pieds de table mesures, autres objets seulement si confirme; role, murs, trajet et yaw preserves. QA native obligatoire.",
+          "refs_sha256": "1db5f6b121ea6ee429fa25407c9cf9153b53777de63748af4a3c3150346bd8df",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-18",
+          "utc_ns": 1798751391189522000
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00087": {
       "history": [
