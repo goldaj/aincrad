@@ -110,11 +110,19 @@
           "pin": "c6abff159d95e88364c728faf4d68cd08bcc304c",
           "reason": "Reprise historique V2: noeud direct du pin claim, correction supports/joints somente, 23/32 accessors exacts et avis independant CPU 10 paires favorable; native obligatoire.",
           "utc_ns": 1798741502978187800
+        },
+        {
+          "nonce": "b23246fee96a4b7c9038fb7d65e0377e",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "2796068d9f47827f7f593b6ec6061092380c4dcd",
+          "reason": "Validation native E21 V2 626/626, 40 images, 252.12m, regression E663 210; main et dot exacts, 4 blobs identiques au candidat historique corrige c6abff15, plan canonique 982ebd4d.",
+          "utc_ns": 1798743000368877500
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "c6abff159d95e88364c728faf4d68cd08bcc304c",
-      "status": "candidate"
+      "pin": "2796068d9f47827f7f593b6ec6061092380c4dcd",
+      "status": "merged"
     },
     "e00026": {
       "history": [
