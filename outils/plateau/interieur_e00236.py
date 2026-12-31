@@ -405,12 +405,92 @@ def livre(m,w=.26,l=.32):
     m.courbe([(w*.16,.079,-l*.44),(w*.16,.079,l*.44)],.014,OR,ÉTOFFE,8)
     m.taille_douce((w*.16,.093,0),(.045,.018,.036),OR,LAITON,k=0,coupe=.008)
 
+def carnet_personnel(m):
+    # Petit carnet de chevet, reliure souple, feuillets et ruban de page.
+    m.taille_douce((0,.007,0),(.23,.014,.29),INDIGO,ÉTOFFE,k=0,coupe=.008)
+    m.taille_douce((0,.029,0),(.215,.030,.275),CREME,ÉTOFFE,k=0,coupe=.007)
+    m.taille_douce((0,.05,0),(.23,.014,.29),INDIGO,ÉTOFFE,k=0,coupe=.008)
+    m.taille_douce((-.109,.027,0),(.022,.052,.282),NOYER,ÉTOFFE,k=0,coupe=.008)
+    # Trois piqûres de reliure, un petit motif de feuilles et non une sangle.
+    for z in (-.10,0,.10):
+        m.courbe([(-.097,.054,z-.012),(-.084,.057,z),(-.097,.054,z+.012)],.0025,LIN,ÉTOFFE,6)
+    for k in (-1,1):
+        m.courbe([(-.024,.058,0),(.003,.060,k*.024),(.035,.058,k*.047),(.043,.058,k*.018),(.000,.058,0)],.0027,OR,ÉTOFFE,6)
+    # Ruban à queue d'aronde : un volume mince, ancré sous le coin de la couverture.
+    poly=[(.045,.126),(.080,.126),(.075,.174),(.062,.163),(.045,.174)]
+    bot=[Vector((x,.050,z))for x,z in poly];top=[Vector((x,.055,z))for x,z in poly]
+    m.face(bot,ROUGE,ÉTOFFE);m.face(top[::-1],ROUGE,ÉTOFFE)
+    for i in range(len(poly)):
+        j=(i+1)%len(poly);m.face([bot[i],top[i],top[j],bot[j]],ROUGE,ÉTOFFE)
+
+def folio_ouvert(m):
+    # Folio de consultation ouvert : deux vrais blocs de feuillets courbes.
+    # Les marques graphiques sont des aplats dans la surface, pas des calques.
+    for sign in (-1,1):
+        m.taille_douce((sign*.135,.009,0),(.25,.018,.34),NOYER,BOIS,k=0,coupe=.007)
+    m.taille_douce((0,.009,0),(.034,.018,.34),CUIR,BOIS,k=0,coupe=.006)
+    nx,nz=24,30
+    for sign in (-1,1):
+        def pt(i,j):
+            u=i/nx;v=j/nz
+            return Vector((sign*(.014+.237*u),.031+.020*sin(pi*u)+.011*(1-u)+.0025*cos(pi*v)*sin(pi*u),(v-.5)*.318))
+        grid=[[pt(i,j)for j in range(nz+1)]for i in range(nx+1)]
+        def up(poly,col,tones=None):
+            if (poly[1]-poly[0]).cross(poly[2]-poly[0]).y<0:poly.reverse()
+            m.face(poly,col,ÉTOFFE)
+        for i in range(nx):
+            for j in range(nz):
+                u=(i+.5)/nx;v=(j+.5)/nz
+                # Notes de consultation sur une page, vignette d'ornement fictive sur l'autre.
+                ink=False
+                if sign<0:
+                    ink=3<=j<=25 and j%4==0 and 3<=i<20-(j//4)%4
+                else:
+                    # Croquis abstrait d'un décor de fête, deux arches et marque centrale.
+                    rr=((u-.52)/.31)**2+((v-.43)/.23)**2
+                    ink=(.84<rr<1.20 and .17<u<.87 and .13<v<.69)or (abs(v-.43)<.045 and .30<u<.73)or(j in (23,26)and 4<=i<19)
+                col=("756553" if sign<0 else INDIGO) if ink else melange(CREME,.94+.025*sin(i*.36+j*.18))
+                up([grid[i][j],grid[i][j+1],grid[i+1][j+1],grid[i+1][j]],col)
+        rim=[(i,0)for i in range(nx+1)]+[(nx,j)for j in range(1,nz+1)]+[(i,nz)for i in range(nx-1,-1,-1)]+[(0,j)for j in range(nz-1,0,-1)]
+        for k,a in enumerate(rim):
+            b=rim[(k+1)%len(rim)];v,p=grid[a[0]][a[1]],grid[b[0]][b[1]]
+            if sign<0:v,p=p,v
+            m.face([p,v,Vector((v.x,.018,v.z)),Vector((p.x,.018,p.z))],melange(CREME,.80+.06*sin(k*.6)),ÉTOFFE)
+        # Feuillets visibles le long de la tranche, raccordés à leur support.
+    m.courbe([(0,.041,-.157),(0,.043,0),(0,.041,.157)],.004,CUIR,ÉTOFFE,8)
+
+def lampe_lecture(m):
+    # Lampe de consultation basse en céramique, bec couvert et petite anse.
+    tour(m,(0,0,0),[(0,.073),(.015,.092),(.043,.121),(.073,.123),(.097,.084),(.109,.033),(.116,.025)],ROUILLE,GRÈS,36,boucher=True,nuance=.036)
+    tour(m,(0,0,0),[(.095,.035),(.112,.034),(.126,.027),(.126,.021),(.106,.021)],OR,LAITON,28)
+    with m.repere(.105,.077,0):
+        m.taille_douce((.017,0,0),(.080,.050,.060),ROUILLE,GRÈS,k=0,coupe=.014)
+        m.fut((.040,.021,0),(.040,.034,0),.009,.008,NOIR,ÉTOFFE,12)
+    m.courbe([(-.099,.080,0),(-.150,.101,0),(-.179,.073,0),(-.165,.040,0),(-.102,.038,0)],.014,ROUILLE,GRÈS,12,lisser=True)
+    cercle(m,(0,.040,0),(1,0,0),(0,0,1),.115,.0035,OR,LAITON,36)
+
+def necessaire_linge(m):
+    # Linge plié prêt à remettre en état, pelote d'épingles et bobine.
+    m.taille_douce((0,.017,0),(.30,.034,.26),LIN,ÉTOFFE,k=0,coupe=.013)
+    m.taille_douce((-.012,.048,-.008),(.255,.028,.224),ROUGE,ÉTOFFE,k=0,coupe=.011)
+    for z in (-.088,.080):
+        m.courbe([(-.125,.061,z),(-.03,.062,z+.003),(.105,.061,z)],.0025,LIN,ÉTOFFE,6)
+    with m.repere(.052,.062,-.026):
+        tour(m,(0,0,0),[(0,.037),(.008,.039),(.015,.027),(.052,.027),(.059,.039),(.067,.037)],BOISF,BOIS,24,boucher=True)
+        for j in range(7):
+            cercle(m,(0,.016+j*.005,0),(1,0,0),(0,0,1),.0275,.0029,LIN,ÉTOFFE,26)
+    ell(m,(-.072,.083,.045),(.057,.023,.043),INDIGO,ÉTOFFE,n=24,k=12,seed=3)
+    # Deux petites épingles plantées dans la pelote, têtes colorées.
+    for x,z in ((-.09,.040),(-.05,.062)):
+        m.fut((x,.098,z),(x+.008,.115,z+.003),.0014,.0014,FERF,FER,8)
+        ell(m,(x+.008,.115,z+.003),(.0045,.0045,.0045),OR,LAITON,n=14,k=8)
+
 def chevet(m):
     plateau(m,.84,.72,.70,BOISF)
     m.taille_douce((0,.46,.32),(.69,.24,.062),OMBRE,BOIS,k=0,coupe=.024)
     m.disque(0,.46,.36,.038,OR,LAITON,20,.018)
     pose_sur(m,-.19,.70,-.06,0,lampe,(),.70)
-    pose_sur(m,.20,.70,.08,.08,livre,(.23,.29),.70)
+    pose_sur(m,.20,.70,.08,.08,carnet_personnel,(),.70)
 
 def bol(m,ton=CREME,r=.14,h=.075):
     tour(m,(0,0,0),[(0,r*.48),(.015,r*.62),(h*.42,r*.84),(h*.84,r*.99),(h,r),(h+.01,r*.94),(h-.006,r*.83),(h*.55,r*.62),(.017,.014)],ton,GRÈS,38,boucher=True,nuance=.047)
@@ -419,6 +499,67 @@ def bol(m,ton=CREME,r=.14,h=.075):
 def cruche(m):
     tour(m,(0,0,0),[(0,.11),(.025,.12),(.10,.15),(.20,.16),(.27,.105),(.34,.075),(.365,.090),(.375,.081),(.375,.065),(.345,.061),(.24,.09),(.045,.07),(.030,.012)],VERT,GRÈS,44,boucher=True,nuance=.044)
     m.courbe([(.10,.30,0),(.16,.29,0),(.202,.25,0),(.21,.17,0),(.172,.114,0),(.15,.10,0)],.027,VERT,GRÈS,13,lisser=True)
+
+def portion_soupe(m):
+    bol(m,CREME,.13,.070)
+    # Fond réel à .017, surface du bouillon à .050, presque tangente à la paroi.
+    tour(m,(0,0,0),[(.017,.013),(.030,.054),(.0385,.080),(.050,.092)],"aa8151",ÉMAIL,38,boucher=True)
+    for i,(x,z) in enumerate(((-.034,.025),(.032,.024),(.003,-.045),(-.042,-.031),(.047,-.022))):
+        ell(m,(x,.054,z),(.018+.005*(i%2),.011,.016),("c9a15d","a96642","75885b","d0b77d","b77546")[i],GRÈS,n=20,k=10,seed=i)
+    for i,(x,z) in enumerate(((-.01,.018),(.018,-.015),(-.022,-.022))):
+        ell(m,(x,.053,z),(.010,.006,.009),VERT,GRÈS,n=16,k=8,seed=i)
+
+def portion_puree(m):
+    bol(m,"a7b49c",.13,.050)
+    # Assiette basse vernissée ; portion épaisse distincte du bouillon.
+    tour(m,(0,0,0),[(.017,.013),(.026,.077),(.035,.090)],"788957",GRÈS,38,boucher=True)
+    for i,(x,z) in enumerate(((-.038,-.012),(.007,-.038),(.043,.021))):
+        with m.repere(x,.038,z,.35+i*.6):
+            m.taille_douce((0,.004,0),(.046,.016,.028),("d9b07c","b77c50","c89c69")[i],GRÈS,k=0,coupe=.007)
+    for i,(x,z) in enumerate(((-.043,.038),(.009,.042),(.038,-.032),(-.009,.006))):
+        ell(m,(x,.040,z),(.011,.009,.014),"dbbe87",GRÈS,n=16,k=8,seed=i)
+
+def pain_entier(m):
+    ell(m,(0,.043,0),(.095,.043,.073),"c09258",GRÈS,n=28,k=16,seed=4)
+    for i,x in enumerate((-.045,0,.045)):
+        pts=[]
+        for k in range(13):
+            z=-.034+.068*k/12;xx=x+.008*sin(pi*k/12);yy=.043+.043*sqrt(max(0,1-(xx/.095)**2-(z/.073)**2))
+            pts.append((xx,yy-.001,z))
+        m.courbe(pts,.0026,"8d603b",GRÈS,8,lisser=True)
+
+def pain_coupe(m):
+    # Planche courte et deux tranches coupées : croûte et mie au véritable contact.
+    m.taille_douce((0,.009,0),(.218,.018,.154),NOYER,BOIS,k=0,coupe=.006)
+    for j,cx in enumerate((-.052,.052)):
+        n=20;verts=[]
+        for i in range(n):
+            t=tau*i/n;co,si=cos(t),sin(t)
+            shape=1+.09*sin(3*t+j*.8)
+            verts.append((cx+.044*co*shape,0,.055*si*shape))
+        lower=[Vector((x,.018,z))for x,_,z in verts];upper=[Vector((x,.037+j*.003,z))for x,_,z in verts]
+        inner=[Vector((cx+(v.x-cx)*.82,v.y,v.z*.80))for v in upper]
+        m.face(lower,"996b3d",GRÈS)
+        for i in range(n):
+            q=(i+1)%n;m.face([lower[i],upper[i],upper[q],lower[q]],"b98749",GRÈS)
+            face=[upper[i],inner[i],inner[q],upper[q]]
+            if (face[1]-face[0]).cross(face[2]-face[0]).y<0:face.reverse()
+            m.face(face,"b8874e",GRÈS)
+        if (inner[1]-inner[0]).cross(inner[2]-inner[0]).y<0:inner.reverse()
+        m.face(inner,"dfbc83",GRÈS)
+        for x,z in ((cx-.014,-.018),(cx+.009,.012),(cx-.006,.030)):
+            ell(m,(x,.037+j*.003-.001,z),(.004,.002,.006),"a8875e",GRÈS,n=14,k=8,seed=j)
+
+def cuillere_bois(m,l=.25):
+    # Cuilleron creusé dans le bois et bord épaissi, poignée emboîtée.
+    N=24;ctr=l*.30
+    rows=[[(r*.036*cos(tau*k/N),y,ctr+r*.050*sin(tau*k/N))for k in range(N)]for r,y in ((.35,0),(.78,.005),(1.,.026),(.85,.024),(.62,.013),(.26,.008))]
+    m.face(rows[0],melange(BOISF,.82),BOIS)
+    for i,(a,b) in enumerate(zip(rows,rows[1:])):
+        for k in range(N):
+            j=(k+1)%N;m.face([a[k],b[k],b[j],a[j]],melange(BOISF,.88+.025*i),BOIS)
+    m.face(rows[-1][::-1],BOISF,BOIS)
+    m.fut((0,.012,-l*.43),(0,.014,l*.16),.012,.013,NOYER,BOIS,16)
 
 def table_repas(m):
     plateau(m,1.64,.98,.90,BOISF)
@@ -429,10 +570,13 @@ def table_repas(m):
         ell(m,(s*.56,.51,.68),(.248,.078,.22),OMBRE,ÉTOFFE,n=32,k=18,seed=1)
         for x in (-.20,.20):m.poutre((s*.56+x,.51,.86),(s*.56+x,.95,.86),.066,BRUN,BOIS)
         m.taille_douce((s*.56,.94,.86),(.45,.14,.085),NOYER,BOIS,k=0,coupe=.031)
-    for i,x in enumerate((-.34,.34)):pose_sur(m,x,.92,.16,0,bol,(CREME if i==0 else "aebda8",.13,.070),.92)
+    pose_sur(m,-.34,.92,.16,0,portion_soupe,(),.92)
+    pose_sur(m,.34,.92,.16,0,portion_puree,(),.92)
     pose_sur(m,0,.92,-.10,.21,cruche,(),.92)
-    for i,x in enumerate((-.34,.34)):
-        ell(m,(x,.955,-.19),(.072,.035,.065),"c79a61",GRÈS,n=20,k=14,seed=i)
+    pose_sur(m,-.34,.92,-.19,.10,pain_entier,(),.92)
+    pose_sur(m,.34,.92,-.18,-.12,pain_coupe,(),.92)
+    pose_sur(m,-.61,.90,.10,.08,cuillere_bois,(.25,),.90)
+    pose_sur(m,.63,.90,.13,-.14,cuillere_bois,(.21,),.90)
 
 def coffre_famille(m):
     for x in (-.67,.67):
@@ -447,16 +591,33 @@ def coffre_famille(m):
     m.fut((-.62,.855,.05),(.02,.855,.05),.075,.075,INDIGO,ÉTOFFE,34)
     for x in (-.52,-.08):cercle(m,(x,.855,.05),(0,1,0),(0,0,1),.075,.007,LIN,ÉTOFFE,34)
     for x in (-.622,.022):m.courbe([(x,.855+(.01+.058*i/90)*cos(6*pi*i/90),.05+(.01+.058*i/90)*sin(6*pi*i/90))for i in range(91)],.003,LIN,ÉTOFFE,6,lisser=True)
-    pose_sur(m,.44,.78,.045,.18,livre,(.30,.36),.78)
+    pose_sur(m,.44,.78,.045,.10,necessaire_linge,(),.78)
+
+def plateau_souvenirs(m):
+    # Vide-poche du foyer, trois petits jetons peints (souvenirs des fêtes).
+    # Fond plat vérifiable, pas de petites sphères traversant un bol concave.
+    m.taille_douce((0,.009,0),(.31,.018,.23),BOISF,BOIS,k=0,coupe=.008)
+    for x in (-.148,.148):m.taille_douce((x,.025,0),(.014,.032,.218),NOYER,BOIS,k=0,coupe=.005)
+    for z in (-.107,.107):m.taille_douce((0,.025,z),(.287,.032,.014),NOYER,BOIS,k=0,coupe=.005)
+    for i,(x,z) in enumerate(((-.085,.024),(.005,-.047),(.082,.036))):
+        r=(.029,.026,.031)[i];h=(.012,.014,.010)[i];col=(OMBRE,INDIGO,VERT)[i]
+        m.fut((x,.018,z),(x,.018+h,z),r,r*.94,col,BOIS,24)
+        if i==0:
+            pts=[(x+r*.62*cos(tau*k/6),.018+h+.001,z+r*.62*sin(tau*k/6))for k in range(7)]
+        elif i==1:
+            pts=[(x,.018+h+.001,z-r*.65),(x+r*.48,.018+h+.001,z),(x,.018+h+.001,z+r*.65),(x-r*.48,.018+h+.001,z),(x,.018+h+.001,z-r*.65)]
+        else:
+            pts=[(x-r*.55,.018+h+.001,z-r*.32),(x,.018+h+.001,z+r*.52),(x+r*.55,.018+h+.001,z-r*.32)]
+        m.courbe(pts,.0022,OR,BOIS,6)
 
 def console_famille(m):
     plateau(m,2.08,.88,.86,NOYER)
     for i,x in enumerate((-.65,0,.65)):
         m.taille_douce((x,.58,.41),(.56,.30,.055),INDIGO,BOIS,k=0,coupe=.025)
         m.disque(x,.58,.45,.032,OR,LAITON,16,.014)
-    pose_sur(m,-.65,.86,-.10,.08,lampe,(),.86)
-    pose_sur(m,.56,.86,.08,.15,livre,(.38,.41),.86)
-    pose_sur(m,0,.86,-.07,0,bol,('b7a688',.18,.10),.86)
+    pose_sur(m,-.65,.86,-.10,.08,lampe_lecture,(),.86)
+    pose_sur(m,.56,.86,.08,.10,folio_ouvert,(),.86)
+    pose_sur(m,0,.86,-.07,0,plateau_souvenirs,(),.86)
 
 def tapis(m,x,y,z,w,l,colour=INDIGO):
     m.bloc((x,y+.018,z),(w,.036,l),colour,ÉTOFFE)
