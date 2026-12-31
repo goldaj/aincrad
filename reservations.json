@@ -1348,10 +1348,18 @@
           "pin": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
           "reason": "V6 exact candidate preflight art/geometry, native pending; 26 views incl 11 macros, 78 strict pairs zero, coplanar corrective witnesses",
           "utc_ns": 1798727288403851600
+        },
+        {
+          "nonce": "09ca55fbbafb4bdc8e302986e4071092",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "891c5962f667f22cee798052473e05d9847c01e1",
+          "reason": "V7 targeted independent CPU pre-review correction: one chest lot and one framed macro; route/heroes exact, native pending",
+          "utc_ns": 1798733156188561000
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
+      "pin": "891c5962f667f22cee798052473e05d9847c01e1",
       "status": "candidate"
     },
     "e00190": {
