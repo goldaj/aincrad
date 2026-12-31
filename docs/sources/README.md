@@ -717,3 +717,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FIF61HOUSE** — [SAO IF ep.48](https://syosetu.org/novel/225705/63.html), texte de lecteur directement lu ; [F219](../cartes/lecteurs.md#étage-061), habitat périphérique hors notes. **2394 sources / 2210 URL**.
 
 **ICDUNGROUTES** — [guide de joueur](https://mochiyuki39.com/saoif-dungeon-boss-weak-list/) sur la proximité fonctionnelle des donjons de récit, texte directement lu. [Contrôle transversal](integral-factor-plans.md#accès-fonctionnels-aux-donjons--contrôle-transversal), distinction des transports et du bâti. **2395 sources / 2211 URL**.
+
+**ICMAPUI / ICQUESTUI** — [Guide de carte](https://mochiyuki39.com/%E3%83%9E%E3%83%83%E3%83%83%E3%83%97/) et [guide de quête](https://mochiyuki39.com/saoif-main-quest-story/) : trois images du même tutoriel (cadrages liés), repères et transparence de l'interface distingués du terrain ; [contrôle transversal](integral-factor-plans.md#légende-de-linterface--repères-dynamiques-et-tracés). **2397 sources / 2213 URL**. Aucun nouveau lieu ni plan.
