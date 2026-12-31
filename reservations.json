@@ -1593,11 +1593,19 @@
           "owner": "maison-residentielle",
           "reason": "Foyer familial original rituel histoires du soir, ecran de silhouettes et objets vie; Cite6 ordinaire, aucune reproduction canonique.",
           "utc_ns": 1798737265226352700
+        },
+        {
+          "nonce": "00ecd70515e345c38a51b61560932622",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "44eb19d0901647097f0758bf56529f3749855a57",
+          "reason": "V10 prevol auteur et revue CPU independante comparaison favorable; 55 contacts 56 rayons, recette native requise, aucune fusion",
+          "utc_ns": 1798738681133304800
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "44eb19d0901647097f0758bf56529f3749855a57",
+      "status": "candidate"
     },
     "e00224": {
       "history": [
