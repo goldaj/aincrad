@@ -12,7 +12,7 @@ from charpente_logis import sol,mur,huis,Baie,poutres,escalier,garde,suspension,
 from profils import tour
 from surfaces import verifier_surfaces
 from maillage import BOIS,GRÈS,FER,LAITON,ÉTOFFE,PLEIN,ÉMAIL,melange
-from mobilier_variantes import Meuble,Palette,placer,signature_structure
+from mobilier_variantes import Meuble,Palette,placer,signature_structure,structure
 CLE="e00020"; SCENE="BroderieE00020"
 L,D=12.248888595,12.376275876
 H0,H=3.716962704,3.219090507; H2=H0+H
@@ -133,7 +133,7 @@ def établi(d,x,z,y,graine):
         for i in range(3):
             with a.repere(-.78+i*.37,.02,-.20):
                 bobine(a,i,TEINTES[(i+graine)%6])
-        with a.repere(.58,.177+.037*(graine%3),-.04,.18):
+        with a.repere(.58,.185+.037*(graine%3),-.04,.18):
             bolt(a,graine,TEINTES[graine%6])
         # Petit coussin à aiguilles stylisées, matière textile.
         a.boule((-.32,.084,.25),(.115,.080,.105),PRUNE,ÉTOFFE,14,7)
@@ -200,7 +200,7 @@ def construit():
     meuble(Meuble("table","pied_central",1.55,1.24,.88,20022,PUSH),2.72,-4.13,0)
     with b.repere(2.72,.88,-4.13):
         for i in range(2):
-            with b.repere(0,.177+.037*(i%3),(-.5+i)*.47):bolt(b,i,TEINTES[i])
+            with b.repere(0,.185+.037*(i%3),(-.5+i)*.47):bolt(b,i,TEINTES[i])
 
     # Atelier haut : métiers, bobines et petites pièces originales.
     c=d.lot("CadresABroder","Métier")
@@ -208,11 +208,18 @@ def construit():
     with place(d,c,-4.80,-5.32,H0,1.95,1.0,1.38,-pi/2):cadre_brode(c,3)
     établi(d,.82,-1.28,H0,20023)
     établi(d,3.25,-10.66,H0,20024)
-    with place(d,c,-4.85,-10.69,H0,2.76,.75,2.55):presentoir_fil(c)
-    meuble(Meuble("rangement","etagere",2.27,.64,2.45,20025,PUSH),5.24,-10.56,H0,pi/2)
-    with c.repere(5.2,H0+1.6,-10.6,pi/2):
-        for i in range(3):
-            with c.repere(-.68+i*.65,0,.10):bobine(c,i,TEINTES[i+2])
+    with place(d,c,-4.12,-10.69,H0,2.76,.75,2.55):presentoir_fil(c)
+    étagere_spec=Meuble("rangement","etagere",2.27,.64,2.45,20025,PUSH)
+    meuble(étagere_spec,5.24,-10.56,H0,pi/2)
+    q=structure(étagere_spec)
+    ep=max(.026,min(.105,min(étagere_spec.largeur,étagere_spec.profondeur)*q["section"]))
+    # Chaque bobine repose sur une tablette réelle du modèle paramétrique,
+    # par deux groupes latéraux écartés du séparateur et des montants.
+    with c.repere(5.24,H0,-10.56,pi/2):
+        for i in range(min(3,q["n"]-1)):
+            y=.10+(étagere_spec.hauteur-.10-ep)*i/(q["n"]-1)+ep+.003
+            for side in (-1,1):
+                with c.repere(side*.81,y,.05):bobine(c,i,TEINTES[(i+2+side)%6])
     meuble(Meuble("banc","dossier",1.70,.57,1.07,20026,PUSH),-4.91,-8.29,H0,-pi/2)
     # étage privé, lit et coffre indépendants de la décoration métier.
     meuble(Meuble("lit","alcove",1.5,2.10,1.45,20027,PRIVE),-3.85,-1.40,H2,pi/2)
@@ -223,7 +230,7 @@ def construit():
     meuble(Meuble("rangement","commode",1.75,.67,1.19,20032,PRIVE),-.96,-11.33,H2)
     # Grand panneau mural et tapis en tesselles textiles, sans image externe.
     t=d.lot("RosacesEtTissus","Ornements")
-    for y,x,z,ang,mode in [(0,0,-11.92,0,0),(H0,-2.37,-.29,pi,2),(H0,0,-11.92,0,4),(H2,2.52,-11.92,0,3)]:
+    for y,x,z,ang,mode in [(0,0,-11.92,0,0),(H0,-2.37,-.39,pi,2),(H0,0,-11.92,0,4),(H2,2.52,-11.92,0,3)]:
         with t.repere(x,y+1.73,z,ang):échantillons(t,mode)
     for j in range(16):
         for s in (-1,1):
