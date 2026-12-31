@@ -2880,3 +2880,8 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00033** — [Recette finale](../plateau/essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026) : 704/704, 50 nouvelles vues, 239.15 m à pied et régression E05124 178/178. Revue indépendante favorable.
 
 - **Assistant · E00041** — [Recette finale](../plateau/essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026) : 435/435, 40 nouvelles vues, 137.06 m à pied et régression E00033 194/194. Revue indépendante favorable.
+
+## Production en masse des intérieurs ordinaires du 001 — 31 décembre 2026, 22 h 34
+
+- **Propriétaire (22 h 34, heure de Strasbourg)** : privilégier la modélisation en masse des quelque 20 000 bâtiments, décaler les tests approfondis dans une file indépendante et les traiter progressivement. Les exigences de diversité, de finitions, d’accès et de carte séparée restent en vigueur.
+- **Assistant** : quatre ateliers de fabrication indépendants (vie publique, métiers, commerces, logements), réservations groupées non chevauchantes, recettes et génération partagées versionnées. Les exports complets sont conservés avec leurs empreintes ; une réservation, une recette, un export ou un contrôle rapide ne valent pas une validation native ni une intégration. Le stock de production est sauvegardé séparément de `main`, sans y copier des milliers de banques binaires non testées. La recette native, la revue graphique et la fusion individuelle restent obligatoires. Voir [le contrat des intérieurs](../atelier/interieurs-ordinaires-001.md).
