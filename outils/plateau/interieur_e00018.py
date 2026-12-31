@@ -278,7 +278,7 @@ def lit(d,x,z,y,a,ton,large=True):
         for i in range(7):
             x=((i+.5)/7-.5)*w*.92
             for s in (-1,1):
-                m.poutre((x,.74,-L*.47+.07),(x+s*.083,.99,-L*.47+.072),.015,OR,LAITON,6)
+                m.poutre((x,.74,-L*.47+.07),(x+s*.083,.99,-L*.47+.072),.015,OR,LAITON)
         m.bloc((0,.57,L*.48),(w+.07,.28,.11),NOYER,BOIS)
 def commode(d,x,z,y,a):
     m=d.lot("CommodeEcaillesEtPoignees","Mobilier")
