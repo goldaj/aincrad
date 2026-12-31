@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**215 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**222 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,8 +10,8 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 94 | Autre parti pris, à tenir séparé du plan des romans. |
-| Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
+| Variante | 103 | Autre parti pris, à tenir séparé du plan des romans. |
+| Libre | 56 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
 
@@ -2435,7 +2435,7 @@ Sol vitreux, opaque ou transparent, petite ville visible sur terrain dégagé. L
 Le chapitre sur le labyrinthe du 67ᵉ décrit une pièce finale dont le sol tient dans un espace modeste alors que le plafond échappe au regard.
 
 **Usage proposé** — Comparer la découverte du volume par la lumière haute et sa lecture depuis l’entrée.<br>
-**Limite** — Ne pas convertir une perte de visibilité en hauteur dépassant la dalle. Les mentions des romans ne chiffrent pas la salle.
+**Limite** — Ne pas convertir une perte de visibilité en hauteur dépassant la dalle. Les mentions des romans ne chiffrent pas la salle. [Chapitre 40 relu](https://syosetu.org/novel/65091/64.html), lignes 342–346 : forme perçue presque circulaire en plus de la hauteur ; pas de diamètre, même fiction.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [Agil and Klein’s Exciting Meal · EN](https://www.kadokawa.co.jp/topics/418/)
 
@@ -2451,6 +2451,18 @@ Le chapitre situe sur le 67ᵉ le village principal, une voie centrale et une ha
 **Limite** — La distance, la forme des bassins, le caractère naturel ou aménagé et la localisation dans le village ne sont pas donnés. Variante de lecteur, non canon ; aucun plan ni asset.
 
 **Contrôle** — [Fiche des sources](../../etages/067.md).
+
+### F224 · Embranchements interdépendants et carrefour à colonnes
+
+**Variante** · 神矢レイラ · *儚き虚夢のラスベリー*, chapitre 7, texte japonais ciblé lu le 31 décembre 2026.<br>
+[Passage](https://syosetu.org/novel/304748/11.html)
+
+Le récit imagine un labyrinthe dont les deux voies initiales ne s'ouvrent pas indépendamment. Les lieux décrits comprennent une grande porte, une bifurcation supplémentaire et quatre colonnes proches.
+
+**Usage proposé** — Comparer une circulation à cheminements distincts qui se répondent et une articulation lisible entre les espaces, en variante uniquement.<br>
+**Limite** — Lignes 2325–2345, 2525–2538 et 2650–2715 ; aucun cap, cote, nombre complet de voies, matière permanente, ni relation avec le plan 067-v1. Ne pas reprendre le récit, le labyrinthe ou ses mécanismes de pièges. Droits non établis, aucun média copié.
+
+**Contrôle** — [Fiche 067](../../etages/067.md), mentions littéraires sans géographie.
 
 [Retour aux étages](#accès-par-étage)
 
