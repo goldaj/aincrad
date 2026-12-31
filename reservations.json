@@ -1180,10 +1180,18 @@
           "pin": "59db18443510b58073caad79758fce92c66d3255",
           "reason": "V2 retouche finitions apres revue CPU, prevol exact valide, comparatif et test natif requis",
           "utc_ns": 1798723284388208800
+        },
+        {
+          "nonce": "fce4cbd0a2a44302891182069348a23b",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "6a0ad0f29dddd143b9373d21fdd9ee8dc60358af",
+          "reason": "V2.1 correction preventive textile potelets, 281 a zero croisements au dessus du matelas; prevol exact, recette native requise",
+          "utc_ns": 1798723615614793200
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "59db18443510b58073caad79758fce92c66d3255",
+      "pin": "6a0ad0f29dddd143b9373d21fdd9ee8dc60358af",
       "status": "candidate"
     },
     "e00177": {
