@@ -85,3 +85,7 @@ Les origines E00005 et E00006 sont des arbres : aucune maison à produire. Les t
 | E00008 Cite3 | Maison d'un cartographe et relieur, rangements de plans | 20,3378 × 10,9550 | 3,7701 + 3,2651 + 3,2651 | 2593,89647 ; 1191,56738 |
 
 Ces usages sont des pistes de conception. Ils ne constituent ni des références narratives, ni des habitations terminées. Préserver la façade existante et le gabarit humain ; distinguer la mise en scène, les mesures et les vérifications.
+
+## Production paramétrique de mobilier
+
+Le module natif `outils/plateau/mobilier_variantes.py` et son [contrat](../../outils/plateau/MOBILIER_VARIANTES.md) proposent douze structures originales (rangements, tables, bancs, lits) et des graines actives sur la géométrie. Le témoin de recoloration est rejeté comme différence géométrique. Sept tests Python, 17 modèles de démonstration contrôlés dont 16 signatures distinctes, parité binaire GLB/JSON et revue studio. Ces formes restent des bases pour les recettes métiers, pas des maisons livrées. Le placement, les dimensions, le passage E, les collisions, la composition et chaque rendu doivent toujours être contrôlés. Les modules de fabrication et les objets propres au métier restent éditables ; limiter le stockage par instanciation des répétitions réellement identiques, sans présenter une recoloration comme une nouvelle structure.
