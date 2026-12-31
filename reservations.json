@@ -2196,11 +2196,19 @@
           "pin": "4c04884c6fbae11b72fd87409d1472d7c2ce26b2",
           "reason": "V8 CPU artist reviewed A/B + measured supports, exact source and GLB; native QA pending",
           "utc_ns": 1798725987295034000
+        },
+        {
+          "nonce": "5914482fcb924212a104d713403cbdd9",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "1f20b8185793f0aacbe9ea820f899615241c2103",
+          "reason": "Candidate exact 4c04884c6fbae11b72fd87409d1472d7c2ce26b2; native 585/585, 60 images, 155.19m, review favorable; main et branche integration identiques a be93483c, commit publication ancestor et quatre artefacts exacts",
+          "utc_ns": 1798733599039360200
         }
       ],
       "owner": "atelier-potions",
-      "pin": "4c04884c6fbae11b72fd87409d1472d7c2ce26b2",
-      "status": "candidate"
+      "pin": "1f20b8185793f0aacbe9ea820f899615241c2103",
+      "status": "merged"
     }
   },
   "schema": "aincrad.reservations/1"
