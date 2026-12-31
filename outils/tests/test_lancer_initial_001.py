@@ -60,4 +60,71 @@ class RunnerTests(unittest.TestCase):
     def test_isolation(self):
         with self.assertRaises(ValueError): runner.isolation(self.root/'qa',[self.root])
 
+
+class ImportEolTests(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name).resolve(); self.repo=self.root/'repo'; self.repo.mkdir()
+        self.backup=self.root/'qa-backup'; self.a='jeu/art/interieurs_001/e00001.glb.import';self.b='jeu/art/interieurs_001/l0001.glb.import';self.new='jeu/art/interieurs_001/e00002.glb.import'
+        self.raw=b'[remap]\nuid="uid://abc"\n'
+        runner.git(self.repo,'init','-q');runner.git(self.repo,'config','user.name','Synthetic');runner.git(self.repo,'config','user.email','synthetic@example.invalid');runner.git(self.repo,'config','core.autocrlf','false')
+        (self.repo/'.gitattributes').write_bytes(b'*.glb.import text eol=lf\n')
+        for n in (self.a,self.b):
+            q=self.repo/n;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(self.raw)
+        runner.git(self.repo,'add','--','.');runner.git(self.repo,'commit','-qm','fixture');self.head=runner.git(self.repo,'rev-parse','HEAD');(self.repo/self.new).write_bytes(self.raw)
+    def fake_status(self,*extra):
+        # Git normally normalizes away CRLF; force the observed post-import
+        # porcelain anomaly while retaining real index/blob/hash/restore checks.
+        first=sorted(['?? '+self.new,*extra]);last=['?? '+self.new]
+        return patch.object(runner,'import_status',side_effect=[first,first,first,last])
+    def eol(self,n): (self.repo/n).write_bytes(self.raw.replace(b'\n',b'\r\n'))
+    def run_reconcile(self): return runner.reconcile_import_remaps(self.repo,self.head,[self.new],self.backup)
+    def test_normal_no_backup(self):
+        self.assertEqual(self.run_reconcile(),[]); self.assertFalse(self.backup.exists())
+    def test_two_eol_only_restore_backups(self):
+        self.eol(self.a);self.eol(self.b)
+        with self.fake_status(' M '+self.a,' M '+self.b): result=self.run_reconcile()
+        self.assertEqual(len(result),2); self.assertEqual((self.repo/self.a).read_bytes(),self.raw);self.assertEqual((self.repo/self.b).read_bytes(),self.raw)
+        self.assertEqual((self.backup/self.a).read_bytes(),self.raw.replace(b'\n',b'\r\n'));self.assertEqual((self.backup/self.b).read_bytes(),self.raw.replace(b'\n',b'\r\n'));self.assertEqual(runner.read(self.backup/'manifest.json')['head'],self.head)
+        self.assertEqual(runner.import_status(self.repo),['?? '+self.new]); self.assertEqual(runner.git(self.repo,'rev-parse','HEAD'),self.head)
+    def test_uid_change_blocks_all(self):
+        self.eol(self.a);(self.repo/self.b).write_bytes(self.raw.replace(b'abc',b'new'))
+        with self.fake_status(' M '+self.a,' M '+self.b):
+            with self.assertRaisesRegex(ValueError,'beyond CRLF'): self.run_reconcile()
+        self.assertFalse(self.backup.exists());self.assertNotEqual((self.repo/self.a).read_bytes(),self.raw)
+    def test_non_remap_blocks_all(self):
+        self.eol(self.a)
+        with self.fake_status(' M '+self.a,' M .gitattributes'):
+            with self.assertRaisesRegex(ValueError,'unexpected import changes'):self.run_reconcile()
+        self.assertFalse(self.backup.exists())
+    def test_staged_change_blocks(self):
+        self.eol(self.a)
+        with self.fake_status('M  '+self.a):
+            with self.assertRaisesRegex(ValueError,'unexpected import changes'): self.run_reconcile()
+        self.assertFalse(self.backup.exists())
+    def test_extra_untracked_blocks(self):
+        self.eol(self.a)
+        with self.fake_status(' M '+self.a,'?? other.txt'):
+            with self.assertRaisesRegex(ValueError,'unexpected import changes'):self.run_reconcile()
+        self.assertFalse(self.backup.exists())
+    def test_missing_expected_blocks(self):
+        self.eol(self.a)
+        with patch.object(runner,'import_status',return_value=[' M '+self.a]):
+            with self.assertRaisesRegex(ValueError,'unexpected import changes'):self.run_reconcile()
+        self.assertFalse(self.backup.exists())
+    def test_wrong_blob_hash_blocks(self):
+        self.eol(self.a);real=runner.git
+        def git(repo,*args): return '0'*40 if args[0]=='hash-object' else real(repo,*args)
+        with self.fake_status(' M '+self.a),patch.object(runner,'git',side_effect=git):
+            with self.assertRaisesRegex(ValueError,'normalized Git hash differs'):self.run_reconcile()
+        self.assertFalse(self.backup.exists())
+    def test_dirty_after_backup_blocks_restore(self):
+        self.eol(self.a); first=sorted([' M '+self.a,'?? '+self.new]);last=sorted(first+['?? unexpected'])
+        with patch.object(runner,'import_status',side_effect=[first,first,last]):
+            with self.assertRaisesRegex(ValueError,'changed after EOL backup'):self.run_reconcile()
+        self.assertTrue((self.backup/self.a).exists());self.assertNotEqual((self.repo/self.a).read_bytes(),self.raw)
+    def test_existing_backup_blocks(self):
+        self.backup.mkdir()
+        with self.assertRaisesRegex(ValueError,'existing import EOL backup'):self.run_reconcile()
+
 if __name__=='__main__': unittest.main()
