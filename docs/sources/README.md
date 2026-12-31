@@ -737,3 +737,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FSUZ60/F222** — [Passage japonais](../cartes/lecteurs.md#f222--bourg-central-des-artisans-et-mines-périphériques), bourg spécialisé dans les forges au milieu d'un secteur minier dans une variante crossover. **2411 sources /2227 URL,220 propositions,191 admissibles sur99 étages.** Sans changement des notes.
 
 **IC3S1/IC3S2** — [Deux sentiers et la grotte au 3ᵉ](integral-factor-plans.md#deux-sentiers-et-la-grotte-au-3ᵉ), neuf captures sur dix, cartes et guide, blocage scénaristique. **2413 sources /2229 URL**, aucune feuille nouvelle.
+
+
+**IC3S3** — [Transfert et camp des elfes noirs au 3ᵉ](integral-factor-plans.md#transfert-et-camp-des-elfes-noirs-au-3ᵉ), neuf captures, état temporaire du transfert et camp au sud spécifié dans le panneau IF. **2414 sources /2230 URL**, aucune feuille nouvelle.

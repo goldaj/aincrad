@@ -2552,3 +2552,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans et annexes** — [F9 p.49–56](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4956) (56/376), grotte de glace Underworld distincte ; [V5 p.121–128](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-121128) (128/204), parcours rocheux du 055 et halte, lien dans fiche. **836 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Jeux** — [IC3S3](../sources/integral-factor-plans.md#transfert-et-camp-des-elfes-noirs-au-3ᵉ), neuf captures : transfert activé, camp au sud du deuxième secteur dans IF, liens directs 003. Aucune identité avec le camp littéraire. **2414 sources /2230 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
