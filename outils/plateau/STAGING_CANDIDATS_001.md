@@ -60,6 +60,28 @@ Les captures jour/soir déjà examinées peuvent être réemployées par le resp
 
 Joindre aux preuves de la maison finale les SHA de la revue précédente, plan QA, rapport QA et captures originelles, le commit du lot et celui de l'intégration, les comparaisons d'empreintes et de dépendances, ainsi que les résultats natifs de la nouvelle intégration et la décision motivée du réviseur. Distinguer une capture réellement refaite de celle reprise; ne jamais inventer un nouveau rendu ou présenter les tests headless comme une validation graphique. Si un autre agent a déjà une revue, son identité et sa preuve explicite sont conservées. Aucun mécanisme dans le script ne produit cette décision. Pas de push, pas de merge, pas de décision artistique. Si la base a déjà une autre version de la maison, refus.
 
+### Comparateur automatique, sans lancer un jeu ou une nouvelle QA
+
+Deux fichiers `plan.json` de la file QA suffisent à inventorier les différences mesurables, même si les worktrees ont évolué. Le dépôt source doit toujours contenir les deux commits. Exemple, après préparation de la QA isolée sur la version récente :
+
+```powershell
+python -B outils/plateau/comparer_dependances_qa_001.py --repo "$source" --lot "$qa_lot/plan.json" `
+    --isole "$qa_isole/plan.json" --cle e00018 --sortie "$comparaison"
+```
+
+Le comparateur lit **uniquement** les objets Git et les deux plans de preuve ; il ne charge ni Godot, ni pack, ne modifie aucun worktree. Il épingle SHA-256 des plans, commits et empreintes comparées. Il compare :
+
+- tout l'arbre Git suivi de `jeu/` (scripts, scènes, shaders, matériaux, textures, modèles de la rue, configurations, scènes source, imports/remaps, UID, métadonnées comprises), et les scripts de QA/launcher requis. Les seuls chemins séparés sont les fragments/GLB/remaps d'autres maisons additives strictement identifiés par leur clef, et le registre d'adresses. Une évolution de fichiers communs, même uniquement déclarative, est signalée de façon conservatrice ;
+- la ligne exacte de l'adresse du bâtiment et les lignes des autres adresses à 32 m de son seuil, ainsi que l'ensemble des différences du registre et des artefacts des maisons voisines ou distantes ; les derniers sont signalés séparément car ils peuvent modifier la carte/recherche, même loin de l'intérieur ;
+- le SHA du binaire/version Godot, les octets bruts effectivement consignés dans les plans QA (plan, GLB et éventuelle banque, .import, .scn, .md5, scripts et configuration commune), y compris le cache validé par le contrôle MD5 préalable du banc ; les quatre phases projetées, options, niveau/cadrages et mode graphique, en ignorant seulement leurs chemins de sortie propres au dossier ;
+- tout fichier ou cache indispensable absent est un refus, pas un témoin égal.
+
+Le code de sortie est 0 si `identite_technique_mesuree=true` (les éléments comparés concordent), 1 si un écart technique est détecté, et 2 si une preuve est incomplète/illisible. Un changement du seul contexte global reste `contexte_global_a_revoir=true`, même lorsque l'identité mesurée est vraie. Les valeurs `retest_obligatoire=true`, `parite_visuelle_demontree=false`, `fusion_autorisee=false` sont **toujours** émises. Ce comparateur ne détermine pas les dépendances dynamiques exhaustives, n'authentifie pas les copies de plans ni une revue, ne compare pas le contenu brut des caches globaux non consignés, ne mesure pas version/pilote GPU, profil OS ou FPS/rendu effectifs, et ne remplace ni la vérification des preuves/receipts du banc, ni la revue indépendante, ni la vérification du contexte extérieur effectif. Il compare des arbres Git, pas un PCK exporté ou une recette AIR1. Pour un PCK/une recette, vérifier en plus bytes du pack, manifests et remaps, chargement, matériaux/import et rendu selon le protocole pilote ; ne pas extrapoler cette comparaison.
+
+Les résultats servent au responsable après inspection du lot, et **avant** de décider si les anciens rendus sont admissibles en complément de la nouvelle QA réelle. Si une différence est un fichier documentaire/metadata sans impact (à établir effectivement), le responsable peut l'annoter, mais jamais l'outil ne l'écarte de sa décision. Une équivalence incertaine implique jour/soir intégralement rejoués.
+
+Test `python -B outils/tests/test_comparer_dependances_qa_001.py` : 7 fixtures Git isolées validées (égaux malgré chemin de sortie, autre maison distante signalée, voisin proche différent, shader différent, plan/GLB différents, profil/binaire/cache différents, cache manquant refusé). Contrôle lecture seule réel E00001 : dernier plan QA `e26ab35fd4c258a80b699d454bcf8d47b0c36f7c` comparé à lui-même donne identité vraie sans verdict visuel; comparaison de la version précédente `a65e875cb17a099d6188e6ebec88fac2ac3b5944` à celle-ci donne identité fausse (5 chemins Git dont GLB/plan/remap, 6 empreintes brutes dont .scn/.md5, 3 déclarations de phases différentes). Ce témoin négatif ne constitue pas un essai du nouveau lot : aucun rendu/jeu/staging exécuté.
+
 ## Qualification GOLD-R&D (31 décembre 2026)
 
 Hypothèse : une sélection par blobs et une preuve de lot séparent préparation technique, comparaison visuelle et fusion finale, évitent la restauration de chemins communs et réutilisent un seul worktree/import. Critères avant essai : conserver l'intégrité de la source, reproduire tous les artefacts canoniques, index cohérent, jamais publier automatiquement; refuser un commit partagé, chemin de base différent, source ou worktree sale, empreinte modifiée, clef dupliquée, mauvaise provenance du rapport ou revue manquante. Les fixtures Git utilisent cinq petits fichiers factices et un plan minimal admissible, travail local isolé, jamais le vrai checkout, aucun Godot/Blender ou GPU.
