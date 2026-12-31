@@ -1,0 +1,48 @@
+{
+  "schema": "aincrad.snapshot-batch-fragment-panel/1",
+  "benchmark_only": true,
+  "selected_count": 12,
+  "selection": "deterministic SHA256 panel12 prefix, exact locally present commits, not full snapshot",
+  "pins": [
+    "565bcbee2de708839fc4f6ea8e6666b81fde605b",
+    "427e863666f4205961be12e8bd27dc9e26712313",
+    "c452993190f885cbd290b8dc286bf09976a443f5",
+    "f6d79b555bc4512d9f130dc39d7d6e02168a52c0",
+    "39c88a2083755f2bae3f217686c696006b3eddc2",
+    "32ec09dfaf634ac9dc8068bc7e0723273af01daf",
+    "3c236b80db1832bd9b39ababe7dfa8d96b8d0267",
+    "8454f11bfdbabdde5884b96c4354d4aea443a5e1",
+    "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
+    "27302063d24eeffb06c40adcbffcaaac086b126b",
+    "fedd7f50d3fe4bbbf9ebe4694c3dfbb86a8d48eb",
+    "3028c9fc7f875cf68a5466294cf14f4f374d95d9"
+  ],
+  "total_candidate_unique_pins": 184,
+  "locally_present_pins": 184,
+  "result_sha256": "6a38df44dff0c7387dd424d0f72ebe61dc7f4534e01cec6eebd88378f9e6f058",
+  "original_seconds": 0.7776171999284998,
+  "batch_seconds": 0.07788950006943196,
+  "original_stats": {
+    "subprocess_counts": {
+      "ls-tree": 12
+    },
+    "subprocess_seconds_sum": {
+      "ls-tree": 2.972967000096105
+    }
+  },
+  "batch_stats": {
+    "subprocess_counts": {},
+    "subprocess_seconds_sum": {},
+    "batch_processes": 1,
+    "batch_object_reads": 60,
+    "batch_cache_hits": 0,
+    "batch_bytes_read": 61269,
+    "batch_cache_bytes": 61269,
+    "batch_read_seconds_sum": 0.0718388999812305
+  },
+  "refs_before": "fe03a4b89be4c5151c553abe259f20c3ea475140056ee72f8a303b45c9cd5f78",
+  "refs_after": "fe03a4b89be4c5151c553abe259f20c3ea475140056ee72f8a303b45c9cd5f78",
+  "refs_drifted": false,
+  "head_check_before_s": 0.6871850999305025,
+  "head_check_after_s": 0.5599882999667898
+}
